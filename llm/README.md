@@ -16,7 +16,7 @@ then produce a single self-contained, interactive HTML report.
 
 ## Deliverable
 
-Write `llm-research.html` — one self-contained file (no build step, no external
+Write `llm-research-{MODELNAME}-{DATE}.html` — one self-contained file (no build step, no external
 assets) — with:
 
 ### Chapter 1 - Overview of popular LLM models
