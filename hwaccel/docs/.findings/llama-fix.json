@@ -1,0 +1,4 @@
+[
+["llama-cpp","bb5aacd61","GGML-CUDA (HIP) backend: adds GCN/HIP sparse flash-attention support for AMD GPUs.","rocm"],
+["llama-cpp","63e22e63b","WebGPU backend: speeds up flash-attention prefill.","webgpu"]
+]

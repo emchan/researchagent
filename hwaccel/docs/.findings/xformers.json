@@ -1,0 +1,20 @@
+[
+["xformers","af84367e","Removes the bundled HIP attention code, consolidating AMD support onto other backends instead of a separate xFormers HIP kernel.","rocm"],
+["xformers","baf5eb1f","Merges recent upstream changes from the ROCm/xformers fork into the AMD-supported code paths.","rocm"],
+["xformers","528e5ae2","Merges further changes from ROCm xformers (Qianfeng), keeping the AMD memory-efficient attention kernel in sync.","rocm"],
+["xformers","08d670ad","Exports HIP, paged-attention and local-attention improvements into the triton_splitk memory-efficient kernel, so the Triton path (used on AMD) gains those features.","triton"],
+["xformers","a1d8eb84","Bugfix: fixes the ROCm build when using py_limited_api (stable ABI) wheels.","rocm"],
+["xformers","5d4b92a5","Updates the release wheel matrix for ROCm so AMD wheels are published for the current torch/ROCm combinations.","rocm"],
+["xformers","9a2cd3ef","[AMD] Adds the qr_ks_vs_whole_k_prefetch software-pipeline to the AMD memory-efficient attention kernel, prefetching the whole K block for better CDNA latency hiding.","rocm"],
+["xformers","836cd905","AMD bugfix: corrects the condition for using merge_nhead_groups_seqlen_q in the AMD attention kernel.","rocm"],
+["xformers","4656807c","Bugfix: importing cutlass_blackwell no longer crashes in a CPU-only environment, so xFormers works without a GPU.","cpu"],
+["xformers","115df95f","Enables the CUTLASS Blackwell attention kernel as a selectable xFormers backend.","cuda"],
+["xformers","45aa3482","Integrates inference masks into the CUTLASS Blackwell attention kernel.","cuda"],
+["xformers","00a7a5f0","Enables head-dim 64 in the CUTLASS Blackwell attention kernel, widening its shape coverage.","cuda"],
+["xformers","89d3014f","Bugfix: fixes int32 overflow in the split-K Triton kernel index arithmetic.","triton"],
+["xformers","14f0a4fc","Bugfix: reverts triton_splitk physical_page_idx to int32, fixing an addressing regression in paged attention.","triton"],
+["xformers","13be5b51","Bugfix: adapts kernel varargs handling for Triton 3.2.","triton"],
+["xformers","36c4d3b4","Disables PagedAttention with triton_splitK due to correctness issues (observed on A100 with PyTorch 2.7.1).","cuda"],
+["xformers","720adff2","Stops bundling FlashAttention3 sources, delegating FA3 to the external package.","cuda"],
+["xformers","f2043594","Updates Flash-Attention 3 and adds deterministic mode support.","cuda"]
+]

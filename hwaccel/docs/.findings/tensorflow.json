@@ -1,0 +1,22 @@
+[
+["tensorflow","7f2d8106f5d","Introduces the Vulkan API with integration tests, the foundation of TFLite's Vulkan GPU backend.","vulkan"],
+["tensorflow","5874c1424db","Adds experimental Vulkan support to the TFLite delegate, enabling GPU delegation on Vulkan 1.1+ devices.","vulkan"],
+["tensorflow","b38cb7c7a1b","Ports the TFLite Vulkan backend to work on iOS and macOS via MoltenVK, expanding Vulkan to Apple platforms.","vulkan"],
+["tensorflow","557598be323","Uses a special PerformReadPerChannelSelector variant for Adreno GPUs in the Vulkan API, working around a mobile-GPU quirk.","vulkan"],
+["tensorflow","25a06bc503c","Adds Vulkan memory objects to the TfLite GPU API for managing device-visible memory on Vulkan.","vulkan"],
+["tensorflow","e8cf9e2f5ed","Adds non-temporal cache hints for gfx950 (CDNA4 / MI350) in the ROCm backend, optimizing cache behavior on AMD GPUs.","rocm"],
+["tensorflow","4ab9ec07a48","Enables and fixes Triton tests on ROCm, improving Triton codegen portability to AMD GPUs.","rocm"],
+["tensorflow","033acd43118","Requests exportable (POSIX fd) handles for VMM (virtual memory manager) allocations on ROCm, enabling host-device memory sharing/export.","rocm"],
+["tensorflow","af20b750377","Uses the device warp size (instead of a hard-coded value) in coalescing analysis for ROCm, improving memory-coalescing decisions on AMD wavefronts.","rocm"],
+["tensorflow","211fc6c652e","Adds sign support to the block-level Triton emitter, extending XLA Triton codegen (used for AMD/NVIDIA) with sign operations.","triton"],
+["tensorflow","a48285a5614","Supports HLO reverse in XTile and XLA:GPU Triton codegen, extending the Triton-based code generation backend.","triton"],
+["tensorflow","a8856ffea9c","Switches the one-shot Triton all-reduce to push writes, a performance improvement for Triton-generated collectives.","triton"],
+["tensorflow","921846ca23a","Allows reverse scans in Triton codegen, broadening the Triton emitter's supported HLO.","triton"],
+["tensorflow","ff4121e6acc","Emits two-shot Triton AllGather into symmetric peer output buffers, optimizing collective communication codegen.","triton"],
+["tensorflow","b35aeaca374","Allows Triton scans over a dimension that is not logically last, extending non-trivial Triton codegen support.","triton"],
+["tensorflow","34eafdbbca2","Updates default Triton GEMM configs for VR200 (next-gen GPU), tuning the Triton GEMM autotuner configs.","triton"],
+["tensorflow","491cd4a15dd","Upgrades the oneAPI backend to oneCCL 2022.2.0 for Intel XPU collective communication.","oneapi"],
+["tensorflow","281d38c5ecd","Aligns the XPU Triton hook with upstream Triton for the oneAPI backend, improving Intel-GPU Triton codegen.","oneapi"],
+["tensorflow","9effe926488","Overrides platform_comm() on the oneCCL backend for oneAPI, wiring Intel XPU collective communication.","oneapi"],
+["tensorflow","9bd5b21919f","Upgrades the TFLite Metal GPU delegate to select up to the Metal 3.2 language version, modernizing the Apple-GPU delegate.","metal"]
+]

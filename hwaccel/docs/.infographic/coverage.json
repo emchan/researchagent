@@ -1,0 +1,144 @@
+{
+ "cuda-tile": {
+  "cuda": 9
+ },
+ "cutlass": {
+  "cuda": 18
+ },
+ "deep-ep": {
+  "cuda": 18
+ },
+ "deep-gemm": {
+  "cuda": 16
+ },
+ "deepspeed": {
+  "cpu": 2,
+  "cuda": 2,
+  "ipex": 1,
+  "metal": 3,
+  "mlu": 1,
+  "npu": 7,
+  "rocm": 4,
+  "xpu": 5
+ },
+ "diffusers": {
+  "cuda": 6,
+  "metal": 3,
+  "neuron": 3,
+  "npu": 1,
+  "rocm": 3,
+  "tpu": 1,
+  "xpu": 4
+ },
+ "directml": {
+  "dml": 20
+ },
+ "flash-attention": {
+  "cuda": 11,
+  "rocm": 6,
+  "triton": 1
+ },
+ "jax": {
+  "cpu": 5,
+  "cuda": 5,
+  "oneapi": 1,
+  "rocm": 6,
+  "tpu": 4,
+  "triton": 1
+ },
+ "llama-cpp": {
+  "cuda": 2,
+  "metal": 2,
+  "opencl": 1,
+  "rocm": 3,
+  "sycl": 3,
+  "vulkan": 4,
+  "webgpu": 2
+ },
+ "megakernels": {
+  "cuda": 4
+ },
+ "nccl": {
+  "cpu": 1,
+  "cuda": 17
+ },
+ "pytorch": {
+  "cpu": 4,
+  "cuda": 13,
+  "metal": 5,
+  "rocm": 10,
+  "xpu": 4
+ },
+ "rccl": {
+  "rocm": 19
+ },
+ "sageattention": {
+  "cuda": 12,
+  "triton": 3
+ },
+ "sglang": {
+  "cpu": 2,
+  "cuda": 6,
+  "musa": 4,
+  "npu": 2,
+  "rocm": 10,
+  "xpu": 3
+ },
+ "sycl-compiler": {
+  "amx": 3,
+  "cuda": 1,
+  "sycl": 12
+ },
+ "sycl-tla": {
+  "sycl": 18
+ },
+ "tensorflow": {
+  "metal": 1,
+  "oneapi": 3,
+  "rocm": 4,
+  "triton": 7,
+  "vulkan": 5
+ },
+ "tgi": {
+  "cpu": 1,
+  "cuda": 3,
+  "hpu": 4,
+  "ipex": 2,
+  "neuron": 2,
+  "oneapi": 1,
+  "rocm": 8,
+  "xpu": 6
+ },
+ "thunderkittens": {
+  "cpu": 1,
+  "cuda": 18
+ },
+ "transformers": {
+  "cpu": 1,
+  "cuda": 3,
+  "metal": 4,
+  "neuron": 1,
+  "onnx": 1,
+  "openvino": 1,
+  "rocm": 6,
+  "tpu": 1,
+  "xpu": 4
+ },
+ "triton": {
+  "cpu": 1,
+  "cuda": 4,
+  "rocm": 17
+ },
+ "vllm": {
+  "cuda": 8,
+  "rocm": 9,
+  "tpu": 4,
+  "xpu": 6
+ },
+ "xformers": {
+  "cpu": 1,
+  "cuda": 6,
+  "rocm": 7,
+  "triton": 4
+ }
+}

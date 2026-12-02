@@ -1,0 +1,82 @@
+graph TD
+  classDef fork fill:#7f4f24,color:#fff,stroke:#3e2712,stroke-width:2px
+  classDef lib fill:#1f3b5c,color:#fff,stroke:#0d1b2a
+  classDef serv fill:#2d6a4f,color:#fff,stroke:#143225
+  classDef base fill:#5a189a,color:#fff,stroke:#2d0a54
+
+  LLVM["LLVM / MLIR"]:::base
+  CUTLASS["CUTLASS<br/>CuTe C++ templates"]:::fork
+  NCCL["NCCL<br/>LL / LL128 / Simple / symmetric"]:::fork
+  TK["ThunderKittens<br/>tile primitives"]:::fork
+
+  SYCLC["sycl-compiler<br/>(intel/llvm)"]:::base
+  TRITON["Triton<br/>nvidia + amd backends"]:::base
+  CTILE["CUDA Tile IR"]:::base
+  STLA["SYCL-TLA<br/>CUTLASS → SYCL/Xe"]:::fork
+  RCCL["RCCL<br/>NCCL → ROCm"]:::fork
+  DGEMM["DeepGEMM<br/>SM90/SM100 FP8/FP4"]:::fork
+  FA["FlashAttention<br/>FA2/FA3/FA4"]:::fork
+  XF["xFormers"]:::lib
+  SAGE["SageAttention<br/>INT8/FP8/FP4"]:::lib
+  MK["MegaKernels<br/>persistent kernel"]:::lib
+  DEEPEP["DeepEP<br/>EP dispatch/combine"]:::lib
+
+  PT["PyTorch"]:::serv
+  TF["TensorFlow"]:::serv
+  JAX["JAX"]:::serv
+  DS["DeepSpeed"]:::serv
+  HF["Transformers"]:::serv
+  DIF["Diffusers"]:::serv
+  VLLM["vLLM"]:::serv
+  SGL["SGLang"]:::serv
+  TGI["TGI"]:::serv
+  LLAMA["llama.cpp / ggml"]:::serv
+  DML["DirectML"]:::serv
+
+  LLVM --> TRITON
+  LLVM --> SYCLC
+  LLVM --> CTILE
+  CUTLASS -. "fork" .-> STLA
+  NCCL -. "fork" .-> RCCL
+  TK -. "submodule" .-> MK
+  CUTLASS --> DGEMM
+  CUTLASS --> FA
+  CUTLASS --> PT
+  CUTLASS --> VLLM
+  CUTLASS --> SGL
+  CUTLASS --> XF
+  NCCL --> DEEPEP
+  NCCL --> PT
+  NCCL --> DS
+  TRITON --> PT
+  TRITON --> VLLM
+  TRITON --> SGL
+  TRITON --> DS
+  TRITON --> JAX
+  SYCLC --> STLA
+  FA --> PT
+  FA --> VLLM
+  FA --> HF
+  XF --> VLLM
+  SAGE --> SGL
+  DEEPEP --> VLLM
+  DEEPEP --> SGL
+  DGEMM --> SGL
+  DGEMM --> HF
+  PT --> TF
+  PT --> HF
+  PT --> VLLM
+  PT --> SGL
+  PT --> TGI
+  PT --> DS
+  PT --> DIF
+  PT --> XF
+  PT --> FA
+  PT --> SAGE
+  PT --> DEEPEP
+  PT --> MK
+  HF --> DIF
+  HF --> VLLM
+  HF --> SGL
+  HF --> TGI
+  DS --> HF

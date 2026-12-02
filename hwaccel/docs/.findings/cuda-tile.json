@@ -1,0 +1,11 @@
+[
+["cuda-tile","0a78d51","Initial open-source release of CUDA Tile IR 13.1, NVIDIA's tile-level intermediate representation/dialect (built on LLVM/MLIR) for writing GPU kernels without CUDA SIMT code.","cuda"],
+["cuda-tile","9d5be8a","CUDA Tile IR 13.1.6 release — dialect ops, verifier and Python bindings for tile-level GPU programming.","cuda"],
+["cuda-tile","0859212","CUDA Tile IR 13.2.0 release.","cuda"],
+["cuda-tile","2e5ccba","CUDA Tile IR 13.3.0 release.","cuda"],
+["cuda-tile","7e8e2e6","CUDA Tile IR 13.4.0 release.","cuda"],
+["cuda-tile","25732e3","CUDA Tile IR 13.5.0 release, the current CUDA-toolkit-aligned version of the tile dialect.","cuda"],
+["cuda-tile","802d937","Replaces the NVIDIA proprietary license header, unblocking redistribution of the tile IR sources.","cuda"],
+["cuda-tile","0192668","Keeps the tile dialect building against upstream LLVM after a breaking LLVM change (d6a4b2ad0b90) — the project tracks LLVM as an external project.","cuda"],
+["cuda-tile","2d2039a","Another upstream-LLVM breaking-commit compatibility fix, showing the dialect's dependence on LLVM/MLIR core APIs.","cuda"]
+]

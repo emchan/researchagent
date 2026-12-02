@@ -1,0 +1,17 @@
+[
+["sageattention","7872954","Uses int64 element offsets in the Triton kernels, fixing address overflow for large tensors in the Triton attention path.","triton"],
+["sageattention","499828b","Adds attn_mask support to sageattn_qk_int8_pv_fp16_triton, extending the Triton INT8/FP16 attention kernel.","triton"],
+["sageattention","f427854","Adds LSE (log-sum-exp) return to the Triton kernel so the Triton path supports backward/training.","triton"],
+["sageattention","daa7425","Bugfix: removes a hardcoded SM count in the Blackwell FP4 kernel launch grid so the grid scales with the actual GPU.","cuda"],
+["sageattention","591d810","Adds stream parameters to kernel launches, letting SageAttention kernels run on caller-supplied CUDA streams.","cuda"],
+["sageattention","4b0824d","Adds early SM120 (Blackwell consumer / RTX 50) support to the kernels and build matrix.","cuda"],
+["sageattention","9eefd87","Adds compile support for B200 (SM100), so the FP8/FP4 attention kernels build for datacenter Blackwell.","cuda"],
+["sageattention","6a64eb3","Supports building for Grace Blackwell (GB200) targets.","cuda"],
+["sageattention","d847a8f","Adds the QK-INT8 / PV-FP8 and PV-FP16 attention kernels, the core quantized attention implementations.","cuda"],
+["sageattention","3ec1f13","Bugfix: fixes LSE handling in the FP8 kernel, correcting softmax rescaling in FP8 attention.","cuda"],
+["sageattention","ec342db","Fuses the sub-K mean reduction into the quantization kernel, removing a separate pass over the data.","cuda"],
+["sageattention","7688d78","Splits the monolithic kernel into multiple source files to enable parallel compilation of the CUDA kernels.","cuda"],
+["sageattention","82eee4e","Bugfix: fixes a build/behavior issue when using CUDA 12.0.","cuda"],
+["sageattention","d970424","Bugfix: resolves a duplicate-symbol/name issue in sm09_compile.py for the Hopper compile path.","cuda"],
+["sageattention","93b30a3","Bugfix: fixes a regression introduced by the B200 compile support commit.","cuda"]
+]

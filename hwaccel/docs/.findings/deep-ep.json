@@ -1,0 +1,20 @@
+[
+["deep-ep","9249c25","Supports the cuMem (CUDA VMM) API for cross-process shared-memory management, replacing cudaIpcMemHandle-style allocation with reserve/map imports.","cuda"],
+["deep-ep","92fe2de","Enables CUDA Graph capture for the internode dispatch kernel, removing launch overhead from expert-parallel dispatch.","cuda"],
+["deep-ep","a8299ca","Supports CUDA graphs for the intranode normal (NVLink) kernels so fused dispatch/combine replays without per-call launches.","cuda"],
+["deep-ep","11d1cab","Adds a system-scope release before the GIN barrier when scale-up spans both NVLink and RDMA, fixing a memory-ordering bug on cross-domain transfers.","cuda"],
+["deep-ep","d72817e","Fixes a hang caused by a too-small rdma_chunk_size in the low-latency RDMA path.","cuda"],
+["deep-ep","e601237","Fixes a data error and kernel hang caused by the in-flight RDMA channel head update (IBGDA queue race).","cuda"],
+["deep-ep","aa3187e","Adds CPU-assisted IBGDA support, letting the host doorbell/RDMA posting path work without GPU-initiated NIC access.","cuda"],
+["deep-ep","898269f","IBGDA: supports non-bonded dual-port InfiniBand environments, broadening the RDMA transport topology.","cuda"],
+["deep-ep","3571a92","Corrects the wqe_idx used in the RDMA write work-queue entry, fixing corrupted RDMA writes.","cuda"],
+["deep-ep","42253d0","Fixes the address of dispatch_rdma_recv_count_buffer so it is not cleared when hidden_size/token_num changes.","cuda"],
+["deep-ep","c475ec6","Adds elasticity support for fault-tolerant expert-parallel inference (rank join/leave without full re-init).","cuda"],
+["deep-ep","723716f","Bugfix: resolves the real NVSHMEM/NCCL shared-object names for pip-wheel installs so JIT builds link correctly.","cuda"],
+["deep-ep","29d31c0","NVSHMEM 3.5 runtime fixes for the internode low-latency kernels.","cuda"],
+["deep-ep","60d4403","Fixes SM90 (Hopper) compatibility of the kernels/build.","cuda"],
+["deep-ep","d981409","Checks QP_DEPTH for the low-latency RDMA kernels to avoid over-subscribing queue pairs.","cuda"],
+["deep-ep","4623c67","Bugfix: fixes an out-of-bounds access in the dispatch/combine kernels.","cuda"],
+["deep-ep","1d3963d","Bugfix: fixes an incorrect bar.sync (barrier participant count) in the fused kernels.","cuda"],
+["deep-ep","c939644","Supports EP48/EP96 configurations for the internode kernels, scaling expert parallelism across more ranks.","cuda"]
+]

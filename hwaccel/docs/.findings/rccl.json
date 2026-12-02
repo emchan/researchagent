@@ -1,0 +1,21 @@
+[
+["rccl","3d4813d","Applies the net_ib.cc changes to rocm_net_ib.cc so DMABUF-disabled configurations are respected on the ROCm IB transport.","rocm"],
+["rccl","9a443f3","Adds a check to respect the user disabling DMABUF, falling back to non-DMA-BUF memory import for GPU buffers on ROCm.","rocm"],
+["rccl","cd745b1","[DEVICE] Switches topology/health queries from rocm-smi to amd-smi for ROCm device detection.","rocm"],
+["rccl","fa366ac","Fixes a bug in the bfloat16 reduce kernel for ROCm >= 6.0 (HIP bf16 intrinsic change), correcting all-reduce numerics on AMD.","rocm"],
+["rccl","27648b0","Adds GPUDirect Async (GDA) support for AllToAll via rocSHMEM integration, a ROCm-native device-initiated communication path.","rocm"],
+["rccl","d0d00c3","Adds a P2P-policy check for the ROCm IB transport so peer-to-peer fallback is honored.","rocm"],
+["rccl","e905d52","Fixes unit-test hangs and failures for Navi3X/MI308X ROCm RCCL builds.","rocm"],
+["rccl","9545ae0","Enables and tunes the LL (low-latency) protocol for Navi4 (RDNA4 / gfx12), bringing RCCL latency-optimal kernels to AMD consumer GPUs.","rocm"],
+["rccl","f756aa9","gfx950 (MI355X): restricts maxChannels to 48 for multi-node collectives, fixing a channel over-allocation performance problem.","rocm"],
+["rccl","6f62165","Enables virtual-device support (minimal changes) so RCCL can operate on AMD vGPU/sliced devices.","rocm"],
+["rccl","9f4651f","Adds support for AMD AINIC in the RCCL default internal network plugin, wiring AMD's AI NIC into the ROCm transport layer.","rocm"],
+["rccl","dea50b5","Bugfix: fixes an out-of-bounds access in the tuning correction-factor tables.","rocm"],
+["rccl","f0e7e87","Adds a tuning conf that reduces compute units for AllReduce/AllGather/ReduceScatter when fewer GPUs per node than SMs are available.","rocm"],
+["rccl","596567f","Keeps the P2P self-copy for batched operations to prevent a hang when more than 32*N operations are batched — an AMD P2B/CE hang fix.","rocm"],
+["rccl","7c1049d","Removes node-count and threshold restrictions from P2P batching so ROCm copy-engine batching applies more broadly.","rocm"],
+["rccl","5787c96","Adds a fix for WarpSpeed auto mode (AMD adaptive bandwidth control) in transport tuning.","rocm"],
+["rccl","cc6e259","Fixes the RCCL test suite to use hip_bf16.h instead of hip_bfloat16.h for the __bf16 intrinsic on newer ROCm.","rocm"],
+["rccl","11e0f44","Fixes a broken build caused by the ncclCudaCalloc (device allocation wrapper) change.","rocm"],
+["rccl","4a32ec2","Fixes potential segfaults from use-after-failed-malloc in the allocation paths.","rocm"]
+]

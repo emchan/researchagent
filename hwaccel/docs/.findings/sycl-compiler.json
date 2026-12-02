@@ -1,0 +1,18 @@
+[
+["sycl-compiler","9cb6520984","Adds urUSMGetHandleForAddressRangeExp, a Unified Structured Memory (USM) API for obtaining handles for address ranges, enabling host-device unified-memory management.","sycl"],
+["sycl-compiler","7ef4d465d8","Adds handler counterparts to the queue USM API, extending Unified Structured Memory allocation through SYCL handlers.","sycl"],
+["sycl-compiler","625f560df1","Fixes a lifetime race by waiting for USM users before freeing allocations, ensuring safe unified-memory reuse.","sycl"],
+["sycl-compiler","deba765ba2","Implements KHR properties for USM, exposing Unified Structured Memory characteristics via the KHR extension API.","sycl"],
+["sycl-compiler","95ed219971","Adds a scheduler-bypass path for the handler overloads of async alloc/free, improving async allocation latency.","sycl"],
+["sycl-compiler","763da34694","Avoids a per-allocation UR query in the asynchronous allocation path, reducing overhead on Intel GPUs.","sycl"],
+["sycl-compiler","16fff99e15","Adds handler-less shortcuts for async alloc/free queue operations, cutting launch overhead.","sycl"],
+["sycl-compiler","862a847e07","Documents the 'programmatic dependent launch' specification, the SYCL foundation for recorded command graphs (the non-CUDA analog of CUDA Graphs).","sycl"],
+["sycl-compiler","51b7323ddc","Returns the recorded graph from unjoined forks in Level Zero v2, fixing graph-record/replay on Intel GPU runtimes.","sycl"],
+["sycl-compiler","74eda9c0f2","Preserves reusable events during graph capture so replayed command graphs keep their event dependencies.","sycl"],
+["sycl-compiler","f846338217","Fixes a host accessor deadlock on the scheduler graph lock, a correctness bug in graph scheduling.","sycl"],
+["sycl-compiler","c3c5d6383b","Removes tf32 support from Joint Matrix (AMX) because the hardware (AMX-TF32) removed it, keeping SYCL AMX behavior in sync with the silicon.","amx"],
+["sycl-compiler","93d48619f1","Adds FP8 and FP4 support for the Joint Matrix (AMX) on Crescent Island (CRI), extending low-precision matrix compute.","amx"],
+["sycl-compiler","9a9abb8b32","Fixes VNNI operand load offsets in the MLIR x86 backend, correcting AMX VNNI (vectorized NN) instruction lowering.","amx"],
+["sycl-compiler","8b5d6f78ef","Fixes CUDA specialization-constant materialization on Windows, a CUDA backend bug.","cuda"],
+["sycl-compiler","3dfba27109","Fixes dropped device code for Intel GPUs when the OffloadArch was missing, a critical Intel-GPU compilation bug.","sycl"]
+]

@@ -1,0 +1,23 @@
+[
+["diffusers","a4f308287","ROCm: copies strided K/V tensors before native SDPA on gfx1100 when they exceed the L2 cache, fixing an AMD attention performance/correctness issue.","rocm"],
+["diffusers","a05aefa8b","Adds the aiter_sage_hub attention backend for AMD RDNA4 (gfx1201), routing SAGE quantized attention through AITER on Radeon.","rocm"],
+["diffusers","8222302f0","ROCm: uses the kernels-community/aiter-flash-attn-ck Hub kernel for FlashAttention on AMD, dropping the direct aiter build dependency.","rocm"],
+["diffusers","40e551a43","Docs: rewrites the AWS Trainium guide for native TorchNeuron support instead of Optimum-Neuron.","neuron"],
+["diffusers","411398432","Refactor: drops the Neuron-specific RoPE path in Qwen Image now that native Neuron handles it.","neuron"],
+["diffusers","7d2e86a85","Core: supports tensor parallelism for model inference on CUDA and Neuron, adding Trainium to the TP backends.","neuron"],
+["diffusers","1d5d056ec","TPU: adds the TorchTPU backend integration covering eager, torch.compile and tensor parallel execution.","tpu"],
+["diffusers","1e004eb6e","XPU: tensor parallelism now works on Intel GPUs.","xpu"],
+["diffusers","bb56997d4","Bugfix: fixes an AuraFlow model-parallelism device mismatch and updates XPU IP-Adapter expectations.","xpu"],
+["diffusers","8ee10d853","Enables TorchAO int4 weight-only quantization tests on XPU, validating the Intel GPU quantized path.","xpu"],
+["diffusers","7536f647e","Relaxes test criteria for Intel XPU devices, tracking SYCL numerical differences.","xpu"],
+["diffusers","e97a1ad2a","Enables BitsAndBytes quantization on MPS (Apple GPU), allowing 4-bit inference on Apple Silicon.","metal"],
+["diffusers","01a56927f","Computes RoPE in float32 for MPS/NPU compatibility, fixing devices without bf16 RoPE support.","metal"],
+["diffusers","74b5fed43","Bugfix: fixes MPS compatibility in get_1d_sincos_pos_embed_from_grid on Apple GPUs.","metal"],
+["diffusers","cc8644b44","Bugfix: fixes Ascend NPU RMSNorm and fused-attention mask shapes.","npu"],
+["diffusers","a3e0b8ec2","Synchronizes the compute stream before offloading weights to disk, fixing a race in the model offload path (host<->device staging).","cuda"],
+["diffusers","cae82a769","Supports group offloading under auto offloading, letting module groups be staged to CPU/NVMe memory automatically.","cuda"],
+["diffusers","644aa884c","Hooks: supports generic wrapper subclass tensors in group offloading, so offloaded weights survive tensor wrappers.","cuda"],
+["diffusers","80c7ed262","Bugfix: fixes flash/sage varlen preparation under torch.compile with dynamic shapes, avoiding recompiles/graph breaks.","cuda"],
+["diffusers","74fb49b55","Prefers the latest flash-attn 2 build when resolving the attention kernel.","cuda"],
+["diffusers","937bf6e04","Bugfix: fixes the PriorTransformer group-offloading bug where offloaded modules were never moved back to the device.","cuda"]
+]

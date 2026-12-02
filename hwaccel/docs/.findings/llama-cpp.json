@@ -1,0 +1,18 @@
+[
+["llama-cpp","779b413a6","Vulkan backend: adds FP8 and scaled-matmul support, extending low-precision inference on the Vulkan backend.","vulkan"],
+["llama-cpp","3e23348af","Vulkan backend: improves CONV_2D/CONV_3D kernel performance.","vulkan"],
+["llama-cpp","2f94007cc","Vulkan backend: fuses verify tokens and GQA heads into a single flash-attention row tile, reducing work-group overhead.","vulkan"],
+["llama-cpp","8d0323c85","Vulkan backend: fixes handling when ADD_ID has more tokens than maxComputeWorkGroupCount[1], preventing out-of-range dispatch.","vulkan"],
+["llama-cpp","57d0c6217","Metal backend: avoids a second pipeline-cache lookup, reducing pipeline setup cost on Apple GPUs.","metal"],
+["llama-cpp","9fde456d3","Metal backend: uses one thread per row for soft_max and sum_rows on short rows, improving warp utilization.","metal"],
+["llama-cpp","63e22253b","WebGPU backend: speeds up flash-attention prefill.","webgpu"],
+["llama-cpp","81a22ceb7","WebGPU backend: sizes the mat-vec workgroup by row length for better occupancy.","webgpu"],
+["llama-cpp","abeb9e7bd","OpenCL backend: adds scaled-matmul support, enabling quantized inference on the OpenCL backend.","opencl"],
+["llama-cpp","e89795bf7","SYCL backend: adds GDN (Gated Delta Networks) Replay support.","sycl"],
+["llama-cpp","9bb00f98c","SYCL backend: fixes batched f16 mul_mat with broadcast batches and strided src1, a correctness/stride bug.","sycl"],
+["llama-cpp","bf062c601","SYCL backend: converts f32 to f8_e4m3 without frexpf in device code, improving sub-byte quantization performance.","sycl"],
+["llama-cpp","84250b88e","HIP (ROCm) backend: fixes a CU_CHECK macro-shadowing bug that caused an infinite loop with VMM.","rocm"],
+["llama-cpp","b80ec40d0","HIP (ROCm) backend: adds GCN/HIP sparse flash-attention.","rocm"],
+["llama-cpp","713fee7fb","Adds budgeting of graph nodes for KV-cache rotation in the CUDA graph scheduler.","cuda"],
+["llama-cpp","019951ec4","CUDA backend: uses one thread per row for soft_max and sum_rows on short rows.","cuda"]
+]

@@ -1,0 +1,6 @@
+[
+["megakernels","f1983a8","Initial commit: a whole-model Llama inference megakernel built on ThunderKittens. Implements a persistent on-device kernel with controller/consumer/loader/storer roles and instruction queues (dispatch.py), so the entire transformer forward pass runs as one kernel launch and avoids CUDA launch/sync overhead entirely.","cuda"],
+["megakernels","d94e12c","Allows the GPU target (compute capability) to be set via an environment variable instead of a hard-coded architecture flag, so the megakernel can be built for different GPU generations.","cuda"],
+["megakernels","7726693","Fixes bugs in the llama REPL and the token generator inside the megakernel harness (correctness fixes for the fused decoding loop).","cuda"],
+["megakernels","ff372b1","Improves the differential testing harness that compares megakernel output against reference PyTorch execution, the project's main kernel-correctness check.","cuda"]
+]
