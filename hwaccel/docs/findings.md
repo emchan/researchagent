@@ -23,7 +23,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `1cd9e7dea030ec04bb2b68b4ca6c170b70f6ac2b`
 - **Author / Date:** Luo Yu (2026-08-11)
-- **File:** `.gitignore`
+- **File:** `examples/06_bmg_flash_attention/06_xe_fmha_fwd_lse.cpp`
 - **Backend:** `sycl`
 - **Notes:** Adds log-sum-exp (LSE) output to the Flash Memory-Efficient Attention (FMHA) forward kernel, enabling correct softmax recombination across chunks.
 
@@ -127,7 +127,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `f69bcdfb8f14f6730a0832d3880f8203d8400436`
 - **Author / Date:** Vidya Galli (2026-03-23)
-- **File:** `CMakeLists.txt`
+- **File:** `python/cutlass_library/generator.py`
 - **Backend:** `sycl`
 - **Notes:** Adds support for the Intel Arc Battle-Mage G31 GPU (Xe2 architecture), a new non-CUDA hardware target.
 
@@ -143,7 +143,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `d54352dffe8daab532abd88fc6ab0e9c9fbc6d62`
 - **Author / Date:** Anup Renikunta (2026-07-09)
-- **File:** `CHANGELOG-SYCL.md`
+- **File:** `include/cute/arch/mma_xe.hpp`
 - **Backend:** `sycl`
 - **Notes:** Brings in Crescent Island (CRI, Xe3p) code, extending support to the next Intel GPU generation.
 
@@ -239,7 +239,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `c3c5d6383b739c94a04ee399658a9b1d2d24a0b4`
 - **Author / Date:** Dounia Khaldi (2026-11-30)
-- **File:** `sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc`
+- **File:** `sycl/source/detail/device_impl.hpp`
 - **Backend:** `amx`
 - **Notes:** Removes tf32 support from Joint Matrix (AMX) because the hardware (AMX-TF32) removed it, keeping SYCL AMX behavior in sync with the silicon.
 
@@ -335,7 +335,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `abeb9e7bd70271d0ac9d48f542376a71863fd147`
 - **Author / Date:** lhez (2026-11-30)
-- **File:** `docs/backend/OPENCL.md`
+- **File:** `ggml/src/ggml-opencl/kernels/mul.cl`
 - **Backend:** `opencl`
 - **Notes:** OpenCL backend: adds scaled-matmul support, enabling quantized inference on the OpenCL backend.
 
@@ -376,8 +376,8 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Commit:** `b80ec40d090c71399d9eb42eed17f4575ddef97c`
 - **Author / Date:** Pascal (2026-11-29)
 - **File:** `ggml/src/ggml-webgpu/ggml-webgpu-shader-lib.hpp`
-- **Backend:** `rocm`
-- **Notes:** HIP (ROCm) backend: adds GCN/HIP sparse flash-attention.
+- **Backend:** `webgpu`
+- **Notes:** WebGPU backend: applies the tensor weight scale in MUL_MAT and MUL_MAT_ID, fixing quantized matmul and MoE token-scaling results on the WebGPU backend.
 
 ## 48. llama-cpp — llama : budget graph nodes for KV cache rotation (#33382)
 
@@ -423,7 +423,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `5874c1424db542293276cdaeb21f8de9febabd60`
 - **Author / Date:** Fabio Riccardi (2020-09-10)
-- **File:** `tensorflow/lite/delegates/gpu/BUILD`
+- **File:** `tensorflow/lite/delegates/gpu/delegate.h`
 - **Backend:** `vulkan`
 - **Notes:** Adds experimental Vulkan support to the TFLite delegate, enabling GPU delegation on Vulkan 1.1+ devices.
 
@@ -447,7 +447,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `25a06bc503c7d07ffc5480ac107e3c8681937971`
 - **Author / Date:** A. Unique TensorFlower (2020-01-09)
-- **File:** `tensorflow/lite/delegates/gpu/BUILD`
+- **File:** `tensorflow/lite/delegates/gpu/api.h`
 - **Backend:** `vulkan`
 - **Notes:** Adds Vulkan memory objects to the TfLite GPU API for managing device-visible memory on Vulkan.
 
@@ -463,7 +463,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `4ab9ec07a488972770e4d8000b7d4fd3fbded708`
 - **Author / Date:** Milica Makevic (2026-11-26)
-- **File:** `third_party/xla/xla/backends/gpu/codegen/triton/BUILD`
+- **File:** `third_party/xla/xla/backends/gpu/codegen/triton/support.cc`
 - **Backend:** `rocm`
 - **Notes:** Enables and fixes Triton tests on ROCm, improving Triton codegen portability to AMD GPUs.
 
@@ -471,7 +471,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `033acd431187b02711426f1275831e52754d7754`
 - **Author / Date:** Maxime France-Pillois (2026-11-19)
-- **File:** `third_party/xla/xla/stream_executor/rocm/BUILD`
+- **File:** `third_party/xla/xla/stream_executor/rocm/rocm_vmm_allocator.h`
 - **Backend:** `rocm`
 - **Notes:** Requests exportable (POSIX fd) handles for VMM (virtual memory manager) allocations on ROCm, enabling host-device memory sharing/export.
 
@@ -519,7 +519,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `ff4121e6acc9306206589440bbf068ba9c54ad2e`
 - **Author / Date:** Sohaib Iftikhar (2026-11-25)
-- **File:** `third_party/xla/xla/backends/gpu/codegen/triton/BUILD`
+- **File:** `third_party/xla/xla/backends/gpu/codegen/triton/collective_emitter.cc`
 - **Backend:** `triton`
 - **Notes:** Emits two-shot Triton AllGather into symmetric peer output buffers, optimizing collective communication codegen.
 
@@ -543,7 +543,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `491cd4a15dd925d9085ed978e60b71aeb1f45cc3`
 - **Author / Date:** Nhat Le (2026-11-30)
-- **File:** `third_party/xla/third_party/oneccl/load_plugin.patch`
+- **File:** `third_party/xla/third_party/oneccl/workspace.bzl`
 - **Backend:** `oneapi`
 - **Notes:** Upgrades the oneAPI backend to oneCCL 2022.2.0 for Intel XPU collective communication.
 
@@ -551,7 +551,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `281d38c5ecdb74f1d6778c0ffef640cde8ccee28`
 - **Author / Date:** Akhil Goel (2026-11-25)
-- **File:** `third_party/xla/third_party/triton/intel_xpu/intel_build.patch`
+- **File:** `third_party/xla/third_party/triton/intel_xpu/workspace.bzl`
 - **Backend:** `oneapi`
 - **Notes:** Aligns the XPU Triton hook with upstream Triton for the oneAPI backend, improving Intel-GPU Triton codegen.
 
@@ -575,7 +575,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `6a5919ceca099063113eed446293b3201a897ef8`
 - **Author / Date:** Justin Stoecker (2024-04-30)
-- **File:** `DxDispatch/CMakeLists.txt`
+- **File:** `DxDispatch/src/dxdispatch/Device.h`
 - **Backend:** `dml`
 - **Notes:** DxDispatch now allocates DML buffers from custom L0/WRITE_COMBINE heaps by default when D3D12_FEATURE_ARCHITECTURE1 reports UMA && CacheCoherentUMA, so Upload memcpys straight into the mapped buffer and Download maps it directly instead of using staging upload/readback copies; adds --disable_custom_heaps and checks ComputeOnlyCustomHeapSupported for CORE/GENERIC feature-level adapters.
 
@@ -583,7 +583,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `8baf9fd3c1cfe11f389d4b6fae61f077b5ed0da7`
 - **Author / Date:** Bryan B (2021-11-12)
-- **File:** `.gitmodules`
+- **File:** `Python/src/util.h`
 - **Backend:** `dml`
 - **Notes:** Replaces raw CreateCommittedResource paths in the Python DML device with gpgmm::d3d12::ResourceAllocator + ResidencyManager, feeding D3D12_FEATURE_DATA_ARCHITECTURE.IsUMA and ResourceHeapTier into ALLOCATOR_DESC and wrapping every ExecuteCommandLists in a ResidencySet for fast suballocation/residency (authored by an Intel engineer).
 
@@ -631,7 +631,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `61a1a5085aa24b857841ffd99ca4af3003ca5561`
 - **Author / Date:** Christian Larson (2024-07-12)
-- **File:** `DxDispatch/doc/Guide.md`
+- **File:** `DxDispatch/src/model/Model.h`
 - **Backend:** `dml`
 - **Notes:** Teaches DxDispatch DmlDispatchable to build a DML_GRAPH_DESC around a single operator node and call IDMLDevice1::CompileGraph instead of CompileOperator (new DmlCompileType model option), including the required difference that optional unbound tensors must be omitted from the graph rather than bound as DML_BINDING_TYPE_NONE.
 
@@ -639,7 +639,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `32e3d12955588c18c2365919f9233b6de9c7d5e2`
 - **Author / Date:** Bereket Nigussie (2024-08-20)
-- **File:** `DxDispatch/CMakeLists.txt`
+- **File:** `DxDispatch/src/model/Model.h`
 - **Backend:** `dml`
 - **Notes:** Adds a DmlSerialized dispatchable to DxDispatch that deserializes a flatbuffer DML graph (DML 1.14.2 serialization helpers + flatbuffers dependency) into an IDMLCompiledOperator, letting serialized/precompiled graphs be dispatched without rebuilding operator descs in JSON.
 
@@ -647,7 +647,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `1c3ade672811471453dccc796c8c39eaeead76ae`
 - **Author / Date:** Justin Stoecker (2024-05-01)
-- **File:** `DxDispatch/CMakeLists.txt`
+- **File:** `DxDispatch/src/dxdispatch/Device.cpp`
 - **Backend:** `dml`
 - **Notes:** Fixes DxDispatch's debug-layer callback, which passed the callback context instead of the message string to fmt::format and passed nullptr as the callback context (so no output was ever logged); now passes the logger and filters D3D12_MESSAGE_ID_META_COMMAND_UNSUPPORTED_PARAMS because DML internally probes unsupported metacommands.
 
@@ -671,7 +671,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `ac9f01c2cd69dcc5d05879c8f91b3ba11d657756`
 - **Author / Date:** Christian Larson (2023-10-19)
-- **File:** `DxDispatch/CMakeLists.txt`
+- **File:** `DxDispatch/src/model/Model.h`
 - **Backend:** `dml`
 - **Notes:** Adds deferred binding plus DxCore adapter support to DxDispatch: buffers marked useDeferredBinding have their size/shape resolved only after execution (DML deferred resource allocation), and command-list type is chosen dynamically from DxCoreAdapterFeatures instead of hardcoded, with zero-size buffers skipped.
 
@@ -679,7 +679,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `da3abe62d6e22084d24a291389011991af3444b8`
 - **Author / Date:** Sheil Kumar (2024-03-14)
-- **File:** `Samples/DirectMLNpuInference/DirectMLNpuInference.sln`
+- **File:** `Samples/DirectMLNpuInference/pch.h`
 - **Backend:** `dml`
 - **Notes:** New DirectMLNpuInference sample enumerating NPUs via DXCore (DXCore.dll factory, DXCORE_ADAPTER_ATTRIBUTE_D3D12_CORE_COMPUTE filter excluding GRAPHICS adapters), then creates the D3D12/DML device and runs mobilenetv2-7-fp16 on it.
 
@@ -695,7 +695,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `94fafe580e31ad6b3a83b343205b5ddfcae08745`
 - **Author / Date:** Zu-shi (2024-10-22)
-- **File:** `README.md`
+- **File:** `Samples/DirectMLNpuInference/main.cpp`
 - **Backend:** `dml`
 - **Notes:** Reworks NPU sample device creation to enumerate via CreateAdapterList(DXCORE_ADAPTER_ATTRIBUTE_D3D12_GENERIC_ML) with required/disallowed adapter-attribute filtering, drops to D3D_FEATURE_LEVEL_1_0_GENERIC when needed, creates the device under COMPUTE if no CORE adapter exists, and was tested on Intel NPU hardware.
 
@@ -711,7 +711,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `70b0af99726df3b3819a2b4bb4f400bc7b43b1d7`
 - **Author / Date:** Justin Stoecker (2023-04-19)
-- **File:** `DxDispatch/CMakeLists.txt`
+- **File:** `DxDispatch/src/dxdispatch/Device.h`
 - **Backend:** `dml`
 - **Notes:** Adds a --clear_shader_caches option to DxDispatch that calls ID3D12Device::ShaderCacheControl(D3D12_SHADER_CACHE_CONTROL_FLAG_CLEAR) for IMPLICIT_D3D_CACHE_FOR_DRIVER, IMPLICIT_D3D_CONVERSIONS, IMPLICIT_DRIVER_MANAGED and APPLICATION_MANAGED caches, for reproducible DML shader-compilation perf measurements.
 
@@ -807,7 +807,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9325a57c42d17e3b378e10b381d29d1cfc76c52e`
 - **Author / Date:** ethanwee1 (2026-11-24)
-- **File:** `.ci/pytorch/test.sh`
+- **File:** `test/cpp/aoti_abi_check/cuda/test_rocm_packed_atomic.cu`
 - **Backend:** `rocm`
 - **Notes:** ROCm: replaces deprecated HIP atomics and hipcub::Equality usages, a correctness/portability bug fix for newer ROCm toolchains.
 
@@ -887,7 +887,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `c38c89461d5ce653e9cd8d4a572f720b91a0bbe5`
 - **Author / Date:** Nikita Shulga (2026-11-05)
-- **File:** `.ci/pytorch/macos-build.sh`
+- **File:** `CMakeLists.txt`
 - **Backend:** `cpu`
 - **Notes:** Build: oneDNN is now built by default on AArch64, enabling ARM64 CPU acceleration (and AMX/SME-capable kernels) by default.
 
@@ -935,7 +935,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `84d2ed18688c3f7f2ef55d16e051b7c594f39889`
 - **Author / Date:** Bin Bao (2026-11-13)
-- **File:** `test/cpp/shim/CMakeLists.txt`
+- **File:** `test/cpp/shim/test_cudagraph_manager.cpp`
 - **Backend:** `cuda`
 - **Notes:** AOTInductor: adds a CUDA graph manager to the AOTI runtime, so ahead-of-time-compiled models execute via CUDA-graph replay instead of per-op launches.
 
@@ -943,7 +943,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `53b8994d96ad5081f9884d5537a52f951015d6fe`
 - **Author / Date:** Bin Bao (2026-11-13)
-- **File:** `docs/source/user_guide/torch_compiler/torch.compiler_aot_inductor.md`
+- **File:** `torch/csrc/inductor/aoti_runner/model_container_runner_cuda.h`
 - **Backend:** `cuda`
 - **Notes:** AOTInductor: adds a C API to run models as CUDA graphs, exposing graph replay to out-of-process AOTI runtimes.
 
@@ -983,7 +983,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `230caf912236d43581f7b6296f73a21733df55f3`
 - **Author / Date:** Frank Lin (2026-07-07)
-- **File:** `.lintrunner.toml`
+- **File:** `test/test_cuda.py`
 - **Backend:** `cuda`
 - **Notes:** cudaMallocAsync: trims the pool and retries once before raising OOM, a reliability fix for stream-ordered allocation pressure.
 
@@ -1207,7 +1207,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `dbec96b35c83b97e240b2b3e6932e58b47e569f6`
 - **Author / Date:** big_yellow_duck (2026-11-29)
-- **File:** `CMakeLists.txt`
+- **File:** `csrc/attention/octave_rdna4/kernels.h`
 - **Backend:** `rocm`
 - **Notes:** ROCm: enables Octave KV cache on RDNA4 using native HIP kernels, bringing the AMD attention/KV path to consumer/workstation Radeon silicon.
 
@@ -1239,7 +1239,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `649a7d505d5417180507bea007bc969e231d2c09`
 - **Author / Date:** rasmith (2026-11-27)
-- **File:** `.buildkite/ci_config_rocm.yaml`
+- **File:** `tools/vllm-rocm/therock_wheels.py`
 - **Backend:** `rocm`
 - **Notes:** ROCm: bumps the ROCm base to 10.1, MORI to v1.2.4, and fixes amd-smi usage — toolchain/transport upgrade for the AMD platform.
 
@@ -1263,7 +1263,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `356cac99cec394690a4004c0d61bca81aedbd37d`
 - **Author / Date:** nitsingh2 (2026-11-30)
-- **File:** `docs/features/ec_cpu_connector.md`
+- **File:** `vllm/distributed/ec_transfer/ec_connector/cpu/data/moriio.py`
 - **Backend:** `rocm`
 - **Notes:** ROCm: adds the MoRI-IO data transport for the EC CPU connector, an AMD GPU-initiated (WRITE-mode) transfer path for prefix cache on non-NVIDIA.
 
@@ -1279,7 +1279,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `3b0c94e6355458142d481d4a68a56461b00bf1ce`
 - **Author / Date:** Chaojun Zhang (2026-11-25)
-- **File:** `.buildkite/intel_jobs/lora_intel.yaml`
+- **File:** `vllm/model_executor/layers/fused_moe/experts/xpu_moe.py`
 - **Backend:** `xpu`
 - **Notes:** XPU: supports MXFP4 MoE LoRA through XpuFusedMoe hooks, bringing block-scaled FP4 MoE+LoRA to Intel GPUs.
 
@@ -1295,7 +1295,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `d51a5147112a31dfbed08cfa4b774c27c34ce90d`
 - **Author / Date:** liuzhenwei (2026-11-25)
-- **File:** `recipes/models/Google/diffusiongemma-26B-A4B-it.yaml`
+- **File:** `recipes/models/Qwen/Qwen3.5-4B.yaml`
 - **Backend:** `xpu`
 - **Notes:** XPU: enables XPU graph mode (HIP/SYCL-graph analog of CUDA graphs) for six model recipes, validating graph capture on Intel GPUs.
 
@@ -1311,7 +1311,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `765e83ab406f47b0565c4f0bb6f4192dda4cb4d0`
 - **Author / Date:** Chaojun Zhang (2026-11-30)
-- **File:** `docs/features/kv_offloading_usage.md`
+- **File:** `vllm/v1/kv_offload/cpu/spec.py`
 - **Backend:** `xpu`
 - **Notes:** XPU: allows async_init for KV offload on Intel GPUs, overlapping host<->device KV transfers with compute on XPU.
 
@@ -1319,7 +1319,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `e7596371a403903218ded3a9f446981fde5737f5`
 - **Author / Date:** weiyu (2026-01-07)
-- **File:** `docs/design/moe_kernel_features.md`
+- **File:** `vllm/platforms/tpu.py`
 - **Backend:** `tpu`
 - **Notes:** TPU: removes the in-tree torch_xla execution path and switches to the tpu-inference package, re-homing TPU kernels outside vLLM.
 
@@ -1327,7 +1327,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `ba1fcd84a7f1dc907c17bf4ba4fab6762a9f33a1`
 - **Author / Date:** Johnny Yang (2025-11-26)
-- **File:** `requirements/tpu.txt`
+- **File:** `vllm/platforms/tpu.py`
 - **Backend:** `tpu`
 - **Notes:** TPU: adds the tpu_inference platform/backend entry point, the initial Google TPU support in vLLM.
 
@@ -1351,7 +1351,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `cf2e8d036a5dd28a3bde0d831a9794a0b1e036dd`
 - **Author / Date:** Bo Pang (2026-11-18)
-- **File:** `docs/design/plugin_system.md`
+- **File:** `vllm/platforms/cuda.py`
 - **Backend:** `cuda`
 - **Notes:** Refactor: moves the CUDA-graph sizing policy into the Platform abstraction so each backend (CUDA/ROCm/XPU/TPU) can choose its own graph sizes.
 
@@ -1367,7 +1367,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `f8b29fab414884206460fe63b983ca34fc6e3e9b`
 - **Author / Date:** Deepanker Kumeria (2026-11-20)
-- **File:** `docs/design/cuda_graphs_multimodal.md`
+- **File:** `tests/v1/cudagraph/test_encoder_cudagraph.py`
 - **Backend:** `cuda`
 - **Notes:** Perf: adds encoder CUDA graphs for the Qwen3-Omni / Qwen3-ASR audio tower, capturing the vision/audio encoder as a replayable graph.
 
@@ -1383,7 +1383,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `5446e33049e9457a1d86808b4fb69b494654e6d0`
 - **Author / Date:** Effi Ofer (2026-11-26)
-- **File:** `docs/features/kv_offloading_usage.md`
+- **File:** `vllm/v1/kv_offload/factory.py`
 - **Backend:** `cuda`
 - **Notes:** KV offload: adds GDS (GPU Direct Storage) offloading so KV pages move between NVMe and device memory, bypassing the host bounce buffer.
 
@@ -1391,7 +1391,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `b11d81e1eb9dfbba23b3a0a8a5e4473b5e4e6677`
 - **Author / Date:** Isotr0py (2026-12-01)
-- **File:** `docs/features/preload.md`
+- **File:** `vllm/models/qwen4_exp/common/ple.py`
 - **Backend:** `cuda`
 - **Notes:** Fast start: supports data-parallel-shared pinned host tables for Qwen4Exp PLE in the preload daemon, reusing one pinned (cudaHostAlloc) buffer across DP workers.
 
@@ -1487,7 +1487,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `778434af9e3aed9216573cc9b03802cd1f0ca3d9`
 - **Author / Date:** YC Yen-Ching Tseng (2026-12-01)
-- **File:** `.github/workflows/release-docker-amd-rocm10.yml`
+- **File:** `docker/rocm.Dockerfile`
 - **Backend:** `rocm`
 - **Notes:** AMD infra: builds Triton 3.9 and uTLX for gfx1250 / ROCm 10.10 in the AMD docker image.
 
@@ -1567,7 +1567,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `36dfb751a17e4128c6aa597572104506a6a8d1ee`
 - **Author / Date:** Ma Mingfei (2026-11-30)
-- **File:** `python/sglang/kernels/aot/csrc/cpu/CMakeLists.txt`
+- **File:** `test/registered/cpu/test_moe.py`
 - **Backend:** `cpu`
 - **Notes:** Intel CPU: adds an L2 dequant cache for INT4 GEMM/MoE, optimizes MoE block alignment, and splits MXFP4 kernels for Xeon CPU inference.
 
@@ -1583,7 +1583,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179`
 - **Author / Date:** Xiaoyu Zhang (2026-11-30)
-- **File:** `docs/cookbook/diffusion/HY-Nomas/HY-Nomas.mdx`
+- **File:** `python/sglang/multimodal_gen/runtime/models/dits/nomas_graph.py`
 - **Backend:** `cuda`
 - **Notes:** Perf: replays multi-event Hy-Nomas video generation with Breakable CUDA Graph, capturing denoising loops as replayable graphs.
 
@@ -1591,7 +1591,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `c9baed35b175c59baed6602e26431fa4dc3205c0`
 - **Author / Date:** Liangsheng Yin (2026-11-27)
-- **File:** `docs/docs/references/environment_variables.mdx`
+- **File:** `python/sglang/srt/beam_search/beam_decode_cuda_graph_runner.py`
 - **Backend:** `cuda`
 - **Notes:** Perf: replays all-beam decode batches as CUDA graphs in beam search, removing per-step launch overhead.
 
@@ -1599,7 +1599,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `0f3159a683fec1bd496043c84cfbf33e3b9f2858`
 - **Author / Date:** Ziang Li (2026-11-20)
-- **File:** `docs/docs/advanced_features/breakable_cuda_graph.mdx`
+- **File:** `python/sglang/srt/arg_groups/cuda_graph_hook.py`
 - **Backend:** `cuda`
 - **Notes:** Feature: prefill CUDA graphs for FlashInfer CuTe-DSL MoE and MegaMoE, extending graph capture to prefill-sized batches.
 
@@ -1639,7 +1639,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `6981256ddf312def0b403210c1895592139068a2`
 - **Author / Date:** magaonka-amd (2026-11-23)
-- **File:** `.github/actions/download-jax-rocm-wheels/action.yml`
+- **File:** `ci/run_bazel_test_rocm_rbe.sh`
 - **Backend:** `rocm`
 - **Notes:** ROCm: switches the pinned ROCm CI legs from 10.1 to 10.2, keeping the AMD XLA plugin validated on the current ROCm release.
 
@@ -1679,7 +1679,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `5dfc6388b29f0285fc16f9f62c45e35c12b1b11b`
 - **Author / Date:** kranipa (2026-10-26)
-- **File:** `jax_plugins/oneapi/BUILD.bazel`
+- **File:** `jaxlib/thunky/custom_call.cc`
 - **Backend:** `oneapi`
 - **Notes:** OneAPI: enables Thunky (Intel runtime thunk) integration for the XLA:CPU/XPU oneAPI path from Intel-tensorflow.
 
@@ -1687,7 +1687,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `ba9ab6e696713b2c3571c519fbda8eb8fbcc422e`
 - **Author / Date:** Peter Hawkins (2026-11-24)
-- **File:** `docs/accuracy.md`
+- **File:** `tests/numerics/exp_test.py`
 - **Backend:** `cpu`
 - **Notes:** XLA:CPU: adds vectorized exp2 intrinsics for f32/f64, an SIMD (AVX/NEON) math-kernel optimization on CPU.
 
@@ -1807,7 +1807,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `91694726fef08b260ad72626f3ae5b8f72c81e30`
 - **Author / Date:** Hangsong Gu (2026-10-19)
-- **File:** `README.md`
+- **File:** `op_builder/klxpu/utils.py`
 - **Backend:** `xpu`
 - **Notes:** Adds the KLXPU (Kunlunxin XPU) accelerator backend, a new non-CUDA/NPU device family for DeepSpeed.
 
@@ -1839,7 +1839,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `d8e15da43f9745712d9e935b9266243e29da9f80`
 - **Author / Date:** Ma, Guokai (2026-03-02)
-- **File:** `.github/workflows/xpu-compile.yml`
+- **File:** `op_builder/xpu/builder.py`
 - **Backend:** `ipex`
 - **Notes:** XPU: switches the Intel path to stock PyTorch instead of the Intel Extension for PyTorch (IPEX), removing the IPEX dependency now that upstream covers the ops.
 
@@ -2007,7 +2007,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9ffd1f50a1fe13183d435ff60cb4b92777cc417e`
 - **Author / Date:** drbh (2026-11-24)
-- **File:** `docs/source/en/amd_gpu.md`
+- **File:** `src/transformers/integrations/hub_kernels.py`
 - **Backend:** `rocm`
 - **Notes:** Adds ROCm entries to the hub-kernels mapping so pretrained kernels resolve to AMD-built variants instead of only CUDA wheels.
 
@@ -2015,7 +2015,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `87cccf702171ac658992bd6611f9cb46f70e8ce6`
 - **Author / Date:** Kashif Rasul (2026-11-30)
-- **File:** `docs/source/en/kernel_doc/loading_kernels.md`
+- **File:** `src/transformers/integrations/hub_kernels.py`
 - **Backend:** `rocm`
 - **Notes:** Uses the deformable-attention hub kernel on ROCm, enabling that attention op on AMD GPUs.
 
@@ -2031,7 +2031,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `b76050fd0947af5833a9f89a0d9481d0b88e67ef`
 - **Author / Date:** BADAOUI Abdennacer (2026-11-26)
-- **File:** `.github/workflows/build-docker-images.yml`
+- **File:** `utils/collated_reports.py`
 - **Backend:** `rocm`
 - **Notes:** AMD CI: adds scheduled CI for Strix Halo (gfx1151) APUs on the MI300 job pattern, covering AMD integrated graphics.
 
@@ -2039,7 +2039,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `8f5d1f1a8cf80659f82c2746acc0eb3018b019b2`
 - **Author / Date:** BADAOUI Abdennacer (2026-11-26)
-- **File:** `docker/transformers-pytorch-amd-gpu/Dockerfile`
+- **File:** `tests/models/mistral3/test_modeling_mistral3.py`
 - **Backend:** `rocm`
 - **Notes:** AMD CI: pins the ROCm 10.1 flash-attn wheel so AMD CI uses the correct prebuilt attention kernel.
 
@@ -2127,7 +2127,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `72b487d158496eb0b67977aa1ce93a67e685c777`
 - **Author / Date:** Ilyas Moutawwakil (2026-11-06)
-- **File:** `docs/source/en/exporters.md`
+- **File:** `src/transformers/exporters/exporter_openvino.py`
 - **Backend:** `openvino`
 - **Notes:** OpenVINO exporter: lets OpenVINO fuse attention, RoPE, the KV cache and compressed matmuls, moving kernel fusion into the Intel CPU/NPU runtime.
 
@@ -2191,7 +2191,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `a05aefa8b970765a8366b70537edc6e3a9cb2c93`
 - **Author / Date:** Sylvan Liu (2026-10-29)
-- **File:** `docs/source/en/optimization/attention_backends.md`
+- **File:** `src/diffusers/models/attention_dispatch.py`
 - **Backend:** `rocm`
 - **Notes:** Adds the aiter_sage_hub attention backend for AMD RDNA4 (gfx1201), routing SAGE quantized attention through AITER on Radeon.
 
@@ -2199,7 +2199,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `8222302f0340744fdc71e85362d76f7b8ccd8ae6`
 - **Author / Date:** BADAOUI Abdennacer (2026-08-14)
-- **File:** `docs/source/en/optimization/attention_backends.md`
+- **File:** `src/diffusers/utils/__init__.py`
 - **Backend:** `rocm`
 - **Notes:** ROCm: uses the kernels-community/aiter-flash-attn-ck Hub kernel for FlashAttention on AMD, dropping the direct aiter build dependency.
 
@@ -2223,7 +2223,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `7d2e86a85a372df75ee2ccefe84e5a44cfc60429`
 - **Author / Date:** Jingya HUANG (2026-08-19)
-- **File:** `docs/source/en/api/parallel.md`
+- **File:** `src/diffusers/hooks/tensor_parallel_neuron.py`
 - **Backend:** `neuron`
 - **Notes:** Core: supports tensor parallelism for model inference on CUDA and Neuron, adding Trainium to the TP backends.
 
@@ -2231,7 +2231,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `1d5d056ecff3a8c1d887a7dd1aa66ca4a0323458`
 - **Author / Date:** Jingya HUANG (2026-10-09)
-- **File:** `docs/source/en/_toctree.yml`
+- **File:** `src/diffusers/utils/__init__.py`
 - **Backend:** `tpu`
 - **Notes:** TPU: adds the TorchTPU backend integration covering eager, torch.compile and tensor parallel execution.
 
@@ -2359,7 +2359,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `e07acc7f68c6271ce675010ec607cca9449635c0`
 - **Author / Date:** Mohit Sharma (2025-01-15)
-- **File:** `Dockerfile_amd`
+- **File:** `server/text_generation_server/layers/attention/rocm.py`
 - **Backend:** `rocm`
 - **Notes:** Enables FP8 per-tensor scales and integrates the Marlin/MoE kernel repo for ROCm, porting quantized GEMM kernels to AMD.
 
@@ -2367,7 +2367,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `880ab9c2f344fe6b97e35dbf5bfbafc0a8736cb9`
 - **Author / Date:** Mohit Sharma (2025-01-13)
-- **File:** `server/Makefile-flash-att-v2`
+- **File:** `server/text_generation_server/layers/attention/rocm.py`
 - **Backend:** `rocm`
 - **Notes:** Adds the flash-decoding kernel for ROCm, an AMD-native decode attention implementation.
 
@@ -2375,7 +2375,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `8f66d323d038dcac93d5f73f47cb44ab1da2ce17`
 - **Author / Date:** Mohit Sharma (2024-12-18)
-- **File:** `Dockerfile_amd`
+- **File:** `server/text_generation_server/layers/attention/rocm.py`
 - **Backend:** `rocm`
 - **Notes:** Updates the vLLM kernels package for ROCm, keeping the AMD attention/quantization kernels in sync.
 
@@ -2415,7 +2415,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `6a2fa8354072155ffeda4ccd67171b373fdea028`
 - **Author / Date:** Wang, Yi (2025-08-19)
-- **File:** `Dockerfile_intel`
+- **File:** `server/text_generation_server/utils/dist.py`
 - **Backend:** `xpu`
 - **Notes:** Adds XCCL (Intel's oneCCL-based collective) support for the XPU backend, replacing NCCL on Intel GPUs.
 
@@ -2447,7 +2447,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `0b3e3db043e0373f97efe893218bada171708889`
 - **Author / Date:** Wang, Yi (2025-03-17)
-- **File:** `Dockerfile_intel`
+- **File:** `server/text_generation_server/utils/import_utils.py`
 - **Backend:** `xpu`
 - **Notes:** Updates the XPU stack to torch 2.6 for Intel GPU support.
 
@@ -2463,7 +2463,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `885144166f8e73d34e61d49147518f2755458d46`
 - **Author / Date:** Wang, Yi (2025-01-17)
-- **File:** `Dockerfile_intel`
+- **File:** `launcher/src/main.rs`
 - **Backend:** `xpu`
 - **Notes:** Adds the flash-decoding kernel, prefill chunking and prefix caching for Intel CPU/XPU.
 
@@ -2487,7 +2487,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `51a0b9d11c27b4a80c185d7f8333c0a63f54f6fd`
 - **Author / Date:** Wang, Yi (2025-05-06)
-- **File:** `Dockerfile_intel`
+- **File:** `server/text_generation_server/layers/attention/ipex.py`
 - **Backend:** `ipex`
 - **Notes:** IPEX: supports FP8 KV cache, softcap and sliding-window attention through the Intel Extension for PyTorch.
 
@@ -2495,7 +2495,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `d62c941c563c5aa31d178c5b6f60caf898ec085e`
 - **Author / Date:** Wang, Yi (2025-04-14)
-- **File:** `Dockerfile_gaudi`
+- **File:** `backends/gaudi/server/text_generation_server/cli.py`
 - **Backend:** `hpu`
 - **Notes:** Gaudi: cleans CUDA/ROCm code out of the HPU backend and enables flat_hpu, making the Habana path independent of CUDA sources.
 
@@ -2503,7 +2503,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `ebb26f0ccd8eb8a9d2defa7ba8acbd6c1d3401ae`
 - **Author / Date:** Wang, Yi (2025-07-07)
-- **File:** `Dockerfile_gaudi`
+- **File:** `backends/gaudi/server/text_generation_server/layers/moe/fp8.py`
 - **Backend:** `hpu`
 - **Notes:** Gaudi: adds DeepSeek-V2 MLA and expert parallelism for the unquantized MoE on HPU.
 
@@ -2527,7 +2527,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `8801ba12cffcb57cd8a6f4af6a343059a1a92353`
 - **Author / Date:** Alvaro Moran (2025-08-26)
-- **File:** `Dockerfile.neuron`
+- **File:** `integration-tests/neuron/test_generate.py`
 - **Backend:** `neuron`
 - **Notes:** Bumps Optimum-Neuron to 0.3.0 for AWS Trainium support.
 
@@ -2535,7 +2535,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `238fbd4d5054a8fa9f98e01ebbb8c33b73c0034f`
 - **Author / Date:** David Corvoysier (2025-06-19)
-- **File:** `Cargo.lock`
+- **File:** `backends/neuron/server/text_generation_server/generator.py`
 - **Backend:** `neuron`
 - **Notes:** Neuron backend fix plus a patch release, correcting Trainium inference behavior.
 
@@ -2551,7 +2551,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `84ab88d84343fabef2baa89885e9efb55907f75e`
 - **Author / Date:** Daniël de Kok (2025-04-17)
-- **File:** `integration-tests/models/__snapshots__/test_flash_gemma3/test_flash_gemma3.json`
+- **File:** `server/text_generation_server/models/flash_causal_lm.py`
 - **Backend:** `cuda`
 - **Notes:** Supports FlashInfer for Gemma 3 prefill, using FlashInfer kernels on CUDA.
 
@@ -2575,7 +2575,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `baf5eb1f07052c969b78dab9a31e74a167f6fcbf`
 - **Author / Date:** Qianfeng (2025-07-10)
-- **File:** `setup.py`
+- **File:** `xformers/csrc/attention/hip_fmha/ck_fmha_util.h`
 - **Backend:** `rocm`
 - **Notes:** Merges recent upstream changes from the ROCm/xformers fork into the AMD-supported code paths.
 
@@ -2583,7 +2583,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `528e5ae2d344b76b5119acc227ea7fac93bb49d4`
 - **Author / Date:** Qianfeng (2025-03-06)
-- **File:** `.github/workflows/wheels.yml`
+- **File:** `xformers/csrc/attention/hip_fmha/generate_instances.py`
 - **Backend:** `rocm`
 - **Notes:** Merges further changes from ROCm xformers (Qianfeng), keeping the AMD memory-efficient attention kernel in sync.
 
@@ -2607,7 +2607,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `5d4b92a5e5a9c6c6d4878283f47d82e17995b468`
 - **Author / Date:** dan_the_3rd (2025-08-14)
-- **File:** `.github/workflows/wheels.yml`
+- **File:** `README.md`
 - **Backend:** `rocm`
 - **Notes:** Updates the release wheel matrix for ROCm so AMD wheels are published for the current torch/ROCm combinations.
 
@@ -2615,7 +2615,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9a2cd3efb5af132d3b29548d853adf6d86543813`
 - **Author / Date:** Qianfeng (2025-03-20)
-- **File:** `.github/workflows/wheels.yml`
+- **File:** `xformers/csrc/attention/hip_fmha/ck_tiled_fmha_fwd_setting.h`
 - **Backend:** `rocm`
 - **Notes:** [AMD] Adds the qr_ks_vs_whole_k_prefetch software-pipeline to the AMD memory-efficient attention kernel, prefetching the whole K block for better CDNA latency hiding.
 
@@ -2695,7 +2695,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `720adff2b021f6f43957718514f5be3d10e36fb1`
 - **Author / Date:** Luca Wehrstedt (2026-02-13)
-- **File:** `.coveragerc`
+- **File:** `xformers/ops/fmha/flash3.py`
 - **Backend:** `cuda`
 - **Notes:** Stops bundling FlashAttention3 sources, delegating FA3 to the external package.
 
@@ -2703,7 +2703,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `f204359461a275253641a647c4b87290a1be5ffe`
 - **Author / Date:** dan_the_3rd (2025-10-06)
-- **File:** `setup.py`
+- **File:** `xformers/ops/fmha/flash3.py`
 - **Backend:** `cuda`
 - **Notes:** Updates Flash-Attention 3 and adds deterministic mode support.
 
@@ -2751,7 +2751,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `4b0824de43a76027cd615b39d3b4baa724addb7a`
 - **Author / Date:** Jason Huang (2025-02-15)
-- **File:** `README.md`
+- **File:** `sageattention/core.py`
 - **Backend:** `cuda`
 - **Notes:** Adds early SM120 (Blackwell consumer / RTX 50) support to the kernels and build matrix.
 
@@ -2775,7 +2775,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `d847a8fe7b91b947fed7a7106d61b12d5c82759f`
 - **Author / Date:** jason-huang03 (2024-11-17)
-- **File:** `README.md`
+- **File:** `csrc/mma.cuh`
 - **Backend:** `cuda`
 - **Notes:** Adds the QK-INT8 / PV-FP8 and PV-FP16 attention kernels, the core quantized attention implementations.
 
@@ -2799,7 +2799,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `7688d781fa6022649daacf6b9c4ad267c83df6b4`
 - **Author / Date:** xiaomingxu1995 (2025-05-28)
-- **File:** `csrc/qattn/qk_int_sv_f8_cuda_sm89.cu`
+- **File:** `csrc/qattn/qk_int_sv_f8_cuda_sm89.cuh`
 - **Backend:** `cuda`
 - **Notes:** Splits the monolithic kernel into multiple source files to enable parallel compilation of the CUDA kernels.
 
@@ -2847,7 +2847,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `1f7ce2f7cb503473559f3d44d575ae05b1ed8557`
 - **Author / Date:** rocking (2026-07-07)
-- **File:** `README.md`
+- **File:** `csrc/flash_attn_ck/mha_bwd.cpp`
 - **Backend:** `rocm`
 - **Notes:** AMD ROCm: enables the backward pass on RDNA and adopts the CK unified workspace, extending FlashAttention to AMD consumer GPUs.
 
@@ -2855,7 +2855,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9c6d9297e5d43653c2ea5837ed9e0d10f76ed231`
 - **Author / Date:** Michael Melesse (2026-09-22)
-- **File:** `README.md`
+- **File:** `setup.py`
 - **Backend:** `rocm`
 - **Notes:** ROCm: adds the FLASH_ATTENTION_USE_SYSTEM_AITER flag so the build can link a system AITER instead of the submodule.
 
@@ -2863,7 +2863,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `b02b07e1a10238fe12831b80a8937ed59b1353a5`
 - **Author / Date:** Michael Melesse (2026-06-02)
-- **File:** `hopper/setup.py`
+- **File:** `setup.py`
 - **Backend:** `rocm`
 - **Notes:** ROCm: bumps Triton to >=3.6.0 and the aiter submodule for the AMD backend.
 
@@ -3055,7 +3055,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `0ce648f53f9573b398e4f065a0b65e30463e9fac`
 - **Author / Date:** Tyler (2026-06-13)
-- **File:** `include/cutlass/gemm/collective/builders/sm120_array_mma_builder.inl`
+- **File:** `include/cutlass/gemm/collective/collective_mma.hpp`
 - **Backend:** `cuda`
 - **Notes:** SM120: adds a pointer-array TMA collective for tensor/token-scaled FP8 grouped GEMM, enabling paged TMA descriptor arrays for MoE on GeForce Blackwell.
 
@@ -3235,11 +3235,11 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Backend:** `cuda`
 - **Notes:** Bugfix: fixes Windows shared-memory collisions between communicators.
 
-## 405. nccl — Fix Windows Arm64 compilation
+## 405. nccl — fix: avoid Windows crash when NCCL_DEBUG_FILE is set
 
-- **Commit:** `d884e79c78c7e27c79750a63c5ee8e577eb22fa8`
-- **Author / Date:** Jay Skrobola (2026-10-19)
-- **File:** `src/graph/xml.cc`
+- **Commit:** `9d70ea679b722a7503ebb4d51c24bce9c79340ec`
+- **Author / Date:** Unmesh Deodhar (2026-10-15)
+- **File:** `src/debug.cc`
 - **Backend:** `cuda`
 - **Notes:** Bugfix: avoids a Windows crash when NCCL_DEBUG_FILE is set.
 
@@ -3279,7 +3279,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `cd745b1f4b940aadf6c215ccbaa0f4a9a140ed09`
 - **Author / Date:** Nilesh M Negi (2026-01-21)
-- **File:** `CMakeLists.txt`
+- **File:** `src/misc/rocm_smi_wrap.cc`
 - **Backend:** `rocm`
 - **Notes:** [DEVICE] Switches topology/health queries from rocm-smi to amd-smi for ROCm device detection.
 
@@ -3295,7 +3295,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `27648b09008521e7ce2a3defd20152d3cce54c86`
 - **Author / Date:** Nusrat Islam (2026-01-09)
-- **File:** `.gitmodules`
+- **File:** `src/init.cc`
 - **Backend:** `rocm`
 - **Notes:** Adds GPUDirect Async (GDA) support for AllToAll via rocSHMEM integration, a ROCm-native device-initiated communication path.
 
@@ -3343,7 +3343,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9f4651f20fedcae9f57a96d8f5b2b0d65ab1bbcf`
 - **Author / Date:** Karthikeyan Arumugam (2025-12-23)
-- **File:** `CMakeLists.txt`
+- **File:** `src/transport/net_ib_rocm.cc`
 - **Backend:** `rocm`
 - **Notes:** Adds support for AMD AINIC in the RCCL default internal network plugin, wiring AMD's AI NIC into the ROCm transport layer.
 
@@ -3431,7 +3431,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `a8299ca7c2dba3ad89bd74bece42c513df6b0dcb`
 - **Author / Date:** Chenggang Zhao (2025-06-11)
-- **File:** `README.md`
+- **File:** `csrc/kernels/api.cuh`
 - **Backend:** `cuda`
 - **Notes:** Supports CUDA graphs for the intranode normal (NVLink) kernels so fused dispatch/combine replays without per-call launches.
 
@@ -3481,7 +3481,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Author / Date:** liuhe (2025-07-09)
 - **File:** `csrc/kernels/ibgda_device.cuh`
 - **Backend:** `cuda`
-- **Notes:** Corrects the wqe_idx used in the RDMA write work-queue entry, fixing corrupted RDMA writes.
+- **Notes:** Adds DeepEP multi-port, non-bonded IBGDA support so both ports of a dual-port RDMA NIC can be used without link aggregation.
 
 ## 436. deep-ep — Fix the address of dispatch_rdma_recv_count_buffer to avoid cleaning after each change in hidden_size/token_num. (#313)
 
@@ -3671,7 +3671,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9375665b74f8cfd15ae7b093d0b4ec36f4ab4c4f`
 - **Author / Date:** Stuart Sul (2026-05-09)
-- **File:** `kernels/gemm/int8_h100/Makefile`
+- **File:** `kernels/gemm/int8_h100/int8_h100_gemm.cu`
 - **Backend:** `cuda`
 - **Notes:** Adds an SM90 INT8 GEMM kernel.
 
@@ -3679,7 +3679,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `fc6b1e18d91cfe46f99e4af22f00c52101580482`
 - **Author / Date:** Stuart Sul (2026-05-09)
-- **File:** `include/ops/group/mma/base/64x128.impl`
+- **File:** `include/ops/thread/util/util.cuh`
 - **Backend:** `cuda`
 - **Notes:** Adds INT8 support for Hopper wgmma instructions.
 
@@ -3703,7 +3703,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `a08c28aad5aca73bd0268aefefbf9c291b7fbe54`
 - **Author / Date:** Stuart Sul (2026-02-07)
-- **File:** `kernels/gemm/educational_b200/Makefile`
+- **File:** `kernels/gemm/educational_b200/launch.cu`
 - **Backend:** `cuda`
 - **Notes:** Adds an educational Blackwell kernel series (progressive examples of the tcgen05/TMA pipeline).
 
@@ -3711,7 +3711,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `0a78d51e5c57196011120d9d38797fbbc6e7d22a`
 - **Author / Date:** Diego Caballero (2025-12-17)
-- **File:** `CMakeLists.txt`
+- **File:** `test/Dialect/CudaTile/ops.mlir`
 - **Backend:** `cuda`
 - **Notes:** Initial open-source release of CUDA Tile IR 13.1, NVIDIA's tile-level intermediate representation/dialect (built on LLVM/MLIR) for writing GPU kernels without CUDA SIMT code.
 
@@ -3719,7 +3719,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `9d5be8a17a69f2fba2d46a38b8bc635add57af9c`
 - **Author / Date:** Brunno Goldstein (2026-02-23)
-- **File:** `.clang-format`
+- **File:** `lib/Dialect/CudaTile/IR/CudaTile.cpp`
 - **Backend:** `cuda`
 - **Notes:** CUDA Tile IR 13.1.6 release — dialect ops, verifier and Python bindings for tile-level GPU programming.
 
@@ -3727,7 +3727,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `0859212ad19f71133a9b940c05323286cbf28a05`
 - **Author / Date:** Diego Caballero (2026-03-04)
-- **File:** `CMakeLists.txt`
+- **File:** `test/Dialect/CudaTile/ops.mlir`
 - **Backend:** `cuda`
 - **Notes:** CUDA Tile IR 13.2.0 release.
 
@@ -3735,7 +3735,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `2e5ccba66fb3afdba34b26cf358418283027c248`
 - **Author / Date:** Diego Caballero (2026-05-27)
-- **File:** `README.md`
+- **File:** `test/Dialect/CudaTile/ops.mlir`
 - **Backend:** `cuda`
 - **Notes:** CUDA Tile IR 13.3.0 release.
 
@@ -3743,7 +3743,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `7e8e2e68fa219716103824c01f7303367cf7df8d`
 - **Author / Date:** Diego Caballero (2026-09-10)
-- **File:** `CMakeLists.txt`
+- **File:** `test/Dialect/CudaTile/ops.mlir`
 - **Backend:** `cuda`
 - **Notes:** CUDA Tile IR 13.4.0 release.
 
@@ -3751,7 +3751,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `25732e3308abd43c0aa9007a7b3b012598bbcf15`
 - **Author / Date:** Diego Caballero (2026-11-06)
-- **File:** `CMakeLists.txt`
+- **File:** `test/Dialect/CudaTile/ops.mlir`
 - **Backend:** `cuda`
 - **Notes:** CUDA Tile IR 13.5.0 release, the current CUDA-toolkit-aligned version of the tile dialect.
 
@@ -3775,7 +3775,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `2d2039a8d84d9a068cfdd143e8af35965721f704`
 - **Author / Date:** Diego Caballero (2026-02-11)
-- **File:** `cmake/IncludeLLVM.cmake`
+- **File:** `lib/Bytecode/Reader/BytecodeReader.cpp`
 - **Backend:** `cuda`
 - **Notes:** Another upstream-LLVM breaking-commit compatibility fix, showing the dialect's dependence on LLVM/MLIR core APIs.
 
@@ -3783,7 +3783,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `f1983a87325f3175989e7b118d9d7d7918c0a19a`
 - **Author / Date:** Jordan Juravsky (2025-05-27)
-- **File:** `.gitmodules`
+- **File:** `include/noop.cuh`
 - **Backend:** `cuda`
 - **Notes:** Initial commit: a whole-model Llama inference megakernel built on ThunderKittens. Implements a persistent on-device kernel with controller/consumer/loader/storer roles and instruction queues (dispatch.py), so the entire transformer forward pass runs as one kernel launch and avoids CUDA launch/sync overhead entirely.
 
@@ -3855,7 +3855,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `7f2a703ed51ac1f7af07f5e1453b2d3267d37d50`
 - **Author / Date:** Chenggang Zhao (2026-04-17)
-- **File:** `CMakeLists.txt`
+- **File:** `csrc/indexing/main.cu`
 - **Backend:** `cuda`
 - **Notes:** Introduces Mega MoE (a fully fused MoE megakernel) and an FP4 Indexer for the retrieval/attention selection path.
 
@@ -3895,7 +3895,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `891f35adf508bdc46b9becfb4883712d60788dc6`
 - **Author / Date:** yukuai26 (2025-04-21)
-- **File:** `README.md`
+- **File:** `deep_gemm/include/deep_gemm/fp8_gemm.cuh`
 - **Backend:** `cuda`
 - **Notes:** Supports TMA multicast of operand B in m_grouped_gemm_contiguous, reducing DRAM traffic for grouped MoE GEMMs.
 
@@ -3935,7 +3935,7 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 
 - **Commit:** `04278f6dee2a7b9da5d881fa40b24ad27dfac0f6`
 - **Author / Date:** Zhean Xu (2025-05-14)
-- **File:** `README.md`
+- **File:** `deep_gemm/include/deep_gemm/fp8_gemm.cuh`
 - **Backend:** `cuda`
 - **Notes:** Adds weight-gradient (wgrad) kernels for dense and MoE models, extending DeepGEMM beyond forward inference.
 

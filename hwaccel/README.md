@@ -60,9 +60,9 @@ Analyze AI repositories to better understand how AI software projects are optimi
 
    Record exact commit numbers (hashes), authors, and dates.
 
-3. **Catalog kernels.** Create a list of kernels in `docs/kernels.md`, sorted by backend. Compare equivalent kernels across different backends.
+3. **Catalog kernels.** Create a list of kernels in `docs/kernels.md`, sorted by backend. Make a table to compare equivalent kernels across different backends. 
 
-4. **Document findings.** Write findings in `docs/findings-{PROJECT}.md` with one section per optimization, bug, hang, fix, or improvement. Flush this file after each analysis round.
+4. **Document findings.** Write findings in `docs/findings-{PROJECT}.md` with one section per optimization, bug, hang, fix, or improvement. Flush this file after each analysis round. Make a sumary table at the top.
 
 5. **Document authors.** Record authors, the projects they contributed to, their affiliations, languages used, and other relevant details. Save this in `docs/authors.md`.
 
@@ -77,11 +77,13 @@ Analyze AI repositories to better understand how AI software projects are optimi
 
    Populate it as analysis proceeds (one INSERT per finding) so it stays searchable alongside `docs/findings.md`.
 
-7. **Resolve AI dependencies.** For each project, resolve its declared dependency tree (e.g., `pyproject.toml`, `setup.py`, `CMakeLists.txt`, `package.json`, `go.mod`, `conda`/`environment.yml`) and record the AI-related projects in it (e.g., PyTorch, CUDA toolkit, cuDNN, flash-attn, vLLM, Hugging Face packages). Save the per-project dependency resolution in `docs/dependencies.md`, one section per project, noting version constraints and which dependency is the source of each embedded AI kernel/library.
+7. **Resolve AI dependencies.** For each project, resolve its declared dependency tree (e.g., `pyproject.toml`, `setup.py`, `CMakeLists.txt`, `package.json`, `go.mod`, `conda`/`environment.yml`) and record the AI-related projects in it (e.g., PyTorch, CUDA toolkit, cuDNN, flash-attn, vLLM, Hugging Face packages). Save the per-project dependency resolution in `docs/dependencies.md`, one section per project, noting version constraints and which dependency is the source of each embedded AI kernel/library. Make a summary table.
 
 8. **Draw the dependency graph.** Create an infographic that draws a dependency tree of the cloned projects, using the resolution from `docs/dependencies.md` to show how they relate to one another (e.g., which libraries embed which kernels, which frameworks depend on which backends, shared lineage such as SYCL TLA's CUTLASS fork). Save it as `docs/infographic.md` (with a rendered image, e.g. `docs/infographic.png`, generated via a tool such as Mermaid, or D3).
 
-9. **Note key functions and call graphs.** Note key functions implementing device capability and functions that call into these. Try to use a static analysis tool to map out the call graph.
+9. **Note key functions and call graphs.** Note key functions implementing device capability and functions that call into these. Try to use a static analysis tool to map out the call graph. Note the findings in docs/callgraph.md.
+
+10. **Combined interactive html.** Combine all the findings md files in docs into a single interactive docs/findings.html. Ensure that tables can be sorted and filtered, infographics can be selected and mouseovers give helpful information. Make sure the html is fully self contained and embeds all js, images and other elements.
 
 ## Notes
 
@@ -172,14 +174,32 @@ select project, commit_id, message, notes
 | `docs/infographic.md` + `docs/infographic.png` | Mermaid dependency tree (lineage/forks) plus a project × backend coverage heatmap, rendered to PNG; sources in `docs/.infographic/`. |
 | `git-repos/` | All 25 cloned repositories, kept after analysis (see `git-repos/README.md` for the requested-name → resolved-URL map). |
 
-Reproduce the docs from the DB:
+Reproduce / extend the outputs:
 
 ```bash
-python3 emit_findings.py --render          # regenerate docs/findings.md from findings.db
 python3 emit_findings.py docs/.findings/<repo>.json   # insert one repo's findings, then re-render
+python3 emit_findings.py --render                     # regenerate docs/findings.md from findings.db
+python3 fix_files.py                                  # re-point rows whose file is docs/build glue
+python3 make_authors.py                               # regenerate docs/authors.md from findings.db
+python3 docs/.infographic/make_panel_b.py             # regenerate the Panel-B coverage table (HTML)
 ```
 
-Coverage summary: 25 projects, 22 backends, 314 distinct commit authors, commits dated 2020-01-09
-→ 2026-12-01; 310 findings concern non-CUDA hardware backends and 182 concern CUDA features
-(CUDA graphs, `cudaMallocAsync`/`cudaMallocHost`/`cudaMemAdvise`/VMM, unified & pinned host memory)
-or CUDA bug fixes.
+`emit_findings.py` resolves short hashes to full SHAs via `git show -s`, skips commits that are
+already in the table (dedupe guard), and treats PR merge commits' first-parent diff as the file
+list. `docs/.findings/*.json` are the per-repository inputs, one file per repo.
+
+Coverage summary (recomputed from `findings.db`): 25 projects · 22 backends · 314 distinct
+commit authors · 246 commit dates spanning 2020-01-09 → 2026-12-01 · 492 rows, of which 310 target
+non-CUDA backends and 182 are CUDA-backend findings. Counting keywords in `message` + `notes`:
+
+| Mining category (README step 2) | Findings |
+|---|--:|
+| Non-CUDA backends — Vulkan, AMX, ROCm/HIP, IPEX, SYCL, OpenCL, Metal, XPU/oneAPI, DML, NPU, TPU, HPU, Neuron, MUSA, WebGPU, Hexagon, zDNN, OpenVINO, Composable Kernel, oneDNN, Level Zero | 234 |
+| CUDA graphs / PDL (capture, replay, graph trees, breakable & piecewise graphs) | 43 |
+| `cudaMalloc*` / VMM / stream-ordered allocation (`cudaMallocAsync`, `MemPool`, `cuMem*`, `hipMemImportFromShareableHandle`, Level Zero `ext_memmap`) | 17 |
+| Pinned / unified / host–device memory (`pin_memory`, USM, DMA-BUF, cache-coherent UMA, host-memory registration/offload) | 38 |
+| Hangs, deadlocks, races, use-after-free, OOB, overflows | 44 |
+| Performance improvements / regressions | 59 |
+
+22 findings sit at the intersection of a non-CUDA backend **and** a graph/memory API — the
+clearest evidence of CUDA mechanisms being ported to other hardware.

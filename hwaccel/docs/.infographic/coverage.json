@@ -50,10 +50,10 @@
   "cuda": 2,
   "metal": 2,
   "opencl": 1,
-  "rocm": 3,
+  "rocm": 2,
   "sycl": 3,
   "vulkan": 4,
-  "webgpu": 2
+  "webgpu": 3
  },
  "megakernels": {
   "cuda": 4
