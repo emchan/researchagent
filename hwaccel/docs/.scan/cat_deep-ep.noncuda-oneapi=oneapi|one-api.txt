@@ -1,0 +1,30 @@
+091d508|2026-11-27|Shangyan Zhou|DeepEP V2.6 (#841)
+7131f4b|2026-11-27|Shangyan Zhou|DeepEP V2.6
+95acda3|2026-11-20|Tong Liu|Prefer host token count values in standalone unpermute (#758)
+975c602|2026-11-20|Tong Liu|Fix HybridEP metadata scan forward progress with cooperative launch (#792)
+8184def|2026-11-20|Tong Liu|[HybridEP] Load the backward-combine prob slice with TMA when it is not 16 B sized (#829)
+39b9b6b|2026-11-20|Haobin Guo|[HybridEP] Support MXFP8 low latency mode dispatch (#823)
+f6aa38f|2026-10-21|jimmy|fix: use HTTPS for DeepJIT submodule (#788)
+4e890fd|2026-10-16|VesVlad|[HybridEP] Fix the fused combine on a non-blocking dispatch (#766)
+7181fd8|2026-10-16|Qiao Kang|[HybridEP] Fix aarch64 inter-node JIT, CUDA graph capture, and test EP topology (#745)
+96e3d1f|2026-10-16|Jan Bernlöhr|[HybridEP] Add DMA-BUF fallback for GPU RDMA memory registration (#750)
+b5a33ee|2026-10-15|yukuai26|Remove formatting and lint checks (#781)
+eea0cd8|2026-10-15|yukuai26|Remove lint workflow and tooling
+4bfbc5c|2026-10-15|yukuai26|Remove clang-format and YAPF tooling
+93eb6eb|2026-09-30|Chenggang Zhao|Update README
+def8651|2026-09-29|Chenggang Zhao|DeepEP V2.5 (#763)
+8c1d13a|2026-09-23|tianr22|remove warpget opt
+1a1ffba|2026-09-23|Chenggang Zhao|DeepEP V2.5
+a56d615|2026-09-16|Rui Tian|Ensure that the last get rings the doorbell (#752)
+10d4dd7|2026-09-11|Tong Liu|[HybridEP] Keep overflow flag last in ragged permute handles (#746)
+15f4acf|2026-09-06|Lequn Chen|[HybridEP] Support unequal per-rank token counts (ragged dispatch) (#744)
+58397ea|2026-08-20|Juntao Wang|[HybridEP] Support configurable RoCE settings in DOCA backend (#724)
+14101b0|2026-08-05|Harry Zhou|[HybridEP] Add dense top-k routing scan path (#673)
+01dc3aa|2026-08-04|Shangyan Zhou|Add comments
+11d1cab|2026-08-04|Yanfu|fix: add system-scope release before the GIN barrier when scaleup spans NVLink and RDMA (#715)
+de0dd11|2026-08-04|Tong Liu|zero-initialize overflow_flag to prevent stale garbage value (#709)
+f725d29|2026-07-27|tiramitree|fix(build): inherit PyTorch C++ standard for hybrid EP (#699)
+dd758ca|2026-07-14|Chenggang Zhao|NCCL Device API compat: use runtime version for ncclDevCommCreate (#688)
+94a9f8f|2026-07-10|Tong Liu|Disable custom allgather by default (#682)
+60d4403|2026-07-09|Chenggang Zhao|Fix SM90 compatibility (#178)
+099d5f2|2026-07-03|Shangyan Zhou|Merge some updates (#674)

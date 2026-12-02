@@ -1,0 +1,30 @@
+d7ab21089|2026-11-30|Xinyu Lian|Add multi-node parallel ZeRO-3 to universal checkpoint converter
+061cdf2a6|2026-11-30|Guokai Ma|refactor: drop clear_glu_cat_cache export; every m.def is contract
+c5423193a|2026-11-29|Masahiro Tanaka|Publish an approved commit and automate the next version bump (#9187)
+762b0df49|2026-11-28|Shotsan|fix(autotp): supplement replicated_with_grad_allreduce for q/k-norm with transformers < 5.3 (#9156) (#9166)
+0d1fc46cc|2026-11-28|Vineeth Sai Varikuntla|Fix zero_to_fp32 --safe_serialization on models with tied weights (#8376)
+4ae4d1d32|2026-11-28|Rui|Retire stale checkpoint artifacts after replacing a ZeRO export (#8954)
+2e4bf5507|2026-11-28|Hongwei Chen|Add backend to fix review comments
+df62f0563|2026-11-29|Masahiro Tanaka|Bump version.txt to 0.20.2 after the 0.20.1 release (#9185)
+078a057de|2026-11-28|li-lizhe|fix(zenflow): use optimizer_z3.device instead of hardcoded cuda (#8524)
+38f70c623|2026-11-29|Masahiro Tanaka|Update version.txt after 0.20.2 release (#9186)
+1c26aeeca|2026-11-28|Masahiro Tanaka|Add a diagnostic for release workflow authentication
+a695f6469|2026-11-28|Hongwei Chen|Support quantizer on ROCM and gate fused_glu compatibility (#9168)
+19a5b6d86|2026-11-27|Zhipeng Wang|Add SC 2026 energy analysis paper to README Latest News (#9181)
+e5bb783b3|2026-11-26|Hongwei Chen|Update tolerance
+10859ae9d|2026-11-26|Hongwei Chen|Use 8 warps for rms_norm
+becc3aa4c|2026-11-26|Hongwei Chen|Update doc
+f449c4640|2026-11-26|Parth Vadera|Scale ZeRO-3 __avg_scatter_grads by sequence_parallel_size (#8854)
+6848bc6c9|2026-11-26|Hongwei Chen|Update agents instructions
+bb39d9389|2026-11-26|Hongwei Chen|Remove agent's defensive check:unnecessary and redundant
+06494ab2e|2026-11-26|Silas-Zeng|[MoE] Add AutoEP routing replay (#8634)
+6282053f6|2026-11-26|Rakshit Sisodiya|Restore the data sampler's own RNG when resuming from a checkpoint (#8788)
+8cb1dc035|2026-11-26|Hongwei Chen|trim unit tests
+bef80db21|2026-11-26|Silas-Zeng|[MoE] Validate grouped AutoEP top-k routing (#8630)
+ea6596648|2026-11-26|Hongwei Chen|Support wider hidden dimension for rms norm
+63d7a18c2|2026-11-26|Hongwei Chen|Support triton jsd ops on cuda
+2bc77767a|2026-11-26|Guokai Ma|Merge master into segKI design guide branch
+4698f0748|2026-11-25|Hongwei Chen|move another unused triton op to deepspeed/ops/triton_ops
+e2f672c07|2026-11-25|Hongwei Chen|move unused triton op to deepspeed/ops/triton_ops
+dec4a54ea|2026-11-25|Hongwei Chen|Support training triton ops on ROCM
+d35828032|2026-11-26|Xinyu Lian|SuperOffload: checkpoint the CPU Adam state, fix unused parameters and rollbacks, speculate with clipping (#8972)

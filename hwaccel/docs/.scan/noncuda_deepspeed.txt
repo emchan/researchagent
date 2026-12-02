@@ -1,0 +1,910 @@
+061cdf2a6|2026-11-30|Guokai Ma|refactor: drop clear_glu_cat_cache export; every m.def is contract
+078a057de|2026-11-28|li-lizhe|fix(zenflow): use optimizer_z3.device instead of hardcoded cuda (#8524)
+a695f6469|2026-11-28|Hongwei Chen|Support quantizer on ROCM and gate fused_glu compatibility (#9168)
+19a5b6d86|2026-11-27|Zhipeng Wang|Add SC 2026 energy analysis paper to README Latest News (#9181)
+f449c4640|2026-11-26|Parth Vadera|Scale ZeRO-3 __avg_scatter_grads by sequence_parallel_size (#8854)
+06494ab2e|2026-11-26|Silas-Zeng|[MoE] Add AutoEP routing replay (#8634)
+2bc77767a|2026-11-26|Guokai Ma|Merge master into segKI design guide branch
+dec4a54ea|2026-11-25|Hongwei Chen|Support training triton ops on ROCM
+d35828032|2026-11-26|Xinyu Lian|SuperOffload: checkpoint the CPU Adam state, fix unused parameters and rollbacks, speculate with clipping (#8972)
+c5dcbd1e7|2026-11-26|iLeGend|Reuse the static rollout decode graph across calls (#9077)
+a561793ac|2026-11-25|pengdurice|AutoEP + AutoTP folding: Universal Checkpointing under ZeRO-3 (#8848)
+f0628cef2|2026-11-25|Parth Vadera|Scope ZeRO-3 __params_to_release cache per coordinator and trace (#8883)
+f8f080bbb|2026-11-25|Sun|Fix ZeRO-3 NVMe module-only checkpoint weight refresh (#8908)
+b46092356|2026-11-25|iLeGend|Raise when a later engine asks for another tensor parallel layout (#9081 stage 1) (#9088)
+0c9cc9393|2026-11-25|William Yao|fix(rollout): gather vocabulary-parallel logits and share the random … (#9162)
+773817954|2026-11-24|Zhipeng Wang|Update link for Using Muon Optimizer with DeepSpeed (#9170)
+51384f148|2026-11-24|Zhipeng Wang|README: add PyTorch Conference keynote and technical talks to Latest News (#9167)
+946218a53|2026-11-25|Arunkumar Eli|Log Train/Samples/train_loss to monitors again (#8971)
+c31762271|2026-11-25|Sun|Keep empty gradient-norm ranks in collective reductions (#8918)
+71ee91cf2|2026-11-24|Xingjian Guo|Release the GIL during native CPU Adam updates (#9035)
+58ffcb5fb|2026-11-24|Zhipeng Wang|Add subchannel FP8/INT8 quantized training for nn.Linear and AutoEP experts (#9131)
+140a2fbcd|2026-11-24|William Yao|fix(rollout): stop on every EOS id in the model's generation config (#9161)
+039bfc9f3|2026-11-24|Sean Bell|ZeRO-1/2: order gradient bucket reads, rewrites and releases across streams without overlap_comm (#9133)
+ccdc60d5c|2026-11-24|Sean Bell|ZeRO-1/2, BF16 optimizer: do not keep parameters' AccumulateGrad nodes alive from fragment mappings (#9135)
+57001c19c|2026-11-24|Dundy Pasupuleti|write the latest checkpoint tag only after every rank has saved (#9071)
+fc8d7ac86|2026-11-24|st-bang97|Add ReFlow asynchronous CPU-offloaded optimizers for ZeRO-3 (#8719)
+6d6aa5895|2026-11-23|pengdurice|AutoEP: support combine_impl="fused_weighted_sum" with AutoEP+AutoTP folding (#8847)
+f1d37eb2b|2026-11-23|Archana Suresh Patil|Fix HybridEngineRollout KV caches under autocast when keys and values differ in dtype (#9124)
+991375804|2026-11-23|achyuthan.s|Price affine transfer plans from their schedule, and keep the cheapest (#9145)
+101d83e27|2026-11-23|iLeGend|Fix pin-memory offload-route test after ZeRO-1/2 optim-state relink (#9148)
+cfd9e7a7e|2026-11-23|Hongwei Chen|Gate op compatibility on dskernels and ROCm support (#9150)
+5eb0b3c9c|2026-11-23|achyuthan.s|Describe a parameter held in several layouts as one affine map (#9052)
+9d53dfb2c|2026-11-23|iLeGend|[AffineIR] Analyze affine transfer batches before execution (Plan analysis & calibration Part-1) (#8967)
+6c8e3f1f7|2026-11-22|pengdurice|AutoTP: shard an untied input embedding along the vocabulary (`vocab_… (#8859)
+c00a7f68c|2026-11-22|Zhipeng Wang|[AutoEP] Run staged expert weight gradients with ZeRO-3 (#9115)
+388f6a3f0|2026-11-21|iLeGend|Fix static rollout graph decoding regressions (#9127)
+d70adc325|2026-11-20|Zhipeng Wang|[AutoEP] Stage expert weight gradients across microbatches (#9114)
+2663f02b6|2026-11-20|Guokai Ma|docs: describe kernel_reference coverage accurately
+966aba2bd|2026-11-20|Guokai Ma|feat: make refresh_weights the real opbuilder refresh contract
+adcabcf95|2026-11-20|iLeGend|[AutoSP] Align cross entropy targets after an in-model causal label shift (#8811)
+04521ef03|2026-11-20|Guokai Ma|docs: drop stale draft status line
+10267b655|2026-11-20|Guokai Ma|docs: add segKI design guide
+97aa3c10d|2026-11-19|Ma, Guokai|feat(rollout): segment-based kernel injection for hybrid-engine greedy decode (#8602)
+b9896d054|2026-11-18|Zhipeng Wang|Add the MPS CI workflow to the README build pipeline status table (#9121)
+e26cc13be|2026-11-18|Guokai Ma|docs: move SEGKI design guide next to its implementation
+daf175b11|2026-11-18|Xinyu Lian|ZeRO-3: fix stale and lost gradients of unused parameters (#8981)
+4a9efc110|2026-11-18|iLeGend|[AutoSP] Aggregate the causal LM loss and gradients over the SP group (#8457)
+b4a571e24|2026-11-18|Guokai Ma|docs: segKI design guide (draft)
+ed86967aa|2026-11-18|Guokai Ma|fix(refresh): reach the backend cat cache on GLU-only (dense) models
+0fe80cb98|2026-11-18|iLeGend|[AffineIR] Check strided shard destinations without pairwise comparisons (#9039)
+5420b75de|2026-11-17|achyuthan.s|ZeRO-3: take the AutoTP shard from universal checkpoints converted without TP (#9069)
+17828f6e5|2026-11-17|pengdurice|Universal Checkpointing: read AutoEP ZeRO-3 optimizer files one at a time (#8844)
+62fced1a8|2026-11-17|Hongwei Chen|Fix DeepCompile NCCL header discovery for PyTorch wheels (#9078)
+44661723e|2026-11-17|iLeGend|[AffineIR] Calibrate affine transfer links per path (Plan analysis & calibration Part-2) (#8966)
+fd8be8161|2026-11-17|iLeGend|Exit spawned test workers with os._exit to avoid gloo abort at shutdown (#9100)
+7423b144d|2026-11-17|Guokai Ma|test: drop the scratch-repo sys.path insert from the arena e2e script
+e35282bdb|2026-11-15|Hongwei Chen|Fix multiple issues in Op Builder and refactor implementation (#9085)
+bd2b1180c|2026-11-15|0z5a|[checkpoint] Expose the affine transfer schedule as schedule_transfers (#9027)
+a7f1e4d0e|2026-11-15|WangJH|perf(rollout): select generation and prefill buckets with a tunable cost model (#8786)
+5f672876b|2026-11-15|Venus-Tzz|Fix checkpoint and broadcast tests to use the accelerator backend (#9054)
+92661b29f|2026-11-15|Ma, Guokai|[Hybrid Engine] Enable XPU graph capture behind the explicit opt-in (#9007)
+5dc44e845|2026-11-15|Han Yu|Overlap AutoEP's expert weight gradients with the DeepEP backward combine (#8739)
+7caa7a226|2026-11-14|Han Yu|Fused RMSNorm: multi-row programs and a one-pass backward for narrow norms (#8664)
+8702b42e9|2026-11-14|Han Yu|AutoEP: opt-in skip of the recomputed DeepEP combine (#8745)
+1befaa5c9|2026-11-14|iLeGend|[AffineIR] Check affine holders and source regions without pairwise comparisons (#9011)
+7d30f9207|2026-11-14|Ma, Guokai|feat(comm): one-shot P2P custom all-reduce for TP=2 inference (#8997)
+663de9736|2026-11-14|Jacob Schneider-Martin|[Ulysses] Add opt-in uneven-shard rejection and FPDT padding (#9059)
+f94aa5c52|2026-11-13|iLeGend|Reuse continuous rollout graphs and release captured resources on shutdown (#9009)
+84481c333|2026-11-13|pengdurice|Fused CPU Adam step (#8841)
+d43f5a2e7|2026-11-13|Guokai Ma|test: keep GDN in_proj z/b/a replicated in the arena e2e specs
+00353b7ba|2026-11-13|Guokai Ma|Merge remote-tracking branch 'origin/master' into gma/qwen_ki_expr
+84679e9d3|2026-11-12|iLeGend|[AffineIR] Move shared affine index and box geometry into affine_geometry (#9010)
+2d02194ac|2026-11-12|0z5a|[checkpoint] Batch replica selection for affine transfer plans (#8936)
+b9100c541|2026-11-11|Hangsong Gu|Treat an empty subset selection as success in modal-torch-latest (#9053)
+2dabbbe30|2026-11-11|iLeGend|Size HybridEngine rollout KV caches from local prefill shapes under AutoTP (#9008)
+8a6b53fea|2026-11-11|Runguo Li|Synchronize ZeRO-3 rollout early stopping (#8390)
+f7a717775|2026-11-10|Venus-Tzz|[NPU] Fix the fused LAMB step and inference int4/int8 dequantization on Ascend (#9043)
+cbed412dc|2026-11-10|Venus-Tzz|Use C++20 for CUDA/ROCm op builders on torch 2.12+ (#9041)
+988c88a00|2026-11-09|Runguo Li|Persist ZeRO-3 HybridMegatron QKV layout changes (#8392)
+eff04b381|2026-11-09|Ma, Guokai|fix(rollout): restore master's graph-capture gates lost in the merge
+6d273de17|2026-11-09|Ma, Guokai|fix: add sampling param to _continuous_prefill; update call sites
+e53e2dc2f|2026-11-09|Ma, Guokai|fix: _continuous_prefill_cache sampling param; drop greedy-only restriction
+d83403936|2026-11-09|Ma, Guokai|fix: add module-level logger; defensive num_attention_heads access
+30ce8d774|2026-11-09|Ma, Guokai|fix: drop leftover @staticmethod on _continuous_next_tokens
+16b6fc67c|2026-11-09|Ma, Guokai|fix(rollout): adopt master's _continuous_next_tokens with token selector
+5b70a0bee|2026-11-09|Ma, Guokai|fix(rollout): define the accelerator-gated use_graph_capture; drop is_greedy
+a4c989b76|2026-11-09|Olatunji Ruwase|ZeRO-1/2: one CPU-offload accumulator per group; zero idle gradients (#9018)
+43b624fa5|2026-11-09|Ma, Guokai|fix(rollout): route graph capture through the accelerator-gated variable
+300e5b8db|2026-11-09|Ma, Guokai|test(cache): align seq-length expectations with the restored +1 protocol
+39210bf42|2026-11-09|Guokai Ma|fix(cache): restore the transformers>=5.20 seq-length protocol on DeepSpeedStaticLayer
+da79d7447|2026-11-08|iLeGend|[VocabTP] Add vocabulary-parallel generalized JSD with Triton kernels (#8958)
+4fd31d6e6|2026-11-08|Ma, Guokai|fix(rollout): sample the prefill first token and the b>1 decode steps
+a9a6ac1ef|2026-11-08|Ma, Guokai|fix: merge fallout — drop duplicate get_query_offset, unused import
+2d834e9fb|2026-11-08|Ma, Guokai|merge: adopt master's _token_selector (#8939), drop _sample_from_logits
+02f797848|2026-11-08|William Yao|feat(rollout): non-greedy sampling on hybrid engine graph decode path (#8939)
+57ec847dc|2026-11-08|Ma, Guokai|Treat an all-deselected selection as success in cpu-torch-latest-v1-multirank (#9032)
+a7ebdf96f|2026-11-07|0z5a|Fix routed-expert gradient clipping for AutoEP + AutoTP folding (#8823)
+af5198984|2026-11-07|Stas Bekman|fix test_multiple_request_boundaries_before_step (#9028)
+21e7ba483|2026-11-07|pengdurice|CI: stop pip check from failing the AWS fallback on deepspeed-kernels (#9020)
+e550bedb0|2026-11-07|pengdurice|AutoEP: read and write the transformers output-capture registry as a dict (#9029)
+a4edcac33|2026-11-06|Ma, Guokai|fix(segment_ki): correct GDN TP layout — slice z/b/a per rank, validate replication
+8af59b2e7|2026-11-06|Olatunji Ruwase|Restore fp32 masters for ZeRO-3 and the ZeRO-1 BF16 optimizer (#8892)
+7b3ea1793|2026-11-06|Ma, Guokai|sync(custom_collective): align with the validated #8997 implementation
+8b7422e23|2026-11-06|William Yao|fix(rollout): pass a pre-built 4-D mask to the static graph decode forward (#9004)
+29c3652bb|2026-11-06|Ma, Guokai|Run the v1 multi-rank CPU suite on pull requests (#8944)
+169577e34|2026-11-06|Ma, Guokai|fix(cache): bridge the HF >=5.19 GDN cache protocol on the static cache
+f47dc3e3d|2026-11-05|0z5a|AutoEP + AutoTP folding: allow CPU optimizer offload under ZeRO-3 (#8829)
+09035751d|2026-11-05|Olatunji Ruwase|Run the packed tiled-remat installer tests against the DeepSpeed module
+5712d44f2|2026-11-05|Ma, Guokai|fix(segment_ki): pack FLA recurrent bypass inputs; gate by parity probe
+9c24dba15|2026-11-05|Ma, Guokai|fix(kernels): decode_attn honors the q row stride
+fb0351e49|2026-11-05|Ma, Guokai|chore: drop accidentally committed pre-commit cache dirs
+7e58feb65|2026-11-05|achyuthan.s|Check that converting through an affine map writes every element once (#8975)
+0d0aa30b7|2026-11-05|adenzhou1350|Clear stale offload scratch before restoring low-precision gradients (#8728)
+67c836169|2026-11-05|iLeGend|Fix AutoEP storage-map transfer test for CPU tensor views (#9012)
+e35634292|2026-11-05|Guokai Ma|fix: reference test alignment — all call sites through grouped_linear interface
+31e6abca6|2026-11-05|alanhuangyoo|Count each expert once in the fp32 gradient-clipping norm (#8478)
+1d3948e63|2026-11-05|Guokai Ma|refactor(reference): kernel_reference aligned to the 7 interface methods
+7a4492328|2026-11-04|Guokai Ma|test: route kernel-reference tests through grouped_linear + fix assertion
+38ee22cd6|2026-11-04|Guokai Ma|refactor(interface): all Python call sites route through the portable opbuilder interface
+d8241a9ba|2026-11-04|iLeGend|[AutoTP] Support frozen AutoTP models and manage AutoTP mode per model (#8851)
+36b2ab3b2|2026-11-04|Ma, Guokai|XPU: register pinned host memory via Level Zero ext_memmap (#8887)
+1c7717ed4|2026-11-04|Guokai Ma|Merge remote-tracking branch 'origin/master' into gma/qwen_ki_expr
+d154866c5|2026-11-04|Guokai Ma|revert: restore the TP dataloader consistency check in engine.py
+f3c6cbb2e|2026-11-04|0z5a|[checkpoint] Execute affine transfer plans with bounded peer staging (#8809)
+47d426d95|2026-11-04|Guokai Ma|refactor: drop the compile integration — segKI is hand-written kernels
+dfc63adfb|2026-11-03|Ziming|Add an opt-in deterministic execution policy (#8917)
+cef3ec907|2026-11-03|Guokai Ma|test: reference anchors for the post-original glue kernels
+115255116|2026-11-03|Guokai Ma|refactor(comm): adopt the custom_collective from #8997, drop the local custom_ar
+5f44d619d|2026-11-03|Ma, Guokai|chore: drop dead accelerator graph-capture probes; use DeepSpeed license headers
+e3a465279|2026-11-03|Ma, Guokai|fix: route the arena e2e script through get_accelerator() instead of torch.cuda
+bd736d3df|2026-11-03|Ma, Guokai|fix: gate arena tests' graph capture on real accelerators; CI compliance
+8111716cb|2026-11-03|Guokai Ma|docs: mark the refresh_weights contract provisional pending final handshake design
+4e384a201|2026-11-03|Guokai Ma|test: ZeRO-3 trainer -> arena-sync -> segKI rollout end-to-end
+8b811a039|2026-11-03|Guokai Ma|fix: import RolloutRequest in the arena tests
+9cc11f5a8|2026-11-03|Guokai Ma|feat(segki): arena/reshard handshake — segki_refresh drops derived-weight caches
+dc046b15d|2026-11-02|Stas Bekman|ZeRO-1/2: preserve gradients across request boundaries until step (#8949)
+1a956270f|2026-11-02|iLeGend|[VocabTP] vocab_parallel_ce support fused LM-head projection + loss for the HF forward (#8945)
+9e7e8dd30|2026-11-02|Ma, Guokai|fix: CI compliance — remove torch.distributed import, fix ignore-cuda markers, drop scratch notes
+4bcc86b82|2026-11-02|Guokai Ma|fix: CI compliance — arch guards, hook literals, mock-safe guard, scratch files out
+0a6a0c552|2026-11-02|Guokai Ma|perf(rollout): TP2 decode optimizations — GLU combo, custom-AR handshake, FLA in-place recurrent state
+2d80cedd2|2026-11-01|Prabhsharan Singh|Cap CPU accelerator memory at the cgroup limit of the process (#8930)
+ba0d63ce2|2026-10-31|Ma, Guokai|ci: pin torch<2.15 for MPS workflow until pytorch/pytorch#202529 is fixed (#8955)
+66fef47b2|2026-10-30|iLeGend|[AffineIR] Storage maps of AutoEP experts under EDP and ZeRO (#8941)
+2216879ba|2026-10-30|Guokai Ma|docs: item 2 closed — in-place kernel regression confirmed, copy-back structural
+622389947|2026-10-30|Guokai Ma|test(tp): retry the in-place recurrent at TP (loop 4 re-examination)
+ce11b8138|2026-10-30|Guokai Ma|docs: item 1 kept — +3.6-4.0% (concat cuBLAS + silu_mul GLU)
+b2935b17f|2026-10-30|Guokai Ma|perf(kernels): Ampere GLU routes to concat-cached cuBLAS + native silu_mul
+1274c54fa|2026-10-30|Guokai Ma|docs: fresh A100 host a+b — results reproduce, custom AR re-confirmed
+9148ab22b|2026-10-30|achyuthan.s|Sum GPTBigCode's shared key/value gradient across tensor-parallel ranks (#8928)
+f3731d32e|2026-10-30|Guokai Ma|docs: A40 host NCCL broken at transport setup; custom-AR PCIe attribution corrected
+ef6d761eb|2026-10-30|Guokai Ma|fix: PCIe-sized handshake spin bound (volatile reads ~100ns each)
+88b4d5066|2026-10-29|Guokai Ma|fix(comm): bounded handshake gates the custom AR — PCIe P2P hangs fall back
+bdb6395d2|2026-10-29|Guokai Ma|Merge master into gma/qwen_ki_expr
+539598ba2|2026-10-29|Guokai Ma|fix(rollout): narrow the padded-prompt fallback to configs that need it
+493e2d9e6|2026-10-29|Guokai Ma|docs: phoeenniixx review verified on A40 — guard regression confirmed, fix direction validated
+8d4f29c75|2026-10-29|achyuthan.s|Check where column-split pieces write in a shard (#8922)
+1bdaaf732|2026-10-29|iLeGend|Fix race between folded checkpoint load and metadata drop in AutoEP+AutoTP test (#8943)
+12ffb9903|2026-10-29|iLeGend|[AutoEP] Ensure consistent order of partition groups in all-gather when ZeRO-3  (#8876)
+349e73080|2026-10-29|Guokai Ma|docs: route C v1 — repeat_qk wash; glue long-tail economics recorded
+bac8c19be|2026-10-29|Guokai Ma|fix: bind torch.library ops at install regardless of the compile flag
+eb5bff480|2026-10-29|Guokai Ma|perf(kernels): native repeat_qk — one launch for the q/k head-repeat (route C glue)
+29d98259a|2026-10-29|Guokai Ma|docs: route A v1 — registration proven, whole-forward compile regresses (graph break at cache objects); v2 = pure-tensor segment extraction
+f5c47b6eb|2026-10-29|Guokai Ma|fix: dynamic shapes for the compiled GDN forward
+d6efc3203|2026-10-29|Guokai Ma|fix: gdn_gates fake mirrors input shapes
+76147d020|2026-10-29|Guokai Ma|fix: single-element mutates_args tuples need trailing commas
+198245d6c|2026-10-29|Guokai Ma|feat(segki): torch.library op registration + opt-in compile of GDN forward (route A)
+70716e2db|2026-10-29|Guokai Ma|docs: custom P2P inference AR — +7-10% E2E, bitwise-identical, hook route proven
+4489129fd|2026-10-29|Guokai Ma|fix: propagate the custom-AR result out of a contiguous() copy
+dac60fadf|2026-10-29|Guokai Ma|fix: custom-AR latency path also serves no-grad decode of training engines
+43c95e816|2026-10-29|Guokai Ma|fix: car_create_buffers returns py::bytes (signature, not just literal)
+a5ceef2cc|2026-10-29|Guokai Ma|fix: return the handle as py::bytes (binary-safe)
+4b2aa6895|2026-10-29|Guokai Ma|fix: match pure-IPC extension API in the python glue
+f6f9022ea|2026-10-29|Guokai Ma|fix: use the 64-byte raw handle field (66B one is torch's wrapper)
+a7e999fab|2026-10-29|Guokai Ma|fix: open the IPC handle on our device context (vLLM-style)
+1f66b8f39|2026-10-29|Guokai Ma|fix: explicitly enable peer access on IPC connect
+c2591ca26|2026-10-29|Guokai Ma|fix: connect via raw IPC data pointer (storage reports producer device)
+36cfca3f1|2026-10-29|Guokai Ma|fix: pass the full IPC state tuple to _new_shared_cuda
+b9f35d118|2026-10-29|Guokai Ma|fix: torch-2.13 CUDA-IPC reconstructor (UntypedStorage._new_shared_cuda)
+fe9570e91|2026-10-29|Guokai Ma|fix: explicit bf16/half intrinsics (torch build disables conversions)
+5165cb749|2026-10-29|Guokai Ma|fix: custom_ar queries topology via torch.distributed (cdb may be unset)
+a9bfc6d3a|2026-10-29|Guokai Ma|feat(comm): one-shot P2P inference all-reduce for CUDA pairs
+9bd7c3377|2026-10-29|Guokai Ma|docs: vLLM 0.32 A100 profile — gap decomposition (AR 1.2ms, attn 0.6ms, glue 2.5ms)
+8f9db2c63|2026-10-29|Ma, Guokai|Add a v1 multi-rank CPU suite (manual dispatch first) (#8926)
+87acd19b2|2026-10-29|Guokai Ma|docs: final night validation — 186/186 tests, 866/2566/3951 (60/53/52% of vLLM)
+5d7693032|2026-10-29|Guokai Ma|fix: handle flat GEMV 1-D output in the concatenated attn qkv path
+c948a196c|2026-10-29|Guokai Ma|fix: remove the NT=128 grouped dispatch — numerics bug, no perf win
+54273dad4|2026-10-29|Guokai Ma|docs: loops 9/9b + night summary — 876/2550/3942 (60/52/52% of vLLM)
+64bd29d64|2026-10-29|Guokai Ma|fix: materialize concat-sliced k/v for decode_attn contiguity (Loop 9b)
+e1baace78|2026-10-29|Guokai Ma|perf(tp): cache concatenated attention qkv weight — 3 GEMMs to 1 (Loop 9)
+7c8b82e69|2026-10-29|Guokai Ma|docs: loop 8 — vocab-parallel lm_head +0.8-3.4%, 59/51/52% of vLLM
+2c3c3a04f|2026-10-29|Guokai Ma|perf(tp): vocab-parallel lm_head decode — half weight traffic per rank (Loop 8)
+30fd45c49|2026-10-29|Guokai Ma|docs: loop 7 — chunked GLU +0.6% at bs=64
+0e01795ec|2026-10-29|Guokai Ma|perf: chunked fused GLU for M in (32,64] — avoids composite fp32 roundtrip (Loop 7)
+c0bc8189c|2026-10-29|Guokai Ma|docs: loop 6 wash — cast caching kept
+1b2bdbd32|2026-10-29|Guokai Ma|perf: cache static A_log/dt_bias fp32 casts — 48 launches off the decode step (Loop 6)
+aee671692|2026-10-29|Guokai Ma|docs: loop 5 — weight concat +3-6%, crossed 50% of vLLM everywhere
+a1f97781f|2026-10-29|Guokai Ma|perf(tp): cache per-rank concatenated GDN weights — 6 GEMMs to 2 (Loop 5)
+18d0307eb|2026-10-29|Guokai Ma|docs: loop 4 lesson — recurrent kernel loses at TP head counts
+a64d46b9e|2026-10-29|Guokai Ma|revert: keep FLA for TP recurrent steps — our kernel loses at H<=16 (Loop 4)
+d4d7cadd2|2026-10-29|Guokai Ma|fix: materialize strided TP q/k/v views for the in-place GDN recurrent step
+c59611fa1|2026-10-29|Guokai Ma|diag: one-shot scan routing print (temp)
+9968267f0|2026-10-29|Guokai Ma|docs: loops 3/3b — GLU routing lesson, recovered + bs64 best
+06666a025|2026-10-29|Guokai Ma|fix: fused GLU exempt from arch threshold — wins on both archs (Loop 3b)
+51d749a8d|2026-10-29|Guokai Ma|fix: GLU batch path routes through grouped_linear (Loop 3)
+eb5205911|2026-10-29|Guokai Ma|docs: loop 2 — arch-adaptive crossover +15-17% on A100
+fbb0f157d|2026-10-28|Guokai Ma|perf(kernels): arch-adaptive WMMA->cuBLAS crossover (Loop 2)
+54ecf427d|2026-10-28|Guokai Ma|docs: loop 1 — Ampere NT=128 not better than Ada NT=64 on A100
+cc3748b98|2026-10-28|Guokai Ma|fix: Ampere variant smem size and grid (was Ada-sized, caused OOB)
+c22fb1059|2026-10-28|Guokai Ma|perf(kernels): architecture-adaptive grouped GEMM tiles (Ada + Ampere)
+f81850499|2026-10-28|iLeGend|[AffineIR] Affine storage maps for live ZeRO parameters and optimizer states (#8885)
+eabaece66|2026-10-27|Guokai Ma|docs: A100 TP=2 results — segKI ~50% of vLLM (Ada-tuned tiles, arch adaptation needed)
+2dd22dc14|2026-10-27|Olatunji Ruwase|Keep fp32 masters on ZeRO-1 and ZeRO-2 when a resume skips optimizer state (#8891)
+7501610ee|2026-10-27|pengdurice|AutoEP: fused Triton kernel for the clamped expert activations (#8652)
+8ae7921d5|2026-10-27|Ma, Guokai|Bump AWS capacity-fallback Python from 3.10.13 to 3.12.14 (#8921)
+15f467026|2026-10-27|Guokai Ma|fix: skip TP dataloader consistency check for inference rollouts
+507602ff5|2026-10-27|Ma, Guokai|Strip ANSI color codes before parsing FAILED lines in cpu-multi-triage (#8882)
+1fcac8235|2026-10-27|Ma, Guokai|Set TORCHINDUCTOR_COMPILE_THREADS=1 in modal CI sandbox to stop 300s test timeouts (#8914)
+8a47f9891|2026-10-26|iLeGend|[AffineIR] Plan expert transfers from the live runtime placement (#8800)
+207e77a39|2026-10-25|Guokai Ma|docs: unified GDN TP path — bs=32 +8% (1785, 103% of vLLM), bs=64 +8% (2272, 131%)
+43872ebf1|2026-10-25|Guokai Ma|refactor(interface): GDN in_proj TP path routes through grouped_linear
+d171858ac|2026-10-25|Guokai Ma|docs: TP=2 bs=64 profile infra blockers recorded; step-time comparison stands
+56534a48d|2026-10-25|Guokai Ma|docs: TP=2 post-C-C-R profile; no P2P on this box gates custom AR
+26c66560d|2026-10-25|Guokai Ma|docs: TP=2 sampling free at bs=32/64 (RL/OPD-ready)
+c8218416e|2026-10-25|Guokai Ma|docs: TP=2 bs=64 correctness — 0.959 vs eager, 56/64 rows exact
+8910cea40|2026-10-25|Guokai Ma|docs: TP=2 bs=64 — segKI 2106 vs vLLM 1730 (+22%), vLLM plateaus
+271041727|2026-10-25|Guokai Ma|docs: GDN C-C-R TP=2 results — 1649 tok/s (96% of vLLM), +48%
+7a37f4dfe|2026-10-25|Guokai Ma|fix(tp): rank-indexed head-param slices and 3-block conv weight
+2b98a2214|2026-10-25|Guokai Ma|fix(tp): per-block qkv slicing — the fused weight cannot head-shard
+c26a5b8bc|2026-10-25|Guokai Ma|fix(tp): slice the full-width conv weight to local channels in the GDN wrapper
+0252469b5|2026-10-25|Guokai Ma|feat(tp): shard-aware GDN forward — column-column-row, one AllReduce per layer
+3fc2415d1|2026-10-25|Guokai Ma|docs: TP=2 routing gap resolved — classifier illusion; kernels engaged, perf wash from halved N
+d2f0aed4c|2026-10-25|Guokai Ma|docs: TP=2 engagement diagnosis trail — install fixed (3 bugs), routing gap open
+64439d837|2026-10-25|Guokai Ma|fix(tp): allow a collective-bearing down_proj in GLU segments
+393817acd|2026-10-25|Guokai Ma|fix(tp): gate the fused GDN segment at TP>1 (conv not shard-aware yet)
+2116e9476|2026-10-25|Guokai Ma|fix(tp): duck-type the fusable-projection finder for AutoTP layers
+fc7bc301f|2026-10-25|Ma, Guokai|Bump modal-torch-latest CI Python from 3.10 to 3.12 (#8902)
+fed6822b0|2026-10-25|Guokai Ma|docs: TP=2 grouped-generation results — grouped kernels did not engage
+0ad090138|2026-10-24|Guokai Ma|cleanup: re-remove the dead decode_step (restored by a later amend)
+0a41fc288|2026-10-24|Guokai Ma|refactor(interface): portable segKI backend interface — grouped_linear dispatcher + capabilities
+c8e3bf63e|2026-10-24|Guokai Ma|cleanup: drop the dead non-graph decode_step; guard lm_head install against TP
+52b560a98|2026-10-24|Guokai Ma|docs: full temperature=1 comparison table (RL/OPD scenario)
+fd9275a21|2026-10-24|Guokai Ma|docs: sampling (temp=1) is free at all batch sizes; sampler distribution verified
+35c50bbe0|2026-10-24|Guokai Ma|docs: full comparison table (eager/graph/segKI/vLLM, bs 1..32)
+fc6107fac|2026-10-24|Guokai Ma|docs: sub-16 grouped GEMM wins (one tile per warp)
+c1a488b33|2026-10-24|Guokai Ma|perf: lower the grouped-GEMM gate to all decode batches (2..32)
+585a27a21|2026-10-24|Guokai Ma|perf(kernels): one wmma tile per warp (8 warps, TPB 256)
+9c1acf343|2026-10-24|Guokai Ma|docs: bs=16 comparison (112% of vLLM at the grouped-GEMM boundary)
+246f5d86e|2026-10-24|Guokai Ma|docs: vLLM small-batch baselines (94%/88% at bs=1/4)
+f68cef26c|2026-10-24|Guokai Ma|docs: record lm_head + in-place recurrent results (neutral; overlap lesson)
+4bdf5d9c0|2026-10-24|Guokai Ma|perf: gate the in-place GDN recurrent step to batches >= 16
+4af76e6f4|2026-10-24|Guokai Ma|perf(kernels): in-place GDN recurrent step — half the state traffic
+7347a622d|2026-10-24|Guokai Ma|perf(kernels): route lm_head decode batches through the grouped kernel
+43d5e90fc|2026-10-24|Guokai Ma|docs: memcpy root cause — GDN recurrent-state copy is HF's cudagraph design
+25fbd6558|2026-10-24|Guokai Ma|docs: record cp.async results (bs=32 = 136% of vLLM)
+3c1830dbf|2026-10-24|Guokai Ma|perf(kernels): cp.async double-buffered staging with dynamic smem
+ee15a64fa|2026-10-24|Guokai Ma|docs: record K-fusion and deeper-tile results (bs=32 = 117% of vLLM)
+fecd7f1cf|2026-10-24|Guokai Ma|perf(kernels): deeper grouped-GEMM tiles (KT 128, N 64, 2 wmma tiles/warp)
+c2f6c68e3|2026-10-24|Guokai Ma|perf(kernels): fuse K-side norm + partial RoPE + cache write into decode_attn
+ead1b8132|2026-10-23|Guokai Ma|docs: record GEMV vectorization results (+1.2% at bs=1)
+8ade50367|2026-10-23|Guokai Ma|perf(kernels): vectorized 16-byte loads in the b=1 GEMV kernels
+fb5e960b4|2026-10-23|woodforestsen|docs: fix remaining dead links in the Chinese README, tutorials and blog (#8894)
+df136a1bb|2026-10-23|Guokai Ma|docs: record vectorized-staging results (bs=32 beats vLLM)
+2da647d2c|2026-10-23|Guokai Ma|perf(kernels): vectorized 16-byte staging in the grouped GEMM kernels
+c461b841d|2026-10-23|Guokai Ma|fix: restore the qkv split lines dropped from the b=1 triple_gemv branch
+9a31ccf49|2026-10-22|Pratik Gandhi|docs: fix 30 dead links across README, docs pages, tutorials and posts (#8688)
+ff34be65e|2026-10-22|iLeGend|[OPSD] Request last-position logits only in HybridEngine rollout prefill (#8839)
+cc3e80428|2026-10-22|Guokai Ma|docs(reference): explicit specs for the grouped-GEMM kernels
+f87077b03|2026-10-22|Guokai Ma|perf(kernels): WMMA grouped GEMM, full 3D dispatch, strided decode_attn
+1924a0dfd|2026-10-21|Guokai Ma|perf: gate grouped GEMM to batches 16..32
+0b0d4081a|2026-10-21|iLeGend|Add Triton kernels for vocab-parallel logprobs, entropy and KL (#8838)
+d9abdac23|2026-10-21|Guokai Ma|feat(kernels): grouped GEMM for decode batches 2..32 — one launch, no weight copies
+c526daf66|2026-10-21|Guokai Ma|fix: strided decode_attn query + transformers 5.19 GDN scan fallback
+68faa67cb|2026-10-21|iLeGend|Expect AutoTP to keep a row-parallel output head tied to the embedding (#8855)
+deafce7ba|2026-10-21|Guokai Ma|perf(tp): reduce-scatter + all-gather in inference RowParallel
+25f4bb881|2026-10-21|Guokai Ma|feat(tp): duck-typed attention projection check for AutoTP layers
+3c439b524|2026-10-20|Guokai Ma|feat(tp): accelerator can_graph_capture_comm + TP-aware static cache
+127f89d90|2026-10-21|Ma, Guokai|Skip the accelerator-only CPU optimizer tests on the cpu accelerator (#8836)
+0f8c9d7f1|2026-10-20|Logan Adams|Update to filter out version.txt from PR gates. (#8872)
+0eb3a8bcc|2026-10-19|nathon|Enable CUDA Graph for continuous rollouts (#8732)
+0fa8494fd|2026-10-18|iLeGend|Add deepspeed.comm.pg_utils.is_parallel for optional parallel groups (#8815)
+036230e4f|2026-10-16|iLeGend|Add vocabulary-parallel fused linear cross entropy (#8792)
+53f59dbf8|2026-10-16|iLeGend|Add vocabulary-parallel logprobs, entropy and KL ops (#8791)
+6647fb300|2026-10-16|Guokai Ma|refactor: abstract is_stream_capturing into the accelerator interface
+7e284fb54|2026-10-16|Guokai Ma|fix: replace tensor.is_cuda with a cuda-build guard in the cache update
+b98408abe|2026-10-16|Hongwei Chen|Speed up import deepspeed by deferring heavy imports and import-time work (#8807)
+28587d3d0|2026-10-16|Guokai Ma|style: clang-format, ignore-cuda markers for the format checks
+3bd1b6717|2026-10-15|Ma, Guokai|Add a nightly multi-rank CPU suite (#8806)
+ca9cdd9e1|2026-10-15|Masahiro Tanaka|[CI] Run torch-latest only on AWS (#8825)
+10ccba42b|2026-10-15|Guokai Ma|fix(kernels): fused_add_norm row indexing — rows 1+ were never written
+cbdc72727|2026-10-15|Guokai Ma|docs+log: scope semantics and fallback visibility (review follow-ups)
+3f80354ee|2026-10-15|Guokai Ma|test(segment_ki): direct parity vs the HF formulas, outputs and gradients
+f762a1648|2026-10-15|Guokai Ma|fix(kernels): stable softplus in gdn_gates for strongly negative x
+d65cf1147|2026-10-15|Guokai Ma|fix(rollout): pass explicit position tensors on the graph path
+2925b7198|2026-10-15|Guokai Ma|revert: batched GEMV kernels measured slower than cuBLAS at b=8
+593e986f2|2026-10-15|Guokai Ma|feat(kernels): fused GDN z-gated output norm
+375ca1b04|2026-10-15|Guokai Ma|feat(kernels): batched dual_gemv_silu_mul for b>1 MLP rows
+85721c49a|2026-10-15|Guokai Ma|feat(kernels): batched quad_gemv writes the concatenated GDN layout
+0825a691c|2026-10-14|Guokai Ma|feat(kernels): fuse q-side norm, RoPE, and output gate into decode_attn
+9275430cc|2026-10-14|Ma, Guokai|ci: retrigger sandbox probe
+52d7f4d79|2026-10-14|Ma, Guokai|ci: probe host GPU driver version in sandbox test logs
+dfd03c639|2026-10-13|Guokai Ma|feat(kernels): fused add+norm at any batch size
+c067d7bc9|2026-10-13|Guokai Ma|feat(kernels): batched decode step for greedy b>1
+1e6951e41|2026-10-13|Guokai Ma|feat(kernels): batched decode attention
+dcd8595c2|2026-10-13|iLeGend|Use C++20 for XPU op builders on torch 2.12+ (#8803)
+1c862f7df|2026-10-12|Zhipeng Wang|Add a pr-checklist agent skill and an AI contribution policy (#8744)
+3a656d3ee|2026-10-12|Han Yu|Add an opt-in fused gate+up grouped GEMM for AutoEP experts (#8733)
+9ec13539a|2026-10-12|Han Yu|Replay AutoEP's DeepEP dispatch layout in non-reentrant checkpoint recompute (#8731)
+e56f41f94|2026-10-12|Guokai Ma|feat(rollout): sample on the captured graph instead of falling back
+200d66347|2026-10-12|Guokai Ma|style: apply yapf to the mask-mapping line
+cd4cb971b|2026-10-11|Han Yu|Add an opt-in chunked causal-LM loss that keeps no full-vocabulary FP32 tensor (#8653)
+ee222bf3d|2026-10-11|iLeGend|[AutoSP] Rebuild query-sharded attention masks before SDPA (#8761)
+52fd6781a|2026-10-11|iLeGend|[AutoSP] Fix tensor truthiness in get_node_shape_meta (#8760)
+a13f6b040|2026-10-11|iLeGend|[AutoSP] Honor seq_dim when AutoSP shards inputs (#8720)
+e759fe439|2026-10-11|Hongwei Chen|[Bug Fix] Fix CPUAdagrad updates with nonzero weight decay (#8781)
+ae1b183f4|2026-10-10|0z5a|[UC] Plan a scale-1 affine shard-to-shard transfer without rebuilding the parameter (#8623)
+3ca100d69|2026-10-10|Han Yu|Add an opt-in fused Triton RMSNorm for Llama-style Hugging Face models (#8645)
+18f92828e|2026-10-10|Ma, Guokai|Guard the shm inference all-reduce on the host ISA (#8701)
+967803b0f|2026-10-10|Hongwei Chen|Use default fp32 tolerances in AutoTP training tests (#8796)
+7b911151e|2026-10-09|pengdurice|Keep the buffers a model names for fp32 in fp32 under ZeRO-3 (#8699)
+3c6a5ca95|2026-10-09|iLeGend|[AutoTP] Support tied embeddings for row-parallel output-head training (#8680)
+1707800a2|2026-10-09|Ma, Guokai|Assert offload-state removal only when offload leaves the accelerator (#8738)
+bc1ad320a|2026-10-09|Han Yu|Release each BF16 gradient once immediate_grad_update has accumulated it (#8654)
+1f1371b62|2026-10-08|Guokai Ma|refactor(segment_ki): drop the DS_TIER1/DS_TIER2 env kill switches
+dff71e0bd|2026-10-08|Guokai Ma|test(segment_ki): assert the live-weight contract deterministically
+4c3371e62|2026-10-08|Guokai Ma|test(segment_ki): direct contract test for decode_step_graph
+537d04000|2026-10-08|Guokai Ma|fix(kernels): match torch.argmax first-index tie rule in step kernels
+e9d812b21|2026-10-08|Guokai Ma|fix(rollout): pass a tensor mask to non-hybrid models on the graph path
+5adfb2058|2026-10-08|Guokai Ma|fix(segment_ki): keep fused QKV off for biased attention projections
+0db6caf27|2026-10-08|Guokai Ma|fix(segment_ki): keep packed-sequence boundaries in the GDN conv/scan
+b90283d51|2026-10-06|Ma, Guokai|Raise Modal nightly Sandbox timeout to 2h (#8746)
+e484d2de1|2026-10-05|Guokai Ma|style: reword a comment codespell flags
+ff93f097b|2026-10-05|Guokai Ma|Merge master into gma/qwen_ki_expr
+0f1d1b062|2026-10-05|Guokai Ma|style: apply yapf to the review-fix changes
+23405978f|2026-10-05|Guokai Ma|fix(rollout): reject continuous batching on hybrid models up front
+623905238|2026-10-05|Guokai Ma|fix(segment_ki): best-effort native op load keyed on builder registration
+c2f9b5c59|2026-10-05|Guokai Ma|fix(rollout): route padded prompts away from the graph path
+77121e422|2026-10-05|Guokai Ma|fix(segment_ki): gate gdn_gates native dispatch on bf16 too
+3459bda4c|2026-10-05|Guokai Ma|refactor: drop the C++ decode-loop fallback layer
+efba6c815|2026-10-05|Guokai Ma|docs: drop Gemma from the seg-KI family list
+b9872afd6|2026-10-05|Guokai Ma|test(segment_ki): gate kernel tests on op-builder registration
+51a791ab8|2026-10-05|Guokai Ma|refactor: move segment-KI op builders into op_builder
+4f793163d|2026-10-05|Guokai Ma|fix(segment_ki): fall back for non-bf16 decode attention inputs
+11d624124|2026-10-05|Guokai Ma|fix(segment_ki): route 3-D single-token GLU activations to the fused kernel
+229b5faba|2026-10-05|Guokai Ma|fix(rollout): pad the token buffer in absolute coordinates after EOS
+3b174956d|2026-10-05|Guokai Ma|fix(rollout): gate full-step-graph decode loop on actual kernel mounting
+1121aaa01|2026-10-05|Guokai Ma|fix(rollout): restore GDN states after capture regardless of step kernel
+c3c8c1fa9|2026-10-05|Guokai Ma|fix(segment_ki): fall back to SDPA attention for padded prompts
+6946a917c|2026-10-05|Guokai Ma|fix(segment_ki): do not truth-test the cu_seq_lens tensor
+e5555393f|2026-10-05|Guokai Ma|fix(segment_ki): keep no-autograd kernels on no-grad paths only
+5ae7bd73e|2026-10-05|Guokai Ma|fix(decode_loop): include cuda_bf16.h and pybind11/functional.h explicitly
+a77aeb676|2026-10-04|nathon|feat(rollout): align decode fronts and trim dead zones (#8497)
+82ecffefa|2026-10-04|Guokai Ma|test: add regression test for softmax_context_int8 alpha scale
+583fc9c35|2026-10-03|Han Yu|Add an opt-in fused Triton RoPE for Hugging Face split-half models (#8663)
+c687df796|2026-10-01|Jeff Rasley|Harden ZeRO-1/2 offload gradient storage lifetime and stream ordering (#8632)
+04e0be2ba|2026-10-01|Ma, Guokai|Fix Ulysses SP registration for string model paths and gloo collectives (#8702)
+bfd291750|2026-10-01|Han Yu|AutoEP: reorder expert rows with gathers on the collective path (#8671)
+2c4ead4bd|2026-10-01|Han Yu|Add opt-in fused AutoEP DeepEP row weighting (#8644)
+b879589ac|2026-10-01|Zhipeng Wang|Add Fengchun Hua (hipudding) to COMMITTERS.md (#8718)
+865fde4f7|2026-09-30|Ma, Guokai|Nightly full-suite run with classified failure triage (#8606)
+11b24d21e|2026-09-29|Han Yu|AutoEP: one program per token in the fused weighted restore forward (#8678)
+084e5f6e2|2026-09-29|iLeGend|Validate the AutoSP SP/DP mesh when registering process groups (#8674)
+245c3a98d|2026-09-29|iLeGend|Check AutoSP sequence length and head count divisibility (#8675)
+ece19cfe7|2026-09-29|iLeGend|Fix FPDT K/V gradient buffers under grouped-query attention (#8665)
+c9e1b4d25|2026-09-28|iLeGend|Fix ZeRO-3 Muon all-gather for mixed parameter shapes (#8628)
+62faee361|2026-09-28|Hongwei Chen|Consolidate PRs for docs and typos (#8689)
+f4b93935c|2026-09-28|Guokai Ma|fix(segment_ki): recognize transformers' SiLUActivation in GLU detection
+8d99be3a9|2026-09-28|Guokai Ma|fix(kernels): reveal current KV slot; pad output tail on the device
+87fddf918|2026-09-28|Guokai Ma|fix(rollout): dtype-gate graph step kernel; hybrid-cache-safe continuous batching
+415d3dee3|2026-09-28|Guokai Ma|fix(segment_ki): SiLU-only GLU detection, 3-D-safe backward, bf16-gated dispatch, live norm scale
+df00e0bae|2026-09-28|Ma, Guokai|Skip fp16-config tests on accelerators without fp16 support (#8684)
+b31faddfc|2026-09-28|Ma, Guokai|docs: document use_segki segment-based kernel injection
+2b14a066b|2026-09-28|Venus-Tzz| Implement FusedLion, FusedLamb, and Quantizer ops for NPU accelerator (#8627)
+97115ce19|2026-09-28|Guokai Ma|fix: drop .cuda() and hardcoded cuda device from kernel tests
+9c0177bf6|2026-09-28|Guokai Ma|fix: align static_cache tests with write-position convention; drop torch.cuda
+016fb7699|2026-09-27|iLeGend|Skip ZeRO DeepCompile backward hooks for AutoSP (#8667)
+2a0cfc9ae|2026-09-27|Guokai Ma|test: kernel-reference consistency + rollout-train-rollout integration
+f6ce9ce9a|2026-09-27|Guokai Ma|cleanup: drop redundant noqa (covered by per-file-ignores in .flake8)
+5d2e2c47d|2026-09-27|YE|docs: add Simplified Chinese translation (README.zh.md) (#8498)
+3f0e8245b|2026-09-27|Guokai Ma|feat: GDN input projections read original weights (co-location safe)
+5f9f48f05|2026-09-27|iLeGend|[AutoTP] Implement VocabParallelEmbedding and enhance tied model support (#8582)
+2bbb1333c|2026-09-26|Guokai Ma|fix: gate decode_attn/fused_norm injection on use_segki
+1ae2d4817|2026-09-26|Guokai Ma|style: apply yapf and clang-format (CI formatting checks)
+d41c9149e|2026-09-26|Guokai Ma|feat: segment-based kernel injection for hybrid-engine rollout
+ceef30ff3|2026-09-25|Guokai Ma|fix: attention_unfused alpha missing norm_factor squaring
+581ac41bd|2026-09-24|Mingyang Wu|Avoid repeated full gradient clearing in ZeRO-3 subgroup updates (#8625)
+67dbc35d9|2026-09-24|nathon|fix: Remove the unused ROCm Apex clone, build, and PYTHONPATH setup. (#8617)
+9fb97fc53|2026-09-24|cherry77-cloud|Fix SequenceTiledCompute backward for empty trailing shards (#8434)
+357102733|2026-09-24|iLeGend|Add affine AutoEP checkpoint placement (#8544)
+a4490b2aa|2026-09-24|Ma, Guokai|Loosen the late-iteration gradient tolerance in the checkpointing test (#8648)
+d099bc61b|2026-09-23|iLeGend|Fix Muon optimizer under ZeRO CPU offload and bound gather buffers (#8464)
+873d07b2c|2026-09-23|iLeGend|Fix 2 CPU failures in cpu-torch-latest (#8629)
+ee1ce8f2f|2026-09-22|iLeGend|Fix pipe tests failures on CPU (#8611)
+6c2fae83e|2026-09-22|Han Yu|Add opt-in regional compilation around AutoEP layers (#8380)
+478228b64|2026-09-22|Venus-Tzz|Implement graph operations for NPU accelerator (#8605)
+2a4ee92b7|2026-09-22|iLeGend|Skip fp16 ZeroPP tests on accelerators without fp16 support (#8610)
+e71b8f333|2026-09-21|Ma, Guokai|Wait for all async all-gathers in coalesced ZeRO-3 parameter gather (#8539)
+0d4aa2747|2026-09-21|Han Yu|Overlap AutoEP split planning with token packing (#8359)
+4bd251b66|2026-09-21|0z5a|[AutoTP] Add optional Liger vocabulary-parallel cross entropy (#8540)
+20a60f221|2026-09-21|Ma, Guokai|Fix silent gradient-bucket drop on CPU in ZeRO-1/2 non-contiguous reduction (#8382)
+b16a3fabb|2026-09-20|Han Yu|Release AutoEP router-logit caches on checkpoint replay exits (#8581)
+468a8ad15|2026-09-20|0z5a|[AutoTP] Support eager row-parallel output head training (#8538)
+6093db0ea|2026-09-20|0z5a|Fix HybridEngine OPT generation with modern cache interfaces (#8523)
+b2370ad92|2026-09-20|achyuthan.s|Describe the GPTBigCode and Yuan shared-QK layouts (#8575)
+0ca14e831|2026-09-18|Venus-Tzz|Register native pinned host memory with the CANN runtime for NPU (#8532)
+5880d38c5|2026-09-18|0z5a|Support Muon in BF16_Optimizer with FP32 gradient accumulation (#8526)
+ef7d23f42|2026-09-18|iLeGend|[AutoTP] Add support for vocab-parallel LM head and related configurations (#8309)
+9ce505d8e|2026-09-18|iLeGend|Upgrade `yapf` to v0.43.0 to fix EOFError failure in CI (#8574)
+4ea3b47be|2026-09-17|Hongwei Chen|Deprecate APEX amp (#8564)
+49afa4533|2026-09-17|Ma, Guokai|Skip heavy CI for docs-only PRs touching root markdown (#8560)
+b7b197ed6|2026-09-17|Ma, Guokai|Derive the autocast test backend and scope the bf16 gate to NCCL (#8559)
+f2b210e4b|2026-09-17|iLeGend|Raise Modal sandbox timeout to absorb full-suite runtime (#8571)
+f9aad0d7e|2026-09-17|Ma, Guokai|Raise Modal sandbox timeout to absorb full-suite runtime
+327190bec|2026-09-17|Ma, Guokai|docs: stop Codex false-alarm on DCO sign-off (#8561)
+83dd543fe|2026-09-16|Ma, Guokai|Cache the Modal sandbox install chain in image layers (#8536)
+e6d2d409c|2026-09-15|Ma, Guokai|Gate the offload-state memory deltas on allocator-backed stats (#8409)
+030630023|2026-09-15|Ma, Guokai|Probe the device module for train_cifar's fork_rng device entries (#8407)
+2ce20d6ac|2026-09-14|cherry77-cloud|Fix sequence overlap backward gradient permutation (#8342)
+7c1b0f2c7|2026-09-14|cherry77-cloud|Validate positive inference and HybridEngine max output tokens (#8343)
+c102bbd1f|2026-09-14|Zhipeng Wang|[Phase 2] Add NEON SIMD path for CPU Adam on AArch64 (#8453)
+e76a28053|2026-09-11|0z5a|Fix universal checkpoint resume across AutoTP sizes (#8474)
+29d0abbc2|2026-09-10|Han Yu|Avoid collective token preparation for AutoEP DeepEP (#8423)
+1e90aa9f2|2026-09-07|Ma, Guokai|[Workflow] run modal GPU workflows only from the merge queue (#8412)
+666720b44|2026-09-07|Ma, Guokai|Split the modal CI budget into acquisition and test phases (#8404)
+32110a957|2026-09-05|poorpaper|Preserve AutoEP score correction bias buffers (#8369)
+05daf0598|2026-09-04|Ma, Guokai|[Workflow] Raise modal CI timeouts to absorb slower sandbox provisioning (#8403)
+4fd3c8251|2026-09-03|Ma, Guokai|Use device names, not rank ids, for device placement in test helpers (#8397)
+d3a1b685c|2026-09-03|Ma, Guokai|Do not pin DDP device_ids for CPU reference models (#8399)
+493dafa0b|2026-09-03|Ma, Guokai|Skip fp16-config tests on accelerators without fp16 support (#8398)
+f15c990d7|2026-09-03|Ma, Guokai|docs: add test discipline rules to agent guidelines (#8372)
+56de57058|2026-09-02|alanhuangyoo|Add nccl_version to the source-checkout torch_info fallback (#8383)
+8e64a09bf|2026-09-02|promptsmith1990|Recognize Qwen3.5's RMSNorm variants in AutoTP module loading (#8306)
+1c5cc6bf0|2026-09-01|nathon|perf(rollout): profile prefill and decode forwards (#8350)
+534dc0e70|2026-09-01|Han Yu|Add an opt-in DeepEP transport for the AutoEP expert all-to-all (#8213)
+8fd2d8633|2026-08-31|pengdurice|use relationships to decide
+ba3246dee|2026-08-31|Zhipeng Wang|Add macOS (MPS) CI workflow and a torch floor check for the MPS accelerator (#8335)
+020893ef8|2026-08-31|Xinyu Lian|feat(cpu-adam): add ARM SVE update kernel (#8365)
+183c7f957|2026-08-31|Ma, Guokai|[AutoTP] Replace tp_shard process-wide globals with per-model AutoTPMeta (#8241)
+c7cc64a90|2026-08-27|Zhipeng Wang|Honor adam_w_mode in the CPU multi_tensor_adam binding (#8307)
+a9505fd65|2026-08-26|nathon|feat(opsd): share prompt prefill across rollout samples (#8296)
+e88badfea|2026-08-26|Ma, Guokai|XPU: resolve the SYCL runtime by mapped path instead of a hardcoded soname
+6e0a597d9|2026-08-26|Ma, Guokai|XPU: bind to torch's SYCL runtime instead of loading a second one
+fa1ca15de|2026-08-26|Ma, Guokai|XPU: register native pinned host memory with the SYCL runtime
+715965e02|2026-08-26|Zhipeng Wang|[Apple Silicon Support Phase 1] Add Metal FusedAdam kernel and CPU Adam build for Apple Silicon (#8300)
+da4aa3513|2026-08-24|Guokai Ma|Fix NameError: print_dist is called but never imported in auto_tp
+9311fd559|2026-08-24|Zhipeng Wang|Route isend/irecv to nonblocking backend methods and stage them as async on MPS (#8303)
+cb2608064|2026-08-23|Olatunji Ruwase|Register native pinned host memory with CUDA for GPU DMA (#8283)
+fb57b819b|2026-08-23|nathon|fix(engine): resolve inference workspace attribute lookup (#8288)
+64fcec6ba|2026-08-23|Zhipeng Wang|Enable DeepSpeed support on Apple Silicon (MPS) with ZeRO Stage 1-3 (#8293)
+f5671753c|2026-08-23|Ehsan|fix: stop DeepSpeedConfig writing max_grad_norm back into the caller's config dict (#8289)
+3ac9b67f8|2026-08-21|Guokai Ma|Run tests/unit/model_parallelism in the modal GPU workflow
+aa3914df8|2026-08-20|iLeGend|[AutoTP] Complete uneven sharding and universal checkpoint support (#8185)
+80c8e5ba4|2026-08-19|Zhipeng Wang|Add CUDA graph support for HybridEngine generation (#8271)
+313ce47bd|2026-08-19|Zhipeng Wang|Fix ZeRO-3 crash in AutoTP universal-checkpoint metadata (#8270)
+c5331bc19|2026-08-17|Zhipeng Wang|Fix int32 overflow in Triton grouped-GEMM expert offset (#8261)
+1cae4920e|2026-08-15|Zupeng Wang|Add configurable sum gradient reduction (#8232)
+8cae9d28a|2026-08-11|Vineeth Sai Varikuntla|Implement the documented per-param-group lists in OneCycle (#8201)
+7dfa67aea|2026-08-07|Ma, Guokai|fix(zero3): async grad offload + pinned offload buffers by default (#8207)
+4e3acb1e3|2026-08-05|Ehsan|Fix ZeRO-3 all_reduce param fetch stride for padded parameters (#8158)
+6498adc5b|2026-08-04|Ma, Guokai|Consolidate LR scheduler tensor-LR tests into a contract suite (#8206)
+d8dd9e43c|2026-08-03|Masahiro Tanaka|Fix DeepCompile ZeRO-3 gathered parameter ownership (#8157)
+d2bd087c6|2026-08-02|Masahiro Tanaka|Remove redundant DCO workflow (#8188)
+eec237ee8|2026-08-03|Ma, Guokai|[AutoTP] Fix ZeRO-3 checkpoint consolidation to gather across TP and DP (#8168)
+615e6d5e0|2026-07-29|Masahiro Tanaka|Scope DeepCompile compiler state to graph and engine lifecycles (#8159)
+d3265209f|2026-07-25|Ma, Guokai|[AutoTP] Allow ZeRO stage 3 inference with tensor parallelism (#8167)
+4c275f9ee|2026-07-17|Zhipeng Wang|Update Zhipeng Wang affiliation to Google in COMMITTERS.md (#8153)
+711bd11ec|2026-07-13|Arun Sharma|ZeRO 1/2: wait on all IPG-bucket producer streams in average_tensor (#8061) (#8080)
+8d07af91b|2026-07-13|Zhipeng Wang|Add governance process page to DeepSpeed website
+429e2ad21|2026-07-11|Zhipeng Wang|Add Hybrid Engine rollout in DeepSpeed to support On-Policy Distillation (OPSD) Trainer (#8027)
+5aef6d883|2026-06-29|achyuthan.s|Avoid CUDA context initialization during op compatibility checks at import (#8078)
+7aafb3290|2026-06-27|Ma, Guokai|fix: AutoTP partition_config uses full hierarchical module path (#8088)
+7c3fbdc0d|2026-06-11|Masahiro Tanaka|Add AutoEP (#7938)
+65e5f6fc5|2026-06-10|flutist-alibaba|fix(transformer): use correct stride in Transpose_Kernel shared memory indexing to eliminate bank conflicts (#8055)
+918b69043|2026-06-08|Guokai Ma|fix(rollout): fix CUDA graph capture producing incorrect logits
+5e4e8d124|2026-06-08|Guokai Ma|expand question list to 200+
+f9a73e063|2026-06-07|Guokai Ma|rollout: add FlashInfer kernel manager and vLLM compat shim
+60dd200a8|2026-06-06|Guokai Ma|fix: AutoTP _replace_module uses full hierarchical path for pattern matching
+db8289adb|2026-06-05|Guokai Ma|rollout: fix hybrid engine device index bug, vllm import path, and smoke configs
+d1454ccf1|2026-06-05|Guokai Ma|remove weight_bridge: vLLM handles TP slicing internally
+b82b5a3a3|2026-06-05|Guokai Ma|fix: remove student_model_path from RolloutConfig in tests
+94a5551f1|2026-06-05|Guokai Ma|test: add CPU unit tests for VLLMRollout and HybridEngineRollout
+088fcf966|2026-06-05|Guokai Ma|move rollout tests from examples/opsd/tests to tests/unit/runtime/rollout
+0886a10bb|2026-06-05|Guokai Ma|refactor: remove naive HF generate path from HybridEngineRollout
+d4bc9509d|2026-06-05|Guokai Ma|feat: add vllm_python config to specify vLLM interpreter
+9a262aee9|2026-06-05|Guokai Ma|feat: abstract weight transfer backend (gdr/http) for VLLMRollout
+affcf4395|2026-06-05|Guokai Ma|refactor: drop redundant _rlhf_ prefix from VLLMRollout private methods
+3e486febf|2026-06-01|Masahiro Tanaka|Fix DeepCompile ZeRO-3 release parameter lifetime (#8032)
+6384396b4|2026-05-26|Zhipeng Wang|Add OPSD vLLM rollout scaffold, Qwen2/Qwen3 weight bridges, and README
+837787a04|2026-05-26|Zhipeng Wang|Add OPSD trainer, hybrid-engine rollout, and end-to-end entry point
+14d8fe7ee|2026-05-26|Zhipeng Wang|Add OPSD frozen teacher with CPU logit cache + tests
+932f0b522|2026-05-26|Zhipeng Wang|Add OPSD example: config, divergence losses, utils + tests
+bd71eed64|2026-05-21|Ma, Guokai|fix gemma4 num attention head bugs (from #7975) (#7990)
+de4730918|2026-05-21|Ma, Guokai|[Blog] Muon Optimizer Support in DeepSpeed (#7962)
+d5356e074|2026-05-18|Max Tretikov|Auto-detect CUTLASS for EvoformerAttention (#8000)
+dde07ab82|2026-05-18|Guokai Ma|fix(muon): respect ns_method in expert group path
+66af8f03a|2026-05-14|inkcherry|zero3: SDMA allgather via mori (sdma_allgather)  (#7999)
+809c56c98|2026-05-06|Guokai Ma|docs: add test directory convention to AGENTS.md
+8a77f381a|2026-04-30|Ma, Guokai|Add Gram Newton-Schulz orthogonalization for Muon optimizer    (#7953)
+5b441027b|2026-04-30|heurry|Add DeepSpeed NVTX domain support (#7988)
+37e232faf|2026-04-04|Ma, Guokai|fix(zero): detach flat buffer to prevent autograd inplace error on CP… (#7948)
+7f8aff512|2026-04-03|Guokai Ma|test(zero): add training step coverage for accelerator flatten path
+0bfe45e3a|2026-04-02|Ma, Guokai|remove unnecessary detach comment
+b70e8629e|2026-04-02|Ma, Guokai|fix(zero): detach flat buffer to prevent autograd inplace error on CPU accelerator
+9486ab75e|2026-03-30|Zhipeng Wang|Remove Microsoft Corporation copyright from AGENTS.md and CLAUDE.md (#7932)
+5efb24ac7|2026-03-29|Neel Dani|Merging AutoSP into DeepSpeed (#7860)
+c98d2553b|2026-03-29|Zhipeng Wang|Remove Microsoft Corporation copyright from AGENTS.md and CLAUDE.md
+abb88ceb5|2026-03-30|Ma, Guokai|AGENTS.md: Add pre-commit command to existing CI requirements line (#7930)
+b14e5b461|2026-03-26|PKUWZP|Address tohtana's review feedback for XLA/TPU support
+7f6ea955b|2026-03-26|PKUWZP|Address review feedback for XLA/TPU support
+956ec6fb1|2026-03-25|Zhipeng Wang|Extending Muon Optimizer Support for ZeRO Stage 3 (#7919)
+da9b77384|2026-03-25|PKUWZP|Address review feedback for Muon ZeRO Stage 3 support
+a240c4da7|2026-03-25|Ma, Guokai|Add HuggingFace tp_plan support for AutoTP (#7901)
+5ce3abbf2|2026-03-24|instantraaamen|fix: remove unnecessary shell=True in ROCm GPU architecture detection (#7915)
+56451ea0f|2026-03-23|PKUWZP|Extending Muon Optimizer Support for ZeRO Stage 3
+65cf60fda|2026-03-23|PKUWZP|Relax XLA backend test initialization assertion
+623df9eac|2026-03-23|PKUWZP|Import XLA test target module explicitly
+7debfbbb2|2026-03-23|PKUWZP|Patch fake torch_xla before import in test
+41d0f7e93|2026-03-21|PKUWZP|Fix XLA backend unit test import
+dbfd0a91f|2026-03-21|PKUWZP|Fix formatting hooks for XLA backend test
+7f82c20de|2026-03-21|PKUWZP|Fix TPU device selection for XLA workers
+8acc916e4|2026-03-21|PKUWZP|Add torch_xla TPU support for ZeRO-1/2
+d9a4aadba|2026-03-10|Artem Kuzmitckii|[Bloom] Fix hangs of bloom test (#7890)
+a41a96b19|2026-03-03|Ma, Guokai|Remove amp() from abstract accelerator (#7879)
+d8e15da43|2026-03-02|Ma, Guokai|XPU use stock pytorch instead of Intel Extension for PyTorch (#7877)
+116dbe284|2026-03-02|Ma, Guokai|Fix: only add parameter with grads to parameter group (#7869)
+dbc1b075a|2026-02-18|Masahiro Tanaka|Fix ROCm BF16 conversion intrinsics in inference v2 (#7843) (#7846)
+84af82212|2026-02-13|Kento Sugama|Z1/2 init: flatten params on device (#7828)
+7b763459f|2026-01-28|nathon|Fix typos in accelerator setup guide (#7818)
+5aa2d17dd|2026-01-20|Masahiro Tanaka|Add full test suite workflow (#7795)
+067550459|2026-01-18|Santi Villalba|Fix Evoformer compilation (#7760)
+43125a753|2026-01-18|Santi Villalba|Fix Evoformer compilation (#7760)
+7bbb6c776|2026-01-15|Artem Kuzmitckii|Fix multiprocessing testcase (#7743)
+d7bb6f344|2026-01-05|Artem Kuzmitckii|[AMD] Skipped amp testcases for ROCm (#7745)
+5373a8800|2025-12-17|Artem Kuzmitckii|Fix testcases that depends on triton (#7731)
+b00b75f05|2025-12-10|Artem Kuzmitckii|[AMD][ROCm] Improve support of AMD (#7448)
+28fbb8081|2025-12-03|Ramya Ramineni|[ROCm] Relax tolerances for FP8 unit test for fp16 and bf16 cases (#7655)
+7f2f42325|2025-11-26|Ma, Guokai|Put Muon optimizer momentum buffer on GPU (#7648)
+51dc88842|2025-11-19|Masahiro Tanaka|Trust intel server for XPU tests (#7698)
+a83fd7b45|2025-11-19|Ma, Guokai|Add Qwen2.5 to AutoTP model list (#7696)
+df59f203f|2025-11-11|Ma, Guokai|allow seperate learning rate "muon_lr" and "adam_lr" for muon optimizer (#7658)
+d56e847ba|2025-10-30|Ramya Ramineni|Fix misplaced overflow handling return in fused_optimizer.py (#7645)
+632ab6b2b|2025-10-26|Guokai Ma|make torch.compile more adaptive to old pytorch version
+e02c0ec98|2025-10-24|Guokai Ma|apply torch.compile to Muon optimizer
+bbb4bfcf6|2025-10-24|Guokai Ma|make muon optimizer totally running on GPU
+5b41be38b|2025-10-23|Olatunji Ruwase|Merge branch 'master' into zhipwang_dev
+67b365aff|2025-10-22|Ma, Guokai|No Muon optimizer for embeding and lm_head layer (#7641)
+7af561c2b|2025-10-22|Wang Yan|Fix illegal memory access with multi_tensor_apply size above INT_MAX (#7639)
+69e03e52d|2025-10-14|Liangliang Ma|[XPU][CI] recover xpu-max1100 workflow (#7630)
+7cb1b88ec|2025-10-13|JoshWoo2003|Add ZenFlow code for Stage 3 (#7516)
+0d15c5f2d|2025-10-09|Ma, Guokai|fix some bugs
+1978617c6|2025-10-09|Ma, Guokai|allow config grad convert on CPU
+018bb69f3|2025-10-09|Ma, Guokai|Provide option to not convert GPU grad to FP32 before copy to CPU
+af56ed4d3|2025-09-24|Xinyu Lian|SuperOffload Release (#7559)
+2585881ae|2025-09-17|Ma, Guokai|Make Muon optimizer easier to enable (#7555)
+08879a391|2025-09-05|kaixuanliu|avoid setting device_id to `init_process_group` (#7542)
+78a74874b|2025-09-05|MingjieLuAMD|fix get_cuda_compile_flag (#7521)
+43537d0a6|2025-09-04|Ma, Guokai|Autotune ZenFlow affinity (#7506)
+9bf215d21|2025-08-29|heyujiao99|Add riscv64 cpu support in deepspeed_shm_comm op (#7519)
+66ad27804|2025-08-26|Zhipeng Wang|Enabling Muon Optimizer in DeepSpeed (#7509)
+e4662faff|2025-08-26|Zhipeng Wang|Update TSC Committers (#7517)
+bc8c0db3b|2025-08-21|YiMing Liu|Support DeepSpeed offload and reload states with ZeRO1 and ZeRO2 (#7421)
+33cd94500|2025-08-15|Yao Matrix|fix xpu device_id AttributeError issue (#7488)
+aaf1b0c04|2025-08-12|Olatunji Ruwase|Merge branch 'master' into zhipwang_dev
+0e51e0939|2025-08-02|WoosungMyung|Add getter APIs for TP/PP/DP ranks in DeepSpeedEngine (#7427)
+a687d327e|2025-07-12|Sam Foreman|fix: Propagate `strip_tensor_paddings` (#7426)
+7e907a255|2025-07-11|Olatunji Ruwase|Merge branch 'master' into zhipwang_dev
+a755a9e52|2025-06-30|ℍ𝕠𝕝𝕝𝕠𝕨 𝕄𝕒𝕟|fix: Add `csrc/compile` to include paths for DeepCompile builder (#7401)
+d33baf009|2025-06-20|Ramya Ramineni|Relax tolerances for FP8 unit test only for ROCm + FP16  (#7373)
+ed5f73755|2025-06-19|Masahiro Tanaka|Enable torch.autocast with ZeRO (#6993)
+d3b9cb8c4|2025-06-19|Stas Bekman|sequence parallel default dtype (#7364)
+4d0c15963|2025-06-09|Felix Gondwe|Fix docs that are rendering Incorrectly (#7344)
+e440506be|2025-06-09|Olatunji Ruwase|Improve overflow handling in ZeRO (#6976)
+24a1d8f93|2025-06-06|Olatunji Ruwase|DeepNVMe update (#7215)
+8b03a3564|2025-06-03|inkcherry|Fix ci hang in torch2.7& improve ut (#7321)
+0baf79ead|2025-05-30|pencil-hub|fix asymmetric in dequantize (#7283)
+b666844ff|2025-05-25|ℍ𝕠𝕝𝕝𝕠𝕨 𝕄𝕒𝕟|Fix AutoTP gathering replaced layer params when bias is not None (#7257)
+d4032ec7d|2025-05-23|Zhipeng Wang|Update COMMITTERS.md (#7305)
+13827699b|2025-05-22|Zhipeng Wang|Update COMMITTERS.md
+0060bfa4c|2025-05-22|Zhipeng Wang|Update COMMITTERS.md
+8f5c8b32e|2025-05-22|Zhipeng Wang|Update COMMITTERS.md
+bdba8231b|2025-05-23|YiSheng5|[XPU] Support XCCL on deepspeed side (#7299)
+41fceadee|2025-05-21|ranzhejiang|Add qwen3moe meta loading for AutoTP (#7297)
+80bc7b76d|2025-05-19|Ma, Guokai|Add qwen3 meta loading for AutoTP (#7293)
+5a4e7a08e|2025-05-16|Liangliang Ma|[XPU] update xpu-max1100 CI workflow to torch 2.7 (#7284)
+d79bd930d|2025-04-22|Yejing Lai|Add cpu accelerator fp16 dtype support (#7207)
+625ea528d|2025-04-18|ℍ𝕠𝕝𝕝𝕠𝕨 𝕄𝕒𝕟|Pass `with_cuda` arg for jit_load in OpBuilder (#7226)
+0f224d79c|2025-04-17|ℍ𝕠𝕝𝕝𝕠𝕨 𝕄𝕒𝕟|Fix build on AMD GPUs (related to DeepCompile) (#7224)
+29fa95a81|2025-04-08|inkcherry|update dependencies version info (#7206)
+79ff16272|2025-04-02|Max Kovalenko|Update to new torch grad hook API: BF16Optimizer and Stage2 (#7189)
+11aca297e|2025-04-02|Yejing-Lai|Add qwen3 autotp support (#7187)
+b8cc1eb07|2025-03-29|inkcherry|async tp allreduce  (#7115)
+20f988ead|2025-03-27|Bruno Magalhaes|Variable batch size and LR scheduler (#7104)
+78ec0254c|2025-03-21|inkcherry|hf tp+zero training doc. (#7151)
+ea61c6ca5|2025-03-17|A-transformer|Correct the BACKWARD_PREFETCH_SUBMIT mismatch (#7120)
+8df6245e7|2025-03-14|A-transformer|Add conditional expression (#7119)
+c7934014b|2025-03-11|inkcherry|fix keep_module_on_host (#7112)
+ec2e93e30|2025-03-08|Raza Sikander|Update gaudi2 nightly,ci to latest 1.20.0 build (#7093)
+240c2a7b2|2025-03-05|Yejing-Lai|Fix fused_qkv print model ValueError (#7109)
+feeaa2e41|2025-03-04|Max Kovalenko|Avoid graph breaks in torch.compile caused by inner classes in the backward hooks (#7062)
+6eb5baa7e|2025-03-04|Max Kovalenko|Avoid graph breaks by disabling sourceless calls in instrument_w_nvtx (#7081)
+5ab858932|2025-02-26|Yejing-Lai|Add DeepseekV3 AutoTP. (#7045)
+c91d22568|2025-02-25|Yejing-Lai|Fix meta load tensor imcompatible issue (#7073)
+c0f4235de|2025-02-20|inkcherry|add autoTP training zero2  tests (#7049)
+5326873fb|2025-02-18|Logan Adams|Update setup.py handling of ROCm cupy (#7051)
+4996cae53|2025-02-14|Joe Mayer|AIO on ROCM (#7023)
+230f479e6|2025-02-13|Ramya Ramineni|[ROCm] Enable fp_quantizer on ROCm (#7027)
+1ca83a6bb|2025-03-21|inkcherry|hf tp+zero training doc. (#7151)
+64fcff052|2025-03-17|A-transformer|Correct the BACKWARD_PREFETCH_SUBMIT mismatch (#7120)
+39027c300|2025-03-14|A-transformer|Add conditional expression (#7119)
+8ec1af5f5|2025-03-11|inkcherry|fix keep_module_on_host (#7112)
+c1acd49cd|2025-03-08|Raza Sikander|Update gaudi2 nightly,ci to latest 1.20.0 build (#7093)
+71807bceb|2025-03-05|Yejing-Lai|Fix fused_qkv print model ValueError (#7109)
+776822fe2|2025-03-04|Max Kovalenko|Avoid graph breaks in torch.compile caused by inner classes in the backward hooks (#7062)
+a88f56a04|2025-03-04|Max Kovalenko|Avoid graph breaks by disabling sourceless calls in instrument_w_nvtx (#7081)
+f0401ade2|2025-02-26|Yejing-Lai|Add DeepseekV3 AutoTP. (#7045)
+4b7e2c909|2025-02-25|Yejing-Lai|Fix meta load tensor imcompatible issue (#7073)
+d98204b9f|2025-02-20|inkcherry|add autoTP training zero2  tests (#7049)
+7288e6198|2025-02-18|Logan Adams|Update setup.py handling of ROCm cupy (#7051)
+14b3cce4a|2025-02-14|Joe Mayer|AIO on ROCM (#7023)
+5a361e11e|2025-02-13|Ramya Ramineni|[ROCm] Enable fp_quantizer on ROCm (#7027)
+079de6bdf|2025-02-12|Logan Adams|Update workflows to cuda 12.4 (#7000)
+549e11d2c|2025-02-12|Roman Fitzjalen|fix hostname -I for macOS #6497 (#6990)
+f04649d27|2025-02-06|inkcherry|autotp training(fix dco) (#7004)
+e7fc59865|2025-02-06|Liangliang Ma|[XPU] max1100 workflow update for docker and softwares (#7003)
+f4caed6d4|2025-02-04|Fabien Dupont|Allow NVIDIA Blackwell (#6991)
+1640f6df4|2025-01-24|Logan Adams|Update build_win.bat script to exclue GDS op as it lacks Windows support. (#6971)
+f8c9f314f|2025-01-07|hj-wei|[BUG FIX]:fix get torch.version.cuda error when cuda is None in rocm (#6909)
+0b25630ab|2024-12-18|Daniel Huang|Add arctic model support by adding w2 to all_reduce (#6856)
+fc7c07007|2024-12-14|keiwoo|Update real_accelerator.py (#6845)
+cd20a3bbc|2024-11-22|ChenWenbin|Fix potential memory issues when use deepspeed Z3 (#6726)
+1fdad1fa5|2024-11-19|baodi|make xpu ops compatible with oneapi 2025.0 (#6760)
+b45ca2635|2024-11-11|Logan Adams|Update AMD apex version (#6739)
+2b41d6212|2024-11-04|Jagadish Krishnamoorthy|[Bug Fix] Support threads_per_head < 64 for wavefront size of 64 (#6622)
+0e11b081b|2024-10-28|Logan Adams|Update base docker image for A6000 GPU tests (#6681)
+40bde528b|2024-10-21|Liangliang Ma|[XPU] upgrade xpu max1100 CI workflow to pytorch2.3 (#6646)
+b93c7a20c|2024-10-04|Jagadish Krishnamoorthy|[ROCm] Fix subprocess error (#6587)
+2a56f5339|2024-09-17|ShifaAbu|Added Intel Gaudi to Accelerator Setup Guide (#6543)
+2a647c51d|2024-09-06|Roger Feng|Fix the broken url link (#6500)
+10ba3dde8|2024-09-04|Alex Morehead|Handle an edge case where `CUDA_HOME` is not defined on ROCm systems (#6488)
+a7ffe540f|2024-08-29|Ramya Ramineni|Avoid gds build errors on ROCm (#6456)
+4864991f5|2024-08-28|Siddartha Naidu|Allow triton==3.0.x for fp_quantizer (#6447)
+405b6d5e3|2024-08-29|Roger Feng|Add the accelerator setup guide link in Getting Started page (#6452)
+b81b197ec|2024-08-23|Yizhou Wang|[XPU] API align with new intel pytorch extension release (#6395)
+ecf4d4952|2024-08-16|Logan Adams|Test with nvidia container
+9a3ede707|2024-08-16|inkcherry|add moe topk(k>2) gate support (#5881)
+30428d031|2024-08-15|Rohan Potdar|move pynvml install to setup.py (#5840)
+2ef822321|2024-08-02|Olatunji Ruwase|Fix NV references (#5821)
+23d0e0221|2024-08-01|Logan Adams|Update to ROCm6 (#5491)
+f82d08862|2024-08-01|Ramya Ramineni|[ROCm] Get rocm version from /opt/rocm/.info/version (#5815)
+550f9c75b|2024-07-31|trixirt|Find ROCm on Fedora (#5705)
+45b363504|2024-07-26|YiSheng5|[XPU]Use host time to replace xpu time when IPEX version slower than 2.5. (#5796)
+6a163e03f|2024-07-19|Abhishek Kulkarni|Add support for Microsoft Phi-3 model to DeepSpeed-FastGen (#5559)
+e39229676|2024-07-02|baodi|update xpu fusedadam opbuilder for pytorch 2.3 (#5702)
+d254d75ef|2024-06-21|Yizhou Wang|[XPU] support op builder from intel_extension_for_pytorch kernel path (#5425)
+11a62a063|2024-06-06|Liangliang-Ma|Add Compressedbackend for Onebit optimizers (#5473)
+76c9c69fb|2024-05-17|Ramya Ramineni|Rocm warp size fix (#5402)
+d3dd8e745|2024-05-16|Ramya Ramineni|rocblas -> hipblas changes for ROCm (#5401)
+82ce4ae81|2024-05-13|Logan Adams|Switch pynvml to nvidia-ml-py (#5529)
+0651cc344|2024-05-13|Logan Adams|Merge branch 'master' into loadams/amd-57
+7236186f6|2024-05-13|Logan Adams|Switch pynvml to nvidia-ml-py
+5e6c9b931|2024-04-23|Jeff Rasley|OptimizedLinear implementation (#5355)
+9b6ef9e1f|2024-04-23|Wei Fu|64bit indexing fused adam (#5187)
+47b2a0be6|2024-04-19|Logan Adams|Merge branch 'master' into loadams/amd-57
+4676eb065|2024-04-18|Logan Adams|Merge branch 'master' into loadams/amd-57
+3194fe85c|2024-04-18|Logan Adams|Add required paths to trigger AMD tests on PRs (#5406)
+b22706a72|2024-04-18|Ma, Guokai|[CPU] Support SHM based inference_all_reduce in TorchBackend (#5391)
+21709f794|2024-04-17|Logan Adams|Merge branch 'master' into loadams/update-amd-required-paths
+1db71f91d|2024-04-12|root|Add required paths to trigger AMD tests on PRs
+a8b821535|2024-04-10|Reza Yazdani|Optimize the fp-dequantizer to get high memory-BW utilization (#5373)
+cc9e7b9c7|2024-04-11|Liangliang-Ma|Update README.md for intel XPU support (#5389)
+873738897|2024-04-10|Liangliang-Ma|Add CI for Intel XPU/Max1100 (#5376)
+6a4b96a16|2024-04-05|Roger Feng|logger update with torch master changes (#5346)
+e92426bac|2024-04-01|Logan Adams|Merge branch 'master' into loadams/amd-57
+2814b5a21|2024-04-01|Logan Adams|Update amd-tests to be unit-tests to require on PRs
+1bc15efec|2024-04-01|Logan Adams|Revert "Rename test group from amd-test to unit-tests to make rrequired when enabled and running on PRs"
+378440d90|2024-04-01|Logan Adams|Rename test group from amd-test to unit-tests to make rrequired when enabled and running on PRs
+d907e71e2|2024-04-01|Logan Adams|Run AMD PR tests when paths are modified
+8d053b599|2024-04-01|Logan Adams|Merge branch 'master' into loadams/amd-57
+c80794f3c|2024-03-28|Logan Adams|Update to use ROCm 5.7
+0529eac63|2024-03-20|BacharL|Add intel gaudi to contributed HW in README (#5300)
+b112c99ea|2024-03-13|Masahiro Tanaka|Fix loading a universal checkpoint (#5263)
+49359d0bc|2024-03-12|Ramya Ramineni|Replace HIP_PLATFORM_HCC with HIP_PLATFORM_AMD (#5264)
+c08e69f21|2024-03-13|Ma, Guokai|Make op builder detection adapt to accelerator change (#5206)
+3e06a154b|2024-03-04|Logan Adams|Rename nv-torch-latest-cpu workflow to cpu-torch-latest (#5226)
+7d42638bb|2024-02-22|Lev Kurilenko|Merge branch 'master' into lekurile/add_hip_abstraction
+d2734ce40|2024-02-22|Lev Kurilenko|Merge branch 'lekurile/add_hip_abstraction' of https://github.com/microsoft/DeepSpeed into lekurile/add_hip_abstraction
+8bf2aa996|2024-02-15|Logan Adams|Merge branch 'master' into lekurile/add_hip_abstraction
+050a45d42|2024-02-14|Lev Kurilenko|Merge branch 'master' into lekurile/add_hip_abstraction
+a80e0a5c5|2024-02-13|Logan Adams|Merge branch 'master' into lekurile/add_hip_abstraction
+09ee6e11b|2024-02-12|Lev Kurilenko|import torch in HIP accelerator check
+943cd82e1|2024-02-12|Lev Kurilenko|Clean up HIP accelerator
+feda27e56|2024-02-12|Lev Kurilenko|Add try-except to hip accelerator
+0a72e6f90|2024-02-12|Lev Kurilenko|Add HIP device abstraction, update Triton skip logic
+25a02047a|2024-02-09|Lev Kurilenko|Add HIP conversion file outputs to .gitignore (#5111)
+d04a8386d|2024-02-09|Lev Kurilenko|Skip Triton import for AMD (#5110)
+84f9b59a6|2024-02-05|Lev Kurilenko|Merge branch 'master' into lekurile/kernel_hip_amd
+d7d309b38|2024-02-05|Lev Kurilenko|Remove hip_ops folder
+439e2dcfb|2024-02-02|Lev Kurilenko|HIP-ify headers
+422ebd157|2024-02-02|Lev Kurilenko|Initial HIP work
+f2d4845f0|2024-01-10|Ramya Ramineni|Enable quantizer op on ROCm (#4114)
+40e6764eb|2024-01-10|Logan Adams|Merge branch 'master' into loadams/rocm6
+f4f31317e|2024-01-06|Ma, Guokai|[XPU] XPU accelerator support for Intel GPU device (#4547)
+c8c57b8c2|2024-01-06|Wang, Yi|add sharded loading for safetensors in AutoTP (#4854)
+c84c28d23|2024-01-05|Abhilash Majumder|Support cpu tensors without direct device invocation (#3842)
+53cdfa1cd|2024-01-04|Logan Adams|Update to ROCm 5.7
+c20f6fa4e|2023-12-19|baodi|support baichuan model: (#4721)
+29f840fd1|2023-12-09|Wang, Yi|fix autoTP issue for mpt (trust_remote_code=True) (#4787)
+9dfb06de3|2023-12-05|Ramya Ramineni|Resolve any '..' in the file paths using os.path.abspath() (#4709)
+6b8103b46|2023-11-28|Jeff Rasley|[docs] Intel inference blog (#4734)
+0ec2d3e4b|2023-11-18|Yi30|Add get and set APIs for the ZeRO-3 partitioned parameters (#4681)
+3b1cf1fdc|2023-11-08|Bhavya Medishetty|Diffusers attention script update triton2.1 (#4573)
+0daf7f2ae|2023-11-08|Ramya Ramineni|Added __HIP_PLATFORM_AMD__=1 for non JIT build (#4585)
+8f168c2f8|2023-10-27|Xie Zejian|fix multiple definition while building evoformer (#4556)
+764f5b073|2023-10-26|Ramya Ramineni|Added __HIP_PLATFORM_AMD__=1 (#4570)
+f15cccfa0|2023-10-26|Ma, Guokai|[AutoTP] Make AutoTP work when num_heads not divisible by number of workers (#4011)
+e23835110|2023-10-20|Logan Adams|ROCm 6.0 prep changes (#4537)
+c7724c618|2023-10-19|Logan Adams|Switch from HIP_PLATFORM_HCC to HIP_PLATFORM_AMD (#4539)
+f7a9ad983|2023-10-18|Logan Adams|Merge branch 'master' into loadams/rocm-fixes
+6996f3936|2023-10-16|GuanhuaWang|make ds_adam_step_plus_copy() works on AMD GPUs
+a06b17226|2023-10-16|GuanhuaWang|make ds_adam_step_plus_copy() works for AMD gpus
+427253b94|2023-10-10|Logan Adams|Update ROCm verison (#4486)
+5a0b50be3|2023-10-09|Logan Adams|Add AMD team to CI issue creation
+6763e2de6|2023-10-09|Yejing-Lai|add lm_head and embed_out tensor parallel (#3962)
+d72edb3b0|2023-10-06|Wang, Yi|fix lm head overriden issue, move it from checkpoint in-loop loading to out loop (#4206)
+bb5c1b7ed|2023-10-04|Logan Adams|Merge branch 'master' into loadams/rocm-fixes
+9c22801f5|2023-10-04|Alexander Jipa|documenting load_from_fp32_weights config parameter (#4449)
+5cec8fc82|2023-09-14|Logan Adams|Merge branch 'master' into loadams/rocm-fixes
+0f254e5a0|2023-09-14|Logan Adams|Merge branch 'loadams/amd-apex' into loadams/rocm-fixes
+542dc0d5c|2023-09-08|Connor Holmes|AMD Kernel Compatibility Fixes (#3180)
+301f363fe|2023-09-07|Ammar Ahmad Awan|Merge branch 'master' into cholmes/fix_reduction_utils_amd
+e801e6d71|2023-09-05|Alexander Jipa|skipping redundant MoE optimizer state loading (#4120)
+1ea0e855b|2023-08-31|Logan Adams|Merge branch 'master' into loadams/rocm-fixes
+5dbc53132|2023-08-30|Logan Adams|Enable AMD MI200 and H100 to run on branches for testing (#4238)
+b24aaacd5|2023-08-29|Logan Adams|Merge branch 'master' into loadams/rocm-fixes
+71f73d7f4|2023-08-29|Logan Adams|Update ROCm installed version to 5.5
+a603ab316|2023-08-23|Logan Adams|Merge branch 'staging-amd' into amd-jiting
+0e88c5c05|2023-08-14|Logan Adams|Merge branch 'master' into loadams/amd-pre-compile
+0c75f4a3f|2023-08-09|Logan Adams|Update nightly workflows to open an issue if CI fails (#3952)
+2711badd7|2023-08-01|Logan Adams|Merge branch 'master' into loadams/amd-pre-compile
+0bafeac49|2023-07-28|Wang, Yi|enable autoTP for MPT (#3861)
+76953a37b|2023-07-28|Wang, Yi|fix opt-350m shard loading issue in AutoTP (#3600)
+b354c28b7|2023-07-26|Alexander Jipa|polishing timers and log_dist (#3996)
+ceccfa3ef|2023-07-19|Logan Adams|Make AMD/ROCm apex install to /blob to save test/compile time. (#3997)
+7290aace9|2023-07-20|Yejing-Lai|[CPU] Skip CPU support unimplemented error (#3633)
+488a1b987|2023-07-19|Alexander Jipa|fixing flops profiler formatting, units and precision (#3927)
+f58e97c75|2023-07-18|Logan Adams|Revert "Remove PR trigger for AMD MI200 tests"
+5c5c5fd67|2023-07-18|Logan Adams|Remove PR trigger for AMD MI200 tests
+53799ac59|2023-07-13|Logan Adams|Test with AMD
+d4712b99b|2023-07-13|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+45cecc05f|2023-07-14|KaiChen1008|fix "ERROR: failed to solve: nvidia/cuda:11.7.0-devel-ubuntu18.04: docker.io/nvidia/cuda:11.7.0-devel-ubuntu18.04: not found" (#3930)
+7bfeca1f4|2023-07-12|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+7be6fb9ba|2023-07-10|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+310a0a9bf|2023-07-07|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+50e36a648|2023-07-07|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+d24629f4f|2023-07-06|Ramya Ramineni|[ROCm] Enable TestCUDABackward::test_backward unit tests (#3849)
+750a05926|2023-07-06|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+45ab5d0c8|2023-07-05|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+2ded2ff0b|2023-06-30|Alexander Jipa|checking process_group before merging bucket ranges (#3521) (#3577)
+4779c182d|2023-06-29|Logan Adams|Merge branch 'master' into loadams/enable-amdmi200
+eb4b37972|2023-06-29|Logan Adams|Enable AMD MI200 unit test flow to confirm AMD fixes
+c973e1571|2023-06-29|Logan Adams|Disable AMD test flows in YML (#3847)
+829d33347|2023-06-06|Ramya Ramineni|non-JIT build fix on ROCm (#3638)
+4cd0a003f|2023-06-06|Ramya Ramineni|non-JIT build fix on ROCm (#3638)
+a5517e36c|2023-05-16|Logan Adams|Merge branch 'master' into cholmes/fix_reduction_utils_amd
+1f72082fc|2023-05-16|Ma, Guokai|[CPU] Support Intel CPU inference (#3041)
+5147b90aa|2023-05-16|Ramya Ramineni|[ROCm] Hip headers fix (#3532)
+134d0b423|2023-05-10|Logan Adams|Merge branch 'master' into loadams/amd-pre-compile
+6938c449d|2023-05-11|Tian, Feng|Add snip_momentum structured pruning which can support higher sparse ratio with minor accuracy loss (#3300)
+b31b46c0d|2023-05-10|Wang, Yi|fix regression in shard checkpoint loading in AutoTP Path caused by qkv_copy() is deleted and add UT case for shard checkpoint loading in AutoTP (#3457)
+d10b8ca01|2023-05-05|Wang, Yi|add sharded checkpoint loading for AutoTP path to reduce the peak mem… (#3102)
+ec4ba4727|2023-05-02|Logan Adams|Merge branch 'master' into loadams/amd-pre-compile
+0b94abada|2023-05-02|Logan Adams|Merge branch 'master' into loadams/amd-mi200-tests
+37a38ded5|2023-05-01|Logan Adams|Merge branch 'master' into loadams/amd-pre-compile
+d56268f37|2023-04-25|Alexander Jipa|fixing default communication_data_type for bfloat16_enabled and docs (#3370)
+2b95475ab|2023-04-25|Logan Adams|Merge branch 'master' into loadams/amd-pre-compile
+a748bfc6d|2023-04-25|Wang, Yi|fix mpich launcher issue in multi-node (#3078)
+dfa664949|2023-04-21|Logan Adams|Switch to adding AMD/ROCm pre-compile too
+7afb3d877|2023-04-21|Logan Adams|Merge branch 'master' into cholmes/fix_reduction_utils_amd
+6e1cbebe5|2023-04-21|Ramya Ramineni|Hipify cooperative_groups headers (#3323)
+f203aa05d|2023-04-21|Logan Adams|Merge branch 'master' into loadams/amd-mi200-tests
+940b747a3|2023-04-18|Connor Holmes|Merge branch 'cholmes/fix_reduction_utils_amd' of github.com:microsoft/DeepSpeed into cholmes/fix_reduction_utils_amd
+f7bfe5e7e|2023-04-18|Bhavya Medishetty|[ROCm] temporary workaround till __double2half support enabled in HIP (#3236)
+a2a753810|2023-04-17|Logan Adams|Merge branch 'master' into cholmes/fix_reduction_utils_amd
+e49058e3e|2023-04-17|Logan Adams|Merge branch 'master' into loadams/amd-mi200-tests
+81d1c65b0|2023-04-14|Logan Adams|Merge branch 'master' into loadams/amd-mi200-tests
+06a47449c|2023-04-13|Logan Adams|Merge branch 'master' into loadams/amd-mi200-tests
+0b5252bbd|2023-04-13|Ma, Guokai|[CPU support] Optionally bind each rank to different cores on host (#2881)
+9408a8666|2023-04-12|Logan Adams|Update AMD workflows (#3179)
+a5d01e396|2023-04-11|Connor Holmes|Merge remote-tracking branch 'origin/master' into cholmes/fix_reduction_utils_amd
+5f5cc8241|2023-04-07|Adam Moody|op_builder: conditionally update relative path for hip compiled files (#3095)
+01b89ac5b|2023-04-05|Logan Adams|Merge branch 'master' into loadams/skip-on-torch-rocm
+6ba0024d5|2023-04-05|Wang, Yi|Enable autoTP for bloom (#3035)
+2bd3979df|2023-04-05|Logan Adams|Merge branch 'master' into loadams/skip-on-torch-rocm
+13c616931|2023-04-04|Logan Adams|Merge branch 'master' into loadams/skip-on-torch-rocm
+3a5855e7e|2023-04-04|Logan Adams|Merge branch 'loadams/fix-nccl-comm-torch-check' into loadams/skip-on-torch-rocm
+2199d7cc3|2023-04-04|Logan Adams|Merge branch 'master' into loadams/skip-on-torch-rocm
+f7334e885|2023-04-04|Logan Adams|Merge branch 'master' into loadams/skip-on-torch-rocm
+6fc73d61c|2023-04-04|Logan Adams|Merge branch 'master' into loadams/skip-on-torch-rocm
+efb04f0c1|2023-04-04|Logan Adams|Rename AMD yaml
+8afc5b40f|2023-04-04|Logan Adams|Update ROCm version used in AMD workflow
+dd2ab78a0|2023-03-30|Connor Holmes|Guard against APIs not available on AMD in reduction_utils, code cleanup
+6379defae|2023-03-07|Rahil Bathwal|bug fix for skipping mbs (#2171)
+0f0e38c52|2022-12-16|Alexander Jipa|fixes #2498 (#2603)
+7e2103f8e|2022-12-15|Jithun Nair|Use rocm/pytorch:latest (#2613)
+7ce371b13|2022-11-17|Jeff Rasley|Add note about nvcc/hipcc requirement (#2519)
+cfead5513|2022-10-14|Alexander Jipa|fixes #2389 (#2411)
+ff4274386|2022-10-04|Michael Wyatt|Refactor remaining distributed tests (#2216)
+9aa7b638b|2022-09-26|Connor Holmes|Kernel Data Conversion Utility (#2327)
+2e3769a1f|2022-08-04|Ramya Ramineni|Enable fused_lamb_cuda_kernel on ROCm (#2148)
+d1cd18e5f|2022-08-03|Michael Wyatt|Update for AMD CI workflow (#2172)
+b6305d0e3|2022-07-25|Juan Villamizar|[ROCm] Wrong command broke ROCm build. (#2118)
+69b7c970d|2022-07-19|Michael Wyatt|Remove hardcoded ROCm install path (#2093)
+7bae53d15|2022-06-23|Michael Wyatt|Fix for AMD unit tests (#2047)
+2c88ab1a8|2022-06-09|Michael Wyatt|refactored validation of test config, add skip for AMD w/CUDA Graph
+96c8bf32a|2022-04-28|Ramya Ramineni|Enable DeepSpeed inference on ROCm  (#1922)
+8cc8c003c|2022-04-21|Michael Wyatt|Improve ds_report output for HIP/ROCm (#1906)
+b9e152967|2022-03-30|Jeff Rasley|[docs] add amd blog to website (#1874)
+0eb2c763b|2022-03-21|Jeff Rasley|add amd release blog (#1848)
+b4e8f18c2|2022-03-16|Ramya Ramineni|THCGeneral.h header file is deprecated (#1842)
+7bcb4fabe|2022-03-11|Ramya Ramineni|Enable CG headers on ROCm (#1821)
+ac71a1a46|2022-03-09|Jeff Rasley|[docker] simplify and update rocm dockerfile (#1819)
+a32e9b337|2022-03-07|Jeff Rasley|force amd install via sudo (#1815)
+350d74ca3|2022-03-07|Jithun Nair|Invoke hipify from op builder for JIT extension builds (#1807)
+c3c8d5dd9|2022-03-02|Jeff Rasley|AMD support (#1430)
+a637cc2cd|2021-11-23|Wenhao Hu|Enable AVX256 on AMD CPU (#1360)
+bec59b3a8|2021-09-23|Jeff Rasley|Merge branch 'staging-amd-v3' of github.com:microsoft/DeepSpeed into staging-amd-v3
+8484f2464|2021-09-22|Olatunji Ruwase|Use rtol to suppress spurious failure on AMD (#1387)
+9baaeb9d7|2021-09-22|Olatunji Ruwase|Use rtol to suppress spurious failure on AMD
+7af87e322|2021-09-21|Jeff Rasley|fix file-system race condition in saving/loading to disk on amd nodes
+437d2c07f|2021-09-21|Jeff Rasley|[squash] Staging amd v2 (#1383)
+8bf9ad7bd|2021-09-10|Jeff Rasley|remove rocm skips and install 1bit on torch12
+ea7d4bfc6|2021-09-09|Jeff Rasley|[squash] staging amd progress (#1353)
+ba3822ba5|2021-09-15|Jeff Rasley|Merge branch 'staging-amd-v2' of github.com:microsoft/DeepSpeed into staging-amd-v2
+376e16d2a|2021-09-10|Jeff Rasley|remove rocm skips and install 1bit on torch12
+d4056447b|2021-09-09|Jeff Rasley|[squash] staging amd progress (#1353)
+821839b06|2021-09-09|Reza|adding a few more compile flags and header files for AMD jiting
+6b8cee009|2021-09-09|Reza|fixing the file paths for the auto-generated hip files
+39edf1399|2021-09-08|Jeff Rasley|remove rocm specific reqs file
+0aa5a0fc7|2021-09-08|Jeff Rasley|fix rocm version syntax error
+f1878810e|2021-09-08|Jeff Rasley|add 1bit extra to amd
+1dbfb9333|2021-09-08|Jeff Rasley|install specific rocm version of cupy
+c34c35d26|2021-09-08|Jeff Rasley|Merge branch 'staging-amd' of github.com:microsoft/DeepSpeed into staging-amd
+ac6c23da1|2021-09-08|Jeff Rasley|Merge branch 'staging-amd' of github.com:microsoft/DeepSpeed into staging-amd
+bca4ed5ac|2021-09-08|Jeff Rasley|call thread_group for hip and thread_block_tile for cuda
+37a36da54|2021-09-07|Jeff Rasley|convert absolute to relative paths for hip files
+5ac5af868|2021-09-07|Jeff Rasley|sparse attn is not rocm compatible
+373d8b372|2021-09-02|Jeff Rasley|fix missing is_rocm_pytorch
+9e3aaf6dd|2021-09-02|Jeff Rasley|fix hip version availability in env_report
+89c3777cc|2021-09-02|Jeff Rasley|fix for torch.version.hip not available on torch 1.2
+b958aa799|2021-08-25|Jithun Nair|Merge pull request #36 from rraminen/DeepSpeed_build_error_rocm4.4
+93013ee56|2021-08-25|rraminen|Using ROCM_MAJOR and ROCM_MINOR values from builder.py
+902fabced|2021-08-24|Jithun Nair|Merge pull request #32 from ROCmSoftwarePlatform/IFU-master-2021-08-12
+826c97b67|2021-08-24|rraminen|Added ROCM_VERSION compiler directives to enable the build on ROCm 4.4 and earlier versions.
+1d156bc73|2021-08-12|Jithun Nair|Merge pull request #31 from rraminen/PR_enable_megatron_tests
+cab745634|2021-08-04|rraminen|Enabled few tests which work on ROCm
+a24b8ec48|2021-07-06|rraminen|Added torch_available for ROCm specific check
+440d3bcf7|2021-07-06|Jithun Nair|Merge pull request #18 from rraminen/rocm_PR_to_skip_failing_tests
+93ed86c2b|2021-07-02|rraminen|Included code for ROCm in include_paths()
+d98da5c64|2021-06-30|Jithun Nair|Merge pull request #19 from ROCmSoftwarePlatform/IFU-master-2021-06-07
+5b0fac749|2021-06-29|Jithun Nair|Revert "Merge pull request #21 from rraminen/PR_Revert_HIP_Cooperative_Groups_Workaround"
+bf2979b5f|2021-06-28|Jithun Nair|Merge pull request #21 from rraminen/PR_Revert_HIP_Cooperative_Groups_Workaround
+81b744ef2|2021-06-28|rraminen|hip cooperative groups functionality for coalesced_group in fused_lamb_cuda_kernel.cu is not implemented yet
+0cf330695|2021-06-28|Jithun Nair|Merge pull request #20 from rraminen/PR_Update_Dockerfile
+742fd6486|2021-06-23|rraminen|Enable cooperative groups for ROCm
+ed2ee34e3|2021-06-23|rraminen|Revert "Enable cooperative groups for ROCm"
+f428da58c|2021-06-23|rraminen|Added defined(__HIP_PLATFORM_HCC__) to kernels code
+d29666505|2021-06-23|rraminen|Revert "Add patched CG headers to rocm install path (#9)"
+150dc1ac5|2021-06-04|rraminen|Skipped these tests as they fail on ROCm
+a62e1c7ca|2021-06-04|rraminen|Enabling the tests as installable version of cupy is now available on ROCm
+ae10359b3|2021-05-17|Jithun Nair|Merge pull request #14 from ROCmSoftwarePlatform/IFU-master-2021-05-17
+b1563d61d|2021-05-12|Jithun Nair|Merge pull request #13 from ROCmSoftwarePlatform/IFU-master-2021-05-12
+1c69737e1|2021-04-18|Jithun Nair|Add patched CG headers to rocm install path (#9)
+7be71d322|2021-04-18|Jithun Nair|Update headers and include_dirs to enable transformer extension (#8)
+37651f3d1|2021-04-13|Jithun Nair|Disable AVX512 for ROCm to enable same build of DeepSpeed to work on Intel and AMD CPUs (#7)
+529ebcd2c|2021-04-12|Jithun Nair|Update skipIfRocm to add customizable reason string (#6)
+e323eab16|2021-04-09|Jithun Nair|Merge pull request #5 from ROCmSoftwarePlatform/Dockerfile.rocm_PR
+9d8ad53a6|2021-04-09|rraminen|Updated Dockerfile.rocm
+c04226426|2021-03-30|dependabot[bot]|Bump kramdown from 2.3.0 to 2.3.1 in /docs (#905)
+af2d8fc58|2021-03-30|Jeff Rasley|update kramdown (#901)
+3d4e19d29|2021-03-29|Jithun Nair|Check hip version for ROCm builds
+1bb74d03d|2021-03-29|Jithun Nair|Add hip_version
+74ebc9709|2021-03-27|Jithun Nair|torch.version.cuda doesn't exist for ROCm PyTorch
+c4fe42741|2021-03-27|Jithun Nair|Temporary hacks to workaround: 1) setup.py issues on ROCm wrt. absolute hipified paths. Proper fix is in PR: https://github.com/pytorch/pytorch/pull/54801 and 2) import issues with sparse_attention because of the workaround for 1)
+67ed124fc|2021-03-27|Jithun Nair|Update Dockerfile.rocm
+5e6bb8567|2021-03-26|Jithun Nair|Integrate op_builder from upstream and update for ROCm
+937c5ceec|2021-03-01|zmx|issue with the implementation of column_sum_reduce (#804)
+490e6f7ce|2021-02-26|Reza Yazdani|fixing the compiling issue for the AMD architecture (#796)
+ea7100504|2020-12-23|Jithun Nair|Hipified transformer kernel extensions
+7f9bbeb39|2020-12-16|Jithun Nair|Update CPU Adam header files to remove ifdefing unnecessary with latest hipify
+77cd5c398|2020-12-16|Jithun Nair|Update setup.py for latest hipify
+e8b126d98|2020-12-07|Stas Bekman|[build] add compute_86 (#577)
+cb3f83a53|2020-10-27|Jithun Nair|Install requirements as appropriate for ROCm
+9f0c80d9e|2020-10-19|Jithun Nair|Enable CPU adam extension for ROCm
+c2d4cc089|2020-09-30|Jithun Nair|Add skips for unit tests that fail on ROCm. Current status: 72 passed, 149 skipped
+46d64e2d8|2020-09-30|Jithun Nair|Add Dockerfile for ROCm
+884f08ec9|2020-09-26|Jithun Nair|ROCm PyTorch can be installed in the user local area in some cases
+9c624c211|2020-09-16|Jithun Nair|Update DeepSpeedExamples commit to use ROCm fork master branch
+b5866a620|2020-09-16|Jithun Nair|Use ROCm fork of DeepSpeedExamples
+937991806|2020-09-15|Jithun Nair|Do not install torch and torchvision for ROCm using pip
+66c135e2a|2020-09-15|Jithun Nair|Update setup.py to build lamb extension for ROCm
+077638dab|2020-09-15|Jithun Nair|Enable cooperative groups for ROCm
+903a41a59|2020-08-08|Shaden Smith|updates website gems after kramdown alert (#311)
+db28f7525|2020-06-25|Jithun Nair|Update ROCm Apex commit
+453d50102|2020-05-28|Jithun Nair|Update ROCm APEX commit
+54ad8a545|2020-05-16|Jithun Nair|Use changes_for_rocm_build branch for jithunnair-amd fork of DeepSpeedExamples
+23200d4d9|2020-05-08|Jithun Nair|Update requirements to use tensorflow-rocm package instead of tensorflow-gpu
+7c0e6ac8e|2020-05-08|Jithun Nair|Update ROCm APEX commit to get FusedLayerNorm and hipification fixes
+bdb842192|2020-05-08|Jithun Nair|Use ROCm APEX
+e82fa34cf|2020-05-06|Jithun Nair|Cooperative groups is not supported by HIP yet, so replace with workaround
+ed421e9f6|2020-05-06|Jithun Nair|Update setup.py to hipify before building extension
+ddefa23bd|2020-02-07|Jeff Rasley|Yuxiong doc edits (#38)

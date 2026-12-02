@@ -1,0 +1,30 @@
+bb5aacd61|2026-11-30|thelittlefireman|ggml-cuda: Add GCN HIP sparse fattn (#30370)
+e087c6c4e|2026-11-27|Sv. Lockal|hip : fix bf16 MFMA operand vector type for CDNA (#33086)
+fd4b137e3|2026-11-26|thelittlefireman|CI: add Hip occupancy check and small static analysis report (#32365)
+ba8521a44|2026-11-24|Aleksander Grygier|ui: smooth chat form height and working directory chip across routes (#32950)
+05db09a4d|2026-11-16|thelittlefireman|ggml-cuda: fix MoE regression on HIP with #29948 (#32344)
+2d8a32502|2026-11-13|Pascal|CUDA: split the PAD_REFLECT_1D grid to stay within the HIP grid limit (#32179)
+bd2767d06|2026-11-13|Pascal|ci: fix HIP quality check by ignoring the FP8 vec FA kernel spill (#32183)
+4bf2a1f4c|2026-11-13|Pascal|ci: fix HIP quality check by ignoring the FP8 vec FA kernel spill
+ff0e760cf|2026-11-13|Pascal|CUDA: split the PAD_REFLECT_1D grid to stay within the HIP grid limit
+05b4e9e94|2026-11-05|Aleksander Grygier|ui: WIP flat badges and model chips, without the matte-chip inner rim
+74101b3cd|2026-11-03|Aman Gupta|ci : update the HIP VGPR spill ignore list for the kv_rows FA kernel argument (#31550)
+553fa1df2|2026-11-03|Aman Gupta|ci : update the HIP VGPR spill ignore list for the kv_rows FA kernel argument
+2c564f43d|2026-10-09|Pascal|ci: fix HIP quality check by ignoring the 320/256 FA kernel spill (#30212)
+f575038ea|2026-09-30|Aman Gupta|CUDA: use ggml_cuda_cast in binbcast and unary kernels to fix the HIP bf16 build
+f46bc30cb|2026-09-23|Felix Ye|HIP : optimize IQ2/IQ3 (`__vsub4` `__vcmpne4`) using SWAR (#27962)
+c8edceb06|2026-09-12|thelittlefireman|ggml-cuda: hip add specific config table for AMD GCN (#27841)
+d4389a4dd|2026-09-08|uvos|Revert "ggml-cuda : restore prop.integrated on HIP builds (#24233)" (#28604)
+473599738|2026-09-07|AuroraRAS|ggml: add gfx90c HIP support (#26454)
+e42214804|2026-08-30|LunalFresh|hip : optimize Q2_0 dot-product path for gfx1201 (#26753)
+32176338a|2026-08-27|Harkirat Gill|ci : build only the ggml-hip backend for windows-rocm release (#27753)
+6fdd0ac89|2026-08-27|Slobodan Josic|ci : bundle HIP runtime DLLs with Windows ROCm release (#26973)
+60eeeb608|2026-08-17|Mario Limonciello|cuda : skip UMA override for HIP builds (#27083)
+e79e4bf66|2026-08-12|Jim Wu|ggml-hip : remove -funsafe-math-optimizations (#26696)
+4801e3c56|2026-08-10|Jim Wu|tests : disable backend sampler hip multi output (#26878)
+91f8c9c5f|2026-07-27|Beinsezii|Disable -ffast-math on HIP (#25495)
+c7d872292|2026-07-16|liminfei-amd|ggml-cuda : restore prop.integrated on HIP builds (#24233)
+bf2c86ddc|2026-07-14|Georgi Gerganov|server : refactor prompt cache state ownership (#25649)
+07e012afd|2026-07-08|Oliver Simons|Make hip quality check run on all changes (#25403)
+33ca0dcb9|2026-07-07|asf0|ggml-hip : add -fno-finite-math-only alongside -ffast-math (#25373)
+d06ddd358|2026-07-06|a-huk|ggml-hip: enable -ffast-math for HIP builds (#23862)

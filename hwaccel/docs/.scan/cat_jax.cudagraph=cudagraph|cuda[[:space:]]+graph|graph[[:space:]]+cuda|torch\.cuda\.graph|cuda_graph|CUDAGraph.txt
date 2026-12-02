@@ -1,0 +1,30 @@
+1e219730dd|2026-11-04|Vladimir Belitskiy|[Build] Fix CUDA 12 builds across x86_64 and aarch64 with LLVM 22.
+c01d0a68b1|2026-10-23|Alex Y. Chan|[cuDNN] Skip FP8 SDPA tests on GB10 (SM 12.1)
+623f05628d|2026-09-24|Peter Hawkins|Bump rules_ml_toolchain to fix CUDA build under Bazel 9.2.0.
+18a01714b7|2026-09-10|Benjamin Chetioui|[cudnn][NFC] Inline trivial helpers and factor primitive registration.
+8f607bd1a9|2026-08-27|Dirk Hornung|Skip DotProductAttentionF8Test for cuDNN version 9.10.2.
+5d131506a5|2026-08-25|Benjamin Chetioui|Roll back cuDNN upgrade.
+6f37a7008f|2026-08-24|Dirk Hornung|Upgrade cuDNN version to 9.10.
+3ba3d761dc|2026-08-17|Dirk Hornung|[XLA:GPU] Update lax test precision to account for numerics of new cuDNN frontend convolution pipeline.
+ef3b36c9fc|2026-07-31|jax authors|Merge pull request #39512 from kodlan:fix/issue-34685-cudnn-dbias
+46e1d9b6de|2026-07-28|Stanislav Bardyuk|Skip cudnn attention dbias computation for constant boolean masks
+3f7a31a830|2026-07-26|Stanislav Bardyuk|Fix cudnn fp8 attention batching rules
+832bedffbc|2026-07-30|Peter Hawkins|Merge pull request #39451 from kodlan:fix/issue-38495-cudnn-attention-jacobian
+3b20cce354|2026-07-26|Stanislav Bardyuk|Fix cudnn attention batching rules for operands without the vmap axis
+be78ee0f15|2026-07-30|Minho Ryu|Fix cuDNN packed-attention kv_offsets for GQA/MQA
+faab90a80e|2026-06-19|Benjamin Chetioui|Disable `test_sdpa_fp8` on Blackwell GPUs+ with cuDNN < 9.19.0.
+53c96c17e2|2026-06-15|Cjkkkk|Add cudnn sdpa flex attention in JAX SDPA API
+418a19bf34|2026-06-04|cjkkkk|Add cudnn sdpa flex attention in JAX SDPA API
+0fe1cfef37|2026-04-09|Dirk Hornung|[CublasLt] Reenable CublasLt algorithm 3.
+e5b5073381|2026-03-24|Joseph Kleinhenz|Fix cuDNN attention backward pass SPMD partitioning with sharded inputs (jax-ml#25986)
+04c74b379d|2026-02-13|Yulia Baturina|Update `rules_ml_toolchain` to pass CCCL headers to NVCC before all other headers for local CUDA.
+42f77b849c|2026-02-12|jax authors|Merge pull request #35011 from ROCm:fix_cudnn_rocm
+dc15066720|2026-02-12|Benjamin Chetioui|Add an extra cuBLAS version check.
+6d41fa0c5a|2025-12-22|Dirk Hornung|[Autotuner] Prepare the CuDNN fusion test for the new autotuner.
+bcfea9822c|2025-12-03|Yulia Baturina|Update hermetic CUDA UMD version to match CUDA driver version installed on RBE machines.
+2ccc3c99ce|2025-11-10|Yurii Topin|Fix Clang overrides NVCC when `--clang_path` is used.
+9c1b3d2da9|2025-10-19|Chris Jones|Remove unused bias checking code for cuDNN `dot_product_attention`.
+fd9d71c3f0|2025-10-09|Peter Hawkins|Remove CuDNN version checks that are always true.
+a4fa882fef|2025-09-16|Kanglan Tang|Fix cuda13 release wheel installation verification tests
+8ebe6ea168|2025-09-04|Henning Becker|Skip FP8 fused attention tests on cuDNN 9.10.0.
+82c431f18f|2025-09-01|Adam Paszke|Add a number of skips for cuDNN related tests on CUDA 13.0

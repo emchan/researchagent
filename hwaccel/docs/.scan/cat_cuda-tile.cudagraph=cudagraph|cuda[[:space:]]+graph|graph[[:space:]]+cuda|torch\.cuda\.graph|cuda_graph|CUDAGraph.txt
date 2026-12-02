@@ -1,0 +1,2 @@
+62688b4|2026-03-25|Bryce Adelstein Lelbach aka wash|Replace ctypes CUDA driver calls and nvidia-smi with cuda.core
+40a189b|2026-03-25|Bryce Adelstein Lelbach aka wash|Fall back to CUDA driver API for GPU arch detection

@@ -1,0 +1,2140 @@
+8f227925|2026-11-30|Taru Doodi|docs/perf: Publish v2.32.7-1 Bus BW performance
+df26808f|2026-11-30|Taru Doodi|docs/perf: Publish v2.32.6-1 Bus BW performance
+fa130078|2026-11-30|Thomas Gillis|symk: add hierarchical CFT AllGather
+1d91b2e5|2026-11-30|Thomas Gillis|cft: prepare hierarchical runtime resources
+fef0e6eb|2026-11-30|Yuke Li|Add ncclDeviceAsyncError to report device errors to the host
+947b5454|2026-11-30|Rahul Idgunji|Follow ups for RDMA Write with Immediate Implementation in GIN GDAKI
+132d041d|2026-11-30|Jean-Baptiste Besnard|skills: Agent-friendly NCCL skills
+57e45279|2026-11-19|Maxim Moraru|diagnostics: clarify ib_write_bw coverage and memory modes
+c0c5a3c9|2026-10-13|jeffnvidia|CollNet: support user buffers without registration handles
+9e6423a4|2026-11-25|Zhenhao He|nccl4py: bind RMA device handles
+c51bd8af|2026-11-25|Zhenhao He|docs: document RMA kernel waits
+dce4b4b9|2026-11-25|Zhenhao He|rma: add kernel waits for host-initiated signals
+08e746f7|2026-11-10|Rami Benayed|diag: run ib_write_bw on the network path NCCL uses
+e2487004|2026-11-25|David Addison|NCCL 2.33.0a9-1
+39417dd8|2026-11-16|Mark Santesson|proxy: claim free ops only when available
+229b7129|2026-11-25|Willy Chan|Regenerate nccl4py windows bindings for 2.33
+c892caec|2026-11-25|Rahul Idgunji|Adding RDMA Write w/ Imm capability into NCCL
+ddf71947|2026-11-25|Pak Markthub|Update GPUNetIO to v5.1.0-rc2
+18e90361|2026-11-17|Yiltan Temucin|GIN: If registration fails, use dmabuf
+314a8723|2026-11-18|Luke Robison|Add GPU checkpoint suspension with host-staged IB
+62ef8a72|2026-11-23|Willy Chan|nccl4py package builds on windows
+9d795c3f|2026-11-21|Alex Li|gin: log DDP usage for each connection
+c8f21015|2026-08-24|Abhishek Yenpure|Drop the peerInfoValid workaround from the RAS thread
+ee6004d1|2026-08-24|Abhishek Yenpure|Delay the registration of communicators with RAS
+9c067e65|2026-08-24|Abhishek Yenpure|Fix undefined behavior when formatting an empty comm status
+2bae3ac1|2026-11-23|Hua Yi|docs: describe GPU progress verdicts in the RAS status text output
+54edd4f9|2026-11-23|Hua Yi|ras: report GPU progress verdicts in status text output
+58bda9d6|2026-11-23|Hua Yi|ras: factor out the error and count-distribution output
+84fec1fb|2026-11-23|Hua Yi|ras: classify GPU progress of a communicator
+a599da1b|2026-11-23|Hua Yi|ras: carry GPU progress in the RAS_COLL_COMMS gather
+471ff401|2026-11-23|Hua Yi|ras: publish progress-counter samples with no-progress history
+ba7a649d|2026-11-23|Hua Yi|ras: free the status-query collectives on every exit
+72ccafe1|2026-11-23|David Addison|Enable Socket RMA automatically with GDRCopy
+cfb4a8e0|2026-11-17|Thomas Gillis|enqueue: Tune minimum registered P2P channels
+351f33fd|2026-11-23|Justus Calvin|Merge v2.32.7-1 release into master
+805935f4|2026-11-19|Erik Saule|cost model: Rubin specific tunings
+cc34c291|2026-11-19|Erik Saule|cost model: tree to use fifo limits
+29fc3759|2026-11-19|Erik Saule|cost model: ring to use fifo limits
+2bdfa177|2026-11-13|Erik Saule|cost model: switching Ring/Simple to a max model in the pipeline model
+d8335b46|2026-11-09|Erik Saule|cost model: add platform support for minimum fifo times and latency scaling
+7bfd75e0|2026-10-28|Erik Saule|cost model: adding message rate limiting term in pipeline model
+1bd73703|2026-11-03|Erik Saule|cost model: account for tree optimization for nodes == 2
+f434d883|2026-11-20|bewilliams|Index AllGather GIN selections with a 256-entry map
+51fcc866|2026-11-20|bewilliams|Preserve fixed CTAs in AllGather GIN tuning
+df624915|2026-11-20|bewilliams|Cache AllGather GIN selections and prune with roofline bounds
+2083ff0d|2026-11-18|bewilliams|Integrate AllGather GIN CTA and chunk tuning
+157cd5a9|2026-11-18|bewilliams|Select AllGather GIN CTA count and chunk size jointly
+2922c2e6|2026-11-18|bewilliams|Model AllGather GIN latency
+60c595df|2026-11-18|bewilliams|Share symmetric scheduling cell and fraction arithmetic
+adc69e93|2026-11-10|bewilliams|Fix profiler compilation with GCC 15
+5e897d82|2026-11-20|Nathan McKimpson|Consolidate public docs
+65b4e348|2026-11-16|Shane Snyder|NVLS: cap Vera Rubin NVLSTree merged NIC chunk factor at 2x
+31bc1290|2026-11-16|Pradeep Ramanna|tuning: add NVLS AG/RS latency for 16 GPUs
+da2a6c83|2026-11-16|Willy Chan|lsaCopyTma rework using fewer warps to achieve SOL
+45fc807d|2026-11-13|Franky Liang|gin/gdaki: fix SDK completion-channel teardown
+63730bdf|2026-11-18|Yiltan Temucin|Drop ncclGinOptFlagsAggregateRequests on companion QPs
+a6b20371|2026-11-20|David Addison|NCCL 2.33.0a8-1
+1d64c0cd|2026-11-16|Shane Snyder|net: avoid inter-stage proxy progress stalls
+49c9ada0|2026-11-17|Yiltan Temucin|Document ncclGinOptFlagWarp
+fc92d54d|2026-11-17|Yiltan Temucin|GIN: add ncclGinOptFlagWarp
+ce435b7a|2026-11-13|Yuke Li|NVLS: default to Layout 2 and enable TMA scatter for large AllReduce on Rubin
+c9149805|2026-11-13|Yuke Li|NVLS: skip the NVLS chunk clamps when TMA scatter is used
+5bf0543a|2026-11-13|Yuke Li|NVLS: TMA scatter for legacy AllReduce on Rubin
+8620e16c|2026-11-19|Justus Calvin|Merge remote-tracking branch 'origin/master' into dev
+a879682b|2026-10-13|Jean-Baptiste BESNARD|bootstrap: close root listen socket on bootstrapCreateRoot failure
+75399055|2026-11-04|David Addison|build: Reduce core initialization dependencies
+4e436ef3|2026-11-05|Yiltan Temucin|Check for strongSignalSupport before using SymK/GenK
+552a21db|2026-11-19|Justus Calvin|Merge branch 'merge-master-to-dev-20261119' into dev
+09850637|2026-11-17|ffan|fix NULL deref in p2pProxyRegister fail path
+980caa70|2026-11-10|Yiltan Temucin|Exchange base VA and rkey with one AllGather
+74959c70|2026-11-11|Yiltan Temucin|Exchange counter and signal rkeys with the QP info
+606c8a8a|2026-11-10|Yiltan Temucin|One alltoall for all QPs
+04265f5b|2026-11-10|Yiltan Temucin|Exchange all handles for all active backends once
+dfad77ff|2026-11-10|Yiltan Temucin|One Allgather for connection handles
+a47f0d38|2026-11-19|Pak Markthub|Update Makefile and CMakeLists.txt to also compile the new GPUNetIO files
+778fdb2b|2026-11-19|Pak Markthub|Copy over the source code of GPUNetIO v5.1.0-rc1
+0a326bde|2026-11-19|Justus Calvin|nccl4py: regenerate bindings for NCCL 2.32.7
+205abca9|2026-11-19|Justus Calvin|NCCL 2.32.7-1
+58dfb636|2026-11-10|Theofilos Ioannis Manitaras|device: expose CCCL status declarations to host compilation
+cb32d49d|2026-11-17|Nitin Bhat|profiler: skip profiler bookkeeping without a plugin
+1ae321cf|2026-11-17|Nitin Bhat|profiler: guard task profiling while preserving counters
+995a52b8|2026-11-17|Nitin Bhat|profiler: add guards at the beginning of profiler hooks
+46a06760|2026-11-18|David Addison|NCCL 2.33.0a7-1
+5a0a3566|2026-11-18|bewilliams|docs: describe CE cost models, eligibility, and validation
+2c46f10d|2026-11-18|bewilliams|tuning: compare CE latency with the selected SM kernel
+06103ee8|2026-11-18|bewilliams|tuning: add calibrated UC and MC AllGather cost models
+df69b274|2026-11-18|bewilliams|ce: share sym multicast rotation and consolidate AllGather copies
+4b3471f7|2026-11-18|David Addison|NCCL 2.33.0a6-1
+c1cb82d8|2026-11-18|ffan|graph: preserve fractional NIC latency in topology XML
+6e315395|2026-10-14|Viacheslav Bolnykh|Allow overriding the AMD SYS channel restriction
+18340ba5|2026-10-29|Thomas Gillis|graph: allow ranks to use multiple PXN proxies
+35bcce8c|2026-11-17|Fancy Fan|p2p: fix p2pProxyRegister leak when memHandle allocation fails Bug fix for Coverity CID 4317 (RESOURCE_LEAK) in `p2pProxyRegister()` (`src/transport/p2p.cc`).
+08c3ecd7|2026-11-17|Keith Caton|Tuning: Clamp PAT VR model to use RING for larger messages
+7696ba95|2026-11-17|Theofilos Ioannis Manitaras|docs: fix spelling, API references, and examples
+89ebf806|2026-11-10|Shane Snyder|NVLS: scale Vera Rubin NVLSTree chunk size with merged NIC device count
+76be8a8f|2026-11-16|Fancy Fan|fix dev runtime window leak
+9808285e|2026-11-16|David Addison|NCCL 2.33.0a5-1
+d4396363|2026-07-17|Mark Santesson|Size local-rank state dynamically
+07b2b540|2026-07-16|Mark Santesson|Add guard in proxyProgressInit against inadequate memory
+b00a6ec3|2026-11-12|ffan|gin: fix ginStateDevComm leak on unsupported backend type
+c4f0a8a9|2026-11-16|David Addison|NCCL 2.33.0a4-1
+08e30c4c|2026-11-05|bewilliams|build: track DOCA header dependencies
+02c0a753|2026-11-03|bewilliams|tuning: compare family winners by predicted time
+557c6771|2026-11-13|Jay Skrobola|Add GitHub PR format check action
+b48fa27d|2026-11-12|Nitin Bhat|profiler: initialize p2p channel count in profiler v4 adapter
+1e89c15e|2026-10-28|Thomas Gillis|topo: cap C2C bandwidth on Rubin and later
+e50ed30f|2026-10-08|Erik Saule|Pipeline cost model: correctly derive chunk size from shared helper
+5742e807|2026-11-10|Erik Saule|Cost model: add TRACE information of internal pipeline cost model configurations
+25f3318e|2026-11-03|Kaiming Ouyang|tuning: set channels when falling back from a symmetric LL kernel
+fb0a0861|2026-10-23|Kaiming Ouyang|enqueue: bound grouped symmetric launches by kernel limits
+00566c36|2026-10-22|Kaiming Ouyang|enqueue: enable the rearch path by default
+290e82d1|2026-11-12|David Addison|NCCL 2.33.0a3-1
+caa5cea1|2026-11-11|ffan|gin: fix rma ib proxy context leak on create failure
+c9fefeda|2026-11-11|Wahid Mainassara|Use fail/exit paths in strongstream.cc
+59c1e30b|2026-11-10|David Addison|NCCL 2.33.0a2-1
+6138adf5|2026-10-30|Stephen Sachs|p2p: Remove unused ncclParamMNNVLEnable declaration
+c84830a5|2026-11-04|Giuseppe Congiu|cft: fix read completion modifier for CUDA 13.5
+15ddcd20|2026-11-10|Junyu Ma|clang-format fix for IB MR dereg
+435f8841|2026-10-27|Nitin Bhat|profiler/example: Use uint64_t type for kernelCh events
+777bfaec|2026-11-03|David Addison|bootstrap: Honor NCCL_SOCKET_IFNAME
+5924fb8c|2026-11-06|Timothy Lo|graph/topo: default NCCL_TOPO_NET_LOCAL_GPUS to 2
+a64a791a|2026-11-06|Timothy Lo|graph/search: let CollNet direct pick heads in every round
+e171ddb4|2026-10-28|Rony Rado|inspector: read kernel channels by started mask
+990e8ff1|2026-11-05|nsenthilkuma|GIN: flush only the next peer in RailRing AllGather
+42ad133e|2026-08-07|Stephen Sachs|Doc fix: after GetAsyncError Revoke instead of Abort
+09502e37|2026-11-06|ffan|strongstream: free capture entries on ncclStrongStreamAcquire error paths
+88fcc567|2026-11-09|Xiakun Lu|Squash commit for nccl4py: Refine CuTeDSL device APIs
+38f496a9|2026-11-06|Justus Calvin|symk: add NCCL_SYM_GINBUFF_MAX_SIZE to cap GIN staging size
+14872b4a|2026-11-06|Theofilos Ioannis Manitaras|build: remove unused CUDA device runtime
+a88c830f|2026-10-27|ffan|Fix ipcRegisterBuffer leaving stale IPC info on error
+f7de5b4f|2026-11-02|ffan|fix ncclTopoAutoMerge cleanup and restart paths
+f77d3a9a|2026-11-03|Luke Robison|Align nonblocking group completion in public APIs, and update docs
+1abe0e7c|2026-10-28|Wahid Mainassara|sym: gate rail GIN capability at init
+bf609b7d|2026-10-27|Wahid Mainassara|rma: skip unsupported default stride setup
+625fffb6|2026-10-27|Wahid Mainassara|sym: check GIN rail compatibility
+9a846b9e|2026-11-02|Xiakun Lu|nccl4py: Bind typed GIN putValue and I16/U16
+2b4a9888|2026-11-02|Xiakun Lu|ir: Add typed GIN putValue and I16/U16 exports
+901ffe15|2026-11-05|Hua Yi|ras: count nodes and processes by the responders' own addresses
+ac85362f|2026-11-06|Luke Robison|Fix ncclGroupSimulateEnd on non-blocking communicators
+f1503c67|2026-11-06|David Addison|NCCL 2.33.0a1-1
+02dc7230|2026-11-06|ffan|fix GIN GDAKI context leak on early errors
+f16d862d|2026-11-05|Timothy Lo|graph/topo: add NCCL_TOPO_NET_LOCAL_GPUS, off by default
+694ec4b9|2026-11-05|Timothy Lo|graph/search: let GPUs sharing a NET take turns in rings
+43c5af4b|2026-11-05|Timothy Lo|graph/search: let GPUs sharing a NET each be an NVLS head
+3e894ec9|2026-11-05|Timothy Lo|graph/topo: let the local GPU search limit channels and skip a GPU
+39f31848|2026-11-03|David Addison|Fix in-place CE Scatter destination offsets
+f989df81|2026-11-05|Timothy Lo|net/IB: add NCCL_IB_PORT_SPEED to override the port speed
+9a2135cb|2026-10-23|Kaiming Ouyang|tuning: carry per-rank bytes in the tuning input
+8f93f8a1|2026-10-08|Erik Saule|enqueue: refactor chunking optimization logic to make it available externally
+0435e0f5|2026-10-20|Erik Saule|VR cost model: refactor pipeline model
+5ade0581|2026-10-22|Erik Saule|device: exposing minimum sharding sizes for AllReduce
+64494a01|2026-11-04|David Addison|NCCL 2.33.0a0-1
+97aabd6c|2026-10-28|Xiakun Lu|Fix documented warp span ID range
+de3ac57e|2026-10-07|Jean-Baptiste BESNARD|docs: clarify grouped ncclCommSuspend/ncclCommResume usage
+80aa42e5|2026-10-06|Stanislav Bardyuk|Reject NCCL operations on a suspended communicator
+fcafa398|2026-10-23|ffan|reject negative nDesc in ncclWaitSignal
+8d658b03|2026-10-29|Alex Li|gin: enable DDP by default when supported
+2eba19bd|2026-10-29|Jay Skrobola|Improve ccache cacheable calls in NCCL compilation
+482c2c96|2026-11-03|Justus Calvin|nccl4py: regenerate bindings for NCCL 2.32.6
+752e011a|2026-11-03|Justus Calvin|Merge remote-tracking branch 'origin/master' into dev
+ad2d192c|2026-11-09|Justus Calvin|Merge v2.32.6-1 release into master
+852aad67|2026-11-04|Willy Chan|nccl_device/core.h documentation fixes
+b00866be|2026-10-29|ffan|fix NULL ctx deref in dumpRmaProxyState
+147a9511|2026-11-03|Justus Calvin|nccl4py: regenerate bindings for NCCL 2.32.6
+21956352|2026-11-02|Justus Calvin|NCCL 2.32.6-1
+c917e836|2026-11-02|Kamil Iskra|Avoid an undefined behavior and improve the comments
+3961b819|2026-11-02|Shane Snyder|NVLS: default to step-major FIFO for multi-node Rubin
+06d94f7b|2026-10-27|Kamil Iskra|Improve the performance of LL and LL128 ncclFlowBase::process
+22ee0247|2026-10-27|Kamil Iskra|Improve the LL128 performance
+7b08ca7f|2026-10-27|Kamil Iskra|Improve the LL performance
+d6553864|2026-11-02|Keith Caton|Tuning: Update Rubin tuning costs to improve Ring Simple and LL182 transition.
+54f53031|2026-11-02|Keith Caton|Tuning: Limit CTA count for smaller message sizes on Rubin
+af4bd1a7|2026-11-02|Erik Saule|cost model: fixing fp8 regression
+f4cff12a|2026-10-30|Shane Snyder|NVLS: tune NVLSTree chunk size on Vera Rubin
+7e935aaf|2026-10-29|Erik Saule|cost model: pushing SIMPLE latency on high NVL system to correct algo/proto selections
+58851396|2026-10-29|Erik Saule|cost model: tuning LL NVLink latency for VR
+11ded988|2026-10-30|bewilliams|tuning: fit Blackwell AllReduce model constants
+bbaa9f99|2026-10-30|bewilliams|refactor: generalize fitted AllReduce model gates
+ea32a92c|2026-10-30|David Ozog|docs: user-guide on determinism of NCCL reductions
+bbd53ce2|2026-10-30|Katie Gioioso|flow: mark as experimental
+dbeb8ec3|2026-10-30|David Addison|NCCL 2.32.6a1-1
+fc4aa4cf|2026-10-28|David Addison|Make captured CE batch copies opt-in and by default off
+40b44eae|2026-10-29|bewilliams|tuning: correct GB300 ReduceScatter cost estimates
+deed41d3|2026-10-15|Mark Santesson|graph: allow P2P for sibling MLOPart devices
+40ad3176|2026-10-27|ffan|fix double free of batchParams in rmaSchedCeWaitLaunch
+a4712a9a|2026-10-27|Pak Markthub|Squash commit for Introduce GIN specialization concept with fast submission specialization
+6e06372d|2026-10-13|ffan|remove unreachable common parent null trace
+5028270b|2026-10-14|John Bachan|gin: fix outbox request tracking and drain live requests
+9fad9139|2026-10-28|Katie Gioioso|GIN: disable ldg
+13eb2832|2026-10-29|Xiakun Lu|bindings/ir: Unify and document build options
+1a0fdbbd|2026-10-29|Xiakun Lu|bindings/ir: Reorganize source layout
+9d4d531a|2026-10-29|eagostini|Update to GPUNetIO RC3
+c03687ca|2026-10-28|Kaiming Ouyang|tuning: return the legacy pick over a symmetric LL kernel
+3123500f|2026-10-28|Shane Snyder|NVLS: allow 2 GiB FIFO slot strides
+abd3cb2b|2026-10-27|Yuke Li|NVLS: add step-major staging FIFO layout (NCCL_NVLS_FIFO_LAYOUT=2)
+0768b9ee|2026-10-28|Maxim Moraru|Avoid unnecessary CUDA host registration in PXN proxies
+40b992e2|2026-10-27|benjaming|Update nccl4rust for NCCL 2.32
+678a4109|2026-10-27|benjaming|Add a minimal nccl4rust all-reduce example
+9d8db30f|2026-10-27|Kartik Iyer|Squash commit for NCCL-EP cleanup: Remove remnants from CI, CMake and Codeowners
+26068774|2026-10-25|Xiaofan Li|Remove nccl_ep and nccl_m2n from NCCL repo
+130877a5|2026-10-23|Yiltan Temucin|Add NCCL_BUILD_SYM_GENK compile flag
+1c99fd0b|2026-10-23|David Addison|NCCL 2.32.6a0-1
+98c69a63|2026-10-20|Xiakun Lu|bindings/ir: Pass structs through pointers
+c9cb3ce2|2026-10-23|Giuseppe Congiu|tma: enable AllGather_TmaST alignment fix for Rubin only
+a0f62074|2026-10-19|Wahid Mainassara|symk: fix AllGather TMA tile choice for 128 B-offset ranks
+d6973525|2026-10-23|Shane Snyder|nvls: use channel-major FIFO layout only on 1-NVLD
+af13236c|2026-10-05|Justus Calvin|nvls: wait for the UC buffer memset before it can be unmapped
+c7822cf3|2026-10-16|Nitin Bhat|profiler: Remove unused profiler functions that aren't used anymore
+dd3790da|2026-10-22|Willy Chan|consolidate existing IR ABI tests to separate bindings test folder
+b3314a2d|2026-10-19|Yiltan Temucin|Move ginState into comm
+08cc353d|2026-09-21|Yanfei Guo|enqueue: honor maxCTAs for P2P-based collectives
+b1f84b3d|2026-10-21|Rami Benayed|ras: move rdma_topo check debug message to DIAG
+2a15c74b|2026-10-14|Alex Li|gin: log devices used by each backend
+e240f6e6|2026-10-19|Justus Calvin|nccl4py: regenerate bindings for NCCL 2.32.5
+8646669f|2026-10-13|Sylvain Jeaugey|Flow: distinguish FIFO slots, slices and peer indices
+6e85d515|2026-10-12|Sylvain Jeaugey|Flow: make reduction operations an explicit policy
+a6112fe8|2026-10-21|Jean-Baptiste BESNARD|Address GDAKI validation review feedback
+63d0edd7|2026-10-20|Timothy Lo|graph/topo.cc: Select NICs by distance on VR and later
+0f35ea79|2026-10-21|Kaiming Ouyang|clang-format: wrap long lines in the rearch scheduler
+3daa2dfd|2026-10-21|Kaiming Ouyang|enqueue: fall back to legacy for general and AlltoAll LL kernels
+22b41e92|2026-10-15|Justus Calvin|tuning: route copy-engine collectives in the tuner
+de9d7629|2026-10-16|Kaiming Ouyang|enqueue: trim rearch profiling and order one-sided ops
+8a0b1226|2026-10-12|Justus Calvin|enqueue: match legacy launch behavior in the rearch schedulers
+ce226241|2026-10-12|Justus Calvin|enqueue: bring rearch tuning in line with the legacy path
+0f8accd1|2026-10-08|Kaiming Ouyang|enqueue: launch each path from one queue per stream
+82a3a9e9|2026-10-02|Justus Calvin|enqueue: use the legacy path when one thread drives several ranks
+5863150f|2026-10-01|Kaiming Ouyang|enqueue: document the rearch path and order RMA and CE launches
+f5136414|2026-07-17|Justus Calvin|enqueue: emit launch profiler events and enable NVLS and CollNet
+b748869d|2026-09-29|Kaiming Ouyang|enqueue: reclaim captured work and match legacy CE and RMA
+d7f82434|2026-09-16|Justus Calvin|enqueue: add profiler support to the rearch enqueue path
+c422012d|2026-09-17|Kaiming Ouyang|enqueue: match legacy task units and argument checks
+ca0c3664|2026-09-16|Kaiming Ouyang|enqueue: schedule after preparation and size symmetric launches
+d348a2e8|2026-09-11|Kaiming Ouyang|enqueue: tune every collective before classification
+fe9237af|2026-08-26|Kaiming Ouyang|enqueue: restore the symmetric, RMA, and copy-engine schedulers
+5a4c7367|2026-10-09|ffan|Fix collective preconnect job cleanup
+0dab7e6b|2026-10-21|ffan|fix GDRCopy mapping leak when GDRCOPY_SYNC_ENABLE=0
+af84b415|2026-10-21|ffan|cft: filter counted windows in UC LE failure unbind
+bb46a919|2026-10-12|ffan|Reject graph XML without required path types
+8854cc22|2026-10-13|Theofilos Ioannis Manitaras|docs: fix spelling and API names in documentation and examples
+d884e79c|2026-10-19|Jay Skrobola|Fix Windows Arm64 compilation
+e92247e5|2026-10-09|Sylvain Jeaugey|Flow: scale credits across FIFO depths
+48f29e12|2026-10-19|Yuke Li|Fix GDAKI capability check
+99803f11|2026-10-12|anranxia|Fix symmetric profiler channel attribution for grouped collectives
+856e78af|2026-10-19|Jean-Baptiste BESNARD|register: validate and initialize registration handle
+6db1ae38|2026-10-19|Rami Benayed|ras: reduce default net device check output
+549eb6f2|2026-10-19|Theofilos Ioannis Manitaras|docs: clarify that DIAG subsystem covers active and RAS diagnostics
+48213707|2026-10-16|Willy Chan|error checking when binding nccl header version is ahead of built libnccl version
+e51c3ca2|2026-10-15|Xiakun Lu|bindings/ir: Hide native DevComm internals
+febc3a20|2026-10-15|Xiakun Lu|bindings/ir: Simplify barrier session setup
+c39d8b38|2026-10-15|Xiakun Lu|bindings/ir: Name native wrapper references
+b9237874|2026-10-12|Mark Santesson|reg: handle localized registration buffers
+0a7c4076|2026-10-12|Mark Santesson|reg: validate local registration arguments
+77fbb3c0|2026-10-19|Justus Calvin|nccl4py: regenerate bindings for NCCL 2.32.5
+72b2288c|2026-10-19|Justus Calvin|Merge remote-tracking branch 'origin/master' into dev
+5208244a|2026-10-13|Erik Saule|graph search: exposing Net Merge Policy for external tools
+ce64428b|2026-10-16|Justus Calvin|NCCL 2.32.5-1
+762d1616|2026-10-08|Yuanyuan Li|Tune B200 registered-buffer CTA selection by node count
+5e9ff36c|2026-10-15|Justus Calvin|nvls: map shared NVLS slots by head when a split child is permuted
+acc8d06c|2026-06-26|Unmesh Deodhar|Fix Windows SHM collisions between communicators
+53f436bb|2026-10-15|Rami Benayed|ras: fix net device check speed on HW multiplane NICs
+9d70ea67|2026-10-15|Unmesh Deodhar|fix: avoid Windows crash when NCCL_DEBUG_FILE is set
+964b8465|2026-09-21|ffan|remove unreachable NVLS CollNet branch
+6771d1df|2026-10-14|ffan|fix broadcast profiler metadata propagation
+60e0ada5|2026-10-14|Kamil Iskra|Fix cross-clique LSA support
+4d8c2a49|2026-10-15|nsenthilkuma|Allow forwarding of one-off profiler events from the net plugin
+68dacb71|2026-08-17|Keith Caton|P2P: Increase P2P net chunksize to 512K for Rubin
+7019ae96|2026-10-15|Shane Snyder|NVLS: add channel-major staging FIFO layout, default on Rubin
+f4e71ebc|2026-10-14|Giuseppe Congiu|cft: fix counted writes in multicast path
+bd7cb9f1|2026-10-15|Xiakun Lu|bindings/ir: Restrict LLVM exports to ncclIr
+693dd529|2026-10-15|Xiakun Lu|nccl4py: Simplify IR opaque storage arrays
+2adfb658|2026-10-15|Xiakun Lu|bindings/ir: Isolate library compilation policy
+0d1639a7|2026-10-15|Xiakun Lu|bindings/ir: Expose native helpers through the ABI
+da94abb8|2026-10-15|Xiakun Lu|bindings/ir: Rename the device IR interface
+f9cbc203|2026-10-15|Rami Benayed|net/IB: fix request ID wraparound in completion matching
+4bec6c02|2026-10-08|Luke Robison|ncclCommShrink: validate excluded rank list early
+037eb727|2026-10-14|bewilliams|tuning: model gradual VR AllReduce LDMC saturation
+7697766b|2026-10-13|Willy Chan|nccl socket encryption public nccl.core API
+13a86872|2026-10-13|Willy Chan|unit tests for nccl4py nccl.core support of GIN custom peer array
+114f1f5d|2026-10-13|Willy Chan|nccl.core support for GIN custom peer array
+5af9b90d|2026-10-13|Maxim Moraru|cft: tolerate unsupported CUDA clique discovery
+62d36f71|2026-10-13|Timothy Lo|net_ib/init.cc: Update VF PartID to 0x101e
+75cf8f6f|2026-10-13|Yuke Li|init: make single-rank communicators cheap to create
+13fec257|2026-10-12|Xiakun Lu|Remove GIN paths used by obsolete IR bindings
+5e2787d0|2026-10-01|Katie Gioioso|docs: add GIN_CONNECTION_CUSTOM_ARRAY
+f4e478d0|2026-10-12|Katie Gioioso|GIN Barrier cleanup: move coop.sync to inside fenceFlush
+8f6c184f|2026-10-12|Katie Gioioso|GIN barrier bugfix: add coop sync between flush and signal
+dfe223df|2026-10-13|Bharath Ramesh|NCCL 2.32.4-1
+0099a733|2026-10-13|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+58137f04|2026-10-08|Xiakun Lu|bindings/ir: Reuse native ALL-mask GIN implementation
+bc4ce484|2026-09-22|Jean-Baptiste BESNARD|nccl-device: Fix utility.h compilation with -Wall -Werror
+730b4e3e|2026-10-09|Hua Yi|ras: optimize progress counters and reuse shared GDR sampling
+c46a31ec|2026-10-12|Katie Gioioso|GIN Barrier cleanup: move coop.sync to inside fenceFlush
+2cbcb2fb|2026-10-12|Katie Gioioso|GIN barrier bugfix: add coop sync between flush and signal
+102b5398|2026-10-13|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+aab39b56|2026-10-08|Xiakun Lu|bindings/ir: Reuse native ALL-mask GIN implementation
+72a2f960|2026-08-06|Zach Tiffany|Simplify A2A NET peer hint calculation
+6c51b6cb|2026-10-12|Akhil Langer|Add opt-in symmetric AlltoAll LL kernel
+9e59b011|2026-09-04|Nick Sarkauskas|Support multiple profiler plugins
+47874df4|2026-09-28|Nitin Bhat|docs(profiler): document NetPlugin parent selection
+45cd6818|2026-09-28|Nitin Bhat|profiler: decouple NetPlugin events from proxy events
+1925a6c5|2026-09-28|Nitin Bhat|profiler/example: support parentless NetPlugin events
+992ae773|2026-10-02|Nitin Bhat|profiler: use local context for remote proxy operations
+b309569d|2026-10-09|Willy Chan|update cybind for nccl 2.32.4
+e7408875|2026-10-12|Giuseppe Congiu|Fix formatting in profiler path
+5188a22f|2026-10-09|Sirshak Das|profiler: timestamp v8 state transitions
+e5e43228|2026-10-08|Sirshak Das|profiler: collapse v8 timestamps to a single config-selected CPU clock
+a0c4a36d|2026-10-08|Sirshak Das|inspector: document inspectorNcclTsUsec in the file's comment style
+5be2dffa|2026-10-08|Sirshak Das|inspector: default NCCL_INSPECTOR_NCCL_SOURCED_TIMINGS to on
+7cdde715|2026-10-07|Sirshak Das|profiler: address v8 interface review feedback
+790891ca|2026-09-21|Sirshak Das|profiler: move the in-tree plugins to v8
+e4ab5469|2026-09-21|Sirshak Das|profiler: add the v8 interface with opt-in NCCL-sourced timestamps
+65145016|2026-10-07|Kamil Iskra|Make the new cost model work with genkernels
+c4fb3e70|2026-10-06|Katie Gioioso|Genk DevComm: Connect GIN to tree and ring peers
+ec43da6f|2026-10-04|Kamil Iskra|Add cgaClusterSize to the symmetric TUNING INFO
+414a7c67|2026-10-01|Kamil Iskra|genk: Add support for multiple GPUs per thread
+d2c5464b|2026-09-18|Sylvain Jeaugey|GIN Proxy: submit compact descriptors
+51164447|2026-09-18|Sylvain Jeaugey|GIN Proxy: cache queue credits on the GPU
+6907185a|2026-08-24|Sylvain Jeaugey|GIN Proxy: track outstanding requests in a pool
+21501c37|2026-09-28|Sylvain Jeaugey|genk: build and select Flow collective kernels
+670a8300|2026-09-28|Sylvain Jeaugey|genk: prepare persistent topology and resources
+063e6347|2026-09-28|Sylvain Jeaugey|genk: prepare shared device support
+c91544a4|2026-09-18|Sylvain Jeaugey|genk: add Flow-based collective algorithms
+4a8ed2fa|2026-09-18|Sylvain Jeaugey|symk: pass reduction arguments through work iteration
+73fd9d78|2026-09-22|Sylvain Jeaugey|Flow: add direct transfers
+4e0ce136|2026-09-18|Sylvain Jeaugey|Flow: add the LL128 protocol
+11a33394|2026-09-18|Sylvain Jeaugey|Flow: add the LL protocol
+11dd8fce|2026-09-18|Sylvain Jeaugey|Device API: add the Flow processor
+3c6b4c3e|2026-09-18|Sylvain Jeaugey|Device API: add GIN Flow connections
+3bfa5ddf|2026-09-18|Sylvain Jeaugey|GIN: support actions on fixed-backend instances
+d6ca4083|2026-09-18|Sylvain Jeaugey|Device API: add LSA Flow connections
+0763f7a6|2026-09-18|Sylvain Jeaugey|LSA: address all local peers by world rank
+7575e23f|2026-09-17|Sylvain Jeaugey|GDR: honor cuMem host allocation policy
+9cea508c|2026-10-02|Theofilos Ioannis Manitaras|debug: add DIAG subsystem for active diagnostics details
+33b7f938|2026-08-05|Amedeo Sapio|device: barrier before profiler(FINI) so kernel completion is timed correctly
+c663a92b|2026-09-16|Mark Santesson|init: use MIG-aware CUDA device UUID
+4682d4f2|2026-10-08|Xiakun Lu|bindings/ir: Decouple device APIs and expose opaque coop/barrier storage
+37af9bbb|2026-10-03|David Ozog|GIN: size NCCL's barrier signals after backend selection
+90713607|2026-10-03|David Ozog|nccl-device: two-signal GIN barrier for signal-efficient backends
+4e5c1f16|2026-10-03|David Ozog|GIN plugin: add barrierOptions to ncclGinProperties_v15_t
+1529c21c|2026-10-08|Erik Saule|tuning: apply sharding logic in Ring cost model when appropriate
+ff0a14c4|2026-10-08|Erik Saule|device: AllReduce: refactor element split to use common logic
+48edf8d4|2026-10-09|Nithin Senthil Kumar|Squash commit for GIN: Add support for latest libgpi device ABI
+c284b7c1|2026-10-09|Xiakun Lu|format correction on diagnostics_net.cc
+3af8f5ee|2026-10-09|Xiakun Lu|Fix clang-format ignore for bindings
+85c9b502|2026-10-09|Willy Chan|Squash commit for lsaCopyTma nccl4py api requires activemask as device function
+f77dcea8|2026-10-01|Armen Ratner|refactor(net_ib/gdaki): use doca-gpunetio-lite PRM layouts for the GIN Q counter
+178dbe1d|2026-10-01|Armen Ratner|style(net_ib/gdaki): rewrap GIN Q counter comments for clang-format
+5a2bb6e2|2026-09-29|Armen Ratner|refactor(net_ib/gdaki): address review of GIN Q counter reporting
+2b5db122|2026-09-28|Armen Ratner|feat(net_ib/gdaki): add dedicated GIN Q counter set for QP observability
+39eb022d|2026-09-28|Armen Ratner|feat(mlx5dv): add DevX object create/query/destroy wrappers
+5aeddbe8|2026-09-30|Stephen Sachs|docs: document NCCL_RUN_DIAGNOSTICS and NCCL_RUN_RAS_DIAGNOSTICS in env.rst
+de428d8e|2026-10-09|David Addison|NCCL 2.32.4a5-1
+6de67046|2026-08-28|Rami Benayed|ras: add the net device consistency check
+2e1c966c|2026-07-27|David Addison|Enable CE batch copies in graph capture
+46957b93|2026-10-06|Willy Chan|CuTeDSL bindings for ncclLsaCopyTma device api
+daf9dbcd|2026-10-06|Willy Chan|ncclLsaCopyTma device API IR
+feb76cd1|2026-10-07|Pak Markthub|Bring in GPUNetIO v5.0.0-rc2
+e6cb049c|2026-10-07|bewilliams|tuning: compare all eligible CTA counts for every LSA collective
+c38a6770|2026-10-07|bewilliams|tuning: add VR AllReduce to the shared symmetric A2A model
+030a94d1|2026-10-07|bewilliams|tuning: remove LSA multicast CTA caps and generalize parameter helper
+113ead2c|2026-09-28|Keith Caton|Tuning: Limit Tree and Ring LL/LL128 max bandwidth with tuning constants.
+6603a802|2026-10-06|Unmesh Deodhar|build: align CMake CUDA runtime linkage with Make
+15982331|2026-10-02|Junyu Ma|gin: honor abortFlag in net_ib and rma socket
+6b031bcf|2026-10-02|Junyu Ma|gin/rma: add abortFlag to connect
+fc955735|2026-10-07|David Addison|NCCL 2.32.4a4-1
+b59b25a3|2026-09-15|bewilliams|tuning: correct GB300 AllGather latency and bandwidth estimates
+0c0b366b|2026-09-15|Xiakun Lu|bindings/ir: Move the IR-only device ABI out of public headers
+a744ad64|2026-09-28|Thomas Gillis|cft: add team size env overrides
+153b5e26|2026-09-28|Thomas Gillis|cft: derive teams from CUDA cliques
+f2daa678|2026-10-01|Siyuan Shen|Grant ncclMemAlloc access to the owning device only
+7cfa5f45|2026-10-06|Xiakun Lu|ir: update build for Clang/LLVM 23
+d93bcb56|2026-10-05|yukel|gin/gdaki: use global traffic class on RoCE
+5f891601|2026-10-01|bewilliams|Share ReduceScatter chunk constants with the host model
+8f3831e5|2026-10-06|David Addison|NCCL 2.32.4a3-1
+e0a50c8f|2026-10-05|Xiakun Lu|fix: accept any backend mask in GIN signal/counter helpers
+6483ed03|2026-10-01|Abhishek Yenpure|tuning: model NVLS AG/RS with the CTAs actually launched
+828ec88b|2026-10-05|Yiltan Temucin|Squash commit for Warn if GIN backend report devices in different order
+31ada912|2026-10-05|David Addison|NCCL 2.32.4a2-1
+2f583b15|2026-09-29|Keith Caton|Tuning: Fix incorrectly disabling NVLSTree for AllReduce at higher GPU Scales.
+1ef7414a|2026-09-29|Keith Caton|Tuning: Update VR tuning latencies to improve model selection.
+64eddff9|2026-09-21|Keith Caton|Tuning: VeraRugin Pipeline Models Tuning: VeraRubin ring model utilizing pipeline model. Tuning: VeraRubin tree model utilizing pipeline model. Tuning: VeraRubin NVLS and NVLSTree models utilizing pipeline model.
+163992ec|2026-09-21|Keith Caton|Tuning/Plugin: Add Tuner_v7 to support Rubin.
+fc650454|2026-09-21|Keith Caton|Tuning: Define platform specific cost model tuning interface.
+bb9125e2|2026-09-23|Keith Caton|Tuning: Define base pipeline model implementation.
+d0efc46c|2026-09-23|Keith Caton|Tuning: Refactor old model and add helpers to support pipeline model.
+3cd20621|2026-08-04|Thomas Gillis|collectives: refactor collective sizing into shared helpers
+c1c81aec|2026-09-24|Katie Gioioso|gin: add NCCL_GIN_CONNECTION_CUSTOM_ARRAY
+e05152be|2026-09-25|Katie Gioioso|gin/rma: replace plugin rankStride with an explicit peerArray
+84151654|2026-08-25|Unmesh Deodhar|Skip legacy IPC export for P2P direct mappings
+f32ce7ef|2026-08-25|Unmesh Deodhar|Keep LL fan bounds logical
+bf907029|2026-07-21|Yanfei Guo|docs: describe Inspector per-call profiler tag output
+f0ed0c2d|2026-07-16|Yanfei Guo|gitignore: ignore inspector plugin build artifacts
+03184896|2026-07-15|Yanfei Guo|profiler/inspector: consume per-call user tag via profiler v7
+309f2637|2026-10-02|David Addison|NCCL 2.32.4a1-1
+6ef1eecd|2026-09-11|Eylon Krause|strongstream: destroy the temporary stream on the error path
+6e2fb197|2026-09-22|Justus Calvin|graph/search: bound the speed pre-filter per graph pattern
+d51194ee|2026-09-03|Justus Calvin|graph/search: size search scratch arrays to node counts
+5bd23c96|2026-09-03|Justus Calvin|graph/search: skip GPU scoring when an NVSwitch is present
+5fe709fa|2026-09-03|Justus Calvin|graph/search: cache NIC selection during a search
+994c963b|2026-10-02|Yuke Li|Squash commit for gin/gdaki: check device capabilities during context creation
+e7b7d385|2026-09-28|Justus Calvin|shm: throttle the abort poll in the shared-memory allgather
+ab72c99e|2026-10-02|Yuke Li|search: change SM100 from 90.2 to 45.1
+d0498c5f|2026-09-22|Yiltan Temucin|Add different CQ Types
+9985f602|2026-10-02|David Addison|NCCL 2.32.4a0-1
+07926877|2026-10-01|bewilliams|tuning: restore NVLSTree costs for two-node ARM PIX graphs
+059dc7a2|2026-09-08|Giuseppe Congiu|fix: split RS+GIN SM penalty by architecture
+cb6d7d67|2026-08-26|Giuseppe Congiu|rs+gin: add a 100% sm penalty to unicast time
+705eb67b|2026-10-01|Pak Markthub|Update NCCL code paths that are affected by the changes in GPUNetIO
+a527eb5a|2026-10-01|Pak Markthub|Bring in GPUNetIO code v5.0.0-rc1
+9e1ca0b3|2026-09-30|Stephen Sachs|graph: remove unused GDR availability query
+b5e6238c|2026-09-30|David Ozog|RMA plugin: add v16 compatibility layer for the v17 bump
+5b8dacdf|2026-09-29|David Ozog|GIN plugin: bump API to v15 and add v14 compatibility layer
+7f986bec|2026-09-24|Katie Gioioso|gin/rma: bump plugin API to v15/v17
+0bb8dec4|2026-09-06|Stanislav Bardyuk|net_ib: Order CTS nreqs load after the idx check
+f313904a|2026-09-30|Xiakun Lu|nccl4py: require nvidia-cutlass-dsl 4.8
+88df1c42|2026-09-16|David Addison|Check DMA-BUF mmap support for GDRCopy
+208ae9b3|2026-09-18|Maxim Moraru|synchronize cuMem host allocation mode
+2eb8e110|2026-09-29|Madeleine Thompson|shm: stop allgather waits on communicator abort
+25889ac9|2026-09-29|Mark Santesson|crypt: refine TLS session ticket configuration
+eb59b0d0|2026-09-29|Madeleine Thompson|crypt: disable TLS session tickets
+4fc52c8b|2026-09-23|bewilliams|Model symmetric ReduceScatter on Blackwell and Vera Rubin
+cf57c879|2026-09-23|bewilliams|Rename LL compute bandwidth to llCtaBw
+b5fff3ae|2026-09-30|Viacheslav Bolnykh|Cleaning up contributed code
+80ae16c2|2026-09-30|Madeleine Thompson|ib_write_bw was vulnerable for possible MITM attack swapping hostname with a malicious command. Added a filter sanitizing the ib_write_bw call
+3574c809|2026-09-21|Dongha Yoon|device: pass TMA scratch size as a function argument
+779a8b21|2026-09-17|Justus Calvin|nvls: share the NVLS transport's MC group with symmetric multimem teams
+0a057959|2026-08-24|Justus Calvin|nvls: build dev_runtime's symmetric multicast object through the MC group API
+e12c9f97|2026-09-08|Bojun Zhu|lint: remove redundant `if (...)` guards for `if (...) free(...);`
+71ef2f41|2026-09-21|Maxim Moraru|init: fix incomplete rank reductions
+c617c553|2026-09-22|Justus Calvin|build: compress fatbins with --compress-mode=size on CUDA 13
+6b0d1b1d|2026-09-07|Theofilos Ioannis Manitaras|docs: use tokens per GPU in fused kernel examples
+35330cb8|2026-09-17|Justus Calvin|build: order test and package sub-makes after src.build
+2284a209|2026-09-28|Maxim Moraru|ras: summarize hosts without Xid/SXid log sources
+41363f47|2026-09-21|Theofilos Ioannis Manitaras|p2p: reuse LL planning calculations
+7c635f01|2026-09-07|Theofilos Ioannis Manitaras|p2p: extend LL selection with protocol-specific channels
+b7203029|2026-09-07|Theofilos Ioannis Manitaras|p2p: extract channel and chunk calculations
+220b915a|2026-09-27|Yiltan Temucin|Squash commit for Document multiple device comm support
+386de640|2026-09-18|Justus Calvin|profiler/example: skip CE events while the stream is being captured
+53d58177|2026-08-24|David Addison|enqueue: keep Rubin AllGather on kernel path
+b89a4088|2026-08-20|Keith Caton|NVLSTree: tune chunk sizes for Vera Rubin
+cb55aafe|2026-08-13|Thomas Gillis|topo: duplicate Rubin channels for peak bandwidth
+0f369d6c|2026-04-23|Yanfei Guo|docs: document IB AUTO and boolean values in 2.32u1
+d534d0ff|2026-04-14|Yanfei Guo|net/IB: migrate connection settings to typed parameters
+9ea31c54|2026-04-23|Yanfei Guo|param: support named values alongside typed parsers
+c18865c1|2026-04-17|Yanfei Guo|param: reject integers outside the destination type range
+889d9868|2026-09-18|Justus Calvin|build: fix WERROR test builds without a per-directory C++17 override
+495532a7|2026-09-18|bewilliams|Enable Rubin symmetric AllGather models on dev
+ae50e808|2026-09-22|Sreeram Potluri|net/ib: start async-event threads after PCI-order sort
+bc00db16|2026-08-31|Xiakun Lu|nccl4py: report the library path via cuda.pathfinder
+5d45e2c1|2026-09-18|ffan|Fix RAS null collective dereference
+ea76216e|2026-09-17|David Addison|Fix WERROR test builds
+2c48921b|2026-09-17|Xiakun Lu|Merge remote-tracking branch 'origin/master' into dev
+dba018f2|2026-09-16|Willy Chan|Implement ncclLsaCopyTma
+1faf89ca|2026-09-14|Mark Santesson|docs: document socket encryption API setup
+1359d4af|2026-09-15|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+9d17b315|2026-09-11|Timothy Lo|graph/topo.cc: Remove unused xmlInitAttrUint64, keep NCCL_TOPO_UNDEF in topo.h
+1e92216b|2026-09-04|Timothy Lo|graph/topo.cc: Overwrite existing rail/plane values with topo-injected terms
+c50d3ecf|2026-09-09|Timothy Lo|graph/topo.h: Fix NIC NUMA ID
+c2162b07|2026-08-27|Eylon Krause|transport: close fds on proxy error paths
+3b62f44b|2026-09-14|Timothy Lo|net_ib: fix CX9/BF4 misclassification in ncclIbIsCx9
+c5fcf19a|2026-09-08|ffan|gin: clean up flush capability query failure
+a63cbabb|2026-09-14|Mark Santesson|graph: use cleanup labels for XML file handling
+4e58b05e|2026-08-28|Eylon Krause|device: fix single-node NVLS AllGather/ReduceScatter rank ordering (#1906)
+411d1e93|2026-09-14|Willy Chan|Support host RMA rail connection
+237d81ea|2026-09-11|David Addison|Remove deprecated cstdbool includes
+458ad233|2026-09-10|Huanlang Zhang|net/ib: refactor CX9 rail mapping for unit testing
+6b50744c|2026-09-09|Mark Santesson|graph: right-size fused topology XML
+fa89383c|2026-09-08|Luke Robison|ncclCommGrow: Update Python tests, examples, and documentation
+1e03d915|2026-08-28|Luke Robison|ncclCommGrow: relax existing-rank uniqueId parameter
+3f2f2981|2026-08-21|Jeff Solinsky|net/Socket: use proper acquire/release memory semantics
+8c1120cd|2026-09-09|Mark Santesson|Fix symmetric profiler mode WERROR build
+795d05d7|2026-09-06|Mark Santesson|Merge remote-tracking branch 'origin/master' into dev
+9d165684|2026-09-07|Fancy Fan|Squash commit for gin: clean up proxy context on init failure
+4abade06|2026-09-02|Wahid Mainassara|tuning: fix TRACE crash for symmetric models
+94921d0a|2026-09-02|Yuke Li|Re-enable __ldg for CUDA Toolkit >= 13.4
+a26f3d4a|2026-09-03|Timothy Lo|graph/topo.cc: Check if the previous plane was generated by NCCL
+0608f81e|2026-09-03|Thomas Gillis|topo: use XML instead of port for default plane assignement
+a7361dc1|2026-09-03|Maximilian Jakob Heer|Squash commit for multi-ctx RMA: Prevent performance regression under graph capture
+9c14c78d|2026-08-31|Jill Foster|profiler/inspector: emit per-collective algo/proto in JSON and add a pattern extractor
+6d842a21|2026-09-02|Maxim Moraru|use actual graphics driver version to gate cuMem host
+06c42afa|2026-09-02|Fancy Fan|Squash commit for register: fix memory leak on error paths in ring collective registration
+5a702ff6|2026-09-01|ffan|rma: fix resource leak in ncclRmaProxyPutLaunch on partial alloc failure
+bebe3058|2026-08-06|Zach Tiffany|Simplify A2A NET peer hint calculation
+0fead325|2026-10-12|Akhil Langer|Add opt-in symmetric AlltoAll LL kernel
+414f6d39|2026-09-04|Nick Sarkauskas|Support multiple profiler plugins
+f36b02c1|2026-09-28|Nitin Bhat|docs(profiler): document NetPlugin parent selection
+99170d47|2026-09-28|Nitin Bhat|profiler: decouple NetPlugin events from proxy events
+a05878df|2026-09-28|Nitin Bhat|profiler/example: support parentless NetPlugin events
+f42650f3|2026-10-02|Nitin Bhat|profiler: use local context for remote proxy operations
+d0773dca|2026-10-09|Willy Chan|update cybind for nccl 2.32.4
+4c9f51ce|2026-10-12|Giuseppe Congiu|Fix formatting in profiler path
+b27f57fe|2026-10-09|Sirshak Das|profiler: timestamp v8 state transitions
+80865ca9|2026-10-08|Sirshak Das|profiler: collapse v8 timestamps to a single config-selected CPU clock
+d884f63e|2026-10-08|Sirshak Das|inspector: document inspectorNcclTsUsec in the file's comment style
+3e867d36|2026-10-08|Sirshak Das|inspector: default NCCL_INSPECTOR_NCCL_SOURCED_TIMINGS to on
+47521ea0|2026-10-07|Sirshak Das|profiler: address v8 interface review feedback
+5407585c|2026-09-21|Sirshak Das|profiler: move the in-tree plugins to v8
+7e25caa5|2026-09-21|Sirshak Das|profiler: add the v8 interface with opt-in NCCL-sourced timestamps
+f0c72fd4|2026-10-07|Kamil Iskra|Make the new cost model work with genkernels
+e3158824|2026-10-06|Katie Gioioso|Genk DevComm: Connect GIN to tree and ring peers
+ce346e27|2026-10-04|Kamil Iskra|Add cgaClusterSize to the symmetric TUNING INFO
+7965c45f|2026-10-01|Kamil Iskra|genk: Add support for multiple GPUs per thread
+9daeeabc|2026-09-18|Sylvain Jeaugey|GIN Proxy: submit compact descriptors
+13985231|2026-09-18|Sylvain Jeaugey|GIN Proxy: cache queue credits on the GPU
+0fe5c6ec|2026-08-24|Sylvain Jeaugey|GIN Proxy: track outstanding requests in a pool
+e158b9dc|2026-09-28|Sylvain Jeaugey|genk: build and select Flow collective kernels
+1183ff7d|2026-09-28|Sylvain Jeaugey|genk: prepare persistent topology and resources
+32a0e90f|2026-09-28|Sylvain Jeaugey|genk: prepare shared device support
+5a1fb8b0|2026-09-18|Sylvain Jeaugey|genk: add Flow-based collective algorithms
+fd9bad26|2026-09-18|Sylvain Jeaugey|symk: pass reduction arguments through work iteration
+aeb95636|2026-09-22|Sylvain Jeaugey|Flow: add direct transfers
+87710fec|2026-09-18|Sylvain Jeaugey|Flow: add the LL128 protocol
+f3930ba1|2026-09-18|Sylvain Jeaugey|Flow: add the LL protocol
+9d675652|2026-09-18|Sylvain Jeaugey|Device API: add the Flow processor
+f063d3f7|2026-09-18|Sylvain Jeaugey|Device API: add GIN Flow connections
+c9dc5250|2026-09-18|Sylvain Jeaugey|GIN: support actions on fixed-backend instances
+6feae93c|2026-09-18|Sylvain Jeaugey|Device API: add LSA Flow connections
+8aadf875|2026-09-18|Sylvain Jeaugey|LSA: address all local peers by world rank
+9d1c97f0|2026-09-17|Sylvain Jeaugey|GDR: honor cuMem host allocation policy
+f0175769|2026-10-02|Theofilos Ioannis Manitaras|debug: add DIAG subsystem for active diagnostics details
+22bb4c52|2026-08-05|Amedeo Sapio|device: barrier before profiler(FINI) so kernel completion is timed correctly
+42b11ecb|2026-09-16|Mark Santesson|init: use MIG-aware CUDA device UUID
+d8f8f341|2026-10-08|Xiakun Lu|bindings/ir: Decouple device APIs and expose opaque coop/barrier storage
+00078534|2026-10-03|David Ozog|GIN: size NCCL's barrier signals after backend selection
+53b9d598|2026-10-03|David Ozog|nccl-device: two-signal GIN barrier for signal-efficient backends
+fd53211b|2026-10-03|David Ozog|GIN plugin: add barrierOptions to ncclGinProperties_v15_t
+10354992|2026-10-08|Erik Saule|tuning: apply sharding logic in Ring cost model when appropriate
+2fa8630e|2026-10-08|Erik Saule|device: AllReduce: refactor element split to use common logic
+ab5b7ce9|2026-10-09|Nithin Senthil Kumar|Squash commit for GIN: Add support for latest libgpi device ABI
+95dd7933|2026-10-09|Xiakun Lu|format correction on diagnostics_net.cc
+c2d2ed25|2026-10-09|Xiakun Lu|Fix clang-format ignore for bindings
+f1415ae0|2026-10-09|Willy Chan|Squash commit for lsaCopyTma nccl4py api requires activemask as device function
+07b16f20|2026-10-01|Armen Ratner|refactor(net_ib/gdaki): use doca-gpunetio-lite PRM layouts for the GIN Q counter
+6526115b|2026-10-01|Armen Ratner|style(net_ib/gdaki): rewrap GIN Q counter comments for clang-format
+458ad0c3|2026-09-29|Armen Ratner|refactor(net_ib/gdaki): address review of GIN Q counter reporting
+4429b7f6|2026-09-28|Armen Ratner|feat(net_ib/gdaki): add dedicated GIN Q counter set for QP observability
+9e4c2f6c|2026-09-28|Armen Ratner|feat(mlx5dv): add DevX object create/query/destroy wrappers
+8bd152bb|2026-09-30|Stephen Sachs|docs: document NCCL_RUN_DIAGNOSTICS and NCCL_RUN_RAS_DIAGNOSTICS in env.rst
+de0a407c|2026-10-09|David Addison|NCCL 2.32.4a5-1
+8a1ca639|2026-08-28|Rami Benayed|ras: add the net device consistency check
+c126c3c2|2026-07-27|David Addison|Enable CE batch copies in graph capture
+65562a03|2026-10-06|Willy Chan|CuTeDSL bindings for ncclLsaCopyTma device api
+3378e704|2026-10-06|Willy Chan|ncclLsaCopyTma device API IR
+d5a3c894|2026-10-07|Pak Markthub|Bring in GPUNetIO v5.0.0-rc2
+3e46c089|2026-10-08|Justus Calvin|Merge branch 'staging' into master
+d702f3ff|2026-10-07|bewilliams|tuning: compare all eligible CTA counts for every LSA collective
+2701cd73|2026-10-07|bewilliams|tuning: add VR AllReduce to the shared symmetric A2A model
+d77faeae|2026-10-07|bewilliams|tuning: remove LSA multicast CTA caps and generalize parameter helper
+53947894|2026-09-28|Keith Caton|Tuning: Limit Tree and Ring LL/LL128 max bandwidth with tuning constants.
+26724d68|2026-10-06|Unmesh Deodhar|build: align CMake CUDA runtime linkage with Make
+354d20cd|2026-10-02|Junyu Ma|gin: honor abortFlag in net_ib and rma socket
+c6fbb1d7|2026-10-02|Junyu Ma|gin/rma: add abortFlag to connect
+bf6f82ba|2026-10-07|David Addison|NCCL 2.32.4a4-1
+ad040496|2026-09-15|bewilliams|tuning: correct GB300 AllGather latency and bandwidth estimates
+14e1b5fa|2026-09-15|Xiakun Lu|bindings/ir: Move the IR-only device ABI out of public headers
+b76f6890|2026-09-28|Thomas Gillis|cft: add team size env overrides
+bac256dd|2026-09-28|Thomas Gillis|cft: derive teams from CUDA cliques
+cf3b4404|2026-10-01|Siyuan Shen|Grant ncclMemAlloc access to the owning device only
+54da97cb|2026-10-06|Xiakun Lu|ir: update build for Clang/LLVM 23
+7dbdd198|2026-10-05|yukel|gin/gdaki: use global traffic class on RoCE
+9bdbd7ed|2026-10-01|bewilliams|Share ReduceScatter chunk constants with the host model
+4ae9dd80|2026-10-06|David Addison|NCCL 2.32.4a3-1
+168089d5|2026-10-05|Xiakun Lu|fix: accept any backend mask in GIN signal/counter helpers
+8f1d5c35|2026-10-01|Abhishek Yenpure|tuning: model NVLS AG/RS with the CTAs actually launched
+0124f861|2026-10-05|Yiltan Temucin|Squash commit for Warn if GIN backend report devices in different order
+ad3b7fa5|2026-10-05|David Addison|NCCL 2.32.4a2-1
+b08e632b|2026-09-29|Keith Caton|Tuning: Fix incorrectly disabling NVLSTree for AllReduce at higher GPU Scales.
+e1215824|2026-09-29|Keith Caton|Tuning: Update VR tuning latencies to improve model selection.
+623aa029|2026-09-21|Keith Caton|Tuning: VeraRugin Pipeline Models Tuning: VeraRubin ring model utilizing pipeline model. Tuning: VeraRubin tree model utilizing pipeline model. Tuning: VeraRubin NVLS and NVLSTree models utilizing pipeline model.
+2449986f|2026-09-21|Keith Caton|Tuning/Plugin: Add Tuner_v7 to support Rubin.
+da648b3d|2026-09-21|Keith Caton|Tuning: Define platform specific cost model tuning interface.
+cff3aab4|2026-09-23|Keith Caton|Tuning: Define base pipeline model implementation.
+a7421c3e|2026-09-23|Keith Caton|Tuning: Refactor old model and add helpers to support pipeline model.
+c26143d8|2026-08-04|Thomas Gillis|collectives: refactor collective sizing into shared helpers
+7fd41a91|2026-09-24|Katie Gioioso|gin: add NCCL_GIN_CONNECTION_CUSTOM_ARRAY
+7217a581|2026-09-25|Katie Gioioso|gin/rma: replace plugin rankStride with an explicit peerArray
+7a933076|2026-08-25|Unmesh Deodhar|Skip legacy IPC export for P2P direct mappings
+3b5fb2e7|2026-08-25|Unmesh Deodhar|Keep LL fan bounds logical
+d1375609|2026-07-21|Yanfei Guo|docs: describe Inspector per-call profiler tag output
+fe92439a|2026-07-16|Yanfei Guo|gitignore: ignore inspector plugin build artifacts
+8224472d|2026-07-15|Yanfei Guo|profiler/inspector: consume per-call user tag via profiler v7
+74fcbf5e|2026-10-02|David Addison|NCCL 2.32.4a1-1
+022e262e|2026-09-11|Eylon Krause|strongstream: destroy the temporary stream on the error path
+96fb8d28|2026-09-22|Justus Calvin|graph/search: bound the speed pre-filter per graph pattern
+3a17dc3a|2026-09-03|Justus Calvin|graph/search: size search scratch arrays to node counts
+fde272ad|2026-09-03|Justus Calvin|graph/search: skip GPU scoring when an NVSwitch is present
+d6252a87|2026-09-03|Justus Calvin|graph/search: cache NIC selection during a search
+3b26ca79|2026-10-02|Yuke Li|Squash commit for gin/gdaki: check device capabilities during context creation
+f7e1d711|2026-09-28|Justus Calvin|shm: throttle the abort poll in the shared-memory allgather
+3b22bfff|2026-10-02|Yuke Li|search: change SM100 from 90.2 to 45.1
+1eec28d7|2026-09-22|Yiltan Temucin|Add different CQ Types
+fdea6f3f|2026-10-02|David Addison|NCCL 2.32.4a0-1
+a82f6d2b|2026-10-01|bewilliams|tuning: restore NVLSTree costs for two-node ARM PIX graphs
+187d8f6c|2026-09-08|Giuseppe Congiu|fix: split RS+GIN SM penalty by architecture
+f826431b|2026-08-26|Giuseppe Congiu|rs+gin: add a 100% sm penalty to unicast time
+520ec1d6|2026-10-01|Pak Markthub|Update NCCL code paths that are affected by the changes in GPUNetIO
+b67b814a|2026-10-01|Pak Markthub|Bring in GPUNetIO code v5.0.0-rc1
+2f90d2d2|2026-09-30|Stephen Sachs|graph: remove unused GDR availability query
+c857535c|2026-09-30|David Ozog|RMA plugin: add v16 compatibility layer for the v17 bump
+5a20feb9|2026-09-29|David Ozog|GIN plugin: bump API to v15 and add v14 compatibility layer
+e714a588|2026-09-24|Katie Gioioso|gin/rma: bump plugin API to v15/v17
+05d026f4|2026-09-06|Stanislav Bardyuk|net_ib: Order CTS nreqs load after the idx check
+47038ecc|2026-09-30|Xiakun Lu|nccl4py: require nvidia-cutlass-dsl 4.8
+886f835f|2026-09-16|David Addison|Check DMA-BUF mmap support for GDRCopy
+47e43efb|2026-09-18|Maxim Moraru|synchronize cuMem host allocation mode
+16de6573|2026-09-29|Madeleine Thompson|shm: stop allgather waits on communicator abort
+0e3c887a|2026-09-29|Mark Santesson|crypt: refine TLS session ticket configuration
+ea759506|2026-09-29|Madeleine Thompson|crypt: disable TLS session tickets
+4612889d|2026-09-23|bewilliams|Model symmetric ReduceScatter on Blackwell and Vera Rubin
+6074556d|2026-09-23|bewilliams|Rename LL compute bandwidth to llCtaBw
+8a6520f6|2026-09-30|Viacheslav Bolnykh|Cleaning up contributed code
+b7fac0f5|2026-09-30|Madeleine Thompson|ib_write_bw was vulnerable for possible MITM attack swapping hostname with a malicious command. Added a filter sanitizing the ib_write_bw call
+92d53b21|2026-09-21|Dongha Yoon|device: pass TMA scratch size as a function argument
+3c9a0d0f|2026-09-17|Justus Calvin|nvls: share the NVLS transport's MC group with symmetric multimem teams
+94ffb8bd|2026-08-24|Justus Calvin|nvls: build dev_runtime's symmetric multicast object through the MC group API
+ea63e80e|2026-09-08|Bojun Zhu|lint: remove redundant `if (...)` guards for `if (...) free(...);`
+fa5cfdbd|2026-09-21|Maxim Moraru|init: fix incomplete rank reductions
+9609be9d|2026-09-22|Justus Calvin|build: compress fatbins with --compress-mode=size on CUDA 13
+43c78ecd|2026-09-07|Theofilos Ioannis Manitaras|docs: use tokens per GPU in fused kernel examples
+0795c983|2026-09-17|Justus Calvin|build: order test and package sub-makes after src.build
+b78fae72|2026-09-28|Maxim Moraru|ras: summarize hosts without Xid/SXid log sources
+53a84c7e|2026-09-28|Taru Doodi|docs/perf: Publish v2.32.3-1 Bus BW performance
+3a87143f|2026-09-28|Giuseppe Congiu|Squash commit for docs: add CFT counted documentation to userguide
+4ea36e6e|2026-09-21|Theofilos Ioannis Manitaras|p2p: reuse LL planning calculations
+7a2685e1|2026-09-07|Theofilos Ioannis Manitaras|p2p: extend LL selection with protocol-specific channels
+594a13d5|2026-09-07|Theofilos Ioannis Manitaras|p2p: extract channel and chunk calculations
+fed16ce4|2026-09-04|Stephen Sachs|docs: Update meaning of coop in put/get/signal calls
+9f99e8b8|2026-09-21|Viacheslav Bolnykh|Updated the troubleshooting guide
+15a959dd|2026-09-27|Yiltan Temucin|Squash commit for Document multiple device comm support
+68023728|2026-09-18|Justus Calvin|profiler/example: skip CE events while the stream is being captured
+a2e53e34|2026-08-24|David Addison|enqueue: keep Rubin AllGather on kernel path
+7e65f69f|2026-08-20|Keith Caton|NVLSTree: tune chunk sizes for Vera Rubin
+1706f052|2026-08-13|Thomas Gillis|topo: duplicate Rubin channels for peak bandwidth
+73c20a11|2026-04-23|Yanfei Guo|docs: document IB AUTO and boolean values in 2.32u1
+15f6ac01|2026-04-14|Yanfei Guo|net/IB: migrate connection settings to typed parameters
+262971c6|2026-04-23|Yanfei Guo|param: support named values alongside typed parsers
+ef8c6632|2026-04-17|Yanfei Guo|param: reject integers outside the destination type range
+c852a2e7|2026-09-18|Justus Calvin|build: fix WERROR test builds without a per-directory C++17 override
+ce4490dd|2026-09-18|bewilliams|Enable Rubin symmetric AllGather models on dev
+34c9bf5c|2026-09-22|Sreeram Potluri|net/ib: start async-event threads after PCI-order sort
+3f69aa87|2026-08-31|Xiakun Lu|nccl4py: report the library path via cuda.pathfinder
+9f15eccf|2026-09-18|ffan|Fix RAS null collective dereference
+b12f19e2|2026-09-17|David Addison|Fix WERROR test builds
+62b72dc3|2026-09-18|Yiltan Temucin|Squash commit for Add documentation for Gin Opt Flags
+9cbf693d|2026-09-17|Xiakun Lu|Merge remote-tracking branch 'origin/master' into dev
+6d9dc39b|2026-09-16|Willy Chan|Implement ncclLsaCopyTma
+11003121|2026-09-14|Mark Santesson|docs: document socket encryption API setup
+17e1e48d|2026-09-15|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+12df1a11|2026-09-17|Bharath Ramesh|Merge v2.32.3-1 release into master
+89347011|2026-09-17|Xiakun Lu|nccl4py: generate bindings from 2.32.3
+0d651e07|2026-09-17|Bharath Ramesh|NCCL 2.32.3-1
+d8347eb9|2026-09-16|Katie Gioioso|GIN Socket backend: disable if NCCL_GDRCOPY_ENABLE=0
+acf5ddc0|2026-09-16|Thomas Gillis|Revert "search: change SM100 from 90.2 to 45.1"
+373bb82d|2026-09-15|Xiakun Lu|nccl4py: expose the per-collective launch completion event
+b41e82c2|2026-09-14|Xiakun Lu|nccl4py: Replace non-ASCII characters with ASCII equivalents
+974823b2|2026-09-14|Xiakun Lu|nccl4py: Renumber cute reduce_copy example to 08
+198400a5|2026-09-15|Bharath Ramesh|NCCL 2.32.2-1
+069a3d4f|2026-09-11|Timothy Lo|graph/topo.cc: Remove unused xmlInitAttrUint64, keep NCCL_TOPO_UNDEF in topo.h
+67470aa1|2026-09-04|Timothy Lo|graph/topo.cc: Overwrite existing rail/plane values with topo-injected terms
+65710634|2026-09-09|Timothy Lo|graph/topo.h: Fix NIC NUMA ID
+0ac357ac|2026-08-27|Eylon Krause|transport: close fds on proxy error paths
+a18780a3|2026-09-14|Timothy Lo|net_ib: fix CX9/BF4 misclassification in ncclIbIsCx9
+46c11930|2026-09-08|ffan|gin: clean up flush capability query failure
+b2abf634|2026-09-14|Mark Santesson|graph: use cleanup labels for XML file handling
+9b861642|2026-08-28|Eylon Krause|device: fix single-node NVLS AllGather/ReduceScatter rank ordering (#1906)
+54c7984f|2026-09-14|Willy Chan|Support host RMA rail connection
+10f2296b|2026-09-14|Yiltan Temucin|Add enviroment variable to force MCST
+ab4ab4e0|2026-09-14|Jeff Hammond|contrib/niin: streamline nonblocking threadgroup transfers
+ab62a684|2026-09-14|Jeff Hammond|contrib/niin: specialize local device operations
+7b38ae3e|2026-09-14|benjaming|contrib/niin: expose TMA and enable device transports
+cf4576dc|2026-09-14|benjaming|contrib/niin: add multi-context GPUNetIO atomics
+238e83d0|2026-09-14|benjaming|contrib/niin: support topology-aware host operations
+bf40900f|2026-09-14|Katie Gioioso|GIN cleanup: rename flushesAllPutsOnAnySignal to _flushesAllPutsOnAnySignal
+fe746639|2026-09-11|David Addison|Remove deprecated cstdbool includes
+2c8e9fd0|2026-09-10|Huanlang Zhang|net/ib: refactor CX9 rail mapping for unit testing
+627fa19d|2026-09-10|Xiakun Lu|nccl4py: Expose NCCL 2.32 CFT and NVLS host configuration
+6e95eab9|2026-09-10|Bojun Zhu|typo: rename 'NCCL_MAX_P2P_PEERS' to 'NCCL_P2P_MAX_PEERS' in INFO log
+6cb2bc2e|2026-09-08|Viacheslav Bolnykh|Added stripping of OMPI environment from diagnostics child processes
+4ae8e528|2026-09-09|Mark Santesson|graph: right-size fused topology XML
+76c74740|2026-09-03|Xiakun Lu|Improve nccl4py packaging and versioning
+59a784c3|2026-08-31|Xiakun Lu|nccl4py: generate bindings from in-tree NCCL headers
+605f288e|2026-09-08|Luke Robison|ncclCommGrow: Update Python tests, examples, and documentation
+906c122a|2026-08-28|Luke Robison|ncclCommGrow: relax existing-rank uniqueId parameter
+41027c85|2026-08-21|Jeff Solinsky|net/Socket: use proper acquire/release memory semantics
+2be8cc01|2026-09-09|Mark Santesson|Fix symmetric profiler mode WERROR build
+37402d5d|2026-08-31|Maxim Moraru|ras: report unavailable topology-dependent data
+1398fcd6|2026-09-04|Theofilos Ioannis Manitaras|Align Device API example documentation
+7f8b14e6|2026-09-07|Theofilos Ioannis Manitaras|PAT: skip connection setup for uneven local ranks
+c03df8c5|2026-09-06|Mark Santesson|Merge remote-tracking branch 'origin/master' into dev
+2ddb0949|2026-09-07|Fancy Fan|Squash commit for gin: clean up proxy context on init failure
+c20311ce|2026-09-05|Mark Santesson|NCCL 2.32.1-1
+a256a418|2026-09-05|Mark Santesson|Remove trailing whitespace
+eac48df8|2026-09-02|Unmesh Deodhar|init: cap Windows communicator CUDA memory pool size
+4fadab01|2026-09-04|Huanlang Zhang|collconfig: guard launch completion event by driver version
+62d10969|2026-09-02|Wahid Mainassara|tuning: fix TRACE crash for symmetric models
+d4020d80|2026-09-02|Yuke Li|Re-enable __ldg for CUDA Toolkit >= 13.4
+4e33607e|2026-09-03|Timothy Lo|graph/topo.cc: Check if the previous plane was generated by NCCL
+d03a7961|2026-09-04|Willy Chan|setEncryption function and encryptionConfig_t struct
+9ef5381a|2026-09-04|bewilliams|tuning: improve AllGather A2A model selection
+ff6d58bb|2026-09-04|Thomas Gillis|topo: create separate XML nodes for network backends
+4b7d4f6c|2026-09-04|Thomas Gillis|xml: refactor attribute insertion and removal helpers
+4c7fa2a8|2026-09-02|Xiakun Lu|nccl4py: fix CUDA test dependencies
+c0c5b763|2026-06-09|Unmesh Deodhar|Ignore NVML errors for CUDA-invisible devices
+5c1b628e|2026-09-01|Armen Ratner|fix(profiler): honor KernelCh from either p2p direction
+352fb947|2026-09-01|Armen Ratner|fix(profiler): read the profiling bit at the batch stride
+31c8ea4f|2026-09-01|Armen Ratner|docs(profiler): note that KernelPhase is symmetric-only
+031512fb|2026-09-01|Armen Ratner|fix(profiler): drop KernelPhase instrumentation from legacy kernels
+98044966|2026-08-31|David Addison|init: Report mismatched Git revisions
+b3e51fd0|2026-09-03|Justus Calvin|profiler/example: size per-channel arrays for core's MAXCHANNELS
+6f4dd41d|2026-09-02|Bharath Ramesh|Skip PAT connection setup when NCCL_PAT_ENABLE is set to 0
+a14bb946|2026-09-03|Thomas Gillis|topo: try all CPUs in ncclTopoGetXmlCpuArch
+2fd36be2|2026-08-25|Thomas Gillis|test/topo: adapt topology tests for Rubin defaults
+3753236f|2026-08-26|Thomas Gillis|net/ib: fix repetitive calls to ncclIbAutoPolicy
+90cc2a64|2026-08-25|Thomas Gillis|topo: default Rubin NIC fusion to PHB and RAIL
+27c0e9e1|2026-08-31|Maxim Moraru|RAS: clarify diagnostics reporting
+66040ed1|2026-09-03|Thomas Gillis|topo: use XML instead of port for default plane assignement
+4a1c224f|2026-09-03|Maximilian Jakob Heer|Squash commit for multi-ctx RMA: Prevent performance regression under graph capture
+35d819ec|2026-08-31|Jill Foster|profiler/inspector: emit per-collective algo/proto in JSON and add a pattern extractor
+f95e91b5|2026-09-02|Maxim Moraru|use actual graphics driver version to gate cuMem host
+5b684cdf|2026-09-02|Fancy Fan|Squash commit for register: fix memory leak on error paths in ring collective registration
+36c9b70d|2026-09-01|ffan|rma: fix resource leak in ncclRmaProxyPutLaunch on partial alloc failure
+29507176|2026-09-03|Katie Gioioso|docs: add links to EFA GIN getting started guide and GIN SpectrumX documentation
+0186f08d|2026-08-10|Unmesh Deodhar|docs: describe the NetworkDirect transport
+5a3f26b1|2026-08-10|Unmesh Deodhar|windows: activate the NetworkDirect transport
+88f3a165|2026-08-10|Unmesh Deodhar|net/nd: add tagged RDMA data path
+5431e3a4|2026-08-10|Unmesh Deodhar|net/nd: add nonblocking connection lifecycle
+10722f57|2026-09-02|Willy Chan|Fix use after free race condition in asyncSendCond and add NCCL_PSK documentation
+d67d9128|2026-09-01|Armen Ratner|fix(profiler): stop KernelCh-only launches from paying for phase stamps
+b954c191|2026-08-03|Unmesh Deodhar|os/windows: use thread group affinity
+295abda6|2026-08-25|Xiakun Lu|Add full C API support for GIN device operations
+7d876244|2026-09-01|Theofilos Ioannis Manitaras|Add examples for GIN optimization strategies
+492d1eab|2026-09-01|Xiakun Lu|nccl4py/cuteDSL: Align ThreadScope with libcu++ atomic thread scope
+c5376166|2026-08-10|Unmesh Deodhar|net/nd: add registered-memory management
+8f74c81b|2026-08-10|Unmesh Deodhar|cuda: wrap pointer synchronization attributes
+3562a23f|2026-08-10|Unmesh Deodhar|net/nd: discover NetworkDirect adapters
+44283fa6|2026-08-10|Unmesh Deodhar|net/nd: add shared transport state model
+d646a89d|2026-08-25|Xiakun Lu|ir: Add collective destroy APIs for device barrier sessions
+0daf6ddc|2026-08-31|Thomas Gillis|devruntime: implement same logic for CFT counted and uncounted
+37d5eed3|2026-08-31|Thomas Gillis|devruntime: update window after CFT UC creation
+75934e3f|2026-08-27|Ludwig Schneider|docs: document per-collective configuration
+adeae9a2|2026-08-24|Giuseppe Congiu|cft: remove unsupported redCpMask and redMultimemCpMask
+b35f43dc|2026-08-28|Mark Santesson|tls: update socket encryption for OpenSSL3
+94100354|2026-08-29|Bharath Ramesh|NCCL 2.32.0-1
+19ac6e28|2026-08-27|Thomas Gillis|init: fix profiler tear down
+b736405d|2026-08-26|Junyu Ma|gin/proxy: suppress CQEs
+ccdb45e8|2026-08-28|Junyu Ma|gin/proxy: coalesce doorbells in ncclRmaIbProxy
+ea24ceeb|2026-08-26|Abhishek Yenpure|ras: add path type detection diagnostics check
+16d93433|2026-08-27|Maxim Moraru|fix ras diag build warnings
+ced24261|2026-08-05|Bharath Ramesh|Balance thread distribution between PAT and scatter/gather
+b4080813|2026-08-18|Katie Gioioso|symk/perf: In GIN AG kernel, stagger rail teams by 32MiB offsets to avoid contention
+799ca467|2026-08-26|Junyu Ma|gin: poll completions while waiting for CTS
+ec476f56|2026-08-24|Junyu Ma|nccl-device: honor timeoutCycles in the auto-flush fence path
+6692aebb|2026-06-04|Ahsan Pervaiz|nccl-device: flush before the LSA barrier on the auto-flush fence path
+5cac0b6b|2026-08-26|Junyu Ma|gin: determine flushesAllPutsOnAnySignal in proxy backends
+14c81c37|2026-08-24|Junyu Ma|gin: bump RMA to v16 with per-collComm properties
+c28e28c5|2026-06-02|Ahsan Pervaiz|nccl-device: add GIN auto-flush capability query to barrier fence path
+3d78f78b|2026-08-26|Junyu Ma|gin/proxy: bumping proxy gpucontext to v2 for flushesAllPutsOnAnySignal
+052c879f|2026-08-25|Xiakun Lu|Increase GIN descriptor shared-memory storage
+d551aef8|2026-08-26|Theofilos Ioannis Manitaras|tuning: Slightly increase Blackwell single-node LL bandwidth cap
+f2125ca2|2026-08-27|Xiakun Lu|Merge remote-tracking branch 'origin/master' into dev
+42f326f5|2026-08-25|Maxim Moraru|ras: add NVIDIA graphics driver version consistency check
+299da55b|2026-08-05|Maxim Moraru|ras: add Xid/SXid diagnostics
+2f12593d|2026-07-10|Viacheslav Bolnykh|Added an ib_write_bw active check
+0d0debfd|2026-08-26|David Addison|Document logging macro selection
+c7db69ff|2026-08-26|Abhishek Yenpure|Squash commit for ras: GPU-resident counters + watchdog DMA mirror for hang detection
+6e8ec948|2026-08-26|David Addison|NCCL 2.32.0a4-1
+e4b6fe27|2026-08-24|Justus Calvin|nvls: reclaim retired user-buffer ranges in the shared MC group's UB arena
+0b0f050a|2026-08-13|David Addison|Report degraded NVLink fabric bandwidth
+1030cfbc|2026-08-26|Katie Gioioso|Logging: Change GIN INFOs to ATTN when performance may be at risk
+10cc53f5|2026-08-26|Mark Santesson|docs: defer Socket encryption user guide
+b4a53400|2026-08-26|Junyu Ma|gin/proxy: fix latent bugs
+8ebaa684|2026-08-26|Mark Santesson|docs: define Socket traffic encryption
+422161ac|2026-08-26|Maxim Moraru|docs: document PCI RAS diagnostics
+9934cf2a|2026-03-03|David Addison|Add NCCL_DEBUG=ATTN and DEBUG_LEVELS
+2644811f|2026-07-13|Maxim Moraru|ras: add rdma_topo check, IOMMU, and ATS diagnostics
+2a57919c|2026-08-24|Justus Calvin|nvls: register user buffers into the shared multicast group's UB arena
+8136781a|2026-05-29|Junyu Ma|Fix RMA init context leak with logging
+66305e9c|2026-08-25|Pak Markthub|Squash commit for Add LAG support in NCCL GIN GDAKI
+86755acc|2026-08-07|Wahid Mainassara|tuning: restore NVLSTree costs on two-node ARM systems
+e9e0896e|2026-08-21|Shizhuo Zhu|tuning: Fix AllReduce algo/proto selection with NVLS disabled
+58a0c49f|2026-08-24|Bojun Zhu|build: Treat CUDA warnings as errors with 'WERROR=1"
+2892b6fb|2026-08-24|Bojun Zhu|build: Enable -Werror=attributes warnings
+1c978215|2026-08-21|Bojun Zhu|build: Enable -Werror=empty-body warnings
+12e67ca1|2026-08-21|Bojun Zhu|build: Enable -Werror=implicit-fallthrough warnings
+652e2679|2026-08-21|Bojun Zhu|build: Add -Wextra and fix warnings cause by -Werror=type-limits
+29dba64f|2026-08-24|Justus Calvin|nvls: share one multicast group for credit and data buffers
+13ea8da7|2026-08-24|Pak Markthub|Bring in GPUNetIO v4.1.0-rc1
+d34353d8|2026-08-06|Thomas Gillis|search: change SM100 from 90.2 to 45.1
+8a306fa3|2026-08-23|Taru Doodi|tuning: Scale Ring/Simple plateau factor by steps and work
+65e793c1|2026-08-24|bewilliams|tuning: restore LSA selection-time split
+e8d8cd36|2026-08-24|bewilliams|tuning: remove LSA CTA resource penalty
+3c96ed9c|2026-08-21|bewilliams|tuning: preserve legacy LSA CTA selection
+35512d6f|2026-08-24|Theofilos Ioannis Manitaras|Squash commit for Fix strtok thread safety
+41e5c515|2026-08-24|David Addison|NCCL 2.32.0a3-1
+78c2e228|2026-08-24|Unmesh Deodhar|build: add license header to transport CMake file
+51b01e10|2026-08-20|Unmesh Deodhar|net/nd: harden provider wrapper lifecycle
+1f78bcc6|2026-08-10|Unmesh Deodhar|net/nd: add dynamic provider wrapper
+d043e4cf|2026-08-10|Unmesh Deodhar|net/nd: add NetworkDirect v2 ABI definitions
+570afa2f|2026-08-24|Willy Chan|Enable SM intra-GPU memcpy offload when NCCL_CTA_POLICY=ZERO with environ variable.
+c0925fb1|2026-07-30|Wahid Mainassara|profiler: report rank for API events
+9c799799|2026-08-18|Theofilos Ioannis Manitaras|Check RAS enablement before diagnostics
+8aad861f|2026-08-19|Maxim Moraru|ras: add topology-ready network properties snapshot
+a4792267|2026-08-21|Unmesh Deodhar|net: share plugin lifecycle across Linux and Windows
+b485fa32|2026-08-10|Unmesh Deodhar|windows: accept network adapter PCI paths
+91c52a88|2026-08-17|Timothy Lo|net/ib: sort devices by plane ID
+0a8388e5|2026-08-18|Timothy Lo|net/ib: add CX9 rail and plane detection
+a554c8bd|2026-08-21|Giuseppe Congiu|cft: add counted logical endpoint support
+e1408c3f|2026-08-21|Yiltan Temucin|Squash commit for Use MCST only when required by a platform
+251304ba|2026-08-20|Taru Doodi|tuning: Apply Ring plateau effect for 1 node Blackwell
+dea04a64|2026-08-21|Souvadra Hati|Squash commit for De-reregistration of MRs block until all receive side operations are finished
+a6888b99|2026-08-20|Maxim Moraru|Remove unreachable symmetric channel check
+ed88350c|2026-08-13|Unmesh Deodhar|device: remove redundant work structure padding
+97f1df11|2026-08-07|Rami Benayed|ras: check NVLink count and speed via NVML field values
+1b5fa9ed|2026-08-18|Ludwig Schneider|docs: document launch completion event requirements
+f2010b3d|2026-08-14|Ludwig Schneider|collconfig: add launch completion event
+d412cbf7|2026-08-17|bewilliams|Add GB300 AllGather LL and LLMC model
+7d5f3167|2026-08-19|bewilliams|Refactor LSA CTA selection
+7df1d139|2026-07-08|Unmesh Deodhar|tuning: use 64-bit implementation masks on Windows
+b12734d0|2026-07-08|Unmesh Deodhar|device: avoid VMM setup for property queries
+78f7535e|2026-07-08|Unmesh Deodhar|collectives: gate symmetric paths on symmetric support
+1719e0a5|2026-08-11|Unmesh Deodhar|windows: fall back when CUDA memory pools are unsupported
+2ef7f86f|2026-08-19|Keith Caton|Tuning: Initialize cost model constants before tuner plugin.
+19f97716|2026-08-19|David Addison|NCCL 2.32.0a2-1
+31df17ca|2026-08-14|Xiakun Lu|Fix __activemask() issue in IR
+684847c8|2026-08-07|Dongha Yoon|nccl4py/examples: add CuTeDSL ReduceCopy example
+835cbc28|2026-08-07|Dongha Yoon|nccl4py/cute: add ReduceCopy bindings
+147bc25a|2026-08-12|Bharath Ramesh|Fix multi-RPN PAT initialization by using the NVLS graph and calling ncclTransportP2pSetup only once when setting up PAT connections.
+5a4b7fa8|2026-08-13|Justus Calvin|Deduplicate asymmetric window backing registrations
+e63de507|2026-05-14|Thomas Gillis|reg: prevent registration for MloPart GPUs
+aa35f1b5|2026-05-14|Thomas Gillis|path: disable GDR for MloPart GPU over C2C
+5a619ced|2026-05-15|Thomas Gillis|topo/system: add global cuMem GDR support and cuda version to system
+995eb333|2026-08-14|Katie Gioioso|symk: spread multimem accesses by rank to avoid contention
+021e8045|2026-07-29|Bharath Ramesh|Add support for registering a window for GIN-only communication.
+22673390|2026-08-14|Ali Imran|Moving CE tuning INFO logs to TRACE logs
+4d316fbb|2026-08-17|Katie Gioioso|GIN: add log statement if there are >4 local gin devs
+edad67bc|2026-08-17|Zhenhao He|Aggregate mem ops of waitings during ring hier-ce allgather
+6f7ea448|2026-07-27|Zhenhao He|Add hierarchical CE AllGather ring selection
+57cc0452|2026-07-27|Zhenhao He|Refactor hierarchical CE AllGather ring integration
+65357a74|2026-08-18|Souvadra Hati|Squash commit for RMA plugin using sockets - MR2 (Get)
+3dc99ade|2026-08-07|Stephen Sachs|Update active/passive naming in NCCL diagnostics
+71e6679a|2026-08-17|David Addison|Use commit hash for NCCL git version
+6a212ddf|2026-08-27|Thomas Gillis|init: fix profiler tear down
+ba2962f8|2026-08-26|Junyu Ma|gin/proxy: suppress CQEs
+5a11c2ca|2026-08-28|Junyu Ma|gin/proxy: coalesce doorbells in ncclRmaIbProxy
+8ded4ae9|2026-08-26|Abhishek Yenpure|ras: add path type detection diagnostics check
+4a51468c|2026-08-27|Maxim Moraru|fix ras diag build warnings
+b45e556a|2026-08-05|Bharath Ramesh|Balance thread distribution between PAT and scatter/gather
+9880dcd0|2026-08-18|Katie Gioioso|symk/perf: In GIN AG kernel, stagger rail teams by 32MiB offsets to avoid contention
+d1a6aba8|2026-08-26|Junyu Ma|gin: poll completions while waiting for CTS
+d12f80c9|2026-08-24|Junyu Ma|nccl-device: honor timeoutCycles in the auto-flush fence path
+fd26c4af|2026-06-04|Ahsan Pervaiz|nccl-device: flush before the LSA barrier on the auto-flush fence path
+23437175|2026-08-26|Junyu Ma|gin: determine flushesAllPutsOnAnySignal in proxy backends
+bfad7033|2026-08-24|Junyu Ma|gin: bump RMA to v16 with per-collComm properties
+036dbb27|2026-06-02|Ahsan Pervaiz|nccl-device: add GIN auto-flush capability query to barrier fence path
+c78a00b7|2026-08-26|Junyu Ma|gin/proxy: bumping proxy gpucontext to v2 for flushesAllPutsOnAnySignal
+cd9e8af9|2026-08-25|Xiakun Lu|Increase GIN descriptor shared-memory storage
+2e873b73|2026-08-26|Theofilos Ioannis Manitaras|tuning: Slightly increase Blackwell single-node LL bandwidth cap
+6db3f52c|2026-08-27|Xiakun Lu|Merge remote-tracking branch 'origin/master' into dev
+ac019d8b|2026-08-25|Maxim Moraru|ras: add NVIDIA graphics driver version consistency check
+575afc15|2026-08-05|Maxim Moraru|ras: add Xid/SXid diagnostics
+ea37900a|2026-08-16|Pak Markthub|Squash commit for GDAKI: Skip hop limit for IB NO_GRH
+edfcd105|2026-08-12|Luke Robison|Shorten NCCL thread names
+1d9a31a3|2026-08-11|Noam Duvdevani|ubx_bench: default to 1000 CUDA-graph replays, not 10000
+96c3a872|2026-08-11|Noam Duvdevani|ubx: address review findings on the nccl4py migration
+5457559f|2026-08-09|Noam Duvdevani|ubx: import nccl4py's versioned surface, and test that we keep doing it
+f9ecdb2c|2026-08-09|Noam Duvdevani|ubx: allocate through nccl4py's public API instead of nccl.bindings
+f685cbce|2026-07-27|Noam Duvdevani|ubx: support the nccl4py 0.3.x bindings layout
+05dbb7cd|2026-08-03|Xiakun Lu|Exclude nccl_device/host.h from the device bitcode build
+7796a088|2026-08-03|Xiakun Lu|Point the checkpoint shim generator at nccl_device/host.h
+32a39428|2026-08-02|Xiakun Lu|Move host side API to a dedicated header file
+ef31fe7f|2026-08-10|David Addison|test/perf: Report additional perf tuning details
+b6f7d43a|2026-08-13|bewilliams|Update symmetric AllGather cost model
+211e29c5|2026-08-13|bewilliams|Refactor legacy symmetric cost models
+cf4e9384|2026-08-14|David Addison|NCCL 2.32.0a1-1
+031c305f|2026-08-13|Theofilos Ioannis Manitaras|Clarify P2P diagnostic summary
+7451f6e6|2026-08-12|David Addison|Reduce proxy poll descriptor scan
+a1f9ed0c|2026-08-13|Souvadra Hati|Squash commit for Socket Based RMAv14 Plugin
+4b5b8063|2026-08-12|Zhenhao He|Squash commit for Fix RMA CE in cast by peer order shuffle and chunking
+2419bfeb|2026-07-31|Thomas Gillis|graph/search: do not use GpuFirst when CROSS_NIC=0
+c0e784cb|2026-08-11|Sylvain Jeaugey|Simplify proxy connection validation
+93de2785|2026-08-10|Luna Nova|Bind proxy connections to owning peers
+e97041a8|2026-08-10|Luna Nova|Validate proxy connection handles
+ce88da11|2026-08-10|Mark Santesson|Check for size before allocation.
+a54dd5ec|2026-08-10|Luna Nova|Validate proxy Init request fields
+14ff8a3f|2026-08-10|Luna Nova|Validate proxy Init message sizes
+4d224807|2026-08-11|David Addison|NCCL 2.32.0a0-1
+692dbdae|2026-08-11|Timothy Lo|plugin/net: default railId/planeId to NCCL_NET_ID_UNDEF in collnet getProperties
+889c2179|2026-07-31|Unmesh Deodhar|Fix CFT Windows compiler warnings
+477115f1|2026-07-31|Unmesh Deodhar|Exclude Linux DMA-BUF helpers on Windows
+edc4f1c9|2026-07-31|Unmesh Deodhar|Mark LSA timeout state as used
+54a6ebd3|2026-07-31|Unmesh Deodhar|Preserve Windows IPC handle width
+b15f644d|2026-07-31|Unmesh Deodhar|Use a consistent MSVC runtime
+c5ba4b04|2026-07-31|Unmesh Deodhar|Skip the GNU version script on Windows
+045cdfb4|2026-07-31|Unmesh Deodhar|Fix generated symmetric source list warning
+e0f9a9a7|2026-08-11|Mark Santesson|Squash commit for Document single-host requirement for NCCL_TOPO_FILE
+387f3cff|2026-08-10|Mark Santesson|Cleanup of contributed code
+1124e16f|2026-08-10|Luna Nova|Drain proxy operations when closing a peer
+6a2d1bdf|2026-08-07|Timothy Lo|graph/topo.cc: Collapse additional rail/plane-related INFO logs
+5fd43359|2026-07-13|Timothy Lo|topo: add default rail and plane IDs to NCCL
+86f1bf54|2026-08-10|Madeleine Thompson|Validate socket indices during connection setup
+9f13a830|2026-08-10|Mark Santesson|init: fix partial communicator split crash
+053db681|2026-08-03|Thomas Gillis|topo: enable MNNVL rail-per-host by default
+24264d14|2026-07-31|Thomas Gillis|graph/search: update compareGraphs to favor even channels
+4e2dc6aa|2026-07-31|Thomas Gillis|topo: tune Rubin graph search and GPU-to-NET assignment
+87cd1ad9|2026-02-26|Thomas Gillis|tuning: configure LL128 support for Rubin
+8080a705|2026-07-31|Thomas Gillis|platform: add SM107 and GR100 baseline support
+4931a82c|2026-07-16|Mark Santesson|Double NCCL_MAX_LOCAL_RANKS to support mlopart on NVL72
+cf0821c0|2026-08-08|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+0f531aca|2026-08-05|Yiltan Temucin|Gate devCommSetup on if it is requested
+bbb1375f|2026-08-06|Dongha Yoon|bindings/ir: expose typed ReduceCopy APIs
+2bb40268|2026-08-06|Giuseppe Congiu|tma: fallback to SM symk if insufficient avail SMEM
+8a9d8cef|2026-08-05|Justus Calvin|commconfig: add per-component host NVLS disable flags
+a392e103|2026-07-31|Fancy Fan|Squash commit for Coverity RESOURCE_LEAK: groupToNode leaked on second allocation failure in ncclP2pSchedule (init.cc)
+fd168324|2026-08-28|Bharath Ramesh|Merge branch 'staging' into master
+074c340b|2026-08-26|Xiakun Lu|nccl4py 0.5.0
+cd31c6d8|2026-08-26|Xiakun Lu|nccl4py: clarify the Communicator properties documentation
+28404a1c|2026-07-10|Viacheslav Bolnykh|Added an ib_write_bw active check
+b1f295e4|2026-08-26|David Addison|Document logging macro selection
+01832fea|2026-08-26|Abhishek Yenpure|Squash commit for ras: GPU-resident counters + watchdog DMA mirror for hang detection
+9a40591b|2026-08-25|benjaming|NIIN: Remove redundant cooperative put fence
+4bc1c474|2026-08-26|David Addison|NCCL 2.32.0a4-1
+b61117a9|2026-08-24|Justus Calvin|nvls: reclaim retired user-buffer ranges in the shared MC group's UB arena
+7e3a9095|2026-08-13|David Addison|Report degraded NVLink fabric bandwidth
+db7b77f0|2026-08-26|Katie Gioioso|Logging: Change GIN INFOs to ATTN when performance may be at risk
+770d3362|2026-08-26|Mark Santesson|docs: defer Socket encryption user guide
+9b376e20|2026-08-26|Junyu Ma|gin/proxy: fix latent bugs
+7445e70d|2026-08-26|Mark Santesson|docs: define Socket traffic encryption
+600ee813|2026-08-26|Maxim Moraru|docs: document PCI RAS diagnostics
+90fbf991|2026-08-24|Xiakun Lu|nccl4py: add per-collective configuration to the collectives
+d58408fe|2026-03-03|David Addison|Add NCCL_DEBUG=ATTN and DEBUG_LEVELS
+a405f523|2026-07-13|Maxim Moraru|ras: add rdma_topo check, IOMMU, and ATS diagnostics
+30a47f7e|2026-08-24|Justus Calvin|nvls: register user buffers into the shared multicast group's UB arena
+5981126a|2026-05-29|Junyu Ma|Fix RMA init context leak with logging
+02900316|2026-08-25|Pak Markthub|Squash commit for Add LAG support in NCCL GIN GDAKI
+faadb622|2026-08-07|Wahid Mainassara|tuning: restore NVLSTree costs on two-node ARM systems
+5f68d68f|2026-08-21|Shizhuo Zhu|tuning: Fix AllReduce algo/proto selection with NVLS disabled
+1171a21f|2026-08-24|Bojun Zhu|build: Treat CUDA warnings as errors with 'WERROR=1"
+263c19e7|2026-08-24|Bojun Zhu|build: Enable -Werror=attributes warnings
+85b1914f|2026-08-21|Bojun Zhu|build: Enable -Werror=empty-body warnings
+9b11de6a|2026-08-21|Bojun Zhu|build: Enable -Werror=implicit-fallthrough warnings
+3086b8db|2026-08-21|Bojun Zhu|build: Add -Wextra and fix warnings cause by -Werror=type-limits
+2923069d|2026-08-24|Justus Calvin|nvls: share one multicast group for credit and data buffers
+00150599|2026-08-24|Pak Markthub|Bring in GPUNetIO v4.1.0-rc1
+ab19b239|2026-08-06|Thomas Gillis|search: change SM100 from 90.2 to 45.1
+8d4585dd|2026-08-24|Taru Doodi|docs/perf: Publish v2.31.2-1 Bus BW performance
+0fd4dc7b|2026-08-24|Taru Doodi|docs/perf: Add README for NCCL performance data
+70911486|2026-08-20|Xiakun Lu|nccl4py: expose the CFT API
+698afd74|2026-08-19|Luke Robison|contrib/nccl_checkpoint: group finalize calls
+3418d530|2026-08-19|Luke Robison|contrib/nccl_checkpoint: query comm properties with public API
+8c764e46|2026-08-19|Nicole Xin|contrib/nccl_checkpoint: copy NCCL config by caller size
+1a02585e|2026-08-20|Abhilash Kolluri|net_ib: Document NCCL_IB_EVENT_BASED_LB environment variable
+692a29ea|2026-08-14|Xiakun Lu|nccl4py: wrap ncclComm_t and ncclWindow_t in handle objects
+3cc8ed73|2026-08-18|Xiakun Lu|nccl4py: expose the new NCCL 2.31.2 struct fields and enum values
+029f6cc2|2026-08-18|Xiakun Lu|nccl4py: update cute struct mirrors and layout tests for NCCL 2.31.2
+2f2f2e43|2026-08-13|Xiakun Lu|nccl4py: generate bindings for NCCL 2.31.2
+23b29633|2026-08-17|Xiakun Lu|nccl4py/cute: add compile-only placeholders for JIT arguments
+6a7ad1d5|2026-08-23|Taru Doodi|tuning: Scale Ring/Simple plateau factor by steps and work
+c90596b1|2026-08-24|bewilliams|tuning: restore LSA selection-time split
+39e470de|2026-08-24|bewilliams|tuning: remove LSA CTA resource penalty
+52fa4d10|2026-08-21|bewilliams|tuning: preserve legacy LSA CTA selection
+56a19303|2026-08-24|Theofilos Ioannis Manitaras|Squash commit for Fix strtok thread safety
+7b76e7d9|2026-08-24|David Addison|NCCL 2.32.0a3-1
+060a5cc8|2026-08-24|Unmesh Deodhar|build: add license header to transport CMake file
+e740b976|2026-08-20|Unmesh Deodhar|net/nd: harden provider wrapper lifecycle
+2d75a895|2026-08-10|Unmesh Deodhar|net/nd: add dynamic provider wrapper
+a1d870bf|2026-08-10|Unmesh Deodhar|net/nd: add NetworkDirect v2 ABI definitions
+78a95cca|2026-08-24|Willy Chan|Enable SM intra-GPU memcpy offload when NCCL_CTA_POLICY=ZERO with environ variable.
+94a66251|2026-07-30|Wahid Mainassara|profiler: report rank for API events
+c87d8cb6|2026-08-18|Theofilos Ioannis Manitaras|Check RAS enablement before diagnostics
+2ec338b3|2026-08-19|Maxim Moraru|ras: add topology-ready network properties snapshot
+82d60589|2026-08-21|Unmesh Deodhar|net: share plugin lifecycle across Linux and Windows
+78619140|2026-08-10|Unmesh Deodhar|windows: accept network adapter PCI paths
+f7737042|2026-08-17|Timothy Lo|net/ib: sort devices by plane ID
+a27c72da|2026-08-18|Timothy Lo|net/ib: add CX9 rail and plane detection
+dc5a9b9d|2026-08-21|Giuseppe Congiu|cft: add counted logical endpoint support
+612d33b8|2026-08-21|Yiltan Temucin|Squash commit for Use MCST only when required by a platform
+da48454d|2026-08-20|Taru Doodi|tuning: Apply Ring plateau effect for 1 node Blackwell
+51719d7d|2026-08-21|Souvadra Hati|Squash commit for De-reregistration of MRs block until all receive side operations are finished
+d92fa998|2026-08-20|Maxim Moraru|Remove unreachable symmetric channel check
+63b0e0c6|2026-08-13|Unmesh Deodhar|device: remove redundant work structure padding
+d5b2a93b|2026-08-07|Rami Benayed|ras: check NVLink count and speed via NVML field values
+bb9d976a|2026-08-18|Ludwig Schneider|docs: document launch completion event requirements
+4effb88c|2026-08-14|Ludwig Schneider|collconfig: add launch completion event
+4bf2134f|2026-08-17|bewilliams|Add GB300 AllGather LL and LLMC model
+6bc05bc0|2026-08-19|bewilliams|Refactor LSA CTA selection
+cc51d9d3|2026-07-08|Unmesh Deodhar|tuning: use 64-bit implementation masks on Windows
+24e677c3|2026-07-08|Unmesh Deodhar|device: avoid VMM setup for property queries
+cc9f0591|2026-07-08|Unmesh Deodhar|collectives: gate symmetric paths on symmetric support
+ec146862|2026-08-11|Unmesh Deodhar|windows: fall back when CUDA memory pools are unsupported
+afaa64d8|2026-08-19|Keith Caton|Tuning: Initialize cost model constants before tuner plugin.
+be6975e8|2026-08-19|David Addison|NCCL 2.32.0a2-1
+60ffa5cd|2026-08-14|Xiakun Lu|Fix __activemask() issue in IR
+97e00dfe|2026-08-12|Luke Robison|Generate llms.txt using sphinx-llm when building html documentation
+604c72cd|2026-08-07|Dongha Yoon|nccl4py/examples: add CuTeDSL ReduceCopy example
+2b89b3a3|2026-08-07|Dongha Yoon|nccl4py/cute: add ReduceCopy bindings
+784d8be6|2026-08-12|Bharath Ramesh|Fix multi-RPN PAT initialization by using the NVLS graph and calling ncclTransportP2pSetup only once when setting up PAT connections.
+8b6b8b6d|2026-08-13|Justus Calvin|Deduplicate asymmetric window backing registrations
+61c6baaa|2026-05-14|Thomas Gillis|reg: prevent registration for MloPart GPUs
+981b5db1|2026-05-14|Thomas Gillis|path: disable GDR for MloPart GPU over C2C
+100ec22c|2026-05-15|Thomas Gillis|topo/system: add global cuMem GDR support and cuda version to system
+b85053da|2026-08-14|Katie Gioioso|symk: spread multimem accesses by rank to avoid contention
+b8ce27b2|2026-07-29|Bharath Ramesh|Add support for registering a window for GIN-only communication.
+006e7ef3|2026-08-14|Ali Imran|Moving CE tuning INFO logs to TRACE logs
+bd6d43ae|2026-08-17|Katie Gioioso|GIN: add log statement if there are >4 local gin devs
+3fbe8999|2026-08-17|Zhenhao He|Aggregate mem ops of waitings during ring hier-ce allgather
+297be076|2026-07-27|Zhenhao He|Add hierarchical CE AllGather ring selection
+ad70bf57|2026-07-27|Zhenhao He|Refactor hierarchical CE AllGather ring integration
+8c06b651|2026-08-18|Souvadra Hati|Squash commit for RMA plugin using sockets - MR2 (Get)
+2e646eb3|2026-08-07|Stephen Sachs|Update active/passive naming in NCCL diagnostics
+9859ba50|2026-08-17|David Addison|Use commit hash for NCCL git version
+b4a09dd2|2026-08-16|Pak Markthub|Squash commit for GDAKI: Skip hop limit for IB NO_GRH
+3b1ea51c|2026-08-12|Luke Robison|Shorten NCCL thread names
+f5bf1d0b|2026-08-11|Noam Duvdevani|ubx_bench: default to 1000 CUDA-graph replays, not 10000
+da398a6a|2026-08-11|Noam Duvdevani|ubx: address review findings on the nccl4py migration
+3756f800|2026-08-09|Noam Duvdevani|ubx: import nccl4py's versioned surface, and test that we keep doing it
+3d0b5e2e|2026-08-09|Noam Duvdevani|ubx: allocate through nccl4py's public API instead of nccl.bindings
+b8737b06|2026-07-27|Noam Duvdevani|ubx: support the nccl4py 0.3.x bindings layout
+0ef613a8|2026-08-03|Xiakun Lu|Exclude nccl_device/host.h from the device bitcode build
+de50986c|2026-08-03|Xiakun Lu|Point the checkpoint shim generator at nccl_device/host.h
+61a347b8|2026-08-02|Xiakun Lu|Move host side API to a dedicated header file
+2a03cdc2|2026-08-14|Giuseppe Congiu|Squash commit for CFT Documentation
+28cef0a6|2026-07-15|Mark Santesson|docs: document MIG support
+adfcbf73|2026-08-06|Xiakun Lu|nccl4py: compute POD version field from __version_code__
+5ffe50f2|2026-08-02|Xiakun Lu|nccl4py: regenerate bindings
+3436a758|2026-08-10|David Addison|test/perf: Report additional perf tuning details
+697c52ca|2026-08-13|bewilliams|Update symmetric AllGather cost model
+9b155e0f|2026-08-13|bewilliams|Refactor legacy symmetric cost models
+95877f75|2026-08-14|David Addison|NCCL 2.32.0a1-1
+df80dd05|2026-08-13|Theofilos Ioannis Manitaras|Clarify P2P diagnostic summary
+8d262512|2026-08-12|David Addison|Reduce proxy poll descriptor scan
+cc40c819|2026-08-13|Souvadra Hati|Squash commit for Socket Based RMAv14 Plugin
+39b5d886|2026-08-12|Zhenhao He|Squash commit for Fix RMA CE in cast by peer order shuffle and chunking
+fc513942|2026-07-31|Thomas Gillis|graph/search: do not use GpuFirst when CROSS_NIC=0
+1628bf58|2026-08-11|Sylvain Jeaugey|Simplify proxy connection validation
+dbef239f|2026-08-10|Luna Nova|Bind proxy connections to owning peers
+fddb5785|2026-08-10|Luna Nova|Validate proxy connection handles
+f2fda08a|2026-08-10|Mark Santesson|Check for size before allocation.
+92d8abb0|2026-08-10|Luna Nova|Validate proxy Init request fields
+fa508aeb|2026-08-10|Luna Nova|Validate proxy Init message sizes
+44d66c8b|2026-08-10|Junyu Ma|doc: update GIN requirements
+8f9f02d1|2026-08-10|Junyu Ma|doc: update NCCL_GIN_PLUGIN env variable
+ba618e83|2026-08-10|Junyu Ma|doc: update NCCL_RMA_PLUGIN env variable
+5e276924|2026-08-10|Junyu Ma|doc: update RMA plugin development guide
+601a21de|2026-08-12|Junyu Ma|doc: add ncclBarrierSession
+a7cce995|2026-08-11|David Addison|NCCL 2.32.0a0-1
+b95f1d93|2026-08-11|Timothy Lo|plugin/net: default railId/planeId to NCCL_NET_ID_UNDEF in collnet getProperties
+d8e48b92|2026-08-11|Yiltan Temucin|Squash commit for Update user docs to state the GIN requirements for different backends
+47a57059|2026-08-10|Katie Gioioso|docs: update GIN connection type and GIN type to enums so they are hyperlink-able
+0a0c4243|2026-08-10|Katie Gioioso|docs: add strided GIN and GIN EFA GDA
+bd7c1a07|2026-07-31|Unmesh Deodhar|Fix CFT Windows compiler warnings
+74a29f6b|2026-07-31|Unmesh Deodhar|Exclude Linux DMA-BUF helpers on Windows
+d79ec458|2026-07-31|Unmesh Deodhar|Mark LSA timeout state as used
+db86f852|2026-07-31|Unmesh Deodhar|Preserve Windows IPC handle width
+6e9badd4|2026-07-31|Unmesh Deodhar|Use a consistent MSVC runtime
+1c0c1b82|2026-07-31|Unmesh Deodhar|Skip the GNU version script on Windows
+8aad42a2|2026-07-31|Unmesh Deodhar|Fix generated symmetric source list warning
+8646761a|2026-08-11|Mark Santesson|Squash commit for Document single-host requirement for NCCL_TOPO_FILE
+20ab7ea3|2026-08-10|Mark Santesson|Cleanup of contributed code
+647111c2|2026-08-10|Luna Nova|Drain proxy operations when closing a peer
+e2e633d2|2026-08-07|Timothy Lo|graph/topo.cc: Collapse additional rail/plane-related INFO logs
+16b3d413|2026-07-13|Timothy Lo|topo: add default rail and plane IDs to NCCL
+7edbfc9c|2026-08-10|Madeleine Thompson|Validate socket indices during connection setup
+881106d5|2026-08-10|Mark Santesson|init: fix partial communicator split crash
+7b83616d|2026-08-10|Bharath Ramesh|Merge v2.31.2-1 release into master
+8652383d|2026-08-07|Mark Santesson|docs: document unsupported multithreaded multi-rank GPU use
+ce634564|2026-08-03|Thomas Gillis|topo: enable MNNVL rail-per-host by default
+28b2a490|2026-07-31|Thomas Gillis|graph/search: update compareGraphs to favor even channels
+bea172c4|2026-07-31|Thomas Gillis|topo: tune Rubin graph search and GPU-to-NET assignment
+65eecf69|2026-02-26|Thomas Gillis|tuning: configure LL128 support for Rubin
+f864f756|2026-07-31|Thomas Gillis|platform: add SM107 and GR100 baseline support
+2679fa22|2026-07-16|Mark Santesson|Double NCCL_MAX_LOCAL_RANKS to support mlopart on NVL72
+30dc1891|2026-08-08|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+cd2cc780|2026-08-08|Bharath Ramesh|NCCL 2.31.2-1
+1bfeb03c|2026-08-05|Yiltan Temucin|Gate devCommSetup on if it is requested
+3085e6f4|2026-08-06|Dongha Yoon|bindings/ir: expose typed ReduceCopy APIs
+d3debd34|2026-08-07|Xiakun Lu|nccl4py 0.4.1
+f0663f25|2026-08-07|Zhenhao He|Add HIER_CE_COLL_NUM_CTX toggle
+6b68f565|2026-08-07|Zhenhao He|Rename NCCL_RMA_INT_CTX_PER_NIC to NCCL_NUM_RMA_INT_CTX
+d4bb4884|2026-08-06|Zhenhao He|Disable multi context for hier coll with graph capture
+22d8b133|2026-08-06|Giuseppe Congiu|tma: fallback to SM symk if insufficient avail SMEM
+b194d662|2026-08-05|Justus Calvin|commconfig: add per-component host NVLS disable flags
+d0304f11|2026-08-06|Taru Doodi|tuning: Fix nNodes<=2 busBW selection for pre-Blackwell Ring/Tree
+8f7a7c82|2026-08-05|Xiakun Lu|nccl4py/cute: pass llvm.load operands positionally
+981ebc94|2026-08-05|Xiakun Lu|nccl4py: require nvidia-cutlass-dsl 4.6
+34d5923e|2026-08-05|Shane Snyder|fix CTA EFFICIENCY override for registered AG/RS
+19f86872|2026-08-04|Armen Ratner|profiler/example: don't join a CE poller thread that was never created
+4ba1a794|2026-08-04|Pak Markthub|Bring in GPUNetIO v4.0.1-rc1
+9aed3dfc|2026-08-04|kartiki|more serialization; fix comments
+f693cfb1|2026-07-31|kartiki|Fix race condition in IR-build
+45b4e5e0|2026-08-03|Xiakun Lu|nccl4py: bump version to 0.4.0
+d41dc6b1|2026-08-03|Xiakun Lu|nccl4py/doc: cover missing public API and fix reference defects
+a99e5f49|2026-07-30|Armen Ratner|profiler/example: write a populated trace file for every rank
+1301954e|2026-08-01|Xiakun Lu|nccl4py/cute: store the devcomm where its value is defined
+5b83be8e|2026-07-31|Xiakun Lu|nccl4py/cute: add device API examples
+1a997809|2026-08-02|Thomas Gillis|cft: refactor failure code for symTeamObtain
+a79247ce|2026-08-01|benjaming|Document NIIN contribution
+9c872e90|2026-08-01|benjaming|Add NIIN tests and benchmarks
+3d4ed9a0|2026-08-01|benjaming|Add NIIN build wrapper and example
+403a511f|2026-08-01|benjaming|Add NIIN NVSHMEM compatibility headers
+fc914fd4|2026-07-30|Katie Gioioso|topo: add warning if GIN devices and NET devices have different indices
+82bffc57|2026-07-31|Viacheslav Bolnykh|Added diagnostics section to the troubleshooting guide
+e2659e9d|2026-07-31|Fancy Fan|Squash commit for Coverity RESOURCE_LEAK: groupToNode leaked on second allocation failure in ncclP2pSchedule (init.cc)
+09898129|2026-07-30|Xiakun Lu|nccl4py/cute: cosmetic fixes
+617d7a07|2026-07-30|Xiakun Lu|nccl4py/cute: fence every GIN context from the barrier factories
+10e41f00|2026-07-30|Xiakun Lu|nccl4py/cute: pass host-created NCCL handles as kernel arguments
+19d555bf|2026-07-30|Xiakun Lu|nccl4py/cute: add multimem and resource-buffer pointer accessors
+f2e4b0c8|2026-07-29|Xiakun Lu|Remove NCCL EP bindings and enable namespace packaging
+8b1d0d57|2026-04-15|Tammy Li|Fix IB port recovery: increase ATTEMPTS_MAX default 5→20
+f24955cf|2026-07-30|Armen Ratner|profiler/example: guard CE slot selection and always clear the handle
+3a214c3d|2026-07-30|Armen Ratner|profiler/example: don't skip CE registry bookkeeping under contention
+3df0eaa4|2026-07-30|Armen Ratner|profiler/example: recycle CE pool slots only once retired (fix poller hang)
+78460c47|2026-07-30|Bharath Ramesh|NCCL 2.31.1-1
+e8900cf4|2026-07-30|Bharath Ramesh|NCCL 2.31.1-1
+ee2eb2e6|2026-07-27|Wahid Mainassara|tuning: extend NVLSTree correction to Grace Blackwell
+9301ce53|2026-07-27|Wahid Mainassara|tuning: extend NVLSTree correction to Grace Blackwell
+f423f065|2026-07-30|Huanlang Zhang|tuning: honor user forced LL128 protocol selection
+a5f035d7|2026-07-29|Xiakun Lu|nccl4py/cute: name GIN enum arguments and tighten Gin defaults
+31a9d2a6|2026-07-23|Xiakun Lu|nccl4py/cute: add ncclTeamRankToWorld / ncclTeamRankToLsa
+fd007762|2026-07-23|Xiakun Lu|nccl4py/cute: add GIN counter/signal-reset device APIs and resource-sharing mode
+119b436c|2026-07-29|Rami Nudelman|net/ib: reuse the resiliency QP reconfigure helper in the restore path
+34c31d01|2026-07-29|Rami Nudelman|net/ib: Add handler for a IBV_EVENT_GID_CHANGE event
+65b806c5|2026-07-29|Rami Nudelman|net/ib: Add device-wide GID "cache"
+726b38d8|2026-07-29|Rami Nudelman|net/ib: Log the GID-table-change event at INFO instead of WARN
+0ca4dd29|2026-05-28|Rami Nudelman|net/ib: Fix missing devIndex on probing and port-recovery QPs
+42e6c871|2026-07-29|Rami Nudelman|net/ib: Add ncclIbGidInfoQuery() for the connect-time GID query
+15c9337b|2026-07-29|Mark Santesson|Dynamically allocate topology path link arrays
+60da2fe3|2026-07-29|Maxim Moraru|docs: clarify RAS diagnostics purpose
+e2a58641|2026-07-23|Taru Doodi|tuning: Apply Ring plateau for intra NVLD AG/RS
+a2e8b817|2026-07-28|Thomas Gillis|cft: disable CFT MC support when NVLS is disabled
+8e825d4e|2026-07-28|Thomas Gillis|cft: add device attribute and env to guide CFT support
+12a38150|2026-07-28|Yiltan Temucin|Squash commit for Backend fallback to proxy upon failure
+4abe16e6|2026-07-28|Thomas Gillis|topo: add missing vendor/device PCI to GIN and RMA
+60dabffa|2026-07-27|Bharath Ramesh|Fix multi-RPN PAT channel selection by considering available NVLS channels
+417c8e24|2026-07-28|Thomas Gillis|cft: refactor win reg code path
+d5dd7448|2026-07-28|Xiakun Lu|nccl4py: bind ncclTeamRankToWorld and ncclTeamRankToLsa
+e7158a1c|2026-07-22|Thomas Gillis|cft: add eager window register
+04e54013|2026-07-27|Maxim Moraru|docs: document RAS diagnostics
+d5c85e90|2026-07-20|Bharath Ramesh|Add missing hasSysmem check in the CE enqueue path
+f434126a|2026-07-22|Armen Ratner|profiler/example: add v7 plugin API support
+5ae3cb52|2026-07-27|Yiltan Temucin|Allow symm kernel init without strong or VA signal
+885f66ae|2026-07-27|Sirshak Das|Squash commit for inspector: Add OTLP export support for NCCL Inspector
+1eb6b6db|2026-07-27|Xiakun Lu|nccl4py: LLA2ARequirement takes element count/size, not n_slots
+0d060fc1|2026-07-23|Xiakun Lu|nccl4py: don't access ncclDevComm fields from host
+7cef5133|2026-07-21|Xiakun Lu|nccl4py: formatting
+a60919f9|2026-07-21|Xiakun Lu|nccl4py: add calc_slots for LLA2ARequirement and RegisteredWindowHandle.get_multimem_device_pointer()
+385ece96|2026-07-21|Xiakun Lu|nccl4py: device-comm team and resource requirements
+d471152b|2026-07-21|Xiakun Lu|nccl4py: redesign binding facades into LowppSpec/LowppView
+6f6bc72a|2026-07-23|Thomas Gillis|topo: enforce consistent start net for Blackwell and CX8
+40f29313|2026-07-27|benjaming|Clarify nccl4rust safety boundaries
+38fef314|2026-07-20|benjaming|Update nccl4rust for NCCL 2.31.0
+d2ec034f|2026-07-20|benjaming|Expand nccl4rust device API validation
+3b1cbac8|2026-06-30|benjaming|Add experimental nccl4rust bindings
+047b7957|2026-07-21|Akhil Langer|topo: fix transport selection for trimmed peers
+e7fdbb63|2026-07-23|Katie Gioioso|GIN barrier: fix hang when called with ncclCoopThread
+bbcf6784|2026-07-24|Taru Doodi|scheduler: Initialize nvlsSupoprt in tuning input struct
+feae41c6|2026-07-27|eagostini|Update to GPUNetIO v4.0.0
+2955645e|2026-07-26|Ke Wen|nccl-ep: add moved banner to top of contrib/README.md
+04f1af38|2026-07-26|Ke Wen|nccl-ep: note nccl_ep and nccl_m2n as moved in contrib/README.md
+97cc78b0|2026-07-26|Ke Wen|nccl-ep: add moved notice to nccl_ep and nccl_m2n READMEs
+4048cfcb|2026-07-22|Katie Gioioso|Device API: Fix barriers for strided GIN
+9ad9f3e8|2026-07-22|Thomas Gillis|cft: update flush and smem to meet PTX semantics
+36d4a7b8|2026-07-22|Thomas Gillis|cft: template CFT operations on cooperative group
+4c0e28a2|2026-07-23|David Ozog|docs: update/improve GIN Developer Guide
+3ac2f120|2026-07-22|Theofilos Ioannis Manitaras|Clarify CPU and memory affinity in docs
+9ce6f9fb|2026-07-23|Giuseppe Congiu|cft: rename ncclCftOpAdd to ncclCftOpSum for consistency
+8f383ff1|2026-07-23|Kamil Iskra|Remove redundant diagnostics in case of plugin load failures
+46263567|2026-07-23|Elena Agostini|Squash commit for Enable new event-based CQ error
+970c2b3b|2026-07-22|Kamil Iskra|Clean up the host-side Team API
+0a5fc8dd|2026-07-20|Taru Doodi|tuning: Use max count in a group for TMA eligibility check
+ac665268|2026-07-08|Xiakun Lu|cute: use @cute.extern for device bindings instead of cute.ffi
+db2a6ba1|2026-07-20|Keith Caton|Use correct link type for ring latency constants.
+00632dc2|2026-07-22|Junjie Wang|nccl_device/gin: declare ncclGinGet with external C linkage in gin.h
+0eaa1ff1|2026-07-22|Thomas Gillis|Revert "cft: add eager window register"
+43414509|2026-07-22|Thomas Gillis|cft: add eager window register
+a172fada|2026-07-21|Giuseppe Congiu|cft: don't elect(coop) thread for ncclCft::pullRed
+c5cf9789|2026-07-21|Giuseppe Congiu|cft: make mbarrier 16B aligned to meet pullred requirements
+dd597fa5|2026-07-21|Thomas Gillis|cft/ncclMemFence: remove un-needed coop.sync
+5721470b|2026-07-21|Giuseppe Congiu|cft: improve debug mode information for users
+ff45a6e1|2026-07-21|Thomas Gillis|cft: add elected flush for coop CTA to avoid overflow arvCount
+9b78eacb|2026-07-21|Thomas Gillis|cft: remove CFT teams from devComm
+c317b2b7|2026-07-20|Giuseppe Congiu|cft: add workaround for LLVM bug in CU12.9.0
+5e327962|2026-07-20|Giuseppe Congiu|cft: use shorthand for ncclCoopThread{} in cft barrier arrive
+4c294b3f|2026-07-20|Giuseppe Congiu|cft: update flush
+c90b78ee|2026-04-27|Thomas Gillis|topo: add 90.2 to favor 8 channels instead of 9 for GB300 + PXN=0
+c23ac2d0|2026-07-20|Theofilos Ioannis Manitaras|Add actionable P2P diagnostic guidance
+c758677b|2026-07-21|Bharath Ramesh|NCCL 2.31.0-1
+ab1bfeb3|2026-07-30|Huanlang Zhang|tuning: honor user forced LL128 protocol selection
+5abdca8f|2026-07-29|Xiakun Lu|nccl4py/cute: name GIN enum arguments and tighten Gin defaults
+9c056b3e|2026-07-23|Xiakun Lu|nccl4py/cute: add ncclTeamRankToWorld / ncclTeamRankToLsa
+5adb6df7|2026-07-23|Xiakun Lu|nccl4py/cute: add GIN counter/signal-reset device APIs and resource-sharing mode
+39766b06|2026-07-29|Rami Nudelman|net/ib: reuse the resiliency QP reconfigure helper in the restore path
+35d4326d|2026-07-29|Rami Nudelman|net/ib: Add handler for a IBV_EVENT_GID_CHANGE event
+c4b77f00|2026-07-29|Rami Nudelman|net/ib: Add device-wide GID "cache"
+99152cd6|2026-07-29|Rami Nudelman|net/ib: Log the GID-table-change event at INFO instead of WARN
+5daa5b74|2026-05-28|Rami Nudelman|net/ib: Fix missing devIndex on probing and port-recovery QPs
+fa09ae42|2026-07-29|Rami Nudelman|net/ib: Add ncclIbGidInfoQuery() for the connect-time GID query
+4be8abcb|2026-07-29|Mark Santesson|Dynamically allocate topology path link arrays
+97db30df|2026-07-29|Maxim Moraru|docs: clarify RAS diagnostics purpose
+81ffc043|2026-07-23|Taru Doodi|tuning: Apply Ring plateau for intra NVLD AG/RS
+764685dd|2026-07-28|Thomas Gillis|cft: disable CFT MC support when NVLS is disabled
+cdb08bf8|2026-07-28|Thomas Gillis|cft: add device attribute and env to guide CFT support
+7def4deb|2026-07-28|Yiltan Temucin|Squash commit for Backend fallback to proxy upon failure
+b13d895f|2026-07-28|Thomas Gillis|topo: add missing vendor/device PCI to GIN and RMA
+f39eddf5|2026-07-27|Bharath Ramesh|Fix multi-RPN PAT channel selection by considering available NVLS channels
+da6a6b7b|2026-07-28|Thomas Gillis|cft: refactor win reg code path
+dc99d20a|2026-07-28|Xiakun Lu|nccl4py: bind ncclTeamRankToWorld and ncclTeamRankToLsa
+9c7a3613|2026-07-22|Thomas Gillis|cft: add eager window register
+d4596804|2026-07-27|Maxim Moraru|docs: document RAS diagnostics
+8e110544|2026-07-20|Bharath Ramesh|Add missing hasSysmem check in the CE enqueue path
+996e0e49|2026-07-22|Armen Ratner|profiler/example: add v7 plugin API support
+61adedc0|2026-07-27|Yiltan Temucin|Allow symm kernel init without strong or VA signal
+4835df5f|2026-07-27|Sirshak Das|Squash commit for inspector: Add OTLP export support for NCCL Inspector
+dc6ca00b|2026-07-27|Xiakun Lu|nccl4py: LLA2ARequirement takes element count/size, not n_slots
+413899ca|2026-07-23|Xiakun Lu|nccl4py: don't access ncclDevComm fields from host
+e9b24035|2026-07-21|Xiakun Lu|nccl4py: formatting
+3ca41386|2026-07-21|Xiakun Lu|nccl4py: add calc_slots for LLA2ARequirement and RegisteredWindowHandle.get_multimem_device_pointer()
+f8b9a940|2026-07-21|Xiakun Lu|nccl4py: device-comm team and resource requirements
+9e9469f4|2026-07-21|Xiakun Lu|nccl4py: redesign binding facades into LowppSpec/LowppView
+696be2a5|2026-07-23|Thomas Gillis|topo: enforce consistent start net for Blackwell and CX8
+615716ac|2026-07-27|benjaming|Clarify nccl4rust safety boundaries
+d8f24ad4|2026-07-20|benjaming|Update nccl4rust for NCCL 2.31.0
+c7e85fe3|2026-07-20|benjaming|Expand nccl4rust device API validation
+c3b63105|2026-06-30|benjaming|Add experimental nccl4rust bindings
+869feafb|2026-07-21|Akhil Langer|topo: fix transport selection for trimmed peers
+e4366bba|2026-07-23|Katie Gioioso|GIN barrier: fix hang when called with ncclCoopThread
+5343c9ed|2026-07-24|Taru Doodi|scheduler: Initialize nvlsSupoprt in tuning input struct
+99e5e919|2026-07-27|eagostini|Update to GPUNetIO v4.0.0
+54fbd0b6|2026-07-26|Ke Wen|nccl-ep: add moved banner to top of contrib/README.md
+fb6b6134|2026-07-26|Ke Wen|nccl-ep: note nccl_ep and nccl_m2n as moved in contrib/README.md
+7e79e346|2026-07-26|Ke Wen|nccl-ep: add moved notice to nccl_ep and nccl_m2n READMEs
+d5afac46|2026-07-22|Katie Gioioso|Device API: Fix barriers for strided GIN
+09fec250|2026-07-22|Thomas Gillis|cft: update flush and smem to meet PTX semantics
+1907af6f|2026-07-22|Thomas Gillis|cft: template CFT operations on cooperative group
+90e156c2|2026-07-23|David Ozog|docs: update/improve GIN Developer Guide
+80df643e|2026-07-22|Theofilos Ioannis Manitaras|Clarify CPU and memory affinity in docs
+60095495|2026-07-23|Giuseppe Congiu|cft: rename ncclCftOpAdd to ncclCftOpSum for consistency
+d9b4003c|2026-07-23|Kamil Iskra|Remove redundant diagnostics in case of plugin load failures
+0221857e|2026-07-23|Elena Agostini|Squash commit for Enable new event-based CQ error
+cad2e5ed|2026-07-22|Kamil Iskra|Clean up the host-side Team API
+efdd465b|2026-07-20|Taru Doodi|tuning: Use max count in a group for TMA eligibility check
+66492e63|2026-07-08|Xiakun Lu|cute: use @cute.extern for device bindings instead of cute.ffi
+04e78145|2026-07-20|Keith Caton|Use correct link type for ring latency constants.
+b0e84e58|2026-07-22|Junjie Wang|nccl_device/gin: declare ncclGinGet with external C linkage in gin.h
+82288fc9|2026-07-22|Thomas Gillis|Revert "cft: add eager window register"
+e28fa1e8|2026-07-22|Thomas Gillis|cft: add eager window register
+fa7e81d4|2026-07-21|Giuseppe Congiu|cft: don't elect(coop) thread for ncclCft::pullRed
+49d96e24|2026-07-21|Giuseppe Congiu|cft: make mbarrier 16B aligned to meet pullred requirements
+9a8e168a|2026-07-21|Thomas Gillis|cft/ncclMemFence: remove un-needed coop.sync
+97f4bafe|2026-07-21|Giuseppe Congiu|cft: improve debug mode information for users
+d5ec7880|2026-07-21|Thomas Gillis|cft: add elected flush for coop CTA to avoid overflow arvCount
+0ec12627|2026-07-21|Thomas Gillis|cft: remove CFT teams from devComm
+7a7e7e88|2026-07-20|Giuseppe Congiu|cft: add workaround for LLVM bug in CU12.9.0
+34cda558|2026-07-20|Giuseppe Congiu|cft: use shorthand for ncclCoopThread{} in cft barrier arrive
+6edfefc4|2026-07-20|Giuseppe Congiu|cft: update flush
+7e3320c7|2026-04-27|Thomas Gillis|topo: add 90.2 to favor 8 channels instead of 9 for GB300 + PXN=0
+0e87888b|2026-07-20|Theofilos Ioannis Manitaras|Add actionable P2P diagnostic guidance
+eb98c48a|2026-07-21|Bharath Ramesh|NCCL 2.31.0-1
+7aea0aa7|2026-07-21|Jay Skrobola|Merge staging into dev to fix git history
+deb1f27a|2026-07-03|Yanfei Guo|profiler: add per-call userTag to profiler v7 event descriptors
+0dab2642|2026-07-03|Yanfei Guo|enqueue: plumb per-call profiler tag to tasks
+69e7c2c0|2026-07-03|Yanfei Guo|nccl.h: add userProfilerTag to ncclCollConfig_t
+7d9a2569|2026-07-20|Armen Ratner|profiler: report real channel count for symmetric colls
+a31f9987|2026-06-25|Armen Ratner|net/ib: add NCCL_IB_PKEY_VALUE to select PKey by value
+c405f021|2026-07-20|Katie Gioioso|change barrier.sync to barrier.sync.aligned
+a62c20e1|2026-07-20|Kaiming Ouyang|Squash commit for Enqueue Overhaul
+f828c346|2026-07-15|Bharath Ramesh|Check fabricHandleSupport for all ranks in comm during MNNVL detection
+baebc89d|2026-07-07|Thomas Gillis|docs/examples: add CFT barrier device API example
+6095baad|2026-07-17|Giuseppe Congiu|Add CFT host runtime, types, team and device API
+88ad7e2f|2026-07-07|Thomas Gillis|cudawrap: add cuLogicalEndpoint driver wrappers
+1c19588c|2026-07-17|Keith Caton|Fix missing NVLSTree Graph in comm object. Fix missing sub-float precision ring correction.
+716db255|2026-07-16|Armen Ratner|profiler: add symmetric-kernel profiling and v7 plugin API (!3022)
+cc955e40|2026-07-16|Keith Caton|Always check LL128 support
+0cd65b68|2026-07-13|Maxim Moraru|ras: factor diagnostics check code
+073e58bc|2026-07-16|Taru Doodi|tuning: Restore previous latency for AR LL kernels
+c0acba2e|2026-07-13|Taru Doodi|tuning: Fix CTA selection when TMA kernels are ineligible
+187e9ea0|2026-07-16|Zhenhao He|Squash commit for Improve the teardown of suspended communicators
+5161b8aa|2026-06-12|Xiakun Lu|Build C99-check headers via a make target into a temp dir
+6431a138|2026-06-29|Xiakun Lu|Guard device-only constructs so nccl_device.h compiles under C99
+49388015|2026-07-16|Xiakun Lu|nccl4py: fix param_get_parameter error handling and string decode
+7058a479|2026-07-15|Xiakun Lu|Removed key-list caching from _NcclParams — class is now stateless
+b618160c|2026-07-15|Xiakun Lu|nccl4py: add ncclParam* bindings and nccl.params API
+b0e2f214|2026-07-13|Xiakun Lu|Fix missing initializer fields in ncclConfig_t and ncclDevCommRequirements_t
+e8afdf9a|2026-07-15|Keith Caton|Refactor sym kernel fall back logic to align with orignal logic
+aab9208b|2026-07-15|Fancy Fan|Squash commit for Fixes a Coverity RESOURCE_LEAK defect (merge-key efeca461f3f079836bf90f120e7d4e78) in ncclGinIbConnect (src/transport/net_ib/gin.cc)
+3f0ab378|2026-07-15|Xiakun Lu|nccl4py: rework CI to test the prebuilt wheel
+6064603e|2026-07-15|Yanfei Guo|Squash commit for Fix parallel-make build races on shared test/os and examples artifacts
+45ceaa16|2026-07-15|David Ozog|python_wheel: build improvements and smoke-tests in CI * builds/installs the wheel in separate CI jobs, smoke-testing on ARM and x86. * Replaces blind `wheel tags` with `auditwheel repair` in build script * Auto-detects the policy by default * STRICT_MANYLINUX=1 asserts manylinux_2_28 and fails if unmet * build-utils script does ccache setup and ensures uv is available
+127ab70e|2026-07-14|Yanfei Guo|Squash commit for CollConfig: Adding Algorithm Selection Options
+08329597|2026-07-14|Fancy Fan|Squash commit for Fix resource leaks on error path in ipcHandleMultiSegmentRegistration
+a38201bc|2026-07-10|Bharath Ramesh|collnet: Allow child communicators to initialize collnet even if the parent communicator is not sharing resources
+cfa310d3|2026-07-13|Katie Gioioso|GIN bugfix: ensure segment windows are populated in the lazy path
+a407a630|2026-07-13|Pak Markthub|Squash commit for Fix GDA-KI acquire fences for wait and flush
+16033df0|2026-07-13|Huanlang Zhang|Squash commit for Fix segfault in ncclGinGdakiQueryLastErrorPolling with rankStride > 1
+9287574f|2026-06-23|Katie Gioioso|device api refactor: clean up padding in resourceWindow_inlined
+7fe41817|2026-07-13|Yiltan Temucin|Fix warning in EFA GIN
+cfe95ab9|2026-07-13|Bharath Ramesh|Squash commit for Add PAT + NVLS support for AG and RS
+6280b7f3|2026-07-10|Theofilos Ioannis Manitaras|Allocate storage only for P2P peers
+ff70ca13|2026-07-09|Theofilos Ioannis Manitaras|Add P2P connectivity active diagnostic
+2aab91cb|2026-07-10|Yiltan Temucin|Fix rank stride bug
+556de2ae|2026-07-09|Yanfei Guo|ras: guard NCCL_RAS_CLIENT define to avoid redefinition warning
+999f5de8|2026-07-10|David Addison|NCCL 2.31.0a16-1
+75b572da|2026-07-10|Yanfei Guo|Squash commit for CollConfig: Adding per-collective config APIs and resource tuning options
+f58f4097|2026-07-10|Elena Agostini|Squash commit for Enable SPCX DDP in GIN
+93669859|2026-07-10|eagostini|Fix CQE initialization
+72ab6f05|2026-07-09|Pak Markthub|Bring in GPUNetIO v4.0.0-rc3
+d1b4d512|2026-07-09|Yiltan Temucin|Legacy Window cleanup
+5c8ab510|2026-07-09|Yiltan Temucin|Add ginSupport comment
+a9a38230|2026-07-09|Yiltan Temucin|Fix NCCL error codes for multi-backend GIN
+77a0b423|2026-07-09|Yiltan Temucin|remove ginVersion
+9330d5e4|2026-07-09|Pak Markthub|Squash commit for Enable event-based error reporting in NCCL GIN GDAKI
+56ba8743|2026-07-09|Xiakun Lu|docs: clarify finalize-in-group requirement per review
+9eee8d98|2026-07-08|Xiakun Lu|subtle changes on documentation
+fa4d9ddd|2026-07-07|Xiakun Lu|examples: finalize communicators within a group before destroy
+d93a9aa0|2026-07-08|Katie Gioioso|Fix CMake build for EFA GDA
+e33fae1b|2026-07-09|Taru Doodi|tuning: fix variable name
+ab7bf4df|2026-07-07|fujianhao.fjh|Improve the consistency of comm->opCount
+0d7243be|2026-07-08|Pak Markthub|Squash commit for Mitigate loadConst __ldg regression
+b0b64b61|2026-07-08|Yiltan Temucin|Squash commit for Multiple backends: pick backend that supports requested signal type
+0aee4bc9|2026-07-08|Yiltan Temucin|Squash commit for Remove ginMultiSegmentExtraWins
+6941d94b|2026-07-08|Timothy Lo|transport/net.cc: widen buffer size/offset to ssize_t to fix integer overflow
+b79e93d5|2026-07-08|Pak Markthub|Squash commit for Use doca_*_create_qp_*_list_hl API instead to reduce the number of FDs required
+678911ee|2026-07-08|Katie Gioioso|Device API compat: use compile-time version for DevCommRequirements
+12b90c6a|2026-06-26|Katie Gioioso|Device API: Add support for device code that is compiled at runtime
+c4426ba6|2026-07-08|David Addison|NCCL 2.31.0a15-1
+01a43986|2026-07-08|Jay Skrobola|Specify Apache 2.0 license requirement in CONTRIBUTING
+f1431997|2026-07-06|Maxim Moraru|ras: add NCCL environment diagnostics check
+acd1acd2|2026-07-03|Rami Benayed|ras: add per-NVLink operational state diagnostics check
+bf816d82|2026-07-03|Rami Benayed|ras: add volatile ECC counter diagnostics check
+c438d81d|2026-07-03|Maxim Moraru|ras: add CUDA driver version diagnostics check
+0f1c44d4|2026-07-01|Rami Benayed|ras: add GPU model and count consistency diagnostics check
+ed8b4640|2026-06-30|Wahid Mainassara|init: rename localNetDeviceBw to localNetCountByBw
+c3fa2e46|2026-06-24|Wahid Mainassara Chekaraou|p2p: tune channels for registered NET buffers
+d26aae37|2026-06-22|Abhishek Yenpure|Add RAS CONTROL command to set the profiler event mask job-wide
+3736e27a|2026-07-07|Xiakun Lu|update uv.lock
+daf3dc4e|2026-07-07|Xiakun Lu|nccl4py/cute: use public cutlass-dsl import paths
+702dd94a|2026-07-06|Abhishek Yenpure|docs/examples: add NCCL RAS fault-detection example
+f6be6cfa|2026-07-06|Katie Gioioso|GIN CPU Proxy: aggregate requests cleanup
+cbc8911e|2026-06-02|Armen Ratner|net_ib: report WQE latency via INFO and a single timing knob
+8ace492b|2026-06-02|Armen Ratner|net_ib: add rolling P^2 percentiles, comm-close summary, and knobs
+6795554a|2026-06-02|Armen Ratner|net_ib: add per-QP CPU WQE post-to-poll latency monitor
+8a074116|2026-07-07|Maximilian Jakob Heer|Squash commit for ce: distribute hierarchical RMA collectives across multiple contexts
+ff65f53c|2026-06-03|ffan|symk: fix BAD_SHIFT in ncclSymmetricTaskScheduler
+54ac2a59|2026-07-07|Abhilash Kolluri|net/ib: fix chunk computation to use static QP-to-device mapping
+4389b7ff|2026-07-06|Taru Doodi|Add compiler warning fixes and fix a typo
+71401c73|2026-07-06|Katie Gioioso|GIN barrier: add an implementation for backends that do not support strong signals
+c5e91f55|2026-07-07|Yiltan Temucin|Squash commit for Fix ncclGinFinalize error when using profiler plugin
+8a743dd0|2026-07-01|Abhilash Kolluri|Add receiver-side remote speed propagation for event-based LB
+a4073138|2026-07-06|Xiakun Lu|cute: factor a shared struct alloca helper
+7930c74e|2026-07-06|Xiakun Lu|examples/cute: document both JIT argument forms for DevComm and Window
+f81aaf19|2026-07-06|Xiakun Lu|cute: clean up DevComm accessors and add DevCommValue layout parity test
+93583725|2026-07-05|Xiakun Lu|implement JitArgument and DynamicExpression for nccl window
+793ecd96|2026-07-05|Xiakun Lu|register JIT arg adapter for DevCommResource
+074192cf|2026-07-05|Xiakun Lu|CuteDSL DevComm to support pass by value
+eee30fa7|2026-07-01|Viacheslav Bolnykh|Added the scaffolding for the active synchronous checks
+b87848fb|2026-07-06|Pak Markthub|Squash commit for nvbug-6414402: derive QP path MTU from port attributes
+580684c8|2026-06-29|Pak Markthub|Fix potential issue when some peers require GRH connection while some peers don't
+33c4db56|2026-06-29|Pak Markthub|Add logic to gin_host_gdaki.cc to detect and support GRH on IB network
+cc9f515f|2026-06-29|Pak Markthub|Move ncclIbExtractLocalSubnetPrefix and ncclIbExtractFlid to common.h
+2c39f24b|2026-07-02|Yiltan Temucin|User rankStride in GDAKI
+6474c226|2026-06-26|Yiltan Temucin|Update ncclGinGdakiCreateContext to accept config
+7884a7ff|2026-07-01|Xiakun Lu|nccl4py: expose bindings' generated-from NCCL version
+6b0bb2e0|2026-07-01|Xiakun Lu|re-generate nccl4py bindings for nccl 2.30.7 and nccl_ep 0.1.0
+1030eb6e|2026-07-06|David Addison|NCCL 2.31.0a14-1
+e12963e1|2026-07-03|Zhenhao He|Squash commit for Move the RMA CE init to collective path
+c76bee63|2026-07-02|Yicheng Qiang|Squash commit for add multicast unicast switch based on cost model
+d7a91786|2026-07-02|Yiltan Temucin|Squash commit for Multi-Backend GIN
+cdea7a4e|2026-07-02|mheer|Squash commit for RMA multi-context support
+a182554d|2026-04-22|Abhilash Kolluri|Add event-based load balancing
+81088faf|2026-06-23|Taru Doodi|tuning/sym_model: Add cost model for TMA kernels
+36a8bd3d|2026-07-01|Subhadeep Bhattacharya|[NCCL EP] Fix printf formatting
+9b88f185|2026-07-01|Subhadeep Bhattacharya|[NCCL EP] Apply clang format for fix NCCL EP incosistent formatting
+b2462832|2026-07-01|David Addison|NCCL 2.31.0a13-1
+31843e83|2026-07-01|Yicheng Qiang|[NCCL EP] HT: add guard for LSA buffers
+026f894e|2026-06-24|Yicheng Qiang|[NCCL EP] HT: add inter-node RDMA sync guard for consecutive same-direction ops
+430afbce|2026-06-28|Kamil Iskra|Fix a race condition when initializing CE on a 2-rank communicator
+7999e88e|2026-07-01|Maxim Moraru|ras: add diagnostics scaffolding
+aa5f2d6b|2026-06-30|Artem Y. Polyakov|nccl-ep: Report HT kernel launch details if env-verbose
+7178821b|2026-06-29|Artem Y. Polyakov|nccl-ep: update HT chunk size management
+2ab90621|2026-06-24|Junjie Wang|Migrate NCCL Low Latency EP to JIT
+5181f522|2026-06-23|David Ozog|plugin: add a reference RMA plugin example (v14)
+c41d9416|2026-06-23|David Ozog|GIN plugin example: add v14 support
+20cab3cb|2026-07-01|Jay Skrobola|Add developers guide for custom RMA implementations
+fe6ac95e|2026-06-30|Keith Caton|Fix not falling back to general LL kernel for non-ll sym kernels.
+a5c24e9f|2026-06-29|Viktoriya Iosifov|[nccl_ep] HT EM combine: use ld/st_token_pair helpers in RED path
+ef717cab|2026-06-30|David Addison|NCCL 2.31.0a12-1
+2eec9742|2026-06-30|Phuong Nguyen|Squash commit for nccl-ep: support HT + topk_idx in int32
+1ea94dee|2026-06-29|Subhadeep Bhattacharya|[NCCL EP] dispatch: compile-time SF gating, clear naming
+4c9ab1db|2026-06-27|Subhadeep Bhattacharya|[NCCL EP] Rename dispatch warp specialized functions
+2bf0b63f|2026-06-26|Subhadeep Bhattacharya|[NCCL EP] Simplify multi-line dispatch comments
+be89f9c2|2026-06-26|Subhadeep Bhattacharya|[NCCL EP] Use LSA_TEAM_SIZE template instead of runtime ranks_per_node in dispatch
+4e2ce140|2026-06-26|Subhadeep Bhattacharya|[NCCL EP] Restructure dispatch helpers, params, and warp fn names
+bc132748|2026-06-26|Subhadeep Bhattacharya|[NCCL EP] Drop dead GIN params; pass ncclDevComm by value in dispatch
+f1c3623a|2026-06-25|Subhadeep Bhattacharya|[NCCL EP] Restructure dispatch N2N with put-token bundle helper
+1995f61d|2026-06-25|Subhadeep Bhattacharya|[NCCL EP] Unify shared dispatch G2S/S2G source and copy helpers
+50b81067|2026-06-24|Subhadeep Bhattacharya|[NCCL EP] Restructure dispatch S2G kernel
+e33a4dbe|2026-06-26|Subhadeep Bhattacharya|[NCCL EP] Restructure dispatch G2S kernel
+7a4ab648|2026-06-29|Artem Y. Polyakov|nccl-ep: refactor env management
+6630c75c|2026-06-29|Subhadeep Bhattacharya|fix: size signals buffer by signalSlots instead of nRanks
+b52140a3|2026-06-05|Katie Gioioso|GIN context compat layer cleanup
+f18c51e7|2026-06-29|Zhenhao He|Squash commit for RMA support of multiple signals
+604a9e57|2026-06-29|Zhenhao He|Zero-initialize RMA CE signal/counters
+0a417eff|2026-06-15|Mark Santesson|Add DeepEpv2 Analysis Part 1 doc
+04e7cc1e|2026-06-29|Artem Y. Polyakov|nccl-ep: Expose preprocessing SM setting in ep_bench
+6b84c69c|2026-06-29|Artem Y. Polyakov|nccl-ep: Control num. of SMs used for communication
+3ca81b80|2026-06-29|Artem Y. Polyakov|nccl-ep: Refactor SM restrictions
+886b2b18|2026-06-29|Artem Y. Polyakov|nccl-ep: Unify env config management
+bfae04e2|2026-06-22|Artem Y. Polyakov|nccl-ep: Control the number of SMs for preprocessing
+daba7f5f|2026-06-28|Viktoriya Iosifov|[nccl_ep] Add FP16/FP32 token wire dtypes across LL + HT
+9782c4be|2026-06-29|Maxim Moraru|Squash commit for Replace host-side asserts with error handling
+affa064d|2026-06-25|Kamil Iskra|Support timeouts that are a fraction of a second
+f37c6c4a|2026-06-12|Roberto Gioiosa|Clang formatting
+a64a1846|2026-06-12|Roberto Gioiosa|Rescoped NCCL_RAS_TIMEOUT_FACTOR so that it can be used to both slowdown and accelerate RAS fault detection - added missing files
+d714a1e9|2026-06-12|Roberto Gioiosa|Rescoped NCCL_RAS_TIMEOUT_FACTOR so that it can be used to both slowdown and accelerate RAS fault detection
+985a66ab|2026-06-08|Rami Benayed|Added more hints to warnings around the code
+a6b5de08|2026-06-26|Phuong Nguyen|Chunk-align HT inter-node token stride instead of requiring a multiple of 64
+f77b9ef3|2026-06-25|Artem Y. Polyakov|nccl-ep: Unify HT/Combine/G2S flow
+2daaf701|2026-06-26|Subhadeep Bhattacharya|Squash commit for Introduce LTO-IR for NCCL Device API
+279f6b41|2026-06-26|David Ozog|Squash commit for GIN: add timeout to all blocking calls & unit test
+5a68b527|2026-06-23|Ludwig Schneider|Fix castPack for non-constexpr fallback
+81ea0dda|2026-06-23|Ludwig Schneider|Improve reduceCopy tail chunking
+4a247dc8|2026-06-22|Ludwig Schneider|Clean up reduceCopy LSA loop fast paths
+6bf4f0a6|2026-06-22|Ludwig Schneider|Optimize LSA reduceCopy loop routing
+3dba584f|2026-06-26|Zhenhao He|Update RMA doc on local buff
+ac0aac8a|2026-06-26|David Addison|NCCL 2.31.0a11-1
+f3e5e99f|2026-06-24|Thomas Gillis|nvmlwrap: bump the nvmlPciInfo_t struct
+87b3d2f9|2026-06-25|David Addison|Fix IMA in NVLS based ReduceScatter with NVL36/72
+2f6349c3|2026-05-19|Abhishek Yenpure|Unify NCCL debug controls across CMake and Make builds
+9719e30c|2026-06-24|Ludwig Schneider|nccl-ep: return error for invalid layout info
+326a841b|2026-06-02|Ludwig Schneider|nccl-ep: add ncclEpExpertIdKind_t to select recv_topk_idx numbering
+2f2b5eed|2026-06-22|Abhishek Yenpure|net/ib: create the flush QP only when a flush is needed
+30e3ce88|2026-06-08|Kamil Iskra|Improve high-level diagnostics in init.cc
+3bc27e39|2026-06-25|David Addison|NCCL 2.31.0a10-1
+9ca0f2d8|2026-06-25|Elena Agostini|Squash commit for Upgrade to GPUNetIO v4.0
+696e971f|2026-06-23|Katie Gioioso|gin refactor: merge the connection logic to define a shared ginTeam
+b14d3783|2026-06-23|Katie Gioioso|logging: merge gin and symmetric support log lines
+98fa2be5|2026-06-16|Katie Gioioso|GIN: speed up connection/context stride division
+f30f759c|2026-06-16|Katie Gioioso|Device API: add v2.31 devComm compat layer
+a8eaf6b7|2026-06-15|Katie Gioioso|GIN: add CUSTOM_STRIDE option
+176538a4|2026-06-24|Phuong Nguyen|[NCCL EP] Replace MAX_SUPPORTED_TOKENS_PER_RANK with runtime value in HT JIT kernels
+fa1beee1|2026-06-08|Mark Santesson|add IOMMU guidance for PCIe GPU P2P
+549f39e0|2026-06-22|Subhadeep Bhattacharya|[NCCL EP] Introduce NVCC_CXX_COMPILER for NCCL EP make
+a4a35d3f|2026-06-23|David Addison|NCCL 2.31.0a9-1
+2f97b9de|2026-06-15|Taru Doodi|tuning: Update cost model for previous algo selection parity
+14d0e432|2026-06-02|jeffnvidia|Allow CollNetDirect without NVSwitch for one local rank
+4ba4ee00|2026-06-22|Boyan Ding|bindings: Pass gin by pointers rather than values for barrier routines
+08b3662c|2026-06-11|Kamil Iskra|Fix PXN connection init racing with comm termination
+e0c9a5bd|2026-06-22|David Addison|NCCL 2.31.0a8-1
+289ae02e|2026-06-20|Artem Y. Polyakov|nccl-ep: HT/Combine/G2S use single-thread issue via warp shuffle
+741c1e1f|2026-06-19|Artem Y. Polyakov|nccl-ep: Optimize HT/Combine via G2S
+9c176ee5|2026-06-19|Artem Y. Polyakov|nccl-ep: Refactor Combine/G2S code to avoid duplication
+8bfedb64|2026-06-19|Artem Y. Polyakov|nccl-ep: Unify the Combine/G2S path
+60ed919b|2026-06-16|Viktoriya Iosifov|nccl_ep: fp8 dispatch (EXTERN) post-review fixes
+f73705fd|2026-06-14|Viktoriya Iosifov|nccl_ep: add FP8 EXTERN dispatch for HT and LL
+fbdcd0ab|2026-04-24|Abhishek Yenpure|gdrwrap: remove GDR_DIRECT static-link path
+e9745628|2026-06-17|Yiltan Temucin|Squash commit for NCCL-GIN Load Multiple Backends
+974562e0|2026-06-08|Luke Robison|Expose communicator hash in query properties
+7a4bde51|2026-06-10|Armen Ratner|profiler: dedicated-thread kernel profiler
+5bf46126|2026-06-11|Ludwig Schneider|Log implicit launch order mismatch as info
+5049aff8|2026-06-09|Ludwig Schneider|Add per-communicator implicit launch ordering config
+b2ddf633|2026-06-12|Keith Caton|Switch %lb to %lx support older versions of glibc
+3161a198|2026-06-12|ffan|ras: fix resource leak in getNewCollEntry on fwdConns alloc failure
+37a33c06|2026-06-12|Phuong Nguyen|nccl_ep: HT EM via FLAT + local-permute kernels
+c5c3297b|2026-06-11|Yiltan Temucin|Use memcpy in deepCopyDevCommRequirements
+04260fbb|2026-06-04|Armen Ratner|profiler/example: recycle pool slots only once retired (fix resetTaskEvents hang)
+2c98522d|2026-06-11|Katie Gioioso|GIN: move ncclParamGinProxyPollBatch parsing to createContext, set default to 32
+493c241a|2026-06-03|Maxim Moraru|Update NCCL kernel naming
+5067397c|2026-06-11|Bharath Ramesh|Merge nccl4py v0.3.1 release to master
+9689cc50|2026-06-10|Artem Y. Polyakov|nccl-ep: Fix ep_bench error message in OOM case
+f5efcc08|2026-06-11|Yiltan Temucin|Squash commit for Add additional QP connection info statements
+ca0eaeac|2026-06-10|ffan|rma: fix rmaProxyCtx leak on createContext failure
+a7b6e3cf|2026-06-04|yongxiangren|Clean up GIN connect failures
+db761c88|2026-06-10|Bharath Ramesh|NCCL 2.31.0a7-1
+d113054d|2026-06-10|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+927e16a0|2026-06-09|Phuong Nguyen|nccl_ep: HT EM NVLink-dedup mode (local_dup / local_reduce kernels)
+f6cc205a|2026-06-04|Xiakun Lu|device: move IR linkage override into nccl_device_wrapper.h
+2ad3034d|2026-06-01|Xiakun Lu|device: move bitcode lib inline linkage override out of production headers
+9f5c02f2|2026-05-31|Xiakun Lu|Remove NCCL_CHECK_CUDACC
+99932967|2026-06-08|Ching-Hsiang Chu|contrib/nccl_m2n: rename NCCL Xfer to M2N
+d689bebf|2026-06-09|David Addison|NCCL 2.31.0a6-1
+35671f48|2026-06-09|Timothy Lo|graph/topo.cc: Correct Intel CPU Detection to pick higher UPI BW
+5b533444|2026-06-04|Ludwig Schneider|nccl-ep: guard the ep_bench UpdateHandle CUPTI micro-bench on HAVE_CUPTI
+8c0c16f9|2026-06-09|David Addison|NCCL 2.31.0a5-1
+2a0d0f90|2026-06-05|Keith Caton|Set PAT graph after all graph operations are complete
+bd4ce384|2026-06-08|Artem Y. Polyakov|nccl-ep: fix ep_bench rank-major int32 overflow
+361aff75|2026-06-08|Artem Y. Polyakov|nccl-ep: Fix LL/rank-major int32 overflow for ~8K batch sizes
+944322de|2026-06-09|ffan|graph/topo: fix resource leak in ncclTopoMakeVNics
+0e3bb523|2026-06-08|Xiakun Lu|nccl4py 0.3.1
+f3b8c291|2026-05-28|David Addison|Add internal DMA-BUF GDRCopy backend
+808d2433|2026-06-08|David Addison|NCCL 2.31.0a4-1
+63cf786b|2026-06-08|Bharath Ramesh|Merge NCCL EP v0.1.0 release into master
+9d22d5df|2026-06-08|Bharath Ramesh|NCCL EP 0.1.0
+74dc1200|2026-06-05|David Addison|Fix GDR recv flush logging
+195de69f|2026-06-02|ffan|symk: guard negative kernel index in ncclSymkMaxChunkElts
+b245138b|2026-06-02|Katie Gioioso|docs: udpate ncclTeamRail definition to better reflect MNNVL
+48a4bab8|2026-05-14|Katie Gioioso|Add new GIN features to docs
+a7ac69a1|2026-06-08|Yanfei Guo|Squash commit for Add Parameter Access API documentation
+9e6d3748|2026-06-02|Katie Gioioso|GIN refactor: clean up proxy thread state management
+2c432197|2026-06-02|Katie Gioioso|GIN refactor: add ncclGinBackendState
+3bdb935a|2026-06-02|Katie Gioioso|GIN refactor: move all state to ginState
+c81483bc|2026-05-29|Bharath Ramesh|Add dmabuf requirement for multi-segment buffers to docs
+55a01394|2026-06-06|David Addison|NCCL 2.31.0a3-1
+d10ac671|2026-05-29|Timothy Lo|topo/windows: emit full PCI class and PCIe suffix
+8e4996ba|2026-06-04|Timothy Lo|net_ib/init.cc: Clarify NCCL IB Plane ID limit warning
+6b85e16c|2026-06-04|Mark Santesson|Fix variable name that used to refer to gpu but is now referring to dev
+1e47331c|2026-06-03|Zhenhao He|Fix RMA proxy offsets for subwindows RMA proxy descriptors use RMA handles registered for the backing symmetric memory allocation, so offsets must be relative to that allocation rather than to the user window. Add the window offset before issuing proxy RMA puts.
+0b6cf286|2026-05-27|David Addison|Support GDRCopy DMA-BUF backend
+314bc803|2026-05-29|Subhadeep Bhattacharya|[NCCL EP] Enable nccl4py build system to adapt updated dir structure in nccl ep build
+344cba59|2026-05-28|Subhadeep Bhattacharya|[NCCL EP] build system fix - move ep_enums.h inside include/nccl_ep
+e7de0c84|2026-06-05|Artem Y. Polyakov|nccl-ep: Fix HT/Flat query-allocate description
+f1f80c76|2026-06-03|Ahsan Pervaiz|nccl4py: add NCCLTeam value type
+7c229d96|2026-06-03|Ahsan Pervaiz|nccl4py: add team helpers via cybind yaml and regenerate bindings
+ecbf7911|2026-06-05|Yiltan Temucin|Add NOWARN to commReclaim
+e5e3ec99|2026-06-04|Ludwig Schneider|nccl-ep: make zero_copy=ON strict on LL dispatch
+eb45ee6e|2026-06-04|David Addison|NCCL 2.31.0a2-1
+616026d3|2026-05-18|Abhishek Yenpure|Surface GDR recv flush type in the receive channel log
+46872c4c|2026-05-27|Theofilos Ioannis Manitaras|Do not enforce flushing in data direct NICs
+1fc949c5|2026-06-04|Keith Caton|Refactor NCCL tuning and algorithm selection
+d5b5a8bb|2026-06-02|Phuong Nguyen|nccl-ep: added zero-copy mode enum to EpGroupConfig
+996f1a3e|2026-06-05|Subhadeep Bhattacharya|[NCCL EP] fix interger overflow issue in ep_test
+52b781e8|2026-03-23|Katie Gioioso|Add developers guide for custom GIN/RMA implementations
+1110f11e|2026-06-05|Artem Y. Polyakov|nccl-ep: Fix the exper-major documentation
+63bd13e6|2026-06-05|Artem Y. Polyakov|nccl-ep: remove quantization examples from README.md
+ed6d4777|2026-06-05|Artem Y. Polyakov|nccl-ep: Fix topk_weights dimension in the doc
+fe7307bf|2026-06-05|Artem Y. Polyakov|nccl-ep: Update documentation in nccl_ep.h
+3635a857|2026-06-04|Artem Y. Polyakov|nccl-ep: Fix ep_enums.h documentation
+d16f53a7|2026-06-04|Artem Y. Polyakov|nccl-ep: Remove ep_test details from README.md
+1cc5db4a|2026-06-04|Artem Y. Polyakov|nccl-ep: Set of cleanups in README.md
+8d10addb|2026-06-04|Xiakun Lu|nccl4py: simplify loaded .so path resolution in the cython loaders
+40f05b00|2026-06-03|Xiakun Lu|nccl4py: report the loaded NCCL .so path and per-component versions
+73cf1122|2026-06-04|Bharath Ramesh|Merge v2.30.7-1 release into master
+3ec3073f|2026-06-04|Bharath Ramesh|Merge master into v2.30u1
+db0c8141|2026-06-04|Anton Korzh|Squash commit for contrib: import UB-X collective primitives library
+b082a280|2026-05-29|Ahsan Pervaiz|docs: add place holder documentation for GPI
+e7fcc7da|2026-06-03|Bharath Ramesh|NCCL 2.30.7-1
+402925b1|2026-06-03|Artem Y. Polyakov|nccl-ep: Remove fp8 dead code from ep_bench
+a833bddd|2026-06-03|Mark Santesson|Squash commit for Update documentation to guarantee only 2 ranks per GPU
+889c0923|2026-06-03|Ludwig Schneider|ep_bench: exercise zero-token ranks under --non-uniform-tokens
+c06ecb65|2026-06-02|Ludwig Schneider|nccl-ep: accept zero-extent input tensors in LL/HT dispatch and combine
+9b1bf23a|2026-06-03|David Addison|NCCL 2.31.0a1-1
+5782028d|2026-05-20|David Addison|Move arrays and structures to heap during recursive search
+598c836f|2026-06-02|Timothy Lo|graph/xml.cc: Refactor NVlink tclass detection from device type
+716dce1c|2026-06-01|Timothy Lo|graph/xml.cc: query NVLink remote device type
+aed770bd|2026-06-01|Timothy Lo|misc/nvmlwrap: add NVLink remote device type wrapper
+3ee68fbf|2026-05-14|Mark Santesson|Add docs/contrib directory for user contributed documentation
+e00e87e3|2026-05-28|Sam Yiin From CW|nccl-ep: zero routing-map tail inside convert kernel
+18405dbb|2026-05-28|Hsin-Chun Yin|test/nccl_ep: add HT stale routing-map regression test
+435b9c51|2026-06-02|Xiakun Lu|Squash commit for Add nccl4py Python examples and restructure C/Python layout
+18e0ae38|2026-06-02|Kaiming Ouyang|Use v2.b64 for GPI gfd post when cuda < 12.3
+918d2e80|2026-06-02|Subhadeep Bhattacharya|fix the pkg txz build to invoke make with default instead of specifying *.build - resolves the issue with LLVM IR compilation where clang is not available
+7fe047a5|2026-06-02|Phuong Nguyen|nccl_ep: split HT scan into separate FLAT and EM entries
+d4c55b10|2026-06-01|Phuong Nguyen|nccl_ep: add cooperative EM scan kernel and route EM through it
+7ea2708b|2026-05-28|Ludwig Schneider|nccl-ep: LL accepts ncclInt32 or ncclInt64 topk_idx
+64c6f372|2026-06-01|Yanfei Guo|Squash commit for Improve run-clang-format.sh script
+a2e67d26|2026-02-18|Luke Robison|Introduce contrib/nccl_checkpoint
+fa93d598|2026-06-02|Ludwig Schneider|Update LL rank-major metadata tensor shapes
+e940b0f6|2026-06-02|Ludwig Schneider|review feedback
+bf3d81d3|2026-05-29|Ludwig Schneider|nccl-ep: document top-k index semantics
+88911bac|2026-05-29|Subhadeep Bhattacharya|[NCCL EP] fix ep_bench HT validation to use epGetTensorData for zero-copy
+f72bddbd|2026-06-01|Artem Y. Polyakov|nccle-ep: Decouple LL active rank sync buffer from the staging buffer
+1c7cb7f8|2026-06-01|Artem Y. Polyakov|nccl-ep: Update documentation for handle management
+cff25133|2026-05-29|Artem Y. Polyakov|nccl-ep: Update buffer allocation logic in group creation
+d464aa21|2026-05-29|Artem Y. Polyakov|nccl-ep: Optimize LL layout usage
+f0e374be|2026-05-29|Artem Y. Polyakov|nccl-ep: Extend `ep_bench` to report GPU memory consumption
+afafdc0e|2026-05-29|Artem Y. Polyakov|nccl-ep: Fix LL memory footprint for rank-major layout
+80bc097e|2026-05-26|Artem Y. Polyakov|nccl-ep: Fix 5+-node limitation for HT mode
+9f55d336|2026-06-01|Jay Skrobola|Add .git-blame-ignore-revs
+9b372dd7|2026-06-01|Jay Skrobola|Add .git-blame-ignore-revs
+62d4f853|2026-06-01|Bharath Ramesh|NCCL 2.31.0a0-1
+3ab44f75|2026-06-01|Bharath Ramesh|Apply formatting changes to dev
+276b2fe4|2026-06-01|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into dev
+b1d57bb0|2026-05-30|Bharath Ramesh|NCCL 2.30.6-1
+f399639f|2026-05-29|Thomas Gillis|xml: fix fallback path for unreadable PCI bus ID
+cf138a87|2026-05-29|Thomas Gillis|nvmlwrap: revert nvml.h changes
+02fab4ce|2026-05-28|Yanfei Guo|docs: add detailed guide on coding style
+a3ce9402|2026-05-29|Yanfei Guo|[Manual] One time post formatting fix
+f4bf55d0|2026-05-29|Yanfei Guo|[Manual] One time post reformat cleanup
+50bf0bca|2026-05-28|Yanfei Guo|[Auto] Reformat src/ with clang-format
+a4cd8ced|2026-04-17|Yanfei Guo|Add clang-format config and script
+754e024b|2026-05-29|Yanfei Guo|[Manual] Wrap long comment lines to avoid clang-format bug
+a1234caf|2026-05-28|Yanfei Guo|[Manual] Add braces for nested single-line control statements
+d4ff2c08|2026-05-28|Yanfei Guo|[Manual] Clean up nesting control statements
+9ec1b126|2026-05-28|Yanfei Guo|[Manual] Adding braces to long single line control statements
+a0f382ae|2026-05-08|Yanfei Guo|[Manual] Remove trailing semicolon from ALIGN_SIZE macro
+c18643fb|2026-05-08|Yanfei Guo|[Manual] Disable clang-format for some codes
+64632aac|2026-05-08|Yanfei Guo|[Manual] Guard hand-formatted codes from clang-format
+dcc4eac2|2026-05-08|Yanfei Guo|[Manual] Remove unnecessary semicolons
+8f93c896|2026-05-28|Yanfei Guo|[Manual] move trailing comment on braces to newline
+0f900e1b|2026-05-28|Yanfei Guo|[Manual] Moving trailing comments to newlines
+9fcb8e72|2026-05-28|Yanfei Guo|[Manual] Replace #pragma unroll with NVCC_PRAGMA_UNROLL macros
+e1ad8334|2026-03-25|Shane Snyder|gate non-captured UB on local-valid registration
+b16c62cb|2026-05-29|David Addison|NCCL 2.30.6a5-1
+11bc2b07|2026-05-29|Xiakun Lu|nccl4py 0.3.0
+9b11fa19|2026-05-27|Yongjian Xu|nccl-ep: Fix GIN inernode Flag sizing for 9+ nodes
+ada4968d|2026-05-29|Ahsan Pervaiz|nccl_device: name parameters on public host-side C API declarations
+8827d0dd|2026-05-29|Zhenhao He|Update doc zero cta for hier zero-sm coll
+3542b015|2026-05-28|Thomas Gillis|init: disable GIN if the comm contains MloPart GPUs
+27338b6e|2026-05-27|Xiakun Lu|nccl4py: flatten nccl/ep/include layout
+564e2d02|2026-05-27|Xiakun Lu|nccl4py: pre-load libnccl.so.2 in nccl_ep binding loader; point JIT at cu13 headers
+14baf4bd|2026-05-27|Xiakun Lu|nccl4py: pack libnccl_ep.so and headers into the wheel
+0b8206de|2026-05-28|Xiakun Lu|generate cython files from 2.30.4
+d6f72afe|2026-05-28|Bharath Ramesh|Skip collnetchain when it contains heads that do not have CollNet resources set up.
+812d486f|2026-05-28|Armen Ratner|Revert "profiler: replace proxy-based kernel profiler with dedicated thread"
+03e55872|2026-05-28|David Addison|NCCL 2.30.6a4-1
+5b29924e|2026-05-28|Ludwig Schneider|nccl4py: ep.Tensor accepts a RegisteredWindowHandle for zero-copy
+a3b3e2a0|2026-05-27|Katie Gioioso|fix resource leaks in ncclGinGdakiRegMrSym
+55be8591|2026-05-27|Junyu Ma|GIN/RMA: fix plugin reloading
+87598fec|2026-05-27|Xiakun Lu|nccl4py: expand interop dtype test coverage and harden torch import
+c8197ee1|2026-05-24|Giuseppe Congiu|rs+gin: update smBw for Hopper cost model
+2948185d|2026-05-27|Kamil Iskra|Reintroduce cudaGridDependencySynchronize in built-in symmetric kernels
+b7747822|2026-05-22|David Addison|NCCL 2.30.6a3-1
+9b6a9db2|2026-05-22|Zhenhao He|Avoid signal and data in same batch mem copy and signal override
+275a4cfe|2026-05-27|Zhenhao He|Squash commit for Fix rma proxy inflight request exhaustion issue
+2ce3496f|2026-05-20|Sylvain Jeaugey|Add an environment variable override for GIN IB traffic class.
+7e11447d|2026-05-26|Timothy Lo|graph/topo: skip NVML lookup for known non-GPU PCI devices
+9599e437|2026-05-27|Xiakun Lu|nccl_ep: pick sm_90+ archs from CUDA version, respect user override
+0527e4a9|2026-05-26|Artem Y. Polyakov|nccl-ep: enable z-copy path in ep_bench
+4b3ef0f4|2026-05-26|Artem Y. Polyakov|nccl-ep: enable zero-copy path for LL/Dispatch flow
+146496ac|2026-05-22|Giuseppe Congiu|rs+gin: update smBw for Blackwell cost model
+01050a1f|2026-05-22|Giuseppe Congiu|rs+gin: set default chunk size to 128KB
+470b1fed|2026-05-22|Giuseppe Congiu|rs+gin: increase the UnrollData from 4 to 8
+1cdac59d|2026-05-19|John Bachan|Changed GIN outbox to use requests and flushAsync instead of counter
+6a7b715f|2026-05-06|John Bachan|Use cached accesses for sym GIN RS accumulator
+9a8238ed|2026-05-06|John Bachan|Move sym GIN RS accumulator to vidmem
+ef16dbb4|2026-05-22|Zhenhao He|Performs RMA graph CE handshake only for signal operations
+d69bfce9|2026-05-26|Xiakun Lu|nccl4py: fold nvidia-cutlass-dsl into cu12/cu13 extras
+bd480ed7|2026-05-26|Xiakun Lu|nccl4py: drop NCCL_SPLIT_NOCOLOR public constant
+d199bff4|2026-05-22|Thomas Gillis|alloc: revert "Add ncclCudaMemset for p2p buffer allocation"
+b2ad9095|2026-05-26|Xiakun Lu|Squash commit for nccl4py: introduce @binding_dataclass and YAML-driven lowpp init
+bf920220|2026-05-26|Jay Skrobola|Merge remote-tracking branch 'origin/master' into dev
+639b1203|2026-04-02|Mark Santesson|When checking CPUID Family, also look for old numbering
+2f1c174c|2026-03-31|Martin Vit|Fix AMD inter-CPU bandwidth detection: add per-generation values
+97ff0ed5|2026-05-19|Unmesh Deodhar|proxy: fix Windows ops-pool synchronization
+77467151|2026-05-19|Unmesh Deodhar|proxy: make progress shutdown wake-safe
+d58a165e|2026-05-19|Unmesh Deodhar|net/socket: serialize plugin init and finalize
+29b59888|2026-05-19|Unmesh Deodhar|net: fix Windows NET size validation
+a8331eb8|2026-05-21|David Addison|Fix P2P IPC proxy indexing
+64cecff2|2026-05-22|Ludwig Schneider|nccl-ep: guard optional config in LL dispatch lambda
+6a9bc953|2026-05-22|Bharath Ramesh|NCCL EP v0.0.1
+ac63eb4b|2026-05-21|Phuong Nguyen|nccl-ep: fix unit tests after ncclEpTensor_t rename and pass_direction API
+3e2be89d|2026-05-22|Ludwig Schneider|nccl-ep: Update Python rank-major docs
+37de9de4|2026-05-22|Ludwig Schneider|preventing comment drift
+1be4a5cb|2026-05-22|Artem Y. Polyakov|nccl-ep: Require 3D tensor for LL/rank-major
+04163063|2026-05-22|Artem Y. Polyakov|nccl-ep: Fix Makefile dependencies for ep_bench and ep_test
+8ebc247c|2026-05-22|Artem Y. Polyakov|nccl-ep: convert ncclEpCompleteConfig_t to a public struct
+2cacdcf4|2026-05-21|Artem Y. Polyakov|nccle-ep: Add magic field to all public structures
+d4dcccbe|2026-05-21|Subhadeep Bhattacharya|[NCCL EP] Seperate BUILDDIR into NCCL_HOME and NCCL_EP_BUILDDIR
+da7addcf|2026-05-21|Subhadeep Bhattacharya|[NCCL EP] Remove src path from build
+48731b26|2026-05-21|Ching-Hsiang Chu|contrib: add NCCL Xfer (nccl_xfer) library — reshard release
+4c00923b|2026-03-31|Thomas Gillis|path: use NVLink channel logic for NVB
+7184a432|2026-05-21|Theofilos Ioannis Manitaras|Use multimem-enabled barrier in multimem examples
+a54b345e|2026-05-21|Xiakun Lu|nccl-ep: review fixups + tensor_alloc caller-out-param signature
+44935906|2026-05-21|Xiakun Lu|nccl-ep: restrict named-struct fields to nccl.ep.Tensor
+3ce41f30|2026-05-21|Xiakun Lu|cosmetic changes
+e5feacb7|2026-05-21|Xiakun Lu|cosmetic changes
+b46cb02b|2026-05-21|Xiakun Lu|nccl-ep: move Handle factory onto Group as create_handle
+f3b9ab16|2026-05-21|Xiakun Lu|nccl-ep: Tensor as buffer-resolver; rewrite ep_test around it
+3c25ab67|2026-05-21|Xiakun Lu|nccl-ep: pythonic API rename and EpTensor refactor
+cb10e88c|2026-05-21|Artem Y. Polyakov|nccl-ep: reject BWD pass_direction in LL mode
+9a276099|2026-05-21|Artem Y. Polyakov|nccl-ep: Add BAckward/Forward pass selector
+203939dc|2026-05-21|Xiakun Lu|nccl-ep: fix build break and silence build warnings
+918e17ef|2026-05-21|Phuong Nguyen|Squash commit for [NCCL-EP] unit-test suite
+da219561|2026-05-20|Artem Y. Polyakov|nccp-ep: Update contrib/nccl_ep/README.md
+5a056ea8|2026-05-20|Artem Y. Polyakov|Convert NDtensor from object to descriptor
+4fafc0ce|2026-05-21|Xiakun Lu|nccl4py: raise ImportError, not RuntimeError, when libnccl_ep.so is absent
+80513cdd|2026-05-20|David Addison|NCCL 2.30.6a2-1
+8e24295c|2026-05-21|Xiakun Lu|fix ep_test.py ht mode
+de5498e1|2026-05-20|Xiakun Lu|nccl4py: dedupe shared nccl enums in nccl_ep bindings via cybind extern
+ca3b7d5f|2026-05-20|Xiakun Lu|nccl4py: flatten bindings to nccl/bindings/ siblings
+c7f403c2|2026-05-20|Thomas Gillis|topo: forbid SYS NIC fusion
+615ad03b|2026-05-20|Ahsan Pervaiz|nccl4py: regenerate bindings for hybridWorldGinBarrier and ginContextsRailed
+726e05b4|2026-05-18|Phuong Nguyen|nccl_ep: device-resident expected flag counters for CUDA graph capture
+fdc31940|2026-05-20|Phuong Nguyen|Squash commit for nccl-ep: HT handle memory optimization
+22bf8764|2026-04-08|Kamil Iskra|Fix the window creation during graph capture
+86b32b84|2026-05-20|David Ozog|Keep Windows GIN stub in sync wrt affinity change
+ff84e40c|2026-05-20|Xiakun Lu|nccl_ep: fix ep_test.py to pass layout positional arg to EpHandle.create
+4742756f|2026-05-20|Xiakun Lu|nccl4py: rename show_versions banner and trim unnecessary tests
+c41f3432|2026-05-14|Bharath Ramesh|Bring back change for removing spurious casts in the INFO and TRACE macros that was incorrectly reverted during merge
+3abe56be|2026-05-14|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into v2.31
+e6f87126|2026-05-07|Kamil Iskra|Remove spurious casts in the INFO and TRACE macros
+18ddf504|2026-05-15|Theofilos Ioannis Manitaras|Use explicit weak GIN signals in examples/docs
+37a2e645|2026-05-20|Hsin-Chun Yin|Squash commit for [NCCL-EP HT] Add non-uniform dispatch tokens
+296855a4|2026-05-14|Subhadeep Bhattacharya|[NCCL EP] Add clear dispatch SMEM limit check before JIT launch
+03cc7f21|2026-05-14|Subhadeep Bhattacharya|[NCCL EP] Remove max lsa team size requirement from parameter preparation
+8396b981|2026-05-15|Subhadeep Bhattacharya|[NCCL EP] Support scan preprocessing for larger LSA teams
+42b43ee4|2026-05-19|Subhadeep Bhattacharya|[NCCL EP] keep common.hpp inside include/nccl_ep
+df8a4aed|2026-05-19|Subhadeep Bhattacharya|[NCCL EP] JIT related build system fix
+2506924c|2026-05-19|Xiakun Lu|nccl_ep: escape # in Makefile shell calls to fix awk regex parsing
+9bb1afb1|2026-05-19|Xiakun Lu|update uv.lock
+cb5b1239|2026-05-19|Xiakun Lu|nccl4py: polish versions API and reshuffle docs
+f7cd6b2c|2026-05-19|Xiakun Lu|nccl4py: replace CUDA-13 gate with libnccl/libnccl_ep major check
+8f73ca6d|2026-05-19|Xiakun Lu|nccl4py: add top-level show_versions()/get_version() for the full stack
+7adac4ba|2026-05-19|Xiakun Lu|nccl4py: stop re-exporting torch interop helper from nccl.ep
+83c36f36|2026-05-19|Xiakun Lu|nccl4py: expose ncclEpGetVersion and show per-library build info
+7b2f29c4|2026-05-19|Xiakun Lu|nccl_ep: Add showVersion() to print version once libnccl_ep.so is loaded
+d42feec5|2026-05-19|Xiakun Lu|nccl_ep: add API ncclEpGetVersion
+4f929f38|2026-05-19|David Addison|NCCL 2.30.6a1-1
+5b759457|2026-05-19|David Addison|Search local include directories before CUDA includes
+ffa3a079|2026-05-19|ffan|net/ib: fix GIN MR registration cleanup
+f0e545a5|2026-05-19|Ahsan Pervaiz|Squash commit for Fix ncclGinFenceLevel::Put implementation for cross-rail puts.
+20828607|2026-05-19|Artem Y. Polyakov|nccl-ep: Introduce NVLink-only path
+f292f4f5|2026-05-19|Artem Y. Polyakov|nccl-ep: Split layout of the intermediate buffer for NVLink
+8d724715|2026-05-18|Xiakun Lu|Simplify NCCL device IR build
+b1280005|2026-05-19|Ludwig Schneider|init: fix graphStreamOrdering config compatibility
+afb513d0|2026-05-19|Junyu Ma|ci: enhance log
+aae399b4|2026-05-16|Junyu Ma|GIN/RMA: separate reserved and internal plugin counts
+3a8aa04f|2026-05-15|Junyu Ma|Allocate host memory for work fifo if workFifoBytes=0
+b0110956|2026-05-13|Junyu Ma|GIN/RMA: Enhance logs
+66c90bc2|2026-05-13|Junyu Ma|GIN/RMA: Fix unsupported plugin load handling
+9e39fc7e|2026-05-15|Subhadeep Bhattacharya|[NCCL EP] Modularize scan preprocessing kernel
+b912adc9|2026-05-18|Phuong Nguyen|nccl_ep: round S2G prefetch copy size up to 16B for TMA alignment
+55f5e169|2026-05-19|Phuong Nguyen|Squash commit for nccl_ep: fix HT expert-major empty-expert padding (reserves 0 slots)
+0d9b8d42|2026-05-19|Ludwig Schneider|nccl_ep: regenerate nccl4py bindings
+c9968e9a|2026-05-19|Ludwig Schneider|nccl_ep: drop unused use_fp8 from ncclEpHandleConfig_t
+0f922b9c|2026-05-18|Ke Wen|nccl_ep: regenerate nccl4py bindings
+f9027bad|2026-05-15|Ke Wen|nccl_ep: promote layout to a top-level handle-API argument
+7e65de23|2026-05-15|Ke Wen|nccl_ep: require explicit handle_config.layout (drop auto-resolve)
+10945c51|2026-05-16|Ke Wen|nccl_ep: fix cudaMemcpy lifetime bug and stream ordering
+b0983be1|2026-05-18|ffan|bootstrap: fix rasRanks ownership cleanup
+2d1e2806|2026-05-18|Phuong Nguyen|Squash commit for [NCCL EP] Assert S2D cp.async.bulk alignment and document lsa_team_size range
+f88d09f0|2026-05-18|David Addison|NCCL 2.30.6a0-1
+08b2d453|2026-05-15|Katie Gioioso|GIN CPU Proxy: move rmaProgress out of the context for-loop
+0260b134|2026-05-15|Thomas Gillis|net_ib: reuse the existing planeId if a single dev is fused
+a9833f07|2026-05-16|Ke Wen|Squash commit for nccl_ep: rename {send,recv} token-count config fields
+6c221cac|2026-05-14|Ke Wen|nccl_ep: move layout from group config to handle config
+98b90354|2026-05-12|Luke Robison|nccl4py: regenerate nccl bindings
+7105b51e|2026-05-08|Luke Robison|nccl4py: Correct pointer lifetime for non-blocking communicators.
+1fae0736|2026-05-15|David Addison|Squash commit for Remove SHM CE proxy code and thread context
+cb52193f|2026-05-15|Xiakun Lu|Add nccl4py doc
+e4b5b41d|2026-05-15|Xiakun Lu|regenerate nccl_ep bindings
+bd5603b8|2026-05-15|Xiakun Lu|ep_test: consolidate nccl.ep imports under a single namespace alias
+e9fa44e7|2026-05-15|Xiakun Lu|nccl.ep: narrow cybind patterns to ncclEp* and shorten function names
+8633b791|2026-05-14|Xiakun Lu|drop found = ctypes.util.find_library(nccl_ep), it's not necessary
+b6af38c6|2026-05-14|Phuong Nguyen|nccl_ep: Combine + lazy infer num_tokens
+43b18698|2026-05-15|Xiakun Lu|Regenerate nccl_ep bindings
+2196b8a3|2026-05-14|Artem Y. Polyakov|nccl-ep: Drop topK indices from the Dispatch signature
+e51b335b|2026-05-15|ashafi|nccl_ep: replace deprecated cudaDeviceProp.clockRate with cudaDeviceGetAttribute
+9df3d658|2026-05-14|Ke Wen|nccl_ep: fix ncclEpMaskClean build break from land race with MR 2577
+091f2a6c|2026-05-14|Fancy Fan|Squash commit for fix pluginLibs[] out-of-bounds write when env list is full
+0c4e7189|2026-05-14|Phuong Nguyen|nccl_ep: give fwd and bwd dispatch/combine distinct FastCacheKey identities so the per-process JIT cache does not return the fwd CUfunction for a bwd launch (caused shared-memory OOB IMA)
+c450c229|2026-05-14|Ke Wen|Squash commit for nccl_ep: remove bf16 assumption
+e41fd96e|2026-05-14|ashafi|NCCL EP: Introduce active-mask support for Low-Latency mode
+b34a165b|2026-05-14|Thomas Gillis|GDR: refactor GDR mlopart detection
+b10be3e9|2026-05-14|Thomas Gillis|net_ib: fix QP assignment for NIC fusion
+62f19084|2026-05-14|Phuong Nguyen|Squash commit for nccl_ep: fix EM combine hang/wrong output when num_of_ranks_per_node > preprocessing grid
+2b99ef57|2026-05-10|Xiakun Lu|Use cybind to generate bindings for nccl_ep and refactor nccl_ep python API
+dd404738|2026-05-13|Kamil Iskra|Extend "retryOnBadMagic" to all handshake issues
+aaf12715|2026-05-14|Thomas Gillis|dev_runtime: fix leave compilation warning
+21c6496a|2026-05-12|Artem Y. Polyakov|nccl-e: Expose SMs setting to the user
+f8d1cb4c|2026-05-13|Ke Wen|nccl_ep: dispatch: restore actual-size copy by default; auto-detect capture
+62011aab|2026-05-13|Xiakun Lu|update uv.lock
+86c652c0|2026-05-13|Xiakun Lu|nccl4py: expose graph_stream_ordering and gin_va_signals_required
+91e220aa|2026-05-12|Xiakun Lu|nccl4py: bump cuda.core dependency to 1.x
+8e098c01|2026-05-13|Ke Wen|Squash commit for nccl_ep: ep_test: capture dispatch+combine (and UpdateHandle) into a CUDA Graph
+c936ba38|2026-05-13|Phuong Nguyen|nccl_ep: add dispatch_dump_warp_timing helper
+72c3cc66|2026-05-13|Phuong Nguyen|nccl_ep: wire WARP_TIMING=1 build flag through Makefile
+bd8e08c3|2026-05-13|Phuong Nguyen|nccl_ep: drop LSA_TEAM_SIZE/NUM_LSA_TEAMS host switches
+064c7b6a|2026-05-13|Phuong Nguyen|nccl_ep: de-template dispatch/combine JIT host wrappers
+5ccb2120|2026-05-13|Phuong Nguyen|nccl_ep: de-template scan JIT host wrapper
+a7970e66|2026-05-13|Phuong Nguyen|nccl_ep: remove AOT dispatch and scan kernel paths
+f919d24e|2026-05-13|Phuong Nguyen|nccl_ep: JIT dispatch + scan kernels with baked HIDDEN_DIM
+3b273639|2026-05-13|Phuong Nguyen|[NCCL EP] HT BWD combine: accept 1D recv_topk_weights for EM
+d16e0647|2026-05-14|Bharath Ramesh|NCCL 2.30.5-1
+47c9ecce|2026-05-14|Bharath Ramesh|Remove trailing whitespace
+21287f89|2026-05-13|Xiakun Lu|Squash commit for nccl4py to add CuteDSL support
+98a3d015|2026-05-13|Thomas Gillis|enqueue: disable the UB path if no RDMA is possible
+bf65d3e6|2026-05-01|Thomas Gillis|topo: add mlopart logic to gdrSupport detection
+bc929724|2026-05-12|Thomas Gillis|topo: add mlopart support by splitting the dev nodes for each uGPU
+9fc17ea5|2026-05-12|Thomas Gillis|init: refactor multirank GPU to be compatible with MLoPart
+b2c225cd|2026-05-01|Thomas Gillis|paths: fix BFS path selection to prefer higher bandwidth
+6e4360de|2026-05-13|Artem Polyakov|Squash commit for nccl-ep: A set of changes to address several issues (Please DO NOT squash)
+0456df20|2026-05-13|David Addison|Squash commit for Improve NCCL debug logging and allocation diagnostics
+d071879f|2026-05-12|Sylvain Jeaugey|Add rankStride to GIN/RMA APIs
+47390b08|2026-05-11|Timothy Lo|net/ib: derive plane ID for merged devices
+84a95d41|2026-05-11|Timothy Lo|graph: make cross-NIC search rail-aware
+9eea7308|2026-05-11|Timothy Lo|topo/net: propagate rail and plane IDs
+d0760b4c|2026-05-12|Ke Wen|nccl_ep: refresh README for named-struct API
+f0ae1a23|2026-05-12|Ke Wen|nccl_ep: drop BenchmarkTensors aggregate from ep_bench
+abc664cd|2026-05-12|Ke Wen|nccl_ep: address reviewer feedback
+6b214bed|2026-05-12|Ke Wen|nccl_ep: rename layout fields + ABI follow-ups
+e34e8b3b|2026-05-12|Ke Wen|nccl_ep: introduce size-based ABI versioning
+fcf0905d|2026-05-12|Ke Wen|nccl_ep: migrate cross-boundary APIs to named-struct form
+5c1c4288|2026-05-12|Zifu Yang|Squash commit for Add subnet-aware routing for DGX Spark multi-node ring connection.
+ecddaa53|2026-05-12|Katie Gioioso|ncclGin compat: old plugins support VA Signals
+b8aafa8d|2026-05-11|Katie Gioioso|GIN CPU Proxy: only set NCCL_NET_MR_FLAG_SIGNAL_NEVER_RESET for new backend versions
+8c7ad00c|2026-05-11|Katie Gioioso|backwrads compat test: add GIN contexts
+f2922564|2026-05-11|Katie Gioioso|Add NCCL_DEV_API_JIT environment variable, disable compat layer if set
+ae64fb52|2026-05-06|Katie Gioioso|GIN: add compat layer for contexts.
+413447f6|2026-05-12|David Addison|NCCL 2.30.5a3-1
+e29121a9|2026-05-12|Xiakun Lu|ir: support to build device bitcode with clang/LLVM 20
+b7211e10|2026-05-12|Phuong Nguyen|Squash commit for [NCCL EP] Fix - `ep_group->rank_in_node` to take into account `gpus_per_node`
+5919d8d0|2026-05-12|Xiakun Lu|gin: fix ncclGinProxyGfd_t misaligned cast under clang/LLVM 20
+b77f9cf6|2026-05-08|Subhadeep Bhattacharya|[NCCL EP] Introduce zero copy in HT mode
+8b967feb|2026-05-11|ffan|Fix off-by-one in inRecvRange check on receiver error path Signed-off-by: Fancy Fan  <ffan@nvidia.com>
+d816c80f|2026-05-07|Armen Ratner|net_ib: print resource IDs in async fatal-event WARNs
+8b75c09d|2026-05-07|Zhenhao He|Add hier alltoall implementation and update ci
+e1c681f0|2026-05-12|Junyu Ma|RMA: Fix plugin finalization
+ac9764ff|2026-05-12|Junyu Ma|GIN: Prefer GDAKI by default
+104b2dec|2026-05-11|David Addison|NCCL 2.30.5a2-1
+e429fa28|2026-05-11|Zhenhao He|Call rmaProgress plugin API
+28513855|2026-05-10|Armen Ratner|profiler: replace proxy-based kernel profiler with dedicated thread
+b1fbf156|2026-05-11|Phuong Nguyen|Squash commit for [NCCL-EP] Dispatch and Combine with Expert-sort layout (via S2G NVLINK)
+9ee8085d|2026-05-08|Junyu Ma|RMA: Fix various bugs
+2b407527|2026-05-08|Kamil Iskra|Check if init is available before calling it
+2d89edfc|2026-05-11|David Addison|NCCL 2.30.5a1-1
+a192eacd|2026-05-06|Katie Gioioso|GIN flush: tweaks
+73ca15a2|2026-05-01|Katie Gioioso|gin gdaki flush: switch to index-based get tracking
+f619d4e5|2026-04-30|Katie Gioioso|gin.flush: ensure data visibility of gets In 2.30, gin.get was "experimental" because gin.flush did not guarantee the visibility of all previous gets. Add this visibility check. Instead of modifying the flush logic, we make flush call flushAsync and wait, which already guarantee the visibility of prior puts
+ec9954c0|2026-04-29|Katie Gioioso|gin gdaki: use resource sharing mode in flushAsync and wait
+f4e91281|2026-04-29|Katie Gioioso|optimize flushAsync in cases where get is not used Keep track of whether a get has been issued since the last flush. If no, skip data visibility logic (flushGfd for CPU Proxy, mcst for GDAKI
+0c7f8a8a|2026-05-07|Katie Gioioso|GIN CPU Proxy: pass signal strength from device code to plugin
+6055f463|2026-05-07|Katie Gioioso|Add NCCL_NET_MR_FLAG_SIGNAL_NEVER_RESET In GIN CPU Proxy, indexed signals are never reset. Some plugins may have optimized signal implementations if the signals are never reset. Add this mrFlag as a hint to help plugins know which MRs will be used as indexed signals
+36429661|2026-05-07|Katie Gioioso|GIN: add queryGinProperties to the plugin, error if user requests strong/va signals and they are not supported
+134d9fd0|2026-05-05|David Addison|Fix cross-clique split-share proxy sizing
+ef677086|2026-05-11|Thomas Gillis|topo: add missing rma=0 to process net
+2f37b25a|2026-05-11|David Addison|NCCL 2.30.5a0-1
+02c72f84|2026-05-11|Xiakun Lu|update README to show that only cuda 13 is supported
+63fc2b66|2026-05-11|Xiakun Lu|Merge branch 'v2.30u1' into xiakunl/add_nccl_ep_to_nccl4py
+1dd417c0|2026-05-09|Pak Markthub|Remove unused gdaki_round_up helper
+ef77378d|2026-05-08|Thomas Gillis|topo: fix widenlinks for NIC fusion
+3f29db27|2026-05-09|Phuong Nguyen|Squash commit for [NCCL-EP] Fix memory ordering in dispatch/combine grid barriers
+d5b3d2e0|2026-05-08|Ahsan Pervaiz|nccl_device: parallelize all-contexts barrier fence across (context, peer)
+8f8b37ad|2026-05-07|Ahsan Pervaiz|nccl_device: free-function barrier API + ncclGinAllContexts(comm)
+4b7b57d8|2026-05-07|Ahsan Pervaiz|nccl_device: convert ncclGinFenceLevel to bit-flag enum class
+cfb54dec|2026-05-06|Ahsan Pervaiz|nccl_device: add NCCL_GIN_CONTEXT_ALL sentinel, reserve NCCL_GIN_CONTEXT_ANY
+2b31054c|2026-05-06|Ahsan Pervaiz|nccl_device: default fence=All on barrier sync convenience APIs
+33105d46|2026-05-06|Ahsan Pervaiz|nccl_device: add ncclGinFenceLevel::All for combined Put + Get fence
+4b9ab49a|2026-05-06|Ahsan Pervaiz|nccl_device: implement ncclGinFenceLevel::Get
+3c21c46f|2026-05-06|Ahsan Pervaiz|nccl_device: implement ncclGinFenceLevel::Put
+6a522266|2026-05-06|Ahsan Pervaiz|nccl_device: rename ncclGinFenceLevel::Relaxed to None, keep alias
+c68df9c1|2026-05-07|Artem Y. Polyakov|nccl-ep: Fix `ep_bench` to support large batch sizes in LL mode
+db7ef6e4|2026-05-07|Artem Y. Polyakov|nccl-ep: Fix large batch size failures in LL mode
+9d151510|2026-05-08|Zhenhao He|Squash commit for Batch optimization for RMA CE
+1c8cee19|2026-05-08|Thomas Gillis|topo: remove link widening log
+7a48b26d|2026-05-08|Thomas Gillis|xml: remove spurious logs when pci dev is not an nvml dev
+520d7dd1|2026-05-08|Zhenhao He|Squash commit for Hierarchical zero-sm collective - allgather
+1ae8f8fb|2026-05-08|Junyu Ma|Squash commit for Split RMA plugin from GIN
+ae28b191|2026-05-05|Theofilos Ioannis Manitaras|Create logging subsection in troubleshooting documentation
+ed641f67|2026-05-05|Yanfei Guo|Set CODEOWNER for src/libnccl.map
+7bf4d736|2026-05-05|Yanfei Guo|Stop exposing internal ncclParam* symbols
+61ea6a82|2026-05-07|Zhenhao He|Squash commit for Refactor RMA proxy
+7e15b829|2026-05-07|Stephen Sachs|Squash commit for [GitHub Sync] Ignore system headers in include/header processing
+0ae87199|2026-05-07|Ludwig Schneider|Squash commit for Disable stream creating within graph capture
+d5d3fde0|2026-05-07|Ke Wen|Squash commit for [NCCL EP] Drop cudaStream_t from ncclEpCreateGroup/ncclEpGroupDestroy
+97351aa7|2026-05-05|Aurelien Chartier|Rename comm pair to socket pair
+d9aa5d4c|2026-04-29|Aurelien Chartier|Fix descriptor leak in ncclOsCommPairClose on error
+6cc7ca51|2026-04-29|Aurelien Chartier|Make ncclOsCommPairClose operate on the pair
+084f4d7b|2026-01-09|Aurelien Chartier|Add comm pair abstraction for RAS
+43467c6d|2026-05-07|Roberto Gioiosa|Squash commit for Configurable MAGIC & error handling
+ef75ef64|2026-05-07|Ke Wen|[NCCL EP] Tensor teardown: destroy descriptor before freeing buffer
+82e26b75|2026-05-07|Ke Wen|[NCCL EP] Drop ep_group from ncclEpTensorCreate/Destroy; caller owns buffers
+4247af4c|2026-05-06|Xiakun Lu|Make nccl4py IntEnum naming canonical
+db983008|2026-05-06|Xiakun Lu|nccl4py: expose gin_strong_signals_required on NCCLDevCommRequirements
+ca371798|2026-05-06|Xiakun Lu|nccl4py: convert cybind config to YAML format
+96d07292|2026-05-01|Giuseppe Congiu|cmake: add src/ to the list of include dirs
+c5d0ce2f|2026-05-01|Giuseppe Congiu|coll_reg: set nMaxChannels appropriately to saturate NIC bw
+52f6d00f|2026-03-24|Bharath Ramesh|Add support for asymmetric sizes in ncclCommWindowRegister
+12e4ac3b|2026-05-05|Subhadeep Bhattacharya|[NCCL EP] Use Hidden Dim as template param in HT combine to optimize reduction
+26b37681|2026-05-04|Subhadeep Bhattacharya|[NCCL EP] Remove HT Combine non-JIT fallback
+d8ce3c7a|2026-05-06|Timothy Lo|windows: Fix SHM registration cleanup on comm reinit
+149b4dad|2026-05-05|Katie Gioioso|GIN: remove counter offsets from CPU Proxy; they are unneeded. Fix return value for GIN GPI
+32beac2d|2026-04-30|Katie Gioioso|GIN: add explicit signal semantics
+28211f72|2026-05-05|Xiakun Lu|nccl4py: add NCCL_GIN_TYPE_GPI to NcclGinType
+e7a91713|2026-05-05|Xiakun Lu|nccl4py: convert public enums to pure-Python IntEnum
+81a0adb2|2026-05-04|Subhadeep Bhattacharya|[NCCL EP] Introduce NVCC JIT compilation infrastructure - initial enablement for HT Combine
+7310803b|2026-04-27|Kamil Iskra|Deal with incomplete socket accepts
+8fdd98c9|2025-08-18|yushouqiu|fix #1808: do not retry on bad magic when proxy and ras net accept
+7f6e816e|2026-05-04|Xiaofan Li|contrib: add maintainer sections to sub-path READMEs
+1084d84e|2026-05-04|Xiaofan Li|contrib: add README documenting folder policies
+a12d73a8|2026-04-06|Abhishek Yenpure|net: add aarch64 GDR flush path and harden x86 ordering
+94f8ad64|2026-05-05|Zhenhao He|Fix rma put sequence start with 0 issue
+b46ff25e|2026-05-05|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into v2.30u1
+2463f497|2026-05-04|Artem Y. Polyakov|nccl-ep: Revert unnecessary limitation in `ep_bench`
+9a6a9070|2026-04-24|Viacheslav Bolnykh|Expanded the troubleshooting guide with system-level NCCL troubleshooting
+5980a03a|2026-05-04|Giuseppe Congiu|tma: include cuda/std/ranges if cudart >= 13.1
+190c2a1e|2026-05-04|Giuseppe Congiu|tma: fix build time warning for unused variable
+f574ae82|2026-05-01|Taru Doodi|nvls: Update NVLSTREE channels for registered buffers
+479f0a44|2026-05-04|Zhenhao He|Allow number of rma context to be 0
+68c627d0|2026-05-02|Khaled Hamidouche|Remove a compile time warning when TMA is not available
+be8cef2b|2026-05-03|Artem Y. Polyakov|nccl-ep: Extend and fix kernel-only measurements in ep_bench
+7b75abb2|2026-04-30|Bharath Ramesh|Refactor codepath for elastic buffers
+68524b89|2026-04-24|Akhil Langer|contrib/custom_algos/allreduce: add README
+4e1d7010|2026-04-24|Akhil Langer|contrib/custom_algos/allreduce: add MC AllReduce direct-launch benchmark
+b37ab3a8|2026-04-24|Akhil Langer|contrib/custom_algos/alltoall: update main.cu and README
+821e7fa8|2026-04-28|Subhadeep Bhattacharya|[NCCL EP] Fix error message for HT rail team setup
+2684e236|2026-04-24|Ludwig Schneider|more sophisticated solution that varies size based on required size.
+e1c566bc|2026-04-24|Ludwig Schneider|[NCCL EP] Widen token_rank_mask to uint64_t to support LSA sizes > 8
+9e0885b2|2026-04-23|Ludwig Schneider|[NCCL EP] Fix HT metadata preprocessing to use team-aware rank/node fields
+c96b0a11|2026-04-22|Subhadeep Bhattacharya|[NCCL EP] Introduce ncclTeamRail in HT mode instead of split communicator
+f866d59a|2026-04-23|Giuseppe Congiu|symk: properly guard TMA kernels for arch < sm_100
+64246799|2026-04-01|Giuseppe Congiu|tma: increase AG tile for 256B aligned buffers
+49dfe455|2026-04-01|Giuseppe Congiu|tma: use CCCL memcpy_async_tx API
+a26a9fa9|2026-04-29|Devendar Bureddy|Add IB GRH support
+368696b8|2026-04-30|Timothy Lo|net/topo: add NCCL_NET_MERGE_POLICY for rail-aware NIC fusion
+7ec092af|2026-04-30|Timothy Lo|net: add rail/plane NIC identity and HCA-grouping sort order
+b7c24aaf|2026-04-29|Xiakun Lu|Normalize nccl4py docstrings
+8dd8d2bb|2026-04-29|Katie Gioioso|GIN: save QPs by creating just 1 QP per netIB comm. One comm is created per connection per peer in GDAKI and CPU Proxy, and 1 is created per context in CPU Proxy. The comms created per connection do not need multiple QPs as they only send control data. The comms created per context only ever use the first QP, so the remaining QPs are a bit moot.
+365b2646|2026-04-16|Ludwig Schneider|nccl_ep: Introduce rank-major layout implementation for LL mode
+364a81c3|2026-04-27|Ahsan Pervaiz|nccl4py: update headers and cython for 2.30u1
+d35e2261|2026-04-28|Ahsan Pervaiz|nccl: align ncclParamHandle_t with NCCL opaque-handle convention
+f3588817|2026-04-27|Ahsan Pervaiz|nccl_device: add ncclResourceWindow_vidmem_t typedef for cybind
+899abc72|2026-04-29|Khaled Hamidouche|Squash commit for add GPI bckend for GIN
+b1f8095a|2026-04-17|Ke Wen|[nccl-ep] Remove RECV_EXPERT_COUNTER_HOST tag from API
+e82e0bed|2026-04-29|Theofilos Ioannis Manitaras|Fix GIN and hybrid barrier usage in kernel fusion examples
+ad8a509a|2026-04-29|David Ozog|Squash commit for Add GIN plugin example
+3a706d68|2026-04-29|Ludwig Schneider|nccl_ep: add NCCL_EP_LAYOUT_FLAT, make HT default to flat layout
+fb435094|2026-04-22|Pak Markthub|Skip companion QP and QP group creation when nCounters == 0
+a102a552|2026-04-22|Bharath Ramesh|Add elastic buffer changes to docs
+16a3ac8b|2026-04-28|Timothy Lo|graph/xml: Remove noisy "Attaching PCI node to parent" INFO log
+7b5ee5a2|2026-04-08|Theofilos Ioannis Manitaras|Page-align DMA-BUF size for cuMemGetHandleForAddressRange in net/coll_net
+11d84a86|2026-04-28|Katie Gioioso|Makefile: add comment
+0f61475f|2026-04-23|Nimrod Boker|ep_test: add -e flag for configurable num_experts, fix routing for large expert counts
+a177848b|2026-04-25|Artem Y. Polyakov|nccl-ep: LL - improve Combine/send parallelization
+d174c37a|2026-04-26|Artem Y. Polyakov|nccl-ep: LL -  Improve Dispatch/recv parallelization
+4f436dae|2026-04-28|David Ozog|Add build target for pkg.python_wheel
+4103e952|2026-04-28|Theofilos Ioannis Manitaras|Fix math rendering for kernel fusion examples README
+1b8e6f00|2026-04-27|Yanfei Guo|Squash commit for PARAM: migrate parameters in src/debug.cc to new framework
+bbc3d605|2026-04-27|Mark Santesson|Add docs/userguide
+c4bb67cd|2026-03-30|Theofilos Ioannis Manitaras|Add RMSNorm fused example for device API
+118061af|2026-04-03|Theofilos Ioannis Manitaras|Fixes in device API example docs
+3f0ab993|2026-04-22|Giuseppe Congiu|symk: avoid reduce scatter legacy fallback for 1 GPU/node
+c43db7e5|2026-04-23|Artem Y. Polyakov|nccl-ep: Fix LL token/rank counting
+d6f9ee08|2026-04-16|Kaiming Ouyang|Revert ld.acquire back to ld.relaxed on SM90
+6dd955d2|2026-03-16|Viacheslav Bolnykh|Added hints to warnings and notes around the code
+88caa2c1|2026-04-23|Ludwig Schneider|nccl_ep: zero-init ncclEpGroupConfig_t in ep_test to ensure layout defaults to AUTO
+28336eca|2026-04-23|Phuong Nguyen|Squash commit for [NCCL-EP] Add `ncclEpInitHandle` + caller-owned buffer support
+a2b90fb5|2026-04-23|Akhil Langer|Squash commit for contrib/custom_algos/alltoall: LSA AllToAll sample kernels using NCCL Device API
+0e4ad6b8|2026-04-23|Ludwig Schneider|Squash commit for rank major LL support foundation (no kernel support yet)
+9d25a10a|2026-04-22|Xiakun Lu|update uv.lock
+baa8976f|2026-04-22|Xiakun Lu|nccl4py: bump cuda.core to ~=0.7 and drop IsStreamT/DevicePointerT fallbacks
+5aa9cda3|2026-04-22|Timothy Lo|Squash commit for Suppress WARN messages during PCI topo scan on Linux and Windows
+c1fbb225|2026-04-21|ashafi|ep_bench: make CUPTI dependency optional
+1933fdd6|2026-04-22|Mark Santesson|Merge NCCL 2.30.4-1 release to master
+77f83826|2026-04-22|Ahsan Pervaiz|nccl_device: make public C API header C99-compatible
+f5aa5c48|2026-04-22|Sylvain Jeaugey|Merge branch 'master' into v2.30u1
+f3f5f04f|2026-04-21|Sylvain Jeaugey|NCCL 2.30.4-1
+bf424dfc|2026-04-20|Ahsan Pervaiz|gin: add DescriptorSmem option to flush
+47b33f9d|2026-04-20|Ahsan Pervaiz|Add DescriptorSmem option to flushAsync
+b5ddfef0|2026-04-21|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into v2.30u1
+53fd21a4|2026-04-15|Yanfei Guo|Move NCCL Parameter API to nccl.h
+6ea3fe4e|2026-04-20|Bharath Ramesh|Squash commit for Add elastic buffer support for GIN
+b21782ca|2026-04-16|Ludwig Schneider|Squash commit for [NCCL EP] Make LSA team size range configurable at build time
+515a631a|2026-04-16|Giuseppe Congiu|symk: convert kernel entry barrier semantics to acquire
+c405b1a9|2026-04-15|Ahsan Pervaiz|Remove the nicFused flag while deciding GIN and RMA proxy support
+0056d0ab|2026-04-20|Bharath Ramesh|Squash commit for Add elastic buffer support for GIN
+aa6f79b1|2026-04-17|Timothy Lo|Update WARN to NOWARN to remove extraneous non-fatal warn messages on Linux end from checking each PCI device
+a1b4bfe4|2026-04-14|Subhadeep Bhattacharya|[NCCL EP] Add warp timing support for HT combine
+dfe42c04|2026-04-15|Ke Wen|[nccl-ep] Move num_tokens_for_experts D2H copy to ncclEpHandleGetNumRecvTokens
+49c2af36|2026-04-15|Ke Wen|[nccl-ep] Drop RECV_EXPERT_COUNTER_HOST support from ncclEpUpdateHandle
+354ab57f|2026-04-17|Subhadeep Bhattacharya|[NCCL EP] Use pre-calculated receive token count for cudaMemCpy after HT dispatch
+2679c654|2026-04-15|Ludwig Schneider|reverting to correct (but slower) num_recv_tokens
+eea29346|2026-04-15|Ke Wen|[nccl-ep] Simplify ncclEpUpdateHandle memsets using precomputed block sizes
+e8074da8|2026-03-25|Giuseppe Congiu|env: add logger function to init
+9d6a9073|2026-04-17|Pak Markthub|Bring in GPUNetIO v2.0.2-rc4
+14144242|2026-03-18|Timothy Lo|Add NVML wrapper functions required for Windows topology detection
+0083ac6e|2026-03-23|Timothy Lo|Add Windows-compatible topology discovery to graph layer
+c2e9b004|2026-03-23|Timothy Lo|Port topology discovery into OS abstraction layer for Windows support
+719d37b1|2026-04-15|Katie Gioioso|[NCCL EP] use bitmask to compute dst offset in N2N
+ef8047ae|2026-04-16|Subhadeep Bhattacharya|[NCCL EP] replace IPC handle exchange with NCCL window registrtaion in HT mode
+b550a23c|2026-04-13|Ke Wen|[nccl-ep] Add ncclEpUpdateHandle to rebind topk_idx without reallocating
+b615e121|2026-03-09|Artem Y. Polyakov|nccl_ep: Low-Latency kernel memory footprint optimization
+a59132ea|2026-04-17|Mark Santesson|Merge remote-tracking branch 'origin/master' into v2.30u1
+3a91fb9e|2026-04-14|Ahsan Pervaiz|topo: update topology after creating NCCL vNICs
+78368ad3|2026-03-24|Timothy Lo|Fix Windows proxy service WSAPoll on sparse pollfds
+cb04f023|2026-02-26|Ronald Eytchison|Fix buffer overflow in parseStringList
+6da42208|2026-04-14|Bharath Ramesh|Merge NCCL 2.30.3-1 release to master
+32c51293|2026-04-15|Bharath Ramesh|NCCL 2.30.3-1
+373d6808|2026-04-15|Bharath Ramesh|Remove trailing whitespace
+428f0f20|2026-04-14|Justus Calvin|Workaround for race condition in CE AllToAll and AllGather
+738c2790|2026-04-14|Artem Y. Polyakov|[NCCL EP] Fix typos in the README
+4ea890f4|2026-03-11|Subhadeep Bhattacharya|Fix nccl_ep cmake to generate both shared and static lib
+891aeb9b|2026-04-13|Subhadeep Bhattacharya|[NCCL EP] Fix GIN flush for HT dispatch kernel
+6e440369|2026-04-10|Thomas Gillis|topo: always mark vnics as keep = 0
+b82e2b5e|2026-04-06|Thomas Gillis|topo: enforce consistent channel to NET assignment
+709108e0|2026-03-13|Rami Benayed|Fix .gitignore paths after examples moved to docs/examples
+31cea023|2026-03-13|Rami Benayed|Add example for AllGather using Copy Engine
+fdf50c5e|2026-04-10|Abhilash Kolluri|Add async speed change event
+7edbd404|2026-04-10|Abhilash Kolluri|Use new query speed API at init to query speed
+3970dd71|2026-04-10|Abhilash Kolluri|net: Add new ibverbs API to query speed
+2433df27|2026-04-03|Sirshak Das|Fix example-profiler teardown races in multi-GPU processes
+059bc3a5|2026-04-08|Katie Gioioso|[NCCL EP] dispatch cleanup:  use ncclCoopWarp for the signal
+52a2efcd|2026-04-08|Subhadeep Bhattacharya|[NCCL EP] Change GIN queue depth for HT kernel
+2f11b0e8|2026-04-08|Katie Gioioso|[NCCL EP] dispatch  GIN optimizations
+9e27ec49|2026-04-07|Subhadeep Bhattacharya|[NCCL EP] Introduce NCCL_GIN_RESOURCE_SHARING_CTA for HT dispatch
+0a608a05|2026-04-07|Subhadeep Bhattacharya|[NCCL EP] Change HT default num tokens per chunk to 64
+a69668a6|2026-04-13|Katie Gioioso|gin.flush: fix perf regression by skipping get data visibilty checks.
+6eeca2cf|2026-04-01|Ke Wen|Remove dead code of ht struct
+8551db63|2026-04-11|Bharath Ramesh|NCCL 2.30.2-1
+f2941eb8|2026-04-11|Bharath Ramesh|Remove trailing whitespace
+886e7e93|2026-04-08|Katie Gioioso|disallow worldGinBarrier if railed GIN is initialized
+0974c623|2026-04-08|Pak Markthub|Squash commit for Introduce NCCL_GIN_RESOURCE_SHARING_THREAD and add resource sharing mode support to all GDAKI APIs
+9286c28d|2026-04-09|Timothy Lo|graph,proxy: reduce verbose logging with NCCL_DEBUG=INFO
+4f9a818d|2026-04-10|Ludwig Schneider|Squash commit for Reverting number of send tokens to earlier version
+1ce3bad5|2026-04-10|Sirshak Das|Squash commit for Unlock guard before destroy to adhrere to documentation
+400780d4|2026-04-08|Giuseppe Congiu|tma: fix ptx wrapper bug
+7117bac5|2026-04-08|Katie Gioioso|gin: transition flushAsync to use doca_gpu_dev_verbs_mcst
+c04f00fb|2026-04-08|Katie Gioioso|upgrade doca gpunetio to v2.0.2-rc2. This version adds doca_gpu_dev_verbs_mcst and fixes a bug in 0B gets
+b66dd5ae|2026-04-07|Katie Gioioso|GIN: add comments to explain hidden assumptions
+ebf2276b|2026-04-03|Katie Gioioso|add gin.flushAsync and gin.wait
+41c173a6|2026-04-03|Katie Gioioso|gin.flush CPU Proxy: after issuing a local flush GFD, only wait for local GFD queue to complete
+0d8ca37c|2026-04-09|Yanfei Guo|Squash commit for Refactor NCCL_PARAM infrastructure for code maintainability and consistency
+95e6f0a1|2026-04-08|Aamir Shafi|ep_bench: reuse generateTopkIndicesHT in main() to avoid code duplication
+0b7a7e18|2026-03-25|Aamir Shafi|ep_bench: fix and complete dispatch/combine data validation Fix validation for both LL and HT modes (--validate flag). Dispatch validation: - LL: verify received tokens match expected routing per expert - HT: use recv_topk_idx to identify valid rows in output buffer   (workaround: ncclEpHandleGetNumRecvTokens returns buffer max) Combine validation: - Replace exact BF16 comparison with cosine-similarity metric   (calc_diff) in float64 — tolerates hardware rounding differences - LL threshold: 1e-5, HT threshold: 5e-6 - Random topk_weights via abs(randn) for realistic weighted sums Token fingerprinting: - Encode token IDs as high/low byte pair to stay within BF16's   exact integer range (0-255), supporting up to 65536 tokens
+35b2d8aa|2026-04-01|Giuseppe Congiu|tma: add runtime env variable
+c5ec2914|2026-04-07|Kamil Iskra|Avoid implicit stream synchronization
+39ba6d58|2026-04-08|Zhenhao He|Fix putSignal implicit sync due to pageable mem copy
+3cf99427|2026-04-06|Unmesh Deodhar|Fix loadWorkBatchToShmem 16-byte loads on Windows
+14bf4df7|2026-01-16|Timothy Lo|Add tuner v6 API with getChunkSize callback
+212a227b|2026-04-03|Kaiming Ouyang|Don't fallback to legacy kernel when they are not available
+4eb7897f|2025-12-10|Kaiming Ouyang|Set NOWARN to ncclGetAlgoInfo
+5a1fb3ea|2026-04-06|Pak Markthub|Fix the reliable-db bug when running with cpu-assisted gdaki by bringing in GPUNetIO v2.0.2-rc1
+0ae96e98|2026-03-23|Abhishek Yenpure|net: fix recv sync ordering on C2C platforms when using GDRCopy
+a93ef9a5|2026-04-06|xuesenliang|Squash commit for GitHub PR #2047: Fix: Correct inverted boolean logic in matchSubnet causing incorrect interface selection
+c5047e61|2026-04-06|Katie Gioioso|gin: add compat layer for iflush
+5f3b7aa8|2026-04-03|David Addison|MNNVL: fix ncclCommSplit and singleton handling
+0ef8037e|2026-04-06|Bharath Ramesh|NCCL 2.30.1-1
+8a5fbd2c|2026-04-06|Bharath Ramesh|Remove trailing whitespace
+efbf868e|2026-01-23|Peter-Jan Gootzen|Fix error handling in GIN Proxy
+292ddf00|2026-04-03|Phuong Nguyen|Squash commit for [NCCL-EP] ep_bench.cu to measure kernel time with CUPTI
+cd18924d|2026-04-02|Thomas Gillis|net: disable GDRCopy SYNC if proxy and kernel are not on the same device
+4c250221|2026-04-03|Ludwig Schneider|nccl_ep: cut HYBRIDEP_SWITCH_LSA_TEAM_SIZE at 32
+efcfba2a|2025-06-26|tgillis|proxy: fix datarace for createThreadContext
+dcec1170|2026-04-02|Kamil Iskra|Tweak the compat layer to accommodate non-0 defaults
+e80ce32b|2026-04-02|Sylvain Jeaugey|Add ginTrafficClass to ncclDevCommRequirements
+1afc033e|2026-03-25|Theofilos Ioannis Manitaras|Fix race conditions in all2all GIN/Hybrid examples
+af2e586a|2026-04-01|Junyu Ma|Move CQ polling (ginProgress) to per-context
+37cc2756|2026-04-02|Ludwig Schneider|nccl_ep: remove unused barrierCount from ncclDevCommRequirements
+1b7db5ff|2026-04-02|Ludwig Schneider|nccl_ep: rename NUM_LSA_DOMAINS to NUM_LSA_TEAMS
+d5fc46ab|2026-04-02|Ludwig Schneider|nccl_ep: move barrierCount inside nLsaTeams > 1 guard
+6306979d|2026-04-02|Ludwig Schneider|nccl_ep: fix combine buffer stride to use MAX_SUPPORTED_TOKENS_PER_RANK
+847d2f72|2026-04-02|Ludwig Schneider|nccl_ep: remove MAX_RANKS_PER_NODE, thread LSA_TEAM_SIZE through S2G
+a968b491|2026-04-02|Ludwig Schneider|nccl_ep: add case 3 to HYBRIDEP_SWITCH_NUM_LSA_DOMAINS
+401f441e|2026-04-02|Ludwig Schneider|nccl_ep: fix ep_test rank check to accept multiples of 4
+07a90534|2026-04-02|Ludwig Schneider|nccl_ep: use node-based semantics for HT IPC and internode paths
+697c0428|2026-04-01|Ludwig Schneider|nccl_ep: fix LL commId OOB and ginSignalCount formula
+766e9bd3|2026-04-01|Ludwig Schneider|nccl_ep: fix ep_bench HT num_recv_tokens to use nRanks not num_local_experts
+e9aa0e05|2026-04-01|Ludwig Schneider|nccl_ep: thread LSA_TEAM_SIZE through kernel param structs and free functions
+6e08b26c|2026-04-01|Ludwig Schneider|nccl_ep: fix init_hybridep_internode to use ep_group->lsa_team_size
+4beece14|2026-04-01|Ludwig Schneider|nccl_ep: rename NUM_OF_NODES to NUM_LSA_DOMAINS throughout
+48bae2ed|2026-04-01|Ludwig Schneider|nccl_ep: replace hardcoded num_ranks_per_node=8 in ep_bench with ncclTeamLsa
+bf426d71|2026-04-01|Ludwig Schneider|nccl_ep: query lsa_team_size from NCCL, replace hardcoded 8 in host layer
+3a2b3d19|2026-04-01|Ludwig Schneider|nccl_ep: wire LSA_TEAM_SIZE through hybridep_adapter kernel launch sites
+d7da8d04|2026-04-01|Ludwig Schneider|nccl_ep: add LSA_TEAM_SIZE template param to hybrid_ep and scan kernel
+a8ec7301|2026-04-01|Ludwig Schneider|nccl_ep: add HYBRIDEP_SWITCH_LSA_TEAM_SIZE macro, steps of 4 up to 72
+8f3f0918|2026-04-01|Ludwig Schneider|nccl_ep: refactor SWITCH_RDMA_RANKS to accept pre-divided rdma_ranks
+5d40061a|2026-04-01|Ludwig Schneider|nccl_ep: remove NUM_MAX_NVL_PEERS and NUM_GPUS_PER_NODE_LOW_LATENCY
+a4c6ca5c|2026-04-02|Sirshak Das|Squash commit for Grafana Template for NCCL Inspector
+34929fe8|2026-02-11|Giuseppe Congiu|profiler: unload profiler if it fails to initialize
+e0c3d00f|2026-02-20|Giuseppe Congiu|test: add API test to check gin context ≠ net context
+041284e3|2026-04-02|Katie Gioioso|NCCL EP: add checks for gin support
+ed27dc32|2026-03-23|Giuseppe Congiu|ibverbs: rework code to fallback to default library
+bbbce582|2026-03-09|Sreevatsa Anantharamu|ibverbs: add ibverbs library environment variable
+61ab4b08|2026-04-01|Pak Markthub|Revert "Fix memory registration race by adding mutex lock to guard that section in gin_host_gdaki.cc"
+edc34d72|2026-04-01|Pak Markthub|Revert "Wrap lockMutex with unique_lock in case we encounter an error and forget to unlock"
+cc36cea3|2026-04-01|Pak Markthub|Bring in GPUNetIO v2.0.1-rc1
+04cdb808|2026-04-01|Huanlang Zhang|Squash commit for Fix P2P check for multi-rank per GPU feature
+bdc62c87|2026-03-31|Subhadeep Bhattacharya|fix: explicitly add template keyword for dependent waitInternal/syncInternal calls
+ac95bf17|2026-03-31|Aamir Shafi|ep_bench: fix combine timing and rename recv_tokens
+c72b303f|2026-03-23|Aamir Shafi|ep_bench: add HybridEP-comparable bandwidth reporting for HT mode Add six bandwidth metrics (total/nvl/rdma x send/recv) matching HybridEP's test_hybrid_ep.py methodology for direct performance comparison. Switch HT routing to randperm (uniform distribution) for fair apples-to-apples BW numbers. Changes: - HighThroughputBytes struct: 6 byte metrics with send/recv split - calculateHighThroughputBytes: send-side from topk_idx, recv-side   via deterministic routing simulation (no MPI_Allreduce needed) - printHighThroughputResults: 6-metric BW output with correct   send/recv swap for Combine (experts send what they received) - Randperm routing: std::shuffle full expert list, pick first top_k - Remove dead code: generateGroupedRandomTopkIndicesHT,   computeActualRecvTokens Co-authored-by: Phuong Nguyen <phuonguyen@nvidia.com>
+99c05ff2|2026-03-31|Nimrod Boker|Squash commit for NCCL_EP: improve HT perf, fix bugs
+eec26da7|2026-03-20|Subhadeep Bhattacharya|Temporary fix: enable Clang LLVM IR compilation with CUDA 13.2 and CUDA 13.3
+1aaab96f|2026-03-30|Sirshak Das|Dump Thread join on comm global finalize
+a3328e11|2026-03-30|Katie Gioioso|railed gin bugfix Whether GIN is railed is decided once per comm (and once per gin collComm) at the time of ncclGinConnectOnce. Thus, devComm->ginIsRailed should be set according to whether the collComm is railed, not whether the user requested railed GIN
+a7abe5ff|2026-03-30|Katie Gioioso|symk gin init cleanup symmetric kernels only require railed GIN. In earlier versions, we sometimes initialized full GIN because GIN contexts were not per-DevComm. Now that contexts are independent, we can always initialize railed GIN
+fb4fad50|2026-03-30|Pak Markthub|Wrap lockMutex with unique_lock in case we encounter an error and forget to unlock
+6ad6a120|2026-03-30|Pak Markthub|Fix memory registration race by adding mutex lock to guard that section in gin_host_gdaki.cc
+66b68cc3|2026-03-30|Kamil Iskra|Replace device lambdas with if constexpr
+5c68f565|2026-03-25|Kamil Iskra|Turn a noncritical WARN into an INFO
+02dc33f7|2026-03-25|udeodhar|Fix 64-bit truncation in idivmodFast64 and imodFast64
+765e0bc7|2026-03-24|udeodhar|Replace strncpy with snprintf to fix -Wstringop-truncation warnings
+6f1a286d|2026-03-23|Unmesh Deodhar|Use WIN32_LEAN_AND_MEAN to prevent windows.h from pulling in winsock.h
+ce71376f|2026-03-23|Unmesh Deodhar|Add explicit casts in comm.h and utils.h to fix narrowing warnings
+e68e8e42|2026-03-23|Unmesh Deodhar|Add explicit cast to fix unsigned truncation warning
+012252b0|2026-03-23|Unmesh Deodhar|Narrow scope of accRedOp and packIdx in reduce_copy__impl.h
+0f1cbd02|2026-03-23|Unmesh Deodhar|Replace unary-minus-on-unsigned alignment idioms with bitwise complement
+ea3405f4|2026-03-23|Unmesh Deodhar|Guard tmaSize assignment behind EnableTma constexpr check in symmetric kernels
+cda8cb84|2026-03-23|Unmesh Deodhar|Narrow scope of lane variable in reduceCopy to suppress unused warning
+02e3dc7f|2026-03-23|Unmesh Deodhar|Pass /Zc:preprocessor to cl.exe via nvcc using -Xcompiler on Windows
+386b0f15|2026-03-19|Ahsan Pervaiz|nccl4py: Add tests for freethreading
+7fc9eee8|2026-03-19|Ahsan Pervaiz|nccl4py: Enable freethreading support
+1e8695af|2026-03-25|Bharath Ramesh|NCCL 2.30.0-1
+eec03914|2026-03-24|Bharath Ramesh|Remove trailing whitespace
+cf1116b0|2026-03-24|Bharath Ramesh|Merge remote-tracking branch 'origin/master' into v2.30
+b090b182|2026-03-23|Bharath Ramesh|Add GPU-only multi-segment support in the symmetric registration path for GIN
+8c8a0522|2026-03-23|Katie Gioioso|GIN Proxy GFD: add version, increase size to 128B
+37285e07|2025-12-31|Rami Nudelman|Add port-recovery support
+63882218|2025-12-31|Rami Nudelman|Add support for creating UC QPs
+ffd0a0fb|2025-12-24|Rami Nudelman|Add ability to post recv WQEs after recovery
+a9a6d4cd|2026-03-23|Rami Nudelman|Fix IB resource destruction in case of partial resource creation
+e3bd8618|2026-03-24|Sylvain Jeaugey|Allow RMA to use external plugin
+75b80b3a|2026-02-13|Zhenghang Ren|Add timeout support for GIN barrier sync, LSA barrier sync, and general barrier sync
+dbe4bc84|2026-03-24|David Addison|NCCL 2.30.0a17-1
+a1426de2|2026-03-24|Fancy Fan|Squash commit for Bug Fix: Fix ncclWinGetUserPtr returning ncclInternalError with NULL win when symmetric memory unsupported
+8df9d244|2026-03-20|Katie Gioioso|adds avg operator to non-gin symk reduce scatter kernels
+4f74b541|2026-03-24|Kamil Iskra|Add versioning to ncclDevComm
+e54c70d2|2026-03-23|Katie Gioioso|bugfix: update symk RS avg for half type
+101b6998|2026-03-14|Unmesh Deodhar|Port perf tests
+6105a784|2026-03-23|Xiakun Lu|add back uv pip install -e to make dev
+1ae26a48|2026-03-23|Xiakun Lu|use pytorch 2.10, 2.11 has issue with python 3.13
+78b1fc94|2026-03-19|Xiakun Lu|nccl4py 0.2.0
+b2475b8f|2026-03-23|David Addison|NCCL 2.30.0a16-1
+7416f22c|2026-03-20|Bharath Ramesh|Disallow usage of elastic buffers in the regular collective/RMA path
+60243248|2026-03-20|Pak Markthub|Squash commit for Pmarkthub/v2.30 gpunetio v2.0.0
+56a0c229|2026-02-27|Mark Santesson|NCCL 2.29.7-1
+ebd1e929|2025-12-23|Mark Santesson|NCCL v2.29.2-1 Release
+dbc86fd0|2025-11-10|Mark Santesson|NCCL 2.28.9-1
+ae7aed19|2025-10-17|Mark Santesson|NCCL 2.28.7-1
+f1308997|2025-09-02|Mark Santesson|NCCL 2.28.3-1
+18a07eee|2025-03-20|Thomas Gillis|Add cross data center communications and network topology awareness to NCCL
+f44ac759|2025-03-12|Kamil Iskra|NCCL 2.26.2-1
+68b54236|2024-09-10|Sylvain Jeaugey|2.23.4-1
+e261ecea|2024-09-10|Sylvain Jeaugey|2.23.4-1
+178b6b75|2024-06-11|Sylvain Jeaugey|2.22.3-1
+f3d51667|2023-02-02|Sylvain Jeaugey|2.16.5-1
+28189e2d|2022-11-29|Sylvain Jeaugey|2.16.2-1
+2401f4a9|2022-10-03|John Bachan|Fixes a double-free in the error path of ncclCommInitAll.
+e1d9b273|2022-08-03|Ching-Hsiang Chu|fix NCCL_DEBUG_FILE
+1c7c014c|2022-03-25|Felix Abecassis|Remove unnecessary newline in plugin logging
+44eb40da|2022-03-14|John Bachan|Add pthread_detach()'s for threads we never pthread_join(). Helps reduce diagnostic noise for ThreadSanitizer.
+8cf7325d|2021-11-18|Chris Jones|Perform `busIdToInt64` on the stack.
+5f2f2f67|2021-08-31|John Bachan|Fix to https://github.com/NVIDIA/nccl/issues/560
+ca8485b0|2021-04-26|Sylvain Jeaugey|2.9.8-1
+a783484a|2020-01-29|aokomoriuta|Fix wrong variable name "slice" to "chunk"
+533e3702|2020-03-26|Sylvain Jeaugey|Merge pull request #314 from NVIDIA/v2.6
+b221128e|2020-01-16|Sylvain Jeaugey|2.6.4-1
+ccb12981|2019-08-14|David Addison|Merge branch 'lowintelligence-shm'
+01d18366|2019-08-14|David Addison|Merge branch 'shm' of git://github.com/lowintelligence/nccl into lowintelligence-shm
+37e4f872|2019-06-21|Felix Abecassis|Fix out-of-bounds read in ncclStrToCpuset (#233)
+f93fe9bf|2018-09-24|Sylvain Jeaugey|2.3.5-5
+024d1e26|2017-02-08|Sylvain Jeaugey|Merge pull request #69 from cwhipkey/master
+939b0a42|2016-08-26|Sylvain Jeaugey|Merge pull request #45 from NVIDIA/cw-update-copyright-year
+dfbebe39|2016-03-16|Boris Fomitchev|Delete libnccl1_1.1.1+cuda75_amd64.deb
+85280b5b|2016-03-16|Boris Fomitchev|Delete libnccl-dev_1.1.1+cuda75_amd64.deb
+5554a4c9|2016-02-18|Nathan Luehr|Fixed useRemoteRecv consistency issue.
+94422855|2016-02-11|Nathan Luehr|Fixed buffer overflow in ReduceOrCopy
+caa40b8d|2016-01-21|Nathan Luehr|Libwrap checks for LIB.so.1 if LIB.so not found
+27583533|2016-01-21|Nathan Luehr|Added NCCL error checking to tests.
+fe1a9567|2016-01-21|Nathan Luehr|Enabled support for char type to be unsigned.
+c05312f1|2016-01-20|Sylvain Jeaugey|Moved tests to separate dir and improved MPI test
+59663167|2016-01-20|Nathan Luehr|Added support for more than 8 GPUs.
+130ee246|2016-01-20|Nathan Luehr|Fixed deadlock in back-to-back reduce_scatters.

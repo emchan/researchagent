@@ -1,0 +1,1080 @@
+1719dad93a|2026-11-11|Cristian Garcia|[pallas:docs] Migrate TPU Pipelining, Matmul, and PRNG guides to pl.kernel + emit_pipeline
+bb2271206f|2026-11-09|Cristian Garcia|[pallas:docs] Add TPU tutorial index, navigation, and Chapter 1 (TPUs)
+59649b7da9|2026-11-30|jax authors|Merge pull request #43007 from ROCm:araganes/rocm-skip-topology-fingerprint
+3b95c4152c|2026-11-30|AratiGanesh|[ROCm] Skip the GPU topology fingerprint check in ROCm CI tests
+8d7148124c|2026-11-30|jax authors|Merge pull request #42950 from Intel-tensorflow:agramesh/glibc_2_35
+62ca201ea8|2026-11-30|jax authors|Merge pull request #41971 from Intel-tensorflow:kranipa/oneapi_thunky_support
+1b3477ec0b|2026-11-25|Sergei Lebedev|[pallas:mosaic_gpu] Make `RefUnion` and `ExtractAliasedRef` logical
+68cbfcf362|2026-11-30|jax authors|Merge pull request #42742 from ROCm:rocm-mark-mpi-test
+5dfc6388b2|2026-10-26|kranipa|[OneAPI] Enable Thunky integration
+b5c0ca180b|2026-11-27|ag.ramesh|Update SYSROOT_DIST to glibc_2_35 and oneapi whls to manylinux 2_35.
+5ec6556547|2026-11-24|vfdev-5|Reimplemented `gpu_info` using `jaxlib._gpu_spec`
+fe0c1baed9|2026-11-24|jax authors|Merge pull request #41702 from ROCm:users/gulsumgudukbay/rocm-rpath-trim
+6f27b8dcde|2026-11-24|jax authors|Merge pull request #42843 from ROCm:jax-version-check-fix-for-post-releases
+a6cff8c44d|2026-11-24|Henning Becker|Bump rules_ml_toolchain to c3a715889171
+07b6fb5dff|2026-11-23|jax authors|[jax-buildcop] Cap Bazel --local_test_jobs=32 for Linux arm64 CPU tests.
+e00714158e|2026-11-24|Zahid Iqbal|[ROCm] Allow post-release versions in the JAX version test regex
+5e824f0439|2026-11-23|jax authors|Merge pull request #42735 from ROCm:magaonka/rocm-10.2-ci
+6981256ddf|2026-11-23|magaonka-amd|[ROCm] Switch the pinned ROCm CI legs from 10.1 to 10.2
+2c3f13fdbc|2026-11-19|Quoc Truong CA|Switch Linux Arm64 wheel builds and tests from linux-arm64-t2a-48 to linux-arm64-c4a-48 runners.
+93069316f4|2026-11-19|jax authors|[jax-buildcop] Relax `atol` for 32-bit dtypes in `SparseSolverTest.test_sparse_qr_linear_solver`.
+8698374dc7|2026-11-18|Junwhan Ahn|[IFRT] Rename Client::HostBuffer::on_done to hold.
+58878e0420|2026-11-18|jax authors|[jax-buildcop] Skip multi-GPU CUDA `ragged_collective_test` under passthrough allocators
+ad74e609c5|2026-11-17|jax authors|Merge pull request #42709 from ROCm:bazel-dedicated-runner
+aadcbd5857|2026-11-17|Yash Katariya|Make HiPrim hash and eq include in_aval_flat, in_tree, out_avals_flat, out_tree.
+eacf161d0f|2026-11-17|Pakize Sanal|Move remaining Bazel ROCm test jobs to the dedicated runner
+809352cf7d|2026-11-17|Jake VanderPlas|Add JAX regression test for CPU YNNPACK constant-LHS dot-reduce bug.
+bdf862cf5c|2026-11-05|Vladimir Belitskiy|[Build] Read JAX version from `jax/version.py` in `rocm_wheels_repository` and drop `JAXLIB_VERSION`.
+156a806870|2026-11-16|Junwhan Ahn|Migrate JAX host-buffer holds to std::shared_ptr.
+32e8ad8764|2026-11-16|jax authors|Merge pull request #42668 from ROCm:libcpp-and-cxx20
+39f3118850|2026-11-16|jax authors|[jax-buildcop] Ignore `invalid value` `RuntimeWarning` from `np.heaviside` in `test_heaviside_nan`
+3fd3e323f5|2026-11-16|jax authors|Merge pull request #42552 from ROCm:fix/tests-more-than-8-devices
+a07610730c|2026-11-16|Pakize Sanal|Use static libc++ and C++20 for hermetic ROCm builds
+12de1c4b39|2026-11-16|Vladimir Suvorov|[jax-buildcop] Build ROCm wheels with C++20 and the glibc 2.35 sysroot
+175f26d102|2026-10-16|Gulsum Gudukbay Akbulut|[ROCm] Trim wheel RUNPATH: drop per-family, tarball, cross-Python and other-depth entries
+89a5bc89aa|2026-11-13|jax authors|Merge pull request #42568 from Intel-tensorflow:mraunak/oneapi_manylinux_2_31
+d586245151|2026-11-12|Sean Talts|[XLA:CPU] Lower log and log1p to YNNPACK SIMD bitcode kernels.
+26707ed98f|2026-11-12|mraunak|[oneAPI] Build the oneAPI plugin with the glibc 2.31 sysroot and tag its wheels manylinux_2_31
+70a1e8bb16|2026-11-12|jax authors|[jax-buildcop] [CI] Enable `faulthandler_timeout=300` and `--durations=20` across non-TPU `pytest` CI scripts.
+d6401f6e7b|2026-11-11|magaonka-amd|[ROCm] Fix tests that assume exactly 8 devices
+bbd7366b99|2026-11-11|jax authors|[jax-buildcop] Use `libstdc++` with `linux_glibc_2_35` sysroot under `--config=tsan` in `.bazelrc`
+87648ea819|2026-11-11|Anselm Levskaya|Allow mixed `Auto` meshes in `SearchSorted` and `jnp.histogram`.
+afb7dc80ef|2026-11-10|Vladimir Belitskiy|[Tests] Skip `bfloat16` `testF8E4M3FNDotAlgorithmAccuracy` on CUDA 8.9.
+06390fc5cb|2026-11-10|jax authors|Merge pull request #42419 from Intel-tensorflow:mraunak/C++20_oneapi
+70dca700d2|2026-11-09|mraunak|[oneAPI] Build the oneAPI plugin as C++20 and tag its wheels manylinux_2_35
+31741e4802|2026-11-06|jax authors|[jax-buildcop] Remove workflow-level `permissions: {}` from `bazel_rocm.yml`
+cf35c42032|2026-11-06|jax authors|[jax-buildcop] Pass `--copt=-fgnu-keywords` under `build_cuda_with_clang` in `.bazelrc`
+5c71ef8063|2026-11-06|jax authors|Merge pull request #42366 from ROCm:bazel-presubmit-runner
+ee02c00867|2026-11-05|Vladimir Belitskiy|[CI] Forward `x64` and free-threaded Python flags in `ci/run_bazel_test_rocm_rbe.sh`.
+1caf15a1eb|2026-11-05|Vladimir Belitskiy|[CI] Fix ROCm presubmit fork gating and `actionlint` runner labels.
+1ebe869699|2026-11-05|Pakize Sanal|Run Bazel ROCm presubmit on the dedicated 1-GPU runner
+8f4fa38e13|2026-11-05|Vladimir Belitskiy|[Build] Bump `rules_ml_toolchain` to fix `linux_aarch64` CUDA 12 PJRT builds.
+34a330094b|2026-11-05|jax authors|Merge pull request #41815 from ROCm:magaonka/rocm-10.1-ci
+0bbcabf982|2026-11-05|jax authors|Merge pull request #42294 from ROCm:pelumi/bazel-rocm-volume-mount
+ff4894d738|2026-10-07|magaonka-amd|[ROCm] Switch the pinned ROCm CI legs from 10.0 to 10.1
+1e219730dd|2026-11-04|Vladimir Belitskiy|[Build] Fix CUDA 12 builds across x86_64 and aarch64 with LLVM 22.
+633277da88|2026-11-04|jax authors|[jax-buildcop] Widen CPU float16 ULP bound range to `(4.0, 4.5)` in `HIGHEST`-accuracy `tanh` and `logistic` grad tests
+6fb92f9921|2026-11-04|Vladimir Belitskiy|[Build] Avoid enabling Linux-only `mkl_aarch64_threadpool` on macOS arm64 in `build/build.py`.
+d603f30624|2026-11-03|jax authors|[jax-buildcop] [jax2tf] Relax CPU FFT numerical tolerance in jax2tf_limitations
+c6992a2cb5|2026-11-02|jax authors|Merge pull request #41703 from ROCm:users/gulsumgudukbay/rocmless-pip-ci
+bdb5a0d5d8|2026-11-02|jax authors|Merge pull request #42141 from ROCm:rocm-wheel-local-packaging
+89742e763c|2026-10-30|Anxhelo Xhebraj|[shard_map] Require all collective axes to be present in the input's varying/unreduced/reduced set
+9e6f8cff60|2026-10-30|jax authors|[jax-buildcop] Fix ROCm/oneAPI `static_libcxx` and CUDA 13 `ci_linux_x86_64_cuda13` `.bazelrc` configs
+07316d495e|2026-10-30|Gulsum Gudukbay Akbulut|[ROCm] Build and test the ROCm wheels in the rocmless container with pip-installed TheRock
+41172bdb80|2026-10-29|jax authors|Merge pull request #42067 from ROCm:enable_rbe_compilation_for_jax
+fc453bdb66|2026-10-22|jax authors|Fix DCE and VJP tangent effects for Ref mutations in jax_remat3.
+41b77aff72|2026-10-28|Yurii Topin|Switch from libstdc++ to statically linked libc++
+745e9e3c98|2026-10-27|Peter Hawkins|Add GPU kernels for lgamma and digamma.
+f6b30d431e|2026-10-26|Haibo Huang|[Pallas:TPU] Add pltpu.reinterpret_cast and pltpu.tiled_storage_size.
+90e677a6a4|2026-10-27|Peter Hawkins|Port JAX's GPU sparse and RNN custom calls to typed XLA FFI handlers.
+9165dc14ac|2026-10-26|jax authors|Merge pull request #41986 from ROCm:rocm-exclude-lax-scipy-special-test
+e039ac1ca1|2026-10-26|Pakize Sanal|Exclude lax_scipy_special_functions_test_gpu from ROCm CI
+f73d02f09f|2026-10-23|Matthew Johnson|[hijax] Use FlatTrees in CustomJVPTraced/CustomVJPTraced
+879248cddc|2026-10-23|jax authors|Set `enable_backends = []` on `tpu_splash_attention_kernel_sharded_test`
+f6ae26d417|2026-10-22|jax authors|[XLA:TPU][Megachip][MSA] Let TensorCore MSA place SparseCore VMEM operands
+889ca6a219|2026-10-21|jax authors|Merge pull request #41230 from ROCm:pemeliya/mori-deps-rpath-fixes
+72b2dd70f2|2026-10-20|jax authors|Increase barrier and key-value sync timeout in `WaitBarrierTest` from 1s to 3s.
+ea9a30831d|2026-10-19|Matthew Johnson|[hijax] Use FlatTrees in CustomJVPTraced/CustomVJPTraced wrapper closures
+00c2fae769|2026-10-20|Yash Katariya|Don't assume that `.aval.sharding` is always a NamedSharding in AD code because it can be a HiPspec
+6585ef575e|2026-10-16|Matthew Johnson|[hijax] Give CustomJVPTraced/CustomVJPTraced mirrored builtin-tree types
+068dd18e97|2026-10-19|Vladimir Belitskiy|[CI] Improve TPU `pytest` crash diagnostics and `xdist` worker chip reuse.
+0e0c7874ea|2026-10-17|jax authors|Merge pull request #41331 from ROCm:araganes/rocm-pip-extras
+8ff5d87c8f|2026-10-16|Matthew Johnson|[custom_vjp] pass gradient refs to rules that take accumulators under remat, jit and scan
+c0adb7a835|2026-10-16|Yash Katariya|Make explicit_axes/auto_axes work with HiTypes.
+ca20b9c19b|2026-10-15|Marco Minutoli|[ROCm][Triton] Fix race on the HSACO file in GetModuleImage.
+4f683d4379|2026-10-15|jax authors|Merge pull request #41660 from ROCm:user/mminutoli/triton-shardmap-hang
+5dc13222ef|2026-10-15|Marco Minutoli|[ROCm][Triton] Fix race on the HSACO file in GetModuleImage.
+e38b3a6151|2026-10-15|Matthew Johnson|Use isomorphic tuple-trees instead of `tree_unflatten` for non-value metadata in `hijax`
+e0e8e48f29|2026-10-15|Peter Hawkins|[XLA:CPU] Improve float32 rsqrt precision to 1 ULP on CPU
+40339bd3f7|2026-10-14|jax authors|Merge pull request #41574 from mgoldfarb-nvidia:mgoldfarb/fix-thunky-wheel-packaging
+f1d32dac10|2026-10-14|jax authors|Merge pull request #41341 from ROCm:dev_rocm_mxfp4_recipe
+8885d60984|2026-10-09|Matthew Johnson|[ad] under vjp, stage every higher-order primitive's tangent part as a vjp_node
+a27bd44060|2026-10-12|scxfjiang|Add mxfp4 to `jax.nn.scaled_dot_general` and fix two MX quantizer defects
+347f313a44|2026-10-13|Yash Katariya|Add support for `jax.sharding.reshard` on `HiType`s
+13f95af3ca|2026-10-08|Matthew Johnson|[custom_vjp] error when grad+vmap+custom_vjp may produce wrong gradients
+8497aaa55d|2026-10-13|jax authors|Merge pull request #41508 from ROCm:feature/rocm-dpx-pytest-workers
+0fa7935b7c|2026-10-13|jax authors|Merge pull request #41287 from Intel-tensorflow:kranipa/oneapi_libs_runpath
+87d9d094a3|2026-10-13|jax authors|Merge pull request #41360 from Intel-tensorflow:oneapi-contact-update
+b5132e66e0|2026-10-12|Hyeontaek Lim|Use move-only `absl::AnyInvocable` for `PyHostValue::ConvertFn`
+ade674f395|2026-10-12|magaonka-amd|[ROCm] Scale pytest workers by compute partition mode
+60a9811fcc|2026-09-28|Matthew Johnson|[remat] don't DCE an effectful remat with no used inputs or outputs
+c2b827712b|2026-10-08|Matthew Johnson|[hijax] export batching helpers in `jax.experimental.hijax`
+e094be77ed|2026-10-05|kranipa|Add wheel-relative oneAPI runtime library RUNPATHs
+fa85dddda8|2026-10-07|Robison, Clayne B|Update oneAPI contact info and pypi READMEs.
+d0fe4ba429|2026-10-07|jax authors|Merge pull request #40542 from Intel-tensorflow:kranipa/oneapi_linalg_kernels
+feea939716|2026-10-07|Arati|Add jax[rocm] extras that install ROCm from AMD's package index
+84ce470ed6|2026-10-02|Pavel Emeliyanenko|added rocm sysdeps rpath needed for MORI deps, squashed commits
+3d87ca7bf1|2026-10-06|jax authors|Merge pull request #41233 from ROCm:cph-upstream-use-new-rbe-cluster
+7f5310fe0f|2026-10-06|jax authors|Merge pull request #41305 from ROCm:users/gulsumgudukbay/thunky-rocm
+08ebdf8849|2026-10-06|jax authors|Merge pull request #41310 from ROCm:switch_to_newest_rules_ml_toolchain_rocm_library
+6c7cb1b14f|2026-10-06|Alexandros Theodoridis|Switch to rocm_library from rules_ml_toolchain
+5dca6dd660|2026-10-05|Gulsum Gudukbay Akbulut|[ROCm] Enable thunky on ROCm
+a34d997fa7|2026-10-05|Yash Katariya|Run DCE on Hi-jaxprs during lowering to lojax. This is similar to how we run DCE before lowering to stableHLO.
+0482de0bff|2026-10-02|Charles Hofer|Switch to new RBE cluster for ROCm Bazel tests
+d0571520ba|2026-10-02|Matthew Johnson|[hijax] make jax.vjp and HiPrim vjp rules interchangeable
+013726ad6f|2026-10-02|jax authors|Merge pull request #41191 from Intel-tensorflow:minigoel/oneapi_distributed_visible_devices
+9d8ae3f122|2026-10-02|jax authors|Merge pull request #41082 from Intel-tensorflow:bhavanis/update-docs
+6075917de9|2026-10-02|jax authors|Merge pull request #41170 from Intel-tensorflow:minigoel/oneapi_ci_multigpu_testfix
+85e3c0b5ef|2026-10-01|Darren Wu|[JAX:Pallas] Guard against Literal in `_jaxpr_has_unbatchable_dataflow`.
+5e71363f40|2026-10-01|jax authors|Merge pull request #41187 from ROCm:users/gulsumgudukbay/drop-gfx1250-strict
+67788c4b41|2026-10-01|minigoel|[oneapi] Fix oneAPI CI GPU pinning and serialize multi-accelerator bazel tests
+9e83f0745f|2026-10-01|minigoel|[oneapi] Set jax_oneapi_visible_devices in jax.distributed.initialize
+3104fab556|2026-10-01|Gulsum Gudukbay Akbulut|[ROCm] Drop gfx1250-strict from the default ROCm targets
+7e16149629|2026-09-30|jax authors|Merge pull request #40877 from ROCm:zahiqbal/gfx1250-targets
+91f8ad6fcc|2026-06-17|Yurii Topin|Use rules_ml_toolchain for Linux x86_64 -> macOS aarch64 cross compilation
+1167501fdd|2026-09-29|Matthew Johnson|Avoid unflattening None during side-effect pytree traversals.
+7febec7886|2026-09-29|Bhavani Subramanian|Update installation instructions for Intel GPUs.
+7e5f755267|2026-09-28|Matthew Johnson|[state] DCE writes to Refs that are never read
+4cbf5f36af|2026-09-28|Benjamin Chetioui|[Pallas/Mosaic GPU] Add float64 support to warp-level `mma` (`mma.sync`).
+fa8a2eed0e|2026-09-28|Ilya Tikhonovskiy|[XLA:GPU] Relax assertion tolerance in Pallas GPU ops test.
+dbbb105247|2026-09-27|Pratik Gandhi|docs: fix 12 dead links
+4095a7e7d1|2026-09-25|jax authors|Merge pull request #40300 from Intel-tensorflow:oneapi_plugin_solver3
+ef487c4153|2026-09-25|Peter Hawkins|Fix Windows frexp exponent normalization, TPU 7x chip count, and guard recent SparseCore tests.
+10319a242b|2026-09-23|Matthew Johnson|[hijax] pretty-print HiPrim eqns as `Name[k=v ...]`
+b1f633f6a4|2026-09-24|Bhatu|Dynamically derive TPU process count and bounds in multiprocess tests
+f5f9d64570|2026-09-24|jax authors|Merge pull request #40354 from Intel-tensorflow:kranipa/oneapi_skip_tests
+d0f64a3f0a|2026-09-24|jax authors|Merge pull request #40347 from Intel-tensorflow:kranipa/oneapi_scaled_matmul_lowering
+246a66bcbf|2026-09-24|jax authors|Merge pull request #40353 from Intel-tensorflow:kranipa/oneapi_bazel_gpu_test_support
+03dc7c6ee2|2026-09-24|jax authors|Merge pull request #40348 from Intel-tensorflow:kranipa/oneapi_ffi_tests
+5e19c83066|2026-09-23|jax authors|Dynamically derive TPU process count and bounds in multiprocess tests
+282c7ee783|2026-09-23|Bhatu|Dynamically derive TPU process count and bounds in multiprocess tests
+0f292139f3|2026-09-23|jax authors|Merge pull request #40859 from ROCm:users/gulsumgudukbay/rocm-hermetic-toolchain-version
+310e6e7fd7|2026-08-21|minigoel|[oneapi] Implement OneAPI solver tridiagonal (sytrd/hetrd) and symmetric rank-k (syrk) kernels
+6142c65331|2026-09-22|Peter Hawkins|Increase the minimum x86-64 CPU requirement to Intel Haswell.
+fdbebb4ef1|2026-09-22|Gulsum Gudukbay Akbulut|[ROCm] Build with the pinned ROCm, not rules_ml_toolchain's test-only one
+7debb1a651|2026-09-08|kranipa|OneAPI Linalg Kernels
+96097ae431|2026-09-23|Zahid Iqbal|[ROCM] Added gfx1250 and gfx1250-strict targets
+2898ac407b|2026-09-21|Matthew Johnson|[remat3] de-defunctionalize remat policies
+1297a9dc5c|2026-09-21|jax authors|Merge pull request #40844 from ROCm:cleanup/rocm-trim-stale-test-skips
+f8a179f7b9|2026-09-21|jax authors|Merge pull request #39846 from ROCm:feature/rocm10-enable-gated-tests
+759f75bf78|2026-09-21|jax authors|Merge pull request #39848 from ROCm:ci_reenable_pallas_tests
+a11d6bf8ce|2026-09-21|magaonka-amd|[ROCm] Trim ROCm skip debt: enable two stale skips
+ecaee84bec|2026-09-18|jax authors|Merge pull request #40784 from ROCm:user/mminutoli/disable-rocm-latest-on-release
+b7ab9325a6|2026-09-18|Marco Minutoli|[ROCm] Skip the TheRock pre-release CI legs on release runs
+bc2ec3598c|2026-08-26|Jian Li|[ROCm] Enable previously skipped pallas tests on gfx950
+d0945e6b0e|2026-09-13|magaonka-amd|[ROCm] Remove stale ROCm skips from the unit tests
+0ccb672593|2026-09-01|kranipa|OneAPI GPU plugin bazel test dependencies
+73b3c04902|2026-09-17|jax authors|Merge pull request #40693 from Intel-tensorflow:mraunak/mkl_def_toolchain_update
+8004438e8a|2026-09-15|mraunak|Add libmkl_def.so to the oneAPI runtime library preload list and update toolchain dependency to use revision https://github.com/google-ml-infra/rules_ml_toolchain/commit/c0eb2743b7b12b2bbcf0e1888e26d36ba6b093de
+277ee968ea|2026-09-15|jax authors|Merge pull request #40700 from ROCm:fix/reducer-initial-f16-tolerance
+d42ad91052|2026-09-15|jax authors|Merge pull request #40509 from PhilHippo:docs-pytree-aux-data
+4591efc451|2026-09-14|jax authors|Merge pull request #40650 from magaonka-amd:lru-cache-avoid-pwd-lookup
+98f33a5101|2026-09-14|Matthew Johnson|implement custom_root as a HiJAX primitive with deferred derivatives
+f2587f7950|2026-09-13|magaonka-amd|Avoid pwd lookups when sizing compilation cache entries
+3c27b2a2fc|2026-09-10|jax authors|Merge pull request #40427 from ROCm:feature/rocm-enable-bazel-tests
+2992e0b2a5|2026-09-10|jax authors|Merge pull request #40408 from ROCm:user/mminutoli/ci-share-artifact-tag-flags
+185489e52f|2026-09-10|Marco Minutoli|[ROCm] Build and stamp the complete ROCm wheel set in CI
+c17ef80a9c|2026-09-03|magaonka-amd|[ROCm] Add more tests and flows on ROCm CI
+3c90ed0625|2026-09-08|jax authors|Merge pull request #40543 from Intel-tensorflow:kranipa/oneapi_plugin_solver4
+c2c35a3238|2026-09-08|kranipa|Add OneAPI Solver getrf, syevd, heevd, and gesvd Kernels
+7d3d882c8c|2026-09-02|jax authors|Merge pull request #40389 from ROCm:fix/rocm-multidim-real-fft-twiddle-cache
+3662a88a48|2026-09-02|jax authors|Merge pull request #40370 from ROCm:user/mminutoli/drop_seccomp_unconfined_upstream
+9034a8a29d|2026-09-01|magaonka-amd|[ROCm] Work around a rocFFT twiddle cache bug in multi-dimensional real FFTs
+fc52bcfa4f|2026-09-01|Gabriel Castro|[Mosaic GPU] Emit a constant multicast mask for (2, 1, 1) collective commit arrivals
+3fb51883aa|2026-09-01|Marco Minutoli|[ROCm] Drop --security-opt seccomp=unconfined from the ROCm CI containers
+bc545da280|2026-09-01|jax authors|Merge pull request #40304 from ROCm:user/mminutoli/add_py315_rocm_ci
+8680643610|2026-09-01|kranipa|OneAPI skip tests and psend lowering.
+2bcbf02bd1|2026-09-01|kranipa|Update tests/ffi_test.py to support oneapi custom kernel tests Extends FFI tests to cover OneAPI getrf and geqrf custom kernel targets. Adds OneAPI dispatch, batch-partitionable target registration, and platform-specific lowering.
+131db2506b|2026-09-01|kranipa|Add OneAPI scaled_matmul_p lowering. OneAPI reuses the ROCm composite lowering, which XLA expands to standard HLO until OneAPI `scaled-dot` support is added.
+3b3bebe4d8|2026-08-31|Vladimir Belitskiy|Use portserver for locally-run multiprocess CPU tests.
+fdb49cff2a|2026-08-31|Sevin F. Varoglu|[jaxlib] Ship FFI extension headers (collectives, record) in the wheel
+2bb7232728|2026-08-29|Gabriel Castro|[Mosaic GPU] Restrict collective commit arrivals to a minormost cluster dimension of size 2
+351564d466|2026-08-28|Marco Minutoli|[ROCm] Add Python 3.15 to the ROCm CI matrices
+a1674c5bbe|2026-08-27|Gabriel Castro|[Mosaic GPU] Support collective tcgen05.commit arrivals in multidimensional clusters
+c33b9275c9|2026-08-27|jax authors|Merge pull request #40000 from Intel-tensorflow:oneapi_plugin_solver2
+1e1c6a8fc0|2026-08-26|jax authors|Merge pull request #40215 from ROCm:users/gulsumgudukbay/deprecate-rocm-smi-cli-upstream
+25bb394220|2026-08-26|jax authors|Merge pull request #40173 from magaonka-amd:rocm/ci-switch-to-rocm-10.0
+38c96c06a2|2026-08-26|jax authors|Merge pull request #40225 from ROCm:cph-switch-pool
+dd248ce9a1|2026-08-24|magaonka-amd|[ROCm] Switch the pinned ROCm CI legs from 7.14 to 10.0
+5379d003bd|2026-08-26|Charles Hofer|Switch ROCm RBE to linux_x64_gpu_do_gfx950 pool
+020a61ab34|2026-08-25|gulsumgudukbay|[ROCm] Replace rocm-smi with amd-smi in CI diagnostics
+f4f89eab63|2026-08-25|jax authors|Merge pull request #40186 from Intel-tensorflow:kranipa/oneapi_hybrid_kernels
+4d68253f26|2026-08-24|kranipa|Add OneAPI Hybrid Kernels
+23bd865825|2026-08-24|jax authors|Merge pull request #40076 from ROCm:fix-rocm-pypi-version-metadata
+01ea876ccb|2026-08-20|Matthew Johnson|[custom_vjp3] fix tracer leak in custom_vjp3 remat rule
+6f37a7008f|2026-08-24|Dirk Hornung|Upgrade cuDNN version to 9.10.
+d56fa6aef7|2026-08-23|Peter Hawkins|Remove dynamic discovery of unknown rocm wheels.
+2fe0e2b245|2026-08-23|hbahk|Lower multi-dimensional IRFFT on GPU to a single C2R transform again.
+00e27d704e|2026-08-21|Yash Katariya|[No functional change] Delete VJPHiPrimitive and replace with HiPrim. This is a simple replace.
+4fe874bff3|2026-08-20|Yash Katariya|Rename `VJPHiPrimitive` to `HiPrim` but keep `VJPHiPrimitive` as an alias
+c90c2451fd|2026-08-20|Yash Katariya|Migrate all usages of HiPrimitive to VJPHiPrimitive and delete HiPrimitive
+019717d44b|2026-08-20|jax authors|Merge pull request #40098 from ROCm:rocm-drop-upload-test-artifacts
+9b85161cbd|2026-08-20|jax authors|Merge pull request #40097 from ROCm:fix/pallas-io-aliasing-test-size-rocm
+a1ed2bcddc|2026-08-20|Michael Goldfarb|PR #40006: [shape_poly] Add symbolic_dim_bounds API
+cc4c22439f|2026-08-19|Pakize Sanal|Remove upload-test-artifacts from ROCm workflows
+4ebf293728|2026-08-18|Gulsum Gudukbay Akbulut|[ROCm] Take the wheel metadata ROCm version from the build config
+d572293b58|2026-08-19|magaonka-amd|[ROCm] Reduce pallas input/output aliasing test size on ROCm
+2f420124f5|2026-08-19|jax authors|Merge pull request #39974 from ROCm:fix/hijax-einsum-tf32-inputs
+74b00ca0af|2026-08-19|magaonka-amd|[ROCm] Pin test_vmap_ellipsis to highest matmul precision
+eca7a3e0c5|2026-08-19|jax authors|Merge pull request #40029 from magaonka-amd:rocm-ci-bazel-test-jax-base-image
+75e3d63235|2026-08-19|jax authors|Merge pull request #39970 from magaonka-amd:cleanup/rocm-ci-job-naming-n-tracks
+868f6cb2e2|2026-08-18|jax authors|Merge pull request #39851 from Intel-tensorflow:kranipa/oneapi_export_test
+afc6dbe6c9|2026-08-18|jax authors|Merge pull request #39853 from Intel-tensorflow:kranipa/device_test_oneapi
+f5b715396c|2026-08-14|minigoel|[oneapi] Implement OneAPI solver QR kernels (geqrf, orgqr/ungqr, ormqr/unmqr)
+8221ff4e0c|2026-08-13|magaonka|[ROCm] Name ROCm CI jobs after the ROCm release they test
+b1ef009975|2026-08-18|jax authors|Merge pull request #40054 from mgoldfarb-nvidia:mgoldfarb/fix-symbolic-product-bounds
+45962b55c1|2026-08-17|Olli Lupton|PR #40041: Avoid quadratic tracing behaviour
+8c2c391de8|2026-08-06|magaonka-amd|[ROCm] Run the Bazel ROCm tests in the jax-base image
+1e61f998e1|2026-08-15|jax authors|Merge pull request #40001 from ROCm:fix-rocm-wheel-summary-upstream
+6c26377d3f|2026-08-14|Gulsum Gudukbay Akbulut|[ROCm] Fix ROCm version in plugin wheel metadata
+7a7295e621|2026-08-10|kranipa|Enable oneapi platform export tests
+7429038878|2026-08-13|Peter Hawkins|[Mosaic GPU] Only use lib.cuda_path for MOSAIC_GPU_CUDA_ROOT if it contains nvdisasm.
+4fa096c614|2026-08-13|Alex Y. Chan|[Pallas][Triton] Handle unnamed NVIDIA device in GpuInfo
+19e947d9c3|2026-08-13|jax authors|Merge pull request #39872 from ROCm:draganm/rocm_wheel_deps
+86a4b01c60|2026-08-13|jax authors|Merge pull request #38803 from ROCm:rocm-expand-target-arch-set
+29c4ce3c52|2026-08-12|Gulsum Gudukbay Akbulut|PR #39850: [ROCm] Split the multi-accelerator tests into their own script
+7ad391e65c|2026-08-12|Yash Katariya|Get rid of DceSink as a VJPHiPrimitive because in `expand` when `prevent_mlir_dce` is False, we still need a dce_sink lojax primitive so that we don't return an empty tuple and allow JAX level DCE to get rid of dce_sink.
+aeff4e4bf5|2026-08-11|Peter Hawkins|Switch to bzlmod by default.
+4b315c971a|2026-08-11|Yash Katariya|Make dce_sink a VJPHiPrimitive so that it works with sharding
+5a55d3037a|2026-08-11|jax authors|Merge pull request #39606 from Intel-tensorflow:oneapi_callback_support
+d46fcd960d|2026-08-11|jax authors|Merge pull request #39765 from ROCm:drop-rocm-sdk-path-block-upstream
+90eac75fca|2026-08-11|Adrian Kuegel|Fix ASan memory leak in PJRT custom call handler registration
+1f3308d06b|2026-07-31|kranipa|add python and buffer callback support for oneapi
+f43a4ad6f7|2026-08-10|Dragan Mladjenovic|[ROCm] Automatically collect rocm libraries needed to run the rocm wheels under test
+2348629db2|2026-08-10|jax authors|Merge pull request #39011 from Intel-tensorflow:oneapi_prng
+afc0e472c0|2026-07-08|minigoel|Add OneAPI ThreeFry2x32 prng kernel
+5b22775a61|2026-08-10|jax authors|Merge pull request #39303 from Intel-tensorflow:oneapi_buffer_donation
+3dd4d90316|2026-08-10|kranipa|Extend JAX’s GPU platform compatibility shim to OneAPI devices.
+3fb19b7aef|2026-07-19|kranipa|add oneapi to the list of _platform_with_donation
+c3b5f85520|2026-08-07|jax authors|Merge pull request #39639 from Intel-tensorflow:oneapi_plugin_solver1
+d7774fe0de|2026-08-05|jax authors|Merge pull request #39761 from Intel-tensorflow:fix-oneapi-pjrt-build-deps
+b84f1c273b|2026-08-05|Abolfazl Shahbazi|[oneAPI] Fix jax_oneapi_pjrt build failure due to missing @triton/intel deps
+1efa76ce1d|2026-08-05|gulsumgudukbay|[ROCm] Drop the rocm-sdk PATH block from run_pytest_rocm.sh
+0ece532724|2026-08-05|jax authors|Merge pull request #39698 from ROCm:ci/therock-latest-rocm10
+ea9b358eda|2026-08-05|Kanglan Tang|Disable ARM64 NEON FP8 in JAX Aarch64 CI
+ec63079d21|2026-08-05|Vladimir Belitskiy|Update XLA dependency to use revision http://github.com/openxla/xla/commit/0336078b7de0eacaa4d0d3268b65833102d70b13.
+a40e8dcbe5|2026-08-04|jax authors|Merge pull request #39285 from Intel-tensorflow:ashahba/oneapi-test-scripts
+d4c6be32b2|2026-08-03|magaonka-amd|[ROCm] Point TheRock latest nightly CI at ROCm 10 wheels
+58d4536f39|2026-07-17|Abolfazl Shahbazi|ci: Add OneAPI CI test scripts and infrastructure
+3ba417533f|2026-08-03|Benjamin Chetioui|[Pallas TPU] Expose accumulator references to be used with explicit MXU APIs.
+965efd9f20|2026-08-03|jax authors|Merge pull request #39655 from ashahba:fix/oneapi-workflow-permissions-it
+523c475753|2026-08-01|Abolfazl Shahbazi|[oneAPI] Fix startup_failure by removing permissions escalation in called workflow
+ef3c90cdcc|2026-07-31|minigoel|Add OneAPI solver foundation and Cholesky (potrf) kernel
+1efaf0879c|2026-08-03|jax authors|Merge pull request #39632 from magaonka-amd:cleanup/remove-legacy-rocm-post-merge-ci
+c7b292fb46|2026-07-31|jax authors|Merge pull request #39480 from Intel-tensorflow:mraunak/presubmit_oneapi
+4d39679bde|2026-07-31|jax authors|Merge pull request #39634 from ROCm:rocm-plugin-discovery-by-major
+2a91dff99e|2026-07-31|gulsumgudukbay|[ROCm] Find ROCm plugin packages by major version
+8332d4f302|2026-07-31|magaonka|[ROCm] Remove the legacy ROCm GPU Post-Merge Check workflow
+faaba02731|2026-07-31|jax authors|Merge pull request #38810 from ROCm:add-therock-latest-ci
+c5cce7f46f|2026-07-31|jax authors|Merge pull request #39616 from ROCm:add_missing_wheel_deps
+95da8946fd|2026-07-29|jax authors|Merge pull request #39550 from ROCm:build-rocm-artifacts-cpu
+3c16517129|2026-07-29|Peter Hawkins|Add more presubmit TPU tests.
+5893b011c9|2026-07-29|Pakize Sanal|Build ROCm artifacts on CPU runners
+299c9023c2|2026-07-29|jax authors|Merge pull request #39220 from ROCm:add_rocm_deps_to_plugin_wheels
+b0eb8fe080|2026-07-28|Marco Minutoli|[ROCm] Add TheRock 7.14.0 (continuous) and 7.14.0/latest (nightly) to CI workflows
+6079305317|2026-07-27|Anselm Levskaya|Delete unused custom pipelining APIs from Pallas in JAX.
+018b469009|2026-07-27|mraunak|Add oneAPI-Presubmit
+b00b9784ea|2026-07-27|jax authors|Merge pull request #39282 from Intel-tensorflow:mraunak/presubmit_oneapi
+6174880232|2026-07-24|jax authors|Merge pull request #39424 from ROCm:switch_to_latest_xla
+e8a2ce0822|2026-07-23|Brian Wieder|[JAX] Adjusting mesh for allowing 2 cores per chip on V5
+d16e1ff644|2026-07-23|jax authors|Merge pull request #39400 from ROCm:reduce-rbe-jobs
+89494fbb8f|2026-07-23|magaonka|[ROCm] Reduce ROCm RBE test parallelism from 50 to 32 jobs
+c4e4e5807b|2026-07-21|Sergei Lebedev|[triton] Fixed a few bugs in the ROCm implementation of `get_arch_details`
+a29b019655|2026-07-14|Matthew Johnson|[vjp3] add a way to log data out of the backward pass
+e7d6415f87|2026-07-17|mraunak|Update build_oneapi_artifacts.sh
+3367ea407f|2026-07-17|mraunak|Create build_oneapi_artifacts.yml
+c8ca60ac38|2026-07-17|mraunak|Create bazel_oneapi_presubmit.yml
+141e174010|2026-07-16|Peter Hawkins|Don't trigger the continuous rocm builds from PRs.
+db11ff0126|2026-07-16|jax authors|Merge pull request #39222 from ROCm:fix/triton-gpu-info-arch-collision
+0aad96ff9a|2026-07-16|magaonka-amd|[pallas:triton] Use a gfx abstract device_kind directly as the arch
+53fb5cf94f|2026-07-15|jax authors|Merge pull request #38765 from Intel-tensorflow:oneapi_dlpack
+7936fdfe68|2026-07-15|jax authors|Merge pull request #38815 from Intel-tensorflow:mraunak/hermetic_exec
+b6da5823dd|2026-07-14|jax authors|Merge pull request #39038 from magaonka-amd:magaonka/pallas-rocm-freeform-arch
+32fcb3c42b|2026-07-14|jax authors|Merge pull request #39128 from jberchtold-nvidia:jberchtold/fix-gspmd-no-rules-error-message
+3147de5228|2026-07-14|Vladimir Belitskiy|[CI] Parameterize the wheel tests continuous workflow for ease of use/debugging.
+4d53faf89a|2026-07-14|jax authors|Expand copyright check to include shell scripts and CMake files.
+c1d368182d|2026-07-09|magaonka-amd|[pallas:triton] Resolve ROCm gfx arch from the device ISA
+4192022b5a|2026-06-25|kranipa|Add dlpack support for OneAPI
+6dcdbac9d3|2026-07-13|Jeremy Berchtold|Improve missing GSPMD rule error
+64392b5751|2026-07-13|jax authors|Merge pull request #39074 from ROCm:rocm-skip-fsd-att-fwd-tests
+203c388505|2026-07-13|jax authors|Add GitHub Actions workflow to check for license headers.
+1fc13e7fc1|2026-07-10|jax authors|Merge pull request #37475 from ROCm:rocm-move-ci-32bit
+e015e5dc80|2026-07-10|jax authors|Merge pull request #38490 from magaonka-amd:magaonka/jax-address-allocator
+e76d682d4f|2026-07-10|tsrw2048|[ROCm][Pallas] Skip fused attention fwd tests that exceed device resources.
+25b86fb4b4|2026-07-10|jax authors|Merge pull request #38884 from ROCm:switch_to_newest_rules_ml_toolchain
+28493b20d4|2026-07-07|jax authors|Merge pull request #38134 from Intel-tensorflow:oneapi_sycl_runtime
+d88a1a57d9|2026-07-07|jax authors|Merge pull request #38808 from ROCm:rocm-blocking-gate-v2
+bd7ce3d8eb|2026-06-29|kranipa|Add OneAPI GPU SYCL runtime. Adds Memcpy and other functions which are mapped to vendor.h
+08f25e4094|2026-07-06|jax authors|Merge pull request #38950 from magaonka-amd:fix-pgle-test-fdo-profile-count
+1336c36027|2026-07-06|jax authors|Merge pull request #38862 from magaonka-amd:fix/skip-rocm-infra-flaky-tests
+7bf9fbabec|2026-07-06|jax authors|Merge pull request #38824 from magaonka-amd:fix/rocm-dlpack-pinned-host
+39aaccaba4|2026-07-06|jax authors|Merge pull request #38493 from magaonka-amd:magaonka/rocm-pytest-address-loadfile
+7d77f11aef|2026-06-30|Marco Minutoli|[ROCm] Add blocking PR gate with a single test
+3783c11fe7|2026-07-06|jax authors|Merge pull request #38883 from ROCm:anurmukh/rocm-pallas-triton-gpu-info
+0f1510cf65|2026-07-01|Aleksei Nurmukhametov|[Pallas][Triton] Add AMD Instinct GPU support to gpu_info
+f8017a6838|2026-07-02|Matthew Johnson|[hijax] add hijax custom-derivatives doc, helpers for rules
+8333e19e3c|2026-06-30|mraunak|[oneAPI] Enable Hermetic Runtime Loading for JAX oneAPI Wheels
+f6ad3af847|2026-06-29|magaonka-amd|[ROCm] Skip flaky approx_top_k and Welch tests on ROCm
+5ff063cf84|2026-06-27|magaonka|[ROCm] Preserve pinned_host memory kind across DLPack round-trip
+526a94c2fe|2026-06-26|jax authors|Merge pull request #38663 from ROCm:jd/upstream-rocm-install-docs
+02144fb1f1|2026-06-26|tsrw2048|[ROCm] Add expanded target arch set for ROCm to rocm.bazelrc.
+ede818c9db|2026-05-07|tsrw2048|[ROCm] Move ROCm Bazel presubmit workflow to 32-bit mode.
+9b6874aeeb|2026-06-25|jax authors|Merge pull request #38587 from Intel-tensorflow:ashahba/rename-oneapi-whl
+0a051452ca|2026-06-24|Abolfazl Shahbazi|[oneapi] Remove version suffix from OneAPI wheel names
+fdd9e032e0|2026-06-15|magaonka|[ROCm] CI: use address allocator for pytest
+a6e29f5e56|2026-06-23|Jehandad Khan|Consolidate AMD GPU (ROCm) installation documentation
+0ae5151c7e|2026-06-22|jax authors|Merge pull request #38666 from ROCm:update-rocm-runner-labels-2
+20eafd5afa|2026-06-22|Pakize Sanal|Update ROCm runner labels to new labels
+59ecef9003|2026-06-22|magaonka|[ROCm] Allow XLA_PYTHON_CLIENT_ALLOCATOR=address
+305df9b688|2026-06-18|Adrian Kuegel|Try to resolve test failure on ROCM.
+3815e4ea55|2026-06-15|Peter Hawkins|Add a workaround for linux aarch64 python 3.14t pytest builds.
+8befb14c26|2026-06-15|jax authors|Merge pull request #38212 from Intel-tensorflow:oneapi_test_utils
+ccb76bb20c|2026-06-15|jax authors|Merge pull request #38478 from magaonka-amd:magaonka/skip-conv-batching-miopen
+00b8c5dbf0|2026-06-05|kranipa|add test utilities functions for oneapi
+a49224b6fc|2026-06-15|magaonka|[ROCm] Skip testConvGeneralDilated due to XLA/MIOpen boundary bug
+2951d46356|2026-06-15|Peter Hawkins|Add a workaround for linux aarch64 python 3.14t pytest builds.
+5a61b04314|2026-06-12|Peter Hawkins|Clean up GitHub Actions job names for presubmits.
+e28806b4e8|2026-06-11|jax authors|Merge pull request #38276 from ROCm:therock-rpath-upstream
+0dfebd20cb|2026-06-10|jax authors|Merge pull request #38372 from ROCm:fix/pallas-fused-attention-bwd-resource-exhausted-skip-upstream
+97dddce72f|2026-06-10|Marco Minutoli|[ROCm][Pallas] Skip fused attention bwd tests that exceed device resources
+b859f3e2a6|2026-06-10|jax authors|Merge pull request #38352 from ROCm:decrease_number_of_jobs_in_bzl_builds
+458caf3f52|2026-06-10|jax authors|Merge pull request #38308 from ROCm:update_rules_ml_toolchain_reference
+7c9bf9ef2c|2026-06-10|Alexandros Theodoridis|Reduce number of jobs for jax builds under rocm rbe
+aa296d2a28|2026-06-09|Cristian Garcia|replace fusible_p with Fusible(VJPHiPrimitive)
+065e33be46|2026-06-05|gulsumgudukbay|[ROCm] Embed TheRock-aware wheel RUNPATH at link time
+9172f4f2e1|2026-06-08|jax authors|Merge pull request #38200 from ROCm:remove-outdated-rocm-skip-upstream
+b82f2ba963|2026-06-08|jax authors|Merge pull request #38170 from Intel-tensorflow:ashahba/oneapi-ci-build
+5073cd4d87|2026-06-08|jax authors|Merge pull request #38258 from magaonka-amd:ci/rocm-default-allocator
+c178b348c9|2026-06-08|magaonka-amd|[ROCm] CI improvements for ROCm
+13e3954a7c|2026-05-18|Gulsum Gudukbay Akbulut|Remove outdated ROCm skip that depends on ROCm versions < 6.4 (#776)
+e9fdb2865c|2026-06-05|jax authors|Merge pull request #38208 from ROCm:use-rocm-tag-prefix-s3
+390cc49a08|2026-06-04|jax authors|Merge pull request #38205 from magaonka-amd:fix/rocm-xdist-select-from-slice
+ed70b5c425|2026-06-04|Pakize Sanal|Use ROCm tag in S3 prefix instead of version
+2f1f58e961|2026-06-04|magaonka-amd|[ROCm] xdist: select GPU from runner-allocated ROCR slice
+1d3c7df72f|2026-06-03|Abolfazl Shahbazi|ci: Add OneAPI artifact build script and auditwheel support
+a1ac635caa|2026-06-03|jax authors|Merge pull request #37485 from ROCm:org-gated-ci
+492473be0b|2026-06-03|jax authors|Merge pull request #37444 from ROCm:rocm/ci-infrastructure
+bce5a53ec1|2026-06-02|Parker Schuh|Disable more ROCm tests.
+2d7a47df89|2026-05-29|jax authors|Merge pull request #38065 from magaonka-amd:fix/rocm-skip-complex-gemm-ci-tests
+7d92756103|2026-05-06|Marco Minutoli|[ROCm] Version-tier S3 layout, standardized CI job naming, and nightly build workflow
+14c3c6343b|2026-05-29|magaonka|[ROCm] Skip complex-GEMM-failing GPU test suites in ROCm CI
+96cd401e14|2026-05-29|jax authors|Merge pull request #37977 from ROCm:use_hermetic_sysroot_for_jax_ut
+90bcdcabc3|2026-05-27|jax authors|Merge pull request #37169 from Intel-tensorflow:oneapi_plugin_extension
+91ed276bd5|2026-05-22|Yurii Topin|Use rules_ml_toolchain for Linux x86_64 -> Linux aarch64 cross compilation
+45ad7ff5c1|2026-05-22|Benjamin Chetioui|[Pallas/Mosaic GPU] Carry predicates when using warpgroup semantics as well.
+ee0c7d0364|2026-05-19|jax authors|Merge pull request #37840 from ROCm:fix/remove-rocm-base
+a17d7209fc|2026-05-19|Marco Minutoli|[ROCm] Remove redundant --config=rocm_base from wheel build command
+3b8c84f044|2026-05-19|jax authors|Merge pull request #37740 from ROCm:switch_to_hermetic_llvm_upstream
+410dbaeebe|2026-05-19|jax authors|Merge pull request #37679 from Intel-tensorflow:ashahba/docker-env-improvements
+2988f3efc1|2026-05-18|Alexandros Theodoridis|Switch to hermetic llvm for rocm
+37565988c5|2026-05-14|jax authors|Enable Bazel profiling across all JAX CI test scripts, storing profiles in GCS.
+59d958d8af|2026-04-24|Mini Goel|Add OneAPI plugin extension infrastructure and glue code
+64f6e229bc|2026-05-13|jax authors|Merge pull request #37634 from ROCm:rocm-export-amd-device-kind
+822f37f462|2026-05-14|Zahid Iqbal|[export] Handle AMD device kinds in get_platform_from_device_kind
+a4afbf7802|2026-05-11|Yash Katariya|Fix return type annotation of HiPspec.to_lo
+4dcbf1af97|2026-05-11|Yun Peng|Fixes for JAX Bzlmod builds
+47e911eb7a|2026-05-08|jax authors|Merge pull request #35785 from ROCm:rocm_hardware_utils_upstream
+49e73341b2|2026-03-10|Alexandros Theodoridis|Move ROCm GPU detection to hardware_utils and add multi-GPU shm warning
+8ec727f8dd|2026-05-07|Marco Minutoli|Add org-based guards to all CI caller workflows
+ab8fa29102|2026-05-07|jax authors|Merge pull request #36739 from ROCm:rocm-ci-cont-build-fix
+9056dd9ee3|2026-05-04|Jane Liu|PR #37117: jax/mosaic: enable CUPTI V2 multi-subscriber coexistence on CUDA 13.2+
+1dcf58686e|2026-04-30|jax authors|Merge pull request #37183 from magaonka-amd:fix/pallas-non-range-while-loop-rocm-race
+dc7bbdcc3b|2026-04-30|jax authors|Merge pull request #36909 from ROCm:rocm-skip-complex-eigh
+4a85b441b9|2026-04-29|jax authors|Fix security issues in bazel_rocm.yml identified by zizmor.
+495c066482|2026-04-28|Peter Hawkins|Add a single-chip case for TPU 8i to mesh_utils.py.
+c7b37967bf|2026-04-25|magaonka|[ROCm] Use grid=(1,) in pallas test_non_range_while_loop
+1808cfa00b|2026-04-28|jax authors|Merge pull request #37072 from ROCm:switch_to_latest_rules_ml_toolchain
+c0badd6340|2026-04-27|jax authors|Merge pull request #37054 from magaonka-amd:fix/conftest-rocm-xdist-hip-visible-devices
+248575b135|2026-04-27|Olli Lupton|PR #37094: TritonKernelCall CUDA graph support
+55f2f21fb3|2026-04-23|Cristian Garcia|replace fusible_p with Fusible(VJPHiPrimitive)
+4a43a0757e|2026-04-21|jax authors|replace fusible_p with Fusible(VJPHiPrimitive)
+9ada67a595|2026-04-21|jax authors|Merge pull request #35849 from Intel-tensorflow:oneapi_pjrt_plugin
+e7884f87d1|2026-04-21|Cristian Garcia|replace fusible_p with Fusible(VJPHiPrimitive)
+eebb77c65e|2026-04-21|magaonka|Override HIP_VISIBLE_DEVICES per ROCm xdist worker
+a8bf2c11b3|2026-04-21|jax authors|Merge pull request #36984 from ROCm:rocm-skip-trisolve-perturb
+5e1c8e7295|2026-03-12|kranipa|Introducing OneAPI PJRT plugin.
+26d056f24b|2026-04-21|jax authors|Fix security issues in download-jax-rocm-wheels action identified by zizmor. Addresses security vulnerabilities in the download-jax-rocm-wheels action file flagged by the zizmor security scanner (cl/899208530).
+7cb36e5795|2026-04-20|jax authors|Merge pull request #36851 from magaonka-amd:feature/rocm-tpu-style-pytest
+9726905678|2026-04-20|Yurii Topin|Update hermetic Python references to @rules_ml_toolchain
+9b2650c8eb|2026-04-16|tsrw2048|[ROCm] Skip unit tests in testEighIdentity because of hipSolver issue.
+698c52c3b9|2026-04-20|tsrw2048|[ROCm] Skip `tridiagonal_solve_perturbed` code path in eigh unit tests on ROCm.
+0874961e81|2026-04-16|jax authors|Merge pull request #36684 from ROCm:rocm-wheels-cloudfront
+663efe75aa|2026-04-15|magaonka|[ROCm] Split ROCm pytest into single- and multi-accelerator passes
+644d9a9774|2026-04-14|Cristian Garcia|replace fusible_p with Fusible(VJPHiPrimitive)
+0b679ea924|2026-04-14|Gleb Pobudzey|[Pallas MGPU] Support large contiguous copies with `cp.async.bulk`.
+444bb1ea9b|2026-04-10|Pakize Sanal|Use CloudFront download for ROCm plugin/PJRT wheels instead of S3
+cee87bb422|2026-04-14|tsrw2048|[ROCm] Add `remote_download_outputs` option at build invocation.
+53f6c3a5a8|2026-04-13|Gleb Pobudzey|[Pallas MGPU]  We currently make no promises about the out of bounds values of GMEM->SMEM copies.
+58aab4477e|2026-04-13|Aliia Khasanova|[mgpu] Initialize X86 and AArch64 targets in Mosaic GPU custom call.
+396c6506df|2026-04-10|Matthew Johnson|hft ship it
+4645efcfec|2026-04-09|jax authors|Merge pull request #36657 from mattjj:vjphiprim-effects
+2d91a0afea|2026-04-09|Matthew Johnson|[hijax] support effects in VJPHiPrimitive
+3e2d06b4b1|2026-04-09|jax authors|Merge pull request #36644 from magaonka-amd:fix/rocm-skip-tridiagonal-pivoting-gtsv
+d872abf5a1|2026-04-09|jax authors|Merge pull request #36522 from ROCm:rocm-ci-nightly-bazel-fix
+4852329c1a|2026-04-09|magaonka|[ROCm] Skip tridiagonal pivot reference tests on ROCm for perturb_singular=False
+f2c02f95a2|2026-04-09|jax authors|Merge pull request #36621 from ROCm:ci-allow-manylinux-2-28
+7fe7f96eed|2026-04-01|tsrw2048|[ROCm] Added fixes to Bazel ROCm CI to use proper wheels.
+202e7bc597|2026-04-07|jax authors|Merge pull request #36355 from ROCm:fix/rocm-clone-main-xla-plumbing
+b7e3951066|2026-04-03|jax authors|Merge pull request #36492 from magaonka-amd:fix/rocm-ci-test-skips
+661d3aae0e|2026-03-31|Marco Minutoli|[ROCm] fix: wire up clone_main_xla for ROCm builds and tests
+2b0d70bdb5|2026-04-03|magaonka|[ROCm] Skip failing ROCm CI tests
+63356f79a7|2026-04-03|jax authors|Merge pull request #36426 from ROCm:rocm-disable-gesdd-default
+753f089dad|2026-04-03|Peter Hawkins|Add batched orgqr and ormqr kernels on GPU.
+42ef4cc112|2026-04-01|tsrw2048|[ROCm] Restore default SVD algorithms on ROCM.
+6c33bba808|2026-03-30|jax authors|Merge pull request #35534 from ROCm:ci_cj_gesdd-rocm-upstream
+21ab79234c|2026-03-13|cj401-amd|Add gesdd (SVD) support for ROCm
+86997bf5bf|2026-03-26|jax authors|Merge pull request #34971 from ROCm:ci_cj_slogdet-fix
+475e564121|2026-03-26|jax authors|Merge pull request #34135 from ROCm:ci_cj_rocm_profiler_test
+707390eccf|2026-03-26|Yurii Topin|Bump rules_ml_toolchain to version with ROCM/SYCL (OneAPI) changes
+9da80cc81f|2026-03-25|jax authors|Merge pull request #35995 from ROCm:fix_scaled_matmul_dot_test
+38ae07fce1|2026-03-24|Matthew Johnson|allow remat with ref grad accumulators
+f6d3d17ff4|2026-03-24|Matthew Johnson|[vjp3] make DidntWant/GradRef pytrees, skip work in bilinear transpose
+27320c94e7|2026-03-23|jax authors|Merge pull request #36055 from ROCm:rocm-offload-compress
+3e8df44010|2026-03-19|gulsumgudukbay|add offload-compress flag to reduce rocm wheel sizze
+0edf7e5c63|2026-03-23|jax authors|Merge pull request #36103 from ROCm:use_local_spawn_strategy_to_build_locally
+246853b1ea|2026-03-18|shurale-nkn|Add ROCm support for scaled matrix multiplication and scaled dot lowering.
+85f42c1e09|2026-03-13|cj401-amd|update to test if there are GPU events when doing profiling on ROCm
+5957917df8|2026-03-20|jax authors|Merge pull request #36056 from ROCm:rocm-wheel-version-suffix
+2ad9d09178|2026-03-19|gulsumgudukbay|add wheel-version-suffix to build_rocm_artifacts.yml
+b23653d97e|2026-03-19|jax authors|Merge pull request #36044 from ROCm:enable_dynamic_spawn_strategy_for_rocm_rbe
+f5cc0e2f3f|2026-03-19|Greg Olechwierowicz|[Mosaic GPU] Throw ValueError for unsupported data types in async_copy_scales_smem_to_tmem.
+3109b8019e|2026-03-19|Alexandros Theodoridis|Use dynamic spawn strategy for rocm rbe ci test execution
+528bc5e0c2|2026-03-19|jax authors|Merge pull request #35611 from ROCm:araganes/skip-pmap-rocm
+55117a99d9|2026-03-19|jax authors|Merge pull request #26604 from ROCm:min_max_atomics
+47459c1615|2026-03-19|jax authors|Merge pull request #35917 from ROCm:skip-tridiagonal-solve-grad0-rocm
+ca7e1f8656|2026-03-17|jax authors|Merge pull request #35944 from ROCm:rocm-conftest-device
+d2d242ad5e|2026-03-16|gulsumgudukbay|Disable GPU memory preallocation in ROCm pytest
+7c5f74c84b|2026-03-17|jax authors|Merge pull request #35932 from ROCm:rocm/s3-wheel-downloads
+ce621cf53a|2026-03-17|Alexandros Theodoridis|PR #35516: [ROCm] Include prebuilt rocm plugin pkgs as deps to tests
+9198a10b57|2026-03-15|Arati Ganesh|Skip test_tridiagonal_solve_grad0 on AMD due to rocSparse numerical issue
+6463906c0b|2026-03-14|Peter Hawkins|Reduce the number of pytest workers for Linux aarch64 CPU builds.
+eb60023a0a|2026-03-13|Marco Minutoli|[ROCm] Pass s3_download_uri to pytest_rocm from orchestrator workflows
+af6ae0886b|2026-03-13|Marco Minutoli|[ROCm] Wire s3_download_uri through pytest_rocm workflow
+595b48ce3b|2026-03-13|Marco Minutoli|[ROCm] Download plugin wheels from S3 instead of GitHub Releases
+65331f3441|2026-03-13|Marco Minutoli|[ROCm] Build plugin wheels for all tested Python versions
+51b8178ab3|2026-03-13|Marco Minutoli|[ROCm] Write LATEST pointer to S3 after wheel upload
+964e2ebcee|2026-03-13|jax authors|Merge pull request #35852 from ROCm:jax-rocm-version
+2fb2d6cfd1|2026-03-12|gulsumgudukbay|add jax[rocm-local] extra and relax plugin version check for accepting wildcards
+2b53dd8894|2026-03-13|jax authors|Merge pull request #35741 from ROCm:mosaic-rocm-skips
+596683446b|2026-03-04|Arati Ganesh|Skip ann_test test_pmap on ROCm due to IndivisibleError
+1dbd1ea2ff|2026-03-12|jax authors|Merge pull request #35533 from magaonka-amd:fix/skip-aot-test-on-gpu
+1095783142|2026-03-12|jax authors|Merge pull request #34722 from ROCm:tot-rocm-skips
+d2fac38426|2026-03-09|jax authors|Merge pull request #35283 from ROCm:ups-collect-pytest-results
+f74241f80f|2026-02-20|Pakize Sanal|ROCm: collect pytest results and upload artifacts to S3
+27c98ebf81|2026-03-09|Alexandros Theodoridis|[ROCm] Use manylinux image with AWS CLI for building ROCm plugin wheels
+3f7d9106be|2026-03-09|Allan Renucci|[Mosaic GPU] Fix predicate for `tcgen05_mma` lowering.
+4028bac338|2026-03-08|Alexandros Theodoridis|Add TF_ROCM_AMDGPU_TARGETS to rocm.bazelrc
+e578b6d499|2026-03-06|jax authors|Merge pull request #35111 from ROCm:rocm-eigh-export-compat
+9a0eddda2f|2026-03-06|Alexandros Theodoridis|PR #35550: [ROCm] Add ROCm wheel build and test pipeline to continuous CI
+80ed0e311b|2026-03-06|jax authors|Merge pull request #34768 from ROCm:fix_rnn_struct_encoding_upstream
+fab37ea2b6|2026-03-05|Gulsum Gudukbay Akbulut|Unskip approx_tanh tests for ROCm support
+d9f8bf0216|2026-03-05|jax authors|Merge pull request #34598 from ROCm:phambinh/ci_rocm_approx_tanh
+08d80110ce|2026-03-05|jax authors|Merge pull request #34602 from ROCm:phambinh/ci_rocm_pallas_ops_tests
+2709440940|2026-03-04|Matthew Johnson|[hijax] generalize shmap closure handling for hitypes, add HipSpec.to_tangent_spec
+600fbd3968|2026-03-04|Pham Binh|Address review comments for approx_tanh ROCm implementation
+39ceb951a0|2026-01-23|Pham Binh|Implement approx_tanh for ROCm using OCML tanh function
+c35c1ff618|2026-03-04|Ezekiel Calubaquib|Add variable for rocm presubmit's to clone xla repo
+718ac012f6|2026-03-03|Yash Katariya|Couple of changes in this PR:
+f45c878fe2|2026-02-26|Matthew Johnson|[hijax] enable VJPHiPrimitive to define transpose rules
+70b2b99a7f|2026-03-02|Manjunath Gaonkar|Skip test_topology_jit_serialize on ROCm GPU
+ba54b34328|2026-03-02|jax authors|Merge pull request #34702 from ROCm:add-run-bazel-test-rocm-rbe
+bec3b79031|2026-01-21|Charles Hofer|Add workflow for build wheels and running bazel tests on ROCm
+cd04e9c755|2026-02-27|gulsumgudukbay|skip failing tests for ToT ROCm
+969da1b77b|2026-02-26|Daniel Suo|[linux-arm64] Reduce parallelism to 32 for nogil pytest cpu to avoid OOMs.
+717f99a467|2026-02-27|jax authors|Merge pull request #35102 from ROCm:set_release_rpaths_to_rocm_so_targets
+d873c960c3|2026-02-26|Daniel Suo|[linux-arm64] Reduce parallelism to 32 for nogil pytest cpu to avoid OOMs.
+d237804acc|2026-02-26|jax authors|[Pallas/TPU] Add tpu_info.get_tpu_info_for_chip
+1f3139e0cf|2026-02-25|jax authors|Merge pull request #34601 from ROCm:phambinh/ci_rocm_nn_tests
+f6af222bab|2026-02-25|jax authors|Merge pull request #35334 from ROCm:ci_arech_fix_dangling_string_view
+1155884401|2026-02-23|Pham Binh|Skip scaled matmul tests on CPU
+37268302f8|2026-02-23|Pham Binh|Add JAX version check for is_finite skip on ROCm
+d2ca35a7f7|2026-02-23|Pham Binh|Use specific exception types in get_rocm_shared_memory_limit
+09cd8c8bb4|2026-01-23|Pham Binh|Fix and enable Pallas ops tests on ROCm
+b1981cbb1e|2026-02-22|Matthew Johnson|[hijax] improved dce interface
+e50a76c40b|2026-02-18|jax authors|Merge pull request #35115 from ROCm:rocm-hip-threefry-ffi-stable
+7ecbc030ee|2026-02-17|jax authors|Merge pull request #35153 from davisyoshida:hipspec
+fc641811fb|2026-02-17|Davis Yoshida|Export HipSpec from hijax
+cf879e1ba0|2026-02-13|Matthew Johnson|[hijax] basic shmap-of-hitypes by adding {,un}shard_aval and HipSpec
+6fe94b5879|2026-02-16|Arati Ganesh|[ROCm] Add hip_threefry2x32_ffi to stable custom call targets
+597388ff0c|2026-02-16|Arati Ganesh|Add ROCm support for eigh export backwards compatibility tests
+b60f218bbc|2026-02-16|jax authors|Merge pull request #34829 from ROCm:add-rocm-lu-backward-compat-test
+18d0f073a2|2026-02-15|AratiGanesh|Merge branch 'main' into add-rocm-lu-backward-compat-test
+1803bf2ce8|2026-02-15|jax authors|Merge pull request #34929 from ROCm:rocm-serial-compat-test
+1c7d68a412|2026-02-13|jax authors|Merge pull request #34966 from ROCm:skip-jvp13-upstream-main
+60bc847265|2026-02-13|jax authors|Merge pull request #34561 from ROCm:rocm-enable-cond-toeplitz-tests
+b68afcc471|2026-02-09|tsrw2048|[ROCm] Modified `test_with_memory_space` to include ROCm tests. - Memory space exports for current serialization formats are now tested with ROCm - Memory space exports for serialization formats before v6 are skipped for ROCm - The testdata module `export_with_memory_space.py` has been modified to   include ROCm serialization data for format v6
+32d2f29c6a|2026-02-13|jax authors|Merge pull request #34870 from ROCm:add-rocm-lu-pivots-to-permutation-test
+1429df92ab|2026-02-12|jax authors|Merge pull request #34501 from magaonka-amd:enable-cuda-array-interface-upstream
+461096ea03|2026-02-12|jax authors|Merge pull request #34894 from ROCm:rocm-cholesky-solver-potrf
+42f77b849c|2026-02-12|jax authors|Merge pull request #35011 from ROCm:fix_cudnn_rocm
+8b29c94d70|2026-02-12|jax authors|Merge pull request #33157 from ROCm:fix/bitshift_unit_test
+5846697e1e|2026-02-12|jax authors|Merge pull request #31768 from ROCm:ci_add_triton_extension
+fcdd02adaa|2026-01-22|tsrw2048|[ROCm] Enable ToeplitzSymmetricConstruction and condition number unit tests for ROCm.
+d5864f5335|2026-02-12|AratiGanesh|Fix file location: move rocm_lu_pivots_to_permutation.py to correct jax/_src path
+164d4919f2|2026-02-05|AratiGanesh|Remove hip_lu_pivots_to_permutation from ignored targets
+4515502167|2026-02-05|AratiGanesh|Add ROCm backward compatibility test for lu_pivots_to_permutation
+10093c64ba|2026-02-10|AratiGanesh|Skip test_batch_axis_sharding_jvp13 on ROCm due to rocSolver issue
+4916a429c9|2026-02-12|jax authors|Merge pull request #34974 from ROCm:rocm-add-device-test
+ce5fb9e74b|2026-02-12|jax authors|Merge pull request #34574 from magaonka-amd:enable-variadic-reduce-window-rocm-upstream
+fe4bbbc09c|2026-02-12|jax authors|Merge pull request #34500 from magaonka-amd:fix-keyerror-rocm-upstream
+f0ed696cfc|2026-02-12|jax authors|Merge pull request #34675 from ROCm:skip-change-rocm
+a2a7f68897|2026-02-12|AratiGanesh|Add c128 test data for ROCm cholesky solver backward compatibility test
+536bb3f880|2026-02-06|AratiGanesh|Add ROCm backward compatibility test for cholesky solver
+bad6b6ea58|2026-02-12|jax authors|Merge pull request #34474 from ROCm:rocm_gesvdj_support
+31ace6dddf|2026-02-12|AratiGanesh|Remove hip_lu_pivots_to_permutation and hipsolver_getrf_ffi from exempted targets
+a069474f24|2026-02-11|gulsumgudukbay|Update skip reasons for all tests to reflect they are <device> only instead of getting not supported on <device> Update mosaic skip check for rocm
+2ce249edf4|2026-02-12|jax authors|Merge pull request #34802 from magaonka-amd:enable-sparse-tests-rocm-upstream
+a1dea76f68|2026-02-12|jax authors|Merge pull request #34774 from magaonka-amd:enable-lobpcg-tests-rocm
+f404b9af94|2026-02-12|jax authors|Merge pull request #34575 from ROCm:rocm-enable-triton-pallas-tests
+336e587225|2026-02-12|jax authors|Merge pull request #34893 from magaonka-amd:rocm-fix-aot-test-platform
+a5a62d6fce|2026-02-12|jax authors|Merge pull request #34494 from ROCm:rocm_gpu_lowering_gesvdj
+dc15066720|2026-02-12|Benjamin Chetioui|Add an extra cuBLAS version check.
+616e7b79fa|2026-02-12|jax authors|Merge pull request #34875 from ROCm:rocm-threefry2x32-test
+17337fef9d|2026-02-12|tsrw2048|PR #34822: [ROCm] Added back compatibility test for hipsolver_sytrd
+72c052e80a|2026-02-11|tsrw2048|PR #34862: [ROCm] Added back compatibility test for hipsolver_geqrf
+5479321e5b|2026-02-11|jax authors|Merge pull request #34832 from ROCm:add-rocm-device-placement-compat-test
+7a19716666|2026-02-11|jax authors|Merge pull request #34869 from ROCm:rocm-gesvd-compat-test
+4d210c5da4|2026-02-11|Ruturaj4|Remove incorrect ROCm lowering for scaled_matmul to prevent segfault
+bc4aa31baa|2026-02-05|AratiGanesh|Add ROCm backward compatibility test for threefry2x32
+5cc2dd8a6a|2026-02-04|AratiGanesh|Add ROCm support to annotate_device_placement backward compatibility test
+a1423f341f|2026-01-22|tsrw2048|[ROCm] Enabled the Triton Pallas tests to run for ROCm.
+8418c0c06b|2026-02-11|AratiGanesh|Fix linter errors in rocm_lu_rocsolver_getrf.py
+d08e766937|2026-02-04|AratiGanesh|Add ROCm LU solver to backward compatibility tests
+e4bface228|2026-02-05|tsrw2048|[ROCm] Added back compatibility test for GESVD/GESVDJ on ROCm devices.
+2dabef20c4|2026-01-20|tsrw2048|[ROCm] Enabled ROCm devices to default to Jacobi SVD on smaller matrices.
+2cf627b993|2026-02-10|tsrw2048|[ROCm] Added ROCm tests to `device_test.py` unit test file.
+ebbdfdceea|2026-02-11|jax authors|Merge pull request #34689 from ROCm:rocm_fix_pallas
+3166c321fe|2026-02-11|George Necula|Fix failing test in array_interoperability_test.py
+6b3a3e9bce|2026-02-11|jax authors|Merge pull request #34578 from ROCm:ups-select-skip-conv
+07ef410d63|2026-02-11|jax authors|Merge pull request #34534 from magaonka-amd:enable-lax-dot-rocm-jax-ml
+1202f110c2|2026-02-11|jax authors|Merge pull request #34577 from ROCm:rocm-enable-workspace-overflow-test
+fb31d9fd65|2026-02-11|jax authors|Merge pull request #34567 from ROCm:unskip_multivariate_normal_rocm
+4c157782dc|2026-02-11|jax authors|Merge pull request #34571 from magaonka-amd:enable-reduce-window-tests-rocm-upstream
+14a1491e0d|2026-02-11|jax authors|Merge pull request #34890 from magaonka-amd:rocm-enable-memory-space-export-tests
+d76e24313e|2026-02-10|jax authors|Merge pull request #34304 from ROCm:rocm_psend_support
+ef18ec70bc|2026-02-10|jax authors|Merge pull request #34662 from magaonka-amd:enable-caitojax-rocm
+dc51c478b2|2026-02-10|jax authors|Merge pull request #34470 from ROCm:rocm_enable_tridiagonal_tests
+7136c7abb7|2026-02-10|jax authors|Merge pull request #34959 from ROCm:skip-tridiagonal-solve-grad-upstream-main
+cd55b74269|2026-02-10|jax authors|Merge pull request #34560 from magaonka-amd:enable-optimizer-tests-rocm
+c2a29f6382|2026-02-10|jax authors|Merge pull request #34600 from ROCm:phambinh/ci_rocm_scaled_matmul_tests
+a3ab316e95|2026-02-10|jax authors|Merge pull request #34603 from ROCm:phambinh/ci_rocm_misc_tests
+5f95fdf76e|2026-02-09|AratiGanesh|Skip test_tridiagonal_solve_grad0 on ROCm due to rocSparse issue
+8e7b9fce35|2026-02-06|Magaonka|[ROCm] Enable test deviceless aot compile test on ROCm
+1817083c44|2026-02-06|Magaonka|[ROCm] Enable memory space export tests on ROCm GPUs
+9b90ff2a47|2026-02-05|jax authors|Merge pull request #34641 from ROCm:add_support_to_dynamic_set_of_test_deps
+1627be1e21|2026-02-05|jax authors|Merge pull request #34450 from ROCm:upstream_rocm_ci
+e606325382|2026-01-28|Ruturaj4|[Pallas] Fix ROCm GPU architecture detection and route to Triton backend
+6e91aac505|2026-01-23|Pham Binh|Enable scaled_matmul tests on ROCm
+a5426f8afa|2026-01-23|Pham Binh|Enable neural network tests on ROCm
+015263af2d|2026-01-23|Pham Binh|Enable testSvdSubsetByIndex on ROCm
+f99c5ce8a7|2026-02-04|Yulia Baturina|Test ROCM changes.
+675e05cb07|2026-02-04|Marco Minutoli|Standardize parameter naming across workflows and actions
+a75f3831e4|2026-02-04|jax authors|Merge pull request #32115 from ROCm:jd/plugin_ver_upstream
+164cd497cf|2026-02-03|Magaonka|Enable lax backend scipy tests on ROCm GPUs
+1944601a82|2025-11-10|Jian Li|[ROCm] Support lowering through PJRT_Triton_Extension
+f9d2e1b5ad|2026-02-02|Marco Minutoli|Expand ROCm testing matrix and improve job naming
+6ad760e6a4|2026-02-02|Marco Minutoli|Add JAXCI_ROCM_VERSION environment variable
+f952348c5c|2026-01-16|Marco Minutoli|Add ROCm pytest workflow to nightly/release CI
+62f1e56c19|2026-01-09|Marco Minutoli|Add pytest_rocm.yml workflow for ROCm testing
+7f3105e7e6|2026-01-08|Marco Minutoli|Add download-jax-rocm-wheels composite action
+1cad7000c4|2026-01-09|Marco Minutoli|Add ROCm wheel patterns to install_wheels_locally.sh
+be9a2c2f91|2026-01-09|Marco Minutoli|Complete run_pytest_rocm.sh for CI integration
+9c629b47be|2026-01-09|gulsumgudukbay|adding run_pytest_rocm.sh
+cde00c5ee1|2026-02-02|Magaonka|Enable lobpcg tests on ROCm platform
+68992a1824|2026-02-02|jax authors|Merge pull request #34770 from ROCm:add_support_of_building_jax_under_umbrella_workspace_new2
+b5e713c9fc|2026-02-02|Yulia Baturina|Test ROCM changes
+6d43c3b8f9|2026-01-30|Arati Ganesh|Add ROCm encoding for test_struct_encoding_determinism
+1179985d56|2026-02-02|tsrw2048|[ROCm] Added a comment about why this test was enabled as per PR review.
+42d5a8f35f|2026-01-30|Ruturaj4|Skip version checking for ROCm plugins
+82ed029f65|2025-09-25|jehandadkhan|relax version requirements for ROCm Jax Plugin wheels, allow overriding using env var
+63b94d5c7a|2026-01-27|Magaonka|Enable CUDA Array Interface tests on ROCm platform
+81d954012c|2026-01-28|jax authors|Merge pull request #31720 from ROCm:ann-test-fix
+3a38a4bf2d|2026-01-27|jax authors|Merge pull request #34644 from ROCm:rocm-skip-prim-tri-solve-test
+5eb5a2159c|2026-01-26|tsrw2048|[ROCm] Added skip for "test_prim_tridiagonal_solve" tests on ROCm. Also fixed spacing in skip message as per PR comments.
+cf73ceae2f|2026-01-26|jax authors|Merge pull request #34610 from magaonka-amd:skip-sparse-hipsparse-tests-upstream
+4549aaa6ec|2026-01-20|Magaonka|Enable test_cuda_array_interface to run on ROCm
+3acc41089c|2026-01-22|Magaonka|Skip sparse tests on ROCm due to hipSPARSE issue
+4bb356ccc3|2026-01-26|Alexandros Theodoridis|Remove rocm plugin injection code, clean up prefix detection mechanism
+3b57b5370e|2026-01-23|tsrw2048|[ROCm] Enabled RNN unit test "test_no_workspace_overflow" for ROCm devices
+8e5f2c8dcb|2026-01-22|Magaonka|Enable reduce_window tests on ROCm
+fae7dd4b50|2026-01-22|Arati Ganesh|Unskip testMultivariateNormalSingularCovariance on ROCm
+c13acf0f56|2026-01-21|Magaonka|Enable optimizer tests on ROCm
+28c56d6dbb|2026-01-21|Magaonka|Enable testDotAlgorithm BF16/TF32 tests on ROCm
+1e8a2fb7b6|2026-01-20|Magaonka|Enable __cuda_array_interface__ support for ROCm devices
+fce26cd978|2026-01-06|magaonka-amd|Fix KeyError for bytes_reservable_limit on ROCm
+2edcae896e|2026-01-20|jax authors|Merge pull request #34485 from jakevdp:metal-docs
+fc5fccff70|2026-01-20|Jake VanderPlas|Remove mentions of jax-metal
+bf0555ac52|2026-01-20|Allan Renucci|[Mosaic GPU][NFC] Simplify allocation in `MosaicGpuCompile`.
+5957253b76|2026-01-19|tsrw2048|Added support for GESVDJ on ROCm GPUs.
+5aa84b4953|2026-01-19|tsrw2048|Enabled testTridiagonal to run on ROCm devices as relevant tests are all passing.
+9bfb3764d5|2026-01-16|jax authors|Merge pull request #33186 from ROCm:phambinh/ci_fix_build_nvidia
+a5d92a0604|2026-01-16|Olli Lupton|PR #34434: scaled_matmul_stablehlo_test: do not assert ordering within HLO
+9e48147774|2026-01-15|Robert Dyro|[Pallas] Disable non-sharded multi-chip splash attention test config, since the additional chips are unused there.
+5f9c795f31|2026-01-13|Sharad Vikram|[Pallas TPU] Fix bug where in kernels that only contain inter-core communication but *not* inter-chip communication, the device id was not being computed correctly.
+d548f5c89e|2026-01-13|Arati Ganesh|[ROCm] Add ROCm platform support for psend/precv collective operations
+27a568a3de|2026-01-12|Gleb Pobudzey|[Pallas MGPU] Clip the size of contiguous TMA transfers to the size of the ref. This avoids OOB accesses and is more in-line with the tensor map TMAs.
+902cee5732|2026-01-09|Matthew Johnson|[hijax] add vmap suport to CustomVJP hijax primitive
+ec5015fcd7|2025-12-19|Matthew Johnson|[hijax] upgrade VJPHiPrimitive.def_fwd to support symbolic zeros
+23fc5e87b9|2025-12-11|jax authors|Merge pull request #33757 from ROCm:register_rocm_to_block_scaled_dot_lowering_path
+86fe2aba91|2025-12-10|Quoc Truong|Add TPU v7 runners to nightly and continuous job
+683a9e2374|2025-12-05|Yurii Topin|Update the rules_ml_toolchain dependency to its latest version. This is necessary to ensure proper compatibility with the newest XLA libraries when building on Linux AArch64.
+283e4c77cc|2025-12-05|scxfjiang|register rocm to block_scaled_dot lowering path
+c100eb66c8|2025-12-04|jax authors|Merge pull request #33705 from jakevdp:del-jax-metal
+aa886ea9de|2025-12-03|Jake VanderPlas|Remove lax_metal_test and associated CI job
+f634fb2717|2025-12-02|jax authors|Merge pull request #33067 from ROCm:fix/rocm7_plugin_dependency
+5a2f70a576|2025-12-02|jax authors|Merge pull request #33564 from ROCm:ci_add_pallas_triton_isfinite
+eb32d312c2|2025-11-25|jax authors|Merge pull request #33545 from ROCm:fix/shard_map_test_failures
+75c3f8307b|2025-11-25|Marco Minutoli|Enable rocm devices in psend lowering.
+5ddab4d2fb|2025-11-21|Yurii Topin|Update `rules_ml_toolchain` to the latest version with llvm21 aarch64 support. Requested in https://github.com/jax-ml/jax/issues/31399
+b6c67c5349|2025-11-14|jax authors|Merge pull request #31937 from ROCm:fix_handle_pool
+8e72568cb1|2025-11-13|jax authors|Merge pull request #33187 from ROCm:phambinh/add_copy_build_pattern_rocm
+e1b42a8acc|2025-11-13|Thanh Binh|Fix ROCm wheel directory naming for editable builds
+d283343244|2025-11-12|Matthew Johnson|[hijax] add optional JVP rule to VJPHiPrimitive
+91f4b60697|2025-11-10|Yulia Baturina|Updated `rules_ml_toolchain` version to fix linux aarch64 wheel build.
+7e2184046e|2025-11-10|Jiya Zhang|XProf GPU - Expose # of Chips to Profile
+2ccc3c99ce|2025-11-10|Yurii Topin|Fix Clang overrides NVCC when `--clang_path` is used.
+eeff04db2e|2025-11-10|Gleb Pobudzey|Expose TpuInfo for the new ironwood chip
+ccb518434d|2025-11-03|Thanh Binh|Fix ROCm lib names copy pattern to use wildcard version
+33e668f91f|2025-10-31|Thanh Binh|Make nvidia version data optional for ROCm builds
+49497750eb|2025-11-07|Marco Minutoli|Resolve undefined behavior in bitshift unit test
+090f73deb5|2025-11-04|Henning Becker|Prepare jaxlib for ROCm 7.0
+579d387c20|2025-11-03|Marco Minutoli|Fix plugin reference for ROCm >= 7.0.
+eff56af4ba|2025-10-31|Matthew Johnson|[hijax] upgrade VJPHiPrimitive.def_bwd to work with accums
+0e5e5c7539|2025-10-30|Matthew Johnson|[hijax] rename NewstyleHiPrimitive, expose in jax.experimental
+86e58789d9|2025-10-22|Emily Fertig|Deactivate multiprocess array_test_cpu since it fails on windows, arm64, and x86 no-gil.
+5c7a946205|2025-10-20|Peter Hawkins|Mark the TensorFlow test in image_test as thread-unsafe.
+35c60f3e5b|2025-10-17|jax authors|Merge pull request #32699 from ROCm:fix/jax_rocm_build_instructions
+4e4114796e|2025-10-15|Marco Minutoli|Update installation instructions.
+f34ae80d02|2025-10-16|Yulia Baturina|Remove linking libnvidia-ml.so from hermetic CUDA forward compatibility mode.
+8937a385b5|2025-10-13|AratiGanesh|Wrap HIP inline functions in anonymous namespaces in vendor.h
+76b9994669|2025-09-18|Arati|[ROCm] Extend GPU handle pool isolation to hipSparse and replace macros with inline functions
+05b4ac8074|2025-10-10|jax authors|Merge pull request #32493 from mattjj:newstyle-hiprimitive2
+387293f9be|2025-10-10|Matthew Johnson|[mutable-arrays] fix batching bugs in ref primitives
+5566c34657|2025-10-09|jax authors|Merge pull request #32478 from jax-ml:newstyle-hiprimitive
+2fb69fad1c|2025-10-08|Yulia Baturina|Fix usage of hermetic tar and xz tools on aarch64 machines.
+cde3197534|2025-10-02|Marcello Maggioni|[JAX] Adjusting mesh for allowing 2 cores per chip on V5P
+4d50e45523|2025-10-02|jax authors|Update `rules_ml_toolchain` to newer version with latest updates and SYCL/OneAPI support
+360eacc54e|2025-09-24|jax authors|Merge pull request #32076 from ROCm:jd/wsl_experimental_rebased
+3629d460f1|2025-09-23|jehandadkhan|Update documentation to reflect experimental support for WSL2 on ROCm
+1ba6f909b0|2025-09-16|jax authors|Remove `--extra-index-url=https://pypi.nvidia.com` from all workflows.
+182b467274|2025-09-10|jax authors|Preferentially map the innermost physical axis for higher bandwidth on TPU7x. This is because the innermost axis (cores on a chip) has a higher bandwidth than other axes.
+0d5c479397|2025-09-09|Allan Renucci|[Pallas:MGPU] Consolidate TMEM allocation in Pallas Mosaic GPU lowering.
+883f7d5f72|2025-09-09|Allan Renucci|[Mosaic GPU] Enforce all scratch TMEM allocations are collective or not.
+c4d352d75b|2025-09-04|jax authors|Update Docker image for JAX RBE machines.
+006b290472|2025-09-04|jax authors|Integrate common repository rules and utils for NVIDIA wheel requirements in JAX repository.
+4f207183ae|2025-09-03|jax authors|Update `rules_ml_toolchain` to the latest version with llvm aarch64 tar archive download fix.
+005a97845f|2025-09-01|jax authors|Add Hermetic C++ Toolchains for Linux aarch64 builds.
+c421267e21|2025-09-01|Christos Perivolaropoulos|[mosaic_gpu] Add MMA instruction support.
+00032acf5b|2025-08-28|Matthew Johnson|[mutable-arrays] fix get transpose to handle un-inst cotangent refs
+a214760fb4|2025-08-21|jax authors|Provide extra index URL for NVIDIA wheels.
+259d773dfe|2025-08-13|jax authors|Merge pull request #29281 from ROCm:rocm7-plugin-updates
+af2dcef8f7|2025-06-05|Mathew Odden|[ROCm] Rollup of changes for rocm7 support
+42609a2b8e|2025-08-12|Matthew Johnson|[mutable-arrays] add vjp3 test: ref grads for value primals
+520fc3a04a|2025-08-11|Peter Hawkins|Remove NumPy version pin in CI.
+2776588685|2025-08-08|jax authors|rename `slice_index` in `partition_index` gpu topology
+ff2545f0d8|2025-08-07|jax authors|Use mirrored `.tar` files for NVIDIA and clang archives in CI and RBE jobs.
+7351372638|2025-08-05|jax authors|Put NVIDIA wheels in `build/nvidia-requirements.txt` to have central place defining wheel versions.
+9d5bc3dbb3|2025-08-05|jax authors|Merge pull request #30715 from ROCm:upstream_fix_handle_pool
+4295a83408|2025-08-04|jax authors|Add nvidia wheel versions in the lock files for python 3.14 and 3.14-ft.
+c761d9021c|2025-08-03|Thanh Binh|[ROCm] Fix GPU handle pool singleton aliasing using opaque handle type separation
+6c41b88c92|2025-07-25|jax authors|Fix AArch64 CUDA build by passing crosstool to bazel.
+f6271cf412|2025-07-25|Sergei Lebedev|[pallas:triton] Do not import `jax.experimental.pallas.triton` on Windows
+9adb67fdd3|2025-07-18|Johannes Reifferscheid|PR #30247: Add Shardy rules for fused_attention_stablehlo.
+fa04e2d3ac|2025-07-03|Bart Chrzaszcz|#sdy #mixed_serialization don't make JAX export use `SdyRoundTripExportPipeline` to stringify attributes and convert ops to StableHLO `CustomCallOp`s and back.
+39e03eefd3|2025-06-25|Olli Lupton|cuFFT: remove deprecated enum values
+124c723a61|2025-06-17|jax authors|Prefer binaries in NVIDIA `nvcc` wheel over system CUDA installation in Mosaic GPU implementation.
+639216fa37|2025-06-16|Shanbin Ke|PR #28102: Add cudnn paged attention support in JAX cuDNN SDPA API
+080294cfa8|2025-06-13|Peter Hawkins|Load CUDA libraries up front with cdll.LoadLibrary().
+b7a3250f9d|2025-06-05|Peter Hawkins|Don't repeatedly recompute a tuple of axis names for a membership test.
+6564a4bb5f|2025-05-30|Peter Hawkins|Remove Mac x86 from the installation instructions.
+a57b4a1583|2025-05-27|Bart Chrzaszcz|#sdy remove redundant call to sdy-round-trip-export in JAX export.
+e48080f46c|2025-05-22|jax authors|Add pypi NVIDIA NVCC wheel dependency to the tests that run with pre-built wheels.
+0e24e98032|2025-05-22|Nitin Srinivasan|Add CUDA pytest job strategy to test CUDA packages downloaded from PyPI
+8e4f3b5dab|2025-05-21|jax authors|Introduce the flag `add_pypi_cuda_wheel_deps` that controls if the tests depend on NVIDIA CUDA wheels hermetically.
+c892cda147|2025-05-21|Olli Lupton|Revert "jax-cuda12-plugin: require nvidia-cublas-cu12<12.9"
+5d3134e9fa|2025-05-20|jax authors|Make sure tests with `--build_jaxlib=false` depend on NVIDIA CUDA wheels hermetically.
+18ff6caa4f|2025-05-19|Peter Hawkins|Bump NumPy version to 2.2.6 for 3.13+ Python versions.
+79eb9a5675|2025-05-16|jax authors|Merge pull request #28792 from hawkinsp:aarch64
+3662851375|2025-05-16|Peter Hawkins|Add OMP_NUM_THREADS workaround to more aarch64 CI configuations.
+594e1d233a|2025-05-15|Peter Hawkins|Workaround a crash on aarch64 due to a NumPy bug.
+ec72f173cf|2025-05-14|Peter Hawkins|Fix CI build failure on Mac.
+183425cf05|2025-05-14|Peter Hawkins|Move definition of pjrt_c_api_gpu_plugin.so into jax_plugins/{cuda,rocm}
+d1a1a5530c|2025-05-14|jax authors|Merge pull request #28635 from ROCm:skip-csr-mat-tests-rocm63
+0af3e82053|2025-05-02|Pakize Sanal|Skip CSR matmat/matvec float tests on ROCm <6.4 (NaN issue with beta==0).
+f5c63053eb|2025-05-12|Adam Paszke|[Mosaic GPU] Use f8e4m3fn in place of f8e4m3
+db376303d0|2025-05-06|Adam Paszke|[Mosaic-GPU] [3/3] Add support for communication primitives in MGPU lowering
+108b288bcb|2025-05-05|Olli Lupton|jax-cuda12-plugin: require nvidia-cublas-cu12<12.9
+b96817ab1b|2025-05-01|Andrey Portnoy|[Mosaic GPU] Deallocate TMEM using a single warp
+216de07698|2025-04-23|jax authors|Merge pull request #26975 from ROCm:update-amd-install-docs
+23b63a25a7|2025-04-22|jax authors|Merge pull request #27914 from ROCm:vers-clang-fix
+d52c87235e|2025-03-06|Mathew Odden|Update install docs for AMDGPU
+d45232bd58|2025-04-17|jax authors|Merge pull request #28041 from ROCm:fix-clang-config-upstream
+8073d78aa9|2025-04-16|Nitin Srinivasan|Update job name to show "build only" on Linux ARM64.
+87e4b5f834|2025-04-15|jax authors|Merge pull request #28036 from ROCm:ci_fix_rnn_lowering-upstream
+34c2dbfdc8|2025-03-20|Ruturaj4|Fix lowering code for ROCm RNN
+785d07759d|2025-04-14|Nitin Srinivasan|Disable unknown warning option error on Mac.
+904419cb0e|2025-04-11|Peter Hawkins|Rename TPU bazel test tags.
+ffc33abb5d|2025-04-11|Peter Hawkins|Bump scipy build requirement on Python 3.13.
+7b4555247d|2025-04-08|Jevin Jiang|[ragged-paged-attn] Unify kv strided load to one.
+5d4ac775dd|2025-04-04|Georg Stefan Schmid|PR #26906: [jax.distributed] Allow explicitly setting slice_index
+40a3d0c78d|2025-04-01|jax authors|Create the test targets for the wheel size verification.
+b3d851d722|2025-03-31|Daniel Suo|Add Jax tracing micro benchmarks.
+98b763cfe4|2025-03-28|Nitin Srinivasan|Use a 16 core Windows runner when building artifacts
+d974b09056|2025-03-28|jax authors|Fix error in build.py when trying to build aarch64 jaxlib wheel.
+ea8de7051c|2025-03-25|jax authors|Merge pull request #27382 from ROCm:fix-auditwheel
+3c63f60000|2025-03-25|Peter Hawkins|[JAX] [XLA:Python] Migrate py_socket_transfer to JAX.
+014cf3084a|2025-03-24|jax authors|Merge pull request #26775 from ROCm:rocm-fix-numalib
+dd93eeae2e|2025-03-19|Peter Hawkins|[JAX] Move py_client_gpu into JAX.
+3f91b4b43a|2025-03-18|Peter Hawkins|Move jaxlib/{cuda,rocm}_plugin_extension into jaxlib/{cuda/rocm}/
+080804c78d|2025-03-18|jax authors|Fix logging_test fails on Linux with NVIDIA Driver only.
+e0545a71eb|2025-03-11|jax authors|Remove installation of NVIDIA wheels for CPU tests
+0db14aa342|2025-03-11|jax authors|Add NVIDIA wheel requirements only for Linux builds.
+132f88e8d5|2025-02-26|Charles Hofer|Fix ROCm builds not finding numa library
+cb2eb15739|2025-03-11|Shraiysh|PR #22800: Change the default value of print_operand_shape_ to false and print_large_constants_ to true.
+8af6f70fe0|2025-03-04|jax authors|[JAX] Disable msan and asan for the profiler test running on nvidia gpu
+8f57b8167b|2025-02-28|jax authors|Add build targets for `jax-rocm-plugin` and `jax-rocm-pjrt` wheels.
+8bb3100019|2025-02-27|Kanglan Tang|Add `-Wl,-undefined,dynamic_lookup` as linkopt on macOS
+c7ed1bd3a8|2025-02-27|Dan Foreman-Mackey|Add version check to jaxlib plugin imports.
+03e2c888e2|2025-02-25|jax authors|Merge pull request #26327 from ksebaz:fix-rocm-with-distributed
+6abc76c874|2025-02-04|Sebastian Kehl|Check "jax_rocm_visible_devices" at client creation.
+91c6e449ae|2025-02-13|jax authors|Merge pull request #26461 from ROCm:run-less-rocm-tests
+d50206b830|2025-02-10|Charles Hofer|[ROCm] Only run core tests for ROCm post-build checks
+1ca8807dca|2025-02-07|jax authors|Merge pull request #25810 from ROCm:gh-9948-add-gpu-ci-upstream
+6ad38af473|2025-02-07|jax authors|Merge pull request #26368 from ROCm:fix-rocm-pallas-lowerings
+ebf4a54f4f|2025-01-07|charleshofer|Add AMD ROCm GPU CI post-build check (#137)
+10c2374f61|2025-02-05|Mathew Odden|Fix invalid lowerings for ROCm in Pallas
+9a60e6fce4|2025-01-16|jax authors|Merge pull request #25917 from ROCm:ci_fix_multi_gpu_test_logic-upstream
+cf67e28f79|2025-01-15|jax authors|Merge pull request #25906 from ROCm:ci_add_new_gfx-upstream
+41993fdb24|2025-01-15|jax authors|Merge pull request #25755 from ROCm:ci_rnn_final-upstream
+fe68eb8b25|2024-12-02|Ruturaj4|[ROCm] Implement RNN support
+4de7794faf|2025-01-06|jax authors|Merge pull request #25715 from ROCm:ci_build_code_fixes-upstream
+6b096b0cb0|2024-12-19|Nitin Srinivasan|Use common set of build options when building jaxlib+plugin artifacts together
+bad6f0f0e9|2024-12-19|jax authors|Merge pull request #25440 from ROCm:jax_pypi-upstream
+25713f95f2|2024-12-19|jax authors|Merge pull request #25148 from ROCm:ci_install_sys_libs-upstream
+bfcace4933|2024-11-26|Ruturaj4|[ROCm] ci build and dockerfile changes
+8c4d3db99a|2024-12-11|jax authors|Merge pull request #23225 from snadampal:aarch64_jax
+5fe8bcc734|2024-12-11|jax authors|Merge pull request #25407 from ROCm:remove-cuda-import-in-plugin-upstream
+593143e17e|2024-12-10|Dan Foreman-Mackey|Deduplicate some GPU plugin definition code.
+e370deee0f|2024-12-09|Sunita Nadampalli|add mkldnn+acl build config for aarch64 platform
+cc258f5f61|2024-12-09|jax authors|Merge pull request #25320 from ROCm:gh-9948-fix-kernel-build-upstream
+0c6b967e86|2024-12-04|Charles Hofer|Don't look for CUDA files when building the ROCm wheel
+7b32d88247|2024-12-02|jax authors|Merge pull request #25136 from ROCm:ci_dockerfile_arg_changes-upstream
+ab79066bbe|2024-11-28|jax authors|Merge pull request #25128 from ROCm:ci_fix_wheelhouse_relative_paths-upstream
+b0df405250|2024-11-28|jax authors|Merge pull request #25130 from ROCm:ci_fix_set_options-upstream
+6d4278d290|2024-11-28|jax authors|Merge pull request #25091 from gspschmid:gschmid/nvidia-cuda-nvcc-cu12_12-6-85
+385e2f4339|2024-11-28|jax authors|Merge pull request #25137 from ROCm:ci_enable_https-upstream
+04a4f9bd8f|2024-11-27|jax authors|Merge pull request #25096 from nitins17:update-rocm-ci-scripts
+3d8063209e|2024-11-26|Ruturaj4|Update http to https in amd artifactory url.
+694de6b64c|2024-11-26|Ruturaj4|[ROCm] Change run_multi_gpu set opts
+d30ec2b5b3|2024-10-22|Ruturaj4|[ROCm] fix jax and wheelhouse relative paths
+024e331441|2024-11-26|jax authors|Merge pull request #25084 from ROCm:ci_rocm_version
+6761512658|2024-11-25|Nitin Srinivasan|Re-factor build CLI to a subcommand based approach
+84dc9bab33|2024-11-25|Nitin Srinivasan|Update ROCm scripts to match new build.py usage
+9866372d31|2024-11-25|Georg Stefan Schmid|[cuda] Bump nvidia-cuda-nvcc-cu12 dependency to 12.6.85
+e8934b95eb|2024-11-25|Ruturaj4|[ROCm] Add rocm version information
+f3e7e6829a|2024-11-21|Kyle Lucke|Remove unneeded dependency from rocm_plugin_extension.
+8e292122b7|2024-11-14|jax authors|Merge pull request #24567 from Intel-tensorflow:minigoel/intel-plugin
+68428488c8|2024-10-28|minigoel|Add a link to Intel plugin for JAX
+69b7129a87|2024-10-25|jax authors|Merge pull request #24523 from ROCm:ci_build_fix_2
+bfd7075c39|2024-10-25|Ruturaj4|[ROCm] ci build fixes
+14e0f0e7fa|2024-10-24|Andrey Portnoy|[Mosaic GPU] Query SM and PTX ISA dynamically using driver and LLVM
+dc908b4843|2024-07-11|Gary Miguel|Update installation instructions
+8361eb58e1|2024-10-17|Dan Foreman-Mackey|Activate the FFI implementation of SVD on GPU.
+3bdc57dd29|2024-10-17|jax authors|Merge pull request #24300 from ROCm:ci_rocm_readme
+3c3b08dfd6|2024-10-14|Ruturaj4|[ROCm] Fix README.md to update AMD JAX installation instructions
+d4bbb4fd84|2024-10-16|Phuong Nguyen|added cmdBuffer traits
+82113cd047|2024-10-16|Phuong Nguyen|rm CmdBuffer traits
+f3775aa233|2024-10-08|Phuong Nguyen|added cudaGraph traits + use register_ffi_target()
+f0459907dc|2024-10-15|jax authors|Merge pull request #24316 from ROCm:ci_build_fix
+a2824862f5|2024-10-15|Ruturaj4|[ROCm] build script fix
+cd78c653e7|2024-10-15|Sharad Vikram|[Pallas] Use core_map instead of shard_map for Shmallas - core_map is like a shard_map but it takes in no inputs and outputs - we can use it in Pallas to generalize mapping a function over the cores of a chip (e.g. TensorCores in a TPU or SMs in a GPU) - we specify how the function will be mapped over the device with a `mesh` object. This is also a convenient mechanism for picking the backend for pallas to target
+1de9f25c2d|2024-10-14|jax authors|Merge pull request #24264 from ROCm:ci_apt_update
+57ef7a4a59|2024-10-14|jax authors|Merge pull request #24274 from ROCm:ci_linalg_fix
+ee223d4004|2024-10-13|Ruturaj4|[ROCm] jaxlib linalg fix
+937d79e3f2|2024-10-11|Ruturaj4|[ROCm] apt update
+e4629f6a4c|2024-10-11|jax authors|Merge pull request #24232 from ROCm:ci_rv_clang_clean
+e58ef1af37|2024-10-11|jax authors|Merge pull request #24242 from ROCm:ci_bazel_build
+89cd375c85|2024-10-02|Ruturaj4|[JAX] bazel build rocm changes
+33bcd0cb7a|2024-08-19|Ruturaj4|[ROCm] Bring up clang support for JAX+XLA
+5132a188f7|2024-10-10|Nitin Srinivasan|Refactor JAX's .bazelrc
+e212c77336|2024-10-02|jax authors|Merge pull request #23891 from ROCm:build-fixes-rollup
+9ff891dfa1|2024-09-24|Mathew Odden|[ROCm] Remove broken legacy env vars
+26632fd344|2024-09-27|Peter Hawkins|Replace disable_backends with enable_backends on jax_multiplatform_test.
+ae2c5958e0|2024-09-23|jax authors|Merge pull request #23852 from ROCm:ci_typename
+29a1cb766e|2024-09-23|Ruturaj4|[ROCM] add missing typename keyword to work with gcc
+afaa3bf43c|2024-09-20|Dan Foreman-Mackey|Port GPU kernels for SVD to the FFI.
+cc927dd322|2024-09-19|Vadym Matsishevskyi|Ignore RuntimeWarning "invalid value encountered in cast" for LaxBackedNumpyTests.testUniqueEqualNan
+10057eb739|2024-09-11|Justin Fu|[Pallas] Fix TPU large array indexing tests.
+7c660c4ea0|2024-09-10|Keshav|Squashed commit of the following:
+f90558d317|2024-09-04|jax authors|Merge pull request #23248 from ROCm:rocm-ubuntu-images
+8ccc439d4a|2024-08-30|Kaixi Hou|PR #23223: [NVIDIA] Reduce number of tests for `jax.nn.dot_product_attention`
+88a2008829|2024-08-27|jax authors|Merge pull request #22972 from mgoldfarb-nvidia:mgoldfarb-nvidia/pgo_nsys_converter_update
+140955dce0|2024-08-27|jax authors|Merge pull request #23224 from ROCm:ci_build_script
+45b871950e|2024-08-26|Peter Hawkins|Fix a number of minor problems in the ROCM build.
+b38f985b01|2024-08-26|Bryan Massoth|Add a callout that LibTPU now supports profiling of SparseCore for TPUv5p chips which will be viewable in Tensorboard Profiler's TraceViewer tool.
+9ce8de5fb0|2024-08-23|Ruturaj4|[ROCm] add build file.
+a247058327|2024-08-22|jax authors|Merge pull request #23146 from ROCm:rocm62-fixes
+5c2ffa893f|2024-08-19|Mathew Odden|* Add conditional docker interactive mode
+6a2a96c3b8|2024-08-21|jax authors|Merge pull request #23166 from ROCm:ci_bazel_build
+c41d644886|2024-08-20|Ruturaj4|[ROCm] Fix bazel build issue
+7758a9c42c|2024-08-20|jax authors|Merge pull request #22924 from ROCm:rocm-jax-stable-2024_08_07
+e06be544d4|2024-07-31|Ruturaj4|[ROCm] improve gpu script
+3d942ef22e|2024-08-16|jax authors|Merge pull request #23086 from ROCm:ci_build_fix
+fd7c52d213|2024-08-15|Ruturaj4|[ROCm] Fix python in rocm ci_build script.
+599c13aa09|2024-08-14|jax authors|Introduce hermetic CUDA in Google ML projects.
+b2eb2d4f30|2024-08-12|jax authors|Merge pull request #22600 from ROCm:feat/manylinux_2_28
+319ebf81c1|2024-07-31|Mathew Odden|Add defaults for ROCm build vars
+a1a0a4ecdd|2024-07-30|Mathew Odden|Add support for ROCm development builds
+3175f13c59|2024-07-25|Mathew Odden|Add internal release support to get_rocm.py
+1e58d76772|2024-07-17|Mathew Odden|[ROCm] Change ROCm builds to manylinux wheels
+be4d52b814|2024-08-12|jax authors|Merge pull request #22667 from ROCm:rocm-jax-triton-add-get_arch_detail
+4b7c198a1c|2024-07-25|Rahul Batra|[ROCm]: Add get_arch_details for triton kernel call
+de02988e94|2024-08-07|jax authors|Merge pull request #22909 from ROCm:ci_fix_solver_paths
+a2d79936df|2024-08-07|Ruturaj4|[ROCM] Fix BUILD.bazel library source paths
+aec6efb44b|2024-08-06|jax authors|Merge pull request #22649 from ROCm:ci_jax_export_harness
+cc9665749f|2024-08-06|jax authors|Merge pull request #22901 from ROCm:ci_test_harness_vmap
+707cdd4706|2024-08-06|Ruturaj4|[ROCM] Fix hipsolverSsyevd tests due to align with the rocm behavior.
+35c70fd3ec|2024-07-24|Ruturaj4|[ROCM] Fix export harness tests
+261cf52020|2024-08-02|jax authors|Merge pull request #22828 from ROCm:ci_add_packages_dockerfile
+7d6fa3c05b|2024-01-30|Rahul Batra|[ROCm]: Add support to continue on fail, fix script paths and update Dockerfile to add necessary packages
+35ba6f78bb|2024-07-30|Gleb Pobudzey|Add /dev/nvidiactl to the list of NVIDIA GPU devices. This is to cover the use case where a subset of GPUs are exposed to Docker/Kubernetes; the container might not necessarily see /dev/nvidia0.
+0224235edf|2024-07-29|Gleb Pobudzey|Skip cuda backend initialization if no nvidia GPUs are visible.
+e14752c0ab|2024-07-25|jax authors|Merge pull request #22642 from ROCm:ci_jax_exp
+f7039b9142|2024-07-24|Ruturaj4|[ROCM] rocm plugin is no longer experiemental!
+21951db84a|2024-07-18|Shuhan Ding|adopt numpy rank promotion config in metal test
+ab9fc2d839|2024-07-17|Shanbin Ke|PR #22404: [cuDNN SDPA] fix bias sharding check and dbias calculation
+09531d2ff8|2024-07-16|Kaixi Hou|PR #22330: [NVIDIA] Remove logic of combining bias and mask
+21e9dabdad|2024-07-15|jax authors|Merge pull request #22465 from ROCm:ci_multiprocess_gpu_test
+fb5c516405|2024-07-15|Ruturaj4|[ROCM] test_computation_follows_data fix for rocm and cuda
+1699d04f66|2024-07-12|jax authors|Merge pull request #22419 from ROCm:ci_rocm_version_fix
+637370baa0|2024-07-12|Ruturaj4|[ROCM] Fix version checks after rocm pjrt integration
+df6080f346|2024-07-08|Kaixi Hou|PR #21371: [NVIDIA] Add new SDPA API to jax.nn
+ceea8dc3fe|2024-07-07|Shanbin Ke|PR #22078: [cuDNN SDPA] combine mask with bias to support public SDPA API
+cad751fc6d|2024-07-02|jax authors|Merge pull request #22233 from ROCm:ci_remove_mosaic_dep
+fcaeea4876|2024-07-02|jax authors|Merge pull request #22232 from ROCm:ci_typed_xla_ffi
+65e237ed9d|2024-07-02|jax authors|Merge pull request #22231 from ROCm:ci_absl_status
+332435e028|2024-07-02|Ruturaj4|[ROCM] make mosaic dependency cuda specific
+58b658cfb8|2024-07-02|Ruturaj4|[ROCM] add typed XLA FFI support in rocm specific code
+4b936233a6|2024-07-02|Ruturaj4|[ROCM] Replace xla::Status with absl::Status in rocm_plugin_extension.cc
+00528b9858|2024-06-27|jax authors|`libdevice.10.bc` is removed from JAX wheels bundle.
+fb4ab2baa1|2024-06-26|jax authors|Merge pull request #22055 from Intel-tensorflow:yimei/remove_block_fp16_oncpu
+93e8167e19|2024-06-26|jax authors|Merge pull request #22062 from ROCm:ci_export_test_fix
+41d0a38fef|2024-06-26|jax authors|Merge pull request #22039 from ROCm:ci_rocm_platform_fix
+96cf5d53c8|2024-06-26|jax authors|Merge pull request #21916 from ROCm:ci_pjrt
+651cc1cb6c|2024-06-24|Ruturaj4|[ROCM] Fix export test for rocm
+f787941ade|2024-06-21|Ruturaj4|[ROCM] Fix rocm platform name in nm.py
+a00d030248|2024-06-18|Ruturaj4|[ROCM] nits and fixes
+12ffb2fa23|2024-06-18|jax authors|Merge pull request #21809 from ROCm:rocm_pallas_support
+5f87fd1ec8|2024-06-10|Rahul Batra|[ROCm]: Pallas updates for ROCm
+690dba546c|2024-06-17|Ruturaj4|[JAX] change rocm build file for pjrt plugin
+99c2b7b4e9|2024-06-12|Ruturaj4|[ROCm] Bring-up pjrt support
+4ea73bf787|2024-06-17|Adam Paszke|Use constant memory to pass in TMA descriptors to the kernel
+4400ac4585|2024-06-12|rahulbatra85|Copybara import of the project:
+f4c6437837|2024-06-07|jax authors|Merge pull request #21680 from ROCm:ci_spmm
+d2ab42de3d|2024-06-05|Ruturaj4|[ROCm] Add rocm support in nm.py lowering code
+8f090b3465|2024-06-04|jax authors|Merge pull request #21619 from ROCm:ci_threefry
+10d7827966|2024-06-03|Ruturaj4|[ROCm] Add hip specific checks in threefry test
+56fed63b70|2024-05-29|Shuhan Ding|roll back cumulative reductio lowering on METAL
+720d2b8708|2024-05-28|jax authors|Merge pull request #21376 from ROCm:ci_f8
+41e4c25dc1|2024-05-22|Ruturaj4|[ROCm] Add float8_e4m3fnuz and float8_e5m2fnuz support for Rocm
+9ba77f8ecd|2024-05-16|Olli Lupton|Skip a test when run with cuSolver >= 11.6
+06d2e489eb|2024-05-20|Shanbin Ke|Copybara import of the project:
+974c72b9a1|2024-05-20|jax authors|Merge pull request #21292 from ROCm:rv_stable_051624
+ba8480a212|2024-05-12|Jieying Luo|Register TPU profiler plugin when get_topology_desc is called with tpu platform.
+4b62425b42|2024-05-08|Sergei Lebedev|Renamed is_device_gpu_at_least to is_cuda_compute_capability_at_least
+d014f5dc5f|2024-05-06|Peter Hawkins|Compute source maps when pretty-printing jaxprs.
+28fe45d872|2024-05-02|Shuhan Ding|metal_plugin ci with jaxlib nightly
+582c56a707|2024-05-02|jax authors|Change determination of cloud TPU to check for TPU chips.
+268b39d426|2024-04-26|Sergei Lebedev|Added a GPU-specific approximate tanh to Pallas
+aebe82a78f|2024-04-24|Sergey Kozub|Add JAX API that provides sparse matmul support (2:4 structured sparsity)
+eabd1bc7fc|2024-04-15|jax authors|Merge pull request #20703 from jakevdp:metal-ci-nightly
+3f6c4fc60d|2024-04-10|Jake VanderPlas|CI: run the metal CI nightly & on PRs touching the config file
+f5cc272615|2024-04-09|jax authors|Merge pull request #20646 from ROCm:rcom-ci-tsl-path-fix
+97bf2d2bb8|2024-04-08|Ruturaj4|[ROCm]: fix tsl path
+1e1906bd68|2024-03-28|Benjamin Chetioui|[XLA:GPU] Deprecate Triton codegen before Ampere.
+f6ed6241ae|2024-03-22|jax authors|Merge pull request #20342 from ROCm:rocm-export_test-add-rocm-platform
+2848cda34c|2024-03-21|jax authors|Merge pull request #20341 from ROCm:rocm_add_hipStreamWaitEvent
+8575055571|2024-03-08|Rahul Batra|[ROCm]: Add missing hipStreamWaitEvent API call
+11c35cd84c|2024-02-01|Rahul Batra|[ROCm]: Add rocm as platform in export_harnessess_multi_platform_test
+82ee60bccd|2024-02-01|Rahul Batra|[ROCm]: Add rocm as platform in export_test
+c2bbf9c577|2024-03-18|Peter Hawkins|Remove some code to support older CUDA and CUSPARSE versions.
+3e5e9622f3|2024-03-18|jax authors|Remove 6 failing tests on JAX aarch64/arm64 linux and macos builds
+cdafb8fd14|2024-03-15|Sergei Lebedev|Update the lowering for div_p to require f32/f64 for floating point inputs
+f0afc1b43d|2024-03-07|Kanglan Tang|Add an experimental build-only continuous cross compile build for Linux Aarch64
+9bdad4debe|2024-02-22|Shuhan Ding|setup ci for jax-metal plugin
+63cc46df47|2024-03-04|Adam Paszke|Treat both aarch and arm as possible ARM prefixes
+5a732ad89f|2024-03-01|Abhinav Goel|Adding script to convert NVIDIA nsys profiles to pbtxt
+ef40b85c8b|2024-02-21|Peter Hawkins|Don't build the Triton MLIR dialect on Windows
+206398a208|2024-02-05|jax authors|Merge pull request #19599 from ROCm:rocm-add-triton_command_buffer
+f01c27f65a|2024-01-31|Rahul Batra|[ROCm]: Add ROCm command buffer support for triton kernel
+5e009f9ff1|2024-01-29|Anlun Xu|Make triton kernels compatible with command buffers
+70ea84d67f|2024-01-25|jax authors|Merge pull request #19485 from ROCmSoftwarePlatform:rocm-enable_tridiagonal_solve
+ebfce197ea|2024-01-24|Michael Levesque-Dion|Emit dense arrays for StableHLO ops migrating to dense arrays
+831c25ff8c|2024-01-24|jax authors|Merge pull request #19497 from ROCmSoftwarePlatform:rocm-log-pytest-html-report
+ef7694f26a|2024-01-17|zahiqbal|[ROCM]: Generating pytest html logs from unit-tests.
+fb4b491fc0|2024-01-23|zahiqbal|[ROCM]: enable linalg_test.py::test_tridiagonal_solve.
+8226ff3880|2024-01-22|jax authors|Merge pull request #19455 from ROCmSoftwarePlatform:rocm-jaxlib-docker-rocm6.0-updates
+f997609e76|2023-12-27|Rahul Batra|[ROCm]: Updates hip headers path for ROCm 6.0
+b7a7f0bd80|2023-12-15|Rahul Batra|[ROCm]: Dockerfile updates
+1146a51569|2023-12-19|jax authors|Merge pull request #18967 from ROCmSoftwarePlatform:rocm-sparse-fix
+d7b2590805|2023-12-13|Rahul Batra|[ROCm]: Lower sparse(some) ops correctly for ROCm
+2bff2f4094|2023-12-12|Matthew Johnson|[shard-map] fix varargs error message bug
+f210b0f95a|2023-12-12|Yash Katariya|Add a flag `jax_require_devices_during_lowering` to control if physical devices are passed during lowering to stablehlo. This is temporary to unblock nvidia.
+7274960a6d|2023-12-01|Peter Hawkins|Remove nightly NVIDIA GPU multiprocess CI.
+cb182b8b22|2023-11-13|Peter Hawkins|Use a Jacobi SVD solver for unbatched SVDs up to 1024x1024 on NVIDIA GPUs.
+9592ae26cc|2023-10-27|Frédéric Bastien|Apply suggestions from code review
+88fe0da6d1|2023-10-18|jax authors|Merge pull request #18078 from ROCmSoftwarePlatform:rocm-jax-triton
+b4b97cd8e8|2023-09-20|Rahul Batra|[ROCm]: Add jax-triton support for ROCm
+b8c0ca1185|2023-10-11|Peter Hawkins|Add a version constraint on nvidia-nvjitlink-cu12.
+269d7ce5c1|2023-10-10|Jieying Luo|Remove take_ownership support in DLPack.
+04bee99283|2023-10-10|Peter Hawkins|Update references to aarch64 support in the README.
+5a2712129f|2023-10-05|Peter Hawkins|Fix NumPy warning when casting negative float to unsigned in tan() test on aarch64 under Python 3.12
+6c0924920e|2023-10-03|jax authors|Merge pull request #17910 from hawkinsp:rocm
+578478b24a|2023-10-03|Peter Hawkins|Remove references to the ROCm TensorFlow repository in AMD build instructions.
+e6a62fcd11|2023-09-29|Peter Hawkins|[PJRT] Split the GpuId() platform constants into CudaId()/RocmId().
+1885c4933c|2023-09-27|Peter Hawkins|Add a new internal test utility test_device_matches() and use it instead of equality tests on device_under_test().
+210fab1aae|2023-09-23|Peter Hawkins|Remove the "No GPU/TPU found" warning.
+fb97f48870|2023-09-26|Peter Hawkins|Update install instructions for AMD (ROCm) GPUs to point to AMD's docker container.
+f863cfbaad|2023-09-16|Peter Hawkins|Relax some test tolerances to fix failures on Linux aarch64.
+65de2cf907|2023-09-15|Peter Hawkins|Relax tolerance of a test that fails on Linux aarch64.
+34ea2b2e8a|2023-09-12|Andrey Portnoy|Increase comparison tolerance in SciPy spatial RotationMean subtest
+05d2432e9e|2023-09-11|jax authors|Merge pull request #17527 from ROCmSoftwarePlatform:rocm_build_updates_1
+4091ac646c|2023-08-02|Rahul Batra|[ROCm]: Fix duplicate deps include
+ef79c19093|2023-07-28|Rahul Batra|[ROCm]: Dockerfile and build script updates
+70b7d50181|2023-08-24|Peter Hawkins|Switch jaxlib to use nanobind instead of pybind11.
+1ddc340a1a|2023-08-10|John QiangZhang|Fix typo here. 'gpu' should be 'cuda' or 'rocm' here.
+8b58e38ec5|2023-06-07|Skye Wanderman-Milne|Add `jax_debug_log_modules` config option.
+60d481078e|2023-07-11|jax authors|Merge pull request #16523 from ROCmSoftwarePlatform:rocm-update-build-doc
+f7a71e4ca5|2023-07-11|jax authors|Merge pull request #16543 from ROCmSoftwarePlatform:rocm-enable-eighidentity-test
+3ec5f73db0|2023-07-11|jax authors|Merge pull request #16542 from ROCmSoftwarePlatform:rocm-enable-svdontiny-test
+2650c14cf5|2023-06-23|Rahul Batra|[ROCm]: Re-enable EighIdentity test
+c5bf05d66b|2023-06-23|Rahul Batra|[ROCm]: Re-enable SvdOnTinyElement test
+e123d1e920|2023-06-22|jax authors|Merge pull request #16508 from hawkinsp:metal
+80bd361364|2023-06-20|Rahul Batra|[ROCm]: Update README.md
+85a84fdee8|2023-06-21|Peter Hawkins|Add a link to the Apple Metal plugin to the JAX README.
+3cfb57d49a|2023-06-20|jax authors|Merge pull request #16498 from ROCmSoftwarePlatform:rocm-update-build-defaults
+88a2c8ca5e|2023-06-20|Rahul Batra|[ROCm]: Updates defaults in build script
+632c79093e|2023-06-20|jax authors|Merge pull request #16437 from ROCmSoftwarePlatform:rocm-updates-build
+b0e541a730|2023-02-28|Rahul Batra|[ROCm]: Updates for container and build script 	-Updated dockerfile.ms 	-Updated build script to switch building against XLA repo   	-Update CI script 	-Update jaxlib setup.py to add rocm version
+d246cefee6|2023-04-17|Frederic Bastien|Raise a better error.
+e5802dca7f|2023-05-16|Jake VanderPlas|Fix warnings & incorrect return value in dtypes.assubdtype
+46d30ba29e|2023-05-12|Peter Hawkins|Drop mentions of the CUDA 11.4/CUDNN 8.2 wheel.
+dfbbc2551c|2023-03-31|jax authors|Merge pull request #15317 from ROCmSoftwarePlatform:rocm_pmap_fix
+13e45c8953|2023-03-30|Rahul Batra|[ROCm]: Run pmap test on specific number of GPUs
+c6956f742e|2023-02-22|George Necula|[jax2tf] Use CUDA and ROCM instead of GPU for XlaCallModuleOp platforms
+edff87eb07|2023-02-17|jax authors|Merge pull request #13613 from ROCmSoftwarePlatform:rocm_rt_build
+0dde7a0fb1|2023-02-17|Chao|Update Dockerfile.ms
+ec56d71d01|2023-02-10|Peter Hawkins|Drop support for NVIDIA Kepler series GPUs in jaxlib builds.
+357b48d29a|2023-02-09|jax authors|Merge pull request #14391 from ROCmSoftwarePlatform:rocm_switch_to_rocm54
+253cd4d9d1|2023-02-09|jax authors|Merge pull request #14387 from ROCmSoftwarePlatform:rocm_reenable_dirichlet_test
+7d0d9b706e|2023-02-09|Rahul Batra|[ROCm]: Re-enable Dirichlet Tests on ROCm
+023226e181|2023-02-07|Rahul Batra|[ROCm]: Move dockerfile to ROCm5.4
+9c827fbd9a|2023-02-07|jax authors|Merge pull request #14340 from ROCmSoftwarePlatform:rocm_reenable_linalg_sparse_tests
+01a10a1d06|2023-02-07|Rahul Batra|[ROCm] Re-enable some linalg and sparse tests
+cff92a4d3b|2022-12-19|jax authors|Merge pull request #13716 from ROCmSoftwarePlatform:rocm_disable_tests
+3391a5e385|2022-12-19|Rahul Batra|[ROCm]: Disable some tests on ROCm platform
+71569e1d16|2022-12-12|Yash Katariya|Remove the specialized sm versions for testing. It caused release wheels to ship without correct sm versions compiled in.
+a2c9fc02e4|2022-10-11|Chao Chen|jax-rocm runtime/ci dockerfile multistages
+a7900166d1|2022-12-06|jax authors|Merge pull request #12962 from hawkinsp:rocm
+4443b861a5|2022-11-30|Yash Katariya|Remove local imports of array.py. The remaining local imports are in pxla.py but I will chip away at them when we delete SDA and move some more APIs out of experimental.
+120125f3dd|2022-11-17|Skye Wanderman-Milne|Make pytest-xdist work on TPU and update Cloud TPU CI.
+8b46faa3ae|2022-11-16|jax authors|Merge pull request #11947 from ROCmSoftwarePlatform:rocm_dlpack_support
+d4cc5882d2|2022-11-11|jax authors|Merge pull request #13215 from ROCmSoftwarePlatform:sytrd
+042595bc4c|2022-11-07|jax authors|Merge pull request #12890 from ROCmSoftwarePlatform:rocm_enable_multi_gpu_test
+96eaf1d7d1|2022-08-16|Rahul Batra|[ROCM]: Enable more array interoperability tests
+4370b3385f|2022-08-16|Rahul Batra|[ROCm] Add dlpack backend support
+0c119cbb59|2022-10-27|jax authors|Merge pull request #13013 from ROCmSoftwarePlatform:rocm_update_amdgpu_archs
+663441007c|2022-10-27|Rohit Santhanam|[ROCm] Added gfx90a and gfx1030.
+e84a7e25b2|2022-10-20|Rahul Batra|[ROCm]: Enable/update multiprocess gpu tests for ROCm
+0814770601|2022-10-26|Peter Hawkins|Fix FP8 compilation failure in jaxlib stemming from the CUDA/ROCM merge.
+a852710a09|2022-10-25|Peter Hawkins|Merge CUDA and ROCM kernel code in jaxlib.
+dc7e676521|2022-10-24|Peter Hawkins|Add instructions for building with ROCM.
+8536faec67|2022-10-19|jax authors|Merge pull request #12871 from ROCmSoftwarePlatform:rocm_docker_fix_for_pip
+680096cf04|2022-10-19|Rohit Santhanam|[ROCm] Fix ROCm dockerfile to remove 2020-resolver opt in.
+7a323b7b9d|2022-10-11|jax authors|Merge pull request #12748 from ROCmSoftwarePlatform:fixedROCm_builds_typo
+33f18fe27b|2022-10-07|jax authors|Merge pull request #12703 from ROCmSoftwarePlatform:rocm-ci-update2
+34f6646050|2022-10-07|Jason Furmanek|Add default setting for TENSORFLOW_ROCM_COMMIT
+363cc124e3|2022-10-07|jax authors|Merge pull request #12197 from ROCmSoftwarePlatform:fixedRocmUnitTestsSkip
+1f3048bcf2|2022-10-06|jax authors|Merge pull request #12573 from ROCmSoftwarePlatform:rocm-ci-update
+4fb5da4daf|2022-10-03|jax authors|Merge pull request #12612 from ROCmSoftwarePlatform:rocm_53_enhancements
+b815ac9d8e|2022-10-01|Rohit Santhanam|[ROCm] Upgrade to ROCm 5.3 and associated enhancements
+0783f8982d|2022-09-29|Jason Furmanek|[ROCM] Add TENSORFLOW_ROCM_COMMIT parameter to ROCM ci build
+aafc70d293|2022-09-28|jax authors|Merge pull request #12556 from hawkinsp:rocm
+f7bafb3d4c|2022-09-28|Peter Hawkins|Disable multiprocess_gpu_test that fails on ROCm.
+2a7b3197e0|2022-09-26|Roy Frostig|add `nvidia-smi` question to bug template
+6c47dc51cb|2022-09-23|jax authors|Merge pull request #12471 from ROCmSoftwarePlatform:rocm-dockerfile-update
+9a11b61829|2022-09-22|Jason Furmanek|[ROCM] Update Dockerfil.rocm to Ubuntu20
+1c69f594fb|2022-09-01|Chao Chen|testSphHarmOrderZeroDegreeOne and test_custom_linear_solve_cholesky have been fixed in ROCm, no need to skip
+8f045b12d6|2022-08-30|Roy Frostig|internal rename: swap mentions of "custom eltypes" for "opaque dtypes"
+560cc366e1|2022-08-23|jax authors|Merge pull request #12032 from ROCmSoftwarePlatform:rocm_hipsparse_fix
+82adc6a1d0|2022-08-21|Rohit Santhanam|[ROCm] Enhance hipsparse to reach parity with cusparse based on commit https://github.com/google/jax/commit/d37b711dd46b19baf75d990e14493c80586fcd37.
+1e242be03b|2022-08-16|Peter Hawkins|Bump test tolerance for eigenvalue test.
+8f1a346198|2022-08-16|Peter Hawkins|Recommend using the cuda-nvcc package from the "nvidia" conda channel to fetch ptxas.
+03876bd702|2022-08-16|Peter Hawkins|build.py fixes.
+e81578a9fa|2022-08-10|jax authors|Merge pull request #11780 from ROCmSoftwarePlatform:rocm_update_dockerfile
+1b3542427e|2022-08-06|Rohit Santhanam|[ROCm] Update Dockerfile.rocm.
+1565fd2525|2022-08-04|Sudhakar Singh|Squashed commit of the following:
+c3af67ebcc|2022-07-29|Peter Hawkins|Add configuration options jax_cuda_visible_devices and jax_rocm_visible_devices.
+d0162cd37e|2022-07-20|jax authors|Merge pull request #11533 from ROCmSoftwarePlatform:rocm_disable_lobpcg_test
+ac731bb4cc|2022-07-19|jax authors|Merge pull request #11518 from ROCmSoftwarePlatform:rocm_disable_dlpack_unit_tests
+c4b37ad8a1|2022-07-18|Rohit Santhanam|[ROCm] Disable lobpcg unit test for ROCm until performance issue is resolved.
+235ea7059c|2022-07-17|Rohit Santhanam|[ROCm] Disable new array_interoperability dlpack tests.
+b05e2b4c57|2022-06-30|jax authors|Merge pull request #11123 from ROCmSoftwarePlatform:revert_rocm_unit_test_enablement
+35f5d0fa06|2022-06-29|jax authors|Merge pull request #11266 from ROCmSoftwarePlatform:rocm_fixes
+dd948141d5|2022-06-29|jax authors|Merge pull request #11302 from ROCmSoftwarePlatform:upgrade_to_rocm_52
+080cf47002|2022-06-25|Rohit Santhanam|[ROCm] Fixes for compilation failures caused by compiler changes in ROCm Tensorflow fork.
+721602ef59|2022-06-28|Rohit Santhanam|Upgrade ROCm build docker to ROCm version 5.2.
+21d69d1db0|2022-06-16|Rohit Santhanam|Revert unit test enablement for ROCm (from 8d9f17df19a647577357398c7a57ceb6eb6b9f04).
+b0f4cf46b3|2022-06-03|jax authors|Merge pull request #10970 from ROCmSoftwarePlatform:rocm_python_callback_enablement
+75b070e3e7|2022-06-03|Rohit Santhanam|[ROCm] Enable XLA python callback on ROCm.
+3d82866340|2022-05-23|jax authors|Merge pull request #10789 from ROCmSoftwarePlatform:rocm_lu_pivots_fix
+457336f6b0|2022-05-23|Rohit Santhanam|[ROCm] Fix hip_lu_pivots_to_permutation.
+abe88f543b|2022-05-20|jax authors|Merge pull request #10764 from ROCmSoftwarePlatform:rocm_hipblas_fixes
+f9321f2536|2022-05-19|Rohit Santhanam|Fix hipblas kernels for ROCm.
+1b0be5095a|2022-05-11|jax authors|Merge pull request #10658 from ROCmSoftwarePlatform:rocm_unit_test_enablement
+8d9f17df19|2022-05-10|Rohit Santhanam|Disabled one and enabled several unit tests for ROCm.
+4fa4872fc5|2022-05-09|jax authors|Merge pull request #10629 from ROCmSoftwarePlatform:rocm_unit_test_fixes
+a5c385327c|2022-05-09|Rohit Santhanam|Fix unit test failures on ROCm.
+78fafc5832|2022-05-06|jax authors|Merge pull request #10612 from ROCmSoftwarePlatform:rocm_build_fixes
+bbdcec84f8|2022-05-06|Rohit Santhanam|Fixes to enable JAX to build on ROCm.
+08c3c2ec24|2022-05-06|Peter Hawkins|Split CUDA and HIP C++ code in jaxlib into separate directories.
+562e27d72d|2022-05-06|Peter Hawkins|Merge remaining CUDA and ROCM Python code.
+4618f9ce03|2022-05-05|Peter Hawkins|Consolidate hip_prng and cuda_prng.
+931bf3674b|2022-05-05|Peter Hawkins|[JAX] Split the "gpu" platform in internal JAX usage into separate "cuda" and "rocm" platforms.
+f2af76d0ad|2022-04-16|jax authors|Merge pull request #10217 from ROCmSoftwarePlatform:rocm_fixes
+175d3ff7c6|2022-04-10|Rohit Santhanam|ROCm specific fixes.
+28842151c6|2022-04-06|jax authors|Merge pull request #10167 from ROCmSoftwarePlatform:rocm_solver_api_consolidation
+6c560b14a7|2022-04-06|Rohit Santhanam|Consolidation of hipsolver/cusolver APIs.
+6bff559661|2022-03-31|jax authors|Merge pull request #10101 from ROCmSoftwarePlatform:upgrade_to_rocm_51
+190501bc19|2022-03-31|Rohit Santhanam|Upgrade ROCm build docker to ROCm version 5.1.
+21095b04dd|2022-03-25|jax authors|Merge pull request #9986 from ROCmSoftwarePlatform:fix_hipsparse_spmm_coo
+8cd02946b5|2022-03-17|Reza Rahimi|Fix for hipsparse in ROCm.
+765d11d50c|2022-03-14|Jake VanderPlas|Fix ROCM BUILD rule
+cf9a900d78|2022-03-03|jax authors|Merge pull request #9584 from ROCmSoftwarePlatform:rocm_refactor_jaxlib
+616df55ad4|2022-03-03|Jake VanderPlas|Gate ROCM targets in BUILD file.
+a0d9d81f92|2022-02-15|Reza Rahimi|Update JAX to use new math libraries in ROCm-5.0.
+d704c151fa|2022-02-17|Peter Hawkins|Clarify the NVidia driver version requirements.
+384042d0e7|2022-01-28|Peter Hawkins|Clarify the required NVidia driver versions in the JAX readme instructions.
+3ac3ec9a83|2021-11-12|jax authors|Merge pull request #8524 from reza-amd:patch-1
+eedf6e823d|2021-10-20|Jake VanderPlas|jnp.histogramdd: more succinct density computation
+9c5009efd5|2021-09-18|brett koonce|tweak cuda/rocm targets
+d0acd9f343|2021-09-17|yashkatariya|Add flags to configure the cuda_compute_capability and rocm_amd_targets
+2ecf08dacb|2021-08-25|Jake VanderPlas|jnp.histogramdd: fix support for range argument
+49ab9c2f08|2021-08-17|jax authors|Merge pull request #7649 from ROCmSoftwarePlatform:fix_rocm_gpu_targets
+f454f6b7b8|2021-08-17|Reza Rahimi|fix rocm_amdgpu_targets for rocm
+5e2534c0c1|2021-08-16|jax authors|Merge pull request #7633 from ROCmSoftwarePlatform:fix_rocm_custom_call_status
+16a110e4ff|2021-08-16|Reza Rahimi|fix custom_call_status for rocm
+45aaf8a647|2021-08-10|Jean-Baptiste Lespiau|Make it possible to return a C++ `ShardedDeviceArray`.
+3f8d0f0aaf|2021-08-03|jax authors|Merge pull request #7422 from ROCmSoftwarePlatform:add_rocm_test_util
+29187a3317|2021-07-19|jax authors|Merge pull request #7315 from ROCmSoftwarePlatform:fix_pr_7306_rocm
+4fa79ce1cb|2021-07-18|Cloud Han|fix machine tag, on windows platforms.machine() returns AMD64 instread of x64_64
+39526a0d08|2021-06-03|jax authors|Merge pull request #6873 from ROCmSoftwarePlatform:fix_rocm_linalg
+7d4551dd45|2021-05-10|Peter Hawkins|Add support for arm64 builds to build.py and build_wheel scripts.
+79a7f7bca8|2021-04-26|Peter Hawkins|Don't build CUDA 11.2 wheels.
+1614572eb9|2021-04-19|Skye Wanderman-Milne|Add optional distributed debugging logging.
+d58563845b|2021-01-20|jax authors|Merge pull request #5470 from inailuig:fix-rocm-build
+57405b0dc1|2021-01-20|Clemens Giuliani|fix building on ROCm
+dbe9ff5f26|2021-01-13|jax authors|Merge pull request #5393 from inailuig:rocm-fix-svd
+ce84bdb8fa|2020-12-19|Clemens Giuliani|fix svd on ROCm
+a8518769a2|2020-12-17|jax authors|Merge pull request #5115 from inailuig:rocm-gpukernels
+4981c53ac1|2020-12-05|Clemens Giuliani|Add BLAS and LAPACK gpu kernels for ROCm
+f969a74be2|2020-12-07|jax authors|Merge pull request #5114 from inailuig:rocm
+330e69dd30|2020-12-05|Clemens Giuliani|Add support for ROCm
+d001ac6b8a|2020-10-20|Peter Hawkins|[JAX] Add support for retaining ownership of DLPack tensors.
+0893b08a6f|2020-09-21|Alex Minnaar|histogramdd implemenation
+428217b15c|2020-08-13|Skye Wanderman-Milne|Update auto jaxlib install to use nvcc CUDA version instead of nvidia-smi. (#4050)
+ff24f9a2f7|2020-04-20|George Necula|Added FAQ entry about relationship between VJP and JVP (#2762)
+a1b4fe47bd|2020-04-17|Skye Wanderman-Milne|Update automatic jaxlib install command to use nvidia-smi instead of nvcc. (#2758)
+bbf7a432e8|2020-04-13|Peter Hawkins|Update semantics of to_dlpack. (#2707)
+4c2ec3e442|2019-05-07|Matthew Johnson|ship it
+aaff39a7ee|2019-01-17|Peter Hawkins|Change Linux docker wheel build to build separate wheels for each minor Python version.

@@ -62,7 +62,7 @@ Analyze AI repositories to better understand how AI software projects are optimi
 
 3. **Catalog kernels.** Create a list of kernels in `docs/kernels.md`, sorted by backend. Compare equivalent kernels across different backends.
 
-4. **Document findings.** Write findings in `docs/findings.md` with one section per optimization, bug, hang, fix, or improvement. Flush this file after each analysis round.
+4. **Document findings.** Write findings in `docs/findings-{PROJECT}.md` with one section per optimization, bug, hang, fix, or improvement. Flush this file after each analysis round.
 
 5. **Document authors.** Record authors, the projects they contributed to, their affiliations, languages used, and other relevant details. Save this in `docs/authors.md`.
 
@@ -81,10 +81,12 @@ Analyze AI repositories to better understand how AI software projects are optimi
 
 8. **Draw the dependency graph.** Create an infographic that draws a dependency tree of the cloned projects, using the resolution from `docs/dependencies.md` to show how they relate to one another (e.g., which libraries embed which kernels, which frameworks depend on which backends, shared lineage such as SYCL TLA's CUTLASS fork). Save it as `docs/infographic.md` (with a rendered image, e.g. `docs/infographic.png`, generated via a tool such as Mermaid, or D3).
 
+9. **Note key functions and call graphs.** Note key functions implementing device capability and functions that call into these. Try to use a static analysis tool to map out the call graph.
+
 ## Notes
 
 - Context limits may be a constraint. If so, work in chunks of 64k or 32k.
-- Use one subagent per repository to speed up processing.
+- Use one subagent per repository to speed up processing. Database concurrency is OK as SQLite is the engine resolving multiple updates.
 - Use relative file paths when referencing documentation (`docs/kernels.md`, `docs/findings.md`, `docs/authors.md`, `docs/dependencies.md`).
 - `findings.db` is a first-class output alongside `docs/` — keep it and do not delete it after the analysis.
 
@@ -106,7 +108,9 @@ repository's commit history.
 | `commit_id`| TEXT   | Full 40-hex commit SHA of the finding. |
 | `message`  | TEXT   | Original commit message / subject line. |
 | `notes`    | TEXT   | Analyst notes: what the optimization / bug / hang / fix does and why it matters for non-CUDA or CUDA behavior. |
-| `backend`  | TEXT   | Target hardware backend. Values observed: `sycl`, `cuda`, `vulkan`, `opencl`, `amx`, `rocm`, `metal`, `webgpu`. |
+| `author`   | TEXT   | Commit author name (`%an`) — recorded per finding, as required by step 2. |
+| `date`     | TEXT   | Commit author date, ISO `YYYY-MM-DD` (`%aI` truncated). |
+| `backend`  | TEXT   | Target hardware backend. Values observed: `cuda`, `rocm`, `sycl`, `xpu`, `oneapi`, `ipex`, `amx`, `vulkan`, `opencl`, `metal`, `webgpu`, `dml`, `cpu`, `triton`, `tpu`, `npu`, `hpu`, `neuron`, `musa`, `mlu`, `onnx`, `openvino`. |
 
 ### Indexes
 
@@ -114,6 +118,11 @@ repository's commit history.
 - `idx_backend` on `findings(backend)`
 - `idx_commit` on `findings(commit_id)`
 - `idx_file` on `findings(file)`
+
+`emit_findings.py` maintains the DB from per-repository JSON in `docs/.findings/`
+(`[project, short-hash, notes, backend]` rows): it resolves each hash with
+`git show -s --format=%H|%ad|%an|%s`, records the first changed source file (falling back to the
+first-parent diff for PR merge commits), then re-renders `docs/findings.md` from the table.
 
 ### Example queries
 
@@ -128,6 +137,9 @@ select project, commit_id, message, file
 select project, commit_id, message
   from findings
   where message like '%graph%' or notes like '%graph%';
+
+-- Findings by author, with affiliation-relevant e-mail
+  select author, count(*) from findings group by author order by count(*) desc;
 
 -- Per-backend counts
 select backend, count(*)
@@ -147,3 +159,27 @@ select project, commit_id, message, notes
   it (one `##` section per row, in `id` order) after each analysis round.
 - Findings are added as one `INSERT` per finding (via `emit_findings.py`),
   then the Markdown is re-rendered so the two stay in sync.
+
+## Outputs (this analysis)
+
+| Output | Contents |
+|---|---|
+| `findings.db` | SQLite, 492 findings (one row per optimization / bug / hang / fix / improvement) with `project`, `file`, `commit_id` (full SHA), `message`, `notes`, `backend`, `author`, `date`. Source of truth. |
+| `docs/findings.md` | The same 492 findings rendered as one Markdown section each, regenerated from the DB by `emit_findings.py --render`. |
+| `docs/kernels.md` | Kernel catalog sorted by backend (CUDA, ROCm/HIP, SYCL/oneAPI, Vulkan, OpenCL, Metal/MPS, DirectML, Triton, CPU/AMX/SIMD, TPU, NPU, HPU, Neuron, MUSA, WebGPU, Hexagon/Ethos-U/zDNN, collectives) plus cross-backend comparisons of equivalent kernels. |
+| `docs/authors.md` | Authors of the recorded findings, their projects, inferred affiliations (from commit e-mail domains), languages per project, and notable individuals. |
+| `docs/dependencies.md` | Per-project AI dependency resolution (manifests, version constraints, which dependency supplies the embedded kernels). |
+| `docs/infographic.md` + `docs/infographic.png` | Mermaid dependency tree (lineage/forks) plus a project × backend coverage heatmap, rendered to PNG; sources in `docs/.infographic/`. |
+| `git-repos/` | All 25 cloned repositories, kept after analysis (see `git-repos/README.md` for the requested-name → resolved-URL map). |
+
+Reproduce the docs from the DB:
+
+```bash
+python3 emit_findings.py --render          # regenerate docs/findings.md from findings.db
+python3 emit_findings.py docs/.findings/<repo>.json   # insert one repo's findings, then re-render
+```
+
+Coverage summary: 25 projects, 22 backends, 314 distinct commit authors, commits dated 2020-01-09
+→ 2026-12-01; 310 findings concern non-CUDA hardware backends and 182 concern CUDA features
+(CUDA graphs, `cudaMallocAsync`/`cudaMallocHost`/`cudaMemAdvise`/VMM, unified & pinned host memory)
+or CUDA bug fixes.

@@ -1,0 +1,20 @@
+[
+["sycl-tla","87f68506","Performance bugfix for GEMM on Intel Arc Battle-Mage (BMG) GPUs; restores GEMM performance after a regression.","sycl"],
+["sycl-tla","cbb83f9f","Fixes a data-load issue on the BMG GPU architecture across arch variants.","sycl"],
+["sycl-tla","1cd9e7de","Adds log-sum-exp (LSE) output to the Flash Memory-Efficient Attention (FMHA) forward kernel, enabling correct softmax recombination across chunks.","sycl"],
+["sycl-tla","3091ee42","Adds named-barrier support to the SYCL interface (requires Intel Graphics Compiler >= 2.36.0), improving synchronization control on Intel GPUs.","sycl"],
+["sycl-tla","6601377d","Fixes double-rounding in the Xe epilogue identity fast path and adds an EpilogueTile divisibility guard, improving numeric correctness of fused epilogues.","sycl"],
+["sycl-tla","aa72abbd","Reduces register spills in the Xe row/column broadcast (XeRowBroadcast/XeColBroadcast) operations to improve occupancy.","sycl"],
+["sycl-tla","357f75c5","Adds a memory-budget-based bounded buffer to the EventManager, bounding SYCL event/pipeline memory usage.","sycl"],
+["sycl-tla","456c4bcb","Adds handler-less and event-less support in the launch APIs to cut kernel launch overhead on Intel GPUs.","sycl"],
+["sycl-tla","408ce6d7","Uses event-less kernel launch when profiling is disabled in the GEMM universal adapter, reducing launch latency.","sycl"],
+["sycl-tla","c765a2f6","Reorders sub-byte (quantized) data to enable efficient loads.","sycl"],
+["sycl-tla","248dfc9f","Fixes the remainder mask in the Scaled Dot Product Attention (SDPA) kernel, correcting attention masking.","sycl"],
+["sycl-tla","b4f72165","Fixes sub-byte pointer arithmetic and zero-buffer allocation in grouped GEMM (MoE), correcting memory addressing for quantized data.","sycl"],
+["sycl-tla","055a0427","Rebases the public repo from the NVIDIA/CUTLASS fork to be Intel-first, reflecting its lineage as a CUTLASS fork for Intel GPUs via SYCL.","sycl"],
+["sycl-tla","6c012b63","Adds SYCL subgroup lane-index support to canonical_lane_idx for correct thread indexing on Intel GPUs.","sycl"],
+["sycl-tla","7f0cbaac","Uses the SPIRVScope type for the 3-param split-barrier overload in the SYCL API.","sycl"],
+["sycl-tla","f69bcdfb","Adds support for the Intel Arc Battle-Mage G31 GPU (Xe2 architecture), a new non-CUDA hardware target.","sycl"],
+["sycl-tla","622dde29","Fixes the flash-attention decode memory-bandwidth computation in the BMG flash-attention benchmark, improving decode throughput.","sycl"],
+["sycl-tla","d54352df","Brings in Crescent Island (CRI, Xe3p) code, extending support to the next Intel GPU generation.","sycl"]
+]

@@ -1,0 +1,18 @@
+[
+["deep-gemm","5081f85","Fixes mega_mhc split barriers breaking under CUDA graph replay — the split-barrier state was not replay-safe, so graphed MoE kernels deadlocked/produced wrong results.","cuda"],
+["deep-gemm","1f6f3f3","Fixes a race where in-flight TMA tensormaps were updated in place, which could corrupt a descriptor another CTA was still reading.","cuda"],
+["deep-gemm","d30fc36","Fixes a synchronization issue in tensor-memory (TMEM) alloc/dealloc on SM100, preventing use of freed accumulator memory between warpgroups.","cuda"],
+["deep-gemm","477618c","Fixes a sync issue in the SM100 MQA logits kernel.","cuda"],
+["deep-gemm","78b6900","Fixes Mega MoE task-info slot release ordering, a race in the persistent megakernel's work queue.","cuda"],
+["deep-gemm","7f2a703","Introduces Mega MoE (a fully fused MoE megakernel) and an FP4 Indexer for the retrieval/attention selection path.","cuda"],
+["deep-gemm","1fc9c66","Updates FP8 epilogues and paged sparse MQA alignment, refining the Blackwell FP8 GEMM epilogue and page-table alignment.","cuda"],
+["deep-gemm","59f2c07","Adds SM100 (Blackwell) tcgen05-based GEMM kernels with UMMA, TMEM accumulators and 2-CTA cluster support.","cuda"],
+["deep-gemm","80ceeb2","Adds SM90 (Hopper) WGMMA/TMA GEMM kernels to the library.","cuda"],
+["deep-gemm","b4ecf9c","Fixes TMA multicast bugs in the producer warpgroup, correcting broadcast loads shared across a CTA cluster.","cuda"],
+["deep-gemm","891f35a","Supports TMA multicast of operand B in m_grouped_gemm_contiguous, reducing DRAM traffic for grouped MoE GEMMs.","cuda"],
+["deep-gemm","97575bf","BlockTile 256x128 optimizations enabling 1500+ TFLOPS FP8 on H800-SXM, a GEMM tiling/perf improvement.","cuda"],
+["deep-gemm","35c4bc8","Bugfix: k_grouped_fp8_gemm_nt_contiguous crashed with n=768 on H100 (grouped-FP8 kernel sizing bug).","cuda"],
+["deep-gemm","6be0eb3","Bugfix: used SM100ArchSpec instead of SM90ArchSpec in sm90_bf16_k_grouped_gemm, so the Hopper grouped-BF16 kernel got wrong Hopper arch constraints.","cuda"],
+["deep-gemm","3fc6728","Fixes the shared-memory barrier size in the weight-gradient path, correcting a smem allocation bug.","cuda"],
+["deep-gemm","04278f6","Adds weight-gradient (wgrad) kernels for dense and MoE models, extending DeepGEMM beyond forward inference.","cuda"]
+]

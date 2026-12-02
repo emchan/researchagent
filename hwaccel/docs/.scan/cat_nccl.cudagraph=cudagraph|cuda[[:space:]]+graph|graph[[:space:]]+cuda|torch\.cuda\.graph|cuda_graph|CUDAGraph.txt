@@ -1,0 +1,14 @@
+fa35ffd3|2026-10-26|JingLi|Fix CUDA context tracking cleanup on stream construction failure
+6603a802|2026-10-06|Unmesh Deodhar|build: align CMake CUDA runtime linkage with Make
+26724d68|2026-10-06|Unmesh Deodhar|build: align CMake CUDA runtime linkage with Make
+4c7fa2a8|2026-09-02|Xiakun Lu|nccl4py: fix CUDA test dependencies
+c438d81d|2026-07-03|Maxim Moraru|ras: add CUDA driver version diagnostics check
+549f39e0|2026-06-22|Subhadeep Bhattacharya|[NCCL EP] Introduce NVCC_CXX_COMPILER for NCCL EP make
+9fcb8e72|2026-05-28|Yanfei Guo|[Manual] Replace #pragma unroll with NVCC_PRAGMA_UNROLL macros
+10945c51|2026-05-16|Ke Wen|nccl_ep: fix cudaMemcpy lifetime bug and stream ordering
+81a0adb2|2026-05-04|Subhadeep Bhattacharya|[NCCL EP] Introduce NVCC JIT compilation infrastructure - initial enablement for HT Combine
+02e3dc7f|2026-03-23|Unmesh Deodhar|Pass /Zc:preprocessor to cl.exe via nvcc using -Xcompiler on Windows
+43654587|2023-09-20|Kaiming Ouyang|Fix cudaMemcpyAsync bug
+60a586de|2019-05-07|jakirkham|Allow CUDA runtime library selection (#220)
+649f04d0|2017-03-24|Boris Fomitchev|Added Pascal nvcc flags, bumped version
+d5e507fc|2016-06-07|Sylvain Jeaugey|Only call the CUDA runtime. That may fix #27.

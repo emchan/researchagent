@@ -1,0 +1,13 @@
+1a04b4037e|2026-11-30|Alvaro Moran|[tests] skip on TPU the tests that crash a single-chip process (#51511)
+fde19f8227|2026-11-28|Alvaro Moran|test: skip on TPU four tests that crash a single-chip process
+c76f595ab6|2026-10-28|Arthur|Decision models read the files of the checkpoint they ship next to: JevConfig.head_files + from_checkpoint, at load time
+518113c54e|2026-10-27|pagezyhf|[docs] Update AMD GPU kernel links and ownership (#50019)
+231c131df6|2026-10-22|Ilyas Moutawwakil|NVFP4: load FP8 linears as they ship (draft)
+6dd59758ee|2026-09-21|IlyasMoutawwakil|Ship one text graph per multi-modal export, and let the prompt keep its own
+a31af1d2e7|2026-09-21|IlyasMoutawwakil|Ship one text graph per export, and unblock the ExecuTorch lowering
+51f9e6d3d5|2026-05-14|Adrien|chore(ci): replace hardcoded maintainer allowlists with team membership check
+1e88656f57|2025-11-26|Arthur|ship moshi converter
+da7dc100ac|2025-11-04|Arthur|ship validated ones
+22145750da|2025-10-30|Arthur|ship most fixes
+936aeb70ab|2025-02-17|ivarflakstad|AMD DeepSpeed image additional HIP dependencies (#36195)
+684774306d|2023-03-09|Shaun VanWeelden|Can't install tf2 on M1 Chip by default (#22046)

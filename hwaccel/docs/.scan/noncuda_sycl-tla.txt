@@ -1,0 +1,545 @@
+6274f15d|2026-11-30|Joydeep Debnath|[CI] Pin pytest to 9.1.1 for Inductor UTs and fix dpctl.compiler failure in Python tests (#863)
+3091ee42|2026-11-20|Jiexin-Zheng|Support named barrier feature, (depends on IGC version >=2.36.0) (#812)
+77d022f7|2026-11-18|ndgrigorian|Update dpctl.program namespace to dpctl.compiler (#861)
+91f9f6a9|2026-11-18|Pranesh K|Fix Python Interface CI: pin dpctl and torch to match the 2025.3 SYCL runtime (#862)
+b12e7f39|2026-11-13|Pranesh K|Fix EVT workflow on Ubuntu 26.04 runner (#860)
+7b56b936|2026-09-23|Huaiyu, Zheng|Update SYCL*TLA 0.9.3 release notes and README (#858)
+45ed1fe1|2026-09-22|Anup Renikunta|Update version v0.9.3 (#840)
+3fc7998d|2026-09-22|Prince Raj|new api changes for unit tests for supported configurations (#683)
+4bd66b31|2026-09-22|iLeGend|Fix verify function to ensure all groups must pass (#825)
+689d7a3d|2026-09-22|Ethan|gemm: pass `this` by reference for kernel lambda captures (#841)
+91e5bd73|2026-08-27|Huaiyu, Zheng|Initialize launch_policy range in constructor initializer list (#854)
+1cd9e7de|2026-08-11|Luo Yu|Add LSE (log-sum-exp) output to FMHA forward kernel + sequence-parallel validation example (#848)
+87f68506|2026-08-10|taozha2|FIX BMG GEMM Performance regression (#846)
+c6b6cbb6|2026-08-07|Tirunagiri Ekambaranath|ci: fail the benchmark job when benchmarks actually fail (#842)
+8747f3d2|2026-07-17|Jacky, Deng|Update CHANGELOG-SYCL.md
+d54352df|2026-07-09|Anup Renikunta|Upstream CRI code (#833)
+4b30dfe3|2026-07-09|Smoliansky Kathrine|Fix bare `ushort` in host-context templates on Windows (#835)
+055a0427|2026-07-06|manvendrasingh21|docs: clean up NV references, make public repo Intel-first (#821)
+aa72abbd|2026-06-25|Marcin Spoczynski|Fix register spills in XeRowBroadcast/XeColBroadcast by removing full… (#815)
+872bc688|2026-06-26|Tirunagiri Ekambaranath|ci: fix BMG EVT workflow to run on any BMG runner (#831)
+525faea3|2026-06-19|Amit Singh Chandel|Fix inductor UTs workflow (#823)
+ab6e3de5|2026-06-17|Sonawane, Kunal|disabling evt tests for gating
+54a97b82|2026-06-15|Sonawane, Kunal|enable cron
+90da448a|2026-06-14|Sonawane, Kunal|filter failures
+09dd5585|2026-06-11|Sonawane, Kunal|add pip install
+02e6328b|2026-06-11|Sonawane, Kunal|wa for separate dle installation
+30f58a19|2026-06-11|Sonawane, Kunal|remove python312 install, uv will take care
+5edecd03|2026-06-11|Sonawane, Kunal|uv install update
+4de0a4cd|2026-06-11|Sonawane, Kunal|using uv to set py3.12
+9f4d63ee|2026-06-11|Sonawane, Kunal|Update pytorch whl
+b75ec55e|2026-06-10|Sonawane, Kunal|oneapi installer update
+8c2dad73|2026-06-10|Sonawane, Kunal|pt commit update
+ff45f46e|2026-06-10|Sonawane, Kunal|update pt version
+5c5614f6|2026-06-09|Sonawane, Kunal|Debug
+7bd71120|2026-06-16|Marcin Spoczynski|Fix NumericConverter for SYCL device code (float→int32/int8/uint8) (#817)
+8c4346f9|2026-06-11|taozha2|v0.9.1 release notes (#824)
+3785ae23|2026-06-11|Jacky, Deng|Update CHANGELOG-SYCL.md
+6c012b63|2026-05-29|Marcin Spoczynski|Add SYCL subgroup lane index to canonical_lane_idx() (#816)
+603f3dbb|2026-05-28|Kunal Sonawane|Update pytorch commit for cutlass-inductor workflow (#808)
+6255f352|2026-05-16|Kunal Sonawane|Update inductor workflow (#806)
+408ce6d7|2026-05-14|Jiexin-Zheng|use event-less launch when profiling is disabled in GemmUniversalAdapter (#803)
+69286b6a|2026-05-13|Dmitry Rogozhkin|doc: align build commands across readme (#788)
+4adf7494|2026-05-11|Dmitry Rogozhkin|Drop redundant __INTEL_LLVM_COMPILER checks (#801)
+e545e33e|2026-05-11|Dmitry Rogozhkin|Update googlebenchmark to v1.9.5 (#797)
+456c4bcb|2026-05-11|taozha2|add Handler-less and Event-less support in launch APIs (#794)
+333cde52|2026-05-07|Dmitry Rogozhkin|build: support open source DPC++ compiler
+b4f72165|2026-04-30|Zhang, Rong A|Fix sub-byte pointer arithmetic and zero buffer allocation in grouped gemm (#790)
+eaf1a6ce|2026-04-30|jiyang1011|Add more Pytorch  GEMM configs (#789)
+e4595593|2026-04-29|Jiexin-Zheng|cute: SLM copy: Refactor SLM r2s/s2r to reuse UniversalCopy without vectorization (#776)
+97129533|2026-04-29|Kunal Sonawane|Custom branch support for benchmarks workflow (#781)
+dab02be4|2026-04-28|taozha2|v0.9 release notes (#783)
+810c9427|2026-04-28|Amit Singh Chandel|Minor changes to coverity job (#787)
+d02211a5|2026-04-28|Sonawane, Kunal|Minor changes to coverity job
+90363c71|2026-04-23|Mohan30385|Add OneAPI fix for on-demand Coverity scan workflow (#777)
+876266a4|2026-04-22|Vidya Galli|Fix for python gemm generation (#768)
+e014c3ab|2026-04-22|Kunal Sonawane|Updated workflow according to latest BKM (#775)
+f67577ac|2026-04-20|Mohan30385|Add on-demand Coverity scan workflow (#774)
+ca39a066|2026-04-10|Amit Singh Chandel|Configs generated using model traces (#773)
+4d4eb73a|2026-04-08|Sonawane, Kunal|Configs generated using model traces
+be58860e|2026-04-02|Deepika Gopinath|Update sycl_python_evt_test.yml (#770)
+2fc09973|2026-03-25|Vidya Galli|Fix for python EVT BMG tests (#762)
+376e5e37|2026-03-25|Vidya Galli|Fix for multitarget bug with AOT (#765)
+9c274bd0|2026-03-26|Amit Kumar Chawla|Use AOT compilation instead of JIT compilation (#763)
+9003f667|2026-03-24|taozha2|v0.8 release notes (#759)
+f69bcdfb|2026-03-23|Vidya Galli|BMG G31 support (#755)
+2fc1b6e7|2026-03-23|manvendrasingh21| Reorganize Intel CuTe docs (index.rst, intel_overview.md, intel_gemm_companion.md, intel_performance_guide.md) (#745)
+93d20613|2026-03-20|Antony Vance|Tutorial code for Quick start and Layouts (#721)
+4c8619b8|2026-03-19|manvendrasingh21|Merge pull request #21 from manvendrasingh21/copilot/fix-intel-overview-cross-reference
+0bbdae9f|2026-03-19|copilot-swe-agent[bot]|docs: clarify xe_2d_copy.md cross-reference in intel_overview.md to note legacy vs new API naming
+3bc2ed1e|2026-03-19|copilot-swe-agent[bot]|docs: fix CollectiveBuilder pipeline stage defaults in intel_performance_guide.md
+e8b4ab18|2026-03-19|manvendrasingh21|Merge pull request #19 from manvendrasingh21/copilot/fix-intel-overview-relative-links
+77f9b988|2026-03-19|copilot-swe-agent[bot]|docs: fix broken relative links in intel_overview.md (off-by-one ../ depth)
+ecf7a12c|2026-03-19|manvendrasingh21|Merge pull request #16 from manvendrasingh21/copilot/remove-inline-legacy-blockquotes
+7e3c734c|2026-03-19|copilot-swe-agent[bot]|docs: remove inline legacy references from intel_overview.md and consolidate at bottom
+c294dd2a|2026-03-19|manvendrasingh21|Merge pull request #15 from manvendrasingh21/copilot/add-intel-terms-table
+c5b2c464|2026-03-19|copilot-swe-agent[bot]|docs: add focused 15-term CUDA → Intel/SYCL terminology table to intel_overview.md
+b9b18a1e|2026-03-19|manvendrasingh21|Merge pull request #13 from manvendrasingh21/copilot/fix-pipeline-stages-inaccuracies
+c7148641|2026-03-19|copilot-swe-agent[bot]|docs: fix pipeline stages inaccuracies in intel_performance_guide.md
+9a2ca3fa|2026-03-19|manvendrasingh21|Merge pull request #12 from manvendrasingh21/copilot/add-intel-pti-gpu-reference
+3a3e192a|2026-03-19|copilot-swe-agent[bot]|Add Intel PTI for GPU as alternative profiling tool in intel_performance_guide.md
+444bf983|2026-03-19|manvendrasingh21|Merge pull request #8 from manvendrasingh21/copilot/rewrite-gemm-documentation-structure
+d94e6d91|2026-03-19|Jacky, Deng|Merge branch 'main' into copilot/add-intel-first-cute-docs
+87f7aa56|2026-03-18|Anup Renikunta|Update README.md (#752)
+7cbb30b1|2026-03-19|copilot-swe-agent[bot]|docs(intel_gemm_companion): rewrite as narrative walkthrough of 00_bmg_gemm example
+6b40cfbd|2026-03-19|manvendrasingh21|Merge pull request #7 from manvendrasingh21/copilot/expand-intel-xe-atoms-gemm-helpers
+f883b836|2026-03-19|copilot-swe-agent[bot]|docs: expand Intel Xe atoms and GEMM helpers section in intel_overview.md
+d5ad2bd5|2026-03-19|manvendrasingh21|Merge pull request #6 from manvendrasingh21/copilot/update-reading-order-intel-examples
+23a0ae69|2026-03-18|copilot-swe-agent[bot]|docs: replace CUDA-first concept doc links with Intel examples in reading order
+7303a6a4|2026-03-18|manvendrasingh21|Merge pull request #5 from manvendrasingh21/copilot/update-intel-overview-docs
+66a08666|2026-03-18|copilot-swe-agent[bot]|docs: add Intel examples links to intel_overview.md reading order and navigation table
+df69dc32|2026-03-18|manvendrasingh21|Merge pull request #4 from manvendrasingh21/copilot/redo-pr-3-update-docs
+e3760769|2026-03-18|copilot-swe-agent[bot]|docs: update Intel Xe MMA atoms documentation to reference XE_DPAS_TT API
+6851c4b6|2026-03-18|manvendrasingh21|Merge pull request #2 from manvendrasingh21/copilot/remove-legacy-api-references
+09f06eff|2026-03-18|copilot-swe-agent[bot]|docs(intel_overview): remove legacy API refs from main table, add Legacy 2D Copy API section
+7998afd9|2026-03-18|Chen Xi|Overlap softmax rescale o to PV gemm improved Flash Attention MFU from 65%->73% (#749)
+cd763790|2026-03-18|Chen Xi|Use built-in max instruction in reduce function improved Flash Attention BF16 MFU from 73%->78% (#750)
+2d8dc231|2026-03-16|Deepika Gopinath|Update sycl_python_evt_test.yml
+eb88a1b0|2026-03-15|Vidya Galli|Fix to allow all gemm tile shapes (#738)
+2aa31f4c|2026-03-11|jiyang1011|subgroup specialization with SLM pipeline (#735)
+554397fd|2026-03-10|Chen Xi|Improve hdim128 flash attention performance from MFU 60.51%->65.12% (#743)
+b936754c|2026-03-09|ye fangyan|fix: formatting issues (#741)
+557266fb|2026-03-06|Amit Singh Chandel|grafana dashboard for cutlass benchmarks (#737)
+67b710fd|2026-03-04|Kausik Maiti|v0.7.1 update release docs (#736)
+a30d7c86|2026-03-04|Sonawane, Kunal|Cutlass dashboard for benchmarks
+e45fa040|2026-03-02|copilot-swe-agent[bot]|docs: fix file path references for sgemm_1_sycl.cpp and bgemm_bmg_legacy.cpp in companion
+c3ca551f|2026-03-02|copilot-swe-agent[bot]|docs: restructure Intel CuTe docs — prerequisites, reading order, CollectiveBuilder near top, cross-links, de-duplicate tile/pipeline section
+2ddc5bb9|2026-03-02|copilot-swe-agent[bot]|docs: add 6 content additions to Intel CuTe docs (legacy API note, layout algebra callout, experimental launch, epilogue wiring, FP8 detail, CollectiveBuilder)
+e5a04476|2026-03-02|copilot-swe-agent[bot]|docs: fix accuracy issues in Intel CuTe docs (header paths, FP8 atom, launch API)
+688c505f|2026-03-02|copilot-swe-agent[bot]|docs: add FA BF16 tile-size tuning real-world example to intel_performance_guide.md
+9a39567d|2026-03-02|copilot-swe-agent[bot]|Add Intel-first CuTe docs: intel_overview, performance guide, GEMM companion, update index.rst
+8d686073|2026-02-27|Kausik Maiti|EVT: standardize indentation and node naming conventions (#717) (#733)
+a951e7a1|2026-02-24|Kunal Sonawane|SYCL-TLA Inductor UT CI (#731)
+0c365f81|2026-02-23|Anup Renikunta|Merge branch 'arenikun/fix_pvc' of https://github.com/anupren/cutlass-sycl into arenikun/fix_pvc
+6e58982b|2026-02-12|Kunal Sonawane|Run benchmarks test on a schedule (#729)
+c6752ffb|2026-02-12|Chen Xi|Improve FA BF16 performance by 6.4% and fix long context OOM issue (#728)
+bf5d7197|2026-02-11|Panpan Fan|Add verify variables to all BMG examples (#726)
+0dbda898|2026-02-11|Leslie|Ut cleanup public (#722)
+78f0bb22|2026-02-09|Amit Singh Chandel|SYCL-TLA benchmarks Nightly (#723)
+90f24b94|2026-02-05|Sonawane, Kunal|SYCL-TLA benchmarks CI
+3031360c|2026-02-05|Chen Xi|Move old version flash attention kernel to legacy (#716)
+9146c660|2026-02-04|Kunal Sonawane|Add filtered content for gh workflow (#712)
+e8f2bf55|2026-02-03|Anup Renikunta|Update intel_test_gpp_host.yml
+7f48beb1|2026-02-04|Amit Singh Chandel|[SYCL-TLA][EVT] Relu variation test cases (#693)
+9687c825|2026-01-13|Sonawane, Kunal|[SYCL-TLA][EVT] Relu variation test cases
+a678dfd6|2026-01-30|Chen Xi|Refine Flash Attention and fix bugs (#715)
+5b9e70a3|2026-01-29|Antony Vance|Python version changes. (#714)
+f1250c3e|2026-01-29|manvendrasingh21|README/CHANGELOG: add SYCL*TLA 0.7 (#710)
+a2ad0207|2026-01-28|manvendrasingh21|Update CHANGELOG-SYCL.md
+08c2a8b6|2026-01-28|manvendrasingh21|Update CHANGELOG-SYCL.md
+0ddf8f74|2026-01-28|manvendrasingh21|CHANGELOG-SYCL: add SYCL*TLA 0.7
+e1e497d8|2026-01-28|manvendrasingh21|README: add SYCL*TLA 0.7 summary + config table
+8574d7fc|2026-01-27|Deepika Gopinath|Remove loop and add individual tests
+3a7a778d|2026-01-27|Deepika Gopinath|Change problem size from 4->8 to recover from alignment error
+63e00a12|2026-01-27|YixinBao|benchmark: enable bf16 flash attention support with new cute api (#706)
+6e68cea7|2026-01-27|Nitin Singh|Enable EVT mixed and layout tests (#704)
+02765c37|2026-01-27|Luo Yu|Use CUTLASS_DIR instead of CMAKE_SOURCE_DIR (#705)
+12dfe861|2026-01-25|Anup Renikunta|[CI] Sync from Upstream workflow (#681)
+32c3c174|2026-01-22|Nitin Singh|XeRowBroadcast and XeColBroadcast for EVT (#690)
+d62409e1|2026-01-22|Antony Vance|Lazy Import DPCTL (#701)
+8912219a|2026-01-22|Luo Yu|Fix CMake path issue (#700)
+fa216eaf|2026-01-22|Nitin Singh|New XeAuxLoad (for EVT support) (#674)
+16066d1e|2026-01-21|Anamika Chatterjee|Enable python AuxStore UT (#698)
+4527bc74|2026-01-21|Anamika Chatterjee|Support for EVT RowReduction, ColumnReduction and ScalarReduction on Xe (#680)
+386a66e0|2026-01-19|Anamika Chatterjee|Enable XeTopologicalVisitor for python EVT UT (#694)
+b11f5af0|2026-01-19|Anamika Chatterjee|Enable caching for EVT python UTs (#689)
+d7fb2518|2026-01-19|jiyang1011|SLM copy helper functions (#673)
+590c3a0b|2026-01-18|yuanhang ma|Refactor xe_array_epilogue.hpp to inherit from base class (#688)
+71fa3305|2026-01-14|Kausik Maiti|Added support for Column Major C [Bias] in GEMM (#656)
+62227eac|2026-01-07|Rishi Yadav|CUTE apis tests (#658)
+6dc9b421|2026-01-05|Chen Xi|Add dimension check to prevent out-of-bounds access in example 05_bmg_gemm_with_epilogue_splitk (#529)
+1d28ec70|2026-01-05|Chen Xi|Improve Flash Attention Performance: Achieve 1.178x speedup in BF16 and 1.937x in FP8 (#679)
+14586ceb|2025-12-26|Anamika Chatterjee|Enable Python EVT Compute UT (#650)
+9990a630|2025-12-26|yuanhang ma|Rewrite mma unit tests (#557)
+6d73d5ef|2025-12-26|Swift.Sun|Inline asm for slm load/store (#677)
+e36f9fc0|2025-12-25|Chen Xi|Support for cached KV and paged KV in the New Flash Attention Kernel (#661)
+9e60c1e5|2025-12-25|Rishi Yadav|Cutlass APIS tests (#642)
+ed3f2896|2025-12-17|Amit Singh Chandel|Update intel_test.yml
+3c4e1379|2025-11-26|Rishi Yadav|Unit tests for prefetch transpose and vnni (#632)
+33800233|2025-11-25|sanchitintel|Bug fix in the CuTe interface MoE GEMM example (#648)
+b5265a2c|2025-11-25|jiyang1011|xe_array_epilogue with new APIs (#643)
+466f5cb0|2025-11-20|sanchitintel|Example of BF16/FP16 MoE Grouped GEMM with CuTe interface (#600)
+52941a98|2025-11-20|Nitin Singh|Support multiple targets in DDPCPP_SYCL_TARGET (#630)
+92785e47|2025-11-17|sanchitintel|[DOC] Clarify what the numbers in the subgroup view mean in the re-arch documentation (#619)
+aecfb094|2025-11-14|Amit Singh Chandel|Gemm Universal unit tests for MainloopIntelW8A8 API (#584)
+fc4aaf51|2025-11-13|Rishi Yadav|Merge branch 'intel:mainloop_unit_tests' into mainloop_unit_tests
+5532d8e3|2025-11-12|Peter Caday|[Docs] [Xe] Data ownership for sub-byte types (#627)
+c0be2304|2025-11-12|Peter Caday|[Docs] [Xe] Data ownership for sub-byte types
+5ac97000|2025-11-12|Chen Xi|Add VarLen support to new flash attention api (#616)
+fb8c97cd|2025-11-12|Chen Xi|Add CausalMask support with new flash attention api (#604)
+fee297d9|2025-11-10|rolandschulz|Revert "NHD layout" (#622)
+88fcd354|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_transpose_2d.cpp
+1b140d44|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_copy_prefetch_2d.cpp
+7b1d004d|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_copy_2d_test.cpp
+9a51b2d8|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_vnni_2d.cpp
+3b9fb39b|2025-10-28|Yadav, Rishi|Gemm Universal unit tests for MainloopIntelW8A8 API
+10144d79|2025-11-11|Rishi Yadav|Merge branch 'intel:mainloop_unit_tests' into mainloop_unit_tests
+34af4c50|2025-11-10|sanchitintel|Revise as per review
+6df6dd15|2025-11-06|Chen Xi|Add new falsh attention fp8 support on BMG (#613)
+45a33fed|2025-11-05|Anamika Chatterjee|Merge NV 4.2.1 to SYCL-TLA Main (#592)
+d17d4077|2025-11-05|Amit Kumar Chawla|Fix for void ElementC in epilogue. (#590)
+6571de89|2025-11-05|Kausik Maiti|Added PR-540 related details (#609)
+d2292f00|2025-11-03|Anup Renikunta|v0.6.0 update (#606)
+80524d72|2025-10-31|Amit Kumar Chawla|Rename python/cutlass to python/cutlass_cppgen (#587)
+9acfcd50|2025-10-28|Antony Vance|Support for CUTLASS Library generation / Ops / Xe Arch (#578)
+cb84f4ea|2025-10-29|Amit Kumar Chawla| Epilogue DataType Mismatch (#563)
+5595511f|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_transpose_2d.cpp
+16638b9b|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_copy_prefetch_2d.cpp
+409d9f99|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_copy_2d_test.cpp
+9e05683e|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_vnni_2d.cpp
+9ea4de30|2025-10-28|Rishi Yadav|Delete test/unit/cute/intel_xe/xe_copy_2d_test.cpp
+e4c32765|2025-10-28|Yadav, Rishi|Gemm Universal unit tests for MainloopIntelW8A8 API
+675727dc|2025-10-27|Anup Renikunta|[CI] Change PVC driver (#575)
+7feb3771|2025-10-23|Anamika Chatterjee|Use newer version of mma_atom and copy_atom in 00_bmg_gemm (#540)
+5880275e|2025-10-22|Antony Vance|Update SECURITY.md (#567)
+9ccb008a|2025-10-17|Antony Vance|Update SECURITY.md
+1db79a9c|2025-10-18|Jiexin-Zheng|examples: cute: tutorial: use default queue in xe_gemm (#566)
+161417fe|2025-10-14|Antony Vance|Rename as SYCL*TLA (#561)
+49633559|2025-10-14|Vance, Antony|Rename as SYCL*TLA
+24245155|2025-10-14|Rishi Yadav|Tiled MMA tests using XE_DPAS_TT (#550)
+ee624481|2025-10-10|gta|Gemm Universal unit tests for MainloopIntelW8A8 API
+b33ac7ca|2025-10-10|gta|Gemm Universal unit tests for MainloopIntelW8A8 API
+7fb66683|2025-09-24|Ratnam Parikh|Update Docs  (#524)
+57a24ae6|2025-09-24|Ratnam Parikh|Fix CUTLASS-SYCL Py Lib (#527)
+68639a40|2025-09-24|ratnampa|Merge branch 'sycl-develop' into ratnampa/release_changelog
+8ce1a95e|2025-09-24|Liyang Ling|G++ host compiler support (#490)
+ec64a806|2025-09-23|Chen Xi|Resolve SYCL debug trace compatibilityy (#518)
+bf2dac70|2025-09-20|Liyang Ling|Import `SYCLCompat` as `Compat` (#514)
+9baca2cf|2025-09-18|Chen Xi| Improve Device-Side Random Uniform Filling by Reusing Host Implementation in SYCL (#515)
+5089907a|2025-09-17|Chen Xi|Fix GPU_Clock Timer Reuse Issue Causing "Event is Already Being Recorded" Error in Loops (#511)
+25b13edb|2025-09-17|Nitin Singh|Fix compilation warnings for enabling Werror (#502)
+e4ec65ee|2025-09-16|Ratnam Parikh|[1/N] Update Readme for Intel Xe (#513)
+0f136304|2025-09-16|rolandschulz|Xe rearchitecture (#477)
+09e396e4|2025-09-16|carlewis|Update OpenSSF Scorecard badge on README (#480)
+b18fbbc0|2025-09-15|Ratnam Parikh|CuTe Tutorial - tiled_copy_if SYCL (#496)
+326bbdb3|2025-08-18|Peter Caday|[CuTe] Additional SYCL vector helpers
+f3ac06f4|2025-09-16|Chen Xi|Fix flash attention accurate issue when seq_len % QK_BLK_N leaves a remainder (#489)
+026913a6|2025-09-12|Chen Xi|Refactor CausalMask logic in Flash Attention kernel for better code reuse and potential compiler optimization (#507)
+7eb926e9|2025-09-09|Antony Vance|Merge Nvidia main to Cutlass SYCL (#493)
+36c7f05f9|2025-09-09|Chen, Xi2|remove useless macro
+de9baa8b|2025-09-09|Chen, Xi2|fix file brief
+6ba81e29|2025-09-09|Chen, Xi2|move the initialize_block out to a new file
+8eb2dc25|2025-09-08|ratnampa|Merge branch 'merge-nvidia-main-to-cutlass-sycl' of https://github.com/ratnampa/cutlass-sycl into merge-nvidia-main-to-cutlass-sycl
+e42a97ce|2025-09-05|Ratnam Parikh|Merge branch 'main' into merge-nvidia-main-to-cutlass-sycl
+4cdf6958|2025-09-03|Chen, Xi2|Unify the initialize_block interface in examples and UTs.
+5344bad6|2025-08-27|jiyang1011|Merge branch 'sycl-develop' into mixed_group_gemm
+84a27b39|2025-07-31|xiangjiaojun|fix: examples/cute/tutorial/blackwell/04_mma_tma_2sm_sm100.cu GridDim miscalculated (#2492)
+9a9a5797|2025-07-23|Larry Wu|Merge pull request #2489 from NVIDIA/update_workflow_script
+ebe72342|2025-07-18|Peter Caday|SYCL printing fixes
+2f21cfcc|2025-07-15|Muhammad Tanvir|Merge branch 'sycl-develop' into mixed_group_gemm
+1a0980b4|2025-07-15|jiyang1011|avoid to allocate buffer_C if not necessary (#461)
+a028a73a|2025-07-15|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into mixed_group_gemm
+923eea0e|2025-07-10|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into mixed_group_gemm
+c177726a|2025-07-10|Tadej Ciglarič|Create a helper for constructing tiled copies of default size (#454)
+f118cd04|2025-07-10|jiyang1011|header files inclusion (#458)
+c316fb5a|2025-06-28|jiyang1011|A16S8 gemm && tensor-wise quantization (#441)
+ef256ab3|2025-06-27|sanchitintel|FP8 Grouped GEMM CollectiveMma (#351)
+04e29a5d|2025-06-23|Alejandro Acosta|Add FP16 MMA (#368)
+0c04a1f6|2025-06-17|Alejandro Acosta|Update PVC drivers (#391)
+f431b2c7|2025-06-17|Alejandro Acosta|Add documentation for 2D copy (#386)
+c5e27e70|2025-06-13|Tadej Ciglarič|Fix for U8 transpose (#392)
+fa198768|2025-06-12|carlewis|Avoid failures if latest nightly DPCPP tag didn't provide binaries  (#426)
+d2dedc60|2025-06-10|Ruyman|[SYCL] Workaround for Print bug on DPCPP 2025.1 (#413)
+b7732d58|2025-06-10|sanchitintel|Reduce FP8_E5M2 -> FP16 conversion overhead (#396)
+8f5fe44d|2025-06-09|sanchitintel|Roll back some changes in #395 that resulted in a regression for FP8 GEMM (#411)
+bd364583|2025-06-06|Alejandro Acosta|Add U8 copy operation for K16 MMA (#374)
+c69434e1|2025-06-04|Lukas Sommer|Add ONEAPI_DEVICE_SELECTOR to workflow (#404)
+b244379d|2025-06-03|zekunf-nv|Merge pull request #2359 from NVIDIA/oss_ci
+7bd6766f|2025-06-02|Tadej Ciglarič|Improve variable names (#397)
+dd43242e|2025-05-31|Alejandro Acosta|Cutlass 3.9.2 SYCL backend Version 0.2 (#402)
+2e64be15|2025-05-28|Alejandro Acosta|Fix broken link to SYCL build documentation (#398)
+55fb28a4|2025-05-27|jiyang1011|Switch to SPIRV APIs from internal built-in APIs (#255)
+796a979e|2025-05-26|Jacky, Deng|Added the second release required FP16 fine-tuned GEMM kernels. (#361)
+05cacc3d|2025-05-21|Tadej Ciglarič|Merge branch 'sycl-develop' into reenable_bmg_examples
+b53d8018|2025-05-20|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/3.9.2
+0d03bf0f|2025-05-20|Tadej Ciglarič|Merge remote-tracking branch 'origin/sycl-develop' into reenable_bmg_examples
+f6ca3e7b|2025-05-16|sanchitintel|Enable FP8_E5M2 GEMM (#352)
+a1fed829|2025-05-15|Lukas Sommer|Support bfloat16 GEMM accumulation in Python interface (#370)
+3dfe47b2|2025-05-13|Alejandro Acosta|Merge remote-tracking branch 'codeplay/main' into aacosta/3.9.2
+0389c5b0|2025-05-12|Tadej Ciglarič|Merge branch 'sycl-develop' into reenable_bmg_examples
+d48e30ab|2025-05-05|Alejandro Acosta|Use intel-graphics-staging on CI  (#346)
+40f124ef|2025-05-02|Ali Hassani|[CUTLASS] Add GNA to PUBLICATIONS.md (#2276)
+89f6bf27|2025-05-02|Jiazhen Han|Fix group scale gemm when K==128 (#2275)
+e3cb8a77|2025-04-30|Michael Lazos|Import cuda, cudart, nvrtc lazily (#2251)
+ef9797f4|2025-04-30|Mehdi Goli|fixing the versioning (#347)
+e5433731|2025-04-30|Mehdi Goli|Update CHANGELOG-SYCL.md
+da9fb289|2025-04-30|Joe Todd|Documentation for release (#337)
+e033f7b0|2025-04-30|Alejandro Acosta|Rename cutlass components from PVC to Xe (#320)
+99d0924a|2025-04-29|Alejandro Acosta|Add flash attention extend benchmark for April release (#335)
+f19d9525|2025-04-29|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+e1dc96e3|2025-04-29|min-jean-cho|(Take2) Extend FlashAttention Prefill with KV cache (#331)
+89445320|2025-04-29|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+2faa7dcd|2025-04-29|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+235bec3b|2025-04-29|Mehdi Goli|Fixing the intrinsic  offset for openCL 2d Load/prefetch built-ins functions (#336)
+53397ebe|2025-04-28|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+9cc9df22|2025-04-28|Joe Todd|Avoid need for 64-bit sycl IDs (#333)
+d736d1c1|2025-04-28|Joe Todd|Define benchmarking input file for April release (#316)
+aa58cf59|2025-04-28|Muhammad Tanvir|Update examples/sycl/06_pvc_flash_attention/pvc_flash_decode_runner.hpp
+e73c5b9e|2025-04-28|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+34cf56dd|2025-04-26|Joe Todd|Fix benchmarks (& examples) where sizes exceed max int32 (#313)
+56ac4bca|2025-04-26|Mehdi Goli|Merge branch 'sycl-develop' into flash_decode_impl
+9f0b460f|2025-04-26|Mehdi Goli|Fix the performance regression for flash attention for 2025.1 release compiler (#327)
+da61c8c5|2025-04-25|Alejandro Acosta|Disable OneAPI CI check (#326)
+331a1f5b|2025-04-24|Yujia Zhai|cutlass 3.9 update (#2255)
+effb226b|2025-04-21|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+66862c8b|2025-04-18|Muhammad Tanvir|Merge branch 'sycl-develop' of https://github.com/codeplaysoftware/cutlass-fork into flash_decode_impl
+f36600cf|2025-04-17|sanchitintel|Add prefetching code in FP8 GEMM mainloop (#304)
+268d735e|2025-04-11|Joe Todd|PerColBias EVT Implementation & Example (#293)
+ba288e3f|2025-04-10|Finlay|Respect the queue passed as a stream pointer (#296)
+dd76dec4|2025-04-10|Ronan Keryell|[Doc] Make C++ code more plausible (#2156)
+19cc2a5f|2025-04-11|kf-zhang|add support for sm89 in cute and the unit tests (#2177)
+09df6ac4|2025-04-11|liwenju0|[Doc]fix typo (#2174)
+59cc478e|2025-04-08|Joe Todd|Organise SYCL Examples (#297)
+5b1207d7|2025-04-03|Joe Todd|Add dummy template parameter to some gpu_generics (#285)
+1fbb483f|2025-04-03|Alejandro Acosta|Update to latest IGC and add debug info (#280)
+79fc51f4|2025-04-02|Yujia Zhai|v3.9 update (#2213)
+6f492185|2025-04-02|Yujia Zhai|v3.9 update (#2203)
+2f7908e8|2025-04-01|min-jean-cho|Enable FP8 GEMM  (#284)
+a107db36|2025-03-31|Finlay|Changes toward sycl-cuda-compat (#266)
+69f3216a|2025-03-21|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/sync
+e56498a7|2025-03-21|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/sync
+62750a2b|2025-03-20|Yujia Zhai|v3.9 (#2185)
+8c4d1dc4|2025-03-20|Tyler Michael Smith|Treat negative zero as equivalent to positive zero in sm90_sparse_gemm_compressor.hpp (#2110)
+260a455e|2025-03-20|Tadej Ciglarič|Apply prefetch changes to flash attention (#262)
+a2bd6384|2025-03-19|Tadej Ciglarič|Apply prefetch changes to mixed dtype gemm (#265)
+bd03b22f|2025-03-18|dongxiao|fix typo (#2136)
+517f5861|2025-03-17|Tadej Ciglarič|Prefetch refactor (#249)
+b96054a4|2025-03-12|Muhammad Tanvir|Fix grid_shape calculation for Tile Schedulers (#253)
+c587b63b|2025-03-07|carlewis|Run SYCL workflows with both nightly and release version of DPC++ (#246)
+550bffa0|2025-03-05|Alejandro Acosta|Move GEMM tests to Cutlass (#220)
+c6b6431d|2025-03-05|rolandschulz|Fixing namespace (#239)
+9a424b3b|2025-03-04|Lukas Sommer|Workaround DPCTL Level Zero issue (#242)
+803f7a22|2025-03-03|Joe Todd|Replace removed bfloat16ToBits with bit_cast (#241)
+d94efff0|2025-02-24|Alejandro Acosta|Merge branch 'sycl-develop' into 3.8-v2
+afa17722|2025-02-20|Yujia Zhai|truncate name for cutlass profiler (#2124)
+9b3772df|2025-02-20|ANIKET SHIVAM|Hopper Grouped GEMM support for FP8 Accum (#2123)
+b84e9802|2025-02-19|Yujia Zhai|update 3.8 v2 (#2112)
+4e623db6|2025-02-19|Joe Todd|Fix some verbose warnings (#221)
+eb25e73a|2025-02-19|Ruyman|[NFC] README for SYCL support on Intel GPUs (#205)
+9a068b2f|2025-02-17|Lukas Sommer|Python unit tests for bf16 GEMM on PVC (#217)
+3aff0894|2025-02-13|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/cutlass-3.8-update
+6a14cfe9|2025-02-12|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/cutlass-3.8-update
+a2b1a97d|2025-02-12|Finlay|Fix device query in query_device_multiprocessor_count (#209)
+c8f29ab5|2025-02-11|Alejandro Acosta|Merge branch 'sycl-develop' into query_mp_count_fix
+ae2db8d4|2025-02-10|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/cutlass-3.8
+540e4512|2025-02-10|Alejandro Acosta|Merge branch 'sycl-develop' into aacosta/cutlass-3.8
+833f6990|2025-02-06|Yujia Zhai|v3.8.0 update (#2082)
+952f2d04|2025-02-06|Alejandro Acosta|Merge remote-tracking branch 'codeplay/sycl-develop' into aacosta/cutlass-3.8
+e3add267|2025-02-06|Alejandro Acosta|Merge remote-tracking branch 'codeplay/sycl-develop' into aacosta/cutlass-3.8
+18422531|2025-02-04|Alejandro Acosta|Merge branch 'main' into sycl-develop
+f95d391e|2025-02-05|Lukas Sommer|First steps to enable SYCL backend in Python Interface (#155)
+b66a485f|2025-02-04|Alejandro Acosta|Add inline on for_each lambda function (#198)
+affd1b69|2025-02-02|Josh Fromm|[EVT] Add support for Row/Col broadcast PtrArray (#2033)
+3c28697b|2025-02-01|Liang|Groupwise scaling along M for FP8 gemm (#2037)
+3c36746f|2025-01-28|Alejandro Acosta|Cmake configuration for Battlemage (#193)
+02df17b2|2025-01-28|Mehdi Goli|Fixing the Scheduling of EXP2 operation on Intel GPU (#191)
+07b4d819|2025-01-27|Joe Todd|Merge branch 'sycl-develop' into tiled-mma-stride
+010d00a4|2025-01-27|Joe Todd|Merge branch 'sycl-develop' into fix-copy-traits-xe
+389e4930|2025-01-24|mihir-awatramani|CUTLASS 3.8 Release (#2059)
+9eb01fa0|2025-01-23|Yujia Zhai|update 3.7 docs (#2051)
+b6d9c89c|2025-01-22|Joe Todd|Merge branch 'sycl-develop' into jtodd/mixed-precision
+b78588d1|2025-01-18|Yujia Zhai|CUTLASS 3.7 (#2045)
+06924356|2025-01-18|taozha2|Implement full feature of copy/gemm for PVC backend (#174)
+a468534f|2025-01-14|Finlay|Merge branch 'sycl-develop' into streamk_bench
+82af5e40|2025-01-14|Joe Todd|Merge branch 'sycl-develop' into jtodd/per-row-bias
+18edefef|2025-01-14|Muhammad Tanvir|Add Flash Attention v2 example (#156)
+8abe4973|2025-01-13|Alejandro Acosta|Add intel PVC workflow (#181)
+ef5620dd|2025-01-09|Manish Gupta|Blockwise Scaling for FP8 (#1932)
+7de6a597|2025-01-08|ZZK|Add half->int8 saturate conversion to promise valid range (#1983)
+54fd3384|2025-01-08|Finlay|Merge branch 'sycl-develop' into streamk_bench
+c506e167|2025-01-07|Yujia Zhai|fix mem fence (#2030)
+3d261a59|2024-12-24|Yujia Zhai|3.6.0 update (#2005)
+561a82ce|2024-12-11|Alejandro Acosta|Merge branch 'sycl-develop' into online_softmax
+6e659acb|2024-12-11|jiyang1011|Merge branch 'sycl-develop' into jiyang/gelu
+d14823d3|2024-12-06|Tadej Ciglarič|Merge branch 'sycl-develop' into online_softmax
+bd288274|2024-12-05|Alejandro Acosta|Merge branch 'sycl-develop' into sync
+81b70b62|2024-12-05|Tadej Ciglarič|Merge branch 'sycl-develop' into online_softmax
+52774fad|2024-12-04|Tadej Ciglarič|Merge branch 'sycl-develop' into online_softmax
+744b8911|2024-12-04|Joe Todd|Unit test for IntelPVC w/ LinCombEltAct EVT (#158)
+561770ec|2024-12-03|Tadej Ciglarič|Merge branch 'sycl-develop' into online_softmax
+b4a9835c|2024-11-22|Muhammad Tanvir|Implement SplitK and StreamK algorithm for Intel PVC (#132)
+cbf0bfa3|2024-11-14|Atharva Dubey|Use oneMKL RNG for Tensor Fill (#145)
+8aa95dbb|2024-11-08|Lain|Fix the racing condition of mixed-input gemm when writing the registers (#1931)
+be692b48|2024-10-23|Lain|remove redundant hardcoded packing configs in mixed dtype gemm (#1894)
+e0c3ceb5|2024-10-22|taozha2|Enable CUTE APIs (Copy, MMA etc.) for Intel GPU (PVC) (#131)
+cc3c29a8|2024-10-09|Yujia Zhai|CUTLASS 3.6.0 (#1850)
+679f7a55|2024-10-07|Alejandro Acosta|Fix issue with including SYCL (#141)
+03756c78|2024-10-01|Atharva Dubey|Rename Intel components (#138)
+0c3f959b|2024-09-10|Atharva Dubey|enable generic cute tests for SYCL_INTEL_TARGET (#135)
+7369adca|2024-09-05|JiayuSun|Add Sm90LinCombPerColBias (#1774)
+e1976daa|2024-08-30|Aleksandar Samardžić|Add support for mixed 4-bit/8-bit data types GEMM (#1413)
+4dbf5dbe|2024-08-19|shunfan-shao|Use CUDA runtime API to retrieve function pointer to driver API (#1700)
+64acac8f|2024-08-18|Atharva Dubey|Collective Builder API for PVC (#122)
+f93a6913|2024-08-16|Dustyn Blasig|Merge pull request #1714 from NVIDIA/u128_div
+3f084f7f|2024-08-16|Aleksandar Samardžić|Add couple configs into generator.py for mixed input MM (#1350)
+865be73a|2024-08-15|Dustyn Blasig|Merge pull request #1713 from NVIDIA/351_sparse_update
+f74cbf45|2024-08-13|Alejandro Acosta|Swap x and Y grid dimension for Intel PVC (#121)
+53740a09|2024-08-12|Alejandro Acosta|Add CUTLASS_SYCL_PROFILING_ENABLED (#115)
+2aae80e2|2024-08-05|rolandschulz|Fix icpx build and warnings (#104)
+0b4207c5|2024-08-05|Alejandro Acosta|Use __SYCL_DEVICE_ONLY__ instead of CUTLASS_ENABLE_SYCL (#111)
+f5690645|2024-08-02|Robert Cohn|Implement device_init for sycl (#107)
+c64deb0f|2024-08-02|Alejandro Acosta|Fix issue with include sycl for syclcompat (#109)
+a1a943f1|2024-08-02|Jiaxingla|Intel gpu backend gemm pipeline (#89)
+9ad7e9e2|2024-08-01|Alejandro Acosta|Fix syclcompat launcher for nvidia (#108)
+9b8b2f12|2024-08-01|Atharva Dubey|Update syclcompat launch for PVC (#106)
+5b0ad5a9|2024-07-16|Alejandro Acosta|Add sycl equivalent to cuda events for profiling (#69)
+ff807b03|2024-07-15|Muhammad Tanvir|Add Epilogue Pipeline for PVC using EVT (#80)
+0dbef925|2024-07-15|Alejandro Acosta|Use syclcompat dim3 (#97)
+d65d4e0f|2024-07-15|carlewis|[CP-Sec] Run tests on NVIDIA hardware (#92)
+a516fd1e|2024-05-31|Alejandro Acosta|Run sycl ampere benchmarks on cuda (#68)
+de6b145f|2024-05-29|Alejandro Acosta|Add PVC benchmark (#76)
+9bf165f5|2024-05-16|Muhammad Tanvir|Example changes for Intel PVC pipeline (#52)
+ccf9b03c|2024-05-16|Muhammad Tanvir|Include changes for Intel PVC pipeline (#51)
+95795cdc|2024-05-13|Atharva Dubey|Enable Cute tests (#57)
+b4681ddc|2024-05-13|Alejandro Acosta|Fix issues with the ampere example (#61)
+760bc4cf|2024-05-07|Alejandro Acosta|Remove CUDA toolkit dependency for SYCL (#49)
+043d2c72|2024-04-30|jiyang1011|Add cute components and utils for 2D copy  (#44)
+bf9e9b73|2024-04-29|Muhammad Tanvir|Fixed block dims and grid dims through syclcompat (#50)
+7f26ed82|2024-04-17|Mehdi Goli|Update README-sycl.md (#31)
+0136b647|2024-04-16|Atharva Dubey|Fix typo in Macro (#28)
+79935573|2024-04-10|Mehdi Goli|Update README-sycl.md (#22)
+b495b575|2024-04-10|Atharva Dubey|Migrate cute components to SYCL (#19)
+8eda923f|2024-04-08|Atharva Dubey|Cute examples in SYCL (#14)
+b2f0667b|2024-04-04|Mehdi Goli|Updating the readme-sycl.md (#18)
+429618e5|2024-04-04|aacostadiaz|Remove the sgemm_nt_1_sycl PoC (#15)
+f596e71c|2024-04-04|aacostadiaz|Add cutlass example (#13)
+9782ed1c|2024-03-20|Ruyman|Update README-sycl.md
+c7f7966d|2024-03-20|Ruyman|Update README-sycl.md
+b03c1c43|2024-03-18|Ruyman Reyes|Initial README for SYCL support
+80429f27|2024-03-21|atharva.dubey|fix sycl header
+0245552f|2024-01-17|Mehdi Goli|Migrate cute sgemm_nt_1 to SYCL"
+e8b0c0f3|2024-01-17|Mehdi Goli|"Migrate cute example to sycl"
+01e9ff2d|2023-11-28|Alejandro Acosta|Migrate cute sgemm_nt_1 to SYCLX
+eee0cab2|2024-07-31|Ali Hassani|Stamp out 1x1x1 clusters, 128x256 CTA shape (#1665)
+1f2b590d|2024-07-31|Ali Hassani|Skip void-C kernels in the profiler when beta is non zero (#1661)
+c04e7b67|2024-07-18|Alejandro Acosta|Add SYCL support and migrate CUTE examples to SYCL
+5915e9a3|2024-05-28|Nick John Eliopoulos|Fix C++17 version detection in helper_macros.hpp (#1479)
+b213a6fd|2024-04-10|lzw|add missing header for size_t in `numeric_types.h` (#1420)
+096e0248|2024-04-03|reed|Fix uint128 operator add (#1400)
+1cb28419|2024-07-15|Muhammad Tanvir|Add Epilogue Pipeline for PVC using EVT (#80)
+e2e3417c|2024-07-15|Alejandro Acosta|Use syclcompat dim3 (#97)
+c449b019|2024-07-15|carlewis|[CP-Sec] Run tests on NVIDIA hardware (#92)
+d79645f9|2024-07-15|Carlos Gonzalez|[CP-Sec] Run tests on NVIDIA hardware
+ec5ea792|2024-05-31|Alejandro Acosta|Run sycl ampere benchmarks on cuda (#68)
+2b0e9303|2024-05-29|Alejandro Acosta|Add PVC benchmark (#76)
+637b1590|2024-05-28|Nick John Eliopoulos|Fix C++17 version detection in helper_macros.hpp (#1479)
+ce10e061|2024-05-16|Muhammad Tanvir|Example changes for Intel PVC pipeline (#52)
+7e7db709|2024-05-16|Muhammad Tanvir|Include changes for Intel PVC pipeline (#51)
+9d12ff6c|2024-05-13|Atharva Dubey|Enable Cute tests (#57)
+b9c5187f|2024-05-13|Alejandro Acosta|Fix issues with the ampere example (#61)
+f4782bf9|2024-05-07|Alejandro Acosta|Remove CUDA toolkit dependency for SYCL (#49)
+b81e588d|2024-04-30|jiyang1011|Merge pull request #56 from jiyang1011/jiyang/intel_pvc
+8a456718|2024-04-30|jiyang1011|Add cute components and utils for 2D copy  (#44)
+6a8aee6d|2024-04-29|Muhammad Tanvir|Fixed block dims and grid dims through syclcompat (#50)
+e3cd3cb8|2024-04-29|jiyang1011|rebase on intel gpu enabling
+ca68c3c8|2024-04-18|taozha2|Merge pull request #30 from taozha2/intel_gpu_backend_enabling
+f35e9c36|2024-04-17|rolandschulz|Add pvc example (#26)
+51f5c2e9|2024-04-17|Mehdi Goli|Update README-sycl.md (#31)
+e1b2a4c8|2024-04-17|taozha2|Add pvc example (#26)
+26af71ff|2024-04-16|rolandschulz|Merge changes from sycl-develop into intel_gpu_backend_enabling (#29)
+ae6989a3|2024-04-16|Atharva Dubey|Fix typo in Macro (#28)
+aa9c364d|2024-04-10|Mehdi Goli|Update README-sycl.md (#22)
+13adaed8|2024-04-10|Atharva Dubey|Migrate cute components to SYCL (#19)
+8e7d9f48|2024-04-10|lzw|add missing header for size_t in `numeric_types.h` (#1420)
+fea43b7b|2024-04-08|Atharva Dubey|Cute examples in SYCL (#14)
+3c0f4bd1|2024-04-04|Mehdi Goli|Updating the readme-sycl.md (#18)
+a00e4373|2024-04-04|aacostadiaz|Remove the sgemm_nt_1_sycl PoC (#15)
+696397ff|2024-04-04|aacostadiaz|Add cutlass example (#13)
+19f3cc33|2024-04-03|reed|Fix uint128 operator add (#1400)
+82c44d26|2024-04-02|aacostadiaz|Merge branch 'NVIDIA:main' into sycl-develop
+ca2cc248|2024-03-20|Ruyman|Update README-sycl.md
+c67ed0fe|2024-03-20|Ruyman|Update README-sycl.md
+14cf9784|2024-03-18|Ruyman Reyes|Initial README for SYCL support
+3f5f86d5|2024-03-21|atharva.dubey|fix sycl header
+d986effc|2024-01-17|Mehdi Goli|Migrate cute sgemm_nt_1 to SYCL"
+35f0f253|2024-01-17|Mehdi Goli|"Migrate cute example to sycl"
+27b550e6|2023-11-28|Alejandro Acosta|Migrate cute sgemm_nt_1 to SYCLX
+ffa34e70|2024-03-04|lorenzo chelini|(NFC) improve doc: Add missing verb to sentence (#1377)
+d4be5ab5|2024-01-04|Ali Hassani|Allow per-column bias in EpilogueTensorBroadcast (#1275)
+8236f306|2023-12-29|Pradeep Ramani|CUTLASS 3.4.0 (#1286)
+e1483d5f|2023-12-08|Christian Sigg|Collection of changes to fix clang build. (#1200)
+bef1fbcb|2023-12-01|Christian Sigg|Add missing `#include <cstdio>` (#1197)
+10b850f9|2023-11-30|cyyever|Fix some sign conversion warnings (#1172)
+b5d8a5d9|2023-11-15|Sergey Klevtsov|Allow SM90 pingpong kernel to use custom tile schedulers (#1194)
+1d7f2a20|2023-11-03|wang-y-z|Fix several broken links (#1168)
+557be3ab|2023-11-03|wang-y-z|Fix several typos (#1169)
+4082fed8|2023-10-06|Krzysztof Lecki|Add missing int64 and uint64 overloads for conj (#1127)
+5f13dcad|2023-10-04|Fabian Schuetze|set kIsHeavy member variables (#1012)
+146d3140|2023-07-13|dan_the_3rd|Update fMHA kernels (#992)
+13f41349|2023-05-22|Ali Hassani|Stream-K with broadcast (#892)
+fcfbd23e|2023-05-09|Gregory Meyer (gregjm)|Fix host compilation of cute::cast_smem_ptr_to_uint. (#940)
+b250facc|2023-05-09|Gregory Meyer (gregjm)|Make operator() const-correct and add missing static functions. (#936)
+24c8b7d8|2023-05-09|Janusz Lisiecki|Fix cuTE compilation with clang (#939)
+4a68cf74|2023-04-15|Aleksandr Pivovar|added support of b2b bmm (#849)
+d572cc1a|2023-04-14|ANIKET SHIVAM|CUTLASS 3.1 (#915)
+9b8166e3|2023-04-07|dan_the_3rd|fMHA: Add backward pass (#844)
+ecbd2456|2023-03-31|Gregory Meyer (gregjm)|Enable shared memory intrinsics and ldmatrix PTX on Clang. (#754)
+bc36122c|2023-03-29|Feng Shijie|[layout] Fix AffineRank2ColumnMajor::packed() (#879)
+86cae03c|2023-03-10|Edward Rees|expose StoreT parameter for potential speed (#838)
+c4f6b8c6|2023-03-09|ANIKET SHIVAM|Updates for 3.0 (#857)
+a31b43b3|2023-03-02|psaab|Re-enable aarch64 support lost in 277bd6e5379e0c1e1eb64db1a654b30e1efddc8e (#846)
+65688c2a|2023-02-23|Haicheng Wu|streamk fix (#836)
+f303889e|2023-02-23|dan_the_3rd|fMHA: Sync FW with xFormers (#828)
+91b8de8d|2023-02-20|Haicheng Wu|streamk fix (#830)
+d8359c80|2023-02-16|Sujan Kumar Gonugondla|Changes to iterators to support s8 gemm with f16 outputs (#812)
+9fb38ac0|2023-02-15|Haicheng Wu|fix alignmentC=8 for imma N=128 (#822)
+ce8597dc|2023-02-09|Shuai Shao|Fix type bug in conv2d/gemm with broadcast (#796)
+2e10404d|2023-02-09|dan_the_3rd|xFormer updates to fMHA FW (#773)
+add4ba62|2023-01-27|Mark Hoemmen|Fix 8.4 + CUDA 11.4 build (#789)
+66d9cddc|2023-01-20|ANIKET SHIVAM|New updates for 2.11 (#775)
+d49bef88|2023-01-20|psaab|Enable aarch64 support (#779)
+8b42e751|2023-01-10|Haicheng Wu|streamk paper link (#765)
+764b840d|2023-01-10|Haicheng Wu|streamk example and performance tuning (#760)
+ff6e733f|2023-01-04|Haicheng Wu|restore the old epilogue for everything except streamk (#749)
+1e64f153|2022-12-25|Haicheng Wu|improve streamk load balance (#743)
+3f2bb177|2022-12-10|Haicheng Wu|minor chagnes (#730)
+38193d76|2022-12-08|ANIKET SHIVAM|Updates for stream-k (#728)
+d6117ca3|2022-12-07|Mike Iovine|Relax stream K gemm alignment constraints (#717)
+9f1f37aa|2022-12-05|Haicheng Wu|misc (#719)
+012c62c7|2022-11-03|Haicheng Wu|bug fixes and enharcement to gemm reductionK fusion (#682)
+1b4e2447|2022-10-26|dan_the_3rd|Example 43 - DualGemm (#670)
+cb539dab|2022-10-01|Alexander Freudenberg|Correct typos in comments (#639)
+97bff52e|2022-09-21|Haicheng Wu|add two missing files (#636)
+e773429f|2022-09-12|ANIKET SHIVAM|CUTLASS 2.10 updates (#622)
+beae168f|2022-09-06|Yujia Zhai|fix broken link (#620)
+b1d3f9b2|2022-09-04|Yujia Zhai|upstream internal updates (#616)
+b72cbf95|2022-09-03|ANIKET SHIVAM|CUTLASS 2.10 (#615)
+497b499d|2022-08-15|Haicheng Wu|Add residual support for shmem staging iterator used in back-to-back GEMM fusion. This allows support of problem_size_0_n that is not multiple of 32. (#590)
+e7a61c76|2022-07-12|Haicheng Wu|fix race condition when h < stride_h or w < stride_w (#562)
+04a9777b|2022-07-01|Yujia Zhai|Softmax (#546)
+9ab91101|2022-06-26|Haicheng Wu|add leaky relu (#542)
+6023038b|2022-05-06|Haicheng Wu|add verification of the reduction tensor (#489)
+ec2b4fd8|2022-04-30|Haicheng Wu|b2b bias vector support (#482)
+21c1fa38|2022-04-28|Haicheng Wu|add .github (#479)
+8c339ac0|2022-04-28|Janusz Lisiecki|Fix compilation in clang (#478)
+0e71d9b4|2022-03-24|Masahiro Masuda|Transposed conv2d and wgrad split k examples (#413)
+8f1fe7a1|2022-03-22|Janusz Lisiecki|Fix separate compilation `-dc` (#433)
+96a11a1e|2022-03-01|HouQiming|Removed trivial copy constructors on parameter classes to enable devi… (#366)
+d0d941ef|2022-02-09|Bing Xu|[hardswish] correct implmentation (#403)
+1e4703cb|2022-01-27|Fujun Han|Support parallel split K mode for porfiling (#277)
+f78994bb|2021-12-25|Haicheng Wu|add the missing pieces (#392)
+dceabd4c|2021-12-23|masahi|Support half precision sigmoid activation (#378)
+5fe09c2d|2021-12-06|Andrew Kerr|Updated GEMM performance plot with CUTLASS 2.8 compiled with CUDA 11.5 Toolkit (#375)
+2e07c4cc|2021-09-20|Manish Gupta|CUTLASS 2.7 (#318)
+6c2f8f2f|2021-09-03|Manish Gupta|CUTLASS 2.6.1 - functional and performance enhancements to strided DGRAD, fixes, and tuning
+69abafb8|2021-07-30|Haicheng Wu|Merge pull request #306 from NVIDIA/fix-profiler-cmd-doc
+12273510|2021-07-29|Manish Gupta|Merge pull request #305 from NVIDIA/fix_epilogue_spill
+fac6680f|2021-04-09|Manikandan Ananth|Merge branch 'master' of github.com:NVIDIA/cutlass
+8f09b82b|2021-02-26|Dustyn Blasig|Merge pull request #187 from NVIDIA/cutlass_2.5
+6615010c|2020-11-19|Manish Gupta|CUTLASS 2.4 (Implicit GEMM convolution) (#147)
+c2b80ad4|2020-09-25|Dustyn Blasig|Merge pull request #135 from NVIDIA/cutlass_2.3_final
+c53f3339|2020-09-23|Andrew Kerr|CUTLASS 2.3 initial commit (#134)
+86931fef|2020-06-08|Andrew Kerr|CUTLASS 2.2 (#96)
+fb335f6a|2019-11-19|Andrew Kerr|CUTLASS 2.0 (#62)
+80e6f7c8|2018-12-19|Andrew Kerr|Merge pull request #38 from NVIDIA/resolve_maxwell
+ed2ed4d6|2018-10-26|Andrew Kerr|Merge pull request #33 from NVIDIA/cutlass_1.2
+2332df49|2018-09-29|Andrew Kerr|Merge pull request #30 from NVIDIA/fix_utilities_example
+6877595a|2018-09-28|Andrew Kerr|Merge pull request #28 from NVIDIA/cutlass_1.1
+d419094c|2018-09-21|Andrew Kerr|Merge pull request #26 from NVIDIA/cutlass_1.1
+bf6eec53|2018-09-19|Andrew Kerr|Merge pull request #25 from NVIDIA/cutlass_1.1
+d85f6a1c|2018-09-19|Andrew Kerr|Merge pull request #24 from NVIDIA/cutlass_1.1
+cf0301e0|2018-06-26|Andrew Kerr|Merge pull request #15 from NVIDIA/release_1.0.1_edits
+e1c4ba50|2018-06-12|Andrew Kerr|Merge pull request #13 from NVIDIA/cutlass_v1.0.1
+9fd55460|2018-05-18|Andrew Kerr|Merge pull request #10 from NVIDIA/cutlass_v1.0_rel
+68aaee87|2018-05-17|Andrew Kerr|Merge pull request #9 from NVIDIA/cutlass_v1.0_rel
+96bc3f22|2018-05-16|Andrew Kerr|Merge pull request #8 from NVIDIA/cutlass_v1.0_rel

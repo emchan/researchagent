@@ -1,0 +1,18 @@
+d8dd9e43c|2026-08-03|Masahiro Tanaka|Fix DeepCompile ZeRO-3 gathered parameter ownership (#8157)
+09ee6e11b|2024-02-12|Lev Kurilenko|import torch in HIP accelerator check
+943cd82e1|2024-02-12|Lev Kurilenko|Clean up HIP accelerator
+feda27e56|2024-02-12|Lev Kurilenko|Add try-except to hip accelerator
+0a72e6f90|2024-02-12|Lev Kurilenko|Add HIP device abstraction, update Triton skip logic
+25a02047a|2024-02-09|Lev Kurilenko|Add HIP conversion file outputs to .gitignore (#5111)
+422ebd157|2024-02-02|Lev Kurilenko|Initial HIP work
+5147b90aa|2023-05-16|Ramya Ramineni|[ROCm] Hip headers fix (#3532)
+f7bfe5e7e|2023-04-18|Bhavya Medishetty|[ROCm] temporary workaround till __double2half support enabled in HIP (#3236)
+5f5cc8241|2023-04-07|Adam Moody|op_builder: conditionally update relative path for hip compiled files (#3095)
+6b8cee009|2021-09-09|Reza|fixing the file paths for the auto-generated hip files
+bca4ed5ac|2021-09-08|Jeff Rasley|call thread_group for hip and thread_block_tile for cuda
+37a36da54|2021-09-07|Jeff Rasley|convert absolute to relative paths for hip files
+9e3aaf6dd|2021-09-02|Jeff Rasley|fix hip version availability in env_report
+89c3777cc|2021-09-02|Jeff Rasley|fix for torch.version.hip not available on torch 1.2
+81b744ef2|2021-06-28|rraminen|hip cooperative groups functionality for coalesced_group in fused_lamb_cuda_kernel.cu is not implemented yet
+3d4e19d29|2021-03-29|Jithun Nair|Check hip version for ROCm builds
+e82fa34cf|2020-05-06|Jithun Nair|Cooperative groups is not supported by HIP yet, so replace with workaround

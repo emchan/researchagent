@@ -1,0 +1,30 @@
+f7da73a8d5a|2026-11-27|ske|PR #54026: [XLA:GPU] enable cudnn ragged dot by default
+04e8446df39|2026-11-24|Ilya Biryukov|Depend on cuDNN headers in pooling_ops only in CUDA builds
+87f4eab9436|2026-11-23|Tori Baker|[XLA:GPU] Use CuDnnGemmDimensions instead of TritonFusionAnalysis in CuDnnFusionCompiler.
+dbfb9c00138|2026-11-23|Tori Baker|[XLA:GPU] Support split M dimensions in CuDnnGemmDimensions.
+bf1e7e401ef|2026-11-23|A. Unique TensorFlower|[XLA:GPU] Use A100 instead of V100 in cuDNN deviceless fusion tests.
+db5e704598a|2026-11-20|Tori Baker|[XLA:GPU] Support slices in CuDnnGemmDimensions.
+dc4630cfe1f|2026-11-18|Tori Baker|[XLA:GPU] Add CuDnnGemmDimensions to compute the dimensions of cuDNN GEMM fusions with ShapeTracker.
+f74f57f5326|2026-11-17|Nikita Putikhin|Tweak cuBLASLt fission estimation
+cd71766e48d|2026-11-17|ske|PR #52443: [XLA:GPU] Add support probe and dense fallback for cuDNN ragged-dot fusion
+faf0034e926|2026-11-16|Aliia Khasanova|Pin the cuDNN algorithm in the convolution AOT compatibility test
+d361b81e592|2026-11-12|Dimitar (Mitko) Asenov|[XLA:GPU] Verify the reduction dimensions against the input in CudnnNormRewriter.
+8fad14e6621|2026-11-12|Henning Becker|Fix cuda_clang fatbinary compression flags in embeddable_cuda_library
+df204a8bc3e|2026-11-12|Dimitar (Mitko) Asenov|[XLA:GPU] Report group_sizes in CublasLtMatmulThunk::buffer_uses()
+d6f806d42a0|2026-11-10|Dirk Hornung|[XLA:GPU] Cache built cuDNN fusion graphs in NVPTXCompiler.
+87b51c6dd69|2026-11-09|Eusebio Durán Montaña|Lower `kMinDevicelessCudnnVersion` to cuDNN 9.15
+ca4aa36e26e|2026-11-06|Dirk Hornung|[cuDNN] Lower maximum with zero to RELU_FWD in cuDNN fusions for floating-point types.
+94a15312380|2026-11-06|Eusebio Durán Montaña|Allow deserializing cuDNN graphs compiled for GPUs with fewer SMs
+c5025b03e49|2026-11-05|Alexander Lyashuk|[XLA:GPU] Remove unused cuDNN scaled dot fusion helpers.
+bcab4f59c3b|2026-11-04|Alexander Lyashuk|[XLA:GPU] Fix kScaledDot backend gating for Triton and cuDNN.
+322cd3fdbfd|2026-11-04|Shanbin Ke|PR #47839: [XLA:GPU] Add cuDNN non-GEMM pointwise fusion support via TensorIR engine
+0d9b98c1636|2026-11-03|A. Unique TensorFlower|[TSL:CUDA] Demote missing CUDA drivers message to VLOG(1) in cudart_stub
+f8590257472|2026-11-03|Alexander Lyashuk|[XLA:GPU] Add CUDNN_FISSION autotuner backend for scaled dots.
+d2fc71aecc0|2026-11-03|Stanislav Bardyuk|PR #52061: [XLA:GPU] Only fuse AMAX reductions into cuDNN convolution fusions
+ba4cb726166|2026-10-29|Alexander Lyashuk|[XLA:GPU] Add layout-aware CudnnScaledDotRewriter.
+ac521e01470|2026-10-29|Eusebio Durán Montaña|Extract `ExpectDevicePropsMatchLiveDevice` into `cudnn_device_props_test_util`
+0998b959758|2026-10-28|Henning Becker|Use BlasLtMatmulAlgorithm descriptors in CublasLtMatmulThunk
+39de32d92e5|2026-10-28|Stanislav Bardyuk|PR #51740: [XLA:GPU] Do not pad grouped integer convolutions in CudnnPadForConvolutions
+974ad9e3591|2026-10-27|Henning Becker|Propagate BlasLtMatmulAlgorithmProto through CublasLtBackend autotuner
+405935d9ab8|2026-10-27|Eusebio Durán Montaña|Extract ResolveCudnnSupport and fail on uncompiled cuDNN ops
+48f42d657ab|2026-10-27|ske|PR #50683: [XLA:GPU] Set max_total_seq_len for packed cuDNN flash attention backward

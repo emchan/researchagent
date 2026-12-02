@@ -1,0 +1,21 @@
+[
+["thunderkittens","f6e16dcc","Adds SM107 support plus Vera Rubin FP8/NVFP4 GEMM kernels, targeting NVIDIA's next-gen Rubin architecture.","cuda"],
+["thunderkittens","5e4d4a5e","Adds FP8-output and FP4-output Vera Rubin GEMMs, extending low-precision accumulation paths.","cuda"],
+["thunderkittens","d60dc325","Adds initial SM120 (GeForce Blackwell) support to the tile primitives.","cuda"],
+["thunderkittens","02e9acbd","Bans bare `char` as a kitten element type to support ARM CPUs, where char is unsigned and breaks the assumed numeric semantics.","cpu"],
+["thunderkittens","41f4c2a7","Allows pinned host memory in the allocation path, so host-side buffers used for H2D staging can be pinned (cudaMallocHost/cudaHostRegister).","cuda"],
+["thunderkittens","d6553cbd","Adds the KITTENS_NO_HOST flag for JIT-compilation use cases, separating device-only from host-side headers.","cuda"],
+["thunderkittens","0230013a","Fixes struct alignment for NVRTC compilation under CUDA 13.","cuda"],
+["thunderkittens","b62aa152","Fixes compiler ordering around mbarrier waits — a memory-ordering bug that could let loads be hoisted above the barrier.","cuda"],
+["thunderkittens","5465bced","Fixes the 4D TMA cache-hint operand index, correcting a TMA descriptor field for 4-dimensional tensors.","cuda"],
+["thunderkittens","7c60e091","Prefetches TMA descriptors to hide descriptor-fetch latency at kernel start.","cuda"],
+["thunderkittens","ee78e1df","Adds generic non-tensor TMA transfers for copies that do not fit the tensor-map path.","cuda"],
+["thunderkittens","82628bee","Adds non-aligned cluster synchronization primitives, allowing thread-block clusters whose sizes are not a power of two.","cuda"],
+["thunderkittens","e92bb1c0","Uses a persistent kernel for short sequence lengths (<=4096) in causal MHA, avoiding repeated launch/setup overhead.","cuda"],
+["thunderkittens","909d64be","Only enables cluster_dims on Blackwell for 2-CTA matmul; on Hopper it is unneeded and cost up to 100 TFLOPs — a perf-regression fix.","cuda"],
+["thunderkittens","9375665b","Adds an SM90 INT8 GEMM kernel.","cuda"],
+["thunderkittens","fc6b1e18","Adds INT8 support for Hopper wgmma instructions.","cuda"],
+["thunderkittens","d5f5b4df","Makes the kernels Hopper (SM90) compatible after the Blackwell-first rewrite.","cuda"],
+["thunderkittens","55fee06e","Uses the newer FlashAttention-4 API for both Hopper and Blackwell, unifying the attention kernel interface.","cuda"],
+["thunderkittens","a08c28aa","Adds an educational Blackwell kernel series (progressive examples of the tcgen05/TMA pipeline).","cuda"]
+]

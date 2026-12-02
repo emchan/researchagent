@@ -1,0 +1,30 @@
+7a8c5e6ac|2026-12-01|Dhruv Nair|Merge branch 'main' into add-torch-dep
+04b62f96b|2026-12-01|Dhruv Nair|[CI] Fix hub attention backend test failures (#15438)
+06bf926bc|2026-11-30|David Corvoysier|review: skip the split-device test when accelerator_components is unset
+563089153|2026-11-30|David Corvoysier|review: explain why the text encoder outputs move to the pipeline device
+3bb11e455|2026-11-30|DN6|Merge branch 'main' into add-torch-dep
+b86fedee0|2026-11-30|DN6|[CI] Remove duplicate torch dependency test workflow
+204995d6d|2026-11-30|regisss|Add a new workflow file for XPU nightly CI
+fda876230|2026-11-30|DN6|Clean up
+f6d35748c|2026-11-30|DN6|[core] Make `torch` a required dependency
+8b14b0bd1|2026-11-30|Sayak Paul|Merge branch 'main' into diffusers-serve
+ad8f2d44a|2026-11-30|Sayak Paul|Merge branch 'main' into ltx2-split-device
+a1d50eb22|2026-11-30|Sayak Paul|Merge branch 'main' into scheduler-pytest
+00f3c895f|2026-11-30|Sayak Paul|Merge branch 'main' into fail-copy-statements-missing
+08d5de30e|2026-11-29|Sayak Paul|ci: fix how quality deps are installed in quality (#15422)
+ffd566461|2026-11-28|Sayak Paul|core: make it clear that group offloading for modulelist is a no-op (#15409)
+e5465c112|2026-11-28|yiyixuxu|[docs] update contribution guide: issues and discussion first
+509b7658e|2026-11-27|YiYi Xu|add a helper function `insert_step_callback` and callback test on modular  (#15427)
+8511e8002|2026-11-28|PufferFish|Fix `Flux2ImageProcessor.apply_overlay` with `padding_mask_crop` (#15186)
+5c5321936|2026-11-27|David Corvoysier|review: set accelerator_components in each split-device test
+577385d34|2026-11-27|David Corvoysier|review: make the split-device test components configurable
+644aa884c|2026-11-27|Dhruv Nair|[hooks] support generic wrapper subclass tensors in group offloading (#15383)
+b1d2e5ab1|2026-11-27|Dhruv Nair|[core] Introduce `_TorchStateDict` object to manage state dict tensors + metadata  (#15382)
+d5f13416e|2026-11-27|sayakpaul|ci: fix how module names are rendered and oidc token skip
+e5c43ecf4|2026-11-27|Hong Zhang|Add EntroPack quantization support (#15385)
+073f3b06a|2026-11-27|David Corvoysier|fix: pass each LTX-2 component its inputs on its own device
+d1a166da6|2026-11-26|Hugging Face Bot (RC Testing)|Test hfh 2.5.0.rc0
+51df78814|2026-11-26|Sayak Paul|add quantization test location in the agent docs.
+3cd986dcd|2026-11-26|Sayak Paul|Merge branch 'main' into remote-ideogram-prompt-enhancer
+16eb5cc4f|2026-11-26|DoronGenzelHass|[LTX-2.5] Keyframe-aware decoding for the diffusion decoder (#15244)
+3d336834a|2026-11-25|Lucain|Add `hf_jobs` tag to model cards when pushing from HF Jobs (#15404)

@@ -1,0 +1,30 @@
+ea3434a8166|2026-12-01|Xu Han|Gate XPU flash selection to dense or strided-nested inputs
+478cbeae2ec|2026-12-01|Yu, Guangye|[UPDATE] Update
+dcad4496a61|2026-12-01|Yu, Guangye|[xpu] Lazily create XPU stream pools based on stream type
+2f2c8aa84c8|2026-12-01|Xu Han|Address non-blocking review findings on CudaMemoryLeakCheck
+10f8005d55f|2026-12-01|Yu, Guangye|Update (base update)
+99f6c3029aa|2026-12-01|Yu, Guangye|[UPDATE] Update
+2516769da5b|2026-12-01|Yu, Guangye|[UPDATE] Update
+32d141c3959|2026-12-01|Yu, Guangye|[UPDATE] Update
+dac843d0193|2026-12-01|Yang, Shuxin|[XPU][Profiler] Update XPU profiler tree expectation for packed foreach metadata
+85ade0dafae|2026-11-30|Aaron Orenstein|Update (base update)
+ec6e406ea3d|2026-11-30|Aaron Orenstein|Update
+66bbf414263|2026-11-30|Aaron Orenstein|[no-ci] [PyObject dispatch] Reuse DispatchKeySet objects across calls
+da14c6e04af|2026-11-30|Aaron Orenstein|Update (base update)
+5cfcdd0c857|2026-11-30|Aaron Orenstein|Update
+7895e760e35|2026-11-30|Aaron Orenstein|[no-ci] [PyObject dispatch] Hand calls to __torch_dispatch__ handlers directly
+9f9a25a0f10|2026-11-30|Aaron Orenstein|Update
+4c3dcbdffd1|2026-11-30|Aaron Orenstein|[no-ci] [custom_op] Don't pass Metadata through autograd.Function.apply
+f34ad29bf8a|2026-11-30|Aaron Orenstein|Update (base update)
+464af734e72|2026-11-30|Aaron Orenstein|Update
+05f85d49f8f|2026-11-30|Aaron Orenstein|[no-ci] [PyObject dispatch] Record calls for the profiler without leaving the fast path
+fb4b218fda4|2026-11-30|Aaron Orenstein|Update (base update)
+c61824486e4|2026-11-30|Aaron Orenstein|Update
+006e6a89ba5|2026-11-30|Aaron Orenstein|[no-ci] [custom_op] Call the PyObject dispatch fast path directly
+15079b31d93|2026-11-30|Aaron Orenstein|Update (base update)
+2f43e8d5600|2026-11-30|Aaron Orenstein|Update (base update)
+95e944ebdd4|2026-11-30|Aaron Orenstein|Update
+9d56332417d|2026-11-30|Aaron Orenstein|[no-ci] [PyObject dispatch] Hand calls to __torch_function__ handlers directly
+51ffaae6a12|2026-11-30|Aaron Orenstein|Update (base update)
+d00f3b2f298|2026-11-30|Aaron Orenstein|Update
+e0e4830d242|2026-11-30|Aaron Orenstein|[no-ci] [custom_op] Bump mutated arguments' versions in C++

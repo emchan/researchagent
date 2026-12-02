@@ -1,0 +1,21 @@
+7181fd8|2026-10-16|Qiao Kang|[HybridEP] Fix aarch64 inter-node JIT, CUDA graph capture, and test EP topology (#745)
+def8651|2026-09-29|Chenggang Zhao|DeepEP V2.5 (#763)
+1a1ffba|2026-09-23|Chenggang Zhao|DeepEP V2.5
+a56d615|2026-09-16|Rui Tian|Ensure that the last get rings the doorbell (#752)
+dd758ca|2026-07-14|Chenggang Zhao|NCCL Device API compat: use runtime version for ncclDevCommCreate (#688)
+af9a040|2026-06-15|Zhenghang Ren|add Experimental branch intro (#664)
+723716f|2026-05-22|MayDomine|fix(setup): resolve real NVSHMEM/NCCL SO names for pip-wheel installs (#627)
+05cfd45|2026-02-03|Wu, Yutong|feat: Add ROCm/mori backend support for low-latency EP kernels
+29d31c0|2026-01-19|seth-howell|Nvshmem 3 5 runtime fixes (#564)
+c5d2202|2025-07-15|Seth Howell|third-party: Add link to blog post on CPU-Assisted IBGDA.
+e6b4f52|2025-07-14|Seth Howell|buffer.py: Do not force the NIC handler to GPU.
+35e1cd1|2025-07-14|Seth Howell|setup.py: Remove nvcc_dlink specific gencode
+2a87339|2025-07-14|Seth Howell|setup.py: Add logic for detecting library locations from NVSHMEM wheels.
+903711c|2025-07-14|Seth Howell|setup.py: Clean up some extra prints.
+b79ca2b|2025-07-14|Seth Howell|third-party: Add back nvshmem.patch.
+69f9dfe|2025-07-11|Seth Howell|third-party: Update readme to reflect new features.
+aa3187e|2025-07-11|Seth Howell|third-party: Add CPU-assisted IBGDA support
+441833d|2025-07-11|Seth Howell|third-party: Update tests to use upstream NVSHMEM
+d5ca449|2025-05-18|guyueh1|Make `TORCH_CUDA_ARCH_LIST` as an environment variable (#167)
+0510402|2025-05-12|Shangyan Zhou|Merge pull request #151 from vicoooo26/feat/nvidia-peer-mem-detection
+c6051f3|2025-05-09|Vico Chu|Feat: enhance nvidia peer memory detection

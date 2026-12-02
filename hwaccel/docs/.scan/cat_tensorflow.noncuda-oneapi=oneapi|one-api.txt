@@ -1,0 +1,30 @@
+9ba2fdcec7c|2026-11-30|Hyeontaek Lim|[IFRT] Memoize shard shapes and bound duplicate-pair tracking in RemapPlan::ValidateArraySpecsUncached
+b712928733a|2026-11-30|A. Unique TensorFlower|Add `StridedGatherProto` and `ToProto()`/`FromProto()` to `xla::StridedGather`
+68d6994df1b|2026-11-30|A. Unique TensorFlower|Replace dynamic tfl.reshape shape ops with constant shape tensors.
+fe8d769270c|2026-08-24|Emilio Cota|[xla:cpu] tfcompile: default to memory-optimized schedule
+c0e9ec604cd|2026-11-24|Emilio Cota|[xla:cpu] xla_compile: instrument AOT CPU code with msan under --config=msan
+4a4f3082caa|2026-08-28|Emilio Cota|[re-land #2][xla:cpu] add full msan support
+e1814ff2f93|2026-08-03|Emilio Cota|[xla:cpu] remove obsolete msan annotations
+2cc82815996|2026-07-29|Emilio Cota|[tf:aot] tfcompile: set --sanitize_memory flag to enable msan in AOT
+c0e99586cb8|2026-11-19|A. Unique TensorFlower|Migrate MLIR host compute kernel and unwrap executor islands during TPU export
+06ed00c42aa|2026-11-19|A. Unique TensorFlower|Delete MLIR XLA op kernel wrapper and graph-to-HLO builder
+a13453e2315|2026-11-02|Majid Dadashi|Only statically unpack affine quantized int8 DEQUANTIZE inputs in XNNPack.
+dafdc407f7f|2026-11-30|A. Unique TensorFlower|Automated rollback of changelist 1033021530: Add XNNPACK CPU delegation for `odml.cache_update` composites with symmetric per-tensor INT8 KV caches.
+acb51766302|2026-11-30|A. Unique TensorFlower|Delegate FP16/FP32 CAST and skip dead subgraphs in XNNPACK
+e97e7dcc2ba|2026-11-30|A. Unique TensorFlower|Migrate uniform quantized dot and convolution kernels to native XLA ops
+f01364471f3|2026-11-30|A. Unique TensorFlower|Migrate collective all-reduce and reduce kernels to native XLA ops
+290bf3694f9|2026-11-30|A. Unique TensorFlower|Migrate reduce window, select-and-scatter, and sort kernels to native XLA ops
+e22a3f68da1|2026-11-30|Yanghui Ou|[XLA:SDY] Support complex zero constants in HLO import and Shardy export.
+dd5752ba2c2|2026-11-19|A. Unique TensorFlower|Migrate convolution and dynamic slice kernels to native XLA ops
+7696f36f1b5|2026-11-30|A. Unique TensorFlower|Migrate diagonal, matrix band part, and fake quantize kernels to native XLA ops
+d2ee2c0e8b9|2026-11-30|A. Unique TensorFlower|Migrate random shuffle and RNG bit generator kernels to native XLA ops
+f5e418d8450|2026-11-30|A. Unique TensorFlower|Migrate replica ID, optimization barrier, and reduce precision kernels to native XLA ops
+4d40f44e6b6|2026-11-30|A. Unique TensorFlower|Delete unused legalization op config library and test
+207ef0006e9|2026-11-19|A. Unique TensorFlower|Migrate batch norm, bias grad, and softmax kernels to native XLA ops
+7f95333ccf5|2026-11-30|A. Unique TensorFlower|Decouple TFLite PrepareTF from TF2XLA legalization passes
+8b607091e67|2026-11-19|A. Unique TensorFlower|Remove remaining redundant MLIR TF-to-XLA lowering patterns
+c9bae5d3186|2026-11-19|A. Unique TensorFlower|Remove unused serialized MLIR compilation wrapper and TPU sharding helper
+5679fd296d6|2026-11-30|Paul McMullin|Fix uninitialized tf.linalg.lstsq output for matrices with no rows
+850045a3ee6|2026-11-30|Shawn Lu|[PJRT] Fix StreamExecutor clients picking host callbacks by replica instead of device index
+1be8077a34c|2026-11-19|A. Unique TensorFlower|Unify TF-to-XLA legalization onto fallback-enabled lowering
+1695c4726b3|2026-11-19|A. Unique TensorFlower|Migrate uniform quantize, dequantize, requantize, add, and clip kernels to native XLA ops

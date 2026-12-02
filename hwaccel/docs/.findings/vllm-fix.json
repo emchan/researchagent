@@ -1,0 +1,3 @@
+[
+["vllm","af6e19f50f","TPU: supports TPU data parallelism in the core engine.","tpu"]
+]

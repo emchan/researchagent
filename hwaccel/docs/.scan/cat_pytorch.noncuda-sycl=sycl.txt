@@ -1,0 +1,30 @@
+968f0d18498|2026-12-01|Scott Todd|[ROCm] Define NOMINMAX for Windows HIP extension builds (#206662)
+307e320fea7|2026-11-30|Scott Todd|Check HIP offload jobs compiler support
+bb51e44e61d|2026-11-30|Michael Lazos|Update base for Update on "[AOTAutograd] Preserve view ownership and native gradient accumulation"
+7259788ec44|2026-11-30|Michael Lazos|Update on "[AOTAutograd] Preserve view ownership and native gradient accumulation"
+9151156063b|2026-11-30|Michael Lazos|[AOTAutograd] Preserve view ownership and native gradient accumulation
+5a97ec8e600|2026-11-30|Xuehai Pan|[dynamo] Preserve module hook IDs and membership during tracing
+73443f3ebc9|2026-11-30|Xuehai Pan|[dynamo] Guard module hook flag membership natively
+f5868b2606e|2026-11-25|Nara Prasetya|[ROCm] Add hipccl include dir for HIP extension builds (#206478)
+35ad8000d04|2026-11-25|Turner Richmond|[dynamo] dict key membership and copy recompile hints
+9325a57c42d|2026-11-24|ethanwee1|[ROCm] Replace deprecated HIP atomics and hipcub::Equality (#205142)
+e261c2d85c7|2026-11-24|Nick Riasanovsky|[inductor][rocm] Zero dynamic LDS for static-LDS HIP kernels (#204843)
+59bc299401c|2026-11-21|PyTorch MergeBot|Revert "[ROCm] Replace deprecated HIP atomics and hipcub::Equality (#205142)"
+a6567e1a0e0|2026-11-20|ethanwee1|[ROCm] Replace deprecated HIP atomics and hipcub::Equality (#205142)
+67803349377|2026-11-17|Jane Xu|Update stable API REVIEW.md to document ownership + write simpler C++ tests (#205254)
+443152cac32|2026-11-17|Jane Xu|Update stable API REVIEW.md to document ownership + write simpler C++ tests
+2400fd8ef31|2026-11-13|Scott Todd|Rename HIP offload build option to TORCH_HIP_OFFLOAD_JOBS
+f6ed6b23151|2026-11-13|soulitzer|[auto-pr-triage] Run the ownership worker on pi with GPT-6.1 Sol
+f237711069f|2026-11-07|zoranzhao|AOTInductor: FlyDSL export_to_c objects linked into the model .so, HIP C++ launchers
+8b55bc368bf|2026-11-04|Albert Malewski|[ROCm] Relax HIP stream capture mode around MIOpen calls
+dc674eecdcb|2026-10-31|0xDELUXA|[ROCm] Keep an already-set HIP compiler in LoadHIP (#201449)
+46ca1a1f5db|2026-08-20|Allan Lin|add finalize to cuda / hip mapping
+569ed8ee4cd|2026-10-29|Laith Sakka|Validate whole-step ownership and physical roots when freezing op-option replacements
+e931b47953a|2026-10-29|Jeff Daily|[ROCm] Do not pass /usr/include to HIP extension builds (#202518)
+9da3e5b58cb|2026-10-29|soulitzer|[CODEOWNERS] Draft PyTorch ownership areas (#201910)
+429da87a498|2026-10-28|PyTorch MergeBot|Revert "[CODEOWNERS] Draft PyTorch ownership areas (#201910)"
+02f9666b668|2026-10-28|soulitzer|[CODEOWNERS] Draft PyTorch ownership areas (#201910)
+1f03f925095|2026-10-28|Xuehai Pan|[dynamo] Fix dictionary key lookups and membership (#200557)
+854152aee75|2026-10-25|Pham Ngoc Lam|Warn when cuDNN comes from another CUDA major and skip HIP ldflags.
+de09df22e85|2026-10-22|Jeff Daily|[ROCm][Windows] Restore per-config HIP optimization flags (#201482)
+05a71a11d17|2026-10-21|0xDELUXA|[ROCm] Keep torch_hip linked into LibTorch C++ programs on Windows (#201445)

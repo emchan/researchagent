@@ -1,0 +1,22 @@
+1e556445|2025-07-09|Tri Dao|[CI] Compile with nvcc 12.9.1
+de79b136|2025-06-14|Tri Dao|[CI] Build with NVCC_THREADS=2 to avoid OOM
+d417a5b8|2025-06-14|Tri Dao|[CI] Compile with nvcc 12.9.0
+d462023e|2025-04-29|Tri Dao|[CI] Compile with nvcc 12.8.1
+39e71975|2025-02-28|Lucas Wilkinson|Fix cuda 12.1 build (#1511)
+58ebfa58|2025-02-09|Tri Dao|Use nvcc 12.6 but ptxas 12.8
+454ce315|2025-01-29|Tri Dao|[FA3] Compile with nvcc 12.8 instead of 12.3
+22c0358f|2025-01-11|Tri Dao|Fix nvcc_from_env not found
+a69fc215|2025-01-08|Garrett Byrd|Added hipBLAS/cuBLAS distinction in benchmark_gemm.py (#1393)
+9b0f19cc|2025-01-09|Tri Dao|Only use nvcc 12.3 for Sm90, use standard nvcc for Sm80
+f86e3dd9|2024-12-07|Tri Dao|[CI] Use MAX_JOBS=1 with nvcc 12.3, don't need OLD_GENERATOR_PATH
+d3b1cd1c|2024-12-07|Tri Dao|[CI] Use MAX_JOBS=2 even with nvcc 12.3
+cf0f4c38|2024-12-05|Tri Dao|[CI] Fix CUDA version for torch 2.6
+8ae77ea1|2024-12-01|Tri Dao|Download nvcc 12.3 to compile for best perf
+c7f20a2d|2024-07-31|Ying Zhang|add cudnn benchmark for var-len
+50896ec5|2024-03-14|Chirag Jain|Make nvcc threads configurable via environment variable (#885)
+e43a4cea|2024-01-21|Tri Dao|[CI] Fix CUDA 12.2.2 compilation
+fa3ddcba|2023-09-19|Federico Berto|[Minor] add nvcc note on bare_metal_version `RuntimeError` (#552)
+799f56fa|2023-09-17|Tri Dao|Don't compile for Pytorch 2.1 on CUDA 12.1 due to nvcc segfaults
+c984208d|2023-09-17|Tri Dao|Set block size to 64 x 64 for kvcache to avoid nvcc segfaults
+aab603af|2023-08-14|Aman Gupta Karmani|fix binary wheel installation when nvcc is not available (#448)
+f28d61cb|2023-03-13|Tri Dao|Update README on requirements (nvcc and Pytorch)

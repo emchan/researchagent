@@ -1,0 +1,30 @@
+713fee7fb|2026-12-01|Aman Gupta|llama : budget graph nodes for KV cache rotation (#33382)
+e89795bf7|2026-12-01|cwriter|sycl: Add GDN Replay support (#32944)
+5a84bc54f|2026-12-01|Xuan Son Nguyen|(wip) llama-vocab-regex
+1f1e6cb26|2026-12-01|Xuan-Son Nguyen|unicode : fix \p{Lu} and \p{Ll} (#33403)
+db503b89f|2026-12-01|Sigbjørn Skjæret|server : fix build (#33410)
+1a15206dd|2026-12-01|Sigbjørn Skjæret|fix build
+78c9ca4b0|2026-11-30|Luc Pommeret|llama : allow prism.hadamard folded weights for LFM3 (#33387)
+abeb9e7bd|2026-11-30|lhez|opencl: support scaled mm (#33240)
+c8476ae54|2026-12-01|Titania nastadeva|gguf-py : avoid alignment padding round-trip amplification (#33378)
+5adb4ee58|2026-11-30|Pascal|model: add Olala (Mamba-3 MIMO and differential TPA hybrid)
+a578c31f2|2026-11-30|Xuan Son Nguyen|unicode : fix \p{Lu} and \p{Ll}
+8eeb31d8c|2026-11-30|Xuan Son Nguyen|unblock server_response readers on termination
+5ce653793|2026-11-28|Pascal|vulkan : revert the vec4 loads in the short row soft_max and sum_rows
+b553647b4|2026-11-28|Pascal|tests : remove the temporary short row cases
+0b31f6490|2026-11-28|Pascal|vulkan : use vec4 loads in the short row soft_max and sum_rows
+48ec22d19|2026-11-28|Pascal|vulkan : initialize soft_max fastdiv push constants
+060b4856c|2026-11-27|Pascal|vulkan : one thread per row for soft_max and sum_rows on short rows
+779b413a6|2026-11-30|Ruben Ortlam|vulkan: add fp8 and scaled matmul support (#29791)
+7dfa24104|2026-11-30|Albert Lie 이영덕|jinja : use python semantics for the modulo operator (#33336)
+41bd0f830|2026-11-30|Pascal|doc, nits: follow the naming and comment rules for tasks, document them
+49f972e13|2026-12-01|neoli|llama: Fix the Clef-Flash model loading crash on arm cpus (#32962)
+697fa7e88|2026-11-30|Pascal|server: read whether a task is attached without the registry lock
+019951ec4|2026-11-30|Pascal|CUDA: one thread per row for soft_max and sum_rows on short rows (#33187)
+d6448000c|2026-11-30|Pascal|server: let a running command move to the background
+8374915b1|2026-11-30|Pascal|server: add background tasks to the built-in tools
+616c931e4|2026-11-30|Geramy Loveless|ggml : add HRX backend (experimental, TinyStories-15M) (#32700)
+e1b9f4645|2026-11-30|Aleksander Grygier|ui: close the active conversation tab with Cmd+W (#33152)
+559afe384|2026-11-30|Aleksander Grygier|ui: scale inline svg previews to fit the message (#33182)
+2d4848412|2026-11-30|Aleksander Grygier|ui: close a code block as its opening fence is typed (#33364)
+22d68b8ac|2026-11-30|Pascal|gguf: reject keys and tensor names containing NUL bytes (#33355)

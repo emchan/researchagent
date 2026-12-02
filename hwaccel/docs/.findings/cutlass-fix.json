@@ -1,0 +1,3 @@
+[
+["cutlass","becfce08","Enables tcgen05 block-scaled ops on Thor (SM110), extending Blackwell tensor-core MMA to the automotive/embedded part.","cuda"]
+]

@@ -1,0 +1,30 @@
+b2736974aa|2026-11-30|remi-or|Style
+98aaadda05|2026-11-30|remi-or|Merge branch 'main' into cb-test-rework
+20c194e004|2026-11-30|sergereview[bot]|Merge branch 'main' into serge/fix/itf-87028e319b86-ca016c20
+c950b2ded7|2026-11-30|Ita Zaporozhets|reparent qwen4_exp, kolibri1_1, inkling2 norms at their canonicals
+42d20ae74d|2026-11-30|vasqu|style
+4bd2c66acc|2026-11-30|vasqu|no longer needed
+b9ce2bb838|2026-11-30|vasqu|remove last remains of megamoe kernels
+031fefd9e1|2026-11-30|sergereview[bot]|Merge branch 'main' into serge/fix/itf-14305af5854c-a1b811e7
+7d4e72372a|2026-11-30|IlyasMoutawwakil|Experts auto: order the flags compiling, capturing, training, tracing
+34626a9a94|2026-11-30|IlyasMoutawwakil|Experts auto: a CUDA graph capture overrides training and tracing
+1a47295b99|2026-11-30|IlyasMoutawwakil|Experts auto: use is_cuda_stream_capturing
+83d2b217fc|2026-11-30|IlyasMoutawwakil|Experts auto: name the cost model's terms as latencies
+2712d87439|2026-11-30|Quentin Gallouédec|Skip the conversion ops on an empty shard with a plain if/else
+47a0f4ebb4|2026-11-30|IlyasMoutawwakil|Experts auto: name every value, keyword the cached call
+1cd5ef68dd|2026-11-30|IlyasMoutawwakil|Experts auto: tidy the cost model
+63c6a9faea|2026-11-30|Quentin Gallouédec|Merge branch 'main' into fix-empty-fsdp-shards
+33f39b6da5|2026-11-30|ydshieh|[Temporary] Verify the ProphetNet predict-stream relative position fix on PR CI hardware (baseline vs fix)
+f3d1726e98|2026-11-30|Quentin Gallouédec|Fix an article in the TRF034 explanation
+172b5e3bea|2026-11-30|Quentin Gallouédec|Let the old support flag set at runtime disable checkpointing too
+781aa9d882|2026-11-30|Quentin Gallouédec|Accept the old checkpointing layer name as an extra base in the modular converter
+1eaa566961|2026-11-30|Quentin Gallouédec|Rename the checkpointing internals in the models added on main since
+2375b407a1|2026-11-30|Quentin Gallouédec|Merge branch 'main' into rename-activation-checkpointing-internals
+d8f22ce60b|2026-11-30|Quentin Gallouédec|Merge main into cb-glm53-fast-path (6e8080971c)
+f8fca2bad3|2026-11-30|Quentin Gallouédec|Merge cb-cache-layout into cb-indexed-attention
+15ff2913db|2026-11-30|Quentin Gallouédec|Merge cb-linear-attention into cb-cache-layout
+950af67bea|2026-11-30|Quentin Gallouédec|Merge main into cb-support-indexed-mla (6e8080971c)
+248460979a|2026-11-30|Quentin Gallouédec|Merge main into cb-linear-attention (6e8080971c)
+9a16d89997|2026-11-30|Quentin Gallouédec|Merge main into cb-release-kv-cache (6e8080971c)
+136ec85cb0|2026-11-30|Quentin Gallouédec|Merge main into fp8-dequantize-dense (6e8080971c)
+cf3731def7|2026-11-30|Quentin Gallouédec|Merge main into cb-paged-varlen (6e8080971c)

@@ -1,0 +1,8 @@
+c775e566|2026-05-12|Vensen|fix: exclude SM70/72 from CUTLASS_NVCC_ARCHS_SUPPORTED on CUDA >= 13.0 (#3166)
+a93d86ec|2026-03-05|TLescoatTFX|Fix finding cuDNN (#2890)
+eb61c911|2026-01-07|Andrew Yooeun Chun|Fix CUDA version checking in examples (#2894)
+71275920|2026-01-05|dePaul Miller|Replace CUDA driver API with runtime API (#2928)
+9e1b6498|2025-04-11|reed|fix-left-inverse-for-nvcc114 (#2196)
+47daa33c|2025-01-28|Haicheng Wu|fix cuda 12.6 issues (#2066)
+4dbf5dbe|2024-08-19|shunfan-shao|Use CUDA runtime API to retrieve function pointer to driver API (#1700)
+d7b499de|2022-04-24|Andrei Alexandrescu|Fix CUDA_PERROR_EXIT and print failing expression (#446)

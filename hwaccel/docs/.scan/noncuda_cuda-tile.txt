@@ -1,0 +1,18 @@
+25732e3|2026-11-06|Diego Caballero|[Release] CUDA Tile IR 13.5.0
+0192668|2026-11-03|Diego Caballero|[LLVM-FIX] Breaking commit d6a4b2ad0b90 - 2026-11-03
+e11729e|2026-10-15|Diego Caballero|[LLVM-FIX] Breaking commit 80017ba18d8c - 2026-10-15
+7e8e2e6|2026-09-10|Diego Caballero|[Release] CUDA Tile IR 13.4.0
+2e5ccba|2026-05-27|Diego Caballero|[Release] CUDA Tile IR 13.3.0
+6054fcf|2026-03-25|Bryce Adelstein Lelbach aka wash|Fix documentation consistency issues
+0c509a2|2026-03-25|Bryce Adelstein Lelbach aka wash|Fix GPU and driver prerequisites per Jonathan Bentz's feedback
+62688b4|2026-03-25|Bryce Adelstein Lelbach aka wash|Replace ctypes CUDA driver calls and nvidia-smi with cuda.core
+42a2406|2026-03-25|Bryce Adelstein Lelbach aka wash|Run tests in CUDA 13.2 Docker container
+50910a2|2026-03-25|Bryce Adelstein Lelbach aka wash|Search for libcuda.so and nvidia-smi on the CI runner
+a884fb8|2026-03-25|Bryce Adelstein Lelbach aka wash|Make GPU tests required and add CUDA paths in CI
+92368e4|2026-03-25|Bryce Adelstein Lelbach aka wash|Remove nonexistent nvidia-cuda-drivers package from CI
+fae8090|2026-03-25|Bryce Adelstein Lelbach aka wash|Install nvidia-cuda-drivers in CI and skip GPU tests gracefully
+40a189b|2026-03-25|Bryce Adelstein Lelbach aka wash|Fall back to CUDA driver API for GPU arch detection
+648b0f5|2026-03-25|Bryce Adelstein Lelbach aka wash|Update bytecode backend for cuda-tile 1.2 API and add GPU example tests
+0859212|2026-03-04|Diego Caballero|[Release] CUDA Tile IR 13.2.0
+802d937|2025-12-20|Diego Caballero|Remove Nvidia proprietary license
+0a78d51|2025-12-17|Diego Caballero|[Release] CUDA Tile IR 13.1 - Initial open-source release

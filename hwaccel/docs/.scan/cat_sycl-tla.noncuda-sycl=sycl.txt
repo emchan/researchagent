@@ -1,0 +1,2 @@
+5532d8e3|2025-11-12|Peter Caday|[Docs] [Xe] Data ownership for sub-byte types (#627)
+c0be2304|2025-11-12|Peter Caday|[Docs] [Xe] Data ownership for sub-byte types

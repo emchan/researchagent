@@ -1,0 +1,30 @@
+64c594abe8|2026-11-30|Jake VanderPlas|Avoid unnecessary real-to-complex casts in several jax.numpy APIs.
+7e9b40f152|2026-11-30|Ivy Zheng|Remove private Python pytree registry `tree_util._registry` and `_RegistryEntry`
+58f3e5d6f3|2026-11-30|jax authors|Merge pull request #40689 from ezhulenev:custom-options
+f72a4ebe4e|2026-11-30|Hyeontaek Lim|[JAX] Cache sharding lookups and last-batch key in PyArray::BatchedCopyToDeviceWithSharding
+59dcf0c063|2026-11-30|Peter Hawkins|Unify numerics precision test references behind a `Reference` protocol.
+6bc3436291|2026-11-30|Ivy Zheng|Support `DotAlgorithmPreset` in Pallas Mosaic TPU `dot_general` lowering.
+2b19d0b1db|2026-11-30|Jake VanderPlas|Fix scalar output shape in `jnp.quantile` and related functions with `keepdims=True`
+5338a4a9f2|2026-11-17|Ivy Zheng|[pallas:fuser] Add `extra_index_maps`, `CustomPullContext`, and `def_pull_block_spec_with_ctx`
+0330d90c2c|2026-11-30|jax authors|[jax-buildcop] Slightly relax float32/complex64 tolerance in ScipyLinalgTest.testSqrtmGenMatrix.
+774d07ff77|2026-11-30|Ivy Zheng|[Pallas:MGPU] Support non-divisible `unroll` in `fori_loop` and `scan` lowering
+1719dad93a|2026-11-11|Cristian Garcia|[pallas:docs] Migrate TPU Pipelining, Matmul, and PRNG guides to pl.kernel + emit_pipeline
+b2fc0d4204|2026-11-11|Cristian Garcia|[pallas:docs] Migrate shared Grids/BlockSpecs and Software Pipelining guides to pl.kernel + emit_pipeline
+9acc440ff5|2026-11-11|Cristian Garcia|[pallas:docs] Migrate TPU Block-Sparse guide to SMEM scratch_types + emit_pipeline and polish SparseCore guide
+f112c76585|2026-11-11|Cristian Garcia|[pallas:docs] Migrate TPU Distributed guide to pl.kernel and absorb retired core_map guide
+510a1ae095|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 6 (Dynamic Computation and Block Sparsity)
+64a2763098|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 9 (SparseCore Kernel Writing)
+ce23a16f18|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 8 (Asynchronous Operations and the Ref API)
+8b64770c3e|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 7 (Manual Control over Memory Movement)
+0ba8b5327e|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 3 (Pipelining and Asynchronous Transfers)
+a19d4bd85f|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 5 (Aliasing and Mutation)
+1bb3cb50bb|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 2 (Basic Kernels)
+a91453d38e|2026-11-11|Cristian Garcia|[pallas:docs] Add TPU tutorial Chapter 4 (Matrix Multiplication)
+bb2271206f|2026-11-09|Cristian Garcia|[pallas:docs] Add TPU tutorial index, navigation, and Chapter 1 (TPUs)
+4186831640|2026-11-30|Jake VanderPlas|Allow matching-precision float/complex promotion in strict type promotion mode.
+59649b7da9|2026-11-30|jax authors|Merge pull request #43007 from ROCm:araganes/rocm-skip-topology-fingerprint
+170944a9c7|2026-11-30|Vladimir Belitskiy|[CI] Add `upload_workflow_logs.yml` workflow to archive `main` run logs to GCS.
+c10644e5a9|2026-11-30|Jon Barron|Add truncnorm.ppf/isf and fix narrow-interval and tail accuracy.
+cae8a5b01d|2026-11-30|Peter Hawkins|Re-enable parallel batched LAPACK execution in open-source builds.
+1fbc6bbec1|2026-11-30|Anxhelo Xhebraj|Propagate an explicit context mesh in `random_seed_abstract_eval`.
+246ff7110a|2026-11-30|jax authors|[jax-buildcop] Add `scipy` to `build/test-requirements.txt`.

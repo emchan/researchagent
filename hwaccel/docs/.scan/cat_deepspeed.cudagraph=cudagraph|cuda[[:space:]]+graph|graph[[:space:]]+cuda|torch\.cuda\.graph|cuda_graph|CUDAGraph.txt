@@ -1,0 +1,12 @@
+ce11b8138|2026-10-30|Guokai Ma|docs: item 1 kept — +3.6-4.0% (concat cuBLAS + silu_mul GLU)
+b2935b17f|2026-10-30|Guokai Ma|perf(kernels): Ampere GLU routes to concat-cached cuBLAS + native silu_mul
+fbb0f157d|2026-10-28|Guokai Ma|perf(kernels): arch-adaptive WMMA->cuBLAS crossover (Loop 2)
+2925b7198|2026-10-15|Guokai Ma|revert: batched GEMV kernels measured slower than cuBLAS at b=8
+abf3dfa4c|2026-09-06|bheu|op_builder: use C++20 for nvcc on CUDA 13+ (#8422)
+918b69043|2026-06-08|Guokai Ma|fix(rollout): fix CUDA graph capture producing incorrect logits
+af4356b34|2024-06-05|Liangliang-Ma|Fix cuda hardcode for inference woq (#5565)
+46bb08c2d|2023-06-13|john li|Include cublas error details when getting cublas handle fails (#3695)
+258d28318|2023-01-28|Connor Holmes|Add environment variable to make nvcc compilation more verbose (#2759)
+7ce371b13|2022-11-17|Jeff Rasley|Add note about nvcc/hipcc requirement (#2519)
+3486afb1a|2022-09-26|Guanhua Wang|fix cuda invalid config error in dequant kernel (#2362)
+bfe7f0db2|2021-07-28|Ivan Komarov|Fix cudaErrorInvalidConfiguration in attn_softmax() for large seq_length*heads values (#1239)

@@ -1,0 +1,30 @@
+dbec96b35c|2026-11-29|big_yellow_duck|[ROCm] Enable Octave KV on RDNA4 with native HIP kernels (#67844)
+cc23ce153e|2026-11-20|WMC|[ROCm][Perf] W4A16: serve 6-8 decode rows with the HIP skinny GEMM on gfx1151 (#65911)
+7a3f62ba55|2026-11-18|Ao Shen|[Doc] Describe the request-wise names, floor and ownership of RL aux outputs
+bd455e1f91|2026-11-17|Andreas Karatzas|[ROCm][DSv4.1] Share Engram host tables across DP ranks with HIP VMM (#65595)
+94de867077|2026-11-16|Andreas Karatzas|[CI][ROCm] Keep HIP uninitialized in the GPU memory wait (#67821)
+08328cf4bf|2026-11-15|Nick Hill|Simplify stale-engine ownership check and guard worker globals
+9fbe012bd7|2026-11-15|David Zhu|[ROCm][DSv4.1][Perf] Run the fused mHC seams as AITER's single-launch HIP Mega-MHC (#65992)
+06da0162e5|2026-11-08|Andreas Karatzas|[CI][ROCm] Keep FLA's shared memory probe from initializing HIP (#66434)
+f86a3e29d7|2026-11-09|Taoyu Zhu|[ROCm][KV Offload] SimpleCPUOffload: batch copies on SDMA with hipMemcpyFlagExtPreferCE (HIP 7.16+) (#65559)
+3f6f0fd08f|2026-11-08|Andreas Karatzas|[CI][ROCm] Keep FLA's shared memory probe from initializing HIP (#66434)
+d0336af54c|2026-11-03|Hongxia Yang|[ROCm][Kimi-K3.1] Take the HIP fused KDA decode when AITER lacks strided-state support
+df028dffa5|2026-10-28|Tarun Kumar|Ship mamba SSU and Helion tuned kernel configs in wheel package_data (#64063)
+50a184f435|2026-10-26|Aaron Hao|[RL] Declare weight ownership and layout on ParamMeta (#63256)
+e9cc6244a0|2026-10-21|Bugen Zhao|[Rust Frontend] Refresh rust/AGENTS.md with ownership and design conventions (#62721)
+a22c637ed9|2026-09-23|Andreas Karatzas|[ROCm][Test] Check GDN prefill numerics and output ownership (#58091)
+01f1f58f10|2026-09-20|Sheral Kumar|[ROCm][CI] Query HIP device memory for test GPU teardown waits. (#57450)
+1a522b6949|2026-09-08|shikamd123|[ROCm] [Docker] Upgrade default AINIC repo to ship libionic 54.0-187-1 (#54112)
+1f778486fc|2026-09-07|yulun|[Bugfix][Offloader] Preserve prefetch static-buffer slot ownership (#54975)
+f9d666f917|2026-08-31|Moein Khazraee|[KV Offload] Forward ownership in KV cache events (#52067)
+e79961c946|2026-08-30|Juan Pérez de Algaba|[codeowners] Add jperezdealgaba to security file ownership (#54358)
+610bfc58e9|2026-08-22|Rohan Potdar|[ROCm] Ship rocprofiler-sdk 1.3.2 in Dockerfile.rocm_base to fix torch.profiler traces (#53182)
+f37d5868b9|2026-08-21|stefankoncarevic|[CI/Build][ROCm] Run the TileLang HIP symbol checks in their own interpreter (#53117)
+7ce7dda12f|2026-08-21|Kevin Luu|Ship baseline samples as artifacts with shipping diagnostics kept
+b259a89326|2026-08-21|Kevin Luu|Ship baseline samples via annotation so evidence survives log-pipe closure and agent loss
+41f179b57a|2026-08-18|Bugen Zhao|[Rust Frontend] Simplify data-parallel size ownership (#52575)
+95901ce70a|2026-08-17|Ola|fix(pooling): validate BGE-M3 combined task ownership (#51823)
+373592ef57|2026-08-13|Li, Jiang|[CPU] Ship triton-cpu wheel and fix several hardcoded pin_memory=True (#52092)
+14328b9d53|2026-07-19|Nick Hill|[ROCm] Add HIP VMM driver backend for the extensible KV cache
+387189c429|2026-07-22|stefankoncarevic|[ROCm] Remove redundant AITER fused_qk_rmsnorm probe (avoids config-time HIP init) (#47992)
+7d56fe2adc|2026-07-16|music-dino|[ROCm][CI] Avoid HIP init at config time via lazy aiter import in Quark OCP-MX (#48015)

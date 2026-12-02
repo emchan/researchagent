@@ -1,0 +1,29 @@
+57a18bbac7|2026-11-21|Quentin Gallouédec|[scratch, gap4 zsbench] CB_PROTO_VARLEN_BUCKETS: create the engine thread's cuBLAS/cuBLASLt handles with an eager GEMM before its first capture (a handle created inside a capture fails, job 467483)
+35fdab4de2|2026-11-12|ydshieh|[Temporary] CI: repeat_only + CUDA driver error log (CUDA_LOG_FILE)
+db4fdd0fcf|2026-08-31|Quentin Gallouédec|Drop the cuDNN SDPA preference: pytorch does this itself since 2.11 (#48163 closed)
+df84ec5fc8|2026-08-31|Quentin Gallouédec|Merge branch 'main' into prefer-cudnn-sdpa
+5a961d9496|2026-08-31|Quentin Gallouédec|Merge remote-tracking branch 'origin/prefer-cudnn-sdpa' into long-context-umbrella
+8296d7a70f|2026-08-27|Quentin Gallouédec|Merge branch 'main' into prefer-cudnn-sdpa
+57272a0a34|2026-08-26|Quentin Gallouédec|Merge remote-tracking branch 'origin/prefer-cudnn-sdpa' into long-context-umbrella
+a8eb2eda08|2026-08-25|Quentin Gallouédec|Merge branch 'main' into prefer-cudnn-sdpa
+7d2a05a875|2026-08-21|ydshieh|[generate] Fix CUDAGraphs tensor overwrite for encoder-decoder static cache
+cbf5e6164c|2026-08-20|Quentin Gallouédec|Merge branch 'main' into prefer-cudnn-sdpa
+4196d3cda5|2026-08-20|Quentin Gallouédec|Merge branch 'main' into prefer-cudnn-sdpa
+4ca643de88|2026-08-20|Quentin Gallouédec|Prefer the cuDNN SDPA backend on Hopper
+0f93ffab7e|2026-07-29|Harry Mellor|Fix CUDA Graph breaking host to device copy from scalar tensor allocation (#47547)
+1fe3768096|2026-05-06|IlyasMoutawwakil|check nvcc
+b9f0fbf532|2026-04-06|Yih-Dar|Add `hasattr(torch.backends.cudnn, "conv")` to `conftest.py` (#45263)
+794d65f401|2026-04-05|Yih-Dar|Fix tf32 issue: set `torch.backends.cudnn.conv.fp32_precision` explicitly. (#45248)
+05c7e4a487|2025-12-17|Marc Sun|Fix cuda index (#42897)
+9a27302803|2025-10-22|Albert Villanova del Moral|Fix CUDA index out of bounds for q_idx in VLM token type masking for Gemma3, PaliGemma, and example modular (#41757)
+8aa7f72b6a|2025-08-05|ydshieh|torch.backends.cudnn.allow_tf32 = False
+3edd14610e|2025-08-04|Yih-Dar|Set `torch.backends.cudnn.allow_tf32 = False` for CI (#39885)
+433d2a23d7|2025-07-18|Yoni Gozlan|Update SAM/SAM HQ attention implementation + fix Cuda sync issues (#39386)
+80b4c5dcc9|2025-03-25|Marc Sun|Fix cuda index issue in cache allocator (#36937)
+0f49deacbf|2024-10-15|laurentd-lunit|[feat] LlavaNext add feature size check to avoid CUDA Runtime Error (#33608)
+6bc61aa7af|2023-07-25|Xuehai Pan|Set `TF32` flag for PyTorch cuDNN backend (#25075)
+cf11493dce|2023-05-12|Yih-Dar|Use cu118 with cudnn >= 8.6 in docker file (#23339)
+3a9476d1b4|2022-12-02|Arthur|fix cuda OOM by using single Prior (#20486)
+73c441b4a7|2022-01-25|NielsRogge|Fix CUDA loading
+14f0e8e557|2019-06-19|thomwolf|fix cuda
+1d53f9cb72|2018-11-02|VictorSanh|Fix cuda compability for evaluation

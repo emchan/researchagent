@@ -1,0 +1,21 @@
+068dd18e97|2026-10-19|Vladimir Belitskiy|[CI] Improve TPU `pytest` crash diagnostics and `xdist` worker chip reuse.
+ef487c4153|2026-09-25|Peter Hawkins|Fix Windows frexp exponent normalization, TPU 7x chip count, and guard recent SparseCore tests.
+fdb49cff2a|2026-08-31|Sevin F. Varoglu|[jaxlib] Ship FFI extension headers (collectives, record) in the wheel
+e8a2ce0822|2026-07-23|Brian Wieder|[JAX] Adjusting mesh for allowing 2 cores per chip on V5
+495c066482|2026-04-28|Peter Hawkins|Add a single-chip case for TPU 8i to mesh_utils.py.
+396c6506df|2026-04-10|Matthew Johnson|hft ship it
+9e48147774|2026-01-15|Robert Dyro|[Pallas] Disable non-sharded multi-chip splash attention test config, since the additional chips are unused there.
+5f9c795f31|2026-01-13|Sharad Vikram|[Pallas TPU] Fix bug where in kernels that only contain inter-core communication but *not* inter-chip communication, the device id was not being computed correctly.
+8937a385b5|2025-10-13|AratiGanesh|Wrap HIP inline functions in anonymous namespaces in vendor.h
+cde3197534|2025-10-02|Marcello Maggioni|[JAX] Adjusting mesh for allowing 2 cores per chip on V5P
+b7a3250f9d|2025-06-05|Peter Hawkins|Don't repeatedly recompute a tuple of axis names for a membership test.
+cd78c653e7|2024-10-15|Sharad Vikram|[Pallas] Use core_map instead of shard_map for Shmallas - core_map is like a shard_map but it takes in no inputs and outputs - we can use it in Pallas to generalize mapping a function over the cores of a chip (e.g. TensorCores in a TPU or SMs in a GPU) - we specify how the function will be mapped over the device with a `mesh` object. This is also a convenient mechanism for picking the backend for pallas to target
+10d7827966|2024-06-03|Ruturaj4|[ROCm] Add hip specific checks in threefry test
+f997609e76|2023-12-27|Rahul Batra|[ROCm]: Updates hip headers path for ROCm 6.0
+269d7ce5c1|2023-10-10|Jieying Luo|Remove take_ownership support in DLPack.
+71569e1d16|2022-12-12|Yash Katariya|Remove the specialized sm versions for testing. It caused release wheels to ship without correct sm versions compiled in.
+4443b861a5|2022-11-30|Yash Katariya|Remove local imports of array.py. The remaining local imports are in pxla.py but I will chip away at them when we delete SDA and move some more APIs out of experimental.
+08c3c2ec24|2022-05-06|Peter Hawkins|Split CUDA and HIP C++ code in jaxlib into separate directories.
+d001ac6b8a|2020-10-20|Peter Hawkins|[JAX] Add support for retaining ownership of DLPack tensors.
+ff24f9a2f7|2020-04-20|George Necula|Added FAQ entry about relationship between VJP and JVP (#2762)
+4c2ec3e442|2019-05-07|Matthew Johnson|ship it

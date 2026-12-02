@@ -1,0 +1,30 @@
+114adfc27bc|2026-11-30|Frank Lin|Record optional CUDA driver allocations in PyTorch memory snapshots
+35e31f1b909|2026-11-30|Michael Lazos|Update base for Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+a25d2624f36|2026-11-30|Michael Lazos|Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+ef5f13bae6a|2026-11-30|Michael Lazos|[Inductor] Generate cuDNN batch norm statistics and gradients
+a0f4a7e614e|2026-11-30|Michael Lazos|Update base for Update on "[Inductor] Preserve cuDNN batch norm through autograd"
+018f260c081|2026-11-30|Michael Lazos|Update on "[Inductor] Preserve cuDNN batch norm through autograd"
+7a797503066|2026-11-30|Michael Lazos|[Inductor] Preserve cuDNN batch norm through autograd
+1445f82c6a5|2026-11-30|Michael Lazos|Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+e150e71b140|2026-11-30|Michael Lazos|Update base for Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+e7752a44943|2026-11-30|Michael Lazos|Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+f20e47c6c96|2026-11-30|Michael Lazos|Update base for Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+53fad360364|2026-11-30|Elias Ellison|[CUDA] CUDA driver and graph helpers for memory planning
+6b51b3acb28|2026-11-30|Nikita Vedeneev|[CUDA][cuBLASLt] torch.addmm - improve numerics of bias fusion with reduced precision SplitK algorithms
+2f29acd629f|2026-11-26|Michael Lazos|Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+4193fb6f572|2026-11-26|Michael Lazos|Update base for Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+bd5f1df3fe7|2026-11-26|Michael Lazos|Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+f6776790c87|2026-11-26|Michael Lazos|Update base for Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+4d906b1549f|2026-11-26|Michael Lazos|Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+53f6ab58575|2026-11-26|Michael Lazos|Update base for Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+ae803c98860|2026-11-26|Michael Lazos|Update base for Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+a6e7631301b|2026-11-26|Michael Lazos|Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+774cdab7996|2026-11-25|Michael Lazos|Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+5374a00f8b5|2026-11-25|Michael Lazos|Update base for Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+8db21dcfb64|2026-11-25|Michael Lazos|Update base for Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+8c6af78d495|2026-11-25|Michael Lazos|Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+663c3a5f6f4|2026-11-25|Michael Lazos|Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+20cf379e538|2026-11-25|Michael Lazos|Update base for Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"
+71c75f73351|2026-11-25|Michael Lazos|Update base for Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+6959ee72f34|2026-11-25|Michael Lazos|Update on "[Inductor] Generate cuDNN batch norm statistics and gradients"
+511fa10e042|2026-11-25|Michael Lazos|Update on "[Inductor] Preserve cuDNN numerics through batch norm autograd"

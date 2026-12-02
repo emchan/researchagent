@@ -1,0 +1,30 @@
+373c36b3|2026-11-30|Zixin Huang|[FA2] GQA decode: run the split-KV kernel for head dim <= 128 (4–49 % less decode kernel time on A100/H100/B200) (#3211)
+f9de8358|2026-11-30|YYuJLiu|test: cover head_dim 64 in the NaN query-padding varlen backward (#3229)
+c042b741|2026-11-19|drisspg|[CuTe, SM100] Add hd256 MXFP8 QK forward with BF16 PV
+39a485ea|2026-11-19|drisspg|[CuTe, SM100] Add hd256 native MXFP8 PV forward
+39961b77|2026-11-19|drisspg|[CuTe, SM100] Export MXFP8 forward statistics with stats_out
+22d1accb|2026-11-20|drisspg|[CuTe, SM100] Add a mirrored BF16 backward for QK-only MXFP8 attention
+f6e5576f|2026-11-20|drisspg|[CuTe, SM100] Mirror native MXFP8 PV in the BF16 backward
+b6a1e188|2026-11-20|drisspg|[CuTe, SM100] Add the MXFP8 hd256 backward on the general SM100 kernel
+6ea2a944|2026-11-20|drisspg|[CuTe, SM100] Add mxfp8_attn_func for training with MXFP8 attention
+e0b69c86|2026-11-03|drisspg|[CuTe, SM100] Add an FP32-normalizer option for native MXFP8 PV
+97eccc22|2026-11-19|drisspg|[CuTe, SM100] Compute the rounded-P PV normalizer with a ones MMA
+b27387e3|2026-11-19|drisspg|[CuTe, SM100] Configure the sm_107 native MXFP8 PV schedule
+2e4938a6|2026-11-30|Joan|[CuTe, Bwd, SM100] Use the V head dim for the dV accumulation staging width (#3110)
+1d2f2394|2026-11-30|arvin chou|[CuTe, SM90] Fix wrong dQ in backward for head_dims padded to a non-multiple of 32 (#2896)
+a600b3b1|2026-11-30|liuyang-05|[CuTe, SM90] Fit backward tile to the block-sparse block size (#3051)
+76e6bf06|2026-11-29|Devanshi Jain|[CuTe, SM100] Plan decode split counts for the sliding window, not the KV capacity (#3241)
+85ef0992|2026-11-29|Aditya K|Normalize unbounded attention windows independently (#3090)
+93ae09ec|2026-11-30|Zhaoyang Hao|[CuTe][SM90] Fix varlen block-sparse indexing for non-128 KV tiles (#3077)
+cd3be39f|2026-11-29|Yunwei Li|[CuTe, SM90] Fwd: zero O for seqused_k == 0 with paged TMA KV (#3042)
+6de69f35|2026-11-28|Yunwei Li|[CuTe, SM90] Bwd: don't treat GQA as Pack-GQA when applying score_mod (#3041)
+01d577b2|2026-11-29|ToRaSuCkA|[CuTe, SM80/SM120] Recompute fastdiv_mods per sequence for varlen aux_tensors in the forward kernel (#2959)
+4b6dee0c|2026-11-27|RuQing Xu|[CuTe, SM80] For FlashAttention 4, extend paged KV support from SM90 to SM80/SM120 (#3060)
+2676a7be|2026-11-26|YYuJLiu|[CuTe, SM100] Zero-fill padded Q/dO loads in varlen backward (#3135)
+485f6e1d|2026-11-25|Lequn Chen|[CuTe] Move off CuTe DSL names deprecated in 4.7-4.9 (#3205)
+db085f4e|2026-11-26|summer|[CuTe, SM120] Fix dK/dV offsets in packed varlen GQA/MQA backward (#2814)
+b0cc5819|2026-11-25|Dmitri Evseev|[CuTe, SM80/SM120] Support learnable_sink (attention sinks) on Ampere/Ada/consumer-Blackwell (#2752)
+c36859d9|2026-11-25|Driss Guessous|[FA4][Bugfix] Base ragged TMA stores one extent before the tensor, not 2**30 rows (#3218)
+a47a0883|2026-11-25|Xinmei Gui|[CuTe, SM80] Skip KV blocks left of the local window in forward (#2954)
+ed8ea723|2026-11-25|Joe Yearsley|[CuTe, SM120] Tune BF16/FP16 forward default tiles (#2998)
+27add31f|2026-11-24|drisspg|[FA4] Drop offset_batch_K's ptr_shift argument

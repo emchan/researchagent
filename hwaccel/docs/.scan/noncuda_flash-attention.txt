@@ -1,0 +1,124 @@
+373c36b3|2026-11-30|Zixin Huang|[FA2] GQA decode: run the split-KV kernel for head dim <= 128 (4–49 % less decode kernel time on A100/H100/B200) (#3211)
+485f6e1d|2026-11-25|Lequn Chen|[CuTe] Move off CuTe DSL names deprecated in 4.7-4.9 (#3205)
+db085f4e|2026-11-26|summer|[CuTe, SM120] Fix dK/dV offsets in packed varlen GQA/MQA backward (#2814)
+c36859d9|2026-11-25|Driss Guessous|[FA4][Bugfix] Base ragged TMA stores one extent before the tensor, not 2**30 rows (#3218)
+b71d42d2|2026-11-24|drisspg|[FA4][Bugfix] Base ragged TMA stores one extent before the tensor, not 2**30 rows
+f63c472c|2026-11-11|Driss Guessous|[CuTe] Clamp aux_tensors indices instead of wrapping them modulo seqlen (#3150)
+45afcfb2|2026-11-03|drisspg|[CuTe, SM100] Add opt-in mxds backward for hd256 MXFP8
+cfa406b8|2026-11-09|drisspg|[CuTe] Clamp aux_tensors indices instead of wrapping them modulo seqlen
+c1709db7|2026-11-09|Driss Guessous|[CuTe, Bwd, SM100] Fold the hdim64 LSE / dPsum subtractions into the S / dP MMA (#3098)
+167ce8ad|2026-10-31|drisspg|[CuTe, Bwd, SM100] Fold the hdim64 LSE / dPsum subtractions into the S / dP MMA
+bd964619|2026-11-07|Johnson|[CuTe, SM100] Backward: explicit work-tile and head coordinates (#3141)
+592d74a4|2026-11-03|drisspg|[CuTe] Require nvidia-cutlass-dsl >= 4.8 and quack-kernels >= 0.6.5
+00807a02|2026-10-31|drisspg|[CuTe, Bwd, SM100] Fold the hdim64 LSE / dPsum subtractions into the S / dP MMA
+54b044c8|2026-11-01|Driss Guessous|[CuTe] Add explicit forward config autotuning (#2743)
+68dedebc|2026-10-06|drisspg|[CuTe] Add explicit forward config autotuning
+cf874e7c|2026-10-27|drisspg|[CuTe] Tune B200 forward scheduling
+a3a9dfa9|2026-10-29|Johnson|[CuTe, SM100] Unify hd256 backward (5/7): cheaper deterministic dQ semaphore (overlapped release on the M=64 serial schedule, early acquire, relaxed release) (#3058)
+2b00d76f|2026-10-15|Johnson|[CuTe, SM100] Unify hd256 backward (2/5): 64-row KV tile per CTA (M=64 TMEM layout) with GQA, varlen and deterministic support (#2965)
+fa74eb74|2026-10-05|Johnson|Release 2.8.3.post2: backport weights_only=True torch.load fix (CVE-2026-31253) (#2974)
+0b4cb4e6|2026-09-24|Johnson|[ROCm/CK] Fix num_splits heuristic, which could never return more than 1 (#2901)
+9c6d9297|2026-09-22|Michael Melesse|[ROCM] add FLASH_ATTENTION_USE_SYSTEM_AITER flag and commit bump (#2900)
+1bda8f92|2026-09-16|Johnson|ci: registry-free GPU job (runner-local SIF) + verify the provisioned overlay from a fresh session (#2894)
+f87af617|2026-09-17|summer|Build CUDA extension with C++20 on PyTorch 2.13+ (#2879)
+62892fe4|2026-09-09|Jonathan Zhou|Add an Attention Sink to Flash MLA for SM100 (#2768)
+d86dabd8|2026-09-08|jack-carlisle-2025|[CuTe] Speed up SM100 hdim-64 bwd: dedicated P/dS TMEM slots + per-warp signaling (#2804)
+7a08d7a5|2026-08-06|dongxiao|[CuTe, FA4] Preserve first-tile flag during scheduler reconstruction (#2705)
+4a948e9c|2026-08-04|Hosang Yoon|[ROCm] Fix CK varlen_fwd binding argument mismatch (#2742)
+0816ef12|2026-07-12|aryan|hopper/setup.py: harden tarfile extraction against path traversal and symlink escape (#2702)
+5835c733|2026-07-07|Johnny|[NVIDIA][CuTe,Fwd,sm120] Implement Pack-GQA on SM120 (+ graceful SplitKV fallback) (#2656)
+1f7ce2f7|2026-07-07|rocking|[AMD ROCm] Enable RDNA backward and adopt CK unified workspace (#2675)
+6f644f9e|2026-06-26|Johnson|ci: rebake cu130 image for cutlass-dsl 4.6.0.dev0 floor (#2684)
+82d6441e|2026-06-25|Anakin(Yancheng) Zheng|Fix compatibility issues with CuTe DSL 4.6.0+ (#2648)
+a8aa52b1|2026-06-10|oliver könig|fix: bump __version__ to 2.8.3.post1
+fb02fc8b|2026-06-09|Johnson|ci(fa4): enforce cutlass-dsl/quack dep floors and rebake cu130 image (#2636)
+035c7231|2026-06-09|oliver könig|fix: build and select cu13.2 prebuilt wheels (#2618)
+6121d6a8|2026-06-09|oliver könig|fix: build and select cu13.2 prebuilt wheels (#2618)
+ae13dfa4|2026-06-02|oliver könig|fix(setup): request cu13 prebuilt wheels for CUDA 13 torch
+b02b07e1|2026-06-02|Michael Melesse|[ROCm] Bump Triton to >=3.6.0 and aiter submodule (#2614)
+c1842000|2026-06-02|oliver könig|ci: bump Jimver/cuda-toolkit to v0.2.35 for CUDA 13.2 support (#2617)
+f82d0dc6|2026-05-30|Johnsonms|Bump nvidia-cutlass-dsl to >=4.5.2 and quack-kernels to >=0.5.0 (#2605)
+495ef794|2026-05-07|apophis|[ROCm Windows] fix build failed (#2519)
+a7f6fbd9|2026-05-01|Johnsonms|benchmarks/tune_ex2_emu: hd256 sweep support and clock lock/unlock (#2495)
+ab5cb6e6|2026-04-02|Michael Melesse|[ROCM] Fix windows issues (#2385)
+b46c5875|2026-04-02|rocking|[AMD ROCm] Fix NaN in FMHA BWD when seq_q=0 (#2421)
+5301a359|2026-03-27|rocking|[AMD ROCm] Update CK and add RDNA 3/4 support (#2400)
+3cafddf5|2026-03-22|Johnsonms|benchmarks: add MFU% column with dtype-aware peak FLOPS (#2377)
+0f82fead|2026-03-19|Soddentrough|[ROCm] Auto-detect Triton backend if C++ extension is missing (#2343)
+8afc617a|2026-03-18|rocking|[AMD ROCm] Update ROCm/CK backend to align with latest ComposableKernel API changes (#2363)
+3387de49|2026-03-17|Alkaid|[Cute] Bump cutedsl to 4.4.2 and remove prior aot workarounds (#2370)
+3e40b8e4|2026-03-17|Alkaid|[Cute, Testing] Move stream parameter to end of kernel __call__ signatures and remove from call sites (#2369)
+3f94643f|2026-03-12|Michael Melesse|[AMD] Migrate to Triton Backend to Aiter (#2230)
+fb69aefd|2026-03-12|Blake Ledden|SM120 forward pass (Blackwell GeForce / DGX Spark) (#2329)
+8a7af50d|2026-03-06|Alkaid|[Cute][Testing] Minor improvements on pytest-xdist workflow (#2311)
+ceb1099e|2026-03-02|tomflinda|Fix clang parser error of missing 'typename' prior to dependent type name occurs because `LLVM/Clang` is strictly adhering to C++ standards (#2295)
+912c6c45|2026-02-07|Alex Butler|Add `FLASH_ATTENTION_TRITON_AMD_CONFIG_JSON` env var support (#2239)
+701ebe05|2026-01-28|Michael Melesse| [AMD] Triton Backend for ROCm #3 (#2178)
+57cef6c2|2026-01-24|oliver könig|ci: Use 1 ninja job for cu13 (#2195)
+5663adff|2025-12-23|seungrokj|README for AMD ROCm (#2068)
+6328432b|2025-12-08|rocking|[AMD ROCm] Update to latest composable_kernel to improve performance (#2052)
+fbf24f67|2025-11-13|Johnny|[NVIDIA] bump github actions (#1996)
+48ecd149|2025-10-17|Jeff Daily|[ROCm] prepare CK sources for pytorch hipify v2 APIs (#1944)
+72b793ac|2025-10-14|Michael Melesse|[AMD] Torch Compile Issues (#1756)
+7bdb4266|2025-09-12|Johnny|[NVIDIA] Enable Blackwell Family Specific (#1882)
+b2476552|2025-08-27|oliver könig|ci: Build via workflow template (#1844)
+98e16f75|2025-08-27|oliver könig|upload
+26ee82fc|2025-08-27|oliver könig|ci: Allow build/deploy of arbitrary configurations (#1827)
+70e6e1d2|2025-08-22|oliver könig|revert
+9512812e|2025-08-22|oliver könig|fix
+d1a4caad|2025-08-22|oliver könig|fix
+cb3faa60|2025-08-22|oliver könig|fix
+1e4c398f|2025-08-22|oliver könig|check out right tag
+6067dd33|2025-08-22|oliver könig|ci: Move build job to workflow template
+6f2b0524|2025-08-27|oliver könig|ci: Move build job to workflow template (#1835)
+b7cbd1f1|2025-08-25|oliver könig|final
+3d9dc242|2025-08-22|oliver könig|fix
+6387327d|2025-08-22|oliver könig|fix
+2a2c15f6|2025-08-22|oliver könig|test
+e8e3ea9e|2025-08-22|oliver könig|fix
+461bb138|2025-08-22|oliver könig|fix
+f6e8fa8e|2025-08-22|oliver könig|cxx11_abi
+d659af1d|2025-08-22|oliver könig|cleanui
+2aa7a27c|2025-08-22|oliver könig|add
+c196a8a4|2025-08-22|oliver könig|ci: Allow build/deploy of arbitrary configurations
+c26bca94|2025-08-22|oliver könig|revert
+cfbbfdf5|2025-08-22|oliver könig|fix
+3d3f05a0|2025-08-22|oliver könig|fix
+56981311|2025-08-22|oliver könig|fix
+a31f9fd8|2025-08-22|oliver könig|fix
+2d287471|2025-08-22|oliver könig|check out right tag
+20482056|2025-08-22|oliver könig|ci: Move build job to workflow template
+b8eb683b|2025-08-03|Tri Dao|[Cute] Update to nvidia-cutlass-dsl==4.1.0
+413d07e9|2025-07-31|rocking|[AMD ROCm] Fix compilation issue in gfx942 (#1787)
+b3ae4966|2025-06-25|rocking|[AMD ROCm] Fix intrinsic for ROCm7 (#1729)
+98edb0d2|2025-05-09|rocking|[AMD ROCm] Update backend to improve performance (#1654)
+35e5f00f|2025-04-23|Michael Melesse|[AMD] Triton Backend for ROCm #2 (#1610)
+c1352b6d|2025-04-12|rocking|[AMD ROCm] Support MI350 (#1586)
+dec83a10|2025-02-28|Jiang, Zhiwei|fix: add "typename" prior to dependent type name (#1517)
+6b1d059e|2025-01-18|Michał Górny|Support ROCM builds from source distribution, and improve error handling (#1446)
+89c5a7dd|2025-01-10|Kirthi Shankar Sivamani|Change version to 2.7.3 (#1437)
+07bddf91|2025-01-10|Kirthi Shankar Sivamani|Blackwell support (#1436)
+77ad12d2|2025-01-10|rocking|[AMD ROCm] Support variable length of page attention (#1431)
+d57f8268|2025-01-10|Kirthi Shankar Sivamani|Expose `zero_tensors` arg in varlen functions (#1433)
+a69fc215|2025-01-08|Garrett Byrd|Added hipBLAS/cuBLAS distinction in benchmark_gemm.py (#1393)
+bbb21d65|2025-01-08|Kirthi Shankar Sivamani|Generalize arch checks for A100 and above (#1427)
+66dcc767|2025-01-08|Kirthi Shankar Sivamani|Fix calls to `torch.is_grad_enabled()` (#1430)
+b518517c|2024-12-05|Michael Melesse|[AMD] Triton Backend for ROCm (#1203)
+1feb711f|2024-12-03|sclarkson|Fix compilation with clang on ARM64 (#1285)
+88d1657a|2024-11-13|rocking|[AMD ROCm] Fix KVcache bug and improve performance (#1328)
+e2182cc2|2024-09-16|rocking|Support page kvcache in AMD ROCm (#1198)
+3cea2fb6|2024-08-28|Cameron Shinn|Add ArchTag to pre/postprocess bwd kernels (#1180)
+16025d8c|2024-08-14|Garrett Byrd|Clearer install instructions for CUDA and ROCm backends (#1147)
+d8f104e9|2024-07-23|rocking|Support AMD ROCm on FlashAttention 2 (#1010)
+fa3ddcba|2023-09-19|Federico Berto|[Minor] add nvcc note on bare_metal_version `RuntimeError` (#552)
+32a953f4|2023-07-28|Kirthi Shankar Sivamani|Request for v2.0.2 (#388)
+a03f6f8e|2023-07-27|Kirthi Shankar Sivamani|Enable CUDA graphs (#386)
+01c40dac|2023-07-15|Tri Dao|Merge pull request #313 from philipturner/patch-1
+dd9c3a1f|2023-05-26|Kirthi Shankar Sivamani|bump to v1.0.6
+6d45d0bd|2023-05-25|Kirthi Shankar Sivamani|Re-add ninja
+852bc40b|2023-05-25|Kirthi Shankar Sivamani|Remove torch from pyproject.toml
+c1d117c2|2023-05-25|Kirthi Shankar Sivamani|Remove ninja from pyproject.toml
+f0c40b7d|2023-05-19|Tri Dao|Recommend Nvidia's Pytorch container
+45567a25|2023-04-15|Kirthi Shankar Sivamani|only 1 thread writes to global mem in fprop
+7d25a4ec|2023-04-13|Kirthi Shankar Sivamani|Handle FlashAttnQKVPackedSplitFunc by making rng_state optional in backward
+31018c5f|2023-04-12|Kirthi Shankar Sivamani|Support CUDA graph capture

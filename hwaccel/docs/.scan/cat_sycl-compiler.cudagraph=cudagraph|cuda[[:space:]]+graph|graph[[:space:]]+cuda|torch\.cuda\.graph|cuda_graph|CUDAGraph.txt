@@ -1,0 +1,4 @@
+8b5d6f78ef|2026-11-30|Tycjan Fortuna|[SYCL][JIT][CUDA] Fix CUDA specialization constant materialization on Windows (#23971)
+3a2b903fc7|2026-10-07|Andre Kuhlenschmidt|[Flang] Generalize intrinsic CUBLAS USE association (#220024)
+dafb6eebc1|2026-08-21|Andre Kuhlenschmidt|[Flang] Repair intrinsic CUBLAS USE association (#217455)
+bf160ecef4|2026-08-05|Joseph Huber|[CUDA] Add `--cuda-emit-nvcc-abi` flag to use old ABI with the new driver (#214085)

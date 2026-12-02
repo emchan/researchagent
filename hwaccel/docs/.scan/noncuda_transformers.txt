@@ -1,0 +1,1248 @@
+1a04b4037e|2026-11-30|Alvaro Moran|[tests] skip on TPU the tests that crash a single-chip process (#51511)
+87cccf7021|2026-11-30|Kashif Rasul|[kernels] Use the deformable attention hub kernel on ROCm (#51488)
+3d89f959c9|2026-11-30|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+fd05d17d00|2026-11-30|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+7b2621ca50|2026-11-30|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+a257e4513f|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+669e402650|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+e4dbb8d0fa|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+c860db15e6|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+a89cf53b1d|2026-11-29|IlyasMoutawwakil|MLX: a batched MoE in two kernels for decode steps and short prompts
+f0dfe05406|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+c9920da7c8|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+026147258a|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+9f945f6872|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+757203ebfe|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+0d4eb97f4a|2026-11-29|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+08109bfd54|2026-11-28|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+cdc9496a7f|2026-11-28|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+89b4abbb69|2026-11-28|IlyasMoutawwakil|MLX: kernels for decode attention and the gated delta rule, lighter runner calls
+42df4eabeb|2026-11-28|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+b458d4acf1|2026-11-28|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+a30400a820|2026-11-28|IlyasMoutawwakil|MLX runtime: outputs as views of MLX's memory, given back to it as is
+82ff375350|2026-11-28|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+bd0c6c990a|2026-11-28|Anton Vlasjuk|:rotating_light: Kernels=True ?! (#47773)
+fde19f8227|2026-11-28|Alvaro Moran|test: skip on TPU four tests that crash a single-chip process
+6568fed661|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+de67c85953|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+a3614cae4c|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-mlx' into exporters-optimum-intel-loading
+1c9278519d|2026-11-27|kaixuanliu|add or update xpu expectations for 4 models tests (#51363)
+04925af08a|2026-11-27|kaixuanliu|fix some numeric issue for CB on XPU test cases (#51168)
+ce66e56506|2026-11-27|kaixuanliu|fix failed test cases for apertus1p5 (#51285)
+03ce2b2645|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+6c5c47e172|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+db21e01a93|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+c4690ebe02|2026-11-27|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+377bbe83dd|2026-11-26|IlyasMoutawwakil|Merge exporters-generation-runtime into exporters-optimum-intel-loading
+cb5db81bd3|2026-11-26|BADAOUI Abdennacer|AMD Strix Halo CI: report to production channel + dataset (#51331)
+9e5e84cc89|2026-11-26|Xiaoyuan Wang|Fix Unigram tokenizers built from a bare `spiece.model` splitting text at user-defined pieces (#51084)
+64db12e8ab|2026-11-26|ydshieh|CI: trigger Nvidia CI on test-kernels-ci-full-v2 (llama, mistral, gemma3; @test-kernels-ci-full, kernels 0.19.0)
+89a04c18a2|2026-11-26|Alvaro Moran|[tests] Update TPU test expectations and skips for CI (#51121)
+8f5d1f1a8c|2026-11-26|BADAOUI Abdennacer|[AMD CI] Pin the ROCm 10.1 flash-attn wheel (#51293)
+b76050fd09|2026-11-26|BADAOUI Abdennacer|AMD CI: Strix Halo (gfx1151) scheduled CI on the MI300 pattern (#51228)
+2b81f7be01|2026-11-26|ydshieh|[Temporary] Check the Qwen3-VL-MoE cached-decode flake on PR CI hardware
+24a90dafb8|2026-11-26|kaixuanliu|make a WA to avoid torch.compile crash for clvp model (#51207)
+7cabd3e8b8|2026-11-25|Alvaro Moran|[tests] Build output equivalence diagnostics only on failure (optimization) (#51174)
+3a6d4f7953|2026-11-25|Abdennacer-Badaoui|[CI] AMD docker test: pin the versioned ROCm 10.1 flash-attn wheel, push to huggingface/transformers-pytorch-amd-gpu:rocm101-fa-pin only
+1d8544b25c|2026-11-25|Alvaro Moran|[tests] Fix SpeechT5 coverage and TPU device selection (#51171)
+0cc3b774e0|2026-11-25|Wang, Yi|The shared test resets the seed before eager and compiled runs, then … (#49808)
+0d784cf202|2026-11-25|Tarek Ziade|Merge commit 'fb0b0bd018' into qwen3.8-metal-perf
+ab014e21c5|2026-11-24|Kashif Rasul|Reject ROCm in the SonicMoE loader (#51187)
+9ffd1f50a1|2026-11-24|drbh|feat: add rocm entries to hub kernels mapping (#50980)
+277ab79993|2026-11-24|vasqu|update rocm
+c49ae70e8e|2026-11-24|Arthur|Qwen4 MoE: fused Metal router, deterministic top-k, and a safe offload eviction fix
+655ae4b689|2026-11-24|Harry Mellor|Expose `past_key_values` in `MBartDecoderLayer.forward` signature for remote code (#51177)
+8f548bbfae|2026-11-24|Harry Mellor|Expose `past_key_values` in `MBartDecoderLayer.forward` signature for remote code (#51177)
+0f1b1b0b5c|2026-11-23|Arthur Zucker|MetalExperts on CUDA: decode through the moe-affine hub kernel
+9572fa2a15|2026-11-23|Kamran Jafari|Fix CPU forwards when causal-conv1d, mamba-ssm or fla is installed (#50930)
+2f6f6912af|2026-11-23|Yuhe Zhang|:red-circle: fix(nemotron_h): honor configured Mamba time-step limits (#48989)
+74701535c5|2026-11-23|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+e671b202b6|2026-11-22|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+3ef7b6a0da|2026-11-22|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+7a2ac4df74|2026-11-22|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+eae0e61330|2026-11-22|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+ac6f12e2ee|2026-11-22|Abdennacer-Badaoui|[CI] AMD docker test: ROCm 10.2 with torch 2.15 and torchcodec 0.17 (CPU build)
+a96e807bb4|2026-11-22|Abdennacer-Badaoui|[CI] AMD docker test: build on ROCm 10.2, push to huggingface/transformers-pytorch-amd-gpu:rocm102-test only
+fb89fd0a53|2026-11-22|Arthur|metal: grouped fp4 expert GEMMs for prefill (+86% @512 tokens)
+a06d67d75e|2026-11-22|Arthur|metal: cast-free experts + faster router (hub rev a2400044), +1.4% decode
+cc8bb5e4f7|2026-11-22|Arthur|Metal sibling fusion: a member called on another input runs its own rows; several groups per module
+e3668f190b|2026-11-22|Arthur|Metal: fuse sibling projections at load (Inkling2 attention); hill-climb harness, ceilings and log
+97fc71027b|2026-11-21|Arthur|Inkling2: attention inputs through a hub-replaceable function (projection tails in one Metal dispatch)
+b5ca8e340c|2026-11-21|Arthur|Inkling2: short convolution decode step on Metal; faster attention residual and message gate kernels
+a3156ede2e|2026-11-21|Arthur|Inkling2: router through a hub-replaceable function (one Metal dispatch per decode token)
+9de3e69267|2026-11-21|Arthur|Metal quantizer is compileable; optimized fp4 expert kernels; Inkling2 short convolution decode step through a hub function
+0faea81721|2026-11-21|Arthur|Quantization plan: patterns a saved plan lacks quantize on the fly; MetalLinear batch-1 qmv4; Inkling plan bench
+bfa165f2e3|2026-11-21|Arthur|Inkling2 Mini: loop message gate through a hub-replaceable function (two Metal dispatches on MPS)
+e892e25bca|2026-11-21|Arthur|Inkling2: block attention residual through a hub-replaceable function (one Metal dispatch on MPS)
+e4246a9349|2026-11-21|Arthur|Inkling2: attention through a hub-replaceable function (one Metal dispatch per decode step on MPS)
+aba3572eab|2026-11-21|Arthur|Inkling2 on MPS: Metal short convs, benchmarks and Inductor workarounds
+efc6614518|2026-11-21|ydshieh|[Temporary] CI: verify Xet cache (HF_HOME=/mnt/xet_cache) on Nvidia CI
+dbf8a20169|2026-11-21|Arthur|experts offload: Metal kernels from the Hub (ArthurZ/metal-moe-decode, ArthurZ/mps-events), drop experiment scripts
+3f2ce59e20|2026-11-21|Arthur|experts offload on MPS: device waits on a Metal shared event while a host thread installs misses (Qwen3.8 synthetic 0.25 cache: 11.7 -> ~23 tok/s, exact)
+8798ddb28d|2026-11-21|Arthur|Metal: 64-lane expert down kernel, scales cast to the activations' dtype; Qwen3.8 fine ablation + synthetic 512-expert checkpoint script
+29544cde35|2026-11-21|Arthur|Metal: every batch-1 4-bit linear through qmv4 (Qwen3.8 synthetic 46.6 -> 48.1 tok/s)
+5ad6b7c2f9|2026-11-21|Arthur|Metal gated delta rule: recurrent state in the activations' dtype (bf16), float32 compute (46.6 tok/s)
+97dab98acf|2026-11-21|Arthur|Metal: fuse sibling projections sharing an input (Qwen3.8 synthetic decode 45.4 tok/s on M3 Max)
+1b31fa8d61|2026-11-21|Arthur|Metal ops: dtype/contiguous casts outside the custom ops so compile fuses them into producers
+150b7ef248|2026-11-21|Arthur|Metal gated delta rule: 4 threads per state column
+9a6ccae3b7|2026-11-21|Arthur|Metal gated delta rule: advance the cache's float32 state in place (no clone, the cache copy becomes a no-op)
+52052d1d44|2026-11-21|Arthur|Metal: short-side batch-1 qmv (lanes per row 16/32) for hyper-connection and shared-expert linears (41.2 -> 42.5 tok/s)
+a61155fe04|2026-11-21|Arthur|Metal experts decode: down projection + routing sum in one kernel (Qwen3.8 synthetic 39.2 -> 41.2 tok/s)
+b07d18801b|2026-11-20|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+4d9ef623e3|2026-11-20|jiqing-feng|Fix Intel CPU Dockerfile: pin kernels via transformers[kernels] and drop KMP_AFFINITY (#50295)
+da8eec59aa|2026-11-21|Arthur|bench: Qwen3.8 Metal negative results (vectorized qmv, fusion, speculation proxy)
+c09cf451ea|2026-11-20|Arthur|bench: Qwen3.8 synthetic Metal log + stub ablations
+861295d3ea|2026-11-20|Arthur|Metal: batch-1 4-bit matvec for thin matrices (Qwen3.8 synthetic decode 30.3 -> 39.2 tok/s on M3 Max)
+af6da62f78|2026-11-20|Arthur|bench: Qwen3.8 synthetic (real dims, random 4-bit weights saved once) decode on Metal, ablations
+22e80a0645|2026-11-20|Arthur|Metal kernels for gated delta rule and causal conv1d on MPS; streamed embedding rows in the compute dtype
+b5a7ecb743|2026-11-20|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+25462e5952|2026-11-20|Arthur|MetalExperts: back to the weight product (where() broke compiled decode, 54 -> 88 tok/s); zeroed pools keep it NaN-free
+355ffa29a6|2026-11-20|Arthur|experts offload: no NaN from unfilled slots (MetalExperts masks sentinels with where, zeroed pools); table scales by rank; io threads read to host memory
+6155c41289|2026-11-20|jiqing-feng|Fix failing integration tests on Intel XPU (Arc Pro B60) (#49846)
+affe295ba2|2026-11-20|Arthur|Metal kernels: fake impls for gather_qmm / quantized_matmul so torch.compile traces through them; Metal quantizer is compileable
+822b0e1eb9|2026-11-20|Arthur|Affine-quantized experts on CUDA (Triton gather_qmv, same layout as Metal); lookahead coverage stat
+6eb58949dd|2026-11-20|Arthur|MetalExperts: scales in the activations' dtype (no cast per call)
+8d64792f20|2026-11-20|Arthur|Metal gather_qmm experts (MetalExperts) streamed quantized; batched_mm on the pool for decode; lazy pool layout
+1031277cef|2026-11-19|Shantanu Acharya|Fix Dory vocabulary resizing, loop validation, and last-loop static caching (#50982)
+e41087b973|2026-11-19|Harry Mellor|Move GPT-J and CodeGen onto the attention interface with modular files (#50965)
+30e208b11e|2026-11-19|Shantanu Acharya|Add Dory model support (#50099)
+6301418684|2026-11-19|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+a10cd82521|2026-11-19|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+221799a5eb|2026-11-18|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+c80ce1ea74|2026-11-18|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+1b39e7cd47|2026-11-18|Ilyas Moutawwakil|LFM2-VL: integration expectations after #50734 (A10, MI300X) (#50923)
+a2a53c3be2|2026-11-17|ValeGian|Add Lara Mini (#50819)
+352bb96c30|2026-11-17|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+a06ecbee0b|2026-11-17|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+26ecfe64c4|2026-11-17|Wang, Yi|Fixes PeAudioVideo model loading with timm 1.0.31. In that version, t… (#50862)
+c46ef66ce0|2026-11-17|Yih-Dar|[SGLang CI] Test against the latest published SGLang CPU release (#50878)
+65c782bca3|2026-11-17|Raphael|Apertus 1.5: add model (#47662)
+b20ab7672c|2026-11-17|Alvaro Moran|test: update the TPU integration test expectations
+e0a5548912|2026-11-17|Alvaro Moran|feat: run the model tests on a local TPU and build model_results.json
+24976a366c|2026-11-10|Alvaro Moran|fix: honour TPU_VISIBLE_DEVICES in the TPU test device count
+08bd40d022|2026-11-17|Abdennacer-Badaoui|AMD CI: Radeon R9700 (gfx1201) probe branch adapted from the gfx1151 workflow
+9ae776b46c|2026-11-16|Abdennacer-Badaoui|Slow run: refreshed BIG_MODEL_SKIP + AMD capacity/gated fixes [models]
+58ac8af0cc|2026-11-16|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+236f713e7b|2026-11-16|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+0f42af3de6|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+8549cf1ef5|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+09e8e1baf1|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+77a3db5ea3|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+26340ef8b2|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+c1e80d8488|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+677bb40d7b|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+9f46be9033|2026-11-15|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+c3b98caa6b|2026-11-15|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+3527a5fe80|2026-11-15|IlyasMoutawwakil|Exporters: optimum-onnx's and optimum-intel's generation mixins take the runner the runtime calls
+88a608c239|2026-11-15|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+eb8f20ecc6|2026-11-15|IlyasMoutawwakil|Exporters: pass OpenVINO only the recorded runtime options its device supports
+3fba8c5e0e|2026-11-15|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-generation-runtime' into exporters-optimum-intel-loading
+1480016016|2026-11-15|IlyasMoutawwakil|Exporters: fixes to the export path, checked on inputs the exports never saw
+c738720211|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+c868896f78|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+aa2e6f63ee|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+687ce7fdf8|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+39767e3939|2026-11-15|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+9ee037158d|2026-11-14|Ilyas Moutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+9cd6abcc80|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+97bbd7465f|2026-11-14|Ilyas Moutawwakil|Merge branch 'disagg-on-head' into exporters-optimum-intel-loading
+d46ab18366|2026-11-14|Ilyas Moutawwakil|Merge branch 'disagg-on-head' into exporters-optimum-intel-loading
+13a259dffc|2026-11-14|Ilyas Moutawwakil|Merge commit '9998206c88' into exporters-optimum-intel-loading
+1e3b431ad0|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+b3eb8d0585|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+2c1c24c3fb|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+298c060f25|2026-11-14|IlyasMoutawwakil|Exporters: simplify the optimum loaders
+8f5fc07655|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+3be64211ca|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+2ce70fdd4c|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+ac25571331|2026-11-14|Tarek Ziade|experts_offload: faster reads, bounded prefill memory, MetalConfig for dense layers
+05bb2c191e|2026-11-14|IlyasMoutawwakil|Merge remote-tracking branch 'origin/exporters-optimum-intel-loading' into exporters-optimum-intel-loading
+f0943ec1f1|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+d9597f82c8|2026-11-14|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+7c77280d58|2026-11-14|IlyasMoutawwakil|Exporters: split the optimum loading by library (intel, onnx, executorch), each with its own tests
+e2026649b5|2026-11-14|IlyasMoutawwakil|Exporters: load Phi-4-multimodal's optimum-intel export, its vision and audio towers each fused into one graph
+23c5142378|2026-11-14|IlyasMoutawwakil|Exporters: load Phi-3.5-vision's optimum-intel export, its projection fused into the vision graph
+3d32b35e8b|2026-11-14|IlyasMoutawwakil|Exporters: load MiniCPM-V 4.5's optimum-intel export, its resampler fused into the vision graph
+a66dcb44d3|2026-11-14|IlyasMoutawwakil|Docs: MiniCPM-V 4.7's optimum-intel export loads
+ded40b1df5|2026-11-14|IlyasMoutawwakil|Exporters: load MiniCPM-V 4.7's optimum-intel export, test optimum-onnx on real models against eager
+8cff8861cf|2026-11-14|IlyasMoutawwakil|Exporters: load optimum-intel Qwen3-VL, LLaVA-NeXT, LFM3-VL; trust_remote_code reaches the config
+df0aaf93e6|2026-11-13|IlyasMoutawwakil|Exporters: load optimum-intel Qwen2-VL and Qwen2.5-VL, their two vision graphs fused into one
+4ef9ee69e4|2026-11-13|IlyasMoutawwakil|Exporters: load optimum-intel multimodal exports laid out as the multimodal split
+b441364bcf|2026-11-13|IlyasMoutawwakil|Merge exporters-generation-runtime into exporters-optimum-intel-loading
+412192f692|2026-11-13|Tarek Ziade|Add experts_offload: stream MoE experts from disk through a bounded device cache
+bb5fc01b4e|2026-11-12|Ilyas Moutawwakil|Quantization plan fixes: bitsandbytes loading, NVFP4 parallelism and weight-only, generate (#50670)
+46b887d970|2026-11-12|Ahmed Nassar|Granite for Docling (#49012)
+3a6bcdc636|2026-11-12|ydshieh|[Temporary] CI: re-enable capture debug plugin without device syncs
+bb98e25489|2026-11-12|Harry Mellor|Add IQuestCoder (#50579)
+1c76d04bd7|2026-11-12|Harry Mellor|Add InternLM3 (#50578)
+6dc418c7c2|2026-11-12|ydshieh|[Temporary] CI: re-run deepseek_v32 / whisper with openvino, nncf, pydot uninstalled
+40a1fb90aa|2026-11-12|Tarek Ziade|QA:  Make `make run-mic` easier to read and to target (#50652)
+1b5d1af0d4|2026-11-12|ydshieh|[Temporary] CI: add CUDA graph capture debug plugin for deepseek_v32 / whisper
+880561aabb|2026-11-12|eustlb|🚨 Slim down `[audio]` to torchaudio + soundfile + soxr (drop librosa and phonemizer) (#50610)
+57583c28b0|2026-11-12|Ilyas Moutawwakil|Exporters: run exported models on their backend's runtime (`ModelRunner`) (#50032)
+5b99c07c04|2026-11-12|Ilyas Moutawwakil|Exporters: ONNX Runtime fusions at export time (`OnnxConfig(ort_fusions=...)`) (#50309)
+2aa665aa86|2026-11-12|David Hekimian|AMD CI: refresh BIG_MODEL_SKIP from the gfx1151 size probe
+28ec08c469|2026-11-11|Ilyas Moutawwakil|🚨 Exporters: `ExportedModel`, Hub save/load, one backend registry (#50029)
+ef56b46973|2026-11-11|IlyasMoutawwakil|Exporters: ort_fusions="dml" for DirectML
+e4e4e98845|2026-11-11|Wang, Yi|fix some error in quantization xpu ci test (#49910)
+11f4a9b34c|2026-11-11|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+ca59b29033|2026-11-10|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+07cc8e8c1b|2026-11-10|Yih-Dar|Fix RecurrentGemma padded generation by declaring its `layer_types` (#50577)
+31d7392997|2026-11-09|Arthur|Add Jev + decision core (#50054)
+bbbf45fb96|2026-11-09|kaixuanliu|fix failed cases for beam model (#50235)
+a6f5c8676b|2026-11-07|Yih-Dar|[Docker] Update Nvidia CI and Flash Attn CI images to torch 2.15 / cu132 (#50467)
+a593d24230|2026-11-07|ydshieh|[Temporary] CI: trigger Nvidia CI on torch_2_15_nvidia_ci (@torch_2_15_nvidia_ci)
+259435fe45|2026-11-07|ydshieh|[Temporary] Build only the Nvidia CI and Flash Attn CI images on this branch
+375bf72455|2026-11-07|ydshieh|[Docker] Update Nvidia CI and Flash Attn CI images to torch 2.15 / cu132
+40f36d10df|2026-11-02|David Hekimian|AMD: megablocks from the Hub, drop HF_KERNELS_URL
+5745e0e323|2026-11-06|David Hekimian|AMD: kernels 0.18.1, the range transformers main requires
+e40d7180cd|2026-11-06|David Hekimian|AMD: pytest-rerunfailures 16.7, so a dead xdist worker cannot hang a job
+72b487d158|2026-11-06|Ilyas Moutawwakil|OpenVINO exporter: let OpenVINO fuse attention, RoPE, the KV cache and compressed matmuls (#50311)
+baa3646ebf|2026-11-04|배현웅 HyunWoong Bae|Restore BLT's 512-byte sliding windows (entropy patcher + local encoder/decoder) (#49188)
+3568df44ff|2026-11-03|Yih-Dar|fix(fetcher): case-sensitive submodule check on case-insensitive filesystems (Windows) (#50326)
+5572e70248|2026-11-03|Yih-Dar|feat(ci): runtime dep recorder — track transformers imports per test file (#50312)
+581e59a964|2026-11-03|BADAOUI Abdennacer|Test the dispatched FA3 kernel per device (#50304)
+9f434ec577|2026-11-03|Ilyas Moutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+9f3a11c8be|2026-11-03|Ilyas Moutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+944d028d0e|2026-11-03|kaixuanliu|upgrade version for mamba-ssm and fla kernel (#50294)
+020307fd0d|2026-11-03|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+afe2192908|2026-11-03|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+408512d131|2026-11-03|IlyasMoutawwakil|Merge branch 'exporters-generation-runtime' into exporters-optimum-intel-loading
+ff4e257b25|2026-11-02|IlyasMoutawwakil|Exporters: load optimum-intel OpenVINO exports as a legacy format
+7bfd98ba21|2026-11-02|Marc Sun|Serve decision-head checkpoints like pipeline("decision")
+733203f000|2026-11-02|IlyasMoutawwakil|Exporters: decompose generative models into one decode graph
+28aa8646e0|2026-11-02|kaixuanliu|Fix resize_embeddings tests for deepspeed (#49909)
+3e8d3971a0|2026-11-02|kaixuanliu|fix failed test cases for pocket_tts model (#50159)
+044aa4c823|2026-11-02|Tarek Ziade|Remove the GitHub API cache-bust from the AMD docker images (#49351)
+7db0255f5a|2026-11-02|Wang, Yi|update to torch 2.15 for xpu (#50236)
+aba0d6e467|2026-10-30|Quentin Gallouédec|Speed up `import transformers` by building the package distribution mapping lazily (#50047)
+5a5e9ef183|2026-10-30|kaixuanliu|Fix ZeRO-3 init for composite models built via _from_config (#49982)
+8248e92a5a|2026-10-30|David Hekimian|AMD: big-model skip, one worker, kernel smoke test
+c1981dfdaa|2026-10-30|David Hekimian|AMD: pass the optional HF_KERNELS_URL to the image build
+56570bc3bb|2026-10-30|David Hekimian|AMD: pin every Python dependency per GPU (optional)
+1f58ef1150|2026-10-30|David Hekimian|AMD: torchcodec 0.17 CPU build, checked to load
+183e477e58|2026-10-30|David Hekimian|AMD: point the kernels loader at builds that work on ROCm 10.1
+208b09481e|2026-10-30|David Hekimian|AMD: keep kernels installed, pin urllib3 2.x on that step
+904a3b1310|2026-10-30|David Hekimian|AMD: add test deps the [testing] extra lacks
+67fe8f30c2|2026-10-30|David Hekimian|AMD: rebuild torchvision's image codec when PNG decode fails
+589b8fdb80|2026-10-30|David Hekimian|AMD: torch from AMD's ROCm 10.1 wheels, GPU_ARCH arg
+cd8cc451de|2026-10-29|Yih-Dar|feat(ci): surface pre-existing failures in PR run-slow comment (#50122)
+7c8622a8e4|2026-10-28|Tarek Ziade|Add CUDA 8 and ROCm 9 BLT logits expectations
+1b754e9a46|2026-10-28|eustlb|Add Nemotron 3.5 Transcribe (#50084)
+c76f595ab6|2026-10-28|Arthur|Decision models read the files of the checkpoint they ship next to: JevConfig.head_files + from_checkpoint, at load time
+2cf01e8dc4|2026-10-28|BADAOUI Abdennacer|[AMD CI] Install onnxscript, bitsandbytes and peft in the AMD image (#50046)
+95bafdcccf|2026-10-28|Steven Liu|[docs] NVIDIA/Intel/CPU (#49650)
+cb827f6739|2026-10-27|Abdennacer-Badaoui|[CI] MI300 test: important models on the rocm101-testdeps image (no Slack/report upload, mi355/mi250 not triggered)
+19008d5595|2026-10-27|IlyasMoutawwakil|Exporters: serve the prefill step from the decode graph across backends, name components as optimum-intel
+03e8b582d3|2026-10-27|Abdennacer-Badaoui|[CI] AMD docker test: build with onnxscript/bitsandbytes/peft, push to huggingface/transformers-pytorch-amd-gpu:rocm101-testdeps only
+8aeee8e090|2026-10-27|Abdennacer-Badaoui|[AMD CI] Install onnxscript, bitsandbytes and peft in the AMD image
+6a74bb9094|2026-10-27|jiqing-feng|Bump kernels-community/flash-attn2 to v4 (#50009)
+f50273fd67|2026-10-27|IlyasMoutawwakil|Exporters: prefix OpenVINO's saved files with `openvino_`
+518113c54e|2026-10-27|pagezyhf|[docs] Update AMD GPU kernel links and ownership (#50019)
+675b5078ff|2026-10-27|kaixuanliu|add a WA to Dockerfile for XPU (#50008)
+72b56ab64c|2026-10-26|Abdennacer-Badaoui|[CI] AMD docker test: build with test-data prefetch, push to huggingface/transformers-pytorch-amd-gpu:rocm101-prefetch-test only
+553d2e9dd6|2026-10-26|Abdennacer-Badaoui|[AMD CI] Prefetch the test images into the AMD image so tests don't download them at runtime
+7725fb89f2|2026-10-26|Rémi Ouazan|[Fix] Fix NUMA and cpuset detection in CB (#49980)
+05a2d95bf3|2026-10-25|Wang, Yi|is_fouroversix_available() returned an (available, version) tuple. Ev… (#49894)
+c0765fd1d6|2026-10-25|ydshieh|perf(ci-recorder): skip frame walk for already-seen files (fast-path dedup)
+2b98d0f989|2026-10-24|ydshieh|Move fetcher-recording trigger into self-scheduled-caller.yml
+60ce2f4441|2026-10-24|ydshieh|Call collate_ci_source_deps.py from notification_service.py
+7bfee09013|2026-10-21|Ilyas Moutawwakil|Keep the old NVFP4 integration importable for a deprecation cycle
+d83fbbf282|2026-10-20|Ilyas Moutawwakil|Delete the frozen NVFP4 integration
+1c1d6facdd|2026-10-20|Ilyas Moutawwakil|Move Mxfp4Config onto the fine-grained machinery, with DeepSeek-V4's plan
+1662f90be5|2026-10-21|Ilyas Moutawwakil|Name embedding tables with targeted plan entries only
+1151fab31e|2026-10-20|Ilyas Moutawwakil|Keep the legacy FP8 tests while the legacy path ships
+45b1684874|2026-10-21|Ilyas Moutawwakil|Make the plan the only module selection on FineGrainedConfig
+231c131df6|2026-10-22|Ilyas Moutawwakil|NVFP4: load FP8 linears as they ship (draft)
+129e8dc306|2026-10-23|kaixuanliu|Fixes a dtype mismatch in flash_attn test (#49912)
+ea52711b48|2026-10-23|kaixuanliu|add XPU Expectations for 4 new model tests (#49815)
+3043da6357|2026-10-23|kaixuanliu|Fix out-of-bounds index bug in musicgen_melody model (#49842)
+9a6925a92c|2026-10-22|Ilyas Moutawwakil|Fine-grained FP8: DeepSeek-V4's expert_dtype in the quantization config (#49848)
+acfee829d1|2026-10-22|kaixuanliu|skip `sdpa_can_dispatch_on_flash` tests for 3 models (#49809)
+68f60eacae|2026-10-22|regisss|Add Intel XPU CI (#49254)
+8563d78ede|2026-10-21|Athrael Soju|Add UltraVBERT (#49685)
+481e371f2c|2026-10-21|kaixuanliu|fix model parallel bug for molmo2 model (#49816)
+8230714750|2026-10-21|kaixuanliu|fix failed test cases for unlimited_ocr model (#49806)
+c2abdef36b|2026-10-21|Bob Ok|Fix `base_model_prefix` in the PP-OCR detectors, CLIPSeg, TimesFM, CLIP and VideoPrism heads so base checkpoints load (#48871)
+6b75aeeab9|2026-10-21|Wang, Yi|use torchcodec-xpu and upgrade torch to 2.14.1 (#49814)
+09a71e5b32|2026-10-21|BADAOUI Abdennacer|Move the MI300 docker image to ROCm 10.1 and update test expectations (#49460)
+4f71a8918c|2026-10-21|Wang, Yi|update some case to add xpu expectation (#49807)
+60f49549e0|2026-10-20|Yih-Dar|Fix NameError in CI comment workflows: missing section marker variables (#49801)
+4321355eea|2026-10-20|Yih-Dar|[CI] Improve run-slow PR comments and remove CI recap (#49782)
+36e30f0bc5|2026-10-20|eustlb|add PocketTTS (#49589)
+37d405be7b|2026-10-20|Abdennacer-Badaoui|[CI] MI300 rocm10.1 test: important models on the rocm101-test image (no Slack/report upload, mi355/mi250 not triggered)
+4046018ba0|2026-10-20|Abdennacer-Badaoui|Update ROCm (MI300) test expectations for the ROCm 10.1 image
+b112e44ad9|2026-10-20|Abdennacer-Badaoui|Install on top of the ROCm 10.1 image's Debian Python through a venv
+0cf38cfcbd|2026-10-20|Abdennacer-Badaoui|[AMD CI] Move the AMD docker image to ROCm 10.1 / torch 2.13 and pin MIOpen conv selection
+166601a8c0|2026-10-09|Abdennacer-Badaoui|Update ROCm (MI300) test expectations for the ROCm 10 image
+15b6d9eda5|2026-10-08|Abdennacer-Badaoui|[AMD CI] Move the AMD docker image to ROCm 10 / torch 2.12 / Python 3.14
+f5f07f9c3b|2026-10-20|Ilyas Moutawwakil|[7-nvfp4] Delete the frozen NVFP4 integration
+22b00b73d9|2026-10-20|Ilyas Moutawwakil|[5-fp8] Keep the legacy FP8 tests while the legacy path ships
+2541fadd69|2026-10-20|Pablo Montalvo|Enable tests forgotten in idefics3 (#49758)
+efc93a1f4a|2026-10-20|Abdennacer-Badaoui|Install cmake for the kenlm build (not in the ROCm 10.1 base image)
+e2e322e8fb|2026-10-20|Abdennacer-Badaoui|Install on top of the ROCm 10.1 image's Debian Python through a venv
+49f34b8eb2|2026-10-20|Abdennacer-Badaoui|Don't upgrade Debian's wheel on the ROCm 10.1 image (pip cannot uninstall it)
+6837a5cf03|2026-10-20|Abdennacer-Badaoui|Don't apt-install python3-pip on the ROCm 10.1 image (its Debian wheel can't be upgraded by pip)
+3f00af72bf|2026-10-20|Abdennacer-Badaoui|[CI] AMD docker test: build ROCm 10.1 image, push to huggingface/transformers-pytorch-amd-gpu:rocm101-test only
+910e8073b8|2026-10-20|Abdennacer-Badaoui|[AMD CI] Move the AMD docker image to ROCm 10.1 / torch 2.13 and pin MIOpen conv selection
+651edffb26|2026-10-20|Wang, Yi|Xpu add (#49757)
+4152cf261d|2026-10-20|Ilyas Moutawwakil|Let related quantization config classes lend each other their loading attributes
+efa0c159a0|2026-10-20|Ilyas Moutawwakil|Name DeepSeek-V4's block scales through its producer layout, not a model-type mapping
+fe3418f9f0|2026-10-20|Ilyas Moutawwakil|Let a model's config adapt the quantization config its checkpoints describe
+edcb6f5746|2026-10-19|Ilyas Moutawwakil|Keep each format's producer layouts in one table
+71727af220|2026-10-20|kaixuanliu|Fix BLOOM crash with static cache / compiled generate (#49481)
+01269bc997|2026-10-19|kaixuanliu|Fix ValueError when loading a fusion-enabled checkpoint twice (#49412)
+40b8b28b59|2026-10-19|Tarek Ziade|Cleaned up tokenizer tests (#49669)
+8fa11ce8a6|2026-10-19|Wang, Yi|`is_tracing()` now recognizes XPU stream capture, alongside the exist… (#49722)
+8498ed425f|2026-10-16|Ilyas Moutawwakil|🚨 MoE: shard the experts in every TP/EP plan, and test for it (#49206)
+b7c4168479|2026-10-16|Arthur|Quantization cleanpup (#49548)
+e5c1aaeefb|2026-10-16|Eric Schreiber|[rocm] Add ROCm expectations to Kolibri-1 logits test (#49661)
+9fb4b5a945|2026-10-16|Wang, Yi|Aligns test expectations with the accelerator path under test: (#49653)
+b0eff172ca|2026-10-15|Yih-Dar|Add MIC contract lock files for PR CI integration (#49631)
+91a06a9123|2026-10-15|Pablo Montalvo|Merge branch 'main' into processing-kernels-ship
+2b8b231f8f|2026-10-15|BADAOUI Abdennacer|Use aiter-rope version 3 on ROCm (#49595)
+c9e5f15a00|2026-10-15|Michael Benayoun|[docs] Hardware section (#49541)
+2126f65b0a|2026-10-15|BADAOUI Abdennacer|Fall back to the AITER kernel for flash_attention_2 on ROCm (#49608)
+cd1d4736a4|2026-10-15|kaixuanliu|extend onnx exporters tests to non-cuda devices (#49627)
+2502cbc430|2026-10-14|ydshieh|Keep only DeepSpeed job in Nvidia CI caller
+603eaa20a5|2026-10-14|Marc Sun|Merge remote-tracking branch 'origin/main' into fix-metal-linear-nd-input
+457293986e|2026-10-14|chsu|Make the SDPA position_bias mask contiguous so T5-style models use fused kernels (#49517)
+e0db402467|2026-10-14|Yih-Dar|Combine Nvidia+AMD run-slow CI comments into one (#49598)
+d15ebba04d|2026-10-14|Ilyas Moutawwakil|Support quantization in Dynamo, ONNX, OpenVINO and ExecuTorch exporters (#47747)
+5602e09ee0|2026-10-14|Alvaro Moran|fix(distributed): bind TPU ranks to device index 0, not LOCAL_RANK (#49543)
+151bc09e17|2026-10-14|jiqing-feng|Fix numpy/pyarrow conflict in the XPU Docker image (#49582)
+34f416369d|2026-10-14|Tarek Ziade|CI: Move GPU images to python 3.11 (#49352)
+7912d6045e|2026-10-13|jiqing-feng|update Intel CPU Dockerfile (#49408)
+29a758803d|2026-10-13|regisss|Add job to automatically generate Intel CPU Docker image (#49560)
+e0eb2810ac|2026-10-13|Ilyas Moutawwakil|Composite lm head tp plan (#49080)
+9284c01d3f|2026-10-13|kaixuanliu|Fix `create_chunked_causal_mask()` crashing with `block_sequence_ids` (#49457)
+f2ae8da4d3|2026-10-13|kaixuanliu|Fix UnboundLocalError in SuperPoint forward under torch.compile (#49409)
+db2304e869|2026-10-12|kaixuanliu|fix bridgetower cross-attn mask shape bug (#49447)
+55c3cc9f03|2026-10-11|Alvaro Moran|[tests] Some fixes for test suite failures on TPU (#49425)
+9a47611018|2026-10-09|Alvaro Moran|review(test): relax whisper expectations on TPU
+fd5ecc0768|2026-10-09|Tarek Ziade|[contracts proof] cpu-arm64 baselines: reproduce failures on a Mac
+abc39cfff4|2026-10-09|Abdennacer-Badaoui|Update ROCm (MI300) test expectations for the ROCm 10 image
+ab138d34c7|2026-10-08|Yih-Dar|Revert "[CI] Temporarily disable AMD scheduled CI trigger" (#49433)
+e5ded053ec|2026-10-08|Abdennacer-Badaoui|Rerun MI300 rocm10 test on all important models with the ROCm expectation fixes
+fe0ecf48fd|2026-10-08|Abdennacer-Badaoui|Merge commit 'fa40619176' into run_amd_scheduled_ci_caller_rocm10
+421d4e8e5e|2026-10-08|kaixuanliu|fix bug for DebertaV2ForMaskedLM non-legacy load issue (#49152)
+f35aeb9308|2026-10-08|Wang, Yi|This PR fixes Gemma3n fp16 loading when missing weights need to be in… (#49147)
+8cbaeaf857|2026-10-08|Abdennacer-Badaoui|Rerun MI300 rocm10 test on gemma3/gemma3n with updated ROCm expectations
+da1676719a|2026-10-08|Abdennacer-Badaoui|[AMD CI] Move the AMD docker image to ROCm 10 / torch 2.12 / Python 3.14
+0b3eba2fab|2026-10-07|Ilyas Moutawwakil|Block-scaled quantization: config review fixes, scoped checkpoint renames, shared stack names
+7b822d2062|2026-10-07|Yih-Dar|[CI] Temporarily disable AMD scheduled CI trigger (#49394)
+6d3802a45f|2026-10-07|Yih-Dar|[Docker] Upgrade to torch 2.14/CUDA 13.0 and optimize FA2 build from source (#49381)
+582b8c1918|2026-10-06|eustlb|let a subclass of a shipped backend register under its own name
+a15a4e4fa8|2026-10-06|Abdennacer-Badaoui|Rerun MI300 rocm10 test (kenlm image + hf-workflows#81)
+b6bd85a93e|2026-10-06|Abdennacer-Badaoui|[CI] AMD docker test: build kenlm from source with regenerated Cython (py3.14)
+a7e8ff2b94|2026-10-06|Yih-Dar|Revert "[CI] Temporarily disable AMD scheduled CI trigger" (#49271) (#49362)
+b7eba4276b|2026-10-06|Abdennacer-Badaoui|[CI] AMD docker test: use CPU torchcodec build (PyPI wheel needs CUDA libnvrtc) + import check
+8073e6dcae|2026-10-06|Ferdinand Mom|remove colwise_gather_output for lm_head for DeepseekV4  (#49314)
+263c5eb913|2026-10-05|Yih-Dar|[CI] Temporarily disable AMD scheduled CI trigger (#49271)
+82ede40132|2026-10-05|Abdennacer-Badaoui|[CI] AMD MI300 test: important models on rocm10-test image (no Slack/report upload, mi355/mi250 not triggered)
+360a90b150|2026-10-05|Abdennacer-Badaoui|[CI] AMD docker test: push to huggingface/transformers-pytorch-amd-gpu:rocm10-test only
+357d3387e2|2026-10-05|Abdennacer-Badaoui|[CI] AMD docker test: drop GitHub API cache-bust ADD (403 rate limit on runner)
+2d8ad9eb8e|2026-10-05|Abdennacer-Badaoui|[CI] AMD docker test: rocm/vllm rocm10.0.0 / py3.14 / torch 2.12 base (build only, no push)
+26c0a7fd94|2026-10-05|Alvaro Moran|Enable model test on upcoming `torch_tpu` backend (#49207)
+7c29da65f6|2026-10-02|regisss|Add two workflows for INtel XPU CI
+0bb187fe5d|2026-10-01|Rémi Ouazan|[CB] Make CB more device agnostic and add support for XPU (#49156)
+4fcb1ff51f|2026-09-30|Chen Cui|Fix MiniMax M3 partial 3D vision rotary embeddings (#49164)
+e0299e2a02|2026-09-30|Eric Wang|Fix additional_special_tokens data loss with extra_special_tokens (#47848)
+40291cb8fe|2026-09-30|Ilyas Moutawwakil|Replicate 0-dim parameters in TP/EP sharding
+b1463f5b87|2026-09-30|Wang, Yi|update to torch 2.14 (#49199)
+1e71827951|2026-09-29|Yih-Dar|[CacheHardIntegrationTest] use dedicated safetensors repo to fix Xet bucket cache corruption (#49182)
+2ceac527a0|2026-09-28|Irakli Salia|[MPS] Remove cu_seqlens_k clone workaround for metal-flash-sdpa (#49091)
+0bc057fb00|2026-09-28|BADAOUI Abdennacer|[AMD] Fix some integration tests (#49153)
+27166ea03f|2026-09-25|Éric Jacopin|Remap the legacy Gemma 1 hidden_act in the config post-init (#49084)
+f3c7cc8d63|2026-09-25|Ilyas Moutawwakil|Tiny checkpoints for every shipped layout, and the save/load fixes they found
+72c3b930d1|2026-09-25|kaixuanliu|Fix MaskFormerSwin attention mask dtype to follow hidden states (#49032)
+763a150e59|2026-09-24|BADAOUI Abdennacer|🚨 [ROCm] gpt-oss: route FA3 to aiter-flash-attn, generate ROCm fixtures (#46837)
+9fc683de91|2026-09-23|Ilyas Moutawwakil|Address the per-scheme review
+979041ccd0|2026-09-23|jiqing-feng|Register the remaining mamba-ssm kernel layers on XPU (#49035)
+4a2ae845e2|2026-09-22|IlyasMoutawwakil|Fix the OpenVINO runtime's precision, state and graph bloat
+a67e7acfcd|2026-09-22|Ilyas Moutawwakil|Carry the quantized-load fixes onto the per-scheme arms, and the same simplification
+8a0dc74c23|2026-09-22|Ilyas Moutawwakil|Quantize per module group; fix four defects in the quantized load
+1194956211|2026-09-22|Wang, Yi|Fix RecurrentGemma compiled generation with StaticCache (#48961)
+4cb5d9cbe9|2026-09-22|Ilyas Moutawwakil|Quantize per module group; split the arms by producer, not by format
+000103286c|2026-09-22|Abdennacer-Badaoui|Strix Halo: apply Ryan's tuning — trim skip list, -n 8 + OMP_NUM_THREADS=4
+2d4dc67fa9|2026-09-22|Abdennacer-Badaoui|Strix Halo: adopt AMD's tuned image + HF cache + token (Ryan's files)
+bf1ebd2d74|2026-09-22|IlyasMoutawwakil|Stop carrying dead weights, and stop compiling what only needs watching
+9ddb2140ad|2026-09-21|Ilyas Moutawwakil|Fix a destructive Qwen3 TP-plan override; split out the conversions
+5ef1f79ec2|2026-09-21|Abdennacer-Badaoui|Strix Halo: also skip test_sdpa_can_compile_dynamic (hangs on gfx1151)
+6dd59758ee|2026-09-21|IlyasMoutawwakil|Ship one text graph per multi-modal export, and let the prompt keep its own
+f7081ecf4c|2026-09-21|Ilyas Moutawwakil|Finish the finegrained integration: reload, TP sharding, dsv4 norms
+207fca7b5b|2026-09-21|Jakub Zakrzewski|Skip an unnecessary image copy in the torchvision image normalization path (#48897)
+a31af1d2e7|2026-09-21|IlyasMoutawwakil|Ship one text graph per export, and unblock the ExecuTorch lowering
+c2622a9e71|2026-09-17|Harry Mellor|Make LongcatFlashConfig self-consistent without building the model (#48899)
+36ca5c6a40|2026-09-17|DaeHyun Sung|Don't fail model loading when the accelerator can't report free memory (#48136)
+5a471cc1f8|2026-09-17|Jakub Zakrzewski|Fix Pixtral image processor do_pad option (#48872)
+5ace29ce82|2026-09-16|Abdennacer-Badaoui|Strix Halo: drop max-parallel throttle (pool job-discovery bug fixed)
+a562fb8c41|2026-09-15|Ilyas Moutawwakil|finegrained: consume modelopt's calibrated globals, and fuse a model's per-expert output norm
+893d79621d|2026-09-14|eustlb|Preprocessing doc: figures name the models; say why the table stays
+333e9947ea|2026-09-14|eustlb|Issue 26: user-facing docs for AudioProcessor
+d19e9e9c68|2026-09-14|Arthur Zucker|`td`: rank 0 to the console, job durations, and a --detach mode
+ca3bdf7aa6|2026-09-14|kaixuanliu|add kernel mapping entry for RMSNormGated, KDA, Conv1D on XPU (#48702)
+d1ca6ef4b0|2026-09-14|Abdennacer-Badaoui|Strix Halo: split image build into scheduled flow, test job pulls it
+240abc9beb|2026-09-14|Ilyas Moutawwakil|hub_kernels: finegrained-kernels ships as version 0
+0cf40598d6|2026-09-14|Abdennacer-Badaoui|Strix Halo: drop /scratch cache dirs that broke TMPDIR and segfaulted
+f68b2ade7f|2026-09-14|Abdennacer-Badaoui|Strix Halo: install runtime libs the torch wheel dlopens (fixes segfault)
+06a7a68e15|2026-09-14|Wang, Yi|fix videomae load error (#48675)
+9b55c3bb08|2026-09-13|ydshieh|Update Docker image to PyTorch 2.14.0 / torchcodec 0.16.0; only build latest-docker
+a6cf156d40|2026-09-11|jp|add HyperClovaX Vision (#44314)
+eac0ee87e9|2026-09-11|Ilyas Moutawwakil|finegrained: expert layouts as conversion ops; experts forwards on the kernels' MoE chain
+5509c70d18|2026-09-11|jiqing-feng|Fix slow integration tests on XPU (#48611)
+a67218ecf8|2026-09-11|Abdennacer-Badaoui|Strix Halo: make smoke test unbuffered + staged to localize the segfault
+de4ca0bee1|2026-09-10|Tarek Ziade|Synthetic test assets (#48589)
+de12063397|2026-09-10|Marc Sun|Fix deepspeed ci (#48640)
+9133927944|2026-09-11|Abdennacer-Badaoui|Strix Halo: base image on rocm/dev-ubuntu-24.04:7.2.1-complete
+d4cfbc38ae|2026-09-11|Abdennacer-Badaoui|Strix Halo: pin ROCm 7.2.1 repo.radeon.com wheels to match the pool driver
+c694707483|2026-09-10|Tarek Ziade|Synthetic test assets (#48589)
+2972343484|2026-09-10|Marc Sun|Fix deepspeed ci (#48640)
+f25f25e682|2026-09-10|Abdennacer-Badaoui|Move gfx1151 build + smoke test into amd-strix-halo-probe.yml
+0d50d9dd0e|2026-09-10|Abdennacer-Badaoui|Experimental gfx1151 (Strix Halo) CI Dockerfile + build/smoke-test workflow
+cb541c21cb|2026-09-10|jiqing-feng|Register activation kernel layers on XPU (#47858)
+ec0fe330ad|2026-09-09|ydshieh|[fix] Update stale golden values and fix stereo channel expectations in MusicgenMelody integration tests
+41301e7753|2026-09-09|eustlb|Revert the contiguity fix in TorchAudioBackend; leave a TODO for the trade-off
+d08c850314|2026-09-09|hf-security-analysis[bot]|fix(security): remediate workflow vulnerability in .github/workflows/self-comment-ci-amd.yml
+d7d7fff63c|2026-09-09|Yih-Dar|[CI] Deduplicate Nvidia/AMD CI reply comments and add headers (#48655)
+4a7ea01ae3|2026-09-09|Marc Sun|Rebuild the DeepSpeed CI image on a plain CUDA 12.6 base
+0a1b49b7c9|2026-09-09|Ilyas Moutawwakil|Merge origin/main into finegrained-unified
+e8bcd79c4c|2026-09-09|Wenhua Cheng|[Quantizaiton]support 5/6/7 bits in AutoRound (#48481)
+652d37bd99|2026-09-08|Abdennacer-Badaoui|Strix Halo probe: re-add strix-halo narrowing label
+361d009f4f|2026-09-08|Yih-Dar|[fix] Fix how we read package versions - triggered by torch 2.14+ (#48615)
+0df4ef369d|2026-09-08|kaixuanliu|esmfold2: keep `distogram_head` in fp32 as well (#48488)
+55db94210b|2026-09-07|eustlb|Port #47351 contiguity fix to TorchAudioBackend
+79fa826fa1|2026-09-07|ydshieh|Add dummy failing test for AMD PR CI verification
+e898a103d8|2026-09-07|Yih-Dar|Add PR comment CI for AMD (MI300) (#48065)
+f16442e3d0|2026-09-07|Wang, Yi|extend some case to xpu as well (#48502)
+70b5c07042|2026-09-07|Abdennacer-Badaoui|Strix Halo probe: drop strix-halo label, use proven devlab-dispatch set
+139350fa73|2026-09-07|Abdennacer-Badaoui|Add AMD Strix Halo (Ryzen) DevLab Dispatch connectivity probe
+9c66f2db32|2026-09-07|Tarek Ziade|Keep the saved add_bos_token/add_eos_token flags instead of skipping the rebuild
+e4052f55b2|2026-09-04|kaixuanliu|Fix failing tests for cohere_compass (#48005)
+3197876523|2026-09-04|kaixuanliu|fix failed test cases for glm5_next (#48497)
+ec657b18c0|2026-09-04|kaixuanliu|vibevoice: fix bug for quant cache (#48487)
+904b5551c3|2026-09-03|kaixuanliu|add xpu expectations for hunyuan_vl model tests (#48504)
+b35b16294c|2026-08-13|Morgan Funtowicz|docs: update NVIDIA PyPI index URL for Windows Arm64 wheels
+ee4547acb1|2026-08-13|Morgan Funtowicz|docs: clarify CUDA Windows Arm64 installation instructions
+65f70d49d1|2026-09-02|Wang, Yi|Allow capturing only necessary hidden_states with capture_outputs (#48081)
+0cc72b4bb9|2026-09-01|Harshal Janjani|model: Add NVIDIA Canary-1B-v2 to Transformers (#46825)
+899f55f8e4|2026-09-01|Wang, Yi|Add TP-plan for muse_glimmer and fix dflash for sharded embedding (#47913)
+d4dc3f28b8|2026-08-28|Wang, Yi|fix some failure in xpu (#48252)
+aa37261578|2026-08-27|Yih-Dar|Retry get_daily_ci_runs on stale GitHub API cache (#48374)
+1ff20d6293|2026-08-27|IlyasMoutawwakil|Delegate what XNNPACK can actually take, instead of giving up on the whole graph
+070f9b64bb|2026-08-27|Arthur|Unpin the bert copy markers, and delete the ones CI never enforced
+bf2eb821f7|2026-08-26|IlyasMoutawwakil|Make an export saveable, loadable and runnable, and name what ExecuTorch refuses
+2514a5e95b|2026-08-26|kaixuanliu|fix bug for blt model parallel bug (#48327)
+0f93813a69|2026-08-26|jiqing-feng|Cpmant fix use cache (#48013)
+6ec0f83563|2026-08-25|Vaggelis Giannopoulos|Stop pairing two-word pretokenized documents in the python tokenizer (#48279)
+b3d7e8c9d4|2026-08-25|kaixuanliu|replace xpu-smi subprocess call in benchmark_v2 (#48083)
+9916b4671f|2026-08-24|Yuekai Zhang|Fix nemotron_h save_pretrained emitting singular backbone.embedding.weight (#48075)
+709b883fb4|2026-08-23|IlyasMoutawwakil|Carry export metadata in the artifact and drive the runtime from it
+3ad85ca4eb|2026-08-21|Yih-Dar|Fix stale expected values in integration tests (cuda sm_86 / Aug04 regressions) (#48171)
+e277d1edd6|2026-08-21|Tarek Ziade|Assign a reviewer even when a codeowner has left, and route models by modality (#48085)
+275b5245f5|2026-08-21|Tarek Ziade|Fix `gpt_oss` runs on GPU (#48118)
+3cb4f80fe3|2026-08-21|BADAOUI Abdennacer|Fix ROCm SDPA-flash skip guard that crashes on RDNA GPUs (#47965)
+c8df3fc995|2026-08-20|Matt|Port ESMC and ESMFold2 to Transformers (#46419)
+cdea840fa9|2026-08-20|Yih-Dar|[Qwen2.5-Omni] Update stale expected values for cuda sm_86 (#48164)
+0c92811846|2026-08-20|Yih-Dar|[InternVL] Fix stale expected values for Llama integration tests (cuda sm_80) (#48153)
+95cffbbdf0|2026-08-20|ydshieh|[InternVL] Add ("cuda", 8) entries to all Expectations blocks
+77f95d6151|2026-08-20|ydshieh|[InternVL] Fix stale expected values for Llama integration tests (cuda sm_80)
+9ad4b85842|2026-08-20|kaixuanliu|fix bugs for clvp model (#47127)
+5909a467a3|2026-08-20|jiqing-feng|Always tie embeddings for LongT5 and Pop2Piano (#47620)
+e872ca25f3|2026-08-19|jiqing-feng|Fix CpmAnt loading: size lm_head to vocab_size (#48012)
+d026569138|2026-08-19|Eustache Le Bihan|Add AutoAudioProcessor with per-backend class resolution
+69bc61d44e|2026-08-17|Wang, Yi|Fix DFlash candidate token device mismatch with device_map="auto" (#47877)
+5b90fc376e|2026-08-18|Jordan Anderson|Fix EOS for candidate generators (#47931)
+6663431776|2026-08-18|kaixuanliu|fix failed test cases for muse_glimmer (#48011)
+6724a56b81|2026-08-17|jiqing-feng|Bump default flash-attn2 hub kernel version to v3 (#47863)
+18388f3b68|2026-08-17|Wang, Yi|Fix DFlash candidate token device mismatch with device_map="auto" (#47877)
+05bd0f3587|2026-08-16|Ilyas Moutawwakil|finegrained: adopt the interleaved gate|up layout
+7acb594b10|2026-08-14|Yih-Dar|Remove stale (None, None) fallback in qwen2_5_vl batch_different_resolutions test (#47972)
+dfb1af66d4|2026-08-12|Funtowicz Morgan|docs: add installation instructions for NVIDIA Spark (ARM64) devices (#47906)
+7b4084ea7e|2026-07-23|ydshieh|fix(cosmos3_edge): correct checkpoint from Cosmos3-Edge-Reasoner to Cosmos3-Edge
+8cea475157|2026-08-11|Yi Liu|Update AutoRound XPU/CPU backend (#47826)
+7bfaf47cfa|2026-08-10|Cyril Vallez|Add MuseGlimmer (#47867)
+fe95f5423d|2026-08-10|Cyril Vallez|Add MuseGlimmer (#47867)
+fc468d22b0|2026-08-10|Arthur|Strip the metaspace prefix space only when it is unambiguous
+4bd3150f99|2026-08-10|Arthur|Revert "Fix CodeLlama tokenizer dropping leading whitespace on decode (#47488)" (#47861)
+b7e0c20b9f|2026-08-10|Arthur|Revert "Fix CodeLlama tokenizer dropping leading whitespace on decode (#47488)" (#47861)
+943628458a|2026-08-08|kaixuanliu|make examples under doc device agnostic (#47812)
+87b0711cca|2026-08-08|kaixuanliu|cancel deterministic for XPU in gemma4 tests (#47790)
+42f189ded8|2026-08-06|Wang, Yi|add xpu in installation guide (#47785)
+c290084dde|2026-08-06|kaixuanliu|open fla support for XPU to benefit from the acceleration (#47799)
+5f9b8a43f4|2026-08-06|remi-or|Run compressed-tensors mxfp4-pack-quantized experts packed via mxfp4 triton kernels
+d5f03b2535|2026-08-04|ydshieh|test: update hf-workflows ref to @main for AMD MI300 runner routing
+34737d9735|2026-08-04|ydshieh|test: dummy workflow to verify hfc-amd-mi300 runner groups
+2ce158814b|2026-08-04|kaixuanliu|Fix DBRX MoE hidden size and expert GLU transposes (#47671)
+d31667f49e|2026-08-04|Yih-Dar|[CI] Add CPU runner support to ssh-runner workflow (#47757)
+179a24360e|2026-08-03|Wang, Yi|Acc fix in xpu (#47500)
+339c18c08b|2026-08-03|Wang, Yi|update Dockerfile for xpu torch2.13 (#47502)
+af0993dda9|2026-08-03|kaixuanliu|Fix failing tests for axk1 and axk2 (#47727)
+7103946940|2026-08-03|kaixuanliu|Fix failing tests for granite_swa and granitemoe_swa (#47723)
+bd9509355c|2026-08-03|kaixuanliu|skip invalid test cases for inkling tests (#47493)
+f17195ebb1|2026-07-31|Cookie Monster|adding amd quark config class changes (#47322)
+67554d9a59|2026-07-30|Wang, Yi|extend tests/quantization/gptq/test_gptq.py::GPTQTestCUDA and tests/q… (#47166)
+560f36cc56|2026-07-30|jiqing-feng|🚨 Enable SDPA (and other attention backends) for T5 and propagate to the T5 family (#47014)
+23bcc79011|2026-07-29|Marc Sun|Compressed tensors fp8 (#47216)
+aac2512e06|2026-07-27|Tarek Ziade|CI: use transformers-ci daily workflow with OTEL (#47360)
+b6d5084fb4|2026-07-25|Anton Vlasjuk|Add AXK2 from SKT (#47528)
+ffec245bee|2026-07-25|kaixuanliu|Fix failing tests for mimo_v2_flash (#47284)
+4b57c08db2|2026-07-24|Arthur|Allow metal-flash-sdpa for OpenAIPrivacyFilter on MPS (#46740)
+e2102935ca|2026-07-23|kaixuanliu|Fix some failed test cases related with XPU Expectations (#47173)
+6168ead655|2026-07-23|kaixuanliu|add paged attention tests support for XPU (#47163)
+bb3ffb9703|2026-07-22|vbayanag|CPU can incur a slow path on non-contiguous magnitudes (#47351)
+6b72a98228|2026-07-22|kaixuanliu|Fix multi-device mxfp4 dequantization race in `_convert_moe_packed_tensors` (#47423)
+9f5638e53f|2026-07-22|kaixuanliu|fix failed test cases for qwen3_omni_moe model (#47449)
+ac884e7ced|2026-07-21|jiqing-feng|Fix shape mismatch in KyutaiSpeechToText `generate()` last window (#46952)
+c22f7f7fce|2026-07-21|jiqing-feng|Fix typo in `MusicgenForCausalLM.generate()` (#46974)
+8c22ce0b86|2026-07-20|Andrei Boldyrev|Fix recurrent-layer padding mask being skipped on continued forwards (chunked prefill, cache continuation) (#47087)
+166797962d|2026-07-20|Wang, Yi|Fix Aria checkpoint key conversion mapping (#47151)
+0248dfda88|2026-07-20|Wang, Yi|extend tests/models/qwen3_next/test_modeling_qwen3_next.py::Qwen3Next… (#47184)
+521f76a361|2026-07-17|jiqing-feng|Fix `BlockMask` crash in CTRL flex-attention generation (#46854)
+191c44a72b|2026-07-16|Tarek Ziade|Fix Daily CI reporting issues (#47364)
+7120f63339|2026-07-16|kaixuanliu|Fix model tests for tipsv2 (#47356)
+498d6e984e|2026-07-15|kaixuanliu|Resolve continuous batching XPU availability checks at runtime (#47185)
+fc7cf96750|2026-07-14|BADAOUI Abdennacer|Update AMD CI runner groups to amd-mi300 (#47307)
+63f32a8782|2026-07-11|BADAOUI Abdennacer|Switch AMD daily CI to mi300 runners (#47259)
+1f8daee0c8|2026-07-11|Yih-Dar|tests: reduce processor test memory usage by using tiny Hub checkpoints (#47213)
+bcccc3e78a|2026-07-09|Tarek Ziade|Make executorch exporter tests always use xnnpack backend (#47201)
+6c84a0f255|2026-07-08|Ilyas Moutawwakil|Add nCompass triton-moe experts integration + sonic-moe dep nudges
+e8cfae1dfb|2026-07-08|Wang, Yi|Extend continuous batching memory prediction test to XPU (#47159)
+6f5f5b4db9|2026-07-08|kaixuanliu|add XPU output expectations for minicpm3 tests (#47092)
+7a69c5139a|2026-07-08|kaixuanliu|Diffusion gemma: fix failed test cases (#47025)
+8e502a17df|2026-07-08|kaixuanliu|add XPU Expectation for cosmos3_omni tests (#46880)
+5204b4fe36|2026-07-06|kaixuanliu|fix mask return-type contract regression and add correctness guard for (#47019)
+9690fc48bb|2026-07-05|ydshieh|make_tiny_processor: add WordPiece support, skip .nemo files, strip tokenizer_file
+ba4c534738|2026-06-25|glegendre01|feat: build CI docker images for linux/arm64 (Graviton)
+dc5a497c18|2026-06-25|kaixuanliu|nemotron_asr_streaming: set _supports_flex_attn to False (#46878)
+22d9409110|2026-06-24|jiqing-feng|Fix BitNet packed-weight unpacking dtype (`F.linear` dtype mismatch) (#46808)
+6b1baa93c6|2026-06-24|jiqing-feng|Fix Evolla eager attention for the GQA text decoder (#46860)
+f007617ef2|2026-06-22|jiqing-feng|Fix flex_attention block mask creation when `get_seq_length` returns a tensor (#46802)
+d93502afe5|2026-06-21|Arthur Zucker|fix: use metal-flash-sdpa pr/4 revision + fallback for commit-hash kernel loading
+5e903d889a|2026-06-21|Arthur Zucker|feat: enable CB paged decode fast path for MPS hub kernels + sensible block_size default
+c2c1386088|2026-06-19|jiqing-feng|Lazily build the default kernel mapping to decouple `kernels` from normal transformers usage (#46681)
+a53a8d8a70|2026-06-19|Punya Modi|Fix regression in ProcessorMixin._load_tokenizer_from_pretrained for tokenizers at root (#46592)
+ad697ec123|2026-06-18|Michael Benayoun|Kernelize refactor (#46520)
+080ee4480e|2026-06-18|Steven Liu|[docs] metal flash attention (#46349)
+497d83c56a|2026-06-17|BADAOUI Abdennacer|Add some AITER kernel routing for ROCm (#46268)
+c97736b716|2026-06-16|Changyi Yang|Lfm2: also thread `seq_idx` through ShortConv.slow_forward (non-fast-path) (#46633)
+7164e7d32f|2026-06-15|ydshieh|Full: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 130
+d242bb790b|2026-06-15|kaixuanliu|skip invalid quant_cache test for nemotron_h (#46368)
+f221743d60|2026-06-14|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 130
+b40b88af48|2026-06-14|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+0ffa938b8c|2026-06-14|ydshieh|Full Run: Trigger Nvidia CI with torch 2.12 with CUDA 126
+53ed4f54cc|2026-06-13|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+fd5e6ae572|2026-06-13|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+4c5d4fd22b|2026-06-12|Arthur|Add minimax m3vl (#46600)
+f208766a65|2026-06-12|Arthur|Add minimax m3vl (#46600)
+e31443976b|2026-06-09|Wang, Yi|extend DeepseekV4FlashIntegrationTest to non-cuda device (#46517)
+e569f88860|2026-06-08|kaixuanliu|skip quant cache tests for deepseek v4 (#46362)
+81fd7ae4aa|2026-06-08|kaixuanliu|revisit history parallel beam search tests to avoid unnecessary fix (#46495)
+bfaf921610|2026-06-08|kaixuanliu|Fix tests: 'Cohere2MoeModel' object has no attribute 'hf_device_map' (#46337)
+11f5a0ecbb|2026-06-08|kaixuanliu|fix: convert to fp32 first when doing image resize (#46262)
+5d82aacc6a|2026-06-08|kaixuanliu|add XPU expectation for deepseek_ocr2 model tests (#46492)
+54b4108ca6|2026-06-08|kaixuanliu|Fix sapiens2 tests: add XPU device expectations (#46488)
+1170c9f2a5|2026-06-08|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+e679c7b03c|2026-06-08|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+cde906f33d|2026-06-08|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+ad1add3811|2026-06-08|ydshieh|Dummy: Trigger nvidia ci with torch 2.13 Nightly 2026-06-07 CUDA 126
+effde20942|2026-06-06|Wang, Yi|extend deepseek v4 test to xpu (#46366)
+f677e3a653|2026-06-05|MaciejBalaNV|Added cosmos3 model (#46146)
+dcf0c7c8c3|2026-06-05|kaixuanliu|fbgemm_fp8:Keep the current device aligned with the input tensor (#46403)
+b9d2bb4a44|2026-06-05|jiqing-feng|skip deepgemm test except cuda (#46090)
+e0aae61bf9|2026-06-04|Arthur|GGUF: uniform meta-time swap, no rename, bind kernels post-load
+b07d99be86|2026-06-04|kaixuanliu|fix qwen series VL model's model parallel bug (#46316)
+ccbcb1cfa9|2026-06-02|Arthur|GGUF: simplify quantizer plumbing and fix swap-plan rename bug
+fa6c8308e2|2026-06-02|Ilyas Moutawwakil|DeepGEMM BF16 + mixed FP8/FP4 + MegaMoE + refactor (#45634)
+db43983cf3|2026-06-02|Arthur Zucker|FIX CIS: refresh gemma3-1b text-only EXPECTED_TEXTS for cuda 8 + add cuda 10
+31637182fb|2026-06-03|SHIJIN ZHANG|Fix incorrect attribute mapping relationships in GLM MoE DSA Config (#46338)
+27cd71fe39|2026-03-30|badaoui|CI: trigger AMD mi325 model tests with empty HF cache
+7b87f64210|2026-06-01|kaixuanliu|Add Expectations for pipeline token classification tests (#46151)
+8d974fb674|2026-05-29|kaixuanliu|fix series of bugs for model parallel beam search (#46280)
+143835f30e|2026-05-29|Wang, Yi|add flash base test and fix the incorrect and crash issue during enab… (#46076)
+da78b36fa1|2026-05-28|kaixuanliu|add XPU Expectations for florence2 and lfm2_vl model test (#46275)
+08f13097eb|2026-05-28|kaixuanliu|Fix model parallel issue for altclip model and ChineseClip model (#45487)
+e120f7ea91|2026-05-28|kaixuanliu|Model parallel fix (#46230)
+bdca59aaa0|2026-05-28|Arthur|Enable kernels-community/metal-flash-sdpa on MPS (#45974)
+f336a53d1a|2026-05-28|Wang, Yi|find pytest launch error in torch 2.13.0.dev20260526 (#46252)
+a6cd3b4e22|2026-05-27|kaixuanliu|fix(hrm_text): Add XPU Expectations for tests (#46214)
+f39b5c8bfd|2026-05-27|kaixuanliu|Fix model parallel bugs for Gemma4 (#45817)
+212863bcb6|2026-05-27|kaixuanliu|Fix bnb 4bit/8bit quantization drop chunked tensors bug (#46210)
+710742f1ee|2026-05-26|kaixuanliu|fix model parallel device mismatch issue in `create_bidirectional_mask` (#46221)
+90e3c4fa72|2026-05-26|kaixuanliu|Fix a regression in encoder-decoder generation cache initialization (#46111)
+6db6fdb906|2026-05-26|BADAOUI Abdennacer|[AMD CI] revert AMD mi325 hf-workflows ref from SHA back to @main (#46213)
+08692e3c31|2026-05-26|Wang, Yi|update xpu expectation for falcon mamba (#46086)
+7f2c8c904f|2026-05-25|Wang, Yi|Fix caching allocator warmup byte estimation for EP model loading (#46149)
+f4c5ae11c7|2026-05-20|jiqing-feng|Fix torchao behavior for xpu (#46096)
+9ba8e8585b|2026-05-19|Ferdinand Mom|FSDP + TP & native save/load distributed (#45028)
+38a8b55f22|2026-05-19|Maksym Lypivskyi|Parakeet tdt (#44171)
+26f3ba70cb|2026-05-18|Ilyas Moutawwakil|use grouped finegrained fp8 for grouped linear
+1a820f9f33|2026-05-18|Arthur|GGUF: GgufExperts matches MixtralExperts layout — merge converter just works
+461d42880e|2026-05-18|kaixuanliu|hy_v3: add XPU expectations (#45858)
+f9873957b2|2026-05-18|kaixuanliu|exaone4_5: add XPU expectations (#45890)
+f141587eda|2026-05-18|kaixuanliu|hyperclovax: add XPU Expectations for CI test (#45926)
+bbb34dbaad|2026-05-18|Arthur|GGUF: route MoE experts through the WeightConverter API too
+f403463bd3|2026-05-18|kaixuanliu|fix model parallel issues for deimv2 (#45843)
+a23cae8c00|2026-05-18|Arthur|GGUF: target-aware GGUFDequantize drops the dense-Linear byte-copy
+5635106ab9|2026-05-18|Arthur|GGUF cleanup — align with the FP8 quantizer pattern
+69d0f9773d|2026-05-18|Arthur|Add GgufLinear: inference-time GGUF matmul on Apple Silicon
+47ef90061a|2026-05-18|Arthur|GGUF: drop `gguf_linear=True`, route everything through quantization_config
+65506d6c0f|2026-05-18|Arthur|modeling_flash_attention_utils: varlen fallback when flash_attn_func is None
+421c645780|2026-05-18|Arthur|Clean: drop accidentally-committed worktrees, benches, CSV, auxiliary tests
+4eb0c3fdf7|2026-05-17|Arthur|GGUF: stop reverse-permuting Q/K for Qwen2/3-MoE — fixes garbage output
+dbd5871d7f|2026-05-17|Arthur|sdpa_paged: use kv_paged_write_f32 when available
+7b0c87d0f5|2026-05-17|Arthur|Wire MPS paged-decode kernel into CB attention path
+f36a394cb4|2026-05-17|Arthur|Strip the unused fusion helpers and ops
+3643e833c6|2026-05-14|Arthur|Revert cu_seqlens synthesis in _flash_attention_forward
+59c5089708|2026-05-14|Arthur|Enable kernels-community/metal-flash-sdpa on MPS via generate_batch
+81cfb35d72|2026-05-15|Arthur|Add kv_update_decode_f32: single-kernel KV cache write
+28aee553e9|2026-05-15|Arthur|Add fused RMSNorm kernel hook + fake-tensor registrations
+de484dbef2|2026-05-15|Arthur|Wire gguf_moe_decode_f32 single-op MoE block
+d32853afc9|2026-05-15|Arthur|Q/K byte-permute + QKV multi-matvec op + trim MoE wrapper
+18e63b0f5f|2026-05-15|Arthur|GGUF MoE: cache op refs on GgufLinear/GgufQwen2MoeExperts at swap time
+6dd8d5391d|2026-05-15|Arthur|GGUF MoE: route gguf_bmm through mul_mat_id_<fmt>_f32 (23× over bmm)
+69ffb5bf5a|2026-05-14|Arthur|GGUF MoE: batched-bmm forward via ExpertsInterface (gguf_bmm/gguf_grouped_mm)
+734c04c3c7|2026-05-14|Arthur|GgufLinear / GgufQwen2MoeExperts: Q5_0/Q5_1 + serialization round-trip
+cb6ba16981|2026-05-14|Arthur|Add GgufQwen2MoeExperts: quantized fused-expert MoE module
+7db6fbe77c|2026-05-14|Arthur|Add GgufLinear: inference-time Linear→Q4_x matmul via Metal kernels
+b4fb5d7180|2026-05-14|Arthur|Point Metal kernel repo to ArthurZ/gguf-dequant until transfer to kernels-community
+9fc9687b5e|2026-05-14|Arthur|serve: auto-select metal-flash-sdpa attention on MPS
+be73645ec2|2026-05-14|Arthur|GGUF: optional Metal dequant fast path via kernels-community/gguf-dequant
+51f9e6d3d5|2026-05-14|Adrien|chore(ci): replace hardcoded maintainer allowlists with team membership check
+fbd11e854d|2026-05-14|Adrien|fix(ci): remove template injection on pull_request_target workflows (#45956)
+0cd7bce4a2|2026-05-14|Arthur|Fix Gemma2/3 GGUF rename rules + drop GGUF runtime-aux tensors
+ec2f319807|2026-05-13|Arthur|Restore gpt_oss rope_scaling reconstruction + minimax_m2 scoring_func mapping; minor GGUFQuantizedTensor perf
+0b23297fe3|2026-05-13|Arthur|Fix MPS dequant + Qwen biases; further consolidate T5 FFN
+0d34e1ab43|2026-05-12|BADAOUI Abdennacer|[CI] AMD docker: bump to ROCm 7.2.2 / PyTorch 2.10 + prebuilt FA wheel (#45913)
+1341c9256b|2026-05-11|Abdennacer-Badaoui|[CI] AMD docker test: restore DockerHub login
+d8551b8def|2026-05-11|Abdennacer-Badaoui|[CI] AMD docker: bump base to rocm7.2.2/pytorch2.10, use pre-built FA wheel
+b75feb2af6|2026-05-11|kaixuanliu|fix(minicpmv4_6): skip invalid failing tests (#45836)
+381032b7e0|2026-05-08|kaixuanliu|fix(rf_detr): fix failing tests (#45845)
+4f076084e7|2026-05-08|kaixuanliu|fix(granite4_vision): auto-fix failing tests (#45844)
+ebac5e520c|2026-05-07|jiqing-feng|Fix `kernelize()` crash for gpt_oss: missing `@use_kernel_func_from_hub` on `apply_rotary_pos_emb` (#45799)
+4119dd0859|2026-05-07|Abdennacer-Badaoui|test(qwen2_5_vl, qwen2_5_omni): lazy-load shared 7B model to fix CircleCI worker crash
+4cfbfc6c55|2026-05-07|Abdennacer-Badaoui|test(qwen2_5_vl, qwen2_5_omni): share 7B model across integration tests + add hang diagnostics
+10f539713b|2026-05-07|kaixuanliu|Fix shared config mutation issue in flash_attn_from_config (#45678)
+81fe4f167d|2026-05-07|StevenBucaille|Add RF-DETR (#36895)
+0e1db240c8|2026-05-05|Abdennacer-Badaoui|CI: trigger AMD mi325 model tests for Qwen2.5-VL and Qwen2.5-Omni only
+2871cafffb|2026-05-05|artem-spector|Add Granite 4.1 Vision (granite4_vision) (#45597)
+df2f2b5399|2026-05-05|kaixuanliu|Gemma4: fix failed test cases (#45568)
+b6fb4ec0f2|2026-05-02|Arthur|Add DeepSeek V4 (#45643)
+eed95d8c44|2026-05-01|vai-minzhou|[nemotron_h] respect _no_reinit flag on dt_bias and out_proj.weight (#45591)
+d1969ba57f|2026-04-29|Wang, Yi|Llama3 video fix (#45040)
+9120f5e485|2026-04-29|kaixuanliu|fix failed test cases for blt model (#45596)
+f4fc6d0138|2026-04-28|kaixuanliu|fix padding side issue for fast_vlm tests (#45592)
+5d7ff4393a|2026-04-28|kaixuanliu|Fix `x_clip`: 8 failed test cases (#45394)
+bbb51c83c1|2026-04-27|maxsloef-goodfire|🔴🔴🔴 fix: skip `clean_up_tokenization` for BPE tokenizers in `PreTrainedTokenizerFast` (#44915)
+51e5243681|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1 and cuda 13
+6c17015e4b|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1 and cuda 13
+a8fd706798|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1 and cuda 13
+844cd49bb0|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1
+39b1b960e1|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1
+a559fa89e0|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1
+eb23a2c4df|2026-04-24|ydshieh|trigger nvidia ci with torch 2.12 RC 1
+356dec1244|2026-04-24|Arthur|Add Multi-Token Prediction (MTP) inference support
+03238980c9|2026-04-23|Vasiliy Kuznetsov|fix transformers + torchao nvfp4 serialization (#45573)
+8e64e5334f|2026-04-23|BADAOUI Abdennacer|[AMD CI] Fix expectations for Gemma3n (#45602)
+b00b7c0869|2026-04-23|jiqing-feng|Update torchao usage for XPU and CPU (#45560)
+e737fb8671|2026-04-22|Wang, Yi|add expert parallelism for gemma-4-26B-A4B-it (#45279)
+85099df959|2026-04-21|Liang Lv|Fix: propagate quantization_config to text sub-config for composite models in AutoModelForCausalLM (#45494)
+296ecdf5b8|2026-04-21|Guillaume LEGENDRE|Rename NVIDIA-SMI step to SMI and update command
+67fb8bb369|2026-04-21|BADAOUI Abdennacer|Fix AMD CI: rebuild torchvision with libjpeg + refresh expectations (#45533)
+ce77bc37dd|2026-04-20|jiqing-feng|Fix CSM `TextToAudioPipeline` missing `<bos>` token (#45525)
+e727d4e04f|2026-04-20|Abdennacer Badaoui|CI: build AMD docker image to test torchvision build with libjpeg
+3a06b42d10|2026-04-20|Wang, Yi|xpu output align with cuda in test case (#45526)
+a29df2d916|2026-04-17|Pauline Bailly-Masson|revert sha commit pointing to main for transformers_amd_ci_  workflows (#45495)
+aea39f0935|2026-04-15|Arthur Zucker|tp loading: use dist.scatter for sharded redistribute
+e61e4ee842|2026-04-15|kaixuanliu|fix(clipseg): fix 2 failing tests (#45403)
+168c5b6897|2026-04-15|kaixuanliu|avoid wrap 4bit-quantized model into DP (#45407)
+7ca7911bc5|2026-04-14|Ferdinand Mom|MoE expert parallelism + sequence parallelism (#45408)
+87a69a3fa7|2026-04-13|BADAOUI Abdennacer|[AMD CI] Fix torch.compile/export failures on AMD CI due to untraceable set.__contains__  (#45282)
+e07692b3a8|2026-04-10|kaixuanliu|`cohere_asr`: fix device issue for `test_model_parallel_beam_search` (#45214)
+4fd862fca5|2026-04-10|kaixuanliu|fix bug for videomt model device mismatch (#45204)
+d1cca99836|2026-04-10|kaixuanliu|musicflamingo: add test support for Intel XPU device (#45212)
+020ace7625|2026-04-10|kaixuanliu|nomic_bert: make the test suitable for general device. (#45209)
+f6ff4ed874|2026-04-10|kaixuanliu|Skip invalid flash-attn tests for `pi0` model (#45011)
+83c3672b70|2026-04-09|jiqing-feng|Fix `Wav2Vec2Config.vocab_size` type to allow `None` (#45108)
+3170e36933|2026-04-09|Bruno Alvisio|Add THD support in ESM (#44145)
+23c562c203|2026-04-08|Wang, Yi|Add MoE to Gemma4 TP plan (#45219)
+380e3cc5d5|2026-04-09|jiqing-feng|Fix `text-to-speech` pipeline crash when generation config contains `None` values (#45107)
+7f6cc4b3c5|2026-04-08|Wang, Yi|Add MoE to Gemma4 TP plan (#45219)
+52cb0653b4|2026-04-07|BADAOUI Abdennacer|[AMD CI] Fix Qwen2 expectations (#45284)
+499ef1d7b8|2026-04-04|Yih-Dar|Nvidia CI with `torch 2.11` (#45243)
+abc417a4b6|2026-04-02|Pauline Bailly-Masson|🔒 Pin GitHub Actions to commit SHAs (#45180)
+6abd9725ee|2026-04-01|kaixuanliu|fix bug for janus model image generation (#45044)
+66958ae60e|2026-03-31|kaixuanliu|Fix tests for `janus` model (#44739)
+081ff38ae6|2026-03-30|badaoui|CI: trigger AMD mi325 model tests with empty HF cache for important models
+ecdf95c66c|2026-03-28|Hyungkeun Park|fix: add identity reverse_op to dequantize ops for save_pretrained (#44983)
+ce4a791c52|2026-03-27|jiqing-feng|Fix llama4 bnb mode (#44588)
+9cd278715c|2026-03-27|Wang, Yi|fix tests/quantization/fp_quant_integration/test_fp_quant.py::FPQuant… (#44644)
+0efcf1b069|2026-03-27|Wang, Yi|Avoid `Image.open` failure (#44645)
+b94fee0493|2026-03-24|BADAOUI Abdennacer|[AMD CI] Gemma3/Gemma3n Expectations (#44972)
+62c46ce2ff|2026-03-20|Wang, Yi|enable tp for benchmark (#43750)
+3bf92002f8|2026-03-18|kaixuanliu|fix bug embedding_size mismatch with hidden_size in electra model test (#44657)
+af93d3841a|2026-03-17|BADAOUI Abdennacer|[AMD CI] Fix test failures across important models  (#44632)
+bfe00b41eb|2026-03-16|Marc Sun|Bump torchao >=0.15 and fix quantization CI (#44604)
+66dd6a3225|2026-03-16|kaixuanliu|Fix bug and add XPU Expectations for qwen2 and jamba tests (#44733)
+1af62a6046|2026-03-16|kaixuanliu|Add XPU Expectations for vibe voice acoustic tokenizer tests (#44428)
+c0fe6164d0|2026-03-14|Yih-Dar|Update Nvidia CI docker file to use torch 2.10 (#44712)
+f2f7c89413|2026-03-14|jiqing-feng|Fix AWQ tests for GPTQModel migration (#44654)
+0e3be3878d|2026-03-10|kaixuanliu|add XPU Expectations for `higgs_audio_v2` tests (#44482)
+ce7efd8f19|2026-03-09|BADAOUI Abdennacer|Fix AMD Docker image build timeout by pinning Flash Attention commit (#44546)
+1cdae08e16|2026-03-09|jiqing-feng|fix pin_memory for contiguous batching (#44455)
+b8d6b845d1|2026-03-09|Peter St. John|Fix and re-enable extra_state tests (#43510)
+03d0496893|2026-03-06|kaixuanliu|fix model parallelism bug for eurobert model (#44490)
+5c31e940e3|2026-03-05|kaixuanliu|skip 1 invalid test case for higgs_audio_v2 (#44350)
+fa7f4b68df|2026-03-04|kaixuanliu|update the expected output for qwen2_5_vl w/ pytorch 2.10 XPU (#44426)
+f6bd5abb81|2026-03-03|BADAOUI Abdennacer|[AMD CI] Add missing timm dependency to ROCm Docker image (#44389)
+dcd3d720aa|2026-03-02|kaixuanliu|skip 2 invalid test cases for voxtral_realtime model (#44321)
+9dbc535644|2026-03-02|kaixuanliu|add expectations for xpu for olmo_hybrid model (#44353)
+9dd90763cd|2026-02-27|Mohamed Mekkouri|[Quantization] Add metal quantization for MPS devices! (#43934)
+8e26f7e94b|2026-02-27|kaixuanliu|Update expected output for Jais2 model tests (#43910)
+710cfdb0af|2026-02-27|kaixuanliu|Fix failed test case for exaone_moe model (#43938)
+add6461040|2026-02-27|kaixuanliu|update glm image model expected out for tests (#43907)
+69fd225a38|2026-02-24|jiqing-feng|Enable mxfp4 model on CPU (#43512)
+a6ef2a6f35|2026-02-19|jiqing-feng|Fix UMT5EncoderModel embedding weights not being tied after loading (#43880)
+3a87a7a5ea|2026-02-12|kaixuanliu|add openAI style `image_url` content support in `apply_chat_template` (#43786)
+ac6cba6687|2026-02-11|kaixuanliu|Ernie4 5 vl moe (#43755)
+6d86e9a318|2026-02-10|Wang, Yi|fix fbgemm fp8 multi-device load failure. (#43581)
+b33235e3c0|2026-02-10|Wang, Yi|fix the error of tests/quantization/fbgemm_fp8/test_fbgemm_fp8.py::Fb… (#43547)
+3b4a064d4e|2026-02-09|kaixuanliu|delete unnecessary code to make moe compatible to full graph compile (#43855)
+161c43032b|2026-02-09|Wang, Yi|fix gptoss crash in tp (#43853)
+e0cb4d18ce|2026-02-09|kaixuanliu|add `do_sample=False` to qwen2_5_vl model tests to stablize the output (#43728)
+35b85bd579|2026-02-05|kaixuanliu|stablize the expect output for eomt_dinov3 model test (#43758)
+239c3d6c27|2026-02-05|kaixuanliu|add use_deterministic to guarantee the consistency for youtu-llm model (#43759)
+71956a81e3|2026-02-03|kaixuanliu|Llava onevision: output align for tests and add `image_sizes` input param (#43678)
+dab8734f27|2026-02-03|Wang, Yi|fix gptoss tp crash (#43695)
+bdc583d4db|2026-02-03|jiqing-feng|Remove `num_frames` in ASR pipeline (#43546)
+683c3e9f3e|2026-02-03|Yao Matrix|remove ipex and ccl for xpu and cpu (#42852)
+07aed9d728|2026-02-02|BADAOUI Abdennacer|Fix t5 failures (#43374)
+010b9f1e64|2026-02-02|Yi Liu|Fix FP8Expert for Qwen (#43670)
+8fce0a18de|2026-02-02|Yi Liu|Fix `FP8Expert` for DeepSeek R1 (#43616)
+172216339f|2026-01-31|Wang, Yi|[Benchmark] Minor fix for benchmark: kernel is not correctly called (#43428)
+16eca6b5d2|2026-01-31|kaixuanliu|add XPU expected output for MixedInt8GPT2Test (#43615)
+e23f92b308|2026-01-30|kaixuanliu|add contiguous operation for diffllama model for xpu to enable compile mode. (#43614)
+12bed8f5a5|2026-01-30|kaixuanliu|add xpu expectation for lw_detr model (#43339)
+26c671381c|2026-01-30|kaixuanliu|minimax_m2: fix failed test case for XPU (#43324)
+071e178be1|2026-01-29|jiqing-feng|enable cpu paged cache (#42869)
+e4029086bc|2026-01-29|Wang, Yi|remove FbgemmFp8LinearTest (#43545)
+0fd79993ed|2026-01-29|BADAOUI Abdennacer|[CI][AMD] Fix Pipeline CI  (#43178)
+4610e81c27|2026-01-29|BADAOUI Abdennacer|Improve GPU monitoring: switch to multiprocessing and use amdsmi for AMD GPUs (#43552)
+2d5a6d03c8|2026-01-27|Wang, Yi|fix `ShieldGemma2IntegrationTest::test_model` (#43343)
+461cfb14b8|2026-01-27|Wang, Yi|Update `SamHQModelIntegrationTest::test_inference_mask_generation_batched_points_batched_images` for `XPU` (#43511)
+760946c7fa|2026-01-26|kaixuanliu|handle 1D position_ids for modeling_flash_attention_utils as well (#43403)
+9ed801f3ef|2026-01-20|kaixuanliu|skip some unsupported tests for glm_image model  (#43341)
+ca99469eb1|2026-01-19|kaixuanliu|fix failed unit test for glm_moe_lite model (#43346)
+77146cc908|2026-01-14|Wang, Yi|fix crash in when running FSDP2+TP (#43226)
+3ef2e3ba49|2026-01-13|Yao Matrix|Make benchmark-v2 to be device agnostic, to support more torch built-in devices like xpu (#43153)
+c8bc4dea4c|2026-01-08|Yoni Gozlan|Support `auto_doctring` in Processors (#42101)
+457048fbfd|2026-01-08|Wang, Yi|fix failure of llava/pixtral (#42985)
+c154b0218a|2026-01-06|BADAOUI Abdennacer|[CI] Fixing some AMD failures (#42879)
+37cd3240ac|2026-01-05|Wang, Yi|skip test_sdpa_can_dispatch_on_flash in tests/models/pe_audio/test_mo… (#43014)
+24502729d5|2026-01-05|jiqing-feng|Update cpu torchao usage (#42992)
+314a451546|2026-01-05|Wang, Yi|fix TP issue within the device mesh (Tensor Parallel group) (#43105)
+1b280f998a|2025-12-22|kaixuanliu|fix device dismatch issue for pe_audio_video model parallelism (#42917)
+789226c1af|2025-12-19|kaixuanliu|fix error: 'BlockMask' object has no attribute 'dtype' for lasr model (#42802)
+f404f150aa|2025-12-18|jiqing-feng|Remove ipex/ccl in CPU training doc (#42866)
+24b311eead|2025-12-16|Wang, Yi|fix FastSpeech2ConformerTokenizer crash in tokenize (#42888)
+f0d9cd1ff6|2025-12-15|Sai-Suraj-27|Fixes 2 failing tests from AMD CI (#42777)
+66623a1fd6|2025-12-15|jiqing-feng|Fix speccht5_tts pipeline (#42830)
+aa495f62de|2025-12-12|Rémi Ouazan|Fixes for the failures of AMD CI (#42718)
+c24b51dd78|2025-12-12|jiqing-feng|Fix xpu output check for Ministral3 tests (#42761)
+86644be479|2025-12-11|Mohamed Mekkouri|[Quantization] FBgemm FP8 for XPU (#42773)
+8ebfd84fa7|2025-12-11|Qubitium-ModelCloud|Fully deprecate AutoGPTQ and AutoAWQ for GPT-QModel (#41567)
+2e29a9a664|2025-12-10|Xin He|Ensure e_score_correction_bias dtype of DeepSeek-V3/R1 is FP32 (#42580)
+28906c3c25|2025-12-05|jiqing-feng|Compress (#42643)
+2e93004ae0|2025-12-03|Yao Matrix|extend FA2 and other cases to XPU,  (#42536)
+bc7a268fed|2025-12-02|Marc Sun|Fix fp8 + some enhancement (#42455)
+6316a9e176|2025-12-01|Ferdinand Mom|Fix MoE for V5 (#42456)
+6587d77ffc|2025-11-28|kaixuanliu|add rotary kernel support to Qwen3 model (#41147)
+98fc2a2258|2025-11-28|Wang, Yi|add require_deterministic_for_xpu to make the case pass in xpu (#42439)
+5dcda1b939|2025-11-28|Wang, Yi|extend CwmIntegrationTest to xpu (#42314)
+603eb77a12|2025-11-28|BADAOUI Abdennacer|Fix T5 tests: use generation_config for generation parameters (#42419)
+dc7364824d|2025-11-27|Anton Vlasjuk|[`FA`] Cleanup loading logic (#41427)
+1e88656f57|2025-11-26|Arthur|ship moshi converter
+122a6a3a01|2025-11-24|kaixuanliu|fix bug when gemma3n model run on multiple device (#42303)
+f2738ee375|2025-11-21|Wang, Yi|fix tests/models/xcodec/test_modeling_xcodec.py::XcodecIntegrationTest (#42272)
+6ccacf3ab9|2025-11-19|Wang, Yi|[testing] fix some cases in xpu (#42273)
+67302b043e|2025-11-18|Marc Sun|Fix bnb for the weights refactor (#42043)
+8637f6e7ae|2025-11-17|kaixuanliu|calls `AttentionMaskConverter._unmask_unattended` for xpu device before (#42230)
+c0678c81b9|2025-11-14|Rémi Ouazan|New docker from AMD (#42208)
+6f6095e0cf|2025-11-13|Arthur|Refactor weight loading (#41580)
+f9e668abf3|2025-11-12|jiqing-feng|update torchao doc (#42139)
+58a3f8caac|2025-11-12|Wang, Yi|fix test failure of speculative_generation on xpu (#42052)
+563f2ffb21|2025-11-12|Wang, Yi|fix failure of tests/models/shieldgemma2/test_modeling_shieldgemma2.p… (#42022)
+6f479d5d75|2025-11-12|Wang, Yi|extend test_beam_search_early_stop_heuristic case to other device (#42078)
+d012f34e0d|2025-11-12|Wang, Yi|add xpu to valid hardware for torch.compile (#42079)
+dba6aeb1e3|2025-11-10|Yao Matrix|fix continuous batching issues, extend ut cases to xpu (#41830)
+370fc65ee5|2025-11-08|Wang, Yi|add xpu support in test_modeling_janus.py::JanusIntegrationTest::test… (#41986)
+bc8b0b0541|2025-11-06|Yao Matrix|fix tensor device placement issue of 2 UT cases (#41921)
+561233cabf|2025-11-05|Yih-Dar|Change trigger time for AMD CI (#42034)
+36b640562b|2025-11-05|Yao Matrix|extend fp_quant cases to xpu (#41833)
+3c4cdd549d|2025-11-05|Yih-Dar|fix `deeepspeed` in AMD docker file (#42025)
+da7dc100ac|2025-11-04|Arthur|ship validated ones
+dd8f231495|2025-11-04|kaixuanliu|fix 3 failed test cases for video_llama_3 model on Intel XPU (#41931)
+80305364e2|2025-11-03|Rémi Ouazan|Move the Mi355 to regular docker (#41989)
+6fb6d3c0fb|2025-10-31|Yao Matrix|make recurrent_gemma and voxtral cases pass on xpu (#41958)
+90d1b67db1|2025-10-31|Yao Matrix|fix prepare_config_and_inputs_for_common bug in llava test (#41942)
+e7e7eca06b|2025-10-30|Yao Matrix|fix some ut failures on XPU w/ torch 2.9 (#41941)
+22145750da|2025-10-30|Arthur|ship most fixes
+76fc50a152|2025-10-29|Jitesh Gupta|Cache latest pytorch amd image locally on mi325 CI runner cluster (#41926)
+a43b36cf80|2025-10-29|Yao Matrix|fix some ut failures on XPU w/ torch 2.9 (#41923)
+e6142ad8d2|2025-10-29|fan-amd|Add 6 huggingface notebooks on AMD dev cloud (#41883)
+2f9e3ae7f5|2025-10-28|Yao Matrix|make lfm2_moe integration test pass on XPU (#41796)
+77e8b9f8df|2025-06-06|Victor|Adds Universal Intelligence to awesome transformers documentation
+8c291846f5|2025-10-24|Yao Matrix|extend 2 blip2 and falcon_h1 test cases to xpu (#41825)
+beb71b7575|2025-10-24|Yao Matrix|extend 2 trainer test cases to xpu (#41829)
+82451cbb30|2025-10-24|Yao Matrix|extend bitnet cases to xpu, all 8 cases pass (#41831)
+3b6ddbcb88|2025-10-23|Yao Matrix|make apollo test case pass (#41805)
+ff04520266|2025-10-23|Rémi Ouazan|Bump AMD docker (#41792)
+4e50b8459d|2025-10-21|Yao Matrix|upgrade xpu docker file to torch 2.8 (#41551)
+9aab965b1e|2025-10-20|Pablo Montalvo|Add vision contribution guide (#41456)
+9d4ee18e25|2025-10-20|pagezyhf|[doc] remove broken notebooks on AMD Dev Cloud (#41743)
+143acfe2ce|2025-10-16|jiqing-feng|fix check inputs for text2text pipeline (#41556)
+e89cef6625|2025-10-15|Wang, Yi|fix some case failures lead by "`torch.compile` recompiled part of th… (#41558)
+ae6f6cc3e0|2025-10-14|Mohamed Mekkouri|Revert "add rmsnorm kernels support for Intel XPU" (#41579)
+fd787c5f6d|2025-10-14|kaixuanliu|add rmsnorm kernels support for Intel XPU (#41563)
+41e763decd|2025-10-13|fan-amd|Add AMD developer cloud support (#41126)
+f4487ec521|2025-10-10|Yao Matrix|fix gemma3n case failure (#41426)
+589fc29c9d|2025-10-09|Yao Matrix|enhance patched_tearDown to support python 3.11+ (#41429)
+b9be8a8775|2025-10-08|Yao Matrix|enable some falcon-mamba uts on xpu (#41428)
+82ffeb28ad|2025-10-08|ErfanBaghaei|Add Top-H decoding (entropy-bounded truncation) as a LogitsWarper for text generation (#40837)
+b13ee63b5a|2025-10-08|Yao Matrix|enable new model uts to xpu and fix some failures on xpu (#41386)
+73f8c4b8ad|2025-10-06|Yao Matrix|fix asr ut failures (#41332)
+11e4b5e5ee|2025-10-06|Yao Matrix|make some ut cases pass on xpu w/ latest torch (#41337)
+2ccc6cae21|2025-10-03|Arthur|v4.57.0 Branch (#41310)
+639ad8ccd9|2025-10-02|Luc Georges|feat: use `aws-highcpu-32-priv` for amd docker img build (#41285)
+7938e91faa|2025-10-02|Arthur|MoE + vllm = 😻  (#40132)
+55d63e86ea|2025-10-02|Yao Matrix|fix asr pipeline ut failures (#41275)
+bcec3e2175|2025-10-01|Yao Matrix|fix TrainerIntegrationDeepSpeed UT failures (#41236)
+2a596f5b2f|2025-09-30|Peter St. John|[ESM] add accepts_loss_kwargs=False to EsmPreTrainedModel (#41006)
+399c589dfa|2025-09-29|Ákos Hadnagy|Separate docker images for Nvidia and AMD in benchmarking (#41119)
+bcc0dae77c|2025-09-29|Yao Matrix|enable flex attention ut cases on XPU (#40989)
+2dcb20dcec|2025-09-29|Guillaume LEGENDRE|CI Runners - move amd runners mi355 and 325 to runner group (#41193)
+50d2448a1a|2025-09-26|Rémi Ouazan|Enable fa in amd docker (#41069)
+1dd22a234c|2025-09-25|Yao Matrix|extend gemma3n integration ut cases on XPU (#41071)
+577fa6f167|2025-09-23|Wang, Yi|fix crash when using chat to send 2+ request to gptoss (#40536)
+26b65fb516|2025-09-17|jiqing-feng|Intel CPU dockerfile (#40806)
+7d57b31e16|2025-09-11|Yuanyuan Chen|Remove use_ipex option from Trainer (#40784)
+e5ecb03c92|2025-09-11|Yuan Wu|Fix the issue that csm model cannot work with pipeline mode. (#39349)
+3340ccbd40|2025-09-10|jiqing-feng|Fix gpt-oss router_indices in EP (#40545)
+c58d7d7a52|2025-09-03|jiqing-feng|fix pipeline dtype (#40638)
+ad6b8982a4|2025-09-05|Po-Han Huang (NVIDIA)|Fix broken Llama4 accuracy in MoE part (#40609)
+519c2524af|2025-09-05|Po-Han Huang (NVIDIA)|Fix broken Llama4 accuracy in MoE part (#40609)
+f2416b4fd2|2025-09-03|jiqing-feng|fix pipeline dtype (#40638)
+8c60a7c385|2025-09-02|Ákos Hadnagy|Add collated reports job to Nvidia CI (#40470)
+7510f4a3c0|2025-09-02|ydshieh|trigger run-collated-reports-nvidia-ci
+514b3e81b7|2025-09-01|Rémi Ouazan|Multiple fixes to FA tests in AMD (#40498)
+b3655507bb|2025-09-01|Rémi Ouazan|Pin torchcodec to 0.5 in AMD docker (#40598)
+1067577ad2|2025-08-29|jiqing-feng|fix gpt-oss out shape (#40535)
+74a24217f5|2025-08-29|André R.|Add bfloat16 support detection for MPS in is_torch_bf16_gpu_available() (#40458)
+f9b9a5e884|2025-08-28|jiqing-feng|Update quantization overview for XPU (#40331)
+c9ff166718|2025-08-28|Rémi Ouazan|Various AMD expectations (#40510)
+3f928e9ed8|2025-08-27|Ákos Hadnagy|Merge branch 'main' into collated-reports-nvidia-ci
+3c343c6601|2025-08-27|ivarflakstad|[Whisper] Add rocm expected results to certain tests (#40482)
+ae8d9c100e|2025-08-26|Akos Hadnagy|Add collated reports job to Nvidia CI
+74ad608a2b|2025-08-26|Yih-Dar|Not to shock AMD team by the cancelled workflow run notification ❤️ 💖 (#40467)
+b8184b7ce9|2025-08-26|Rémi Ouazan|Make cache_config not mandatory (#40316)
+32fcc24667|2025-08-26|Yao Matrix|rename get_cuda_warm_up_factor to get_accelerator_warm_up_factor (#40363)
+8ce633cc75|2025-08-25|Ákos Hadnagy|InternVL MI325 test expectations (#40387)
+a0a37b3250|2025-08-25|jiqing-feng|Gpt oss optim (#40304)
+7c1169e21f|2025-08-21|Yao Matrix|[4/N]more docs to device agnostic (#40355)
+7f38068ae0|2025-08-21|Ákos Hadnagy|Qwen2.5-VL test fixes for ROCm (#40308)
+1054494dd6|2025-08-20|ivarflakstad|Update notification service amd_daily_ci_workflows definition (#40314)
+0f9c9088d0|2025-08-19|Yao Matrix|[3/3] make docs device agnostic, all en docs for existing models done  (#40298)
+eaa48c81e9|2025-08-19|Yao Matrix|make model docs device agnostic (2) (#40256)
+42fe769928|2025-08-19|Ákos Hadnagy|SmolVLM test fixes (#40275)
+4c017465bd|2025-08-19|Ákos Hadnagy|Adjust ROCm test output expectations (#40279)
+e472efb9ac|2025-08-18|Ákos Hadnagy|Fix benchmark workflow (#40254)
+2bcf9f6c7e|2025-08-18|Rémi Ouazan|Fixes for EncoderDecoderCache (#40008)
+f417a1aad4|2025-08-18|Peter St. John|remove transpose_for_scores call in ESM-2 (#40210)
+2fe43376cd|2025-08-18|ivarflakstad|AMD scheduled CI ref env file (#40243)
+eb2f9da096|2025-08-18|Luo Xiaochuan|fix error vocab_size at Qwen2_5_VLForConditionalGeneration loss_function (#40130)
+cc9997878a|2025-08-14|Yao Matrix|make model doc device agnostic (#40143)
+e446372f76|2025-08-14|Guillaume LEGENDRE|Create self-scheduled-amd-mi355-caller.yml (#40134)
+4668ef1459|2025-08-12|ivarflakstad|Update notification service MI325 (#40078)
+2b7c04f91f|2025-08-08|Ivar Flakstad|Add amd runners to run-slow command
+bf1bd6ac1f|2025-08-07|Yuan Wu|Fix int4 quantized model cannot work with cpu (#39724)
+597ed1a11d|2025-08-07|Rémi Ouazan|Various test fixes for AMD (#39978)
+db8db5f90d|2025-08-07|Ivar Flakstad|Merge branch 'main' into build_ci_docker_image_amd1
+2593932f10|2025-08-07|Rémi Ouazan|Gemma3 fixes (#39960)
+7c38d8fc23|2025-08-05|Arthur|Add GPT OSS model from OpenAI  (#39923)
+392be3b282|2025-08-05|Yao Matrix|fix test_working_of_tp failure of accelerate ut (#39828)
+fa6eee9ced|2025-08-01|Ákos Hadnagy|Merge pull request #43 from huggingface/rocm-kernels-support
+7e540fc35e|2025-08-01|Akos Hadnagy|Use ROCm kernels from HUB
+bb2ac66453|2025-07-30|Yao Matrix|fix chameleonvision UT failure (#39646)
+8ab21be570|2025-07-30|jiqing-feng|enable static cache on vision encoder decoder (#39773)
+8db4d79161|2025-07-29|jiqing-feng|Enable xpu allocator on caching_allocator_warmup (#39654)
+ce96db4684|2025-07-29|Ivar Flakstad|Merge branch 'main' into build_ci_docker_image_amd1
+65df73aa88|2025-07-29|ivarflakstad|AMD disable torchcodec (#39757)
+f3598a95c7|2025-07-29|Yao Matrix|extend more trainer test cases to XPU, all pass (#39652)
+14adcbd937|2025-07-28|Rémi Ouazan|Fix AMD dockerfile for audio models (#39669)
+6638b3642d|2025-07-28|Wang, Yi|xpu optimization for generation case (#39573)
+10c990f7e2|2025-07-23|jiqing-feng|enable triton backend on awq xpu (#39443)
+015b62bf3e|2025-07-22|Ákos Hadnagy|Add AMD GPU expectations for LLaVA tests (#39486)
+efceeaf267|2025-07-22|Arthur|Kernels flash attn (#39474)
+b62557e712|2025-07-22|Ákos Hadnagy|Add AMD expectations to Mistral3 tests (#39481)
+ef99537f37|2025-07-22|Ákos Hadnagy|Add AMD test expectations to DETR model (#39539)
+0cae633ce1|2025-07-22|Ákos Hadnagy|Bump AMD container for 2.7.1 PyTorch (#39458)
+1aa7256f01|2025-07-21|Manuel de Prada Corral|Refactor `MambaCache` to `modeling_mamba.py` (#38086)
+9323d0873c|2025-07-21|Wang, Yi|use the enable_gqa param in torch.nn.functional.scaled_dot_product_at… (#39412)
+c4d41567fa|2025-07-15|jiqing-feng|set document_question_answering pipeline _load_tokenizer to True (#39411)
+aff7df8436|2025-07-10|jiqing-feng|enable static cache on TP model (#39164)
+b2816da802|2025-07-08|Yao Matrix|fix xpu failures on PT 2.7 and 2.8 w/o IPEX and enable hqq cases on XPU (#39187)
+c4e39ee59c|2025-07-07|kaixuanliu|adjust input and output texts for test_modeling_recurrent_gemma.py (#39190)
+14cba7ad33|2025-07-07|jiqing-feng|enable xpu on kv-cache and hqq doc (#39246)
+4243bb844d|2025-07-07|kaixuanliu|fix bug using FSDP V1 will lead to model device not properly set (#39177)
+db2f535443|2025-07-02|jiqing-feng|update bnb ground truth (#39117)
+06c4a4d499|2025-07-01|jiqing-feng|fix caching_allocator_warmup with tie weights (#39070)
+29a3f5ed8c|2025-06-30|Yao Matrix|switch default xpu tp backend to pytorch built-in XCCL from pytorch 2.8 (#39024)
+03db2700ab|2025-06-30|jiqing-feng|Enable XPU doc (#38929)
+ed9f252608|2025-06-30|Ryan Mullins|docs: Gemma 3n audio encoder (#39087)
+2100ee6545|2025-06-30|Yao Matrix|fix UT failures on XPU w/ stock PyTorch 2.7 & 2.8 (#39116)
+0106a50a6b|2025-06-27|Yao Matrix|fix a bunch of XPU UT failures on stock PyTorch 2.7 and 2.8 (#39069)
+c63cfd6a83|2025-06-26|Ryan Mullins|Gemma 3n (#39059)
+25c44d4b68|2025-06-26|Rémi Ouazan|Internvl fix (#38946)
+de98fb25a3|2025-06-25|Yuan Wu|Fix the seamless_m4t cannot work on Gaudi (#38363)
+ae32f1ad11|2025-06-25|ranzhejiang|Add zero dim tensor check when using flash_attention (#38280)
+71de20b818|2025-06-24|Crystalcareai|Add Arcee model support (#38621)
+8ac2d75353|2025-06-20|Ákos Hadnagy|Pin PyTorch extras for AMD containers (#38941)
+38a9b70786|2025-06-20|Yao Matrix|add pytorch-xpu Dockerfile (#38875)
+a9ce8c69c9|2025-06-19|Yao Matrix|align xpu's autocast behavior w/ cuda by using device agnostic torch APIs (#38284)
+3526e25d3d|2025-06-18|Yao Matrix|enable misc test cases on XPU (#38852)
+9ff246db00|2025-06-13|Rémi Ouazan|Expectation fixes and added AMD expectations (#38729)
+1031ed5166|2025-06-13|Ákos Hadnagy|Disable custom MRA kernels for ROCm (#38738)
+e2bdc13375|2025-06-11|Matthew Douglas|Remove IPEX requirement for bitsandbytes on CPU (#38594)
+c8c1e525ed|2025-06-11|Yao Matrix|from 1.11.0, torchao.prototype.low_bit_optim is promoted to torchao.optim (#38689)
+4220708030|2025-06-10|Rémi Ouazan|Small fixes amd (#38700)
+122d85a4ac|2025-06-10|Rémi Ouazan|Added Expectations for AMD (mostly bnb) (#38697)
+dc76eff12b|2025-06-07|Yao Matrix|remove ipex_optimize_model usage (#38632)
+2e889c18e1|2025-06-06|jiqing-feng|fix torch_dtype on awq (#38463)
+871901cb3d|2025-06-06|inkcherry|fix total batch size calculation in trainer (#38286)
+18f810f189|2025-06-06|Rémi Ouazan|Image processor compile fix (#38540)
+89542fb81c|2025-06-06|Yao Matrix|enable more test cases on xpu (#38572)
+0006491fd8|2025-06-05|Ákos Hadnagy|Disable custom MRA kernels for ROCm (#38578)
+8046aff520|2025-06-04|Dmitry Rogozhkin|tests/roformer: fix couple roformer tests on gpus (#38570)
+cdce766347|2025-06-04|Rémi Ouazan|Add Expectations for three AMD tests (#38581)
+66dfa8c6d2|2025-06-04|Rémi Ouazan|Expectation changes and more AMD expectations (#38529)
+6085cded38|2025-06-04|Yih-Dar|update `utils/notification_service.py` for AMD vs Nvidia (#38563)
+814432423c|2025-06-03|jiqing-feng|update emu3 test (#38543)
+51d732709e|2025-05-31|Fanli Lin|[docs] add xpu environment variable for gpu selection (#38194)
+bab40c6838|2025-05-28|Peter St. John|[core] support tensor-valued _extra_state values in `from_pretrained` (#38155)
+fb82a98717|2025-05-28|Yao Matrix|enable large_gpu and torchao cases on XPU (#38355)
+5f49e180a6|2025-05-28|ivarflakstad|Add mi300 to amd daily ci workflows definition (#38415)
+c4e71e8fff|2025-05-26|Jitesh Gupta|Add AMD MI300 CI caller leveraging self-hosted runner scale set workflow in hf-workflows (#38132)
+a5a0c7b888|2025-05-26|Yao Matrix|switch to device agnostic device calling for test cases (#38247)
+6e3063422c|2025-05-25|Yih-Dar|Uninstall `kernels` for AMD docker images (#38354)
+4a03044ddb|2025-05-25|Yih-Dar|Hot fix for AMD CI workflow (#38349)
+9895819514|2025-05-22|Ákos Hadnagy|Update CI Docker base image for AMD tests (#38261)
+dfbee79ca3|2025-05-22|Yao Matrix|refine `transformers env` output (#38274)
+b26157d64c|2025-05-22|Yao Matrix|add XPU info print in print_env (#38282)
+71009e4b68|2025-05-21|jiqing-feng|assign the correct torchao data layout for xpu (#37781)
+3bd1c20149|2025-05-20|Yao Matrix|enable misc cases on XPU & use device agnostic APIs for cases in tests (#38192)
+d69945e5fc|2025-05-16|Peter St. John|[ESM] Add flash-attention-2 backend for ESM-2 (#38023)
+7f28da2850|2025-05-16|Yao Matrix|clean autoawq cases on xpu (#38163)
+34c1e29cdd|2025-05-16|Yao Matrix|enable autoround cases on XPU (#38167)
+7caa57e85e|2025-05-15|Yao Matrix|enable trainer test cases on xpu (#38138)
+0173a99e73|2025-05-15|Yao Matrix|enable csm integration cases on xpu, all passed (#38140)
+9b5ce556aa|2025-05-14|Yao Matrix|enable finegrained_fp8 and granite_speech cases on XPU (#38036)
+8ea72d12a2|2025-05-12|ivarflakstad|Fix mt5 test on AMD devices (#38081)
+7eaa90b87b|2025-05-12|ivarflakstad|Add AMD expectation to test_gpt2_sample (#38079)
+8f08318769|2025-05-10|Yao Matrix|enable generation fsdp/utils cases on XPU (#38009)
+a72cb31434|2025-05-09|Yao Matrix|enable utils test cases on XPU (#38005)
+1dfad4beb2|2025-05-09|Yao Matrix|make mistral3 pass on xpu (#37882)
+d231f5a7d4|2025-05-09|jiqing-feng|update bnb tests (#38011)
+b3db4ddb22|2025-05-09|Yao Matrix|enable mamba2 integration cases on xpu (#38006)
+8dac059f55|2025-04-30|YAO Matrix|calibrate A100 expectation
+d8aaff137d|2025-04-30|Yao Matrix|enabled mistral3 test cases on XPU
+fb1e3a4daa|2025-05-07|kaixuanliu|remove duplicate code (#37991)
+038f8fc159|2025-05-07|Yao Matrix|make aya vision 5 integration tests pass on xpu (#37990)
+5534b80b7f|2025-05-06|Yao Matrix|enable xpu in test_trainer (#37774)
+34f26e2c3e|2025-04-30|Yao Matrix|enable internvl UTs on XPU (#37779)
+91f3e9422f|2025-04-29|regisss|Add Intel Gaudi doc (#37855)
+2933894985|2025-04-28|Yuan Wu|Fix error of HPU TP (#37782)
+a41b6d9b5c|2025-04-28|Yuan Wu|Fix the fsdp config cannot work issue. (#37549)
+555693fbfa|2025-04-26|jiqing-feng|fix mpt test of different outputs from cuda (#37691)
+b7f7aa78a0|2025-04-24|jiqing-feng|Fix Aria tests (#37444)
+19e9079dc1|2025-04-24|Yao Matrix|enable 4 test_trainer cases on XPU (#37645)
+1d7d7a942e|2025-04-23|Matt|Add maintainers for ROCm/Intel XPU/Ascend NPU (#37678)
+12f65ee752|2025-04-23|Yao Matrix|enable cpu offloading for Bark on xpu (#37599)
+ece79b0688|2025-04-23|Yao Matrix|enable blip2 and emu3 cases on XPU (#37662)
+6673081b21|2025-04-22|Yao Matrix|enable 6 granite cases on xpu (#37569)
+9167461a7d|2025-04-22|Yao Matrix|enable mllama cases on xpu (#37644)
+b3492ff9f7|2025-04-22|Wenhua Cheng|Add AutoRound quantization support (#37393)
+6f5014ac31|2025-04-18|Yao Matrix|fix 2 encoder_decoder issues on XPU (#37572)
+a1b82563f1|2025-04-18|Yao Matrix|enable 6 modeling cases on XPU (#37571)
+3cd6627cd7|2025-04-18|Yao Matrix|enable 6 gemma2 cases on XPU (#37564)
+14b3dbcf3b|2025-04-18|jiqing-feng|remove _run_third_party_device_tests (#37445)
+438324c9cf|2025-04-18|Yuan Wu|Gaudi: Add the bf16 support for hpu (#37568)
+a2ef3cf537|2025-04-17|Yaswanth Gali|Add Janus model (#36053)
+ed53809ac5|2025-04-16|Yao Matrix|enable 6 rt_detr_v2 cases on xpu (#37548)
+d91858c232|2025-04-16|Yao Matrix|enable 3 mpt test cases on XPU (#37546)
+a335dc4d6d|2025-04-16|Yao Matrix|enable `test_offloaded_cache_implementation` on XPU (#37514)
+33f6c5a5c8|2025-04-16|Yao Matrix|enable several cases on XPU (#37516)
+5ab7a7c640|2025-04-16|Yao Matrix|enable 5 cases on XPU (#37507)
+57da364d8e|2025-04-15|Yao Matrix|fix and enhance pipeline_webserver.md (#36992)
+47b9f06aa2|2025-04-14|Yao Matrix|make test_snowman_image_captioning pass on XPU, by sharing same atol w/ ROCM (#37480)
+c7064cdba1|2025-04-11|Yao Matrix|enhance require_deterministic_for_xpu (#37437)
+371c44d0ef|2025-04-11|cyyever|Remove old code for  PyTorch,  Accelerator and tokenizers (#37234)
+aa478567f8|2025-04-10|ivarflakstad|Allow rocm systems to run these tests (#37278)
+ae5ce22664|2025-04-10|Wang, Yi|from_pretrained should handle xpu case (#37382)
+12bf24d6ae|2025-04-07|Yao Matrix|enable 2 llama UT cases on xpu (#37126)
+99f9f1042f|2025-04-07|jiqing-feng|Fix torchao usage (#37034)
+878562b68d|2025-04-05|Yao Matrix|fix test device spec relative path importing issue (#37190)
+afafb84b59|2025-04-03|Jaime Fraustro|Add support for fast image processing in image-pretraining example (#37021)
+f697b3f824|2025-04-03|Yao Matrix|enable 2 types of case on XPU (#37198)
+24e311f42b|2025-04-01|Yao Matrix|fix XPU UT error case brough by RNG difference btw XPU and CUDA (#37121)
+8f6b27eb5c|2025-04-01|Yao Matrix|enable `test_assisted_decoding_in_different_gpu` test on XPU (#37120)
+737cbd2109|2025-04-01|jiqing-feng|Fix llava xpu tests. (#37130)
+3a6ab46a0b|2025-04-01|jiqing-feng|add gpt2 test on XPU (#37028)
+a1e389e637|2025-03-31|Pavel Iakubovskii|Refactor `return_dict` logic to remove complicated if/else paths (#36794)
+ad63d20dff|2025-03-31|jiqing-feng|fix whisper re-compile (#36712)
+286393fbb1|2025-03-31|jiqing-feng|enable tp on CPU (#36299)
+bd41b9c1ac|2025-03-31|Yuan Wu|Gaudi: Fix the pipeline failed issue with hpu device (#36990)
+0e56fb69a2|2025-03-27|jiqing-feng|fix pegasus init weights and other copied models (#36844)
+5b08db8844|2025-03-27|Yao Matrix|fix transformers_cli import relative path issue (#36989)
+021006e1b0|2025-03-26|Josh Marshall|Fix removing "cpu" from frozenset in bitsandbytes.py to allow better ROCm support. (#36975)
+a41e08aa19|2025-03-24|Dmitry Rogozhkin|tests: fix asyncio.wait() usage for python>=3.11 (#36898)
+1a374799ce|2025-03-20|fxmarty-amd|Support loading Quark quantized models in Transformers (#36372)
+b11050d6a2|2025-03-19|Yao Matrix|enable OffloadedCache on XPU from PyTorch 2.7 (#36654)
+4fa91b1be5|2025-03-19|Yao Matrix|fix "Cannot copy out of meta tensor; no data!" issue for BartForConditionalGeneration model (#36572)
+27361bd218|2025-03-17|jiqing-feng|fix xpu tests (#36656)
+2256875a77|2025-03-17|jiqing-feng|fix can_generate (#36570)
+bc3d5781e7|2025-03-13|Marc Sun|Fix slicing for 0-dim param (#36580)
+50d3530aa0|2025-03-12|Ryan Mullins|Gemma3 (#36658)
+94ae1ba5b5|2025-03-07|Kevron Rees|Fix check for XPU. PyTorch >= 2.6 no longer needs ipex. (#36593)
+c0c5acff07|2025-03-04|ivarflakstad|Fix bamba tests amd (#36535)
+d18d9c3205|2025-02-26|Nadav Timor|Universal Speculative Decoding `CandidateGenerator` (#35029)
+7c8916ddb5|2025-02-25|jiqing-feng|fix audio classification pipeline fp16 test on cuda (#36359)
+b4b9da6d9b|2025-02-25|Dmitry Rogozhkin|tests: revert change of torch_require_multi_gpu to be device agnostic (#35721)
+9d6abf9778|2025-02-25|jiqing-feng|enable torchao quantization on CPU (#36146)
+f4684a6eb2|2025-02-24|ivarflakstad|Update amd pytorch index to match base image (#36347)
+977a61f743|2025-02-24|ivarflakstad|Change slack channel for mi250 CI to amd-hf-ci (#36346)
+936aeb70ab|2025-02-17|ivarflakstad|AMD DeepSpeed image additional HIP dependencies (#36195)
+608f12850a|2025-02-14|Ivar Flakstad|Add hipsolver and hipblastlt as dependencies
+845b0a2616|2025-02-13|Elvir Crnčević|Efficient Inference Kernel for SpQR  (#34976)
+847854b023|2025-02-12|ivarflakstad|Add git LFS to AMD docker image (#36016)
+2440512723|2025-02-12|Dmitry Rogozhkin|multi-gpu: fix tensor device placements for various models (#35763)
+0baf003915|2025-02-10|jiqing-feng|Refactor OPT model (#36101)
+03059772ca|2025-01-31|Ivar Flakstad|test manual torch.cuda.init() when running on hip
+21955c3c0f|2025-01-28|Ivar Flakstad|Install rust in nvidia deepspeed image
+ee66bc7683|2025-01-28|ivarflakstad|Merge branch 'main' into deepspeed-amd-pytorch-version-fix
+96625d85fd|2025-01-28|ivarflakstad|Use rocm6.2 for AMD images (#35930)
+a16e46b080|2025-01-27|Ivar Flakstad|Use process_retry on amd-smi
+4d15ba4458|2025-01-27|ivarflakstad|Merge branch 'main' into remove-torch-pre-releases-amd-image
+a50befa9b9|2025-01-27|ivarflakstad|Update deepspeed amd image (#35906)
+fdcc62c855|2025-01-22|Mohit Sharma|Add PyTorch version check for FA backend on AMD GPUs (#35813)
+97fbaf0861|2025-01-21|InfroLab|Fixed typo in autoawq version number in an error message for IPEX backend requirements. (#35815)
+8e4cedd9ca|2025-01-21|ivarflakstad|Update AMD Docker image (#35804)
+f19135afc7|2025-01-21|jiqing-feng|fix low-precision audio classification pipeline (#35435)
+641238eb76|2025-01-21|jiqing-feng|Fix vits low-precision dtype (#35418)
+729b569531|2025-01-21|jiqing-feng|fix document qa bf16 pipeline (#35456)
+5fa3534475|2025-01-17|ivarflakstad|Use AMD CI workflow defined in hf-workflows (#35058)
+8a462d13d3|2025-01-17|ivarflakstad|Merge branch 'main' into secure-amd-ci
+7d4b3ddde4|2025-01-17|Dmitry Rogozhkin|ci: fix xpu skip condition for test_model_parallel_beam_search (#35742)
+387663e571|2025-01-15|jiqing-feng|Enable gptqmodel (#35012)
+b0a095ba50|2025-01-15|Ivar Flakstad|Merge branch 'main' into secure-amd-ci
+b8c34d97fc|2025-01-13|jiqing-feng|Fix whisper compile (#35413)
+9fd123ac31|2025-01-07|Dmitry Rogozhkin|ci: mark model_parallel tests as cuda specific (#35269)
+7a97d86140|2025-01-06|ivarflakstad|Merge branch 'main' into secure-amd-ci
+0f5f322c16|2025-01-06|ivarflakstad|Disable self-scheduled-amd-caller.yml
+d8c1db2f56|2024-12-24|jiqing-feng|enable non-cuda awq model support without modify version (#35334)
+69e31eb1bf|2024-12-18|jiqing-feng|change bnb tests (#34713)
+d0f32212ed|2024-12-16|ivarflakstad|Temporarily disable amd push ci (#35293)
+76a9fdcbc5|2024-12-16|Ivar Flakstad|Revert amd push ci changes
+c632572874|2024-12-16|Ivar Flakstad|Merge branch 'main' into secure-amd-ci
+bc6ae0d55e|2024-12-13|ivarflakstad|Update AMD docker image (rocm 6.1) (#35259)
+bdd4201fdb|2024-12-13|Fanli Lin|[tests] fix "Tester object has no attribute '_testMethodName'" (#34910)
+356c1bc85a|2024-12-13|Ivar Flakstad|Use rocm 6.3 as base amd image and add nvidia-ml-py to exclude list
+e3ee49fcfb|2024-12-12|Nadav Timor|Refactoring `AssistedCandidateGenerator` for Improved Modularity and Reusability (#35009)
+e8508924fd|2024-12-10|John Graham Reynolds|Update data collator docstrings to accurately reference Nvidia tensor core compute capability version (#35188)
+6054220b77|2024-12-06|Ivar Flakstad|Revert deletion of self-push-amd.yml for now
+2a9383853d|2024-12-05|ivarflakstad|Merge branch 'main' into secure-amd-ci
+32b371863f|2024-12-04|Ivar Flakstad|Use hf-workflows for both push and scheduled AMD CI
+125de41643|2024-12-03|Wang, Yi|fix speecht5 failure issue in test_peft_gradient_checkpointing_enable… (#34454)
+d38ed44e9d|2024-12-03|Ivar Flakstad|Use AMD CI workflow defined in hf-workflows
+31830474bf|2024-12-02|Dmitry Rogozhkin|Fix `test_eager_matches_sdpa_inference` for `XPU` backend (#34889)
+6bc0c219c1|2024-11-27|Fanli Lin|[docs] use device-agnostic API instead of cuda  (#34913)
+a464afbe2a|2024-11-25|jiqing-feng|fix static cache data type miss-match (#34799)
+1339a14dca|2024-11-25|Dmitry Rogozhkin|Add safe_globals to resume training on PyTorch 2.6 (#34632)
+dc42330388|2024-11-19|Wang, Yi|fix crash in tiiuae/falcon-11B-vlm image-to-text generation (#34728)
+5de58d5955|2024-11-19|jiqing-feng|fix cpu bnb path (#34647)
+e80a65ba4f|2024-11-19|Fanli Lin|[tests] add XPU part to testing (#34778)
+1c471fc307|2024-11-18|Dmitry Rogozhkin|Fix skip of test_training_gradient_checkpointing (#34723)
+fb0c6b521d|2024-10-10|Daniel Korat|Universal Assisted Generation: Assisted generation with any assistant model (by Intel Labs) (#33383)
+a265600c60|2024-10-10|Avishai Elmakies|add sdpa to OPT (#33298)
+1909def2de|2024-10-08|Marc Sun|fix awq tests due to ipex backend (#34011)
+b916efcb3c|2024-10-04|jiqing-feng|Enables CPU AWQ model with IPEX version. (#33460)
+5e2916bc14|2024-09-25|Dmitry Rogozhkin|tests: fix pytorch tensor placement errors (#33485)
+11c27dd331|2024-09-24|jiqing-feng|Enable BNB multi-backend support (#31098)
+454a0f2efd|2024-09-18|Wang, Yi|fix patch_attention_mask incorrect setting which leads to the differe… (#33499)
+74026b473e|2024-09-17|Wang, Yi|idefics2 enable_input_require_grads not aligned with disable_input_re… (#33194)
+5334b61c33|2024-09-12|Yih-Dar|Revive AMD scheduled CI (#33448)
+6577c77d93|2024-08-14|Dina Suehiro Jones|Update the distributed CPU training on Kubernetes documentation (#32669)
+673d30b826|2024-07-18|Raushan Turganbay|Chameleon: minor fixes after shipping (#32037)
+bc36c26fa6|2024-07-17|Dmitry Rogozhkin|doc: fix broken BEiT and DiNAT model links on Backbone page (#32029)
+eed9ed6798|2024-06-14|Dmitry Rogozhkin|xpu: support xpu backend from stock pytorch (>=2.4) (#31238)
+7a4792e6b3|2024-05-21|Mohit Sharma|CI:  AMD MI300 tests fix (#30797)
+0753134f4d|2024-05-16|Mohit Sharma|Disable the FA backend for SDPA on AMD GPUs (#30850)
+37bba2a32d|2024-05-13|fxmarty|CI: update to ROCm 6.0.2 and test MI300 (#30266)
+deb7605a2a|2024-05-03|Yen Ting|Prevent `TextGenerationPipeline._sanitize_parameters` from overriding previously provided parameters (#30362)
+f39627125b|2024-04-25|Matt|Add sidebar tutorial for chat models (#30401)
+c6bba94040|2024-04-24|Lysandre Debut|Remove mentions of models in the READMEs and link to the documentation page in which they are featured. (#30420)
+2c66600c3f|2024-04-12|Younes Belkada|ENH: [`CI`] Add new workflow to run slow tests of important models on push main if they are modified (#29235)
+08a194fcd6|2024-04-09|Yih-Dar|Fix slow tests for important models to be compatible with A10 runners (#29905)
+79d62b2da2|2024-04-05|Wang, Yi|if output is tuple like facebook/hf-seamless-m4t-medium, waveform is … (#29722)
+c8b36307bc|2024-03-22|Younes Belkada|fix whipser fa2
+e644b60038|2024-03-30|Alexander Jipa|fix: get mlflow version from mlflow-skinny (#29918)
+07d79520ef|2024-03-26|Ilyas Moutawwakil|Disable AMD memory benchmarks (#29871)
+a7da2c06fb|2024-03-26|IlyasMoutawwakil|remove py3nvml to skip amd memory benchmarks
+aa17cf986f|2024-03-22|Ilyas Moutawwakil|Enable AMD docker build CI (#29803)
+8ee1d47203|2024-03-08|Wang, Yi|fix image-to-text batch incorrect output issue (#29342)
+3f4e79d29c|2024-02-14|Merve Noyan|Mask Generation Task Guide (#28897)
+da20209dbc|2024-02-13|Hiroshi Matsuda|Add sudachi_projection option to BertJapaneseTokenizer (#28503)
+a573ac74fd|2024-01-15|yuanwu2017|Add the XPU device check for pipeline mode (#28326)
+3b742ea84c|2024-01-08|NielsRogge|Add SigLIP (#26522)
+03b980990a|2024-01-05|yuanwu2017|Don't check the device when device_map=auto (#28351)
+b134f6857e|2023-12-19|Abolfazl Shahbazi|Remove deprecated CPU dockerfiles (#28149)
+e6cb8e052a|2023-12-18|Wang, Yi|in peft finetune, only the trainable parameters need to be saved (#27825)
+dde6c427a1|2023-12-14|Yih-Dar|Fix AMD push CI not triggered (#28029)
+39acfe84ba|2023-12-11|Ella Charlaix|Add deepspeed test to amd scheduled CI (#27633)
+0f59d2f173|2023-12-11|Yih-Dar|Fix AMD scheduled CI not triggered (#27951)
+44b5506d29|2023-12-07|Younes Belkada|[`Llava`] Add Llava to transformers (#27662)
+fc6d8909d4|2023-12-05|Ella Charlaix|Merge branch 'main' into run_amd_scheduled_ci_caller_deepspeed_test
+f0f931e2fc|2023-12-05|fxmarty|Update docker/transformers-pytorch-deepspeed-amd-gpu/Dockerfile
+ba8cc9f74a|2023-12-04|Félix Marty|Merge branch 'main' into run_amd_scheduled_ci_caller_deepspeed_test
+e0d2e69582|2023-12-04|Yih-Dar|restructure AMD scheduled CI (#27743)
+1da1302ec8|2023-12-04|fxmarty|Flash Attention 2 support for RoCm (#27611)
+269078a7eb|2023-12-04|Ilya|Add `persistent_workers` parameter to `TrainingArguments` (#27189)
+090b88e204|2023-11-30|Ella Charlaix|add amd tests back
+e16c271403|2023-11-30|Ella Charlaix|add back amd tests
+7a757bb694|2023-11-28|Yih-Dar|Fix AMD Push CI not triggered (#27732)
+c13a43aaf2|2023-11-24|fxmarty|Reflect RoCm support in the documentation (#27636)
+1e8ce6607b|2023-11-21|Ella Charlaix|add deepspeed scheduled test for amd
+f93c1e9ece|2023-11-21|fxmarty|Add RoCm scheduled CI & upgrade RoCm CI to PyTorch 2.1 (#26940)
+d903abfccc|2023-11-17|Yih-Dar|Fix AMD CI not showing GPU (#27555)
+acb5b4aff5|2023-11-16|Yih-Dar|Disable docker image build job `latest-pytorch-amd` for now (#27541)
+f3193422d4|2023-11-15|ydshieh|run rocm scheduled ci
+33c188f8ed|2023-10-19|Félix Marty|add scheduled ci on amdgpu
+17b8ba5729|2023-11-13|ydshieh|Build AMD image (changed version)
+3559d45912|2023-11-13|ydshieh|Build AMD image (changed version)
+fbb5f5bfb1|2023-11-13|ydshieh|Build AMD image (changed version)
+2891a9fc22|2023-11-13|ydshieh|Build AMD image (changed version)
+6ee5b62f67|2023-11-13|ydshieh|Build AMD image (changed version)
+01392a31b3|2023-11-13|ydshieh|Build AMD image (changed version)
+c35eda1da2|2023-11-13|ydshieh|Build AMD image (changed version)
+9cb290cc89|2023-11-15|Morgan Funtowicz|FlashAttention remove Nvidia only GPUs to more generic.
+6eedb5c90b|2023-11-13|ydshieh|try build AMD image
+c4dcaca492|2023-11-13|ydshieh|try build AMD image
+f4d52eaa6d|2023-11-13|ydshieh|try build AMD image
+94d9fabec9|2023-10-19|Félix Marty|tentatively add nightly amd ci
+ef42cb6274|2023-10-17|jayfurmanek|Fix TensorFlow pakage check (#26842)
+12cc123359|2023-10-16|Yih-Dar|Better way to run AMD CI with different flavors (#26634)
+2436a6d0db|2023-10-16|ydshieh|try AMD CI
+7ac02527e9|2023-10-16|ydshieh|AMD CI
+27597fea07|2023-10-06|statelesshz|remove SharedDDP as it is deprecated (#25702)
+3632fb3c25|2023-10-03|Funtowicz Morgan|[AMD] Add initial version for run_tests_multi_gpu (#26346)
+4ed79a916d|2023-09-27|Morgan Funtowicz|Use the right PyTorch AMD image
+06b614dfc7|2023-09-27|Morgan Funtowicz|Use rocm-info to dump environment information
+6f9f1446da|2023-09-22|ydshieh|for AMD
+2d71307dc0|2023-09-20|Funtowicz Morgan|Integrate AMD GPU in CI/CD environment (#26007)
+ebea20b64e|2023-09-19|Morgan Funtowicz|Updating `build-docker-images.yml` to build AMDGPU containers
+ec4787f125|2023-09-18|Morgan Funtowicz|Remove amdgpu from step names.
+a8690cdbfe|2023-09-18|Morgan Funtowicz|Apply review suggestions moving from `x-amdgpu` to `x-gpu` introducing `amd-gpu` and `miXXX` labels.
+d76455d801|2023-09-15|Morgan Funtowicz|Removed duplicated check_runners_amdgpu step
+4c35979686|2023-09-14|Morgan Funtowicz|Use single-amdgpu
+7c1edd9e1c|2023-09-14|Morgan Funtowicz|Remove tests multi-amdgpu for now.
+8f609ab9e0|2023-09-13|Wang, Yi|enable optuna multi-objectives feature (#25969)
+cd106b4940|2023-09-12|fxmarty|Place AMD GPU tests in a separate workflow (correct branch) (#26105)
+4a2efa4e6e|2023-09-09|fxmarty|Add torchaudio with rocm 5.6 to AMD Dockerfile (#26050)
+d3c3e728cc|2023-09-07|Morgan Funtowicz|Update the Dockerfile.amd to put ourselves in / rather than /var/lib
+c045c1e48c|2023-09-07|Morgan Funtowicz|Let's do the runner status check only on AMDGPU target
+f99374d404|2023-09-07|Morgan Funtowicz|Fix setup dependency graph to use check_runner_amdgpu
+2485383935|2023-09-07|Morgan Funtowicz|Fix all the needs.setup -> needs.setup_[gpu|amdgpu] dependencies
+a4a639c70a|2023-09-07|Morgan Funtowicz|Rename setup to setup_gpu for CUDA and add setup_amdgpu for AMD
+cc62d3ddc6|2023-09-07|Morgan Funtowicz|Add check_runners_amdgpu to correctly mount and check availability
+c1acac08b5|2023-09-06|Morgan Funtowicz|Add a new artifact single-amdgpu testing on main
+48d3efbd82|2023-09-06|Morgan Funtowicz|Add a Dockerfile for PyTorch + ROCm based on official AMD released artifact
+4033ea7167|2023-08-01|Wang, Yi|make build_mpt_alibi_tensor a method of MptModel so that deepspeed co… (#25193)
+a982c0225e|2023-07-18|Zach Mueller|Disable ipex env var if false (#24885)
+6ba4d5de3a|2023-07-13|Bram Vanroy|[DOC] Clarify relationshi load_best_model_at_end and save_total_limit (#24614)
+6fe8d198e3|2023-06-27|Wang, Yi|use accelerate autocast in jit eval path, since mix precision logic is… (#24460)
+d7389cd201|2023-06-13|yuanwu2017|fix: TextIteratorStreamer cannot work with pipeline (#23641)
+9322c24476|2023-06-08|Serge Panev|Fix typo in Llama docstrings (#24020)
+b7b729b38d|2023-05-26|Wang, Yi|no_cuda does not take effect in non distributed environment (#23795)
+767e6b5314|2023-05-24|Wang, Yi|fix gptj could not jit.trace in GPU (#23317)
+b4698b7ef2|2023-05-24|uchuhimo|fix: use bool instead of uint8/byte in Deberta/DebertaV2/SEW-D to make it compatible with TensorRT (#23683)
+33687a3f61|2023-05-24|Wang, Yi|add GPTJ/bloom/llama/opt into model list and enhance the jit support (#23291)
+f82ee109e6|2023-05-11|amyeroberts|Temporary tolerance fix for flaky whipser PT-TF equiv. test (#23257)
+cb47293eba|2023-04-20|Shanmugam Ramasamy|Patching clip model to create mask tensor on the device (#22711)
+4ccaf268fb|2023-03-22|Wang, Yi|add low_cpu_mem_usage option in run_clm.py example which will benefit… (#22288)
+675d2a5a00|2023-03-17|Wang, Yi|fix AutoTP in deepspeed could not work for bloom (#22196)
+16121bae5c|2023-03-15|Anahita Bhiwandiwalla|Update BridgeTowerForContrastiveLearning (#22145)
+d979cf6efd|2023-03-13|Younes Belkada|[`Whiper`] add `get_input_embeddings` to `WhisperForAudioClassification` (#22133)
+684774306d|2023-03-09|Shaun VanWeelden|Can't install tf2 on M1 Chip by default (#22046)
+de81adf978|2023-03-08|Anahita Bhiwandiwalla|[WIP] Add BridgeTowerForContrastiveLearning (#21964)
+8e5a1b2abb|2023-03-02|Connor Henderson|Make schedulers picklable by making lr_lambda fns global (#21768)
+4cb5ffa93d|2023-02-28|Anahita Bhiwandiwalla|Add loss for BridgeTowerForMaskedLM and BridgeTowerForImageAndTextRetrieval (#21684)
+3a6e4a221c|2023-01-25|Anahita Bhiwandiwalla|Add BridgeTower model (#20775)
+8a17da2f7f|2023-01-18|Wang, Yi|fix the issue that the output dict of jit model could not get [:2] (#21146)
+e849e5bb4a|2023-01-12|Wang, Yi|Optimize inference only mode memory if ipex is used (#21083)
+9c9fe89f84|2023-01-03|Wang, Yi|[run_clm example] add torch_dtype option for model load. (#20971)
+ae06bce888|2022-12-06|Wang, Yi|exclude jit time from the speed metric calculation of evaluation and prediction (#20553)
+a4beb37b81|2022-11-30|Wang, Yi|fix ipex+fp32 jit trace error in ipex 1.13 (#20504)
+dfc3deafa3|2022-11-22|Michael Nation|Optimizes DonutProcessor token2json method for speed (#20283)
+8b8b23a8cd|2022-11-17|Wang, Yi|set the default cache_enable to True, aligned with the default value in pytorch cpu/cuda amp autocast (#20289)
+2564f0c21d|2022-11-03|Wang, Yi|fix jit trace error for model forward sequence is not aligned with jit.trace tuple input sequence, update related doc (#19891)
+fdffee8a60|2022-10-26|Sander Land|No conv bn folding in ipex to avoid warning (#19870)
+4181320b8c|2022-10-17|amyeroberts|Add normalize to image transforms module (#19544)
+e82c1cb78e|2022-10-14|Wang, Yi|add gloo backend support for CPU DDP (#19555)
+1973b7716b|2022-10-12|amyeroberts|Image transforms library (#18520)
+7543e275d4|2022-10-12|Wang, Yi|update doc for perf_train_cpu_many (#19506)
+2f53ab5745|2022-10-06|r-terada|Add sudachi and jumanpp tokenizers for bert_japanese (#19043)
+49629e7ba8|2022-09-23|Wang, Yi|fix HPO DDP GPU problem (#19168)
+e5b7cff5fe|2022-09-22|Wang, Yi|update perf_train_cpu_many doc (#19151)
+6227078d0a|2022-09-20|Wang, Yi|HPO: keep the original logic if there's only one process, pass the trial to trainer (#19096)
+d14af22c5c|2022-09-13|Wang, Yi|add DDP HPO support for optuna (#19002)
+a86acb75ad|2022-09-12|Wang, Yi|add DDP HPO support for sigopt (#18931)
+d842f2d5b9|2022-09-07|Wang, Yi|update the train_batch_size in case HPO change batch_size_per_device (#18918)
+cdde85a0a0|2022-08-31|Wang, Yi|oob performance improvement for cpu DDP (#18595)
+3cdaea47ec|2022-08-12|Wang, Yi|update doc for perf_train_cpu_many, add intel mpi introduction (#18576)
+9c336657a9|2022-07-28|Ankur Goyal|Include tensorflow-aarch64 as a candidate (#18345)
+2b81f72be9|2022-07-27|Wang, Yi|start from 1.12, torch_ccl is renamed as oneccl_bindings_for_pytorch … (#18229)
+7417f3acb7|2022-07-18|Wang, Yi|[HPO] update to sigopt new experiment api (#18147)
+b7d8bd378c|2022-07-12|jianan-gu|Enhance IPEX integration in Trainer (#18072)
+e3139ad301|2022-07-04|Sreyan Ghosh|fixed calculation of ctc loss in TFWav2Vec2ForCTC (#18014)
+fe14046421|2022-06-30|Yih-Dar|skip some ipex tests until it works with torch 1.12 (#17964)
+f717d47fe0|2022-06-28|Yih-Dar|Fix `test_number_of_steps_in_training_with_ipex` (#17889)
+522a9ece4b|2022-06-17|Swetha Mandava|Save huggingface checkpoint as artifact in mlflow callback (#17686)
+4aabf9b52c|2022-06-14|Wang, Yi|enable cpu distribution training using mpirun (#17570)
+34097b3304|2022-06-08|jianan-gu|Extend Transformers Trainer Class to Enable CPU AMP and Integrate Intel Extension for PyTorch (#17138)
+5fdb54ece7|2022-05-18|mraunak|Add Information Gain Filtration algorithm (#16953)
+6c2f3ed74c|2022-03-14|Bhavika Tekwani|Add type hints for Luke in PyTorch (#16111)
+b6b97c319d|2021-11-03|Dan Shirron|Fix of issue #13327: Wrong weight initialization for TF t5 model (#14241)
+2b0d9389f8|2021-11-10|Ella Charlaix|Add notebook INC quantization for text classification tasks (#14293)
+2c8957feea|2021-11-03|Dan Shirron|Fix of issue #13327: Wrong weight initialization for TF t5 model (#14241)
+8632a60d33|2021-09-23|kding1|Add cpu distributed fine-tuning support for transformers Trainer API (#13574)
+6a3a197fcd|2021-09-23|kding1|Add SigOpt HPO to transformers trainer api (#13572)
+aa08a34669|2021-08-31|Lysandre|[Flax tests] NVIDIA-SMI failure should continue
+434022adac|2021-07-24|Thibault FEVRY|Add RemBERT model code to huggingface (#10692)
+c07334c12e|2021-07-16|Nathan Zhou|add intel-tensorflow-avx512 to the candidates (#12751)
+ecd6efe7cb|2021-06-14|Guido Novati|Fix megatron_gpt2 attention block's causal mask (#12007)
+864c1dfe34|2021-05-05|Mats Sjöberg|Accept tensorflow-rocm package when checking TF availability (#11595)
+fb41f9f50c|2021-04-10|Kevin Canwen Xu|Add a special tokenizer for CPM model (#11068)
+02ec02d6d3|2021-04-08|Julien Demouth|Add nvidia megatron models (#10911)
+6460e9a0f3|2021-03-18|Funtowicz Morgan|Add support for detecting intel-tensorflow version (#10781)
+5c0bf39782|2021-03-18|Funtowicz Morgan|Add support for detecting intel-tensorflow version (#10781)
+82d443a7fd|2020-11-24|Stas Bekman|[core] implement support for run-time dependency version checking (#8645)
+98fb718577|2020-10-06|Adrien David-Sivelle|Docker GPU Images: Add NVIDIA/apex to the cuda images with pytorch (#7598)
+7296fea1d6|2020-09-27|Sam Shleifer|[s2s] rougeLSum expects \n between sentences (#7410)
+702a76ff92|2020-09-22|Julien Plu|Create an XLA parameter and fix the mixed precision (#7311)
+efae154929|2020-06-03|Funtowicz Morgan|never_split on slow tokenizers should not split (#4723)
+71c8711970|2020-03-04|Funtowicz Morgan|Adding Docker images for transformers + notebooks (#3051)
+6aa7973aec|2020-02-10|Morgan Funtowicz|Fix circleci cuInit error on Tensorflow >= 2.1.0.
+9b03d67b83|2019-03-11|Thomas Wolf|Merge pull request #362 from Bharat123rox/patch-1
+f91ce0b803|2019-03-09|Bharat Raghunathan|Make the hyperlink of NVIDIA Apex clickable
+21c88a07b7|2019-03-06|Thomas Wolf|Merge pull request #341 from potatochip/patch-1
+e5fc98c542|2018-12-20|tholor|add exemplary training data. update to nvidia apex. refactor 'item -> line in doc' mapping. add warning for unknown word.
+8809eb6c93|2018-12-14|Thomas Wolf|update readme with information on NVIDIA's apex

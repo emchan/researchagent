@@ -1,0 +1,20 @@
+[
+["flash-attention","0b4cb4e6","ROCm/CK bugfix: fixes the num_splits heuristic that could never return more than 1, restoring split-KV parallelism in the Composable-Kernel backend on AMD.","rocm"],
+["flash-attention","4a948e9c","ROCm bugfix: fixes a CK varlen_fwd binding argument mismatch that produced wrong results/build failure in the AMD variable-length path.","rocm"],
+["flash-attention","1f7ce2f7","AMD ROCm: enables the backward pass on RDNA and adopts the CK unified workspace, extending FlashAttention to AMD consumer GPUs.","rocm"],
+["flash-attention","9c6d9297","ROCm: adds the FLASH_ATTENTION_USE_SYSTEM_AITER flag so the build can link a system AITER instead of the submodule.","rocm"],
+["flash-attention","b02b07e1","ROCm: bumps Triton to >=3.6.0 and the aiter submodule for the AMD backend.","rocm"],
+["flash-attention","495ef794","ROCm Windows bugfix: fixes the build failure on ROCm under Windows.","rocm"],
+["flash-attention","fefa96a3","Triton backend bugfix: fixes graph-capture issues and the associated env var, so Triton attention kernels capture into CUDA/HIP graphs correctly.","triton"],
+["flash-attention","478b5b01","FA2 bugfix: keeps split-KV block steps and accumulator offsets in 64-bit, fixing overflow for long contexts.","cuda"],
+["flash-attention","68bd095c","FA3 bugfix: computes the backward fp32 accumulator sizes, strides and block offsets in 64 bits, avoiding address overflow on large workloads.","cuda"],
+["flash-attention","3fa81057","CuTe/SM100 bugfix: fixes a deadlock in the varlen + block-sparse + SplitKV forward kernel on Blackwell.","cuda"],
+["flash-attention","aae6770d","Bugfix: fixes FA3 out-of-bounds reads when the KV-cache page table is empty.","cuda"],
+["flash-attention","77aacb68","Adds a paged-KV block_table bounds check in mha_fwd_kvcache, preventing OOB reads from malformed page tables.","cuda"],
+["flash-attention","cc7b69d4","CuTe/SM100: adds causal native MXFP8 PV with a BF16 band, a Blackwell native microscaling-FP8 attention path.","cuda"],
+["flash-attention","4b6dee0c","CuTe/FA4: extends paged-KV support from SM90 to SM80 and SM120, bringing paging to Ampere/Ada/consumer-Blackwell.","cuda"],
+["flash-attention","b0cc5819","CuTe: supports learnable_sink (attention sinks) on Ampere/Ada/consumer Blackwell.","cuda"],
+["flash-attention","1d2f2394","CuTe/SM90 bugfix: fixes wrong dQ in backward for head dims padded to a non-multiple of 32.","cuda"],
+["flash-attention","93ae09ec","CuTe/SM90 bugfix: fixes varlen block-sparse indexing for non-128 KV tiles.","cuda"],
+["flash-attention","76e6bf06","CuTe/SM100: plans decode split counts for the sliding window instead of the full KV capacity, reducing wasted CTAs in windowed decode.","cuda"]
+]

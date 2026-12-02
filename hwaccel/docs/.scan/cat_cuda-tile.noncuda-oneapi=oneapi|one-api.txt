@@ -1,0 +1,30 @@
+25732e3|2026-11-06|Diego Caballero|[Release] CUDA Tile IR 13.5.0
+0192668|2026-11-03|Diego Caballero|[LLVM-FIX] Breaking commit d6a4b2ad0b90 - 2026-11-03
+e11729e|2026-10-15|Diego Caballero|[LLVM-FIX] Breaking commit 80017ba18d8c - 2026-10-15
+5b3fa4c|2026-09-26|Diego Caballero|[LLVM-FIX] Breaking commit c495a9b796c4 - 2026-09-26
+7e8e2e6|2026-09-10|Diego Caballero|[Release] CUDA Tile IR 13.4.0
+be0889c|2026-08-27|Diego Caballero|[LLVM-FIX] Breaking commit 9ebb067a8a2b - 2026-08-27
+83ee805|2026-08-24|lorenzo chelini|[docs] Document 32-bit shift amounts
+af24170|2026-07-22|Diego Caballero|[Release] CUDA Tile IR 13.3.3
+f771720|2026-07-06|lorenzo chelini|Fix README CUDA Tile example
+e01244d|2026-06-24|Diego Caballero|[LLVM-FIX] Breaking commit 57109befac92 - 2026-06-13
+91af7f4|2026-06-24|Diego Caballero|[LLVM-FIX] Breaking commit 67aaa03dac58 - 2026-06-02
+2e5ccba|2026-05-27|Diego Caballero|[Release] CUDA Tile IR 13.3.0
+0cc63e2|2026-04-01|Bryce Adelstein Lelbach aka wash|Reformat BASIC code for consistent alignment and add tile dimensions to GEMM diagram
+ce515fb|2026-04-01|Bryce Adelstein Lelbach aka wash|Update requirements in docs to reflect what you need to use cutile-basic without a full CTK.
+188f910|2026-04-01|Bryce Adelstein Lelbach aka wash|Fix PIP dependencies to ensure everything is installed if you don't have a CUDA Toolkit.
+2d2bc64|2026-04-01|Bryce Adelstein Lelbach aka wash|Improve getting-started docs: fix RST lists, add clone/checkout instructions, reorder README sections
+7367353|2026-04-01|Bryce Adelstein Lelbach aka wash|Add pyproject.toml so pip install from git works
+9efaced|2026-03-31|Bryce Adelstein Lelbach aka wash|Add test to validate the README code example compiles correctly
+c3bb910|2026-03-31|Bryce Adelstein Lelbach aka wash|Fix architecture doc inconsistencies with actual implementation
+f7cc06c|2026-03-31|Tony Scudiero|Fix a few ascii-art HTML rendering issues, change internal to external URL in README
+8f86f48|2026-03-31|Bryce Adelstein Lelbach aka wash|Use literalinclude to include example sources instead of duplicating them
+9c03235|2026-03-31|Bryce Adelstein Lelbach aka wash|Fix language reference inconsistencies with actual implementation
+ed76f5a|2026-03-31|Bryce Adelstein Lelbach aka wash|Rename API Reference to Python Compilation API
+cdea9a5|2026-03-31|Bryce Adelstein Lelbach aka wash|Replace Unicode box-drawing characters with ASCII in architecture diagram
+4448529|2026-03-31|Bryce Adelstein Lelbach aka wash|Replace Unicode box-drawing characters with ASCII in execution model diagrams
+b1ef612|2026-03-31|Bryce Adelstein Lelbach aka wash|Fix comment alignment
+efd34cc|2026-03-31|Bryce Adelstein Lelbach aka wash|Change install instructions to pip, remove leading $ from shell examples so they're easy to copy/paste, update and unify prereqs.
+e76992c|2026-03-30|Bryce Adelstein Lelbach aka wash|Mitigate pytest tmpdir symlink vulnerability (CVE-2025-71176)
+a4ea008|2026-03-30|Bryce Adelstein Lelbach aka wash|Use Sphinx align directive to center docs hero logo
+41bc933|2026-03-30|Bryce Adelstein Lelbach aka wash|Center docs hero logo with block display and auto margins

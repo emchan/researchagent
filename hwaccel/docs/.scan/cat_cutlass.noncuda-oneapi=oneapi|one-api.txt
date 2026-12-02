@@ -1,0 +1,30 @@
+3e81d0d4|2026-12-01|brandonsun|[CuTeDSL] Add deprecation migration skill and evaluations (#3953)
+5c179ede|2026-11-24|Sriman Achanta|[CuTeDSL] Add cute.arch.movmatrix_trans (#3775)
+e9291f94|2026-11-24|Yunwei Li|[CuTeDSL] Select the stage-0 smem layout instead of slicing the swizzled staged layout in the dense GEMM examples, issue #3784 (#3785)
+f6eabbda|2026-11-25|Charles xu|Add compile-time epilogue activation to SM120 CuTe DSL GEMM (#3742)
+72613e6d|2026-11-24|Yunwei Li|[CuTe DSL] Keep the width of Int64 tiler leaves in _pack_tile, issue #3734 (#3736)
+2420eec6|2026-11-25|Saiyam Bharara|Fix cute.composition rejecting dynamic-shaped RHS modes with a ScaledBasis stride (#3572)
+411c7749|2026-11-25|1sgtpepper|Preserve active GQA mailbox contributions during initialization (#3601)
+b7fc6428|2026-11-25|Katja Sirazitdinova|Update CuTe DSL JAX tutorial (#3188)
+f8acf1aa|2026-11-23|Tianyi Zhang|[CuTeDSL] Use target_version(kind="dsl") for the opt-level gate in examples (#3903)
+af951046|2026-11-20|Linfeng Zheng|Revert "FMHA recover perf (#3900)" (#3905)
+dc6ae46e|2026-11-19|Zekun Fan|Skip CUDA graph PDL tutorial tests on SM80 (#3906)
+88d690de|2026-11-18|Jack Kosaian|Merge pull request #3823 from 0z5a/codex/provider-import-traceback-retention-20261104
+af680c9a|2026-11-18|0z5a|Merge remote-tracking branch 'upstream/main' into codex/provider-import-traceback-retention-20261104
+cd9d8a7d|2026-11-18|arvin chou|fmha: gate the mbarrier wait to fp16 d128 non-causal and use fmax for the steady-state row max (#3879)
+87bcef82|2026-11-18|Linfeng Zheng|FMHA recover perf (#3900)
+39536691|2026-11-18|brandonsun|[CuTeDSL] Use cutlass.Vector instead of the raw vector dialect in distributed examples (#3800)
+555a0474|2026-11-18|Junkai-Wu|v4.9 dev update. (#3896)
+b2f249ac|2026-11-06|Sreeram Vennam|[examples/112] Free TMEM once, after both TMEM-reading warpgroups are done (#3803)
+87a5dc63|2026-11-06|builtin-pb|examples/77: one setmaxnreg for fwd warpgroup 3; tcgen05.wait::ld before TMEM stats releases (#3798)
+76dfbbe5|2026-11-06|Sreeram Vennam|[examples/77] Order each load-warp lane's acquire before the TMA (#3654)
+cbac6f30|2026-11-06|Sreeram Vennam|[examples/77] Wait for TMEM statistics stores before publishing them (#3653)
+5ef6c64a|2026-11-06|Sammy Tourani|Fix EVT testbed host/device argument size mismatch for DAG nodes (#3679)
+99346f98|2026-11-06|Sreeram Vennam|[examples/93] Wait for the Acc2 tcgen05.ld before releasing TMEM (#3652)
+27fa2e94|2026-11-06|1sgtpepper|Synchronize GQA reduction scratch before reuse (#3600)
+954c8d7b|2026-11-05|Thien Tran|Fix SM100 blockwise K-major scale copy for tiles with fewer than 32 scales (#3816)
+7aa833f5|2026-11-04|0z5a|Simplify provider import regression assertions
+9a546432|2026-11-04|0z5a|Store provider import diagnostics as text
+a402532d|2026-11-04|0z5a|Avoid retaining provider import traceback frames
+37b77875|2026-11-03|Faradawn Yang|[CuTeDSL] examples: add IKET profiling notebooks (#3739)
+e13f5cd4|2026-10-28|Pradeep Ramani|Merge pull request #3198 from SystemPanic/fix-stride-windows

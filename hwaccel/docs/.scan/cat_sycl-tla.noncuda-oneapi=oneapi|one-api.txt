@@ -1,0 +1,30 @@
+6274f15d|2026-11-30|Joydeep Debnath|[CI] Pin pytest to 9.1.1 for Inductor UTs and fix dpctl.compiler failure in Python tests (#863)
+3091ee42|2026-11-20|Jiexin-Zheng|Support named barrier feature, (depends on IGC version >=2.36.0) (#812)
+77d022f7|2026-11-18|ndgrigorian|Update dpctl.program namespace to dpctl.compiler (#861)
+91f9f6a9|2026-11-18|Pranesh K|Fix Python Interface CI: pin dpctl and torch to match the 2025.3 SYCL runtime (#862)
+b12e7f39|2026-11-13|Pranesh K|Fix EVT workflow on Ubuntu 26.04 runner (#860)
+7b56b936|2026-09-23|Huaiyu, Zheng|Update SYCL*TLA 0.9.3 release notes and README (#858)
+45ed1fe1|2026-09-22|Anup Renikunta|Update version v0.9.3 (#840)
+3fc7998d|2026-09-22|Prince Raj|new api changes for unit tests for supported configurations (#683)
+4bd66b31|2026-09-22|iLeGend|Fix verify function to ensure all groups must pass (#825)
+689d7a3d|2026-09-22|Ethan|gemm: pass `this` by reference for kernel lambda captures (#841)
+91e5bd73|2026-08-27|Huaiyu, Zheng|Initialize launch_policy range in constructor initializer list (#854)
+6d40cfa9|2026-08-24|Anup Renikunta|ci: Use dpctl latest release (#853)
+2db1b7c9|2026-08-12|Anup Renikunta|ci: Remove duplicates and assign build jobs (#845)
+1cd9e7de|2026-08-11|Luo Yu|Add LSE (log-sum-exp) output to FMHA forward kernel + sequence-parallel validation example (#848)
+87f68506|2026-08-10|taozha2|FIX BMG GEMM Performance regression (#846)
+4981c232|2026-08-10|Bao, Yixin|cute: tutorial: Fix bf16 x e5m2 GEMM
+cbb83f9f|2026-08-10|Chen Xi|Fix BMG load issue bettwen arch
+c6b6cbb6|2026-08-07|Tirunagiri Ekambaranath|ci: fail the benchmark job when benchmarks actually fail (#842)
+9efcb38e|2026-08-04|Anup Renikunta|ci: BMG memory based job allocation (#844)
+122b0676|2026-07-30|Anup Renikunta|ci: Increase timeout (#843)
+083cfd13|2026-07-21|Jacky, Deng|Update the README and CHANGELOG for v0.9.2. (#838)
+a648fa61|2026-07-17|Jacky, Deng|Update README.md
+8747f3d2|2026-07-17|Jacky, Deng|Update CHANGELOG-SYCL.md
+b31b534d|2026-07-17|Deng, Jacky|Update the README and CHANGELOG for v0.9.2.
+494a8f28|2026-07-13|Anup Renikunta|Upstream changes
+d54352df|2026-07-09|Anup Renikunta|Upstream CRI code (#833)
+4b30dfe3|2026-07-09|Smoliansky Kathrine|Fix bare `ushort` in host-context templates on Windows (#835)
+055a0427|2026-07-06|manvendrasingh21|docs: clean up NV references, make public repo Intel-first (#821)
+2cc67697|2026-06-26|Anup Renikunta|Sync from internal repository
+6601377d|2026-06-26|taozha2|xe_epilogue: fix identity fast path double-rounding and add EpilogueTile divisibility guard (#832)
