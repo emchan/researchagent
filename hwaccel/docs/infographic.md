@@ -122,14 +122,9 @@ graph TD
 
 A heat table of the 492 rows in `findings.db` (`select project, backend, count(*)`): blue = CUDA
 (the CUDA-feature / CUDA-bug category), green = non-CUDA backends, amber = portable codegen
-(Triton) and CPU/SIMD. Totals per project: pytorch 36, vllm 27, sglang 27, tgi 27, deepspeed 25,
-triton 22, jax 22, transformers 22, diffusers 21, tensorflow 20, directml 20, rccl 19,
-thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18,
-llama-cpp 17, sycl-compiler 16, deep-gemm 16, sageattention 15, cuda-tile 9, megakernels 4.
+(Triton) and CPU/SIMD. Totals per project: pytorch 36, sglang 27, tgi 27, vllm 27, deepspeed 25, jax 22, transformers 22, triton 22, diffusers 21, directml 20, tensorflow 20, rccl 19, thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18, llama-cpp 17, deep-gemm 16, sycl-compiler 16, sageattention 15, cuda-tile 9, megakernels 4.
 
-Totals per backend: cuda 166, rocm 112, sycl 33, xpu 32, dml 20, cpu 19, metal 18, triton 16,
-npu 10, tpu 10, vulkan 9, neuron 6, oneapi 5, hpu 4, musa 4, amx 3, ipex 3, webgpu 2,
-mlu 1, onnx 1, opencl 1, openvino 1.
+Totals per backend: cuda 182, rocm 111, sycl 33, xpu 32, dml 20, cpu 19, metal 18, triton 16, npu 10, tpu 10, vulkan 9, neuron 6, oneapi 5, hpu 4, musa 4, amx 3, ipex 3, webgpu 3, mlu 1, onnx 1, opencl 1, openvino 1.
 
 ```sql
 -- reproduce Panel B
