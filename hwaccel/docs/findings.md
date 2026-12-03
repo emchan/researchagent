@@ -3939,3 +3939,803 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Backend:** `cuda`
 - **Notes:** Adds weight-gradient (wgrad) kernels for dense and MoE models, extending DeepGEMM beyond forward inference.
 
+## 493. llama-cpp — opencl: add clc coopmat moe kernel for q4_0/q4_1/q4_k/q5_0/q5_1/q5_k/q6_k/mxfp4 (#32971)
+
+- **Commit:** `e6443bd7eb970d940b0669cd9ea0d82d91d620a1`
+- **Author / Date:** Shawn Gu (2026-11-24)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: adds a CLC cooperative-matrix MoE kernel covering q4_0/q4_1/q4_k/q5_0/q5_1/q5_k/q6_k and mxfp4, bringing quantized MoE expert GEMMs to the OpenCL path.
+
+## 494. llama-cpp — opencl: add coopmat GEMM for Adreno 850 (Q4_0, Q5_0, Q8_0, Q4_K, Q5_K, Q6_K) (#32686)
+
+- **Commit:** `1fb8a269603b497fc1ce7dab2f2fc5c1be7a51cb`
+- **Author / Date:** shaofeiqi (2026-11-22)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: adds coopmat GEMM tuned for the Qualcomm Adreno A850 (Q4_0, Q5_0, Q8_0, Q4_K, Q5_K, Q6_K), using Adreno cooperative matrices.
+
+## 495. llama-cpp — opencl: add MoE int8 bin kernel host side changes for Adreno A850 (#33069)
+
+- **Commit:** `47d6192fce301f627c4d3e1c6910588c364dce0e`
+- **Author / Date:** Shawn Gu (2026-11-26)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: host-side wiring for the Adreno A850 INT8 binary MoE kernel (device-binary dispatch), complementing the A850 coopmat path.
+
+## 496. llama-cpp — opencl: fetch the Adreno binary kernel library at configure time for Windows on Snapdragon (#31759)
+
+- **Commit:** `fd24ee26ade8e39a1722aac1b08976fec29f5e17`
+- **Author / Date:** Hongqiang Wang (2026-11-23)
+- **File:** `ggml/CMakeLists.txt`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: fetches the Adreno binary kernel library at configure time for Windows on Snapdragon, so pre-compiled vendor kernels can be used instead of runtime OpenCL C compilation.
+
+## 497. llama-cpp — opencl: add decomposed FA for Adreno (#32046)
+
+- **Commit:** `e1f7593c32e8dd782fc7addb908d0911260511ae`
+- **Author / Date:** shaofeiqi (2026-11-11)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: adds a decomposed flash-attention implementation for Adreno GPUs, splitting the attention computation into shapes that map better to Adreno tile hardware.
+
+## 498. llama-cpp — opencl: support dp4a for KQ mm in decomposed FA (#32577)
+
+- **Commit:** `c406f4367e19bea7930e7f74e1984c9acc6d44bf`
+- **Author / Date:** shaofeiqi (2026-11-19)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: uses DP4A (dot-product of 4 int8) for the K*Q matmul inside the decomposed flash-attention kernel, an INT8 quantized-attention optimization on Adreno.
+
+## 499. llama-cpp — opencl: fold GQA head for f16 FA for better efficiency (#32631)
+
+- **Commit:** `7e960f40fb0bd2eede76406f807d6bc3f7aa339c`
+- **Author / Date:** shaofeiqi (2026-11-19)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: folds grouped-query-attention heads into the f16 flash-attention tile, reducing redundant KV loads and improving efficiency.
+
+## 500. llama-cpp — opencl: fix three defects of the bin flash-attention prefill path (#32110)
+
+- **Commit:** `d261e49e7ee461d3c54559d8dbae44d859f71b49`
+- **Author / Date:** Hongqiang Wang (2026-11-16)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL bugfix: fixes three defects in the binary-kernel flash-attention prefill path (correctness of the Adreno bin FA prefill).
+
+## 501. llama-cpp — opencl: fixes for q4_k mv oob access, f16 swiglu_oai, cpy with strided dst, batched group_norm and bf16 sigmoid (#32251)
+
+- **Commit:** `1ae047c92654dc34824d1dfa00b8e3aa82de5c8a`
+- **Author / Date:** lhez (2026-11-14)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL bugfixes: out-of-bounds access in the q4_k matrix-vector kernel, f16 swiglu_oai, cpy with a strided destination, batched group_norm, and bf16 sigmoid.
+
+## 502. llama-cpp — opencl: fix GDN QK offsets (#32747)
+
+- **Commit:** `12d47ba2f462439240329b4e34a5e173e3267d66`
+- **Author / Date:** lhez (2026-11-23)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL bugfix: corrects the QK offsets in the gated-delta-net (GDN) kernel, fixing linear-attention state addressing on the OpenCL backend.
+
+## 503. llama-cpp — opencl: add c8 q6_k coopk GEMM for up to n=8 spec verify (#32909)
+
+- **Commit:** `af5c58347fdbc2cd19e65b278e81c8f528f8a175`
+- **Author / Date:** lhez (2026-11-23)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: adds a c8 q6_k coop-k GEMM supporting up to n=8, speeding speculative-decode verification on OpenCL devices.
+
+## 504. llama-cpp — opencl: add f32 MUL_MAT_ID (#31783)
+
+- **Commit:** `53eb66943217eb32fb2b3b6240d0320d320c1768`
+- **Author / Date:** lhez (2026-11-09)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: adds f32 MUL_MAT_ID, enabling MoE indexed matmul in float32 on the OpenCL path.
+
+## 505. llama-cpp — opencl: Adreno E17 compiler quirks off by default (#33013)
+
+- **Commit:** `d9dae03443bd8cae19b2ecd75d5da316b0b238e7`
+- **Author / Date:** lhez (2026-11-25)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: turns Adreno E17 compiler-quirk workarounds off by default, since the newer driver no longer needs them (a workaround-correctness change).
+
+## 506. vllm — [CPU] [Feat]  Add native AMX-FP8 attention impl for Diamond Rapids (#49410)
+
+- **Commit:** `1c344ed41e1e3bd44d5836fbcf5ddceb56ef5ab9`
+- **Author / Date:** zhao, zhenhui (2026-09-06)
+- **File:** `csrc/cpu/cpu_attn_amx_fp8.hpp`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX: adds a native AMX-FP8 attention implementation for Diamond Rapids, using AMX tile instructions (with FP8) for the attention matmuls on Intel CPUs.
+
+## 507. vllm — [CPU] Add AMX-only high-performance MLA backend for DeepSeek V2/V3/R1 (#52616)
+
+- **Commit:** `e4d61d0d222ad21437a1507bb34ca7e916aac880`
+- **Author / Date:** Li, Jiang (2026-08-19)
+- **File:** `tests/kernels/attention/test_amx_mla.py`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX: adds an AMX-only high-performance MLA (multi-head latent attention) backend for DeepSeek V2/V3/R1 on Intel Xeon.
+
+## 508. vllm — [CPU] Add fused GDN support for AMX CPU platform (#42707)
+
+- **Commit:** `b4601ad43ff7ff2b9e2f52379144481e45bcf6c5`
+- **Author / Date:** Li, Jiang (2026-05-18)
+- **File:** `csrc/cpu/sgl-kernels/conv.cpp`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX: adds fused gated-delta-net (GDN) support for the AMX CPU platform.
+
+## 509. vllm — [CPU] Fix underflow in FP8 AMX attention (#61329)
+
+- **Commit:** `93de77c5ed7ecde1b92649318e95a1e1c45edf5e`
+- **Author / Date:** Tianmu Li (2026-10-18)
+- **File:** `csrc/cpu/cpu_attn_amx.hpp`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX bugfix: fixes an underflow in the FP8 AMX attention path, which produced wrong scores for small values.
+
+## 510. vllm — [CPU][Bugfix] Flatten >2-D activations in the AMX int8 W8A8 linear path (#61965)
+
+- **Commit:** `42472f99036e647f72adbbd9e2517c79cfbbf409`
+- **Author / Date:** Harshal Adhav (2026-10-19)
+- **File:** `tests/kernels/quantization/test_scaled_mm_kernel_selection.py`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX bugfix: flattens activations with more than 2 dimensions in the AMX INT8 W8A8 linear path, which otherwise mis-shaped the tile operands.
+
+## 511. vllm — [CPU] Support FP16/BF16 persisted GDN state on AMX (#52191)
+
+- **Commit:** `c6c33f2b1facdcf6ace0d2f241f20507c6cc8157`
+- **Author / Date:** Tianmu Li (2026-08-31)
+- **File:** `csrc/cpu/sgl-kernels/fla.cpp`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX: supports FP16/BF16 persisted GDN state on AMX, so recurrent state stays in the low precision AMX can consume.
+
+## 512. llama-cpp — ggml : optimize AMX (#24806)
+
+- **Commit:** `37a77fb0579be9d71e2c73da0553cfd42b7b103a`
+- **Author / Date:** Adrien Gallouët (2026-06-20)
+- **File:** `ggml/src/ggml-cpu/amx/mmq.cpp`
+- **Backend:** `amx`
+- **Notes:** GGML CPU/AMX: optimizes the AMX matmul kernel path (tiling/loop structure), improving quantized GEMM throughput on AMX-capable Xeon.
+
+## 513. llama-cpp — ggml : fix AMX and add batched support (#19925)
+
+- **Commit:** `4e76d24f282e0fa591f1eb87ae6fd9174c6ed998`
+- **Author / Date:** Adrien Gallouët (2026-02-26)
+- **File:** `ggml/src/ggml-cpu/amx/amx.cpp`
+- **Backend:** `amx`
+- **Notes:** GGML CPU/AMX: fixes the AMX backend and adds batched support, so batched matmuls can use AMX tiles.
+
+## 514. llama-cpp — ggml : fix unaligned access in AMX code (#16315)
+
+- **Commit:** `a23b9bdbd3b64ce172f9962249f432d01aea7437`
+- **Author / Date:** Georgi Gerganov (2025-10-06)
+- **File:** `ggml/src/ggml-cpu/amx/amx.cpp`
+- **Backend:** `amx`
+- **Notes:** Bugfix: fixes an unaligned memory access in the AMX code path, which could fault on non-aligned tile loads.
+
+## 515. llama-cpp — ggml : move AMX to the CPU backend (#10570)
+
+- **Commit:** `7cc2d2c88908fc92b97b28acafb82f7d6e425b85`
+- **Author / Date:** Diego Devesa (2024-11-29)
+- **File:** `ggml/src/ggml-cpu/amx/amx.h`
+- **Backend:** `amx`
+- **Notes:** Restructures AMX into the regular CPU backend (from a standalone backend), so AMX becomes an ISA variant of ggml-cpu rather than a separate device.
+
+## 516. sglang — [CPU] Implement MXFP4 Gemm kernels for intel AMX to support GPT OSS series. (#14385)
+
+- **Commit:** `af62bd94868b60c4254c1c0b8b4fc3137900820b`
+- **Author / Date:** Ma Mingfei (2026-03-30)
+- **File:** `sgl-kernel/csrc/cpu/common.h`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX: implements MXFP4 GEMM kernels on Intel AMX to support the GPT-OSS model family, using AMX tile ops for microscaling FP4.
+
+## 517. sglang — [CPU] Explicitly enable AVX512 & AMX instruction set (#26145)
+
+- **Commit:** `512bfbb1e113044440a478507396b952cb2fff04`
+- **Author / Date:** Zaili Wang (2026-06-03)
+- **File:** `sgl-kernel/csrc/cpu/CMakeLists.txt`
+- **Backend:** `amx`
+- **Notes:** CPU: explicitly enables AVX512 and AMX instruction sets in the build, ensuring the AMX kernels are actually generated.
+
+## 518. sglang — Fix AMX GQA extend attention (#25180)
+
+- **Commit:** `5147de26e4ea6b18a656a8250b27e87bb40bf032`
+- **Author / Date:** miamiaoxyz (2026-05-18)
+- **File:** `sgl-kernel/csrc/cpu/flash_attn.h`
+- **Backend:** `amx`
+- **Notes:** Bugfix: fixes the AMX GQA extend-attention path, correcting grouped-query attention on Intel CPUs.
+
+## 519. pytorch — [Inductor][CPU] Use AMX-based microkernels when M > 4 for GEMM template for INT4 weight (#155444)
+
+- **Commit:** `b6f84b3b0fef781653911420253dcff6767197dc`
+- **Author / Date:** Xia, Weiwen (2025-06-12)
+- **File:** `test/inductor/test_cpu_select_algorithm.py`
+- **Backend:** `amx`
+- **Notes:** Inductor/CPU: uses AMX-based micro-kernels when M > 4 in the INT4-weight GEMM template, routing 4-bit weight-only matmuls to AMX tiles.
+
+## 520. pytorch — [inductor][cpu] Move VNNI weight packing into AMX GEMM kernel for contiguous BMM weights (#146843)
+
+- **Commit:** `2fb9416e6fea189baf45dd7a9a5e965e3f46f29a`
+- **Author / Date:** Mitchell, Frost (2025-02-21)
+- **File:** `aten/src/ATen/cpu/vec/vec_half.h`
+- **Backend:** `amx`
+- **Notes:** Inductor/CPU: moves VNNI weight packing into the AMX GEMM kernel for contiguous batched matmul weights, avoiding a separate packing pass.
+
+## 521. pytorch — Flash Attention 3 - CPU (AMX - GEMM and AVX - Softmax overlap) (#191780)
+
+- **Commit:** `96afbf4f37a410462cebb636851f8922788682f0`
+- **Author / Date:** Raymond Lau (2026-09-17)
+- **File:** `torch/_inductor/codegen/cpp_flex_attention_amx.py`
+- **Backend:** `amx`
+- **Notes:** Flash Attention 3 on CPU: AMX for the GEMMs overlapped with AVX softmax, an AMX-driven attention implementation for x86 servers.
+
+## 522. sycl-compiler — [mlir][x86] Fix AMX loop carried accumulation (#231170)
+
+- **Commit:** `04aa80ac79d31135cfad24a0eb6753d4748325b1`
+- **Author / Date:** Adam Siemieniuk (2026-10-13)
+- **File:** `mlir/lib/Dialect/X86/Transforms/VectorContractToAMXDotProduct.cpp`
+- **Backend:** `amx`
+- **Notes:** [mlir][x86] Fixes AMX loop-carried accumulation, so tile accumulators keep their values across loop iterations in the AMX lowering pipeline.
+
+## 523. sycl-compiler — [X86] Declare memory effects for the AMX intrinsics (#229025)
+
+- **Commit:** `07dc9622d3d59a3b550185cd7e4bf573243a79b1`
+- **Author / Date:** Jarrod Petz (2026-10-09)
+- **File:** `llvm/include/llvm/IR/IntrinsicsX86.td`
+- **Backend:** `amx`
+- **Notes:** [X86] Declares memory effects for the AMX intrinsics, letting the optimizer understand which tile memory the intrinsics read/write.
+
+## 524. sycl-compiler — [X86] Remove AMX-TF32 (#207673)
+
+- **Commit:** `5bca42d7d7cd55642e9e63fa3b4da11245d025c3`
+- **Author / Date:** Jaydeep Chauhan (2026-07-07)
+- **File:** `llvm/lib/Target/X86/X86InstrAMX.td`
+- **Backend:** `amx`
+- **Notes:** [X86] Removes AMX-TF32 support because the instruction was dropped from the hardware — the compiler is kept in sync with the silicon.
+
+## 525. tgi — add ipex moe implementation to support Mixtral and PhiMoe (#2707)
+
+- **Commit:** `a5ecd6e586d94ecac46a814e23c7fa7cfd518c21`
+- **Author / Date:** Wang, Yi (2024-11-19)
+- **File:** `server/text_generation_server/models/__init__.py`
+- **Backend:** `ipex`
+- **Notes:** Adds an IPEX (Intel Extension for PyTorch) MoE implementation so Mixtral and Phi-MoE run on Intel CPU/XPU through IPEX kernels.
+
+## 526. tgi — transformers flash llm/vlm enabling in ipex (#3152)
+
+- **Commit:** `459fbdebe3bfc055bb71ad0913a498e93f30ebe1`
+- **Author / Date:** Wang, Yi (2025-04-15)
+- **File:** `server/text_generation_server/utils/dist.py`
+- **Backend:** `ipex`
+- **Notes:** Enables the Transformers flash-LLM / flash-VLM paths under IPEX, so IPEX-served models use the fused attention implementations.
+
+## 527. tgi — Some gptq case could not be handled by ipex. but could be handle by triton (#3298)
+
+- **Commit:** `6624fec1f97c7dfa4b81fc4bbe871fa686676637`
+- **Author / Date:** Wang, Yi (2025-08-19)
+- **File:** `server/text_generation_server/layers/gptq/__init__.py`
+- **Backend:** `ipex`
+- **Notes:** Falls back to Triton for GPTQ cases IPEX cannot handle, a workaround for IPEX quantization-kernel gaps on Intel.
+
+## 528. tgi — upgrade ipex cpu to fix coredump in tiiuae/falcon-7b-instruct (pageat… (#2778)
+
+- **Commit:** `892a26e5493f4793c232bae67bc0401ff123bac0`
+- **Author / Date:** Wang, Yi (2024-11-26)
+- **File:** `Dockerfile_intel`
+- **Backend:** `ipex`
+- **Notes:** Upgrades the IPEX CPU stack to fix a coredump when serving tiiuae/falcon-7b-instruct with paged attention.
+
+## 529. tgi — update ipex and torch to 2.6 for cpu (#3039)
+
+- **Commit:** `feaa2477b74d3abc03fae7c7251cc94a46d10bd8`
+- **Author / Date:** Wang, Yi (2025-02-20)
+- **File:** `Dockerfile_intel`
+- **Backend:** `ipex`
+- **Notes:** Updates IPEX and torch to 2.6 for the CPU backend, keeping the Intel path on a supported IPEX release.
+
+## 530. vllm — [XPU][1/N] Deprecate ipex and switch to vllm-xpu-kernels for xpu platform (#33379)
+
+- **Commit:** `e10604480bb8177d563253194667ee9c1590e31a`
+- **Author / Date:** Kunshang Ji (2026-02-03)
+- **File:** `vllm/_ipex_ops.py`
+- **Backend:** `ipex`
+- **Notes:** XPU: deprecates the IPEX dependency and switches the Intel platform to the dedicated vllm-xpu-kernels package, moving XPU kernels out of IPEX.
+
+## 531. vllm — [XPU][9/N] clean up existing ipex code/doc (#34111)
+
+- **Commit:** `cb9574eb8528fca1ecd13ef4cb81cd30a643dbb9`
+- **Author / Date:** Kunshang Ji (2026-02-11)
+- **File:** `vllm/_xpu_ops.py`
+- **Backend:** `ipex`
+- **Notes:** XPU: cleans up the remaining IPEX code and documentation after the switch to vllm-xpu-kernels.
+
+## 532. vllm — [XPU] Fix AWQ skipped layer detection in IPEX quantization (#29774)
+
+- **Commit:** `f37e8938d26ad9c55d7bdef7098dfdba4204dd94`
+- **Author / Date:** Fanli Lin (2025-12-01)
+- **File:** `vllm/model_executor/layers/quantization/ipex_quant.py`
+- **Backend:** `ipex`
+- **Notes:** XPU bugfix: fixes AWQ skipped-layer detection inside the IPEX quantization path, so AWQ modules excluded from quantization were handled correctly.
+
+## 533. vllm — [XPU] IPEX-optimized Punica Wrapper on XPU (#21703)
+
+- **Commit:** `ec261b0291568750f86ccc74016e92e995f70f0f`
+- **Author / Date:** Chaojun Zhang (2025-07-29)
+- **File:** `vllm/lora/ops/ipex_ops/__init__.py`
+- **Backend:** `ipex`
+- **Notes:** XPU: uses the IPEX-optimized Punica wrapper for LoRA kernels on Intel GPUs.
+
+## 534. vllm — [XPU] Enable custom routing functions in IPEX for Llama4 (#28004)
+
+- **Commit:** `6e97eccf5dd5036e26d63141d2bc1a9ea17a2cc8`
+- **Author / Date:** Frost Mitchell (2025-11-05)
+- **File:** `vllm/model_executor/layers/fused_moe/layer.py`
+- **Backend:** `ipex`
+- **Notes:** XPU: enables custom routing functions in IPEX for Llama4 MoE, plugging vLLM's expert routing into IPEX's fused MoE kernel.
+
+## 535. transformers — Fix check for XPU. PyTorch >= 2.6 no longer needs ipex. (#36593)
+
+- **Commit:** `94ae1ba5b55e79ba766582de8a199d8ccf24a021`
+- **Author / Date:** Kevron Rees (2025-03-07)
+- **File:** `src/transformers/utils/import_utils.py`
+- **Backend:** `ipex`
+- **Notes:** Bugfix: corrects the XPU availability check — PyTorch >= 2.6 no longer needs IPEX, so the old requirement blocked the XPU path.
+
+## 536. transformers — remove ipex and ccl for xpu and cpu (#42852)
+
+- **Commit:** `683c3e9f3e0c0654497e35a2b034b011b532132e`
+- **Author / Date:** Yao Matrix (2026-02-03)
+- **File:** `src/transformers/trainer.py`
+- **Backend:** `ipex`
+- **Notes:** Removes the IPEX and CCL requirements for XPU and CPU now that upstream PyTorch covers the functionality.
+
+## 537. transformers — Remove IPEX requirement for bitsandbytes on CPU (#38594)
+
+- **Commit:** `e2bdc13375031735667edd3462788271ac2f32ce`
+- **Author / Date:** Matthew Douglas (2025-06-11)
+- **File:** `src/transformers/integrations/bitsandbytes.py`
+- **Backend:** `ipex`
+- **Notes:** Removes the IPEX requirement for bitsandbytes on CPU, dropping an Intel-only dependency from the quantization path.
+
+## 538. transformers — fix xpu failures on PT 2.7 and 2.8 w/o IPEX and enable hqq cases on XPU (#39187)
+
+- **Commit:** `b2816da8021b4e7568cb1e840a5d9aa1357c26a7`
+- **Author / Date:** Yao Matrix (2025-07-08)
+- **File:** `src/transformers/quantizers/quantizer_hqq.py`
+- **Backend:** `ipex`
+- **Notes:** Bugfix: fixes XPU failures on PyTorch 2.7/2.8 without IPEX and enables HQQ cases on XPU.
+
+## 539. pytorch — Export function symbols to enable Windows build of Intel Extension for PyTorch (#98054)
+
+- **Commit:** `3112d2a2b68498b3bd895198378ddee311b92f3e`
+- **Author / Date:** Escapeqyq (2023-04-05)
+- **File:** `torch/csrc/Dtype.h`
+- **Backend:** `ipex`
+- **Notes:** Exports function symbols so Intel Extension for PyTorch can be built against PyTorch on Windows — an upstream enabler for the IPEX backend.
+
+## 540. pytorch — remove ipex backend (#104329)
+
+- **Commit:** `d62a80adc3447dbbc072d2ca19226e917a5d157a`
+- **Author / Date:** jiayisun (2023-07-04)
+- **File:** `test/dynamo/test_backends.py`
+- **Backend:** `ipex`
+- **Notes:** Removes the IPEX backend from the in-tree Dynamo/Inductor backends, ending the experimental in-tree integration.
+
+## 541. deepspeed — [XPU]Use host time to replace xpu time when IPEX version slower than 2.5. (#5796)
+
+- **Commit:** `45b363504e716058647607a79e81e98786098cf5`
+- **Author / Date:** YiSheng5 (2024-07-26)
+- **File:** `accelerator/xpu_accelerator.py`
+- **Backend:** `ipex`
+- **Notes:** XPU: uses host time instead of XPU time when the IPEX version is older than 2.5, working around a missing device-timer API in old IPEX.
+
+## 542. llama-cpp — vulkan: Implement stream-k MUL_MAT (#28528)
+
+- **Commit:** `573aa89de6b6912b7433c4da20a013f743dd1009`
+- **Author / Date:** Jeff Bolz (2026-11-19)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan-common.h`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: implements a stream-K MUL_MAT, distributing K-dimension work across workgroups for better occupancy on awkward GEMM shapes.
+
+## 543. llama-cpp — vulkan : enable MMQ with mixed signedness integer dots (#31045)
+
+- **Commit:** `7a4117eef97ed6419241da2384b2b1c011ecd763`
+- **Author / Date:** Birk Skyum (2026-11-19)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan-types.h`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: enables MMQ (matrix-multiply-quantized) with mixed-sign integer dot products, widening the integer-tensor-core paths.
+
+## 544. llama-cpp — vulkan: improve RDNA4 MMVQ performance for Q3_K, Q5_K and IQ4_XS (#31804)
+
+- **Commit:** `fb7090df56da0e3deaf1f233994a2cc100521196`
+- **Author / Date:** KaiFelixBennett (2026-11-21)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: improves RDNA4 mat-vec (MMVQ) performance for Q3_K, Q5_K and IQ4_XS quants on AMD consumer GPUs.
+
+## 545. llama-cpp — vulkan: unroll FA coopmat1 array due to a driver bug on AMD Windows (#32466)
+
+- **Commit:** `362ac929749d56e433878585a8506f24968698b4`
+- **Author / Date:** Ruben Ortlam (2026-11-21)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan bugfix: unrolls the FA coopmat1 array to work around a driver bug on AMD Windows, avoiding mis-compiling cooperative-matrix attention.
+
+## 546. llama-cpp — vulkan: fix Windows driver RDNA1 architecture misclassification (#33123)
+
+- **Commit:** `46ba8b7008584804391038e9e6e3621c561ee677`
+- **Author / Date:** Ruben Ortlam (2026-11-26)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan bugfix: fixes RDNA1 architecture misclassification by Windows drivers, which selected the wrong kernel path on older AMD GPUs.
+
+## 547. llama-cpp — vulkan : fix memset for unaligned ranges for non-UMA devices (#32725)
+
+- **Commit:** `b052049276778d47eb216739c9e1537d764c5585`
+- **Author / Date:** Alexey Kopytko (2026-11-22)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan bugfix: fixes memset over unaligned ranges on non-UMA devices, a memory-handling bug for discrete-GPU buffer clearing.
+
+## 548. llama-cpp — vulkan: disable subgroup arithmetic on Qualcomm's driver (#30826)
+
+- **Commit:** `8bf88ba9368e70fe3ba1b0001b34e70ffc713716`
+- **Author / Date:** Hongqiang Wang (2026-11-19)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan: disables subgroup arithmetic on Qualcomm's driver, working around a broken SPIR-V subgroup path on Adreno.
+
+## 549. llama-cpp — vulkan: chunked GATED_DELTA_NET implementation (#30207)
+
+- **Commit:** `16f80bd0c0fa6b27e7d0ec7fcb5a0e0dc5f3fd47`
+- **Author / Date:** Ruben Ortlam (2026-11-20)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: adds a chunked GATED_DELTA_NET implementation, bringing linear-attention chunked state updates to Vulkan.
+
+## 550. llama-cpp — vulkan: further optimize coopmat2 GDN (#32860)
+
+- **Commit:** `3b103f75e93929df4fb89e5911c047fbf737ab49`
+- **Author / Date:** Jeff Bolz (2026-11-27)
+- **File:** `ggml/src/ggml-vulkan/vulkan-shaders/gated_delta_net_cm2.comp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: further optimizes the cooperative-matrix-2 (coopmat2) gated-delta-net kernel.
+
+## 551. llama-cpp — vulkan: handle empty conv3d kernel, fixes validation error (#33106)
+
+- **Commit:** `d67b7a99d8b3603660bdc9970f0c6383c511a5ab`
+- **Author / Date:** Ruben Ortlam (2026-11-27)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan bugfix: handles the empty conv3d kernel case, which otherwise triggered a Vulkan validation error.
+
+## 552. llama-cpp — vulkan: optimize RMS_NORM_MUL_ROPE loop control (#31149)
+
+- **Commit:** `c0b97be0b297177a88df08e96c01420976bb18d0`
+- **Author / Date:** Amadeus dyw (2026-11-20)
+- **File:** `ggml/src/ggml-vulkan/vulkan-shaders/rms_norm.comp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: optimizes the RMS_NORM_MUL_ROPE fused kernel's loop control, cutting per-element overhead.
+
+## 553. llama-cpp — vulkan : support non-contiguous src in SCALE (#32735)
+
+- **Commit:** `8a97fa98ab1a454709bbf5ac979661feaeadec40`
+- **Author / Date:** Revertron (2026-11-22)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan.cpp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: supports non-contiguous src in SCALE, fixing a stride assumption in the scale op.
+
+## 554. llama-cpp — vulkan: support state size 96 in ssm_scan (#32162)
+
+- **Commit:** `d141011c25781519123be51019441cd710260cb2`
+- **Author / Date:** losewayy (2026-11-24)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan-types.h`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: supports state size 96 in ssm_scan, widening the selective-scan kernel's shape coverage.
+
+## 555. llama-cpp — vulkan: add FA compact bias support for Inkling 2 Mini (#32898)
+
+- **Commit:** `f89a243d53c741cecc2b3630e491de61f459294c`
+- **Author / Date:** Ruben Ortlam (2026-11-27)
+- **File:** `ggml/src/ggml-vulkan/ggml-vulkan-common.h`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan backend: adds flash-attention compact-bias support for Inkling 2 Mini.
+
+## 556. llama-cpp — vulkan: use floating-point zero for storage-only FP16 in DIAG/TRI (#32379)
+
+- **Commit:** `ecafc67145201e59336bf389d0ab1a91b89a8fac`
+- **Author / Date:** Daniil Sterkhov (2026-11-18)
+- **File:** `ggml/src/ggml-vulkan/vulkan-shaders/diag.comp`
+- **Backend:** `vulkan`
+- **Notes:** Vulkan bugfix: uses a floating-point zero for storage-only FP16 in DIAG/TRI, avoiding an uninitialized/incorrect zero on devices without FP16 arithmetic.
+
+## 557. llama-cpp — ci : move vulkan-nvidia runners to dgx spark (#33113)
+
+- **Commit:** `b16f15350a6fac4efa23c15be423d975cec7c413`
+- **Author / Date:** Sigbjørn Skjæret (2026-11-26)
+- **File:** `.github/workflows/ci-self-hosted-vulkan.yml`
+- **Backend:** `vulkan`
+- **Notes:** CI: moves the Vulkan-NVIDIA test runners to DGX Spark, extending Vulkan CI to Arm host + NVIDIA GPU.
+
+## 558. tensorflow — Enable OpenCL delegate
+
+- **Commit:** `03d141bf56629baa7a40ee5234246b9f4c306eb6`
+- **Author / Date:** junweifu (2025-02-09)
+- **File:** `tensorflow/lite/delegates/gpu/api.h`
+- **Backend:** `opencl`
+- **Notes:** Enables the OpenCL GPU delegate, making the OpenCL-accelerated TFLite inference path active by default for supported builds.
+
+## 559. tensorflow — Fix heap buffer overflow in TFLite OpenCL delegate.
+
+- **Commit:** `a682e636db5bdb65879f752cafc27428392bca22`
+- **Author / Date:** Dmitri Latushko (2026-06-12)
+- **File:** `tensorflow/lite/delegates/gpu/api.cc`
+- **Backend:** `opencl`
+- **Notes:** Bugfix: fixes a heap buffer overflow in the TFLite OpenCL delegate — a memory-safety bug in the OpenCL GPU path.
+
+## 560. tensorflow — Load OpenCL extension functions in CLDevice constructor.
+
+- **Commit:** `e84e00eec1bda57e5b9fbd99037b8e6fb01095a4`
+- **Author / Date:** A. Unique TensorFlower (2026-10-29)
+- **File:** `tensorflow/lite/delegates/gpu/cl/cl_device.cc`
+- **Backend:** `opencl`
+- **Notes:** Loads OpenCL extension functions in the CLDevice constructor, so delegate code can call vendor extensions without static linking against them.
+
+## 561. tensorflow — Add conditional compilation for GL interop in OpenCL delegate.
+
+- **Commit:** `238f6ec1eda038dfe89410bd3df956f7f3af7966`
+- **Author / Date:** Gerardo Carranza (2026-06-09)
+- **File:** `tensorflow/lite/delegates/gpu/cl/gl_interop.h`
+- **Backend:** `opencl`
+- **Notes:** Adds conditional compilation for OpenGL/OpenCL interop in the OpenCL delegate, so the shared-texture path builds on devices without GL interop.
+
+## 562. tensorflow — Add cl_khr_semaphore extension to tflite opencl_wrapper.
+
+- **Commit:** `c74413605c5e38936639f3ac6ddd1fdf94254c22`
+- **Author / Date:** A. Unique TensorFlower (2025-04-18)
+- **File:** `tensorflow/lite/delegates/gpu/cl/opencl_wrapper.cc`
+- **Backend:** `opencl`
+- **Notes:** Adds the cl_khr_semaphore extension to the TFLite OpenCL wrapper, enabling cross-API (GL/OpenCL) synchronization on OpenCL devices.
+
+## 563. tensorflow — Fix build without OpenCL support
+
+- **Commit:** `4af280c389ba3b9d9bcf7be1e23f5d23e0987255`
+- **Author / Date:** Terry Heo (2025-03-18)
+- **File:** `tensorflow/lite/experimental/litert/c/litert_common.h`
+- **Backend:** `opencl`
+- **Notes:** LiteRT: adds OpenCL event support, exposing device-side event timing/waiting in the new LiteRT runtime.
+
+## 564. tensorflow — OpenCL tensor buffer for litert Support Lock and Unlock, instantiate MLD cl environment as singleton instance. Added CompileModel CPU test with OpenCL Tensorbuffers as inputs and outputs.
+
+- **Commit:** `bb4399dab9dea382213645ba2732e815edf13e2f`
+- **Author / Date:** A. Unique TensorFlower (2025-01-15)
+- **File:** `tensorflow/lite/experimental/litert/runtime/opencl/buffer.h`
+- **Backend:** `opencl`
+- **Notes:** LiteRT: adds an OpenCL tensor buffer (Lock/Unlock, singleton CL environment) so models can run on OpenCL with tensor I/O, plus a compile test using OpenCL tensorbuffers.
+
+## 565. tensorflow — litert: Load OpenCL library with Alloc() method
+
+- **Commit:** `706c5f2310b9584f5f639fa96a10b86de32a69d6`
+- **Author / Date:** Terry Heo (2025-03-04)
+- **File:** `tensorflow/lite/experimental/litert/runtime/open_cl_buffer.cc`
+- **Backend:** `opencl`
+- **Notes:** LiteRT: loads the OpenCL library through the Alloc() method, formalizing how the OpenCL driver is discovered and loaded at runtime.
+
+## 566. tensorflow — Guard more headers and members behind OpenCL and OpenGL flags
+
+- **Commit:** `40016aca31a3ab63cfd1477252aa30c213bafc2b`
+- **Author / Date:** A. Unique TensorFlower (2025-03-19)
+- **File:** `tensorflow/lite/experimental/litert/runtime/event.cc`
+- **Backend:** `opencl`
+- **Notes:** Guards additional headers and members behind LITERT_HAS_OPENCL_SUPPORT (and OpenGL), so the runtime builds cleanly without an OpenCL toolchain.
+
+## 567. tensorflow — Disable KCFI on OpenCL driver calls in TFLite GPU delegate.
+
+- **Commit:** `ca947d53a583cb83e734dbada410081766b3751c`
+- **Author / Date:** A. Unique TensorFlower (2026-11-24)
+- **File:** `tensorflow/lite/delegates/gpu/cl/cl_device.h`
+- **Backend:** `opencl`
+- **Notes:** Disables KCFI (kernel control-flow integrity) checks on OpenCL driver calls in the TFLite GPU delegate, fixing a crash from clang's KCFI instrumentation on dynamically loaded OpenCL functions.
+
+## 568. pytorch — [Inductor][CPU] Add GEMM templates for _weight_int4pack_mm_for_cpu with AMX (#150603)
+
+- **Commit:** `b247e5db33d3da14504484bdb779f1785a670086`
+- **Author / Date:** Xia, Weiwen (2025-04-21)
+- **File:** `test/inductor/test_cpu_select_algorithm.py`
+- **Backend:** `amx`
+- **Notes:** Inductor/CPU: adds GEMM templates using AMX for _weight_int4pack_mm_for_cpu, the INT4 weight-only CPU matmul path.
+
+## 569. pytorch — [Inductor-CPU] Fix broken int8 WoQ GEMM AMX implementation in main (#147895)
+
+- **Commit:** `5a1954eb93801cf2261ea65b0f34bb81eb566064`
+- **Author / Date:** sanchitintel (2025-02-28)
+- **File:** `test/inductor/test_cpu_select_algorithm.py`
+- **Backend:** `amx`
+- **Notes:** Inductor/CPU bugfix: repairs the broken int8 weight-only-quantization GEMM AMX implementation on main.
+
+## 570. pytorch — [Inductor-CPU] Fix int8 WoQ AMX micro-kernel when `block_n` is 16 or 48  (#149359)
+
+- **Commit:** `e77ca199997c95c7fe85e606d2c226d45a866394`
+- **Author / Date:** sanchitintel (2025-03-24)
+- **File:** `test/inductor/test_cpu_select_algorithm.py`
+- **Backend:** `amx`
+- **Notes:** Inductor/CPU bugfix: fixes the int8 weight-only AMX micro-kernel when block_n is 16 or 48 (tile-shape edge case).
+
+## 571. pytorch — [CPU] fix a fp8 bug caused by qlinear primitive cache on x86 without AMX (#184317)
+
+- **Commit:** `4e8b22790fc5eba4f143875b2347c93a3a9542c6`
+- **Author / Date:** yuchengliu1 (2026-05-20)
+- **File:** `aten/src/ATen/native/quantized/cpu/qlinear.cpp`
+- **Backend:** `cpu`
+- **Notes:** CPU bugfix: fixes an FP8 error caused by the qlinear primitive cache on x86 without AMX, so non-AMX CPUs get correct FP8 quantized linear results.
+
+## 572. pytorch — [CPU] Upgrade submodule oneDNN to 3.14.1 (#202414)
+
+- **Commit:** `0b49d6b17352cce6e737984d94e8facdcf371451`
+- **Author / Date:** Mitchell, Frost (2026-11-03)
+- **File:** `third_party/ideep`
+- **Backend:** `cpu`
+- **Notes:** Upgrades the vendored oneDNN submodule to 3.14.1 for the CPU backend (oneDNN is where PyTorch's AMX/MKL-DNN matmul kernels live).
+
+## 573. pytorch — [xpu] Update OneDNN to v3.14.2 (#204773)
+
+- **Commit:** `8b0cb9dde602d8e21a86759580aea6d4a102d1aa`
+- **Author / Date:** fengqing.lu (2026-11-17)
+- **File:** `cmake/Modules/FindMKLDNN.cmake`
+- **Backend:** `xpu`
+- **Notes:** XPU: updates oneDNN to v3.14.2 for the Intel GPU/CPU path.
+
+## 574. pytorch — [xpu][2/N] Enable aten grouped_mm and scaled_grouped_mm_v2 2dx3d with OneDNN (#195428)
+
+- **Commit:** `4d7385b56509b44345beedcb1b4a566d2a34447d`
+- **Author / Date:** fengqing.lu (2026-11-18)
+- **File:** `aten/src/ATen/native/xpu/GroupedBlas.cpp`
+- **Backend:** `xpu`
+- **Notes:** XPU: enables aten grouped_mm and scaled_grouped_mm_v2 (2D×3D) through oneDNN, adding MoE grouped GEMM on Intel.
+
+## 575. pytorch — [MacOS] Enable oneDNN for macOS CI builds (#203227)
+
+- **Commit:** `1868c33e4391ee75520e348425960677299c9b23`
+- **Author / Date:** Nikita Shulga (2026-11-04)
+- **File:** `aten/src/ATen/native/mkldnn/Utils.h`
+- **Backend:** `cpu`
+- **Notes:** macOS: enables oneDNN in CI builds so Apple/Arm CPU kernels come from oneDNN.
+
+## 576. pytorch — [CD] Build macOS wheels with oneDNN, drop legacy Metal/CoreML export and MSSdk (#204481)
+
+- **Commit:** `d5e5e58e1ef32b6ff7a082c0c7646d44e3b3f165`
+- **Author / Date:** Nikita Shulga (2026-11-11)
+- **File:** `.ci/wheel/mac/build_env_setup.py`
+- **Backend:** `cpu`
+- **Notes:** Continuous delivery: builds macOS wheels with oneDNN and drops the legacy Metal/CoreML export paths and MSSdk.
+
+## 577. pytorch — Support memory snapshot for CPU pinned memory (#182407)
+
+- **Commit:** `ae73b74c6f839686d6f57b96c00a998e2ea73ad3`
+- **Author / Date:** Edward Z. Yang (2026-07-06)
+- **File:** `test/test_cuda.py`
+- **Backend:** `cuda`
+- **Notes:** Supports memory snapshots for CPU pinned memory, extending the allocator profiler to host pinned buffers.
+
+## 578. pytorch — [ROCm] Enable TestCudaMallocAsync.test_clock_speed on ROCm MI300 (#171374)
+
+- **Commit:** `3a1923c974e2786c91a2a84cc9b556747314c524`
+- **Author / Date:** YL (2026-05-01)
+- **File:** `test/test_cuda.py`
+- **Backend:** `rocm`
+- **Notes:** ROCm: enables TestCudaMallocAsync.test_clock_speed on ROCm MI300, validating stream-ordered allocation behavior on AMD.
+
+## 579. sglang — [Diffusion][CPU] Adding AMX optimizations for CPU platform (#28527)
+
+- **Commit:** `177c048c68b38930a675fac1e0b860b4c668b95f`
+- **Author / Date:** jianan-gu (2026-07-09)
+- **File:** `python/sglang/multimodal_gen/runtime/layers/attention/backends/amx_attn.py`
+- **Backend:** `amx`
+- **Notes:** CPU/AMX: adds AMX optimizations for the diffusion pipeline on Intel CPU platforms.
+
+## 580. sglang — [Diffusion] Revert CPU AMX optimizations (#30716)
+
+- **Commit:** `5ce5e1ee3efe934d9737d382e410165381572af8`
+- **Author / Date:** Mick (2026-07-10)
+- **File:** `python/sglang/multimodal_gen/runtime/platforms/cpu.py`
+- **Backend:** `amx`
+- **Notes:** Reverts the CPU AMX diffusion optimizations (a regression rollback in the AMX path).
+
+## 581. sglang — [CPU][QUANT] add amx cpu support for auto-round (#29593)
+
+- **Commit:** `fad376d3ee5807cd5412a1ebb1e24b53dad99dff`
+- **Author / Date:** Weiwei (2026-08-13)
+- **File:** `python/sglang/srt/layers/amx_utils.py`
+- **Backend:** `amx`
+- **Notes:** CPU/QUANT: adds AMX CPU support for auto-round quantized models.
+
+## 582. sglang — [Fix] [MUSA] sgl-kernel: Restore the MUSA AOT wheel build (#50486)
+
+- **Commit:** `d08d15985b731db38824d7297b37cf1265e030b1`
+- **Author / Date:** R0CKSTAR (2026-11-17)
+- **File:** `python/sglang/kernels/aot/setup_musa.py`
+- **Backend:** `musa`
+- **Notes:** MUSA bugfix: restores the MUSA AOT wheel build for sgl-kernel (Moore Threads packaging).
+
+## 583. llama-cpp — opencl: add multi token f32 GEMV for spec verify (#33098)
+
+- **Commit:** `9fa7a33cbbba2400eeb773a475038bc49e4dbe16`
+- **Author / Date:** lhez (2026-11-26)
+- **File:** `ggml/src/ggml-opencl/ggml-opencl.cpp`
+- **Backend:** `opencl`
+- **Notes:** OpenCL backend: adds a multi-token f32 GEMV for speculative-decode verification on OpenCL devices.
+
+## 584. sycl-compiler — [mlir][x86] Add extra patterns for AMX nano-kernel lowering (acc with zero constant) (#222513)
+
+- **Commit:** `739a4306427e1be1cd02058ecb108ce1b2dc2916`
+- **Author / Date:** Arun Thangamani (2026-09-30)
+- **File:** `mlir/lib/Dialect/X86/Transforms/VectorContractToAMXDotProduct.cpp`
+- **Backend:** `amx`
+- **Notes:** [mlir][x86] Adds extra patterns for AMX nano-kernel lowering (accumulator with zero constant).
+
+## 585. sycl-compiler — [mlir][x86] Adds extra pattern for AMX lowering (#213228)
+
+- **Commit:** `7b8d7c9d687b177f0b61ef71992b5ed847334eba`
+- **Author / Date:** Arun Thangamani (2026-07-31)
+- **File:** `mlir/lib/Dialect/X86/Transforms/VectorContractToAMXDotProduct.cpp`
+- **Backend:** `amx`
+- **Notes:** [mlir][x86] Adds another AMX lowering pattern, broadening which loops can be mapped to tile instructions.
+
+## 586. sycl-compiler — [mlir][x86] Bail out on AMX accumulation without result write (#231144)
+
+- **Commit:** `1ff1fd5c5c6454cac5a78136d895af42f2ae35f1`
+- **Author / Date:** Adam Siemieniuk (2026-10-12)
+- **File:** `mlir/lib/Dialect/X86/Transforms/VectorContractToAMXDotProduct.cpp`
+- **Backend:** `amx`
+- **Notes:** [mlir][x86] Bails out on AMX accumulation that has no result write, preventing invalid tile codegen.
+
+## 587. sycl-compiler — [X86][AMX] Fix use iteration when reloading tiles in FastPreTileConfig (#228724)
+
+- **Commit:** `e400d7417ad09c9b8cd1fad465025cf6472d9aa0`
+- **Author / Date:** Aochang Liu (2026-10-12)
+- **File:** `llvm/lib/Target/X86/X86FastPreTileConfig.cpp`
+- **Backend:** `amx`
+- **Notes:** [X86][AMX] Fixes the use-iteration when reloading tiles in FastPreTileConfig, a tile-reload correctness bug.
+
+## 588. sycl-compiler — [X86][AMX-AVX512] Update intrinsic Operation to match with ISE062, NFCI (#219868)
+
+- **Commit:** `e821909b63ce7d8cc36c5b932068cbfc7230f447`
+- **Author / Date:** Phoebe Wang (2026-09-01)
+- **File:** `clang/lib/Headers/amxavx512intrin.h`
+- **Backend:** `amx`
+- **Notes:** [X86][AMX-AVX512] Updates intrinsic operations to match ISE062 (the Intel instruction-set extension spec).
+
+## 589. sycl-compiler — [SYCL][Graph][E2E] Test IPC memory with SYCL graph (#23703)
+
+- **Commit:** `dd3407a1d87c67a914de27168e960a8a95f28340`
+- **Author / Date:** Matthew Michel (2026-11-13)
+- **File:** `sycl/test-e2e/Graph/Inputs/ipc_memory.cpp`
+- **Backend:** `sycl`
+- **Notes:** [SYCL][Graph][E2E] Tests IPC memory together with SYCL graphs, verifying cross-process memory under graph replay.
+
+## 590. sycl-compiler — [UR][L0] Return false for UR_DEVICE_INFO_MEMORY_EXPORT_EXPORTABLE_DEVICE_MEM_EXP if no types are supported (#23613)
+
+- **Commit:** `a7ff6c730fd70d78e2b7d0f7896aad574a631f3e`
+- **Author / Date:** Nick Sarnie (2026-10-27)
+- **File:** `unified-runtime/source/adapters/level_zero/common/device.cpp`
+- **Backend:** `sycl`
+- **Notes:** [UR][L0] Returns false for the exportable-device-memory device info query when no handle types are supported, fixing host-device memory export capability detection.
+
+## 591. tgi — Bump neuron SDK version (#3260)
+
+- **Commit:** `79183d164728f080e1a571b7ff1f58bd0ed840b0`
+- **Author / Date:** David Corvoysier (2025-06-10)
+- **File:** `backends/neuron/tgi_entry_point.py`
+- **Backend:** `neuron`
+- **Notes:** Bumps the Neuron SDK version for AWS Trainium serving.
+
+## 592. vllm — [XPU] upgrade torch & ipex 2.9 on XPU platform (#29307)
+
+- **Commit:** `b8328b49fb9954575bd1d7b30b22bb626ee47624`
+- **Author / Date:** Kunshang Ji (2025-11-25)
+- **File:** `requirements/xpu.txt`
+- **Backend:** `ipex`
+- **Notes:** XPU: upgrades torch and IPEX to 2.9 on the Intel XPU platform.
+

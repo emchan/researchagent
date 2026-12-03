@@ -3,7 +3,8 @@
 Kernels found in the cloned repositories, **sorted by hardware backend**, followed by
 cross-backend comparisons of equivalent kernels. Every path below was enumerated from the
 working trees under `git-repos/` (`ls`/`find`), and file counts are actual counts at HEAD.
-Commit references (`hash`) resolve in `findings.db` / `docs/findings.md`.
+Commit references (`hash`) resolve in `findings.db` / [`findings.md`](findings.md), and the
+declared dependency that pulls each kernel library in is in [`dependencies.md`](dependencies.md).
 
 ## Backend index
 
@@ -202,8 +203,20 @@ model-fused KV kernels (`fused_qknorm_rope_kernel.cu`,
   USM address-range handle (`9cb6520984`), USM handler counterparts (`7ef4d465d8`), async-alloc
   fast paths (`95ed219971`, `763da34694`, `16fff99e15`), graph record/replay (`51b7323ddc`,
   `74eda9c0f2`), PDL spec (`862a847e07`), FP8/FP4 Joint Matrix on CRI (`93d48619f1`).
-- **vLLM XPU** — `vllm/platforms/xpu.py`, `vllm/_xpu_ops.py`, `vllm/kernels/` XPU paths,
-  `requirements/xpu.txt` (`triton==3.9.0+xpu`, `vllm-xpu-kernels`).
+- **vLLM XPU** — `vllm/platforms/xpu.py`, `vllm/_xpu_ops.py`, `requirements/xpu.txt`
+  (`triton==3.9.0+xpu`, `vllm-xpu-kernels`). vLLM first built its Intel path on **IPEX**
+  (IPEX-optimized Punica LoRA wrapper `ec261b0291`, custom MoE routing in IPEX `6e97eccf5d`,
+  AWQ skipped-layer fix `f37e8938d2`, torch+IPEX 2.9 bump `b8328b49fb`) and then **deprecated
+  IPEX in favour of `vllm-xpu-kernels`** (`e10604480b`, cleanup `cb9574eb85`).
+- **IPEX (Intel Extension for PyTorch) as a kernel supplier** — the same migration recurs across
+  the ecosystem: TGI used IPEX for MoE (`a5ecd6e5` Mixtral/Phi-MoE), flash LLM/VLM
+  (`459fbdeb`), FP8 KV-cache / softcap / sliding-window (`51a0b9d1`) and CPU/XPU stack bumps
+  (`feaa2477`, `892a26e5`), with Triton as the fallback where IPEX had no GPTQ path
+  (`6624fec1`); Transformers/Diffusers dropped IPEX once PyTorch ≥ 2.6 covered it (`94ae1ba5b5`,
+  `683c3e9f3e`, `e2bdc13375`, `b2816da802`), DeepSpeed likewise (`d8e15da43`), and PyTorch
+  exported symbols so IPEX could build on Windows (`3112d2a2b68`) before removing the in-tree
+  IPEX Dynamo backend (`d62a80adc34`). **Net effect: IPEX kernels were replaced by upstream
+  PyTorch XPU/SYCL, Triton, and vendor kernel packages.**
 - **TensorFlow oneAPI** — `tensorflow/third_party/xla/third_party/oneccl/`,
   `xla/backends/gpu/collectives/oneccl_communicator.h`, Intel Triton hook under
   `third_party/xla/third_party/triton/intel_xpu/` (`491cd4a15dd`, `281d38c5ecd`, `9effe926488`).
@@ -223,8 +236,17 @@ model-fused KV kernels (`fused_qknorm_rope_kernel.cu`,
   `im2col{,_3d}`, `argsort{,_large}`, `topk`, `cumsum{,_multipass1,_multipass2}`,
   `gated_delta_net{,_cm,_cm2}`, `fwht`, `gla`, `glu_{head,main}`, `geglu`, `reglu`,
   `opt_step_adamw`, `opt_step_sgd`, `quantize_q8_1`, `multi_add`, `dsv4_hc_{pre,post,comb}`,
-  `cross_entropy_loss`, `feature-tests`. Host side: `ggml/src/ggml-vulkan/` (5 `.cpp`, memory
-  allocator, pipeline cache).
+  `cross_entropy_loss`, `feature-tests`. Host side: `ggml/src/ggml-vulkan/` (`ggml-vulkan.cpp`,
+  `ggml-vulkan-common.h`, memory allocator, pipeline cache). Notable kernel work: stream-K
+  `MUL_MAT` (`573aa89de`), mixed-sign integer dots enabling MMQ (`7a4117eef`), RDNA4 mat-vec
+  tuning for Q3_K/Q5_K/IQ4_XS (`fb7090df5`), coopmat2 gated-delta-net (`3b103f75e`) plus a
+  chunked GDN implementation (`16f80bd0c`), RMS_NORM_MUL_ROPE loop-control optimization
+  (`c0b97be0b`), non-contiguous `SCALE` src (`8a97fa98a`), ssm_scan state size 96
+  (`d141011c2`), FA compact bias for Inkling-2 Mini (`f89a243d5`), storage-only-FP16 zero in
+  DIAG/TRI (`ecafc6714`); and driver-workaround fixes — unrolling FA coopmat1 around an AMD
+  Windows driver bug (`362ac9297`), RDNA1 architecture misclassification by Windows drivers
+  (`46ba8b700`), subgroup arithmetic disabled on Qualcomm drivers (`8bf88ba93`), unaligned-range
+  memset on non-UMA devices (`b05204927`), empty-conv3d validation error (`d67b7a99d`).
 - **PyTorch** — `aten/src/ATen/native/vulkan/` (`api/`, `impl/`, `ops/`) with
   `vulkan/glsl/` (120 shaders: `abs.glsl`, `adaptive_avg_pool2d.glsl`, `avg_pool2d.glsl`,
   `batchnorm.glsl`, `binary_op_{scalar,tensor}.glsl`, `cat_feature.glsl`, `clamp.glsl`,
@@ -253,6 +275,14 @@ model-fused KV kernels (`fused_qknorm_rope_kernel.cu`,
   `argsort.cl`, `argmax.cl`, `cumsum.cl`, `clamp.cl`, `concat.cl`, `conv2d.cl`,
   `conv2d_f16_f32.cl`, `conv2_dw.cl`, `cpy.cl`, `cvt.cl`, `diag.cl`, `expm1.cl`,
   `fill.cl`, `fwht.cl`, `gelu.cl`, `dsv4_hc*.cl`, `abs.cl`, `add.cl`, `add_id.cl`, `arange.cl`.
+  Qualcomm Adreno work is a large share of this backend: A850 coopmat GEMM (`1fb8a2696`), CLC
+  coopmat MoE kernels for q4_0…q6_k/mxfp4 (`e6443bd7e`), INT8 binary MoE host wiring
+  (`47d6192fc`), **pre-compiled Adreno device binaries fetched at configure time** for
+  Windows-on-Snapdragon (`fd24ee26a`), decomposed flash-attention for Adreno (`e1f7593c3`) with
+  DP4A INT8 K·Q (`c406f4367`) and GQA-head folding (`7e960f40f`), spec-verify coop-k GEMMs
+  (`af5c58347`, `9fa7a33cb`), f32 `MUL_MAT_ID` (`53eb66943`), and per-generation compiler-quirk
+  toggles (`d9dae0344`). Bug fixes: bin-FA prefill defects (`d261e49e7`), q4_k mat-vec OOB plus
+  strided-cpy/group_norm/bf16-sigmoid issues (`1ae047c92`), GDN QK offsets (`12d47ba2f`).
   Host: `ggml-opencl.cpp`, `cl-program-cache.cpp`, `fa_tune.h` (program cache + tuning).
 - **TensorFlow Lite** — `tensorflow/lite/delegates/gpu/cl/kernels/` (OpenCL GPU delegate:
   convolution, depthwise convolution, pooling, elementwise, fully-connected, softmax, transpose,
@@ -294,7 +324,7 @@ model-fused KV kernels (`fused_qknorm_rope_kernel.cu`,
 
 - `directml/Libraries/DirectMLX.h` — header-only C++ operator DSL (kernels as DML operators).
 - `directml/DxDispatch/` — device/queue/buffer abstraction (custom cache-coherent UMA heaps,
-  `d6a5919cec`-style heap selection; findings `6a5919cec`, `8baf9fd3c`, `1c6427aa6`, `ac9f01c2c`).
+  heap-selection work; findings `6a5919cec`, `8baf9fd3c`, `1c6427aa6`, `ac9f01c2c`).
 - `directml/Python/` — Python bindings, vendored `gpgmm` allocator and `pybind11`.
 - `directml/Samples/` — operator/shader-level samples: `HelloDirectML`, `DirectML_ESRGAN`,
   `DirectMLSuperResolution`, `DirectMLNpuInference`, `yolov4` (NPU / Generic-ML paths).
@@ -379,7 +409,28 @@ model-fused KV kernels (`fused_qknorm_rope_kernel.cu`,
 ### AMX (Intel Advanced Matrix Extensions)
 
 - `llama-cpp/ggml/src/ggml-cpu/amx/` (`amx.cpp`, `mmq.cpp`) — AMX tile-based quantized matmul.
-- `vllm/csrc/cpu/cpu_attn_amx.hpp`, `cpu_attn_amx_fp8.hpp` — attention on AMX.
+- `vllm/csrc/cpu/cpu_attn_amx.hpp`, `cpu_attn_amx_fp8.hpp` — attention on AMX, plus a native
+  **AMX-FP8 attention** implementation for Diamond Rapids (`1c344ed41e`), an **AMX-only MLA**
+  backend for DeepSeek V2/V3/R1 (`e4d61d0d22`), fused GDN on AMX (`b4601ad43f`) with FP16/BF16
+  persisted GDN state (`c6c33f2b1f`), and fixes for FP8 underflow (`93de77c5ed`) and >2-D
+  activation flattening in the AMX INT8 W8A8 linear path (`42472f9903`).
+- `sglang`: MXFP4 GEMM kernels on Intel AMX for the GPT-OSS family (`af62bd9486`), explicit
+  AVX512+AMX instruction-set enablement in the CPU build (`512bfbb1e1`), AMX GQA
+  extend-attention fix (`5147de26e4`), AMX support for auto-round quantization (`fad376d3ee`),
+  AMX optimizations for CPU diffusion (`177c048c68`, later reverted by `5ce5e1ee3e`).
+- `llama-cpp`: AMX moved out of a standalone backend into `ggml-cpu/amx/` (`7cc2d2c88`), then
+  batched support and fixes (`4e76d24f2`), tile-level optimization (`37a77fb05`) and an
+  unaligned-access fix (`a23b9bdbd`).
+- `pytorch` Inductor CPU: AMX micro-kernels for INT4 weight-only GEMM templates
+  (`b6f84b3b0fe`, `b247e5db33d`), VNNI weight packing folded into the AMX GEMM kernel
+  (`2fb9416e6fe`), int8 weight-only AMX micro-kernel fixes (`e77ca199997`, `5a1954eb938`), a
+  qlinear-cache FP8 fix on non-AMX x86 (`4e8b22790fc`), and FA3-on-CPU overlapping AMX GEMM
+  with AVX softmax (`96afbf4f37a`).
+- `sycl-compiler` MLIR x86: AMX loop-carried accumulation fix (`04aa80ac79`), bail-out on
+  accumulation without a result write (`1ff1fd5c5c`), tile-reload fix in FastPreTileConfig
+  (`e400d7417a`), declared memory effects for AMX intrinsics (`07dc9622d3`), AMX nano-kernel
+  lowering patterns (`739a430642`, `7b8d7c9d68`), ISE062 intrinsic updates (`e821909b63`) and
+  removal of AMX-TF32 to match the silicon (`5bca42d7d7`).
 - `sglang/python/sglang/srt/layers/amx_utils.py`, `attention/intel_amx_backend.py`.
 - `sycl-compiler/mlir/` — AMX / Joint-Matrix lowering, VNNI operand fixes (`9a9abb8b32`),
   TF32 removal (`c3c5d6383b`), FP8/FP4 Joint Matrix on Crescent Island (`93d48619f1`).

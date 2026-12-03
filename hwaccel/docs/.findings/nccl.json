@@ -1,1 +1,110 @@
-[["nccl", "0768b9ee", "Avoids unnecessary CUDA host registration (cudaHostRegister) in PXN proxies, cutting pinned-host-memory setup cost and failures in multi-rail proxy paths.", "cuda"], ["nccl", "7575e23f", "GDR: honors the cuMem host allocation policy, so GPUDirect RDMA respects the user's unified/managed host-memory allocation settings.", "cuda"], ["nccl", "066b8d0c", "Bugfix: closes the imported SHM segment in CE memcpy mode when using cuMem (VMM), fixing a leaked virtual-memory handle per peer.", "cuda"], ["nccl", "e9de4c61", "Bugfix: buffer registration returns a NULL handle when skipping a CPU-backed buffer, avoiding invalid device-memory registrations.", "cuda"], ["nccl", "856e78af", "Bugfix: validates and initializes the registration handle for user-buffer registration (symmetric windows).", "cuda"], ["nccl", "2e1c966c", "Enables copy-engine (CE) batch copies inside CUDA graph capture, so graph-replayed collectives can use batched DMA copies.", "cuda"], ["nccl", "36807e4a", "Graph: caps p2p channels by maxCTAs after rounding up to a power of two, fixing over-subscribed graph plans.", "cuda"], ["nccl", "762d1616", "Tuning: selects registered-buffer CTA counts on B200 by node count, improving zero-copy/registered-buffer collective throughput.", "cuda"], ["nccl", "6c51b6cb", "Adds an opt-in symmetric AlltoAll LL kernel using NVLink symmetric memory windows.", "cuda"], ["nccl", "ec43da6f", "Adds cgaClusterSize to the symmetric tuning info, exposing thread-block-cluster size to the symmetric-kernel tuner.", "cuda"], ["nccl", "22ee0247", "Improves LL128 protocol performance on NVLink.", "cuda"], ["nccl", "06d94f7b", "Improves the performance of the LL and LL128 device-side flow processing.", "cuda"], ["nccl", "3c74619c", "Bugfix: fixes race conditions in the net_socket transport code (socket proxy hangs/corruption).", "cuda"], ["nccl", "e7b7d385", "Bugfix: throttles the abort poll in the shared-memory allgather, avoiding a busy-poll that starved progress.", "cuda"], ["nccl", "acc8d06c", "Bugfix: fixes Windows shared-memory collisions between communicators.", "cuda"], ["nccl", "d884e79c", "Bugfix: avoids a Windows crash when NCCL_DEBUG_FILE is set.", "cuda"], ["nccl", "d884e79c", "Fixes Windows Arm64 compilation, enabling NCCL builds on ARM Windows hosts.", "cpu"], ["nccl", "5bd23c96", "Graph search: skips GPU link scoring when an NVSwitch is present, speeding topology detection.", "cuda"]]
+[
+ [
+  "nccl",
+  "0768b9ee",
+  "Avoids unnecessary CUDA host registration (cudaHostRegister) in PXN proxies, cutting pinned-host-memory setup cost and failures in multi-rail proxy paths.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "7575e23f",
+  "GDR: honors the cuMem host allocation policy, so GPUDirect RDMA respects the user's unified/managed host-memory allocation settings.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "066b8d0c",
+  "Bugfix: closes the imported SHM segment in CE memcpy mode when using cuMem (VMM), fixing a leaked virtual-memory handle per peer.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "e9de4c61",
+  "Bugfix: buffer registration returns a NULL handle when skipping a CPU-backed buffer, avoiding invalid device-memory registrations.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "856e78af",
+  "Bugfix: validates and initializes the registration handle for user-buffer registration (symmetric windows).",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "2e1c966c",
+  "Enables copy-engine (CE) batch copies inside CUDA graph capture, so graph-replayed collectives can use batched DMA copies.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "36807e4a",
+  "Graph: caps p2p channels by maxCTAs after rounding up to a power of two, fixing over-subscribed graph plans.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "762d1616",
+  "Tuning: selects registered-buffer CTA counts on B200 by node count, improving zero-copy/registered-buffer collective throughput.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "6c51b6cb",
+  "Adds an opt-in symmetric AlltoAll LL kernel using NVLink symmetric memory windows.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "ec43da6f",
+  "Adds cgaClusterSize to the symmetric tuning info, exposing thread-block-cluster size to the symmetric-kernel tuner.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "22ee0247",
+  "Improves LL128 protocol performance on NVLink.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "06d94f7b",
+  "Improves the performance of the LL and LL128 device-side flow processing.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "3c74619c",
+  "Bugfix: fixes race conditions in the net_socket transport code (socket proxy hangs/corruption).",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "e7b7d385",
+  "Bugfix: throttles the abort poll in the shared-memory allgather, avoiding a busy-poll that starved progress.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "acc8d06c",
+  "Bugfix: fixes Windows shared-memory collisions between communicators.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "9d70ea67",
+  "Bugfix: avoids a Windows crash when NCCL_DEBUG_FILE is set.",
+  "cuda"
+ ],
+ [
+  "nccl",
+  "d884e79c",
+  "Fixes Windows Arm64 compilation, enabling NCCL builds on ARM Windows hosts.",
+  "cpu"
+ ],
+ [
+  "nccl",
+  "5bd23c96",
+  "Graph search: skips GPU link scoring when an NVSwitch is present, speeding topology detection.",
+  "cuda"
+ ]
+]

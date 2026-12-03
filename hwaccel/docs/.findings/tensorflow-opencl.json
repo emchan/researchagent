@@ -1,0 +1,12 @@
+[
+["tensorflow","03d141bf566","Enables the OpenCL GPU delegate, making the OpenCL-accelerated TFLite inference path active by default for supported builds.","opencl"],
+["tensorflow","a682e636db5","Bugfix: fixes a heap buffer overflow in the TFLite OpenCL delegate — a memory-safety bug in the OpenCL GPU path.","opencl"],
+["tensorflow","e84e00eec1b","Loads OpenCL extension functions in the CLDevice constructor, so delegate code can call vendor extensions without static linking against them.","opencl"],
+["tensorflow","238f6ec1eda","Adds conditional compilation for OpenGL/OpenCL interop in the OpenCL delegate, so the shared-texture path builds on devices without GL interop.","opencl"],
+["tensorflow","c74413605c5","Adds the cl_khr_semaphore extension to the TFLite OpenCL wrapper, enabling cross-API (GL/OpenCL) synchronization on OpenCL devices.","opencl"],
+["tensorflow","4af280c389b","LiteRT: adds OpenCL event support, exposing device-side event timing/waiting in the new LiteRT runtime.","opencl"],
+["tensorflow","bb4399dab9d","LiteRT: adds an OpenCL tensor buffer (Lock/Unlock, singleton CL environment) so models can run on OpenCL with tensor I/O, plus a compile test using OpenCL tensorbuffers.","opencl"],
+["tensorflow","706c5f2310b","LiteRT: loads the OpenCL library through the Alloc() method, formalizing how the OpenCL driver is discovered and loaded at runtime.","opencl"],
+["tensorflow","40016aca31a","Guards additional headers and members behind LITERT_HAS_OPENCL_SUPPORT (and OpenGL), so the runtime builds cleanly without an OpenCL toolchain.","opencl"],
+["tensorflow","ca947d53a58","Disables KCFI (kernel control-flow integrity) checks on OpenCL driver calls in the TFLite GPU delegate, fixing a crash from clang's KCFI instrumentation on dynamically loaded OpenCL functions.","opencl"]
+]

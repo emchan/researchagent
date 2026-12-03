@@ -1,20 +1,110 @@
 [
-["cutlass","dc6ae46e","Skips the CUDA-graph PDL (programmatic dependent launch) tutorial tests on SM80, since PDL graph capture requires Hopper+; documents the hardware requirement.","cuda"],
-["cutlass","b2ca083d","Bugfix: fixes a compilation error when combining the Stream-K scheduler with PDL (programmatic dependent launch).","cuda"],
-["cutlass","6c6b7855","Bugfix: fixes an SM90 hang with beta=1 and stream-K launch errors — a deadlock/launch bug in the Hopper collective.","cuda"],
-["cutlass","8dbce014","Adds a distributed example that uses TMA loads to read remote peer memory rank-by-rank, reduces within the CTA, and broadcasts via multimem TMA store — GPU-initiated peer/host-device data movement without cudaMemcpy.","cuda"],
-["cutlass","f9a5f76b","Replaces the fence-proxy call with the current routine in the all_reduce_tma example, fixing the multicast/membar ordering for NVLS all-reduce.","cuda"],
-["cutlass","3f4c086d","Adds a TMA-prefetch example targeting DRAM-latency-bound cases, using prefetch to hide memory latency.","cuda"],
-["cutlass","0edaa6e4","Bugfix: fixes an out-of-bounds TMA access in the wgmma_tma_sm90 tutorial.","cuda"],
-["cutlass","87a5dc63","examples/77: issues one setmaxnreg for forward warpgroup 3 and adds tcgen05.wait::ld before releasing TMEM, fixing a tensor-memory release race on Blackwell.","cuda"],
-["cutlass","99346f98","examples/93: waits for the Acc2 tcgen05.ld to complete before releasing TMEM, fixing a use-after-free race on Blackwell tensor memory.","cuda"],
-["cutlass","76dfbbe5","examples/77: orders each load-warp lane's acquire before the TMA, fixing a synchronization/ordering bug in the Hopper FMHA example.","cuda"],
-["cutlass","befcde08","Enables tcgen05 block-scaled ops on Thor (SM110), extending Blackwell tensor-core MMA to the automotive/embedded part.","cuda"],
-["cutlass","0ce648f5","SM120: adds a pointer-array TMA collective for tensor/token-scaled FP8 grouped GEMM, enabling paged TMA descriptor arrays for MoE on GeForce Blackwell.","cuda"],
-["cutlass","b50d8fd7","Bugfix: fixes SM89 FP8 blockwise swizzle scale indexing, correcting per-block scale addressing on Ada.","cuda"],
-["cutlass","976d0521","Bugfix: fixes ScaledBasis equality for mismatched bases and adds an SM120 sparse-metadata divisibility assert.","cuda"],
-["cutlass","2fafefb7","Bugfix: sets NumSplitsM to 1 when TileShapeM < 128 in the SM90 FP8 blockwise-scaling CollectiveMma, fixing split-M addressing.","cuda"],
-["cutlass","ebf3165e","Bugfix: bypasses launch grids for SM120 kernels built with an SM90 mainloop and SM100 tile scheduler, avoiding invalid grid configuration.","cuda"],
-["cutlass","c900acd6","Preserves Blackwell example performance across CUDA backends/driver versions, avoiding regressions from backend changes.","cuda"],
-["cutlass","f6eabbda","Adds compile-time epilogue activation to the SM120 CuTe DSL GEMM so the epilogue is specialized at build time rather than branched at runtime.","cuda"]
+ [
+  "cutlass",
+  "dc6ae46e",
+  "Skips the CUDA-graph PDL (programmatic dependent launch) tutorial tests on SM80, since PDL graph capture requires Hopper+; documents the hardware requirement.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "b2ca083d",
+  "Bugfix: fixes a compilation error when combining the Stream-K scheduler with PDL (programmatic dependent launch).",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "6c6b7855",
+  "Bugfix: fixes an SM90 hang with beta=1 and stream-K launch errors \u2014 a deadlock/launch bug in the Hopper collective.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "8dbce014",
+  "Adds a distributed example that uses TMA loads to read remote peer memory rank-by-rank, reduces within the CTA, and broadcasts via multimem TMA store \u2014 GPU-initiated peer/host-device data movement without cudaMemcpy.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "f9a5f76b",
+  "Replaces the fence-proxy call with the current routine in the all_reduce_tma example, fixing the multicast/membar ordering for NVLS all-reduce.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "3f4c086d",
+  "Adds a TMA-prefetch example targeting DRAM-latency-bound cases, using prefetch to hide memory latency.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "0edaa6e4",
+  "Bugfix: fixes an out-of-bounds TMA access in the wgmma_tma_sm90 tutorial.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "87a5dc63",
+  "examples/77: issues one setmaxnreg for forward warpgroup 3 and adds tcgen05.wait::ld before releasing TMEM, fixing a tensor-memory release race on Blackwell.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "99346f98",
+  "examples/93: waits for the Acc2 tcgen05.ld to complete before releasing TMEM, fixing a use-after-free race on Blackwell tensor memory.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "76dfbbe5",
+  "examples/77: orders each load-warp lane's acquire before the TMA, fixing a synchronization/ordering bug in the Hopper FMHA example.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "becfce08",
+  "Enables tcgen05 block-scaled ops on Thor (SM110), extending Blackwell tensor-core MMA to the automotive/embedded part.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "0ce648f5",
+  "SM120: adds a pointer-array TMA collective for tensor/token-scaled FP8 grouped GEMM, enabling paged TMA descriptor arrays for MoE on GeForce Blackwell.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "b50d8fd7",
+  "Bugfix: fixes SM89 FP8 blockwise swizzle scale indexing, correcting per-block scale addressing on Ada.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "976d0521",
+  "Bugfix: fixes ScaledBasis equality for mismatched bases and adds an SM120 sparse-metadata divisibility assert.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "2fafefb7",
+  "Bugfix: sets NumSplitsM to 1 when TileShapeM < 128 in the SM90 FP8 blockwise-scaling CollectiveMma, fixing split-M addressing.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "ebf3165e",
+  "Bugfix: bypasses launch grids for SM120 kernels built with an SM90 mainloop and SM100 tile scheduler, avoiding invalid grid configuration.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "c900acd6",
+  "Preserves Blackwell example performance across CUDA backends/driver versions, avoiding regressions from backend changes.",
+  "cuda"
+ ],
+ [
+  "cutlass",
+  "f6eabbda",
+  "Adds compile-time epilogue activation to the SM120 CuTe DSL GEMM so the epilogue is specialized at build time rather than branched at runtime.",
+  "cuda"
+ ]
 ]

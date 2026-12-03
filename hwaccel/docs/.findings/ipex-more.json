@@ -1,0 +1,19 @@
+[
+["tgi","a5ecd6e5","Adds an IPEX (Intel Extension for PyTorch) MoE implementation so Mixtral and Phi-MoE run on Intel CPU/XPU through IPEX kernels.","ipex"],
+["tgi","459fbdeb","Enables the Transformers flash-LLM / flash-VLM paths under IPEX, so IPEX-served models use the fused attention implementations.","ipex"],
+["tgi","6624fec1","Falls back to Triton for GPTQ cases IPEX cannot handle, a workaround for IPEX quantization-kernel gaps on Intel.","ipex"],
+["tgi","892a26e5","Upgrades the IPEX CPU stack to fix a coredump when serving tiiuae/falcon-7b-instruct with paged attention.","ipex"],
+["tgi","feaa2477","Updates IPEX and torch to 2.6 for the CPU backend, keeping the Intel path on a supported IPEX release.","ipex"],
+["vllm","e10604480b","XPU: deprecates the IPEX dependency and switches the Intel platform to the dedicated vllm-xpu-kernels package, moving XPU kernels out of IPEX.","ipex"],
+["vllm","cb9574eb85","XPU: cleans up the remaining IPEX code and documentation after the switch to vllm-xpu-kernels.","ipex"],
+["vllm","f37e8938d2","XPU bugfix: fixes AWQ skipped-layer detection inside the IPEX quantization path, so AWQ modules excluded from quantization were handled correctly.","ipex"],
+["vllm","ec261b0291","XPU: uses the IPEX-optimized Punica wrapper for LoRA kernels on Intel GPUs.","ipex"],
+["vllm","6e97eccf5d","XPU: enables custom routing functions in IPEX for Llama4 MoE, plugging vLLM's expert routing into IPEX's fused MoE kernel.","ipex"],
+["transformers","94ae1ba5b5","Bugfix: corrects the XPU availability check — PyTorch >= 2.6 no longer needs IPEX, so the old requirement blocked the XPU path.","ipex"],
+["transformers","683c3e9f3e","Removes the IPEX and CCL requirements for XPU and CPU now that upstream PyTorch covers the functionality.","ipex"],
+["transformers","e2bdc13375","Removes the IPEX requirement for bitsandbytes on CPU, dropping an Intel-only dependency from the quantization path.","ipex"],
+["transformers","b2816da802","Bugfix: fixes XPU failures on PyTorch 2.7/2.8 without IPEX and enables HQQ cases on XPU.","ipex"],
+["pytorch","3112d2a2b68","Exports function symbols so Intel Extension for PyTorch can be built against PyTorch on Windows — an upstream enabler for the IPEX backend.","ipex"],
+["pytorch","d62a80adc34","Removes the IPEX backend from the in-tree Dynamo/Inductor backends, ending the experimental in-tree integration.","ipex"],
+["deepspeed","45b363504","XPU: uses host time instead of XPU time when the IPEX version is older than 2.5, working around a missing device-timer API in old IPEX.","ipex"]
+]
