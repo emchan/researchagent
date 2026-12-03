@@ -1,6 +1,6 @@
 # Findings — tgi
 
-Generated from [`findings.db`](../findings.db) — 33 findings across 8 backends. See also [`findings.md`](findings.md) (all projects) and [`findings.html`](findings.html) (interactive).
+Generated from [`findings.db`](../findings.db) — 34 findings across 8 backends. See also [`findings.md`](findings.md) (all projects) and [`findings.html`](findings.html) (interactive).
 
 ## Summary table
 
@@ -9,12 +9,12 @@ Generated from [`findings.db`](../findings.db) — 33 findings across 8 backends
 | `rocm` | 8 | `9c26b52940f6` (2025-04-07) | Use ROCM 6.3.1 (#3141) |
 | `ipex` | 7 | `6624fec1f97c` (2025-08-19) | Some gptq case could not be handled by ipex. but could be handle by triton (#3298) |
 | `xpu` | 6 | `6a2fa8354072` (2025-08-19) | XCCL for XPU (#3252) |
-| `hpu` | 4 | `24c2bff65924` (2025-07-17) | Gaudi gptq gidx support (#3297) |
+| `hpu` | 5 | `24c2bff65924` (2025-07-17) | Gaudi gptq gidx support (#3297) |
 | `neuron` | 3 | `8801ba12cffc` (2025-08-26) | Optimum neuron 0.3.0 (#3308) |
 | `cuda` | 3 | `c6071749db61` (2025-09-08) | Fix mask passed to flashinfer (#3324) |
 | `oneapi` | 1 | `6685e8fcdaf7` (2024-12-06) | use oneapi 2024 docker image directly for xpu (#2793) |
 | `cpu` | 1 | `80e7d98f8870` (2025-01-29) | Hotfixing intel-cpu (not sure how it was working before). (#2967) |
-| **all** | **33** | | |
+| **all** | **34** | | |
 
 ## Findings
 
@@ -281,4 +281,12 @@ Generated from [`findings.db`](../findings.db) — 33 findings across 8 backends
 - **File:** `backends/neuron/tgi_entry_point.py`
 - **Backend:** `neuron`
 - **Notes:** Bumps the Neuron SDK version for AWS Trainium serving.
+
+### 34. [gaudi] Refine rope memory, do not need to keep sin/cos cache per layer (#3274)
+
+- **Commit:** `719907410b0fc71fad4ca7c36f76b2cf4ad7cb64`
+- **Author / Date:** Wang, Yi (2025-06-23)
+- **File:** `backends/gaudi/server/text_generation_server/layers/rotary.py`
+- **Backend:** `hpu`
+- **Notes:** Gaudi: refines RoPE memory handling by dropping the per-layer sin/cos cache, a memory-reduction change on the Intel Habana backend.
 

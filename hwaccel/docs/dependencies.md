@@ -19,7 +19,7 @@ Legend: **★** = dependency that supplies the project's embedded AI kernels; **
 | llama-cpp | torch (CPU tooling), transformers, sentencepiece; ggml is self-contained | 19 `ggml-*` backends, no external kernel dep | vulkan×20, opencl×15, amx×4, webgpu×3 |
 | vllm | torch, FlashInfer, CUTLASS DSL, AITER, Marlin, tpu-inference, vllm-xpu-kernels | per-backend `requirements/*.txt` | rocm×9, cuda×8, xpu×6, amx×6 |
 | sglang | torch, flashinfer, sglang-kernel / sgl-kernel, DeepEP/DeepGEMM, TileLang, NVSHMEM | AMD work via `3rdparty/amd` + AITER | rocm×10, cuda×6, amx×6, musa×5 |
-| tgi | transformers, tokenizers, kernels hub, bitsandbytes, flashinfer; Rust router | Gaudi/Neuron/ROCm/XPU backend crates | rocm×8, ipex×7, xpu×6, hpu×4 |
+| tgi | transformers, tokenizers, kernels hub, bitsandbytes, flashinfer; Rust router | Gaudi/Neuron/ROCm/XPU backend crates | rocm×8, ipex×7, xpu×6, hpu×5 |
 | tensorflow | XLA (vendored `third_party/xla`), cuDNN/cuBLAS, oneCCL, Triton codegen | TFLite Vulkan/OpenCL/Metal delegates | opencl×10, triton×7, vulkan×5, rocm×4 |
 | deepspeed | torch, Triton, transformers, accelerate; per-accelerator op builders | CPU Adam + NPU/HPU/XPU builder kernels | npu×7, xpu×5, rocm×4, metal×3 |
 | transformers | torch, accelerate, tokenizers, safetensors, kernels-community | flash-attn kernels resolved from the Hub | rocm×6, metal×4, xpu×4, ipex×4 |
