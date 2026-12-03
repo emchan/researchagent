@@ -4739,3 +4739,11 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Backend:** `ipex`
 - **Notes:** XPU: upgrades torch and IPEX to 2.9 on the Intel XPU platform.
 
+## 593. tgi — [gaudi] Refine rope memory, do not need to keep sin/cos cache per layer (#3274)
+
+- **Commit:** `719907410b0fc71fad4ca7c36f76b2cf4ad7cb64`
+- **Author / Date:** Wang, Yi (2025-06-23)
+- **File:** `backends/gaudi/server/text_generation_server/layers/rotary.py`
+- **Backend:** `hpu`
+- **Notes:** Gaudi: refines RoPE memory handling by dropping the per-layer sin/cos cache, a memory-reduction change on the Intel Habana backend.
+

@@ -1,9 +1,9 @@
 # Authors of Non-CUDA / CUDA-Backend Work
 
-This document records the people behind the 592 findings in `findings.db`: who they are,
+This document records the people behind the 593 findings in `findings.db`: who they are,
 which projects they touched, their (inferred) affiliation, the languages each project is written
-in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-01; 409 of the
-592 findings concern non-CUDA backends and 183 concern CUDA features/bugs.
+in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-01; 410 of the
+593 findings concern non-CUDA backends and 183 concern CUDA features/bugs.
 
 **Method / caveats**
 - Author name, e-mail and date were read from the commits recorded in `findings.db`
@@ -15,7 +15,7 @@ in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-01; 
   `A. Unique TensorFlower` (7), `jax authors` (4), `bottler` (1), `LightSeek Foundation` (1).
 - Languages are a file census of each repository (`git ls-files` extension counts), not of the
   individual's own code.
-- 364 distinct author identities contributed the 592 findings; only 8 span
+- 364 distinct author identities contributed the 593 findings; only 8 span
   ≥2 projects, which shows backend work is organised per-vendor rather than per-person.
 
 Regenerate with `python3 make_authors.py`.
@@ -24,7 +24,7 @@ Regenerate with `python3 make_authors.py`.
 
 | Affiliation | Findings | Distinct authors | Main projects | Main backends |
 |--|--:|--:|---|---|
-| Intel | 112 | 56 | sycl-compiler, tgi, pytorch, vllm | sycl, xpu, amx, ipex |
+| Intel | 113 | 56 | sycl-compiler, tgi, pytorch, vllm | sycl, xpu, amx, ipex |
 | independent/unspecified | 111 | 64 | thunderkittens, pytorch, deepspeed, sageattention | cuda, rocm, metal, dml |
 | GitHub (unspecified) | 108 | 84 | vllm, xformers, transformers, diffusers | cuda, rocm, tpu, vulkan |
 | AMD | 51 | 41 | rccl, sglang, pytorch, vllm | rocm, amx |
@@ -47,7 +47,7 @@ Regenerate with `python3 make_authors.py`.
 
 | # | Author | Affiliation (from commit e-mail) | Projects (findings) | Backends | Findings | Active window |
 |--:|---|---|---|---|--:|---|
-| 1 | Wang, Yi | Intel | tgi×18, diffusers×2, transformers×1 | xpu, ipex, hpu, oneapi | 21 | 2024-10-30 → 2026-11-02 |
+| 1 | Wang, Yi | Intel | tgi×19, diffusers×2, transformers×1 | xpu, ipex, hpu, oneapi | 22 | 2024-10-30 → 2026-11-02 |
 | 2 | Stuart Sul | independent/unspecified | thunderkittens×14 | cuda, cpu | 14 | 2025-10-09 → 2026-08-18 |
 | 3 | Diego Caballero | NVIDIA | cuda-tile×8 | cuda | 8 | 2025-12-17 → 2026-11-06 |
 | 4 | lhez | qti.qualcomm.com | llama-cpp×7 | opencl | 7 | 2026-11-09 → 2026-11-30 |
@@ -92,7 +92,7 @@ Regenerate with `python3 make_authors.py`.
 
 | Author | Findings | Projects | Backends | Contact domain |
 |---|--:|---|---|---|
-| Wang, Yi | 21 | tgi (18), diffusers (2), transformers (1) | xpu, ipex, hpu, oneapi | `intel.com` |
+| Wang, Yi | 22 | tgi (19), diffusers (2), transformers (1) | xpu, ipex, hpu, oneapi | `intel.com` |
 | Chenggang Zhao | 7 | deep-gemm (4), deep-ep (3) | cuda | `deepseek.com` |
 | jiqing-feng | 5 | transformers (3), diffusers (2) | xpu, cuda, cpu | `intel.com` |
 | BADAOUI Abdennacer | 4 | transformers (3), diffusers (1) | rocm | `users.noreply.github.com` |
@@ -109,7 +109,7 @@ Regenerate with `python3 make_authors.py`.
 | llama-cpp | 51 | lhez (7), Ruben Ortlam (6), Jeff Bolz (4) | qti.qualcomm.com×16, independent/unspecified×7, Red Hat×6 | C++, TS, CUDA, OpenCL C |
 | vllm | 39 | Chaojun Zhang (3), Kunshang Ji (3), big_yellow_duck (2) | Intel×14, GitHub (unspecified)×13, AMD×6 | Python, Rust, CUDA, C++ |
 | sglang | 34 | Kevin Mi (2), jacky.cheng (2), Ma Mingfei (2) | GitHub (unspecified)×7, AMD×7, Intel×7 | Python, Rust, CUDA, C++ |
-| tgi | 33 | Wang, Yi (18), Mohit Sharma (6), Daniël de Kok (3) | Intel×18, independent/unspecified×6, independent×5 | Python, Rust, CUDA, C++ |
+| tgi | 34 | Wang, Yi (19), Mohit Sharma (6), Daniël de Kok (3) | Intel×19, independent/unspecified×6, independent×5 | Python, Rust, CUDA, C++ |
 | tensorflow | 30 | A. Unique TensorFlower (7), Fabio Riccardi (3), Christian Sigg (2) | Google×15, TensorFlow (Google)×7, Intel×4 | C++, Python, Starlark, Protobuf |
 | sycl-compiler | 26 | Artur Gainullin (4), Adam Siemieniuk (3), Krzysztof Filipek (2) | Intel×24, nisshoko.net×1, independent/unspecified×1 | C++, C, Fortran, Python |
 | deepspeed | 26 | Venus-Tzz (5), Ma, Guokai (3), Hangsong Gu (2) | independent/unspecified×10, Tencent×6, GitHub (unspecified)×4 | Python, C++, CUDA, Metal (MSL) |
