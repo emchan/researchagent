@@ -1,0 +1,21 @@
+[
+["vllm","1c344ed41e","CPU/AMX: adds a native AMX-FP8 attention implementation for Diamond Rapids, using AMX tile instructions (with FP8) for the attention matmuls on Intel CPUs.","amx"],
+["vllm","e4d61d0d22","CPU/AMX: adds an AMX-only high-performance MLA (multi-head latent attention) backend for DeepSeek V2/V3/R1 on Intel Xeon.","amx"],
+["vllm","b4601ad43f","CPU/AMX: adds fused gated-delta-net (GDN) support for the AMX CPU platform.","amx"],
+["vllm","93de77c5ed","CPU/AMX bugfix: fixes an underflow in the FP8 AMX attention path, which produced wrong scores for small values.","amx"],
+["vllm","42472f9903","CPU/AMX bugfix: flattens activations with more than 2 dimensions in the AMX INT8 W8A8 linear path, which otherwise mis-shaped the tile operands.","amx"],
+["vllm","c6c33f2b1f","CPU/AMX: supports FP16/BF16 persisted GDN state on AMX, so recurrent state stays in the low precision AMX can consume.","amx"],
+["llama-cpp","37a77fb05","GGML CPU/AMX: optimizes the AMX matmul kernel path (tiling/loop structure), improving quantized GEMM throughput on AMX-capable Xeon.","amx"],
+["llama-cpp","4e76d24f2","GGML CPU/AMX: fixes the AMX backend and adds batched support, so batched matmuls can use AMX tiles.","amx"],
+["llama-cpp","a23b9bdbd","Bugfix: fixes an unaligned memory access in the AMX code path, which could fault on non-aligned tile loads.","amx"],
+["llama-cpp","7cc2d2c88","Restructures AMX into the regular CPU backend (from a standalone backend), so AMX becomes an ISA variant of ggml-cpu rather than a separate device.","amx"],
+["sglang","af62bd9486","CPU/AMX: implements MXFP4 GEMM kernels on Intel AMX to support the GPT-OSS model family, using AMX tile ops for microscaling FP4.","amx"],
+["sglang","512bfbb1e1","CPU: explicitly enables AVX512 and AMX instruction sets in the build, ensuring the AMX kernels are actually generated.","amx"],
+["sglang","5147de26e4","Bugfix: fixes the AMX GQA extend-attention path, correcting grouped-query attention on Intel CPUs.","amx"],
+["pytorch","b6f84b3b0fe","Inductor/CPU: uses AMX-based micro-kernels when M > 4 in the INT4-weight GEMM template, routing 4-bit weight-only matmuls to AMX tiles.","amx"],
+["pytorch","2fb9416e6fe","Inductor/CPU: moves VNNI weight packing into the AMX GEMM kernel for contiguous batched matmul weights, avoiding a separate packing pass.","amx"],
+["pytorch","96afbf4f37a","Flash Attention 3 on CPU: AMX for the GEMMs overlapped with AVX softmax, an AMX-driven attention implementation for x86 servers.","amx"],
+["sycl-compiler","04aa80ac79","[mlir][x86] Fixes AMX loop-carried accumulation, so tile accumulators keep their values across loop iterations in the AMX lowering pipeline.","amx"],
+["sycl-compiler","07dc9622d3","[X86] Declares memory effects for the AMX intrinsics, letting the optimizer understand which tile memory the intrinsics read/write.","amx"],
+["sycl-compiler","5bca42d7d7","[X86] Removes AMX-TF32 support because the instruction was dropped from the hardware — the compiler is kept in sync with the silicon.","amx"]
+]

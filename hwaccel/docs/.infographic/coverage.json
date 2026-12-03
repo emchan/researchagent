@@ -14,7 +14,7 @@
  "deepspeed": {
   "cpu": 2,
   "cuda": 2,
-  "ipex": 1,
+  "ipex": 2,
   "metal": 3,
   "mlu": 1,
   "npu": 7,
@@ -47,12 +47,13 @@
   "triton": 1
  },
  "llama-cpp": {
+  "amx": 4,
   "cuda": 2,
   "metal": 2,
-  "opencl": 1,
+  "opencl": 15,
   "rocm": 2,
   "sycl": 3,
-  "vulkan": 4,
+  "vulkan": 20,
   "webgpu": 3
  },
  "megakernels": {
@@ -63,11 +64,13 @@
   "cuda": 17
  },
  "pytorch": {
-  "cpu": 4,
-  "cuda": 13,
+  "amx": 6,
+  "cpu": 8,
+  "cuda": 14,
+  "ipex": 2,
   "metal": 5,
-  "rocm": 10,
-  "xpu": 4
+  "rocm": 11,
+  "xpu": 6
  },
  "rccl": {
   "rocm": 19
@@ -77,17 +80,18 @@
   "triton": 3
  },
  "sglang": {
+  "amx": 6,
   "cpu": 2,
   "cuda": 6,
-  "musa": 4,
+  "musa": 5,
   "npu": 2,
   "rocm": 10,
   "xpu": 3
  },
  "sycl-compiler": {
-  "amx": 3,
+  "amx": 11,
   "cuda": 1,
-  "sycl": 12
+  "sycl": 14
  },
  "sycl-tla": {
   "sycl": 18
@@ -95,6 +99,7 @@
  "tensorflow": {
   "metal": 1,
   "oneapi": 3,
+  "opencl": 10,
   "rocm": 4,
   "triton": 7,
   "vulkan": 5
@@ -103,8 +108,8 @@
   "cpu": 1,
   "cuda": 3,
   "hpu": 4,
-  "ipex": 2,
-  "neuron": 2,
+  "ipex": 7,
+  "neuron": 3,
   "oneapi": 1,
   "rocm": 8,
   "xpu": 6
@@ -116,6 +121,7 @@
  "transformers": {
   "cpu": 1,
   "cuda": 3,
+  "ipex": 4,
   "metal": 4,
   "neuron": 1,
   "onnx": 1,
@@ -130,7 +136,9 @@
   "rocm": 17
  },
  "vllm": {
+  "amx": 6,
   "cuda": 8,
+  "ipex": 6,
   "rocm": 9,
   "tpu": 4,
   "xpu": 6

@@ -1,0 +1,18 @@
+[
+["llama-cpp","573aa89de","Vulkan backend: implements a stream-K MUL_MAT, distributing K-dimension work across workgroups for better occupancy on awkward GEMM shapes.","vulkan"],
+["llama-cpp","7a4117eef","Vulkan backend: enables MMQ (matrix-multiply-quantized) with mixed-sign integer dot products, widening the integer-tensor-core paths.","vulkan"],
+["llama-cpp","fb7090df5","Vulkan backend: improves RDNA4 mat-vec (MMVQ) performance for Q3_K, Q5_K and IQ4_XS quants on AMD consumer GPUs.","vulkan"],
+["llama-cpp","362ac9297","Vulkan bugfix: unrolls the FA coopmat1 array to work around a driver bug on AMD Windows, avoiding mis-compiling cooperative-matrix attention.","vulkan"],
+["llama-cpp","46ba8b700","Vulkan bugfix: fixes RDNA1 architecture misclassification by Windows drivers, which selected the wrong kernel path on older AMD GPUs.","vulkan"],
+["llama-cpp","b05204927","Vulkan bugfix: fixes memset over unaligned ranges on non-UMA devices, a memory-handling bug for discrete-GPU buffer clearing.","vulkan"],
+["llama-cpp","8bf88ba93","Vulkan: disables subgroup arithmetic on Qualcomm's driver, working around a broken SPIR-V subgroup path on Adreno.","vulkan"],
+["llama-cpp","16f80bd0c","Vulkan backend: adds a chunked GATED_DELTA_NET implementation, bringing linear-attention chunked state updates to Vulkan.","vulkan"],
+["llama-cpp","3b103f75e","Vulkan backend: further optimizes the cooperative-matrix-2 (coopmat2) gated-delta-net kernel.","vulkan"],
+["llama-cpp","d67b7a99d","Vulkan bugfix: handles the empty conv3d kernel case, which otherwise triggered a Vulkan validation error.","vulkan"],
+["llama-cpp","c0b97be0b","Vulkan backend: optimizes the RMS_NORM_MUL_ROPE fused kernel's loop control, cutting per-element overhead.","vulkan"],
+["llama-cpp","8a97fa98a","Vulkan backend: supports non-contiguous src in SCALE, fixing a stride assumption in the scale op.","vulkan"],
+["llama-cpp","d141011c2","Vulkan backend: supports state size 96 in ssm_scan, widening the selective-scan kernel's shape coverage.","vulkan"],
+["llama-cpp","f89a243d5","Vulkan backend: adds flash-attention compact-bias support for Inkling 2 Mini.","vulkan"],
+["llama-cpp","ecafc6714","Vulkan bugfix: uses a floating-point zero for storage-only FP16 in DIAG/TRI, avoiding an uninitialized/incorrect zero on devices without FP16 arithmetic.","vulkan"],
+["llama-cpp","b16f15350","CI: moves the Vulkan-NVIDIA test runners to DGX Spark, extending Vulkan CI to Arm host + NVIDIA GPU.","vulkan"]
+]

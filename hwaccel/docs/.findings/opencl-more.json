@@ -1,0 +1,15 @@
+[
+["llama-cpp","e6443bd7e","OpenCL backend: adds a CLC cooperative-matrix MoE kernel covering q4_0/q4_1/q4_k/q5_0/q5_1/q5_k/q6_k and mxfp4, bringing quantized MoE expert GEMMs to the OpenCL path.","opencl"],
+["llama-cpp","1fb8a2696","OpenCL backend: adds coopmat GEMM tuned for the Qualcomm Adreno A850 (Q4_0, Q5_0, Q8_0, Q4_K, Q5_K, Q6_K), using Adreno cooperative matrices.","opencl"],
+["llama-cpp","47d6192fc","OpenCL backend: host-side wiring for the Adreno A850 INT8 binary MoE kernel (device-binary dispatch), complementing the A850 coopmat path.","opencl"],
+["llama-cpp","fd24ee26a","OpenCL backend: fetches the Adreno binary kernel library at configure time for Windows on Snapdragon, so pre-compiled vendor kernels can be used instead of runtime OpenCL C compilation.","opencl"],
+["llama-cpp","e1f7593c3","OpenCL backend: adds a decomposed flash-attention implementation for Adreno GPUs, splitting the attention computation into shapes that map better to Adreno tile hardware.","opencl"],
+["llama-cpp","c406f4367","OpenCL backend: uses DP4A (dot-product of 4 int8) for the K*Q matmul inside the decomposed flash-attention kernel, an INT8 quantized-attention optimization on Adreno.","opencl"],
+["llama-cpp","7e960f40f","OpenCL backend: folds grouped-query-attention heads into the f16 flash-attention tile, reducing redundant KV loads and improving efficiency.","opencl"],
+["llama-cpp","d261e49e7","OpenCL bugfix: fixes three defects in the binary-kernel flash-attention prefill path (correctness of the Adreno bin FA prefill).","opencl"],
+["llama-cpp","1ae047c92","OpenCL bugfixes: out-of-bounds access in the q4_k matrix-vector kernel, f16 swiglu_oai, cpy with a strided destination, batched group_norm, and bf16 sigmoid.","opencl"],
+["llama-cpp","12d47ba2f","OpenCL bugfix: corrects the QK offsets in the gated-delta-net (GDN) kernel, fixing linear-attention state addressing on the OpenCL backend.","opencl"],
+["llama-cpp","af5c58347","OpenCL backend: adds a c8 q6_k coop-k GEMM supporting up to n=8, speeding speculative-decode verification on OpenCL devices.","opencl"],
+["llama-cpp","53eb66943","OpenCL backend: adds f32 MUL_MAT_ID, enabling MoE indexed matmul in float32 on the OpenCL path.","opencl"],
+["llama-cpp","d9dae0344","OpenCL backend: turns Adreno E17 compiler-quirk workarounds off by default, since the newer driver no longer needs them (a workaround-correctness change).","opencl"]
+]
