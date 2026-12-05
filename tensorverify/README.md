@@ -65,6 +65,21 @@ particular attention to two questions:
    - <https://github.com/fizzbee-io/fizzbee>
    - <https://model-checking.github.io/kani/>
    - <https://github.com/bendlang/bend> 
+   - <https://arxiv.org/abs/2612.05355>
+   - <https://arxiv.org/abs/2612.05654v1>
+   - <https://github.com/rupakm/leslie>
+   - <https://github.com/kbak/clafer-compiler-lean>
+   - <https://github.com/tydeu/lean4-alloy>
+   - <https://indicogni.com/learn/prove-it/reference/tla-to-lean>
+   - <https://hydro.run/docs/hydro-lean/using/comparison/>
+   - <https://github.com/unbalancedparentheses/learning_formal_verification>
+   - <https://reasonable.io/blog/tla-tutorial/>
+   - <https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/>
+   - <https://en.wikipedia.org/wiki/TLA%2B>
+   - <https://github.com/facebookresearch/lean_kernel_verify>
+   - <https://github.com/sherwinvishesh/clara>
+   - <https://github.com/Verilean/sparkle>
+   - <https://github.com/marcoeilers/nagini>
    
 5. **Write the findings.** Write a descriptive summary of the main points and
    how they may apply to other hardware, in **`findings.html`**, in **academic
