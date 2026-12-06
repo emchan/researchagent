@@ -331,8 +331,8 @@ def build_exec_summary(rows, master_header, master_rows, section_a_header, secti
         "<div class=tblwrap><table id=mastertbl class=sortable><thead><tr>" + mhead +
         "</tr></thead><tbody>" + mbody + "</tbody></table></div>")
 
-    # --- per-vendor SWOT ----------------------------------------------------
-    swot_rows = []
+    # --- per-vendor SWOT (ranked most capable first) ------------------------
+    swot_entries = []
     for v in VENDORS:
         master_cov = coverage_from_table(master_header, master_rows, v["cols"]) if v.get("cols") else (None, None)
         a_cov = (coverage_from_table(section_a_header, section_a_rows, [v["a_col"]])
@@ -401,17 +401,21 @@ def build_exec_summary(rows, master_header, master_rows, section_a_header, secti
         t = (f"{bugs} bug/hang and {perf} perf-related findings in the DB"
              + (f"; {deleg} covered cells delegate to a vendor runtime" if deleg else "")
              + ("; kernel evidence is llama.cpp-centric, so other stacks may differ." if v.get("a_col") else "."))
-        swot_rows.append(
+        ratio = (len(covered) / total) if (covered is not None and total) else 0.0
+        swot_entries.append((
+            (1 if covered is not None else 0, ratio, n_find, n_proj), v["name"],
             "<tr><td class=vn><b>{}</b><br><span class=ev>{}</span></td>"
             "<td><ul class=swot><li>{}</li></ul></td>"
             "<td><ul class=swot><li>{}</li></ul></td>"
             "<td><ul class=swot><li>{}</li></ul></td>"
             "<td><ul class=swot><li>{}</li></ul></td></tr>".format(
-                inline(v["name"]), html.escape(evidence), inline(s), inline(w), inline(o), inline(t)))
+                inline(v["name"]), html.escape(evidence), inline(s), inline(w), inline(o), inline(t))))
+    # Coverage ratio, then findings and project breadth; most capable alternatives first.
+    swot_entries.sort(key=lambda e: (-e[0][0], -e[0][1], -e[0][2], -e[0][3], e[1]))
     swot_html = (
         "<table id=swot><thead><tr><th>Vendor</th><th>Strengths</th><th>Weaknesses</th>"
         "<th>Opportunities</th><th>Threats</th></tr></thead><tbody>" +
-        "".join(swot_rows) + "</tbody></table>")
+        "".join(e[2] for e in swot_entries) + "</tbody></table>")
 
     return f"""
 <div class=exec>
@@ -450,7 +454,8 @@ kernel was found in the cloned trees.</p>
 <h2>Vendor SWOT analysis</h2>
 <p>Strengths and weaknesses count catalogued kernel families; findings, bug/hang and perf counts
 come from <code>findings.db</code>. Opportunities follow the gap-filling options in README step 11
-(substitution or AI-assisted authoring from a reference kernel).</p>
+(substitution or AI-assisted authoring from a reference kernel). Rows are ranked most capable
+first: kernel-family coverage, then findings and project breadth.</p>
 {swot_html}
 </div>
 """
