@@ -6,7 +6,8 @@ docs/findings.md, and the supporting docs (kernels, authors, dependencies, callg
 infographic) into one HTML file. CSS, JavaScript, the infographic PNG and SVG are all embedded —
 no external assets or network access are needed to open the file.
 
-Features: sortable + filterable findings table, selectable infographic views (combined PNG,
+Features: executive summary (backend quick-start, add-a-backend checklist, kernel master table,
+per-vendor SWOT), sortable + filterable findings table, selectable infographic views (combined PNG,
 lineage SVG, coverage table), selectable document tabs, and hover tooltips with full details.
 
 Usage:  python3 make_findings_html.py
@@ -100,6 +101,335 @@ def inline(s):
     return s
 
 
+# ---------------------------------------------------------------------------
+# Executive summary
+#
+# Every number in the summary is derived at build time: findings/projects/authors
+# from findings.db, kernel coverage from the master table (and llama.cpp section A)
+# in docs/kernels.md, and gap notes from the "Gap summary by backend" table.
+# ---------------------------------------------------------------------------
+
+BUG_RE = re.compile(r"hang|deadlock|race|use-after|out-of-bounds|\bOOB\b|overflow|crash|segfault|fault", re.I)
+PERF_RE = re.compile(r"perf|throughput|latency|faster|speed|optimi[sz]|regression", re.I)
+
+# api/dispatch/enable are the quick-start guide; cols/a_col select kernel-coverage
+# evidence; db/regex select findings evidence. Extra vendors beyond the README's
+# minimum list are included because the catalog and DB cover them.
+VENDORS = [
+    dict(name="NVIDIA CUDA", db=["cuda"], cols=["CUDA"], gap_key=None,
+         api="CUDA Runtime/Driver API + cuBLAS, cuDNN, CUTLASS",
+         dispatch="nvcc compiles `__global__` kernels; streams and CUDA graphs launch them",
+         enable="`GGML_CUDA=ON` · `CUDA_VISIBLE_DEVICES` · `CMAKE_CUDA_ARCHITECTURES` · `TORCH_CUDA_ARCH_LIST`"),
+    dict(name="AMD ROCm", db=["rocm"], cols=["ROCm / HIP"], gap_key=None,
+         api="HIP + rocBLAS, MIOpen, Composable Kernel (CK)",
+         dispatch="hipcc builds HIP sources; hipify ports CUDA sources; HIP streams/graphs launch",
+         enable="`GGML_HIP=ON` · `HIP_VISIBLE_DEVICES` · `PYTORCH_ROCM_ARCH` · `ROCM_PATH`"),
+    dict(name="Intel SYCL/oneAPI + AMX", db=["sycl", "oneapi", "xpu", "ipex", "amx", "openvino", "onnx"],
+         cols=["SYCL / oneAPI", "CPU / AMX"], a_col="CPU", gap_key="cpu / amx",
+         api="SYCL 2020 + oneDNN/oneMKL for GPU; oneDNN + AMX tiles for CPU",
+         dispatch="DPC++ (`icpx -fsycl`) queues dispatch SYCL kernels; oneDNN primitives call AMX/AVX paths",
+         enable="`source /opt/intel/oneapi/setvars.sh` · `GGML_SYCL=ON` · `ONEAPI_DEVICE_SELECTOR` · `ONEDNN_MAX_CPU_ISA=AVX512_CORE_AMX`"),
+    dict(name="Apple Metal/MPS", db=["metal"], cols=["Metal / MPS"], a_col="Metal", gap_key="metal / mps",
+         api="Metal Shading Language + MPS/MPSGraph",
+         dispatch="`.metal` kernels compiled into pipelines; MPS ops wrap vendor graph primitives",
+         enable="`GGML_METAL=ON` · `PYTORCH_ENABLE_MPS_FALLBACK=1` (macOS only)"),
+    dict(name="Microsoft DirectML", db=["dml"], cols=["DirectML"], gap_key=None,
+         api="DirectML metacommands over DirectX 12 compute",
+         dispatch="`IDMLDevice` compiles operator graphs; DML dispatches to the installed driver",
+         enable="`pip install torch-directml` · `torch_directml.device()` · Windows + DX12 driver"),
+    dict(name="Google TPU/XLA", db=["tpu"], cols=["TPU / XLA"], gap_key=None,
+         api="XLA + Pallas kernels, lowered through Mosaic to the TPU runtime",
+         dispatch="Pallas kernel bodies lower to Mosaic; PJRT executes compiled executables",
+         enable="`PJRT_DEVICE=TPU` · `pip install libtpu` · `XLA_USE_BF16=1`"),
+    dict(name="AWS Trainium/Neuron", db=["neuron"], cols=[], a_col=None, gap_key=None,
+         api="AWS Neuron SDK (`torch-neuronx`, `neuronx-cc`) + NxD runtime",
+         dispatch="Graphs are compiled ahead of time by neuronx-cc; NxD executes on Trainium/Inferentia",
+         enable="`pip install torch-neuronx` · `NEURON_RT_VISIBLE_CORES` · `NEURON_COMPILE_CACHE_URL`"),
+    dict(name="Habana/Gaudi", db=["hpu"], cols=["HPU / Gaudi"], gap_key=None,
+         api="SynapseAI + `habana_frameworks.torch` + vendor GEMM/attention ops",
+         dispatch="Eager or lazy graph capture; Habana runtime executes fused ops on Gaudi",
+         enable="`HABANA_VISIBLE_DEVICES` · `PT_HPU_LAZY_MODE=1` · SynapseAI container"),
+    dict(name="Huawei Ascend/CANN", db=["npu"], cols=["NPU / CANN"], gap_key="npu / cann",
+         api="CANN + ACLNN graph operators + `torch_npu`",
+         dispatch="ACLNN graph calls replace hand-written kernels; CANN schedules them on Ascend cores",
+         enable="`ASCEND_HOME_PATH` · `source set_env.sh` · `GGML_CANN=ON` · `pip install torch_npu`"),
+    dict(name="Moore Threads MUSA", db=["musa"], cols=["MUSA"], gap_key="musa",
+         api="MUSA toolchain + muDNN (a cuDNN-compatible shim)",
+         dispatch="`mcc` builds MUSA sources; muDNN serves GEMM/conv/attention",
+         enable="`MUSA_HOME` · `mcc` on PATH · `pip install torch_musa` · `MUSA_VISIBLE_DEVICES`"),
+    dict(name="Qualcomm Hexagon", db=[], regex=r"hexagon", cols=[], a_col="Hexagon", gap_key="hexagon",
+         api="Hexagon SDK + HTP NN library (`ggml-hexagon/htp`)",
+         dispatch="HTP graphs/kernels run on the Hexagon NPU; CPU fallback for missing ops",
+         enable="`GGML_HEXAGON=ON` · `HEXAGON_SDK_ROOT` · `ADSP_LIBRARY_PATH`"),
+    dict(name="Arm Ethos-U/SME", db=[], regex=r"ethos[- ]?u|\bsme\b", cols=[], a_col="Ethos-U", gap_key="ethos-u",
+         api="Ethos-U Vela/ExecuTorch for NPU; Arm SME intrinsics for CPU",
+         dispatch="Vela compiles NPU command streams; SME tiles execute on Armv9 CPU cores",
+         enable="`GGML_CPU_ARM_ARCH` · `-march=armv9-a+sme` · ExecuTorch Ethos-U delegate"),
+    dict(name="WebGPU", db=["webgpu"], cols=["WebGPU"], a_col="WebGPU", gap_key="webgpu",
+         api="WGSL + the WebGPU API (Dawn/wgpu implementations)",
+         dispatch="WGSL compute shaders are compiled by the browser/dawn driver and dispatched in workgroups",
+         enable="`GGML_WEBGPU=ON` · `navigator.gpu` in a WebGPU-capable browser"),
+    dict(name="CPU/SIMD", db=["cpu"], cols=["CPU / AMX"], a_col="CPU", gap_key="cpu / amx",
+         api="ATen/oneDNN CPU kernels + AVX-512/AMX, NEON/SVE/SME, RVV, VSX, VXE",
+         dispatch="Compiled intrinsics and vector loops; oneDNN selects the widest ISA at runtime",
+         enable="`GGML_CPU=ON` · `-march=native` · `ONEDNN_MAX_CPU_ISA=AVX512_CORE_AMX`"),
+    dict(name="Khronos Vulkan", db=["vulkan"], cols=["Vulkan"], a_col="Vulkan", gap_key="vulkan",
+         api="GLSL compute shaders compiled to SPIR-V",
+         dispatch="Vulkan compute pipelines dispatch workgroups through the vendor ICD",
+         enable="`GGML_VULKAN=ON` · `VULKAN_SDK` · `VK_ICD_FILENAMES`"),
+    dict(name="Khronos OpenCL", db=["opencl"], cols=["OpenCL"], a_col="OpenCL", gap_key="opencl",
+         api="OpenCL C kernels",
+         dispatch="`clBuildProgram` compiles kernels; command queues dispatch them through the ICD",
+         enable="`GGML_OPENCL=ON` · `OCL_ICD_VENDORS` · `clinfo`"),
+    dict(name="Triton (portable GPU DSL)", db=["triton"], cols=["Triton"], gap_key=None,
+         api="Triton language/IR (MLIR) + `tl` primitives",
+         dispatch="JIT lowers Triton IR to PTX (NVIDIA) or HSACO/AMDGCN (AMD)",
+         enable="`TRITON_CACHE_DIR` · AMD: `TRITON_HIP_*` · Python package `triton`"),
+    dict(name="Cambricon MLU", db=["mlu"], cols=[], a_col=None, gap_key=None,
+         api="BANG C + CNNL via `torch_mlu`",
+         dispatch="DeepSpeed `op_builder/mlu` and torch_mlu dispatch to CNNL kernels",
+         enable="`pip install torch_mlu` · `MLU_VISIBLE_DEVICES` · BANG toolkit"),
+    dict(name="IBM zDNN", db=[], regex=r"zdnn|ibm z", cols=[], a_col="zDNN", gap_key="zdnn",
+         api="IBM zDNN library on IBM Z",
+         dispatch="zDNN graph API executes NNPA instructions; CPU fallback for missing families",
+         enable="`GGML_ZDNN=ON` · zDNN runtime libraries on IBM Z"),
+]
+
+ADD_BACKEND_STEPS = [
+    ("Locate the device abstraction and dispatch layer.",
+     "Start from the capability entry points mapped in `docs/callgraph.md` — e.g. llama.cpp "
+     "`ggml_backend_dev_supports_op` / `ggml_backend_supports_buft`, vLLM `Platform.supports_op`, "
+     "PyTorch `at::cuda::getCurrentCUDAStream` and the `Backend`/`DeviceInterface` registries."),
+    ("Implement capability queries and availability probes.",
+     "Report device name/count, memory, supported ops and buffer types; gate every kernel path on "
+     "these probes so unsupported ops fall back instead of failing."),
+    ("Port or bind kernels family by family.",
+     "Use the master table below as the work list; prioritise GEMM, quantized matvec, "
+     "flash/decode attention, RMSNorm/softmax and elementwise, then MoE, collectives and optimizer."),
+    ("Wire memory management.",
+     "Support the backend's unified/pinned/host-device model (`cudaMallocManaged`/`cudaMallocHost` "
+     "analogues, SYCL USM, HIP pinned memory, DMA-BUF/UMA) and register it with the allocator layer."),
+    ("Register the backend in build files, packaging and runtime selection.",
+     "Add the CMake option / Python extra / platform plugin (e.g. `GGML_<BACKEND>=ON`, "
+     "`VLLM_TARGET_DEVICE`, a `Platform` subclass) and auto-detect it at startup."),
+    ("Add correctness tests and a reference fallback.",
+     "Diff every ported kernel against the CUDA or CPU reference on small shapes, then add "
+     "tolerance-based tests, CI coverage and an explicit fallback path."),
+    ("Document remaining gaps.",
+     "Record uncovered families and the substitution vs AI-assisted authoring plan in "
+     "`docs/kernels.md` under \"Backend coverage gaps\" (README step 11)."),
+]
+
+
+def parse_md_table(text, start_marker, end_marker):
+    """Parse the first pipe table between two Markdown markers."""
+    s = text.find(start_marker)
+    if s < 0:
+        return [], []
+    e = text.find(end_marker, s + len(start_marker))
+    if e < 0:
+        e = len(text)
+    lines = [ln for ln in text[s:e].splitlines() if ln.strip().startswith("|")]
+    if len(lines) < 2:
+        return [], []
+    header = [c.strip() for c in lines[0].strip().strip("|").split("|")]
+    body = []
+    for ln in lines[2:]:
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) == len(header):
+            body.append(cells)
+    return header, body
+
+
+def coverage_from_table(header, table_rows, cols):
+    """Return (covered, gaps) family lists for the given column names, or (None, None)."""
+    idx = {h: i for i, h in enumerate(header)}
+    present = [c for c in cols if c in idx]
+    if not present:
+        return None, None
+    covered, gaps = [], []
+    for row in table_rows:
+        ok = any(row[idx[c]].strip() not in ("", "—", "-") for c in present)
+        (covered if ok else gaps).append(row[0])
+    return covered, gaps
+
+
+def vendor_rows(vendor, rows):
+    if vendor.get("db"):
+        wanted = set(vendor["db"])
+        return [r for r in rows if r["backend"] in wanted]
+    rx = re.compile(vendor["regex"], re.I)
+    return [r for r in rows if rx.search(f"{r['message'] or ''} {r['notes'] or ''}")]
+
+
+def vendor_stats(vendor, rows):
+    vr = vendor_rows(vendor, rows)
+    projects = {}
+    for r in vr:
+        projects[r["project"]] = projects.get(r["project"], 0) + 1
+    top = ", ".join(f"{p} ({n})" for p, n in sorted(projects.items(), key=lambda kv: -kv[1])[:3])
+    bugs = sum(1 for r in vr if BUG_RE.search(f"{r['message'] or ''} {r['notes'] or ''}"))
+    perf = sum(1 for r in vr if PERF_RE.search(f"{r['message'] or ''} {r['notes'] or ''}"))
+    return len(vr), len(projects), bugs, perf, top
+
+
+def build_exec_summary(rows, master_header, master_rows, section_a_header, section_a_rows,
+                       gap_notes, n_projects, n_backends, n_authors):
+    families = len(master_rows)
+    # --- headline stats -----------------------------------------------------
+    stats = [
+        (len(rows), "findings in findings.db"),
+        (n_projects, "cloned projects"),
+        (n_backends, "backend labels"),
+        (n_authors, "commit authors"),
+        (families, "kernel families"),
+        (len(VENDORS), "vendors / backends"),
+    ]
+    stat_html = "".join(
+        f"<div class=stat><b>{n}</b><span>{html.escape(label)}</span></div>" for n, label in stats)
+
+    # --- quick start guide --------------------------------------------------
+    qs = []
+    for v in VENDORS:
+        qs.append(
+            "<tr><td class=vn>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
+                inline(v["name"]), inline(v["api"]), inline(v["dispatch"]), inline(v["enable"])))
+    quickstart = (
+        "<table id=quickstart><thead><tr><th>Backend / vendor</th><th>Abstraction &amp; API</th>"
+        "<th>How kernels are dispatched</th><th>Enable from a clean checkout</th></tr></thead>"
+        "<tbody>" + "".join(qs) + "</tbody></table>")
+
+    # --- steps to add a backend --------------------------------------------
+    steps_html = "<ol class=steps>" + "".join(
+        f"<li><b>{inline(title)}</b> {inline(body)}</li>" for title, body in ADD_BACKEND_STEPS) + "</ol>"
+
+    # --- master table (sortable + filterable) ------------------------------
+    mhead = "".join(f"<th>{inline(h)}</th>" for h in master_header)
+    mbody = "".join(
+        "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in master_rows)
+    master_html = (
+        "<div class=controls><input id=mtf placeholder=\"Filter kernel families or values…\">"
+        "<span class=hint>Click a column header to sort; type to filter rows.</span></div>"
+        "<div class=tblwrap><table id=mastertbl class=sortable><thead><tr>" + mhead +
+        "</tr></thead><tbody>" + mbody + "</tbody></table></div>")
+
+    # --- per-vendor SWOT ----------------------------------------------------
+    swot_rows = []
+    for v in VENDORS:
+        master_cov = coverage_from_table(master_header, master_rows, v["cols"]) if v.get("cols") else (None, None)
+        a_cov = (coverage_from_table(section_a_header, section_a_rows, [v["a_col"]])
+                 if v.get("a_col") else (None, None))
+        covered, gaps = master_cov if master_cov[0] is not None else a_cov
+        total = (len(master_rows) if master_cov[0] is not None
+                 else len(section_a_rows) if a_cov[0] is not None else 0)
+        n_find, n_proj, bugs, perf, top = vendor_stats(v, rows)
+        ev_parts = ([f"{n_find} findings · {n_proj} projects"] if n_find else
+                    ["no DB-labelled findings"])
+        if master_cov[0] is not None:
+            ev_parts.append(f"master {len(master_cov[0])}/{len(master_rows)}")
+        if a_cov[0] is not None:
+            ev_parts.append(f"llama.cpp {len(a_cov[0])}/{len(section_a_rows)}")
+        if master_cov[0] is None and a_cov[0] is None:
+            ev_parts.append("runtime-delegated")
+        evidence = " · ".join(ev_parts)
+
+        # Strengths
+        if covered is not None:
+            sample = ", ".join(covered[:4])
+            s = (f"{len(covered)}/{total} catalogued kernel families have a dedicated implementation "
+                 f"(e.g. {sample}).")
+            s += (f" {n_find} findings across {n_proj} projects"
+                  + (f"; most active: {top}." if top else ".")) if n_find else \
+                 " No findings carry this backend label, so coverage evidence is the kernel catalog."
+        else:
+            s = (f"{n_find} findings across {n_proj} projects"
+                 + (f" (most active: {top})" if top else "")
+                 + "; work is concentrated in compiler/runtime bring-up rather than hand-written kernels.")
+        # Weaknesses
+        note = re.sub(r"\s+", " ", gap_notes.get(v.get("gap_key") or "", "")).strip()
+        if gaps:
+            gtxt = ", ".join(gaps[:6]) + (" …" if len(gaps) > 6 else "")
+            w = f"{len(gaps)}/{total} families have no dedicated kernel: {gtxt}."
+            if note:
+                w += " llama.cpp lens: " + note
+        elif covered is not None:
+            w = (f"No family gap in the master table; residual risk is depth — coverage counts "
+                 f"files, not performance parity or edge-case correctness.")
+            if note:
+                w += " llama.cpp lens: " + note
+        else:
+            w = ("No hand-written kernel column in these trees; the backend is reached through an "
+                 "ahead-of-time compiler or vendor graph runtime, so gaps surface as unsupported ops.")
+        # Opportunities
+        if gaps:
+            o = (f"Port {', '.join(gaps[:3])} by substitution (vendor runtime / oneDNN-style library) "
+                 f"or AI-assisted authoring from the CUDA reference, as specified in README step 11.")
+        elif covered is not None:
+            o = (f"Deepen the {len(covered)} covered families: add tolerance tests against the CUDA/CPU "
+                 f"reference, then close performance gaps on GEMM, attention and quantized matvec.")
+        else:
+            o = ("Expose common families (GEMM, quantized matvec, attention) as first-class kernels so "
+                 "the stack does not depend on one opaque compiler release.")
+        # Threats
+        deleg = 0
+        if v.get("cols"):
+            idx = {h: i for i, h in enumerate(master_header)}
+            for r in master_rows:
+                for c in v["cols"]:
+                    j = idx.get(c)
+                    if j is not None and re.search(r"via |ACLNN|muDNN|metacommand|DML |delegat",
+                                                   r[j], re.I):
+                        deleg += 1
+        t = (f"{bugs} bug/hang and {perf} perf-related findings in the DB"
+             + (f"; {deleg} covered cells delegate to a vendor runtime" if deleg else "")
+             + ("; kernel evidence is llama.cpp-centric, so other stacks may differ." if v.get("a_col") else "."))
+        swot_rows.append(
+            "<tr><td class=vn><b>{}</b><br><span class=ev>{}</span></td>"
+            "<td><ul class=swot><li>{}</li></ul></td>"
+            "<td><ul class=swot><li>{}</li></ul></td>"
+            "<td><ul class=swot><li>{}</li></ul></td>"
+            "<td><ul class=swot><li>{}</li></ul></td></tr>".format(
+                inline(v["name"]), html.escape(evidence), inline(s), inline(w), inline(o), inline(t)))
+    swot_html = (
+        "<table id=swot><thead><tr><th>Vendor</th><th>Strengths</th><th>Weaknesses</th>"
+        "<th>Opportunities</th><th>Threats</th></tr></thead><tbody>" +
+        "".join(swot_rows) + "</tbody></table>")
+
+    return f"""
+<div class=exec>
+<h1>Executive summary</h1>
+<p class=lede>This report mines 25 AI software repositories for how they support non-CUDA
+hardware. The summary below is generated from <code>findings.db</code> and the kernel catalog in
+<code>docs/kernels.md</code>: it explains how each backend is wired, what it takes to add one,
+which kernel families are covered, and where each vendor is strong or exposed.</p>
+<div class=statgrid>{stat_html}</div>
+
+<h2>Quick start guide: how hardware backends are supported</h2>
+<p>Each row names the abstraction the surveyed projects use, the dispatch path from framework to
+device, and the knobs that enable it. Flags are the ones used by the cloned trees (llama.cpp
+<code>GGML_*</code>, PyTorch <code>USE_*</code>, vLLM platform selection, vendor SDKs).</p>
+{quickstart}
+
+<h2>Steps needed to add a backend</h2>
+<p>The checklist is ordered by dependency: capability queries first, kernels and memory next,
+registration and tests last. It mirrors the layers visible in <code>docs/callgraph.md</code>.</p>
+{steps_html}
+
+<h2>Kernel-family × backend master table</h2>
+<p>Copied from the top of <code>docs/kernels.md</code> (the same table that heads the Kernels tab).
+Every cell names a verified representative kernel or file; <code>—</code> means no dedicated
+kernel was found in the cloned trees.</p>
+{master_html}
+
+<h2>Vendor SWOT analysis</h2>
+<p>Strengths and weaknesses count catalogued kernel families; findings, bug/hang and perf counts
+come from <code>findings.db</code>. Opportunities follow the gap-filling options in README step 11
+(substitution or AI-assisted authoring from a reference kernel).</p>
+{swot_html}
+</div>
+"""
+
+
 def main():
     rows, md_count = load_findings()
     png = base64.b64encode(open(os.path.join(DOCS, "infographic.png"), "rb").read()).decode()
@@ -151,6 +481,22 @@ def main():
     back_used = sorted({r["backend"] for r in rows})
     authors = sorted({r["author"] for r in rows})
 
+    # --- data for the executive summary (all parsed/derived, not hand-copied) ---
+    kernels_text = open(os.path.join(DOCS, "kernels.md"), errors="replace").read()
+    master_header, master_rows = parse_md_table(
+        kernels_text, "## Master comparison — kernel families × backends", "## Backend index")
+    section_a_header, section_a_rows = parse_md_table(
+        kernels_text, "### A. llama.cpp op coverage per backend", "### B. Flash attention")
+    _, gap_rows = parse_md_table(
+        kernels_text, "### Gap summary by backend", "### How gaps can be filled")
+    gap_notes = {}
+    for r in gap_rows:
+        label = re.sub(r"\*|\(.*?\)", "", r[0]).strip().lower()
+        gap_notes[re.sub(r"\s+", " ", label)] = r[1]
+    exec_html = build_exec_summary(rows, master_header, master_rows, section_a_header,
+                                   section_a_rows, gap_notes, len(projects), len(back_used),
+                                   len(authors))
+
     tpl = r"""<!doctype html>
 <html lang=en><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
@@ -189,18 +535,37 @@ table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;
 table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
 table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
 #svgbox svg{max-width:100%;height:auto}
+.exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
+.lede{max-width:1100px;color:#1e293b;font-size:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
+.stat span{color:var(--mut);font-size:12px}
+#quickstart td,#swot td{font-size:12.5px}
+#quickstart td.vn,#swot td.vn{font-weight:700;white-space:nowrap}
+.ev{font-weight:400;color:var(--mut);font-size:11px}
+ol.steps{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps li{margin:7px 0}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+#mastertbl{font-size:12px;min-width:1500px}
+#mastertbl thead th{position:sticky;top:0;z-index:2}
+.hint{color:var(--mut);font-size:12px}
+ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
+#swot{table-layout:fixed}#swot th:nth-child(1){width:150px}
 footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
 </style></head><body>
 <header><h1>Non-CUDA Hardware Optimization — Interactive Findings</h1>
 <p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p></header>
 <nav id=tabs>
-  <button class=on data-tab=findings>Findings table</button>
+  <button class=on data-tab=summary>Executive summary</button>
+  <button data-tab=findings>Findings table</button>
   <button data-tab=infographic>Infographics</button>
   <button data-tab=kernels>Kernels</button><button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
 </nav>
 <main>
-<section class="panel on" id=findings>
+<section class="panel on" id=summary>__EXEC__</section>
+<section class=panel id=findings>
   <div class=controls>
     <input id=q placeholder="Search message, notes, file, author, hash…">
     <select id=fp><option value="">All projects</option>__POPTS__</select>
@@ -279,6 +644,23 @@ __PANELS__
      ['png','svg','table'].forEach(function(v){$('#v'+v).style.display=(v===btn.dataset.view?'':'none')});
    });
  });
+ var mt=$('#mtf'), mtb=$$('#mastertbl tbody tr');
+ if(mt){
+   mt.addEventListener('input',function(){
+     var t=(mt.value||'').toLowerCase();
+     mtb.forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().indexOf(t)>=0?'':'none'});
+   });
+   $$('#mastertbl thead th').forEach(function(th,idx){
+     th.addEventListener('click',function(){
+       var asc=th.dataset.asc!=='1'; th.dataset.asc=asc?'1':'0';
+       var tbody=$('#mastertbl tbody');
+       mtb.slice().sort(function(a,b){
+         var x=a.cells[idx].textContent.trim(), y=b.cells[idx].textContent.trim();
+         return x.localeCompare(y,undefined,{numeric:true})*(asc?1:-1);
+       }).forEach(function(tr){tbody.appendChild(tr)});
+     });
+   });
+ }
  filters();
 })();
 </script></body></html>
@@ -289,12 +671,15 @@ __PANELS__
             .replace("__POPTS__", opts(projects)).replace("__BOPTS__", opts(back_used))
             .replace("__AOPTS__", opts(authors)).replace("__ROWS__", "\n".join(trs))
             .replace("__PNG__", png).replace("__SVG__", svg).replace("__COV__", cov_html)
+            .replace("__EXEC__", exec_html)
             .replace("__PANELS__", "\n".join(
                 f'<section class="panel" id="{k}"><div class="doc">{content}</div></section>'
                 for k, label, content in panels)))
     open(OUT, "w").write(page)
     print(f"wrote {OUT}: {len(page)//1024} KB, {len(rows)} findings rows, {len(panels)} doc panels, "
-          f"{md_count} sections across per-project md files")
+          f"{md_count} sections across per-project md files, executive summary "
+          f"({len(master_rows)} kernel families x {len(master_header)-1} backends, "
+          f"{len(VENDORS)} vendor SWOT blocks)")
 
 
 if __name__ == "__main__":

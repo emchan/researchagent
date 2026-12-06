@@ -101,6 +101,15 @@ Analyze AI repositories to better understand how AI software projects are optimi
 
 10. **Combined interactive html.** Combine all the findings md files in docs into a single interactive docs/findings.html. Ensure that tables can be sorted and filtered, infographics can be selected and mouseovers give helpful information. Make sure the html is fully self contained and embeds all js, images and other elements.
 
+    The report must open with an **executive summary** as the first tab/section (before the findings table), containing all four of:
+
+    - **Quick start guide — how hardware backends are supported.** For every backend covered, explain the abstraction layer or API the projects use (e.g. HIP/ROCm, SYCL/oneAPI, Vulkan, OpenCL, Metal/MPS, DirectML, XLA/Pallas, CANN/ACLNN, Gaudi, Neuron, MUSA, WebGPU, AMX/SME), how kernels are dispatched to it, and the minimal build flags / runtime environment variables needed to enable it. Keep it actionable: a reader should be able to go from a clean checkout to a non-CUDA build.
+    - **Steps needed to add a backend.** An ordered checklist derived from the code actually surveyed: (1) identify the device abstraction / dispatch layer; (2) implement capability queries (`supports_op`, device properties, availability probes); (3) port or bind a kernel for each family in the master table (start with GEMM, quantized matvec, attention, elementwise/norm); (4) wire memory management (unified / pinned / host-device / USM); (5) register the backend in build files, package metadata and runtime selection; (6) add correctness tests plus a CUDA/CPU reference fallback; (7) document remaining gaps in `docs/kernels.md`.
+    - **Master table from `docs/kernels.md`.** Embed the kernel-family × backend master comparison — the same table that heads the Kernels tab — directly in the executive summary, with the columns and rows sortable/filterable where practical.
+    - **SWOT analysis for each vendor.** One compact Strengths / Weaknesses / Opportunities / Threats block per hardware vendor covered (NVIDIA CUDA, AMD ROCm, Intel SYCL/oneAPI + AMX, Apple Metal/MPS, Microsoft DirectML, Google TPU/XLA, AWS Trainium/Neuron, Habana/Gaudi, Huawei Ascend/CANN, Moore Threads MUSA, Qualcomm Hexagon, Arm Ethos-U/SME, WebGPU, and CPU/SIMD). Ground every bullet in the findings database and kernel-coverage evidence, not generic marketing claims.
+
+    Generate the executive summary from `findings.db` and `docs/kernels.md` inside `helpers/make_findings_html.py` so it is rebuilt with the report and never hand-maintained as a second copy.
+
 11. **Document backend coverage gaps.** For each hardware backend (CUDA as the reference), document where it is missing or weak on a kernel family — e.g. collectives/allreduce only exist for CUDA and Hexagon; optimizer step only for CUDA/Vulkan/SYCL; MoE / grouped GEMM absent from Metal/WebGPU/CPU/Hexagon/Ethos-U/zDNN; quantized matvec missing on CPU/Hexagon/Ethos-U/zDNN. For each gap, record how it might be filled: (a) **substitution** — reuse an existing kernel or vendor runtime for the same op (e.g. oneDNN / ACLNN / Gloo / MPI, a generic elementwise loop in the target backend's runtime); and (b) **AI-assisted authoring** — adapt a reference kernel (CUDA `mmvq.cu` → another ISA) or write a new kernel from scratch with an LLM given the op spec + reference implementation. Record this in docs/kernels.md under "Backend coverage gaps".
 
 ## Notes
@@ -235,7 +244,7 @@ select project, commit_id, message, notes
 | `docs/authors.md` | Authors of the recorded findings, their projects, inferred affiliations (from commit e-mail domains), languages per project, and notable individuals. |
 | `docs/dependencies.md` | Per-project AI dependency resolution (manifests, version constraints, which dependency supplies the embedded kernels). |
 | `docs/infographic.md` + `docs/infographic.png` | Mermaid dependency tree (lineage/forks) plus a project × backend coverage heatmap, rendered to PNG; sources in `docs/.infographic/`. |
-| `docs/findings.html` | Fully self-contained interactive combined report: sortable/filterable findings table, selectable infographics, hover details; all CSS/JS/images embedded. |
+| `docs/findings.html` | Fully self-contained interactive combined report. Opens with an executive summary (backend quick-start guide, steps to add a backend, the kernels master table, and a per-vendor SWOT analysis), followed by the sortable/filterable findings table, selectable infographics, and document tabs; hover details throughout; all CSS/JS/images embedded. |
 | `git-repos/` | All 25 cloned repositories, kept after analysis (see `git-repos/README.md` for the requested-name → resolved-URL map). |
 
 Reproduce / extend the outputs:
