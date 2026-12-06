@@ -1,6 +1,6 @@
 # Findings — sycl-compiler
 
-Generated from [`findings.db`](../findings.db) — 26 findings across 3 backends. See also [`findings.md`](findings.md) (all projects) and [`findings.html`](findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 26 findings across 3 backends. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
 
 ## Summary table
 

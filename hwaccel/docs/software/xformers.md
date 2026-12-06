@@ -1,6 +1,6 @@
 # Findings — xformers
 
-Generated from [`findings.db`](../findings.db) — 18 findings across 4 backends. See also [`findings.md`](findings.md) (all projects) and [`findings.html`](findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 18 findings across 4 backends. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
 
 ## Summary table
 

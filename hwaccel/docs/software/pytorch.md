@@ -1,6 +1,6 @@
 # Findings — pytorch
 
-Generated from [`findings.db`](../findings.db) — 52 findings across 7 backends. See also [`findings.md`](findings.md) (all projects) and [`findings.html`](findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 52 findings across 7 backends. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
 
 ## Summary table
 
