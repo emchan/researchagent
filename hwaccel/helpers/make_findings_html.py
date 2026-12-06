@@ -515,11 +515,19 @@ def main():
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
             ("infographic", "Infographic source", "docs/infographic.md")]
+    ai_warning = (
+        '<div class=aiwarn role=note><span aria-hidden=true>⚠</span><div>'
+        '<b>AI-generated — may have errors.</b> This academy was produced with AI assistance. '
+        'Verify formulas, reference code and hardware claims against the cited kernels, the '
+        'surveyed source trees and primary vendor documentation before relying on them.</div></div>')
     panels = []
     for key, label, path in docs:
         p = os.path.join(BASE, path)
         if os.path.exists(p):
-            panels.append((key, label, md_to_html(open(p, errors="replace").read())))
+            content = md_to_html(open(p, errors="replace").read())
+            if key == "academy":
+                content = ai_warning + content
+            panels.append((key, label, content))
 
     trs = []
     for r in rows:
@@ -589,6 +597,7 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;overflow:auto}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.aiwarn{position:sticky;top:8px;z-index:8;display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:11px 14px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;line-height:1.45}.aiwarn span{font-size:18px;line-height:1}.aiwarn b{color:#9a3412}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
 table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
 table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
@@ -616,9 +625,10 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p></header>
 <nav id=tabs>
   <button class=on data-tab=summary>Executive summary</button>
+  <button data-tab=academy>Academy</button>
   <button data-tab=findings>Findings table</button>
   <button data-tab=infographic>Infographics</button>
-  <button data-tab=kernels>Kernels</button><button data-tab=academy>Academy</button>
+  <button data-tab=kernels>Kernels</button>
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
 </nav>
