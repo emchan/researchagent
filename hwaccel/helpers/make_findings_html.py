@@ -6,9 +6,10 @@ docs/findings.md, and the supporting docs (kernels, authors, dependencies, callg
 infographic) into one HTML file. CSS, JavaScript, the infographic PNG and SVG are all embedded —
 no external assets or network access are needed to open the file.
 
-Features: executive summary (backend quick-start, add-a-backend checklist, kernel master table,
-per-vendor SWOT), sortable + filterable findings table, selectable infographic views (combined PNG,
-lineage SVG, coverage table), selectable document tabs, and hover tooltips with full details.
+Features: executive summary (dependency/coverage infographic, backend quick-start, add-a-backend
+checklist, kernel master table, per-vendor SWOT), sortable + filterable findings table, selectable
+infographic views (combined PNG, lineage SVG, coverage table), selectable document tabs, and hover
+tooltips with full details.
 
 Usage:  python3 make_findings_html.py
 """
@@ -421,6 +422,14 @@ hardware. The summary below is generated from <code>findings.db</code> and the k
 which kernel families are covered, and where each vendor is strong or exposed.</p>
 <div class=statgrid>{stat_html}</div>
 
+<h2>Dependency and coverage infographic</h2>
+<p>The combined infographic shows (a) the project lineage tree — shared forks and embedded kernel
+libraries such as SYCL TLA's CUTLASS lineage — and (b) the project × backend coverage heatmap,
+one row per cloned project, one column per backend label, with cell intensity equal to the number
+of findings. It is embedded here so the executive summary is self-contained; the Infographics tab
+keeps the full-size selectable PNG, lineage SVG and coverage table.</p>
+<div class=imgbox><img src="data:image/png;base64,{png}" alt="Project dependency tree and backend coverage heatmap"></div>
+
 <h2>Quick start guide: how hardware backends are supported</h2>
 <p>Each row names the abstraction the surveyed projects use, the dispatch path from framework to
 device, and the knobs that enable it. Flags are the ones used by the cloned trees (llama.cpp
@@ -437,14 +446,6 @@ registration and tests last. It mirrors the layers visible in <code>docs/callgra
 Every cell names a verified representative kernel or file; <code>—</code> means no dedicated
 kernel was found in the cloned trees.</p>
 {master_html}
-
-<h2>Dependency and coverage infographic</h2>
-<p>The combined infographic shows (a) the project lineage tree — shared forks and embedded kernel
-libraries such as SYCL TLA's CUTLASS lineage — and (b) the project × backend coverage heatmap,
-one row per cloned project, one column per backend label, with cell intensity equal to the number
-of findings. It is embedded here so the executive summary is self-contained; the Infographics tab
-keeps the full-size selectable PNG, lineage SVG and coverage table.</p>
-<div class=imgbox><img src="data:image/png;base64,{png}" alt="Project dependency tree and backend coverage heatmap"></div>
 
 <h2>Vendor SWOT analysis</h2>
 <p>Strengths and weaknesses count catalogued kernel families; findings, bug/hang and perf counts
