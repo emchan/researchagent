@@ -274,7 +274,7 @@ def vendor_stats(vendor, rows):
 
 
 def build_exec_summary(rows, master_header, master_rows, section_a_header, section_a_rows,
-                       gap_notes, n_projects, n_backends, n_authors):
+                       gap_notes, n_projects, n_backends, n_authors, png):
     families = len(master_rows)
     # --- headline stats -----------------------------------------------------
     stats = [
@@ -421,6 +421,14 @@ Every cell names a verified representative kernel or file; <code>—</code> mean
 kernel was found in the cloned trees.</p>
 {master_html}
 
+<h2>Dependency and coverage infographic</h2>
+<p>The combined infographic shows (a) the project lineage tree — shared forks and embedded kernel
+libraries such as SYCL TLA's CUTLASS lineage — and (b) the project × backend coverage heatmap,
+one row per cloned project, one column per backend label, with cell intensity equal to the number
+of findings. It is embedded here so the executive summary is self-contained; the Infographics tab
+keeps the full-size selectable PNG, lineage SVG and coverage table.</p>
+<div class=imgbox><img src="data:image/png;base64,{png}" alt="Project dependency tree and backend coverage heatmap"></div>
+
 <h2>Vendor SWOT analysis</h2>
 <p>Strengths and weaknesses count catalogued kernel families; findings, bug/hang and perf counts
 come from <code>findings.db</code>. Opportunities follow the gap-filling options in README step 11
@@ -495,7 +503,7 @@ def main():
         gap_notes[re.sub(r"\s+", " ", label)] = r[1]
     exec_html = build_exec_summary(rows, master_header, master_rows, section_a_header,
                                    section_a_rows, gap_notes, len(projects), len(back_used),
-                                   len(authors))
+                                   len(authors), png)
 
     tpl = r"""<!doctype html>
 <html lang=en><head><meta charset=utf-8>
