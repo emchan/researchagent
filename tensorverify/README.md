@@ -26,61 +26,62 @@ particular attention to two questions:
    which is in turn converted to SASS; identify what is missing if the
    abstraction is too high at the PTX layer and SASS acts differently on other
    kinds of hardware.
-4. **Related work.** Study the following links:
-   - <https://github.com/mlc-ai/tx-verify>
-   - <https://nihalpasham.github.io/posts/provably-safe-gpu-kernels/>
-   - <https://arxiv.org/html/2406.01940v1>
-   - <https://github.com/gpu-verifier/sentryward>
-   - <https://arxiv.org/html/2602.01291v1>
-   - <https://github.com/lean-dojo/lean4code>
-   - <https://github.com/Robertboy18/MojoProof>
-   - <https://github.com/anthropics/formal-math>
-   - <https://arxiv.org/abs/2605.16819v1>
-   - <https://nihalpasham.github.io/posts/provably-safe-gpu-kernels/?v=3>
-   - <https://arxiv.org/html/2612.05355>
-   - <https://arxiv.org/abs/2607.27259>
-   - <https://arxiv.org/abs/2612.05355>
-   - <https://github.com/TensorLean/TensorLean>
-   - <https://arxiv.org/abs/2612.05654>
-   - <https://github.com/TensorLean/TensorLean.proof>
-   - <https://github.com/h5i-dev/NoCompiler>
-   - <https://github.com/verilog-proof/VerilLean>
-   - <https://github.com/h5i-dev/NoCompiler>
-   - <https://github.com/openai/math>
-   - <https://fava.stanford.edu/05-rtl2uspec.pdf>
-   - <https://arxiv.org/html/2608.13077v2>
-   - <https://arxiv.org/html/2602.18307v1>
-   - <https://github.com/newmathphys/kern>
-   - <https://github.com/SymbioticEDA/riscv-formal>
-   - <https://github.com/chipsalliance/Surelog>
-   - <https://github.com/dalance/svlint>
-   - <https://github.com/intel/rohd-vf>
-   - <https://mistral.ai/news/leanstral/>
-   - <https://leandojo.org/leandojo.html>
-   - <https://github.com/lean-dojo/LeanDojo-v2>
-   - <https://github.com/verse-lab/velvet>
-   - <https://github.com/aretta-ai/aristo>
-   - <https://quint.sh/guides/formal-verification-tools>
-   - <https://veil.dev/>
-   - <https://github.com/fizzbee-io/fizzbee>
-   - <https://model-checking.github.io/kani/>
-   - <https://github.com/bendlang/bend> 
-   - <https://arxiv.org/abs/2612.05355>
-   - <https://arxiv.org/abs/2612.05654v1>
-   - <https://github.com/rupakm/leslie>
-   - <https://github.com/kbak/clafer-compiler-lean>
-   - <https://github.com/tydeu/lean4-alloy>
-   - <https://indicogni.com/learn/prove-it/reference/tla-to-lean>
-   - <https://hydro.run/docs/hydro-lean/using/comparison/>
-   - <https://github.com/unbalancedparentheses/learning_formal_verification>
-   - <https://reasonable.io/blog/tla-tutorial/>
-   - <https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/>
-   - <https://en.wikipedia.org/wiki/TLA%2B>
-   - <https://github.com/facebookresearch/lean_kernel_verify>
-   - <https://github.com/sherwinvishesh/clara>
-   - <https://github.com/Verilean/sparkle>
-   - <https://github.com/marcoeilers/nagini>
-   
+4. **Related work.** Study the following links, grouped by theme:
+   - **GPU kernel verification (PTX/SASS)**
+     - **TxVerify** — Lean 4 verification of compiled production GPU kernels at the PTX level — <https://github.com/mlc-ai/tx-verify>
+     - **Provably Safe and Fast GPU Kernels in Rust** — Nihal Pasham — <https://nihalpasham.github.io/posts/provably-safe-gpu-kernels/>
+     - **Sentryward** — automatic formal verification for warp-specialized GPU kernels — <https://github.com/gpu-verifier/sentryward>
+     - **TensorLean** — formal verification framework for NVIDIA GPU kernels at the PTX level — <https://github.com/TensorLean/TensorLean>
+     - **TensorLean: Formal Verification of Production GPU Kernels** — <https://arxiv.org/abs/2612.05654>
+     - **TensorLean.proof** — exported Lean 4 proofs for production GPU kernels — <https://github.com/TensorLean/TensorLean.proof>
+     - **MojoProof** — machine-checked proofs for compiled Mojo GPU kernels, in Lean — <https://github.com/Robertboy18/MojoProof>
+     - **lean_kernel_verify** — Lean 4 formal verification for GPU kernels (Meta) — <https://github.com/facebookresearch/lean_kernel_verify>
+     - **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents** — <https://arxiv.org/abs/2605.16819v1>
+   - **Hardware, RTL, and ISA verification**
+     - **LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4** — <https://arxiv.org/abs/2612.05355>
+     - **CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library for Hardware Verification** — <https://arxiv.org/abs/2607.27259>
+     - **VerilLean** — a Lean-embedded framework to verify Verilog modules — <https://github.com/verilog-proof/VerilLean>
+     - **Sparkle** — a type-safe, formally verifiable HDL compiler in Lean 4 — <https://github.com/Verilean/sparkle>
+     - **RTL2µSPEC: Memory Consistency Model Verification** — synthesizing µSPEC models from SystemVerilog RTL — <https://fava.stanford.edu/05-rtl2uspec.pdf>
+     - **riscv-formal** — RISC-V formal verification framework — <https://github.com/SymbioticEDA/riscv-formal>
+     - **Surelog** — SystemVerilog pre-processor, parser, elaborator, and UHDM compiler — <https://github.com/chipsalliance/Surelog>
+     - **svlint** — SystemVerilog linter — <https://github.com/dalance/svlint>
+     - **ROHD Verification Framework (rohd-vf)** — hardware verification and testbench framework — <https://github.com/intel/rohd-vf>
+     - **Clafer-to-Alloy compiler in Lean 4** — with machine-checked preservation proofs — <https://github.com/kbak/clafer-compiler-lean>
+     - **lean4-alloy** — write C shims from within Lean code — <https://github.com/tydeu/lean4-alloy>
+   - **Compiler, assembly, and program verification**
+     - **NoCompiler (Not Only Compiler)** — typed assembly framework for machine-code generation, optimization, and formal verification in Lean 4 — <https://github.com/h5i-dev/NoCompiler>
+     - **Nagini** — static verifier for Python 3 based on Viper — <https://github.com/marcoeilers/nagini>
+     - **Kani Rust Verifier** — <https://model-checking.github.io/kani/>
+     - **Velvet** — an auto-active program verifier in Lean — <https://github.com/verse-lab/velvet>
+     - **Aristo** — SDK for verifiable intent — <https://github.com/aretta-ai/aristo>
+     - **kern** — zero-trust L0–L5 verification gateway in Zig with Z3 and Lean 4 — <https://github.com/newmathphys/kern>
+   - **Specification languages and formal methods (TLA+, etc.)**
+     - **Leslie: TLA in Lean 4** — a shallow embedding of TLA in Lean 4 — <https://github.com/rupakm/leslie>
+     - **TLA+** — Wikipedia — <https://en.wikipedia.org/wiki/TLA%2B>
+     - **TLA+ to Lean 4 Rosetta Stone** — indicogni — <https://indicogni.com/learn/prove-it/reference/tla-to-lean>
+     - **Hydro Lean, TLA+ and Veil** — Hydro — <https://hydro.run/docs/hydro-lean/using/comparison/>
+     - **The internet discovers TLA+. Now what?** — Reasonable — <https://reasonable.io/blog/tla-tutorial/>
+     - **Fizzbee** — formal methods language for distributed systems, microservices, and cloud applications — <https://github.com/fizzbee-io/fizzbee>
+     - **Veil** — <https://veil.dev/>
+     - **A Reference of Formal Verification Tools** — Quint — <https://quint.sh/guides/formal-verification-tools>
+     - **Learning Formal Verification** — theorem proving with Lean and specifying systems with TLA+ — <https://github.com/unbalancedparentheses/learning_formal_verification>
+   - **LLM autoformalization, benchmarks, and theorem proving**
+     - **Process-Driven Autoformalization in Lean 4** — <https://arxiv.org/html/2406.01940v1>
+     - **Construction–Verification: A Benchmark for Formalizing Applied Mathematics in Lean 4** — <https://arxiv.org/html/2602.01291v1>
+     - **How Powerful Are LLMs in Generating Formal Program Specifications?** — <https://arxiv.org/html/2608.13077v2>
+     - **VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean** — <https://arxiv.org/html/2602.18307v1>
+     - **Lean4Code** — Lean 4 code editor — <https://github.com/lean-dojo/lean4code>
+     - **LeanDojo: AI-Assisted Theorem Proving in Lean** — <https://leandojo.org/leandojo.html>
+     - **LeanDojo-v2** — end-to-end framework for AI-assisted Lean 4 theorem provers — <https://github.com/lean-dojo/LeanDojo-v2>
+     - **Leanstral** — Mistral AI's open-source foundation for trustworthy vibe-coding — <https://mistral.ai/news/leanstral/>
+     - **Anthropic formal-math** — machine-checked Lean 4 formalizations — <https://github.com/anthropics/formal-math>
+     - **OpenAI Math** — mathematical manuscripts and Lean proof artifacts — <https://github.com/openai/math>
+   - **Background, tooling, and education**
+     - **If it compiles, it is correct (almost): an introduction to Lean 4 for ZK systems and engineering** — LambdaClass — <https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/>
+     - **Bend 2** — a fast language that blocks AI mistakes via proof — <https://github.com/bendlang/bend>
+     - **Clara** — project management for software teams that work with coding agents — <https://github.com/sherwinvishesh/clara>
+      
 5. **Write the findings.** Write a descriptive summary of the main points and
    how they may apply to other hardware, in **`findings-MODELNAME.html`**, in **academic
    style**, with clear sections covering:
