@@ -14,12 +14,16 @@ tooltips with full details.
 Usage:  python3 make_findings_html.py
 """
 import base64
+import builtins
 import glob
 import html
+import io
 import json
+import keyword
 import os
 import re
 import sqlite3
+import tokenize
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(BASE, "docs")
@@ -40,6 +44,63 @@ def load_findings():
     return rows, md_count
 
 
+TOKEN_CLASS = {
+    tokenize.COMMENT: "com",
+    tokenize.STRING: "str",
+    tokenize.NUMBER: "num",
+    tokenize.OP: "op",
+}
+
+
+def _slice_between(lines, start, end):
+    if start == end:
+        return ""
+    if start[0] == end[0]:
+        return lines[start[0] - 1][start[1]:end[1]]
+    parts = [lines[start[0] - 1][start[1]:]]
+    parts.extend(lines[start[0]:end[0] - 1])
+    parts.append(lines[end[0] - 1][:end[1]])
+    return "".join(parts)
+
+
+def highlight_python(code):
+    """Small, dependency-free Python highlighter using the stdlib tokenizer."""
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(code).readline))
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        return html.escape(code)
+    lines = code.splitlines(keepends=True)
+    out, last, prev = [], (1, 0), None
+    for tok in tokens:
+        typ, text, start, end, _ = tok
+        if typ in (tokenize.ENCODING, tokenize.ENDMARKER):
+            continue
+        if start >= last and start[0] <= len(lines):
+            gap = _slice_between(lines, last, start)
+            if gap:
+                out.append(html.escape(gap))
+        cls = TOKEN_CLASS.get(typ)
+        if typ == tokenize.NAME:
+            if keyword.iskeyword(text):
+                cls = "kw"
+            elif text in builtins.__dict__:
+                cls = "bi"
+            elif prev in ("def", "class"):
+                cls = "fn"
+        if text:
+            out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                       else html.escape(text))
+        if typ not in (tokenize.NL, tokenize.NEWLINE, tokenize.INDENT,
+                       tokenize.DEDENT, tokenize.COMMENT):
+            prev = text
+        last = end
+    if last[0] <= len(lines):
+        rest = lines[last[0] - 1][last[1]:] + "".join(lines[last[0]:])
+        if rest:
+            out.append(html.escape(rest))
+    return "".join(out)
+
+
 def md_to_html(text, base=DOCS):
     """Minimal, safe Markdown -> HTML for the report's doc panels (headings, tables, lists,
     fenced code, bold, inline code, links). No external dependencies."""
@@ -54,7 +115,9 @@ def md_to_html(text, base=DOCS):
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i]); i += 1
             i += 1
-            out.append(f'<pre data-lang="{html.escape(lang)}"><code>{html.escape(chr(10).join(code))}</code></pre>')
+            code_text = chr(10).join(code)
+            body = highlight_python(code_text) if lang.lower() in ("python", "py") else html.escape(code_text)
+            out.append(f'<pre data-lang="{html.escape(lang)}"><code>{body}</code></pre>')
             continue
         if i + 1 < len(lines) and re.match(r"^\|.*\|$", ln) and re.match(r"^\|[\s:|-]+\|$", lines[i + 1]):
             header = [x.strip() for x in ln.strip("|").split("|")]
@@ -515,19 +578,11 @@ def main():
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
             ("infographic", "Infographic source", "docs/infographic.md")]
-    ai_warning = (
-        '<div class=aiwarn role=note><span aria-hidden=true>⚠</span><div>'
-        '<b>AI-generated — may have errors.</b> This academy was produced with AI assistance. '
-        'Verify formulas, reference code and hardware claims against the cited kernels, the '
-        'surveyed source trees and primary vendor documentation before relying on them.</div></div>')
     panels = []
     for key, label, path in docs:
         p = os.path.join(BASE, path)
         if os.path.exists(p):
-            content = md_to_html(open(p, errors="replace").read())
-            if key == "academy":
-                content = ai_warning + content
-            panels.append((key, label, content))
+            panels.append((key, label, md_to_html(open(p, errors="replace").read())))
 
     trs = []
     for r in rows:
@@ -597,8 +652,12 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
+.doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
+.doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
+.doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
-.aiwarn{position:sticky;top:8px;z-index:8;display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:11px 14px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;line-height:1.45}.aiwarn span{font-size:18px;line-height:1}.aiwarn b{color:#9a3412}
+.ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.ai-float b{color:#9a3412}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
 table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
 table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
@@ -662,6 +721,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 __PANELS__
 </main>
 <div id=tip></div>
+<div class=ai-float role=note><b>⚠ AI-generated — may have errors.</b> Verify formulas, code and hardware claims before use.</div>
 <footer>Generated by <code>make_findings_html.py</code> from <code>findings.db</code> and the Markdown documents in <code>docs/</code>. Hover any findings row for full details; click a column header to sort; use the controls to filter. Relative links in the document panels are resolved against <code>docs/</code> and rewritten for this report's location.</footer>
 <script>
 (function(){
