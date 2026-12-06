@@ -33,6 +33,7 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;overflow:auto}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.aiwarn{position:sticky;top:8px;z-index:8;display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:11px 14px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 6px 18px rgba(15,23,42,.14);font-size:13px;line-height:1.45}.aiwarn span{font-size:18px;line-height:1}.aiwarn b{color:#9a3412}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
 table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
 table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
@@ -60,9 +61,10 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <p>593 findings · 25 projects · 22 backends · 364 commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p></header>
 <nav id=tabs>
   <button class=on data-tab=summary>Executive summary</button>
+  <button data-tab=academy>Academy</button>
   <button data-tab=findings>Findings table</button>
   <button data-tab=infographic>Infographics</button>
-  <button data-tab=kernels>Kernels</button><button data-tab=academy>Academy</button>
+  <button data-tab=kernels>Kernels</button>
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
 </nav>
@@ -932,9 +934,10 @@ first: kernel-family coverage, then findings and project breadth.</p>
 <ul><li><strong>High impact</strong>: collectives and optimizer step — they gate distributed inference and training, so their absence forces CPU fallback for those ops.</li><li><strong>Medium impact</strong>: MoE/grouped GEMM and quantized matvec — common in LLM serving; missing them means slower or unsupported paths on the affected backends.</li><li><strong>Lower impact</strong>: softmax/norm/rope on zDNN, pool/im2col on OpenCL/Ethos-U — these are elementwise/reduction ops that can be substituted cheaply with a generic loop.</li></ul>
 <h3 id="how-to-verify-a-gap-is-real-not-just-missing-in-llama-cpp">How to verify a gap is real (not just missing in llama.cpp)</h3>
 <p>The Master comparison table above covers all repos; section A below covers only llama.cpp's per-backend op coverage. A cell marked <code>—</code> in the master table means no dedicated kernel was found in any cloned repo for that family/backend — a genuine gap. A <code>—</code> in section A alone may mean "not implemented in llama.cpp specifically" while another repo (e.g. vLLM) still ships it.</p></div></section>
-<section class="panel" id="academy"><div class="doc"><h1 id="kernel-academy">Kernel Academy</h1>
+<section class="panel" id="academy"><div class="doc"><div class=aiwarn role=note><span aria-hidden=true>⚠</span><div><b>AI-generated — may have errors.</b> This academy was produced with AI assistance. Verify formulas, reference code and hardware claims against the cited kernels, the surveyed source trees and primary vendor documentation before relying on them.</div></div><h1 id="kernel-academy">Kernel Academy</h1>
 <p>A guided tour of every kernel family in the <code>docs/kernels.md</code> master table. Each section explains what the kernel computes, shows a concept diagram and a short Python reference implementation, and records why it matters, what can substitute for it, and whether it is compute- or memory-bound.</p>
 <p>The code is intentionally simple: it favours readability over performance, so it is a specification you can check against, not a production kernel. Block/FLOP counts and hardware notes are for the kernel in isolation; real models fuse several of these stages.</p>
+<p><strong>AI-generated — may have errors.</strong> This guide was produced with AI assistance. Verify formulas, reference code and hardware claims against the cited kernels, the surveyed source trees and primary vendor documentation before relying on them.</p>
 <h2 id="contents">Contents</h2>
 <ol><li><a href="#1-dense-gemm-fp16-bf16">Dense GEMM (FP16/BF16)</a></li><li><a href="#2-quantized-mat-vec-matmul">Quantized mat-vec / matmul</a></li><li><a href="#3-grouped-moe-gemm">Grouped / MoE GEMM</a></li><li><a href="#4-flash-prefill-attention">Flash/prefill attention</a></li><li><a href="#5-decode-attention">Decode attention</a></li><li><a href="#6-paged-kv-cache-attention">Paged / KV-cache attention</a></li><li><a href="#7-softmax">Softmax</a></li><li><a href="#8-rmsnorm-layernorm">RMSNorm / LayerNorm</a></li><li><a href="#9-rope-positional">RoPE / positional</a></li><li><a href="#10-geglu-silu-glu">GeGLU / SiLU / GLU</a></li><li><a href="#11-getrows-embedding">get_rows / embedding</a></li><li><a href="#12-argmax-argsort-top-k">Argmax / argsort / top-k</a></li><li><a href="#13-cumsum-scans">Cumsum / scans</a></li><li><a href="#14-conv2d-conv3d">Conv2D / Conv3D</a></li><li><a href="#15-pooling">Pooling</a></li><li><a href="#16-im2col-col2im">im2col / col2im</a></li><li><a href="#17-quantize-dequantize">Quantize / dequantize</a></li><li><a href="#18-copy-convert-cast">Copy / convert / cast</a></li><li><a href="#19-elementwise-add-mul-scale">Elementwise add/mul/scale</a></li><li><a href="#20-reductions-sum-mean-argmax">Reductions (sum/mean/argmax)</a></li><li><a href="#21-linear-attention-gdn-ssm-wkv-gla">Linear attention (GDN / SSM / WKV / GLA)</a></li><li><a href="#22-collectives-all-reduce-all-gather">Collectives (all-reduce / all-gather)</a></li><li><a href="#23-optimizer-step-adam-adamw">Optimizer step (Adam / AdamW)</a></li></ol>
 <h2 id="1-dense-gemm-fp16-bf16">1. Dense GEMM (FP16/BF16)</h2>

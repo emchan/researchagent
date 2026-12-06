@@ -4,6 +4,8 @@ A guided tour of every kernel family in the `docs/kernels.md` master table. Each
 
 The code is intentionally simple: it favours readability over performance, so it is a specification you can check against, not a production kernel. Block/FLOP counts and hardware notes are for the kernel in isolation; real models fuse several of these stages.
 
+**AI-generated — may have errors.** This guide was produced with AI assistance. Verify formulas, reference code and hardware claims against the cited kernels, the surveyed source trees and primary vendor documentation before relying on them.
+
 ## Contents
 
 1. [Dense GEMM (FP16/BF16)](#1-dense-gemm-fp16-bf16)
