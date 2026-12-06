@@ -44,6 +44,7 @@ def md_to_html(text, base=DOCS):
     """Minimal, safe Markdown -> HTML for the report's doc panels (headings, tables, lists,
     fenced code, bold, inline code, links). No external dependencies."""
     out, i, lines = [], 0, text.split("\n")
+    seen_ids = set()
     while i < len(lines):
         ln = lines[i]
         if ln.startswith("```"):
@@ -69,7 +70,13 @@ def md_to_html(text, base=DOCS):
         m = re.match(r"^(#{1,6})\s+(.*)$", ln)
         if m:
             lvl = len(m.group(1))
-            out.append(f"<h{lvl}>{inline(m.group(2))}</h{lvl}>"); i += 1; continue
+            label = m.group(2)
+            sid = heading_slug(label) or "section"
+            base, n = sid, 2
+            while sid in seen_ids:
+                sid = f"{base}-{n}"; n += 1
+            seen_ids.add(sid)
+            out.append(f'<h{lvl} id="{sid}">{inline(label)}</h{lvl}>'); i += 1; continue
         if re.match(r"^\s*[-*]\s+", ln):
             items = []
             while i < len(lines) and re.match(r"^\s*[-*]\s+", lines[i]):
@@ -94,6 +101,12 @@ def md_to_html(text, base=DOCS):
     return "\n".join(out)
 
 
+def heading_slug(text):
+    """Stable anchor for a Markdown heading (matches make_academy.py)."""
+    t = re.sub(r"[`*_]", "", text).lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
 def rewrite_href(href):
     """Resolve a doc link (authored relative to docs/) against the report's location."""
     if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href) or href.startswith(("#", "//", "/")):
@@ -113,7 +126,19 @@ def inline(s):
             return m.group(0)
         return f'<a href="{html.escape(rewrite_href(href))}">{m.group(1)}</a>'
 
-    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, s)
+    def image(m):
+        alt, src = m.group(1), m.group(2)
+        if re.search(r"\s", src):
+            return m.group(0)
+        target = os.path.normpath(os.path.join(DOCS, src))
+        if target.endswith(".svg") and os.path.exists(target):
+            data = base64.b64encode(open(target, "rb").read()).decode()
+            return (f'<figure><img alt="{alt}" src="data:image/svg+xml;base64,{data}">'
+                    f'<figcaption>{alt}</figcaption></figure>')
+        return f'<img alt="{alt}" src="{html.escape(rewrite_href(src))}">'
+
+    s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", image, s)
+    s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     return s
@@ -485,6 +510,7 @@ def main():
                 + "<th>total</th></tr></thead><tbody>" + "".join(cov_rows) + "</tbody></table>")
 
     docs = [("kernels", "Kernel catalog", "docs/kernels.md"),
+            ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
@@ -562,6 +588,7 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;overflow:auto}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
 table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
 table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
@@ -591,7 +618,8 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button class=on data-tab=summary>Executive summary</button>
   <button data-tab=findings>Findings table</button>
   <button data-tab=infographic>Infographics</button>
-  <button data-tab=kernels>Kernels</button><button data-tab=authors>Authors</button>
+  <button data-tab=kernels>Kernels</button><button data-tab=academy>Academy</button>
+  <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
 </nav>
 <main>
