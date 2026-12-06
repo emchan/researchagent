@@ -101,11 +101,24 @@ def highlight_python(code):
     return "".join(out)
 
 
-def md_to_html(text, base=DOCS):
+def with_permalink(content, key, label):
+    """Give a tab a top-level heading carrying a # permalink to its anchor."""
+    anchor = (f'<a class=perma href="#{key}" title="Link to the {html.escape(label)} tab" '
+              f'aria-label="Permalink to the {html.escape(label)} tab">#</a>')
+    end = content.find("</h1>")
+    if end != -1:
+        return content[:end] + " " + anchor + content[end:]
+    return f'<h1 id="{key}-heading">{html.escape(label)} {anchor}</h1>' + content
+
+
+def md_to_html(text, base=DOCS, reserved=None):
     """Minimal, safe Markdown -> HTML for the report's doc panels (headings, tables, lists,
-    fenced code, bold, inline code, links). No external dependencies."""
+    fenced code, bold, inline code, links). No external dependencies.
+
+    `reserved` seeds the heading-id set so document headings never shadow tab anchors.
+    """
     out, i, lines = [], 0, text.split("\n")
-    seen_ids = set()
+    seen_ids = reserved if reserved is not None else set()
     while i < len(lines):
         ln = lines[i]
         if ln.startswith("```"):
@@ -507,7 +520,7 @@ def build_exec_summary(rows, master_header, master_rows, section_a_header, secti
 
     return f"""
 <div class=exec>
-<h1>Executive summary</h1>
+<h1>Executive summary <a class=perma href="#summary" title="Link to the Executive summary tab" aria-label="Permalink to the Executive summary tab">#</a></h1>
 <p class=lede>This report mines 25 AI software repositories for how they support non-CUDA
 hardware. The summary below is generated from <code>findings.db</code> and the kernel catalog in
 <code>docs/kernels.md</code>: it explains how each backend is wired, what it takes to add one,
@@ -576,13 +589,19 @@ def main():
             ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
-            ("callgraph", "Call graph", "docs/callgraph.md"),
-            ("infographic", "Infographic source", "docs/infographic.md")]
+            ("callgraph", "Call graph", "docs/callgraph.md")]
+    tab_ids = {"summary", "academy", "findings", "infographic", "kernels",
+               "authors", "dependencies", "callgraph"}
+    heading_ids = set(tab_ids)
     panels = []
     for key, label, path in docs:
         p = os.path.join(BASE, path)
         if os.path.exists(p):
-            panels.append((key, label, md_to_html(open(p, errors="replace").read())))
+            content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
+            panels.append((key, label, with_permalink(content, key, label)))
+    inf_src_path = os.path.join(BASE, "docs/infographic.md")
+    inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
+               if os.path.exists(inf_src_path) else "")
 
     trs = []
     for r in rows:
@@ -647,6 +666,9 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 #count{color:var(--mut);margin-left:auto}
 .imgbox{margin:10px 0;border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px}
 .imgbox img{max-width:100%;height:auto;display:block;margin:auto}
+.panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
@@ -695,6 +717,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <main>
 <section class="panel on" id=summary>__EXEC__</section>
 <section class=panel id=findings>
+  <h1 id=findings-heading>Findings table <a class=perma href="#findings" title="Link to the Findings table tab" aria-label="Permalink to the Findings table tab">#</a></h1>
   <div class=controls>
     <input id=q placeholder="Search message, notes, file, author, hash…">
     <select id=fp><option value="">All projects</option>__POPTS__</select>
@@ -709,14 +732,17 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   </tr></thead><tbody>__ROWS__</tbody></table>
 </section>
 <section class=panel id=infographic>
+  <h1 id=infographic-heading>Infographics <a class=perma href="#infographic" title="Link to the Infographics tab" aria-label="Permalink to the Infographics tab">#</a></h1>
   <div class=controls>
     <button class=iv on data-view=png>Combined PNG</button>
     <button class=iv data-view=svg>Lineage (SVG)</button>
     <button class=iv data-view=table>Coverage table</button>
+    <button class=iv data-view=src>Source doc</button>
   </div>
   <div class=imgbox id=vpng><img src="data:image/png;base64,__PNG__" alt="Project dependency infographic"></div>
   <div class=imgbox id=vsvg style="display:none" >__SVG__</div>
   <div class=imgbox id=vtable style="display:none">__COV__</div>
+  <div class=imgbox id=vsrc style="display:none"><div class=doc>__INFSRC__</div></div>
 </section>
 __PANELS__
 </main>
@@ -761,17 +787,29 @@ __PANELS__
  });
  function move(e){var x=Math.min(e.clientX+14,innerWidth-540),y=Math.min(e.clientY+16,innerHeight-110);
    tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'}
+ function activate(key,sync){
+   var panel=document.getElementById(key);
+   var btn=$$('#tabs button').filter(function(b){return b.dataset.tab===key})[0];
+   if(!panel||!btn) return false;
+   $$('#tabs button').forEach(function(b){b.classList.toggle('on',b===btn)});
+   $$('main .panel').forEach(function(p){p.classList.toggle('on',p===panel)});
+   if(sync&&('#'+key)!==location.hash){
+     try{history.replaceState(null,'','#'+key)}catch(e){location.hash=key}
+   }
+   return true;
+ }
  $$('#tabs button').forEach(function(btn){
-   btn.addEventListener('click',function(){
-     $$('#tabs button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
-     $$('main .panel').forEach(function(p){p.classList.remove('on')});
-     $('#'+btn.dataset.tab).classList.add('on');
-   });
+   btn.addEventListener('click',function(){activate(btn.dataset.tab,true)});
  });
+ window.addEventListener('hashchange',function(){
+   var key=decodeURIComponent(location.hash.slice(1));
+   if(key) activate(key,false);
+ });
+ if(location.hash) activate(decodeURIComponent(location.hash.slice(1)),false);
  $$('.iv').forEach(function(btn){
    btn.addEventListener('click',function(){
      $$('.iv').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
-     ['png','svg','table'].forEach(function(v){$('#v'+v).style.display=(v===btn.dataset.view?'':'none')});
+     ['png','svg','table','src'].forEach(function(v){$('#v'+v).style.display=(v===btn.dataset.view?'':'none')});
    });
  });
  var mt=$('#mtf'), mtb=$$('#mastertbl tbody tr');
@@ -801,6 +839,7 @@ __PANELS__
             .replace("__POPTS__", opts(projects)).replace("__BOPTS__", opts(back_used))
             .replace("__AOPTS__", opts(authors)).replace("__ROWS__", "\n".join(trs))
             .replace("__PNG__", png).replace("__SVG__", svg).replace("__COV__", cov_html)
+            .replace("__INFSRC__", inf_src)
             .replace("__EXEC__", exec_html)
             .replace("__PANELS__", "\n".join(
                 f'<section class="panel" id="{k}"><div class="doc">{content}</div></section>'
