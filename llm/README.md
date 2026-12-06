@@ -50,6 +50,7 @@ assets) — with:
   Use Playwright to ensure that all graphics, charts, tables render correctly
   and that no labels/titles overlap.
 - Floating warning that the document was AI generated and may have mistakes.
+- State which model produced this file and on what date
 - Text-to-speech on the page:
   - show estimated time remaining (ETA),
   - remember current position across reloads,

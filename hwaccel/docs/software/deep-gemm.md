@@ -1,6 +1,6 @@
 # Findings — deep-gemm
 
-Generated from [`findings.db`](../findings.db) — 16 findings across 1 backend. See also [`findings.md`](findings.md) (all projects) and [`findings.html`](findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 16 findings across 1 backend. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
 
 ## Summary table
 

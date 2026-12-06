@@ -18,7 +18,7 @@ in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-01; 
 - 364 distinct author identities contributed the 593 findings; only 8 span
   ≥2 projects, which shows backend work is organised per-vendor rather than per-person.
 
-Regenerate with `python3 make_authors.py`.
+Regenerate with `python3 helpers/make_authors.py`.
 
 ## Affiliation rollup
 
