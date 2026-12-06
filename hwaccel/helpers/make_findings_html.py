@@ -101,14 +101,39 @@ def highlight_python(code):
     return "".join(out)
 
 
-def with_permalink(content, key, label):
-    """Give a tab a top-level heading carrying a # permalink to its anchor."""
-    anchor = (f'<a class=perma href="#{key}" title="Link to the {html.escape(label)} tab" '
-              f'aria-label="Permalink to the {html.escape(label)} tab">#</a>')
-    end = content.find("</h1>")
-    if end != -1:
-        return content[:end] + " " + anchor + content[end:]
-    return f'<h1 id="{key}-heading">{html.escape(label)} {anchor}</h1>' + content
+ID_ATTR = re.compile(r"""(?<![\w-])id=(?:"([^"]+)"|'([^']+)'|([\w-]+))""")
+
+
+def add_heading_permalinks(doc):
+    """Give every section heading an id and a # permalink.
+
+    Existing ids (including the tab anchors) are respected; headings without one
+    get a unique slug. Headings that already carry a perma are left untouched.
+    """
+    used = {m.group(1) or m.group(2) or m.group(3)
+            for m in ID_ATTR.finditer(doc)}
+
+    def repl(m):
+        level, attrs, inner = m.group(1), m.group(2), m.group(3)
+        if re.search(r'class=["\']?perma\b', inner):
+            return m.group(0)
+        idm = ID_ATTR.search(attrs)
+        if idm:
+            sid = idm.group(1) or idm.group(2) or idm.group(3)
+        else:
+            text = re.sub(r"<[^>]+>", "", inner)
+            base = heading_slug(text) or "section"
+            sid, n = base, 2
+            while sid in used:
+                sid = f"{base}-{n}"
+                n += 1
+            used.add(sid)
+            attrs = f'{attrs} id="{sid}"'
+        anchor = (f'<a class=perma href="#{html.escape(sid)}" title="Link to this section" '
+                  f'aria-label="Permalink to this section">#</a>')
+        return f"<h{level}{attrs}>{inner} {anchor}</h{level}>"
+
+    return re.sub(r"<h([1-6])([^>]*)>(.*?)</h\1>", repl, doc, flags=re.S)
 
 
 def md_to_html(text, base=DOCS, reserved=None):
@@ -598,7 +623,7 @@ def main():
         p = os.path.join(BASE, path)
         if os.path.exists(p):
             content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
-            panels.append((key, label, with_permalink(content, key, label)))
+            panels.append((key, label, content))
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
                if os.path.exists(inf_src_path) else "")
@@ -801,11 +826,22 @@ __PANELS__
  $$('#tabs button').forEach(function(btn){
    btn.addEventListener('click',function(){activate(btn.dataset.tab,true)});
  });
+ function reveal(key){
+   if(activate(key,false)) return true;
+   var el=document.getElementById(key);
+   if(!el) return false;
+   var panel=el.closest?el.closest('.panel'):null;
+   if(panel&&panel.id&&activate(panel.id,false)){
+     el.scrollIntoView();
+     return true;
+   }
+   return false;
+ }
  window.addEventListener('hashchange',function(){
    var key=decodeURIComponent(location.hash.slice(1));
-   if(key) activate(key,false);
+   if(key) reveal(key);
  });
- if(location.hash) activate(decodeURIComponent(location.hash.slice(1)),false);
+ if(location.hash) reveal(decodeURIComponent(location.hash.slice(1)),false);
  $$('.iv').forEach(function(btn){
    btn.addEventListener('click',function(){
      $$('.iv').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
@@ -844,6 +880,7 @@ __PANELS__
             .replace("__PANELS__", "\n".join(
                 f'<section class="panel" id="{k}"><div class="doc">{content}</div></section>'
                 for k, label, content in panels)))
+    page = add_heading_permalinks(page)
     open(OUT, "w").write(page)
     print(f"wrote {OUT}: {len(page)//1024} KB, {len(rows)} findings rows, {len(panels)} doc panels, "
           f"{md_count} sections across per-project md files, executive summary "
