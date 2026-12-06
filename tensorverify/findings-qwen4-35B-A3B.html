@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Verification of Tensor Kernels: Cross-Hardware Applicability and the PTX&nbsp;/&nbsp;SASS Boundary</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#555; --line:#d8d8d8; --accent:#1f3a5f;
+    --accent2:#7a1f1f; --bg:#ffffff; --panel:#f6f7f9; --code:#0b1020;
+    --codeink:#e6e6e6; --note:#8a6d1f;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+    color:var(--ink); background:var(--bg); line-height:1.62; margin:0;
+    font-size:17px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:48px 32px 96px;}
+  header.title{border-bottom:3px double var(--accent); padding-bottom:22px; margin-bottom:28px;}
+  h1{font-size:30px; line-height:1.25; margin:0 0 10px; color:var(--accent);}
+  .subtitle{font-size:19px; color:var(--muted); font-style:italic; margin:0 0 16px;}
+  .meta{font-size:14px; color:var(--muted);}
+  .meta b{color:var(--ink);}
+  h2{font-size:23px; color:var(--accent); border-bottom:1px solid var(--line);
+     padding-bottom:6px; margin-top:44px;}
+  h3{font-size:19px; color:var(--accent2); margin-top:30px; margin-bottom:6px;}
+  h4{font-size:16px; color:var(--ink); margin-top:22px; margin-bottom:4px; font-style:italic;}
+  p{margin:12px 0; text-align:justify;}
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  ul,ol{margin:10px 0 10px 4px; padding-left:26px;}
+  li{margin:5px 0;}
+  .abstract{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent);
+     padding:18px 22px; margin:22px 0; font-size:16px;}
+  .abstract h2{border:none; margin:0 0 8px; font-size:18px; color:var(--accent);}
+  .keywords{font-size:14px; color:var(--muted); margin-top:10px;}
+  .keywords b{color:var(--ink);}
+  nav.toc{background:var(--panel); border:1px solid var(--line); padding:16px 24px; margin:24px 0;}
+  nav.toc h2{border:none; margin:0 0 8px; font-size:17px;}
+  nav.toc ol{columns:2; column-gap:40px; font-size:15px;}
+  nav.toc li{margin:3px 0;}
+  table{border-collapse:collapse; width:100%; margin:18px 0; font-size:14.5px;}
+  caption{caption-side:top; text-align:left; font-size:14px; color:var(--muted);
+     font-style:italic; padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; vertical-align:top; text-align:left;}
+  th{background:var(--accent); color:#fff; font-weight:600;}
+  tbody tr:nth-child(even){background:var(--panel);}
+  code,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size:13.5px;}
+  pre{background:var(--code); color:var(--codeink); padding:14px 16px; overflow-x:auto;
+      border-radius:6px; font-size:13px; line-height:1.5;}
+  pre code{color:inherit;}
+  .note{border-left:4px solid var(--note); background:#fdf9ec; padding:10px 16px; margin:14px 0; font-size:15px;}
+  .note b{color:var(--note);}
+  .thm{border:1px solid var(--line); border-left:4px solid var(--accent2); background:#fbf6f6;
+       padding:10px 16px; margin:14px 0; font-size:15px;}
+  .thm .label{font-weight:700; color:var(--accent2); font-style:italic;}
+  blockquote{border-left:3px solid var(--line); margin:12px 0 12px 8px; padding:4px 16px; color:var(--muted); font-style:italic;}
+  .refs ol{font-size:14px;}
+  .refs li{margin:7px 0;}
+  .backtop{font-size:12px; float:right; margin-top:-30px;}
+  footer{margin-top:56px; border-top:1px solid var(--line); padding-top:18px; font-size:13px; color:var(--muted);}
+  .small{font-size:13px; color:var(--muted);}
+  .yes{color:#1a7f37; font-weight:700;}
+  .no{color:#a40e4c; font-weight:700;}
+  .partial{color:#8a6d1f; font-weight:700;}
+  @media (max-width:720px){ nav.toc ol{columns:1;} .wrap{padding:28px 18px 64px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1>Formal Verification of Tensor Kernels:<br>Cross-Hardware Applicability and the PTX&nbsp;/&nbsp;SASS Boundary</h1>
+  <p class="subtitle">A survey of state-of-the-art methods for machine-checked correctness of GPU and systolic-array kernels, and an assessment of how those methods translate to other hardware targets.</p>
+  <p class="meta">
+    <b>Repository:</b> <span class="mono">tensorverify</span> &nbsp;·&nbsp;
+    <b>Date:</b> December 2026 &nbsp;·&nbsp;
+    <b>Style:</b> academic survey<br>
+    <b>Scope:</b> NVIDIA PTX/SASS, AMD CDNA&nbsp;3/5 (MI300X, MI455X), Google TPU, AWS Trainium, Intel GPU (vISA), Intel Xeon AMX, Arm SME, and general systolic arrays.
+  </p>
+</header>
+
+<div class="abstract">
+  <h2>Abstract</h2>
+  <p>
+  Formal verification has only recently reached <em>production</em> tensor kernels. The 2026 wave of tools
+  &mdash; <b>TensorLean</b>, <b>TxVerify</b>, <b>SentryWard</b>, <b>cuda-oxide</b>, and <b>MojoProof</b> &mdash; converges on a
+  common architecture: a formally specified, vendor-stable <em>intermediate</em> instruction set; a mechanized
+  semantics for the fragment of that ISA that the kernels use; a concurrency model (happens-before, push/pull,
+  or rely&ndash;guarantee) that tames thread and engine interleavings; and a tensor-level specification layer that
+  decouples the mathematical computation from memory layouts and floating-point tolerances. This report
+  (i)&nbsp;surveys what each target instruction set actually supports for data movement, barriers, GEMM
+  semantics, coherence, and data exclusivity; (ii)&nbsp;describes the abstraction techniques used to model
+  hardware capabilities; (iii)&nbsp;collects the formal verification results; and (iv)&nbsp;answers the two
+  guiding questions of the <span class="mono">tensorverify</span> study &mdash; <b>cross-hardware applicability</b>
+  and the correctness of verifying at the <b>PTX layer</b> when PTX is later lowered to SASS. We argue that
+  verifying at the stable virtual-ISA layer is the correct level and is portable in principle, but that the
+  guarantee is only as strong as three un-machine-checked trust assumptions: the fidelity of the mechanized
+  semantics, the correctness of the ISA&ndash;to&ndash;native lowering, and the correctness of the silicon. We
+  identify the specific semantic gaps at the PTX layer (underspecified tensor-core accumulation order, the full
+  weak-memory model, and asynchronous-engine completion) and map where each method transfers to AMD, TPU,
+  Trainium, Intel, and CPU matrix extensions, and where it does not.
+  </p>
+  <p class="keywords"><b>Keywords:</b> formal verification · GPU kernels · PTX · SASS · Lean&nbsp;4 · happens-before · data-race freedom · tensor cores · systolic arrays · cross-hardware portability</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">Introduction and guiding questions</a></li>
+    <li><a href="#s2">What the instruction sets support</a></li>
+    <li><a href="#s3">Approaches to abstracting hardware capabilities</a></li>
+    <li><a href="#s4">Formal verification results</a></li>
+    <li><a href="#s5">PTX vs. SASS: is the abstraction too high?</a></li>
+    <li><a href="#s6">Cross-hardware applicability</a></li>
+    <li><a href="#s7">Where the methods apply, and where they do not</a></li>
+    <li><a href="#s8">Conclusion</a></li>
+    <li><a href="#refs">References</a></li>
+    <li><a href="#isa">ISA references</a></li>
+  </ol>
+</nav>
+<h2 id="s1">1. Introduction and guiding questions</h2>
+
+<p>
+GPU kernels are the computational core of modern AI: they implement matrix multiplication, attention,
+normalization, and reduction operators for both training and inference. The same optimizations that make them
+fast &mdash; dynamic scheduling, warp specialization, software pipelining, asynchronous copy engines,
+low-precision arithmetic &mdash; also make them extraordinarily hard to reason about. A single correctness bug
+can silently corrupt frontier-model training and live serving, as recent postmortems document
+<span class="mono">[37,38]</span>. Formal verification promises correctness across <em>all</em> inputs, launch
+configurations, and schedules, and for the first time in 2026 that promise is being kept at production scale.
+</p>
+
+<p>
+This survey reports the findings of the <span class="mono">tensorverify</span> study, organized around the two
+questions posed in the project README:
+</p>
+<ol>
+  <li><b>Cross-hardware applicability.</b> How can the formal methods be applied to other hardware that mimics
+  the same instruction set &mdash; AMD GPUs (MI300X / CDNA&nbsp;3 and MI455X / CDNA&nbsp;5), TPUs, Trainium, Intel
+  GPUs, Xeon CPUs with AMX, Arm CPUs with SME, and other systolic-array implementations?</li>
+  <li><b>PTX vs. SASS.</b> How correct is it to verify at the PTX layer when PTX is subsequently converted to
+  SASS? Is anything missing when the abstraction is too high at the PTX layer and SASS behaves differently on
+  other kinds of hardware?</li>
+</ol>
+
+<p>
+The sources studied are the TensorLean paper <span class="mono">[1]</span>, the seven related-work
+links enumerated in the README (TxVerify, cuda-oxide&rsquo;s provably-safe-kernels announcement, the FormL4
+autoformalization paper, SentryWard, the AMBER benchmark, the Lean4Code editor, and MojoProof), and the six
+instruction-set references listed in the README&rsquo;s ISA-references section. Section&nbsp;<a href="#s2">2</a>
+surveys what each instruction set supports; <a href="#s3">3</a> describes the abstraction techniques;
+<a href="#s4">4</a> collects verification results; <a href="#s5">5</a> and <a href="#s6">6</a> answer the two
+guiding questions; <a href="#s7">7</a> summarizes applicability per focus area; and
+<a href="#refs">References</a> lists all cited work.
+</p>
+
+<h2 id="s2">2. What the instruction sets support</h2>
+
+<p>
+The seven hardware families in scope differ along five axes that matter for verification:
+<b>data movement</b> (how tiles reach the compute arrays), <b>execution model</b> (SIMT threads vs. independent
+engine streams vs. a single CPU thread), <b>synchronization</b> (barriers, semaphores, none),
+<b>GEMM semantics</b> (explicit accumulation into named registers/memory vs. implicit systolic accumulation),
+and <b>coherence / exclusivity</b> (who may observe or mutate a cell while another accesses it).
+Table&nbsp;1 summarizes; the subsections detail each family.
+</p>
+
+<table>
+<caption><b>Table 1.</b> Capability matrix of the target instruction-set families. &ldquo;SIMT&rdquo; = single-instruction,
+multiple-thread; &ldquo;engine stream&rdquo; = independently sequenced data-path engines.</caption>
+<thead><tr>
+<th>Family</th><th>Execution model</th><th>On-chip memory &amp; data movement</th><th>Synchronization</th><th>GEMM semantics</th><th>Coherence / exclusivity concerns</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><b>NVIDIA PTX</b><br>(Ampere&ndash;Blackwell)</td>
+<td>SIMT warps (32 lanes); warp specialization; independent thread scheduling within a warp</td>
+<td>Registers, shared memory / TMEM, global; <span class="mono">cp.async</span>, TMA (bulk tensor copy), cluster barriers; <span class="mono">ldmatrix</span>/<span class="mono">stmatrix</span></td>
+<td><span class="mono">mbarrier</span> (phases, <span class="mono">expect_tx</span> bytes), named <span class="mono">bar.sync</span>, warp collectives (<span class="mono">shfl</span>), <span class="mono">wgmma</span>/<span class="mono">tcgen05</span> commit&ndash;wait groups, <span class="mono">fence.proxy.async</span></td>
+<td><span class="mono">mma.sync</span>, <span class="mono">wgmma</span>, <span class="mono">tcgen05.mma</span>: accumulate into registers (Hopper) or Tensor Memory (Blackwell); accumulation order across the K dimension is <em>not</em> pinned by the ISA</td>
+<td>Weak memory model with scoped release&ndash;acquire (CTA/cluster/device/system); separate async-engine memory paths require proxy fences; races are silent</td>
+</tr>
+<tr>
+<td><b>AMD CDNA&nbsp;3</b><br>(MI300X)</td>
+<td>SIMT wavefronts of 64; workgroups map to CTA-like units; scalar + vector ALUs</td>
+<td>LDS (local data share = shared memory), global HBM; buffer/global loads with swizzled layouts; no TMA equivalent in CDNA&nbsp;3 (async loads arrive with CDNA&nbsp;5-era features)</td>
+<td>Workgroup barriers (<span class="mono">s_barrier</span>), atomic counters in LDS/global, wavefront-level ops</td>
+<td><span class="mono">V_MFMA_*</span> matrix-FMA instructions (e.g., <span class="mono">F32_16x16x16F16</span>, <span class="mono">F32_32x32x8F16</span>): explicit accumulator vector registers (AGPRs on CDNA&nbsp;3); fixed, documented shapes</td>
+<td>AMD documents a GPU memory model (Lustig-style); scoped atomics; exclusivity is programmer-managed via barriers/atomics, with no proxy-fence notion for copy engines</td>
+</tr>
+<tr>
+<td><b>AMD CDNA&nbsp;5</b><br>(MI455X)</td>
+<td>Same wavefront model; adds block-scaled low-precision formats (FP8/FP6/FP4) and larger matrix units</td>
+<td>As above plus new async/block-scaled copy paths; larger LDS granularity</td>
+<td>As above; richer async completion mechanisms in the CDNA&nbsp;5 ISA</td>
+<td>MFMA family extended to FP8/FP6/FP4 and block scaling; accumulation into vector registers</td>
+<td>Same weak-model concerns; low-precision formats widen the floating-point tolerance question (Section&nbsp;<a href="#s5">5</a>)</td>
+</tr>
+<tr>
+<td><b>Google TPU</b></td>
+<td>No SIMT: per-core VEC / SCALAR / MXU (matrix unit) pipelines; XLA compiles HLO to a fixed instruction schedule</td>
+<td>Unified buffer (2D SRAM), VMEM/OMEM, DMA between HBM and buffers; MXU is a 128&times;128 systolic array</td>
+<td>No programmer-visible barriers: the compiler orders engine streams; inter-core collectives are explicit</td>
+<td>MXU matmul: implicit systolic accumulation along K in FP32; accumulation order fixed by the dataflow, not by the programmer</td>
+<td>Exclusivity is structural: one core owns a buffer region; races between engines are prevented by compiler-inserted ordering, so verification targets the <em>compiler</em> more than the kernel</td>
+</tr>
+<tr>
+<td><b>AWS Trainium</b><br>(NeuronCore-v2)</td>
+<td>Four heterogeneous engine streams per core (Tensor, Vector, Scalar, GpSimd), each with its own sequencer, plus a Sync engine and 16&ndash;32 DMA engines per device</td>
+<td>24&nbsp;MiB SBUF (128 partitions &times; 192&nbsp;KiB) + 2&nbsp;MiB PSUM (dedicated accumulation buffer); DMA scatter&ndash;gather; Tensor Engine is a 128&times;128 systolic array reading SBUF, writing PSUM</td>
+<td>Hardware <b>atomic semaphores</b> between engines; the Neuron compiler inserts the synchronizations; NKI exposes them as ISA-level dependencies</td>
+<td><span class="mono">LoadStationary</span>/<span class="mono">MultiplyMoving</span> pair: stationary operand cached in the array, moving operand streamed; near-memory read-accumulate-write into PSUM, controllable <em>only</em> by the Tensor Engine</td>
+<td>Engine contention is explicit: VectorE/GpSimdE cannot access SBUF in parallel; VectorE/ScalarE cannot access PSUM in parallel; PSUM accumulation ownership is exclusive to TensorE &mdash; a hardware-enforced data-exclusivity model</td>
+</tr>
+<tr>
+<td><b>Intel GPU</b><br>(vISA / Xe)</td>
+<td>SIMT-ish: workgroups of threads over vector engines; vISA is Intel&rsquo;s documented <em>virtual</em> ISA, lowered by the compiler to hardware</td>
+<td>SVM (shared virtual memory) loads/stores/atomics, LSC typed/untyped load-store, surface/3D-sampler paths, URB writes</td>
+<td><span class="mono">BARRIER</span> (thread-group), <span class="mono">NBARRIER</span> (named), <span class="mono">SBARRIER</span> (split-phase), <span class="mono">FENCE</span>, <span class="mono">WAIT</span> (thread dependencies), <span class="mono">YIELD</span></td>
+<td><span class="mono">DPAS</span>/<span class="mono">DPASW</span> (Dot Product Accumulate Systolic): Intel&rsquo;s systolic-array instruction on XEHP+; DP4A for integer dot products</td>
+<td>vISA is a stable contract like PTX; fences and the full memory model are only partially specified &mdash; the same &ldquo;abstraction too high&rdquo; question arises at the vISA&rarr;hardware boundary</td>
+</tr>
+<tr>
+<td><b>Intel Xeon AMX</b></td>
+<td>Single-threaded CPU extension: tile registers (TMUL accumulates 16&times;16&times;64 blocks of BF16/INT8 into tile rows)</td>
+<td>ZMM vector registers + 8 tile registers; no shared-memory hierarchy inside a core; coherence via the standard x86 memory model across cores</td>
+<td>None inside the instruction (one thread owns its tiles); cross-thread ordering is ordinary CPU acquire/release</td>
+<td><span class="mono">TDPBFP16PS</span>/<span class="mono">TPBVP8INT32</span>-style TMUL: implicit systolic accumulation along K into FP32/INT32 tile accumulators</td>
+<td>Exclusivity is trivial within a thread (private tiles); the interesting questions are FP semantics of the accumulator and NUMA/cache coherence across threads</td>
+</tr>
+<tr>
+<td><b>Arm SME</b></td>
+<td>Single-threaded CPU extension: streaming SVE mode; ZA outer storage holds the matrix accumulator; SVCR controls streaming mode</td>
+<td>Z registers (VL-wide) + ZA tile storage; streaming mode moves data ZA&harr;Z without explicit software management</td>
+<td>None inside the instruction; cross-thread ordering is the Arm weak memory model (acquire/release, barriers)</td>
+<td><span class="mono">FMOPA</span>/<span class="mono">FMOPS</span> (outer-product accumulate): implicit accumulation into ZA; scalable VL means tile shapes are <em>implementation-defined</em></td>
+<td>Same as AMX, plus a portability wrinkle: because VL and ZA shape scale with the implementation, a proof parameterized over VL is needed for cross-chip transfer</td>
+</tr>
+<tr>
+<td><b>Other systolic arrays</b></td>
+<td>Varies (TPU MXU, Trainium TensorE, Intel DPAS, AMX TMUL, SME ZA, GroWafer/tenstorrent-class meshes)</td>
+<td>Typically SRAM banks feeding a PE mesh with weight-stationary or output-stationary flow</td>
+<td>Typically none at ISA level; ordering is compiler- or dataflow-imposed</td>
+<td>Implicit, hardware-managed accumulation along the contraction dimension; order fixed by the mesh dataflow</td>
+<td>Exclusivity of the accumulator is structural; verification burden shifts to the compiler that schedules the streams</td>
+</tr>
+</tbody>
+</table>
+
+<h3>2.1 NVIDIA PTX: the reference case</h3>
+<p>
+PTX is NVIDIA&rsquo;s documented virtual ISA (version 9.5 is the reference used by the surveyed tools). It spans
+Ampere (<span class="mono">sm_80</span>), Hopper (<span class="mono">sm_90a</span>), and Blackwell
+(<span class="mono">sm_100a</span>/<span class="mono">sm_120</span>) in one textual layer, and it exposes:
+scalar/vector/predicate registers; shared memory and (on Blackwell) Tensor Memory (TMEM); warp collectives;
+asynchronous copy (<span class="mono">cp.async</span>, TMA); barrier objects with phase parity
+(<span class="mono">mbarrier</span>); named barriers; cluster-wide barriers; and asynchronous tensor-core
+instructions (<span class="mono">wgmma</span> on Hopper, <span class="mono">tcgen05.mma</span> on Blackwell) with
+commit&ndash;wait group semantics. Crucially, PTX carries a formally analyzed <em>weak memory model</em>
+<span class="mono">[15]</span> with scoped release&ndash;acquire ordering, and a proxy-fence mechanism
+(<span class="mono">fence.proxy.async</span>) that orders thread writes against asynchronous-engine accesses.
+TensorLean formalizes 108 PTX instruction families across the three architectures; TxVerify covers roughly 160 of
+the ~190 PTX&nbsp;9.5 instructions, explicitly rejecting the rest (<span class="mono">wgmma</span>, texture/surface,
+video, <span class="mono">wmma</span>, calls) rather than guessing.
+</p>
+
+<h3>2.2 AMD CDNA: MI300X and MI455X</h3>
+<p>
+CDNA&nbsp;3 (MI300X) uses wavefronts of 64 threads, a local data share (LDS) playing the role of shared memory, and
+<span class="mono">V_MFMA</span> matrix-FMA instructions with <em>explicit, documented shapes</em> accumulating into
+architectural vector registers (AGPRs). Unlike PTX&rsquo;s <span class="mono">wgmma</span>/<span class="mono">tcgen05</span>,
+which are asynchronous and completion-tracked through commit groups, MFMA instructions are synchronous vector
+instructions: their semantics (including accumulation order within one instruction) are part of the documented
+ISA, which makes them <em>easier</em> to model than PTX&rsquo;s async tensor ops but offers less overlap hardware
+exposure. CDNA&nbsp;5 (MI455X) extends the MFMA family with block-scaled FP8/FP6/FP4 formats and newer async copy
+paths; the README&rsquo;s CDNA&nbsp;5 ISA reference is the authoritative source for those encodings. The TensorLean
+paper itself lists &ldquo;extending TensorLean to other GPU architectures, such as AMD&rdquo; as future work
+(&sect;8), confirming that the AMDGPU ISA fragment (MFMA + LDS + barriers + scoped atomics) is the natural next
+target for the same methodology.
+</p>
+
+<h3>2.3 TPU, Trainium, and other systolic arrays</h3>
+<p>
+TPUs and Trainium invert the GPU abstraction: instead of thousands of SIMT threads, they expose a few
+<em>independently sequenced engine streams</em> feeding systolic arrays from software-managed SRAM. Trainium&rsquo;s
+NeuronCore-v2 runs four engines (Tensor, Vector, Scalar, GpSimd) plus a Sync engine and DMA engines, with
+<b>hardware atomic semaphores</b> for cross-engine dependencies and a dedicated PSUM accumulation buffer whose
+read-accumulate-write is controllable <em>only</em> by the Tensor Engine. The NKI compiler inserts engine
+synchronizations automatically. For verification this is a double-edged abstraction: the hardware enforces much of
+the data-exclusivity discipline that PTX leaves to the programmer (a win), but the semaphore semantics live in
+the compiler and the microarchitecture rather than in a richly documented ISA contract (a loss &mdash; there is no
+Trainium equivalent of the PTX ISA manual&rsquo;s memory-model section). TPU programming is even further from
+thread semantics: XLA schedules VEC/SCALAR/MXU streams, so correctness questions attach to the compiler&rsquo;s
+scheduling rather than to a kernel program.
+</p>
+
+<h3>2.4 Intel GPUs (vISA), Xeon AMX, and Arm SME</h3>
+<p>
+Intel&rsquo;s vISA is the closest structural analogue to PTX among non-NVIDIA targets: a documented <em>virtual</em>
+ISA with a stable instruction list (arithmetic incl. <span class="mono">DPAS</span>/<span class="mono">DPASW</span>
+systolic dot-product-accumulate, LSC load/store/atomic, SVM shared-virtual-memory ops, and synchronization via
+<span class="mono">BARRIER</span>/<span class="mono">NBARRIER</span>/<span class="mono">SBARRIER</span>/<span class="mono">FENCE</span>/<span class="mono">WAIT</span>).
+It is lowered by Intel&rsquo;s compiler to Xe hardware, exactly as PTX is lowered by <span class="mono">ptxas</span>
+to SASS. AMX and SME are CPU-side matrix extensions: single-threaded tile accumulators (TMUL into tile registers;
+<span class="mono">FMOPA</span>/<span class="mono">FMOPS</span> into ZA) with no intra-instruction concurrency, so
+the verification problem collapses to GEMM semantics and floating-point tolerance rather than to races. SME adds a
+portability wrinkle absent from AMX: the vector length and tile shape are implementation-defined (scalable), so
+statements must be parameterized over VL to transfer across chips.
+</p>
+<h2 id="s3">3. Approaches used to abstract the hardware capabilities</h2>
+
+<p>
+All five surveyed systems separate the same four concerns. Reading them side by side yields a reusable recipe for
+abstraction; the differences are where each system draws its trust boundary.
+</p>
+
+<h3>3.1 Layer 1 — a mechanized semantics of a stable ISA fragment</h3>
+<p>
+Every serious verifier fixes a <em>documented, vendor-stable</em> instruction layer as its subject and mechanizes
+its semantics:
+</p>
+<ul>
+  <li><b>TensorLean</b> formalizes a small-step operational PTX semantics in Lean&nbsp;4 following the PTX ISA
+  9.5 manual, covering 108 instruction families across Ampere, Hopper, and Blackwell, including integer, bit-level,
+  and floating-point arithmetic, warp collectives, and the asynchronous engines (<span class="mono">cp.async</span>,
+  TMA, <span class="mono">wgmma</span>, <span class="mono">tcgen05</span>). Machine states hold per-thread registers,
+  global/parameter/shared/TMEM memories, barrier states, and an <span class="mono">inflight</span> queue of pending
+  asynchronous operations; execution advances by interleaved small steps in which either a thread/warp executes an
+  instruction or an engine completes a ready operation.</li>
+  <li><b>TxVerify</b> splits its trusted base into a shared <b>core</b> &mdash; &ldquo;the rules that the PTX manual
+  states clearly, with conservative readings where it is vague&rdquo; (about 160 of ~190 PTX&nbsp;9.5 instructions;
+  unsupported forms are rejected explicitly, not approximated) &mdash; plus per-kernel <b>assumptions</b> listed in
+  each theorem for human review. Lean checks the proof; <span class="mono">Tests/Kernel/Statements.lean</span>
+  audits that theorem statements use only Lean&rsquo;s three standard axioms.</li>
+  <li><b>SentryWard</b> reads compiled PTX directly and models &ldquo;our reading of the PTX documentation,&rdquo;
+  explicitly stating that fences and the full PTX memory model are <em>not</em> modeled and that the hardware model
+  follows an incomplete reading.</li>
+  <li><b>MojoProof</b> takes the LLVM IR that <span class="mono">mojo build</span> emits for each kernel, so proofs
+  are about the code that runs rather than a hand-written copy; it documents its trust boundary as a chain
+  (T2&ndash;T7: IR semantics, LLVM optimizer, NVPTX backend, <span class="mono">ptxas</span>, driver, hardware).</li>
+  <li><b>cuda-oxide</b> verifies at the post-mem2reg MIR level of a Rust compiler: attributes like
+  <span class="mono">no_oob_idx</span>, <span class="mono">no_data_race</span>, <span class="mono">uniform_barriers</span>,
+  and <span class="mono">tmem_lifecycle</span> are compiled to Lean&nbsp;4 theorems mid-compilation, and proven bounds
+  checks are <em>erased</em> before PTX emission.</li>
+</ul>
+<p>
+The common principle: <b>verify against the ISA contract, not against one silicon</b>. PTX (or vISA, or the
+AMDGPU ISA) is the vendor&rsquo;s published semantics; the mechanized model is a conservative reading of that
+contract. This is what makes the methods generation-portable within a vendor: one PTX-level proof covers every
+architecture whose <span class="mono">ptxas</span> honors the contract.
+</p>
+
+<h3>3.2 Layer 2 — a concurrency model that tames interleavings</h3>
+<p>
+The hardest abstraction is concurrency. The surveyed tools each instantiate a classic concurrency theory:
+</p>
+<ul>
+  <li><b>Symbolic happens-before graphs</b> (TensorLean; conceptually shared by SentryWard and TxVerify). Nodes are
+  symbolic instruction executions <span class="mono">op@&langle;cta,tid,iteration&rang;</span>; edges are program
+  order plus synchronization edges (<span class="mono">hb_sync</span>) that pair each releasing arrival or
+  asynchronous completion with its matching acquiring wait, indexed by an <em>occurrence</em> count computed
+  statically from prior operations along program order. TensorLean proves seven well-formedness conditions
+  (Uniform, Parity, Exact-Arrivals, Exact-Bytes, In-Order, NotLapped, Init) under which the static graph is sound
+  (Theorem&nbsp;1), and proves a <b>weak-memory reduction</b> (Theorem&nbsp;2): for a race-free kernel with sound,
+  acyclic happens-before, every weak-memory execution has an equivalent sequentially consistent execution reaching
+  the same final memory. This is the formal justification for reducing all thread schedules to one finite,
+  sequential reasoning &mdash; the same reduction Lamport&rsquo;s happens-before formalizes for distributed systems
+  <span class="mono">[16]</span> and Lustig et al. formalize for PTX <span class="mono">[15]</span>.</li>
+  <li><b>Push/pull with rely&ndash;guarantee interfaces</b> (TensorLean, inspired by CertiKOS/push-pull semantics
+  <span class="mono">[17,18]</span>). Each thread group owns a local memory view; at each synchronization edge a
+  releasing group <em>pushes</em> its writes (or a folded loop invariant) and an acquiring group <em>pulls</em> them.
+  Synchronizing loops that wait on each other are composed by exchanging per-iteration events and folding all
+  <em>N</em> iterations into a closed-form contextual invariant; composition of groups is proved sound (Theorem&nbsp;4)
+  by induction along happens-before.</li>
+  <li><b>Barrier-phase accounting</b> (SentryWard, TxVerify): barriers and mbarriers must &ldquo;behave the same way
+  in every schedule,&rdquo; which also rules out deadlocks; TMA byte counts, tensor-memory lifetimes, and swizzled
+  footprints are checked with SMT-decided address overlap.</li>
+  <li><b>Schedule independence as a theorem</b> (MojoProof): for elementwise and matmul kernels, one complete,
+  fault-free, race-free run from a well-formed memory proves that <em>every</em> thread schedule ends with the same
+  memory blocks (<span class="mono">Grid.confluent</span>, <span class="mono">Grid.start_sound</span>) &mdash;
+  confluence in the sense of concurrent semantics, with traces allowed to differ but observations identical.</li>
+  <li><b>Safety-only contracts</b> (cuda-oxide): six declarative clauses (bounds, races, disjoint writes,
+  uniform barriers, TMEM lifecycle) proved per kernel at compile time; functional correctness is deliberately
+  out of scope, mirroring what &ldquo;safe Rust&rdquo; means on the CPU.</li>
+</ul>
+
+<h3>3.3 Layer 3 — tensor-level specifications decoupled from layouts</h3>
+<p>
+TensorLean&rsquo;s key scaling insight is that kernel correctness is an <em>extensional</em> property, so the
+specification splits into five components: <span class="mono">requires</span> (precondition),
+<span class="mono">spec_math</span> (the mathematical tensor function), <span class="mono">spec_mut</span> (the
+in-place state update), <span class="mono">spec_layout</span> (indices &rarr; memory addresses), and
+<span class="mono">spec_tol</span> (floating-point tolerance, e.g., PyTorch&rsquo;s
+<span class="mono">allclose(rtol,atol)</span>). The first three are shared by <em>all</em> compiled instances of a
+kernel template &mdash; FlashAttention-3&rsquo;s forward kernel specializes into 220 instances whose shared attention
+computation is specified in 113 lines &mdash; while only the layout and tolerance are per-instance. The tool then
+lowers the tensor-level spec automatically to a Hoare triple over PTX memory. This layer is vendor-neutral by
+construction: a TPU or Trainium backend would need its own <span class="mono">spec_layout</span> and engine model,
+but the same <span class="mono">spec_math</span>/<span class="mono">spec_mut</span> tensor operators
+(<span class="mono">Tensor.softmax</span>, <span class="mono">Tensor.cat</span>, &hellip;, built on Mathlib) apply
+unchanged.
+</p>
+
+<h3>3.4 Layer 4 — numerical semantics: reals first, then bounded round-off</h3>
+<p>
+TensorLean proves functional correctness in two stages: first over exact reals <span class="mono">&#8477;</span>
+(e-graph anti-unification folds unrolled tile reductions; verified algebraic rewriting collapses masked,
+round-up-bound, and butterfly-indexed terms to the specification&rsquo;s closed form; SMT discharges the residual
+index equalities), then by <em>inductively inferring round-off bounds</em>: for every term of the real-valued
+symbolic memory it tracks value ranges plus absolute/relative tolerance pairs
+<span class="mono">(atol, rtol)</span>, propagated per PTX instruction (IEEE&nbsp;754 rounding adds
+<span class="mono">u&middot;|Z|</span>; approximate instructions like <span class="mono">ex2.approx.ftz.f32</span>
+are admitted via an <em>axiom</em> stating their documented ulp bound). The result: each output element is proved
+within the user&rsquo;s tolerance of its real value. SentryWard and TxVerify stop at the real-arithmetic stage
+(their equivalence checks treat floating point as exact reals), which is sound for control-flow and indexing bugs
+but cannot catch finite-precision overflow/NaN cases &mdash; exactly the class of bug TensorLean reports in
+FlashAttention&rsquo;s loss kernel (<span class="mono">-inf - (-inf) = NaN</span> poisoning a running sum).
+</p>
+
+<h3>3.5 Trust boundaries compared</h3>
+<table>
+<caption><b>Table 2.</b> What each system proves vs. what it trusts.</caption>
+<thead><tr><th>System</th><th>Subject of proof</th><th>Proved properties</th><th>Trusted (unmachine-checked)</th></tr></thead>
+<tbody>
+<tr><td><b>TensorLean</b></td><td>Compiled PTX (Ampere/Hopper/Blackwell), symbolic shapes &amp; launches</td>
+<td>Data-race freedom; termination; functional correctness over &#8477;; FP tolerance within <span class="mono">&epsilon;</span>; memory safety (writes-in-outputs, outputs-covered, reads-from-inputs)</td>
+<td>PTX ISA manual reading; <span class="mono">ptxas</span> lowering; GPU hardware; approximate-instruction axioms; host code satisfying <span class="mono">requires</span>; developer assertions (each assertion is itself proved, so false ones fail)</td></tr>
+<tr><td><b>TxVerify</b></td><td>Compiled PTX, <span class="mono">sm_100a</span>; core+assumption split</td>
+<td>safe (no UB/races), progress, termination, result-over-reals; theorem statements audited for axiom use</td>
+<td>Core manual readings; per-kernel assumptions (e.g., <span class="mono">TcLdDataflow</span>: treating <span class="mono">tcgen05.ld</span> reads as complete without <span class="mono">tcgen05.wait::ld</span> &mdash; TensorLean shows this assumption is unsound for FA-4)</td></tr>
+<tr><td><b>SentryWard</b></td><td>Compiled PTX, Blackwell; fixed launch config</td>
+<td>Well-synchronization (incl. deadlock-freedom), race freedom with swizzle-aware footprints, TMEM/barrier lifetimes, equivalence to a PyTorch reference over reals</td>
+<td>Its reading of the PTX documentation; fences and full memory model unmodeled; data-dependent control limited; atomics only under an off-by-default assumption</td></tr>
+<tr><td><b>cuda-oxide</b></td><td>post-mem2reg MIR of Rust kernels</td>
+<td>Memory/barrier safety: bounds, races, disjoint writes, uniform barriers, TMEM lifecycle (0 <span class="mono">sorryAx</span>); checks erased for speed (2.118&nbsp;PFLOP/s on B200)</td>
+<td>Rust&rarr;MIR lowering; MIR&rarr;Lean transcription; MIR&rarr;PTX lowering (LLVM, <span class="mono">ptxas</span>); host launch checks; CUDA runtime</td></tr>
+<tr><td><b>MojoProof</b></td><td>LLVM IR emitted by <span class="mono">mojo build</span></td>
+<td>Schedule independence (confluence), sound symbolic checker, elementwise/matmul kernel theorems, layout laws, FP error bounds for reductions/normalizations</td>
+<td>IR semantics; LLVM optimizer; NVPTX backend; <span class="mono">ptxas</span>; driver; hardware (its T2&ndash;T7 chain)</td></tr>
+</tbody>
+</table>
+
+<div class="note"><b>Observation.</b> No surveyed tool machine-checks the <em>lowering</em> from the stable ISA to
+native code, or the native code&rsquo;s execution on silicon. Every system therefore proves a theorem of the form
+&ldquo;if the compiler and hardware honor the documented ISA contract, then the kernel is correct.&rdquo; This is
+the same posture as verifying an OS against an ISA reference manual, and it is the correct posture &mdash; but it
+is why the PTX-vs-SASS question (Section&nbsp;<a href="#s5">5</a>) matters: the contract, not the silicon, is the
+proof&rsquo;s boundary.</div>
+
+<h2 id="s4">4. Formal verification results</h2>
+
+<h3>4.1 TensorLean: production scale</h3>
+<p>
+TensorLean reports the largest evaluation to date: <b>2,078 kernel instances</b> covering all <b>143 kernels</b>
+(80.8K source lines) of FlashAttention-2/-3/-4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel, deployed in PyTorch,
+vLLM, SGLang, DeepSeek-V3.2/V4 across Ampere, Hopper, and Blackwell. Results:
+</p>
+<ul>
+  <li><b>2,068 (99.5%) instances supported</b>; <b>1,180 proved correct</b> end-to-end (race freedom, termination,
+  functional correctness, FP tolerance) in a median of 40&nbsp;seconds and at most 78&nbsp;minutes per instance.</li>
+  <li><b>66 unique, previously unknown bugs</b> uncovered across 888 of the remaining instances, in all three
+  libraries: incorrect algorithms, numerical bugs, uninitialized memory, memory-access errors, data races,
+  non-termination, and undefined behavior. 57 of 66 directly corrupt outputs or crash in real execution; the
+  remaining 9 are latent races/deadlocks/UB not triggered under current <span class="mono">ptxas</span> or hardware
+  scheduling. All 66 were reported upstream; several correspond to filed issues (e.g., FlashAttention #3014 KV-cache
+  corruption, #3261 unawaited <span class="mono">tcgen05.ld</span>).</li>
+  <li><b>Bug amplification structure:</b> 30 of 66 bugs live in shared library code or duplicated inlined code and
+  therefore corrupt multiple kernels/instances (one DeepGEMM 2D-TMA-store race affects every masked-grouped
+  instance with unaligned M; upstream tests missed it because they only test M=4096, a multiple of 128).</li>
+  <li><b>Comparison:</b> on a 91-bug suite from 16 libraries, TensorLean detects <b>89/91</b> with zero misses and
+  zero timeouts, while every baseline (SentryWard, Volta, FaialAA, GPUVerify, CUDA Sanitizer, cuFuzz, M2K) detects
+  at most 17 by default and at most 52 even when hand-fed bug-triggering shapes.</li>
+  <li><b>Effort:</b> one-time soundness proofs of 30.8K lines (Lean); per-library manual effort 1.5K&ndash;5.3K
+  lines for 3.7K&ndash;43.8K lines of kernel source (0.1:1&ndash;0.5:1 proof-to-code ratio); functional correctness
+  and FP tolerance dominate runtime (&gt;70%), while race freedom and termination reduce to integer-index SMT queries.</li>
+</ul>
+<p>
+The four mechanized theorems are the load-bearing results: <span class="thm"><span class="label">Theorem 1
+(Happens-Before Graph Soundness)</span> &mdash; under conditions (1)&ndash;(7), every execution respects the static
+graph.</span> <span class="thm"><span class="label">Theorem 2 (Weak-Memory Reduction)</span> &mdash; a race-free
+kernel with sound, acyclic happens-before has, for every weak-memory execution, an SC execution reaching the same
+final memory.</span> <span class="thm"><span class="label">Theorem 3 (Termination)</span> &mdash; Fed + NoCycle +
+loop ranking functions imply every fair execution terminates.</span> <span class="thm"><span class="label">Theorem 4
+(Composition)</span> &mdash; local group satisfaction plus interface compatibility compose to whole-kernel
+correctness.</span>
+</p>
+
+<h3>4.2 TxVerify, SentryWard, cuda-oxide, MojoProof</h3>
+<ul>
+  <li><b>TxVerify</b> proves four properties (safe / progress / terminates / result-over-reals) for 13 kernels on
+  <span class="mono">sm_100a</span>, from 9-instruction vector-add up to a 9,206-instruction tml-fa4 forward and
+  4,897-instruction FlashAttention-4 forward, with per-kernel assumption lists (3&ndash;11 each) and an axiom audit
+  of every theorem statement. TensorLean&rsquo;s evaluation shows TxVerify&rsquo;s per-kernel assumptions can be
+  <em>unsound</em> (its <span class="mono">tcgen05.ld</span> assumption proves FA-4&rsquo;s forward kernel
+  race-free while TensorLean detects the unawaited-load races), illustrating the risk of assumption-based trust.</li>
+  <li><b>SentryWard</b> proves well-synchronization, race freedom (swizzle-aware footprints, SMT-decided symbolic
+  overlap), TMEM/barrier lifetimes, and PyTorch-reference equivalence over reals for Blackwell PTX; it has found
+  real synchronization bugs in popular libraries (signal-before-write-complete; buffer reused while tensor core
+  reads) and can prove synchronization operations <em>redundant</em> when the kernel still verifies without them.</li>
+  <li><b>cuda-oxide</b> demonstrates that compile-time Lean verification need not cost throughput: a verified
+  2-CTA persistent BF16 GEMM on B200 runs at 2.118&nbsp;PFLOP/s, within 0.01&ndash;0.15% of the unchecked build,
+  with 27 proven checks erased and zero spills.</li>
+  <li><b>MojoProof</b> proves schedule independence (confluence) for every program, kernel theorems for vector
+  add/mul/sub and Modular&rsquo;s naive matmul at every stride, layout algebra laws, and FP error bounds for sums,
+  butterflies, Welford statistics, softmax, layer norm, and RMS norm; it has filed 37 issues against Mojo/MAX.</li>
+</ul>
+
+<h3>4.3 What the results establish</h3>
+<p>
+Three conclusions follow from the aggregate results. <b>First</b>, formal verification of production kernels is now
+empirically viable: the bottleneck is specification effort (dominated by memory layouts), not proof search.
+<b>Second</b>, the bugs found are exactly the classes testing cannot reach: shape-dependent corruption (D=80 vs.
+kHeadDim=96), latent races masked by <span class="mono">ptxas</span> reconvergence, NaN propagation through masked
+softmaxes, and cross-CTA races on unaligned tile stores. <b>Third</b>, the tools disagree about <em>what counts as
+proved</em> when an ISA is vague (TensorLean&rsquo;s Theorem&nbsp;2 vs. TxVerify&rsquo;s assumptions vs.
+SentryWard&rsquo;s unmodeled fences) &mdash; a preview of the cross-hardware problem, where the &ldquo;vague&rdquo;
+regions are larger.
+</p>
+<h2 id="s5">5. PTX vs. SASS: is verifying at the PTX layer correct?</h2>
+
+<p>
+The second guiding question asks whether verifying PTX is sound when <span class="mono">ptxas</span> subsequently
+converts PTX to SASS, and what is lost if the PTX abstraction is &ldquo;too high&rdquo; relative to what SASS (or
+other hardware) actually does. The answer has three parts.
+</p>
+
+<h3>5.1 Why PTX is the right layer &mdash; and what it guarantees</h3>
+<p>
+PTX is a <em>contract</em>, not an implementation. NVIDIA publishes its semantics (the PTX ISA manual, version
+9.5 in the surveyed tools), guarantees forward compatibility of the textual layer across generations, and treats
+<span class="mono">ptxas</span> as a conforming implementation: SASS must exhibit the behavior the manual
+specifies. Verifying PTX therefore verifies against a specification that is (a) documented, (b) versioned, and
+(c) stable across Ampere&ndash;Blackwell &mdash; precisely the properties a proof needs. TensorLean&rsquo;s Theorem&nbsp;2
+makes the layer boundary precise: over a formalized PTX weak-memory model <span class="mono">[15]</span>, a
+race-free kernel&rsquo;s weak executions are indistinguishable from sequentially consistent ones <em>within the
+model</em>. The empirical evidence supports the contract: 9 of TensorLean&rsquo;s 66 found bugs are latent precisely
+because current <span class="mono">ptxas</span>/hardware <em>happen to</em> mask them (e.g., ptxas reconverges the
+32 warp threads before the FA-3 wait that the PTX semantics allows to diverge &mdash; the proof is right about the
+ISA, and the compiler is more conservative than the ISA requires).
+</p>
+
+<div class="thm"><span class="label">Verdict on Question 2.</span> Verifying at the PTX layer is <b>correct with
+respect to the PTX contract</b>, and that contract is the right abstraction boundary: it is the layer vendors
+freeze across generations, the layer the Lean semantics is read from, and the layer that survives architecture
+changes within NVIDIA. It is <b>not</b> a proof about silicon: the guarantee composes as
+&ldquo;Lean-model correctness &times; ptxas conformance &times; hardware conformance,&rdquo; and only the first factor
+is machine-checked.</div>
+
+<h3>5.2 What is missing when the abstraction is too high</h3>
+<p>
+Five classes of behavior are invisible or underspecified at the PTX layer, and each becomes a concrete risk when
+the same kernels run on other hardware:
+</p>
+<ol>
+  <li><b>Tensor-core accumulation order (GEMM semantics).</b> The PTX ISA specifies that
+  <span class="mono">mma</span>/<span class="mono">wgmma</span>/<span class="mono">tcgen05.mma</span> compute a
+  matrix product, but the internal summation order along K &mdash; and hence the exact rounding of each
+  intermediate &mdash; is not pinned down; it varies by architecture and instruction shape. A proof that treats the
+  MMA as a real-valued matmul (SentryWard, TxVerify) or bounds its error only via the documented formats
+  (TensorLean&rsquo;s per-instruction round-off rules) cannot detect order-dependent numerical drift between, e.g.,
+  Hopper <span class="mono">wgmma</span> and Blackwell <span class="mono">tcgen05</span>, nor between NVIDIA and an
+  AMD <span class="mono">V_MFMA</span> whose documented shapes imply a <em>different</em> fixed order. Where an ISA
+  documents the order (CDNA MFMA shapes; Trainium&rsquo;s systolic dataflow), the semantics is actually <em>more</em>
+  constrained than PTX&rsquo;s.</li>
+  <li><b>The full weak memory model.</b> PTX has scoped release&ndash;acquire (CTA/cluster/device/system), proxy
+  fences between thread and async-engine paths, and relaxed atomics. SentryWard explicitly does not model fences or
+  the full model; TensorLean does (extending Lustig et al. to PTX&nbsp;9.5). A proof that assumes only
+  &ldquo;barriers order everything&rdquo; is sound for race freedom but silent on visibility/ordering questions that
+  a different memory model (AMD&rsquo;s, Arm&rsquo;s, or a TPU&rsquo;s compiler-imposed one) would answer differently.</li>
+  <li><b>Asynchronous-engine completion.</b> TMA/<span class="mono">cp.async</span>/<span class="mono">wgmma</span>
+  completion is modeled through mbarrier phases, <span class="mono">expect_tx</span> byte counts, and commit&ndash;wait
+  groups. The TxVerify unsoundness case shows the danger: an <em>assumption</em> that
+  <span class="mono">tcgen05.ld</span> reads are complete without <span class="mono">tcgen05.wait::ld</span> proves
+  a kernel race-free that is not. On hardware without proxy-fence semantics (Trainium semaphores; TPU compiler
+  ordering), the equivalent assumption must be re-derived from that hardware&rsquo;s own contract.</li>
+  <li><b>Undefined and implementation-defined behavior.</b> Out-of-bounds accesses, misaligned accesses, and certain
+  atomic forms have undefined or implementation-defined behavior in PTX; TensorLean reports 9 latent UB bugs that
+  current compilers mask. A different backend may define those behaviors differently (trap, wrap, or silently
+  succeed), so UB-containing kernels are the least portable class of all.</li>
+  <li><b>Scheduling assumptions baked into proofs.</b> Termination proofs rely on fair-scheduler arguments
+  (Theorem&nbsp;3) and on PTX&rsquo;s independent thread scheduling within a warp. Hardware that reconverges more
+  aggressively (or less) changes which executions exist; the proofs quantify over <em>all</em> PTX-legal schedules,
+  which is conservative, but a schedule the ISA forbids yet the hardware permits (or vice versa) is outside every
+  proof&rsquo;s reach.</li>
+</ol>
+
+<h3>5.3 &ldquo;SASS behaves differently on other kinds of hardware&rdquo;</h3>
+<p>
+SASS is undocumented, per-architecture machine code; there is no public SASS ISA contract, and NVIDIA reserves the
+right to change it per generation. The README&rsquo;s phrasing &mdash; SASS behaving differently &ldquo;on other
+kinds of hardware&rdquo; &mdash; conflates two situations, and the distinction matters:
+</p>
+<ul>
+  <li><b>Other NVIDIA architectures:</b> SASS differs (Ampere vs. Hopper vs. Blackwell encodings, TMEM only on
+  Blackwell), but the PTX contract is enforced across all of them, so PTX-level proofs transfer. The observed
+  latent-bug count (9 of 66) shows the contract is sometimes <em>stricter in practice</em> than on paper.</li>
+  <li><b>Non-NVIDIA hardware:</b> there is no SASS to target at all. AMD runs AMDGPU ISA (MFMA/LDS/wave64),
+  Trainium runs Neuron engine streams, TPU runs XLA-scheduled VEC/SCALAR/MXU streams, Intel GPUs run Xe hardware
+  behind vISA, and AMX/SME are CPU extensions. The correct statement is therefore: <em>the PTX layer does not
+  translate; the methodology does.</em> Each target has (or needs) its own stable virtual-ISA contract &mdash; vISA
+  and the AMDGPU ISA documents exist; TPU and Trainium contracts are thinner &mdash; and the same four-layer
+  abstraction (Section&nbsp;<a href="#s3">3</a>) must be re-instantiated against it.</li>
+</ul>
+
+<h2 id="s6">6. Cross-hardware applicability</h2>
+
+<p>
+The first guiding question asks how the formal methods apply to other hardware that mimics the same instruction
+set. The transferable recipe, extracted from Section&nbsp;<a href="#s3">3</a>, is:
+<b>(R1)</b> identify the target&rsquo;s documented, stable ISA contract; <b>(R2)</b> mechanize a conservative
+semantics of the used fragment in Lean; <b>(R3)</b> build the target&rsquo;s happens-before/synchronization model
+(threads, engines, or DMA); <b>(R4)</b> reuse the vendor-neutral tensor specification layer
+(<span class="mono">spec_math</span>/<span class="mono">spec_mut</span> over Mathlib); <b>(R5)</b> re-derive the
+numerical semantics (rounding rules, accumulation order, tolerance); and <b>(R6)</b> re-state the trust boundary.
+Table&nbsp;3 scores each target on these steps; the subsections discuss the interesting cases.
+</p>
+
+<table>
+<caption><b>Table 3.</b> Transfer scorecard. &#10003; = method transfers with modest re-instantiation;
+&#9679; = transfers with structural change; &#10007; = does not transfer as-is.</caption>
+<thead><tr><th>Target</th><th>R1 contract</th><th>R2 semantics</th><th>R3 concurrency model</th><th>R4 tensor spec</th><th>R5 numerics</th><th>Key obstacle</th></tr></thead>
+<tbody>
+<tr><td><b>AMD CDNA 3/5</b></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
+<td>No async-engine/proxy-fence layer; wave64 + MFMA synchronous semantics actually simplify the happens-before model; FP formats (FP8/FP6/FP4 block scaling on CDNA&nbsp;5) need new round-off rules</td></tr>
+<tr><td><b>Intel GPU (vISA)</b></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
+<td>vISA is a documented virtual ISA (DPAS systolic, LSC/SVM, BARRIER/FENCE family); the vISA&rarr;Xe lowering is the un-contracted step, mirroring PTX&rarr;SASS</td></tr>
+<tr><td><b>AWS Trainium</b></td><td class="partial">&#9679;</td><td class="partial">&#9679;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
+<td>Engine-stream concurrency maps cleanly onto happens-before (semaphores are explicit); but the semaphore/completion semantics live in the Neuron compiler, and PSUM accumulation exclusivity is a hardware rule that must be axiomatized</td></tr>
+<tr><td><b>Google TPU</b></td><td class="partial">&#9679;</td><td class="partial">&#9679;</td><td class="partial">&#9679;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
+<td>No thread semantics: XLA owns scheduling; verification attaches to the compiler&rsquo;s instruction schedule. The tensor-spec layer transfers unchanged; the &ldquo;kernel&rdquo; becomes a compiler artifact</td></tr>
+<tr><td><b>Xeon AMX / Arm SME</b></td><td class="yes">&#10003;</td><td class="partial">&#9679;</td><td class="no">&#10007;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
+<td>No SIMT races: the concurrency model collapses to the CPU weak memory model (already formalized for Arm/RISC-V); SME&rsquo;s scalable VL forces parameterized statements; AMX/SME accumulation order is documented, simplifying FP proofs</td></tr>
+<tr><td><b>Other systolic arrays</b></td><td class="partial">&#9679;</td><td class="partial">&#9679;</td><td class="partial">&#9679;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
+<td>Where the mesh dataflow fixes accumulation order, GEMM semantics are <em>easier</em> than PTX; where vendor docs are thin, the interpretive burden (TxVerify-style assumptions) grows</td></tr>
+</tbody>
+</table>
+
+<h3>6.1 AMD GPUs (MI300X, MI455X)</h3>
+<p>
+This is the closest transfer. The AMDGPU ISA is documented (the README&rsquo;s CDNA&nbsp;3 and CDNA&nbsp;5
+references), the execution model is SIMT (wavefronts of 64), and the memory model is a Lustig-style scoped model
+analogous to PTX&rsquo;s. The happens-before machinery of TensorLean/SentryWard transfers with substitutions:
+<span class="mono">s_barrier</span> replaces <span class="mono">bar.sync</span>; wavefront-level collectives replace
+warp shuffles; <span class="mono">V_MFMA</span> replaces <span class="mono">mma</span>. Two simplifications and one
+gap: MFMA is synchronous (no commit&ndash;wait groups to model), LDS bank behavior is documented rather than
+reverse-engineered; but CDNA&nbsp;3 lacks a TMA equivalent, so data-movement proofs must model buffer-gather loads
+explicitly, and CDNA&nbsp;5&rsquo;s block-scaled FP8/FP6/FP4 formats require new per-instruction round-off rules in
+the tolerance layer. The TensorLean authors themselves list AMD as future work (&sect;8), and the TxVerify core+
+assumption discipline suggests the AMDGPU fragment would slot into the same architecture with a new
+&ldquo;Core/&rdquo; directory.
+</p>
+
+<h3>6.2 TPUs and Trainium: engine streams, not threads</h3>
+<p>
+On TPU and Trainium the &ldquo;thread&rdquo; of the happens-before graph is replaced by an <b>engine instruction
+stream</b>. Trainium&rsquo;s NeuronCore-v2 is the most favorable case: four sequenced engines plus DMA, with
+hardware atomic semaphores as the explicit synchronization primitive and a Neuron compiler that inserts engine
+synchronizations from data dependencies. A TensorLean-style verifier would model engine streams as groups, semaphores
+as the synchronization objects, and the SBUF/PSUM hierarchy as the memory; the hardware-enforced exclusivity rules
+(VectorE/GpSimdE cannot share SBUF ports; PSUM accumulation is TensorE-only) become <em>axioms that reduce proof
+obligations</em> rather than obligations to discharge. The risk is contract thinness: NKI documents instruction
+semantics and tile constraints, but completion-timing of DMA and semaphore fairness are microarchitectural; a
+termination proof (Theorem&nbsp;3 analogue) would need an explicit fairness assumption about engine scheduling.
+TPU is the extreme case: XLA generates the instruction schedule, so &ldquo;kernel verification&rdquo; becomes
+<em>compiler verification</em> &mdash; the tensor-spec layer (R4) still transfers, but the subject of proof moves
+up the stack to the XLA/Metalite lowering, where no public ISA contract exists at all.
+</p>
+
+<h3>6.3 Intel GPUs, Xeon AMX, Arm SME</h3>
+<p>
+Intel&rsquo;s vISA is structurally a PTX analogue: a documented virtual ISA with barriers
+(<span class="mono">BARRIER</span>/<span class="mono">NBARRIER</span>/<span class="mono">SBARRIER</span>), fences,
+SVM atomics, and the <span class="mono">DPAS</span> systolic instruction. The PTX-vs-SASS analysis maps one-to-one
+onto vISA-vs-Xe-hardware: verify the contract, trust the lowering. AMX and SME remove the concurrency problem
+entirely within a thread (private tile accumulators; ordinary CPU weak-memory coherence across threads), so the
+verification content collapses to GEMM semantics and floating point &mdash; where both are <em>better</em> than
+PTX: accumulation order is documented (AMX TMUL; SME <span class="mono">FMOPA</span>), and CPU FP semantics are
+IEEE-conformant by default. SME&rsquo;s scalable vector length is the one wrinkle: statements must be parameterized
+over VL (as TensorLean parameterizes over shapes) for the proof to transfer across SME implementations.
+</p>
+
+<h3>6.4 Focus areas across hardware</h3>
+<table>
+<caption><b>Table 4.</b> The README&rsquo;s focus areas, mapped to where each is hardest and what the methods provide.</caption>
+<thead><tr><th>Focus area</th><th>Hardest targets</th><th>What the formal methods contribute</th><th>Residual risk after proof</th></tr></thead>
+<tbody>
+<tr><td><b>Data movement</b></td><td>CDNA&nbsp;3 (no TMA), TPU/Trainium (DMA engines, scatter-gather lists)</td>
+<td>Layout-aware footprints (SentryWard swizzle-aware overlap), TMA byte-count phase accounting (TensorLean), DMA semaphore models</td><td>Microarchitectural timing of DMA completion; compiler-inserted syncs (Trainium/TPU) are trusted</td></tr>
+<tr><td><b>Kernel fusion</b></td><td>All: fusion duplicates code across kernels (18 of TensorLean&rsquo;s 66 bugs were duplicated-code bugs)</td>
+<td>Tensor-level specs shared across instances; per-instance layouts as cases; bug-amplification analysis (Types 1&ndash;4)</td><td>Fused kernels change synchronization structure; each fusion variant re-enters the Uniform/NotLapped conditions</td></tr>
+<tr><td><b>GEMM semantics</b></td><td>PTX (order unpinned), CDNA&nbsp;5 block scaling, FP8/FP6/FP4 everywhere</td>
+<td>Real-arithmetic equivalence + inductive round-off bounds; e-graph anti-unification folds unrolled reductions to closed form</td><td>Order-dependent drift across architectures; conservative worst-case bounds can fail valid kernels</td></tr>
+<tr><td><b>Coherence</b></td><td>PTX weak model; cross-CTA races (DeepGEMM TMA-store bug); multi-GPU (out of scope)</td>
+<td>Formalized weak-memory model (TensorLean, extending Lustig et al.); Theorem&nbsp;2 reduces weak to SC for race-free kernels</td><td>Fences/relaxed atomics unmodeled by SentryWard; multi-GPU and NCCL-class kernels unverified everywhere</td></tr>
+<tr><td><b>Data exclusivity</b></td><td>Warp specialization producer/consumer buffers; TMEM lifetimes; Trainium PSUM/Port contention</td>
+<td>Race-freedom proofs (hb + SMT address disjointness); lifecycle proofs (TMEM/barrier use-after-free); hardware exclusivity rules as axioms (Trainium)</td><td>Unordered-cell patterns (same-value stores, commutative atomics) rely on TensorLean&rsquo;s three-pattern classification; lock-free handshakes out of scope</td></tr>
+<tr><td><b>Termination / deadlock</b></td><td>Data-dependent tile schedulers; runtime barrier indices (8 DeepGEMM instances unsupported)</td>
+<td>Ranking functions + Fed/NoCycle difference constraints; automatic tile-loop invariants over semirings</td><td>Dynamic scheduler invariants need developer assertions; fair-scheduler assumption</td></tr>
+</tbody>
+</table>
+<h2 id="s7">7. Where the methods may be applicable, and where they may not translate</h2>
+
+<h3>7.1 What transfers cleanly</h3>
+<ul>
+  <li><b>The four-layer architecture</b> (ISA-fragment semantics &rarr; concurrency model &rarr; tensor spec &rarr;
+  numerical tolerance) is hardware-agnostic. The tensor-specification layer in particular &mdash;
+  <span class="mono">spec_math</span>/<span class="mono">spec_mut</span> built on Mathlib &mdash; is the same for
+  every target, because matrix multiplication, softmax, and reduction mean the same thing on a GPU, a TPU, or a CPU
+  matrix extension.</li>
+  <li><b>Race-freedom and happens-before reasoning</b> transfer to any target with a scoped memory model and
+  explicit synchronization: AMD CDNA (wave64 + <span class="mono">s_barrier</span> + scoped atomics), Intel GPUs
+  (vISA barriers/fences), and even multi-threaded CPU code (AMX/SME across cores, via the Arm/x86 weak models that
+  are already formalized).</li>
+  <li><b>GEMM semantics proofs</b> are <em>easiest</em> where the ISA documents the accumulation order &mdash; CDNA
+  MFMA shapes, AMX TMUL, SME <span class="mono">FMOPA</span>, and systolic meshes with fixed dataflow &mdash; because
+  the round-off analysis has a single, known summation order, unlike PTX&rsquo;s underspecified tensor-core order.</li>
+  <li><b>Data-exclusivity discipline</b> is hardware-enforced on Trainium (PSUM accumulation is TensorE-only; engine
+  port contention is serialized by the compiler), which <em>reduces</em> the proof obligation relative to PTX, where
+  exclusivity is the programmer&rsquo;s responsibility.</li>
+</ul>
+
+<h3>7.2 Where the methods do not translate as-is</h3>
+<ul>
+  <li><b>Multi-GPU / inter-device kernels.</b> TensorLean explicitly scopes out NCCL and DeepEP communication
+  kernels <span class="mono">[1]</span>; the happens-before graph is per-GPU. Cross-device coherence (NVLink/Infinity
+  Fabric/NeuronLink) needs a distributed-memory model that none of the surveyed tools provide.</li>
+  <li><b>Randomized kernels.</b> Top-p/top-k sampling and other stochastic operators are out of scope for
+  deterministic-equivalence proofs <span class="mono">[1]</span>; they require a probabilistic or distributional
+  specification layer that does not yet exist in this line of work.</li>
+<li><b>Data-dependent intra-group divergence and runtime barrier indices.</b> TensorLean&rsquo;s Uniform and
+  static-barrier conditions reject kernels that schedule warps via atomic ticket queues or compute mbarrier indices
+  from runtime stage counts (10 DeepGEMM instances were unsupported for this reason). A target with looser
+  control-flow discipline would need a more expressive occurrence-accounting theory.</li>
+  <li><b>Compiler-scheduled targets (TPU).</b> When XLA, rather than a kernel author, owns the instruction schedule,
+  &ldquo;kernel verification&rdquo; silently becomes &ldquo;compiler verification.&rdquo; The tensor-spec layer still
+  applies, but there is no stable public ISA contract to anchor R1&ndash;R2, so the trust boundary moves into the
+  compiler and the microarchitecture.</li>
+  <li><b>Scalable, implementation-defined shapes (Arm SME).</b> Because VL and tile shapes scale with the
+  implementation, proofs must be parameterized over VL; a statement proved for one SME chip does not automatically
+  hold for another with a different VL, whereas AMX and CDNA have fixed tile shapes.</li>
+  <li><b>Incompleteness.</b> Every sound-but-incomplete method can miss bugs: TensorLean&rsquo;s unordered-cell
+  rules leave atomic old-values unconstrained; SentryWard does not model fences; TxVerify&rsquo;s per-kernel
+  assumptions can be unsound (the <span class="mono">tcgen05.ld</span> case). &ldquo;Verified&rdquo; therefore always
+  means &ldquo;verified <em>relative to a stated trust boundary</em>,&rdquo; and the boundary differs per target.</li>
+</ul>
+
+<h3>7.3 A decision rule for a new hardware target</h3>
+<p>
+Combining Table&nbsp;3 and the focus-area analysis yields a practical rule. A target is a <b>good</b> fit for the
+existing methods when it exposes (i)&nbsp;a documented, versioned ISA contract, (ii)&nbsp;explicit synchronization
+objects (barriers/semaphores/atomics), and (iii)&nbsp;a documented GEMM accumulation order. AMD CDNA and Intel
+vISA satisfy all three and are the natural next ports. Trainium satisfies (ii)&ndash;(iii) but its semaphore/completion
+semantics are compiler-internal, so R3 is favorable while R1/R5 require new axioms. TPU satisfies none of the three
+at the kernel level and should instead be approached by verifying the compiler&rsquo;s schedule against the
+tensor-level specification. AMX/SME eliminate the concurrency problem and are the easiest numerical-semantics targets,
+provided statements are parameterized over SME&rsquo;s scalable VL.
+</p>
+
+<h2 id="s8">8. Conclusion</h2>
+<p>
+The state of the art in 2026 is no longer &ldquo;can we verify a GPU kernel?&rdquo; but &ldquo;at which layer, and
+against which contract?&rdquo; TensorLean, TxVerify, SentryWard, cuda-oxide, and MojoProof collectively demonstrate
+that production tensor kernels &mdash; FlashAttention-2/-3/-4, DeepGEMM, Liger &mdash; can be proved race-free,
+terminating, and functionally correct within floating-point tolerance, at a proof-to-code ratio of 0.1:1&ndash;0.5:1,
+and that doing so finds real bugs (66 unique, all reported upstream) that testing misses.
+</p>
+<p>
+On the two guiding questions: <b>cross-hardware applicability</b> is real but conditional. The methodology transfers
+to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order; the
+tensor-specification layer transfers everywhere; the concurrency model transfers to SIMT and engine-stream targets
+alike, with the &ldquo;thread&rdquo; role generalized to an engine instruction stream. <b>PTX vs. SASS</b>: verifying
+at the PTX layer is correct with respect to the PTX contract and is the right abstraction boundary within NVIDIA,
+but it is not a proof about silicon. The guarantee composes as model&nbsp;&times;&nbsp;lowering&nbsp;&times;&nbsp;silicon,
+and only the model is machine-checked. The concrete gaps at the PTX layer &mdash; underspecified tensor-core
+accumulation order, the unmodeled full weak-memory model in some tools, asynchronous-engine completion, and undefined
+behavior &mdash; are exactly the places where a different hardware&rsquo;s contract will differ, and where a
+cross-hardware proof must re-derive its assumptions rather than inherit them.
+</p>
+
+<h2 id="refs" class="refs">References</h2>
+<p class="small">Primary sources studied (the README&rsquo;s related-work links), followed by instruction-set
+references and supporting academic citations. Bracketed numbers in the text refer to this list.</p>
+<ol>
+  <li id="r1">Qiang, W., Yang, G., Rong, Y., &amp; Gu, R. (2026). <b>TensorLean: Formal Verification of Production GPU Kernels.</b> arXiv:2612.05654. <a href="https://arxiv.org/html/2612.05654v1">https://arxiv.org/html/2612.05654v1</a></li>
+  <li id="r2">MLC-AI. <b>TxVerify: Formal Verification of Compiled Production GPU Kernels in Lean.</b> <a href="https://github.com/mlc-ai/tx-verify">https://github.com/mlc-ai/tx-verify</a></li>
+  <li id="r3">Pasham, N. (2026). <b>Provably Safe and Fast GPU Kernels in Rust</b> (cuda-oxide <span class="mono">#[verify]</span> / Lean&nbsp;4 compile-time proofs). <a href="https://nihalpasham.github.io/posts/provably-safe-gpu-kernels/">https://nihalpasham.github.io/posts/provably-safe-gpu-kernels/</a></li>
+  <li id="r4">gpu-verifier. <b>SentryWard: Automatic formal verification for warp-specialized GPU kernels.</b> <a href="https://github.com/gpu-verifier/sentryward">https://github.com/gpu-verifier/sentryward</a></li>
+  <li id="r5">Robertboy18. <b>MojoProof: Machine-checked proofs for compiled Mojo GPU kernels, in Lean.</b> <a href="https://github.com/Robertboy18/MojoProof">https://github.com/Robertboy18/MojoProof</a></li>
+  <li id="r6">Lu, J., Liu, Z., Wan, Y., Huang, Y., Wang, H., Yang, Z., Tang, J., &amp; Guo, Z. (2024). <b>Process-Driven Autoformalization in Lean 4</b> (FormL4). arXiv:2406.01940. <a href="https://arxiv.org/html/2406.01940v1">https://arxiv.org/html/2406.01940v1</a></li>
+  <li id="r7">Yang, B., Yuan, Y., Li, C., Wang, Z., Li, L., Zhang, B., Li, Z., &amp; Wen, Z. (2026). <b>Construction&ndash;Verification: A Benchmark for Formalizing Applied Mathematics in Lean 4</b> (AMBER). arXiv:2602.01291. <a href="https://arxiv.org/html/2602.01291v1">https://arxiv.org/html/2602.01291v1</a></li>
+  <li id="r8">lean-dojo. <b>Lean4Code: a VSCodium-based Lean-native code editor.</b> <a href="https://github.com/lean-dojo/lean4code">https://github.com/lean-dojo/lean4code</a></li>
+</ol>
+
+<h3>Instruction-set references (from the README)</h3>
+<ol start="9">
+  <li id="r9">AMD. <b>AMD Instinct CDNA5 Instruction Set Architecture.</b> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf">CDNA&nbsp;5 ISA (PDF)</a></li>
+  <li id="r10">AMD. <b>AMD Instinct MI300 (CDNA3) Instruction Set Architecture.</b> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf">MI300X / CDNA&nbsp;3 ISA (PDF)</a></li>
+  <li id="r11">Intel. <b>Intel&reg; Architecture Instruction Set Extensions Programming Reference</b> (AMX; ID&nbsp;790021). <a href="https://www.intel.com/content/www/us/en/content-details/790021/intel-architecture-instruction-set-extensions-programming-reference.html">Intel AMX reference</a></li>
+  <li id="r12">Arm. <b>Arm Scalable Matrix Extension (SME) Overview: SME and SME2.</b> <a href="https://support.arm.com/documentation/109246/0101/SME-Overview/SME-and-SME2">Arm documentation 109246</a></li>
+  <li id="r13">Intel. <b>Intel Graphics Compiler &mdash; vISA instruction set.</b> <a href="https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md">vISA 6_instructions.md</a></li>
+  <li id="r14">AWS. <b>Trainium/Inferentia2 Architecture Guide for NKI.</b> <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html">AWS Neuron documentation</a></li>
+</ol>
+
+<h3>Supporting academic and vendor references</h3>
+<ol start="15">
+  <li id="r15">Lustig, D., Sahasrabuddhe, S., &amp; Giroux, O. (2019). A Formal Analysis of the NVIDIA PTX Memory Consistency Model. In <i>ASPLOS &rsquo;19</i>. Cited in TensorLean as the basis for its PTX weak-memory model.</li>
+  <li id="r16">Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. <i>Communications of the ACM</i>, 21(7). The happens-before relation underlying the symbolic graphs.</li>
+  <li id="r17">Gu, R., et al. (2016). CertiKOS: An Extensible Architecture for Building Certified Concurrent OS Kernels. In <i>OSDI &rsquo;16</i>. Source of the push/pull concurrency discipline.</li>
+  <li id="r18">Gu, R., et al. (2018). Certified Concurrent Abstraction Layers. In <i>PLDI &rsquo;18</i>. Rely&ndash;guarantee composition used by TensorLean&rsquo;s Theorem&nbsp;4.</li>
+  <li id="r19">IEEE (2019). <i>IEEE Standard for Floating-Point Arithmetic</i>, IEEE Std 754-2019. Basis of the round-off/tolerance analysis.</li>
+  <li id="r20">de Moura, L., &amp; Ullrich, S. (2021). The Lean 4 Theorem Prover and Programming Language. In <i>CADE 28</i>. The proof assistant underlying all five systems.</li>
+  <li id="r21">de Moura, L., &amp; Bj&oslash;rner, N. (2008). Z3: An Efficient SMT Solver. In <i>TACAS</i>.</li>
+  <li id="r22">Barbosa, H., et al. (2022). cvc5: A Versatile and Industrial-Strength SMT Solver. In <i>TACAS</i>.</li>
+  <li id="r23">NVIDIA (2026). <i>Parallel Thread Execution ISA, Version 9.5.</i> <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/">PTX ISA</a></li>
+  <li id="r24">NVIDIA (2026). <i>CUDA Programming Guide.</i> <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">docs</a></li>
+  <li id="r25">Dao, T. (2024). FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning. In <i>ICLR</i>. See also Dao et al., FlashAttention, <i>NeurIPS</i> 2022; and FlashAttention-3/-4.</li>
+  <li id="r26">DeepSeek-AI (2025&ndash;2026). DeepSeek-V3, DeepSeek-V3.2, and DeepSeek-V4 technical reports (arXiv:2412.19437, arXiv:2512.02556, arXiv:2606.19348). Source of the DeepGEMM kernels evaluated.</li>
+  <li id="r27">Hsu, P.-L., et al. (2025). Liger-Kernel: Efficient Triton Kernels for LLM Training. In <i>ICML 2025 CODEML Workshop</i>.</li>
+  <li id="r28">Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. In <i>NeurIPS</i>. Source of the <span class="mono">allclose(rtol,atol)</span> tolerance semantics.</li>
+  <li id="r29">Kwon, W., et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM). In <i>SOSP &rsquo;23</i>.</li>
+  <li id="r30">Betts, A., et al. (2012). GPUVerify: a verifier for GPU kernels. In <i>OOPSLA</i>. Baseline in TensorLean&rsquo;s comparison.</li>
+  <li id="r31">Driscoll, B., et al. (2026). Equivalence Checking of ML GPU Kernels (Volta). In <i>OOPSLA</i>.</li>
+  <li id="r32">He, M., et al. (2026). M2K: Making the Model-Kernel Interface Explicit for Reliable CUDA Kernel Verification. In <i>SOSP</i>.</li>
+  <li id="r33">Liew, D., Cogumbreiro, T., &amp; Lange, J. (2024). Sound and Partially-Complete Static Analysis of Data-Races in GPU Programs (FaialAA). In <i>OOPSLA</i>.</li>
+  <li id="r34">Li, G., &amp; Gopalakrishnan, G. (2010). Scalable SMT-based verification of GPU kernel functions (PUG). In <i>FSE</i>.</li>
+  <li id="r35">Higham, N. J. (2002). <i>Accuracy and Stability of Numerical Algorithms</i>, 2nd ed. SIAM. Basis of the unit-roundoff bounds.</li>
+  <li id="r36">Moore, R. E., Kearfott, R. B., &amp; Cloud, M. J. (2009). <i>Introduction to Interval Analysis</i>. SIAM. Used for real-value range inference.</li>
+  <li id="r37">Anthropic (2025). A postmortem of three recent issues. Cited for silent kernel-bug impact on frontier training.</li>
+  <li id="r38">OpenAI (2024). Unexpected responses from ChatGPT (status incident). Cited for silent-corruption impact.</li>
+  <li id="r39">NVIDIA (2026). Compute Sanitizer documentation. Dynamic baseline in the bug-finding comparison.</li>
+  <li id="r40">Mart&iacute;nez, G., et al. (2026). Kuiper: Correct and Efficient GPU Programming with Dependent Types and Separation Logic. In <i>PLDI</i>. Related DSL-by-construction approach.</li>
+</ol>
+
+<h2 id="isa">ISA references</h2>
+<p>The instruction-set references consulted for Section&nbsp;<a href="#s2">2</a>, reproduced from the project README:</p>
+<ul>
+  <li><b>CDNA&nbsp;5</b> &mdash; <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf">AMD Instinct CDNA5 Instruction Set Architecture (PDF)</a></li>
+  <li><b>MI300X (CDNA&nbsp;3)</b> &mdash; <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf">AMD Instinct MI300 (CDNA3) Instruction Set Architecture (PDF)</a></li>
+  <li><b>Intel AMX</b> &mdash; <a href="https://www.intel.com/content/www/us/en/content-details/790021/intel-architecture-instruction-set-extensions-programming-reference.html">Intel&reg; Architecture Instruction Set Extensions Programming Reference</a></li>
+  <li><b>Arm SME</b> &mdash; <a href="https://support.arm.com/documentation/109246/0101/SME-Overview/SME-and-SME2">Arm SME Overview: SME and SME2</a></li>
+  <li><b>Intel vISA</b> &mdash; <a href="https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md">Intel Graphics Compiler vISA instruction set</a></li>
+  <li><b>Trainium</b> &mdash; <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html">Trainium/Inferentia2 Architecture Guide for NKI</a></li>
+</ul>
+
+<footer>
+  <p><b>tensorverify</b> &mdash; survey of formal verification of tensor kernels and cross-hardware applicability.
+  Compiled December 2026. Sources: TensorLean (arXiv:2612.05654), TxVerify, SentryWard, cuda-oxide, MojoProof,
+  FormL4, AMBER, Lean4Code, and the six ISA references above. This document is a descriptive survey and
+  assessment; it does not itself constitute a machine-checked proof of any kernel.</p>
+</footer>
+
+</div>
+</body>
+</html>
