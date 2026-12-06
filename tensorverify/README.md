@@ -35,7 +35,7 @@ particular attention to two questions:
    - <https://github.com/lean-dojo/lean4code>
    - <https://github.com/Robertboy18/MojoProof>
 5. **Write the findings.** Write a descriptive summary of the main points and
-   how they may apply to other hardware, in **`findings.html`**, in **academic
+   how they may apply to other hardware, in **`findings-MODELNAME.html`**, in **academic
    style**, with clear sections covering:
    - **what the instruction sets support**;
    - **the approach used to abstract the hardware capabilities**;
