@@ -227,4 +227,4 @@ graph LR
 
 Regenerate: `python3 helpers/make_callgraph.py`. Related: [`findings.md`](findings.md),
 [`kernels.md`](kernels.md), [`dependencies.md`](dependencies.md),
-[`findings.html`](findings.html) (interactive).
+[`index.html`](../index.html) (interactive).

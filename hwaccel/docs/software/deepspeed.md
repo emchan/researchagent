@@ -1,6 +1,6 @@
 # Findings — deepspeed
 
-Generated from [`findings.db`](../../findings.db) — 26 findings across 8 backends. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 26 findings across 8 backends. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
 
 ## Summary table
 

@@ -1,6 +1,6 @@
 # Findings — diffusers
 
-Generated from [`findings.db`](../../findings.db) — 21 findings across 7 backends. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 21 findings across 7 backends. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
 
 ## Summary table
 

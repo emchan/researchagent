@@ -283,7 +283,7 @@ def main():
     lines.append("")
     lines.append("Regenerate: `python3 helpers/make_callgraph.py`. Related: [`findings.md`](findings.md),")
     lines.append("[`kernels.md`](kernels.md), [`dependencies.md`](dependencies.md),")
-    lines.append("[`findings.html`](findings.html) (interactive).")
+    lines.append("[`index.html`](../index.html) (interactive).")
     open(OUT, "w").write("\n".join(lines) + "\n")
     print("wrote", OUT, len(lines), "lines")
 

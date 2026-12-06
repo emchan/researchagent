@@ -1,6 +1,6 @@
 # Findings — rccl
 
-Generated from [`findings.db`](../../findings.db) — 19 findings across 1 backend. See also [`findings.md`](../findings.md) (all projects) and [`findings.html`](../findings.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 19 findings across 1 backend. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
 
 ## Summary table
 
