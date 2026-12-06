@@ -16,7 +16,7 @@ import sys
 import textwrap
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_findings_html import parse_md_table
+from make_findings_html import heading_slug, parse_md_table
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(BASE, "docs")
@@ -950,9 +950,7 @@ def figure(title, spec):
 # Markdown
 # ---------------------------------------------------------------------------
 def slugify(text):
-    t = re.sub(r"[`*_]", "", text).lower()
-    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
-    return t
+    return heading_slug(text)
 
 
 def code_block(src):

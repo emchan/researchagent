@@ -203,9 +203,10 @@ def md_to_html(text, base=DOCS, reserved=None):
 
 
 def heading_slug(text):
-    """Stable anchor for a Markdown heading (matches make_academy.py)."""
-    t = re.sub(r"[`*_]", "", text).lower()
-    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    """GitHub-compatible heading anchor (`docs/` links are written for GitHub)."""
+    t = re.sub(r"<[^>]+>", "", text).lower()
+    t = re.sub(r"[^\w\-\s]", "", t)
+    return re.sub(r"\s", "-", t.strip())
 
 
 def rewrite_href(href):
