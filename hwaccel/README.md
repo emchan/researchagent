@@ -99,7 +99,7 @@ Analyze AI repositories to better understand how AI software projects are optimi
 
 9. **Note key functions and call graphs.** Note key functions implementing device capability and functions that call into these. Try to use a static analysis tool to map out the call graph. Note the findings in docs/callgraph.md.
 
-10. **Combined interactive html.** Combine all the findings md files in docs into a single interactive docs/findings.html. Ensure that tables can be sorted and filtered, infographics can be selected and mouseovers give helpful information. Make sure the html is fully self contained and embeds all js, images and other elements.
+10. **Combined interactive html.** Combine all the findings md files in docs into a single interactive root-level `index.html`. Ensure that tables can be sorted and filtered, infographics can be selected and mouseovers give helpful information. Make sure the html is fully self contained and embeds all js, images and other elements.
 
     The report must open with an **executive summary** as the first tab/section (before the findings table), containing all five of:
 
@@ -245,7 +245,7 @@ select project, commit_id, message, notes
 | `docs/authors.md` | Authors of the recorded findings, their projects, inferred affiliations (from commit e-mail domains), languages per project, and notable individuals. |
 | `docs/dependencies.md` | Per-project AI dependency resolution (manifests, version constraints, which dependency supplies the embedded kernels). |
 | `docs/infographic.md` + `docs/infographic.png` | Mermaid dependency tree (lineage/forks) plus a project × backend coverage heatmap, rendered to PNG; sources in `docs/.infographic/`. |
-| `docs/findings.html` | Fully self-contained interactive combined report. Opens with an executive summary (backend quick-start guide, steps to add a backend, the kernels master table, the dependency/coverage infographic, and a per-vendor SWOT analysis), followed by the sortable/filterable findings table, selectable infographics, and document tabs; hover details throughout; all CSS/JS/images embedded. |
+| `index.html` | Fully self-contained interactive combined report. Opens with an executive summary (backend quick-start guide, steps to add a backend, the kernels master table, the dependency/coverage infographic, and a per-vendor SWOT analysis), followed by the sortable/filterable findings table, selectable infographics, and document tabs; hover details throughout; all CSS/JS/images embedded. |
 | `git-repos/` | All 25 cloned repositories, kept after analysis (see `git-repos/README.md` for the requested-name → resolved-URL map). |
 
 Reproduce / extend the outputs:
@@ -258,7 +258,7 @@ python3 helpers/make_authors.py                               # regenerate docs/
 python3 helpers/emit_findings.py --render-project             # regenerate docs/software/<PROJECT>.md (25 files)
 python3 helpers/make_deps_summary.py                          # regenerate the summary table in docs/dependencies.md
 python3 helpers/make_callgraph.py                             # regenerate docs/callgraph.md (static call graph)
-python3 helpers/make_findings_html.py                         # regenerate the self-contained docs/findings.html
+python3 helpers/make_findings_html.py                         # regenerate the self-contained index.html
 python3 docs/.infographic/make_panel_b.py             # regenerate the Panel-B coverage table (HTML)
 ```
 

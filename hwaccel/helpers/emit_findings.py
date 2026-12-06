@@ -73,7 +73,7 @@ def render_project_files():
         out = f"# Findings — {project}\n\n"
         out += f"Generated from [`findings.db`](../../findings.db) — {len(rows)} findings across "
         out += f"{len(by_be)} backend" + ("s" if len(by_be) != 1 else "") + ". See also [`findings.md`](../findings.md) (all projects) and "
-        out += "[`findings.html`](../findings.html) (interactive).\n\n"
+        out += "[`index.html`](../../index.html) (interactive).\n\n"
         out += "## Summary table\n\n"
         out += "| Backend | Findings | Latest commit (date) | Example |\n|---|---:|---|---|\n"
         for backend, be_rows in sorted(by_be.items(), key=lambda kv: -len(kv[1])):
