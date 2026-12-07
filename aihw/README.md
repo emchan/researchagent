@@ -399,7 +399,363 @@ program, or improve AI hardware, not merely recite marketing specs.
      NUMA nodes per GPU; NUMA nodes per MI300A / MI300X partition; GPU partitioning; compute
      partitioning; memory partitioning; `NPS` / `NPS1` / `NPS4`; `amd-smi` / `rocm-smi`
      topology; `nvidia-smi topo -m`; `numactl -H`; `hwloc-ls`.
-7. **Analyze co-packaged memory next to AI compute.** Cover:
+### Master memory-technology comparison + pros / cons across hardware
+
+One row per **memory cell / memory technology / memory class**; also compare packaging,
+controller, interface, topology, workload, numerical accuracy, security, reliability,
+energy, cost, and deployment status. **Not every listed technology ships in AI hardware.**
+Use `reported`, `estimate`, `research`, `planned`, `shipping`, `deprecated`, `unsupported`,
+`unverified`, `—`, `via …`, `emulated`, `native`, or `check`; don't infer speed, capacity,
+endurance, power, accuracy, or AI speedup merely because a type is listed. Verify **cell
+physics vs. packaging vs. interface vs. protocol vs. memory controller vs. OS use**; NVMe
+is not intrinsically DRAM, CXL is transport rather than a cell type, and Z-Angle Memory
+is not Linux `zram`. Include per-type **capacity; bandwidth; latency; random + sequential
+access; read + write + erase; granularity; refresh; retention; endurance; write
+amplification; ECC; RAS; temperature; power; idle + peak + leakage + active; area; cost;
+yield; packaging; scaling; vendor + product + node; OS + driver + runtime + compiler +
+kernel support; coherence; ordering; checkpoint; restore; security; backup + migration**.
+
+| Memory type | What it is / key structure | Pros | Cons / tradeoffs | AI hardware + software implications | Evidence + verification |
+|---|---|---|---|---|---|
+| **DRAM** | Volatile dynamic cells; **DDR4 / DDR5**, server DRAM, registered + ECC DIMMs; byte-addressable; capacitors need refresh. | Low cost per bit; large capacity; byte-addressable; mature ecosystem; broad OS + accelerator support; flexible NUMA + checkpoint; read / write symmetry. | Volatile; refresh + leakage; lower bandwidth + higher latency than SRAM / HBM; speed + voltage + timing limits; susceptible to **Rowhammer**, soft errors, retention + read-disturb; power; thermal; module + controller compatibility. | Host memory; KV + checkpoint + retrieval + model offload; NUMA + page + pinning + DMA + GPUDirect checks; accuracy + contamination + restore; choose HBM / SRAM when bandwidth or latency dominates. | **reported** JEDEC + vendor datasheets; verify DIMM + ECC + speed + controller + OS + NUMA + accuracy. |
+| **LPDDR** | Low-power **LPDDR4 / LPDDR4X / LPDDR5 / LPDDR5X**; **LPDDR6 `check`**; mobile / embedded DRAM; reduced voltage + power. | Low power + idle + leakage; compact + low voltage; high efficiency; suitable edge / embedded / mobile; optional features `check`. | Lower speed + bandwidth vs. server DRAM / HBM; capacity + temperature + timing + refresh + retention tradeoffs; interface + controller + package + populate + OS + driver constraints; volatile; thermal + ECC `check`. | Edge accelerators + LLM inference + KV + weights + checkpoint + streaming; measure **Performance**, **Performance/Watt**, **Performance/Area**, accuracy + latency + memory fit; verify DMA + page + coherence + shared-host + secure-boot. | **reported** vendor + JEDEC docs; verify exact LPDDR revision + speed + width + controller + temperature + security + accuracy + power. |
+| **SRAM** | Static volatile cells; flip-flop-like or 6T SRAM; on-chip + off-chip + **SRAM scratchpads**; no refresh. | Fastest + lowest latency; deterministic; no refresh; high bandwidth; simple read / write; low dynamic energy per access; good caches + scratchpads + accumulators + KV check. | High area + cost per bit + leakage + power; limited density + capacity; banking + conflicts + multiport + retention checks; volatile; process + voltage + temperature + Vmin + ECC + SER + aging + reliability; thermal. | Register files; caches; scratchpads; tensor + accumulator + expert + KV + checkpoint staging; **Cerebras / Groq / Graphcore / SambaNova** check; accelerator + chiplet + edge; explicitly move data + verify layout + ordering + accuracy. | **reported** vendor + foundry + JEDEC checks; verify macro + compiler + retention + power + thermal + RAS + timing + corner + verification. |
+| **Z-Angle Memory (ZAM)** | Emerging **vertically stacked DRAM**; **Intel + SAIMEMORY**; vertical DRAM + Z-angle / diagonal copper interconnects; alternative high-bandwidth high-capacity memory `check`. | Vendor-reported **high capacity; high bandwidth; low power; density; better thermal conductivity; shorter + lower-energy data movement**; possible AI + HPC memory-system advantage; **Z-Angle ≠ ZRAM / Z-RAM**. | **Not shipping**; prototypes + commercialization schedule `reported` + `unverified`; no independent product qualification + shipping specs; actual cell / protocol / timing + ECC + RAS + coherence + interface + controller + page + OS + accelerator + security + reliability `check`; thermal + packaging + process + yield + volume + cost + compatibility risks; claims are targets until measured. | Potential **HBM alternative** for datacenter AI + HPC; check KV + checkpoint + model-weight + memory-pool + CXL + chiplet + multi-die + cloud adoption; verify DMA + `mmap`, `numa`, checkpoint + restore + accuracy + bandwidth + latency + perf/W + perf/$. | Official **SAIMEMORY** press release `reported`; PCMag + Tom's + TechInsights `reported secondary`; verify current Intel + SAIMEMORY + foundry + JEDEC + vendor docs + silicon + OCP + OEM + independent benchmarks; `unverified`. |
+| **HBM** | **High-Bandwidth Memory**; 3D-stacked DRAM; **HBM2 / HBM2E / HBM3 / HBM3E / HBM4 `check`**; wide parallel interface; TSVs + microbumps + interposer / hybrid bonding. | Very high bandwidth; high density; short + wide links; efficient data-center AI; compact footprint `check`. | Cost + packaging + assembly + test + KGD + repair + yield; thermal + power + stacking + reliability + ECC + RAS; refresh + capacity + latency; JEDEC + vendor + accelerator + controller + process + node matching; volatile. | GPU + accelerator + AI training + inference; tensor + KV + checkpoint + retrieval + expert + memory-pool checks; verify actual HBM revision + stack + controller + page + coherence + RAS + checkpoint + accuracy + perf/W + perf/$ + perf/rack. | **reported** JEDEC + vendor + SemiAnalysis + Hot Chips `check`; verify shipping + qualified + cloud + on-prem + edge + datacenter. |
+| **GDDR** | **GDDR6 / GDDR6X / GDDR6W `check`; GDDR7 `check`**; high-speed DRAM for graphics + accelerators. | High bandwidth + capacity `check`; simple board-level packages; mature GPU ecosystem; lower packaging complexity than HBM `check`. | Power + voltage + thermal; higher pin + board + signal-integrity demands; capacity + density + latency + retention + RAS + process + controller matching; volatile; vendor-specific timing + ECC `check`. | Consumer + datacenter GPU + accelerator + KV + checkpoint `check`; verify HBM-vs-GDDR workload + accuracy + reliability + thermal + perf/W + perf/$ + cloud + edge. | **reported** JEDEC + GPU + vendor docs; verify revision + shipping + RAS + controller + accuracy. |
+| **eDRAM** | DRAM cells embedded in logic process; refresh-managed dense cache + scratchpad + memory `check`. | Higher density + lower cost than SRAM; can increase cache + memory + KV + checkpoint `check`; fewer external DRAM accesses. | Process + integration + refresh + leakage + temperature + retention + Vmin + controller + reliability + test + licensing + scaling; not universally supported. | On-die cache + scratchpad + accelerator + chiplet + multi-die + embedded; verify coherence + ordering + accuracy + RAS + reset + checkpoint + restore. | **check** vendor + foundry + licensing + process + reliability + verification; `unverified`. |
+| **Flash** | **NAND Flash** + **NOR Flash**; SLC / MLC / TLC / QLC + **Z-NAND `check`**; 3D NAND; nonvolatile charge trapping. | Nonvolatile; very high density + low idle + checkpoint + model-weight + KV + retrieval + dataset + checkpoint retention; low cost per bit NAND; NOR fast read + XIP check. | Block erase + read / write asymmetry; write + read + program + erase latency; endurance + wear + retention + read-disturb + temperature + ECC + FTL + GC + WAF + wear-leveling; speed + cost + endurance tradeoffs; wear; volatile vs. nonvolatile checkpoint consistency + security. | **NVMe**, SSD, **Z-NAND**, embedded Flash, USB + SD `check`; KV + checkpoint + model-weight + retrieval + cold + warm tiers; verify layout + accuracy + recovery + checkpoint + erase + secure erase + backup + migration. | **reported** vendor + JEDEC; verify SLC/MLC/TLC/QLC + DWPD + P/E + retention + temperature + ECC + FTL + power + reliability + accuracy + workload. |
+| **NVMe** | **NVMe protocol** + NVMe SSD + **NVMe-oF**; usually NAND / Flash + controller + PCIe + NVMe; **NVMe CMB**; check accelerator attachment; not a distinct cell type. | High I/O + checkpoint + dataset + retrieval + model-weight + cold + warm + KV checkpoint; parallel queues + low CPU `check`; async + batching + namespace + OS + cloud + remote check. | Block + asynchronous + page + flush + cache + durability + ordering + atomicity + latency + tail + endurance + wear + ECC + FTL + protection + SPDK + DMA + `mmap` check; not byte-addressable DRAM; NVMe-oF adds network + trust + reliability + failure recovery. | `io_uring`, `SPDK`, `DPDK`, `NVMe-oF`, `fio`, `nvme`, `smartctl`, `nvme self-test`, `nvme smart-log`, `nvme sanitize` `dangerous`, checkpoint + restore + accuracy + replay + NUMA + pinned + `mmap` + `DAX` check. | **reported** NVMe + vendor + Linux docs; verify NVMe revision + namespace + format + queue + OS + cloud + FTL + durability + accuracy + recovery. |
+| **Persistent memory / NVDIMM / SCM** | **NVDIMM-N / NVDIMM-P `check`; NVDIMM-F `check`; PM + SCM**; battery + flash-backed DRAM; **byte-addressable + nonvolatile** check; historical **Optane** check. | Persistence + speed + byte-addressability + checkpoint + restore + KV + memory-tier + `mmap` + `DAX` + `pmem` check. | Retention + backup + restore + failure atomicity + crash consistency + ordering + checksum + replication + flush + cache + CPU + kernel + app + library + OS + hardware + security + ECC + wear + cost + scaling + vendor support. | Check checkpoint + KV + model-weight + agentic state + checkpoint encryption + contamination + accuracy + recovery; choose NVMe + DRAM if actual shipping + workload + OS + cloud + cost + performance evidence missing. | `check` exact hardware + `libpmem` + `pmemkv` + Linux + JEDEC + vendor; `unverified`. |
+| **PCM / PCMS** | **Phase-Change Memory**; chalcogenide + heater + amorphous + crystalline; **PCMS = PCM + DRAM + flash hybrids `check`**; historical **3D XPoint** + **Optane** check. | Nonvolatile + byte-addressable + denser-than-SRAM check; read + write speed check; retention + random access; PCMS hybrid tiering `check`. | Read + write asymmetry; write latency + energy + endurance + retention + temperature + variation + noise + drift + ECC + controller + wear + scaling + maturity + ecosystem. | Cold + warm + persistent + checkpoint + retrieval + memory expansion `check`; verify real shipping + accuracy + RAS + power + checkpoint + restore + OS + cloud + cost. | `check` vendor + JEDEC + foundry + historical vs. current; `unverified`. |
+| **Intel Optane / 3D XPoint** | **3D XPoint** memory + Optane DC Persistent Memory + Optane SSD; **not automatically shipping**. | Byte-addressable + nonvolatile + persistent + SSD + `mmap` + `DAX` + `pmem` + checkpoint + low-latency `check`. | Product + node + scaling + ecosystem + cost + write + endurance + retention + vendor + OS + app support + cloud + reliability + consistency check. | Historical + research + memory-tier + checkpoint + retrieval + KV + verify current hardware + Linux + accelerator + accuracy + security. | `reported historical`, `deprecated`, `unverified`, `check`. |
+| **MRAM** | **Magnetoresistive RAM**; magnetic tunnel junction; **STT-MRAM**; **SOT-MRAM**; **TSMC eMRAM `check`**; **Samsung eMRAM `check`.** | Nonvolatile + persistence + read + write speed check; **STT-MRAM** endurance + low idle; **SOT-MRAM** speed + endurance check; radiation + thermal + retention + ECC check; embedded memory + checkpoint. | Write energy + write + read latency + speed + thermal + process + magnetic disturb + variability + cost + scaling + ecosystem; verify STT vs. SOT + exact node + capacity + temperature + retention + RAS. | Embedded + edge + checkpoint + scratchpad + persistent state + secure storage `check`; accuracy + restore + ordering + OS + cloud + accelerator check. | `reported`, `research`, `unverified`, `check`. |
+| **ReRAM / RRAM / memristor** | **Resistive RAM**; metal-oxide + filamentary + valence-change + memristor; **ECRAM `check`.** | Nonvolatile + high density + low idle + CIM potential; analog + digital + in-memory + PIM + PNM check; scaling check. | Programming + read + write + erase + retention + endurance + temperature + drift + variability + noise + mismatch + sneak currents + ECC + controller + process + reliability + yield + ecosystem; accuracy + calibration + test + restore. | **SK Hynix** + **AiM** check; in-memory + processing-in-memory + analog + 1-bit + ternary + KV + checkpoint + model-weight `check`; verify shipping + accuracy + FP + scale + cloud + on-prem + edge + reliability. | `reported`, `research`, `unverified`, `check`. |
+| **FeRAM / FRAM** | **Ferroelectric RAM**; ferroelectric capacitor + switching; FeRAM. | Nonvolatile + persistence + read + write + speed + low-power + endurance check; embedded + automotive + industrial + checkpoint check. | Density + capacity + voltage + retention + temperature + scaling + radiation + ECC + process + reliability + cost + ecosystem; verify exact FRAM vs. **FeFET**. | Edge + microcontroller + sensor + state + checkpoint + secure log + secure boot `check`. | `reported`, `unverified`, `check`. |
+| **FeFET** | **Ferroelectric Field-Effect Transistor**; ferroelectric gate dielectric + nonvolatile switching; FeFET. | Nonvolatile + low idle + speed + density check; **CIM** + in-memory + processing + low-power check. | CMOS integration + retention + endurance + fatigue + imprint + temperature + variability + cycling + read + write + noise + controller + process + reliability + ecosystem; research + not proven shipping. | **Analog + digital CIM** + in-memory + accelerator + edge + checkpoint + secure + retrieval check; verify accuracy + calibration + noise + checkpoint + restore + RAS + OS. | `research`, `reported`, `unverified`, `check`. |
+| **Z-RAM / zram** | **Linux `zram`** compressed in-memory block device; **`zswap`** compressed swap cache `check`; **Z-RAM** cell technology `check`; **not Z-Angle Memory**. | Save DRAM + checkpoint + memory pressure + KV + model-weight + temporary + cold data `check`; Linux `zram` + `zswap` + `mkswap` + `swapon` + `madvise` check. | CPU + memory + compression + page + reclaim + swap + latency + throughput + allocation + accuracy + data + retention + restore + OS + kernel + app check; not persistent + not new cell. | Edge + CPU + checkpoint + KV + retrieval + memory-pool check; verify Linux + cloud + accelerator + NUMA + accuracy + checkpoint + security + `zram` + `zswap`. | `reported`, `check`, `unverified`. |
+| **CXL attached + pooled memory** | **CXL.mem**; CXL Type 3; attached **DRAM / LPDDR / HBM / GDDR `check`; Flash `check`**; memory expander + pool + disaggregation. | Capacity + memory + checkpoint + retrieval + KV + model-weight + flexibility + tiering + NUMA + memory-pool + multi-host + CXL + cloud + on-prem `check`. | Latency + bandwidth + congestion + NUMA + coherence + ordering + isolation + protection + ECC + RAS + reliability + recovery + hotplug + migration + revocation + OS + cloud + driver + runtime + checkpoint + accuracy; underlying cell restrictions still apply. | Check **CXL page** + **CXL outputs** + **MIG** + **memory-pool** + **memory-disaggregation**; `numactl` + `hwloc` + `mbind` + `madvise` + `mmap` + `DAX` + `ndctl` + `daxctl` + `cxl` + `memkind` + `numa_balancing` + `migrate_pages` + `move_pages`. | `reported`, `research`, `unverified`, `check`. |
+| **Hybrid Memory Cube (HMC)** | 3D-stacked DRAM + logic + packetized serial interface; historical exotic HBM precursor `check`. | High bandwidth + capacity `check`; logic + memory in one package `check`. | Standard + product + ecosystem + cost + reliability + power + interface + controller + scaling + compatibility + vendor + OS check. | Historical + research + checkpoint + KV + memory-pool check. | `deprecated`, `unverified`, `check`. |
+| **Racetrack memory** | Nanowire + magnetic domain shifting + sequential access. | Very high density + low leakage + low power + retention check. | Shift + access + read + write + sensing + control + reliability + thermal + process + ecosystem; random + checkpoint + accuracy + scheduling checks. | Research only `check`. | `research`, `unverified`. |
+| **Spin-transfer / spin-orbit + MRAM variants** | See MRAM; spintronic + skyrmion + domain-wall + vortex `check`. | Nonvolatile + low idle + density + speed checks `check`. | Maturity + process + control + sensing + retention + endurance + variability + power + thermal + reliability + ecosystem + accuracy. | `research`, `unverified`. | `check`. |
+| **DNA / DNA data storage** | Synthetic DNA + bases + synthesis + sequencing + encoding; cold + archival + dense data. | Extreme density + persistence + copying check; checkpoint + archive + retrieval `check`. | Long write + read + access + retrieval + synthesis + sequencing + enzyme + error-correction + biology + latency + throughput + cost + mutation + retention + temperature + security + restore. | Cold checkpoint + model + dataset + retrieval `check`, not AI compute memory; verify durability + accuracy + consent + security. | `research`, `reported`, `unverified`. |
+| **Carbon nanotube + other nanomaterial memory** | Nanotube + resistive + spin + photonic + molecular + quantum `check`. | Potential density + speed + power + scaling checks. | Research + reliability + process + manufacturing + yield + controller + ecosystem + accuracy + security + verification. | `research`, `unverified`. | `check`. |
+| **3D-stacked / hybrid-bonded memory + caches** | HBM + ZAM + eDRAM + SRAM + logic + memory chiplet + TSV + hybrid bonding + interposer `check`. | Bandwidth + density + shorter + lower-energy interconnect + multi-die + AI check. | Thermal + packaging + reliability + test + KGD + repair + yield + assembly + cost + power + controller + process + OS + runtime + accuracy + RAS. | Chiplets + multi-die + CPU-GPU + accelerator + NIC + optical + memory-pool + checkpoint + KV + cloud + on-prem + edge check. | `reported`, `research`, `unverified`. |
+| **On-chip + register + accumulator + scratchpad + cache** | Register + accumulator + scratchpad + SRAM + cache + tensor + TMEM + SBUF + PSUM + LDS + Flash `check`. | Fast + local + reuse + reduced DMA + KV + checkpoint + tensor + accuracy check. | Capacity + placement + explicit + software + layout + synchronization + coherence + ordering + banking + conflict + retention + RAS + reset + checkpoint + restore. | Required per accelerator + systolic + dataflow + in-memory + analog + 1-bit + ternary + CPU + GPU + NIC + chiplet + embedded + cloud check. | `reported`, `check`, `unverified`. |
+
+**Master-table minimum extra columns:** source; date; revision + `check`; shipping vs. research
+vs. preview vs. planned; hardware + software + firmware + OS + driver + compiler + runtime
+support; **Performance**; **Performance/Watt**; **Performance/Area** `embedded`; perf/$;
+perf/rack; perf/die `check`; accuracy; latency; throughput; bandwidth; memory; thermal;
+power; area; cost; reliability; RAS; ECC; scrub; checkpoint + restore + verification;
+cloud + on-prem + edge + datacenter + multi-tenant; confidence `reported` / `estimate` /
+`unverified`.
+
+7. **Analyze coherence + memory ordering + data exclusivity.** Require explicit discussion
+   for every hardware design; don't treat cache coherence, memory ordering, atomicity,
+   concurrency, or numerical reproducibility as interchangeable. Refer to `tensorverify/`
+   for **coherence** + **data exclusivity** + GEMM semantics + formal-verification angles,
+   and `hwaccel/` for software-side **races**, hangs, deadlocks, memory APIs, dispatch,
+   kernel + driver + runtime findings, and per-project bug history. Check shipping hardware
+   docs vs. inference; mark `unverified` where protocol details are not public. Cover:
+   - **Terminology.** **Cache coherence**; shared-memory coherence; coherent caches;
+     coherence domain; coherence scope; coherence granularity; cache-line coherence;
+     address-based coherence; single-address coherence; multi-address coherence; coherence
+     vs. **memory consistency**; coherence vs. **memory ordering**; ordering vs. atomicity;
+     atomicity vs. accuracy; reproducibility vs. determinism; **data exclusivity**;
+     exclusive access; private vs. shared data; read-only sharing; read-write sharing;
+     mutable vs. immutable; shared vs. private; thread-safe; race-free; lock-protected;
+     atomic vs. non-atomic; copy vs. migration; replication vs. shared; checkpoint vs.
+     coherence; checkpoint consistency; crash consistency; persistence `separate`.
+   - **Which memory is coherent?** Register file; per-thread private memory; shared
+     memory / scratchpad; L1; L2; L3; LLC; cache; L1/L2 scratchpad; **GPU shared
+     memory**; **GPU global memory**; **GPU local memory**; **GPU peer memory**; **GPU
+     unified / managed memory**; **TMEM**; **SBUF**; **PSUM**; **LDS**; accumulator;
+     tensor memory; **HBM**; **DRAM**; **SRAM**; **CXL.cache**; **CXL.mem**; **CXL Type
+     1**; **CXL Type 2**; **CXL Type 3**; **CXL pooled memory**; **CXL disaggregated
+     memory**; **NUMA** memory; **CPU DRAM**; **accelerator memory**; **remote HBM**;
+     **NVLink**; **NVLink-C2C**; **NVSwitch**; **Infinity Fabric**; **UCIe**; **PCIe**;
+     **DMA**; **NIC**; **memory pool**; **in-memory compute**; **PIM**; **PNM**;
+     **analog**; **systolic array**; **Cerebras**; **Groq**; **TPU**; **Trainium**;
+     **Blackwell**; **AMD XCD / AID**; **multi-die**; check which regions are coherent
+     with CPU / accelerator / peer / NIC / remote / other tenant and which are explicitly
+     non-coherent scratchpads or immutable buffers. **Co-packaged** memory packaging
+     does not itself prove coherence; **optical interconnect** transport does not itself
+     prove coherence; **memory pool** does not itself prove shared addressing.
+   - **Cache + directory protocols.** MSI; MESI; MOSI; MESIF; MOESI; Dragon; Firefly;
+     **snoop**; snoop broadcast; snoop filter; snoop invalidation; **directory**;
+     directory protocol; home directory; home agent; cache controller; CHA; HA; CCX; CCD;
+     XCD; AID; NUMA node; cluster cache; inclusive cache; exclusive cache; non-inclusive
+     cache; LLC inclusion; write-back; write-through; write-allocate; no-write-allocate;
+     write-combining; read-for-ownership; RFO; invalidate vs. update; invalidation-based;
+     update-based; cache flush; cache clean; cache invalidate; cache purge; prefetch;
+     non-temporal; streaming; volatile; cache-line size; false sharing; true sharing;
+     cache-line ping-pong; atomic contention; lock contention; QoS; check vendor names
+     and exact protocol rather than assuming MESI.
+   - **Ownership + states.** Modified; Exclusive; Shared; Invalid; Owned; Forward;
+     **M**; **E**; **S**; **I**; **O**; **F**; **MOESI**; **MESIF**; exclusive owner;
+     shared readers; dirty; clean; valid; invalid; pending; transient; busy; blocked;
+     retry; NACK; ACK; credit; transaction; epoch; version; tag; key; permissions;
+     `IBV_ACCESS_*` separate; page protection; address translation; TLB; IOMMU; PASID;
+     ACS; check ownership + transfer + invalidation + eviction + replacement + reset;
+     check reads + writes + atomics + DMA + copy + migration + poison + error + recovery.
+   - **Memory consistency + ordering.** Sequential consistency; SC; total store order;
+     TSO; processor consistency; PSO; weak ordering; relaxed; release consistency;
+     acquire / release; acquire-load; release-store; relaxed atomic; seq_cst;
+     `memory_order_seq_cst`, `memory_order_acquire`, `memory_order_release`,
+     `memory_order_acq_rel`, `memory_order_consume`, `memory_order_relaxed`;
+     `std::atomic`; `std::atomic_thread_fence`; `std::atomic_signal_fence`; `volatile`
+     `not sufficient`; `atomic`; `lock`; `mutex`; `spinlock`; **happens-before**;
+     **synchronizes-with**; **sequenced-before**; **inter-thread happens-before**;
+     **visible side effects**; **store buffer**; **load buffer**; **invalidation queue**;
+     **write combining**; **speculation**; **reordering**; **replay**; **retransmission**
+     ordering `separate`; **fences**; `mfence`; `sfence`; `lfence`; `pause`; `dmb`;
+     `dsb`; `isb`; `fence`; `fence.i`; `fence rw,rw`; `atomic_fetch_*`; `__sync_*`;
+     `__atomic_*`; **memory barriers**; **CUDA `__syncthreads`**; `__syncwarp`;
+     `__threadfence_block`; `__threadfence`; `__threadfence_system`; `__syncthreads`;
+     `__cluster_barrier`; `barrier.cluster`; `bar.sync`; `barrier.sync`; `mbarrier`;
+     `fence.proxy.*`; `cp.async`; `cp.async.bulk`; `cp.async.bulk.tensor`; async copy;
+     commit / wait; `membar`; `atom`; `red`; `mma.sync`; `wgmma`; `tcgen05`; check
+     exact PTX / SASS / CUDA / ROCm / SME / AMX / accelerator memory model + ordering.
+   - **Atomics + data exclusivity.** Atomic read-modify-write; CAS; test-and-set;
+     fetch-add; atomicAdd; atomicCAS; atomicExch; atomicMax; atomicMin; atomicOr;
+     atomicXor; atomicCAS; `atomicCAS_system`; `atomicAdd_system`; `atomicExch_system`;
+     `atomicAdd`; `atomicAdd_block`; `red.global`; `atom.global`; `atom.shared`;
+     `atom.sys`; `atom.cluster`; remote atomics; NIC atomics; in-network atomics; SHARP;
+     NVLS; reduction; collective reduction; lock-free; wait-free; obstruction-free;
+     mutual exclusion; exclusive region; disjoint partition; shard; ownership transfer;
+     handoff; producer-consumer; barrier; scan; reduction; **atomic order**;
+     **nondeterministic reduction order**; **floating-point non-associativity**; rounding;
+     accuracy; reproducibility; numerical tolerance; exact integer vs. floating-point;
+     check whether atomicity implies ordering and whether ordering implies accuracy.
+   - **Hardware-level coherence mechanisms.** Snoop filters; directory; hierarchical
+     directory; cluster; CXL back-invalidation; CXL cache-coherent accelerator; CXL Type
+     1; CXL Type 2; CXL Type 3; CXL.cache; CXL.mem; CXL fabric; NVLink-C2C;
+     cache-coherent CPU-GPU; NVLink cache coherence `check`; NVSwitch; Infinity Fabric;
+     UCIe; chiplet coherence; cross-die coherence; XCD; AID; Blackwell dual-die;
+     Ironwood dual-chiplet; AMD multi-die cache; MALL; Infinity Cache; cluster cache;
+     shared L3; NUMA; socket; memory-side; cache invalidation; **DMA coherence**;
+     **DMA buffer cache flushing**; `cudaHostRegister`; `cudaHostAlloc`; `cudaMallocHost`;
+     `cudaMallocManaged`; `cudaMemAdvise`; `cudaMemPrefetchAsync`; `cudaMemcpyAsync`;
+     `hipMallocManaged`; `hipMemAdvise`; `mmap`; `mlock`; `msync`; `madvise`;
+     **zero-copy**; **peer-to-peer**; **unified memory**; **registered memory**;
+     **pinned memory**; **memory registration**; check flushing / invalidation /
+     ordering requirements on both CPU and accelerator; check `fork`, `exec`, `mmap`,
+     `munmap`, `mprotect`, `mremap`, checkpoint, reset, GPU reset, Xid, MIG, SR-IOV.
+   - **AI + kernel + system implications.** Check data races; read-after-write;
+     write-after-read; write-after-write; anti-dependence; output dependence; false
+     sharing; true sharing; atomic reduction order; accumulation order; deterministic
+     kernels; reproducibility; accuracy; NaN; rounding; saturation; quantization;
+     tolerance; cache thrash; cache locality; prefetch; alignment; vectorization;
+     blocking; tiling; transposition; layout; scheduling; concurrent launch; multi-
+     stream; multi-process; multi-GPU; multi-node; tensor parallel; pipeline parallel;
+     data parallel; expert parallel; MoE dispatch / combine; KV cache; KV cache sharing;
+     KV cache migration; KV pooling; KV-aware routing; session sharing; model-weight
+     sharing; checkpoint; checkpoint restore; retrieval; RAG; agentic shared state;
+     **collectives**; all-reduce; reduce-scatter; all-gather; broadcast; all-to-all;
+     barrier; `NCCL`; `RCCL`; `oneCCL`; `HCCL`; NVSHMEM; `rocSHMEM`; `NVLS`; SHARP;
+     NIC; RDMA; GPUDirect; CPU + GPU; NUMA; chiplet; CXL; cloud; multi-tenant;
+     isolation; QoS; checkpoint consistency; accuracy + performance + perf/W + perf/$ +
+     perf/area + perf/rack tradeoffs; refer to `hwaccel/docs/collectives.md`,
+     `hwaccel/docs/kernels.md`, `hwaccel/docs/drivers.md`, `hwaccel/docs/findings.md`,
+     `hwaccel/findings.db`, `tensorverify/`.
+   - **Non-coherent + explicitly managed hardware.** Systolic arrays; MXU; TensorE;
+     tensor cores; scratchpads; register files; accumulators; SRAM banks; Cerebras;
+     Groq; Graphcore; Tenstorrent; SambaNova; TPU; Trainium; dataflow; streaming;
+     in-memory; PIM; analog; optical; NPU; FPGA; DSP; check whether coherence is
+     hardware-provided, runtime-managed, compiler-managed, software-managed, or absent;
+     check explicit `memcpy`, DMA, synchronization, barrier, scratchpad allocation,
+     input/output lifetimes, read/write hazards, transposition, tiling, layout, packing;
+     check hardware accuracy + data movement vs. coherence; don't invent coherence.
+   - **Failure + reliability + security interactions.** Memory failure; ECC; poison;
+     RAS; reset; recovery; silent data corruption; accuracy; checkpoint restore;
+     replay; retransmission; link flapping; NIC reset; GPU reset; Xid; NUMA failure;
+     chiplet failure; CXL error; memory replacement; secure erase; scrub; key rotation;
+     re-attestation; tenant isolation; contamination; stale cache; invalidation;
+     revocation; checkpoint integrity; confidentiality + integrity interactions; check
+     whether recovery restores coherent state + accuracy + confidentiality + integrity.
+   - **Verification.** **Litmus tests**; memory ordering tests; `litmus7`; `herd`;
+     `diy`; `CDSChecker`; `CHESS`; `model checking`; `happens-before`; race detection;
+     `TSAN`; ThreadSanitizer; Helgrind; DRD; `compute-sanitizer`; `cuda-memcheck`;
+     `CUDA racecheck`; `CUDA synccheck`; `CUDA initcheck`; `CUDA memcheck`; ROCm
+     sanitizer; `rocprof`; `nsys`; `ncu`; `strace`; `fstrace`; **RTL checks**;
+     **RTL2µSPEC**; memory consistency model verification; `tensorverify/`; injected
+     races; concurrent reads / writes; atomics; DMA; checkpoint; reset; check whether
+     tests can distinguish coherence bugs from accuracy bugs and software bugs.
+   - **Source checks.** Intel SDM memory ordering + cache + NUMA; AMD memory ordering;
+     Arm memory model + `dmb` / `dsb` / `isb`; NVIDIA CUDA memory model + memory
+     hierarchy + synchronization + atomics + `mma`; PTX memory consistency + `mbarrier`
+     + `fence` + `membar` + `cp.async`; CUDA C programming guide; HIP / ROCm memory
+     model; CXL cache-coherent accelerator; CXL.mem / CXL.cache; PCIe; NVLink; UCIe;
+     chiplet vendor docs; AI accelerator programming guides; verify `reported`,
+     `estimate`, `unverified`.
+8. **Analyze page sizes + large pages + address translation + page migration.** Require
+   explicit discussion for every CPU, GPU, accelerator, memory, NIC, CXL, chiplet,
+   cloud, on-prem, edge, in-memory, analog, systolic, dataflow, 1-bit, ternary,
+   datacenter, multi-die, and co-packaged hardware design. Do not assume all pages are
+   4 KiB, all GPU pages are 2 MiB, all accesses migrate whole pages, or all memory is
+   coherent. Check current hardware + OS + driver + runtime + cloud SKU + firmware +
+   BIOS + allocation API + mapping + region + silicon revision; mark `reported`, `estimate`,
+   `unverified`; don't tune solely to physical page size because physical sizes can change;
+   check virtual page size + physical page size + allocation granularity + access granularity
+   + transfer granularity + cache-line granularity + migration granularity + checkpoint
+   granularity + NUMA + chiplet + die + CPU + GPU + device + NIC + remote + pool.
+   - **CPU base pages + large pages.** Typical **x86_64** default physical page size =
+     **4 KiB**; call it base page, not universal; CPU examples `getconf PAGESIZE`,
+     `getconf PAGE_SIZE`, `PAGESIZE`, `PAGE_SIZE`, `hwloc`, `numactl`, `lscpu`, `dmidecode`;
+     **x86-64** 4 KiB + **2 MiB** + **1 GiB** large pages `check per CPU + OS + kernel +
+     permissions + reservation + contiguity`; **hugepages**; **HugeTLB**; `hugetlbfs`;
+     `mmap(MAP_HUGETLB)`; `memfd_create`; `sysctl vm.nr_hugepages`;
+     `vm.nr_overcommit_hugepages`; `/sys/kernel/mm/hugepages`; `HugePages_Total`;
+     `HugePages_Free`; `HugePages_Rsvd`; `HugePages_Surp`; `Hugepagesize`;
+     `HugeTLB`; `libhugetlbfs`; `hugeadm`; `memkind`; `jemalloc`; `mimalloc`;
+     **transparent huge pages (THP)**; `/sys/kernel/mm/transparent_hugepage`;
+     `khugepaged`; `MADV_HUGEPAGE`; `MADV_NOHUGEPAGE`; `MADV_COLD`; `MADV_FREE`;
+     `madvise`; `mlock`; `mremap`; `mprotect`; `msync`; `madvise(MADV_*)`;
+     **Arm CPUs** support 4 KiB / 16 KiB / 32 KiB / 64 KiB or other documented physical
+     pages; **ARM granules**; `tcr_el1`; `tg0`; `tg1`; **Apple Silicon**; **RISC-V**;
+     **CPU huge pages**; check `CONFIG_TRANSPARENT_HUGEPAGE`, `CONFIG_HUGETLBFS`,
+     `CONFIG_HUGETLB`, `CONFIG_ARCH_ENABLE_HUGEPAGE_MIGRATION`, page migration,
+     `numa_balancing`, `kswapd`, `khugepaged`, `compact_memory`, `memory.reclaim`,
+     `memory.high`, `memory.max`, `mlock`, `ulimit`; check **fragmentation** + **memory
+     bloat** + **internal fragmentation** + **tail waste** + **memory pressure** +
+     **overcommit** + **NUMA** + **first-touch** + **placement** + **reclaim**.
+   - **GPU + accelerator page sizes.** **NVIDIA** GPU physical pages support multiple
+     sizes but prefer **2 MiB** physical pages or larger; user shorthand **2 MB GPU
+     large page** vs. **4 KiB CPU base page**; verified CUDA table says `cudaMalloc`
+     **GPU page size = 2 MB**; `cudaMallocManaged` **CPU-resident = system page size**;
+     `cudaMallocManaged` **GPU-resident = 2MB**; `cudaMallocHost`, `cudaHostAlloc`,
+     `cudaHostRegister`, host memory pools **mapped by CPU = system page size**, **mapped
+     by GPU = 2MB**; device-memory pools / `cudaMallocAsync` / `cuMemCreate` **= 2MB**
+     `check current CUDA revision + hardware`; `malloc`, `mmap`, `new` host pages =
+     system or huge page size; **Arm CPU + NVIDIA GPU combined page tables** check
+     4 KiB / 16 KiB / 32 KiB / 64 KiB host + 2 MiB device; **Grace Hopper** /
+     **Grace Blackwell** hardware-coherent CPU-GPU **ATS** + shared page table + NVLink-C2C
+     check; `cudaDevAttrPageableMemoryAccess`; `cudaDevAttrPageableMemoryAccessUsesHostPageTables`;
+     `cudaDevAttrConcurrentManagedAccess`; `cudaDevAttrManagedMemory`;
+     `cudaDevAttrUnifiedAddressing`; `cudaDevAttrHostNativeAtomicSupported`; check
+     **hardware coherence** vs. **software coherence**; **page migration** vs.
+     **cache-line access**; **CUDA GPU page size** vs. **CPU huge page size**; check
+     **AMD ROCm / HIP** `hipMem*`, `hipMemCreate`, `hipMemGetAllocationGranularity`,
+     `hipMemAddressReserve`, `hipMemMap`, `hipMemSetAccess`, `hipMemUnmap`,
+     `hipMemRelease`, `hipMemAddressFree`, **Intel Level Zero / SYCL USM**, **TPU**,
+     **Trainium**, **Cerebras**, **Groq**, **Tenstorrent**, **Graphcore**, **Qualcomm**,
+     **Arm Ethos-U**, **Apple**, **FPGA**, **DSP**; check accelerator + embedded page
+     size + scratchpad + SRAM + DRAM + flash + on-package + off-package + NUMA + MIG +
+     SR-IOV + CXL + remote + pooled + disaggregated + checkpoint + KV + model-weight +
+     tensor + activation + expert + retrieval + RAG + agentic checkpoint granularity.
+   - **CUDA VMM + allocation granularity.** `cuMemGetAllocationGranularity`;
+     `CU_MEM_ALLOC_GRANULARITY_MINIMUM`; `CU_MEM_ALLOC_GRANULARITY_RECOMMENDED`;
+     minimum vs. recommended; **2 MiB** `check`; `cuMemCreate`; `cuMemAddressReserve`;
+     `cuMemMap`; `cuMemSetAccess`; `cuMemUnmap`; `cuMemRelease`; `cuMemAddressFree`;
+     `cuMem*`; `cudaMemPool`; `cudaMallocAsync`; `cudaMallocFromPoolAsync`;
+     `cudaMemPoolCreate`; `cudaMemPoolSetAttribute`; `cudaMemPoolGetAttribute`; check
+     internal fragmentation + reuse + stream-ordered + `fork` + process + NUMA +
+     GPU + host + peer + registered + pinned + unified + CXL + checkpoint; check whether
+     allocator can use 4 KiB / 64 KiB / 128 KiB / 256 KiB / 2 MiB pages internally
+     without exposing them in CUDA APIs.
+   - **Virtual pages vs. physical pages vs. mapping.** **Virtual page**: fixed-size
+     virtual memory chunk; **physical page**: MMU-supported physical chunk; **virtual
+     page size**; **physical page size**; **page table entry (PTE)**; **page directory
+     entry (PDE)**; **page table**; **page directory**; **page walk**; **page walk cache**;
+     **TLB**; **Translation Lookaside Buffer**; **L1 TLB**; **L2 TLB**; **shared TLB**;
+     **per-SM TLB**; **GPU TLB**; **CPU TLB**; **IOMMU TLB**; **SMMU**; **ATS**;
+     **PASID**; **ACS**; **address translation**; **virtual address**; **physical
+     address**; **device address**; **DPA**; **HPA**; **remote address**; **UVA**;
+     **Unified Virtual Addressing**; **unified virtual memory**; **UVM**; **HMM**;
+     **shared page table**; **separate page tables**; **system-wide page table**;
+     **GPU-exclusive page table**; **page table sharing**; **page table mirroring**;
+     **page table invalidation**; **translation shootdown**; **invalidation queue**;
+     **mapping**; **unmapping**; **remap**; **remapping**; **alias**; **pinning**;
+     **locking**; **registration**; **DMA**; **RDMA**; **zero-copy**; **copy-on-write**;
+     **COW**; **fork**; **exec**; **mmap**; **munmap**; **mprotect**; **mremap**;
+     **madvise**; **mlock**; **mlockall**; **migrate_pages**; **move_pages**;
+     **numa_set_membind**; **mbind**; check permissions + keys + protection + revocation.
+   - **TLB + address-translation tradeoffs.** Small pages reduce fragmentation but
+     increase TLB misses; larger pages reduce TLB misses but increase fragmentation +
+     memory bloat + internal fragmentation + transfer + migration + latency spikes;
+     **TLB reach / coverage**; **TLB pressure**; **TLB miss rate**; **TLB shootdown**;
+     **page divergence**; warp / wave / thread divergence; concurrent faults;
+     duplicate faults; fault grouping; fault batching; fault replay; NACK; MSHR;
+     **far-fault**; GPU far-faults; CPU minor / major page faults; replayable faults;
+     non-replayable; serialized page table walks; stalls; per-SM stalls; shared TLB
+     stalls; warp stalls; **GPU TLB misses can cost more than CPU TLB misses**; random
+     access; irregular access; scattered access; sequential streaming; spatial locality;
+     temporal locality; working set; memory footprint; page alignment; contiguity;
+     fragmentation; huge-page pools; **page coalescing**; **page splintering**;
+     **page splitting**; **page merging**; **page compaction**; **in-place selection**;
+     **multi-page-size support**; check hardware + driver + OS + runtime.
+   - **Page migration + page-fault handling.** Page faults; **GPU page faults**;
+     **far-faults**; CPU-to-GPU; GPU-to-CPU; host-to-device; device-to-host;
+     CPU-resident; GPU-resident; first-touch; hints; prefetch; evict; eviction;
+     replacement; swap; oversubscription; **GPU memory oversubscription**;
+     **Unified Memory**; **migrate full pages**; migration cost; transfer cost;
+     latency spike; **2 MiB transfer**; **4 KiB transfer**; **64 KiB transfer**;
+     **1 GiB transfer**; check actual chunk sizes on hardware + driver + access pattern;
+     **migration granularity**; page vs. cache-line; **hardware-coherent** systems
+     migrate or access at cache-line granularity; **software-coherent** systems use page
+     migration; `cudaMemPrefetchAsync`; `cudaMemAdvise`; `cudaMemAdviseSetAccessedBy`;
+     `cudaMemAdviseSetPreferredLocation`; `cudaMemAdviseSetReadMostly`;
+     `cudaMemAdviseUnsetAccessedBy`; `cudaMemAdviseUnsetPreferredLocation`;
+     `cudaMemAdviseUnsetReadMostly`; `cudaMemAdviseSetDemoted` `check`; `setAccessedBy`;
+     `setPreferredLocation`; `setReadMostly`; `cudaMemPrefetchAsync`;
+     **async prefetch**; **density prefetching**; **hardware prefetch**;
+     **tree-based prefetching**; **sequential prefetching**; **random prefetching**;
+     **bulk prefetch**; **prefetch hints**; **placement hints**; **memory policy**;
+     **numa_balancing**; **page migration**; **page reclaim**; **page locking**;
+     **pinned pages cannot migrate** `check`; **registered pages**; **DMA pinned**;
+     **memory registration**; **memory revocation**; **page invalidation**;
+     **cache flush**; **cache invalidate**; **dirty writeback**; **clean**; **poison**;
+     **reset**; **checkpoint**; **restore**; **process restart**; **NUMA migration**;
+     **CXL migration**; **memory pool rebalancing**; **memory hotplug**;
+     **memory hot-remove**; check ordering + synchronization + atomicity + coherence.
+   - **Fault + recovery + accuracy + reliability + security.** Page-fault handling can
+     expose ordering + races + recovery + accuracy + reliability + security issues;
+     check accidental reads + writes + stale caches + concurrent migration +
+     checkpoint + restore + reset + Xid + poison + silent corruption + ECC + RAS +
+     memory failure + secure erase + tenant isolation + confidentiality + integrity +
+     key + protection + IOMMU + revocation + contamination; checkpoint granularity;
+     page-level checkpoint; tensor-level checkpoint; model-weight checkpoint; KV
+     checkpoint; restore accuracy; reproducibility; p50 / p95 / p99 latency spikes;
+     throughput; bandwidth; energy; perf; perf/W; perf/area; perf/$;
+     **memory efficiency**; **memory capacity**; **memory bandwidth**; **memory locality**;
+     **cross-die**; **cross-chiplet**; **cross-NUMA**; **CPU-device**; **PCIe**;
+     **NVLink**; **CXL**; **UCIe**; **NIC**; **remote**; **memory pool**;
+     **cloud**; **on-prem**; **edge**; **embedded**; `hwaccel/` + `tensorverify/`.
+   - **AI workload + kernel implications.** Large pages can help streaming + TLB +
+     prefetch + locality + model loading + checkpoint + KV + retrieval + RAG + MoE +
+     embedding + weights + activation + checkpoint restore + tensor layout; large pages
+     can hurt sparse random + scattered + irregular + small transfers + tiny tensors +
+     KV paging + expert + retrieval + 1-bit + ternary + quantized + edge + sparse +
+     oversubscription + fragmentation + memory pressure + page-fault storms + tail
+     latency; check **dense GEMM**; tensor shapes; alignment; transposition; packing;
+     quantization; layout; batch; context; KV; MoE; sequence; prefill / decode;
+     inference; training; checkpoint; **PagedAttention** `check`; **vAttention** `check`;
+     **KV-cache paging**; KV block size vs. OS page size; KV block packing; model
+     weights; experts; checkpoint; checkpoint restore; cluster scheduling; NUMA;
+     chiplet; `hwaccel/docs/kernels.md`; `hwaccel/docs/drivers.md`; `hwaccel/`
+     memory findings; `tensorverify/` GEMM + memory + coherence; `agentic-ecosystem/`.
+   - **Sources + verification.** NVIDIA CUDA Programming Guide + PDF; CUDA Unified
+     Memory; Memory Paging and Page Sizes; Choosing the Right Page Size; CPU and GPU
+     Page Tables Hardware vs. Software Coherency; Unified Memory allocator table;
+     `cudaMalloc`, `cudaMallocManaged`, `cudaMallocHost`, `cudaHostRegister`,
+     `cudaMallocAsync`, `cuMem*`; CUDA GPUDirect RDMA notes `check historical vs.
+     current`; **verified current CUDA statements**; Linux HugeTLB; Linux transparent
+     huge pages; Linux NUMA; `numa(7)`; `numactl`; `hwloc`; `madvise`; `mmap`;
+     hardware + OS + accelerator vendor manuals; AMD; Intel; Arm; Apple; cloud;
+     MLPerf; research papers including Mosaic `check`, DUCATI `check`, vAttention
+     `check`; verified measurements; don't invent.
+   - **Required output.** **Page-size + address-translation + migration matrix**; per
+     CPU + GPU + accelerator + memory + NIC + CXL + chiplet + die + cloud + on-prem +
+     edge; base page; large page; huge page; physical + virtual + allocation + access +
+     transfer + cache-line + migration granularity; page table; TLB; mapping; faults;
+     prefetch; hints; migration; fragmentation; locality; NUMA; ordering; coherence;
+     accuracy; reliability; security; perf + perf/W + perf/area + perf/$; mitigations;
+     source + `reported` / `estimate` / `unverified`. **Example baseline, not hard-coded
+     rule:** typical x86-64 CPU base page **4 KiB**, CPU huge pages **2 MiB / 1 GiB**,
+     NVIDIA GPU physical pages prefer **2 MiB or larger**, verified CUDA `cudaMalloc*`
+     / `cudaMallocManaged` GPU-resident page size **2 MB**; verify per system.
+9. **Analyze co-packaged memory next to AI compute.** Cover:
    - **Scope.** Memory physically co-located in the same package / interposer / substrate /
      stack as AI compute, even when arithmetic remains in external tensor cores. Distinguish:
      *in-package memory*; *co-packaged memory*; *die-stacked memory*; *on-package memory*;
@@ -456,7 +812,119 @@ program, or improve AI hardware, not merely recite marketing specs.
      XCD / AID + HBM; **Intel** Foveros + EMIB + CXL; **TSMC** CoWoS + 3DFabric; **UCIe**;
      **CXL**; **JEDEC**; vendor packaging briefs; packaging EDA; reliability papers; check
      public docs vs. vendor-shared vs. `unverified`.
-8. **Analyze CXL memory extension, memory pools, and memory disaggregation.** Cover:
+10. **Analyze limited CPU-device + device-device link bandwidth + interconnect bottlenecks.**
+   Cover not only accelerator compute + HBM bandwidth, but **link bandwidth between CPU
+   and device**, device and device, accelerator and NIC, NIC and memory, host and storage,
+   host and accelerator, package and die, chiplet and chiplet, CPU socket and memory, CPU
+   socket and accelerator, and cluster node and fabric. Check whether **PCIe** or other
+   interconnects are the limiting factor; separate **link bandwidth** from **memory
+   bandwidth**, **compute throughput**, **latency**, **NUMA locality**, **congestion**,
+   **protocol overhead**, **serialization**, **queueing**, **batching**, **packing**,
+   **checkpoint**, **restore**, **KV**, **network**, **storage**, and **power**.
+   - **PCIe.** PCIe Gen3 / Gen4 / Gen5 / Gen6 / Gen7; PCIe 3.0; PCIe 4.0; PCIe 5.0;
+     PCIe 6.0; PCIe 7.0 `check`; PCIe x1 / x4 / x8 / x16; lane count; per-lane rate;
+     per-direction vs. bidirectional total; x16 full-height; half-height; slot; M.2;
+     **PCIe link speed**; **PCIe link width**; negotiated speed; negotiated width;
+     maximum supported; BIOS / UEFI; driver; firmware; lane bifurcation; **PCIe root
+     complex**; root port; endpoint; bridge; **PCIe switch**; retimer; redriver;
+     cable; OCuLink; CEM; form factor; CPU PCIe lanes; per-CPU lanes; per-socket lanes;
+     chipset lanes; accelerator count; NIC count; NVMe count; shared lanes; split lanes;
+     PCIe pooling; PCIe over CXL; **PCIe scaling**; **PCIe bandwidth per device**;
+     **aggregate PCIe bandwidth**; **PCIe bandwidth sharing**; check `lspci`, `ethtool`,
+     `nvidia-smi`, `nvidia-smi topo -m`, `amd-smi`, `rocm-smi`, `hwloc`, `numactl`,
+     `dmidecode`, `lshw`, `pcie`, `aer`, `pci`, BMC; check exact PCI-SIG spec +
+     vendor guide + negotiated link + actual measured payload vs. raw line rate.
+   - **Other CPU-device + package + chiplet interconnects.** **CXL**; CXL.mem; CXL.cache;
+     CXL.io; CXL 1.1 / 2.0 / 3.0 / 3.1 / 4.0; CXL over PCIe; CXL switch;
+     **NVLink-C2C**; NVLink-C2C cache-coherent CPU-GPU; NVLink-C2C bandwidth; NVLink;
+     NVLink Fusion; NVSwitch; NVLink Switch; **AMD Infinity Fabric**; **AMD xGMI**;
+     **Intel UPI**; **Intel QPI**; **Intel DMI**; **AMD HyperTransport**; **AMD KMI**;
+     **CXL + UPI**; **CXL + Infinity Fabric**; **UCIe**; **UCIe-S**; **BoW**; **AIB**;
+     **HBI**; **NV-HBI**; **NVLink chiplet**; **chiplet die-to-die**; **memory controller
+     links**; **HBM**; **LPDDR**; **DDR**; **GDDR**; **SRAM**; **memory expansion**;
+     **co-packaged memory**; **memory pool**; **memory disaggregation**; **CCIX**;
+     **CAPI**; **OpenCAPI**; **PCI**; **SATA**; **NVMe**; **USB**; **Thunderbolt**;
+     **Ethernet**; **InfiniBand**; **RoCE**; **Spectrum-X**; **Ultra Ethernet**; **CPO**;
+     **optical**; **OCS**; **WDM**; **storage**; **SmartNIC**; **DPU**; **IPU**;
+     **CPU-less**; **memory-only NUMA**; check which interconnects are hardware, package,
+     board, rack, or network scope; check bandwidth + latency + ordering + coherence +
+     reliability + power + cost + reach + availability + software support.
+   - **Transfer types + directions.** **Host-to-device (H2D); device-to-host (D2H);**
+     CPU-to-device; device-to-CPU; host-to-accelerator; accelerator-to-host; CPU reads;
+     CPU writes; device reads; device writes; reads + writes; bidirectional; full-duplex;
+     half-duplex; **DMA**; bus mastering; scatter-gather; iovec; burst; transfer size;
+     small transfers; large transfers; message size; page size; huge pages; alignment;
+     contiguous; strided; packed; compressed; quantized; serialized; tensor layout;
+     transposition; packing; unpacking; CPU staging; bounce buffer; pinned memory;
+     pageable memory; **zero-copy**; **registered memory**; **pinned host memory**;
+     **unified memory**; **managed memory**; **memory registration**; **peer-to-peer**;
+     **GPU-to-GPU**; **device-to-device**; **NIC-to-GPU**; **GPUDirect RDMA**;
+     **GPUDirect P2P**; **GPUDirect Peer-to-Peer**; **GPUDirect Storage**;
+     **GPUDirect Async**; `nvidia-peermem`; `nv_peer_mem`; **RDMA**; **RDMA read**;
+     **RDMA write**; **RDMA atomics**; **NVSHMEM**; `rocSHMEM`; `cudaMemcpy`;
+     `cudaMemcpyAsync`; `cudaMemcpyPeer`; `cudaMemcpyPeerAsync`; `cudaMallocHost`;
+     `cudaHostAlloc`; `cudaHostRegister`; `cudaHostUnregister`; `cudaMallocManaged`;
+     `cudaMemAdvise`; `cudaMemPrefetchAsync`; `cudaMemPool`; `cudaMallocAsync`;
+     `cuMem*`; `hipMemcpy*`; `hipHostMalloc`; `hipMallocManaged`; `hipMemAdvise`;
+     `hipMemPrefetchAsync`; `mmap`; `madvise`; `msync`; `mlock`; `RDMA`; `ibv_reg_mr`;
+     `io_uring`; `SPDK`; `NVMe-oF`; `malloc`; check overhead + pinning + registration +
+     page faults + refcounting + COW + fork + cache flush + invalidation + ordering.
+   - **Bandwidth + latency + queueing + overlap.** Raw line rate; payload rate;
+     effective bandwidth; per-lane; per-link; per-device; aggregate; per-CPU; per-socket;
+     per-NUMA; per-chiplet; per-die; per-GPU; per-NIC; per-rack; per-host;
+     **link utilization**; saturation; contention; congestion; fairness; QoS; arbitration;
+     shared bus; root complex sharing; switch sharing; upstream; downstream; ingress;
+     egress; backpressure; retransmission; FEC; **latency**; RTT; transfer time;
+     setup; teardown; doorbell; interrupt; completion; synchronization; stream; event;
+     graph; async; batching; chunking; overlap; pipelining; prefetch; prefetching;
+     double buffering; CPU + accelerator overlap; communication-computation overlap;
+     compute-communication overlap; check small-message vs. streaming; check latency-
+     bound vs. bandwidth-bound; check p50 / p95 / p99; check steady-state vs. startup;
+     check idle + active + peak + sustained; check full-duplex; check per-direction.
+   - **AI workload implications.** Model loading; weights; checkpoint; checkpoint restore;
+     **KV cache**; KV offload; KV transfer; KV migration; KV pooling; KV-aware routing;
+     prompt processing; prefill; decode; time-to-first-token; tokens/s; output tokens;
+     context length; session; agentic; retrieval; RAG; embedding; MoE dispatch / combine;
+     expert parallel; tensor parallel; pipeline parallel; data parallel; sequence parallel;
+     context parallel; disaggregated prefill / decode; distributed inference; distributed
+     training; activation; activation checkpointing; optimizer; gradient; loss; scaling;
+     quantization; FP4 / FP8 / INT4 / INT8; compression; sparsity; layout; batch; shape;
+     CPU sandbox; edge; on-prem; cloud; hybrid; checkpoint restore; KV restore; session
+     migration; check whether PCIe / other links, not HBM / tensor cores / NIC, limit
+     real workloads; check **CPU-side inference** when accelerator can't keep up; check
+     **small accelerator**; **embedded**; **sensor**; **camera**; **audio**; **video**;
+     **real-time**; check perf; perf/W; perf/area `embedded`; perf/$; perf/rack;
+     perf/token; perf/inference; perf/W; accuracy; reliability; TCO.
+   - **Software + hardware mitigations.** Reduce transferred bytes; quantization;
+     compression; packing; sparse; layout; transposition offload; `memcpy`; async DMA;
+     pinned + registered memory; zero-copy; peer-to-peer; GPUDirect; NIC-direct;
+     storage-direct; avoid CPU staging; avoid double copy; reuse; cache; KV reuse;
+     prefetch; overlap; batch; chunk; pipeline; scheduling; NUMA pinning; CPU affinity;
+     `numactl`; `hwloc`; `cpuset`; `iommu`; `PCIe` lane allocation; root complex
+     placement; NIC + accelerator affinity; NUMA placement; chiplet placement; memory
+     placement; `nvidia-smi topo -m`; `amd-smi`; `rocm-smi`; `hwloc`; `numactl`;
+     place accelerator + NIC + CPU + memory on same NUMA; check PCIe switch + retimer;
+     check PCIe speed + width; check BIOS; check cloud SKU; check PCIe gen + lane count;
+     check CPU + GPU + NIC count; check PCIe switch oversubscription; choose faster
+     interconnect; NVLink; NVLink-C2C; Infinity Fabric; CXL; UCIe; CPO; optical;
+     co-packaged; memory-side; disaggregated; hardware accelerator; FPGA; DSP; edge;
+     check `hwaccel/` memory + communication + topology + driver + dispatch +
+     NCCL + RCCL + GPUDirect + NVSHMEM + DeepEP + DeepGEMM + oneCCL + HCCL + RDMA
+     findings + `agentic-ecosystem/` NIC + memory + rack + KV + disaggregation choices.
+   - **Sources + verification.** PCI-SIG PCIe specifications; PCIe 3.0 / 4.0 / 5.0 /
+     6.0 / 7.0; PCIe base; PCIe CEM; PCIe switch; OCuLink; CXL; UCIe; NVLink;
+     NVLink-C2C; NVLink Fusion; AMD Infinity Fabric; Intel UPI; Intel DMI; HyperTransport;
+     CPU vendor platform + NUMA guides; accelerator hardware manuals; NIC programming
+     guides; cloud VM SKU + PCIe docs; vendor topology + tuning guides; CUDA; ROCm;
+     Neuron; NKI; NCCL; verified measurements; litmus + throughput tests; don't invent
+     numbers; tag `reported`, `estimate`, `unverified`.
+   - **Required output.** **CPU-device + device-device interconnect matrix**; **PCIe
+     bandwidth budget**; per-link + aggregate + shared + per-device; H2D + D2H; P2P;
+     NIC-GPU; NIC-memory; CPU-memory; package + chiplet; CXL + NVLink + PCIe + UCIe;
+     scale-up + scale-out; bandwidth + latency + ordering + coherence + reliability;
+     mitigations; software implications; perf + perf/W + perf/area + perf/$ + TCO;
+     datacenter + on-prem + edge; source + `unverified`.
+11. **Analyze CXL memory extension, memory pools, and memory disaggregation.** Cover:
    - **CXL fundamentals.** Compute Express Link; PCIe-derived; coherent; cache-coherent;
      CXL.io; CXL.cache; CXL.mem; CXL Type 1; CXL Type 2; CXL Type 3; CXL accelerator;
      CXL memory device; CXL memory expander; CXL memory controller; CXL PHY; CXL root
@@ -554,7 +1022,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      `cxl(8)`; `ndctl`; `daxctl`; `memkind`; `DAX`; Samsung CMM-D; Samsung HBM-PNM;
      Samsung CXL memory; Micron CXL; SK Hynix CXL; JEDEC; PCIe; UCIe; vendor CXL
      memory-expander docs; check what is publicly released.
-9. **Analyze NICs and network fabrics.** Cover:
+12. **Analyze NICs and network fabrics.** Cover:
    - NIC classes: standard NIC; SmartNIC; DPU; IPU; infrastructure processing unit; AI NIC;
      SuperNIC; in-network computing; NIC chiplet; NIC built into accelerator; scale-up NIC;
      scale-out NIC; front-end NIC; backend GPU NIC; storage NIC; management NIC; multi-rail;
@@ -600,7 +1068,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      full mesh; fat tree; Clos; dragonfly; torus; 3D torus; mesh; ring; NVSwitch all-to-all;
      optical reconfiguration; rail locality; locality-aware scheduling; QoS; telemetry;
      reliability; packet loss; retransmission; deterministic latency.
-10. **Analyze optical interconnects.** Cover electrical vs. optical and which links actually
+13. **Analyze optical interconnects.** Cover electrical vs. optical and which links actually
    become optical; separate **optical I/O**, **optical SerDes replacement**, **optical
    transceivers**, **optical retimers**, **silicon photonics**, **co-packaged optics (CPO)**,
    **on-package optics**, **in-package optics**, **in-die optics**, **3D photonic
@@ -679,7 +1147,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      analysis exist, label `reported`, `estimate`, or `unverified`, not vendor-normative
      specification. Check `agentic-ecosystem/` Ch 11 Optical Interconnects and Ch 13
      network flows for deployment context.
-11. **Analyze NUMA.** Cover:
+14. **Analyze NUMA.** Cover:
    - NUMA basics: NUMA nodes; sockets; dies; chiplets; memory controllers; local vs. remote
      memory; memory affinity; CPU affinity; NUMA domains; NUMA distance / latency matrix;
      NUMA balancing; page placement; page migration; first-touch; explicit binding; interleave;
@@ -698,7 +1166,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      articles; Chips and Cheese Intel Xeon 6 memory; Chips and Cheese AMD Turin UMA; Chips
      and Cheese MI300A; Chips and Cheese core-to-core latency; SemiAnalysis; Tom's Hardware;
      agentic-ecosystem memory / CPU picks; NUMA-aware runtime docs.
-12. **Analyze MIG + partitioning schemes + migration.** Cover hardware partitioning,
+15. **Analyze MIG + partitioning schemes + migration.** Cover hardware partitioning,
     logical multi-tenancy, memory sharing, disaggregation, and **migration** as distinct
     mechanisms; check which can be changed dynamically, which require quiescing workloads,
     which require driver / firmware reload or reboot, which preserve isolation, which
@@ -837,7 +1305,182 @@ program, or improve AI hardware, not merely recite marketing specs.
       DRA; Kubernetes MIG docs; cloud provider MIG docs; AMD GPU Partitioning; AMD Instinct
       MI300X / MI300A overview; AMD SMI `partition`; GPU Partitioning Schemes Compatibility
       Matrix; ROCm release notes; verify `reported` facts + exact current revision.
-13. **Analyze chiplets and multi-die designs.** Cover:
+16. **Analyze logic-cell + foundry-library + physical-design + manufacturing-yield +
+   reliability constraints.** Require explicit discussion for CPU, GPU, accelerator, NIC,
+   DPU, chiplet, multi-die, systolic, dataflow, in-memory, analog, 1-bit, ternary, edge,
+   embedded, automotive, datacenter, cloud, on-prem, co-packaged, optical, memory, NIC,
+   controller, memory-side, NIC-side, and exotic hardware. Distinguish **cell type vs.
+   logic-cell library vs. standard-cell library vs. hard macro vs. soft macro vs. foundation
+   IP vs. memory compiler vs. I/O + analog + RF + SerDes + PHY + custom IP vs. process node
+   vs. PDK vs. package**; shipping vs. research; vendor + foundry + node + revision +
+   corner + PVT + supply + temperature + application + license; `reported`, `estimate`,
+   `research`, `planned`, `shipping`, `deprecated`, `unsupported`, `unverified`.
+   - **Logic-cell types.** **CMOS**; NMOS + PMOS; inverter; buffer; non-inverting + inverting;
+     **NAND**; **NOR**; **AND**; **OR**; **XOR**; **XNOR**; **AOI**; **OAI**; complex gates;
+     **MUX**; **DEMUX**; **tri-state**; **open-drain**; **transmission gate**; **latch**;
+     **flip-flop**; **scan flip-flop**; **multi-bit flip-flop**; **retention**; **always-on**;
+     **clock-gating**; **integrated clock-gating cell**; **isolation**; **level shifter**;
+     **power-switch**; **power-management**; **filler**; **decap**; **tie**; **antenna**;
+     **well-tap**; **end-cap**; **spacer**; **clock**; **reset**; **set**; **clear**; **sync
+     vs. async**; **slew**; **noise**; **power**; **leakage**; **drive-strength**; **fanout**;
+     **load**; **capacitance**; **cell height + track**; **compact**; **double-height**;
+     **multi-track**; **multi-channel**; **multi-Vt**; **multi-delay**; **multi-setup**;
+     **multi-hold**; **skew**; **clock-to-Q**; **setup + hold**; **D-to-Q**; **propagation**;
+     **operating-point**; **Vdd**; **Vmin**; **Vmax**; **Vt**; **speed**; **density**; **area**.
+   - **Performance + low-power + high-density variants.**
+     - **High-performance:** `HP`; `HPC`; `HPC+`; `UHP`; `HS`; `HF`; speed; fast; skew;
+       **N2X `check`; N3X `check`; N4X `check`; Power Boost `check`.** Buys speed; costs
+       area + leakage + power + thermal + process + aging + verification.
+     - **Regular / standard:** `RVT`; `SVT`; standard; `HC check`; `HP check`; `N3 check`.
+       Balances speed + power + area; don't infer exact flavor from acronym.
+     - **Low-power:** `LP`; `ULP`; `ULL`; `ULV`; low-Vdd; **sleep + retention separate**.
+       Buys leakage + idle + dynamic-power check; costs speed + area check; not automatically
+       slowest; verify whether `LP` means low leakage or low voltage.
+     - **Low-leakage:** `HVT`; `UHVT`; `eHVT`; `cHVT`; `ELVT check`; high-Vt. Buys leakage;
+       costs delay + area + routing; `HVT / low-leakage` is not identical to `LP`.
+     - **Fast:** `LVT`; `ULVT`; low-Vt; `UHP`; speed. Buys delay; costs leakage + aging +
+       variation + thermal; `LVT / ULVT` can hurt perf/W + reliability.
+     - **Slow:** `HVT`; high-Vt; low-speed `check`. Saves leakage + power; loses timing.
+     - **High-density:** `HD`; `HC`; compact; ultra-high-density; **HPC vs. HD check**;
+       **HPC+ check**. Buys area + wafer density; costs routing + power + thermal + reliability
+       + test + verification. `HD`, `HC`, `HPC`, `HPL`, `HPM`, `LP`, `ULP`, `ULL`, `ULV`,
+       `HVT`, `LVT`, `RVT`, `SVT`, `UHVT`, `ULVT`, `ELVT`, `eHVT`, `cHVT`, `HP`, `HS`, `HF`
+       **only if vendor documents them; never infer from acronym**.
+     - **Power-management + retention:** retention cells; power cells; always-on; body-bias;
+       adaptive body bias; back-bias; reverse + forward bias; well bias; power gating; clock
+       gating; sleep; retention power; isolation + level-shifter + power-switch + retention
+       flip-flop `check`. Buys power reduction + checkpoint `check`; costs area + verification
+       + retention + reliability + ordering + test + accuracy + recovery.
+     **Do not infer actual meaning from acronym; verify per vendor + process + library + cell
+     name + node + Vt flavor + drive strength + track + cell height + Vdd + temperature.**
+     **Faster LVT / ULVT** generally pays with **leakage + thermal + variation + aging**;
+     **HVT / low-leakage** generally pays with **higher delay + area + routing**; **high-
+     performance** cells generally pay **area + leakage + power + thermal + process + test +
+     reliability + NRE + mask + package + verification + volume + scaling + reliability
+     checks**; **high-density** pays routing + pin + signal-integrity + thermal + power +
+     reliability + test + verification checks; **low-power** doesn't necessarily mean slowest;
+     **high-performance** doesn't necessarily mean highest perf/W; **smaller node** doesn't
+     automatically reduce total die power + thermal + cost + reliability + package + test;
+     **high-performance gate** vs. **low-power gate** vs. **high-density gate** vs. **low-
+     leakage gate** vs. **low-Vt** vs. **high-Vt** vs. **regular-Vt** vs. **multi-Vt**;
+     **high-performance vs. low-performance** not interchangeable with **high-density vs.
+     low-density** or **low-power vs. high-power**.
+   - **Vendor + foundry coverage.** **TSMC**; **Intel**; **Samsung**; **GlobalFoundries**;
+     **UMC**; **SMIC**; **Hua Hong / HHGrace `check`**; **Tower Semiconductor**; **X-FAB**;
+     **Microchip**; **Renesas**; **Infineon**; **NXP**; **STMicroelectronics**; **ON
+     Semiconductor**; **Analog Devices**; **Dialog / Renesas `check`**; **MediaTek**; **IBM**;
+     **Rapidus**; **Arm Foundation IP**; **Synopsys**; **Cadence**; **Siemens EDA**;
+     **Mentor Graphics**; **OpenROAD**; **Yosys**; **SkyWater SKY130**; **GlobalFoundries
+     GF180MCU**; **IHP SG13G2 `check`**; **TSMC N3 / N5 / N7 / N28 / 40 / 55 / 65 / 90 `check`**;
+     **Intel 18A / 18A-P / 14A / 3 / 4 `check`**; verify current libraries + PDK + revision +
+     access + NDA + license + shuttle + MPW + prototyping + packaging + test + shipping.
+     - **TSMC verified + reported `check`.** N3 offers **HD + HC + HPC** cell libraries that
+       can be mixed + matched; HPC cells target higher-frequency circuits; HD targets density;
+       HC balances density + speed; HPC adds optimized cells; **N2X** includes **ultra-high
+       performance standard cell** + **high-speed device** `reported`; **N3X** includes
+       **high-speed** + cell + device variants `check`; **N4X / N4P / N5P `check`**; **28nm
+       HPC / HPC+ / HP / HPL / HPM / LP / ULP** names `check`; **28HPC / 28HPC+**; **28LP**;
+       **28HP**; **28HPL**; **28HPM**; **N6e eHVT / cHVT / eLL_SRAM / ULL_SRAM `check`**;
+       **N12e eHVT / cHVT / LL_GPIO `check`**; verify exact vendor nomenclature not assume
+       HP=HPC=HPL=HPM or LP=ULP=ULL=ULV=HVT. Source `check TSMC current technology +
+       library brief + PDK + cell catalog + OIP + silicon proof + verification report`.
+     - **Intel verified + reported `check`.** **Intel 18A**; **Intel 18A-P**; **RibbonFET**;
+       **PowerVia**; **CFET `check`**; **CFET vs. GAA + FinFET**; **180 HP library**; **160
+       HD library**; `reported` Intel says expanded device + logic **Vt options**, **low-power
+       + standard + HP** devices, **Power Boost W3P**, **high-performance dual-contact**
+       option `check`; **Power Boost** for frequency-critical compute; **low-power + HP**;
+       **reduced-capacitance**; **mobility-enhanced**; **low-resistance contacts**;
+       **Intel 18A-P**; **intermediate Vt**; **tighter skew**; **Power Boost technology**;
+       **W3P**; **Intel 3 / Intel 4 / Intel 20A `check`**; don't claim unlisted `HP`, `LP`,
+       `HPL`, `ULP`, `ULV`, `HVT`, `LVT`, `RVT`, `SVT` flavors without current Intel library
+       documentation; verify **Intel Foundry Services** + **Intel Foundry** + current PDK +
+       library + silicon proof + customer reference + packaging + test + qualification.
+   - **Physical-design challenges.**
+     - **Thermal.** **Power density**; heat flux; hotspots; junction + die + case + package +
+       board + ambient temperature; **thermal resistance + impedance + conductivity + expansion**;
+       **thermal gradient**; **spatial + temporal**; **steady + transient**; **peak + average**;
+       **cooling**; heat sink; **liquid cooling**; **direct liquid**; **cold plate**; **immersion**;
+       **air**; **fans**; **heat pipes**; **vapor chamber**; **thermal interface material (TIM)**;
+       **packaging**; **BGA**; **flip-chip**; **microbumps**; **C4**; **TSV**; **interposer**;
+       **substrate**; **CTE mismatch**; **warpage**; **stress**; **thermal runaway**;
+       **temperature derating**; **clock + voltage + current**; **DVFS**; **throttling**;
+       **safe operating area**; **maximum junction**; **hot-spot mitigation**; **floorplanning**;
+       **power + clock + memory + tensor + accumulator + SerDes + HBM + chiplet + NIC + optical**
+       hotspots; thermal + **reliability + performance + Performance/Watt + Performance/Area +
+       perf/rack + cloud rack + cooling cost + checkpoint + recovery**; verify thermal maps +
+       simulation + measurement + sustained workloads + worst-case + checkpoint + restore +
+       accuracy + MTBF + RAS + aging + incident + replacement.
+     - **Power.** **Dynamic + static + leakage + short-circuit + subthreshold + gate + junction
+       + switching + internal + external**; **DVFS**; **Vmin**; **Vmax**; **Vdd scaling**;
+       **clock gating**; **power gating**; **retention**; **sleep + idle + active + peak +
+       average + sustained + checkpoint + recovery**; **power budget + TDP + TGP + rack kW +
+       PUE**; **Performance/Watt**; **Performance**; **Performance/Area**; **perf/$**;
+       **frequency + voltage + current + charge + capacitance**; `dI/dt`; `dV/dt`; **IR drop**;
+       **voltage droop**; **ground bounce**; **EM**; **electromigration**; **package inductance**;
+       **PDN**; **ESD**; **latch-up**; **power integrity**; **signal integrity**; **I/O power**;
+       **SerDes**; **memory + HBM + LPDDR + DDR + CXL + NIC + remote + pool**; verify actual
+       counters + telemetry + power meter + thermal + accuracy + reproducibility + cloud +
+       billing + cost + reliability + test + checkpoint + restore.
+     - **Density.** **Transistor density + logic density + chip density + cell density + track
+       height + cell height + CPP + metal pitch + area + floorplan + utilization + routability +
+       pin + bump + BGA + package + I/O density + power + thermal density + memory density +
+       bandwidth density + checkpoint + KV + model density `check`**; **density vs. performance
+       vs. Performance/Watt vs. Performance/Area vs. perf/$ vs. perf/rack**; shrink process
+       doesn't automatically shrink feature-rich die; **die area + package + wafer + NRE + mask
+       + yield + test + packaging + assembly + reliability + thermal + power + verification**
+       tradeoffs; **Performance/Area** explicitly for embedded; verify actual workload + accuracy
+       + latency + memory + numerical + checkpoint + software + compiler + runtime + cloud.
+     - **Reticle size + maximum die + package.** **Reticle field / reticle size / scanner shot
+       size / exposure field / printed field**; typical values only as `check` + vendor verified;
+       don't assume universal **26 mm × 33 mm**, **~850 mm²**, **~858 mm²**, or maximum die;
+       **printed vs. exposed**; **reticle stepping**; **field size + stepper + scanner + EUV +
+       lithography + NA + wavelength + illumination + OPC + source-mask + patterning + pitch**;
+       **maximum reticle-limited die**; **reticle-filler**; **dummy fill**; **non-rectangular**;
+       **die shaping**; **die + block**; **system-in-package**; **multi-die chiplets**; **MCM**;
+       **2.5D**; **3D**; **chiplet partitioning**; **memory + logic + I/O + SerDes + NIC +
+       accelerator + HBM + SRAM + cache + controller + NIC** splitting; **CPU/GPU/AI accelerator**
+       reticle-limited designs; **process shrink**; **die + package + KGD + test + reliability +
+       assembly + yield + packaging + co-packaged + optical + CPO + checkpoint + cloud + OCP**
+       constraints; **reticle limit is not inherently a performance + reliability + accuracy
+       failure**; verify per foundry + node + PDK + design rules + package + assembly + test +
+       OEM + shipping + production + volume + cost + schedule.
+   - **Manufacturing yield + process + test + reliability.** **Yield**; **gross + net + final +
+     assembly + tested + shipped + field + die + wafer + package + KGD + FT + WS + final test**;
+     **D0 defect density**; **killer + non-killer + random + systematic + patterned + clustered
+     + spatial + temporal defects**; **critical area + sensitivity + coverage + escape**;
+     **particle + contamination + lithography + etch + CMP + metal + via + contact + oxide +
+     implant + doping + pattern + alignment + overlay + focus + exposure + CD + SRAF + OPC +
+     process window + process variation + variability + mismatch**; **Poisson + Murphy + negative
+     binomial + clustering + seed + D0 + learning + ramp + maturity + excursion + scrap +
+     rework + recovery**; **PVT corners**; **FF + TT + SS + FS + SF**; **FFG + SSG**;
+     **RC extraction + parasitics + crosstalk + noise + IR + EM + timing + hold + setup +
+     slew + fanout + antenna + DRC + DFM + DFT + LVS + ERC + signoff + verification**;
+     **ATPG + scan + boundary scan + JTAG + BIST + MBIST + LBIST + scan compression + test
+     compression + redundancy + repair + spare + remapping + reconfiguration + test coverage +
+     test escape + DPM + KGD + marginality + stress + screen + burn-in + FT + WS + FAT**;
+     **reliability screens**; **process + product + package + field**; **HTOL**; **HAST**;
+     **AEC-Q100 `check`**; **ISO + automotive + medical + avionics + safety + SIL `check`**;
+     **TC**; **HC**; **ESD**; **latch-up**; **EM**; **stress migration**; **TDDB**; **BTI**;
+     **NBTI**; **PBTI**; **HCI**; **hot carrier**; **SRAM retention + read + write + Vmin +
+     aging + soft error + SER + SEU + SET + SDC + poison + Xid + MCE + CPER + RAS + ECC +
+     scrub + checkpoint + restore + replay + remapping + replacement + redundancy + spare +
+     FRU + RMA + field return + incident + errata + stepping + lot + wafer + marginality +
+     failure analysis**; **soft errors**; **transient faults**; **hard errors**; **stuck-at**;
+     **stuck-open**; **stuck-short**; **bridging**; **open**; **short**; **resistive**;
+     **wear-out**; **infant mortality**; **wear + retention + read-disturb + row hammer +
+     RAM + NAND + HBM + memory reliability `check`**; **MTBF + MTTF + MTTR + FIT + PPM +
+     DPPM + RMA + availability + serviceability + repair + replacement + recovery + checkpoint
+     + accuracy + reproducibility**; verify per cell + library + macro + package + process +
+     foundry + customer + independent test + shipping + cloud + on-prem + edge + automotive +
+     evidence + source + `unverified`.
+   - **Crosswalk.** `hwaccel/` + `tensorverify/` + `agentic-ecosystem/`; chiplets + multi-die;
+     page size + address translation; memory + CXL + NIC + optical + cloud; checkpoint +
+     restore + accuracy + verification; Master Logic-Cell + Physical-Design + Manufacturing +
+     Reliability Matrix; output **Logic cell + library + physical-design + yield + reliability
+     table** with cell type; variant; Vt; track; drive; speed; density; power; leakage;
+     thermal; package; reticle; process; PDK; foundry; vendor; source; shipping; verification;
+     `unverified`.
+17. **Analyze chiplets and multi-die designs.** Cover:
    - motivation: reticle limits; die size; yield; cost; heterogeneous integration; process
      mixing; IP reuse; memory attach; I/O attach; bandwidth density; power; thermal; scaling;
      multi-chip modules; MCM; 2.5D; 3D; 3.5D; Foveros; Foveros Direct; EMIB; CoWoS; CoWoS-S;
@@ -870,7 +1513,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      Foveros; Intel EMIB; Intel advanced packaging; AMD Infinity Fabric; NVIDIA NVLink;
      NVIDIA Blackwell technical brief; AMD CDNA3 / CDNA4 white papers; Google Ironwood
      dual-chiplet docs; `agentic-ecosystem/` rack + chiplet context.
-14. **Analyze RAS + memory failures + network link flapping + other hardware failure
+18. **Analyze RAS + memory failures + network link flapping + other hardware failure
     modes.** **RAS = Reliability, Availability, Serviceability.** Separate hardware fault
     detection + containment + recovery + diagnostics + redundancy + serviceability from
     software recovery; refer to **`hwaccel/` for the software side**, not as proof of
@@ -940,7 +1583,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      `aer-inject`; `einj`; `ipmi`; `ipmitool`; `BMC`; `redfish`; `OpenBMC`; `sysfs`;
      `/sys/devices/system/edac`; `/sys/kernel/debug`; `dmesg`; `journalctl`; `syslog`;
      `nvidia-smi`; `nvidia-smi -q -d ECC`; `nvidia-smi -q -d ROW_REMAPPER`;
-     `nvidia-smi -q -d PAGE_RETIREMENT`; `nvidia-smi -q -d MEMORY`; `nvidia-smi reset`;
+     `nvidia-smi -q -d PAGE_RETIREMENT`; `nvidia-smi -q -d MEMORY`; `nvidia-smi -r`;
      `nvidia-smi --gpu-reset`; `amd-smi`; `amd-smi ras`; `rocm-smi`; `rocm-smi --showras`;
      `rocm-smi --showecc`; `amdgpu`; `ras`; `dmidecode`; check exact current commands.
    - **Linux + hardware source checks.** Linux **RAS**; EDAC; `rasdaemon`; machine check;
@@ -1069,6 +1712,220 @@ program, or improve AI hardware, not merely recite marketing specs.
      **diagnostic port**; **JTAG**; **BMC**; **out-of-band**; **in-band**; **telemetry**;
      **monitoring**; **alerting**; **tracing**; **profiling**; **logs**; check security
      of logs + reset + diagnostics + recovery + access control.
+   - **Hardware failure + acceptance testing tools + acceptance testers.** Require explicit
+     listing + use cases + scope + failure modes + correctness + performance + reliability
+     + diagnostic + stress + acceptance + regression + regression test + repeatability +
+     checkpoint + restore + logs + source + current version + safety + permissions +
+     production vs. isolated test + non-destructive vs. destructive + `reported` /
+     `estimate` / `unverified`. **Distinguish** performance benchmarks from correctness
+     tests from hardware diagnostics from reliability stress tests from failure injection
+     from vendor acceptance tests; no single tool proves RAS. Do not run fault injection,
+     resets, memory tests, link tests, firmware updates, partition changes, or destructive
+     commands on shared / production / unrecoverable hardware. Check commands + syntax +
+     versions + driver + firmware + OS + cloud restrictions against current vendor docs;
+     don't claim tests were run unless they were actually run.
+     - **NVIDIA GPU + accelerator acceptance.** **`nvbandwidth`** —
+       <https://github.com/NVIDIA/nvbandwidth>; **verified current README**; `nvbandwidth
+       -l` lists testcases; `nvbandwidth -t host_to_device_memcpy_ce device_to_host_memcpy_ce`;
+       `nvbandwidth -p device_to_device`; `nvbandwidth --format json`; **copy-engine + SM +
+       TMA** testcases `check current list`; CPU→GPU (H2D), GPU→CPU (D2H), GPU→GPU,
+       peer-to-peer (P2P), CPU + GPU + HBM memory, per-direction + bidirectional;
+       output bandwidth matrix in GB/s; **memory latency + device-to-device latency**;
+       testcases `host_device_latency_sm`, `device_to_device_latency_sm`,
+       `device_to_device_latency_tma`; options `-i` test samples, `-b` buffer MiB, `-H`
+       huge pages, `-s` / `--skipVerification`, `-d` disable affinity, `-m`, `-F`, `-P`,
+       `--pair`, `--version`, `-v`, `-h` `check current version`; **data verification
+       unless explicitly skipped**; limited-link CPU-device + device-device bandwidth
+       diagnosis; compare per-direction + bidirectional + copy method + message size +
+       NVLink / NVLink-C2C / NVSwitch + PCIe + GPU architecture + topology + NUMA +
+       affinity; check NIC + storage + other busy traffic separately; **huge-page page-size
+       interaction**; check **Confidential Computing latency invalidity**; **performance
+       test, not automatically full hardware-failure test**.
+       **NCCL Tests** — <https://github.com/NVIDIA/nccl-tests>; verified test binaries
+       `all_reduce_perf`; `all_gather_perf`; `reduce_scatter_perf`; `alltoall_perf`;
+       `alltoallv_perf`; `broadcast_perf`; `reduce_perf`; `gather_perf`; `scatter_perf`;
+       `sendrecv_perf`; `hypercube_perf`; `comm_ops_perf`; MPI variants incl.
+       `all_reduce_perf_mpi` `check build MPI=1`; collective **correctness + performance**;
+       `-c N` check output correctness on N iterations; `-d nccltype/all`; `-b min`;
+       `-e max`; `-i stepbytes`; `-f factor`; `-n iters`; `-w warmup`; `-m aggregation`;
+       `-t threads`; `-g GPUs-per-thread`; `-a average`; `-o op`; `-r root`; `-C`
+       report CPU time not latency; `-R local_register`; `-G CUDA-graph`; `-M memory`;
+       `-S timestamps`; `-U tuning`; `-V device_cta_count`; `-z blocking`; `-N run_cycles`;
+       `-I per-iteration`; `-K skip`; `-J JSON`; `-T timeout`; `-u unalign`; `-p`; `-D`;
+       `-H`; verify current `--help` output; `NCCL_DEBUG=INFO`; `NCCL_DEBUG_SUBSYS`;
+       `NCCL_DEBUG_FILE`; `NCCL_TOPO_DUMP_FILE`; `NCCL_GRAPH_DUMP_FILE`; `NCCL_ALGO`;
+       `NCCL_PROTO`; `NCCL_IB_HCA`; `NCCL_SOCKET_IFNAME`; `NCCL_P2P_LEVEL`;
+       `NCCL_NET_GDR_LEVEL`; `NCCL_NVLS_ENABLE`; `NCCL_IB_DISABLE`; `NCCL_SHM_DISABLE`;
+       check hangs, timeouts, mismatches, retransmission, congestion, topology, Xid, poison,
+       checkpoint restart; check NIC + NVLink + NVSwitch + GPU + CPU + NUMA + rail +
+       scale-up + scale-out; **collective test, not full memory scrub / optical FEC /
+       thermal / packaging test**.
+       **DCGM** — <https://github.com/NVIDIA/dcgm>; NVIDIA Data Center GPU Manager;
+       **`dcgmi`**; `dcgmi diag`; `dcgmi health`; `dcgmi stats`; `dcgmi discovery`;
+       `dcgmi nvlink`; `dcgmi policy`; `dcgmi test`; `dcgmi group`; `dcgmi fieldgroup`;
+       `dcgmi dmon`; `dcgmi stats`; `dcgmi modules`; `dcgmi profile`; `dcgmi introspect`;
+       `dcgmi config`; `dcgmi set`; `dcgmi test`; **diagnostic run selection** `1`, `2`,
+       `3`, `4`, `short`, `medium`, `long`, `x`, `all`, `quick` `check mapping`;
+       **verified named testcases** incl. `pcie`; `memory`; `memory_bandwidth`; `nvbandwidth`;
+       `targeted_power`; `targeted_stress`; `memtest`; `pulse`; `diagnostic`; check current
+       names + levels; diagnostic reference — <https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html>;
+       diagnostic checks; memory; PCIe; NVLink; SM; thermal; power; NVDEC; NVJPEG;
+       `nvidia-smi`; **nvidia-smi + NVML**; `nvidia-smi -q`; `nvidia-smi -q -d ECC`;
+       `nvidia-smi -q -d ROW_REMAPPER`; `nvidia-smi -q -d PAGE_RETIREMENT`;
+       `nvidia-smi -q -d MEMORY`; `nvidia-smi -q -d POWER`; `nvidia-smi -q -d TEMPERATURE`;
+       `nvidia-smi -q -d CLOCK`; `nvidia-smi -q -d PERFORMANCE`; `nvidia-smi topo -m`; `nvidia-smi nvlink`; `nvidia-smi nvlink -s`;
+       `nvidia-smi nvlink -e`; `nvidia-smi nvlink -c`; `nvidia-smi dmon`;
+       `nvidia-smi pmon`; `nvidia-smi -l`; `nvidia-smi -L`; Xid; **Xid errors**;
+       `dmesg`; `journalctl`; `nvidia-smi --gpu-reset` `dangerous`; check driver version +
+       `nvidia-driver`; `nvidia-persistenced`;
+       **NVIDIA Fabric Manager**; `nvidia-fabricmanager`; `nv-fabricmanager`;
+       **NVIDIA GPU Operator** health checks; **DCGM exporter**; **Prometheus**;
+       **Grafana**; check logs + RMA + replacement + FRU + memory + PCIe + NVLink +
+       optical + power + cooling + thermal + reliability + replay + checkpoint.
+       **GPU Burn** — <https://github.com/wilicc/gpu-burn>; compute + thermal +
+       correctness + stress + soak + throttling + memory `check`; **GPU burn-in**; check
+       safe temperature + power + cooling; compare output + accuracy + clocks + power +
+       thermal + Xid + ECC + reset; **not full acceptance**. **CUDA sanitizer**;
+       **compute-sanitizer**; `memcheck`; `racecheck`; `synccheck`; `initcheck`;
+       `compute-sanitizer --tool memcheck`; `compute-sanitizer --tool racecheck`;
+       `compute-sanitizer --tool synccheck`; `compute-sanitizer --tool initcheck`;
+       **CUDA memcheck**; **CUDA racecheck**; **CUDA synccheck**; **CUDA initcheck**;
+       check software correctness not hardware ECC. **CUDA sample tests**; **GPU memory
+       test**; **memtest** `check`; **DGX acceptance testing** `check`; **NVIDIA system
+       acceptance** `check`; **NVIDIA AI Enterprise** `check`; **OCP** `check`;
+       **OEM diagnostic suites**; **Supermicro**; **Dell**; **HPE**; **Lenovo**;
+       **Quanta**; **Cisco**; **Inspur**; **OCP-Diag** `check`.
+     - **AMD accelerator acceptance.** **ROCm Validation Suite (RVS)** —
+       <https://github.com/ROCm/ROCmValidationSuite>; `rvs`; **current verified modules**:
+       `gpup`; `peqt`; `rcqt`; `gst`; `pbqt`; `pebb`; `iet`; `mem`; `babel`; `tst`;
+       `pulse`; check installed `rvs --help` + `.rvsmodules.config` + current release;
+       `gpup` GPU properties; `peqt` PCIe qualification; `rcqt` ROCm configuration;
+       `gst` GEMM stress; `pbqt` peer-to-peer; `pebb` PCIe bandwidth; `iet` power;
+       `mem` GPU memory; `babel` BabelStream; `tst` test; `pulse` `check`; **XGMI /
+       Infinity Fabric** testing `check PBQT / Babel / TransferBench current config`;
+       **rocm_bandwidth_test** — <https://github.com/ROCm/rocm_bandwidth_test>;
+       **RDC** ROCm Data Center tool — <https://github.com/ROCm/rdc>; `rdc`;
+       **amd-smi**; **rocm-smi**; `amd-smi ras`; `amd-smi diag`; `amd-smi health` `check`;
+       `amd-smi metric`; `amd-smi list`; `amd-smi partition`; `amd-smi topology`;
+       `rocm-smi --showecc`; `rocm-smi --showras`; `rocm-smi --showclocks`;
+       `rocm-smi --showtemp`; `rocm-smi --showpower`; `rocm-smi --shownvlink` `check`;
+       `rocminfo`; `rocm-bandwidth-test`; `rocm-bandwidth-test` alias `check`;
+       **RCCL tests** — <https://github.com/ROCm/rccl-tests>; `all_reduce_perf`;
+       `all_gather_perf`; `reduce_scatter_perf`; `alltoall_perf`; `broadcast_perf`;
+       `sendrecv_perf`; check correctness + performance + hangs + link + XGMI +
+       Infinity Fabric + NIC + NUMA + XCD / AID + NPS + SPX / DPX / CPX / QPX +
+       checkpoint; **HPL**; **HPL-MxP**; **HPCG**; **DGEMM**; **STREAM**; **AMD Instinct
+       acceptance** `check`; **ROCm reliability** `check`.
+     - **Intel + other accelerator acceptance.** **Intel Gaudi `hl_qual`**; **Habana
+       Labs Qualification Tool**; Gaudi Qualification Library —
+       <https://docs.habana.ai/en/latest/Management_and_Monitoring/Qualification_Library/index.html>;
+       `hl_qual`; `hl-smi`; `hl-smi -q` `check`; **Gaudi diagnostics**; HCCL tests;
+       **Intel Gaudi software**; **Gaudi memory**; **Gaudi NIC**; check current names +
+       version. **Intel XPU / GPU**; `xpu-smi`; `xpumcli`; `xpu-smi diag`;
+       `xpu-smi test` `check`; `sycl-ls`; `clinfo`; `vulkaninfo`; `intel_gpu_top`;
+       **IGT GPU Tools**; **Intel Cluster Checker**; **Intel Memory Latency Checker**
+       `mlc`; **Intel VTune**; check. **Arm**; **Qualcomm**; **Apple**; **FPGA**;
+       **Cerebras**; **Groq**; **SambaNova**; **Tenstorrent** `tt`; **TT-Metalium**
+       tests; `tt-smi` `check`; **Graphcore** `gc`; **IPU diagnostics**; check vendor
+       acceptance suites + vendor manuals + Hot Chips + RMA + OCP.
+     - **CPU + memory acceptance.** **memtest86**; **memtest86+**; **memtester**;
+       **stressapptest**; **stress-ng**; **sysbench**; **Prime95**; **Linux `memtest`
+       boot**; **AMD μProf**; **Intel Memory Latency Checker `mlc`**; **STREAM**;
+       **Linux `perf`**; **`numactl`**; **`hwloc`**; **`numastat`**; **`numactl -H`**;
+       **Linux RAS**; **`rasdaemon`**; **`mcelog`**; **`edac`**; **`EDAC`**; **CPER**;
+       **APEI**; **IPMI**; `ipmitool`; **BMC**; **OpenBMC**; **Redfish**; **`dmidecode`**;
+       `dmesg`; `journalctl`; `syslog`; **page retire**; **memory scrub**; **memory
+       test**; **checkpoint + restore**; **multi-socket**; **NUMA**; **hugepages**;
+       **CXL**; **memory pool**; check accuracy + retention + read / write + address
+       sweep + pattern + temperature + NUMA + contamination + silent corruption. **Memory
+       failure vs. CPU failure vs. NUMA failure vs. packaging failure** separate.
+       **Storage**; `fio` + `fio --verify`; `badblocks`; `smartctl`; `nvme`;
+       `nvme self-test`; `nvme smart-log`; `nvme-cli`; `nvme sanitize` `dangerous`;
+       `SMART`; `f3`; `memtester`; `stressapptest`; checkpoint; restore; check storage
+       vs. memory; don't destroy data.
+     - **NIC + network + fabric acceptance.** **`perftest`**; `ib_write_bw`; `ib_read_bw`;
+       `ib_send_bw`; `ib_send_lat`; `ib_write_lat`; `ib_read_lat`; `ib_atomic_bw`;
+       `ib_atomic_lat`; **`rping`**; `fi_pingpong`; `fi_info`; `fi_rdm_pingpong`
+       `check`; **`rdma`**; `rdma link`; `rdma dev`; `ibv_devinfo`; `ibstat`;
+       `iblinkinfo`; `ibnetdiscover`; `ibqueryerrors`; `ibping`; `ibsysstat`;
+       `ibdiagnet`; `ibdiag`; `ibdiagpath`; `ibcheck*`; `perfquery`; `ibdiagnet`;
+       `mlnx_perf`; `mst`; `mstflint`; `mlxconfig`; `mlxfwmanager`; `mlxlink`;
+       `mlxdump`; `mlxcables`; `mlxreg`; **DOCA**; `doca`; `doca_bench` `check`;
+       **RDMA Core**; `libibverbs`; `librdmacm`; `libfabric`; `UCX`; `ucx_perftest`;
+       **MPI**; `mpi`; **OSU Micro-Benchmarks** — <https://mvapich.cse.ohio-state.edu/benchmarks/>;
+       `osu_latency`; `osu_bw`; `osu_bibw`; `osu_message_rate`; `osu_mbw_mr`;
+       `osu_multi_lat`; `osu_multi_bw`; `osu_allreduce`; `osu_alltoall`; `osu_allgather`;
+       `osu_bcast`; `osu_reduce`; `osu_reduce_scatter`; `osu_barrier`; `osu_gather`;
+       `osu_scatter`; `osu_get_bw`; `osu_put_bw`; `osu_get_lat`; `osu_put_lat`;
+       `osu_acc_lat`; `osu_get_acc_lat` `check`; **Intel MPI Benchmarks** `IMB`;
+       **`iperf3`**; `iperf`; `netperf`; `sockperf`; `ping`; `mtr`; `traceroute`;
+       `tcpdump`; `tshark`; `nstat`; `sar`; `ifstat`; `ss`; `netstat`; `dropwatch`;
+       `ethtool`; `ethtool -S`; `ethtool -t <if> online`; `ethtool -t <if> offline`
+       `check disruptive`; `ethtool -m`; `ethtool -e`; `ethtool -d`; `ethtool --show-fec`;
+       `ethtool --set-fec` `check`; `ethtool --identify`; `ip -s link`; `ip monitor`;
+       **Ethernet self-test**; **PRBS**; **BERT**; **FEC**; **pre-FEC BER**; **post-FEC
+       BER**; **FEC stress**; **CRC**; **FCS**; **symbol error**; **lane error**;
+       **LOS**; **LOL**; **FEC exhausted**; **FEC correction**; **eye scan**; **OTDR**;
+       **optical power**; **optical telemetry**; **CPO telemetry**; **cable pull**
+       `safe only`; **link flap test** `safe only`; **transceiver test**; **fabric
+       manager**; **subnet manager**; **OpenSM** `check`; **InfiniBand fabric
+       validation**; **fabric diagnostics**; **CXL**; **PCIe**; **PCIe AER**; **Linux
+       PCIe**; `aer-inject` `dangerous`; `einj` `dangerous`. Check **packet loss**;
+       **packet reorder**; **packet duplication**; **packet corruption**; **retransmission**;
+       **timeout**; **congestion**; **PFC**; **ECN**; **DCQCN**; **adaptive routing**;
+       **packet spraying**; **multi-rail**; **multi-plane**; **QoS**; **fairness**;
+       **ordering**; **exactly-once**; **accuracy**; **hangs**; **RDMA reliable
+       connection recovery**; **NCCL recovery**; **checkpoint restart**; check cloud
+       networking + NIC + DPU + NIC + switch + optical + link + FEC + telemetry +
+       reliability + serviceability + replacement + RMA + source. **Link flapping +
+       network link flapping + other hardware failure modes** map here + RAS.
+     - **CXL + memory-pool acceptance.** `cxl`; `cxl list`; `cxl create-region`;
+       `cxl destroy-region` `check`; `cxl enable-region`; `cxl disable-region`;
+       `ndctl`; `daxctl`; `memkind`; `fio`; `memtest`; `numactl`; `hwloc`;
+       `numa_balancing`; `migrate_pages`; `move_pages`; `rasdaemon`; PCIe AER; CXL RAS;
+       `malloc`; `mmap`; `DAX`; `memory hot-add`; `memory hot-remove`; `memory hotplug`;
+       **CXL memory test**; **CXL pooled memory test**; **multi-host**; **fault
+       isolation**; checkpoint; restore; accuracy; capacity + bandwidth + latency +
+       NUMA + retention + ECC + poison + revocation + key + security + confidentiality;
+       check vendor + current CXL revision + Linux + cloud. **Memory extension** +
+       **memory pools** + **memory disaggregation** testing maps here + page-size +
+       migration + coherence + link bandwidth.
+     - **RAS + reliability + availability + serviceability acceptance.** Run **burn-in**;
+       **soak test**; **stress test**; **stress-ng**; **stressapptest**; **GPU Burn**;
+       **HPL**; **NCCL**; **nvbandwidth**; **network stress**; **memory stress**;
+       **thermal**; **power**; **aging**; **retention**; **read / write**; **scrub**;
+       **ECC injection** `safe`; **uncorrectable ECC injection** `safe`; **poison
+       injection** `safe`; **memory address injection** `safe`; **aer-inject** `safe
+       isolated`; **einj** `safe isolated`; **Xid injection** `check`; **GPU reset**
+       `safe`; **GPU hang test** `safe`; **kernel timeout**; **checkpoint kill**;
+       **checkpoint restore**; **checkpoint corruption**; **restore kill**; **process
+       kill**; **node kill** `safe`; **NIC reset** `safe`; **switch port reset** `safe`;
+       **cable pull** `safe`; **transceiver pull** `safe`; **link flap injection** `safe`;
+       **lane drop** `safe`; **FEC stress**; **packet loss**; **packet reorder**;
+       **packet duplication**; **packet corruption**; **power event** `safe`; **thermal
+       event** `safe`; **fault injection**; **RAS tests**; **RMA test**; check corrected
+       vs. uncorrectable; recover vs. fail; accuracy after recovery; checkpoint validity;
+       **checkpoint restore testing**; **checkpoint restore accuracy**; **checkpoint
+       integrity**; **checkpoint replication**; **checkpoint recovery**; **failover**;
+       **failback**; **re-attestation**; **scrub**; **secure erase**; **replacement**;
+       **FRU**; **field replacement**; check logs + telemetry + CPER + Xid + ECC +
+       silent data corruption + silent numerical error + memory ordering + coherence +
+       checkpoint consistency.
+     - **Cloud + OEM + OCP + vendor acceptance.** **AWS** GPU / NIC / Trainium /
+       EFA / NCCL checks; `nccl-tests`; `rccl-tests`; `efa` `check`; `aws` checks;
+       **Azure** GPU + ND + Confidential + InfiniBand + EFA equivalent `check`;
+       **Google Cloud** GPU quick starts + TPU checks; **Oracle Cloud Infrastructure
+       GPU Quick Starts** — verified `docs.oracle.com` link; includes hardware
+       configuration + OS + drivers + verification + benchmarks + health + issue
+       diagnosis + approved images + Kubernetes + advanced configurations; **IBM**
+       acceptance; **NVIDIA DGX** acceptance; **NVIDIA AI Enterprise**; **AMD Instinct
+       Customer Acceptance** verified `instinct.docs.amd.com`; **Intel Gaudi** `hl_qual`;
+       **Supermicro**; **Dell**; **HPE**; **Lenovo**; **Quanta**; **Cisco**;
+       **Broadcom**; **Marvell**; **Arista**; **NVIDIA Spectrum**; **Corning**;
+       **OCP** Open Compute Project acceptance + hardware validation; **OCP-Diag**
+       `check`; **JEDEC**; **PCI-SIG**; **CXL Consortium**; **InfiniBand Trade
+       Association**; **Ethernet Alliance**; **Ultra Ethernet Consortium**; **MLPerf** /
+       **MLCommons** `check not hardware fault test`; **OEM diagnostic tools** `check`.
    - **Failure semantic tests.** Corrected ECC injection; uncorrectable ECC injection;
      memory address injection; poison injection; packet drop injection; packet reorder;
      packet duplication; packet corruption; link flap injection; lane drop; FEC stress;
@@ -1083,7 +1940,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      failure rate; checkpoint overhead; recovery time; restore time; re-execution time;
      data loss; accuracy loss; tail latency; p99; **perf**; **perf/W**; **perf/area**;
      **perf/$**; perf/TCO; reliability per cost; reliability per watt; check tradeoffs.
-15. **Analyze security, trusted computing, confidentiality, and integrity.** Cover hardware
+19. **Analyze security, trusted computing, confidentiality, and integrity.** Cover hardware
    + firmware + software roots of trust; what hardware provides; what software must enforce;
    what confidentiality / integrity / authenticity / attestation / isolation guarantees are
    claimed; what is inside vs. outside the trusted computing base; threat model; adversary;
@@ -1245,7 +2102,237 @@ program, or improve AI hardware, not merely recite marketing specs.
      cloud; on-prem; edge; shipping vs. preview vs. planned vs. `unverified`; actual
      adoption issues + named customer reports `reported`; refer to **Major cloud provider
      adoption + roadmap** + **Adoption issue log**.
-16. **Derive software implications for every hardware design.** Do not stop at hardware
+20. **Analyze hardware + software performance counters + profiling instrumentation.** Require
+   explicit discussion for every CPU, GPU, accelerator, systolic, tensor-core, dataflow,
+   in-memory, PIM / PNM, analog, 1-bit, ternary, FP4 / FP8 / low-precision, NIC, SmartNIC,
+   DPU, switch, CPO / optical, fabric, memory-controller, SRAM / DRAM / LPDDR / HBM /
+   NVMe / Flash, CXL, memory-pool, chiplet, multi-die, NUMA, embedded, edge, cloud,
+   on-prem, datacenter, multi-tenant, checkpoint, restore, KV, prefill / decode, training,
+   inference, retrieval, RAG, MoE, agentic, CPU-device, device-device, link, power,
+   thermal, RAS, reliability, security, hardware-failure + acceptance testing design.
+   **Discussion + master comparison**, not just lists.
+   - **Counter taxonomy.** **Hardware performance counters**; architectural + micro-
+     architectural; **PMU**; per-core + uncore; **performance monitoring unit**; event
+     count + cycle + instruction + request + completion + occupancy + stall + sample +
+     trace + telemetry + log + RAS + ECC + error + power + thermal + frequency + current +
+     voltage + temperature + memory + link + network + cache + TLB + page + migration +
+     checkpoint + restore + accuracy + numerical + reliability + security + scheduling;
+     **event**; event name + alias + event code + event encoding + `umask` + `cmask` +
+     `edge` + `invert` + `any` + filter + extension + event scheduling + event groups +
+     event leader + pinned + exclusive + shared + per-process + per-CPU + per-thread +
+     per-die + per-chiplet + per-NUMA + per-device + per-MIG + per-SR-IOV + per-tenant;
+     **hardware vs. software events**; OS + kernel + runtime + driver + framework + app +
+     instrumentation + `bpftrace` + eBPF + `ftrace` + `tracefs` + `sysfs` + `debugfs` +
+     `NVTX` + `CUPTI` + `ROCm` + `OpenTelemetry` + `Prometheus` + logs `separate`;
+     **event counts vs. derived metrics**; **aggregate vs. per-event**; **sampled vs.
+     counted**; **traced vs. timed**; **reported vs. estimate vs. unverified**.
+   - **Units + scope + formula + attribution.** Instructions retired vs. instructions issued;
+     `IPC`; `CPI`; `MIPS`; cycles; seconds; nanoseconds; microseconds; milliseconds;
+     bytes; bytes/sec; packets; packets/sec; operations; operations/sec; FLOPS; TFLOPS;
+     FP4 / FP8 / FP16 / BF16 / TF32 / FP32 / FP64; tensor-core + MMA + matrix utilization;
+     `occupancy`; `warp`; `wave`; `SM`; `CU`; `XCD`; `AID`; `SIMD`; `VALU`; `MFMA`;
+     `L1`; `L2`; `LLC`; `L3`; cache hit / miss + hit rate + miss rate + `MPKI`; `RFO`;
+     read-for-ownership; invalidation; eviction; replacement; `dTLB`; `iTLB`; `TLB`;
+     page fault; page-table walk; page divergence; page migration; NUMA local + remote;
+     memory read + write + refresh + row + bank + channel + rank + stack + die + chiplet +
+     controller + queue + retry + scrub + ECC + poison + remapping + failure; PCIe;
+     NVLink; NVLink-C2C; CXL; UCIe; Infinity Fabric; XGMI; Ethernet; InfiniBand; RoCE;
+     Ultra Ethernet; NIC; DPU; switch; FEC; CRC; symbol + lane + discard + drop + loss +
+     error + retry + retransmission + recovery + congestion + PFC + ECN + pause + QoS +
+     out-of-order + duplicate + timeout + link + transceiver + optical + CPO + flapping;
+     `ethtool`; `ip -s`; `nstat`; `ifstat`; `sar`; `dropwatch`; `perfquery`; `ibdiag*`;
+     `rdma`; `mlnx_perf`; `DOCA`; `DCGM`; `nvidia-smi`; `ROCm` `check`; power + energy +
+     joules + watts + temperature + throttling + thermal + idle + active + sleep + peak +
+     sustained + checkpoint + recovery; `Performance`; `Performance/Watt`;
+     `Performance/Area`; perf/$; perf/rack; perf/die; accuracy; reproducibility; latency;
+     p50 / p95 / p99; throughput; straggler + imbalance + hotspot + stall + inefficiency;
+     `roofline`; **arithmetic intensity**; memory + compute + network + I/O + checkpoint +
+     retrieval + KV + expert + tensor + collective + prefill / decode + agentic boundary;
+     **derived metric source + numerator + denominator + sampling window + alignment +
+     aggregation + correlation + timestamp + clock + wall-clock + CPU + GPU + device +
+     process + thread + stream + kernel + range + rank + node + die + chiplet + tenant +
+     source + evidence**; don't divide incompatible scope + window + units + event domains.
+   - **Counter availability + correctness + reliability + safety.** Check hardware + OS +
+     kernel + driver + firmware + microcode + BIOS + vendor + silicon revision + process +
+     SKU + cloud + VM + container + MIG + SR-IOV + vGPU + multi-tenant + partition +
+     NPS + SPX / DPX / CPX / QPX + cgroup + namespace + Kubernetes + scheduler + quota +
+     `CAP_PERFMON`; `CAP_SYS_ADMIN`; `kernel.perf_event_paranoid`; `kernel.nmi_watchdog`;
+     `perf_event_open`; `RDPMC`; `MSR`; `msr-safe`; `/proc`; `/sys`; `sysfs`; `tracefs`;
+     `debugfs`; privilege + permissions + restriction + security + multi-tenant + data +
+     profiling + logs + key + secret + checkpoint + contamination; **check whether counters
+     are unsupported**; `not supported`; `unknown`; `not counted`; `not available`; `0`;
+     `NaN`; `-1`; `N/A`; `unknown event`; `event alias`; `event name changed`; `firmware
+     update`; `silicon stepping`; **event legality + event compatibility + event sharing +
+     pinning + multiplexing + scaling + rounding + overflow + wrap + reset + clear + read +
+     snapshot + synchronization + atomicity + snapshot + start + stop + flush + epoch +
+     timestamp + clock + frequency + DVFS + power + thermal + idle + noise + skew + jitter
+     + prefetch + caching + replay + retransmission + reset + warmup + steady-state +
+     repeated runs + confidence + reproducibility + accuracy + checkpoint + restore +
+     silent numerical error + silent hardware corruption + security + reliability +
+     profiling perturbation**; no claim test was run unless it was actually run; `check
+     current vendor event list + formula + guide + version + errata + examples + source`.
+     Performance counters **measure**, not by themselves prove **hardware correctness**;
+     use **acceptance testing + verification + tensorverify + RAS + diagnostic + stress +
+     checkpoint accuracy + silent-corruption** separately. `nvbandwidth`, NCCL Tests,
+     DCGM, `hl_qual`, ROCm Validation Suite, `memtest`, `fio`, `perftest`, `ibdiagnet`,
+     `ethtool`, `nvidia-smi`, `rocm-smi`, `amd-smi`, `rdc`, `hwaccel/`, `tensorverify/`.
+   - **Multiplexing + sampling + profiling modes.** Limited physical counters; event
+     multiplexing; `time_running`; `time_enabled`; scaled counts; percentage run; `NOT
+     COUNTED`; event-group atomic reads; event scheduling; counter sharing; per-core +
+     uncore + per-GPU + per-chiplet + per-memory + per-NIC + per-cloud partition;
+     sampling period + frequency + trigger + event + instruction + cycle + PC + address +
+     memory + latency + cache + branch + `PEBS`; **IBS**; **SPE**; **Arm SPE**; **ETM**;
+     **LBR**; **LBS**; **BTS**; **BRBE**; **PC sampling**; instruction sampling; warp
+     sampling; **Nsight Compute replay**; kernel replay + kernel-profile replay +
+     application replay + hardware replay + **CPU replay** + **GPU replay**; **CUPTI PC
+     Sampling**; **CUPTI Profiler API**; **CUPTI Range Profiler**; **ROCm PC sampling**;
+     **SQTT**; **RGP**; **GPUView** `check`; instrumentation + ranges + markers +
+     `NVTX`; `ROCTX`; **ITT**; `SYCL` + `SYCL profiler` `check`; **XLA** + TensorBoard +
+     XProf + TPU profiler `check`; **Neuron** + Neuron profiler + Neuron monitor +
+     Neuron top `check`; **NKI** `check`; **TT** + TT-Metalium + Tracy + Watcher `check`;
+     **Graphcore PopVision** `check`; **Gaudi `hl_qual` + profiler `check`**; **FPGA**
+     cycle + resource + bandwidth + AXI + PCIe + timing + place + route + simulation +
+     hardware emulation `check`. Check profiling **overhead**; perturbation; cache + TLB +
+     clock + power + thermal + scheduling + synchronization + concurrency + accuracy +
+     reproducibility + event + memory + checkpoint + restore + cloud + cost + source +
+     **Performance/Watt** + **Performance/Area** + perf/$ + `reported` / `estimate` /
+     `unverified`.
+   - **Software + system implications.** Required for `hwaccel/`; `tensorverify/`;
+     `agentic-ecosystem/`; kernels; GEMM + MMA + tensor + vector + sparse + quantized +
+     1-bit + ternary + in-memory + analog + systolic + dataflow + KV + checkpoint + restore;
+     CPU + GPU + NIC + NUMA + chiplet + multi-die + CXL + memory-pool + cloud + embedded;
+     driver; kernel; compiler; ISA; layout; numerics; accuracy + tolerance + reproducibility;
+     memory; page size + large pages + TLB + address translation + page migration +
+     fragmentation + coherence + memory ordering + data exclusivity + atomic + race +
+     cache + scratchpad + DMA + zero-copy + pinned + registered + unified + peer + remote +
+     prefetch + eviction + flush + invalidate + fence + checkpoint + restore; communication;
+     NCCL + RCCL + MPI + RDMA + UCX + GPUDirect + NIC + collective + MoE + retrieval +
+     agentic + KV + scheduling + batching + async + stream + queue + prefill / decode +
+     multi-tenant + MIG + SR-IOV + cloud + container + VM + orchestration + DVFS + power +
+     thermal + RAS + reliability + security + failure + recovery + reset + checkpoint +
+     restore + checkpoint validation + accuracy + verification; output **source + findings +
+     hwaccel findings + tensorverify + agentic-ecosystem**.
+   - **Practical tools + verification.**
+     - **CPU + Linux.** `perf`; `perf list`; `perf stat`; `perf record`; `perf report`;
+       `perf top`; `perf annotate`; `perf mem`; `perf c2c`; `perf kmem`; `perf lock`;
+       `perf sched`; `perf trace`; `perf probe`; `perf script`; `perf inject`; `perf diff`;
+       `perf bench`; `perf test`; `perf_event_open`; **PAPI**; `papi_avail`; `papi_native_avail`;
+       `papi_component_avail`; `papi_command_line`; `papi_cost`; **LIKWID**; `likwid-perfctr`;
+       `likwid-topology`; `likwid-powermeter`; **Intel VTune**; `vtune`; **AMD μProf**;
+       `AMDuProf`; **Arm Streamline**; **Perfetto**; **Sysprof**; **OProfile**; **gprof**;
+       **Valgrind Callgrind**; `mpstat`; `pidstat`; `iostat`; `vmstat`; `numastat`; `sar`;
+       `numactl`; `hwloc`; `strace`; `ltrace`; `strace`; `bpftrace`; `bcc`; `ftrace`;
+       `trace-cmd`; **Apple Instruments**; **Windows Performance Toolkit**; check vendor +
+       event + version + permissions + cloud + container + accuracy + overhead. Common CPU
+       events `instructions`; `cycles`; `branches`; `branch-misses`; `cache-references`;
+       `cache-misses`; `L1-dcache-loads`; `L1-dcache-load-misses`; `LLC-loads`;
+       `LLC-load-misses`; `dTLB-loads`; `dTLB-load-misses`; `iTLB-loads`; `iTLB-load-misses`;
+       `page-faults`; `minor-faults`; `major-faults`; `context-switches`; `cpu-migrations`;
+       `stalled-cycles-frontend`; `stalled-cycles-backend`; **TopDown**; **Retiring**;
+       **Frontend**; **Backend**; **Bad Speculation**; **Fetch**; **Decode**; **Execution**;
+       `cycles` + `instructions` `check`; don't assume every alias is supported.
+     - **NVIDIA GPU.** **Nsight Compute** `ncu`; `ncu-cli`; `nv-nsight-cu-cli`; `ncu
+       --query-metrics`; `ncu --list-metrics`; `ncu --list-sets`; `ncu --list-sections`;
+       `ncu --set`; `ncu --section`; `ncu --metrics`; `ncu --kernel-name`; `ncu
+       --launch-skip`; `ncu --launch-count`; `ncu --replay-mode`; `ncu --cache-control`;
+       `ncu --clock-control`; `ncu --export`; `ncu --import`; `ncu --csv`; `ncu
+       --target-processes`; `ncu --check-exit-code`; `ncu --force-overwrite`; **metric
+       names + sections + sets + replay + event `check`**; **Nsight Systems** `nsys`;
+       `nsys profile`; `nsys stats`; `nsys recipe`; `nsys sessions`; `nvidia-smi`;
+       `nvidia-smi dmon`; `nvidia-smi -q`; `nvidia-smi pmon`; `nvidia-smi topo -m`;
+       `nvidia-smi nvlink -s`; `nvidia-smi nvlink -e`; `nvidia-smi nvlink -c`; `nvidia-smi
+       -q -d ECC`; `nvidia-smi -q -d ROW_REMAPPER`; `nvidia-smi -q -d POWER`; `nvidia-smi
+       -q -d TEMPERATURE`; `nvidia-smi -q -d PERFORMANCE`; **CUPTI**; **NVTX**; **DCGM**;
+       `dcgmi`; `dcgmi diag`; `dcgmi health`; `dcgmi stats`; `dcgmi nvlink`;
+       **DCGM exporter**; `nvidia-driver`; NVIDIA **Fabric Manager**; Xid + NVLink + PCIe +
+       ECC + power + thermal + memory + Fabric + reset + recovery + checkpoint `check`;
+       **nvbandwidth** + NCCL test output can complement profiling, not replace it; MIG +
+       SR-IOV + cloud restrictions + current **Profiling Guide** + **Nsight Compute CLI** +
+       **CUPTI** + **NVTX** + **DCGM** + vendor errata.
+     - **AMD accelerator.** **ROCm Profiler** `rocprof`; `rocprofv3`; `rocprofiler`;
+       **ROCm Profiler SDK** `rocprofiler-sdk`; `rocprofiler-register`; **ROCTracer**;
+       **ROCm Compute Profiler** `omniperf` `check`; **ROCm Compute Profiler** `rocprof-compute`
+       `check`; **ROCm Systems Profiler** `omnitrace` `check`; **ROCm Systems Profiler**
+       `rocprof-sys` `check`; **Radeon GPU Profiler (RGP)**; **GPUView**; `rocprofv3
+       --list-avail`; `rocprofv3 --stats`; `rocprofv3 -i`; `rocprofv3 -o`; `rocprofv3 -c`;
+       `rocprofv3 --kernel`; `rocprofv3 --runtime`; `rocprofv3 --pmc`; verify current `--help` output + guide + event list; **RDC**;
+       **AMD SMI** `amd-smi`; `amd-smi ras`;
+       `amd-smi diag`; `amd-smi health`; `amd-smi metric`; `rocm-smi`; `rocm-smi
+       --showclocks`; `rocm-smi --showtemp`; `rocm-smi --showpower`; `rocm-smi --showras`;
+       `rocm-smi --showecc`; `rocm-smi --shownvlink`; `rocminfo`; **RCCL test**; XGMI;
+       Infinity Fabric; XCD / AID; NPS; SPX / DPX / CPX / QPX + current **ROCm Profiling
+       Guide** + **rocprofiler-sdk** + vendor event list + MIG check.
+     - **Other accelerators + embedded + cloud + fabric + memory.** **Intel Gaudi `hl_qual`**;
+       `hl-smi`; **Intel XPU** `xpu-smi`; `xpumcli`; **Intel VTune**; **Level Zero**; **ITT**;
+       **SYCL**; **Google Cloud TPU** XProf + TensorBoard + `capture_tpu_profile` `check`;
+       `tpu_info` `check`; **AWS Trainium** Neuron + NKI + **HCCL** + NCCL check;
+       **Cerebras** + **Groq** + **SambaNova** + **Tenstorrent** + **Graphcore** +
+       **d-Matrix** + **FPGA** + **Arm Ethos** + **Qualcomm** + **Apple** + **CXL** +
+       **NIC** + **UCIe** + **CPO** + **optical** vendor tools `check`; `ethtool -S`;
+       `ethtool -S <if>`; `ethtool --statistics`; `ethtool -t` `check`; `ethtool -m`;
+       `ethtool --show-fec`; `ip -s link`; `nstat`; `sar -n DEV`; `sar -n EDEV`; `sar
+       -n TCP`; `sar -n ETCP`; `dropwatch`; `tcpdump`; `tshark`; `perftest`; `ib_write_bw`;
+       `ib_read_bw`; `ib_send_bw`; `ib_send_lat`; `ib_write_lat`; `ib_read_lat`; `ib_atomic_*`;
+       `ibdiagnet`; `ibdiag`; `ibdiagpath`; `ibcheck*`; `ibqueryerrors`; `ibstat`;
+       `iblinkinfo`; `ibnetdiscover`; `ibv_devinfo`; `rdma statistic`; `rdma statistic
+       show`; `rdma link`; `rdma dev`; `mlnx_perf`; `mst`; `mstflint`; `mlxlink`; DOCA;
+       `iperf3`; `netperf`; `sockperf`; `OSU`; `STREAM`; `smartctl`; `nvme`; `fio`; `edac`;
+       `rasdaemon`; `mcelog`; `cxl list`; `ndctl`; `daxctl`; `numa_balancing`; `numastat`;
+       **OpenTelemetry**; **Prometheus**; **AWS CloudWatch**; **Azure Monitor**; **Google
+       Cloud Monitoring**; check **cloud restrictions + MIG + SR-IOV + multi-tenant +
+       permissions + cost + sampling + retention + accuracy + checkpoint + restore**.
+   - **Validation workflow.** Choose workload + correctness check + accuracy baseline +
+     target counter + target hardware + target version + clean environment + topology +
+     affinity + NUMA + MIG + cloud + power + cooling + clock + steady state + warmup +
+     repeat + controlled + reproducible + checkpoint + restore + checkpoint accuracy +
+     hardware + software + firmware + driver + OS + runtime + container + cloud + safety +
+     permissions; record **all**; compare per-run + per-die + per-chiplet + per-thread +
+     per-process + per-kernel + per-GPU + per-node + per-rank + per-tenant + per-NIC +
+     per-memory + per-link; **profile stalls + bottlenecks + hotspots + imbalance + tail
+     latency + stragglers + overhead + contention + congestion + bandwidth + latency +
+     power + thermal + memory + NUMA + cache + TLB + page + tensor + collective + checkpoint
+     + restore + accuracy + reliability + security**; `hwaccel` bug + finding + test +
+     checkpoint + `tensorverify` accuracy + `agentic-ecosystem` cloud + deployment +
+     source + `unverified`; don't extrapolate from microbenchmarks to production or from
+     aggregate to per-event + per-die + accuracy + power + reliability + checkpoint.
+
+### Master performance-counter type comparison across hardware
+
+**One row per hardware class; include actual vendor event names + scope + units + formula +
+availability + restrictions + tools + source + verification; use `reported`, `estimate`,
+`research`, `shipping`, `planned`, `unsupported`, `unverified`, `check`, `via …`, `—`.**
+No claim in this table proves measured performance on a specific shipping SKU.
+
+| Hardware | Counter types + typical events | Scope + granularity | What they measure + formula / diagnostic meaning | Availability + caveats + complications | Profiling tools + source + verification |
+|---|---|---|---|---|---|
+| **CPU core** | `instructions`, `cycles`, `IPC`, `CPI`, `branches`, `branch-misses`, cache + TLB, stalls, faults, `RFO`, `PEBS`, `IBS`, `SPE`, `LBR`, **TopDown**, power `check`. | Per-thread + per-core + per-process + per-CPU + per-NUMA; per-instruction + per-cycle + per-event samples + aggregate. | Retired + issued work; cache + TLB efficiency; branch prediction; frontend + backend + bad-spec + retiring; page + context + migration; formulas only when scope + window match. | Event lists per CPU + firmware; multiplexing; permissions; container + cloud restrictions; noise; other tenants; `check`. | `perf`, PAPI, LIKWID, Intel VTune, AMD μProf, Arm Streamline; vendor SDM + current `perf list`. |
+| **CPU uncore + memory controller + NUMA** | LLC + snoop + directory + coherence + invalidation + home-agent + memory + NUMA + **CHA** + **HA** + **MC** + read + write + refresh + row + bank + channel + scrub + ECC + CXL + PCIe + QoS + power `check`. | Per-socket + per-die + per-chiplet + per-CHA + per-memory-controller + per-channel + per-DIMM `check`; per-NUMA; system + process + kernel scope. | Local + remote traffic; LLC + snoop + directory pressure; row + bank + channel; DRAM + HBM + LPDDR + DDR read + write bytes; bandwidth + latency + conflicts + refresh + errors + throttling + power; per-process attribution `check`. | Uncore event availability + privilege + event sharing + multiplexing; shared + co-tenant traffic; event + formula per CPU + node; `check`. | `perf`, LIKWID, VTune, μProf, vendor uncore profiler; `numactl`, `hwloc`, `numastat`. |
+| **GPU CUDA / ROCm** | `SM`, `CU`, `XCD`, `AID`, `warp`, `wave`, `occupancy`, `SMSP`, `SM`, `GPC`, `TPC`, `L1`, `L2`, `MALL`, `LDS`, `cache`, `instruction`, `stall`, `memory`, `tensor`, `SM`, `warp`, `Xid`, `ECC`, `NVLink`, `PCIe`, `power`, `thermal`, `clock`, `Fabric`, `check`. | Per-kernel + per-GPU + per-SM + per-CU + per-XCD + per-AID + per-die + per-thread + per-warp + per-stream + per-process + per-MIG + per-SR-IOV; aggregate + sampled + trace. | Occupancy; instruction issue + retirement; warp / wave divergence; cache + TLB + page + memory + NUMA; shared + tensor + MFMA + FP + INT utilization; `SM`, `CU`, `HBM`, NVLink + PCIe + CXL + remote bandwidth + latency; stalls; accuracy checks separate. | Event names + formula + replay + clock + power + thermal + MIG + SR-IOV + cloud + permissions + hardware + version + firmware + driver + `check`. | Nsight Compute + Systems + CUPTI + NVTX + DCGM + `nvidia-smi`; ROCm Profiler `rocprofv3`, `rocprof`, `rocprofiler-sdk`, `RGP`, `RDC`, `amd-smi`, `rocm-smi`. |
+| **Tensor Core + matrix accelerator** | `MMA`, `WGMMA`, `tcgen05`, `mma.sync`, `sm__inst_executed_pipe_tensor_op_*`, `tensor`, `MFMA`, `V_MFMA_*`, `SM`, `CU`, `XCD`, `AID`, `TMEM`, `SBUF`, `PSUM`, `LDS`, `accumulator`, `cache`, `stall`, `memory`, `power`, `thermal`, `check`. | Per-tensor-op + per-kernel + per-SM + per-CU + per-die + per-GPU + per-node; per-dtype + per-tile + per-shape + per-layout check. | Tensor instructions + matrix + FP4 / FP8 / FP16 / BF16 / TF32 / INT + scaling + accumulation + stall + cache + memory + bandwidth + occupancy + utilization + accuracy + reliability; actual **MFU** + **HFU** + utilization `check`. | Counter semantic + event + formula + tile + shape + layout + numeric + accuracy + version + checkpoint + replay + cloud + `check`. | Nsight Compute; ROCm Compute Profiler; TPU + Trainium + vendor profiler `check`. |
+| **Systolic array** | Cell + row + column + diagonal + pipeline + MAC + accumulator + operand + scratchpad + SRAM + memory + injection + ejection + stall + idle + active + pipeline + fill + drain + power + thermal + reliability `check`. | Per-cell + per-row + per-column + per-tile + per-array + per-chiplet + per-die + per-kernel + per-workload `check`. | Pipeline + array + operand + accumulator + memory + layout + stall + imbalance + boundary + precision + accuracy + utilization + perf/W + perf/area; don't assume conventional `SM` + `warp` counters. | Likely vendor-specific + hidden + limited + research + `unverified`; check shipping + documentation + access + test + verification + checkpoint. | Vendor systolic profiler `check`; compiler + runtime + RTL + simulator + hwaccel + tensorverify; `research`. |
+| **Dataflow + streaming accelerator** | **SBUF**; **PSUM**; accumulator + stream + injection + ejection + pipeline + functional-unit + token + tile + expert + memory + network + stall + idle + backpressure + queue + bandwidth + congestion + accuracy + checkpoint + `check`. | Per-cell + per-function + per-pipeline + per-stream + per-die + per-node + per-kernel + per-workload + per-MoE + per-expert `check`. | Data movement + pipeline + functional-unit + memory + network + backpressure + imbalance + scheduling + layout + accuracy + checkpoint + restore + perf/W + perf/area. | Hardware + vendor + version + profiler + restrictions + verification + cloud + on-prem + edge `check`. | Cerebras + Groq + SambaNova + Graphcore + Tenstorrent + vendor profiler `check`; hwaccel. |
+| **In-memory + PIM + PNM** | Bank + row + column + array + controller + data + command + read + write + compute + accumulator + scratchpad + energy + latency + bandwidth + ECC + retention + reliability + accuracy + process + analog `check`. | Per-bank + per-die + per-chiplet + per-stack + per-memory + per-controller + per-command + per-workload `check`. | Traffic reduction + in-situ + in-memory + processing-near-memory + bandwidth + latency + energy + accuracy + numerical + reliability + checkpoint + restore; don't assume conventional DRAM hit/miss means PIM work. | Availability + protocol + layout + packing + numerical + accuracy + reliability + verification + vendor + research + shipping `check`. | Vendor + ROCm + DIMC + SK Hynix AiM + Samsung + ReRAM + FeFET + PCM `check`; `research`. |
+| **Analog AI / CIM** | DAC + ADC + conductance + current + voltage + slicing + scale + accumulation + noise + variation + mismatch + drift + calibration + accuracy + energy + latency + retention + ECC + saturation + checkpoint `check`. | Per-crossbar + per-tile + per-array + per-bank + per-die + per-chiplet + per-operation + per-workload `check`. | Analog MVM + accumulation + quantization + scaling + calibration + accuracy + noise + variation + retention + reliability + perf/W + perf/area; can't infer accuracy from utilization. | Counters + accuracy + hardware + calibration + verification + reliability + version + shipping + research + `unverified`. | Vendor analog profiler `check`; hwaccel + tensorverify accuracy + stress + test + checkpoint. |
+| **1-bit + ternary** | Binary `{0,1}`; `{-1,+1}`; ternary `{-1,0,+1}`; XNOR + popcount; AND + popcount; conditional add + skip; scales + accumulator + packing + sparsity + stall + memory + instruction + energy + accuracy `check`. | Per-bit + per-trit + per-packed-word + per-kernel + per-array + per-chiplet + per-GPU + per-node `check`. | Instruction count + bit + trit density + XNOR + popcount + add + sub + skip + accumulator + scale + sparsity + memory + bandwidth + energy + accuracy + reliability; don't infer native acceleration from software emulation. | Native vs. emulated + hardware + accuracy + layout + verification + shipping + cloud + edge + `check`. | Native vendor + BitNet + compiler + profiler `check`; hwaccel + tensorverify. |
+| **NIC + SmartNIC + DPU + RDMA + NIC fabric** | Packet + byte + frame + descriptor + queue + drop + loss + error + retry + retransmission + CRC + FCS + FEC + symbol + lane + discard + congestion + PFC + ECN + QoS + out-of-order + duplicate + timeout + latency + bandwidth + `RDMA` + `GPUDirect` + `offload` + `checkpoint`. | Per-port + per-lane + per-queue + per-flow `check`; per-PID `check`; per-process `check`; per-GPU + per-NIC + per-switch + per-node + per-cloud check. | Packet + byte + bandwidth + latency + message rate + congestion + loss + retry + recovery + ordering + checkpoint + restore accuracy + offload + CPU + NIC + GPU + memory + NIC-GPU + NIC-memory + remote + pool + cloud + agentic boundary. | Event + firmware + driver + cloud + MIG + permissions + checkpoint + restore + source `check`. | `ethtool -S`, `ip -s`, `nstat`, `dropwatch`, `perftest`, `ib*`, `rdma`, `mlnx_perf`, `DOCA`, `ROCE`, `OpenSM`, `Prometheus`, `DCGM`. |
+| **Switch + network fabric + optical + CPO** | Port + lane + FEC + BER + pre-FEC + post-FEC + CRC + symbol + LOS + LOL + temperature + optical + power + bias + wavelength + congestion + drop + loss + retry + retransmission + link + flap + QoS + PFC + ECN + adaptive + packet-spray + recovery. | Per-port + per-lane + per-switch + per-link + per-rail + per-plane + per-pod + per-rack + per-fabric + per-GPU + per-node check. | Pre-FEC + post-FEC + link + retransmission + congestion + ordering + reliability + latency + bandwidth + straggler + recovery + checkpoint + accuracy + availability; optical + electrical + link + package check. | Firmware + tools + restrictions + test + replacement + checkpoint + verify + `check`. | `ethtool`, `mlnx_perf`, `mlxlink`, `DOCA`, `ibdiagnet`, `ibqueryerrors`, `perfquery`, `iblinkinfo`, OTDR + BERT + `check`. |
+| **SRAM + DRAM + LPDDR + HBM + NVMe + Flash memory** | Capacity + bandwidth + read + write + refresh + retention + ECC + scrub + row + bank + channel + remap + temperature + power + endurance + read-disturb + row-hammer + FTL + erase + GC + wear + `check`. | Per-memory + per-bank + per-channel + per-stack + per-die + per-chiplet + per-NUMA + per-page + per-block + per-SSD `check`. | Utilization + bandwidth + locality + retention + error + reliability + read + write + erase + remapping + replacement + checkpoint + restore accuracy + KV + model + retrieval + temporal / spatial + accuracy. | Underlying type + controller + interface + firmware + OS + driver + accuracy + checkpoint + restore + cloud + restrictions `check`. | `STREAM`, `memtest`, `EDAC`, `rasdaemon`, `mcelog`, `smartctl`, `nvme`, `fio`, `numactl`, `hwloc`, `DRAMSim3`, `Ramulator`. |
+| **CXL + memory pool + disaggregated memory** | Capacity + bandwidth + latency + NUMA + remote + local + tiering + migration + eviction + promotion + demotion + pool + revocation + coherence + ordering + ECC + poison + congestion + retransmission + checkpoint + KV + retrieval + accuracy + `check`. | Per-host + per-tenant + per-memory-server + per-pool + per-NUMA + per-die + per-chiplet + per-CXL-link + per-switch + per-GPU + per-CPU `check`. | Memory + checkpoint + retrieval + KV + model + remote + pool + memory + bandwidth + latency + NUMA + migration + reliability + checkpoint + restore + accuracy + cloud + on-prem + edge + confidentiality `check`. | Hardware + driver + OS + cloud + CXL revision + controller + ECC + RAS + security + isolation + checkpoint + restore `check`. | `cxl`, `ndctl`, `daxctl`, `numactl`, `hwloc`, `memkind`, `numa_balancing`, `migrate_pages`, `move_pages`, `mmap`, `DAX`, `DCGM`, `RAS`. |
+| **Chiplet + multi-die + package + NUMA** | Per-die + per-chiplet + per-XCD + per-AID + per-CPU + per-GPU + per-memory + per-IO + per-SerDes + per-NIC + per-optical + per-package + die-to-die + cross-die + NUMA + congestion + thermal + power + test + ECC + checkpoint `check`. | Per-die + per-chiplet + per-XCD + per-AID + per-socket + per-package + per-stack + per-node `check`. | Cross-die + cross-chiplet + cross-NUMA + CPU-GPU + memory + cache + coherence + latency + bandwidth + congestion + imbalance + thermal + power + reliability + checkpoint + accuracy + packaging `check`. | Counter availability + placement + affinity + permissions + cloud + version + verification + source `check`. | `hwloc`, `numactl`, `nvidia-smi topo`, `amd-smi topology`, vendor chiplet + Fabric + `DCGM`, `RDC`. |
+| **Embedded + edge + NPU + FPGA + microcontroller** | Cycle + instruction + event + stall + power + energy + temperature + frequency + idle + active + sleep + memory + DMA + tensor + accuracy + reliability + watchdog + checkpoint + restore + `check`. | Per-core + per-accelerator + per-NPU + per-FPGA + per-kernel + per-function + per-workload + per-board + per-device `check`. | **Performance**; **Performance/Watt**; **Performance/Area**; perf/$; accuracy; latency; throughput; memory; thermal; idle + peak + sustained; BOM; reliability + checkpoint + restore + OTA + cloud + edge verification. | Limited + vendor + cloud + multi-tenant + `check`. | `perf`, `itt`, `sycl`, `xpu-smi`, `hl-smi`, `ncu`, `rocprof`, FPGA + vendor + Arm + Qualcomm + Apple + TSMC `check`; `agentic-ecosystem`. |
+| **Cloud VM + container + Kubernetes + MIG + SR-IOV + multi-tenant** | Host + guest + VM + container + cgroup + namespace + Kubernetes + scheduler + quota + per-GPU + per-MIG + per-SR-IOV + per-VF + per-PF + per-node + per-process + per-workload + per-tenant + per-link + per-memory + per-cloud check. | Per-VM + per-container + per-pod + per-node + per-MIG + per-SR-IOV + per-GPU + per-tenant + per-cloud check. | Availability + performance + utilization + straggler + congestion + checkpoint + restore + accuracy + reliability + checkpoint + recovery + cost + power + `Performance/Watt` + perf/$ + cloud + on-prem + edge check. | Restricted counters + hidden hardware + noisy neighbors + scheduling + cloud + `check`. | DCGM exporter + `nvidia-smi` + `amd-smi` + `rocm-smi` + `hl-smi` + Kubernetes + `Prometheus` + `OpenTelemetry` + cloud monitoring + vendor `check`. |
+| **Acceptance testing + RAS + reliability + failure recovery** | `nvbandwidth`, NCCL `-c`, `nccl-tests`, DCGM diag + health, `nvidia-smi`, Xid + ECC + `ROW_REMAPPER`, `memtest`, `hl_qual`, RVS mem + pcie + pbqt + pebb + gst + iet + babel, `fio`, `smartctl`, `ibdiagnet`, `ethtool`, FEC + BER + `check`. | Per-test + per-GPU + per-memory + per-link + per-node + per-rack + per-checkpoint + per-restore + per-recovery + per-cloud + `check`. | Corrected + uncorrectable + soft + hard + silent + poison + remapping + retention + read + write + retransmission + FEC + flapping + hang + reset + failure + recovery + accuracy + checkpoint + restore + verification + replacement + RMA + `check`. | No single test proves RAS; safe isolated testing + permissions + checkpoint + restore + accuracy + failure injection `safe only`. | Acceptance testing matrix + `hwaccel/` + `tensorverify/` + `agentic-ecosystem/`. |
+
+**Sources + verification.** NVIDIA Nsight Compute **Profiling Guide**; Nsight Compute CLI;
+CUPTI; NVTX; NVIDIA DCGM diagnostics; `nvidia-smi`; AMD **ROCm Profiler SDK**; `rocprofv3`;
+`rocprof`; `rocm-smi`; `amd-smi`; AMD **μProf**; Arm **Streamline**; Intel **VTune**;
+Intel PMU event lists + SDM; Linux `perf`, `perf_event_open`, `perf_events`, `PMU`,
+`tracefs`, `eBPF`, `ftrace`, `bpftrace`, `sysstat`, `numastat`, `hwloc`, `numactl`; **PAPI**;
+**LIKWID**; **OSU**; **STREAM**; **MLPerf** `check`; verified hwaccel + tensorverify +
+agentic-ecosystem; `check` current version + event + formula + scope + accuracy + source;
+`unverified`.
+
+21. **Derive software implications for every hardware design.** Do not stop at hardware
    mechanisms. Refer to `hwaccel/` for concrete patterns, then answer per accelerator,
    microarchitecture, memory, networking, packaging, numeric, analog, in-memory, edge,
    datacenter, on-prem, chiplet, and multi-die design:
@@ -1381,7 +2468,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      `hwaccel` Steps needed to add a backend, adapted to this hardware rather than merely
      adding a software backend. Checkpoint partial results in `PROGRESS.md`, `notes/`, and
      section drafts as each design is processed.
-17. **Crosswalk hardware → ISA / programming model.** Refer to `tensorverify/` for ISA depth;
+22. **Crosswalk hardware → ISA / programming model.** Refer to `tensorverify/` for ISA depth;
    here map each hardware feature to software implications:
    - systolic array / tensor core → instruction shapes; tile sizes; fragment layouts; register
      packing; data types; scale factors; alignment; padding; accumulation; transposition;
@@ -1412,7 +2499,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      sparsity; structured sparsity; unstructured sparsity; MoE; attention; GEMM; conv;
      transformer engine; scaled mm; checkpoint format; reproducibility; error bounds;
      accuracy validation; `tensorverify/` formal-verification angle.
-18. **Survey major cloud provider adoption + roadmap.** Check current shipping, preview,
+23. **Survey major cloud provider adoption + roadmap.** Check current shipping, preview,
     planned, research, canceled, discontinued, `reported`, `estimate`, and `unverified`
     status as of the snapshot date; do not infer adoption from announcement language. Cover
     **AWS**, **Microsoft Azure**, **Google Cloud**, **Oracle Cloud Infrastructure (OCI)**,
@@ -1690,7 +2777,7 @@ program, or improve AI hardware, not merely recite marketing specs.
       **Migration / exit strategy**, **Monitoring signals**, **2027 / 2028 tests**. Link
       results back to hardware implications + software implications + datacenter / on-prem /
       edge segmentation + perf / perf-W / perf-area / perf-$ metrics.
-19. **Crosswalk hardware → deployment.** Refer to `agentic-ecosystem/`; evaluate:
+24. **Crosswalk hardware → deployment.** Refer to `agentic-ecosystem/`; evaluate:
    - scale-up vs. scale-out; GB200 NVL72; NVL72; NVLink domain; NVSwitch; rack-scale;
      disaggregated prefill / decode; KV cache; KV transfer; memory bandwidth; HBM capacity;
      HBM bandwidth; host DRAM; CXL; storage; NICs per GPU; NICs per CPU; rails; NUMA;
@@ -1702,7 +2789,7 @@ program, or improve AI hardware, not merely recite marketing specs.
      storage network; multi-region; residency; compliance; vendor lock-in; supply chain;
      export controls; custom silicon; Maia / MTIA / Trainium / TPU / MI300X / MI350X /
      MI450X / Helios / Blackwell / Rubin / Ironwood / Cerebras / Groq / Tenstorrent.
-20. **Find actual vendor hardware manuals and programming guides.** Prefer primary vendor
+25. **Find actual vendor hardware manuals and programming guides.** Prefer primary vendor
     documents over marketing pages. Record title, vendor, document number / revision, date,
     URL, hardware target, whether it is a *manual*, *programming guide*, *architecture
     whitepaper*, *technical brief*, *datasheet*, *ISA reference*, *tuning guide*, *user
@@ -1840,6 +2927,144 @@ program, or improve AI hardware, not merely recite marketing specs.
   docs; DPDK; UCX; libfabric; OpenFabrics; NCCL; CUDA samples; CUTLASS; Triton; XLA;
   Pallas; Neuron / NKI; ROCm; oneAPI; SYCL; OpenCL; Vulkan; Metal.
 
+### Memory-technology + logic-cell + physical-design + performance-counter sources
+
+**Memory technology + pros / cons**
+- **JEDEC** — <https://www.jedec.org/standards-documents>; **DDR4 / DDR5** JESD79-4 /
+  JESD79-5 check; **LPDDR** JESD209 check; **HBM** JESD235 check;
+  **NVMe** is separate; check per revision + vendor + datasheet + controller + test + accuracy
+  + reliability + shipping + source + `unverified`. **Samsung** + **SK Hynix** + **Micron** +
+  **Kioxia** + **Western Digital** + **Toshiba** + **Macronix** + **Cypress** + **ISSI** +
+  memory vendor datasheets + programming guides + errata + JEDEC + temperature + ECC + RAS +
+  retention + endurance + read + write + erase + power + thermal + process + package + cloud
+  + OS + driver + checkpoint + accuracy.
+- **Z-Angle Memory (ZAM)** official **SAIMEMORY** press release (verified reachable) —
+  <https://www.saimemory.co.jp/en/news/press/20260203_01> `reported`; Intel + SAIMEMORY
+  collaboration; Z-Angle Memory / ZAM; vertical DRAM; high capacity + high bandwidth + low
+  power `reported`; diagonal copper + thermal `reported secondary`; **PCMag**;
+  **Tom's Hardware**; **TechInsights**; official + secondary + independent + vendor +
+  foundry + JEDEC + OCP + OEM + shipping + prototype + commercialization + FY2029 + schedule
+  + 2027 prototype check; no shipping + no independent verification + no exact
+  technical + protocol + capacity + bandwidth + latency + power + reliability + accuracy +
+  checkpoint + cloud + accuracy `unverified`.
+- **Persistent + exotic memory.** **3D XPoint** + **Optane** + **PCM** + **PRAM** historical
+  + current `check`; **MRAM** + **FRAM** + **ReRAM** + **FeRAM** + **FeFET** + **Z-RAM** +
+  **Racetrack** + **DNA** + **Z-NAND** + **CXL flash** check; vendor + foundry +
+  JEDEC + Linux `zram` + `zswap` + `libpmem` + `pmemkv` + `DAX` + `ndctl` + `daxctl`;
+  verify shipping + research + accuracy + checkpoint + restore + reliability + security +
+  source + `unverified`.
+- **CXL memory.** **CXL Consortium** + **CXL memory** + **CXL pooled** + **CXL disaggregated**
+  + **CXL attached DRAM + LPDDR + HBM + GDDR + Flash** check; check CXL source
+  section + JEDEC + Linux + cloud + OCP + OEM + vendor + shipping + test + accuracy.
+
+**Logic cells + foundry + physical design + reliability + manufacturing**
+- **TSMC** official technology + PDK + cell-library + silicon-proof + verification + OIP
+  docs — <https://www.tsmc.com/english/dedicatedFoundry/technology/platform_HPC_tech_advancedTech>;
+  verified discovery: **N3 HD + HC + HPC** mix + match; **N3 HPC** higher-frequency; **HD**
+  density; **HC** balance; **N2X ultra-high performance standard cell + high-speed device**
+  `reported`; **N3X** check; **28nm HPC + HPC+ + HP + HPL + HPM + LP + ULP** check
+  `check`; don't infer acronyms; `reported`, `check`, `unverified`.
+- **Intel Foundry + Intel Foundry Services + Intel 18A + Intel 18A-P + Intel 14A + CFET**
+  official process brief + PDK + cell library + silicon + customer + package + test +
+  qualification + current revision check; verified discovered official PDF —
+  <https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-03/foundry-18a-platform-brief.pdf>;
+  verified discovered process page — <https://www.intel.com/content/www/us/en/foundry/process/18a.html>;
+  `reported` Intel **180 HP**; **160 HD**; expanded **Vt**; low-power + standard + HP;
+  **Power Boost**; **W3P**; **PowerVia**; **RibbonFET**; don't claim unlisted cells;
+  direct reachability may be blocked, verify current vendor document `check`.
+- **Synopsys logic library capabilities** verified source —
+  <https://www.synopsys.com/articles/logic-library-capabilities.html>; standard cells;
+  combinational + sequential + multi-bit + multi-setup + multi-delay + multi-hold + skew +
+  power-management + retention + clock + scan + memory + IO + process + verification check
+  `check`.
+- **Cadence + TSMC N3 Breakfast Bytes** verified discovered —
+  <https://community.cadence.com/cadence_blogs_8/b/breakfast-bytes/posts/oip-2021-n3>;
+  HD + HC + HPC; cell + process + PDN + IR + EM + MiM + place + route + timing + power +
+  verification `reported secondary`; check primary vendor source `check`.
+- **Other foundries + cell vendors + EDA + PDKs.** Samsung; GlobalFoundries; UMC; SMIC;
+  Hua Hong; Tower; X-FAB; Microchip; Renesas; Infineon; NXP; STMicroelectronics; ON
+  Semiconductor; Analog Devices; IBM; Rapidus; Arm; Synopsys; Cadence; Siemens; Mentor;
+  **SkyWater SKY130**; **GF180MCU**; **IHP SG13G2**; **OpenROAD**; **Yosys**; verify
+  cell + library + macro + memory compiler + track + Vt + drive + speed + power + density +
+  reliability + test + source + shipping + access + license + NDA.
+- **Reliability + manufacturing + physical references.** Foundry **reliability manuals**;
+  cell **electrical + timing + power + noise + EM + IR + DRC + DFM** docs; **PVT + FF +
+  TT + SS + FS + SF + FFG + SSG** corner + signoff; **JEDEC** reliability + qualification;
+  **AEC-Q100** `check`; **IEEE + JEDEC + SEMI + OCP** test + reliability + package +
+  qualification + failure-analysis + errata + revision + stepping.
+
+**Performance counters + profiling**
+- **Linux** `perf` + `perf_events` + `perf_event_open(2)` — <https://perf.wiki.kernel.org/index.php/Main_Page>;
+  <https://man7.org/linux/man-pages/man2/perf_event_open.2.html>; **Perf Wiki** + Linux
+  **`perf(1)`** + `perf list`, `perf stat`, `perf record`, `perf report`, `perf top`,
+  `perf annotate`, `perf mem`, `perf c2c`, `perf sched`, `perf trace`, `perf script`,
+  `perf probe`, `perf bench`; **perf_event_paranoid**; `kernel.perf_event_paranoid`;
+  **perf security** <https://docs.kernel.org/admin-guide/perf-security.html>;
+  `CAP_PERFMON` + `CAP_SYS_ADMIN`; `tracefs` + `ftrace` + eBPF + `bpftrace` + `bcc` +
+  **sysstat** + `numastat` + `hwloc` + `numactl`.
+- **PAPI** — <https://icl.utk.edu/papi/>; event + component + native + derived + PMU +
+  CPU + GPU + accelerator `check`; **LIKWID** — <https://github.com/RRZE-HPC/likwid>;
+  `likwid-perfctr` + `likwid-topology` + `likwid-powermeter`; verified reachable.
+- **NVIDIA Nsight Compute** Profiling Guide —
+  <https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html>; **Nsight Compute
+  CLI** — <https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html>; `ncu`;
+  **metric + section + set + replay + formula + event + version check**; **CUPTI**; **NVTX**;
+  **Nsight Systems** `nsys`; **DCGM** + `dcgmi` + DCGM diagnostics + DCGM exporter;
+  `nvidia-smi`; verified reachable; check MIG + SR-IOV + cloud + permissions + accuracy +
+  reproducibility + version.
+- **AMD ROCm Profiler SDK** — <https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/latest/>;
+  `rocprofv3` + `rocprof` + `rocprofiler` + `rocprofiler-sdk` + `rocprofiler-register`;
+  **ROCTracer**; **ROCm Compute Profiler**; **ROCm Systems Profiler**; `rocprofv3
+  --list-avail`; `rocprofv3 --pmc`; verified `rocprofv3` docs —
+  <https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/latest/how-to/using-rocprofv3.html>;
+  event + counter + formula + scope + version check. **AMD μProf** verified source —
+  <https://www.amd.com/en/developer/uprof.html>; `AMDuProf`.
+- **Intel VTune** official docs `check reachable blocked`; Intel **PMU** + event lists + SDM;
+  **Arm Streamline + SPE + ETM + Perfetto**; **Apple Instruments**; **Google TPU XProf +
+  TensorBoard + capture_tpu_profile**; **AWS Neuron + NKI + HCCL + Trainium**; **Gaudi
+  `hl_qual` + `hl-smi`**; **Cerebras + Groq + SambaNova + Tenstorrent + Graphcore + FPGA**
+  vendor profiler `check`; check hardware + version + cloud + permissions + event + formula
+  + accuracy + checkpoint + restore + source + `unverified`.
+- **Required generated outputs.** Interactive counter + memory + cell + physical + reliability
+  tables; per-hardware + per-event + per-counter + per-kernel + per-process + per-node +
+  per-die + per-chiplet + per-tenant + per-cloud table; Roofline + stall + bottleneck +
+  imbalance + hotspot + straggler + power + thermal + accuracy + checkpoint + restore +
+  reliability + verification; source links + evidence + `reported` + `estimate` +
+  `unverified`.
+
+### Page-size + address-translation + large-page sources
+
+- **NVIDIA CUDA Programming Guide + PDF** — <https://docs.nvidia.com/cuda/cuda-programming-guide/>;
+  PDF <https://docs.nvidia.com/cuda/cuda-programming-guide/pdf/cuda-programming-guide.pdf>;
+  **Unified Memory** <https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/unified-memory.html>;
+  **Memory Paging and Page Sizes**; **Choosing the Right Page Size**; **CPU and GPU
+  Page Tables: Hardware Coherency vs. Software Coherency**; **Unified Memory allocator
+  table**; verified current text: typical x86_64 physical page size **4 KiB**; Arm physical
+  page sizes 4 KiB / 16 KiB / 32 KiB / 64 KiB depending on CPU; NVIDIA GPUs support
+  multiple physical sizes but prefer **2 MiB or larger**; physical + virtual page sizes;
+  powers-of-two + multiples; TLB; fragmentation; migration; `cudaMalloc`;
+  `cudaMallocManaged`; `cudaMallocHost`; `cudaHostAlloc`; `cudaHostRegister`;
+  `cudaMallocAsync`; `cuMem*`; CPU-resident / GPU-resident; cache-line vs. page;
+  hardware-coherent vs. software-coherent; Grace Hopper; Grace Blackwell; NVLink-C2C;
+  ATS; `cudaMemPrefetchAsync`; `cudaMemAdvise`; check current revision.
+- **Linux HugeTLB** — <https://docs.kernel.org/admin-guide/mm/hugetlbpage.html>;
+  huge pages; `hugetlbfs`; `mmap(MAP_HUGETLB)`; `sysctl vm.nr_hugepages`; `/proc/meminfo`;
+  `Hugepagesize`; `HugePages_Total`; check reservation + NUMA + permissions + contiguity.
+- **Linux transparent huge pages** — <https://docs.kernel.org/admin-guide/mm/transhuge.html>;
+  `khugepaged`; `madvise(MADV_HUGEPAGE)`; `MADV_NOHUGEPAGE`; fragmentation; `kswapd`;
+  `compact_memory`; check `CONFIG_TRANSPARENT_HUGEPAGE`.
+- **Linux NUMA** — `numa(7)` <https://kernel.org/doc/man-pages/online/pages/man7/numa.7.html>;
+  NUMA Memory Policy <https://docs.kernel.org/admin-guide/mm/numa_memory_policy.html>;
+  `numactl`, `hwloc`, `mbind`, `set_mempolicy`, `migrate_pages`, `move_pages`,
+  `numa_balancing`, first-touch, interleave, local / preferred / bind, page migration;
+  **hwaccel** memory + NUMA findings; **tensorverify** memory ordering + coherence.
+- **CPU + accelerator vendor address-translation guides.** Intel SDM paging + cache +
+  NUMA + memory ordering; Intel optimization manual huge pages + TLB; AMD processor
+  programming + memory + NUMA; Arm memory model + `mmap` + granules; Apple Silicon
+  memory; NVIDIA GPU MMU; NVIDIA GPUDirect RDMA note `check historical Kepler 64KB
+  vs. current CUDA table`; AMD ROCm `hipMem*`; Intel Level Zero; SYCL USM; TPU;
+  Trainium; CXL; check vendor + version + exact API.
+
 ## Vendor hardware manuals & programming guides
 
 Prefer these **official vendor documents**. Verify current revision, hardware target, license,
@@ -1972,9 +3197,13 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
 **ROCm + optimization**
 - **ROCm documentation** — <https://rocm.docs.amd.com/>;
   ROCm hardware / GPU architecture <https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html>;
-  ROCm GPU architecture docs; MI300X; MI300A; MI325X; MI350X; MI355X; MI400; MI450;
-  CDNA3; CDNA4; CDNA5; MFMA; LDS; caches; HBM; NUMA; XCD / AID; memory partitioning;
-  compute partitioning.
+  **AMD GPU specifications** — <https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html>;
+  **AMD GPU architecture documentation** —
+  <https://rocm.docs.amd.com/en/latest/reference/gpu-arch/index.html>;
+  AMD Instinct; Radeon PRO; Radeon; CDNA; RDNA; GCN; VRAM; compute units; caches;
+  registers; LDS; per-GPU specifications + architecture pages; MI300X; MI300A; MI325X;
+  MI350X; MI355X; MI400; MI450; CDNA3; CDNA4; CDNA5; MFMA; HBM; NUMA; XCD / AID;
+  memory partitioning; compute partitioning.
 - **ROCm Optimization Guide**; CDNA3 dense MFMA builtins; CDNA4 dense MFMA builtins;
   `V_MFMA_*`; matrix cores; FP8 / FP4 / FP6; MXFP; scaling; transposition; LDS conflicts;
   register pressure; occupancy; `rocprof`; `rocprofiler`; `omnitrace`; `rocm-smi`;
@@ -2581,6 +3810,62 @@ date; source revision dates should come from documents, not invented.
 - **Memory controllers:** scheduling; banking; row buffer; refresh; ECC; QoS; HBM / DDR /
   LPDDR / CXL; bandwidth; capacity; locality; NUMA; per-die / per-chiplet controllers;
   memory-side compute.
+- **Coherence + memory ordering + data exclusivity:** hardware-provided vs.
+  software-managed vs. non-coherent; scope; cache-coherent regions; scratchpads;
+  register files; accumulators; shared vs. private; exclusive ownership; shared reads;
+  shared writes; atomic read-modify-write; ordering; fences; acquire / release;
+  release / acquire `check`; `memory_order_*`; `__syncthreads`; `__threadfence`;
+  `__threadfence_system`; `__syncwarp`; `mbarrier`; `bar.sync`; `membar`; `fence`;
+  `mfence`; `sfence`; `lfence`; `dmb`; `dsb`; `isb`; `cp.async`; async copy; commit /
+  wait; DMA; cache flush; cache invalidate; unified / managed memory; pinned memory;
+  peer-to-peer; CPU-GPU; GPU-GPU; NIC; NUMA; multi-socket; chiplets; multi-die;
+  **MESI**; MSI; MOSI; MESIF; MOESI; snoop; directory; invalidation; eviction;
+  write-back; write-through; RFO; read-for-ownership; `CHA`; `HA`; `CCX`; `CCD`;
+  `XCD`; `AID`; `MALL`; Infinity Cache; cluster cache; CXL.cache; CXL.mem; CXL Type
+  1 / Type 2 / Type 3; CXL back-invalidation; NVLink-C2C; NVLink; NVSwitch; Infinity
+  Fabric; UCIe; **cache coherence vs. memory consistency**; atomicity vs. ordering;
+  ordering vs. accuracy; **data exclusivity**; concurrent access; **races**; false
+  sharing; true sharing; read-after-write; write-after-read; write-after-write;
+  atomic reduction order; floating-point non-associativity; reproducibility; accuracy;
+  `tensorverify/`; `hwaccel/`; **KV**; KV sharing; KV migration; model-weight sharing;
+  checkpoint consistency; recovery; security; reliability; checkpoint `reported`.
+- **Coherence + memory-ordering matrix:** per hardware design; coherent vs. non-
+  coherent memory; coherence scope; protocol; cache states; ownership; invalidation;
+  atomics; fences; DMA; ordering; CPU + accelerator; GPU-GPU; NIC; NUMA; chiplets;
+  CXL; multi-die; systolic / scratchpad; verification; source + `unverified`.
+- **Page-size + address-translation + large-page + migration matrix:** per hardware
+  design; base page; large page; huge page; CPU 4 KiB base; x86-64 2 MiB / 1 GiB
+  check; Arm 4 KiB / 16 KiB / 32 KiB / 64 KiB check; NVIDIA GPU prefer 2 MiB or
+  larger; verified CUDA `cudaMalloc*` / `cudaMallocManaged` GPU-resident **2 MB**;
+  CPU-resident system page; `cudaMallocHost`; `cudaHostRegister`; `cudaMallocAsync`;
+  `cuMem*`; virtual + physical + allocation + access + transfer + cache-line +
+  migration granularity; page table; TLB; address translation; mapping; faults; prefetch;
+  hints; migration; eviction; fragmentation; memory bloat; internal + external
+  fragmentation; contiguity; alignment; NUMA; chiplets; cross-die; CPU-device; PCIe;
+  NVLink; CXL; UCIe; NIC; remote; memory pool; KV; checkpoint; accuracy; reliability;
+  security; perf + perf/W + perf/area + perf/$; mitigations; source + `unverified`.
+- **Page-size + address-translation + migration table:** component; base page size;
+  large-page size; supported sizes; virtual + physical; allocator; page table; TLB;
+  migration granularity; fault type; prefetch; placement; locality; ordering; coherence;
+  accuracy; reliability; software + hardware requirement; verification; source.
+- **CPU-device + device-device interconnect bandwidth + bottlenecks:** PCIe; PCIe
+  Gen3 / Gen4 / Gen5 / Gen6 / Gen7 `check`; PCIe x1 / x4 / x8 / x16; negotiated speed;
+  negotiated width; per-lane; per-direction; bidirectional; payload vs. raw; lane
+  count; CPU PCIe lanes; per-socket; per-NUMA; shared lanes; root complex; PCIe
+  switch; retimer; CXL; NVLink; NVLink-C2C; NVLink Fusion; NVSwitch; AMD Infinity
+  Fabric; Intel UPI; DMI; HyperTransport; UCIe; CCIX; CAPI; OpenCAPI; NVMe; SATA;
+  USB; Ethernet; InfiniBand; RoCE; Spectrum-X; Ultra Ethernet; CPO; optical; OCS;
+  memory; HBM; co-packaged; memory pool; NIC; GPUDirect; P2P; NIC-GPU; NIC-memory;
+  H2D; D2H; host-to-device; device-to-host; device-to-device; transfer size;
+  serialization; packing; quantization; compression; alignment; contiguous vs. strided;
+  pinned; registered; pageable; zero-copy; async; DMA; overlap; batching; chunking;
+  latency; RTT; queueing; congestion; ordering; reliability; aggregate vs. per-device;
+  scale-up; scale-out; **PCIe bandwidth budget**; measured vs. `reported` vs. `estimate`
+  vs. `unverified`; check `nvidia-smi topo -m`, `lspci`, `hwloc`, `numactl`, `ethtool`.
+- **CPU-device + device-device interconnect matrix:** component; link type; speed;
+  width; shared vs. dedicated; per-direction; bidirectional; per-device; aggregate;
+  bandwidth; latency; reach; ordering; coherence; reliability; contention; power; cost;
+  software; workload; cloud / on-prem / edge; evidence + source; mitigation.
 - **NICs & networking:** NIC class; RDMA; verbs; InfiniBand; RoCE; GPUDirect; NVLink;
   NVSwitch; SHARP; NVLS; CPO; Spectrum-X; Ultra Ethernet; scale-up / scale-out; topology;
   congestion; reliability; in-network computing; DPU / SmartNIC; MoE / KV traffic;
@@ -2599,6 +3884,33 @@ date; source revision dates should come from documents, not invented.
 - **Power, thermal, packaging, reliability:** watts; density; cooling; memory supply;
   HBM; packaging cost; yield; testing; ECC; RAS; faults; errata; reliability; redundancy;
   checkpoint; deployment constraints.
+- **Hardware failure + acceptance testing tools matrix:** `nvbandwidth`; NCCL Tests;
+  `all_reduce_perf`; `all_gather_perf`; `reduce_scatter_perf`; `alltoall_perf`;
+  `broadcast_perf`; `sendrecv_perf`; correctness; performance; `-c N` output checks;
+  RCCL tests; NVIDIA DCGM `dcgmi diag`, `dcgmi health`, `dcgmi stats`, `dcgmi nvlink`;
+  `nvidia-smi`, `nvidia-smi -q`, ECC, `ROW_REMAPPER`, Xid, NVLink, PCIe, memory,
+  thermal, power, NVIDIA Fabric Manager; GPU Burn; `compute-sanitizer`; `memcheck`;
+  `racecheck`; `synccheck`; `initcheck`; CPU `memtest86`; `memtest86+`; `memtester`;
+  `stressapptest`; `stress-ng`; `mcelog`; `rasdaemon`; `EDAC`; `ipmitool`; `BMC`;
+  memory + checkpoint + restore + accuracy + soak + burn-in + scrub + remapping +
+  fault injection `safe only`; `fio`; `badblocks`; `smartctl`; `nvme self-test`;
+  `numactl`; `hwloc`; NUMA; CXL `cxl` `ndctl` `daxctl`; NIC + NIC-test + network-test;
+  `perftest`; `ib_write_bw`; `ib_read_bw`; `ib_send_bw`; `ib_send_lat`; `ib_write_lat`;
+  `ib_read_lat`; `ib_atomic_*`; `rping`; `fi_pingpong`; `fi_info`; `ucx_perftest`;
+  `ibv_devinfo`; `ibstat`; `iblinkinfo`; `ibnetdiscover`; `ibqueryerrors`; `ibping`;
+  `perfquery`; `ibdiagnet`; `ibdiag`; `ibsysstat`; `iperf3`; `netperf`; `sockperf`;
+  `ethtool`; `ethtool -S`; `ethtool -t online/offline check`; `ethtool -m`; FEC; BER;
+  FEC stress; CRC; symbol; lane; LOS; LOL; PRBS; BERT; OTDR; `mlnx_perf`; `mst`;
+  `mstflint`; `mlxlink`; `DOCA`; **OSU Micro-Benchmarks**; `osu_latency`; `osu_bw`;
+  `osu_bibw`; `osu_allreduce`; `osu_alltoall`; `osu_allgather`; `osu_reduce`;
+  `osu_reduce_scatter`; `osu_bcast`; `osu_barrier`; `osu_get_bw`; `osu_put_bw`;
+  **Intel MPI Benchmarks**; **HPL**; **HPL-MxP**; **HPCG**; **DGEMM**; **STREAM**;
+  **AMD RVS**; `rocm_bandwidth_test`; **RDC**; `amd-smi`; `rocm-smi`; **RCCL tests**;
+  **Intel Gaudi `hl_qual`**; `hl-smi`; `xpu-smi`; `xpumcli`; **OCP**; **OCP-Diag**;
+  **OEM** acceptance; **cloud provider** acceptance; **Supermicro**; **Dell**; **HPE**;
+  **Lenovo**; **Cisco**; **Broadcom**; **Marvell**; **Arista**; **Cerebras**;
+  **Groq**; **Tenstorrent**; **Graphcore**; **SambaNova**; **AMD Instinct**;
+  **NVIDIA DGX**; check tool version + syntax + permissions + safety + `unverified`.
 - **RAS + reliability + availability + serviceability + failure-mode matrix:** hardware
   fault detection; containment; isolation; recovery; repair; diagnostics; telemetry;
   logging; monitoring; alerting; testing; redundancy; checkpoint; restore; retry; replay;
@@ -2785,6 +4097,90 @@ date; source revision dates should come from documents, not invented.
   firmware; framework; verification; testing; profiling; performance; perf/W; perf/area;
   perf/$; deployment; cloud provider; on-prem; edge; datacenter; source; `hwaccel/`;
   `tensorverify/`; `agentic-ecosystem/`; `unverified`.
+- **Master memory-technology comparison + pros / cons table:** NVMe; NVMe-oF; NVMe SSD;
+  **DRAM**; DDR4; DDR5; registered + ECC; **LPDDR**; LPDDR4 / LPDDR4X; LPDDR5 / LPDDR5X;
+  LPDDR6 `check`; **SRAM**; embedded SRAM; scratchpad; cache; accumulator; **Z-Angle
+  Memory (ZAM)**; vertically stacked DRAM; Intel + SAIMEMORY `check`; **not shipping**;
+  **HBM**; HBM2 / HBM3 / HBM3E / HBM4 `check`; **GDDR**; GDDR6 / GDDR7 `check`; **eDRAM**;
+  **Flash**; NAND; NOR; SLC / MLC / TLC / QLC; 3D NAND; **Z-NAND**; Flash checkpoint;
+  **NVDIMM**; persistent memory; SCM; **PCM**; PCMS; **3D XPoint**; **Optane**; **MRAM**;
+  STT-MRAM; SOT-MRAM; eMRAM; **ReRAM / RRAM**; memristor; ECRAM; **FeRAM**; **FeFET**;
+  **Z-RAM**; Linux `zram`; `zswap`; **not ZAM**; **CXL attached + pooled memory**; CXL.mem;
+  DRAM + LPDDR + HBM + GDDR + Flash `check`; **Hybrid Memory Cube**; **Racetrack**;
+  **DNA**; **other exotic**; pros + cons per type; capacity; bandwidth; latency; access;
+  read + write + erase; granularity; refresh; retention; endurance; ECC; RAS; temperature;
+  power; idle + active + peak + sustained; area + cost + yield + packaging + NRE + volume;
+  process + node + controller + interface + protocol + package + OS + driver + runtime +
+  compiler + kernel + accelerator + cloud + edge + datacenter + embedded; coherence +
+  ordering + atomicity + checkpoint + restore + migration + security + backup + recovery;
+  accuracy + reliability + scaling + shipping + research + preview + planned + `reported`
+  + `estimate` + `unverified`; source + date + revision.
+- **Master performance-counter type comparison across hardware:** **CPU core**; **CPU
+  uncore**; memory controller; NUMA; cache; TLB; branch; stall; PMU; **GPU CUDA / ROCm**;
+  SM + CU; XCD + AID; warp + wave; occupancy; tensor; MMA; FP4 + FP8 + BF16 + FP16 +
+  TF32 + FP32 + FP64 + INT; cache + LDS + scratchpad + accumulator + HBM + NVLink + PCIe
+  + Xid + ECC + Fabric + power + thermal; **systolic**; **dataflow**; **in-memory + PIM +
+  PNM**; **analog CIM**; **1-bit + ternary**; **NIC + SmartNIC + DPU + RDMA**; switch +
+  CPO + optical + FEC + BER + link + congestion + retransmission + drop + loss + flapping;
+  **SRAM + DRAM + LPDDR + HBM + NVMe + Flash**; **CXL + memory pool + disaggregated**;
+  **chiplet + multi-die + NUMA**; **embedded + edge + FPGA + NPU**; **cloud VM + container
+  + Kubernetes + MIG + SR-IOV + multi-tenant**; **RAS + acceptance testing + reliability +
+  recovery**; event + alias + code + umask + filter + unit + formula + source + destination
+  + scope + granularity + sampling + multiplexing + scaling + overflow + reset + timestamp
+  + synchronization + accuracy + reliability + availability + permissions + cloud + MIG +
+  SR-IOV + version + vendor + tools + formula + verification + source + `reported` /
+  `estimate` / `research` / `unverified`; **interactive master table** + sortable + filter +
+  per-hardware + per-die + per-chiplet + per-event + per-kernel + per-process + per-node +
+  per-tenant + source + checkpoint + accuracy + reliability + perf + perf/W + perf/area +
+  perf/$ + perf/rack + cloud + on-prem + edge + embedded + datacenter. Required perf
+  counter fields: **event name; event class; hardware vs. software; source component;
+  destination; scope; per-thread + per-core + per-process + per-CPU + per-kernel + per-GPU +
+  per-SM + per-CU + per-die + per-chiplet + per-NUMA + per-node + per-NIC + per-memory +
+  per-link + per-tenant + per-MIG + per-SR-IOV + per-cloud; units; formula; derived
+  metric; aggregation; sample + count + trace; sampling period; event filters; event
+  scheduling; multiplexing + scaling; `time_running` + `time_enabled`; reset + overflow +
+  wrap; snapshot + synchronization; timestamp + clock + epoch; availability; permissions;
+  privilege; virtualization + cloud + MIG + SR-IOV + Kubernetes + cgroup + namespace;
+  accuracy + precision + reliability + perturbation; event name + formula + scope verified
+  against current vendor docs; source + evidence + verification.**
+- **Logic-cell + foundry + physical-design + manufacturing + reliability matrix:** cell
+  type; variant; high-performance `HP`; `HPC`; `HPC+`; `UHP`; `HS`; `HF`; speed; `LVT`;
+  `ULVT`; `RVT`; `SVT`; `HVT`; `UHVT`; `eHVT`; `cHVT`; `ELVT`; low-power `LP`; `ULP`;
+  `ULL`; `ULV`; low-Vdd; `low-Vt`; `high-Vt`; `multi-Vt`; `multi-drive`; `multi-track`;
+  `multi-bit`; `retention`; `scan`; `clock-gate`; `isolation`; `level shifter`; `power
+  switch`; `always-on`; `filler`; `IO`; `analog`; `RF`; `SerDes`; `PHY`; `custom`;
+  **hard macro**; **soft macro**; **memory macro**; **standard-cell library**; **foundation
+  IP**; **memory compiler**; cell height + track + CPP + metal pitch + drive + fanout +
+  load + slew + noise + Vdd + Vt + speed + power + leakage + density + thermal + area +
+  process + node + PDK + foundry + vendor + corner + PVT + shipping + research + check +
+  **TSMC**; **HD**; **HC**; **HPC**; **N2X**; **N3X** `check`; **Intel**; **Intel 18A**;
+  **Intel 18A-P**; **180 HP**; **160 HD**; **Power Boost W3P** `check`; **Samsung**;
+  **GlobalFoundries**; **UMC**; **SMIC**; **Tower**; **X-FAB**; **open PDK**; **other**;
+  source + verified + `reported` / `estimate` / `unverified`. **Pros + cons** for each.
+- **Thermal + power + density + reticle + reliability + manufacturing + package + verification
+  design-challenge analysis:** hotspots; heat flux; thermal + junction + die + case +
+  package + board temperature; thermal resistance + conductivity + gradient + runaway;
+  cooling + liquid + air + heat sink + TIM + cold plate + immersion + fans + vapor chamber;
+  temperature + frequency + voltage + current + DVFS + throttling + safe operating area +
+  power; dynamic + leakage + static + switching + idle + active + peak + sustained +
+  checkpoint + recovery; `dI/dt`; `dV/dt`; IR drop + EM + PDN + ground + noise + ESD +
+  package inductance + signal + power integrity + stress + CTE + warpage; **Power**;
+  **Performance**; **Performance/Watt**; **Performance/Area**; perf/$; perf/rack;
+  **density**; transistor + logic + chip + track + cell + CPP + metal + floorplan + pin +
+  bump + package + I/O + memory + bandwidth; **reticle size**; reticle field + printed +
+  exposed + scanner + shot + pitch + EUV + OPC + maximum die + reticle-limited + chiplet
+  + multi-die + hybrid bonding + 3D + packaging + KGD + test + verification + reliability;
+  chiplets `check`; **manufacturing yield**; gross + net + final + die + wafer + package +
+  tested + shipped; D0 + killer + systematic + random + clustered + patterned + particle +
+  contamination + lithography + etch + CMP + alignment + overlay + CD + process window +
+  variation + mismatch + DFM + DRC + LVS + ERC + timing + hold + setup + antenna + signoff;
+  **reliability**; test + DFT + ATPG + scan + BIST + repair + spare + remapping + KGD +
+  burn-in + screens + wafer-sort + FT + AEC `check`; aging; NBTI + PBTI + HCI + TDDB +
+  EM + stress migration + thermal cycling + SRAM + soft + hard + transient + SEU + SET +
+  SER + SDC + silent + poison + Xid + MCE + CPER + RAS + ECC + scrub + remap + replacement
+  + checkpoint + restore + accuracy + recovery + reset + failover + FRU + RMA + DPPM +
+  FIT + MTBF + MTTF + MTTR + errata + stepping + reliability + incident + source +
+  `unverified`.
 - **Master comparison table:** hwaccel-style master comparison, plus `aihw` hardware
   features; one row per accelerator / hardware design / chiplet / memory / NIC / optical /
   packaging / numeric / analog / in-memory / 1-bit / ternary option; columns for target
@@ -2792,6 +4188,11 @@ date; source revision dates should come from documents, not invented.
   memory; 1-bit; ternary; numerics; memory controller; caches; scratchpads; HBM; DDR;
   LPDDR; CXL; NUMA; NIC; RDMA; InfiniBand; RoCE; NVLink; NVSwitch; CPO; optical; UCIe;
   chiplets; multi-die; scale-up; scale-out; ISA; compiler; runtime; driver; software;
+  **coherence**; **memory ordering**; **data exclusivity**; **CPU-device bandwidth**;
+  **PCIe**; **other interconnects**; **link bandwidth**; **device-device bandwidth**;
+  **memory pools**; **memory extension**; **RAS**; **security**; **confidentiality**;
+  **page size**; **large pages**; **huge pages**; **address translation**; **TLB**;
+  **page migration**; **migration granularity**; **fragmentation**;
   kernels; accuracy; perf; perf/W; perf/area; perf/$; power; area; thermal; reliability;
   packaging; datacenter; on-prem; edge; embedded; evidence; source. Keep `—` for no
   dedicated support, `via …` for delegated support, `emulated`, `unsupported`,
@@ -2977,6 +4378,131 @@ date; source revision dates should come from documents, not invented.
       SmartNIC; CPO; scale-up; scale-out; chiplets; multi-die; UCIe; CoWoS; EMIB;
       Foveros; NV-HBI; Infinity Fabric; XCD / AID; Blackwell dual-die; Ironwood
       dual-chiplet; HBM stacks; packaging; power; cooling; reliability; deployments.
+- [ ] Discuss coherence + memory ordering + data exclusivity + atomicity + shared / private
+      memory + exclusive ownership + cache scope + invalidation + snoop / directory +
+      CPU-GPU + chiplet + NUMA + CXL + NVLink + DMA + scratchpad + verification.
+- [ ] Discuss page sizes + large pages + huge pages + address translation + TLB + page
+      migration + granularity + fragmentation + memory bloat + sparse vs. streaming +
+      hardware + software coherence + CPU 4 KiB base `check` + x86 2 MiB / 1 GiB `check` +
+      Arm page granules `check` + NVIDIA GPU prefer 2 MiB or larger `check` + verified
+      CUDA `cudaMalloc*` / `cudaMallocManaged` GPU-resident 2 MB `check` + CPU-resident
+      system page + `cudaMallocHost` + `cudaHostRegister` + `cudaMallocAsync` + `cuMem*` +
+      `madvise` + `mmap` + `numactl` + `hwloc` + `hugepages` + THP + NUMA + KV +
+      checkpoint + accuracy + performance + perf/W + perf/area + perf/$.
+- [ ] Discuss limited CPU-device + device-device link bandwidth + PCIe + PCIe lane /
+      speed / width + shared root complex + CPU lanes + NIC + NVMe + H2D + D2H + P2P +
+      NIC-GPU + GPUDirect + pinned + zero-copy + async + overlap + serialization +
+      packing + quantization + compression + batching + congestion + NUMA + topology +
+      NVLink + NVLink-C2C + Infinity Fabric + CXL + UCIe + optical + CPO + other
+      interconnects + mitigation + measured bottleneck.
+- [ ] Create **Master memory-technology comparison + pros/cons**; cover NVMe; NVMe-oF; NVMe
+      SSD; DRAM; DDR4 + DDR5; LPDDR; LPDDR4 / LPDDR4X / LPDDR5 / LPDDR5X / LPDDR6 `check`;
+      SRAM; **Z-Angle Memory (ZAM)**; verify Intel + SAIMEMORY + vertical DRAM + reported
+      schedule + prototype + commercialization + shipping + independent tests; HBM; GDDR;
+      eDRAM; Flash + NAND + NOR + QLC + TLC + 3D + Z-NAND; persistent + NVDIMM + SCM;
+      PCM + PCMS + 3D XPoint + Optane; MRAM + STT + SOT + eMRAM; ReRAM + memristor + ECRAM;
+      FeRAM + FeFET; Z-RAM + zram + zswap; CXL; pooled + disaggregated; HMC; Racetrack;
+      DNA; carbon + molecular + photonic + spin + quantum + exotic `check`; for **every
+      type**, pros + cons + architecture + cell + packaging + interface + protocol + capacity
+      + bandwidth + latency + read + write + erase + granularity + refresh + retention +
+      endurance + ECC + RAS + power + idle + active + peak + sustained + thermal + area +
+      cost + NRE + volume + yield + packaging + scaling + ecosystem + OS + driver + runtime
+      + compiler + accelerator + NIC + NUMA + chiplet + CXL + cloud + on-prem + edge +
+      embedded + datacenter + checkpoint + restore + accuracy + reliability + security +
+      verification + source + `reported` / `estimate` / `research` / `planned` + `shipping`
+      + `unverified`; explicitly distinguish NVMe storage + `zram` + Z-RAM + ZAM + CXL
+      transport + underlying memory cells.
+- [ ] Create **Master performance-counter type comparison across hardware**; CPU + uncore +
+      memory + cache + TLB + NUMA; GPU; tensor + MMA; systolic; dataflow; in-memory + PIM +
+      PNM; analog; 1-bit + ternary; NIC + SmartNIC + DPU + RDMA + NIC; switch + CPO +
+      optical + FEC + BER + link + congestion + retransmission + drop + flapping; SRAM +
+      DRAM + LPDDR + HBM + NVMe + Flash; CXL + pool; chiplet + multi-die + NUMA; embedded
+      + edge + FPGA + NPU; cloud + VM + container + Kubernetes + MIG + SR-IOV + multi-
+      tenant; RAS + acceptance testing + reliability + checkpoint + restore + accuracy;
+      counter + event + type + class + hardware + software + scope + per-die + per-chiplet
+      + per-thread + per-process + per-kernel + per-GPU + per-node + per-cloud + per-tenant
+      + per-NIC + per-memory + per-link + unit + formula + derived + sample + count + trace
+      + period + filter + event + scheduling + multiplexing + scaling + `time_enabled` +
+      `time_running` + reset + overflow + snapshot + synchronization + timestamp + clock +
+      accuracy + reliability + profiling perturbation + permissions + privilege + cloud +
+      MIG + SR-IOV + version + hardware + vendor + formula + scope + availability + tool +
+      source + verification + `reported` + `estimate` + `unverified`; interactive sortable +
+      filterable + per-hardware + per-kernel + per-process + per-node + perf + perf/W +
+      perf/area + perf/$ + perf/rack + cloud + on-prem + edge + embedded + datacenter.
+- [ ] Add **performance counters + profiling + instrumentation discussion**; hardware +
+      software events; PMU + uncore + accelerator + NIC + memory + link + RAS + power +
+      thermal + reliability + security; event availability + permissions + version + cloud +
+      restrictions; **multiplexing + sampling + scaling + overflow + reset + timestamp +
+      synchronization + scope + attribution + accuracy + reliability + profiling overhead**;
+      formula `IPC`, `CPI`, cache + TLB + memory + bandwidth + FLOPS + tensor + stall +
+      occupancy + network + checkpoint + accuracy + recovery + perf/W + perf/area + perf/$;
+      **Linux `perf` + `perf_event_open` + `perf list/stat/record/report` + `bpftrace` +
+      `ftrace` + PAPI + LIKWID + Intel VTune + AMD μProf + Arm Streamline + Apple
+      Instruments**; **NVIDIA Nsight Compute `ncu` + Nsight Systems `nsys` + CUPTI + NVTX
+      + DCGM + `nvidia-smi`**; **AMD `rocprof` + `rocprofv3` + `rocprofiler-sdk` + RGP +
+      `amd-smi` + `rocm-smi` + `RDC`**; Gaudi + TPU + Trainium + FPGA + embedded + other
+      vendor `check`; `hwaccel/`; `tensorverify/`; `agentic-ecosystem/`; verification +
+      checkpoint + restore + accuracy + source + `unverified`.
+- [ ] Create **Logic-cell + foundry + physical-design + manufacturing + reliability matrix**;
+      logic cells; NAND + NOR + inverter + buffer + MUX + XOR + XNOR + AOI + OAI + complex
+      + latch + flip-flop + scan + multi-bit + retention + always-on + clock + isolation +
+      level shifter + power switch + filler + tap + IO + analog + macro + custom; high-
+      performance + regular + low-power + low-leakage + fast + slow + high-density + multi-
+      Vt + drive + track + height + skew + speed + density + area + power + leakage +
+      thermal + verification; **TSMC HD + HC + HPC + N2X + N3X `check`**; **Intel 18A +
+      18A-P + 180 HP + 160 HD + Power Boost W3P `check`**; **Intel**; **Samsung**;
+      **GlobalFoundries**; **UMC**; **SMIC**; **Tower**; **X-FAB**; **open PDK**; other
+      vendor + foundry + process + node + PDK + revision + license; `reported`, `estimate`,
+      `unverified`; pros + cons.
+- [ ] Discuss **thermal + power + density + reticle size + reliability + yield**; hotspots;
+      heat flux; junction + package + board + ambient; thermal resistance + conductivity +
+      gradient + runaway; cooling + liquid + heat sink + TIM + packaging + CTE + warpage;
+      temperature + frequency + voltage + current + power + leakage + `dI/dt` + `dV/dt` +
+      IR drop + EM + PDN + noise + ESD + signal + power integrity + checkpoint + recovery;
+      **Performance**; **Performance/Watt**; **Performance/Area**; perf/$; perf/rack;
+      transistor + logic + chip + cell + track + CPP + metal + area + floorplan + pin +
+      package + I/O + memory + bandwidth density; **maximum reticle field + printed +
+      exposed + scanner + shot + pitch + EUV + OPC + reticle-limited die + reticle
+      stepping + non-rectangular + chiplet + multi-die + 3D + KGD + test + verification +
+      packaging + assembly + cost + schedule**; process + printed + exposed; don't assume
+      universal dimensions; check per foundry + node + PDK + design rules + OEM + OCP;
+      **PVT + FF + TT + SS + FS + SF + FFG + SSG + corner + margin + variation + mismatch
+      + process window + DFM + DRC + LVS + ERC + antenna + hold + setup + slew + fanout +
+      timing + IR + EM + signoff**; **D0 + killer + random + systematic + clustered +
+      spatial + patterned + particle + contamination + lithography + etch + CMP + metal +
+      via + contact + implant + alignment + overlay + CD + yield + learning + ramp +
+      clustering + scrap + rework + KGD + FT + WS + burn-in + screens + DFT + ATPG + scan
+      + BIST + test coverage + test escape + DPM + marginality + repair + spare + remap +
+      redundancy + DPPM + KGD + PPM + FIT + MTBF + MTTF + MTTR + RMA + FRU + replacement
+      + field return + errata + stepping + incident**; **aging + NBTI + PBTI + HCI + TDDB
+      + stress migration + thermal cycling + SRAM + soft + hard + SEU + SET + SER + SDC +
+      silent + poison + Xid + MCE + CPER + RAS + ECC + scrub + checkpoint + restore +
+      accuracy + replay + reset + recovery + reliability + source + verification +
+      `check`.
+- [ ] List + test hardware-failure + acceptance tools: `nvbandwidth`; NCCL Tests
+      `all_reduce_perf`, `all_gather_perf`, `reduce_scatter_perf`, `alltoall_perf`,
+      `broadcast_perf`, `sendrecv_perf`, correctness + performance; RCCL tests; NVIDIA
+      DCGM `dcgmi diag`, `dcgmi health`, `dcgmi stats`, `dcgmi nvlink`, `nvidia-smi`,
+      ECC, `ROW_REMAPPER`, Xid, NVLink, PCIe, memory, thermal, power, Fabric Manager;
+      GPU Burn; `compute-sanitizer`, `memcheck`, `racecheck`, `synccheck`, `initcheck`;
+      `memtest86`, `memtest86+`, `memtester`, `stressapptest`, `stress-ng`, `mcelog`,
+      `rasdaemon`, `EDAC`, `ipmitool`, `BMC`, `fio`, `badblocks`, `smartctl`,
+      `nvme self-test`, `numactl`, `hwloc`, NUMA, CXL `cxl`, `ndctl`, `daxctl`; NIC
+      tests `perftest`, `ib_write_bw`, `ib_read_bw`, `ib_send_bw`, `ib_send_lat`,
+      `ib_write_lat`, `ib_read_lat`, `ib_atomic_*`, `rping`, `fi_pingpong`, `fi_info`,
+      `ucx_perftest`, `ibv_devinfo`, `ibstat`, `iblinkinfo`, `ibnetdiscover`,
+      `ibqueryerrors`, `ibping`, `perfquery`, `ibdiagnet`, `ibdiag`, `ibsysstat`,
+      `iperf3`, `netperf`, `sockperf`, `ethtool`, `ethtool -S`, `ethtool -t`, `ethtool
+      -m`, FEC, BER, PRBS, BERT, OTDR, `mlnx_perf`, `mst`, `mstflint`, `mlxlink`, DOCA;
+      **OSU Micro-Benchmarks**, Intel MPI Benchmarks, HPL, HPL-MxP, HPCG, DGEMM, STREAM;
+      **AMD RVS**, `rocm_bandwidth_test`, **RDC**, `amd-smi`, `rocm-smi`, **RCCL**;
+      **Intel Gaudi `hl_qual`**, `hl-smi`, `xpu-smi`, `xpumcli`; **OCP**, OCP-Diag;
+      OEM; cloud; checkpoint + restore + accuracy + memory + network + fabric + CPU +
+      storage + thermal + power + reliability + soak + burn-in + stress + scrub +
+      remapping + silent corruption + silent numerical error + link flapping + hangs +
+      Xid + reset + recovery + checkpoint validity + fault injection `safe only` +
+      failure injection `safe only` + replacement + RMA; check current tool + version +
+      syntax + permissions + production safety + `unverified`.
 - [ ] Crosswalk to `hwaccel/`, `tensorverify/`, `agentic-ecosystem/`.
 - [ ] Include per-reference summaries, notes, full-text copies where permitted, progress.
 - [ ] Keep every claim tagged `reported`, `estimate`, `unverified`; keep unchecked vendor
