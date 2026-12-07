@@ -46,6 +46,9 @@ including the `/dev` device nodes, ioctl interfaces, memory-mapping APIs, and re
 
 ### AMD ROCm / HIP
 
+AMD Instinct accelerators (MI300-series and later) are programmed through the ROCm/HIP runtime via the
+`amdgpu` kernel driver; see the [AMD Instinct documentation](https://instinct.docs.amd.com/latest/).
+
 | Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | `hipMalloc` / `hipFree` | pytorch, rccl, sglang, triton, tvm, deepspeed | `/dev/dri/card*`, `/dev/rocm*` | `hipError_t`, `hipDeviceSynchronize`, `hipGetErrorString` |
@@ -136,7 +139,7 @@ NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA and vendor runtimes.
 | DRM | GPU/compute acceleration device framework, modesetting, GEM, scheduler | Common base for DRM_ACCEL and GPU drivers; shared for ML accelerators |
 | DMA-BUF | Memory management / buffer sharing between processes and frameworks | Used by NCCL, DeepEP, ROCm SHMEM, oneDNN, XLA for interop; `dma-buf` subsystem shared by all frameworks |
 | DRM scheduler | GPU job scheduling (DRM_SCHED) | Used by DRM_ACCEL and amdgpu/i915 to schedule compute and acceleration workloads |
-| GEM / shmem / HMM | Graphics memory management | DRM_GEM_* helpers used by DRM_ACCEL for user-space memory |
+| GEM / shmem / [HMM](https://docs.kernel.org/mm/hmm.html) | Graphics memory management | DRM_GEM_* helpers used by DRM_ACCEL for user-space memory; HMM (Heterogeneous Memory Management) mirrors accelerator memory into CPU page tables for on-demand migration and shared access |
 
 ## Cross-Project Driver Sharing
 

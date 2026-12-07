@@ -942,7 +942,7 @@ engine.submit_async(queues=[q0, q1], cmd_buffers=[cmd0, cmd1])
 - Bare-metal/NPU SDKs (e.g. Qualcomm NNAPI, Arm Ethos-Z, Intel NPU SDK) without DRM integration
 - Full GPU-mode drivers (amdgpu/i915) when acceleration hardware overlaps with graphics
 
-**Compute or memory bound.** Compute-bound for inference kernels; memory-bandwidth-bound for training/state movement through DMA-BUF.
+**Compute or memory bound.** Compute-bound for inference kernels; memory-bandwidth-bound for training/state movement through DMA-BUF / [HMM](https://docs.kernel.org/mm/hmm.html) (Heterogeneous Memory Management) device-memory mirroring.
 
 **Hardware relevance.** Relevance rises with CPU-integrated NPUs (AMD Ryzen AI, Intel Meteor Lake, Arm Ethos-U) and PCIe AI accelerators (Qualcomm Cloud AI, HabanaLabs AIP, Rockchip NPU). The DRM_ACCEL framework unifies scheduling, allocation and fault isolation across these.
 
