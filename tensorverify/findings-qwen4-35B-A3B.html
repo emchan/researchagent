@@ -1550,6 +1550,74 @@ tensor-level specification. AMX/SME eliminate the concurrency problem and are th
 provided statements are parameterized over SME&rsquo;s scalable VL.
 </p>
 
+<h3 id="s7chal">7.4 Challenges of formally verifying each ISA, ranked by difficulty</h3>
+<p>The ranking below is an assessment made for this survey (1 = easiest to verify formally, 5 = hardest). It reflects the size of the semantic contract a verifier must capture, not the availability of tooling alone — note how the two rankings diverge for NVIDIA PTX, which has the largest hazard surface but the most mature tooling.</p>
+<table>
+<caption><b>Table 5.</b> Challenges of formally verifying each ISA, with assessed difficulty ranking. &ldquo;Difficulty&rdquo; = how hard it is to formally verify tensor kernels on this ISA (1 = easiest, 5 = hardest; assessed).</caption>
+<thead><tr>
+<th>Rank</th><th>ISA / family</th><th>Key challenges of formal verification</th><th>Difficulty (assessed)</th><th>Why / mitigations</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><b>Arm SME</b></td>
+<td>Streaming-mode state transitions (SMSTART/SMSTOP, SVCR, PSTATE.SM); ZA outer-storage accumulator semantics; SVE vector-length scalability; interaction with the Arm memory model</td>
+<td><span class="partial">2 / 5</span></td>
+<td>Matrix extension is single-threaded per processing element, so the warp-race class of bugs does not exist; mode transitions are documented state changes, not interleavings</td>
+</tr>
+<tr>
+<td>1</td>
+<td><b>Intel Xeon AMX</b></td>
+<td>Tile coherence with ordinary memory (tile loads/stores vs. cache); tile configuration state; floating-point accumulation order in tile matrix-multiply-accumulate</td>
+<td><span class="partial">2 / 5</span></td>
+<td>Tile ops are single-threaded per core — the concurrency problem collapses to ordinary SMP coherence; documented tile semantics (TM0&ndash;TM7)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><b>AMD CDNA 3 / 5</b></td>
+<td>No formally analyzed weak-memory model equivalent to PTX's (Lustig et al.); scoped atomics + global semaphore barriers; wavefront-64 semantics; CDNA&nbsp;5 block-scaled FP4/FP6/FP8 formats and newer async copy paths</td>
+<td><span class="partial">3 / 5</span></td>
+<td>MFMA instructions are <em>synchronous</em> with documented shapes — accumulation order is part of the ISA contract, making them <em>easier</em> to model than PTX's async wgmma/tcgen05; TensorLean lists AMD as future work (§8)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><b>Intel vISA</b></td>
+<td>Graphics-oriented instruction classes (send/compute messages, BARRIER/NBARRIER/SBARRIER); per-hardware-generation lowering is a trusted step; thin formal tooling relative to CUDA</td>
+<td><span class="partial">3 / 5</span></td>
+<td>Documented virtual ISA with PTX-like structure — the same Layer-1 mechanization strategy applies; the main cost is building the tooling, not capturing the semantics</td>
+</tr>
+<tr>
+<td>5</td>
+<td><b>NVIDIA PTX (&rarr; SASS)</b></td>
+<td>Richest hazard surface: weak-memory model with scoped ops and morally-strong ordering; underspecified tensor-core accumulation order (wgmma/tcgen05 commit groups); async-engine completion (TMA, cp.async); undefined-behavior corners; undocumented per-architecture SASS lowering; warp scheduling assumptions</td>
+<td><span class="no">4 / 5</span></td>
+<td>Hard because the contract is large and partially underspecified — but it is the <em>best-documented</em> of the GPU targets and has the most mature tooling (TensorLean, TxVerify, SentryWard, lean_kernel_verify); verify at PTX and treat lowering + silicon as trusted</td>
+</tr>
+<tr>
+<td>5</td>
+<td><b>AWS Trainium</b></td>
+<td>The kernel-visible contract is engine-stream semantics, not threads; synchronization is compiler/SDK-managed (Neuron SDK), so the verifier must identify which orderings are guaranteed vs. author-provided; opaque network-on-chip; partition/stride rules</td>
+<td><span class="no">4 / 5</span></td>
+<td>Happens-before transfers unchanged (&ldquo;thread&rdquo; &rarr; engine stream), but the trust boundary is harder to state because the compiler mediates synchronization</td>
+</tr>
+<tr>
+<td>7</td>
+<td><b>Google TPU</b></td>
+<td>Opaque at kernel level: systolic-array dataflow and synchronization live in the compiler (XLA); no kernel-visible memory model or barrier contract; verification must move up the stack</td>
+<td><span class="no">5 / 5</span></td>
+<td>Not kernel-verifiable as such — the practical route is compiler-level verification (XLA/Mosaic passes) plus the documented collective semantics; this is why TPU rates &ldquo;medium&rdquo; in the transfer scorecard only at the compiler layer</td>
+</tr>
+<tr>
+<td>4&ndash;5</td>
+<td><b>Other systolic arrays</b></td>
+<td>Vendor-specific interconnects and dataflow schedules; typically opaque at kernel level; no public weak-memory model</td>
+<td><span class="partial">4&ndash;5 / 5</span></td>
+<td>Apply the §7.3 decision rule: if there is no documented virtual ISA, verification moves to the compiler or the programming-model layer (as on TPU)</td>
+</tr>
+</tbody>
+</table>
+<p class="small">Ranking rationale: ranks 1&ndash;2 are targets where the hardware <em>removes</em> the concurrency problem (single-threaded matrix extensions); rank 3 targets have synchronous, documented matrix semantics but no formal memory model; ranks 4&ndash;5 are targets whose contract is large, partially underspecified, or compiler-mediated. The assessed difficulty is a survey judgement, not a figure reported by any of the surveyed systems.</p>
+
 <div class="infographic">
   <div class="ig-title">Section 7 infographic — what translates, what does not (click a side)</div>
   <div class="ig-row">
