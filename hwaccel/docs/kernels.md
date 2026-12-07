@@ -36,7 +36,7 @@ per-family deep-dives (with commit hashes) follow in the next section.
 | **Elementwise add/mul/scale** | ggml `add.cu`, `acc.cu`, `scale.cu` | hipified elementwise | `add-id.cpp`, `binbcast.cpp`, `element_wise.cpp` | `add.comp`, `mul.comp`, `scale.comp` | `add.cl`, `mul.cl` (TFLite CL elementwise) | `binbcast.metal`, MPS `BinaryOps.mm` | DML binary metacommand | `triton_kernels/reduce.py` family | `binary-ops.cpp`, `vec.cpp` | XLA fusion | ACLNN add/mul | Gaudi elementwise | `mudnn.cu` | `binary.wgsl`, `scale.wgsl` |
 | **Reductions (sum/mean/argmax)** | ggml `sum.cu`, `sumrows.cu`, `mean.cu` | hipified reductions | `norm.cpp`, `topk-radix.cpp` | `sum.comp`, `argmax.comp` | TFLite CL reductions | `reduce.metal`, MPS `ReduceOps.mm` | DML reduction metacommand | `triton_kernels/reduce.py` | `ReduceOpsKernel.cpp`, `ReduceAllOpsKernel.cpp` | XLA reduce | ACLNN reduce | Gaudi reduce | `mudnn.cu` | `sum_rows.wgsl`, `argmax.wgsl` |
 | **Linear attention (GDN / SSM / WKV / GLA)** | ggml `gated-delta-net.cu`, `gated-delta-net-mma.cu`, `ssm-conv.cu`, `ssm-scan.cu`, `wkv.cu` | hipified GDN/SSM | `gated_delta_net.cpp`, `wkv.cpp`, `gla.cpp` | `gated_delta_net*.comp`, `dsv4_hc_*.comp` | `gated_delta_net.cl`, `dsv4_hc.cl` | `gated_delta_net.metal`, `ssm.metal`, `wkv.metal` | DML graph ops | vLLM `rdna35_gdn_chunked.cu` (ROCm) | `cpu_fused_moe` / GDN state on AMX (`c6c33f2b1f`) | Mamba/SSM XLA kernels | ACLNN recurrent ops | Gaudi GDN | — | `gated_delta_net.wgsl`, `ssm_conv.wgsl`, `ssm_scan.wgsl` |
-| **Collectives (all-reduce / all-gather)** | NCCL `prims_ll.h`, `prims_ll128.h`, `prims_simple.h`, `symmetric/` | RCCL `prims_ll*.h`, `alltoall_gda.h`, `msccl_kernel_impl.h` | oneCCL (`tensorflow`), XCCL (`tgi`), SHM kernels (`sglang`) | Vulkan(NCCL) CI only (`b16f15350`) | TFLite CL no collectives | MPS nonblocking isend/irecv (`9311fd559`) | DML device graph, no NCCL equivalent | `triton_kernels/distributed.py` | Gloo, `shm.cpp`, MPI | XLA all-reduce / `all_gather.py` | HCCL via CANN | Gaudi CCL | `mudnn.cu` | — |
+| **Collectives (all-reduce / all-gather)** | NCCL `prims_ll.h`, `prims_ll128.h`, `prims_simple.h`, `symmetric/`; MSCCL `msccl_interpreter.h` | RCCL `prims_ll*.h`, `alltoall_gda.h`, `msccl_kernel_impl.h` | oneCCL (`tensorflow`), XCCL (`tgi`), SHM kernels (`sglang`) | Vulkan(NCCL) CI only (`b16f15350`) | TFLite CL no collectives | MPS nonblocking isend/irecv (`9311fd559`) | DML device graph, no NCCL equivalent | `triton_kernels/distributed.py` | Gloo, `shm.cpp`, MPI | XLA all-reduce / `all_gather.py` | HCCL via CANN | Gaudi CCL | `mudnn.cu` | — |
 | **Optimizer step (Adam / AdamW)** | ggml `opt-step-adamw.cu`, `opt-step-sgd.cu` | hipified optimizer kernels | `opt-step.cpp` | `opt_step_adamw.comp`, `opt_step_sgd.comp` | TFLite CL training ops | MPS `FusedAdamKernel.mm`, `FusedAdamWKernel.mm` | DML optimizer op | Triton Adam kernels | `csrc/cpu/adam.cpp`, GIL-release (`71ee91cf2`) | XLA optimizer fusion | NPU fused LAMB/Lion (`2b14a066b`) | Gaudi fused Adam | — | — |
 
 **How to read the large table.** A cell is the *representative* kernel in that repo/backend, not an
@@ -49,7 +49,7 @@ in these clones — see `ggml-webgpu/` (53 WGSL shaders) and `ggml-musa/mudnn.cu
 
 | Backend | Projects carrying kernels | Kernel location (verified) |
 |---|---|---|
-| CUDA (NVIDIA) | pytorch, tensorflow, vllm, sglang, xformers, flash-attention, sageattention, cutlass, deep-ep, deep-gemm, nccl, thunderkittens, megakernels, cuda-tile, llama-cpp | `pytorch/aten/src/ATen/native/cuda/` (222 `.cu`), `llama-cpp/ggml/src/ggml-cuda/` (309 `.cu`/`.cuh`), `vllm/csrc/`, `cutlass/examples/` |
+| CUDA (NVIDIA) | pytorch, tensorflow, vllm, sglang, xformers, flash-attention, sageattention, cutlass, deep-ep, deep-gemm, nccl, msccl, thunderkittens, megakernels, cuda-tile, llama-cpp | `pytorch/aten/src/ATen/native/cuda/` (222 `.cu`), `llama-cpp/ggml/src/ggml-cuda/` (309 `.cu`/`.cuh`), `vllm/csrc/`, `cutlass/examples/` |
 | ROCm / HIP (AMD) | pytorch, vllm, sglang, xformers, flash-attention, tensorflow, llama-cpp, rccl, triton, directml | `pytorch/aten/src/ATen/native/hip/`, `vllm/csrc/rocm/`, `triton/third_party/amd/`, `rccl/src/device/`, `tensorflow/third_party/xla/xla/stream_executor/rocm/` |
 | SYCL / oneAPI (Intel) | sycl-tla, sycl-compiler, llama-cpp, pytorch (XPU), vllm (XPU), sglang, tensorflow | `sycl-tla/examples/`, `llama-cpp/ggml/src/ggml-sycl/` (179), `sycl-compiler/sycl/`, `pytorch/aten/src/ATen/native/xpu/` |
 | Vulkan | llama-cpp, pytorch, tensorflow (API level) | `llama-cpp/ggml/src/ggml-vulkan/vulkan-shaders/` (206), `pytorch/aten/src/ATen/native/vulkan/glsl/` (120) |
@@ -65,7 +65,7 @@ in these clones — see `ggml-webgpu/` (53 WGSL shaders) and `ggml-musa/mudnn.cu
 | MUSA (Moore Threads) | llama-cpp, sglang | `llama-cpp/ggml/src/ggml-musa/mudnn.cu` |
 | WebGPU | llama-cpp | `llama-cpp/ggml/src/ggml-webgpu/` (53 `.wgsl` + `.tmpl`) |
 | Hexagon / Ethos-U / zDNN | llama-cpp | `llama-cpp/ggml/src/ggml-hexagon/htp/`, `ggml-et/et-kernels/src/`, `ggml-zdnn/` |
-| Collectives | nccl, rccl, deep-ep, deepspeed | `nccl/src/device/`, `rccl/src/device/`, `deep-ep/csrc/`, `deepspeed/csrc/comm/` |
+| Collectives | nccl, rccl, msccl, deep-ep, deepspeed | `nccl/src/device/`, `rccl/src/device/`, `msccl/src/collectives/device/`, `deep-ep/csrc/`, `deepspeed/csrc/comm/` |
 
 ---
 
@@ -124,6 +124,12 @@ low-latency kernels, CUDA-graph-capturable variants (`deep-ep 92fe2de`, `a8299ca
 `sendrecv.h`, protocols `prims_ll.h`/`prims_ll128.h`/`prims_simple.h`, `op128.h`,
 `general/`, `network/`, `symmetric/`. Host side: `src/transport/` (`net_ib`, `coll_net.cc`,
 `multicast.cc`, `mc_arena.cc`), `src/register/`, `src/mnnvl.cc`, `src/sym_kernels.cc`.
+
+**MSCCL** — `src/collectives/device/`: `msccl_interpreter.h` (executes XML/MSCCLang schedules
+on NCCL primitives), `prims_ll.h`/`prims_ll128.h`/`prims_simple.h`, `reduce_kernel.h`,
+`stride_copy.cu`, `all_to_all.h`, `all_reduce.h`/`all_gather.h`/`reduce_scatter.h`. Host side:
+`src/graph/topo.cc` + `src/graph/xml.cc` parse and register algorithms, `src/enqueue.cc`
+selects one by size/protocol. CUDA-only (built on NCCL; no ROCm/SYCL path).
 
 **ThunderKittens** — `include/` (`kittens.cuh`, `ops/`, `types/`, `pyutils/`, `based/`,
 `common/`) and `kernels/`: `attention`, `gemm`, `fftconv`, `flux`, `hedgehog`, `layernorm`,
@@ -592,7 +598,7 @@ OpenVINO 109, Ethos-U 67, zDNN 14, CANN 6, MUSA 2 files.
 | LL128 | `prims_ll128.h` | `prims_ll128.h` | NCCL tunes LL128 perf (`22ee0247`); AMD gates on 128B atomicity |
 | Simple | `prims_simple.h` | `prims_simple.h` | identical structure |
 | AllToAll | `all_gather_v.h` + sendrecv | `alltoall_gda.h`, `alltoall_pivot.h` | AMD adds GPUDirect-Async (rocSHMEM) and pivot variants (`27648b0`) |
-| Algorithm-driven | `general/` | `msccl_kernel_impl.h`, `src/msccl.cc` | MSCCL kernels are ROCm-side |
+| Algorithm-driven | NCCL `general/`; MSCCL `msccl_interpreter.h` (XML/MSCCLang) | `msccl_kernel_impl.h`, `src/msccl.cc` (RCCL's MSCCL++) | MSCCL is a CUDA/NCCL custom-algorithm runtime; RCCL ships the separate mscclpp implementation on ROCm |
 | Symmetric windows | `src/device/symmetric/`, `src/sym_kernels.cc`, `src/mnnvl.cc` | `src/device/symmetric/`, `src/sym_kernels.cc` | RCCL adds AINIC (`9f4651f`) and amd-smi topology (`cd745b1`) |
 | EP dispatch | DeepEP NVLink/IBGDA (`csrc/kernels/`) | MoRI / MoRI-IO (`pytorch fd770cc55b3`, `vllm 356cac99ce`) | device-initiated transport on both, different NIC APIs |
 

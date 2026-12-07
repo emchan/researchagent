@@ -59,6 +59,9 @@
  "megakernels": {
   "cuda": 4
  },
+ "msccl": {
+  "cuda": 12
+ },
  "nccl": {
   "cpu": 1,
   "cuda": 17
@@ -107,7 +110,7 @@
  "tgi": {
   "cpu": 1,
   "cuda": 3,
-  "hpu": 4,
+  "hpu": 5,
   "ipex": 7,
   "neuron": 3,
   "oneapi": 1,
