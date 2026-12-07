@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research: Part V (Ch 21-22) + Part VI (Ch 23-29) + Appendices B/D — snapshot 2026-12-06</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; max-width: 1100px; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #bbb; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; font-size: 0.92rem; }
+  th { background: #f0f0f0; }
+  .tag-reported { background:#e8f5e9; padding:0.05rem 0.35rem; border-radius:4px; font-weight:600; }
+  .tag-estimate { background:#fff8e1; padding:0.05rem 0.35rem; border-radius:4px; font-weight:600; }
+  .tag-unverified { background:#fbe9e7; padding:0.05rem 0.35rem; border-radius:4px; font-weight:600; }
+  .summary { background:#f5f8ff; border-left:4px solid #4a6fdc; padding:0.6rem 1rem; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1.1rem; }
+  a { color: #2456b8; }
+  .oq { background:#fafafa; border-left:4px solid #999; padding:0.6rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>Research partial results — Part V, Part VI, Appendixes B/D</h1>
+<p>Research subagent: qwen4-35b-a3b. Snapshot date: 2026-12-06 (all access dates 2026-12-06).
+Evidence tags: <span class="tag-reported">reported</span> (vendor/press claim), <span class="tag-estimate">estimate</span> (computed/judgment), <span class="tag-unverified">unverified</span>.</p>
+<p>Status: <strong>IN PROGRESS — skeleton, research ongoing</strong></p>
+</header>
+
+<!-- ============ CH 21 ============ -->
+<section id="research-ch21">
+<h2>Ch 21. Next steps by player</h2>
+<div class="summary">
+<ul>
+<li><span class="tag-reported">reported</span> NVIDIA: Vera Rubin NVL144 in volume production H2 2026 (3.6 EF FP4/rack, 13TB HBM4, 260TB/s NVLink6, 120–130kW air/liquid per rack); Rubin Ultra NVL576 2H 2027; Rubin CPX pulled from March 2026 GTC roadmap and reportedly redesigned (Kuo, Sept 2026) — treat as unresolved. NVIDIA also acquired Groq for ~$20B (announced ~Dec 2025/Jan 2026) and now sells Groq 3 LPU/LPX inference racks — a direct low-latency decode play (DOJ antitrust probe reported Sept 2026).</li>
+<li><span class="tag-reported">reported</span> AMD: MI400/Helios launched July 23, 2026 (Advancing AI): 72x MI455X per rack, 31TB HBM4, up to 2.9 EF FP4; OpenAI 6GW deal (Oct 6, 2025, warrants up to 160M shares, ~$90–100B potential lifetime revenue), Meta 6GW custom MI450, Anthropic up to 2GW. Shipments tracked for Q3 2026; OpenAI expects Helios online from Q4 2026. Roadmap: MI500 2027, MI600 2028.</li>
+<li><span class="tag-reported">reported</span> Intel: Xeon 6+ "Clearwater Forest" launched June 1, 2026 (Computex; 288 Darkmont E-cores/socket, Intel 18A, LGA 7529, 12-ch DDR5, 96 PCIe5 lanes) — first 18A datacenter CPU; shipping via Dell/HPE/Lenovo/Supermicro. Crescent Island inference GPU (Xe3P, 160–480GB LPDDR5X variants reported, 350W air-cooled) sampling 2H 2026; Gaudi 3 still on sale (~$125k/8-card kit reported); $350M SambaNova partnership (Feb 2026) for prefill/decode/agent split; Diamond Rapids 2H 2026+; rack reference: up to 128 CPUs + 384TB DDR5 in 100kW.</li>
+<li><span class="tag-reported">reported</span> Arm/AWS: Graviton5 GA June 10, 2026 (192 Neoverse V3 cores, TSMC 3nm, 4 chiplets, PCIe Gen6, DDR5 8800 MT/s; 13 EC2 families by re:Invent 2026 incl. X9g 3TiB RAM, X9gd 11.4TB NVMe, C9gn 600Gbps w/ Nitro v7 1.6Tbps). Trainium3 GA (re:Invent 2026, Dec 2); Trainium3SR SRAM decode chip preview (4GB SRAM/package, 2,200 tok/s/user on 1.1T "Ergo" model, 5x vs Trainium3); Trainium4 concept upgraded to 10x FP4 vs T3, targeted H2 2027; AWS plans NVLink Fusion support; AWS chip business run-rate &gt;$25B.</li>
+<li><span class="tag-reported">reported</span> Hyperscaler 2026 capex guidance (multiple trackers, figures differ by definition): Amazon ~$200B (raised to ~$220B per one Oct tracker), Alphabet $175–205B, Microsoft ~$120–190B (guidance cut twice per one tracker on lease reclassification + delivery delays), Meta $115–145B; combined ~$630–740B. Oracle ~$35–50B. Note the spread across sources — use ranges, cite definitions.</li>
+<li><span class="tag-reported">reported</span> Neoclouds: CoreWeave Q2 2026 revenue $2.575B (+112% YoY), backlog ~$104B, debt $35.1B vs $5.5B cash, FY26 guide $12.4–13.2B, 1.5GW active/3.7GW contracted; Nebius Q2 revenue $582M (+454%), debt $8.5B, &gt;$40B commitments (Meta up to $27B, MSFT up to ~$19.4B); Lambda backlog reportedly ~$50B (press); Nscale contracted value $103.4B; Applied Digital lease revenue $36B.</li>
+<li><span class="tag-estimate">estimate</span> Writer framing: the 2026–2027 "next step" for every player is the same physical test — deliver HBM4/CoWoS-constrained rack volume at promised power densities while software (ROCm, oneAPI, vLLM-on-AMD) matures. Buyer next step: qualify Rubin and Helios against installed Grace Blackwell with your own agentic trace before committing; negotiate CPX-style decode SKUs as options, not promises.</li>
+</ul>
+</div>
+<h3>FINDINGS</h3>
+<table>
+<tr><th>Player</th><th>Next step (as of 2026-12-06)</th><th>Evidence &amp; sources (accessed 2026-12-06)</th></tr>
+<tr><td>NVIDIA — Rubin</td><td>Vera Rubin NVL144 volume production 2H 2026; ~144 Rubin GPU dies (72 packages), 36 Vera CPUs (88 Arm cores, 176 threads, 1.8TB/s NVLink-C2C), 3.6 EF FP4 inference / 1.2 EF FP8 training per rack (3.3x GB300 NVL72 claimed); 13TB HBM4 (~13TBps), 75TB fast memory, 260TB/s NVLink6, 28.8TB/s CX9; rack draw reported 120–130kW (one source claims up to 600kW class racks by 2027 for NVL576). Rubin GPU: 288GB HBM4 @ 22TB/s, 50 PFLOPS NVFP4. Rubin Ultra NVL576: 2H 2027 across eight MGX racks (Kyber).</td><td><span class="tag-reported">reported</span> https://www.datacenterdynamics.com/en/news/nvidia-announces-vera-rubin-superchip-for-late-2026 ; https://www.techpowerup.com/342049/nvidia-vera-rubin-nvl144-servers-set-for-2026-volume-production ; https://www.introl.io/blog/nvidia-vera-rubin-gpu-600kw-racks-2027 ; https://gpuperhour.com/blog/nvidia-gpu-roadmap</td></tr>
+<tr><td>NVIDIA — naming/slip risk</td><td>NVL144 renamed NVL72 (package counting) ~Dec 2025–Feb 2026 per SemiAnalysis; Tom's Hardware reported July 6, 2026 that SemiAnalysis projects Kyber NVL144 slipping to 2028 on midplane manufacturing problems; NVIDIA response: "Our roadmap is intact." Production shipments of Rubin reportedly began Aug 2026; CoreWeave cloud availability Sept 30, 2026 ("early access"). Treat slip reports as risk-to-negotiate, not established.</td><td><span class="tag-unverified">unverified</span> (contested) https://gpuperhour.com/blog/nvidia-gpu-roadmap</td></tr>
+<tr><td>NVIDIA — Groq/Mellanox line</td><td>NVIDIA acquired/licensed Groq LPU technology for ~$20B (announced ~Dec 2025–Jan 1, 2026 per deal trackers; GTC March 2026 launch of Groq 3 LPU + LPX inference accelerator rack). Groq 3 LPU: SRAM-based, ~500MB on-package, ~150TB/s bandwidth (vs Rubin HBM 288GB/22TB/s) — positions LPU for low-latency decode/agentic loops, Rubin for throughput. DOJ antitrust probe reported Sept 10, 2026. ByteDance reportedly building Groq-style chip with InnoStar (May 2026, The Information via DigiTimes). NVIDIA also prepping Groq chips for China market (Reuters, Mar 2026). Mellanox lineage = CX9 NICs in Rubin racks; NVLink Fusion opening NVLink to third parties.</td><td><span class="tag-reported">reported</span> https://www.metavert.io/compare/nvidia-vs-groq ; https://www.digitimes.com/topic/nvidia-groq_us_20_billion_acquisition/a002694.html ; https://www.firestrike.ai/deals/groq-nvidia-acquisition-2026 ; https://finance.yahoo.com/sectors/technology/articles/nvidias-20-billion-groq-acquisition-141500569.html</td></tr>
+<tr><td>AMD</td><td>MI400 family launched July 23, 2026: MI455X 432GB HBM4/GPU (up to 23.3TB/s per AMD; 19.6TB/s cited in some coverage — flag discrepancy), Helios rack = 72 MI455X + 18 EPYC "Venice" (Zen 6, TSMC 2nm) CPUs, 31TB HBM4, 1.4PB/s scale-up bandwidth, up to 2.9 EF FP4. Partners: OpenAI (6GW; first 1GW MI450 2H 2026; Helios online Q4 2026 per OpenAI), Meta (6GW custom MI450 from 2H 2026), Anthropic (up to 2GW MI450; first 1GW 1H 2027), plus Oracle, Microsoft, HUMAIN, Vultr, Cirrascale, Tensorwave; systems from Bull, HPE, Lenovo, Supermicro. AMD Q1 2026 data-center revenue $5.8B (+57% YoY); MI400 revenue ~$7.2B forecast 2026. MI500 2027, MI600 2028. Constraint: TSMC CoWoS + HBM4.</td><td><span class="tag-reported">reported</span> https://www.aquanode.io/blog/amd-mi400-mi450-guide ; https://www.metirai.com/blog/amd-advancing-ai-2026-mi450-helios-instinct-nvidia-challenge ; https://mirrorfrog.com/en/blog/amd-advancing-ai-2026-mi450-helios-12gw ; https://tech-insider.org/amd-advancing-ai-2026 ; https://blofin.com/en/academy/education/amd/amd-ai-chip-roadmap-mi450-and-helios-explained</td></tr>
+<tr><td>Intel</td><td>Clearwater Forest Xeon 6+ launched June 1, 2026: up to 288 Darkmont E-cores, Intel 18A + Foveros Direct 3D/EMIB, LGA 7529, 12-ch DDR5, 96 PCIe5 lanes + CXL, 330–450W, 576MB L3; OEM availability immediate (Dell, HPE, Lenovo, Supermicro). Crescent Island (Xe3P) inference GPU: 160GB LPDDR5X (Tom's HW) / up to 480GB LPDDR (KAD) — spec discrepancy across sources; 350W air-cooled; customer sampling 2H 2026; positioned for agentic inference (big model footprint, low power). Gaudi 3 still shipping since late 2024 (~$125k per 8-card baseboard reported). Falcon Shores cancelled as commercial product. SambaNova partnership $350M (Feb 2026): GPUs prefill + SambaNova RDU decode + Xeon agent host CPUs, H2 2026. Rack reference design: 128x CPU, up to 36,864 E-cores, 384TB DDR5, 100kW. Diamond Rapids (P-core) 2H 2026+; Jaguar Shores rack-scale planned, unlikely before 2027. Commercial customers for Xeon-based disaggregated racks: Together.AI, Vector Core Compute.</td><td><span class="tag-reported">reported</span> https://en.wikipedia.org/wiki/Clearwater_Forest ; https://www.tomshardware.com/tech-industry/semiconductors/intel-chip-roadmap-2026-2028 ; https://www.embedica.ai/intel-ai-accelerators ; https://www.gpusmith.com/articles/en/intel-crescent-island-ai-gpu-explained ; https://physicalailab.io/en/intel-ai-chip-2026-gaudi-3-price-crescent-island-sambanova ; https://www.kad8.com/hardware/intel-launches-1.8nm-xeon-6-plus-and-ai-infrastructure-stack-at-computex-2026</td></tr>
+<tr><td>Arm + AWS</td><td>Graviton5 (Neoverse V3 base, Armv9.2-A, no SME) GA June 10, 2026 via EC2 M9g/M9gd; 192 cores, 4 chiplets TSMC 3nm, 192MB L3, PCIe Gen6, DDR5 8800 MT/s; AWS pitches for agentic AI (inference head, orchestration). re:Invent 2026 (Dec 2): Trainium3 GA; Nitro v7 (1.6Tbps/card, 4x prior, 10x message rate; Nitro Isolation Engine formally verified on Graviton5); C9gn 600Gbps; Trainium3SR SRAM decode preview; Trainium4 concept (10x FP4 vs T3, H2 2027); external Trainium3 chip sales from 2027 (Jassy); AWS plans NVLink Fusion. One source claims 60TB/s "memory bandwidth" and "2.3x efficiency vs x86" — vendor-adjacent numbers, use with caution.</td><td><span class="tag-reported">reported</span> https://www.techtimes.com/articles/318400/20260615/aws-rebuilds-its-server-cpu-around-agentic-ai-192-core-graviton5-launch.htm ; https://pc.watch.impress.co.jp/docs/column/ubiq/2068625.html ; https://www.polaris7.io/signals/aws-re-invent-2026-trainium3sr-trainium4-graviton5-details ; https://convergedigest.com/aws-custom-silicon-strategy-trainium3sr-trainium4</td></tr>
+<tr><td>Hyperscaler capex</td><td>2026 guidance varies by tracker/definition: Amazon $200B (Feb 5, 2026 guide; one Oct tracker says ~$220B); Alphabet $175–185B initial, $195–205B later (one tracker); Microsoft ~$110–120B early, "effectively ~$190B FY26" per DCD April, then cut to ~$170B on lease reclassification (one tracker) — definitions differ (incl. finance leases vs cash); Meta $115–135B → $135–145B; combined $630–740B (vs ~$376–388B 2025). Oracle ~$35–50B; Oracle RPO $664B per BlockWest table (company measure).</td><td><span class="tag-estimate">estimate</span> (ranges; sources use different measures) https://gpusmith.com/articles/en/hyperscaler-ai-capex-2026 ; https://dev.to/sanyukta_deb_85300fc843de/hyperscaler-capex-comparison-2026-microsoft-google-amazon-and-meta-2ac8 ; https://www.yieldtheory.app/blog/hyperscaler-ai-capex-tracker-2026 ; https://datacenterrichness.substack.com/p/hyperscalers-plan-630-billion-in ; https://introl.com/nl/blog/hyperscaler-capex-690-billion-microsoft-azure-power-bottleneck-2026</td></tr>
+<tr><td>Neoclouds</td><td>CoreWeave: Q2 2026 rev $2.575B (+112%), net loss $626M, capex $6.4B/qtr, backlog ~$104B (+$25B signed in first 6 wks of Q3), debt $35.1B vs cash $5.5B and equity $5.0B, total liabilities $72.0B; interest $640M/quarter; customers MSFT, OpenAI (up to $11.9B/5yr), Meta ($21B through 2032), Jane Street ($6B), Anthropic; ~67% customer concentration (one source). Nebius: Q2 rev $582M (+454%), loss $190M, debt $8.5B vs cash $8.0B, &gt;$40B commitments (Meta up to $27B incl. $15B option; MSFT up to ~$19.4B); 300MW Vineland build. Lambda: backlog reportedly $50B (press report, unverified here). Nscale: $103.4B contracted value. GPU depreciation: CoreWeave 6yr vs Nebius 4yr (one tracker) — depreciation policy is a key comparability caveat.</td><td><span class="tag-reported">reported</span> (company results via trackers) https://blockwest.co/research/neocloud-scorecard-q2-2026-backlog-capex-debt-gpu-clouds ; https://valueaddvc.com/blog/coreweave-vs-nebius-in-2026-which-ai-cloud-stock-wins ; https://aibubblemonitor.com/analysis/neocloud-stocks-debt-coreweave-nebius ; https://axis-intelligence.com/neocloud-statistics ; https://macroplane.com/blog/coreweave-stock ; https://alatirok.com/neocloud-economics-2026</td></tr>
+</table>
+<h3>OPEN QUESTIONS</h3>
+<ul>
+<li>MI455X memory bandwidth: 23.3TB/s (Aquanode citing AMD) vs 19.6TB/s (Metirai) — which is per-GPU spec vs sustained? Unresolved.</li>
+<li>Crescent Island memory: 160GB LPDDR5X (Tom's) vs 480GB LPDDR (KAD) — likely different SKUs/configs; verify with Intel datasheet.</li>
+<li>Did NVIDIA's Rubin production actually begin Aug 2026, and is CoreWeave's Sept 30 availability full GA? Single-source blog claims.</li>
+<li>Microsoft FY26 capex: $120B vs $170B vs $190B — all "reported" but definitions differ (finance leases, timing). Writer must show the range, not a point.</li>
+<li>Oracle debt $125.3B and RPO $664B: confirm against Oracle 10-Q before print.</li>
+<li>What is Microsoft Maia 2 / OpenAI Titan(Talomon) status in late 2026? Not yet researched in this pass.</li>
+</ul>
+</section>
+
+<!-- ============ CH 22 ============ -->
+<section id="research-ch22">
+<h2>Ch 22. Next steps for performance and throughput workloads</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 23 ============ -->
+<section id="research-ch23">
+<h2>Ch 23. Vendor SWOT analysis</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 24 ============ -->
+<section id="research-ch24">
+<h2>Ch 24. Strategic priorities: AMD, Nvidia and Arm</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 25 ============ -->
+<section id="research-ch25">
+<h2>Ch 25. Vendor claims: a critical audit</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 26 ============ -->
+<section id="research-ch26">
+<h2>Ch 26. Job-posting intelligence</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 27 ============ -->
+<section id="research-ch27">
+<h2>Ch 27. Scenarios</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 28 ============ -->
+<section id="research-ch28">
+<h2>Ch 28. Devil's advocate across the analysis</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ CH 29 ============ -->
+<section id="research-ch29">
+<h2>Ch 29. Red team: catastrophic scenarios</h2>
+<div class="summary"><p>SUMMARY: pending research.</p></div>
+<h3>FINDINGS</h3>
+<p>Pending.</p>
+<h3>OPEN QUESTIONS</h3>
+<ul><li>Pending.</li></ul>
+</section>
+
+<!-- ============ APPENDICES ============ -->
+<section id="research-appendices">
+<h2>Appendix D. Recent developments (dated) + Appendix B. Source notes</h2>
+<h3>Appendix D — Dated developments table</h3>
+<p>Pending.</p>
+<h3>Appendix B — Source notes</h3>
+<p>Pending.</p>
+</section>
+
+</body>
+</html>
