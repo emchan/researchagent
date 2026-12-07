@@ -158,7 +158,7 @@ points:
 | Provider | Owner / origin | Backends | What it provides | Used by in this survey |
 |---|---|---|---|---|
 | NCCL | NVIDIA | CUDA, NVLink, IB/RoCE | Ring/tree/CollNet/NVLS algorithms; LL, LL128, Simple protocols; all-reduce, all-gather, reduce-scatter, broadcast, send/recv, all-to-all; symmetric memory; CUDA-graph capture | PyTorch, DeepSpeed, vLLM, SGLang, TGI, JAX (GPU), TensorFlow, llama.cpp (optional) |
-| RCCL | AMD | ROCm/HIP, XGMI, IB/RoCE | NCCL-compatible API and shared device primitives; AMD AINIC, DMABUF, rocSHMEM GDA all-to-all, MSCCL++ integration, Navi4 LL tuning | PyTorch ROCm, vLLM ROCm, SGLang ROCm, llama.cpp ROCm (`GGML_HIP_RCCL`) |
+| [RCCL](https://rocm.docs.amd.com/projects/rccl/en/latest/what-is-rccl.html) | AMD | ROCm/HIP, XGMI, IB/RoCE | NCCL-compatible API and shared device primitives; AMD AINIC, DMABUF, rocSHMEM GDA all-to-all, MSCCL++ integration, Navi4 LL tuning | PyTorch ROCm, vLLM ROCm, SGLang ROCm, llama.cpp ROCm (`GGML_HIP_RCCL`) |
 | MSCCL / MSCCL++ | Microsoft | CUDA (MSCCL), ROCm via RCCL (MSCCL++) | XML/MSCCLang custom algorithms executed on NCCL primitives; MSCCL++ adds a lower-level, language-agnostic primitive layer | MSCCL runtime, RCCL `ext-src/mscclpp` |
 | oneCCL | Intel | Intel CPU, GPU/XPU | CPU/GPU collectives; integrated into XLA's oneAPI backend | TensorFlow/XLA oneAPI |
 | XCCL | Intel (oneCCL-based) | Intel XPU | Collective backend replacing NCCL on Intel GPUs | TGI XPU |
