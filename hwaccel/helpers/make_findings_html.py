@@ -566,6 +566,8 @@ def build_exec_summary(rows, master_header, master_rows, section_a_header, secti
         "<th>Opportunities</th><th>Threats</th></tr></thead><tbody>" +
         "".join(e[2] for e in swot_entries) + "</tbody></table>")
 
+    chain_html = DRIVER_CHAIN_INFORFA
+
     return f"""
 <div class=exec>
 <h1>Executive summary <a class=perma href="#summary" title="Link to the Executive summary tab" aria-label="Permalink to the Executive summary tab">#</a></h1>
@@ -575,6 +577,7 @@ hardware. The summary below is generated from <code>findings.db</code> and the k
 which kernel families are covered, and where each vendor is strong or exposed.</p>
 <div class=statgrid>{stat_html}</div>
 
+{chain_html}
 <h2>Dependency and coverage infographic</h2>
 <p>The combined infographic shows (a) the project lineage tree — shared forks and embedded kernel
 libraries such as SYCL TLA's CUTLASS lineage — and (b) the project × backend coverage heatmap,
@@ -648,8 +651,6 @@ def main():
         p = os.path.join(BASE, path)
         if os.path.exists(p):
             content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
-            if key == "drivers":
-                content = DRIVER_CHAIN_INFORFA.strip() + "\n\n" + content.strip() + "\n"
             panels.append((key, label, content))
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
