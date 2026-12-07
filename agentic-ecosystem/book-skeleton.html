@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic ecosystem deep dive — MagicNUC — qwen4-35b-a3b — 2026-12-06</title>
+<meta name="description" content="Interactive research article on the agentic-AI capacity ecosystem: forces, physics, rack design, workloads, cost, and strategy. Snapshot 2026-12-06.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root{
+  --bg:#0f1420; --panel:#171e2e; --panel2:#1e2740; --ink:#e8ecf5; --muted:#9fb0cc;
+  --accent:#5aa9ff; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#2a3550;
+  --chip-reported:#2f6f4f; --chip-estimate:#7a5ea8; --chip-unverified:#8a5a2f;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
+    --accent:#0b63d6; --accent2:#0e7a41; --warn:#8a6d00; --bad:#b3261e; --line:#d6deef; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 20px 140px 20px}
+header.book{padding:32px 20px 8px;max-width:980px;margin:0 auto}
+header.book h1{font-size:1.9rem;margin:0 0 .3em}
+header.book .meta{color:var(--muted);font-size:.9rem}
+section.chapter{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+section.chapter>h2{margin-top:0;font-size:1.4rem;border-bottom:2px solid var(--line);padding-bottom:.35em}
+h3{font-size:1.1rem;margin:1.2em 0 .4em}
+p{margin:.6em 0}
+table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:.92rem}
+caption{caption-side:top;text-align:left;font-weight:600;padding:.4em 0;color:var(--muted)}
+th,td{border:1px solid var(--line);padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:var(--panel2)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:.1em .6em;color:#fff;vertical-align:middle}
+.tag-reported{background:var(--chip-reported)}
+.tag-estimate{background:var(--chip-estimate)}
+.tag-unverified{background:var(--chip-unverified)}
+.figure-label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.8em 0 .2em}
+.chart-wrap{position:relative;width:100%;max-width:760px;margin:.6em auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.chart-wrap canvas{max-width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:.8em 0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.card:hover,.card:focus{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.25);outline:2px solid var(--accent)}
+.card h4{margin:.1em 0 .3em;font-size:1rem}
+.card .small{color:var(--muted);font-size:.85rem}
+.mermaid{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:.8em 0;overflow-x:auto}
+/* Sidebar outline */
+#outline-toggle{position:fixed;top:10px;left:10px;z-index:1200;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.5em .8em;font-weight:700;cursor:pointer}
+nav#outline{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--panel);border-right:1px solid var(--line);padding:56px 10px 90px;overflow-y:auto;transform:translateX(-100%);transition:transform .2s;z-index:1100}
+nav#outline.open{transform:translateX(0)}
+nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:.28em .5em;border-radius:6px;font-size:.88rem}
+nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--accent)}
+nav#outline a.part{font-weight:700;margin-top:.6em}
+@media(min-width:1200px){nav#outline{transform:translateX(0)}main,header.book{margin-left:300px;max-width:980px}}
+/* TTS bar */
+#tts-bar{position:fixed;left:0;right:0;bottom:0;z-index:1300;background:var(--panel);border-top:1px solid var(--line);padding:.5em 12px;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;font-size:.85rem}
+#tts-bar button,#tts-bar select,#tts-bar input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35em .6em;cursor:pointer}
+#tts-bar button:hover{border-color:var(--accent)}
+#tts-bar .grow{flex:1}
+.block.reading{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:6px}
+/* Detail bar */
+#detail-bar{position:fixed;top:0;left:0;right:0;z-index:1250;background:var(--panel2);border-bottom:1px solid var(--line);padding:.5em 14px;font-size:.85rem;min-height:2.2em;display:none}
+#detail-bar.visible{display:block}
+/* Floating AI-generated notice */
+#ai-notice{position:fixed;right:12px;bottom:64px;z-index:1250;background:var(--warn);color:#20180a;font-weight:700;font-size:.78rem;border-radius:10px;padding:.5em .8em;max-width:220px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.placeholder{color:var(--muted);font-style:italic}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:.5em}
+footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
+<nav id="outline" aria-label="Document outline"></nav>
+<div id="detail-bar" role="status" aria-live="polite"></div>
+<div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. All claims tagged reported / estimate / unverified.</div>
+
+<div id="tts-bar" role="region" aria-label="Text-to-speech controls">
+  <strong>TTS</strong>
+  <button id="tts-play" aria-label="Play reading">▶ Play</button>
+  <button id="tts-pause" aria-label="Pause reading">⏸ Pause</button>
+  <button id="tts-stop" aria-label="Stop reading">⏹ Stop</button>
+  <button id="tts-prev" aria-label="Previous block">⏮ Prev</button>
+  <button id="tts-next" aria-label="Next block">⏭ Next</button>
+  <label>Rate <input id="tts-rate" type="range" min="0.5" max="2.5" step="0.1" value="1" style="width:90px"></label>
+  <label>Voice <select id="tts-voice"></select></label>
+  <span class="grow"></span>
+  <span id="tts-status" aria-live="polite">Ready</span>
+  <button id="tts-resume" aria-label="Resume reading from last position">↺ Resume reading</button>
+</div>
+
+<header class="book">
+  <h1>Agentic ecosystem deep dive</h1>
+  <p class="meta">Generated 2026-12-06 · host MagicNUC · model qwen4-35b-a3b · audience: buyers, builders &amp; financiers of agentic-AI capacity. Every major claim is tagged <span class="tag tag-reported">reported</span> <span class="tag tag-estimate">estimate</span> <span class="tag tag-unverified">unverified</span>.</p>
+</header>
+
+<main id="main">
+<!--SECTIONS-->
+<section class="chapter" id="part1" data-part="Part I"><h2>Part I — Executive summary</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch2" data-part="Part II"><h2>Ch 2 — Forces shaping the agentic market</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch3"><h2>Ch 3 — Customer agentic deployments</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch4"><h2>Ch 4 — Detailed customer needs by segment</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch5"><h2>Ch 5 — Market sizing</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch6"><h2>Ch 6 — China: the two-stack market and regulation</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch7"><h2>Ch 7 — Compliance and legal constraints by region</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch8"><h2>Ch 8 — Who deploys what</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch9"><h2>Ch 9 — Buyer and vendor priorities in order</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch10" data-part="Part III"><h2>Ch 10 — First principles: what limits an agentic datacenter</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch11"><h2>Ch 11 — Rack architecture design</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch12"><h2>Ch 12 — Memory</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch13"><h2>Ch 13 — Network flow diagrams</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch14"><h2>Ch 14 — Cooling, power, and facility checklist</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch15"><h2>Ch 15 — Reference rack designs</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch16" data-part="Part IV"><h2>Ch 16 — Anatomy of agentic workloads</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch17"><h2>Ch 17 — Orchestration, snapshots, and scheduling</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch18"><h2>Ch 18 — Multi-agent swarms</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch19"><h2>Ch 19 — Workflow diagrams: how agents solve common problems</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch20"><h2>Ch 20 — Agentic stacks</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch21" data-part="Part V"><h2>Ch 21 — Next steps by player</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch22"><h2>Ch 22 — Next steps for performance and throughput workloads</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch23" data-part="Part VI"><h2>Ch 23 — Vendor SWOT analysis</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch24"><h2>Ch 24 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch25"><h2>Ch 25 — Vendor claims: a critical audit</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch26"><h2>Ch 26 — Job-posting intelligence</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch27"><h2>Ch 27 — Scenarios</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch28"><h2>Ch 28 — What breaks: devil's advocate across the analysis</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="ch29"><h2>Ch 29 — Red team: strategic options under catastrophic scenarios</h2><div class="body placeholder">Writer subagent fills this chapter.</div></section>
+<section class="chapter" id="appA" data-part="Appendices"><h2>Appendix A — Method and confidence</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
+<section class="chapter" id="appB"><h2>Appendix B — Sources and confidence notes</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
+<section class="chapter" id="appC"><h2>Appendix C — Generation record / reproduction notes</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
+<section class="chapter" id="appD"><h2>Appendix D — Recent developments (to 2026-12-06)</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
+<section class="chapter" id="appE"><h2>Appendix E — TCO calculator (interactive)</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
+<section class="chapter" id="appF"><h2>Appendix F — Stakeholder user stories</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
+</main>
+
+<footer>Snapshot date 2026-12-06. Evidence tags: <span class="tag tag-reported">reported</span> = vendor/press claim; <span class="tag tag-estimate">estimate</span> = computed or judgment figure; <span class="tag tag-unverified">unverified</span> = could not confirm. AI generated — may contain mistakes.</footer>
+
+<script>
+/* ---------- Outline sidebar ---------- */
+(function(){
+  const nav=document.getElementById('outline'),btn=document.getElementById('outline-toggle');
+  let lastPart=null;
+  document.querySelectorAll('main section.chapter').forEach(sec=>{
+    const part=sec.getAttribute('data-part');
+    if(part&&part!==lastPart){const a=document.createElement('a');a.href='#'+sec.id;a.className='part';a.textContent=part;nav.appendChild(a);lastPart=part;}
+    const h2=sec.querySelector('h2');const a=document.createElement('a');a.href='#'+sec.id;a.textContent=h2?h2.textContent:sec.id;nav.appendChild(a);
+  });
+  function toggle(){const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open);}
+  btn.addEventListener('click',toggle);
+  nav.addEventListener('click',e=>{if(e.target.tagName==='A'&&window.innerWidth<1200)nav.classList.remove('open');});
+})();
+
+/* ---------- Shared detail bar for interactive elements ---------- */
+(function(){
+  const bar=document.getElementById('detail-bar');
+  function show(el){const t=el.getAttribute('data-detail')||el.querySelector('.card-detail')?.textContent||'';if(!t)return;bar.textContent=t;bar.classList.add('visible');}
+  function hide(){bar.classList.remove('visible');}
+  document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-detail]');if(c)show(c);});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('[data-detail]'))hide();});
+  document.addEventListener('focusin',e=>{const c=e.target.closest('[data-detail]');if(c)show(c);});
+  document.addEventListener('focusout',hide);
+  document.addEventListener('click',e=>{const c=e.target.closest('.card[data-detail]');if(c){show(c);c.setAttribute('aria-expanded','true');}});
+})();
+
+/* ---------- Evidence tag helper: writer fragments may use class="tag tag-reported" etc. ---------- */
+
+/* ---------- TTS engine ---------- */
+(function(){
+  const synth=window.speechSynthesis;
+  const playBtn=document.getElementById('tts-play'),pauseBtn=document.getElementById('tts-pause'),stopBtn=document.getElementById('tts-stop'),
+        prevBtn=document.getElementById('tts-prev'),nextBtn=document.getElementById('tts-next'),rateEl=document.getElementById('tts-rate'),
+        voiceEl=document.getElementById('tts-voice'),statusEl=document.getElementById('tts-status'),resumeBtn=document.getElementById('tts-resume');
+  const LS_KEY='agenticRack.tts';
+  let blocks=[],idx=0,playing=false;
+  function getBlocks(){return Array.from(document.querySelectorAll('main section.chapter h2, main section.chapter p, main section.chapter td, main section.chapter th, main section.chapter li, main section.chapter figcaption'));}
+  function loadVoices(){try{const vs=synth.getVoices();voiceEl.innerHTML='';vs.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';voiceEl.appendChild(o);});}catch(e){}}
+  if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
+  function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({idx:idx,rate:parseFloat(rateEl.value),voice:voiceEl.value}));}catch(e){}}
+  function restore(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(!s)return null;return s;}catch(e){return null;}}
+  function highlight(i){
+    blocks=getBlocks();
+    document.querySelectorAll('.block.reading').forEach(el=>el.classList.remove('reading'));
+    if(i>=0&&i<blocks.length){const el=blocks[i];el.classList.add('reading');el.scrollIntoView({block:'center',behavior:'smooth'});statusEl.textContent='Block '+(i+1)+' / '+blocks.length;}
+  }
+  function speakCurrent(){
+    if(!synth){statusEl.textContent='TTS not supported in this browser';return;}
+    blocks=getBlocks();
+    if(idx<0||idx>=blocks.length)return;
+    const u=new SpeechSynthesisUtterance(blocks[idx].textContent);
+    u.rate=parseFloat(rateEl.value);
+    const v=synth.getVoices()[parseInt(voiceEl.value||'0',10)];if(v)u.voice=v;
+    u.onend=()=>{if(playing){idx++;if(idx>=blocks.length){playing=false;statusEl.textContent='Finished';save();return;}highlight(idx);save();speakCurrent();}};
+    u.onerror=()=>{playing=false;statusEl.textContent='TTS stopped';};
+    synth.speak(u);
+  }
+  playBtn.addEventListener('click',()=>{if(playing)return;playing=true;statusEl.textContent='Playing';if(!blocks.length)blocks=getBlocks();speakCurrent();save();});
+  pauseBtn.addEventListener('click',()=>{if(synth)synth.pause();playing=false;statusEl.textContent='Paused';save();});
+  stopBtn.addEventListener('click',()=>{if(synth)synth.cancel();playing=false;idx=0;highlight(-1);statusEl.textContent='Stopped';save();});
+  prevBtn.addEventListener('click',()=>{idx=Math.max(0,idx-1);highlight(idx);save();if(playing){if(synth)synth.cancel();speakCurrent();}});
+  nextBtn.addEventListener('click',()=>{idx=Math.min(Math.max(blocks.length-1,0),idx+1);highlight(idx);save();if(playing){if(synth)synth.cancel();speakCurrent();}});
+  rateEl.addEventListener('change',save);
+  voiceEl.addEventListener('change',save);
+  resumeBtn.addEventListener('click',()=>{const s=restore();if(s){if(typeof s.idx==='number'){idx=s.idx;highlight(idx);}if(s.rate)rateEl.value=s.rate;if(s.voice!==undefined)voiceEl.value=s.voice;statusEl.textContent='Resumed at block '+(idx+1);}else{statusEl.textContent='No saved position';}});
+  window.addEventListener('beforeunload',save);
+})();
+
+/* ---------- Mermaid init ---------- */
+try{if(window.mermaid)mermaid.initialize({startOnLoad:true,theme:'dark'});}catch(e){}
+</script>
+</body>
+</html>
