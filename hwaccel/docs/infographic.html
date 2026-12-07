@@ -38,6 +38,8 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
      font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
 #count{color:var(--mut);margin-left:auto}
 .imgbox{margin:10px 0;border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .imgbox img{max-width:100%;height:auto;display:block;margin:auto}
 .panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
@@ -91,7 +93,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <div class="doc">
 <h1 id="dependency-infographic--cloned-ai-projects-and-their-kernels">Dependency Infographic — Cloned AI Projects and Their Kernels</h1>
 <p>Rendered image: <strong><a href="docs/infographic.png"><code>docs/infographic.png</code></a></strong> (vector twin: <a href="docs/infographic.svg"><code>docs/infographic.svg</code></a>). Edges come from <a href="docs/dependencies.html"><a href="docs/dependencies.html"><code>docs/dependencies.html</code></a></a>; the kernel inventory is <a href="docs/kernels.html"><a href="docs/kernels.html"><code>docs/kernels.html</code></a></a>; the underlying commit evidence is <a href="docs/findings.html"><a href="docs/findings.html"><code>docs/findings.html</code></a></a> / <a href="findings.db"><code>findings.db</code></a>.</p>
-<p><img alt="Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap" src="docs/infographic.png"></p>
+<p><img alt="Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap" src="docs/infographic.png"><span class="figcap"><b>Figure 1:</b> Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap</span></p>
 <h2 id="panel-a--lineage--kernel-embedding-mermaid-source-graphviz-render">Panel A — lineage &amp; kernel embedding (Mermaid source, Graphviz render)</h2>
 <p>Read the arrows as "depends on / embeds". Dotted arrows are shared-codebase lineage (forks): CUTLASS → <strong>sycl-tla</strong>, NCCL → <strong>rccl</strong>, ThunderKittens → <strong>megakernels</strong>, LLVM/MLIR → <strong>triton / sycl-compiler / cuda-tile</strong>.</p>
 <pre data-lang="mermaid"><code>graph TD

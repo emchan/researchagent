@@ -615,6 +615,41 @@ first: kernel-family coverage, then findings and project breadth.</p>
 """
 
 
+FIG_TOKEN_RE = re.compile(
+    r"<figure\b.*?</figure>|<div class=imgbox id=vsvg[^>]*>.*?</div>|<img\b[^>]*>", re.S)
+
+
+def number_figures(doc):
+    """Number every figure in document order as 'Figure N:'.
+
+    Existing <figure> elements get the number prefixed to their <figcaption>;
+    bare <img> tags and the inline lineage-SVG block (which are not wrapped in
+    <figure>) get a .figcap caption line appended.
+    """
+    counter = [0]
+
+    def repl(m):
+        counter[0] += 1
+        n = counter[0]
+        block = m.group(0)
+        if block.startswith("<figure"):
+            if "<b>Figure " in block:
+                return block
+            if "<figcaption>" in block:
+                return block.replace("<figcaption>", f"<figcaption><b>Figure {n}:</b> ", 1)
+            alt = re.search(r'alt="([^"]*)"', block)
+            cap = html.escape(html.unescape(alt.group(1))) if alt else "figure"
+            return block.replace("</figure>",
+                                 f"<figcaption><b>Figure {n}:</b> {cap}</figcaption></figure>", 1)
+        if block.startswith("<div"):
+            return block + f'<span class="figcap"><b>Figure {n}:</b> Project lineage tree (SVG)</span>'
+        alt = re.search(r'alt="([^"]*)"', block)
+        cap = html.escape(html.unescape(alt.group(1))) if alt else "image"
+        return block + f'<span class="figcap"><b>Figure {n}:</b> {cap}</span>'
+
+    return FIG_TOKEN_RE.sub(repl, doc)
+
+
 def main():
     rows, md_count = load_findings()
     png = base64.b64encode(open(os.path.join(DOCS, "infographic.png"), "rb").read()).decode()
@@ -730,6 +765,8 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
      font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
 #count{color:var(--mut);margin-left:auto}
 .imgbox{margin:10px 0;border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .imgbox img{max-width:100%;height:auto;display:block;margin:auto}
 .panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
@@ -1006,7 +1043,7 @@ __PANELS__
         base = os.path.basename(mp)
         if base.startswith("."):
             continue
-        html_text = md_to_html(open(mp, errors="replace").read())
+        html_text = number_figures(md_to_html(open(mp, errors="replace").read()))
         mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")
         doc_html = (
             "<!doctype html>\n<html lang=en><head><meta charset=utf-8>\n"
@@ -1029,6 +1066,7 @@ __PANELS__
                 f'<section class="panel" id="{k}"><div class="doc">{content}</div></section>'
                 for k, label, content in panels)))
     page = add_heading_permalinks(page)
+    page = number_figures(page)
     open(OUT, "w").write(page)
     print(f"wrote {OUT}: {len(page)//1024} KB, {len(rows)} findings rows, {len(panels)} doc panels, "
           f"{md_count} sections across per-project md files, executive summary "
