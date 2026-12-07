@@ -8,6 +8,16 @@
 header{background:linear-gradient(120deg,#1f3b5c,#2d6a4f);color:#fff;padding:18px 24px}
 header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
 nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:#e8eef5;border-bottom:1px solid var(--line)}
+#findbar{padding:10px 24px 0;position:relative}
+#find{max-width:680px;position:relative}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid #9cc2e8;outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
+#sectionhits button:hover,#sectionhits button.on{background:#eaf3fb}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
 button{font:inherit;cursor:pointer;border:1px solid #b9c6d4;background:#fff;color:var(--fg);padding:6px 12px;border-radius:6px}
 button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
@@ -76,6 +86,10 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
 </nav>
+<div id=findbar><div id=find>
+  <input id=sectionq type=search placeholder="Search all sections (e.g. softmax, SWOT, Metal)" aria-label="Search all sections" aria-controls=sectionhits autocomplete=off>
+  <ul id=sectionhits role=listbox aria-label="Matching sections" hidden></ul>
+</div></div>
 <main>
 <section class="panel on" id=summary>
 <div class=exec>
@@ -1881,6 +1895,71 @@ convert final.png -trim +repage -bordercolor &#x27;#dfe6ee&#x27; -border 10 docs
    if(key) reveal(key);
  });
  if(location.hash) reveal(decodeURIComponent(location.hash.slice(1)),false);
+
+ var sq=$('#sectionq'), hitbox=$('#sectionhits'), sectionIndex=[], activeHit=-1;
+ function tabLabel(key){
+   var b=$$('#tabs button').filter(function(x){return x.dataset.tab===key})[0];
+   return b?b.textContent.trim():key;
+ }
+ function buildSectionIndex(){
+   sectionIndex=$$('main h1,main h2,main h3,main h4,main h5,main h6').map(function(h){
+     if(!h.id) return null;
+     var p=h.closest?h.closest('.panel'):null;
+     return {id:h.id,text:h.textContent.replace(/\s*#\s*$/,'').trim(),
+             tab:p?p.id:'',lvl:+h.tagName.charAt(1)};
+   }).filter(function(x){return x&&x.text;});
+ }
+ function findSections(term){
+   var terms=term.toLowerCase().split(/\s+/).filter(Boolean);
+   if(!terms.length) return [];
+   return sectionIndex.filter(function(s){
+     var hay=(s.text+' '+tabLabel(s.tab)).toLowerCase();
+     return terms.every(function(t){return hay.indexOf(t)>=0});
+   }).sort(function(a,b){
+     return a.lvl-b.lvl||a.text.length-b.text.length||a.text.localeCompare(b.text);
+   }).slice(0,40);
+ }
+ function paintHits(items){
+   hitbox.innerHTML=''; activeHit=-1;
+   if(!items.length){
+     var d=document.createElement('div'); d.className='none';
+     d.textContent=sq.value.trim()?'No matching sections':'Type to search all tabs';
+     hitbox.appendChild(d); hitbox.hidden=false; return;
+   }
+   items.forEach(function(s){
+     var li=document.createElement('li'), b=document.createElement('button');
+     b.type='button'; b.dataset.id=s.id; b.setAttribute('role','option');
+     var t=document.createElement('span'); t.textContent=s.text;
+     var tag=document.createElement('span'); tag.className='tab'; tag.textContent=tabLabel(s.tab);
+     b.appendChild(t); b.appendChild(tag);
+     b.addEventListener('click',function(){choose(s.id)});
+     li.appendChild(b); hitbox.appendChild(li);
+   });
+   hitbox.hidden=false;
+ }
+ function choose(id){
+   reveal(id);
+   try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}
+   hitbox.hidden=true; sq.value='';
+ }
+ sq.addEventListener('input',function(){paintHits(findSections(sq.value))});
+ sq.addEventListener('keydown',function(e){
+   var btns=$$('#sectionhits button');
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     if(!btns.length) return;
+     e.preventDefault();
+     activeHit=(activeHit+(e.key==='ArrowDown'?1:-1)+btns.length)%btns.length;
+     btns.forEach(function(b,i){b.classList.toggle('on',i===activeHit)});
+     btns[activeHit].scrollIntoView({block:'nearest'});
+   }else if(e.key==='Enter'){
+     if(btns.length){e.preventDefault();choose(btns[Math.max(0,activeHit)].dataset.id)}
+   }else if(e.key==='Escape'){hitbox.hidden=true}
+ });
+ document.addEventListener('click',function(e){
+   if(!$('#find').contains(e.target)) hitbox.hidden=true;
+ });
+ buildSectionIndex();
+
  $$('.iv').forEach(function(btn){
    btn.addEventListener('click',function(){
      $$('.iv').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
