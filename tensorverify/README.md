@@ -36,7 +36,7 @@ particular attention to two questions:
      - **TensorLean.proof** — exported Lean 4 proofs for production GPU kernels — <https://github.com/TensorLean/TensorLean.proof>
      - **MojoProof** — machine-checked proofs for compiled Mojo GPU kernels, in Lean — <https://github.com/Robertboy18/MojoProof>
      - **lean_kernel_verify** — Lean 4 formal verification for GPU kernels (Meta) — <https://github.com/facebookresearch/lean_kernel_verify>
-     - **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents** — <https://arxiv.org/abs/2605.16819v1>
+     - **AgentKernelArena** — canonical project coverage in [applications](../applications/README.md); paper — <https://arxiv.org/abs/2605.16819v1>
    - **Hardware, RTL, and ISA verification**
      - **LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4** — <https://arxiv.org/abs/2612.05355>
      - **CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library for Hardware Verification** — <https://arxiv.org/abs/2607.27259>
@@ -128,6 +128,9 @@ Follow [REPORTING.md](../REPORTING.md); preserve local additions and stricter ch
 Cross-reference sibling projects for canonical material rather than copying it; keep generated
 reports self-contained.
 
+- **[applications](../applications/README.md)** — concrete application + benchmark evaluation,
+  generated-kernel benchmarking, verification versus testing, reliability, scoring, unseen
+  generalization, and real-world correctness; `tensorverify` adds formal-verification details.
 - **[llm](../llm/README.md)** — LLM architectures and tensor-kernel workloads requiring
   correctness checks; `tensorverify` adds instruction-level verification, not model-survey scope.
 - **[aihw](../aihw/README.md)** — hardware targets, instruction-set references,

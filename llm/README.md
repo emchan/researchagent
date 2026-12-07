@@ -20,6 +20,9 @@ Follow [REPORTING.md](../REPORTING.md); preserve local additions and stricter ch
 Cross-reference sibling projects for canonical material rather than copying it; keep generated
 reports self-contained.
 
+- **[applications](../applications/README.md)** — concrete application domains + benchmarks,
+  evaluation, reliability, safety, cost, verification, scoring, deployment; `llm` supplies model
+  architecture + capability requirements.
 - **[aihw](../aihw/README.md)** — accelerator microarchitecture, numerics, memory,
   KV-cache, NICs, interconnects, chiplets, packaging, power/thermal, reliability, and hardware
   manuals; `llm` supplies model-architecture requirements.

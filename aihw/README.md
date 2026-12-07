@@ -15,6 +15,9 @@ implications — but do not let software repository mining displace the hardware
 Use these sibling repositories as concrete cross-references; keep `aihw` self-contained in the
 final report. Follow shared report scaffolding in [REPORTING.md](../REPORTING.md).
 
+- **[applications](../applications/)** — concrete application domains + benchmarks, including
+  hardware design, coding agents, generated-kernel optimization, verification, reliability,
+  deployment requirements; `aihw` supplies hardware mechanisms + hardware targets.
 - **[llm](../llm/)** — popular LLM architectures and trends. Connect hardware mechanisms,
   numerics, memory, KV/cache, attention, quantization, and accelerator requirements to model
   architecture needs; keep model-layer detail in `llm`.

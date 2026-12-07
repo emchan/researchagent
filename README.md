@@ -18,6 +18,7 @@ to sibling projects instead of repeating their full scope.
 
 | Project | Focus | Boundaries and cross-references |
 | :--- | :--- | :--- |
+| **[applications](https://emchan.github.io/researchagent/applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | Canonical application/benchmark layer; connect [llm](llm/README.md), [aihw](aihw/README.md), [hwaccel](hwaccel/README.md), [tensorverify](tensorverify/README.md), and [agentic-ecosystem](agentic-ecosystem/README.md). |
 | **[llm](https://emchan.github.io/researchagent/llm/)** | Popular LLM architectures and trends: model mechanisms, evolution, timelines, benchmarks, evolution diagrams, and research directions. | Model layer; use [aihw](aihw/README.md) for hardware, [hwaccel](hwaccel/README.md) for kernels, and [agentic-ecosystem](agentic-ecosystem/README.md) for deployment. |
 | **[aihw](https://emchan.github.io/researchagent/aihw/)** | AI hardware itself: systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, power/thermal, reliability, and vendor hardware manuals. | Canonical hardware layer; map mechanisms to [hwaccel](hwaccel/README.md) kernels, [tensorverify](tensorverify/README.md) verification, and [agentic-ecosystem](agentic-ecosystem/README.md) deployment. |
 | **[hwaccel](https://emchan.github.io/researchagent/hwaccel/)** | Real-world hardware acceleration: kernel catalogs, per-project findings, non-CUDA optimization, dependency resolution, call graphs, backend gaps, and repository evidence. | Canonical software/kernel layer; take hardware details from [aihw](aihw/README.md) and correctness methods from [tensorverify](tensorverify/README.md). |
@@ -30,14 +31,16 @@ to sibling projects instead of repeating their full scope.
 outline, related-project boundaries, checked-in outputs where available, shared scaffolding, and
 a live search box. Regenerate it after changing subproject scope or outlines.
 
-**Suggested flow:** model requirements in `llm` → hardware mechanisms in `aihw` → working kernels
-and backend coverage in `hwaccel` → correctness in `tensorverify` → rack, cluster, economic,
-policy, vendor, and strategic implications in `agentic-ecosystem`. Verification can proceed in
-parallel once kernels and target instruction sets are known; `agentic-ecosystem` should synthesize
-results rather than re-derive them.
+**Suggested flow:** concrete requirements + benchmarks in `applications` → model requirements in
+`llm` → hardware mechanisms in `aihw` → working kernels and backend coverage in `hwaccel` →
+correctness in `tensorverify` → rack, cluster, economic, policy, vendor, and strategic
+implications in `agentic-ecosystem`. Verification can proceed in parallel once kernels and target
+instruction sets are known; `agentic-ecosystem` should synthesize results rather than re-derive
+them.
 
 Shared topics should have one canonical home and links from sibling projects:
 
+- **Applications + benchmarks:** `applications`; infrastructure + strategy in `agentic-ecosystem`.
 - **Hardware mechanisms:** `aihw`; deployment implications in `agentic-ecosystem`.
 - **Kernels and backend coverage:** `hwaccel`; hardware instruction requirements in `aihw`.
 - **ISA and formal correctness:** `tensorverify`; hardware/programming-model mapping in `aihw`.
