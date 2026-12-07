@@ -1,0 +1,392 @@
+# disruptive
+
+Survey **upcoming trends and potentially disruptive findings** in AI, hardware, software,
+research, applications, infrastructure, and business models. Watch influential frontier labs,
+companies, repositories, research papers, conference proceedings, hardware presentations, and
+product / research releases. Distinguish what is already shipped from what is merely announced,
+researched, funded, planned, or speculative.
+
+Follow [REPORTING.md](../REPORTING.md); preserve local additions + stricter checks. Keep generated
+reports self-contained; use sibling projects for canonical details rather than copying them.
+
+## Goal
+
+Identify what to pay attention to, when it may matter, how large the consequences could be,
+whether findings are **verified** or **guesses**, what evidence supports them, what would
+change the assessment, and what researchers / engineers / investors / product teams / policy
+makers should do.
+
+For every finding, answer:
+
+1. **What changed or might change?**
+2. **Why does it matter?**
+3. **What is the timeframe?**
+4. **What is the likely impact?**
+5. **How disruptive could it be to industry?**
+6. **Is it verified, or is it a guess? What is confidence?**
+7. **Which labs, companies, repositories, papers, products, hardware, benchmarks, or projects
+   are involved?**
+8. **What evidence supports it, and what evidence is missing?**
+9. **What would confirm, weaken, falsify, accelerate, or delay it?**
+10. **What should we watch or test?**
+
+## Source watchlist
+
+Check current sources at the report snapshot date. Re-resolve organization / repository names
+from primary links; don't invent repositories, announcements, papers, benchmarks, dates, or
+results. Include source access status per shared `REPORTING`.
+
+### Frontier labs + influential companies
+
+**Required:** **OpenAI**, **Anthropic**, **DeepSeek**, **Qwen**, plus other influential labs and
+companies. Start with public GitHub organizations + repositories, research pages, model cards,
+technical reports, papers, releases, changelogs, docs, demos, benchmarks, roadmaps, patents,
+job postings, conference talks, and investor / company announcements when relevant. Check
+repository activity + releases + commits + issues + pull requests + documentation + model
+support + evaluations + integrations + adoption; don't infer capability or adoption from stars
+or marketing alone.
+
+Known starting points, verify current paths:
+
+- **OpenAI:** `https://github.com/openai`
+- **Anthropic:** `https://github.com/anthropics`
+- **DeepSeek:** `https://github.com/deepseek-ai`
+- **Qwen:** `https://github.com/QwenLM`
+- **Google DeepMind / Google Research:** `https://github.com/google-deepmind`,
+  `https://github.com/google-research`, Google Research publications, TPU / Gemini / DeepMind
+  releases.
+- **Meta AI:** `https://github.com/facebookresearch`, `https://github.com/meta-llama`, Meta AI
+  research + Llama + PyTorch + open models.
+- **Microsoft:** `https://github.com/microsoft`, Azure AI + Phi + DeepSpeed + research + Maia +
+  Copilot + agent + infrastructure releases.
+- **xAI**, **Mistral AI**, **Cohere**, **AI21**, **Moonshot AI**, **Zhipu / Z.ai**,
+  **Baichuan**, **01.AI**, **Alibaba**, **Baidu**, **Tencent**, **ByteDance**, **SenseTime**,
+  **Huawei**, **Apple**, **Amazon**, **IBM**, **NVIDIA**, **AMD**, **Intel**, **Arm**,
+  **Qualcomm**, **Cerebras**, **Groq**, **Graphcore**, **Tenstorrent**, **SambaNova**,
+  **d-Matrix**, **Mythic**, **BrainChip**, **SynSense**, **Innatera**, **SK Hynix**,
+  **Samsung**, **Micron**, **TSMC**, **ASML**, **Cadence**, **Synopsys**, **Siemens EDA**,
+  **Stability AI**, **Runway**, **Midjourney**, **Black Forest Labs**, **ElevenLabs**,
+  **Figure AI**, **Boston Dynamics**, **Physical Intelligence**, **Skild AI**, **Waymo**,
+  **Tesla**, **Cruise**, **Nuro**, **Meta Platforms**, **Salesforce**, **Adobe**, **Databricks**,
+  **Snowflake**, **Stripe**, **Scale AI**, **CoreWeave**, **Lambda**, **Crusoe**, **Together AI**,
+  **Fireworks**, **GroqCloud**, **OpenRouter**, **Perplexity**, **Cursor**, **Cognition**,
+  **Replit**, **GitHub**, **Vercel**, **Cloudflare**, **Linux Foundation**, **RISC-V**,
+  and any additional companies named in sibling researchagent projects.
+- **Organizations + repositories mentioned in other repositories.** Harvest named labs,
+  companies, vendors, authors, foundries, suppliers, customers, frameworks, kernels, models,
+  tools, accelerators, memories, interconnects, clouds, benchmarks, and source links from:
+  `applications/`, `llm/`, `aihw/`, `hwaccel/`, `tensorverify/`, `agentic-ecosystem/`,
+  `hwaccel/docs/`, `hwaccel/findings.db`, `tensorverify/notes/`, `tensorverify/references/`,
+  `aihw/notes/`, `aihw/references/`, `agentic-ecosystem/research/`, root `README.md`. Add
+  repo-mentioned companies even when not listed above; verify scope + current public sources.
+
+### Research venues + paper streams
+
+Check **new and recently accepted / presented research**, not only papers that already have
+products. Prefer original papers + proofs + code + models + datasets + appendices + reviews +
+corrections + rebuttals + follow-ups + independent reproductions + project-page updates. Link
+PDFs whenever possible per shared `REPORTING`, preferring arXiv / conference PDFs / author /
+institutional repositories / open-access versions / Google Scholar-discovered lawful free full
+text; record `no free full text found`, `abstract-only`, `paywall`, `unverified`, or `not checked`.
+
+- **NeurIPS** (`https://neurips.cc`, proceedings, OpenReview, workshops, datasets + benchmarks,
+  tutorials, accepted papers, recent preprints); check current-year + prior proceedings.
+- **ICML** (`https://icml.cc`, proceedings, OpenReview, workshops, accepted papers, tutorials,
+  current + recent volumes); check current-year + prior proceedings.
+- **CVPR** (`https://cvpr.thecvf.com`, CVF Open Access, workshops, accepted papers, oral /
+  poster / highlight papers, tutorials, current + recent volumes); check current-year + prior
+  proceedings. Include CVPR vision trends relevant to multimodal / robotics / hardware /
+  synthetic data / verification / efficiency / agents; don't narrow scope to LLMs.
+- **arXiv** (`https://arxiv.org`; `cs.AI`, `cs.CL`, `cs.CV`, `cs.LG`, `cs.MA`, `cs.RO`, `cs.AR`,
+  `cs.DC`, `cs.OS`, `cs.SE`, `cs.CR`, `cs.ET`, `cs.NE`, `cs.PL`, `cs.SY`, `eess.*`, `stat.ML`,
+  `math.*`, `physics`, `q-bio`, `econ`, `q-fin`, and related); check HTML / PDF + source + repo +
+  version + superseding revisions + comments + citations.
+- **Hot Chips** (official conference + proceedings / slides / videos + related papers; chiplets,
+  accelerators, CPUs, GPUs, NICs, memory, interconnects, packaging, in-memory / analog /
+  quantum, tensor engines, inference + training hardware, security, power, verification,
+  profiling, systems, vendor roadmaps); check current + recent sessions + presenter + revision.
+- **Other conferences + venues.** Include relevant work from **ICLR**, **ACL**, **EMNLP**,
+  **NAACL**, **COLM**, **ICCV**, **ECCV**, **3DV**, **SIGGRAPH**, **SIGGRAPH Asia**, **OSDI**,
+  **SOSP**, **NSDI**, **ASPLOS**, **ISCA**, **MICRO**, **HPCA**, **SC**, **MLSys**, **EuroSys**,
+  **USENIX**, **CCS**, **S&P**, **USENIX Security**, **CHI**, **UIST**, **RSS**, **CoRL**,
+  **IROS**, **ICRA**, **DAC**, **DATE**, **ISSCC**, **VLSI**, **IEDM**, **Symposium on
+  VLSI**, **Electronic Design**, **JEDEC**, **PCI-SIG**, **CXL**, **UCIe**, **OCP**,
+  **Open Compute**, **SEMICON**, **SPIE**, **ACM**, **IEEE**, **Nature**, **Science**, **Cell**,
+  **PNAS**, **arXiv**, industry technical papers, patents, standards, talks, roadmaps. Match
+  venue rules + access + licensing; don't invent proceedings.
+- **Company research + hardware.** OpenAI, Anthropic, DeepSeek, Qwen + other labs’ research
+  pages; model cards; technical reports; system cards; safety reports; infrastructure posts;
+  kernel repos; compiler releases; driver / firmware releases; accelerator + memory + NIC +
+  packaging + foundry announcements; cloud + custom-silicon launches; benchmark + evaluation
+  releases; product + agent + workflow releases; scientific applications.
+
+## What counts as a trend
+
+Look for **specific, consequential changes**, not generic “AI is changing everything.” Cover:
+
+- New model capabilities; architectures; training + inference methods; data + synthetic data;
+  reasoning; agents; tools; memory; retrieval; long context; multimodality; robotics; scientific
+  discovery; code; security; creative work; personalization; reliability; safety; evaluation.
+- New algorithms; numeric formats; quantization; sparsity; compression; kernels; compilers;
+  runtimes; frameworks; inference + training infrastructure; serving; scheduling; KV / memory;
+  disaggregation; speculative execution; model routing; test-time scaling; verification;
+  profiling; observability; reproducibility; orchestration; sandboxing; identity + permissions.
+- New accelerators; CPUs; GPUs; NPUs; TPUs; FPGAs; ASICs; systolic arrays; tensor cores;
+  in-memory / analog / 1-bit / ternary; memory technologies; memory controllers; caches;
+  scratchpads; NICs; SmartNICs / DPUs / IPUs; in-network compute; optical / CPO interconnects;
+  chiplets; multi-die; packaging; power / thermal; reliability; co-packaging; cloud + edge.
+- Cost / throughput / latency / energy / capacity / bandwidth / memory / reliability /
+  utilization / scalability / deployment / adoption / procurement / supply chain / competition
+  changes; new business models; disruption to incumbents; new winners + losers; migration;
+  regulation; security + privacy + trust; workforce + productivity + creativity; open source;
+  standards; consolidation; specialization; commoditization; commercialization.
+- Applications + benchmarks in `applications`, coding agents, deep research, customer support,
+  medical, financial risk, hardware design, security, robotics, science, infrastructure,
+  government, enterprise, consumer, creative, education, research, healthcare, legal, finance.
+
+## Timeframe categories
+
+Assign **one primary timeframe**, plus alternative scenarios / earliest + likely + latest when
+supported. Don't convert vendor roadmap language into committed shipment. Separate
+**reported roadmap**, **scheduled release**, **currently unfolding**, **already implemented**,
+**research result**, **prototype**, **planned**, **unverified**, **contested**, and **speculative**.
+Explain dependencies + what must happen + what could accelerate / delay.
+
+### Required timeframe values
+
+1. **Already implemented.** Shipping hardware / software / model / infrastructure / standard /
+   process / product or merged + released implementation; source checked; not merely announced.
+   Note adoption + verification limits; “implemented somewhere” vs. “widely adopted” vs.
+   “economically disruptive” are distinct. Evidence tag `verified`, `reported`, `mixed`, or
+   `unverified` as appropriate.
+2. **Currently unfolding.** Research + development + releases + adoption + evaluation are active;
+   some implementations or results exist; not necessarily mature, shipping, scalable, profitable,
+   or widely disruptive. Show current status + remaining gates.
+3. **6 months in advance.** What may matter in about **6 months**; include committed near-term
+   releases only when evidence supports them; otherwise mark `guess`, `low`, `medium`, or `high`
+   confidence + falsification tests. Keep “in advance” relative to report snapshot date.
+4. **1–2 years.** Likely over one to two years; research → prototype → product → adoption +
+   economics + infrastructure + regulation + standards + supply + competitive response. Show
+   uncertainty + assumptions.
+5. **3 years.** Likely around **3 years**; identify compounding + second-order effects + market
+   restructuring + obsolete workflows + new applications + hardware/software co-design + policy;
+   avoid overprecision.
+6. **5+ years.** Likely at least **5 years**; fundamental shifts + constraints + maturation +
+   infrastructure cycles + workforce + business model changes; don't silently mean “eventually.”
+   Provide conditions + alternative paths.
+7. **15+ years.** Long-term possibilities + physical / technical / economic / social / regulatory
+   limits; science + engineering + infrastructure + adoption + incentive + safety constraints;
+   distinguish plausible trajectory from science fiction; mark speculative unless evidence is
+   strong. State what must not be overclaimed.
+
+## Scoring
+
+### Likely impact
+
+Score **Impact 1–5** + rationale. Keep impact separate from disruption + confidence.
+
+- **1 — Negligible / niche:** small affected population or effect; little material change.
+- **2 — Localized:** meaningful improvement / cost reduction / capability for a narrow group;
+  no broad restructuring.
+- **3 — Meaningful:** material workflow / product / research / infrastructure change; visible
+  winners + losers; adoption likely.
+- **4 — Major:** large effect on company, industry segment, application class, hardware
+  category, research agenda, costs, security, policy, or productivity; significant migration.
+- **5 — Transformative:** industry-wide or ecosystem-wide change; obsolete existing workflows,
+  business models, hardware, software, standards, or paradigms; new dominant paradigm or major
+  contraction; still requires realistic verification + conditions.
+
+Include **who benefits**, **who loses**, **what becomes obsolete**, **what remains scarce**,
+**which incumbents adapt**, **which new entrants emerge**, **which claims are hype**, **which
+bottleneck shifts**, **which assumptions break**, and **which second-order effects matter**.
+
+### Level of industry disruption
+
+Score **Disruption 1–5** + rationale. Measure **degree of reconfiguration of industry**, not
+whether one company wins. Disruption can be positive or negative; score magnitude + direction
+separately if useful. Weigh size of affected market, number + importance of stakeholders, speed,
+irreversibility, defensibility, substitution, pricing, infrastructure reset, regulatory reset,
+workforce reset, standards reset, open-source / closed-source dynamics, concentration,
+commoditization, new monopoly / bottleneck, and cross-industry spillovers. Keep `unknown` /
+`not assessable` when evidence is insufficient; don't inflate.
+
+- **1 — Incremental:** existing players adjust; workflows + business models mostly intact.
+- **2 — Niche shakeup:** meaningful changes in one application / segment; limited substitution.
+- **3 — Category reshaping:** major product + vendor + workflow adjustments in part of industry;
+  some incumbents lose; new entrants / bottlenecks appear.
+- **4 — Sector restructuring:** winners + losers reordered; major workflow / business / hardware
+  / infrastructure / policy changes; migration or stranded investment; broad adoption.
+- **5 — Industry transformation:** dominant technology / business model / infrastructure /
+  workflow replaced or fundamentally redefined; industry-wide value migration + reset; large
+  obsolete investments + new constraints + ecosystem reorganization.
+
+### Confidence / verification
+
+Required **Confidence** column per finding. Use explicit values:
+
+- **`verified`:** key finding + source checked against original material; implemented / shipped /
+  measured / reproduced / documented as applicable; distinguish **finding verified** from
+  **impact verified**, **timeframe verified**, **disruption verified**, **adoption verified**, and
+  **future prediction verified** (a future prediction cannot be called verified merely because
+  its sources are real).
+- **`guess`:** speculative inference; no adequate primary source; plausible but untested;
+  extrapolation; horizon scanning; mark assumptions + what would verify or falsify it.
+- **`low` / `medium` / `high`:** confidence level when not simply `verified` or `guess`; state
+  evidence strength + contradictions + source independence + replication + recency + relevance +
+  confidence in finding + timeframe + impact + disruption + assumptions.
+- **`mixed` / `contested` / `unverified` / `not checked` / `not applicable`:** record accurately
+  rather than forcing binary classification. If numeric confidence is included, use `0–1` or
+  `0–100`, define scale, don't disguise subjective estimate as measured probability.
+
+**Confidence in existence / source**, **confidence in mechanism**, **confidence in timeframe**,
+**confidence in magnitude**, and **confidence in industry disruption** can differ; preserve
+them separately. `verified` must not imply certain future outcome. `guess` must not imply
+worthless; include potentially high-disruption speculative findings with explicit confidence +
+what would change assessment. Mark sources read vs. inferred + unchecked.
+
+## Findings table
+
+Produce a comprehensive, sortable / filterable table. Every row is one finding / trend, not a
+vague topic. Required columns:
+
+| Column | Requirements |
+|---|---|
+| **Finding** | Concise title + description + what changed / might change + why it matters; preserve original name + version + source context; no hype. |
+| **Timeframe** | One required category + earliest / likely / latest or 6-month / 1–2-year / 3-year / 5+ / 15+ horizon; snapshot-relative. |
+| **Likely impact** | **Impact 1–5** + rationale; affected users + scope + magnitude + speed + irreversibility + second-order effects; separate `unknown`. |
+| **Industry disruption** | **Disruption 1–5** + rationale; level of industry reconfiguration + winners + losers + obsolete work + new bottlenecks + value migration + speed + reversibility + direction; `unknown` if not assessable. |
+| **Confidence** | `verified`, `guess`, `low`, `medium`, `high`, `mixed`, `contested`, `unverified`, or `not checked`; optional numeric confidence; separate confidence in finding + timeframe + impact + disruption. |
+| **Evidence + source** | Primary source links + PDF where possible + paper / repo / release / product + authors + institution + date + revision + version + accessed / checked date + claim supported + limitations + independent checks + source status; `reported`, `estimate`, `research`, `shipping`, `planned`, `historical`, `disputed`, `unsupported`, `unverified`. |
+| **Source projects / labs + companies** | OpenAI, Anthropic, DeepSeek, Qwen + others; repo / paper / conference / product / hardware / supplier + sibling researchagent references; canonical project links. |
+| **What would change assessment** | Confirmation + falsification + acceleration + delay + impact-changing evidence + required tests + verification + adoption + cost + safety + regulatory + infrastructure + competitive checks; explicit unknowns. |
+| **Recommended attention / action** | What to read / track / test / build / verify / prepare; who should act; no-regret moves; monitoring signals; risks; `watch`, `investigate`, `reproduce`, `pilot`, `prepare`, `avoid`, `monitor`, `ignore only if …`. |
+| **Cross-project relevance** | `applications`, `llm`, `aihw`, `hwaccel`, `tensorverify`, `agentic-ecosystem`, `disruptive`; what each canonical project should check; no duplication. |
+
+Also include per finding: **source reliability**, **novelty**, **maturity**, **adoption**,
+**reproducibility**, **benchmark methodology**, **hardware + software version**, **cost**,
+**latency**, **throughput**, **memory**, **energy**, **reliability**, **security**, **safety**,
+**privacy**, **regulation**, **standards**, **supply chain**, **licensing**, **funding**,
+**competition**, **scenario**, **assumptions**, **counterarguments**, **uncertainty**,
+**alternative timeframes**, **checked vs. unchecked**. Never invent numbers, citations,
+experiments, results, quotations, dates, repository commits, conference papers, hardware specs,
+adoption, or industry impact.
+
+## Interactive infographic + chart
+
+### Required impact-vs-timeframe + disruption visualization
+
+Create an interactive infographic **“Impact vs. timeframe + industry disruption”**. Preserve a
+synchronized findings table + chart. Required encoding:
+
+- **X axis:** required timeframe order: **Already implemented → Currently unfolding → 6 months
+  in advance → 1–2 years → 3 years → 5+ years → 15+ years**. Show horizon relative to snapshot
+  date; don’t pretend categorical horizons are exact measured dates.
+- **Y axis:** **Likely impact 1–5** (or separate panel for **Industry disruption 1–5**).
+- **Bubble size + color + second panel or toggle:** **Industry disruption level 1–5**; optional
+  color = confidence + filter; optional opacity / outline = `verified` vs. `guess`; optional
+  shape = source type / lab / hardware / model / infrastructure / application / policy; optional
+  direction = positive / negative disruption.
+- **Required views:** **Impact vs timeframe**, **Disruption vs timeframe**, **Impact vs
+  disruption**, perhaps a **timeframe × impact × disruption bubble chart**; let readers toggle
+  axes + filters.
+- **Interaction:** hover / click / focus reveals full finding + timeframe + impact rationale +
+  disruption rationale + confidence + sources + what would change assessment + recommended
+  attention; keyboard accessible shared detail bar; sort + filter by timeframe + impact +
+  disruption + confidence + source + lab + company + project + topic + `verified` / `guess` +
+  industry + application + hardware + research venue; reset; jump to table row + source + full
+  section; responsive + no overlapping labels + readable captions + correct aspect ratio.
+- **Captions + numbering:** visible caption + section-based artifact label + source + confidence
+  + what `verified`, `guess`, numeric scores, `unknown`, bubble size + color + panels mean;
+  chart must not imply verified forecasts or exact dates when only categorical horizons +
+  subjective scores are available. Chart values + table data should match.
+- **Other infographics:** timeframe horizon; trend clusters; source map; company / lab +
+  repo + paper activity; research-venue map; industry disruption map; winners + losers;
+  bottleneck shift; hardware + software + application co-design; verification vs. testing;
+  adoption curve; risk + horizon; confidence; what to watch. Keep required chart first.
+
+## Procedure
+
+1. **Set snapshot + scope.** Use current date; select horizon; identify sources + projects +
+   companies + repos + venues + questions; preserve source revision + accessed / checked dates;
+   inventory named organizations + vendors + repos + papers + hardware + benchmarks across
+   sibling repos; check what changed since last report.
+2. **Scan primary sources.** Check GitHub repo activity + releases + commits + docs + issues +
+   PRs + model cards + technical reports + papers + proceedings + slides + videos + product +
+   research announcements + roadmaps + benchmarks + evaluations + independent analyses +
+   disclosures + errata + corrections + source-paper full text / PDF when possible. Check
+   **NeurIPS**, **ICML**, **CVPR**, **arXiv**, **Hot Chips**, other venues, OpenAI, Anthropic,
+   DeepSeek, Qwen + companies found in other repos.
+3. **Extract + cluster trends.** Convert individual papers / commits / releases / products into
+   named findings; separate independent confirmations + duplicate reports + contradictory
+   evidence + speculation; identify novelty + maturity + source quality + current adoption +
+   technical + economic + social feasibility + dependencies + bottlenecks + counterarguments.
+4. **Assess timeframe.** Assign required timeframe + likely / earliest / latest + status +
+   conditions + acceleration + delay + verification + adoption + infrastructure + regulation +
+   competitive gates. Use `guess`, `unverified`, `mixed`, `unknown`, `reported`, `research`,
+   `planned`, `shipping`, `already implemented`, `currently unfolding` accurately; don't inflate.
+5. **Assess impact + industry disruption + confidence.** Score impact + disruption + confidence
+   + direction + scope + irreversibility + winners + losers + obsolete work + new value +
+   disruption type; compare against current `applications`, `llm`, `aihw`, `hwaccel`,
+   `tensorverify`, `agentic-ecosystem`, industry baselines. Include verified findings + high-
+   disruption guesses + low-disruption verified findings + uncertain high-impact cases + what
+   would change assessment.
+6. **Build table + interactive infographic.** Populate required columns + chart + filters +
+   source links + per-finding details; synchronize table + visualization; verify calculations
+   aren't invented; check unknowns + confidence + timeframe + scales + snapshot date.
+7. **Write findings by timeframe.** Group rows under required timeframes; executive summary;
+   already implemented; currently unfolding; 6 months; 1–2 years; 3 years; 5+ years; 15+ years;
+   verified + speculative; industry disruption + impact; recommendations; monitoring + tests;
+   source notes + references + what couldn't be checked.
+8. **Cross-reference + verify.** Check original sources + links + PDFs + accuracy + numeric
+   claims + version + date + quotes + repo + paper + conference + Hot Chips + company + hardware
+   + claims + evidence + confidence + output; check output + shared scaffolding + rendering;
+   reconcile contradictions; checkpoint + merge.
+
+## Deliverable
+
+Write **`disruptive-research-{MODELNAME}-{DATE}.html`**, one self-contained interactive HTML
+report. Include executive summary; snapshot + scope; method + confidence; source watchlist;
+GitHub + research-paper + conference + Hot Chips + company scan; companies + repos mentioned in
+other repos; trend clusters; **complete findings table**; **impact-vs-timeframe + industry-
+disruption interactive infographic**; sections for every required timeframe; verified + guess +
+confidence; likely impact + disruption + rationale; evidence + citations + PDF links; what
+would change assessment; recommendations + monitoring + verification + falsification; winners +
+losers; obsolete technologies + workflows + business models; new bottlenecks; scenarios +
+conditions; cross-project implications; references + source notes; model + generation date +
+AI-generated disclaimer; what was checked + not checked. Render + verify per `REPORTING`.
+
+## Cross-project references
+
+- **[applications](../applications/README.md)** — concrete application + benchmark verification;
+  which new capabilities + benchmarks matter; cost / reliability / adoption / evaluation.
+- **[llm](../llm/README.md)** — model architecture + capability evolution + benchmark trends;
+  which model changes are real + which hype.
+- **[aihw](../aihw/README.md)** — accelerator + memory + NIC + interconnect + chiplet +
+  packaging + power + reliability + numeric + instruction + deployment verification.
+- **[hwaccel](../hwaccel/README.md)** — kernel / backend / repository evidence; which generated
+  kernels + optimizations + hardware support + ecosystem changes actually land.
+- **[tensorverify](../tensorverify/README.md)** — formal verification of tensor kernels; which
+  correctness + verification claims can translate + which trust boundaries remain.
+- **[agentic-ecosystem](../agentic-ecosystem/README.md)** — infrastructure + racks + clouds +
+  cost + policy + vendor + scenario + strategy + deployment; which trends change capacity,
+  economics, procurement, competition, regulation, risk.
+- **Shared scaffolding.** [REPORTING.md](../REPORTING.md).
+
+## Other notes
+
+- Prefer **high-signal** findings over exhaustive trivia; include long-tail disruptive items
+  with explicit `guess` + low / medium confidence + verification needs + what would change.
+- Separate **new result**, **new combination**, **new productization**, **new adoption**,
+  **new infrastructure**, **new constraint**, **new bottleneck**, **new competition**,
+  **new policy**, **new application**, **new market**, **new obsolete technology**, **new
+  standard**, **new research direction**, **new research question**.
+- Preserve **counterarguments** + **hype checks** + **steelman + critique** + **what breaks
+  this analysis** + **strongest opposing view** + **base rates** + **historical analogies**
+  + **failed predictions** + **adoption barriers** + **technical feasibility** + **economic
+  feasibility** + **regulatory constraints** + **safety constraints** + **supply constraints**
+  + **time constraints** + **capital constraints** + **energy + cooling + memory + network
+  constraints** + **software + verification constraints** + **human factors** + **incumbent
+  response** + **open-source response** + **cloud response** + **hardware response** +
+  **policy response** + **monitoring signals**.
+- Run checkpointed parallel research per shared `REPORTING`, preserving disjoint source /
+  timeframe / company / topic assignments + progress + notes + sources + partial outputs.

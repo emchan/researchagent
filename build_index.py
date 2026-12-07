@@ -33,6 +33,13 @@ PROJECTS = [
         source_url="applications/README.md",
     ),
     Project(
+        slug="disruptive",
+        name="disruptive",
+        published_url=f"{PUBLISHED_ROOT}/disruptive/",
+        local_url="disruptive/README.md",
+        source_url="disruptive/README.md",
+    ),
+    Project(
         slug="llm",
         name="llm",
         published_url=f"{PUBLISHED_ROOT}/llm/",

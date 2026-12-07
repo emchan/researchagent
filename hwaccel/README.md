@@ -21,6 +21,9 @@ to sibling projects for canonical material rather than copying it.
   including **AgentKernelArena**, coding agents, finding security bugs, generated-kernel
   optimization, verification, scoring, reliability, unseen generalization; `hwaccel` supplies
   kernel/backend evidence + repository findings.
+- **[disruptive](../disruptive/README.md)** — horizon scan of generated-kernel + compiler +
+  framework + accelerator + backend + repository trends; timeframe + likely impact + industry
+  disruption + confidence; `hwaccel` checks actual repo + kernel + backend evidence + migration.
 - **[llm](../llm/README.md)** — model-side inference, attention, quantization, KV-cache, MoE,
   model architecture, and LLM workload requirements; `hwaccel` supplies kernel/backend evidence.
 - **[aihw](../aihw/README.md)** — hardware mechanisms, instruction shapes, memory, NICs,

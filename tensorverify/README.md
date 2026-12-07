@@ -131,6 +131,9 @@ reports self-contained.
 - **[applications](../applications/README.md)** — concrete application + benchmark evaluation,
   generated-kernel benchmarking, verification versus testing, reliability, scoring, unseen
   generalization, and real-world correctness; `tensorverify` adds formal-verification details.
+- **[disruptive](../disruptive/README.md)** — horizon scan + emerging verification + hardware +
+  kernel + model + research trends; timeframe + likely impact + industry disruption + confidence;
+  `tensorverify` checks formal-verification claims + trust boundaries + evidence.
 - **[llm](../llm/README.md)** — LLM architectures and tensor-kernel workloads requiring
   correctness checks; `tensorverify` adds instruction-level verification, not model-survey scope.
 - **[aihw](../aihw/README.md)** — hardware targets, instruction-set references,
