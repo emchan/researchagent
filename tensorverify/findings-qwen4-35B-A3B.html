@@ -156,6 +156,12 @@
   #ai-disclaimer .dis-close{position:absolute; top:6px; right:8px; border:none; background:none;
     font-size:18px; cursor:pointer; color:var(--muted); line-height:1;}
   #ai-disclaimer.hidden{display:none;}
+  /* ===== v2: heading permalinks ===== */
+  .hlink{opacity:0; margin-left:8px; font-weight:400; color:var(--muted); text-decoration:none;
+    font-size:.8em; transition:opacity .15s;}
+  h2:hover .hlink, h3:hover .hlink, .hlink:focus{opacity:1;}
+  .hlink:hover{color:var(--accent2); text-decoration:none;}
+  @media (hover:none){ .hlink{opacity:.45;} }
 </style>
 </head>
 <body>
@@ -177,7 +183,7 @@
 </header>
 
 <div class="abstract">
-  <h2>Abstract</h2>
+  <h2 id="abstract">Abstract</h2>
   <p>
   Formal verification has only recently reached <em>production</em> tensor kernels. The 2026 wave of tools
   &mdash; <b>TensorLean</b>, <b>TxVerify</b>, <b>SentryWard</b>, <b>cuda-oxide</b>, and <b>MojoProof</b> &mdash; converges on a
@@ -458,7 +464,7 @@ multiple-thread; &ldquo;engine stream&rdquo; = independently sequenced data-path
 </tbody>
 </table>
 
-<h3>2.1 NVIDIA PTX: the reference case</h3>
+<h3 id="2-1-nvidia-ptx-the-reference-case">2.1 NVIDIA PTX: the reference case</h3>
 <p>
 PTX is NVIDIA&rsquo;s documented virtual ISA (version 9.5 is the reference used by the surveyed tools). It spans
 Ampere (<span class="mono">sm_80</span>), Hopper (<span class="mono">sm_90a</span>), and Blackwell
@@ -475,7 +481,7 @@ the ~190 PTX&nbsp;9.5 instructions, explicitly rejecting the rest (<span class="
 video, <span class="mono">wmma</span>, calls) rather than guessing.
 </p>
 
-<h3>2.2 AMD CDNA: MI300X and MI455X</h3>
+<h3 id="2-2-amd-cdna-mi300x-and-mi455x">2.2 AMD CDNA: MI300X and MI455X</h3>
 <p>
 CDNA&nbsp;3 (MI300X) uses wavefronts of 64 threads, a local data share (LDS) playing the role of shared memory, and
 <span class="mono">V_MFMA</span> matrix-FMA instructions with <em>explicit, documented shapes</em> accumulating into
@@ -490,7 +496,7 @@ paper itself lists &ldquo;extending TensorLean to other GPU architectures, such 
 target for the same methodology.
 </p>
 
-<h3>2.3 TPU, Trainium, and other systolic arrays</h3>
+<h3 id="2-3-tpu-trainium-and-other-systolic-arrays">2.3 TPU, Trainium, and other systolic arrays</h3>
 <p>
 TPUs and Trainium invert the GPU abstraction: instead of thousands of SIMT threads, they expose a few
 <em>independently sequenced engine streams</em> feeding systolic arrays from software-managed SRAM. Trainium&rsquo;s
@@ -505,7 +511,7 @@ thread semantics: XLA schedules VEC/SCALAR/MXU streams, so correctness questions
 scheduling rather than to a kernel program.
 </p>
 
-<h3>2.4 Intel GPUs (vISA), Xeon AMX, and Arm SME</h3>
+<h3 id="2-4-intel-gpus-visa-xeon-amx-and-arm-sme">2.4 Intel GPUs (vISA), Xeon AMX, and Arm SME</h3>
 <p>
 Intel&rsquo;s vISA is the closest structural analogue to PTX among non-NVIDIA targets: a documented <em>virtual</em>
 ISA with a stable instruction list (arithmetic incl. <span class="mono">DPAS</span>/<span class="mono">DPASW</span>
@@ -548,7 +554,7 @@ All five surveyed systems separate the same four concerns. Reading them side by 
 abstraction; the differences are where each system draws its trust boundary.
 </p>
 
-<h3>3.1 Layer 1 — a mechanized semantics of a stable ISA fragment</h3>
+<h3 id="3-1-layer-1-a-mechanized-semantics-of-a-stable-isa-fragment">3.1 Layer 1 — a mechanized semantics of a stable ISA fragment</h3>
 <p>
 Every serious verifier fixes a <em>documented, vendor-stable</em> instruction layer as its subject and mechanizes
 its semantics:
@@ -584,7 +590,7 @@ contract. This is what makes the methods generation-portable within a vendor: on
 architecture whose <span class="mono">ptxas</span> honors the contract.
 </p>
 
-<h3>3.2 Layer 2 — a concurrency model that tames interleavings</h3>
+<h3 id="3-2-layer-2-a-concurrency-model-that-tames-interleavings">3.2 Layer 2 — a concurrency model that tames interleavings</h3>
 <p>
 The hardest abstraction is concurrency. The surveyed tools each instantiate a classic concurrency theory:
 </p>
@@ -618,7 +624,7 @@ The hardest abstraction is concurrency. The surveyed tools each instantiate a cl
   out of scope, mirroring what &ldquo;safe Rust&rdquo; means on the CPU.</li>
 </ul>
 
-<h3>3.3 Layer 3 — tensor-level specifications decoupled from layouts</h3>
+<h3 id="3-3-layer-3-tensor-level-specifications-decoupled-from-layouts">3.3 Layer 3 — tensor-level specifications decoupled from layouts</h3>
 <p>
 TensorLean&rsquo;s key scaling insight is that kernel correctness is an <em>extensional</em> property, so the
 specification splits into five components: <span class="mono">requires</span> (precondition),
@@ -635,7 +641,7 @@ but the same <span class="mono">spec_math</span>/<span class="mono">spec_mut</sp
 unchanged.
 </p>
 
-<h3>3.4 Layer 4 — numerical semantics: reals first, then bounded round-off</h3>
+<h3 id="3-4-layer-4-numerical-semantics-reals-first-then-bounded-round-off">3.4 Layer 4 — numerical semantics: reals first, then bounded round-off</h3>
 <p>
 TensorLean proves functional correctness in two stages: first over exact reals <span class="mono">&#8477;</span>
 (e-graph anti-unification folds unrolled tile reductions; verified algebraic rewriting collapses masked,
@@ -651,7 +657,7 @@ but cannot catch finite-precision overflow/NaN cases &mdash; exactly the class o
 FlashAttention&rsquo;s loss kernel (<span class="mono">-inf - (-inf) = NaN</span> poisoning a running sum).
 </p>
 
-<h3>3.5 Trust boundaries compared</h3>
+<h3 id="3-5-trust-boundaries-compared">3.5 Trust boundaries compared</h3>
 <table>
 <caption><b>Table 2.</b> What each system proves vs. what it trusts.</caption>
 <thead><tr><th>System</th><th>Subject of proof</th><th>Proved properties</th><th>Trusted (unmachine-checked)</th></tr></thead>
@@ -906,7 +912,7 @@ a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
 </style>
 <h1>Code samples: formal verification of tensor kernels</h1>
 
-<h2>Summary</h2>
+<h2 id="summary">Summary</h2>
 <table>
 <tr><th>#</th><th>Source</th><th>Language</th><th>What it shows</th></tr>
 <tr><td>1</td><td>TensorLean paper, Listing (arXiv:2612.05654v1)</td><td>Lean 4</td><td>TensorLean kernel specification (operator library import + spec)</td></tr>
@@ -923,7 +929,7 @@ a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
 <tr><td>12</td><td>TensorLean paper</td><td>Triton/Python-ish</td><td>Triton-style tiled loop</td></tr>
 <tr><td>13</td><td>TensorLean paper</td><td>Triton/Python-ish</td><td>FlashAttention forward kernel skeleton (sm_90)</td></tr>
 </table>
-<h3>1. TensorLean kernel specification (operator library import + spec)</h3>
+<h3 id="1-tensorlean-kernel-specification-operator-library-import-spec">1. TensorLean kernel specification (operator library import + spec)</h3>
 <p class="src">Source: TensorLean paper, Listing (arXiv:2612.05654v1) — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>import TensorLean    -- the Tensor.* operator library
 -- H: the number of heads, head &lt; H     (Figure , line )
@@ -947,20 +953,20 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
   spec_tol : List Entry :=           -- FA-3 official configuration
     [{ tensor := state'[...]
        ε      := allclose(rtol=1e-3, atol=1e-3)}, ...]</code></pre>
-<h3>2. Happens-before relation (inductive definition)</h3>
+<h3 id="2-happens-before-relation-inductive-definition">2. Happens-before relation (inductive definition)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>inductive hb : Node → Node → Prop
   | po    {src dst : Node} : po src dst → hb src dst
   | sync  {src dst : Node} : hb_sync src dst → hb src dst
   | trans {src mid dst : Node} :
       hb src mid → hb mid dst → hb src dst</code></pre>
-<h3>3. Data-race predicate</h3>
+<h3 id="3-data-race-predicate">3. Data-race predicate</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>def race (node₁ node₂ : Node) : Prop := node₁ ≠ node₂ ∧
   (node₁.write ∨ node₂.write) ∧ node₁.addr = node₂.addr ∧
   ¬ (hb node₁ node₂ ∧ hb_fence node₁ node₂) ∧
   ¬ (hb node₂ node₁ ∧ hb_fence node₂ node₁)</code></pre>
-<h3>4. Correctness_PTX: the top-level kernel correctness predicate</h3>
+<h3 id="4-correctness-ptx-the-top-level-kernel-correctness-predicate">4. Correctness_PTX: the top-level kernel correctness predicate</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>def Correctness_PTX (kernel : PTX) : Prop :=
   ∀ (input : In) (state : State),
@@ -974,12 +980,12 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
     (∀ i, mem'[spec_layout(state)(i)]  state'[i]) ∧
     (∀ addr ∉ spec_layout(output) ∪ spec_layout(state),
        mem'[addr] = mem[addr]) }</code></pre>
-<h3>5. mbarrier synchronization predicates (arrive/TMA/wgmma)</h3>
+<h3 id="5-mbarrier-synchronization-predicates-arrive-tma-wgmma">5. mbarrier synchronization predicates (arrive/TMA/wgmma)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>def mbar_arrive_sync : Prop := ∀ (b : Barrier) (e w : Node),
   e.op = .arrive b ∧ w.op = .wait b ∧
   occ_arrive b e = occ_wait b w → hb_sync e w</code></pre>
-<h3>6. mbar_full_sync / mbar_empty_sync / bar_AppendKV_sync / append_kv_correct</h3>
+<h3 id="6-mbar-full-sync-mbar-empty-sync-bar-appendkv-sync-append-kv-correct">6. mbar_full_sync / mbar_empty_sync / bar_AppendKV_sync / append_kv_correct</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>def mbar_full_sync : Prop :=                      -- 
  ∀ (cta : dim3) (tid np nc : ℕ), 128 ≤ tid ∧ np &lt; N ∧ nc &lt; N ∧
@@ -988,7 +994,7 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
          (mbar_full[nc%2].wait @ ⟨cta,tid,[nc]⟩) ∧
  hb_sync (TMA_LOAD @ ⟨cta,0,[np]⟩)
          (mbar_full[nc%2].wait @ ⟨cta,tid,[nc]⟩)</code></pre>
-<h3>7. writes_in_outputs lemma</h3>
+<h3 id="7-writes-in-outputs-lemma">7. writes_in_outputs lemma</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>lemma writes_in_outputs : Prop :=
   ∀ (w : Write) (θ : Instance), w.guard θ →
@@ -1002,19 +1008,19 @@ lemma reads_from_inputs : Prop :=
   ∀ (x : Read) (θ : Instance), x.guard θ →
     ∃ (T : Tensor) (i : Index), T ∈ inputs ∧
       i ∈ T.shape ∧ spec_layout T i = x.addr θ</code></pre>
-<h3>8. ex2_approx axiom (floating-point approximation)</h3>
+<h3 id="8-ex2-approx-axiom-floating-point-approximation">8. ex2_approx axiom (floating-point approximation)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>axiom ex2_approx (x : FP32) :
   let expected := FP32.round(2^x)
   let approx := ex2.approx.ftz.f32(x)
   |approx - expected| ≤ 2 * FP32.ulp(expected)</code></pre>
-<h3>9. PTX snippet (mul.f32 etc.)</h3>
+<h3 id="9-ptx-snippet-mul-f32-etc">9. PTX snippet (mul.f32 etc.)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code> %x, %rK_left, %cos;
  %y, %rK_right, %sin;
  %z, %x, %y;
  %out, %z;</code></pre>
-<h3>10. CUDA append_kv kernel (half-precision KV cache append)</h3>
+<h3 id="10-cuda-append-kv-kernel-half-precision-kv-cache-append">10. CUDA append_kv kernel (half-precision KV cache append)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>void append_kv(half *k, half *k_cache, ...) {
   __shared__ half k_smem[2][kBlockN][kHeadDim];
@@ -1029,7 +1035,7 @@ lemma reads_from_inputs : Prop :=
     }
     bar_AppendKV.arrive();
 }}</code></pre>
-<h3>11. Producer/consumer warp pipeline (CUDA)</h3>
+<h3 id="11-producer-consumer-warp-pipeline-cuda">11. Producer/consumer warp pipeline (CUDA)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>// producer
 
@@ -1047,21 +1053,21 @@ for (int ptile = blockIdx.x;
   bar_full.arrive();
   
   ptile = next; }</code></pre>
-<h3>12. Triton-style tiled loop</h3>
+<h3 id="12-triton-style-tiled-loop">12. Triton-style tiled loop</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>for (start = 0; start &lt; n; start += ) {
   x = X[row, start : start+B];
   ; }</code></pre>
-<h3>13. FlashAttention forward kernel skeleton (sm_90)</h3>
+<h3 id="13-flashattention-forward-kernel-skeleton-sm-90">13. FlashAttention forward kernel skeleton (sm_90)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
 <pre><code>void FlashAttnFwdSm90(...) {
   __shared__ mbarrier bar_V, bar_O; // init: phase = 0
   if (tid = 128) {          // consumers
     for (int w = 0; w  1
 }}}</code></pre>
-<h2>TxVerify — README code samples</h2>
+<h2 id="txverify-readme-code-samples">TxVerify — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/mlc-ai/tx-verify">https://github.com/mlc-ai/tx-verify</a> README (fetched 2026-12-06)</p>
-<h3>bash</h3>
+<h3 id="bash">bash</h3>
 <pre><code>lake exe cache get
 Tools/build.sh                                  # lake --wfail build, serialized
 lake env lean Tests/Kernel/Statements.lean             # theorem statements and axioms
@@ -1071,12 +1077,12 @@ python3 Tools/contract_index.py --check         # rule index in Core/README.md
 python3 Tools/coredoc.py --check                # docs/core is current
 python3 Tools/reading_uses.py --lean            # interpretation disclosures
 pre-commit run --all-files                      # text checks, quotes, lint</code></pre>
-<h2>SentryWard — README code samples</h2>
+<h2 id="sentryward-readme-code-samples">SentryWard — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/gpu-verifier/sentryward">https://github.com/gpu-verifier/sentryward</a> README (fetched 2026-12-06)</p>
-<h3>bash</h3>
+<h3 id="bash-2">bash</h3>
 <pre><code>pip install sentryward                # the synchronization check, including race freedom
 pip install "sentryward[reference]"   # adds PyTorch for reference equivalence</code></pre>
-<h3>bash</h3>
+<h3 id="bash-3">bash</h3>
 <pre><code># Run the synchronization check, including race freedom
 sentryward kernel.ptx --input input.json &gt; output.json
 
@@ -1093,7 +1099,7 @@ sentryward kernel.ptx \
   --reference-binding reference_binding.json \
   --timeout 500 \
   --memory-limit-mib 81920 &gt; output.json</code></pre>
-<h3>python</h3>
+<h3 id="python">python</h3>
 <pre><code>from sentryward import verify
 
 result = verify(
@@ -1106,33 +1112,33 @@ result = verify(
     assumptions={"order_independent_atomics": True},  # optional
 )
 print(result["result"], result["checks"])</code></pre>
-<h3>sh</h3>
+<h3 id="sh">sh</h3>
 <pre><code>python -m pip install ".[reference]"</code></pre>
-<h3>sh</h3>
+<h3 id="sh-2">sh</h3>
 <pre><code>make venv
 build/venv/bin/python -m pip install ".[reference,dev]"
 make rerun-examples</code></pre>
-<h3>sh</h3>
+<h3 id="sh-3">sh</h3>
 <pre><code>make rerun-examples EXAMPLE_RUN_ARGS="--name pytorch__aten_MultiMarginLoss__sm_100a --timeout 500"</code></pre>
-<h2>MojoProof — README code samples</h2>
+<h2 id="mojoproof-readme-code-samples">MojoProof — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/Robertboy18/MojoProof">https://github.com/Robertboy18/MojoProof</a> README (fetched 2026-12-06)</p>
-<h3>sh</h3>
+<h3 id="sh-4">sh</h3>
 <pre><code>curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
 source ~/.elan/env
 git clone https://github.com/Robertboy18/MojoProof
 cd MojoProof
 lake exe cache get
 lake build</code></pre>
-<h3>lean</h3>
+<h3 id="lean">lean</h3>
 <pre><code>import MojoProof.Kernels.Vsub
 
 #print axioms MojoProof.Kernels.vadd.correct
 #print axioms MojoProof.Kernels.vsub.correct</code></pre>
-<h3>sh</h3>
+<h3 id="sh-5">sh</h3>
 <pre><code>lake env lean Axioms.lean</code></pre>
-<h2>lean_kernel_verify (Meta) — README code samples</h2>
+<h2 id="lean-kernel-verify-meta-readme-code-samples">lean_kernel_verify (Meta) — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/facebookresearch/lean_kernel_verify">https://github.com/facebookresearch/lean_kernel_verify</a> README (fetched 2026-12-06)</p>
-<h3>code</h3>
+<h3 id="code">code</h3>
 <pre><code>kernel sources + case file (public host entry point, config, small concrete inputs)
   |  host adapter (frontend/ttgir/: TLX/Triton, frontend/cute/: CuTe DSL): the real
   |  host code and compiler on a CPU, device queries patched, launches recorded
@@ -1149,23 +1155,23 @@ lean/KV: every role of every CTA evaluated per input into event traces, then per
   |  the theorem KV.Holds .&lt;spec&gt; kernel input or its negation
   v
 report.md / report.json: a verdict per (variant, input, spec), findings at source file:line</code></pre>
-<h3>bash</h3>
+<h3 id="bash-4">bash</h3>
 <pre><code>git clone https://github.com/facebookresearch/lean_kernel_verify
 cd lean_kernel_verify
 export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean on PATH
 
 python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
   tests/lean/floor_tile_tail.kir.json --out /tmp/lkv_check</code></pre>
-<h3>code</h3>
+<h3 id="code-2">code</h3>
 <pre><code>[lkv] lean 1/2 pipeline_ok: 0 FAIL, 0 ERROR, 0 UNDECIDED, 15 notes (0.4 s)
 [lkv] lean 2/2 floor_tile_tail: 2 FAIL, 0 ERROR, 0 UNDECIDED, 0 notes (0.5 s)
 ...
 [lkv] result: FAIL (exit status 1); FAIL: 2 certain violation(s) (P0-3: 2)</code></pre>
-<h3>bash</h3>
+<h3 id="bash-5">bash</h3>
 <pre><code>tests/lean/run_all.sh                    # Lean layer: verdicts, counterexamples and notes of every KIR fixture
 python3 -I tests/ptx/test_translate.py   # PTX translator, pure Python (also the other tests/ptx/test_*.py but test_gpu_*)
 python3 -I tests/e2e/test_e2e.py Unit    # lkv.py's reading of Lean's output, its report and command line</code></pre>
-<h3>code</h3>
+<h3 id="code-3">code</h3>
 <pre><code>SKILL.md       the same workflow as an Agent Skill, for coding agents
 frontend/      Layer 1: ptx/ (the PTX translator, one for every kernel language),
                ttgir/ (TLX/Triton) and cute/ (CuTe DSL): the host adapters and their KIR
@@ -1188,7 +1194,7 @@ tests/         lean/ (Lean layer), ptx/ (PTX translator), ttgir/ and cute/ (host
 </div>
 <h2 id="s4">4. Formal verification results</h2>
 
-<h3>4.1 TensorLean: production scale</h3>
+<h3 id="4-1-tensorlean-production-scale">4.1 TensorLean: production scale</h3>
 <p>
 TensorLean reports the largest evaluation to date: <b>2,078 kernel instances</b> covering all <b>143 kernels</b>
 (80.8K source lines) of FlashAttention-2/-3/-4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel, deployed in PyTorch,
@@ -1224,7 +1230,7 @@ loop ranking functions imply every fair execution terminates.</span> <span class
 correctness.</span>
 </p>
 
-<h3>4.2 TxVerify, SentryWard, cuda-oxide, MojoProof</h3>
+<h3 id="4-2-txverify-sentryward-cuda-oxide-mojoproof">4.2 TxVerify, SentryWard, cuda-oxide, MojoProof</h3>
 <ul>
   <li><b>TxVerify</b> proves four properties (safe / progress / terminates / result-over-reals) for 13 kernels on
   <span class="mono">sm_100a</span>, from 9-instruction vector-add up to a 9,206-instruction tml-fa4 forward and
@@ -1244,7 +1250,7 @@ correctness.</span>
   butterflies, Welford statistics, softmax, layer norm, and RMS norm; it has filed 37 issues against Mojo/MAX.</li>
 </ul>
 
-<h3>4.3 What the results establish</h3>
+<h3 id="4-3-what-the-results-establish">4.3 What the results establish</h3>
 <p>
 Three conclusions follow from the aggregate results. <b>First</b>, formal verification of production kernels is now
 empirically viable: the bottleneck is specification effort (dominated by memory layouts), not proof search.
@@ -1295,7 +1301,7 @@ regions are larger.
 <p class="meta">tensorverify survey — compiled 2026-12-06. Sources fetched live: arXiv:2612.05654v1 (TensorLean paper), github.com/TensorLean/TensorLean, github.com/Robertboy18/MojoProof (incl. <code>docs/found-bugs.md</code>), github.com/mlc-ai/tx-verify, github.com/gpu-verifier/sentryward, github.com/facebookresearch/lean_kernel_verify.</p>
 
 
-<h2>Table 1. Bugs and potential issues found using formal verification methods</h2>
+<h2 id="table-1-bugs-and-potential-issues-found-using-formal-verification-methods">Table 1. Bugs and potential issues found using formal verification methods</h2>
 <table>
 <thead><tr><th>ID</th><th>Bug / issue</th><th>Found by (tool/paper)</th><th>Where found (kernel/component)</th><th>Type</th><th>Severity (assessed)</th><th>Likelihood (assessed)</th><th>Status</th></tr></thead>
 <tbody>
@@ -1425,7 +1431,7 @@ regions are larger.
 </ul>
 </div>
 
-<h2>Table 2. Potential issues inherent to the PTX-layer abstraction</h2>
+<h2 id="table-2-potential-issues-inherent-to-the-ptx-layer-abstraction">Table 2. Potential issues inherent to the PTX-layer abstraction</h2>
 <table>
 <thead><tr><th>Issue</th><th>Why it matters</th><th>Severity (assessed)</th><th>Likelihood (assessed)</th><th>Mitigation</th></tr></thead>
 <tbody>
@@ -1453,7 +1459,7 @@ converts PTX to SASS, and what is lost if the PTX abstraction is &ldquo;too high
 other hardware) actually does. The answer has three parts.
 </p>
 
-<h3>5.1 Why PTX is the right layer &mdash; and what it guarantees</h3>
+<h3 id="5-1-why-ptx-is-the-right-layer-and-what-it-guarantees">5.1 Why PTX is the right layer &mdash; and what it guarantees</h3>
 <p>
 PTX is a <em>contract</em>, not an implementation. NVIDIA publishes its semantics (the PTX ISA manual, version
 9.5 in the surveyed tools), guarantees forward compatibility of the textual layer across generations, and treats
@@ -1475,7 +1481,7 @@ changes within NVIDIA. It is <b>not</b> a proof about silicon: the guarantee com
 &ldquo;Lean-model correctness &times; ptxas conformance &times; hardware conformance,&rdquo; and only the first factor
 is machine-checked.</div>
 
-<h3>5.2 What is missing when the abstraction is too high</h3>
+<h3 id="5-2-what-is-missing-when-the-abstraction-is-too-high">5.2 What is missing when the abstraction is too high</h3>
 <p>
 Five classes of behavior are invisible or underspecified at the PTX layer, and each becomes a concrete risk when
 the same kernels run on other hardware:
@@ -1513,7 +1519,7 @@ the same kernels run on other hardware:
   proof&rsquo;s reach.</li>
 </ol>
 
-<h3>5.3 &ldquo;SASS behaves differently on other kinds of hardware&rdquo;</h3>
+<h3 id="5-3-sass-behaves-differently-on-other-kinds-of-hardware">5.3 &ldquo;SASS behaves differently on other kinds of hardware&rdquo;</h3>
 <p>
 SASS is undocumented, per-architecture machine code; there is no public SASS ISA contract, and NVIDIA reserves the
 right to change it per generation. The README&rsquo;s phrasing &mdash; SASS behaving differently &ldquo;on other
@@ -1587,7 +1593,7 @@ Table&nbsp;3 scores each target on these steps; the subsections discuss the inte
 </tbody>
 </table>
 
-<h3>6.1 AMD GPUs (MI300X, MI455X)</h3>
+<h3 id="6-1-amd-gpus-mi300x-mi455x">6.1 AMD GPUs (MI300X, MI455X)</h3>
 <p>
 This is the closest transfer. The AMDGPU ISA is documented (the README&rsquo;s CDNA&nbsp;3 and CDNA&nbsp;5
 references), the execution model is SIMT (wavefronts of 64), and the memory model is a Lustig-style scoped model
@@ -1602,7 +1608,7 @@ assumption discipline suggests the AMDGPU fragment would slot into the same arch
 &ldquo;Core/&rdquo; directory.
 </p>
 
-<h3>6.2 TPUs and Trainium: engine streams, not threads</h3>
+<h3 id="6-2-tpus-and-trainium-engine-streams-not-threads">6.2 TPUs and Trainium: engine streams, not threads</h3>
 <p>
 On TPU and Trainium the &ldquo;thread&rdquo; of the happens-before graph is replaced by an <b>engine instruction
 stream</b>. Trainium&rsquo;s NeuronCore-v2 is the most favorable case: four sequenced engines plus DMA, with
@@ -1618,7 +1624,7 @@ TPU is the extreme case: XLA generates the instruction schedule, so &ldquo;kerne
 up the stack to the XLA/Metalite lowering, where no public ISA contract exists at all.
 </p>
 
-<h3>6.3 Intel GPUs, Xeon AMX, Arm SME</h3>
+<h3 id="6-3-intel-gpus-xeon-amx-arm-sme">6.3 Intel GPUs, Xeon AMX, Arm SME</h3>
 <p>
 Intel&rsquo;s vISA is structurally a PTX analogue: a documented virtual ISA with barriers
 (<span class="mono">BARRIER</span>/<span class="mono">NBARRIER</span>/<span class="mono">SBARRIER</span>), fences,
@@ -1631,7 +1637,7 @@ IEEE-conformant by default. SME&rsquo;s scalable vector length is the one wrinkl
 over VL (as TensorLean parameterizes over shapes) for the proof to transfer across SME implementations.
 </p>
 
-<h3>6.4 Focus areas across hardware</h3>
+<h3 id="6-4-focus-areas-across-hardware">6.4 Focus areas across hardware</h3>
 <table>
 <caption><b>Table 4.</b> The README&rsquo;s focus areas, mapped to where each is hardest and what the methods provide.</caption>
 <thead><tr><th>Focus area</th><th>Hardest targets</th><th>What the formal methods contribute</th><th>Residual risk after proof</th></tr></thead>
@@ -1675,7 +1681,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
 </div>
 <h2 id="s7">7. Where the methods may be applicable, and where they may not translate</h2>
 
-<h3>7.1 What transfers cleanly</h3>
+<h3 id="7-1-what-transfers-cleanly">7.1 What transfers cleanly</h3>
 <ul>
   <li><b>The four-layer architecture</b> (ISA-fragment semantics &rarr; concurrency model &rarr; tensor spec &rarr;
   numerical tolerance) is hardware-agnostic. The tensor-specification layer in particular &mdash;
@@ -1694,7 +1700,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
   exclusivity is the programmer&rsquo;s responsibility.</li>
 </ul>
 
-<h3>7.2 Where the methods do not translate as-is</h3>
+<h3 id="7-2-where-the-methods-do-not-translate-as-is">7.2 Where the methods do not translate as-is</h3>
 <ul>
   <li><b>Multi-GPU / inter-device kernels.</b> TensorLean explicitly scopes out NCCL and DeepEP communication
   kernels <span class="mono">[1]</span>; the happens-before graph is per-GPU. Cross-device coherence (NVLink/Infinity
@@ -1719,7 +1725,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
   means &ldquo;verified <em>relative to a stated trust boundary</em>,&rdquo; and the boundary differs per target.</li>
 </ul>
 
-<h3>7.3 A decision rule for a new hardware target</h3>
+<h3 id="7-3-a-decision-rule-for-a-new-hardware-target">7.3 A decision rule for a new hardware target</h3>
 <p>
 Combining Table&nbsp;3 and the focus-area analysis yields a practical rule. A target is a <b>good</b> fit for the
 existing methods when it exposes (i)&nbsp;a documented, versioned ISA contract, (ii)&nbsp;explicit synchronization
@@ -2519,7 +2525,7 @@ references and supporting academic citations. Bracketed numbers in the text refe
   <li id="r8">lean-dojo. <b>Lean4Code: a VSCodium-based Lean-native code editor.</b> <a href="https://github.com/lean-dojo/lean4code">https://github.com/lean-dojo/lean4code</a></li>
 </ol>
 
-<h3>Instruction-set references (from the README)</h3>
+<h3 id="instruction-set-references-from-the-readme">Instruction-set references (from the README)</h3>
 <ol start="9">
   <li id="r9">AMD. <b>AMD Instinct CDNA5 Instruction Set Architecture.</b> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf">CDNA&nbsp;5 ISA (PDF)</a></li>
   <li id="r10">AMD. <b>AMD Instinct MI300 (CDNA3) Instruction Set Architecture.</b> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf">MI300X / CDNA&nbsp;3 ISA (PDF)</a></li>
@@ -2529,7 +2535,7 @@ references and supporting academic citations. Bracketed numbers in the text refe
   <li id="r14">AWS. <b>Trainium/Inferentia2 Architecture Guide for NKI.</b> <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html">AWS Neuron documentation</a></li>
 </ol>
 
-<h3>Supporting academic and vendor references</h3>
+<h3 id="supporting-academic-and-vendor-references">Supporting academic and vendor references</h3>
 <ol start="15">
   <li id="r15">Lustig, D., Sahasrabuddhe, S., &amp; Giroux, O. (2019). A Formal Analysis of the NVIDIA PTX Memory Consistency Model. In <i>ASPLOS &rsquo;19</i>. Cited in TensorLean as the basis for its PTX weak-memory model.</li>
   <li id="r16">Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. <i>Communications of the ACM</i>, 21(7). The happens-before relation underlying the symbolic graphs.</li>
@@ -2605,6 +2611,15 @@ references and supporting academic citations. Bracketed numbers in the text refe
     a.className=(h.tagName==="H2")?"lv2":"lv3";
     a.setAttribute("data-target",h.id);
     li.appendChild(a); outline.appendChild(li);
+  });
+  /* ---- heading permalinks (#) ---- */
+  Array.prototype.forEach.call(main.querySelectorAll("h2[id], h3[id]"),function(h){
+    if(h.querySelector(".hlink")) return;
+    var a=document.createElement("a");
+    a.className="hlink"; a.href="#"+h.id; a.textContent="#";
+    a.title="Link to this section";
+    a.setAttribute("aria-label","Link to this section");
+    h.appendChild(a);
   });
   /* ---- scrollspy ---- */
   var links=Array.prototype.slice.call(outline.querySelectorAll("a"));
