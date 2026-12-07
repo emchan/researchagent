@@ -247,6 +247,24 @@ def inline(s):
     return s
 
 
+
+DRIVER_CHAIN_INFORFA = """
+<div class="chainbox" id="driverchain">
+<h3>Acceleration chain — framework to accelerator driver</h3>
+<p class="chain-sub">AI software stacks reach accelerator hardware through libraries, then the Linux
+compute framework, then the device driver and finally the AI accelerator. Hover a stage for details.</p>
+<div class="chain-flow">
+<div class="chain-node" data-chain="AI Framework" title="AI Framework — PyTorch / TensorFlow / JAX / vLLM / SGLang / TGI: application-level model execution; dispatches kernels and collectives through libraries."><div class="chain-name">AI Framework</div><div class="chain-tag">PyTorch / TensorFlow / JAX / vLLM / SGLang / TGI / …</div><div class="chain-det">Application-level model execution; dispatches kernels and collectives through libraries.</div></div>
+<div class="chain-link"></div>
+<div class="chain-node" data-chain="AI Library" title="AI Library — NCCL / RCCL / oneCCL / DeepEP / DeepGEMM / ROCm / oneDNN / XLA / Triton / MSCCL: collective kernels, GEMM/MoE, attention, memory management (DMA-BUF / SHMEM / USM)."><div class="chain-name">AI Library</div><div class="chain-tag">NCCL / RCCL / oneCCL / DeepEP / DeepGEMM / ROCm / oneDNN / XLA / Triton / MSCCL</div><div class="chain-det">Collective kernels, GEMM/MoE, attention and memory management (DMA-BUF / SHMEM / USM).</div></div>
+<div class="chain-link"></div>
+<div class="chain-node" data-chain="Linux Compute Driver" title="Linux Compute Driver — DRM_ACCEL / DRM / DMA-BUF / GEM / scheduler: Compute Acceleration Framework and DRM compute path owning scheduling, allocation and fault isolation for ML accelerators."><div class="chain-name">Linux Compute Driver</div><div class="chain-tag">DRM_ACCEL / DRM / DMA-BUF / GEM / scheduler</div><div class="chain-det">Compute Acceleration Framework and DRM compute path owning scheduling, allocation and faults for ML accelerators.</div></div>
+<div class="chain-node" data-chain="AI Accelerator Hardware" title="AI Accelerator Hardware — AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI: NPU or GPU silicon executing inference/training workloads."><div class="chain-name">AI Accelerator Hardware</div><div class="chain-tag">AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI</div><div class="chain-det">NPU or GPU silicon that executes inference/training workloads.</div></div>
+</div>
+<div class="chain-legend">Layers correspond to the framework &rarr; library &rarr; driver &rarr; hardware mapping catalogued in <a href="docs/drivers.md"><code>docs/drivers.md</code></a>.</div>
+</div>
+"""
+
 # ---------------------------------------------------------------------------
 # Executive summary
 #
@@ -627,6 +645,8 @@ def main():
         p = os.path.join(BASE, path)
         if os.path.exists(p):
             content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
+            if key == "drivers":
+                content = content.rstrip() + "\n" + DRIVER_CHAIN_INFORFA + "\n"
             panels.append((key, label, content))
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
@@ -718,6 +738,12 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 .doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 .ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}
+.doc .chainbox h3{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.doc .chain-node{flex:1;min-width:200px;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px;margin:6px}.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}
+.doc .chain-link{width:2px;background:var(--line);min-height:18px}
+.doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
 .ai-float b{color:#9a3412}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
 table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
@@ -830,6 +856,11 @@ __PANELS__
    tr.addEventListener('mousemove',move);
    tr.addEventListener('mouseleave',function(){tip.style.display='none'});
  });
+  $$('.chain-node').forEach(function(n){
+    n.addEventListener('mouseenter',function(e){tip.textContent=n.getAttribute('data-chain')+': '+n.querySelector('.chain-det').textContent;tip.style.display='block';move(e);});
+    n.addEventListener('mousemove',move);
+    n.addEventListener('mouseleave',function(){tip.style.display='none'});
+  });
  function move(e){var x=Math.min(e.clientX+14,innerWidth-540),y=Math.min(e.clientY+16,innerHeight-110);
    tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'}
  function activate(key,sync){
