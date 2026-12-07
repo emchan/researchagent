@@ -23,6 +23,9 @@ reports self-contained.
 - **[applications](../applications/README.md)** — concrete application domains + benchmarks,
   evaluation, reliability, safety, cost, verification, scoring, deployment; `llm` supplies model
   architecture + capability requirements.
+- **[disruptive](../disruptive/README.md)** — horizon scan of model + research + infrastructure +
+  application + benchmark trends; timeframe + likely impact + industry disruption + confidence;
+  `llm` checks model-architecture details + sources + verification.
 - **[aihw](../aihw/README.md)** — accelerator microarchitecture, numerics, memory,
   KV-cache, NICs, interconnects, chiplets, packaging, power/thermal, reliability, and hardware
   manuals; `llm` supplies model-architecture requirements.

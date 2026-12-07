@@ -477,6 +477,9 @@ and validation results. Do not invent results.
 
 ## Cross-project references
 
+- **[disruptive](../disruptive/README.md)** — horizon scanning + trend timeframe + likely impact +
+  industry disruption + confidence + verification + recommendations; `applications` validates
+  concrete workflows + benchmarks + cost + reliability + adoption.
 - **[llm](../llm/README.md)** — model architecture, capabilities, evolution, context, numerics,
   quantization, inference; applications adds tasks + evaluation.
 - **[aihw](../aihw/README.md)** — accelerator, memory, NIC / interconnect, packaging,
