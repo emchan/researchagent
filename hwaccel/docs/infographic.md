@@ -124,7 +124,7 @@ graph TD
 
 ## Panel B — backend coverage per project
 
-A heat table of the 605 rows in `findings.db` (`select project, backend, count(*)`): blue = CUDA
+A heat table of the 686 rows in `findings.db` (`select project, backend, count(*)`): blue = CUDA
 (the CUDA-feature / CUDA-bug category), green = non-CUDA backends, amber = portable codegen
 (Triton) and CPU/SIMD. Totals per project: pytorch 52, llama-cpp 51, vllm 39, sglang 34, tgi 34, tensorflow 30, deepspeed 26, sycl-compiler 26, transformers 26, jax 22, triton 22, diffusers 21, directml 20, rccl 19, thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18, deep-gemm 16, sageattention 15, msccl 12, cuda-tile 9, megakernels 4.
 

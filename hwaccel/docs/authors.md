@@ -1,9 +1,9 @@
 # Authors of Non-CUDA / CUDA-Backend Work
 
-This document records the people behind the 605 findings in `findings.db`: who they are,
+This document records the people behind the 686 findings in `findings.db`: who they are,
 which projects they touched, their (inferred) affiliation, the languages each project is written
-in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-01; 410 of the
-605 findings concern non-CUDA backends and 195 concern CUDA features/bugs.
+in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-07; 480 of the
+686 findings concern non-CUDA backends and 206 concern CUDA features/bugs.
 
 **Method / caveats**
 - Author name, e-mail and date were read from the commits recorded in `findings.db`
@@ -12,10 +12,10 @@ in, and what they are notable for. Commit dates span 2020-01-09 → 2026-12-01; 
   `users.noreply.github.com` or a personal domain are listed as unaffiliated unless another of
   their findings used a corporate address. Real employers may differ.
 - Mirror/automation identities appear in these histories and are *not* independent people:
-  `A. Unique TensorFlower` (7), `jax authors` (4), `bottler` (1), `LightSeek Foundation` (1).
+  `i-robot` (9), `A. Unique TensorFlower` (7), `jax authors` (4), `bottler` (1), `LightSeek Foundation` (1).
 - Languages are a file census of each repository (`git ls-files` extension counts), not of the
   individual's own code.
-- 369 distinct author identities contributed the 605 findings; only 8 span
+- 422 distinct author identities contributed the 686 findings; only 8 span
   ≥2 projects, which shows backend work is organised per-vendor rather than per-person.
 
 Regenerate with `python3 helpers/make_authors.py`.
@@ -24,24 +24,24 @@ Regenerate with `python3 helpers/make_authors.py`.
 
 | Affiliation | Findings | Distinct authors | Main projects | Main backends |
 |--|--:|--:|---|---|
-| Intel | 113 | 56 | sycl-compiler, tgi, pytorch, vllm | sycl, xpu, amx, ipex |
-| independent/unspecified | 111 | 64 | thunderkittens, pytorch, deepspeed, sageattention | cuda, rocm, metal, dml |
-| GitHub (unspecified) | 108 | 84 | vllm, xformers, transformers, diffusers | cuda, rocm, tpu, vulkan |
+| GitHub (unspecified) | 127 | 93 | vllm, xformers, tvm, transformers | cuda, rocm, vulkan, tpu |
+| independent/unspecified | 122 | 74 | thunderkittens, pytorch, deepspeed, sageattention | cuda, rocm, metal, cpu |
+| Intel | 114 | 57 | sycl-compiler, tgi, pytorch, vllm | sycl, xpu, amx, ipex |
 | AMD | 51 | 41 | rccl, sglang, pytorch, vllm | rocm, amx |
-| NVIDIA | 38 | 22 | nccl, cuda-tile, cutlass, llama-cpp | cuda, vulkan, cpu |
+| NVIDIA | 48 | 28 | nccl, Megatron-LM, cuda-tile, cutlass | cuda, vulkan, cpu |
 | Google | 29 | 19 | tensorflow, jax | triton, cpu, cuda, vulkan |
+| huawei.com | 20 | 17 | ascend-pytorch, mindspore, sglang | hccl, npu |
 | qti.qualcomm.com | 16 | 4 | llama-cpp | opencl, vulkan |
+| Tencent | 16 | 12 | deepspeed, sageattention, sglang, deep-ep | cuda, npu, rocm, musa |
 | Microsoft | 15 | 4 | msccl, directml | cuda, dml |
 | Meta | 15 | 12 | pytorch, xformers, triton | cuda, rocm, cpu |
-| Tencent | 15 | 11 | deepspeed, sageattention, sglang, deep-ep | cuda, npu, rocm, musa |
+| independent (163.com) | 14 | 6 | mindspore, deepspeed, sageattention, cutlass | npu, cuda, metal, amx |
 | independent | 12 | 5 | llama-cpp, tgi, sycl-tla | sycl, cuda, metal, webgpu |
 | DeepSeek | 12 | 2 | deep-ep, deep-gemm | cuda |
 | Hugging Face | 8 | 5 | llama-cpp, tgi, transformers | webgpu, neuron, amx, metal |
 | TensorFlow (Google) | 7 | 1 | tensorflow | opencl, vulkan, metal |
+| Microsoft (outlook) | 7 | 5 | sglang, deepspeed, ascend-pytorch, vllm | cuda, xpu, hccl, musa |
 | Red Hat | 6 | 1 | llama-cpp | vulkan |
-| OpenAI | 5 | 2 | triton | cuda, cpu |
-| Microsoft (outlook) | 5 | 4 | sglang, deepspeed, vllm | cuda, xpu, musa |
-| independent (163.com) | 4 | 4 | deepspeed, sageattention, cutlass, sglang | cuda, metal, amx |
 
 ## Top contributors
 
@@ -49,44 +49,44 @@ Regenerate with `python3 helpers/make_authors.py`.
 |--:|---|---|---|---|--:|---|
 | 1 | Wang, Yi | Intel | tgi×19, diffusers×2, transformers×1 | xpu, ipex, hpu, oneapi | 22 | 2024-10-30 → 2026-11-02 |
 | 2 | Stuart Sul | independent/unspecified | thunderkittens×14 | cuda, cpu | 14 | 2025-10-09 → 2026-08-18 |
-| 3 | Diego Caballero | NVIDIA | cuda-tile×8 | cuda | 8 | 2025-12-17 → 2026-11-06 |
-| 4 | lhez | qti.qualcomm.com | llama-cpp×7 | opencl | 7 | 2026-11-09 → 2026-11-30 |
-| 5 | A. Unique TensorFlower | TensorFlow (Google) | tensorflow×7 | opencl, vulkan, metal | 7 | 2020-01-09 → 2026-11-24 |
-| 6 | Chenggang Zhao | DeepSeek | deep-gemm×4, deep-ep×3 | cuda | 7 | 2025-04-07 → 2026-10-14 |
-| 7 | Saeed Maleki | Microsoft | msccl×7 | cuda | 7 | 2021-09-22 → 2023-08-21 |
-| 8 | Ruben Ortlam | Red Hat | llama-cpp×6 | vulkan | 6 | 2026-11-20 → 2026-11-30 |
-| 9 | Justin Stoecker | Microsoft | directml×6 | dml | 6 | 2021-01-04 → 2024-08-21 |
-| 10 | Mohit Sharma | independent/unspecified | tgi×6 | rocm | 6 | 2024-12-18 → 2025-04-07 |
-| 11 | Nikita Shulga | independent/unspecified | pytorch×5 | cpu, metal | 5 | 2026-11-04 → 2026-11-27 |
-| 12 | Venus-Tzz | Tencent | deepspeed×5 | npu | 5 | 2026-09-18 → 2026-11-10 |
-| 13 | jiqing-feng | Intel | transformers×3, diffusers×2 | xpu, cuda, cpu | 5 | 2026-05-06 → 2026-11-20 |
-| 14 | Shangyan Zhou | DeepSeek | deep-ep×5 | cuda | 5 | 2025-07-11 → 2025-09-25 |
-| 15 | Artur Gainullin | Intel | sycl-compiler×4 | sycl | 4 | 2026-10-01 → 2026-11-09 |
-| 16 | Jeff Bolz | NVIDIA | llama-cpp×4 | vulkan | 4 | 2026-11-19 → 2026-11-30 |
-| 17 | fengqing.lu | Intel | pytorch×4 | xpu | 4 | 2026-11-05 → 2026-11-19 |
-| 18 | jax authors | Google | jax×4 | tpu, triton, cuda | 4 | 2026-09-16 → 2026-11-30 |
-| 19 | BADAOUI Abdennacer | GitHub (unspecified) | transformers×3, diffusers×1 | rocm | 4 | 2026-08-14 → 2026-11-26 |
-| 20 | Jingya HUANG | GitHub (unspecified) | diffusers×4 | neuron, tpu | 4 | 2026-08-19 → 2026-10-28 |
-| 21 | Qianfeng | AMD | xformers×4 | rocm | 4 | 2025-03-06 → 2025-07-10 |
-| 22 | jason-huang03 | independent/unspecified | sageattention×4 | cuda, triton | 4 | 2024-11-11 → 2024-11-17 |
-| 23 | Jordan Juravsky | Mindcharger/Nebius | megakernels×4 | cuda | 4 | 2025-05-27 → 2025-05-28 |
-| 24 | shaofeiqi | qti.qualcomm.com | llama-cpp×4 | opencl | 4 | 2026-11-11 → 2026-11-22 |
-| 25 | taozha2 | Intel | sycl-tla×3 | sycl | 3 | 2026-05-11 → 2026-08-10 |
-| 26 | Jiexin-Zheng | Intel | sycl-tla×3 | sycl | 3 | 2026-05-13 → 2026-11-20 |
-| 27 | Adam Siemieniuk | Intel | sycl-compiler×3 | amx | 3 | 2026-10-09 → 2026-10-13 |
-| 28 | Pascal | independent | llama-cpp×3 | metal, webgpu, cuda | 3 | 2026-11-29 → 2026-11-30 |
-| 29 | Fabio Riccardi | Google | tensorflow×3 | vulkan | 3 | 2020-03-31 → 2020-09-10 |
-| 30 | Bin Bao | Meta | pytorch×3 | cuda | 3 | 2026-11-13 → 2026-11-13 |
-| 31 | Frank Lin | independent/unspecified | pytorch×3 | cuda | 3 | 2026-07-07 → 2026-10-13 |
-| 32 | Lei Zhang | independent/unspecified | triton×3 | rocm | 3 | 2026-09-01 → 2026-11-14 |
-| 33 | Keren Zhou | OpenAI | triton×3 | cuda | 3 | 2025-10-28 → 2026-08-11 |
-| 34 | Chaojun Zhang | Intel | vllm×3 | xpu, ipex | 3 | 2025-07-29 → 2026-11-30 |
-| 35 | Ma, Guokai | independent/unspecified | deepspeed×3 | xpu, ipex | 3 | 2026-03-02 → 2026-11-15 |
-| 36 | kaixuanliu | Intel | transformers×2, diffusers×1 | xpu | 3 | 2025-10-24 → 2026-11-27 |
-| 37 | Daniël de Kok | independent | tgi×3 | cuda | 3 | 2025-01-17 → 2025-09-08 |
-| 38 | Jeremy Reizenstein | GitHub (unspecified) | xformers×3 | triton | 3 | 2025-03-16 → 2025-12-25 |
-| 39 | Michael Melesse | independent/unspecified | flash-attention×3 | rocm, triton | 3 | 2026-06-02 → 2026-09-22 |
-| 40 | Qi Yuhang | GitHub (unspecified) | cutlass×3 | cuda | 3 | 2025-10-22 → 2026-01-23 |
+| 3 | i-robot | independent (163.com) | mindspore×9 | npu | 9 | 2024-06-27 → 2024-07-26 |
+| 4 | Diego Caballero | NVIDIA | cuda-tile×8 | cuda | 8 | 2025-12-17 → 2026-11-06 |
+| 5 | lhez | qti.qualcomm.com | llama-cpp×7 | opencl | 7 | 2026-11-09 → 2026-11-30 |
+| 6 | A. Unique TensorFlower | TensorFlow (Google) | tensorflow×7 | opencl, vulkan, metal | 7 | 2020-01-09 → 2026-11-24 |
+| 7 | Chenggang Zhao | DeepSeek | deep-gemm×4, deep-ep×3 | cuda | 7 | 2025-04-07 → 2026-10-14 |
+| 8 | Saeed Maleki | Microsoft | msccl×7 | cuda | 7 | 2021-09-22 → 2023-08-21 |
+| 9 | Tianqi Chen | GitHub (unspecified) | tvm×7 | vulkan, rocm, hexagon, cpu | 7 | 2026-10-12 → 2026-10-19 |
+| 10 | Ruben Ortlam | Red Hat | llama-cpp×6 | vulkan | 6 | 2026-11-20 → 2026-11-30 |
+| 11 | Justin Stoecker | Microsoft | directml×6 | dml | 6 | 2021-01-04 → 2024-08-21 |
+| 12 | Mohit Sharma | independent/unspecified | tgi×6 | rocm | 6 | 2024-12-18 → 2025-04-07 |
+| 13 | Nikita Shulga | independent/unspecified | pytorch×5 | cpu, metal | 5 | 2026-11-04 → 2026-11-27 |
+| 14 | Venus-Tzz | Tencent | deepspeed×5 | npu | 5 | 2026-09-18 → 2026-11-10 |
+| 15 | jiqing-feng | Intel | transformers×3, diffusers×2 | xpu, cuda, cpu | 5 | 2026-05-06 → 2026-11-20 |
+| 16 | Shangyan Zhou | DeepSeek | deep-ep×5 | cuda | 5 | 2025-07-11 → 2025-09-25 |
+| 17 | Artur Gainullin | Intel | sycl-compiler×4 | sycl | 4 | 2026-10-01 → 2026-11-09 |
+| 18 | Jeff Bolz | NVIDIA | llama-cpp×4 | vulkan | 4 | 2026-11-19 → 2026-11-30 |
+| 19 | fengqing.lu | Intel | pytorch×4 | xpu | 4 | 2026-11-05 → 2026-11-19 |
+| 20 | jax authors | Google | jax×4 | tpu, triton, cuda | 4 | 2026-09-16 → 2026-11-30 |
+| 21 | BADAOUI Abdennacer | GitHub (unspecified) | transformers×3, diffusers×1 | rocm | 4 | 2026-08-14 → 2026-11-26 |
+| 22 | Jingya HUANG | GitHub (unspecified) | diffusers×4 | neuron, tpu | 4 | 2026-08-19 → 2026-10-28 |
+| 23 | Qianfeng | AMD | xformers×4 | rocm | 4 | 2025-03-06 → 2025-07-10 |
+| 24 | jason-huang03 | independent/unspecified | sageattention×4 | cuda, triton | 4 | 2024-11-11 → 2024-11-17 |
+| 25 | Jordan Juravsky | Mindcharger/Nebius | megakernels×4 | cuda | 4 | 2025-05-27 → 2025-05-28 |
+| 26 | shaofeiqi | qti.qualcomm.com | llama-cpp×4 | opencl | 4 | 2026-11-11 → 2026-11-22 |
+| 27 | Xiaowei Ren | NVIDIA | Megatron-LM×4 | cuda | 4 | 2026-11-14 → 2026-12-02 |
+| 28 | taozha2 | Intel | sycl-tla×3 | sycl | 3 | 2026-05-11 → 2026-08-10 |
+| 29 | Jiexin-Zheng | Intel | sycl-tla×3 | sycl | 3 | 2026-05-13 → 2026-11-20 |
+| 30 | Adam Siemieniuk | Intel | sycl-compiler×3 | amx | 3 | 2026-10-09 → 2026-10-13 |
+| 31 | Pascal | independent | llama-cpp×3 | metal, webgpu, cuda | 3 | 2026-11-29 → 2026-11-30 |
+| 32 | Fabio Riccardi | Google | tensorflow×3 | vulkan | 3 | 2020-03-31 → 2020-09-10 |
+| 33 | Bin Bao | Meta | pytorch×3 | cuda | 3 | 2026-11-13 → 2026-11-13 |
+| 34 | Frank Lin | independent/unspecified | pytorch×3 | cuda | 3 | 2026-07-07 → 2026-10-13 |
+| 35 | Lei Zhang | independent/unspecified | triton×3 | rocm | 3 | 2026-09-01 → 2026-11-14 |
+| 36 | Keren Zhou | OpenAI | triton×3 | cuda | 3 | 2025-10-28 → 2026-08-11 |
+| 37 | Chaojun Zhang | Intel | vllm×3 | xpu, ipex | 3 | 2025-07-29 → 2026-11-30 |
+| 38 | Ma, Guokai | independent/unspecified | deepspeed×3 | xpu, ipex | 3 | 2026-03-02 → 2026-11-15 |
+| 39 | kaixuanliu | Intel | transformers×2, diffusers×1 | xpu | 3 | 2025-10-24 → 2026-11-27 |
+| 40 | Daniël de Kok | independent | tgi×3 | cuda | 3 | 2025-01-17 → 2025-09-08 |
 
 ## Cross-project contributors
 
@@ -126,11 +126,17 @@ Regenerate with `python3 helpers/make_authors.py`.
 | cutlass | 18 | Qi Yuhang (3), aragorn-guan (2), Sreeram Vennam (2) | GitHub (unspecified)×8, NVIDIA×6, independent/unspecified×3 | CUDA, Python, C++, JS |
 | nccl | 18 | RunguoLi (3), Kamil Iskra (3), Justus Calvin (2) | NVIDIA×14, independent/unspecified×4 | C++, Python, CUDA, Rust |
 | deep-ep | 18 | Shangyan Zhou (5), Chenggang Zhao (3), fzyzcjy (1) | DeepSeek×8, GitHub (unspecified)×6, Tencent×2 | CUDA, Python, C++ |
+| tvm | 17 | Tianqi Chen (7), Akaash Parthasarathy (3), Bohan Hou (2) | GitHub (unspecified)×11, independent/unspecified×3, outlook.at×1 | Python, C++, Java, CUDA |
+| mindspore | 17 | i-robot (9), 熊攀 (2), yuchaojie (1) | independent (163.com)×9, huawei.com×8 | C++, Python, CUDA, C |
+| ascend-pytorch | 17 | Tamaru_DFM (2), ccyyccyyccyycc (2), limuan (2) | huawei.com×11, h-partners.com×3, Microsoft (outlook)×2 | Python, C++ |
 | deep-gemm | 16 | Chenggang Zhao (4), Ray Wang (2), Zhean Xu (2) | GitHub (unspecified)×6, DeepSeek×4, NVIDIA×2 | CUDA, C++, Python |
 | sageattention | 15 | jason-huang03 (4), Nicholas Kwan (2), hejun01 (1) | independent/unspecified×9, Tencent×3, NetEase×1 | Python, CUDA, C++ |
+| mlx | 15 | Aman Chadha(IVIXMMI) (2), Daniel Hiltgen (2), Yutong Sun (1) | independent/unspecified×8, GitHub (unspecified)×6, gatech.edu×1 | C++, CUDA, Python, Metal (MSL) |
+| Megatron-LM | 14 | Xiaowei Ren (4), wdykas (2), li-lizhe (1) | NVIDIA×10, GitHub (unspecified)×2, Tencent×1 | Python, C++, CUDA |
 | msccl | 12 | Saeed Maleki (7), Yifan Xiong (2), Olli Saarikivi (1) | Microsoft×8, yandex.com×2, hotmail.com×1 | C++, CUDA, C, Python |
 | cuda-tile | 9 | Diego Caballero (8), Brunno Goldstein (1) | NVIDIA×9 | C++, Python, C |
 | megakernels | 4 | Jordan Juravsky (4) | Mindcharger/Nebius×4 | Python, CUDA |
+| linux | 1 | Linus Torvalds (1) | linux-foundation.org×1 | C, Rust, Python, C++ |
 
 ## Notable individuals and what they did
 

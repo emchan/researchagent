@@ -41,8 +41,9 @@ Legend: **★** = dependency that supplies the project's embedded AI kernels; **
 | msccl | NCCL (base runtime), CUDA Toolkit; optional NPKit and GDRCopy | XML/MSCCLang custom collective algorithms interpreted on NCCL primitives | cuda×12 |
 | cuda-tile | CUDA Toolkit, LLVM external project | CUDA Tile IR dialect + CAPI/Python bindings | cuda×9 |
 | megakernels | transformers==4.48.3, accelerate, pybind11, ThunderKittens submodule | persistent megakernel demos | cuda×4 |
+| linux | Linux kernel DRM/DMA-BUF/MDL frameworks, GPU driver ABI | DRM_ACCEL AI accelerator drivers, DRM compute, DMA-BUF shared memory | ai×1 |
 
-26 projects; full per-project resolution follows. Counts are findings per backend from [`findings.db`](../findings.db).
+27 projects; full per-project resolution follows. Counts are findings per backend from [`findings.db`](../findings.db).
 
 ---
 

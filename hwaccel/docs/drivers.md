@@ -114,6 +114,30 @@ including the `/dev` device nodes, ioctl interfaces, memory-mapping APIs, and re
 | Gaudi CCL | tgi, deepspeed | `/dev/gaudi*` | Custom collective communication, HCCL-like |
 | Gaudi compiler | deepspeed | `/dev/gaudi*` | Model compilation, graph optimization |
 
+### Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers
+
+The Linux kernel ships a **Compute Acceleration Framework (`DRM_ACCEL`)** that integrates
+accelerator devices for machine-learning and deep-learning workloads into the DRM/GPU
+subsystem. This is the kernel-level layer that sits below userspace libraries such as
+NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA and vendor runtimes.
+
+| Framework Layer | Kernel Component | AI Projects Consumed / Provided | Notes |
+|---|---|---|---|
+| Compute Acceleration framework | `drivers/accel/` (`DRM_ACCEL`) | all AI accelerator drivers | Provides shared allocator, scheduler, GEM/shmem, FW loader, fault isolation |
+| AMD AI Engine | `drivers/accel/amdxdna/` (`DRM_ACCEL_AMDXDNA`, module `amdxdna`) | sglang, vllm (via DeepEP/DeepGEMM), deepspeed, pytorch (ROCm/ROCm-NPU) | NPU integrated into AMD client CPUs (Ryzen AI series, e.g. Strix Point, Gorgon Point); selected for ML workloads |
+| Intel NPU | `drivers/accel/ivpu/` (`DRM_ACCEL_IVPU`, module `intel_vpu`) | transformers (via oneCCL/XLA), deepspeed, diffusers, tgi (inference), pytorch (via ipex/oneDNN) | NPU (formerly VPU) for inference on Meteor Lake+; vision + DL |
+| Arm Ethos-U | `drivers/accel/ethosu/` (`DRM_ACCEL_ARM_ETHOSU`) | Arm-based AI inference (e.g. Qualcomm Snapdragon AI) | Ethos-U65/U85 NPU for DL inference |
+| Qualcomm Cloud AI | `drivers/accel/qaic/` (`DRM_ACCEL_QAIC`, module `qaic`) | sglang, tgi, deepspeed (Cloud AI accelerators) | PCIe cards for DL inference; IOCTL workload submission |
+| Rocket / Rockchip NPU | `drivers/accel/rocket/` (`DRM_ACCEL_ROCKET`) | sglang, deepspeed (via RKNPU), llama-cpp (via RKNN) | NPU inference acceleration; interface via `include/uapi/drm/rocket_accel.h` via Mesa3D Rocket driver |
+| HabanaLabs AI | `drivers/accel/habanalabs/` (`DRM_ACCEL_HABANALABS`) | tgi, deepspeed, transformers (Gaudi) | AIP PCIe cards for DL inference/training; IOCTL + GEM allocator |
+
+| Kernel subsystem | Responsibility | AI relevance |
+|---|---|---|
+| DRM | GPU/compute acceleration device framework, modesetting, GEM, scheduler | Common base for DRM_ACCEL and GPU drivers; shared for ML accelerators |
+| DMA-BUF | Memory management / buffer sharing between processes and frameworks | Used by NCCL, DeepEP, ROCm SHMEM, oneDNN, XLA for interop; `dma-buf` subsystem shared by all frameworks |
+| DRM scheduler | GPU job scheduling (DRM_SCHED) | Used by DRM_ACCEL and amdgpu/i915 to schedule compute and acceleration workloads |
+| GEM / shmem / HMM | Graphics memory management | DRM_GEM_* helpers used by DRM_ACCEL for user-space memory |
+
 ## Cross-Project Driver Sharing
 
 | Kernel Backend | Projects Sharing This Driver | Shared /dev Node Pattern |
@@ -178,4 +202,4 @@ including the `/dev` device nodes, ioctl interfaces, memory-mapping APIs, and re
 
 ## Authors and Contributors
 
-Driver analysis compiled from `findings.db` (605 findings, 26 projects, 22 backends). Kernel-to-driver mappings cross-referenced against `docs/kernels.md`, `docs/dependencies.md`, and per-project `docs/software/{PROJECT}.md` files.
+Driver analysis compiled from `findings.db` (686 findings, 32 projects, 22 backends, including the Linux Compute Acceleration Framework and AI accelerator drivers). Kernel-to-driver mappings cross-referenced against `docs/kernels.md`, `docs/dependencies.md`, and per-project `docs/software/{PROJECT}.md` files.
