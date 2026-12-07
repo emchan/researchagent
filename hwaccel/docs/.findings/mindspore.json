@@ -1,0 +1,104 @@
+[
+  [
+    "mindspore",
+    "6c6770080556",
+    "!72856 cross support broadcast Merge pull request !72856 from qiuzhongya/cross_broad",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "3ecc23ad148f",
+    "refactor FindAdapter & reduce warning log",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "f53e80e805e4",
+    "Fix bug for allgather communicate optimize pass",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "32e941b61f2c",
+    "!72690 add flash sp & ring attention using send/recv & eod reset attention mask Merge pull request !72690 from fuhouyu/flashsp_merge_into_master",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "0cb0b6e54ecb",
+    "!72631 a16w8 antiquant_add_mul_matmul_allreduce lite online pass Merge pull request !72631 from huandong1/brmastermc",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "4c6ad964b781",
+    "fixed 3c8603d from https://gitee.com/xiong-pan/mindspore/pulls/72443 \u5bf9\u63a5reduce_sum_square\u7b97\u5b50",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "ff27ed90cd16",
+    "a16w8 antiquant_add_mul_matmul_allreduce lite online pass",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "3c8603d7681a",
+    "\u5bf9\u63a5reduce_sum_square\u7b97\u5b50",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "f553d963bdab",
+    "!72504 fix reducesum aclnn Merge pull request !72504 from \u80e1\u5f6c/br_feature_kbk",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "1e1d40d70270",
+    "Fix insert allreduce in globalnorm",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "e6416f4bf9e6",
+    "!72401 adjust_allreduce_reducescatter_pos_master Merge pull request !72401 from yao_yf/adjust_allreduce_reducescatter_pos_master",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "ad4975fa8739",
+    "!71937 adjust_allreduce_reducescatter_pos_2.3q1 Merge pull request !71937 from yao_yf/adjust_allreduce_reducescatter_pos_2.3q1",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "2d977ae9db29",
+    "!72278 reduce info log Merge pull request !72278 from yuchaojie/master4",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "c6dc518f1d05",
+    "!72177 [AutoParallel]Fix PP multi send recv bug Merge pull request !72177 from lichen/fix_pp_multi_send",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "b5529478dd96",
+    "remove redudant allreduce when dp=1 and opt_shard is enabled",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "fb14af53c69c",
+    "!72136 Scatter inplace \u95ee\u9898fix Merge pull request !72136 from bantao/scatter",
+    "npu"
+  ],
+  [
+    "mindspore",
+    "48f7dca3d3f6",
+    "!72007 ReduceMean/ReduceProd/ReduceSum support float16 on cpu Merge pull request !72007 from wang_ziqi/br_reduce_support_fp16",
+    "npu"
+  ]
+]

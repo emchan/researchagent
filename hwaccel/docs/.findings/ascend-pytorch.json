@@ -1,0 +1,104 @@
+[
+  [
+    "ascend-pytorch",
+    "4e0f0de25b51",
+    "fix(distributed): use UDI_MAX_LENGTH to truncate hcclUdi in P2P comm config",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "e7a361bfccf8",
+    "fix(fxrt): preserve view geometry and as_strided storage semantics",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "5615458db7a0",
+    "fix(inductor): partition Ascend950 FA v3 dropout ops out of ACLGraph",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "e4e192c8efcb",
+    "fix(distributed): test_gather_coalesced.py\u548ctest_scatter_coalesced.py \u90e8\u5206case\u65ad\u8a00\u8303\u56f4\u6536\u7a84",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "c7a596535611",
+    "feat(inductor): fix view/pool/copy/constant dump gaps and false FAILs",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "1f594ad7b649",
+    "fix(test): adapt hcclDeterministic UT to A5 log format",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "0198c30dd1d6",
+    "npushmem symmetric memory\u589e\u52a0\u5bf9\u5e94\u6587\u6863",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "8de147e5c5f3",
+    "test: add torch.distributed.distributed_c10d.BackendConfig validation cases",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "2b8480de0f02",
+    "fix(inductor): preserve Ascend950 LayerNorm and fix BF16 extrema",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "c476fd566cd7",
+    "\u3010API\u770b\u62a4\u8865\u9f50\u3011test:\u8865\u9f50 backends cuda\u529f\u80fd\u7528\u4f8b",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "fb93cb4c00c9",
+    "fix(distributed): update HCCL Flight Recorder fault injection coverage",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "0b17d3827485",
+    "refactor(distributed): simplify HCCL diagnostic logging",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "f474e1e8c7eb",
+    "\u3010API\u770b\u62a4\u8865\u9f50\u3011\u3010\u5206\u5e03\u5f0f\u591a\u5361\u3011test: \u8865\u5145 PyTorch 2.15 DDP \u624b\u52a8\u53cd\u5411\u6536\u5c3e\u63a5\u53e3\u529f\u80fd\u6d4b\u8bd5",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "4e0462bcc27d",
+    "test: \u3010API\u770b\u62a4\u8865\u9f50\u3011\u8865\u9f50\u5206\u5e03\u5f0f\u5bf9\u79f0\u5185\u5b58\u7b97\u5b50\u7528\u4f8b",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "81a19c00e080",
+    "test: \u3010API\u770b\u62a4\u8865\u9f50\u3011\u8865\u9f50\u5206\u5e03\u5f0f\u8fdb\u7a0b\u7ec4\u4e0e\u96c6\u5408\u901a\u4fe1 API \u7528\u4f8b",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "79dbd013700b",
+    "Revert \"fix(distributed): startCoalescing \u4f7f\u7528\u5b9e\u9645\u672c\u5730\u8bbe\u5907\u9009\u62e9 HCCL \u901a\u4fe1\u8bbe\u5907\"",
+    "hccl"
+  ],
+  [
+    "ascend-pytorch",
+    "0b5244cf5f1e",
+    "feat(distributed): add fused_isend_irecv (master)",
+    "hccl"
+  ]
+]

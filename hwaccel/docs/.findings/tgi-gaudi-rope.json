@@ -1,0 +1,3 @@
+[
+["tgi","71990741","Gaudi: refines RoPE memory handling by dropping the per-layer sin/cos cache, a memory-reduction change on the Intel Habana backend.","hpu"]
+]
