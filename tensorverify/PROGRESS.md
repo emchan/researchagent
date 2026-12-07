@@ -57,6 +57,13 @@ replaced by the two retries above. First code-samples+bug-table agent (`ses_db5f
 
 ## Additions 2026-12-07 (user requests)
 
+- **REPORTING.md shared scaffolding** (merged from origin/main + origin/draft): section-based artifact
+  numbering applied — tables now `2.1, 3.1, 3.2, 4.1, 4.2, 6.1, 6.2, 7.1` (section-relative), figures
+  `9.1–9.14` (all in §9); attribution date in YYYY-MM-DD (2026-12-07) in metadata + disclaimer;
+  cross-paper refs ("the paper's Table 4") preserved at source numbering. Working on branch `draft`.
+- **Still pending from REPORTING.md**: live search box, syntax highlighting of code blocks,
+  plain-English paragraph before every code sample, reviewer-checklist pass.
+
 - **LeanPDE** (leandojo.org/leanpde.html): README reference + notes/ + references/ + §9 ref-55 (+ Figure 14, BlowupZoo map embedded) + bibliography r41.
 - **lean-lang.org FPLean book**: README reference + notes/ + references/ + §9 ref-56 + bibliography r42. Author verified: David Thrane Christiansen (Microsoft 2023, CC BY 4.0; current © 2023–2025 Lean FRO).
 - **Executive-summary tabs**: "Lean in a nutshell" (6 nodes from the official §1.9 summary) + "ISA verification challenges" (8 difficulty meters).
