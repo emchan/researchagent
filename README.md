@@ -4,27 +4,57 @@ Experiments in autonomous deep research: a set of projects that test how well AI
 can investigate complex technical topics and turn their findings into self-contained,
 interactive reports.
 
-## Projects
-
-| Project | Focus |
-| :--- | :--- |
-| **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Deep dive into agentic AI — market forces, datacenter physics, compliance, vendor strategy, SWOT analysis, scenarios, and strategic red-teaming. |
-| **[aihw](https://emchan.github.io/researchagent/aihw/)** | Research on AI hardware itself — systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, and vendor hardware manuals. |
-| **[hwaccel](https://emchan.github.io/researchagent/hwaccel/)** | Analysis of real AI repositories to understand non-CUDA hardware optimization: kernel catalogs, per-project findings, dependency resolution, call graphs, and an interactive HTML report. |
-| **[llm](https://emchan.github.io/researchagent/llm/)** | Survey of popular LLM architectures and trends, with timelines, benchmark charts, evolution diagrams, and an interactive HTML report. |
-| **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Survey of formal verification for tensor kernels (PTX/SASS) and how those methods translate to AMD, Intel, Arm, TPU, and systolic-array hardware. |
-
 ## Purpose
 
 The goal is to probe the current limits of agentic deep research: can an AI agent gather
 sources, read code and papers, synthesize findings, and present them in a polished,
 navigable report — reliably and at depth?
 
+## Projects
+
+Ordered along the research flow rather than alphabetically. Each subproject contains its own
+`README.md`; the **boundaries** column identifies the canonical home for shared topics and points
+to sibling projects instead of repeating their full scope.
+
+| Project | Focus | Boundaries and cross-references |
+| :--- | :--- | :--- |
+| **[llm](https://emchan.github.io/researchagent/llm/)** | Popular LLM architectures and trends: model mechanisms, evolution, timelines, benchmarks, evolution diagrams, and research directions. | Model layer; use [aihw](aihw/README.md) for hardware, [hwaccel](hwaccel/README.md) for kernels, and [agentic-ecosystem](agentic-ecosystem/README.md) for deployment. |
+| **[aihw](https://emchan.github.io/researchagent/aihw/)** | AI hardware itself: systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, power/thermal, reliability, and vendor hardware manuals. | Canonical hardware layer; map mechanisms to [hwaccel](hwaccel/README.md) kernels, [tensorverify](tensorverify/README.md) verification, and [agentic-ecosystem](agentic-ecosystem/README.md) deployment. |
+| **[hwaccel](https://emchan.github.io/researchagent/hwaccel/)** | Real-world hardware acceleration: kernel catalogs, per-project findings, non-CUDA optimization, dependency resolution, call graphs, backend gaps, and repository evidence. | Canonical software/kernel layer; take hardware details from [aihw](aihw/README.md) and correctness methods from [tensorverify](tensorverify/README.md). |
+| **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability. | Canonical verification layer; connect testing in [hwaccel](hwaccel/README.md), hardware targets in [aihw](aihw/README.md), and tensor workloads in [llm](llm/README.md). |
+| **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | Synthesis/deployment layer; cross-reference [llm](llm/README.md), [aihw](aihw/README.md), [hwaccel](hwaccel/README.md), and [tensorverify](tensorverify/README.md). |
+
+## Cross-project map
+
+**Suggested flow:** model requirements in `llm` → hardware mechanisms in `aihw` → working kernels
+and backend coverage in `hwaccel` → correctness in `tensorverify` → rack, cluster, economic,
+policy, vendor, and strategic implications in `agentic-ecosystem`. Verification can proceed in
+parallel once kernels and target instruction sets are known; `agentic-ecosystem` should synthesize
+results rather than re-derive them.
+
+Shared topics should have one canonical home and links from sibling projects:
+
+- **Hardware mechanisms:** `aihw`; deployment implications in `agentic-ecosystem`.
+- **Kernels and backend coverage:** `hwaccel`; hardware instruction requirements in `aihw`.
+- **ISA and formal correctness:** `tensorverify`; hardware/programming-model mapping in `aihw`.
+- **Cloud/custom-silicon adoption, vendor claims, SWOT, scenarios:** `agentic-ecosystem`, with
+  hardware facts checked in `aihw`, not duplicated from vendor marketing.
+
 ## How it works
 
 Each subproject contains its own `README.md` that defines the research task and expected
 deliverables. Running that prompt produces a self-contained output, typically a single
 interactive HTML file with embedded assets.
+
+### Crosscutting conventions
+
+Shared report scaffolding is canonical in [REPORTING.md](REPORTING.md); every subproject
+links to it. Keep repetition only where it is truly crosscutting or adds a local requirement.
+Retain project-specific output, evidence vocabulary, artifact, verification, workflow, and
+scope details; stricter local requirements take precedence.
+
+Repeated wording should not mean repeated ownership: link to the canonical project above when
+a topic is already covered.
 
 ## About the prompts
 

@@ -1,0 +1,125 @@
+# Shared report scaffolding
+
+This is the canonical baseline for researchagent reports. Every subproject README links here;
+project-specific instructions add requirements or make shared requirements stricter. If a
+project explicitly overrides a shared requirement, follow the project-specific instruction.
+Output filenames, scope, audience, evidence vocabulary, section names, and artifact naming
+remain local unless this document or the subproject says otherwise.
+
+This file governs report authoring. It is not a runtime asset: generated HTML reports must not
+need this repository file in order to render.
+
+## Output and document structure
+
+- **Self-contained HTML.** Produce a polished, responsive, keyboard-accessible HTML report,
+  typically one self-contained file. Embed required CSS, JavaScript, images, data, tables,
+  captions, outline/navigation, filters, and interactive components inline. No external build
+  step or external runtime assets. External links to sources or sibling projects are allowed
+  when they are not required to render the report. CDNs are allowed only when the subproject
+  explicitly permits them. Preserve any local restriction against external assets.
+- **Structure.** Include a left-side outline or equivalent navigation, visible section
+  headings, clear captions, no hidden essential content, readable styling, and clean professional
+  design. Add deep-linkable anchors; add section permalinks, section search, tab handling, or
+  back-history restoration when required locally. Preserve local navigation requirements.
+- **Completion and naming.** Follow the subproject output name, sanitization, report copy,
+  checkpoint location, and required sections. Use the current date for date-sensitive snapshots
+  unless a source date is explicitly requested. Preserve any output-name `{MODELNAME}`,
+  `MODELNAME`, `{DATE}`, `{YYYY-MM-DD}`, or `{MODELNAME}-{DATE}` placeholders using the
+  sanitized actual model identifier and generation date; do not leave placeholders in the
+  final output name.
+- **Model + generation-date attribution.** Every generated report must visibly state which
+  model generated it and the generation date. Put this in report metadata near the title,
+  in the shared disclaimer, or both; keep it visible on every page/tab if applicable. Use the
+  actual model name/identifier and version when available; include generation date in
+  `YYYY-MM-DD` form. Do not infer or invent attribution. If the actual model identifier or
+  generation date is unavailable, say `model not recorded` or `date not recorded`, as
+  applicable, rather than guessing. Apply any stricter local attribution requirements.
+- **AI-generated disclaimer.** Show a floating **AI-generated — may have mistakes** notice on
+  every page/tab, or one floating notice for the whole document. Require readers to verify
+  important claims against cited sources. Keep any stricter local placement, wording, or
+  source list.
+
+## Figures, charts, tables, and infographics
+
+- **Interactive content.** Make all infographics and charts interactive with hover, click, or
+  focus details where supported. Details should include full reasoning, source notes,
+  evidence/confidence, payload/latency or other annotations when required locally. Keep
+  essential content available through an accessible shared detail bar or equivalent.
+- **Meaning.** Infographics must be meaningful visual representations, not merely lists, cards,
+  or grids of text. Charts, diagrams, tables, and figures must render correctly, with readable
+  labels/titles, correct aspect ratio, no clipping or overlap, and no stretching/squashing.
+- **Captions and numbering.** Give every table, chart, figure, mermaid diagram, and infographic
+  a visible caption. Number figures and tables sequentially, or use section-based artifact
+  labels when required locally; preserve any stricter local numbering or naming convention.
+- **Specific checks.** When pie charts are used, include visible slice labels and percentages,
+  caption and describing text, mouseover detail, readable non-overflowing text, and valid
+  slices. When flow diagrams are used, include size-of-transfer and latency estimates where
+  relevant; mark estimates when not measured. Sortable/filterable tables are encouraged where
+  practical. Preserve additional local chart, mermaid, TTS, and artifact requirements.
+
+## Sources, accuracy, and evidence
+
+- **Sourcing.** Ground factual claims in named sources. Provide numbered references or other
+  required citation format with working links where available, titles/authors or vendors,
+  relevant revision/version, publication or source date, accessed/checked date where available,
+  and what each source supports. Separate source reading from inference. Keep model-support,
+  repository, vendor, and hardware claims tied to checked versions/revisions. Include source
+  notes, per-article notes, full-text copies, references, errata, issue tables, gaps, and what
+  could not be checked when required locally. Record accessed/checked dates where available;
+  say which links could not be checked.
+- **Accuracy.** Do not invent facts, sources, numbers, citations, test runs, checks, or result
+  artifacts. Mark approximate, unreported, inferred, planned, shipping, research, unsupported,
+  disputed, historical, or unchecked claims accurately. Preserve local evidence vocabulary;
+  common projects use `reported`, `estimate`, `unverified`, but this shared baseline does not
+  impose one global tag set. When a format cannot be met without bending facts, keep facts
+  first and say what could not fit. Report checks actually run and checks not run, including
+  failures. Correct errors openly; do not hide failure or weaken checks.
+- **Cross-project references.** Link to the canonical home for shared topics instead of
+  copying full sibling prompts. Self-contained output does not mean duplicating sibling-project
+  content. Cross-references must not replace evidence required for factual claims. Keep
+  repeated material only when it is truly crosscutting or adds a local requirement, and say
+  what the repetition adds.
+
+## Review checklist
+
+Use a reviewer subagent or explicit checklist, with visual-polish and accuracy review. Before
+finishing, verify:
+
+- [ ] Required sections, scope, local output name, artifact labels, captions, and disclaimer.
+- [ ] Citations, links, dates, revisions, versions, claims, evidence/confidence tags, source
+      status, no invented facts, and checked-vs-unverified limitations.
+- [ ] All charts, tables, figures, mermaid diagrams, infographics, and interactive components
+      render; labels/titles do not overlap; aspect ratio and readability are correct; pie
+      charts meet the checks above; sorting/filtering and mouseover/click/focus work where
+      required; anchors and permalinks resolve; navigation/search/back-history work where
+      required.
+- [ ] No external runtime assets; embedded CSS/JS/images/data; self-contained output; any
+      permitted CDN use is explicitly allowed; local style, TTS, figure, and output checks.
+- [ ] Project-specific required artifacts, takeaways, worked examples, per-section content,
+      tables, and minimum content requirements.
+
+Render with Playwright when requested or when rendering cannot otherwise be verified. Check
+visual polish, accuracy, citations, numbering, source labels, captions, tables, figures, and
+missing required elements. When a test or check fails, fix it honestly; report checks that
+remain unrun or failing. Rendering checks do not replace factual verification.
+
+## Research workflow and subagents
+
+- **Checkpoint.** Persist partial results as produced: source notes, references, findings,
+  section drafts, tables, figures, output checkpoints, progress log, pending/failed links,
+  checked revisions, inferred-vs-documented claims, validation results, and next steps. Write
+  output periodically. Never lose work if a step, subagent, or session fails. Use `PROGRESS.md`
+  or the subproject progress convention when required.
+- **Context hygiene.** Keep raw research out of the orchestrator/main context. Use dedicated
+  research, writer, reviewer, or per-project subagents when requested or when work is large;
+  return distilled findings. Keep per-agent context within local limits, often 64k tokens;
+  reduce context or chunk work on timeouts. Follow any local API timeout strategy.
+- **Parallelism.** Run at most **3 subagents at a time**, usually with one main/orchestrator
+  agent; queue remaining work and start more as slots free up. Preserve stricter local limits.
+  Split independent topics, sources, chapters, sections, repositories, or output parts into
+  disjoint assignments; merge at the end. Do not let subagents invent facts. Require source
+  URLs, evidence tags or accuracy labels, checked-vs-unverified status, and open questions.
+- **Local additions.** Research-output formats, TTS, chapter structure, per-chapter artifacts,
+  per-paper summaries, per-repository findings, project-specific schemas, vendor checks,
+  safety restrictions, scope boundaries, and crosswalks remain in the subproject README and
+  apply in addition to this baseline.
