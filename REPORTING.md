@@ -95,6 +95,16 @@ practical.
   notes, per-article notes, full-text copies, references, errata, issue tables, gaps, and what
   could not be checked when required locally. Record accessed/checked dates where available;
   say which links could not be checked.
+- **Paper access.** For papers, link to **PDF versions whenever possible**. Prefer a direct
+  publisher PDF, arXiv / preprint PDF, author or institutional repository, PubMed Central or
+  other open-access full text, conference / proceedings PDF, or lawfully available free version;
+  discover alternatives through Google Scholar `[PDF]`, Semantic Scholar, Unpaywall, OpenAlex,
+  or similar sources when appropriate. Provide separate PDF + article / abstract links when
+  both are available. Check that links resolve and record whether full text, PDF, open access,
+  preprint, author manuscript, paywall, abstract-only, `no free full text found`, or `unverified`
+  access applies. If no free PDF can be found, retain working article / abstract links and say
+  which full text could not be checked; don't invent PDF URLs, claim reading inaccessible
+  material, use piracy, or bypass access controls. Follow stricter local source-access rules.
 - **Accuracy.** Do not invent facts, sources, numbers, citations, test runs, checks, or result
   artifacts. Mark approximate, unreported, inferred, planned, shipping, research, unsupported,
   disputed, historical, or unchecked claims accurately. Preserve local evidence vocabulary;
@@ -116,6 +126,9 @@ finishing, verify:
 - [ ] Required sections, scope, local output name, artifact labels, captions, and disclaimer.
 - [ ] Citations, links, dates, revisions, versions, claims, evidence/confidence tags, source
       status, no invented facts, and checked-vs-unverified limitations.
+- [ ] Paper citations link to PDF versions whenever possible; arXiv, Google Scholar, or other
+      lawfully available free full text has been checked; paywall / abstract-only / no-free-PDF
+      status is recorded when no PDF can be found.
 - [ ] All charts, tables, figures, mermaid diagrams, infographics, and interactive components
       render; labels/titles do not overlap; aspect ratio and readability are correct; pie
       charts meet the checks above; sorting/filtering and mouseover/click/focus work where

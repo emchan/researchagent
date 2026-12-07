@@ -26,6 +26,13 @@ class Project:
 
 PROJECTS = [
     Project(
+        slug="applications",
+        name="applications",
+        published_url=f"{PUBLISHED_ROOT}/applications/",
+        local_url="applications/README.md",
+        source_url="applications/README.md",
+    ),
+    Project(
         slug="llm",
         name="llm",
         published_url=f"{PUBLISHED_ROOT}/llm/",

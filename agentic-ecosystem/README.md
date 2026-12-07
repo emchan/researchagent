@@ -21,6 +21,10 @@ Use the researchagent [project map](../README.md#cross-project-map); link siblin
 of repeating their full scope. Keep generated reports self-contained while permitting source and
 sibling-project hyperlinks. Shared report scaffolding is in [REPORTING.md](../REPORTING.md).
 
+- **[applications](../applications/README.md)** — concrete application domains + benchmarks,
+  including financial risk, customer support, medical, deep research, hardware design, coding
+  agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena; `agentic-ecosystem`
+  adds infrastructure, economics, policy, vendor, deployment, scenario, and strategic analysis.
 - **[llm](../llm/README.md)** — model architecture, evolution, attention, quantization, KV/cache,
   MoE, model-side inference, and LLM trends; `agentic-ecosystem` adds agentic workloads and
   deployment.
