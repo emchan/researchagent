@@ -4259,9 +4259,10 @@ date; source revision dates should come from documents, not invented.
   additions and stricter checks below. Match `tensorverify/`, `hwaccel/`, `agentic-ecosystem/`,
   `llm/`, and shared research style where useful; refer to sibling repositories rather than
   duplicating full prompts.
-- **Figure labels.** Apply shared caption + numbering rules; choose sequential numbering
-  or section-based labels locally. `agentic-ecosystem/` uses section-based labels. Keep
-  visible captions for tables, charts, mermaid diagrams, infographics, comparison tables.
+- **Figure labels.** Apply shared caption + numbering rules; number figures, code blocks,
+  tables, and infographics according to section. `agentic-ecosystem/` uses section-based
+  labels. Keep visible captions/labels for tables, charts, code blocks, mermaid diagrams,
+  infographics, comparison tables.
 - **Self-contained findings.** `findings-MODELNAME.html` must embed all required runtime
   content inline; no external assets. External links are references, not required runtime
   assets. CDN use should be avoided unless explicitly allowed. Keep shared embedded
