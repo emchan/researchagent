@@ -132,7 +132,7 @@ particular attention to two questions:
 - **Takeaways boxes.** Ensure each section has a takeaways box with 3 bullet points of things to note.
 - **ISA comparison table.** Make an ISA comparison table across architectures that compares types of instructions such as data movement, compute, synchronization, etc.
 - **ISA verification challenges.** List the challenges of formally verifying each ISA and rank the difficulty.
-- **AI-generated disclaimer.** Add a floating window in the **lower left** corner noting that this article was AI-generated and may contain errors.
+- **AI-generated disclaimer.** Add a floating window in the **lower right** corner noting that this article was AI-generated and may contain errors, mentioning the model used to generate it.
 - **Math infographic.** Show full worked examples of the mathematics used for formal verification (e.g., happens-before orderings, weak-memory axioms, GEMM accumulation semantics, round-off/tolerance bounds) inside an interactive infographic.
 - **Bug & issue table.** Build a table listing every bug and potential issue found using these formal methods, noting where the bug was found (paper/tool/kernel) and its potential severity and likelihood.
 - **Code samples.** Show code samples when applicable and possible (Lean 4 proof statements, PTX/ISA snippets, kernel source, verification harnesses), embedded inline.
