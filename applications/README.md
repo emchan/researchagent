@@ -1,0 +1,495 @@
+# applications
+
+Survey concrete **applications and benchmarks** for agentic AI: what real users need, what agents
+must accomplish, how tasks are constructed, which tools and policies matter, and how success,
+reliability, safety, cost, and generalization are measured.
+
+Follow [REPORTING.md](../REPORTING.md); preserve local additions and stricter checks. Link to
+canonical sibling projects rather than duplicating their scope. Generated output must be
+self-contained and must not claim that a benchmark result was reproduced unless it was.
+
+## Scope
+
+Two complementary tracks:
+
+1. **Applications.** Real or representative agent deployments and workflows, including financial
+   risk analysis, customer support, **medical use cases**, **deep research**, **hardware design**,
+   **coding agents**, **finding security bugs**, terminal operation, operations, retrieval, data
+   analysis, sales, and other domains. Distinguish shipped products, pilots, research prototypes,
+   and proposed deployments.
+2. **Benchmarks.** Task datasets and evaluation harnesses, including **Terminal-Bench**,
+   **τ-bench** (Tau Bench), **AgentKernelArena**, application-specific benchmarks, benchmark
+   suites, verifier design, contamination, reliability, generalization, cost, safety, and
+   failure analysis. Distinguish empirical testing from formal verification.
+
+This project owns concrete **application + benchmark detail**. `agentic-ecosystem` owns broader
+agentic infrastructure, market, vendor, deployment, compliance, scenario, and strategic analysis;
+`hwaccel`, `tensorverify`, `aihw`, and `llm` retain kernel, formal-verification, hardware, and
+model-layer detail.
+
+## Required examples
+
+### Financial risk analysis
+
+Investigate agents supporting, not replacing accountable financial risk professionals. Cover:
+
+- Credit risk, market risk, operational risk, model risk, fraud, AML / KYC, scenario analysis,
+  stress testing, backtesting, portfolio or credit review, regulatory / compliance checks,
+  reconciliation, anomaly investigation, reporting, and risk-memo drafting as documented.
+- Required inputs: transactions, policies, contracts, market data, exposure, counterparties,
+  history, scenarios, provenance, permissions, jurisdiction, materiality, confidentiality, and
+  human-approval boundaries.
+- Workflow: gather evidence → analyze → challenge assumptions → test sensitivity → produce
+  supported conclusions → route exceptions and irreversible decisions to accountable humans.
+- Correctness is not just plausible prose. Check numerical accuracy, formula / model selection,
+  data lineage, temporal validity, reconciliation, source support, scenario coverage,
+  false-positive / false-negative tradeoffs, model drift, explainability, reproducibility,
+  regulatory obligations, privacy, access controls, audit logs, concentration, tail risk,
+  adversarial manipulation, hallucinated sources, and human review.
+- Separate real reported deployments and published evaluations from illustrative workflows and
+  inference. Never invent financial results, regulatory approval, customer outcomes, or sources.
+
+### Customer support
+
+Cover customer-support agents for ticket triage, intake, classification, retrieval, answering,
+drafting, tool use, order / account / reservation / refund / return / subscription actions,
+multi-turn clarification, escalation, handoff, and follow-up. Check:
+
+- Domain policy, entitlements, identity, authorization, privacy, data residency, tone, language,
+  accessibility, SLAs, channel, memory, context, knowledge freshness, tool reliability, duplicate
+  or partial actions, user simulation, irreversible side effects, containment, escalation,
+  satisfaction, resolution, retention, audit, and human review.
+- Task success versus customer satisfaction versus policy adherence; final database state plus
+  required communications; explicit confirmation before sensitive or irreversible actions;
+  recovery and idempotency; unresolved issues; false escalation and false containment; correct
+  refusal; p50 / p95 latency; cost per resolved conversation; multi-trial reliability.
+- Realistic customer support benchmarks and named deployments; clearly separate reported vendor
+  claims, independent results, simulated users, synthetic tasks, and actual production outcomes.
+
+### Medical use cases
+
+Investigate medical agents as support for qualified clinicians, researchers, administrators, and
+patients—not as autonomous replacements for professional judgment. Separate **research**,
+**administration**, **clinical decision support**, **patient-facing information**, **imaging /
+document drafting**, **scheduling**, **coding / billing**, **triage support**, and **prospective
+clinical deployment**. Preserve patient safety, privacy, human oversight, disclosure, consent,
+regulatory, ethical, and liability boundaries. This research does not constitute medical advice.
+
+Potential workflows, checked against named sources and actual evaluations:
+
+- **Clinical documentation:** intake; patient-clinician scribe; discharge summary; progress note;
+  referral letter; medication reconciliation; coding-assisted documentation; clinician review and
+  correction; signing / sending only after authorization; source-audio accuracy; PHI protection.
+- **Clinical research + evidence:** literature discovery; systematic-review screening; clinical
+  trial matching; research synthesis; protocol / consent drafting; evidence grading; contradiction
+  checking; source + citation verification; stale-guideline detection; research reproducibility.
+- **Decision support:** diagnostic hypothesis generation; test / treatment options; contraindication
+  and drug-interaction checks; dosage / timing checks; risk stratification; patient-history
+  summarization; guideline retrieval; clinician-facing alerts; uncertainty + evidence display;
+  appropriate escalation; no autonomous diagnosis, prescription, procedure, or treatment.
+- **Patient / administrative support:** appointment scheduling; intake; insurance / prior
+  authorization; billing / medical-coding assistance; patient education; after-visit summaries;
+  patient messaging; reminders; refill / referral coordination; accessibility; language;
+  clear disclosure; no disclosure of another patient's information.
+- **Imaging / laboratory assistance:** draft reports; finding localization; result summarization;
+  longitudinal comparison; image-quality checks; critical-finding escalation; verify against
+  radiologist / clinician review; don't claim diagnostic performance beyond evaluated tasks.
+- **Public health + healthcare operations:** triage routing support; outbreak literature scanning;
+  supply chain; facility scheduling; infection-control checks; population-health analytics; clear
+  emergency guidance; local policy; accountable human review.
+
+Evaluation and safety requirements:
+
+- Factual + numerical accuracy; hallucination; omission; contradiction; unsupported diagnosis;
+  source recall + precision; citation correctness; guideline + product + policy version; patient
+  context completeness; relevant contraindication; medication + dosage safety; terminology;
+  ICD / CPT or other coding accuracy; image accuracy; calibration; uncertainty; abstention;
+  safe escalation; emergency handling; refusal; appropriateness; harmful advice; critical-finding
+  recall; false reassurance; missed urgent cases; human-clinician agreement + override; editing
+  burden; patient satisfaction; workflow reliability; reproducibility; fairness; bias; language;
+  disability; age; sex; ancestry; comorbidity; socioeconomic context; out-of-distribution cases;
+  clinician + patient usability; time + cost; silent data corruption.
+- Privacy + governance: PHI; PII; minimum necessary; purpose limitation; consent; de-identification;
+  synthetic vs. real data; train/test contamination; data residency; access controls; encryption;
+  retention; audit; provenance; vendor / model use; subprocessors; HIPAA or other jurisdictional
+  requirements **only after checking applicable law**; FDA / CE / other regulatory review **only
+  after checking actual product + jurisdiction + intended use**; clinical validation; monitoring;
+  incident response; recall; responsibility.
+- Evaluate relevant documented medical QA, clinical agent, transcription, coding, imaging,
+  retrieval, safety, and patient-communication benchmarks; add prospective clinician evaluation,
+  silent-error checks, unseen cases, safety review, and independent reproduction. Synthetic
+  benchmark accuracy does not establish clinical safety or regulatory authorization. Never invent
+  patient outcomes, clinical trials, regulatory approval, diagnostic performance, or sources.
+
+### Deep research
+
+Study long-horizon **deep research** agents that gather sources, investigate complex questions,
+check claims, synthesize findings, produce cited reports, and update conclusions as evidence
+arrives. Cover technical, scientific, medical, financial, market, policy, legal research,
+historical, competitive-intelligence, due-diligence, fact-checking, source-discovery,
+systematic-review, literature-review, repository, document, web, and multi-modal research where
+documented. Keep concrete application detail here; `agentic-ecosystem` retains infrastructure and
+strategic implications; `tensorverify`, `hwaccel`, `aihw`, `llm`, and this repository are examples
+of research projects, not proof that an agent performed their work without checking.
+
+Workflow + evaluation:
+
+- Scope + decomposition; search-query formulation; source discovery; source selection; reading;
+  extraction; retrieval; note-taking; claim extraction; cross-checking; contradiction detection;
+  uncertainty; gap identification; replanning; iteration; synthesis; citation; output writing;
+  self-review; checkpoint; handoff; user correction; current-date / recency; memory; subagent
+  coordination; tool budget; stopping rules.
+- Source quality: primary vs. secondary; authoritative; peer-reviewed; preprint; vendor claim;
+  journalism; independent analysis; repository; official documentation; accessible vs. paywalled;
+  date; revision; license; relevance; independence; conflicts; reliability; citation-chain checks;
+  access failures; contamination; stale sources; source poisoning; prompt injection in web pages
+  or documents.
+- Output correctness: answer relevance; completeness; coverage; recall + precision; faithfulness;
+  claim support; citation accuracy + completeness; source attribution; numeric accuracy; quotation
+  accuracy; nuance; uncertainty; calibration; contradiction; synthesis quality; novelty; freshness;
+  fact versus inference; checked versus unchecked; evidence tags; appropriate refusal.
+- Benchmarks + reproducibility: check currently documented research-agent benchmarks; compare
+  source coverage, verified answer quality, claim support, citation correctness, breadth + depth,
+  contradiction, research plan, tool use, multi-step reliability, live versus static web,
+  long-horizon consistency, unseen questions, contamination, time + token + search cost, repeated
+  trials, human evaluation, expert review. Record harness + model + tools + retrieval + web
+  snapshot + version + date; separate source discovery from reading from verification from writing.
+- Distinguish deep research from shallow retrieval, single-pass answering, citation-shaped output,
+  formal verification, and repository mining. Verify important claims against original sources;
+  never invent sources, results, benchmark scores, citations, or reproducibility.
+
+### Hardware design
+
+Cover agentic **hardware design** as a concrete application + benchmark domain. `aihw` owns
+hardware architecture itself; `hwaccel` owns kernel / backend acceleration; `tensorverify` owns
+formal verification; this project tracks agents performing or assisting hardware design + related
+benchmarks. Distinguish CPU / GPU / accelerator / FPGA / ASIC / SoC / chiplet / multi-die /
+embedded / hardware-software co-design / product design from software-only kernel work.
+
+Potential tasks:
+
+- Specification; requirements; architecture; microarchitecture; ISA; instruction definitions;
+  RTL; Verilog / SystemVerilog; VHDL; HDL generation / repair; testbench generation; assertions;
+  formal properties; simulation; lint; synthesis; place-and-route; timing; power; area; floorplan;
+  constraints; DRC / LVS; physical verification; signal integrity; thermal; reliability; package;
+  BOM; documentation; errata; patching; optimization; equivalence checking; FPGA bring-up; ASIC
+  tapeout preparation; hardware / software driver + firmware + kernel co-design. Keep scope
+  consistent with source permissions + safe isolated testing; don't operate real shared hardware
+  or production systems without authorization.
+- Benchmarks + evaluation: check currently documented RTL / hardware agent benchmarks; compare
+  specification satisfaction; compilation; lint; simulation; test coverage; formal verification;
+  equivalence; synthesis; timing; power; area; FPGA place-and-route; resource use; correctness
+  under reset / X-propagation / randomized testing; edge cases; regressions; unseen specs; repo
+  navigation; test generation; patch correctness; tool use; multi-turn; reliability; cost; time;
+  human expert review; generated vs. hand-written baseline; version + hardware + toolchain +
+  technology + constraints + accuracy tolerance. Separate HDL compilation from functional
+  correctness from physical signoff; no proof from one implies the others. Never invent CVEs,
+  tapeout success, silicon measurements, PPA results, formal proofs, or vendor support.
+
+### Coding agents
+
+Study **coding agents** for repository understanding, implementation, repair, review, testing,
+maintenance, migration, documentation, automation, and developer productivity. Cover named
+coding-agent applications + benchmarks; model + harness + tools + sandbox + repository context;
+terminal + editor + browser + CI + issue + PR workflows; language + framework + monorepo scope;
+multi-turn + long-horizon + subagent + checkpoint + recovery. **Terminal-Bench**, **AgentKernelArena**,
+and **finding security bugs** are related but narrower; **hwaccel** has concrete repository mining.
+
+Tasks + evaluation:
+
+- Issue reproduction; bug fixing; feature implementation; test creation; test repair; refactoring;
+  code review; code generation; translation; migration; dependency update; documentation; PR
+  creation; CI; patch application; multi-file + cross-file changes; repo-level retrieval; tool
+  selection; shell + file + git + test + debugging; editing accuracy; instruction following;
+  plan quality; code style; API correctness; backward compatibility; performance; reliability;
+  recovery; human handoff.
+- Check hidden + visible tests; existing tests + added tests; regressions; test quality; test
+  gaming; patch correctness; patch size; test + patch contamination; unseen repositories; issue
+  versions; commit + environment reproducibility; flaky tests; false claims; hallucinated APIs;
+  dependency safety; security; permissions; sandbox escape; unintended side effects; review
+  burden; acceptance; cost; latency; repeated trials; model + harness + tool + benchmark version.
+- Check currently documented coding-agent benchmarks + production evaluations; don't equate test
+  passage on one suite with correctness, security, maintainability, or transfer. Preserve what was
+  actually run and what remains unchecked.
+
+#### Reference implementations + sources
+
+- **[Claude Code Action](https://github.com/anthropics/claude-code-action)** — general-purpose
+  coding agent for GitHub PRs + issues; answers questions, reviews changes, implements fixes /
+  refactoring / features, runs on your infrastructure, and connects Claude Code to GitHub tools;
+  intelligent trigger detection + explicit automation; progress + structured outputs; Anthropic
+  API, Bedrock, Vertex, Foundry; check permissions, sandboxing, tool access, version + current docs.
+- **[mcpfs](https://github.com/openai/mcpfs)** — exposes trusted MCP servers’ resources, skills,
+  tools, templates, and concrete URIs as a read-only filesystem; Linux FUSE + vhost-user virtio-fs;
+  single / multi-server namespaces; merged + per-server views; catalog search; shell commands with
+  named + JSON arguments; ordinary Unix tools. **Developer demo, not production ready; only trusted
+  servers; mounting discovers catalogs immediately; tool callers can act with backend MCP
+  credentials; use HTTPS for bearer tokens; check permissions + sandboxing.**
+- **[Terraform Provider for OpenAI](https://github.com/openai/terraform-provider-openai)** —
+  official Terraform provider for infrastructure-as-code + agent-driven operations. Manage
+  OpenAI Administration API organization resources (projects, users, groups, roles, service
+  accounts, certificates, rate limits, spend alerts, project discovery, etc.), project webhooks
+  + event types, workspace + tenant **workload identity** providers + federation rules; check
+  current resource / data-source docs + beta status. Requires appropriate Admin / project /
+  workspace / tenant credentials + scopes + owner authority; separate API audiences; protect
+  Terraform state + saved plans; sensitive webhook secrets are creation-only; check versions +
+  custom endpoints + permissions.
+
+### Finding security bugs
+
+Study agents that find, reproduce, triage, diagnose, patch, and verify **security bugs** in
+explicitly **authorized** code, repositories, packages, firmware, hardware, configurations,
+infrastructure, and test systems. Keep this defensive + remediation-oriented. Never test production,
+shared, third-party, or otherwise unauthorized targets; never extract secrets; never exfiltrate
+data; never produce weaponized exploitation; require sandboxed / isolated testing, least
+privilege, policy checks, responsible disclosure, coordinated remediation, and human review.
+Finding security bugs overlaps coding agents + hardware verification but has distinct vulnerability
+classes + evaluation.
+
+#### Reference implementations + sources
+
+- **[Defending Code Reference Harness](https://github.com/anthropics/defending-code-reference-harness)**
+  — reference implementation for autonomous vulnerability discovery + remediation; interactive
+  `/quickstart`, `/threat-model`, `/vuln-scan`, `/triage`, `/patch`, `/customize` skills; autonomous
+  recon → find → verify → report → patch harness; C/C++ memory-vulnerability reference pipeline;
+  detection + response; sandboxing + safeguards; version + license + current-documentation checks.
+  The repository says it is unmaintained, not accepting contributions, a reference not a product;
+  autonomous pipelines execute target code and require explicitly authorized isolated testing.
+  Check the accompanying docs + current managed / successor options rather than assuming production
+  readiness or universal coverage.
+- **[Using LLMs to secure source code](https://github.com/anthropics/defending-code-reference-harness/blob/main/docs/blog-post.md)**
+  — accompanying find-and-fix guide: **threat model → sandbox → discovery → independent verification
+  → triage → patching**. Covers trust boundaries, proof-of-concept reproduction, fresh / adversarial
+  verification, root-cause + variant checks, deduplication, exploitability + severity, regression
+  testing, reattack, minimal patches, human ownership, checkpointed rescans; notes discovery scales
+  while verification, triage, patching, and final remediation remain bottlenecks.
+- **[OSS Scanner](https://github.com/anthropics/oss-scanner)** — scans explicitly enrolled
+  critical open-source repositories for security vulnerabilities. Enrollment uses `projects/<name>`
+  + `project.yaml` + Dockerfile; optional `threat_model.md`, `report_guidelines.md`,
+  `patch_guidelines.md`; isolated-VM build + offline scanning; model-generated findings,
+  reproducers, proposed patches, severity, email / GitHub-advisory output, project validation +
+  `tools/check`. Findings are not human-reviewed; project owners must check correctness + scope.
+  Check current service + OSS Scanner terms + repository restrictions + output access; don't infer
+  vulnerability counts, patches, or disclosure beyond what is reported.
+- **[Codex Security](https://github.com/openai/codex-security)** — Codex Security CLI + TypeScript
+  SDK + Codex workflows + GitHub Action for finding, investigating, validating, fixing, and verifying
+  security vulnerabilities. Scan repositories, selected paths, Git changes, or multiple repositories;
+  standard + deep scans; source evidence + exclusions + coverage; generated patches + existing-fix
+  checks; threat models; `SECURITY.md`; findings + duplicates + severity + owners; SARIF / JSON /
+  CSV + issue / cloud / findings-service integrations. Check version + sandboxing + permissions +
+  provider + API access + trusted-cyber + cost + patch review + current terms; test only authorized
+  code + environments.
+
+Coverage + evaluation:
+
+- Static + dynamic analysis; code review; fuzzing; sanitizers; property + formal testing; taint;
+  dependency / supply-chain analysis; secrets scanning; configuration review; auth + authorization;
+  access control; injection; XSS / CSRF; SSRF; deserialization; path traversal; command injection;
+  SQL injection; memory safety; use-after-free; overflow; race; type confusion; privilege
+  escalation; sandbox escape; cryptographic misuse; protocol flaws; logic flaws; CWE; CVE;
+  known + novel issues; reachability; exploitability; attack preconditions; impact; severity;
+  confidence; source + version + revision + configuration; reproducer; proof-of-concept bounded to
+  the test environment; root cause; patch; regression test; verification; disclosure; remediation.
+- Benchmarks + metrics: check currently documented security-agent, vulnerability-discovery,
+  reproduction, patch, fuzzing, code-review, CVE, CTF, exploitability, and safe-verification
+  benchmarks. Measure true-positive / false-positive / false-negative rates; precision + recall;
+  severity + exploitability accuracy; reachable vulnerability recall; reproduction rate; duplicate
+  rate; unique real bugs; patch correctness; test evidence; regression safety; time + cost; token
+  + tool use; human triage burden; sandbox containment; policy violations; unsafe output; false
+  claims; invented vulnerabilities; unsupported CVE / source claims; version + environment
+  sensitivity; known + unseen cases; repeated trials; responsible-disclosure compliance.
+- Separate detecting suspicious code from proving reachability from reproducing safely from
+  proving patch correctness from verifying absence of other bugs. Formal verification, fuzzing,
+  static analysis, dynamic testing, LLM review, human expertise, and benchmark matching establish
+  different claims. Never invent CVEs, exploits, patches, test results, vulnerability counts, or
+  affected versions.
+
+### Terminal-Bench
+
+Study the **Terminal-Bench** benchmark for AI agents in real terminal environments.
+
+- **Primary sources.** <https://www.tbench.ai/>;
+  <https://github.com/laude-institute/terminal-bench>;
+  <https://github.com/harbor-framework/terminal-bench>; check current dataset release, task
+  version, harness version, sandbox environment, verifier revision, and accessed date.
+- **Tasks.** English instructions; task setup; terminal sandbox; required artifacts; reference /
+  oracle solution; test script / verifier; timeout; cleanup; permitted network / tools / packages;
+  reward-hacking resistance; flakiness; correctness versus performance; multiple verification
+  checks; representative domains including software, machine learning, science, operations,
+  security, hardware, media, and system administration.
+- **Evaluation.** Agent + model + harness + version; repeated trials; resolution rate; pass@1 /
+  pass@k where used; confidence intervals; oracle checks; contamination; leaked tests; reward
+  hacking; verifier false positives / false negatives; environment sensitivity; resource and
+  inference cost; tokens; latency; failure taxonomy; checked-in reported results versus
+  independent reproduction. Report results only for a precise benchmark release and configuration.
+- **Boundaries.** Terminal-Bench evaluates terminal task completion; it does not by itself prove
+  formal correctness, production safety, broad application quality, or transfer to other tasks.
+
+### τ-bench / Tau Bench
+
+Study **τ-bench**, a benchmark for **Tool-Agent-User Interaction in Real-World Domains**.
+
+- **Primary sources.** <https://taubench.com/>; <https://sierra.ai/resources/research/tau-bench>;
+  <https://arxiv.org/abs/2406.12045>; <https://github.com/sierra-research/tau-bench>;
+  current successor releases / repositories; check original τ-bench versus τ² / τ³-bench,
+  domains, policy, tasks, verifier, version, and accessed date. Do not treat outdated tasks as
+  current merely because an old repository still exists.
+- **Structure.** Realistic databases and APIs; domain-specific policy; user scenarios; simulated
+  user; agent tools; multi-turn conversation; tool calls; retrieval; dual control where present;
+  required database write actions; required user communications; final state; policy adherence.
+- **Domains.** Original customer-service domains such as retail and airline; currently documented
+  extensions such as telecom, banking, voice, intake, knowledge retrieval, other supported
+  domains; do not claim unreleased or hypothetical domains are shipping.
+- **Customer-support relevance.** User intent; incomplete information; clarification; multi-step
+  reasoning; remembered context; authorization; confirmation; tool errors; escalation; policy
+  conflicts; adversarial or ambiguous users; fair handling.
+- **Evaluation.** Final database state versus annotated goal; required outputs; policy checks;
+  task success; **pass^k** / **passˆk** reliability across repeated trials; distinction from
+  pass@k; original **pass^1** where used; run-to-run variation; simulated-user sensitivity;
+  contamination; verifier assumptions; impossible constraints; ambiguous tasks; independent
+  reproduction; model + agent + harness + benchmark-version attribution. Check whether reward
+  checks are necessary but not sufficient for policy compliance.
+- **Boundaries.** Synthetic users and databases measure controlled customer-service reliability;
+  they do not establish real-customer satisfaction, legal compliance, production readiness, or
+  correctness in unmodeled domains.
+
+### AgentKernelArena
+
+Study **AgentKernelArena: Generalization-Aware Benchmarking of GPU Kernel Optimization Agents**.
+
+- **Primary sources.** <https://arxiv.org/abs/2605.16819v1>;
+  <https://github.com/AMD-AGI/AgentKernelArena>; check paper / repository version, accessed
+  date, hardware target, compiler / runtime versions, task release, verifier, scoring, and
+  reproduction instructions. Keep generated reports evidence-tagged.
+- **Scope.** Benchmark **full AI coding-agent workflows**, not single-shot kernel generation.
+  Agents can read code, invoke compilers / profilers, inspect outputs, iterate, and produce
+  optimized kernels. Each task runs in an isolated workspace with source files, build
+  infrastructure, evaluation scripts, prompt, optional cheatsheets, target functions, timeout,
+  and iteration budget. Baseline and optimized kernels share compilation, correctness, and
+  performance checks. Score correctness separately from speedup; do not infer proof from tests.
+- **196 tasks in reported version.** Three categories, with counts as reported for that release;
+  recheck current source before repeating numbers:
+  - **HIP-to-HIP:** optimize an existing HIP kernel; reported 24 tasks in paper version.
+  - **Triton-to-Triton:** optimize an existing Triton kernel; reported 148 tasks in paper version,
+    drawn from vLLM / ROCmBench; check current revision.
+  - **PyTorch-to-HIP:** implement an equivalent HIP kernel from a PyTorch module; reported 24
+    tasks in paper version.
+- **Coverage.** Activation, attention, normalization, matrix operations, loss, MoE, grouped GEMM,
+  quantized matvec / GEMM, scaling, sampling, memory management, cache, elementwise, reduction,
+  softmax, flash attention, FFN, and production workloads; source kernels + target functions;
+  seen shapes + multi-shape tests + unseen-configuration generalization.
+- **Evaluation.** Compilation; correctness versus PyTorch / explicit references; numerical
+  tolerance; performance; warmup + timed iterations; speedup; score; arithmetic + geometric
+  means; `fast_p`; per-category results; repeated runs; agent + model + run budget; conditional
+  correctness; regressions; improvements; hardcoding; shape / rank / alignment / production
+  unseen configurations; generalization gap; what remains unchecked.
+- **Reported hardware.** Check current source; paper describes AMD Instinct MI300X / ROCm in
+  reported evaluations. Do not assume other vendors, shapes, model architectures, or hardware
+  have been tested. Keep formal verification distinct: compilation + correctness + speedup tests
+  do not prove all inputs, memory ordering, race freedom, numerical bounds, or hardware lowering.
+- **Crosswalk.** `hwaccel` supplies per-backend kernel catalogs, repository findings, dispatch,
+  drivers, dependencies, call graphs, backend gaps, AI-assisted authoring, and repository testing;
+  `tensorverify` supplies formal-verification comparison, instruction semantics, generated-kernel
+  verification discussion, GEMM / data-movement / synchronization details, and verification limits;
+  `agentic-ecosystem` supplies coding-agent workflows and deployment implications.
+
+## Benchmark + application comparison
+
+For every application or benchmark, record:
+
+- Name; type; domain; version / snapshot; source; author / vendor; license; access; release status;
+  target user; realistic value; scenario; role; goal; inputs; outputs; environment; tools;
+  permissions; data; policy; knowledge; memory; user simulation; side effects; approval;
+  escalation; verifier; reference; scoring; metrics; baseline; repeated trials; reliability;
+  generalization; contamination; failure modes; safety; privacy; compliance; audit; cost; latency;
+  hardware; software; model + agent + harness; reported versus reproduced; evidence confidence;
+  checked date; limitations; cross-project links.
+- Build separate **applications**, **benchmarks**, **verification method**, **metrics**, and
+  **deployment risk** tables; include explicit `reported`, `estimate`, `unverified`, `research`,
+  `shipping`, `planned`, `historical`, `disputed`, `unsupported`, `—`, `via …`, or `check`
+  status as appropriate. Preserve numeric source units and snapshot dates; mark independently
+  unverified vendor claims rather than repeating them as fact.
+
+## Procedure
+
+1. **Scope + sources.** Select applications + benchmarks; define realistic workflows and decision
+   stakes; identify authoritative papers, official repositories, documentation, releases,
+   leaderboards, model cards, vendor claims, independent evaluations, issue trackers, errata;
+   check version + current date; record what could not be checked.
+2. **Application inventory.** Separate shipped, pilot, research, prototype, and hypothetical
+   deployments. Map user, task, environment, tools, data, policy, output, decision, escalation,
+   verification, value, adoption, constraints, risks, evidence, and limitations.
+3. **Benchmark inventory.** Map task construction, oracle / verifier, scoring, baseline,
+   harness, environment, tools, user simulation, data, policy, shapes, versions, splits,
+   contamination, repeated runs, reported configurations, reproducibility, and known issues.
+4. **Workflow + agent mapping.** Trace perception / retrieval → planning → tool calls → state
+   changes → verification → escalation → output; identify human approvals, irreversible actions,
+   retries, recovery, memory, permissions, side effects, failure modes, observability, and
+   responsibility. Compare agent + model + harness + tools rather than attributing every result
+   to the model alone.
+5. **Evaluation + correctness.** Distinguish unit checks, differential testing, verifier checks,
+   formal proofs, human review, production outcomes, and benchmark scores. Measure task success,
+   correctness, policy adherence, safety, reliability, repeated-trial consistency, unseen
+   generalization, accuracy, latency, cost, throughput, resource use, human effort, recovery,
+   retention, auditability. Check numerical and citation accuracy, hallucinations, harmful
+   actions, privacy, bias, robustness, contamination, verifier gaming, benchmark saturation.
+6. **Risks + deployment.** Assess data quality, stale knowledge, source trust, permissions,
+   confidentiality, regulatory / compliance obligations, safety, security, supply chain,
+   multi-tenancy, reliability, failure containment, rollback, monitoring, human oversight,
+   explainability, reproducibility, migration, vendor lock-in, operational burden. Recommend
+   tests, independent evaluation, staged rollout, kill switches, approval gates, audit, fallback.
+7. **Synthesis + crosswalk.** Recommend which applications / benchmarks to pursue, what evidence
+   is missing, what can transfer, what cannot, and which other projects own deeper analysis.
+   Checkpoint partial findings and source notes.
+
+## Deliverable
+
+Write `applications-research-{MODELNAME}-{DATE}.html`, one self-contained interactive HTML report
+with shared scaffolding from `REPORTING.md`, evidence-tagged claims, cited sources, section-based
+artifacts, interactive comparison tables / charts / infographics, executive summary, application
+and benchmark inventories, required examples, workflow diagrams, verification + scoring analysis,
+failure ledger, risks, deployment recommendations, cross-project references, references,
+per-reference notes where practical, model + generation-date attribution, AI-generated disclaimer,
+and validation results. Do not invent results.
+
+### Required sections
+
+- **Executive summary.**
+- **Application taxonomy + realistic workflows.**
+- **Financial risk analysis.**
+- **Customer support.**
+- **Medical use cases.**
+- **Deep research.**
+- **Hardware design.**
+- **Coding agents.**
+- **Finding security bugs.**
+- **Terminal-Bench.**
+- **τ-bench / Tau Bench.**
+- **AgentKernelArena.**
+- **Other applications + benchmarks.**
+- **Agent + harness + tool requirements.**
+- **Verification, scoring, reliability, and generalization.**
+- **Failure modes + bug / issue ledger.**
+- **Safety, privacy, policy, compliance, audit, human oversight.**
+- **Cost, latency, deployment + operations.**
+- **Cross-project implications.**
+- **References + evidence appendix.**
+
+## Cross-project references
+
+- **[disruptive](../disruptive/README.md)** — horizon scanning + trend timeframe + likely impact +
+  industry disruption + confidence + verification + recommendations; `applications` validates
+  concrete workflows + benchmarks + cost + reliability + adoption.
+- **[llm](../llm/README.md)** — model architecture, capabilities, evolution, context, numerics,
+  quantization, inference; applications adds tasks + evaluation.
+- **[aihw](../aihw/README.md)** — accelerator, memory, NIC / interconnect, packaging,
+  power/thermal, reliability; AgentKernelArena adds agent-driven kernel optimization tasks.
+- **[hwaccel](../hwaccel/README.md)** — kernel catalogs, backend coverage, repository findings,
+  dispatch, drivers, runtime, dependencies, call graphs, AI-assisted kernel authoring.
+- **[tensorverify](../tensorverify/README.md)** — formal verification, instruction semantics,
+  GEMM, data movement, fusion, coherence, exclusivity, numerical bounds; applications adds
+  empirical benchmarks + application evaluation; formal proofs and benchmark checks differ.
+- **[agentic-ecosystem](../agentic-ecosystem/README.md)** — agentic workloads, orchestration,
+  sandboxing, KV/memory, networking, racks, economics, compliance, vendor choice, scenarios,
+  red team, strategic implications; applications owns concrete domain + benchmark details.
+- **Shared reporting.** [REPORTING.md](../REPORTING.md).

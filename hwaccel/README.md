@@ -17,6 +17,13 @@ Follow [REPORTING.md](../REPORTING.md) for shared report scaffolding; preserve l
 and stricter checks in this README. Keep generated `index.html` self-contained, while linking
 to sibling projects for canonical material rather than copying it.
 
+- **[applications](../applications/README.md)** — concrete application + benchmark detail,
+  including **AgentKernelArena**, coding agents, finding security bugs, generated-kernel
+  optimization, verification, scoring, reliability, unseen generalization; `hwaccel` supplies
+  kernel/backend evidence + repository findings.
+- **[disruptive](../disruptive/README.md)** — horizon scan of generated-kernel + compiler +
+  framework + accelerator + backend + repository trends; timeframe + likely impact + industry
+  disruption + confidence; `hwaccel` checks actual repo + kernel + backend evidence + migration.
 - **[llm](../llm/README.md)** — model-side inference, attention, quantization, KV-cache, MoE,
   model architecture, and LLM workload requirements; `hwaccel` supplies kernel/backend evidence.
 - **[aihw](../aihw/README.md)** — hardware mechanisms, instruction shapes, memory, NICs,
