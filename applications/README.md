@@ -219,6 +219,12 @@ Tasks + evaluation:
   refactoring / features, runs on your infrastructure, and connects Claude Code to GitHub tools;
   intelligent trigger detection + explicit automation; progress + structured outputs; Anthropic
   API, Bedrock, Vertex, Foundry; check permissions, sandboxing, tool access, version + current docs.
+- **[mcpfs](https://github.com/openai/mcpfs)** — exposes trusted MCP servers’ resources, skills,
+  tools, templates, and concrete URIs as a read-only filesystem; Linux FUSE + vhost-user virtio-fs;
+  single / multi-server namespaces; merged + per-server views; catalog search; shell commands with
+  named + JSON arguments; ordinary Unix tools. **Developer demo, not production ready; only trusted
+  servers; mounting discovers catalogs immediately; tool callers can act with backend MCP
+  credentials; use HTTPS for bearer tokens; check permissions + sandboxing.**
 
 ### Finding security bugs
 
