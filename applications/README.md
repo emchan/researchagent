@@ -212,6 +212,14 @@ Tasks + evaluation:
   passage on one suite with correctness, security, maintainability, or transfer. Preserve what was
   actually run and what remains unchecked.
 
+#### Reference implementations + sources
+
+- **[Claude Code Action](https://github.com/anthropics/claude-code-action)** — general-purpose
+  coding agent for GitHub PRs + issues; answers questions, reviews changes, implements fixes /
+  refactoring / features, runs on your infrastructure, and connects Claude Code to GitHub tools;
+  intelligent trigger detection + explicit automation; progress + structured outputs; Anthropic
+  API, Bedrock, Vertex, Foundry; check permissions, sandboxing, tool access, version + current docs.
+
 ### Finding security bugs
 
 Study agents that find, reproduce, triage, diagnose, patch, and verify **security bugs** in
