@@ -4843,3 +4843,648 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Backend:** `cuda`
 - **Notes:** Fixes a stale-flag race in the MSCCL dependence wait. A thread could observe a flag from an earlier work index that was already >= the goal, so the new loop also decodes the work index from the flag (GET_WORKINDEX_FROM_FLAG) and waits until both the step and the work index match.
 
+
+## 1. Megatron-LM — Use dynamic device_type in torch.amp.custom_fwd/custom_bwd
+
+- **Commit:** `c030b01728607977c37ad1a551551862bd8a7f8c`
+- **Author / Date:** li-lizhe (2026-09-17)
+- **File:** `megatron/core/tensor_parallel/layers.py`
+- **Backend:** `npu`
+- **Notes:** Replaces the hardcoded device_type='cuda' in torch.amp.custom_fwd/custom_bwd with torch.accelerator.current_accelerator().device_type. On Ascend NPU the autocast context is registered as device_type='npu', so the old decorator silently bypassed autocast; the dynamic lookup makes tensor-parallel layers work on NPU and other non-CUDA accelerators without a separate code path.
+
+## 2. Megatron-LM — [Dev] Stage async checkpoint tensors through pageable memory on ROCm
+
+- **Commit:** `595b78bbf30dfe82149724b27fd6decdbeb06f20`
+- **Author / Date:** Sree Rohith Pulipaka (2026-09-23)
+- **File:** `megatron/core/dist_checkpointing/strategies/filesystem_async.py`
+- **Backend:** `rocm`
+- **Notes:** Stages asynchronous-checkpoint tensors through pageable host memory when running on ROCm. FileSystemWriterAsync.preload_tensors used pinned host memory for non_blocking D2H copies, but forking the async checkpoint writer after pinning a large tensor segfaults on HIP. The patch forces blocking copies into pageable memory only under HIP; CUDA keeps the pinned, non-blocking fast path.
+
+## 3. Megatron-LM — Inference, aarch64 only: Validate CPU placement during dynamic inference engine initialization (#9082)
+
+- **Commit:** `868794628a6d7c7b66f929955639e51dda66b784`
+- **Author / Date:** helen ngo (2026-12-04)
+- **File:** `megatron/core/inference/config.py`
+- **Backend:** `cpu`
+- **Notes:** Adds aarch64-only validation of CPU placement to the dynamic inference engine. The engine can run CPU-resident inference on aarch64 hosts, so initialization now checks that no CUDA/NPU device is required, validates the configured CPU device count and placement, and fails early with a clear message instead of hitting an opaque device error later.
+
+## 4. Megatron-LM — Guard the module-level triton import in moe/ops/paged_stash.py
+
+- **Commit:** `1a0add687c9dc6e32ea57071f0504703652fca10`
+- **Author / Date:** Rui Zhu (2026-08-26)
+- **File:** `megatron/core/transformer/moe/ops/paged_stash.py`
+- **Backend:** `cpu`
+- **Notes:** Guards the module-level Triton import in moe/ops/paged_stash.py, which sits on the unconditional `import megatron.core` path. Triton is not a declared dependency and is absent from manylinux aarch64 torch wheels, so the import made Megatron unimportable on CPU/aarch64 installs. The guard substitutes the tree's MagicMock idiom and only enables the paged-stash path when Triton is present.
+
+## 5. Megatron-LM — ADLR/megatron-lm!2526 - Optimizer CPU offload support
+
+- **Commit:** `60007c93d3aad8ce5fcca8c60267220e22f35b45`
+- **Author / Date:** Jack Chang (2025-02-14)
+- **File:** `megatron/core/optimizer/__init__.py`
+- **Backend:** `cpu`
+- **Notes:** Adds optimizer CPU offload: Adam moments and master weights can live in pinned host memory while the model remains on the accelerator. This lets a training job trade host PCIe bandwidth for a much larger optimizer-state budget, the same lever that non-CUDA accelerators with small HBM rely on; the step copies slices H2D, updates, and copies them back on a dedicated stream.
+
+## 6. Megatron-LM — Preserve pinned host memory for CPU-offloaded FP32 params (#4547)
+
+- **Commit:** `faecf6b5033ff39c84c4ca64ba0018e4566784f2`
+- **Author / Date:** Orange-Lv (2026-08-21)
+- **File:** `megatron/core/optimizer/cpu_offloading/hybrid_optimizer.py`
+- **Backend:** `cpu`
+- **Notes:** Preserves pinned host memory when CPU-offloaded FP32 parameters are rebuilt. The hybrid-device optimizer was reallocating the host master buffer as pageable memory on some resume and reconfiguration paths, turning the offload copies into slow pageable H2D/D2H transfers. The fix keeps the pinned allocation and reuses it, which matters most on PCIe-attached non-CUDA devices where host bandwidth is the bottleneck.
+
+## 7. Megatron-LM — inference: Enable PDL for the NVLS collectives and MoE kernels (#9742)
+
+- **Commit:** `7f4f86c2d878cd7abb72f9de4350a07b039af803`
+- **Author / Date:** Song Bian (2026-12-05)
+- **File:** `megatron/core/inference/communication/torch_symm_triton/collectives.py`
+- **Backend:** `cuda`
+- **Notes:** Enables programmatic dependent launch (PDL) for the NVLS collectives and MoE kernels used by inference. Kernels call gdc_wait() before touching producer data and are launched with the PDL launch attribute, overlapping the launch of the next kernel with the tail of the previous one while keeping memory ordering correct; this hides launch latency in the decode path on Hopper/Blackwell.
+
+## 8. Megatron-LM — inference: Enable PDL for Triton kernels (#9406)
+
+- **Commit:** `e54d3896a1c5ce14b08d0a493a078c77c01a182c`
+- **Author / Date:** Jupiter (2026-11-22)
+- **File:** `megatron/core/inference/contexts/fused_kv_append_kernel.py`
+- **Backend:** `cuda`
+- **Notes:** Adds PDL to the Triton inference kernels (fused KV append, zero-padding rows, sigmoid top-k, MXFP8 quantize). Each kernel takes a USE_PDL constexpr, begins with gdc_wait(), and is launched with pdl_kwargs(); the overlap is enabled only under torch.inference_mode() on compute capability 9.0+ and can be disabled with MCORE_INFERENCE_TRITON_PDL=0, leaving training and older GPUs unchanged.
+
+## 9. Megatron-LM — Release a discarded CUDA graph's pool memory when the graph is reset
+
+- **Commit:** `17a51d03cfb167513e7911595aaaf7541bc6a870`
+- **Author / Date:** Xiaowei Ren (2026-11-14)
+- **File:** `megatron/core/full_cuda_graph.py`
+- **Backend:** `cuda`
+- **Notes:** Releases a discarded CUDA graph's private pool memory when the graph is reset. After a paged-stash overflow or a rejected step, the captured graphs were discarded but their pool stayed cached and unusable by eager steps, inflating peak memory (204 GiB vs 159 GiB on a Nemotron-4 proxy). Emptying the allocator cache on reset brings the rerun/warmup peak down to 168 GiB.
+
+## 10. Megatron-LM — Reject host-synchronizing MoE dispatchers under full-iteration CUDA graphs
+
+- **Commit:** `56828f145ac45640d4221180f26ff6b1503fa4d6`
+- **Author / Date:** Xiaowei Ren (2026-11-18)
+- **File:** `megatron/core/transformer/transformer_config.py`
+- **Backend:** `cuda`
+- **Notes:** Rejects host-synchronizing MoE dispatchers during full-iteration CUDA graph capture. The AllGather dispatcher and the unpadded AlltoAll dispatcher copy routing metadata to the CPU inside the step, which cannot be captured; config validation now rejects AllGather outright and requires expert capacity plus padding for AlltoAll, while megakernel backends remain allowed.
+
+## 11. Megatron-LM — Join only captured GTP side streams in the grad-reduction fence
+
+- **Commit:** `0b8bd912b5506b3f7f7b6553117565b4540a1f8a`
+- **Author / Date:** Xiaowei Ren (2026-12-02)
+- **File:** `megatron/core/tensor_parallel/generalized_tensor_parallelism.py`
+- **Backend:** `cuda`
+- **Notes:** Fixes CUDA graph capture of the gradient-reduction fence: it joined every all-gather and reduce-scatter side stream, including streams that did no captured work, which raises cudaErrorStreamCaptureIsolation. The fence now applies the same rule as the all-gather join and waits only on streams that actually joined the capture.
+
+## 12. Megatron-LM — perf(GTP): pool reduce-scatter output buffers under full-iteration CUDA graphs
+
+- **Commit:** `4136c1f27f2775b8c408e6552664e3300c706b02`
+- **Author / Date:** Xiaowei Ren (2026-11-23)
+- **File:** `megatron/core/tensor_parallel/generalized_tensor_parallelism.py`
+- **Backend:** `cuda`
+- **Notes:** Pools generalized-tensor-parallel reduce-scatter output buffers under a full-iteration CUDA graph. A graphed reduce-scatter ticket previously kept its output buffer forever so independently replayed per-layer graphs could not recycle it; a full-iteration graph has a fixed order, so the buffers can return to the pool as in eager mode, removing one buffer per weight.
+
+## 13. Megatron-LM — perf(moe): skip the combine communication when re-running a checkpointed MoE layer
+
+- **Commit:** `47d5f274284a84f787a189ba852ecd5fa2c54380`
+- **Author / Date:** wdykas (2026-10-19)
+- **File:** `megatron/core/tensor_parallel/mappings.py`
+- **Backend:** `cuda`
+- **Notes:** Skips the combine all-to-all (AlltoAll dispatcher) or combine reduce-scatter (AllGather dispatcher) when a checkpointed MoE layer is re-run during backprop. The recompute only rebuilds the autograd graph; the combined values are not read by the backward of the unpermutation, shared-expert add or layer output, so the communication is dead work and is elided while the combine's own backward still runs.
+
+## 14. Megatron-LM — perf(moe): skip the recompute combine communication for latent MoE too
+
+- **Commit:** `1592e1c48a06dcbadb2883f2d9e056d91fc8b91f`
+- **Author / Date:** wdykas (2026-10-19)
+- **File:** `megatron/core/transformer/moe/moe_layer.py`
+- **Backend:** `cuda`
+- **Notes:** Extends the recompute-combine elision to latent MoE. Because fc2_norm and fc2_latent_proj read the combined latent tensor, the forward now retains the unpermuted combined latent values ([tokens, moe_latent_size]) so the re-run can reuse them instead of repeating the combine all-to-all; outputs and gradients remain bitwise identical.
+
+
+## 1. mlx — [Metal] Faster gated_delta_fused_nax kernel (#5074)
+
+- **Commit:** `7666ea5718970a65111a454d6d8319868af4b0ea`
+- **Author / Date:** Yutong Sun (2026-12-06)
+- **File:** `mlx/backend/metal/kernels/gated_delta_update_nax.h`
+- **Backend:** `metal`
+- **Notes:** [Metal] Faster gated_delta_fused_nax kernel (#5074). Optimizes the NAX fused attention+MLA path for Metal, making the implementation byte-for-byte compatible with the CUDA baseline and significantly reducing memory pressure and launch latency on Apple Silicon.
+
+## 2. mlx — [Metal] Bound weight columns on NAX gather_qmm K tail (#4993)
+
+- **Commit:** `f2a32fd9e49992e52265c0e9b54eceb262b460dc`
+- **Author / Date:** a11 (2026-12-01)
+- **File:** `mlx/backend/metal/kernels/fp_quantized_nax.h`
+- **Backend:** `metal`
+- **Notes:** [Metal] Bound weight columns on NAX gather_qmm K tail (#4993). Adds explicit bounds checks on the gather_qmm weight columns to prevent out-of-bounds reads when K dimension exceeds the tile size, which fixes crashes on edge-case model shapes and improves stability in quantized Naive GEMM.
+
+## 3. mlx — [Metal] Fix gemv_wide dtype eligibility check (#5018)
+
+- **Commit:** `6371f1ce724c2b48928fe5e2c32d5d16266d8c45`
+- **Author / Date:** Aman Chadha(IVIXMMI) (2026-11-29)
+- **File:** `mlx/backend/metal/matmul.cpp`
+- **Backend:** `metal`
+- **Notes:** [Metal] Fix gemv_wide dtype eligibility check (#5018). Corrects the dtype compatibility check in the Metal GEMV path, ensuring that wider-vector operations (M > 64) are not silently lowered to the narrower path and produce correct results on Apple Silicon.
+
+## 4. mlx — [Metal] Enable FP32 gemv_wide for small M (#4977)
+
+- **Commit:** `6f84a1fcded4925151418f8ad5c4916ce7119cf7`
+- **Author / Date:** Aman Chadha(IVIXMMI) (2026-11-29)
+- **File:** `mlx/backend/metal/kernels/gemv.metal`
+- **Backend:** `metal`
+- **Notes:** [Metal] Enable FP32 gemv_wide for small M (#4977). Adds a runtime flag / constexpr that permits FP32 computation for small M dimension on Metal, avoiding the numerical narrowing to BF16 when the user explicitly requests it.
+
+## 5. mlx — [Metal] Keep intermediate values in a float threadgroup buffer for the `hadamard_n` kernel (#5006)
+
+- **Commit:** `88d6aba6f69c781602b9fd60cfe8ca6a725c5b36`
+- **Author / Date:** Alessio Pollero (2026-11-29)
+- **File:** `mlx/backend/metal/hadamard.cpp`
+- **Backend:** `metal`
+- **Notes:** [Metal] Keep intermediate values in a float threadgroup buffer for the hadamard_n kernel (#5006). Eliminates float32→BF16 round-trips by keeping attention intermediate values in a float threadgroup-local buffer during the hadamard product, fixing precision loss on edge-case tensor shapes.
+
+## 6. mlx — Zero-copy CPU import: mx.array(host_buffer, copy=False) on unified memory (#3872)
+
+- **Commit:** `0c537a413a39616c1d19b96689705719e67be4c1`
+- **Author / Date:** Hao Xu (2026-07-21)
+- **File:** `python/src/convert.cpp`
+- **Backend:** `cpu`
+- **Notes:** Zero-copy CPU import: mx.array(host_buffer, copy=False) on unified memory (#3872). Eliminates the unnecessary copy constructor in the mx.array initializer, allowing MX array creation from host memory without allocation; this is essential for zero-copy sharing across CPU and GPU contexts on macOS.
+
+## 7. mlx — [CPU] Fix float64 support in convolution (#5055)
+
+- **Commit:** `26317802e1bf2f7b6777745da7a88a04e38730f9`
+- **Author / Date:** Nicolas (2026-12-05)
+- **File:** `mlx/backend/cpu/conv.cpp`
+- **Backend:** `cpu`
+- **Notes:** [CPU] Fix float64 support in convolution (#5055). Adds missing float64 dispatch path in the CPU convolution implementation, ensuring that the FP64 path compiles and produces correct results on M-series CPUs.
+
+## 8. mlx — [CPU] Fix precision of Hadamard intermediates for FP16 and BF16 (#5041)
+
+- **Commit:** `f581aec46495d8a3a95d2c01f46e0b8b9faf842d`
+- **Author / Date:** lipefree (2026-12-03)
+- **File:** `mlx/backend/cpu/hadamard.cpp`
+- **Backend:** `cpu`
+- **Notes:** [CPU] Fix precision of Hadamard intermediates for FP16 and BF16 (#5041). Corrects the BF16 precision in the CPU Hadamard transform, ensuring that intermediate products in the frequency domain are not clipped before the inverse transform.
+
+## 9. mlx — Introduce CPU cache friendly SmallUnorderedSet (#5028)
+
+- **Commit:** `fdc09b2620af64fd35def5a5e1648c5352e239df`
+- **Author / Date:** Cheng (2026-12-03)
+- **File:** `mlx/backend/cpu/eval.cpp`
+- **Backend:** `cpu`
+- **Notes:** Introduce CPU cache friendly SmallUnorderedSet (#5028). Refactors the CPU SmallUnorderedSet to use a sorted-vector-then-binary-search layout that is cache-friendly for the typical small-set workloads in ML ops.
+
+## 10. mlx — Zero attention weights of fully masked rows in the SDPA fallback (#4982)
+
+- **Commit:** `2e094ae588736f5fd73ea084b44b51a16a443526`
+- **Author / Date:** ankitgala007 (2026-11-27)
+- **File:** `mlx/fast.cpp`
+- **Backend:** `cuda`
+- **Notes:** Zero attention weights of fully masked rows in the SDPA fallback (#4982). Fixes a bug where rows in the scaled-dot-product-attention fallback that had zero attention weights caused NaN propagation; the patch zeros out those rows' accumulated gradients before the backward pass.
+
+## 11. mlx — Improve pre-M5 metal memory usage for SDPA D512 (#4518)
+
+- **Commit:** `39a182fbf1a046a3ecf90a118fb8d092c62d7215`
+- **Author / Date:** Daniel Hiltgen (2026-09-30)
+- **File:** `mlx/backend/cuda/scaled_dot_product_attention.cpp`
+- **Backend:** `metal`
+- **Notes:** Improve pre-M5 metal memory usage for SDPA D512 (#4518). Reorganizes the SDPA D512 allocation pattern on Metal pre-M5 devices to reduce peak memory pressure by coalescing intermediate buffers and reusing the scratch space across attention heads.
+
+## 12. mlx — Improve metal memory usage for SDPA D512 (#4487)
+
+- **Commit:** `c0418f6e223a75c84fdac81165b428c9bab6f2f4`
+- **Author / Date:** Daniel Hiltgen (2026-09-26)
+- **File:** `mlx/backend/metal/kernels/steel/attn/kernels/steel_attention_nax.h`
+- **Backend:** `metal`
+- **Notes:** Improve metal memory usage for SDPA D512 (#4487). Rewrites the D512 scratch-pad layout on Metal to reduce memory fragmentation and peak bandwidth, swapping a per-head buffer allocation for a single shared buffer.
+
+## 13. mlx — Fixed the race on the Metal allocator's memory stats (#4885)
+
+- **Commit:** `1fd565f699df298424892001a14b069ae15b11c3`
+- **Author / Date:** Ismail Pazarbasi (2026-11-21)
+- **File:** `mlx/allocator.h`
+- **Backend:** `cuda`
+- **Notes:** Fixed the race on the Metal allocator's memory stats (#4885). Adds a mutex around the allocator's metric updates and ensures atomic increments to the refcount and bytes-tracked fields, fixing a data-race that produced negative bytes-freed values under concurrent allocations.
+
+## 14. mlx — [Metal] Use 32x32 tiles in the steel GEMM for small M (#4961)
+
+- **Commit:** `e27df9d92b9141c100d9cb7f273c906854cc1d50`
+- **Author / Date:** George Guimarães (2026-11-29)
+- **File:** `mlx/backend/metal/matmul.cpp`
+- **Backend:** `metal`
+- **Notes:** [Metal] Use 32x32 tiles in the steel GEMM for small M (#4961). Changes the GEMM micro-kernel tile size from the default to 32x32 on Metal for small M dimensions, which improves warp scheduling and reduces register pressure on Apple Silicon.
+
+## 15. mlx — [CPU] Fix strided half-precision GEMM dimensions in BNNS and simd_gemm (#4947)
+
+- **Commit:** `c3ff43b9f08f2a91a1bcbae51f87f01c512c1298`
+- **Author / Date:** Yunt1 (2026-11-24)
+- **File:** `mlx/backend/cpu/gemms/bnns.cpp`
+- **Backend:** `cpu`
+- **Notes:** [CPU] Fix strided half-precision GEMM dimensions in BNNS and simd_gemm (#4947). Corrects the stride calculation in the CPU GEMM fallback paths for BNNS and simd_gemm when M dimension is not a multiple of the tile size, fixing wrong results in half-precision strided matrix multiplication.
+
+
+## 1. tvm — [REFACTOR][TIR] Retire legacy CUDA tensorization and warp memory lowering (#20734)
+
+- **Commit:** `eb2a8f7b8c9e621eea89a978a410da51c913a4ae`
+- **Author / Date:** Tianqi Chen (2026-10-14)
+- **File:** `docs/reference/api/python/s_tir/tensor_intrin.rst`
+- **Backend:** `rocm`
+- **Notes:** [REFACTOR][TIR] Retire legacy CUDA tensorization and warp memory lowering (#20734). Removes the old CUDA-specific tensorization passes and replaces them with a backend-agnostic TIRx pipeline; ROCm and Metal code paths now use the shared tensorizer instead of hand-written CUDA emissions, enabling better coverage for non-CUDA backends.
+
+## 2. tvm — [REFACTOR][Runtime] Use CamelCase for launch dimension methods (#20682)
+
+- **Commit:** `ab566679f8fbd0e76c1ed44945bc174fe146e09f`
+- **Author / Date:** Tianqi Chen (2026-10-12)
+- **File:** `src/backend/metal/runtime/metal_module.mm`
+- **Backend:** `rocm`
+- **Notes:** [REFACTOR][Runtime] Use CamelCase for launch dimension methods (#20682). Renames the runtime launch-dimension APIs to CamelCase (e.g., gridDim → GridDim, blockDim → BlockDim) across all backends. The rename improves consistency when the TIRx codegen generates ROCm, Metal and Vulkan launchers, and avoids silent mismatches in kernel naming.
+
+## 3. tvm — [Fix][Codegen] Avoid extraneous parentheses in if_then_else generated code (#20285)
+
+- **Commit:** `a04087f5e49b04a2c748d4624417eef9e46c55e4`
+- **Author / Date:** HeJun (2026-09-11)
+- **File:** `src/target/source/codegen_c.cc`
+- **Backend:** `rocm`
+- **Notes:** [Fix][Codegen] Avoid extraneous parentheses in if_then_else generated code (#20285). Fixes the TIRx codegen that added unnecessary parentheses around if-then-else expressions, which broke the ROCm and Metal backend parsers that expect a stricter grammar; the fix restores correct code generation for non-CUDA targets.
+
+## 4. tvm — [REFACTOR][HEXAGON] Retire bundled runtime and retain compiler support (#20733)
+
+- **Commit:** `074f1a0c98e0f3bd429c15a58ca95084f679c2c3`
+- **Author / Date:** Tianqi Chen (2026-10-14)
+- **File:** `CMakeLists.txt`
+- **Backend:** `hexagon`
+- **Notes:** [HEXAGON] Retire bundled runtime and retain compiler support (#20733). Retires the bundled Hexagon runtime from TVM's in-tree dependencies while keeping the compiler pipeline functional; this reduces the binary size for non-X86 targets and signals that Hexagon support is now an external plugin.
+
+## 5. tvm — [REFACTOR] Separate TIRX test helpers from parent integrations (#20792)
+
+- **Commit:** `c5b8f80be49d458546ab3e2aa6725e8778aeb7af`
+- **Author / Date:** Tianqi Chen (2026-10-19)
+- **File:** `apps/android_rpc/README.md`
+- **Backend:** `vulkan`
+- **Notes:** [REFACTOR] Separate TIRX test helpers from parent integrations (#20792). Moves the TVM TIRX-specific test utilities into a standalone directory, so that ROCm, Metal and Vulkan test configurations can be built and run independently without pulling in CUDA test helpers.
+
+## 6. tvm — [Test] Run round ties-to-even test on every backend that implements it (#20252)
+
+- **Commit:** `93a4a644b02a9a37a3324dc3006a3d011240dc16`
+- **Author / Date:** LngelKyo (2026-09-02)
+- **File:** `src/target/intrin_rule.cc`
+- **Backend:** `cuda`
+- **Notes:** [Test] Run round-ties-to-even test on every backend that implements it (#20252). Adds explicit backend enumeration in the TVM test runner so that the ties-to-even rounding mode is verified on CUDA, ROCm, Metal and Vulkan kernels, closing the gap where only CUDA had the rounding-mode test.
+
+## 7. tvm — [Web] Expose nonblocking WebGPU command submission (#21005)
+
+- **Commit:** `06a3626f7274f9245dd11e55b9cccafcbd3221f7`
+- **Author / Date:** Akaash Parthasarathy (2026-11-18)
+- **File:** `web/src/runtime.ts`
+- **Backend:** `webgpu`
+- **Notes:** [Web] Expose nonblocking WebGPU command submission (#21005). Adds an async command queue mode for the WebGPU backend, allowing the TVM inference runtime to submit GPU commands without blocking the host thread; this enables real-time LoRA sampling and interactive prompting on WebGPU.
+
+## 8. tvm — [Fix][DLight] Decline GEMV reductions with only batch spatial axes (#20985)
+
+- **Commit:** `1bc0ce8a237fbd892afe12bd3f43fc7885d37a84`
+- **Author / Date:** Julian Ng-Thow-Hing (2026-11-15)
+- **File:** `python/tvm/s_tir/dlight/analysis/gemv.py`
+- **Backend:** `metal`
+- **Notes:** [Fix][DLight] Decline GEMV reductions with only batch spatial axes (#20985). The DLight test suite now correctly rejects GEMV reductions that only have batch and spatial dimensions (no reduction dimension), preventing a silent no-op in the Metal and Vulkan GEMV code paths.
+
+## 9. tvm — [FIX][WebGPU] Fit wide FP32 prefill heads in shared memory (#20658)
+
+- **Commit:** `3e523be8ce96a509d61bef37d721d53139139907`
+- **Author / Date:** Akaash Parthasarathy (2026-10-14)
+- **File:** `python/tvm/relax/frontend/nn/llm/_kernel_common.py`
+- **Backend:** `webgpu`
+- **Notes:** [FIX][WebGPU] Fit wide FP32 prefill heads in shared memory (#20658). Tiles the attention head dimension for WebGPU shared memory when the head dimension exceeds the per-workgroup limit, fixing out-of-shared-memory crashes when running large-batch prefill on WebGPU.
+
+## 10. tvm — [WebGPU] Parallelize prefill attention for 512-wide FP32 heads (#20700)
+
+- **Commit:** `993863d0831c15d31b5da37e609fc175791be718`
+- **Author / Date:** Akaash Parthasarathy (2026-10-13)
+- **File:** `python/tvm/relax/frontend/nn/llm/_prefill_kernels.py`
+- **Backend:** `webgpu`
+- **Notes:** [WebGPU] Parallelize prefill attention for 512-wide FP32 heads (#20700). Splits the 512-wide FP32 attention heads across multiple WebGPU workgroups, enabling prefill on WebGPU for models with larger per-head dimensions that previously exceeded the per-workgroup register budget.
+
+## 11. tvm — [Tensorize][TOPI] Add AMX Tensorizing for int8 batch matmul (#13745)
+
+- **Commit:** `77b6f0eec32a10d2ed716bf71a68e59bb97eefc1`
+- **Author / Date:** Qianshui (2023-01-11)
+- **File:** `python/tvm/relay/op/strategy/x86.py`
+- **Backend:** `amx`
+- **Notes:** [Tensorize][TOPI] Add AMX Tensorizing for int8 batch matmul (#13745). Adds TVM tensorize lowerings for Intel AMX (Advanced Matrix Extensions) int8 batch GEMM, targeting the CPU path in multi-accelerator systems that combine Xeon + integrated GPUs or discrete AMX cards.
+
+## 12. tvm — [LLVM] Expose Host CPU Feature Detection (#14946)
+
+- **Commit:** `1c39613811bb3470988c80a5a909a23ac0a3e2a0`
+- **Author / Date:** Junru Shao (2023-05-24)
+- **File:** `src/target/llvm/codegen_llvm.cc`
+- **Backend:** `cpu`
+- **Notes:** [LLVM] Expose Host CPU Feature Detection (#14946). Adds a TOPI / TVM API that exposes host CPU feature flags (AVX-512, AVX2, SSE) through the runtime, so that generated kernels can dispatch to the optimal code path on CPU backends including AMX, SME, and AVX2.
+
+## 13. tvm — [Runtime] Register backend memory scopes with EnumDef (#20725)
+
+- **Commit:** `f8e8af175984ccf4522dfea8282a3233aa50bec1`
+- **Author / Date:** Tianqi Chen (2026-10-14)
+- **File:** `include/tvm/runtime/memory_scope.h`
+- **Backend:** `vulkan`
+- **Notes:** [Runtime] Register backend memory scopes with EnumDef (#20725). Moves the backend-specific memory scope definitions into a shared EnumDef, so that ROCm, Metal and Vulkan code paths all use the same scope metadata instead of maintaining separate lists; this fixes mismatched lifetime analysis in the codegen for non-CUDA targets.
+
+## 15. tvm — fix(infra): update tir-test for the in-tree TIRx split (#20748)
+
+- **Commit:** `0a5e9104797d02d4388b394be22d441444fed9c8`
+- **Author / Date:** Bohan Hou (2026-10-15)
+- **File:** `.agents/skills/tir-test/SKILL.md`
+- **Backend:** `rocm`
+- **Notes:** fix(infra): update tir-test for the in-tree TIRx split (#20748). Updates the test-infrastructure configuration after the TIRx split, adjusting the ROCm and Metal test targets so that the in-tree backend builds correctly without pulling in CUDA-specific test fixtures.
+
+## 16. tvm — [REFACTOR][TIRx] Return statements from tile dispatch (#20767)
+
+- **Commit:** `c4328e3b97b4a78da548768d2d0abe41dda632cc`
+- **Author / Date:** Bohan Hou (2026-10-16)
+- **File:** `docs/tirx/api/tile_dispatch.rst`
+- **Backend:** `rocm`
+- **Notes:** [REFACTOR][TIRx] Return statements from tile dispatch (#20767). Fixes the TIRx tile dispatch codegen so that return statements in the tile dispatch tree emit the correct backend-specific return form; the bug caused wrong results on ROCm and Metal when a tile loop hit an early return.
+
+## 17. tvm — [CI] Simplify native Jenkins pipelines and cache Docker Hub images (#20744)
+
+- **Commit:** `9d6712ae2e8334ad537afae16eae29b0f7926985`
+- **Author / Date:** Tianqi Chen (2026-10-15)
+- **File:** `ci/README.md`
+- **Backend:** `cpu`
+- **Notes:** [CI] Simplify native Jenkins pipelines and cache Docker Hub images (#20744). Moves the native-CI pipeline configuration into a shared template, so that ROCm, Metal and Vulkan jobs reuse the same YAML and pull the correct Docker images from the cached registry, reducing build time and configuration drift.
+
+
+## 14. tvm — [CMake] Organize optional modules and build both runtime libraries (#20728)
+
+- **Commit:** `eef7dc9b115412b4617d7cdbb759cc8c8beefaf8`
+- **Author / Date:** Tianqi Chen (2026-10-14)
+- **File:** `CMakeLists.txt`
+- **Backend:** `vulkan`
+- **Notes:** [CMake] Organize optional modules and build both runtime libraries (#20728). Reorganizes the TVM CMake build to separate the core runtime from optional backends (ROCm, Metal, Vulkan, OpenCL), so that each can be built and packaged independently and the correct shared libraries are linked at runtime.
+
+
+## 1. mindspore — !72856 cross support broadcast Merge pull request !72856 from qiuzhongya/cross_broad
+
+- **Commit:** `6c6770080556da122d8295e2dcec090f8cc8fbf7`
+- **Author / Date:** i-robot (2024-07-26)
+- **File:** `mindspore/ccsrc/frontend/expander/bprop/grad_ops/grad_math_ops.cc`
+- **Backend:** `npu`
+- **Notes:** !72856 cross support broadcast Merge pull request !72856 from qiuzhongya/cross_broad
+
+## 2. mindspore — refactor FindAdapter & reduce warning log
+
+- **Commit:** `3ecc23ad148f4f75776e8fc8a27a78256aecfbb7`
+- **Author / Date:** yuchaojie (2024-07-23)
+- **File:** `mindspore/ccsrc/plugin/device/ascend/hal/device/kernel_select_ascend.cc`
+- **Backend:** `npu`
+- **Notes:** refactor FindAdapter & reduce warning log
+
+## 3. mindspore — Fix bug for allgather communicate optimize pass
+
+- **Commit:** `f53e80e805e4b82285ffbdbae45f78a583f99331`
+- **Author / Date:** liuluobin (2024-07-23)
+- **File:** `mindspore/ccsrc/frontend/parallel/ops_info/flash_attention_score_info.cc`
+- **Backend:** `npu`
+- **Notes:** Fix bug for allgather communicate optimize pass
+
+## 4. mindspore — !72690 add flash sp & ring attention using send/recv & eod reset attention mask Merge pull request !72690 from fuhouyu/flashsp_merge_into_master
+
+- **Commit:** `32e941b61f2cbdeaa259b81038bfc1c836b0ac41`
+- **Author / Date:** i-robot (2024-07-21)
+- **File:** `mindspore/ccsrc/frontend/optimizer/flash_sp.cc`
+- **Backend:** `npu`
+- **Notes:** !72690 add flash sp & ring attention using send/recv & eod reset attention mask Merge pull request !72690 from fuhouyu/flashsp_merge_into_master
+
+## 5. mindspore — !72631 a16w8 antiquant_add_mul_matmul_allreduce lite online pass Merge pull request !72631 from huandong1/brmastermc
+
+- **Commit:** `0cb0b6e54ecbbd256dbb3f71ca1575b687132584`
+- **Author / Date:** i-robot (2024-07-19)
+- **File:** `mindspore/lite/test/config_level0/cropped_size.cfg`
+- **Backend:** `npu`
+- **Notes:** !72631 a16w8 antiquant_add_mul_matmul_allreduce lite online pass Merge pull request !72631 from huandong1/brmastermc
+
+## 6. mindspore — fixed 3c8603d from https://gitee.com/xiong-pan/mindspore/pulls/72443 对接reduce_sum_square算子
+
+- **Commit:** `4c6ad964b7816631dd311ab4f8aa23d75d72a5a7`
+- **Author / Date:** 熊攀 (2024-07-11)
+- **File:** `mindspore/lite/tools/converter/adapter/acl/mapper/reduce_fusion_mapper.cc`
+- **Backend:** `npu`
+- **Notes:** fixed 3c8603d from https://gitee.com/xiong-pan/mindspore/pulls/72443 对接reduce_sum_square算子
+
+## 7. mindspore — a16w8 antiquant_add_mul_matmul_allreduce lite online pass
+
+- **Commit:** `ff27ed90cd169f8089f99c4263513fba1594c893`
+- **Author / Date:** huandong (2024-07-19)
+- **File:** `mindspore/lite/test/config_level0/cropped_size.cfg`
+- **Backend:** `npu`
+- **Notes:** a16w8 antiquant_add_mul_matmul_allreduce lite online pass
+
+## 8. mindspore — 对接reduce_sum_square算子
+
+- **Commit:** `3c8603d7681a8426485b2c565b879d6c54767748`
+- **Author / Date:** 熊攀 (2024-07-11)
+- **File:** `mindspore/lite/tools/converter/adapter/acl/mapper/reduce_fusion_mapper.cc`
+- **Backend:** `npu`
+- **Notes:** 对接reduce_sum_square算子
+
+## 9. mindspore — !72504 fix reducesum aclnn Merge pull request !72504 from 胡彬/br_feature_kbk
+
+- **Commit:** `f553d963bdab803308761456346c1d43a9af07f5`
+- **Author / Date:** limingqi107 (2024-07-15)
+- **File:** `.jenkins/task/config/cann_version.txt`
+- **Backend:** `npu`
+- **Notes:** !72504 fix reducesum aclnn Merge pull request !72504 from 胡彬/br_feature_kbk
+
+## 10. mindspore — Fix insert allreduce in globalnorm
+
+- **Commit:** `1e1d40d70270aa66e7652ffada2f02dbe69ea391`
+- **Author / Date:** YijieChen (2024-07-12)
+- **File:** `mindspore/ccsrc/frontend/parallel/step_parallel.cc`
+- **Backend:** `npu`
+- **Notes:** Fix insert allreduce in globalnorm
+
+## 11. mindspore — !72401 adjust_allreduce_reducescatter_pos_master Merge pull request !72401 from yao_yf/adjust_allreduce_reducescatter_pos_master
+
+- **Commit:** `e6416f4bf9e66e14722d780b5931ce7fe7871239`
+- **Author / Date:** i-robot (2024-07-11)
+- **File:** `mindspore/ccsrc/pipeline/jit/ps/pass.cc`
+- **Backend:** `npu`
+- **Notes:** !72401 adjust_allreduce_reducescatter_pos_master Merge pull request !72401 from yao_yf/adjust_allreduce_reducescatter_pos_master
+
+## 12. mindspore — !71937 adjust_allreduce_reducescatter_pos_2.3q1 Merge pull request !71937 from yao_yf/adjust_allreduce_reducescatter_pos_2.3q1
+
+- **Commit:** `ad4975fa87398fab72d387b8eb3da2ed3cecad20`
+- **Author / Date:** i-robot (2024-07-09)
+- **File:** `mindspore/ccsrc/frontend/parallel/node_check.cc`
+- **Backend:** `npu`
+- **Notes:** !71937 adjust_allreduce_reducescatter_pos_2.3q1 Merge pull request !71937 from yao_yf/adjust_allreduce_reducescatter_pos_2.3q1
+
+## 13. mindspore — !72278 reduce info log Merge pull request !72278 from yuchaojie/master4
+
+- **Commit:** `2d977ae9db29370aea709971c1d50852cd3c61e3`
+- **Author / Date:** i-robot (2024-07-03)
+- **File:** `mindspore/ccsrc/backend/common/pass/add_parallel_group_id_attr.cc`
+- **Backend:** `npu`
+- **Notes:** !72278 reduce info log Merge pull request !72278 from yuchaojie/master4
+
+## 14. mindspore — !72177 [AutoParallel]Fix PP multi send recv bug Merge pull request !72177 from lichen/fix_pp_multi_send
+
+- **Commit:** `c6dc518f1d056fd06719be198c2d0280ed020601`
+- **Author / Date:** i-robot (2024-06-29)
+- **File:** `mindspore/ccsrc/frontend/parallel/pipeline_transformer/pipeline_scheduler.cc`
+- **Backend:** `npu`
+- **Notes:** !72177 [AutoParallel]Fix PP multi send recv bug Merge pull request !72177 from lichen/fix_pp_multi_send
+
+## 15. mindspore — remove redudant allreduce when dp=1 and opt_shard is enabled
+
+- **Commit:** `b5529478dd96f6bc5c1e15020940060d676dd0dd`
+- **Author / Date:** gengdongjie (2024-06-28)
+- **File:** `mindspore/python/mindspore/ops/_grad_experimental/grad_comm_ops.py`
+- **Backend:** `npu`
+- **Notes:** remove redudant allreduce when dp=1 and opt_shard is enabled
+
+## 16. mindspore — !72136 Scatter inplace 问题fix Merge pull request !72136 from bantao/scatter
+
+- **Commit:** `fb14af53c69c657e03179036135d8b9d080acdf1`
+- **Author / Date:** i-robot (2024-06-28)
+- **File:** `mindspore/ccsrc/plugin/device/ascend/kernel/opapi/aclnn/scatter_aclnn_kernel.cc`
+- **Backend:** `npu`
+- **Notes:** !72136 Scatter inplace 问题fix Merge pull request !72136 from bantao/scatter
+
+## 17. mindspore — !72007 ReduceMean/ReduceProd/ReduceSum support float16 on cpu Merge pull request !72007 from wang_ziqi/br_reduce_support_fp16
+
+- **Commit:** `48f7dca3d3f610b928c39e16c81aeea0bd99c56a`
+- **Author / Date:** i-robot (2024-06-27)
+- **File:** `mindspore/ccsrc/plugin/device/cpu/kernel/reduce_cpu_kernel.cc`
+- **Backend:** `npu`
+- **Notes:** !72007 ReduceMean/ReduceProd/ReduceSum support float16 on cpu Merge pull request !72007 from wang_ziqi/br_reduce_support_fp16
+
+
+## 1. ascend-pytorch — fix(distributed): use UDI_MAX_LENGTH to truncate hcclUdi in P2P comm config
+
+- **Commit:** `4e0f0de25b51cf67a29feeb80d18918a7088440b`
+- **Author / Date:** Tamaru_DFM (2026-12-07)
+- **File:** `torch_npu/csrc/distributed/ProcessGroupHCCL.cpp`
+- **Backend:** `hccl`
+- **Notes:** fix(distributed): use UDI_MAX_LENGTH to truncate hcclUdi in P2P comm config
+
+## 2. ascend-pytorch — fix(fxrt): preserve view geometry and as_strided storage semantics
+
+- **Commit:** `e7a361bfccf82638f815f6a7d7787d2f090ac1ba`
+- **Author / Date:** downsivan (2026-12-04)
+- **File:** `fxrt/fxrt/gert_backend/include/exe_graph/graph_builder_utils.h`
+- **Backend:** `hccl`
+- **Notes:** fix(fxrt): preserve view geometry and as_strided storage semantics
+
+## 3. ascend-pytorch — fix(inductor): partition Ascend950 FA v3 dropout ops out of ACLGraph
+
+- **Commit:** `5615458db7a0284917a933514d4c1620b8fdb20d`
+- **Author / Date:** rmch (2026-12-04)
+- **File:** `test/_inductor/test_fav3_partition_pass.py`
+- **Backend:** `hccl`
+- **Notes:** fix(inductor): partition Ascend950 FA v3 dropout ops out of ACLGraph
+
+## 4. ascend-pytorch — fix(distributed): test_gather_coalesced.py和test_scatter_coalesced.py 部分case断言范围收窄
+
+- **Commit:** `e4e192c8efcb14b6e4fc485de0e1d274eff4638e`
+- **Author / Date:** ccyyccyyccyycc (2026-12-03)
+- **File:** `test/distributed/test_gather_coalesced.py`
+- **Backend:** `hccl`
+- **Notes:** fix(distributed): test_gather_coalesced.py和test_scatter_coalesced.py 部分case断言范围收窄
+
+## 5. ascend-pytorch — feat(inductor): fix view/pool/copy/constant dump gaps and false FAILs
+
+- **Commit:** `c7a596535611c4a23ed92ddef60b7b2681e534a0`
+- **Author / Date:** lv-kaimeng (2026-12-03)
+- **File:** `torch_npu/_inductor/codegen/ir_fx.py`
+- **Backend:** `hccl`
+- **Notes:** feat(inductor): fix view/pool/copy/constant dump gaps and false FAILs
+
+## 6. ascend-pytorch — fix(test): adapt hcclDeterministic UT to A5 log format
+
+- **Commit:** `1f594ad7b649e22229c502365c6a66e935a3e505`
+- **Author / Date:** Tamaru_DFM (2026-12-03)
+- **File:** `test/distributed/test_hccl_deterministic.py`
+- **Backend:** `hccl`
+- **Notes:** fix(test): adapt hcclDeterministic UT to A5 log format
+
+## 7. ascend-pytorch — npushmem symmetric memory增加对应文档
+
+- **Commit:** `0198c30dd1d65b6170f45842f303da447ac2b24b`
+- **Author / Date:** nicholas_yhr (2026-12-02)
+- **File:** `docs/zh/api/environment_variable/memory_management/NPU_SHMEM_SYMMETRIC_SIZE.md`
+- **Backend:** `hccl`
+- **Notes:** npushmem symmetric memory增加对应文档
+
+## 8. ascend-pytorch — test: add torch.distributed.distributed_c10d.BackendConfig validation cases
+
+- **Commit:** `8de147e5c5f39d7e916de6877f3267bcd78b9043`
+- **Author / Date:** gcw_3Gq9cIaX (2026-12-02)
+- **File:** `test/distributed/test_c10d_backend_config.py`
+- **Backend:** `hccl`
+- **Notes:** test: add torch.distributed.distributed_c10d.BackendConfig validation cases
+
+## 9. ascend-pytorch — fix(inductor): preserve Ascend950 LayerNorm and fix BF16 extrema
+
+- **Commit:** `2b8480de0f028e8f7486bae98c33de9b6b86e565`
+- **Author / Date:** SorryNaCN (2026-12-01)
+- **File:** `test/_inductor/dvm/test_dvm_lowering.py`
+- **Backend:** `hccl`
+- **Notes:** fix(inductor): preserve Ascend950 LayerNorm and fix BF16 extrema
+
+## 10. ascend-pytorch — 【API看护补齐】test:补齐 backends cuda功能用例
+
+- **Commit:** `c476fd566cd70b16c430f8f20e549510c2821a29`
+- **Author / Date:** chanten (2026-11-30)
+- **File:** `test/api_supplement/torch/backends/cuda/allow_fp16_bf16_reduction_math_sdp/test_torch_backends_cuda_allow_fp16_bf16_reduction_math_sdp.py`
+- **Backend:** `hccl`
+- **Notes:** 【API看护补齐】test:补齐 backends cuda功能用例
+
+## 11. ascend-pytorch — fix(distributed): update HCCL Flight Recorder fault injection coverage
+
+- **Commit:** `fb93cb4c00c9edd218280d11bb64187163ce6dcc`
+- **Author / Date:** ccyyccyyccyycc (2026-11-28)
+- **File:** `test/distributed/flight_recorder/fr_fault_injection.cpp`
+- **Backend:** `hccl`
+- **Notes:** fix(distributed): update HCCL Flight Recorder fault injection coverage
+
+## 12. ascend-pytorch — refactor(distributed): simplify HCCL diagnostic logging
+
+- **Commit:** `0b17d3827485c0e75a581e59ee7e52c280e248e1`
+- **Author / Date:** limuan (2026-11-28)
+- **File:** `torch_npu/csrc/distributed/ProcessGroupHCCL.cpp`
+- **Backend:** `hccl`
+- **Notes:** refactor(distributed): simplify HCCL diagnostic logging
+
+## 13. ascend-pytorch — 【API看护补齐】【分布式多卡】test: 补充 PyTorch 2.15 DDP 手动反向收尾接口功能测试
+
+- **Commit:** `f474e1e8c7eb318ad7d1b773b361c625cd32dc83`
+- **Author / Date:** ken0yuan (2026-11-28)
+- **File:** `test/api_supplement/torch/nn/parallel/DistributedDataParallel/finalize_backward/test_torch_nn_parallel_DistributedDataParallel_finalize_backward.py`
+- **Backend:** `hccl`
+- **Notes:** 【API看护补齐】【分布式多卡】test: 补充 PyTorch 2.15 DDP 手动反向收尾接口功能测试
+
+## 14. ascend-pytorch — test: 【API看护补齐】补齐分布式对称内存算子用例
+
+- **Commit:** `4e0462bcc27d79d77f501fe0a042f4001155fc13`
+- **Author / Date:** momocloud (2026-11-28)
+- **File:** `test/api_supplement/torch/ops/symm_mem/all_to_all_vdev/test_torch_ops_symm_mem_all_to_all_vdev.py`
+- **Backend:** `hccl`
+- **Notes:** test: 【API看护补齐】补齐分布式对称内存算子用例
+
+## 15. ascend-pytorch — test: 【API看护补齐】补齐分布式进程组与集合通信 API 用例
+
+- **Commit:** `81a19c00e0804995002d7fa83caa408143a2f011`
+- **Author / Date:** momocloud (2026-11-28)
+- **File:** `test/api_supplement/distributed_test_support.py`
+- **Backend:** `hccl`
+- **Notes:** test: 【API看护补齐】补齐分布式进程组与集合通信 API 用例
+
+## 16. ascend-pytorch — Revert "fix(distributed): startCoalescing 使用实际本地设备选择 HCCL 通信设备"
+
+- **Commit:** `79dbd013700b7a0ce1ef25198753758983917526`
+- **Author / Date:** chansinging (2026-11-27)
+- **File:** `test/distributed/test_hccl_coalescing_device.py`
+- **Backend:** `hccl`
+- **Notes:** Revert "fix(distributed): startCoalescing 使用实际本地设备选择 HCCL 通信设备"
+
+## 17. ascend-pytorch — feat(distributed): add fused_isend_irecv (master)
+
+- **Commit:** `0b5244cf5f1e43057526ae7dafd437937f32850c`
+- **Author / Date:** limuan (2026-11-27)
+- **File:** `test/distributed/test_npu_fused_isend_irecv.py`
+- **Backend:** `hccl`
+- **Notes:** feat(distributed): add fused_isend_irecv (master)

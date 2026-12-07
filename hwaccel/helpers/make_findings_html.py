@@ -613,11 +613,12 @@ def main():
 
     docs = [("kernels", "Kernel catalog", "docs/kernels.md"),
             ("collectives", "Collectives", "docs/collectives.md"),
+            ("drivers", "Drivers", "docs/drivers.md"),
             ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md")]
-    tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives",
+    tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives", "drivers",
                "authors", "dependencies", "callgraph"}
     heading_ids = set(tab_ids)
     panels = []
