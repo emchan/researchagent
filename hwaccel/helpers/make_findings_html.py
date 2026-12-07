@@ -577,7 +577,9 @@ hardware. The summary below is generated from <code>findings.db</code> and the k
 which kernel families are covered, and where each vendor is strong or exposed.</p>
 <div class=statgrid>{stat_html}</div>
 
+<div class="doc">
 {chain_html}
+</div>
 <h2>Dependency and coverage infographic</h2>
 <p>The combined infographic shows (a) the project lineage tree — shared forks and embedded kernel
 libraries such as SYCL TLA's CUTLASS lineage — and (b) the project × backend coverage heatmap,
