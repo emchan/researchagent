@@ -1,0 +1,120 @@
+<h3 id="ref-10">LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4</h3>
+<p class="refmeta"><strong>Title:</strong> LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4 (arXiv:2612.05355) · <strong>Authors:</strong> Wenji Fang, Ziyi Yang, Peichen Xie, Xian Zhang, Ruize Tang, Tianyu Chen, Fan Yang, Jing Wang, Yao Lu, Mengming Li, Wenkai Li, Zhiyuan Yan, Hongce Zhang, Zhiyao Xie · <strong>Institution:</strong> HKUST and HKUST (Guangzhou) (verified from the arXiv HTML version) · <strong>Link:</strong> <a href="https://arxiv.org/abs/2612.05355">https://arxiv.org/abs/2612.05355</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Closes two correctness gaps in AI-generated hardware: natural-language specifications may not capture designer intent, and generated RTL may not satisfy the resulting specification; the framework provides end-to-end assurance for "vibe hardware development" in two stages.</li>
+<li>Stage 1 uses executable LeanSpec models to surface specification uncertainties through concrete execution and clarify intended behavior via designer feedback; with the same backbone LLM this lifts RTL correctness from 81.5% to 96.0% on corrected benchmarks.</li>
+<li>Stage 2 generates Verilog, translates it into LeanRTL with a deterministic parser, and constructs Lean-checked refinement proofs against the clarified LeanSpec reference models, yielding unbounded refinement proofs for 79.0% (cycle-level) and 92.1% (transaction-level) of designs.</li>
+<li>Across 329 designs from four benchmarks it achieves 98%, 98%, 94%, and 91% functional correctness on VerilogEval, RTLLM, CVDP, and ChipBench; proof-guided correction helps weaker LLMs most, while for stronger LLMs clarification drives gains and proving mainly certifies.</li>
+<li>Relevance: establishes the executable-spec → deterministic RTL translation → refinement-proof pipeline as a certification pattern that maps onto GPU-kernel verification (PTX-level specs proven against tensor-level references) and can be re-instantiated for non-NVIDIA ISAs and accelerators.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> method overview and end-to-end workflow from intent to RTL: <img class="reffig-img" src="{{FIG:leanhw_method}}" alt="LeanHardware method overview" loading="lazy" /> <img class="reffig-img" src="{{FIG:leanhw_workflow}}" alt="LeanHardware two-stage workflow" loading="lazy" /></p>
+
+<h3 id="ref-11">CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library for Hardware Verification</h3>
+<p class="refmeta"><strong>Title:</strong> CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library for Hardware Verification (arXiv:2607.27259) · <strong>Authors:</strong> Ziyi Yang, Wenji Fang, Chen Chen, Zhiyao Xie, Hongce Zhang · <strong>Institution:</strong> HKUST (Guangzhou) and HKUST (verified from the arXiv HTML version) · <strong>Link:</strong> <a href="https://arxiv.org/abs/2607.27259">https://arxiv.org/abs/2607.27259</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Argentic Lean 4 verification framework supporting proof-accumulation and parameterized verification, motivated by the model-checking bottleneck: each design instance is verified separately and proof reasoning stays locked inside solver heuristics, forcing repeated reconstruction across related designs.</li>
+<li>Automatically translates parameterized hardware designs and their natural-language specifications into executable Lean 4 models, then iteratively builds machine-checked proofs from Lean feedback to establish compliance between hardware code and specification.</li>
+<li>Distills proving traces and verified theorems into reusable libraries: proof strategies steer future agent reasoning and verified lemmas are reused across related hardware verification tasks.</li>
+<li>Introduces the first benchmark suite for agentic hardware theorem proving; across 63 tasks CircuitProver proves all benchmarks, while a vanilla agent solves 92.1% and needs roughly twice as many proof rounds on average.</li>
+<li>Ablation: accumulated proof knowledge cuts redundant proof construction, reducing proof length by 16.3% and verification time by 23.2%. Relevance: the proof-library accumulation idea is the hardware counterpart of sharing tensor-level specifications across thousands of kernel instances, and the reusable-lemma pattern transfers to certifying kernels for other hardware families.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> agentic verification workflow and the reusable circuit proof library: <img class="reffig-img" src="{{FIG:circuitprover_workflow}}" alt="CircuitProver agentic workflow" loading="lazy" /> <img class="reffig-img" src="{{FIG:circuitprover_library}}" alt="CircuitProver reusable proof library" loading="lazy" /></p>
+
+<h3 id="ref-12">VerilLean</h3>
+<p class="refmeta"><strong>Title:</strong> VerilLean — A Lean-embedded framework to verify Verilog modules · <strong>Authors:</strong> not stated in source (maintained by the GitHub organization "verilog-proof") · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/verilog-proof/VerilLean">https://github.com/verilog-proof/VerilLean</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Early-stage Lean-embedded framework for verifying Verilog modules: 19 stars, 5 forks, 38 commits, README still marked "TBA", last pushed 2026-11-13, no license or releases declared.</li>
+<li>The source tree reveals the intended architecture: VerilLean/Lang/ contains Syntax.lean, Semantics.lean, Notation.lean, ModuleTrs.lean (module transformation), Analysis.lean, and Tester.lean — i.e., a formalization of Verilog syntax and semantics embedded directly in Lean.</li>
+<li>VerilLean/Lib/ supplies supporting Lean infrastructure (HMap, HMapLemmas, SZ), indicating hand-developed map/finite-map lemmas for reasoning about module state.</li>
+<li>The entry point Main.lean is still a "Hello!" stub, so the framework is a work in progress rather than a finished verification tool; no published results or benchmarks accompany it.</li>
+<li>Relevance: represents the "embed the HDL semantics in Lean, then prove properties" strategy — the same approach TensorLean applies to PTX — and would be the natural substrate for cross-ISA work if its Verilog semantics mature.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; the most informative artifact is the repository file tree (Lang/ formalization modules), see link.</p>
+
+<h3 id="ref-13">Sparkle</h3>
+<p class="refmeta"><strong>Title:</strong> Sparkle HDL — A type-safe, formally verifiable HDL compiler in Lean 4, inspired by Clash · <strong>Authors:</strong> not stated in source (maintained by the GitHub organization "Verilean") · <strong>Institution:</strong> Verilean ("Shedding light on silicon with formal verification. Powered by Lean 4.") · <strong>Link:</strong> <a href="https://github.com/Verilean/sparkle">https://github.com/Verilean/sparkle</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Write hardware as Lean functions over Signals; circuits simulate cycle by cycle and #synthesizeVerilog emits SystemVerilog. Apache-2.0, ~198 stars, created 2026-01-16 and actively developed (last push 2026-12-05); topics include formal-verification, hardware-synthesis, risc-v.</li>
+<li>Verified-synthesis entries (#ved_u1, #ved_u1_deep, #ved_u1_packed, #ved_u2_hier, #ved_write_checked) return the synthesized IR module together with a kernel-checked theorem that the module computes exactly what the source declaration computes; unsupported circuit shapes are refused, not guessed.</li>
+<li>The produced theorem is an ordinary Lean theorem about a fixed term, so downstream Lake projects can depend on Sparkle at a pinned version and reuse the proof in their own developments.</li>
+<li>Documented workflow: write a pure Lean spec, prove safety/liveness/fairness, implement via the Signal DSL, then generate Verilog; a worked Round-Robin Arbiter example carries 10 formal proofs, and CI-maintained benchmarks compare RV32 JIT against Verilator, LiteX PicoRV32, and an 8-thread multicore.</li>
+<li>Relevance: demonstrates the "compiler is the verifier" pattern — dependent types plus kernel-checked synthesis theorems — which transfers directly to tensor-kernel compilers where a typed frontend could emit verified code for multiple backends.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures in the repository; the project hosts tutorial notebooks and benchmark dashboards at verilean.github.io/sparkle, see link.</p>
+
+<h3 id="ref-14">RTL2µSPEC</h3>
+<p class="refmeta"><strong>Title:</strong> Synthesizing Formal Models of Hardware from RTL for Efficient Verification of Memory Model Implementations (the "RTL2µSPEC" tool; MICRO 2021) · <strong>Authors:</strong> Yao Hsiao, Dominic P. Mulligan, Nikos Nikoleris, Gustavo Petri, Caroline Trippel · <strong>Institution:</strong> Stanford University (Hsiao, Trippel) and Arm Research (Mulligan, Nikoleris, Petri), verified from the paper's title page · <strong>Link:</strong> <a href="https://fava.stanford.edu/05-rtl2uspec.pdf">https://fava.stanford.edu/05-rtl2uspec.pdf</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Automatically synthesizes µSPEC memory-consistency-model (MCM) specifications directly from processor RTL written in Verilog/SystemVerilog, with modest user-provided design metadata, so the Check family of tools can consume RTL instead of hand-written axiomatic models.</li>
+<li>Method insight: the control-flow/data-flow graph (CDFG) representation of a design contains a subset of the target happens-before (µHB) structure, enabling synthesis of a complete set of µHB graphs with minimal designer input; the synthesized model is proven correct by construction.</li>
+<li>Case study: a four-core RISC-V V-scale (multi-V-scale) processor — rtl2µspec synthesizes a complete µspec model in 6.84 minutes, and subsequent Check-based MCM verification runs in under one second per litmus test.</li>
+<li>Known limitation: it assumes a single microarchitectural execution path (µPATH) per instruction; the follow-up RTL2MµPATH (MICRO 2024, same group) removes that assumption and extends the approach to hardware-security (side-channel) verification.</li>
+<li>Relevance: memory-consistency verification of ISAs is the coherence/exclusivity counterpart of GPU-kernel data-race-freedom proofs; the RTL-to-axiomatic-model synthesis pipeline is a template for deriving and checking memory models of tensor accelerators and non-NVIDIA hardware.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures embedded here; the paper contains diagrams of the µHB graph synthesis pipeline and the multi-V-scale case study, see link.</p>
+
+<h3 id="ref-15">riscv-formal</h3>
+<p class="refmeta"><strong>Title:</strong> riscv-formal — RISC-V Formal Verification Framework · <strong>Authors:</strong> not stated in source (maintained by the GitHub organization Symbiotic EDA) · <strong>Institution:</strong> Symbiotic EDA (Vienna) · <strong>Link:</strong> <a href="https://github.com/SymbioticEDA/riscv-formal">https://github.com/SymbioticEDA/riscv-formal</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Framework for formal verification of RISC-V processors (635 stars, Verilog, ISC license; dormant since 2022-04-06), composed of a processor-independent formal description of the RISC-V ISA, per-processor formal testbenches, and the RVFI (RISC-V Formal Interface) specification a core must implement.</li>
+<li>Uses the FOSS SymbiYosys formal verification flow; all properties are expressed as immediate assertions/assumptions for maximal compatibility with other tools.</li>
+<li>Current focus: formal models of all RV32I and RV64I instructions, formally verified against the models used in the RISC-V "Spike" ISA simulator, plus auxiliary proofs/scripts such as checking ISA-spec correctness against riscv-isa-sim.</li>
+<li>Example binding for PicoRV32 (cores/picorv32/); RVFI is implemented as an optional verification-only feature, and sequential equivalence checking can prove that a core's with-RVFI and without-RVFI versions are equivalent.</li>
+<li>Relevance: embodies the formal-ISA-model ↔ simulator ↔ RTL triple-check pattern; the RVFI interface is a clean abstraction boundary for ISA-level verification that can be mirrored when binding GPU-kernel verification methods to multiple hardware targets.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; the README links to an introductory slide deck by Clifford Wolf (riscv-formal, 2017), see link.</p>
+
+<h3 id="ref-16">Surelog</h3>
+<p class="refmeta"><strong>Title:</strong> Surelog — SystemVerilog Pre-processor, Parser, Elaborator, UHDM Compiler · <strong>Authors:</strong> not stated in source (maintained by CHIPS Alliance) · <strong>Institution:</strong> CHIPS Alliance · <strong>Link:</strong> <a href="https://github.com/chipsalliance/Surelog">https://github.com/chipsalliance/Surelog</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Complete open-source SystemVerilog front-end in C++ (484 stars, Apache-2.0, actively pushed as of 2026-12-05): preprocessor, parser, and elaborator for design and testbench, covering IEEE 1800-2017 for simulation and the synthesizable subset of IEEE 1800-2023.</li>
+<li>Provides IEEE 1800 Design/TB C/C++ VPI and Python AST/UHDM APIs; compiles on Linux gcc, Windows msys2-gcc/msvc, and macOS.</li>
+<li>Validation results: Surelog's elaboration trees for BlackParrot and Ariane are equivalent to Verilator's, and Ibex plus OpenTitan's Earl Grey completely synthesize and run in hardware via the Surelog → UHDM → Yosys flow.</li>
+<li>Continuous integration sweeps open-source cores (Ibex, VeeR EH1/EL2, Syntacore SCR1, BlackParrot, Ariane CVA6, XiangShan, CV32E40P, and more) every other day, checking each netlist by formal equivalence against read_slang, opt-checks for dropped drivers, and Verilator co-simulation.</li>
+<li>Relevance: a production-grade SV parser/elaborator is prerequisite infrastructure for any RTL-level formal flow — it can feed designs into Lean-embedded semantics or model checkers, and UHDM offers a standardized AST for cross-ISA RTL analysis.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-17">svlint</h3>
+<p class="refmeta"><strong>Title:</strong> svlint — SystemVerilog linter · <strong>Authors:</strong> Naoya Hatta (GitHub: dalance) · <strong>Institution:</strong> PEZY Computing K.K., Kanagawa, Japan (per the author's GitHub profile) · <strong>Link:</strong> <a href="https://github.com/dalance/svlint">https://github.com/dalance/svlint</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>SystemVerilog linter compliant with IEEE 1800-2017, written in Rust on top of the author's sv-parser; MIT license, 396 stars, last pushed 2025-11-06.</li>
+<li>Integrates with most text editors via svls, the companion SystemVerilog language server, giving incremental in-editor feedback on SV designs.</li>
+<li>Distribution via release binaries, cargo, or snap; ships a PDF manual, pre-written rulesets (e.g., parseonly.toml), and wrapper scripts such as svlint-parseonly.</li>
+<li>As a linter it checks syntax, style, and common misuse rather than functional correctness — it is a fast, cheap first filter, not a proof tool.</li>
+<li>Relevance: linting catches dialect and style violations early; for cross-hardware porting of GPU kernels (e.g., CUDA to HIP or vendor-specific dialects), such static checks are the first line of defense before heavier formal methods are applied.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; the README embeds a terminal-demo screenshot of the linter in action, see link.</p>
+
+<h3 id="ref-18">ROHD Verification Framework (rohd-vf)</h3>
+<p class="refmeta"><strong>Title:</strong> ROHD Verification Framework — hardware verification and testbench framework · <strong>Authors:</strong> not stated in source (maintained by Intel) · <strong>Institution:</strong> Intel · <strong>Link:</strong> <a href="https://github.com/intel/rohd-vf">https://github.com/intel/rohd-vf</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Verification framework built on ROHD (Rapid Open Hardware Development) in Dart that organizes testbenches similarly to UVM but eliminates UVM's macros and boilerplate; BSD-3-Clause, 49 stars, last pushed 2026-11-07, published on pub.dev as rohd_vf.</li>
+<li>Testbench and hardware execute natively in Dart in a single fully-debuggable process — no black-box vendor simulator; ROHD Cosim bridges testbenches to designs written in other languages such as SystemVerilog.</li>
+<li>Testbenches are organized with modular base classes (Monitor, Driver, Sequencer, Agent, Env, Test, Scoreboard); a single commented example file contains a complete counter testbench with sequences and a scoreboard.</li>
+<li>Provides a ready/valid verification user guide and a methodology that scales from "peek and poke" on small designs to full UVM-style environments for complex ones, with drastically lower startup cost for experienced UVM users.</li>
+<li>Relevance: the "testbenches are just software" philosophy — modern language, composable objects, real debugging — is a methodology that can wrap GPU-kernel test harnesses (checking kernel outputs against golden references) in a maintainable, cross-project way.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures embedded here; the README links to a testbench-architecture diagram (doc/rohdvfdiagram1.png) showing the Monitor/Driver/Sequencer/Agent/Env hierarchy, see link.</p>
+
+<h3 id="ref-19">Clafer-to-Alloy compiler in Lean 4</h3>
+<p class="refmeta"><strong>Title:</strong> clafer-compiler-lean — Structural Clafer-to-Alloy compiler in Lean 4, with machine-checked preservation proofs · <strong>Authors:</strong> Kacper Bak (GitHub: kbak), software and security engineer · <strong>Institution:</strong> not stated in source (independent; Scottsdale, AZ, USA per GitHub profile) · <strong>Link:</strong> <a href="https://github.com/kbak/clafer-compiler-lean">https://github.com/kbak/clafer-compiler-lean</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Compiler from Clafer (class + feature modeling language) to Alloy for structural and behavioral models, written in Lean 4 with machine-checked preservation proofs for its supported model representations; MIT license, small project (1 star) created 2026-10-20 and actively pushed.</li>
+<li>Accepts Clafer source or a guarded resolved-IR format and emits static or temporal Alloy under explicit profiles and bounds; compilation itself does not run a solver, keeping the compiler a pure translation.</li>
+<li>Connects the independent mathematical specifications in the author's clafer-semantics repository to a working native compiler; preservation has explicit representation, scope, observation, and numeric-range assumptions, documented as static and behavioral proof contracts.</li>
+<li>Supported scope spans declarations/cardinalities/containment/references/inheritance (structural encoding), Boolean logic, sets/relations, finite quantifiers and integer arithmetic (static expressions), and temporal operators/lifetimes/transitions (behavioral profile), validated against a complete Appendix 6 telematics model.</li>
+<li>Relevance: a compact end-to-end example of building software against formal specifications — the "compiler with preservation theorems" pattern is directly analogous to certifying tensor-compiler lowering passes (proving a transformation preserves semantics), with Alloy emission enabling lightweight finite-model checking of configurations.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures embedded here; the README contains a mermaid flowchart of the proof boundary (checked Clafer → compiler → checked Alloy, bridged by an independent semantics repository), see link.</p>
+
+<h3 id="ref-20">lean4-alloy</h3>
+<p class="refmeta"><strong>Title:</strong> lean4-alloy — Alloy: write C shims from within Lean code · <strong>Authors:</strong> Mac Malone (GitHub: tydeu) · <strong>Institution:</strong> Lean FRO (per the author's GitHub profile) · <strong>Link:</strong> <a href="https://github.com/tydeu/lean4-alloy">https://github.com/tydeu/lean4-alloy</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Lean 4 library for embedding external FFI code (currently C) directly inside Lean via alloy c extern def; it generates the corresponding C shim function (e.g., LEAN_EXPORT uint32_t _alloy_c_l_myAdd) from the Lean declaration.</li>
+<li>Exploits Lake's module facets and precompileModules so shims are built automatically during module compilation and remain usable in interpreted contexts such as #eval and editing.</li>
+<li>Provides examples ranging from a minimal my_add setup to a more complete demonstration ("S"); the library is explicitly work-in-progress, with LSP support for embedded C and wrapped-C-structure utilities as open TODOs. Apache-2.0, 86 stars, last pushed 2025-07-13.</li>
+<li>By keeping C source inside Lean modules, the boundary between verified Lean code and unverified native code becomes explicit, versioned, and built in the same build graph.</li>
+<li>Relevance: GPU-kernel verification frameworks frequently must drive native toolchains (assemblers, vendor runtimes, simulators) from Lean; FFI shims of this kind let a verified Lean environment orchestrate external compilers and hardware interfaces without leaving the proof setting.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>

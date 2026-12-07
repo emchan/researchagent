@@ -1,0 +1,69 @@
+<div class="infographic">
+  <div class="ig-title">Section 3 infographic — the four abstraction layers (click a layer)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s3L1">L1 · ISA fragment semantics<span class="ig-sub">mechanized, stable</span></button>
+    <button class="ig-node" data-detail="s3L2">L2 · Concurrency model<span class="ig-sub">the transferable core</span></button>
+    <button class="ig-node" data-detail="s3L3">L3 · Tensor spec<span class="ig-sub">layout-agnostic</span></button>
+    <button class="ig-node" data-detail="s3L4">L4 · Numerical semantics<span class="ig-sub">where hardware diverges</span></button>
+    <button class="ig-node" data-detail="s3tb">Trust boundaries<span class="ig-sub">what remains unproved</span></button>
+  </div>
+  <div id="s3L1" class="ig-detail"><b>Layer 1.</b> A vendor-stable virtual ISA (PTX, or a CDNA/vISA analogue) receives a machine-checked semantics for only the fragment the kernels use. Fail-closed scope: instructions outside the fragment are rejected, not assumed. This layer is portable in principle because the virtual ISA is part of the documented contract.</div>
+  <div id="s3L2" class="ig-detail"><b>Layer 2.</b> Happens-before orders, push/pull discipline (CertiKOS), or rely&ndash;guarantee composition reduce the exponential space of thread/engine interleavings to a small set of observable events. This is the single most transferable idea in the survey: it generalizes from SIMT threads to engine streams (Trainium) and to warp-specialized producer/consumer pipelines (SentryWard) unchanged.</div>
+  <div id="s3L3" class="ig-detail"><b>Layer 3.</b> The mathematical GEMM/attention contract (C = A·B + C, softmax(QKᵀ)V) is stated independently of memory layout, tiling, and thread mapping, so one spec refines to many backends. This layer transfers to <em>every</em> target, including ones with no threads at all.</div>
+  <div id="s3L4" class="ig-detail"><b>Layer 4.</b> Specifications are proved over the reals, then discharged to floating point with IEEE-754 round-off bounds and tolerance semantics (<span class="mono">allclose(rtol, atol)</span>). This is the layer where hardware accumulation order can diverge — see the worked examples in <a href="#s3math">§3.6 below</a>.</div>
+  <div id="s3tb" class="ig-detail"><b>Trust boundaries (Table 2).</b> Every system proves something <em>about a model</em>: the fidelity of the mechanized semantics, the correctness of the ISA→native lowering, and the correctness of the silicon remain trusted assumptions. The systems differ only in which of the three they surface explicitly (cuda-oxide names the PTX→SASS step as trusted; TensorLean's PTX weak-memory model is itself formally analyzed).</div>
+</div>
+<h3 id="s3math">3.6 Worked mathematical examples (interactive)</h3>
+<p>The mathematics below is the actual machinery used by the surveyed systems, shown in full. Click each topic to expand the worked example.</p>
+<div class="infographic">
+  <div class="ig-title">Math infographic — five pieces of the verification mathematics (click to expand)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="mhb">Happens-before<span class="ig-sub">Lamport ordering</span></button>
+    <button class="ig-node" data-detail="mwm">Weak-memory axioms<span class="ig-sub">PTX scoped ops</span></button>
+    <button class="ig-node" data-detail="mgemm">GEMM accumulation<span class="ig-sub">non-associativity</span></button>
+    <button class="ig-node" data-detail="mround">Round-off bounds<span class="ig-sub">γ<sub>n</sub> analysis</span></button>
+    <button class="ig-node" data-detail="mterm">Termination variants<span class="ig-sub">ranking functions</span></button>
+  </div>
+  <div id="mhb" class="ig-detail">
+    <b>Happens-before (Lamport, 1978).</b> For events <em>a</em>, <em>b</em> in an execution, <em>a</em> →<sub>hb</sub> <em>b</em> iff (i) both are in the same thread and <em>a</em> precedes <em>b</em> in program order; or (ii) <em>a</em> is a write to <em>x</em> and <em>b</em> a read of <em>x</em> by another thread, and <em>a</em> synchronizes-with <em>b</em> (release/acquire pairing); or (iii) by transitivity. <b>Axioms used:</b> irreflexivity (no event happens-before itself — violated executions are deadlocks/causal loops) and transitivity. <b>Worked example (message passing):</b>
+    <pre><code>T0:  W(x)=1        T1:  R(flag)=1 (acquire)
+     W(flag)=1      R(x)
+     (release)       ...must observe x=1 if W(flag) →hb R(flag) →hb R(x)</code></pre>
+    With the release/acquire pairing above, the happens-before chain forces the read of <em>x</em> to observe 1; without it (relaxed ops only), an execution with <code>R(x)=0</code> is legal — this is exactly the data race that the race-freedom theorems exclude. TensorLean's symbolic happens-before graph makes this ordering a proof obligation rather than a test oracle.
+  </div>
+  <div id="mwm" class="ig-detail">
+    <b>PTX weak-memory model (per Lustig et al., ASPLOS &rsquo;19; PTX ISA 9.x).</b> Each memory operation carries a <em>scope</em> (.cta / .gpu / .sys) and a <em>type</em> (.relaxed / .acquire / .release / .sc). Two operations are <em>morally strong</em> with respect to each other when they are properly scoped and ordered; only morally-strong pairs impose ordering. <b>Worked example (litmus test, message passing):</b>
+    <pre><code>T0: st.relaxed.gpu  [x], 1      T1: ld.acquire.gpu  r1, [flag]
+    st.release.gpu  [flag],1     ld.relaxed.gpu     r2, [x]
+PTX guarantees: if r1 == 1 then r2 == 1   (release→acquire synchronizes)
+PTX permits:    r1 == 1 ∧ r2 == 0  ONLY IF the pairing is broken
+                (e.g., both sides .relaxed → no ordering, data race)</code></pre>
+    <span class="mono">fence.sc</span> establishes a total order over all scoped operations (sequentially consistent); the weaker types exist so hardware can optimize — and the verifier must know exactly which pairings the ISA promises. TensorLean formalizes this fragment of the PTX model; tools that assume &ldquo;GPU = SC&rdquo; over-approximate guarantees here.
+  </div>
+  <div id="mgemm" class="ig-detail">
+    <b>GEMM accumulation is non-associative.</b> Floating-point addition is not associative, so the <em>order</em> of accumulation changes the result. <b>Worked example (IEEE-754 binary32, round-to-nearest-even):</b> with <em>a</em> = 1.0, <em>b</em> = <em>c</em> = 2<sup>−24</sup>:
+    <pre><code>(a + b) + c = (1.0 + 2^-24) + 2^-24 = 1.0 + 2^-24 = 1.0
+               [1 + 2^-24 is exactly halfway between 1.0 and
+                1 + 2^-23; ties-to-even rounds back to 1.0]
+a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
+→ different results from the same three operands</code></pre>
+    Split-K tiling, tensor-core reduction trees, and engine-stream splits all choose different accumulation orders — so a spec that fixes an order over-constrains some backends, and a spec that bounds the error must quantify order effects. TensorLean's semiring loop invariants state the accumulation contract at the level of the mathematical sum, then bound the deviation per backend.
+  </div>
+  <div id="mround" class="ig-detail">
+    <b>Round-off and tolerance bounds (Higham).</b> For binary32 the unit round-off is <em>u</em> = 2<sup>−24</sup>; every basic operation satisfies |fl(<em>x</em> ∘ <em>y</em>) − (<em>x</em> ∘ <em>y</em>)| ≤ <em>u</em>·|<em>x</em> ∘ <em>y</em>|. For a length-<em>n</em> inner product computed in any order, the sequential bound is |<em>ŝ</em> − <em>s</em>| ≤ γ<sub>n</sub> Σ|<em>x<sub>i</sub> y<sub>i</sub></em>| with γ<sub>n</sub> = <em>nu</em>/(1 − <em>nu</em>). <b>Worked example:</b> summing <em>n</em> = 2<sup>24</sup> products of magnitude 1 in FP32 gives γ<sub>n</sub> ≈ 1 (bound ≈ <em>n</em>·u·Σ — i.e., catastrophic cancellation is <em>possible</em>, not guaranteed absent); in practice tree reductions keep the effective <em>n</em> per accumulator at log<sub>2</sub><em>n</em>. The verification obligation is therefore: prove the real-valued spec first (Layer 3), then discharge to FP with an explicit γ<sub>n</sub> or pairwise-error bound (Layer 4), and match it to the consumer's tolerance semantics |<em>a</em> − <em>b</em>| ≤ atol + rtol·|<em>b</em>|.
+  </div>
+  <div id="mterm" class="ig-detail">
+    <b>Termination via ranking functions.</b> A loop terminates iff there is a variant <em>V</em>: states → well-founded order (e.g., ℕ) that strictly decreases every iteration. <b>Worked example (GEMM K-loop):</b> let <em>V</em> = (K − k) for loop counter <em>k</em>; each iteration decrements <em>V</em> by a proven-positive amount, so <em>V</em> is a ranking function and the loop terminates. For warp-specialized kernels the same idea applies to <em>shared</em> state: barrier arrival counts and queue occupancy serve as variants, and the absence of a ranking function is exactly how deadlocks (cyclic waits between producer and consumer warps) are excluded. TensorLean's Termination theorem discharges this per kernel instance; the proof-to-code ratio of 0.1:1–0.5:1 reported for the 2026 systems is measured on obligations of this shape.
+  </div>
+</div>
+<h3 id="s3code">3.7 Representative code samples</h3>
+<p>Code samples from the surveyed systems are collected here (real code, each block labeled with its source; anything illustrative is marked as such).</p>
+<div id="codesamples-slot">{{CODESAMPLES}}</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 3</h4>
+  <ul>
+    <li>Layering is what makes the methodology portable: the stable contract (L1) and the mathematical spec (L3) outlive any particular silicon; the concurrency model (L2) is the most transferable single idea.</li>
+    <li>Every system proves something <em>about a model</em> — the fidelity of the mechanized semantics, the lowering to native code, and the silicon itself remain trusted assumptions (Table 2).</li>
+    <li>The numerical layer (L4) is where hardware genuinely diverges: FP addition is non-associative, so GEMM accumulation order is a semantic choice that must be specified or bounded, not assumed (§3.6 worked examples).</li>
+  </ul>
+</div>

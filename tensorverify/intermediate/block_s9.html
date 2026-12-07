@@ -1,0 +1,82 @@
+<h2 id="s9">9. Reference / paper summary</h2>
+<p class="small">Each reference from the project README&rsquo;s related-work list, plus the six instruction-set references, summarized with title, authors, institution, link, five-bullet summary, and figures of interest. Entries are grouped by theme; every paper has its own subsection header, visible in the left-side outline. Where an affiliation could not be verified from the source, it is marked &ldquo;not stated in source&rdquo;; detailed per-article notes live in <span class="mono">notes/ARTICLENAME.html</span> and full-text copies in <span class="mono">references/ARTICLENAME.html</span>.</p>
+
+<div class="theme-sep">9.1 GPU kernel verification (PTX/SASS)</div>
+{{SEC9_A}}
+<div class="theme-sep">9.2 Hardware, RTL, and ISA verification</div>
+{{SEC9_B}}
+<div class="theme-sep">9.3 Compiler, assembly, and program verification</div>
+{{SEC9_C1}}
+<div class="theme-sep">9.4 Specification languages and formal methods (TLA+ etc.)</div>
+{{SEC9_C2}}
+<div class="theme-sep">9.5 LLM autoformalization, benchmarks, and theorem proving</div>
+{{SEC9_D1}}
+<div class="theme-sep">9.6 Background, tooling, and education</div>
+{{SEC9_D2}}
+<div class="theme-sep">9.7 Instruction-set references (ISA)</div>
+
+<h3 id="ref-49">CDNA 5 instruction set architecture</h3>
+<p class="refmeta"><strong>Title:</strong> AMD Instinct CDNA5 Instruction Set Architecture (PDF) · <strong>Authors:</strong> AMD · <strong>Institution:</strong> AMD · <strong>Link:</strong> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf">AMD CDNA5 ISA (PDF)</a> · <strong>Type:</strong> ISA document</p>
+<ul class="refbullets">
+<li>Authoritative source for the CDNA&nbsp;5 (MI455X-generation) instruction encodings; the README lists it as a primary ISA reference.</li>
+<li>Extends the V_MFMA matrix-FMA family with block-scaled FP8/FP6/FP4 formats alongside the CDNA&nbsp;3 documented-shape matrix instructions.</li>
+<li>Adds newer asynchronous copy paths to the buffer load/store data-movement family; wavefront-64 execution and LDS/AGPR hierarchy inherited from CDNA&nbsp;3.</li>
+<li>Synchronization and exclusivity via global semaphores, barriers, and scoped atomics — the fragment a TensorLean-style formalization would mechanize for AMD.</li>
+<li>The TensorLean paper itself lists extending to other GPU architectures (such as AMD) as future work (§8); this document is the contract such a port would be written against.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); the instruction encoding tables and the matrix-instruction shape tables are the diagrams of interest. See <a href="../references/cdna5-isa.html">references/cdna5-isa.html</a> and <a href="../notes/cdna5-isa.html">notes/cdna5-isa.html</a>.</p>
+
+<h3 id="ref-50">MI300X (CDNA 3) instruction set architecture</h3>
+<p class="refmeta"><strong>Title:</strong> AMD Instinct MI300 (CDNA3) Instruction Set Architecture (PDF) · <strong>Authors:</strong> AMD · <strong>Institution:</strong> AMD · <strong>Link:</strong> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf">AMD MI300/CDNA3 ISA (PDF)</a> · <strong>Type:</strong> ISA document</p>
+<ul class="refbullets">
+<li>Defines the CDNA&nbsp;3 ISA executed on MI300X: wavefronts of 64 threads, local data share (LDS) as the shared-memory analogue, and architectural vector registers (AGPRs).</li>
+<li>V_MFNA/V_MFMA matrix instructions carry explicit, documented shapes accumulating into AGPRs — synchronous vector instructions whose accumulation order is part of the documented contract.</li>
+<li>This documented accumulation order is precisely what PTX's asynchronous wgmma/tcgen05 commit-group tracking leaves underspecified (§5), making CDNA&nbsp;3 an easier target to model.</li>
+<li>Data movement via buffer instructions; coherence/exclusivity via scoped atomics and semaphore barriers — the three pieces a happens-before formalization needs.</li>
+<li>Basis of the survey's §2.2 analysis and of the &ldquo;closest port&rdquo; score in Table&nbsp;3.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); matrix-instruction shape tables and the memory-hierarchy diagram are of interest. See <a href="../references/mi300x-cdna3-isa.html">references/mi300x-cdna3-isa.html</a>.</p>
+
+<h3 id="ref-51">Intel AMX (tile architecture)</h3>
+<p class="refmeta"><strong>Title:</strong> Intel&reg; Architecture Instruction Set Extensions Programming Reference (AMX; document 790021) · <strong>Authors:</strong> Intel · <strong>Institution:</strong> Intel · <strong>Link:</strong> <a href="https://www.intel.com/content/www/us/en/content-details/790021/intel-architecture-instruction-set-extensions-programming-reference.html">Intel AMX reference</a> · <strong>Type:</strong> ISA document</p>
+<ul class="refbullets">
+<li>Defines the Advanced Matrix Extensions: tile registers TM0&ndash;TM7 (each 16 rows × 64 bytes) forming a per-core tile register file.</li>
+<li>Instruction families: tile configuration, tile zeroing, tile load/store (row-major), and tile matrix-multiply-accumulate with separate BF16 and INT8 datapaths.</li>
+<li>Tile matrix operations are single-threaded per core: the concurrency problem collapses to ordinary thread-level coherence, removing the warp-specialization bug class entirely (§6.3).</li>
+<li>Data movement is explicit (tile load/store) but has no thread-level synchronization obligations of its own — exclusivity reduces to standard SMP concerns.</li>
+<li>In the transfer scorecard (Table&nbsp;3), AMX rates high-transfer precisely because it <em>removes</em> the L2 concurrency layer rather than transferring it.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures from the landing page; the tile-register layout diagram and the instruction-summary table in the full reference are of interest. See <a href="../references/intel-amx.html">references/intel-amx.html</a>.</p>
+
+<h3 id="ref-52">Arm Scalable Matrix Extension (SME)</h3>
+<p class="refmeta"><strong>Title:</strong> Arm SME Overview: SME and SME2 (documentation 109246) · <strong>Authors:</strong> Arm · <strong>Institution:</strong> Arm · <strong>Link:</strong> <a href="https://support.arm.com/documentation/109246/0101/SME-Overview/SME-and-SME2">Arm documentation 109246</a> · <strong>Type:</strong> ISA document</p>
+<ul class="refbullets">
+<li>Introduces streaming SVE mode: the ZA outer storage holds the matrix accumulator while streaming mode is enabled.</li>
+<li>SVCR (streaming SVE control register) governs entry/exit of streaming mode and the associated state — a hardware-managed context switch between vector and matrix execution.</li>
+<li>Outer-product matrix instructions accumulate into ZA; like AMX, the matrix extension is single-threaded per processing element, so data exclusivity is an SMP coherence question rather than a warp-race question.</li>
+<li>SME2 extends the instruction family (multi-vector outer products); the overview document is the README's cited reference.</li>
+<li>In the transfer scorecard, SME follows the AMX pattern: high transfer with a simplified concurrency layer.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; the streaming-mode state diagram (SVE ↔ streaming SVE via SVCR) and the ZA storage-layout figure are of interest. See <a href="../references/arm-sme.html">references/arm-sme.html</a>.</p>
+
+<h3 id="ref-53">Intel vISA (virtual ISA)</h3>
+<p class="refmeta"><strong>Title:</strong> Intel Graphics Compiler — vISA instruction set (documentation/visa/6_instructions.md) · <strong>Authors:</strong> Intel (IGC project) · <strong>Institution:</strong> Intel · <strong>Link:</strong> <a href="https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md">vISA 6_instructions.md</a> · <strong>Type:</strong> ISA document (repo)</p>
+<ul class="refbullets">
+<li>vISA is Intel's documented <em>virtual</em> instruction set for Intel graphics hardware — structurally the closest non-NVIDIA analogue to PTX in this survey.</li>
+<li>Instruction classes include arithmetic (fp32/fp16), memory send/compute messages, send operations, and synchronization primitives; the compiler lowers vISA to each hardware generation.</li>
+<li>Being a virtual ISA with a documented contract, it supports the same Layer-1 mechanization strategy as PTX: formalize the used fragment, fail-closed on anything undocumented.</li>
+<li>The virtual→native lowering is again a trusted step in the model × lowering × silicon composition (§5); Intel's compiler is the analogue of ptxas.</li>
+<li>In the transfer scorecard, Intel GPUs rate high-transfer for exactly this structural similarity to the PTX case.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> The instruction-class tables in the markdown document are the figures of interest. See <a href="../references/intel-visa.html">references/intel-visa.html</a>.</p>
+
+<h3 id="ref-54">AWS Trainium / Inferentia2 architecture</h3>
+<p class="refmeta"><strong>Title:</strong> Trainium/Inferentia2 Architecture Guide for NKI (AWS Neuron documentation) · <strong>Authors:</strong> AWS · <strong>Institution:</strong> Amazon Web Services · <strong>Link:</strong> <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html">AWS Neuron documentation</a> · <strong>Type:</strong> architecture guide</p>
+<ul class="refbullets">
+<li>Describes the Trainium device: NeuronCore(s) with a Tensor Engine, on-chip SRAM/VMEM buffers, HBM, and a network-on-chip interconnect.</li>
+<li>Execution is organized as independently sequenced <em>engine streams</em> (matrix/vector engines) rather than SIMT threads — the architecture that motivated the survey's &ldquo;thread → engine stream&rdquo; generalization of happens-before (§6.2).</li>
+<li>Synchronization between engines is compiler/SDK-managed (Neuron SDK, NKI); the kernel-visible contract is the stream semantics, not individual thread interleavings.</li>
+<li>Data movement is explicit and buffer-oriented (DMA between HBM, SRAM, and VMEM), which maps cleanly onto the happens-before events used by the verified GPU kernels.</li>
+<li>In the transfer scorecard, Trainium rates medium-transfer: the concurrency model transfers, but the work shifts to identifying which synchronizations the compiler guarantees.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> Four architecture diagrams are embedded below (device block diagram, memory hierarchy, NeuronCore, Tensor Engine): <img class="reffig-img" src="{{FIG:trainium_device}}" alt="Trainium device block diagram" loading="lazy"> <img class="reffig-img" src="{{FIG:trainium_memory}}" alt="Trainium memory hierarchy" loading="lazy"> <img class="reffig-img" src="{{FIG:trainium_neuroncore}}" alt="NeuronCore diagram" loading="lazy"> <img class="reffig-img" src="{{FIG:trainium_tensor_engine}}" alt="Tensor Engine diagram" loading="lazy"></p>

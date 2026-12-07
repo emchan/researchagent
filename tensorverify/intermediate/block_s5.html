@@ -1,0 +1,23 @@
+<div class="infographic">
+  <div class="ig-title">Section 5 infographic — the composition chain (click each factor)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s5model">① Model<span class="ig-sub">machine-checked</span></button>
+    <span class="ig-arrow">×</span>
+    <button class="ig-node" data-detail="s5lower">② Lowering<span class="ig-sub">trusted</span></button>
+    <span class="ig-arrow">×</span>
+    <button class="ig-node" data-detail="s5silicon">③ Silicon<span class="ig-sub">trusted</span></button>
+    <span class="ig-arrow">=</span>
+    <button class="ig-node" data-detail="s5guarantee">Overall guarantee<span class="ig-sub">only as strong as the weakest factor</span></button>
+  </div>
+  <div id="s5model" class="ig-detail"><b>① The model — the only machine-checked factor.</b> The PTX weak-memory semantics, the happens-before discipline, and the tensor-level spec are formalized in Lean 4 and proved. Verifying at PTX is correct <em>with respect to the PTX contract</em>: every theorem is a theorem about the model, no more and no less.</div>
+  <div id="s5lower" class="ig-detail"><b>② The lowering — trusted, not proved.</b> ptxas (PTX→SASS) and every other backend lowering is an unproved translation. PTX specifies <em>what</em> must hold, not <em>how</em>; a lowering is free to choose any implementation that respects the contract. cuda-oxide names this step explicitly as trusted; Meta's lean_kernel_verify calibrates TMA rules against real Blackwell hardware per ptxas version rather than proving them.</div>
+  <div id="s5silicon" class="ig-detail"><b>③ The silicon — trusted.</b> Actual scheduling, cache behavior, tensor-core accumulation order, and reset/power state are properties of physical hardware. No system in this survey proves anything about them; all rely on the vendor contract to carry the guarantee down.</div>
+  <div id="s5guarantee" class="ig-detail"><b>The five concrete gaps at the PTX layer (§5.2).</b> (1) Tensor-core accumulation order is underspecified — the hardware may reorder reductions within tolerance semantics. (2) The full weak-memory model is not formalized by all tools (some assume more than PTX promises, or less). (3) Asynchronous-engine completion (TMA, cp.async, commit groups) has completion semantics that are easy to over-trust. (4) Undefined behavior in the PTX contract means &ldquo;anything may happen&rdquo; once crossed. (5) Scheduling assumptions (warp liveness, forward progress) are architectural, not logical. A cross-hardware proof must re-derive each of these for the new contract rather than inherit the PTX answers.</div>
+</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 5</h4>
+  <ul>
+    <li>Verifying at PTX is correct <em>with respect to the PTX contract</em> and is the right abstraction boundary within NVIDIA — it is stable, documented, and has a formally analyzed memory model.</li>
+    <li>But the guarantee composes as <b>model × lowering × silicon</b>, and only the model is machine-checked; calling a PTX-level proof &ldquo;a proof about the kernel&rdquo; silently imports two trusted factors.</li>
+    <li>Five concrete gaps (accumulation order, weak-memory completeness, async-engine completion, UB, scheduling assumptions) mark exactly where a different hardware's contract will diverge — each must be re-derived per target.</li></ul>
+</div>

@@ -1,0 +1,142 @@
+<h3 id="ref-36">Process-Driven Autoformalization in Lean 4 (FormL4)</h3>
+<p class="refmeta"><strong>Title:</strong> Process-Driven Autoformalization in Lean 4 · <strong>Authors:</strong> Jianqiao Lu, Yingjia Wan, Zhengying Liu, Yinya Huang, Jing Xiong, Chengwu Liu, Jianhao Shen, Hui Jin, Jipeng Zhang, Haiming Wang, Zhicheng Yang, Jing Tang, Zhijiang Guo · <strong>Institution:</strong> The University of Hong Kong; Huawei Noah's Ark Lab; University of Cambridge; City University of Hong Kong; Sun Yat-sen University; HKUST · <strong>Link:</strong> <a href="https://arxiv.org/html/2406.01940v1">https://arxiv.org/html/2406.01940v1</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Introduces FormL4 (Formalization for Lean 4), a benchmark evaluating LLM autoformalization of natural-language mathematics into Lean 4, covering questions, answers, formal statements, and proofs.</li>
+<li>Proposes a Process-Supervised Verifier (PSV) model that uses precise feedback from the Lean 4 compiler to improve autoformalization rather than relying only on outcome-level signals.</li>
+<li>Experiments show PSV improves autoformalization accuracy while needing less filtered training data; fine-tuning on data with detailed process information lets the model leverage that data more effectively.</li>
+<li>Relevant to LLM-driven verification of GPU/tensor kernels because it establishes that compiler-grade feedback loops (here, Lean elaboration errors) are the key training signal for turning informal specs into machine-checkable statements.</li>
+<li>Dataset and code released at github.com/rookie-joe/PDA; the paper spans 32 pages with 1 figure and 15 tables.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> <img class="reffig-img" src="{{FIG:forml4_overview}}" alt="FormL4 process-driven autoformalization pipeline overview" loading="lazy"> — pipeline overview of the process-driven autoformalization approach (token forml4_overview).</p>
+
+<h3 id="ref-37">Construction-Verification: A Benchmark for Applied Mathematics in Lean 4 (AMBER)</h3>
+<p class="refmeta"><strong>Title:</strong> Construction-Verification: A Benchmark for Applied Mathematics in Lean 4 · <strong>Authors:</strong> Bowen Yang, Yi Yuan, Chenyi Li, Ziyu Wang, Liangqi Li, Bo Zhang, Zhe Li, Zaiwen Wen · <strong>Institution:</strong> Peking University; Ant Digital Technologies, Ant Group · <strong>Link:</strong> <a href="https://arxiv.org/html/2602.01291v1">https://arxiv.org/html/2602.01291v1</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Introduces AMBER (Applied Mathematics BEnchmark for Reasoning), a Lean 4 benchmark spanning convex analysis, optimization, numerical algebra, and high-dimensional probability.</li>
+<li>Enforces a construction-verification workflow: the agent must first define an explicit solution (concrete value or executable algorithm) and then prove its correctness, unlike benchmarks that only verify declarative propositions.</li>
+<li>Beyond theorem proving, tasks include evaluation, algorithm design, and representation transformation — the constructive style closest to what kernel verification requires (synthesize a candidate, then certify it).</li>
+<li>Key finding: current models struggle with constructive tasks, and general-purpose reasoning models consistently outperform specialized theorem provers, attributed to "tactical overfitting" induced by proof-corpus fine-tuning.</li>
+<li>Suggests that for LLM-driven GPU/tensor kernel work, instruction-following versatility may matter more than prover-specific tuning when tasks demand synthesizing implementations, not just closing goals.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-38">How Powerful are LLMs in Generating Formal Program Specifications? (Coins)</h3>
+<p class="refmeta"><strong>Title:</strong> How Powerful are LLMs in Generating Formal Program Specifications? · <strong>Authors:</strong> Fanpeng Yang, Xing Li, Shuling Wang, Jie An, Zeyu Sun, Shenghua Feng, Wenhan Wang, Weiyi Wang, Naijun Zhan, Fanjiang Xu · <strong>Institution:</strong> Institute of Software, Chinese Academy of Sciences (ISCAS); University of the Chinese Academy of Sciences (UCAS); Peking University; Zhongguancun Lab · <strong>Link:</strong> <a href="https://arxiv.org/html/2608.13077v2">https://arxiv.org/html/2608.13077v2</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Introduces Coins, a Rocq-based evaluation framework that assesses LLM-generated program specifications by instantiating them on trusted test cases and generating concrete proof obligations.</li>
+<li>Designed around the asymmetry of formal reasoning: a successful proof is reliable evidence of specification quality, while a proof failure is inherently ambiguous — avoiding conflation of proof difficulty with spec quality.</li>
+<li>Conducts a large-scale study on HumanEval with curated human-written Rocq specifications; finds specification generation remains a formidable challenge and that verification complexity can obscure genuine differences in specification quality.</li>
+<li>Concludes that accurate specification evaluation, rather than model scaling alone, is central to measuring LLM capability for specification synthesis; test-case-based formal reasoning is a more faithful and discriminative measure of progress.</li>
+<li>Directly relevant to kernel work: tensor kernels need precise pre/post-conditions, and Coins' instantiate-and-prove methodology is a template for grading LLM-written kernel specifications independently of implementation difficulty.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-39">VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean</h3>
+<p class="refmeta"><strong>Title:</strong> VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean · <strong>Authors:</strong> Yutong Xin, Qiaochu Chen, Greg Durrett, Işil Dillig · <strong>Institution:</strong> The University of Texas at Austin; New York University · <strong>Link:</strong> <a href="https://arxiv.org/html/2602.18307v1">https://arxiv.org/html/2602.18307v1</a> · <strong>Type:</strong> paper</p>
+<ul class="refbullets">
+<li>Benchmark of 500 Lean 4 proof obligations drawn from open-source formal-methods developments, packaged to preserve realistic repository context and cross-file dependencies (COLM 2026).</li>
+<li>Motivated by the observation that most LLM proof-automation benchmarks come from the Mathlib mathematics ecosystem, whereas software-verification proofs live in definition-rich codebases with substantial project-specific libraries.</li>
+<li>Finding 1: provers tuned for Mathlib-style mathematics transfer poorly to this repository-centric setting.</li>
+<li>Finding 2: success correlates strongly with transitive repository dependence — tasks whose proofs draw on large multi-hop dependency closures are less likely to be solved; Finding 3: curated dependency-closure context outperforms exposing the full repository but still leaves large headroom.</li>
+<li>Benchmark and evaluation suite released at github.com/utopia-group/VeriSoftBench; the dependency-closure result implies LLM kernel verifiers must manage context selection across large tensor-library codebases, not just single files.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-40">Lean4Code — Lean 4 Code Editor</h3>
+<p class="refmeta"><strong>Title:</strong> Lean4Code: a VSCodium-based Lean-native code editor · <strong>Authors:</strong> lean-dojo organization (contact listed as adkisson@wustl.edu) · <strong>Institution:</strong> lean-dojo / Washington University in St. Louis (per README contact) · <strong>Link:</strong> <a href="https://github.com/lean-dojo/lean4code">https://github.com/lean-dojo/lean4code</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Official build repo and releases for Lean4Code, a VSCodium-based code editor purpose-built for Lean 4 development across all three major operating systems.</li>
+<li>Created by the LeanDojo team to minimize the barrier to entry for getting started with Lean and the LeanDojo tooling, providing "a truly intuitive Lean experience."</li>
+<li>Built-in features: the VS Code Lean 4 extension downloaded and built in, automatic download and integration of LeanCopilot, and a one-click LeanDojo tracing experience.</li>
+<li>Ships an integrated agentic AI assistant, positioning the editor itself as a delivery vehicle for LLM-assisted proving rather than a plain text editor.</li>
+<li>Modest traction (19 stars per GitHub API at time of writing), but notable as the editor layer of the LeanDojo ecosystem that many LLM theorem-proving pipelines depend on.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-41">LeanDojo — AI-Assisted Theorem Proving in Lean</h3>
+<p class="refmeta"><strong>Title:</strong> LeanDojo: AI-Assisted Theorem Proving in Lean (project site) · <strong>Authors:</strong> Kaiyu Yang, Aidan Swope, Alex Gu, Rahul Chalamala, Peiyang Song, Shixing Yu, Saad Godil, Ryan Prenger, Anima Anandkumar (original LeanDojo paper) · <strong>Institution:</strong> Caltech; NVIDIA; MIT; UC Santa Barbara; UT Austin · <strong>Link:</strong> <a href="https://leandojo.org/leandojo.html">https://leandojo.org/leandojo.html</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Project site for LeanDojo, described as foundational infrastructure bridging Python-based machine learning and the Lean prover environment; the original LeanDojo library is now deprecated in favor of LeanDojo-v2.</li>
+<li>Original paper published at NeurIPS 2023: extracts proofs from Lean into training datasets (ASTs, file dependencies, proof states, tactics, premise annotations) and lets trained models interact with Lean's proof environment.</li>
+<li>Introduces ReProver, an encoder-decoder model that, given a proof state, retrieves premises from the math library and generates the next tactic — retrieval-augmented theorem proving.</li>
+<li>The site indexes the whole LeanDojo family: LeanAgent, LeanCopilot, LeanProgress, LeanIDE, TorchLean, FloatLib, LeanPDE, BRIDGE, ITPEval, and QuantumLean-Bench.</li>
+<li>Relevant to LLM-driven kernel verification because LeanDojo's data-extraction and prover-interaction layer is the standard substrate on which many Lean 4 proof-automation agents (including those targeting verified code) are built.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-42">LeanDojo-v2 — End-to-End Framework for AI-Assisted Lean 4 Theorem Provers</h3>
+<p class="refmeta"><strong>Title:</strong> LeanDojo-v2: An end-to-end framework for training, evaluating, and deploying AI-assisted theorem provers for Lean 4 · <strong>Authors:</strong> Ryan Hsiang, William Adkisson, Robert Joseph George, Anima Anandkumar (per project site) · <strong>Institution:</strong> National Taiwan University; Washington University in St. Louis; California Institute of Technology · <strong>Link:</strong> <a href="https://github.com/lean-dojo/LeanDojo-v2">https://github.com/lean-dojo/LeanDojo-v2</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>End-to-end framework combining repository tracing, lifelong dataset management, retrieval-augmented agents, Hugging Face fine-tuning, and external inference APIs into one toolkit (166 stars; Python; homepage leandojo.org).</li>
+<li>Repository tracing automatically clones Lean repositories (GitHub or local) and instruments them to extract theorem information, proof states, and structured training data.</li>
+<li>Lifelong dataset management keeps repositories sorted by difficulty and appends new theorems without full retracing; supports HFAgent (local SFT/GRPO fine-tuning), ExternalAgent (HF Inference API), and LeanAgent (lifelong retrieval-augmented learning).</li>
+<li>Training options include SFTTrainer with LoRA support, GRPOTrainer for reinforcement learning, and RetrievalTrainer for dense premise selection; supports both whole-proof generation and sequential tactic-level proof search via Pantograph, plus LeanProgress step-prediction integration.</li>
+<li>Presented at NeurIPS Mathematical Reasoning and AI 2025; for kernel verification, it is the current open infrastructure for training prover agents that could be pointed at tensor-kernel proof obligations.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-43">Leanstral — Mistral AI's Open-Source Foundation for Trustworthy Vibe-Coding</h3>
+<p class="refmeta"><strong>Title:</strong> Leanstral: Open-Source foundation for trustworthy vibe-coding · <strong>Authors:</strong> Mistral AI (announced by Mistral) · <strong>Institution:</strong> Mistral AI · <strong>Link:</strong> <a href="https://mistral.ai/news/leanstral/">https://mistral.ai/news/leanstral/</a> · <strong>Type:</strong> blog</p>
+<ul class="refbullets">
+<li>Released March 16, 2026: Leanstral is described as the first open-source code agent designed specifically for Lean 4, targeting high-stakes domains from frontier research mathematics to mission-critical software where human review is the bottleneck.</li>
+<li>Highly sparse architecture with 6B active parameters (Leanstral-120B-A6B), trained for operating in realistic formal repositories; weights released under Apache 2.0, available in Mistral vibe's agent mode and via a free API endpoint.</li>
+<li>Introduced FLTEval, an evaluation suite that scores models on completing all formal proofs and correctly defining new concepts in PRs to the Fermat's Last Theorem (FLT) project, moving beyond isolated competition-math problems.</li>
+<li>On FLTEval, Leanstral beats much larger open models (GLM5-744B-A40B ~16.6, Kimi-K2.5-1T-A32B ~20.1; Qwen3.5-397B-A17B needs 4 passes for 25.4) — Leanstral reaches 26.3 at pass@2 and 31.9 at pass@16.</li>
+<li>Cost story: Leanstral pass@2 scores 26.3 for $36 versus Sonnet 4.6's 23.7 for $549 and Opus 4.6's 39.6 for $1,650; specifically trained to work with lean-lsp-mcp, illustrating MCP-based tool integration for provers.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-44">Anthropic formal-math — Machine-Checked Lean 4 Formalizations</h3>
+<p class="refmeta"><strong>Title:</strong> anthropics/formal-math — Machine-checked Lean 4 formalizations published by Anthropic · <strong>Authors:</strong> Anthropic (project contributors include Claude, per README) · <strong>Institution:</strong> Anthropic · <strong>Link:</strong> <a href="https://github.com/anthropics/formal-math">https://github.com/anthropics/formal-math</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Collection of machine-checked Lean 4 formalizations published by Anthropic; ~2,037 stars per GitHub API at time of writing, language Lean, last updated December 2026.</li>
+<li>Each subdirectory is a self-contained Lake project with its own toolchain pin, README, and build instructions, following the Palomar submission template (Challenge.lean / Solution.lean / comparator.json / formalization.yaml) and submitted to the Palomar registry.</li>
+<li>Notable entries include zeta23 (majority of Riemann zeta zeros simple and on the critical line), 3sum-apsp (3SUM in O(n^1.9992), (min,+)-product and APSP bounds), eth (a refutation of the Exponential Time Hypothesis), vp-vnp (VP ≠ VNP for circuits), and lattices.</li>
+<li>Several projects are explicitly attributed to Claude as author in the README, making this a concrete artifact of LLM-produced research mathematics that has been mechanically checked.</li>
+<li>Relevance: provides packaging conventions (pinned toolchains, comparator files) that kernel-verification projects could reuse to publish and diff AI-generated proofs at scale.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-45">OpenAI Math — Mathematical Manuscripts and Lean Proof Artifacts</h3>
+<p class="refmeta"><strong>Title:</strong> openai/math — Mathematical manuscripts and supporting proof artifacts · <strong>Authors:</strong> An unnamed internal OpenAI model (per README); OpenAI · <strong>Institution:</strong> OpenAI · <strong>Link:</strong> <a href="https://github.com/openai/math">https://github.com/openai/math</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Repository of mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model; ~18,955 stars per GitHub API at time of writing, language Lean.</li>
+<li>Created because OpenAI expanded evaluations of open research problems after saturating existing mathematical benchmarks; some outputs build on earlier model-produced results.</li>
+<li>Current catalogue: 736 manuscripts organized into 376 families, each family grouping related papers (principal result, companion arguments, consequences, alternative proofs) and classified by mathematical discipline, with a manuscript map in CONTENTS.md.</li>
+<li>Results are at different stages of verification — not all have accompanying Lean formalizations — and OpenAI describes them as "raw research data, rather than polished academic papers," deferring to the math community on credit and precedence.</li>
+<li>For this survey it is the largest public artifact of LLM-driven mathematical output, useful as a baseline for what unaided LLM research produces versus what verified kernel work demands.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-46">"If it compiles, it is correct (almost)" — LambdaClass Lean 4 for ZK</h3>
+<p class="refmeta"><strong>Title:</strong> If it compiles, it is correct (almost): an introduction to Lean 4 for ZK systems and engineering · <strong>Authors:</strong> LambdaClass (blog post) · <strong>Institution:</strong> LambdaClass · <strong>Link:</strong> <a href="https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/">https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/</a> · <strong>Type:</strong> blog</p>
+<ul class="refbullets">
+<li>Published January 29, 2026 (19-minute read) by LambdaClass, part of their effort to bring formal methods into production systems, including formalizing the kernel of Concrete, their systems programming language, in Lean 4.</li>
+<li>Pedagogical arc: Lean 4 as both a functional language and interactive theorem prover; type theory vs. naive set theory; the typing judgment t : T; Curry-Howard isomorphism and its consequences for program correctness.</li>
+<li>Argues that "tests tell you what didn't fail; proofs tell you what can't fail," motivated by ZK stakes where a single bug can compromise billions of dollars, and by audits being human and incomplete.</li>
+<li>Includes a practical example: formally verifying an addition constraint common in ZK systems, with setup, proof walkthrough, and concrete examples; also covers certified code extraction (specs proven, then compiled to efficient C).</li>
+<li>Useful background for engineers transitioning to verified tensor/GPU kernel work: it demonstrates the exact compile-and-extract workflow that kernel verification projects (e.g., Lean-based PTX verifiers) build on.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-47">Bend 2 — A Fast Language That Blocks AI Mistakes via Proof</h3>
+<p class="refmeta"><strong>Title:</strong> Bend 2: a fast language that blocks AI mistakes via proof · <strong>Authors:</strong> bendlang organization (individual authors not stated in source) · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/bendlang/bend">https://github.com/bendlang/bend</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Positions itself for a "post-AGI economy" where humans stop writing code and instead communicate intent to AIs in an ambiguity-free language: precise "laws," mechanically checked proofs, and a fast compiler.</li>
+<li>Performance targets: as fast as C on CPU and as fast as CUDA on GPU; README claims single-core speed rivaling hand-written C and scaling to 1000s of cores, with the entire language running on GPU with full memory unification.</li>
+<li>Proof-checking claim: the compiler "checks, in under a second, files that other projects would take minutes," with README benchmark GIFs comparing Bend vs. Isabelle, Agda, Lean, and Rocq.</li>
+<li>Parallelism is automatic — "no threads, no locks, no kernels to write": splitting work spreads calls across every core (demo splits pow2(20) over 4,096 GPU cores and folds back); topics include cuda, gpu, metal, dependent-types.</li>
+<li>Strong traction (~26,210 stars, TypeScript-based toolchain, homepage bend-lang.com); relevant as an alternative route to trustworthy AI-generated code: language-level linearity/purity blocking mistakes rather than post-hoc proof agents.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>
+
+<h3 id="ref-48">Clara — Project Management for Teams That Work with Coding Agents</h3>
+<p class="refmeta"><strong>Title:</strong> Clara: project management for software teams that work with coding agents · <strong>Authors:</strong> sherwinvishesh (individual contributors not stated in source) · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/sherwinvishesh/clara">https://github.com/sherwinvishesh/clara</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>"Jira tracks work. Clara ships it." — guardrails and memory for AI-written code, living in your repo; ~961 stars, TypeScript, Apache-2.0, npm package clara-ipm, Node 22+.</li>
+<li>The board is a folder of Markdown files in the repository — no server, no database, no account; humans use a CLI or web board, agents use the same board over MCP (19 tools per README badge).</li>
+<li>Agents claim tickets, work in their own git worktrees, and hand work in for review; around the board sits a "second brain": a project wiki that agents keep, linked to every ticket, document, and code file they name.</li>
+<li>Topics include agile, ai-agents, claude-code, codex, coding-agents, kanban, model-context-protocol, and git-worktree — i.e., it is orchestration infrastructure for mixed human/agent engineering teams.</li>
+<li>Included here because LLM-driven formal verification at scale is a coordination problem: verified-kernel projects will need agent-facing task management (ticket claims, review handoff) of exactly this kind.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; see link.</p>

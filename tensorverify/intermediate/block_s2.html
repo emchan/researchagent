@@ -1,0 +1,23 @@
+<div class="infographic">
+  <div class="ig-title">Section 2 infographic — instruction families at a glance (click a family)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s2nv">NVIDIA PTX / SASS<span class="ig-sub">reference case</span></button>
+    <button class="ig-node" data-detail="s2amd">AMD CDNA 3 / 5<span class="ig-sub">MI300X · MI455X</span></button>
+    <button class="ig-node" data-detail="s2syst">TPU · Trainium<span class="ig-sub">engine streams</span></button>
+    <button class="ig-node" data-detail="s2intel">Intel vISA · AMX<span class="ig-sub">virtual ISA + tiles</span></button>
+    <button class="ig-node" data-detail="s2arm">Arm SME<span class="ig-sub">streaming SVE</span></button>
+  </div>
+  <div id="s2nv" class="ig-detail"><b>NVIDIA PTX.</b> A stable <em>virtual</em> ISA with a documented weak-memory model (scoped operations, .relaxed/.acquire/.release/.sc semantics, fence.sc). Tensor-core ops (wgmma, tcgen05.mma, TMEM) are asynchronous and completion-tracked through commit groups — the source of the accumulation-order gap analyzed in <a href="#s5">Section 5</a>. SASS is undocumented per-architecture; PTX→SASS lowering is a trusted, unproved step.</div>
+  <div id="s2amd" class="ig-detail"><b>AMD CDNA.</b> CDNA&nbsp;3 (MI300X): wavefronts of 64, LDS as shared memory, V_MFMA matrix-FMA with explicit documented shapes accumulating into AGPRs. Unlike PTX's async wgmma/tcgen05, MFMA instructions are <em>synchronous vector instructions</em> — their semantics (including accumulation order within one instruction) are part of the documented ISA, making them easier to model. CDNA&nbsp;5 (MI455X) adds block-scaled FP8/FP6/FP4 formats and newer async copy paths.</div>
+  <div id="s2syst" class="ig-detail"><b>TPU &amp; Trainium.</b> Systolic arrays replace the thread model with <em>engine streams</em>: independently sequenced data-path engines (e.g., Trainium's matrix/vector engines) coordinated by compiler-managed barriers and a network-on-chip. Verification shifts toward the compiler (XLA for TPU; NKI/Mojo-frontends for Trainium); the array itself is largely opaque at kernel level, so happens-before generalizes &ldquo;thread&rdquo; → &ldquo;engine stream&rdquo; rather than disappearing.</div>
+  <div id="s2intel" class="ig-detail"><b>Intel vISA &amp; AMX.</b> vISA is Intel's documented <em>virtual</em> ISA for graphics hardware (instruction classes documented in the intel-graphics-compiler repo) — structurally the closest analogue to PTX among non-NVIDIA targets. Xeon AMX adds tile registers (TM0–TM7) with tile configuration, zeroing, load/store, and tile matrix-multiply-accumulate instructions (BF16 and INT8 datapaths); because AMX tile ops are single-threaded per core, the concurrency problem collapses to ordinary thread-level coherence.</div>
+  <div id="s2arm" class="ig-detail"><b>Arm SME.</b> Streaming SVE mode: the ZA outer storage holds the matrix accumulator while SVCR controls streaming mode; outer-product instructions accumulate into ZA. Like AMX, SME's matrix extension is single-threaded per PE, so data exclusivity and coherence reduce to standard SMP concerns rather than warp-specialized races.</div>
+</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 2</h4>
+  <ul>
+    <li>PTX is the only target here with a <em>formally analyzed</em> weak-memory model (Lustig et al., ASPLOS &rsquo;19) — that is what makes it the reference case for the whole survey.</li>
+    <li>Instruction categories (data movement, compute, synchronization, exclusivity) are present in every family, but their <em>contract quality</em> varies: documented shapes (CDNA MFMA) are easier to model than asynchronous commit-group-tracked tensor ops (PTX wgmma/tcgen05).</li>
+    <li>The README's required ISA comparison is <a href="#s2">Table 1</a> above; the transfer consequences are scored per target in <a href="#s6">Table 3</a>.</li>
+  </ul>
+</div>

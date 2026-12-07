@@ -1,0 +1,164 @@
+<h3 id="ref-21">NoCompiler (Not Only Compiler)</h3>
+<p class="refmeta"><strong>Title:</strong> NoCompiler: a typed assembly framework for machine-code generation, optimization, and formal verification in Lean 4 · <strong>Authors:</strong> not stated in source (h5i-dev project) · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/h5i-dev/NoCompiler">https://github.com/h5i-dev/NoCompiler</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Typed assembly framework: assembly annotated with function signatures, memory permissions, and loop invariants as <code>#: </code> comments that any assembler still accepts; the CLI auto-generates typed RV64 assembly from supported Rust and C/C++ functions.</li>
+<li>Two proof modes, both with checker soundness proved in Lean 4 against formal machine semantics: memory safety (arithmetic constraints plus memory capabilities) and functional equivalence (relational reasoning over machine-code transformations).</li>
+<li>Minimal trusted computing base: only the Lean kernel, formal machine semantics, contract semantics, and user-assumed contracts are trusted; compilers, assemblers, tactics, and proof authors are not. AArch64 semantics is based on Google DeepMind's formal AArch64 model; RISC-V semantics is tested against LLVM, QEMU, and Sail but not proved equivalent to Sail.</li>
+<li>Benchmarks: memory safety verified on 23 of 29 musl 1.2.5 functions (RV64) and 20 of 29 (AArch64) without modifying the original instructions; AI-driven rewrites cut estimated cycles by up to 62% versus Clang -O3, with each rewrite proved equivalent in Lean 4.</li>
+<li>132 stars, Apache-2.0, Rust plus Lean, site nocompiler.dev; two work-in-progress papers cover memory safety and equivalence/AI-driven binary optimization. Directly relevant to the PTX-vs-SASS question: it verifies at the machine-code layer, independent of which compiler produced the bytes.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> the README embeds two animated benchmark GIFs (musl memory-safety verification; AI-optimized cycle counts vs. Clang -O3), and the project site shows a vision diagram of prompts and compiler output converging into Lean-verified machine code plus before/after typed RV64 listings.</p>
+
+<h3 id="ref-22">Nagini</h3>
+<p class="refmeta"><strong>Title:</strong> Nagini: a static verifier for Python 3 (tool paper: "Nagini: A Static Verifier for Python", CAV 2018) · <strong>Authors:</strong> Marco Eilers (developer); tool paper by Marco Eilers and Peter Müller · <strong>Institution:</strong> ETH Zurich, Programming Methodology Group · <strong>Link:</strong> <a href="https://github.com/marcoeilers/nagini">https://github.com/marcoeilers/nagini</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Automatic static verifier for statically typed Python 3, built on the Viper verification infrastructure, with two backends: Silicon (symbolic execution) and Carbon (verification-condition generation via Boogie), discharging obligations with Z3.</li>
+<li>Permission-based specification language (documented in the repo wiki) covering memory safety, functional correctness, termination, and information-flow security: non-interference is checked via product programs constructed at the Viper intermediate-language level (CAV 2021 paper).</li>
+<li>Developed at the Programming Methodology Group at ETH Zurich; the encoding is described in detail in Marco Eilers's 2022 PhD thesis, and modular reasoning about object relations was added in a 2026 paper with Peter Müller.</li>
+<li>Ships an MCP server (verify_file, verify_method, verify_snippet tools) and a VS Code plugin; widely used as a verification backend in LLM research, including SWE-Proof, Google's VeriGuard, VeriCodeBench, and JetBrains' LLM specification-inference benchmarks.</li>
+<li>317 stars, MPL-2.0, Python, active development (1,696 commits). Relevance: a mature auto-active verification pipeline whose ownership/permission model maps directly onto data-exclusivity questions (which thread may access which memory) in kernel verification.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>
+
+<h3 id="ref-23">Kani Rust Verifier</h3>
+<p class="refmeta"><strong>Title:</strong> The Kani Rust Verifier: a bit-precise model checker for Rust · <strong>Authors:</strong> Amazon Web Services team (Amazon Science publication lists Remi Delmas, Zyad Hassan, Qinheping Hu, Rahul Kumar, Felipe Monteiro, Thanh Nguyen, Adrian Palacios, Celina Val, Michael Tautschnig, Justus Adam, Daniel Schwartz-Narbonne, Carolyn Zech) · <strong>Institution:</strong> Amazon Web Services (model-checking GitHub org) · <strong>Link:</strong> <a href="https://model-checking.github.io/kani/">https://model-checking.github.io/kani/</a> · <strong>Type:</strong> docs</p>
+<ul class="refbullets">
+<li>Open-source bounded model checker for Rust: proof harnesses are compiled from Rust's Mid-level Intermediate Representation (MIR) into CBMC's bit-precise engine, automatically checking undefined behavior, panics, arithmetic overflows, and user assertions with no annotation required for the safety class.</li>
+<li>Harnesses are test-like: <code>kani::any()</code> introduces symbolic inputs, and Kani either proves the property for all inputs below a bound or returns a concrete counterexample; monthly releases stay synchronized with recent nightly Rust.</li>
+<li>Developed and funded by AWS; used internally on Firecracker (five rate-limiter bugs and one VirtIO bug found and fixed) and s2n-quic, and it anchors a crowd-sourced Rust standard-library verification campaign with over 16,000 harnesses verified per code change.</li>
+<li>Function contracts, loop contracts, quantifiers, and function stubbing extend bounded checking toward unbounded verification; concurrency support is limited, and the trust base includes rustc, CBMC, and the SMT solver — Kani is not a foundational proof artifact.</li>
+<li>About 3.8k stars, Rust, MIT/Apache-2.0. Relevance for GPU work: it demonstrates the harness-plus-bounded-checking pattern at scale, where the chosen bound plays the role tile sizes play when verifying kernel semantics.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>
+
+<h3 id="ref-24">Velvet</h3>
+<p class="refmeta"><strong>Title:</strong> Velvet: a multi-modal verifier for imperative programs in Lean · <strong>Authors:</strong> not stated in source (verse-lab) · <strong>Institution:</strong> not stated in source (verse-lab organization) · <strong>Link:</strong> <a href="https://github.com/verse-lab/velvet">https://github.com/verse-lab/velvet</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Dafny-style auto-active verifier for imperative programs embedded in the Lean proof assistant, seamlessly combining SMT-inspired proof automation with Lean's interactive proof mode in one unified environment.</li>
+<li>Programs are shallowly embedded in monads (<code>Id</code>, <code>Option</code>, <code>StateT</code>, <code>ExceptT</code> and stacks thereof), with ghost state erased from compiled code, angelic or demonic nondeterminism, and partial versus total correctness verified separately and then combined.</li>
+<li><code>#derive_tester_for</code> turns a contract into an executable checker that runs on concrete or randomly generated inputs ("testing before proving"); each proved method yields a <code>&lt;name&gt;.spec</code> Lean theorem that Velvet reuses at call sites and that users can exploit in handwritten proofs.</li>
+<li>Program specifications and proofs have access to Mathlib; the root package deliberately avoids a Mathlib dependency so it builds in minutes, while larger case studies live in a separate Lake package.</li>
+<li>147 stars, Apache-2.0, Lean; Quint's tool reference lists it as a research prototype published at CAV 2026. Part of the verse-lab ecosystem alongside Veil and Lentil, and a candidate substrate for verifying kernel-like imperative loops inside Lean.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>
+
+<h3 id="ref-25">Aristo</h3>
+<p class="refmeta"><strong>Title:</strong> Aristo: an SDK for verifiable intent · <strong>Authors:</strong> not stated in source (Aretta / aretta-ai) · <strong>Institution:</strong> Aretta (aretta-ai) · <strong>Link:</strong> <a href="https://github.com/aretta-ai/aristo">https://github.com/aretta-ai/aristo</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>SDK for "verifiable intent": a one-line claim is written as an <code>#[aristo::intent]</code> attribute above each Rust function; the SDK hashes the function body alongside the claim, classifies the verification status, and flags drift loudly when the two diverge.</li>
+<li>Per-claim verification tiers chosen by what the claim is worth: inspection, tests, formal proof (<code>verify = "full"</code>, currently limited to design partners via Aretta's backend), or an AI critic (<code>verify = "neural"</code>).</li>
+<li>Agent-first by design: official skills install into Claude Code, Cursor, Codex, OpenCode, and Antigravity; a git hook keeps the intent index in step, and coding agents write and verify intent as they code while humans judge each verdict.</li>
+<li>Alpha stage, MIT-licensed ("and it stays MIT"); Rust workspace of aristo, aristo-core, aristo-macros, and aristo-cli, with other-language SDKs planned to shell out to this CLI as the single source of truth.</li>
+<li>68 stars. Relevance: it makes intent a first-class, drift-checked artifact for agent-edited codebases — a lightweight, CI-friendly analogue of the contract checking that GPU kernel verification demands.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>
+
+<h3 id="ref-26">kern</h3>
+<p class="refmeta"><strong>Title:</strong> KERN: a zero-trust L0–L5 verification gateway for AI-generated code · <strong>Authors:</strong> not stated in source (newmathphys) · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/newmathphys/kern">https://github.com/newmathphys/kern</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Zero-trust verification gateway sitting between an AI coding agent and the repository: it replaces the boolean "tests passed" with four-valued Belnap B4 verdicts backed by an SMT solver, keeping the gate closed unless a claim is machine-checkable.</li>
+<li>Core written in Zig 0.17 with a native Z3 proof-DAG checker that re-checks solver certificates ("trusted: 0 | holes: 0"); the Belnap join preserves contradictory evidence as B (surfaced as HTTP 409 Conflict) instead of silently letting one policy win.</li>
+<li>Contracts live as inline comments (<code>@kern:requires</code>/<code>@kern:ensures</code>) extracted to SMT-LIB for Python, Zig, C, and Rust; QF_BV bit-vector theory catches i32/u64 overflow and division-by-zero that an unbounded integer model misses, and counterexamples are replayed by an independent concrete evaluator.</li>
+<li>Can-fail discipline: every check in its own suite is proven capable of failing (227 CHECK targets, 274 fault-injection cases); 147 Lean 4 theorems with 0 sorry; blind audits of curl, redis, and tigerbeetle reported 35 findings with 0 false accusations.</li>
+<li>16 stars, AGPL-3.0, with an MCP server exposing 9 tools and an in-browser WASM playground where sabotaging one byte of a Z3 certificate is rejected. Relevance: the zero-trust gate pattern and bit-vector overflow checking apply directly to fixed-point and integer tensor arithmetic.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> the README embeds three SVG diagrams: a hero image contrasting a passing pytest run with KERN blocking the same patch, <code>kern-architecture.svg</code>, and <code>kern-proof-flow.svg</code> (source AST to contract to Z3 lemma to verdict with CEGIS feedback).</p>
+
+<h3 id="ref-27">Leslie: TLA in Lean 4</h3>
+<p class="refmeta"><strong>Title:</strong> Leslie: TLA in Lean 4 — a shallow embedding of the Temporal Logic of Actions · <strong>Authors:</strong> not stated in source (GitHub user rupakm) · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/rupakm/leslie">https://github.com/rupakm/leslie</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Shallow embedding of the Temporal Logic of Actions in Lean 4, providing a framework for specifying and verifying concurrent and distributed systems with machine-checked proofs; built with Lake against Lean 4 v4.27.0.</li>
+<li>Offers Abadi–Lamport refinement mappings with stuttering and invariants, multi-action specifications (<code>ActionSpec</code>) with gated atomic actions, and CIVL-style layered refinement with mover types and Lipton reduction.</li>
+<li>Supports round-based distributed algorithms under the Heard-Of model with proof rules for round invariants, plus cutoff theorems that reduce verifying symmetric threshold protocols for all n to finite model checking (n ≤ K); random trace simulation tests invariants before formal verification.</li>
+<li>Example suite includes 2PC, single-decree Paxos (14 actions, 2 sorry), ticket lock, a KV store with three safety properties, flood-min, leader election, and OneThirdRule consensus — the last a fully machine-checked agreement proof for arbitrary n using a lock invariant and pigeonhole reasoning.</li>
+<li>20 stars, Apache-2.0, Lean; ported from the verse-lab Lentil implementation, which derives from the tchajed/coq-tla library. Relevance: TLA-style concurrency reasoning inside Lean is a direct template for specifying GPU thread interleaving and memory models.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link (the README contains an ASCII project-structure tree and example status tables).</p>
+
+<h3 id="ref-28">TLA+ (Wikipedia)</h3>
+<p class="refmeta"><strong>Title:</strong> TLA+ — Wikipedia background reference · <strong>Authors:</strong> Wikipedia contributors; TLA+ created by Leslie Lamport · <strong>Institution:</strong> not stated in source (encyclopedic reference) · <strong>Link:</strong> <a href="https://en.wikipedia.org/wiki/TLA%2B">https://en.wikipedia.org/wiki/TLA%2B</a> · <strong>Type:</strong> docs</p>
+<ul class="refbullets">
+<li>Background reference on Leslie Lamport's Temporal Logic of Actions: untyped state variables, a next-state relation, and temporal operators (always, eventually, leads-to) for describing transition systems.</li>
+<li>Documents the surrounding ecosystem: the TLC explicit-state model checker, the Apalache symbolic checker, the TLAPS prover, the PlusCal imperative front end, and the TLA+ Toolbox IDE.</li>
+<li>Records industrial adoption, notably at AWS (Newcombe et al., "Use of Formal Methods at Amazon Web Services", 2015) and other infrastructure companies running distributed services.</li>
+<li>Frames the central caveat that motivates this survey's second theme: a TLA+ model is a specification separate from the implementation, so the model-to-code gap must be bridged by other means.</li>
+<li>Serves as the canonical baseline against which Lean-embedded successors (Leslie, Veil, Hydro Lean) and their automation claims are compared in the entries that follow.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>
+
+<h3 id="ref-29">TLA+ to Lean 4 Rosetta Stone</h3>
+<p class="refmeta"><strong>Title:</strong> TLA+ ↔ Lean 4 Rosetta Stone (Prove It curriculum reference) · <strong>Authors:</strong> Indicogni LLC · <strong>Institution:</strong> Indicogni LLC · <strong>Link:</strong> <a href="https://indicogni.com/learn/prove-it/reference/tla-to-lean">https://indicogni.com/learn/prove-it/reference/tla-to-lean</a> · <strong>Type:</strong> docs</p>
+<ul class="refbullets">
+<li>Cross-reference mapping every core TLA+/PlusCal construct to its idiomatic zero-dependency Lean 4 counterpart (Core/Std, pinned to Lean v4.36.0), filterable by category: state and init, next and UNCHANGED, invariants, refinement, termination.</li>
+<li>Covers the full pipeline: <code>VARIABLES</code> to typed <code>structure</code>, Init predicates, Next-state relations with record-update syntax that keeps unmentioned fields unchanged, TLC bounded checking reproduced as pure-BFS <code>#guard</code> exploration, inductive invariants, refinement mappings with stuttering, and termination via <code>termination_by</code>.</li>
+<li>Each pattern is copyable into a Lean 4 environment; the page is part of Indicogni's "Prove It: Formally Verified Software in Lean 4" curriculum with 6 live labs and 4 capstones.</li>
+<li>Licensing is unusually open for curriculum material: code MIT, prose and SVG diagrams CC BY 4.0, zero cookies/analytics/tracking.</li>
+<li>Relevance: a practical bridge for engineers who think in Lamport state machines to carry that intuition into Lean proofs — the same bridge needed to specify GPU concurrency and memory behavior in a proof assistant.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No embedded figures; the page is organized as copyable side-by-side TLA+/Lean 4 pattern cards.</p>
+
+<h3 id="ref-30">Hydro Lean vs. TLA+ vs. Veil</h3>
+<p class="refmeta"><strong>Title:</strong> Hydro Lean, TLA+ and Veil — comparison page of the Hydro documentation · <strong>Authors:</strong> Hydro project (co-led by open-source developers from the Sky Computing Lab at UC Berkeley, Amazon Web Services, and various participating institutions) · <strong>Institution:</strong> UC Berkeley Sky Computing Lab / AWS / participating institutions · <strong>Link:</strong> <a href="https://hydro.run/docs/hydro-lean/using/comparison/">https://hydro.run/docs/hydro-lean/using/comparison/</a> · <strong>Type:</strong> docs</p>
+<ul class="refbullets">
+<li>Compares three verification stacks on one protocol (a voting quorum with a coordinator collecting votes until minYes yes votes arrive): TLA+ checked with TLC, a Veil 2.0 module, and Hydro Lean; every tool output quoted is from a real run.</li>
+<li>Central distinction: TLA+ and Veil verify a model — a transition system over global state whose correspondence to the implementation is kept by hand — while Hydro Lean verifies the program that runs, proving its contract at a denotational semantics and carrying it to byte-level process traces.</li>
+<li>Network nondeterminism is handled three ways: message variables in TLA+, relations updated by actions in Veil, and types in Hydro Lean (orderless streams plus an explicit batch decision), so interleaving reasoning is done once in a generated coupling theorem rather than per invariant.</li>
+<li>Quantified costs: TLC explores 104,976 distinct states in about one second for a small instance; Veil discharges 45 SMT obligations in seconds with counterexamples-to-induction guiding invariant search; Hydro Lean needs roughly 155 lines of hand-written proof but covers arbitrary sizes and data the decidable fragment abstracts away.</li>
+<li>Liveness differs as well: TLA+ uses weak fairness and leads-to, Veil checks temporal properties over finite instances, while Hydro Lean's liveness support is an early experiment covering only the <code>collect_quorum</code> stage. Relevance: a rare side-by-side cost/automation comparison for choosing where to specify concurrency and memory behavior.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No embedded figures; the page is built around paired code listings and a final costs-and-automation comparison table.</p>
+
+<h3 id="ref-31">The internet discovers TLA+. Now what?</h3>
+<p class="refmeta"><strong>Title:</strong> The internet discovers TLA+. Now what? · <strong>Authors:</strong> Anna Mészáros, Szilvia Ujváry, Kseniia Strelbytska, Balázs Szilágyi, Ferenc Huszár · <strong>Institution:</strong> Reasonable · <strong>Link:</strong> <a href="https://reasonable.io/blog/tla-tutorial/">https://reasonable.io/blog/tla-tutorial/</a> · <strong>Type:</strong> tutorial</p>
+<ul class="refbullets">
+<li>Blog tutorial (September 25, 2026) prompted by Boris Cherny's viral TLA+ tweet, in which he used Opus 5.5 to model parts of the Claude Agent SDK in TLA+ and Lean, sparking broad interest in formal models for agentic coding.</li>
+<li>Explains TLA+ transition systems, safety versus liveness, and fairness assumptions (WF/SF) through an interactive five-level leader-election playground: 38 states for three computers, and a six-step counterexample trace when a rule is broken.</li>
+<li>Catalogs what TLA+ alone cannot do: TLC only explores finite instances, the model is not the implementation, and linear temporal logic cannot express branching-time or strategic properties (contrasting CTL and ATL, relevant to multi-agent systems).</li>
+<li>Surveys routes into modern provers: Lean (interactive), Verus (auto-active, specs beside Rust), and Veil (Lean-based state-machine framework; credited with verifying a sync engine and fixing 17 bugs, liveness still future work).</li>
+<li>Reports Reasonable's pipeline: a TLA+-to-Verus transpiler, a prover–reviewer loop with an anti-cheat gatekeeper, and 16,459 real TLA+ specification/property pairs turned into 3,000+ machine-checked Verus proofs plus a 40-task evaluation set.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> the post embeds an interactive five-level TLA+ leader-election playground (hand-stepped state machine with model-checker counterexample traces) alongside banner imagery.</p>
+
+<h3 id="ref-32">Fizzbee</h3>
+<p class="refmeta"><strong>Title:</strong> Fizzbee: a formal specification language and model checker for distributed systems · <strong>Authors:</strong> not stated in source (fizzbee-io) · <strong>Institution:</strong> not stated in source (fizzbee-io) · <strong>Link:</strong> <a href="https://github.com/fizzbee-io/fizzbee">https://github.com/fizzbee-io/fizzbee</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Formal methods language and model checker designed for developers of distributed systems, microservices, and cloud applications, billed as the "easiest-ever formal methods language".</li>
+<li>Specifications use a Starlark-like Python-subset syntax; the built-in explicit-state model checker models crashes and interleavings for the user, and the tool can also estimate performance and reliability probabilistically.</li>
+<li>Ships a pattern library and tutorials for two-phase commit, saga, and leader election, plus model-based testing (MBT) that generates Go adapter code connecting real code to the checked specification.</li>
+<li>Provides four AI coding-assistant skills (<code>fizz-spec</code>, <code>fizz-check</code>, <code>fizz-debug</code>, <code>fizz-mbt</code>) for Claude Code, Cursor, Gemini CLI, and other Agent Skills-compatible tools, installable via <code>fizz install-skills</code>.</li>
+<li>389 stars, Apache-2.0, Go with a Bazel build, Docker images for linux/amd64 and linux/arm64, and an online playground; Quint's tool reference groups it with TLA+ and Quint as the approachable successors for practicing engineers.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>
+
+<h3 id="ref-33">Veil</h3>
+<p class="refmeta"><strong>Title:</strong> Veil: multi-modal verification of transition systems · <strong>Authors:</strong> not stated in source · <strong>Institution:</strong> not stated in source (verse-lab organization / Lean community) · <strong>Link:</strong> <a href="https://veil.dev/">https://veil.dev/</a> · <strong>Type:</strong> docs</p>
+<ul class="refbullets">
+<li>Foundational framework for specifying, model checking, and proving safety and liveness properties of state transition systems, built using Lean 4 and built with Verso; positioned in the tradition of Ivy with decidable-fragment automation.</li>
+<li>DSL for protocol models: modules, relations, actions with require guards, <code>safety</code>/<code>invariant</code>/<code>temporal</code> clauses, and weak-fairness temporal logic (𝒲ℱ, leads-to, eventually) over uninterpreted sorts.</li>
+<li>Capability set: concrete and symbolic model checking, random simulation, a counterexample-to-induction (CTI) generator for discovering inductive invariants, UPDR synthesis, SMT-backed push-button proofs with interactive Lean fallback, and symbolic trace queries (<code>sat trace</code>/<code>unsat trace</code>).</li>
+<li>Integrated IDE experience through the Veil Verifier VS Code extension (counterexample and trace panes in the Lean InfoView), a browser playground, and agent skills for translating existing TLA+ specifications.</li>
+<li>Apache-2.0; the Reasonable blog credits Veil with verifying a sync engine and fixing 17 bugs, and Hydro's comparison shows its SMT-backed invariant checker discharging 45 obligations in seconds for every instance at once.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> the homepage shows a sample Veil module (a Ring leader-election protocol) and a screenshot of the VS Code InfoView with counterexample-to-induction and satisfying-trace panes.</p>
+
+<h3 id="ref-34">A Reference of Formal Verification Tools</h3>
+<p class="refmeta"><strong>Title:</strong> A Reference of Formal Verification Tools · <strong>Authors:</strong> Quint / Informal Systems (curated team) · <strong>Institution:</strong> Informal Systems (Quint) · <strong>Link:</strong> <a href="https://quint.sh/guides/formal-verification-tools">https://quint.sh/guides/formal-verification-tools</a> · <strong>Type:</strong> docs</p>
+<ul class="refbullets">
+<li>Curated survey (last updated September 26, 2026) grouping verification tools by approach: model checkers (TLA+, Quint, PlusCal, FizzBee, P, Spin/Promela, Ivy, Veil, Alloy, PRISM), proof assistants (Rocq, Isabelle/HOL, Lean 4, Agda), verification-aware languages (Dafny, F*, Why3, Idris), and verifiers for existing code (Kani, Verus, Prusti, Creusot, Stateright, Frama-C, CBMC, Gobra, Nagini, SPARK, Certora).</li>
+<li>Includes a comparison table of what each tool expresses, how it checks, and the maturity of its AI tooling (official, community, or research), with per-tool links to MCP servers and agent skills.</li>
+<li>Status notes useful for dating the field: Velvet is listed as a research prototype published at CAV 2026, Aristo as alpha with formal-proof tiers limited to design partners, and Bend 2 and LemmaScript flagged as new and worth watching.</li>
+<li>Selection guidance: weigh whether the tool can express the properties and adversarial surface, balance cost against level of guarantee, and keep continuous guardrails (conformance testing, code generation) so verified behavior does not rot with each pull request.</li>
+<li>Caveat directly relevant to GPU work: most existing-code verifiers check one program at a time, so bugs arising from interactions between services or processes — often the costliest — remain out of reach of that approach.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No embedded figures; the page uses grouped tool cards and one large comparison table.</p>
+
+<h3 id="ref-35">Learning Formal Verification</h3>
+<p class="refmeta"><strong>Title:</strong> Learning Formal Verification — theorem proving with Lean and specifying systems with TLA+ · <strong>Authors:</strong> not stated in source (GitHub user unbalancedparentheses) · <strong>Institution:</strong> not stated in source · <strong>Link:</strong> <a href="https://github.com/unbalancedparentheses/learning_formal_verification">https://github.com/unbalancedparentheses/learning_formal_verification</a> · <strong>Type:</strong> repository</p>
+<ul class="refbullets">
+<li>Curated learning-path repository (single README, 2 commits, 0 stars at collection time) combining two tracks: theorem proving with Lean 4 and specifying systems with TLA+.</li>
+<li>Lean track: Theorem Proving in Lean 4, Functional Programming in Lean, Mathematics in Lean, the Natural Number Game, metaprogramming in Lean 4, Certified Programming with Dependent Types, the Lean 4 type-theory paper by Ullrich and de Moura, and LeanDojo.</li>
+<li>TLA+ track: Lamport's Specifying Systems and video lectures, Hillel Wayne's Learn TLA+ and Practical TLA+, the official examples repository, the Dr. TLA+ series, plus production case studies (Raft TLA+ specification, CockroachDB's parallel-commits blog, Elasticsearch formal models, and the AWS Newcombe et al. 2015 paper).</li>
+<li>Also lists verified distributed-systems papers (IronFleet, Verdi, Chapar) and adjacent prover resources (Software Foundations for Coq, Concrete Semantics for Isabelle/HOL, Blanchette's Hitchhiker's Guide to Logical Verification in Lean 4).</li>
+<li>Relevance: an onboarding map for engineers entering formal verification of concurrent systems, and a compact bibliography for the survey's education angle; author affiliation not stated in source.</li>
+</ul>
+<p class="reffig"><strong>Figures of interest:</strong> No figures; see link.</p>

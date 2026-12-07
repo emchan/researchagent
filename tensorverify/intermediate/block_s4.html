@@ -1,0 +1,26 @@
+<div class="infographic">
+  <div class="ig-title">Section 4 infographic — what each system establishes (click a system)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s4tl">TensorLean<span class="ig-sub">2,078 instances · 143 kernels</span></button>
+    <button class="ig-node" data-detail="s4tv">TxVerify<span class="ig-sub">compiled production kernels</span></button>
+    <button class="ig-node" data-detail="s4sw">SentryWard<span class="ig-sub">warp-specialized</span></button>
+    <button class="ig-node" data-detail="s4ox">cuda-oxide<span class="ig-sub">compile-time Rust proofs</span></button>
+    <button class="ig-node" data-detail="s4mp">MojoProof / LKV<span class="ig-sub">Mojo · Meta</span></button>
+  </div>
+  <div id="s4tl" class="ig-detail"><b>TensorLean.</b> 4 theorems (data-race freedom, termination, structural correctness, functional correctness within tolerance); 2,078 verification instances across 143 production kernels; 1,180 proved; <b>66 unique bugs</b> found, all reported upstream; proof-to-code ratio 0.1:1–0.5:1; fail-closed over a ~160-instruction PTX 9.5 fragment. The bug ledger is tabulated in <a href="#s4bugs">§4.4 below</a>.</div>
+  <div id="s4tv" class="ig-detail"><b>TxVerify.</b> Verifies <em>compiled</em> production GPU kernels at the PTX level (sm_100a; kernels from 9 to 9,206 PTX instructions); core/assumption split makes the trust model explicit; four properties per kernel (safety, progress, termination, result over the reals). Establishes that verification of real compiler output — not hand-written toy kernels — is practical.</div>
+  <div id="s4sw" class="ig-detail"><b>SentryWard.</b> Targets warp-specialized kernels (producer/consumer warp pipelines) that general-purpose SIMT verifiers mishandle; checks well-synchronization, race freedom via SMT over symbolic addresses, resource lifetimes, and optional equivalence against a PyTorch reference. Has found real synchronization bugs upstream.</div>
+  <div id="s4ox" class="ig-detail"><b>cuda-oxide (Nihal Pasham).</b> Rust <span class="mono">#[verify]</span> discharges GPU-kernel proof obligations to Lean 4 at compile time; proven bounds checks are erased before PTX generation, so verification need not cost performance — a 2.118 PFLOP/s verified BF16 GEMM on B200 within 0.01% of the unsafe kernel. The PTX→SASS lowering is explicitly named as trusted (unproved).</div>
+  <div id="s4mp" class="ig-detail"><b>MojoProof &amp; lean_kernel_verify.</b> MojoProof machine-checks properties of compiled Mojo kernels read from <span class="mono">mojo build</span> LLVM IR (schedule independence, matmul error bounds, layout laws) and has filed 37 issues on Mojo/MAX. Meta's lean_kernel_verify runs a PTX→KIR→Lean pipeline with <span class="mono">native_decide</span> and a P0/P1 spec suite (hangs, out-of-bounds, output coverage, mbarrier protocol, TMEM reuse), CPU-only and fail-closed.</div>
+</div>
+<h3 id="s4bugs">4.4 Bug &amp; issue ledger</h3>
+<p>Every bug and potential issue reported as found <em>by</em> formal verification in the surveyed work, with where it was found and assessed severity/likelihood. Rows marked (assessed) are severity/likelihood judgements made for this survey, not figures reported by the original sources.</p>
+<div id="bugtable-slot">{{BUGTABLE}}</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 4</h4>
+  <ul>
+    <li>Production-scale verification is real in 2026: 2,078 instances over 143 kernels with proof-to-code ratios of 0.1:1–0.5:1 — verification is no longer a research toy.</li>
+    <li>Verification finds bugs that testing misses: 66 unique bugs from TensorLean alone, all reported upstream; SentryWard and MojoProof have likewise filed real defects (37 on Mojo/MAX).</li>
+    <li>What is established is always relative to a contract: race-freedom, termination, and functional correctness <em>within floating-point tolerance</em> — and each system trusts a different part of the model × lowering × silicon chain.</li>
+  </ul>
+</div>
