@@ -1,0 +1,21 @@
+<div class="infographic">
+  <div class="ig-title">Section 1 infographic — the study in one picture (click a node)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s1q1">Q1 · Cross-hardware<span class="ig-sub">do the methods transfer?</span></button>
+    <button class="ig-node" data-detail="s1q2">Q2 · PTX vs. SASS<span class="ig-sub">is the abstraction too high?</span></button>
+    <button class="ig-node" data-detail="s1sys">Five systems, one architecture<span class="ig-sub">TensorLean · TxVerify · SentryWard · cuda-oxide · MojoProof</span></button>
+    <button class="ig-node" data-detail="s1scope">Scope<span class="ig-sub">7+ targets · 48 references</span></button>
+  </div>
+  <div id="s1q1" class="ig-detail"><b>Guiding question 1 — cross-hardware applicability.</b> Can the formal methods be applied to other hardware that mimics the same instruction set? Answer developed in <a href="#s6">Section 6</a>: yes, but conditionally — the method transfers to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order.</div>
+  <div id="s1q2" class="ig-detail"><b>Guiding question 2 — PTX vs. SASS.</b> How correct is it to verify at the PTX layer when PTX is lowered to SASS? Answer developed in <a href="#s5">Section 5</a>: correct <em>with respect to the PTX contract</em>, and the right boundary within NVIDIA — but the overall guarantee composes as model × lowering × silicon, and only the model is machine-checked.</div>
+  <div id="s1sys" class="ig-detail"><b>The 2026 wave converges on a common architecture.</b> TensorLean, TxVerify, SentryWard, cuda-oxide, and MojoProof all pair a vendor-stable virtual ISA with a mechanized semantics, a concurrency model (happens-before / push-pull / rely&ndash;guarantee), and a tensor-level specification layer. The differences are in <em>where</em> each draws its trust boundary, not in the overall shape.</div>
+  <div id="s1scope" class="ig-detail"><b>Scope of this survey.</b> Target hardware: NVIDIA PTX/SASS, AMD CDNA&nbsp;3/5 (MI300X, MI455X), Google TPU, AWS Trainium, Intel GPU (vISA), Intel Xeon AMX, Arm SME, and general systolic arrays. Focus areas: data movement, kernel fusion, GEMM semantics, coherence, data exclusivity, termination. 48 related-work references are summarized in <a href="#s9">Section 9</a>.</div>
+</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 1</h4>
+  <ul>
+    <li>The question has moved from &ldquo;can we verify a GPU kernel?&rdquo; to &ldquo;<em>at which layer, and against which contract?</em>&rdquo; — every system in this survey answers that question differently.</li>
+    <li>The five 2026 systems converge on one architecture (stable virtual ISA + mechanized semantics + concurrency model + tensor-level spec); they differ mainly in where they place the trust boundary.</li>
+    <li>The overall correctness guarantee composes as <b>model × lowering × silicon</b>; formal verification pins down only the first factor, which is why the two guiding questions matter.</li>
+  </ul>
+</div>

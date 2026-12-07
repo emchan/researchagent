@@ -1,0 +1,19 @@
+<div class="infographic">
+  <div class="ig-title">Section 7 infographic — what translates, what does not (click a side)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s7yes">✓ Transfers cleanly<span class="ig-sub">L3 spec · L2 model · methodology</span></button>
+    <button class="ig-node" data-detail="s7no">✗ Does not translate as-is<span class="ig-sub">PTX-specific assumptions</span></button>
+    <button class="ig-node" data-detail="s7rule">Decision rule<span class="ig-sub">for a new hardware target</span></button>
+  </div>
+  <div id="s7yes" class="ig-detail"><b>Transfers cleanly.</b> (1) The tensor-level specification layer (L3) — mathematical contracts are hardware-agnostic by construction. (2) The happens-before concurrency discipline (L2) — it generalizes to engine streams and warp-specialized pipelines unchanged. (3) The fail-closed methodology — reject what the contract does not document, rather than assuming. (4) The proof-engineering practice (Lean 4, SMT over the reals, exported proof artifacts) is portable tooling.</div>
+  <div id="s7no" class="ig-detail"><b>Does not translate as-is.</b> (1) PTX memory-model specifics — scoped-op pairing and fence semantics are NVIDIA's contract; another ISA's weak-memory model must be mechanized from its own documentation (e.g., AMD's scoped atomics, Arm's memory model). (2) Tensor-core accumulation-order assumptions — each backend chooses its own reduction order. (3) Scheduling/liveness assumptions (warp scheduling, forward-progress guarantees) are architectural. (4) Undefined-behavior corners: what PTX leaves open, another ISA may define (or vice versa).</div>
+  <div id="s7rule" class="ig-detail"><b>The decision rule (§7.3).</b> For a new target, ask in order: (1) Is there a stable, documented virtual ISA? → mechanize its used fragment, fail-closed. (2) Is synchronization explicit in the contract? → instantiate happens-before over threads or engine streams. (3) Is the GEMM accumulation order defined or bounded? → state L4 obligations accordingly. (4) Where is the trust boundary? → write it down as model × lowering × silicon. If the answer to (1) is no (opaque silicon), verification must move up to the compiler or the programming-model layer — which is exactly what happens on TPU.</div>
+</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 7</h4>
+  <ul>
+    <li>What transfers: the layout-agnostic tensor spec, the happens-before discipline, the fail-closed methodology, and the Lean 4 proof engineering practice.</li>
+    <li>What does not: PTX-specific memory-model pairings, accumulation-order assumptions, scheduling/liveness assumptions, and undefined-behavior corners — each must be re-derived from the new contract.</li>
+    <li>The decision rule for a new target is a four-question audit (documented ISA? explicit sync? defined GEMM order? stated trust boundary?); if the first answer is no, verification moves up to the compiler layer.</li>
+  </ul>
+</div>

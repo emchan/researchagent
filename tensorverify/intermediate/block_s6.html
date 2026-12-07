@@ -1,0 +1,23 @@
+<div class="infographic">
+  <div class="ig-title">Section 6 infographic — transfer scorecard (click a target)</div>
+  <div class="ig-row">
+    <button class="ig-node" data-detail="s6amd">AMD MI300X / MI455X<span class="ig-sub">closest port</span></button>
+    <button class="ig-node" data-detail="s6syst">TPU &amp; Trainium<span class="ig-sub">engine streams</span></button>
+    <button class="ig-node" data-detail="s6intel">Intel vISA / AMX<span class="ig-sub">virtual ISA + tiles</span></button>
+    <button class="ig-node" data-detail="s6arm">Arm SME<span class="ig-sub">concurrency collapses</span></button>
+    <button class="ig-node" data-detail="s6recipe">The transfer recipe R1–R6<span class="ig-sub">applies to any target</span></button>
+  </div>
+  <div id="s6amd" class="ig-detail"><b>AMD CDNA.</b> The natural next target: the AMDGPU ISA fragment (MFMA + LDS + barriers + scoped atomics) maps onto the same happens-before machinery, and CDNA's <em>synchronous</em> MFMA instructions actually make accumulation order <em>easier</em> to model than PTX's async wgmma/tcgen05. TensorLean itself lists AMD extension as future work (§8). AgentKernelArena (AMD) shows the ecosystem direction: HIP-to-HIP and Triton-to-Triton benchmarking on MI300X.</div>
+  <div id="s6syst" class="ig-detail"><b>TPU &amp; Trainium.</b> The &ldquo;thread&rdquo; role generalizes to an <em>engine instruction stream</em>: independently sequenced data-path engines with compiler-managed barriers. Happens-before transfers unchanged (it never mentioned threads); the work is in identifying which synchronizations the compiler guarantees versus which the kernel author must provide. On TPU, verification largely shifts up into the compiler (XLA); on Trainium, the NKI layer keeps a kernel-visible contract.</div>
+  <div id="s6intel" class="ig-detail"><b>Intel vISA / AMX.</b> vISA is a documented virtual ISA — structurally the closest non-NVIDIA analogue to PTX, so Layer 1 transfers with modest re-instantiation. AMX tile ops are single-threaded per core: the concurrency problem collapses to ordinary thread-level coherence, removing the warp-specialization class of bugs entirely while leaving the numerical (L4) obligations intact.</div>
+  <div id="s6arm" class="ig-detail"><b>Arm SME.</b> Same collapse as AMX: streaming-SVE outer products accumulate into ZA under SVCR control, single-threaded per PE. Data exclusivity becomes an SMP coherence question; the tensor-spec layer (L3) and numerical layer (L4) transfer unchanged.</div>
+  <div id="s6recipe" class="ig-detail"><b>The six-step transfer recipe (§7.3).</b> R1: identify the target's stable virtual ISA contract. R2: mechanize the used fragment (fail-closed). R3: instantiate the concurrency model (happens-before over threads or engine streams). R4: re-derive the numerical/accumulation semantics for the target's order. R5: state the tensor-level spec layout-agnostically. R6: fix the trust boundary explicitly (model × lowering × silicon). Any target with a documented ISA contract, explicit synchronization, and a defined GEMM order can follow it.</div>
+</div>
+<div class="takeaways">
+  <h4>Key takeaways — Section 6</h4>
+  <ul>
+    <li>Cross-hardware applicability is real but conditional: the method transfers to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order — and to targets with <em>no</em> threads at all (AMX/SME), where the concurrency layer simplifies rather than transfers.</li>
+    <li>The happens-before model is the most portable component: &ldquo;thread&rdquo; generalizes to an engine instruction stream (Trainium MME/SGEMM/VME) with no change to the mathematics.</li>
+    <li>AMD CDNA is the closest port (synchronous MFMA semantics are <em>easier</em> to model than PTX's async tensor ops); TPU shifts verification into the compiler; Intel/Arm CPU matrix extensions collapse the concurrency problem to SMP coherence.</li>
+  </ul>
+</div>

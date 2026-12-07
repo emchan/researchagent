@@ -33,6 +33,15 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 <tr><td>Subject</td><td>VISA — the virtual ISA ("Variable ISA") used as the mid-level instruction set of Intel's Graphics Compiler (IGC) backend for Intel GPUs</td></tr>
 </table>
 
+<h2>Abstract</h2>
+<p class="abstract-text"><em>No abstract available in the source; see the Overview and the full-text copy.</em></p>
+<p class="small">Abstract source: no abstract available in source</p>
+<h2>Contributions</h2>
+<ul>
+<li><b>Context.</b> This document is the master index for the VISA instruction set: "This section describes each virtual ISA instruction. Instructions are grouped based on their functionality (e.g., arithmetic, data movement), and instructions in the same group generally share a common format." Every instruction description in the VISA spec follows a fixed template: MNEMONIC (short description), Opcode (NAME=&lt;opcode_value&gt;, values…</li>
+<li><b>Method.</b> Data movement Data Movement category (6 instructions): FCVT (conversion between special types FP8-TF32 and standard float/half types, {PVC+}), MIN_MAX , MOV , MOVS (move special), SEL (select), SETP (set predicate value). Surface-based memory access (13): DWORD_ATOMIC (dword untyped atomic messages), GATHER4_SCALED , GATHER4_TYPED , GATHER_SCALED , MEDIA_LD , MEDIA_ST , OWORD_LD , OWORD_LD_UNALIGNED , OWORD_ST ,…</li>
+<li><b>Findings.</b> 14 instruction categories; opcode space 0–255 per the format spec ("Each instruction has a distinct opcode with values from 0 to 255 (0xFF)"). Category sizes (index entries): Arithmetic 41, Surface-based memory access 13, SVM 7, Synchronization 7, 3D Extensions 7, Logic and Shift 15, Control Flow 11, Data Movement 6, LSC 3, Media 5, Miscellaneous 5, Sample 1, Comparison 1, Address 1.</li>
+</ul>
 <h2>Overview</h2>
 <p>This document is the master index for the VISA instruction set: "This section describes each virtual ISA instruction. Instructions are grouped based on their functionality (e.g., arithmetic, data movement), and instructions in the same group generally share a common format." Every instruction description in the VISA spec follows a fixed template: <b>MNEMONIC</b> (short description), <b>Opcode</b> (NAME=&lt;opcode_value&gt;, values 0–255 / 0xFF), <b>Format</b> (binary format), <b>Semantics</b> (usually C-like), <b>Description</b> (operand constraints), <b>Text</b> (assembly format), <b>Notes</b> (implementation hints / design rationale). Instruction names carry target-generation tags in curly braces, e.g. {DG2,XEHP}, {-PVC}, {TGLLP+}, {XEHP+,SKL}, {ICLLP}, {PVC_XT+}, {DG2+} — indicating which GPU generations support each instruction.</p>
 <p>The index groups instructions into 14 categories (headings in the file): 3D Extensions; Address Instructions; Arithmetic Instructions; Comparison Instructions; Control Flow Instructions; Data Movement Instructions; Logic and Shift Instructions; LSC Load/Store/Atomic Operations; Media Extensions; Miscellaneous Instructions; Sample Instructions; Surface-based Memory Access Instructions; SVM – Shared Virtual Memory Access; Synchronization Instructions.</p>

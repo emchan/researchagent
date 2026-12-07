@@ -1,0 +1,73 @@
+<h2 id="overview">Executive summary &mdash; interactive overview</h2>
+<p class="small">Click a tab, then click the cards / nodes to reveal detail. Everything below is embedded in this single file &mdash; no external assets.</p>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-panel="#ov-systems">The five systems</button>
+  <button class="tab-btn" data-panel="#ov-stack">Abstraction stack</button>
+  <button class="tab-btn" data-panel="#ov-questions">Two guiding questions</button>
+  <button class="tab-btn" data-panel="#ov-hardware">Hardware transfer</button>
+</div>
+
+<div id="ov-systems" class="tab-panel show">
+  <div class="ov-grid">
+    <div class="ov-card"><span class="ov-tag">arXiv:2612.05654</span><h4>TensorLean</h4>
+      <p>PTX-level Lean&nbsp;4 verification of production kernels. 4 theorems; 2,078 instances over 143 kernels; 1,180 proved; <b>66 unique bugs</b> found.</p>
+      <p class="ov-jump"><a href="#s4">&rarr; Section 4.1 results</a></p></div>
+    <div class="ov-card"><span class="ov-tag">MLC-AI</span><h4>TxVerify</h4>
+      <p>Lean&nbsp;4 verification of <em>compiled</em> production GPU kernels at the PTX level; race-freedom and functional correctness.</p>
+      <p class="ov-jump"><a href="#s4">&rarr; Section 4.2</a></p></div>
+    <div class="ov-card"><span class="ov-tag">gpu-verifier</span><h4>SentryWard</h4>
+      <p>Automatic verification for <em>warp-specialized</em> kernels (producer/consumer warps); models barrier and shared-memory hand-off.</p>
+      <p class="ov-jump"><a href="#ref-03">&rarr; reference entry</a></p></div>
+    <div class="ov-card"><span class="ov-tag">Nihal Pasham</span><h4>cuda-oxide</h4>
+      <p>Rust <span class="mono">#[verify]</span> attribute discharges GPU-kernel obligations to Lean&nbsp;4 at compile time.</p>
+      <p class="ov-jump"><a href="#ref-02">&rarr; reference entry</a></p></div>
+    <div class="ov-card"><span class="ov-tag">Robertboy18</span><h4>MojoProof</h4>
+      <p>Machine-checked proofs for compiled Mojo GPU kernels, expressed in Lean.</p>
+      <p class="ov-jump"><a href="#ref-07">&rarr; reference entry</a></p></div>
+    <div class="ov-card"><span class="ov-tag">Meta</span><h4>lean_kernel_verify</h4>
+      <p>PTX &rarr; KIR &rarr; Lean pipeline; <span class="mono">native_decide</span>; P0/P1 specs for Triton/TLX and CuTe DSL kernels.</p>
+      <p class="ov-jump"><a href="#ref-08">&rarr; reference entry</a></p></div>
+  </div>
+</div>
+
+<div id="ov-stack" class="tab-panel">
+  <div class="infographic">
+    <div class="ig-title">Four abstraction layers (click a layer)</div>
+    <div class="ig-row">
+      <button class="ig-node" data-detail="ovL1">L1 &middot; ISA fragment semantics<span class="ig-sub">mechanized, stable</span></button>
+      <button class="ig-node" data-detail="ovL2">L2 &middot; Concurrency model<span class="ig-sub">happens-before / push-pull</span></button>
+      <button class="ig-node" data-detail="ovL3">L3 &middot; Tensor spec<span class="ig-sub">layout-agnostic</span></button>
+      <button class="ig-node" data-detail="ovL4">L4 &middot; Numerical semantics<span class="ig-sub">reals &rarr; round-off</span></button>
+    </div>
+    <div id="ovL1" class="ig-detail"><b>Layer 1 &mdash; mechanized semantics of a stable ISA fragment.</b> A vendor-stable virtual ISA (PTX, or a CDNA/vISA analogue) is given a machine-checked semantics for only the fragment the kernels use. This is the layer that is <em>portable in principle</em>, because the virtual ISA is part of the documented contract.</div>
+    <div id="ovL2" class="ig-detail"><b>Layer 2 &mdash; a concurrency model that tames interleavings.</b> Happens-before orders, push/pull discipline, or rely&ndash;guarantee composition reduce the exponential space of thread/engine interleavings to a small set of observable events. This is the most transferable idea across hardware.</div>
+    <div id="ovL3" class="ig-detail"><b>Layer 3 &mdash; tensor-level specifications decoupled from layouts.</b> The mathematical GEMM/attention contract is stated independently of memory layout, tiling, and thread mapping, so the same spec can be refined to many backends.</div>
+    <div id="ovL4" class="ig-detail"><b>Layer 4 &mdash; numerical semantics: reals first, then bounded round-off.</b> Specifications are proved over the reals, then discharged to floating point with IEEE-754 round-off / tolerance bounds (<span class="mono">allclose(rtol,atol)</span>). This is where hardware accumulation order can diverge.</div>
+  </div>
+</div>
+
+<div id="ov-questions" class="tab-panel">
+  <div class="ov-grid">
+    <div class="ov-card"><span class="ov-tag">Guiding question 1</span><h4>Cross-hardware applicability</h4>
+      <p><b>Real but conditional.</b> The method transfers to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order. The tensor-spec layer transfers everywhere; &ldquo;thread&rdquo; generalizes to an engine instruction stream.</p>
+      <p class="ov-jump"><a href="#s6">&rarr; Section 6 scorecard</a></p></div>
+    <div class="ov-card"><span class="ov-tag">Guiding question 2</span><h4>PTX vs. SASS</h4>
+      <p><b>Correct w.r.t. the PTX contract, not a proof about silicon.</b> The guarantee composes as model &times; lowering &times; silicon; only the model is machine-checked. Gaps: tensor-core accumulation order, full weak-memory model, async-engine completion, undefined behavior.</p>
+      <p class="ov-jump"><a href="#s5">&rarr; Section 5</a></p></div>
+    <div class="ov-card"><span class="ov-tag">Composition</span><h4>model &times; lowering &times; silicon</h4>
+      <p>The overall correctness guarantee is a product of three factors; verifying at PTX pins down only the first. A cross-hardware proof must <em>re-derive</em> its assumptions rather than inherit them.</p>
+      <p class="ov-jump"><a href="#s7">&rarr; Section 7 decision rule</a></p></div>
+  </div>
+</div>
+
+<div id="ov-hardware" class="tab-panel">
+  <div class="ov-grid">
+    <div class="ov-card"><h4>NVIDIA PTX / SASS</h4><p class="meter-label">reference case</p><div class="meter"><span style="width:100%"></span></div><p>Virtual ISA + weak memory model; the baseline every other target is compared against.</p></div>
+    <div class="ov-card"><h4>AMD CDNA 3 / 5</h4><p class="meter-label">closest port</p><div class="meter"><span style="width:88%"></span></div><p>Buffer ops + global semaphore barriers map cleanly onto happens-before; MI300X/MI455X.</p></div>
+    <div class="ov-card"><h4>Intel vISA / AMX</h4><p class="meter-label">high transfer</p><div class="meter"><span style="width:80%"></span></div><p>vISA is a documented virtual ISA; AMX collapses concurrency to single-threaded tile semantics.</p></div>
+    <div class="ov-card"><h4>AWS Trainium</h4><p class="meter-label">medium</p><div class="meter"><span style="width:62%"></span></div><p>Engine streams (MME/SGEMM/VME) map onto happens-before; synchronization is compiler-managed.</p></div>
+    <div class="ov-card"><h4>Google TPU</h4><p class="meter-label">medium</p><div class="meter"><span style="width:55%"></span></div><p>Verification shifts to the compiler (XLA); the systolic array itself is largely opaque at kernel level.</p></div>
+    <div class="ov-card"><h4>Arm SME</h4><p class="meter-label">simplifying</p><div class="meter"><span style="width:70%"></span></div><p>Streaming SVE mode + outer-matrix instructions; single-threaded tile semantics remove most races.</p></div>
+  </div>
+</div>
