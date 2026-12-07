@@ -8,7 +8,7 @@ Edges come from [`docs/dependencies.md`](dependencies.md); the kernel inventory 
 
 ![Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap](infographic.png)
 
-## Panel A — lineage & kernel embedding (Mermaid)
+## Panel A — lineage & kernel embedding (Mermaid source, Graphviz render)
 
 Read the arrows as "depends on / embeds". Dotted arrows are shared-codebase lineage (forks):
 CUTLASS → **sycl-tla**, NCCL → **rccl**, ThunderKittens → **megakernels**, LLVM/MLIR →
@@ -37,6 +37,7 @@ graph TD
   SAGE["SageAttention<br/>INT8/FP8/FP4"]:::lib
   MK["MegaKernels<br/>persistent kernel"]:::lib
   DEEPEP["DeepEP<br/>EP dispatch/combine"]:::lib
+  MSCCL["MSCCL<br/>XML/MSCCLang custom algorithms"]:::lib
 
   PT["PyTorch"]:::serv
   TF["TensorFlow"]:::serv
@@ -63,6 +64,7 @@ graph TD
   CUTLASS --> SGL
   CUTLASS --> XF
   NCCL --> DEEPEP
+  NCCL --> MSCCL
   NCCL --> PT
   NCCL --> DS
   TRITON --> PT
@@ -108,7 +110,9 @@ graph TD
    `f69bcdfb` BMG G31 support).
 2. **NCCL forks to AMD.** `rccl` keeps `prims_ll/ll128/simple` and adds ROCm-only `alltoall_gda.h`
    (rocSHMEM GPUDirect-Async, `27648b0`), `alltoall_pivot.h`, `msccl_kernel_impl.h`, AINIC
-   (`9f4651f`) and DMABUF handling (`9a443f3`, `3d4813d`).
+   (`9f4651f`) and DMABUF handling (`9a443f3`, `3d4813d`). **MSCCL** is the CUDA-side
+   counterpart: it keeps NCCL's primitives and adds an XML/MSCCLang algorithm interpreter
+   (`msccl_interpreter.h`), but has no ROCm/SYCL path, so it is a CUDA communication baseline.
 3. **Three projects sit on LLVM/MLIR**: `triton` (with `third_party/{nvidia,amd}` backends),
    `sycl-compiler` (= `intel/llvm`) and `cuda-tile` (CUDA Tile IR dialect) — the compiler layer
    where non-CUDA codegen is added.
@@ -120,11 +124,11 @@ graph TD
 
 ## Panel B — backend coverage per project
 
-A heat table of the 593 rows in `findings.db` (`select project, backend, count(*)`): blue = CUDA
+A heat table of the 605 rows in `findings.db` (`select project, backend, count(*)`): blue = CUDA
 (the CUDA-feature / CUDA-bug category), green = non-CUDA backends, amber = portable codegen
-(Triton) and CPU/SIMD. Totals per project: pytorch 52, llama-cpp 51, vllm 39, sglang 34, tgi 33, tensorflow 30, deepspeed 26, sycl-compiler 26, transformers 26, jax 22, triton 22, diffusers 21, directml 20, rccl 19, thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18, deep-gemm 16, sageattention 15, cuda-tile 9, megakernels 4.
+(Triton) and CPU/SIMD. Totals per project: pytorch 52, llama-cpp 51, vllm 39, sglang 34, tgi 34, tensorflow 30, deepspeed 26, sycl-compiler 26, transformers 26, jax 22, triton 22, diffusers 21, directml 20, rccl 19, thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18, deep-gemm 16, sageattention 15, msccl 12, cuda-tile 9, megakernels 4.
 
-Totals per backend: cuda 183, rocm 112, sycl 35, xpu 34, amx 33, opencl 25, vulkan 25, cpu 23, ipex 21, dml 20, metal 18, triton 16, npu 10, tpu 10, neuron 7, hpu 5, musa 5, oneapi 5, webgpu 3, mlu 1, onnx 1, openvino 1.
+Totals per backend: cuda 195, rocm 112, sycl 35, xpu 34, amx 33, opencl 25, vulkan 25, cpu 23, ipex 21, dml 20, metal 18, triton 16, npu 10, tpu 10, neuron 7, hpu 5, musa 5, oneapi 5, webgpu 3, mlu 1, onnx 1, openvino 1.
 
 ```sql
 -- reproduce Panel B
@@ -133,17 +137,19 @@ select project, backend, count(*) from findings group by project, backend order 
 
 ## How this was rendered
 
-The Mermaid source above is rendered with the Mermaid layout engine (Kroki), and the two panels are
-composited into `docs/infographic.png` at 2427×2466:
+The lineage tree is rendered with Graphviz (`dot`) from the same node/edge list as the Mermaid
+source above, and the two panels are composited into `docs/infographic.png` at 2420×2390:
 
 ```bash
-# 1) Mermaid -> SVG (Kroki), 2) SVG -> PNG (headless Chromium), 3) composite
-curl -s -X POST -H 'Content-Type: text/plain' --data-binary @docs/.infographic/treeA.mmd \
-     https://kroki.io/mermaid/svg > treeA.svg
-chromium --headless=new --window-size=2640,1190 --screenshot=tree.png  file://treeA.svg
-chromium --headless=new --window-size=2420,1180 --screenshot=hm.png    file://heatmap.html
-chromium --headless=new --window-size=2460,2700 --screenshot=final.png file://final.html
-convert final.png -trim +repage -bordercolor '#dfe6ee' -border 10 docs/infographic.png
+# 1) dependency tree (Graphviz), 2) heatmap (headless Chromium), 3) composite
+dot -Tsvg docs/.infographic/tree.dot -o docs/infographic.svg
+python3 docs/.infographic/make_panel_b.py
+chromium --headless=new --window-size=2420,1800 \
+     --screenshot=docs/.infographic/hm.png file://$PWD/docs/.infographic/panel_b.html
+convert docs/.infographic/hm.png -trim +repage docs/.infographic/hm_trim.png
+chromium --headless=new --window-size=2427,2700 \
+     --screenshot=docs/.infographic/final.png file://$PWD/docs/.infographic/compose.html
+convert docs/.infographic/final.png -trim +repage docs/infographic.png
 ```
 
 The Mermaid source and the Panel-B table generator are kept in `docs/.infographic/` so the image can

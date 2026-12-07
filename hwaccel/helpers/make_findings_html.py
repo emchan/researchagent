@@ -547,7 +547,7 @@ def build_exec_summary(rows, master_header, master_rows, section_a_header, secti
     return f"""
 <div class=exec>
 <h1>Executive summary <a class=perma href="#summary" title="Link to the Executive summary tab" aria-label="Permalink to the Executive summary tab">#</a></h1>
-<p class=lede>This report mines 25 AI software repositories for how they support non-CUDA
+<p class=lede>This report mines {n_projects} AI software repositories for how they support non-CUDA
 hardware. The summary below is generated from <code>findings.db</code> and the kernel catalog in
 <code>docs/kernels.md</code>: it explains how each backend is wired, what it takes to add one,
 which kernel families are covered, and where each vendor is strong or exposed.</p>
@@ -612,11 +612,12 @@ def main():
                 + "<th>total</th></tr></thead><tbody>" + "".join(cov_rows) + "</tbody></table>")
 
     docs = [("kernels", "Kernel catalog", "docs/kernels.md"),
+            ("collectives", "Collectives", "docs/collectives.md"),
             ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md")]
-    tab_ids = {"summary", "academy", "findings", "infographic", "kernels",
+    tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives",
                "authors", "dependencies", "callgraph"}
     heading_ids = set(tab_ids)
     panels = []
@@ -747,6 +748,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button data-tab=findings>Findings table</button>
   <button data-tab=infographic>Infographics</button>
   <button data-tab=kernels>Kernels</button>
+  <button data-tab=collectives>Collectives</button>
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
 </nav>

@@ -724,12 +724,25 @@ KERNELS = [
     dict(
         title="Collectives (all-reduce / all-gather)",
         slug="collectives",
-        what="Collectives combine data across devices. All-reduce sums a buffer on every rank and gives "
-             "the result to everyone; all-gather concatenates each rank's shard onto every rank. Ring "
-             "and tree algorithms overlap communication with computation.",
-        why="Data-, tensor- and pipeline-parallel training spend a large fraction of time in "
-            "collectives. On non-CUDA hardware the available interconnect and collective library "
-            "often determine whether multi-device training is practical.",
+        what="Collectives move data between devices. **All-reduce** combines a buffer across ranks "
+             "(usually a sum) and gives the result to every rank. **All-gather** concatenates each "
+             "rank's shard onto every rank. **Reduce-scatter** reduces and then scatters one reduced "
+             "chunk per rank. **All-to-all** sends a distinct chunk to every other rank, and "
+             "**all-to-all-v** allows a different count per destination. **Broadcast** distributes "
+             "one rank's buffer, and **send/recv** moves data point to point. Training uses "
+             "all-reduce for data-parallel gradients, all-gather plus reduce-scatter for ZeRO/FSDP "
+             "parameter sharding, all-gather/all-reduce at tensor-parallel layer boundaries, and "
+             "send/recv between pipeline stages. Inference uses many small all-reduces for "
+             "tensor-parallel decode. Mixture-of-experts (MoE) adds a data-dependent all-to-all-v: "
+             "each token is dispatched to the ranks that own its top-k experts, then combined back.",
+        why="Data-, tensor-, pipeline- and expert-parallel training spend a large fraction of time "
+            "in collectives, and at decode time a small all-reduce sits on the critical path of "
+            "every transformer layer. In MoE models such as DeepSeek-V2/V3, the router sends each "
+            "token to top-k experts that may live on other ranks, so every MoE layer performs an "
+            "all-to-all dispatch and an all-to-all combine; DeepEP provides high-throughput "
+            "(prefill/training) and low-latency (decode) kernels for exactly this pattern. On "
+            "non-CUDA hardware the available interconnect and collective library often determine "
+            "whether multi-device training or MoE serving is practical at all.",
         code="""
         def ring_all_reduce(rank, world, shards):
             # Simplified: each rank sends one shard around the ring, accumulating as it goes.
@@ -740,18 +753,49 @@ KERNELS = [
                 buf = [a + b for a, b in zip(buf, shards[recv_from])]
                 shards[send_to] = list(buf)
             return buf
+
+        def moe_all_to_all(tokens, route, world, expert_fn):
+            # Conceptual: route[i] = (token, owner_rank, gate_weight). Dispatch sends each
+            # token to the rank that owns its expert; combine sends the expert output back.
+            inbox = [[] for _ in range(world)]
+            for origin, (token, owner, weight) in enumerate(route):
+                inbox[owner].append((origin, token, weight))
+            result = [0.0] * len(tokens)
+            for owner in range(world):
+                for origin, token, weight in inbox[owner]:
+                    result[origin] += weight * expert_fn(owner, token)
+            return result
         """,
         subs=[
-            "NCCL (CUDA), RCCL (ROCm), oneCCL (Intel), Gloo (CPU) and MPI",
-            "Tree or hierarchical all-reduce for large clusters",
-            "Tensor/pipeline parallelism to reduce the frequency of global collectives",
-            "Gradient compression, sharding (ZeRO/FSDP) or local SGD to cut communication volume",
+            "NCCL (CUDA), RCCL (ROCm), MSCCL (CUDA custom algorithms), oneCCL/XCCL (Intel), "
+            "HCCL (Huawei Ascend), Habana CCL (Gaudi), Gloo (CPU), MPI and UCC",
+            "DeepEP, NVSHMEM and rocSHMEM for expert-parallel dispatch/combine and one-sided memory",
+            "Tree, ring, hierarchical and NVLS/symmetric-memory algorithms chosen by message size",
+            "Custom all-reduce or all-gather kernels (vLLM, SGLang) for small decode messages",
+            "Sharding and local SGD to reduce how often a global collective is needed",
         ],
-        bound="Bandwidth- or latency-bound, not compute-bound. Small messages are latency-bound; large "
-              "messages are limited by interconnect bandwidth. Overlap with backprop hides some cost.",
-        hardware="Depends on NVLink/PCIe/InfiniBand/Ethernet, GPUDirect/RDMA and the collective "
-                 "library's topology awareness. Non-CUDA stacks may lack a mature collective library, "
-                 "making Gloo/MPI fallbacks or custom rings necessary.",
+        bound="Bandwidth- or latency-bound, not compute-bound. Small decode messages are latency-bound; "
+              "large gradients and prefill all-to-alls are interconnect-bandwidth-bound. MoE "
+              "all-to-all is data-dependent and frequently imbalanced, so the slowest expert rank "
+              "sets the layer time.",
+        hardware="Depends on NVLink/PCIe/InfiniBand/RoCE, GPUDirect/RDMA, symmetric memory and the "
+                 "library's topology awareness. CUDA has NCCL, MSCCL, DeepEP and NVSHMEM; ROCm has "
+                 "RCCL, rocSHMEM and MoRI; Intel has oneCCL/XCCL; Huawei has HCCL; AWS Neuron and "
+                 "Google TPU have vendor paths; CPU uses Gloo/MPI. Metal, Vulkan, OpenCL, DirectML "
+                 "and WebGPU have no dedicated collective kernels in this survey, which forces CPU "
+                 "fallback or makes multi-device training unsupported.",
+        extra="**Providers and frameworks.** NVIDIA provides NCCL (ring/tree/CollNet/NVLS, LL/LL128/"
+              "Simple protocols); AMD provides RCCL (a NCCL fork with AINIC, DMABUF and rocSHMEM "
+              "all-to-all); Microsoft provides MSCCL/MSCCL++ for custom XML/MSCCLang algorithms; "
+              "Intel provides oneCCL and the XCCL backend used by TGI on XPU; Huawei provides HCCL "
+              "on Ascend; Meta provides Gloo; the MPI implementations and UCC cover host-first "
+              "stacks; DeepSeek provides DeepEP for MoE dispatch/combine, and NVSHMEM/rocSHMEM "
+              "provide the one-sided memory underneath it. Frameworks consume these through "
+              "PyTorch c10d process groups (NCCL/RCCL/Gloo/MPI/UCC) in PyTorch, DeepSpeed, "
+              "Transformers, Diffusers, vLLM and SGLang; through XLA Collectives in TensorFlow and "
+              "JAX; through XCCL in TGI XPU; and through vendor runtimes on Ascend, Gaudi and "
+              "Neuron. vLLM and SGLang add their own custom all-reduce/all-gather kernels for "
+              "latency-sensitive decode, and use DeepEP for expert parallelism.",
         diagram=("ring", ["GPU 0", "GPU 1", "GPU 2", "GPU 3"]),
     ),
     dict(
@@ -1025,6 +1069,8 @@ def main():
         lines.append("")
         lines.append(f"**Compute or memory bound.** {k['bound']}\n")
         lines.append(f"**Hardware relevance.** {k['hardware']}\n")
+        if k.get("extra"):
+            lines.append(f"{k['extra']}\n")
         lines.append("**Catalogued in this survey:** " +
                      (", ".join(impl) if impl else "no dedicated kernel found") + ".\n")
         lines.append("---\n")

@@ -23,7 +23,7 @@ REPOS = os.path.join(BASE, "git-repos")
 OUT = os.path.join(BASE, "docs", "callgraph.md")
 
 PY_REPOS = ["vllm", "sglang", "pytorch", "triton", "jax", "transformers", "diffusers", "deepspeed"]
-CPP_REPOS = ["llama-cpp", "pytorch", "directml", "sycl-compiler", "nccl", "rccl"]
+CPP_REPOS = ["llama-cpp", "pytorch", "directml", "sycl-compiler", "nccl", "rccl", "msccl"]
 
 CAP_RE = re.compile(
     r"(device_capab|device_propert|is_.*available|is_.*supported|supports_op|supports_buft|"

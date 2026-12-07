@@ -28,7 +28,7 @@ name', not a proven dynamic dispatch to a specific class.
 | Front-end | Repos scanned | Capability functions / APIs | Caller edges |
 |---|---|--:|--:|
 | Python `ast` | 8 | 103 | 7687 |
-| C/C++ grep+regex | 6 | 10 | 44 |
+| C/C++ grep+regex | 7 | 10 | 47 |
 
 ## Key functions and their callers (Python, `ast`)
 
@@ -128,6 +128,9 @@ name', not a proven dynamic dispatch to a specific class.
 | rccl | `cudaDeviceGetAttribute` | src/init.cc:2145 | `CUDACHECKGOTO(cudaDeviceGetAttribute(&archMinor, cudaDevAttrComputeCapabilityMin` | src/init.cc:2147 |
 | rccl | `cudaDeviceGetAttribute` | src/init.cc:2145 | `if (cudaDeviceGetAttribute(&ccMajor, cudaDevAttrComputeCapabilityMajor, cudaDev)` | src/misc/utils.cc:21 |
 | rccl | `cudaDeviceGetAttribute` | src/init.cc:2145 | `if (cudaDeviceGetAttribute(&ccMinor, cudaDevAttrComputeCapabilityMinor, cudaDev)` | src/misc/utils.cc:22 |
+| msccl | `cudaDeviceGetAttribute` | src/init.cc:439 | `if (cudaDeviceGetAttribute(&ccMajor, cudaDevAttrComputeCapabilityMajor, cudaDev)` | src/misc/utils.cc:17 |
+| msccl | `cudaDeviceGetAttribute` | src/init.cc:439 | `if (cudaDeviceGetAttribute(&ccMinor, cudaDevAttrComputeCapabilityMinor, cudaDev)` | src/misc/utils.cc:18 |
+| msccl | `cudaDeviceGetAttribute` | src/init.cc:439 | `CUDACHECK(cudaDeviceGetAttribute(&attr, cudaDevAttrGPUDirectRDMASupported, cudaD` | src/net.cc:210 |
 
 ## Mermaid call graph — Python capability entry points
 

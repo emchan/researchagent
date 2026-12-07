@@ -241,6 +241,10 @@ Regenerate with `python3 helpers/make_authors.py`.
   (`c38c89461d5`), macOS wheel/oneDNN build changes (`d5e5e58e1ef`, `1868c33e439`).
 - **Bin Bao** (Meta, PyTorch) — the AOTInductor CUDA-graph runtime (`84d2ed18688`, `53b8994d96a`,
   `e361c411356`).
+- **Saeed Maleki** (Microsoft, MSCCL) — the custom-collective runtime: LL/LL128 and 2-D
+  hierarchical AllToAll (`e74fa51`, `10d847e`), runtime algorithm selection (`0e490fc`),
+  scratch-pad preallocation (`84856d9`) and the half-precision/clipping fixes (`baa3a6e`,
+  `b8d148f`); Yifan Xiong added the 2-D AllToAll and CUDA 11.6 device-link fix (`80ce192`).
 - **Jordan Juravsky / Benjamin Spector** (Mindcharger-Nebius / Stanford) — the
   persistent-megakernel line built on ThunderKittens (`f1983a8`, `d94e12c`).
 

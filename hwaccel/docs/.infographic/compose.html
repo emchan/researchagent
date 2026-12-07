@@ -6,10 +6,11 @@ img{display:block;margin:0 auto}
 .f{font-size:14px;color:#475569;padding:8px 22px 14px}
 </style>
 <div class=h><h1>Non-CUDA Hardware Optimization — Project Dependency Infographic</h1>
-<p>25 cloned AI repositories under <code>git-repos/</code> · 593 commit findings in <code>findings.db</code> · dependency edges resolved in <code>docs/dependencies.md</code> · kernel inventory in <code>docs/kernels.md</code></p></div>
-<div class=lbl>Panel A — lineage &amp; kernel embedding (Mermaid dependency tree)</div>
-<img src="tree.png" width="2420">
+<p>26 cloned AI repositories under <code>git-repos/</code> · 605 commit findings in <code>findings.db</code> · dependency edges resolved in <code>docs/dependencies.md</code> · kernel inventory in <code>docs/kernels.md</code></p></div>
+<div class=lbl>Panel A — lineage &amp; kernel embedding (Graphviz dependency tree)</div>
+<img src="../infographic.svg" width="2420">
 <div class=lbl>Panel B — backend coverage per project (from findings.db)</div>
-<img src="hm.png" width="2420">
+<img src="hm_trim.png" width="2420">
 <div class=f>Solid arrows = declared/embedded dependency (pyproject.toml, setup.py, CMake options, requirements/*.txt, third_party).
-Dotted arrows = fork / shared-codebase lineage: CUTLASS → sycl-tla, NCCL → rccl, ThunderKittens → megakernels, LLVM/MLIR → triton · sycl-compiler · cuda-tile.</div>
+Dotted arrows = fork / shared-codebase lineage: CUTLASS → sycl-tla, NCCL → rccl, ThunderKittens → megakernels, LLVM/MLIR → triton · sycl-compiler · cuda-tile.
+MSCCL is a CUDA/NCCL custom-algorithm runtime (no non-CUDA backend) and is shown as a communication baseline.</div>

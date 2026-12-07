@@ -38,10 +38,11 @@ Legend: **★** = dependency that supplies the project's embedded AI kernels; **
 | deep-ep | torch, NVSHMEM, NCCL, CUDA Toolkit, DeepJIT submodule | NVLink/IBGDA dispatch-combine kernels | cuda×18 |
 | deep-gemm | torch, CUDA Toolkit, CUTLASS + DeepJIT submodules | SM90/SM100 FP8/FP4 grouped GEMM kernels | cuda×16 |
 | sageattention | torch + CUDAExtension, Triton kernels | SM80/SM89/SM90 quantized attention | cuda×12, triton×3 |
+| msccl | NCCL (base runtime), CUDA Toolkit; optional NPKit and GDRCopy | XML/MSCCLang custom collective algorithms interpreted on NCCL primitives | cuda×12 |
 | cuda-tile | CUDA Toolkit, LLVM external project | CUDA Tile IR dialect + CAPI/Python bindings | cuda×9 |
 | megakernels | transformers==4.48.3, accelerate, pybind11, ThunderKittens submodule | persistent megakernel demos | cuda×4 |
 
-25 projects; full per-project resolution follows. Counts are findings per backend from [`findings.db`](../findings.db).
+26 projects; full per-project resolution follows. Counts are findings per backend from [`findings.db`](../findings.db).
 
 ---
 
@@ -340,6 +341,26 @@ Legend: **★** = dependency that supplies the project's embedded AI kernels; **
   `sm100_mqa_logits`, `sm100_sparse_mqa_logits`, `sm100_tf32_hc_prenorm_gemm`, …) plus
   `csrc/jit_kernels/` — compiled just-in-time at import (DeepJIT), which is why CUTLASS is needed
   as headers rather than a linked library.
+
+## 26. MSCCL (Microsoft Collective Communication Library) — `git-repos/msccl`
+
+- **Manifests:** top-level `Makefile`, `makefiles/common.mk` (CUDA paths, `NVCC_GENCODE`,
+  `NPKIT`, `NVTX`), `src/Makefile`, `ext-net/{dummy,google-fastsocket}/Makefile`,
+  `dockerfiles/Dockerfile`, and `patches/` for replacing PyTorch's bundled NCCL.
+- **AI deps:** ★ **NCCL** — MSCCL is a modified NCCL runtime, not a standalone library: the
+  device primitives (`prims_ll.h`, `prims_ll128.h`, `prims_simple.h`), transports and
+  bootstrap are inherited from NCCL, and MSCCL adds an XML/MSCCLang algorithm interpreter
+  (`src/collectives/device/msccl_interpreter.h`). ★ CUDA Toolkit (`nvcc`, `cudart`) is the
+  only required build dependency; `NPKIT=1` enables optional NPKit tracing, and GDRCopy is
+  probed at runtime for the work FIFO.
+- **Backend deps:** NVIDIA CUDA + NVLink, IB/RoCE, GDRCopy, Google FastSocket (optional
+  external net plugin). **No ROCm, SYCL, or other non-CUDA backend** — the code calls
+  `cudaLaunchCooperativeKernelMultiDevice`, `cudaOccupancyMaxPotentialBlockSize` and CUDA
+  graphs directly, so MSCCL is included here as a CUDA communication baseline rather than a
+  portability target.
+- **Kernel source:** ★ `src/collectives/device/` — LL/LL128/Simple primitives, the MSCCL
+  interpreter, `reduce_kernel.h`, `stride_copy.cu`; host side `src/graph/` and
+  `src/enqueue.cc` select and launch the algorithm.
 
 ## Provenance note
 

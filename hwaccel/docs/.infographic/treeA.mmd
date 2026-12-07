@@ -20,6 +20,7 @@ graph TD
   SAGE["SageAttention<br/>INT8/FP8/FP4"]:::lib
   MK["MegaKernels<br/>persistent kernel"]:::lib
   DEEPEP["DeepEP<br/>EP dispatch/combine"]:::lib
+  MSCCL["MSCCL<br/>XML/MSCCLang custom algorithms"]:::lib
 
   PT["PyTorch"]:::serv
   TF["TensorFlow"]:::serv
@@ -46,6 +47,7 @@ graph TD
   CUTLASS --> SGL
   CUTLASS --> XF
   NCCL --> DEEPEP
+  NCCL --> MSCCL
   NCCL --> PT
   NCCL --> DS
   TRITON --> PT

@@ -41,6 +41,7 @@ INFO = {
     "nccl": ("CUDA Toolkit, IB/RoCE plugins, NCCL4PY bindings", "LL/LL128/simple/symmetric device kernels"),
     "rccl": ("ROCm, amd_smi/rocm_smi, rocSHMEM, mscclpp submodules", "NCCL fork with GDA alltoall + MSCCL kernels"),
     "deep-ep": ("torch, NVSHMEM, NCCL, CUDA Toolkit, DeepJIT submodule", "NVLink/IBGDA dispatch-combine kernels"),
+    "msccl": ("NCCL (base runtime), CUDA Toolkit; optional NPKit and GDRCopy", "XML/MSCCLang custom collective algorithms interpreted on NCCL primitives"),
 }
 
 
