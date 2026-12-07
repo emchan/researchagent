@@ -914,3 +914,38 @@ def adamw_step(params, grads, m, v, lr=1e-3, beta1=0.9, beta2=0.999,
 **Catalogued in this survey:** CUDA, ROCm / HIP, SYCL / oneAPI, Vulkan, OpenCL, Metal / MPS, DirectML, Triton, CPU / AMX, TPU / XLA, NPU / CANN, HPU / Gaudi.
 
 ---
+
+## 24. Linux Compute Acceleration Framework (DRM_ACCEL)
+
+**What it does.** The Linux kernel exposes a Compute Acceleration Framework (`DRM_ACCEL`) for machine-learning and deep-learning acceleration devices, integrated into the DRM subsystem. Drivers for AI/NPUs (AMD AI Engine via `DRM_ACCEL_AMDXDNA`, Intel NPU via `DRM_ACCEL_IVPU`, Arm Ethos-U via `DRM_ACCEL_ARM_ETHOSU`, Qualcomm Cloud AI via `DRM_ACCEL_QAIC`, Rocket via `DRM_ACCEL_ROCKET`, HabanaLabs via `DRM_ACCEL_HABANALABS`) register as acceleration devices behind an `accel/` node interface, with userspace submitting workloads through IOCTLs and memory through GEM/shmem.
+
+![Concept diagram for Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers](academy/fig-linux-ai-drivers.svg)
+
+**Reference code (Python).**
+
+```python
+# Userspace dispatch through the Linux DRM/ACCEL compute interface
+# (AMD XDNA NPU example: DRM_ACCEL_AMDXDNA -> module amdxdna -> accel device)
+# The framework provides: allocator, scheduler (DRM_SCHED), GEM/shmem,
+# firmware loader, HMM mirror, IOCTL submission interface.
+
+driver = drm_get_accelerator("amdxdna")   # module amdxna bound via DRM_ACCEL
+engine = driver.create_engine()
+engine.submit_async(queues=[q0, q1], cmd_buffers=[cmd0, cmd1])
+```
+
+**Why it matters.** Frameworks already sit above libraries (NCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA); the next layer down is the kernel driver that actually owns the compute hardware, memory and scheduling for AI accelerators. Without a coherent DRM_ACCEL layer, each AI framework would talk to vendor-specific userspace drivers rather than a shared kernel compute framework.
+
+**Substitutes and alternatives.**
+
+- Vendor-specific userspace drivers (vendor SDK → vendor kernel driver without DRM_ACCEL)
+- Bare-metal/NPU SDKs (e.g. Qualcomm NNAPI, Arm Ethos-Z, Intel NPU SDK) without DRM integration
+- Full GPU-mode drivers (amdgpu/i915) when acceleration hardware overlaps with graphics
+
+**Compute or memory bound.** Compute-bound for inference kernels; memory-bandwidth-bound for training/state movement through DMA-BUF.
+
+**Hardware relevance.** Relevance rises with CPU-integrated NPUs (AMD Ryzen AI, Intel Meteor Lake, Arm Ethos-U) and PCIe AI accelerators (Qualcomm Cloud AI, HabanaLabs AIP, Rockchip NPU). The DRM_ACCEL framework unifies scheduling, allocation and fault isolation across these.
+
+**Catalogued in this survey:** NVIDIA CUDA (via NVIDIA kernel drivers + NVLink), AMD ROCm (amdgpu + AMD AI Engine XDNA), Intel oneAPI (i915 + Intel NPU), Qualcomm/Qualcomm Cloud AI, Arm Ethos-U, Habana/Gaudi, Rockchip/Rocket, Moore Threads/MUSA, and other AI accelerators.
+
+---
