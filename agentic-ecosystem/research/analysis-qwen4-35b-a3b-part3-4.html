@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research Notes — Parts III &amp; IV (Ch 10–20): Physics, Racks, Agentic Workloads &amp; Software</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a2e;line-height:1.5}
+section{border:1px solid #ccc;border-radius:8px;padding:1rem 1.5rem;margin:1.5rem 0;background:#fafafa}
+h2{margin-top:0;border-bottom:2px solid #4a6fa5;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.92rem}
+th,td{border:1px solid #bbb;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#e8eef7}
+.tag{display:inline-block;padding:.05rem .45rem;border-radius:10px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.reported{background:#d4edda;color:#155724}
+.estimate{background:#fff3cd;color:#856404}
+.unverified{background:#f8d7da;color:#721c24}
+.summary{background:#eef4ff;border-left:4px solid #4a6fa5;padding:.6rem 1rem;margin:.8rem 0}
+.q{background:#fdf6ec;border-left:4px solid #c98a2d;padding:.6rem 1rem;margin:.8rem 0}
+.src{font-size:.8rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Part III &amp; IV Research Notes — snapshot 2026-12-06</h1>
+<p>All sources accessed 2026-12-06. Evidence tags: <span class="tag reported">reported</span> = vendor/press claim, <span class="tag estimate">estimate</span> = computed/judgment, <span class="tag unverified">unverified</span> = could not confirm.</p>
+
+<section id="research-ch10">
+<h2>Ch 10 — First-principles limits (power, heat, grid, memory supply)</h2>
+<div class="summary">
+<ul>
+<li>Rack IT power has grown ~10x in four years: Hopper HGX H100-era racks ~30–40 kW (8 GPUs), GB200/GB300 NVL72 ~120–142 kW, Vera Rubin NVL72 156–227 kW (MaxLPS/Max-Q/Max-P profiles), Rubin Ultra "Kyber" quoted at ~600 kW, Feynman-era 1 MW class. <span class="tag reported">reported</span></li>
+<li>Every generation invalidated the previous electrical design: GB300 needs 8×33 kW power shelves on a 50 V DC busbar; Rubin needs 4×110 kW shelves and 2×100 A whips per shelf; Kyber is designed around 800 VDC facility-to-rack distribution because 54 V busbars would eat up to 64U of rack space and ~200 kg of copper per 1 MW rack. <span class="tag reported">reported</span></li>
+<li>The grid, not the chip, is now the pacing item in several markets: ERCOT large-load queue hit ~420–474 GW of requests (June 2026) vs only ~37 GW approved and ~9 GW energized; PJM capacity prices hit their $325–333/MW-day caps in 2026. Roughly 74% of queued AI load is modeled as phantom/speculative/blocked. <span class="tag reported">reported</span></li>
+<li>Memory is a hard physical constraint: HBM consumes 3–4x the wafer area of commodity DRAM per bit-equivalent, TSV capacity share of DRAM wafers rises 23%→29% (2026→2027), and HBM blended ASP is forecast +121–122% YoY into 2027 ($1.67/Gb → $3.70/Gb). A 16Gb DDR5 chip contract price went $8.70 (Oct 2025) → $48 (Sep 2026). <span class="tag reported">reported</span></li>
+<li>Buyers are responding by trimming specs: 8-Hi HBM instead of 12-Hi, HBM capacity downgrades (MI450X at 288 GB vs MI455X 432 GB), and KV-cache offload to cheaper tiers — supply-driven, not demand-driven. <span class="tag reported">reported</span></li>
+</ul>
+</div>
+<div class="findings">
+<table>
+<tr><th>Finding</th><th>Detail</th><th>Tag</th><th>Source (accessed 2026-12-06)</th></tr>
+<tr><td>Rack power by generation</td><td>~30–40 kW Hopper HGX; ~120–130 kW GB200 NVL72; 132–140 kW (up to 142–155 kW EDPp) GB300 NVL72; 156/187/227 kW Vera Rubin NVL72 (MaxLPS/Max-Q/Max-P); ~600 kW Rubin Ultra Kyber (2025 figure, possibly revised); ~1 MW Feynman-era. HPE suggests provisioning busways for 192 kW EDPp per GB300 rack.</td><td><span class="tag reported">reported</span></td><td class="src">Supermicro GB300 datasheet (2025-09); HPE QuickSpecs a50009244enw; NVIDIA docs nvl72-ai-factory (2026-03); Lightyard/aircloud Vera Rubin notes (2026-10/11); datacenterloadcalc.com AI rack power reference</td></tr>
+<tr><td>Per-GPU power trajectory</td><td>Blackwell ~1,000–1,400 W per GPU; Rubin guidance ~1,800 W (Max-Q) to ~2,300 W (Max-P); NVIDIA datasheet assumes 1,800 W/GPU in NVL4 benchmarks.</td><td><span class="tag reported">reported</span></td><td class="src">Lightyard Vera Rubin note (2026-10-22); Tom's Hardware Vera Rubin deep dive (2025-11-17)</td></tr>
+<tr><td>Heat rejection split</td><td>GB300 NVL72: ~90% liquid / ~10% air heat capture. Rubin NVL72 described as 100% liquid-cooled with 45°C warm-water inlet. CDU capacities: in-rack up to 250 kW, in-row up to 1.8 MW (8 racks), liquid-to-air sidecar up to 200 kW with no facility water. In-row CDUs currently top out ~2 MW; Rubin needs ~2x heat per rack vs GB300.</td><td><span class="tag reported">reported</span></td><td class="src">HPE GB300 datasheet; Lenovo LP2357 (2026-08-30); Supermicro datasheet; aircloud site comparison table</td></tr>
+<tr><td>Grid queue scale</td><td>ERCOT: 530 pending large-load requests / 420.5 GW (June 18, 2026 ERCOT filing); 80 approved / 37.1 GW; 40 energized / 8.9 GW; ~90% data centers. ERCOT generation queue ~466 GW (Nov 2026). PJM: 373 GW active generation queue (Dec 2026), ~39.5 GW deduplicated DC/AI large-load requests with ~11.2 GW expected built; avg time-to-power 32.5 months in PJM, ~26 months in ERCOT. US-wide 7-ISO queue ~1.43 TW across 7,293 projects (Kardashev, Nov 2026).</td><td><span class="tag reported">reported</span></td><td class="src">AIxEnergy weekly benchmarks (2026-12-02/03); dchub.cloud interconnection-queue (Dec 2026); Kardashev Labs queue tracker (2026-11-04)</td></tr>
+<tr><td>Phantom queue share</td><td>AIxEnergy ELL-2.2.0 model: of 142.7 GW of AI/DC load queued US-wide, only ~36.8 GW expected built (74.2% phantom/speculative/blocked). Modo Energy: only ~7% of ERCOT's requested DC load reaches 2030 forecast vs 49% in PJM; ERCOT queue = 542% of its 91 GW record peak.</td><td><span class="tag reported">reported</span></td><td class="src">AIxEnergy benchmarks (2026-11-16); Modo Energy research (2026-11-03)</td></tr>
+<tr><td>Memory supply tightness</td><td>TrendForce: HBM bits grow +40–55% in 2027 (VLSI base case), demand outstrips supply; blended HBM ASP forecast +121–122% YoY to $3.70/Gb in 2027; HBM4 becomes mainstream in 2027 (51% of HBM shipments) with HBM4E at 7%; HBM3E falls 69%→40% share. HBM consumes 3–4x commodity DRAM wafer area; TSV share of DRAM capacity 23%→29%; DRAM wafer capacity 2.22M→2.54M wpm (2026→2027).</td><td><span class="tag reported">reported</span></td><td class="src">TrendForce HBM bulletin 2026-11-19; Herald Corp/TrendForce roadshow (2026-11-18); VLSI Korea model (2026-11-16); TrendForce press 2026-09-29</td></tr>
+<tr><td>DDR5/server DRAM prices</td><td>16Gb DDR5 chip contract price $8.70 (Oct 2025) → $48 (Sep 2026), +451%; DDR4 8Gb record $27.50 (Oct 2026) — DDR4 per-Gb now costs more than DDR5. Q3 2026 DRAM industry revenue ~$192.6B (+24.5% QoQ, +369% YoY per Counterpoint) while bit shipments grew ~4%. Server DRAM undersupplied through 4Q26; TrendForce expects 2027 price gains to narrow quarter by quarter, flat in 2H27.</td><td><span class="tag reported">reported</span></td><td class="src">TechRadar (2026-11-11); vlsi.kr "7 facts" (2026-11-14); TrendForce press 2026-12-01; TrendForce Server DIMM Price reports Oct/Nov 2026</td></tr>
+<tr><td>HBM4 pricing</td><td>Samsung reported HBM4 asking price for 2027 annual contracts $4.5–4.9/Gb vs HBM3E LTA reference ~$1.50/Gb. 8-Hi HBM4 carries ~10–20% premium per Gb over 12-Hi (base-die cost spread over fewer dies).</td><td><span class="tag reported">reported</span></td><td class="src">VLSI Korea (2026-11-16); TrendForce press 2026-09-29</td></tr>
+<tr><td>Capital limits</td><td>AI capex forecast $1.52T in 2027 (+60% YoY per TrendForce); NVIDIA claims ~$1T in orders through 2027 (Huang, GTC 2026); NVIDIA expects supply bottleneck at least through fiscal 2028; memory cost described by NVIDIA as "extreme pricing conditions."</td><td><span class="tag reported">reported</span></td><td class="src">Herald Corp (2026-11-18); ModulEdge Rubin guide (2026-06-07); insidedeeptech guides (2026-10)</td></tr>
+<tr><td>Memory-driven spec downgrades</td><td>TrendForce: "HBM Downgrade Drives KV Cache Offload Demand" (2026-09-21 report title); GPU/ASIC vendors evaluating reduced HBM capacity per device; MI450X = MI455X compute with 288 GB instead of 432 GB HBM4.</td><td><span class="tag reported">reported</span></td><td class="src">TrendForce report titles (2026); datastudios.org (2026-11-15)</td></tr>
+<tr><td>Commodity compute still constrained</td><td>TrendForce 4Q26: server CPUs (esp. from agentic AI + inference demand) in short supply through 2026; Intel next-gen server launch slipped to 2027; Arm-based server CPUs taking "much larger share."</td><td><span class="tag reported">reported</span></td><td class="src">TrendForce Server DRAM Industry Analysis 4Q26 (2026-12-03)</td></tr>
+</table>
+</div>
+<div class="q"><strong>Open questions:</strong>
+<ul>
+<li>Actual realized vs requested interconnection MW varies 5–10x by market (ERCOT ~7% realization vs PJM ~49%) — which market's ratio should buyers underwrite?</li>
+<li>Kyber/Rubin Ultra specs are "in flux" (die cuts, 2028 slip reports) — no official 2026 spec sheet exists; how much should be assumed?</li>
+<li>What is the true marginal cost of a kW in constrained markets (PJM capacity cap $325–333/MW-day ≈ $118–121/kW-month)?</li>
+<li>Is CXMT's ramp (10 fabs in 2 years, per TrendForce news) enough to break the memory supercycle, and when?</li>
+</ul></div>
+</section>
+
+<section id="research-ch11">
+<h2>Ch 11 — Rack architecture</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch12">
+<h2>Ch 12 — Memory tiers</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch13">
+<h2>Ch 13 — Network flows</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch14">
+<h2>Ch 14 — Cooling / power / facility checklist</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch15">
+<h2>Ch 15 — Reference rack designs</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch16">
+<h2>Ch 16 — Anatomy of agentic workloads</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch17">
+<h2>Ch 17 — Orchestration</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch18">
+<h2>Ch 18 — Multi-agent swarms</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch19">
+<h2>Ch 19 — Workflow diagrams</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+<section id="research-ch20">
+<h2>Ch 20 — Agentic stacks</h2>
+<div class="summary"><em>Pending research.</em></div>
+<div class="findings">Pending.</div>
+<div class="q"><strong>Open questions:</strong> pending.</div>
+</section>
+
+</body>
+</html>
