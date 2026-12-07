@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""Generate the researchagent repository index."""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PUBLISHED_ROOT = "https://emchan.github.io/researchagent"
+
+
+@dataclass(frozen=True)
+class Project:
+    slug: str
+    name: str
+    published_url: str
+    local_url: str
+    source_url: str
+
+
+PROJECTS = [
+    Project(
+        slug="llm",
+        name="llm",
+        published_url=f"{PUBLISHED_ROOT}/llm/",
+        local_url="llm/README.md",
+        source_url="llm/README.md",
+    ),
+    Project(
+        slug="aihw",
+        name="aihw",
+        published_url=f"{PUBLISHED_ROOT}/aihw/",
+        local_url="aihw/README.md",
+        source_url="aihw/README.md",
+    ),
+    Project(
+        slug="hwaccel",
+        name="hwaccel",
+        published_url=f"{PUBLISHED_ROOT}/hwaccel/",
+        local_url="hwaccel/README.md",
+        source_url="hwaccel/README.md",
+    ),
+    Project(
+        slug="tensorverify",
+        name="tensorverify",
+        published_url=f"{PUBLISHED_ROOT}/tensorverify/",
+        local_url="tensorverify/README.md",
+        source_url="tensorverify/README.md",
+    ),
+    Project(
+        slug="agentic-ecosystem",
+        name="agentic-ecosystem",
+        published_url=f"{PUBLISHED_ROOT}/agentic-ecosystem/",
+        local_url="agentic-ecosystem/README.md",
+        source_url="agentic-ecosystem/README.md",
+    ),
+]
+
+# Research-flow order, matching README.md. Keep this list explicit so new projects are
+# deliberately added rather than accidentally published.
+PROJECT_SLUGS = [project.slug for project in PROJECTS]
+
+
+def slugify(value: str) -> str:
+    value = re.sub(r"[*`_\[\]()]", "", value).strip().lower()
+    value = re.sub(r"[^a-z0-9]+", "-", value).strip("-")
+    return value or "section"
+
+
+def heading(level: int, heading_id: str, title: str) -> str:
+    escaped_title = html.escape(title)
+    escaped_id = html.escape(heading_id, quote=True)
+    return (
+        f'<h{level} id="{escaped_id}" tabindex="-1">'
+        f'<a class="hash-link" href="#{escaped_id}" '
+        f'aria-label="Jump to {escaped_title}">#</a> '
+        f"{escaped_title}</h{level}>"
+    )
+
+
+def root_scope(project_slug: str) -> str:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    marker = f"| **[{project_slug}]("
+    for line in readme.splitlines():
+        if not line.startswith(marker):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 2:
+            return cells[1]
+    raise ValueError(f"Could not find scope for {project_slug} in README.md")
+
+
+def root_boundaries(project_slug: str) -> str:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    marker = f"| **[{project_slug}]("
+    for line in readme.splitlines():
+        if not line.startswith(marker):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 3:
+            return cells[2]
+    return ""
+
+
+def procedure_outline(text: str) -> list[str]:
+    heading_match = re.search(r"(?m)^##\s+(?:Procedure|Recipe)\s*$", text)
+    if not heading_match:
+        return []
+
+    start = heading_match.end()
+    next_section = re.search(r"(?m)^##\s+", text[start:])
+    end = start + next_section.start() if next_section else len(text)
+    procedure = text[start:end]
+
+    items: list[str] = []
+    for match in re.finditer(r"(?m)^\d+\.\s+\*\*(.+?)\*\*", procedure, re.S):
+        item = re.sub(r"\s+", " ", match.group(1)).strip()
+        items.append(item)
+    return items
+
+
+def llm_outline(text: str) -> list[str]:
+    items: list[str] = []
+    for line in text.splitlines():
+        match = re.match(r"^###\s+(.+?)\s*$", line)
+        if match and match.group(1).startswith("Chapter "):
+            items.append(match.group(1))
+    for line in text.splitlines():
+        if line.startswith("### References"):
+            items.append("References")
+            break
+    return items
+
+
+def agentic_outline(text: str) -> list[str]:
+    items: list[str] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        part = re.match(r"^###\s+(Part\s+[IVX]+:\s+.+?)\s*$", stripped)
+        chapter = re.match(r"^####\s+(Ch\s+\d+\.\s+.+?)\s*$", stripped)
+        appendix = re.match(r"^-\s+\*\*(Appendix\s+[A-Z]:\s+.+?)\*\*", stripped)
+        if part:
+            items.append(part.group(1))
+        elif chapter:
+            items.append(chapter.group(1))
+        elif appendix:
+            items.append(appendix.group(1))
+    return items
+
+
+def project_outline(project_slug: str, text: str) -> list[str]:
+    if project_slug == "llm":
+        items = llm_outline(text)
+    elif project_slug == "agentic-ecosystem":
+        items = agentic_outline(text)
+    else:
+        items = procedure_outline(text)
+
+    # Preserve order while removing duplicates.
+    seen: set[str] = set()
+    unique: list[str] = []
+    for item in items:
+        normalized = re.sub(r"\s+", " ", item).strip()
+        if normalized and normalized not in seen:
+            seen.add(normalized)
+            unique.append(normalized)
+    return unique
+
+
+def render_link(label: str, target: str, class_name: str = "") -> str:
+    class_attr = f' class="{class_name}"' if class_name else ""
+    return f'<a{class_attr} href="{html.escape(target, quote=True)}">{html.escape(label)}</a>'
+
+
+def render_project(project: Project, scope: str, boundaries: str, outline: list[str]) -> str:
+    project_id = project.slug
+    scope_id = f"{project_id}-scope"
+    outline_id = f"{project_id}-outline"
+
+    source_readme = project.source_url
+    published_link = render_link("Published project", project.published_url, "project-link")
+    readme_link = render_link("Project README", source_readme, "project-link")
+    local_output_link = ""
+    local_output = ROOT / project.slug / "index.html"
+    if local_output.exists():
+        local_output_link = render_link(
+            "Checked-in generated output",
+            f"{project.slug}/index.html",
+            "project-link",
+        )
+
+    outline_items = []
+    for index, item in enumerate(outline, start=1):
+        item_id = f"{project_id}-outline-{index}"
+        outline_items.append(
+            f'<li id="{html.escape(item_id, quote=True)}" tabindex="-1">'
+            f'{html.escape(item)}</li>'
+        )
+
+    if not outline_items:
+        outline_items.append(
+            f'<li id="{project_id}-outline-1" tabindex="-1">'
+            "No numbered procedure headings found; see project README.</li>"
+        )
+
+    links = "\n        ".join(
+        link for link in [published_link, readme_link, local_output_link] if link
+    )
+    boundaries_html = ""
+    if boundaries:
+        boundaries_html = f"\n      <p><strong>Boundaries:</strong> {html.escape(boundaries)}</p>"
+
+    return f"""
+    <section class="project" id="{html.escape(project_id, quote=True)}" data-project="{html.escape(project_id, quote=True)}" aria-labelledby="{html.escape(project_id, quote=True)}-heading" tabindex="-1">
+      {heading(2, project_id + "-heading", project.name)}
+      <div class="project-links">
+        {links}
+      </div>
+      {heading(3, scope_id, "Scope")}
+      <p>{html.escape(scope)}</p>{boundaries_html}
+      {heading(3, outline_id, "Outline")}
+      <ol class="outline">
+        {"".join(outline_items)}
+      </ol>
+    </section>
+    """
+
+
+def render(projects_html: str, model: str, generated_date: str) -> str:
+    search_results_heading = heading(2, "search-results-heading", "Search results")
+    page_heading = heading(1, "researchagent", "researchagent")
+    shared_link = render_link("Shared report scaffolding", "REPORTING.md")
+    readme_link = render_link("Repository README", "README.md")
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Index of researchagent subprojects, scope, outlines, and shared report scaffolding.">
+  <title>researchagent — project index</title>
+  <style>
+    :root {{
+      color-scheme: light dark;
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --ink: #17203a;
+      --muted: #4a5a7a;
+      --accent: #0b63d6;
+      --line: #d6deef;
+      --warn: #fff4cc;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      :root {{
+        --bg: #0f1420;
+        --panel: #171e2e;
+        --ink: #e8ecf5;
+        --muted: #9fb0cc;
+        --accent: #5aa9ff;
+        --line: #2a3550;
+        --warn: #2c2412;
+      }}
+    }}
+    * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
+    body {{
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }}
+    a {{ color: var(--accent); }}
+    main {{ max-width: 1100px; margin: 0 auto; padding: 24px 20px 120px; }}
+    header {{ max-width: 1100px; margin: 0 auto; padding: 32px 20px 12px; }}
+    .skip-link {{
+      position: absolute; left: -9999px; top: 8px; background: var(--panel);
+      color: var(--ink); padding: .5em; z-index: 1000;
+    }}
+    .skip-link:focus {{ left: 8px; }}
+    h1, h2, h3 {{ line-height: 1.2; }}
+    h1 {{ font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: .4rem; }}
+    h2 {{ margin-top: 0; }}
+    h3 {{ margin-top: 1.4rem; }}
+    .hash-link {{
+      color: var(--muted); text-decoration: none; font-weight: 700;
+      margin-right: .2em; opacity: .72;
+    }}
+    .hash-link:hover, .hash-link:focus {{ color: var(--accent); opacity: 1; }}
+    .meta, .muted {{ color: var(--muted); }}
+    .search-panel {{
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px; margin: 18px 0 24px;
+    }}
+    #project-search {{
+      width: 100%; padding: .75em .9em; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--bg); color: var(--ink); font: inherit;
+    }}
+    #project-search:focus {{ outline: 3px solid var(--accent); outline-offset: 2px; }}
+    .search-help {{ color: var(--muted); font-size: .92rem; margin-bottom: .5rem; }}
+    .search-results {{
+      list-style: none; padding: 0; margin: 12px 0 0;
+      max-height: 320px; overflow-y: auto;
+    }}
+    .search-results li {{ margin: 4px 0; }}
+    .search-results a {{
+      display: block; padding: .45em .6em; border-radius: 8px; text-decoration: none;
+    }}
+    .search-results a:hover, .search-results a:focus {{ background: var(--bg); }}
+    .search-result-context {{ color: var(--muted); font-size: .88rem; }}
+    .project {{
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 22px; margin: 24px 0;
+    }}
+    .project[hidden] {{ display: none; }}
+    .project-links {{ display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }}
+    .project-links a {{
+      border: 1px solid var(--line); border-radius: 8px; padding: .35em .65em;
+      text-decoration: none;
+    }}
+    .outline {{ columns: 2; column-gap: 32px; padding-left: 1.4em; }}
+    .outline li {{ break-inside: avoid; margin: .35em 0; }}
+    .outline li:focus {{ outline: 2px solid var(--accent); outline-offset: 3px; }}
+    [hidden] {{ display: none !important; }}
+    .ai-disclaimer {{
+      position: fixed; right: 12px; bottom: 12px; z-index: 100;
+      max-width: min(360px, calc(100vw - 24px)); background: var(--warn); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 10px; padding: .65em .8em;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25); font-size: .82rem;
+    }}
+    @media (max-width: 720px) {{
+      .outline {{ columns: 1; }}
+      .ai-disclaimer {{ left: 12px; right: 12px; max-width: none; }}
+    }}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    {page_heading}
+    <p>Experiments in autonomous deep research across linked subprojects. Shared report
+       scaffolding: {shared_link}. Repository instructions: {readme_link}.</p>
+    <p class="meta"><strong>Model:</strong> {html.escape(model)} ·
+       <strong>Generation date:</strong> {html.escape(generated_date)}</p>
+  </header>
+
+  <main id="main">
+    <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
+      {heading(2, "project-search-panel-heading", "Find a project or outline item")}
+      <p class="search-help">Live search filters projects and outline entries. Results link to
+         sections; use each heading’s <code>#</code> permalink for a stable jump target.</p>
+      <label for="project-search">Search projects, scope, boundaries, and outlines</label>
+      <input id="project-search" type="search" autocomplete="off" placeholder="e.g. memory, GEMM, verification, racks…"
+             aria-controls="search-results" aria-describedby="search-status">
+      <p id="search-status" class="muted" aria-live="polite"></p>
+      {search_results_heading}
+      <ul id="search-results" class="search-results"></ul>
+    </section>
+
+    {projects_html}
+  </main>
+
+  <div class="ai-disclaimer" role="note">
+    <strong>AI-generated — may have mistakes.</strong> Verify important claims against cited
+    sources. Model + generation date are shown above; use <code>model not recorded</code> /
+    <code>date not recorded</code> when attribution is unavailable.
+  </div>
+
+  <script>
+    (() => {{
+      const search = document.getElementById('project-search');
+      const results = document.getElementById('search-results');
+      const status = document.getElementById('search-status');
+      const projects = Array.from(document.querySelectorAll('section.project'));
+
+      function norm(value) {{
+        return (value || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+      }}
+
+      function headingTitle(element) {{
+        if (!element) return '';
+        return norm(element.textContent.replace(/^#\\s*/, ''));
+      }}
+
+      function buildIndex() {{
+        const items = [];
+        document.querySelectorAll('h1[id], h2[id], h3[id]').forEach((element) => {{
+          items.push({{
+            target: element.id,
+            title: headingTitle(element),
+            context: 'Section heading',
+            text: norm(element.textContent),
+            project: element.closest('section.project')?.dataset.project || 'researchagent',
+          }});
+        }});
+
+        projects.forEach((project) => {{
+          const projectName = headingTitle(project.querySelector('h2'));
+          items.push({{
+            target: project.id,
+            title: projectName,
+            context: 'Project',
+            text: norm(project.textContent),
+            project: project.dataset.project,
+          }});
+          project.querySelectorAll('.outline li[id]').forEach((item) => {{
+            items.push({{
+              target: item.id,
+              title: norm(item.textContent),
+              context: `${{projectName}} outline`,
+              text: norm(item.textContent + ' ' + projectName),
+              project: project.dataset.project,
+            }});
+          }});
+        }});
+        return items;
+      }}
+
+      function jumpTo(targetId, clearSearch = true) {{
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        if (clearSearch && search.value) {{
+          search.value = '';
+          updateSearch();
+        }}
+        const project = target.closest('section.project');
+        if (project) project.hidden = false;
+        const panel = target.closest('[hidden]');
+        if (panel) panel.hidden = false;
+        history.pushState(null, '', `#${{targetId}}`);
+        target.scrollIntoView({{ block: 'start', behavior: 'smooth' }});
+        target.focus({{ preventScroll: true }});
+      }}
+
+      function resultLink(item) {{
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${{item.target}}`;
+        const title = document.createElement('span');
+        title.textContent = item.title || item.target;
+        const context = document.createElement('span');
+        context.className = 'search-result-context';
+        context.textContent = ` — ${{item.context}}`;
+        a.append(title, context);
+        a.addEventListener('click', (event) => {{
+          event.preventDefault();
+          jumpTo(item.target);
+        }});
+        li.append(a);
+        return li;
+      }}
+
+      function updateSearch() {{
+        const query = norm(search.value);
+        const tokens = query.split(' ').filter(Boolean);
+        let index = buildIndex();
+
+        projects.forEach((project) => {{
+          const projectText = norm(project.textContent);
+          project.hidden = tokens.length > 0 && !tokens.every((token) => projectText.includes(token));
+        }});
+
+        if (tokens.length) {{
+          index = index.filter((item) => {{
+            const haystack = norm(`${{item.title}} ${{item.text}} ${{item.context}} ${{item.project}}`);
+            return tokens.every((token) => haystack.includes(token));
+          }});
+        }}
+
+        // Keep results compact: headings and project entries first, outline matches second.
+        index.sort((a, b) => {{
+          const rank = (item) => item.context === 'Project' ? 0 : item.context === 'Section heading' ? 1 : 2;
+          return rank(a) - rank(b);
+        }});
+        const shown = query ? index.slice(0, 50) : [];
+        results.replaceChildren(...shown.map(resultLink));
+        status.textContent = query
+          ? `${{index.length}} match${{index.length === 1 ? '' : 'es'}}; showing ${{shown.length}}.`
+          : `${{projects.length}} subprojects. Type to search live.`;
+      }}
+
+      document.querySelectorAll('.hash-link').forEach((link) => {{
+        link.addEventListener('click', (event) => {{
+          event.preventDefault();
+          const targetId = link.getAttribute('href').slice(1);
+          jumpTo(targetId, false);
+        }});
+      }});
+
+      search.addEventListener('input', updateSearch);
+      search.addEventListener('keydown', (event) => {{
+        if (event.key === 'Enter') {{
+          const first = results.querySelector('a');
+          if (first) {{
+            event.preventDefault();
+            first.click();
+          }}
+        }} else if (event.key === 'Escape') {{
+          search.value = '';
+          updateSearch();
+        }}
+      }});
+
+      window.addEventListener('hashchange', () => {{
+        if (location.hash.length > 1) jumpTo(decodeURIComponent(location.hash.slice(1)), false);
+      }});
+
+      updateSearch();
+      if (location.hash.length > 1) {{
+        const targetId = decodeURIComponent(location.hash.slice(1));
+        requestAnimationFrame(() => jumpTo(targetId, false));
+      }}
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    rendered_projects: list[str] = []
+    for project in PROJECTS:
+        readme_path = ROOT / project.slug / "README.md"
+        text = readme_path.read_text(encoding="utf-8")
+        scope = root_scope(project.slug)
+        boundaries = root_boundaries(project.slug)
+        outline = project_outline(project.slug, text)
+        rendered_projects.append(render_project(project, scope, boundaries, outline))
+
+    generated_date = os.environ.get("REPORT_DATE") or date.today().isoformat()
+    model = os.environ.get("REPORT_MODEL") or os.environ.get("MODELNAME") or "model not recorded"
+    output = render("\n".join(rendered_projects), model, generated_date)
+    output = "\n".join(line.rstrip() for line in output.splitlines()) + "\n"
+    (ROOT / "index.html").write_text(output, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

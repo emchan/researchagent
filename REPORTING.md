@@ -19,12 +19,22 @@ need this repository file in order to render.
   explicitly permits them. Preserve any local restriction against external assets.
 - **Structure.** Include a left-side outline or equivalent navigation, visible section
   headings, clear captions, no hidden essential content, readable styling, and clean professional
-  design. Add deep-linkable anchors; add section permalinks, section search, tab handling, or
-  back-history restoration when required locally. Preserve local navigation requirements.
+  design. Add stable deep-linkable anchors. Preserve local navigation requirements.
+- **Live search + `#` heading jumps.** Include an always-available live search box; on
+  multipage or tabbed reports, provide it on every page/tab or as document-wide search. Filter
+  matching section headings and content in real time without reloading. Results should identify
+  the section and containing page/tab; selecting one must jump to the target, open any containing
+  tab/panel, scroll it into view, restore focus, and preserve back-history where possible.
+  Every section heading must carry a visible `#` permalink. Clicking `#` must jump to that
+  heading, update the URL fragment, open any containing tab/panel, and scroll it into view;
+  deep links to those anchors must work. Keep keyboard accessibility and stricter local
+  navigation requirements.
 - **Code blocks.** Syntax-highlight all code blocks. Specify the language when known, preserve
   code content accurately, use readable contrast, and embed any required highlighter or styles
-  rather than relying on external runtime assets. Preserve stricter local code-presentation
-  requirements.
+  rather than relying on external runtime assets. Before every code sample, include a standalone
+  plain-English paragraph explaining what the sample does, including its purpose and key
+  behavior; do not rely on comments inside the code or an explanation only afterward. Preserve
+  stricter local code-presentation requirements.
 - **Completion and naming.** Follow the subproject output name, sanitization, report copy,
   checkpoint location, and required sections. Use the current date for date-sensitive snapshots
   unless a source date is explicitly requested. Preserve any output-name `{MODELNAME}`,
@@ -42,6 +52,16 @@ need this repository file in order to render.
   every page/tab, or one floating notice for the whole document. Require readers to verify
   important claims against cited sources. Keep any stricter local placement, wording, or
   source list.
+
+## Repository-level index
+
+When a repository contains multiple research subprojects, generate a root `index.html` that links
+to every subproject and identifies its scope and outline. Include the shared scaffolding and
+cross-project references where relevant; make project, section, and outline entries searchable
+with the live search box. Apply the same navigation, anchor, accessibility, attribution,
+disclaimer, and rendering checks. Keep generated content synchronized with subproject READMEs;
+provide a reproducible generator rather than maintaining a second hand-written copy when
+practical.
 
 ## Figures, charts, tables, and infographics
 
@@ -105,6 +125,8 @@ finishing, verify:
       permitted CDN use is explicitly allowed; local style, TTS, figure, and output checks.
 - [ ] Project-specific required artifacts, takeaways, worked examples, per-section content,
       tables, and minimum content requirements.
+- [ ] Every code sample is syntax-highlighted and preceded by a standalone plain-English
+      paragraph explaining what it does.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
 visual polish, accuracy, citations, numbering, source labels, captions, tables, figures, and

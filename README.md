@@ -26,6 +26,10 @@ to sibling projects instead of repeating their full scope.
 
 ## Cross-project map
 
+**Generated repository index:** [index.html](index.html) links to every subproject with its scope,
+outline, related-project boundaries, checked-in outputs where available, shared scaffolding, and
+a live search box. Regenerate it after changing subproject scope or outlines.
+
 **Suggested flow:** model requirements in `llm` → hardware mechanisms in `aihw` → working kernels
 and backend coverage in `hwaccel` → correctness in `tensorverify` → rack, cluster, economic,
 policy, vendor, and strategic implications in `agentic-ecosystem`. Verification can proceed in
