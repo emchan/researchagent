@@ -250,7 +250,7 @@ def inline(s):
 
 DRIVER_CHAIN_INFORFA = """
 <div class="chainbox" id="driverchain">
-<h3>Acceleration chain — framework to accelerator driver</h3>
+<h2>Acceleration chain — framework to accelerator driver</h2>
 <p class="chain-sub">AI software stacks reach accelerator hardware through libraries, then the Linux
 compute framework, then the device driver and finally the AI accelerator. Hover a stage for details.</p>
 <div class="chain-flow">
@@ -646,7 +646,7 @@ def main():
         if os.path.exists(p):
             content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
             if key == "drivers":
-                content = content.rstrip() + "\n" + DRIVER_CHAIN_INFORFA + "\n"
+                content = DRIVER_CHAIN_INFORFA.strip() + "\n\n" + content.strip() + "\n"
             panels.append((key, label, content))
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
@@ -739,9 +739,12 @@ td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{c
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 .ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
 .doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}
-.doc .chainbox h3{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.doc .chain-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
-.doc .chain-node{flex:1;min-width:200px;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px;margin:6px}.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}
+.doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
+.doc .chain-node{width:100%;min-width:0;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-flow .chain-node:last-child{margin-bottom:0}
+.doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}
 .doc .chain-link{width:2px;background:var(--line);min-height:18px}
 .doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
 .ai-float b{color:#9a3412}
