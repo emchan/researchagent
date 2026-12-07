@@ -81,7 +81,6 @@ particular attention to two questions:
      - **If it compiles, it is correct (almost): an introduction to Lean 4 for ZK systems and engineering** — LambdaClass — <https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/>
      - **Bend 2** — a fast language that blocks AI mistakes via proof — <https://github.com/bendlang/bend>
      - **Clara** — project management for software teams that work with coding agents — <https://github.com/sherwinvishesh/clara>
-      
 5. **Write the findings.** Write a descriptive summary of the main points and
    how they may apply to other hardware, in **`findings-MODELNAME.html`**, in **academic
    style**, with clear sections covering:
@@ -121,4 +120,21 @@ particular attention to two questions:
 - **Intel vISA** — <https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md>
 - **Trainium** — <https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html>
 
-Make sure findings.html is self contained with images, javascript, tables etc embedded. Add an outline to the left side that jumps to the different sections.
+## Other notes and hints
+
+- **Figure labels.** Label each figure with a number and a caption (e.g., "Figure 3. …"), numbered sequentially through the document.
+- **Self-contained findings.** Make sure `findings-MODELNAME.html` is self-contained: all images, JavaScript, and tables embedded inline (no external assets).
+- **Left-side outline.** Add an outline to the left side that jumps to the different sections.
+- **Executive-summary infographic.** Create a large interactive infographic in the executive summary showing the salient points of this article.
+- **Per-section infographics.** Add an interactive infographic for each section illustrating the main ideas.
+- **Takeaways boxes.** Ensure each section has a takeaways box with 3 bullet points of things to note.
+- **ISA comparison table.** Make an ISA comparison table across architectures that compares types of instructions such as data movement, compute, synchronization, etc.
+- **AI-generated disclaimer.** Add a floating window in the **lower left** corner noting that this article was AI-generated and may contain errors.
+- **Math infographic.** Show full worked examples of the mathematics used for formal verification (e.g., happens-before orderings, weak-memory axioms, GEMM accumulation semantics, round-off/tolerance bounds) inside an interactive infographic.
+- **Bug & issue table.** Build a table listing every bug and potential issue found using these formal methods, noting where the bug was found (paper/tool/kernel) and its potential severity and likelihood.
+- **Code samples.** Show code samples when applicable and possible (Lean 4 proof statements, PTX/ISA snippets, kernel source, verification harnesses), embedded inline.
+- **Per-article notes.** Save detailed notes on each article in `notes/ARTICLENAME.html`.
+- **Abstract + contributions in notes.** Include the article's abstract in each detailed note, plus a bulleted list of contributions of the paper/reference, noting the **context**, **method**, and **findings**.
+- **Full-text copies.** Save an HTML copy of the full text of each article in `references/ARTICLENAME.html`.
+- **Parallel subagents.** This analysis is very large; launch subagents to help control pollution of the main context and process items in parallel. **Limit to 3 subagents and one main agent for stability.**
+- **Write out partial results while processing.** Persist intermediate results as they are produced — each article's notes and full-text copy as soon as it is studied, section fragments as they are drafted, and a running progress log (`PROGRESS.md`) — so that no work is lost if a step, subagent, or session fails, and so progress is always visible.
