@@ -242,6 +242,7 @@ def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", image, s)
     s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"<code>(docs/[A-Za-z0-9_./-]*\.md)</code>", r'<a href="\1"><code>\1</code></a>', s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     return s
 
