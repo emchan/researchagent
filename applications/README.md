@@ -256,6 +256,14 @@ classes + evaluation.
   `tools/check`. Findings are not human-reviewed; project owners must check correctness + scope.
   Check current service + OSS Scanner terms + repository restrictions + output access; don't infer
   vulnerability counts, patches, or disclosure beyond what is reported.
+- **[Codex Security](https://github.com/openai/codex-security)** — Codex Security CLI + TypeScript
+  SDK + Codex workflows + GitHub Action for finding, investigating, validating, fixing, and verifying
+  security vulnerabilities. Scan repositories, selected paths, Git changes, or multiple repositories;
+  standard + deep scans; source evidence + exclusions + coverage; generated patches + existing-fix
+  checks; threat models; `SECURITY.md`; findings + duplicates + severity + owners; SARIF / JSON /
+  CSV + issue / cloud / findings-service integrations. Check version + sandboxing + permissions +
+  provider + API access + trusted-cyber + cost + patch review + current terms; test only authorized
+  code + environments.
 
 Coverage + evaluation:
 
