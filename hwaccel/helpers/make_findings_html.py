@@ -226,7 +226,10 @@ def inline(s):
         href = m.group(2)
         if re.search(r"\s", href):  # not a valid Markdown destination; leave as code/text
             return m.group(0)
-        return f'<a href="{html.escape(rewrite_href(href))}">{m.group(1)}</a>'
+        href = rewrite_href(href)
+        if href.endswith(".md"):
+            href = href[:-3] + ".html"
+        return f'<a href="{html.escape(href)}">{m.group(1)}</a>'
 
     def image(m):
         alt, src = m.group(1), m.group(2)
@@ -242,7 +245,7 @@ def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", image, s)
     s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"<code>(docs/[A-Za-z0-9_./-]*\.md)</code>", r'<a href="\1"><code>\1</code></a>', s)
+    s = re.sub(r"<code>(docs/[A-Za-z0-9_./-]*\.md)</code>", lambda m: f'<a href="{m.group(1)[:-3]}.html"><code>{m.group(1)[:-3]}.html</code></a>', s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     return s
 
@@ -254,14 +257,14 @@ DRIVER_CHAIN_INFORFA = """
 <p class="chain-sub">AI software stacks reach accelerator hardware through libraries, then the Linux
 compute framework, then the device driver and finally the AI accelerator. Hover a stage for details.</p>
 <div class="chain-flow">
-<div class="chain-node" data-chain="AI Framework" title="AI Framework — PyTorch / TensorFlow / JAX / vLLM / SGLang / TGI: application-level model execution; dispatches kernels and collectives through libraries."><div class="chain-name">AI Framework</div><div class="chain-tag"><a href="docs/software/pytorch.md">PyTorch</a> / <a href="docs/software/tensorflow.md">TensorFlow</a> / <a href="docs/software/jax.md">JAX</a> / <a href="docs/software/vllm.md">vLLM</a> / <a href="docs/software/sglang.md">SGLang</a> / <a href="docs/software/tgi.md">TGI</a> / …</div><div class="chain-det">Application-level model execution; dispatches kernels and collectives through libraries.</div></div>
+<div class="chain-node" data-chain="AI Framework" title="AI Framework — PyTorch / TensorFlow / JAX / vLLM / SGLang / TGI: application-level model execution; dispatches kernels and collectives through libraries."><div class="chain-name">AI Framework</div><div class="chain-tag"><a href="docs/software/pytorch.html">PyTorch</a> / <a href="docs/software/tensorflow.html">TensorFlow</a> / <a href="docs/software/jax.html">JAX</a> / <a href="docs/software/vllm.html">vLLM</a> / <a href="docs/software/sglang.html">SGLang</a> / <a href="docs/software/tgi.html">TGI</a> / …</div><div class="chain-det">Application-level model execution; dispatches kernels and collectives through libraries.</div></div>
 <div class="chain-link"></div>
-<div class="chain-node" data-chain="AI Library" title="AI Library — NCCL / RCCL / oneCCL / DeepEP / DeepGEMM / ROCm / oneDNN / XLA / Triton / MSCCL: collective kernels, GEMM/MoE, attention, memory management (DMA-BUF / SHMEM / USM)."><div class="chain-name">AI Library</div><div class="chain-tag"><a href="docs/software/nccl.md">NCCL</a> / <a href="docs/software/rccl.md">RCCL</a> / oneCCL / <a href="docs/software/deep-ep.md">DeepEP</a> / <a href="docs/software/deep-gemm.md">DeepGEMM</a> / ROCm / oneDNN / <a href="docs/software/triton.md">Triton</a> / <a href="docs/software/msccl.md">MSCCL</a></div><div class="chain-det">Collective kernels, GEMM/MoE, attention and memory management (DMA-BUF / SHMEM / USM).</div></div>
+<div class="chain-node" data-chain="AI Library" title="AI Library — NCCL / RCCL / oneCCL / DeepEP / DeepGEMM / ROCm / oneDNN / XLA / Triton / MSCCL: collective kernels, GEMM/MoE, attention, memory management (DMA-BUF / SHMEM / USM)."><div class="chain-name">AI Library</div><div class="chain-tag"><a href="docs/software/nccl.html">NCCL</a> / <a href="docs/software/rccl.html">RCCL</a> / oneCCL / <a href="docs/software/deep-ep.html">DeepEP</a> / <a href="docs/software/deep-gemm.html">DeepGEMM</a> / ROCm / oneDNN / <a href="docs/software/triton.html">Triton</a> / <a href="docs/software/msccl.html">MSCCL</a></div><div class="chain-det">Collective kernels, GEMM/MoE, attention and memory management (DMA-BUF / SHMEM / USM).</div></div>
 <div class="chain-link"></div>
-<div class="chain-node" data-chain="Linux Compute Driver" title="Linux Compute Driver — DRM_ACCEL / DRM / DMA-BUF / GEM / scheduler: Compute Acceleration Framework and DRM compute path owning scheduling, allocation and fault isolation for ML accelerators."><div class="chain-name">Linux Compute Driver</div><div class="chain-tag"><a href="docs/drivers.md">DRM_ACCEL</a> / DRM / DMA-BUF / GEM / scheduler</div><div class="chain-det">Compute Acceleration Framework and DRM compute path owning scheduling, allocation and faults for ML accelerators.</div></div>
-<div class="chain-node" data-chain="AI Accelerator Hardware" title="AI Accelerator Hardware — AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI: NPU or GPU silicon executing inference/training workloads."><div class="chain-name">AI Accelerator Hardware</div><div class="chain-tag">AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI</div><div class="chain-det">NPU or GPU silicon that executes inference/training workloads; see the backend catalog in <a href="docs/kernels.md">docs/kernels.md</a>.</div></div>
+<div class="chain-node" data-chain="Linux Compute Driver" title="Linux Compute Driver — DRM_ACCEL / DRM / DMA-BUF / GEM / scheduler: Compute Acceleration Framework and DRM compute path owning scheduling, allocation and fault isolation for ML accelerators."><div class="chain-name">Linux Compute Driver</div><div class="chain-tag"><a href="docs/drivers.html">DRM_ACCEL</a> / DRM / DMA-BUF / GEM / scheduler</div><div class="chain-det">Compute Acceleration Framework and DRM compute path owning scheduling, allocation and faults for ML accelerators.</div></div>
+<div class="chain-node" data-chain="AI Accelerator Hardware" title="AI Accelerator Hardware — AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI: NPU or GPU silicon executing inference/training workloads."><div class="chain-name">AI Accelerator Hardware</div><div class="chain-tag">AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI</div><div class="chain-det">NPU or GPU silicon that executes inference/training workloads; see the backend catalog in <a href="docs/kernels.html">docs/kernels.html</a>.</div></div>
 </div>
-<div class="chain-legend">Layers correspond to the framework &rarr; library &rarr; driver &rarr; hardware mapping catalogued in <a href="docs/drivers.md"><code>docs/drivers.md</code></a>.</div>
+<div class="chain-legend">Layers correspond to the framework &rarr; library &rarr; driver &rarr; hardware mapping catalogued in <a href="docs/drivers.html"><code>docs/drivers.html</code></a>.</div>
 </div>
 """
 
@@ -651,6 +654,20 @@ def main():
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
                if os.path.exists(inf_src_path) else "")
+
+    # Write HTML mirror copies of each Markdown report (the Markdown stays the source).
+    md_paths = sorted(
+        glob.glob(os.path.join(DOCS, "*.md")) + glob.glob(os.path.join(DOCS, "software", "*.md")))
+    written_mirrors = []
+    for mp in md_paths:
+        base = os.path.basename(mp)
+        if base.startswith("."):
+            continue
+        html_text = md_to_html(open(mp, errors="replace").read())
+        mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")
+        with open(mirror, "w", encoding="utf-8") as f:
+            f.write(html_text)
+        written_mirrors.append(os.path.basename(mirror))
 
     trs = []
     for r in rows:
