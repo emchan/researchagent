@@ -1,3 +1,94 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Non-CUDA Hardware Optimization — mlx</title>
+<style>
+
+:root{--bg:#f6f8fa;--fg:#0f172a;--mut:#475569;--line:#dbe3ec;--blue:#1f3b5c;--green:#2d6a4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
+header{background:linear-gradient(120deg,#1f3b5c,#2d6a4f);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:#e8eef5;border-bottom:1px solid var(--line)}
+#findbar{padding:10px 24px 0;position:relative}
+#find{max-width:680px;position:relative}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid #9cc2e8;outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
+#sectionhits button:hover,#sectionhits button.on{background:#eaf3fb}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid #b9c6d4;background:#fff;color:var(--fg);padding:6px 12px;border-radius:6px}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--fg)}
+input#q{min-width:280px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{background:#eef3f8;position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{background:#dde8f3}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
+tbody tr:nth-child(even){background:#fbfdff}
+tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
+td.notes{max-width:420px;color:#334155}td.file{font-family:ui-monospace,monospace;font-size:12px;color:#334155}
+td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{color:var(--mut)}
+.backend{font-weight:700}.backend[data-b]::before{content:attr(data-b);font-size:11px}
+#tip{position:fixed;z-index:99;max-width:520px;background:#0f172a;color:#fff;padding:9px 12px;border-radius:7px;
+     font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+#count{color:var(--mut);margin-left:auto}
+.imgbox{margin:10px 0;border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px}
+.imgbox img{max-width:100%;height:auto;display:block;margin:auto}
+.panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
+.doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
+.doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
+.doc pre code{background:none;padding:0;border-radius:0;color:inherit}
+.doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
+.doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
+.doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}
+.doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
+.doc .chain-node{width:100%;min-width:0;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-flow .chain-node:last-child{margin-bottom:0}
+.doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:#1f3b5c}
+.doc .chain-link{width:2px;background:var(--line);min-height:18px}
+.doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
+.ai-float b{color:#9a3412}
+table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
+table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
+table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
+#svgbox svg{max-width:100%;height:auto}
+.exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
+.lede{max-width:1100px;color:#1e293b;font-size:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
+.stat span{color:var(--mut);font-size:12px}
+#quickstart td,#swot td{font-size:12.5px}
+#quickstart td.vn,#swot td.vn{font-weight:700;white-space:nowrap}
+.ev{font-weight:400;color:var(--mut);font-size:11px}
+ol.steps{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps li{margin:7px 0}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+#mastertbl{font-size:12px;min-width:1500px}
+#mastertbl thead th{position:sticky;top:0;z-index:2}
+.hint{color:var(--mut);font-size:12px}
+ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
+#swot{table-layout:fixed}#swot th:nth-child(1){width:150px}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+
+</style>
+</head>
+<body>
+<div class="doc">
 <h1 id="findings--mlx">Findings — mlx</h1>
 <p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 15 findings across 3 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
@@ -33,3 +124,6 @@
 <ul><li><strong>Commit:</strong> <code>e27df9d92b9141c100d9cb7f273c906854cc1d50</code></li><li><strong>Author / Date:</strong> George Guimarães (2026-11-29)</li><li><strong>File:</strong> <code>mlx/backend/metal/matmul.cpp</code></li><li><strong>Backend:</strong> <code>metal</code></li><li><strong>Notes:</strong> [Metal] Use 32x32 tiles in the steel GEMM for small M (#4961). Changes the GEMM micro-kernel tile size from the default to 32x32 on Metal for small M dimensions, which improves warp scheduling and reduces register pressure on Apple Silicon.</li></ul>
 <h3 id="15-cpu-fix-strided-half-precision-gemm-dimensions-in-bnns-and-simd_gemm-4947">15. [CPU] Fix strided half-precision GEMM dimensions in BNNS and simd_gemm (#4947)</h3>
 <ul><li><strong>Commit:</strong> <code>c3ff43b9f08f2a91a1bcbae51f87f01c512c1298</code></li><li><strong>Author / Date:</strong> Yunt1 (2026-11-24)</li><li><strong>File:</strong> <code>mlx/backend/cpu/gemms/bnns.cpp</code></li><li><strong>Backend:</strong> <code>cpu</code></li><li><strong>Notes:</strong> [CPU] Fix strided half-precision GEMM dimensions in BNNS and simd_gemm (#4947). Corrects the stride calculation in the CPU GEMM fallback paths for BNNS and simd_gemm when M dimension is not a multiple of the tile size, fixing wrong results in half-precision strided matrix multiplication.</li></ul>
+</div>
+</body>
+</html>

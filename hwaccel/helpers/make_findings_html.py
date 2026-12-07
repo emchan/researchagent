@@ -655,20 +655,6 @@ def main():
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
                if os.path.exists(inf_src_path) else "")
 
-    # Write HTML mirror copies of each Markdown report (the Markdown stays the source).
-    md_paths = sorted(
-        glob.glob(os.path.join(DOCS, "*.md")) + glob.glob(os.path.join(DOCS, "software", "*.md")))
-    written_mirrors = []
-    for mp in md_paths:
-        base = os.path.basename(mp)
-        if base.startswith("."):
-            continue
-        html_text = md_to_html(open(mp, errors="replace").read())
-        mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")
-        with open(mirror, "w", encoding="utf-8") as f:
-            f.write(html_text)
-        written_mirrors.append(os.path.basename(mirror))
-
     trs = []
     for r in rows:
         tip = (f"{r['message']} — {r['notes']}").replace('"', "&quot;")
@@ -1006,6 +992,29 @@ __PANELS__
 </script></body></html>
 """
     opts = lambda vals: "".join(f'<option value="{html.escape(v)}">{html.escape(v)}</option>' for v in vals)
+
+    # Write HTML mirror copies of each Markdown report, rendered with the same style as index.html.
+    # The Markdown files remain the source of truth; the mirrors are styled HTML copies for linking.
+    style_block = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
+    md_paths = sorted(
+        glob.glob(os.path.join(DOCS, "*.md")) + glob.glob(os.path.join(DOCS, "software", "*.md")))
+    written_mirrors = []
+    for mp in md_paths:
+        base = os.path.basename(mp)
+        if base.startswith("."):
+            continue
+        html_text = md_to_html(open(mp, errors="replace").read())
+        mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")
+        doc_html = (
+            "<!doctype html>\n<html lang=en><head><meta charset=utf-8>\n"
+            '<meta name=viewport content="width=device-width,initial-scale=1">\n'
+            f"<title>Non-CUDA Hardware Optimization — {base[:-3]}</title>\n<style>\n"
+            f"{style_block}\n</style>\n</head>\n<body>\n<div class=\"doc\">\n{html_text}\n</div>\n</body>\n</html>\n"
+        )
+        with open(mirror, "w", encoding="utf-8") as f:
+            f.write(doc_html)
+        written_mirrors.append(os.path.basename(mirror))
+
     page = (tpl.replace("__N__", str(len(rows))).replace("__P__", str(len(projects)))
             .replace("__B__", str(len(back_used))).replace("__A__", str(len(authors)))
             .replace("__POPTS__", opts(projects)).replace("__BOPTS__", opts(back_used))
