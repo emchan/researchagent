@@ -225,6 +225,15 @@ Tasks + evaluation:
   named + JSON arguments; ordinary Unix tools. **Developer demo, not production ready; only trusted
   servers; mounting discovers catalogs immediately; tool callers can act with backend MCP
   credentials; use HTTPS for bearer tokens; check permissions + sandboxing.**
+- **[Terraform Provider for OpenAI](https://github.com/openai/terraform-provider-openai)** —
+  official Terraform provider for infrastructure-as-code + agent-driven operations. Manage
+  OpenAI Administration API organization resources (projects, users, groups, roles, service
+  accounts, certificates, rate limits, spend alerts, project discovery, etc.), project webhooks
+  + event types, workspace + tenant **workload identity** providers + federation rules; check
+  current resource / data-source docs + beta status. Requires appropriate Admin / project /
+  workspace / tenant credentials + scopes + owner authority; separate API audiences; protect
+  Terraform state + saved plans; sensitive webhook secrets are creation-only; check versions +
+  custom endpoints + permissions.
 
 ### Finding security bugs
 
