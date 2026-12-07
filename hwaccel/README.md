@@ -4,6 +4,13 @@
 
 Analyze AI repositories to better understand how AI software projects are optimized for non-CUDA hardware.
 
+The scope now runs one layer further down: how AI frameworks are accelerated with hardware through
+libraries (NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA, Triton) down to the device drivers
+and accelerator hardware (NVIDIA, AMD, Intel, Qualcomm, Arm Ethos-U, Habana, Rockchip, Moore Threads).
+The Linux kernel's Compute Acceleration Framework (`DRM_ACCEL`) and its AI accelerator drivers
+(AMD AI Engine XDNA, Intel NPU, Arm Ethos-U, Qualcomm Cloud AI, Rocket, HabanaLabs) are catalogued in
+`docs/drivers.md` and section 24 of the Academy.
+
 ## Recipe
 
 1. **Clone / update repositories.** Put the following AI software repositories into a folder
@@ -275,7 +282,7 @@ python3 docs/.infographic/make_panel_b.py             # regenerate the Panel-B c
 already in the table (dedupe guard), and treats PR merge commits' first-parent diff as the file
 list. `docs/.findings/*.json` are the per-repository inputs, one file per repo.
 
-Coverage summary (recomputed from `findings.db`): 32 projects · 22 backends · 369 distinct commit authors · 2020-01-09 → 2026-12-01 · 605 rows, of which 410 target non-CUDA backends and 195 are CUDA-backend findings. Counting keyword hits in `message` + `notes` (categories overlap, so they do not sum to the row count):
+Coverage summary (recomputed from `findings.db`): 32 projects · 22 backends · 422 distinct commit authors · 2020-01-09 → 2026-12-01 · 686 rows, of which 206 concern CUDA features/bugs and 480 concern non-CUDA backends. Counting keyword hits in `message` + `notes` (categories overlap, so they do not sum to the row count):
 
 | Mining category (README step 2) | Findings |
 |---|--:|
