@@ -47,13 +47,14 @@ including the `/dev` device nodes, ioctl interfaces, memory-mapping APIs, and re
 ### AMD ROCm / HIP
 
 AMD Instinct accelerators (MI300-series and later) are programmed through the ROCm/HIP runtime via the
-`amdgpu` kernel driver; see the [AMD Instinct documentation](https://instinct.docs.amd.com/latest/).
+`amdgpu` kernel driver; see the [ROCm documentation](https://rocm.docs.amd.com/en/latest/) and the
+[AMD Instinct documentation](https://instinct.docs.amd.com/latest/).
 
 | Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | `hipMalloc` / `hipFree` | pytorch, rccl, sglang, triton, tvm, deepspeed | `/dev/dri/card*`, `/dev/rocm*` | `hipError_t`, `hipDeviceSynchronize`, `hipGetErrorString` |
 | `hipMemImportFromShareableHandle` | pytorch, deepspeed | `/dev/dri/card*` | HIP memory import from shared handles |
-| RCCL collectives | rccl, sglang (via RCCL) | `/dev/rocm*` | `rcclAllReduce`, `rcclAllGather`, `rcclReduceScatter` |
+| [RCCL](https://rocm.docs.amd.com/projects/rccl/en/latest/what-is-rccl.html) collectives | rccl, sglang (via RCCL) | `/dev/rocm*` | `rcclAllReduce`, `rcclAllGather`, `rcclReduceScatter` |
 | HIP graphs | triton, tvm | `/dev/rocm*` | `hipGraphCreate`, `hipGraphLaunch` |
 | ROCm kernel compilation | tvm, deepspeed | `/dev/rocm*` | kernel object compilation, GCN assembly |
 
