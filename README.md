@@ -9,6 +9,7 @@ interactive reports.
 | Project | Focus |
 | :--- | :--- |
 | **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Deep dive into agentic AI — market forces, datacenter physics, compliance, vendor strategy, SWOT analysis, scenarios, and strategic red-teaming. |
+| **[aihw](https://emchan.github.io/researchagent/aihw/)** | Research on AI hardware itself — systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, and vendor hardware manuals. |
 | **[hwaccel](https://emchan.github.io/researchagent/hwaccel/)** | Analysis of real AI repositories to understand non-CUDA hardware optimization: kernel catalogs, per-project findings, dependency resolution, call graphs, and an interactive HTML report. |
 | **[llm](https://emchan.github.io/researchagent/llm/)** | Survey of popular LLM architectures and trends, with timelines, benchmark charts, evolution diagrams, and an interactive HTML report. |
 | **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Survey of formal verification for tensor kernels (PTX/SASS) and how those methods translate to AMD, Intel, Arm, TPU, and systolic-array hardware. |
