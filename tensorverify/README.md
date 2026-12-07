@@ -144,8 +144,8 @@ reports self-contained.
 
 - **Shared scaffolding.** Apply shared output, figure/caption and numbering, self-contained
   embedded-asset, left-side-outline, source/accuracy, review, disclaimer, checkpoint, and
-  subagent requirements. Label figures sequentially (e.g., "Figure 3. …") unless a stricter
-  local naming convention applies. Embed all images, JavaScript, tables, styles, and data inline.
+  subagent requirements. Number figures, code blocks, tables, and infographics according to
+  section. Embed all images, JavaScript, tables, styles, and data inline.
 - **Executive-summary infographic.** Create a large interactive infographic in the executive summary showing the salient points of this article.
 - **Per-section infographics.** Add an interactive infographic for each section illustrating the main ideas.
 - **Takeaways boxes.** Ensure each section has a takeaways box with 3 bullet points of things to note.

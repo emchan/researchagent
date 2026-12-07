@@ -21,6 +21,10 @@ need this repository file in order to render.
   headings, clear captions, no hidden essential content, readable styling, and clean professional
   design. Add deep-linkable anchors; add section permalinks, section search, tab handling, or
   back-history restoration when required locally. Preserve local navigation requirements.
+- **Code blocks.** Syntax-highlight all code blocks. Specify the language when known, preserve
+  code content accurately, use readable contrast, and embed any required highlighter or styles
+  rather than relying on external runtime assets. Preserve stricter local code-presentation
+  requirements.
 - **Completion and naming.** Follow the subproject output name, sanitization, report copy,
   checkpoint location, and required sections. Use the current date for date-sensitive snapshots
   unless a source date is explicitly requested. Preserve any output-name `{MODELNAME}`,
@@ -48,9 +52,13 @@ need this repository file in order to render.
 - **Meaning.** Infographics must be meaningful visual representations, not merely lists, cards,
   or grids of text. Charts, diagrams, tables, and figures must render correctly, with readable
   labels/titles, correct aspect ratio, no clipping or overlap, and no stretching/squashing.
-- **Captions and numbering.** Give every table, chart, figure, mermaid diagram, and infographic
-  a visible caption. Number figures and tables sequentially, or use section-based artifact
-  labels when required locally; preserve any stricter local numbering or naming convention.
+- **Captions and numbering.** Give every table, chart, figure, code block, mermaid diagram, and
+  infographic a visible caption or label. Number **all figures, code blocks, tables, and
+  infographics according to the section in which they appear**, not with document-global
+  sequential IDs. Use section-based artifact labels such as `Ch 4 / Segment mix chart`,
+  `2.3 / Memory table`, `2.3 / Kernel listing`, or section-relative numbers such as `4.1` /
+  `4.2`, following the subproject convention. Preserve any stricter local naming convention
+  that retains section-based numbering.
 - **Specific checks.** When pie charts are used, include visible slice labels and percentages,
   caption and describing text, mouseover detail, readable non-overflowing text, and valid
   slices. When flow diagrams are used, include size-of-transfer and latency estimates where
