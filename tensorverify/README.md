@@ -77,10 +77,12 @@ particular attention to two questions:
      - **Leanstral** — Mistral AI's open-source foundation for trustworthy vibe-coding — <https://mistral.ai/news/leanstral/>
      - **Anthropic formal-math** — machine-checked Lean 4 formalizations — <https://github.com/anthropics/formal-math>
      - **OpenAI Math** — mathematical manuscripts and Lean proof artifacts — <https://github.com/openai/math>
+     - **LeanPDE: Partial Differential Equations, Rigorous Numerics and Singularity Formation in Lean** — LeanDojo (Caltech): BlowupZoo, PDEAtlas, SymLean; Leray–Hopf nonuniqueness formalization (arXiv:2612.04720) — <https://leandojo.org/leanpde.html>
    - **Background, tooling, and education**
      - **If it compiles, it is correct (almost): an introduction to Lean 4 for ZK systems and engineering** — LambdaClass — <https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2/>
      - **Bend 2** — a fast language that blocks AI mistakes via proof — <https://github.com/bendlang/bend>
      - **Clara** — project management for software teams that work with coding agents — <https://github.com/sherwinvishesh/clara>
+     - **Functional Programming in Lean** — the official Lean 4 book; "Getting to Know Lean" summary (source for the executive-summary Lean infographic) — <https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Summary/>
 5. **Write the findings.** Write a descriptive summary of the main points and
    how they may apply to other hardware, in **`findings-MODELNAME.html`**, in **academic
    style**, with clear sections covering:
@@ -134,6 +136,10 @@ particular attention to two questions:
 - **Math infographic.** Show full worked examples of the mathematics used for formal verification (e.g., happens-before orderings, weak-memory axioms, GEMM accumulation semantics, round-off/tolerance bounds) inside an interactive infographic.
 - **Bug & issue table.** Build a table listing every bug and potential issue found using these formal methods, noting where the bug was found (paper/tool/kernel) and its potential severity and likelihood.
 - **Code samples.** Show code samples when applicable and possible (Lean 4 proof statements, PTX/ISA snippets, kernel source, verification harnesses), embedded inline.
+- **Cross-language kernel examples.** Show common functions (matmul, softmax, attention) side-by-side in Lean vs Python/Triton.
+- **Lean cheat sheet.** Include a Lean cheat sheet (syntax, tactics, common patterns) for readers new to Lean.
+- **Lean summary infographic.** Summarize Lean with an interactive infographic in the executive summary, based on the official "Getting to Know Lean" summary (lean-lang.org).
+- **Report copy.** Keep a copy of the complete report at `index.html`.
 - **Per-article notes.** Save detailed notes on each article in `notes/ARTICLENAME.html`.
 - **Abstract + contributions in notes.** Include the article's abstract in each detailed note, plus a bulleted list of contributions of the paper/reference, noting the **context**, **method**, and **findings**.
 - **Full-text copies.** Save an HTML copy of the full text of each article in `references/ARTICLENAME.html`.
