@@ -234,6 +234,12 @@ classes + evaluation.
   autonomous pipelines execute target code and require explicitly authorized isolated testing.
   Check the accompanying docs + current managed / successor options rather than assuming production
   readiness or universal coverage.
+- **[Using LLMs to secure source code](https://github.com/anthropics/defending-code-reference-harness/blob/main/docs/blog-post.md)**
+  — accompanying find-and-fix guide: **threat model → sandbox → discovery → independent verification
+  → triage → patching**. Covers trust boundaries, proof-of-concept reproduction, fresh / adversarial
+  verification, root-cause + variant checks, deduplication, exploitability + severity, regression
+  testing, reattack, minimal patches, human ownership, checkpointed rescans; notes discovery scales
+  while verification, triage, patching, and final remediation remain bottlenecks.
 
 Coverage + evaluation:
 
