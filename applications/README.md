@@ -248,6 +248,14 @@ classes + evaluation.
   verification, root-cause + variant checks, deduplication, exploitability + severity, regression
   testing, reattack, minimal patches, human ownership, checkpointed rescans; notes discovery scales
   while verification, triage, patching, and final remediation remain bottlenecks.
+- **[OSS Scanner](https://github.com/anthropics/oss-scanner)** — scans explicitly enrolled
+  critical open-source repositories for security vulnerabilities. Enrollment uses `projects/<name>`
+  + `project.yaml` + Dockerfile; optional `threat_model.md`, `report_guidelines.md`,
+  `patch_guidelines.md`; isolated-VM build + offline scanning; model-generated findings,
+  reproducers, proposed patches, severity, email / GitHub-advisory output, project validation +
+  `tools/check`. Findings are not human-reviewed; project owners must check correctness + scope.
+  Check current service + OSS Scanner terms + repository restrictions + output access; don't infer
+  vulnerability counts, patches, or disclosure beyond what is reported.
 
 Coverage + evaluation:
 
