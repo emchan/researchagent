@@ -13,8 +13,11 @@ implications — but do not let software repository mining displace the hardware
 ## Related repositories
 
 Use these sibling repositories as concrete cross-references; keep `aihw` self-contained in the
-final report.
+final report. Follow shared report scaffolding in [REPORTING.md](../REPORTING.md).
 
+- **[llm](../llm/)** — popular LLM architectures and trends. Connect hardware mechanisms,
+  numerics, memory, KV/cache, attention, quantization, and accelerator requirements to model
+  architecture needs; keep model-layer detail in `llm`.
 - **[hwaccel](../hwaccel/)** — examples of AI hardware acceleration in real AI software
   repositories. Refer especially to:
   - `docs/kernels.md` — kernel families per backend, cross-backend equivalents, backend coverage
@@ -71,8 +74,8 @@ program, or improve AI hardware, not merely recite marketing specs.
    tensor cores, systolic arrays, caches, memory controllers, NOCs, packaging) from system-level
    architecture (NUMA, NICs, interconnects, racks, scale-up / scale-out, cooling, power) from
    programming-model implications (ISA, compiler, runtime, driver, kernel scheduling). Cross-
-   reference `hwaccel/`, `tensorverify/`, and `agentic-ecosystem/` but keep hardware mechanisms
-   central.
+   reference `llm/`, `hwaccel/`, `tensorverify/`, and `agentic-ecosystem/` but keep hardware
+   mechanisms central.
 2. **Segment datacenter, on-prem, edge, and embedded hardware.** Do not evaluate only
    hyperscaler accelerators or marketing TOPS. Explicitly classify targets and requirements:
    - **Datacenter / cloud hardware.** Rack-scale or pod-scale accelerators, GPU servers,
@@ -4252,22 +4255,17 @@ date; source revision dates should come from documents, not invented.
 
 ## Other notes and hints
 
-- **Style match.** Follow `tensorverify/`, `hwaccel/`, and `agentic-ecosystem/`: match
-  their terse research-prompt style, numbered procedure, source grouping, verified-link
-  lists, evidence tags, references, notes, progress checkpoints, self-contained interactive
-  output, permalinks, outline, tables, infographics, captions, disclaimer, and subagent
-  limits. Refer to those repositories rather than duplicating their full prompts.
-- **Figure labels.** Label each figure with a number and caption (e.g., “Figure 3. …”),
-  numbered sequentially through the document. Same for tables, charts, mermaid diagrams,
-  infographics, comparison tables; label by section in the `agentic-ecosystem/` style when
-  that repo's convention is selected.
-- **Self-contained findings.** `findings-MODELNAME.html` must embed all images, JavaScript,
-  tables, styles, data, captions, outline, search, filters, hover / click details, and
-  interactive infographics inline; no external assets. External links are references, not
-  required runtime assets. CDN use should be avoided unless explicitly allowed.
-- **Left-side outline.** Add an outline to the left side jumping to sections; deep-linkable
-  anchors; responsive keyboard-accessible navigation; search across sections; preserve
-  back-button history where possible.
+- **Shared scaffolding.** Follow [REPORTING.md](../REPORTING.md); preserve all local
+  additions and stricter checks below. Match `tensorverify/`, `hwaccel/`, `agentic-ecosystem/`,
+  `llm/`, and shared research style where useful; refer to sibling repositories rather than
+  duplicating full prompts.
+- **Figure labels.** Apply shared caption + numbering rules; choose sequential numbering
+  or section-based labels locally. `agentic-ecosystem/` uses section-based labels. Keep
+  visible captions for tables, charts, mermaid diagrams, infographics, comparison tables.
+- **Self-contained findings.** `findings-MODELNAME.html` must embed all required runtime
+  content inline; no external assets. External links are references, not required runtime
+  assets. CDN use should be avoided unless explicitly allowed. Keep shared embedded
+  content, outline, search, filters, interactive detail, and caption requirements.
 - **Executive-summary infographic.** Create a large interactive infographic in the executive
   summary showing salient hardware mechanisms and bottlenecks; make all infographics
   meaningful visual representations, not just lists / cards / grids of text.
@@ -4333,30 +4331,25 @@ date; source revision dates should come from documents, not invented.
   `references/ARTICLENAME.html` where licensing permits; for proprietary vendor documents,
   save notes + links + permitted excerpts instead of mirroring; record inaccessible /
   member-only / NDA / paywalled / generated-PDF / bot-checked sources honestly.
-- **Parallel subagents.** This analysis is large; launch subagents in parallel, with no
-  more than **3 subagents and one main agent** for stability; keep per-agent context below
-  64k tokens; assign disjoint topics / sources; persist intermediate results; merge at the
-  end. Suggested topic splits: systolic / tensor cores + numerics; memory controllers +
+- **Parallel subagents + checkpointing.** Apply shared workflow in [REPORTING.md](../REPORTING.md):
+  at most **3 subagents and one main agent**, per-agent context below 64k tokens, disjoint
+  scope, partial-results persistence, merge at end. Checkpoint notes, references, findings,
+  source drafts, tables, figures, `PROGRESS.md`, output after each section/reference/source/
+  subagent/chapter; checkpoint `PROGRESS.md` contents listed in shared scaffolding. Do not
+  let subagents invent vendor facts; require URLs + evidence tags + checked-vs-unverified.
+  Suggested topic splits: systolic / tensor cores + numerics; memory controllers +
   HBM / DDR / CXL; NICs + interconnects + in-network; NUMA + chiplets + multi-die;
-  vendor docs + Hot Chips + SemiAnalysis + Chips and Cheese + Tom's Hardware. Do not let
-  subagents invent vendor facts; require URLs + evidence tags + checked-vs-unverified.
-- **Write out partial results while processing.** Persist outputs as produced: notes,
-  references, section drafts, tables, figures, PROGRESS.md; checkpoint after each section,
-  reference, source, subagent, or chapter; never lose work if a step fails.
-- **Progress log.** Keep `PROGRESS.md` with completed sources, pending links, checked
-  revisions, failed URLs, inferred vs. documented claims, generated sections, validation
-  results, and next steps.
-- **AI-generated disclaimer.** Add a floating window (lower-left corner, per
-  `tensorverify/`, or bottom-right if matching `hwaccel/`; choose one) saying this article
-  was AI-generated and may contain mistakes; verify critical claims against cited vendor
-  manuals, papers, errata, Hot Chips slides, SemiAnalysis, Chips and Cheese, Tom's
-  Hardware, and other original sources. Keep it visible on every tab / page if applicable.
-- **Review.** Use a reviewer subagent / checklist: verify citations, links, dates,
-  revision numbers, instruction names, hardware names, numeric shapes, memory sizes,
-  bandwidth units, NUMA claims, chiplet counts, NIC speeds, source status, section
-  presence, figure numbering, captions, tables, interactive infographics, rendering,
-  anchors, self-contained assets, AI disclaimer, evidence tags, no invented vendor facts.
-  When a test or check fails, fix it honestly; don't hide failure.
+  vendor docs + Hot Chips + SemiAnalysis + Chips and Cheese + Tom's Hardware.
+- **AI-generated disclaimer.** Apply shared floating disclaimer; choose lower-left or
+  bottom-right consistently. In addition to shared verification, check cited vendor manuals,
+  papers, errata, Hot Chips slides, SemiAnalysis, Chips and Cheese, Tom's Hardware, and
+  other original sources. Keep it visible on every tab / page if applicable.
+- **Review.** Apply shared reviewer scaffolding in [REPORTING.md](../REPORTING.md);
+  also verify instruction names, hardware names, numeric shapes, memory sizes, bandwidth
+  units, NUMA claims, chiplet counts, NIC speeds, revision numbers, source status,
+  required sections, no invented vendor facts, evidence tags, links, checkpoint restore,
+  accuracy, reliability, and perf/W + perf/area + perf/$ + perf/rack tradeoffs. When a
+  test or check fails, fix it honestly; don't hide failure.
 - **Dates / versions.** Check current hardware docs as of generation date. If web access
   is unavailable, say which links could not be checked. If exact vendor details are not
   public, say “not publicly documented” rather than guessing. If hardware revision,
@@ -4368,7 +4361,8 @@ date; source revision dates should come from documents, not invented.
 
 ## Suggested README-to-output checklist
 
-- [ ] Create `findings-MODELNAME.html`, self-contained, interactive, academic style.
+- [ ] Follow shared scaffolding in [REPORTING.md](../REPORTING.md); create
+      `findings-MODELNAME.html`, self-contained, interactive, academic style.
 - [ ] Research actual vendor hardware manuals + programming guides, not just whitepapers.
 - [ ] Include Hot Chips full proceedings + key slides; SemiAnalysis; Chips and Cheese;
       Tom's Hardware; other sources; academic papers; industry analysis.

@@ -14,6 +14,27 @@ then produce a single self-contained, interactive HTML report.
   [Hugging Face Transformers](https://github.com/huggingface/transformers)
   for model support of popular models.
 
+## Shared scaffolding + cross-project references
+
+Follow [REPORTING.md](../REPORTING.md); preserve local additions and stricter checks.
+Cross-reference sibling projects for canonical material rather than copying it; keep generated
+reports self-contained.
+
+- **[aihw](../aihw/README.md)** — accelerator microarchitecture, numerics, memory,
+  KV-cache, NICs, interconnects, chiplets, packaging, power/thermal, reliability, and hardware
+  manuals; `llm` supplies model-architecture requirements.
+- **[hwaccel](../hwaccel/README.md)** — real repository kernel/backend coverage, dispatch,
+  drivers, runtime, quantization, attention, MoE, collectives, and non-CUDA optimization;
+  `llm` supplies model-side workload requirements.
+- **[tensorverify](../tensorverify/README.md)** — formal verification of tensor kernels,
+  instruction semantics, GEMM, data movement, fusion, coherence, data exclusivity, and
+  verification limits; model architecture alone does not establish kernel correctness.
+- **[agentic-ecosystem](../agentic-ecosystem/README.md)** — agentic workloads, orchestration,
+  KV/memory, networking, racks/fleets, cost, compliance, vendor choice, scenarios, and
+  deployment; `llm` remains the canonical model-architecture survey.
+- **[REPORTING.md](../REPORTING.md)** — common report scaffolding shared by all researchagent
+  reports; this project adds its chapters, sources, TTS, and model/date requirements.
+
 ## Deliverable
 
 Write `llm-research-{MODELNAME}-{DATE}.html` — one self-contained file (no build step, no external
@@ -45,17 +66,16 @@ assets) — with:
 
 ## Interaction and page features
 
-- Make all infographics and charts interactive.
-- Create a subagent to review the content for visual polish and accuracy.
-  Use Playwright to ensure that all graphics, charts, tables render correctly
-  and that no labels/titles overlap.
-- Floating warning that the document was AI generated and may have mistakes.
-- State which model produced this file and on what date
+- Apply shared interaction, rendering-review, navigation, disclaimer, source/accuracy, and
+  checkpoint requirements; make all infographics and charts interactive. Create a subagent to
+  review the content for visual polish and accuracy. Use Playwright to ensure that all graphics,
+  charts, tables render correctly and that no labels/titles overlap.
+- State which model produced this file and on what date.
 - Text-to-speech on the page:
   - show estimated time remaining (ETA),
   - remember current position across reloads,
   - highlight the sentence currently being read.
-- Outline view on the left side of the page.
+- Keep the shared floating AI-generated disclaimer and left-side outline.
 
 ## Accuracy notes
 
@@ -63,3 +83,5 @@ assets) — with:
   unreported numbers (e.g. parameter counts, benchmark scores) as approximate.
 - Keep model-support claims for llama.cpp and Transformers tied to the checked
   repository versions.
+- Follow shared source, evidence, no-invention, checked-vs-unverified, and verification rules;
+  preserve this project's fact-versus-inference and approximate-number vocabulary.

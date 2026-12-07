@@ -2,18 +2,40 @@
 **Purpose**: Generate a single, self-contained, interactive HTML research article that faithfully reproduces the themes, evidence posture, and artifact coverage of the agentic-rack research article, while preserving its **Part I–VI organization**.
 
 ## Global requirements
+- **Shared scaffolding**: Follow [REPORTING.md](../REPORTING.md). Its output/document, figure, source/accuracy, review, and workflow requirements apply; this project adds the requirements below. Preserve project-specific requirements and stricter local checks.
 - **Output**: One self-contained interactive HTML file named `agentic-rack-{HOSTNAME}-{MODELNAME}-{YYYY-MM-DD}.html`. Replace spaces/special chars outside letters, digits, dot, underscore, hyphen with hyphens. 
 - **Audience/tone**: Buyers, builders, and financiers of agentic-AI capacity. Treat every vendor claim neutrally as a claim to be tested, not a conclusion. No supplier is the default answer.
 - **Evidence labels**: Preserve and use `reported`, `estimate`, `unverified` tags everywhere claims are made. Use the current date as the snapshot/generation date where date-sensitive.
-- **Artifact naming**: Label every table, chart, figure, mermaid diagram, and infographic by the **section it is in** (e.g., `Ch 4 / Segment mix chart`, `Ch 15 / Design E comparison table`), not by global sequential IDs. Captions/labels must be visible.
-- **Interactivity**: Make **all infographics interactive** (HTML/CSS/JS). Hover/click/focus reveals full reasoning, evidence/source notes, and confidence tags; include a shared detail bar or equivalent accessible pattern.
+- **Artifact naming**: Label every table, chart, figure, mermaid diagram, and infographic by the **section it is in** (e.g., `Ch 4 / Segment mix chart`, `Ch 15 / Design E comparison table`), not by global sequential IDs. Captions/labels must be visible. This overrides the shared choice between sequential and section-based labels.
 - **Charts/diagrams**: Charts use Chart.js or equivalent inline; mermaid/flow diagrams are readable and labeled. Include bottleneck/payload/latency annotations where the source theme requires them, tagged as estimate when not measured.
 - **TTS mode**: The whole document must be readable as TTS. Add a TTS control bar (play/pause/stop, rate, voice if available, previous/next block). Save last-read position in `localStorage` and restore on load. Highlight the current line/block being read; auto-scroll it into view; provide a “Resume reading” control.
 - **Accessibility/style**: Responsive, keyboard accessible, clear captions, no hidden essential content. Keep dark/light readable styling simple.
 - **Goal**: Complete the book according to the directions in this document. Do not ask for user input and assume the most reasonable defaults.
 - **Research subagents**: Perform all research (web searches, fact verification, source gathering, cross-checking claims) in dedicated research subagents so the orchestrator/main context stays unpolluted and only receives distilled findings. Scope each research subagent to one Part or a small set of chapters, and **run at most 3 subagents at a time** to manage heavy load; queue the rest and start the next as soon as a slot frees up. Every research subagent writes its partial results to `analysis-{MODELNAME}.html` (replace `{MODELNAME}` with the sanitized model identifier used for that subagent), appending per-chapter sections incrementally as it works. Each partial-results file must contain, per chapter/part: findings with `reported`/`estimate`/`unverified` evidence tags, source URLs with access dates, open questions, and a short summary block the writer subagent can consume without reading the raw research transcript. Writer subagents read from these `analysis-*.html` files instead of the main context, keeping all heavy research content out of the orchestrator.
 - **Writer subagent**: Use multiple subagents to write one chapter each in parallel, **at most 3 at a time**, with no more than 64k tokens per agent to avoid context overruns. Write out a minimal skeleton with structure first and have subagents fill in the details iteratively. Make sure each chapter has at least 3 paragraphs, each table has at least 2 columns and 3 rows, each chart or infographic covers all details mentioned. Write the file out periodically as a checkpoint after each chapter is complete. If the LLM API times out, increase the timeout up to 10 minutes, after that, reduce the context size to avoid timeouts.
-- **Reviewer subagent**: Create a reviewer subagent that quality checks the document and flags issues such as too few paragraphs per section, empty charts, tables figures that do not render properly (use playwright to verify), incorrect citations, misnumbered figures/charts/infographics, overlapping visual elements in charts/figures, missing elements mentioned in the directions. Do not refer to other documents for information, make this analysis completely self contained except for external web references. Make sure all pie charts have captions, describing text, visible labels in the slices and percentages in the chart (check using playwright, use a font size that's readable to the user but does not overflow the area) and that mouseover provides additional detail. Make sure the document has a clean professional look and html styling. All charts should have proper aspect ratio and not appear stretched or squashed. Ensure the outline appears as a side bar. Ensure TTS bar is visible and that a floating "AI generated, may have mistakes" box is visible. Double check to make sure all facts and assertions are up to date. Ensure that infographics contain meaningful visual representations, not just lists, cards or grids of text. Ensure that all flow diagrams have estimates of size of transfer and latency.
+- **Reviewer subagent**: Create a reviewer subagent that quality checks the document and flags issues such as too few paragraphs per section, empty charts, tables figures that do not render properly (use playwright to verify), incorrect citations, misnumbered figures/charts/infographics, overlapping visual elements in charts/figures, missing elements mentioned in the directions. Keep required information embedded; self-contained output does not prohibit sibling-project or source cross-references. Do not use other documents as substitutes for required evidence. Make sure all pie charts have captions, describing text, visible labels in the slices and percentages in the chart (check using playwright, use a font size that's readable to the user but does not overflow the area) and that mouseover provides additional detail. Make sure the document has a clean professional look and html styling. All charts should have proper aspect ratio and not appear stretched or squashed. Ensure the outline appears as a side bar. Ensure TTS bar is visible and that a floating "AI generated, may have mistakes" box is visible. Double check to make sure all facts and assertions are up to date. Ensure that infographics contain meaningful visual representations, not just lists, cards or grids of text. Ensure that all flow diagrams have estimates of size of transfer and latency.
+
+## Cross-project references
+
+Use the researchagent [project map](../README.md#cross-project-map); link sibling projects instead
+of repeating their full scope. Keep generated reports self-contained while permitting source and
+sibling-project hyperlinks. Shared report scaffolding is in [REPORTING.md](../REPORTING.md).
+
+- **[llm](../llm/README.md)** — model architecture, evolution, attention, quantization, KV/cache,
+  MoE, model-side inference, and LLM trends; `agentic-ecosystem` adds agentic workloads and
+  deployment.
+- **[aihw](../aihw/README.md)** — canonical hardware mechanisms, memory, NICs/interconnects,
+  chiplets, packaging, power/thermal, reliability, hardware manuals, rack read-across; `aihw`
+  details hardware; `agentic-ecosystem` adds fleet, facility, cost, policy, vendor, and strategy.
+- **[hwaccel](../hwaccel/README.md)** — real kernel/backend coverage, dispatch, drivers,
+  runtime, repository findings, collectives, dependencies, call graphs, backend gaps; `hwaccel`
+  supplies implementation evidence, `agentic-ecosystem` supplies procurement/deployment choices.
+- **[tensorverify](../tensorverify/README.md)** — formal tensor-kernel correctness, instruction
+  semantics, GEMM, data movement, fusion, coherence, data exclusivity, verification limits;
+  verified kernels remain only one input to agentic deployment.
+
+Cross references should identify what the sibling project owns; source citations and evidence
+required for this report's claims cannot be replaced by a sibling link.
 
 ## Preserve Part organization
 
@@ -298,4 +320,6 @@
   - Artifacts: `Appendix F / User stories table`: Stakeholder, goal, decision, artifact/section used.
 
 ## Final generation instruction
-Produce the complete HTML in multiple passes using one subagent per chapter, running **at most 3 subagents at a time**. Research is performed by research subagents that write partial results to `analysis-{MODELNAME}.html`, keeping the main/orchestrator context free of raw research pollution. Ensure all anchors resolve, all interactive components work without external build steps (inline CSS/JS; CDN allowed only for Chart.js/Mermaid if needed), all artifacts have section-based labels, TTS resumes from last-read position and highlights the current line/block, and every major claim is tagged `reported`, `estimate`, or `unverified`.
+Produce the complete HTML in multiple passes using one subagent per chapter, running **at most 3 subagents at a time**. Follow the shared scaffolding in [REPORTING.md](../REPORTING.md); retain all project-specific requirements above.
+
+Research is performed by research subagents that write partial results to `analysis-{MODELNAME}.html`, keeping the main/orchestrator context free of raw research pollution. Ensure all anchors resolve, all interactive components work without external build steps (inline CSS/JS; CDN allowed only for Chart.js/Mermaid if needed), all artifacts have section-based labels, TTS resumes from last-read position and highlights the current line/block, and every major claim is tagged `reported`, `estimate`, or `unverified`.

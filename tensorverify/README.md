@@ -122,17 +122,36 @@ particular attention to two questions:
 - **Intel vISA** — <https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md>
 - **Trainium** — <https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html>
 
+## Shared scaffolding + cross-project references
+
+Follow [REPORTING.md](../REPORTING.md); preserve local additions and stricter checks.
+Cross-reference sibling projects for canonical material rather than copying it; keep generated
+reports self-contained.
+
+- **[llm](../llm/README.md)** — LLM architectures and tensor-kernel workloads requiring
+  correctness checks; `tensorverify` adds instruction-level verification, not model-survey scope.
+- **[aihw](../aihw/README.md)** — hardware targets, instruction-set references,
+  hardware→ISA/programming-model mappings, memory ordering, coherence, numeric formats, and
+  hardware verification challenges; `tensorverify` owns tensor-kernel verification details.
+- **[hwaccel](../hwaccel/README.md)** — real repository kernels, per-backend implementations,
+  tests, regression findings, bugs, hangs, dispatch, runtime, and backend coverage; distinguish
+  repository testing from formal verification.
+- **[agentic-ecosystem](../agentic-ecosystem/README.md)** — agentic inference/workloads,
+  KV/cache, communication, rack/fleet, reliability, deployment, vendor, compliance, and strategic
+  implications; verified kernel correctness is only one input.
+
 ## Other notes and hints
 
-- **Figure labels.** Label each figure with a number and a caption (e.g., "Figure 3. …"), numbered sequentially through the document.
-- **Self-contained findings.** Make sure `findings-MODELNAME.html` is self-contained: all images, JavaScript, and tables embedded inline (no external assets).
-- **Left-side outline.** Add an outline to the left side that jumps to the different sections.
+- **Shared scaffolding.** Apply shared output, figure/caption and numbering, self-contained
+  embedded-asset, left-side-outline, source/accuracy, review, disclaimer, checkpoint, and
+  subagent requirements. Label figures sequentially (e.g., "Figure 3. …") unless a stricter
+  local naming convention applies. Embed all images, JavaScript, tables, styles, and data inline.
 - **Executive-summary infographic.** Create a large interactive infographic in the executive summary showing the salient points of this article.
 - **Per-section infographics.** Add an interactive infographic for each section illustrating the main ideas.
 - **Takeaways boxes.** Ensure each section has a takeaways box with 3 bullet points of things to note.
 - **ISA comparison table.** Make an ISA comparison table across architectures that compares types of instructions such as data movement, compute, synchronization, etc.
 - **ISA verification challenges.** List the challenges of formally verifying each ISA and rank the difficulty.
-- **AI-generated disclaimer.** Add a floating window in the **lower right** corner noting that this article was AI-generated and may contain errors, mentioning the model used to generate it.
+- **AI-generated disclaimer.** Apply shared disclaimer scaffolding; place a floating window in the **lower right** corner noting that this article was AI-generated and may contain errors, mentioning the model used to generate it.
 - **Math infographic.** Show full worked examples of the mathematics used for formal verification (e.g., happens-before orderings, weak-memory axioms, GEMM accumulation semantics, round-off/tolerance bounds) inside an interactive infographic.
 - **Bug & issue table.** Build a table listing every bug and potential issue found using these formal methods, noting where the bug was found (paper/tool/kernel) and its potential severity and likelihood.
 - **Code samples.** Show code samples when applicable and possible (Lean 4 proof statements, PTX/ISA snippets, kernel source, verification harnesses), embedded inline.
@@ -143,5 +162,9 @@ particular attention to two questions:
 - **Per-article notes.** Save detailed notes on each article in `notes/ARTICLENAME.html`.
 - **Abstract + contributions in notes.** Include the article's abstract in each detailed note, plus a bulleted list of contributions of the paper/reference, noting the **context**, **method**, and **findings**.
 - **Full-text copies.** Save an HTML copy of the full text of each article in `references/ARTICLENAME.html`.
-- **Parallel subagents.** This analysis is very large; launch subagents to help control pollution of the main context and process items in parallel. **Limit to 3 subagents and one main agent for stability.**
-- **Write out partial results while processing.** Persist intermediate results as they are produced — each article's notes and full-text copy as soon as it is studied, section fragments as they are drafted, and a running progress log (`PROGRESS.md`) — so that no work is lost if a step, subagent, or session fails, and so progress is always visible.
+- **Parallel subagents + checkpointing.** Apply shared workflow in [REPORTING.md](../REPORTING.md).
+  This analysis is very large; launch subagents to help control pollution of the main context and
+  process items in parallel. **Limit to 3 subagents and one main agent for stability.** Persist
+  intermediate results as produced — each article's notes and full-text copy as soon as it is
+  studied, section fragments as they are drafted, and `PROGRESS.md` — so no work is lost and
+  progress remains visible.
