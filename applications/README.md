@@ -223,6 +223,18 @@ privilege, policy checks, responsible disclosure, coordinated remediation, and h
 Finding security bugs overlaps coding agents + hardware verification but has distinct vulnerability
 classes + evaluation.
 
+#### Reference implementations + sources
+
+- **[Defending Code Reference Harness](https://github.com/anthropics/defending-code-reference-harness)**
+  — reference implementation for autonomous vulnerability discovery + remediation; interactive
+  `/quickstart`, `/threat-model`, `/vuln-scan`, `/triage`, `/patch`, `/customize` skills; autonomous
+  recon → find → verify → report → patch harness; C/C++ memory-vulnerability reference pipeline;
+  detection + response; sandboxing + safeguards; version + license + current-documentation checks.
+  The repository says it is unmaintained, not accepting contributions, a reference not a product;
+  autonomous pipelines execute target code and require explicitly authorized isolated testing.
+  Check the accompanying docs + current managed / successor options rather than assuming production
+  readiness or universal coverage.
+
 Coverage + evaluation:
 
 - Static + dynamic analysis; code review; fuzzing; sanitizers; property + formal testing; taint;
