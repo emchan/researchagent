@@ -1,0 +1,117 @@
+<h1 id="dependency-infographic--cloned-ai-projects-and-their-kernels">Dependency Infographic — Cloned AI Projects and Their Kernels</h1>
+<p>Rendered image: <strong><a href="docs/infographic.png"><code>docs/infographic.png</code></a></strong> (vector twin: <a href="docs/infographic.svg"><code>docs/infographic.svg</code></a>). Edges come from <a href="docs/dependencies.html"><a href="docs/dependencies.html"><code>docs/dependencies.html</code></a></a>; the kernel inventory is <a href="docs/kernels.html"><a href="docs/kernels.html"><code>docs/kernels.html</code></a></a>; the underlying commit evidence is <a href="docs/findings.html"><a href="docs/findings.html"><code>docs/findings.html</code></a></a> / <a href="findings.db"><code>findings.db</code></a>.</p>
+<p><img alt="Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap" src="docs/infographic.png"></p>
+<h2 id="panel-a--lineage--kernel-embedding-mermaid-source-graphviz-render">Panel A — lineage &amp; kernel embedding (Mermaid source, Graphviz render)</h2>
+<p>Read the arrows as "depends on / embeds". Dotted arrows are shared-codebase lineage (forks): CUTLASS → <strong>sycl-tla</strong>, NCCL → <strong>rccl</strong>, ThunderKittens → <strong>megakernels</strong>, LLVM/MLIR → <strong>triton / sycl-compiler / cuda-tile</strong>.</p>
+<pre data-lang="mermaid"><code>graph TD
+  classDef fork fill:#7f4f24,color:#fff,stroke:#3e2712,stroke-width:2px
+  classDef lib fill:#1f3b5c,color:#fff,stroke:#0d1b2a
+  classDef serv fill:#2d6a4f,color:#fff,stroke:#143225
+  classDef base fill:#5a189a,color:#fff,stroke:#2d0a54
+
+  LLVM[&quot;LLVM / MLIR&quot;]:::base
+  CUTLASS[&quot;CUTLASS&lt;br/&gt;CuTe C++ templates&quot;]:::fork
+  NCCL[&quot;NCCL&lt;br/&gt;LL / LL128 / Simple / symmetric&quot;]:::fork
+  TK[&quot;ThunderKittens&lt;br/&gt;tile primitives&quot;]:::fork
+
+  SYCLC[&quot;sycl-compiler&lt;br/&gt;(intel/llvm)&quot;]:::base
+  TRITON[&quot;Triton&lt;br/&gt;nvidia + amd backends&quot;]:::base
+  CTILE[&quot;CUDA Tile IR&quot;]:::base
+  STLA[&quot;SYCL-TLA&lt;br/&gt;CUTLASS → SYCL/Xe&quot;]:::fork
+  RCCL[&quot;RCCL&lt;br/&gt;NCCL → ROCm&quot;]:::fork
+  DGEMM[&quot;DeepGEMM&lt;br/&gt;SM90/SM100 FP8/FP4&quot;]:::fork
+  FA[&quot;FlashAttention&lt;br/&gt;FA2/FA3/FA4&quot;]:::fork
+  XF[&quot;xFormers&quot;]:::lib
+  SAGE[&quot;SageAttention&lt;br/&gt;INT8/FP8/FP4&quot;]:::lib
+  MK[&quot;MegaKernels&lt;br/&gt;persistent kernel&quot;]:::lib
+  DEEPEP[&quot;DeepEP&lt;br/&gt;EP dispatch/combine&quot;]:::lib
+  MSCCL[&quot;MSCCL&lt;br/&gt;XML/MSCCLang custom algorithms&quot;]:::lib
+
+  PT[&quot;PyTorch&quot;]:::serv
+  TF[&quot;TensorFlow&quot;]:::serv
+  JAX[&quot;JAX&quot;]:::serv
+  DS[&quot;DeepSpeed&quot;]:::serv
+  HF[&quot;Transformers&quot;]:::serv
+  DIF[&quot;Diffusers&quot;]:::serv
+  VLLM[&quot;vLLM&quot;]:::serv
+  SGL[&quot;SGLang&quot;]:::serv
+  TGI[&quot;TGI&quot;]:::serv
+  LLAMA[&quot;llama.cpp / ggml&quot;]:::serv
+  DML[&quot;DirectML&quot;]:::serv
+
+  LLVM --&gt; TRITON
+  LLVM --&gt; SYCLC
+  LLVM --&gt; CTILE
+  CUTLASS -. &quot;fork&quot; .-&gt; STLA
+  NCCL -. &quot;fork&quot; .-&gt; RCCL
+  TK -. &quot;submodule&quot; .-&gt; MK
+  CUTLASS --&gt; DGEMM
+  CUTLASS --&gt; FA
+  CUTLASS --&gt; PT
+  CUTLASS --&gt; VLLM
+  CUTLASS --&gt; SGL
+  CUTLASS --&gt; XF
+  NCCL --&gt; DEEPEP
+  NCCL --&gt; MSCCL
+  NCCL --&gt; PT
+  NCCL --&gt; DS
+  TRITON --&gt; PT
+  TRITON --&gt; VLLM
+  TRITON --&gt; SGL
+  TRITON --&gt; DS
+  TRITON --&gt; JAX
+  SYCLC --&gt; STLA
+  FA --&gt; PT
+  FA --&gt; VLLM
+  FA --&gt; HF
+  XF --&gt; VLLM
+  SAGE --&gt; SGL
+  DEEPEP --&gt; VLLM
+  DEEPEP --&gt; SGL
+  DGEMM --&gt; SGL
+  DGEMM --&gt; HF
+  PT --&gt; TF
+  PT --&gt; HF
+  PT --&gt; VLLM
+  PT --&gt; SGL
+  PT --&gt; TGI
+  PT --&gt; DS
+  PT --&gt; DIF
+  PT --&gt; XF
+  PT --&gt; FA
+  PT --&gt; SAGE
+  PT --&gt; DEEPEP
+  PT --&gt; MK
+  HF --&gt; DIF
+  HF --&gt; VLLM
+  HF --&gt; SGL
+  HF --&gt; TGI
+  DS --&gt; HF</code></pre>
+<h3 id="what-the-tree-says">What the tree says</h3>
+<ol><li><strong>CUTLASS is the spine.</strong> <code>pytorch</code> (vendored <code>third_party/cutlass</code>), <code>xformers</code>,</li></ol>
+<p><code>flash-attention</code>, <code>vllm</code> and <code>sglang</code> (<code>nvidia-cutlass-dsl</code>) all embed it, and <code>sycl-tla</code> is a literal fork retargeted to SYCL/Xe — the clearest "CUDA library → non-CUDA hardware" lineage in the set (<code>sycl-tla</code> findings <code>055a0427</code> rebase-to-Intel-first, <code>d54352df</code> Crescent Island import, <code>f69bcdfb</code> BMG G31 support).</p>
+<ol><li><strong>NCCL forks to AMD.</strong> <code>rccl</code> keeps <code>prims_ll/ll128/simple</code> and adds ROCm-only <code>alltoall_gda.h</code></li></ol>
+<p>(rocSHMEM GPUDirect-Async, <code>27648b0</code>), <code>alltoall_pivot.h</code>, <code>msccl_kernel_impl.h</code>, AINIC (<code>9f4651f</code>) and DMABUF handling (<code>9a443f3</code>, <code>3d4813d</code>). <strong>MSCCL</strong> is the CUDA-side counterpart: it keeps NCCL's primitives and adds an XML/MSCCLang algorithm interpreter (<code>msccl_interpreter.h</code>), but has no ROCm/SYCL path, so it is a CUDA communication baseline.</p>
+<ol><li><strong>Three projects sit on LLVM/MLIR</strong>: <code>triton</code> (with <code>third_party/{nvidia,amd}</code> backends),</li></ol>
+<p><code>sycl-compiler</code> (= <code>intel/llvm</code>) and <code>cuda-tile</code> (CUDA Tile IR dialect) — the compiler layer where non-CUDA codegen is added.</p>
+<ol><li><strong>ThunderKittens → MegaKernels</strong> (git submodule): the persistent-megakernel demos are built on</li></ol>
+<p>the tile primitives (<code>megakernels</code> <code>f1983a8</code>).</p>
+<ol><li><strong>Everything funnels into PyTorch.</strong> <code>transformers</code>, <code>diffusers</code>, <code>deepspeed</code>, <code>tgi</code>, <code>vllm</code>,</li></ol>
+<p><code>sglang</code> all resolve to PyTorch, which is why every vendor's kernel work lands there (<code>aten/src/ATen/native/{cuda,hip,mps,vulkan,xpu,cpu}</code> + pinned <code>third_party/xpu</code>).</p>
+<h2 id="panel-b--backend-coverage-per-project">Panel B — backend coverage per project</h2>
+<p>A heat table of the 686 rows in <code>findings.db</code> (<code>select project, backend, count(*)</code>): blue = CUDA (the CUDA-feature / CUDA-bug category), green = non-CUDA backends, amber = portable codegen (Triton) and CPU/SIMD. Totals per project: pytorch 52, llama-cpp 51, vllm 39, sglang 34, tgi 34, tensorflow 30, deepspeed 26, sycl-compiler 26, transformers 26, jax 22, triton 22, diffusers 21, directml 20, rccl 19, thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18, deep-gemm 16, sageattention 15, msccl 12, cuda-tile 9, megakernels 4.</p>
+<p>Totals per backend: cuda 195, rocm 112, sycl 35, xpu 34, amx 33, opencl 25, vulkan 25, cpu 23, ipex 21, dml 20, metal 18, triton 16, npu 10, tpu 10, neuron 7, hpu 5, musa 5, oneapi 5, webgpu 3, mlu 1, onnx 1, openvino 1.</p>
+<pre data-lang="sql"><code>-- reproduce Panel B
+select project, backend, count(*) from findings group by project, backend order by project, count(*) desc;</code></pre>
+<h2 id="how-this-was-rendered">How this was rendered</h2>
+<p>The lineage tree is rendered with Graphviz (<code>dot</code>) from the same node/edge list as the Mermaid source above, and the two panels are composited into <code>docs/infographic.png</code> at 2420×2390:</p>
+<pre data-lang="bash"><code># 1) dependency tree (Graphviz), 2) heatmap (headless Chromium), 3) composite
+dot -Tsvg docs/.infographic/tree.dot -o docs/infographic.svg
+python3 docs/.infographic/make_panel_b.py
+chromium --headless=new --window-size=2420,1800 \
+     --screenshot=docs/.infographic/hm.png file://$PWD/docs/.infographic/panel_b.html
+convert docs/.infographic/hm.png -trim +repage docs/.infographic/hm_trim.png
+chromium --headless=new --window-size=2427,2700 \
+     --screenshot=docs/.infographic/final.png file://$PWD/docs/.infographic/compose.html
+convert docs/.infographic/final.png -trim +repage docs/infographic.png</code></pre>
+<p>The Mermaid source and the Panel-B table generator are kept in <code>docs/.infographic/</code> so the image can be regenerated from <code>findings.db</code> without redoing the analysis.</p>
