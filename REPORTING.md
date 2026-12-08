@@ -83,7 +83,7 @@ practical.
   caption and describing text, mouseover detail, readable non-overflowing text, and valid
   slices. When flow diagrams are used, include size-of-transfer and latency estimates where
   relevant; mark estimates when not measured. Sortable/filterable tables are encouraged where
-  practical. Preserve additional local chart, mermaid, TTS, and artifact requirements.
+  practical. Preserve additional local chart, mermaid, and artifact requirements.
 
 ## Sources, accuracy, and evidence
 
@@ -135,7 +135,7 @@ finishing, verify:
       required; anchors and permalinks resolve; navigation/search/back-history work where
       required.
 - [ ] No external runtime assets; embedded CSS/JS/images/data; self-contained output; any
-      permitted CDN use is explicitly allowed; local style, TTS, figure, and output checks.
+      permitted CDN use is explicitly allowed; local style, figure, and output checks.
 - [ ] Project-specific required artifacts, takeaways, worked examples, per-section content,
       tables, and minimum content requirements.
 - [ ] Every code sample is syntax-highlighted and preceded by a standalone plain-English
@@ -162,7 +162,7 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   Split independent topics, sources, chapters, sections, repositories, or output parts into
   disjoint assignments; merge at the end. Do not let subagents invent facts. Require source
   URLs, evidence tags or accuracy labels, checked-vs-unverified status, and open questions.
-- **Local additions.** Research-output formats, TTS, chapter structure, per-chapter artifacts,
+- **Local additions.** Research-output formats, chapter structure, per-chapter artifacts,
   per-paper summaries, per-repository findings, project-specific schemas, vendor checks,
   safety restrictions, scope boundaries, and crosswalks remain in the subproject README and
   apply in addition to this baseline.
