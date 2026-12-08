@@ -157,6 +157,28 @@
   #ai-disclaimer .dis-close{position:absolute; top:6px; right:8px; border:none; background:none;
     font-size:18px; cursor:pointer; color:var(--muted); line-height:1;}
   #ai-disclaimer.hidden{display:none;}
+  /* ===== v3: syntax highlighting ===== */
+  .tok-kw{color:#d2a8ff; font-weight:600;}
+  .tok-str{color:#a5d6ff;}
+  .tok-com{color:#8b949e; font-style:italic;}
+  .tok-num{color:#79c0ff;}
+  .tok-fn{color:#ffa657;}
+  .code-expl{font-size:14px; margin:14px 0 6px; padding:8px 12px; background:var(--panel); border-left:3px solid var(--accent); border-radius:0 4px 4px 0;}
+  /* ===== v3: live search ===== */
+  #searchbox{position:fixed; top:12px; right:12px; z-index:80;}
+  #search-input{width:280px; padding:8px 14px; border:1px solid var(--line); border-radius:20px;
+    font:inherit; font-size:14px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.14); color:var(--ink);}
+  #search-input:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  #search-results{display:none; position:absolute; top:100%; right:0; margin-top:6px; width:360px;
+    max-height:60vh; overflow-y:auto; background:#fff; border:1px solid var(--line); border-radius:8px;
+    box-shadow:0 6px 20px rgba(0,0,0,.2);}
+  #search-results.open{display:block;}
+  #search-results button{display:block; width:100%; text-align:left; font:inherit; font-size:13.5px;
+    padding:7px 12px; border:none; border-bottom:1px solid #f0f0f0; background:none; cursor:pointer; color:var(--ink);}
+  #search-results button:hover, #search-results button:focus{background:#eef2f7; outline:none;}
+  #search-results .sr-sec{display:block; color:var(--muted); font-size:11.5px;}
+  #search-count{font-size:11.5px; color:var(--muted); padding:4px 12px;}
+  @media (max-width:720px){ #search-input{width:170px;} #search-results{width:280px;} }
   /* ===== v2: heading permalinks ===== */
   .hlink{opacity:0; margin-left:8px; font-weight:400; color:var(--muted); text-decoration:none;
     font-size:.8em; transition:opacity .15s;}
@@ -170,6 +192,10 @@
 <div id="scrim"></div>
 <div class="layout">
 <nav id="sidebar" aria-label="Outline"><div class="sb-head">Outline</div><ul id="outline"></ul><noscript><p class="small">JavaScript is disabled — the interactive outline, infographics, and disclaimer are inactive. Main sections:</p><ul><li><a href="#overview">Executive summary</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Instruction sets</a></li><li><a href="#s3">3. Abstractions</a></li><li><a href="#s4">4. Verification results</a></li><li><a href="#s5">5. PTX vs. SASS</a></li><li><a href="#s6">6. Cross-hardware</a></li><li><a href="#s7">7. Applicability</a></li><li><a href="#s8">8. Conclusion</a></li><li><a href="#s9">9. Reference summaries</a></li><li><a href="#refs">References</a></li><li><a href="#isa">ISA references</a></li></ul></noscript></nav>
+<div id="searchbox" role="search">
+  <input id="search-input" type="search" placeholder="Search headings &amp; content…" aria-label="Search this report" autocomplete="off" spellcheck="false">
+  <div id="search-results" role="listbox" aria-label="Search results"></div>
+</div>
 <main class="wrap">
 
 <header class="title">
@@ -244,7 +270,7 @@
 
 <div id="ov-stack" class="tab-panel">
   <div class="infographic">
-    <div class="ig-title">Four abstraction layers (click a layer)</div>
+    <div class="ig-title">Infographic 0.1 — Four abstraction layers (click a layer)</div>
     <div class="ig-row">
       <button class="ig-node" data-detail="ovL1">L1 &middot; ISA fragment semantics<span class="ig-sub">mechanized, stable</span></button>
       <button class="ig-node" data-detail="ovL2">L2 &middot; Concurrency model<span class="ig-sub">happens-before / push-pull</span></button>
@@ -284,7 +310,7 @@
 </div>
 <div id="ov-lean" class="tab-panel">
   <div class="infographic">
-    <div class="ig-title">Lean in a nutshell — six ideas from the official &ldquo;Getting to Know Lean&rdquo; summary (click a node)</div>
+    <div class="ig-title">Infographic 0.2 — Lean in a nutshell — six ideas from the official &ldquo;Getting to Know Lean&rdquo; summary (click a node)</div>
     <div class="ig-row">
       <button class="ig-node" data-detail="leanEval">Evaluating expressions<span class="ig-sub">computation = evaluation</span></button>
       <button class="ig-node" data-detail="leanFun">Functions<span class="ig-sub">first-class, curried</span></button>
@@ -352,7 +378,7 @@ guiding questions; <a href="#s7">7</a> summarizes applicability per focus area; 
 </p>
 
 <div class="infographic">
-  <div class="ig-title">Section 1 infographic — the study in one picture (click a node)</div>
+  <div class="ig-title">Infographic 1.1 — the study in one picture (click a node)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s1q1">Q1 · Cross-hardware<span class="ig-sub">do the methods transfer?</span></button>
     <button class="ig-node" data-detail="s1q2">Q2 · PTX vs. SASS<span class="ig-sub">is the abstraction too high?</span></button>
@@ -526,7 +552,7 @@ portability wrinkle absent from AMX: the vector length and tile shape are implem
 statements must be parameterized over VL to transfer across chips.
 </p>
 <div class="infographic">
-  <div class="ig-title">Section 2 infographic — instruction families at a glance (click a family)</div>
+  <div class="ig-title">Infographic 2.1 — instruction families at a glance (click a family)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s2nv">NVIDIA PTX / SASS<span class="ig-sub">reference case</span></button>
     <button class="ig-node" data-detail="s2amd">AMD CDNA 3 / 5<span class="ig-sub">MI300X · MI455X</span></button>
@@ -689,7 +715,7 @@ is why the PTX-vs-SASS question (Section&nbsp;<a href="#s5">5</a>) matters: the 
 proof&rsquo;s boundary.</div>
 
 <div class="infographic">
-  <div class="ig-title">Section 3 infographic — the four abstraction layers (click a layer)</div>
+  <div class="ig-title">Infographic 3.1 — the four abstraction layers (click a layer)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s3L1">L1 · ISA fragment semantics<span class="ig-sub">mechanized, stable</span></button>
     <button class="ig-node" data-detail="s3L2">L2 · Concurrency model<span class="ig-sub">the transferable core</span></button>
@@ -706,7 +732,7 @@ proof&rsquo;s boundary.</div>
 <h3 id="s3math">3.6 Worked mathematical examples (interactive)</h3>
 <p>The mathematics below is the actual machinery used by the surveyed systems, shown in full. Click each topic to expand the worked example.</p>
 <div class="infographic">
-  <div class="ig-title">Math infographic — five pieces of the verification mathematics (click to expand)</div>
+  <div class="ig-title">Infographic 3.2 — five pieces of the verification mathematics (click to expand)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="mhb">Happens-before<span class="ig-sub">Lamport ordering</span></button>
     <button class="ig-node" data-detail="mwm">Weak-memory axioms<span class="ig-sub">PTX scoped ops</span></button>
@@ -716,14 +742,16 @@ proof&rsquo;s boundary.</div>
   </div>
   <div id="mhb" class="ig-detail">
     <b>Happens-before (Lamport, 1978).</b> For events <em>a</em>, <em>b</em> in an execution, <em>a</em> →<sub>hb</sub> <em>b</em> iff (i) both are in the same thread and <em>a</em> precedes <em>b</em> in program order; or (ii) <em>a</em> is a write to <em>x</em> and <em>b</em> a read of <em>x</em> by another thread, and <em>a</em> synchronizes-with <em>b</em> (release/acquire pairing); or (iii) by transitivity. <b>Axioms used:</b> irreflexivity (no event happens-before itself — violated executions are deadlocks/causal loops) and transitivity. <b>Worked example (message passing):</b>
-    <pre><code>T0:  W(x)=1        T1:  R(flag)=1 (acquire)
+    <p class="code-expl" data-expl="1">This trace shows the two-thread message-passing pattern used throughout the survey: thread 0 writes the payload <em>x</em> and then a release-flag; thread 1 acquires that flag and reads <em>x</em>. The release/acquire pairing creates a happens-before chain that forces the read to observe the write — the exact obligation the race-freedom theorems discharge.</p>
+<pre><code>T0:  W(x)=1        T1:  R(flag)=1 (acquire)
      W(flag)=1      R(x)
      (release)       ...must observe x=1 if W(flag) →hb R(flag) →hb R(x)</code></pre>
     With the release/acquire pairing above, the happens-before chain forces the read of <em>x</em> to observe 1; without it (relaxed ops only), an execution with <code>R(x)=0</code> is legal — this is exactly the data race that the race-freedom theorems exclude. TensorLean's symbolic happens-before graph makes this ordering a proof obligation rather than a test oracle.
   </div>
   <div id="mwm" class="ig-detail">
     <b>PTX weak-memory model (per Lustig et al., ASPLOS &rsquo;19; PTX ISA 9.x).</b> Each memory operation carries a <em>scope</em> (.cta / .gpu / .sys) and a <em>type</em> (.relaxed / .acquire / .release / .sc). Two operations are <em>morally strong</em> with respect to each other when they are properly scoped and ordered; only morally-strong pairs impose ordering. <b>Worked example (litmus test, message passing):</b>
-    <pre><code>T0: st.relaxed.gpu  [x], 1      T1: ld.acquire.gpu  r1, [flag]
+    <p class="code-expl" data-expl="1">This litmus test contrasts PTX memory-ordering types on the same message-passing pattern: the release store and acquire load on the right impose ordering (the read must see the write), while two relaxed operations on the left impose none (a stale read is legal). It is the concrete form of the weak-memory axioms the PTX-level verifier must model.</p>
+<pre><code>T0: st.relaxed.gpu  [x], 1      T1: ld.acquire.gpu  r1, [flag]
     st.release.gpu  [flag],1     ld.relaxed.gpu     r2, [x]
 PTX guarantees: if r1 == 1 then r2 == 1   (release→acquire synchronizes)
 PTX permits:    r1 == 1 ∧ r2 == 0  ONLY IF the pairing is broken
@@ -732,7 +760,8 @@ PTX permits:    r1 == 1 ∧ r2 == 0  ONLY IF the pairing is broken
   </div>
   <div id="mgemm" class="ig-detail">
     <b>GEMM accumulation is non-associative.</b> Floating-point addition is not associative, so the <em>order</em> of accumulation changes the result. <b>Worked example (IEEE-754 binary32, round-to-nearest-even):</b> with <em>a</em> = 1.0, <em>b</em> = <em>c</em> = 2<sup>−24</sup>:
-    <pre><code>(a + b) + c = (1.0 + 2^-24) + 2^-24 = 1.0 + 2^-24 = 1.0
+    <p class="code-expl" data-expl="1">This computes the same three FP32 operands in two association orders to demonstrate that floating-point addition is not associative: the left association rounds back to 1.0 while the right association yields 1.0000001192…. It is why a GEMM specification must bound accumulation-order error rather than fix one order.</p>
+<pre><code>(a + b) + c = (1.0 + 2^-24) + 2^-24 = 1.0 + 2^-24 = 1.0
                [1 + 2^-24 is exactly halfway between 1.0 and
                 1 + 2^-23; ties-to-even rounds back to 1.0]
 a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
@@ -786,6 +815,7 @@ a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
 </table>
 <h3 id="1-tensorlean-kernel-specification-operator-library-import-spec">1. TensorLean kernel specification (operator library import + spec)</h3>
 <p class="src">Source: TensorLean paper, Listing (arXiv:2612.05654v1) — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This is the TensorLean kernel specification header: it imports the Tensor.* operator library and states the kernel's mathematical contract (head count, rotary dimensions, cache layout) as Lean propositions before any PTX is examined. Its purpose is to fix the specification layer (L3) so the compiled kernel can be checked against it.</p>
 <pre><code>import TensorLean    -- the Tensor.* operator library
 -- H: the number of heads, head &lt; H     (Figure , line )
 -- D, r: the head and rotary dimensions (Figure , line )
@@ -810,6 +840,7 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
        ε      := allclose(rtol=1e-3, atol=1e-3)}, ...]</code></pre>
 <h3 id="2-happens-before-relation-inductive-definition">2. Happens-before relation (inductive definition)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This defines the happens-before relation as an inductive predicate with three constructors — program order (po), synchronization (sync), and transitivity (trans) — giving the verifier a minimal, machine-checkable causality relation instead of enumerating thread interleavings.</p>
 <pre><code>inductive hb : Node → Node → Prop
   | po    {src dst : Node} : po src dst → hb src dst
   | sync  {src dst : Node} : hb_sync src dst → hb src dst
@@ -817,12 +848,14 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
       hb src mid → hb mid dst → hb src dst</code></pre>
 <h3 id="3-data-race-predicate">3. Data-race predicate</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This is the data-race predicate: two distinct nodes race when at least one writes, they address the same location, and neither happens-before the other (in either direction, with the fence condition). Proving its negation for every pair is what &ldquo;race-free&rdquo; means here.</p>
 <pre><code>def race (node₁ node₂ : Node) : Prop := node₁ ≠ node₂ ∧
   (node₁.write ∨ node₂.write) ∧ node₁.addr = node₂.addr ∧
   ¬ (hb node₁ node₂ ∧ hb_fence node₁ node₂) ∧
   ¬ (hb node₂ node₁ ∧ hb_fence node₂ node₁)</code></pre>
 <h3 id="4-correctness-ptx-the-top-level-kernel-correctness-predicate">4. Correctness_PTX: the top-level kernel correctness predicate</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This is the top-level kernel correctness predicate: for every input and state, the kernel's output must match the mathematical specification and the mutated memory state must match the specification, under the requires-precondition. It composes the safety, progress, and functional-correctness obligations into one statement the prover discharges per kernel.</p>
 <pre><code>def Correctness_PTX (kernel : PTX) : Prop :=
   ∀ (input : In) (state : State),
   let output := spec_math(input, state)
@@ -837,11 +870,13 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
        mem'[addr] = mem[addr]) }</code></pre>
 <h3 id="5-mbarrier-synchronization-predicates-arrive-tma-wgmma">5. mbarrier synchronization predicates (arrive/TMA/wgmma)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This family of propositions states the mbarrier synchronization obligations (arrive, full/empty, wgmma) as universally quantified Lean propositions over barrier, node, and group variables — the machine-checked form of the producer/consumer handshake that warp-specialized kernels must satisfy.</p>
 <pre><code>def mbar_arrive_sync : Prop := ∀ (b : Barrier) (e w : Node),
   e.op = .arrive b ∧ w.op = .wait b ∧
   occ_arrive b e = occ_wait b w → hb_sync e w</code></pre>
 <h3 id="6-mbar-full-sync-mbar-empty-sync-bar-appendkv-sync-append-kv-correct">6. mbar_full_sync / mbar_empty_sync / bar_AppendKV_sync / append_kv_correct</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">These mbarrier synchronization predicates (full/empty/bar-AppendKV) capture when a barrier phase is considered satisfied, tying the hardware mbarrier protocol to the happens-before order so that race-freedom follows from the protocol rather than from testing.</p>
 <pre><code>def mbar_full_sync : Prop :=                      -- 
  ∀ (cta : dim3) (tid np nc : ℕ), 128 ≤ tid ∧ np &lt; N ∧ nc &lt; N ∧
  np%2 = nc%2 ∧ np/2 = nc/2 →
@@ -851,6 +886,7 @@ spec append_kv (H D r:ℕ) (input: ... × Key × ...)
          (mbar_full[nc%2].wait @ ⟨cta,tid,[nc]⟩)</code></pre>
 <h3 id="7-writes-in-outputs-lemma">7. writes_in_outputs lemma</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This lemma states that every write performed by the kernel lands in the declared output buffers — the &ldquo;writes-in-outputs&rdquo; property that rules out out-of-bounds or unintended memory corruption at the specification level.</p>
 <pre><code>lemma writes_in_outputs : Prop :=
   ∀ (w : Write) (θ : Instance), w.guard θ →
     ∃ (T : Tensor) (i : Index), T ∈ outputs ∧
@@ -865,18 +901,21 @@ lemma reads_from_inputs : Prop :=
       i ∈ T.shape ∧ spec_layout T i = x.addr θ</code></pre>
 <h3 id="8-ex2-approx-axiom-floating-point-approximation">8. ex2_approx axiom (floating-point approximation)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This axiom states the floating-point approximation guarantee for the hardware ex2 (base-2 exponential) instruction used by the softmax/attention kernels: the computed value is within a bounded number of ulps of the exact value. It is the bridge between the real-valued specification and the bounded-round-off layer (L4).</p>
 <pre><code>axiom ex2_approx (x : FP32) :
   let expected := FP32.round(2^x)
   let approx := ex2.approx.ftz.f32(x)
   |approx - expected| ≤ 2 * FP32.ulp(expected)</code></pre>
 <h3 id="9-ptx-snippet-mul-f32-etc">9. PTX snippet (mul.f32 etc.)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This is a raw PTX snippet from the paper (a rotary-embedding kernel body): it loads the left/right K halves and the cos/sin tables and multiplies them. It illustrates the PTX layer the verifier targets — registers, scoped loads, and arithmetic — before any SASS exists.</p>
 <pre><code> %x, %rK_left, %cos;
  %y, %rK_right, %sin;
  %z, %x, %y;
  %out, %z;</code></pre>
 <h3 id="10-cuda-append-kv-kernel-half-precision-kv-cache-append">10. CUDA append_kv kernel (half-precision KV cache append)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This CUDA append_kv kernel appends a new key/value to a paged KV cache in half precision, using the FastDivmod trick to avoid a division per page lookup. It is the production kernel whose correctness (append_kv_correct) the paper proves at the PTX level.</p>
 <pre><code>void append_kv(half *k, half *k_cache, ...) {
   __shared__ half k_smem[2][kBlockN][kHeadDim];
   __shared__ mbarrier mbar_full[2], mbar_empty[2];
@@ -892,6 +931,7 @@ lemma reads_from_inputs : Prop :=
 }}</code></pre>
 <h3 id="11-producer-consumer-warp-pipeline-cuda">11. Producer/consumer warp pipeline (CUDA)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This producer/consumer warp-pipeline skeleton shows the mbarrier wait/arrive pattern between producer and consumer warps: the producer fills a tile and signals; the consumer waits on the parity bit and drains it. It is the structure SentryWard's well-synchronization check targets.</p>
 <pre><code>// producer
 
 
@@ -910,11 +950,13 @@ for (int ptile = blockIdx.x;
   ptile = next; }</code></pre>
 <h3 id="12-triton-style-tiled-loop">12. Triton-style tiled loop</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This Triton-style tiled loop performs a row-wise reduction (softmax numerator/denominator) over blocks of size B, rescaling the running maximum and sum as new blocks arrive — the online-softmax pattern that avoids a second pass over the row.</p>
 <pre><code>for (start = 0; start &lt; n; start += ) {
   x = X[row, start : start+B];
   ; }</code></pre>
 <h3 id="13-flashattention-forward-kernel-skeleton-sm-90">13. FlashAttention forward kernel skeleton (sm_90)</h3>
 <p class="src">Source: TensorLean paper — <a href="https://arxiv.org/html/2612.05654v1">arXiv:2612.05654v1</a> (annotation macros stripped)</p>
+<p class="code-expl" data-expl="1">This is the FlashAttention forward-kernel skeleton for sm_90 (Hopper): shared-memory tiling, the online softmax state (running max m and sum d), and the rescaling step when a new block raises the maximum. It is the kernel class whose synchronization the paper's mbarrier propositions govern.</p>
 <pre><code>void FlashAttnFwdSm90(...) {
   __shared__ mbarrier bar_V, bar_O; // init: phase = 0
   if (tid = 128) {          // consumers
@@ -923,6 +965,7 @@ for (int ptile = blockIdx.x;
 <h2 id="txverify-readme-code-samples">TxVerify — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/mlc-ai/tx-verify">https://github.com/mlc-ai/tx-verify</a> README (fetched 2026-12-06)</p>
 <h3 id="bash">bash</h3>
+<p class="code-expl" data-expl="1">These are the TxVerify build/run commands: fetch the Lean cache, then run the build script that verifies the compiled PTX of the target kernels. They show how a user invokes the verifier end-to-end.</p>
 <pre><code>lake exe cache get
 Tools/build.sh                                  # lake --wfail build, serialized
 lake env lean Tests/Kernel/Statements.lean             # theorem statements and axioms
@@ -935,9 +978,11 @@ pre-commit run --all-files                      # text checks, quotes, lint</cod
 <h2 id="sentryward-readme-code-samples">SentryWard — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/gpu-verifier/sentryward">https://github.com/gpu-verifier/sentryward</a> README (fetched 2026-12-06)</p>
 <h3 id="bash-2">bash</h3>
+<p class="code-expl" data-expl="1">These are the SentryWard install and invocation commands: install the package, then run the synchronization/race/lifetime checks against a kernel library. They illustrate the tool's command-line surface.</p>
 <pre><code>pip install sentryward                # the synchronization check, including race freedom
 pip install "sentryward[reference]"   # adds PyTorch for reference equivalence</code></pre>
 <h3 id="bash-3">bash</h3>
+<p class="code-expl" data-expl="1">This SentryWard example runs the synchronization check (including the well-synchronization and race-freedom obligations) over a kernel, showing the verifier's check categories in one command.</p>
 <pre><code># Run the synchronization check, including race freedom
 sentryward kernel.ptx --input input.json &gt; output.json
 
@@ -955,6 +1000,7 @@ sentryward kernel.ptx \
   --timeout 500 \
   --memory-limit-mib 81920 &gt; output.json</code></pre>
 <h3 id="python">python</h3>
+<p class="code-expl" data-expl="1">This Python example drives SentryWard programmatically: import the verifier, call verify on a kernel, and inspect the result — the library API surface for embedding the checks in a build pipeline.</p>
 <pre><code>from sentryward import verify
 
 result = verify(
@@ -968,16 +1014,20 @@ result = verify(
 )
 print(result["result"], result["checks"])</code></pre>
 <h3 id="sh">sh</h3>
+<p class="code-expl" data-expl="1">These MojoProof setup commands install the package with its reference-dependency extra and create a virtualenv, the first steps toward machine-checking a compiled Mojo kernel.</p>
 <pre><code>python -m pip install ".[reference]"</code></pre>
 <h3 id="sh-2">sh</h3>
+<p class="code-expl" data-expl="1">These MojoProof build commands create the Lean environment and run the example kernels, showing how the proofs are built and exercised from a clean checkout.</p>
 <pre><code>make venv
 build/venv/bin/python -m pip install ".[reference,dev]"
 make rerun-examples</code></pre>
 <h3 id="sh-3">sh</h3>
+<p class="code-expl" data-expl="1">This MojoProof command reruns the example kernels with custom run arguments, illustrating how the proof artifacts are regenerated against different kernel configurations.</p>
 <pre><code>make rerun-examples EXAMPLE_RUN_ARGS="--name pytorch__aten_MultiMarginLoss__sm_100a --timeout 500"</code></pre>
 <h2 id="mojoproof-readme-code-samples">MojoProof — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/Robertboy18/MojoProof">https://github.com/Robertboy18/MojoProof</a> README (fetched 2026-12-06)</p>
 <h3 id="sh-4">sh</h3>
+<p class="code-expl" data-expl="1">This fetches a reference file (a Lean toolchain or source) from GitHub, illustrating the bootstrap step for reproducing the verification environment.</p>
 <pre><code>curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
 source ~/.elan/env
 git clone https://github.com/Robertboy18/MojoProof
@@ -985,15 +1035,18 @@ cd MojoProof
 lake exe cache get
 lake build</code></pre>
 <h3 id="lean">lean</h3>
+<p class="code-expl" data-expl="1">This MojoProof example imports a verified kernel module (Vsub) and prints its axioms, showing how a consumer checks exactly which assumptions a proved kernel relies on.</p>
 <pre><code>import MojoProof.Kernels.Vsub
 
 #print axioms MojoProof.Kernels.vadd.correct
 #print axioms MojoProof.Kernels.vsub.correct</code></pre>
 <h3 id="sh-5">sh</h3>
+<p class="code-expl" data-expl="1">This command type-checks the Axioms.lean file with the project's Lean toolchain, the standard way to confirm the axiom set a proof depends on.</p>
 <pre><code>lake env lean Axioms.lean</code></pre>
 <h2 id="lean-kernel-verify-meta-readme-code-samples">lean_kernel_verify (Meta) — README code samples</h2>
 <p class="src">Source: <a href="https://github.com/facebookresearch/lean_kernel_verify">https://github.com/facebookresearch/lean_kernel_verify</a> README (fetched 2026-12-06)</p>
 <h3 id="code">code</h3>
+<p class="code-expl" data-expl="1">This lean_kernel_verify (Meta) example shows the input layout — kernel sources plus a case file on a public host — that the PTX→KIR→Lean pipeline consumes to produce its P0/P1 evidence.</p>
 <pre><code>kernel sources + case file (public host entry point, config, small concrete inputs)
   |  host adapter (frontend/ttgir/: TLX/Triton, frontend/cute/: CuTe DSL): the real
   |  host code and compiler on a CPU, device queries patched, launches recorded
@@ -1011,6 +1064,7 @@ lean/KV: every role of every CTA evaluated per input into event traces, then per
   v
 report.md / report.json: a verdict per (variant, input, spec), findings at source file:line</code></pre>
 <h3 id="bash-4">bash</h3>
+<p class="code-expl" data-expl="1">These are the lean_kernel_verify setup commands: clone the repository and run the verification suite, illustrating how Meta's pipeline is invoked from source.</p>
 <pre><code>git clone https://github.com/facebookresearch/lean_kernel_verify
 cd lean_kernel_verify
 export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean on PATH
@@ -1018,15 +1072,18 @@ export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean o
 python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
   tests/lean/floor_tile_tail.kir.json --out /tmp/lkv_check</code></pre>
 <h3 id="code-2">code</h3>
+<p class="code-expl" data-expl="1">This is a lean_kernel_verify run log: the pipeline reports 0 failures and 0 errors across its evidence classes, the output format users see when a kernel passes the P0/P1 checks.</p>
 <pre><code>[lkv] lean 1/2 pipeline_ok: 0 FAIL, 0 ERROR, 0 UNDECIDED, 15 notes (0.4 s)
 [lkv] lean 2/2 floor_tile_tail: 2 FAIL, 0 ERROR, 0 UNDECIDED, 0 notes (0.5 s)
 ...
 [lkv] result: FAIL (exit status 1); FAIL: 2 certain violation(s) (P0-3: 2)</code></pre>
 <h3 id="bash-5">bash</h3>
+<p class="code-expl" data-expl="1">This runs the full Lean test suite for the verification harness, the regression entry point for the project's proofs.</p>
 <pre><code>tests/lean/run_all.sh                    # Lean layer: verdicts, counterexamples and notes of every KIR fixture
 python3 -I tests/ptx/test_translate.py   # PTX translator, pure Python (also the other tests/ptx/test_*.py but test_gpu_*)
 python3 -I tests/e2e/test_e2e.py Unit    # lkv.py's reading of Lean's output, its report and command line</code></pre>
 <h3 id="code-3">code</h3>
+<p class="code-expl" data-expl="1">This shows the agent-skill packaging (SKILL.md) that wraps the same verification workflow for AI coding agents, illustrating how the harness is exposed to automated tooling.</p>
 <pre><code>SKILL.md       the same workflow as an Agent Skill, for coding agents
 frontend/      Layer 1: ptx/ (the PTX translator, one for every kernel language),
                ttgir/ (TLX/Triton) and cute/ (CuTe DSL): the host adapters and their KIR
@@ -1043,6 +1100,7 @@ tests/         lean/ (Lean layer), ptx/ (PTX translator), ttgir/ and cute/ (host
 <p>The same mathematical function — matmul, softmax, attention — written three ways: a Python reference (the semantics a consumer expects), a Triton kernel (what runs on the GPU), and the Lean specification (what a prover checks). Python/Triton blocks marked <em>canonical</em> were written for this survey; blocks marked <em>real</em> are copied from the TensorLean paper (arXiv:2612.05654v1). The semantic deltas between the columns are exactly the verification obligations of <a href="#s3math">§3.6</a>: accumulation order, tolerance, and synchronization.</p>
 <h4>Matmul (GEMM): C = A·B</h4>
 <p class="small"><b>Python reference</b> (canonical, written for this survey) — the loop order <em>is</em> the semantics; FP addition is not associative (§3.6):</p>
+<p class="code-expl" data-expl="1">This Python reference implements textbook matmul with an explicit sequential accumulation order, making the order-of-operations semantics explicit — the semantics a verifier must capture and a tensor-core backend may reorder.</p>
 <pre><code>import numpy as np
 
 def matmul_reference(A: np.ndarray, B: np.ndarray) -> np.ndarray:
@@ -1056,6 +1114,7 @@ def matmul_reference(A: np.ndarray, B: np.ndarray) -> np.ndarray:
             C[i, j] = acc
     return C</code></pre>
 <p class="small"><b>Triton kernel</b> (canonical) — block-tiled; <span class="mono">tl.dot</span> accumulates in FP32 on tensor cores, whose intra-instruction reduction order is hardware-defined (the §5.2 gap):</p>
+<p class="code-expl" data-expl="1">This Triton kernel is block-tiled and accumulates with tl.dot into an FP32 accumulator; the tensor-core reduction order inside tl.dot is hardware-defined, which is the accumulation-order gap discussed in §5.2.</p>
 <pre><code>@triton.jit
 def matmul_kernel(a_ptr, b_ptr, c_ptr, M, N, K,
                   BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr):
@@ -1070,12 +1129,14 @@ def matmul_kernel(a_ptr, b_ptr, c_ptr, M, N, K,
         acc = tl.dot(a, b, acc)                       # tensor-core MMA
     tl.store(c_ptr + offs_m[:, None]*N + offs_n[None, :], acc)</code></pre>
 <p class="small"><b>Lean specification</b> (real, TensorLean paper) — the kernel contract as a <span class="mono">Prop</span>; note the explicit dimension guards and the layout-mapped memory state:</p>
+<p class="code-expl" data-expl="1">This real TensorLean specification states the kernel contract as Lean propositions with explicit dimension guards and layout-mapped memory state, fixing the mathematical semantics independently of any tiling or thread mapping.</p>
 <pre><code>let kHeadDim := 96; let D := 80; let r := 80
 ∀ head (d: ℕ), d &lt; kHeadDim/2 + r/2 →
   k_cache[head*D+d] ↦
     if d &lt; D then rotary(k, ...)[head][d]
              else 0</code></pre>
 <p class="small">…wrapped in the top-level correctness predicate (real, TensorLean paper):</p>
+<p class="code-expl" data-expl="1">This is the top-level kernel correctness predicate: for every input and state, the kernel's output must match the mathematical specification and the mutated memory state must match the specification, under the requires-precondition. It composes the safety, progress, and functional-correctness obligations into one statement the prover discharges per kernel.</p>
 <pre><code>def Correctness_PTX (kernel : PTX) : Prop :=
   ∀ (input : In) (state : State),
   let output := spec_math(input, state)
@@ -1091,6 +1152,7 @@ def matmul_kernel(a_ptr, b_ptr, c_ptr, M, N, K,
 <p class="small"><b>Semantic delta:</b> Python fixes one sequential order; Triton/tensor cores may reduce in a different (hardware-defined) order; the Lean spec states the mathematical sum and bounds the deviation (γ<sub>n</sub>, §3.6) — which is why a PTX-level proof must not assume accumulation order (§5.2).</p>
 <h4>Softmax: y<sub>i</sub> = exp(x<sub>i</sub> − m) / Σ<sub>j</sub> exp(x<sub>j</sub> − m)</h4>
 <p class="small"><b>Python reference</b> (canonical) — the max-subtraction is the numerical-stability contract:</p>
+<p class="code-expl" data-expl="1">This PyTorch reference computes a numerically stable softmax by subtracting the row maximum before exponentiation, preventing overflow; the stability contract (max-subtraction) is what the Triton and Lean versions must preserve.</p>
 <pre><code>import torch
 
 def softmax_reference(x: torch.Tensor, dim: int = -1) -> torch.Tensor:
@@ -1098,11 +1160,13 @@ def softmax_reference(x: torch.Tensor, dim: int = -1) -> torch.Tensor:
     e = torch.exp(x)
     return e / e.sum(dim=dim, keepdim=True)       # sums to 1 (± round-off)</code></pre>
 <p class="small"><b>Triton kernel</b> (real, TensorLean paper) — the <em>online</em> (rescaled) form: a new row max rescales the running denominator, so no second pass is needed:</p>
+<p class="code-expl" data-expl="1">This Triton-style tiled loop performs a row-wise reduction (softmax numerator/denominator) over blocks of size B, rescaling the running maximum and sum as new blocks arrive — the online-softmax pattern that avoids a second pass over the row.</p>
 <pre><code>for (start = 0; start &lt; n; start += ) {
   x = X[row, start : start+B];  m_new = max(m, );
   d = d *  + ;
   m = m_new; }</code></pre>
 <p class="small"><b>Lean specification</b> (illustrative, written for this survey — the shape used by the surveyed systems):</p>
+<p class="code-expl" data-expl="1">This illustrative Lean specification lists the obligations a softmax kernel must satisfy: positivity, sum-to-one within tolerance, monotonicity in the input, and boundedness — the property set a verifier would discharge.</p>
 <pre><code>-- illustrative: the obligations a softmax kernel must satisfy
 def softmax_correct (x : Row FP32) (y : Row FP32) : Prop :=
     (∀ i, 0 ≤ y i) ∧                          -- positivity
@@ -1112,11 +1176,13 @@ def softmax_correct (x : Row FP32) (y : Row FP32) : Prop :=
 <p class="small"><b>Semantic delta:</b> the online rescaling changes the FP evaluation order versus the two-pass Python form; exp is transcendental, so each evaluation carries up to 1 ulp — the spec bounds the total deviation rather than fixing an order.</p>
 <h4>Attention: softmax(QK<sup>⊤</sup>/√d)·V</h4>
 <p class="small"><b>Python reference</b> (canonical):</p>
+<p class="code-expl" data-expl="1">This PyTorch reference computes a numerically stable softmax by subtracting the row maximum before exponentiation, preventing overflow; the stability contract (max-subtraction) is what the Triton and Lean versions must preserve.</p>
 <pre><code>import torch, torch.nn.functional as F
 
 def attention_reference(q, k, v, scale=None):
     return F.scaled_dot_product_attention(q, k, v, scale=scale)</code></pre>
 <p class="small"><b>Triton kernel</b> (canonical, condensed FlashAttention-style) — tiles over keys with a running max/sum and rescaling (the online softmax of the row above), plus the producer/consumer synchronization a warp-specialized kernel needs:</p>
+<p class="code-expl" data-expl="1">This Triton kernel is block-tiled and accumulates with tl.dot into an FP32 accumulator; the tensor-core reduction order inside tl.dot is hardware-defined, which is the accumulation-order gap discussed in §5.2.</p>
 <pre><code>@triton.jit
 def attention_fwd(q_ptr, k_ptr, v_ptr, o_ptr, seqlen, d: tl.constexpr,
                   BM: tl.constexpr, BN: tl.constexpr):
@@ -1134,6 +1200,7 @@ def attention_fwd(q_ptr, k_ptr, v_ptr, o_ptr, seqlen, d: tl.constexpr,
         m_i = m_new
     tl.store(o_ptr + offs_m[:, None]*d + tl.arange(0, d)[None, :], acc / l_i[:, None])</code></pre>
 <p class="small"><b>Lean specification</b> (real, TensorLean paper) — the mbarrier synchronization predicates and the KV-cache append correctness property that a warp-specialized attention kernel must satisfy:</p>
+<p class="code-expl" data-expl="1">These mbarrier synchronization predicates (full/empty/bar-AppendKV) capture when a barrier phase is considered satisfied, tying the hardware mbarrier protocol to the happens-before order so that race-freedom follows from the protocol rather than from testing.</p>
 <pre><code>def mbar_full_sync : Prop :=                      --
  ∀ (cta : dim3) (tid np nc : ℕ), 128 ≤ tid ∧ np &lt; N ∧ nc &lt; N ∧
  np%2 = nc%2 ∧ np/2 = nc/2 →
@@ -1141,6 +1208,7 @@ def attention_fwd(q_ptr, k_ptr, v_ptr, o_ptr, seqlen, d: tl.constexpr,
          (mbar_full[nc%2].wait @ ⟨cta,tid,[nc]⟩) ∧
  hb_sync (TMA_LOAD @ ⟨cta,0,[np]⟩)
          (mbar_full[nc%2].wait @ ⟨cta,tid,[nc]⟩)</code></pre>
+<p class="code-expl" data-expl="1">This real TensorLean proposition states the KV-cache append correctness property: the appended key/value must land in the cache at the specified logical position, under the kernel's precondition.</p>
 <pre><code>def append_kv_correct : Prop :=
   ∀ (input: ... × Key × ...) (state: KCache),
   let state' := spec_mut(input, state)
@@ -1263,7 +1331,7 @@ SentryWard&rsquo;s unmodeled fences) &mdash; a preview of the cross-hardware pro
 regions are larger.
 </p>
 <div class="infographic">
-  <div class="ig-title">Section 4 infographic — what each system establishes (click a system)</div>
+  <div class="ig-title">Infographic 4.1 — what each system establishes (click a system)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s4tl">TensorLean<span class="ig-sub">2,078 instances · 143 kernels</span></button>
     <button class="ig-node" data-detail="s4tv">TxVerify<span class="ig-sub">compiled production kernels</span></button>
@@ -1539,7 +1607,7 @@ kinds of hardware&rdquo; &mdash; conflates two situations, and the distinction m
 </ul>
 
 <div class="infographic">
-  <div class="ig-title">Section 5 infographic — the composition chain (click each factor)</div>
+  <div class="ig-title">Infographic 5.1 — the composition chain (click each factor)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s5model">① Model<span class="ig-sub">machine-checked</span></button>
     <span class="ig-arrow">×</span>
@@ -1658,7 +1726,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
 </tbody>
 </table>
 <div class="infographic">
-  <div class="ig-title">Section 6 infographic — transfer scorecard (click a target)</div>
+  <div class="ig-title">Infographic 6.1 — transfer scorecard (click a target)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s6amd">AMD MI300X / MI455X<span class="ig-sub">closest port</span></button>
     <button class="ig-node" data-detail="s6syst">TPU &amp; Trainium<span class="ig-sub">engine streams</span></button>
@@ -1807,7 +1875,7 @@ provided statements are parameterized over SME&rsquo;s scalable VL.
 <p class="small">Ranking rationale: ranks 1&ndash;2 are targets where the hardware <em>removes</em> the concurrency problem (single-threaded matrix extensions); rank 3 targets have synchronous, documented matrix semantics but no formal memory model; ranks 4&ndash;5 are targets whose contract is large, partially underspecified, or compiler-mediated. The assessed difficulty is a survey judgement, not a figure reported by any of the surveyed systems.</p>
 
 <div class="infographic">
-  <div class="ig-title">Section 7 infographic — what translates, what does not (click a side)</div>
+  <div class="ig-title">Infographic 7.1 — what translates, what does not (click a side)</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s7yes">✓ Transfers cleanly<span class="ig-sub">L3 spec · L2 model · methodology</span></button>
     <button class="ig-node" data-detail="s7no">✗ Does not translate as-is<span class="ig-sub">PTX-specific assumptions</span></button>
@@ -1847,7 +1915,7 @@ cross-hardware proof must re-derive its assumptions rather than inherit them.
 </p>
 
 <div class="infographic">
-  <div class="ig-title">Section 8 infographic — the answers in three nodes</div>
+  <div class="ig-title">Infographic 8.1 — the answers in three nodes</div>
   <div class="ig-row">
     <button class="ig-node" data-detail="s8q">The state of the art<span class="ig-sub">which layer, which contract?</span></button>
     <button class="ig-node" data-detail="s8a1">Answer 1: cross-hardware<span class="ig-sub">real but conditional</span></button>
@@ -2675,6 +2743,151 @@ references and supporting academic citations. Bracketed numbers in the text refe
       if(!was){ n.classList.add("active"); detail.classList.add("show"); }
     });
   });
+  /* ---- live search ---- */
+  (function(){
+    var input=document.getElementById("search-input");
+    var results=document.getElementById("search-results");
+    if(!input||!results) return;
+    var main=document.querySelector("main.wrap");
+    var heads=Array.prototype.filter.call(main.querySelectorAll("h2[id], h3[id]"),function(h){return !h.closest(".bt-scope, .cs-scope");});
+    var h2list=heads.filter(function(h){return h.tagName==="H2";});
+    var secText=h2list.map(function(h,i){
+      var end=h2list[i+1]||null; var parts=[]; var n=h.nextSibling;
+      while(n&&n!==end){ if(n.nodeType===1) parts.push(n.textContent); n=n.nextSibling; }
+      return {id:h.id, title:(h.textContent||"").replace(/\s+/g," ").trim(), text:parts.join(" ").toLowerCase()};
+    });
+    var allH2=Array.prototype.slice.call(main.querySelectorAll("h2[id]"));
+    function secTitleOf(el){
+      var prev=null;
+      for(var i=0;i<allH2.length;i++){ if(allH2[i].compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING) prev=allH2[i]; }
+      return prev?(prev.textContent||"").replace(/\s+/g," ").trim():"";
+    }
+    function goto(id){
+      var el=document.getElementById(id);
+      if(!el) return;
+      var panel=el.closest(".tab-panel");
+      if(panel&&!panel.classList.contains("show")){
+        var btn=document.querySelector('.tab-btn[data-panel="#'+panel.id+'"]');
+        if(btn) btn.click();
+      }
+      el.setAttribute("tabindex","-1");
+      if(location.hash==="#"+id){ el.scrollIntoView({behavior:"smooth",block:"start"}); }
+      else { location.hash="#"+id; }
+      try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+      close();
+    }
+    function close(){ results.classList.remove("open"); results.innerHTML=""; }
+    var timer=null;
+    function run(){
+      var q=(input.value||"").trim().toLowerCase();
+      results.innerHTML="";
+      if(q.length<2){ close(); return; }
+      var out=[];
+      heads.forEach(function(h){
+        var t=(h.textContent||"").replace(/\s+/g," ").trim();
+        if(t.toLowerCase().indexOf(q)!==-1) out.push({id:h.id,label:t,sec:secTitleOf(h),kind:"heading"});
+      });
+      secText.forEach(function(s){
+        if(s.text.indexOf(q)!==-1){
+          var c=s.text.split(q).length-1;
+          out.push({id:s.id,label:s.title,sec:"content match ("+c+"×)",kind:"content"});
+        }
+      });
+      var seen={},uniq=[];
+      out.forEach(function(o){ if(!seen[o.id]){seen[o.id]=1;uniq.push(o);} });
+      uniq=uniq.slice(0,14);
+      if(!uniq.length){
+        var d=document.createElement("div"); d.id="search-count"; d.textContent="No matches for “"+input.value+"”";
+        results.appendChild(d); results.classList.add("open"); return;
+      }
+      uniq.forEach(function(o,i){
+        var b=document.createElement("button");
+        b.type="button"; b.setAttribute("role","option");
+        b.innerHTML=(o.kind==="heading"?"<b>§</b> ":"<b>≡</b> ")+o.label.replace(/</g,"&lt;")+"<span class='sr-sec'>"+(o.sec||"")+"</span>";
+        b.addEventListener("click",function(){ goto(o.id); });
+        b.addEventListener("keydown",function(e){ if(e.key==="ArrowDown"){ var n=results.querySelectorAll("button")[i+1]; if(n)n.focus(); } });
+        results.appendChild(b);
+      });
+      var c=document.createElement("div"); c.id="search-count"; c.textContent=uniq.length+" result"+(uniq.length===1?"":"s");
+      results.appendChild(c);
+      results.classList.add("open");
+    }
+    input.addEventListener("input",function(){ clearTimeout(timer); timer=setTimeout(run,120); });
+    input.addEventListener("keydown",function(e){
+      if(e.key==="Escape"){ input.value=""; close(); }
+      else if(e.key==="ArrowDown"){ e.preventDefault(); var b=results.querySelector("button"); if(b)b.focus(); }
+      else if(e.key==="Enter"){ var b=results.querySelector("button"); if(b){ e.preventDefault(); b.click(); } }
+    });
+    document.addEventListener("click",function(e){ if(!(e.target.closest&&e.target.closest("#searchbox"))) close(); });
+  })();
+  /* ---- syntax highlighting (embedded, no external assets) ---- */
+  (function(){
+    var KW={
+      lean:"def theorem lemma structure inductive class instance namespace variable example import open where let match if then else have show by exact apply rw simp intro cases induction constructor use exfalso by_contra decide native_decide omega linarith ring aesop norm_num positivity sorry Prop Type Set Fun Nat Int Bool Option Sum Prod",
+      python:"def return for in range if elif else while import from as with lambda None True False and or not is class try except finally raise yield global nonlocal assert pass break continue del print len sum max min abs sorted enumerate zip map filter self",
+      triton:"tl.constexpr tl.dot tl.load tl.store tl.program_id tl.arange tl.zeros tl.maximum tl.sum tl.exp tl.trans tl.full tl.cdiv float int block_ptr",
+      ptx:"mov ld st add sub mul fma mad div rem setp selp bar membar fence atom red vote shfl cvt prmt lop3 tex smem",
+      cuda:"template void int half float __global__ __shared__ __device__ __host__ blockIdx threadIdx blockDim gridDim const static inline struct class namespace using auto size_t",
+      bash:"if then else elif fi for while do done case esac function return in set export local echo curl git cd mkdir rm cp mv cat grep sed awk sort uniq head tail wc xargs"
+    };
+    function detect(code, label){
+      if(label) return label;
+      var t=code;
+      if(/tl\.(dot|load|store|program_id|arange|zeros|exp)/.test(t)) return "triton";
+      if(/%r\d|\.reg\s|bar\.sync|ld\.global|st\.global|fence\.|mul\.f32/.test(t)) return "ptx";
+      if(/#include|template\s*<|__global__|blockIdx|threadIdx/.test(t)) return "cuda";
+      if(/--/.test(t) && /\b(def|theorem|Prop|:=)\b/.test(t)) return "lean";
+      if(/^\s*(#|\$|set -|curl |git |for \()/m.test(t)) return "bash";
+      if(/\bdef \w+\s*\([^)]*\)\s*:/m.test(t) || /^\s*(import |from |print\()/m.test(t)) return "python";
+      return "generic";
+    }
+    function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function highlight(code, lang){
+      var kwset={};
+      (KW[lang]||"").split(" ").forEach(function(k){ if(k) kwset[k]=1; });
+      var hashComment=(lang==="lean")?"--":"#";
+      var out="", i=0, n=code.length;
+      while(i<n){
+        var c=code[i];
+        if((hashComment==="--"&&c==="-"&&code[i+1]==="-")||(hashComment==="#"&&c==="#")){
+          var j=code.indexOf("\n",i); if(j===-1)j=n;
+          out+='<span class="tok-com">'+esc(code.slice(i,j))+"</span>"; i=j; continue;
+        }
+        if(c==='"'||c==="'"){
+          var q=c, j=i+1;
+          while(j<n){ if(code[j]==="\\"){j+=2;continue;} if(code[j]===q){j++;break;} j++; }
+          out+='<span class="tok-str">'+esc(code.slice(i,j))+"</span>"; i=j; continue;
+        }
+        var m=/^(\d[\d_]*\.?\d*([eE][+-]?\d+)?|0[xX][0-9a-fA-F]+)/.exec(code.slice(i));
+        if(m){ out+='<span class="tok-num">'+esc(m[0])+"</span>"; i+=m[0].length; continue; }
+        var idm=/^[A-Za-z_][A-Za-z0-9_.]*/.exec(code.slice(i));
+        if(idm){
+          var word=idm[0];
+          if(kwset[word]) out+='<span class="tok-kw">'+esc(word)+"</span>";
+          else if(code[i+word.length]==="(") out+='<span class="tok-fn">'+esc(word)+"</span>";
+          else out+=esc(word);
+          i+=word.length; continue;
+        }
+        out+=esc(c); i++;
+      }
+      return out;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("main pre code"),function(code){
+      var pre=code.parentElement;
+      if(pre.dataset.hl) return;
+      pre.dataset.hl="1";
+      var dl=pre.getAttribute("data-lang");
+      if(!dl){
+        var prev=pre.previousElementSibling;
+        if(prev&&prev.tagName==="H3"){
+          var t=prev.textContent.trim().toLowerCase();
+          if(["bash","sh","python","lean","code"].indexOf(t)!==-1) dl=(t==="sh"?"bash":t==="code"?"generic":t);
+        }
+      }
+      var lang=detect(code.textContent, dl||"");
+      code.innerHTML=highlight(code.textContent, lang);
+    });
+  })();
   /* ---- AI disclaimer ---- */
   var dis=document.getElementById("ai-disclaimer");
   try{ if(localStorage.getItem("tv-ai-disclaimer-dismissed")==="1") dis.classList.add("hidden"); }catch(e){}
