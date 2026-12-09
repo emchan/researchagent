@@ -1,0 +1,79 @@
+<p>Every analysis in this book is a set of assumptions wearing evidence. This chapter takes the strongest counter-argument to each major position taken in Parts II–VI and states what observation would break the analysis. The purpose is not skepticism for its own sake; it is to convert the book's conclusions into a monitoring list. If a position below breaks, the affected chapters should be re-read with the new observation in mind — that is the intended failure mode of this chapter, and it working is success, not embarrassment.</p>
+
+<p>The devil's-advocate method used here: for each position, ask (1) who benefits from believing it, (2) what would have to be true for it to be wrong, and (3) what cheap observable would reveal that first. Positions are stated at the strength the evidence supports — some are <span class="tag tag-reported">reported</span>-backed and robust, others are <span class="tag tag-estimate">estimate</span>-backed and fragile; the table marks which.</p>
+
+<h3>Devil's advocate table</h3>
+
+<p class="figure-label">Ch 28 / Devil's advocate table</p>
+<table>
+<thead>
+<tr><th>Position (chapter)</th><th>Strongest counter-argument</th><th>What breaks the analysis</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>"The grid, not the chip, is the pacing item" (Ch 10, Ch 21)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Queue statistics overstate real constraint: ~74% of queued AI load is modeled as phantom/speculative/blocked (AIxEnergy), and ERCOT realization (~7%) vs PJM (~49%) varies 5–10x by market. If on-site generation and bridge contracts scale faster than expected, power stops being the binding constraint and the whole pricing model shifts back to silicon.</td>
+<td>Broadbridge/beh-the-meter deployments energizing at scale; ERCOT realization rate jumping toward PJM levels; capacity price caps ($325–333/MW-day PJM) stopping binding. Monitor: ISO queue filings, capacity auction results.</td>
+</tr>
+<tr>
+<td><strong>"Memory is the hard physical constraint" (Ch 10, Ch 25)</strong></td>
+<td><span class="tag tag-reported">reported</span>-backed but cyclical: TrendForce itself expects 2027 price gains to narrow quarter by quarter and be flat in 2H27. If CXMT ramps 10 fabs in 2 years as reported, the HBM supercycle breaks in 2027–2028 and buyers who hedged memory at peak prices overpaid. The constraint is real but timing-dependent — a bust in memory prices would make this book's memory-hedging advice look paranoid.</td>
+<td>HBM contract prices falling quarter-over-quarter; CXMT HBM qualification wins; DDR5 spot collapse. Monitor: TrendForce quarterly bulletins, DRAM contract price prints.</td>
+</tr>
+<tr>
+<td><strong>"NVIDIA's moat holds through 2027" (Ch 21, Ch 24)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> The moat is CUDA + supply + interlock, but three anchors customers (OpenAI 6 GW AMD, Meta 6 GW AMD, Anthropic 2 GW) are simultaneously funding the alternative, and AWS is selling Trainium externally from 2027. If anchor deals are hedges rather than commitments, NVIDIA's order book (~$1T claim) overstates locked demand. Conversely, if the DOJ probe forces structural remedies, the moat could be regulated apart faster than any customer migration.</td>
+<td>NVIDIA gross margin compression; anchor customers publishing matched benchmark parity for AMD/custom silicon; DOJ remedy requiring NVLink licensing. Monitor: NVIDIA quarterly margins, DOJ docket, anchor-deal conversions.</td>
+</tr>
+<tr>
+<td><strong>"AMD is the credible second source" (Ch 21, Ch 24)</strong></td>
+<td><span class="tag tag-unverified">unverified</span>-adjacent: the credibility rests on launched silicon (MI400, July 2026) and warrant-locked deals, but the software story (ROCm/vLLM-on-AMD) is the weakest link and the bandwidth spec discrepancy (23.3 vs 19.6 TB/s) is unresolved. If independent benchmarks show a large sustained-performance gap, the anchor deals were price-hedging, not migration — and AMD's 2027 revenue guidance (~$7.2B MI400) disappoints.</td>
+<td>Independent (non-AMD-funded) benchmark publications showing parity gaps; MI500 slip; anchor deployment delays past announced dates. Monitor: MLPerf submissions, OpenAI Helios Q4 2026 go-live.</td>
+</tr>
+<tr>
+<td><strong>"ARM is taking a much larger server share" (Ch 21, Ch 23)</strong></td>
+<td><span class="tag tag-reported">reported</span> (TrendForce 4Q26) but unquantified in this book: no fleet-mix measurement exists (Ch 23 fleet mix is estimate-tagged planning, not data). If Graviton5's lack of SME and the ARM software gap cap it at host/sandbox roles, the "ARM everywhere" reading overstates. x86 server CPU supply is also constrained (TrendForce), which could force x86 retention regardless of strategic preference.</td>
+<td>EC2 instance mix data; Graviton5 workload benchmarks showing limits; x86 supply loosening removing the forced-diversification motive. Monitor: AWS instance family growth, TrendForce server CPU reports.</td>
+</tr>
+<tr>
+<td><strong>"Neocloud debt is the systemic risk" (Ch 23, Ch 27)</strong></td>
+<td><span class="tag tag-estimate">estimate</span>: debt/revenue ~13–15x looks alarming but neoclouds hold contracted backlog ($104B CoreWeave) against investment-grade-adjacent customers (MSFT, META, OpenAI). If backlog conversion is fast and credit markets stay open, leverage is ordinary infrastructure finance, not a bubble. The counter-risk runs the other way: if this book scares buyers away from neoclouds, buyers overpay hyperscalers — concentrating risk where it is less visible.</td>
+<td>Neocloud bond spreads tightening; backlog conversion beating guidance; depreciation-policy convergence. Monitor: credit spreads, quarterly backlog-to-revenue conversion ratios.</td>
+</tr>
+<tr>
+<td><strong>"Agentic workloads are memory/interconnect-bound, not FLOPs-bound" (Ch 16, Ch 22)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> based on workload anatomy, not measured fleet data: if frontier labs' agentic traces turn out to be more compute-dense than modeled (longer reasoning chains, larger fan-out), FLOPs-per-rack becomes the constraint and the memory-tier/CXL advice in Ch 12 misallocates buyer spend. The workload-anatomy tables are the least empirically grounded part of this book.</td>
+<td>Published production traces showing high MFU and compute-bound serving; vendors reporting FLOPs-limited economics. Monitor: serving-stack papers from production fleets, engine release notes.</td>
+</tr>
+<tr>
+<td><strong>"Capex guidance ranges are the honest number" (Ch 5, Ch 21, Ch 25)</strong></td>
+<td><span class="tag tag-estimate">estimate</span>: presenting ranges ($630–740B combined) hedges definition risk, but ranges can also launder bad faith — a company guiding $110–190B has not told you its plan, and the tracker spread may reflect marketing rather than measurement. If actual 2026 spend lands below the low end of every tracker, the "sustained boom" scenarios get reweighted and stranded-asset risk rises for everyone holding capacity.</td>
+<td>Actual capex prints landing below tracker lows; guidance withdrawals without replacement. Monitor: quarterly 10-Qs/10-Ks capex lines vs guidance.</td>
+</tr>
+<tr>
+<td><strong>"Job postings signal strategy" (Ch 26)</strong></td>
+<td><span class="tag tag-estimate">estimate</span>: postings are noisy — they lag decisions, include backfill, and companies post roles they may never fill (the Anthropic study documents buyer-side freezes invisible to trackers). A strategy read off job boards can be backwards: heavy data-center-technician hiring could mean capacity build OR capacity trouble-shooting. The signal is directional only.</td>
+<td>Posting counts collapsing while capex rises (indicating automation of the build itself); trackers revising totals down. Monitor: tracker methodology changes, JOLTS information-sector series.</td>
+</tr>
+<tr>
+<td><strong>"This book's scenario framework is decision-useful" (Ch 27, Ch 29)</strong></td>
+<td><span class="tag tag-estimate">estimate</span>: six scenarios are few enough to reason about but the framework invites false confidence in completeness — the biggest 2026 shocks (lease-reclassification guidance churn, the Groq acquisition, DOJ probe) were not in any pre-written scenario. A framework that cannot be surprised is not stress-testing; it is confirmation.</td>
+<td>A 2027 event that fits none of the six frames (e.g., a sovereign-AI procurement shock or a frontier-lab failure). Monitor: keep the framework falsifiable by adding scenarios, not by defending it.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Monitoring signals: the cheap observables that matter most</h3>
+
+<p>If a reader monitors only five things, they should be: (1) quarterly capex prints vs guidance (breaks or confirms the boom/bust frame); (2) neocloud credit spreads and backlog conversion (the financing-shock frame); (3) TrendForce HBM/DDR price prints (the supply frame); (4) independent benchmark parity between stacks (the moat frame); (5) ISO interconnection realization rates (the power frame). Each is public, dated, and cheap to check — which is exactly why they should drive decisions instead of press releases.</p>
+
+<p>The deeper devil's-advocate point: this book's evidence base is press reports, vendor announcements, and tracker aggregations — not fleet telemetry or audited filings. Every position above would be strengthened by reading primary filings (10-Qs, QuickSpecs, datasheets) directly; the open-questions lists in the research partials record exactly which of those were not checked. Readers should treat the tagged-evidence discipline as a prompt to do their own primary verification, not as a substitute for it.</p>
+
+<div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Ch 28</strong>
+<ul>
+<li><span class="tag tag-estimate">estimate</span> The weakest-evidenced positions in this book are the workload-anatomy claims (Ch 16/22: agentic workloads are memory/interconnect-bound) and the fleet-mix estimates (Ch 23) — both are planning frames, not measurements.</li>
+<li><span class="tag tag-reported">reported</span> Five cheap observables (capex prints, neocloud spreads, memory price prints, benchmark parity, ISO realization rates) would break or confirm most positions in the table within two quarters.</li>
+<li><span class="tag tag-estimate">estimate</span> The scenario framework itself is falsifiable: 2026's own shocks (lease-reclassification churn, Groq acquisition, DOJ probe) were not pre-framed — keep adding scenarios rather than defending the current six.</li>
+</ul>
+</div>

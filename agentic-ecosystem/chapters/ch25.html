@@ -1,0 +1,174 @@
+<p>Every vendor number in this book began as a headline. Headlines are optimized for launch events, not for procurement. This chapter audits the major 2026 claims by placing the headline figure next to the most conservative defensible reading, explaining why the headline is bigger, and giving a verdict a buyer can act on. The method is simple: for each claim, ask (1) what exactly is being measured, (2) at what precision, batch, and utilization, (3) whether the comparison baseline is matched, and (4) whether an independent party has reproduced it.</p>
+
+<p>The claim multiplier chart below uses a log scale because the spread between headline and conservative readings spans more than an order of magnitude for some claims and less than 2x for others. A multiplier of 1.0 means the headline equals the most conservative defensible reading; multipliers above 3 should trigger independent verification before any purchase decision.</p>
+
+<h3>Claim multiplier chart: headline vs conservative reading</h3>
+
+<p class="figure-label">Ch 25 / Claim multiplier chart</p>
+<div class="chart-wrap" style="height:320px"><canvas id="ch25-multiplier" aria-label="Log-scale chart of headline vs conservative reading multipliers for major 2026 vendor claims"></canvas></div>
+<script>
+try {
+  const ctx = document.getElementById('ch25-multiplier');
+  if (ctx && window.Chart) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: [
+          'NVIDIA Rubin 3.3x GB300 (headline)',
+          'Groq 3 LPU bandwidth vs Rubin HBM',
+          'AWS "2.3x efficiency vs x86"',
+          'Trainium3SR 5x vs Trainium3',
+          'AMD MI455X bandwidth (23.3 vs 19.6 TB/s)',
+          'DDR5 price inflation (Oct25→Sep26)',
+          'HBM ASP YoY (2027F)',
+          'CoreWeave revenue growth YoY'
+        ],
+        datasets: [{
+          label: 'Headline / conservative multiplier (log scale)',
+          data: [3.3, 6.8, 2.3, 5.0, 1.19, 5.5, 2.2, 2.1],
+          backgroundColor: [
+            'rgba(90,169,255,0.7)','rgba(126,224,163,0.7)','rgba(255,207,107,0.7)',
+            'rgba(255,125,125,0.7)','rgba(90,169,255,0.5)','rgba(126,224,163,0.5)',
+            'rgba(255,207,107,0.5)','rgba(255,125,125,0.5)'
+          ]
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { x: { type: 'logarithmic', min: 0.5, title: { display: true, text: 'Multiplier (headline ÷ conservative, log scale)' } } },
+        plugins: {
+          title: { display: true, text: 'Headline vs most conservative defensible reading (estimate — writer-computed ratios from reported figures)' },
+          tooltip: { callbacks: { label: (c) => c.parsed.x + 'x' } }
+        }
+      }
+    });
+  }
+} catch (e) { console.error('Ch 25 multiplier chart error:', e); }
+</script>
+
+<p>Reading the chart: the Groq 3 LPU "~150 TB/s vs Rubin HBM 22 TB/s" comparison (~6.8x) is the largest apparent multiplier, but it compares SRAM bandwidth to HBM bandwidth — different memory classes serving different roles, not a like-for-like win. The DDR5 price inflation bar (5.5x, $8.70 → $48 per 16Gb chip, Oct 2025 → Sep 2026) is a market fact rather than a vendor claim, but vendors use it to justify price increases; the conservative reading is that it reflects a supply cycle that TrendForce expects to narrow quarter by quarter into 2027. The MI455X bandwidth bar (1.19x, 23.3 vs 19.6 TB/s) is small but matters: it is an unresolved discrepancy inside AMD's own coverage.</p>
+
+<h3>Claim-by-claim audit table</h3>
+
+<p class="figure-label">Ch 25 / Claim-by-claim audit table</p>
+<table>
+<thead>
+<tr><th>Claim</th><th>Headline</th><th>Why bigger</th><th>Matched/independent reading</th><th>Verdict</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVIDIA Rubin rack FP4 throughput</strong></td>
+<td><span class="tag tag-reported">reported</span> "3.6 EF FP4 per rack, 3.3x GB300 NVL72" (NVIDIA, late 2026)</td>
+<td>EF FP4 assumes sparse FP4 peak at 100% accelerator utilization in a synthetic benchmark; real agentic workloads are memory- and latency-bound, not FLOPs-bound</td>
+<td><span class="tag tag-estimate">estimate</span> Conservative reading: usable throughput scales with achieved MFU (commonly 30–50% for large-model serving); the 3.3x holds only if GB300 baseline is also measured at the same precision and batch — mixed-precision comparisons inflate ratios</td>
+<td>Use the 3.3x as an upper bound for planning only; require a matched-precision bake-off (Ch 22 / Benchmarks for purchase table) before treating it as delivered performance</td>
+</tr>
+<tr>
+<td><strong>Groq 3 LPU bandwidth advantage</strong></td>
+<td><span class="tag tag-reported">reported</span> "~150 TB/s SRAM bandwidth vs Rubin HBM 22 TB/s" (Groq/NVIDIA materials, 2026)</td>
+<td>Compares SRAM aggregate bandwidth to HBM per-GPU bandwidth across different memory hierarchies; ignores capacity (500 MB vs 288 GB) and model-fit constraints</td>
+<td><span class="tag tag-estimate">estimate</span> Matched reading: LPU wins decode latency for models that fit its SRAM footprint or a chunked deployment; Rubin wins capacity-bound serving. The two are complements, which is precisely why NVIDIA acquired Groq</td>
+<td>Do not read as "LPU beats Rubin"; read as "decode and throughput are separate SKUs" — negotiate both as options (see Ch 21)</td>
+</tr>
+<tr>
+<td><strong>AWS Graviton5 efficiency</strong></td>
+<td><span class="tag tag-reported">reported</span> "2.3x efficiency vs x86" and "60 TB/s memory bandwidth" (AWS-adjacent coverage)</td>
+<td>"Efficiency" undefined (perf/W? perf/$?); 60 TB/s likely aggregates across a multi-instance fleet or mixes cache levels</td>
+<td><span class="tag tag-unverified">unverified</span> No independent matched workload found in this research pass; Graviton5 GA spec (192 cores, DDR5 8800 MT/s) implies per-socket bandwidth far below 60 TB/s</td>
+<td>Tag unverified; require AWS to define the metric and reproduce it on your workload before relying on it</td>
+</tr>
+<tr>
+<td><strong>Trainium3SR decode speed</strong></td>
+<td><span class="tag tag-reported">reported</span> "2,200 tok/s/user, 5x vs Trainium3" (AWS re:Invent 2026 preview)</td>
+<td>Measured on a specific 1.1T "Ergo" model with SRAM-resident weights — the configuration that maximizes the advantage; preview status means not independently reproducible yet</td>
+<td><span class="tag tag-estimate">estimate</span> Conservative reading: 5x is a hardware-class advantage for SRAM-resident decode, not a general serving advantage; capacity-bound workloads fall back to HBM/DDR tiers where the gap narrows</td>
+<td>Treat as promising preview; re-test at GA with your model; do not build latency SLAs on preview numbers</td>
+</tr>
+<tr>
+<td><strong>AMD MI455X memory bandwidth</strong></td>
+<td><span class="tag tag-reported">reported</span> "Up to 23.3 TB/s per GPU" (AMD via Aquanode) vs "19.6 TB/s" (Metirai coverage)</td>
+<td>"Up to" language; possible peak-vs-sustained or per-package-vs-per-die counting differences</td>
+<td><span class="tag tag-unverified">unverified</span> Discrepancy unresolved in this research pass; both figures come from secondary sources citing AMD materials</td>
+<td>Flag in RFPs: require AMD to state sustained bandwidth at production clock; verify with independent benchmark before volume commitment</td>
+</tr>
+<tr>
+<td><strong>Hyperscaler 2026 capex</strong></td>
+<td><span class="tag tag-reported">reported</span> "Combined $630–740B" (multiple trackers)</td>
+<td>Trackers mix guidance vintages, finance leases vs cash capex, and fiscal-year boundaries; Microsoft's figure alone moved $110–190B across the year</td>
+<td><span class="tag tag-estimate">estimate</span> Conservative reading: use company guidance with stated definitions, not tracker composites; Microsoft's two cuts (lease reclassification, delivery delays) show headline capex can fall without demand weakness</td>
+<td>Cite ranges with definitions (Ch 5 / Market/capex estimates chart); never a single point number</td>
+</tr>
+<tr>
+<td><strong>Neocloud backlog quality</strong></td>
+<td><span class="tag tag-reported">reported</span> CoreWeave backlog ~$104B; Lambda reportedly ~$50B; Nscale $103.4B contracted</td>
+<td>"Backlog" and "contracted value" are company-defined; may include options, terminable contracts, and counterparty-concentrated revenue (CoreWeave ~67% concentration per one source)</td>
+<td><span class="tag tag-unverified">unverified</span> Lambda figure is a press report not verified here; comparability further affected by GPU depreciation policy (CoreWeave 6yr vs Nebius 4yr)</td>
+<td>Weight backlog by counterparty diversification and depreciation policy; treat neocloud backlog as an estimate of demand, not a guarantee of delivery</td>
+</tr>
+<tr>
+<td><strong>NVIDIA "~$1T in orders through 2027"</strong></td>
+<td><span class="tag tag-reported">reported</span> Huang, GTC 2026</td>
+<td>Order visibility statements typically include framework agreements, options, and multi-year allocations that may be renegotiated; no audited definition published</td>
+<td><span class="tag tag-estimate">estimate</span> Conservative reading: treat as demand sentiment, not booked revenue; cross-check against hyperscaler capex guidance ($630–740B combined) — the two cannot both be exact</td>
+<td>Use as a directional demand signal; reconcile against customer-side capex before financing decisions</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Bake-off protocol: how to convert claims into evidence</h3>
+
+<p>The audit above is only useful if it changes behavior. The bake-off protocol is: (1) pick the two claims that most affect your purchase; (2) define the matched measurement (same precision, same batch, same sequence length, same KV policy); (3) run it on both vendors' reference racks with your own agentic trace; (4) record sustained, not peak, numbers; (5) write the result into the contract as an acceptance criterion. Vendors who refuse matched bake-offs are telling you something — tag it and price the risk.</p>
+
+<p>This protocol is deliberately boring. Boring is the point: every inflated headline in the table above became a problem for someone because someone accepted it without a matched measurement. The bake-off converts marketing into an acceptance test.</p>
+
+<h3>What to use: working values for planning</h3>
+
+<p class="figure-label">Ch 25 / What to use table</p>
+<table>
+<thead>
+<tr><th>Quantity</th><th>Working value</th><th>Basis</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Rubin rack inference throughput for capacity planning</td>
+<td><span class="tag tag-estimate">estimate</span> Use 3.6 EF FP4 only as a peak ceiling; plan capacity at 30–50% achieved MFU until bake-off results exist</td>
+<td><span class="tag tag-estimate">estimate</span> Writer planning arithmetic from reported peak spec and typical large-model serving MFU ranges; not measured</td>
+</tr>
+<tr>
+<td>MI455X sustained memory bandwidth</td>
+<td><span class="tag tag-unverified">unverified</span> Plan at the lower cited figure (19.6 TB/s) until AMD states sustained bandwidth officially</td>
+<td>Conservative reading of the 23.3 vs 19.6 TB/s discrepancy (Ch 25 / Claim-by-claim audit table)</td>
+</tr>
+<tr>
+<td>Hyperscaler 2026 capex</td>
+<td><span class="tag tag-estimate">estimate</span> Use ranges with definitions: Amazon $200–220B, Alphabet $175–205B, Microsoft ~$120–190B, Meta $115–145B; combined $630–740B</td>
+<td>Multiple trackers with differing definitions (Ch 21 / Next steps by player table); never a point value</td>
+</tr>
+<tr>
+<td>Neocloud credit exposure</td>
+<td><span class="tag tag-estimate">estimate</span> Underwrite CoreWeave/Nebius debt-to-revenue at ~13–15x annualized as High exposure; diversify and negotiate SLA penalties</td>
+<td>Ch 23 / Bust exposure table; company results via trackers</td>
+</tr>
+<tr>
+<td>Decode-latency SKU strategy</td>
+<td><span class="tag tag-estimate">estimate</span> Negotiate Groq 3 LPU / Trainium3SR-class decode as contract options alongside throughput racks; do not pre-commit volume</td>
+<td>Ch 21 writer framing; SRAM decode is a complement to HBM throughput, not a replacement</td>
+</tr>
+<tr>
+<td>HBM/DDR cost trajectory for TCO</td>
+<td><span class="tag tag-estimate">estimate</span> Use Appendix E calculator with memory line item flexed ±50%; TrendForce expects 2027 price gains to narrow quarter by quarter</td>
+<td>TrendForce HBM bulletin 2026-11-19; DDR5 price path Oct 2025–Sep 2026 (+451%)</td>
+</tr>
+</tbody>
+</table>
+
+<div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Ch 25</strong>
+<ul>
+<li><span class="tag tag-estimate">estimate</span> Headline multipliers above 3x (Rubin 3.3x, Groq bandwidth ~6.8x, AWS 2.3x, Trainium3SR 5x) all compare mismatched baselines; require matched-precision bake-offs before treating any as delivered performance.</li>
+<li><span class="tag tag-unverified">unverified</span> Two spec discrepancies remain open in this research pass: MI455X bandwidth (23.3 vs 19.6 TB/s) and Crescent Island memory (160 vs 480 GB LPDDR5X); plan at conservative values until vendors publish datasheets.</li>
+<li><span class="tag tag-estimate">estimate</span> Capex and backlog headlines are definition-dependent; use ranges with stated definitions and underwrite neocloud exposure at ~13–15x debt-to-revenue until filings are checked.</li>
+</ul>
+</div>

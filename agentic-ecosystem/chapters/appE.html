@@ -1,0 +1,153 @@
+<h3>What this calculator does</h3>
+
+<p>Appendix E is a planning instrument, not a quote. It converts eight inputs you control — capital
+expenditure, IT power, utilization, electricity price, PUE, a comparable rental rate, sustained
+throughput, and ownership horizon — into three outputs buyers ask for: an annual cost breakdown, the
+break-even utilization at which owning stops beating renting, and cost per token. Every derived figure
+is an <span class="tag tag-estimate">estimate</span>: the model below is deliberately linear and
+excludes maintenance, staff, networking beyond what is embedded in the rental comparison, financing
+cost, depreciation tax effects, and resale value. Those omissions are listed under assumptions so a
+reader can see exactly what would change the answer.</p>
+
+<p class="figure-label">Appendix E / Cost model equations</p>
+<table>
+<thead><tr><th>Quantity</th><th>Equation</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Average IT power</td><td><code>P_avg = P_rack × N_racks × utilization</code></td><td>Linear load model; real fleets have idle draw, so low-utilization estimates are optimistic for owning.</td></tr>
+<tr><td>Annual energy cost</td><td><code>E = P_avg × 8760 h × PUE × $/kWh ÷ 10⁶</code> ($M/yr)</td><td>PUE multiplies total facility power (IT + cooling + distribution losses).</td></tr>
+<tr><td>Annual capital cost</td><td><code>C_cap = CapEx ÷ years</code> ($M/yr)</td><td>Straight-line; no residual value, no cost of capital.</td></tr>
+<tr><td>Annual rental cost</td><td><code>R = rental_rate × 8760 × utilization</code></td><td>Rental rate interpreted as $/hour for the equivalent capacity at 100% utilization; variable with load.</td></tr>
+<tr><td>Break-even utilization</td><td><code>u* = C_cap ÷ (rental_annual_at_100% − energy_at_100%)</code></td><td>Where owned annual cost equals rented annual cost; if the denominator ≤ 0, renting can never be cheaper on these inputs.</td></tr>
+<tr><td>Cost per million tokens</td><td><code>(C_cap + E) ÷ (tokens/s × 8760 × 3600 × utilization ÷ 10⁶)</code></td><td>Ownership case only; excludes rental comparison.</td></tr>
+</tbody>
+</table>
+
+<h3>Interactive calculator</h3>
+
+<p>Defaults below are plausible mid-2026 planning values, not market quotes: a $2.0B cluster, 132 kW
+total IT load at full utilization (roughly one GB200/GB300-class NVL72 rack at the reported
+120–142 kW band — see Ch 10 / Rack power chart), 60% utilization, $0.08/kWh, PUE 1.25, a
+$25,000/hour comparable rental, 12M tokens/s sustained, 4-year horizon. Change any input and every
+output, chart, and the break-even line recompute live. Inputs persist in <code>localStorage</code>
+across reloads; Reset restores defaults.</p>
+
+<div id="tco-calc" style="background:var(--panel2,#1e2740);border:1px solid var(--line,#2a3550);border-radius:10px;padding:14px;margin:.8em 0;">
+  <p class="figure-label">Appendix E / TCO calculator UI</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+    <label>CapEx ($M)<br><input id="tco-capex" type="number" min="0" step="any" value="2000" style="width:100%"></label>
+    <label>IT power at 100% util (kW)<br><input id="tco-power" type="number" min="0" step="any" value="132" style="width:100%"></label>
+    <label>Utilization (%)<br><input id="tco-util" type="number" min="0" max="100" step="any" value="60" style="width:100%"></label>
+    <label>Electricity ($/kWh)<br><input id="tco-price" type="number" min="0" step="any" value="0.08" style="width:100%"></label>
+    <label>PUE<br><input id="tco-pue" type="number" min="1" step="any" value="1.25" style="width:100%"></label>
+    <label>Comparable rental ($/hr @100%)<br><input id="tco-rental" type="number" min="0" step="any" value="25000" style="width:100%"></label>
+    <label>Sustained throughput (tokens/s)<br><input id="tco-tokens" type="number" min="0" step="any" value="12000000" style="width:100%"></label>
+    <label>Ownership horizon (years)<br><input id="tco-years" type="number" min="0.25" step="any" value="4" style="width:100%"></label>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+    <button id="tco-reset" type="button">Reset to defaults</button>
+    <span id="tco-saved" aria-live="polite" style="color:var(--muted,#9fb0cc);font-size:.85rem;align-self:center;"></span>
+  </div>
+  <div id="tco-results" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px;"></div>
+  <div class="chart-wrap" style="margin-top:12px;">
+    <p class="figure-label">Appendix E / Annual cost breakdown chart</p>
+    <canvas id="tco-chart-breakdown" style="max-width:100%;" aria-label="Annual cost breakdown: capital vs energy"></canvas>
+  </div>
+  <div class="chart-wrap" style="margin-top:12px;">
+    <p class="figure-label">Appendix E / Cost-per-million-tokens vs utilization chart</p>
+    <canvas id="tco-chart-breakeven" style="max-width:100%;" aria-label="Cost per million tokens versus utilization with break-even marker"></canvas>
+  </div>
+  <p id="tco-breakeven-text" style="margin-top:8px;"></p>
+</div>
+
+<h3>Assumptions and what would change the answer</h3>
+
+<p>The linear energy model assumes power scales with utilization from zero; real accelerators have a
+large idle floor, which makes owning look better than it is at low utilization. The rental comparison
+assumes the comparable rate is variable with load and that a rental provider passes utilization
+savings through — neither holds universally. Excluded from both sides: maintenance contracts, staff,
+network egress, financing cost, taxes, and residual/resale value. Adding a cost of capital would raise
+the capital line; adding idle power would flatten the energy curve. Use the calculator to compare
+<em>structures</em> (own vs rent vs hybrid at different utilization commitments), not to obtain a
+price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag for this reason.</p>
+
+<div style="border:2px solid var(--line,#2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Appendix E</strong>
+<ul>
+<li>Break-even utilization is the single most decision-relevant number here: below it, the capital line dominates and renting wins on these inputs; above it, owned energy economics take over.</li>
+<li>Every output is an <span class="tag tag-estimate">estimate</span> from a deliberately linear model — idle power, financing, maintenance, and resale are excluded and would move the results.</li>
+<li>Inputs persist locally (localStorage); nothing is uploaded, and Reset restores the default planning values.</li>
+</ul>
+</div>
+
+<script>
+(function(){
+  var DEFAULTS = {"tco-capex":2000,"tco-power":132,"tco-util":60,"tco-price":0.08,"tco-pue":1.25,"tco-rental":25000,"tco-tokens":12000000,"tco-years":4};
+  var LS = "agenticRack.tcoCalc.v1";
+  var ids = Object.keys(DEFAULTS);
+  function $(id){return document.getElementById(id);}
+  function fmt(x,d){ if(!isFinite(x)) return "—"; return x.toLocaleString(undefined,{maximumFractionDigits:d===undefined?2:d,minimumFractionDigits:0}); }
+  function readInputs(){
+    var v={};
+    ids.forEach(function(id){ var el=$(id); var x=parseFloat(el.value); v[id]=isFinite(x)?x:0; });
+    return v;
+  }
+  function compute(v){
+    var capex=v["tco-capex"]*1e6, powerKw=v["tco-power"], util=v["tco-util"]/100,
+        price=v["tco-price"], pue=v["tco-pue"], rentalHr=v["tco-rental"],
+        tps=v["tco-tokens"], years=Math.max(v["tco-years"],1e-9);
+    var cCap=capex/years;                       // $/yr capital
+    var eAtFull=powerKw*8760*pue*price;         // $/yr energy at 100% util
+    var eOwn=eAtFull*util;                       // $/yr energy at current util
+    var rAtFull=rentalHr*8760;                    // $/yr rental at 100% util
+    var rOwn=rAtFull*util;                         // $/yr rental at current util
+    var ownTotal=cCap+eOwn;
+    var denom=rAtFull-eAtFull;                      // marginal $ per utilization point
+    var breakeven=null;
+    if(denom>1e-9){ breakeven=cCap/denom; if(breakeven>1) breakeven=null; }
+    var tokensPerYear=tps*8760*3600*util;
+    var costPerMTok=tokensPerYear>0? ownTotal/tokensPerYear*1e6 : NaN;
+    return {cCap:cCap,eOwn:eOwn,eAtFull:eAtFull,rOwn:rOwn,ownTotal:ownTotal,breakeven:breakeven,costPerMTok:costPerMTok,tokensPerYear:tokensPerYear,util:util};
+  }
+  var chartB=null, chartE=null;
+  function chartsExist(){ return typeof Chart!=="undefined"; }
+  function render(){
+    var v=readInputs(), r=compute(v);
+    var res=$("tco-results");
+    var cells=[
+      ["Annual capital cost", "$"+fmt(r.cCap/1e6)+" M/yr"],
+      ["Annual energy cost (owned)", "$"+fmt(r.eOwn/1e6)+" M/yr"],
+      ["Annual owned total", "$"+fmt(r.ownTotal/1e6)+" M/yr"],
+      ["Annual rented equivalent", "$"+fmt(r.rOwn/1e6)+" M/yr"],
+      ["Break-even utilization", r.breakeven===null? "renting never cheaper on these inputs" : fmt(r.breakeven*100,1)+"%"],
+      ["Cost per 1M tokens (owned)", isFinite(r.costPerMTok)? "$"+fmt(r.costPerMTok,4) : "—"],
+      ["Tokens/year at current util", fmt(r.tokensPerYear/1e12,2)+" T"],
+      ["Owned vs rented at current util", r.ownTotal<=r.rOwn? "owning cheaper by $"+fmt((r.rOwn-r.ownTotal)/1e6,1)+" M/yr" : "renting cheaper by $"+fmt((r.ownTotal-r.rOwn)/1e6,1)+" M/yr"]
+    ];
+    res.innerHTML=cells.map(function(c){return '<div style="background:var(--panel,#171e2e);border:1px solid var(--line,#2a3550);border-radius:8px;padding:8px 10px;"><div style="color:var(--muted,#9fb0cc);font-size:.78rem;">'+c[0]+'</div><div style="font-weight:700;">'+c[1]+'</div></div>';}).join("");
+    var bt=$("tco-breakeven-text");
+    bt.innerHTML = r.breakeven===null
+      ? 'Break-even: <span class="tag tag-estimate">estimate</span> — with these inputs the rented annual cost never exceeds the owned annual cost as utilization rises (energy+capital slope ≥ rental slope), so renting dominates at every utilization.'
+      : 'Break-even utilization u* = <strong>'+fmt(r.breakeven*100,1)+'%</strong> <span class="tag tag-estimate">estimate</span> — below it owning is more expensive per year than the comparable rental; above it, owned energy economics win. Marker shown on the chart.';
+    if(chartsExist()){
+      try{
+        if(chartB) chartB.destroy();
+        chartB=new Chart($("tco-chart-breakdown"),{type:"doughnut",data:{labels:["Capital (CapEx ÷ years)","Energy (owned, at current util)"],datasets:[{data:[r.cCap/1e6,r.eOwn/1e6],backgroundColor:["#5aa9ff","#7ee0a3"]}]},options:{plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:function(c){return c.label+": $"+fmt(c.parsed,1)+" M/yr";}}}},maintainAspectRatio:true,aspectRatio:1.6}});
+        var us=[],cs=[];
+        for(var u=1;u<=100;u+=1){ var rr=compute(Object.assign({},v,{"tco-util":u})); us.push(u); cs.push(isFinite(rr.costPerMTok)?rr.costPerMTok:0); }
+        if(chartE) chartE.destroy();
+        var beLine=r.breakeven===null?[]:[{x:r.breakeven*100}];
+        chartE=new Chart($("tco-chart-breakeven"),{type:"line",data:{labels:us,datasets:[{label:"$ per 1M tokens (owned)",data:cs,borderColor:"#ffcf6b",backgroundColor:"rgba(255,207,107,.15)",fill:true,pointRadius:0,tension:.2}]},options:{scales:{x:{title:{display:true,text:"Utilization (%)"},ticks:{maxTicksLimit:11}},y:{title:{display:true,text:"$ / 1M tokens"},beginAtZero:true}},plugins:{legend:{display:false},tooltip:{callbacks:{title:function(items){return "Utilization "+items[0].label+"%";}}}},maintainAspectRatio:true,aspectRatio:2.2}});
+      }catch(e){ if(window.console)console.warn("TCO charts:",e); }
+    }
+    try{ localStorage.setItem(LS,JSON.stringify(v)); $("tco-saved").textContent="inputs saved locally"; }catch(e){ $("tco-saved").textContent=""; }
+  }
+  function restore(){
+    try{ var s=JSON.parse(localStorage.getItem(LS)||"null"); if(s){ ids.forEach(function(id){ if(typeof s[id]==="number"&&isFinite(s[id])) $(id).value=s[id]; }); } }catch(e){}
+  }
+  function reset(){ ids.forEach(function(id){ $(id).value=DEFAULTS[id]; }); try{localStorage.removeItem(LS);}catch(e){} render(); }
+  restore();
+  ids.forEach(function(id){ $(id).addEventListener("input",render); });
+  $("tco-reset").addEventListener("click",reset);
+  render();
+})();
+</script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic ecosystem deep dive — MagicNUC — qwen4-35b-a3b — 2026-12-06</title>
-<meta name="description" content="Interactive research article on the agentic-AI capacity ecosystem: forces, physics, rack design, workloads, cost, and strategy. Snapshot 2026-12-06.">
+<title>Agentic ecosystem deep dive — MagicNUC — qwen4-35b-a3b — 2026-12-08</title>
+<meta name="description" content="Interactive research article on the agentic-AI capacity ecosystem: forces, physics, rack design, workloads, cost, and strategy. Snapshot 2026-12-08.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <style>
@@ -69,6 +69,18 @@ nav#outline a.part{font-weight:700;margin-top:.6em}
 .placeholder{color:var(--muted);font-style:italic}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:.5em}
+/* Live search box (REPORTING.md: document-wide search on every page) */
+#search-bar{position:fixed;top:8px;right:12px;z-index:1300;width:min(320px,42vw)}
+#sectionq{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.45em .7em;font-size:.9rem}
+#sectionq:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+#sectionhits{margin-top:4px;max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:none}
+#sectionhits.open{display:block}
+#sectionhits a{display:block;color:var(--ink);text-decoration:none;padding:.4em .7em;font-size:.85rem;border-bottom:1px solid var(--line)}
+#sectionhits a:hover,#sectionhits a:focus{background:var(--panel2);color:var(--accent)}
+#sectionhits .hit-part{color:var(--muted);font-size:.72rem;display:block}
+#sectionhits .hit-count{color:var(--accent2);font-weight:700}
+#sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
+
 footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -78,6 +90,11 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <nav id="outline" aria-label="Document outline"></nav>
 <div id="detail-bar" role="status" aria-live="polite"></div>
 <div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. All claims tagged reported / estimate / unverified.</div>
+
+<div id="search-bar" role="search">
+  <input id="sectionq" type="search" placeholder="Search sections…" aria-label="Search all sections" autocomplete="off">
+  <div id="sectionhits" role="listbox" aria-label="Search results"></div>
+</div>
 
 <div id="tts-bar" role="region" aria-label="Text-to-speech controls">
   <strong>TTS</strong>
@@ -95,7 +112,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 
 <header class="book">
   <h1>Agentic ecosystem deep dive</h1>
-  <p class="meta">Generated 2026-12-06 · host MagicNUC · model qwen4-35b-a3b · audience: buyers, builders &amp; financiers of agentic-AI capacity. Every major claim is tagged <span class="tag tag-reported">reported</span> <span class="tag tag-estimate">estimate</span> <span class="tag tag-unverified">unverified</span>.</p>
+  <p class="meta">Generated 2026-12-08 · host MagicNUC · model qwen4-35b-a3b · audience: buyers, builders &amp; financiers of agentic-AI capacity. Every major claim is tagged <span class="tag tag-reported">reported</span> <span class="tag tag-estimate">estimate</span> <span class="tag tag-unverified">unverified</span>.</p>
 </header>
 
 <main id="main">
@@ -137,7 +154,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <section class="chapter" id="appF"><h2>Appendix F — Stakeholder user stories</h2><div class="body placeholder">Writer subagent fills this appendix.</div></section>
 </main>
 
-<footer>Snapshot date 2026-12-06. Evidence tags: <span class="tag tag-reported">reported</span> = vendor/press claim; <span class="tag tag-estimate">estimate</span> = computed or judgment figure; <span class="tag tag-unverified">unverified</span> = could not confirm. AI generated — may contain mistakes.</footer>
+<footer>Snapshot date 2026-12-08 (research partials dated 2026-12-06). Evidence tags: <span class="tag tag-reported">reported</span> = vendor/press claim; <span class="tag tag-estimate">estimate</span> = computed or judgment figure; <span class="tag tag-unverified">unverified</span> = could not confirm. AI generated — may contain mistakes.</footer>
 
 <script>
 /* ---------- Outline sidebar ---------- */
@@ -210,6 +227,61 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 
 /* ---------- Mermaid init ---------- */
 try{if(window.mermaid)mermaid.initialize({startOnLoad:true,theme:'dark'});}catch(e){}
+
+/* ---------- Document-wide live search (REPORTING.md) ---------- */
+(function(){
+  var q=document.getElementById('sectionq'),hits=document.getElementById('sectionhits');
+  if(!q||!hits)return;
+  var secs=Array.prototype.slice.call(document.querySelectorAll('main section.chapter'));
+  var index=secs.map(function(sec){
+    var h2=sec.querySelector('h2');
+    var part=sec.getAttribute('data-part')||'';
+    return {id:sec.id,title:h2?h2.textContent:sec.id,part:part,text:(sec.textContent||'').toLowerCase()};
+  });
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function jump(id){
+    var sec=document.getElementById(id);
+    if(!sec)return;
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+    try{history.replaceState(null,'','#'+id);}catch(e){location.hash=id;}
+    sec.setAttribute('tabindex','-1');sec.focus({preventScroll:true});
+    hits.classList.remove('open');hits.innerHTML='';q.value='';
+  }
+  function render(list){
+    if(!list.length){hits.innerHTML='<div class="nohit">No matching sections.</div>';hits.classList.add('open');return;}
+    hits.innerHTML=list.slice(0,25).map(function(r){
+      return '<a href="#'+r.id+'" role="option" data-id="'+r.id+'">'+
+        (r.part?'<span class="hit-part">'+esc(r.part)+'</span>':'')+
+        esc(r.title)+' <span class="hit-count">('+r.count+'×)</span></a>';
+    }).join("");
+    hits.classList.add('open');
+  }
+  function search(){
+    var term=q.value.trim().toLowerCase();
+    if(term.length<2){hits.classList.remove('open');hits.innerHTML='';return;}
+    var terms=term.split(/\s+/);
+    var list=index.map(function(r){
+      var c=0,i=-1;
+      while((i=r.text.indexOf(terms[0],i+1))!==-1){c++;i+=terms[0].length;}
+      terms.slice(1).forEach(function(t){var j=-1;while((j=r.text.indexOf(t,j+1))!==-1){c++;j+=t.length;}});
+      return {id:r.id,title:r.title,part:r.part,count:c};
+    }).filter(function(r){return r.count>0;}).sort(function(a,b){return b.count-a.count;});
+    render(list);
+  }
+  var t=null;
+  q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(search,120);});
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var first=hits.querySelector('a');if(first){e.preventDefault();jump(first.getAttribute('data-id'));}}
+    else if(e.key==='Escape'){hits.classList.remove('open');hits.innerHTML='';q.value='';}
+  });
+  hits.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-id]');
+    if(a){e.preventDefault();jump(a.getAttribute('data-id'));}
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#search-bar')){hits.classList.remove('open');}
+  });
+})();
 </script>
 </body>
 </html>

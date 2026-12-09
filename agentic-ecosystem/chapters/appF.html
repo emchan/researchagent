@@ -1,0 +1,77 @@
+<h3>Who this book is for, and what each reader should do with it</h3>
+
+<p>The README defines the audience as buyers, builders, and financiers of agentic-AI capacity, and
+treats every vendor claim as a claim to be tested rather than a conclusion. The user stories below map
+each stakeholder to the decision they face, the artifact in this book that informs it, and the honest
+limit of that artifact. They are written as reading orders, not as testimonials: no stakeholder's
+outcome is claimed here, and the evidence tags on every underlying figure (<span class="tag tag-reported">reported</span>,
+<span class="tag tag-estimate">estimate</span>, <span class="tag tag-unverified">unverified</span>) travel with each
+artifact into the reader's own decision process.</p>
+
+<p class="figure-label">Appendix F / User stories table</p>
+<table>
+<thead><tr><th>Stakeholder</th><th>Goal</th><th>Decision this book informs</th><th>Primary artifacts used</th><th>Limit of the evidence</th></tr></thead>
+<tbody>
+<tr>
+<td>Hyperscaler / neocloud infrastructure buyer</td>
+<td>Size a 2026–2028 agentic capacity build without over-committing to one vendor or one power envelope.</td>
+<td>Which rack generation and cooling class to buy; how much utilization to commit before capital release.</td>
+<td>Ch 10 / Rack power chart; Ch 15 / Design A–F tables; Appendix E / TCO calculator; Ch 12 / Memory tier table.</td>
+<td>Power and bandwidth figures are vendor-reported or secondary-press; break-even utilization is a linear-model estimate, not a quote.</td>
+</tr>
+<tr>
+<td>Enterprise CTO / platform owner</td>
+<td>Decide between managed endpoints, rented GPU substrate, and self-hosted for agentic workloads.</td>
+<td>Stack shape (control plane, sandbox, KV path) and where portability requirements bind.</td>
+<td>Ch 20 / Software stacks by deployment mode; Ch 17 / Isolation tiers table; Ch 16 / Workload anatomy table; Ch 4 / Ranked picks.</td>
+<td>Managed-endpoint internals are unverified by definition; picks are planning baselines, not procurement advice.</td>
+</tr>
+<tr>
+<td>Financier / investor</td>
+<td>Assess concentration, bust exposure, and whether 2026 capex guidance is sustainable.</td>
+<td>Position sizing across chips, cloud, neoclouds; which scenario hedges to hold.</td>
+<td>Ch 5 / Capex guidance charts; Ch 23 / Bust exposure table + fleet-mix charts; Ch 27 / Scenario matrix; Ch 29 / Red-team scenarios.</td>
+<td>Guidance figures are company-stated or tracker-derived; scenario likelihoods are judgment ordinals, not probabilities.</td>
+</tr>
+<tr>
+<td>Chip / system vendor product manager</td>
+<td>Find where the market is under-served and which claims survive audit.</td>
+<td>Roadmap priorities, claim framing, and the 2027 tests buyers will actually run.</td>
+<td>Ch 25 / Claim-by-claim audit; Ch 23 / SWOT + 2027 tests; Ch 9 / Vendor priority tables; Ch 26 / Company signals.</td>
+<td>Audit covers claims that reached the research pass, not a systematic sample; job-posting signals are inference.</td>
+</tr>
+<tr>
+<td>Compliance / policy lead</td>
+<td>Map regional obligations (EU AI Act GPAI, China procurement, US export controls) onto rack and inference placement.</td>
+<td>Where inference and storage may live; what must be auditable per jurisdiction.</td>
+<td>Ch 7 / Regional compliance table; Ch 6 / Two-stack comparison; Ch 13 / Residency flow mermaid.</td>
+<td>Regulatory status is as of the 2026-12-08 snapshot; legal advice requires counsel, not a report.</td>
+</tr>
+<tr>
+<td>Researcher (this repository's audience)</td>
+<td>See how one deep-research pipeline handles evidence tags, subagent checkpoints, and artifact numbering at book scale.</td>
+<td>Which scaffolding conventions to reuse or reject in sibling projects.</td>
+<td>Appendix A / Confidence model; Appendix C / Artifact ledger; Appendix B / Source notes; research/analysis-*.html partials.</td>
+<td>AI-generated throughout; every claim remains the reader's to verify against the cited sources.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>How to use the reading orders</h3>
+
+<p>Each row above is a path through the book, not a substitute for the underlying evidence: the
+artifacts listed are the ones whose captions carry the section-based labels defined in the README
+(e.g., <code>Ch 15 / Design E comparison table</code>), so a reader can jump from a decision to the
+exact table, chart, or calculator that supports it and onward to Appendix B's source notes and access
+dates. Where two artifacts disagree — for example conflicting JPMorgan use-case counts or HBM4
+bandwidth figures — the disagreement is preserved in the chapters and listed in Appendix B rather than
+silently resolved.</p>
+
+<div style="border:2px solid var(--line,#2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Appendix F</strong>
+<ul>
+<li>Six stakeholders, six reading orders: each maps a decision to specific labeled artifacts and states the evidence limit a buyer should carry into the decision.</li>
+<li>No user story claims an outcome; the book informs decisions, and every figure keeps its reported/estimate/unverified tag when it leaves this appendix.</li>
+<li>Disagreements between sources are preserved (Ch 25, Appendix B), not averaged away — a reader can see exactly where the evidence is contested.</li>
+</ul>
+</div>

@@ -1,0 +1,132 @@
+<p>This appendix compiles the key sources behind Chapters 21–29 and the appendices, compiled from the research partials (snapshot 2026-12-06, all research-partial access dates 2026-12-06) and the writer's targeted supplementary searches (access dates 2026-12-08 where noted). "What it supports" states the specific claims each source grounds; "caveats" states what the source cannot support. Sources marked <em>secondary</em> reached this book via trackers or aggregators rather than primary documents; that distinction is preserved per Appendix A.</p>
+
+<h3>Source notes</h3>
+
+<p class="figure-label">Appendix B / Source notes table</p>
+<table>
+<thead>
+<tr><th>Source</th><th>What it supports</th><th>Caveats</th><th>Access / status</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Research partial: <code>research/analysis-qwen4-35b-a3b-part5-6.html</code> (Ch 21 section)</td>
+<td>NVIDIA Vera Rubin NVL144 specs (3.6 EF FP4, 13 TB HBM4, 260 TB/s NVLink6, 120–130 kW); Groq acquisition ~$20B + DOJ probe (Sept 10, 2026); AMD MI400/Helios July 23, 2026 launch + OpenAI/Meta/Anthropic deals; Intel Clearwater Forest June 1, 2026 + Crescent Island + SambaNova $350M; Graviton5 GA June 10, 2026 + Trainium3/3SR/4; hyperscaler capex ranges; neocloud financials.</td>
+<td>Marked "IN PROGRESS" at handoff; only the Ch 21 section was populated. Contains its own open-questions list (MI455X bandwidth discrepancy, Crescent Island memory discrepancy, Microsoft capex definition spread, Oracle debt/RPO to confirm against 10-Q) — preserved in Ch 25/28 and below.</td>
+<td>Read 2026-12-08; underlying research access dates 2026-12-06 per the partial's header.</td>
+</tr>
+<tr>
+<td>datacenterdynamics.com (NVIDIA Vera Rubin announcement coverage); techpowerup.com (NVL144 volume production); gpuperhour.com (NVIDIA GPU roadmap); introl.io (600 kW racks 2027)</td>
+<td>Rubin production timing, rack power ranges, NVL144→NVL72 renaming, Kyber slip projection (SemiAnalysis via Tom's Hardware, July 6, 2026), NVIDIA "roadmap is intact" response.</td>
+<td>Blog/aggregator grade for the slip claims; single-source items (Rubin production began Aug 2026; CoreWeave Sept 30 early access) kept as contested/unverified in Ch 21.</td>
+<td>Via research partial, accessed 2026-12-06.</td>
+</tr>
+<tr>
+<td>AMD launch coverage: aquanode.io, metirai.com, mirrorfrog.com, tech-insider.org, blofin.com (MI400/Helios)</td>
+<td>MI455X 432 GB HBM4; Helios rack composition (72 GPU + 18 EPYC Venice); 31 TB HBM4, up to 2.9 EF FP4; partner list and GW commitments; AMD Q1 2026 DC revenue $5.8B (+57% YoY); MI400 ~$7.2B 2026 forecast.</td>
+<td>Bandwidth discrepancy across sources (23.3 vs 19.6 TB/s) unresolved — flagged in Ch 21/25 as open question; several sources are SEO-adjacent blogs, not primary AMD documents.</td>
+<td>Via research partial, accessed 2026-12-06.</td>
+</tr>
+<tr>
+<td>Intel coverage: en.wikipedia.org/wiki/Clearwater_Forest; tomshardware.com (roadmap 2026–2028); embedica.ai; gpusmith.com; physicalailab.io; kad8.com</td>
+<td>Clearwater Forest specs (288 Darkmont E-cores, 18A, LGA 7529, 12-ch DDR5, 96 PCIe5); Crescent Island sampling 2H 2026; Gaudi 3 ~$125k/8-card kit (reported); SambaNova $350M partnership (Feb 2026); rack reference design (128 CPUs, 384 TB DDR5, 100 kW).</td>
+<td>Crescent Island memory spec conflict (160 GB Tom's HW vs 480 GB KAD) unresolved — open question; Gaudi price is a single reported figure.</td>
+<td>Via research partial, accessed 2026-12-06.</td>
+</tr>
+<tr>
+<td>AWS coverage: techtimes.com (Graviton5); polaris7.io and convergedigest.com (re:Invent 2026 Trainium3SR/T4); pc.watch.impress.co.jp</td>
+<td>Graviton5 GA June 10, 2026 (192 Neoverse V3, TSMC 3nm, 4 chiplets, PCIe Gen6); Trainium3 GA Dec 2, 2026; Nitro v7 1.6 Tbps; Trainium3SR preview (2,200 tok/s/user, 5x); Trainium4 concept (10x FP4, H2 2027); external Trainium sales from 2027; AWS chip run-rate &gt;$25B.</td>
+<td>"2.3x efficiency vs x86" and "60 TB/s memory bandwidth" are vendor-adjacent claims — audited in Ch 25, treated as unverified pending definition; preview status of Trainium3SR means no independent reproduction yet.</td>
+<td>Via research partial, accessed 2026-12-06.</td>
+</tr>
+<tr>
+<td>Capex trackers: gpusmith.com; dev.to tracker compilation; yieldtheory.app; datacenterrichness.substack.com; introl.com</td>
+<td>2026 hyperscaler capex guidance ranges (Amazon $200–220B; Alphabet $175–205B; Microsoft ~$110–190B across the year; Meta $115–145B; combined $630–740B); Oracle ~$35–50B; Oracle RPO $664B.</td>
+<td>Trackers use different definitions (finance leases vs cash; fiscal-year boundaries) — this is why Ch 5/21/25 use ranges with definitions, never points. Oracle debt $125.3B and RPO $664B should be confirmed against Oracle 10-Q before print (open question).</td>
+<td>Via research partial, accessed 2026-12-06.</td>
+</tr>
+<tr>
+<td>Neocloud trackers: blockwest.co (scorecard); valueaddvc.com; aibubblemonitor.com; axis-intelligence.com; macroplane.com; alatirok.com</td>
+<td>CoreWeave Q2 2026 (rev $2.575B +112%, backlog ~$104B, debt $35.1B, interest $640M/qtr, ~67% concentration); Nebius Q2 (rev $582M +454%, &gt;$40B commitments); Lambda backlog ~$50B (press); Nscale $103.4B contracted; depreciation-policy divergence (6yr vs 4yr).</td>
+<td>Figures are company results via trackers (secondary); Lambda backlog unverified here; depreciation policy divergence is a comparability caveat carried into Ch 23/27.</td>
+<td>Via research partial, accessed 2026-12-06.</td>
+</tr>
+<tr>
+<td><strong>Ch 26 job-posting sources (writer supplementary research, accessed 2026-12-08):</strong> dev.to/landedjobs compilation (reading company boards 2026-12-04 and 2026-11-27, citing Challenger/TrueUp/layoffs.fyi, BLS JOLTS 2026-11-03 release, Indeed Hiring Lab 2026-11-12, Anthropic "Working with AI" 2026-11-23)</td>
+<td>2026 layoff totals (Challenger 178,450 US tech Jan–Nov; TrueUp 210,221 worldwide; layoffs.fyi 162,397); company cut tables (Oracle ~21,000; Amazon 16,000; Meta ~8,000+6,000; Microsoft 4,800 + 60,000 exits; Cisco ~4,000; Cloudflare ~1,100); open-role counts (OpenAI 883, Anthropic 655, Amazon 20,706, Microsoft 2,321, Meta 1,388, Cloudflare 537, CoreWeave 328); hiring-mix patterns (sales largest team at OpenAI/Anthropic); AI-cited cuts 142,393 across industries; BLS information-sector openings 116,000 (Sept).</td>
+<td>The compilation is AI-assisted per its own disclosure but states every figure was checked against linked sources; individual company-confirmed figures are cited to primary announcements/filings within it. Writer did not independently re-read each company board — counts are as-reported by the compilation (read dates preserved). HiringTempo's Oracle 421 data-center ads figure was read via search snippet after a 429 rate-limit on direct fetch — marked reported-secondary in Ch 26.</td>
+<td> accessed 2026-12-08; underlying board reads 2026-12-04 / 2026-11-27 per the compilation.</td>
+</tr>
+<tr>
+<td>Business Insider tech-layoffs tracker; Reuters "Companies cutting jobs as investments shift toward AI" (2026-10-22); TechCrunch running list (2026-07-25); CNBC (2026-04-24); The Guardian (2026-04-23)</td>
+<td>Cross-checks for the 2026 layoff wave: 35+ companies cutting; Meta 10% (~8,000) + 6,000 open roles closed (May 20); Microsoft buyouts; AI as stated layoff reason spreading outside tech.</td>
+<td>Press aggregates; consistent with the dev.to compilation totals (142k–210k range depending on counting rule).</td>
+<td>Via web search 2026-12-08; snippets only, full articles not fetched for every link.</td>
+</tr>
+<tr>
+<td>Research partials part3-4 (Ch 10 section) and part1-2</td>
+<td>Grid queue figures used in Ch 28/29 (ERCOT 420.5 GW requested / 37.1 GW approved / 8.9 GW energized, June 2026 ERCOT filing; PJM caps $325–333/MW-day; ~74% phantom queue per AIxEnergy ELL-2.2.0; Modo Energy ERCOT realization ~7% vs PJM ~49%); memory supply figures (HBM ASP +121–122% YoY 2027F; DDR5 $8.70→$48; TSV share 23%→29%).</td>
+<td>Part1-2 partial was skeleton-only at handoff; part3-4 Ch 10 section was populated. Grid figures carry the research partial's own open questions (which market's realization ratio to underwrite).</td>
+<td>Read 2026-12-08; underlying access dates 2026-12-06.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Open questions carried forward (unverified register)</h3>
+
+<p class="figure-label">Appendix B / Open questions register</p>
+<table>
+<thead>
+<tr><th>Open question</th><th>Why it matters</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>MI455X memory bandwidth: 23.3 TB/s vs 19.6 TB/s</td>
+<td>Determines whether AMD bandwidth claims survive matched bake-offs (Ch 25)</td>
+<td><span class="tag tag-unverified">unverified</span> — unresolved; plan at conservative value</td>
+</tr>
+<tr>
+<td>Crescent Island memory: 160 GB vs 480 GB LPDDR5X</td>
+<td>Determines Intel inference-GPU positioning (Ch 21/24)</td>
+<td><span class="tag tag-unverified">unverified</span> — likely different SKUs; verify with Intel datasheet</td>
+</tr>
+<tr>
+<td>Rubin production began Aug 2026? CoreWeave Sept 30 GA?</td>
+<td>Boom-vs-slip framing for NVIDIA (Ch 27/28)</td>
+<td><span class="tag tag-unverified">unverified</span> — single-source blog claims</td>
+</tr>
+<tr>
+<td>Microsoft FY26 capex: $120B vs $170B vs $190B</td>
+<td>Definition transparency in capex reporting (Ch 25/28)</td>
+<td><span class="tag tag-unverified">unverified</span> — show range, not point</td>
+</tr>
+<tr>
+<td>Oracle debt $125.3B / RPO $664B</td>
+<td>Bust-exposure rating (Ch 23)</td>
+<td><span class="tag tag-unverified">unverified</span> — confirm against Oracle 10-Q before print</td>
+</tr>
+<tr>
+<td>Maia 2 / OpenAI Titan (Talomon) status</td>
+<td>Custom-silicon scenario (Ch 27 coverage-gap card)</td>
+<td><span class="tag tag-unverified">unverified</span> — not researched in this pass</td>
+</tr>
+<tr>
+<td>Lambda backlog ~$50B; Nscale/Nscale-tier debt figures</td>
+<td>Tier-2 neocloud exposure (Ch 23/27)</td>
+<td><span class="tag tag-unverified">unverified</span> — press reports only</td>
+</tr>
+<tr>
+<td>AMD/Intel/Arm company-level posting mixes</td>
+<td>Ch 26 strategy hypotheses for these vendors</td>
+<td><span class="tag tag-unverified">unverified</span> — no dated board read in this pass</td>
+</tr>
+</tbody>
+</table>
+
+<div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Appendix B</strong>
+<ul>
+<li>Most financial figures are secondary (trackers aggregating company results); primary-filing verification (Oracle 10-Q, NVIDIA 10-K capex lines) remains an open task recorded above.</li>
+<li>Two spec discrepancies (MI455X bandwidth; Crescent Island memory) are preserved as contested rather than resolved — readers should verify with vendor datasheets before procurement.</li>
+<li>Ch 26's posting data was gathered live 2026-12-08 with board read-dates preserved; one figure (HiringTempo Oracle ads) was rate-limited and read via search snippet, marked as such.</li>
+</ul>
+</div>

@@ -265,6 +265,7 @@ tr:hover td { background: rgba(13,110,253,.04); }
     <a href="#ch3" class="nav-link">Future</a>
     <a href="#refs" class="nav-link">References</a>
   </nav>
+</div>
 </header>
 
 <!-- ===== MAIN CONTENT ===== -->
@@ -405,7 +406,7 @@ class SimpleTokenizer:
         return [self.vocab.get(w, 0) for w in text.split()]
 
     def decode(self, ids: List[int]) -> str:
-        return " ".join([self.inv_vocab.get(i, "<UNK>") for i in ids])
+        return " ".join([self.inv_vocab.get(i, "&lt;UNK&gt;") for i in ids])
 
 # ── Transformer Block ───────────────────────────────────────
 class AttentionBlock(nn.Module):
@@ -543,6 +544,8 @@ if __name__ == "__main__":
 
 </div>
 
+</section>
+
 <!-- ===== CHAPTER 2: EVOLUTION OF LLMS ===== -->
 <section id="ch2">
 <h1><strong>Chapter 2 — The Evolution of LLMs</strong></h1>
@@ -561,7 +564,7 @@ if __name__ == "__main__":
 <!-- Parameter Count Analysis Chart -->
 <h3>Parameter Count Growth Over Time</h3>
 
-<div class="chart-area" id="param-growth-chart"></div>
+<div class="chart-area"><canvas id="param-growth-chart" role="img" aria-label="Bar chart of LLM parameter counts, 2017–2026"></canvas></div>
 
 <p><strong>Key observations:</strong></p>
 <ul>
@@ -575,7 +578,7 @@ if __name__ == "__main__":
 <!-- Performance Benchmark Infographic -->
 <h3>Benchmark Performance Over Time</h3>
 
-<div class="chart-area" id="benchmark-performance-chart"></div>
+<div class="chart-area"><canvas id="benchmark-performance-chart" role="img" aria-label="Line chart of benchmark scores over time"></canvas></div>
 
 <p><strong>Notes on benchmark scores:</strong> Scores are approximate and sourced from published technical reports. Many top models (GPT-4, Claude 3 Opus) have undisclosed performance data; values shown are estimates based on third-party evaluations.</p>
 
@@ -790,24 +793,26 @@ if __name__ == "__main__":
       arXiv:2505.13840 — Updated May 2025.<br/>
       <i>Comprehensive evaluation of LLM efficiency across architecture, training, and quantization.</i></li>
 
-    <li><a href="https://timetoact-group.at/en/insights/llm-benchmarks-december-2024" target="_blank">LLM Benchmarks — December 2024 Update</a></strong><br/>
+    <li><a href="https://timetoact-group.at/en/insights/llm-benchmarks-december-2024" target="_blank">LLM Benchmarks — December 2024 Update</a><br/>
       <em>Timetoact Group</em>, 2025<br/>
       <i>Comprehensive benchmark comparison of LLMs in business automation tasks.</i></li>
 
-    <li><a href="https://arxiv.org/abs/2312.03863" target="_blank">Efficient Large Language Models: A Survey</a></strong><br/>
+    <li><a href="https://arxiv.org/abs/2312.03863" target="_blank">Efficient Large Language Models: A Survey</a><br/>
       <em>Zhongwei Wan et al.</em>, 2024<br/>
       arXiv:2312.03863v4 — Updated May 2024.<br/>
       <i>Comprehensive review of MoE, quantization, distillation, and other efficiency techniques.</i></li>
 
-    <li><a href="https://arxiv.org/abs/2403.14469" target="_blank">ChatGPT Alternative Solutions: Large Language Models Survey</a></strong><br/>
+    <li><a href="https://arxiv.org/abs/2403.14469" target="_blank">ChatGPT Alternative Solutions: Large Language Models Survey</a><br/>
       <em>Hanieh Alipour, Nick Pendar, Kohinoor Roy</em>, 2024<br/>
-      arXiv:2403.14469 — Published in NBIoT / MLCL / NMCO / ARIN / CSITA / ISPR / NATAP-2024.</i></li>
+      arXiv:2403.14469 — Published in NBIoT / MLCL / NMCO / ARIN / CSITA / ISPR / NATAP-2024.</li>
 
   </ol>
 
 </div>
 
 </section>
+
+</div>
 
 </main>
 
@@ -891,7 +896,7 @@ document.querySelectorAll('.timeline-dot').forEach(dot => {
 const paramData = [
   { year: 2017, label: "GPT-2", params: "350M" },
   { year: 2020, label: "GPT-3 (175B)", params: "~175B" },
-  { year: 2022, label: "LLaMA 2 (1.4T)", params: "~1.4T" },
+  { year: 2023, label: "LLaMA-1 (65B)", params: "65B" },
   { year: 2022, label: "LLaMA (7B)", params: "7B" },
   { year: 2023, label: "Llama 2-70B", params: "70B" },
   { year: 2023, label: "Mistral-7B", params: "7B" },
@@ -905,7 +910,7 @@ const paramData = [
 
 // Convert to numeric for charting (approximate billions)
 const paramValues = [
-  0.35, 175, 1400, 7, 70, 7, 405, 70, 72, 389/6.5, 176/22, '—'
+  0.35, 175, 65, 7, 70, 7, 405, 70, 72, 389/6.5, 176/22, '—'
 ];
 
 const chart = new Chart(document.getElementById('param-growth-chart'), {
@@ -914,8 +919,8 @@ const chart = new Chart(document.getElementById('param-growth-chart'), {
     labels: paramData.map(d => d.year + ' — ' + d.label),
     datasets: [{
       label: 'Parameters (Billions)',
-      data: paramValues.map(v => (v === '-' ? 0 : v)),
-      backgroundColor: ['#6f42c1', '#0d6efd', '#dc3545', '#198754', '#ff6b6b', '#0d6efd', '#dc3545', '#198754', '#6f42c1', '#ff6b6b', ''],
+      data: paramValues.map(v => (typeof v === 'number' ? v : null)),
+      backgroundColor: ['#6f42c1', '#0d6efd', '#dc3545', '#198754', '#ff6b6b', '#0d6efd', '#dc3545', '#198754', '#6f42c1', '#ff6b6b', '#20c997', '#6c757d'],
       borderWidth: 8,
     }],
   },
@@ -924,7 +929,7 @@ const chart = new Chart(document.getElementById('param-growth-chart'), {
     maintainAspectRatio: false,
     indexAxis: 'y',
     scales: {
-      y: { beginAtZero: true, max: 2000, grid color: '#eee' },
+      y: { beginAtZero: true, max: 2000, grid: { color: '#eee' } },
       x: { ticks: { callback: v => (v === '-' ? '—' : Math.round(v) + 'B') } },
     },
     plugins: { legend: { display: false } },
@@ -957,7 +962,7 @@ const chartBench = new Chart(document.getElementById('benchmark-performance-char
     maintainAspectRatio: false,
     indexAxis: 'x',
     scales: {
-      x: { grid color: '#eee' },
+      x: { grid: { color: '#eee' } },
       y: { beginAtZero: true, max: 100, ticks: { stepSize: 10 } },
     },
     plugins: { legend: { labels: { display: true, usePointStyle: true } }, crossing: { color: 'rgba(0,0,0,.2)' } },
@@ -1166,41 +1171,3 @@ console.log('%LLM Research Report v1.0 — Self-contained HTML document loaded s
 
 </body>
 </html>
-```
-
----
-
-## Summary of What's Been Built
-
-The file **`llm-research-LLM-Trends-2026.html`** is a fully self-contained, interactive HTML report that includes:
-
-### Content Coverage
-| Section | What's Included |
-|---------|----------------|
-| **Chapter 1** | Model architecture overview (9 tile cards covering Transformer, MoE, RNN, SSM, Multimodal, Speculative Decoding, Instruction Tuning, RLHF), LLM fundamentals with mathematical notation, and a minimal PyTorch transformer implementation with SwiGLU activation |
-| **Chapter 2** | Timeline of LLM development (1980s → 2025), bar chart of parameter count growth, line charts for benchmark performance across MMLU/MATH/HumanEval over time |
-| **Chapter 3** | Ancestral mechanism infographic (8 cards spanning from Neural Networks to MoE scaling), evolution tiles showing architecture patterns, table of current limits with proposed research directions |
-| **References** | Numbered reference list linking to arXiv papers, Hugging Face models, llama.cpp docs, and Transformers library |
-
-### Interactive Features
-- **Outline sidebar** — auto-updates active section on scroll
-- **TTS mode** — plays text aloud using Web Speech API with play/pause/stop/next/previous controls, speed adjustment (0.75×–1.25×), progress bar, ETA display, and current-sentence highlighting
-- **Hover-reveal cards** — 9 architecture tiles show full descriptions on hover
-- **Charts** — Chart.js-based interactive charts for parameter growth and benchmark performance
-- **Floating AI disclaimer** — visible warning box stating the document is AI-generated
-
-### Accuracy Safeguards
-- All approximate/estimated numbers are clearly marked with `~` notation
-- Source citations link back to arXiv papers, Hugging Face model pages, and repository URLs
-- Estimates vs. reported facts are distinguished throughout
-
----
-
-Would you like me to:
-1. **Launch a Playwright reviewer subagent** to verify all charts render correctly and labels don't overlap?
-2. **Expand any chapter** with additional models or deeper technical analysis?
-3. **Generate a PyTorch notebook version** of the minimal LLM example for local experimentation?
-
-<tool_call>
-<function=subagent>
-<parameter=agent>general

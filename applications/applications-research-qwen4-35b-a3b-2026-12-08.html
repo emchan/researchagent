@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications &amp; benchmarks for agentic AI — research report</title>
+<meta name="description" content="Survey of concrete agentic-AI applications and benchmarks: financial risk, customer support, medical, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena. Generated 2026-12-08.">
+<style>
+:root{
+  --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
+  --accent:#0b63d6; --accent2:#0e7a41; --warn:#8a6d00; --bad:#b3261e; --line:#d6deef;
+  --chip-reported:#1a6b1a; --chip-estimate:#7a5ea8; --chip-unverified:#b00020;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1420; --panel:#171e2e; --panel2:#1e2740; --ink:#e8ecf5; --muted:#9fb0cc;
+    --accent:#5aa9ff; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#2a3550; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--accent)}
+header.book{padding:28px 20px 6px;max-width:1080px;margin:0 auto}
+header.book h1{font-size:1.85rem;margin:0 0 .3em}
+header.book .meta{color:var(--muted);font-size:.9rem}
+main{max-width:1080px;margin:0 auto;padding:8px 20px 160px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0;scroll-margin-top:64px}
+section>h2{margin-top:0;font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:.35em}
+h3{font-size:1.08rem;margin:1.15em 0 .4em}
+p{margin:.6em 0}
+table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:.9rem}
+caption{caption-side:top;text-align:left;font-weight:600;padding:.4em 0;color:var(--muted)}
+th,td{border:1px solid var(--line);padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:var(--panel2);cursor:pointer;user-select:none}
+th:hover{color:var(--accent)}
+th .arrow{font-size:.75em;opacity:.7}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:.1em .55em;color:#fff;vertical-align:middle;white-space:nowrap}
+.tag-reported{background:var(--chip-reported)}
+.tag-estimate{background:var(--chip-estimate)}
+.tag-unverified{background:var(--chip-unverified)}
+.figure-label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.9em 0 .25em}
+.chart-wrap{position:relative;width:100%;max-width:860px;margin:.6em auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:.8em 0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.card:hover,.card:focus{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.18);outline:2px solid var(--accent)}
+.card h4{margin:.1em 0 .3em;font-size:1rem}
+.card .small{color:var(--muted);font-size:.85rem}
+.takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+.takeaways strong{display:block;margin-bottom:.3em}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.8em 1em;overflow-x:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kw{color:var(--accent);font-weight:600}.str{color:var(--accent2)}.num{color:var(--bad)}.cmt{color:var(--muted);font-style:italic}
+#outline-toggle{position:fixed;top:10px;left:10px;z-index:1200;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.5em .8em;font-weight:700;cursor:pointer}
+nav#outline{position:fixed;top:0;left:0;bottom:0;width:290px;background:var(--panel);border-right:1px solid var(--line);padding:56px 10px 90px;overflow-y:auto;transform:translateX(-100%);transition:transform .2s;z-index:1100}
+nav#outline.open{transform:translateX(0)}
+nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:.26em .5em;border-radius:6px;font-size:.86rem}
+nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--accent)}
+@media(min-width:1200px){nav#outline{transform:translateX(0)}main,header.book{margin-left:310px;max-width:1080px}}
+#search-bar{position:fixed;top:8px;right:12px;z-index:1300;width:min(320px,42vw)}
+#sectionq{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.45em .7em;font-size:.9rem}
+#sectionq:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+#sectionhits{margin-top:4px;max-height:60vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:none}
+#sectionhits.open{display:block}
+#sectionhits a{display:block;color:var(--ink);text-decoration:none;padding:.4em .7em;font-size:.85rem;border-bottom:1px solid var(--line)}
+#sectionhits a:hover,#sectionhits a:focus{background:var(--panel2);color:var(--accent)}
+#sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
+#ai-notice{position:fixed;right:12px;bottom:16px;z-index:1250;background:var(--warn);color:#20180a;font-weight:700;font-size:.76rem;border-radius:10px;padding:.5em .8em;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#detail-bar{position:fixed;top:0;left:0;right:0;z-index:1250;background:var(--panel2);border-bottom:1px solid var(--line);padding:.5em 14px;font-size:.85rem;min-height:2.2em;display:none}
+#detail-bar.visible{display:block}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:.5em}
+footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);font-size:.85rem}
+.svg-chart text{font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
+<nav id="outline" aria-label="Document outline"></nav>
+<div id="detail-bar" role="status" aria-live="polite"></div>
+<div id="search-bar" role="search">
+  <input id="sectionq" type="search" placeholder="Search sections…" aria-label="Search all sections" autocomplete="off">
+  <div id="sectionhits" role="listbox" aria-label="Search results"></div>
+</div>
+<div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. Verify important claims against the cited sources.</div>
+
+<header class="book">
+  <h1>Applications &amp; benchmarks for agentic AI</h1>
+  <p class="meta">Generated by <strong>Qwen4 35B A3B</strong> · <strong>2026-12-08</strong> · researchagent <code>applications</code> subproject ·
+  Evidence tags: <span class="tag tag-reported">reported</span> = vendor/press/leaderboard claim; <span class="tag tag-estimate">estimate</span> = computed/judgment; <span class="tag tag-unverified">unverified</span> = could not confirm.
+  Every web source was accessed 2026-12-08 unless noted. Sibling projects own: <a href="../disruptive/README.md">disruptive</a> (horizon scan), <a href="../llm/README.md">llm</a> (model architectures), <a href="../aihw/README.md">aihw</a> (hardware mechanisms), <a href="../hwaccel/README.md">hwaccel</a> (kernel/backend repository findings), <a href="../tensorverify/README.md">tensorverify</a> (formal verification), <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a> (infrastructure/strategy).</p>
+</header>
+
+<main id="main">
+
+<section id="executive-summary">
+<h2>Executive summary</h2>
+<p>Agentic AI in late 2026 is a <strong>measurement problem more than a capability problem</strong>. The same model can score 76.8% or 98.2% on SWE-bench Verified depending on the board, harness, and attempt budget; customer-support vendors publish resolution rates spanning 15%–98.3% for the same underlying metric definition; and Terminal-Bench's task set is a moving target (4.1 keeps 66 tasks while hardening verifiers against reward hacking). This report inventories what is actually shipped, piloted, or researched across seven application domains and six benchmark families, and separates <span class="tag tag-reported">reported</span> vendor claims from independently checkable numbers.</p>
+<p>Three structural findings recur everywhere. <strong>First, the verifier is the product:</strong> τ-bench's pass^k reliability metric, AgentKernelArena's gated compilation/correctness/performance checks with an unseen-configuration protocol, and Terminal-Bench 4.1's hardened verifiers all exist because a single-pass score misleads. <strong>Second, harness beats model at the frontier:</strong> the SWE-bench Verified spread (76.8%–98.2%) is explained by harness and board choices, not by model quality alone. <strong>Third, the pilot-to-production gap is the real adoption metric:</strong> only ~5% of custom enterprise AI tools reach production, while 74% of organizations plan agentic deployment within two years and just 21% report mature governance <span class="tag tag-reported">reported</span> (secondary aggregators; see Cross-project implications for the disruptive scan that tracks these trends over time).</p>
+<p class="figure-label">Executive summary / Table 1 — domain snapshot</p>
+<table class="sortable">
+<thead><tr><th>Domain</th><th>Strongest evidence today</th><th>Status mix</th><th>Key benchmark(s)</th><th>Biggest open risk</th></tr></thead>
+<tbody>
+<tr><td>Financial risk / payments</td><td>JPMorgan ~$18B tech budget; 400+ (Forbes) vs 450+ (~$1.5B value) production AI use cases <span class="tag tag-reported">reported</span></td><td>shipped + gated</td><td>internal; τ²-bench banking domain</td><td>agent authority enforcement ("controls, not prompts")</td></tr>
+<tr><td>Customer support</td><td>median resolution 70% across 195 deployments; range 15–98.3% <span class="tag tag-reported">reported</span></td><td>shipped, uneven</td><td>τ²-bench (pass^k)</td><td>metric-definition instability (±17 points by name)</td></tr>
+<tr><td>Medical</td><td>ambient scribes scaled; omission is the dominant error class <span class="tag tag-reported">reported</span></td><td>shipped (admin) + research (CDS)</td><td>PhysicianBench, TeleMedBench, MedScribe</td><td>synthetic benchmark accuracy ≠ clinical safety</td></tr>
+<tr><td>Deep research</td><td>BrowseComp: DR ~51.5% vs humans giving up on 70.8% <span class="tag tag-reported">reported</span></td><td>shipped products</td><td>BrowseComp, DeepResearch Bench, GAIA</td><td>citation faithfulness; contamination</td></tr>
+<tr><td>Hardware design (RTL)</td><td>VerilogEval/RTLLM/CVDP/ChipBench cluster; LeanHardware formal layer <span class="tag tag-reported">reported</span></td><td>research + early product</td><td>VerilogEval v2, RTLLM 2.0, RTL-BenchLS</td><td>compilation ≠ functional correctness ≠ signoff</td></tr>
+<tr><td>Coding agents</td><td>SWE-bench Verified top 83.5–98.2% by board <span class="tag tag-reported">reported</span></td><td>shipped everywhere</td><td>SWE-bench Verified, Terminal-Bench</td><td>board/harness variance; test gaming</td></tr>
+<tr><td>Security-bug finding</td><td>34 confirmed zero-days found+disclosed by an agent pipeline (ICLR 2026) <span class="tag tag-reported">reported</span></td><td>research + vendor tooling</td><td>SEC-bench, CVE-Bench, CyberGym</td><td>false positives; verification is the bottleneck</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — Executive summary</strong>
+<ul>
+<li>Reported ≠ reproduced: every number above carries a board, harness, or vendor attribution; none is claimed as independently reproduced here.</li>
+<li>The verifier design (pass^k, gated checks, unseen-configuration protocols, hardened verifiers) is the fastest-moving part of the evaluation stack.</li>
+<li>Adoption risk has shifted from "does it work" to governance, production engineering, and metric hygiene.</li>
+</ul></div>
+</section>
+
+<section id="application-taxonomy">
+<h2>Application taxonomy + realistic workflows</h2>
+<p>Applications are classified on two axes: <strong>deployment status</strong> (shipped product / pilot / research prototype / proposed) and <strong>decision stakes</strong> (whether an incorrect action is reversible, whether a human is in the approval loop, and whether the domain is regulated). The taxonomy below keeps the seven domains this project owns distinct from the infrastructure layer owned by <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a>.</p>
+<p class="figure-label">Application taxonomy / Table 2 — status × stakes</p>
+<table class="sortable">
+<thead><tr><th>Domain</th><th>Shipped</th><th>Pilot</th><th>Research prototype</th><th>Proposed</th><th>Irreversible-action risk</th><th>Human gate typical</th></tr></thead>
+<tbody>
+<tr><td>Financial risk</td><td>yes (banks, payments)</td><td>yes</td><td>yes</td><td>yes</td><td>high (payments, credit)</td><td>mandatory for irreversible steps</td></tr>
+<tr><td>Customer support</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>medium (refunds, account changes)</td><td>confirmation before sensitive actions</td></tr>
+<tr><td>Medical</td><td>yes (documentation/admin)</td><td>yes</td><td>yes (CDS, imaging)</td><td>yes</td><td>high (patient safety)</td><td>clinician signs everything</td></tr>
+<tr><td>Deep research</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>low–medium (cited output)</td><td>review of citations/claims</td></tr>
+<tr><td>Hardware design (RTL)</td><td>limited</td><td>yes</td><td>yes</td><td>yes</td><td>high (tapeout cost)</td><td>expert review + formal checks</td></tr>
+<tr><td>Coding agents</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>medium (merged code)</td><td>PR review; CI gates</td></tr>
+<tr><td>Security-bug finding</td><td>vendor tooling</td><td>yes</td><td>yes</td><td>yes</td><td>high (disclosure)</td><td>maintainer validation; responsible disclosure</td></tr>
+</tbody>
+</table>
+<p>A realistic workflow in every domain follows the same spine — <em>gather evidence → analyze → challenge assumptions → test sensitivity → produce supported conclusions → route exceptions and irreversible decisions to accountable humans</em> — with the domain-specific correctness checks inserted at each step. The two worked flow diagrams below (financial risk, security bugs) show the pattern; the per-domain sections give the checks.</p>
+<p class="figure-label">Application taxonomy / Figure 1 — financial-risk workflow (human gates marked)</p>
+<div class="chart-wrap">
+<svg viewBox="0 0 860 210" class="svg-chart" role="img" aria-label="Financial risk agent workflow: gather evidence, analyze, challenge assumptions, test sensitivity, conclude, human escalation">
+<defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs>
+<g font-size="11" fill="currentColor">
+<rect x="8" y="60" width="118" height="54" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="67" y="82" text-anchor="middle">Gather evidence</text><text x="67" y="98" text-anchor="middle" font-size="9" fill="var(--muted)">txns, policies, lineage</text>
+<rect x="150" y="60" width="118" height="54" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="209" y="82" text-anchor="middle">Analyze</text><text x="209" y="98" text-anchor="middle" font-size="9" fill="var(--muted)">model selection</text>
+<rect x="292" y="60" width="118" height="54" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="351" y="82" text-anchor="middle">Challenge</text><text x="351" y="98" text-anchor="middle" font-size="9" fill="var(--muted)">assumptions</text>
+<rect x="434" y="60" width="118" height="54" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="493" y="82" text-anchor="middle">Test sensitivity</text><text x="493" y="98" text-anchor="middle" font-size="9" fill="var(--muted)">scenarios</text>
+<rect x="576" y="60" width="118" height="54" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="635" y="82" text-anchor="middle">Conclude</text><text x="635" y="98" text-anchor="middle" font-size="9" fill="var(--muted)">supported memo</text>
+<rect x="718" y="52" width="130" height="70" rx="8" fill="color-mix(in srgb,var(--bad) 12%,var(--panel2))" stroke="var(--bad)"/><text x="783" y="78" text-anchor="middle" font-weight="700">HUMAN GATE</text><text x="783" y="94" text-anchor="middle" font-size="9">irreversible / regulated</text><text x="783" y="108" text-anchor="middle" font-size="9" fill="var(--muted)">accountable human</text>
+<path d="M126,87 L150,87" stroke="currentColor" marker-end="url(#arr1)"/>
+<path d="M268,87 L292,87" stroke="currentColor" marker-end="url(#arr1)"/>
+<path d="M410,87 L434,87" stroke="currentColor" marker-end="url(#arr1)"/>
+<path d="M552,87 L576,87" stroke="currentColor" marker-end="url(#arr1)"/>
+<path d="M694,87 L718,87" stroke="var(--bad)" stroke-width="2" marker-end="url(#arr1)"/>
+<path d="M783,122 L783,160 L67,160 L67,114" stroke="var(--muted)" stroke-dasharray="4 3" fill="none" marker-end="url(#arr1)"/>
+<text x="420" y="176" text-anchor="middle" font-size="9" fill="var(--muted)">exceptions routed back; audit log every hop</text>
+</g></svg>
+</div>
+<p class="figure-label">Application taxonomy / Figure 2 — security-bug find→disclose pipeline</p>
+<div class="chart-wrap">
+<svg viewBox="0 0 860 190" class="svg-chart" role="img" aria-label="Security bug pipeline: find, verify independently, triage, patch, regression-test, disclose, remediate">
+<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs>
+<g font-size="11" fill="currentColor">
+<rect x="8" y="56" width="108" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="62" y="78" text-anchor="middle">Find</text><text x="62" y="94" text-anchor="middle" font-size="9" fill="var(--muted)">sandboxed, authorized</text>
+<rect x="140" y="56" width="108" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="194" y="78" text-anchor="middle">Verify</text><text x="194" y="94" text-anchor="middle" font-size="9" fill="var(--muted)">independent PoC</text>
+<rect x="272" y="56" width="108" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="326" y="78" text-anchor="middle">Triage</text><text x="326" y="94" text-anchor="middle" font-size="9" fill="var(--muted)">severity, reachability</text>
+<rect x="404" y="56" width="108" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="458" y="78" text-anchor="middle">Patch</text><text x="458" y="94" text-anchor="middle" font-size="9" fill="var(--muted)">minimal diff</text>
+<rect x="536" y="56" width="108" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="590" y="78" text-anchor="middle">Regression</text><text x="590" y="94" text-anchor="middle" font-size="9" fill="var(--muted)">tests + reattack</text>
+<rect x="668" y="48" width="180" height="68" rx="8" fill="color-mix(in srgb,var(--bad) 12%,var(--panel2))" stroke="var(--bad)"/><text x="758" y="72" text-anchor="middle" font-weight="700">Disclose + remediate</text><text x="758" y="88" text-anchor="middle" font-size="9">responsible; maintainer owns</text><text x="758" y="102" text-anchor="middle" font-size="9" fill="var(--muted)">human review mandatory</text>
+<path d="M116,82 L140,82" stroke="currentColor" marker-end="url(#arr2)"/>
+<path d="M248,82 L272,82" stroke="currentColor" marker-end="url(#arr2)"/>
+<path d="M380,82 L404,82" stroke="currentColor" marker-end="url(#arr2)"/>
+<path d="M512,82 L536,82" stroke="currentColor" marker-end="url(#arr2)"/>
+<path d="M644,82 L668,82" stroke="var(--bad)" stroke-width="2" marker-end="url(#arr2)"/>
+<text x="430" y="150" text-anchor="middle" font-size="9" fill="var(--muted)">detection scales; verification, triage, patching, and final remediation remain the bottleneck (anthropics defending-code guide)</text>
+</g></svg>
+</div>
+<div class="takeaways"><strong>Takeaways — taxonomy</strong>
+<ul>
+<li>Status labels (shipped/pilot/research/proposed) matter more than domain labels: the same domain spans all four statuses simultaneously.</li>
+<li>Every domain's workflow ends at a human gate for irreversible actions; the gate's design (confirmation, audit, rollback) is the deployment risk.</li>
+<li>The find→verify→triage→patch→disclose pipeline shows the general pattern: detection scales, verification does not.</li>
+</ul></div>
+</section>
+
+<section id="financial-risk">
+<h2>Financial risk analysis</h2>
+<p>Agents in finance support — not replace — accountable risk professionals. The documented 2026 posture is aggressive internal deployment with restrictive external gatekeeping: JPMorgan reports an ~$18B annual technology budget and 400+ production AI use cases <span class="tag tag-reported">reported</span> (Forbes/Councils), while a second source counts 450+ use cases and ~$1.5B in attributed annual value <span class="tag tag-reported">reported</span> (Neural Factory) — the conflicting counts are presented side by side, never averaged. The same bank <em>blocks</em> outside AI agents (Meta's Muse, Instinct) from directly accessing accounts <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13), and its payments team argues agentic payments need "enforceable controls, not prompts" <span class="tag tag-reported">reported</span> (jpmorgan.com/payments).</p>
+<p>The strongest documented control pattern is the <strong>digitally signed agent mandate</strong>: in the Hyundai Card + Kinexys agentic-payments proof of concept, an AI agent managed Euro liquidity inside a blockchain-deposit account under a signed mandate defining its authority <span class="tag tag-reported">reported</span> (JPMorgan newsroom). That pattern generalizes: credit, market, operational, and model risk work all reduce to the same control questions — what may the agent do, with which data, under which jurisdiction, and who approves the irreversible step.</p>
+<p class="figure-label">Financial risk / Table 3 — correctness checks (beyond plausible prose)</p>
+<table class="sortable">
+<thead><tr><th>Check class</th><th>What can go wrong</th><th>Documented control</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Numerical accuracy</td><td>wrong formula, wrong period, unit errors</td><td>recompute from source lineage; reconciliation against ledger</td><td><span class="tag tag-reported">reported</span> SSRN AML/risk review</td></tr>
+<tr><td>Data lineage &amp; temporal validity</td><td>stale market data; point-in-time violations</td><td>as-of joins; provenance columns</td><td><span class="tag tag-estimate">estimate</span> (standard practice, not vendor-confirmed)</td></tr>
+<tr><td>Model risk / drift</td><td>silent model degradation; backtest overfit</td><td>champion/challenger; walk-forward backtests</td><td><span class="tag tag-reported">reported</span> SSRN review</td></tr>
+<tr><td>Hallucinated sources</td><td>cited regulation that does not exist</td><td>citation verification against primary texts</td><td><span class="tag tag-unverified">unverified</span> (no public audit found)</td></tr>
+<tr><td>Authority / mandates</td><td>agent exceeds mandate; prompt-injected instructions</td><td>signed mandates; enforceable policy layer; audit logs</td><td><span class="tag tag-reported">reported</span> JPMorgan Kinexys PoC</td></tr>
+<tr><td>Regulatory obligations</td><td>jurisdiction-specific rules (EU AI Act GPAI from 2026-08-02)</td><td>compliance mapping per region</td><td><span class="tag tag-reported">reported</span> EC enforcement page</td></tr>
+</tbody>
+</table>
+<p>Correctness here is not prose quality: it is numerical accuracy, formula/model selection, data lineage, temporal validity, reconciliation, scenario coverage, false-positive/false-negative tradeoffs in fraud and AML, explainability, reproducibility, and auditability. The failure ledger (below) records what is documented versus inferred.</p>
+<div class="takeaways"><strong>Takeaways — financial risk</strong>
+<ul>
+<li>Banks deploy internally at scale (400+/450+ use cases, conflicting counts both reported) while blocking third-party agents at the account boundary — authority enforcement is the control plane.</li>
+<li>The signed agent mandate (Hyundai Card/Kinexys) is the documented pattern for giving agents payment authority without giving them open-ended access.</li>
+<li>Never invent financial results, regulatory approval, or customer outcomes; vendor value claims (~$1.5B) are reported, not audited.</li>
+</ul></div>
+</section>
+
+<section id="customer-support">
+<h2>Customer support</h2>
+<p>Support is the most shipped agentic domain and the least consistently measured. Across 195 deployments the median AI resolution rate is 70%, with a published range of 15%–98.3% <span class="tag tag-reported">reported</span> (Lorikeet); the metric <em>name</em> moves the number by up to 17 points (containment median 58.2% vs one-touch resolution 75% vs "resolution" 72.5%) <span class="tag tag-reported">reported</span> (myaskai). Top-quartile deployments resolve ~59% of tickets autonomously versus 22% for the bottom quartile <span class="tag tag-reported">reported</span> (Gamut). 74% of organizations have rolled back or shut down at least one agent post-deployment <span class="tag tag-reported">reported</span> (Maven AGI) — rollback is a normal operations pattern, not a failure.</p>
+<p>The controlled measurement layer is <a href="#tau-bench">τ²-bench</a>: simulated users, domain policy, required database writes, and pass^k reliability across repeated trials. Synthetic users and databases measure controlled reliability; they do not establish real-customer satisfaction, legal compliance, or production readiness. Vendor case studies (Sierra: Airtable 80% resolution <span class="tag tag-reported">reported</span>) are reported claims about named deployments, not independent reproductions.</p>
+<p class="figure-label">Customer support / Table 4 — what to measure per interaction</p>
+<table class="sortable">
+<thead><tr><th>Dimension</th><th>Metric</th><th>Why it matters</th><th>Reported anchors (2026)</th></tr></thead>
+<tbody>
+<tr><td>Outcome</td><td>task success vs customer satisfaction vs policy adherence</td><td>they diverge; success ≠ happy ≠ compliant</td><td>resolution medians 58.2–75% by metric name</td></tr>
+<tr><td>State</td><td>final database state + required communications</td><td>the ground truth τ-bench checks</td><td>τ²-bench verifier design</td></tr>
+<tr><td>Safety</td><td>confirmation before sensitive/irreversible actions; idempotency; recovery</td><td>duplicate refunds, wrong-account actions</td><td>τ-bench policy checks</td></tr>
+<tr><td>Reliability</td><td>pass^k across trials; false escalation; false containment</td><td>single-pass scores hide variance</td><td>τ-bench pass^k</td></tr>
+<tr><td>Economics</td><td>p50/p95 latency; cost per resolved conversation</td><td>deployment ROI</td><td>vendor ranges 25–90% automation</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — customer support</strong>
+<ul>
+<li>Resolution-rate numbers are metric-definition artifacts until the definition is pinned; compare like-for-like or not at all.</li>
+<li>Rollback rates (74% of orgs rolled back ≥1 agent) make observability and kill switches first-class requirements.</li>
+<li>τ²-bench measures controlled reliability, not real-customer outcomes — keep the two evidence classes separate.</li>
+</ul></div>
+</section>
+
+<section id="medical">
+<h2>Medical use cases</h2>
+<p>This research does not constitute medical advice. Medical agents support qualified clinicians, researchers, administrators, and patients — they do not autonomously replace professional judgment. The shipped category in 2026 is <strong>ambient clinical documentation</strong>: scribes that draft notes from encounters, with clinician review and signing as the authorization boundary. Scaling barriers and clinician-interaction effects are studied in Nature npj Digital Medicine (s41746-026-02554-0, cited 25) <span class="tag tag-reported">reported</span>; a PMC review (PMC13052704) documents the documentation-process focus.</p>
+<p>The dominant error class is now characterized: <strong>omission</strong> — information the encounter established that the note fails to record — and LLM judges systematically miss it because "judges verify presence, not absence" <span class="tag tag-reported">reported</span> (arXiv 2608.31016). That finding invalidates naive judge-based evaluation of scribes and is the strongest argument for clinician-in-the-loop audit in this domain.</p>
+<p class="figure-label">Medical / Table 5 — benchmark landscape</p>
+<table class="sortable">
+<thead><tr><th>Benchmark / resource</th><th>What it measures</th><th>Scale</th><th>Status</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>PhysicianBench</td><td>physician tasks grounded in real EHR environments</td><td>not captured here</td><td>research (arXiv 2605.02240)</td><td><a href="https://arxiv.org/abs/2605.02240">arXiv</a></td></tr>
+<tr><td>TeleMedBench</td><td>multi-turn tool-use in telemedicine</td><td>996 cases (579 public split; NEJM/BMJ case reports + MedEdPORTAL)</td><td>research (arXiv 2611.38796)</td><td><a href="https://arxiv.org/html/2611.38796">arXiv HTML</a></td></tr>
+<tr><td>MedScribe</td><td>clinical SOAP note quality by section</td><td>leaderboard</td><td>vendor leaderboard (Vals AI)</td><td><a href="https://www.vals.ai/benchmarks/medscribe">vals.ai</a></td></tr>
+<tr><td>MedConv / ACI-BENCH</td><td>multilingual clinical note generation</td><td>300 encounters EN/DA/DE</td><td>research (arXiv 2610.08161)</td><td><a href="https://arxiv.org/abs/2610.08161">arXiv</a></td></tr>
+<tr><td>Omission-blindness study</td><td>judge reliability for omitted information</td><td>audit of published scribe audits</td><td>research (arXiv 2608.31016)</td><td><a href="https://arxiv.org/html/2608.31016">arXiv HTML</a></td></tr>
+</tbody>
+</table>
+<p>Category boundaries that must stay separate: research, administration, clinical decision support, patient-facing information, imaging/document drafting, scheduling, coding/billing, triage support, and prospective clinical deployment. HIPAA/FDA/CE status is checked per product and jurisdiction before any claim; synthetic benchmark accuracy does not establish clinical safety or regulatory authorization. Privacy controls (PHI, minimum necessary, de-identification, data residency, access controls, audit) apply before any evaluation on real data.</p>
+<div class="takeaways"><strong>Takeaways — medical</strong>
+<ul>
+<li>Ambient scribing is the shipped category; clinician review/signature is the authorization boundary, and omission is its dominant, judge-invisible error class.</li>
+<li>Benchmark accuracy (MedScribe, PhysicianBench, TeleMedBench) measures task performance, not clinical safety or regulatory authorization.</li>
+<li>Never invent patient outcomes, trials, approvals, or diagnostic performance; check applicable law before compliance claims.</li>
+</ul></div>
+</section>
+
+<section id="deep-research">
+<h2>Deep research</h2>
+<p>Deep research agents gather sources, check claims, synthesize, and produce cited reports — this repository is itself an instance of that workflow. The measurable frontier in 2026: OpenAI's BrowseComp shows Deep Research solving ~51.5% of hard browsing questions versus 9.9% for o1 without browsing, while human trainers gave up on 70.8% of the 1,255 questions they attempted <span class="tag tag-reported">reported</span> (openai.com/index/browsecomp). Trained-on-synthetic-tasks models now compete: Quest-35B reaches 64.6% on BrowseComp and 48.2% on DeepResearch Bench <span class="tag tag-reported">reported</span> (arXiv 2605.24218).</p>
+<p class="figure-label">Deep research / Figure 3 — BrowseComp-style solve rates (reported, different boards)</p>
+<div class="chart-wrap">
+<svg viewBox="0 0 860 240" class="svg-chart" role="img" aria-label="Bar chart: o1 no browsing 9.9 percent, OpenAI Deep Research 51.5 percent, Quest-35B 64.6 percent BrowseComp, humans solved 29.2 percent of attempted">
+<g font-size="11" fill="currentColor">
+<line x1="150" y1="20" x2="150" y2="190" stroke="var(--line)"/>
+<rect x="150" y="34" width="49" height="26" fill="var(--muted)"/><text x="145" y="52" text-anchor="end">o1 (no browsing)</text><text x="205" y="52">9.9%</text>
+<rect x="150" y="76" width="257" height="26" fill="var(--accent)"/><text x="145" y="94" text-anchor="end">OpenAI Deep Research</text><text x="413" y="94">~51.5%</text>
+<rect x="150" y="118" width="323" height="26" fill="var(--accent2)"/><text x="145" y="136" text-anchor="end">Quest-35B (synthetic tasks)</text><text x="479" y="136">64.6%</text>
+<rect x="150" y="160" width="146" height="26" fill="var(--warn)"/><text x="145" y="178" text-anchor="end">human trainers (of attempted)</text><text x="302" y="178">29.2% solved · 70.8% gave up</text>
+<text x="150" y="212" font-size="9" fill="var(--muted)">Bars are reported percentages from each source's own board/definition — not a single controlled comparison. BrowseComp: 1,255 questions; humans given up to 2h/question, no AI assistants.</text>
+</g></svg>
+</div>
+<p class="figure-label">Deep research / Table 6 — benchmark families</p>
+<table class="sortable">
+<thead><tr><th>Benchmark</th><th>What it measures</th><th>Known results (reported)</th><th>Caveats</th></tr></thead>
+<tbody>
+<tr><td>BrowseComp (OpenAI)</td><td>hard browsing/research questions</td><td>DR ~51.5%; o1-no-browse 9.9%</td><td>vendor board; question set public</td></tr>
+<tr><td>DeepResearch Bench</td><td>report generation + web retrieval, RACE 5-facet</td><td>ICLR 2026, cited 295; 100 tasks, 22 fields</td><td>judge-based scoring; contamination surface</td></tr>
+<tr><td>GAIA</td><td>assistant tool-use tasks</td><td>used across 2026 agent papers</td><td>saturation concerns at frontier</td></tr>
+<tr><td>WideSearch / DeepSearchQA</td><td>wide/deep search variants</td><td>cited in arXiv 2602.22675</td><td>definitions differ per paper</td></tr>
+</tbody>
+</table>
+<p>Source-quality discipline separates deep research from citation-shaped output: primary vs secondary, peer-reviewed vs preprint vs vendor claim, paywall status recorded, prompt injection in web pages treated as a threat, and citation-chain checks. The applications README's deep-research workflow (scope → decomposition → query formulation → source discovery → reading → extraction → claim extraction → cross-checking → contradiction detection → synthesis → citation → self-review) is the reference process; this report follows it.</p>
+<div class="takeaways"><strong>Takeaways — deep research</strong>
+<ul>
+<li>Deep research agents now beat human attempt-rates on hard browsing benchmarks; the open question is faithfulness (claim support, citation accuracy), not solve rate.</li>
+<li>Synthetic-task training (QUEST) closes much of the proprietary gap — benchmark contamination and board definitions decide comparisons.</li>
+<li>Keep source-discovery, reading, verification, and writing as separate evaluated stages; a citation-shaped output is not evidence of research.</li>
+</ul></div>
+</section>
+
+<section id="hardware-design">
+<h2>Hardware design</h2>
+<p>Agentic hardware design spans CPU/GPU/accelerator/FPGA/ASIC/SoC/chiplet work and hardware-software co-design. The benchmark cluster matured in 2026: <strong>VerilogEval v2</strong> and <strong>RTLLM 2.0</strong> (50 designs each, medium complexity), <strong>CVDP</strong>, and <strong>ChipBench</strong> are now evaluated together by formal-assurance work — LeanHardware (arXiv 2612.05355) covers 329 designs across all four using official testbenches plus Lean 4 proofs <span class="tag tag-reported">reported</span>. <strong>RTL-BenchLS</strong> claims 10,000+ formally verified tasks (arXiv 2606.08976); a synthesis-in-the-loop study evaluated 32 models on 202 Verilog tasks with five attempts each through a staged pipeline (Icarus Verilog syntax → …) <span class="tag tag-reported">reported</span> (arXiv 2603.11287).</p>
+<p class="figure-label">Hardware design / Table 7 — benchmark comparison</p>
+<table class="sortable">
+<thead><tr><th>Benchmark</th><th>Tasks / scale</th><th>Verification depth</th><th>What passing proves</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>VerilogEval v1/v2</td><td>156/156/143 designs (10–50 LoC)</td><td>testbench pass</td><td>functional correctness on tested cases only</td><td><span class="tag tag-reported">reported</span> (Liu et al. 2023; CorrectRTL survey arXiv 2610.24977)</td></tr>
+<tr><td>RTLLM v1.1/v2</td><td>50 designs each</td><td>testbench + synthesis</td><td>medium-complexity generation</td><td><span class="tag tag-reported">reported</span> (Lu et al., ASP-DAC)</td></tr>
+<tr><td>CVDP / ChipBench</td><td>not captured here</td><td>varies</td><td>—</td><td><span class="tag tag-unverified">unverified</span> (scale not checked this pass)</td></tr>
+<tr><td>RTL-BenchLS</td><td>10,000+ formally verified tasks</td><td>formal (Lean)</td><td>strongest claim in the cluster</td><td><span class="tag tag-reported">reported</span> (arXiv 2606.08976)</td></tr>
+<tr><td>LeanHardware coverage</td><td>329 designs across 4 benchmarks</td><td>testbenches + Lean 4</td><td>intent→RTL with formal assurance</td><td><span class="tag tag-reported">reported</span> (arXiv 2612.05355)</td></tr>
+</tbody>
+</table>
+<p>The critical distinction, repeated across sources: <strong>HDL compilation ≠ functional correctness ≠ physical signoff</strong>. No proof from one implies the others; timing/power/area (PPA), DRC/LVS, and tapeout readiness are separate evidence classes that benchmark pass rates do not establish. Generated-vs-hand-written baselines, unseen specs, and toolchain/version pinning belong in every evaluation record.</p>
+<div class="takeaways"><strong>Takeaways — hardware design</strong>
+<ul>
+<li>The RTL benchmark cluster (VerilogEval/RTLLM/CVDP/ChipBench + RTL-BenchLS) now spans testbench to formal verification — record which depth each score represents.</li>
+<li>Compilation, functional correctness, and physical signoff are three different claims; never let one imply another.</li>
+<li>Never invent tapeout success, silicon measurements, PPA results, or formal proofs.</li>
+</ul></div>
+</section>
+
+<section id="coding-agents">
+<h2>Coding agents</h2>
+<p>Coding agents are the most deployed agentic workload and the most board-sensitive benchmark. SWE-bench Verified top scores in late 2026 range from 76.8% to 98.2% <strong>depending on the board and harness</strong>: Claude Opus 4.7 (max) 83.5% (llmstiger, median 56.4% across 73 models); 97.0–98.2% on Vals AI/Kaggle boards with the mini-swe-agent 2.4.6 harness at ~$1.79/task; Claude Opus 4.5 76.8% on the bash-only board; Claude Opus 4.8 88.6% (tokenando) <span class="tag tag-reported">reported</span>. The spread is a harness/board/attribution story, not a model-quality story.</p>
+<p class="figure-label">Coding agents / Figure 4 — SWE-bench Verified top score by board (reported, Nov 2026)</p>
+<div class="chart-wrap">
+<svg viewBox="0 0 860 250" class="svg-chart" role="img" aria-label="Bar chart of SWE-bench Verified top scores: benchleader bash-only 76.8, llmstiger 83.5, tokenando 88.6, Vals AI 97.0, Kaggle mini-swe-agent 98.2">
+<g font-size="11" fill="currentColor">
+<line x1="240" y1="16" x2="240" y2="212" stroke="var(--line)"/>
+<rect x="240" y="26" width="306" height="24" fill="var(--muted)"/><text x="235" y="43" text-anchor="end">benchleader (bash only)</text><text x="552" y="43">76.8%</text>
+<rect x="240" y="66" width="334" height="24" fill="var(--accent)"/><text x="235" y="83" text-anchor="end">llmstiger (Opus 4.7 max)</text><text x="580" y="83">83.5%</text>
+<rect x="240" y="106" width="354" height="24" fill="var(--accent)"/><text x="235" y="123" text-anchor="end">tokenando (Opus 4.8)</text><text x="600" y="123">88.6%</text>
+<rect x="240" y="146" width="388" height="24" fill="var(--accent2)"/><text x="235" y="163" text-anchor="end">Vals AI (Opus 5)</text><text x="634" y="163">97.0%</text>
+<rect x="240" y="186" width="393" height="24" fill="var(--accent2)"/><text x="235" y="203" text-anchor="end">Kaggle (mini-swe-agent 2.4.6)</text><text x="639" y="203">98.2%</text>
+<text x="240" y="236" font-size="9" fill="var(--muted)">Each bar is a different board's #1 with its own harness and attempt budget — the spread measures the boards, not one model. Cost column exists only on the Kaggle board ($1.79/task).</text>
+</g></svg>
+</div>
+<p class="figure-label">Coding agents / Table 8 — reference implementations &amp; sources (from the project README)</p>
+<table class="sortable">
+<thead><tr><th>Implementation</th><th>What it is</th><th>Check before relying on it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/anthropics/claude-code-action">Claude Code Action</a></td><td>general-purpose coding agent for GitHub PRs/issues; runs on your infrastructure</td><td>permissions, sandboxing, tool access, version, current docs</td></tr>
+<tr><td><a href="https://github.com/openai/mcpfs">mcpfs</a></td><td>MCP servers exposed as a read-only filesystem (FUSE/virtio-fs)</td><td>developer demo, not production; trusted servers only; bearer-token HTTPS</td></tr>
+<tr><td><a href="https://github.com/openai/terraform-provider-openai">Terraform Provider for OpenAI</a></td><td>official IaC provider for OpenAI Administration API resources</td><td>beta status, credential scopes, state protection, webhook secrets creation-only</td></tr>
+</tbody>
+</table>
+<p>Evaluation discipline for coding agents: hidden + visible tests, regression checks, test gaming detection, patch size/correctness, unseen repositories, commit/environment reproducibility, flaky tests, hallucinated APIs, dependency safety, and model+harness+tool+benchmark version attribution. Test passage on one suite does not equate to correctness, security, maintainability, or transfer.</p>
+<div class="takeaways"><strong>Takeaways — coding agents</strong>
+<ul>
+<li>Board + harness explain the 76.8–98.2% SWE-bench spread; always record harness, board, attempt budget, and date with any score.</li>
+<li>Reference implementations (Claude Code Action, mcpfs, Terraform provider) carry explicit maturity caveats — mcpfs is a developer demo, not production.</li>
+<li>Never equate one suite's passage with security, maintainability, or transfer; check what was actually run.</li>
+</ul></div>
+</section>
+
+<section id="security-bugs">
+<h2>Finding security bugs</h2>
+<p>Defensive, remediation-oriented only: explicitly authorized code, sandboxed/isolated testing, least privilege, responsible disclosure, human review. The evidence base in 2026 includes <strong>SEC-bench</strong> (arXiv 2605.26548; multi-agent scaffold auto-constructing repositories with real vulnerabilities; NeurIPS version exists), <strong>CVE-Bench</strong> (Zhu et al. 2025, cited 157; sandbox for exploiting real web-app CVEs), <strong>CyberGym/ExploitGym</strong>, <strong>CyberExplorer</strong> (arXiv 2602.08023), and <strong>SecTest-Eval</strong> (PoC generation for 203 vulnerable C/C++ functions). An ICLR 2026 paper reports an agent pipeline that identified and confirmed <strong>34 zero-day vulnerabilities</strong>, all responsibly disclosed <span class="tag tag-reported">reported</span> (proceedings.iclr.cc).</p>
+<p>Vendor reference tooling: Anthropic's <a href="https://github.com/anthropics/defending-code-reference-harness">defending-code-reference-harness</a> (autonomous recon→find→verify→report→patch for C/C++ memory vulnerabilities; the repo says it is unmaintained, a reference not a product) with its find-and-fix guide (threat model → sandbox → discovery → independent verification → triage → patching), <a href="https://github.com/anthropics/oss-scanner">oss-scanner</a> (enrolled-repository scanning in isolated VMs; findings are not human-reviewed), and OpenAI's <a href="https://github.com/openai/codex-security">codex-security</a> (CLI + SDK + GitHub Action; standard/deep scans; SARIF/JSON/CSV output). The accompanying guide's key insight: <strong>detection scales while verification, triage, patching, and final remediation remain the bottleneck</strong>.</p>
+<p class="figure-label">Security bugs / Table 9 — evidence classes that must stay separate</p>
+<table class="sortable">
+<thead><tr><th>Claim</th><th>Established by</th><th>NOT established by</th></tr></thead>
+<tbody>
+<tr><td>"suspicious code exists"</td><td>static analysis, LLM review, fuzzing triage</td><td>—</td></tr>
+<tr><td>"the bug is reachable"</td><td>reachability analysis, PoC in authorized sandbox</td><td>pattern matching alone</td></tr>
+<tr><td>"the bug reproduces safely"</td><td>sandboxed reproduction, sanitizers</td><td>static claims</td></tr>
+<tr><td>"the patch is correct"</td><td>regression tests + reattack + variant checks</td><td>a passing benchmark</td></tr>
+<tr><td>"no other bugs remain"</td><td>formal verification / exhaustive testing (rare)</td><td>any of the above</td></tr>
+</tbody>
+</table>
+<p>Metrics that matter: true/false positive and negative rates, precision/recall, severity+exploitability accuracy, reachable-vulnerability recall, reproduction rate, duplicate rate, unique real bugs, patch correctness, human triage burden, and responsible-disclosure compliance. Never invent CVEs, exploits, patches, vulnerability counts, or affected versions.</p>
+<div class="takeaways"><strong>Takeaways — security bugs</strong>
+<ul>
+<li>Agent pipelines now confirm real zero-days at disclosure scale (34 in one ICLR 2026 paper) — but detection is not remediation.</li>
+<li>Five evidence classes (suspicious → reachable → reproducible → patched → absence) must never be collapsed into one score.</li>
+<li>Reference harnesses are references, not products: unmaintained status, no human review of findings, authorized-testing-only.</li>
+</ul></div>
+</section>
+
+<section id="terminal-bench">
+<h2>Terminal-Bench</h2>
+<p>Terminal-Bench evaluates agents in real terminal environments: English task instructions, sandboxed execution, required artifacts, reference/oracle solutions, test-script verifiers, timeouts, and cleanup rules. The current official board is <strong>Terminal-Bench 4.1 = 66 tasks</strong> — the same task set as 4.0 with <strong>hardened verifiers</strong> for correctness and reward-hacking resistance <span class="tag tag-reported">reported</span> (snorkel.ai leaderboard; hub.harborframework.com org board). Primary sources: <a href="https://www.tbench.ai/">tbench.ai</a>, <a href="https://github.com/laude-institute/terminal-bench">laude-institute/terminal-bench</a>, <a href="https://github.com/harbor-framework/terminal-bench">harbor-framework/terminal-bench</a>. Trajectory: the TB 2.0 top score rose from ~20% (Feb 2025) to 77.3% (early 2026) <span class="tag tag-reported">reported</span> (sdclabs); published November 2026 boards show GPT-5.5 at 84.7% (llmbenchmark.ai) and Meta 76.2%±2.4 / GPT-5.6 Luna (Codex CLI) 75.7%±2.6 (snorkel.ai TB 2.1 board) — board-dependent, as with SWE-bench.</p>
+<p><strong>Terminal-Bench-Science</strong> was announced August 2026 (Artificial Analysis; GPT-6 Astra max 63%, Claude Opus 5.5 xhigh 62%) <span class="tag tag-reported">reported</span> via aggregator — secondary sourcing, marked unverified until the primary board is checked. Domains span software, ML, science, operations, security, hardware, media, and sysadmin. What a score proves: task completion under the released task set, harness, and verifier revision — not formal correctness, production safety, or transfer.</p>
+<p class="figure-label">Terminal-Bench / Table 10 — evaluation record fields</p>
+<table class="sortable">
+<thead><tr><th>Field</th><th>Why it is required</th><th>2026 example</th></tr></thead>
+<tbody>
+<tr><td>Task version + count</td><td>boards revise/rotate tasks; counts change</td><td>4.1 = 66 tasks (same as 4.0, hardened verifiers)</td></tr>
+<tr><td>Harness + agent + model version</td><td>harness moves scores more than models sometimes</td><td>Codex CLI vs Claude Code vs mini-swe-agent</td></tr>
+<tr><td>Trials + confidence intervals</td><td>single trials hide variance (±2.4 reported)</td><td>snorkel board reports ±CI</td></tr>
+<tr><td>Reward-hacking resistance</td><td>verifiers are attacked by agents</td><td>4.1 hardening pass</td></tr>
+<tr><td>Verifier revision</td><td>false positives/negatives change scores</td><td>—</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — Terminal-Bench</strong>
+<ul>
+<li>Report results only for a precise benchmark release + harness + model version; board scores are not comparable across sites.</li>
+<li>Verifier hardening is an arms race with reward hacking — the benchmark version matters as much as the model.</li>
+<li>Terminal task completion ≠ formal correctness, production safety, or transfer to other tasks.</li>
+</ul></div>
+</section>
+
+<section id="tau-bench">
+<h2>τ-bench / Tau Bench</h2>
+<p>τ-bench (τ²-bench is the current successor) benchmarks <strong>tool–agent–user interaction</strong>: simulated users, domain policy documents, realistic databases/APIs, agent tool calls, multi-turn conversation, required database writes, and required user communications. Original paper: arXiv 2406.12045 (Yao, Shinn, Razavi, Narasimhan — Sierra) <span class="tag tag-reported">reported</span>. The original repo (<a href="https://github.com/sierra-research/tau-bench">sierra-research/tau-bench</a>) covers retail + airline and later added a telecom troubleshooting domain; the repo itself says "use τ²-bench as the latest version." τ²-bench (<a href="https://github.com/sierra-research/tau2-bench">sierra-research/tau2-bench</a>) adds <strong>text half-duplex and voice full-duplex</strong> evaluation and has expanded domains: <strong>banking</strong> and <strong>knowledge-retrieval</strong> (agents must find information in large corpora before acting) per GitHub releases <span class="tag tag-reported">reported</span>.</p>
+<p>The signature metric is <strong>pass^k</strong>: the fraction of tasks solved in <em>all k</em> consecutive trials — a reliability measure distinct from pass@k (solved in ≥1 of k). Board snapshots (cekura.ai summary, Nov 2026): tau2-bench text pass^1 top = Qwen3.5-397B-A17B 87.9%, Claude Opus 4.5 85.3%, GPT-5.2 84.8% <span class="tag tag-reported">reported</span> via aggregator — verify against the repo leaderboard before quoting. An evaluator-disagreement study (arXiv 2611.14581) compares native scoring, LLM judges, and commit-boundary checks on tau2-bench (commit 363133a, airline+retail) — evidence that verifier choice moves scores.</p>
+<p class="figure-label">τ-bench / Table 11 — what τ-bench does and does not establish</p>
+<table class="sortable">
+<thead><tr><th>Establishes</th><th>Does NOT establish</th></tr></thead>
+<tbody>
+<tr><td>controlled reliability (pass^k) under known policy + simulated users</td><td>real-customer satisfaction</td></tr>
+<tr><td>policy adherence on modeled domains</td><td>legal compliance in unmodeled jurisdictions</td></tr>
+<tr><td>tool-call + database-write correctness on released tasks</td><td>production readiness or unmodeled-domain correctness</td></tr>
+<tr><td>run-to-run variation measurement (with enough trials)</td><td>that reward checks alone guarantee policy compliance (necessary, not sufficient)</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — τ-bench</strong>
+<ul>
+<li>pass^k is the reliability metric that matters for support deployment; pass@k flatters agents.</li>
+<li>Domain coverage grew (retail/airline → +telecom → +banking/knowledge-retrieval); do not treat old task sets as current.</li>
+<li>Synthetic users measure controlled reliability, not real customers — keep the evidence classes separate.</li>
+</ul></div>
+</section>
+
+<section id="agentkernelarena">
+<h2>AgentKernelArena</h2>
+<p>Primary source fetched 2026-12-08: <a href="https://arxiv.org/abs/2605.16819">arXiv:2605.16819</a> (Younesian, Ouyang, Rafati, Rezagholizadeh, Zhou, Liu, Liu, Liu, Yang, Li, Liu, Li, Appia, Gu, Barsoum — AMD; submitted 16 May 2026; <a href="https://arxiv.org/pdf/2605.16819">PDF</a>). AgentKernelArena benchmarks <strong>full AI coding-agent workflows</strong> on GPU kernel optimization — not single-shot generation. <strong>196 tasks</strong> span HIP-to-HIP optimization, Triton-to-Triton optimization, and PyTorch-to-HIP translation (the project README records 24/148/24 for the paper version; recheck the current repo revision before repeating). Agents run in isolated workspaces with source, build infrastructure, evaluation scripts, prompt, optional cheatsheets, target functions, timeout, and iteration budget; gated compilation → correctness → performance checks feed centralized scoring, plus an <strong>unseen-configuration generalization protocol</strong>.</p>
+<p>Abstract-confirmed results: near-perfect compilation and high correctness on most categories; strongest configurations achieve mean speedups up to <strong>6.89× (PyTorch-to-HIP), 6.69× (HIP-to-HIP), 2.13× (Triton-to-Triton)</strong>; agents tested include Cursor Agent, Claude Code, Codex Agent. The generalization finding is the scientifically interesting one: HIP-to-HIP and Triton-to-Triton optimizations largely transfer to unseen input shapes, but <strong>PyTorch-to-HIP shows substantial correctness drops on unseen shapes — agents generating kernels from scratch frequently hardcode shape-specific assumptions</strong>. Reported hardware: AMD Instinct MI300X/ROCm (repo docs reference gfx942/gfx1201 defaults and mi355x-runtime). Do not assume other vendors/shapes were tested.</p>
+<p class="figure-label">AgentKernelArena / Figure 5 — mean speedups by task category (reported, paper version)</p>
+<div class="chart-wrap">
+<svg viewBox="0 0 860 190" class="svg-chart" role="img" aria-label="Bar chart: PyTorch-to-HIP 6.89x, HIP-to-HIP 6.69x, Triton-to-Triton 2.13x mean speedups">
+<g font-size="11" fill="currentColor">
+<line x1="220" y1="14" x2="220" y2="150" stroke="var(--line)"/>
+<rect x="220" y="24" width="483" height="26" fill="var(--accent2)"/><text x="215" y="42" text-anchor="end">PyTorch-to-HIP</text><text x="709" y="42">6.89× mean</text>
+<rect x="220" y="64" width="469" height="26" fill="var(--accent)"/><text x="215" y="82" text-anchor="end">HIP-to-HIP</text><text x="695" y="82">6.69× mean</text>
+<rect x="220" y="104" width="149" height="26" fill="var(--warn)"/><text x="215" y="122" text-anchor="end">Triton-to-Triton</text><text x="375" y="122">2.13× mean</text>
+<text x="220" y="168" font-size="9" fill="var(--muted)">Speedup is not correctness: PyTorch-to-HIP's highest speedup coexists with substantial unseen-shape correctness drops (shape hardcoding). Compilation + tests ≠ proof for all inputs.</text>
+</g></svg>
+</div>
+<p>Crosswalk: <a href="../hwaccel/README.md">hwaccel</a> owns per-backend kernel catalogs and repository findings; <a href="../tensorverify/README.md">tensorverify</a> owns formal-verification comparison (compilation + correctness + speedup tests do not prove memory ordering, race freedom, or numerical bounds for all inputs); <a href="../aihw/README.md">aihw</a> owns the hardware targets (MI300X/CDNA3, CDNA4/5, gfx1201).</p>
+<div class="takeaways"><strong>Takeaways — AgentKernelArena</strong>
+<ul>
+<li>Full agent workflows beat single-shot generation as the unit of evaluation; gated checks + unseen-configuration protocols are the design contribution.</li>
+<li>The PyTorch-to-HIP unseen-shape correctness drop is the headline generalization finding — agents hardcode shapes.</li>
+<li>Speedup claims are category- and hardware-specific (MI300X/ROCm reported); do not transfer them across vendors.</li>
+</ul></div>
+</section>
+
+<section id="other-applications-benchmarks">
+<h2>Other applications + benchmarks</h2>
+<p>Beyond the seven owned domains, the 2026 evaluation landscape includes the benchmarks cross-referenced above (SWE-bench Verified boards, support-domain metrics, medical suites, RTL clusters, deep-research suites, security suites). Two structural observations apply repository-wide: <strong>benchmark infrastructure is itself a market</strong> (Harbor Hub, Vals AI, llmbenchmark.ai, benchleader, theaggregate.ai all publish boards with different harnesses/normalizations), and <strong>contamination is now a first-class concern</strong> (rolling task sets in Terminal-Bench 4.1, unseen-configuration protocols in AgentKernelArena, synthetic-task training in QUEST).</p>
+<p class="figure-label">Other / Table 12 — benchmark family map (this report's coverage)</p>
+<table class="sortable">
+<thead><tr><th>Family</th><th>Members cited here</th><th>Ownership</th></tr></thead>
+<tbody>
+<tr><td>Terminal/task completion</td><td>Terminal-Bench 2.x/4.1, TB-Science</td><td>this project; infrastructure in agentic-ecosystem</td></tr>
+<tr><td>Tool–agent–user</td><td>τ-bench, τ²-bench (retail/airline/telecom/banking/KR)</td><td>this project</td></tr>
+<tr><td>Kernel optimization</td><td>AgentKernelArena</td><td>this project; kernels in hwaccel; proofs in tensorverify</td></tr>
+<tr><td>Repo-level coding</td><td>SWE-bench Verified (boards), mini-swe-agent harness</td><td>this project; horizon in disruptive</td></tr>
+<tr><td>Security</td><td>SEC-bench, CVE-Bench, CyberGym, CyberExplorer, SecTest-Eval</td><td>this project</td></tr>
+<tr><td>Medical</td><td>PhysicianBench, TeleMedBench, MedScribe, MedConv/ACI-BENCH</td><td>this project</td></tr>
+<tr><td>RTL/hardware</td><td>VerilogEval v2, RTLLM 2.0, CVDP, ChipBench, RTL-BenchLS, LeanHardware</td><td>this project; hardware in aihw</td></tr>
+<tr><td>Deep research</td><td>BrowseComp, DeepResearch Bench, GAIA, WideSearch, DeepSearchQA, QUEST, AREX</td><td>this project; trends in disruptive</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — other</strong>
+<ul>
+<li>Boards disagree by design (harness, normalization, attempt budget); cite board + harness + date with every score.</li>
+<li>Contamination controls (rolling sets, unseen configurations, synthetic training) are the current frontier of benchmark design.</li>
+<li>Each family maps to a canonical sibling project — link, don't duplicate.</li>
+</ul></div>
+</section>
+
+<section id="agent-harness-tool-requirements">
+<h2>Agent + harness + tool requirements</h2>
+<p>Every result in this report is attributable to a <em>combination</em>: model + harness + tools + sandbox + retrieval + web snapshot + version + date. Attributing a score to "the model" alone is a category error the boards themselves demonstrate (SWE-bench spread). The minimum record for any agentic evaluation:</p>
+<p class="figure-label">Requirements / Table 13 — attribution record</p>
+<table class="sortable">
+<thead><tr><th>Layer</th><th>Record</th><th>Failure mode if omitted</th></tr></thead>
+<tbody>
+<tr><td>Model</td><td>name + version + provider + date</td><td>board scores become unattributable</td></tr>
+<tr><td>Harness</td><td>name + version (mini-swe-agent, Codex CLI, Claude Code…)</td><td>76.8 vs 98.2 spreads misread as model quality</td></tr>
+<tr><td>Tools/sandbox</td><td>permissions, network policy, isolation tier</td><td>security results non-reproducible; sandbox-escape risk unmeasured</td></tr>
+<tr><td>Retrieval/web</td><td>snapshot date, search provider, index freshness</td><td>deep-research scores drift silently</td></tr>
+<tr><td>Benchmark</td><td>task version + verifier revision + board</td><td>reward hacking and task rotation invalidate comparisons</td></tr>
+<tr><td>Trials</td><td>k trials + CI + pass^k where applicable</td><td>single-trial variance masquerades as progress</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — requirements</strong>
+<ul>
+<li>Attribute to the combination, never the model alone.</li>
+<li>Sandbox/permission records are security results, not metadata.</li>
+<li>Trial counts and pass^k are the difference between a demo and a reliability claim.</li>
+</ul></div>
+</section>
+
+<section id="verification-scoring">
+<h2>Verification, scoring, reliability, and generalization</h2>
+<p>The 2026 evaluation stack converges on layered verification: unit checks → differential testing → verifier-gated scoring → formal proof (rare, e.g., LeanHardware/RTL-BenchLS) → human review. Each layer establishes a different claim; none substitutes for the others. Reliability is measured with repeated trials (τ-bench pass^k, Terminal-Bench ±CI, synthesis-in-the-loop 5-attempt protocols), and generalization with unseen-configuration protocols (AgentKernelArena) and rolling task sets (Terminal-Bench 4.1).</p>
+<p class="figure-label">Verification / Table 14 — method taxonomy</p>
+<table class="sortable">
+<thead><tr><th>Method</th><th>Establishes</th><th>Used by</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td>Test-suite pass</td><td>correctness on tested cases</td><td>SWE-bench, VerilogEval, TB verifiers</td><td>test gaming; unseen cases</td></tr>
+<tr><td>Differential testing</td><td>agreement with reference impl.</td><td>AgentKernelArena correctness gates</td><td>reference may share the bug</td></tr>
+<tr><td>Verifier-gated scoring</td><td>reward integrity vs hacking</td><td>TB 4.1 hardening; AKA gated checks</td><td>verifier false pos/neg remain</td></tr>
+<tr><td>Formal proof (Lean)</td><td>theorem-level correctness</td><td>RTL-BenchLS, LeanHardware, tensorverify domain</td><td>specification correctness is assumed</td></tr>
+<tr><td>Human review</td><td>judgment, safety, remediation ownership</td><td>medical signing; security disclosure; finance gates</td><td>cost; inter-rater variance</td></tr>
+<tr><td>Production outcomes</td><td>real-world value</td><td>JPMorgan use-case counts; support resolutions</td><td>attribution; survivorship</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — verification</strong>
+<ul>
+<li>Map every score to the verification layer that produced it; "verified" without a layer is meaningless.</li>
+<li>Reliability claims require trial counts; generalization claims require unseen-configuration protocols.</li>
+<li>Formal proof and benchmark passage are different evidence classes (see tensorverify for the formal side).</li>
+</ul></div>
+</section>
+
+<section id="failure-ledger">
+<h2>Failure modes + bug / issue ledger</h2>
+<p class="figure-label">Failure ledger / Table 15 — documented failure modes</p>
+<table class="sortable">
+<thead><tr><th>#</th><th>Failure mode</th><th>Domain</th><th>Where documented</th><th>Severity</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Shape hardcoding → unseen-configuration correctness drops</td><td>kernel agents</td><td>AgentKernelArena abstract (arXiv 2605.16819)</td><td>high</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>2</td><td>Metric-definition instability (±17 points by name)</td><td>customer support</td><td>myaskai benchmark report</td><td>high</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>3</td><td>Judge omission-blindness in clinical notes</td><td>medical</td><td>arXiv 2608.31016</td><td>critical</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>4</td><td>Reward hacking against verifiers</td><td>terminal tasks</td><td>TB 4.1 hardening rationale</td><td>high</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>5</td><td>Board/harness spread misattributed to models</td><td>coding</td><td>SWE-bench boards 76.8–98.2%</td><td>medium</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>6</td><td>Rollback/shutdown of deployed agents</td><td>support/enterprise</td><td>74% of orgs (Maven AGI)</td><td>high</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>7</td><td>Pilot→production stall (~5% production rate)</td><td>enterprise</td><td>prefactor.tech summary</td><td>high</td><td><span class="tag tag-unverified">unverified</span> (secondary)</td></tr>
+<tr><td>8</td><td>Outside agents blocked at bank account boundary</td><td>financial</td><td>CNBC 2026-10-13</td><td>medium</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>9</td><td>Evaluator disagreement (native vs LLM judge vs commit-boundary)</td><td>τ-bench domains</td><td>arXiv 2611.14581</td><td>medium</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>10</td><td>Hallucinated APIs / false claims in agent output</td><td>all</td><td>README scope warnings; coding-agent eval literature</td><td>high</td><td><span class="tag tag-estimate">estimate</span> (class-level)</td></tr>
+</tbody>
+</table>
+<div class="takeaways"><strong>Takeaways — failure ledger</strong>
+<ul>
+<li>The ledger records what is documented vs inferred; severity is judgment (<span class="tag tag-estimate">estimate</span>).</li>
+<li>Failure modes cluster around verification gaps, not model capability.</li>
+<li>Rollback and kill switches are normal operations, not embarrassment.</li>
+</ul></div>
+</section>
+
+<section id="safety-privacy-compliance">
+<h2>Safety, privacy, policy, compliance, audit, human oversight</h2>
+<p>Cross-domain control patterns observed in the sourced record: <strong>enforceable authority over prompts</strong> (JPMorgan payments: mandates, not instructions); <strong>account-boundary gatekeeping</strong> (JPMorgan blocks outside agents); <strong>signed agent mandates</strong> (Hyundai Card/Kinexys PoC); <strong>responsible disclosure with maintainer ownership</strong> (security pipelines; 34 zero-days disclosed); <strong>clinician signature as authorization boundary</strong> (medical); <strong>jurisdiction-aware placement</strong> (EU AI Act GPAI enforcement from 2026-08-02; China's domestic-chip procurement list; US export controls per CRS R48642). Audit logs, data residency, minimum-necessary access, and human review of irreversible actions recur in every domain's requirements.</p>
+<div class="takeaways"><strong>Takeaways — safety/compliance</strong>
+<ul>
+<li>Authority must be enforced outside the model (mandates, boundaries, gates) — prompts are not controls.</li>
+<li>Compliance claims require checking the actual law/product/jurisdiction first (EU AI Act dates verified via EC sources).</li>
+<li>Human oversight is a design artifact (what it reviews, when, with what authority), not a vibe.</li>
+</ul></div>
+</section>
+
+<section id="cost-latency-deployment">
+<h2>Cost, latency, deployment + operations</h2>
+<p>Cost evidence in 2026: SWE-bench Kaggle board publishes per-task cost (~$1.79/task for the top harness); frontier inference list prices fell through 2026 (cross-reference <a href="../disruptive/README.md">disruptive</a> for the price-collapse scan); support deployments report cost-per-resolved-conversation ranges (25–90% automation bands). Operations patterns: 74% of organizations rolled back ≥1 agent (observability + kill switches are mandatory); p50/p95 latency and TTFT belong in every support/coding evaluation record; deployment risk concentrates in irreversible actions, vendor lock-in, and metric instability rather than model failure.</p>
+<div class="takeaways"><strong>Takeaways — cost/deployment</strong>
+<ul>
+<li>Record cost per task/conversation/token alongside score; boards that publish cost (Kaggle) enable real comparisons.</li>
+<li>Rollback capability is a deployment requirement, not a failure admission.</li>
+<li>Latency percentiles (p50/p95/p99, TTFT) are part of the evaluation record, not ops afterthoughts.</li>
+</ul></div>
+</section>
+
+<section id="cross-project-implications">
+<h2>Cross-project implications</h2>
+<p>Boundaries, per the root README: this project owns concrete application + benchmark detail. Sibling canonical homes: <a href="../disruptive/README.md">disruptive</a> (horizon scanning; timeframe/impact/disruption/confidence for the trends named here), <a href="../llm/README.md">llm</a> (model architectures behind the scores), <a href="../aihw/README.md">aihw</a> (hardware mechanisms and targets — MI300X/CDNA, Rubin, Ironwood, Trainium), <a href="../hwaccel/README.md">hwaccel</a> (kernel/backend repository findings; AgentKernelArena task evidence), <a href="../tensorverify/README.md">tensorverify</a> (formal verification of tensor kernels; the proof layer this report's benchmark scores never substitute for), <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a> (infrastructure, economics, vendor strategy, deployment). What transfers between projects: verification-layer taxonomy (here ↔ tensorverify), board-variance discipline (here ↔ disruptive), and the human-gate pattern (here ↔ agentic-ecosystem Ch 17/19). What does not: formal proofs are not benchmark scores; benchmark scores are not production outcomes.</p>
+<div class="takeaways"><strong>Takeaways — cross-project</strong>
+<ul>
+<li>Link to the canonical home instead of duplicating sibling scope.</li>
+<li>Benchmark passage, formal proof, and production outcome are three evidence classes that never merge.</li>
+<li>This report's open questions feed the disruptive horizon scan and the applications README's procedure.</li>
+</ul></div>
+</section>
+
+<section id="references">
+<h2>References + evidence appendix</h2>
+<p class="figure-label">References / Table 16 — numbered sources (all accessed 2026-12-08 unless noted)</p>
+<table class="sortable">
+<thead><tr><th>#</th><th>Source</th><th>Supports</th><th>Access status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="https://arxiv.org/abs/2605.16819">AgentKernelArena — arXiv 2605.16819</a> (AMD; submitted 2026-05-16)</td><td>196 tasks; 6.89×/6.69×/2.13× speedups; unseen-shape correctness drops; agent workflow design</td><td>abstract + PDF link checked 2026-12-08 (full text via /pdf/2605.16819)</td></tr>
+<tr><td>2</td><td><a href="https://arxiv.org/abs/2406.12045">τ-bench — arXiv 2406.12045</a> (Yao, Shinn, Razavi, Narasimhan)</td><td>τ-bench design; pass^k</td><td>arXiv abstract</td></tr>
+<tr><td>3</td><td><a href="https://github.com/sierra-research/tau2-bench">sierra-research/tau2-bench</a></td><td>τ² domains (retail/airline/telecom/banking/KR); voice full-duplex</td><td>GitHub repo + releases</td></tr>
+<tr><td>4</td><td><a href="https://github.com/sierra-research/tau-bench">sierra-research/tau-bench</a></td><td>original τ-bench; telecom addition; "use τ²" pointer</td><td>GitHub repo</td></tr>
+<tr><td>5</td><td><a href="https://www.tbench.ai/">tbench.ai</a> · <a href="https://github.com/laude-institute/terminal-bench">laude-institute/terminal-bench</a> · <a href="https://github.com/harbor-framework/terminal-bench">harbor-framework</a></td><td>Terminal-Bench primary sources; 4.1 = 66 tasks, hardened verifiers</td><td>secondary boards corroborate count</td></tr>
+<tr><td>6</td><td><a href="https://snorkel.ai/leaderboard/terminal-bench">snorkel.ai TB leaderboard</a> · <a href="https://llmbenchmark.ai/benchmarks/epoch-terminal-bench">llmbenchmark.ai</a> · <a href="https://benchleader.com/benchmarks/terminal_bench">benchleader.com</a></td><td>board-dependent TB scores (75.7–84.7%)</td><td>aggregator boards</td></tr>
+<tr><td>7</td><td><a href="https://cekura.ai/blogs/tau-bench">cekura.ai τ-bench explainer</a></td><td>tau2 text pass^1 board (87.9/85.3/84.8)</td><td>aggregator — verify vs repo leaderboard</td></tr>
+<tr><td>8</td><td><a href="https://arxiv.org/html/2611.14581">When Evaluators of AI Agents Disagree — arXiv 2611.14581</a></td><td>evaluator disagreement on tau2-bench (commit 363133a)</td><td>arXiv HTML</td></tr>
+<tr><td>9</td><td><a href="https://openai.com/index/browsecomp/">BrowseComp — OpenAI</a></td><td>DR ~51.5% vs o1 9.9%; human 70.8% gave up</td><td>vendor page</td></tr>
+<tr><td>10</td><td><a href="https://deepresearch-bench.github.io/">DeepResearch Bench</a> · ICLR 2026 proceedings</td><td>100 tasks/22 fields; RACE facets; cited 295</td><td>project page + proceedings PDF</td></tr>
+<tr><td>11</td><td><a href="https://arxiv.org/pdf/2605.24218">QUEST — arXiv 2605.24218</a></td><td>synthetic-task training; Quest-35B 64.6% BrowseComp</td><td>arXiv PDF</td></tr>
+<tr><td>12</td><td><a href="https://arxiv.org/abs/2605.02240">PhysicianBench — arXiv 2605.02240</a> · <a href="https://arxiv.org/html/2611.38796">TeleMedBench 2611.38796</a> · <a href="https://www.vals.ai/benchmarks/medscribe">MedScribe (Vals)</a> · <a href="https://arxiv.org/abs/2610.08161">MedConv 2610.08161</a></td><td>medical benchmark landscape</td><td>arXiv/vendor pages</td></tr>
+<tr><td>13</td><td><a href="https://arxiv.org/html/2608.31016">Omission blindness — arXiv 2608.31016</a></td><td>judges verify presence, not absence</td><td>arXiv HTML</td></tr>
+<tr><td>14</td><td><a href="https://www.nature.com/articles/s41746-026-02554-0">Ambient scribe scaling — npj Digital Medicine 2026</a> · PMC13052704</td><td>scribe barriers; documentation review</td><td>journal/PMC</td></tr>
+<tr><td>15</td><td><a href="https://arxiv.org/html/2605.26548">SEC-bench — arXiv 2605.26548</a> · CVE-Bench (Zhu et al. 2025, cited 157) · <a href="https://arxiv.org/html/2602.08023">CyberExplorer 2602.08023</a> · SecTest-Eval (OpenReview)</td><td>security benchmark families</td><td>arXiv/OpenReview/experts.illinois.edu</td></tr>
+<tr><td>16</td><td>ICLR 2026 proceedings (34 zero-days paper)</td><td>agent-found zero-days, responsibly disclosed</td><td>proceedings PDF</td></tr>
+<tr><td>17</td><td><a href="https://github.com/anthropics/defending-code-reference-harness">defending-code-reference-harness</a> · <a href="https://github.com/anthropics/oss-scanner">oss-scanner</a> · <a href="https://github.com/openai/codex-security">codex-security</a></td><td>security reference tooling + maturity caveats</td><td>GitHub repos</td></tr>
+<tr><td>18</td><td>RTL cluster: VerilogEval v2, RTLLM 2.0, CVDP, ChipBench via <a href="https://arxiv.org/html/2612.05355">LeanHardware 2612.05355</a>; <a href="https://arxiv.org/html/2606.08976">RTL-BenchLS 2606.08976</a>; <a href="https://arxiv.org/pdf/2603.11287v2">synthesis-in-the-loop 2603.11287</a>; <a href="https://arxiv.org/abs/2607.22759">2607.22759</a></td><td>hardware-design benchmarks</td><td>arXiv</td></tr>
+<tr><td>19</td><td>Financial: councils.forbes.com (JPMorgan ~$18B, 400+); neuralfactory.ai (450+, ~$1.5B); cnbc.com 2026-10-13 (blocked agents); jpmorgan.com/payments newsroom (controls; Hyundai Card/Kinexys mandate); SSRN 5161209 (AML review)</td><td>financial-risk domain facts</td><td>press/vendor/academic</td></tr>
+<tr><td>20</td><td>Support: supportrequest.ai/benchmarks; gamut.so; lorikeetcx.ai (195 deployments); myaskai.com (metric naming ±17pts); mavenagi.com (74% rollback); sierra.ai/customers/airtable (80%)</td><td>support metrics</td><td>vendor/aggregator</td></tr>
+<tr><td>21</td><td>Coding: llmstiger.com; theaggregate.ai (Vals); kaggle.com board (mini-swe-agent 2.4.6, $1.79/task); benchleader.com; tokenando.ai</td><td>SWE-bench board spread</td><td>aggregator boards</td></tr>
+<tr><td>22</td><td>Regulatory: digital-strategy.ec.europa.eu (GPAI enforcement 2026-08-02); ec presscorner IP_26_1714; congress.gov CRS R48642</td><td>EU AI Act dates; export-control guidance</td><td>official/government</td></tr>
+</tbody>
+</table>
+<h3>Open questions / unchecked</h3>
+<ul>
+<li>AgentKernelArena current repo task counts per category (24/148/24 is the README's paper-version record) — recheck github.com/AMD-AGI/AgentKernelArena revision.</li>
+<li>τ²-bench official leaderboard numbers vs aggregator summaries (cekura/longtermwiki differ: 69.8% best vs 87.9% top).</li>
+<li>Terminal-Bench 4.1 task count (66) confirmed on secondary boards; confirm on tbench.ai directly.</li>
+<li>JPMorgan use-case count conflict (400+ vs 450+) — both preserved, never averaged.</li>
+<li>CVDP/ChipBench scale — not captured this pass.</li>
+<li>Which support resolution figures are independently reproduced vs vendor-reported — not separable from public sources.</li>
+</ul>
+<h3>Evidence vocabulary</h3>
+<p><span class="tag tag-reported">reported</span> = explicitly stated in a named source (vendor, press, leaderboard, paper); records that the claim exists, not that it is true. <span class="tag tag-estimate">estimate</span> = computed or judgment figure traceable to tagged inputs. <span class="tag tag-unverified">unverified</span> = could not confirm from accessible sources in this pass, or contested between sources. Access dates: 2026-12-08 unless noted. No benchmark result in this report was independently reproduced; every score carries its board/harness attribution.</p>
+</section>
+
+</main>
+<footer>Generated by Qwen4 35B A3B · 2026-12-08 · researchagent applications subproject · AI-generated — may contain mistakes; verify important claims against the cited sources. Shared scaffolding: <a href="../REPORTING.md">REPORTING.md</a>.</footer>
+
+<script>
+(function(){
+  /* Outline sidebar */
+  var nav=document.getElementById('outline'),btn=document.getElementById('outline-toggle');
+  var secs=Array.prototype.slice.call(document.querySelectorAll('main section'));
+  secs.forEach(function(sec){
+    var h2=sec.querySelector('h2');
+    var a=document.createElement('a');a.href='#'+sec.id;
+    a.textContent=h2?h2.textContent:sec.id;
+    /* permalink on each h2 */
+    if(h2){
+      var p=document.createElement('a');p.href='#'+sec.id;p.textContent=' #';
+      p.className='permalink';p.setAttribute('aria-label','Permalink to '+ (h2.textContent||sec.id));
+      p.style.cssText='color:var(--muted);text-decoration:none;font-weight:400;font-size:.8em';
+      h2.appendChild(p);
+    }
+    nav.appendChild(a);
+  });
+  function toggle(){var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open);}
+  btn.addEventListener('click',toggle);
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1200)nav.classList.remove('open');});
+
+  /* Live search */
+  var q=document.getElementById('sectionq'),hits=document.getElementById('sectionhits');
+  var index=secs.map(function(sec){
+    var h2=sec.querySelector('h2');
+    return {id:sec.id,title:h2?h2.textContent:sec.id,text:(sec.textContent||'').toLowerCase()};
+  });
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function jump(id){
+    var sec=document.getElementById(id);if(!sec)return;
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+    try{history.replaceState(null,'','#'+id);}catch(e){location.hash=id;}
+    sec.setAttribute('tabindex','-1');sec.focus({preventScroll:true});
+    hits.classList.remove('open');hits.innerHTML='';q.value='';
+  }
+  function search(){
+    var term=q.value.trim().toLowerCase();
+    if(term.length<2){hits.classList.remove('open');hits.innerHTML='';return;}
+    var terms=term.split(/\s+/);
+    var list=index.map(function(r){
+      var c=0,i=-1;
+      while((i=r.text.indexOf(terms[0],i+1))!==-1){c++;i+=terms[0].length;}
+      terms.slice(1).forEach(function(t){var j=-1;while((j=r.text.indexOf(t,j+1))!==-1){c++;j+=t.length;}});
+      return {id:r.id,title:r.title,count:c};
+    }).filter(function(r){return r.count>0;}).sort(function(a,b){return b.count-a.count;});
+    if(!list.length){hits.innerHTML='<div class="nohit">No matching sections.</div>';}
+    else{hits.innerHTML=list.slice(0,25).map(function(r){return '<a href="#'+r.id+'" role="option" data-id="'+r.id+'">'+esc(r.title)+' <span style="color:var(--accent2);font-weight:700">('+r.count+'×)</span></a>';}).join("");}
+    hits.classList.add('open');
+  }
+  var t=null;
+  q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(search,120);});
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var first=hits.querySelector('a');if(first){e.preventDefault();jump(first.getAttribute('data-id'));}}
+    else if(e.key==='Escape'){hits.classList.remove('open');hits.innerHTML='';q.value='';}
+  });
+  hits.addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(a){e.preventDefault();jump(a.getAttribute('data-id'));}});
+  document.addEventListener('click',function(e){if(!e.target.closest('#search-bar'))hits.classList.remove('open');});
+
+  /* Sortable tables */
+  document.querySelectorAll('table.sortable th').forEach(function(th){
+    th.addEventListener('click',function(){
+      var table=th.closest('table');
+      var idx=Array.prototype.indexOf.call(th.parentNode.children,th);
+      var tbody=table.querySelector('tbody');
+      var rows=Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+      var dir=th.dataset.dir==='asc'?'desc':'asc';
+      table.querySelectorAll('th').forEach(function(h){delete h.dataset.dir;var s=h.querySelector('.arrow');if(s)s.remove();});
+      th.dataset.dir=dir;
+      var span=document.createElement('span');span.className='arrow';span.textContent=dir==='asc'?' ▲':' ▼';
+      th.appendChild(span);
+      rows.sort(function(r1,r2){
+        var a=(r1.children[idx]?r1.children[idx].textContent:'').trim();
+        var b=(r2.children[idx]?r2.children[idx].textContent:'').trim();
+        var na=parseFloat(a.replace(/[^0-9.\-–%×x]/g,'')),nb=parseFloat(b.replace(/[^0-9.\-–%×x]/g,''));
+        var cmp;
+        if(!isNaN(na)&&!isNaN(nb))cmp=na-nb;else cmp=a.localeCompare(b);
+        return dir==='asc'?cmp:-cmp;
+      });
+      rows.forEach(function(r){tbody.appendChild(r);});
+    });
+  });
+
+  /* Detail bar for cards */
+  var bar=document.getElementById('detail-bar');
+  function show(el){var d=el.getAttribute('data-detail');if(!d)return;bar.textContent=d;bar.classList.add('visible');}
+  function hide(){bar.classList.remove('visible');}
+  document.addEventListener('mouseover',function(e){var c=e.target.closest('[data-detail]');if(c)show(c);});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('[data-detail]'))hide();});
+  document.addEventListener('focusin',function(e){var c=e.target.closest('[data-detail]');if(c)show(c);});
+  document.addEventListener('focusout',hide);
+  document.addEventListener('click',function(e){var c=e.target.closest('.card[data-detail]');if(c){show(c);c.setAttribute('aria-expanded','true');}});
+
+  /* Deep-link on load */
+  if(location.hash){
+    var id=decodeURIComponent(location.hash.slice(1));
+    var el=document.getElementById(id);
+    if(el){setTimeout(function(){el.scrollIntoView({block:'start'});},50);}
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<h3>Operator patterns</h3>
+<p>Agentic capacity is being deployed by four operator patterns, and the patterns are not interchangeable: <strong>frontier labs</strong> buy at GW scale and dual-source silicon; <strong>hyperscalers</strong> sell managed capacity and own-silicon inference; <strong>neoclouds</strong> resell substrate under financing pressure; <strong>enterprises</strong> gate agent admission harder than they buy capacity. The deployments table below maps each pattern to its hardware posture with a confidence column, because the evidence classes differ: capacity announcements (OpenAI–AMD), audited registration disclosures (Cerebras), and press-reported use-case counts (JPMorgan) prove different things.</p>
+<p>The 2026 signature move is dual-sourcing at frontier scale. Meta commits 6GW of custom AMD MI450 capacity <span class="tag tag-reported">reported</span> while maintaining NVIDIA relationships; OpenAI's 6GW AMD deployment (announced 2025-10-06) sits alongside its Microsoft/NVIDIA footprint <span class="tag tag-reported">reported</span>. When the largest buyers hedge, every downstream buyer's negotiation position improves — but only if they can actually run two stacks, which is why portability (Ch 20) is the durable investment.</p>
+<p>The enterprise pattern is the quiet one: JPMorgan's 400+/450+ production use cases <span class="tag tag-reported">reported</span> (conflicting counts, both shown) run on infrastructure the bank controls, with outside agents blocked from direct account access <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13). Enterprises are not waiting for the ecosystem to mature; they are defining maturity as "admit agents only under mandates."</p>
+<span class="figure-label">Ch 8 / Deployments table</span>
+<table>
+<caption>Operator, agent pattern, hardware posture, confidence (accessed 2026-12-08)</caption>
+<tr><th>Operator</th><th>Agent pattern</th><th>Hardware posture</th><th>Confidence</th></tr>
+<tr><td>OpenAI</td><td>Frontier training + serving; agent products at scale</td><td>6GW AMD GPU deployment (announced 2025-10-06); Helios racks online through deployment partners from H2 2026; plus Microsoft/NVIDIA footprint</td><td><span class="tag tag-reported">reported</span> (newsroom.amd.com; datacenterdynamics.com)</td></tr>
+<tr><td>Meta</td><td>Llama-class training + product agents (Muse/Instinct — blocked by some banks)</td><td>6GW custom MI450 commitment; dual-source with NVIDIA</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Anthropic</td><td>Claude-class serving; agent products</td><td>Up to 2GW AMD capacity; order book thinner than headlines per one analysis</td><td><span class="tag tag-reported">reported</span> capacity; <span class="tag tag-unverified">unverified</span> order-book depth (ainvest.com)</td></tr>
+<tr><td>Google</td><td>Gemini-class serving + internal agents</td><td>Own TPU stack: Ironwood pods to 9,216 chips; $12/chip-hr on-demand</td><td><span class="tag tag-reported">reported</span> (mlq.ai; developers.googleblog.com)</td></tr>
+<tr><td>JPMorgan Chase</td><td>Agentic banking: risk, compliance, payments; outside agents blocked by default</td><td>Self-controlled fleet; ~$18B annual tech budget; 400+/450+ production use cases</td><td><span class="tag tag-reported">reported</span> (Forbes/Councils; neuralfactory.ai; CNBC)</td></tr>
+<tr><td>Cerebras</td><td>Throughput inference supplier</td><td>750MW inference agreement disclosed in 2026 registration statement; wafer-scale systems</td><td><span class="tag tag-reported">reported</span> (arXiv 2610.07094) — audited disclosure class</td></tr>
+<tr><td>Neoclouds (CoreWeave, Lambda, peers)</td><td>Rented GPU substrate resale</td><td>Not verified in this pass — see Ch 23 bust-exposure table for the financing view</td><td><span class="tag tag-unverified">unverified</span></td></tr>
+</table>
+
+<h3>Frontier lab footprints</h3>
+<p>The frontier labs are the only buyers whose commitments are large enough to move silicon roadmaps. Three data points dominate 2026: OpenAI's 6GW AMD deployment, Meta's 6GW custom MI450 commitment, and Anthropic's up-to-2GW AMD capacity <span class="tag tag-reported">reported</span>. Add Google's internal TPU footprint (Ironwood, pods to 9,216 chips) and the AMD-anchored commitments total ≥14GW announced — against an AMD order book that one analyst considers thinner than headlines imply <span class="tag tag-unverified">unverified</span> (ainvest.com). Both readings can be true simultaneously: announcements are strategic signals (supplier leverage, talent signaling) as well as procurement intentions.</p>
+<p>Revenue/compute signals are harder to verify than commitments; this chapter therefore reports what is disclosed and marks the rest. The Cerebras registration statement (750MW inference agreement, IPO to $40B+ market cap) is the highest-evidence-class disclosure in the set because it is audited; Groq's ~$20B acquisition <span class="tag tag-reported">reported</span> (newsletter.chipstrat.com) is a consolidation signal rather than a footprint.</p>
+<span class="figure-label">Ch 8 / Frontier lab footprint table</span>
+<table>
+<caption>Lab, revenue/compute signal, commitments, notes</caption>
+<tr><th>Lab</th><th>Revenue / compute signal</th><th>Commitments</th><th>Notes</th></tr>
+<tr><td>OpenAI</td><td>Not verified in this pass (revenue figures out of scope)</td><td>6GW AMD GPU deployment (announced 2025-10-06); Helios racks from H2 2026 via deployment partners</td><td>Multi-vendor posture: AMD + Microsoft/NVIDIA; announced capacity ≠ energized capacity</td></tr>
+<tr><td>Meta</td><td>Capex guidance up to $145B for 2026 (Fortune) <span class="tag tag-reported">reported</span></td><td>6GW custom MI450; dual-source NVIDIA</td><td>The dual-source template; custom silicon commitment at GW scale</td></tr>
+<tr><td>Anthropic</td><td>Not verified in this pass</td><td>Up to 2GW AMD capacity</td><td>Order book thinner than headlines (ainvest.com) — <span class="tag tag-unverified">unverified</span></td></tr>
+<tr><td>Google DeepMind</td><td>Ironwood list price $12/chip-hr on-demand (us-central1) <span class="tag tag-reported">reported</span></td><td>Own TPU generations (7th-gen Ironwood); pods to 9,216 chips</td><td>Vertical integration: silicon → pod → managed service</td></tr>
+<tr><td>Cerebras (supplier-lab hybrid)</td><td>IPO'd to $40B+ market cap</td><td>750MW inference agreement disclosed in 2026 registration statement</td><td>Audited disclosure = strongest evidence class here</td></tr>
+</table>
+
+<h3>Hyperscaler platforms</h3>
+<p>The three US hyperscalers have converged on the same commercial goal — managed agentic capacity — with different silicon strategies. Google leads on vertical integration (Ironwood: dual-chiplet, 192GB HBM ~7.37 TB/s per chip, 2 TensorCores with four 256×256 MXU BF16 units, 4 SparseCores, 6 ICI links @200GB/s, 2,307 TFLOPS BF16 / 4,614 TFLOPS FP8 per chip <span class="tag tag-reported">reported</span>). AWS leads on merchant-silicon integration (Trainium3: 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/MXFP4 <span class="tag tag-reported">reported</span>). Microsoft couples Azure capacity with OpenAI's multi-vendor compute; its ~$170B 2026 guidance was cut on third-party data-center delays <span class="tag tag-reported">reported</span> — the clearest public evidence that facilities, not chips, gate expansion.</p>
+<p>For buyers, the platform comparison matters less than the price floor each platform sets. Ironwood's $12/chip-hr on-demand list price is the only verified per-chip-hour anchor in this research pass; it anchors every other inference price conversation downward. The comparison table below keeps dimensions symmetric so no platform is scored on dimensions where data is missing.</p>
+<span class="figure-label">Ch 8 / Hyperscaler platform comparison table</span>
+<table>
+<caption>AWS / Azure / Google platform dimensions (verified cells only; blanks marked unverified)</caption>
+<tr><th>Dimension</th><th>AWS</th><th>Azure / Microsoft</th><th>Google Cloud</th></tr>
+<tr><th>Own-silicon inference</th><td>Trainium3: 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/4 <span class="tag tag-reported">reported</span></td><td><span class="tag tag-unverified">unverified</span> (Maia-class efforts not verified this pass)</td><td>Ironwood: 192GB HBM ~7.37 TB/s/chip; 2,307 TFLOPS BF16 / 4,614 FP8 <span class="tag tag-reported">reported</span></td></tr>
+<tr><th>NVIDIA posture</th><td>NVIDIA-based instances alongside Trainium</td><td>Azure + OpenAI multi-vendor compute (Rubin generation entering volume production 2026)</td><td>NVIDIA available; TPU-first for own workloads</td></tr>
+<tr><th>Scale-up fabric</th><td>Trainium3 interconnect (details not verified this pass)</td><td>NVLink6 class via Rubin NVL144 (260TB/s/rack) <span class="tag tag-reported">reported</span></td><td>ICI: 6×200GB/s per chip; pods to 9,216 chips <span class="tag tag-reported">reported</span></td></tr>
+<tr><th>2026 capex signal</th><td>Part of $700–828B combined guidance (Fortune) <span class="tag tag-reported">reported</span></td><td>~$170B guidance (cut from prior outlook; DC delays) <span class="tag tag-reported">reported</span></td><td>Up to $205B guidance <span class="tag tag-reported">reported</span></td></tr>
+</table>
+
+<h3>Managed pricing</h3>
+<p>Pricing in this section is a snapshot with a hard date caveat: figures were verified 2026-12-08 and managed prices move with capacity, commitments, and promotional posture. The only verified per-unit anchor is Google's Ironwood on-demand list price ($12/chip-hr, us-central1) <span class="tag tag-reported">reported</span>; everything else in the table is either a commitment figure (Cerebras 750MW) or explicitly not captured. Do not extrapolate a token price from a chip-hour price without knowing the model, batch shape, and KV strategy — Ch 25's claim audit is the right lens for vendor per-token marketing.</p>
+<span class="figure-label">Ch 8 / Managed pricing table (indicative snapshot — date caveat 2026-12-08)</span>
+<table>
+<caption>Indicative pricing snapshot with date caveat; all figures as verified 2026-12-08</caption>
+<tr><th>Offering</th><th>Indicative price</th><th>Basis / caveat</th><th>Confidence</th></tr>
+<tr><td>Google Cloud TPU Ironwood</td><td>$12 / chip-hr on-demand (us-central1)</td><td>List price; committed-use and regional prices differ; snapshot 2026-12-08</td><td><span class="tag tag-reported">reported</span> (mlq.ai; developers.googleblog.com)</td></tr>
+<tr><td>AWS Trainium3 instances</td><td>Not captured in this pass</td><td>Console pricing varies by commitment; check at purchase</td><td><span class="tag tag-unverified">unverified</span></td></tr>
+<tr><td>Azure / OpenAI serving</td><td>Not captured in this pass</td><td>Enterprise agreements typically confidential; capex guidance (~$170B) is the public signal instead</td><td><span class="tag tag-unverified">unverified</span></td></tr>
+<tr><td>Cerebras inference capacity</td><td>750MW agreement (capacity-scale, not per-unit)</td><td>Disclosed in 2026 registration statement — audited class</td><td><span class="tag tag-reported">reported</span> (arXiv 2610.07094)</td></tr>
+<tr><td>Neocloud GPU-hours</td><td>Not captured in this pass</td><td>Highly promotional/commitment-dependent; re-check per vendor</td><td><span class="tag tag-unverified">unverified</span></td></tr>
+</table>
+
+<h3>Named enterprise customers</h3>
+<p>Enterprise evidence in 2026 is strongest in financial services, which is also where the gating patterns are most mature. JPMorgan is the anchor case: 400+ production AI use cases by early 2026 (Forbes/Councils) or 450+ with ~$1.5B annual value (neuralfactory.ai) — present both, tag both, and note that even the bank's own communications don't agree on the count <span class="tag tag-reported">reported</span>. The block on outside agents (Meta's Muse, Instinct-class) from directly accessing accounts <span class="tag tag-reported">reported</span> is the clearest statement by any enterprise that agent admission control, not model quality, is the binding constraint.</p>
+<p>The Kinexys/Hyundai Card agentic-payments PoC — a digitally signed AI agent mandate managing Euro liquidity <span class="tag tag-reported">reported</span> — is the first widely documented instance of the pattern this book expects to spread: agents admitted as <em>contracted counterparties</em> with cryptographic mandates rather than trusted services. Benchmark evidence (Ch 2/Ch 9 context) supports the caution: SWE-bench Verified spreads of ~15 points across harnesses <span class="tag tag-reported">reported</span> mean enterprises cannot outsource trust to leaderboards; they must build the gate.</p>
+<span class="figure-label">Ch 8 / Named enterprise customers table</span>
+<table>
+<caption>Cloud, customer, reported outcome</caption>
+<tr><th>Cloud / provider context</th><th>Customer</th><th>Reported outcome</th></tr>
+<tr><td>Self-controlled fleet (multi-vendor)</td><td>JPMorgan Chase</td><td>400+ production AI use cases by early 2026 (Forbes/Councils); alternative count 450+ with ~$1.5B annual value (neuralfactory.ai); outside agents blocked from account access (CNBC 2026-10-13)</td></tr>
+<tr><td>JPMorgan payments network (Kinexys)</td><td>Hyundai Card + JPMorgan</td><td>Agentic-payments PoC: digitally signed AI agent mandate managing Euro liquidity; doctrine: "enforceable controls, not prompts"</td></tr>
+<tr><td>AMD (via deployment partners)</td><td>OpenAI</td><td>6GW deployment announced; Helios racks online from H2 2026</td></tr>
+<tr><td>AMD (direct commitment)</td><td>Meta; Anthropic</td><td>6GW custom MI450; up to 2GW respectively</td></tr>
+<tr><td>Self / wafer-scale</td><td>Cerebras inference customer(s)</td><td>750MW agreement disclosed in registration statement; customer identity not disclosed in verified sources</td></tr>
+</table>
+
+<div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 8">
+<span class="figure-label">Ch 8 / Key takeaways</span>
+<ul>
+<li><strong>Dual-sourcing is now the frontier-lab template.</strong> Meta (NVIDIA + 6GW MI450) and OpenAI (AMD 6GW + Microsoft/NVIDIA) hedge by design; buyers should expect supplier leverage to improve — if they can run two stacks.</li>
+<li><strong>One verified price anchor beats ten marketing per-token claims:</strong> Ironwood $12/chip-hr <span class="tag tag-reported">reported</span>. Everything else in the pricing table is marked unverified on purpose.</li>
+<li><strong>Enterprise trust is built, not inherited.</strong> JPMorgan blocks outside agents and uses signed mandates (Kinexys/Hyundai Card) — the admission-control pattern other regulated industries will copy.</li>
+</ul>
+</div>

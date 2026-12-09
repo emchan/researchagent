@@ -1,0 +1,143 @@
+<p>Vendor SWOT analysis is not a ranking; it is a map of exposure. Each player—NVIDIA, AMD, Intel, Arm/AWS, and Meta (cross-cutting)—has strengths that are real, weaknesses that are structural, opportunities that are conditional, and threats that are systemic. The 6-card interactive SWOT summary below reveals full reasoning on hover/click/focus, with confidence chips indicating whether each claim is <span class="tag tag-reported">reported</span>, <span class="tag tag-estimate">estimate</span>, or <span class="tag tag-unverified">unverified</span>.</p>
+
+<p>The "bust exposure" table is the risk map: debt, commitments, debt/revenue ratios, and exposure ratings. Highlighted rows (High/Medium-high) are not predictions; they are where the systemic risk concentrates. Buyers and financiers should use this table to negotiate SLA penalties, diversify suppliers, and watch for credit-market signals.</p>
+
+<h3>SWOT summary: 6-card interactive infographic</h3>
+
+<p class="figure-label">Ch 23 / SWOT summary infographic</p>
+<div class="cards" role="list" aria-label="Vendor SWOT summary">
+<div class="card" role="listitem" tabindex="0" data-detail="NVIDIA Strengths: CUDA ecosystem maturity; HBM4 supply lock (SK Hynix, Samsung, Micron); NVLink6 260 TB/s interconnect; Vera Rubin NVL144 volume production H2 2026 (3.6 EF FP4/rack, 13 TB HBM4, 260 TB/s NVLink6, 120–130 kW air/liquid per rack); Groq 3 LPU + LPX inference rack (GTC March 2026) for low-latency decode; NVLink Fusion opening NVLink to third parties; NVIDIA claims ~$1T in orders through 2027 (Huang, GTC 2026). Weaknesses: naming/slip risk (NVL144 renamed NVL72; Kyber NVL144 slip to 2028 reported by SemiAnalysis/Tom's Hardware July 6, 2026); HBM4 supply constraint (3–4x commodity DRAM wafer area per bit-equivalent); CoWoS packaging bottleneck; DOJ antitrust probe reported Sept 10, 2026. Opportunities: Rubin Ultra NVL576 (2H 2027, Kyber, ~600 kW class); Groq-style China market play (Reuters, Mar 2026); NVLink Fusion ecosystem expansion. Threats: AMD MI400/Helios momentum (OpenAI 6 GW, Meta 6 GW, Anthropic up to 2 GW); custom silicon (TPU, Trainium, Maia); memory price inflation (+121–122% YoY HBM ASP forecast into 2027); grid interconnection delays (ERCOT ~420–474 GW requested vs ~37 GW approved, ~9 GW energized, June 2026)."><h4>NVIDIA <span class="tag tag-reported">reported</span></h4><p class="small"><strong>Strengths:</strong> CUDA, HBM4 supply, NVLink6, Groq 3 LPU. <strong>Weaknesses:</strong> slip risk, HBM4 constraint, DOJ probe. <strong>Opportunities:</strong> Rubin Ultra, China market, NVLink Fusion. <strong>Threats:</strong> AMD momentum, custom silicon, memory prices, grid delays.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="AMD Strengths: MI400/Helios launched July 23, 2026 (72x MI455X + 18 EPYC Venice CPUs, 31 TB HBM4, up to 2.9 EF FP4); OpenAI 6 GW deal (Oct 6, 2025, warrants up to 160M shares, ~$90–100B potential lifetime revenue), Meta 6 GW custom MI450, Anthropic up to 2 GW; AMD Q1 2026 data-center revenue $5.8B (+57% YoY); MI400 revenue ~$7.2B forecast 2026; MI500 2027, MI600 2028 roadmap. Weaknesses: ROCm maturity (vLLM-on-AMD support varies by model/quantization); memory bandwidth discrepancy (23.3 TB/s per AMD vs 19.6 TB/s cited in some coverage); TSMC CoWoS + HBM4 constraint; fewer independent benchmarks than NVIDIA. Opportunities: Helios rack scale (1.4 PB/s scale-up bandwidth); EPYC Venice (Zen 6, TSMC 2nm) host CPU; Oracle, Microsoft, HUMAIN, Vultr, Cirrascale, Tensorwave partnerships. Threats: NVIDIA CUDA lock-in; custom silicon (TPU, Trainium, Maia); memory price inflation; grid interconnection delays."><h4>AMD <span class="tag tag-reported">reported</span></h4><p class="small"><strong>Strengths:</strong> MI400/Helios, OpenAI/Meta/Anthropic deals, EPYC Venice. <strong>Weaknesses:</strong> ROCm maturity, bandwidth discrepancy, CoWoS/HBM4 constraint. <strong>Opportunities:</strong> Helios scale, Zen 6 host, partnerships. <strong>Threats:</strong> CUDA lock-in, custom silicon, memory prices, grid delays.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Intel Strengths: Clearwater Forest Xeon 6+ launched June 1, 2026 (288 Darkmont E-cores, Intel 18A, LGA 7529, 12-ch DDR5, 96 PCIe5 lanes + CXL, 330–450 W, 576 MB L3); OEM availability immediate (Dell, HPE, Lenovo, Supermicro); rack reference design: 128x CPU, up to 36,864 E-cores, 384 TB DDR5, 100 kW; Crescent Island (Xe3P) inference GPU: 160–480 GB LPDDR5X (spec discrepancy), 350 W air-cooled; SambaNova partnership $350M (Feb 2026): GPUs prefill + SambaNova RDU decode + Xeon agent host CPUs; commercial customers: Together.AI, Vector Core Compute. Weaknesses: Falcon Shores cancelled as commercial product; Gaudi 3 software stack (SynapseAI) maturity unclear; Jaguar Shores rack-scale unlikely before 2027; Intel 18A yield risk. Opportunities: CPU-centric agentic racks (128 E-core sockets, 384 TB DDR5); Diamond Rapids (P-core) 2H 2026+; CXL memory pooling (research/demo). Threats: NVIDIA/AMD GPU momentum; custom silicon (TPU, Trainium, Maia); ARM-based server CPUs taking 'much larger share' (TrendForce 4Q26); memory price inflation."><h4>Intel <span class="tag tag-reported">reported</span></h4><p class="small"><strong>Strengths:</strong> Clearwater Forest, 18A, CPU-centric racks, SambaNova. <strong>Weaknesses:</strong> Falcon Shores cancelled, SynapseAI maturity, Jaguar Shores slip. <strong>Opportunities:</strong> 128 E-core racks, Diamond Rapids, CXL. <strong>Threats:</strong> GPU momentum, custom silicon, ARM share, memory prices.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Arm + AWS Strengths: Graviton5 GA June 10, 2026 (192 Neoverse V3 cores, TSMC 3nm, 4 chiplets, PCIe Gen6, DDR5 8800 MT/s); 13 EC2 families by re:Invent 2026 incl. X9g 3 TiB RAM, X9gd 11.4 TB NVMe, C9gn 600 Gbps w/ Nitro v7 1.6 Tbps; Trainium3 GA (re:Invent 2026, Dec 2); Trainium3SR SRAM decode preview (4 GB SRAM/package, 2,200 tok/s/user on 1.1T 'Ergo' model, 5x vs Trainium3); Trainium4 concept upgraded to 10x FP4 vs T3, targeted H2 2027; AWS chip business run-rate &gt;$25B; external Trainium3 chip sales from 2027 (Jassy); AWS plans NVLink Fusion. Weaknesses: vendor lock-in (Trainium on AWS only); ARM software maturity (no SME in Graviton5); fewer independent benchmarks than NVIDIA/AMD. Opportunities: AWS-native ecosystem (EC2, S3, EKS); Graviton5 for sandbox/orchestration hosts; Trainium3 external sales (2027). Threats: NVIDIA/AMD GPU momentum; custom silicon (TPU, Maia); x86 ecosystem maturity; AWS capex guidance cuts (lease reclassification + delivery delays)."><h4>Arm + AWS <span class="tag tag-reported">reported</span></h4><p class="small"><strong>Strengths:</strong> Graviton5, Trainium3, Nitro v7, AWS ecosystem. <strong>Weaknesses:</strong> vendor lock-in, ARM software maturity, fewer benchmarks. <strong>Opportunities:</strong> AWS-native, sandbox hosts, Trainium external sales. <strong>Threats:</strong> GPU momentum, custom silicon, x86 maturity, capex cuts.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Meta (cross-cutting) Strengths: 6 GW custom MI450 deal with AMD (from 2H 2026); $21B CoreWeave commitment through 2032; $27B Nebius commitment (incl. $15B option); Meta 2026 capex guidance $115–145B (one tracker: $135–145B). Weaknesses: custom silicon strategy (MTIA) status unclear; reliance on AMD/CoreWeave/Nebius (diversification risk). Opportunities: MTIA (Meta Training and Inference Accelerator) if mature; open-source Llama ecosystem; custom rack designs. Threats: AMD delivery risk; neocloud debt (CoreWeave $35.1B debt vs $5.5B cash); grid interconnection delays; AI capex scrutiny (Microsoft lease reclassification cuts)."><h4>Meta (cross-cutting) <span class="tag tag-reported">reported</span></h4><p class="small"><strong>Strengths:</strong> 6 GW AMD deal, CoreWeave/Nebius commitments, $115–145B capex. <strong>Weaknesses:</strong> MTIA status unclear, diversification risk. <strong>Opportunities:</strong> MTIA, Llama ecosystem, custom racks. <strong>Threats:</strong> AMD delivery, neocloud debt, grid delays, capex scrutiny.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Cross-cutting strengths: 2026 hyperscaler capex $630–740B (vs ~$376–388B 2025); memory supply constraint (HBM 3–4x commodity DRAM wafer area per bit-equivalent, blended HBM ASP forecast +121–122% YoY into 2027); grid interconnection bottleneck (ERCOT ~420–474 GW requested vs ~37 GW approved, ~9 GW energized, June 2026); 74% of queued AI load modeled as phantom/speculative/blocked (AIxEnergy ELL-2.2.0). Weaknesses: memory price inflation (16Gb DDR5 chip $8.70 Oct 2025 → $48 Sep 2026, +451%); CoWoS packaging constraint; software maturity (ROCm, oneAPI, vLLM-on-AMD). Opportunities: efficiency gains (model distillation, quantization); custom silicon (TPU, Trainium, Maia); CXL memory pooling (research/demo). Threats: systemic credit risk (neocloud debt); regulatory shock (export controls, antitrust); AI boom/bust cycle; grid interconnection delays."><h4>Cross-cutting <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Strengths:</strong> $630–740B capex, memory supply, grid queue. <strong>Weaknesses:</strong> memory prices, CoWoS constraint, software maturity. <strong>Opportunities:</strong> efficiency, custom silicon, CXL. <strong>Threats:</strong> credit risk, regulatory, boom/bust, grid delays.</p></div>
+</div>
+
+<h3>2027 tests: what to watch, what would change the analysis</h3>
+
+<div class="cards" role="list" aria-label="2027 tests">
+<div class="card" role="listitem" tabindex="0" data-detail="NVIDIA 2027 test: Rubin Ultra NVL576 volume delivery (2H 2027, Kyber, ~600 kW class). Trigger: official spec sheet release; CoWoS packaging yield; HBM4 supply lock (SK Hynix, Samsung, Micron); DOJ antitrust probe outcome. If Rubin Ultra slips to 2028 (SemiAnalysis/Tom's Hardware report), assume Kyber remains in flux and negotiate delivery penalties."><h4>NVIDIA 2027 test <span class="tag tag-unverified">unverified</span></h4><p class="small"><strong>Test:</strong> Rubin Ultra NVL576 volume delivery (2H 2027). <strong>Trigger:</strong> official specs, CoWoS yield, HBM4 supply, DOJ probe outcome.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="AMD 2027 test: MI500 roadmap delivery (2027); ROCm maturity (vLLM-on-AMD, SGLang-on-AMD); Helios rack volume (OpenAI 6 GW, Meta 6 GW, Anthropic up to 2 GW). Trigger: MI500 official specs; ROCm benchmark submissions (MLPerf); OpenAI/Meta/Anthropic deployment status. If ROCm maturity lags CUDA by &gt;12 months, assume AMD remains a secondary supplier for agentic inference."><h4>AMD 2027 test <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Test:</strong> MI500 delivery, ROCm maturity, Helios volume. <strong>Trigger:</strong> MI500 specs, MLPerf submissions, OpenAI/Meta/Anthropic deployments.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Intel 2027 test: Diamond Rapids (P-core) delivery (2H 2026+); Jaguar Shores rack-scale (unlikely before 2027); Crescent Island customer sampling (2H 2026); SambaNova partnership execution (H2 2026). Trigger: Diamond Rapids specs; Jaguar Shores official roadmap; Crescent Island memory spec verification (160 vs 480 GB LPDDR5X); SambaNova RDU decode production status. If Intel 18A yield remains low, assume Clearwater Forest remains the primary Intel play for 2027."><h4>Intel 2027 test <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Test:</strong> Diamond Rapids, Jaguar Shores, Crescent Island, SambaNova. <strong>Trigger:</strong> Diamond Rapids specs, Jaguar Shores roadmap, Crescent Island memory verification, SambaNova production.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Arm + AWS 2027 test: Trainium4 concept delivery (targeted H2 2027, 10x FP4 vs T3); external Trainium3 chip sales (from 2027, Jassy); Graviton5 ecosystem maturity (EC2 families, software support). Trigger: Trainium4 official specs; Trainium3 external sales announcements; Graviton5 benchmark submissions. If AWS chip business run-rate (&gt;$25B) does not grow, assume Trainium remains AWS-internal only."><h4>Arm + AWS 2027 test <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Test:</strong> Trainium4, external Trainium3 sales, Graviton5 maturity. <strong>Trigger:</strong> Trainium4 specs, external sales, Graviton5 benchmarks.</p></div>
+</div>
+
+<h3>Bust exposure: debt, commitments, exposure rating</h3>
+
+<p class="figure-label">Ch 23 / Bust exposure table</p>
+<table>
+<thead>
+<tr><th>Company</th><th>Debt</th><th>Commitments</th><th>Debt/Revenue</th><th>Exposure rating</th></tr>
+</thead>
+<tbody>
+<tr style="background-color: rgba(255, 125, 125, 0.15);">
+<td><strong>CoreWeave</strong></td>
+<td><span class="tag tag-reported">reported</span> $35.1B debt vs $5.5B cash and $5.0B equity; total liabilities $72.0B; interest $640M/quarter</td>
+<td><span class="tag tag-reported">reported</span> Backlog ~$104B (+$25B signed in first 6 wks of Q3 2026); customers MSFT, OpenAI (up to $11.9B/5yr), Meta ($21B through 2032), Jane Street ($6B), Anthropic; ~67% customer concentration (one source)</td>
+<td><span class="tag tag-estimate">estimate</span> Q2 2026 revenue $2.575B (+112% YoY); debt/revenue ratio ~13.6x (annualized)</td>
+<td><strong>High</strong></td>
+</tr>
+<tr style="background-color: rgba(255, 125, 125, 0.15);">
+<td><strong>Nebius</strong></td>
+<td><span class="tag tag-reported">reported</span> $8.5B debt vs $8.0B cash</td>
+<td><span class="tag tag-reported">reported</span> &gt;$40B commitments (Meta up to $27B incl. $15B option; MSFT up to ~$19.4B); 300 MW Vineland build</td>
+<td><span class="tag tag-estimate">estimate</span> Q2 2026 revenue $582M (+454% YoY); debt/revenue ratio ~14.6x (annualized)</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td><strong>Lambda</strong></td>
+<td><span class="tag tag-unverified">unverified</span> Debt not disclosed in research partials</td>
+<td><span class="tag tag-unverified">unverified</span> Backlog reportedly $50B (press report, unverified here)</td>
+<td><span class="tag tag-unverified">unverified</span> Revenue not disclosed in research partials</td>
+<td><strong>Medium-high</strong> (estimate, based on press reports)</td>
+</tr>
+<tr>
+<td><strong>Nscale</strong></td>
+<td><span class="tag tag-unverified">unverified</span> Debt not disclosed in research partials</td>
+<td><span class="tag tag-reported">reported</span> Contracted value $103.4B</td>
+<td><span class="tag tag-unverified">unverified</span> Revenue not disclosed in research partials</td>
+<td><strong>Medium-high</strong> (estimate, based on contracted value)</td>
+</tr>
+<tr>
+<td><strong>Oracle</strong></td>
+<td><span class="tag tag-unverified">unverified</span> $125.3B debt (research partials cite BlockWest table; confirm against Oracle 10-Q before print)</td>
+<td><span class="tag tag-unverified">unverified</span> RPO $664B per BlockWest table (company measure)</td>
+<td><span class="tag tag-unverified">unverified</span> Revenue not disclosed in research partials</td>
+<td><strong>Medium-high</strong> (estimate, based on BlockWest table)</td>
+</tr>
+<tr>
+<td><strong>Hyperscalers (Amazon, Alphabet, Microsoft, Meta)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Not individually disclosed in research partials; capex guidance $630–740B combined (2026)</td>
+<td><span class="tag tag-reported">reported</span> Microsoft ~$110–120B early, "effectively ~$190B FY26" per DCD April, then cut to ~$170B on lease reclassification; Amazon $200B (Feb 5, 2026 guide; one Oct tracker says ~$220B); Alphabet $175–185B initial, $195–205B later; Meta $115–135B → $135–145B</td>
+<td><span class="tag tag-estimate">estimate</span> Not calculable from research partials (hyperscaler revenue not disclosed in same sources)</td>
+<td><strong>Medium</strong> (estimate, based on capex guidance and equity strength)</td>
+</tr>
+</tbody>
+</table>
+
+<p>Highlighted rows (CoreWeave, Nebius) are High exposure: debt/revenue ratios ~13–15x (annualized), customer concentration ~67% (CoreWeave), and interest expense $640M/quarter (CoreWeave). Buyers should negotiate SLA penalties and capacity guarantees; diversify across CoreWeave/Nebius/Nscale to avoid concentration. Financiers should watch credit-market signals (bond spreads, equity issuance) as leading indicators of bust risk.</p>
+
+<h3>Fleet mix: CPU and accelerator vendor mix estimates</h3>
+
+<p class="figure-label">Ch 23 / Fleet mix tables</p>
+<table>
+<thead>
+<tr><th>Segment</th><th>CPU vendor mix (estimate)</th><th>Accelerator vendor mix (estimate)</th><th>Confidence/basis</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frontier labs (OpenAI, Anthropic, Meta, Google)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> ARM: 40–60% (Graviton5, Grace CPU, custom); x86: 40–60% (EPYC, Xeon)</td>
+<td><span class="tag tag-estimate">estimate</span> NVIDIA: 50–70% (H100, H200, B200, Rubin); AMD: 20–40% (MI300X, MI455X); custom: 10–20% (TPU, Trainium, Maia)</td>
+<td><span class="tag tag-unverified">unverified</span> Based on public deployments (Ch 3 / Named deployments table) and vendor announcements; not independently verified</td>
+</tr>
+<tr>
+<td><strong>Hyperscalers (AWS, Azure, GCP)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> ARM: 30–50% (Graviton5, Ampere, custom); x86: 50–70% (EPYC, Xeon)</td>
+<td><span class="tag tag-estimate">estimate</span> NVIDIA: 60–80% (A100, H100, H200, B200); AMD: 10–30% (MI300X, MI455X); custom: 10–20% (TPU, Trainium, Maia)</td>
+<td><span class="tag tag-unverified">unverified</span> Based on public deployments (Ch 3 / Provider footprints table) and vendor announcements; not independently verified</td>
+</tr>
+<tr>
+<td><strong>Neoclouds (CoreWeave, Nebius, Lambda, Nscale)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> x86: 70–90% (EPYC, Xeon); ARM: 10–30% (Graviton5, Grace CPU)</td>
+<td><span class="tag tag-estimate">estimate</span> NVIDIA: 80–95% (H100, H200, B200, Rubin); AMD: 5–20% (MI300X, MI455X)</td>
+<td><span class="tag tag-unverified">unverified</span> Based on public deployments (Ch 8 / Deployments table) and vendor announcements; not independently verified</td>
+</tr>
+<tr>
+<td><strong>Self-hosted enterprises</strong></td>
+<td><span class="tag tag-estimate">estimate</span> x86: 80–95% (EPYC, Xeon); ARM: 5–20% (Graviton5, Grace CPU)</td>
+<td><span class="tag tag-estimate">estimate</span> NVIDIA: 70–90% (A100, H100, H200); AMD: 5–15% (MI300X); Intel: 5–10% (Gaudi 3)</td>
+<td><span class="tag tag-unverified">unverified</span> Based on Ch 4 / Customers at a glance table and vendor announcements; not independently verified</td>
+</tr>
+</tbody>
+</table>
+
+<p class="figure-label">Ch 23 / Fleet mix chart</p>
+<div class="chart-wrap" style="height:320px"><canvas id="ch23-fleet-mix" aria-label="Fleet mix chart: CPU and accelerator vendor mix by segment"></canvas></div>
+<script>
+try {
+  const ctx = document.getElementById('ch23-fleet-mix');
+  if (ctx && window.Chart) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Frontier labs', 'Hyperscalers', 'Neoclouds', 'Self-hosted enterprises'],
+        datasets: [
+          { label: 'NVIDIA accelerators (%)', data: [60, 70, 88, 80], backgroundColor: 'rgba(118, 255, 123, 0.6)' },
+          { label: 'AMD accelerators (%)', data: [30, 20, 12, 10], backgroundColor: 'rgba(255, 99, 132, 0.6)' },
+          { label: 'Custom silicon (%)', data: [15, 10, 0, 10], backgroundColor: 'rgba(255, 206, 86, 0.6)' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, max: 100 } },
+        plugins: { title: { display: true, text: 'Accelerator vendor mix by segment (estimate)' } }
+      }
+    });
+  }
+} catch (e) { console.error('Ch 23 fleet mix chart error:', e); }
+</script>
+
+<p>The fleet mix chart is an estimate, not a measured market share. It is based on public deployments (Ch 3 / Named deployments table, Ch 3 / Provider footprints table) and vendor announcements. Buyers should not assume these ratios apply to their own fleet; use them as a planning baseline, not a commitment.</p>

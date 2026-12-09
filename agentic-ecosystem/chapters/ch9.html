@@ -1,0 +1,71 @@
+<h3>Buyer priorities, in order</h3>
+<p>Priority order matters because buyer constraints bind in sequence: you cannot benchmark what you cannot power, you cannot scale what you cannot admit agents to, and you cannot optimize TCO for a workload whose residency architecture is wrong. The table below orders eight priorities for the typical 2026 buyer (enterprise or neocloud-adjacent), each with a "why now" grounded in a verified fact and a falsifiable test. Frontier labs reorder the top rows (interconnect first); regulated enterprises reorder toward controls first — the order below is the median case.</p>
+<p>Two priorities are non-obvious but load-bearing. <em>Benchmark integrity</em> is a priority because the evidence base is harness-dependent: SWE-bench Verified spans 83.5%–98.2% across boards <span class="tag tag-reported">reported</span>, so a vendor's leaderboard score is a claim, not a specification. <em>Financing awareness</em> is a priority even for buyers who don't borrow, because your supplier's balance sheet is your supply chain: the guidance-to-actuals gap ($700–828B guidance vs $301B H1 actuals <span class="tag tag-reported">reported</span>) resolves somewhere, and the resolution path determines whether capacity you booked in 2026 exists in 2027.</p>
+<span class="figure-label">Ch 9 / Buyer priority table</span>
+<table>
+<caption>Priority, why now, when, test of success</caption>
+<tr><th>#</th><th>Priority</th><th>Why now</th><th>When</th><th>Test of success</th></tr>
+<tr><td>1</td><td>Secure power and grid position</td><td>ERCOT queue ~420–474 GW requested vs ~37 GW approved / ~9 GW energized <span class="tag tag-reported">reported</span>; PJM capacity at $325–333/MW-day caps</td><td>Immediately; queues move in years</td><td>Contracted MW with delivery dates; time-to-energize per MW</td></tr>
+<tr><td>2</td><td>Lock memory (HBM) allocations</td><td>HBM4 commercial ramp (Samsung Feb 2026); SK Hynix ~50–62% share concentration <span class="tag tag-reported">reported</span></td><td>Next procurement cycle</td><td>Allocated GB per accelerator; substitution plan if rationed</td></tr>
+<tr><td>3</td><td>Benchmark-based procurement</td><td>Same model scores 83.5% vs 97–98.2% on SWE-bench Verified across boards/harnesses <span class="tag tag-reported">reported</span></td><td>Before every large purchase</td><td>Your own board run with pinned harness; variance published internally</td></tr>
+<tr><td>4</td><td>Enforceable agent controls (mandates, admission)</td><td>JPMorgan blocks outside agents; "enforceable controls, not prompts"; signed-mandate PoC <span class="tag tag-reported">reported</span></td><td>Now — before agents touch production systems</td><td>Can an agent be revoked mid-session with an audit trail?</td></tr>
+<tr><td>5</td><td>Residency architecture</td><td>EU AI Act GPAI obligations live 2026-08-02; legacy models comply by 2027-08-02 <span class="tag tag-reported">reported</span></td><td>Design phase; re-check 2027-08-02</td><td>Five locational decisions documented per workload (Ch 7 flow)</td></tr>
+<tr><td>6</td><td>Multi-stack optionality</td><td>Custom silicon diversification (Ironwood $12/chip-hr; Trainium3; d-Matrix production) <span class="tag tag-reported">reported</span></td><td>Ongoing</td><td>Can one workload run on two stacks with &lt;20% performance delta? <span class="tag tag-estimate">estimate</span> threshold</td></tr>
+<tr><td>7</td><td>Utilization / TCO discipline</td><td>Guidance-to-actuals capex gap; efficiency gains falling faster than list prices</td><td>Quarterly re-baseline</td><td>Cost-per-verified-task trend, not cost-per-GPU-hour (App E calculator)</td></tr>
+<tr><td>8</td><td>Supplier financing awareness</td><td>~$1T market-value erase referenced in Fortune coverage <span class="tag tag-reported">reported</span>; neocloud debt exposure (Ch 23)</td><td>Continuous</td><td>Debt/revenue and contracted-revenue coverage of your suppliers</td></tr>
+</table>
+
+<h3>Vendor priorities</h3>
+<p>Vendor priorities below are analytical judgments (<span class="tag tag-estimate">estimate</span>) derived from verified 2026 moves; they are this book's reading of strategy, not vendor statements. The pattern across all ten: <strong>everyone is racing the same two clocks</strong> — power availability for their buyers, and evidence credibility for themselves. NVIDIA defends the scale-up domain while the Rubin roadmap absorbs reported spec-cut scrutiny; AMD converts headline GW into shipped racks; the clouds set inference price floors; the neoclouds survive concentration.</p>
+<p>For Oracle, CoreWeave, and Lambda specifically, no company-verified facts were gathered in this research pass; their rows are marked as inference from market position and should be treated as hypotheses to test (Ch 26's job-posting intelligence is the right follow-up). The dependency chain diagram after the tables shows how vendor priorities chain into buyer priorities — a vendor missing its priority propagates downstream.</p>
+<span class="figure-label">Ch 9 / Vendor priority tables (NVIDIA / AMD / Intel / Arm / AWS / Google / Microsoft / Oracle / CoreWeave / Lambda)</span>
+<table>
+<caption>Vendor, top priority (this book's reading), evidence anchor, main risk, first test — all strategy reads are <span class="tag tag-estimate">estimate</span> unless anchored to <span class="tag tag-reported">reported</span> facts</caption>
+<tr><th>Vendor</th><th>Top priority</th><th>Evidence anchor</th><th>Main risk</th><th>First test</th></tr>
+<tr><td>NVIDIA</td><td>Defend scale-up dominance through Rubin ramp; restore roadmap credibility</td><td>Vera Rubin NVL144 volume production 2026; reported spec cuts (HBM4 pin 11.7→9.6 Gbps; Rubin CPX slippage) <span class="tag tag-reported">reported</span>/<span class="tag tag-unverified">unverified</span></td><td>Buyer power bills → dual-sourcing (Meta pattern)</td><td>Delivered MFU at customer sites vs roadmap</td></tr>
+<tr><td>AMD</td><td>Convert GW headlines into shipped racks and standing fleets</td><td>Helios MI455X shipping end Q3 2026; OpenAI 6GW, Meta 6GW, Anthropic ≤2GW <span class="tag tag-reported">reported</span></td><td>Order book thinner than headlines <span class="tag tag-unverified">unverified</span>; software depth vs CUDA</td><td>Shipped-volume disclosure + third-party rack benchmarks</td></tr>
+<tr><td>Intel</td><td>Win the CPU sandbox/host rack; make offload engines (QAT/IAA/DSA/AMX) the data-movement default</td><td>Xeon 6+ Clearwater Forest class in Design E analysis <span class="tag tag-estimate">estimate</span></td><td>Arm density advantage; accelerator mindshare</td><td>Sockets shipped into agent fleets (Ch 15 Design E)</td></tr>
+<tr><td>Arm</td><td>Be in every sandbox host (Neoverse IP: Vera CPU, Graviton-class, licensees)</td><td>Vera CPU 88-core <span class="tag tag-reported">reported</span>; Design C/D/E use Arm-class hosts</td><td>Software gravity of x86/CUDA</td><td>Arm-hosted share of agent racks</td></tr>
+<tr><td>AWS</td><td>Price-floor inference with Trainium3 while keeping NVIDIA elasticity credible</td><td>Trainium3: 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS <span class="tag tag-reported">reported</span></td><td>Custom-silicon utilization risk; customer portability expectations</td><td>Managed price-per-token trend vs Ironwood's $12/chip-hr anchor</td></tr>
+<tr><td>Google</td><td>Set the inference price floor; scale Ironwood pods</td><td>Ironwood $12/chip-hr on-demand; pods to 9,216 chips <span class="tag tag-reported">reported</span></td><td>Ecosystem lock-in backlash; capacity for external demand</td><td>External tenant growth on TPU vs GPU SKUs</td></tr>
+<tr><td>Microsoft</td><td>Close the facilities gap that cut its capex guidance</td><td>~$170B guidance cut on third-party DC delays <span class="tag tag-reported">reported</span>; OpenAI multi-vendor compute</td><td>Queue position behind peers; OpenAI concentration</td><td>DC delivery dates vs guidance; realized capex</td></tr>
+<tr><td>Oracle</td><td><span class="tag tag-estimate">estimate</span> (no verified facts this pass): sovereign/regulated-workload niche + OCI GPU capacity</td><td>None gathered — hypothesis row</td><td>Capacity financing; competition from hyperscalers</td><td>Named regulated deployments (watch Ch 26 signals)</td></tr>
+<tr><td>CoreWeave</td><td><span class="tag tag-estimate">estimate</span> (hypothesis): contracted-revenue coverage + queue position; survive concentration</td><td>None gathered — hypothesis row (Ch 23 bust-exposure table is the framework)</td><td>Debt-funded buildout; customer concentration</td><td>Debt/revenue; contracted backlog duration</td></tr>
+<tr><td>Lambda</td><td><span class="tag tag-estimate">estimate</span> (hypothesis): enterprise/GPU-cloud hybrid positioning; avoid neocloud price war</td><td>None gathered — hypothesis row</td><td>Same financing exposure as neocloud peers</td><td>Enterprise contract wins; utilization disclosures</td></tr>
+</table>
+
+<h3>Dependency chain</h3>
+<p>Vendor and buyer priorities are not independent lists; they chain. Power priority (buyer #1) depends on facility builders and grid operators; memory priority (buyer #2) depends on the HBM trio's allocation decisions; benchmark priority (buyer #3) depends on vendors shipping honest scores; controls priority (buyer #4) depends on platform vendors exposing mandate primitives. The chain diagram below shows the propagation; a failure at any node degrades everything downstream of it, which is why Ch 28 (devil's advocate) and Ch 29 (red team) exist.</p>
+<span class="figure-label">Ch 9 / Dependency chain (vendor priority → buyer constraint propagation)</span>
+<pre class="mermaid" aria-label="Dependency chain from vendor priorities to buyer constraints">
+flowchart TD
+  P[Power / grid queue<br/>ERCOT ~420-474 GW requested] --> R[Rack availability]
+  M[HBM4 allocation<br/>Samsung/Micron/SK hynix] --> R
+  R --> B1[Buyer priority 1-2: power + memory]
+  B1 --> S[Scale-up fabric / serving density]
+  S --> B3[Buyer priority 3: benchmark your own board]
+  B3 --> A[Agent admission: mandates, audit]
+  A --> B4[Buyer priority 4: enforceable controls]
+  B4 --> TCO[Buyer priority 7: TCO discipline]
+  F[Supplier financing<br/>guidance vs actuals gap] -.->|stress| R
+  F -.->|stress| TCO
+  C[Compliance: AI Act 2026-08-02] -.->|gates| A
+</pre>
+<p class="small" style="color:var(--muted)">Schematic; dashed edges are stress/dependency links, solid edges are capacity propagation. Mermaid renders client-side via CDN.</p>
+
+<span class="figure-label">Ch 9 / Vendor strategies infographic (interactive chip / cloud / neocloud cards with sequenced priorities)</span>
+<div class="cards">
+  <div class="card" data-detail="Chip vendors sequenced: NVIDIA (defend fabric → prove Rubin → dual-source accommodation), AMD (ship Helios → disclose volumes → software depth), Intel (win sandbox host → offload engines), Arm (ubiquity in every host)."><h4>Chip vendors <span class="tag tag-estimate">estimate</span></h4><div class="small">Sequenced priorities: NVIDIA → AMD → Intel → Arm. Tests per vendor in the table above.</div></div>
+  <div class="card" data-detail="Cloud vendors: Google sets price floor ($12/chip-hr), AWS matches with Trainium3 elasticity, Microsoft closes facilities gap (guidance cut on DC delays), Oracle hypothesis row (sovereign niche)."><h4>Cloud vendors <span class="tag tag-estimate">estimate</span></h4><div class="small">Price-floor competition benefits buyers; watch realized capex, not guidance.</div></div>
+  <div class="card" data-detail="Neoclouds: CoreWeave/Lambda hypothesis rows — contracted-revenue coverage and queue position are survival metrics; debt/revenue exposure tracked in Ch 23 bust-exposure table."><h4>Neoclouds <span class="tag tag-unverified">unverified</span></h4><div class="small">No company-verified facts this pass; treated as hypotheses to test.</div></div>
+  <div class="card" data-detail="Cross-cutting: every vendor is racing two clocks — power availability for buyers, evidence credibility for themselves. The buyer who benchmarks first sets the acceptance bar."><h4>Two clocks <span class="tag tag-estimate">estimate</span></h4><div class="small">Power + credibility. Buyers hold one clock (theirs); vendors hold both.</div></div>
+</div>
+
+<div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 9">
+<span class="figure-label">Ch 9 / Key takeaways</span>
+<ul>
+<li><strong>Priority order is a constraint chain, not a preference list.</strong> Power → memory → benchmarks → controls → TCO; a missing link upstream degrades everything downstream (dependency diagram above).</li>
+<li><strong>Vendor priorities in this book are reads, not statements.</strong> Rows for Oracle/CoreWeave/Lambda are explicitly hypothesis-grade <span class="tag tag-unverified">unverified</span>; test them via Ch 26 job-posting intelligence before treating them as fact.</li>
+<li><strong>The buyer's cheapest leverage is sequencing.</strong> Lock power and memory allocations first (they move in years), benchmark second (it moves in weeks), and let vendor price-floor competition (Ironwood $12/chip-hr <span class="tag tag-reported">reported</span>) work for you.</li>
+</ul>
+</div>
