@@ -143,11 +143,44 @@ required for this report's claims cannot be replaced by a sibling link.
     - `Ch 8 / Named enterprise customers table`: Cloud, customer, reported outcome.
 
 #### Ch 9. Buyer and vendor priorities in order
-- **Subheadings**: Buyer priorities; vendor-specific priorities; dependency chain.
+- **Subheadings**: Buyer priorities; vendor-specific priorities; dependency chain; optimization targets.
+- **Required analysis — what each solution optimizes for.** Identify which points / objectives every
+  relevant hardware, rack, infrastructure, cloud, software, runtime, kernel, memory + networking,
+  sandboxing, orchestration, serving, training, inference, agentic-workflow, managed-service, and
+  repo-mentioned solution optimizes for; include source-present + vendor-claimed + inferred +
+  measured + unchecked variants, competing solutions + versions + baselines + target customers +
+  conditions. Cover at least **density** (compute + accelerator + memory + sandbox + session +
+  agent + token + KV + rack density; FLOPS/rack + tokens/s/rack; tokens/s/W + tokens/s/$;
+  FLOPS/W + FLOPS/$; GB/rack; rack footprint + concurrent work + kW/rack); **performance**
+  (latency + TTFT + TPOT + inter-token + p50 + p95 + p99 + throughput + requests/s + tokens/s +
+  scaling + goodput + utilization + kernel speed + model accuracy + quality + reliability + context
+  + responsiveness); **cost** (CAPEX + OPEX + TCO + acquisition + power + cooling + idle +
+  utilization + licensing + staff + lock-in + total deployment; cost/token + request + agent +
+  session + hour + rack + GPU + watt + GB + model + inference + training); **scale**
+  (accelerators + racks + cluster + memory +
+  network + storage + power + cooling + facilities + concurrent users + agents + sessions + tenants
+  + model + context + batch + fan-out + requests + checkpointing + multi-region + multi-cloud +
+  elasticity + reliability + availability + operations); **energy efficiency + power + thermal +
+  memory capacity + memory bandwidth + interconnect + network + latency + real-time + reliability
+  + availability + resilience + security + sandbox isolation + safety + privacy + compliance +
+  data residency + auditability + observability + reproducibility + portability + interoperability
+  + flexibility + scheduling + utilization + customization + programmability + developer velocity +
+  time-to-market + operational simplicity + ease of use + ecosystem + openness + vendor lock-in +
+  control + autonomy + quality + correctness + determinism**. Match solution + claim + what it
+  trades off + what it does **not** optimize + non-goals + constraints + sacrifices + second-order
+  effects; distinguish explicitly stated + implicit + inferred + unverified + `reported`, `estimate`,
+  `unverified`, checked + not checked + source + revision + date + accuracy + confidence + workload
+  + hardware + software + version + precision + batch + concurrency + context + model + token shape
+  + latency + throughput + utilization + power + cost basis + deployment + metric + target +
+  baseline + verification + limitations; treat vendor claims as claims to test, not conclusions;
+  don't invent numbers + sources + benchmarks + results + objectives + priorities + supplier
+  preferences. Cross-reference canonical `aihw`, `hwaccel`, `tensorverify`, `applications`, `llm`,
+  `agentic-ecosystem`, `disruptive` + other repo findings rather than duplicating.
   - Artifacts:
     - `Ch 9 / Buyer priority table`: Priority, why now, when, test of success.
     - `Ch 9 / Vendor priority tables`: Intel/AMD/Nvidia/Arm/AWS/Google/Microsoft/Oracle/CoreWeave/Lambda or equivalent major-player priority tables.
     - `Ch 9 / Vendor strategies infographic`: Interactive chip/cloud/neocloud cards with sequenced priorities, measured tests, dated actions.
+    - `Ch 9 / Optimization-targets table`: Solution + type + source + version + optimization targets + density + performance + cost + scale + other objectives + trade-offs + non-goals + sacrifices + conditions + target workload + metrics + baseline + evidence + `reported` / `estimate` / `unverified` + source-derived + inferred + verified + checked + not checked + limitations; sortable + filterable + hover / click + source details + compare across backends + racks + clouds + vendors + software + solution classes; don't conflate claimed + measured + inferred + unchecked + scenario + estimate + shipping + planned + unverified.
 
 ### Part III: Physics and rack design
 #### Ch 10. First principles: what limits an agentic datacenter
