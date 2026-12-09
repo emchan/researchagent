@@ -1,0 +1,7 @@
+project: flash-attention
+repo_dir: /mnt/f/git-repos/flash-attention
+head: 373c36b34670919c3b0a2bcfe1e866aca4b7a4b7
+branch: main
+remote: https://github.com/Dao-AILab/flash-attention
+last_commit: 373c36b34670919c3b0a2bcfe1e866aca4b7a4b7 | Zixin Huang | Mon Nov 30 12:25:57 2026 -0800 | [FA2] GQA decode: run the split-KV kernel for head dim <= 128 (4–49 % less decode kernel time on A100/H100/B200) (#3211)
+checked_date: 2026-12-09

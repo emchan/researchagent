@@ -1,0 +1,4 @@
+
+[stderr]
+./megatron/core/dist_checkpointing/utils.py:416: SyntaxWarning: 'return' in a 'finally' block
+  return

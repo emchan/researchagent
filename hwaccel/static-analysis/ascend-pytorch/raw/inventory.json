@@ -1,0 +1,160 @@
+{
+ "project": "ascend-pytorch",
+ "repo_dir": "/mnt/f/git-repos/ascend-pytorch",
+ "head": "4e0f0de25b51cf67a29feeb80d18918a7088440b",
+ "by_ext": {
+  "(none)": {
+   "files": 23,
+   "bytes": 75062
+  },
+  ".aarch64": {
+   "files": 4,
+   "bytes": 10401
+  },
+  ".asc": {
+   "files": 2,
+   "bytes": 6577
+  },
+  ".cc": {
+   "files": 106,
+   "bytes": 1389594
+  },
+  ".cfg": {
+   "files": 1,
+   "bytes": 107
+  },
+  ".cmake": {
+   "files": 12,
+   "bytes": 32456
+  },
+  ".cpp": {
+   "files": 504,
+   "bytes": 3856693
+  },
+  ".csv": {
+   "files": 2,
+   "bytes": 1570
+  },
+  ".expect": {
+   "files": 2,
+   "bytes": 290
+  },
+  ".gif": {
+   "files": 6,
+   "bytes": 2793
+  },
+  ".h": {
+   "files": 674,
+   "bytes": 2186758
+  },
+  ".hpp": {
+   "files": 14,
+   "bytes": 127016
+  },
+  ".in": {
+   "files": 1,
+   "bytes": 1079
+  },
+  ".inc": {
+   "files": 1,
+   "bytes": 4142
+  },
+  ".ini": {
+   "files": 3,
+   "bytes": 8233
+  },
+  ".json": {
+   "files": 18,
+   "bytes": 13120832
+  },
+  ".jsonl": {
+   "files": 1,
+   "bytes": 498686
+  },
+  ".license": {
+   "files": 1,
+   "bytes": 5262
+  },
+  ".list": {
+   "files": 1,
+   "bytes": 2910
+  },
+  ".md": {
+   "files": 1448,
+   "bytes": 32653572
+  },
+  ".patch": {
+   "files": 1,
+   "bytes": 973
+  },
+  ".png": {
+   "files": 149,
+   "bytes": 26133291
+  },
+  ".pth": {
+   "files": 1,
+   "bytes": 257424
+  },
+  ".py": {
+   "files": 3270,
+   "bytes": 32095419
+  },
+  ".sh": {
+   "files": 29,
+   "bytes": 57341
+  },
+  ".svg": {
+   "files": 3,
+   "bytes": 1048449
+  },
+  ".toml": {
+   "files": 3,
+   "bytes": 75297
+  },
+  ".txt": {
+   "files": 108,
+   "bytes": 107861
+  },
+  ".x86_64": {
+   "files": 4,
+   "bytes": 11581
+  },
+  ".yaml": {
+   "files": 1,
+   "bytes": 3089
+  },
+  ".yml": {
+   "files": 54,
+   "bytes": 286490
+  }
+ },
+ "total_files": 6447,
+ "total_bytes": 114061248,
+ "big_files": [
+  ".gitcode/config/disabled_testcases.json",
+  "docs/en/figures/meaning_field_3.png",
+  "test/unsupported_test_cases/.pytorch-disabled-tests-2.10.json",
+  "test/unsupported_test_cases/.pytorch-disabled-tests-2.11.json",
+  "test/unsupported_test_cases/.pytorch-disabled-tests.json"
+ ],
+ "top_dirs": {
+  "test": 2562,
+  "docs": 1483,
+  "torch_npu": 1070,
+  "fxrt": 891,
+  "tools": 69,
+  ".gitcode": 63,
+  "benchmarks": 62,
+  "third_party": 61,
+  "(root)": 40,
+  "examples": 34,
+  "torchnpugen": 33,
+  "ci": 20,
+  ".ci": 16,
+  "figures": 15,
+  ".github": 12,
+  "docker": 10,
+  "cmake": 5,
+  ".devcontainer": 1
+ }
+}

@@ -1,0 +1,1330 @@
+{
+ "project": "tensorflow",
+ "repo_dir": "/mnt/f/git-repos/tensorflow",
+ "head": "9ba2fdcec7c9962ef4937b6ff5ecd360ffa13ecf",
+ "by_ext": {
+  "(none)": {
+   "files": 1668,
+   "bytes": 13769601
+  },
+  ".0": {
+   "files": 1,
+   "bytes": 3118
+  },
+  ".04-manylinux2010": {
+   "files": 2,
+   "bytes": 5424
+  },
+  ".04-manylinux2014": {
+   "files": 1,
+   "bytes": 1842
+  },
+  ".04-manylinux2014-multipython": {
+   "files": 8,
+   "bytes": 22084
+  },
+  ".1": {
+   "files": 1,
+   "bytes": 3205
+  },
+  ".2": {
+   "files": 1,
+   "bytes": 3209
+  },
+  ".a": {
+   "files": 5,
+   "bytes": 892
+  },
+  ".aaa": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aab": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aac": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aad": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aae": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aaf": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aag": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aah": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aai": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aaj": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aak": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aal": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aam": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aan": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aao": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aap": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aaq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aar": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aas": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aat": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aau": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aav": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aaw": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aax": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aay": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aaz": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aba": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abc": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abd": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abe": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abf": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abg": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abh": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abi": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abj": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abk": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abl": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abm": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abn": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abo": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abp": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abr": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abs": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abt": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abu": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abv": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abw": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abx": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aby": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".abz": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aca": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acc": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acd": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ace": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acf": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acg": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ach": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aci": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acj": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ack": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acl": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acm": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acn": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aco": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acp": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acr": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acs": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".act": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acu": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acv": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acw": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acx": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acy": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".acz": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ada": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adc": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".add": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ade": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adf": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adg": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adh": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adi": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adj": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adk": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adl": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adm": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adn": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ado": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adp": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adr": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ads": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adt": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adu": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adv": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adw": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adx": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ady": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".adz": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aea": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aeb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aec": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aed": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aee": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aef": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aeg": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aeh": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aei": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aej": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aek": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ael": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aem": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aen": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aeo": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aep": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aeq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aer": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aes": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aet": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aeu": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aev": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aew": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aex": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aey": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aez": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afa": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afc": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afd": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afe": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aff": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afg": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afh": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afi": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afj": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afk": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afl": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afm": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afn": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afo": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afp": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afr": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afs": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aft": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afu": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afv": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afw": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afx": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afy": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".afz": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aga": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agc": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agd": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".age": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agf": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agg": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agh": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agi": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agj": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agk": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agl": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agm": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agn": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ago": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agp": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agq": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agr": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ags": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agt": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agu": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agv": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agw": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agx": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agy": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".agz": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".aha": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ahb": {
+   "files": 1,
+   "bytes": 100000
+  },
+  ".ahc": {
+   "files": 1,
+   "bytes": 60674
+  },
+  ".android": {
+   "files": 1,
+   "bytes": 2886
+  },
+  ".apple": {
+   "files": 5,
+   "bytes": 27174
+  },
+  ".arm64": {
+   "files": 1,
+   "bytes": 1407
+  },
+  ".bashrc": {
+   "files": 1,
+   "bytes": 988
+  },
+  ".bat": {
+   "files": 8,
+   "bytes": 19384
+  },
+  ".bats": {
+   "files": 5,
+   "bytes": 38355
+  },
+  ".bazel": {
+   "files": 106,
+   "bytes": 95802
+  },
+  ".bazelrc": {
+   "files": 17,
+   "bytes": 69974
+  },
+  ".bc": {
+   "files": 4,
+   "bytes": 7700
+  },
+  ".bin": {
+   "files": 103,
+   "bytes": 1281473
+  },
+  ".bmp": {
+   "files": 9,
+   "bytes": 950722
+  },
+  ".build": {
+   "files": 136,
+   "bytes": 404381
+  },
+  ".bytes": {
+   "files": 2,
+   "bytes": 6705
+  },
+  ".bzl": {
+   "files": 386,
+   "bytes": 2363618
+  },
+  ".c": {
+   "files": 30,
+   "bytes": 87338
+  },
+  ".cc": {
+   "files": 11208,
+   "bytes": 161012567
+  },
+  ".cff": {
+   "files": 1,
+   "bytes": 3618
+  },
+  ".cfg": {
+   "files": 4,
+   "bytes": 6613
+  },
+  ".clif": {
+   "files": 3,
+   "bytes": 2878
+  },
+  ".cmake": {
+   "files": 43,
+   "bytes": 83587
+  },
+  ".cmd": {
+   "files": 1,
+   "bytes": 782
+  },
+  ".cpb": {
+   "files": 8,
+   "bytes": 180556
+  },
+  ".cpp": {
+   "files": 16,
+   "bytes": 222713
+  },
+  ".cpu": {
+   "files": 3,
+   "bytes": 4263
+  },
+  ".cpu-py36": {
+   "files": 1,
+   "bytes": 1746
+  },
+  ".css": {
+   "files": 3,
+   "bytes": 15446
+  },
+  ".csv": {
+   "files": 3,
+   "bytes": 5247
+  },
+  ".cuda-clang": {
+   "files": 1,
+   "bytes": 1686
+  },
+  ".custom_op_gpu": {
+   "files": 1,
+   "bytes": 1351
+  },
+  ".custom_op_ubuntu_16": {
+   "files": 1,
+   "bytes": 3024
+  },
+  ".data-00000-of-00001": {
+   "files": 26,
+   "bytes": 4369066
+  },
+  ".data-00000-of-00002": {
+   "files": 1,
+   "bytes": 120
+  },
+  ".data-00001-of-00002": {
+   "files": 1,
+   "bytes": 4
+  },
+  ".debug": {
+   "files": 7,
+   "bytes": 9144
+  },
+  ".def": {
+   "files": 7,
+   "bytes": 113025
+  },
+  ".devel-mkl": {
+   "files": 1,
+   "bytes": 4264
+  },
+  ".dict": {
+   "files": 3,
+   "bytes": 1211
+  },
+  ".diff": {
+   "files": 4,
+   "bytes": 4018
+  },
+  ".dockerfile": {
+   "files": 1,
+   "bytes": 2159
+  },
+  ".dot": {
+   "files": 2,
+   "bytes": 36
+  },
+  ".fbs": {
+   "files": 25,
+   "bytes": 235087
+  },
+  ".files": {
+   "files": 2,
+   "bytes": 22996
+  },
+  ".flags": {
+   "files": 2,
+   "bytes": 331
+  },
+  ".gif": {
+   "files": 15,
+   "bytes": 5837738
+  },
+  ".go": {
+   "files": 41,
+   "bytes": 2176921
+  },
+  ".golden": {
+   "files": 2,
+   "bytes": 9994
+  },
+  ".golden_summary": {
+   "files": 3,
+   "bytes": 6742
+  },
+  ".gpu": {
+   "files": 1,
+   "bytes": 2220
+  },
+  ".gradle": {
+   "files": 9,
+   "bytes": 12657
+  },
+  ".gwsq": {
+   "files": 1,
+   "bytes": 127
+  },
+  ".gz": {
+   "files": 4,
+   "bytes": 201487
+  },
+  ".h": {
+   "files": 6724,
+   "bytes": 37649215
+  },
+  ".hlo": {
+   "files": 590,
+   "bytes": 109419530
+  },
+  ".html": {
+   "files": 238,
+   "bytes": 7695658
+  },
+  ".in": {
+   "files": 6,
+   "bytes": 5109
+  },
+  ".inc": {
+   "files": 19,
+   "bytes": 118804
+  },
+  ".index": {
+   "files": 27,
+   "bytes": 8832
+  },
+  ".ini": {
+   "files": 2,
+   "bytes": 1631
+  },
+  ".ipynb": {
+   "files": 34,
+   "bytes": 832881
+  },
+  ".jar": {
+   "files": 2,
+   "bytes": 107272
+  },
+  ".java": {
+   "files": 179,
+   "bytes": 1207568
+  },
+  ".jenkinsfile": {
+   "files": 9,
+   "bytes": 29943
+  },
+  ".jpeg": {
+   "files": 20,
+   "bytes": 172876
+  },
+  ".jpg": {
+   "files": 35,
+   "bytes": 2444070
+  },
+  ".js": {
+   "files": 2,
+   "bytes": 249178
+  },
+  ".json": {
+   "files": 31,
+   "bytes": 62062
+  },
+  ".jxl": {
+   "files": 6,
+   "bytes": 102538
+  },
+  ".key": {
+   "files": 6,
+   "bytes": 1446
+  },
+  ".lds": {
+   "files": 29,
+   "bytes": 6512
+  },
+  ".lite": {
+   "files": 1,
+   "bytes": 636
+  },
+  ".ll": {
+   "files": 11,
+   "bytes": 32064
+  },
+  ".m": {
+   "files": 21,
+   "bytes": 71253
+  },
+  ".md": {
+   "files": 1258,
+   "bytes": 6374955
+  },
+  ".meta": {
+   "files": 2,
+   "bytes": 12801
+  },
+  ".micro": {
+   "files": 1,
+   "bytes": 1900
+  },
+  ".mlir": {
+   "files": 1558,
+   "bytes": 18314969
+  },
+  ".mm": {
+   "files": 61,
+   "bytes": 380816
+  },
+  ".o": {
+   "files": 10,
+   "bytes": 133
+  },
+  ".patch": {
+   "files": 161,
+   "bytes": 851291
+  },
+  ".pb": {
+   "files": 47,
+   "bytes": 7188526
+  },
+  ".pbtxt": {
+   "files": 8629,
+   "bytes": 166568352
+  },
+  ".pbxproj": {
+   "files": 5,
+   "bytes": 88240
+  },
+  ".pdll": {
+   "files": 2,
+   "bytes": 2905
+  },
+  ".pem": {
+   "files": 8,
+   "bytes": 5201
+  },
+  ".pi": {
+   "files": 1,
+   "bytes": 1606
+  },
+  ".pl": {
+   "files": 2,
+   "bytes": 7536
+  },
+  ".plist": {
+   "files": 8,
+   "bytes": 9396
+  },
+  ".png": {
+   "files": 170,
+   "bytes": 20982089
+  },
+  ".podspec": {
+   "files": 4,
+   "bytes": 8712
+  },
+  ".ppc64le": {
+   "files": 2,
+   "bytes": 3137
+  },
+  ".processor": {
+   "files": 1,
+   "bytes": 43
+  },
+  ".properties": {
+   "files": 4,
+   "bytes": 1920
+  },
+  ".proto": {
+   "files": 364,
+   "bytes": 1434456
+  },
+  ".proto_prev": {
+   "files": 1,
+   "bytes": 46378
+  },
+  ".ps1": {
+   "files": 1,
+   "bytes": 2350
+  },
+  ".py": {
+   "files": 3233,
+   "bytes": 48688638
+  },
+  ".py3": {
+   "files": 1,
+   "bytes": 2361
+  },
+  ".pyi": {
+   "files": 111,
+   "bytes": 209369
+  },
+  ".pyx": {
+   "files": 1,
+   "bytes": 5280
+  },
+  ".rocm": {
+   "files": 1,
+   "bytes": 5066
+  },
+  ".security": {
+   "files": 1,
+   "bytes": 1329
+  },
+  ".sh": {
+   "files": 241,
+   "bytes": 679403
+  },
+  ".snippet": {
+   "files": 1,
+   "bytes": 58
+  },
+  ".stablehlo": {
+   "files": 1,
+   "bytes": 734
+  },
+  ".stats": {
+   "files": 1,
+   "bytes": 88
+  },
+  ".storyboard": {
+   "files": 5,
+   "bytes": 22625
+  },
+  ".svg": {
+   "files": 23,
+   "bytes": 3284760
+  },
+  ".swift": {
+   "files": 18,
+   "bytes": 81677
+  },
+  ".symbols": {
+   "files": 13,
+   "bytes": 107898
+  },
+  ".system": {
+   "files": 2,
+   "bytes": 676
+  },
+  ".td": {
+   "files": 177,
+   "bytes": 2898281
+  },
+  ".template": {
+   "files": 5,
+   "bytes": 11673
+  },
+  ".textproto": {
+   "files": 22,
+   "bytes": 12825769
+  },
+  ".tfl": {
+   "files": 1,
+   "bytes": 347928
+  },
+  ".tflite": {
+   "files": 1,
+   "bytes": 652
+  },
+  ".tmpl": {
+   "files": 107,
+   "bytes": 524737
+  },
+  ".tpl": {
+   "files": 76,
+   "bytes": 566174
+  },
+  ".tulsiconf": {
+   "files": 4,
+   "bytes": 994
+  },
+  ".tulsigen": {
+   "files": 4,
+   "bytes": 3865
+  },
+  ".txt": {
+   "files": 106,
+   "bytes": 1296420
+  },
+  ".txtpb": {
+   "files": 41,
+   "bytes": 6150376
+  },
+  ".wav": {
+   "files": 1,
+   "bytes": 91784
+  },
+  ".webp": {
+   "files": 4,
+   "bytes": 35198
+  },
+  ".xcprivacy": {
+   "files": 6,
+   "bytes": 3360
+  },
+  ".xcworkspacedata": {
+   "files": 1,
+   "bytes": 729
+  },
+  ".xib": {
+   "files": 1,
+   "bytes": 3571
+  },
+  ".xml": {
+   "files": 55,
+   "bytes": 71425
+  },
+  ".yaml": {
+   "files": 19,
+   "bytes": 219903
+  },
+  ".yml": {
+   "files": 48,
+   "bytes": 137093
+  }
+ },
+ "total_files": 38765,
+ "total_bytes": 672970064,
+ "big_files": [
+  "tensorflow/core/grappler/costs/graph_properties_testdata/large_graph.pbtxt.html",
+  "third_party/xla/xla/backends/cpu/benchmarks/hlo/gemma2_2b_keras_jax.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/hlo/gemma3_1b_flax_call.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/hlo/gemma3_1b_flax_sample_loop.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/hlo/jax.b380427514.dynamic.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/hlo/jax.b380427514.regular.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/hlo/stable_diffusion_tf_bf16_bs1.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/huge_hlo/gemma3_4b_text_keras_jax_batch1_in8_out100.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/huge_hlo/gemma4_2b_bf16.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/huge_hlo/gemma4_4b_text_keras_jax_bf16.hlo",
+  "third_party/xla/xla/backends/cpu/benchmarks/huge_hlo/mistral_7b_en_keras_jax_bf16.hlo",
+  "third_party/xla/xla/backends/gpu/cost_model/default_collective_perf_table.txtpb",
+  "third_party/xla/xla/tests/data/cudnn_reproducer.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_llama31_8b_bf16_1x8.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_llama31_8b_bf16_2x8.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_llama31_8b_fp8_1x8.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_llama31_8b_fp8_2x8.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_mixtral_8x7b_bf16_1x8.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_mixtral_8x7b_bf16_2x8.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/hlo_torax_iterhybrid_predictor_corrector_f64.hlo",
+  "third_party/xla/xla/tools/benchmarks/hlo/nv_maxtext_deepseek_1n4g_jit_train_step_before_optimization.hlo"
+ ],
+ "top_dirs": {
+  "tensorflow": 27160,
+  "third_party": 11460,
+  "ci": 75,
+  "(root)": 32,
+  ".github": 27,
+  "pr_review_agent": 9,
+  ".gemini": 1,
+  "tools": 1
+ }
+}

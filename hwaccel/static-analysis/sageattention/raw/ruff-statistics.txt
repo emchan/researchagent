@@ -1,0 +1,22 @@
+37	I001   	[*] unsorted-imports
+27	F401   	[-] unused-import
+19	UP045  	[*] non-pep604-annotation-optional
+14	PLC0208	[*] iteration-over-set
+ 9	UP035  	[-] deprecated-import
+ 8	F541   	[*] f-string-missing-placeholders
+ 7	UP006  	[*] non-pep585-annotation
+ 4	E722   	[ ] bare-except
+ 3	BLE001 	[ ] blind-except
+ 3	UP034  	[*] extraneous-parentheses
+ 3	RUF059 	[ ] unused-unpacked-variable
+ 1	SIM101 	[ ] duplicate-isinstance-call
+ 1	UP032  	[*] f-string
+ 1	RUF013 	[ ] implicit-optional
+ 1	PLW1508	[ ] invalid-envvar-default
+ 1	RUF012 	[ ] mutable-class-default
+ 1	SIM115 	[ ] open-file-with-context-handler
+ 1	F811   	[*] redefined-while-unused
+ 1	C419   	[ ] unnecessary-comprehension-in-call
+ 1	C417   	[ ] unnecessary-map
+Found 143 errors.
+[*] 111 fixable with `--fix` (7 unsafe fixes available with `--fix --unsafe-fixes`).

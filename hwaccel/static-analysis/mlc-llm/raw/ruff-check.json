@@ -1,0 +1,107 @@
+[
+  {
+    "cell": null,
+    "code": "RUF100",
+    "end_location": {
+      "column": 127,
+      "row": 23
+    },
+    "filename": "/mnt/f/git-repos/mlc-llm/python/mlc_llm/op/triton.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 127,
+            "row": 23
+          },
+          "location": {
+            "column": 115,
+            "row": 23
+          }
+        }
+      ],
+      "message": "Remove unused `noqa` directive"
+    },
+    "location": {
+      "column": 115,
+      "row": 23
+    },
+    "message": "Unused `noqa` directive (unused: `E501`)",
+    "name": "unused-noqa",
+    "noqa_row": 23,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-noqa"
+  },
+  {
+    "cell": null,
+    "code": "RUF100",
+    "end_location": {
+      "column": 127,
+      "row": 114
+    },
+    "filename": "/mnt/f/git-repos/mlc-llm/python/mlc_llm/op/triton.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 127,
+            "row": 114
+          },
+          "location": {
+            "column": 115,
+            "row": 114
+          }
+        }
+      ],
+      "message": "Remove unused `noqa` directive"
+    },
+    "location": {
+      "column": 115,
+      "row": 114
+    },
+    "message": "Unused `noqa` directive (unused: `E501`)",
+    "name": "unused-noqa",
+    "noqa_row": 114,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-noqa"
+  },
+  {
+    "cell": null,
+    "code": "RUF036",
+    "end_location": {
+      "column": 43,
+      "row": 241
+    },
+    "filename": "/mnt/f/git-repos/mlc-llm/python/mlc_llm/protocol/openai_api_protocol.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "Union[Dict[str, Any], None]",
+          "end_location": {
+            "column": 43,
+            "row": 241
+          },
+          "location": {
+            "column": 16,
+            "row": 241
+          }
+        }
+      ],
+      "message": "Move `None` to the end of the type union"
+    },
+    "location": {
+      "column": 16,
+      "row": 241
+    },
+    "message": "`None` not at the end of the type union.",
+    "name": "none-not-at-end-of-union",
+    "noqa_row": 241,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-not-at-end-of-union"
+  }
+]

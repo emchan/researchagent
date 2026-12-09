@@ -1,0 +1,30 @@
+
+[stderr]
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:54: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  m = int(x) is 3
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:55: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  n = int(x) is 2
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:78: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  m = a is 3
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:79: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  n = a is 2
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:100: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  m = a is 1
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:101: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  n = a is 2
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:119: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  m = int(x) is not 3
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:120: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  n = int(x) is not 2
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:143: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  m = a is not 3
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:144: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  n = a is not 2
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:165: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  m = a is not 1
+./tests/st/compiler/fallback/test_graph_fallback_runtime_is_isnot.py:166: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  n = a is not 2
+./tests/ut/python/test_log.py:92: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  pattern = "\[WARNING\] ME\(.*[0-9]:.*[0-9]\,.*[a-zA-Z0-9]\):.* " \
+./tests/ut/python/test_log.py:93: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  "\[.*:.*[0-9]\] test log message warning"

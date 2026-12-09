@@ -1,0 +1,6 @@
+megatron/bridge/models/__init__.py: error: Source file found twice under different module names: "megatron.bridge.models" and "bridge.models"
+megatron/bridge/models/__init__.py: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules for more info
+megatron/bridge/models/__init__.py: note: Common resolutions include:
+megatron/bridge/models/__init__.py: note:     a) adding `__init__.py` somewhere,
+megatron/bridge/models/__init__.py: note:     b) using `--explicit-package-bases` or adjusting `MYPYPATH`
+Found 1 error in 1 file (errors prevented further checking)

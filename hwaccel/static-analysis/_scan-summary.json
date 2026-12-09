@@ -1,0 +1,66 @@
+{
+ "pytorch": {
+  "head": "80de7d1100e5d566c62be25bc8ccaf92ca9a32f4",
+  "commands": 11
+ },
+ "transformers": {
+  "head": "6e8080971c92aad57e61a62c4e684f7d7d3ab27f",
+  "commands": 11
+ },
+ "diffusers": {
+  "head": "04b62f96b5654d5410ffd243da81e6ea3965b757",
+  "commands": 11
+ },
+ "deepspeed": {
+  "head": "c5423193a52109a8d12dd506f37a140688d19679",
+  "commands": 11
+ },
+ "jax": {
+  "head": "64c594abe8fb850dbfe9349607585cc3fd0141fc",
+  "commands": 11
+ },
+ "tensorflow": {
+  "head": "9ba2fdcec7c9962ef4937b6ff5ecd360ffa13ecf",
+  "commands": 11
+ },
+ "tgi": {
+  "head": "b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed",
+  "commands": 11
+ },
+ "mlc-llm": {
+  "head": "ca6274826acda36fc87c9f40218a8819318ff6bb",
+  "commands": 11
+ },
+ "mindspore": {
+  "head": "16873579685a1662f10ebd1df068bf512f211869",
+  "commands": 11
+ },
+ "openvino": {
+  "head": "06bc815e5a4d6b17abe436b2539b84ccc5ec3595",
+  "commands": 11
+ },
+ "sglang": {
+  "head": "be59d5659e8fbdea5bca75b4235db90dd409cf30",
+  "commands": 11
+ },
+ "vllm": {
+  "head": "811325430da023b4b18761a04c99ad9f9353db7f",
+  "commands": 11
+ },
+ "ascend-pytorch": {
+  "head": "4e0f0de25b51cf67a29feeb80d18918a7088440b",
+  "commands": 11
+ },
+ "megatron-lm": {
+  "head": "7f4f86c2d878cd7abb72f9de4350a07b039af803",
+  "commands": 11
+ },
+ "flash-attention": {
+  "head": "373c36b34670919c3b0a2bcfe1e866aca4b7a4b7",
+  "commands": 11
+ },
+ "sageattention": {
+  "head": "cd00653e84f8ad2e456c71d8ce1a915b13a960f3",
+  "commands": 11
+ }
+}

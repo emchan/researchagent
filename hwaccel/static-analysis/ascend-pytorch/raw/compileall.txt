@@ -1,0 +1,16 @@
+*** Error compiling './torchnpugen/templates/custom_ops.py'...
+  File "./torchnpugen/templates/custom_ops.py", line 6
+    ${custom_ops}
+    ^
+SyntaxError: invalid syntax
+
+*** Error compiling './torchnpugen/templates/npu_testing_utils.py'...
+  File "./torchnpugen/templates/npu_testing_utils.py", line 12
+    skip_list = {${skip_detail}}
+                 ^
+SyntaxError: invalid syntax
+
+
+[stderr]
+./torch_npu/optim/npu_fused_rmsprop.py:16: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  learning rate is thus :math:`\alpha/(\sqrt{v} + \epsilon)` where :math:`\alpha`

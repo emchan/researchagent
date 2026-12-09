@@ -1,0 +1,79 @@
+1544	UP045   	[*] non-pep604-annotation-optional
+1174	UP006   	[*] non-pep585-annotation
+ 369	UP035   	[-] deprecated-import
+ 284	I001    	[*] unsorted-imports
+ 107	RUF012  	[ ] mutable-class-default
+ 103	UP007   	[-] non-pep604-annotation-union
+ 103	C419    	[ ] unnecessary-comprehension-in-call
+  87	BLE001  	[ ] blind-except
+  69	RUF059  	[ ] unused-unpacked-variable
+  65	UP009   	[*] utf8-encoding-declaration
+  32	RUF013  	[ ] implicit-optional
+  23	SIM102  	[ ] collapsible-if
+  22	RUF010  	[*] explicit-f-string-type-conversion
+  22	SIM118  	[-] in-dict-keys
+  22	PLR0402 	[*] manual-from-import
+  17	PLW0602 	[ ] global-variable-not-assigned
+  16	UP032   	[*] f-string
+  15	TRY004  	[ ] type-check-without-type-error
+  14	PLW1508 	[ ] invalid-envvar-default
+  14	UP008   	[*] super-call-with-parameters
+  12	ASYNC210	[ ] blocking-http-call-in-async-function
+  12	TRY002  	[ ] raise-vanilla-class
+  12	S110    	[ ] try-except-pass
+  11	RUF046  	[ ] unnecessary-cast-to-int
+  10	B020    	[ ] loop-variable-overrides-iterator
+   9	RUF022  	[*] unsorted-dunder-all
+   8	B006    	[ ] mutable-argument-default
+   8	PLW1510 	[ ] subprocess-run-without-check
+   6	SIM117  	[*] multiple-with-statements
+   6	FURB192 	[ ] sorted-min-max
+   6	B005    	[ ] strip-with-multi-characters
+   6	C413    	[*] unnecessary-call-around-sorted
+   6	C414    	[ ] unnecessary-double-cast-or-process
+   6	RUF100  	[*] unused-noqa
+   6	TRY201  	[ ] verbose-raise
+   5	PIE790  	[*] unnecessary-placeholder
+   5	TRY401  	[ ] verbose-log-message
+   4	PLC0206 	[ ] dict-index-missing-items
+   4	SIM101  	[ ] duplicate-isinstance-call
+   4	PYI016  	[*] duplicate-union-member
+   4	SIM114  	[*] if-with-same-arms
+   4	LOG002  	[ ] invalid-get-logger-argument
+   4	SIM201  	[ ] negate-equal-op
+   4	UP037   	[*] quoted-annotation
+   4	PLW0127 	[ ] self-assigning-variable
+   4	C401    	[ ] unnecessary-generator-set
+   3	ASYNC251	[ ] blocking-sleep-in-async-function
+   3	SIM210  	[ ] if-expr-with-true-false
+   3	ISC004  	[ ] implicit-string-concatenation-in-collection-literal
+   3	RUF015  	[ ] unnecessary-iterable-allocation-for-first-element
+   3	PIE808  	[*] unnecessary-range-start
+   3	PLW0133 	[ ] useless-exception-statement
+   2	ASYNC230	[ ] blocking-open-call-in-async-function
+   2	PLR2044 	[*] empty-comment
+   2	SIM113  	[ ] enumerate-for-loop
+   2	SIM222  	[ ] expr-or-true
+   2	UP034   	[*] extraneous-parentheses
+   2	B023    	[ ] function-uses-loop-variable
+   2	RUF200  	[ ] invalid-pyproject-toml
+   2	PERF402 	[ ] manual-list-copy
+   2	PIE810  	[ ] multiple-starts-ends-with
+   2	SIM103  	[ ] needless-bool
+   2	PLR1722 	[ ] sys-exit-alias
+   2	C408    	[ ] unnecessary-collection-call
+   2	C403    	[ ] unnecessary-list-comprehension-set
+   2	C405    	[ ] unnecessary-literal-set
+   1	UP017   	[*] datetime-timezone-utc
+   1	D419    	[ ] empty-docstring
+   1	S102    	[ ] exec-builtin
+   1	PLW0604 	[ ] global-at-module-level
+   1	PLR1730 	[*] if-stmt-min-max
+   1	PERF102 	[ ] incorrect-dict-iterator
+   1	SIM115  	[ ] open-file-with-context-handler
+   1	PLR1704 	[ ] redefined-argument-from-local
+   1	PYI041  	[*] redundant-numeric-union
+   1	UP022   	[ ] replace-stdout-stderr
+   1	B018    	[ ] useless-expression
+Found 4329 errors.
+[*] 3319 fixable with `--fix` (308 unsafe fixes available with `--fix --unsafe-fixes`).

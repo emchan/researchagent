@@ -1,0 +1,300 @@
+{
+ "project": "openvino",
+ "repo_dir": "/mnt/f/git-repos/openvino",
+ "head": "06bc815e5a4d6b17abe436b2539b84ccc5ec3595",
+ "by_ext": {
+  "(none)": {
+   "files": 109,
+   "bytes": 416722
+  },
+  ".bat": {
+   "files": 2,
+   "bytes": 7836
+  },
+  ".bin": {
+   "files": 26,
+   "bytes": 3451505
+  },
+  ".blob": {
+   "files": 9,
+   "bytes": 956417
+  },
+  ".c": {
+   "files": 14,
+   "bytes": 61280
+  },
+  ".cc": {
+   "files": 12,
+   "bytes": 17464
+  },
+  ".cfg": {
+   "files": 2,
+   "bytes": 3560
+  },
+  ".cjs": {
+   "files": 1,
+   "bytes": 41001
+  },
+  ".cl": {
+   "files": 356,
+   "bytes": 3744917
+  },
+  ".cm": {
+   "files": 15,
+   "bytes": 233270
+  },
+  ".cmake": {
+   "files": 194,
+   "bytes": 1470316
+  },
+  ".conf": {
+   "files": 1,
+   "bytes": 373
+  },
+  ".config": {
+   "files": 1,
+   "bytes": 118631
+  },
+  ".cpp": {
+   "files": 8346,
+   "bytes": 95239288
+  },
+  ".cs": {
+   "files": 1,
+   "bytes": 761
+  },
+  ".css": {
+   "files": 18,
+   "bytes": 202233
+  },
+  ".csv": {
+   "files": 15,
+   "bytes": 878635
+  },
+  ".data": {
+   "files": 10,
+   "bytes": 26696
+  },
+  ".def": {
+   "files": 1,
+   "bytes": 3222
+  },
+  ".fbs": {
+   "files": 1,
+   "bytes": 43564
+  },
+  ".frozen": {
+   "files": 1,
+   "bytes": 128
+  },
+  ".gif": {
+   "files": 13,
+   "bytes": 1706
+  },
+  ".h": {
+   "files": 795,
+   "bytes": 3563620
+  },
+  ".hpp": {
+   "files": 4315,
+   "bytes": 14872476
+  },
+  ".html": {
+   "files": 27,
+   "bytes": 1736592
+  },
+  ".ico": {
+   "files": 2,
+   "bytes": 2300
+  },
+  ".in": {
+   "files": 17,
+   "bytes": 36884
+  },
+  ".inc": {
+   "files": 1,
+   "bytes": 16999
+  },
+  ".ini": {
+   "files": 5,
+   "bytes": 2846
+  },
+  ".inl": {
+   "files": 1,
+   "bytes": 21605
+  },
+  ".jpg": {
+   "files": 2,
+   "bytes": 261
+  },
+  ".js": {
+   "files": 79,
+   "bytes": 9119069
+  },
+  ".json": {
+   "files": 61,
+   "bytes": 10091492
+  },
+  ".labels": {
+   "files": 1,
+   "bytes": 19
+  },
+  ".lock": {
+   "files": 1,
+   "bytes": 2326
+  },
+  ".lst": {
+   "files": 7,
+   "bytes": 1216838
+  },
+  ".manifest": {
+   "files": 4,
+   "bytes": 18151
+  },
+  ".map": {
+   "files": 1,
+   "bytes": 1494794
+  },
+  ".md": {
+   "files": 432,
+   "bytes": 2666634
+  },
+  ".natvis": {
+   "files": 1,
+   "bytes": 1307
+  },
+  ".nnb": {
+   "files": 7,
+   "bytes": 1996232
+  },
+  ".npy": {
+   "files": 54,
+   "bytes": 89672
+  },
+  ".npz": {
+   "files": 155,
+   "bytes": 48873315
+  },
+  ".onnx": {
+   "files": 9,
+   "bytes": 1129
+  },
+  ".patch": {
+   "files": 6,
+   "bytes": 8836
+  },
+  ".pb": {
+   "files": 1,
+   "bytes": 19
+  },
+  ".pbtxt": {
+   "files": 47,
+   "bytes": 1561800
+  },
+  ".pdf": {
+   "files": 4,
+   "bytes": 524
+  },
+  ".png": {
+   "files": 57,
+   "bytes": 542464
+  },
+  ".proto": {
+   "files": 38,
+   "bytes": 177851
+  },
+  ".prototxt": {
+   "files": 1297,
+   "bytes": 2972067
+  },
+  ".ps1": {
+   "files": 3,
+   "bytes": 13073
+  },
+  ".py": {
+   "files": 1677,
+   "bytes": 9170873
+  },
+  ".pyi": {
+   "files": 113,
+   "bytes": 900730
+  },
+  ".rst": {
+   "files": 555,
+   "bytes": 3189052
+  },
+  ".sh": {
+   "files": 7,
+   "bytes": 41388
+  },
+  ".skip": {
+   "files": 1,
+   "bytes": 37443
+  },
+  ".style": {
+   "files": 1,
+   "bytes": 4041
+  },
+  ".supp": {
+   "files": 2,
+   "bytes": 665
+  },
+  ".svg": {
+   "files": 87,
+   "bytes": 7589371
+  },
+  ".toml": {
+   "files": 3,
+   "bytes": 3589
+  },
+  ".ts": {
+   "files": 2,
+   "bytes": 28506
+  },
+  ".txt": {
+   "files": 330,
+   "bytes": 879510
+  },
+  ".webp": {
+   "files": 1,
+   "bytes": 36252438
+  },
+  ".xlsx": {
+   "files": 1,
+   "bytes": 130
+  },
+  ".xml": {
+   "files": 39,
+   "bytes": 127088
+  },
+  ".yml": {
+   "files": 130,
+   "bytes": 1891459
+  }
+ },
+ "total_files": 19527,
+ "total_bytes": 268137003,
+ "big_files": [
+  "docs/articles_en/physical-ai/assets/inference_rerun.webp",
+  "docs/articles_en/physical-ai/assets/physicalai.svg",
+  "src/frontends/gguf/tests/test_data/lfm2_speech.npz",
+  "src/frontends/gguf/tests/test_data/lfm3_media_omni.npz",
+  "src/frontends/gguf/tests/test_data/mmproj_accuracy/lfm3_speech.npz",
+  "src/frontends/gguf/tests/test_data/mmproj_accuracy/qwen3tts_gen.npz",
+  "src/plugins/intel_gpu/src/kernel_selector/cache/cache.json"
+ ],
+ "top_dirs": {
+  "src": 16476,
+  "tests": 1087,
+  "docs": 1018,
+  ".github": 395,
+  "tools": 169,
+  "samples": 151,
+  "cmake": 120,
+  "thirdparty": 40,
+  ".claude": 38,
+  "(root)": 20,
+  "scripts": 7,
+  "licensing": 6
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "project": "mlc-llm",
+ "repo_dir": "/mnt/f/git-repos/mlc-llm",
+ "head": "ca6274826acda36fc87c9f40218a8819318ff6bb",
+ "by_ext": {
+  "(none)": {
+   "files": 18,
+   "bytes": 31151
+  },
+  ".bat": {
+   "files": 4,
+   "bytes": 6616
+  },
+  ".cc": {
+   "files": 45,
+   "bytes": 771736
+  },
+  ".cmake": {
+   "files": 1,
+   "bytes": 2181
+  },
+  ".entitlements": {
+   "files": 2,
+   "bytes": 694
+  },
+  ".example": {
+   "files": 1,
+   "bytes": 65
+  },
+  ".gif": {
+   "files": 3,
+   "bytes": 8067463
+  },
+  ".gradle": {
+   "files": 7,
+   "bytes": 7082
+  },
+  ".groovy": {
+   "files": 1,
+   "bytes": 8769
+  },
+  ".h": {
+   "files": 43,
+   "bytes": 212670
+  },
+  ".html": {
+   "files": 2,
+   "bytes": 2421
+  },
+  ".jar": {
+   "files": 2,
+   "bytes": 118406
+  },
+  ".java": {
+   "files": 1,
+   "bytes": 3012
+  },
+  ".js": {
+   "files": 2,
+   "bytes": 3887
+  },
+  ".json": {
+   "files": 20,
+   "bytes": 52273
+  },
+  ".kt": {
+   "files": 14,
+   "bytes": 87638
+  },
+  ".md": {
+   "files": 22,
+   "bytes": 15216
+  },
+  ".mm": {
+   "files": 1,
+   "bytes": 3909
+  },
+  ".pbxproj": {
+   "files": 2,
+   "bytes": 49708
+  },
+  ".plist": {
+   "files": 3,
+   "bytes": 669
+  },
+  ".png": {
+   "files": 10,
+   "bytes": 2518201
+  },
+  ".pro": {
+   "files": 2,
+   "bytes": 1502
+  },
+  ".properties": {
+   "files": 4,
+   "bytes": 3178
+  },
+  ".py": {
+   "files": 444,
+   "bytes": 2980272
+  },
+  ".resolved": {
+   "files": 1,
+   "bytes": 943
+  },
+  ".rst": {
+   "files": 26,
+   "bytes": 248633
+  },
+  ".scss": {
+   "files": 1,
+   "bytes": 5494
+  },
+  ".sh": {
+   "files": 11,
+   "bytes": 13970
+  },
+  ".svg": {
+   "files": 10,
+   "bytes": 8150465
+  },
+  ".swift": {
+   "files": 18,
+   "bytes": 76263
+  },
+  ".toml": {
+   "files": 1,
+   "bytes": 4122
+  },
+  ".ts": {
+   "files": 1,
+   "bytes": 2352
+  },
+  ".txt": {
+   "files": 6,
+   "bytes": 57675
+  },
+  ".xcscheme": {
+   "files": 1,
+   "bytes": 3008
+  },
+  ".xcsettings": {
+   "files": 1,
+   "bytes": 181
+  },
+  ".xcworkspacedata": {
+   "files": 2,
+   "bytes": 270
+  },
+  ".xml": {
+   "files": 17,
+   "bytes": 19504
+  },
+  ".yaml": {
+   "files": 6,
+   "bytes": 5259
+  },
+  ".yml": {
+   "files": 3,
+   "bytes": 1733
+  }
+ },
+ "total_files": 759,
+ "total_bytes": 23538591,
+ "big_files": [
+  "docs/_static/img/project-structure.svg",
+  "site/assets/gif/ios-demo.gif"
+ ],
+ "top_dirs": {
+  "python": 355,
+  "tests": 87,
+  "cpp": 83,
+  "android": 67,
+  "ios": 49,
+  "docs": 38,
+  "site": 23,
+  "examples": 14,
+  "(root)": 12,
+  ".github": 12,
+  "ci": 8,
+  "scripts": 5,
+  "web": 4,
+  "cmake": 2
+ }
+}

@@ -1,0 +1,422 @@
+638	S101   	[ ] assert
+148	FURB110	[-] if-exp-instead-of-or-operator
+ 77	RUF100 	[*] unused-noqa
+ 56	UP042  	[ ] replace-str-enum
+ 54	UP006  	[*] non-pep585-annotation
+ 26	FURB171	[ ] single-item-membership-test
+ 24	PYI034 	[ ] non-self-return-type
+ 20	FURB167	[*] regex-flag-alias
+ 16	G004   	[ ] logging-f-string
+ 15	E731   	[ ] lambda-assignment
+ 12	UP035  	[-] deprecated-import
+ 11	W293   	[*] blank-line-with-whitespace
+ 10	F401   	[-] unused-import
+  7	F841   	[ ] unused-variable
+  6	UP045  	[*] non-pep604-annotation-optional
+  6	W291   	[*] trailing-whitespace
+  6	RSE102 	[-] unnecessary-paren-on-raise-exception
+  5	UP007  	[*] non-pep604-annotation-union
+  5	FURB192	[ ] sorted-min-max
+  5	TC003  	[ ] typing-only-standard-library-import
+  5	C420   	[*] unnecessary-dict-comprehension-for-iterable
+  4	SIM910 	[*] dict-get-with-none-default
+  4	LOG004 	[ ] log-exception-outside-except-handler
+  4	PIE790 	[*] unnecessary-placeholder
+  3	S324   	[ ] hashlib-insecure-hash-function
+  3	PLE2515	[*] invalid-character-zero-width-space
+  3	PYI061 	[ ] redundant-none-literal
+  2	B011   	[ ] assert-false
+  2	PLE2502	[ ] bidirectional-unicode
+  2	PGH004 	[ ] blanket-noqa
+  2	F541   	[*] f-string-missing-placeholders
+  2	FURB136	[*] if-expr-min-max
+  2	SIM118 	[-] in-dict-keys
+  2	PLE0604	[ ] invalid-all-object
+  2	PLE0304	[ ] invalid-bool-return-type
+  2	UP033  	[*] lru-cache-with-maxsize-none
+  2	E701   	[ ] multiple-statements-on-one-line-colon
+  2	SIM905 	[*] split-static-string
+  2	TC002  	[ ] typing-only-third-party-import
+  2	C416   	[ ] unnecessary-comprehension
+  2	PLR1736	[*] unnecessary-list-index-lookup
+  1	PIE794 	[ ] duplicate-class-field-definition
+  1	SIM222 	[ ] expr-or-true
+  1	B021   	[ ] f-string-docstring
+  1	RUF013 	[ ] implicit-optional
+  1	G003   	[ ] logging-string-concat
+  1	PERF402	[ ] manual-list-copy
+  1	E702   	[ ] multiple-statements-on-one-line-semicolon
+  1	PLW3301	[ ] nested-min-max
+  1	RUF017 	[ ] quadratic-list-summation
+  1	B904   	[ ] raise-without-from-inside-except
+  1	FURB129	[*] readlines-in-for
+  1	F811   	[ ] redefined-while-unused
+  1	UP008  	[*] super-call-with-parameters
+  1	TC001  	[ ] typing-only-first-party-import
+  1	B002   	[ ] unary-prefix-increment-decrement
+  1	RUF015 	[ ] unnecessary-iterable-allocation-for-first-element
+Found 1217 errors.
+[*] 365 fixable with `--fix` (166 unsafe fixes available with `--fix --unsafe-fixes`).
+
+[stderr]
+warning: Invalid `# noqa` directive on test/distributed/test_symmetric_memory.py:4076: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/distributed/test_symmetric_memory.py:4080: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_aot_inductor_custom_ops.py:148: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_aot_inductor_custom_ops.py:174: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/_test_compiler_bisector_run_helper.py:51: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_recompile_ux.py:607: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_activation_checkpointing.py:1703: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_activation_offloading.py:117: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_activation_offloading.py:457: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_after_aot.py:85: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_after_aot.py:849: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:74: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1311: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1332: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1354: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1385: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1407: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1455: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1477: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1494: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1513: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:1560: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:2178: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:2309: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd.py:2493: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:363: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:409: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:943: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:998: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:1837: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:1976: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:2041: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:2201: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:2469: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:2476: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:2536: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:3118: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:3138: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:3174: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:3210: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:3222: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_autograd_cache.py:5337: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_callback.py:97: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamic_spec.py:708: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamic_spec.py:2088: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:635: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:713: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:790: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:807: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:828: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:844: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:861: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:876: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:901: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_dynamo_decompositions.py:922: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:47: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:78: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:126: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:222: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:327: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:365: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:390: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:433: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:434: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_compiler_bisector.py:466: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:95: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:7985: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:8758: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:9027: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:9768: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:10775: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_repros.py:10794: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:35: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:49: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:58: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:68: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:84: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:96: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:108: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:118: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:127: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:142: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:155: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:169: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:178: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:221: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:255: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:394: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_complex.py:403: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:247: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:254: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:1231: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:1268: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:1274: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:2319: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:2339: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:2395: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10352: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10523: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10538: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10559: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10568: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10653: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10684: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10715: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10754: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10790: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10814: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:10839: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_aot_compile.py:11183: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/fuzzer.py:237: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/fuzzer.py:244: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_exc.py:431: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_exc.py:492: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_exc.py:831: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_backends.py:527: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_backends.py:562: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_backends.py:894: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:999: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:1011: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:2505: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:3051: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:3257: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:3276: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:3296: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:4015: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_streams.py:4192: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_debug_utils.py:1271: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_structured_trace.py:375: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_structured_trace.py:1147: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_structured_trace.py:1192: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_structured_trace.py:1226: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_decorators.py:2334: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_decorators.py:3096: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_subclasses.py:1127: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:5355: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:5364: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:5378: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:5386: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:5401: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:5821: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_functions.py:7702: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:218: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:239: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:246: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:258: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:270: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:278: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:286: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:296: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:314: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:335: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:355: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:377: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:403: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:425: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:440: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:471: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:486: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:508: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:521: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:548: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:562: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:578: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:600: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_fx_graph_runnable.py:633: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_unspec.py:1029: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_unspec.py:1504: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_unspec.py:1550: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_unspec.py:1584: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_user_defined_object.py:868: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:248: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:500: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1263: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1295: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1305: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1323: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1336: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1355: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1386: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1404: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1416: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_utils.py:1429: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_guard_serialization.py:3635: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_guard_serialization.py:3641: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_wrap_inductor_compiled_regions.py:1177: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_wrap_inductor_compiled_regions.py:1426: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_wrap_inductor_compiled_regions.py:1430: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/functorch/test_aotdispatch.py:11652: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_higher_order_ops.py:6371: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_higher_order_ops.py:6375: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_higher_order_ops.py:6407: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_higher_order_ops.py:6412: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_hooks.py:1267: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_hooks.py:1272: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_hooks.py:1300: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_hooks.py:1304: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:192: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:1384: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:1401: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:1415: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:1545: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:1609: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_logging.py:1628: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_custom_lowering.py:47: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_custom_lowering.py:55: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1031: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1047: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1074: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1083: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1639: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1644: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1670: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1677: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1733: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1762: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:1772: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2420: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2421: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2429: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2430: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2454: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2460: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2477: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2486: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2558: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2565: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2586: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2609: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2631: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2637: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2659: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_package.py:2738: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_precompile_context.py:37: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_precompile_context.py:53: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_precompile_context.py:83: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_misc.py:2154: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_misc.py:12853: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_misc.py:19888: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_misc.py:20698: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_misc.py:20718: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:269: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:286: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:301: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:318: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:328: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:350: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:364: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:376: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:391: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:408: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:422: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:494: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:528: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:557: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:572: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:588: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:606: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:618: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:645: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:712: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:716: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:720: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:724: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:728: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:787: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:806: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:839: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/dynamo/test_modes.py:860: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/fx/test_dce_pass.py:394: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/fx/test_dce_pass.py:438: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_impls.py:2460: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:326: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:376: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:413: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:422: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:432: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:440: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:471: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:480: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:488: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:500: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:508: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:532: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:539: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:547: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:555: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:1273: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:1289: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:2171: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:2225: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:2262: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:2794: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:3150: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:3220: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:3479: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:3519: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:4170: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:4207: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:4302: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:4525: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/fake_tensor.py:4550: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/functional_tensor.py:676: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/functional_tensor.py:686: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_subclasses/meta_utils.py:2344: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/lowering.py:229: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/lowering.py:847: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/graph_tree_backend.py:130: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/graph_tree_backend.py:295: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/ao/quantization/observer.py:5: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/regional_aoti.py:527: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/runtime/benchmarking.py:620: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/runtime/benchmarking.py:827: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/scheduler.py:3900: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/scheduler.py:13630: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/codecache.py:1288: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/codecache.py:1291: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/codecache.py:1638: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/cpp_extensions/open_registration_extension/torch_openreg/torch_openreg/openreg/meta.py:5: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/custom_operator/test_inplace_tag.py:15: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/custom_operator/test_inplace_tag.py:36: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/custom_operator/test_out_variant.py:16: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/custom_operator/test_out_variant.py:53: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:15: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:174: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:186: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:196: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:209: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:220: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:271: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:293: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:308: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:359: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_symm_mem_registry.py:399: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/codegen/halide.py:80: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_dynamo/exc.py:831: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_dynamo/exc.py:833: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_dynamo/exc.py:835: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/inductor/test_torchinductor.py:248: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_dynamo/guards.py:5468: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/cudagraph_trees.py:2290: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/_inductor/codegen/triton.py:949: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/nn/modules/module.py:943: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/nn/modules/module.py:974: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_autograd_fallback.py:49: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch/nested/_internal/nested_tensor.py:22: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/nn/attention/test_cudnn.py:126: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_fx_passes.py:1089: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_custom_ops.py:172: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_opaque_obj_v2.py:470: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_schema_check.py:40: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_schema_check.py:45: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_schema_check.py:50: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:402: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:453: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:475: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:517: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:667: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:671: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:683: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on test/test_python_dispatch.py:689: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).

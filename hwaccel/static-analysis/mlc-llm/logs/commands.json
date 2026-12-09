@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.6,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.4,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 0.3,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 600,
+  "exit_code": 0,
+  "duration_s": 0.3,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 8.7,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 16.8,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 2.2,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=96"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=2 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/mlc-llm android/MLCChat/bundle_weight.py android/MLCEngineExample/bundle_weight.py android/mlc4j/prepare_libs.py cmake/gen_cmake_config.py docs/conf.py examples/python/microserving/custom_router.py examples/python/sample_mlc_engine.py examples/rest/python/sample_client.py examples/rest/python/sample_langchain.py examples/rest/python/sample_openai.py python/mlc_llm/__init__.py python/mlc_llm/__main__.py python/mlc_llm/base.py python/mlc_llm/bench/__init__.py python/mlc_llm/bench/__main__.py python/mlc_llm/bench/api_endpoint.py python/mlc_llm/bench/dataset.py python/mlc_llm/bench/evaluation/gsm8k.py python/mlc_llm/bench/evaluation/mmlu.py python/mlc_llm/bench/request_processor.py python/mlc_llm/bench/request_record.py python/mlc_llm/cli/__init__.py python/mlc_llm/cli/calibrate.py python/mlc_llm/cli/chat.py python/mlc_llm/cli/check_device.py python/mlc_llm/cli/compile.py python/mlc_llm/cli/convert_weight.py python/mlc_llm/cli/delivery.py python/mlc_llm/cli/disco_remote_socket_session.py python/mlc_llm/cli/gen_config.py python/mlc_llm/cli/lib_delivery.py python/mlc_llm/cli/model_metadata.py python/mlc_llm/cli/package.py python/mlc_llm/cli/router.py python/mlc_llm/cli/serve.py python/mlc_llm/cli/worker.py python/mlc_llm/compiler_pass/__init__.py python/mlc_llm/compiler_pass/attach_cuda_graph_alloc_init_func.py python/mlc_llm/compiler_pass/attach_embedding_allocator.py python/mlc_llm/compiler_pass/attach_logit_processor.py python/mlc_llm/compiler_pass/attach_sampler.py python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py python/mlc_llm/compiler_pass/attach_support_info.py python/mlc_llm/compiler_pass/blas_dispatch.py python/mlc_llm/compiler_pass/clean_up_tir_attrs.py python/mlc_llm/compiler_pass/dispatch_kv_cache_creation.py python/mlc_llm/compiler_pass/dispatch_triton_kernel.py python/mlc_llm/compiler_pass/estimate_memory_usage.py python/mlc_llm/compiler_pass/fuse_add_norm.py python/mlc_llm/compiler_pass/fuse_dequantize_matmul_ewise.py python/mlc_llm/compiler_pass/fuse_dequantize_take.py python/mlc_llm/compiler_pass/fuse_dequantize_transpose.py python/mlc_llm/compiler_pass/fuse_ft_dequantize_matmul_epilogue.py python/mlc_llm/compiler_pass/fuse_transpose_matmul.py python/mlc_llm/compiler_pass/lift_global_buffer_alloc.py python/mlc_llm/compiler_pass/low_batch_specialization.py python/mlc_llm/compiler_pass/pipeline.py python/mlc_llm/compiler_pass/pipeline_parallel_rewrite.py python/mlc_llm/compiler_pass/scatter_tuple_get_item.py python/mlc_llm/contrib/__init__.py python/mlc_llm/contrib/embeddings/__init__.py python/mlc_llm/contrib/embeddings/embeddings.py python/mlc_llm/contrib/embeddings/openai.py python/mlc_llm/conversation_template/__init__.py python/mlc_llm/conversation_template/cohere.py python/mlc_llm/conversation_template/deepseek.py python/mlc_llm/conversation_template/dolly.py python/mlc_llm/conversation_template/gemma.py python/mlc_llm/conversation_template/glm.py python/mlc_llm/conversation_template/gorilla.py python/mlc_llm/conversation_template/gpt.py python/mlc_llm/conversation_template/hermes.py python/mlc_llm/conversation_template/lfm2.py python/mlc_llm/conversation_template/lfm3.py python/mlc_llm/conversation_template/llama.py python/mlc_llm/conversation_template/llava.py python/mlc_llm/conversation_template/llm_jp.py python/mlc_llm/conversation_template/minicpm5.py python/mlc_llm/conversation_template/ministral3.py python/mlc_llm/conversation_template/ministral3_reasoning.py python/mlc_llm/conversation_template/mistral.py python/mlc_llm/conversation_template/nemotron.py python/mlc_llm/conversation_template/oasst.py python/mlc_llm/conversation_template/olmo.py python/mlc_llm/conversation_template/olmo2.py python/mlc_llm/conversation_template/orion.py python/mlc_llm/conversation_template/phi.py python/mlc_llm/conversation_template/qwen2.py python/mlc_llm/conversation_template/qwen3.py python/mlc_llm/conversation_template/qwen3_5.py python/mlc_llm/conversation_template/qwen3_6.py python/mlc_llm/conversation_template/qwen3_8.py python/mlc_llm/conversation_template/redpajama.py python/mlc_llm/conversation_template/registry.py python/mlc_llm/conversation_template/rwkv.py python/mlc_llm/conversation_template/smollm3.py python/mlc_llm/conversation_template/stablelm.py python/mlc_llm/conversation_template/tinyllama.py python/mlc_llm/conversation_template/wizardlm.py python/mlc_llm/interface/__init__.py python/mlc_llm/interface/calibrate.py python/mlc_llm/interface/chat.py python/mlc_llm/interface/compile.py python/mlc_llm/interface/compiler_flags.py python/mlc_llm/interface/convert_weight.py python/mlc_llm/interface/gen_config.py python/mlc_llm/interface/help.py python/mlc_llm/interface/jit.py python/mlc_llm/interface/package.py python/mlc_llm/interface/router.py python/mlc_llm/interface/serve.py python/mlc_llm/json_ffi/__init__.py python/mlc_llm/json_ffi/engine.py python/mlc_llm/libinfo.py python/mlc_llm/loader/__init__.py python/mlc_llm/loader/huggingface_loader.py python/mlc_llm/loader/loader.py python/mlc_llm/loader/mapping.py version.py",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 0.2,
+  "status": "exit=2"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/mlc-llm python/mlc_llm/__init__.py version.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/mlc-llm",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 4.6,
+  "status": "exit=1"
+ }
+]

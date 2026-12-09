@@ -1,0 +1,150 @@
+3268	F401   	[-] unused-import
+2667	C408   	[ ] unnecessary-collection-call
+1736	I001   	[*] unsorted-imports
+ 775	RUF012 	[ ] mutable-class-default
+ 669	UP032  	[-] f-string
+ 495	UP045  	[-] non-pep604-annotation-optional
+ 421	LOG015 	[ ] root-logger-call
+ 300	EXE005 	[ ] shebang-not-first-line
+ 280	UP009  	[*] utf8-encoding-declaration
+ 160	BLE001 	[ ] blind-except
+ 147	F841   	[-] unused-variable
+ 136	SIM118 	[-] in-dict-keys
+ 118	UP007  	[-] non-pep604-annotation-union
+  95	TRY002 	[ ] raise-vanilla-class
+  93	PYI044 	[*] future-annotations-in-stub
+  77	RUF015 	[ ] unnecessary-iterable-allocation-for-first-element
+  73	F821   	[ ] undefined-name
+  66	RUF059 	[ ] unused-unpacked-variable
+  64	F541   	[*] f-string-missing-placeholders
+  60	UP031  	[ ] printf-string-formatting
+  59	E722   	[ ] bare-except
+  59	B006   	[ ] mutable-argument-default
+  56	UP008  	[*] super-call-with-parameters
+  48	RUF013 	[ ] implicit-optional
+  47	SIM102 	[ ] collapsible-if
+  46	B023   	[ ] function-uses-loop-variable
+  45	S110   	[ ] try-except-pass
+  44	F811   	[-] redefined-while-unused
+  40	PLR0402	[*] manual-from-import
+  36	PLW1510	[ ] subprocess-run-without-check
+  34	UP037  	[*] quoted-annotation
+  33	PLR1722	[ ] sys-exit-alias
+  33	RUF100 	[*] unused-noqa
+  30	W605   	[*] invalid-escape-sequence
+  28	F404   	[ ] late-future-import
+  27	RUF010 	[*] explicit-f-string-type-conversion
+  24	SIM401 	[ ] if-else-block-instead-of-dict-get
+  24	TRY004 	[ ] type-check-without-type-error
+  22	PERF102	[ ] incorrect-dict-iterator
+  22	PYI041 	[*] redundant-numeric-union
+  22	PIE790 	[*] unnecessary-placeholder
+  17	B010   	[*] set-attr-with-constant
+  17	PIE808 	[*] unnecessary-range-start
+  16	PLC0206	[ ] dict-index-missing-items
+  15	SIM115 	[ ] open-file-with-context-handler
+  15	UP039  	[*] unnecessary-class-parentheses
+  14	UP030  	[ ] format-literals
+  14	SIM210 	[ ] if-expr-with-true-false
+  14	SIM103 	[ ] needless-bool
+  14	UP006  	[*] non-pep585-annotation
+  13	UP034  	[*] extraneous-parentheses
+  13	PIE804 	[*] unnecessary-dict-kwargs
+  13	UP004  	[*] useless-object-inheritance
+  12	C419   	[ ] unnecessary-comprehension-in-call
+  11	PERF402	[ ] manual-list-copy
+  11	UP018  	[*] native-literals
+  11	C409   	[ ] unnecessary-literal-within-tuple-call
+  10	DTZ003 	[ ] call-datetime-utcnow
+  10	PLR2044	[*] empty-comment
+  10	B016   	[ ] raise-literal
+   9	UP017  	[*] datetime-timezone-utc
+   9	B009   	[*] get-attr-with-constant
+   9	FURB129	[*] readlines-in-for
+   9	FLY002 	[ ] static-join-to-f-string
+   9	C402   	[ ] unnecessary-generator-dict
+   9	PLR1711	[*] useless-return
+   8	SIM101 	[ ] duplicate-isinstance-call
+   8	SIM114 	[*] if-with-same-arms
+   8	RUF019 	[*] unnecessary-key-check
+   8	TRY201 	[ ] verbose-raise
+   7	UP035  	[-] deprecated-import
+   7	PIE810 	[ ] multiple-starts-ends-with
+   7	C400   	[ ] unnecessary-generator-list
+   7	C401   	[ ] unnecessary-generator-set
+   7	C403   	[ ] unnecessary-list-comprehension-set
+   6	N999   	[ ] invalid-module-name
+   6	SIM117 	[-] multiple-with-statements
+   6	SIM201 	[ ] negate-equal-op
+   6	C417   	[ ] unnecessary-map
+   5	RUF051 	[*] if-key-in-dict-del
+   5	PT014  	[ ] pytest-duplicate-parametrize-test-cases
+   5	FURB188	[*] slice-to-remove-prefix-or-suffix
+   5	UP010  	[*] unnecessary-future-import
+   4	PYI036 	[ ] bad-exit-annotation
+   4	FURB122	[*] for-loop-writes
+   4	FURB162	[ ] fromisoformat-replace-z
+   4	PLW0602	[ ] global-variable-not-assigned
+   4	ISC004 	[ ] implicit-string-concatenation-in-collection-literal
+   4	UP036  	[ ] outdated-version-block
+   4	RUF046 	[-] unnecessary-cast-to-int
+   4	PLW0120	[*] useless-else-on-loop
+   4	B018   	[ ] useless-expression
+   3	SIM113 	[ ] enumerate-for-loop
+   3	B020   	[ ] loop-variable-overrides-iterator
+   3	PYI034 	[ ] non-self-return-type
+   3	UP024  	[*] os-error-alias
+   3	FURB105	[*] print-empty-string
+   3	PLR0206	[ ] property-with-parameters
+   3	PLW0127	[ ] self-assigning-variable
+   3	FURB192	[ ] sorted-min-max
+   3	PYI029 	[*] str-or-repr-defined-in-stub
+   3	PLR1733	[*] unnecessary-dict-index-lookup
+   3	C414   	[ ] unnecessary-double-cast-or-process
+   3	RET501 	[*] unnecessary-return-none
+   3	PLC0414	[ ] useless-import-alias
+   2	PLR1716	[*] boolean-chained-comparison
+   2	S102   	[ ] exec-builtin
+   2	B008   	[ ] function-call-in-default-argument
+   2	FURB136	[*] if-expr-min-max
+   2	SIM211 	[ ] if-expr-with-false-true
+   2	PLW1508	[ ] invalid-envvar-default
+   2	F601   	[ ] multi-value-repeated-key-literal
+   2	FURB167	[*] regex-flag-alias
+   2	UP022  	[ ] replace-stdout-stderr
+   2	F523   	[*] string-dot-format-extra-positional-arguments
+   2	PYI026 	[*] type-alias-without-annotation
+   2	UP019  	[*] typing-text-str-alias
+   2	RUF022 	[*] unsorted-dunder-all
+   2	RUF023 	[*] unsorted-dunder-slots
+   2	UP028  	[ ] yield-in-for-loop
+   1	PYI032 	[*] any-eq-ne-annotation
+   1	PYI015 	[*] assignment-default-in-stub
+   1	PLW0211	[ ] bad-staticmethod-argument
+   1	FURB161	[ ] bit-count
+   1	PLR0124	[ ] comparison-with-itself
+   1	SIM208 	[*] double-negation
+   1	PIE794 	[ ] duplicate-class-field-definition
+   1	PLR1730	[*] if-stmt-min-max
+   1	PLE2513	[*] invalid-character-esc
+   1	       	[ ] invalid-syntax
+   1	B012   	[ ] jump-statement-in-finally
+   1	UP033  	[*] lru-cache-with-maxsize-none
+   1	SIM202 	[ ] negate-not-equal-op
+   1	PYI009 	[*] pass-statement-stub-body
+   1	RUF101 	[*] redirected-noqa
+   1	PIE807 	[*] reimplemented-container-builtin
+   1	SIM905 	[*] split-static-string
+   1	F524   	[ ] string-dot-format-missing-arguments
+   1	YTT301 	[ ] sys-version0
+   1	S112   	[ ] try-except-continue
+   1	F822   	[ ] undefined-export
+   1	UP025  	[*] unicode-kind-prefix
+   1	C413   	[*] unnecessary-call-around-sorted
+   1	C404   	[ ] unnecessary-list-comprehension-dict
+   1	PLR1736	[*] unnecessary-list-index-lookup
+   1	C410   	[ ] unnecessary-literal-within-list-call
+   1	TRY203 	[ ] useless-try-except
+   1	TRY401 	[ ] verbose-log-message
+Found 13027 errors.
+[*] 4407 fixable with `--fix` (3485 unsafe fixes available with `--fix --unsafe-fixes`).

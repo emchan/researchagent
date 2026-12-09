@@ -1,0 +1,1725 @@
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/cli.py:54:16
+    |
+53  |         # ), "RANK must be set when sharded is True"
+    -         assert (
+    -             os.getenv("WORLD_SIZE", None) is not None
+    -         ), "WORLD_SIZE must be set when sharded is True"
+    -         assert (
+    -             os.getenv("MASTER_ADDR", None) is not None
+    -         ), "MASTER_ADDR must be set when sharded is True"
+    -         assert (
+    -             os.getenv("MASTER_PORT", None) is not None
+    -         ), "MASTER_PORT must be set when sharded is True"
+54  +         assert os.getenv("WORLD_SIZE", None) is not None, (
+55  +             "WORLD_SIZE must be set when sharded is True"
+56  +         )
+57  +         assert os.getenv("MASTER_ADDR", None) is not None, (
+58  +             "MASTER_ADDR must be set when sharded is True"
+59  +         )
+60  +         assert os.getenv("MASTER_PORT", None) is not None, (
+61  +             "MASTER_PORT must be set when sharded is True"
+62  +         )
+63  |
+--------------------------------------------------------------------------------
+159 |         utils.weight_files(model_id, revision, extension)
+    -         logger.info("Files are already present on the host. " "Skipping download.")
+160 +         logger.info("Files are already present on the host. Skipping download.")
+161 |         return
+    |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/layers/attention/hpu.py:17:1
+   |
+16 | class FP8Matmul(torch.nn.Module):
+   -
+17 |     def __init__(self, scale_other):
+--------------------------------------------------------------------------------
+56 | class FetchFromCache(torch.nn.Module):
+   -
+57 |     def __init__(self, scale_inv):
+   |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/layers/bnb.py:28:16
+   |
+27 |         super().__init__()
+   -         assert (
+   -             not memory_efficient_backward
+   -         ), "memory_efficient_backward is no longer required and the argument is deprecated in 0.37.0 and will be removed in 0.39.0"
+28 +         assert not memory_efficient_backward, (
+29 +             "memory_efficient_backward is no longer required and the argument is deprecated in 0.37.0 and will be removed in 0.39.0"
+30 +         )
+31 |         self.state = bnb.MatmulLtState()
+   |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/layers/gptq/hpu.py:7:1
+   |
+6  | try:
+   -
+7  |     convert_from_uint4 = torch.ops.hpu.convert_from_uint4
+--------------------------------------------------------------------------------
+63 |         zeros = zeros + 1
+   -         zeros = torch.bitwise_and(zeros, (2**self.bits) - 1).to(
+64 +         zeros = torch.bitwise_and(
+65 +             zeros, (2**self.bits) - 1
+66 +         ).to(
+67 |             self.scales.dtype
+   |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/layers/gptq/quantize.py:683:36
+    |
+682 |     for i in range(len(layers)):
+    -         print(f"Quantizing layer {i+1}/{len(layers)}..")
+683 +         print(f"Quantizing layer {i + 1}/{len(layers)}..")
+684 |         print("+------------------+--------------+------------+-----------+-------+")
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/layers/mlp.py:111:16
+    |
+110 |         )  # b k h v
+    -         assert (
+    -             len(top_k_tokens_per_head) == self.n_predict
+    -         ), f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+111 +         assert len(top_k_tokens_per_head) == self.n_predict, (
+112 +             f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+113 +         )
+114 |         for i in range(self.n_predict):
+--------------------------------------------------------------------------------
+206 |         )  # b k h v
+    -         assert (
+    -             len(top_k_tokens_per_head) == self.n_predict
+    -         ), f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+207 +         assert len(top_k_tokens_per_head) == self.n_predict, (
+208 +             f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+209 +         )
+210 |         for i in range(self.n_predict):
+    |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/layers/moe/__init__.py:89:45
+   |
+88 |
+   -         assert (n_expert_group is None) == (
+   -             topk_group is None
+   -         ), "n_expert_group and topk_group must both be None or have some value"
+89 +         assert (n_expert_group is None) == (topk_group is None), (
+90 +             "n_expert_group and topk_group must both be None or have some value"
+91 +         )
+92 |
+   |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/layers/moe/fp8.py:39:45
+   |
+38 |
+   -         assert (n_expert_group is None) == (
+   -             topk_group is None
+   -         ), "n_expert_group and topk_group must both be None or have some value"
+39 +         assert (n_expert_group is None) == (topk_group is None), (
+40 +             "n_expert_group and topk_group must both be None or have some value"
+41 +         )
+42 |
+   |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/layers/moe/unquantized.py:32:45
+    |
+31  |
+    -         assert (n_expert_group is None) == (
+    -             topk_group is None
+    -         ), "n_expert_group and topk_group must both be None or have some value"
+32  +         assert (n_expert_group is None) == (topk_group is None), (
+33  +             "n_expert_group and topk_group must both be None or have some value"
+34  +         )
+35  |
+--------------------------------------------------------------------------------
+121 |                 [
+    -                     f"{prefix}.{i+ep_offset}.{gate_proj_name}",
+    -                     f"{prefix}.{i+ep_offset}.{up_proj_name}",
+122 +                     f"{prefix}.{i + ep_offset}.{gate_proj_name}",
+123 +                     f"{prefix}.{i + ep_offset}.{up_proj_name}",
+124 |                 ],
+--------------------------------------------------------------------------------
+160 |             weight = weights.get_weights(
+    -                 f"{prefix}.{i+ep_offset}.{name}",
+161 +                 f"{prefix}.{i + ep_offset}.{name}",
+162 |             )
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/layers/rotary.py:512:21
+    |
+511 |                 inv_freq_mask = (
+    -                     1 - linear_ramp_mask(low, high, self.dim // 2).float().to(device)
+    -                 ) * self.extrapolation_factor  # Get n-d rotational scaling corrected for extrapolation
+512 +                     (1 - linear_ramp_mask(low, high, self.dim // 2).float().to(device))
+513 +                     * self.extrapolation_factor
+514 +                 )  # Get n-d rotational scaling corrected for extrapolation
+515 |                 inv_freq = (
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/bloom_modeling.py:382:20
+    |
+381 |             assert self.training is False, "Only foward pass was implemented"
+    -             assert (
+    -                 attention_mask.shape[-1] < 4096
+    -             ), "Custom kernel support only up to 4096 tokens"
+382 +             assert attention_mask.shape[-1] < 4096, (
+383 +                 "Custom kernel support only up to 4096 tokens"
+384 +             )
+385 |             (
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_cohere_modeling.py:143:12
+    |
+142 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+143 +         ], (
+144 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+145 +         )
+146 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_dbrx_modeling.py:193:12
+    |
+192 |
+    -     assert (
+    -         config.ffn_config.ffn_hidden_size % world_size == 0
+    -     ), f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+193 +     assert config.ffn_config.ffn_hidden_size % world_size == 0, (
+194 +         f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+195 +     )
+196 |
+--------------------------------------------------------------------------------
+223 |
+    -     assert (
+    -         config.ffn_config.ffn_hidden_size % world_size == 0
+    -     ), f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+224 +     assert config.ffn_config.ffn_hidden_size % world_size == 0, (
+225 +         f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+226 +     )
+227 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gemma2_modeling.py:162:12
+    |
+161 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+162 +         ], (
+163 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+164 +         )
+165 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gemma3_modeling.py:115:12
+    |
+114 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+115 +         ], (
+116 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+117 +         )
+118 |
+--------------------------------------------------------------------------------
+628 |         if config.vision_config is not None:
+    -
+629 |             config.vision_config.quantize = config.quantize
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gemma_modeling.py:160:12
+    |
+159 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+160 +         ], (
+161 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+162 +         )
+163 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gpt2_modeling.py:127:33
+    |
+126 |     bias = bias.to(device=weights.device)
+    -     assert list(bias.shape) == [
+    -         3 * num_heads * head_size
+    -     ], f"{weight.shape} != {[3 * num_heads * head_size]}"
+127 +     assert list(bias.shape) == [3 * num_heads * head_size], (
+128 +         f"{weight.shape} != {[3 * num_heads * head_size]}"
+129 +     )
+130 |
+    |
+
+unformatted: File would be reformatted
+    --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_llama4_modeling.py:508:1
+     |
+507  | class Llama4TextModel(nn.Module):
+     -
+508  |     def __init__(self, prefix, config, weights):
+--------------------------------------------------------------------------------
+1198 | class Llama4VisionModel(nn.Module):
+     -
+1199 |     def __init__(self, prefix, config, weights):
+--------------------------------------------------------------------------------
+1296 | class Llama4ForConditionalGeneration(nn.Module):
+     -
+1297 |     def __init__(self, prefix: str, config, weights):
+     |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_mixtral_modeling.py:144:12
+    |
+143 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+144 +         ], (
+145 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+146 +         )
+147 |
+--------------------------------------------------------------------------------
+159 |
+    -     assert (
+    -         config.intermediate_size % world_size == 0
+    -     ), f"The chosen size {config.intermediate_size} is not compatible with sharding on {world_size} shards"
+160 +     assert config.intermediate_size % world_size == 0, (
+161 +         f"The chosen size {config.intermediate_size} is not compatible with sharding on {world_size} shards"
+162 +     )
+163 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_phi_modeling.py:104:12
+    |
+103 |             config.hidden_size,
+    -         ], f"{list(weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+104 +         ], (
+105 +             f"{list(weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+106 +         )
+107 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_qwen3_modeling.py:315:1
+    |
+314 | class Qwen3ForCausalLM(nn.Module):
+    -
+315 |     def __init__(self, prefix: str, config, weights):
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_qwen3_moe_modeling.py:503:1
+    |
+502 | class Qwen3MoeForCausalLM(nn.Module):
+    -
+503 |     def __init__(self, prefix: str, config, weights):
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_santacoder_modeling.py:194:37
+    |
+193 |         bias = bias.to(dtype=weights.dtype).to(device=weights.device)
+    -         assert list(bias.shape) == [
+    -             (num_heads + 2) * head_size
+    -         ], f"{weight.shape} != {[(num_heads + 2) * head_size]}"
+194 +         assert list(bias.shape) == [(num_heads + 2) * head_size], (
+195 +             f"{weight.shape} != {[(num_heads + 2) * head_size]}"
+196 +         )
+197 |     return TensorParallelColumnLinear(get_linear(weight, bias))
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/flash_starcoder2_modeling.py:162:12
+    |
+161 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+162 +         ], (
+163 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+164 +         )
+165 |
+    |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/custom_modeling/qwen2_5_vl.py:321:1
+    |
+320 | class Qwen2_5_VLConfig(PretrainedConfig):
+    -
+321 |     def __init__(
+    |
+
+unformatted: File would be reformatted
+    --> backends/gaudi/server/text_generation_server/models/flash_causal_lm.py:346:20
+     |
+345  |
+     -             assert (
+     -                 cache_length <= prompt_length
+     -             ), f"Prefix {cache_length} vs input {prompt_length}"
+346  +             assert cache_length <= prompt_length, (
+347  +                 f"Prefix {cache_length} vs input {prompt_length}"
+348  +             )
+349  |             if cache_length == prompt_length:
+--------------------------------------------------------------------------------
+1772 |         msg = (
+     -             f"[Warmup][{phase}][{i+1}/{max_i}] "
+1773 +             f"[Warmup][{phase}][{i + 1}/{max_i}] "
+1774 |             f"batch_size:{batch_size} "
+     |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/models/flash_vlm_causal_lm.py:492:20
+    |
+491 |
+    -             assert (
+    -                 length <= num_tokens
+    -             ), f"{length} > {num_tokens} Image is truncated, try increasing --max-batch-prefill-tokens"
+492 +             assert length <= num_tokens, (
+493 +                 f"{length} > {num_tokens} Image is truncated, try increasing --max-batch-prefill-tokens"
+494 +             )
+495 |
+496 |             pos = torch.searchsorted(img_start_token_pos, last_pos, right=False)
+497 |             index = img_start_token_pos[pos]
+    -             assert torch.equal(
+    -                 input_ids_t[index : index + length], tokens
+    -             ), "Image tokens not found in input_ids"
+498 +             assert torch.equal(input_ids_t[index : index + length], tokens), (
+499 +                 "Image tokens not found in input_ids"
+500 +             )
+501 |
+--------------------------------------------------------------------------------
+665 |
+    -                 assert (
+    -                     image_position.id in self.encoder_cache[i]
+    -                 ), f"image_id {image_position.id} not in encoder_cache {self.encoder_cache[i]}"
+666 +                 assert image_position.id in self.encoder_cache[i], (
+667 +                     f"image_id {image_position.id} not in encoder_cache {self.encoder_cache[i]}"
+668 +                 )
+669 |                 encoder_output = self.encoder_cache[i][image_position.id]
+--------------------------------------------------------------------------------
+895 |             if graphed_bucket in self.graphed_buckets:
+    -
+896 |                 available_mem -= used_mem
+    |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/models/globals.py:15:8
+   |
+14 | _expected = {"paged"}
+   - assert (
+   -     ATTENTION in _expected
+   - ), f"Attention is not valid {ATTENTION}, expected {_expected}"
+15 + assert ATTENTION in _expected, (
+16 +     f"Attention is not valid {ATTENTION}, expected {_expected}"
+17 + )
+18 | log_master(logger.info, f"Using Attention = {ATTENTION}")
+   |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/utils/dist.py:28:16
+   |
+27 |     def allgather(self, inputs, local_tensor, **kwargs):
+   -         assert (
+   -             len(inputs[0]) == len(local_tensor) == 1
+   -         ), f"{len(inputs[0])} != {len(local_tensor)} != 1, and the FakeGroup is supposed to join on simple tensors"
+28 +         assert len(inputs[0]) == len(local_tensor) == 1, (
+29 +             f"{len(inputs[0])} != {len(local_tensor)} != 1, and the FakeGroup is supposed to join on simple tensors"
+30 +         )
+31 |         for input_ in inputs:
+   |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/utils/tokens.py:711:20
+    |
+710 |         ):
+    -             assert (
+    -                 return_tensors == "pt"
+    -             ), "inccorrect input arguments when calling TransparentTokenizer"
+    -             assert (
+    -                 padding == "max_length" or padding == "longest"
+    -             ), "inccorrect input arguments when calling TransparentTokenizer"
+    -             assert (
+    -                 not return_token_type_ids
+    -             ), "inccorrect input arguments when calling TransparentTokenizer"
+    -             assert (
+    -                 truncation
+    -             ), "inccorrect input arguments when calling TransparentTokenizer"
+711 +             assert return_tensors == "pt", (
+712 +                 "inccorrect input arguments when calling TransparentTokenizer"
+713 +             )
+714 +             assert padding == "max_length" or padding == "longest", (
+715 +                 "inccorrect input arguments when calling TransparentTokenizer"
+716 +             )
+717 +             assert not return_token_type_ids, (
+718 +                 "inccorrect input arguments when calling TransparentTokenizer"
+719 +             )
+720 +             assert truncation, (
+721 +                 "inccorrect input arguments when calling TransparentTokenizer"
+722 +             )
+723 |
+    |
+
+unformatted: File would be reformatted
+  --> backends/gaudi/server/text_generation_server/utils/watermark.py:42:20
+   |
+41 |         if isinstance(input_ids, list):
+   -             assert (
+   -                 len(input_ids) >= 1
+   -             ), "requires at least a 1 token prefix sequence to seed rng"
+42 +             assert len(input_ids) >= 1, (
+43 +                 "requires at least a 1 token prefix sequence to seed rng"
+44 +             )
+45 |             prev_token = input_ids[-1]
+46 |         else:
+47 |             assert len(input_ids) == 1
+48 |             input_ids = input_ids[0]
+   -             assert (
+   -                 input_ids.shape[-1] >= 1
+   -             ), "requires at least a 1 token prefix sequence to seed rng"
+49 +             assert input_ids.shape[-1] >= 1, (
+50 +                 "requires at least a 1 token prefix sequence to seed rng"
+51 +             )
+52 |             prev_token = input_ids[-1].item()
+   |
+
+unformatted: File would be reformatted
+   --> backends/gaudi/server/text_generation_server/utils/weights.py:281:16
+    |
+280 |         size = slice_.get_shape()[dim]
+    -         assert (
+    -             size % world_size == 0
+    -         ), f"The choosen size {size} is not compatible with sharding on {world_size} shards"
+281 +         assert size % world_size == 0, (
+282 +             f"The choosen size {size} is not compatible with sharding on {world_size} shards"
+283 +         )
+284 |         return self.get_partial_sharded(
+--------------------------------------------------------------------------------
+320 |         for block_size in block_sizes:
+    -             assert (
+    -                 block_size % world_size == 0
+    -             ), f"Prepacked tensor cannot be sharded across {world_size} shards"
+321 +             assert block_size % world_size == 0, (
+322 +                 f"Prepacked tensor cannot be sharded across {world_size} shards"
+323 +             )
+324 |             shard_block_size = block_size // world_size
+--------------------------------------------------------------------------------
+446 |         total_blocks = sum(blocks)
+    -         assert (
+    -             total_size % total_blocks == 0
+    -         ), f"Cannot split {total_size} in proportional blocks: {blocks}"
+447 +         assert total_size % total_blocks == 0, (
+448 +             f"Cannot split {total_size} in proportional blocks: {blocks}"
+449 +         )
+450 |         part_size = total_size // total_blocks
+    |
+
+unformatted: File would be reformatted
+  --> backends/neuron/tests/server/test_cached_model.py:32:27
+   |
+31 |     model_path = fetch_model(cached_model_id)
+   -     assert os.path.exists(
+   -         model_path
+   -     ), f"Model {cached_model_id} was not fetched successfully"
+32 +     assert os.path.exists(model_path), (
+33 +         f"Model {cached_model_id} was not fetched successfully"
+34 +     )
+35 |     assert os.path.isdir(model_path), f"Model {cached_model_id} is not a directory"
+   |
+
+unformatted: File would be reformatted
+  --> backends/neuron/tests/server/test_prefill.py:91:16
+   |
+90 |         tokens = g.tokens
+   -         assert (
+   -             tokens.texts[0] == expectations[i]
+   -         ), f"Request {i} expected [{expectations[i]}], got [{tokens.texts[0]}]"
+91 +         assert tokens.texts[0] == expectations[i], (
+92 +             f"Request {i} expected [{expectations[i]}], got [{tokens.texts[0]}]"
+93 +         )
+   |
+
+unformatted: File would be reformatted
+   --> clients/python/README.md:126:1
+    |
+125 |
+126 +
+127 | class Parameters:
+--------------------------------------------------------------------------------
+169 |
+170 +
+171 | class Request:
+--------------------------------------------------------------------------------
+178 |
+179 +
+180 | # Decoder input tokens
+--------------------------------------------------------------------------------
+280 |
+281 +
+282 | # Inference API currently deployed model
+    |
+
+unformatted: File would be reformatted
+   --> docs/source/basic_tutorials/consuming_tgi.md:101:17
+    |
+100 | # init the client but point it to TGI
+    - client = OpenAI(
+    -     base_url="http://localhost:8080/v1/",
+    -     api_key="-"
+    - )
+101 + client = OpenAI(base_url="http://localhost:8080/v1/", api_key="-")
+102 |
+103 | chat_completion = client.chat.completions.create(
+104 |     model="tgi",
+105 |     messages=[
+    -         {"role": "system", "content": "You are a helpful assistant." },
+    -         {"role": "user", "content": "What is deep learning?"}
+106 +         {"role": "system", "content": "You are a helpful assistant."},
+107 +         {"role": "user", "content": "What is deep learning?"},
+108 |     ],
+    -     stream=True
+109 +     stream=True,
+110 | )
+--------------------------------------------------------------------------------
+134 |
+135 +
+136 | def inference(message, history):
+--------------------------------------------------------------------------------
+150 |
+151 +
+152 | gr.ChatInterface(
+    |
+
+unformatted: File would be reformatted
+   --> docs/source/basic_tutorials/using_guidance.md:113:1
+    |
+112 | # { "activity": "bike ride", "animals": ["puppy", "cat", "raccoon"], "animals_seen": 3, "location": "park" }
+    -
+113 | ```
+--------------------------------------------------------------------------------
+147 | # { "activity": "bike ride", "animals": ["puppy", "cat", "raccoon"], "animals_seen": 3, "location": "park" }
+    -
+    -
+148 | ```
+--------------------------------------------------------------------------------
+175 | # HELLO.255.WORLD.255
+    -
+176 | ```
+--------------------------------------------------------------------------------
+304 | # [ChatCompletionOutputToolCall(function=ChatCompletionOutputFunctionDefinition(arguments={'format': 'fahrenheit', 'location': 'Brooklyn, New York', 'num_days': 7}, name='get_n_day_weather_forecast', description=None), id=0, type='function')]
+    -
+305 | ```
+--------------------------------------------------------------------------------
+366 |      ```python
+    -      tool_choice="auto"
+367 +      tool_choice = "auto"
+368 |      ```
+--------------------------------------------------------------------------------
+375 |      ```python
+    -      tool_choice="none"
+376 +      tool_choice = "none"
+377 |      ```
+--------------------------------------------------------------------------------
+383 |      ```python
+    -      tool_choice="required"
+384 +      tool_choice = "required"
+385 |      ```
+--------------------------------------------------------------------------------
+391 |         ```python
+    -         tool_choice="get_current_weather"
+392 +         tool_choice = "get_current_weather"
+393 |         ```
+394 |      2. Use the function object format:
+395 |         ```python
+    -         tool_choice={
+    -           "type": "function",
+    -           "function": {
+    -               "name": "get_current_weather"
+    -           }
+    -         }
+396 +         tool_choice = {"type": "function", "function": {"name": "get_current_weather"}}
+397 |         ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/source/basic_tutorials/visual_language_models.md:84:1
+   |
+83 | # ChatCompletionOutput(choices=[ChatCompletionOutputComplete(finish_reason='length', index=0, message=ChatCompletionOutputMessage(role='assistant', content=" The image you've provided features an anthropomorphic rabbit in spacesuit attire. This rabbit is depicted with human-like posture and movement, standing on a rocky terrain with a vast, reddish-brown landscape in the background. The spacesuit is detailed with mission patches, circuitry, and a helmet that covers the rabbit's face and ear, with an illuminated red light on the chest area.\n\nThe artwork style is that of a", name=None, tool_calls=None), logprobs=None)], created=1714589614, id='', model='llava-hf/llava-v1.6-mistral-7b-hf', object='text_completion', system_fingerprint='2.0.2-native', usage=ChatCompletionOutputUsage(completion_tokens=100, prompt_tokens=2943, total_tokens=3043))
+   -
+84 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/source/conceptual/streaming.md:83:1
+    |
+82  | client = AsyncInferenceClient(base_url="http://127.0.0.1:8080")
+83  +
+84  +
+85  | async def main():
+--------------------------------------------------------------------------------
+92  |
+93  +
+94  | asyncio.run(main())
+--------------------------------------------------------------------------------
+99  | # test
+    - #.
+100 + # .
+101 | ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/source/quicktour.md:45:5
+   |
+44 | data = {
+   -     'inputs': 'What is Deep Learning?',
+   -     'parameters': {
+   -         'max_new_tokens': 20,
+45 +     "inputs": "What is Deep Learning?",
+46 +     "parameters": {
+47 +         "max_new_tokens": 20,
+48 |     },
+49 | }
+50 |
+   - response = requests.post('http://127.0.0.1:8080/generate', headers=headers, json=data)
+51 + response = requests.post("http://127.0.0.1:8080/generate", headers=headers, json=data)
+52 | print(response.json())
+   |
+
+unformatted: File would be reformatted
+   --> docs/source/reference/api_reference.md:62:17
+    |
+61  | # init the client but point it to TGI
+    - client = OpenAI(
+    -     base_url="http://localhost:3000/v1",
+    -     api_key="-"
+    - )
+62  + client = OpenAI(base_url="http://localhost:3000/v1", api_key="-")
+63  |
+64  | chat_completion = client.chat.completions.create(
+65  |     model="tgi",
+66  |     messages=[
+    -         {"role": "system", "content": "You are a helpful assistant." },
+    -         {"role": "user", "content": "What is deep learning?"}
+67  +         {"role": "system", "content": "You are a helpful assistant."},
+68  +         {"role": "user", "content": "What is deep learning?"},
+69  |     ],
+    -     stream=True
+70  +     stream=True,
+71  | )
+--------------------------------------------------------------------------------
+85  | # init the client but point it to TGI
+    - client = OpenAI(
+    -     base_url="http://localhost:3000/v1",
+    -     api_key="-"
+    - )
+86  + client = OpenAI(base_url="http://localhost:3000/v1", api_key="-")
+87  |
+88  | chat_completion = client.chat.completions.create(
+89  |     model="tgi",
+90  |     messages=[
+    -         {"role": "system", "content": "You are a helpful assistant." },
+    -         {"role": "user", "content": "What is deep learning?"}
+91  +         {"role": "system", "content": "You are a helpful assistant."},
+92  +         {"role": "user", "content": "What is deep learning?"},
+93  |     ],
+    -     stream=False
+94  +     stream=False,
+95  | )
+--------------------------------------------------------------------------------
+114 |     # replace with your API key
+    -     api_key="hf_XXX"
+115 +     api_key="hf_XXX",
+116 | )
+--------------------------------------------------------------------------------
+120 |     messages=[
+    -         {"role": "system", "content": "You are a helpful assistant." },
+    -         {"role": "user", "content": "What is deep learning?"}
+121 +         {"role": "system", "content": "You are a helpful assistant."},
+122 +         {"role": "user", "content": "What is deep learning?"},
+123 |     ],
+    -     stream=True
+124 +     stream=True,
+125 | )
+    |
+
+unformatted: File would be reformatted
+  --> integration-tests/fixtures/gaudi/service.py:33:8
+   |
+32 |
+   - assert (
+   -     HF_TOKEN is not None
+   - ), "HF_TOKEN is not set, please set it as some models are gated and thus the test will fail without it"
+33 + assert HF_TOKEN is not None, (
+34 +     "HF_TOKEN is not set, please set it as some models are gated and thus the test will fail without it"
+35 + )
+36 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_gpt2.py:42:16
+   |
+41 |     assert len(generated_texts) == 4
+   -     assert all(
+   -         [text == generated_texts[0] for text in generated_texts]
+   -     ), generated_texts
+42 +     assert all([text == generated_texts[0] for text in generated_texts]), (
+43 +         generated_texts
+44 +     )
+45 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_llama_fp8.py:65:16
+   |
+64 |     assert responses[0].generated_text == " for the 2019-2020 school year"
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"Different messages : {[r.generated_text for r in responses]}"
+65 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+66 +         f"Different messages : {[r.generated_text for r in responses]}"
+67 +     )
+68 |     assert responses == response_snapshot
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_llama_fp8_kv_cache.py:76:16
+   |
+75 |     )
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"Different messages : {[r.generated_text for r in responses]}"
+76 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+77 +         f"Different messages : {[r.generated_text for r in responses]}"
+78 +     )
+79 |     assert responses == response_snapshot
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_medusa.py:57:16
+   |
+56 |     assert len(responses) == 4
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text for r in responses]}"
+57 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+58 +         f"{[r.generated_text for r in responses]}"
+59 +     )
+60 |     assert (
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_mistral.py:56:16
+   |
+55 |     assert len(responses) == 4
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+56 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+57 +         f"{[r.generated_text for r in responses]}"
+58 +     )
+59 |     assert responses[0].generated_text == ": Let n = 10 - 1"
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_mixtral.py:71:16
+   |
+70 |     )
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+71 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+72 +         f"{[r.generated_text for r in responses]}"
+73 +     )
+74 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_mixtral_awq.py:69:16
+   |
+68 |     )
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+69 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+70 +         f"{[r.generated_text for r in responses]}"
+71 +     )
+72 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_mixtral_gptq.py:73:16
+   |
+72 |     )
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+73 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+74 +         f"{[r.generated_text for r in responses]}"
+75 +     )
+76 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_neox.py:44:16
+   |
+43 |     assert len(generated_texts) == 4
+   -     assert all(
+   -         [text == generated_texts[0] for text in generated_texts]
+   -     ), generated_texts
+44 +     assert all([text == generated_texts[0] for text in generated_texts]), (
+45 +         generated_texts
+46 +     )
+47 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_pali_gemma.py:45:12
+   |
+44 |     # get output showing that both images are used.
+   -     assert (
+   -         response.generated_text == "image result for chicken on the beach"
+   -     ), f"{repr(response.generated_text)}"
+45 +     assert response.generated_text == "image result for chicken on the beach", (
+46 +         f"{repr(response.generated_text)}"
+47 +     )
+48 |     assert response == response_snapshot
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_phi.py:58:16
+   |
+57 |     assert len(responses) == 4
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+58 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+59 +         f"{[r.generated_text for r in responses]}"
+60 +     )
+61 |     assert responses[0].generated_text == ': {request}")\n        response = self'
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_phi35_moe.py:71:16
+   |
+70 |     )
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+71 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+72 +         f"{[r.generated_text for r in responses]}"
+73 +     )
+74 |
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_flash_qwen2.py:57:16
+   |
+56 |     assert len(responses) == 4
+   -     assert all(
+   -         [r.generated_text == responses[0].generated_text for r in responses]
+   -     ), f"{[r.generated_text  for r in responses]}"
+57 +     assert all([r.generated_text == responses[0].generated_text for r in responses]), (
+58 +         f"{[r.generated_text for r in responses]}"
+59 +     )
+60 |     assert responses[0].generated_text == "\n# Create a request\nrequest = requests.get"
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_idefics.py:27:12
+   |
+26 |     assert response.details.generated_tokens == 10
+   -     assert (
+   -         response.generated_text == " \nAssistant: A rooster stands"
+   -     ), f"{repr(response.generated_text)}"
+27 +     assert response.generated_text == " \nAssistant: A rooster stands", (
+28 +         f"{repr(response.generated_text)}"
+29 +     )
+30 |     assert response == response_snapshot
+--------------------------------------------------------------------------------
+40 |     )
+   -     assert (
+   -         response.generated_text == " The cow and chicken are standing on a beach."
+   -     ), f"{repr(response.generated_text)}"
+41 +     assert response.generated_text == " The cow and chicken are standing on a beach.", (
+42 +         f"{repr(response.generated_text)}"
+43 +     )
+44 |     assert response == response_snapshot
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_idefics2.py:27:12
+   |
+26 |     )
+   -     assert (
+   -         response.generated_text == " A chicken is sitting on a pile of money."
+   -     ), f"{repr(response.generated_text)}"
+27 +     assert response.generated_text == " A chicken is sitting on a pile of money.", (
+28 +         f"{repr(response.generated_text)}"
+29 +     )
+30 |     assert response.details.generated_tokens == 10
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_idefics3.py:27:12
+   |
+26 |     print(response)
+   -     assert (
+   -         response.generated_text == " There is a statue in the image."
+   -     ), f"{repr(response.generated_text)}"
+27 +     assert response.generated_text == " There is a statue in the image.", (
+28 +         f"{repr(response.generated_text)}"
+29 +     )
+30 |     assert response.details.generated_tokens == 9
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_llava_next.py:29:12
+   |
+28 |     )
+   -     assert (
+   -         response.generated_text == "\n\nOnce upon a time, there was a"
+   -     ), f"{repr(response.generated_text)}"
+29 +     assert response.generated_text == "\n\nOnce upon a time, there was a", (
+30 +         f"{repr(response.generated_text)}"
+31 +     )
+32 |     assert response.details.generated_tokens == 10
+   |
+
+unformatted: File would be reformatted
+  --> integration-tests/models/test_smolvlm.py:27:12
+   |
+26 |     print(response)
+   -     assert (
+   -         response.generated_text == " A bee on a pink flower."
+   -     ), f"{repr(response.generated_text)}"
+27 +     assert response.generated_text == " A bee on a pink flower.", (
+28 +         f"{repr(response.generated_text)}"
+29 +     )
+30 |     assert response.details.generated_tokens == 8
+   |
+
+unformatted: File would be reformatted
+   --> load_tests/benchmarks.py:154:13
+    |
+153 |         return ""
+    -     return f'{len(gpus)}x{gpus[0].name if gpus else "No GPU available"}'
+154 +     return f"{len(gpus)}x{gpus[0].name if gpus else 'No GPU available'}"
+155 |
+--------------------------------------------------------------------------------
+204 |         model_dir = os.path.join(
+    -             results_dir, f'{model[0].replace("/", "_").replace(".", "_")}'
+205 +             results_dir, f"{model[0].replace('/', '_').replace('.', '_')}"
+206 |         )
+--------------------------------------------------------------------------------
+234 |             ]
+    -             rates = [("rates", f"{r / 10.}") for r in list(range(8, 248, 8))]
+235 +             rates = [("rates", f"{r / 10.0}") for r in list(range(8, 248, 8))]
+236 |             parameters.extend(rates)
+    |
+
+unformatted: File would be reformatted
+    --> server/tests/utils/test_weights.py:717:27
+     |
+716  |     assert torch.allclose(w.q_invperm, expected_weight.q_invperm), "q_invperm mismatch"
+     -     assert torch.allclose(
+     -         w.q_scale_max, expected_weight.q_scale_max
+     -     ), "q_scale_max mismatch"
+717  +     assert torch.allclose(w.q_scale_max, expected_weight.q_scale_max), (
+718  +         "q_scale_max mismatch"
+719  +     )
+720  |     assert torch.allclose(w.q_groups, expected_weight.q_groups), "q_groups mismatch"
+--------------------------------------------------------------------------------
+826  |     assert torch.allclose(w.q_invperm, expected_weight.q_invperm), "q_invperm mismatch"
+     -     assert torch.allclose(
+     -         w.q_scale_max, expected_weight.q_scale_max
+     -     ), "q_scale_max mismatch"
+827  +     assert torch.allclose(w.q_scale_max, expected_weight.q_scale_max), (
+828  +         "q_scale_max mismatch"
+829  +     )
+830  |     assert torch.allclose(w.q_groups, expected_weight.q_groups), "q_groups mismatch"
+--------------------------------------------------------------------------------
+1109 |     assert torch.allclose(w.q_invperm, expected_weight.q_invperm), "q_invperm mismatch"
+     -     assert torch.allclose(
+     -         w.q_scale_max, expected_weight.q_scale_max
+     -     ), "q_scale_max mismatch"
+1110 +     assert torch.allclose(w.q_scale_max, expected_weight.q_scale_max), (
+1111 +         "q_scale_max mismatch"
+1112 +     )
+1113 |     assert torch.allclose(w.q_groups, expected_weight.q_groups), "q_groups mismatch"
+     |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/cli.py:59:16
+    |
+58  |     if sharded:
+    -         assert (
+    -             os.getenv("RANK", None) is not None
+    -         ), "RANK must be set when sharded is True"
+    -         assert (
+    -             os.getenv("WORLD_SIZE", None) is not None
+    -         ), "WORLD_SIZE must be set when sharded is True"
+    -         assert (
+    -             os.getenv("MASTER_ADDR", None) is not None
+    -         ), "MASTER_ADDR must be set when sharded is True"
+    -         assert (
+    -             os.getenv("MASTER_PORT", None) is not None
+    -         ), "MASTER_PORT must be set when sharded is True"
+59  +         assert os.getenv("RANK", None) is not None, (
+60  +             "RANK must be set when sharded is True"
+61  +         )
+62  +         assert os.getenv("WORLD_SIZE", None) is not None, (
+63  +             "WORLD_SIZE must be set when sharded is True"
+64  +         )
+65  +         assert os.getenv("MASTER_ADDR", None) is not None, (
+66  +             "MASTER_ADDR must be set when sharded is True"
+67  +         )
+68  +         assert os.getenv("MASTER_PORT", None) is not None, (
+69  +             "MASTER_PORT must be set when sharded is True"
+70  +         )
+71  |
+--------------------------------------------------------------------------------
+162 |         utils.weight_files(model_id, revision, extension)
+    -         logger.info("Files are already present on the host. " "Skipping download.")
+163 +         logger.info("Files are already present on the host. Skipping download.")
+164 |         return
+    |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/layers/bnb.py:28:16
+   |
+27 |         super().__init__()
+   -         assert (
+   -             not memory_efficient_backward
+   -         ), "memory_efficient_backward is no longer required and the argument is deprecated in 0.37.0 and will be removed in 0.39.0"
+28 +         assert not memory_efficient_backward, (
+29 +             "memory_efficient_backward is no longer required and the argument is deprecated in 0.37.0 and will be removed in 0.39.0"
+30 +         )
+31 |         self.state = bnb.MatmulLtState()
+   |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/gptq/exllamav2.py:244:1
+    |
+243 | class ExLlamaV2DeviceTensors:
+    -
+244 |     device_idx: int
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/gptq/quantize.py:683:36
+    |
+682 |     for i in range(len(layers)):
+    -         print(f"Quantizing layer {i+1}/{len(layers)}..")
+683 +         print(f"Quantizing layer {i + 1}/{len(layers)}..")
+684 |         print("+------------------+--------------+------------+-----------+-------+")
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/marlin/marlin.py:199:16
+    |
+198 |         out_features = weight.s.shape[1]
+    -         assert (
+    -             in_features % 128 == 0
+    -         ), f"Number of input features ({in_features}) not divisable by 128"
+    -         assert (
+    -             out_features % 256 == 0
+    -         ), f"Number of output features ({out_features}) not divisable by 256"
+199 +         assert in_features % 128 == 0, (
+200 +             f"Number of input features ({in_features}) not divisable by 128"
+201 +         )
+202 +         assert out_features % 256 == 0, (
+203 +             f"Number of output features ({out_features}) not divisable by 256"
+204 +         )
+205 |
+--------------------------------------------------------------------------------
+316 |
+    -         assert (
+    -             out_features % GPTQ_MARLIN_24_MIN_THREAD_N == 0
+    -         ), f"Number of output features ({out_features}) not divisable by {GPTQ_MARLIN_24_MIN_THREAD_N} threads"
+    -         assert (
+    -             out_features % weights_per_int32 == 0
+    -         ), f"Number of output features ({out_features}) not divisable by weights per int32 ({weights_per_int32})"
+317 +         assert out_features % GPTQ_MARLIN_24_MIN_THREAD_N == 0, (
+318 +             f"Number of output features ({out_features}) not divisable by {GPTQ_MARLIN_24_MIN_THREAD_N} threads"
+319 +         )
+320 +         assert out_features % weights_per_int32 == 0, (
+321 +             f"Number of output features ({out_features}) not divisable by weights per int32 ({weights_per_int32})"
+322 +         )
+323 |
+    -         assert (
+    -             in_features % GPTQ_MARLIN_24_MIN_THREAD_K == 0
+    -         ), f"Number of output features ({out_features}) not divisable by {GPTQ_MARLIN_24_MIN_THREAD_K} threads"
+324 +         assert in_features % GPTQ_MARLIN_24_MIN_THREAD_K == 0, (
+325 +             f"Number of output features ({out_features}) not divisable by {GPTQ_MARLIN_24_MIN_THREAD_K} threads"
+326 +         )
+327 |         if groupsize != -1 and in_features % groupsize != 0:
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/mlp.py:111:16
+    |
+110 |         )  # b k h v
+    -         assert (
+    -             len(top_k_tokens_per_head) == self.n_predict
+    -         ), f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+111 +         assert len(top_k_tokens_per_head) == self.n_predict, (
+112 +             f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+113 +         )
+114 |         for i in range(self.n_predict):
+--------------------------------------------------------------------------------
+206 |         )  # b k h v
+    -         assert (
+    -             len(top_k_tokens_per_head) == self.n_predict
+    -         ), f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+207 +         assert len(top_k_tokens_per_head) == self.n_predict, (
+208 +             f"You must provide a topk number for each head ({self.n_predict} heads, {len(top_k_tokens_per_head)} provided)"
+209 +         )
+210 |         for i in range(self.n_predict):
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/moe/__init__.py:104:45
+    |
+103 |
+    -         assert (n_expert_group is None) == (
+    -             topk_group is None
+    -         ), "n_expert_group and topk_group must both be None or have some value"
+104 +         assert (n_expert_group is None) == (topk_group is None), (
+105 +             "n_expert_group and topk_group must both be None or have some value"
+106 +         )
+107 |
+    |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/layers/moe/fp8.py:39:45
+   |
+38 |
+   -         assert (n_expert_group is None) == (
+   -             topk_group is None
+   -         ), "n_expert_group and topk_group must both be None or have some value"
+39 +         assert (n_expert_group is None) == (topk_group is None), (
+40 +             "n_expert_group and topk_group must both be None or have some value"
+41 +         )
+42 |
+   |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/moe/gptq_marlin.py:95:45
+    |
+94  |
+    -         assert (n_expert_group is None) == (
+    -             topk_group is None
+    -         ), "n_expert_group and topk_group must both be None or have some value"
+95  +         assert (n_expert_group is None) == (topk_group is None), (
+96  +             "n_expert_group and topk_group must both be None or have some value"
+97  +         )
+98  |
+--------------------------------------------------------------------------------
+296 |     assert hidden_states.shape[1] == w1.shape[1] * 16, "Hidden size mismatch w1"
+    -     assert hidden_states.shape[1] == w2.shape[2] // (
+    -         num_bits // 2
+    -     ), "Hidden size mismatch w2"
+297 +     assert hidden_states.shape[1] == w2.shape[2] // (num_bits // 2), (
+298 +         "Hidden size mismatch w2"
+299 +     )
+300 |     assert gating_output.shape[1] == w1.shape[0], "Number of experts mismatch"
+    |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/layers/moe/unquantized.py:37:45
+   |
+36 |
+   -         assert (n_expert_group is None) == (
+   -             topk_group is None
+   -         ), "n_expert_group and topk_group must both be None or have some value"
+37 +         assert (n_expert_group is None) == (topk_group is None), (
+38 +             "n_expert_group and topk_group must both be None or have some value"
+39 +         )
+40 |
+   |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/layers/rotary.py:513:21
+    |
+512 |                 inv_freq_mask = (
+    -                     1 - linear_ramp_mask(low, high, self.dim // 2).float().to(device)
+    -                 ) * self.extrapolation_factor  # Get n-d rotational scaling corrected for extrapolation
+513 +                     (1 - linear_ramp_mask(low, high, self.dim // 2).float().to(device))
+514 +                     * self.extrapolation_factor
+515 +                 )  # Get n-d rotational scaling corrected for extrapolation
+516 |                 inv_freq = (
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/bloom_modeling.py:382:20
+    |
+381 |             assert self.training is False, "Only foward pass was implemented"
+    -             assert (
+    -                 attention_mask.shape[-1] < 4096
+    -             ), "Custom kernel support only up to 4096 tokens"
+382 +             assert attention_mask.shape[-1] < 4096, (
+383 +                 "Custom kernel support only up to 4096 tokens"
+384 +             )
+385 |             (
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_cohere_modeling.py:187:12
+    |
+186 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+187 +         ], (
+188 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+189 +         )
+190 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_dbrx_modeling.py:197:12
+    |
+196 |
+    -     assert (
+    -         config.ffn_config.ffn_hidden_size % world_size == 0
+    -     ), f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+197 +     assert config.ffn_config.ffn_hidden_size % world_size == 0, (
+198 +         f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+199 +     )
+200 |
+--------------------------------------------------------------------------------
+227 |
+    -     assert (
+    -         config.ffn_config.ffn_hidden_size % world_size == 0
+    -     ), f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+228 +     assert config.ffn_config.ffn_hidden_size % world_size == 0, (
+229 +         f"The chosen size {config.ffn_config.ffn_hidden_size} is not compatible with sharding on {world_size} shards"
+230 +     )
+231 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_gemma2_modeling.py:159:12
+    |
+158 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+159 +         ], (
+160 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+161 +         )
+162 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_gemma3_modeling.py:115:12
+    |
+114 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+115 +         ], (
+116 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+117 +         )
+118 |
+--------------------------------------------------------------------------------
+662 |         if config.vision_config is not None:
+    -
+663 |             config.vision_config.quantize = config.quantize
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_gemma_modeling.py:157:12
+    |
+156 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+157 +         ], (
+158 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+159 +         )
+160 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_gpt2_modeling.py:128:33
+    |
+127 |     bias = bias.to(device=weights.device)
+    -     assert list(bias.shape) == [
+    -         3 * num_heads * head_size
+    -     ], f"{weight.shape} != {[3 * num_heads * head_size]}"
+128 +     assert list(bias.shape) == [3 * num_heads * head_size], (
+129 +         f"{weight.shape} != {[3 * num_heads * head_size]}"
+130 +     )
+131 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_mixtral_modeling.py:141:12
+    |
+140 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+141 +         ], (
+142 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+143 +         )
+144 |
+--------------------------------------------------------------------------------
+156 |
+    -     assert (
+    -         config.intermediate_size % world_size == 0
+    -     ), f"The chosen size {config.intermediate_size} is not compatible with sharding on {world_size} shards"
+157 +     assert config.intermediate_size % world_size == 0, (
+158 +         f"The chosen size {config.intermediate_size} is not compatible with sharding on {world_size} shards"
+159 +     )
+160 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_phi_modeling.py:101:12
+    |
+100 |             config.hidden_size,
+    -         ], f"{list(weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+101 +         ], (
+102 +             f"{list(weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+103 +         )
+104 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_santacoder_modeling.py:195:37
+    |
+194 |         bias = bias.to(dtype=weights.dtype).to(device=weights.device)
+    -         assert list(bias.shape) == [
+    -             (num_heads + 2) * head_size
+    -         ], f"{weight.shape} != {[(num_heads + 2) * head_size]}"
+195 +         assert list(bias.shape) == [(num_heads + 2) * head_size], (
+196 +             f"{weight.shape} != {[(num_heads + 2) * head_size]}"
+197 +         )
+198 |     return TensorParallelColumnLinear(get_linear(weight, bias))
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/flash_starcoder2_modeling.py:159:12
+    |
+158 |             config.hidden_size,
+    -         ], f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+159 +         ], (
+160 +             f"{list(weight.weight.shape)} != {[(num_heads + 2 * config.num_key_value_heads) * head_size, config.hidden_size]}"
+161 +         )
+162 |
+    |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/models/custom_modeling/idefics_config.py:21:1
+   |
+20 | """Idefics model configuration"""
+21 +
+22 | import copy
+   |
+
+unformatted: File would be reformatted
+    --> server/text_generation_server/models/custom_modeling/idefics_modeling.py:21:1
+     |
+20   | """PyTorch Idefics model."""
+21   +
+22   | from typing import List, Optional, Tuple, Union
+--------------------------------------------------------------------------------
+584  |                 _,
+     -             ) = (
+     -                 key_value_states.size()
+     -             )  # Note that, in this case, `kv_len` == `kv_seq_len`
+585  +             ) = key_value_states.size()  # Note that, in this case, `kv_len` == `kv_seq_len`
+586  |             key_states = (
+--------------------------------------------------------------------------------
+1232 |                 image_hidden_states = self.perceiver_resampler(image_hidden_states)
+     -             image_seq_len, image_hidden_size = image_hidden_states.size(
+     -                 1
+     -             ), image_hidden_states.size(2)
+1233 +             image_seq_len, image_hidden_size = (
+1234 +                 image_hidden_states.size(1),
+1235 +                 image_hidden_states.size(2),
+1236 +             )
+1237 |             image_hidden_states = image_hidden_states.view(
+     |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/models/custom_modeling/idefics_perceiver.py:39:1
+   |
+38 | """
+39 +
+40 | from typing import Optional, Tuple
+   |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/models/custom_modeling/idefics_vision.py:17:1
+   |
+16 |
+   -
+17 | from dataclasses import dataclass
+   |
+
+unformatted: File would be reformatted
+    --> server/text_generation_server/models/custom_modeling/mpt_modeling.py:61:19
+     |
+60   |         bias_k_part = bias_slice_[
+     -             bias_h
+     -             + bias_rank * bias_block_size : bias_h
+61   +             bias_h + bias_rank * bias_block_size : bias_h
+62   |             + (bias_rank + 1) * bias_block_size
+63   |         ]
+64   |         bias_v_part = bias_slice_[
+     -             2 * bias_h
+     -             + bias_rank * bias_block_size : 2 * bias_h
+65   +             2 * bias_h + bias_rank * bias_block_size : 2 * bias_h
+66   |             + (bias_rank + 1) * bias_block_size
+--------------------------------------------------------------------------------
+1006 |         S = input_ids.size(1)
+     -         assert (
+     -             S <= self.config.max_seq_len
+     -         ), f"Cannot forward input with seq_len={S}, this model only supports seq_len<={self.config.max_seq_len}"
+1007 +         assert S <= self.config.max_seq_len, (
+1008 +             f"Cannot forward input with seq_len={S}, this model only supports seq_len<={self.config.max_seq_len}"
+1009 +         )
+1010 |         tok_emb = self.wte(input_ids)
+     |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/custom_modeling/t5_modeling.py:379:20
+    |
+378 |         if past_key_value is not None:
+    -             assert (
+    -                 len(past_key_value) == 2
+    -             ), f"past_key_value should have 2 past states: keys and values. Got {len(past_key_value)} past states"
+379 +             assert len(past_key_value) == 2, (
+380 +                 f"past_key_value should have 2 past states: keys and values. Got {len(past_key_value)} past states"
+381 +             )
+382 |             real_seq_length += (
+--------------------------------------------------------------------------------
+776 |
+    -         assert (
+    -             pad_token_id is not None
+    -         ), "self.model.config.pad_token_id has to be defined."
+777 +         assert pad_token_id is not None, (
+778 +             "self.model.config.pad_token_id has to be defined."
+779 +         )
+780 |         # replace possible -100 values in labels by `pad_token_id`
+--------------------------------------------------------------------------------
+858 |         if inputs_embeds is None:
+    -             assert (
+    -                 self.embed_tokens is not None
+    -             ), "You have to initialize the model with valid token embeddings"
+859 +             assert self.embed_tokens is not None, (
+860 +                 "You have to initialize the model with valid token embeddings"
+861 +             )
+862 |             inputs_embeds = self.embed_tokens(input_ids)
+--------------------------------------------------------------------------------
+873 |         if use_cache is True:
+    -             assert (
+    -                 self.is_decoder
+    -             ), f"`use_cache` can only be set to `True` if {self} is used as a decoder"
+874 +             assert self.is_decoder, (
+875 +                 f"`use_cache` can only be set to `True` if {self} is used as a decoder"
+876 +             )
+877 |
+    |
+
+unformatted: File would be reformatted
+    --> server/text_generation_server/models/flash_causal_lm.py:295:20
+     |
+294  |
+     -             assert (
+     -                 cache_length <= prompt_length
+     -             ), f"Prefix {cache_length} vs input {prompt_length}"
+295  +             assert cache_length <= prompt_length, (
+296  +                 f"Prefix {cache_length} vs input {prompt_length}"
+297  +             )
+298  |             if cache_length == prompt_length:
+--------------------------------------------------------------------------------
+314  |                 ]
+     -                 assert (
+     -                     len(postfix_ids) == input_length
+     -                 ), "Rust and Python tokenizers are not aligned"
+315  +                 assert len(postfix_ids) == input_length, (
+316  +                     "Rust and Python tokenizers are not aligned"
+317  +                 )
+318  |             else:
+--------------------------------------------------------------------------------
+1866 |         cuda_graph["cache_lengths"].zero_()
+     -         cuda_graph["cache_lengths"][
+     -             : cache_lengths_tensor.shape[0]
+     -         ] = cache_lengths_tensor
+1867 +         cuda_graph["cache_lengths"][: cache_lengths_tensor.shape[0]] = (
+1868 +             cache_lengths_tensor
+1869 +         )
+1870 |
+     |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/models/globals.py:18:8
+   |
+17 | _expected = {"paged", "flashdecoding", "flashdecoding-ipex", "flashinfer"}
+   - assert (
+   -     ATTENTION in _expected
+   - ), f"Attention is not valid {ATTENTION}, expected {_expected}"
+18 + assert ATTENTION in _expected, (
+19 +     f"Attention is not valid {ATTENTION}, expected {_expected}"
+20 + )
+21 | log_master(logger.info, f"Using Attention = {ATTENTION}")
+   |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/idefics_causal_lm.py:202:42
+    |
+201 |         position_ids.masked_fill_(tokenized_inputs["attention_mask"] == 0, 1)
+    -         all_input_ids = tokenized_inputs["input_ids"].T.split(
+202 +         all_input_ids = tokenized_inputs[
+203 +             "input_ids"
+204 +         ].T.split(
+205 |             1, dim=1
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/mamba.py:593:52
+    |
+592 |         cuda_graph["input_ids"][:bs] = input_ids
+    -         cuda_graph["inference_params"].conv_states[
+    -             :, :bs
+    -         ] = inference_params.conv_states
+593 +         cuda_graph["inference_params"].conv_states[:, :bs] = (
+594 +             inference_params.conv_states
+595 +         )
+596 |         cuda_graph["inference_params"].ssm_states[:, :bs] = inference_params.ssm_states
+--------------------------------------------------------------------------------
+617 |         start = time.time_ns()
+    -         input_ids = (
+    -             batch.input_ids
+    -         )  # batch.past_input_ids if batch.past_input_ids is not None else batch.input_ids
+618 +         input_ids = batch.input_ids  # batch.past_input_ids if batch.past_input_ids is not None else batch.input_ids
+619 |
+    |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/models/mllama_causal_lm.py:364:37
+    |
+363 |         cuda_graph["cache_lengths"].zero_()
+    -         cuda_graph["cache_lengths"][
+    -             : cache_lengths_tensor.shape[0]
+    -         ] = cache_lengths_tensor
+364 +         cuda_graph["cache_lengths"][: cache_lengths_tensor.shape[0]] = (
+365 +             cache_lengths_tensor
+366 +         )
+367 |
+    |
+
+unformatted: File would be reformatted
+    --> server/text_generation_server/models/vlm_causal_lm.py:485:20
+     |
+484  |
+     -             assert (
+     -                 length <= num_tokens
+     -             ), f"{length} > {num_tokens} Image is truncated, try increasing --max-batch-prefill-tokens"
+485  +             assert length <= num_tokens, (
+486  +                 f"{length} > {num_tokens} Image is truncated, try increasing --max-batch-prefill-tokens"
+487  +             )
+488  |
+489  |             pos = torch.searchsorted(img_start_token_pos, last_pos, right=False)
+490  |             index = img_start_token_pos[pos]
+     -             assert torch.equal(
+     -                 input_ids_t[index : index + length], tokens
+     -             ), "Image tokens not found in input_ids"
+491  +             assert torch.equal(input_ids_t[index : index + length], tokens), (
+492  +                 "Image tokens not found in input_ids"
+493  +             )
+494  |
+--------------------------------------------------------------------------------
+656  |
+     -                 assert (
+     -                     image_position.id in self.encoder_cache[i]
+     -                 ), f"image_id {image_position.id} not in encoder_cache {self.encoder_cache[i]}"
+657  +                 assert image_position.id in self.encoder_cache[i], (
+658  +                     f"image_id {image_position.id} not in encoder_cache {self.encoder_cache[i]}"
+659  +                 )
+660  |                 encoder_output = self.encoder_cache[i][image_position.id]
+--------------------------------------------------------------------------------
+1109 |         cuda_graph["cache_lengths"].zero_()
+     -         cuda_graph["cache_lengths"][
+     -             : cache_lengths_tensor.shape[0]
+     -         ] = cache_lengths_tensor
+1110 +         cuda_graph["cache_lengths"][: cache_lengths_tensor.shape[0]] = (
+1111 +             cache_lengths_tensor
+1112 +         )
+1113 |
+     |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/utils/dist.py:31:16
+   |
+30 |     def allgather(self, inputs, local_tensor, **kwargs):
+   -         assert (
+   -             len(inputs[0]) == len(local_tensor) == 1
+   -         ), f"{len(inputs[0])} != {len(local_tensor)} != 1, and the FakeGroup is supposed to join on simple tensors"
+31 +         assert len(inputs[0]) == len(local_tensor) == 1, (
+32 +             f"{len(inputs[0])} != {len(local_tensor)} != 1, and the FakeGroup is supposed to join on simple tensors"
+33 +         )
+34 |         for input_ in inputs:
+--------------------------------------------------------------------------------
+76 |                 if torch.xpu.is_available():
+   -                     assert (
+   -                         WORLD_SIZE <= torch.xpu.device_count()
+   -                     ), "Each process is one xpu"
+77 +                     assert WORLD_SIZE <= torch.xpu.device_count(), (
+78 +                         "Each process is one xpu"
+79 +                     )
+80 |                     device = RANK % torch.xpu.device_count()
+   |
+
+unformatted: File would be reformatted
+  --> server/text_generation_server/utils/watermark.py:42:20
+   |
+41 |         if isinstance(input_ids, list):
+   -             assert (
+   -                 len(input_ids) >= 1
+   -             ), "requires at least a 1 token prefix sequence to seed rng"
+42 +             assert len(input_ids) >= 1, (
+43 +                 "requires at least a 1 token prefix sequence to seed rng"
+44 +             )
+45 |             prev_token = input_ids[-1]
+46 |         else:
+47 |             assert len(input_ids) == 1
+48 |             input_ids = input_ids[0]
+   -             assert (
+   -                 input_ids.shape[-1] >= 1
+   -             ), "requires at least a 1 token prefix sequence to seed rng"
+49 +             assert input_ids.shape[-1] >= 1, (
+50 +                 "requires at least a 1 token prefix sequence to seed rng"
+51 +             )
+52 |             prev_token = input_ids[-1].item()
+   |
+
+unformatted: File would be reformatted
+   --> server/text_generation_server/utils/weights.py:274:16
+    |
+273 |         size = slice_.get_shape()[dim]
+    -         assert (
+    -             size % world_size == 0
+    -         ), f"The choosen size {size} is not compatible with sharding on {world_size} shards"
+274 +         assert size % world_size == 0, (
+275 +             f"The choosen size {size} is not compatible with sharding on {world_size} shards"
+276 +         )
+277 |         return self.get_partial_sharded(
+--------------------------------------------------------------------------------
+313 |         for block_size in block_sizes:
+    -             assert (
+    -                 block_size % world_size == 0
+    -             ), f"Prepacked tensor cannot be sharded across {world_size} shards"
+314 +             assert block_size % world_size == 0, (
+315 +                 f"Prepacked tensor cannot be sharded across {world_size} shards"
+316 +             )
+317 |             shard_block_size = block_size // world_size
+--------------------------------------------------------------------------------
+433 |         total_blocks = sum(blocks)
+    -         assert (
+    -             total_size % total_blocks == 0
+    -         ), f"Cannot split {total_size} in proportional blocks: {blocks}"
+434 +         assert total_size % total_blocks == 0, (
+435 +             f"Cannot split {total_size} in proportional blocks: {blocks}"
+436 +         )
+437 |         part_size = total_size // total_blocks
+    |
+
+99 files would be reformatted, 337 files already formatted

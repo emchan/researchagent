@@ -1,0 +1,7 @@
+project: sglang
+repo_dir: /mnt/f/git-repos/sglang
+head: be59d5659e8fbdea5bca75b4235db90dd409cf30
+branch: main
+remote: https://github.com/sgl-project/sglang
+last_commit: be59d5659e8fbdea5bca75b4235db90dd409cf30 | Kevin Mi | Tue Dec 1 01:59:20 2026 -0800 | [Feat] [AMD] inkling2: Support deterministic inference on MI35x (#54044)
+checked_date: 2026-12-09

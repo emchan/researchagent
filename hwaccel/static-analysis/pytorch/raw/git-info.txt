@@ -1,0 +1,7 @@
+project: pytorch
+repo_dir: /mnt/f/git-repos/pytorch
+head: 80de7d1100e5d566c62be25bc8ccaf92ca9a32f4
+branch: main
+remote: https://github.com/pytorch/pytorch
+last_commit: 80de7d1100e5d566c62be25bc8ccaf92ca9a32f4 | Aaron Orenstein | Mon Nov 30 07:58:14 2026 -0800 | [PyObject dispatch] Record ops for the profiler again (#202567)
+checked_date: 2026-12-09

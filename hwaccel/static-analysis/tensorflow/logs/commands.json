@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 5.0,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 5.1,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 3.3,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 11.0,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 156.3,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 308.7,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 17.4,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=326"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=2 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/tensorflow ci/official/utilities/convert_msys_paths_to_win_paths.py ci/official/utilities/extract_resultstore_links.py configure.py pr_review_agent/agent/__init__.py pr_review_agent/agent/agent.py pr_review_agent/agent/main.py pr_review_agent/agent/settings.py pr_review_agent/agent/utils.py pr_review_agent/test_idempotency.py tensorflow/__init__.py tensorflow/api_template.__init__.py tensorflow/api_template_v1.__init__.py tensorflow/c/experimental/saved_model/internal/testdata/gen_saved_models.py tensorflow/cc/saved_model/testdata/generate_chunked_models.py tensorflow/cc/saved_model/testdata/generate_saved_models.py tensorflow/compat_template.__init__.py tensorflow/compat_template_v1.__init__.py tensorflow/compiler/aot/tests/make_test_graphs.py tensorflow/compiler/jit/ops/xla_ops_grad.py tensorflow/compiler/mlir/lite/experimental/tac/tac.py tensorflow/compiler/mlir/lite/python/wrap_converter.py tensorflow/compiler/mlir/lite/runlit.cfg.py tensorflow/compiler/mlir/lite/runlit.site.cfg.py tensorflow/compiler/mlir/lite/tests/debuginfo/concrete_function_error.py tensorflow/compiler/mlir/lite/tests/debuginfo/saved_model_error.py tensorflow/compiler/mlir/quantization/common/python/testing.py tensorflow/compiler/mlir/quantization/common/python/testing_test.py tensorflow/compiler/mlir/quantization/stablehlo/python/integration_test/quantize_model_test.py tensorflow/compiler/mlir/quantization/stablehlo/python/integration_test/quantize_model_test_base.py tensorflow/compiler/mlir/quantization/stablehlo/python/quantization.py tensorflow/compiler/mlir/quantization/tensorflow/calibrator/calibration_algorithm.py tensorflow/compiler/mlir/quantization/tensorflow/calibrator/calibration_algorithm_test.py tensorflow/compiler/mlir/quantization/tensorflow/calibrator/integration_test/custom_aggregator_op_test.py tensorflow/compiler/mlir/quantization/tensorflow/gen_quantized_function_library.py tensorflow/compiler/mlir/quantization/tensorflow/python/integration_test/concurrency_test.py tensorflow/compiler/mlir/quantization/tensorflow/python/integration_test/quantize_model_test.py tensorflow/compiler/mlir/quantization/tensorflow/python/integration_test/quantize_model_test_base.py tensorflow/compiler/mlir/quantization/tensorflow/python/py_function_lib.py tensorflow/compiler/mlir/quantization/tensorflow/python/py_function_lib_test.py tensorflow/compiler/mlir/quantization/tensorflow/python/pywrap_quantize_model_test.py tensorflow/compiler/mlir/quantization/tensorflow/python/quantize_model.py tensorflow/compiler/mlir/quantization/tensorflow/python/representative_dataset.py tensorflow/compiler/mlir/quantization/tensorflow/python/representative_dataset_test.py tensorflow/compiler/mlir/quantization/tensorflow/python/save_model.py tensorflow/compiler/mlir/runlit.cfg.py tensorflow/compiler/mlir/runlit.site.cfg.py tensorflow/compiler/mlir/stablehlo/stablehlo.py tensorflow/compiler/mlir/stablehlo/stablehlo_test.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/basic.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/basic_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/basic_v1_no_variable_lifting.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/call_to_exported.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/common.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/common_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/control_flow_duplicate_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/control_flow_upgrade_legacy_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/cyclic_object_graph.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/dag_object_graph.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/debug_info.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/defun_export.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/duplicate_method_names_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/exported_python_args.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/hash_table_asset_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/hash_table_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/import_restore_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/include_variables_in_init_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/keras.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/multi_arguments_results_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/multi_variables_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/no_input_shape_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/partially_shaped_variables.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/remove_init_variable_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/shapes_for_arguments.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/shared_variable_v1.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/structured_input.py tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/structured_output.py tensorflow/compiler/mlir/tensorflow_to_stablehlo/python/integration_test/tensorflow_to_stablehlo_test.py tensorflow/compiler/mlir/tfr/define_op_template.py tensorflow/compiler/mlir/tfr/python/composite.py tensorflow/compiler/mlir/tfr/python/op_reg_gen.py tensorflow/compiler/mlir/tfr/python/op_reg_gen_test.py tensorflow/compiler/mlir/tfr/python/test_utils.py tensorflow/compiler/mlir/tfr/python/tfr_gen.py tensorflow/compiler/mlir/tfr/python/tfr_gen_test.py tensorflow/compiler/mlir/tosa/runlit.cfg.py tensorflow/compiler/mlir/tosa/runlit.site.cfg.py tensorflow/compiler/tests/__init__.py tensorflow/compiler/tests/adadelta_test.py tensorflow/compiler/tests/adagrad_da_test.py tensorflow/compiler/tests/adagrad_test.py tensorflow/compiler/tests/adam_test.py tensorflow/compiler/tests/add_n_test.py tensorflow/compiler/tests/approx_topk_test.py tensorflow/compiler/tests/argminmax_test.py tensorflow/compiler/tests/async_comp_test.py tensorflow/compiler/tests/binary_ops_test.py tensorflow/compiler/tests/bincount_op_test.py tensorflow/compiler/tests/bucketize_op_test.py tensorflow/compiler/tests/case_test.py tensorflow/compiler/tests/cast_ops_test.py tensorflow/compiler/tests/cast_test.py tensorflow/compiler/tests/categorical_op_test.py tensorflow/compiler/tests/cholesky_op_test.py tensorflow/compiler/tests/clustering_test.py tensorflow/compiler/tests/complex_div_test.py tensorflow/compiler/tests/concat_ops_test.py tensorflow/compiler/tests/cond_test.py tensorflow/compiler/tests/const_arg_test.py tensorflow/compiler/tests/const_test.py tensorflow/compiler/tests/conv2d_test.py tensorflow/compiler/tests/conv3d_test.py tensorflow/compiler/tests/conv_node_name_test.py tensorflow/compiler/tests/data_format_ops_test.py tensorflow/compiler/tests/dense_layer_test.py tensorflow/compiler/tests/depthwise_conv_op_test.py tensorflow/compiler/tests/dynamic_slice_ops_test.py tensorflow/compiler/tests/dynamic_stitch_test.py tensorflow/compiler/tests/eager_test.py tensorflow/compiler/tests/einsum_op_test.py tensorflow/python/__init__.py",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 13.8,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/tensorflow tensorflow/__init__.py configure.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/tensorflow",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 9.3,
+  "status": "exit=1"
+ }
+]

@@ -1,0 +1,2 @@
+root license-like files: LICENSE
+config files present: Makefile, setup.py

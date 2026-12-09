@@ -1,0 +1,66 @@
+{
+ "project": "msccl",
+ "head": "ed4d30a87e955bdf76116242574908eb85dad32a",
+ "checked_date": "2026-12-09",
+ "tracked_files": 168,
+ "license": "LICENSE.txt: ",
+ "findings_total": 3,
+ "findings_by_severity": {
+  "high": 3
+ },
+ "findings_by_status": {
+  "reported (unverified; environment-limited check)": 3
+ },
+ "findings_by_tool": {
+  "gcc 13.3.0 -fsyntax-only": 3
+ },
+ "gcc_syntax_samples": {
+  "attempted": 8,
+  "outcomes": {
+   "failed-env": 5,
+   "pass": 2,
+   "failed": 1
+  }
+ },
+ "gcc_fanalyzer_samples": {
+  "attempted": 2,
+  "ran": 2
+ },
+ "node_checked": 0,
+ "python_checked": 1,
+ "cargo": "not-run: no Cargo.toml in this project",
+ "secret_pattern_hits_raw": 0,
+ "symbol_index_file_counts": {
+  "cuda_kernel_marker(__global__/__device__)": 23,
+  "cuda_kernel_launch(<<<)": 1,
+  "cuda_runtime_api(cudaXxx() calls)": 24,
+  "hip_api(hipXxx() calls)": 0,
+  "sycl(sycl::/nd_range/kernel_handler)": 1,
+  "opencl(clXxx API)": 1,
+  "metal(MTL/MTLCommand)": 0,
+  "vulkan(vkCmd/VkDevice)": 0,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+  "triton(@triton.jit/tl.)": 0,
+  "rust_unsafe(unsafe blocks)": 0,
+  "capability_api(make_callgraph CAP_RE subset)": 2
+ },
+ "ran": [
+  "git grep index",
+  "gcc -fsyntax-only (bounded sample)",
+  "node --check (bounded sample)",
+  "python compile() (bounded sample)",
+  "gcc -fanalyzer (passed-syntax subset)"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "codeql",
+  "shellcheck",
+  "go vet",
+  "miri",
+  "nvcc/hipcc/icx (no GPU toolchains)",
+  "sanitizer builds",
+  "full-tree compilation"
+ ]
+}

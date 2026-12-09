@@ -1,0 +1,2 @@
+root license-like files: LICENSE
+config files present: CMakeLists.txt, mypy.ini, pyproject.toml, setup.cfg, setup.py

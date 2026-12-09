@@ -1,0 +1,71 @@
+{
+ "project": "pytorch",
+ "head": "80de7d1100e5d566c62be25bc8ccaf92ca9a32f4",
+ "checked_date": "2026-12-09",
+ "tracked_files": 22403,
+ "license": "LICENSE: From PyTorch:",
+ "findings_total": 305,
+ "findings_by_severity": {
+  "medium": 2,
+  "high": 300,
+  "info": 3
+ },
+ "findings_by_status": {
+  "reported (unverified; environment-limited check)": 2,
+  "reported (unverified; possible false positive; redacted)": 300,
+  "false positive (node --check parsed ESM .js as CommonJS; re-verified PASS as .mjs in /tmp/opencode/esm-recheck; clone untouched)": 3
+ },
+ "findings_by_tool": {
+  "gcc 13.3.0 -fsyntax-only": 2,
+  "git grep (secret pattern)": 300,
+  "node 18 --check": 3
+ },
+ "gcc_syntax_samples": {
+  "attempted": 6,
+  "outcomes": {
+   "failed-env": 4,
+   "failed": 2
+  }
+ },
+ "gcc_fanalyzer_samples": {
+  "attempted": 0,
+  "ran": 0
+ },
+ "node_checked": 5,
+ "python_checked": 4,
+ "cargo": "not-run: no Cargo.toml in this project",
+ "secret_pattern_hits_raw": 533,
+ "symbol_index_file_counts": {
+  "cuda_kernel_marker(__global__/__device__)": 295,
+  "cuda_kernel_launch(<<<)": 161,
+  "cuda_runtime_api(cudaXxx() calls)": 160,
+  "hip_api(hipXxx() calls)": 29,
+  "sycl(sycl::/nd_range/kernel_handler)": 99,
+  "opencl(clXxx API)": 3,
+  "metal(MTL/MTLCommand)": 29,
+  "vulkan(vkCmd/VkDevice)": 17,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 1,
+  "triton(@triton.jit/tl.)": 264,
+  "rust_unsafe(unsafe blocks)": 175,
+  "capability_api(make_callgraph CAP_RE subset)": 388
+ },
+ "ran": [
+  "git grep index",
+  "gcc -fsyntax-only (bounded sample)",
+  "node --check (bounded sample)",
+  "python compile() (bounded sample)"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "codeql",
+  "shellcheck",
+  "go vet",
+  "miri",
+  "nvcc/hipcc/icx (no GPU toolchains)",
+  "sanitizer builds",
+  "full-tree compilation"
+ ],
+ "false_positives_noted": "5 ESM-context node --check artifacts reclassified (mlx:2, pytorch:3)"
+}

@@ -1,0 +1,66 @@
+{
+ "project": "deep-gemm",
+ "head": "09e7d8e7edfb12b84042526bff814844b2c1dbbf",
+ "checked_date": "2026-12-09",
+ "tracked_files": 189,
+ "license": "LICENSE: MIT License",
+ "findings_total": 19,
+ "findings_by_severity": {
+  "medium": 8,
+  "high": 11
+ },
+ "findings_by_status": {
+  "reported (unverified; environment-limited check)": 8,
+  "reported (unverified; possible false positive; redacted)": 11
+ },
+ "findings_by_tool": {
+  "gcc 13.3.0 -fsyntax-only": 8,
+  "git grep (secret pattern)": 11
+ },
+ "gcc_syntax_samples": {
+  "attempted": 8,
+  "outcomes": {
+   "failed": 8
+  }
+ },
+ "gcc_fanalyzer_samples": {
+  "attempted": 0,
+  "ran": 0
+ },
+ "node_checked": 0,
+ "python_checked": 4,
+ "cargo": "not-run: no Cargo.toml in this project",
+ "secret_pattern_hits_raw": 11,
+ "symbol_index_file_counts": {
+  "cuda_kernel_marker(__global__/__device__)": 30,
+  "cuda_kernel_launch(<<<)": 0,
+  "cuda_runtime_api(cudaXxx() calls)": 30,
+  "hip_api(hipXxx() calls)": 0,
+  "sycl(sycl::/nd_range/kernel_handler)": 0,
+  "opencl(clXxx API)": 0,
+  "metal(MTL/MTLCommand)": 0,
+  "vulkan(vkCmd/VkDevice)": 0,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+  "triton(@triton.jit/tl.)": 4,
+  "rust_unsafe(unsafe blocks)": 0,
+  "capability_api(make_callgraph CAP_RE subset)": 87
+ },
+ "ran": [
+  "git grep index",
+  "gcc -fsyntax-only (bounded sample)",
+  "node --check (bounded sample)",
+  "python compile() (bounded sample)"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "codeql",
+  "shellcheck",
+  "go vet",
+  "miri",
+  "nvcc/hipcc/icx (no GPU toolchains)",
+  "sanitizer builds",
+  "full-tree compilation"
+ ]
+}

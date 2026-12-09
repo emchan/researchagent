@@ -679,9 +679,11 @@ def main():
             ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
-            ("callgraph", "Call graph", "docs/callgraph.md")]
+            ("callgraph", "Call graph", "docs/callgraph.md"),
+            ("snippets", "Snippets", "docs/snippets.md"),
+            ("staticanalysis", "Static analysis", "docs/static-analysis.md")]
     tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives", "drivers",
-               "authors", "dependencies", "callgraph"}
+               "authors", "dependencies", "callgraph", "snippets", "staticanalysis"}
     heading_ids = set(tab_ids)
     panels = []
     for key, label, path in docs:
@@ -826,6 +828,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button data-tab=drivers>Drivers</button>
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
+  <button data-tab=snippets>Snippets</button><button data-tab=staticanalysis>Static analysis</button>
 </nav>
 <div id=findbar><div id=find>
   <input id=sectionq type=search placeholder="Search all sections (e.g. softmax, SWOT, Metal)" aria-label="Search all sections" aria-controls=sectionhits autocomplete=off>

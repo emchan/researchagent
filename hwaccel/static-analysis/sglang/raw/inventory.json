@@ -1,0 +1,286 @@
+{
+ "project": "sglang",
+ "repo_dir": "/mnt/f/git-repos/sglang",
+ "head": "be59d5659e8fbdea5bca75b4235db90dd409cf30",
+ "by_ext": {
+  "(none)": {
+   "files": 38,
+   "bytes": 109970
+  },
+  ".bmp": {
+   "files": 1,
+   "bytes": 6134
+  },
+  ".cc": {
+   "files": 5,
+   "bytes": 60010
+  },
+  ".cfg": {
+   "files": 1,
+   "bytes": 79
+  },
+  ".cjs": {
+   "files": 4,
+   "bytes": 27018
+  },
+  ".cmake": {
+   "files": 1,
+   "bytes": 904
+  },
+  ".co": {
+   "files": 1,
+   "bytes": 129992
+  },
+  ".conf": {
+   "files": 1,
+   "bytes": 682
+  },
+  ".cpp": {
+   "files": 48,
+   "bytes": 894841
+  },
+  ".css": {
+   "files": 3,
+   "bytes": 57918
+  },
+  ".csv": {
+   "files": 8,
+   "bytes": 127814
+  },
+  ".cu": {
+   "files": 55,
+   "bytes": 1176584
+  },
+  ".cu134": {
+   "files": 1,
+   "bytes": 46506
+  },
+  ".cuh": {
+   "files": 360,
+   "bytes": 5499827
+  },
+  ".dockerfile": {
+   "files": 16,
+   "bytes": 132007
+  },
+  ".fake_kv_worker": {
+   "files": 1,
+   "bytes": 251
+  },
+  ".fake_worker": {
+   "files": 1,
+   "bytes": 158
+  },
+  ".gif": {
+   "files": 1,
+   "bytes": 5476
+  },
+  ".h": {
+   "files": 88,
+   "bytes": 1032006
+  },
+  ".hip": {
+   "files": 8,
+   "bytes": 91611
+  },
+  ".hpp": {
+   "files": 10,
+   "bytes": 158473
+  },
+  ".html": {
+   "files": 3,
+   "bytes": 14083
+  },
+  ".in": {
+   "files": 2,
+   "bytes": 130
+  },
+  ".ini": {
+   "files": 1,
+   "bytes": 476
+  },
+  ".inl": {
+   "files": 1,
+   "bytes": 13153
+  },
+  ".ipynb": {
+   "files": 3,
+   "bytes": 96668
+  },
+  ".jinja": {
+   "files": 9,
+   "bytes": 35455
+  },
+  ".jinja2": {
+   "files": 5,
+   "bytes": 34378
+  },
+  ".jpeg": {
+   "files": 2,
+   "bytes": 761743
+  },
+  ".jpg": {
+   "files": 6,
+   "bytes": 71610
+  },
+  ".js": {
+   "files": 7,
+   "bytes": 120936
+  },
+  ".json": {
+   "files": 949,
+   "bytes": 8005050
+  },
+  ".jsonl": {
+   "files": 3,
+   "bytes": 10338
+  },
+  ".jsx": {
+   "files": 237,
+   "bytes": 4926629
+  },
+  ".lock": {
+   "files": 3,
+   "bytes": 292533
+  },
+  ".md": {
+   "files": 206,
+   "bytes": 1993269
+  },
+  ".mdx": {
+   "files": 401,
+   "bytes": 7628071
+  },
+  ".metal": {
+   "files": 3,
+   "bytes": 32995
+  },
+  ".mjs": {
+   "files": 10,
+   "bytes": 125769
+  },
+  ".mp4": {
+   "files": 2,
+   "bytes": 12580
+  },
+  ".mu": {
+   "files": 5,
+   "bytes": 93476
+  },
+  ".muh": {
+   "files": 2,
+   "bytes": 23876
+  },
+  ".patch": {
+   "files": 4,
+   "bytes": 8158
+  },
+  ".pbtxt": {
+   "files": 1,
+   "bytes": 342
+  },
+  ".pkl": {
+   "files": 1,
+   "bytes": 734
+  },
+  ".png": {
+   "files": 81,
+   "bytes": 13189885
+  },
+  ".properties": {
+   "files": 1,
+   "bytes": 507
+  },
+  ".proto": {
+   "files": 16,
+   "bytes": 138715
+  },
+  ".py": {
+   "files": 9602,
+   "bytes": 122025362
+  },
+  ".pyi": {
+   "files": 1,
+   "bytes": 2968
+  },
+  ".router": {
+   "files": 1,
+   "bytes": 1779
+  },
+  ".rs": {
+   "files": 437,
+   "bytes": 11319220
+  },
+  ".s": {
+   "files": 2,
+   "bytes": 37360
+  },
+  ".sample": {
+   "files": 1,
+   "bytes": 3966
+  },
+  ".sh": {
+   "files": 86,
+   "bytes": 551620
+  },
+  ".svg": {
+   "files": 14,
+   "bytes": 709946
+  },
+  ".tmpl": {
+   "files": 5,
+   "bytes": 34756
+  },
+  ".toml": {
+   "files": 34,
+   "bytes": 73415
+  },
+  ".txt": {
+   "files": 12,
+   "bytes": 101785
+  },
+  ".webm": {
+   "files": 7,
+   "bytes": 74556
+  },
+  ".webp": {
+   "files": 2,
+   "bytes": 7366
+  },
+  ".woff2": {
+   "files": 2,
+   "bytes": 51728
+  },
+  ".yaml": {
+   "files": 61,
+   "bytes": 173600
+  },
+  ".yml": {
+   "files": 148,
+   "bytes": 1338514
+  }
+ },
+ "total_files": 13031,
+ "total_bytes": 183697761,
+ "big_files": [],
+ "top_dirs": {
+  "python": 7269,
+  "test": 3466,
+  "docs": 725,
+  "rust": 320,
+  "sgl-router": 308,
+  "scripts": 219,
+  ".github": 160,
+  "benchmark": 150,
+  ".agents": 112,
+  "examples": 105,
+  "tools": 85,
+  "docker": 32,
+  "assets": 25,
+  "3rdparty": 17,
+  "proto": 15,
+  ".claude": 11,
+  "(root)": 10,
+  ".devcontainer": 2
+ }
+}

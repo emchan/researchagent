@@ -1,0 +1,66 @@
+{
+ "project": "cutlass",
+ "head": "3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc",
+ "checked_date": "2026-12-09",
+ "tracked_files": 8254,
+ "license": "LICENSE.txt: Copyright (c) 2017 - 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+ "findings_total": 94,
+ "findings_by_severity": {
+  "medium": 6,
+  "high": 88
+ },
+ "findings_by_status": {
+  "reported (unverified; environment-limited check)": 6,
+  "reported (unverified; possible false positive; redacted)": 88
+ },
+ "findings_by_tool": {
+  "gcc 13.3.0 -fsyntax-only": 6,
+  "git grep (secret pattern)": 88
+ },
+ "gcc_syntax_samples": {
+  "attempted": 6,
+  "outcomes": {
+   "failed": 6
+  }
+ },
+ "gcc_fanalyzer_samples": {
+  "attempted": 0,
+  "ran": 0
+ },
+ "node_checked": 5,
+ "python_checked": 4,
+ "cargo": "not-run: no Cargo.toml in this project",
+ "secret_pattern_hits_raw": 88,
+ "symbol_index_file_counts": {
+  "cuda_kernel_marker(__global__/__device__)": 145,
+  "cuda_kernel_launch(<<<)": 137,
+  "cuda_runtime_api(cudaXxx() calls)": 371,
+  "hip_api(hipXxx() calls)": 0,
+  "sycl(sycl::/nd_range/kernel_handler)": 1,
+  "opencl(clXxx API)": 0,
+  "metal(MTL/MTLCommand)": 1,
+  "vulkan(vkCmd/VkDevice)": 0,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+  "triton(@triton.jit/tl.)": 1,
+  "rust_unsafe(unsafe blocks)": 6,
+  "capability_api(make_callgraph CAP_RE subset)": 683
+ },
+ "ran": [
+  "git grep index",
+  "gcc -fsyntax-only (bounded sample)",
+  "node --check (bounded sample)",
+  "python compile() (bounded sample)"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "codeql",
+  "shellcheck",
+  "go vet",
+  "miri",
+  "nvcc/hipcc/icx (no GPU toolchains)",
+  "sanitizer builds",
+  "full-tree compilation"
+ ]
+}

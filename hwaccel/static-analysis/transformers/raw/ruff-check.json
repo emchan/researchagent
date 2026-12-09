@@ -1,0 +1,3206 @@
+[
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 83,
+      "row": 174
+    },
+    "filename": "/mnt/f/git-repos/transformers/.circleci/create_circleci_config.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "key == \"doctest-modules\"",
+          "end_location": {
+            "column": 83,
+            "row": 174
+          },
+          "location": {
+            "column": 57,
+            "row": 174
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 57,
+      "row": 174
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 174,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 85,
+      "row": 178
+    },
+    "filename": "/mnt/f/git-repos/transformers/examples/generate/transformers_serve_cb_eval_job.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "args.cb_num_blocks or 'auto'",
+          "end_location": {
+            "column": 85,
+            "row": 178
+          },
+          "location": {
+            "column": 33,
+            "row": 178
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 33,
+      "row": 178
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 178,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 103,
+      "row": 179
+    },
+    "filename": "/mnt/f/git-repos/transformers/examples/generate/transformers_serve_cb_eval_job.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "args.cb_max_batch_tokens or 'auto'",
+          "end_location": {
+            "column": 103,
+            "row": 179
+          },
+          "location": {
+            "column": 39,
+            "row": 179
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 39,
+      "row": 179
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 179,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 20,
+      "row": 33
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/cli/serve.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import enum",
+          "end_location": {
+            "column": 12,
+            "row": 18
+          },
+          "location": {
+            "column": 1,
+            "row": 18
+          }
+        },
+        {
+          "content": "(enum.StrEnum)",
+          "end_location": {
+            "column": 36,
+            "row": 33
+          },
+          "location": {
+            "column": 20,
+            "row": 33
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 33
+    },
+    "message": "Class ReasoningMode inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 33,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 79,
+      "row": 379
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/feature_extraction_sequence_utils.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "sampling_rate or self.sampling_rate",
+          "end_location": {
+            "column": 79,
+            "row": 379
+          },
+          "location": {
+            "column": 25,
+            "row": 379
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 25,
+      "row": 379
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 379,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 54,
+      "row": 32
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/generation/candidate_generator.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 33
+          },
+          "location": {
+            "column": 1,
+            "row": 32
+          }
+        }
+      ],
+      "message": "Remove definition: `GenerationConfig`"
+    },
+    "location": {
+      "column": 38,
+      "row": 32
+    },
+    "message": "Redefinition of unused `GenerationConfig` from line 25: `GenerationConfig` redefined here",
+    "name": "redefined-while-unused",
+    "noqa_row": 32,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 55,
+      "row": 472
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/integrations/integration_utils.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "wandb.run or wandb.init()",
+          "end_location": {
+            "column": 55,
+            "row": 472
+          },
+          "location": {
+            "column": 15,
+            "row": 472
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 15,
+      "row": 472
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 472,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 20,
+      "row": 673
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/integrations/integration_utils.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 32
+          },
+          "location": {
+            "column": 1,
+            "row": 32
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 31,
+            "row": 673
+          },
+          "location": {
+            "column": 20,
+            "row": 673
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 673
+    },
+    "message": "Class WandbLogModel inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 673,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 117,
+      "row": 574
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/modelcard.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "trainer.args.optim_args or \"No additional optimizer arguments\"",
+          "end_location": {
+            "column": 117,
+            "row": 574
+          },
+          "location": {
+            "column": 26,
+            "row": 574
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 26,
+      "row": 574
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 574,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 92,
+      "row": 339
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/clap/feature_extraction_clap.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "max_length or self.nb_max_samples",
+          "end_location": {
+            "column": 92,
+            "row": 339
+          },
+          "location": {
+            "column": 43,
+            "row": 339
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 43,
+      "row": 339
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 339,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PIE794",
+    "end_location": {
+      "column": 40,
+      "row": 736
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/deepseek_ocr2/modular_deepseek_ocr2.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 737
+          },
+          "location": {
+            "column": 1,
+            "row": 736
+          }
+        }
+      ],
+      "message": "Remove duplicate field definition for `config`"
+    },
+    "location": {
+      "column": 5,
+      "row": 736
+    },
+    "message": "Class field `config` is defined multiple times",
+    "name": "duplicate-class-field-definition",
+    "noqa_row": 736,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/duplicate-class-field-definition"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 107,
+      "row": 68
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/deit/configuration_deit.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.pooler_output_size or self.hidden_size",
+          "end_location": {
+            "column": 107,
+            "row": 68
+          },
+          "location": {
+            "column": 35,
+            "row": 68
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 35,
+      "row": 68
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 68,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 107,
+      "row": 158
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/dpt/configuration_dpt.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.pooler_output_size or self.hidden_size",
+          "end_location": {
+            "column": 107,
+            "row": 158
+          },
+          "location": {
+            "column": 35,
+            "row": 158
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 35,
+      "row": 158
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 158,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 66,
+      "row": 1070
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/emu3/modeling_emu3.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "name",
+          "end_location": {
+            "column": 42,
+            "row": 1070
+          },
+          "location": {
+            "column": 33,
+            "row": 1070
+          }
+        },
+        {
+          "content": "keys",
+          "end_location": {
+            "column": 66,
+            "row": 1070
+          },
+          "location": {
+            "column": 61,
+            "row": 1070
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.keys()`"
+    },
+    "location": {
+      "column": 46,
+      "row": 1070
+    },
+    "message": "When using only the keys of a dict use the `keys()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 1070,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 66,
+      "row": 827
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/emu3/modular_emu3.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "name",
+          "end_location": {
+            "column": 42,
+            "row": 827
+          },
+          "location": {
+            "column": 33,
+            "row": 827
+          }
+        },
+        {
+          "content": "keys",
+          "end_location": {
+            "column": 66,
+            "row": 827
+          },
+          "location": {
+            "column": 61,
+            "row": 827
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.keys()`"
+    },
+    "location": {
+      "column": 46,
+      "row": 827
+    },
+    "message": "When using only the keys of a dict use the `keys()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 827,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 69,
+      "row": 862
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/gemma4_unified/convert_gemma4_unified_weights.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "suppress_tokens or None",
+          "end_location": {
+            "column": 69,
+            "row": 862
+          },
+          "location": {
+            "column": 25,
+            "row": 862
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 25,
+      "row": 862
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 862,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 107,
+      "row": 65
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/ijepa/configuration_ijepa.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.pooler_output_size or self.hidden_size",
+          "end_location": {
+            "column": 107,
+            "row": 65
+          },
+          "location": {
+            "column": 35,
+            "row": 65
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 35,
+      "row": 65
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 65,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PIE794",
+    "end_location": {
+      "column": 38,
+      "row": 770
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/instructblip/modeling_instructblip.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 771
+          },
+          "location": {
+            "column": 1,
+            "row": 770
+          }
+        }
+      ],
+      "message": "Remove duplicate field definition for `config`"
+    },
+    "location": {
+      "column": 5,
+      "row": 770
+    },
+    "message": "Class field `config` is defined multiple times",
+    "name": "duplicate-class-field-definition",
+    "noqa_row": 770,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/duplicate-class-field-definition"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 101,
+      "row": 172
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/llama4/configuration_llama4.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.no_rope_layers or default_no_rope_layers",
+          "end_location": {
+            "column": 101,
+            "row": 172
+          },
+          "location": {
+            "column": 31,
+            "row": 172
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 31,
+      "row": 172
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 172,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 50,
+      "row": 210
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/marian/tokenization_marian.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "piece or self.unk_token",
+          "end_location": {
+            "column": 50,
+            "row": 210
+          },
+          "location": {
+            "column": 16,
+            "row": 210
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 16,
+      "row": 210
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 210,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 100,
+      "row": 131
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/mimi/configuration_mimi.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.upsampling_ratios or [8, 6, 5, 4]",
+          "end_location": {
+            "column": 100,
+            "row": 131
+          },
+          "location": {
+            "column": 34,
+            "row": 131
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 34,
+      "row": 131
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 131,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 94,
+      "row": 618
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/minicpm_ocr/modeling_minicpm_ocr.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "downsample_mode or self.config.downsample_mode",
+          "end_location": {
+            "column": 94,
+            "row": 618
+          },
+          "location": {
+            "column": 27,
+            "row": 618
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 27,
+      "row": 618
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 618,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 94,
+      "row": 618
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/minicpmv4_6/modeling_minicpmv4_6.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "downsample_mode or self.config.downsample_mode",
+          "end_location": {
+            "column": 94,
+            "row": 618
+          },
+          "location": {
+            "column": 27,
+            "row": 618
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 27,
+      "row": 618
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 618,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 94,
+      "row": 559
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/minicpmv4_6/modular_minicpmv4_6.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "downsample_mode or self.config.downsample_mode",
+          "end_location": {
+            "column": 94,
+            "row": 559
+          },
+          "location": {
+            "column": 27,
+            "row": 559
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 27,
+      "row": 559
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 559,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 94,
+      "row": 624
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/minicpmv4_7/modeling_minicpmv4_7.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "downsample_mode or self.config.downsample_mode",
+          "end_location": {
+            "column": 94,
+            "row": 624
+          },
+          "location": {
+            "column": 27,
+            "row": 624
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 27,
+      "row": 624
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 624,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 62,
+      "row": 61
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/moonshine/convert_usefulsensors_to_hf.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "m.group(1) or '0'",
+          "end_location": {
+            "column": 62,
+            "row": 61
+          },
+          "location": {
+            "column": 29,
+            "row": 61
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 29,
+      "row": 61
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 61,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 68,
+      "row": 296
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/musicgen_melody/feature_extraction_musicgen_melody.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "max_length or self.n_samples",
+          "end_location": {
+            "column": 68,
+            "row": 296
+          },
+          "location": {
+            "column": 24,
+            "row": 296
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 24,
+      "row": 296
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 296,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 81,
+      "row": 88
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/nllb_moe/convert_nllb_moe_sharded_original_checkpoint_to_pytorch.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "value",
+          "end_location": {
+            "column": 59,
+            "row": 88
+          },
+          "location": {
+            "column": 49,
+            "row": 88
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 81,
+            "row": 88
+          },
+          "location": {
+            "column": 76,
+            "row": 88
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 63,
+      "row": 88
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 42,
+      "row": 258
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/omniasr/convert_omniasr_to_hf.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "model_card == \"omniASR_LLM_7B\"",
+          "end_location": {
+            "column": 42,
+            "row": 258
+          },
+          "location": {
+            "column": 10,
+            "row": 258
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 10,
+      "row": 258
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 258,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 98,
+      "row": 2264
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/perceiver/modeling_perceiver.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "decoder",
+          "end_location": {
+            "column": 73,
+            "row": 2264
+          },
+          "location": {
+            "column": 63,
+            "row": 2264
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 98,
+            "row": 2264
+          },
+          "location": {
+            "column": 93,
+            "row": 2264
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 77,
+      "row": 2264
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 2264,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 112,
+      "row": 3225
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/perceiver/modeling_perceiver.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "modality",
+          "end_location": {
+            "column": 87,
+            "row": 3225
+          },
+          "location": {
+            "column": 76,
+            "row": 3225
+          }
+        },
+        {
+          "content": "keys",
+          "end_location": {
+            "column": 112,
+            "row": 3225
+          },
+          "location": {
+            "column": 107,
+            "row": 3225
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.keys()`"
+    },
+    "location": {
+      "column": 91,
+      "row": 3225
+    },
+    "message": "When using only the keys of a dict use the `keys()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 3225,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 96,
+      "row": 3230
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/perceiver/modeling_perceiver.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "processor",
+          "end_location": {
+            "column": 71,
+            "row": 3230
+          },
+          "location": {
+            "column": 59,
+            "row": 3230
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 96,
+            "row": 3230
+          },
+          "location": {
+            "column": 91,
+            "row": 3230
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 75,
+      "row": 3230
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 3230,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 97,
+      "row": 136
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/pocket_tts_audio_tokenizer/configuration_pocket_tts_audio_tokenizer.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.upsampling_ratios or [6, 5, 4]",
+          "end_location": {
+            "column": 97,
+            "row": 136
+          },
+          "location": {
+            "column": 34,
+            "row": 136
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 34,
+      "row": 136
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 136,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 97,
+      "row": 124
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/pocket_tts_audio_tokenizer/modular_pocket_tts_audio_tokenizer.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.upsampling_ratios or [6, 5, 4]",
+          "end_location": {
+            "column": 97,
+            "row": 124
+          },
+          "location": {
+            "column": 34,
+            "row": 124
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 34,
+      "row": 124
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 124,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 68,
+      "row": 203
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/qwen3_asr/feature_extraction_qwen3_asr.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "max_length or self.n_samples",
+          "end_location": {
+            "column": 68,
+            "row": 203
+          },
+          "location": {
+            "column": 24,
+            "row": 203
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 24,
+      "row": 203
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 203,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PIE794",
+    "end_location": {
+      "column": 35,
+      "row": 1134
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/qwen3_omni_moe/modular_qwen3_omni_moe.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 1135
+          },
+          "location": {
+            "column": 1,
+            "row": 1134
+          }
+        }
+      ],
+      "message": "Remove duplicate field definition for `config`"
+    },
+    "location": {
+      "column": 5,
+      "row": 1134
+    },
+    "message": "Class field `config` is defined multiple times",
+    "name": "duplicate-class-field-definition",
+    "noqa_row": 1134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/duplicate-class-field-definition"
+  },
+  {
+    "cell": null,
+    "code": "PIE794",
+    "end_location": {
+      "column": 35,
+      "row": 372
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/sam3_lite_text/modeling_sam3_lite_text.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 373
+          },
+          "location": {
+            "column": 1,
+            "row": 372
+          }
+        }
+      ],
+      "message": "Remove duplicate field definition for `config`"
+    },
+    "location": {
+      "column": 5,
+      "row": 372
+    },
+    "message": "Class field `config` is defined multiple times",
+    "name": "duplicate-class-field-definition",
+    "noqa_row": 372,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/duplicate-class-field-definition"
+  },
+  {
+    "cell": null,
+    "code": "PIE794",
+    "end_location": {
+      "column": 35,
+      "row": 339
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/sam3_lite_text/modular_sam3_lite_text.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 340
+          },
+          "location": {
+            "column": 1,
+            "row": 339
+          }
+        }
+      ],
+      "message": "Remove duplicate field definition for `config`"
+    },
+    "location": {
+      "column": 5,
+      "row": 339
+    },
+    "message": "Class field `config` is defined multiple times",
+    "name": "duplicate-class-field-definition",
+    "noqa_row": 339,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/duplicate-class-field-definition"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 35,
+      "row": 1250
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/tapas/modeling_tapas.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import enum",
+          "end_location": {
+            "column": 12,
+            "row": 16
+          },
+          "location": {
+            "column": 1,
+            "row": 16
+          }
+        },
+        {
+          "content": "(enum.StrEnum)",
+          "end_location": {
+            "column": 51,
+            "row": 1250
+          },
+          "location": {
+            "column": 35,
+            "row": 1250
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 1250
+    },
+    "message": "Class AverageApproximationFunction inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 1250,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 107,
+      "row": 68
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/vit/configuration_vit.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.pooler_output_size or self.hidden_size",
+          "end_location": {
+            "column": 107,
+            "row": 68
+          },
+          "location": {
+            "column": 35,
+            "row": 68
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 35,
+      "row": 68
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 68,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 107,
+      "row": 70
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/vivit/configuration_vivit.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "self.pooler_output_size or self.hidden_size",
+          "end_location": {
+            "column": 107,
+            "row": 70
+          },
+          "location": {
+            "column": 35,
+            "row": 70
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 35,
+      "row": 70
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 70,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 68,
+      "row": 303
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/models/whisper/feature_extraction_whisper.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "max_length or self.n_samples",
+          "end_location": {
+            "column": 68,
+            "row": 303
+          },
+          "location": {
+            "column": 24,
+            "row": 303
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 24,
+      "row": 303
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 303,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 55,
+      "row": 223
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/pipelines/text_to_audio.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "self.model.config.model_type == \"csm\"",
+          "end_location": {
+            "column": 55,
+            "row": 223
+          },
+          "location": {
+            "column": 16,
+            "row": 223
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 16,
+      "row": 223
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 71,
+      "row": 302
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/pipelines/text_to_audio.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "forward_params or {}",
+          "end_location": {
+            "column": 71,
+            "row": 302
+          },
+          "location": {
+            "column": 31,
+            "row": 302
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 31,
+      "row": 302
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 302,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 74,
+      "row": 303
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/pipelines/text_to_audio.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "generate_kwargs or {}",
+          "end_location": {
+            "column": 74,
+            "row": 303
+          },
+          "location": {
+            "column": 32,
+            "row": 303
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 32,
+      "row": 303
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 303,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 44,
+      "row": 2836
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/processing_utils.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "audio or None",
+          "end_location": {
+            "column": 44,
+            "row": 2836
+          },
+          "location": {
+            "column": 20,
+            "row": 2836
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 20,
+      "row": 2836
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 2836,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 68,
+      "row": 2874
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/processing_utils.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "audio_resolved or None",
+          "end_location": {
+            "column": 68,
+            "row": 2874
+          },
+          "location": {
+            "column": 26,
+            "row": 2874
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 26,
+      "row": 2874
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 2874,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 54,
+      "row": 179
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/quantizers/quantizer_mxfp4.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "device.type == \"cpu\"",
+          "end_location": {
+            "column": 54,
+            "row": 179
+          },
+          "location": {
+            "column": 32,
+            "row": 179
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 32,
+      "row": 179
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 179,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 86,
+      "row": 4250
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/testing_utils.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "param",
+          "end_location": {
+            "column": 56,
+            "row": 4250
+          },
+          "location": {
+            "column": 39,
+            "row": 4250
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 86,
+            "row": 4250
+          },
+          "location": {
+            "column": 81,
+            "row": 4250
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 60,
+      "row": 4250
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 4250,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 27,
+      "row": 166
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/tokenization_mistral_common.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 18
+          },
+          "location": {
+            "column": 1,
+            "row": 18
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 38,
+            "row": 166
+          },
+          "location": {
+            "column": 27,
+            "row": 166
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 166
+    },
+    "message": "Class MistralTokenizerType inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 166,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 59,
+      "row": 1204
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/tokenization_python.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "pair_ids or []",
+          "end_location": {
+            "column": 59,
+            "row": 1204
+          },
+          "location": {
+            "column": 31,
+            "row": 1204
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 31,
+      "row": 1204
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 1204,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 62,
+      "row": 3650
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/tokenization_utils_base.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "subfolder or None",
+          "end_location": {
+            "column": 62,
+            "row": 3650
+          },
+          "location": {
+            "column": 30,
+            "row": 3650
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 30,
+      "row": 3650
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 3650,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 46,
+      "row": 3590
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "shape or \"\"",
+          "end_location": {
+            "column": 46,
+            "row": 3590
+          },
+          "location": {
+            "column": 24,
+            "row": 3590
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 24,
+      "row": 3590
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 3590,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 68,
+      "row": 3702
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "param_type or \"<fill_type>\"",
+          "end_location": {
+            "column": 68,
+            "row": 3702
+          },
+          "location": {
+            "column": 25,
+            "row": 3702
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 25,
+      "row": 3702
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 3702,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 90,
+      "row": 3705
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "description or \"\\n    <fill_description>\"",
+          "end_location": {
+            "column": 90,
+            "row": 3705
+          },
+          "location": {
+            "column": 32,
+            "row": 3705
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 32,
+      "row": 3705
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 3705,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 52,
+      "row": 3944
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "kwargs_param",
+          "end_location": {
+            "column": 28,
+            "row": 3944
+          },
+          "location": {
+            "column": 13,
+            "row": 3944
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 52,
+            "row": 3944
+          },
+          "location": {
+            "column": 47,
+            "row": 3944
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 32,
+      "row": 3944
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 3944,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 78,
+      "row": 4593
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "pre_block or generate_processor_intro(cls)",
+          "end_location": {
+            "column": 78,
+            "row": 4593
+          },
+          "location": {
+            "column": 21,
+            "row": 4593
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 21,
+      "row": 4593
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 4593,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 105,
+      "row": 4641
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "pre_block or r\"Constructs a {video_processor_class} video processor.\"",
+          "end_location": {
+            "column": 105,
+            "row": 4641
+          },
+          "location": {
+            "column": 21,
+            "row": 4641
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 21,
+      "row": 4641
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 4641,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 105,
+      "row": 4654
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "pre_block or r\"Constructs a {image_processor_class} image processor.\"",
+          "end_location": {
+            "column": 105,
+            "row": 4654
+          },
+          "location": {
+            "column": 21,
+            "row": 4654
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 21,
+      "row": 4654
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 4654,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 74,
+      "row": 4692
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "own_config_params or None",
+          "end_location": {
+            "column": 74,
+            "row": 4692
+          },
+          "location": {
+            "column": 26,
+            "row": 4692
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 26,
+      "row": 4692
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 4692,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 55,
+      "row": 4720
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/auto_docstring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "cls.__doc__ or \"\"",
+          "end_location": {
+            "column": 55,
+            "row": 4720
+          },
+          "location": {
+            "column": 21,
+            "row": 4720
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 21,
+      "row": 4720
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 4720,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 19,
+      "row": 709
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/generic.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 33
+          },
+          "location": {
+            "column": 1,
+            "row": 33
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 30,
+            "row": 709
+          },
+          "location": {
+            "column": 19,
+            "row": 709
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 709
+    },
+    "message": "Class ExplicitEnum inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 709,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 58,
+      "row": 479
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/hub.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "existing_files or None",
+          "end_location": {
+            "column": 58,
+            "row": 479
+          },
+          "location": {
+            "column": 16,
+            "row": 479
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 16,
+      "row": 479
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 479,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 102,
+      "row": 2572
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/import_utils.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "explicit_import_shortcut or {}",
+          "end_location": {
+            "column": 102,
+            "row": 2572
+          },
+          "location": {
+            "column": 42,
+            "row": 2572
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 42,
+      "row": 2572
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 2572,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 25,
+      "row": 43
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/quantization_config.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 22
+          },
+          "location": {
+            "column": 1,
+            "row": 22
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 36,
+            "row": 43
+          },
+          "location": {
+            "column": 25,
+            "row": 43
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 43
+    },
+    "message": "Class QuantizationMethod inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 16,
+      "row": 72
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/quantization_config.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 22
+          },
+          "location": {
+            "column": 1,
+            "row": 22
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 27,
+            "row": 72
+          },
+          "location": {
+            "column": 16,
+            "row": 72
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 72
+    },
+    "message": "Class AwqFormat inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 72,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 17,
+      "row": 79
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/utils/quantization_config.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 22
+          },
+          "location": {
+            "column": 1,
+            "row": 22
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 28,
+            "row": 79
+          },
+          "location": {
+            "column": 17,
+            "row": 79
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 79
+    },
+    "message": "Class AwqBackend inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 79,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 60,
+      "row": 804
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/generation/test_utils.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "model.config.model_type == \"vibevoice_asr\"",
+          "end_location": {
+            "column": 60,
+            "row": 804
+          },
+          "location": {
+            "column": 16,
+            "row": 804
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 16,
+      "row": 804
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 804,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 109,
+      "row": 973
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/models/bart/test_modeling_bart.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "k",
+          "end_location": {
+            "column": 84,
+            "row": 973
+          },
+          "location": {
+            "column": 80,
+            "row": 973
+          }
+        },
+        {
+          "content": "keys",
+          "end_location": {
+            "column": 109,
+            "row": 973
+          },
+          "location": {
+            "column": 104,
+            "row": 973
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.keys()`"
+    },
+    "location": {
+      "column": 88,
+      "row": 973
+    },
+    "message": "When using only the keys of a dict use the `keys()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 973,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 60,
+      "row": 628
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/models/grounding_dino/test_modeling_grounding_dino.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "names",
+          "end_location": {
+            "column": 46,
+            "row": 628
+          },
+          "location": {
+            "column": 38,
+            "row": 628
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 60,
+            "row": 628
+          },
+          "location": {
+            "column": 55,
+            "row": 628
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 50,
+      "row": 628
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 628,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 33,
+      "row": 118
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/models/kosmos2_5/test_processing_kosmos2_5.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "modality == \"image\"",
+          "end_location": {
+            "column": 33,
+            "row": 118
+          },
+          "location": {
+            "column": 12,
+            "row": 118
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 12,
+      "row": 118
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 60,
+      "row": 626
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/models/mm_grounding_dino/test_modeling_mm_grounding_dino.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "names",
+          "end_location": {
+            "column": 46,
+            "row": 626
+          },
+          "location": {
+            "column": 38,
+            "row": 626
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 60,
+            "row": 626
+          },
+          "location": {
+            "column": 55,
+            "row": 626
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 50,
+      "row": 626
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 626,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 33,
+      "row": 65
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/models/pix2struct/test_processing_pix2struct.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "modality == \"image\"",
+          "end_location": {
+            "column": 33,
+            "row": 65
+          },
+          "location": {
+            "column": 12,
+            "row": 65
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 12,
+      "row": 65
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 65,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 14,
+      "row": 752
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/models/tapas/test_tokenization_tapas.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "parameter_name != \"additional_special_tokens\"",
+          "end_location": {
+            "column": 14,
+            "row": 752
+          },
+          "location": {
+            "column": 65,
+            "row": 750
+          }
+        }
+      ],
+      "message": "Convert to inequality test"
+    },
+    "location": {
+      "column": 65,
+      "row": 750
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 750,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 92,
+      "row": 283
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/sagemaker/scripts/pytorch/run_glue_model_parallelism.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "model_args.config_name or model_args.model_name_or_path",
+          "end_location": {
+            "column": 92,
+            "row": 283
+          },
+          "location": {
+            "column": 9,
+            "row": 283
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 9,
+      "row": 283
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 283,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 98,
+      "row": 290
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/sagemaker/scripts/pytorch/run_glue_model_parallelism.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "model_args.tokenizer_name or model_args.model_name_or_path",
+          "end_location": {
+            "column": 98,
+            "row": 290
+          },
+          "location": {
+            "column": 9,
+            "row": 290
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 9,
+      "row": 290
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 290,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 75,
+      "row": 970
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/test_modeling_common.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "k",
+          "end_location": {
+            "column": 47,
+            "row": 970
+          },
+          "location": {
+            "column": 43,
+            "row": 970
+          }
+        },
+        {
+          "content": "keys",
+          "end_location": {
+            "column": 75,
+            "row": 970
+          },
+          "location": {
+            "column": 70,
+            "row": 970
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.keys()`"
+    },
+    "location": {
+      "column": 51,
+      "row": 970
+    },
+    "message": "When using only the keys of a dict use the `keys()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 970,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 60,
+      "row": 3076
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/test_modeling_common.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "names",
+          "end_location": {
+            "column": 46,
+            "row": 3076
+          },
+          "location": {
+            "column": 38,
+            "row": 3076
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 60,
+            "row": 3076
+          },
+          "location": {
+            "column": 55,
+            "row": 3076
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 50,
+      "row": 3076
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 3076,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 64,
+      "row": 3123
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/test_modeling_common.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "names",
+          "end_location": {
+            "column": 50,
+            "row": 3123
+          },
+          "location": {
+            "column": 42,
+            "row": 3123
+          }
+        },
+        {
+          "content": "values",
+          "end_location": {
+            "column": 64,
+            "row": 3123
+          },
+          "location": {
+            "column": 59,
+            "row": 3123
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.values()`"
+    },
+    "location": {
+      "column": 54,
+      "row": 3123
+    },
+    "message": "When using only the values of a dict use the `values()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 3123,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 19,
+      "row": 1142
+    },
+    "filename": "/mnt/f/git-repos/transformers/tests/utils/test_chat_template_utils.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "from enum import Enum, StrEnum",
+          "end_location": {
+            "column": 22,
+            "row": 19
+          },
+          "location": {
+            "column": 1,
+            "row": 19
+          }
+        },
+        {
+          "content": "(StrEnum)",
+          "end_location": {
+            "column": 30,
+            "row": 1142
+          },
+          "location": {
+            "column": 19,
+            "row": 1142
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 15,
+      "row": 1142
+    },
+    "message": "Class Role inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 1142,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "FURB171",
+    "end_location": {
+      "column": 74,
+      "row": 1518
+    },
+    "filename": "/mnt/f/git-repos/transformers/utils/create_dummy_models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "config_class.__name__ == \"FastSpeech2ConformerWithHifiGanConfig\"",
+          "end_location": {
+            "column": 74,
+            "row": 1518
+          },
+          "location": {
+            "column": 8,
+            "row": 1518
+          }
+        }
+      ],
+      "message": "Convert to equality test"
+    },
+    "location": {
+      "column": 8,
+      "row": 1518
+    },
+    "message": "Membership test against single-item container",
+    "name": "single-item-membership-test",
+    "noqa_row": 1518,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/single-item-membership-test"
+  },
+  {
+    "cell": null,
+    "code": "PERF102",
+    "end_location": {
+      "column": 88,
+      "row": 1732
+    },
+    "filename": "/mnt/f/git-repos/transformers/utils/create_dummy_models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "key",
+          "end_location": {
+            "column": 45,
+            "row": 1732
+          },
+          "location": {
+            "column": 35,
+            "row": 1732
+          }
+        },
+        {
+          "content": "keys",
+          "end_location": {
+            "column": 88,
+            "row": 1732
+          },
+          "location": {
+            "column": 83,
+            "row": 1732
+          }
+        }
+      ],
+      "message": "Replace `.items()` with `.keys()`"
+    },
+    "location": {
+      "column": 49,
+      "row": 1732
+    },
+    "message": "When using only the keys of a dict use the `keys()` method",
+    "name": "incorrect-dict-iterator",
+    "noqa_row": 1732,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/incorrect-dict-iterator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 53,
+      "row": 254
+    },
+    "filename": "/mnt/f/git-repos/transformers/utils/get_test_reports.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "args.only_in or None",
+          "end_location": {
+            "column": 53,
+            "row": 254
+          },
+          "location": {
+            "column": 15,
+            "row": 254
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 15,
+      "row": 254
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 254,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  },
+  {
+    "cell": null,
+    "code": "FURB110",
+    "end_location": {
+      "column": 99,
+      "row": 1177
+    },
+    "filename": "/mnt/f/git-repos/transformers/utils/modular_model_converter.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "modular_node.returns or node.returns",
+          "end_location": {
+            "column": 99,
+            "row": 1177
+          },
+          "location": {
+            "column": 37,
+            "row": 1177
+          }
+        }
+      ],
+      "message": "Replace with `or` operator"
+    },
+    "location": {
+      "column": 37,
+      "row": 1177
+    },
+    "message": "Replace ternary `if` expression with `or` operator",
+    "name": "if-exp-instead-of-or-operator",
+    "noqa_row": 1177,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/if-exp-instead-of-or-operator"
+  }
+]

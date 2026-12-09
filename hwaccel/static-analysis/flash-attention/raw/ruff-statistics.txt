@@ -1,0 +1,61 @@
+211	C408   	[ ] unnecessary-collection-call
+200	RUF059 	[ ] unused-unpacked-variable
+189	F401   	[-] unused-import
+158	I001   	[*] unsorted-imports
+117	UP045  	[*] non-pep604-annotation-optional
+111	FA100  	[ ] future-rewritable-type-annotation
+105	F841   	[-] unused-variable
+ 56	UP006  	[-] non-pep585-annotation
+ 46	UP035  	[-] deprecated-import
+ 45	PLR0402	[*] manual-from-import
+ 40	B023   	[ ] function-uses-loop-variable
+ 36	F821   	[ ] undefined-name
+ 25	SIM102 	[ ] collapsible-if
+ 19	RUF100 	[*] unused-noqa
+ 14	RUF010 	[*] explicit-f-string-type-conversion
+ 14	SIM118 	[ ] in-dict-keys
+ 12	F541   	[*] f-string-missing-placeholders
+ 11	BLE001 	[ ] blind-except
+ 11	SIM202 	[ ] negate-not-equal-op
+ 10	UP032  	[*] f-string
+  7	UP007  	[*] non-pep604-annotation-union
+  6	B009   	[*] get-attr-with-constant
+  6	PLW1508	[ ] invalid-envvar-default
+  6	PLW1510	[ ] subprocess-run-without-check
+  5	PIE810 	[ ] multiple-starts-ends-with
+  4	SIM114 	[*] if-with-same-arms
+  4	PERF102	[ ] incorrect-dict-iterator
+  4	SIM103 	[ ] needless-bool
+  4	SIM115 	[ ] open-file-with-context-handler
+  4	C414   	[ ] unnecessary-double-cast-or-process
+  4	PIE808 	[*] unnecessary-range-start
+  3	E722   	[ ] bare-except
+  3	UP033  	[*] lru-cache-with-maxsize-none
+  3	PLW0127	[ ] self-assigning-variable
+  3	C401   	[ ] unnecessary-generator-set
+  2	UP031  	[ ] printf-string-formatting
+  2	PT014  	[ ] pytest-duplicate-parametrize-test-cases
+  2	TRY002 	[ ] raise-vanilla-class
+  2	LOG015 	[ ] root-logger-call
+  2	PLR1722	[ ] sys-exit-alias
+  2	TRY004 	[ ] type-check-without-type-error
+  2	RUF046 	[ ] unnecessary-cast-to-int
+  2	UP010  	[*] unnecessary-future-import
+  1	UP014  	[*] convert-named-tuple-functional-to-class
+  1	UP017  	[*] datetime-timezone-utc
+  1	SIM210 	[ ] if-expr-with-true-false
+  1	RUF013 	[ ] implicit-optional
+  1	W605   	[*] invalid-escape-sequence
+  1	B006   	[ ] mutable-argument-default
+  1	RUF012 	[ ] mutable-class-default
+  1	UP024  	[*] os-error-alias
+  1	F811   	[ ] redefined-while-unused
+  1	PYI041 	[*] redundant-numeric-union
+  1	B013   	[*] redundant-tuple-in-exception-handler
+  1	B010   	[*] set-attr-with-constant
+  1	S110   	[ ] try-except-pass
+  1	C417   	[ ] unnecessary-map
+  1	RUF034 	[ ] useless-if-else
+  1	PLR1711	[*] useless-return
+Found 1528 errors.
+[*] 648 fixable with `--fix` (704 unsafe fixes available with `--fix --unsafe-fixes`).

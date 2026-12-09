@@ -1,0 +1,11 @@
+ok	0.6	git rev-parse HEAD
+exit=1	0.7	/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache
+exit=1	0.1	/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache
+exit=1	0.1	/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache
+exit=1	0.1	/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache
+ok	0.8	/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero
+ok	1.3	/home/atc/miniforge3/bin/python3 -m compileall -q .
+ok	0.3	git status --porcelain
+removed=10	None	(cleanup) removed __pycache__ dirs
+checked=0 failed=0 timeout=0 skipped_cap=0	None	node --check (bounded, <=150 files, 15s/file)
+exit=2	0.2	/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/sageattention bench/bench_baseline.py bench/bench_fa3.py bench/bench_fa3_fp8.py bench/bench_qk_int8_pv_fp16_cuda.py bench/bench_qk_int8_pv_fp16_triton.py bench/bench_qk_int8_pv_fp8_cuda.py bench/bench_qk_int8_pv_fp8_cuda_sm90.py bench/utils.py example/cogvideox_infer.py example/hunyuan_infer.py example/ltx_infer.py example/mochi_infer.py example/modify_model/modify_hunyuan.py example/modify_model/modify_ltx.py example/modify_model/modify_mochi.py example/modify_model/modify_wan.py example/parallel_sageattn_cogvideo.py example/wan_infer.py sageattention/__init__.py sageattention/core.py sageattention/fa3_wrapper.py sageattention/quant.py sageattention/sm80_compile.py sageattention/sm89_compile.py sageattention/sm90_compile.py sageattention/triton/__init__.py sageattention/triton/attn_qk_int8_block_varlen.py sageattention/triton/attn_qk_int8_per_block.py sageattention/triton/attn_qk_int8_per_block_causal.py sageattention/triton/attn_qk_int8_per_block_causal_varlen.py sageattention/triton/quant_per_block.py sageattention/triton/quant_per_block_varlen.py sageattention/triton/quant_per_thread.py sageattention3_blackwell/sageattn3/__init__.py sageattention3_blackwell/sageattn3/api.py sageattention3_blackwell/sageattn3/blackwell/__init__.py sageattention3_blackwell/sageattn3/quantization/__init__.py sageattention3_blackwell/setup.py setup.py

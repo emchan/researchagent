@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 3.3,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 2.4,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 1.2,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 2.0,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 62.2,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 76.8,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 2.0,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=389"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=0 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/diffusers benchmarks/__init__.py benchmarks/benchmarking_flux.py benchmarks/benchmarking_ltx.py benchmarks/benchmarking_sdxl.py benchmarks/benchmarking_utils.py benchmarks/benchmarking_wan.py benchmarks/push_results.py benchmarks/run_all.py docs/source/_config.py examples/advanced_diffusion_training/test_dreambooth_lora_flux_advanced.py examples/advanced_diffusion_training/train_dreambooth_lora_flux_advanced.py examples/advanced_diffusion_training/train_dreambooth_lora_sd15_advanced.py examples/advanced_diffusion_training/train_dreambooth_lora_sdxl_advanced.py examples/amused/train_amused.py examples/cogvideo/train_cogvideox_image_to_video_lora.py examples/cogvideo/train_cogvideox_lora.py examples/cogview4-control/train_control_cogview4.py examples/community/adaptive_mask_inpainting.py examples/community/bit_diffusion.py examples/community/checkpoint_merger.py examples/community/clip_guided_images_mixing_stable_diffusion.py examples/community/clip_guided_stable_diffusion.py examples/community/clip_guided_stable_diffusion_img2img.py examples/community/cogvideox_ddim_inversion.py examples/community/composable_stable_diffusion.py examples/community/ddim_noise_comparative_analysis.py examples/community/dps_pipeline.py examples/community/edict_pipeline.py examples/community/fresco_v2v.py examples/community/gluegen.py examples/community/hd_painter.py examples/community/iadb.py examples/community/imagic_stable_diffusion.py examples/community/img2img_inpainting.py examples/community/instaflow_one_step.py examples/community/interpolate_stable_diffusion.py examples/community/ip_adapter_face_id.py examples/community/kohya_hires_fix.py examples/community/latent_consistency_img2img.py examples/community/latent_consistency_interpolate.py examples/community/latent_consistency_txt2img.py examples/community/llm_grounded_diffusion.py examples/community/lpw_stable_diffusion.py examples/community/lpw_stable_diffusion_xl.py examples/community/magic_mix.py examples/community/marigold_depth_estimation.py examples/community/masked_stable_diffusion_img2img.py examples/community/masked_stable_diffusion_xl_img2img.py examples/community/matryoshka.py examples/community/mixture_canvas.py examples/community/mixture_tiling.py examples/community/mixture_tiling_sdxl.py examples/community/mod_controlnet_tile_sr_sdxl.py examples/community/multilingual_stable_diffusion.py examples/community/one_step_unet.py examples/community/pipeline_animatediff_controlnet.py examples/community/pipeline_animatediff_img2video.py examples/community/pipeline_animatediff_ipex.py examples/community/pipeline_controlnet_xl_kolors.py examples/community/pipeline_controlnet_xl_kolors_img2img.py examples/community/pipeline_controlnet_xl_kolors_inpaint.py examples/community/pipeline_demofusion_sdxl.py examples/community/pipeline_fabric.py examples/community/pipeline_faithdiff_stable_diffusion_xl.py examples/community/pipeline_flux_differential_img2img.py examples/community/pipeline_flux_kontext_multiple_images.py examples/community/pipeline_flux_rf_inversion.py examples/community/pipeline_flux_semantic_guidance.py examples/community/pipeline_flux_with_cfg.py examples/community/pipeline_hunyuandit_differential_img2img.py examples/community/pipeline_kolors_differential_img2img.py examples/community/pipeline_kolors_inpainting.py examples/community/pipeline_null_text_inversion.py examples/community/pipeline_prompt2prompt.py examples/community/pipeline_sdxl_style_aligned.py examples/community/pipeline_stable_diffusion_3_differential_img2img.py examples/community/pipeline_stable_diffusion_3_instruct_pix2pix.py examples/community/pipeline_stable_diffusion_boxdiff.py examples/community/pipeline_stable_diffusion_pag.py examples/community/pipeline_stable_diffusion_upscale_ldm3d.py examples/community/pipeline_stable_diffusion_xl_attentive_eraser.py examples/community/pipeline_stable_diffusion_xl_controlnet_adapter.py examples/community/pipeline_stable_diffusion_xl_controlnet_adapter_inpaint.py examples/community/pipeline_stable_diffusion_xl_differential_img2img.py examples/community/pipeline_stable_diffusion_xl_instandid_img2img.py examples/community/pipeline_stable_diffusion_xl_instantid.py examples/community/pipeline_stable_diffusion_xl_ipex.py examples/community/pipeline_stable_diffusion_xl_t5.py examples/community/pipeline_stg_cogvideox.py examples/community/pipeline_stg_hunyuan_video.py examples/community/pipeline_stg_ltx.py examples/community/pipeline_stg_ltx_image2video.py examples/community/pipeline_stg_mochi.py examples/community/pipeline_stg_wan.py examples/community/pipeline_z_image_differential_img2img.py examples/community/pipeline_zero1to3.py examples/community/pipline_flux_fill_controlnet_Inpaint.py examples/community/regional_prompting_stable_diffusion.py examples/community/rerender_a_video.py examples/community/scheduling_ufogen.py examples/community/sd_text2img_k_diffusion.py examples/community/sde_drag.py examples/community/seed_resize_stable_diffusion.py examples/community/speech_to_image_diffusion.py examples/community/stable_diffusion_comparison.py examples/community/stable_diffusion_controlnet_img2img.py examples/community/stable_diffusion_controlnet_inpaint.py examples/community/stable_diffusion_controlnet_inpaint_img2img.py examples/community/stable_diffusion_controlnet_reference.py examples/community/stable_diffusion_ipex.py examples/community/stable_diffusion_mega.py examples/community/stable_diffusion_reference.py examples/community/stable_diffusion_repaint.py examples/community/stable_diffusion_tensorrt_img2img.py examples/community/stable_diffusion_tensorrt_inpaint.py examples/community/stable_diffusion_tensorrt_txt2img.py examples/community/stable_diffusion_xl_controlnet_reference.py examples/community/stable_diffusion_xl_reference.py setup.py src/diffusers/__init__.py",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 62.7,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/diffusers src/diffusers/__init__.py setup.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/diffusers",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 20.4,
+  "status": "exit=1"
+ }
+]

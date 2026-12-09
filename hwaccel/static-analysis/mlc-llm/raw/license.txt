@@ -1,0 +1,2 @@
+root license-like files: LICENSE, NOTICE
+config files present: CMakeLists.txt, pyproject.toml

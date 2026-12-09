@@ -1,0 +1,4 @@
+Found 1 error in 1 file (errors prevented further checking)
+
+[stderr]
+mypy.ini:5:1: error: Can't find plugin "mypy_plugins/check_mypy_version.py"  [misc]

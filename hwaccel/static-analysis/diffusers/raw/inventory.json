@@ -1,0 +1,88 @@
+{
+ "project": "diffusers",
+ "repo_dir": "/mnt/f/git-repos/diffusers",
+ "head": "04b62f96b5654d5410ffd243da81e6ea3965b757",
+ "by_ext": {
+  "(none)": {
+   "files": 11,
+   "bytes": 27626
+  },
+  ".cff": {
+   "files": 1,
+   "bytes": 1325
+  },
+  ".in": {
+   "files": 2,
+   "bytes": 231
+  },
+  ".ipynb": {
+   "files": 3,
+   "bytes": 246642
+  },
+  ".jpg": {
+   "files": 1,
+   "bytes": 14061
+  },
+  ".json": {
+   "files": 4,
+   "bytes": 1424
+  },
+  ".md": {
+   "files": 650,
+   "bytes": 4928750
+  },
+  ".mid": {
+   "files": 1,
+   "bytes": 14210
+  },
+  ".png": {
+   "files": 2,
+   "bytes": 1692963
+  },
+  ".py": {
+   "files": 2271,
+   "bytes": 48037638
+  },
+  ".sh": {
+   "files": 6,
+   "bytes": 4888
+  },
+  ".toml": {
+   "files": 2,
+   "bytes": 2803
+  },
+  ".txt": {
+   "files": 63,
+   "bytes": 9493
+  },
+  ".typed": {
+   "files": 1,
+   "bytes": 0
+  },
+  ".yaml": {
+   "files": 5,
+   "bytes": 9413
+  },
+  ".yml": {
+   "files": 47,
+   "bytes": 216696
+  }
+ },
+ "total_files": 3070,
+ "total_bytes": 55208163,
+ "big_files": [],
+ "top_dirs": {
+  "src": 1174,
+  "tests": 656,
+  "docs": 536,
+  "examples": 476,
+  "scripts": 102,
+  ".github": 46,
+  "utils": 30,
+  ".ai": 17,
+  "(root)": 15,
+  "benchmarks": 10,
+  "docker": 7,
+  ".claude-plugin": 1
+ }
+}

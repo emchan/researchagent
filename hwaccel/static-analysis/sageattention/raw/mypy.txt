@@ -1,0 +1,11 @@
+bench/utils.py:80: error: Incompatible default for parameter "trace_path" (default has type "None", parameter has type "str")  [assignment]
+bench/utils.py:80: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+bench/utils.py:80: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+bench/utils.py:106: error: Item "empty_suppress" of "Any | empty_suppress" has no attribute "step"  [union-attr]
+bench/utils.py:115: error: Item "empty_suppress" of "Any | empty_suppress" has no attribute "key_averages"  [union-attr]
+bench/utils.py:123: error: Item "empty_suppress" of "Any | empty_suppress" has no attribute "export_chrome_trace"  [union-attr]
+sageattention/quant.py:20: error: Module "sageattention" has no attribute "_fused"  [attr-defined]
+setup.py:229: error: Argument 1 to "int" has incompatible type "str | None"; expected "str | Buffer | SupportsInt | SupportsIndex"  [arg-type]
+setup.py:234: error: Argument 1 to "int" has incompatible type "str | None"; expected "str | Buffer | SupportsInt | SupportsIndex"  [arg-type]
+setup.py:245: error: Need type annotation for "thread_ext_name_map" (hint: "thread_ext_name_map: dict[<type>, <type>] = ...")  [var-annotated]
+Found 8 errors in 3 files (checked 24 source files)

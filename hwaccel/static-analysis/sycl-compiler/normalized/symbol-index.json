@@ -1,0 +1,33 @@
+{
+ "project": "sycl-compiler",
+ "head": "aee9e285a9a04dcd4f8260fd80142a64e5fb1247",
+ "file_counts_by_pattern": {
+  "cuda_kernel_marker(__global__/__device__)": 362,
+  "cuda_kernel_launch(<<<)": 157,
+  "cuda_runtime_api(cudaXxx() calls)": 87,
+  "hip_api(hipXxx() calls)": 54,
+  "sycl(sycl::/nd_range/kernel_handler)": 4014,
+  "opencl(clXxx API)": 340,
+  "metal(MTL/MTLCommand)": 33,
+  "vulkan(vkCmd/VkDevice)": 15,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 1,
+  "triton(@triton.jit/tl.)": 0,
+  "rust_unsafe(unsafe blocks)": 424,
+  "capability_api(make_callgraph CAP_RE subset)": 318
+ },
+ "patterns": {
+  "cuda_kernel_marker(__global__/__device__)": "__global__|__device__|__shared__|__managed__",
+  "cuda_kernel_launch(<<<)": "<<<",
+  "cuda_runtime_api(cudaXxx() calls)": "\\bcuda[A-Z][A-Za-z]*\\s*\\(",
+  "hip_api(hipXxx() calls)": "\\bhip[A-Z][A-Za-z]*\\s*\\(",
+  "sycl(sycl::/nd_range/kernel_handler)": "sycl::|nd_range|kernel_handler|__attribute__((kernel))",
+  "opencl(clXxx API)": "\\bcl[A-Z][A-Za-z]*\\s*\\(|__kernel",
+  "metal(MTL/MTLCommand)": "MTL[A-Za-z]*|id<MTL",
+  "vulkan(vkCmd/VkDevice)": "vkCmd|VkDevice|VkBuffer|VK_API",
+  "drm_accel(drm/DRM_ACCEL/accel_)": "\\bdrm_|DRM_ACCEL|accel_device|DRM_IOCTL",
+  "triton(@triton.jit/tl.)": "@triton\\.jit|triton\\.|tl\\.load|tl\\.store",
+  "rust_unsafe(unsafe blocks)": "\\bunsafe\\b",
+  "capability_api(make_callgraph CAP_RE subset)": "device_capab|device_propert|get_device_name|get_device_count|supports_op|amx|sm90|sm100|gfx9"
+ },
+ "note": "file counts via git grep -l at pinned HEAD; pattern set adapted from helpers/make_callgraph.py CAP_RE; read-only"
+}

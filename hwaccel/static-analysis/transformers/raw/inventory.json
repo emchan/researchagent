@@ -1,0 +1,97 @@
+{
+ "project": "transformers",
+ "repo_dir": "/mnt/f/git-repos/transformers",
+ "head": "6e8080971c92aad57e61a62c4e684f7d7d3ab27f",
+ "by_ext": {
+  "(none)": {
+   "files": 20,
+   "bytes": 69191
+  },
+  ".bak": {
+   "files": 2,
+   "bytes": 22002
+  },
+  ".cff": {
+   "files": 1,
+   "bytes": 2324
+  },
+  ".dockerfile": {
+   "files": 6,
+   "bytes": 7662
+  },
+  ".hcl": {
+   "files": 1,
+   "bytes": 1132
+  },
+  ".jpg": {
+   "files": 1,
+   "bytes": 120000
+  },
+  ".json": {
+   "files": 67,
+   "bytes": 625894
+  },
+  ".lock": {
+   "files": 1,
+   "bytes": 41
+  },
+  ".md": {
+   "files": 1450,
+   "bytes": 13788696
+  },
+  ".model": {
+   "files": 6,
+   "bytes": 2026673
+  },
+  ".png": {
+   "files": 3,
+   "bytes": 1339178
+  },
+  ".py": {
+   "files": 5247,
+   "bytes": 83080238
+  },
+  ".sh": {
+   "files": 6,
+   "bytes": 3984
+  },
+  ".toml": {
+   "files": 2,
+   "bytes": 82305
+  },
+  ".txt": {
+   "files": 14,
+   "bytes": 53043
+  },
+  ".typed": {
+   "files": 1,
+   "bytes": 0
+  },
+  ".yaml": {
+   "files": 9,
+   "bytes": 2428
+  },
+  ".yml": {
+   "files": 81,
+   "bytes": 501741
+  }
+ },
+ "total_files": 6918,
+ "total_bytes": 101726532,
+ "big_files": [],
+ "top_dirs": {
+  "src": 3291,
+  "tests": 1910,
+  "docs": 1431,
+  "utils": 90,
+  ".github": 74,
+  "examples": 47,
+  "docker": 23,
+  "(root)": 20,
+  "i18n": 20,
+  ".circleci": 5,
+  ".ai": 3,
+  "scripts": 3,
+  "notebooks": 1
+ }
+}

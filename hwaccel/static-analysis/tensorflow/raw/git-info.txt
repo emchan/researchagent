@@ -1,0 +1,7 @@
+project: tensorflow
+repo_dir: /mnt/f/git-repos/tensorflow
+head: 9ba2fdcec7c9962ef4937b6ff5ecd360ffa13ecf
+branch: master
+remote: https://github.com/tensorflow/tensorflow
+last_commit: 9ba2fdcec7c9962ef4937b6ff5ecd360ffa13ecf | Hyeontaek Lim | Mon Nov 30 20:10:15 2026 -0800 | [IFRT] Memoize shard shapes and bound duplicate-pair tracking in RemapPlan::ValidateArraySpecsUncached
+checked_date: 2026-12-09

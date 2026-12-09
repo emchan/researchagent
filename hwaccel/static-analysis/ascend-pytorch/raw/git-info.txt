@@ -1,0 +1,7 @@
+project: ascend-pytorch
+repo_dir: /mnt/f/git-repos/ascend-pytorch
+head: 4e0f0de25b51cf67a29feeb80d18918a7088440b
+branch: master
+remote: https://github.com/Ascend/pytorch.git
+last_commit: 4e0f0de25b51cf67a29feeb80d18918a7088440b | Tamaru_DFM | Mon Dec 7 10:55:37 2026 +0800 | fix(distributed): use UDI_MAX_LENGTH to truncate hcclUdi in P2P comm config
+checked_date: 2026-12-09

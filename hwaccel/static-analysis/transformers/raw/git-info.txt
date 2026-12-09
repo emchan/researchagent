@@ -1,0 +1,7 @@
+project: transformers
+repo_dir: /mnt/f/git-repos/transformers
+head: 6e8080971c92aad57e61a62c4e684f7d7d3ab27f
+branch: main
+remote: https://github.com/huggingface/transformers
+last_commit: 6e8080971c92aad57e61a62c4e684f7d7d3ab27f | Quentin Gallouédec | Mon Nov 30 20:26:57 2026 +0000 | Shard DeepSeek-V3 attention under tensor parallelism (#50954)
+checked_date: 2026-12-09

@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 1.4,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 0.7,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 0.7,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 2.6,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 48.5,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 36.0,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 1.3,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=127"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=1 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/jax .github/workflows/scripts/select_continuous_wheel_test_jobs.py benchmarks/api_benchmark.py benchmarks/cache_benchmark.py benchmarks/constants_benchmark.py benchmarks/linalg_benchmark.py benchmarks/math_benchmark.py benchmarks/mosaic/matmul_bench.py benchmarks/pallas/mgpu_planar_snake_bench.py benchmarks/random_benchmark.py benchmarks/shape_poly_benchmark.py benchmarks/sparse_benchmark.py benchmarks/tracing_benchmark.py build/build.py build/check_copyright.py build/portserver.py build/rocm/dev_build_rocm.py build/rocm/run_single_gpu.py build/rocm/tools/build_wheels.py build/rocm/tools/fixwheel.py build/rocm/tools/get_rocm.py build/rocm/tools/libc.py build/rocm/tools/symbols.py build/tools/command.py build/tools/utils.py build/update_requirements_uv.py build_wheel.py ci/parse_wheel_metadata.py ci/utilities/convert_msys_paths_to_win_paths.py ci/utilities/generate_invocation_id.py ci/utilities/report_resultstore_link.py conftest.py docs/401/cute_dsl_jax/cute_dsl_jax_kernels.py docs/__init__.py docs/_static/fault_tolerance/cancel_collectives.py docs/_static/fault_tolerance/collectives.py docs/_static/fault_tolerance/data_parallelism.py docs/_static/fault_tolerance/data_parallelism_with_recovery.py docs/_static/fault_tolerance/dont_fail.py docs/_static/fault_tolerance/live_devices.py docs/_static/fault_tolerance/while_loop.py docs/array_refs.py docs/autodidax.py docs/autodidax2_part1.py docs/conf.py docs/ffi.py docs/hijax_custom_derivatives.py docs/hijax_types.py docs/parallel.py docs/sphinxext/jax_extensions.py docs/sphinxext/jax_list_config_options.py docs/sphinxext/jax_portpicker.py docs/sphinxext/source_include.py docs/the-training-cookbook.py examples/__init__.py examples/advi.py examples/datasets.py examples/differentially_private_sgd.py examples/ffi/src/jax_ffi_example/__init__.py examples/ffi/src/jax_ffi_example/cpu_examples.py examples/ffi/src/jax_ffi_example/cuda_examples.py examples/ffi/src/jax_ffi_example/gpu_examples.py examples/ffi/src/jax_ffi_example/rms_norm.py examples/ffi/tests/cpu_examples_test.py examples/ffi/tests/cuda_examples_test.py examples/ffi/tests/gpu_examples_test.py examples/ffi/tests/rms_norm_test.py examples/jax_cpp/prog.py examples/mnist_classifier.py examples/mnist_classifier_fromscratch.py examples/mnist_vae.py examples/onnx2xla.py examples/spmd_mnist_classifier_fromscratch.py jax/__init__.py jax/_src/__init__.py jax/_src/abstract_arrays.py jax/_src/ad_checkpoint.py jax/_src/ad_util.py jax/_src/api.py jax/_src/api_util.py jax/_src/array.py jax/_src/avals.py jax/_src/basearray.py jax/_src/blocked_sampler.py jax/_src/buffer_callback.py jax/_src/cache_key.py jax/_src/callback.py jax/_src/checkify.py jax/_src/cloud_tpu_init.py jax/_src/clusters/__init__.py jax/_src/clusters/cloud_tpu_cluster.py jax/_src/clusters/cluster.py jax/_src/clusters/k8s_cluster.py jax/_src/clusters/mpi4py_cluster.py jax/_src/clusters/ompi_cluster.py jax/_src/clusters/slurm_cluster.py jax/_src/compilation_cache.py jax/_src/compilation_cache_interface.py jax/_src/compiler.py jax/_src/compute_on.py jax/_src/config.py jax/_src/core.py jax/_src/cudnn/__init__.py jax/_src/cudnn/fused_attention_stablehlo.py jax/_src/cudnn/fusion.py jax/_src/cudnn/scaled_matmul_stablehlo.py jax/_src/custom_api_util.py jax/_src/custom_batching.py jax/_src/custom_derivatives.py jax/_src/custom_partitioning.py jax/_src/custom_partitioning_sharding_rule.py jax/_src/debugger/__init__.py jax/_src/debugger/cli_debugger.py jax/_src/debugger/colab_debugger.py jax/_src/debugger/colab_lib.py jax/_src/debugger/core.py jax/_src/debugger/web_debugger.py jax/_src/debugging.py jax/_src/deprecations.py jax/_src/dispatch.py setup.py",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 1.4,
+  "status": "exit=2"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/jax jax/__init__.py build_wheel.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/jax",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 7.0,
+  "status": "exit=1"
+ }
+]

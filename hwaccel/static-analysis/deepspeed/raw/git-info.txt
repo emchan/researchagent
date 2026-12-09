@@ -1,0 +1,7 @@
+project: deepspeed
+repo_dir: /mnt/f/git-repos/deepspeed
+head: c5423193a52109a8d12dd506f37a140688d19679
+branch: master
+remote: https://github.com/microsoft/DeepSpeed
+last_commit: c5423193a52109a8d12dd506f37a140688d19679 | Masahiro Tanaka | Sun Nov 29 07:54:33 2026 +0000 | Publish an approved commit and automate the next version bump (#9187)
+checked_date: 2026-12-09

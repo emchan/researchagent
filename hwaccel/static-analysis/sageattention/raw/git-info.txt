@@ -1,0 +1,7 @@
+project: sageattention
+repo_dir: /mnt/f/git-repos/sageattention
+head: cd00653e84f8ad2e456c71d8ce1a915b13a960f3
+branch: main
+remote: https://github.com/thu-ml/SageAttention
+last_commit: cd00653e84f8ad2e456c71d8ce1a915b13a960f3 | Haoxu Wang | Mon Nov 30 12:36:46 2026 +0800 | Merge pull request #387 from juju812/fix/int64-triton-offsets
+checked_date: 2026-12-09

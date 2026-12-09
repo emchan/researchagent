@@ -1,0 +1,150 @@
+6283	UP008  	[*] super-call-with-parameters
+5925	I001   	[*] unsorted-imports
+4185	PLR0402	[*] manual-from-import
+3672	UP032  	[-] f-string
+3463	F401   	[-] unused-import
+ 451	B010   	[*] set-attr-with-constant
+ 432	F541   	[*] f-string-missing-placeholders
+ 392	UP010  	[*] unnecessary-future-import
+ 373	UP030  	[ ] format-literals
+ 289	C408   	[ ] unnecessary-collection-call
+ 252	UP034  	[*] extraneous-parentheses
+ 250	SIM113 	[ ] enumerate-for-loop
+ 249	UP031  	[ ] printf-string-formatting
+ 233	UP006  	[*] non-pep585-annotation
+ 219	UP039  	[*] unnecessary-class-parentheses
+ 200	PIE808 	[*] unnecessary-range-start
+ 191	SIM118 	[-] in-dict-keys
+ 168	F821   	[ ] undefined-name
+ 162	UP007  	[-] non-pep604-annotation-union
+ 146	SIM102 	[ ] collapsible-if
+ 121	B009   	[*] get-attr-with-constant
+ 118	TRY004 	[ ] type-check-without-type-error
+ 107	F841   	[-] unused-variable
+ 104	TRY002 	[ ] raise-vanilla-class
+ 104	RUF022 	[-] unsorted-dunder-all
+  93	RUF012 	[ ] mutable-class-default
+  91	UP035  	[-] deprecated-import
+  90	BLE001 	[ ] blind-except
+  82	SIM114 	[*] if-with-same-arms
+  81	PERF402	[ ] manual-list-copy
+  77	UP045  	[*] non-pep604-annotation-optional
+  74	TRY201 	[ ] verbose-raise
+  73	UP024  	[*] os-error-alias
+  61	SIM103 	[ ] needless-bool
+  61	LOG015 	[ ] root-logger-call
+  55	UP018  	[*] native-literals
+  53	PERF102	[ ] incorrect-dict-iterator
+  52	SIM115 	[ ] open-file-with-context-handler
+  46	ISC004 	[ ] implicit-string-concatenation-in-collection-literal
+  45	RUF015 	[ ] unnecessary-iterable-allocation-for-first-element
+  43	RUF046 	[-] unnecessary-cast-to-int
+  43	C400   	[ ] unnecessary-generator-list
+  37	RUF013 	[ ] implicit-optional
+  36	C409   	[ ] unnecessary-literal-within-tuple-call
+  33	B008   	[ ] function-call-in-default-argument
+  33	PLW0602	[ ] global-variable-not-assigned
+  32	RUF010 	[*] explicit-f-string-type-conversion
+  26	PLR0133	[ ] comparison-of-constant
+  25	C417   	[ ] unnecessary-map
+  24	PLW0127	[ ] self-assigning-variable
+  24	RET501 	[*] unnecessary-return-none
+  23	UP009  	[*] utf8-encoding-declaration
+  20	UP036  	[ ] outdated-version-block
+  19	SIM201 	[ ] negate-equal-op
+  19	UP028  	[ ] yield-in-for-loop
+  17	C410   	[ ] unnecessary-literal-within-list-call
+  16	D419   	[ ] empty-docstring
+  16	PIE810 	[ ] multiple-starts-ends-with
+  16	C419   	[ ] unnecessary-comprehension-in-call
+  15	PLW1510	[ ] subprocess-run-without-check
+  14	SIM222 	[ ] expr-or-true
+  13	PLC0206	[ ] dict-index-missing-items
+  13	FURB136	[-] if-expr-min-max
+  13	F632   	[*] is-literal
+  12	SIM117 	[-] multiple-with-statements
+  12	PLR1711	[*] useless-return
+  11	B017   	[ ] assert-raises-exception
+  10	PLR1730	[*] if-stmt-min-max
+   9	SIM401 	[ ] if-else-block-instead-of-dict-get
+   9	FURB129	[*] readlines-in-for
+   9	SIM905 	[*] split-static-string
+   9	PLR1722	[ ] sys-exit-alias
+   9	PIE800 	[*] unnecessary-spread
+   9	TRY203 	[ ] useless-try-except
+   8	N999   	[ ] invalid-module-name
+   8	F811   	[-] redefined-while-unused
+   8	FURB167	[*] regex-flag-alias
+   8	PLR1736	[*] unnecessary-list-index-lookup
+   7	W605   	[*] invalid-escape-sequence
+   7	FURB105	[*] print-empty-string
+   7	C401   	[ ] unnecessary-generator-set
+   7	B018   	[ ] useless-expression
+   6	B006   	[ ] mutable-argument-default
+   6	RUF059 	[ ] unused-unpacked-variable
+   5	RUF040 	[ ] invalid-assert-message-literal-argument
+   5	B020   	[ ] loop-variable-overrides-iterator
+   5	FLY002 	[ ] static-join-to-f-string
+   5	C405   	[ ] unnecessary-literal-set
+   5	PLW0133	[ ] useless-exception-statement
+   4	FURB122	[*] for-loop-writes
+   4	PLW0128	[ ] redeclared-assigned-name
+   4	S110   	[ ] try-except-pass
+   4	UP003  	[*] type-of-primitive
+   4	C406   	[ ] unnecessary-literal-dict
+   4	C418   	[ ] unnecessary-literal-within-dict-call
+   4	RUF034 	[ ] useless-if-else
+   3	E722   	[ ] bare-except
+   3	RUF068 	[*] duplicate-entry-in-dunder-all
+   3	B033   	[*] duplicate-value
+   3	PLR2044	[*] empty-comment
+   3	F601   	[ ] multi-value-repeated-key-literal
+   3	UP012  	[*] unnecessary-encode-utf8
+   3	TRY401 	[ ] verbose-log-message
+   2	PLR0124	[ ] comparison-with-itself
+   2	SIM223 	[ ] expr-and-false
+   2	SIM210 	[ ] if-expr-with-true-false
+   2	B016   	[ ] raise-literal
+   2	FURB163	[ ] redundant-log-base
+   2	PLW0642	[ ] self-or-cls-assignment
+   2	EXE004 	[ ] shebang-leading-whitespace
+   2	FURB188	[*] slice-to-remove-prefix-or-suffix
+   2	B005   	[ ] strip-with-multi-characters
+   2	PLR1733	[*] unnecessary-dict-index-lookup
+   2	PLC3002	[ ] unnecessary-direct-lambda-call
+   2	C414   	[ ] unnecessary-double-cast-or-process
+   2	C402   	[ ] unnecessary-generator-dict
+   2	PIE790 	[*] unnecessary-placeholder
+   2	B004   	[ ] unreliable-callable-check
+   2	RUF100 	[*] unused-noqa
+   1	PLW0129	[ ] assert-on-string-literal
+   1	PLR1716	[*] boolean-chained-comparison
+   1	S102   	[ ] exec-builtin
+   1	SIM220 	[ ] expr-and-not-expr
+   1	PLE0605	[ ] invalid-all-format
+   1	PLE0604	[ ] invalid-all-object
+   1	PLE0704	[ ] misplaced-bare-raise
+   1	RUF024 	[ ] mutable-fromkeys-value
+   1	RUF017 	[ ] quadratic-list-summation
+   1	B013   	[*] redundant-tuple-in-exception-handler
+   1	UP022  	[ ] replace-stdout-stderr
+   1	EXE005 	[ ] shebang-not-first-line
+   1	FURB192	[ ] sorted-min-max
+   1	B026   	[ ] star-arg-unpacking-after-keyword-arg
+   1	F523   	[*] string-dot-format-extra-positional-arguments
+   1	S112   	[ ] try-except-continue
+   1	UP029  	[ ] unnecessary-builtin-import
+   1	PIE804 	[*] unnecessary-dict-kwargs
+   1	RUF057 	[*] unnecessary-round
+   1	F842   	[ ] unused-annotation
+   1	B015   	[ ] useless-comparison
+   1	PLW0120	[ ] useless-else-on-loop
+   1	RUF007 	[ ] zip-instead-of-pairwise
+Found 29993 errors.
+[*] 24490 fixable with `--fix` (1787 unsafe fixes available with `--fix --unsafe-fixes`).
+
+[stderr]
+warning: Invalid `# noqa` directive on mindspore/lite/examples/export_models/models/tinybert_train_export.py:35: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on mindspore/lite/examples/export_models/models/tinybert_train_export.py:36: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on mindspore/lite/examples/export_models/models/tinybert_train_export.py:37: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Docstring at tests/ut/python/exec/test_train.py:94:9 contains implicit string concatenation; ignoring...

@@ -1,0 +1,7 @@
+project: mindspore
+repo_dir: /mnt/f/git-repos/mindspore
+head: 16873579685a1662f10ebd1df068bf512f211869
+branch: master
+remote: https://github.com/mindspore-ai/mindspore.git
+last_commit: 16873579685a1662f10ebd1df068bf512f211869 | fangwenyi | Wed Oct 28 16:28:52 2026 +0800 | Update README.md
+checked_date: 2026-12-09

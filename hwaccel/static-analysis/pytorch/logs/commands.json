@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 3.2,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 3.4,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 3.4,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 4.6,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 227.6,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 568.6,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 22.1,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=696"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=11 failed=3 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/pytorch .ci/libtorch/extract_libtorch_from_wheel.py .ci/libtorch/smoke_test_extract_libtorch.py .ci/pytorch/check_wheel_soabi.py .ci/pytorch/fake_numpy/numpy.py .ci/pytorch/print_sccache_log.py .ci/pytorch/rocm_preflight.py .ci/pytorch/smoke_test/check_binary_symbols.py .ci/pytorch/smoke_test/check_gomp.py .ci/pytorch/smoke_test/check_wheel_tags.py .ci/pytorch/smoke_test/max_autotune.py .ci/pytorch/smoke_test/smoke_test.py .ci/pytorch/test_example_code/cnn_smoke.py .ci/pytorch/test_example_code/cnn_smoke_win_arm64.py .ci/pytorch/test_example_code/rnn_smoke.py .ci/pytorch/test_example_code/rnn_smoke_win_arm64.py .ci/pytorch/win-test-helpers/run_python_nn_smoketests.py .ci/wheel/_common.py .ci/wheel/linux/build_env_setup.py .ci/wheel/linux/build_install_deps.py .ci/wheel/linux/build_wheel.py .ci/wheel/linux/repair_wheel.py .ci/wheel/mac/build_env_setup.py .ci/wheel/mac/build_install_deps.py .ci/wheel/mac/build_wheel.py .ci/wheel/mac/repair_wheel.py .ci/wheel/windows/build_env_setup.py .ci/wheel/windows/build_install_deps.py .ci/wheel/windows/build_wheel.py .github/actions/pi-agent/tests/test_install_tools.py .github/actions/pi-agent/tests/test_run.py .github/actions/reuse-old-whl/reuse_old_whl.py .github/scripts/build_triton_wheel.py .github/scripts/check_doc_redirects.py .github/scripts/cherry_pick.py .github/scripts/close_nonexistent_disable_issues.py .github/scripts/collect_ciflow_labels.py .github/scripts/comment_on_pr.py .github/scripts/convert_lintrunner_annotations_to_github.py .github/scripts/delete_old_branches.py .github/scripts/ensure_actions_will_cancel.py .github/scripts/export_pytorch_labels.py .github/scripts/file_io_utils.py .github/scripts/filter_test_configs.py .github/scripts/generate_binary_build_matrix.py .github/scripts/generate_ci_workflows.py .github/scripts/generate_docker_release_matrix.py .github/scripts/generate_pytorch_version.py .github/scripts/get_aws_session_tokens.py .github/scripts/get_ci_variable.py .github/scripts/get_workflow_job_id.py .github/scripts/github_utils.py .github/scripts/gitutils.py .github/scripts/greenlight_guard.py .github/scripts/greenlight_identity.py .github/scripts/greenlight_ledger.py .github/scripts/greenlight_messages.py .github/scripts/greenlight_preflight.py .github/scripts/label_utils.py .github/scripts/lint_native_functions.py .github/scripts/mergebot_status.py .github/scripts/native_stack.py .github/scripts/parse_ref.py .github/scripts/pytest_cache.py .github/scripts/pytest_caching_utils.py .github/scripts/runner_determinator.py .github/scripts/test_check_ci.py .github/scripts/test_cherry_pick.py .github/scripts/test_delete_old_branches.py .github/scripts/test_filter_test_configs.py .github/scripts/test_gitutils.py .github/scripts/test_greenlight_guard.py .github/scripts/test_greenlight_ledger.py .github/scripts/test_greenlight_preflight.py .github/scripts/test_label_utils.py .github/scripts/test_mergebot_status.py .github/scripts/test_native_stack.py .github/scripts/test_pytest_caching_utils.py .github/scripts/test_runner_determinator.py .github/scripts/test_time_budget.py .github/scripts/test_trymerge.py .github/scripts/test_tryrebase.py .github/scripts/trymerge.py .github/scripts/trymerge_explainer.py .github/scripts/tryrebase.py .github/scripts/update_metamates_rule.py .spin/cmds.py aten/src/ATen/native/quantized/cpu/qnnpack/configure.py aten/src/ATen/native/quantized/cpu/qnnpack/deps/clog/configure.py aten/src/ATen/native/quantized/cpu/qnnpack/generate-wrapper.py aten/src/ATen/native/transformers/cuda/mem_eff_attention/kernels/generate_kernels.py aten/src/ATen/native/transformers/hip/flash_attn/ck/fav_v3/codegen_compat.py aten/src/ATen/native/transformers/hip/flash_attn/ck/fav_v3/generate_aiter_embedded_hsa.py aten/src/ATen/native/transformers/hip/flash_attn/ck/generate_compat.py aten/src/ATen/nnapi/codegen.py benchmarks/benchmark_quantize_tensor.py benchmarks/compare-fastrnn-results.py benchmarks/data/dataloader_benchmark.py benchmarks/data/samplers_benchmark.py benchmarks/diffusion/compile_benchmark.py benchmarks/distributed/bench_all_to_all_nd.py benchmarks/distributed/bench_nvshmem_tile_reduce.py benchmarks/distributed/ddp/benchmark.py benchmarks/distributed/ddp/diff.py benchmarks/dynamo/__init__.py benchmarks/dynamo/benchmarks.py benchmarks/dynamo/cachebench.py benchmarks/dynamo/check_accuracy.py benchmarks/dynamo/check_csv.py benchmarks/dynamo/check_graph_breaks.py benchmarks/dynamo/check_memory_compression_ratio.py benchmarks/dynamo/check_perf_csv.py benchmarks/dynamo/ci_expected_accuracy/update_expected.py benchmarks/dynamo/combine_csv.py benchmarks/dynamo/common.py benchmarks/dynamo/dist_util.py benchmarks/dynamo/distributed.py benchmarks/dynamo/genai_layers/benchmark.py benchmarks/dynamo/genai_layers/kernels.py setup.py torch/__init__.py",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 0.9,
+  "status": "exit=2"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/pytorch torch/__init__.py setup.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/pytorch",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 31.0,
+  "status": "exit=1"
+ }
+]

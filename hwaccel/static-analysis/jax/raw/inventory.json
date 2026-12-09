@@ -1,0 +1,215 @@
+{
+ "project": "jax",
+ "repo_dir": "/mnt/f/git-repos/jax",
+ "head": "64c594abe8fb850dbfe9349607585cc3fd0141fc",
+ "by_ext": {
+  "(none)": {
+   "files": 62,
+   "bytes": 453491
+  },
+  ".bazel": {
+   "files": 22,
+   "bytes": 95944
+  },
+  ".bazelrc": {
+   "files": 1,
+   "bytes": 6754
+  },
+  ".bib": {
+   "files": 1,
+   "bytes": 426
+  },
+  ".build": {
+   "files": 1,
+   "bytes": 2702
+  },
+  ".bzl": {
+   "files": 14,
+   "bytes": 77665
+  },
+  ".c": {
+   "files": 2,
+   "bytes": 7674
+  },
+  ".cc": {
+   "files": 143,
+   "bytes": 2313006
+  },
+  ".cfg": {
+   "files": 2,
+   "bytes": 767
+  },
+  ".css": {
+   "files": 2,
+   "bytes": 10235
+  },
+  ".cu": {
+   "files": 1,
+   "bytes": 6261
+  },
+  ".env": {
+   "files": 2,
+   "bytes": 7326
+  },
+  ".fbs": {
+   "files": 1,
+   "bytes": 5113
+  },
+  ".gif": {
+   "files": 2,
+   "bytes": 6348158
+  },
+  ".h": {
+   "files": 107,
+   "bytes": 536557
+  },
+  ".hlo": {
+   "files": 1,
+   "bytes": 7050
+  },
+  ".html": {
+   "files": 2,
+   "bytes": 829
+  },
+  ".in": {
+   "files": 1,
+   "bytes": 1152
+  },
+  ".ipynb": {
+   "files": 41,
+   "bytes": 4363803
+  },
+  ".jax-ubu22": {
+   "files": 1,
+   "bytes": 2228
+  },
+  ".jax-ubu24": {
+   "files": 1,
+   "bytes": 2185
+  },
+  ".jpg": {
+   "files": 3,
+   "bytes": 130376
+  },
+  ".js": {
+   "files": 1,
+   "bytes": 9996
+  },
+  ".json": {
+   "files": 4,
+   "bytes": 947
+  },
+  ".lds": {
+   "files": 7,
+   "bytes": 530
+  },
+  ".md": {
+   "files": 180,
+   "bytes": 5817028
+  },
+  ".ms": {
+   "files": 1,
+   "bytes": 3178
+  },
+  ".patch": {
+   "files": 9,
+   "bytes": 26488
+  },
+  ".pem": {
+   "files": 2,
+   "bytes": 860
+  },
+  ".png": {
+   "files": 32,
+   "bytes": 3997415
+  },
+  ".proto": {
+   "files": 4,
+   "bytes": 4901
+  },
+  ".py": {
+   "files": 1092,
+   "bytes": 28401351
+  },
+  ".pyi": {
+   "files": 47,
+   "bytes": 184003
+  },
+  ".rocm": {
+   "files": 1,
+   "bytes": 1811
+  },
+  ".rst": {
+   "files": 92,
+   "bytes": 330858
+  },
+  ".security": {
+   "files": 1,
+   "bytes": 1245
+  },
+  ".sh": {
+   "files": 36,
+   "bytes": 138220
+  },
+  ".svg": {
+   "files": 56,
+   "bytes": 3727438
+  },
+  ".td": {
+   "files": 5,
+   "bytes": 65340
+  },
+  ".template": {
+   "files": 2,
+   "bytes": 4552
+  },
+  ".toml": {
+   "files": 8,
+   "bytes": 5990
+  },
+  ".tpl": {
+   "files": 1,
+   "bytes": 798
+  },
+  ".txt": {
+   "files": 21,
+   "bytes": 839065
+  },
+  ".typed": {
+   "files": 1,
+   "bytes": 0
+  },
+  ".yaml": {
+   "files": 10,
+   "bytes": 34661
+  },
+  ".yml": {
+   "files": 40,
+   "bytes": 219957
+  }
+ },
+ "total_files": 2066,
+ "total_bytes": 58196334,
+ "big_files": [
+  "cloud_tpu_colabs/images/wave_movie.gif",
+  "docs/notebooks/shard_map.ipynb",
+  "docs/notebooks/shard_map.md",
+  "docs/notebooks/shard_map.py"
+ ],
+ "top_dirs": {
+  "jax": 737,
+  "docs": 400,
+  "jaxlib": 367,
+  "tests": 300,
+  ".github": 48,
+  "build": 44,
+  "ci": 40,
+  "examples": 32,
+  "jax_plugins": 25,
+  "third_party": 25,
+  "(root)": 21,
+  "benchmarks": 13,
+  "cloud_tpu_colabs": 9,
+  "images": 5
+ }
+}

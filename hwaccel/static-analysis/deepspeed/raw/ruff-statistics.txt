@@ -1,0 +1,115 @@
+1043	I001   	[*] unsorted-imports
+ 889	UP006  	[*] non-pep585-annotation
+ 403	F401   	[ ] unused-import
+ 333	UP045  	[*] non-pep604-annotation-optional
+ 315	UP035  	[-] deprecated-import
+ 171	UP032  	[*] f-string
+ 167	F841   	[-] unused-variable
+ 161	UP008  	[*] super-call-with-parameters
+ 157	C408   	[ ] unnecessary-collection-call
+ 144	PLW0602	[ ] global-variable-not-assigned
+ 142	RUF012 	[ ] mutable-class-default
+ 135	BLE001 	[ ] blind-except
+ 124	SIM118 	[-] in-dict-keys
+ 106	PLR0402	[*] manual-from-import
+  94	RUF059 	[ ] unused-unpacked-variable
+  82	SIM102 	[ ] collapsible-if
+  64	UP004  	[*] useless-object-inheritance
+  54	SIM117 	[-] multiple-with-statements
+  53	B023   	[ ] function-uses-loop-variable
+  46	TRY004 	[ ] type-check-without-type-error
+  44	UP007  	[-] non-pep604-annotation-union
+  42	RUF100 	[*] unused-noqa
+  41	C419   	[ ] unnecessary-comprehension-in-call
+  41	C401   	[ ] unnecessary-generator-set
+  40	B008   	[ ] function-call-in-default-argument
+  36	B006   	[ ] mutable-argument-default
+  35	PIE790 	[*] unnecessary-placeholder
+  34	B010   	[*] set-attr-with-constant
+  32	SIM115 	[ ] open-file-with-context-handler
+  31	SIM103 	[ ] needless-bool
+  30	UP030  	[ ] format-literals
+  26	PERF102	[ ] incorrect-dict-iterator
+  23	PIE804 	[*] unnecessary-dict-kwargs
+  21	RUF013 	[ ] implicit-optional
+  20	PLC0206	[ ] dict-index-missing-items
+  20	S110   	[ ] try-except-pass
+  20	RUF015 	[ ] unnecessary-iterable-allocation-for-first-element
+  20	PLR1711	[*] useless-return
+  19	PLW1510	[ ] subprocess-run-without-check
+  18	SIM401 	[ ] if-else-block-instead-of-dict-get
+  18	SIM114 	[*] if-with-same-arms
+  17	UP031  	[ ] printf-string-formatting
+  16	RET501 	[*] unnecessary-return-none
+  15	UP039  	[*] unnecessary-class-parentheses
+  14	PIE808 	[*] unnecessary-range-start
+  14	RUF022 	[*] unsorted-dunder-all
+  13	C403   	[ ] unnecessary-list-comprehension-set
+  12	SIM101 	[ ] duplicate-isinstance-call
+  11	UP034  	[*] extraneous-parentheses
+  11	B009   	[*] get-attr-with-constant
+  11	PLR1704	[ ] redefined-argument-from-local
+  11	PLW0127	[ ] self-assigning-variable
+  11	PLR1722	[ ] sys-exit-alias
+  10	D419   	[ ] empty-docstring
+  10	PLR1736	[*] unnecessary-list-index-lookup
+   9	F541   	[*] f-string-missing-placeholders
+   9	ISC004 	[ ] implicit-string-concatenation-in-collection-literal
+   9	UP033  	[*] lru-cache-with-maxsize-none
+   9	SIM905 	[*] split-static-string
+   9	C405   	[ ] unnecessary-literal-set
+   9	B018   	[ ] useless-expression
+   9	TRY201 	[ ] verbose-raise
+   8	PLR1730	[*] if-stmt-min-max
+   8	UP037  	[*] quoted-annotation
+   7	PLW1508	[ ] invalid-envvar-default
+   7	B020   	[ ] loop-variable-overrides-iterator
+   6	UP020  	[*] open-alias
+   6	PLR0206	[ ] property-with-parameters
+   6	TRY002 	[ ] raise-vanilla-class
+   5	UP024  	[*] os-error-alias
+   5	FURB129	[*] readlines-in-for
+   5	C402   	[ ] unnecessary-generator-dict
+   5	RUF019 	[*] unnecessary-key-check
+   5	C417   	[ ] unnecessary-map
+   5	RUF007 	[ ] zip-instead-of-pairwise
+   4	N999   	[ ] invalid-module-name
+   4	PERF402	[ ] manual-list-copy
+   4	PT014  	[ ] pytest-duplicate-parametrize-test-cases
+   4	C414   	[ ] unnecessary-double-cast-or-process
+   3	PLR0124	[ ] comparison-with-itself
+   3	RUF010 	[*] explicit-f-string-type-conversion
+   3	SIM210 	[ ] if-expr-with-true-false
+   3	SIM201 	[ ] negate-equal-op
+   3	FLY002 	[ ] static-join-to-f-string
+   3	UP029  	[ ] unnecessary-builtin-import
+   3	RUF046 	[ ] unnecessary-cast-to-int
+   2	B017   	[ ] assert-raises-exception
+   2	PLW0211	[ ] bad-staticmethod-argument
+   2	PIE794 	[ ] duplicate-class-field-definition
+   2	SIM113 	[ ] enumerate-for-loop
+   2	FURB122	[*] for-loop-writes
+   2	FURB188	[*] slice-to-remove-prefix-or-suffix
+   2	FURB192	[ ] sorted-min-max
+   2	C413   	[*] unnecessary-call-around-sorted
+   2	UP010  	[ ] unnecessary-future-import
+   2	C409   	[ ] unnecessary-literal-within-tuple-call
+   2	RUF023 	[*] unsorted-dunder-slots
+   2	PLW0133	[ ] useless-exception-statement
+   1	B019   	[ ] cached-instance-method
+   1	PLR0133	[ ] comparison-of-constant
+   1	S102   	[ ] exec-builtin
+   1	RUF009 	[ ] function-call-in-dataclass-default-argument
+   1	PLW0604	[ ] global-at-module-level
+   1	FURB136	[*] if-expr-min-max
+   1	SIM211 	[ ] if-expr-with-false-true
+   1	PIE810 	[ ] multiple-starts-ends-with
+   1	PIE796 	[ ] non-unique-enums
+   1	PYI041 	[*] redundant-numeric-union
+   1	FURB167	[*] regex-flag-alias
+   1	PIE807 	[*] reimplemented-container-builtin
+   1	PLR1733	[*] unnecessary-dict-index-lookup
+   1	B022   	[ ] useless-contextlib-suppress
+   1	UP028  	[ ] yield-in-for-loop
+Found 5687 errors.
+[*] 3275 fixable with `--fix` (884 unsafe fixes available with `--fix --unsafe-fixes`).

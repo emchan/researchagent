@@ -1,0 +1,145 @@
+1616	UP006  	[*] non-pep585-annotation
+1312	UP009  	[*] utf8-encoding-declaration
+ 799	F841   	[-] unused-variable
+ 783	UP045  	[-] non-pep604-annotation-optional
+ 611	F401   	[-] unused-import
+ 376	UP035  	[-] deprecated-import
+ 262	UP032  	[*] f-string
+ 164	UP031  	[ ] printf-string-formatting
+ 142	UP007  	[-] non-pep604-annotation-union
+ 109	F821   	[ ] undefined-name
+ 108	SIM118 	[-] in-dict-keys
+  92	UP008  	[*] super-call-with-parameters
+  84	W292   	[*] missing-newline-at-end-of-file
+  78	UP037  	[*] quoted-annotation
+  69	W291   	[-] trailing-whitespace
+  64	UP015  	[*] redundant-open-modes
+  52	RUF013 	[ ] implicit-optional
+  49	W293   	[-] blank-line-with-whitespace
+  41	UP004  	[*] useless-object-inheritance
+  37	PIE808 	[*] unnecessary-range-start
+  35	FURB110	[-] if-exp-instead-of-or-operator
+  32	TRY002 	[ ] raise-vanilla-class
+  31	SIM910 	[*] dict-get-with-none-default
+  30	FURB171	[ ] single-item-membership-test
+  24	F811   	[-] redefined-while-unused
+  23	PERF102	[ ] incorrect-dict-iterator
+  23	FURB188	[*] slice-to-remove-prefix-or-suffix
+  23	RUF015 	[ ] unnecessary-iterable-allocation-for-first-element
+  19	Q003   	[*] avoidable-escaped-quote
+  19	E721   	[ ] type-comparison
+  16	G201   	[ ] logging-exc-info
+  16	PLW0127	[ ] self-assigning-variable
+  16	RSE102 	[*] unnecessary-paren-on-raise-exception
+  15	TC002  	[ ] typing-only-third-party-import
+  13	UP034  	[*] extraneous-parentheses
+  13	F541   	[*] f-string-missing-placeholders
+  12	SIM210 	[ ] if-expr-with-true-false
+  12	PIE807 	[*] reimplemented-container-builtin
+   9	UP030  	[ ] format-literals
+   9	PIE810 	[ ] multiple-starts-ends-with
+   9	LOG015 	[ ] root-logger-call
+   9	C416   	[ ] unnecessary-comprehension
+   9	PIE790 	[*] unnecessary-placeholder
+   8	G004   	[ ] logging-f-string
+   8	PERF403	[ ] manual-dict-comprehension
+   8	E712   	[ ] true-false-comparison
+   8	TC003  	[ ] typing-only-standard-library-import
+   7	S324   	[ ] hashlib-insecure-hash-function
+   6	SIM211 	[ ] if-expr-with-false-true
+   6	UP033  	[*] lru-cache-with-maxsize-none
+   6	SIM201 	[ ] negate-equal-op
+   6	SIM115 	[ ] open-file-with-context-handler
+   6	RUF007 	[ ] zip-instead-of-pairwise
+   5	PGH004 	[ ] blanket-noqa
+   5	SIM113 	[ ] enumerate-for-loop
+   5	PLW3301	[ ] nested-min-max
+   5	UP036  	[ ] outdated-version-block
+   5	FURB129	[*] readlines-in-for
+   5	RUF019 	[*] unnecessary-key-check
+   5	PLC0414	[ ] useless-import-alias
+   4	SIM401 	[ ] if-else-block-instead-of-dict-get
+   4	NPY201 	[ ] numpy2-deprecation
+   4	UP039  	[*] unnecessary-class-parentheses
+   3	SIM101 	[ ] duplicate-isinstance-call
+   3	FURB187	[ ] list-reverse-copy
+   3	PERF402	[ ] manual-list-copy
+   3	UP018  	[*] native-literals
+   3	NPY001 	[*] numpy-deprecated-type-alias
+   3	F507   	[ ] percent-format-positional-count-mismatch
+   3	TC001  	[ ] typing-only-first-party-import
+   3	C420   	[*] unnecessary-dict-comprehension-for-iterable
+   3	PLR1736	[*] unnecessary-list-index-lookup
+   3	TRY203 	[ ] useless-try-except
+   2	B019   	[ ] cached-instance-method
+   2	PLR0133	[ ] comparison-of-constant
+   2	SIM223 	[ ] expr-and-false
+   2	SIM222 	[ ] expr-or-true
+   2	FURB136	[*] if-expr-min-max
+   2	W605   	[*] invalid-escape-sequence
+   2	       	[ ] invalid-syntax
+   2	PLE1205	[ ] logging-too-many-args
+   2	B006   	[ ] mutable-argument-default
+   2	PYI034 	[ ] non-self-return-type
+   2	UP024  	[*] os-error-alias
+   2	FURB105	[*] print-empty-string
+   2	B016   	[ ] raise-literal
+   2	FURB167	[*] regex-flag-alias
+   2	FURB192	[ ] sorted-min-max
+   2	C414   	[ ] unnecessary-double-cast-or-process
+   2	UP012  	[*] unnecessary-encode-utf8
+   2	Q004   	[*] unnecessary-escaped-quote
+   2	C405   	[ ] unnecessary-literal-set
+   2	C409   	[ ] unnecessary-literal-within-tuple-call
+   2	C417   	[ ] unnecessary-map
+   1	S101   	[ ] assert
+   1	B027   	[ ] empty-method-without-abstract-decorator
+   1	PLW0406	[ ] import-self
+   1	B020   	[ ] loop-variable-overrides-iterator
+   1	SLOT001	[ ] no-slots-in-tuple-subclass
+   1	UP022  	[ ] replace-stdout-stderr
+   1	B010   	[*] set-attr-with-constant
+   1	EXE005 	[ ] shebang-not-first-line
+   1	PLW1509	[ ] subprocess-popen-preexec-fn
+   1	PLR1722	[ ] sys-exit-alias
+   1	PLE0302	[ ] unexpected-special-method-signature
+   1	C419   	[ ] unnecessary-comprehension-in-call
+   1	PLC3002	[ ] unnecessary-direct-lambda-call
+   1	UP010  	[*] unnecessary-future-import
+   1	C400   	[ ] unnecessary-generator-list
+   1	C403   	[ ] unnecessary-list-comprehension-set
+   1	UP028  	[ ] yield-in-for-loop
+Found 7470 errors.
+[*] 5558 fixable with `--fix` (1275 unsafe fixes available with `--fix --unsafe-fixes`).
+
+[stderr]
+warning: Invalid `# noqa` directive on test/_inductor/test_dynamic_cat_mask.py:61: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:21: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:249: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:1845: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:1853: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:1865: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:1868: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:1882: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/ir.py:1889: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:1045: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:1065: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:1492: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:1968: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:2004: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:2775: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:2777: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:3531: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:3727: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:3764: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:3997: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:4104: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:4122: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:4130: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:4285: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:4474: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:4865: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:5219: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/codegen/triton.py:5264: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/dvm/inductor_patch/lowering.py:197: expected a comma-separated list of codes (e.g., `# noqa: F401, F841`).
+warning: Invalid `# noqa` directive on torch_npu/_inductor/kernel/flex_attention.py:194: expected code to consist of uppercase letters followed by digits only (e.g. `F401`)

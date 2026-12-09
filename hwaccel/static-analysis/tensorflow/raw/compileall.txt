@@ -1,0 +1,30 @@
+
+[stderr]
+./tensorflow/python/autograph/tests/early_return_test.py:123: SyntaxWarning: 'return' in a 'finally' block
+  return 1  # pylint: disable=lost-exception
+./tensorflow/python/autograph/tests/early_return_test.py:125: SyntaxWarning: 'return' in a 'finally' block
+  return 0  # pylint: disable=lost-exception
+./tensorflow/python/autograph/tests/early_return_test.py:133: SyntaxWarning: 'return' in a 'finally' block
+  return 1  # pylint: disable=lost-exception
+./tensorflow/python/autograph/tests/early_return_test.py:134: SyntaxWarning: 'return' in a 'finally' block
+  return 0  # pylint: disable=lost-exception
+./tensorflow/python/autograph/tests/early_return_test.py:142: SyntaxWarning: 'return' in a 'finally' block
+  return 1  # pylint: disable=lost-exception
+./tensorflow/python/kernel_tests/control_flow/control_flow_ops_py_test.py:1146: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+  "tf.compat.v1.experimental.output_all_intermediates\(True\)."):
+./tensorflow/python/kernel_tests/data_structures/lookup_ops_test.py:4148: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  "Expected shape \[2\] or \[2,2,2\] for default value, got \[4,2]"):
+./tensorflow/python/kernel_tests/data_structures/lookup_ops_test.py:4155: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  "Expected shape \[2\] or \[2,2,2\] for default value, got \[1,2,2\]"):
+./tensorflow/python/kernel_tests/sparse_ops/sparse_to_dense_op_py_test.py:127: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  "index < \[5\]")
+./tensorflow/python/kernel_tests/sparse_ops/sparse_xent_op_d9m_test.py:163: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  expected_regex="indices\[0\] = 4 is not in \[0, 4\)")
+./tensorflow/python/kernel_tests/sparse_ops/sparse_xent_op_d9m_test.py:174: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  expected_error_message="Expected batch_dims in the range \[0, 0\], " +
+./tensorflow/python/kernel_tests/sparse_ops/sparse_xent_op_d9m_test.py:186: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  expected_regex="Expected batch_dims in the range \[0, 0\], but got 1.*")
+./tensorflow/python/profiler/profiler_v2_test.py:43: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  profiler.start('/dev/null/\/\/:123')
+./third_party/xla/third_party/py/manylinux_compliance_test.py:95: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  regex = 'following platform tag:\s+"{}"'.format(compliance_tag)

@@ -1,0 +1,67 @@
+{
+ "project": "tensorrt-llm",
+ "head": "1cebe64b248006ae552b5647afd28d935dcc17ca",
+ "checked_date": "2026-12-09",
+ "tracked_files": 25354,
+ "license": "LICENSE: Copyright (c) 2011-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+ "findings_total": 305,
+ "findings_by_severity": {
+  "medium": 4,
+  "high": 301
+ },
+ "findings_by_status": {
+  "reported (unverified; environment-limited check)": 5,
+  "reported (unverified; possible false positive; redacted)": 300
+ },
+ "findings_by_tool": {
+  "gcc 13.3.0 -fsyntax-only": 5,
+  "git grep (secret pattern)": 300
+ },
+ "gcc_syntax_samples": {
+  "attempted": 6,
+  "outcomes": {
+   "failed": 4,
+   "failed-env": 2
+  }
+ },
+ "gcc_fanalyzer_samples": {
+  "attempted": 0,
+  "ran": 0
+ },
+ "node_checked": 10,
+ "python_checked": 4,
+ "cargo": "not-run: no Cargo.toml in this project",
+ "secret_pattern_hits_raw": 7396,
+ "symbol_index_file_counts": {
+  "cuda_kernel_marker(__global__/__device__)": 611,
+  "cuda_kernel_launch(<<<)": 182,
+  "cuda_runtime_api(cudaXxx() calls)": 679,
+  "hip_api(hipXxx() calls)": 0,
+  "sycl(sycl::/nd_range/kernel_handler)": 2,
+  "opencl(clXxx API)": 0,
+  "metal(MTL/MTLCommand)": 0,
+  "vulkan(vkCmd/VkDevice)": 0,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+  "triton(@triton.jit/tl.)": 432,
+  "rust_unsafe(unsafe blocks)": 62,
+  "capability_api(make_callgraph CAP_RE subset)": 1586
+ },
+ "ran": [
+  "git grep index",
+  "gcc -fsyntax-only (bounded sample)",
+  "node --check (bounded sample)",
+  "python compile() (bounded sample)"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "codeql",
+  "shellcheck",
+  "go vet",
+  "miri",
+  "nvcc/hipcc/icx (no GPU toolchains)",
+  "sanitizer builds",
+  "full-tree compilation"
+ ]
+}

@@ -1,0 +1,2821 @@
+unformatted: File would be reformatted
+  --> benchmarks/attention_benchmarks/README.md:29:8
+   |
+28 | ```python
+   - "q2k"              # 2048-token prefill (q_len=2048, seq_len=2048)
+   - "q1s1k"            # Decode: 1 token with 1K sequence
+   - "8q1s1k"           # 8 decode requests
+   - "q4s1k"            # 4-token extend (e.g., spec decode)
+   - "2q2k_32q1s1k"     # Mixed: 2 prefills + 32 decodes
+   - "16q4s1k"          # 16 spec decode (4 tokens each)
+29 + "q2k"  # 2048-token prefill (q_len=2048, seq_len=2048)
+30 +
+31 + "q1s1k"  # Decode: 1 token with 1K sequence
+32 + "8q1s1k"  # 8 decode requests
+33 + "q4s1k"  # 4-token extend (e.g., spec decode)
+34 + "2q2k_32q1s1k"  # Mixed: 2 prefills + 32 decodes
+35 + "16q4s1k"  # 16 spec decode (4 tokens each)
+36 | ```
+   |
+
+unformatted: File would be reformatted
+  --> csrc/quantization/machete/Readme.md:33:7
+   |
+32 | output = ops.machete_gemm(
+   -     a,
+   -     b_q=W_q_packed,
+   -     b_type=wtype,
+   -     b_scales=w_s,
+   -     b_group_size=group_size
+33 +     a, b_q=W_q_packed, b_type=wtype, b_scales=w_s, b_group_size=group_size
+34 | )
+   |
+
+unformatted: File would be reformatted
+  --> docs/configuration/env_vars.md:11:4
+   |
+10 | ```python
+   - --8<-- "vllm/envs.py:env-vars-definition"
+11 + --8 < --"vllm/envs.py:env-vars-definition"
+12 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/configuration/optimization.md:380:1
+    |
+379 | import os
+380 +
+381 | os.environ["VLLM_USE_FASTOKENS"] = "1"
+382 |
+383 | from vllm import LLM
+384 +
+385 | llm = LLM(model="Qwen/Qwen3-8B")
+    |
+
+unformatted: File would be reformatted
+  --> docs/contributing/model/basic.md:34:1
+   |
+33 |
+34 +
+35 |     class MyAttention(nn.Module):
+--------------------------------------------------------------------------------
+39 |
+40 +
+41 |     class MyDecoderLayer(nn.Module):
+--------------------------------------------------------------------------------
+45 |
+46 +
+47 |     class MyModel(nn.Module):
+48 |         def __init__(self, vllm_config: VllmConfig, prefix: str):
+49 |             super().__init__()
+50 |             self.layers = nn.ModuleList(
+   -                 [MyDecoderLayer(vllm_config, prefix=f"{prefix}.layers.{i}") for i in range(vllm_config.model_config.hf_config.num_hidden_layers)]
+51 +                 [
+52 +                     MyDecoderLayer(vllm_config, prefix=f"{prefix}.layers.{i}")
+53 +                     for i in range(vllm_config.model_config.hf_config.num_hidden_layers)
+54 +                 ]
+55 |             )
+56 |
+57 +
+58 |     class MyModelForCausalLM(nn.Module):
+--------------------------------------------------------------------------------
+84 |     inputs_embeds: torch.Tensor | None = None,
+   - ) -> torch.Tensor:
+   -     ...
+85 + ) -> torch.Tensor: ...
+86 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/contributing/model/multimodal.md:100:1
+    |
+99  |
+100 +
+101 |     def embed_multimodal(
+--------------------------------------------------------------------------------
+205 |         else:
+    -             raise ValueError(f"Unexpected select feature strategy: {self.config.vision_feature_select_strategy}")
+206 +             raise ValueError(
+207 +                 f"Unexpected select feature strategy: {self.config.vision_feature_select_strategy}"
+208 +             )
+209 |         image_features = self.multi_modal_projector(selected_image_feature)
+--------------------------------------------------------------------------------
+220 |     # https://github.com/huggingface/transformers/blob/v4.47.1/src/transformers/models/clip/modeling_clip.py#L1094-L1102
+    -     hidden_states = self.embeddings(pixel_values, interpolate_pos_encoding=interpolate_pos_encoding)
+221 +     hidden_states = self.embeddings(
+222 +         pixel_values, interpolate_pos_encoding=interpolate_pos_encoding
+223 +     )
+224 |     hidden_states = self.pre_layrnorm(hidden_states)
+--------------------------------------------------------------------------------
+240 |         target_dtype = self.patch_embedding.weight.dtype
+    -         patch_embeds = self.patch_embedding(pixel_values.to(dtype=target_dtype))  # shape = [*, width, grid, grid]
+241 +         patch_embeds = self.patch_embedding(
+242 +             pixel_values.to(dtype=target_dtype)
+243 +         )  # shape = [*, width, grid, grid]
+244 |         patch_embeds = patch_embeds.flatten(2).transpose(1, 2)
+--------------------------------------------------------------------------------
+300 |
+301 +
+302 |         def get_dummy_mm_data(
+--------------------------------------------------------------------------------
+309 |
+    -             target_width, target_height = \
+    -                 self.info.get_image_size_with_most_features()
+310 +             target_width, target_height = self.info.get_image_size_with_most_features()
+311 |
+--------------------------------------------------------------------------------
+467 |
+468 +
+469 |         def _postprocess_hf_mm_data(
+--------------------------------------------------------------------------------
+617 |         def get_insertion(item_idx: int):
+    -             images = mm_items.get_items(
+    -                 "image", (ImageEmbeddingItems, ImageProcessorItems)
+    -             )
+618 +             images = mm_items.get_items("image", (ImageEmbeddingItems, ImageProcessorItems))
+619 |
+--------------------------------------------------------------------------------
+670 |             def get_insertion(item_idx: int):
+    -                 images = mm_items.get_items(
+    -                     "image", (ImageEmbeddingItems, ImageProcessorItems)
+    -                 )
+671 +                 images = mm_items.get_items("image", (ImageEmbeddingItems, ImageProcessorItems))
+672 |
+    |
+
+unformatted: File would be reformatted
+   --> docs/contributing/model/transcription.md:28:1
+    |
+27  |     from vllm.model_executor.models.interfaces import SupportsTranscription
+    -     
+28  +
+29  +
+30  |     class YourASRModel(nn.Module, SupportsTranscription):
+--------------------------------------------------------------------------------
+36  |         }
+    -         
+37  +
+38  |         # If your model only supports audio-conditioned generation
+--------------------------------------------------------------------------------
+84  |
+85  +
+86  |     class YourASRModel(nn.Module, SupportsTranscription):
+--------------------------------------------------------------------------------
+121 |
+122 +
+123 |     class YourASRModel(nn.Module, SupportsTranscription):
+--------------------------------------------------------------------------------
+248 | ```python
+    - state.openai_serving_transcription = OpenAIServingTranscription(...) if "transcription" in supported_tasks else None
+    - state.openai_serving_translation = OpenAIServingTranslation(...) if "transcription" in supported_tasks else None
+249 + state.openai_serving_transcription = (
+250 +     OpenAIServingTranscription(...) if "transcription" in supported_tasks else None
+251 + )
+252 + state.openai_serving_translation = (
+253 +     OpenAIServingTranslation(...) if "transcription" in supported_tasks else None
+254 + )
+255 | ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/deployment/frameworks/autogen.md:51:21
+   |
+50 |
+   -         messages = [UserMessage(content="Write a very short story about a dragon.", source="user")]
+51 +         messages = [
+52 +             UserMessage(content="Write a very short story about a dragon.", source="user")
+53 +         ]
+54 |
+   |
+
+unformatted: File would be reformatted
+  --> docs/deployment/frameworks/cerebrium.md:41:1
+   |
+40 |
+41 +
+42 |     def run(prompts: list[str], temperature: float = 0.8, top_p: float = 0.95):
+   |
+
+unformatted: File would be reformatted
+  --> docs/deployment/frameworks/haystack.md:41:7
+   |
+40 |     response = generator.run(
+   -       messages=[ChatMessage.from_user("Hi. Can you help me plan my next trip to Italy?")]
+41 +         messages=[ChatMessage.from_user("Hi. Can you help me plan my next trip to Italy?")]
+42 |     )
+43 |
+   -     print("-"*30)
+44 +     print("-" * 30)
+45 |     print(response)
+   -     print("-"*30)
+46 +     print("-" * 30)
+47 |     ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/deployment/frameworks/hf_inference_endpoints.md:109:18
+    |
+108 |                     },
+    -                 ]
+109 +                 ],
+110 |             }
+    |
+
+unformatted: File would be reformatted
+  --> docs/deployment/frameworks/litellm.md:37:19
+   |
+36 |     ```python
+   -     import litellm 
+37 +     import litellm
+38 |
+--------------------------------------------------------------------------------
+42 |     response = litellm.completion(
+   -         model="hosted_vllm/qwen/Qwen1.5-0.5B-Chat", # pass the vllm model name
+43 +         model="hosted_vllm/qwen/Qwen1.5-0.5B-Chat",  # pass the vllm model name
+44 |         messages=messages,
+--------------------------------------------------------------------------------
+63 | ```python
+   - from litellm import embedding   
+64 + from litellm import embedding
+65 | import os
+66 |
+   - os.environ["HOSTED_VLLM_API_BASE"] = "http://{your-vllm-server-host}:{your-vllm-server-port}/v1"
+67 + os.environ["HOSTED_VLLM_API_BASE"] = (
+68 +     "http://{your-vllm-server-host}:{your-vllm-server-port}/v1"
+69 + )
+70 |
+   |
+
+unformatted: File would be reformatted
+   --> docs/design/arch_overview.md:299:23
+    |
+298 |                 prefix: str = "",
+    -             ) -> None:
+    -                 ...
+299 +             ) -> None: ...
+300 +
+301 |
+302 |         from vllm.config import VllmConfig
+303 +
+304 +
+305 |         class MyNewModel(MyOldModel):
+--------------------------------------------------------------------------------
+312 |
+313 +
+314 |         from packaging import version
+315 +
+316 |         if version.parse(__version__) >= version.parse("0.6.4"):
+    |
+
+unformatted: File would be reformatted
+   --> docs/design/cuda_graphs.md:183:1
+    |
+182 | import os
+183 +
+184 | os.environ.setdefault("VLLM_LOGGING_LEVEL", "DEBUG")
+    |
+
+unformatted: File would be reformatted
+  --> docs/design/cuda_graphs_multimodal.md:84:25
+   |
+83 |     graph: torch.cuda.CUDAGraph
+   -     input_buffers: dict[str, torch.Tensor]  # e.g. pixel_values, embeddings, seq metadata
+   -     output_buffer: torch.Tensor      # encoder hidden states
+84 +     input_buffers: dict[
+85 +         str, torch.Tensor
+86 +     ]  # e.g. pixel_values, embeddings, seq metadata
+87 +     output_buffer: torch.Tensor  # encoder hidden states
+88 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/design/custom_op.md:54:4
+    |
+53  | ```python
+    - --8<-- "vllm/model_executor/layers/mla.py:multi_head_latent_attention"
+    -
+54  + --8 < --"vllm/model_executor/layers/mla.py:multi_head_latent_attention"
+55  | ```
+--------------------------------------------------------------------------------
+59  | ```python
+    - --8<-- "vllm/model_executor/layers/activation.py:silu_and_mul"
+60  + --8 < --"vllm/model_executor/layers/activation.py:silu_and_mul"
+61  |
+    - --8<-- "vllm/model_executor/layers/activation.py:mul_and_silu"
+62  + --8 < --"vllm/model_executor/layers/activation.py:mul_and_silu"
+63  |
+    - --8<-- "vllm/model_executor/layers/activation.py:gelu_new"
+64  + --8 < --"vllm/model_executor/layers/activation.py:gelu_new"
+65  |
+    - --8<-- "vllm/model_executor/layers/activation.py:gelu_fast"
+66  + --8 < --"vllm/model_executor/layers/activation.py:gelu_fast"
+67  |
+    - --8<-- "vllm/model_executor/layers/activation.py:quick_gelu"
+68  + --8 < --"vllm/model_executor/layers/activation.py:quick_gelu"
+69  |
+    - --8<-- "vllm/model_executor/layers/activation.py:gelu_and_mul"
+70  + --8 < --"vllm/model_executor/layers/activation.py:gelu_and_mul"
+71  |
+    - --8<-- "vllm/model_executor/layers/activation.py:gelu_and_mul_sparse"
+72  + --8 < --"vllm/model_executor/layers/activation.py:gelu_and_mul_sparse"
+73  |
+    - --8<-- "vllm/model_executor/layers/activation.py:relu2"
+74  + --8 < --"vllm/model_executor/layers/activation.py:relu2"
+75  |
+    - --8<-- "vllm/model_executor/layers/activation.py:xielu"
+76  + --8 < --"vllm/model_executor/layers/activation.py:xielu"
+77  |
+    - --8<-- "vllm/model_executor/layers/activation.py:swigluoai_and_mul"
+78  + --8 < --"vllm/model_executor/layers/activation.py:swigluoai_and_mul"
+79  |
+    - --8<-- "vllm/model_executor/layers/activation.py:fatrelu_and_mul"
+80  + --8 < --"vllm/model_executor/layers/activation.py:fatrelu_and_mul"
+81  | ```
+--------------------------------------------------------------------------------
+85  | ```python
+    - --8<-- "vllm/model_executor/layers/conv.py:conv2d"
+86  + --8 < --"vllm/model_executor/layers/conv.py:conv2d"
+87  |
+    - --8<-- "vllm/model_executor/layers/conv.py:conv3d"
+88  + --8 < --"vllm/model_executor/layers/conv.py:conv3d"
+89  | ```
+--------------------------------------------------------------------------------
+93  | ```python
+    - --8<-- "vllm/model_executor/layers/vocab_parallel_embedding.py:vocab_parallel_embedding"
+94  + --8 < --"vllm/model_executor/layers/vocab_parallel_embedding.py:vocab_parallel_embedding"
+95  |
+    - --8<-- "vllm/model_executor/layers/vocab_parallel_embedding.py:parallel_lm_head"
+96  + --8 < --"vllm/model_executor/layers/vocab_parallel_embedding.py:parallel_lm_head"
+97  | ```
+--------------------------------------------------------------------------------
+101 | ```python
+    - --8<-- "vllm/model_executor/layers/linear.py:row_parallel_linear"
+102 + --8 < --"vllm/model_executor/layers/linear.py:row_parallel_linear"
+103 |
+    - --8<-- "vllm/model_executor/layers/linear.py:column_parallel_linear"
+104 + --8 < --"vllm/model_executor/layers/linear.py:column_parallel_linear"
+105 |
+    - --8<-- "vllm/model_executor/layers/linear.py:replicated_linear"
+106 + --8 < --"vllm/model_executor/layers/linear.py:replicated_linear"
+107 | ```
+--------------------------------------------------------------------------------
+111 | ```python
+    - --8<-- "vllm/model_executor/layers/logits_processor.py:logits_processor"
+112 + --8 < --"vllm/model_executor/layers/logits_processor.py:logits_processor"
+113 | ```
+--------------------------------------------------------------------------------
+117 | ```python
+    - --8<-- "vllm/model_executor/layers/mamba/mamba_mixer2.py:mamba_mixer2"
+118 + --8 < --"vllm/model_executor/layers/mamba/mamba_mixer2.py:mamba_mixer2"
+119 |
+    - --8<-- "vllm/model_executor/layers/mamba/mamba_mixer2.py:mixer2_gated_rms_norm"
+120 + --8 < --"vllm/model_executor/layers/mamba/mamba_mixer2.py:mixer2_gated_rms_norm"
+121 |
+    - --8<-- "vllm/model_executor/layers/mamba/short_conv.py:short_conv"
+122 + --8 < --"vllm/model_executor/layers/mamba/short_conv.py:short_conv"
+123 | ```
+--------------------------------------------------------------------------------
+127 | ```python
+    - --8<-- "vllm/model_executor/layers/fused_moe/layer.py:fused_moe"
+128 + --8 < --"vllm/model_executor/layers/fused_moe/layer.py:fused_moe"
+129 |
+    - --8<-- "vllm/model_executor/layers/fused_moe/fused_moe_modular_method.py:modular_fused_moe"
+130 + --8 < --"vllm/model_executor/layers/fused_moe/fused_moe_modular_method.py:modular_fused_moe"
+131 |
+    - --8<-- "vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py:unquantized_fused_moe"
+132 + --8 < --"vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py:unquantized_fused_moe"
+133 |
+    - --8<-- "vllm/model_executor/models/transformers/moe.py:transformers_fused_moe"
+134 + --8 < --"vllm/model_executor/models/transformers/moe.py:transformers_fused_moe"
+135 |
+    - --8<-- "vllm/model_executor/layers/fused_moe/router/grouped_topk_router.py:grouped_topk"
+136 + --8 < --"vllm/model_executor/layers/fused_moe/router/grouped_topk_router.py:grouped_topk"
+137 | ```
+--------------------------------------------------------------------------------
+141 | ```python
+    - --8<-- "vllm/model_executor/layers/layernorm.py:rms_norm"
+142 + --8 < --"vllm/model_executor/layers/layernorm.py:rms_norm"
+143 |
+    - --8<-- "vllm/model_executor/layers/layernorm.py:rms_norm_gated"
+144 + --8 < --"vllm/model_executor/layers/layernorm.py:rms_norm_gated"
+145 |
+    - --8<-- "vllm/model_executor/layers/layernorm.py:gemma_rms_norm"
+146 + --8 < --"vllm/model_executor/layers/layernorm.py:gemma_rms_norm"
+147 | ```
+--------------------------------------------------------------------------------
+151 | ```python
+    - --8<-- "vllm/model_executor/layers/quantization/input_quant_fp8.py:quant_fp8"
+152 + --8 < --"vllm/model_executor/layers/quantization/input_quant_fp8.py:quant_fp8"
+153 | ```
+--------------------------------------------------------------------------------
+157 | ```python
+    - --8<-- "vllm/model_executor/layers/rotary_embedding/base.py:rotary_embedding"
+158 + --8 < --"vllm/model_executor/layers/rotary_embedding/base.py:rotary_embedding"
+159 |
+    - --8<-- "vllm/model_executor/layers/rotary_embedding/common.py:apply_rotary_emb"
+160 + --8 < --"vllm/model_executor/layers/rotary_embedding/common.py:apply_rotary_emb"
+161 | ```
+--------------------------------------------------------------------------------
+165 | ```python
+    - --8<-- "vllm/model_executor/models/deepencoder2.py:qwen2_decoder"
+166 + --8 < --"vllm/model_executor/models/deepencoder2.py:qwen2_decoder"
+167 |
+    - --8<-- "vllm/model_executor/layers/attention/mm_encoder_attention.py:mm_encoder_attn"
+168 + --8 < --"vllm/model_executor/layers/attention/mm_encoder_attention.py:mm_encoder_attn"
+169 |
+    - --8<-- "vllm/model_executor/models/deepencoder.py:rel_pos_attention"
+170 + --8 < --"vllm/model_executor/models/deepencoder.py:rel_pos_attention"
+171 | ```
+    |
+
+unformatted: File would be reformatted
+   --> docs/design/debug_vllm_compile.md:107:1
+    |
+106 | from vllm.config.compilation import CompilationConfig, CompilationMode
+107 +
+108 | LLM(model, compilation_config=CompilationConfig(mode=CompilationMode.NONE))
+--------------------------------------------------------------------------------
+120 | from vllm.config.compilation import CompilationConfig, CUDAGraphMode
+121 +
+122 | LLM(model, compilation_config=CompilationConfig(cudagraph_mode=CUDAGraphMode.NONE))
+--------------------------------------------------------------------------------
+136 | from vllm.config.compilation import CompilationConfig
+137 +
+138 | LLM(model, compilation_config=CompilationConfig(ir_enable_torch_wrap=False))
+--------------------------------------------------------------------------------
+219 | # Offline - using unbacked mode
+    - from vllm.config.compilation import CompilationConfig, DynamicShapesConfig, DynamicShapesType
+    - LLM(model, compilation_config=CompilationConfig(
+    -     dynamic_shapes_config=DynamicShapesConfig(type=DynamicShapesType.UNBACKED)
+    - ))
+220 + from vllm.config.compilation import (
+221 +     CompilationConfig,
+222 +     DynamicShapesConfig,
+223 +     DynamicShapesType,
+224 + )
+225 +
+226 + LLM(
+227 +     model,
+228 +     compilation_config=CompilationConfig(
+229 +         dynamic_shapes_config=DynamicShapesConfig(type=DynamicShapesType.UNBACKED)
+230 +     ),
+231 + )
+232 |
+233 | # Offline - using backed_size_oblivious mode
+    - from vllm.config.compilation import CompilationConfig, DynamicShapesConfig, DynamicShapesType
+    - LLM(model, compilation_config=CompilationConfig(
+    -     dynamic_shapes_config=DynamicShapesConfig(type=DynamicShapesType.BACKED_SIZE_OBLIVIOUS)
+    - ))
+234 + from vllm.config.compilation import (
+235 +     CompilationConfig,
+236 +     DynamicShapesConfig,
+237 +     DynamicShapesType,
+238 + )
+239 +
+240 + LLM(
+241 +     model,
+242 +     compilation_config=CompilationConfig(
+243 +         dynamic_shapes_config=DynamicShapesConfig(
+244 +             type=DynamicShapesType.BACKED_SIZE_OBLIVIOUS
+245 +         )
+246 +     ),
+247 + )
+248 | ```
+--------------------------------------------------------------------------------
+316 | # offline
+    - LLM(compilation_config=CompilationConfig(backend='eager'))
+317 + LLM(compilation_config=CompilationConfig(backend="eager"))
+318 | ```
+--------------------------------------------------------------------------------
+392 | from vllm.config.compilation import CompilationConfig, CUDAGraphMode
+393 +
+394 | LLM(model, compilation_config=CompilationConfig(cudagraph_mode=CUDAGraphMode.NONE))
+    |
+
+unformatted: File would be reformatted
+   --> docs/design/fused_moe_modular_kernel.md:100:18
+    |
+99  | class FusedMoEModularKernel:
+    -     def __init__(self,
+    -                  prepare_finalize: FusedMoEPrepareAndFinalizeModular,
+    -                  fused_experts: FusedMoEExpertsModular):
+100 +     def __init__(
+101 +         self,
+102 +         prepare_finalize: FusedMoEPrepareAndFinalizeModular,
+103 +         fused_experts: FusedMoEExpertsModular,
+104 +     ):
+105 |
+--------------------------------------------------------------------------------
+112 |
+    -         workspace13_shape, workspace2_shape, _, _ = self.fused_experts.workspace_shapes(...)
+113 +         workspace13_shape, workspace2_shape, _, _ = self.fused_experts.workspace_shapes(
+114 +             ...
+115 +         )
+116 |
+--------------------------------------------------------------------------------
+127 |
+    -         output = self.prepare_finalize.finalize(fe_out, war_impl,...)
+128 +         output = self.prepare_finalize.finalize(fe_out, war_impl, ...)
+129 |
+    |
+
+unformatted: File would be reformatted
+  --> docs/design/fusions.md:65:27
+   |
+64 |     model="...",
+   -     optimization_level=2, # Default optimization level
+65 +     optimization_level=2,  # Default optimization level
+66 |     compilation_config=CompilationConfig(
+   |
+
+unformatted: File would be reformatted
+  --> docs/design/io_processor_plugins.md:15:1
+   |
+14 |
+15 +
+16 | class IOProcessor(ABC, Generic[IOProcessorInput, IOProcessorOutput]):
+   |
+
+unformatted: File would be reformatted
+   --> docs/design/lora_resolver_plugins.md:162:1
+    |
+161 |    from vllm.lora.request import LoRARequest
+    -    
+162 +
+163 +
+164 |    class CustomResolver(LoRAResolver):
+    -        async def resolve_lora(self, base_model_name: str, lora_name: str) -> Optional[LoRARequest]:
+165 +        async def resolve_lora(
+166 +            self, base_model_name: str, lora_name: str
+167 +        ) -> Optional[LoRARequest]:
+168 |            # Your custom resolution logic here
+    |
+
+unformatted: File would be reformatted
+   --> docs/design/metrics.md:499:9
+    |
+498 | if seq_group.is_finished():
+    -     if (seq_group.metrics.first_scheduled_time is not None and
+    -             seq_group.metrics.first_token_time is not None):
+499 +     if (
+500 +         seq_group.metrics.first_scheduled_time is not None
+501 +         and seq_group.metrics.first_token_time is not None
+502 +     ):
+503 |         time_queue_requests.append(
+    -             seq_group.metrics.first_scheduled_time -
+    -             seq_group.metrics.arrival_time)
+504 +             seq_group.metrics.first_scheduled_time - seq_group.metrics.arrival_time
+505 +         )
+506 |     ...
+507 |     if seq_group.metrics.time_in_queue is not None:
+    -         time_in_queue_requests.append(
+    -             seq_group.metrics.time_in_queue)
+508 +         time_in_queue_requests.append(seq_group.metrics.time_in_queue)
+509 | ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/design/plugin_system.md:19:11
+   |
+18 |
+   -     setup(name='vllm_add_dummy_model',
+   -         version='0.1',
+   -         packages=['vllm_add_dummy_model'],
+19 +     setup(
+20 +         name="vllm_add_dummy_model",
+21 +         version="0.1",
+22 +         packages=["vllm_add_dummy_model"],
+23 |         entry_points={
+   -             'vllm.general_plugins':
+   -             ["register_dummy_model = vllm_add_dummy_model:register"]
+   -         })
+24 +             "vllm.general_plugins": ["register_dummy_model = vllm_add_dummy_model:register"]
+25 +         },
+26 +     )
+27 +
+28 |
+   |
+
+unformatted: File would be reformatted
+   --> docs/design/shm_tensor_arena.md:125:57
+    |
+124 |     def reducer_override(self, obj):
+    -         rebuild_fn = _ARENA_REBUILD_FNS.get(type(obj))   # {Tensor: ..., Parameter: ...}
+    -         if (rebuild_fn is not None and obj.device.type == "cpu"
+    -                 and obj.layout is torch.strided and obj.is_contiguous()
+    -                 and not obj.requires_grad
+    -                 and obj.numel() * obj.element_size() >= MIN_BYTES):
+    -             idx = self.arena.write_tensor(obj)        # ONE memcpy into a free slot
+125 +         rebuild_fn = _ARENA_REBUILD_FNS.get(type(obj))  # {Tensor: ..., Parameter: ...}
+126 +         if (
+127 +             rebuild_fn is not None
+128 +             and obj.device.type == "cpu"
+129 +             and obj.layout is torch.strided
+130 +             and obj.is_contiguous()
+131 +             and not obj.requires_grad
+132 +             and obj.numel() * obj.element_size() >= MIN_BYTES
+133 +         ):
+134 +             idx = self.arena.write_tensor(obj)  # ONE memcpy into a free slot
+135 |             if idx is not None:
+    -                 return (rebuild_fn,
+    -                         (self.arena.shared_memory.name, idx, nbytes, dtype_str, shape))
+    -         return NotImplemented   # fall through to dispatch_table → _reduce_tensor
+136 +                 return (
+137 +                     rebuild_fn,
+138 +                     (self.arena.shared_memory.name, idx, nbytes, dtype_str, shape),
+139 +                 )
+140 +         return NotImplemented  # fall through to dispatch_table → _reduce_tensor
+141 | ```
+--------------------------------------------------------------------------------
+168 | def _rebuild_arena_tensor(arena_name, slot_idx, nbytes, dtype_str, shape):
+    -     arena = _TENSOR_ARENAS[arena_name]             # this process's registry of attached arenas
+169 +     arena = _TENSOR_ARENAS[arena_name]  # this process's registry of attached arenas
+170 |     # get_tensor: a view over the mapped slot — zero bytes copied
+    |
+
+unformatted: File would be reformatted
+   --> docs/design/torch_compile.md:86:37
+    |
+85  | from vllm import LLM, SamplingParams
+    - from vllm.config.compilation import CompilationConfig, DynamicShapesConfig, DynamicShapesType
+86  + from vllm.config.compilation import (
+87  +     CompilationConfig,
+88  +     DynamicShapesConfig,
+89  +     DynamicShapesType,
+90  + )
+91  |
+--------------------------------------------------------------------------------
+98  |         )
+    -     )
+99  +     ),
+100 | )
+--------------------------------------------------------------------------------
+105 |     compilation_config=CompilationConfig(
+    -         dynamic_shapes_config=DynamicShapesConfig(
+    -             type=DynamicShapesType.UNBACKED
+    -         )
+    -     )
+106 +         dynamic_shapes_config=DynamicShapesConfig(type=DynamicShapesType.UNBACKED)
+107 +     ),
+108 | )
+    |
+
+unformatted: File would be reformatted
+   --> docs/design/vllm_ir.md:49:1
+    |
+48  |
+49  +
+50  | @register_op
+    - def rms_norm(x: Tensor, weight: Tensor | None, epsilon: float, variance_size: int | None = None) -> Tensor:
+51  + def rms_norm(
+52  +     x: Tensor, weight: Tensor | None, epsilon: float, variance_size: int | None = None
+53  + ) -> Tensor:
+54  |     """Weighted root-mean-square layer normalization"""
+--------------------------------------------------------------------------------
+81  |
+    - @ir.ops.rms_norm.register_impl("vllm_c", supports_args=rms_norm_no_var, supported=current_platform.is_cuda_alike())
+    - def rms_norm(x: Tensor, weight: Tensor | None, epsilon: float, variance_size: int | None = None) -> Tensor:
+82  +
+83  + @ir.ops.rms_norm.register_impl(
+84  +     "vllm_c", supports_args=rms_norm_no_var, supported=current_platform.is_cuda_alike()
+85  + )
+86  + def rms_norm(
+87  +     x: Tensor, weight: Tensor | None, epsilon: float, variance_size: int | None = None
+88  + ) -> Tensor:
+89  |     output = torch.empty_like(x)
+--------------------------------------------------------------------------------
+107 |
+108 +
+109 | class RMSNorm(nn.Module):
+--------------------------------------------------------------------------------
+167 |         )
+    -     )
+168 +     ),
+169 | )
+--------------------------------------------------------------------------------
+178 | {
+    -   "rms_norm": ["native"],  # Native torch is default
+    -   "fused_add_rms_norm": ["native"],
+179 +     "rms_norm": ["native"],  # Native torch is default
+180 +     "fused_add_rms_norm": ["native"],
+181 | }
+182 |
+183 | # CUDA platform defaults (eager or Dynamo-only)
+184 | {
+    -   "rms_norm": ["vllm_c", "native"],
+    -   "fused_add_rms_norm": ["vllm_c", "native"],
+185 +     "rms_norm": ["vllm_c", "native"],
+186 +     "fused_add_rms_norm": ["vllm_c", "native"],
+187 | }
+--------------------------------------------------------------------------------
+220 | x1 = ir.ops.rms_norm(x, weight, epsilon)
+    - x2, residual_out = ir.ops.fused_add_rms_norm.maybe_inplace(x1, residual, weight, epsilon)
+221 + x2, residual_out = ir.ops.fused_add_rms_norm.maybe_inplace(
+222 +     x1, residual, weight, epsilon
+223 + )
+224 |
+225 | # FX graph after Dynamo tracing
+    - x1 = torch.ops.vllm_ir.rms_norm.default(x, weight, 1e-5); x = None
+    - out = torch.ops.vllm_ir.fused_add_rms_norm.maybe_inplace(x1, residual, weight, 1e-5); x1 = residual = None
+226 + x1 = torch.ops.vllm_ir.rms_norm.default(x, weight, 1e-5)
+227 + x = None
+228 + out = torch.ops.vllm_ir.fused_add_rms_norm.maybe_inplace(x1, residual, weight, 1e-5)
+229 + x1 = residual = None
+230 | x2 = out[0]
+--------------------------------------------------------------------------------
+241 | # After functionalization
+    - x1 = torch.ops.vllm_ir.rms_norm.default(x, weight, 1e-5); x = None
+    - out = torch.ops.vllm_ir.fused_add_rms_norm.default(x1, residual, weight, 1e-5); x1 = residual = None
+242 + x1 = torch.ops.vllm_ir.rms_norm.default(x, weight, 1e-5)
+243 + x = None
+244 + out = torch.ops.vllm_ir.fused_add_rms_norm.default(x1, residual, weight, 1e-5)
+245 + x1 = residual = None
+246 | x2 = out[0]
+--------------------------------------------------------------------------------
+280 | def dispatch(*args) -> IrOpImpl:
+    -   for provider in priority_list:  # e.g., ["vllm_c", "native"]
+    -     impl = ir_op.impls[provider]
+    -     if not impl.supported:
+    -       continue
+    -     if impl.supports_args and not impl.supports_args(*args):
+    -       continue
+    -     return impl
+281 +     for provider in priority_list:  # e.g., ["vllm_c", "native"]
+282 +         impl = ir_op.impls[provider]
+283 +         if not impl.supported:
+284 +             continue
+285 +         if impl.supports_args and not impl.supports_args(*args):
+286 +             continue
+287 +         return impl
+288 +
+289 |
+--------------------------------------------------------------------------------
+303 | # Note: Lowering does not currently functionalize, this will likely change in the future.
+    - empty =  torch.ops.aten.empty.memory_format(x.shape, ...)
+304 + empty = torch.ops.aten.empty.memory_format(x.shape, ...)
+305 | rms_norm = torch.ops._C.rms_norm(empty, x, weight, 1e-5)
+--------------------------------------------------------------------------------
+315 | clone_default_1 = torch.ops.aten.clone.default(residual)
+    - fused_add_rms_norm = torch.ops._C.fused_add_rms_norm.default(clone_default, clone_default_1, weight, 1e-5)
+316 + fused_add_rms_norm = torch.ops._C.fused_add_rms_norm.default(
+317 +     clone_default, clone_default_1, weight, 1e-5
+318 + )
+319 | ```
+--------------------------------------------------------------------------------
+425 | # Option 2: Clone before maybe_inplace
+    - out, res_out = ir.ops.fused_add_rms_norm.maybe_inplace(x.clone(), residual, weight, epsilon)
+426 + out, res_out = ir.ops.fused_add_rms_norm.maybe_inplace(
+427 +     x.clone(), residual, weight, epsilon
+428 + )
+429 | result = out + x  # OK: x is preserved, clone was donated
+--------------------------------------------------------------------------------
+471 | if impl.inplace:
+    -   args = [
+    -     arg.clone() if i in ir_op.activations else arg
+    -     for i, arg in enumerate(args)
+    -   ]
+472 +     args = [
+473 +         arg.clone() if i in ir_op.activations else arg for i, arg in enumerate(args)
+474 +     ]
+475 | return impl.impl_fn(*args)
+--------------------------------------------------------------------------------
+492 | hidden_states = self.attention(input)
+    - normed, residual = ir.ops.fused_add_rms_norm.maybe_inplace(hidden_states, input, weight, eps)
+493 + normed, residual = ir.ops.fused_add_rms_norm.maybe_inplace(
+494 +     hidden_states, input, weight, eps
+495 + )
+496 | # Memory: normed (reuses hidden_states), residual (reuses input)
+--------------------------------------------------------------------------------
+580 |
+581 +
+582 | @ir.ops.rms_norm.register_impl("my_platform", supported=is_my_platform())
+--------------------------------------------------------------------------------
+590 | class MyPlatform(Platform):
+    -   def get_default_ir_op_priority(self):
+    -     return IrOpPriorityConfig(rms_norm=['my_platform', 'native'])
+591 +     def get_default_ir_op_priority(self):
+592 +         return IrOpPriorityConfig(rms_norm=["my_platform", "native"])
+593 +
+594 |
+595 | # Users can still override priority in the same way
+    - llm = LLM(ir_op_priority=IrOpPriorityConfig(rms_norm=['custom_oot_kernel']))
+596 + llm = LLM(ir_op_priority=IrOpPriorityConfig(rms_norm=["custom_oot_kernel"]))
+597 | ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/features/batch_invariance.md:90:1
+   |
+89 | import os
+90 +
+91 | os.environ["VLLM_BATCH_INVARIANT"] = "1"
+   |
+
+unformatted: File would be reformatted
+  --> docs/features/context_extension.md:40:27
+   |
+39 |     base_url="http://localhost:8000/v1",
+   -     api_key="token-abc123"  # Dummy API key, required by the client
+40 +     api_key="token-abc123",  # Dummy API key, required by the client
+41 | )
+--------------------------------------------------------------------------------
+46 |         {"role": "system", "content": "You are a helpful assistant"},
+   -         {"role": "user", "content": "Hello"}
+47 +         {"role": "user", "content": "Hello"},
+48 |     ],
+49 |     max_tokens=128,
+50 |     temperature=0.8,
+   -     top_p=0.95
+51 +     top_p=0.95,
+52 | )
+   |
+
+unformatted: File would be reformatted
+   --> docs/features/custom_logitsprocs.md:137:35
+    |
+136 |     # Pass in FQCN
+    -     engine_args = AsyncEngineArgs(model="facebook/opt-125m",
+    -                                   logits_processors=["your.module.path:TargetTokenLogitsProcessor"])
+137 +     engine_args = AsyncEngineArgs(
+138 +         model="facebook/opt-125m",
+139 +         logits_processors=["your.module.path:TargetTokenLogitsProcessor"],
+140 +     )
+141 |     async_llm = AsyncLLM.from_engine_args(engine_args)
+--------------------------------------------------------------------------------
+184 |
+185 +
+186 |     class TargetTokenLogitsProcessor(LogitsProcessor):
+187 |         # See TargetTokenLogitsProcessor implementation above
+188 |         ...
+189 |
+190 +
+191 |     # Pass class object to LLM constructor
+--------------------------------------------------------------------------------
+197 |     # Pass class object to AsyncLLM constructor
+    -     engine_args = AsyncEngineArgs(model="facebook/opt-125m",
+    -                                   logits_processors=[TargetTokenLogitsProcessor])
+198 +     engine_args = AsyncEngineArgs(
+199 +         model="facebook/opt-125m", logits_processors=[TargetTokenLogitsProcessor]
+200 +     )
+201 |     async_llm = AsyncLLM.from_engine_args(engine_args)
+--------------------------------------------------------------------------------
+238 |     ``` python
+    -     outputs_logitproc = llm.generate("your prompt",
+    -                                      SamplingParams(...,
+    -                                         extra_args={"target_token": 67}))
+239 +     outputs_logitproc = llm.generate(
+240 +         "your prompt", SamplingParams(..., extra_args={"target_token": 67})
+241 +     )
+242 |     ```
+--------------------------------------------------------------------------------
+246 |     ``` python
+    -     async for out in engine.generate(request_id="your request id",
+    -                                      prompt="your prompt",
+    -                                      sampling_params=SamplingParams(...,
+    -                                         extra_args={"target_token": 67})):
+    -
+247 +     async for out in engine.generate(
+248 +         request_id="your request id",
+249 +         prompt="your prompt",
+250 +         sampling_params=SamplingParams(..., extra_args={"target_token": 67}),
+251 +     ):
+252 |         # Process async request outputs
+    |
+
+unformatted: File would be reformatted
+  --> docs/features/disagg_prefill.md:68:17
+   |
+67 |     messages=messages,
+   -     extra_body={"return_token_ids": True, "kv_transfer_params": {"do_remote_decode": True}},
+68 +     extra_body={
+69 +         "return_token_ids": True,
+70 +         "kv_transfer_params": {"do_remote_decode": True},
+71 +     },
+72 | )
+--------------------------------------------------------------------------------
+78 |     stream=True,
+   -     extra_body={"kv_transfer_params": {"do_remote_prefill": True, "prompt_token_ids": ids}},
+79 +     extra_body={
+80 +         "kv_transfer_params": {"do_remote_prefill": True, "prompt_token_ids": ids}
+81 +     },
+82 | )
+   |
+
+unformatted: File would be reformatted
+   --> docs/features/interleaved_thinking.md:41:1
+    |
+40  |     """
+41  +
+42  |     import json
+    -     
+43  +
+44  |     from openai import OpenAI
+    -     
+    -     client = OpenAI(base_url="http://localhost:8000/v1",     api_key="dummy")
+    -     
+    -     
+45  +
+46  +     client = OpenAI(base_url="http://localhost:8000/v1", api_key="dummy")
+47  +
+48  +
+49  |     def get_current_weather(location: str, unit: "str"):
+--------------------------------------------------------------------------------
+54  |             return f"The current temperature in {location} is 72°F."
+    -     
+    -     
+55  +
+56  +
+57  |     tools = [
+--------------------------------------------------------------------------------
+69  |                         },
+    -                         "unit": {"type": "string", "enum":     ["celsius", "fahrenheit"]},
+70  +                         "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+71  |                     },
+--------------------------------------------------------------------------------
+76  |     ]
+    -     messages = [{"role": "user", "content": "What's the weather in Fahrenheit like in San Francisco?"}]
+77  +     messages = [
+78  +         {
+79  +             "role": "user",
+80  +             "content": "What's the weather in Fahrenheit like in San Francisco?",
+81  +         }
+82  +     ]
+83  |     response = client.chat.completions.create(
+--------------------------------------------------------------------------------
+88  |     )
+    -     
+89  +
+90  |     tool_call = response.choices[0].message.tool_calls[0].function
+    -     
+91  +
+92  |     messages.append(
+93  |         {
+94  |             "role": "assistant",
+95  |             "tool_calls": response.choices[0].message.tool_calls,
+    -             "reasoning": response.choices[0].message.reasoning, # append reasoning
+96  +             "reasoning": response.choices[0].message.reasoning,  # append reasoning
+97  |         }
+98  |     )
+    -     
+99  +
+100 |     # Simulate tool execution
+101 |     available_tools = {"get_weather": get_current_weather}
+    -     
+102 +
+103 |     completion_tool_calls = response.choices[0].message.tool_calls
+    |
+
+unformatted: File would be reformatted
+   --> docs/features/kv_offloading_usage.md:268:42
+    |
+267 |
+    - CachePolicyFactory.register_cache_policy("my_policy", "my_package.my_module", "MyCachePolicy")
+268 + CachePolicyFactory.register_cache_policy(
+269 +     "my_policy", "my_package.my_module", "MyCachePolicy"
+270 + )
+271 | ```
+    |
+
+unformatted: File would be reformatted
+   --> docs/features/lora.md:182:1
+    |
+181 |
+182 +
+183 |         class S3LoRAResolver(LoRAResolver):
+--------------------------------------------------------------------------------
+189 |             async def resolve_lora(self, base_model_name, lora_name):
+    -                 s3_path = self.s3_path_format.format(base_model_name=base_model_name, lora_name=lora_name)
+    -                 local_path = self.local_path_format.format(base_model_name=base_model_name, lora_name=lora_name)
+190 +                 s3_path = self.s3_path_format.format(
+191 +                     base_model_name=base_model_name, lora_name=lora_name
+192 +                 )
+193 +                 local_path = self.local_path_format.format(
+194 +                     base_model_name=base_model_name, lora_name=lora_name
+195 +                 )
+196 |
+197 |                 # Download the LoRA from S3 to the local path
+    -                 await self.s3._get(
+    -                     s3_path, local_path, recursive=True, maxdepth=1
+    -                 )
+198 +                 await self.s3._get(s3_path, local_path, recursive=True, maxdepth=1)
+199 |
+--------------------------------------------------------------------------------
+374 |
+375 +
+376 |     def get_prompt(question: str, has_audio: bool):
+--------------------------------------------------------------------------------
+393 |         # whenever audio is contained in the request data.
+    -         default_mm_loras = {"audio": model_id},
+394 +         default_mm_loras={"audio": model_id},
+395 |         enforce_eager=True,
+--------------------------------------------------------------------------------
+408 |             "audio": audio,
+    -         }
+409 +         },
+410 |     }
+    |
+
+unformatted: File would be reformatted
+    --> docs/features/multimodal_inputs.md:58:28
+     |
+57   |     # Single prompt inference
+     -     outputs = llm.generate({
+     -         "prompt": prompt,
+     -         "multi_modal_data": {"image": image},
+     -     })
+58   +     outputs = llm.generate(
+59   +         {
+60   +             "prompt": prompt,
+61   +             "multi_modal_data": {"image": image},
+62   +         }
+63   +     )
+64   |
+--------------------------------------------------------------------------------
+80   |                 "multi_modal_data": {"image": image_2},
+     -             }
+81   +             },
+82   |         ]
+--------------------------------------------------------------------------------
+112  |
+     -     outputs = llm.generate({
+     -         "prompt": prompt,
+     -         "multi_modal_data": {"image": [image1, image2]},
+     -     })
+113  +     outputs = llm.generate(
+114  +         {
+115  +             "prompt": prompt,
+116  +             "multi_modal_data": {"image": [image1, image2]},
+117  +         }
+118  +     )
+119  |
+--------------------------------------------------------------------------------
+136  |     image_url = "https://picsum.photos/id/32/512/512"
+     -     image_pil = ImageAsset('cherry_blossom').pil_image
+137  +     image_pil = ImageAsset("cherry_blossom").pil_image
+138  |     image_embeds = torch.load(...)
+--------------------------------------------------------------------------------
+185  |     # Create the request payload.
+     -     video_frames = ... # load your video making sure it only has the number of frames specified earlier.
+186  +     video_frames = (
+187  +         ...
+188  +     )  # load your video making sure it only has the number of frames specified earlier.
+189  |     message = {
+--------------------------------------------------------------------------------
+198  |     for i in range(len(video_frames)):
+     -         base64_image = encode_image(video_frames[i]) # base64 encoding.
+     -         new_image = {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"}}
+199  +         base64_image = encode_image(video_frames[i])  # base64 encoding.
+200  +         new_image = {
+201  +             "type": "image_url",
+202  +             "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"},
+203  +         }
+204  |         message["content"].append(new_image)
+--------------------------------------------------------------------------------
+279  |
+     - query_out = llm.generate(
+     -     {
+     -         "prompt": make_query_prompt("What is shown in this image?"),
+     -         "multi_modal_data": {"image": image},
+     -     },
+     -     SamplingParams(max_tokens=64, temperature=0),
+     - )[0].outputs[0].text
+280  + query_out = (
+281  +     llm.generate(
+282  +         {
+283  +             "prompt": make_query_prompt("What is shown in this image?"),
+284  +             "multi_modal_data": {"image": image},
+285  +         },
+286  +         SamplingParams(max_tokens=64, temperature=0),
+287  +     )[0]
+288  +     .outputs[0]
+289  +     .text
+290  + )
+291  |
+     - caption_out = llm.generate(
+     -     {
+     -         "prompt": make_caption_prompt(),
+     -         "multi_modal_data": {"image": image},
+     -     },
+     -     SamplingParams(max_tokens=100, temperature=0),
+     - )[0].outputs[0].text
+292  + caption_out = (
+293  +     llm.generate(
+294  +         {
+295  +             "prompt": make_caption_prompt(),
+296  +             "multi_modal_data": {"image": image},
+297  +         },
+298  +         SamplingParams(max_tokens=100, temperature=0),
+299  +     )[0]
+300  +     .outputs[0]
+301  +     .text
+302  + )
+303  |
+--------------------------------------------------------------------------------
+352  |                 },
+     -             ]
+353  +             ],
+354  |         },
+--------------------------------------------------------------------------------
+437  |     sample_rate=sr,
+     -     max_clip_duration_s=30.0,      # Maximum chunk length in seconds
+     -     overlap_duration_s=1.0,         # Search window for finding quiet split points
+     -     min_energy_window_size=1600,    # Window size for energy calculation (~100ms at 16kHz)
+438  +     max_clip_duration_s=30.0,  # Maximum chunk length in seconds
+439  +     overlap_duration_s=1.0,  # Search window for finding quiet split points
+440  +     min_energy_window_size=1600,  # Window size for energy calculation (~100ms at 16kHz)
+441  | )
+--------------------------------------------------------------------------------
+449  | for chunk in chunks:
+     -     outputs = llm.generate({
+     -         "prompt": "<|startoftranscript|><|en|><|transcribe|><|notimestamps|>",
+     -         "multi_modal_data": {"audio": (chunk, sr)},
+     -     }, sampling_params)
+450  +     outputs = llm.generate(
+451  +         {
+452  +             "prompt": "<|startoftranscript|><|en|><|transcribe|><|notimestamps|>",
+453  +             "multi_modal_data": {"audio": (chunk, sr)},
+454  +         },
+455  +         sampling_params,
+456  +     )
+457  |     transcriptions.append(outputs[0].outputs[0].text)
+--------------------------------------------------------------------------------
+500  |
+     - outputs = llm.generate({
+     -     "prompt": "",
+     -     "multi_modal_data": {"audio": (audio.numpy(), sr)},
+     - })
+501  + outputs = llm.generate(
+502  +     {
+503  +         "prompt": "",
+504  +         "multi_modal_data": {"audio": (audio.numpy(), sr)},
+505  +     }
+506  + )
+507  | ```
+--------------------------------------------------------------------------------
+538  |
+     -     outputs = llm.generate({
+     -         "prompt": prompt,
+     -         "multi_modal_data": {"image": image_embeds},
+     -     })
+539  +     outputs = llm.generate(
+540  +         {
+541  +             "prompt": prompt,
+542  +             "multi_modal_data": {"image": image_embeds},
+543  +         }
+544  +     )
+545  |
+--------------------------------------------------------------------------------
+576  |             # num_slices can differ for each image
+     -             "image_embeds": [torch.load(...) for image in images],  
+577  +             "image_embeds": [torch.load(...) for image in images],
+578  |             # Shape: (num_images, 2)
+--------------------------------------------------------------------------------
+606  |
+     -     outputs = llm.generate({
+     -         "prompt": prompt,
+     -         "multi_modal_data": {"audio": audio_embeds},
+     -     })
+607  +     outputs = llm.generate(
+608  +         {
+609  +             "prompt": prompt,
+610  +             "multi_modal_data": {"audio": audio_embeds},
+611  +         }
+612  +     )
+613  |
+--------------------------------------------------------------------------------
+638  |
+     -     outputs = llm.generate({
+     -         "prompt": prompt,
+     -         "multi_modal_data": {"image": [img_a, img_b]},
+     -         # Provide stable IDs for caching.
+     -         # Requirements (matched by this example):
+     -         #  - Include every modality present in multi_modal_data.
+     -         #  - For lists, provide the same number of entries.
+     -         #  - Use None to fall back to content hashing for that item.
+     -         "multi_modal_uuids": {"image": ["sku-1234-a", None]},
+     -     })
+639  +     outputs = llm.generate(
+640  +         {
+641  +             "prompt": prompt,
+642  +             "multi_modal_data": {"image": [img_a, img_b]},
+643  +             # Provide stable IDs for caching.
+644  +             # Requirements (matched by this example):
+645  +             #  - Include every modality present in multi_modal_data.
+646  +             #  - For lists, provide the same number of entries.
+647  +             #  - Use None to fall back to content hashing for that item.
+648  +             "multi_modal_uuids": {"image": ["sku-1234-a", None]},
+649  +         }
+650  +     )
+651  |
+--------------------------------------------------------------------------------
+669  |
+     -     outputs = llm.generate({
+     -         "prompt": prompt,
+     -         "multi_modal_data": {"image": [None, img_b]},
+     -         # Since img_a is expected to be cached, we can skip sending the actual
+     -         # image entirely.
+     -         "multi_modal_uuids": {"image": ["sku-1234-a", None]},
+     -     })
+670  +     outputs = llm.generate(
+671  +         {
+672  +             "prompt": prompt,
+673  +             "multi_modal_data": {"image": [None, img_b]},
+674  +             # Since img_a is expected to be cached, we can skip sending the actual
+675  +             # image entirely.
+676  +             "multi_modal_uuids": {"image": ["sku-1234-a", None]},
+677  +         }
+678  +     )
+679  |
+--------------------------------------------------------------------------------
+797  |     # Multi-image input inference
+     -     image_url_duck = "https://vllm-public-assets.s3.us-west-2.amazonaws.com/multimodal_asset/duck.jpg"
+     -     image_url_lion = "https://vllm-public-assets.s3.us-west-2.amazonaws.com/multimodal_asset/lion.jpg"
+798  +     image_url_duck = (
+799  +         "https://vllm-public-assets.s3.us-west-2.amazonaws.com/multimodal_asset/duck.jpg"
+800  +     )
+801  +     image_url_lion = (
+802  +         "https://vllm-public-assets.s3.us-west-2.amazonaws.com/multimodal_asset/lion.jpg"
+803  +     )
+804  |
+--------------------------------------------------------------------------------
+1142 |         model="your-multimodal-model",
+     -         messages=[{
+     -             "role": "user",
+     -             "content": [
+     -                 {"type": "video_url", "video_url": {"url": video_url}},
+     -                 {"type": "text", "text": "Describe what happens in this video."}
+     -             ]
+     -         }],
+1143 +         messages=[
+1144 +             {
+1145 +                 "role": "user",
+1146 +                 "content": [
+1147 +                     {"type": "video_url", "video_url": {"url": video_url}},
+1148 +                     {"type": "text", "text": "Describe what happens in this video."},
+1149 +                 ],
+1150 +             }
+1151 +         ],
+1152 |         extra_body={
+1153 |             "media_io_kwargs": {
+1154 |                 "video": {
+1155 |                     "fps": 30.0,
+     -                     "frames_indices": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90,
+     -                                        100, 110, 120, 130, 140, 150, 160, 170,
+     -                                        180, 190, 200, 210, 220, 230, 240, 250,
+     -                                        260, 270, 280, 290, 300, 310],
+1156 +                     "frames_indices": [
+1157 +                         0,
+1158 +                         10,
+1159 +                         20,
+1160 +                         30,
+1161 +                         40,
+1162 +                         50,
+1163 +                         60,
+1164 +                         70,
+1165 +                         80,
+1166 +                         90,
+1167 +                         100,
+1168 +                         110,
+1169 +                         120,
+1170 +                         130,
+1171 +                         140,
+1172 +                         150,
+1173 +                         160,
+1174 +                         170,
+1175 +                         180,
+1176 +                         190,
+1177 +                         200,
+1178 +                         210,
+1179 +                         220,
+1180 +                         230,
+1181 +                         240,
+1182 +                         250,
+1183 +                         260,
+1184 +                         270,
+1185 +                         280,
+1186 +                         290,
+1187 +                         300,
+1188 +                         310,
+1189 +                     ],
+1190 |                     "total_num_frames": 900,
+--------------------------------------------------------------------------------
+1270 |
+1271 +
+1272 |     def encode_base64_content_from_url(content_url: str) -> str:
+--------------------------------------------------------------------------------
+1276 |             response.raise_for_status()
+     -             result = base64.b64encode(response.content).decode('utf-8')
+1277 +             result = base64.b64encode(response.content).decode("utf-8")
+1278 |
+1279 |         return result
+1280 |
+1281 +
+1282 |     openai_api_key = "EMPTY"
+--------------------------------------------------------------------------------
+1439 |         "type": "image_embeds",
+     -         "image_embeds": tensor2base64(torch.load(...)),  # Shape: (image_feature_size, hidden_size)
+1440 +         "image_embeds": tensor2base64(
+1441 +             torch.load(...)
+1442 +         ),  # Shape: (image_feature_size, hidden_size)
+1443 |         "uuid": image_url,  # Optional
+--------------------------------------------------------------------------------
+1451 |         "image_embeds": {
+     -             "image_embeds": tensor2base64(torch.load(...)),  # Shape: (image_feature_size, hidden_size)
+1452 +             "image_embeds": tensor2base64(
+1453 +                 torch.load(...)
+1454 +             ),  # Shape: (image_feature_size, hidden_size)
+1455 |             "image_grid_thw": tensor2base64(torch.load(...)),  # Shape: (3,)
+--------------------------------------------------------------------------------
+1463 |         "image_embeds": {
+     -             "image_embeds": tensor2base64(torch.load(...)),  # Shape: (num_slices, hidden_size)
+1464 +             "image_embeds": tensor2base64(
+1465 +                 torch.load(...)
+1466 +             ),  # Shape: (num_slices, hidden_size)
+1467 |             "image_sizes": tensor2base64(torch.load(...)),  # Shape: (2,)
+--------------------------------------------------------------------------------
+1544 |     ```python
+     -         # Image/video/audio URL:
+1545 +     # Image/video/audio URL:
+1546 +     (
+1547 |         {
+--------------------------------------------------------------------------------
+1551 |         },
+1552 +     )
+1553 |
+     -         # image_embeds
+1554 +     # image_embeds
+1555 +     (
+1556 |         {
+--------------------------------------------------------------------------------
+1560 |         },
+1561 +     )
+1562 |
+     -         # input_audio:
+1563 +     # input_audio:
+1564 +     (
+1565 |         {
+--------------------------------------------------------------------------------
+1569 |         },
+1570 +     )
+1571 |
+     -         # PIL Image:
+1572 +     # PIL Image:
+1573 +     (
+1574 |         {
+--------------------------------------------------------------------------------
+1578 |         },
+1579 +     )
+1580 |
+     -         # video_url:
+1581 +     # video_url:
+1582 +     (
+1583 |         {
+--------------------------------------------------------------------------------
+1587 |         },
+     -
+1588 +     )
+1589 |     ```
+     |
+
+unformatted: File would be reformatted
+   --> docs/features/quantization/README.md:135:1
+    |
+134 |
+135 +
+136 | @register_quantization_config("my_quant")
+--------------------------------------------------------------------------------
+192 |
+193 +
+194 | class MyQuantLinearMethod(UnquantizedLinearMethod):
+--------------------------------------------------------------------------------
+223 |
+224 +
+225 | class MyQuantMoEMethod(FusedMoEMethodBase):
+    |
+
+unformatted: File would be reformatted
+  --> docs/features/quantization/bnb.md:27:1
+   |
+26 | import torch
+27 +
+28 | # unsloth/tinyllama-bnb-4bit is a pre-quantized checkpoint.
+--------------------------------------------------------------------------------
+43 | import torch
+44 +
+45 | model_id = "huggyllama/llama-7b"
+   |
+
+unformatted: File would be reformatted
+  --> docs/features/quantization/gguf.md:58:10
+   |
+57 |       conversation = [
+   -          {
+   -             "role": "system",
+   -             "content": "You are a helpful assistant",
+   -          },
+   -          {
+   -             "role": "user",
+   -             "content": "Hello",
+   -          },
+   -          {
+   -             "role": "assistant",
+   -             "content": "Hello! How can I assist you today?",
+   -          },
+   -          {
+   -             "role": "user",
+   -             "content": "Write an essay about the importance of higher education.",
+   -          },
+58 +           {
+59 +               "role": "system",
+60 +               "content": "You are a helpful assistant",
+61 +           },
+62 +           {
+63 +               "role": "user",
+64 +               "content": "Hello",
+65 +           },
+66 +           {
+67 +               "role": "assistant",
+68 +               "content": "Hello! How can I assist you today?",
+69 +           },
+70 +           {
+71 +               "role": "user",
+72 +               "content": "Write an essay about the importance of higher education.",
+73 +           },
+74 |       ]
+--------------------------------------------------------------------------------
+80 |       llm = LLM(
+   -          model="unsloth/Qwen3-0.6B-GGUF:Q4_K_M",
+   -          tokenizer="Qwen/Qwen3-0.6B",
+81 +           model="unsloth/Qwen3-0.6B-GGUF:Q4_K_M",
+82 +           tokenizer="Qwen/Qwen3-0.6B",
+83 |       )
+--------------------------------------------------------------------------------
+89 |       for output in outputs:
+   -          prompt = output.prompt
+   -          generated_text = output.outputs[0].text
+   -          print(f"Prompt: {prompt!r}, Generated text: {generated_text!r}")
+90 +           prompt = output.prompt
+91 +           generated_text = output.outputs[0].text
+92 +           print(f"Prompt: {prompt!r}, Generated text: {generated_text!r}")
+93 |       ```
+   |
+
+unformatted: File would be reformatted
+  --> docs/features/quantization/gptqmodel.md:93:14
+   |
+92 |     # Print the outputs.
+   -     print("-"*50)
+93 +     print("-" * 50)
+94 |     for output in outputs:
+95 |         prompt = output.prompt
+96 |         generated_text = output.outputs[0].text
+97 |         print(f"Prompt: {prompt!r}\nGenerated text: {generated_text!r}")
+   -         print("-"*50)
+98 +         print("-" * 50)
+99 |     ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/features/quantization/llm_compressor/int4.md:67:1
+    |
+66  |
+67  +
+68  | def preprocess(example):
+69  |     return {"text": tokenizer.apply_chat_template(example["messages"], tokenize=False)}
+70  +
+71  +
+72  | ds = ds.map(preprocess)
+73  |
+74  +
+75  | def tokenize(sample):
+    -     return tokenizer(sample["text"], padding=False, max_length=MAX_SEQUENCE_LENGTH, truncation=True, add_special_tokens=False)
+76  +     return tokenizer(
+77  +         sample["text"],
+78  +         padding=False,
+79  +         max_length=MAX_SEQUENCE_LENGTH,
+80  +         truncation=True,
+81  +         add_special_tokens=False,
+82  +     )
+83  +
+84  +
+85  | ds = ds.map(tokenize, remove_columns=ds.column_names)
+--------------------------------------------------------------------------------
+160 | )
+161 +
+162 | recipe = GPTQModifier(
+    |
+
+unformatted: File would be reformatted
+   --> docs/features/quantization/llm_compressor/int8_w4a8.md:62:1
+    |
+61  |
+62  +
+63  | def preprocess(example):
+64  |     return {"text": tokenizer.apply_chat_template(example["messages"], tokenize=False)}
+65  +
+66  +
+67  | ds = ds.map(preprocess)
+68  |
+69  +
+70  | def tokenize(sample):
+    -     return tokenizer(sample["text"], padding=False, max_length=MAX_SEQUENCE_LENGTH, truncation=True, add_special_tokens=False)
+71  +     return tokenizer(
+72  +         sample["text"],
+73  +         padding=False,
+74  +         max_length=MAX_SEQUENCE_LENGTH,
+75  +         truncation=True,
+76  +         add_special_tokens=False,
+77  +     )
+78  +
+79  +
+80  | ds = ds.map(tokenize, remove_columns=ds.column_names)
+--------------------------------------------------------------------------------
+99  |         GPTQModifier(
+    -             targets="Linear",
+    -             scheme="W4A8",
+    -             ignore=["lm_head"],
+    -             dampening_frac=0.01
+100 +             targets="Linear", scheme="W4A8", ignore=["lm_head"], dampening_frac=0.01
+101 |         ),
+    |
+
+unformatted: File would be reformatted
+  --> docs/features/quantization/llm_compressor/int8_w8a8.md:72:1
+   |
+71 |
+72 +
+73 | def preprocess(example):
+74 |     return {"text": tokenizer.apply_chat_template(example["messages"], tokenize=False)}
+75 +
+76 +
+77 | ds = ds.map(preprocess)
+78 |
+79 +
+80 | def tokenize(sample):
+   -     return tokenizer(sample["text"], padding=False, max_length=MAX_SEQUENCE_LENGTH, truncation=True, add_special_tokens=False)
+81 +     return tokenizer(
+82 +         sample["text"],
+83 +         padding=False,
+84 +         max_length=MAX_SEQUENCE_LENGTH,
+85 +         truncation=True,
+86 +         add_special_tokens=False,
+87 +     )
+88 +
+89 +
+90 | ds = ds.map(tokenize, remove_columns=ds.column_names)
+   |
+
+unformatted: File would be reformatted
+   --> docs/features/quantization/modelopt.md:107:1
+    |
+106 |
+107 +
+108 |     # Define a forward loop function for calibration
+--------------------------------------------------------------------------------
+112 |
+113 +
+114 |     # PTQ with in-place replacement of quantized modules
+--------------------------------------------------------------------------------
+137 |
+138 +
+139 |     def main():
+--------------------------------------------------------------------------------
+160 |
+161 +
+162 |     if __name__ == "__main__":
+    |
+
+unformatted: File would be reformatted
+  --> docs/features/quantization/online.md:32:73
+   |
+31 |     quantization="mxfp4",
+   -     quantization_config={"linear": {"activation": None, "weight": None}}
+32 +     quantization_config={"linear": {"activation": None, "weight": None}},
+33 | )
+   |
+
+unformatted: File would be reformatted
+   --> docs/features/quantization/quantized_kvcache.md:29:18
+    |
+28  |    ```python
+    -    kv_cache_dtype="fp8"
+29  +    kv_cache_dtype = "fp8"
+30  |    ```
+--------------------------------------------------------------------------------
+124 | DATASET_SPLIT = "train_sft"
+    - STRATEGY = "tensor"       # or "attn_head"
+    - NUM_CALIB_SAMPLES = 512   # Good starting value
+125 + STRATEGY = "tensor"  # or "attn_head"
+126 + NUM_CALIB_SAMPLES = 512  # Good starting value
+127 | MAX_SEQ_LEN = 2048
+128 |
+129 +
+130 | # -----------------------------
+--------------------------------------------------------------------------------
+143 |
+144 +
+145 | def build_recipe(strategy: str) -> QuantizationModifier:
+--------------------------------------------------------------------------------
+153 |         },
+    -         kv_cache_scheme=fp8_args,           # Quantize KV cache: k/v_scale
+154 +         kv_cache_scheme=fp8_args,  # Quantize KV cache: k/v_scale
+155 |     )
+156 |
+157 +
+158 | # -----------------------------
+--------------------------------------------------------------------------------
+183 |
+184 +
+185 | if __name__ == "__main__":
+    |
+
+unformatted: File would be reformatted
+   --> docs/features/quantization/quark.md:101:27
+    |
+100 |     calib_dataloader = DataLoader(
+    -         tokenized_outputs['input_ids'],
+101 +         tokenized_outputs["input_ids"],
+102 |         batch_size=BATCH_SIZE,
+--------------------------------------------------------------------------------
+123 |     ```python
+    -     from quark.torch.quantization import (Config, QuantizationConfig,
+    -                                         FP8E4M3PerTensorSpec,
+    -                                         load_quant_algo_config_from_file)
+124 +     from quark.torch.quantization import (
+125 +         Config,
+126 +         QuantizationConfig,
+127 +         FP8E4M3PerTensorSpec,
+128 +         load_quant_algo_config_from_file,
+129 +     )
+130 |
+--------------------------------------------------------------------------------
+156 |     # Define algorithm config by config file.
+    -     LLAMA_AUTOSMOOTHQUANT_CONFIG_FILE = "examples/torch/language_modeling/llm_ptq/models/llama/autosmoothquant_config.json"
+157 +     LLAMA_AUTOSMOOTHQUANT_CONFIG_FILE = (
+158 +         "examples/torch/language_modeling/llm_ptq/models/llama/autosmoothquant_config.json"
+159 +     )
+160 |     algo_config = load_quant_algo_config_from_file(LLAMA_AUTOSMOOTHQUANT_CONFIG_FILE)
+--------------------------------------------------------------------------------
+199 |     # Model: Llama-2-70b-chat-hf-w-fp8-a-fp8-kvcache-fp8-pertensor-autosmoothquant
+    -     EXPORT_DIR = MODEL_ID.split("/")[1] + "-w-fp8-a-fp8-kvcache-fp8-pertensor-autosmoothquant"
+200 +     EXPORT_DIR = (
+201 +         MODEL_ID.split("/")[1] + "-w-fp8-a-fp8-kvcache-fp8-pertensor-autosmoothquant"
+202 +     )
+203 |     exporter = ModelExporter(config=export_config, export_dir=EXPORT_DIR)
+--------------------------------------------------------------------------------
+385 | )
+    - out = llm.generate(["The capital of France is"], SamplingParams(temperature=0.0, max_tokens=100))
+386 + out = llm.generate(
+387 +     ["The capital of France is"], SamplingParams(temperature=0.0, max_tokens=100)
+388 + )
+389 | print(out)
+--------------------------------------------------------------------------------
+409 | llm = LLM(
+    -     model="deepseek-ai/DeepSeek-R1",           # ships quant_method: "fp8"
+410 +     model="deepseek-ai/DeepSeek-R1",  # ships quant_method: "fp8"
+411 |     quantization="quark_online",
+    |
+
+unformatted: File would be reformatted
+   --> docs/features/reasoning_outputs.md:154:21
+    |
+153 |         # defaulting to None if attributes don't exist or are empty strings
+    -         reasoning = (
+    -             getattr(chunk.choices[0].delta, "reasoning", None) or None
+    -         )
+154 +         reasoning = getattr(chunk.choices[0].delta, "reasoning", None) or None
+155 |         content = getattr(chunk.choices[0].delta, "content", None) or None
+--------------------------------------------------------------------------------
+191 |                     "properties": {
+    -                         "location": {"type": "string", "description": "City and state, e.g., 'San Francisco, CA'"},
+192 +                         "location": {
+193 +                             "type": "string",
+194 +                             "description": "City and state, e.g., 'San Francisco, CA'",
+195 +                         },
+196 |                         "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+197 |                     },
+198 |                     "required": ["location", "unit"],
+    -                 }
+199 +                 },
+200 |             },
+--------------------------------------------------------------------------------
+263 |     messages=messages,
+    -     extra_body={"chat_template_kwargs": {"enable_thinking": True}}  # Overrides server default
+264 +     extra_body={
+265 +         "chat_template_kwargs": {"enable_thinking": True}
+266 +     },  # Overrides server default
+267 | )
+--------------------------------------------------------------------------------
+485 |
+486 +
+487 |     # define a reasoning parser and register it to vllm
+--------------------------------------------------------------------------------
+532 |             """
+533 +
+534 +
+535 |     # Register the reasoning parser
+--------------------------------------------------------------------------------
+552 |         """
+553 +
+554 |         start_token_id: int
+--------------------------------------------------------------------------------
+569 |
+    -         def is_reasoning_end_streaming(self, input_ids: list[int], delta_ids: list[int]) -> bool:
+570 +         def is_reasoning_end_streaming(
+571 +             self, input_ids: list[int], delta_ids: list[int]
+572 +         ) -> bool:
+573 |             return self.end_token_id in delta_token_ids
+574 +
+575 |         ...
+    |
+
+unformatted: File would be reformatted
+  --> docs/features/sleep_mode.md:50:1
+   |
+49 | from vllm import LLM
+50 +
+51 | llm = LLM("Qwen/Qwen3-0.6B", enable_sleep_mode=True)
+   |
+
+unformatted: File would be reformatted
+  --> docs/features/speculative_decoding/fly.md:40:19
+   |
+39 | ```python
+   - speculative_config={
+40 + speculative_config = {
+41 |     "method": "dspark",
+   |
+
+unformatted: File would be reformatted
+   --> docs/features/structured_outputs.md:58:1
+    |
+57  |     from openai import OpenAI
+58  +
+59  |     client = OpenAI(
+--------------------------------------------------------------------------------
+106 |
+107 +
+108 |     class CarType(str, Enum):
+--------------------------------------------------------------------------------
+113 |
+114 +
+115 |     class CarDescription(BaseModel):
+--------------------------------------------------------------------------------
+119 |
+120 +
+121 |     json_schema = CarDescription.model_json_schema()
+--------------------------------------------------------------------------------
+134 |                 "name": "car-description",
+    -                 "schema": CarDescription.model_json_schema()
+135 +                 "schema": CarDescription.model_json_schema(),
+136 |             },
+--------------------------------------------------------------------------------
+220 |             "type": "json_schema",
+    -             "json_schema": {
+    -                 "name": "people",
+    -                 "schema": People.model_json_schema()
+    -             }
+221 +             "json_schema": {"name": "people", "schema": People.model_json_schema()},
+222 |         },
+--------------------------------------------------------------------------------
+299 |
+300 +
+301 |     class Info(BaseModel):
+302 |         name: str
+303 |         age: int
+304 |
+305 +
+306 |     client = OpenAI(base_url="http://0.0.0.0:8000/v1", api_key="dummy")
+--------------------------------------------------------------------------------
+311 |             {"role": "system", "content": "You are a helpful assistant."},
+    -             {"role": "user", "content": "My name is Cameron, I'm 28. What's my name and age?"},
+312 +             {
+313 +                 "role": "user",
+314 +                 "content": "My name is Cameron, I'm 28. What's my name and age?",
+315 +             },
+316 |         ],
+--------------------------------------------------------------------------------
+341 |
+342 +
+343 |     class Step(BaseModel):
+344 |         explanation: str
+345 |         output: str
+346 |
+347 +
+348 |     class MathResponse(BaseModel):
+349 |         steps: list[Step]
+350 |         final_answer: str
+351 |
+352 +
+353 |     completion = client.beta.chat.completions.parse(
+    |
+
+unformatted: File would be reformatted
+   --> docs/features/tool_calling.md:26:1
+    |
+25  |
+26  +
+27  |     def get_weather(location: str, unit: str):
+28  |         return f"Getting the weather for {location} in {unit}..."
+29  +
+30  +
+31  |     tool_functions = {"get_weather": get_weather}
+--------------------------------------------------------------------------------
+41  |                     "properties": {
+    -                         "location": {"type": "string", "description": "City and state, e.g., 'San Francisco, CA'"},
+    -                         "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+42  +                         "location": {
+43  +                             "type": "string",
+44  +                             "description": "City and state, e.g., 'San Francisco, CA'",
+45  +                         },
+46  +                         "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+47  |                     },
+--------------------------------------------------------------------------------
+650 | ```python
+    - [get_weather(city='San Francisco', metric='celsius'), get_weather(city='Seattle', metric='celsius')]
+651 + [
+652 +     get_weather(city="San Francisco", metric="celsius"),
+653 +     get_weather(city="Seattle", metric="celsius"),
+654 + ]
+655 | ```
+--------------------------------------------------------------------------------
+691 |     ```python
+    -
+692 |     # import the required packages
+--------------------------------------------------------------------------------
+703 |         # to False for tool call output.
+    -         def adjust_request(self, request: ChatCompletionRequest | ResponsesRequest) -> ChatCompletionRequest | ResponsesRequest:
+704 +         def adjust_request(
+705 +             self, request: ChatCompletionRequest | ResponsesRequest
+706 +         ) -> ChatCompletionRequest | ResponsesRequest:
+707 |             return request
+--------------------------------------------------------------------------------
+727 |         ) -> ExtractedToolCallInformation:
+    -             return ExtractedToolCallInformation(tools_called=False,
+    -                                                 tool_calls=[],
+    -                                                 content=text)
+728 +             return ExtractedToolCallInformation(
+729 +                 tools_called=False, tool_calls=[], content=text
+730 +             )
+731 +
+732 +
+733 |     # register the tool parser to ToolParserManager
+--------------------------------------------------------------------------------
+738 |     )
+    -
+739 |     ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/getting_started/installation/gpu.apple.inc.md:87:20
+   |
+86 |     base_url="http://localhost:8000/v1",
+   -     api_key="dummy"  # No auth required for local server
+87 +     api_key="dummy",  # No auth required for local server
+88 | )
+89 |
+90 | response = client.chat.completions.create(
+91 |     model="mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+   -     messages=[{"role": "user", "content": "Hello!"}]
+92 +     messages=[{"role": "user", "content": "Hello!"}],
+93 | )
+   |
+
+unformatted: File would be reformatted
+   --> docs/getting_started/quickstart.md:177:1
+    |
+176 |         from transformers import AutoTokenizer
+    -     
+177 +
+178 |         tokenizer = AutoTokenizer.from_pretrained("/path/to/chat_model")
+    -         messages_list = [
+    -             [{"role": "user", "content": prompt}]
+    -             for prompt in prompts
+    -         ]
+179 +         messages_list = [[{"role": "user", "content": prompt}] for prompt in prompts]
+180 |         texts = tokenizer.apply_chat_template(
+--------------------------------------------------------------------------------
+184 |         )
+    -         
+185 +
+186 |         # Generate outputs
+187 |         outputs = llm.generate(texts, sampling_params)
+    -         
+188 +
+189 |         # Print the outputs.
+--------------------------------------------------------------------------------
+193 |             print(f"Prompt: {prompt!r}, Generated text: {generated_text!r}")
+    -     
+194 +
+195 |         # Using chat interface.
+--------------------------------------------------------------------------------
+292 |     from openai import OpenAI
+293 +
+294 |     # Set OpenAI's API key and API base to use vLLM's API server.
+    |
+
+unformatted: File would be reformatted
+  --> docs/models/extensions/tensorizer.md:50:1
+   |
+49 | from vllm import LLM
+50 +
+51 | llm = LLM(
+   -     "s3://my-bucket/vllm/facebook/opt-125m/v1", 
+52 +     "s3://my-bucket/vllm/facebook/opt-125m/v1",
+53 |     load_format="tensorizer",
+--------------------------------------------------------------------------------
+83 | from vllm import LLM
+84 +
+85 | llm = LLM(
+   -     "s3://my-bucket/vllm/facebook/opt-125m/v1", 
+86 +     "s3://my-bucket/vllm/facebook/opt-125m/v1",
+87 |     load_format="tensorizer",
+   |
+
+unformatted: File would be reformatted
+   --> docs/models/pooling_models/classify.md:74:4
+    |
+73  | ```python
+    - --8<-- "vllm/pooling_params.py:common-pooling-params"
+    - --8<-- "vllm/pooling_params.py:classify-pooling-params"
+74  + --8 < --"vllm/pooling_params.py:common-pooling-params"
+75  + --8 < --"vllm/pooling_params.py:classify-pooling-params"
+76  | ```
+--------------------------------------------------------------------------------
+122 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:completion-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:classify-params"
+123 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+124 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:completion-params"
+125 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:classify-params"
+126 |     ```
+--------------------------------------------------------------------------------
+132 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:completion-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+133 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+134 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:completion-extra-params"
+135 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+136 |     ```
+--------------------------------------------------------------------------------
+144 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:chat-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:classify-params"
+145 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+146 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:chat-params"
+147 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:classify-params"
+148 |     ```
+--------------------------------------------------------------------------------
+154 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:chat-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+155 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+156 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:chat-extra-params"
+157 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+158 |     ```
+--------------------------------------------------------------------------------
+285 | ```python
+    - logits -= logit_mean   # subtract mean (center scores)
+286 + logits -= logit_mean  # subtract mean (center scores)
+287 | logits /= logit_sigma  # divide by sigma (scale)
+    |
+
+unformatted: File would be reformatted
+   --> docs/models/pooling_models/embed.md:137:4
+    |
+136 | ```python
+    - --8<-- "vllm/pooling_params.py:common-pooling-params"
+    - --8<-- "vllm/pooling_params.py:embed-pooling-params"
+137 + --8 < --"vllm/pooling_params.py:common-pooling-params"
+138 + --8 < --"vllm/pooling_params.py:embed-pooling-params"
+139 | ```
+--------------------------------------------------------------------------------
+207 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:completion-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:encoding-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:embed-params"
+208 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+209 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:completion-params"
+210 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:encoding-params"
+211 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:embed-params"
+212 |     ```
+--------------------------------------------------------------------------------
+218 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:completion-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:encoding-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:embed-extra-params"
+219 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+220 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:completion-extra-params"
+221 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:encoding-extra-params"
+222 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:embed-extra-params"
+223 |     ```
+--------------------------------------------------------------------------------
+231 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:chat-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:encoding-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:embed-params"
+232 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+233 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:chat-params"
+234 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:encoding-params"
+235 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:embed-params"
+236 |     ```
+--------------------------------------------------------------------------------
+242 |     ```python
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:chat-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:encoding-extra-params"
+    -     --8<-- "vllm/entrypoints/pooling/base/protocol.py:embed-extra-params"
+243 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+244 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:chat-extra-params"
+245 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:encoding-extra-params"
+246 +     --8 < --"vllm/entrypoints/pooling/base/protocol.py:embed-extra-params"
+247 |     ```
+--------------------------------------------------------------------------------
+261 |
+262 +
+263 |     def create_chat_embeddings(
+--------------------------------------------------------------------------------
+305 |         from openai import OpenAI
+306 +
+307 |         client = OpenAI(
+    |
+
+unformatted: File would be reformatted
+   --> docs/models/pooling_models/reward.md:83:4
+    |
+82  | ```python
+    - --8<-- "vllm/pooling_params.py:common-pooling-params"
+    - --8<-- "vllm/pooling_params.py:classify-pooling-params"
+83  + --8 < --"vllm/pooling_params.py:common-pooling-params"
+84  + --8 < --"vllm/pooling_params.py:classify-pooling-params"
+85  | ```
+--------------------------------------------------------------------------------
+111 |
+    - llm = LLM(model="internlm/internlm2-1_8b-reward", runner="pooling", trust_remote_code=True)
+112 + llm = LLM(
+113 +     model="internlm/internlm2-1_8b-reward", runner="pooling", trust_remote_code=True
+114 + )
+115 | (output,) = llm.encode("Hello, my name is", pooling_task="token_classify")
+--------------------------------------------------------------------------------
+128 | llm = LLM(model="Qwen/Qwen2.5-Math-PRM-7B", runner="pooling")
+    - (output,) = llm.encode("Hello, my name is<extra_0><extra_0><extra_0>", pooling_task="token_classify")
+129 + (output,) = llm.encode(
+130 +     "Hello, my name is<extra_0><extra_0><extra_0>", pooling_task="token_classify"
+131 + )
+132 |
+    |
+
+unformatted: File would be reformatted
+   --> docs/models/pooling_models/scoring.md:144:4
+    |
+143 | ```python
+    - --8<-- "vllm/pooling_params.py:common-pooling-params"
+    - --8<-- "vllm/pooling_params.py:classify-pooling-params"
+144 + --8 < --"vllm/pooling_params.py:common-pooling-params"
+145 + --8 < --"vllm/pooling_params.py:classify-pooling-params"
+146 | ```
+--------------------------------------------------------------------------------
+180 | ```python
+    - --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+    - --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+    - --8<-- "vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+    - --8<-- "vllm/entrypoints/pooling/scoring/protocol.py:scoring-common-params"
+    - --8<-- "vllm/entrypoints/pooling/scoring/protocol.py:score-request-params"
+181 + --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+182 + --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+183 + --8 < --"vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+184 + --8 < --"vllm/entrypoints/pooling/scoring/protocol.py:scoring-common-params"
+185 + --8 < --"vllm/entrypoints/pooling/scoring/protocol.py:score-request-params"
+186 | ```
+--------------------------------------------------------------------------------
+392 | ```python
+    - --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+    - --8<-- "vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+    - --8<-- "vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+    - --8<-- "vllm/entrypoints/pooling/scoring/protocol.py:scoring-common-params"
+    - --8<-- "vllm/entrypoints/pooling/scoring/protocol.py:rerank-request-params"
+393 + --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-params"
+394 + --8 < --"vllm/entrypoints/pooling/base/protocol.py:pooling-common-extra-params"
+395 + --8 < --"vllm/entrypoints/pooling/base/protocol.py:classify-extra-params"
+396 + --8 < --"vllm/entrypoints/pooling/scoring/protocol.py:scoring-common-params"
+397 + --8 < --"vllm/entrypoints/pooling/scoring/protocol.py:rerank-request-params"
+398 | ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/models/pooling_models/token_classify.md:82:4
+   |
+81 | ```python
+   - --8<-- "vllm/pooling_params.py:common-pooling-params"
+   - --8<-- "vllm/pooling_params.py:classify-pooling-params"
+82 + --8 < --"vllm/pooling_params.py:common-pooling-params"
+83 + --8 < --"vllm/pooling_params.py:classify-pooling-params"
+84 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/models/pooling_models/token_embed.md:103:4
+    |
+102 | ```python
+    - --8<-- "vllm/pooling_params.py:common-pooling-params"
+    - --8<-- "vllm/pooling_params.py:embed-pooling-params"
+    - --8<-- "vllm/pooling_params.py:token-embed-pooling-params"
+103 + --8 < --"vllm/pooling_params.py:common-pooling-params"
+104 + --8 < --"vllm/pooling_params.py:embed-pooling-params"
+105 + --8 < --"vllm/pooling_params.py:token-embed-pooling-params"
+106 | ```
+    |
+
+unformatted: File would be reformatted
+   --> docs/models/supported_models.md:40:1
+    |
+39  | from vllm import LLM
+40  +
+41  | llm = LLM(model=...)  # Name or path of your model
+--------------------------------------------------------------------------------
+106 | ```python
+    -
+107 | from transformers import PreTrainedModel
+108 | from torch import nn
+109 |
+110 +
+111 | class MyAttention(nn.Module):
+--------------------------------------------------------------------------------
+135 |
+136 +
+137 | # Only do this for mixture-of-experts models
+138 | class MyExperts(nn.ModuleList):
+    -     def forward(self, hidden_states, top_k_index, top_k_weights):
+    -         ...
+139 +     def forward(self, hidden_states, top_k_index, top_k_weights): ...
+140 +
+141 |
+--------------------------------------------------------------------------------
+153 |
+    - class MyModel(PreTrainedModel):
+    -     ...
+154 +
+155 + class MyModel(PreTrainedModel): ...
+156 | ```
+--------------------------------------------------------------------------------
+173 | ```python
+    -
+174 | from transformers import PreTrainedConfig
+175 |
+176 +
+177 | class MyConfig(PreTrainedConfig):
+    |
+
+unformatted: File would be reformatted
+   --> docs/serving/expert_parallel_deployment.md:402:1
+    |
+401 |     openai_api_key = "EMPTY"  # vLLM doesn't require a real API key
+    -     
+402 +
+403 |     # Replace these IP addresses with your actual instance addresses
+--------------------------------------------------------------------------------
+409 |         api_key=openai_api_key,
+    -         base_url="http://192.168.1.101:8001/v1",  # Decode instance URL  
+410 +         base_url="http://192.168.1.101:8001/v1",  # Decode instance URL
+411 |     )
+    -     
+412 +
+413 |     # Get model name from prefill instance
+--------------------------------------------------------------------------------
+421 |     print(f"Request ID: {request_id}")
+    -     
+422 +
+423 |     prefill_response = prefill_client.completions.create(
+--------------------------------------------------------------------------------
+429 |             "kv_transfer_params": {
+    -                 "do_remote_decode": True,     # Enable remote decode
+    -                 "do_remote_prefill": False,   # This is the prefill instance
+    -                 "remote_engine_id": None,     # Will be populated by vLLM
+    -                 "remote_block_ids": None,     # Will be populated by vLLM
+    -                 "remote_host": None,          # Will be populated by vLLM
+    -                 "remote_port": None,          # Will be populated by vLLM
+430 +                 "do_remote_decode": True,  # Enable remote decode
+431 +                 "do_remote_prefill": False,  # This is the prefill instance
+432 +                 "remote_engine_id": None,  # Will be populated by vLLM
+433 +                 "remote_block_ids": None,  # Will be populated by vLLM
+434 +                 "remote_host": None,  # Will be populated by vLLM
+435 +                 "remote_port": None,  # Will be populated by vLLM
+436 |             }
+437 |         },
+438 |         extra_headers={"X-Request-Id": request_id},
+439 |     )
+    -     
+440 +
+441 |     print("-" * 50)
+442 |     print("✓ Prefill completed successfully")
+443 |     print(f"Prefill response: {prefill_response.choices[0].text}")
+    -     
+444 +
+445 |     # 3: Decode Phase
+--------------------------------------------------------------------------------
+455 |     )
+    -     
+456 +
+457 |     print("-" * 50)
+    |
+
+unformatted: File would be reformatted
+   --> docs/serving/offline_inference.md:107:18
+    |
+106 |             "messages": [
+    -                 {"role": "system", "content": "You are a bot that completes unfinished haikus."},
+107 +                 {
+108 +                     "role": "system",
+109 +                     "content": "You are a bot that completes unfinished haikus.",
+110 +                 },
+111 |                 {"role": "user", "content": row["item"]},
+    |
+
+unformatted: File would be reformatted
+  --> docs/serving/online_serving/derenderer.md:54:8
+   |
+53 |     ```python
+   -     --8<-- "vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-chat-request"
+54 +     --8 < --"vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-chat-request"
+55 |     ```
+--------------------------------------------------------------------------------
+63 |     ```python
+   -     --8<-- "vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-completion-request"
+64 +     --8 < --"vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-completion-request"
+65 |     ```
+--------------------------------------------------------------------------------
+73 |     ```python
+   -     --8<-- "vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-chat-stream-request"
+74 +     --8 < --"vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-chat-stream-request"
+75 |     ```
+--------------------------------------------------------------------------------
+81 |     ```python
+   -     --8<-- "vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-completion-stream-request"
+82 +     --8 < --"vllm/entrypoints/scale_out/token_in_token_out/protocol.py:derender-completion-stream-request"
+83 |     ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/serving/online_serving/openai_compatible_server.md:61:1
+    |
+60  |     from openai import OpenAI
+61  +
+62  |     client = OpenAI(
+--------------------------------------------------------------------------------
+163 |     ```python
+    -     --8<-- "vllm/entrypoints/openai/completion/protocol.py:completion-sampling-params"
+164 +     --8 < --"vllm/entrypoints/openai/completion/protocol.py:completion-sampling-params"
+165 |     ```
+--------------------------------------------------------------------------------
+171 |     ```python
+    -     --8<-- "vllm/entrypoints/openai/completion/protocol.py:completion-extra-params"
+172 +     --8 < --"vllm/entrypoints/openai/completion/protocol.py:completion-extra-params"
+173 |     ```
+--------------------------------------------------------------------------------
+227 |     ```python
+    -     --8<-- "vllm/entrypoints/openai/chat_completion/protocol.py:chat-completion-sampling-params"
+228 +     --8 < --"vllm/entrypoints/openai/chat_completion/protocol.py:chat-completion-sampling-params"
+229 |     ```
+--------------------------------------------------------------------------------
+235 |     ```python
+    -     --8<-- "vllm/entrypoints/openai/chat_completion/protocol.py:chat-completion-extra-params"
+236 +     --8 < --"vllm/entrypoints/openai/chat_completion/protocol.py:chat-completion-extra-params"
+237 |     ```
+--------------------------------------------------------------------------------
+263 |     ```python
+    -     --8<-- "vllm/entrypoints/openai/responses/protocol.py:responses-extra-params"
+264 +     --8 < --"vllm/entrypoints/openai/responses/protocol.py:responses-extra-params"
+265 |     ```
+--------------------------------------------------------------------------------
+271 |     ```python
+    -     --8<-- "vllm/entrypoints/openai/responses/protocol.py:responses-response-extra-params"
+272 +     --8 < --"vllm/entrypoints/openai/responses/protocol.py:responses-response-extra-params"
+273 |     ```
+    |
+
+unformatted: File would be reformatted
+   --> docs/serving/online_serving/speech_to_text.md:179:8
+    |
+178 |     ```python
+    -     --8<-- "vllm/entrypoints/speech_to_text/transcription/protocol.py:transcription-sampling-params"
+179 +     --8 < --"vllm/entrypoints/speech_to_text/transcription/protocol.py:transcription-sampling-params"
+180 |     ```
+--------------------------------------------------------------------------------
+186 |     ```python
+    -     --8<-- "vllm/entrypoints/speech_to_text/transcription/protocol.py:transcription-extra-params"
+187 +     --8 < --"vllm/entrypoints/speech_to_text/transcription/protocol.py:transcription-extra-params"
+188 |     ```
+--------------------------------------------------------------------------------
+208 | ```python
+    - --8<-- "vllm/entrypoints/speech_to_text/translation/protocol.py:translation-sampling-params"
+209 + --8 < --"vllm/entrypoints/speech_to_text/translation/protocol.py:translation-sampling-params"
+210 | ```
+--------------------------------------------------------------------------------
+214 | ```python
+    - --8<-- "vllm/entrypoints/speech_to_text/translation/protocol.py:translation-extra-params"
+215 + --8 < --"vllm/entrypoints/speech_to_text/translation/protocol.py:translation-extra-params"
+216 | ```
+    |
+
+unformatted: File would be reformatted
+   --> docs/serving/online_serving/token_in_token_out.md:165:20
+    |
+164 | # Turn 1: turn1_ids holds one <|image_pad|> for image A.
+    - turn1 = httpx.post(url, json={
+    -     "token_ids": turn1_ids,
+    -     "content_parts": [{"type": "image_url", "url": url_a}],
+    -     "sampling_params": {"max_tokens": 256},
+    -     "return_token_ids": True,
+    - }).json()
+165 + turn1 = httpx.post(
+166 +     url,
+167 +     json={
+168 +         "token_ids": turn1_ids,
+169 +         "content_parts": [{"type": "image_url", "url": url_a}],
+170 +         "sampling_params": {"max_tokens": 256},
+171 +         "return_token_ids": True,
+172 +     },
+173 + ).json()
+174 |
+175 | # Turn 2: image A is expanded in turn1["prompt_token_ids"];
+176 | # turn2_ids appends one <|image_pad|> for image B.
+    - turn2 = httpx.post(url, json={
+    -     "token_ids": (
+    -         turn1["prompt_token_ids"] + turn1["choices"][0]["token_ids"] + turn2_ids
+    -     ),
+    -     "features": {
+    -         "mm_hashes": turn1["mm_hashes"],
+    -         "mm_placeholders": turn1["mm_placeholders"],
+177 + turn2 = httpx.post(
+178 +     url,
+179 +     json={
+180 +         "token_ids": (
+181 +             turn1["prompt_token_ids"] + turn1["choices"][0]["token_ids"] + turn2_ids
+182 +         ),
+183 +         "features": {
+184 +             "mm_hashes": turn1["mm_hashes"],
+185 +             "mm_placeholders": turn1["mm_placeholders"],
+186 +         },
+187 +         "content_parts": [{"type": "image_url", "url": url_b, "uuid": "img-b"}],
+188 +         "sampling_params": {"max_tokens": 256},
+189 +         "return_token_ids": True,
+190 |     },
+    -     "content_parts": [{"type": "image_url", "url": url_b, "uuid": "img-b"}],
+    -     "sampling_params": {"max_tokens": 256},
+    -     "return_token_ids": True,
+    - }).json()
+191 + ).json()
+192 | ```
+--------------------------------------------------------------------------------
+219 |     "kwargs_refs": {
+    -         "image": [{
+    -             "uri": f"s3://mm-tensors/{key}",
+    -             "format": "safetensors-v1",
+    -             "nbytes": len(payload),
+    -             "digest": hashlib.sha256(payload).hexdigest(),
+    -         }]
+220 +         "image": [
+221 +             {
+222 +                 "uri": f"s3://mm-tensors/{key}",
+223 +                 "format": "safetensors-v1",
+224 +                 "nbytes": len(payload),
+225 +                 "digest": hashlib.sha256(payload).hexdigest(),
+226 +             }
+227 +         ]
+228 |     },
+    |
+
+unformatted: File would be reformatted
+  --> docs/serving/parallelism_scaling.md:39:1
+   |
+38 | from vllm import LLM
+39 +
+40 | llm = LLM("facebook/opt-13b", tensor_parallel_size=4)
+   |
+
+unformatted: File would be reformatted
+  --> docs/training/rollout_artifacts/sampling_mask.md:33:44
+   |
+32 |
+   - llm = LLM(model, return_sampling_mask=True,
+   -            logprobs_mode="processed_logprobs")
+33 + llm = LLM(model, return_sampling_mask=True, logprobs_mode="processed_logprobs")
+34 | output = llm.generate(
+   |
+
+unformatted: File would be reformatted
+   --> docs/training/weight_updates/README.md:100:33
+    |
+99  |         master_port=master_port,
+    -         world_size=world_size,   # trainer + all inference workers
+    -         rank=0,                  # this trainer rank; rank 0 is the sender
+100 +         world_size=world_size,  # trainer + all inference workers
+101 +         rank=0,  # this trainer rank; rank 0 is the sender
+102 |         packed=True,
+    |
+
+unformatted: File would be reformatted
+   --> docs/training/weight_updates/engines/base.md:48:29
+    |
+47  |     dtype: torch.dtype
+    -     shape: tuple[int, ...]                           # full HF shape
+    -     owners: tuple[int, ...] | None = None            # trainer ranks, mesh order; None = all
+    -     mesh_shape: tuple[int, ...] | None = None        # row-major over owners; default (len(owners),)
+    -     placements: tuple[Placement, ...] | None = None  # one per mesh axis; None = replicated
+48  +     shape: tuple[int, ...]  # full HF shape
+49  +     owners: tuple[int, ...] | None = None  # trainer ranks, mesh order; None = all
+50  +     mesh_shape: tuple[int, ...] | None = (
+51  +         None  # row-major over owners; default (len(owners),)
+52  +     )
+53  +     placements: tuple[Placement, ...] | None = (
+54  +         None  # one per mesh axis; None = replicated
+55  +     )
+56  | ```
+--------------------------------------------------------------------------------
+176 |     def __init__(self, rollout_pool):
+    -         self.pool = rollout_pool          # whatever your stack already has
+177 +         self.pool = rollout_pool  # whatever your stack already has
+178 |
+--------------------------------------------------------------------------------
+244 | class TrainerInitInfo:
+    -     backend: ClassVar[str]        # factory dispatch key
+245 +     backend: ClassVar[str]  # factory dispatch key
+246 |     rank: int = field(kw_only=True)
+--------------------------------------------------------------------------------
+299 |     endpoint: str
+    -     chunk_size_bytes: int = 256 * 1024 * 1024   # a wire param: shipped to the worker
+300 +     chunk_size_bytes: int = 256 * 1024 * 1024  # a wire param: shipped to the worker
+301 |
+--------------------------------------------------------------------------------
+350 |         for name, tensor in self.source.iter_full():
+    -             ...                            # transmit
+351 +             ...  # transmit
+352 |         self.client.finish_weight_update()
+--------------------------------------------------------------------------------
+379 | # Or register the class directly
+    - WeightTransferTrainerFactory.register_engine("my_backend", MyTrainerWeightTransferEngine)
+380 + WeightTransferTrainerFactory.register_engine(
+381 +     "my_backend", MyTrainerWeightTransferEngine
+382 + )
+383 |
+--------------------------------------------------------------------------------
+483 |
+484 +
+485 | @dataclass
+486 | class MyInitInfo(WeightTransferInitInfo):
+487 |     endpoint: str
+    -     chunk_size_bytes: int = 256 * 1024 * 1024   # must-agree wire param
+488 +     chunk_size_bytes: int = 256 * 1024 * 1024  # must-agree wire param
+489 +
+490 |
+    |
+
+unformatted: File would be reformatted
+  --> docs/training/weight_updates/engines/ipc.md:55:58
+   |
+54 | engine = WeightTransferTrainerFactory.trainer_init(
+   -     init_info=IPCTrainerInitInfo(rank=0, packed=False),   # rank 0 is the sender
+55 +     init_info=IPCTrainerInitInfo(rank=0, packed=False),  # rank 0 is the sender
+56 |     client=HTTPVLLMWeightSyncClient("http://localhost:8000"),
+57 |     source=ModuleSource(model),
+58 | )
+59 |
+   - engine.send_weights()   # once per sync
+60 + engine.send_weights()  # once per sync
+61 | ```
+   |
+
+unformatted: File would be reformatted
+  --> docs/training/weight_updates/engines/modelexpress.md:72:11
+   |
+71 |
+   - llm = LLM(model="my-model", weight_transfer_config=WeightTransferConfig(backend="modelexpress"))
+72 + llm = LLM(
+73 +     model="my-model",
+74 +     weight_transfer_config=WeightTransferConfig(backend="modelexpress"),
+75 + )
+76 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/training/weight_updates/engines/nccl.md:59:33
+    |
+58  |         master_port=master_port,
+    -         world_size=world_size,   # broadcasting trainer ranks + all inference workers
+    -         rank=0,                  # this trainer rank; rank 0 is the sender
+59  +         world_size=world_size,  # broadcasting trainer ranks + all inference workers
+60  +         rank=0,  # this trainer rank; rank 0 is the sender
+61  |         packed=True,
+62  |     ),
+    -     client=HTTPVLLMWeightSyncClient("http://localhost:8000"),  # or RayVLLMWeightSyncClient(llm)
+63  +     client=HTTPVLLMWeightSyncClient(
+64  +         "http://localhost:8000"
+65  +     ),  # or RayVLLMWeightSyncClient(llm)
+66  |     source=ModuleSource(model),
+67  | )
+68  |
+    - engine.send_weights()   # once per sync
+69  + engine.send_weights()  # once per sync
+70  | ```
+--------------------------------------------------------------------------------
+296 |         name="model.layers.0.mlp.down_proj.weight",
+    -         indices=flat_indices,           # int32, 1-D
+    -         values=new_values,              # same length as indices
+297 +         indices=flat_indices,  # int32, 1-D
+298 +         values=new_values,  # same length as indices
+299 |         full_shape=tuple(param.shape),  # required when sending via the engine
+    |
+
+unformatted: File would be reformatted
+   --> docs/training/weight_updates/engines/sharded_rdt.md:111:21
+    |
+110 |     init_info=ShardedRDTTrainerInitInfo(
+    -         rank=rank,                                # rank 0 is the sender
+    -         num_consumers=8,                          # inference workers, fleet-wide
+    -         trainer_actor_namespace="my_namespace",   # must be visible to the workers
+    -         staging_device="gpu",                     # "gpu" or "host"
+    -         stages_in_flight=1,                       # concurrent stage streams
+111 +         rank=rank,  # rank 0 is the sender
+112 +         num_consumers=8,  # inference workers, fleet-wide
+113 +         trainer_actor_namespace="my_namespace",  # must be visible to the workers
+114 +         staging_device="gpu",  # "gpu" or "host"
+115 +         stages_in_flight=1,  # concurrent stage streams
+116 |     ),
+--------------------------------------------------------------------------------
+120 |
+    - engine.send_weights()   # once per sync, on every trainer rank
+121 + engine.send_weights()  # once per sync, on every trainer rank
+122 | ```
+    |
+
+unformatted: File would be reformatted
+  --> docs/training/weight_updates/engines/sparse_disk.md:40:46
+   |
+39 |     SparseDiskTrainerInitInfo(
+   -         patch_dir="/shared/run-42/patches",   # every inference host reads this path
+40 +         patch_dir="/shared/run-42/patches",  # every inference host reads this path
+41 |         rank=0,
+42 |     ),
+43 |     client=HTTPVLLMWeightSyncClient("http://localhost:8000"),
+44 | )
+   - engine.send_weights()     # once, before serving: builds the host copies
+45 + engine.send_weights()  # once, before serving: builds the host copies
+46 |
+   - engine.publish(patches)   # while the engine serves
+   - engine.send_weights()     # between /pause and /resume: apply the version and reload
+47 + engine.publish(patches)  # while the engine serves
+48 + engine.send_weights()  # between /pause and /resume: apply the version and reload
+49 | ```
+   |
+
+unformatted: File would be reformatted
+   --> docs/training/weight_updates/layerwise.md:123:53
+    |
+122 | from vllm import LLM
+    - from vllm.model_executor.model_loader.reload import initialize_layerwise_reload, finalize_layerwise_processing
+123 + from vllm.model_executor.model_loader.reload import (
+124 +     initialize_layerwise_reload,
+125 +     finalize_layerwise_processing,
+126 + )
+127 |
+    |
+
+unformatted: File would be reformatted
+  --> docs/training/weight_updates/weight_checker.md:59:53
+   |
+58 | client.finish_weight_update = partial(client.finish_weight_update, baseline=baseline)
+   - trainer = WeightTransferTrainerFactory.trainer_init(init_info, client=client, source=source)
+59 + trainer = WeightTransferTrainerFactory.trainer_init(
+60 +     init_info, client=client, source=source
+61 + )
+62 | trainer.send_weights()
+   |
+
+unformatted: File would be reformatted
+   --> docs/usage/troubleshooting.md:114:12
+    |
+113 | ``` python
+    - __import__('fpdb').ForkedPdb().set_trace()
+114 + __import__("fpdb").ForkedPdb().set_trace()
+115 | ```
+--------------------------------------------------------------------------------
+121 | import os
+122 +
+123 | os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
+--------------------------------------------------------------------------------
+147 |     import torch.distributed as dist
+148 +
+149 |     dist.init_process_group(backend="nccl")
+150 |     local_rank = dist.get_rank() % torch.accelerator.device_count()
+151 |     torch.accelerator.set_device_index(local_rank)
+    -     data = torch.FloatTensor([1,] * 128).to("cuda")
+152 +     data = torch.FloatTensor(
+153 +         [
+154 +             1,
+155 +         ]
+156 +         * 128
+157 +     ).to("cuda")
+158 |     dist.all_reduce(data, op=dist.ReduceOp.SUM)
+--------------------------------------------------------------------------------
+167 |     gloo_group = dist.new_group(ranks=list(range(world_size)), backend="gloo")
+    -     cpu_data = torch.FloatTensor([1,] * 128)
+168 +     cpu_data = torch.FloatTensor(
+169 +         [
+170 +             1,
+171 +         ]
+172 +         * 128
+173 +     )
+174 |     dist.all_reduce(cpu_data, op=dist.ReduceOp.SUM, group=gloo_group)
+--------------------------------------------------------------------------------
+292 | ```python
+    - if __name__ == '__main__':
+293 + if __name__ == "__main__":
+294 |     import vllm
+--------------------------------------------------------------------------------
+307 |
+308 +
+309 |     @torch.compile
+--------------------------------------------------------------------------------
+316 |
+317 +
+318 |     x = torch.randn(4, 4).cuda()
+    |
+
+unformatted: File would be reformatted
+   --> examples/features/openai_batch/README.md:153:1
+    |
+152 |
+153 +
+154 | def generate_presigned_url(s3_client, client_method, method_parameters, expires_in):
+    |
+
+unformatted: File would be reformatted
+   --> vllm/models/kimi_k3/amd/ops/third_party/kda/chunk.py:100:37
+    |
+99  |
+    -     desc_A = make_tensor_descriptor(A + (bos * H + i_h) * BT, [T, BT], [H * BT, 1], [BT, BT])
+100 +     desc_A = make_tensor_descriptor(
+101 +         A + (bos * H + i_h) * BT, [T, BT], [H * BT, 1], [BT, BT]
+102 +     )
+103 |     b_A = desc_A.load([i_t * BT, 0])
+104 |
+    -     desc_v = make_tensor_descriptor(v + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV])
+    -     desc_u = make_tensor_descriptor(u + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV])
+105 +     desc_v = make_tensor_descriptor(
+106 +         v + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV]
+107 +     )
+108 +     desc_u = make_tensor_descriptor(
+109 +         u + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV]
+110 +     )
+111 |     for i_v in range(tl.cdiv(V, BV)):
+--------------------------------------------------------------------------------
+116 |
+    -     desc_w = make_tensor_descriptor(w + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+    -     desc_k = make_tensor_descriptor(k + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+    -     desc_gk = make_tensor_descriptor(gk + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+117 +     desc_w = make_tensor_descriptor(
+118 +         w + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+119 +     )
+120 +     desc_k = make_tensor_descriptor(
+121 +         k + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+122 +     )
+123 +     desc_gk = make_tensor_descriptor(
+124 +         gk + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+125 +     )
+126 |     for i_k in range(tl.cdiv(K, BK)):
+--------------------------------------------------------------------------------
+132 |         if STORE_QG:
+    -             desc_q = make_tensor_descriptor(q + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+    -             desc_qg = make_tensor_descriptor(qg + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+133 +             desc_q = make_tensor_descriptor(
+134 +                 q + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+135 +             )
+136 +             desc_qg = make_tensor_descriptor(
+137 +                 qg + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+138 +             )
+139 |             b_q = desc_q.load([i_t * BT, i_k * BK])
+--------------------------------------------------------------------------------
+151 |
+    -             desc_kg = make_tensor_descriptor(kg + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+152 +             desc_kg = make_tensor_descriptor(
+153 +                 kg + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+154 +             )
+155 |             desc_kg.store([i_t * BT, i_k * BK], b_kg.to(desc_kg.dtype))
+--------------------------------------------------------------------------------
+260 |     b_o = tl.zeros([BT, BV], dtype=tl.float32)
+    -     desc_q = make_tensor_descriptor(q + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+    -     desc_g = make_tensor_descriptor(g + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK])
+    -     desc_h = make_tensor_descriptor(h + (i_tg * H + i_h) * K * V, [V, K], [K, 1], [BV, BK])
+261 +     desc_q = make_tensor_descriptor(
+262 +         q + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+263 +     )
+264 +     desc_g = make_tensor_descriptor(
+265 +         g + (bos * H + i_h) * K, [T, K], [H * K, 1], [BT, BK]
+266 +     )
+267 +     desc_h = make_tensor_descriptor(
+268 +         h + (i_tg * H + i_h) * K * V, [V, K], [K, 1], [BV, BK]
+269 +     )
+270 |     for i_k in range(tl.cdiv(K, BK)):
+--------------------------------------------------------------------------------
+282 |             b_o += tl.dot(b_qg, tl.trans(b_h).to(b_qg.dtype))
+    -     desc_v = make_tensor_descriptor(v + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV])
+    -     desc_o = make_tensor_descriptor(o + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV])
+    -     desc_A = make_tensor_descriptor(A + (bos * H + i_h) * BT, [T, BT], [H * BT, 1], [BT, BT])
+283 +     desc_v = make_tensor_descriptor(
+284 +         v + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV]
+285 +     )
+286 +     desc_o = make_tensor_descriptor(
+287 +         o + (bos * H + i_h) * V, [T, V], [H * V, 1], [BT, BV]
+288 +     )
+289 +     desc_A = make_tensor_descriptor(
+290 +         A + (bos * H + i_h) * BT, [T, BT], [H * BT, 1], [BT, BT]
+291 +     )
+292 |     # [BT, BV]
+--------------------------------------------------------------------------------
+419 |
+    -     desc_s = make_tensor_descriptor(s + (bos * H + i_h) * S, [T, S], [H * S, 1], [BT, BS])
+    -     desc_o = make_tensor_descriptor(o + (bos * H + i_h) * S, [T, S], [H * S, 1], [BT, BS])
+420 +     desc_s = make_tensor_descriptor(
+421 +         s + (bos * H + i_h) * S, [T, S], [H * S, 1], [BT, BS]
+422 +     )
+423 +     desc_o = make_tensor_descriptor(
+424 +         o + (bos * H + i_h) * S, [T, S], [H * S, 1], [BT, BS]
+425 +     )
+426 |
+--------------------------------------------------------------------------------
+797 |
+    -     desc_g = make_tensor_descriptor(g + i_h * D, [T, D], [stride_row, stride_col], [BT, BD])
+    -     desc_y = make_tensor_descriptor(y + i_h * D, [T, D], [stride_row, stride_col], [BT, BD])
+798 +     desc_g = make_tensor_descriptor(
+799 +         g + i_h * D, [T, D], [stride_row, stride_col], [BT, BD]
+800 +     )
+801 +     desc_y = make_tensor_descriptor(
+802 +         y + i_h * D, [T, D], [stride_row, stride_col], [BT, BD]
+803 +     )
+804 |
+    |
+
+unformatted: File would be reformatted
+   --> vllm/models/kimi_k3/amd/ops/third_party/kda/chunk_intra.py:218:89
+    |
+217 |
+    -         b_b1 = tl.load(p_beta + (i_tc1 + o_bc) * HV, mask=i_tc1 + o_bc < T, other=0).to(tl.float32)
+218 +         b_b1 = tl.load(p_beta + (i_tc1 + o_bc) * HV, mask=i_tc1 + o_bc < T, other=0).to(
+219 +             tl.float32
+220 +         )
+221 |         b_Akk10 = b_Akk10 * b_b1[:, None]
+--------------------------------------------------------------------------------
+225 |
+    -         b_b2 = tl.load(p_beta + (i_tc2 + o_bc) * HV, mask=i_tc2 + o_bc < T, other=0).to(tl.float32)
+226 +         b_b2 = tl.load(p_beta + (i_tc2 + o_bc) * HV, mask=i_tc2 + o_bc < T, other=0).to(
+227 +             tl.float32
+228 +         )
+229 |         b_Akk20 = b_Akk20 * b_b2[:, None]
+--------------------------------------------------------------------------------
+235 |
+    -         b_b3 = tl.load(p_beta + (i_tc3 + o_bc) * HV, mask=i_tc3 + o_bc < T, other=0).to(tl.float32)
+236 +         b_b3 = tl.load(p_beta + (i_tc3 + o_bc) * HV, mask=i_tc3 + o_bc < T, other=0).to(
+237 +             tl.float32
+238 +         )
+239 |         b_Akk30 = b_Akk30 * b_b3[:, None]
+    |
+
+unformatted: File would be reformatted
+  --> vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py:47:37
+   |
+46 |     do_not_specialize=["T"],
+   -     do_not_specialize_on_alignment=["cu_seqlens", "chunk_offsets", "checkpoint_offsets"],
+47 +     do_not_specialize_on_alignment=[
+48 +         "cu_seqlens",
+49 +         "chunk_offsets",
+50 +         "checkpoint_offsets",
+51 +     ],
+52 | )
+   |
+
+unformatted: File would be reformatted
+   --> vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py:91:81
+    |
+90  |         q_offsets = offs_t[:, None] * stride_x_tok + i_h * K + offs_k[None, :]
+    -         q_f32 = tl.load(mixed_qkv_ptr + q_offsets, mask=mask_qk_2d, other=0).to(tl.float32)
+91  +         q_f32 = tl.load(mixed_qkv_ptr + q_offsets, mask=mask_qk_2d, other=0).to(
+92  +             tl.float32
+93  +         )
+94  |
+95  |         # Load K features: mixed_qkv[t, HK + i_h*K + k]
+96  |         k_offsets = offs_t[:, None] * stride_x_tok + HK + i_h * K + offs_k[None, :]
+    -         k_f32 = tl.load(mixed_qkv_ptr + k_offsets, mask=mask_qk_2d, other=0).to(tl.float32)
+97  +         k_f32 = tl.load(mixed_qkv_ptr + k_offsets, mask=mask_qk_2d, other=0).to(
+98  +             tl.float32
+99  +         )
+100 |
+    |
+
+83 files would be reformatted, 7072 files already formatted

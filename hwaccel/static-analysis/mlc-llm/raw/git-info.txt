@@ -1,0 +1,7 @@
+project: mlc-llm
+repo_dir: /mnt/f/git-repos/mlc-llm
+head: ca6274826acda36fc87c9f40218a8819318ff6bb
+branch: main
+remote: https://github.com/mlc-ai/mlc-llm.git
+last_commit: ca6274826acda36fc87c9f40218a8819318ff6bb | Julian Ng-Thow-Hing | Sat Nov 21 06:36:49 2026 -0500 | [Conversation] Match Gemma 4 large text chat templates (#3605)
+checked_date: 2026-12-09

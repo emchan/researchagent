@@ -1,0 +1,86 @@
+{
+ "project": "sageattention",
+ "repo_dir": "/mnt/f/git-repos/sageattention",
+ "head": "cd00653e84f8ad2e456c71d8ce1a915b13a960f3",
+ "by_ext": {
+  "(none)": {
+   "files": 3,
+   "bytes": 11615
+  },
+  ".cpp": {
+   "files": 4,
+   "bytes": 6087
+  },
+  ".cu": {
+   "files": 12,
+   "bytes": 218542
+  },
+  ".cuh": {
+   "files": 10,
+   "bytes": 140261
+  },
+  ".gif": {
+   "files": 4,
+   "bytes": 16072381
+  },
+  ".h": {
+   "files": 20,
+   "bytes": 170088
+  },
+  ".in": {
+   "files": 1,
+   "bytes": 217
+  },
+  ".md": {
+   "files": 4,
+   "bytes": 19951
+  },
+  ".png": {
+   "files": 41,
+   "bytes": 40529469
+  },
+  ".py": {
+   "files": 39,
+   "bytes": 213247
+  },
+  ".sh": {
+   "files": 1,
+   "bytes": 1651
+  },
+  ".toml": {
+   "files": 1,
+   "bytes": 140
+  },
+  ".txt": {
+   "files": 1,
+   "bytes": 7311
+  },
+  ".yml": {
+   "files": 1,
+   "bytes": 977
+  }
+ },
+ "total_files": 142,
+ "total_bytes": 57391937,
+ "big_files": [
+  "assets/2.png",
+  "assets/22.png",
+  "assets/23.png",
+  "assets/cogvideox1.5_fa2_example.gif",
+  "assets/cogvideox1.5_fa3_example.gif",
+  "assets/cogvideox1.5_fa3fp8_example.gif",
+  "assets/cogvideox1.5_sage_example.gif",
+  "assets/mochi_example.png",
+  "assets/sage3_result.png"
+ ],
+ "top_dirs": {
+  "assets": 33,
+  "csrc": 29,
+  "example": 26,
+  "sageattention3_blackwell": 23,
+  "sageattention": 15,
+  "bench": 9,
+  "(root)": 6,
+  ".github": 1
+ }
+}

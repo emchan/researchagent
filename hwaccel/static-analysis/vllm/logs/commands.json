@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 10.9,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 11.9,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 4.2,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 5.2,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 202.5,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 253.6,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 6.3,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=885"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=8 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/vllm .agents/skills/kernel-microbenchmark/benchmarks/cupti_microbenchmark.py .agents/skills/kernel-microbenchmark/benchmarks/graph_replay_benchmark.py .agents/skills/kernel-microbenchmark/benchmarks/multi_gpu_gemm_rs.py .agents/skills/transformers-upgrade/scripts/diff_dumps.py .agents/skills/transformers-upgrade/scripts/dump_configs.py .agents/skills/transformers-upgrade/scripts/dump_model.py .agents/skills/transformers-upgrade/scripts/find_upstreamed.py .buildkite/check-torch-abi.py .buildkite/check-wheel-size.py .buildkite/lm-eval-harness/conftest.py .buildkite/lm-eval-harness/test_lm_eval_correctness.py .buildkite/performance-benchmarks/scripts/compare-json-results.py .buildkite/performance-benchmarks/scripts/convert-results-json-to-markdown.py .buildkite/scripts/check-hybrid-test-deps.py .buildkite/scripts/ci-otel/ci_gpu.py .buildkite/scripts/ci-otel/ci_otel.py .buildkite/scripts/ci-otel/tests/test_ci_otel.py .buildkite/scripts/crcr_report.py .buildkite/scripts/detect-manylinux-tag.py .buildkite/scripts/generate-nightly-index.py .buildkite/scripts/hardware_ci/amd_ci_fast_exit.py .buildkite/scripts/rocm/select_aiter_nightly_wheel.py .github/workflows/scripts/run_ci_command.py .github/workflows/scripts/test_run_ci_command.py benchmarks/__init__.py benchmarks/attention_benchmarks/__init__.py benchmarks/attention_benchmarks/batch_spec.py benchmarks/attention_benchmarks/benchmark.py benchmarks/attention_benchmarks/common.py benchmarks/attention_benchmarks/mla_runner.py benchmarks/attention_benchmarks/runner.py benchmarks/backend_request_func.py benchmarks/benchmark_batch_invariance.py benchmarks/benchmark_block_pool.py benchmarks/benchmark_hash.py benchmarks/benchmark_hidden_state_extraction.py benchmarks/benchmark_latency.py benchmarks/benchmark_long_document_qa_throughput.py benchmarks/benchmark_pin_memory.py benchmarks/benchmark_prefix_block_hash.py benchmarks/benchmark_prefix_caching.py benchmarks/benchmark_prioritization.py benchmarks/benchmark_serving.py benchmarks/benchmark_serving_structured_output.py benchmarks/benchmark_throughput.py benchmarks/benchmark_topk_topp.py benchmarks/benchmark_utils.py benchmarks/fused_kernels/layernorm_rms_benchmarks.py benchmarks/fused_kernels/merge_attn_states_benchmarks.py benchmarks/fused_kernels/silu_mul_block_quant_benchmark.py benchmarks/kernels/__init__.py benchmarks/kernels/bench_concat_mla_q.py benchmarks/kernels/bench_cp_gather_fp8.py benchmarks/kernels/bench_cpu_sampling.py benchmarks/kernels/benchmark_2d_silu_mul_fp8_quant.py benchmarks/kernels/benchmark_activation.py benchmarks/kernels/benchmark_batched_moe.py benchmarks/kernels/benchmark_block_fp8_gemm.py benchmarks/kernels/benchmark_copy_mamba_state_block.py benchmarks/kernels/benchmark_cp_gather.py benchmarks/kernels/benchmark_cutlass_moe_fp8.py benchmarks/kernels/benchmark_cutlass_moe_nvfp4.py benchmarks/kernels/benchmark_device_communicators.py benchmarks/kernels/benchmark_dsv41_mega_attn.py benchmarks/kernels/benchmark_flydsl_moe_w4a16.py benchmarks/kernels/benchmark_fp8_gemm.py benchmarks/kernels/benchmark_fused_collective.py benchmarks/kernels/benchmark_fused_moe_lora_one_shot.py benchmarks/kernels/benchmark_fused_q_cutedsl.py benchmarks/kernels/benchmark_fused_topk.py benchmarks/kernels/benchmark_gdn_chunk.py benchmarks/kernels/benchmark_gelu_and_mul_sparse.py benchmarks/kernels/benchmark_gemm_rs_ar.py benchmarks/kernels/benchmark_glm5next_kda_prefill_conv.py benchmarks/kernels/benchmark_grouped_gemm_cutlass.py benchmarks/kernels/benchmark_hisparse_gather.py benchmarks/kernels/benchmark_host_buffer_kv_copy.py benchmarks/kernels/benchmark_hy_v4_ihc.py benchmarks/kernels/benchmark_inkling_qkvr_prep.py benchmarks/kernels/benchmark_int8_gemm.py benchmarks/kernels/benchmark_k3_cutedsl_residual.py benchmarks/kernels/benchmark_kimi_k3_amd_fp8_fusions.py benchmarks/kernels/benchmark_kimi_k3_attn_res.py benchmarks/kernels/benchmark_kimi_k3_kda_decode.py benchmarks/kernels/benchmark_kimi_k3_kda_projection.py benchmarks/kernels/benchmark_kimi_k3_latent_moe_tail.py benchmarks/kernels/benchmark_kimi_k3_sp_collectives.py benchmarks/kernels/benchmark_layernorm.py benchmarks/kernels/benchmark_lora.py benchmarks/kernels/benchmark_machete.py benchmarks/kernels/benchmark_marlin.py benchmarks/kernels/benchmark_mhc_flashinfer_mega.py benchmarks/kernels/benchmark_mhc_seam_rocm.py benchmarks/kernels/benchmark_mla_k_concat.py benchmarks/kernels/benchmark_moe.py benchmarks/kernels/benchmark_moe_align_block_size.py benchmarks/kernels/benchmark_moe_defaults.py benchmarks/kernels/benchmark_moe_permute_unpermute.py benchmarks/kernels/benchmark_mrope.py benchmarks/kernels/benchmark_multimem_reduce_scatter.py benchmarks/kernels/benchmark_muse_spark_qknorm_rope_kv_insert.py benchmarks/kernels/benchmark_mxfp4_experts_activation_quant.py benchmarks/kernels/benchmark_mxfp8_tp4.py benchmarks/kernels/benchmark_nvfp4_gemm.py benchmarks/kernels/benchmark_nvfp4_quant.py benchmarks/kernels/benchmark_paged_attention.py benchmarks/kernels/benchmark_per_token_group_quant.py benchmarks/kernels/benchmark_per_token_quant_fp8.py benchmarks/kernels/benchmark_persistent_topk.py benchmarks/kernels/benchmark_quant.py benchmarks/kernels/benchmark_rdna_hybrid_w4a16_gemm.py benchmarks/kernels/benchmark_relu_squared.py benchmarks/kernels/benchmark_reshape_and_cache.py benchmarks/kernels/benchmark_reshape_and_cache_flash.py benchmarks/kernels/benchmark_rocm_gqa_verify.py benchmarks/kernels/benchmark_rope.py benchmarks/kernels/benchmark_router_gemm.py setup.py tests/__init__.py vllm/__init__.py",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 0.2,
+  "status": "exit=2"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/vllm vllm/__init__.py setup.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/vllm",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 0.2,
+  "status": "exit=2"
+ }
+]

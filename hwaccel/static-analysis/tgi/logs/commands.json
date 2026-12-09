@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 2.8,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.4,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 0.3,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 0.4,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 9.0,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 15.8,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 2.2,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=52"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=2 failed=2 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/tgi backends/gaudi/server/text_generation_server/__init__.py backends/gaudi/server/text_generation_server/adapters/__init__.py backends/gaudi/server/text_generation_server/adapters/config.py backends/gaudi/server/text_generation_server/adapters/lora.py backends/gaudi/server/text_generation_server/adapters/weights.py backends/gaudi/server/text_generation_server/cache.py backends/gaudi/server/text_generation_server/cli.py backends/gaudi/server/text_generation_server/interceptor.py backends/gaudi/server/text_generation_server/layers/__init__.py backends/gaudi/server/text_generation_server/layers/attention/__init__.py backends/gaudi/server/text_generation_server/layers/attention/common.py backends/gaudi/server/text_generation_server/layers/attention/hpu.py backends/gaudi/server/text_generation_server/layers/attention/kv_cache.py backends/gaudi/server/text_generation_server/layers/awq/conversion_utils.py backends/gaudi/server/text_generation_server/layers/awq/quantize/__init__.py backends/gaudi/server/text_generation_server/layers/awq/quantize/hpu.py backends/gaudi/server/text_generation_server/layers/bnb.py backends/gaudi/server/text_generation_server/layers/compressed_tensors/__init__.py backends/gaudi/server/text_generation_server/layers/compressed_tensors/loader.py backends/gaudi/server/text_generation_server/layers/compressed_tensors/w8an_fp.py backends/gaudi/server/text_generation_server/layers/conv.py backends/gaudi/server/text_generation_server/layers/exl2.py backends/gaudi/server/text_generation_server/layers/fp8.py backends/gaudi/server/text_generation_server/layers/gptq/__init__.py backends/gaudi/server/text_generation_server/layers/gptq/hpu.py backends/gaudi/server/text_generation_server/layers/gptq/quantize.py backends/gaudi/server/text_generation_server/layers/gptq/utils.py backends/gaudi/server/text_generation_server/layers/layernorm.py backends/gaudi/server/text_generation_server/layers/linear.py backends/gaudi/server/text_generation_server/layers/lora.py backends/gaudi/server/text_generation_server/layers/medusa.py backends/gaudi/server/text_generation_server/layers/mlp.py backends/gaudi/server/text_generation_server/layers/moe/__init__.py backends/gaudi/server/text_generation_server/layers/moe/fp8.py backends/gaudi/server/text_generation_server/layers/moe/fused_moe.py backends/gaudi/server/text_generation_server/layers/moe/unquantized.py backends/gaudi/server/text_generation_server/layers/rotary.py backends/gaudi/server/text_generation_server/layers/speculative.py backends/gaudi/server/text_generation_server/layers/tensor_parallel.py backends/gaudi/server/text_generation_server/models/__init__.py backends/gaudi/server/text_generation_server/models/custom_modeling/__init__.py backends/gaudi/server/text_generation_server/models/custom_modeling/bloom_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/clip.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_cohere_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_dbrx_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_deepseek_v2_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_deepseek_v3_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gemma2_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gemma3_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gemma_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gpt2_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_gptj_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_llama4_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_llama_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_llava_next.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_mistral_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_mixtral_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_mllama.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_neox_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_pali_gemma_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_phi_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_phi_moe_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_qwen2_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_qwen3_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_qwen3_moe_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_rw_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_santacoder_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/flash_starcoder2_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/idefics2.py backends/gaudi/server/text_generation_server/models/custom_modeling/idefics3.py backends/gaudi/server/text_generation_server/models/custom_modeling/mamba_modeling.py backends/gaudi/server/text_generation_server/models/custom_modeling/qwen2_5_vl.py backends/gaudi/server/text_generation_server/models/custom_modeling/qwen2_vl.py backends/gaudi/server/text_generation_server/models/custom_modeling/siglip.py backends/gaudi/server/text_generation_server/models/custom_modeling/vlm.py backends/gaudi/server/text_generation_server/models/flash_causal_lm.py backends/gaudi/server/text_generation_server/models/flash_vlm_causal_lm.py backends/gaudi/server/text_generation_server/models/globals.py backends/gaudi/server/text_generation_server/models/mllama_causal_lm.py backends/gaudi/server/text_generation_server/models/model.py backends/gaudi/server/text_generation_server/models/seq2seq_lm.py backends/gaudi/server/text_generation_server/models/types.py backends/gaudi/server/text_generation_server/server.py backends/gaudi/server/text_generation_server/tracing.py backends/gaudi/server/text_generation_server/utils/__init__.py backends/gaudi/server/text_generation_server/utils/adapter.py backends/gaudi/server/text_generation_server/utils/chunks.py backends/gaudi/server/text_generation_server/utils/convert.py backends/gaudi/server/text_generation_server/utils/debug.py backends/gaudi/server/text_generation_server/utils/dist.py backends/gaudi/server/text_generation_server/utils/hub.py backends/gaudi/server/text_generation_server/utils/import_utils.py backends/gaudi/server/text_generation_server/utils/kernels.py backends/gaudi/server/text_generation_server/utils/log.py backends/gaudi/server/text_generation_server/utils/logits_process.py backends/gaudi/server/text_generation_server/utils/merges/strategies.py backends/gaudi/server/text_generation_server/utils/merges/utils.py backends/gaudi/server/text_generation_server/utils/peft.py backends/gaudi/server/text_generation_server/utils/prefill_chunking.py backends/gaudi/server/text_generation_server/utils/quantization.py backends/gaudi/server/text_generation_server/utils/segments.py backends/gaudi/server/text_generation_server/utils/sgmv.py backends/gaudi/server/text_generation_server/utils/speculate.py backends/gaudi/server/text_generation_server/utils/tokens.py backends/gaudi/server/text_generation_server/utils/version.py backends/gaudi/server/text_generation_server/utils/watermark.py backends/gaudi/server/text_generation_server/utils/weights.py backends/neuron/server/text_generation_server/cli.py backends/neuron/server/text_generation_server/generator.py backends/neuron/server/text_generation_server/interceptor.py backends/neuron/server/text_generation_server/model.py backends/neuron/server/text_generation_server/server.py backends/neuron/server/text_generation_server/tgi_env.py backends/neuron/tests/conftest.py backends/neuron/tests/fixtures/model.py backends/neuron/tests/prune_test_models.py backends/neuron/tests/server/helpers.py backends/neuron/tests/server/test_cached_model.py server/text_generation_server/__init__.py update_doc.py",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 0.5,
+  "status": "exit=2"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/tgi server/text_generation_server/__init__.py update_doc.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/tgi",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 4.7,
+  "status": "exit=1"
+ }
+]

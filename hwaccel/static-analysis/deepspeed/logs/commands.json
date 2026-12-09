@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.0,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 2.0,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 1.5,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.8,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 1.6,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 39.1,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 46.4,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 1.9,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=217"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=0 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/deepspeed accelerator/__init__.py accelerator/abstract_accelerator.py accelerator/cpu_accelerator.py accelerator/cuda_accelerator.py accelerator/hpu_accelerator.py accelerator/klxpu_accelerator.py accelerator/mlu_accelerator.py accelerator/mps_accelerator.py accelerator/npu_accelerator.py accelerator/real_accelerator.py accelerator/sdaa_accelerator.py accelerator/supa_accelerator.py accelerator/xpu_accelerator.py ci/__init__.py ci/accelerate.py ci/check_paths.py ci/classify_multirank_exit.py ci/install_accelerate.py ci/test_classify_multirank_exit.py ci/test_install_accelerate.py ci/test_tests_fetcher.py ci/test_torch_latest.py ci/tests_fetcher.py ci/torch_latest.py deepspeed/__init__.py deepspeed/autotuning/__init__.py deepspeed/autotuning/autotuner.py deepspeed/autotuning/config.py deepspeed/autotuning/constants.py deepspeed/autotuning/scheduler.py deepspeed/autotuning/tuner/__init__.py deepspeed/autotuning/tuner/base_tuner.py deepspeed/autotuning/tuner/cost_model.py deepspeed/autotuning/tuner/index_based_tuner.py deepspeed/autotuning/tuner/model_based_tuner.py deepspeed/autotuning/tuner/utils.py deepspeed/autotuning/utils.py deepspeed/checkpoint/__init__.py deepspeed/checkpoint/affine.py deepspeed/checkpoint/affine_geometry.py deepspeed/checkpoint/affine_replica_policy.py deepspeed/checkpoint/affine_transfer.py deepspeed/checkpoint/affine_transfer_analysis.py deepspeed/checkpoint/affine_transfer_calibration.py deepspeed/checkpoint/affine_transfer_cost.py deepspeed/checkpoint/affine_transfer_executor.py deepspeed/checkpoint/autoep_affine.py deepspeed/checkpoint/autoep_universal.py deepspeed/checkpoint/autoep_zero3_metadata.py deepspeed/checkpoint/constants.py deepspeed/checkpoint/deepspeed_checkpoint.py deepspeed/checkpoint/ds_to_universal.py deepspeed/checkpoint/reshape_3d_utils.py deepspeed/checkpoint/reshape_meg_2d.py deepspeed/checkpoint/reshape_utils.py deepspeed/checkpoint/universal_checkpoint.py deepspeed/checkpoint/utils.py deepspeed/checkpoint/zero_affine.py deepspeed/checkpoint/zero_checkpoint.py deepspeed/comm/__init__.py deepspeed/comm/backend.py deepspeed/comm/ccl.py deepspeed/comm/comm.py deepspeed/comm/config.py deepspeed/comm/constants.py deepspeed/comm/custom_collective.py deepspeed/comm/mori.py deepspeed/comm/pg_utils.py deepspeed/comm/reduce_op.py deepspeed/comm/torch.py deepspeed/comm/utils.py deepspeed/compat.py deepspeed/compile/__init__.py deepspeed/compile/backend.py deepspeed/compile/config.py deepspeed/compile/constants.py deepspeed/compile/custom_ops/__init__.py deepspeed/compile/custom_ops/all_to_all.py deepspeed/compile/custom_ops/sp_compat.py deepspeed/compile/custom_ops/sp_dp_registry.py deepspeed/compile/custom_ops/tp_collectives.py deepspeed/compile/fx.py deepspeed/compile/graph_param.py deepspeed/compile/inductor.py deepspeed/compile/init_sp.py deepspeed/compile/init_tp.py deepspeed/compile/init_z1_and_2.py deepspeed/compile/init_z3.py deepspeed/compile/input_storage.py deepspeed/compile/list_schedule.py deepspeed/compile/partitioner.py deepspeed/compile/passes/__init__.py deepspeed/compile/passes/contract.py deepspeed/compile/passes/long_context_checkpointing.py deepspeed/compile/passes/offload_activation.py deepspeed/compile/passes/offload_adam_states.py deepspeed/compile/passes/offload_parameters.py deepspeed/compile/passes/prefetch.py deepspeed/compile/passes/selective_gather.py deepspeed/compile/passes/sp_compile.py deepspeed/compile/passes/tp_compile.py deepspeed/compile/passes/zero3_compile.py deepspeed/compile/passes/zero_1_and_2_compile.py deepspeed/compile/patch_compiled_func.py deepspeed/compile/patch_fake_tensor.py deepspeed/compile/profilers/__init__.py deepspeed/compile/profilers/comm_profile.py deepspeed/compile/profilers/graph_profile.py deepspeed/compile/util.py deepspeed/compile/z3_eager_fallback.py deepspeed/compression/__init__.py deepspeed/compression/helper.py deepspeed/constants.py deepspeed/datastates/__init__.py deepspeed/datastates/config.py deepspeed/env_report.py deepspeed/git_version_info.py deepspeed/inference/__init__.py deepspeed/inference/config.py setup.py",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 10.1,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/deepspeed deepspeed/__init__.py setup.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/deepspeed",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 7.9,
+  "status": "exit=1"
+ }
+]

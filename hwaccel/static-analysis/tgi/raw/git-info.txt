@@ -1,0 +1,7 @@
+project: tgi
+repo_dir: /mnt/f/git-repos/tgi
+head: b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed
+branch: main
+remote: https://github.com/huggingface/text-generation-inference
+last_commit: b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed | Fahad Alghanim | Sat Mar 21 04:34:22 2026 -0700 | docs: add AWS (EC2/SageMaker) deployment + benchmarking guide (#3352)
+checked_date: 2026-12-09

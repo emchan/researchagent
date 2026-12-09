@@ -1,0 +1,275 @@
+[
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 40,
+      "row": 737
+    },
+    "filename": "/mnt/f/git-repos/vllm/docs/mkdocs/gen_files/generate_quantization_tables.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 736
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 736,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 55,
+      "row": 437
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/distributed/device_communicators/pynccl_wrapper.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 432
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 432,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 67,
+      "row": 964
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/model_executor/layers/quantization/quark/quark_moe.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 963
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 963,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 55,
+      "row": 1470
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/model_executor/models/qwen2_5_omni_thinker.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1468
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 1468,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 55,
+      "row": 2406
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/model_executor/models/qwen3_omni_moe_thinker.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "            elif modality == \"audio\" and offset not in paired_audio_offsets:\n                audio_len = _get_feature_tensor(\n                    mm_feature, \"audio_feature_lengths\"\n                ).item()\n                yield offset, \"audio\", {\"audio_feature_length\": audio_len}",
+          "end_location": {
+            "column": 79,
+            "row": 2410
+          },
+          "location": {
+            "column": 1,
+            "row": 2405
+          }
+        }
+      ],
+      "message": "Combine `if` statements using `and`"
+    },
+    "location": {
+      "column": 13,
+      "row": 2405
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 2405,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 27,
+      "row": 162
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/models/beam/amd/attention_ops.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "    elif SSMAX and head < Q_HEADS:\n        # (1 + (position + 1) / 2048) ** 0.1\n        p = tl.load(POS + token, token < M, 0).to(tl.float32) + 1\n        scale = libdevice.exp(0.1 * libdevice.log1p(p / 2048.0))\n        y = y * scale[:, None]",
+          "end_location": {
+            "column": 35,
+            "row": 166
+          },
+          "location": {
+            "column": 1,
+            "row": 161
+          }
+        }
+      ],
+      "message": "Combine `if` statements using `and`"
+    },
+    "location": {
+      "column": 5,
+      "row": 161
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 161,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 27,
+      "row": 161
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/models/beam/nvidia/attention_ops.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "    elif SSMAX and head < Q_HEADS:\n        # (1 + (position + 1) / 2048) ** 0.1\n        p = tl.load(POS + token, token < M, 0).to(tl.float32) + 1\n        scale = libdevice.exp(0.1 * libdevice.log1p(p / 2048.0))\n        y = y * scale[:, None]",
+          "end_location": {
+            "column": 35,
+            "row": 165
+          },
+          "location": {
+            "column": 1,
+            "row": 160
+          }
+        }
+      ],
+      "message": "Combine `if` statements using `and`"
+    },
+    "location": {
+      "column": 5,
+      "row": 160
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 160,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 29,
+      "row": 486
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/models/kimi_k3/nvidia/recoverssm/cutedsl/verify.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "            elif valid and tid == 0:\n                cute.arch.mbarrier_wait(state_full.iterator, state_phase)  # qlen 0",
+          "end_location": {
+            "column": 88,
+            "row": 487
+          },
+          "location": {
+            "column": 1,
+            "row": 485
+          }
+        }
+      ],
+      "message": "Combine `if` statements using `and`"
+    },
+    "location": {
+      "column": 13,
+      "row": 485
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 485,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 42,
+      "row": 106
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/tokenizers/mistral.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 105
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 105,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 75,
+      "row": 48
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/transformers_utils/processors/deepseek_ocr.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 47
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 47,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  },
+  {
+    "cell": null,
+    "code": "SIM102",
+    "end_location": {
+      "column": 75,
+      "row": 66
+    },
+    "filename": "/mnt/f/git-repos/vllm/vllm/transformers_utils/processors/internvl.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 65
+    },
+    "message": "Use a single `if` statement instead of nested `if` statements",
+    "name": "collapsible-if",
+    "noqa_row": 65,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/collapsible-if"
+  }
+]

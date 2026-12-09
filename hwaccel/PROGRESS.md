@@ -20,10 +20,30 @@ agentic-ecosystem Ch 9 optimization-targets analysis + `Ch 9 / Optimization-targ
 
 | Task | Output | Status |
 |---|---|---|
-| 13. Backend snippet atlas | `snippets.md` + `docs/snippets.html` + Snippets tab | pending |
-| 14. Fused kernels | `snippets.md` section "Fused kernels" + fused-vs-unfused analysis | pending |
-| 15. Static analysis | `static-analysis/PROJECT/` trees + `docs/static-analysis.md` + `.html` + tab | pending |
-| agentic-ecosystem Ch 9 | optimization-targets analysis + `Ch 9 / Optimization-targets table` in book | pending |
+| 13. Backend snippet atlas | `docs/snippets.md` + Snippets tab | 🔄 subagent running (ses_da44b7d2effecUV2ESp5XCRd7h) |
+| 14. Fused kernels | `docs/snippets.md` "Fused kernels" section | 🔄 same subagent |
+| 15. Static analysis | `static-analysis/PROJECT/` trees + `docs/static-analysis.md` + tab | 🔄 C/C++/Rust half DONE (17 projects, 1,955 rows); Python/JS half running (ses_da44a84cfffeK883UqgqnraVKG) |
+| agentic-ecosystem Ch 9 | optimization-targets analysis + table | ✅ DONE (10-row table + 3 cards; book re-verified 0 errors; committed 561d966, pushed) |
+
+## Static analysis — C/C++/Rust half (done 2026-12-09)
+
+17 projects: llama-cpp, cutlass, sycl-compiler, sycl-tla, directml, nccl, rccl, msccl, deep-gemm,
+cuda-tile, thunderkittens, megakernels, mlx, openvino, pytorch (bounded aten/c10), tensorrt-llm
+(bounded cpp/), linux (DRM/accel classified DRIVER). 1,955 finding rows: high 1,912 (secret-pattern
+matches, values [REDACTED], status "reported (unverified; possible false positive)"), medium 38
+(gcc warnings), info 5 (node --check ESM-in-CJS false positives, reclassified). gcc -fsyntax-only:
+106 files attempted, passes rare (missing CUDA/SYCL/system headers) — recorded as environment-
+limited, not code defects. cargo check (nccl4rust): failed offline (cuda-oxide git dep) — recorded,
+not faked. NOT run (honest): CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs),
+clang-tidy/cppcheck/semgrep/CodeQL/shellcheck (not installed), full-tree compilation. Aggregates:
+`static-analysis/_partial-cc-cpp-rust.md` (2,026 lines), `_all-findings.json`, `_all-summaries.json`,
+`_driver/` scripts. Per-project index.html rendered via `helpers/make_sa_html.py` (25 trees at the
+time of writing; re-run after Python/JS half lands).
+
+Open questions from the C/C++ half: linux clone has pre-existing uncommitted changes (dated
+2026-12-06, before the run — user work, left untouched); secret-scan capped 300/project (raw
+totals kept); nccl4rust needs network/vendored dep for Rust analysis; kernel-device findings
+unverifiable without GPU toolchains.
 
 ## Execution notes
 

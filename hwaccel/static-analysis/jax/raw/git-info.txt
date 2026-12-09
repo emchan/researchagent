@@ -1,0 +1,7 @@
+project: jax
+repo_dir: /mnt/f/git-repos/jax
+head: 64c594abe8fb850dbfe9349607585cc3fd0141fc
+branch: main
+remote: https://github.com/google/jax
+last_commit: 64c594abe8fb850dbfe9349607585cc3fd0141fc | Jake VanderPlas | Mon Nov 30 18:46:41 2026 -0800 | Avoid unnecessary real-to-complex casts in several jax.numpy APIs.
+checked_date: 2026-12-09

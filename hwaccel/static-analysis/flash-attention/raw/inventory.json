@@ -1,0 +1,95 @@
+{
+ "project": "flash-attention",
+ "repo_dir": "/mnt/f/git-repos/flash-attention",
+ "head": "373c36b34670919c3b0a2bcfe1e866aca4b7a4b7",
+ "by_ext": {
+  "(none)": {
+   "files": 10,
+   "bytes": 9432
+  },
+  ".cpp": {
+   "files": 12,
+   "bytes": 430300
+  },
+  ".cu": {
+   "files": 606,
+   "bytes": 374020
+  },
+  ".cuh": {
+   "files": 7,
+   "bytes": 107795
+  },
+  ".def": {
+   "files": 1,
+   "bytes": 160
+  },
+  ".h": {
+   "files": 43,
+   "bytes": 615738
+  },
+  ".hpp": {
+   "files": 12,
+   "bytes": 400183
+  },
+  ".in": {
+   "files": 2,
+   "bytes": 448
+  },
+  ".jpg": {
+   "files": 11,
+   "bytes": 2121169
+  },
+  ".md": {
+   "files": 24,
+   "bytes": 189330
+  },
+  ".pdf": {
+   "files": 2,
+   "bytes": 9370706
+  },
+  ".png": {
+   "files": 4,
+   "bytes": 3637450
+  },
+  ".py": {
+   "files": 266,
+   "bytes": 5988632
+  },
+  ".sh": {
+   "files": 6,
+   "bytes": 5730
+  },
+  ".toml": {
+   "files": 3,
+   "bytes": 2063
+  },
+  ".yaml": {
+   "files": 109,
+   "bytes": 38889
+  },
+  ".yml": {
+   "files": 6,
+   "bytes": 25914
+  }
+ },
+ "total_files": 1124,
+ "total_bytes": 23317959,
+ "big_files": [
+  "assets/fa4_paper.pdf",
+  "assets/flashattention_logo.png"
+ ],
+ "top_dirs": {
+  "hopper": 507,
+  "csrc": 197,
+  "training": 145,
+  "flash_attn": 114,
+  "tests": 81,
+  "assets": 17,
+  "AI": 16,
+  "benchmarks": 13,
+  "(root)": 12,
+  "tools": 11,
+  ".github": 10,
+  "examples": 1
+ }
+}

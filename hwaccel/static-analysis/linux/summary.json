@@ -1,0 +1,68 @@
+{
+ "project": "linux",
+ "head": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+ "checked_date": "2026-12-09",
+ "tracked_files": 97399,
+ "license": "COPYING: The Linux Kernel is provided under:",
+ "findings_total": 331,
+ "findings_by_severity": {
+  "high": 328,
+  "medium": 3
+ },
+ "findings_by_status": {
+  "reported (unverified; environment-limited check)": 31,
+  "reported (unverified; possible false positive; redacted)": 300
+ },
+ "findings_by_tool": {
+  "gcc 13.3.0 -fsyntax-only": 31,
+  "git grep (secret pattern)": 300
+ },
+ "gcc_syntax_samples": {
+  "attempted": 6,
+  "outcomes": {
+   "failed": 2,
+   "pass": 4
+  }
+ },
+ "gcc_fanalyzer_samples": {
+  "attempted": 4,
+  "ran": 4
+ },
+ "node_checked": 0,
+ "python_checked": 0,
+ "cargo": "not-run: no Cargo.toml in this project",
+ "secret_pattern_hits_raw": 1644,
+ "symbol_index_file_counts": {
+  "cuda_kernel_marker(__global__/__device__)": 1,
+  "cuda_kernel_launch(<<<)": 45,
+  "cuda_runtime_api(cudaXxx() calls)": 0,
+  "hip_api(hipXxx() calls)": 0,
+  "sycl(sycl::/nd_range/kernel_handler)": 59,
+  "opencl(clXxx API)": 465,
+  "metal(MTL/MTLCommand)": 273,
+  "vulkan(vkCmd/VkDevice)": 0,
+  "drm_accel(drm/DRM_ACCEL/accel_)": 3150,
+  "triton(@triton.jit/tl.)": 0,
+  "rust_unsafe(unsafe blocks)": 587,
+  "capability_api(make_callgraph CAP_RE subset)": 1082
+ },
+ "ran": [
+  "git grep index",
+  "gcc -fsyntax-only (bounded sample)",
+  "node --check (bounded sample)",
+  "python compile() (bounded sample)",
+  "gcc -fanalyzer (passed-syntax subset)"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "codeql",
+  "shellcheck",
+  "go vet",
+  "miri",
+  "nvcc/hipcc/icx (no GPU toolchains)",
+  "sanitizer builds",
+  "full-tree compilation"
+ ]
+}

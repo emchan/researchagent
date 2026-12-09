@@ -1,0 +1,7 @@
+project: diffusers
+repo_dir: /mnt/f/git-repos/diffusers
+head: 04b62f96b5654d5410ffd243da81e6ea3965b757
+branch: main
+remote: https://github.com/huggingface/diffusers
+last_commit: 04b62f96b5654d5410ffd243da81e6ea3965b757 | Dhruv Nair | Tue Dec 1 09:16:22 2026 +0530 | [CI] Fix hub attention backend test failures (#15438)
+checked_date: 2026-12-09

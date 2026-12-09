@@ -1,0 +1,35 @@
+== llama-cpp head=713fee7fb05c files=4857
+   findings=241 gcc={'failed-env': 6, 'failed': 2} node=5 py=6
+== cutlass head=3e81d0d41f87 files=8254
+   findings=94 gcc={'failed': 6} node=5 py=4
+== sycl-compiler head=aee9e285a9a0 files=198427
+   findings=300 gcc={'failed-env': 6} node=5 py=4
+== sycl-tla head=6274f15daf19 files=5706
+   findings=8 gcc={'failed': 6} node=5 py=4
+== directml head=8700779fe7a0 files=1664
+   findings=54 gcc={'failed-env': 4, 'failed': 2} node=0 py=4
+== nccl head=351f33fd087e files=1531
+   findings=48 gcc={'failed-env': 7, 'failed': 1} node=0 py=4
+== rccl head=57e58688f44c files=783
+   findings=36 gcc={'failed-env': 7, 'failed': 1} node=0 py=4
+== msccl head=ed4d30a87e95 files=168
+   findings=3 gcc={'failed-env': 5, 'pass': 2, 'failed': 1} node=0 py=1
+== deep-gemm head=09e7d8e7edfb files=189
+   findings=19 gcc={'failed': 8} node=0 py=4
+== cuda-tile head=25732e3308ab files=456
+   findings=39 gcc={'failed-env': 8} node=0 py=4
+== thunderkittens head=67845f5fa48d files=513
+   findings=31 gcc={} node=0 py=4
+== megakernels head=7309cec80153 files=61
+   findings=6 gcc={} node=0 py=4
+== mlx head=85e9a4ea9b9d files=1004
+   findings=17 gcc={'failed': 3, 'failed-env': 4, 'pass': 1} node=2 py=4
+== openvino head=06bc815e5a4d files=19558
+   findings=118 gcc={'failed': 3, 'failed-env': 3} node=5 py=4
+== pytorch head=80de7d1100e5 files=22403
+   findings=305 gcc={'failed-env': 4, 'failed': 2} node=5 py=4
+== tensorrt-llm head=1cebe64b2480 files=25354
+   findings=305 gcc={'failed': 4, 'failed-env': 2} node=10 py=4
+== linux head=292ac9b693fa files=97399
+   findings=331 gcc={'failed': 2, 'pass': 4} node=0 py=0
+DONE 1955 findings

@@ -1,0 +1,126 @@
+{
+ "project": "tgi",
+ "repo_dir": "/mnt/f/git-repos/tgi",
+ "head": "b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed",
+ "by_ext": {
+  "(none)": {
+   "files": 38,
+   "bytes": 83471
+  },
+  ".cmake": {
+   "files": 3,
+   "bytes": 2852
+  },
+  ".cpp": {
+   "files": 5,
+   "bytes": 25216
+  },
+  ".cu": {
+   "files": 9,
+   "bytes": 66727
+  },
+  ".cuh": {
+   "files": 22,
+   "bytes": 83717
+  },
+  ".h": {
+   "files": 3,
+   "bytes": 1001
+  },
+  ".hpp": {
+   "files": 3,
+   "bytes": 18954
+  },
+  ".html": {
+   "files": 1,
+   "bytes": 1201
+  },
+  ".ini": {
+   "files": 2,
+   "bytes": 192
+  },
+  ".js": {
+   "files": 2,
+   "bytes": 6346
+  },
+  ".json": {
+   "files": 206,
+   "bytes": 981832
+  },
+  ".lock": {
+   "files": 8,
+   "bytes": 1359237
+  },
+  ".md": {
+   "files": 56,
+   "bytes": 235103
+  },
+  ".mdx": {
+   "files": 1,
+   "bytes": 14419
+  },
+  ".neuron": {
+   "files": 1,
+   "bytes": 5097
+  },
+  ".nix": {
+   "files": 8,
+   "bytes": 16065
+  },
+  ".png": {
+   "files": 5,
+   "bytes": 1758011
+  },
+  ".proto": {
+   "files": 2,
+   "bytes": 13417
+  },
+  ".py": {
+   "files": 380,
+   "bytes": 4091507
+  },
+  ".rs": {
+   "files": 64,
+   "bytes": 844240
+  },
+  ".sh": {
+   "files": 7,
+   "bytes": 13181
+  },
+  ".toml": {
+   "files": 18,
+   "bytes": 18701
+  },
+  ".txt": {
+   "files": 11,
+   "bytes": 54278
+  },
+  ".yaml": {
+   "files": 17,
+   "bytes": 33028
+  },
+  ".yml": {
+   "files": 6,
+   "bytes": 8173
+  }
+ },
+ "total_files": 878,
+ "total_bytes": 9735966,
+ "big_files": [],
+ "top_dirs": {
+  "integration-tests": 287,
+  "backends": 216,
+  "server": 215,
+  "docs": 46,
+  "(root)": 26,
+  ".github": 21,
+  "router": 16,
+  "clients": 15,
+  "load_tests": 10,
+  "benchmark": 9,
+  "nix": 6,
+  "launcher": 5,
+  "assets": 4,
+  "proto": 2
+ }
+}

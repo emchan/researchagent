@@ -1,0 +1,8 @@
+45	FURB110	[-] if-exp-instead-of-or-operator
+15	PERF102	[ ] incorrect-dict-iterator
+ 9	UP042  	[ ] replace-str-enum
+ 9	FURB171	[ ] single-item-membership-test
+ 5	PIE794 	[ ] duplicate-class-field-definition
+ 1	F811   	[*] redefined-while-unused
+Found 84 errors.
+[*] 45 fixable with `--fix` (39 unsafe fixes available with `--fix --unsafe-fixes`).

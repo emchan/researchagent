@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.1,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.9,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.3,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 0.2,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 0.3,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 10.1,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 10.9,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 1.1,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=40"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=0 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/flash-attention .github/scripts/bump_beta_tag.py AI/parse_clc_log.py AI/racecheck_repro_1d_bulk.py AI/racecheck_repro_1d_tensor.py benchmarks/bench_sm90.py benchmarks/benchmark_alibi.py benchmarks/benchmark_attn.py benchmarks/benchmark_causal.py benchmarks/benchmark_decode_sm100.py benchmarks/benchmark_flash_attention.py benchmarks/benchmark_gemm.py benchmarks/benchmark_mla_paged_kv.py benchmarks/benchmark_sparse_mla_fwd.py benchmarks/benchmark_varlen_sched.py benchmarks/clc_bench.py benchmarks/fwd_config_bench.py csrc/flash_attn/src/generate_kernels.py csrc/fused_dense_lib/setup.py csrc/layer_norm/setup.py flash_attn/__init__.py flash_attn/bert_padding.py flash_attn/cute/__init__.py flash_attn/cute/ampere_helpers.py flash_attn/cute/autotune.py flash_attn/cute/barrier.py flash_attn/cute/bench_utils.py flash_attn/cute/benchmark.py flash_attn/cute/benchmark_flash_attention_fp8.py flash_attn/cute/blackwell_helpers.py flash_attn/cute/block_info.py flash_attn/cute/block_sparse_utils.py flash_attn/cute/block_sparsity.py flash_attn/cute/blockscaled_utils.py flash_attn/cute/bwd_accum_tile.py flash_attn/cute/cache_utils.py flash_attn/cute/compat.py flash_attn/cute/compute_block_sparsity.py flash_attn/cute/config.py flash_attn/cute/copy_utils.py flash_attn/cute/cu_blocks_kernel.py flash_attn/cute/cute_dsl_ptxas.py flash_attn/cute/cute_dsl_utils.py flash_attn/cute/fa_logging.py flash_attn/cute/fast_math.py flash_attn/cute/flash_bwd.py flash_attn/cute/flash_bwd_mla_dk_sm100.py flash_attn/cute/flash_bwd_mla_dq_dqv_sm100.py flash_attn/cute/flash_bwd_mla_dq_dqv_sm100_h64.py flash_attn/cute/flash_bwd_mla_sm100.py flash_attn/cute/flash_bwd_postprocess.py flash_attn/cute/flash_bwd_preprocess.py flash_attn/cute/flash_bwd_sm100.py flash_attn/cute/flash_bwd_sm120.py flash_attn/cute/flash_bwd_sm90.py flash_attn/cute/flash_fwd.py flash_attn/cute/flash_fwd_combine.py flash_attn/cute/flash_fwd_decode_sm100.py flash_attn/cute/flash_fwd_mla_1cta_kb64_sm100.py flash_attn/cute/flash_fwd_mla_1cta_sm100.py flash_attn/cute/flash_fwd_mla_sm100.py flash_attn/cute/flash_fwd_sm100.py flash_attn/cute/flash_fwd_sm120.py flash_attn/cute/flash_fwd_sm90.py flash_attn/cute/interface.py flash_attn/cute/mask.py flash_attn/cute/mma_sm100_desc.py flash_attn/cute/named_barrier.py flash_attn/cute/pack_gqa.py flash_attn/cute/paged_kv.py flash_attn/cute/pipeline.py flash_attn/cute/prepare_scheduler.py flash_attn/cute/seqlen_info.py flash_attn/cute/sm90_config_search.py flash_attn/cute/softmax.py flash_attn/cute/tensormap_utils.py flash_attn/cute/testing.py flash_attn/cute/tile_scheduler.py flash_attn/cute/topk_gather_kv.py flash_attn/cute/utils.py flash_attn/flash_attn_interface.py flash_attn/flash_attn_triton.py flash_attn/flash_attn_triton_og.py flash_attn/flash_blocksparse_attention.py flash_attn/flash_blocksparse_attn_interface.py flash_attn/layers/__init__.py flash_attn/layers/patch_embed.py flash_attn/layers/rotary.py flash_attn/losses/__init__.py flash_attn/losses/cross_entropy.py flash_attn/models/__init__.py flash_attn/models/baichuan.py flash_attn/models/bert.py flash_attn/models/bigcode.py flash_attn/models/btlm.py flash_attn/models/falcon.py flash_attn/models/gpt.py flash_attn/models/gpt_neox.py flash_attn/models/gptj.py flash_attn/models/llama.py flash_attn/models/opt.py flash_attn/models/vit.py flash_attn/modules/__init__.py flash_attn/modules/block.py flash_attn/modules/embedding.py flash_attn/modules/mha.py flash_attn/modules/mlp.py flash_attn/ops/__init__.py flash_attn/ops/activations.py flash_attn/ops/fused_dense.py flash_attn/ops/layer_norm.py flash_attn/ops/rms_norm.py flash_attn/ops/triton/__init__.py flash_attn/ops/triton/cross_entropy.py flash_attn/ops/triton/k_activations.py flash_attn/ops/triton/layer_norm.py flash_attn/ops/triton/linear.py flash_attn/ops/triton/mlp.py flash_attn/ops/triton/rotary.py flash_attn/utils/__init__.py setup.py",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 0.2,
+  "status": "exit=2"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/flash-attention flash_attn/__init__.py setup.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/flash-attention",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 3.4,
+  "status": "exit=1"
+ }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 54,
+      "row": 32
+    },
+    "filename": "/mnt/f/git-repos/transformers/src/transformers/generation/candidate_generator.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 33
+          },
+          "location": {
+            "column": 1,
+            "row": 32
+          }
+        }
+      ],
+      "message": "Remove definition: `GenerationConfig`"
+    },
+    "location": {
+      "column": 38,
+      "row": 32
+    },
+    "message": "Redefinition of unused `GenerationConfig` from line 25: `GenerationConfig` redefined here",
+    "name": "redefined-while-unused",
+    "noqa_row": 32,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  }
+]

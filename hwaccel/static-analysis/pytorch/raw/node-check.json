@@ -1,0 +1,24 @@
+{
+ "total_found": 11,
+ "checked": 11,
+ "skipped_cap": 0,
+ "failed": [
+  {
+   "file": "torch/utils/model_dump/code.js",
+   "status": "exit=1",
+   "output": "\n[stderr]\n(node:517177) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/pytorch/torch/utils/model_dump/code.js:1\nimport { h, Component, render } from 'https://unpkg.com/preact?module';\n^^^^^^\n\nSyntaxError: Cannot use import statement outside a module\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/modules/cjs/loader:127"
+  },
+  {
+   "file": "torch/utils/viz/MemoryViz.js",
+   "status": "exit=1",
+   "output": "\n[stderr]\n(node:517207) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/pytorch/torch/utils/viz/MemoryViz.js:61\nimport * as d3 from \"https://cdn.jsdelivr.net/npm/d3@7/+esm\";\n^^^^^^\n\nSyntaxError: Cannot use import statement outside a module\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/modules/cjs/loader:1274:20)\n    a"
+  },
+  {
+   "file": "torch/utils/viz/process_alloc_data.js",
+   "status": "exit=1",
+   "output": "\n[stderr]\n(node:517217) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/pytorch/torch/utils/viz/process_alloc_data.js:1608\nexport { process_alloc_data, isPrivatePoolId, formatSize, formatAddr,\n^^^^^^\n\nSyntaxError: Unexpected token 'export'\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/modules/cjs/loader:1274:20)\n    a"
+  }
+ ],
+ "passed": 8,
+ "timeout": []
+}

@@ -1,0 +1,4 @@
+Found 1 error in 1 file (errors prevented further checking)
+
+[stderr]
+pyproject.toml:1: error: Error importing plugin "pydantic.mypy": No module named 'pydantic'  [misc]

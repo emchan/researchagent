@@ -1,0 +1,7 @@
+project: openvino
+repo_dir: /mnt/f/git-repos/openvino
+head: 06bc815e5a4d6b17abe436b2539b84ccc5ec3595
+branch: master
+remote: https://github.com/openvinotoolkit/openvino.git
+last_commit: 06bc815e5a4d6b17abe436b2539b84ccc5ec3595 | Chen Xu | Mon Dec 7 01:09:50 2026 +0000 | [CPU] Fix Snippets issues on avx2_vnni_2 platforms (#40472)
+checked_date: 2026-12-09

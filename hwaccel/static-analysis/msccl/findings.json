@@ -1,0 +1,53 @@
+[
+ {
+  "id": "msccl-4b9bebc817",
+  "project": "msccl",
+  "file": "src/include/align.h",
+  "line": 28,
+  "tool": "gcc 13.3.0 -fsyntax-only",
+  "rule": "gcc-error",
+  "severity": "high",
+  "confidence": "high",
+  "message": "expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018<\u2019 token",
+  "snippet": "expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018<\u2019 token",
+  "category": "compile-diagnostic",
+  "path_class": "host-or-library",
+  "checked_date": "2026-12-09",
+  "revision": "ed4d30a87e955bdf76116242574908eb85dad32a",
+  "status": "reported (unverified; environment-limited check)"
+ },
+ {
+  "id": "msccl-2251954716",
+  "project": "msccl",
+  "file": "src/include/align.h",
+  "line": 33,
+  "tool": "gcc 13.3.0 -fsyntax-only",
+  "rule": "gcc-error",
+  "severity": "high",
+  "confidence": "high",
+  "message": "expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018<\u2019 token",
+  "snippet": "expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018<\u2019 token",
+  "category": "compile-diagnostic",
+  "path_class": "host-or-library",
+  "checked_date": "2026-12-09",
+  "revision": "ed4d30a87e955bdf76116242574908eb85dad32a",
+  "status": "reported (unverified; environment-limited check)"
+ },
+ {
+  "id": "msccl-6d675b504e",
+  "project": "msccl",
+  "file": "src/include/align.h",
+  "line": 39,
+  "tool": "gcc 13.3.0 -fsyntax-only",
+  "rule": "gcc-error",
+  "severity": "high",
+  "confidence": "high",
+  "message": "expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018<\u2019 token",
+  "snippet": "expected \u2018=\u2019, \u2018,\u2019, \u2018;\u2019, \u2018asm\u2019 or \u2018__attribute__\u2019 before \u2018<\u2019 token",
+  "category": "compile-diagnostic",
+  "path_class": "host-or-library",
+  "checked_date": "2026-12-09",
+  "revision": "ed4d30a87e955bdf76116242574908eb85dad32a",
+  "status": "reported (unverified; environment-limited check)"
+ }
+]

@@ -1,0 +1,7 @@
+project: megatron-lm
+repo_dir: /mnt/f/git-repos/Megatron-LM
+head: 7f4f86c2d878cd7abb72f9de4350a07b039af803
+branch: main
+remote: https://github.com/NVIDIA/Megatron-LM.git
+last_commit: 7f4f86c2d878cd7abb72f9de4350a07b039af803 | Song Bian | Sat Dec 5 23:53:08 2026 +0000 | inference: Enable PDL for the NVLS collectives and MoE kernels (#9742)
+checked_date: 2026-12-09

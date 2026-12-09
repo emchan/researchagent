@@ -1,0 +1,94 @@
+[
+ {
+  "command": "git rev-parse HEAD",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": null,
+  "exit_code": 0,
+  "duration_s": 0.1,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 2.8,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 900,
+  "exit_code": 0,
+  "duration_s": 1.5,
+  "status": "ok"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 900,
+  "exit_code": 1,
+  "duration_s": 1.6,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 2.9,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 2400,
+  "exit_code": 0,
+  "duration_s": 77.7,
+  "status": "ok"
+ },
+ {
+  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 1800,
+  "exit_code": 0,
+  "duration_s": 96.1,
+  "status": "ok"
+ },
+ {
+  "command": "git status --porcelain",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 120,
+  "exit_code": 0,
+  "duration_s": 2.6,
+  "status": "ok"
+ },
+ {
+  "command": "(cleanup) removed __pycache__ dirs",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "removed=345"
+ },
+ {
+  "command": "node --check (bounded, <=150 files, 15s/file)",
+  "exit_code": null,
+  "duration_s": null,
+  "status": "checked=0 failed=0 timeout=0 skipped_cap=0"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/megatron-lm .github/scripts/cancel_superseded_merge_group_runs.py .github/scripts/community_request_assignee.py .github/scripts/dco_gate.py .github/scripts/fern_docs_preview.py .github/scripts/github_slack_utils.py .github/scripts/oncall_manager.py .github/scripts/re_review_reminder.py .github/scripts/select_unit_tests.py .github/scripts/sync_team_usergroups.py .github/scripts/test_cancel_superseded_merge_group_runs.py .github/scripts/test_dco_gate.py .github/scripts/test_fern_docs_preview.py .github/scripts/test_release_workflow.py .github/scripts/test_sync_team_usergroups.py .github/scripts/testmon_checkout.py .github/scripts/trigger_workflow_and_wait.py .github/scripts/verify_pypi_release.py .gitlab/scripts/check_imports.py docker/common/triton_block_ptr_compat.py docker/framework/common/bridge_source.py docker/framework/common/check_flash_attn_4.py docker/framework/common/import_check.py docker/framework/common/preserve_base_runtime.py docker/framework/common/run_conversion.py docker/framework/tests/test_bridge_source.py docker/framework/tests/test_context_contract.py docker/framework/tests/test_install_cublas.py docker/framework/tests/test_run_conversion.py docs/add_copyright_header.py examples/__init__.py examples/academic_paper_scripts/detxoify_lm/annotations/filter-selfgeneration.py examples/academic_paper_scripts/detxoify_lm/annotations/perspective_api_annotate.py examples/academic_paper_scripts/detxoify_lm/generate_samples_gpt.py examples/academic_paper_scripts/detxoify_lm/perspective_api.py examples/bert/pretrain_bert.py examples/bridge/common/container_runtime.py examples/bridge/common/slurm_parameters.py examples/bridge/common/slurm_wait.py examples/bridge/conversion/arguments.py examples/bridge/conversion/cpu_backend.py examples/bridge/conversion/gpu_backend.py examples/bridge/conversion/hf_megatron_roundtrip.py examples/bridge/conversion/run_conversion.py examples/bridge/conversion/setup_conversion.py examples/bridge/conversion/utils.py examples/custom_layer/example.py examples/export/trtllm_export/distributed_export/gpt_distributed_gpu_export.py examples/export/trtllm_export/single_device_export/gpt_single_device_cpu_export.py examples/financial_timeseries/preprocessing.py examples/financial_timeseries/pretrain_ts.py examples/financial_timeseries/ts_dataset.py examples/financial_timeseries/ts_mlp_model.py examples/gptoss/01_convert_from_hf.py examples/gptoss/03_convert_to_hf.py examples/inference/advanced/gpt_dynamic_inference.py examples/inference/advanced/gpt_dynamic_inference_with_coordinator.py examples/inference/advanced/gpt_static_inference.py examples/inference/advanced/simple_t5_batch_inference.py examples/inference/advanced/vlm_dynamic_inference.py examples/inference/launch_inference_server.py examples/inference/llava_multimodal_infer.py examples/inference/offline_inference.py examples/inference/omni_multimodal_infer.py examples/inference/utils.py examples/mimo/__init__.py examples/mimo/avlm_inference.py examples/mimo/configs/llava_avlm.py examples/mimo/configs/llava_vlm.py examples/mimo/configs/mock.py examples/mimo/data/__init__.py examples/mimo/data/avlm_sample_loader.py examples/mimo/data/energon_avlm_task_encoder.py examples/mimo/data/energon_vlm_task_encoder.py examples/mimo/data/mock.py examples/mimo/data/prepare_video_llava_data.py examples/mimo/data/utils/calculate_audio_tokens.py examples/mimo/model_providers/__init__.py examples/mimo/model_providers/hf_clip_encoder.py examples/mimo/model_providers/hf_whisper_encoder.py examples/mimo/model_providers/llava_avlm.py examples/mimo/model_providers/llava_vlm.py examples/mimo/model_providers/mock.py examples/mimo/model_providers/nemotron_moe_vlm.py examples/mimo/model_providers/radio_encoder.py examples/mimo/pretrain_mimo.py examples/mimo/train.py examples/mimo/training/__init__.py examples/mimo/training/args.py examples/mimo/training/batch.py examples/mimo/training/builder.py examples/mimo/training/data.py examples/mimo/training/distributed.py examples/mimo/training/encoder_prefetch.py examples/mimo/training/grad_sync.py examples/mimo/training/runtime.py examples/mimo/training/step.py examples/mimo/training/topology.py examples/mimo/utils/__init__.py examples/mimo/utils/data_helpers.py examples/mimo/utils/hetero.py examples/mimo/utils/logging.py examples/mimo/utils/model_helpers.py examples/multimodal/combine_state_dicts.py examples/multimodal/config.py examples/multimodal/convert_llava_pretrain_to_wds.py examples/multimodal/data_loading/__init__.py examples/multimodal/data_loading/conversation_base.py examples/multimodal/data_loading/conversation_sample.py gpt_builders.py hybrid_builders.py mamba_builders.py model_provider.py pretrain_gpt.py pretrain_hybrid.py pretrain_mamba.py pretrain_vlm.py setup.py tests/__init__.py tests/unit_tests/__init__.py train_rl.py",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 600,
+  "exit_code": 1,
+  "duration_s": 20.0,
+  "status": "exit=1"
+ },
+ {
+  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/megatron-lm megatron/bridge/__init__.py gpt_builders.py ... (phase-1b improved subset, <=120 files)",
+  "cwd": "/mnt/f/git-repos/Megatron-LM",
+  "timeout_s": 600,
+  "exit_code": 2,
+  "duration_s": 2.3,
+  "status": "exit=2"
+ }
+]

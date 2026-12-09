@@ -1,0 +1,40 @@
+*** Error compiling './docs/optimization_guide/nncf/code/qat_torch.py'...
+  File "./docs/optimization_guide/nncf/code/qat_torch.py", line 27
+    ... # the rest of the user-defined objects to save
+      ^
+SyntaxError: ':' expected after dictionary key
+
+
+[stderr]
+./src/frontends/paddle/tests/test_models/gen_scripts/generate_matrix_nms.py:347: SyntaxWarning: "\G" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\G"? A raw string is also an option.
+  '\n\Generating matrix_nms test case: {} {} ......'.format(i, t['name']) +
+./src/frontends/paddle/tests/test_models/gen_scripts/generate_multiclass_nms.py:318: SyntaxWarning: "\G" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\G"? A raw string is also an option.
+  '\n\Generating multiclass_nms test case: {} {} ......'.format(i, t['name']) +
+./src/tests/test_utils/functional_test_utils/layer_tests_summary/analyze_confomance_fails.py:110: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+  retult_root_match = re.match(f'(\w*)_conformance_(dlb|omz)_{API_CONFORMANCE_SUFFIX}_.*', path_components[-4])
+./src/tests/test_utils/functional_test_utils/layer_tests_summary/analyze_confomance_fails.py:121: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  test_name_match = re.match(f'.*\[\s*RUN\s*\] (.*)', line)
+./src/tests/test_utils/functional_test_utils/layer_tests_summary/analyze_confomance_fails.py:138: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  test_name = re.sub(f'^(.+/.+\..+/.*?){real_device}(.*)$', r'\1[HWDevice]\2', test_name, count=1)
+./tests/e2e_tests/common/ref_collector/score_tf.py:228: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  restorer.restore(sess, re.sub('\.meta$', '', self.model))
+./tests/e2e_tests/test_utils/path_utils.py:177: SyntaxWarning: 'break' in a 'finally' block
+  break
+./tests/layer_tests/common/utils/tf_utils.py:62: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  restorer.restore(sess, re.sub('\.meta$', '', model_file))
+./tests/layer_tests/onnx_tests/test_split_concat.py:427: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  \      /                                        /\   / \
+./tests/layer_tests/ovc_python_api_tests/test_pytorch.py:1282: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  with self.assertRaisesRegex(Exception, "Input for tensor name \'input1\[1, 10\]\' is not found."):
+./tests/layer_tests/ovc_python_api_tests/test_pytorch.py:1298: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  with self.assertRaisesRegex(Exception, 'Input for tensor name \'input1\[1, 10\],input2\[2, 100\]\' is not found.'):
+./tests/layer_tests/ovc_python_api_tests/test_pytorch.py:1306: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  with self.assertRaisesRegex(Exception, 'Input for tensor name \'input1\[1, 10\]\' is not found.'):
+./tests/layer_tests/ovc_python_api_tests/test_tf.py:1046: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  with self.assertRaisesRegex(Exception, 'No node with name Input1\[1, 2, 3\],Input2\[1, 2, 3\]'):
+./tests/layer_tests/tensorflow2_keras_tests/test_tf2_keras_add.py:14: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  \         /                           \       /
+./tests/layer_tests/tensorflow2_keras_tests/test_tf2_keras_multiply.py:14: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  \         /                           \       /
+./tests/layer_tests/tensorflow2_keras_tests/test_tf2_keras_subtract.py:14: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  \         /                           \       /

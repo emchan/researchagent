@@ -1,0 +1,4 @@
+2	RUF100	[*] unused-noqa
+1	RUF036	[ ] none-not-at-end-of-union
+Found 3 errors.
+[*] 2 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

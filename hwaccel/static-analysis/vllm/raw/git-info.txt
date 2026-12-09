@@ -1,0 +1,7 @@
+project: vllm
+repo_dir: /mnt/f/git-repos/vllm
+head: 811325430da023b4b18761a04c99ad9f9353db7f
+branch: main
+remote: https://github.com/vllm-project/vllm
+last_commit: 811325430da023b4b18761a04c99ad9f9353db7f | Bugen Zhao | Tue Dec 1 12:05:53 2026 +0800 | [Rust Frontend] Support /health_generate (#70361)
+checked_date: 2026-12-09

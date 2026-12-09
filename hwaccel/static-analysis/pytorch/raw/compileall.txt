@@ -1,0 +1,54 @@
+
+[stderr]
+./test/cpython/v3_13/test_functools.py:2825: SyntaxWarning: 'return' in a 'finally' block
+  return 'Done'
+./test/cpython/v3_13/test_functools.py:2841: SyntaxWarning: 'return' in a 'finally' block
+  return 'Done'
+./test/cpython/v3_13/test_grammar.py:960: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:969: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:978: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:986: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:994: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:1002: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:1012: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1022: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1031: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1039: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1047: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1054: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1063: SyntaxWarning: 'return' in a 'finally' block
+  return 1
+./test/cpython/v3_13/test_grammar.py:1070: SyntaxWarning: 'return' in a 'finally' block
+  return 3
+./test/cpython/v3_13/test_grammar.py:1077: SyntaxWarning: 'return' in a 'finally' block
+  return 4
+./test/cpython/v3_13/test_grammar.py:1091: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:1103: SyntaxWarning: 'break' in a 'finally' block
+  break
+./test/cpython/v3_13/test_grammar.py:1118: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_grammar.py:1129: SyntaxWarning: 'continue' in a 'finally' block
+  continue
+./test/cpython/v3_13/test_yield_from.py:1583: SyntaxWarning: 'return' in a 'finally' block
+  return returned
+./test/dynamo/test_generator.py:1935: SyntaxWarning: 'return' in a 'finally' block
+  return 3  # noqa: B012, SIM107, B901
+./test/dynamo/test_generator.py:1961: SyntaxWarning: 'return' in a 'finally' block
+  return Foo(3)  # noqa: B012, SIM107, B901
+./test/dynamo/test_generator.py:1983: SyntaxWarning: 'return' in a 'finally' block
+  return  # noqa: B012, SIM107
+./test/dynamo/test_nb_index.py:271: SyntaxWarning: list indices must be integers or slices, not str; perhaps you missed a comma?
+  return [10, 20]["hello"]  # noqa: RUF016

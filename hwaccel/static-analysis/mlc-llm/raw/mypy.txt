@@ -1,0 +1,186 @@
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:47: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:47: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:48: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:48: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:49: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:49: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:67: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:67: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:68: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:68: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:69: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_spec_decode_aux_funcs.py:69: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:26: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:26: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:27: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:27: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:28: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:28: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:29: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:29: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:30: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:30: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:97: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:97: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:98: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:98: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:99: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:99: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:100: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:100: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/fuse_add_norm.py:101: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/fuse_add_norm.py:101: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:67: error: Argument 3 to "_get_lse_and_softmax_func" has incompatible type "Any | None"; expected "int"  [arg-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:134: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:134: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:135: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:135: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:136: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:136: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:137: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:137: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:192: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:192: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:193: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:193: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:194: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:194: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:195: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:195: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:196: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_softmax_with_temperature.py:196: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:81: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:81: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:83: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:83: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:84: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:84: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:85: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:85: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:158: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:158: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:159: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:159: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:160: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:160: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:161: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:161: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:162: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:162: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:163: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:163: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:240: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:240: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:241: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:241: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_logit_processor.py:242: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_logit_processor.py:242: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:146: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:146: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:269: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:269: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:270: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:270: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:271: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:271: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:272: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:272: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:273: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:273: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:274: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:274: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:275: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:275: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/compiler_pass/attach_sampler.py:276: error: Invalid type comment or annotation  [valid-type]
+python/mlc_llm/compiler_pass/attach_sampler.py:276: note: Suggestion: use T.Tensor[...] instead of T.Tensor(...)
+python/mlc_llm/loader/utils.py:22: error: Need type annotation for "used_extern_names" (hint: "used_extern_names: set[<type>] = ...")  [var-annotated]
+python/mlc_llm/compiler_pass/dispatch_triton_kernel.py:89: error: Argument 5 to "get_tir_w8a8_block_fp8_matmul" has incompatible type "str"; expected "Literal['float8_e4m3fn']"  [arg-type]
+python/mlc_llm/compiler_pass/dispatch_triton_kernel.py:90: error: Argument 6 to "get_tir_w8a8_block_fp8_matmul" has incompatible type "str"; expected "Literal['float16', 'bfloat16']"  [arg-type]
+python/mlc_llm/compiler_pass/dispatch_triton_kernel.py:137: error: Argument 6 to "get_tir_w8a8_block_fp8_group_matmul" has incompatible type "str"; expected "Literal['float8_e4m3fn']"  [arg-type]
+python/mlc_llm/compiler_pass/dispatch_triton_kernel.py:138: error: Argument 7 to "get_tir_w8a8_block_fp8_group_matmul" has incompatible type "str"; expected "Literal['float16', 'bfloat16']"  [arg-type]
+python/mlc_llm/bench/request_record.py:79: error: Item "None" of "Metrics | None" has no attribute "finish_time"  [union-attr]
+python/mlc_llm/bench/request_record.py:80: error: Item "None" of "Metrics | None" has no attribute "start_time"  [union-attr]
+python/mlc_llm/bench/request_record.py:85: error: Argument 1 to "_compute_metrics_statistics" has incompatible type "list[Metrics | None]"; expected "list[Metrics | ServerMetrics]"  [arg-type]
+python/mlc_llm/bench/request_record.py:92: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/request_record.py:92: error: Generator has incompatible item type "int | Any | None"; expected "bool"  [misc]
+python/mlc_llm/bench/request_record.py:93: error: Item "None" of "Metrics | None" has no attribute "output_tokens"  [union-attr]
+python/mlc_llm/bench/request_record.py:93: error: Generator has incompatible item type "int | Any | None"; expected "bool"  [misc]
+python/mlc_llm/bench/request_record.py:102: error: Item "None" of "Metrics | None" has no attribute "server_metrics"  [union-attr]
+python/mlc_llm/bench/request_record.py:109: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+android/MLCChat/bundle_weight.py:43: error: Incompatible types in assignment (expression has type "Path", variable has type "str")  [assignment]
+android/MLCChat/bundle_weight.py:44: error: "str" has no attribute "exists"  [attr-defined]
+android/MLCChat/bundle_weight.py:48: error: "str" has no attribute "is_file"  [attr-defined]
+android/MLCChat/bundle_weight.py:50: error: Incompatible return value type (got "str", expected "Path")  [return-value]
+python/mlc_llm/bench/api_endpoint.py:150: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:153: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:162: error: Incompatible types in assignment (expression has type "None", variable has type "str")  [assignment]
+python/mlc_llm/bench/api_endpoint.py:171: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:174: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:236: error: Incompatible types in assignment (expression has type "dict[str, bool]", target has type "str | float | int | None")  [assignment]
+python/mlc_llm/bench/api_endpoint.py:280: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:283: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:292: error: Incompatible types in assignment (expression has type "None", variable has type "str")  [assignment]
+python/mlc_llm/bench/api_endpoint.py:301: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:304: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:394: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:396: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:405: error: Incompatible types in assignment (expression has type "None", variable has type "str")  [assignment]
+python/mlc_llm/bench/api_endpoint.py:414: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/api_endpoint.py:416: error: Item "None" of "Metrics | None" has no attribute "exec_feature"  [union-attr]
+python/mlc_llm/bench/request_processor.py:226: error: Item "None" of "Metrics | None" has no attribute "success"  [union-attr]
+python/mlc_llm/bench/request_processor.py:230: error: Item "None" of "Metrics | None" has no attribute "output_tokens"  [union-attr]
+python/mlc_llm/bench/request_processor.py:238: error: Item "None" of "Metrics | None" has no attribute "output_tokens"  [union-attr]
+python/mlc_llm/bench/request_processor.py:239: error: Item "None" of "Metrics | None" has no attribute "success"  [union-attr]
+python/mlc_llm/bench/request_processor.py:241: error: Item "None" of "Metrics | None" has no attribute "output_tokens"  [union-attr]
+python/mlc_llm/bench/request_processor.py:246: error: Item "None" of "Metrics | None" has no attribute "input_tokens"  [union-attr]
+python/mlc_llm/bench/request_processor.py:246: error: Unsupported operand types for < ("int" and "None")  [operator]
+python/mlc_llm/bench/request_processor.py:246: note: Left operand is of type "int | Any | None"
+python/mlc_llm/bench/request_processor.py:247: error: Item "None" of "Metrics | None" has no attribute "inter_token_latency_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:247: error: Item "None" of "Metrics | None" has no attribute "end_to_end_latency_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:247: error: Item "None" of "Metrics | None" has no attribute "output_tokens"  [union-attr]
+python/mlc_llm/bench/request_processor.py:247: note: Left operand is of type "float | Any"
+python/mlc_llm/bench/request_processor.py:248: error: Item "None" of "Metrics | None" has no attribute "time_to_first_token_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:249: error: Item "None" of "Metrics | None" has no attribute "time_to_first_token_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:250: error: Item "None" of "Metrics | None" has no attribute "time_per_output_token_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:251: error: Item "None" of "Metrics | None" has no attribute "end_to_end_latency_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:251: error: Item "None" of "Metrics | None" has no attribute "time_to_first_token_s"  [union-attr]
+python/mlc_llm/bench/request_processor.py:252: error: Item "None" of "Metrics | None" has no attribute "output_tokens"  [union-attr]
+python/mlc_llm/bench/request_processor.py:252: note: Left operand is of type "float | Any"
+python/mlc_llm/bench/request_processor.py:336: error: Unsupported operand types for + ("None" and "int")  [operator]
+python/mlc_llm/bench/request_processor.py:336: note: Left operand is of type "int | None"
+python/mlc_llm/bench/request_processor.py:443: error: List comprehension has incompatible type List[None]; expected List[RequestRecord]  [misc]
+python/mlc_llm/bench/request_processor.py:510: error: Argument "key" to "sort" of "list" has incompatible type "Callable[[RequestRecord], float | None]"; expected "Callable[[RequestRecord], SupportsDunderLT[Any] | SupportsDunderGT[Any]]"  [arg-type]
+python/mlc_llm/bench/request_processor.py:510: error: Incompatible return value type (got "float | None", expected "SupportsDunderLT[Any] | SupportsDunderGT[Any]")  [return-value]
+python/mlc_llm/bench/request_processor.py:528: error: Argument 4 to "submit" of "Executor" has incompatible type "float | None"; expected "float"  [arg-type]
+python/mlc_llm/bench/request_processor.py:574: error: Unsupported operand types for - ("None" and "float")  [operator]
+python/mlc_llm/bench/request_processor.py:574: note: Left operand is of type "float | None"
+python/mlc_llm/json_ffi/engine.py:193: error: Argument "include_usage" to "handle_chat_completion" of "EngineState" has incompatible type "bool | None"; expected "bool"  [arg-type]
+python/mlc_llm/json_ffi/engine.py:260: error: Incompatible types in assignment (expression has type "list[tuple[str, str]]", variable has type "list[str | tuple[str, str]]")  [assignment]
+python/mlc_llm/json_ffi/engine.py:260: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+python/mlc_llm/json_ffi/engine.py:260: note: Consider using "Sequence" instead, which is covariant
+python/mlc_llm/contrib/embeddings/embeddings.py:147: error: Argument 1 to "detect_device" has incompatible type "str | None"; expected "str"  [arg-type]
+python/mlc_llm/contrib/embeddings/embeddings.py:179: error: Argument 1 to "process_prompts" has incompatible type "list[str]"; expected "str | list[int] | list[str | list[int] | ImageData]"  [arg-type]
+python/mlc_llm/contrib/embeddings/embeddings.py:179: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+python/mlc_llm/contrib/embeddings/embeddings.py:179: note: Consider using "Sequence" instead, which is covariant
+python/mlc_llm/model/deepseek_v2/deepseek_v2_model.py:358: error: Argument 4 to "quantized_bmm" has incompatible type "tuple[int, int] | None"; expected "tuple[int, int]"  [arg-type]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_model.py:383: error: Argument 4 to "quantized_bmm" has incompatible type "tuple[int, int] | None"; expected "tuple[int, int]"  [arg-type]
+python/mlc_llm/model/gemma3/gemma3_model.py:45: error: Incompatible types in assignment (expression has type "None", variable has type "int")  [assignment]
+python/mlc_llm/model/gemma3/gemma3_model.py:102: error: Incompatible types in assignment (expression has type "None", variable has type "Gemma3TextConfig")  [assignment]
+python/mlc_llm/model/gemma3/gemma3_model.py:117: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+python/mlc_llm/model/gemma2/gemma2_model.py:30: error: Incompatible types in assignment (expression has type "None", variable has type "float")  [assignment]
+python/mlc_llm/model/gemma2/gemma2_model.py:31: error: Incompatible types in assignment (expression has type "None", variable has type "float")  [assignment]
+python/mlc_llm/model/gemma2/gemma2_model.py:32: error: Incompatible types in assignment (expression has type "None", variable has type "int")  [assignment]
+python/mlc_llm/model/gemma2/gemma2_model.py:33: error: Incompatible types in assignment (expression has type "None", variable has type "int")  [assignment]
+python/mlc_llm/model/gemma3/gemma3v_model.py:45: error: Incompatible types in assignment (expression has type "None", variable has type "Gemma3TextConfig")  [assignment]
+python/mlc_llm/model/gemma3/gemma3v_model.py:46: error: Incompatible types in assignment (expression has type "None", variable has type "SigLIPVisionConfig")  [assignment]
+python/mlc_llm/model/gemma3/gemma3v_model.py:64: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+python/mlc_llm/model/gemma3/gemma3v_model.py:76: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_loader.py:193: error: Value of type "tuple[int, int] | None" is not indexable  [index]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_loader.py:194: error: Value of type "tuple[int, int] | None" is not indexable  [index]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_loader.py:197: error: Value of type "tuple[int, int] | None" is not indexable  [index]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_loader.py:236: error: Value of type "tuple[int, int] | None" is not indexable  [index]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_loader.py:237: error: Value of type "tuple[int, int] | None" is not indexable  [index]
+python/mlc_llm/model/deepseek_v2/deepseek_v2_loader.py:240: error: Value of type "tuple[int, int] | None" is not indexable  [index]
+python/mlc_llm/loader/standard_loader.py:85: error: "object" has no attribute "num_hidden_layers"  [attr-defined]
+python/mlc_llm/model/gemma3/gemma3_loader.py:37: error: "object" has no attribute "text_config"  [attr-defined]
+Found 126 errors in 20 files (checked 120 source files)

@@ -1,0 +1,143 @@
+{
+ "project": "megatron-lm",
+ "repo_dir": "/mnt/f/git-repos/Megatron-LM",
+ "head": "7f4f86c2d878cd7abb72f9de4350a07b039af803",
+ "by_ext": {
+  "(none)": {
+   "files": 14,
+   "bytes": 30376
+  },
+  ".args": {
+   "files": 4,
+   "bytes": 6301
+  },
+  ".bridge": {
+   "files": 1,
+   "bytes": 2736
+  },
+  ".cpp": {
+   "files": 2,
+   "bytes": 35692
+  },
+  ".csv": {
+   "files": 3,
+   "bytes": 102
+  },
+  ".cu": {
+   "files": 1,
+   "bytes": 4420
+  },
+  ".dev": {
+   "files": 2,
+   "bytes": 21090
+  },
+  ".fw_base": {
+   "files": 1,
+   "bytes": 7165
+  },
+  ".in": {
+   "files": 1,
+   "bytes": 218
+  },
+  ".jinja": {
+   "files": 1,
+   "bytes": 338
+  },
+  ".jq": {
+   "files": 1,
+   "bytes": 962
+  },
+  ".json": {
+   "files": 545,
+   "bytes": 25970300
+  },
+  ".jsonl": {
+   "files": 4,
+   "bytes": 71232
+  },
+  ".linting": {
+   "files": 1,
+   "bytes": 1405
+  },
+  ".lock": {
+   "files": 1,
+   "bytes": 1239679
+  },
+  ".lts": {
+   "files": 2,
+   "bytes": 5279
+  },
+  ".md": {
+   "files": 197,
+   "bytes": 1462652
+  },
+  ".mdx": {
+   "files": 1,
+   "bytes": 1886
+  },
+  ".nemo": {
+   "files": 1,
+   "bytes": 740
+  },
+  ".patch": {
+   "files": 6,
+   "bytes": 7256
+  },
+  ".png": {
+   "files": 39,
+   "bytes": 6523797
+  },
+  ".py": {
+   "files": 2522,
+   "bytes": 42256673
+  },
+  ".sh": {
+   "files": 149,
+   "bytes": 455409
+  },
+  ".sig": {
+   "files": 9,
+   "bytes": 41341
+  },
+  ".toml": {
+   "files": 2,
+   "bytes": 17471
+  },
+  ".txt": {
+   "files": 5,
+   "bytes": 3443
+  },
+  ".yaml": {
+   "files": 401,
+   "bytes": 1005242
+  },
+  ".yml": {
+   "files": 65,
+   "bytes": 467915
+  }
+ },
+ "total_files": 3981,
+ "total_bytes": 79641120,
+ "big_files": [
+  "tests/functional_tests/test_cases/t5/t5_release/golden_values_dev_dgx_gb200.json",
+  "tests/functional_tests/test_cases/t5/t5_release/golden_values_dev_dgx_h100.json"
+ ],
+ "top_dirs": {
+  "tests": 2110,
+  "megatron": 1147,
+  "examples": 316,
+  "docs": 112,
+  ".github": 85,
+  "tools": 61,
+  "skills": 56,
+  "docker": 38,
+  "(root)": 28,
+  ".gitlab": 12,
+  "fern": 6,
+  "images": 3,
+  "tasks": 3,
+  "scripts": 2,
+  ".claude": 1,
+  "experimental": 1
+ }
+}

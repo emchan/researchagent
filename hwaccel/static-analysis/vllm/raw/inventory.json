@@ -1,0 +1,241 @@
+{
+ "project": "vllm",
+ "repo_dir": "/mnt/f/git-repos/vllm",
+ "head": "811325430da023b4b18761a04c99ad9f9353db7f",
+ "by_ext": {
+  "(none)": {
+   "files": 180,
+   "bytes": 649211
+  },
+  ".asc": {
+   "files": 1,
+   "bytes": 1712
+  },
+  ".c": {
+   "files": 1,
+   "bytes": 3328
+  },
+  ".cjs": {
+   "files": 1,
+   "bytes": 2030
+  },
+  ".cmake": {
+   "files": 11,
+   "bytes": 94878
+  },
+  ".cpp": {
+   "files": 58,
+   "bytes": 1264362
+  },
+  ".cpu": {
+   "files": 1,
+   "bytes": 22802
+  },
+  ".css": {
+   "files": 2,
+   "bytes": 185036
+  },
+  ".cu": {
+   "files": 147,
+   "bytes": 2974376
+  },
+  ".cuh": {
+   "files": 91,
+   "bytes": 1254652
+  },
+  ".efa": {
+   "files": 1,
+   "bytes": 4098
+  },
+  ".h": {
+   "files": 51,
+   "bytes": 629494
+  },
+  ".hcl": {
+   "files": 4,
+   "bytes": 11682
+  },
+  ".hip": {
+   "files": 4,
+   "bytes": 203049
+  },
+  ".hpp": {
+   "files": 48,
+   "bytes": 828202
+  },
+  ".html": {
+   "files": 4,
+   "bytes": 7320854
+  },
+  ".ico": {
+   "files": 1,
+   "bytes": 16958
+  },
+  ".in": {
+   "files": 9,
+   "bytes": 12204
+  },
+  ".inc": {
+   "files": 1,
+   "bytes": 32752
+  },
+  ".inl": {
+   "files": 1,
+   "bytes": 7032
+  },
+  ".jinja": {
+   "files": 61,
+   "bytes": 201236
+  },
+  ".jpg": {
+   "files": 4,
+   "bytes": 1265802
+  },
+  ".js": {
+   "files": 7,
+   "bytes": 1516379
+  },
+  ".json": {
+   "files": 756,
+   "bytes": 4308744
+  },
+  ".jsonl": {
+   "files": 1,
+   "bytes": 573
+  },
+  ".lock": {
+   "files": 1,
+   "bytes": 161507
+  },
+  ".md": {
+   "files": 352,
+   "bytes": 3008127
+  },
+  ".mp4": {
+   "files": 2,
+   "bytes": 190445
+  },
+  ".overrides": {
+   "files": 2,
+   "bytes": 480
+  },
+  ".patch": {
+   "files": 4,
+   "bytes": 9885
+  },
+  ".png": {
+   "files": 87,
+   "bytes": 23747853
+  },
+  ".ppc64le": {
+   "files": 1,
+   "bytes": 6475
+  },
+  ".proto": {
+   "files": 3,
+   "bytes": 26926
+  },
+  ".py": {
+   "files": 6808,
+   "bytes": 97012923
+  },
+  ".rocm": {
+   "files": 1,
+   "bytes": 36492
+  },
+  ".rocm_base": {
+   "files": 1,
+   "bytes": 18331
+  },
+  ".rocm_base_gfx1250": {
+   "files": 1,
+   "bytes": 12635
+  },
+  ".rocm_gfx1250": {
+   "files": 1,
+   "bytes": 32460
+  },
+  ".rs": {
+   "files": 460,
+   "bytes": 7766627
+  },
+  ".s390x": {
+   "files": 1,
+   "bytes": 11385
+  },
+  ".sh": {
+   "files": 131,
+   "bytes": 684751
+  },
+  ".slurm": {
+   "files": 1,
+   "bytes": 29212
+  },
+  ".svg": {
+   "files": 7,
+   "bytes": 3160083
+  },
+  ".tag": {
+   "files": 1,
+   "bytes": 43
+  },
+  ".toml": {
+   "files": 28,
+   "bytes": 32950
+  },
+  ".tpl": {
+   "files": 1,
+   "bytes": 4242
+  },
+  ".txt": {
+   "files": 163,
+   "bytes": 3473423
+  },
+  ".typed": {
+   "files": 1,
+   "bytes": 65
+  },
+  ".xpu": {
+   "files": 1,
+   "bytes": 11516
+  },
+  ".yaml": {
+   "files": 550,
+   "bytes": 3283416
+  },
+  ".yml": {
+   "files": 42,
+   "bytes": 115779
+  },
+  ".zen": {
+   "files": 1,
+   "bytes": 3690
+  }
+ },
+ "total_files": 10098,
+ "total_bytes": 165653167,
+ "big_files": [
+  "docs/assets/contributing/vllm_bench_serve_timeline.html",
+  "docs/assets/design/arch_overview/v1_process_architecture_tp2_dp4.png",
+  "docs/assets/design/arch_overview/v1_process_architecture_tp4.png"
+ ],
+ "top_dirs": {
+  "vllm": 4440,
+  "tests": 3008,
+  "rust": 602,
+  "csrc": 409,
+  "docs": 371,
+  "examples": 271,
+  ".buildkite": 223,
+  "recipes": 203,
+  ".ruff_cache": 160,
+  "benchmarks": 152,
+  "tools": 85,
+  ".github": 54,
+  "requirements": 36,
+  ".agents": 34,
+  "docker": 20,
+  "(root)": 17,
+  "cmake": 13
+ }
+}

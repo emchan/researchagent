@@ -1,0 +1,1480 @@
+jax/_src/custom_api_util.py:16: error: Need type annotation for "_custom_wrapper_types" (hint: "_custom_wrapper_types: set[<type>] = ...")  [var-annotated]
+jax/_src/effects.py:114: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+ci/utilities/convert_msys_paths_to_win_paths.py:49: error: Unsupported right operand type for in ("list[str] | None")  [operator]
+ci/parse_wheel_metadata.py:57: error: Need type annotation for "expected_versions" (hint: "expected_versions: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/internal_test_util/export_back_compat_test_data/rocm_svd_hipsolver_gesvd.py:24: error: Need type annotation for "data_2026_02_04"  [var-annotated]
+jax/_src/internal_test_util/export_back_compat_test_data/cuda_svd_cusolver_gesvd.py:24: error: Need type annotation for "data_2024_10_08"  [var-annotated]
+jaxlib/_jax/__init__.pyi:863: error: Overloaded function signature 2 will never be matched: signature 1's parameter type(s) are the same or broader  [overload-cannot-match]
+jaxlib/_jax/__init__.pyi:877: error: Overloaded function signature 4 will never be matched: signature 3's parameter type(s) are the same or broader  [overload-cannot-match]
+jaxlib/_jax/__init__.pyi:1211: error: Name "traceback.TracebackType" is not defined  [name-defined]
+jaxlib/_jax/__init__.pyi:1213: error: Name "traceback.TracebackType" is not defined  [name-defined]
+jaxlib/_jax/__init__.pyi:1407: error: Signature of "compile" incompatible with supertype "Client"  [override]
+jaxlib/_jax/__init__.pyi:1407: note:      Superclass:
+jaxlib/_jax/__init__.pyi:1407: note:          @overload
+jaxlib/_jax/__init__.pyi:1407: note:          def compile(self, computation: object, executable_devices: DeviceList, compile_options: CompileOptions = ...) -> Executable
+jaxlib/_jax/__init__.pyi:1407: note:          @overload
+jaxlib/_jax/__init__.pyi:1407: note:          def compile(self, computation: object, topology: DeviceTopology, compile_options: CompileOptions = ...) -> Executable
+jaxlib/_jax/__init__.pyi:1407: note:      Subclass:
+jaxlib/_jax/__init__.pyi:1407: note:          def compile(self, computation: object, executable_devices: DeviceList, compile_options: CompileOptions = ..., host_callbacks: Sequence[CapsuleType] = ...) -> Executable
+build_wheel.py:114: error: Argument 2 to "prepare_srcs" has incompatible type "Path"; expected "str"  [arg-type]
+jax/_src/config.py:91: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/config.py:207: error: Need type annotation for "register_trace_context_callback" (hint: "register_trace_context_callback: list[<type>] = ...")  [var-annotated]
+jax/_src/config.py:228: error: Need type annotation for "config_states" (hint: "config_states: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/basearray.py:60: error: Incompatible types in assignment (expression has type "None", base class "object" defined the type as "Callable[[], int]")  [assignment]
+jax/_src/basearray.py:186: error: Cannot assign to a type  [misc]
+jax/_src/clusters/k8s_cluster.py:90: error: "type[K8sCluster]" has no attribute "_core_api"  [attr-defined]
+jax/_src/clusters/k8s_cluster.py:91: error: "type[K8sCluster]" has no attribute "_batch_api"  [attr-defined]
+jax/_src/clusters/k8s_cluster.py:92: error: "type[K8sCluster]" has no attribute "_ApiException"  [attr-defined]
+jax/_src/flattree.py:133: error: Need type annotation for "paths"  [var-annotated]
+jax/_src/dtypes.py:126: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:126: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:246: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:246: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:250: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:250: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:254: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:254: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:260: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:260: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:268: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:268: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:276: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:276: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:277: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:277: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:297: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:297: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:317: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:317: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:327: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:327: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:338: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:338: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:338: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:344: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:344: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:344: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:350: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:350: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:350: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:356: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:356: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:356: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:364: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:364: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:385: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:385: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:394: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:394: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:399: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:399: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:427: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:427: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:456: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:456: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:487: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:487: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:517: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:517: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:518: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:518: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:582: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:582: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:583: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:583: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:584: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:584: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:585: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:585: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:586: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:586: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:608: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:608: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:614: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:614: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:654: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:654: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:677: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:677: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:680: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:680: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:699: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:699: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:699: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:711: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:711: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:715: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:715: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:730: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:730: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:775: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:775: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:802: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:802: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:902: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:902: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:902: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:946: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:946: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:947: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:947: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:956: error: Variable "jax._src.dtypes.JAXType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:956: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:973: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:973: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:978: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:978: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:984: error: Unsupported left operand type for == (DType?)  [operator]
+jax/_src/dtypes.py:992: error: DType? has no attribute "name"  [attr-defined]
+jax/_src/dtypes.py:1000: error: DType? has no attribute "name"  [attr-defined]
+jax/_src/dtypes.py:1013: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1013: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1044: error: "object" has no attribute "dtype"  [attr-defined]
+jax/_src/dtypes.py:1070: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1070: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1098: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1098: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1101: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1101: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1104: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1104: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1107: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1107: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1119: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1119: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1133: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/_src/dtypes.py:1133: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dtypes.py:1190: error: Unsupported left operand type for == (DType?)  [operator]
+jax/_src/dtypes.py:1194: error: Unsupported left operand type for == (DType?)  [operator]
+jax/_src/compilation_cache.py:29: error: Incompatible types in assignment (expression has type "None", variable has type Module)  [assignment]
+jax/_src/errors.py:32: error: Too many arguments for "__init__" of "object"  [call-arg]
+jax/_src/core.py:187: error: Incompatible default for parameter "debug_info" (default has type "None", parameter has type "DebugInfo")  [assignment]
+jax/_src/core.py:187: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+jax/_src/core.py:187: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+jax/_src/core.py:544: error: Incompatible types in assignment (expression has type "None", base class "object" defined the type as "Callable[[], int]")  [assignment]
+jax/_src/core.py:583: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/core.py:583: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/core.py:590: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/core.py:590: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/core.py:601: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/core.py:601: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/core.py:602: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/core.py:602: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/core.py:1612: error: Incompatible types in assignment (expression has type "FrameType | None", variable has type "FrameType")  [assignment]
+jax/_src/core.py:2884: error: "AbstractValue" has no attribute "_len"  [attr-defined]
+jax/_src/core.py:2936: error: Incompatible types in assignment (expression has type "Callable[[Any], bool]", variable has type "None")  [assignment]
+jax/_src/core.py:2940: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:2940: error: Cannot infer type of lambda  [misc]
+jax/_src/core.py:2946: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:2997: error: Incompatible types in assignment (expression has type "Callable[[Any], bool]", variable has type "None")  [assignment]
+jax/_src/core.py:2999: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:2999: error: Cannot infer type of lambda  [misc]
+jax/_src/core.py:3007: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:3027: error: Incompatible types in assignment (expression has type "Callable[[Any], bool]", variable has type "None")  [assignment]
+jax/_src/core.py:3068: error: Incompatible types in assignment (expression has type "Callable[[Any], bool]", variable has type "None")  [assignment]
+jax/_src/core.py:3070: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:3070: error: Cannot infer type of lambda  [misc]
+jax/_src/core.py:3076: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:3090: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:3091: error: Cannot assign to a method  [method-assign]
+jax/_src/core.py:3091: error: Cannot infer type of lambda  [misc]
+jax/_src/core.py:3412: error: Item "int" of "int | Any" has no attribute "_evaluate"  [union-attr]
+jax/_src/core.py:3452: error: Argument 1 to "dec_rank" of "HiType" has incompatible type "int | Tracer[Any] | Var"; expected "int | None"  [arg-type]
+jax/_src/core.py:3467: error: Argument 1 to "inc_rank" of "HiType" has incompatible type "int | Tracer[Any] | Var"; expected "int | None"  [arg-type]
+jax/_src/core.py:3467: error: Argument 2 to "inc_rank" of "HiType" has incompatible type "int | None"; expected "MappingSpec"  [arg-type]
+jax/_src/core.py:3860: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/core.py:4453: error: Need type annotation for "shard_aval_handlers" (hint: "shard_aval_handlers: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/core.py:4454: error: Need type annotation for "unshard_aval_handlers" (hint: "unshard_aval_handlers: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/core.py:4455: error: Need type annotation for "reshard_aval_handlers" (hint: "reshard_aval_handlers: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/indexing.py:81: error: Overloaded function signatures 1 and 2 overlap with incompatible return types  [overload-overlap]
+jax/_src/avals.py:35: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/avals.py:35: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/ad_util.py:32: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/ad_util.py:32: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/ad_util.py:46: error: Need type annotation for "raw_jaxval_adders" (hint: "raw_jaxval_adders: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/api_util.py:283: error: Value of type "tuple[type, Any] | None" is not indexable  [index]
+jax/_src/api_util.py:769: error: Need type annotation for "path"  [var-annotated]
+jax/_src/custom_derivatives.py:400: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/custom_derivatives.py:401: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/custom_derivatives.py:1035: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/custom_derivatives.py:1196: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/custom_derivatives.py:1197: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/custom_derivatives.py:1508: error: "custom_vjp[Any]" has no attribute "__name__"  [attr-defined]
+jax/_src/custom_derivatives.py:2258: error: Cannot assign to a method  [method-assign]
+jax/_src/custom_derivatives.py:2259: error: Cannot assign to a method  [method-assign]
+jax/_src/compiler.py:405: error: Incompatible return value type (got "Executable", expected "LoadedExecutable")  [return-value]
+jax/_src/compiler.py:414: error: Incompatible return value type (got "Executable", expected "LoadedExecutable")  [return-value]
+jax/_src/compiler.py:443: error: Need type annotation for "_XLA_RUNTIME_ERROR_HANDLERS" (hint: "_XLA_RUNTIME_ERROR_HANDLERS: list[<type>] = ...")  [var-annotated]
+jax/_src/compiler.py:708: error: "Callable[[Any, DeviceList, CompileOptions, Client, DistributedRuntimeClient, Any], bytes]" has no attribute "modules_profiles"  [attr-defined]
+jax/_src/compiler.py:709: error: "Callable[[Any, DeviceList, CompileOptions, Client, DistributedRuntimeClient, Any], bytes]" has no attribute "modules_profiles"  [attr-defined]
+jax/_src/compiler.py:729: error: "Callable[[Any, DeviceList, CompileOptions, Client, DistributedRuntimeClient, Any], bytes]" has no attribute "modules_profiles"  [attr-defined]
+jax/_src/compiler.py:733: error: "Callable[[Any, DeviceList, CompileOptions, Client, DistributedRuntimeClient, Any], bytes]" has no attribute "modules_profiles"  [attr-defined]
+jax/_src/compiler.py:751: error: "Callable[[Client, Any, DeviceList, CompileOptions, Sequence[Any], DistributedRuntimeClient, str, str, int], LoadedExecutable]" has no attribute "modules_cache"  [attr-defined]
+jax/_src/compiler.py:752: error: "Callable[[Client, Any, DeviceList, CompileOptions, Sequence[Any], DistributedRuntimeClient, str, str, int], LoadedExecutable]" has no attribute "modules_cache"  [attr-defined]
+jax/_src/compiler.py:784: error: "Callable[[Client, Any, DeviceList, CompileOptions, Sequence[Any], DistributedRuntimeClient, str, str, int], LoadedExecutable]" has no attribute "modules_cache"  [attr-defined]
+jax/_src/compiler.py:788: error: "Callable[[Client, Any, DeviceList, CompileOptions, Sequence[Any], DistributedRuntimeClient, str, str, int], LoadedExecutable]" has no attribute "modules_cache"  [attr-defined]
+jax/_src/dispatch.py:107: error: "def prim_fun(*args: Any) -> Any" has no attribute "_apply_primitive"  [attr-defined]
+jax/_src/dispatch.py:755: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/array.py:183: error: "Array" has no attribute "at"  [attr-defined]
+jax/_src/array.py:185: error: "Array" has no attribute "at"  [attr-defined]
+jax/_src/array.py:188: error: "Array" has no attribute "at"  [attr-defined]
+jax/_src/array.py:190: error: "Array" has no attribute "at"  [attr-defined]
+jax/_src/array.py:204: error: "Array" has no attribute "_unstack"  [attr-defined]
+jax/_src/array.py:459: error: "ArrayImpl" has no attribute "platform"  [attr-defined]
+jax/_src/array.py:462: error: "ArrayImpl" has no attribute "platform"  [attr-defined]
+jax/_src/array.py:486: error: "ArrayImpl" has no attribute "platform"  [attr-defined]
+jax/_src/array.py:503: error: "ArrayImpl" has no attribute "platform"  [attr-defined]
+jax/_src/array.py:550: error: "ArrayImpl" has no attribute "_fully_replicated_shard"; maybe "is_fully_replicated"?  [attr-defined]
+jax/_src/array.py:634: error: Missing return statement  [empty-body]
+jax/_src/array.py:638: error: Missing return statement  [empty-body]
+jax/_src/array.py:688: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/array.py:688: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/array.py:716: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/array.py:716: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/array.py:717: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/array.py:717: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/array.py:997: error: Incompatible types in assignment (expression has type "tuple[int | None, ...]", variable has type "tuple[int, ...] | None")  [assignment]
+jax/_src/array.py:1040: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/array.py:1040: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/array.py:1053: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/array.py:1053: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/api.py:749: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/api.py:1370: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/api.py:1590: error: "Partial" has no attribute "out_nzs"  [attr-defined]
+jax/_src/api.py:1739: error: "add" of "set" does not return a value (it only ever returns None)  [func-returns-value]
+jax/_src/api.py:1740: error: "append" of "list" does not return a value (it only ever returns None)  [func-returns-value]
+jax/_src/api.py:2466: error: Incompatible types in assignment (expression has type "Device | Sharding | MemorySpace | None", variable has type "bool")  [assignment]
+jax/_src/api.py:2478: error: Argument "devices" to "_batched_device_put_impl" has incompatible type "list[Device | Sharding | MemorySpace | None]"; expected "Sequence[Device | Sharding | Format | None]"  [arg-type]
+jax/_src/api.py:2738: error: "PjitFunction" has no attribute "trace"  [attr-defined]
+jax/_src/hijax.py:401: error: Cannot assign to a method  [method-assign]
+jax/_src/hijax.py:402: error: Incompatible types in assignment (expression has type "Callable[[Any], bool]", variable has type "None")  [assignment]
+jax/_src/hijax.py:427: error: Cannot assign to a method  [method-assign]
+jax/_src/hijax.py:554: error: Cannot assign to a method  [method-assign]
+jax/_src/hijax.py:662: error: Cannot assign to a method  [method-assign]
+jax/_src/ffi.py:184: error: "AbstractValue" has no attribute "shape"  [attr-defined]
+jax/_src/ffi.py:493: error: Incompatible types in assignment (expression has type "Sequence[int] | Layout | None | Sequence[Sequence[int] | Layout | None] | None", variable has type "Sequence[Sequence[int] | Layout | None] | None")  [assignment]
+jax/_src/ffi.py:499: error: Incompatible types in assignment (expression has type "tuple[Sequence[int] | Layout | None | Sequence[Sequence[int] | Layout | None] | None]", variable has type "Sequence[Sequence[int] | Layout | None] | None")  [assignment]
+jax/_src/ffi.py:506: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/ffi.py:506: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/ffi.py:639: error: "AbstractValue" has no attribute "sharding"; maybe "shard"?  [attr-defined]
+jax/_src/export/shape_poly.py:239: error: Item "int" of "_DimExpr | int" has no attribute "_to_var"  [union-attr]
+jax/_src/export/shape_poly.py:241: error: Item "int" of "_DimExpr | int" has no attribute "_evaluate"  [union-attr]
+jax/_src/export/shape_poly.py:250: error: "divmod" expects 2 arguments  [misc]
+jax/_src/export/shape_poly.py:252: error: "divmod" expects 2 arguments  [misc]
+jax/_src/export/shape_poly.py:776: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/export/shape_poly.py:943: error: Incompatible types in assignment (expression has type "int", variable has type "_DimExpr")  [assignment]
+jax/_src/export/shape_poly.py:1344: error: Cannot determine type of "shape_assertion_effect"  [has-type]
+jax/_src/export/shape_poly.py:1679: error: Incompatible types in assignment (expression has type "_DimExpr | int", variable has type "int | None")  [assignment]
+jax/_src/export/shape_poly.py:1828: error: Argument 1 to "index" has incompatible type "_DimExpr | int"; expected "SupportsIndex"  [arg-type]
+jax/_src/export/shape_poly.py:1830: error: Item "int" of "_DimExpr | int" has no attribute "_evaluate"  [union-attr]
+jax/_src/export/shape_poly.py:1933: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/export/shape_poly.py:2170: error: "int" has no attribute "dtype"  [attr-defined]
+jax/_src/export/shape_poly.py:2171: error: Incompatible types in assignment (expression has type "_DimExpr | int", target has type "Array")  [assignment]
+jax/_src/export/shape_poly.py:2212: error: Item "int" of "_DimExpr | int" has no attribute "_evaluate"  [union-attr]
+jax/_src/custom_partitioning.py:85: error: Need type annotation for "_sharding_callbacks"  [var-annotated]
+jax/_src/custom_partitioning.py:227: error: Cannot assign to a method  [method-assign]
+jax/_src/custom_batching.py:360: error: Cannot assign to a method  [method-assign]
+jax/_src/export/shape_poly_decision.py:89: error: Argument 1 to "add_implicit_constraints_expr" of "_DecisionByElimination" has incompatible type "_DimExpr | int"; expected "_DimExpr"  [arg-type]
+jax/_src/export/shape_poly_decision.py:247: error: Argument 1 to "add" of "set" has incompatible type "tuple[Comparator, _DimExpr | int]"; expected "tuple[Comparator, _DimExpr]"  [arg-type]
+jax/_src/callback.py:178: error: Item "AbstractMesh" of "Mesh | AbstractMesh" has no attribute "is_scalar"  [union-attr]
+jax/_src/callback.py:776: error: Variable "jax._src.interpreters.mlir.IrValues" is not valid as a type  [valid-type]
+jax/_src/callback.py:776: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/callback.py:867: error: All conditional function variants must have identical signatures  [misc]
+jax/_src/callback.py:867: note: Original:
+jax/_src/callback.py:867: note:     def _wrapped_callback(*args: Any) -> Any
+jax/_src/callback.py:867: note: Redefinition:
+jax/_src/callback.py:867: note:     def _wrapped_callback(token: Any, *args: Any) -> Any
+jax/_src/ad_checkpoint.py:512: error: Missing return statement  [return]
+jax/_src/ad_checkpoint.py:555: error: Cannot assign to a method  [method-assign]
+jax/_src/ad_checkpoint.py:623: error: Argument 1 has incompatible type "Callable[[JaxprTracer], JaxprTracer]"; expected "Callable[[Tracer[Any]], JaxprTracer]"  [arg-type]
+jax/_src/ad_checkpoint.py:771: error: "Callable[[], None]" has no attribute "out_tree"  [attr-defined]
+jax/_src/ad_checkpoint.py:829: error: Incompatible types in assignment (expression has type "tuple[bool, ...]", variable has type "bool")  [assignment]
+jax/_src/ad_checkpoint.py:853: error: Cannot assign to a method  [method-assign]
+jax/_src/ad_checkpoint.py:867: error: Cannot assign to a method  [method-assign]
+jax/_src/export/_export.py:200: error: Variable "jax._src.export._export.HloSharding" is not valid as a type  [valid-type]
+jax/_src/export/_export.py:200: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/export/_export.py:201: error: Variable "jax._src.export._export.HloSharding" is not valid as a type  [valid-type]
+jax/_src/export/_export.py:201: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/export/_export.py:535: error: "type[T]" has no attribute "_fields"  [attr-defined]
+jax/_src/export/_export.py:672: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/export/_export.py:793: error: "Lowered" has no attribute "compile_args"; maybe "compiler_ir"?  [attr-defined]
+jax/_src/export/_export.py:798: error: "Lowering" has no attribute "_platforms"  [attr-defined]
+jax/_src/export/_export.py:857: error: Incompatible types in assignment (expression has type "tuple[Any, ...]", variable has type "list[ShapedArray]")  [assignment]
+jax/_src/export/_export.py:858: error: Incompatible types in assignment (expression has type "tuple[Any, ...]", variable has type "list[ShapedArray]")  [assignment]
+jax/_src/export/_export.py:893: error: Argument 1 to "export" has incompatible type "Callable[..., Any]"; expected "Wrapped"  [arg-type]
+jax/_src/export/_export.py:893: note: "function" is missing following "Wrapped" protocol members:
+jax/_src/export/_export.py:893: note:     lower, trace
+jax/_src/export/_export.py:893: note: "Wrapped.__call__" has type "def __call__(self, *args: Any, **kwargs: Any) -> Any"
+jax/_src/export/_export.py:909: error: "Lowering" has no attribute "_platforms"  [attr-defined]
+jax/_src/export/serialization.py:307: error: Argument 1 to "create_from_uniques" of "_SerializedUniques" has incompatible type "list[ShapedArray]"; expected "list[AbstractValue]"  [arg-type]
+jax/_src/export/serialization.py:307: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+jax/_src/export/serialization.py:307: note: Consider using "Sequence" instead, which is covariant
+jax/_src/export/serialization.py:314: error: Argument 1 to "create_from_uniques" of "_SerializedUniques" has incompatible type "list[ShapedArray]"; expected "list[AbstractValue]"  [arg-type]
+jax/_src/export/serialization.py:314: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+jax/_src/export/serialization.py:314: note: Consider using "Sequence" instead, which is covariant
+jax/_src/export/serialization.py:715: error: Incompatible types in assignment (expression has type "tuple[str, ...]", variable has type "tuple[()]")  [assignment]
+jax/_src/export/serialization.py:856: error: Variable "jax._src.export._export.HloSharding" is not valid as a type  [valid-type]
+jax/_src/export/serialization.py:856: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/error_check.py:69: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/error_check.py:86: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/_src/error_check.py:86: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/error_check.py:117: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/error_check.py:170: error: Incompatible types in assignment (expression has type "TracebackType | None", variable has type "Traceback | None")  [assignment]
+jax/_src/error_check.py:182: error: "Array" has no attribute "any"  [attr-defined]
+jax/_src/error_check.py:193: error: "Array" has no attribute "any"  [attr-defined]
+jax/_src/dlpack.py:46: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dlpack.py:46: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dlpack.py:55: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/dlpack.py:55: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/dlpack.py:70: error: "Array" has no attribute "devices"; maybe "device"?  [attr-defined]
+jax/numpy/__init__.pyi:59: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:59: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:60: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:60: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:62: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:62: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:65: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:65: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:66: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:66: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:67: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:67: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:69: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:69: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:71: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:71: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:73: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:73: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:75: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:75: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:77: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:77: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:88: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:88: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:89: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:89: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:91: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:91: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:94: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:94: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:95: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:95: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:96: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:96: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:98: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:98: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:100: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:100: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:102: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:102: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:104: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:104: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:106: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:106: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:115: error: Variable "jax.numpy.bool" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:115: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:121: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:121: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:122: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:122: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:123: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:123: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:124: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:124: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:126: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:126: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:127: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:127: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:128: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:128: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:129: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:129: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:130: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:130: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:131: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:131: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:132: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:132: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:133: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:133: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:134: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:134: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:135: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:135: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:136: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:136: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:137: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:137: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:138: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:138: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:140: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:140: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:142: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:142: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:145: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:145: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:148: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:148: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:149: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:149: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:150: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:150: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:151: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:151: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:155: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:155: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:156: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:156: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:157: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:157: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:158: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:158: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:159: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:159: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:160: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:160: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:161: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:161: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:163: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:163: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:169: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:169: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:174: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:174: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:176: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:176: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:183: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:183: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:186: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:186: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:189: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:189: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:191: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:191: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:192: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:192: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:197: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:197: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:199: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:199: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:202: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:202: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:203: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:203: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:208: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:208: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:213: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:213: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:214: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:214: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:215: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:215: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:215: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:216: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:216: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:217: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:217: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:218: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:218: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:222: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:222: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:224: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:224: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:229: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:229: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:231: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:231: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:236: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:236: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:238: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:238: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:241: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:241: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:244: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:244: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:247: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:247: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:253: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:253: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:257: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:257: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:258: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:258: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:259: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:259: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:260: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:260: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:262: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:262: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:265: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:265: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:268: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:268: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:277: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:277: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:281: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:281: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:283: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:283: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:285: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:285: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:288: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:288: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:290: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:290: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:291: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:291: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:294: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:294: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:301: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:301: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:302: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:302: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:303: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:303: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:305: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:305: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:307: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:307: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:309: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:309: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:310: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:310: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:311: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:311: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:313: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:313: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:314: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:314: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:315: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:315: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:316: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:316: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:317: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:317: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:319: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:319: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:320: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:320: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:322: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:322: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:323: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:323: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:324: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:324: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:325: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:325: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:327: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:327: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:329: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:329: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:330: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:330: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:331: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:331: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:333: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:333: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:334: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:334: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:341: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:341: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:341: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:343: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:343: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:343: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:345: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:345: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:346: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:346: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:348: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:348: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:349: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:349: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:352: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:352: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:353: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:353: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:355: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:355: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:356: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:356: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:361: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:361: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:363: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:363: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:364: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:364: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:366: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:366: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:368: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:368: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:369: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:369: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:370: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:370: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:371: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:371: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:373: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:373: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:374: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:374: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:376: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:376: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:377: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:377: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:381: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:381: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:384: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:384: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:385: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:385: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:388: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:388: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:389: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:389: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:393: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:393: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:397: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:397: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:405: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:405: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:407: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:407: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:411: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:411: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:423: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:423: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:432: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:432: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:437: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:437: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:439: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:439: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:445: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:445: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:449: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:449: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:452: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:452: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:453: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:453: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:456: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:456: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:458: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:458: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:459: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:459: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:460: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:460: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:461: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:461: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:462: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:462: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:463: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:463: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:464: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:464: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:465: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:465: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:467: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:467: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:470: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:470: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:473: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:473: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:477: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:477: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:480: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:480: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:481: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:481: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:498: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:498: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:500: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:500: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:501: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:501: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:502: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:502: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:503: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:503: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:504: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:504: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:505: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:505: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:508: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:508: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:512: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:512: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:517: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:517: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:519: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:519: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:520: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:520: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:523: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:523: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:524: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:524: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:524: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:528: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:528: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:531: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:531: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:532: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:532: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:535: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:535: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:540: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:540: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:543: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:543: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:544: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:544: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:547: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:547: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:548: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:548: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:549: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:549: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:550: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:550: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:554: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:554: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:555: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:555: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:556: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:556: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:557: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:557: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:558: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:558: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:561: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:561: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:562: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:562: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:563: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:563: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:565: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:565: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:566: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:566: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:567: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:567: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:568: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:568: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:572: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:572: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:574: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:574: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:575: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:575: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:576: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:576: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:577: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:577: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:578: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:578: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:580: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:580: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:584: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:584: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:587: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:587: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:590: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:590: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:596: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:596: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:597: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:597: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:598: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:598: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:609: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:609: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:610: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:610: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:611: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:611: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:612: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:612: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:613: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:613: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:615: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:615: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:616: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:616: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:617: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:617: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:618: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:618: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:619: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:619: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:621: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:621: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:621: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:622: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:622: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:623: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:623: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:625: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:625: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:626: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:626: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:627: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:627: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:628: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:628: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:629: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:629: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:632: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:632: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:634: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:634: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:635: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:635: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:636: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:636: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:637: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:637: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:638: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:638: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:639: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:639: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:640: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:640: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:641: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:641: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:642: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:642: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:645: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:645: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:647: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:647: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:651: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:651: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:653: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:653: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:657: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:657: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:659: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:659: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:663: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:663: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:665: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:665: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:670: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:670: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:671: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:671: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:672: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:672: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:673: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:673: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:677: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:677: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:680: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:680: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:681: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:681: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:682: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:682: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:688: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:688: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:689: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:689: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:691: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:691: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:692: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:692: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:693: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:693: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:694: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:694: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:695: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:695: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:699: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:699: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:699: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:701: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:701: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:702: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:702: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:705: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:705: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:708: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:708: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:709: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:709: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:710: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:710: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:711: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:711: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:713: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:713: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:714: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:714: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:716: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:716: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:717: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:717: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:718: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:718: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:722: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:722: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:723: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:723: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:724: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:724: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:726: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:726: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:732: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:732: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:737: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:737: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:737: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:739: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:739: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:739: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:741: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:741: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:742: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:742: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:743: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:743: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:744: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:744: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:744: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:747: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:747: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:748: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:748: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:751: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:751: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:752: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:752: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:753: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:753: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:754: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:754: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:758: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:758: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:760: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:760: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:760: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:762: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:762: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:763: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:763: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:764: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:764: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:767: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:767: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:769: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:769: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:769: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:771: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:771: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:773: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:773: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:773: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:775: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:775: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:776: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:776: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:777: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:777: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:777: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:780: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:780: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:783: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:783: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:784: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:784: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:786: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:786: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:787: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:787: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:788: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:788: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:790: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:790: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:794: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:794: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:797: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:797: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:798: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:798: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:802: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:802: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:804: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:804: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:808: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:808: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:811: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:811: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:812: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:812: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:816: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:816: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:818: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:818: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:820: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:820: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:821: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:821: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:823: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:823: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:825: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:825: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:826: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:826: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:827: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:827: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:828: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:828: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:829: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:829: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:830: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:830: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:832: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:832: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:833: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:833: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:834: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:834: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:835: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:835: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:836: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:836: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:837: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:837: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:838: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:838: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:840: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:840: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:840: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:842: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:842: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:845: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:845: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:847: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:847: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:849: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:849: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:851: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:851: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:853: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:853: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:856: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:856: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:857: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:857: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:858: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:858: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:860: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:860: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:862: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:862: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:863: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:863: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:864: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:864: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:865: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:865: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:869: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:869: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:873: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:873: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:874: error: Variable "jax._src.typing.DType" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:874: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:875: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:875: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:876: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:876: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:877: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:877: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:879: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:879: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:880: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:880: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:881: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:881: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:882: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:882: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:886: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:886: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:887: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:887: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:889: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:889: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:890: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:890: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:891: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:891: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:895: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:895: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:896: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:896: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:900: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:900: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:902: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:902: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:903: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:903: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:904: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:904: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:905: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:905: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:906: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:906: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:908: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:908: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:909: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:909: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:911: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:911: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:912: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:912: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:914: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:914: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:922: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:922: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:923: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:923: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:925: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:925: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:926: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:926: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:930: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:930: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:931: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:931: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:933: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:933: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:936: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:936: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:939: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:939: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:941: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:941: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:941: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:943: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:943: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:946: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:946: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:948: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:948: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:951: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:951: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:952: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:952: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:957: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:957: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:959: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:959: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:960: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:960: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:966: error: Variable "jax._src.basearray.StaticScalar" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:966: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:971: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:971: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:972: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:972: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:975: error: Variable "jax._src.basearray.StaticScalar" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:975: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:980: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:980: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:981: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:981: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:982: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:982: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:985: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:985: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:987: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:987: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:989: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:989: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:997: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:997: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:998: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:998: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:999: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:999: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1000: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1000: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1003: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1003: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1005: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1005: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1009: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1009: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1010: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1010: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1011: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1011: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1012: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1012: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1016: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1016: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1017: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1017: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1018: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1018: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1028: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1028: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1029: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1029: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1032: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1032: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1045: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1045: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1048: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1048: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1050: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1050: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1051: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1051: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1052: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1052: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1053: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1053: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1054: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1054: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1055: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1055: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1056: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1056: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1057: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1057: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1059: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1059: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1061: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1061: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1064: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1064: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1066: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1066: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1067: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1067: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1068: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1068: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1070: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1070: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1072: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1072: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1072: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1074: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1074: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1076: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1076: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1077: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1077: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1078: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1078: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1080: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1080: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1081: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1081: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1083: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1083: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1086: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1086: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1087: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1087: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1090: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1090: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1091: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1091: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1095: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1095: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1097: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1097: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1100: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1100: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/numpy/__init__.pyi:1101: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/numpy/__init__.pyi:1101: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/image/scale.py:93: error: Unsupported operand types for + ("Array" and "float")  [operator]
+jax/_src/image/scale.py:124: error: Unsupported operand types for + ("Array" and "float")  [operator]
+jax/_src/image/scale.py:131: error: Value of type "float" is not indexable  [index]
+jax/_src/image/scale.py:132: error: Value of type "Array" is not indexable  [index]
+jax/_src/image/scale.py:135: error: Value of type "Array" is not indexable  [index]
+jax/_src/image/scale.py:143: error: "Array" has no attribute "astype"  [attr-defined]
+jax/_src/image/scale.py:148: error: "Array" has no attribute "at"  [attr-defined]
+jax/_src/image/scale.py:403: error: Unsupported operand types for + ("Array" and "float")  [operator]
+jax/_src/debugger/colab_debugger.py:227: error: Incompatible types in assignment (expression has type "DebuggerView", variable has type "IO[str]")  [assignment]
+jax/_src/cudnn/scaled_matmul_stablehlo.py:50: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/cudnn/scaled_matmul_stablehlo.py:50: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/cudnn/scaled_matmul_stablehlo.py:51: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/cudnn/scaled_matmul_stablehlo.py:51: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/cudnn/scaled_matmul_stablehlo.py:494: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/cudnn/scaled_matmul_stablehlo.py:494: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/cudnn/scaled_matmul_stablehlo.py:507: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/cudnn/scaled_matmul_stablehlo.py:507: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/cudnn/scaled_matmul_stablehlo.py:777: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/_src/cudnn/scaled_matmul_stablehlo.py:777: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/__init__.py:26: error: Module "jax" has no attribute "_site_hooks"  [attr-defined]
+jax/__init__.py:230: error: Incompatible types in assignment (expression has type "SimpleNamespace", variable has type Module)  [assignment]
+jax/nn/__init__.pyi:28: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:28: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:31: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:31: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:32: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:32: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:33: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:33: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:34: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:34: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:35: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:35: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:39: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:39: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:40: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:40: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:47: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:47: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:48: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:48: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:49: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:49: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:50: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:50: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:51: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:51: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:55: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:55: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:56: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:56: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:61: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:61: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:62: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:62: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:67: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:67: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:68: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:68: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:69: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:69: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:70: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:70: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:71: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:71: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:72: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:72: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:73: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:73: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:74: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:74: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:76: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:76: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:78: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:78: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:81: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:81: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:83: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:83: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:88: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:88: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:90: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:90: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:93: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:93: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:97: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:97: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:99: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:99: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:103: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:103: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:107: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:107: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:109: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:109: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:112: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:112: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:114: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:114: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:123: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:123: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:124: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:124: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:126: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:126: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:128: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:128: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:137: error: Variable "jax._src.typing.DTypeLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:137: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:139: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:139: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:140: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:140: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:141: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:141: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:142: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:142: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:144: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:144: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:146: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:146: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:148: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:148: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:149: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:149: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:150: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:150: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:151: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:151: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:153: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:153: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:155: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:155: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:156: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:156: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:157: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:157: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:158: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:158: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:160: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:160: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:161: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:161: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/nn/__init__.pyi:162: error: Variable "jax._src.basearray.ArrayLike" is not valid as a type  [valid-type]
+jax/nn/__init__.pyi:162: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/gpu_info.py:219: error: "Device" has no attribute "compute_capability"  [attr-defined]
+jax/_src/flatten_util.py:69: error: Unsupported left operand type for == (DType?)  [operator]
+jax/_src/flatten_util.py:79: error: "Array" has no attribute "ravel"  [attr-defined]
+jax/_src/flatten_util.py:87: error: "Array" has no attribute "reshape"; maybe "shape"?  [attr-defined]
+jax/_src/flatten_util.py:106: error: "Array" has no attribute "reshape"; maybe "shape"?  [attr-defined]
+jax/_src/compute_on.py:173: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/compute_on.py:331: error: Incompatible types in assignment (expression has type "tuple[bool, ...]", variable has type "list[bool]")  [assignment]
+jax/_src/compute_on.py:477: error: Cannot assign to a method  [method-assign]
+jax/_src/checkify.py:200: error: Variable "jax._src.checkify.Int" is not valid as a type  [valid-type]
+jax/_src/checkify.py:200: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/checkify.py:201: error: Variable "jax._src.checkify.Int" is not valid as a type  [valid-type]
+jax/_src/checkify.py:201: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/checkify.py:216: error: Variable "jax._src.checkify.Int" is not valid as a type  [valid-type]
+jax/_src/checkify.py:216: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/checkify.py:240: error: Need type annotation for "error_mapping" (hint: "error_mapping: dict[<type>, <type>] = ...")  [var-annotated]
+jax/_src/checkify.py:242: error: Variable "jax._src.checkify.Int" is not valid as a type  [valid-type]
+jax/_src/checkify.py:242: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+jax/_src/checkify.py:245: error: Value of type "bool | Array" is not indexable  [index]
+jax/_src/checkify.py:247: error: Value of type Int? is not indexable  [index]
+jax/_src/checkify.py:375: error: Incompatible types in assignment (expression has type "tuple[()]", variable has type "list[Any]")  [assignment]
+jax/_src/checkify.py:472: error: Incompatible types in assignment (expression has type "Callable[[Any], bool]", variable has type "None")  [assignment]
+jax/_src/checkify.py:632: error: Incompatible types in assignment (expression has type "Array", variable has type "tuple[Any, ...]")  [assignment]
+jax/_src/checkify.py:633: error: "tuple[Any, ...]" has no attribute "dtype"  [attr-defined]
+jax/_src/checkify.py:634: error: "tuple[Any, ...]" has no attribute "dtype"  [attr-defined]
+jax/_src/checkify.py:635: error: Unsupported operand types for < ("tuple[Any, ...]" and "int")  [operator]
+jax/_src/checkify.py:652: error: Incompatible types in assignment (expression has type "Array", variable has type "tuple[Any, ...]")  [assignment]
+jax/_src/checkify.py:653: error: Unsupported operand types for < ("tuple[Any, ...]" and "int")  [operator]
+jax/_src/checkify.py:681: error: "Array" has no attribute "astype"  [attr-defined]
+jax/_src/buffer_callback.py:140: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+jax/_src/blocked_sampler.py:160: error: Value of type "Array" is not indexable  [index]
+jax/_src/blocked_sampler.py:161: error: Value of type "Array" is not indexable  [index]
+conftest.py:120: error: Incompatible types in assignment (expression has type "int", variable has type "str | None")  [assignment]
+conftest.py:127: error: Unsupported operand types for % ("int" and "str")  [operator]
+conftest.py:131: error: Incompatible types in assignment (expression has type "int", variable has type "str | None")  [assignment]
+conftest.py:145: error: Unsupported operand types for % ("int" and "str")  [operator]
+conftest.py:154: error: Incompatible types in assignment (expression has type "int", variable has type "str | None")  [assignment]
+conftest.py:155: error: Unsupported operand types for <= ("str" and "int")  [operator]
+conftest.py:162: error: Unsupported operand types for % ("int" and "str")  [operator]
+jax/_src/hypothesis_test_util.py:194: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Found 821 errors in 48 files (checked 120 source files)

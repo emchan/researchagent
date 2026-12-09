@@ -1,0 +1,11 @@
+ran: cargo check --offline --locked exit=101
+error: failed to get `cuda-device` as a dependency of package `nccl-device-sys v0.1.0 (/mnt/f/git-repos/nccl/contrib/nccl4rust/crates/nccl-device-sys)`
+
+Caused by:
+  failed to load source for dependency `cuda-device`
+
+Caused by:
+  unable to update https://github.com/NVlabs/cuda-oxide.git?rev=c9a55dfb5e7c06f17aa8a50c1d17ae8bfa984fda#c9a55dfb
+
+Caused by:
+  can't checkout from 'https://github.com/NVlabs/cuda-oxide.git': you are in the offline mode (--offline)

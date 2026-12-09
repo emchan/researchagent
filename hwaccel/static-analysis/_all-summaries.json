@@ -1,0 +1,1124 @@
+{
+ "llama-cpp": {
+  "project": "llama-cpp",
+  "head": "713fee7fb05ceb2d5850dece2233019254da2055",
+  "checked_date": "2026-12-09",
+  "tracked_files": 4857,
+  "license": "LICENSE: MIT License",
+  "findings_total": 241,
+  "findings_by_severity": {
+   "medium": 2,
+   "high": 239
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 3,
+   "reported (unverified; possible false positive; redacted)": 238
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 3,
+   "git grep (secret pattern)": 238
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed-env": 6,
+    "failed": 2
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 5,
+  "python_checked": 6,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 238,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 100,
+   "cuda_kernel_launch(<<<)": 61,
+   "cuda_runtime_api(cudaXxx() calls)": 27,
+   "hip_api(hipXxx() calls)": 2,
+   "sycl(sycl::/nd_range/kernel_handler)": 77,
+   "opencl(clXxx API)": 44,
+   "metal(MTL/MTLCommand)": 11,
+   "vulkan(vkCmd/VkDevice)": 5,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 2,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 12,
+   "capability_api(make_callgraph CAP_RE subset)": 88
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "cutlass": {
+  "project": "cutlass",
+  "head": "3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc",
+  "checked_date": "2026-12-09",
+  "tracked_files": 8254,
+  "license": "LICENSE.txt: Copyright (c) 2017 - 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+  "findings_total": 94,
+  "findings_by_severity": {
+   "medium": 6,
+   "high": 88
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 6,
+   "reported (unverified; possible false positive; redacted)": 88
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 6,
+   "git grep (secret pattern)": 88
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed": 6
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 5,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 88,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 145,
+   "cuda_kernel_launch(<<<)": 137,
+   "cuda_runtime_api(cudaXxx() calls)": 371,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 1,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 1,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 1,
+   "rust_unsafe(unsafe blocks)": 6,
+   "capability_api(make_callgraph CAP_RE subset)": 683
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "sycl-compiler": {
+  "project": "sycl-compiler",
+  "head": "aee9e285a9a04dcd4f8260fd80142a64e5fb1247",
+  "checked_date": "2026-12-09",
+  "tracked_files": 198427,
+  "license": "LICENSE.TXT: ==============================================================================",
+  "findings_total": 300,
+  "findings_by_severity": {
+   "high": 300
+  },
+  "findings_by_status": {
+   "reported (unverified; possible false positive; redacted)": 300
+  },
+  "findings_by_tool": {
+   "git grep (secret pattern)": 300
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed-env": 6
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 5,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 1663,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 362,
+   "cuda_kernel_launch(<<<)": 157,
+   "cuda_runtime_api(cudaXxx() calls)": 87,
+   "hip_api(hipXxx() calls)": 54,
+   "sycl(sycl::/nd_range/kernel_handler)": 4014,
+   "opencl(clXxx API)": 340,
+   "metal(MTL/MTLCommand)": 33,
+   "vulkan(vkCmd/VkDevice)": 15,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 1,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 424,
+   "capability_api(make_callgraph CAP_RE subset)": 318
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "sycl-tla": {
+  "project": "sycl-tla",
+  "head": "6274f15daf19370d50ee803cf9676f88ef05151f",
+  "checked_date": "2026-12-09",
+  "tracked_files": 5706,
+  "license": "LICENSE.txt: Copyright (c) 2017 - 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+  "findings_total": 8,
+  "findings_by_severity": {
+   "medium": 6,
+   "high": 2
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 6,
+   "reported (unverified; possible false positive; redacted)": 2
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 6,
+   "git grep (secret pattern)": 2
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed": 6
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 5,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 2,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 42,
+   "cuda_kernel_launch(<<<)": 61,
+   "cuda_runtime_api(cudaXxx() calls)": 119,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 110,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 1,
+   "capability_api(make_callgraph CAP_RE subset)": 184
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "directml": {
+  "project": "directml",
+  "head": "8700779fe7a09ea7a007cf3d7ab4293c78e41017",
+  "checked_date": "2026-12-09",
+  "tracked_files": 1664,
+  "license": "LICENSE: MIT License",
+  "findings_total": 54,
+  "findings_by_severity": {
+   "high": 53,
+   "medium": 1
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 31,
+   "reported (unverified; possible false positive; redacted)": 23
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 31,
+   "git grep (secret pattern)": 23
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed-env": 4,
+    "failed": 2
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 23,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 0,
+   "cuda_kernel_launch(<<<)": 2,
+   "cuda_runtime_api(cudaXxx() calls)": 0,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 0,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 0,
+   "capability_api(make_callgraph CAP_RE subset)": 1
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "nccl": {
+  "project": "nccl",
+  "head": "351f33fd087e0c4d0cfb99f1c61dc13da7996c28",
+  "checked_date": "2026-12-09",
+  "tracked_files": 1531,
+  "license": "LICENSE.txt: ",
+  "findings_total": 48,
+  "findings_by_severity": {
+   "high": 47,
+   "medium": 1
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 30,
+   "reported (unverified; possible false positive; redacted)": 18
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 30,
+   "git grep (secret pattern)": 18
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed-env": 7,
+    "failed": 1
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "ran: cargo check --offline --locked exit=101",
+  "secret_pattern_hits_raw": 18,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 141,
+   "cuda_kernel_launch(<<<)": 36,
+   "cuda_runtime_api(cudaXxx() calls)": 132,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 1,
+   "opencl(clXxx API)": 1,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 18,
+   "capability_api(make_callgraph CAP_RE subset)": 20
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)",
+   "cargo check --offline"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "rccl": {
+  "project": "rccl",
+  "head": "57e58688f44c77076ad536ef1f6b68741fc6e694",
+  "checked_date": "2026-12-09",
+  "tracked_files": 783,
+  "license": "LICENSE.txt: ",
+  "findings_total": 36,
+  "findings_by_severity": {
+   "high": 36
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 30,
+   "reported (unverified; possible false positive; redacted)": 6
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 30,
+   "git grep (secret pattern)": 6
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed-env": 7,
+    "failed": 1
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 6,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 45,
+   "cuda_kernel_launch(<<<)": 5,
+   "cuda_runtime_api(cudaXxx() calls)": 45,
+   "hip_api(hipXxx() calls)": 61,
+   "sycl(sycl::/nd_range/kernel_handler)": 1,
+   "opencl(clXxx API)": 1,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 1,
+   "capability_api(make_callgraph CAP_RE subset)": 56
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "msccl": {
+  "project": "msccl",
+  "head": "ed4d30a87e955bdf76116242574908eb85dad32a",
+  "checked_date": "2026-12-09",
+  "tracked_files": 168,
+  "license": "LICENSE.txt: ",
+  "findings_total": 3,
+  "findings_by_severity": {
+   "high": 3
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 3
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 3
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed-env": 5,
+    "pass": 2,
+    "failed": 1
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 2,
+   "ran": 2
+  },
+  "node_checked": 0,
+  "python_checked": 1,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 0,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 23,
+   "cuda_kernel_launch(<<<)": 1,
+   "cuda_runtime_api(cudaXxx() calls)": 24,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 1,
+   "opencl(clXxx API)": 1,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 0,
+   "capability_api(make_callgraph CAP_RE subset)": 2
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)",
+   "gcc -fanalyzer (passed-syntax subset)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "deep-gemm": {
+  "project": "deep-gemm",
+  "head": "09e7d8e7edfb12b84042526bff814844b2c1dbbf",
+  "checked_date": "2026-12-09",
+  "tracked_files": 189,
+  "license": "LICENSE: MIT License",
+  "findings_total": 19,
+  "findings_by_severity": {
+   "medium": 8,
+   "high": 11
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 8,
+   "reported (unverified; possible false positive; redacted)": 11
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 8,
+   "git grep (secret pattern)": 11
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed": 8
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 11,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 30,
+   "cuda_kernel_launch(<<<)": 0,
+   "cuda_runtime_api(cudaXxx() calls)": 30,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 0,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 4,
+   "rust_unsafe(unsafe blocks)": 0,
+   "capability_api(make_callgraph CAP_RE subset)": 87
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "cuda-tile": {
+  "project": "cuda-tile",
+  "head": "25732e3308abd43c0aa9007a7b3b012598bbcf15",
+  "checked_date": "2026-12-09",
+  "tracked_files": 456,
+  "license": "LICENSE.txt: ==============================================================================",
+  "findings_total": 39,
+  "findings_by_severity": {
+   "high": 39
+  },
+  "findings_by_status": {
+   "reported (unverified; possible false positive; redacted)": 39
+  },
+  "findings_by_tool": {
+   "git grep (secret pattern)": 39
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed-env": 8
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 39,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 0,
+   "cuda_kernel_launch(<<<)": 0,
+   "cuda_runtime_api(cudaXxx() calls)": 2,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 2,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 0,
+   "capability_api(make_callgraph CAP_RE subset)": 1
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "thunderkittens": {
+  "project": "thunderkittens",
+  "head": "67845f5fa48d05343dbbc1ba1403f11061f08d2d",
+  "checked_date": "2026-12-09",
+  "tracked_files": 513,
+  "license": "LICENSE: MIT License",
+  "findings_total": 31,
+  "findings_by_severity": {
+   "high": 31
+  },
+  "findings_by_status": {
+   "reported (unverified; possible false positive; redacted)": 31
+  },
+  "findings_by_tool": {
+   "git grep (secret pattern)": 31
+  },
+  "gcc_syntax_samples": {
+   "attempted": 0,
+   "outcomes": {}
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 31,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 178,
+   "cuda_kernel_launch(<<<)": 66,
+   "cuda_runtime_api(cudaXxx() calls)": 88,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 0,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 7,
+   "rust_unsafe(unsafe blocks)": 0,
+   "capability_api(make_callgraph CAP_RE subset)": 4
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "megakernels": {
+  "project": "megakernels",
+  "head": "7309cec801537b61fea3b50d7dfe454a6cde578e",
+  "checked_date": "2026-12-09",
+  "tracked_files": 61,
+  "license": "LICENSE: MIT License",
+  "findings_total": 6,
+  "findings_by_severity": {
+   "high": 6
+  },
+  "findings_by_status": {
+   "reported (unverified; possible false positive; redacted)": 6
+  },
+  "findings_by_tool": {
+   "git grep (secret pattern)": 6
+  },
+  "gcc_syntax_samples": {
+   "attempted": 0,
+   "outcomes": {}
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 0,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 6,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 17,
+   "cuda_kernel_launch(<<<)": 0,
+   "cuda_runtime_api(cudaXxx() calls)": 0,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 0,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 0,
+   "capability_api(make_callgraph CAP_RE subset)": 1
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "mlx": {
+  "project": "mlx",
+  "head": "85e9a4ea9b9d9b2fe6f5d0a382f86671d30dea69",
+  "checked_date": "2026-12-09",
+  "tracked_files": 1004,
+  "license": "LICENSE: MIT License",
+  "findings_total": 17,
+  "findings_by_severity": {
+   "high": 15,
+   "medium": 2
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 8,
+   "reported (unverified; possible false positive; redacted)": 7,
+   "reported (unverified)": 2
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 8,
+   "git grep (secret pattern)": 7,
+   "node 18 --check": 2
+  },
+  "gcc_syntax_samples": {
+   "attempted": 8,
+   "outcomes": {
+    "failed": 3,
+    "failed-env": 4,
+    "pass": 1
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 1,
+   "ran": 1
+  },
+  "node_checked": 2,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 7,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 74,
+   "cuda_kernel_launch(<<<)": 1,
+   "cuda_runtime_api(cudaXxx() calls)": 15,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 0,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 53,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 1,
+   "capability_api(make_callgraph CAP_RE subset)": 10
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)",
+   "gcc -fanalyzer (passed-syntax subset)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "openvino": {
+  "project": "openvino",
+  "head": "06bc815e5a4d6b17abe436b2539b84ccc5ec3595",
+  "checked_date": "2026-12-09",
+  "tracked_files": 19558,
+  "license": "LICENSE: Apache License",
+  "findings_total": 118,
+  "findings_by_severity": {
+   "medium": 3,
+   "high": 115
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 3,
+   "reported (unverified; possible false positive; redacted)": 115
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 3,
+   "git grep (secret pattern)": 115
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed": 3,
+    "failed-env": 3
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 5,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 115,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 2,
+   "cuda_kernel_launch(<<<)": 1,
+   "cuda_runtime_api(cudaXxx() calls)": 0,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 46,
+   "opencl(clXxx API)": 50,
+   "metal(MTL/MTLCommand)": 9,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 18,
+   "capability_api(make_callgraph CAP_RE subset)": 200
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "pytorch": {
+  "project": "pytorch",
+  "head": "80de7d1100e5d566c62be25bc8ccaf92ca9a32f4",
+  "checked_date": "2026-12-09",
+  "tracked_files": 22403,
+  "license": "LICENSE: From PyTorch:",
+  "findings_total": 305,
+  "findings_by_severity": {
+   "medium": 2,
+   "high": 303
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 2,
+   "reported (unverified; possible false positive; redacted)": 300,
+   "reported (unverified)": 3
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 2,
+   "git grep (secret pattern)": 300,
+   "node 18 --check": 3
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed-env": 4,
+    "failed": 2
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 5,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 533,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 295,
+   "cuda_kernel_launch(<<<)": 161,
+   "cuda_runtime_api(cudaXxx() calls)": 160,
+   "hip_api(hipXxx() calls)": 29,
+   "sycl(sycl::/nd_range/kernel_handler)": 99,
+   "opencl(clXxx API)": 3,
+   "metal(MTL/MTLCommand)": 29,
+   "vulkan(vkCmd/VkDevice)": 17,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 1,
+   "triton(@triton.jit/tl.)": 264,
+   "rust_unsafe(unsafe blocks)": 175,
+   "capability_api(make_callgraph CAP_RE subset)": 388
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "tensorrt-llm": {
+  "project": "tensorrt-llm",
+  "head": "1cebe64b248006ae552b5647afd28d935dcc17ca",
+  "checked_date": "2026-12-09",
+  "tracked_files": 25354,
+  "license": "LICENSE: Copyright (c) 2011-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+  "findings_total": 305,
+  "findings_by_severity": {
+   "medium": 4,
+   "high": 301
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 5,
+   "reported (unverified; possible false positive; redacted)": 300
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 5,
+   "git grep (secret pattern)": 300
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed": 4,
+    "failed-env": 2
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 0,
+   "ran": 0
+  },
+  "node_checked": 10,
+  "python_checked": 4,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 7396,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 611,
+   "cuda_kernel_launch(<<<)": 182,
+   "cuda_runtime_api(cudaXxx() calls)": 679,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 2,
+   "opencl(clXxx API)": 0,
+   "metal(MTL/MTLCommand)": 0,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 0,
+   "triton(@triton.jit/tl.)": 432,
+   "rust_unsafe(unsafe blocks)": 62,
+   "capability_api(make_callgraph CAP_RE subset)": 1586
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ },
+ "linux": {
+  "project": "linux",
+  "head": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+  "checked_date": "2026-12-09",
+  "tracked_files": 97399,
+  "license": "COPYING: The Linux Kernel is provided under:",
+  "findings_total": 331,
+  "findings_by_severity": {
+   "high": 328,
+   "medium": 3
+  },
+  "findings_by_status": {
+   "reported (unverified; environment-limited check)": 31,
+   "reported (unverified; possible false positive; redacted)": 300
+  },
+  "findings_by_tool": {
+   "gcc 13.3.0 -fsyntax-only": 31,
+   "git grep (secret pattern)": 300
+  },
+  "gcc_syntax_samples": {
+   "attempted": 6,
+   "outcomes": {
+    "failed": 2,
+    "pass": 4
+   }
+  },
+  "gcc_fanalyzer_samples": {
+   "attempted": 4,
+   "ran": 4
+  },
+  "node_checked": 0,
+  "python_checked": 0,
+  "cargo": "not-run: no Cargo.toml in this project",
+  "secret_pattern_hits_raw": 1644,
+  "symbol_index_file_counts": {
+   "cuda_kernel_marker(__global__/__device__)": 1,
+   "cuda_kernel_launch(<<<)": 45,
+   "cuda_runtime_api(cudaXxx() calls)": 0,
+   "hip_api(hipXxx() calls)": 0,
+   "sycl(sycl::/nd_range/kernel_handler)": 59,
+   "opencl(clXxx API)": 465,
+   "metal(MTL/MTLCommand)": 273,
+   "vulkan(vkCmd/VkDevice)": 0,
+   "drm_accel(drm/DRM_ACCEL/accel_)": 3150,
+   "triton(@triton.jit/tl.)": 0,
+   "rust_unsafe(unsafe blocks)": 587,
+   "capability_api(make_callgraph CAP_RE subset)": 1082
+  },
+  "ran": [
+   "git grep index",
+   "gcc -fsyntax-only (bounded sample)",
+   "node --check (bounded sample)",
+   "python compile() (bounded sample)",
+   "gcc -fanalyzer (passed-syntax subset)"
+  ],
+  "not_run": [
+   "clang-tidy",
+   "cppcheck",
+   "semgrep",
+   "codeql",
+   "shellcheck",
+   "go vet",
+   "miri",
+   "nvcc/hipcc/icx (no GPU toolchains)",
+   "sanitizer builds",
+   "full-tree compilation"
+  ]
+ }
+}

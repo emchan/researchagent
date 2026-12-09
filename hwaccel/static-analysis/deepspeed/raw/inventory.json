@@ -1,0 +1,153 @@
+{
+ "project": "deepspeed",
+ "repo_dir": "/mnt/f/git-repos/deepspeed",
+ "head": "c5423193a52109a8d12dd506f37a140688d19679",
+ "by_ext": {
+  "(none)": {
+   "files": 25,
+   "bytes": 39969
+  },
+  ".bat": {
+   "files": 3,
+   "bytes": 361
+  },
+  ".cpp": {
+   "files": 71,
+   "bytes": 545175
+  },
+  ".cu": {
+   "files": 47,
+   "bytes": 692547
+  },
+  ".cuh": {
+   "files": 15,
+   "bytes": 56824
+  },
+  ".gif": {
+   "files": 11,
+   "bytes": 132804481
+  },
+  ".h": {
+   "files": 126,
+   "bytes": 1151348
+  },
+  ".hpp": {
+   "files": 1,
+   "bytes": 8794
+  },
+  ".html": {
+   "files": 31,
+   "bytes": 61762
+  },
+  ".in": {
+   "files": 2,
+   "bytes": 585
+  },
+  ".ini": {
+   "files": 1,
+   "bytes": 733
+  },
+  ".jpg": {
+   "files": 6,
+   "bytes": 26625486
+  },
+  ".json": {
+   "files": 27,
+   "bytes": 1052470
+  },
+  ".md": {
+   "files": 170,
+   "bytes": 1799136
+  },
+  ".metal": {
+   "files": 1,
+   "bytes": 2765
+  },
+  ".pdf": {
+   "files": 6,
+   "bytes": 13507155
+  },
+  ".png": {
+   "files": 235,
+   "bytes": 53188350
+  },
+  ".pt": {
+   "files": 1,
+   "bytes": 106
+  },
+  ".py": {
+   "files": 1205,
+   "bytes": 12086203
+  },
+  ".rst": {
+   "files": 20,
+   "bytes": 193461
+  },
+  ".scss": {
+   "files": 9,
+   "bytes": 45251
+  },
+  ".sh": {
+   "files": 11,
+   "bytes": 40958
+  },
+  ".svg": {
+   "files": 7,
+   "bytes": 61932
+  },
+  ".txt": {
+   "files": 13,
+   "bytes": 470049
+  },
+  ".yaml": {
+   "files": 1,
+   "bytes": 3502
+  },
+  ".yapf": {
+   "files": 1,
+   "bytes": 68
+  },
+  ".yml": {
+   "files": 32,
+   "bytes": 175848
+  }
+ },
+ "total_files": 2078,
+ "total_bytes": 244615319,
+ "big_files": [
+  "blogs/deepspeed-superoffload/images/superoffload_cast_transfer.jpg",
+  "blogs/deepspeed-superoffload/images/superoffload_comparison.jpg",
+  "blogs/deepspeed-superoffload/images/superoffload_enable.jpg",
+  "blogs/deepspeed-superoffload/images/superoffload_rollback.jpg",
+  "blogs/deepspeed-superoffload/images/superoffload_schedule.jpg",
+  "blogs/deepspeed-zenflow/images/zenflow-overview.png",
+  "blogs/deepspeed4science/media/Figure2-2.gif",
+  "blogs/deepspeed4science/media/Figure4.gif",
+  "blogs/deepspeed4science/media/Figure5.gif",
+  "blogs/deepspeed4science/media/Figure6-2.gif",
+  "blogs/deepspeed4science/media/Figure8.gif",
+  "blogs/zeropp/assets/images/zero-overview.gif",
+  "docs/assets/files/DeepSpeed_Overview_Japanese_2023Jun7th.pdf",
+  "docs/assets/files/presentation-mlops.pdf",
+  "docs/assets/files/zeroquant_series.pdf",
+  "docs/assets/images/layernorm_deepspeed.gif",
+  "docs/assets/images/softmax_deepspeed.gif"
+ ],
+ "top_dirs": {
+  "deepspeed": 758,
+  "tests": 429,
+  "docs": 272,
+  "blogs": 211,
+  "csrc": 182,
+  "op_builder": 106,
+  ".github": 39,
+  "(root)": 24,
+  "accelerator": 13,
+  "ci": 13,
+  "bin": 10,
+  "requirements": 9,
+  "release": 6,
+  "scripts": 5,
+  ".agents": 1
+ }
+}

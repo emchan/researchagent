@@ -1,0 +1,3 @@
+11	SIM102	collapsible-if
+Found 11 errors.
+4 unsafe fixes available with `--fix --unsafe-fixes`.

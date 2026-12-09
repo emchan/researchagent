@@ -1,0 +1,49 @@
+# thunderkittens — findings (2026-12-09)
+
+Pinned revision `67845f5fa48d05343dbbc1ba1403f11061f08d2d`. 31 finding rows recorded. AI-generated — may have mistakes; verify against source.
+
+All snippets ≤200 chars; `abridged` where trimmed. Secret values `[REDACTED]`. Status vocabulary: `reported` = tool emitted it, NOT manually verified; `false positive` = re-verified as artifact. `no findings` is claimed only where coverage+logs support it (see unscanned.md).
+
+## Counts by rule
+
+| Rule | Count |
+|---|---|
+| secret-pattern-hit | 31 |
+
+## Finding rows
+
+| id | file:line | tool | rule | severity | status | message (abridged) |
+|---|---|---|---|---|---|---|
+| `thunderkittens-fc6a6f247e` | `demos/based/train/src/generation.py:250` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-d9499190fd` | `demos/based/train/src/generation.py:368` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-e7fa001019` | `demos/based/train/src/generation.py:371` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-eeed218469` | `demos/based/train/src/generation.py:387` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-a9b37268a1` | `demos/based/train/src/generation.py:478` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-84aabf8590` | `demos/based/train/src/generation.py:543` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-20654b8baf` | `demos/based/train/src/generation.py:788` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-455afe4b40` | `demos/based/train/src/generation.py:805` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-dacbb7e269` | `demos/based/train/src/models/gpt.py:834` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-49aa486b0b` | `demos/llama/demo_llama_hf.py:140` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-004f3507d7` | `demos/llama/src/model/pretrained.py:23` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-055fe68b9f` | `demos/llama/src/model/pretrained.py:29` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-8e66ccb168` | `demos/llama/src/model/pretrained.py:36` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-b39484ffe3` | `demos/llama/src/model/transformers_modeling_utils.py:2112` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-2d98046ccb` | `demos/llama/src/model/transformers_modeling_utils.py:2199` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-fae88ecfe8` | `demos/llama/src/model/transformers_modeling_utils.py:2322` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-480f498cc0` | `demos/llama/src/model/transformers_modeling_utils.py:2571` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-c5ecf5e297` | `demos/llama/src/model/transformers_modeling_utils.py:3068` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-737453dfc2` | `demos/lolcats/demo_lolcats_hf.py:248` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-2e1a5c08c8` | `demos/lolcats/src/model/pretrained.py:26` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-15555fbf66` | `demos/lolcats/src/model/pretrained.py:32` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-2e05ed7676` | `demos/lolcats/src/model/pretrained.py:39` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-aa0af52683` | `demos/qwen/demo_qwen_hf.py:142` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-8264b31a05` | `demos/qwen/src/model/pretrained.py:22` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-6ea7b0dbc7` | `demos/qwen/src/model/pretrained.py:29` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-25c848b47e` | `demos/qwen/src/model/transformers_modeling_utils.py:2112` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-ac93d04c2c` | `demos/qwen/src/model/transformers_modeling_utils.py:2199` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-c71009e0a9` | `demos/qwen/src/model/transformers_modeling_utils.py:2322` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-423b310b2a` | `demos/qwen/src/model/transformers_modeling_utils.py:2571` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-f103b87e64` | `demos/qwen/src/model/transformers_modeling_utils.py:3068` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+| `thunderkittens-1fea48a4e3` | `kernels/parallel/moe_dispatch_gemm/benchmark.py:204` | git grep (secret pattern) | secret-pattern-hit | high | reported (unverified; possible false positive; redacted) | possible secret/credential assignment (value REDACTED); manual verification NOT performed |
+
+Cross-links: [index.md](index.md) · [checks.md](checks.md) · [unscanned.md](unscanned.md) · [languages.md](languages.md) · [tools.md](tools.md) · aggregate [../_partial-cc-cpp-rust.md](../_partial-cc-cpp-rust.md)

@@ -1,0 +1,19 @@
+{
+ "total_found": 2,
+ "checked": 2,
+ "skipped_cap": 0,
+ "failed": [
+  {
+   "file": "load_tests/common.js",
+   "status": "exit=1",
+   "output": "\n[stderr]\n(node:523589) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/tgi/load_tests/common.js:1\nimport { check } from 'k6';\n^^^^^^\n\nSyntaxError: Cannot use import statement outside a module\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/modules/cjs/loader:1274:20)\n    at node:internal/main/check_syntax:84:41\n    at "
+  },
+  {
+   "file": "load_tests/long.js",
+   "status": "exit=1",
+   "output": "\n[stderr]\n(node:523599) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/tgi/load_tests/long.js:1\nimport { check } from 'k6';\n^^^^^^\n\nSyntaxError: Cannot use import statement outside a module\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/modules/cjs/loader:1274:20)\n    at node:internal/main/check_syntax:84:41\n    at lo"
+  }
+ ],
+ "passed": 0,
+ "timeout": []
+}
