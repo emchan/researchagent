@@ -1,0 +1,139 @@
+<h2 id="ch16-body">Ch 16 — Anatomy of agentic workloads</h2>
+
+<p>
+Before any rack can be sized, the workload has to be dissected. "Agentic AI" is not one workload; it is a family of shapes that differ by orders of magnitude in session length, token pattern, dominant resource, and latency sensitivity. This chapter builds that anatomy: a workload anatomy table, a training-vs-inference contrast, and segment footprint tables for the four buyer groups (frontier labs, hyperscaler clouds, neoclouds, self-hosted enterprises). The supply-side context matters too: TrendForce reports server CPUs — especially from agentic-AI plus inference demand — in short supply through 2026, with Arm-based server CPUs taking a "much larger share" (research notes, sources accessed 2026-12-06, <span class="tag tag-reported">reported</span>). Capacity planning in 2026–2027 is therefore as much about CPU, memory supply, and KV offload as it is about GPUs.
+</p>
+
+<h3>Workload families and the anatomy table</h3>
+<p>
+The workload anatomy table below is the chapter's core artifact. Its rows are the families that recur across Ch 3 (customer deployments), Ch 18 (swarms), and Ch 19 (workflow diagrams); its columns are the five questions every buyer eventually asks: how long is a session, what does the token pattern look like, what resource binds first, and how much does latency actually matter. The token-pattern and dominant-resource columns combine reported hardware facts (HBM capacities, bandwidth figures from Ch 15) with judgment about workload shape; anything not directly sourced is tagged <span class="tag tag-estimate">estimate</span>.
+</p>
+<p>
+Three cross-cutting observations organize the table. First, agentic workloads are <em>prefill-heavy relative to classic chat</em>: repository context, source documents, screenshots, and tool outputs inflate the input side, which shifts pressure onto prefill compute and KV capacity rather than decode throughput. Second, the sandbox is part of the workload: every tool call is a CPU/memory event on a Design C/E rack, so "tokens per second" alone understates the cost of an agent session by a large, workload-dependent factor (<span class="tag tag-estimate">estimate</span>). Third, memory supply discipline is now a workload-design input: TrendForce's "HBM Downgrade Drives KV Cache Offload Demand" framing (reported report title) and the MI450X-at-288-GB-vs-MI455X-at-432-GB example show vendors trimming HBM per device, which pushes KV caching into host DRAM and NVMe tiers by necessity rather than choice.
+</p>
+<p>
+The practical consequence: two organizations running "the same model" can have completely different rack bills because their workload families differ. A customer-service shop is concurrency-bound (KV capacity, TTFT); a research-swarm shop is fan-out-bound (aggregate prefill, network); an enterprise data-analyst shop is CPU-and-memory-bound more than GPU-bound. The anatomy table is the shared vocabulary for making that explicit before anyone signs a capacity contract.
+</p>
+<span class="figure-label">Ch 16 / Workload anatomy table</span>
+<table>
+<caption>Workload anatomy — families, sessions, token patterns, dominant resources, latency sensitivity (hardware anchors reported; shape columns are <span class="tag tag-estimate">estimate</span> judgment)</caption>
+<tr><th>Workload family</th><th>Typical session</th><th>Token pattern</th><th>Dominant resource</th><th>Latency sensitivity</th></tr>
+<tr><td>Coding agent (IDE/terminal harness)</td><td>Minutes–hours; dozens–hundreds of tool calls per task; context re-sent or cached across turns</td><td>Large input (repo files, diffs, test output), moderate output; highly repetitive prefill across turns → prefix-cache friendly (<span class="tag tag-estimate">estimate</span>)</td><td>Accelerator HBM capacity for KV + host CPU/RAM for sandboxes (Design C/E); prefill compute bursts</td><td>TTFT matters per turn; total task wall-clock usually dominates UX (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Deep-research swarm (fan-out subagents)</td><td>Minutes–hours wall clock; N parallel subagents merging into one report</td><td>Very large aggregate input (sources), moderate output per subagent; fan-out multiplies concurrent KV demand ~N×</td><td>Aggregate prefill throughput + scale-out network; HBM pool across many sessions</td><td>Swarm wall-clock matters; individual subagent latency less so (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Customer-service agent</td><td>Seconds–minutes per conversation; high concurrency, many short sessions</td><td>Small–moderate input, small output; steady diurnal load; strict per-token cadence for streaming replies</td><td>KV capacity for concurrency; decode throughput per dollar; front-end CPU for routing/auth</td><td>High — TTFT and inter-token latency are the product (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Computer-use / browser agent</td><td>Minutes; screenshot-loop with visual grounding</td><td>Vision-token heavy (screenshots), long sessions, repeated visual context</td><td>Vision encoder + sandbox CPU (browser rendering); memory for frame buffers + KV</td><td>Moderate — loop cadence bounded by page loads and model step time (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Data-analyst agent</td><td>Minutes–hours; query → code → sandbox → validate loops</td><td>Bursty: large SQL/data frames in tool layer, moderate token output per step</td><td>Host CPU + DRAM for dataframes (not GPU); NVMe for scratch; AMX/IAA-class offload helps (Ch 15)</td><td>Low–moderate; batch-friendly (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Batch classification / summarization</td><td>No interactive session; queued jobs</td><td>Uniform-ish input lengths; throughput-optimized batching</td><td>$/token — HBM bandwidth utilization and power efficiency; spot/preemptible capacity viable</td><td>None — deadline-driven, not latency-driven (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Long-context RAG / document QA</td><td>Seconds–minutes per query; very large prompts</td><td>Extreme input:output asymmetry (10:1 to 100:1+); prefill-bound</td><td>Prefill FLOPS + KV capacity; memory tiering (HBM → host → NVMe) decides cost</td><td>TTFT-sensitive on huge prompts; decode rarely binds (<span class="tag tag-estimate">estimate</span>)</td></tr>
+<tr><td>Fine-tuning / RL post-training (frontier)</td><td>Weeks–months jobs; checkpointed</td><td>Not token-serving: gradient traffic, all-reduce collectives, checkpoint writes</td><td>Scale-up fabric + HBM capacity per accelerator; storage for checkpoints; power envelope</td><td>Job-completion time; interactive latency irrelevant (<span class="tag tag-estimate">estimate</span>)</td></tr>
+</table>
+<div class="chart-wrap" style="height:320px">
+<span class="figure-label">Ch 16 / Token pattern chart — typical input:output ratio by family (judgment, <span class="tag tag-estimate">estimate</span>; log scale)</span>
+<canvas id="ch16-token-chart" role="img" aria-label="Bar chart of typical input to output token ratios across agentic workload families"></canvas>
+</div>
+
+<h3>Session shape, token pattern, and what they do to a rack</h3>
+<p>
+Session shape determines concurrency economics. A customer-service fleet holds thousands of short sessions whose KV state must fit in accelerator memory or a fast offload tier; a coding-agent platform holds fewer but longer sessions whose KV state grows with context and whose prefix patterns are highly cacheable across turns. The difference shows up in the memory tier table (Ch 12): concurrency-bound fleets buy HBM capacity; context-bound fleets buy prefix-cache hit rates and host-DRAM/NVMe spill tiers. TrendForce's forecast that HBM4 becomes mainstream in 2027 (51% of HBM shipments) with HBM4E at 7%, while HBM3E share falls from 69% to 40%, is the supply-side mirror of this demand shift (research notes, <span class="tag tag-reported">reported</span>).
+</p>
+<p>
+Token pattern determines where compute binds. Prefill-heavy families (long-context RAG, coding agents resending repo context) stress compute in bursts and reward prefix caching, chunked prefill, and batch scheduling; decode-heavy families (streaming chat, long generations) stress memory bandwidth per concurrent stream. The HBM4 generation changes the arithmetic at the component level: Samsung's commercial HBM4 shipments began February 2026 at 11.7 Gbps (to 13) with 3.3 TB/s per stack — 2.7× HBM3E — and the interface doubled to 2,048 bits per stack (news.samsung.com via research context, accessed 2026-12-08, <span class="tag tag-reported">reported</span>); Micron reports 36 GB 12-high HBM in high-volume manufacturing at >11 Gb/s and >2.8 TB/s with +20% power efficiency (electronicsweekly/globenewswire, <span class="tag tag-reported">reported</span>). Buyers should expect per-stack bandwidth, not just capacity, to improve — but also expect the blended HBM ASP to rise +121–122% YoY into 2027 ($1.67 → $3.70/Gb per TrendForce, <span class="tag tag-reported">reported</span>), which lands directly in token cost.
+</p>
+<p>
+The third shape variable is <em>arrival burstiness</em>, and it is the one most often missed in rack sizing. Agentic traffic arrives in task-shaped bursts (a research swarm fans out N subagents at once; a CI system fires hundreds of coding sessions after a merge). Sizing to average concurrency guarantees queueing delays at burst; sizing to peak concurrency wastes capital between bursts. The mitigation is the same in every stack: warm sandbox pools and snapshot/restore (Ch 17), KV-aware routing that keeps prefix locality (Ch 17), and committed-use pricing ladders — Google's published TPU Ironwood ladder of $12.00 on-demand / $8.40 1-yr / $5.40 3-yr per chip-hour (cloud.google.com/tpu/pricing, verified 2026-12-08, <span class="tag tag-reported">reported</span>) is the clearest public example of selling burstiness as a priced product.
+</p>
+
+<h3>Dominant resource and latency sensitivity</h3>
+<p>
+"Dominant resource" is the column buyers most often get wrong, usually by answering "the GPU" for every family. For data-analyst agents the binder is host CPU and DRAM; for computer-use agents it is a mix of vision encoding and sandbox CPU; for batch classification it is power efficiency ($/token), which is why spot/preemptible capacity and efficiency-optimized parts (Micron's +20% power-efficiency HBM claim, <span class="tag tag-reported">reported</span>) matter more there than latency. The anatomy table's dominant-resource column exists to force the per-family answer before hardware selection; Ch 22 turns each answer into a benchmark to run.
+</p>
+<p>
+Latency sensitivity splits the families into three bands. Hard-real-time bands (customer service, interactive coding) pay for TTFT and inter-token cadence with reserved capacity and locality-optimized routing. Task-wall-clock bands (research swarms, data analysis) optimize aggregate completion time and tolerate queueing — they are the natural home for burst-optimized and preemptible capacity. Deadline bands (batch jobs) optimize cost only. Mixing these bands on one rack without policy (priority classes, preemption, separate pools — Ch 17) is the most common cause of both overprovisioning and SLA misses; the failure is organizational, not silicon.
+</p>
+<p>
+One more resource deserves naming: <em>the power envelope itself</em>. At 156–227 kW per Vera-Rubin-class rack (research notes, <span class="tag tag-reported">reported</span>) and rack generations that have grown ~10× in four years (Ch 10), the marginal constraint in 2026–2027 is frequently grid interconnection, not hardware availability — ERCOT's large-load queue held ~420+ GW of requests against ~37 GW approved and ~9 GW energized as of mid-2026 (research notes, <span class="tag tag-reported">reported</span>). A workload family that looks GPU-bound on a spec sheet can be grid-bound in a constrained market; the anatomy table should be read together with Ch 10's first-principles limits.
+</p>
+
+<h3>Training vs inference</h3>
+<p>
+Training and inference are different products wearing the same hardware. Training is a sustained, collectives-bound, failure-tolerant-at-the-job-level workload: it optimizes job-completion time, consumes scale-up fabric bandwidth continuously, and its failure mode is a checkpoint restart, not a user-visible stall. Inference/serving is bursty, latency-bounded, and failure-intolerant at the session level: it optimizes TTFT/inter-token cadence and $/token, and its failure mode is an SLA breach. The table below separates the obstacles each faces; frontier-lab training figures are the most opaque cell in the book and are kept qualitative where sources are thin.
+</p>
+<span class="figure-label">Ch 16 / Training vs inference table</span>
+<table>
+<caption>Frontier-lab training vs inference/serving — obstacles and rack read-across (shape columns <span class="tag tag-estimate">estimate</span>; hardware anchors reported in Ch 15)</caption>
+<tr><th>Dimension</th><th>Training (frontier labs)</th><th>Inference / agentic serving</th></tr>
+<tr><td>Objective</td><td>Minimize job-completion time and cost per training FLOP</td><td>Minimize TTFT/inter-token latency and cost per token at SLA</td></tr>
+<tr><td>Load shape</td><td>Sustained, steady-state for weeks; checkpoint-cycle sawtooth on storage</td><td>Bursty, diurnal + task-shaped spikes; fan-out events multiply concurrency</td></tr>
+<tr><td>Memory pressure</td><td>HBM capacity per accelerator (weights + activations + optimizer state); interconnect for tensor/pipeline parallelism</td><td>HBM for weights + KV per concurrent session; KV offload to host DRAM/NVMe when HBM is downgraded (TrendForce-documented behavior, <span class="tag tag-reported">reported</span>)</td></tr>
+<tr><td>Network pattern</td><td>Scale-up collectives (NVLink6/UALink-class) + scale-out all-reduce; lossless, congestion-managed</td><td>Front-end request/response + KV migration between sessions/regions; east-west for cache locality</td></tr>
+<tr><td>Failure tolerance</td><td>Job-level: restart from checkpoint; straggler management</td><td>Session-level: retries, fallbacks, human escalation; latency spikes are product failures</td></tr>
+<tr><td>Scheduling granularity</td><td>Queue-level; gang scheduling; preemption rare mid-job</td><td>Per-request routing; KV-aware placement; warm pools; priority classes (Ch 17)</td></tr>
+<tr><td>Dominant bottleneck</td><td>Scale-up fabric + HBM capacity + power envelope (156–227 kW/rack class, <span class="tag tag-reported">reported</span>)</td><td>KV capacity + prefill compute + CPU sandbox density; grid interconnection in constrained markets</td></tr>
+<tr><td>What breaks at scale</td><td>Interconnect contention, checkpoint storage bursts, power delivery per rack</td><td>Cold-start latency, cache-thrash under fan-out, CPU sandbox scarcity (TrendForce server-CPU shortage, <span class="tag tag-reported">reported</span>)</td></tr>
+<tr><td>Buyer read-across</td><td>Designs B/F class racks; commitment contracts; facility power is the pacing item</td><td>Designs A/C/E class; committed-use ladders (TPU $12/$8.40/$5.40, <span class="tag tag-reported">reported</span>); burst policy design</td></tr>
+</table>
+<p>
+The economic asymmetry is worth stating plainly: training spend is concentrated and negotiable (few buyers, huge contracts — the OpenAI 6 GW / Meta 6 GW / Anthropic ≤2 GW commitments cited for AMD Helios are training-adjacent capacity deals, <span class="tag tag-reported">reported</span>), while inference spend is distributed and list-price-driven (per-token, per-chip-hour). That is why inference pricing transparency (Google's published ladder) moves markets faster than training announcements, and why Ch 5's market sizing treats the two differently.
+</p>
+
+<h3>Segment footprint tables</h3>
+<p>
+The same workload families map onto four buyer segments with distinct footprints. The table below gives the CPU/GPU/network/storage/software profile per segment as of this snapshot; where a segment's internals are not public (managed-service internals, neocloud contracts), the cell says so rather than guessing. Confidence varies by row and is carried in the final column.
+</p>
+<span class="figure-label">Ch 16 / Segment footprint tables</span>
+<table>
+<caption>Segment footprints — frontier labs / hyperscaler clouds / neoclouds / self-hosted enterprises (snapshot 2026-12-08)</caption>
+<tr><th>Segment</th><th>CPU</th><th>GPU / accelerator</th><th>Network</th><th>Storage</th><th>Software stack</th><th>Confidence</th></tr>
+<tr><td>Frontier labs</td><td>Dense server x86/Arm for data prep + control plane; co-designed hosts (e.g., 88-core Vera CPUs in NVL144, <span class="tag tag-reported">reported</span>)</td><td>Largest racks: NVL-class (144 Rubin GPUs/rack reported) and multi-GW commitments (OpenAI 6 GW, Meta 6 GW with AMD Helios; Anthropic ≤2 GW — <span class="tag tag-reported">reported</span>, allocation-contingent)</td><td>Private scale-up domains (NVLink6 / UALink-class) + custom scale-out; interconnect is the moat</td><td>Petabyte-class checkpoint + dataset stores; throughput-engineered</td><td>Mostly in-house; serving stacks partially bought; RL post-training pipelines proprietary</td><td><span class="tag tag-estimate">estimate</span> — public signals are commitments, not BOMs</td></tr>
+<tr><td>Hyperscaler clouds</td><td>In-house silicon at scale: Graviton5 (192 cores reported, <span class="tag tag-reported">reported</span>), plus x86 fleets; TrendForce notes Arm share rising (<span class="tag tag-reported">reported</span>)</td><td>Mixed: own ASICs (TPU Ironwood 192 GiB/chip, Trainium3 144 GB HBM3e — <span class="tag tag-reported">reported</span>) + NVIDIA/AMD fleets for elastic demand</td><td>Public per-chip pricing ladders (TPU $12/$8.40/$5.40, <span class="tag tag-reported">reported</span>); region-boundary engineering for residency (Ch 7)</td><td>Object + block tiers; snapshot stores for microVM pools</td><td>Managed inference endpoints; engine choice partially buyer-visible (vLLM/SGLang-class where offered)</td><td><span class="tag tag-reported">reported</span> for published specs/pricing; internals <span class="tag tag-unverified">unverified</span></td></tr>
+<tr><td>Neoclouds</td><td>Dense x86 hosts (EPYC-class) for front-end + sandbox; specifics contract-dependent</td><td>NVIDIA HGX/NVL-class fleets are the modal purchase; AMD Helios allocations an emerging alternative (shipment start end Q3 2026, <span class="tag tag-reported">reported</span>)</td><td>Scale-out Ethernet/InfiniBand fabrics; interconnection-queue position is a strategic asset (Ch 10)</td><td>NVMe scratch + object for customer data; residency commitments vary by contract</td><td>Rented orchestration + buyer's own agent stack; least differentiation, most price sensitivity</td><td><span class="tag tag-estimate">estimate</span> — heterogeneous, contract-driven</td></tr>
+<tr><td>Self-hosted enterprises</td><td>Design C/E class: dense CPUs for sandbox pools; often existing virtualization estates</td><td>Small GPU nodes or CPU inference (AMX-class) where QPS is low; Design D constraints dominate (Ch 15)</td><td>Front-end + inspection gateways; residency pins state in-region (Ch 7)</td><td>Compliance-grade retention; audit archives</td><td>Buyer-owned orchestration; compliance is the feature; air-cooled bias</td><td><span class="tag tag-estimate">estimate</span> — wide variance by regulated sector</td></tr>
+</table>
+<p>
+Reading the table horizontally is a strategy exercise: each segment buys a different bundle of the same physical constraints. Frontier labs convert capital into interconnect and power contracts; hyperscalers convert silicon design into pricing ladders; neoclouds convert interconnection position into margin; enterprises convert compliance into architecture. The workload anatomy table (above) is the common language; the footprint table explains why the same workload family produces four different procurement documents.
+</p>
+
+<div style="border:1px solid var(--accent2);border-radius:10px;padding:10px 14px;margin:1em 0">
+<strong>Ch 16 takeaways</strong>
+<ul>
+<li><strong>Agentic workloads are prefill-heavy, bursty, and part-CPU.</strong> Sizing a rack from token throughput alone misses the sandbox CPU/DRAM bill, the prefix-cache opportunity, and the burst policy that decides whether peak concurrency or average concurrency gets paid for.</li>
+<li><strong>Memory supply discipline is now workload design.</strong> HBM4 doubles the interface to 2,048 bits/stack and lifts per-stack bandwidth to ~2.7–3.3 TB/s (Samsung, reported), but blended HBM ASP is forecast +121–122% YoY into 2027 and vendors are already trimming HBM per device — which is exactly what creates the KV-offload tiers this book keeps citing.</li>
+<li><strong>Training and inference are different products.</strong> Training buys job-completion time through interconnect and power; inference buys latency and $/token through routing, caching, and burst policy. Conflating them is the fastest way to overbuy one and underbuy the other.</li>
+</ul>
+</div>
+
+<script>
+/* Ch 16 charts — defensive, non-fatal */
+try{
+  if (window.Chart){
+    (function(){
+      var el=document.getElementById('ch16-token-chart');
+      if(!el) return;
+      new Chart(el.getContext('2d'),{
+        type:'bar',
+        data:{
+          labels:['Customer-service agent','Coding agent','Computer-use / browser','Data-analyst agent','Deep-research swarm','Long-context RAG'],
+          datasets:[{
+            label:'Typical input:output token ratio (judgment, estimate)',
+            data:[3,15,8,5,40,80],
+            backgroundColor:['#7ee0a3','#5aa9ff','#ffcf6b','#5aa9ff','#ff7d7d','#ff7d7d']
+          }]
+        },
+        options:{
+          indexAxis:'y',
+          responsive:true,maintainAspectRatio:false,
+          plugins:{
+            title:{display:true,text:'Ch 16 / Token pattern chart — typical input:output ratio by family (judgment, estimate — not measured)',color:'#e8ecf5'},
+            legend:{labels:{color:'#e8ecf5'}},
+            tooltip:{callbacks:{afterLabel:function(ctx){return 'Judgment figure (estimate); actual ratios vary widely by harness and context policy';}}}
+          },
+          scales:{
+            x:{type:'logarithmic',ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'input : output token ratio (log)',color:'#9fb0cc'}},
+            y:{ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'}}
+          }
+        }
+      });
+    })();
+  }
+}catch(e){ if(window.console&&console.warn) console.warn('Ch 16 charts failed:',e); }
+</script>

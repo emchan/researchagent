@@ -1,0 +1,73 @@
+<h3>Regional AI, data, and sector rules</h3>
+<p>The EU is the only jurisdiction in this snapshot with a dated, enforceable AI statute affecting agentic deployments: GPAI (general-purpose AI) obligations and Commission/AI Office enforcement powers apply from <strong>2026-08-02</strong> <span class="tag tag-reported">reported</span> (digital-strategy.ec.europa.eu; taylorwessing.com; EC presscorner IP_26_1714, 2026-07-31). Fines for GPAI breaches run to €15M or 3% of worldwide turnover, with a higher tier for prohibited practices <span class="tag tag-reported">reported</span>. Article 50 transparency obligations — marking synthetic content — also apply from 2026-08-02 <span class="tag tag-reported">reported</span>, which lands directly on agent-generated content pipelines (Ch 19's workflow diagrams assume marking hooks exist).</p>
+<p>The transitional rule is the one procurement teams keep missing: models placed on the market <em>before</em> 2026-08-02 must still comply by <strong>2027-08-02</strong> under Art 111(3) <span class="tag tag-reported">reported</span>. That gives a one-year remediation window for installed bases — and it means 2027, not 2026, is the deadline that matters for legacy deployments. Member-state regulatory sandboxes are required by 2026-08-02 (Art 57) <span class="tag tag-reported">reported</span>; for builders, sandboxes are a compliance resource (supervised real-world testing) as much as a legal obligation.</p>
+<p>Outside the EU, the binding constraints are sectoral and cross-border rather than AI-statute-shaped: US healthcare/financial rules (HIPAA, GLBA, state privacy regimes) and federal procurement authorization (FedRAMP-style) gate where regulated data may be processed; China's PIPL and related localization regimes gate what may leave the country. This chapter references those regimes at category level — the specific enforcement details were not re-verified in this pass and are tagged accordingly. The regional table below is the working map; Ch 13 turns it into flow diagrams.</p>
+<span class="figure-label">Ch 7 / Regional compliance table</span>
+<table>
+<caption>Region, AI law/timing, residency/transfer, chip/export/supply, agent-rack implication (accessed 2026-12-08)</caption>
+<tr><th>Region</th><th>AI law / timing</th><th>Residency / transfer</th><th>Chip / export / supply</th><th>Agent-rack implication</th></tr>
+<tr><td>European Union</td><td>AI Act GPAI obligations + Commission/AI Office enforcement from 2026-08-02 <span class="tag tag-reported">reported</span>; fines to €15M / 3% worldwide turnover; higher tier for prohibited practices</td><td>GDPR regime (established); AI Act adds model-layer duties; Art 50 synthetic-content marking from 2026-08-02 <span class="tag tag-reported">reported</span></td><td>Not a chip-control regime; supply effects indirect</td><td>Conformity files, sandbox participation (Art 57, required by 2026-08-02), content-marking hooks in agent pipelines; legacy models must comply by 2027-08-02 (Art 111(3))</td></tr>
+<tr><td>United States</td><td>No federal AI statute in this snapshot; sectoral rules bind (HIPAA/health, GLBA/finance, state privacy)</td><td>Sector-driven residency; FedRAMP-style authorization for federal workloads <span class="tag tag-unverified">unverified</span> (category-level; details not re-verified this pass)</td><td>Export controls shape China stack (Ch 6); CRS R48642: any Huawei Ascend use may violate controls <span class="tag tag-reported">reported</span></td><td>Regulated-industry agents need sector gates (audit trails, human approval) more than geography; bank pattern: block outside agents (JPMorgan, CNBC 2026-10-13)</td></tr>
+<tr><td>China</td><td>PIPL + localization regimes (category-level); "secure and reliable" procurement list now includes AI chips <span class="tag tag-reported">reported</span></td><td>Localization expectations for personal/information data; cross-border transfer constrained</td><td>9 domestic AI chips listed (Hygon, Iluvatar CoreX, MetaX, Moore Threads); Cambricon/Kunlunxin absent <span class="tag tag-reported">reported</span>; Huawei ~75% domestic production <span class="tag tag-unverified">unverified</span></td><td>Two-stack separation (Ch 6): domestic stack for domestic procurement; no shared management plane with foreign-accessible fleets</td></tr>
+<tr><td>Other APAC (Japan/Korea/Singapore etc.)</td><td>APPI (Japan), PIPA (Korea), PDPA (Singapore) category-level regimes; no single AI statute verified this pass</td><td>Mixed; financial and health sectors often impose de facto residency</td><td>Mostly foreign-accessible stack buyers; export-control exposure limited outside advanced-node purchases</td><td>Region-pinned inference for data-sensitive workloads; treat as <span class="tag tag-unverified">unverified</span> until per-country review</td></tr>
+</table>
+
+<h3>Residency and transfer</h3>
+<p>Residency requirements are where compliance becomes architecture. An agent session has at least five locational decisions: where the sandbox runs, where inference executes, where KV-cache/state is stored, where audit logs live, and where the control plane sits. Each regime in the table above constrains a different subset — GDPR/AI Act constrain EU personal data and model duties; PIPL/localization constrain China data; sectoral US rules constrain regulated content, not geography per se.</p>
+<p>The flow diagram below maps rules to rack components (gateway, inference, audit store, long-term storage) using region subgraphs. It is deliberately schematic: payload sizes and latencies live in Ch 13's flow diagrams, and this chapter's job is the boundary map — which rule attaches to which component. The global control plane should be metrics-only (no personal data) in any multi-region design; that is the single most portable compliance pattern in the book.</p>
+<span class="figure-label">Ch 7 / Residency/compliance flow (boundary map: rules → gateway/inference/audit/store)</span>
+<pre class="mermaid" aria-label="Residency and compliance flow diagram">
+flowchart LR
+  U[Agent user / API client] --> GW{Regional gateway}
+  subgraph EU[EU region]
+    GW --> EGIN[AI Act gate: GPAI conformity, Art 50 marking]
+    EGIN --> EINF[Inference: region-pinned serving]
+    EINF --> EAUD[(Audit store: EU-resident)]
+    EAUD --> EST1[(Long-term store: GDPR-scoped)]
+  end
+  subgraph US[US region]
+    GW --> USG[Sector gate: HIPAA/GLBA/state privacy]
+    USG --> UINF[Inference: sector-pinned]
+    UINF --> UAUD[(Audit store: sector-scoped)]
+    UAUD --> USFed{Federal workload?} -->|yes| FRAMP[FedRAMP-style boundary]
+  end
+  subgraph CN[China region]
+    GW --> CNG[Procurement-list gate: secure &amp; reliable stack]
+    CNG --> CNINF[Domestic-stack inference]
+    CNINF --> CNAUD[(Audit store: domestic)]
+  end
+  CTRL[Global control plane: METRICS-ONLY, no personal data] -.-> GW
+  CTRL -.-> EAUD
+  CTRL -.-> UAUD
+  CTRL -.-> CNAUD
+</pre>
+<p class="small" style="color:var(--muted)">Schematic boundary map; payload/latency annotations are in Ch 13. Mermaid renders client-side; if your environment blocks the CDN, the cards below carry the same content.</p>
+<div class="cards">
+  <div class="card" data-detail="EU: AI Act GPAI duties from 2026-08-02; fines €15M/3%; Art 50 marking; sandboxes required (Art 57); legacy models compliant by 2027-08-02 (Art 111(3))."><h4>EU boundary <span class="tag tag-reported">reported</span></h4><div class="small">Model-layer duties + content marking; dated and enforceable.</div></div>
+  <div class="card" data-detail="US: sectoral gates (HIPAA/GLBA/state privacy) + FedRAMP-style federal authorization (category-level, unverified details this pass)."><h4>US boundary <span class="tag tag-unverified">unverified</span></h4><div class="small">Sector, not geography, is the primary gate.</div></div>
+  <div class="card" data-detail="China: PIPL/localization + procurement-list curation; two-stack separation required (Ch 6)."><h4>China boundary <span class="tag tag-reported">reported</span> (list) / <span class="tag tag-unverified">unverified</span> (transfer details)</h4><div class="small">Domestic stack for domestic procurement; no shared plane.</div></div>
+  <div class="card" data-detail="Global control plane: keep it metrics-only so compliance never requires crossing a residency boundary for orchestration telemetry."><h4>Portable pattern: metrics-only control plane <span class="tag tag-estimate">estimate</span></h4><div class="small">Judgment synthesis; the most portable pattern across all three boundaries.</div></div>
+</div>
+
+<h3>Government use</h3>
+<p>Government buyers impose requirements that propagate to every rack they touch: authorization regimes (FedRAMP-style in the US; procurement-list curation in China), auditability, and often physical sovereignty. The table below separates what is verified (China's list; EU AI Act dates) from what is category-level (US federal authorization specifics were not re-verified in this pass). Buyers should treat government-adjacent workloads as the strictest tier of the compliance hierarchy and design the looser tiers to inherit from it.</p>
+<p>The JPMorgan pattern is the private-sector mirror of government use: an institution with legal obligations decides that outside agents may not directly access accounts <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13) and instead requires enforceable controls — the signed-mandate PoC with Kinexys/Hyundai Card is what "enforceable" looks like in practice <span class="tag tag-reported">reported</span> (jpmorgan.com/payments). Expect government-style gatekeeping (credentials, mandates, audit) to become the default enterprise posture for agent admission, not the exception.</p>
+<span class="figure-label">Ch 7 / Government use table</span>
+<table>
+<caption>Requirement, rack meaning, status/source</caption>
+<tr><th>Requirement</th><th>Rack meaning</th><th>Status / source</th></tr>
+<tr><td>China "secure and reliable" procurement list</td><td>Only listed silicon may serve secure/relevant procurement; fleet composition is curated</td><td><span class="tag tag-reported">reported</span> — 9 domestic AI chips listed (tomshardware.com; scmp.com), accessed 2026-12-08</td></tr>
+<tr><td>US federal authorization (FedRAMP-style)</td><td>Cloud boundary + continuous monitoring for federal workloads; affects where agent state may live</td><td><span class="tag tag-unverified">unverified</span> — category-level reference; specifics not re-verified this pass</td></tr>
+<tr><td>EU public-sector AI use</td><td>GPAI conformity + Art 50 marking for public services; member-state sandboxes (Art 57) as testing path</td><td><span class="tag tag-reported">reported</span> — dates/fines verified (digital-strategy.ec.europa.eu; EC presscorner IP_26_1714)</td></tr>
+<tr><td>Regulated-enterprise gatekeeping (bank pattern)</td><td>Outside agents blocked by default; admission via signed mandates + audit (JPMorgan/Kinexys PoC)</td><td><span class="tag tag-reported">reported</span> — CNBC 2026-10-13; jpmorgan.com/payments/newsroom</td></tr>
+<tr><td>Sovereign/air-gapped deployments</td><td>Physically isolated racks (Ch 15 Design D); compliance simplicity for some regimes</td><td><span class="tag tag-estimate">estimate</span> — pattern inference; no single named deployment verified this pass</td></tr>
+</table>
+
+<div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 7">
+<span class="figure-label">Ch 7 / Key takeaways</span>
+<ul>
+<li><strong>The EU has dates; use them.</strong> GPAI obligations + enforcement from 2026-08-02, legacy-model compliance by 2027-08-02 (Art 111(3)), sandboxes required (Art 57) <span class="tag tag-reported">reported</span> — the 2027 date is the one procurement teams forget.</li>
+<li><strong>Compliance is an architecture input.</strong> Five locational decisions per agent session (sandbox, inference, KV/state, audit, control plane); the metrics-only global control plane is the most portable pattern in the book.</li>
+<li><strong>Government-style gatekeeping is coming to enterprises.</strong> JPMorgan's block on outside agents + signed mandates is the template; design agent admission (credentials, mandates, audit trails) before you design capacity.</li>
+</ul>
+</div>

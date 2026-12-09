@@ -1,0 +1,70 @@
+<p>The agentic-AI capacity ecosystem in late 2026 is defined by physical constraints: HBM4 supply, CoWoS packaging, grid interconnection, and facility cooling. Every major player—NVIDIA, AMD, Intel, Arm/AWS, hyperscalers, and neoclouds—faces the same underlying test: deliver rack-scale volume at promised power densities while software maturity (ROCm, oneAPI, vLLM-on-AMD, CUDA) lags hardware announcements. The next steps below are sequenced by player, with the "where argued/test" column linking each move to its evidence base and buyer decision point.</p>
+
+<p>For buyers and builders, the 2026–2027 procurement window is a negotiation over CPX-style decode SKUs, memory downgrades (MI450X at 288 GB vs MI455X 432 GB), and rack power guarantees. Treat every vendor roadmap as a claim to be tested, not a conclusion. The table below is not a forecast; it is a checklist of what to qualify, what to negotiate, and what to watch.</p>
+
+<h3>Next steps by player: prioritized moves and dependency tests</h3>
+
+<p class="figure-label">Ch 21 / Next steps by player table</p>
+<table>
+<thead>
+<tr><th>Player</th><th>Next step (as of 2026-12-08)</th><th>Why</th><th>Where argued/test</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVIDIA — Rubin production</strong></td>
+<td><span class="tag tag-reported">reported</span> Vera Rubin NVL144 volume production H2 2026; ~144 Rubin GPU dies (72 packages), 36 Vera CPUs (88 Arm cores, 176 threads, 1.8 TB/s NVLink-C2C), 3.6 EF FP4 inference / 1.2 EF FP8 training per rack (3.3x GB300 NVL72 claimed); 13 TB HBM4 (~13 TB/s), 75 TB fast memory, 260 TB/s NVLink6, 28.8 TB/s CX9; rack draw reported 120–130 kW (one source claims up to 600 kW class racks by 2027 for NVL576). Rubin GPU: 288 GB HBM4 @ 22 TB/s, 50 PFLOPS NVFP4. Rubin Ultra NVL576: 2H 2027 across eight MGX racks (Kyber). Production shipments reportedly began Aug 2026; CoreWeave cloud availability Sept 30, 2026 ("early access").</td>
+<td>Lock HBM4 supply, validate liquid-cooling at 120–130 kW, negotiate CPX decode SKU options. Treat 600 kW Kyber claim as unresolved; no official 2026 spec sheet exists.</td>
+<td>Ch 10 / Rack power chart; Ch 15 / Design B figure/card; Ch 25 / Claim-by-claim audit table.</td>
+</tr>
+<tr>
+<td><strong>NVIDIA — naming/slip risk</strong></td>
+<td><span class="tag tag-unverified">unverified</span> (contested) NVL144 renamed NVL72 (package counting) ~Dec 2025–Feb 2026 per SemiAnalysis; Tom's Hardware reported July 6, 2026 that SemiAnalysis projects Kyber NVL144 slipping to 2028 on midplane manufacturing problems; NVIDIA response: "Our roadmap is intact." Treat slip reports as risk-to-negotiate, not established.</td>
+<td>Buyers should negotiate delivery penalties and memory-capacity guarantees. Do not underwrite 2028 Kyber volume; assume Rubin Ultra remains in flux until 2027 official specs.</td>
+<td>Ch 25 / Claim multiplier chart; Ch 28 / Devil's advocate table.</td>
+</tr>
+<tr>
+<td><strong>NVIDIA — Groq/Mellanox line</strong></td>
+<td><span class="tag tag-reported">reported</span> NVIDIA acquired/licensed Groq LPU technology for ~$20B (announced ~Dec 2025–Jan 1, 2026 per deal trackers; GTC March 2026 launch of Groq 3 LPU + LPX inference accelerator rack). Groq 3 LPU: SRAM-based, ~500 MB on-package, ~150 TB/s bandwidth (vs Rubin HBM 288 GB/22 TB/s) — positions LPU for low-latency decode/agentic loops, Rubin for throughput. DOJ antitrust probe reported Sept 10, 2026. ByteDance reportedly building Groq-style chip with InnoStar (May 2026, The Information via DigiTimes). NVIDIA also prepping Groq chips for China market (Reuters, Mar 2026). Mellanox lineage = CX9 NICs in Rubin racks; NVLink Fusion opening NVLink to third parties.</td>
+<td>Buyers should test Groq 3 LPU for decode latency vs Rubin throughput. Monitor DOJ probe outcome as a concentration-risk signal. NVLink Fusion compatibility is a vendor-lock risk; qualify before committing.</td>
+<td>Ch 23 / Vendor SWOT analysis; Ch 26 / Layoffs/disinvestment table.</td>
+</tr>
+<tr>
+<td><strong>AMD — MI400/Helios</strong></td>
+<td><span class="tag tag-reported">reported</span> MI400 family launched July 23, 2026: MI455X 432 GB HBM4/GPU (up to 23.3 TB/s per AMD; 19.6 TB/s cited in some coverage — flag discrepancy), Helios rack = 72 MI455X + 18 EPYC "Venice" (Zen 6, TSMC 2nm) CPUs, 31 TB HBM4, 1.4 PB/s scale-up bandwidth, up to 2.9 EF FP4. Partners: OpenAI (6 GW; first 1 GW MI450 2H 2026; Helios online Q4 2026 per OpenAI), Meta (6 GW custom MI450 from 2H 2026), Anthropic (up to 2 GW MI450; first 1 GW 1H 2027), plus Oracle, Microsoft, HUMAIN, Vultr, Cirrascale, Tensorwave; systems from Bull, HPE, Lenovo, Supermicro. AMD Q1 2026 data-center revenue $5.8B (+57% YoY); MI400 revenue ~$7.2B forecast 2026. MI500 2027, MI600 2028. Constraint: TSMC CoWoS + HBM4.</td>
+<td>Buyers should qualify MI455X memory bandwidth claims (23.3 vs 19.6 TB/s) with independent benchmarks. ROCm maturity is the bottleneck; test vLLM-on-AMD with your own agentic trace before committing. Negotiate memory-capacity downgrade options (MI450X 288 GB vs MI455X 432 GB).</td>
+<td>Ch 22 / Performance/throughput next steps table; Ch 25 / What-to-use table.</td>
+</tr>
+<tr>
+<td><strong>Intel — Clearwater Forest + Crescent Island</strong></td>
+<td><span class="tag tag-reported">reported</span> Clearwater Forest Xeon 6+ launched June 1, 2026: up to 288 Darkmont E-cores, Intel 18A + Foveros Direct 3D/EMIB, LGA 7529, 12-ch DDR5, 96 PCIe5 lanes + CXL, 330–450 W, 576 MB L3; OEM availability immediate (Dell, HPE, Lenovo, Supermicro). Crescent Island (Xe3P) inference GPU: 160 GB LPDDR5X (Tom's HW) / up to 480 GB LPDDR (KAD) — spec discrepancy across sources; 350 W air-cooled; customer sampling 2H 2026; positioned for agentic inference (big model footprint, low power). Gaudi 3 still shipping since late 2024 (~$125k per 8-card baseboard reported). Falcon Shores cancelled as commercial product. SambaNova partnership $350M (Feb 2026): GPUs prefill + SambaNova RDU decode + Xeon agent host CPUs, H2 2026. Rack reference design: 128x CPU, up to 36,864 E-cores, 384 TB DDR5, 100 kW. Diamond Rapids (P-core) 2H 2026+; Jaguar Shores rack-scale planned, unlikely before 2027. Commercial customers for Xeon-based disaggregated racks: Together.AI, Vector Core Compute.</td>
+<td>Intel's play is CPU-centric agentic racks: 128 E-core sockets, 384 TB DDR5, 100 kW. Buyers should test Clearwater Forest for sandbox/orchestration hosts and CPU-based KV offload. Crescent Island memory spec (160 vs 480 GB) must be verified with Intel datasheet before procurement.</td>
+<td>Ch 4 / CPU picks table; Ch 15 / Design E hybrid perf/density CPU figure/card.</td>
+</tr>
+<tr>
+<td><strong>Arm + AWS — Graviton5 + Trainium3</strong></td>
+<td><span class="tag tag-reported">reported</span> Graviton5 (Neoverse V3 base, Armv9.2-A, no SME) GA June 10, 2026 via EC2 M9g/M9gd; 192 cores, 4 chiplets TSMC 3nm, 192 MB L3, PCIe Gen6, DDR5 8800 MT/s; AWS pitches for agentic AI (inference head, orchestration). re:Invent 2026 (Dec 2): Trainium3 GA; Nitro v7 (1.6 Tbps/card, 4x prior, 10x message rate; Nitro Isolation Engine formally verified on Graviton5); C9gn 600 Gbps; Trainium3SR SRAM decode preview (4 GB SRAM/package, 2,200 tok/s/user on 1.1T "Ergo" model, 5x vs Trainium3); Trainium4 concept upgraded to 10x FP4 vs T3, targeted H2 2027; external Trainium3 chip sales from 2027 (Jassy); AWS plans NVLink Fusion. One source claims 60 TB/s "memory bandwidth" and "2.3x efficiency vs x86" — vendor-adjacent numbers, use with caution.</td>
+<td>AWS is the only hyperscaler selling custom silicon externally (Trainium3 from 2027). Buyers should qualify Graviton5 for sandbox hosts and CPU inference. Trainium3SR SRAM decode (2,200 tok/s/user) is a low-latency play; test with your workload before assuming 5x efficiency holds at scale.</td>
+<td>Ch 9 / Vendor priority tables; Ch 20 / Agentic stacks by deployment mode infographic.</td>
+</tr>
+<tr>
+<td><strong>Hyperscaler capex 2026</strong></td>
+<td><span class="tag tag-estimate">estimate</span> (ranges; sources use different measures) Amazon $200B (Feb 5, 2026 guide; one Oct tracker says ~$220B); Alphabet $175–185B initial, $195–205B later (one tracker); Microsoft ~$110–120B early, "effectively ~$190B FY26" per DCD April, then cut to ~$170B on lease reclassification (one tracker) — definitions differ (incl. finance leases vs cash); Meta $115–135B → $135–145B; combined $630–740B (vs ~$376–388B 2025). Oracle ~$35–50B; Oracle RPO $664B per BlockWest table (company measure).</td>
+<td>Use ranges, not points. Capex definitions vary (finance leases, delivery timing, cash vs accrual). Buyers should watch monthly guidance updates; Microsoft's two cuts (lease reclassification + delivery delays) are a signal of supply-chain friction, not demand weakness.</td>
+<td>Ch 5 / Market/capex estimates chart; Ch 28 / Devil's advocate table.</td>
+</tr>
+<tr>
+<td><strong>Neoclouds — CoreWeave, Nebius, Lambda, Nscale</strong></td>
+<td><span class="tag tag-reported">reported</span> (company results via trackers) CoreWeave: Q2 2026 rev $2.575B (+112%), net loss $626M, capex $6.4B/qtr, backlog ~$104B (+$25B signed in first 6 wks of Q3), debt $35.1B vs cash $5.5B and equity $5.0B, total liabilities $72.0B; interest $640M/quarter; customers MSFT, OpenAI (up to $11.9B/5yr), Meta ($21B through 2032), Jane Street ($6B), Anthropic; ~67% customer concentration (one source). Nebius: Q2 rev $582M (+454%), loss $190M, debt $8.5B vs cash $8.0B, &gt;$40B commitments (Meta up to $27B incl. $15B option; MSFT up to ~$19.4B); 300 MW Vineland build. Lambda: backlog reportedly $50B (press report, unverified here). Nscale: $103.4B contracted value. GPU depreciation: CoreWeave 6yr vs Nebius 4yr (one tracker) — depreciation policy is a key comparability caveat.</td>
+<td>Neocloud debt is the systemic risk: CoreWeave interest $640M/qtr; total liabilities $72B vs equity $5B. Buyers should negotiate SLA penalties and capacity guarantees; diversify across CoreWeave/Nebius/Nscale to avoid concentration. Depreciation policy (6yr vs 4yr) affects reported EBITDA; normalize before comparing.</td>
+<td>Ch 23 / Bust exposure table; Ch 27 / Scenario matrix infographic.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Buyer next steps: qualify before committing</h3>
+
+<p>The common thread across every player is the same physical test: deliver HBM4/CoWoS-constrained rack volume at promised power densities while software matures. Buyers should not assume vendor roadmaps are commitments. The 2026–2027 procurement window is a negotiation over memory downgrades (MI450X 288 GB vs MI455X 432 GB), rack power guarantees (120 kW vs 156 kW vs 600 kW Kyber), and CPX-style decode SKUs as options, not promises.</p>
+
+<p>Three actions every buyer should take: (1) Qualify Rubin and Helios against installed Grace Blackwell with your own agentic trace before committing; (2) negotiate memory-capacity and delivery penalties into contracts; (3) diversify across vendors and neoclouds to avoid single-supplier concentration risk. The "next step" for every player is the same: prove volume delivery, not just announcements.</p>
+
+<p>For detailed workload fit, benchmark selection, and purchase-use mapping, see Ch 22 / Performance/throughput next steps table and Ch 22 / Benchmarks for purchase table.</p>

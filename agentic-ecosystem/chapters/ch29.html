@@ -1,0 +1,149 @@
+<p>Red-teaming is adversarial planning: assume the bad thing happens, then work out who benefits, who loses, and what the rational pre-position is. This chapter covers seven catastrophic frames — bubble burst, credit crunch, local-AI demand destruction, efficiency shock, export/supply shock, power/grid failure, and regulatory shock. Likelihood and impact figures here are judgmental and tagged <span class="tag tag-estimate">estimate</span> throughout; they are ordinals (Low/Medium/High) rather than probabilities, because assigning precise probabilities to catastrophic scenarios without a base rate is false precision.</p>
+
+<p>The red-team verdict column is the actionable output: for each scenario, the option that survives being wrong. Note the asymmetry running through all seven: most catastrophic scenarios are survivable for buyers with portable workloads and diversified suppliers, and unsurvivable-as-written-for for buyers with sole-sourced, deeply-integrated, pre-paid capacity. The scenarios are frames, not fortunes.</p>
+
+<h3>Red-team scenario table</h3>
+
+<p class="figure-label">Ch 29 / Red-team scenario table</p>
+<table>
+<thead>
+<tr><th>Scenario</th><th>Likelihood (estimate)</th><th>Trigger signals</th><th>Rack impact</th><th>Companies that benefit</th><th>Companies that lose</th><th>Verdict / red-team option</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. AI bubble burst (demand air-pocket)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Medium over 24 months; partial in 2026 already (Microsoft guidance churn, 162k–210k tech cuts)</td>
+<td>Capex guidance cuts spreading across hyperscalers; GPU rental spot prices falling; neocloud credit spreads widening; AI-cited layoffs spreading beyond tech (already 142,393 across industries per Challenger)</td>
+<td><span class="tag tag-estimate">estimate</span> Oversupply of H100/H200/B200-class capacity; rental price collapse 30–60% (estimate, pattern from prior compute cycles); new rack orders deferred, not cancelled</td>
+<td>Buyers with short contracts (spot leverage); efficiency-focused vendors; second-hand capacity buyers</td>
+<td>Leveraged neoclouds (CoreWeave $35.1B debt); pre-paid committed buyers; memory suppliers at peak contracts</td>
+<td>Keep exit clauses; avoid prepayment; treat backlog headlines as sentiment. Bust is survivable for flexible buyers — that is the whole point of Ch 27.</td>
+</tr>
+<tr>
+<td><strong>2. Credit crunch (neocloud funding freeze)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Medium; conditions already visible (CoreWeave debt/revenue ~13–15x annualized; interest $640M/qtr)</td>
+<td>Neocloud bond spreads gapping; equity raises diluting; anchor customers renegotiating commitments (Nebius Meta $15B option structure); depreciation-policy scrutiny</td>
+<td><span class="tag tag-estimate">estimate</span> Capacity delivery delays; stranded orders at tier-2 neoclouds; hyperscaler capture of distressed contracts</td>
+<td>Hyperscalers with investment-grade balance sheets; buyers able to step into distressed contracts</td>
+<td>Tier-2 neoclouds (Nscale, Lambda — disclosure thin); leveraged builders</td>
+<td>Diversify providers; negotiate step-in rights and escrow before concentration bites; read filings, not press releases.</td>
+</tr>
+<tr>
+<td><strong>3. Local-AI demand destruction (buyer-side efficiency)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Medium-high; partially observed (Anthropic study: ~2/3 of 58 interviewed companies said AI reduced hiring; Microsoft HR roles 24 of 2,321)</td>
+<td>Buyer-side headcount freezes attributed to AI; on-prem inference refresh cycles stretching; token prices falling faster than volume grows</td>
+<td><span class="tag tag-estimate">estimate</span> Enterprise on-prem racks (Ch 15 Design D) shrink or consolidate; CPU-heavy sandbox racks grow relative to GPU racks; utilization targets rise on installed base</td>
+<td>CPU/sandbox host vendors (Intel Clearwater Forest, Graviton5); efficiency software layers; used-GPU market</td>
+<td>Premium inference-only vendors; buyers who over-built for projected token growth</td>
+<td>Buy flexibility (memory headroom, interconnect) over peak FLOPs; re-benchmark quarterly as efficiency compounds.</td>
+</tr>
+<tr>
+<td><strong>4. Efficiency shock (algorithmic step-change)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Medium; arrives in steps, not smoothly</td>
+<td>Sudden tokens-per-dollar improvement (2x+ in a release cycle); memory downgrades becoming the norm (MI450X 288 GB pattern); KV-offload tiers spreading</td>
+<td><span class="tag tag-estimate">estimate</span> Installed racks reused harder; marginal rack demand dips for 2–4 quarters then re-accelerates at higher density; power-per-token becomes the sales metric</td>
+<td>Vendors selling tokens-per-dollar honestly; software/efficiency layers; buyers with flexible memory configs</td>
+<td>Vendors whose roadmap advantage is pure FLOPs; buyers locked into fixed-memory SKUs</td>
+<td>Contract efficiency roadmaps as options; prefer vendors publishing sustained (not peak) specs (Ch 25 protocol).</td>
+</tr>
+<tr>
+<td><strong>5. Export/supply shock (memory + controls)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Medium-high; supply tension already priced (DDR5 +451% Oct 2025→Sep 2026; HBM ASP +121–122% YoY 2027F)</td>
+<td>HBM4 allocation rationing; new control lists; CXMT ramp either breaking or failing the supercycle; China two-stack divergence widening (Ch 6)</td>
+<td><span class="tag tag-estimate">estimate</span> Regional SKU fragmentation; lead times extending; rack designs needing re-qualification per region; spares markets emerging</td>
+<td>Multi-supplier vendors; domestic stack vendors (Ch 6); memory suppliers during allocation</td>
+<td>Sole-source buyers; regions cut off from both stacks; vendors with single-foundry dependence</td>
+<td>Hedge memory with adjustment clauses both directions; qualify alternative stacks before they are needed, not after.</td>
+</tr>
+<tr>
+<td><strong>6. Power/grid failure (interconnection stall)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> High in constrained markets (ERCOT realization ~7%; PJM capacity caps binding at $325–333/MW-day)</td>
+<td>Queue realization rates staying low; capacity prices hitting caps; local moratoria on data-center load; bridge-power costs rising</td>
+<td><span class="tag tag-estimate">estimate</span> Rack deployments delayed 12–36 months in worst markets; 800 VDC designs (Kyber-class) arriving to facilities not ready for them; air-cooled fallback designs proliferating</td>
+<td>Owners of energized queue position; on-site generation developers; air-cooled dense-CPU designs (Ch 15 Design E)</td>
+<td>Developers without power positions; liquid-cooled-first vendors in air-cooled facilities; neoclouds with power-contingent contracts</td>
+<td>Acquire or lease queue position early; it is the appreciating asset. Design racks that survive both 120 kW liquid and derated air modes.</td>
+</tr>
+<tr>
+<td><strong>7. Regulatory shock (antitrust + AI law)</strong></td>
+<td><span class="tag tag-estimate">estimate</span> Medium; probes already live (NVIDIA DOJ antitrust reported Sept 10, 2026; EU AI Act phases in)</td>
+<td>DOJ remedy proposals; NVLink licensing mandates; regional AI-law enforcement accelerating; procurement restrictions on vendor origin</td>
+<td><span class="tag tag-estimate">estimate</span> Forced interop (NVLink Fusion widening); regional compliance racks duplicating capacity (Ch 7); audit/logging overhead becoming a rack-design constraint</td>
+<td>Compliance-tooling vendors; second-source suppliers benefiting from forced interop; portable-stack buyers</td>
+<td>Moat-dependent vendors under remedy; sole-source integrators; vendors slow on residency compliance</td>
+<td>Build for interop and portability now; regulatory shock rewards buyers who can move and punishes those who cannot.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Risk bubble chart: judgmental likelihood vs impact</h3>
+
+<p class="figure-label">Ch 29 / Risk bubble chart</p>
+<div class="chart-wrap" style="height:320px"><canvas id="ch29-risk-bubble" aria-label="Bubble chart of catastrophic scenarios by judgmental likelihood and impact; bubble size indicates severity"></canvas></div>
+<script>
+try {
+  const ctx = document.getElementById('ch29-risk-bubble');
+  if (ctx && window.Chart) {
+    // x = likelihood ordinal (1 low, 2 med-low, 3 medium, 4 med-high, 5 high), y = impact ordinal (1 minor .. 5 severe)
+    const pts = [
+      {x:3, y:5, r:14, label:'1. Bubble burst'},
+      {x:3, y:5, r:13, label:'2. Credit crunch'},
+      {x:4, y:3, r:11, label:'3. Local-AI demand destruction'},
+      {x:3, y:4, r:12, label:'4. Efficiency shock'},
+      {x:4, y:4, r:13, label:'5. Export/supply shock'},
+      {x:5, y:4, r:14, label:'6. Power/grid failure (constrained mkts)'},
+      {x:3, y:3, r:10, label:'7. Regulatory shock'}
+    ];
+    new Chart(ctx, {
+      type: 'bubble',
+      data: {
+        datasets: [{
+          label: 'Scenario (estimate — judgmental ordinals, not probabilities)',
+          data: pts,
+          backgroundColor: pts.map((_, i) => ['rgba(90,169,255,0.55)','rgba(255,125,125,0.55)','rgba(126,224,163,0.55)','rgba(255,207,107,0.55)','rgba(199,125,255,0.55)','rgba(255,160,90,0.55)','rgba(160,170,190,0.55)'][i]),
+          borderColor: 'rgba(255,255,255,0.35)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { min: 0.5, max: 5.5, ticks: { stepSize: 1, callback: (v) => ({1:'Low',2:'Med-low',3:'Medium',4:'Med-high',5:'High'}[v] || '') }, title: { display: true, text: 'Judgmental likelihood (24-month horizon) — estimate' } },
+          y: { min: 0.5, max: 5.5, ticks: { stepSize: 1, callback: (v) => ({1:'Minor',2:'Moderate',3:'Major',4:'Severe',5:'Catastrophic'}[v] || '') }, title: { display: true, text: 'Impact on rack plans / balance sheets' } }
+        },
+        plugins: {
+          title: { display: true, text: 'Catastrophic scenarios: likelihood vs impact (bubble size = severity judgment; all estimate-tagged)' },
+          tooltip: { callbacks: { label: (c) => c.raw.label + ' — likelihood ' + c.raw.x + '/5, impact ' + c.raw.y + '/5 (estimate)' } }
+        }
+      }
+    });
+  }
+} catch (e) { console.error('Ch 29 bubble chart error:', e); }
+</script>
+
+<p>Bubble positions are ordinal judgments by the writer, not measured frequencies: "High" likelihood for power/grid failure reflects observed queue-realization gaps (ERCOT ~7% vs PJM ~49%), not a forecast. Bubbles that overlap (1 and 2; 5 and 6) are the ones most likely to arrive together — a credit crunch typically follows a demand air-pocket, and supply shocks compound power stalls. The chart's value is in the ordering, not the coordinates.</p>
+
+<h3>Red-team scenarios: 7-card infographic</h3>
+
+<p class="figure-label">Ch 29 / Red-team scenarios infographic</p>
+<div class="cards" role="list" aria-label="Red-team scenarios">
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: flexible buyers, efficiency vendors, used-GPU market. Losers: leveraged neoclouds, pre-paid buyers, peak-contract memory buyers. Likelihood Medium / Impact Catastrophic (estimate). Full row: spot leverage wins; committed pre-payment loses; verdict — exit clauses always."><h4>1. Bubble burst <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> spot buyers. <strong>Losers:</strong> leveraged neoclouds.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: investment-grade hyperscalers, step-in buyers. Losers: tier-2 neoclouds (Nscale, Lambda — thin disclosure), leveraged builders. Likelihood Medium / Impact Catastrophic (estimate). Full row: credit freeze delays capacity 12–24 months in worst cases; verdict — diversify providers now."><h4>2. Credit crunch <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> hyperscalers. <strong>Losers:</strong> tier-2 neoclouds.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: CPU/sandbox host vendors (Clearwater Forest, Graviton5), efficiency software, used-GPU market. Losers: premium inference-only vendors, over-built enterprises. Likelihood Medium-high / Impact Major (estimate). Full row: Anthropic study (58 interviews): ~2/3 of companies said AI reduced hiring; Microsoft HR roles 24 of 2,321."><h4>3. Local-AI demand destruction <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> host-CPU vendors. <strong>Losers:</strong> premium inference-only.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: tokens-per-dollar sellers, flexible-memory buyers. Losers: FLOPs-roadmap vendors, fixed-SKU lock-ins. Likelihood Medium / Impact Severe (estimate). Full row: arrives in steps; 2–4 quarter marginal-rack dip then re-acceleration at higher density."><h4>4. Efficiency shock <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> efficiency sellers. <strong>Losers:</strong> pure-FLOPs roadmaps.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: multi-supplier vendors, domestic stacks, memory suppliers in allocation. Losers: sole-source buyers, single-foundry vendors. Likelihood Med-high / Impact Severe (estimate). Full row: DDR5 +451% in 11 months is the preview; HBM ASP +121–122% YoY 2027F."><h4>5. Export/supply shock <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> diversified stacks. <strong>Losers:</strong> sole-source buyers.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: queue-position owners, on-site generation, dense air-cooled CPU designs. Losers: power-contingent contracts, liquid-first vendors in air facilities. Likelihood High in constrained markets / Impact Severe (estimate). Full row: ERCOT realization ~7% vs PJM ~49%; PJM caps $325–333/MW-day."><h4>6. Power/grid failure <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> queue owners. <strong>Losers:</strong> power-contingent contracts.</p></div>
+<div class="card" role="listitem" tabindex="0" data-detail="Winners: compliance tooling, second sources under forced interop, portable-stack buyers. Losers: moat-dependent vendors under remedy, slow compliance adapters. Likelihood Medium / Impact Major (estimate). Full row: NVIDIA DOJ probe reported Sept 10, 2026; NVLink Fusion as pre-emptive interop."><h4>7. Regulatory shock <span class="tag tag-estimate">estimate</span></h4><p class="small"><strong>Winners:</strong> portable buyers. <strong>Losers:</strong> moat-dependent vendors.</p></div>
+</div>
+
+<p>The seven cards share one structural lesson: every catastrophic scenario transfers value from committed, sole-sourced, pre-paid positions to flexible, diversified, portable ones. That is not a market prediction; it is the definition of what "catastrophic" means for a buyer of capacity. Red-team planning is cheap precisely because the transfer happens whether or not you plan for it.</p>
+
+<div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Ch 29</strong>
+<ul>
+<li><span class="tag tag-estimate">estimate</span> Power/grid failure rates High likelihood in constrained markets (ERCOT ~7% vs PJM ~49% realization); queue position is the appreciating asset — acquire or lease it early.</li>
+<li><span class="tag tag-estimate">estimate</span> Scenarios 1+2 and 5+6 arrive together more often than apart (credit crunch follows demand air-pocket; supply shocks compound power stalls) — hedge the pairs, not the singles.</li>
+<li><span class="tag tag-estimate">estimate</span> All likelihood/impact figures are judgmental ordinals, not probabilities; the red-team exercise is useful for ordering options, not for pricing them.</li>
+</ul>
+</div>

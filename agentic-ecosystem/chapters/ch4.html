@@ -1,0 +1,177 @@
+<h3>Customers at a glance</h3>
+<p>This chapter converts the deployment patterns of Ch 3 into procurement requirements. Five segments behave differently enough that a single "best configuration" would be misleading: frontier labs buy capacity and interconnect at GW scale; hyperscalers buy memory and power at fleet scale; neoclouds buy financing structure and queue position; BYO operators buy rack designs and serviceability; self-hosted enterprises buy compliance and auditability. The table below is the chapter's map; the detailed pick tables that follow assume the reader has located their segment.</p>
+<p>Buying behavior differs as much as infrastructure need. Frontier labs sign multi-year capacity commitments (OpenAI–AMD 6GW); hyperscalers guide capex publicly ($700–828B combined, Fortune 2026-10-31); neoclouds live or die on debt terms; enterprises gate admission of agents (JPMorgan blocks outside agents, CNBC 2026-10-13). A pick that is rational for one segment is negligent for another — which is why every ranked table below carries a rationale column.</p>
+<span class="figure-label">Ch 4 / Customers at a glance table</span>
+<table>
+<caption>Segment, use cases, infrastructure need, buying behavior</caption>
+<tr><th>Segment</th><th>Use cases</th><th>Infrastructure need</th><th>Buying behavior</th></tr>
+<tr><td>Frontier labs</td><td>Frontier training, RL, large-scale serving</td><td>Scale-up domain size, HBM capacity, checkpoint bandwidth, GW-scale power</td><td>Multi-year capacity commitments; dual-source silicon (Meta buys NVIDIA + AMD)</td></tr>
+<tr><td>Big cloud providers</td><td>Managed inference, rented GPU substrate, agent platforms</td><td>Memory supply (HBM3e/HBM4), fleet utilization, price-per-token leadership</td><td>Capex guidance + custom silicon (Ironwood $12/chip-hr; Trainium3)</td></tr>
+<tr><td>Neoclouds</td><td>Rented GPU substrate resold by the hour</td><td>Queue position, financing quality, utilization discipline</td><td>Debt-funded buildout; contracted-revenue coverage is the survival metric</td></tr>
+<tr><td>BYO operators</td><td>On-prem agent platforms for regulated workloads</td><td>Rack design, serviceability, air-cooled density limits</td><td>Reference designs (Ch 15) + benchmark-gated acceptance</td></tr>
+<tr><td>Self-hosted enterprises</td><td>Compliance review, customer service, internal coding agents</td><td>Sandbox isolation, audit trail, residency, enforceable controls</td><td>Gated admission (JPMorgan pattern); mandates + signed agent identity</td></tr>
+</table>
+
+<h3>Per-segment requirements</h3>
+<p>The three requirement dimensions below — agentic (sandbox/orchestration), inference/serving, and training/fine-tuning — map to different hardware emphases per segment. Frontier labs are interconnect-bound; clouds are memory-supply-bound; neoclouds are financing-bound; BYO and enterprise are isolation- and audit-bound. Reading a segment's row across tells you which pick tables matter most for you.</p>
+<span class="figure-label">Ch 4 / Segment requirement tables</span>
+<table>
+<caption>Per-segment agentic / inference / training requirements (derived from Ch 3 deployments; qualitative judgments tagged estimate)</caption>
+<tr><th>Segment</th><th>Agentic (sandbox/orchestration)</th><th>Inference / serving</th><th>Training / fine-tuning</th></tr>
+<tr><td>Frontier labs</td><td>Massive ephemeral sandbox fleets for RL rollouts; snapshot/restore at scale</td><td>HBM capacity + scale-up fabric dominate (Rubin NVL144: 260TB/s NVLink/rack)</td><td>Interconnect-bound; checkpoint bandwidth to storage tier is a first-class design</td></tr>
+<tr><td>Big cloud providers</td><td>Managed endpoints; internals unverified — treat as black box (Ch 20)</td><td>Memory supply governs density: HBM4 (Samsung 3.3 TB/s/stack) vs HBM3e (Trainium3 144GB, 4.9 TB/s)</td><td>Own-silicon training (TPU pods to 9,216 chips) de-risks supplier leverage</td></tr>
+<tr><td>Neoclouds</td><td>Thin orchestration layer; resold substrate</td><td>Utilization is the product; fragmentation risk if single-SKU</td><td>Rarely train; fine-tuning bursts on rented substrate</td></tr>
+<tr><td>BYO operators</td><td>Warm microVM pools (Ch 15 Design C); dense x86 or Arm hosts</td><td>Air-cooled limits cap rack density; liquid only in purpose-built halls</td><td>Not typical; burst-rent instead</td></tr>
+<tr><td>Self-hosted enterprises</td><td>Enforceable controls: signed agent mandates (JPMorgan/Kinexys pattern), audit stores</td><td>Region-pinned inference for residency; latency SLAs over throughput</td><td>Fine-tuning only; usually rented</td></tr>
+</table>
+
+<h3>CPU picks</h3>
+<p>The CPU's job in an agentic rack is broader than "host." It runs sandbox orchestration, front-end API serving, KV-cache management, and data movement — and in dense CPU racks (Ch 15 Design E) it <em>is</em> the compute. Three host families are viable in late 2026: AMD EPYC (9965 Turin Dense class), Intel Xeon 6+ (Clearwater Forest class), and Arm Neoverse-based hosts (AWS Graviton-class, NVIDIA Vera's 88-core CPU). The picks below are role-based: sandbox host vs inference-head/KV host vs training host.</p>
+<p>Dense-core parts win sandbox hosting because sandboxes are concurrency-bound, not bandwidth-bound; wide-memory parts win KV-host roles because KV offload is bandwidth-bound. Arm hosts win where power-per-sandbox is the metric — which, given ERCOT queue reality, is increasingly everyone's metric.</p>
+<span class="figure-label">Ch 4 / CPU picks table</span>
+<table>
+<caption>Segment, sandbox host, inference head / KV host, training host, why</caption>
+<tr><th>Segment</th><th>Sandbox host</th><th>Inference head / KV host</th><th>Training host</th><th>Why</th></tr>
+<tr><td>Frontier labs</td><td>Dense-core x86 or Arm fleet (EPYC Turin Dense / Neoverse class)</td><td>Same host class as GPU nodes; Vera Rubin pairs 88-core Vera CPU per rack <span class="tag tag-reported">reported</span></td><td>GPU-node host CPUs; PCIe/NIC steering dominates</td><td>Rollout sandboxes are concurrency-bound; KV hosts are bandwidth-bound</td></tr>
+<tr><td>Big cloud providers</td><td>Graviton-class Arm for managed sandboxes; x86 for compatibility SKUs</td><td>Custom host per accelerator (TPU host, Trainium host)</td><td>Own-silicon hosts (Ironwood/Trainium systems)</td><td>Fleet-scale power efficiency per sandbox</td></tr>
+<tr><td>Neoclouds</td><td>Highest-core-count part per dollar per rack unit</td><td>Match GPU vendor reference hosts to keep warranties</td><td>Rare</td><td>Utilization economics; avoid proprietary lock-in</td></tr>
+<tr><td>BYO operators</td><td>Dual-socket x86 (EPYC 9965 Turin Dense or Xeon 6+ Clearwater Forest class) — Ch 15 Design E generalizes both</td><td>Same dual-socket hosts</td><td>Not typical</td><td>Serviceability + spares commonality</td></tr>
+<tr><td>Self-hosted enterprises</td><td>Dense x86 or Arm per Design E; prefer parts with long availability windows</td><td>Same</td><td>Not typical</td><td>Compliance stability beats peak density</td></tr>
+</table>
+
+<h3>GPU / accelerator picks</h3>
+<p>Accelerator picks in late 2026 span six credible families: NVIDIA Rubin/Blackwell-class, AMD MI455X (Helios), Google TPU Ironwood, AWS Trainium3, and the inference specialists (Cerebras wafer-scale, Groq post-acquisition, d-Matrix Corsair in full production since June 2026, SambaNova's three-tier memory boxes). No family is default; the ranked tables below encode rationale per segment, and Ch 8's benchmark evidence (SWE-bench Verified board spread, AgentKernelArena portability results) is the acceptance test.</p>
+<span class="figure-label">Ch 4 / GPU picks table</span>
+<table>
+<caption>Segment, inference/serving, training/fine-tuning, why</caption>
+<tr><th>Segment</th><th>Inference / serving</th><th>Training / fine-tuning</th><th>Why</th></tr>
+<tr><td>Frontier labs</td><td>Mixed fleet: Rubin NVL144 (3.6 EF FP4/rack) + MI455X Helios (~2.9–3 EF FP4/rack) — dual-source by design</td><td>Own scale-up fabric (NVLink6 / Infinity class); Ironwood pods for Google-internal</td><td>GW-scale commitments force supplier diversification (Meta pattern)</td></tr>
+<tr><td>Big cloud providers</td><td>Own silicon first: Ironwood $12/chip-hr on-demand <span class="tag tag-reported">reported</span>; Trainium3 2.52 PFLOPS MXFP8/4 <span class="tag tag-reported">reported</span>; NVIDIA for elastic demand</td><td>TPU pods to 9,216 chips; Trainium clusters</td><td>Custom silicon de-risks NVIDIA dependence and sets price floor</td></tr>
+<tr><td>Neoclouds</td><td>HBM-rich NVIDIA/AMD SKUs for resale; consider inference specialists (d-Matrix, SambaNova) for cost-per-token niches</td><td>Rarely; rent</td><td>Resale liquidity favors the most benchmarked SKU</td></tr>
+<tr><td>BYO operators</td><td>Air-cooled 8-GPU class or Design E CPU-dense racks; avoid liquid-only SKUs unless hall supports it</td><td>Not typical</td><td>Facility limits dominate; serviceability second</td></tr>
+<tr><td>Self-hosted enterprises</td><td>Smaller inference nodes + CPU sandbox pool; region-pinned</td><td>None on-prem typically</td><td>Compliance + audit simplicity; burst to cloud</td></tr>
+</table>
+
+<h3>Sockets, PCIe, and memory platform</h3>
+<p>Socket and PCIe decisions look like plumbing until they bind: GPU nodes need x16 Gen5-class links per accelerator plus NIC headroom; dual-socket CPU racks need memory channels filled symmetrically to hit rated bandwidth. The tables below stay at the level of publicly documented platform classes and tag anything not verified in this pass. Where a number is a vendor-spec figure rather than a measured one, it is tagged accordingly and should be confirmed against the current datasheet at purchase time.</p>
+<span class="figure-label">Ch 4 / Sockets/PCIe table</span>
+<table>
+<caption>Sockets, host PCIe lanes, recommended config, rationale (platform-class figures; confirm at purchase)</caption>
+<tr><th>Platform class</th><th>Sockets</th><th>Host PCIe (class figure)</th><th>Recommended config</th><th>Rationale</th></tr>
+<tr><td>AMD EPYC 9005-class (Turin / 9965 Dense)</td><td>1–2</td><td>Gen5-class, generous lane count per socket <span class="tag tag-estimate">estimate</span> (confirm datasheet)</td><td>Dual-socket for CPU-dense agent racks (Design E); 1-socket for inference heads</td><td>Dense cores per socket suit sandbox concurrency; Ch 15 Design E generalizes this</td></tr>
+<tr><td>Intel Xeon 6+ (Clearwater Forest class)</td><td>1–2</td><td>Gen5-class <span class="tag tag-estimate">estimate</span></td><td>Dual-socket hybrid perf/density racks; pair with QAT/IAA/DSA/AMX offload</td><td>Offload engines reduce host tax on data movement (table below)</td></tr>
+<tr><td>Arm Neoverse hosts (Graviton-class, Vera CPU)</td><td>Single-socket typical</td><td>Varies by system; Vera Rubin pairs 88-core Vera CPU per rack <span class="tag tag-reported">reported</span></td><td>Best power-per-sandbox; buy as integrated systems, not loose parts</td><td>Power is the constrained resource (ERCOT queue)</td></tr>
+<tr><td>GPU baseboard systems (HGX/Helios/NVL class)</td><td>n/a (appliance)</td><td>Scale-up fabric internal (NVLink6 / Infinity / ICI); scale-out via ConnectX-9-class / Pensando <span class="tag tag-reported">reported</span></td><td>Match NIC generation to fabric; front-end network separate from scale-out</td><td>Helios uses Pensando for front-end/scale-up/scale-out <span class="tag tag-reported">reported</span></td></tr>
+</table>
+<span class="figure-label">Ch 4 / Memory by CPU/case table</span>
+<table>
+<caption>CPU, memory type, channels, max capacity, bandwidth/core, relevance (platform-class; vendor-spec figures tagged estimate where not verified this pass)</caption>
+<tr><th>CPU / host</th><th>Memory type</th><th>Channels (class)</th><th>Max capacity (class)</th><th>Bandwidth relevance</th></tr>
+<tr><td>AMD EPYC 9005-class</td><td>DDR5 RDIMM</td><td>12/socket <span class="tag tag-estimate">estimate</span> (confirm datasheet)</td><td>Multi-TB per socket with 128GB+ DIMMs</td><td>KV offload and sandbox pooling are bandwidth-bound; fill all channels</td></tr>
+<tr><td>Intel Xeon 6+ (Clearwater Forest)</td><td>DDR5 / MRDIMM</td><td>12/socket class <span class="tag tag-estimate">estimate</span></td><td>Multi-TB per socket</td><td>MRDIMM raises bandwidth for KV-head roles; AMX assists small-batch inference</td></tr>
+<tr><td>Arm Neoverse host (Graviton-class)</td><td>DDR5</td><td>System-defined</td><td>System-defined</td><td>Power-per-GB is the metric; memory subsystem tuned by system vendor</td></tr>
+<tr><td>Accelerator-attached (HBM4/HBM3e)</td><td>HBM4 2,048-bit/stack (Samsung 3.3 TB/s/stack <span class="tag tag-reported">reported</span>); Trainium3 144GB HBM3e 4.9 TB/s <span class="tag tag-reported">reported</span></td><td>n/a</td><td>31TB HBM4 per Helios rack <span class="tag tag-reported">reported</span>; Ironwood 192GB/chip <span class="tag tag-reported">reported</span></td><td>HBM bandwidth sets decode throughput; capacity sets model+KV headroom</td></tr>
+</table>
+<span class="figure-label">Ch 4 / Best memory by segment table</span>
+<table>
+<caption>Segment memory choices: agentic / inference / training / CXL</caption>
+<tr><th>Segment</th><th>Agentic (sandbox DRAM)</th><th>Inference (KV/HBM)</th><th>Training</th><th>CXL / pooling</th></tr>
+<tr><td>Frontier labs</td><td>Dense host DRAM for rollout sandboxes; snapshot to NVMe</td><td>HBM4 capacity first (Helios 31TB/rack)</td><td>HBM + checkpoint storage tier</td><td>Evaluate where utilization data justifies it</td></tr>
+<tr><td>Big clouds</td><td>Arm-host DRAM pools; Graviton-class efficiency</td><td>Own HBM allocations (Samsung/Micron/SK hynix tri-source)</td><td>TPU/Trainium internal</td><td>Research stage; treat as unverified until benchmarked in-fleet</td></tr>
+<tr><td>Neoclouds</td><td>Match GPU vendor reference to preserve support</td><td>Resale-relevant HBM tiers only</td><td>Rare</td><td>Avoid exotic tiers; liquidity risk</td></tr>
+<tr><td>BYO operators</td><td>Fill channels symmetrically; DDR5 RDIMM standard</td><td>Per Design E shared-memory layout</td><td>n/a</td><td>Not yet; revisit 2027</td></tr>
+<tr><td>Self-hosted enterprises</td><td>Predictable capacity over peak bandwidth</td><td>Region-pinned HBM/DDR mix</td><td>n/a</td><td>Compliance may forbid cross-border pooling regardless of tech</td></tr>
+</table>
+
+<h3>Intel accelerators and I/O offload</h3>
+<p>Intel's in-CPU acceleration engines (QAT compression/crypto, IAA analytics, DSA memory movement, AMX matrix) are the most underappreciated line items in agent racks: they move data-plane work off general cores, which matters when cores are the scarce resource for sandboxes. Availability is broad on current Xeon Scalable classes; the table tags each engine's agent-rack use.</p>
+<span class="figure-label">Ch 4 / Intel accelerators table</span>
+<table>
+<caption>Accelerator, offload, agent-rack use, availability</caption>
+<tr><th>Engine</th><th>What it offloads</th><th>Agent-rack use</th><th>Availability</th></tr>
+<tr><td>QAT (QuickAssist)</td><td>Compression + crypto</td><td>KV-cache compression at rest; TLS termination for agent traffic</td><td>Shipping on Xeon Scalable classes <span class="tag tag-reported">reported</span></td></tr>
+<tr><td>IAA (In-Memory Analytics Accelerator)</td><td>Filtering/search</td><td>RAG pre-filtering, log analytics for agent audit stores</td><td>Shipping <span class="tag tag-reported">reported</span></td></tr>
+<tr><td>DSA (Data Streaming Accelerator)</td><td>Memory copy/transform</td><td>Snapshot/restore DMA for sandbox fork (Ch 18)</td><td>Shipping <span class="tag tag-reported">reported</span></td></tr>
+<tr><td>AMX (Advanced Matrix Extensions)</td><td>Small-batch matmul on CPU</td><td>Embedding/rerank on sandbox hosts; keeps GPU free for decode</td><td>Shipping on Xeon 6 class <span class="tag tag-reported">reported</span></td></tr>
+</table>
+
+<h3>NICs and network I/O</h3>
+<p>Three network domains need distinct NIC decisions: scale-out training fabric, front-end/sandbox traffic, and DPU-class offload. The verified anchors are ConnectX-9 (paired with Vera Rubin NVL144 <span class="tag tag-reported">reported</span>) and AMD Pensando (front-end/scale-up/scale-out inside Helios <span class="tag tag-reported">reported</span>). Everything else is platform-class judgment and tagged as such.</p>
+<span class="figure-label">Ch 4 / NIC recommendations table</span>
+<table>
+<caption>Training/KV NICs, front-end/sandbox NICs, DPU/offload</caption>
+<tr><th>Domain</th><th>Recommendation</th><th>Verified anchor</th><th>Confidence</th></tr>
+<tr><td>Scale-out training fabric</td><td>Match accelerator vendor reference fabric; demand measured all-reduce vs spec before acceptance</td><td>ConnectX-9 with Vera Rubin NVL144 <span class="tag tag-reported">reported</span>; 260TB/s NVLink per rack is scale-<em>up</em>, scale-out is separate</td><td><span class="tag tag-reported">reported</span> anchor; config = <span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>KV-transfer / storage network</td><td>Separate rail or QoS-classed VLAN; size for checkpoint storms (training) or snapshot restore (agentic)</td><td>AgentKernelArena-style checkpoint traffic patterns (Ch 8)</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Front-end / sandbox network</td><td>Use DPU-class offload where available to keep host cores for sandboxes</td><td>Pensando front-end/scale-up/scale-out in Helios <span class="tag tag-reported">reported</span></td><td><span class="tag tag-reported">reported</span> anchor; DPU generalization = <span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>DPU / infrastructure offload</td><td>Treat as optional-but-compounding: offload storage, telemetry, and policy enforcement off the host</td><td>Ch 20 stack cards list DPU/IPU offload as estimate-tagged</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+</table>
+
+<h3>Ranked picks and planning mix</h3>
+<p>The ranked tables below are starting points for bake-offs, not conclusions. Rank 1 reflects best current evidence-for-effort; ranks 2–3 preserve optionality. Every pie chart in this section is an <span class="tag tag-estimate">estimate</span> planning mix — not measured market share — and exists to provoke the right conversation about where a marginal dollar goes first.</p>
+<span class="figure-label">Ch 4 / Ranked product picks tables (per segment)</span>
+<table>
+<caption>Per segment, ranked agentic / inference / training picks (rank 1 = best evidence-for-effort at snapshot; all ranks are judgment)</caption>
+<tr><th>Segment</th><th>Agentic picks (ranked)</th><th>Inference picks (ranked)</th><th>Training picks (ranked)</th></tr>
+<tr><td>Frontier labs</td><td>1) Dense Arm/x86 sandbox fleet 2) EPYC Turin Dense dual-socket 3) Xeon 6+ with DSA for snapshots</td><td>1) Dual-source Rubin + MI455X 2) Ironwood for internal 3) specialist boxes (d-Matrix/SambaNova) for niches</td><td>1) Own fabric scale-up domain 2) Helios racks 3) rented overflow</td></tr>
+<tr><td>Big clouds</td><td>1) Graviton-class managed sandboxes 2) x86 compatibility SKUs</td><td>1) Ironwood ($12/chip-hr) 2) Trainium3 3) NVIDIA elastic</td><td>1) TPU pods 2) Trainium clusters 3) NVIDIA for external customers</td></tr>
+<tr><td>Neoclouds</td><td>1) Highest-core x86 per RU 2) Arm where power-constrained</td><td>1) Most-benchmarked NVIDIA SKU 2) MI455X Helios 3) specialist inference</td><td>Rare — rent rather than buy</td></tr>
+<tr><td>BYO operators</td><td>1) Design E dual-socket (EPYC 9965 or Xeon 6+) 2) warm microVM pool</td><td>1) Air-cooled 8-GPU class 2) CPU-dense Design E for small models</td><td>Not typical</td></tr>
+<tr><td>Self-hosted enterprises</td><td>1) Design D/E air-cooled rack 2) mandate-signing + audit store as first-class services</td><td>1) Region-pinned small nodes 2) cloud burst</td><td>None on-prem</td></tr>
+</table>
+<span class="figure-label">Ch 4 / Planning-mix pie charts (one per segment — estimate-tagged planning mixes, not measured market share)</span>
+<div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-frontier" aria-label="Frontier lab planning mix pie"></canvas></div>
+<div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-cloud" aria-label="Big cloud planning mix pie"></canvas></div>
+<div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-neocloud" aria-label="Neocloud planning mix pie"></canvas></div>
+<div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-byo" aria-label="BYO operator planning mix pie"></canvas></div>
+<div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-enterprise" aria-label="Self-hosted enterprise planning mix pie"></canvas></div>
+
+<span class="figure-label">Ch 4 / Ranked preferences infographic (interactive cards — rank 1 visible, full ranking on hover/click)</span>
+<div class="cards">
+  <div class="card" data-detail="Frontier labs: 1) dual-source Rubin+MI455X inference 2) own scale-up fabric 3) dense sandbox fleet. Rationale: GW commitments force diversification; interconnect is the binding resource."><h4>Frontier labs — rank 1: dual-source accelerators</h4><div class="small">Full ranking: dual-source → own fabric → sandbox fleet. Hover for rationale.</div></div>
+  <div class="card" data-detail="Big clouds: 1) own silicon inference (Ironwood $12/chip-hr) 2) Trainium3 3) NVIDIA elastic. Rationale: custom silicon sets the price floor and de-risks supplier leverage."><h4>Big clouds — rank 1: own-silicon inference</h4><div class="small">Full ranking: Ironwood → Trainium3 → NVIDIA elastic.</div></div>
+  <div class="card" data-detail="Neoclouds: 1) most-benchmarked NVIDIA SKU 2) MI455X 3) specialists. Rationale: resale liquidity beats novelty; financing quality is the real product."><h4>Neoclouds — rank 1: liquid SKUs</h4><div class="small">Buy what others benchmark; avoid single-SKU fragmentation.</div></div>
+  <div class="card" data-detail="BYO operators: 1) Design E dual-socket CPU-dense rack 2) warm microVM pool 3) air-cooled GPU class if hall allows. Rationale: facility limits dominate; serviceability second."><h4>BYO — rank 1: CPU-dense hybrid rack</h4><div class="small">Design E (Ch 15) is the generalizable answer for air-cooled sites.</div></div>
+  <div class="card" data-detail="Self-hosted enterprises: 1) Design D air-cooled compliance rack 2) mandate signing + audit store 3) region-pinned inference. Rationale: enforceable controls, not prompts (JPMorgan pattern)."><h4>Enterprise — rank 1: controls first</h4><div class="small">Hardware last: buy the audit trail before the GPUs.</div></div>
+</div>
+
+<div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 4">
+<span class="figure-label">Ch 4 / Key takeaways</span>
+<ul>
+<li><strong>Match the pick table to the segment before comparing vendors.</strong> The same SKU is rank 1 for a neocloud and rank 3 for an enterprise; rationale columns exist so you can disagree productively.</li>
+<li><strong>CPU and memory choices are power choices in disguise.</strong> With ERCOT queueing at ~420–474 GW requested vs ~9 GW energized <span class="tag tag-reported">reported</span>, power-per-sandbox and power-per-token beat peak throughput.</li>
+<li><strong>All planning-mix pies here are estimates.</strong> They are conversation starters for your own bake-off (Ch 25 protocol), not market data.</li>
+</ul>
+</div>
+
+<script>
+(function(){
+ try{
+  if(!window.Chart) return;
+  var ink=getComputedStyle(document.body).color||'#e8ecf5';
+  Chart.defaults.color=ink;
+  var slicePlugin={id:'sliceLabels4',afterDatasetsDraw:function(chart){
+    var meta=chart.getDatasetMeta(0); if(!meta||!meta.data)return;
+    var ds=chart.data.datasets[0].data||[]; var total=ds.reduce(function(a,b){return a+(+b||0)},0)||1;
+    var ctx=chart.ctx; ctx.save(); ctx.font='bold 12px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    meta.data.forEach(function(arc,i){
+      var pos=arc.tooltipPosition(); var pct=(100*(+ds[i]||0)/total);
+      ctx.fillStyle=(Chart.defaults.borderColor==='#d6deef')?'#17203a':'#0f1420';
+      ctx.fillText(chart.data.labels[i]+': '+pct.toFixed(0)+'%',pos.x,pos.y);
+    });
+    ctx.restore();
+  }};
+  function pie(id,labels,data,colors,title){
+    var el=document.getElementById(id); if(!el)return;
+    new Chart(el,{type:'pie',data:{labels:labels,datasets:[{data:data,backgroundColor:colors}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'},title:{display:true,text:title}}},
+      plugins:[slicePlugin]});
+  }
+  pie('ch4-pie-frontier',['Training bursts','Inference/serving','Sandbox CPU fleet','Network/interconnect','Storage/checkpoints'],[40,30,12,10,8],['#5aa9ff','#7ee0a3','#ffcf6b','#ff7d7d','#9fb0cc'],'Frontier lab planning mix (estimate)');
+  pie('ch4-pie-cloud',['Own-silicon inference','Elastic GPU inference','Sandbox/CPU fleet','Network','Storage'],[35,25,15,12,13],['#7ee0a3','#5aa9ff','#ffcf6b','#ff7d7d','#9fb0cc'],'Big cloud planning mix (estimate)');
+  pie('ch4-pie-neocloud',['GPU substrate (resale)','Power/cooling fit-out','Network','Financing/reserve','Orchestration software'],[50,20,10,15,5],['#5aa9ff','#ff7d7d','#ffcf6b','#7ee0a3','#9fb0cc'],'Neocloud planning mix (estimate)');
+  pie('ch4-pie-byo',['CPU-dense racks','GPU inference node','Facility/power','Spare/ops','Network'],[35,25,20,12,8],['#ffcf6b','#5aa9ff','#ff7d7d','#7ee0a3','#9fb0cc'],'BYO operator planning mix (estimate)');
+  pie('ch4-pie-enterprise',['Controls/audit/mandates','Inference nodes','Sandbox fleet','Compliance/residency tooling','Burst cloud reserve'],[30,25,15,20,10],['#7ee0a3','#5aa9ff','#ffcf6b','#ff7d7d','#9fb0cc'],'Self-hosted enterprise planning mix (estimate)');
+ }catch(e){ if(window.console)console.warn('ch4 charts:',e); }
+})();
+</script>

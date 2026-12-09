@@ -19,51 +19,134 @@
 </head>
 <body>
 <h1>Research findings — Part I (exec summary) &amp; Part II (Ch 2–9)</h1>
-<p class="src">Research subagent snapshot date: 2026-12-06. Evidence tags: <span class="tag reported">reported</span> = vendor/press claim; <span class="tag estimate">estimate</span> = computed/judgment figure; <span class="tag unverified">unverified</span> = could not confirm from sources.</p>
+<p class="src">Research subagent snapshot date: 2026-12-08 (writer pass completed 2026-12-08). Evidence tags: <span class="tag reported">reported</span> = vendor/press claim; <span class="tag estimate">estimate</span> = computed/judgment figure; <span class="tag unverified">unverified</span> = could not confirm from sources. All web-sourced facts below were accessed 2026-12-08; where a figure came from the orchestrator's verified fact base rather than a fresh fetch, it is noted inline.</p>
 
 <section id="research-part1">
 <h2>Part I — Executive summary themes</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Agentic AI is a systems problem: control plane, sandbox, memory/KV, network, power, compliance co-determine cost/latency. <span class="tag estimate">estimate</span> (synthesis)</li>
+<li>2026 hyperscaler capex guidance $700–828B combined (Fortune 2026-10-31); H1 actuals $301B (io-fund) — guidance-to-actuals gap is the financing variable. <span class="tag reported">reported</span></li>
+<li>Enterprise demand is real but gated: JPMorgan 400+/450+ production use cases (conflicting counts), ~$18B tech budget; blocks outside agents; "enforceable controls, not prompts." <span class="tag reported">reported</span></li>
+<li>Binding constraints: grid interconnection (ERCOT ~420–474 GW requested vs ~9 GW energized), HBM4 allocation, agent admission controls. <span class="tag reported">reported</span></li>
+</ul></div>
+<h3>Findings with evidence tags</h3>
+<ul>
+<li><span class="tag reported">reported</span> Capex guidance: Amazon ~$220B, Alphabet ≤$205B, Microsoft ~$170B (cut on 3rd-party DC delays), Meta ≤$145B, SpaceX ≤$88B; Fortune headline $828B + ~$1T MV erase reference. Source: fortune.com/2026/10/31/big-tech-ai-capital-spending-spree (accessed 2026-12-08).</li>
+<li><span class="tag reported">reported</span> Alternative totals: GPU Smith PDF &amp; datacentres.com ~$700–750B/$720–745B; walnutinvest.com guidance ~$730B ("almost double prior year"); Q2 leaders Amazon $77.3B, Alphabet $51.4B, Microsoft $39.4B, Meta $33.9B; io-fund.com H1 2026 actuals $301B. (verified fact base, accessed 2026-12-08)</li>
+<li><span class="tag reported">reported</span> EU AI Act: GPAI obligations + Commission/AI Office enforcement from 2026-08-02; fines ≤€15M/3% worldwide turnover (GPAI tier); Art 111(3) transitional compliance by 2027-08-02; Art 57 sandboxes required by 2026-08-02; Art 50 synthetic-content marking from 2026-08-02. Sources: digital-strategy.ec.europa.eu; taylorwessing.com; ec presscorner IP_26_1714 (2026-07-31).</li>
+<li><span class="tag reported">reported</span> OpenAI–AMD 6GW (announced 2025-10-06, newsroom.amd.com "AAI 2026 OpenAI update"; confirmed datacenterdynamics.com); Helios racks via deployment partners from H2 2026; Helios launched 2026-07-23 (72× MI455X + 18 Venice EPYC, 31TB HBM4, ~2.9–3 EF FP4/rack, Pensando networking; shipments began end Q3 2026 — fierce-network.com, blofin.com, nand-research.com, amd.com). Meta 6GW custom MI450; Anthropic ≤2GW; ainvest.com notes thinner order book. <span class="tag unverified">unverified</span> order-book depth.</li>
+<li><span class="tag reported">reported</span> China: first-ever AI-chip inclusion in "secure and reliable" procurement list — 9 domestic options incl. Hygon, Iluvatar CoreX, MetaX, Moore Threads; Cambricon &amp; Baidu Kunlunxin absent (tomshardware.com; scmp.com). Huawei ~75% of China AI chip production; Ascend 910C ~60% of H100 inference <span class="tag unverified">unverified</span> (facebook.com/asiaonecom — secondary). CRS R48642 (congress.gov): US guidance says any Huawei Ascend use violates export controls. siliconanalysts.com: "export controls restructured China's chip ambitions rather than slowing them."</li>
+<li><span class="tag reported">reported</span> Hardware anchors: Vera Rubin NVL144 volume production 2026 (144 GPUs, HBM4, 88-core Vera CPU, ConnectX-9, NVLink6; 3.6 EF FP4, 13TB/s HBM4, 260TB/s NVLink/rack — datacenterdynamics.com/techpowerup.com); reported spec cuts (HBM4 pin 11.7→9.6 Gbps; Rubin CPX pulled from March 2026 roadmap; unconfirmed Sept 2026 168GB HBM4 redesign → Q1 2027 — spheron.network) <span class="tag unverified">unverified</span>. HBM4: 2,048-bit/stack; Samsung commercial Feb 2026, 11.7 Gbps (→13), 3.3 TB/s/stack = 2.7× HBM3E (news.samsung.com); Micron 36GB 12H &gt;11 Gb/s, &gt;2.8 TB/s, 20% better power (electronicsweekly.com, globenewswire); SK Hynix ~50–62% HBM share (siliconanalysts, patsnap).</li>
+<li><span class="tag reported">reported</span> Custom silicon: TPU Ironwood 192GB HBM ~7.37 TB/s/chip, 2 TensorCores (4×256×256 MXU BF16), 4 SparseCores, 6 ICI @200GB/s, pods→9,216 chips, 2,307 TFLOPS BF16/4,614 FP8, dual-chiplet, $12/chip-hr us-central1 (mlq.ai, vlsi.kr, datacenterdynamics, developers.googleblog.com). AWS Trainium3 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/4 (builder.aws.com, acecloud.ai). Groq acquired ~$20B (newsletter.chipstrat.com); Cerebras IPO $40B+ cap, 750MW inference agreement in 2026 registration statement (arXiv 2610.07094); d-Matrix Corsair full production June 2026, $275M @ $2B valuation (tensorcore.si); SambaNova 3-tier memory 520 MiB SRAM + 64 GiB HBM + ≤1.5 TiB DDR (mlq.ai).</li>
+<li><span class="tag reported">reported</span> Benchmarks: Terminal-Bench 4.1 = 66 tasks, hardened verifiers (snorkel.ai); top ~75–85% (GPT-5.5 84.7% llmbenchmark.ai Nov 2026; GPT-5.6 Luna/Codex CLI 75.7%, Meta 76.2% snorkel.ai Jun–Jul 2026); Terminal-Bench-Science announced Aug 2026 (Artificial Analysis). τ²-bench text board: Qwen3.5-397B-A17B 87.9% pass^1, Claude Opus 4.5 85.3%, GPT-5.2 84.8% (cekura.ai); banking + knowledge-retrieval domains added (github). SWE-bench Verified: 83.5% (llmstiger) vs 97–98.2% (Vals AI/Kaggle, mini-swe-agent harness — theaggregate.ai, kaggle.com). AgentKernelArena (arXiv 2605.16819, AMD): 196 tasks; speedups ≤6.89× PyTorch→HIP, 6.69× HIP→HIP, 2.13× Triton→Triton; correctness drops on unseen shapes (hardcoding). Security: SEC-bench (NeurIPS), CVE-Bench (157 citations), CyberGym, CyberExplorer (arXiv 2602.08023); ICLR 2026 paper: 34 zero-days found+disclosed by LLM agents. Medical: PhysicianBench (arXiv 2605.02240), TeleMedBench 996 cases (arXiv 2611.38796), MedScribe (vals.ai), omission-blindness (arXiv 2608.31016), ambient-scribe scaling barriers (Nature npj Digital Medicine 2026, s41746-026-02554-0). RTL: VerilogEval v2, RTLLM 2.0, CVDP, ChipBench 329 designs (arXiv 2612.05355), RTL-BenchLS 10k+ verified tasks (arXiv 2606.08976), synthesis-in-the-loop 32 models/202 tasks (arXiv 2603.11287).</li>
+<li><span class="tag reported">reported</span> ERCOT large-load queue ~420–474 GW requests (June 2026) vs ~37 GW approved / ~9 GW energized; PJM capacity prices $325–333/MW-day caps (from research/analysis-qwen4-35b-a3b-part3-4.html, accessed 2026-12-06).</li>
+</ul>
+<div class="oq"><strong>Open questions:</strong> (1) Reconcile Fortune $828B headline vs $700–750B bands (SpaceX inclusion? definitions?); (2) Rubin CPX roadmap status unconfirmed; (3) Ascend 910C performance figure is secondary-sourced only; (4) no verified aggregates for neocloud capex, China domestic stack spend, or enterprise self-hosted market.</div>
 </section>
 
 <section id="research-ch2">
 <h2>Ch 2 — Forces shaping the agentic market</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Eight forces documented: demand (gated), capital (guidance&gt;actuals), HBM supply (3-vendor bottleneck), geopolitics (two-stack), custom silicon (end of default answer), efficiency (agent-generated kernels need verification), benchmark scepticism (harness artifacts), concentration (5 buyers set pace).</li>
+<li>JPMorgan use-case counts conflict across sources (400+ vs 450+) — presented both ways, not averaged. <span class="tag reported">reported</span></li>
+<li>Writer artifacts delivered: forces table (8 rows) + vendor strategic-moves cards (6 cards).</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">
+<li>fortune.com/2026/10/31/big-tech-ai-capital-spending-spree (capex guidance; accessed 2026-12-08)</li>
+<li>io-fund.com (H1 actuals $301B); walnutinvest.com tracker (Q2 run-rates, ~$730B guidance); GPU Smith PDF; datacentres.com (accessed 2026-12-08 via verified fact base)</li>
+<li>councils.forbes.com "Agentic Banking Is Creating A New Category Of Financial Risk"; neuralfactory.ai (conflicting JPM counts); cnbc.com 2026-10-13 (agent blocking); jpmorgan.com/payments/newsroom (Kinexys/Hyundai Card mandate PoC)</li>
+<li>siliconanalysts.com (export-controls quote); tomshardware.com; scmp.com (China list); congress.gov CRS R48642</li>
+<li>arXiv 2605.16819 (AgentKernelArena); cekura.ai (τ²); snorkel.ai leaderboard; llmbenchmark.ai; theaggregate.ai; kaggle.com</li>
+</ul>
+<div class="oq"><strong>Open questions:</strong> Which JPM count (400+/450+) is authoritative? Does guidance hold through Q4 2026? AMD order-book depth (ainvest.com claim unverified).</div>
 </section>
 
 <section id="research-ch3">
 <h2>Ch 3 — Customer agentic deployments</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Named deployments: OpenAI–AMD 6GW; Meta 6GW MI450; Anthropic ≤2GW; JPMorgan fleet (400+/450+ use cases); JPMorgan+Hyundai Card+Kinexys signed-mandate PoC; Cerebras 750MW (audited registration disclosure).</li>
+<li>Evidence-class hierarchy applied: registration-statement disclosure &gt; shipped-rack dates &gt; GW announcements &gt; press use-case counts.</li>
+<li>Writer artifacts: named deployments table (7 rows), provider footprints table (7 rows), workload families table (7 rows), trajectory table (4 periods), at-a-glance cards (6).</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">newsroom.amd.com; datacenterdynamics.com; fierce-network.com; blofin.com; nand-research.com; amd.com (Helios); arXiv 2610.07094 (Cerebras); councils.forbes.com; neuralfactory.ai; cnbc.com; jpmorgan.com/payments/newsroom. All accessed 2026-12-08.</ul>
+<div class="oq"><strong>Open questions:</strong> CoreWeave/Lambda customer rosters not verified; government/sovereign deployments lack named public examples this pass; Anthropic's non-AMD homes (AWS/GCP) not re-verified.</div>
 </section>
 
 <section id="research-ch4">
 <h2>Ch 4 — Customer needs by segment</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Five segments: frontier labs, big clouds, neoclouds, BYO operators, self-hosted enterprises; per-segment requirement + pick tables delivered.</li>
+<li>CPU/GPU/socket/memory/NIC/Intel-accelerator tables delivered at platform-class level; vendor-spec figures tagged <span class="tag estimate">estimate</span> with "confirm at purchase" caveats (channel counts, PCIe lanes not re-verified against datasheets this pass).</li>
+<li>Five planning-mix pies (one per segment), all <span class="tag estimate">estimate</span>-tagged, visible slice labels + percentages via inline Chart.js plugin.</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">Verified fact base (HBM4 specs: news.samsung.com, electronicsweekly.com, globenewswire; Ironwood/Trainium3: mlq.ai, vlsi.kr, builder.aws.com, acecloud.ai, developers.googleblog.com; SambaNova: mlq.ai; d-Matrix: tensorcore.si). EPYC 9965 Turin Dense / Xeon 6+ Clearwater Forest naming from project README (Design E spec).</ul>
+<div class="oq"><strong>Open questions:</strong> Exact PCIe lane counts and memory-channel figures per CPU class need datasheet confirmation before publication-grade use; DPU offload placements are judgment (estimate); Graviton-class memory subsystem details system-defined.</div>
 </section>
 
 <section id="research-ch5">
 <h2>Ch 5 — Market sizing</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Source band $700–828B presented instead of a point estimate; scope differences (SpaceX in/out; guidance vs actuals) documented per bar.</li>
+<li>Per-operator guidance chart + Q2 run-rate overlay (walnutinvest): Amazon 77.3, Alphabet 51.4, Microsoft 39.4, Meta 33.9.</li>
+<li>Serviceable-market table deliberately leaves neocloud/China/enterprise cells <span class="tag unverified">unverified</span> rather than importing outside forecasts.</li>
+<li>Pie shares computed vs $828B denominator: Amazon 26.6%, Alphabet 24.8%, Microsoft 20.5%, Meta 17.5%, SpaceX 10.6% <span class="tag estimate">estimate</span>.</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">fortune.com (2026-10-31); walnutinvest.com; io-fund.com; GPU Smith PDF; datacentres.com. Accessed 2026-12-08 (via verified fact base).</ul>
+<div class="oq"><strong>Open questions:</strong> No independent market-research TAM verified this pass; 2028+ cells intentionally blank pending Ch 27 scenarios; neocloud aggregate spend unknown.</div>
 </section>
 
 <section id="research-ch6">
 <h2>Ch 6 — China two-stack market</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Two-stack framing: curated domestic stack (9 listed vendors; Cambricon/Kunlunxin absent) vs foreign-accessible stack (export-controlled).</li>
+<li>Huawei ~75% domestic production and 910C ~60%-of-H100 inference: <span class="tag unverified">unverified</span> (secondary source facebook.com/asiaonecom) — flagged in chapter text.</li>
+<li>CRS R48642: US guidance says any Huawei Ascend use violates export controls <span class="tag reported">reported</span> — compliance trap for multinationals.</li>
+<li>Writer artifacts: regulation table (4 rows), two-stack infographic (6 cards).</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">tomshardware.com; scmp.com (procurement list); congress.gov CRS R48642; siliconanalysts.com (restructuring quote); facebook.com/asiaonecom (secondary — unverified). Accessed 2026-12-08.</ul>
+<div class="oq"><strong>Open questions:</strong> Why were Cambricon/Kunlunxin excluded? PIPL enforcement specifics not re-verified this pass; domestic-stack software maturity unmeasured.</div>
 </section>
 
 <section id="research-ch7">
 <h2>Ch 7 — Compliance by region</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>EU AI Act dates verified: GPAI obligations + enforcement 2026-08-02; fines ≤€15M/3% (GPAI tier), higher tier prohibited practices; Art 111(3) legacy-model compliance 2027-08-02; Art 57 sandboxes by 2026-08-02; Art 50 marking from 2026-08-02.</li>
+<li>US/China/APAC rows kept at category level (HIPAA/GLBA/FedRAMP-style; PIPL/localization; APPI/PDPA) and tagged accordingly — enforcement specifics not re-verified this pass.</li>
+<li>Writer artifacts: regional compliance table (4 rows), government use table (5 rows), mermaid residency boundary map + 4 fallback cards.</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">digital-strategy.ec.europa.eu; taylorwessing.com; ec presscorner IP_26_1714 (2026-07-31); cnbc.com 2026-10-13; jpmorgan.com/payments/newsroom; tomshardware.com/scmp.com (China list). Accessed 2026-12-08.</ul>
+<div class="oq"><strong>Open questions:</strong> FedRAMP-specifics for agent workloads unverified; per-country APAC residency rules need individual review; whether EU enforcement actions begin on 2026-08-02 as scheduled.</div>
 </section>
 
 <section id="research-ch8">
 <h2>Ch 8 — Who deploys what</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Four operator patterns: frontier labs (GW dual-source), hyperscalers (own-silicon inference), neoclouds (financing-bound), enterprises (gatekeeping).</li>
+<li>Only verified price anchor: Ironwood $12/chip-hr on-demand us-central1; all other managed-pricing rows marked unverified/not-captured with date caveat 2026-12-08.</li>
+<li>Frontier-lab footprint table: OpenAI 6GW AMD; Meta 6GW MI450 + NVIDIA; Anthropic ≤2GW (order-book skepticism unverified); Google Ironwood pods; Cerebras 750MW (audited).</li>
+<li>Writer artifacts: deployments table (7 rows), footprint table (5 rows), platform comparison (4 dimensions), pricing table (5 rows), named enterprise customers table (5 rows).</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">newsroom.amd.com; datacenterdynamics.com; mlq.ai; developers.googleblog.com; builder.aws.com; acecloud.ai; arXiv 2610.07094; councils.forbes.com; neuralfactory.ai; cnbc.com; newsletter.chipstrat.com; tensorcore.si. Accessed 2026-12-08.</ul>
+<div class="oq"><strong>Open questions:</strong> Trainium3/Azure per-unit pricing not captured; neocloud rosters unverified; Groq acquirer identity unknown in verified sources; Maia-class Azure silicon unverified.</div>
 </section>
 
 <section id="research-ch9">
 <h2>Ch 9 — Buyer and vendor priorities</h2>
-<div class="summary"><ul><li><em>Skeleton — being populated.</em></li></ul></div>
+<div class="summary"><ul>
+<li>Buyer priority table: 8 ordered priorities (power → memory → benchmarks → controls → residency → optionality → TCO → financing awareness), each with why-now fact + test.</li>
+<li>Vendor priority tables for all 10 required players; Oracle/CoreWeave/Lambda rows explicitly hypothesis-grade <span class="tag unverified">unverified</span> (no company-verified facts this pass).</li>
+<li>Dependency-chain mermaid diagram (vendor priority → buyer constraint propagation) + vendor strategies infographic (4 cards).</li>
+</ul></div>
+<h3>Key sources</h3>
+<ul class="src">Same verified fact base as Ch 2–8 (capex guidance, benchmark spreads, ERCOT/PJM, Ironwood pricing, Helios shipments). Strategy reads are <span class="tag estimate">estimate</span> synthesis, not vendor statements.</ul>
+<div class="oq"><strong>Open questions:</strong> Vendor strategy rows need testing via Ch 26 job-posting intelligence; neocloud debt/revenue figures not gathered; whether buyer priority ordering holds for frontier labs (interconnect-first reordering).</div>
 </section>
 
 </body>
