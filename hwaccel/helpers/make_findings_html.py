@@ -607,6 +607,7 @@ compute framework, then the device driver and finally the AI accelerator. Hover 
 <div class="chain-node" data-chain="AI Accelerator Hardware" title="AI Accelerator Hardware — AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI: NPU or GPU silicon executing inference/training workloads."><div class="chain-name">AI Accelerator Hardware</div><div class="chain-tag">AMD AI Engine / Intel NPU / Arm Ethos-U / Qualcomm Cloud AI / Rocket / Habana AI</div><div class="chain-det">NPU or GPU silicon that executes inference/training workloads; see the backend catalog in <a href="docs/kernels.html">docs/kernels.html</a>.</div></div>
 </div>
 <div class="chain-legend">Layers correspond to the framework &rarr; library &rarr; driver &rarr; hardware mapping catalogued in <a href="docs/drivers.html"><code>docs/drivers.html</code></a>.</div>
+<span class="figcap"><b>Figure SECTION:</b> Framework → library → driver → hardware chain infographic (executive summary)</span>
 </div>
 """
 
@@ -1433,6 +1434,17 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 </section>
 <section class=panel id=infographic>
   <h1 id=infographic-heading>Infographics <a class=perma href="#infographic" title="Link to the Infographics tab" aria-label="Permalink to the Infographics tab">#</a></h1>
+  <h2>All infographics in this report</h2>
+  <p>Every infographic in this report and where it lives. The four dependency/coverage views are shown below with the buttons; the rest open in their home tab.</p>
+  <table class=infolist><thead><tr><th>Infographic</th><th>Home tab</th><th>What it shows</th><th>View</th></tr></thead><tbody>
+  <tr><td>Combined dependency + coverage PNG</td><td>Infographics / Executive summary</td><td>Project lineage tree plus project × backend coverage heatmap</td><td><button class=iv data-view=png>Show here</button></td></tr>
+  <tr><td>Project lineage tree (SVG)</td><td>Infographics</td><td>Fork / lineage graph of the cloned projects</td><td><button class=iv data-view=svg>Show here</button></td></tr>
+  <tr><td>Project × backend coverage table</td><td>Infographics / Executive summary</td><td>Coverage counts per project and backend label</td><td><button class=iv data-view=table>Show here</button></td></tr>
+  <tr><td>Dependency infographic source (Mermaid)</td><td>Infographics</td><td>Source document for the lineage / coverage infographic</td><td><button class=iv data-view=src>Show here</button></td></tr>
+  <tr><td>Framework → library → driver → hardware chain</td><td>Executive summary</td><td>Layer chain from frameworks through libraries and the Linux compute driver to accelerator hardware</td><td><a href="#driverchain">Open</a></td></tr>
+  <tr><td>Dispatch swimlane</td><td>Dispatch path</td><td>One operator dispatch per layer, operation × backend toggles — including All-reduce × NCCL/RCCL cross-machine trace (§9)</td><td><a href="#dsw">Open</a></td></tr>
+  __ACADLIST__
+  </tbody></table>
   <div class=controls>
     <button class=iv on data-view=png>Combined PNG</button>
     <button class=iv data-view=svg>Lineage (SVG)</button>
@@ -1654,6 +1666,15 @@ __PANELS__
                 for k, label, content in panels)))
     page = add_heading_permalinks(page)
     page = number_figures(page)
+    _acad = re.search(r'id="academy"(.*?)<section', page, re.S)
+    _rows = []
+    if _acad:
+        for _hid, _htxt in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', _acad.group(1), re.S):
+            _t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", _htxt))).strip()
+            _t = re.sub(r"\s*#\s*$", "", _t)
+            if re.match(r"\d+\.", _t):
+                _rows.append(f'<tr><td>Concept diagram — {html.escape(_t)}</td><td>Academy</td><td>Kernel-family concept diagram</td><td><a href="#{html.escape(_hid)}">Open</a></td></tr>')
+    page = page.replace("__ACADLIST__", "\n".join(_rows))
     open(OUT, "w").write(page)
     print(f"wrote {OUT}: {len(page)//1024} KB, {len(rows)} findings rows, {len(panels)} doc panels, "
           f"{md_count} sections across per-project md files, executive summary "

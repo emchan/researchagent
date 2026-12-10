@@ -153,3 +153,15 @@ and allreduce|rccl (9 stages, HIP launch + completion inferred by ROCm analogy).
 Node clicks jump to dispatch.md §9.1/9.2/9.4/9.5/9.6. Collectives §5 now points to
 dispatch §9 + Figure 0.1 instead of duplicating the path. Verified: regen, node --check
 on the swimlane script, chain-id integrity (all ids defined, lanes 0-10), diff-check clean.
+
+## 2026-12-10 — Infographics tab now lists every infographic in the report
+
+Audit found the tab listed only its 4 dependency/coverage views. It now opens with an
+"All infographics in this report" registry (30 rows): the 4 views in place (PNG, lineage
+SVG, coverage table, Mermaid source — registry buttons reuse the .iv view toggles), the
+framework→library→driver→hardware chain (Executive summary, #driverchain), the dispatch
+swimlane Figure 0.1 incl. All-reduce × NCCL/RCCL (Dispatch tab, #dsw), and one row per
+Academy concept diagram (24, auto-built in the generator from the rendered Academy panel
+heading ids so links always resolve). The chain infographic also gained its missing
+caption/number (now Figure 2.1.1 via the SECTION placeholder). Verified: all 27 registry
+anchors resolve, placeholder fully replaced, diff-check clean.
