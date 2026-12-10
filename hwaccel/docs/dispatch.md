@@ -364,19 +364,22 @@ stage-by-stage here (`inferred` for the others at graph level, kernel loops not 
 Provider landscape and cost models stay in [`collectives.md`](collectives.md); this
 section is the *path*, not the survey.
 
-**Revisions (clones in this environment, access date 2026-12-10):** `nccl` 351f33fd
-(v2.32.7-1), `rccl` 57e58688, `pytorch` 80de7d1100e. Licenses vary per repo (NCCL and
-RCCL are BSD-style; PyTorch BSD-style) — see each file header.
+**Revisions (clones in this environment, access date 2026-12-10):** `nccl` 351f33f
+(v2.32.7-1), `rccl` 57e5868, `pytorch` d2bf5f9. Licenses vary per repo (NCCL and
+RCCL are BSD-style; PyTorch BSD-style) — see each file header. All line citations
+below were verified against these clones.
 
 ### 9.1 Framework entry (PyTorch c10d)
 
 `ProcessGroupNCCL::all_reduce`
-(`torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp:1073`) guards with
+(`torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp:1058`) guards with
 `checkInitialized()` / `checkAndAbortIfTimedOutOrError()`, takes the operation stream
 (`getOperationStream`), records a start event on it, and calls
 `nccl_api_->allReduce(tensor.data_ptr(), tensor.data_ptr(), tensor.numel(), dataType,
-getNcclReduceOp(op, …), nccl_comm_, stream, native_config)` in-place. The API wrapper
-(`torch/csrc/distributed/c10d/nccl2/NcclApi.cpp:402`, config variant at `:387`) calls
+getNcclReduceOp(op, …), nccl_comm_, stream, native_config)` in-place (the call site is
+`ProcessGroupNCCL.cpp:1082`; the start event is recorded at `:1078`, the end event at
+`:1095`). The API wrapper (`torch/csrc/distributed/c10d/nccl2/NcclApi.cpp:375`,
+config variant at `:385-390`) calls
 `ncclAllReduce` / `ncclAllReduceConfig`; coalesced work uses `ncclGroupStart`
 (`NcclApi.cpp:573`). The enqueue call is wrapped in `waitForNcclOperation`
 (`ProcessGroupNCCL.cpp:177`): on timeout/failure it reports via the watchdog, and when
@@ -400,8 +403,8 @@ The planner (`src/enqueue/enqueue.cc`) selects the algorithm (ring/tree — buil
 uses half-size chunks, `:969`), and the channel count, then launches **one device
 kernel per collective**: `ncclLaunchKernel` (`enqueue.cc:1956`) sets
 `grid = nChannels`, resolves the kernel via `cudaGetFuncBySymbol`, and launches with
-`cuLaunchKernelEx` (thread-block-cluster attributes on sm90+, `enqueue.cc:1984`) on the planner
-stream, associated with a launch-completion event (`enqueue.cc:1963`). A copy-engine
+`cuLaunchKernelEx` (thread-block-cluster attributes on sm90+, cluster size at `enqueue.cc:1984`, the launch at `:2062`) on the planner
+stream, associated with a launch-completion event (`enqueue.cc:1964`: `plan->launchCompletionEvent`). A copy-engine
 path exists as an alternative submission (`ceCollTaskAppend`, `enqueue.cc:2975`).
 RCCL keeps the NCCL API and shape: `NCCL_API(ncclAllReduce, …)` →
 `ncclAllReduce_impl` (`rccl/src/collectives.cc:244-246`) →
@@ -423,7 +426,7 @@ inter-node edges exist only where the graph connects ranks through NICs**, and t
 PXN path type exists specifically to aggregate a node's GPUs onto their rail-local
 NIC. Per-edge transport is then chosen from
 `ncclTransports = {p2pTransport, shmTransport, netTransport, collNetTransport}`
-(`src/transport.cc:15`) by `selectTransport` (`:21`): peer-GPU memory (P2P),
+(`src/transport.cc:15`) by `selectTransport` (`:23`): peer-GPU memory (P2P),
 host shared memory (SHM, same-node CPU staging), network (NET), or in-network
 collection (collNet). RCCL's array adds a profiler placeholder
 (`rccl/src/transport.cc:15-20`) and its selection is XGMI-aware: it queries link type
@@ -478,7 +481,7 @@ speed/bandwidth counts (`rccl/src/graph/topo.cc:620,672`).
 Two completion planes run concurrently and are joined by the stream: the **device
 plane** (collective kernel finishes on the planner stream, §9.2 — the same
 completion mechanism as §4.2, with the plan's launch-completion event,
-`enqueue.cc:1963`) and the **host/proxy plane** (proxy threads poll network
+`enqueue.cc:1964`) and the **host/proxy plane** (proxy threads poll network
 completions and advance ops — `progressOps` calling each op's `progress`
 (`src/proxy.cc:801`), `ncclProxyService` threads). A proxy/network failure surfaces
 as an `ncclResult_t` error to the host thread at the next synchronization point;

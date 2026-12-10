@@ -23,7 +23,7 @@ agentic-ecosystem Ch 9 optimization-targets analysis + `Ch 9 / Optimization-targ
 | 13. Backend snippet atlas | `docs/snippets.md` + Snippets tab | ✅ DONE (356 KB, 169 snippets, 23 families, 35 repos cited w/ commits; Snippets tab renders 343K chars) |
 | 14. Fused kernels | `docs/snippets.md` "Fused kernels" section | ✅ DONE (FUSE-1..12; source/vendor-primitive/compiler/graph/persistent/claimed-only separated; fusion-can-hurt evidence: sycl-tla spills, vLLM TODO) |
 | 15. Static analysis | `static-analysis/PROJECT/` trees + aggregate + `static.html` | ✅ DONE (31 projects, 143,761 rows; C/C++ 17 + Python/JS 14; per-project index.html via make_sa_html.py; aggregate in separate static.html per user directive — 25 MB kept out of index.html) |
-| 16. Dispatch path | `docs/dispatch.md` + Dispatch-path tab | ✅ DONE (2026-12-10) — `docs/dispatch.md` (+ HTML mirror), Dispatch-path tab in `index.html`, interactive swimlane infographic (12 op×backend chains, SVG lanes + arrows, evidence-status colours, hover citations, click-to-section); CUDA + ROCm chains traced end-to-end for GEMM/attention/convolution; 15 clones pinned in `git-repos/` (f691356, ba56a24, 1eb9a9b, 52639fe, defce20, 3a609b0, f20c80c, 0697717, 820495d, 15e8f96, d2bf5f9, bec0283, fbc4b68, 31ee956); closed/binary stages marked honestly |
+| 16. Dispatch path | `docs/dispatch.md` + Dispatch-path tab | ✅ DONE (2026-12-10) — `docs/dispatch.md` (+ HTML mirror), Dispatch-path tab in `index.html`, interactive swimlane infographic (14 op×backend chains incl. All-reduce × NCCL/RCCL, SVG lanes + arrows, evidence-status colours, hover citations, click-to-section); CUDA + ROCm chains traced end-to-end for GEMM/attention/convolution; §9 traces NCCL/RCCL cross-machine all-reduce (c10d → enqueue/planner → proxy → ibv_post_send → fabric → completion) with every line citation verified against the clones; 17 clones pinned in `git-repos/` (f691356, ba56a24, 1eb9a9b, 52639fe, defce20, 3a609b0, f20c80c, 0697717, 820495d, 15e8f96, d2bf5f9, bec0283, fbc4b68, 31ee956, 351f33f nccl v2.32.7-1, 57e5868 rccl); closed/binary stages marked honestly |
 | agentic-ecosystem Ch 9 | optimization-targets analysis + table | ✅ DONE (10-row table + 3 cards; book re-verified 0 errors; committed 561d966, pushed) |
 
 Step 16 sources cloned 2026-12-10 (shallow, pinned in `git-repos/`, gitignored):
@@ -32,7 +32,8 @@ Step 16 sources cloned 2026-12-10 (shallow, pinned in `git-repos/`, gitignored):
 `ROCm/hipBLASLt` (3a609b0), `ROCm/composable_kernel` (f20c80c), `ROCm/MIOpen` (0697717),
 `intel/compute-runtime` (820495d), `torvalds/linux` sparse (15e8f96: `amdgpu`/`amdkfd`,
 `drivers/accel/*`, `dma-fence`), plus sparse `pytorch` (d2bf5f9), `jax` (bec0283),
-`openxla/xla` (fbc4b68), `vllm` (31ee956). The ROCm path
+`openxla/xla` (fbc4b68), `vllm` (31ee956); collective trace adds `NVIDIA/nccl`
+(351f33f, v2.32.7-1) and `ROCm/rccl` (57e5868). The ROCm path
 also uses AMD's machine-readable GPU ISA XML + `IsaDecoder` API
 (<https://gpuopen.com/machine-readable-isa/>; tools:
 <https://github.com/GPUOpen-Tools/isa_spec_manager>) for the ISA-level cross-check; the NVIDIA
