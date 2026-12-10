@@ -208,6 +208,15 @@ RUN if [ -n "${OPENCODE_VERSION}" ]; then \
       curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path; \
     fi
 
+# Pre-create the XDG dirs as dev. Podman creates missing bind-mount targets as root inside the
+# container, so mounting ~/.local/share/opencode over a non-existent path left /home/dev/.local
+# root-owned; OpenCode then failed with EACCES on mkdir /home/dev/.local/state.
+RUN mkdir -p \
+      /home/dev/.config/opencode \
+      /home/dev/.local/share/opencode \
+      /home/dev/.local/state \
+      /home/dev/.cache/opencode
+
 WORKDIR /content
 CMD ["opencode"]
 CONTAINERFILE
@@ -253,6 +262,12 @@ mkdir -p \
   "$HOME/.config/opencode" \
   "$HOME/.local/share/opencode" \
   "$HOME/.cache/opencode"
+
+for d in "$HOME/.config/opencode" "$HOME/.local/share/opencode" "$HOME/.cache/opencode"; do
+  if [ ! -w "$d" ]; then
+    note "warning: $d is not writable; OpenCode cannot save state there (fix its ownership)."
+  fi
+done
 
 RUN_ARGS=(
   --rm -it
