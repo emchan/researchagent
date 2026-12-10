@@ -56,6 +56,11 @@ Each subproject contains its own `README.md` that defines the research task and 
 deliverables. Running that prompt produces a self-contained output, typically a single
 interactive HTML file with embedded assets.
 
+Each analysis folder publishes that report at its folder root: when a project has no
+`index.html`, copy its first generated report HTML to `index.html`. This makes the published
+directory URL (for example `/disruptive/`) serve the report instead of a 404, and it lets the
+repository index list a checked-in output for every project.
+
 ### Crosscutting conventions
 
 Shared report scaffolding is canonical in [REPORTING.md](REPORTING.md); every subproject

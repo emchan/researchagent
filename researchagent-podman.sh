@@ -28,11 +28,27 @@
 #   ~/.local/share/opencode   -> /home/dev/.local/share/opencode
 #   ~/.cache/opencode         -> /home/dev/.cache/opencode
 #
+# Build caching: toolchain layers are cached by podman, so repeat runs do not reinstall them.
+# On podman >= 4.4 the apt .debs, npm cache and rustup downloads also live in BuildKit-style
+# cache mounts, so even `--rebuild` (--no-cache) reuses them instead of redownloading. Disable
+# with RESEARCHAGENT_CACHE_MOUNTS=0 (layer cache still applies).
+#
 # Requirements: podman 4+, network access on first build, and a terminal (the TUI is interactive).
 # The container runs as a non-root user whose UID/GID match yours, so files written to /content
 # stay owned by you (rootless podman + --userns=keep-id).
 
 set -euo pipefail
+
+# bash reads a script incrementally. If this file is edited while a long build runs (or lives on
+# a mount that rewrites it), bash resumes at a stale byte offset and reports nonsense such as
+# "line 189: syntax error near unexpected token '|'". Execute a private snapshot instead.
+if [ -z "${_RA_SNAPSHOT:-}" ]; then
+  _RA_SNAPSHOT="$(mktemp "${TMPDIR:-/tmp}/researchagent-podman.XXXXXX")"
+  cat "$0" > "$_RA_SNAPSHOT"
+  chmod 700 "$_RA_SNAPSHOT"
+  export _RA_SNAPSHOT
+  exec bash "$_RA_SNAPSHOT" "$@"
+fi
 
 IMAGE="${RESEARCHAGENT_IMAGE:-localhost/researchagent-dev:latest}"
 BASE_IMAGE="${RESEARCHAGENT_BASE:-ubuntu:24.04}"
@@ -64,6 +80,7 @@ Environment:
   RESEARCHAGENT_BASE      base image    (default: ubuntu:24.04)
   RESEARCHAGENT_USERNS    podman userns (default: keep-id; set empty to disable)
   RESEARCHAGENT_OPENCODE_VERSION  pin a specific OpenCode V2 version (optional)
+  RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
 
 Examples:
   ./researchagent-podman.sh
@@ -90,11 +107,34 @@ command -v podman >/dev/null 2>&1 || die \
 
 [ -n "$PWD" ] || die "PWD is empty; run this from the repository root."
 
+# RUN --mount=type=cache needs podman/buildah >= 4.4; fall back to plain layer caching.
+case "${RESEARCHAGENT_CACHE_MOUNTS:-auto}" in
+  0|no|false|off) CACHE_MOUNTS=0 ;;
+  *)              CACHE_MOUNTS=1 ;;
+esac
+if [ "$CACHE_MOUNTS" -eq 1 ]; then
+  pver="$(podman --version 2>/dev/null | awk '{print $NF}')"
+  pver="${pver#v}"
+  pmaj="${pver%%.*}"
+  prest="${pver#*.}"
+  pmin="${prest%%.*}"
+  if [[ "$pmaj" =~ ^[0-9]+$ && "$pmin" =~ ^[0-9]+$ ]] \
+     && { [ "$pmaj" -gt 4 ] || { [ "$pmaj" -eq 4 ] && [ "$pmin" -ge 4 ]; }; }; then
+    :
+  else
+    CACHE_MOUNTS=0
+    note "podman ${pver:-unknown}: cache mounts need >= 4.4; using layer cache only."
+  fi
+fi
+if [ "$CACHE_MOUNTS" -eq 1 ]; then
+  note "Build cache mounts: enabled (apt archives, npm cache, rustup downloads)."
+fi
+
 # ---------------------------------------------------------------------------
 # Image definition
 # ---------------------------------------------------------------------------
 CTX="$(mktemp -d)"
-cleanup() { rm -rf "$CTX"; }
+cleanup() { rm -rf "$CTX"; rm -f "${_RA_SNAPSHOT:-}"; }
 trap cleanup EXIT
 
 cat > "$CTX/Containerfile" <<'CONTAINERFILE'
@@ -113,7 +153,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PIP_NO_CACHE_DIR=1
 
 # System toolchain + every checker the repo's static-analysis matrix asks for.
-RUN apt-get update \
+RUN @MOUNT_APT@apt-get update \
  && apt-get install -y --no-install-recommends \
       build-essential gcc g++ make cmake ninja-build pkg-config gdb \
       clang clang-tidy clang-tools clang-format clangd lld \
@@ -134,8 +174,7 @@ RUN pipx install ruff \
  && pipx install yamllint
 
 # JS/TS checkers and language server (opencode LSP for JS/TS).
-RUN npm install -g typescript typescript-language-server eslint \
- && npm cache clean --force
+RUN @MOUNT_NPM@npm install -g typescript typescript-language-server eslint
 
 # Non-root user matching the host UID/GID so files in /content are not root-owned.
 RUN userdel -r ubuntu 2>/dev/null || true; \
@@ -143,23 +182,28 @@ RUN userdel -r ubuntu 2>/dev/null || true; \
     groupadd -o -g "${GID}" dev || true; \
     useradd -m -o -u "${UID}" -g "${GID}" -s /bin/bash dev
 
+# Rust: installed system-wide (root-owned) so the cache mount below is writable, then chowned
+# so the dev user can add components/toolchains later.
+ENV RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:/usr/local/bin:/usr/bin:/bin
+RUN @MOUNT_RUST@curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
+      sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path \
+ && rustup component add clippy rustfmt rust-analyzer \
+ && rustup toolchain install nightly --profile minimal \
+ && rustup +nightly component add miri rust-src \
+ && chown -R dev:dev /usr/local/rustup /usr/local/cargo
+
 USER dev
 WORKDIR /home/dev
 ENV HOME=/home/dev \
     SHELL=/bin/bash \
-    PATH=/home/dev/.cargo/bin:/home/dev/.opencode/bin:/usr/local/bin:/usr/bin:/bin
-
-# Rust: stable with clippy/rustfmt/rust-analyzer, plus nightly with miri (needs rust-src).
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
-      | sh -s -- -y --profile minimal --default-toolchain stable \
- && rustup component add clippy rustfmt rust-analyzer \
- && rustup toolchain install nightly --profile minimal \
- && rustup +nightly component add miri rust-src
+    PATH=/usr/local/cargo/bin:/home/dev/.opencode/bin:/usr/local/bin:/usr/bin:/bin
 
 # OpenCode V2 (native binary; no Node runtime needed at run time).
 RUN if [ -n "${OPENCODE_VERSION}" ]; then \
-      curl -fsSL https://opencode.ai/v2/install \
-        | bash -s -- --no-modify-path --version "${OPENCODE_VERSION}"; \
+      curl -fsSL https://opencode.ai/v2/install | \
+        bash -s -- --no-modify-path --version "${OPENCODE_VERSION}"; \
     else \
       curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path; \
     fi
@@ -171,6 +215,17 @@ CONTAINERFILE
 # ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
+if [ "$CACHE_MOUNTS" -eq 1 ]; then
+  sed -i \
+    -e 's|@MOUNT_APT@|--mount=type=cache,target=/var/cache/apt,sharing=locked |' \
+    -e 's|@MOUNT_NPM@|--mount=type=cache,target=/root/.npm |' \
+    -e 's|@MOUNT_RUST@|--mount=type=cache,target=/usr/local/rustup/downloads |' \
+    "$CTX/Containerfile"
+else
+  sed -i -e 's|@MOUNT_APT@||' -e 's|@MOUNT_NPM@||' -e 's|@MOUNT_RUST@||' \
+    "$CTX/Containerfile"
+fi
+
 BUILD_FLAGS=()
 if [ "$REBUILD" -eq 1 ]; then
   BUILD_FLAGS+=(--no-cache)
