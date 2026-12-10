@@ -231,7 +231,7 @@ evidence classes kept separate: no-findings ≠ not-checked ≠ failed ≠ timed
 {('<p class="meta">summary.json: <code>' + summary_line + '</code></p>') if summary_line else ''}
 </main>
 <footer>hwaccel static-analysis per-project report · AI-generated — may contain mistakes; verify claims against source.
-Shared scaffolding: ../REPORTING.md · aggregate: <a href="../docs/static-analysis.html">docs/static-analysis</a>.</footer>
+Shared scaffolding: ../REPORTING.md · aggregate: <a href="../static.html">static.html</a>.</footer>
 <div id="ai">⚠ AI-generated — may contain mistakes. Verify important claims against the cited sources.</div>
 <script>{JS}</script>
 </body></html>
