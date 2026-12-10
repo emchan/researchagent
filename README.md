@@ -66,6 +66,33 @@ scope details; stricter local requirements take precedence.
 Repeated wording should not mean repeated ownership: link to the canonical project above when
 a topic is already covered.
 
+## Publishing (GitHub Pages / Jekyll task)
+
+{% raw %}
+The site is served by GitHub Pages from `main`, which runs Jekyll over the repository. The
+`jekyll-optional-front-matter` plugin renders every `*.md` through Liquid even when the file has
+no front matter, so Markdown is code too: a literal `{%` or unterminated `{{` aborts the build
+(this already happened once — inline PTX operands like `{%0,%1,%2,%3}` in
+`hwaccel/docs/snippets.md` were parsed as a Liquid tag). Checked-in `*.html` is what visitors
+actually load; Jekyll still parses the Markdown sources, so a Liquid error fails the whole site.
+
+Run this task before pushing to `main`:
+
+1. **Scan Markdown for Liquid syntax:** `grep -rn "{%\|{{" --include="*.md" .` — every hit must be
+   a deliberate Liquid expression or wrapped in a Liquid raw block (`raw` / `endraw` tags).
+2. **Escape literal sequences:** wrap the smallest span that contains the literal, never leave a
+   lone `{%` or `{{`; prefer whole-file wrapping for machine-generated atlases such as
+   `hwaccel/docs/snippets.md`.
+3. **Regenerate after any generator or source edit:** `python3 build_index.py` (root index) and,
+   as applicable, `hwaccel/helpers/make_findings_html.py`, `hwaccel/helpers/make_sa_html.py`,
+   `hwaccel/helpers/make_static_html.py`.
+4. **Check the staged set:** `git status --short` must not include junk, session dumps, symlinks,
+   or `hwaccel/docs/static-analysis.html` (deliberately untracked — see `.gitignore`).
+5. **Push and watch the build:** a failed Pages build reports the file and line (for example
+   `Liquid syntax error (line 5161): Tag '{%' was not properly terminated`); fix and push again
+   before merging `draft` into `main`.
+{% endraw %}
+
 ## About the prompts
 
 - Prompts live in the `README.md` of each project.
