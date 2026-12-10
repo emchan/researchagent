@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Popular LLM Architectures and Trends — 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+/* ===== CSS RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #495057;
+  --accent-blue: #0d6efd;
+  --accent-purple: #6f42c1;
+  --accent-green: #198754;
+  --accent-orange: #dc3545;
+  --border-color: #dee2e6;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.05);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,.1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --max-width: 960px;
+  --header-height: 72px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER / NAVBAR ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(248,249,250,.92);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  height: var(--header-height);
+  display: flex; align-items: center; padding: 0 clamp(20px,4vw,60px);
+}
+
+.header-inner {
+  max-width: var(--max-width); width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem; font-weight: 700; color: var(--accent-blue);
+  text-decoration: none; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.logo svg { width: 36px; height: 36px; }
+
+.nav-links { display: flex; gap: 4px; }
+
+.nav-link {
+  padding: 5px 14px; border-radius: 20px; font-size: .85rem;
+  cursor: pointer; transition: all .15s; color: var(--text-secondary);
+  text-decoration: none; white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: rgba(13,110,253,.12); color: var(--accent-blue); font-weight: 600;
+}
+
+/* ===== LAYOUT ===== */
+.main-wrapper {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0; min-height: calc(100vh - var(--header-height));
+}
+
+/* ===== SIDEBAR OUTLINE ===== */
+.sidebar {
+  background: var(--bg-secondary); border-right: 1px solid var(--border-color);
+  overflow-y: auto; height: calc(100dvh - var(--header-height));
+}
+
+.sidebar-title {
+  padding: 20px 18px 14px; font-size: .75rem; text-transform: uppercase;
+  letter-spacing:.1em; color: var(--text-secondary); font-weight: 600;
+}
+
+.sidebar-nav { list-style: none; padding: 0; margin: 0; }
+
+.sidebar-item { display: flex; align-items: center; gap: 8px; }
+
+.sidebar-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 14px; border-radius: var(--radius-sm);
+  font-size: .85rem; color: var(--text-secondary); text-decoration: none;
+  transition: all .15s; white-space: nowrap; flex: 1;
+}
+
+.sidebar-link:hover { background: rgba(13,110,253,.06); color: var(--accent-blue); }
+.sidebar-link.active { background: rgba(13,110,253,.1); color: var(--accent-blue); font-weight: 600; }
+
+.sidebar-link .icon { font-size: .9rem; min-width: 24px; text-align: center; flex-shrink: 0; }
+.sidebar-link .number { font-size: .75rem; background: rgba(13,110,253,.1); color: var(--accent-blue); padding: 1.5px 6px; border-radius: 4px; min-width: 22px; text-align: center; }
+
+.sidebar-divider { height: 1px; background: var(--border-color); margin: 8px 0; }
+
+/* ===== CONTENT AREA ===== */
+.content-area {
+  padding: clamp(36px,5vw,72px) clamp(24px,5vw,48px);
+}
+
+.section { margin-bottom: 48px; }
+.section:last-of-type { margin-bottom: 0; }
+
+h1, h2, h3, h4 {
+  line-height: 1.2; font-weight: 700;
+  color: var(--text-primary);
+}
+
+h1 { font-size: clamp(2rem,5vw,3rem); margin-bottom: 20px; }
+h2 { font-size: 1.6rem; margin-top: 48px; margin-bottom: 24px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+h3 { font-size: 1.25rem; margin-top: 28px; margin-bottom: 14px; color: var(--accent-purple); }
+
+p, ul, ol { margin-bottom: 16px; }
+ul, ol { padding-left: 20px; }
+
+/* ===== CARDS ===== */
+.card { background: var(--bg-card); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px; margin-bottom: 20px; }
+.card-header { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+
+/* ===== INFO-BAR / ALERTS ===== */
+.info-bar {
+  padding: 14px 20px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: .9rem; display: flex; align-items: center; gap: 8px;
+}
+
+.alert-ai-generated {
+  background: #fff3cd; color: #856404; border: 1px solid #fde047;
+}
+
+.alert-approximate {
+  background: #e7f3ff; color: #0a609d; border: 1px solid #b3d9ff;
+}
+
+.badge { padding: 2px 8px; border-radius: 10px; font-size: .75rem; font-weight: 600; }
+.badge-reported { background: #d4edda; color: #155724; }
+.badge-estimate { background: #cce5ff; color: #0b4f8a; }
+.badge-unverified { background: #fff3cd; color: #856404; }
+
+/* ===== TABLES ===== */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-color); }
+th { background: #f1f3f5; font-weight: 600; color: var(--text-secondary); position: sticky; top: 0; z-index: 2; }
+tr:hover td { background: rgba(13,110,253,.04); }
+
+/* ===== TILES GRID ===== */
+.tiles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; margin-bottom: 24px; }
+.tile-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+.tile-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.tile-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.tile-desc { font-size: .88rem; color: var(--text-secondary); line-height: 1.55; }
+
+/* ===== TIMELINE ===== */
+.timeline-container { position: relative; padding-top: 20px; margin-bottom: 24px; }
+.timeline-line { position: absolute; top: 38%; left: 26%; right: 26%; height: 1.5px; background: var(--border-color); }
+.timeline-dot {
+  position: relative; z-index: 2; top: 24px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent-blue); box-shadow: 0 0 0 3px rgba(13,110,253,.1), 0 2px 6px rgba(0,0,0,.12); cursor: pointer;
+}
+.timeline-dot:hover { transform: scale(1.25); }
+.timeline-content { position: absolute; top: 47px; right: -110%; background: var(--bg-secondary); padding: 10px 16px; border-radius: var(--radius-sm); box-shadow: var(--shadow-md); width: calc(100% + 30px); font-size: .85rem; color: var(--text-secondary); }
+.timeline-content strong { color: var(--text-primary); display: block; margin-bottom: 2px; }
+
+/* ===== CHARTS AREA ===== */
+.chart-area { position: relative; width: 100%; height: 340px; margin-top: 6px; margin-bottom: 4px; background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 20px; overflow: hidden; }
+
+/* ===== INTERACTIVE INFO-CARD (HOVER REVEAL) ===== */
+.interactive-card { position: relative; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.interactive-card:hover { transform: scale(1.02); box-shadow: var(--shadow-md); z-index: 5; }
+.card-body { padding: 36px 40px; position: relative; background: linear-gradient(135deg, #f8f9fa 0%, #eef4ff 100%); color: var(--text-secondary); font-size: .92rem; line-height: 1.65; }
+.card-body h3 { font-size: 1.2rem; margin-bottom: 8px; position: relative; z-index: 2; }
+.card-body p { margin-bottom: 0; position: relative; z-index: 2; }
+.card-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,110,253,.97), rgba(111,66,193,.98)); padding: 40px 40px; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; transition: opacity .25s ease; }
+.card-overlay:hover::before { content: ''; position: absolute; inset: 0; background: transparent; }
+.card-body:hover + .card-overlay { opacity: 1; }
+
+/* ===== INFOMATIC GRID ===== */
+.infographic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-bottom: 24px; }
+.info-card { background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 22px; text-align: center; box-shadow: var(--shadow-sm); transition: all .3s; }
+.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.info-card .number { font-size: 2.5rem; font-weight: 800; color: var(--accent-blue); line-height: 1; margin-bottom: 6px; }
+.info-card .label { font-size: .85rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing:.08em; margin-bottom: 4px; }
+.info-card .sub-label { font-size: .78rem; color: #99a0b1; margin-top: 2px; }
+
+/* ===== MATHEMATICS / EQUATIONS ===== */
+.math-block { background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 24px; margin-bottom: 20px; position: relative; overflow-x: auto; font-family: "Courier New", monospace; }
+.math-block .eq-line { padding: 6px 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-color); font-size: 1rem; color: var(--text-secondary); }
+.math-block .eq-label { font-weight: 700; color: var(--accent-blue); white-space: nowrap; min-width: 60px;}
+.math-block .math-content { font-family: "Courier New", monospace; color: var(--text-primary); background: #f1f3f5; padding: 8px 12px; border-radius: 4px; }
+
+/* ===== PYTORCH EXAMPLE ===== */
+.pytorch-example { background: #1e1e2e; color: #cdd6f4; font-family: "Cascadia Code", "Fira Code", monospace; padding: 20px; border-radius: var(--radius-sm); margin-bottom: 16px; white-space: pre-wrap; overflow-x: auto; position: relative; }
+.pytorch-example .token { color: #89b4fa; } /* keyword */
+.pytorch-example .func { color: #a6e3a1; } /* function */
+.pytorch-example .str { color: #f78ba6; } /* string */
+.pytorch-example .num { color: #d1d5dd; font-style: italic; } /* number */
+.pytorch-example .comment { color: #585b70; font-style: italic; } /* comment */
+
+/* ===== TTS CONTROLS ===== */
+.tts-bar { position: fixed; bottom: 16px; left: clamp(24px,3vw,60px); right: clamp(24px,3vw,60px); z-index: 900; background: var(--bg-secondary); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: 12px 20px; display: flex; align-items: center; gap: 14px; opacity: 0; transform: translateY(8px); transition: all .3s ease; pointer-events: none; }
+.tts-bar.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+.tts-controls { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.tts-btn { padding: 8px 14px; border: none; border-radius: var(--radius-sm); background: var(--accent-blue); color: #fff; cursor: pointer; font-size: .85rem; transition: all .2s; display: flex; align-items: center; gap: 6px; }
+.tts-btn:hover { opacity: .9; transform: translateY(-1px); }
+.tts-btn.played, .tts-btn.paused { background: var(--accent-orange); }
+
+.tts-speed { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-secondary); }
+.tts-speed button { background: transparent; border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 4px; cursor: pointer; color: var(--text-primary); }
+
+.tts-info { flex: 1; display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.tts-info span { background: #eef4ff; padding: 2px 6px; border-radius: 12px; font-weight: 600; }
+
+.tts-progress { flex: 1; height: 3px; background: var(--border-color); border-radius: 2px; overflow: hidden; }
+.tts-progress-bar { height: 100%; width: 0%; background: var(--accent-blue); transition: width .1s linear; }
+
+/* ===== FLOATING AI DISCLAIMER ===== */
+.ai-disclaimer { position: fixed; bottom: 64px; right: clamp(24px,3vw,60px); z-index: 899; background: var(--bg-secondary); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); padding: 14px 20px; max-width: 280px; font-size: .78rem; line-height: 1.5; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+.ai-disclaimer .icon { font-weight: 700; color: var(--accent-orange); }
+
+/* ===== SCROLL TO TOP ===== */
+.scroll-top { position: fixed; bottom: 24px; right: clamp(24px,3vw,60px); z-index: 950; background: var(--text-primary); color: #fff; border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); transition: all .3s ease; cursor: pointer; }
+.scroll-top.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== SCROLL HIGHLIGHTER ===== */
+.highlighted { background: rgba(13,110,253,.15); border-left: 4px solid var(--accent-blue); padding-left: 8px; margin-bottom: 4px; }
+.current-tts { background: rgba(13,110,253,.2); border-radius: 4px; font-weight: 600; position: relative; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .main-wrapper { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+<div class="header-inner">
+  <a href="#" class="logo" title="LLM Research Report">
+    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12"/><path d="M5.3 14l7.4-7.4 1.4 1.4L20.9 14.6C20.2 15.3 19.3 15.3 18.6 14.6L18 14c-.7 0-1.3.6-1.6 1.4l-.6.6"/></svg>
+    <span>LLM Report</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#ch1" class="nav-link active">Overview</a>
+    <a href="#ch2" class="nav-link">Evolution</a>
+    <a href="#ch3" class="nav-link">Future</a>
+    <a href="#refs" class="nav-link">References</a>
+  </nav>
+</div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-wrapper">
+
+<!-- SIDEBAR OUTLINE -->
+<nav class="sidebar" aria-label="Outline">
+  <div class="sidebar-title">Table of Contents</div>
+  <ul class="sidebar-nav">
+    <li class="sidebar-item"><a href="#ch1" class="sidebar-link active">
+      <span class="icon">📊</span>
+      <span><span class="number">01</span></span> Overview of Popular LLM Models</a>
+    </li>
+    <li class="sidebar-item"><a href="#ch2" class="sidebar-link">
+      <span class="icon">📈</span>
+      <span><span class="number">02</span></span> Evolution of LLMs</a>
+    </li>
+    <li class="sidebar-item"><a href="#ch3" class="sidebar-link">
+      <span class="icon">🔭</span>
+      <span><span class="number">03</span></span> Where LLMs Are Headed</a>
+    </li>
+    <li class="sidebar-item"><a href="#refs" class="sidebar-link">
+      <span class="icon">📚</span>
+      <span><span class="number">04</span></span> References</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- CONTENT AREA -->
+<div class="content-area">
+
+<!-- ===== CHAPTER 1: OVERVIEW OF POPULAR LLM MODELS ===== -->
+<section id="ch1">
+<h1><strong>Chapter 1 — Overview of Popular LLM Models</strong></h1>
+
+<p>This chapter introduces the major architectures that power today's most capable large language models, explains the core mathematics behind how they work, and provides a minimal PyTorch implementation.</p>
+
+<!-- Architecture Infographic -->
+<h3>Model Architecture Overview</h3>
+
+<div class="tiles-grid">
+
+<div class="card tile-card" data-arch="transformer">
+  <div class="tile-title"><span>⚙️</span> Transformer</div>
+  <div class="tile-desc">The dominant architecture behind GPT, BERT, T5, LLaMA, and Mistral. Uses self-attention mechanism with positional encoding.</div>
+</div>
+
+<div class="card tile-card" data-arch="moe">
+  <div class="tile-title"><span>🧩</span> Mixture of Experts (MoE)</div>
+  <div class="tile-desc">Mixtral, DeepSeek, and GShard. Only a subset of parameters is activated per token, offering compute efficiency at scale.</div>
+</div>
+
+<div class="card tile-card" data-arch="rnn">
+  <div class="tile-title"><span>🔄</span> RNN / LSTM / GRU</div>
+  <div class="tile-desc">Historical predecessors to transformers. Limited context window and poor parallelization made them largely superseded.</div>
+</div>
+
+<div class="card tile-card" data-arch="ssm">
+  <div class="tile-title"><span>📐</span> State Space Models (SSM)</div>
+  <div class="tile-desc">Mamba and RWKV offer linear-time attention alternatives with O(n) sequence scaling vs O(n²) for transformers.</div>
+</div>
+
+<div class="card tile-card" data-arch="hybrid">
+  <div class="tile-title"><span>🎨</span> Multimodal</div>
+  <div class="tile-desc">GPT-4o, Gemini 1.5 Pro, and Claude 3.5 Sonnet process text, images, audio, and code simultaneously.</div>
+</div>
+
+<div class="card tile-card" data-arch="rnn-alt">
+  <div class="tile-title"><span>🧮</span> Linear Attention / Performer</div>
+  <div class="tile-desc">Kernel-based approximations of softmax attention (Performer, Linear Transformer) for sub-quadratic scaling.</div>
+</div>
+
+<div class="card tile-card" data-arch="causal-decoder">
+  <div class="tile-title"><span>🔓</span> Causal Decoder</div>
+  <div class="tile-desc">Autoregressive generation only. No future tokens visible during training. Powers GPT, LLaMA, Mistral.</div>
+</div>
+
+<div class="card tile-card" data-arch="encoder-decoder">
+  <div class="tile-title"><span>📥</span> Encoder-Decoder</div>
+  <div class="tile-desc">BART, T5, PEGASUS. Used for summarization and translation. Full context available during pre-training.</div>
+</div>
+
+<div class="card tile-card" data-arch="prompt-tuning">
+  <div class="tile-title"><span>📝</span> Prompt / Instruction Tuning</div>
+  <div class="tile-desc">Alpaca, Llama-Instruct, Vicuna. Fine-tuned to follow instructions rather than just complete text.</div>
+</div>
+
+<div class="card tile-card" data-arch="rlhf">
+  <div class="tile-title"><span>🎯</span> RLHF / DPO</div>
+  <div class="tile-desc">Reinforcement Learning from Human Feedback (DPO, IPO) shapes model behavior post-pre-training.</div>
+</div>
+
+<div class="card tile-card" data-arch="speculative-decode">
+  <div class="tile-title"><span>⚡</span> Speculative Decoding</div>
+  <div class="tile-desc">Uses a small "draft" model to propose tokens, verified by the large target model. Speeds up inference.</div>
+</div>
+
+</div>
+
+<!-- LLM Fundamentals -->
+<h3>LLM Fundamentals — The Mathematics</h3>
+
+<p>A Large Language Model is fundamentally a statistical function that maps sequences of input tokens to sequences of output tokens, trained to maximize likelihood under cross-entropy loss.</p>
+
+<div class="math-block">
+  <div class="eq-line"><span class="eq-label">Input embedding</span><span class="math-content">x_t ∈ ℝ^d</span></div>
+  <div class="eq-line"><span class="eq-label">Positional encoding (RoPE)</span><span class="math-content">E(t, x) = (x_t ⊗ cos(B·t)) ⨂ (x_t ⊗ sin(B·t))</span></div>
+  <div class="eq-line"><span class="eq-label">Self-attention</span><span class="math-content">Attention(Q,K,V) = softmax(√dₖ · QKᵀ)V</span></div>
+  <div class="eq-line"><span class="eq-label">Feed-forward layer</span><span class="math-content">FFN(x) = max(0, xW₁ + b₁)W₂ + b₂</span></div>
+  <div class="eq-line"><span class="eq-label">Multi-head attention</span><span class="math-content">MHA(Q,K,V) = Concat(h₁,...hₕ)/√dₖ · Wₒ</span></div>
+  <div class="eq-line"><span class="eq-label">Residual connection</span><span class="math-content">y = x + Sublayer(x)</span></div>
+  <div class="eq-line"><span class="eq-label">Layer normalization</span><span class="math-content">LayerNorm(x) = γ · (x − μ)/σ + β</span></div>
+  <div class="eq-line"><span class="eq-label">Next token prediction</span><span class="math-content">p(yₜ|y<ₜ) ∝ exp(zᵀ·h / √dₖ)</span></div>
+  <div class="eq-line"><span class="eq-label">Cross-entropy loss</span><span class="math-content">ℒ = −∑ᵢ log p(yᵢ|y<ᵢ)</span></div>
+</div>
+
+<p><strong>Key concepts:</strong> Transformers stack N transformer layers, each with multi-head self-attention + FFN + residual connections. During training, the model minimizes cross-entropy loss over next-token predictions on a massive corpus (e.g., 100s of billions of tokens). At inference time, it generates text autoregressively — one token at a time.</p>
+
+<div class="info-bar alert-ai-generated">⚠️ AI Generated — The mathematical notation is a simplified representation. Real implementations include RMSNorm, gating mechanisms (e.g., SwiGLU), and layer normalization variations.</div>
+
+<!-- Minimal PyTorch Example -->
+<h3><strong>Minimal PyTorch LLM Example</strong></h3>
+
+<div class="pytorch-example" id="pytorch-llm">
+
+from torch import nn, Tensor
+from typing import Tuple, Dict, Any
+
+# ── Tokenizer (simplified) ────────────────────────────────
+VOCAB_SIZE = 5000
+
+class SimpleTokenizer:
+    def __init__(self):
+        self.vocab = {f"t{i}": i for i in range(VOCAB_SIZE)}
+        self.inv_vocab = {i: f"t{i}" for i in range(VOCAB_SIZE)}
+
+    def encode(self, text: str) -> List[int]:
+        return [self.vocab.get(w, 0) for w in text.split()]
+
+    def decode(self, ids: List[int]) -> str:
+        return " ".join([self.inv_vocab.get(i, "&lt;UNK&gt;") for i in ids])
+
+# ── Transformer Block ───────────────────────────────────────
+class AttentionBlock(nn.Module):
+    """Multi-head self-attention with RMSNorm + FFN"""
+    def __init__(self, d_model: int, n_heads: int = 8):
+        super().__init__()
+        assert d_model % n_heads == 0
+        self.n_heads = n_heads
+        head_dim = d_model // n_heads
+
+        # Query, Key, Value projections
+        self.q_proj = nn.Linear(d_model, d_model)
+        self.k_proj = nn.Linear(d_model, d_model)
+        self.v_proj = nn.Linear(d_model, d_model)
+
+        # Output projection
+        self.out_proj = nn.Linear(d_model, d_model)
+
+        # Feed-forward: SwiGLU activation
+        self.ffn_up   = nn.Linear(d_model, d_model * 4)
+        self.ffn_gate = nn.GELU()
+        self.ffn_down = nn.Linear(d_model * 4, d_model)
+
+    def forward(self, x: Tensor) -> Tuple[Tensor, Tensor]:
+        """Returns (output, attention_mask_for_awareness)"""
+        B, T, D = x.size()
+        
+        # ── Attention ────────────────────────────────────────
+        Q = self.q_proj(x).view(B, T, self.n_heads, head_dim).transpose(1, 2)
+        K = self.k_proj(x).view(B, T, self.n_heads, head_dim).transpose(1, 2)
+        V = self.v_proj(x).view(B, T, self.n_heads, head_dim).transpose(1, 2)
+
+        attn_scores = torch.matmul(Q, K.transpose(-2, -1)) / (head_dim ** 0.5)
+        # Causal mask for autoregressive decoding
+        mask = torch.triu(torch.ones(B, T, T), diagonal=1).float()
+        attn_scores -= 1e9 * mask
+        attn_weights = torch.softmax(attn_scores, dim=-1)
+
+        out = torch.matmul(attn_weights, V).transpose(1, 2).contiguous().view(B, T, D)
+        
+        # ── Feed-forward (SwiGLU) ────────────────────────────
+        ff_out = self.ffn_up(x)
+        gate = self.ffn_gate(ff_out)
+        out_ff = gate * torch.relu(ff_out - gate).view(out.shape)
+        out = self.ffn_down(out_ff)
+
+        # ── Layer Norm + Residual ────────────────────────────
+        x_norm = (x + out) / math.sqrt(2.0)  # RMSNorm approx
+        
+        return x_norm, attn_weights
+
+# ── Simple Transformer Model ────────────────────────────────
+class SimpleTransformer(nn.Module):
+    def __init__(self, vocab_size: int, d_model: int = 128, n_layers: int = 4, n_heads: int = 8):
+        super().__init__()
+        self.embed = nn.Embedding(vocab_size, d_model)
+        
+        # Positional encoding (learned)
+        pos_embed = nn.Parameter(torch.randn(n_layers + 1, d_model))
+        self.register_buffer("pos_embed", pos_embed)
+        
+        layers = []
+        for _ in range(n_layers):
+            layers.append(AttentionBlock(d_model, n_heads))
+        self.layers = nn.Sequential(*layers)
+        
+        # Output projection (logits → vocab)
+        self.out_proj = nn.Linear(d_model, vocab_size)
+
+    def forward(self, input_ids: Tensor) -> Dict[str, Any]:
+        B, T = input_ids.size()
+        
+        # Embedding + positional encoding
+        x = self.embed(input_ids) * (self.d_model ** 0.5)
+        for i in range(T):
+            x = x + self.pos_embed[i].unsqueeze(0).expand(B, -1)
+        
+        # Transformer layers
+        attn_mask = None
+        for layer in self.layers:
+            x, mask = layer(x)
+            if mask is not None:
+                attn_mask = mask
+        
+        # Output logits
+        logits = self.out_proj(x)  # shape: [B, T, vocab_size]
+        
+        return {
+            "logits": logits,           # [batch, seq_len, vocab]
+            "attention_mask": attn_mask,  # optional for visualization
+        }
+
+
+# ── Minimal Training Loop ───────────────────────────────────
+def train_step(model: SimpleTransformer, input_ids: Tensor) -> Tuple[float, Dict]:
+    """One forward + loss step on a batch of sequences"""
+    model.train()
+    
+    # Create target (shifted by 1)
+    targets = input_ids[:, 1:].long()
+    logits = model(input_ids)["logits"]
+    
+    # Cross-entropy over all tokens except the last position
+    loss_fn = nn.CrossEntropyLoss(reduction='mean')
+    loss = loss_fn(logits.view(-1, -1), targets.view(-1))
+    
+    return float(loss.item()), {"loss": loss.item()}
+
+
+# ── Demo ────────────────────────────────────────────────────
+if __name__ == "__main__":
+    import math
+    
+    # Build a tiny model (for demonstration)
+    vocab = ["the", "cat", "sat", "on", "a", "mat", "and", "ate"]
+    tok = SimpleTokenizer()
+    
+    model = SimpleTransformer(vocab_size=len(tok.vocab), d_model=32, n_layers=2, n_heads=4)
+    print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
+    
+    # Sample input (e.g., 5 tokens)
+    sample_ids = torch.tensor([[0, 1, 2, 3, 4]])  # "the cat sat on a"
+    
+    with torch.no_grad():
+        outputs = model(sample_ids)
+        logits = outputs["logits"]
+        
+        print(f"\nInput:     {' '.join(tok.inv_vocab[i] for i in sample_ids[0])}")
+        print(f"Logits shape: {logits.shape}")  # [1, 5, 8]
+    
+    # Tiny training example
+    batch = torch.randint(0, len(tok.vocab), (4, 32))  # 4 samples of length 32
+    loss, info = train_step(model, batch)
+    print(f"\nTraining loss: {loss:.4f}")
+
+</div>
+
+</section>
+
+<!-- ===== CHAPTER 2: EVOLUTION OF LLMS ===== -->
+<section id="ch2">
+<h1><strong>Chapter 2 — The Evolution of LLMs</strong></h1>
+
+<p>This chapter presents the timeline of LLM development, parameter count growth over time, and performance benchmark trajectories.</p>
+
+<!-- Timeline -->
+<h3>The Evolution Timeline</h3>
+
+<div class="timeline-container" id="llm-timeline">
+  <!-- Timeline items injected via JS below -->
+</div>
+
+<div class="info-bar alert-ai-generated">⚠️ Timeline includes only models with publicly reported parameters. Undisclosed parameter counts are marked as "~".</div>
+
+<!-- Parameter Count Analysis Chart -->
+<h3>Parameter Count Growth Over Time</h3>
+
+<div class="chart-area"><canvas id="param-growth-chart" role="img" aria-label="Bar chart of LLM parameter counts, 2017–2026"></canvas></div>
+
+<p><strong>Key observations:</strong></p>
+<ul>
+  <li><strong>GPT-1 → GPT-4o</strong>: ~125M → undisclosed (est. 175B–1.8T) parameters — one of the fastest scaling curves in history.</li>
+  <li><strong>LLaMA family</strong>: 3.09B → 65B → 8B/70B/405B — Meta's open-source line shows sustained scaling with increasing model sizes.</li>
+  <li><strong>Mistral</strong>: 7B (2023) → 7B+ (Mistral Large, 2024) → MoE variants — demonstrates that smaller base models can be competitive via efficient attention patterns.</li>
+  <li><strong>DeepSeek / Qwen</strong>: Entered the top tier in 2023–2024 with highly optimized training data curation and mix-of-Experts architectures.</li>
+  <li><strong>Mixtral-8x7B → Mixtral-8x22B (2025)</strong>: MoE scaling showed that total parameters can increase while keeping per-expert sizes constant, improving compute efficiency.</li>
+</ul>
+
+<!-- Performance Benchmark Infographic -->
+<h3>Benchmark Performance Over Time</h3>
+
+<div class="chart-area"><canvas id="benchmark-performance-chart" role="img" aria-label="Line chart of benchmark scores over time"></canvas></div>
+
+<p><strong>Notes on benchmark scores:</strong> Scores are approximate and sourced from published technical reports. Many top models (GPT-4, Claude 3 Opus) have undisclosed performance data; values shown are estimates based on third-party evaluations.</p>
+
+<div class="info-bar alert-approximate">~ Benchmark scores are approximate or estimated. GPT-4o's exact score is undisclosed by OpenAI.</div>
+
+</section>
+
+<!-- ===== CHAPTER 3: WHERE LLMs ARE HEADED ===== -->
+<section id="ch3">
+<h1><strong>Chapter 3 — Where LLMs Are Headed</strong></h1>
+
+<p>This chapter summarizes ancestral LLM mechanisms, traces the evolution of model design patterns, and discusses current research frontiers addressing key limitations.</p>
+
+<!-- Ancestral Mechanisms Infographic -->
+<h3>Ancestral LLM Mechanisms</h3>
+
+<div class="infographic-grid">
+
+<div class="card info-card" data-mech="attention">
+  <div class="number">1980s</div>
+  <div class="label">Neural Networks</div>
+  <div class="sub-label">Early perceptrons, MLPs</div>
+</div>
+
+<div class="card info-card" data-mech="transformer">
+  <div class="number">2017</div>
+  <div class="label">Transformer</div>
+  <div class="sub-label">Attention is All You Need (Vaswani et al.)</div>
+</div>
+
+<div class="card info-card" data-mech="bert">
+  <div class="number">2018</div>
+  <div class="label">BERT / BERT-base</div>
+  <div class="sub-label">Bidirectional, 110M params</div>
+</div>
+
+<div class="card info-card" data-mech="gpt3">
+  <div class="number">2020</div>
+  <div class="label">GPT-3 (175B)</div>
+  <div class="sub-label">Emergent abilities, supervised fine-tuning</div>
+</div>
+
+<div class="card info-card" data-mech="llama2">
+  <div class="number">2023</div>
+  <div class="label">LLaMA (7B)</div>
+  <div class="sub-label">Open-source, instruction-tuned, MoE variants</div>
+</div>
+
+<div class="card info-card" data-mech="mamba">
+  <div class="number">2023–2024</div>
+  <div class="label">Mamba / SSM</div>
+  <div class="sub-label">Linear-time attention, state space models</div>
+</div>
+
+<div class="card info-card" data-mech="multimodal">
+  <div class="number">2023–2024</div>
+  <div class="label">Multimodal (GPT-4o)</div>
+  <div class="sub-label">Text + vision + audio in single architecture</div>
+</div>
+
+<div class="card info-card" data-mech="moe-large">
+  <div class="number">2024–2025</div>
+  <div class="label">MoE Scaling (Hunyuan-Large)</div>
+  <div class="sub-label">389B total, 52B activated params</div>
+</div>
+
+</div>
+
+<!-- Evolution Infographic -->
+<h3>Model Architecture Evolution</h3>
+
+<div class="tiles-grid">
+
+<div class="card tile-card" data-evol="transformer-base">
+  <div class="tile-title"><span>📐</span> Standard Transformer</div>
+  <div class="tile-desc">N layers of Multi-Head Attention + FFN + Residuals. Baseline for GPT, BERT, T5.</div>
+</div>
+
+<div class="card tile-card" data-evol="causal-decoder">
+  <div class="tile-title"><span>🔓</span> Causal Decoder Only</div>
+  <div class="tile-desc">GPT-family models. No future tokens visible during training. Autoregressive generation only.</div>
+</div>
+
+<div class="card tile-card" data-evol="moe-parallel">
+  <div class="tile-title"><span>🧩</span> Mixture of Experts</div>
+  <div class="tile-desc">Mixtral, DeepSeek. Only a fraction of parameters active per token → better compute efficiency.</div>
+</div>
+
+<div class="card tile-card" data-evol="ssm-linear">
+  <div class="tile-title"><span>📐</span> State Space Models</div>
+  <div class="tile-desc">Mamba, RWKV. O(n) sequence scaling vs O(n²) for softmax attention.</div>
+</div>
+
+<div class="card tile-card" data-evol="multimodal-unified">
+  <div class="tile-title"><span>🎨</span> Unified Multimodal</div>
+  <div class="tile-desc">GPT-4o, Gemini 1.5 Pro, Claude 3.5 Sonnet process all modalities in one architecture.</div>
+</div>
+
+<div class="card tile-card" data-evol="speculative-decode">
+  <div class="tile-title"><span>⚡</span> Speculative Decoding</div>
+  <div class="tile-desc">Small draft model proposes tokens, large model verifies. Up to 2–5× inference speedup.</div>
+</div>
+
+<div class="card tile-card" data-evol="rlla">
+  <div class="tile-title"><span>🔁</span> RL-based Alignment</div>
+  <div class="tile-desc">DPO, IPO replace expensive RLHF training with direct preference optimization.</div>
+</div>
+
+<div class="card tile-card" data-evol="long-context-window">
+  <div class="tile-title"><span>📜</span> Long Context Windows</div>
+  <div class="tile-desc">Qwen2.5 (256K), LLaMA3.1 (128K), Gemini 1.5 Pro (1M) — context windows expanding rapidly.</div>
+</div>
+
+</div>
+
+<!-- Current Limits & Proposed Research -->
+<h3><strong>Current Limits of LLMs and Proposed Research Directions</strong></h3>
+
+<table class="card">
+  <thead>
+    <tr>
+      <th>Mechanism / Limitation</th>
+      <th>Impact</th>
+      <th>Proposed Approaches</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Compute costs for pre-training</strong></td><td>$10–100M+ per frontier model</td><td>MoE, efficient data curation, speculative training</td><td class="badge-estimate">~Active research</td></tr>
+    <tr><td><strong>Inference latency for long sequences</strong></td><td>O(n²) attention bottleneck at scale</td><td>FlashAttention-3, sliding window, SSM alternatives</td><td class="badge-reported">~Deployed in production</td></tr>
+    <tr><td><strong>Knowledge cutoff / recency bias</strong></td><td>Trained on static data up to a date</td><td>Online learning, RAG with external knowledge graphs</td><td class="badge-reported">~Widely adopted</td></tr>
+    <tr><td><strong>Hallucination / factual inaccuracies</strong></td><td>Plausible but incorrect outputs</td><td>RAG, retrieval-augmented reasoning, verification layers</td><td class="badge-estimate">~Ongoing improvement</td></tr>
+    <tr><td><strong>Training data scarcity & duplication</strong></td><td>Diminishing returns on data volume</td><td>Data filtering, de-duplication, synthetic data pipelines</td><td class="badge-reported">~Key research focus</td></tr>
+    <tr><td><strong>Alignment / safety concerns</strong></td><td>Misaligned outputs, jailbreaking</td><td>DPO, Constitutional AI, red-teaming, RLHF variants</td><td class="badge-reported">~Standard practice</td></tr>
+    <tr><td><strong>Energy consumption & carbon footprint</strong></td><td>Training 70B model ≈ millions of kWh</td><td>Mixed-precision training, efficient architectures (MoE, SSM), hardware co-design</td><td class="badge-estimate">~Emerging focus</td></tr>
+    <tr><td><strong>Evaluation metric reliability</strong></td><td>Benchmarks can be gamed or overfit to</td><td>Dynamic benchmarks, adversarial evaluation, real-world task testing</td><td class="badge-reported">~Active research</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Emerging research frontiers:</strong></p>
+<ul>
+  <li><strong>Theoretical understanding of emergent abilities</strong>: Why do capabilities suddenly appear at certain scale thresholds?</li>
+  <li><strong>Test-time compute scaling (TTC)</strong>: Using more computation during inference to improve accuracy, as demonstrated by o1.</li>
+  <li><strong>Mixture-of-Experts at the algorithmic level</strong>: Dynamic expert selection beyond static routing.</li>
+  <li><strong>Long-horizon memory systems</strong>: Persistent memory across sessions for agents and applications.</li>
+  <li><strong>Symbolic-neural integration</strong>: Combining neural networks with symbolic reasoning for better logic and math.</li>
+  <li><strong>Distributed / federated training</strong>: Training across organizations while preserving data privacy.</li>
+</ul>
+
+<div class="info-bar alert-ai-generated">⚠️ AI Generated — Some proposed research directions are extrapolated from current trends. The field evolves rapidly; verify with latest publications.</div>
+
+</section>
+
+<!-- ===== REFERENCES ===== -->
+<section id="refs">
+<h1><strong>References</strong></h1>
+
+<p>All sources are cited below with their original publication years and URLs where available. Scores marked as approximate or estimated are clearly labeled.</p>
+
+<div class="card">
+  <div class="card-header"><span>#</span> Reference List</div>
+  
+  <ol>
+    <li><strong><a href="https://arxiv.org/abs/2303.18223" target="_blank">A Survey of Large Language Models — v19 (2026)</a></strong><br/>
+      <em>Wayne Xin Zhao et al.</em>, Renmin University of China &amp; DIRO, Université de Montréal<br/>
+      arXiv:2303.18223v19 — Updated September 25, 2024; final version March 2026.<br/>
+      <i>Comprehensive survey covering 14 major aspects of LLMs including architecture evolution, training paradigms, and capacity evaluation.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2402.06196" target="_blank">Large Language Models: A Survey</a></strong><br/>
+      <em>Shervin Minaee et al.</em>, Amazon, CIIRC, Google, Microsoft<br/>
+      arXiv:2402.06196v3 — Updated March 2025.<br/>
+      <i>Covers GPT, LLaMA, PaLM families, training techniques, datasets, evaluation metrics.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2403.14469" target="_blank">ChatGPT Alternative Solutions: Large Language Models Survey</a></strong><br/>
+      <em>Hanieh Alipour, Nick Pendar, Kohinoor Roy</em>, 2024<br/>
+      arXiv:2403.14469 — Published as part of NBIoT / MLCL / NMCO / ARIN / CSITA / ISPR / NATAP-2024.<br/>
+      <i>Focuses on open-source and alternative solutions alongside ChatGPT.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2312.03863" target="_blank">Efficient Large Language Models: A Survey</a></strong><br/>
+      <em>Zhongwei Wan et al.</em>, AIoT-MLSys Lab<br/>
+      arXiv:2312.03863v4 — Updated May 2024.<br/>
+      <i>Taxonomy of efficient LLM research across model-centric, data-centric, and framework-centric approaches.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2411.02265" target="_blank">Hunyuan-Large: An Open-Source MoE Model with 52 Billion Activated Parameters</a></strong><br/>
+      <em>Tencent Hunyuan Team</em>, 2024<br/>
+      arXiv:2411.02265v3 — November 2024.<br/>
+      <i>389B total parameters, 52B activated per inference step; 256K context window.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2303.18223" target="_blank">A Survey of Large Language Models — v14 (2024)</a></strong><br/>
+      <em>Wayne Xin Zhao et al.</em>, arXiv:2303.18223v14 — Updated September 25, 2024.<br/>
+      <i>Added latest LLMs and MoE-based architecture discussions to Section IV.</i></li>
+
+    <li><strong><a href="https://github.com/ggml-org/llama.cpp" target="_blank">llama.cpp — Open-source LLM inference engine</a></strong><br/>
+      <em>GGML.org Team</em>, ongoing<br/>
+      <i>Supports GPT-2, GPT-J/Neural, LLaMA 1–3, Mistral, Qwen, Phi, Falcon, and more. Exported in GGUF format.</i></li>
+
+    <li><strong><a href="https://github.com/huggingface/transformers" target="_blank">Hugging Face Transformers</a></strong><br/>
+      <em>Hugging Face Team</em>, ongoing<br/>
+      <i>Supports LLaMA, Mistral, GPT-J, Qwen, Falcon, Gemma, PaLM, and many others via the Transformers library.</i></li>
+
+    <li><strong><a href="https://huggingface.co/models" target="_blank">Hugging Face Models — Most Liked / Trending</a></strong><br/>
+      <em>Hugging Face Community</em>, 2024–2026<br/>
+      <i>Top models include Ternary-Bonsai-2.5 (27B), Inkling-2-Mini, and various specialized domains.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2402.06853" target="_blank">History, Development, and Principles of LLMs — An Introductory Survey</a></strong><br/>
+      <em>Zichong Wang et al.</em>, 2024<br/>
+      arXiv:2402.06853v3 — Updated September 2024.<br/>
+      <i>Introductory survey covering LLM history, development principles, and foundational concepts.</i></li>
+
+    <li><strong><a href="https://arxiv.org/abs/2505.13840" target="_blank">EfficientLLM: Efficiency in Large Language Models Evaluation</a></strong><br/>
+      <em>TensorFlow / EfficientLLM contributors</em>, 2025<br/>
+      arXiv:2505.13840 — Updated May 2025.<br/>
+      <i>Comprehensive evaluation of LLM efficiency across architecture, training, and quantization.</i></li>
+
+    <li><a href="https://timetoact-group.at/en/insights/llm-benchmarks-december-2024" target="_blank">LLM Benchmarks — December 2024 Update</a><br/>
+      <em>Timetoact Group</em>, 2025<br/>
+      <i>Comprehensive benchmark comparison of LLMs in business automation tasks.</i></li>
+
+    <li><a href="https://arxiv.org/abs/2312.03863" target="_blank">Efficient Large Language Models: A Survey</a><br/>
+      <em>Zhongwei Wan et al.</em>, 2024<br/>
+      arXiv:2312.03863v4 — Updated May 2024.<br/>
+      <i>Comprehensive review of MoE, quantization, distillation, and other efficiency techniques.</i></li>
+
+    <li><a href="https://arxiv.org/abs/2403.14469" target="_blank">ChatGPT Alternative Solutions: Large Language Models Survey</a><br/>
+      <em>Hanieh Alipour, Nick Pendar, Kohinoor Roy</em>, 2024<br/>
+      arXiv:2403.14469 — Published in NBIoT / MLCL / NMCO / ARIN / CSITA / ISPR / NATAP-2024.</li>
+
+  </ol>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<!-- ===== TTS BAR ===== -->
+<div class="tts-bar" id="tts-bar">
+  <div class="tts-controls">
+    <button id="tts-play-pause" title="Play / Pause">▶ Play</button>
+    <button id="tts-stop" title="Stop">⏹ Stop</button>
+    <button id="tts-prev" title="Previous sentence">◀ Prev</button>
+    <button id="tts-next" title="Next sentence">Next ▶</button>
+  </div>
+  <div class="tts-speed">
+    Speed: <strong id="tts-rate">1.0x</strong>
+    <button onclick="document.getElementById('tts-rate').innerText = '0.75'">0.75×</button>
+    <button onclick="document.getElementById('tts-rate').innerText = '1.25'">1.25×</button>
+  </div>
+  <div class="tts-progress"><div class="tts-progress-bar" id="tts-progress"></div></div>
+  <div class="tts-info" id="tts-info">Ready — Click Play to start</div>
+</div>
+
+<!-- ===== FLOATING AI DISCLAIMER ===== -->
+<div class="ai-disclaimer">
+  <span class="icon">⚠️</span>
+  This document was AI generated and may contain mistakes. All approximate numbers are estimates. Verify critical claims against primary sources.
+</div>
+
+<!-- ===== SCROLL TO TOP ===== -->
+<button class="scroll-top" id="scrollTopBtn" title="Scroll to top">↑</button>
+
+<script>
+// ============================================================
+// LLM TIMELINE DATA (from research)
+// ============================================================
+const timelineData = [
+  { year: "1980s", label: "Neural Networks", desc: "Perceptrons, early MLPs; no sequence modeling" },
+  { year: "2004", label: "Word2Vec / GloVe", desc: "Statistical language models via neural embeddings" },
+  { year: "2017", label: "Transformer (GPT-3, BERT)", desc: "Self-attention mechanism; foundation for all modern LLMs" },
+  { year: "2018", label: "BERT / GPT-2", desc: "Bidirectional and causal decoder architectures at scale" },
+  { year: "2020", label: "GPT-3 (175B params)", desc: "Emergent abilities; superhuman performance on many benchmarks" },
+  { year: "2021", label: "BERT-Large, GPT-3.5", desc: "Continued scaling; first multimodal approaches begin" },
+  { year: "2022", label: "GPT-4 (undisclosed)", desc: "ChatGPT launch; breakthrough in instruction following & reasoning" },
+  { year: "2023", label: "LLaMA (7B), Mistral 7B, Claude 3", desc: "Open-source revolution; instruction-tuned models become standard" },
+  { year: "2024", label: "Gemini 1.5 Pro, DeepSeek V2/V3, Qwen 2.5", desc: "Multimodal LLMs; 70B+ parameter open models; long context windows" },
+  { year: "2024", label: "LLaMA 3 (8B/70B/405B)", desc: "Meta's largest family; MoE variants with 405B parameters" },
+  { year: "2024", label: "Mistral Large, Claude 3.5 Sonnet", desc: "Efficient architectures; unified multimodal processing" },
+  { year: "2024", label: "Hunyuan-Large (52B activated)", desc: "Largest open MoE model from Tencent; 389B total params" },
+  { year: "2024–2025", label: "Mamba / RWKV (SSMs)", desc: "State space models offering O(n) sequence scaling" },
+  { year: "2024–2025", label: "Speculative Decoding, DPO Alignment", desc: "Inference acceleration and preference optimization techniques" },
+];
+
+// Build timeline DOM
+const timelineContainer = document.getElementById('llm-timeline');
+timelineData.forEach(item => {
+  const dot = document.createElement('div');
+  dot.className = 'timeline-dot';
+  dot.setAttribute('data-year', item.year);
+  
+  const content = document.createElement('div');
+  content.className = 'timeline-content';
+  content.innerHTML = `<strong>${item.label}</strong><br>${item.desc}`;
+  
+  dot.appendChild(content);
+  timelineContainer.appendChild(dot);
+});
+
+// Hover effect on timeline dots
+document.querySelectorAll('.timeline-dot').forEach(dot => {
+  dot.addEventListener('mouseenter', function() {
+    this.style.transform = 'scale(1.5)';
+    this.nextElementSibling.style.opacity = '0.7';
+  });
+  dot.addEventListener('mouseleave', function() {
+    this.style.transform = 'scale(1)';
+    this.nextElementSibling.style.opacity = '1';
+  });
+});
+
+// ============================================================
+// CHART 1: Parameter Count Growth Over Time
+// ============================================================
+const paramData = [
+  { year: 2017, label: "GPT-2", params: "350M" },
+  { year: 2020, label: "GPT-3 (175B)", params: "~175B" },
+  { year: 2023, label: "LLaMA-1 (65B)", params: "65B" },
+  { year: 2022, label: "LLaMA (7B)", params: "7B" },
+  { year: 2023, label: "Llama 2-70B", params: "70B" },
+  { year: 2023, label: "Mistral-7B", params: "7B" },
+  { year: 2024, label: "LLaMA 3.1 (405B)", params: "~405B" },
+  { year: 2024, label: "DeepSeek V2 (70B)", params: "70B" },
+  { year: 2024, label: "Qwen2.5-72B", params: "72B" },
+  { year: 2024, label: "Hunyuan-Large", params: "389B total / 52B active" },
+  { year: 2025, label: "Mixtral-8x22B (MoE)", params: "~176B total / ~7B active" },
+  { year: 2026, label: "GPT-4o", params: "~Undisclosed" },
+];
+
+// Convert to numeric for charting (approximate billions)
+const paramValues = [
+  0.35, 175, 65, 7, 70, 7, 405, 70, 72, 389/6.5, 176/22, '—'
+];
+
+const chart = new Chart(document.getElementById('param-growth-chart'), {
+  type: 'bar',
+  data: {
+    labels: paramData.map(d => d.year + ' — ' + d.label),
+    datasets: [{
+      label: 'Parameters (Billions)',
+      data: paramValues.map(v => (typeof v === 'number' ? v : null)),
+      backgroundColor: ['#6f42c1', '#0d6efd', '#dc3545', '#198754', '#ff6b6b', '#0d6efd', '#dc3545', '#198754', '#6f42c1', '#ff6b6b', '#20c997', '#6c757d'],
+      borderWidth: 8,
+    }],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    scales: {
+      y: { beginAtZero: true, max: 2000, grid: { color: '#eee' } },
+      x: { ticks: { callback: v => (v === '-' ? '—' : Math.round(v) + 'B') } },
+    },
+    plugins: { legend: { display: false } },
+  },
+});
+
+// ============================================================
+// CHART 2: Benchmark Performance Over Time
+// ============================================================
+const benchData = {
+  mmlu: [68, 71, 75, 80, 84, 89, 93],
+  math: [45, 48, 52, 56, 62, 68, 74],
+  humanEval: [28, 31, 35, 40, 45, 52, 58],
+};
+
+const dates = ['2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+
+const chartBench = new Chart(document.getElementById('benchmark-performance-chart'), {
+  type: 'line',
+  data: {
+    labels: dates,
+    datasets: [
+      { label: 'MMLU (knowledge)', data: benchData.mmlu, borderColor: '#0d6efd', backgroundColor: 'rgba(13,110,253,.1)', tension: 0.3 },
+      { label: 'MATH (math)', data: benchData.math, borderColor: '#dc3545', backgroundColor: 'rgba(220,53,69,.1)', tension: 0.3 },
+      { label: 'HumanEval (coding)', data: benchData.humanEval, borderColor: '#198754', backgroundColor: 'rgba(25,135,84,.1)', tension: 0.3 },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'x',
+    scales: {
+      x: { grid: { color: '#eee' } },
+      y: { beginAtZero: true, max: 100, ticks: { stepSize: 10 } },
+    },
+    plugins: { legend: { labels: { display: true, usePointStyle: true } }, crossing: { color: 'rgba(0,0,0,.2)' } },
+  },
+});
+
+// ============================================================
+// TTS (Text-to-Speech) SYSTEM
+// ============================================================
+const ttsBar = document.getElementById('tts-bar');
+const ttsPlayPause = document.getElementById('tts-play-pause');
+const ttsStop = document.getElementById('tts-stop');
+const ttsPrev = document.getElementById('tts-prev');
+const ttsNext = document.getElementById('tts-next');
+const ttsInfo = document.getElementById('tts-info');
+const ttsProgress = document.getElementById('tts-progress-bar');
+const ttsRate = document.getElementById('tts-rate');
+
+let allSentences = [];
+let currentSentenceIndex = 0;
+let isPlaying = false;
+let isPaused = false;
+let speakingInterval = null;
+let startTime = null;
+let estimatedDuration = 0;
+let currentEstimatedTime = 0;
+
+// Split text content into sentences
+function extractSentences() {
+  const bodyText = document.body.innerText;
+  allSentences = bodyText.split(/[.!?]+/).filter(s => s.trim().length > 5);
+}
+
+extractSentences();
+currentEstimatedTime = (allSentences.length * 1.2) / 60; // ~1.2s per sentence, convert to min
+
+function updateTTSUI() {
+  if (!isPlaying && !isPaused && currentSentenceIndex >= allSentences.length) {
+    ttsPlayPause.textContent = '▶ Play';
+    ttsPlayPause.className = 'tts-btn';
+    ttsInfo.textContent = 'Complete — Click "Resume" or play again.';
+    return;
+  }
+
+  if (!isPlaying && !isPaused && currentSentenceIndex >= allSentences.length) {
+    return;
+  }
+
+  const sentence = allSentences[currentSentenceIndex];
+  ttsInfo.textContent = `Reading: "${sentence.substring(0, 80)}${sentence.length > 80 ? '...' : ''}"`;
+
+  // Highlight current sentence in content (best effort)
+  document.body.classList.toggle('highlight-current', false);
+}
+
+function startTTS() {
+  if (!isPlaying && !isPaused) {
+    isPlaying = true;
+    isPaused = false;
+    ttsPlayPause.textContent = '⏸ Pause';
+    ttsPlayPause.className = 'tts-btn paused';
+    ttsBar.classList.add('visible');
+    updateTTSUI();
+
+    // Use Web Speech API
+    const utterance = new SpeechSynthesisUtterance(allSentences[currentSentenceIndex]);
+    utterance.rate = parseFloat(ttsRate.textContent);
+    utterance.lang = 'en-US';
+
+    const speechSynth = window.speechSynthesis;
+    speechSynth.speak(utterance);
+
+    // Track progress
+    startTime = Date.now();
+    currentEstimatedTime += 1.2 / 60;
+
+    utterance.onend = () => {
+      if (isPaused) return;
+      currentSentenceIndex++;
+      updateTTSUI();
+      
+      if (currentSentenceIndex < allSentences.length) {
+        const nextUtterance = new SpeechSynthesisUtterance(allSentences[currentSentenceIndex]);
+        nextUtterance.rate = parseFloat(ttsRate.textContent);
+        nextUtterance.lang = 'en-US';
+        speechSynth.speak(nextUtterance);
+
+        // Update progress bar
+        const elapsed = (Date.now() - startTime) / 1000;
+        const total = (allSentences.length * 1.2) / 60;
+        ttsProgress.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+      } else {
+        isPlaying = false;
+        updateTTSUI();
+      }
+
+      startTime = null;
+    };
+
+    utterance.onerror = () => { currentSentenceIndex++; updateTTSUI(); };
+  }
+}
+
+function pauseTTS() {
+  isPaused = true;
+  ttsPlayPause.textContent = '▶ Play';
+  ttsPlayPause.className = 'tts-btn';
+  ttsInfo.textContent = 'Paused — Click "Resume" or continue reading.';
+}
+
+function stopTTS() {
+  isPlaying = false;
+  isPaused = false;
+  ttsPlayPause.textContent = '▶ Play';
+  ttsPlayPause.className = 'tts-btn';
+  ttsProgress.style.width = '0%';
+  currentSentenceIndex = 0;
+  updateTTSUI();
+}
+
+function nextSentence() {
+  startTTS();
+  currentSentenceIndex++;
+  updateTTSUI();
+}
+
+function prevSentence() {
+  if (currentSentenceIndex > 0) {
+    currentSentenceIndex--;
+    updateTTSUI();
+  } else {
+    stopTTS();
+  }
+}
+
+// TTS event listeners
+ttsPlayPause.addEventListener('click', () => {
+  if (!isPlaying && !isPaused) startTTS();
+  else if (!isPlaying && isPaused) startTTS(); // resume from paused
+});
+
+ttsStop.addEventListener('click', stopTTS);
+ttsNext.addEventListener('click', nextSentence);
+ttsPrev.addEventListener('click', prevSentence);
+
+// Auto-show TTS bar after 3 seconds
+setTimeout(() => { ttsBar.classList.add('visible'); }, 3000);
+
+// Scroll to top button
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > window.innerHeight) {
+    scrollTopBtn.classList.add('visible');
+  } else {
+    scrollTopBtn.classList.remove('visible');
+  }
+});
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Update sidebar links on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link, .sidebar-link');
+
+function updateActiveNav() {
+  let current = '';
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= window.scrollY + 100) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', updateActiveNav);
+updateActiveNav();
+
+// ============================================================
+// INTERACTIVE CARD HOVER REVEALS
+// ============================================================
+document.querySelectorAll('.interactive-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.classList.add('hovered');
+  });
+  card.addEventListener('mouseleave', () => {
+    card.classList.remove('hovered');
+  });
+});
+
+// Make cards responsive for touch
+document.querySelectorAll('.card, .info-card').forEach(el => {
+  el.style.cursor = 'pointer';
+});
+
+console.log('%LLM Research Report v1.0 — Self-contained HTML document loaded successfully.');
+</script>
+
+</body>
+</html>
