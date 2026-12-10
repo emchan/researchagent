@@ -52,6 +52,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
 .doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
 .doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
+.doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
+.doc pre .tok-reg{color:#953800}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 .ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
 .doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}
@@ -96,90 +98,90 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <p><img alt="Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap" src="docs/infographic.png"><span class="figcap"><b>Figure 1:</b> Dependency infographic: Mermaid lineage tree plus backend-coverage heatmap</span></p>
 <h2 id="panel-a--lineage--kernel-embedding-mermaid-source-graphviz-render">Panel A — lineage &amp; kernel embedding (Mermaid source, Graphviz render)</h2>
 <p>Read the arrows as "depends on / embeds". Dotted arrows are shared-codebase lineage (forks): CUTLASS → <strong>sycl-tla</strong>, NCCL → <strong>rccl</strong>, ThunderKittens → <strong>megakernels</strong>, LLVM/MLIR → <strong>triton / sycl-compiler / cuda-tile</strong>.</p>
-<pre data-lang="mermaid"><code>graph TD
+<pre data-lang="mermaid"><code><span class="tok-kw">graph</span> TD
   classDef fork fill:#7f4f24,color:#fff,stroke:#3e2712,stroke-width:2px
   classDef lib fill:#1f3b5c,color:#fff,stroke:#0d1b2a
   classDef serv fill:#2d6a4f,color:#fff,stroke:#143225
   classDef base fill:#5a189a,color:#fff,stroke:#2d0a54
 
-  LLVM[&quot;LLVM / MLIR&quot;]:::base
-  CUTLASS[&quot;CUTLASS&lt;br/&gt;CuTe C++ templates&quot;]:::fork
-  NCCL[&quot;NCCL&lt;br/&gt;LL / LL128 / Simple / symmetric&quot;]:::fork
-  TK[&quot;ThunderKittens&lt;br/&gt;tile primitives&quot;]:::fork
+  LLVM[<span class="tok-str">&quot;LLVM / MLIR&quot;</span>]:::base
+  CUTLASS[<span class="tok-str">&quot;CUTLASS&lt;br/&gt;CuTe C++ templates&quot;</span>]:::fork
+  NCCL[<span class="tok-str">&quot;NCCL&lt;br/&gt;LL / LL128 / Simple / symmetric&quot;</span>]:::fork
+  TK[<span class="tok-str">&quot;ThunderKittens&lt;br/&gt;tile primitives&quot;</span>]:::fork
 
-  SYCLC[&quot;sycl-compiler&lt;br/&gt;(intel/llvm)&quot;]:::base
-  TRITON[&quot;Triton&lt;br/&gt;nvidia + amd backends&quot;]:::base
-  CTILE[&quot;CUDA Tile IR&quot;]:::base
-  STLA[&quot;SYCL-TLA&lt;br/&gt;CUTLASS → SYCL/Xe&quot;]:::fork
-  RCCL[&quot;RCCL&lt;br/&gt;NCCL → ROCm&quot;]:::fork
-  DGEMM[&quot;DeepGEMM&lt;br/&gt;SM90/SM100 FP8/FP4&quot;]:::fork
-  FA[&quot;FlashAttention&lt;br/&gt;FA2/FA3/FA4&quot;]:::fork
-  XF[&quot;xFormers&quot;]:::lib
-  SAGE[&quot;SageAttention&lt;br/&gt;INT8/FP8/FP4&quot;]:::lib
-  MK[&quot;MegaKernels&lt;br/&gt;persistent kernel&quot;]:::lib
-  DEEPEP[&quot;DeepEP&lt;br/&gt;EP dispatch/combine&quot;]:::lib
-  MSCCL[&quot;MSCCL&lt;br/&gt;XML/MSCCLang custom algorithms&quot;]:::lib
+  SYCLC[<span class="tok-str">&quot;sycl-compiler&lt;br/&gt;(intel/llvm)&quot;</span>]:::base
+  TRITON[<span class="tok-str">&quot;Triton&lt;br/&gt;nvidia + amd backends&quot;</span>]:::base
+  CTILE[<span class="tok-str">&quot;CUDA Tile IR&quot;</span>]:::base
+  STLA[<span class="tok-str">&quot;SYCL-TLA&lt;br/&gt;CUTLASS → SYCL/Xe&quot;</span>]:::fork
+  RCCL[<span class="tok-str">&quot;RCCL&lt;br/&gt;NCCL → ROCm&quot;</span>]:::fork
+  DGEMM[<span class="tok-str">&quot;DeepGEMM&lt;br/&gt;SM90/SM100 FP8/FP4&quot;</span>]:::fork
+  FA[<span class="tok-str">&quot;FlashAttention&lt;br/&gt;FA2/FA3/FA4&quot;</span>]:::fork
+  XF[<span class="tok-str">&quot;xFormers&quot;</span>]:::lib
+  SAGE[<span class="tok-str">&quot;SageAttention&lt;br/&gt;INT8/FP8/FP4&quot;</span>]:::lib
+  MK[<span class="tok-str">&quot;MegaKernels&lt;br/&gt;persistent kernel&quot;</span>]:::lib
+  DEEPEP[<span class="tok-str">&quot;DeepEP&lt;br/&gt;EP dispatch/combine&quot;</span>]:::lib
+  MSCCL[<span class="tok-str">&quot;MSCCL&lt;br/&gt;XML/MSCCLang custom algorithms&quot;</span>]:::lib
 
-  PT[&quot;PyTorch&quot;]:::serv
-  TF[&quot;TensorFlow&quot;]:::serv
-  JAX[&quot;JAX&quot;]:::serv
-  DS[&quot;DeepSpeed&quot;]:::serv
-  HF[&quot;Transformers&quot;]:::serv
-  DIF[&quot;Diffusers&quot;]:::serv
-  VLLM[&quot;vLLM&quot;]:::serv
-  SGL[&quot;SGLang&quot;]:::serv
-  TGI[&quot;TGI&quot;]:::serv
-  LLAMA[&quot;llama.cpp / ggml&quot;]:::serv
-  DML[&quot;DirectML&quot;]:::serv
+  PT[<span class="tok-str">&quot;PyTorch&quot;</span>]:::serv
+  TF[<span class="tok-str">&quot;TensorFlow&quot;</span>]:::serv
+  JAX[<span class="tok-str">&quot;JAX&quot;</span>]:::serv
+  DS[<span class="tok-str">&quot;DeepSpeed&quot;</span>]:::serv
+  HF[<span class="tok-str">&quot;Transformers&quot;</span>]:::serv
+  DIF[<span class="tok-str">&quot;Diffusers&quot;</span>]:::serv
+  VLLM[<span class="tok-str">&quot;vLLM&quot;</span>]:::serv
+  SGL[<span class="tok-str">&quot;SGLang&quot;</span>]:::serv
+  TGI[<span class="tok-str">&quot;TGI&quot;</span>]:::serv
+  LLAMA[<span class="tok-str">&quot;llama.cpp / ggml&quot;</span>]:::serv
+  DML[<span class="tok-str">&quot;DirectML&quot;</span>]:::serv
 
-  LLVM --&gt; TRITON
-  LLVM --&gt; SYCLC
-  LLVM --&gt; CTILE
-  CUTLASS -. &quot;fork&quot; .-&gt; STLA
-  NCCL -. &quot;fork&quot; .-&gt; RCCL
-  TK -. &quot;submodule&quot; .-&gt; MK
-  CUTLASS --&gt; DGEMM
-  CUTLASS --&gt; FA
-  CUTLASS --&gt; PT
-  CUTLASS --&gt; VLLM
-  CUTLASS --&gt; SGL
-  CUTLASS --&gt; XF
-  NCCL --&gt; DEEPEP
-  NCCL --&gt; MSCCL
-  NCCL --&gt; PT
-  NCCL --&gt; DS
-  TRITON --&gt; PT
-  TRITON --&gt; VLLM
-  TRITON --&gt; SGL
-  TRITON --&gt; DS
-  TRITON --&gt; JAX
-  SYCLC --&gt; STLA
-  FA --&gt; PT
-  FA --&gt; VLLM
-  FA --&gt; HF
-  XF --&gt; VLLM
-  SAGE --&gt; SGL
-  DEEPEP --&gt; VLLM
-  DEEPEP --&gt; SGL
-  DGEMM --&gt; SGL
-  DGEMM --&gt; HF
-  PT --&gt; TF
-  PT --&gt; HF
-  PT --&gt; VLLM
-  PT --&gt; SGL
-  PT --&gt; TGI
-  PT --&gt; DS
-  PT --&gt; DIF
-  PT --&gt; XF
-  PT --&gt; FA
-  PT --&gt; SAGE
-  PT --&gt; DEEPEP
-  PT --&gt; MK
-  HF --&gt; DIF
-  HF --&gt; VLLM
-  HF --&gt; SGL
-  HF --&gt; TGI
-  DS --&gt; HF</code></pre>
+  LLVM <span class="tok-op">--&gt;</span> TRITON
+  LLVM <span class="tok-op">--&gt;</span> SYCLC
+  LLVM <span class="tok-op">--&gt;</span> CTILE
+  CUTLASS -. <span class="tok-str">&quot;fork&quot;</span> .-&gt; STLA
+  NCCL -. <span class="tok-str">&quot;fork&quot;</span> .-&gt; RCCL
+  TK -. <span class="tok-str">&quot;submodule&quot;</span> .-&gt; MK
+  CUTLASS <span class="tok-op">--&gt;</span> DGEMM
+  CUTLASS <span class="tok-op">--&gt;</span> FA
+  CUTLASS <span class="tok-op">--&gt;</span> PT
+  CUTLASS <span class="tok-op">--&gt;</span> VLLM
+  CUTLASS <span class="tok-op">--&gt;</span> SGL
+  CUTLASS <span class="tok-op">--&gt;</span> XF
+  NCCL <span class="tok-op">--&gt;</span> DEEPEP
+  NCCL <span class="tok-op">--&gt;</span> MSCCL
+  NCCL <span class="tok-op">--&gt;</span> PT
+  NCCL <span class="tok-op">--&gt;</span> DS
+  TRITON <span class="tok-op">--&gt;</span> PT
+  TRITON <span class="tok-op">--&gt;</span> VLLM
+  TRITON <span class="tok-op">--&gt;</span> SGL
+  TRITON <span class="tok-op">--&gt;</span> DS
+  TRITON <span class="tok-op">--&gt;</span> JAX
+  SYCLC <span class="tok-op">--&gt;</span> STLA
+  FA <span class="tok-op">--&gt;</span> PT
+  FA <span class="tok-op">--&gt;</span> VLLM
+  FA <span class="tok-op">--&gt;</span> HF
+  XF <span class="tok-op">--&gt;</span> VLLM
+  SAGE <span class="tok-op">--&gt;</span> SGL
+  DEEPEP <span class="tok-op">--&gt;</span> VLLM
+  DEEPEP <span class="tok-op">--&gt;</span> SGL
+  DGEMM <span class="tok-op">--&gt;</span> SGL
+  DGEMM <span class="tok-op">--&gt;</span> HF
+  PT <span class="tok-op">--&gt;</span> TF
+  PT <span class="tok-op">--&gt;</span> HF
+  PT <span class="tok-op">--&gt;</span> VLLM
+  PT <span class="tok-op">--&gt;</span> SGL
+  PT <span class="tok-op">--&gt;</span> TGI
+  PT <span class="tok-op">--&gt;</span> DS
+  PT <span class="tok-op">--&gt;</span> DIF
+  PT <span class="tok-op">--&gt;</span> XF
+  PT <span class="tok-op">--&gt;</span> FA
+  PT <span class="tok-op">--&gt;</span> SAGE
+  PT <span class="tok-op">--&gt;</span> DEEPEP
+  PT <span class="tok-op">--&gt;</span> MK
+  HF <span class="tok-op">--&gt;</span> DIF
+  HF <span class="tok-op">--&gt;</span> VLLM
+  HF <span class="tok-op">--&gt;</span> SGL
+  HF <span class="tok-op">--&gt;</span> TGI
+  DS <span class="tok-op">--&gt;</span> HF</code></pre>
 <h3 id="what-the-tree-says">What the tree says</h3>
 <ol><li><strong>CUTLASS is the spine.</strong> <code>pytorch</code> (vendored <code>third_party/cutlass</code>), <code>xformers</code>,</li></ol>
 <p><code>flash-attention</code>, <code>vllm</code> and <code>sglang</code> (<code>nvidia-cutlass-dsl</code>) all embed it, and <code>sycl-tla</code> is a literal fork retargeted to SYCL/Xe — the clearest "CUDA library → non-CUDA hardware" lineage in the set (<code>sycl-tla</code> findings <code>055a0427</code> rebase-to-Intel-first, <code>d54352df</code> Crescent Island import, <code>f69bcdfb</code> BMG G31 support).</p>
@@ -194,18 +196,18 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <h2 id="panel-b--backend-coverage-per-project">Panel B — backend coverage per project</h2>
 <p>A heat table of the 686 rows in <code>findings.db</code> (<code>select project, backend, count(*)</code>): blue = CUDA (the CUDA-feature / CUDA-bug category), green = non-CUDA backends, amber = portable codegen (Triton) and CPU/SIMD. Totals per project: pytorch 52, llama-cpp 51, vllm 39, sglang 34, tgi 34, tensorflow 30, deepspeed 26, sycl-compiler 26, transformers 26, jax 22, triton 22, diffusers 21, directml 20, rccl 19, thunderkittens 19, cutlass 18, deep-ep 18, flash-attention 18, nccl 18, sycl-tla 18, xformers 18, deep-gemm 16, sageattention 15, msccl 12, cuda-tile 9, megakernels 4.</p>
 <p>Totals per backend: cuda 195, rocm 112, sycl 35, xpu 34, amx 33, opencl 25, vulkan 25, cpu 23, ipex 21, dml 20, metal 18, triton 16, npu 10, tpu 10, neuron 7, hpu 5, musa 5, oneapi 5, webgpu 3, mlu 1, onnx 1, openvino 1.</p>
-<pre data-lang="sql"><code>-- reproduce Panel B
-select project, backend, count(*) from findings group by project, backend order by project, count(*) desc;</code></pre>
+<pre data-lang="sql"><code><span class="tok-com">-- reproduce Panel B</span>
+<span class="tok-kw">select</span> project<span class="tok-op">,</span> backend<span class="tok-op">,</span> <span class="tok-fn">count</span><span class="tok-op">(*)</span> <span class="tok-kw">from</span> findings <span class="tok-kw">group</span> <span class="tok-kw">by</span> project<span class="tok-op">,</span> backend <span class="tok-kw">order</span> <span class="tok-kw">by</span> project<span class="tok-op">,</span> <span class="tok-fn">count</span><span class="tok-op">(*)</span> <span class="tok-kw">desc</span><span class="tok-op">;</span></code></pre>
 <h2 id="how-this-was-rendered">How this was rendered</h2>
 <p>The lineage tree is rendered with Graphviz (<code>dot</code>) from the same node/edge list as the Mermaid source above, and the two panels are composited into <code>docs/infographic.png</code> at 2420×2390:</p>
-<pre data-lang="bash"><code># 1) dependency tree (Graphviz), 2) heatmap (headless Chromium), 3) composite
+<pre data-lang="bash"><code><span class="tok-com"># 1) dependency tree (Graphviz), 2) heatmap (headless Chromium), 3) composite</span>
 dot -Tsvg docs/.infographic/tree.dot -o docs/infographic.svg
 python3 docs/.infographic/make_panel_b.py
-chromium --headless=new --window-size=2420,1800 \
-     --screenshot=docs/.infographic/hm.png file://$PWD/docs/.infographic/panel_b.html
+chromium --headless<span class="tok-op">=</span>new --window-size<span class="tok-op">=</span><span class="tok-num">2420</span>,<span class="tok-num">1800</span> \
+     --screenshot<span class="tok-op">=</span>docs/.infographic/hm.png file://<span class="tok-bi">$PWD</span>/docs/.infographic/panel_b.html
 convert docs/.infographic/hm.png -trim +repage docs/.infographic/hm_trim.png
-chromium --headless=new --window-size=2427,2700 \
-     --screenshot=docs/.infographic/final.png file://$PWD/docs/.infographic/compose.html
+chromium --headless<span class="tok-op">=</span>new --window-size<span class="tok-op">=</span><span class="tok-num">2427</span>,<span class="tok-num">2700</span> \
+     --screenshot<span class="tok-op">=</span>docs/.infographic/final.png file://<span class="tok-bi">$PWD</span>/docs/.infographic/compose.html
 convert docs/.infographic/final.png -trim +repage docs/infographic.png</code></pre>
 <p>The Mermaid source and the Panel-B table generator are kept in <code>docs/.infographic/</code> so the image can be regenerated from <code>findings.db</code> without redoing the analysis.</p>
 </div>

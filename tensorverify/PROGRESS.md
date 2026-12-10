@@ -15,6 +15,7 @@ Running log of partial results, written as work proceeds (README directive:
 | Takeaways boxes (3 bullets per section) | done | `.takeaways` × 8 |
 | Math infographic (worked examples) | done | §3.6 `#s3math` |
 | ISA comparison table | done | Table 1 caption repositioned; capability matrix in §2 |
+| `isa.db` + `isa-PLATFORM.html` pages | ☐ TODO — task defined 2026-12-10 on user request; no DB, helper, or pages yet | task spec in README step 9 (schema, CPU/GPU/NPU coverage, per-platform page contents, checks) |
 | Section 9: per-paper summaries | done | 54 entries (ref-01…ref-54), theme-grouped, h3 headers in outline |
 | Embedded figures (self-contained) | done | 12 WebP/SVG data URIs |
 | Bug & issue table | **done** | inlined; 72 TL + 37 MJ + 6 AGG rows; `(assessed)` headers present |
@@ -135,3 +136,60 @@ official AMD "CDNA5" Instruction Set Architecture PDF (832 pp, downloaded to ref
   (octave_decode_mfma_cdna.cu: mfma_f32_16x16x16f16) — kept.
 - aihw companion fix: "AMD MI300X (CDNA3) Matrix cores (WMMA)" → MFMA; added CDNA5 (MI455X/gfx1250)
   row (WMMA V_WMMA_*, 16x16x{4,32,64,128}, block-scaled FP4/6/8, wave32).
+
+## 2026-12-10 — ISA references: AMD machine-readable ISA
+
+Added the GPUOpen machine-readable GPU ISA documentation
+(<https://gpuopen.com/machine-readable-isa/>) to the README **ISA References**: XML
+specifications for CDNA 1–5 and RDNA 1–4, the C++ `IsaDecoder` API, and
+[`GPUOpen-Tools/isa_spec_manager`](https://github.com/GPUOpen-Tools/isa_spec_manager)
+(MIT; CMake ≥3.10; `explorer::Spec`). It complements the CDNA5 ISA PDF already mirrored in
+`references/` and is preferred where machine-checkable instruction decoding/encodings are
+needed. The same source is catalogued in `aihw/` and used by `hwaccel` step 16; no report
+content changed.
+
+## 2026-12-10 — ISA references: NVIDIA PTX ISA + instructionsets.com
+
+Added to the README **ISA References** (tensorverify is the canonical ISA-verification
+layer for these):
+
+- **NVIDIA PTX ISA** (<https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>):
+  official PTX documentation, now PTX ISA 9.5 (PDF `ptx_isa_9.5.pdf`); canonical for PTX
+  syntax, state spaces, memory consistency model, and instruction semantics. Complements the
+  AMD machine-readable ISA added above as the NVIDIA counterpart.
+- **PTX instruction index — Integer Arithmetic**
+  (<https://instructionsets.com/ptx/categories/integer-arithmetic-instructions/>):
+  browsable secondary index (15 instructions: `bfe`/`bfi`/`bfind`/`brev`/`clz`/`popc`/`sad`/
+  `mad24`/`mul24`/`dp2a`/`dp4a`/`fns`/`bmsk`/`szext`/`clmad`, with syntax, PTX version, and
+  per-instruction encoding/pseudocode links; CC0 dataset/API + decoder on the site).
+  Navigation/cross-checking only — semantics verified against the official PTX ISA.
+- **Cross-ISA compare: Bit-Field Extract**
+  (<https://instructionsets.com/compare/bit-field-extract/>): vendor-neutral `bfe`
+  definition with PTX `bfe` vs AMDGPU `v_bfe_u32`/`v_bfe_i32`/`s_bfe_u32` table and
+  important-differences notes (signedness/scalar-vector split; AMDGPU packs start+length
+  into SRC1 bits [4:0]/[22:16]). Page warns mappings are not guaranteed one-to-one compiler
+  translations; treat as a semantic cross-reference for the ISA comparison table, verified
+  against the official PTX ISA 9.5 and AMD machine-readable ISA / CDNA3 sources it cites.
+
+- **PTX basics tutorial** (<https://viswaravi.github.io/blog/cuda/microarchitecture/ptx-basics/>):
+  “CUDA PTX: Learning to Read NVIDIA’s Virtual ISA” — PTX vs SASS, instruction anatomy /
+  typed operands, state spaces and generic addressing, special registers, predicates,
+  CUDA → PTX walkthrough, inline-PTX pitfalls, what PTX hides vs reveals. Secondary
+  tutorial background; verified against the official PTX ISA 9.5.
+
+Same sources catalogued in `aihw/` (existing PTX entries updated 9.4 → 9.5) and referenced
+by `hwaccel` step 16 for the dispatch-path ISA cross-check; no report content changed.
+
+## 2026-12-10 — task defined: ISA database (isa.db) + per-platform pages
+
+On user request, README step 9 now defines building `isa.db` (SQLite source of truth:
+platforms / isa_versions / hardware_targets / instructions / operands / encoding_fields,
+every row sourced with document revision, URL, access date, license, evidence status)
+across CPU (x86-64/AMX, AArch64/SME, RISC-V), GPU (NVIDIA PTX/SASS, AMD RDNA/CDNA, Intel
+Xe, Apple, Qualcomm, Arm, Imagination, Moore Threads), and NPU/accelerator (Hexagon,
+Ethos-U, XDNA, Intel NPU, TPU, Trainium, Ascend, Gaudi, Tenstorrent, ANE, RKNPU) hardware —
+only to documentation-supported depth, gaps marked honestly. Generated outputs:
+`helpers/make_isa_html.py`, master `isa.html`, and one `isa-PLATFORM.html` per platform
+family detailing ISA/version/hardware, opcodes/encodings, operands, semantics, and
+evidence. No `isa.db`, helper, or pages exist yet; logged TODO in the deliverable table
+above. Execution not started — separately requested.
