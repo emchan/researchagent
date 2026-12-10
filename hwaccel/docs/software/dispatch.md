@@ -1,6 +1,6 @@
 # Findings — dispatch
 
-Generated from [`findings.db`](../../findings.db) — 18 findings across 4 backends. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 24 findings across 6 backends. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
 
 ## Summary table
 
@@ -8,9 +8,11 @@ Generated from [`findings.db`](../../findings.db) — 18 findings across 4 backe
 |---|---:|---|---|
 | `cuda` | 7 | `d2bf5f98f57b` (2026-12-10) | aten::mm/addmm -> TORCH_IMPL_FUNC(addmm_out_cuda) -> addmm_out_cuda_impl |
 | `rocm` | 7 | `1eb9a9bf6407` (2026-12-10) | hipModuleLaunchKernel -> ihipLaunchKernel -> ihipModuleLaunchKernel -> ihipLaunchKernelCom |
+| `nccl` | 5 | `80de7d1100e5` (2026-11-30) | ProcessGroupNCCL::all_reduce -> NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp |
 | `linux` | 3 | `15e8f9651c20` (2026-12-10) | kfd_ioctl_create_queue -> device queue manager (MQD/HQD programming) |
 | `level-zero` | 1 | `820495d0b790` (2026-12-10) | ze_command_list_append_launch_kernel / executeCommandLists |
-| **all** | **18** | | |
+| `rccl` | 1 | `57e58688f44c` (2026-01-22) | rccl ncclAllReduce_impl + XGMI LINK_NVL topo (collectives.cc:246; graph/topo.cc:620) |
+| **all** | **24** | | |
 
 ## Findings
 
@@ -157,4 +159,52 @@ Generated from [`findings.db`](../../findings.db) — 18 findings across 4 backe
 - **File:** `vllm/_custom_ops.py`
 - **Backend:** `rocm`
 - **Notes:** framework: vLLM bypasses SDPA with custom csrc kernels; _custom_ops.py:121,157
+
+### 19. ncclAllReduce -> ncclEnqueueCheck (collectives.cc:206,231)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/collectives.cc`
+- **Backend:** `nccl`
+- **Notes:** library: NCCL entry + enqueue planner; ring/tree algorithm, LL/Simple protocol (dispatch.md §9.2)
+
+### 20. ncclLaunchKernel: grid=nChannels, cuLaunchKernelEx (enqueue.cc:1956)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/enqueue/enqueue.cc`
+- **Backend:** `nccl`
+- **Notes:** runtime: collective kernel launch on planner stream; cluster attrs sm90+ (enqueue.cc:1984); CE path ceCollTaskAppend:2975
+
+### 21. topology PATH_NVL/NVB/C2C/PIX/PXB/P2C/PXN/PHB/SYS/NET (graph.h:120-160)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/include/graph.h`
+- **Backend:** `nccl`
+- **Notes:** topology: intra-node vs rail-local PXN (graph.h:142) vs NET edge costs (dispatch.md §9.3)
+
+### 22. proxy progress + ibv_post_send GDR (proxy.cc:801; net_ib/p2p.cc:251; init.cc:713,717)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/transport/net_ib/p2p.cc`
+- **Backend:** `nccl`
+- **Notes:** cross-machine: CPU proxy posts RDMA to NIC doorbell; GDR via nv_peermem/DMA-BUF; NIC-to-switch fabric not traced (dispatch.md §9.4)
+
+### 23. rccl ncclAllReduce_impl + XGMI LINK_NVL topo (collectives.cc:246; graph/topo.cc:620)
+
+- **Commit:** `57e58688f44c77076ad536ef1f6b68741fc6e694`
+- **Author / Date:** Ameya Keshava Mallya (2026-01-22)
+- **File:** `src/collectives.cc`
+- **Backend:** `rccl`
+- **Notes:** RCCL: NCCL-API fork; XGMI modeled as NVLink-type links; HIP launch per §3.2 by analogy only (dispatch.md §9.6)
+
+### 24. ProcessGroupNCCL::all_reduce -> NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp:402)
+
+- **Commit:** `80de7d1100e5d566c62be25bc8ccaf92ca9a32f4`
+- **Author / Date:** Aaron Orenstein (2026-11-30)
+- **File:** `torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp`
+- **Backend:** `nccl`
+- **Notes:** framework: c10d entry, stream start/end events, waitForNcclOperation timeout/watchdog revoke (ProcessGroupNCCL.cpp:177)
 
