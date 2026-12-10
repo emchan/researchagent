@@ -1,0 +1,14 @@
+# editor / OS junk
+*.swp
+*.swo
+*~
+
+# python bytecode
+__pycache__/
+*.pyc
+
+# opencode session transcripts (environment-specific, not repo material)
+session-*.json
+
+# environment-specific clone symlink (points outside the repo)
+hwaccel/git-repos
