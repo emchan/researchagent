@@ -168,3 +168,14 @@ sources accessed 2026-12-08 unless noted. Tags: `reported` / `estimate` / `unver
 - [ ] China procurement list membership discrepancy (Cambricon in/out).
 - [ ] MI455X CDNA generation label + official ISA doc revision (tensorverify has CDNA5 ISA PDF link).
 - [ ] Z-Angle Memory (Intel + SAIMEMORY) status per aihw README master table — needs its own check.
+
+## Corrections 2026-12-09/10 — CDNA5 WMMA/MFMA + wave32
+
+User flagged CDNA5 matrix-instruction naming. Verified against the official "CDNA5" ISA PDF
+(832 pp): the doc defines the **WMMA** family (`V_WMMA_*`, 16x16x{4,32,64,128}; sparse
+`V_SWMMAC_*`) and contains **zero** MFMA instructions; it states the device supports **only
+wave32**. Fixed matrix-engine table: "AMD MI300X (CDNA3) Matrix cores (WMMA)" → **MFMA**
+(CDNA3 = V_MFMA_*, wave64 — consistent with vLLM source mfma_f32_16x16x16f16), and added the
+missing **AMD CDNA5 (MI455X / gfx1250)** row (WMMA, block-scaled FP8/BF8/FP6/BF6/FP4, wave32).
+gfx1250=CDNA5=MI455X confirmed externally (Phoronix/SemiAnalysis/pantheonsim); the ISA doc itself
+uses "CDNA5" (866x) and never "gfx1250" (0x).

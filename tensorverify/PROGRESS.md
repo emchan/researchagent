@@ -108,3 +108,30 @@ requirements" clauses were deleted; tensorverify never had a local TTS requireme
 scope for this subproject; left untouched).
 
 Final state: findings + index.html byte-identical; branch `draft` clean; ready to push.
+
+## Corrections 2026-12-09/10 — CDNA5 facts re-checked against the official ISA doc
+
+User flagged: "CDNA5 uses WMMA not MFMA" + "wave32 vs wave64 for CDNA5". Verified against the
+official AMD "CDNA5" Instruction Set Architecture PDF (832 pp, downloaded to references/cdna5-isa.pdf):
+
+- **WMMA, not MFMA**: doc contains `V_WMMA_*` family (103 unique names: 16x16x{4,32,64,128},
+  32x16x128; sparse `V_SWMMAC_*` 16x16x{64,128}), §7.12 "Wave Matrix Multiply Accumulate (WMMA)".
+  `mfma` appears **0** times in the doc. Fixed all CDNA5-tied MFMA claims (main table row, §2.2
+  prose, §9.7 reference bullets, overview cards, transfer table, "AMD runs AMDGPU ISA" sentence).
+- **wave32 only**: doc states verbatim "This document may make reference to 'wave64' but this
+  device supports only wave32." wave32: 53 mentions; wave64: 10 (generic pseudocode `if WAVE64
+  then` / STATUS field only). Fixed "Same wavefront model", "wavefront-64 semantics/execution",
+  "MFMA/LDS/wave64" → CDNA3 wave64 / CDNA5 wave32.
+- **Block scaling confirmed**: FP8/BF8, FP6/BF6, FP4 with 8-bit scale factors (E8M0/E5M3/E4M3),
+  block size 16 or 32 — deliverable claim kept, now with doc detail.
+- **"scoped"/"semaphore": 0 mentions** in the doc — fixed "global semaphore barriers" →
+  `s_barrier` workgroup barriers + scoped atomics (doc: scope-qualified atomics, WGP$/L2$/DEV/SYS).
+- **Async exists on CDNA5**: §10.8 Asynchronous Memory Load and Store, ASYNCcnt/TENSORcnt counters,
+  Tensor DMA descriptors (§10.11.4) — fixed "No async-engine layer" claims.
+- **gfx1250: 0 mentions in the doc** (doc uses "CDNA5", 866x). gfx1250=CDNA5=MI455X confirmed
+  externally (Phoronix "AMD Publishes CDNA5 ISA Documentation For Instinct MI455X", SemiAnalysis
+  "MI455X (gfx1250)", pantheonsim "gfx1250 (CDNA 5): wave32"). CDNA3 claims (MFMA, wave64, AGPR,
+  F32_16x16x16F16/F32_32x32x8F16 shapes) verified consistent with vLLM source
+  (octave_decode_mfma_cdna.cu: mfma_f32_16x16x16f16) — kept.
+- aihw companion fix: "AMD MI300X (CDNA3) Matrix cores (WMMA)" → MFMA; added CDNA5 (MI455X/gfx1250)
+  row (WMMA V_WMMA_*, 16x16x{4,32,64,128}, block-scaled FP4/6/8, wave32).

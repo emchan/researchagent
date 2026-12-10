@@ -302,7 +302,7 @@
 <div id="ov-hardware" class="tab-panel">
   <div class="ov-grid">
     <div class="ov-card"><h4>NVIDIA PTX / SASS</h4><p class="meter-label">reference case</p><div class="meter"><span style="width:100%"></span></div><p>Virtual ISA + weak memory model; the baseline every other target is compared against.</p></div>
-    <div class="ov-card"><h4>AMD CDNA 3 / 5</h4><p class="meter-label">closest port</p><div class="meter"><span style="width:88%"></span></div><p>Buffer ops + global semaphore barriers map cleanly onto happens-before; MI300X/MI455X.</p></div>
+    <div class="ov-card"><h4>AMD CDNA 3 / 5</h4><p class="meter-label">closest port</p><div class="meter"><span style="width:88%"></span></div><p>Buffer ops + <span class="mono">s_barrier</span> workgroup barriers + scoped atomics map cleanly onto happens-before; MI300X/MI455X.</p></div>
     <div class="ov-card"><h4>Intel vISA / AMX</h4><p class="meter-label">high transfer</p><div class="meter"><span style="width:80%"></span></div><p>vISA is a documented virtual ISA; AMX collapses concurrency to single-threaded tile semantics.</p></div>
     <div class="ov-card"><h4>AWS Trainium</h4><p class="meter-label">medium</p><div class="meter"><span style="width:62%"></span></div><p>Engine streams (MME/SGEMM/VME) map onto happens-before; synchronization is compiler-managed.</p></div>
     <div class="ov-card"><h4>Google TPU</h4><p class="meter-label">medium</p><div class="meter"><span style="width:55%"></span></div><p>Verification shifts to the compiler (XLA); the systolic array itself is largely opaque at kernel level.</p></div>
@@ -333,7 +333,7 @@
   <div class="ov-grid">
     <div class="ov-card"><h4>Arm SME</h4><p class="meter-label">verification difficulty 2/5 — easiest tier</p><div class="meter"><span style="width:40%;background:#1a7f37"></span></div><p>Single-threaded per PE: the warp-race bug class does not exist. Challenges: streaming-mode transitions (SMSTART/SMSTOP, SVCR), ZA accumulator semantics, SVE scalability.</p></div>
     <div class="ov-card"><h4>Intel Xeon AMX</h4><p class="meter-label">verification difficulty 2/5 — easiest tier</p><div class="meter"><span style="width:40%;background:#1a7f37"></span></div><p>Concurrency collapses to ordinary SMP coherence. Challenges: tile coherence with ordinary memory, tile configuration state, accumulation order in TMUL.</p></div>
-    <div class="ov-card"><h4>AMD CDNA 3 / 5</h4><p class="meter-label">verification difficulty 3/5</p><div class="meter"><span style="width:60%;background:#8a6d1f"></span></div><p>Synchronous MFMA with documented shapes is <em>easier</em> to model than PTX's async tensor ops. Challenges: no formally analyzed weak-memory model; scoped atomics + semaphore barriers; CDNA5 block-scaled FP4/6/8.</p></div>
+    <div class="ov-card"><h4>AMD CDNA 3 / 5</h4><p class="meter-label">verification difficulty 3/5</p><div class="meter"><span style="width:60%;background:#8a6d1f"></span></div><p>CDNA3: synchronous MFMA; CDNA5: synchronous WMMA (<span class="mono">V_WMMA_*</span>) — both with documented shapes, <em>easier</em> to model than PTX's async tensor ops. Challenges: no formally analyzed weak-memory model; s_barrier + scoped atomics; CDNA5 block-scaled FP4/6/8.</p></div>
     <div class="ov-card"><h4>Intel vISA</h4><p class="meter-label">verification difficulty 3/5</p><div class="meter"><span style="width:60%;background:#8a6d1f"></span></div><p>Documented virtual ISA with PTX-like structure — the same Layer-1 mechanization applies. Challenges: graphics-oriented classes (send/compute messages, barriers); per-generation lowering is trusted; thin formal tooling.</p></div>
     <div class="ov-card"><h4>NVIDIA PTX (&rarr; SASS)</h4><p class="meter-label">verification difficulty 4/5</p><div class="meter"><span style="width:80%;background:#a40e4c"></span></div><p>Richest hazard surface: weak memory with scoped ops; underspecified tensor-core accumulation order; async-engine completion; UB corners; undocumented SASS lowering. Best-documented contract and most mature tooling.</p></div>
     <div class="ov-card"><h4>AWS Trainium</h4><p class="meter-label">verification difficulty 4/5</p><div class="meter"><span style="width:80%;background:#a40e4c"></span></div><p>Kernel-visible contract is engine-stream semantics, not threads; synchronization is compiler/SDK-managed, so the verifier must identify guaranteed vs. author-provided orderings; opaque NoC.</p></div>
@@ -435,10 +435,10 @@ multiple-thread; &ldquo;engine stream&rdquo; = independently sequenced data-path
 </tr>
 <tr>
 <td><b>AMD CDNA&nbsp;5</b><br>(MI455X)</td>
-<td>Same wavefront model; adds block-scaled low-precision formats (FP8/FP6/FP4) and larger matrix units</td>
+<td>Wave32-only wavefronts (the ISA doc states the device supports only wave32; CDNA3 is wave64); WMMA matrix ops replace MFMA; block-scaled FP8/BF8, FP6/BF6, FP4 with 8-bit scale factors (E8M0/E5M3/E4M3, block 16/32)</td>
 <td>As above plus new async/block-scaled copy paths; larger LDS granularity</td>
-<td>As above; richer async completion mechanisms in the CDNA&nbsp;5 ISA</td>
-<td>MFMA family extended to FP8/FP6/FP4 and block scaling; accumulation into vector registers</td>
+<td>As above; CDNA5 adds Asynchronous Memory Load/Store (&sect;10.8) with <span class="mono">ASYNCcnt</span>/<span class="mono">TENSORcnt</span> counters + Tensor DMA descriptors (&sect;10.11.4)</td>
+<td>WMMA family (<span class="mono">V_WMMA_*</span>, 16x16 tiles, K=4/32/64/128; sparse <span class="mono">V_SWMMAC_*</span>) — the CDNA5 ISA doc contains no MFMA instructions; accumulation into vector registers</td>
 <td>Same weak-model concerns; low-precision formats widen the floating-point tolerance question (Section&nbsp;<a href="#s5">5</a>)</td>
 </tr>
 <tr>
@@ -517,10 +517,10 @@ architectural vector registers (AGPRs). Unlike PTX&rsquo;s <span class="mono">wg
 which are asynchronous and completion-tracked through commit groups, MFMA instructions are synchronous vector
 instructions: their semantics (including accumulation order within one instruction) are part of the documented
 ISA, which makes them <em>easier</em> to model than PTX&rsquo;s async tensor ops but offers less overlap hardware
-exposure. CDNA&nbsp;5 (MI455X) extends the MFMA family with block-scaled FP8/FP6/FP4 formats and newer async copy
+exposure. CDNA&nbsp;5 (MI455X) replaces MFMA with the WMMA family (<span class="mono">V_WMMA_*</span>, wave32-only) and adds block-scaled FP8/BF8, FP6/BF6, FP4 formats + Asynchronous Memory Load/Store
 paths; the README&rsquo;s CDNA&nbsp;5 ISA reference is the authoritative source for those encodings. The TensorLean
 paper itself lists &ldquo;extending TensorLean to other GPU architectures, such as AMD&rdquo; as future work
-(&sect;8), confirming that the AMDGPU ISA fragment (MFMA + LDS + barriers + scoped atomics) is the natural next
+(&sect;8), confirming that the AMDGPU ISA fragment (MFMA on CDNA3 / WMMA on CDNA5 + LDS + barriers + scoped atomics) is the natural next
 target for the same methodology.
 </p>
 
@@ -562,7 +562,7 @@ statements must be parameterized over VL to transfer across chips.
     <button class="ig-node" data-detail="s2arm">Arm SME<span class="ig-sub">streaming SVE</span></button>
   </div>
   <div id="s2nv" class="ig-detail"><b>NVIDIA PTX.</b> A stable <em>virtual</em> ISA with a documented weak-memory model (scoped operations, .relaxed/.acquire/.release/.sc semantics, fence.sc). Tensor-core ops (wgmma, tcgen05.mma, TMEM) are asynchronous and completion-tracked through commit groups — the source of the accumulation-order gap analyzed in <a href="#s5">Section 5</a>. SASS is undocumented per-architecture; PTX→SASS lowering is a trusted, unproved step.</div>
-  <div id="s2amd" class="ig-detail"><b>AMD CDNA.</b> CDNA&nbsp;3 (MI300X): wavefronts of 64, LDS as shared memory, V_MFMA matrix-FMA with explicit documented shapes accumulating into AGPRs. Unlike PTX's async wgmma/tcgen05, MFMA instructions are <em>synchronous vector instructions</em> — their semantics (including accumulation order within one instruction) are part of the documented ISA, making them easier to model. CDNA&nbsp;5 (MI455X) adds block-scaled FP8/FP6/FP4 formats and newer async copy paths.</div>
+  <div id="s2amd" class="ig-detail"><b>AMD CDNA.</b> CDNA&nbsp;3 (MI300X): wavefronts of 64, LDS as shared memory, V_MFMA matrix-FMA with explicit documented shapes accumulating into AGPRs. Unlike PTX's async wgmma/tcgen05, MFMA instructions are <em>synchronous vector instructions</em> — their semantics (including accumulation order within one instruction) are part of the documented ISA, making them easier to model. CDNA&nbsp;5 (MI455X) replaces MFMA with the WMMA family (<span class="mono">V_WMMA_*</span>, wave32-only) and adds block-scaled FP8/BF8, FP6/BF6, FP4 formats + Asynchronous Memory Load/Store paths.</div>
   <div id="s2syst" class="ig-detail"><b>TPU &amp; Trainium.</b> Systolic arrays replace the thread model with <em>engine streams</em>: independently sequenced data-path engines (e.g., Trainium's matrix/vector engines) coordinated by compiler-managed barriers and a network-on-chip. Verification shifts toward the compiler (XLA for TPU; NKI/Mojo-frontends for Trainium); the array itself is largely opaque at kernel level, so happens-before generalizes &ldquo;thread&rdquo; → &ldquo;engine stream&rdquo; rather than disappearing.</div>
   <div id="s2intel" class="ig-detail"><b>Intel vISA &amp; AMX.</b> vISA is Intel's documented <em>virtual</em> ISA for graphics hardware (instruction classes documented in the intel-graphics-compiler repo) — structurally the closest analogue to PTX among non-NVIDIA targets. Xeon AMX adds tile registers (TM0–TM7) with tile configuration, zeroing, load/store, and tile matrix-multiply-accumulate instructions (BF16 and INT8 datapaths); because AMX tile ops are single-threaded per core, the concurrency problem collapses to ordinary thread-level coherence.</div>
   <div id="s2arm" class="ig-detail"><b>Arm SME.</b> Streaming SVE mode: the ZA outer storage holds the matrix accumulator while SVCR controls streaming mode; outer-product instructions accumulate into ZA. Like AMX, SME's matrix extension is single-threaded per PE, so data exclusivity and coherence reduce to standard SMP concerns rather than warp-specialized races.</div>
@@ -1564,8 +1564,8 @@ the same kernels run on other hardware:
   MMA as a real-valued matmul (SentryWard, TxVerify) or bounds its error only via the documented formats
   (TensorLean&rsquo;s per-instruction round-off rules) cannot detect order-dependent numerical drift between, e.g.,
   Hopper <span class="mono">wgmma</span> and Blackwell <span class="mono">tcgen05</span>, nor between NVIDIA and an
-  AMD <span class="mono">V_MFMA</span> whose documented shapes imply a <em>different</em> fixed order. Where an ISA
-  documents the order (CDNA MFMA shapes; Trainium&rsquo;s systolic dataflow), the semantics is actually <em>more</em>
+  AMD <span class="mono">V_MFMA</span> (CDNA3) / <span class="mono">V_WMMA</span> (CDNA5) whose documented shapes imply a <em>different</em> fixed order. Where an ISA
+  documents the order (CDNA MFMA/WMMA shapes; Trainium&rsquo;s systolic dataflow), the semantics is actually <em>more</em>
   constrained than PTX&rsquo;s.</li>
   <li><b>The full weak memory model.</b> PTX has scoped release&ndash;acquire (CTA/cluster/device/system), proxy
   fences between thread and async-engine paths, and relaxed atomics. SentryWard explicitly does not model fences or
@@ -1599,7 +1599,7 @@ kinds of hardware&rdquo; &mdash; conflates two situations, and the distinction m
   <li><b>Other NVIDIA architectures:</b> SASS differs (Ampere vs. Hopper vs. Blackwell encodings, TMEM only on
   Blackwell), but the PTX contract is enforced across all of them, so PTX-level proofs transfer. The observed
   latent-bug count (9 of 66) shows the contract is sometimes <em>stricter in practice</em> than on paper.</li>
-  <li><b>Non-NVIDIA hardware:</b> there is no SASS to target at all. AMD runs AMDGPU ISA (MFMA/LDS/wave64),
+  <li><b>Non-NVIDIA hardware:</b> there is no SASS to target at all. AMD runs AMDGPU ISA (CDNA3: MFMA/LDS/wave64; CDNA5: WMMA/LDS/wave32),
   Trainium runs Neuron engine streams, TPU runs XLA-scheduled VEC/SCALAR/MXU streams, Intel GPUs run Xe hardware
   behind vISA, and AMX/SME are CPU extensions. The correct statement is therefore: <em>the PTX layer does not
   translate; the methodology does.</em> Each target has (or needs) its own stable virtual-ISA contract &mdash; vISA
@@ -1649,7 +1649,7 @@ Table 6.1 scores each target on these steps; the subsections discuss the interes
 <thead><tr><th>Target</th><th>R1 contract</th><th>R2 semantics</th><th>R3 concurrency model</th><th>R4 tensor spec</th><th>R5 numerics</th><th>Key obstacle</th></tr></thead>
 <tbody>
 <tr><td><b>AMD CDNA 3/5</b></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
-<td>No async-engine/proxy-fence layer; wave64 + MFMA synchronous semantics actually simplify the happens-before model; FP formats (FP8/FP6/FP4 block scaling on CDNA&nbsp;5) need new round-off rules</td></tr>
+<td>CDNA3: wave64 + MFMA synchronous semantics simplify the happens-before model; CDNA5: wave32 + WMMA + async vector memory load/store (&sect;10.8, ASYNCcnt) + Tensor DMA (TENSORcnt); FP formats (FP8/FP6/FP4 block scaling on CDNA5) need new round-off rules</td></tr>
 <tr><td><b>Intel GPU (vISA)</b></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
 <td>vISA is a documented virtual ISA (DPAS systolic, LSC/SVM, BARRIER/FENCE family); the vISA&rarr;Xe lowering is the un-contracted step, mirroring PTX&rarr;SASS</td></tr>
 <tr><td><b>AWS Trainium</b></td><td class="partial">&#9679;</td><td class="partial">&#9679;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="partial">&#9679;</td>
@@ -1669,8 +1669,8 @@ This is the closest transfer. The AMDGPU ISA is documented (the README&rsquo;s C
 references), the execution model is SIMT (wavefronts of 64), and the memory model is a Lustig-style scoped model
 analogous to PTX&rsquo;s. The happens-before machinery of TensorLean/SentryWard transfers with substitutions:
 <span class="mono">s_barrier</span> replaces <span class="mono">bar.sync</span>; wavefront-level collectives replace
-warp shuffles; <span class="mono">V_MFMA</span> replaces <span class="mono">mma</span>. Two simplifications and one
-gap: MFMA is synchronous (no commit&ndash;wait groups to model), LDS bank behavior is documented rather than
+warp shuffles; <span class="mono">V_MFMA</span> (CDNA3) / <span class="mono">V_WMMA</span> (CDNA5) replaces <span class="mono">mma</span>. Two simplifications and one
+gap: MFMA/WMMA are synchronous (no commit&ndash;wait groups to model; CDNA5 adds ASYNCcnt/TENSORcnt wait counters), LDS bank behavior is documented rather than
 reverse-engineered; but CDNA&nbsp;3 lacks a TMA equivalent, so data-movement proofs must model buffer-gather loads
 explicitly, and CDNA&nbsp;5&rsquo;s block-scaled FP8/FP6/FP4 formats require new per-instruction round-off rules in
 the tolerance layer. The TensorLean authors themselves list AMD as future work (&sect;8), and the TxVerify core+
@@ -1735,7 +1735,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
     <button class="ig-node" data-detail="s6arm">Arm SME<span class="ig-sub">concurrency collapses</span></button>
     <button class="ig-node" data-detail="s6recipe">The transfer recipe R1–R6<span class="ig-sub">applies to any target</span></button>
   </div>
-  <div id="s6amd" class="ig-detail"><b>AMD CDNA.</b> The natural next target: the AMDGPU ISA fragment (MFMA + LDS + barriers + scoped atomics) maps onto the same happens-before machinery, and CDNA's <em>synchronous</em> MFMA instructions actually make accumulation order <em>easier</em> to model than PTX's async wgmma/tcgen05. TensorLean itself lists AMD extension as future work (§8). AgentKernelArena (AMD) shows the ecosystem direction: HIP-to-HIP and Triton-to-Triton benchmarking on MI300X.</div>
+  <div id="s6amd" class="ig-detail"><b>AMD CDNA.</b> The natural next target: the AMDGPU ISA fragment (MFMA on CDNA3 / WMMA on CDNA5 + LDS + barriers + scoped atomics) maps onto the same happens-before machinery, and CDNA's <em>synchronous</em> MFMA instructions actually make accumulation order <em>easier</em> to model than PTX's async wgmma/tcgen05. TensorLean itself lists AMD extension as future work (§8). AgentKernelArena (AMD) shows the ecosystem direction: HIP-to-HIP and Triton-to-Triton benchmarking on MI300X.</div>
   <div id="s6syst" class="ig-detail"><b>TPU &amp; Trainium.</b> The &ldquo;thread&rdquo; role generalizes to an <em>engine instruction stream</em>: independently sequenced data-path engines with compiler-managed barriers. Happens-before transfers unchanged (it never mentioned threads); the work is in identifying which synchronizations the compiler guarantees versus which the kernel author must provide. On TPU, verification largely shifts up into the compiler (XLA); on Trainium, the NKI layer keeps a kernel-visible contract.</div>
   <div id="s6intel" class="ig-detail"><b>Intel vISA / AMX.</b> vISA is a documented virtual ISA — structurally the closest non-NVIDIA analogue to PTX, so Layer 1 transfers with modest re-instantiation. AMX tile ops are single-threaded per core: the concurrency problem collapses to ordinary thread-level coherence, removing the warp-specialization class of bugs entirely while leaving the numerical (L4) obligations intact.</div>
   <div id="s6arm" class="ig-detail"><b>Arm SME.</b> Same collapse as AMX: streaming-SVE outer products accumulate into ZA under SVCR control, single-threaded per PE. Data exclusivity becomes an SMP coherence question; the tensor-spec layer (L3) and numerical layer (L4) transfer unchanged.</div>
@@ -1746,7 +1746,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
   <ul>
     <li>Cross-hardware applicability is real but conditional: the method transfers to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order — and to targets with <em>no</em> threads at all (AMX/SME), where the concurrency layer simplifies rather than transfers.</li>
     <li>The happens-before model is the most portable component: &ldquo;thread&rdquo; generalizes to an engine instruction stream (Trainium MME/SGEMM/VME) with no change to the mathematics.</li>
-    <li>AMD CDNA is the closest port (synchronous MFMA semantics are <em>easier</em> to model than PTX's async tensor ops); TPU shifts verification into the compiler; Intel/Arm CPU matrix extensions collapse the concurrency problem to SMP coherence.</li>
+    <li>AMD CDNA is the closest port (synchronous MFMA/WMMA semantics are <em>easier</em> to model than PTX's async tensor ops); TPU shifts verification into the compiler; Intel/Arm CPU matrix extensions collapse the concurrency problem to SMP coherence.</li>
   </ul>
 </div>
 <h2 id="s7">7. Where the methods may be applicable, and where they may not translate</h2>
@@ -1759,11 +1759,11 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
   every target, because matrix multiplication, softmax, and reduction mean the same thing on a GPU, a TPU, or a CPU
   matrix extension.</li>
   <li><b>Race-freedom and happens-before reasoning</b> transfer to any target with a scoped memory model and
-  explicit synchronization: AMD CDNA (wave64 + <span class="mono">s_barrier</span> + scoped atomics), Intel GPUs
+  explicit synchronization: AMD CDNA (CDNA3: wave64 + <span class="mono">s_barrier</span> + scoped atomics; CDNA5: wave32 + WMMA + <span class="mono">s_barrier</span> + scoped atomics), Intel GPUs
   (vISA barriers/fences), and even multi-threaded CPU code (AMX/SME across cores, via the Arm/x86 weak models that
   are already formalized).</li>
   <li><b>GEMM semantics proofs</b> are <em>easiest</em> where the ISA documents the accumulation order &mdash; CDNA
-  MFMA shapes, AMX TMUL, SME <span class="mono">FMOPA</span>, and systolic meshes with fixed dataflow &mdash; because
+  CDNA MFMA/WMMA shapes, AMX TMUL, SME <span class="mono">FMOPA</span>, and systolic meshes with fixed dataflow &mdash; because
   the round-off analysis has a single, known summation order, unlike PTX&rsquo;s underspecified tensor-core order.</li>
   <li><b>Data-exclusivity discipline</b> is hardware-enforced on Trainium (PSUM accumulation is TensorE-only; engine
   port contention is serialized by the compiler), which <em>reduces</em> the proof obligation relative to PTX, where
@@ -1832,9 +1832,9 @@ provided statements are parameterized over SME&rsquo;s scalable VL.
 <tr>
 <td>3</td>
 <td><b>AMD CDNA 3 / 5</b></td>
-<td>No formally analyzed weak-memory model equivalent to PTX's (Lustig et al.); scoped atomics + global semaphore barriers; wavefront-64 semantics; CDNA&nbsp;5 block-scaled FP4/FP6/FP8 formats and newer async copy paths</td>
+<td>No formally analyzed weak-memory model equivalent to PTX's (Lustig et al.); scoped atomics + s_barrier barriers; CDNA3 wave64 / CDNA5 wave32 semantics; CDNA5 block-scaled FP4/FP6/FP8 formats and async copy paths</td>
 <td><span class="partial">3 / 5</span></td>
-<td>MFMA instructions are <em>synchronous</em> with documented shapes — accumulation order is part of the ISA contract, making them <em>easier</em> to model than PTX's async wgmma/tcgen05; TensorLean lists AMD as future work (§8)</td>
+<td>CDNA3 MFMA / CDNA5 WMMA instructions are documented-shape matrix ops — accumulation order is part of the ISA contract, making them <em>easier</em> to model than PTX's async wgmma/tcgen05; CDNA5 adds ASYNCcnt/TENSORcnt wait counters; TensorLean lists AMD as future work (§8)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -2514,9 +2514,9 @@ cross-hardware proof must re-derive its assumptions rather than inherit them.
 <p class="refmeta"><strong>Title:</strong> AMD Instinct CDNA5 Instruction Set Architecture (PDF) · <strong>Authors:</strong> AMD · <strong>Institution:</strong> AMD · <strong>Link:</strong> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf">AMD CDNA5 ISA (PDF)</a> · <strong>Type:</strong> ISA document</p>
 <ul class="refbullets">
 <li>Authoritative source for the CDNA&nbsp;5 (MI455X-generation) instruction encodings; the README lists it as a primary ISA reference.</li>
-<li>Extends the V_MFMA matrix-FMA family with block-scaled FP8/FP6/FP4 formats alongside the CDNA&nbsp;3 documented-shape matrix instructions.</li>
-<li>Adds newer asynchronous copy paths to the buffer load/store data-movement family; wavefront-64 execution and LDS/AGPR hierarchy inherited from CDNA&nbsp;3.</li>
-<li>Synchronization and exclusivity via global semaphores, barriers, and scoped atomics — the fragment a TensorLean-style formalization would mechanize for AMD.</li>
+<li>Defines the WMMA (Wave Matrix Multiply Accumulate) family — <span class="mono">V_WMMA_*</span> (16x16 tiles, K=4/32/64/128; sparse <span class="mono">V_SWMMAC_*</span>); the doc contains no MFMA instructions; wave32-only execution; block-scaled FP8/BF8, FP6/BF6, FP4 with 8-bit scale factors (E8M0/E5M3/E4M3, block 16/32).</li>
+<li>Adds Asynchronous Memory Load/Store (&sect;10.8) with ASYNCcnt/TENSORcnt counters + Tensor DMA descriptors (&sect;10.11.4); wave32-only execution (the doc states the device supports only wave32; wave64 appears only in generic pseudocode/STATUS fields).</li>
+<li>Synchronization and exclusivity via <span class="mono">s_barrier</span> workgroup barriers, scoped atomics (WGP$/L2$/DEV/SYS scopes), and cache-scope controls — the fragment a TensorLean-style formalization would mechanize for AMD.</li>
 <li>The TensorLean paper itself lists extending to other GPU architectures (such as AMD) as future work (§8); this document is the contract such a port would be written against.</li>
 </ul>
 <p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); the instruction encoding tables and the matrix-instruction shape tables are the diagrams of interest. See <a href="../references/cdna5-isa.html">references/cdna5-isa.html</a> and <a href="../notes/cdna5-isa.html">notes/cdna5-isa.html</a>.</p>
