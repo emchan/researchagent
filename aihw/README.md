@@ -3067,6 +3067,25 @@ agentic-ecosystem; `check` current version + event + formula + scope + accuracy 
   `numactl`, `hwloc`, `mbind`, `set_mempolicy`, `migrate_pages`, `move_pages`,
   `numa_balancing`, first-touch, interleave, local / preferred / bind, page migration;
   **hwaccel** memory + NUMA findings; **tensorverify** memory ordering + coherence.
+- **Linux HMM internals (secondary reference)** —
+  <https://kernel-internals.org/mm/hmm/>; community explanation of heterogeneous memory
+  management: shared CPU/GPU virtual address space, `ZONE_DEVICE` + `struct page` for
+  device memory (`MEMORY_DEVICE_PRIVATE`, `MEMORY_DEVICE_COHERENT`, `MEMORY_DEVICE_FS_DAX`,
+  `MEMORY_DEVICE_PCI_P2PDMA`), `devm_memremap_pages()`, `mmu_interval_notifier` (Linux 5.5+,
+  sole API after `hmm_mirror` removal in 5.10), `hmm_range_fault()`, `migrate_vma_*`
+  device-private migration and SVM in CUDA/ROCm; use kernel.org `mm/hmm.rst` + `mm/hmm.c`
+  as the authoritative source and treat this page as explanatory, not normative.
+- **AMD ROCm HIP unified memory management** —
+  <https://rocm.docs.amd.com/projects/HIP/en/docs-6.3.0/how-to/hip_runtime_api/memory_management/unified_memory.html>
+  (HIP 6.3.42131 docs; `docs-6.3.0`, check latest version); single address space across
+  CPU + GPUs; hardware on-demand page migration vs. driver-managed pre-kernel migration;
+  allocator support by architecture (`hipMallocManaged()` / `__managed__` on Vega onward;
+  `new` / `malloc()` from CDNA2 with `XNACK=1` + Linux HMM support); ROCm-vs-CUDA
+  allocation behaviour tables; `hipDeviceAttributeManagedMemory`,
+  `hipDeviceAttributePageableMemoryAccess`, `hipDeviceAttributeConcurrentManagedAccess`;
+  `hipMemPrefetchAsync` (incl. `hipCpuDeviceId`), `hipMemAdvise`, `hipMemRangeGetAttribute`,
+  `hipStreamAttachMemAsync`; pinned-memory zero-copy; sparse-access benefit vs. migration
+  overhead; cross-check with `tensorverify` coherence + `hwaccel` memory findings.
 - **CPU + accelerator vendor address-translation guides.** Intel SDM paging + cache +
   NUMA + memory ordering; Intel optimization manual huge pages + TLB; AMD processor
   programming + memory + NUMA; Arm memory model + `mmap` + granules; Apple Silicon
@@ -3197,6 +3216,27 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf>;
   `tensorverify/` also lists this under CDNA5 ISA.
 - **AMD CDNA architecture page** — <https://www.amd.com/en/technologies/cdna.html>.
+- **CDNA5 architecture whitepaper** —
+  <https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf>;
+  check current revision and whether it supersedes the older Instinct-hosted CDNA whitepapers.
+- **GPUOpen: AMD GPU architecture programming documentation** —
+  <https://gpuopen.com/amd-gpu-architecture-programming-documentation/>;
+  canonical index for public PDF ISAs: RDNA 1 / 2 / 3 / 3.5 / 4, CDNA 1 / 2 / 3 / 4 / 5,
+  Vega / GCN 3, plus the RDNA 3 MES (micro engine scheduler) firmware overview;
+  check revision + hardware target; `tensorverify/` is the canonical ISA-verification layer.
+- **GPUOpen: AMD machine-readable GPU ISA documentation** —
+  <https://gpuopen.com/machine-readable-isa/>;
+  XML ISA specifications (instructions, encodings, operands, data formats, descriptions)
+  for CDNA 1–5, RDNA 1–4 and RDNA 3.5; `amdgpu_isa_cdna5.xml` + schema v1.2.0
+  (CDNA5 only, updated 2026-08); C++ `IsaDecoder` API + `explorer::Spec`, ZIP spec
+  download and GitHub `GPUOpen-Tools/isa_spec_manager` schema; prefer these XML specs
+  over community Markdown conversions when decoding/verifying instructions.
+- **RDNA 3.5 ISA reference guide announcement (GPUOpen news)** —
+  <https://gpuopen.com/news/amd-rdna-3-5-isa/>; originally posted 2024-09-16;
+  links the RDNA 3.5 ISA reference guide PDF
+  <https://www.amd.com/content/dam/amd/en/documents/radeon-tech-docs/instruction-set-architectures/rdna35_instruction_set_architecture.pdf>
+  (3.2 MB); covers shader-core execution model, wave modes, memory hierarchy and
+  instruction encodings.
 - **AMD RDNA / CDNA / GCN ISA docs**; Radeon vs. Instinct distinctions; `gfx942`, `gfx950`,
   `gfx1200`, `gfx1201`, `gfx90a`, `gfx908`, `gfx1030`, `gfx1100` target names; verify target
   names against ROCm.
@@ -3227,13 +3267,44 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   MI300A CPU + GPU APU; MI300A memory subsystem; MI300X partitioning; `NPS1`, `NPS4`;
   XCD partition; memory partition; compute partition; `amd-smi` topology.
 - **MI350 / MI355 / MI450 series docs**; CDNA4; HBM3E; packaging; cooling; rack design.
-- **AMD Helios** reference rack; MI455X planning in `agentic-ecosystem/`; verify whether
-  hardware docs are public, vendor-shared, or `unverified`.
+- **MI400-series AI/HPC split + UALink (secondary reporting)** —
+  <https://www.tomshardware.com/pc-components/gpus/amd-to-split-flagship-ai-gpus-into-specialized-lineups-for-for-ai-and-hpc-add-ualink-instinct-mi400-series-models-takes-a-different-path>
+  (Tom's Hardware, 2025-05-15, citing SemiAnalysis); reports MI450X tailored for low-precision
+  AI (FP4 / FP8 / BF16) and MI430X for high-precision HPC (FP32 / FP64) from subsets of the
+  CDNA Next architecture, plus UALink for scale-up; `reported`, not a vendor specification —
+  verify model names, ISA and shipping status against AMD docs.
+- **AMD Helios** reference rack — <https://www.amd.com/en/products/rackscale-solutions/helios.html>;
+  MI455X planning in `agentic-ecosystem/`; verify whether hardware docs are public,
+  vendor-shared, or `unverified`.
 - **AMD Infinity Fabric**; Infinity Cache; XGMI; AMD 3D V-Cache; chiplets; Zen chiplets;
   EPYC NUMA; EPYC DDR5; AMD CPU + GPU; Grace-style coherent CPU-GPU alternatives.
+- **AMD EPYC 9006 ("Venice") / Zen 6 + Zen 6c whitepaper coverage (secondary)** —
+  <https://www.pcgameshardware.de/CPU-CPU-154106/Specials/Zen-6-Zen-6c-Epyc-Venice-Whitepaper-DDR6-Infinity-Fabric-Ethernet-1562186/>
+  (English-translated article, 2026-12-09); summarizes AMD's 34-page Epyc 9006 whitepaper
+  <https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/amd-epyc-9006-server-cpus-architectural-leadership.pdf>:
+  Zen 6 "Morpheus" (up to 96 cores) + Zen 6c "Monarch" (up to 256 cores) on TSMC N2 CCDs,
+  identical ISA, AVX-512 + `AVX512_BMM`, DDR5-8000 / MRDIMM-12800, CXL 3.1, MEXT DRAM-to-flash
+  tiering, SEV-SNP / SEV-TIO, UBPS / UPP / FAST power management, and Infinity Fabric over
+  Ethernet (IFoE) as a future rack/pod fabric; DDR6 and IFoE are statements of intent without
+  a date — prefer the AMD PDF for claims and tag secondary reporting `reported`.
 - **AMD ROCm communication**; RCCL; ROCm RDMA; `rocSHMEM`; AMD communication libraries;
   MPI; UCC; libfabric; UCX; `RDMAV_FORK_SAFE`; GPU Direct RDMA on AMD; `hipMalloc`;
   `hipHostMalloc`; `hipMallocManaged`; `hipMemAdvise`; `hipMemPool`; `hipExtMalloc`.
+- **RCCL documentation** — <https://rocm.docs.amd.com/projects/rccl/en/latest/>;
+  ROCm Communication Collectives Library (RCCL 2.32.3 docs at time of check), multi-GPU /
+  multi-node collectives optimized for AMD GPUs over PCIe + xGMI; install + build from source
+  (`ROCm/rocm-systems` `projects/rccl`); device API + GIN, RMA / GIN / tuner / environment /
+  Inspector plugins, NCCL Net plugin, fault tolerance, network telemetry, API reference,
+  precision support + environment variables; check version + topology claims; `hwaccel/docs/collectives.md`
+  is the canonical kernel-level collection.
+- **Data movement on AMD multi-GPU systems (research evidence)** —
+  <https://arxiv.org/html/2410.00801v1> — Schieffer et al., *Understanding Data Movement in
+  AMD Multi-GPU Systems with Infinity Fabric* (arXiv:2410.00801v1, 2024-10-01); measured
+  4x MI250X / 8 GCD node: Infinity Fabric/xGMI tiered links, HIP allocation strategies
+  (`hipHostMalloc`, `hipMallocManaged`, XNACK), `hipMemcpyPeer` limited by SDMA engines
+  (`HSA_ENABLE_PEER_SDMA`, `HSA_ENABLE_SDMA`), direct zero-copy kernel access, GPU-aware MPI
+  vs. RCCL collectives; ROCm 5.7.0 / RCCL 2.17.1; benchmarks at
+  <https://github.com/KTH-ScaLab/multi-gpu-comm>; single study, verify against current ROCm.
 - **AMD Pensando** — <https://www.amd.com/en/products/network-interface-cards/pensando.html>;
   **Pollara 400 AI NIC**; **Pollara 400 complete guide** —
   <https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/other/pensando-pollara-400-complete-guide.pdf>;
@@ -3242,6 +3313,10 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   AI NIC personas; VF creation; congestion; selective retransmission; path-aware congestion
   avoidance; software + hardware programmability; P4; Pensando DSC; DPU; OCP form factor;
   scale-out AI NIC + front-end host NIC; Hot Chips Pollara slides.
+- **AMD AI networking direction and strategy (article PDF)** —
+  <https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/article/amd-ai-networking-direction-and-strategy.pdf>;
+  vendor strategy article under Pensando technical docs; check revision + claims against
+  product documentation, not as a hardware specification.
 
 ### Intel
 
