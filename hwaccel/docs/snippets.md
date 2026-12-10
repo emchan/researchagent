@@ -1,3 +1,4 @@
+{% raw %}
 # Snippets
 
 **AI-generated — may have errors.** Source-grounded, annotated snippet atlas for the `hwaccel` subproject, produced 2026-12-08/09 from the 33+ repositories cloned under `git-repos/` (also reachable as `hwaccel/git-repos/`). Every code block below was extracted verbatim from a working tree at the commit named in its provenance line; line ranges are 1-based inclusive. Excerpts shortened from the original file are marked `abridged`; nothing is reconstructed. Claims are tagged `verified` (read in source at the named commit), `reported` (upstream comment/doc says so), `inferred` (reasoned from source structure), `unverified`, `not-checked`, or `no-snippet-found`. Canonical cross-references: [`kernels.md`](kernels.md) (kernel-family × backend master table), [`findings.md`](findings.md) (686 optimization/bug findings), [`collectives.md`](collectives.md), [`drivers.md`](drivers.md), [`academy.md`](academy.md), and the `tensorverify` / sibling projects. This document does not duplicate those canonical tables; it adds per-snippet mechanism + annotation.
@@ -6498,3 +6499,4 @@ Legend: **S** = source-present snippet excerpted in this atlas (section ref); **
 6. **Cross-backend numeric equivalence:** RoPE/softmax/attention online-softmax semantics are claimed equivalent across backends by structure, but no measured numeric-tolerance comparison is presented (would require running the kernels; out of scope for a source atlas).
 7. **Fusion correctness-vs-unfused:** `not-checked` for all vendor/compiler/graph fusion (emitted kernels not in source); source fusion (FUSE-1..5,8,9) has source-visible bodies but no test/benchmark was run here.
 8. **Performance:** no speedup, occupancy, or bandwidth claim is made anywhere; all such claims would require measured evidence (none presented).
+{% endraw %}

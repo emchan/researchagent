@@ -143,6 +143,10 @@ def md_to_html(text, base=DOCS, reserved=None):
     `reserved` seeds the heading-id set so document headings never shadow tab anchors.
     """
     out, i, lines = [], 0, text.split("\n")
+    # Jekyll/GitHub Pages parses *.md through Liquid; docs/snippets.md is wrapped in
+    # {% raw %}...{% endraw %} so PTX operands like "{%0,%1,%2,%3}" are not parsed as tags.
+    # Drop those marker lines when embedding the same source into index.html.
+    lines = [ln for ln in lines if ln.strip() not in ("{% raw %}", "{% endraw %}")]
     seen_ids = reserved if reserved is not None else set()
     while i < len(lines):
         ln = lines[i]
@@ -1045,6 +1049,10 @@ __PANELS__
     for mp in md_paths:
         base = os.path.basename(mp)
         if base.startswith("."):
+            continue
+        # docs/static-analysis.md is a 25 MB aggregate whose styled mirror (32 MB) is deliberately
+        # not tracked (user decision, commit 41406af); skip it to avoid recreating the blob.
+        if base == "static-analysis.md":
             continue
         html_text = number_figures(md_to_html(open(mp, errors="replace").read()))
         mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")

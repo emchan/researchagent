@@ -12,3 +12,6 @@ session-*.json
 
 # environment-specific clone symlink (points outside the repo)
 hwaccel/git-repos
+
+# deliberately untracked: 32 MB rendered mirror of docs/static-analysis.md (user decision)
+hwaccel/docs/static-analysis.html

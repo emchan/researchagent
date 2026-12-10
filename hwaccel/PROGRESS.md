@@ -76,3 +76,14 @@ data remains available via static-analysis/<PROJECT>/index.html (sortable/filter
 findings.csv/json, findings.db, and the docs/static-analysis.md source. Per-project page
 footers now link the aggregate as ../static.html (generator fixed + all 31 pages regenerated).
 The blob remains in git history (8ec8f55); HEAD no longer carries it.
+
+## 2026-12-10 — GitHub Pages Liquid error fixed in docs/snippets.md
+
+Pages build failed: `Liquid syntax error (line 5161): Tag '{%' was not properly terminated` — the
+NCCL LL snippet contains inline PTX operand syntax `"ld.volatile.global.v4.u32 {%0,%1,%2,%3}, [%4];"`,
+and Jekyll (jekyll-optional-front-matter) runs every `docs/*.md` through Liquid. Fix: wrapped the
+whole atlas in `{% raw %}` / `{% endraw %}` (docs/snippets.md), the only Liquid-tag split in any md
+in the repo. `make_findings_html.py` now strips those two marker lines when embedding the same
+source into index.html (so the Snippets tab is unchanged), and its docs/*.md→html mirror loop skips
+`static-analysis.md` (previously recreated the 32 MB `docs/static-analysis.html` that was
+deliberately deleted; now also gitignored).
