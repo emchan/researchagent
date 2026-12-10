@@ -198,3 +198,22 @@ Tags: `verified` (primary checked) / `reported` (vendor/press claim) / `guess` /
 - [ ] Groq acquisition primary source.
 - [ ] ERCOT/PJM figures primary (ERCOT market stats, PJM press).
 - [ ] Fable model family attribution conflict across aggregators.
+
+## 2026-12-10 — source added: Odyssey world-model inference on EC2 P6-B200 (AWS ML blog)
+
+Added to README Source watchlist (Frontier labs + influential companies): Odyssey
+(`https://odyssey.systems/`) and the 2026-12-08 AWS ML blog post
+`https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/`
+(Fabian Güra, Jeff Hawke, Pierre Lienhart, Saubia Khan; accessed 2026-12-10). Key claims
+(tag `reported`, vendor/customer blog): Odyssey-2 Max needs 6x FLOPs/step vs Odyssey-2 Pro;
+H100 served Pro at the real-time SLA but Max hit only 6.3 FPS vs a 16 FPS target; B200
+spec headroom is 2.3x dense half-precision vs H100; lift-and-shift to P6-B200 gave 10.0 FPS
+(1.6x); GPU idle 18% (up to 70% on the lighter Pro model) because B200 kernels finish faster
+than launch overhead can hide; CUDA Graphs via Torch Compile reduce-overhead cut idle to 0.4%;
+SGLang Diffusion fused AdaLN kernels; FA4 > cuDNN SM100 attention by 3.8% only on CUDA 13.0 /
+PyTorch 2.10.0 (≈17% slower on 12.9); regional compilation: full-loop 466 s, full model 191 s,
+DiT-block 24 s with identical runtime; post-Phase-1 GEMMs were 47% of kernel time, motivating
+MXFP8 (Phase 2, per post). Perfetto same-stream slice overlap suspected Kineto/CUPTI timestamp
+artifact (their custom sweep-line script). Trend relevance: real-time world-model inference
+SLAs, Blackwell serving economics, lift-and-shift underperformance, dependency-version
+sensitivity. No findings-db rows (disruptive tracks facts in this log + HTML report).

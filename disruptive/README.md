@@ -72,6 +72,16 @@ Known starting points, verify current paths:
   **Fireworks**, **GroqCloud**, **OpenRouter**, **Perplexity**, **Cursor**, **Cognition**,
   **Replit**, **GitHub**, **Vercel**, **Cloudflare**, **Linux Foundation**, **RISC-V**,
   and any additional companies named in sibling researchagent projects.
+- **Odyssey (world models):** `https://odyssey.systems/`; company news + engineering blog
+  (e.g. AWS ML blog, 2026-12-08, "Odyssey's path to real-time world model inference on Amazon
+  EC2 P6-B200" — `https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/`):
+  Odyssey-2 Max world model on NVIDIA B200 (EC2 P6-B200) — lift-and-shift captured only 1.6x of
+  the theoretical 2.3x B200-vs-H100 speedup (6.3 → 10.0 FPS vs a 16 FPS target); CUDA Graphs via
+  Torch Compile "reduce-overhead" cut GPU idle 18% → 0.4%; fused AdaLN kernels from SGLang
+  Diffusion; FlashAttention-4 beat cuDNN SM100 attention by 3.8% only under CUDA 13.0 / PyTorch
+  2.10.0 (dependency versions matter); regional compilation cut compile time 19.4x with no
+  runtime penalty; Phase 2 moved GEMMs to MXFP8. Track as company-news trend evidence for
+  real-time world-model inference + Blackwell serving economics (`reported` until primary check).
 - **Organizations + repositories mentioned in other repositories.** Harvest named labs,
   companies, vendors, authors, foundries, suppliers, customers, frameworks, kernels, models,
   tools, accelerators, memories, interconnects, clouds, benchmarks, and source links from:
