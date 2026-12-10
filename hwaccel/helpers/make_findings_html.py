@@ -611,6 +611,169 @@ compute framework, then the device driver and finally the AI accelerator. Hover 
 """
 
 # ---------------------------------------------------------------------------
+# Dispatch-path swimlane infographic (hwaccel README step 16).
+#
+# A real sequence/swimlane diagram (SVG lanes + arrows), not cards: one row per
+# layer (framework → library → runtime → submission/doorbell → driver → hardware
+# → completion → interrupt → wake-up), nodes per stage, arrows between
+# consecutive stages. Per-operation and per-backend toggles re-render the chain;
+# hover shows the source citation; click jumps to the traced section in the
+# Dispatch path tab. Evidence status per node: source-backed / binary only /
+# closed firmware / inferred / not checked.
+# ---------------------------------------------------------------------------
+DISPATCH_SWIMLANE = """
+<div class="dsw" id="dsw">
+<style>
+.dsw{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;overflow:hidden}
+.dsw h2{margin:2px 0 6px;color:var(--blue)}
+.dsw-sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.dsw-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.dsw-ctl .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.dsw-ctl button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid #b9c6d4;background:#fff;color:var(--fg);cursor:pointer}
+.dsw-ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.dsw-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fbfdff}
+.dsw svg{display:block}
+.dsw-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px}
+.dsw-legend .chip{display:inline-flex;align-items:center;gap:5px}
+.dsw-legend .sw{width:11px;height:11px;border-radius:3px;border:2px solid}
+.dsw-tip{position:fixed;z-index:99;max-width:460px;background:#0f172a;color:#fff;padding:9px 11px;border-radius:7px;font-size:12px;line-height:1.4;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+.dsw-tip b{color:#9ecbff}
+</style>
+<h2>Dispatch swimlane — framework → library → runtime → driver → hardware → completion → interrupt → wake-up</h2>
+<p class="dsw-sub">One row per layer; arrows follow one operator dispatch. Toggle the operation and the
+backend: node colour is the evidence status, hover for the source citation, click to jump to the traced
+section in the <a href="#dispatch">Dispatch path</a> tab. Stages marked <i>not checked</i> were not traced
+in this environment and are left open rather than filled in.</p>
+<div class="dsw-ctl" id="dsw-op"><span class="lbl">Operation</span></div>
+<div class="dsw-ctl" id="dsw-be"><span class="lbl">Backend</span></div>
+<div class="dsw-scroll" id="dsw-box"></div>
+<div class="dsw-legend" id="dsw-legend"></div>
+</div>
+<div class="dsw-tip" id="dsw-tip"></div>
+<script>
+(function(){
+ var LANES=["Framework","Library","Runtime API","Submission / doorbell","Driver (KMD)","Hardware / firmware","Completion","Interrupt","Wake-up / return"];
+ // stage id -> [lane, title, detail, status, src, sec]
+ var S={
+  fw_gemm:[0,"aten::mm / aten::addmm","TORCH_IMPL_FUNC(addmm_out_cuda) → addmm_out_cuda_impl → CUDABlas heuristic → library call","source","pytorch d2bf5f9 · aten/src/ATen/native/cuda/Blas.cpp:913,556; CUDABlas.cpp:617","1.1"],
+  fw_attn:[0,"aten::scaled_dot_product_attention","select_sdp_backend → flash / mem-efficient / cuDNN / math backends","source","pytorch · sdp_utils.cpp:1378; attention.cu:908,942","1.2"],
+  fw_conv:[0,"aten::convolution","ConvBackend selection: cudnn vs miopen predicate","source","pytorch · Convolution.cpp:485,1671","1.2"],
+  fw_elem:[0,"ATen native elementwise kernel","direct kernel launch, no library layer (ApplyGridUtils grid helpers)","source","pytorch · aten/src/ATen/native/cuda/ApplyGridUtils.cuh","5.4"],
+  lib_cublas:[1,"cuBLAS / cuBLASLt","cublasGemmEx / cublasLtMatmul after cublasLtMatmulAlgoGetHeuristic","binary","NVIDIA binary; call sites pytorch CUDABlas.cpp:1260,651,743","2"],
+  lib_fmha:[1,"CUTLASS FMHA / cuDNN SDPA","run_mha_fwd template dispatch; cuDNN frontend graph for SDPA","binary","call sites pytorch flash_attn/flash_api.cpp:292; cudnn/MHA.cpp","2"],
+  lib_cudnn:[1,"cuDNN frontend conv","cudnnBackendExecute; plan cache + heuristic","binary","pytorch Conv_v8.cpp:423,448","2"],
+  lib_elem:[1,"none — direct ATen kernel","elementwise / norm / softmax launch hand-written ATen kernels","source","pytorch · aten/src/ATen/native/cuda/","5.4"],
+  lib_hipblaslt:[1,"hipBLASLt → rocBLASLt → Tensile/CK","hipblasLtMatmul; Tensile logic tables; CK instances","source","hipBLASLt 3a609b0 hipblaslt.cpp:444; rocBLAS defce20 library/src/blas3/","2"],
+  lib_ckfmha:[1,"CK FMHA / AOTriton","mha_fwd_ck (CK) or AOTriton flash (gfx90a/gfx942/gfx1100)","source","pytorch attention.cu:118-138,1785; transformers/hip/flash_attn/ck/mha_fwd_ck.hip; CK dispatcher/codegen/fmha/","2"],
+  lib_miopen:[1,"MIOpen solver → CK/invoker","miopenConvolutionForward; GetSolutions; invokers","source","pytorch native/miopen/Conv_miopen.cpp:914; MIOpen 0697717 src/convolution.cpp:426","2"],
+  lib_onednn:[1,"oneDNN / SYCL library path","not traced in this environment","unchecked","—","2"],
+  rt_cuda:[2,"cudaLaunchKernel / cuLaunchKernel","user-mode ring: GPFIFO put token + USERD write (policy lives in the closed user-mode driver)","binary","NVIDIA libcuda.so (no source)","3.1"],
+  rt_hip:[2,"hipModuleLaunchKernel → HSA AQL","ihipLaunchKernel → ihipModuleLaunchKernel → ihipLaunchKernelCommand → enqueue; AQL packet header/fence scopes; grid/workgroup sizes","source","ROCm/clr 1eb9a9b hip_module.cpp:504,415,354; palkernel.cpp:353-378","3.2"],
+  rt_lz:[2,"ze_command_list_append_launch_kernel","Level Zero command-list append","source","compute-runtime 820495d level_zero/api/core/ze_cmdlist_api_entrypoints.cpp","3.3"],
+  sub_nv:[3,"GPFIFO / USERD user-space ring","user-mode driver writes put token; KMD maps the page (nvidia_mmap); RM control GPFIFO_SCHEDULE 0xa06f0103 schedules the channel","binary","user-mode write binary only; KMD side open-gpu-kernel-modules f691356 nv.c:269,2649,3005; ctrla06fgpfifo.h:66; kernel_channel.c:3138","3.1"],
+  sub_amd:[3,"AQL ring + doorbell store","_mm_sfence(); *(hardware_doorbell_ptr) = value; release-ordered write index; doorbell pages assigned per process","source","ROCR-Runtime ba56a24 amd_aql_queue.cpp:474,463; linux kfd_doorbell.c:31-40","3.2"],
+  sub_lz:[3,"ze_command_queue_execute_command_lists","executeCommandLists → NEO submission (deeper path not checked)","source","compute-runtime ze_cmdqueue_api_entrypoints.cpp:35","3.3"],
+  drv_nv:[4,"RM ioctl: nvidia_ioctl → rm_ioctl","channel/GPFIFO creation, USERD client-allocated, control-command dispatch","source","open-gpu-kernel-modules kernel-open/nvidia/nv.c:2649,3005; src/nvidia/src/kernel/gpu/fifo/kernel_channel.c:2284-2323","3.1"],
+  drv_amd:[4,"AMDKFD ioctls → KFD DQM","AMDKFD_IOC_CREATE_QUEUE/UPDATE/DESTROY; kfd_ioctl_create_queue; MQD/HQD programming","source","ROCR-Runtime libhsakmt/src/queues.c:712; linux 15e8f96 amdkfd/kfd_chardev.c:381,3507; kfd_device_queue_manager_v9.c:47","3.2"],
+  drv_lz:[4,"NEO / DRM kernel ioctls","not checked in this environment","unchecked","—","3.3"],
+  hw_nv:[5,"host engine / GSP","GSP firmware closed; GSP-RPC message queue visible in KMD source","closed","open-gpu-kernel-modules src/nvidia/src/kernel/gpu/gsp/","4.1"],
+  hw_amd:[5,"MEC firmware","consumes AQL packet rings; firmware closed — KMD only programs queue descriptors","closed","linux kfd_device_queue_manager_v9.c:47","4.1"],
+  hw_lz:[5,"GPU compute engines","not checked","unchecked","—","4.1"],
+  cmp_nv:[6,"device semaphore / timestamp","completion write observed by the user-mode driver; ordering inferred","inferred","—","4.2"],
+  cmp_amd:[6,"HSA completion signal → dma_fence","queue completion signal; dma_fence_signal_timestamp_locked","source","linux drivers/dma-buf/dma-fence.c:353; palkernel.cpp:378","4.2"],
+  cmp_lz:[6,"completion","not checked","unchecked","—","4.2"],
+  int_nv:[7,"RM interrupt handling","ISR / bottom half in RM intr.c; stall + pending-engine queries","source","open-gpu-kernel-modules src/nvidia/src/kernel/gpu/intr/intr.c","4.2"],
+  int_amd:[7,"amdgpu_irq_handler → KFD ISR","shared IRQ demux; event_interrupt_isr_v9 (KFD VMIDs only); pasid resolution","source","linux amdgpu/amdgpu_irq.c:235,396; amdkfd/kfd_int_process_v9.c:264,275","4.2"],
+  int_lz:[7,"interrupt","not checked","unchecked","—","4.2"],
+  wk_nv:[8,"cudaStreamSynchronize","user-mode wait; spin-vs-sleep policy binary only","binary","—","4.3"],
+  wk_amd:[8,"eventfd / signal wait → hipStreamSynchronize","HSA signal wait; KFD event wake-up","source","ROCR-Runtime amd_aql_queue.cpp:139-147","4.3"],
+  wk_lz:[8,"wait","not checked","unchecked","—","4.3"]
+ };
+ var CHAINS={
+  "gemm|cuda":["fw_gemm","lib_cublas","rt_cuda","sub_nv","drv_nv","hw_nv","cmp_nv","int_nv","wk_nv"],
+  "attn|cuda":["fw_attn","lib_fmha","rt_cuda","sub_nv","drv_nv","hw_nv","cmp_nv","int_nv","wk_nv"],
+  "conv|cuda":["fw_conv","lib_cudnn","rt_cuda","sub_nv","drv_nv","hw_nv","cmp_nv","int_nv","wk_nv"],
+  "elem|cuda":["fw_elem","lib_elem","rt_cuda","sub_nv","drv_nv","hw_nv","cmp_nv","int_nv","wk_nv"],
+  "gemm|rocm":["fw_gemm","lib_hipblaslt","rt_hip","sub_amd","drv_amd","hw_amd","cmp_amd","int_amd","wk_amd"],
+  "attn|rocm":["fw_attn","lib_ckfmha","rt_hip","sub_amd","drv_amd","hw_amd","cmp_amd","int_amd","wk_amd"],
+  "conv|rocm":["fw_conv","lib_miopen","rt_hip","sub_amd","drv_amd","hw_amd","cmp_amd","int_amd","wk_amd"],
+  "elem|rocm":["fw_elem","lib_elem","rt_hip","sub_amd","drv_amd","hw_amd","cmp_amd","int_amd","wk_amd"],
+  "gemm|lz":["fw_gemm","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
+  "attn|lz":["fw_attn","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
+  "conv|lz":["fw_conv","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
+  "elem|lz":["fw_elem","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"]
+ };
+ var OPS=[["gemm","GEMM / matmul"],["attn","Attention"],["conv","Convolution"],["elem","Elementwise / norm"]];
+ var BES=[["cuda","CUDA"],["rocm","ROCm"],["lz","Level Zero"]];
+ var STY={source:["#2d6a4f","#eef7f1","source-backed"],binary:["#b3261e","#fdeeec","binary only"],
+          closed:["#6d28d9","#f3eefd","closed firmware"],inferred:["#b45309","#fdf3e3","inferred"],
+          unchecked:["#64748b","#f1f5f9","not checked"]};
+ var curOp="gemm",curBe="cuda";
+ var box=document.getElementById('dsw-box'),tip=document.getElementById('dsw-tip');
+ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+ function wrap(t,n){var w=[],cur="";t.split(/\\s+/).forEach(function(word){
+   if((cur+" "+word).trim().length>n){if(w.length<2){w.push(cur.trim());cur=word}else{cur+=" ";return}}else cur=(cur+" "+word).trim()});
+   if(cur&&w.length<3)w.push(cur);if(w.length===3&&t.split(/\\s+/).length>w.join(" ").split(/\\s+/).length)w[2]+="…";return w}
+ function render(){
+   var chain=CHAINS[curOp+"|"+curBe]||[];
+   var NW=178,NH=52,RH=62,CW=NW+26,PAD=148,top=34;
+   var W=PAD+chain.length*CW+16,H=top+LANES.length*RH+10;
+   var svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Dispatch swimlane">';
+   svg+='<defs><marker id="dsw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>';
+   LANES.forEach(function(name,i){var y=top+i*RH;
+     svg+='<rect x="0" y="'+(y-14)+'" width="'+W+'" height="'+RH+'" fill="'+(i%2?"#f6f8fa":"#fff")+'"/>';
+     svg+='<text x="10" y="'+(y+12)+'" font-size="11.5" font-weight="700" fill="#1f3b5c">'+esc(name)+'</text>';
+     svg+='<line x1="0" y1="'+(y-14)+'" x2="'+W+'" y2="'+(y-14)+'" stroke="#e3e9f0"/>';});
+   var pts=[];
+   chain.forEach(function(id,i){var st=S[id];if(!st)return;
+     var lane=st[0],x=PAD+i*CW,y=top+lane*RH-14+5;
+     pts.push({x:x,y:y,i:i});
+     var col=STY[st[3]]||STY.unchecked;
+     var lines=wrap(st[1],30);
+     svg+='<g class="dsw-node" data-id="'+esc(id)+'" data-sec="'+esc(st[5])+'" style="cursor:pointer">';
+     svg+='<rect x="'+x+'" y="'+y+'" width="'+NW+'" height="'+NH+'" rx="8" fill="'+col[1]+'" stroke="'+col[0]+'" stroke-width="2"/>';
+     lines.forEach(function(ln,j){svg+='<text x="'+(x+9)+'" y="'+(y+17+j*13)+'" font-size="11" font-weight="600" fill="#0f172a">'+esc(ln)+'</text>'});
+     svg+='<text x="'+(x+9)+'" y="'+(y+NH-7)+'" font-size="9.5" fill="'+col[0]+'">'+esc(st[3])+'</text>';
+     svg+='</g>';});
+   for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];
+     var x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2;
+     var mx=(x1+x2)/2;
+     svg+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#dsw-arrow)"/>';}
+   svg+='</svg>';
+   box.innerHTML=svg;
+   box.querySelectorAll('.dsw-node').forEach(function(g){
+     var st=S[g.getAttribute('data-id')];
+     g.addEventListener('mouseenter',function(){tip.innerHTML='<b>'+esc(st[1])+'</b> — <i>'+esc(st[3])+'</i><br>'+esc(st[2])+'<br><b>src:</b> '+esc(st[4]);tip.style.display='block'});
+     g.addEventListener('mousemove',function(e){var x=Math.min(e.clientX+14,innerWidth-480),y=Math.min(e.clientY+16,innerHeight-120);tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'});
+     g.addEventListener('mouseleave',function(){tip.style.display='none'});
+     g.addEventListener('click',function(){jumpTo(st[5])});});
+ }
+ function jumpTo(sec){
+   var panel=document.getElementById('dispatch');if(!panel)return;
+   var hs=panel.querySelectorAll('h2,h3,h4');
+   for(var i=0;i<hs.length;i++){var t=hs[i].textContent.replace(/\\s*#\\s*$/,'').trim();
+     if(t.indexOf(sec)===0){hs[i].scrollIntoView({block:'start',behavior:'smooth'});
+       hs[i].style.transition='background .3s';hs[i].style.background='#fff3c4';
+       setTimeout(function(){hs[i].style.background=''},1600);return;}}
+ }
+ function mkBtns(host,items,cur,fn){items.forEach(function(it){var b=document.createElement('button');
+   b.type='button';b.textContent=it[1];b.dataset.k=it[0];
+   b.addEventListener('click',function(){fn(it[0]);
+     host.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});});
+   host.appendChild(b);});}
+ mkBtns(document.getElementById('dsw-op'),OPS,curOp,function(k){curOp=k;render()});
+ mkBtns(document.getElementById('dsw-be'),BES,curBe,function(k){curBe=k;render()});
+ document.getElementById('dsw-op').querySelector('button').classList.add('on');
+ document.getElementById('dsw-be').querySelector('button').classList.add('on');
+ var lg=document.getElementById('dsw-legend');
+ Object.keys(STY).forEach(function(k){var s=document.createElement('span');s.className='chip';
+   s.innerHTML='<span class="sw" style="border-color:'+STY[k][0]+';background:'+STY[k][1]+'"></span>'+STY[k][2];lg.appendChild(s)});
+ render();
+})();
+</script>
+"""
+
+# ---------------------------------------------------------------------------
 # Executive summary
 #
 # Every number in the summary is derived at build time: findings/projects/authors
@@ -1018,19 +1181,22 @@ def main():
     docs = [("kernels", "Kernel catalog", "docs/kernels.md"),
             ("collectives", "Collectives", "docs/collectives.md"),
             ("drivers", "Drivers", "docs/drivers.md"),
+            ("dispatch", "Dispatch path", "docs/dispatch.md"),
             ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
             ("snippets", "Snippets", "docs/snippets.md")]
     tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives", "drivers",
-               "authors", "dependencies", "callgraph", "snippets"}
+               "dispatch", "authors", "dependencies", "callgraph", "snippets"}
     heading_ids = set(tab_ids)
     panels = []
     for key, label, path in docs:
         p = os.path.join(BASE, path)
         if os.path.exists(p):
             content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
+            if key == "dispatch":
+                content = DISPATCH_SWIMLANE + content
             panels.append((key, label, content))
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
@@ -1169,6 +1335,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button data-tab=kernels>Kernels</button>
   <button data-tab=collectives>Collectives</button>
   <button data-tab=drivers>Drivers</button>
+  <button data-tab=dispatch>Dispatch path</button>
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
   <button data-tab=snippets>Snippets</button>

@@ -23,13 +23,16 @@ agentic-ecosystem Ch 9 optimization-targets analysis + `Ch 9 / Optimization-targ
 | 13. Backend snippet atlas | `docs/snippets.md` + Snippets tab | ✅ DONE (356 KB, 169 snippets, 23 families, 35 repos cited w/ commits; Snippets tab renders 343K chars) |
 | 14. Fused kernels | `docs/snippets.md` "Fused kernels" section | ✅ DONE (FUSE-1..12; source/vendor-primitive/compiler/graph/persistent/claimed-only separated; fusion-can-hurt evidence: sycl-tla spills, vLLM TODO) |
 | 15. Static analysis | `static-analysis/PROJECT/` trees + aggregate + `static.html` | ✅ DONE (31 projects, 143,761 rows; C/C++ 17 + Python/JS 14; per-project index.html via make_sa_html.py; aggregate in separate static.html per user directive — 25 MB kept out of index.html) |
-| 16. Dispatch path | `docs/dispatch.md` + Dispatch-path tab | ☐ TODO — task defined 2026-12-10 on user request (framework op → library → runtime → driver ioctl → doorbell → completion/interrupt → return); no outputs generated yet |
+| 16. Dispatch path | `docs/dispatch.md` + Dispatch-path tab | ✅ DONE (2026-12-10) — `docs/dispatch.md` (+ HTML mirror), Dispatch-path tab in `index.html`, interactive swimlane infographic (12 op×backend chains, SVG lanes + arrows, evidence-status colours, hover citations, click-to-section); CUDA + ROCm chains traced end-to-end for GEMM/attention/convolution; 15 clones pinned in `git-repos/` (f691356, ba56a24, 1eb9a9b, 52639fe, defce20, 3a609b0, f20c80c, 0697717, 820495d, 15e8f96, d2bf5f9, bec0283, fbc4b68, 31ee956); closed/binary stages marked honestly |
 | agentic-ecosystem Ch 9 | optimization-targets analysis + table | ✅ DONE (10-row table + 3 cards; book re-verified 0 errors; committed 561d966, pushed) |
 
-Step 16 needs driver/runtime sources not yet cloned: `NVIDIA/open-gpu-kernel-modules`,
-`ROCm/ROCR-Runtime`, `ROCm/HIP` (clr), `ROCm/rocBLAS`, `ROCm/hipBLASLt`,
-`ROCm/composable_kernel`, `ROCm/MIOpen`, and `intel/compute-runtime`; the existing `linux`
-clone covers `amdgpu`/`amdkfd`, `drivers/accel/*`, `dma-fence`, and `sync_file`. The ROCm path
+Step 16 sources cloned 2026-12-10 (shallow, pinned in `git-repos/`, gitignored):
+`NVIDIA/open-gpu-kernel-modules` (f691356), `ROCm/ROCR-Runtime` (ba56a24),
+`ROCm/clr` hipamd (1eb9a9b) + legacy `ROCclr` (52639fe), `ROCm/rocBLAS` (defce20),
+`ROCm/hipBLASLt` (3a609b0), `ROCm/composable_kernel` (f20c80c), `ROCm/MIOpen` (0697717),
+`intel/compute-runtime` (820495d), `torvalds/linux` sparse (15e8f96: `amdgpu`/`amdkfd`,
+`drivers/accel/*`, `dma-fence`), plus sparse `pytorch` (d2bf5f9), `jax` (bec0283),
+`openxla/xla` (fbc4b68), `vllm` (31ee956). The ROCm path
 also uses AMD's machine-readable GPU ISA XML + `IsaDecoder` API
 (<https://gpuopen.com/machine-readable-isa/>; tools:
 <https://github.com/GPUOpen-Tools/isa_spec_manager>) for the ISA-level cross-check; the NVIDIA
