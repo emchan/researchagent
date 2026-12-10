@@ -5,8 +5,9 @@
 Analyze AI repositories to better understand how AI software projects are optimized for non-CUDA hardware.
 
 The scope now runs one layer further down: how AI frameworks are accelerated with hardware through
-libraries (NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA, Triton) down to the device drivers
-and accelerator hardware (NVIDIA, AMD, Intel, Qualcomm, Arm Ethos-U, Habana, Rockchip, Moore Threads).
+libraries (NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA, Triton) down to the device drivers,
+command submission, doorbell, completion/interrupt path and accelerator hardware (NVIDIA, AMD, Intel,
+Qualcomm, Arm Ethos-U, Habana, Rockchip, Moore Threads).
 The Linux kernel's Compute Acceleration Framework (`DRM_ACCEL`) and its AI accelerator drivers
 (AMD AI Engine XDNA, Intel NPU, Arm Ethos-U, Qualcomm Cloud AI, Rocket, HabanaLabs) are catalogued in
 `docs/drivers.md` and section 24 of the Academy.
@@ -509,6 +510,105 @@ to sibling projects for canonical material rather than copying it.
     `REPORTING`. Preserve all existing tabs + stricter local + shared requirements + formatting +
     output + generated + checked + repository + verification + no actual outputs unless separately
     requested.
+
+16. **Trace the end-to-end accelerator dispatch path.** Follow one operator dispatch — at minimum
+    **GEMM / matmul**, **attention**, and **convolution**; optionally softmax / norm / elementwise
+    and a collective — from framework code through the math or kernel library, the runtime API,
+    the driver ioctl and command submission, the host MMIO doorbell, device scheduling and
+    execution, the completion write and interrupt, the driver ISR / bottom half, fence / event /
+    stream synchronization, and back up through the runtime and library to the framework. Use
+    **CUDA** (NVIDIA proprietary driver + `open-gpu-kernel-modules`) and **ROCm** (`amdgpu` +
+    `amdkfd` + ROCR/HIP) as the reference paths; add Level Zero, Vulkan, Metal, DirectML or a
+    `DRM_ACCEL` path only where a source-backed chain exists. Record `no source available`,
+    `binary only`, `vendor-doc-only`, `inferred`, and `not checked` honestly instead of inventing
+    a stage, register, packet field, or ioctl.
+
+    **Additional repositories (clone into `git-repos` when absent; keep every clone).**
+    `NVIDIA/open-gpu-kernel-modules` (kernel-mode driver; firmware/GSP and some HAL paths remain
+    closed), `ROCm/ROCR-Runtime` (HSA runtime + `libhsakmt`), `ROCm/HIP` (`clr`),
+    `ROCm/rocBLAS`, `ROCm/hipBLASLt`, `ROCm/composable_kernel`, `ROCm/MIOpen`,
+    `intel/compute-runtime` (Level Zero), and the existing `linux` clone for
+    `drivers/gpu/drm/amd/amdgpu` + `drivers/gpu/drm/amd/amdkfd` + `drivers/accel/*` +
+    `dma-fence` + `sync_file` + `include/uapi/linux/*`. Pin and record revision, version, and
+    access date.
+
+    **Framework layer — where the operator enters.** For PyTorch record the `aten` operator
+    (`aten::matmul`, `aten::mm`, `aten::bmm`, `aten::conv2d`,
+    `aten::scaled_dot_product_attention`), its dispatch key and `at::native` implementation, the
+    `torch.compile` / Inductor path (generated Triton or template kernel, `extern_kernels`), the
+    stream (`at::cuda::getCurrentCUDAStream`), the cuBLAS / cuBLASLt handle and workspace, and the
+    Python → C++ → CUDA/HIP boundary. For JAX record `jax.lax.dot_general` /
+    `jax.nn.dot_product_attention` → HLO `dot` / `convolution` / `custom-call`, the XLA:GPU fusion
+    and emitter, `StreamExecutor`, and any Triton or cuBLAS / cuDNN lowering. For TensorFlow
+    record the `MatMul` / `Conv2D` op kernel → StreamExecutor → cuBLAS / cuDNN path. For serving
+    and model code (vLLM, SGLang, Transformers, Diffusers) record the layer that calls the
+    framework op and any custom kernel (FlashAttention, CUTLASS, Triton). Map the exact Python
+    frame, C++ symbol, and launch site; don't infer the path from the framework name alone.
+
+    **Library layer — the kernel that actually runs.** Record the selected library and entry point
+    (cuBLAS/cuBLASLt `cublasGemmEx` / `cublasLtMatmul`, cuDNN frontend or legacy conv engine +
+    plan, CUTLASS kernel, FlashAttention `mha_fwd` / `mha_bwd`, ROCm `hipblasLtMatmul` /
+    `rocblas_gemm_ex`, MIOpen solver, Composable Kernel instance, Triton launcher), the heuristic
+    or autotune that selected it, the kernel name as submitted, grid / block / shared-memory /
+    register launch configuration, workspace and stream, and the shape / dtype / layout /
+    transpose / epilogue parameters. Separate the generated-code path (`torch.compile`, XLA,
+    Triton JIT) from the hand-written path.
+
+    **Runtime and submission layer — enqueue to driver.** Record the runtime call that submits
+    work (`cudaLaunchKernel`, `cudaLaunchKernelEx`, `cudaGraphLaunch`, `cudaMemcpyAsync`,
+    `hipLaunchKernelGGL`, `hipModuleLaunchKernel`, `hipGraphLaunch`,
+    `zeCommandListAppendLaunchKernel` + `zeCommandQueueExecuteCommandLists`), the stream/queue and
+    allocation path (`cuMemAllocAsync`, `hipMallocAsync`, USM), and whether the work is eager,
+    captured into a graph, or replaying a graph. Then record the driver boundary: device-node open
+    (`/dev/nvidiactl`, `/dev/nvidia0`, `/dev/kfd`, `/dev/dri/renderD*`, `/dev/accel/*`), the ioctl
+    name/number and argument structs where source exposes them, channel/queue creation,
+    command-buffer or GPFIFO / AQL / PM4 packet construction, and the exact submit ioctl. Cite
+    file, symbol, revision, and line range at every step; distinguish userspace runtime from
+    kernel driver.
+
+    **Doorbell, scheduling, execution, completion, interrupt, wake-up.** Explain how the host tells
+    the device that new work exists: the `mmap`ed doorbell page/register, the value written, the
+    write barrier/ordering around it, and how the command processor or compute front-end fetches
+    and schedules it (GPFIFO/runlist on NVIDIA, AQL/MEC or PM4 on AMD). Then trace completion: the
+    device's memory write (timestamp, semaphore, or fence value) with release ordering, the MSI-X
+    interrupt (vector, top half, bottom half / threaded handler / workqueue), `dma_fence` /
+    `sync_file` signalling, the wait-queue wake-up, and the ioctl/poll return that unblocks
+    `cudaStreamSynchronize`, `cudaEventSynchronize`, `hipStreamSynchronize`, or an event wait.
+    Cover the spin/no-interrupt path, the coalesced-interrupt path, and the error path (sticky
+    error, `cudaGetLastError`, `CUDA_ERROR_LAUNCH_FAILED`, Xid, GPU reset, context loss). Mark
+    firmware-owned and closed-source stages explicitly.
+
+    **Per-operation chains + backend comparison.** Give one end-to-end chain each for GEMM/matmul,
+    attention, and convolution, and note where the chain differs for elementwise / norm / softmax
+    and for collectives (cross-reference `docs/collectives.md`; don't duplicate NCCL/RCCL). Build a
+    stage × backend table (CUDA, ROCm, Level Zero, Vulkan, Metal, DirectML, DRM_ACCEL) naming the
+    exact API, ioctl/packet/doorbell mechanism, completion and interrupt mechanism, and evidence
+    status; leave missing or closed stages marked rather than filled in.
+
+    **Latency/ordering model, not invented numbers.** Describe where each stage blocks or is
+    asynchronous, what is stream-ordered versus host-synchronous, where memory visibility is
+    established (release/acquire, `cudaStreamSynchronize`, event, fence), and how graph
+    capture/replay changes submission overhead. Do not present measured latency or throughput
+    unless actually measured in this environment with the method recorded; otherwise use
+    `not measured` plus a conceptual ordering only.
+
+    **Output `docs/dispatch.md` + `docs/dispatch.html` + Dispatch-path tab.** One section per layer
+    and per operation, a summary table at the top, section-numbered figures / tables / code blocks,
+    a plain-English explanation before every code sample, and annotated source excerpts with
+    project, file, symbol, revision, line range, URL, license, access date, and `source-backed` /
+    `vendor-doc-backed` / `inferred` / `not checked` status. Add an interactive swimlane/sequence
+    infographic (framework → library → runtime → driver → hardware → completion → interrupt →
+    wake-up → return) with hover/click details, per-operation and per-backend toggles, and source
+    links; it must be a real diagram, not cards. Register `docs/dispatch.md` as the **Dispatch
+    path** tab (`#dispatch`) in `helpers/make_findings_html.py`, render the HTML mirror, and
+    rebuild `index.html`; preserve self-contained output, permalinks, deep links, live and section
+    search, keyboard access, attribution, and the AI-generated disclaimer. Cross-link
+    `docs/drivers.md`, `docs/callgraph.md`, `docs/snippets.md`, `docs/kernels.md`,
+    `docs/collectives.md`, `tensorverify`, `aihw`, `agentic-ecosystem`, and `llm`; don't duplicate
+    canonical device-node, kernel-family, or correctness content. Record per-stage findings in
+    `findings.db` (`backend` = `cuda` / `rocm` / `linux` / `level-zero` / …, `notes` = layer + API
+    + direction) and keep the DB as the source of truth. Don't implement the outputs as part of
+    this task-list change unless separately requested.
 
 ## Notes
 

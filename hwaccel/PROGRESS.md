@@ -23,7 +23,15 @@ agentic-ecosystem Ch 9 optimization-targets analysis + `Ch 9 / Optimization-targ
 | 13. Backend snippet atlas | `docs/snippets.md` + Snippets tab | ✅ DONE (356 KB, 169 snippets, 23 families, 35 repos cited w/ commits; Snippets tab renders 343K chars) |
 | 14. Fused kernels | `docs/snippets.md` "Fused kernels" section | ✅ DONE (FUSE-1..12; source/vendor-primitive/compiler/graph/persistent/claimed-only separated; fusion-can-hurt evidence: sycl-tla spills, vLLM TODO) |
 | 15. Static analysis | `static-analysis/PROJECT/` trees + aggregate + `static.html` | ✅ DONE (31 projects, 143,761 rows; C/C++ 17 + Python/JS 14; per-project index.html via make_sa_html.py; aggregate in separate static.html per user directive — 25 MB kept out of index.html) |
+| 16. Dispatch path | `docs/dispatch.md` + Dispatch-path tab | ☐ TODO — task defined 2026-12-10 on user request (framework op → library → runtime → driver ioctl → doorbell → completion/interrupt → return); no outputs generated yet |
 | agentic-ecosystem Ch 9 | optimization-targets analysis + table | ✅ DONE (10-row table + 3 cards; book re-verified 0 errors; committed 561d966, pushed) |
+
+Step 16 needs driver/runtime sources not yet cloned: `NVIDIA/open-gpu-kernel-modules`,
+`ROCm/ROCR-Runtime`, `ROCm/HIP` (clr), `ROCm/rocBLAS`, `ROCm/hipBLASLt`,
+`ROCm/composable_kernel`, `ROCm/MIOpen`, and `intel/compute-runtime`; the existing `linux`
+clone covers `amdgpu`/`amdkfd`, `drivers/accel/*`, `dma-fence`, and `sync_file`. No
+`docs/dispatch.md`, tab, or findings rows exist until the task is executed and separately
+requested.
 
 ## Static analysis — Python/JS half (done 2026-12-09)
 
