@@ -71,6 +71,17 @@ scope details; stricter local requirements take precedence.
 Repeated wording should not mean repeated ownership: link to the canonical project above when
 a topic is already covered.
 
+**Figures adapt to page size and are numbered by section (global directive).** Every figure,
+chart, and infographic must fluidly adapt to the page/container size at all viewports —
+`max-width: 100%` with preserved aspect ratio (or SVG `viewBox` scaling), wide diagrams scaling
+to a widened/full-width container rather than clipping or overflowing — and every figure, table,
+code block, and infographic must carry a caption numbered **by the section it appears in**
+(per-section counters enforced by the generator, never document-global sequential numbering).
+Single-report generators should also list every infographic in one index/registry view (e.g. an
+Infographics tab) with deep links to each. Canonical text and verification checks (narrow
+~375px and wide ≥1600px viewports): [REPORTING.md — Figures, charts, tables, and
+infographics](REPORTING.md#figures-charts-tables-and-infographics).
+
 ## Publishing (GitHub Pages / Jekyll task)
 
 {% raw %}
