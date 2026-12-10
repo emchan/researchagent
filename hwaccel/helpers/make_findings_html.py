@@ -680,10 +680,9 @@ def main():
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
-            ("snippets", "Snippets", "docs/snippets.md"),
-            ("staticanalysis", "Static analysis", "docs/static-analysis.md")]
+            ("snippets", "Snippets", "docs/snippets.md")]
     tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives", "drivers",
-               "authors", "dependencies", "callgraph", "snippets", "staticanalysis"}
+               "authors", "dependencies", "callgraph", "snippets"}
     heading_ids = set(tab_ids)
     panels = []
     for key, label, path in docs:
@@ -828,7 +827,8 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button data-tab=drivers>Drivers</button>
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
-  <button data-tab=snippets>Snippets</button><button data-tab=staticanalysis>Static analysis</button>
+  <button data-tab=snippets>Snippets</button>
+  <a href="static.html" style="display:inline-block;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35em .8em;font-weight:600;text-decoration:none" title="Static analysis lives in its own page (25 MB aggregate kept out of this file)">Static analysis ↗</a>
 </nav>
 <div id=findbar><div id=find>
   <input id=sectionq type=search placeholder="Search all sections (e.g. softmax, SWOT, Metal)" aria-label="Search all sections" aria-controls=sectionhits autocomplete=off>

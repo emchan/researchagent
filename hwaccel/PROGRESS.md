@@ -20,10 +20,24 @@ agentic-ecosystem Ch 9 optimization-targets analysis + `Ch 9 / Optimization-targ
 
 | Task | Output | Status |
 |---|---|---|
-| 13. Backend snippet atlas | `docs/snippets.md` + Snippets tab | 🔄 subagent running (ses_da44b7d2effecUV2ESp5XCRd7h) |
-| 14. Fused kernels | `docs/snippets.md` "Fused kernels" section | 🔄 same subagent |
-| 15. Static analysis | `static-analysis/PROJECT/` trees + `docs/static-analysis.md` + tab | 🔄 C/C++/Rust half DONE (17 projects, 1,955 rows); Python/JS half running (ses_da44a84cfffeK883UqgqnraVKG) |
+| 13. Backend snippet atlas | `docs/snippets.md` + Snippets tab | ✅ DONE (356 KB, 169 snippets, 23 families, 35 repos cited w/ commits; Snippets tab renders 343K chars) |
+| 14. Fused kernels | `docs/snippets.md` "Fused kernels" section | ✅ DONE (FUSE-1..12; source/vendor-primitive/compiler/graph/persistent/claimed-only separated; fusion-can-hurt evidence: sycl-tla spills, vLLM TODO) |
+| 15. Static analysis | `static-analysis/PROJECT/` trees + aggregate + `static.html` | ✅ DONE (31 projects, 143,761 rows; C/C++ 17 + Python/JS 14; per-project index.html via make_sa_html.py; aggregate in separate static.html per user directive — 25 MB kept out of index.html) |
 | agentic-ecosystem Ch 9 | optimization-targets analysis + table | ✅ DONE (10-row table + 3 cards; book re-verified 0 errors; committed 561d966, pushed) |
+
+## Static analysis — Python/JS half (done 2026-12-09)
+
+14 projects scanned via `helpers/sa_py_scan.py` (deterministic, in main context after the
+subagent died of context overflow): ascend-pytorch, deepspeed, diffusers, flash-attention, jax,
+megatron-lm, mindspore, mlc-llm, sageattention, sglang, tensorflow, tgi, transformers, vllm.
+Tools: ruff (whole repo), bandit (whole repo), compileall, node --check (sample), mypy (bounded
+subset), secret-pattern git grep (capped 300, redacted). 136,783 + vllm 5,011 rows. Raw outputs
+>10 MB gzipped (GitHub GH001 100 MB limit). Per-project trees complete (9 mandated files + raw/
+logs/ normalized/ artifacts/). Aggregate: `docs/static-analysis.md` (25 MB) rendered to the
+separate **`static.html`** (16 KB, 31-project sortable/filterable summary + tool availability +
+severity convention + links to per-project pages) per user directive — the 25 MB aggregate is kept
+out of `index.html` (which stays 3.4 MB, 11 tabs + Static analysis link).
+
 
 ## Static analysis — C/C++/Rust half (done 2026-12-09)
 
