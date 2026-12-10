@@ -435,11 +435,19 @@ for k in range(K):
           </tr>
           <tr>
             <td><strong>AMD MI300X (CDNA3)</strong></td>
-            <td>Matrix cores (WMMA)</td>
+            <td>Matrix cores (MFMA)</td>
             <td>16x16x16 FP8/BF16</td>
             <td>FP8, BF16, FP32</td>
             <td>~2,610 TFLOPS FP8</td>
             <td>192 GB HBM3 ~5.3 TB/s</td>
+          </tr>
+          <tr>
+            <td><strong>AMD CDNA5 (MI455X / gfx1250)</strong></td>
+            <td>WMMA (V_WMMA_*)</td>
+            <td>16x16x{4,32,64,128}; sparse V_SWMMAC_* 16x16x{64,128}</td>
+            <td>FP8/BF8, FP6/BF6, FP4 (block-scaled), BF16, F16, F32</td>
+            <td>not publicly documented per-GPU</td>
+            <td>HBM4 (MI455X)</td>
           </tr>
           <tr>
             <td><strong>Intel Xeon (AMX)</strong></td>
