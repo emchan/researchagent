@@ -5635,3 +5635,51 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Backend:** `rocm`
 - **Notes:** framework: vLLM bypasses SDPA with custom csrc kernels; _custom_ops.py:121,157
 
+## 705. dispatch — ncclAllReduce -> ncclEnqueueCheck (collectives.cc:206,231)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/collectives.cc`
+- **Backend:** `nccl`
+- **Notes:** library: NCCL entry + enqueue planner; ring/tree algorithm, LL/Simple protocol (dispatch.md §9.2)
+
+## 706. dispatch — ncclLaunchKernel: grid=nChannels, cuLaunchKernelEx (enqueue.cc:1956)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/enqueue/enqueue.cc`
+- **Backend:** `nccl`
+- **Notes:** runtime: collective kernel launch on planner stream; cluster attrs sm90+ (enqueue.cc:1984); CE path ceCollTaskAppend:2975
+
+## 707. dispatch — topology PATH_NVL/NVB/C2C/PIX/PXB/P2C/PXN/PHB/SYS/NET (graph.h:120-160)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/include/graph.h`
+- **Backend:** `nccl`
+- **Notes:** topology: intra-node vs rail-local PXN (graph.h:142) vs NET edge costs (dispatch.md §9.3)
+
+## 708. dispatch — proxy progress + ibv_post_send GDR (proxy.cc:801; net_ib/p2p.cc:251; init.cc:713,717)
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/transport/net_ib/p2p.cc`
+- **Backend:** `nccl`
+- **Notes:** cross-machine: CPU proxy posts RDMA to NIC doorbell; GDR via nv_peermem/DMA-BUF; NIC-to-switch fabric not traced (dispatch.md §9.4)
+
+## 709. dispatch — rccl ncclAllReduce_impl + XGMI LINK_NVL topo (collectives.cc:246; graph/topo.cc:620)
+
+- **Commit:** `57e58688f44c77076ad536ef1f6b68741fc6e694`
+- **Author / Date:** Ameya Keshava Mallya (2026-01-22)
+- **File:** `src/collectives.cc`
+- **Backend:** `rccl`
+- **Notes:** RCCL: NCCL-API fork; XGMI modeled as NVLink-type links; HIP launch per §3.2 by analogy only (dispatch.md §9.6)
+
+## 710. dispatch — ProcessGroupNCCL::all_reduce -> NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp:402)
+
+- **Commit:** `80de7d1100e5d566c62be25bc8ccaf92ca9a32f4`
+- **Author / Date:** Aaron Orenstein (2026-11-30)
+- **File:** `torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp`
+- **Backend:** `nccl`
+- **Notes:** framework: c10d entry, stream start/end events, waitForNcclOperation timeout/watchdog revoke (ProcessGroupNCCL.cpp:177)
+

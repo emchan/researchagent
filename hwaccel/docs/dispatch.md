@@ -3,7 +3,9 @@
 Task: hwaccel README step 16. One operator dispatch traced from framework code through the math
 library, the runtime API, the driver ioctl and command submission, the host MMIO doorbell, device
 scheduling and execution, the completion write and interrupt, the driver ISR / bottom half, and
-fence/event synchronization, back up to the framework. Reference paths: **CUDA** (NVIDIA
+fence/event synchronization, back up to the framework. Section 9 extends the trace to
+multi-node collectives (NCCL/RCCL), where the path additionally crosses the host-CPU,
+GPU→NIC, NIC→switch, and remote-NIC→GPU boundaries between machines. Reference paths: **CUDA** (NVIDIA
 proprietary user-mode driver + `NVIDIA/open-gpu-kernel-modules`) and **ROCm** (`amdgpu` +
 `amdkfd` + ROCR/HIP). Level Zero (`intel/compute-runtime`) is added where a source-backed chain
 exists. Stages with no source in this environment are marked `binary only`, `vendor-doc-only`,
@@ -309,8 +311,8 @@ runtime → HSA AQL → doorbell → KFD chain of §5.1 ROCm. vLLM's ROCm paged-
 
 Elementwise and norm ops in PyTorch eager launch hand-written ATen CUDA kernels directly
 (`aten/src/ATen/native/cuda/ApplyGridUtils.cuh` grid helpers) — same runtime submission, no library
-layer. Collectives (NCCL/RCCL) are documented in [`collectives.md`](collectives.md); this page does
-not duplicate them.
+layer. Collectives are traced end-to-end across machines in §9 below (NCCL/RCCL); the
+provider / cost-model survey remains in [`collectives.md`](collectives.md).
 
 ## 6. Stage × backend comparison (mechanism level)
 
@@ -348,7 +350,190 @@ environment (`not measured` per the task rule). Conceptual ordering only:
    for HIP it is source-backed in `clr/hipamd/src/hip_graph.cpp` (not traced stage-by-stage here —
    `not checked` beyond entry point).
 
-## 8. What was *not* traced (honest gaps)
+## 9. Collective dispatch across machines: NCCL / RCCL all-reduce
+
+Unlike the single-device chains above, a collective is entered by **every rank**, runs on
+many GPUs at once, and — when the communicator spans nodes — its data path leaves the
+machine: GPU → (PCIe) → NIC → fabric switch → remote NIC → (PCIe) → remote GPU. This
+section traces one worked example end-to-end, an in-place `all_reduce` (sum) on an
+NCCL/RCCL communicator, in the same stage order as §§1–5 plus the extra cross-machine
+stages. Other collectives (`all_gather`, `reduce_scatter`, broadcast, send/recv) enter
+through the same library entry pattern — every public collective in `src/collectives.cc`
+builds an `ncclInfo` and ends in `ncclEnqueueCheck` — but only all-reduce is traced
+stage-by-stage here (`inferred` for the others at graph level, kernel loops not traced).
+Provider landscape and cost models stay in [`collectives.md`](collectives.md); this
+section is the *path*, not the survey.
+
+**Revisions (clones in this environment, access date 2026-12-10):** `nccl` 351f33fd
+(v2.32.7-1), `rccl` 57e58688, `pytorch` 80de7d1100e. Licenses vary per repo (NCCL and
+RCCL are BSD-style; PyTorch BSD-style) — see each file header.
+
+### 9.1 Framework entry (PyTorch c10d)
+
+`ProcessGroupNCCL::all_reduce`
+(`torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp:1073`) guards with
+`checkInitialized()` / `checkAndAbortIfTimedOutOrError()`, takes the operation stream
+(`getOperationStream`), records a start event on it, and calls
+`nccl_api_->allReduce(tensor.data_ptr(), tensor.data_ptr(), tensor.numel(), dataType,
+getNcclReduceOp(op, …), nccl_comm_, stream, native_config)` in-place. The API wrapper
+(`torch/csrc/distributed/c10d/nccl2/NcclApi.cpp:402`, config variant at `:387`) calls
+`ncclAllReduce` / `ncclAllReduceConfig`; coalesced work uses `ncclGroupStart`
+(`NcclApi.cpp:573`). The enqueue call is wrapped in `waitForNcclOperation`
+(`ProcessGroupNCCL.cpp:177`): on timeout/failure it reports via the watchdog, and when
+reconfigure/blocking-wait is enabled it revokes the communicator so a late kernel cannot
+block the stream forever — teardown ownership then passes to the watchdog
+(`waitForNcclCompletion`). The end event is recorded after enqueue and the work is
+returned as a `WorkNCCL` handle; host completion is therefore **stream-event based
+(§4.2 mechanism), not a synchronous return**.
+
+### 9.2 Library entry and enqueue (NCCL; RCCL same shape)
+
+Communicators are built once: `ncclCommInitRankConfig` (`src/nccl.h.in:283`) /
+`ncclCommInitRank` (`:292`) exchange peer info through the bootstrap store and
+synchronize all ranks before returning (the header states init “implicitly syncronizes
+with other ranks”, `:290-291`). Per call: `ncclAllReduce` (`src/collectives.cc:206`)
+fills an `ncclInfo` (function, count, datatype, op, communicator, stream) and calls
+`ncclEnqueueCheck` (`src/collectives.cc:231`; identical tail for the other collectives).
+The planner (`src/enqueue/enqueue.cc`) selects the algorithm (ring/tree — built in
+`src/graph/rings.cc:29` `ncclBuildRings` and `src/graph/trees.cc`), the protocol
+(LL vs Simple: LL traffic is costed ×4 for its flag overhead at `enqueue.cc:554` and
+uses half-size chunks, `:969`), and the channel count, then launches **one device
+kernel per collective**: `ncclLaunchKernel` (`enqueue.cc:1956`) sets
+`grid = nChannels`, resolves the kernel via `cudaGetFuncBySymbol`, and launches with
+`cuLaunchKernelEx` (thread-block-cluster attributes on sm90+, `enqueue.cc:1984`) on the planner
+stream, associated with a launch-completion event (`enqueue.cc:1963`). A copy-engine
+path exists as an alternative submission (`ceCollTaskAppend`, `enqueue.cc:2975`).
+RCCL keeps the NCCL API and shape: `NCCL_API(ncclAllReduce, …)` →
+`ncclAllReduce_impl` (`rccl/src/collectives.cc:244-246`) →
+`ncclEnqueueCheck` (`rccl/src/enqueue.cc:3027`).
+
+### 9.3 Topology: which edges exist before any data moves
+
+NCCL first discovers the machine topology into a graph whose edge costs are the
+`PATH_*` types (`src/include/graph.h:120-160`): `PATH_LOC` (same GPU),
+`PATH_NVL` (NVLink), `PATH_NVB` (NVLink via an intermediate GPU — the NVSwitch hop),
+`PATH_C2C` (chip-to-chip CPU↔GPU), `PATH_PIX` / `PATH_PXB` (PCIe within / across PCIe
+bridges), `PATH_PHB` (PCIe via the host bridge/CPU),
+`PATH_SYS` (PCIe + NUMA interconnect, e.g. QPI/UPI), `PATH_P2C` (GPU → CPU → PCIe →
+NIC), `PATH_PXN` (GPU → intermediate GPU → PCIe → NIC, commented “rail-local,
+aggregated network send/recv”, `graph.h:140-142`), and `PATH_NET` (through the
+network). Rings/trees are searched over this graph (`src/graph/search.cc`,
+`src/graph/paths.cc`), so **intra-node edges are NVLink/NVSwitch, C2C, or PCIe;
+inter-node edges exist only where the graph connects ranks through NICs**, and the
+PXN path type exists specifically to aggregate a node's GPUs onto their rail-local
+NIC. Per-edge transport is then chosen from
+`ncclTransports = {p2pTransport, shmTransport, netTransport, collNetTransport}`
+(`src/transport.cc:15`) by `selectTransport` (`:21`): peer-GPU memory (P2P),
+host shared memory (SHM, same-node CPU staging), network (NET), or in-network
+collection (collNet). RCCL's array adds a profiler placeholder
+(`rccl/src/transport.cc:15-20`) and its selection is XGMI-aware: it queries link type
+via `ncclTopoGetLinkType` and skips SHM / non-XGMI P2P for NET connections
+(`rccl/src/transport.cc:35-39`); RCCL models XGMI links as NVLink-type edges with
+speed/bandwidth counts (`rccl/src/graph/topo.cc:620,672`).
+
+### 9.4 The five boundaries a chunk crosses (the cross-machine path)
+
+1. **GPU ↔ GPU, intra-node (no host, no NIC).** For NVLink/NVSwitch (`PATH_NVB`),
+   C2C, PCIe (`PATH_PIX/PXB/PHB`), or XGMI edges, the device kernel reads/writes peer
+   GPU memory and fifo buffers directly (P2P transport; LL protocol bundles the flag
+   with the data, Simple uses head/tail pointers — costing at `enqueue.cc:554,969`).
+   The CPU is not involved during the data phase. Source-backed: transport array +
+   `PATH_*` graph costs (§9.3).
+2. **GPU → host/NIC staging boundary (PCIe).** For `PATH_NET` edges the kernel cannot
+   address the peer GPU, so data passes through host-visible fifo buffers progressed
+   by CPU proxy threads (§9.5). Whether the NIC then reads GPU memory **directly**
+   depends on GPUDirect RDMA registration: `NCCL_PTR_CUDA` via nv_peermem
+   (`src/transport/net_ib/init.cc:713`) or `NCCL_PTR_DMABUF` via DMA-BUF (`:717`).
+   With GDR the NIC DMAs to/from GPU memory; without it the path stages through host
+   pinned buffers (the staging detail itself is `inferred` from the transport split —
+   the GDR registration points above are source-backed).
+3. **CPU proxy → NIC doorbell boundary.** Proxy threads post RDMA work requests to
+   NIC queue pairs: `wrap_ibv_post_send` (`src/transport/net_ib/p2p.cc:251`, plus
+   the CTS QP at `:449` and GPU-flush QP at `:604`). Ports are probed for InfiniBand
+   or Ethernet link layers (`init.cc:510-511`; `IBV_ACCESS_RELAXED_ORDERING` support
+   queried at `:157`). This host write to the NIC's doorbell/queue is a **different
+   doorbell from §4.1's GPU doorbell** — CPU→NIC, progressed by polling threads, not
+   by the submitting thread.
+4. **NIC → fabric switch → remote NIC (the wire boundary).** Bytes leave the node on
+   the rail-local NIC (aggregated over `PATH_PXN` when several local GPUs share it,
+   `graph.h:140-142`) and traverse the InfiniBand/Ethernet fabric. **Switch
+   internals, routing, and congestion control are not in NCCL/RCCL source** — the
+   libraries only see endpoints (QPs, completion queues); everything between the two
+   NICs is `vendor-doc-only` / `not checked` here. What the source *does* decide is
+   which NICs are endpoints: graph search prefers rail-local NET edges (§9.3), so
+   cross-rail traffic would have to be routed by the selected ring/tree through
+   intermediate ranks — that routing consequence is `inferred` from the graph model,
+   not measured.
+5. **Remote NIC → remote GPU/host, then device-side completion.** The RDMA write
+   lands in GPU memory (GDR) or the host fifo buffer; the receiving device kernel
+   observes the fifo flag/head and reduces. A ring all-reduce is a reduce-scatter
+   followed by an all-gather over the ring (`ncclBuildRings`, `rings.cc:29`), so
+   boundary 1–4 crossings repeat per chunk step around the ring; the last step
+   restores the full reduced tensor on every rank. Kernel-loop detail is
+   graph-level source-backed; the inner device reduction loop was **not** traced
+   line-by-line (`not checked`).
+
+### 9.5 Completion, errors, and return up the stack
+
+Two completion planes run concurrently and are joined by the stream: the **device
+plane** (collective kernel finishes on the planner stream, §9.2 — the same
+completion mechanism as §4.2, with the plan's launch-completion event,
+`enqueue.cc:1963`) and the **host/proxy plane** (proxy threads poll network
+completions and advance ops — `progressOps` calling each op's `progress`
+(`src/proxy.cc:801`), `ncclProxyService` threads). A proxy/network failure surfaces
+as an `ncclResult_t` error to the host thread at the next synchronization point;
+the enqueue call itself is asynchronous (`ncclInProgress` is a normal return that
+PyTorch's `waitForNcclOperation` handles, `ProcessGroupNCCL.cpp:177+`). At the
+framework layer the end event recorded in §9.1 makes the result visible to
+subsequent stream work, and `WorkNCCL::wait` blocks the host on that event. Errors
+are collective by contract: every rank must enter the matching collective in the
+same order (the communicator-init synchronization at `nccl.h.in:290-291` is the
+documented instance of that contract); one rank's timeout/abort therefore tears
+down the communicator for all — the propagation path is watchdog/comm-abort
+machinery (`waitForNcclOperation` revoke logic, §9.1) rather than a per-rank
+return code. **Ordering:** enqueue is stream-ordered on each rank independently;
+cross-rank progress requires the peers' kernels and proxies to be running — there
+is no global barrier in the enqueue path itself.
+
+### 9.6 RCCL deltas (source-backed only)
+
+RCCL is an NCCL-API fork for ROCm: same `ncclAllReduce` entry shape
+(`rccl/src/collectives.cc:244-246`), same `ncclEnqueueCheck` planner
+(`rccl/src/enqueue.cc:3027`), transports P2P/SHM/NET/collNet plus a profiler
+placeholder (`rccl/src/transport.cc:15-20`). Differences traced here: (a) intra-node
+GPU edges are **XGMI** (Infinity Fabric), modeled as NVLink-type links with
+speed/bandwidth weights (`rccl/src/graph/topo.cc:620,672`) and honored during
+transport selection (`rccl/src/transport.cc:35-39`); (b) the device kernel is a HIP
+kernel, so its launch/completion follows the ROCm path of §3.2/§4.2 by analogy —
+the RCCL-specific launch lines were **not** traced (`not checked` for that hop);
+(c) remote transport is the same verbs-class NET plugin pattern (IB/Ethernet
+ports, GDR registration) under ROCm names — plugin internals not separately
+traced. MSCCL++ / rocSHMEM paths are out of scope here; see
+[`collectives.md`](collectives.md).
+
+### 9.7 Cross-machine boundary summary
+
+| Boundary | Intra-node path | Cross-node path | Mechanism (source) | Evidence |
+| :-- | :-- | :-- | :-- | :-- |
+| GPU ↔ GPU data | NVLink/NVSwitch, C2C, PCIe, XGMI peer access | — | P2P transport; `PATH_NVB/C2C/PIX/PXB/PHB`, XGMI-as-NVL (RCCL) | source-backed (§9.3–9.4.1) |
+| GPU → host/NIC | — | PCIe (`PATH_P2C`), rail aggregation (`PATH_PXN`) | host fifo buffers + GDR when registered | GDR source-backed; staging inferred (§9.4.2) |
+| CPU → NIC doorbell | — | proxy thread posts RDMA WRs | `ibv_post_send` QP writes (`net_ib/p2p.cc:251`) | source-backed |
+| NIC ↔ NIC wire | — | IB/Ethernet fabric via switches | endpoints = QPs/CQs only; switch internals absent from source | vendor-doc-only / not checked |
+| Remote NIC → GPU | — | RDMA write lands in GPU/host memory | GDR (`init.cc:713/717`) or host-buffer flag | source-backed endpoints; fabric not checked |
+| Completion → host | stream event (§4.2) | proxy CQ poll + stream event | `progressOps` (`proxy.cc:801`); `WorkNCCL` end event | source-backed |
+
+### 9.8 Ordering model and honest gaps (collectives)
+
+No latency/throughput numbers are presented (`not measured`): conceptually a ring
+all-reduce serializes chunk steps around the ring, so wall time is governed by the
+slowest edge in the ring — inter-node NET edges (boundary 4) included — but nothing
+here was measured on hardware. Not traced: inner device-kernel reduction loops
+line-by-line; InfiniBand/Ethernet switch firmware, routing, and congestion control
+(closed / vendor-doc-only); RCCL's HIP launch lines (by analogy to §3.2 only);
+PXN rail-aggregation beyond the `graph.h` path-type comment; the non-GDR staging
+buffer copy loop; MSCCL++ and DeepEP (see [`collectives.md`](collectives.md)).
+
+## 10. What was *not* traced (honest gaps)
 
 - CUDA user-mode runtime/driver (libcuda.so, libcudart.so), cuBLAS, cuDNN: **binary only**.
 - NVIDIA GSP firmware and AMD MEC/pFP firmware: **closed**; only their kernel-side programming

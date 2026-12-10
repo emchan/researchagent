@@ -106,3 +106,50 @@ source into index.html (so the Snippets tab is unchanged), and its docs/*.md→h
 `static-analysis.md` (previously recreated the 32 MB `docs/static-analysis.html` that was
 deliberately deleted; now also gitignored).
 {% endraw %}
+
+## 2026-12-10 — step 16 extension: NCCL/RCCL cross-machine dispatch trace
+
+Added `docs/dispatch.md` §9 "Collective dispatch across machines: NCCL / RCCL all-reduce"
+(same Dispatch-path tab; honest-gaps renumbered §8 → §10) on user request. Traces one
+in-place all_reduce end-to-end: PyTorch c10d `ProcessGroupNCCL::all_reduce` → NcclApi →
+`ncclAllReduce`/`ncclEnqueueCheck` → ring/tree plan + LL/Simple protocol → `ncclLaunchKernel`
+(one launch per channel set) → proxy-thread RDMA progress → stream-event completion back
+through `WorkNCCL`. The five boundaries are called out explicitly: GPU↔GPU intra-node
+(NVLink/NVSwitch/C2C/PCIe/XGMI), GPU→host/NIC staging (PCIe PATH_P2C, rail aggregation
+PATH_PXN, GDR via nv_peermem/DMA-BUF), CPU proxy→NIC doorbell (ibv_post_send — a different
+doorbell from the GPU doorbell in §4.1), NIC→fabric-switch→remote-NIC wire (endpoint-only
+in source; switch internals not checked), and remote NIC→GPU + kernel completion. RCCL
+deltas sourced separately (ncclAllReduce_impl, XGMI-as-NVL topo links, HIP launch by
+analogy only). Sources: nccl 351f33fd, rccl 57e58688, pytorch 80de7d1100e (2026-12-10).
+Findings rows 705–710 inserted (project=dispatch; backends nccl/rccl); findings.md +
+software/dispatch.md re-rendered (710 rows); index.html + dispatch.html mirror regenerated.
+No measured numbers; device-kernel inner loops, switch firmware/congestion, and PXN
+aggregation detail marked not checked.
+
+## 2026-12-10 — responsive figures + section-based numbering; wider dispatch swimlane
+
+- REPORTING.md (global): added "Responsive sizing — adapt to page size" directive (fluid
+  max-width:100%/height:auto or viewBox scaling, aspect ratio preserved, wide diagrams scale
+  to a widened container instead of scrolling, narrow+wide viewport checks) and strengthened
+  the numbering bullet (generators must enforce per-section counters automatically).
+- make_findings_html.py: number_figures() rewritten heading-aware — section from numeric
+  heading prefix or data-sec, else h1.h2.h3 ordinals; per-section counters, never
+  document-global. Verified: index.html 29 section-numbered figures / 0 global-style;
+  academy.html Figure 1.1, 2.1, 3.1... per concept section.
+- Dispatch swimlane widened: #dispatch .doc max-width 1200px -> 1720px; SVG fluid
+  (width:100%;height:auto, min-width:860px only below 860px viewport as scroll fallback);
+  swimlane now carries Figure 0.1 caption (data-sec="0" on its heading).
+
+## 2026-12-10 — NCCL/RCCL chains added to the dispatch swimlane (Dispatch tab)
+
+Per user decision (Dispatch tab over Collectives tab; Collectives keeps the survey +
+reciprocal pointer): swimlane extended in place — new lanes "Proxy / transport" (4) and
+"NIC / fabric" (7) inserted, existing stage lanes remapped (driver 4->5, hardware 5->6,
+completion 6->8, interrupt 7->9, wake-up 8->10); new operation toggle "All-reduce
+(collective)" and backend toggles NCCL/RCCL with chains allreduce|nccl (11 stages:
+c10d -> ncclAllReduce/enqueue -> ncclLaunchKernel -> plan -> proxyOps -> ibv_post_send ->
+collective kernel -> NIC/switch (unchecked) -> stream event -> CQ polling -> WorkNCCL)
+and allreduce|rccl (9 stages, HIP launch + completion inferred by ROCm analogy).
+Node clicks jump to dispatch.md §9.1/9.2/9.4/9.5/9.6. Collectives §5 now points to
+dispatch §9 + Figure 0.1 instead of duplicating the path. Verified: regen, node --check
+on the swimlane script, chain-id integrity (all ids defined, lanes 0-10), diff-check clean.

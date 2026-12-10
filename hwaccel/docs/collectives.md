@@ -155,6 +155,8 @@ points:
 
 ## 5. Who provides collectives
 
+For the traced end-to-end NCCL/RCCL call path — framework (c10d) → enqueue/planner → proxy threads → NIC doorbell → fabric switch → remote NIC/GPU → completion — see the Dispatch path tab, §9 (`docs/dispatch.md`) and its Figure 0.1 swimlane (All-reduce × NCCL/RCCL toggles). This section remains the provider/cost survey; the dispatch tab is canonical for the path.
+
 | Provider | Owner / origin | Backends | What it provides | Used by in this survey |
 |---|---|---|---|---|
 | NCCL | NVIDIA | CUDA, NVLink, IB/RoCE | Ring/tree/CollNet/NVLS algorithms; LL, LL128, Simple protocols; all-reduce, all-gather, reduce-scatter, broadcast, send/recv, all-to-all; symmetric memory; CUDA-graph capture | PyTorch, DeepSpeed, vLLM, SGLang, TGI, JAX (GPU), TensorFlow, llama.cpp (optional) |

@@ -632,14 +632,15 @@ DISPATCH_SWIMLANE = """
 .dsw-ctl button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid #b9c6d4;background:#fff;color:var(--fg);cursor:pointer}
 .dsw-ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .dsw-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fbfdff}
-.dsw svg{display:block}
+.dsw svg{display:block;width:100%;height:auto}
+@media (max-width:860px){.dsw svg{min-width:860px}}
 .dsw-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px}
 .dsw-legend .chip{display:inline-flex;align-items:center;gap:5px}
 .dsw-legend .sw{width:11px;height:11px;border-radius:3px;border:2px solid}
 .dsw-tip{position:fixed;z-index:99;max-width:460px;background:#0f172a;color:#fff;padding:9px 11px;border-radius:7px;font-size:12px;line-height:1.4;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
 .dsw-tip b{color:#9ecbff}
 </style>
-<h2>Dispatch swimlane — framework → library → runtime → driver → hardware → completion → interrupt → wake-up</h2>
+<h2 data-sec="0">Dispatch swimlane — framework → library → runtime → submission → proxy/transport → driver → hardware → NIC/fabric → completion → interrupt → wake-up</h2>
 <p class="dsw-sub">One row per layer; arrows follow one operator dispatch. Toggle the operation and the
 backend: node colour is the evidence status, hover for the source citation, click to jump to the traced
 section in the <a href="#dispatch">Dispatch path</a> tab. Stages marked <i>not checked</i> were not traced
@@ -648,11 +649,12 @@ in this environment and are left open rather than filled in.</p>
 <div class="dsw-ctl" id="dsw-be"><span class="lbl">Backend</span></div>
 <div class="dsw-scroll" id="dsw-box"></div>
 <div class="dsw-legend" id="dsw-legend"></div>
+<span class="figcap"><b>Figure SECTION:</b> Dispatch swimlane — framework → library → runtime → driver → hardware → completion → interrupt → wake-up (cross-machine collectives: Dispatch path tab §9)</span>
 </div>
 <div class="dsw-tip" id="dsw-tip"></div>
 <script>
 (function(){
- var LANES=["Framework","Library","Runtime API","Submission / doorbell","Driver (KMD)","Hardware / firmware","Completion","Interrupt","Wake-up / return"];
+ var LANES=["Framework","Library","Runtime API","Submission / doorbell","Proxy / transport","Driver (KMD)","Hardware / firmware","NIC / fabric","Completion","Interrupt","Wake-up / return"];
  // stage id -> [lane, title, detail, status, src, sec]
  var S={
   fw_gemm:[0,"aten::mm / aten::addmm","TORCH_IMPL_FUNC(addmm_out_cuda) → addmm_out_cuda_impl → CUDABlas heuristic → library call","source","pytorch d2bf5f9 · aten/src/ATen/native/cuda/Blas.cpp:913,556; CUDABlas.cpp:617","1.1"],
@@ -673,21 +675,37 @@ in this environment and are left open rather than filled in.</p>
   sub_nv:[3,"GPFIFO / USERD user-space ring","user-mode driver writes put token; KMD maps the page (nvidia_mmap); RM control GPFIFO_SCHEDULE 0xa06f0103 schedules the channel","binary","user-mode write binary only; KMD side open-gpu-kernel-modules f691356 nv.c:269,2649,3005; ctrla06fgpfifo.h:66; kernel_channel.c:3138","3.1"],
   sub_amd:[3,"AQL ring + doorbell store","_mm_sfence(); *(hardware_doorbell_ptr) = value; release-ordered write index; doorbell pages assigned per process","source","ROCR-Runtime ba56a24 amd_aql_queue.cpp:474,463; linux kfd_doorbell.c:31-40","3.2"],
   sub_lz:[3,"ze_command_queue_execute_command_lists","executeCommandLists → NEO submission (deeper path not checked)","source","compute-runtime ze_cmdqueue_api_entrypoints.cpp:35","3.3"],
-  drv_nv:[4,"RM ioctl: nvidia_ioctl → rm_ioctl","channel/GPFIFO creation, USERD client-allocated, control-command dispatch","source","open-gpu-kernel-modules kernel-open/nvidia/nv.c:2649,3005; src/nvidia/src/kernel/gpu/fifo/kernel_channel.c:2284-2323","3.1"],
-  drv_amd:[4,"AMDKFD ioctls → KFD DQM","AMDKFD_IOC_CREATE_QUEUE/UPDATE/DESTROY; kfd_ioctl_create_queue; MQD/HQD programming","source","ROCR-Runtime libhsakmt/src/queues.c:712; linux 15e8f96 amdkfd/kfd_chardev.c:381,3507; kfd_device_queue_manager_v9.c:47","3.2"],
-  drv_lz:[4,"NEO / DRM kernel ioctls","not checked in this environment","unchecked","—","3.3"],
-  hw_nv:[5,"host engine / GSP","GSP firmware closed; GSP-RPC message queue visible in KMD source","closed","open-gpu-kernel-modules src/nvidia/src/kernel/gpu/gsp/","4.1"],
-  hw_amd:[5,"MEC firmware","consumes AQL packet rings; firmware closed — KMD only programs queue descriptors","closed","linux kfd_device_queue_manager_v9.c:47","4.1"],
-  hw_lz:[5,"GPU compute engines","not checked","unchecked","—","4.1"],
-  cmp_nv:[6,"device semaphore / timestamp","completion write observed by the user-mode driver; ordering inferred","inferred","—","4.2"],
-  cmp_amd:[6,"HSA completion signal → dma_fence","queue completion signal; dma_fence_signal_timestamp_locked","source","linux drivers/dma-buf/dma-fence.c:353; palkernel.cpp:378","4.2"],
-  cmp_lz:[6,"completion","not checked","unchecked","—","4.2"],
-  int_nv:[7,"RM interrupt handling","ISR / bottom half in RM intr.c; stall + pending-engine queries","source","open-gpu-kernel-modules src/nvidia/src/kernel/gpu/intr/intr.c","4.2"],
-  int_amd:[7,"amdgpu_irq_handler → KFD ISR","shared IRQ demux; event_interrupt_isr_v9 (KFD VMIDs only); pasid resolution","source","linux amdgpu/amdgpu_irq.c:235,396; amdkfd/kfd_int_process_v9.c:264,275","4.2"],
-  int_lz:[7,"interrupt","not checked","unchecked","—","4.2"],
-  wk_nv:[8,"cudaStreamSynchronize","user-mode wait; spin-vs-sleep policy binary only","binary","—","4.3"],
-  wk_amd:[8,"eventfd / signal wait → hipStreamSynchronize","HSA signal wait; KFD event wake-up","source","ROCR-Runtime amd_aql_queue.cpp:139-147","4.3"],
-  wk_lz:[8,"wait","not checked","unchecked","—","4.3"]
+  drv_nv:[5,"RM ioctl: nvidia_ioctl → rm_ioctl","channel/GPFIFO creation, USERD client-allocated, control-command dispatch","source","open-gpu-kernel-modules kernel-open/nvidia/nv.c:2649,3005; src/nvidia/src/kernel/gpu/fifo/kernel_channel.c:2284-2323","3.1"],
+  drv_amd:[5,"AMDKFD ioctls → KFD DQM","AMDKFD_IOC_CREATE_QUEUE/UPDATE/DESTROY; kfd_ioctl_create_queue; MQD/HQD programming","source","ROCR-Runtime libhsakmt/src/queues.c:712; linux 15e8f96 amdkfd/kfd_chardev.c:381,3507; kfd_device_queue_manager_v9.c:47","3.2"],
+  drv_lz:[5,"NEO / DRM kernel ioctls","not checked in this environment","unchecked","—","3.3"],
+  hw_nv:[6,"host engine / GSP","GSP firmware closed; GSP-RPC message queue visible in KMD source","closed","open-gpu-kernel-modules src/nvidia/src/kernel/gpu/gsp/","4.1"],
+  hw_amd:[6,"MEC firmware","consumes AQL packet rings; firmware closed — KMD only programs queue descriptors","closed","linux kfd_device_queue_manager_v9.c:47","4.1"],
+  hw_lz:[6,"GPU compute engines","not checked","unchecked","—","4.1"],
+  cmp_nv:[8,"device semaphore / timestamp","completion write observed by the user-mode driver; ordering inferred","inferred","—","4.2"],
+  cmp_amd:[8,"HSA completion signal → dma_fence","queue completion signal; dma_fence_signal_timestamp_locked","source","linux drivers/dma-buf/dma-fence.c:353; palkernel.cpp:378","4.2"],
+  cmp_lz:[8,"completion","not checked","unchecked","—","4.2"],
+  int_nv:[9,"RM interrupt handling","ISR / bottom half in RM intr.c; stall + pending-engine queries","source","open-gpu-kernel-modules src/nvidia/src/kernel/gpu/intr/intr.c","4.2"],
+  int_amd:[9,"amdgpu_irq_handler → KFD ISR","shared IRQ demux; event_interrupt_isr_v9 (KFD VMIDs only); pasid resolution","source","linux amdgpu/amdgpu_irq.c:235,396; amdkfd/kfd_int_process_v9.c:264,275","4.2"],
+  int_lz:[9,"interrupt","not checked","unchecked","—","4.2"],
+  wk_nv:[10,"cudaStreamSynchronize","user-mode wait; spin-vs-sleep policy binary only","binary","—","4.3"],
+  wk_amd:[10,"eventfd / signal wait → hipStreamSynchronize","HSA signal wait; KFD event wake-up","source","ROCR-Runtime amd_aql_queue.cpp:139-147","4.3"],
+  wk_lz:[10,"wait","not checked","unchecked","—","4.3"],
+   fw_coll:[0,"ProcessGroupNCCL::all_reduce","c10d entry: operation stream, start/end events, waitForNcclOperation watchdog","source","pytorch 80de7d1 · ProcessGroupNCCL.cpp:1073,177","9.1"],
+   lib_nccl:[1,"ncclAllReduce → ncclEnqueueCheck","ring/tree plan; LL vs Simple protocol; one plan per collective","source","nccl 351f33f · collectives.cc:206,231; enqueue.cc:554,969","9.2"],
+   rt_nccl:[2,"ncclLaunchKernel (planner stream)","grid = nChannels; cuLaunchKernelEx, cluster attrs sm90+","source","nccl · enqueue/enqueue.cc:1956,1984","9.2"],
+   sub_nccl:[3,"enqueue plan / grouped launch","fifo flags per protocol; groupStart batches collectives","source","pytorch NcclApi.cpp:573 (group); nccl enqueue plan","9.2"],
+   prx_nccl:[4,"proxy thread progressOps","CPU proxy threads progress NET ops and poll completions","source","nccl · proxy.cc:801","9.5"],
+   drv_nccl:[5,"ibv_post_send → NIC QP","proxy posts RDMA work requests to NIC queue pairs","source","nccl · transport/net_ib/p2p.cc:251","9.4"],
+   hw_nccl:[6,"collective kernel (ring steps)","reduce-scatter + all-gather; inner loop not line-traced","source","nccl · enqueue.cc:1956 launch; rings.cc:29","9.4"],
+   nic_nccl:[7,"NIC → switch → remote NIC","rail-local NIC (PATH_PXN); fabric internals closed","unchecked","nccl · graph.h:140-142; switch not in source","9.4"],
+   cmp_nccl:[8,"stream completion event","launch-completion event joins device + proxy planes","source","nccl · enqueue.cc:1963; pytorch recordEnd","9.5"],
+   int_nccl:[9,"proxy CQ polling (no IRQ)","host polls NIC completions; no device interrupt on NET path","inferred","nccl · proxy.cc:801 polling model","9.5"],
+   wk_nccl:[10,"WorkNCCL::wait → return","host blocks on end event; timeout revokes comm (watchdog)","source","pytorch · ProcessGroupNCCL.cpp:177,1093","9.5"],
+   lib_rccl:[1,"rccl ncclAllReduce_impl","NCCL-API fork; ncclEnqueueCheck planner","source","rccl 57e5868 · collectives.cc:246; enqueue.cc:3027","9.6"],
+   rt_rccl:[2,"HIP collective kernel launch","launch lines not traced here — ROCm §3.2 by analogy","inferred","rccl enqueue; HIP path §3.2","9.6"],
+   prx_rccl:[4,"RCCL proxy progress","proxy pattern forked; NET plugin internals not traced","inferred","rccl · src/proxy.cc; transport.cc:15-20","9.6"],
+   hw_rccl:[6,"collective kernel (XGMI ring)","XGMI edges as NVLink-type links","source","rccl · graph/topo.cc:620","9.6"],
+   cmp_rccl:[8,"HIP stream event completion","by ROCm §4.2 analogy; RCCL lines not traced","inferred","§3.2/§4.2 HIP path","9.6"]
  };
  var CHAINS={
   "gemm|cuda":["fw_gemm","lib_cublas","rt_cuda","sub_nv","drv_nv","hw_nv","cmp_nv","int_nv","wk_nv"],
@@ -701,10 +719,12 @@ in this environment and are left open rather than filled in.</p>
   "gemm|lz":["fw_gemm","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
   "attn|lz":["fw_attn","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
   "conv|lz":["fw_conv","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
-  "elem|lz":["fw_elem","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"]
+  "elem|lz":["fw_elem","lib_onednn","rt_lz","sub_lz","drv_lz","hw_lz","cmp_lz","int_lz","wk_lz"],
+   "allreduce|nccl":["fw_coll","lib_nccl","rt_nccl","sub_nccl","prx_nccl","drv_nccl","hw_nccl","nic_nccl","cmp_nccl","int_nccl","wk_nccl"],
+   "allreduce|rccl":["fw_coll","lib_rccl","rt_rccl","prx_rccl","hw_rccl","nic_nccl","cmp_rccl","int_nccl","wk_nccl"]
  };
- var OPS=[["gemm","GEMM / matmul"],["attn","Attention"],["conv","Convolution"],["elem","Elementwise / norm"]];
- var BES=[["cuda","CUDA"],["rocm","ROCm"],["lz","Level Zero"]];
+ var OPS=[["gemm","GEMM / matmul"],["attn","Attention"],["conv","Convolution"],["elem","Elementwise / norm"],["allreduce","All-reduce (collective)"]];
+ var BES=[["cuda","CUDA"],["rocm","ROCm"],["lz","Level Zero"],["nccl","NCCL"],["rccl","RCCL"]];
  var STY={source:["#2d6a4f","#eef7f1","source-backed"],binary:["#b3261e","#fdeeec","binary only"],
           closed:["#6d28d9","#f3eefd","closed firmware"],inferred:["#b45309","#fdf3e3","inferred"],
           unchecked:["#64748b","#f1f5f9","not checked"]};
@@ -1121,36 +1141,82 @@ first: kernel-family coverage, then findings and project breadth.</p>
 
 
 FIG_TOKEN_RE = re.compile(
-    r"<figure\b.*?</figure>|<div class=imgbox id=vsvg[^>]*>.*?</div>|<img\b[^>]*>", re.S)
+    r"<h[1-3]\b[^>]*>.*?</h[1-3]>"
+    r"|<figure\b.*?</figure>"
+    r"|<div class=imgbox id=vsvg[^>]*>.*?</div>"
+    r"|<span class=\"figcap\"><b>Figure SECTION:</b>.*?</span>"
+    r"|<img\b[^>]*>", re.S)
 
 
 def number_figures(doc):
-    """Number every figure in document order as 'Figure N:'.
+    """Number every figure by the section it appears in: 'Figure <section>.<n>:'.
 
-    Existing <figure> elements get the number prefixed to their <figcaption>;
-    bare <img> tags and the inline lineage-SVG block (which are not wrapped in
-    <figure>) get a .figcap caption line appended.
+    Walks headings and figure tokens in document order (REPORTING.md: section-based
+    numbering, never document-global). A heading's section comes from its numeric
+    prefix ('9.4 ...') or data-sec attribute; otherwise from heading ordinals
+    (h1.h2.h3 path). Counters are per-section. Existing <figure> elements get the
+    number prefixed to their <figcaption>; bare <img> tags, the inline lineage-SVG
+    block, and the swimlane's Figure SECTION placeholder get a numbered caption.
+    Pre-numbered figures keep their text but still consume a number in-section.
     """
-    counter = [0]
+    counters = {}
+    state = {"section": "0", "h1": 0, "h2": 0, "h3": 0}
+
+    def heading_section(block):
+        m = re.match(r"<h([1-3])([^>]*)>(.*?)</h[1-3]>", block, re.S)
+        level, attrs, inner = int(m.group(1)), m.group(2), m.group(3)
+        ds = re.search(r'data-sec="([^"]+)"', attrs)
+        if ds:
+            if level <= 2:
+                state["h3"] = 0
+            return ds.group(1)
+        text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
+        text = re.sub(r"\s+", " ", text).strip()
+        num = re.match(r"(\d+(?:\.\d+)*)\.?(?:\s+|$)", text)
+        if num:
+            if level == 1:
+                state["h2"] = state["h3"] = 0
+            elif level == 2:
+                state["h3"] = 0
+            return num.group(1)
+        if level == 1:
+            state["h1"] += 1
+            state["h2"] = state["h3"] = 0
+            return str(state["h1"])
+        if level == 2:
+            state["h2"] += 1
+            state["h3"] = 0
+            return f"{state['h1']}.{state['h2']}" if state["h1"] else str(state["h2"])
+        state["h3"] += 1
+        if state["h2"]:
+            base = f"{state['h1']}.{state['h2']}" if state["h1"] else str(state["h2"])
+            return f"{base}.{state['h3']}"
+        return f"{state['h1']}.{state['h3']}"
 
     def repl(m):
-        counter[0] += 1
-        n = counter[0]
         block = m.group(0)
+        if block.startswith("<h"):
+            state["section"] = heading_section(block)
+            return block
+        sec = state["section"]
+        counters[sec] = counters.get(sec, 0) + 1
+        label = f"<b>Figure {sec}.{counters[sec]}:</b>"
+        if "Figure SECTION:" in block:
+            return block.replace("<b>Figure SECTION:</b>", label, 1)
         if block.startswith("<figure"):
             if "<b>Figure " in block:
                 return block
             if "<figcaption>" in block:
-                return block.replace("<figcaption>", f"<figcaption><b>Figure {n}:</b> ", 1)
+                return block.replace("<figcaption>", f"<figcaption>{label} ", 1)
             alt = re.search(r'alt="([^"]*)"', block)
             cap = html.escape(html.unescape(alt.group(1))) if alt else "figure"
             return block.replace("</figure>",
-                                 f"<figcaption><b>Figure {n}:</b> {cap}</figcaption></figure>", 1)
+                                 f"<figcaption>{label} {cap}</figcaption></figure>", 1)
         if block.startswith("<div"):
-            return block + f'<span class="figcap"><b>Figure {n}:</b> Project lineage tree (SVG)</span>'
+            return block + f'<span class="figcap">{label} Project lineage tree (SVG)</span>'
         alt = re.search(r'alt="([^"]*)"', block)
         cap = html.escape(html.unescape(alt.group(1))) if alt else "image"
-        return block + f'<span class="figcap"><b>Figure {n}:</b> {cap}</span>'
+        return block + f'<span class="figcap">{label} {cap}</span>'
 
     return FIG_TOKEN_RE.sub(repl, doc)
 
@@ -1290,6 +1356,9 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
+.doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.doc figure{max-width:100%}
+#dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 .ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
 .doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}

@@ -72,13 +72,27 @@ practical.
 - **Meaning.** Infographics must be meaningful visual representations, not merely lists, cards,
   or grids of text. Charts, diagrams, tables, and figures must render correctly, with readable
   labels/titles, correct aspect ratio, no clipping or overlap, and no stretching/squashing.
+- **Responsive sizing — adapt to page size.** Every figure, chart, infographic, and diagram must
+  adapt to the page/container size at every viewport: fluid width (`max-width: 100%` with
+  `height: auto`, or SVG `viewBox` scaling), preserved aspect ratio, and no fixed pixel
+  widths/heights that clip, overflow, stretch, or squash. Wide diagrams (swimlanes, dependency
+  trees, sequence diagrams) must scale to their container — widening the container (e.g. a
+  full-width/breakout panel) rather than forcing horizontal scroll; contained horizontal scroll
+  is acceptable only as a small-screen fallback where scaling would make labels unreadable, and
+  the figure must still reflow on resize/rotation. Generators must emit these fluid rules by
+  default, and verification must include a narrow-viewport (~375px) and a wide-viewport
+  (≥1600px) check with no clipped or overflowing figure.
 - **Captions and numbering.** Give every table, chart, figure, code block, mermaid diagram, and
   infographic a visible caption or label. Number **all figures, code blocks, tables, and
   infographics according to the section in which they appear**, not with document-global
   sequential IDs. Use section-based artifact labels such as `Ch 4 / Segment mix chart`,
   `2.3 / Memory table`, `2.3 / Kernel listing`, or section-relative numbers such as `4.1` /
   `4.2`, following the subproject convention. Preserve any stricter local naming convention
-  that retains section-based numbering.
+  that retains section-based numbering. Generators must enforce this automatically with
+  per-section counters that reset at each heading (never a single document-global counter,
+  never hand-numbered captions that drift on regeneration); standalone mirrors keep
+  section-local numbering within their own file. Verify after every regeneration that sampled
+  captions carry their containing section's number.
 - **Specific checks.** When pie charts are used, include visible slice labels and percentages,
   caption and describing text, mouseover detail, readable non-overflowing text, and valid
   slices. When flow diagrams are used, include size-of-transfer and latency estimates where
