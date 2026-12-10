@@ -51,7 +51,7 @@ replaced by the two retries above. First code-samples+bug-table agent (`ses_db5f
 
 ## README directives added 2026-12-06/07 (each applied to deliverables)
 
-- Figure labels: all 13 embedded figures now numbered "Figure N." with captions (`<figure id="figN">` + `<figcaption>`); fixed unresolved `{{FIG:forml4_overview}}` token (digit in name missed by earlier regex).
+- Figure labels: all 13 embedded figures now numbered "Figure N." with captions (`<figure id="figN">` + `<figcaption>`); fixed unresolved `{% raw %}{{FIG:forml4_overview}}{% endraw %}` token (digit in name missed by earlier regex).
 - AI disclaimer: floating window in the **lower right** (`right:16px; bottom:16px`), text "AI-generated content — may contain errors", mentioning the generating model (Qwen4 35B A3B).
 - Abstract + contributions in notes: all 36 existing notes post-processed (idempotent script).
 
