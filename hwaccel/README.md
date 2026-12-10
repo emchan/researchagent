@@ -578,6 +578,27 @@ to sibling projects for canonical material rather than copying it.
     error, `cudaGetLastError`, `CUDA_ERROR_LAUNCH_FAILED`, Xid, GPU reset, context loss). Mark
     firmware-owned and closed-source stages explicitly.
 
+    **ISA-level cross-check (AMD/ROCm + NVIDIA PTX).** Decode the submitted kernel's code object with AMD's
+    machine-readable GPU ISA XML specifications + the `IsaDecoder` API in the MIT-licensed
+    [`GPUOpen-Tools/isa_spec_manager`](https://github.com/GPUOpen-Tools/isa_spec_manager)
+    (<https://gpuopen.com/machine-readable-isa/>; XML for CDNA 1–5 and RDNA 1–4, schema docs,
+    CMake ≥3.10 tools, `explorer::Spec` API) to connect the library kernel to the actual ISA
+    instructions, encodings, operands, and data formats that reach the compute units. For
+    NVIDIA, check the submitted PTX (and SASS where available) against the official PTX ISA
+    documentation (<https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>,
+    PTX ISA 9.5), using instructionsets.com's PTX integer-arithmetic index
+    (<https://instructionsets.com/ptx/categories/integer-arithmetic-instructions/>) and
+    cross-ISA Bit-Field Extract compare
+    (<https://instructionsets.com/compare/bit-field-extract/>) and the PTX-basics tutorial
+    (<https://viswaravi.github.io/blog/cuda/microarchitecture/ptx-basics/>) only as secondary
+    navigation / background — the official PTX ISA is canonical, and cross-vendor mappings
+    there are semantic relationships, not guaranteed one-to-one translations. Record
+    whether the decode/check was actually performed, on which code object / revision / target
+    (`gfx*` for AMD, `sm_*` / PTX ISA version for NVIDIA), and use `tensorverify` / `aihw` as
+    the canonical ISA-source lists instead of duplicating PDF/XML provenance here. Treat
+    instruction scheduling and execution timing as hardware/firmware-owned
+    unless a vendor document supports a claim; don't invent opcodes, encodings, or timings.
+
     **Per-operation chains + backend comparison.** Give one end-to-end chain each for GEMM/matmul,
     attention, and convolution, and note where the chain differs for elementwise / norm / softmax
     and for collectives (cross-reference `docs/collectives.md`; don't duplicate NCCL/RCCL). Build a

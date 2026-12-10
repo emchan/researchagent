@@ -3115,8 +3115,8 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
 - **CUDA Best Practices Guide** — <https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/>.
 - **CUDA C Programming Guide (archived versions)** — NVIDIA CUDA Toolkit Documentation
   archives; check matching CUDA Toolkit version.
-- **PTX ISA** — <https://docs.nvidia.com/cuda/parallel-thread-execution/>;
-  PDF <https://docs.nvidia.com/cuda/pdf/ptx_isa_9.4.pdf>; check newest PTX ISA version.
+- **PTX ISA** — <https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>;
+  PDF <https://docs.nvidia.com/cuda/pdf/ptx_isa_9.5.pdf>; check newest PTX ISA version.
 - **CUDA Binary Utilities** — <https://docs.nvidia.com/cuda/cuda-binary-utilities/>;
   `nvdisasm`, `cuobjdump`, SASS inspection; do not assume full proprietary SASS encodings
   are publicly specified unless NVIDIA documents them. `tensorverify/` PTX-vs-SASS material
@@ -3229,7 +3229,8 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   XML ISA specifications (instructions, encodings, operands, data formats, descriptions)
   for CDNA 1–5, RDNA 1–4 and RDNA 3.5; `amdgpu_isa_cdna5.xml` + schema v1.2.0
   (CDNA5 only, updated 2026-08); C++ `IsaDecoder` API + `explorer::Spec`, ZIP spec
-  download and GitHub `GPUOpen-Tools/isa_spec_manager` schema; prefer these XML specs
+  download and GitHub [`GPUOpen-Tools/isa_spec_manager`](https://github.com/GPUOpen-Tools/isa_spec_manager)
+  (MIT; CMake ≥3.10; `IsaDecoder` + `explorer::Spec`) schema; prefer these XML specs
   over community Markdown conversions when decoding/verifying instructions.
 - **RDNA 3.5 ISA reference guide announcement (GPUOpen news)** —
   <https://gpuopen.com/news/amd-rdna-3-5-isa/>; originally posted 2024-09-16;
@@ -3750,12 +3751,19 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
 Refer to `tensorverify/` for full ISA verification; this repo should map hardware to ISA,
 not duplicate tensor-kernel proof work. Starting references:
 
-- **NVIDIA PTX ISA** — <https://docs.nvidia.com/cuda/parallel-thread-execution/>;
-  PDF <https://docs.nvidia.com/cuda/pdf/ptx_isa_9.4.pdf>; SASS inspection tools; Hopper
+- **NVIDIA PTX ISA** — <https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>;
+  PDF <https://docs.nvidia.com/cuda/pdf/ptx_isa_9.5.pdf>; SASS inspection tools; Hopper
   tuning; Blackwell tuning; `mma.sync`; `wmma`; `wgmma`; `tcgen05`; TMEM; TMA; async
   copy; barriers; `ldmatrix`; `stmatrix`; `cp.async`; `cp.async.bulk`; `cp.async.bulk.tensor`;
   `mbarrier`; `elect.sync`; `fence`; `membar`; `bar.sync`; `barrier.cluster`;
-  `mma.sp`; block scaling; `mxfp`; `nvfp4` where documented.
+  `mma.sp`; block scaling; `mxfp`; `nvfp4` where documented. Secondary browsable indexes:
+  instructionsets.com PTX integer-arithmetic category
+  (<https://instructionsets.com/ptx/categories/integer-arithmetic-instructions/>) and its
+  cross-ISA Bit-Field Extract compare (PTX `bfe` vs AMDGPU)
+  (<https://instructionsets.com/compare/bit-field-extract/>), and the PTX-basics tutorial
+  (<https://viswaravi.github.io/blog/cuda/microarchitecture/ptx-basics/>); navigation /
+  background only — verify semantics against the official PTX ISA and AMD machine-readable
+  ISA; canonical verification home is `tensorverify/`.
 - **AMD CDNA3 (MI300X) ISA** —
   <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf>;
   `tensorverify/`.

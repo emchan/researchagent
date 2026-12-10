@@ -29,9 +29,15 @@ agentic-ecosystem Ch 9 optimization-targets analysis + `Ch 9 / Optimization-targ
 Step 16 needs driver/runtime sources not yet cloned: `NVIDIA/open-gpu-kernel-modules`,
 `ROCm/ROCR-Runtime`, `ROCm/HIP` (clr), `ROCm/rocBLAS`, `ROCm/hipBLASLt`,
 `ROCm/composable_kernel`, `ROCm/MIOpen`, and `intel/compute-runtime`; the existing `linux`
-clone covers `amdgpu`/`amdkfd`, `drivers/accel/*`, `dma-fence`, and `sync_file`. No
-`docs/dispatch.md`, tab, or findings rows exist until the task is executed and separately
-requested.
+clone covers `amdgpu`/`amdkfd`, `drivers/accel/*`, `dma-fence`, and `sync_file`. The ROCm path
+also uses AMD's machine-readable GPU ISA XML + `IsaDecoder` API
+(<https://gpuopen.com/machine-readable-isa/>; tools:
+<https://github.com/GPUOpen-Tools/isa_spec_manager>) for the ISA-level cross-check; the NVIDIA
+path uses the official PTX ISA (<https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>,
+PTX ISA 9.5) with instructionsets.com's PTX integer-arithmetic index, Bit-Field Extract
+compare, and the PTX-basics tutorial as secondary references (`tensorverify` ISA References
+is canonical); `aihw/README.md` holds the canonical source entry. No `docs/dispatch.md`, tab, or findings rows exist until the
+task is executed and separately requested.
 
 ## Static analysis — Python/JS half (done 2026-12-09)
 

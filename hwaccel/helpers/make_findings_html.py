@@ -68,7 +68,7 @@ def highlight_python(code):
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(code).readline))
     except (tokenize.TokenError, IndentationError, SyntaxError):
-        return html.escape(code)
+        return highlight_python_regex(code)
     lines = code.splitlines(keepends=True)
     out, last, prev = [], (1, 0), None
     for tok in tokens:
@@ -99,6 +99,344 @@ def highlight_python(code):
         if rest:
             out.append(html.escape(rest))
     return "".join(out)
+
+
+PY_TOKEN_RE = re.compile(
+    r"(?P<com>\#[^\n]*)"
+    r'|(?P<str>"""(?:\\.|[^\\])*?"""|\'\'\'(?:\\.|[^\\])*?\'\'\''
+    r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')'
+    r"|(?P<dec>@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)"
+    r"|(?P<num>(?<![\w])(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|\d[\d_]*(?:\.[\d_]*)?"
+    r"(?:[eE][+-]?\d+)?|\.\d[\d_]*(?:[eE][+-]?\d+)?)(?:[jJ])?(?![\w]))"
+    r"|(?P<id>[A-Za-z_]\w*)"
+    r"|(?P<op>[+\-*/%=<>!&|^~:.,;()\[\]{}]+)",
+    re.S,
+)
+
+
+def highlight_python_regex(code):
+    """Regex fallback for Python snippets that the stdlib tokenizer rejects (abridged code)."""
+    out, last, prev = [], 0, None
+    for m in PY_TOKEN_RE.finditer(code):
+        if m.start() > last:
+            out.append(html.escape(code[last:m.start()]))
+        kind, text = m.lastgroup, m.group(0)
+        if kind == "id":
+            if keyword.iskeyword(text):
+                cls = "kw"
+            elif text in builtins.__dict__:
+                cls = "bi"
+            elif prev in ("def", "class"):
+                cls = "fn"
+            else:
+                cls = None
+        elif kind == "dec":
+            cls = "pre"
+        elif kind == "op":
+            cls = "op"
+        else:
+            cls = {"com": "com", "str": "str", "num": "num"}[kind]
+        out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                   else html.escape(text))
+        if text.strip():
+            prev = text
+        last = m.end()
+    out.append(html.escape(code[last:]))
+    return "".join(out)
+
+
+C_KEYWORDS = set("""
+auto break case const continue default do else enum extern for goto if inline
+register restrict return sizeof static struct switch typedef union volatile while
+_Alignas _Alignof _Atomic _Bool _Complex _Generic _Imaginary _Noreturn
+_Static_assert _Thread_local
+""".split())
+
+CPP_KEYWORDS = C_KEYWORDS | set("""
+alignas alignof and and_eq asm bitand bitor bool catch char8_t char16_t char32_t
+class compl concept consteval constexpr constinit const_cast co_await co_return
+co_yield decltype delete dynamic_cast explicit export false friend mutable
+namespace new noexcept not not_eq nullptr operator or or_eq private protected
+public reinterpret_cast requires static_assert static_cast template this
+thread_local throw true try typeid typename using virtual wchar_t xor xor_eq
+override final
+""".split())
+
+CUDA_KEYWORDS = {k.lower() for k in (CPP_KEYWORDS | set("""
+__global__ __device__ __host__ __shared__ __constant__ __managed__ __restrict__
+__launch_bounds__ __forceinline__ __inline__ __align__ __grid_constant__
+__cluster_dims__ __device_builtin__ __cudart_builtin__
+threadIdx blockIdx blockDim gridDim warpSize
+__syncthreads __syncwarp __shfl __shfl_down_sync __shfl_up_sync __shfl_xor_sync
+__shfl_sync __ballot_sync __activemask __ldg __builtin_assume
+""".split()))}
+
+C_TYPES = {t.lower() for t in set("""
+void bool char short int long float double signed unsigned
+size_t ssize_t ptrdiff_t intptr_t uintptr_t
+int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t
+half __half __half2 bfloat16 __nv_bfloat16
+float2 float3 float4 float8 int2 int3 int4 uint2 uint3 uint4 dim3
+cudaError_t cudaStream_t cudaEvent_t cudaGraph_t hipError_t hipStream_t hipEvent_t
+""".split())}
+
+WGSL_KEYWORDS = set("""
+alias break case const const_assert continue continuing default diagnostic discard
+else enable false fn for if let loop override requires return struct switch true
+var while
+""".split())
+
+WGSL_TYPES = set("""
+array atomic bool f16 f32 i32 u32
+mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4
+ptr sampler sampler_comparison
+texture_1d texture_2d texture_2d_array texture_3d texture_cube texture_cube_array
+texture_multisampled_2d texture_storage_1d texture_storage_2d
+texture_storage_2d_array texture_storage_3d texture_depth_1d texture_depth_2d
+texture_depth_2d_array texture_depth_cube texture_depth_cube_array
+texture_depth_multisampled_2d
+vec2 vec2f vec2h vec2i vec2u vec3 vec3f vec3h vec3i vec3u vec4 vec4f vec4h vec4i vec4u
+""".split())
+
+PTX_OPS = set("""
+abs activemask add addc all any atom bar barrier bfe bfi bfind brev brkpt call clz
+cp cvt cvta div emm exit fence fma fns mad mad24 madc membar min max mov mul mul24
+nanosleep neg not or pmext popc prmt rcp red rem ret sad selp set setp shf shfl shl
+shr sin sqrt st sub suq syncthreads testp tex trap vabsdiff vadd vmax vmin vsub
+vshl vote wgmma wmma tcgen05 ldmatrix stmatrix ld
+""".split())
+
+SHELL_KEYWORDS = set("""
+if then elif else fi for while until do done case esac in function select
+return local export readonly declare typeset unset shift exit break continue
+source alias eval exec set trap wait time
+""".split())
+
+SQL_KEYWORDS = set("""
+select from where and or not insert into values update set delete create table
+index view drop alter add column primary key foreign references join inner left
+right full outer cross on as group by order having limit offset union all distinct
+case when then else end null is like in exists between asc desc with recursive
+""".split())
+
+MERMAID_KEYWORDS = set("""
+graph flowchart sequenceDiagram classDiagram stateDiagram-v2 erDiagram gantt pie
+journey mindmap timeline quadrantChart subgraph end participant actor note loop
+alt else opt par and rect activate deactivate classDef class click style linkStyle
+direction
+""".split())
+
+C_TOKEN_RE = re.compile(
+    r"(?P<com>//[^\n]*|/\*.*?\*/)"
+    r"|(?P<str>\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*')"
+    r"|(?P<pre>^[ \t]*\#[ \t]*[A-Za-z_]\w*)"
+    r"|(?P<dir>@[A-Za-z_]\w*)"
+    r"|(?P<num>(?<![\w])(?:0[xX][0-9a-fA-F']+|0[bB][01']+|\d[\d']*(?:\.[\d']*)?"
+    r"(?:[eE][+-]?\d+)?|\.\d[\d']*(?:[eE][+-]?\d+)?)(?:[uUlLfF]+)?(?![\w]))"
+    r"|(?P<id>[A-Za-z_]\w*)"
+    r"|(?P<op>[+\-*/%=<>!&|^~?:]+)",
+    re.S | re.M,
+)
+
+
+def highlight_c_like(code, keywords, types=frozenset(), attributes=False):
+    """Dependency-free C-family highlighter (C, C++, CUDA, HIP, SYCL, WGSL)."""
+    out, last = [], 0
+    for m in C_TOKEN_RE.finditer(code):
+        if m.start() > last:
+            out.append(html.escape(code[last:m.start()]))
+        kind, text = m.lastgroup, m.group(0)
+        if kind == "id":
+            low = text.lower()
+            if low in keywords:
+                cls = "kw"
+            elif low in types:
+                cls = "type"
+            elif re.match(r"\s*\(", code[m.end():]):
+                cls = "fn"
+            else:
+                cls = None
+        elif kind == "pre":
+            cls = "pre"
+        elif kind == "dir":
+            cls = "pre" if attributes else None
+        elif kind == "op":
+            cls = "op"
+        else:
+            cls = {"com": "com", "str": "str", "num": "num"}[kind]
+        out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                   else html.escape(text))
+        last = m.end()
+    out.append(html.escape(code[last:]))
+    return "".join(out)
+
+
+PTX_TOKEN_RE = re.compile(
+    r"(?P<com>//[^\n]*|/\*.*?\*/)"
+    r"|(?P<str>\"(?:\\.|[^\"\\])*\")"
+    r"|(?P<pre>^[ \t]*\.[A-Za-z_]\w*|\.[A-Za-z_]\w*)"
+    r"|(?P<reg>%[A-Za-z_][\w.]*)"
+    r"|(?P<num>(?<![\w])(?:0[xX][0-9a-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?![\w]))"
+    r"|(?P<id>[A-Za-z_][\w.]*)"
+    r"|(?P<op>[<>{}\[\](),;=+\-*/!&|^~:]+)",
+    re.S | re.M,
+)
+
+PTX_TYPES = set("""pred ptr u8 u16 u32 u64 s8 s16 s32 s64 f16 f32 f64 b8 b16 b32 b64
+v2 v4""".split())
+
+
+def highlight_ptx(code):
+    """Dependency-free PTX/SASS highlighter: opcodes, registers, directives, types."""
+    out, last = [], 0
+    for m in PTX_TOKEN_RE.finditer(code):
+        if m.start() > last:
+            out.append(html.escape(code[last:m.start()]))
+        kind, text = m.lastgroup, m.group(0)
+        if kind == "id":
+            low = text.lower()
+            if low in PTX_OPS or low.split(".")[0] in PTX_OPS:
+                cls = "kw"
+            elif low in PTX_TYPES:
+                cls = "type"
+            elif re.match(r"\s*\(", code[m.end():]):
+                cls = "fn"
+            else:
+                cls = None
+        elif kind == "reg":
+            cls = "reg"
+        elif kind == "pre":
+            cls = "pre"
+        elif kind == "op":
+            cls = "op"
+        else:
+            cls = {"com": "com", "str": "str", "num": "num"}[kind]
+        out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                   else html.escape(text))
+        last = m.end()
+    out.append(html.escape(code[last:]))
+    return "".join(out)
+
+
+SH_TOKEN_RE = re.compile(
+    r"(?P<com>\#[^\n]*)"
+    r"|(?P<str>\"(?:\\.|[^\"\\])*\"|'[^']*')"
+    r"|(?P<var>\$\{[^}]*\}|\$[A-Za-z_]\w*|\$[0-9@*#?$!-])"
+    r"|(?P<num>(?<![\w])\d+(?![\w]))"
+    r"|(?P<id>[A-Za-z_][\w-]*)"
+    r"|(?P<op>[|&;<>()=]+)",
+    re.S,
+)
+
+
+def highlight_shell(code):
+    """Dependency-free shell highlighter: comments, strings, variables, keywords."""
+    out, last = [], 0
+    for m in SH_TOKEN_RE.finditer(code):
+        if m.start() > last:
+            out.append(html.escape(code[last:m.start()]))
+        kind, text = m.lastgroup, m.group(0)
+        if kind == "id":
+            cls = "kw" if text.lower() in SHELL_KEYWORDS else (
+                "fn" if re.match(r"\s*\(", code[m.end():]) else None)
+        elif kind == "var":
+            cls = "bi"
+        elif kind in ("num", "op"):
+            cls = kind
+        else:
+            cls = {"com": "com", "str": "str"}[kind]
+        out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                   else html.escape(text))
+        last = m.end()
+    out.append(html.escape(code[last:]))
+    return "".join(out)
+
+
+SQL_TOKEN_RE = re.compile(
+    r"(?P<com>--[^\n]*|/\*.*?\*/)"
+    r"|(?P<str>'(?:''|[^'])*')"
+    r"|(?P<num>(?<![\w])\d+(?:\.\d+)?(?![\w]))"
+    r"|(?P<id>[A-Za-z_]\w*)"
+    r"|(?P<op>[=<>!+\-*/%,;().]+)",
+    re.S,
+)
+
+
+def highlight_sql(code):
+    """Dependency-free SQL highlighter: comments, strings, keywords, numbers."""
+    out, last = [], 0
+    for m in SQL_TOKEN_RE.finditer(code):
+        if m.start() > last:
+            out.append(html.escape(code[last:m.start()]))
+        kind, text = m.lastgroup, m.group(0)
+        if kind == "id":
+            low = text.lower()
+            cls = "kw" if low in SQL_KEYWORDS else (
+                "fn" if re.match(r"\s*\(", code[m.end():]) else None)
+        elif kind in ("num", "op"):
+            cls = kind
+        else:
+            cls = {"com": "com", "str": "str"}[kind]
+        out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                   else html.escape(text))
+        last = m.end()
+    out.append(html.escape(code[last:]))
+    return "".join(out)
+
+
+MERMAID_TOKEN_RE = re.compile(
+    r"(?P<com>%%[^\n]*)"
+    r"|(?P<str>\"[^\"]*\"|'[^']*')"
+    r"|(?P<op>--[xo>]|<-->|==>|-\.->|---|-->|--|==)"
+    r"|(?P<id>[A-Za-z_][\w-]*)",
+    re.I,
+)
+
+
+def highlight_mermaid(code):
+    """Dependency-free Mermaid highlighter: diagram keywords, labels, links."""
+    out, last = [], 0
+    for m in MERMAID_TOKEN_RE.finditer(code):
+        if m.start() > last:
+            out.append(html.escape(code[last:m.start()]))
+        kind, text = m.lastgroup, m.group(0)
+        if kind == "id":
+            cls = "kw" if text.lower() in MERMAID_KEYWORDS else None
+        elif kind == "op":
+            cls = "op"
+        elif kind == "str":
+            cls = "str"
+        else:
+            cls = "com"
+        out.append(f'<span class="tok-{cls}">{html.escape(text)}</span>' if cls
+                   else html.escape(text))
+        last = m.end()
+    out.append(html.escape(code[last:]))
+    return "".join(out)
+
+
+def highlight_code(code, lang):
+    """Dispatch a fenced code block to the matching dependency-free highlighter."""
+    key = (lang or "").strip().lower()
+    if key in ("python", "py", "python3"):
+        return highlight_python(code)
+    if key in ("c", "h"):
+        return highlight_c_like(code, C_KEYWORDS, C_TYPES)
+    if key in ("cpp", "c++", "cc", "cxx", "hpp", "hxx"):
+        return highlight_c_like(code, CPP_KEYWORDS, C_TYPES)
+    if key in ("cuda", "cu", "cuh", "hip", "hipcc", "sycl", "opencl", "cl", "metal"):
+        return highlight_c_like(code, CUDA_KEYWORDS, C_TYPES)
+    if key == "wgsl":
+        return highlight_c_like(code, WGSL_KEYWORDS, WGSL_TYPES, attributes=True)
+    if key in ("ptx", "sass"):
+        return highlight_ptx(code)
+    if key in ("bash", "sh", "shell", "zsh", "console"):
+        return highlight_shell(code)
+    if key in ("sql", "sqlite"):
+        return highlight_sql(code)
+    if key in ("mermaid", "mmd"):
+        return highlight_mermaid(code)
+    return html.escape(code)
 
 
 ID_ATTR = re.compile(r"""(?<![\w-])id=(?:"([^"]+)"|'([^']+)'|([\w-]+))""")
@@ -157,8 +495,8 @@ def md_to_html(text, base=DOCS, reserved=None):
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i]); i += 1
             i += 1
-            code_text = chr(10).join(code)
-            body = highlight_python(code_text) if lang.lower() in ("python", "py") else html.escape(code_text)
+            code_text = chr(10).join(ln.rstrip() for ln in code)
+            body = highlight_code(code_text, lang)
             out.append(f'<pre data-lang="{html.escape(lang)}"><code>{body}</code></pre>')
             continue
         if i + 1 < len(lines) and re.match(r"^\|.*\|$", ln) and re.match(r"^\|[\s:|-]+\|$", lines[i + 1]):
@@ -784,6 +1122,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
 .doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
 .doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
+.doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
+.doc pre .tok-reg{color:#953800}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 .ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
 .doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}

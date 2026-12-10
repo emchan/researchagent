@@ -112,10 +112,109 @@ particular attention to two questions:
 7. **ISA references.** Also refer to the instruction-set references in
    [ISA References](#isa-references) below.
 8. **Reference/Paper summary.** Summarize each reference with title, authors, institution, link, 5 bullet point summary and top 3 images/figures of interest. Add a subsection header for each paper visible from the outline.
+9. **Build the ISA database + per-platform ISA pages.** Create a SQLite database `isa.db` in
+   this folder, spanning CPU, GPU, and NPU / AI-accelerator hardware, and generate one
+   self-contained `isa-PLATFORM.html` per platform family from it (plus a master `isa.html`
+   index: platform × ISA version × instruction count, linking every page). `isa.db` is the
+   source of truth — HTML is generated (new `helpers/make_isa_html.py`), never hand-edited,
+   following the `hwaccel` `findings.db` pattern. Machine-readable sources first: official
+   NVIDIA PTX ISA 9.5 and AMD machine-readable ISA XML + `IsaDecoder` (see
+   [ISA References](#isa-references)); instructionsets.com (CC0 dataset) and vendor PDFs as
+   secondary / gap-filling sources.
+
+   **Schema (minimum).** Tables: `platforms` (slug, name, vendor, class = cpu / gpu / npu /
+   ai-accelerator, notes); `isa_versions` (platform, ISA name, version, introduced /
+   superseded, document title + revision + date, source URL, access date, license);
+   `hardware_targets` (target name e.g. `gfx942` / `sm_90`, products / generations,
+   wavefront / warp size); `instructions` (mnemonic, encoding / opcode bits, syntax,
+   category, semantics / pseudocode, introduced / deprecated version, evidence status);
+   `operands` (instruction, position, name, kind = register / immediate / memory /
+   predicate / vector / tile, type, width, constraints, encoding field); `encoding_fields`
+   (instruction, field name, bit range, values). Every row carries document + revision +
+   URL + access date + license + evidence status (`official-pdf`,
+   `machine-readable-xml`, `vendor-doc-only`, `secondary-index`, `inferred`, `not checked`,
+   `no source available`, `proprietary — encoding not public`). Never invent an opcode,
+   encoding field, operand constraint, or semantic claim; mark closed/proprietary ISAs
+   honestly instead of filling gaps.
+
+   **Platform coverage (minimum survey; record gaps, don't fabricate).** CPU: x86-64
+   (incl. AMX, AVX-512 / AVX10), AArch64 (incl. SVE / SME), RISC-V (incl. vector). GPU:
+   NVIDIA PTX + SASS, AMD GCN / RDNA 1–4 / CDNA 1–5, Intel Xe, Apple GPU (Metal), Qualcomm
+   Adreno, Arm Mali, Imagination PowerVR, Moore Threads MUSA. NPU / accelerator: Qualcomm
+   Hexagon, Arm Ethos-U, AMD XDNA / AIE, Intel NPU, Google TPU, AWS Trainium / Neuron,
+   Huawei Ascend, Habana Gaudi, Tenstorrent, Apple Neural Engine, Rockchip RKNPU. Include a
+   platform only to the depth its public or vendor documentation supports; list the rest
+   in `isa.html` with status and what would change the assessment.
+
+   **Per-platform page (`isa-PLATFORM.html`, PLATFORM = lowercase slug, e.g.
+   `isa-nvidia-ptx.html`, `isa-amd-cdna.html`, `isa-intel-amx.html`).** Explain in detail:
+   vendor / class / hardware generations + target names; ISA name + version(s) + source
+   document revision/date; execution model (virtual vs native ISA, thread / warp /
+   wavefront model); register file, state spaces, data types, memory hierarchy; a complete
+   sortable / filterable / searchable instruction table (mnemonic, encoding, syntax,
+   category, version) with per-instruction detail — operand table (position / name / kind /
+   type / width / constraints / encoding bits), encoding fields, semantics pseudocode,
+   predicate / flag / memory effects, tensor-matrix notes where relevant; control flow,
+   synchronization, atomics, memory consistency; version-to-version changes; assembler /
+   disassembler tools; per-section source evidence and counts generated from the DB.
+   One section does not imply another platform has the equivalent — cross-link `aihw/`
+   (hardware mechanisms) and `hwaccel/` (dispatch path) instead of duplicating them.
+
+   **Output + checks.** `isa.db`, `helpers/make_isa_html.py`, `isa.html`,
+   `isa-PLATFORM.html` per platform — all HTML self-contained per [REPORTING.md](../REPORTING.md)
+   (embedded CSS/JS, `#` permalinks + deep links, live search, sort/filter, syntax-highlighted
+   samples with a plain-English paragraph first, model + `YYYY-MM-DD` attribution, floating
+   AI-generated disclaimer, section-numbered tables/code/figures). Verify: SQLite integrity,
+   instruction counts sampled against source documents, HTML well-formed with all anchors
+   resolving, JS syntax checked, `git diff --check`, no external runtime assets, no invented
+   rows. Work in chunks (inventory sources → schema + machine-readable ingest →
+   per-platform-family extraction, ≤3 subagents per REPORTING.md); record checked / not
+   checked / gaps in `PROGRESS.md` as you go.
 
 ## ISA References
 
 - **CDNA 5** — <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf>
+- **AMD machine-readable GPU ISA (CDNA 1–5, RDNA 1–4)** — <https://gpuopen.com/machine-readable-isa/>;
+  XML specifications for instructions, encodings, operands, and data formats (CDNA5 uses schema
+  v1.2.0), plus the C++ `IsaDecoder` API in the MIT-licensed
+  [`GPUOpen-Tools/isa_spec_manager`](https://github.com/GPUOpen-Tools/isa_spec_manager)
+  (CMake ≥3.10; `explorer::Spec` API, decoder examples); prefer these for machine-checkable
+  instruction decoding and cross-checking the PDF ISA manuals. Catalogued in `aihw/` and used by
+  `hwaccel` step 16 for the dispatch-path ISA cross-check.
+- **NVIDIA PTX ISA** — <https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>;
+  official Parallel Thread Execution documentation (PTX ISA 9.5; PDF
+  <https://docs.nvidia.com/cuda/pdf/ptx_isa_9.5.pdf>); canonical source for PTX syntax, state
+  spaces, types, memory consistency model, and instruction semantics (`mma.sync` / `wmma` /
+  `wgmma` / `tcgen05`, async copy, barriers / `mbarrier`, tensor memory); prefer it over
+  secondary summaries when verifying PTX semantics. Catalogued in `aihw/`; used by `hwaccel`
+  step 16 as the NVIDIA counterpart to the AMD machine-readable ISA cross-check.
+- **PTX instruction index (instructionsets.com)** —
+  <https://instructionsets.com/ptx/categories/integer-arithmetic-instructions/>;
+  browsable secondary index of PTX instructions by category (this page: 15 integer-arithmetic
+  instructions — `bfe` / `bfi` / `bfind` / `brev` / `clz` / `popc` / `sad` / `mad24` / `mul24` /
+  `dp2a` / `dp4a` / `fns` / `bmsk` / `szext` / `clmad` — with mnemonic, syntax, PTX version,
+  and per-instruction encoding / pseudocode links; the site also offers a CC0 dataset / API
+  and a word decoder). Use for navigation and cross-checking only; verify semantics against
+  the official PTX ISA above.
+- **Cross-ISA compare: Bit-Field Extract (instructionsets.com)** —
+  <https://instructionsets.com/compare/bit-field-extract/>;
+  vendor-neutral definition (`d = (a >> pos) & ((1 << len) - 1)`, zero- or sign-extended)
+  with an NVIDIA PTX vs AMDGPU table: PTX `bfe` (virtual ISA, PTX ISA 2.0, one family for
+  s32/u32/s64/u64 via type modifier) vs AMDGPU `v_bfe_u32` / `v_bfe_i32` / `s_bfe_u32`
+  (native, i32/u32, from gfx1100; separate signedness and scalar/vector forms; start+length
+  packed into one SRC1 operand, bits [4:0] / [22:16], vs PTX's two operands). The page warns
+  cross-vendor mappings are semantic relationships, not guaranteed one-to-one compiler
+  translations — use it for ISA-comparison / semantic-mapping work only, and verify against
+  the official PTX ISA and AMD ISA (machine-readable XML above) it cites.
+- **PTX basics (Viswa Ravichandran blog)** —
+  <https://viswaravi.github.io/blog/cuda/microarchitecture/ptx-basics/>;
+  tutorial “CUDA PTX: Learning to Read NVIDIA’s Virtual ISA”: PTX vs SASS / virtual ISA,
+  instruction anatomy and typed operands (`%r` / `%rd` / `%f` / `%p`, `.s32` / `.f32`,
+  `cvt` / `mul.wide`), state spaces (`.param` / `.global` / `.shared` / `.local` / `.const`,
+  generic addressing, cache hints), special registers (`%tid` / `%ctaid`), predicates
+  (`setp` / `selp` / `@%p`), common arithmetic patterns, a CUDA → PTX vector-add
+  walkthrough, inline-PTX constraints and pitfalls, and what PTX hides vs reveals.
+  Tutorial / secondary background for reading PTX — verify against the official PTX ISA above.
 - **MI300X (CDNA 3)** — <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf>
 - **Intel AMX** — <https://www.intel.com/content/www/us/en/content-details/790021/intel-architecture-instruction-set-extensions-programming-reference.html>
 - **ARM SME** — <https://support.arm.com/documentation/109246/0101/SME-Overview/SME-and-SME2>
