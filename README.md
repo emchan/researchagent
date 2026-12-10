@@ -78,8 +78,9 @@ actually load; Jekyll still parses the Markdown sources, so a Liquid error fails
 
 Run this task before pushing to `main`:
 
-1. **Scan Markdown for Liquid syntax:** `grep -rn "{%\|{{" --include="*.md" .` — every hit must be
-   a deliberate Liquid expression or wrapped in a Liquid raw block (`raw` / `endraw` tags).
+1. **Scan every Markdown file for Liquid syntax** (including `PROGRESS.md` notes, which are also
+   rendered): `grep -rn "{%\|{{" --include="*.md" .` — every hit must be a deliberate Liquid
+   expression or wrapped in a Liquid raw block (`raw` / `endraw` tags).
 2. **Escape literal sequences:** wrap the smallest span that contains the literal, never leave a
    lone `{%` or `{{`; prefer whole-file wrapping for machine-generated atlases such as
    `hwaccel/docs/snippets.md`.
