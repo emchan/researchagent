@@ -1,7 +1,6 @@
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:05
 {
   "errors": [],
-  "generated_at": "2026-12-09T18:43:46Z",
+  "generated_at": "2026-12-09T23:46:13Z",
   "metrics": {
     "./android/MLCChat/bundle_weight.py": {
       "CONFIDENCE.HIGH": 9,
@@ -38639,8 +38638,3 @@ Working... ━━━━━━━━━━━━━━━━━━━━━━━
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None

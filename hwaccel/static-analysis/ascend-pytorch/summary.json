@@ -1,0 +1,59 @@
+{
+ "project": "ascend-pytorch",
+ "clone": "ascend-pytorch",
+ "revision": "4e0f0de25b51cf67a29feeb80d18918a7088440b",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 3270,
+  "md": 1445,
+  "h": 674,
+  "cpp": 504,
+  "png": 149,
+  "txt": 108,
+  "cc": 106,
+  "yml": 54,
+  "(none)": 32,
+  "sh": 29,
+  "json": 18,
+  "hpp": 14,
+  "cmake": 12,
+  "gif": 6,
+  "aarch64": 4,
+  "gitignore": 3,
+  "toml": 3,
+  "svg": 3,
+  "ini": 3,
+  "asc": 2
+ },
+ "finding_counts_by_severity": {
+  "info": 5841,
+  "medium": 1808,
+  "high": 126
+ },
+ "finding_counts_by_tool": {
+  "ruff": 5000,
+  "bandit": 2775
+ },
+ "total_findings": 7775,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

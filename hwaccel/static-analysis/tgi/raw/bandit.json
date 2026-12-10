@@ -1,7 +1,6 @@
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:05
 {
   "errors": [],
-  "generated_at": "2026-12-09T18:43:08Z",
+  "generated_at": "2026-12-10T00:04:57Z",
   "metrics": {
     "./backends/gaudi/server/text_generation_server/__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -40743,8 +40742,3 @@ Working... ━━━━━━━━━━━━━━━━━━━━━━━
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None

@@ -1,94 +1,50 @@
 [
  {
-  "command": "git rev-parse HEAD",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": null,
-  "exit_code": 0,
-  "duration_s": 0.0,
-  "status": "ok"
+  "check": "ruff check",
+  "cmd": "/tmp/opencode/sa-venv/bin/ruff check --output-format json --no-cache .",
+  "exit": 1,
+  "secs": 10.3,
+  "timed_out": false,
+  "note": "whole-repo; JSON in raw/ruff-check.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 17.3,
-  "status": "exit=1"
+  "check": "bandit -r",
+  "cmd": "/tmp/opencode/sa-venv/bin/bandit -r . --format json -q",
+  "exit": 1,
+  "secs": 220.0,
+  "timed_out": false,
+  "note": "whole-repo; JSON in raw/bandit.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 10.9,
-  "status": "exit=1"
+  "check": "python -m compileall -q",
+  "cmd": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "exit": null,
+  "secs": 306.3,
+  "timed_out": true,
+  "note": "whole-repo syntax check; failures may be version/extension mismatches"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 6.2,
-  "status": "exit=1"
+  "check": "node --check",
+  "cmd": "node --check <file> (sample)",
+  "exit": "mixed",
+  "secs": null,
+  "timed_out": false,
+  "note": "7 .js files sampled; see raw/node-check.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 600,
-  "exit_code": 1,
-  "duration_s": 7.3,
-  "status": "exit=1"
+  "check": "mypy (bounded subset)",
+  "cmd": "mypy --ignore-missing-imports <top __init__ files>",
+  "exit": 1,
+  "secs": null,
+  "timed_out": false,
+  "note": "20 files subset; full-repo mypy not run (runtime)"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 2400,
-  "exit_code": 0,
-  "duration_s": 234.3,
-  "status": "ok"
- },
- {
-  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 1800,
-  "exit_code": 0,
-  "duration_s": 407.2,
-  "status": "ok"
- },
- {
-  "command": "git status --porcelain",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 120,
-  "exit_code": 0,
-  "duration_s": 7.4,
-  "status": "ok"
- },
- {
-  "command": "(cleanup) removed __pycache__ dirs",
-  "exit_code": null,
-  "duration_s": null,
-  "status": "removed=998"
- },
- {
-  "command": "node --check (bounded, <=150 files, 15s/file)",
-  "exit_code": null,
-  "duration_s": null,
-  "status": "checked=21 failed=2 timeout=0 skipped_cap=0"
- },
- {
-  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/sglang .agents/skills/llm-torch-profiler-analysis/scripts/analyze_llm_torch_profile.py .agents/skills/llm-torch-profiler-analysis/scripts/analyze_sglang_torch_profile.py .agents/skills/llm-torch-profiler-analysis/scripts/make_trtllm_py_executor_override.py .agents/skills/llm-torch-profiler-analysis/scripts/probe_llm_server.py .agents/skills/llm-torch-profiler-analysis/scripts/profile_common.py .agents/skills/llm-torch-profiler-analysis/scripts/render_triage_markdown_bundle.py .agents/skills/llm-torch-profiler-analysis/scripts/triage_kernel_helpers.py .agents/skills/llm-torch-profiler-analysis/scripts/triage_overlap_helpers.py .agents/skills/mechanical-refactor-verify/scripts/mechanical_refactor_proof_generator.py .agents/skills/mechanical-refactor-verify/scripts/mechanical_refactor_reproduction_cli.py .agents/skills/mechanical-refactor-verify/scripts/mechanical_refactor_reproduction_utils.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/conftest.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/generator_testlib.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/test_infer_extract_functions.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/test_infer_extracts.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/test_infer_imports.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/test_infer_moves.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/test_main_single_commit.py .agents/skills/mechanical-refactor-verify/scripts/tests/proof_generator/test_script_and_diff.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/cli_testlib.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/conftest.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/test_classification.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/test_proof_discovery.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/test_report.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/test_skip_passed.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_cli/test_verify_chain.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/conftest.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/reproduction_testlib.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_add_imports.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_call_sites.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_delete_file.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_extract_function.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_extract_symbols_to_new_module.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_extract_to_new_module.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_infra_helpers.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_move_assign.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_move_symbol.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_move_symbol_delegate.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_remove_import.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_remove_imported_name.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_repath_import.py .agents/skills/mechanical-refactor-verify/scripts/tests/reproduction_utils/test_verify_and_run.py .agents/skills/sglang-prod-incident-triage/scripts/incident_artifact_tool.py .agents/skills/sglang-prod-incident-triage/scripts/replay_trusted_request_dump.py .github/audit_permission.py .github/update_ci_permission.py 3rdparty/amd/tuning/benchmark_moe_rocm.py 3rdparty/amd/wheel/sgl-kernel/rocm_hipify.py benchmark/agentic-rollout/explore.py benchmark/agentic-rollout/metrics.py benchmark/agentic-rollout/plot.py benchmark/agentic-rollout/simulate.py benchmark/agentic-rollout/tests/test_explore.py benchmark/agentic-rollout/tests/test_simulate.py benchmark/asr/bench_sglang.py benchmark/bench_adaptive_speculative.py benchmark/bench_attention_sink/bench_attention_sink_triton.py benchmark/bench_linear_attention/bench_cutedsl_kda_decode.py benchmark/bench_linear_attention/bench_fused_gate_cumsum.py benchmark/bench_linear_attention/bench_gdn_decode.py benchmark/bench_linear_attention/bench_gdn_prefill.py benchmark/bench_linear_attention/bench_gdn_prefill_cutedsl.py benchmark/bench_linear_attention/bench_gdn_qkv_split.py benchmark/bench_linear_attention/bench_int8_checkpoint_reuse.py benchmark/bench_linear_attention/bench_kda_decode.py benchmark/bench_linear_attention/bench_kda_flashinfer_mtp.py benchmark/bench_linear_attention/bench_kda_prefill_cutedsl.py benchmark/bench_pynccl_allocator/bench_segment_tracking.py benchmark/bench_rope/benchmark_rope_index.py benchmark/boolq/bench_sglang.py benchmark/boolq/convert_parquet_to_json.py benchmark/disaggregation/bench_cached_prefix.py benchmark/dllm/bench_diffusion_gemma.py benchmark/fla/benchmark_layernorm_gated.py benchmark/hellaswag/bench_sglang.py benchmark/hf3fs/bench_client.py benchmark/hf3fs/bench_storage.py benchmark/hf3fs/bench_zerocopy.py benchmark/hicache/bench_buffer_mode.py benchmark/hicache/bench_hicache_write_back.py benchmark/hicache/bench_host_memory_migration.py benchmark/hicache/bench_long_context.py benchmark/hicache/bench_mix.py benchmark/hicache/bench_multiturn.py benchmark/hicache/bench_serving.py benchmark/hicache/bench_warm_cache.py benchmark/hicache/data_processing.py benchmark/hicache/nextqa.py benchmark/hicache/perf.py benchmark/io/bench_input_ids_validator.py benchmark/io/bench_mm_token_padding.py benchmark/kernels/all_gather/benchmark_aiter.py benchmark/kernels/all_gather/benchmark_mscclpp.py benchmark/kernels/all_reduce/benchmark_aiter.py benchmark/kernels/all_reduce/benchmark_all_reduce.py benchmark/kernels/all_reduce/benchmark_fused_ar_rms_amd.py benchmark/kernels/all_reduce/benchmark_fused_ar_rms_quant_amd.py benchmark/kernels/all_reduce/benchmark_mscclpp.py benchmark/kernels/all_reduce/benchmark_torch_symm_mem.py benchmark/kernels/attention/bench_flash_attention_fp8.py benchmark/kernels/attention/bench_flash_attention_tmem_red_max.py benchmark/kernels/attention/bench_gdn_replayssm_decode.py benchmark/kernels/attention/fa4_benchmark_utils.py benchmark/kernels/attention/sm90_config_search.py benchmark/kernels/bench_block_verification.py benchmark/kernels/bench_fused_gate_sigmoid_mul_add.py benchmark/kernels/bench_fused_rmsnorm_fp8_quant.py benchmark/kernels/bench_fused_sigmoid_mul.py benchmark/kernels/bench_kda_verify_sweep.py benchmark/kernels/bench_paged_mqa_metadata.py benchmark/kernels/decoding_attention_triton/triton_flashinfer_cudnn.py benchmark/kernels/deepep/tuning_deepep.py benchmark/kernels/deepseek/benchmark_cute_dsl_fp8_paged_mqa_logits.py benchmark/kernels/deepseek/benchmark_deepgemm_fp8_gemm.py benchmark/kernels/deepseek/benchmark_deepgemm_fp8_gemm_blackwell.py benchmark/kernels/deepseek/benchmark_deepgemm_fp8_group_gemm.py benchmark/kernels/deepseek/benchmark_q8kv8_kv_gather.py benchmark/kernels/deepseek/benchmark_q8kv8_q_prep.py benchmark/kernels/elementwise/benchmark_concat_mla.py python/sglang/__init__.py",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 600,
-  "exit_code": 2,
-  "duration_s": 0.4,
-  "status": "exit=2"
- },
- {
-  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/sglang python/sglang/__init__.py python/setup.py ... (phase-1b improved subset, <=120 files)",
-  "cwd": "/mnt/f/git-repos/sglang",
-  "timeout_s": 600,
-  "exit_code": 1,
-  "duration_s": 53.5,
-  "status": "exit=1"
+  "check": "secret-pattern git grep",
+  "cmd": "git grep -n -I -E <6 patterns>",
+  "exit": "ran",
+  "secs": null,
+  "timed_out": false,
+  "note": "0 raw hits (capped 300); values redacted"
  }
 ]

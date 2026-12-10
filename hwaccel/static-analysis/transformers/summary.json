@@ -1,0 +1,60 @@
+{
+ "project": "transformers",
+ "clone": "transformers",
+ "revision": "6e8080971c92aad57e61a62c4e684f7d7d3ab27f",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 5247,
+  "md": 1450,
+  "yml": 81,
+  "json": 67,
+  "(none)": 17,
+  "txt": 14,
+  "yaml": 9,
+  "sh": 6,
+  "dockerfile": 6,
+  "model": 6,
+  "png": 3,
+  "bak": 2,
+  "gitignore": 2,
+  "toml": 2,
+  "gitattributes": 1,
+  "cff": 1,
+  "hcl": 1,
+  "typed": 1,
+  "lock": 1,
+  "jpg": 1
+ },
+ "finding_counts_by_severity": {
+  "medium": 2921,
+  "info": 21707,
+  "high": 5
+ },
+ "finding_counts_by_tool": {
+  "ruff": 84,
+  "bandit": 5000,
+  "mypy": 19549
+ },
+ "total_findings": 24633,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

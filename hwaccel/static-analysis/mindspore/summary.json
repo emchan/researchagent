@@ -1,0 +1,59 @@
+{
+ "project": "mindspore",
+ "clone": "mindspore",
+ "revision": "16873579685a1662f10ebd1df068bf512f211869",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "cc": 8912,
+  "h": 8692,
+  "py": 6225,
+  "rst": 2394,
+  "yaml": 748,
+  "c": 737,
+  "cu": 426,
+  "cuh": 414,
+  "txt": 405,
+  "jpg": 297,
+  "(none)": 283,
+  "bin": 245,
+  "cfg": 230,
+  "sh": 207,
+  "png": 179,
+  "npz": 154,
+  "s": 126,
+  "json": 123,
+  "cmake": 92,
+  "tflite": 92
+ },
+ "finding_counts_by_severity": {
+  "info": 8256,
+  "medium": 1622,
+  "high": 122
+ },
+ "finding_counts_by_tool": {
+  "ruff": 5000,
+  "bandit": 5000
+ },
+ "total_findings": 10000,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

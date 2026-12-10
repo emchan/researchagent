@@ -1,94 +1,50 @@
 [
  {
-  "command": "git rev-parse HEAD",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": null,
-  "exit_code": 0,
-  "duration_s": 0.6,
-  "status": "ok"
+  "check": "ruff check",
+  "cmd": "/tmp/opencode/sa-venv/bin/ruff check --output-format json --no-cache .",
+  "exit": 1,
+  "secs": 0.1,
+  "timed_out": false,
+  "note": "whole-repo; JSON in raw/ruff-check.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 0.7,
-  "status": "exit=1"
+  "check": "bandit -r",
+  "cmd": "/tmp/opencode/sa-venv/bin/bandit -r . --format json -q",
+  "exit": 1,
+  "secs": 0.7,
+  "timed_out": false,
+  "note": "whole-repo; JSON in raw/bandit.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 0.1,
-  "status": "exit=1"
+  "check": "python -m compileall -q",
+  "cmd": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "exit": 0,
+  "secs": 1.2,
+  "timed_out": false,
+  "note": "whole-repo syntax check; failures may be version/extension mismatches"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 0.1,
-  "status": "exit=1"
+  "check": "node --check",
+  "cmd": "node --check <file> (sample)",
+  "exit": "mixed",
+  "secs": null,
+  "timed_out": false,
+  "note": "0 .js files sampled; see raw/node-check.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 600,
-  "exit_code": 1,
-  "duration_s": 0.1,
-  "status": "exit=1"
+  "check": "mypy (bounded subset)",
+  "cmd": "mypy --ignore-missing-imports <top __init__ files>",
+  "exit": 1,
+  "secs": null,
+  "timed_out": false,
+  "note": "5 files subset; full-repo mypy not run (runtime)"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 2400,
-  "exit_code": 0,
-  "duration_s": 0.8,
-  "status": "ok"
- },
- {
-  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 1800,
-  "exit_code": 0,
-  "duration_s": 1.3,
-  "status": "ok"
- },
- {
-  "command": "git status --porcelain",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 120,
-  "exit_code": 0,
-  "duration_s": 0.3,
-  "status": "ok"
- },
- {
-  "command": "(cleanup) removed __pycache__ dirs",
-  "exit_code": null,
-  "duration_s": null,
-  "status": "removed=10"
- },
- {
-  "command": "node --check (bounded, <=150 files, 15s/file)",
-  "exit_code": null,
-  "duration_s": null,
-  "status": "checked=0 failed=0 timeout=0 skipped_cap=0"
- },
- {
-  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/sageattention bench/bench_baseline.py bench/bench_fa3.py bench/bench_fa3_fp8.py bench/bench_qk_int8_pv_fp16_cuda.py bench/bench_qk_int8_pv_fp16_triton.py bench/bench_qk_int8_pv_fp8_cuda.py bench/bench_qk_int8_pv_fp8_cuda_sm90.py bench/utils.py example/cogvideox_infer.py example/hunyuan_infer.py example/ltx_infer.py example/mochi_infer.py example/modify_model/modify_hunyuan.py example/modify_model/modify_ltx.py example/modify_model/modify_mochi.py example/modify_model/modify_wan.py example/parallel_sageattn_cogvideo.py example/wan_infer.py sageattention/__init__.py sageattention/core.py sageattention/fa3_wrapper.py sageattention/quant.py sageattention/sm80_compile.py sageattention/sm89_compile.py sageattention/sm90_compile.py sageattention/triton/__init__.py sageattention/triton/attn_qk_int8_block_varlen.py sageattention/triton/attn_qk_int8_per_block.py sageattention/triton/attn_qk_int8_per_block_causal.py sageattention/triton/attn_qk_int8_per_block_causal_varlen.py sageattention/triton/quant_per_block.py sageattention/triton/quant_per_block_varlen.py sageattention/triton/quant_per_thread.py sageattention3_blackwell/sageattn3/__init__.py sageattention3_blackwell/sageattn3/api.py sageattention3_blackwell/sageattn3/blackwell/__init__.py sageattention3_blackwell/sageattn3/quantization/__init__.py sageattention3_blackwell/setup.py setup.py",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 600,
-  "exit_code": 2,
-  "duration_s": 0.2,
-  "status": "exit=2"
- },
- {
-  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/sageattention sageattention/__init__.py setup.py ... (phase-1b improved subset, <=120 files)",
-  "cwd": "/mnt/f/git-repos/sageattention",
-  "timeout_s": 600,
-  "exit_code": 1,
-  "duration_s": 0.8,
-  "status": "exit=1"
+  "check": "secret-pattern git grep",
+  "cmd": "git grep -n -I -E <6 patterns>",
+  "exit": "ran",
+  "secs": null,
+  "timed_out": false,
+  "note": "0 raw hits (capped 300); values redacted"
  }
 ]

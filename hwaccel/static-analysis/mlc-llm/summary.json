@@ -1,0 +1,60 @@
+{
+ "project": "mlc-llm",
+ "clone": "mlc-llm",
+ "revision": "ca6274826acda36fc87c9f40218a8819318ff6bb",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 444,
+  "cc": 45,
+  "h": 43,
+  "rst": 26,
+  "md": 22,
+  "json": 20,
+  "swift": 18,
+  "xml": 17,
+  "(none)": 15,
+  "kt": 14,
+  "sh": 11,
+  "png": 10,
+  "svg": 10,
+  "gitignore": 8,
+  "gradle": 7,
+  "yaml": 6,
+  "txt": 6,
+  "properties": 4,
+  "bat": 4,
+  "yml": 3
+ },
+ "finding_counts_by_severity": {
+  "info": 1620,
+  "medium": 25,
+  "high": 3
+ },
+ "finding_counts_by_tool": {
+  "ruff": 3,
+  "bandit": 1354,
+  "mypy": 291
+ },
+ "total_findings": 1648,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

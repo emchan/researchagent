@@ -1,8 +1,12 @@
-{
- "total_found": 2,
- "checked": 2,
- "skipped_cap": 0,
- "failed": [],
- "passed": 2,
- "timeout": []
-}
+[
+ {
+  "file": "examples/rest/nodejs/sample_client.js",
+  "exit": 0,
+  "stderr": ""
+ },
+ {
+  "file": "examples/rest/nodejs/sample_openai.js",
+  "exit": 0,
+  "stderr": ""
+ }
+]

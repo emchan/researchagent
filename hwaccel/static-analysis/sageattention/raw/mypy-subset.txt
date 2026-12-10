@@ -1,24 +1,4 @@
-sageattention/__init__.py
-setup.py
-bench/bench_baseline.py
-bench/bench_fa3.py
-bench/bench_fa3_fp8.py
-bench/bench_qk_int8_pv_fp16_cuda.py
-bench/bench_qk_int8_pv_fp16_triton.py
-bench/bench_qk_int8_pv_fp8_cuda.py
-bench/bench_qk_int8_pv_fp8_cuda_sm90.py
-bench/utils.py
-sageattention/core.py
-sageattention/fa3_wrapper.py
-sageattention/quant.py
-sageattention/sm80_compile.py
-sageattention/sm89_compile.py
-sageattention/sm90_compile.py
-sageattention/triton/attn_qk_int8_block_varlen.py
-sageattention/triton/attn_qk_int8_per_block.py
-sageattention/triton/attn_qk_int8_per_block_causal.py
-sageattention/triton/attn_qk_int8_per_block_causal_varlen.py
-sageattention/triton/quant_per_block.py
-sageattention/triton/quant_per_block_varlen.py
-sageattention/triton/quant_per_thread.py
-sageattention3_blackwell/sageattn3/api.py
+sageattention/quant.py:20: error: Module "sageattention" has no attribute "_fused"  [attr-defined]
+sageattention/sm90_compile.py:1: error: Module "sageattention" has no attribute "_qattn_sm90"  [attr-defined]
+sageattention/sm89_compile.py:1: error: Module "sageattention" has no attribute "_qattn_sm89"  [attr-defined]
+sageattention/sm80_compile.py:1: error: Module "sageattention" has no attribute "_qattn_sm80"  [attr-defined]

@@ -1,7 +1,6 @@
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:01:34
 {
   "errors": [],
-  "generated_at": "2026-12-09T18:35:43Z",
+  "generated_at": "2026-12-09T23:59:38Z",
   "metrics": {
     "./ci/official/utilities/convert_msys_paths_to_win_paths.py": {
       "CONFIDENCE.HIGH": 0,
@@ -76064,26 +76063,3 @@ Working... ━━━━━━━━━━━━━━━━━━━━━━━
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None
-[_py_warnings]	WARNING	"\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
-
-[_py_warnings]	WARNING	"\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
-

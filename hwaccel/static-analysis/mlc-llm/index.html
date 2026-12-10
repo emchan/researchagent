@@ -52,8 +52,73 @@ evidence classes kept separate: no-findings ≠ not-checked ≠ failed ≠ timed
 <div class="filterbar" style="max-width:1100px;margin:0 auto;padding:0 20px">
 <input id="q" type="search" placeholder="Live search all panels…" aria-label="Search">
 </div>
-<section class="panel on" id="panel-index"><h2>Overview</h2></section><section class="panel" id="panel-findings"><h2>Findings</h2><div class="filterbar"><input id="fq" type="search" placeholder="Filter findings…"><select id="sev"><option value="">All severities</option><option>high</option><option>medium</option><option>info</option></select></div><p>No findings rows.</p></section><section class="panel" id="panel-checks"><h2>Checks run</h2></section><section class="panel" id="panel-tools"><h2>Tools</h2></section><section class="panel" id="panel-languages"><h2>Languages</h2></section><section class="panel" id="panel-unscanned"><h2>Unscanned</h2></section>
-
+<section class="panel on" id="panel-index"><h2>Overview</h2><h1 id="static-analysis-mlc-llm">Static analysis — mlc-llm <a href="#static-analysis-mlc-llm" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>Generated 2026-12-09 by Qwen4 35B A3B (hwaccel README step 15). Clone <code>mlc-llm</code> @ <code>ca6274826acd</code>; license: LICENSE.</p>
+<p>**Findings:** 1648 rows — info: 1620, medium: 25, high: 3.</p>
+<p>**Tools run:** ruff (whole repo), bandit (whole repo), compileall (whole repo), node --check (sample), mypy (bounded subset), secret-pattern git grep (capped, redacted).</p>
+<p>**Not run (honest):** clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, device-code compilation (no GPU toolchains), full-repo mypy.</p>
+<p>Cross-references: <a href="../docs/kernels.md">docs/kernels.md</a> · <a href="../docs/findings.md">docs/findings.md</a> · <a href="../docs/callgraph.md">docs/callgraph.md</a> · <a href="../docs/authors.md">docs/authors.md</a> · <a href="../docs/dependencies.md">docs/dependencies.md</a> · <a href="../docs/drivers.md">docs/drivers.md</a> · <a href="../docs/academy.md">docs/academy.md</a></p></section><section class="panel" id="panel-findings"><h2>Findings</h2><h1 id="mlc-llm-findings">mlc-llm — findings <a href="#mlc-llm-findings" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>1648 rows; by severity: info 1620, medium 25, high 3.</p>
+<p>See findings.csv / findings.json for the full row set. Evidence classes: no-findings ≠ not-checked ≠ failed ≠ timed-out ≠ unsupported. Secret values [REDACTED].</p></section><section class="panel" id="panel-checks"><h2>Checks run</h2><h1 id="mlc-llm-checks-run">mlc-llm — checks run <a href="#mlc-llm-checks-run" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>Generated 2026-12-09 by Qwen4 35B A3B (hwaccel README step 15).</p>
+<ul>
+<li>**ruff check**: exit 1, 0.4s — whole-repo; JSON in raw/ruff-check.json</li>
+<li>**bandit -r**: exit 1, 7.6s — whole-repo; JSON in raw/bandit.json</li>
+<li>**python -m compileall -q**: exit 0, 15.3s — whole-repo syntax check; failures may be version/extension mismatches</li>
+<li>**node --check**: exit mixed, Nones — 2 .js files sampled; see raw/node-check.json</li>
+<li>**mypy (bounded subset)**: exit 1, Nones — 20 files subset; full-repo mypy not run (runtime)</li>
+<li>**secret-pattern git grep**: exit ran, Nones — 0 raw hits (capped 300); values redacted</li>
+</ul>
+<p>Not run (recorded, not faked): clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs in this environment), full-repo mypy, tests/examples compiler coverage.</p></section><section class="panel" id="panel-tools"><h2>Tools</h2><h1 id="mlc-llm-tool-availability">mlc-llm — tool availability <a href="#mlc-llm-tool-availability" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<ul>
+<li>ruff ruff 0.17.6</li>
+<li>bandit bandit 1.9.4</li>
+<li>mypy mypy 2.4.1 (compiled: yes)</li>
+<li>python 3.14.10 (compileall)</li>
+<li>node v18.19.1</li>
+<li>MISSING (recorded, not faked): clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, go, miri, sanitizers</li>
+</ul></section><section class="panel" id="panel-languages"><h2>Languages</h2><h1 id="mlc-llm-language-inventory">mlc-llm — language inventory <a href="#mlc-llm-language-inventory" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>Clone: <code>mlc-llm</code> @ <code>ca6274826acd</code></p>
+<ul>
+<li><code>py</code>: 444 files</li>
+<li><code>cc</code>: 45 files</li>
+<li><code>h</code>: 43 files</li>
+<li><code>rst</code>: 26 files</li>
+<li><code>md</code>: 22 files</li>
+<li><code>json</code>: 20 files</li>
+<li><code>swift</code>: 18 files</li>
+<li><code>xml</code>: 17 files</li>
+<li><code>(none)</code>: 15 files</li>
+<li><code>kt</code>: 14 files</li>
+<li><code>sh</code>: 11 files</li>
+<li><code>png</code>: 10 files</li>
+<li><code>svg</code>: 10 files</li>
+<li><code>gitignore</code>: 8 files</li>
+<li><code>gradle</code>: 7 files</li>
+<li><code>yaml</code>: 6 files</li>
+<li><code>txt</code>: 6 files</li>
+<li><code>properties</code>: 4 files</li>
+<li><code>bat</code>: 4 files</li>
+<li><code>yml</code>: 3 files</li>
+<li><code>plist</code>: 3 files</li>
+<li><code>gif</code>: 3 files</li>
+<li><code>pro</code>: 2 files</li>
+<li><code>jar</code>: 2 files</li>
+<li><code>js</code>: 2 files</li>
+<li><code>pbxproj</code>: 2 files</li>
+<li><code>xcworkspacedata</code>: 2 files</li>
+<li><code>entitlements</code>: 2 files</li>
+<li><code>html</code>: 2 files</li>
+<li><code>gitmodules</code>: 1 files</li>
+</ul></section><section class="panel" id="panel-unscanned"><h2>Unscanned</h2><h1 id="mlc-llm-unscanned-not-covered">mlc-llm — unscanned / not covered <a href="#mlc-llm-unscanned-not-covered" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<ul>
+<li>Device-code compilation (CUDA/HIP/SYCL/Metal): unsupported in this environment (no toolchains/GPUs) — inventoried via extension counts + symbol index only.</li>
+<li>clang-tidy/cppcheck/semgrep/CodeQL/shellcheck: not installed — recorded as tool-availability gaps.</li>
+<li>Full-repo mypy: not run (runtime); bounded subset only.</li>
+<li>Tests/examples/benchmarks compiler coverage: inventoried, not compiled.</li>
+<li>Secret-pattern scan capped at 300 hits/project (raw totals in normalized/).</li>
+</ul></section>
+<p class="meta">summary.json: <code>{&quot;project&quot;: &quot;mlc-llm&quot;, &quot;clone&quot;: &quot;mlc-llm&quot;, &quot;revision&quot;: &quot;ca6274826acda36fc87c9f40218a8819318ff6bb&quot;, &quot;checked_date&quot;: &quot;2026-12-09&quot;, &quot;license&quot;: &quot;LICENSE&quot;, &quot;language_counts&quot;: {&quot;py&quot;: 444, &quot;cc&quot;: 45, &quot;h&quot;: 43, &quot;rst&quot;: 26, &quot;md&quot;: 22, &quot;json&quot;: 20, &quot;swift&quot;: 18, &quot;xml&quot;: 17, &quot;(none)&quot;: 15, &quot;kt&quot;: 14, &quot;sh&quot;: 11, &quot;png&quot;: 10, &quot;svg&quot;: 10, &quot;gitignore&quot;: 8, &quot;gradle&quot;: 7, &quot;yaml&quot;: 6, &quot;txt&quot;: 6, &quot;properties&quot;: 4, &quot;bat&quot;: 4, &quot;yml&quot;: 3}, &quot;finding_counts_by_severity&quot;: {&quot;info&quot;: 1620, &quot;medium&quot;: 25, &quot;high&quot;: 3}, &quot;finding_counts_by_tool&quot;: {&quot;ruff&quot;: 3, &quot;bandit&quot;: 1354, &quot;mypy&quot;: 291}, &quot;total_findings&quot;: 1648, &quot;ran&quot;: [&quot;ruff check&quot;, &quot;bandit -r&quot;, &quot;python -m compileall -q&quot;, &quot;node --check&quot;, &quot;mypy (bounded subset)&quot;, &quot;secret-pattern git grep&quot;], &quot;not_run&quot;: [&quot;clang-tidy&quot;, &quot;cppcheck&quot;, &quot;semgrep&quot;, &quot;CodeQL&quot;, &quot;shellcheck&quot;, &quot;go vet&quot;, &quot;CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)&quot;, &quot;full-repo mypy (runtime)&quot;, &quot;tests/examples compiler coverage (inventoried only)&quot;], &quot;notes&quot;: &quot;secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives&quot;}</code></p>
 </main>
 <footer>hwaccel static-analysis per-project report · AI-generated — may contain mistakes; verify claims against source.
 Shared scaffolding: ../REPORTING.md · aggregate: <a href="../docs/static-analysis.html">docs/static-analysis</a>.</footer>

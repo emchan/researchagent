@@ -1,0 +1,60 @@
+{
+ "project": "tensorflow",
+ "clone": "tensorflow",
+ "revision": "9ba2fdcec7c9962ef4937b6ff5ecd360ffa13ecf",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "cc": 11208,
+  "pbtxt": 8629,
+  "h": 6724,
+  "py": 3233,
+  "(none)": 1694,
+  "mlir": 1558,
+  "md": 1258,
+  "hlo": 590,
+  "bzl": 386,
+  "proto": 364,
+  "sh": 241,
+  "html": 238,
+  "java": 179,
+  "td": 177,
+  "png": 170,
+  "patch": 161,
+  "build": 136,
+  "pyi": 111,
+  "tmpl": 107,
+  "bazel": 106
+ },
+ "finding_counts_by_severity": {
+  "info": 6736,
+  "medium": 1129,
+  "high": 136
+ },
+ "finding_counts_by_tool": {
+  "ruff": 5000,
+  "bandit": 1660,
+  "mypy": 1341
+ },
+ "total_findings": 8001,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

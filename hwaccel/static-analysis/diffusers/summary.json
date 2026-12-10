@@ -1,0 +1,57 @@
+{
+ "project": "diffusers",
+ "clone": "diffusers",
+ "revision": "04b62f96b5654d5410ffd243da81e6ea3965b757",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 2271,
+  "md": 650,
+  "txt": 63,
+  "yml": 47,
+  "(none)": 9,
+  "sh": 6,
+  "yaml": 5,
+  "json": 4,
+  "ipynb": 3,
+  "gitignore": 2,
+  "in": 2,
+  "toml": 2,
+  "png": 2,
+  "cff": 1,
+  "jpg": 1,
+  "typed": 1,
+  "mid": 1
+ },
+ "finding_counts_by_severity": {
+  "info": 23032,
+  "medium": 844,
+  "high": 2
+ },
+ "finding_counts_by_tool": {
+  "ruff": 1,
+  "bandit": 5000,
+  "mypy": 18877
+ },
+ "total_findings": 23878,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

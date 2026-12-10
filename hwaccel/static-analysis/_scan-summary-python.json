@@ -1,0 +1,17 @@
+[
+ {
+  "project": "vllm",
+  "findings": 5011,
+  "sev": {
+   "medium": 220,
+   "info": 4790,
+   "high": 1
+  },
+  "ruff": "ruff: 11 diagnostics (exit 1)",
+  "bandit": "bandit: 77251 results (exit 1)",
+  "compileall": "compileall: exit 0, 0 failure listing(s)",
+  "secrets": 0,
+  "js_checked": 7,
+  "mypy_files": 20
+ }
+]

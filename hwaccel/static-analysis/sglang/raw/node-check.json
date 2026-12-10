@@ -1,19 +1,37 @@
-{
- "total_found": 21,
- "checked": 21,
- "skipped_cap": 0,
- "failed": [
-  {
-   "file": "python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/options.js",
-   "status": "exit=1",
-   "output": "\n[stderr]\n(node:535953) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/sglang/python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/options.js:1\nimport { app } from '../../../scripts/app.js';\n^^^^^^\n\nSyntaxError: Cannot use import statement outside a module\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/modules/c"
-  },
-  {
-   "file": "python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/worker_status.js",
-   "status": "exit=1",
-   "output": "\n[stderr]\n(node:535983) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/sglang/python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/worker_status.js:1\nimport { app } from '../../../scripts/app.js';\n^^^^^^\n\nSyntaxError: Cannot use import statement outside a module\n    at internalCompileFunction (node:internal/vm:73:18)\n    at wrapSafe (node:internal/mod"
-  }
- ],
- "passed": 19,
- "timeout": []
-}
+[
+ {
+  "file": "benchmark/agentic-rollout/viewer.js",
+  "exit": 0,
+  "stderr": ""
+ },
+ {
+  "file": "python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/options.js",
+  "exit": 1,
+  "stderr": "(node:561854) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/sglang/python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/options.js:1\nimport { app } from"
+ },
+ {
+  "file": "python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/worker_status.js",
+  "exit": 1,
+  "stderr": "(node:561864) Warning: To load an ES module, set \"type\": \"module\" in the package.json or use the .mjs extension.\n(Use `node --trace-warnings ...` to show where the warning was created)\n/mnt/f/git-repos/sglang/python/sglang/multimodal_gen/apps/ComfyUI_SGLDiffusion/web/worker_status.js:1\nimport { app "
+ },
+ {
+  "file": "python/sglang/multimodal_gen/apps/realtime_webui/app.js",
+  "exit": 0,
+  "stderr": ""
+ },
+ {
+  "file": "python/sglang/multimodal_gen/apps/realtime_webui/decoder_worker.js",
+  "exit": 0,
+  "stderr": ""
+ },
+ {
+  "file": "python/sglang/multimodal_gen/apps/realtime_webui/playback_controller.js",
+  "exit": 0,
+  "stderr": ""
+ },
+ {
+  "file": "python/sglang/multimodal_gen/apps/realtime_webui/playback_controller_test.js",
+  "exit": 0,
+  "stderr": ""
+ }
+]

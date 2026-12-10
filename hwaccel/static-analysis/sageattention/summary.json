@@ -1,0 +1,55 @@
+{
+ "project": "sageattention",
+ "clone": "sageattention",
+ "revision": "cd00653e84f8ad2e456c71d8ce1a915b13a960f3",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "png": 41,
+  "py": 39,
+  "h": 20,
+  "cu": 12,
+  "cuh": 10,
+  "md": 4,
+  "gif": 4,
+  "cpp": 4,
+  "gitignore": 2,
+  "yml": 1,
+  "(none)": 1,
+  "in": 1,
+  "sh": 1,
+  "txt": 1,
+  "toml": 1
+ },
+ "finding_counts_by_severity": {
+  "info": 168,
+  "medium": 44,
+  "high": 1
+ },
+ "finding_counts_by_tool": {
+  "ruff": 143,
+  "bandit": 66,
+  "mypy": 4
+ },
+ "total_findings": 213,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

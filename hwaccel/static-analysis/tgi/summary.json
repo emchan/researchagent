@@ -1,0 +1,59 @@
+{
+ "project": "tgi",
+ "clone": "tgi",
+ "revision": "b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 380,
+  "json": 206,
+  "rs": 64,
+  "md": 56,
+  "(none)": 30,
+  "cuh": 22,
+  "toml": 18,
+  "yaml": 17,
+  "txt": 11,
+  "cu": 9,
+  "lock": 8,
+  "nix": 8,
+  "gitignore": 7,
+  "sh": 7,
+  "yml": 6,
+  "png": 5,
+  "cpp": 5,
+  "cmake": 3,
+  "hpp": 3,
+  "h": 3
+ },
+ "finding_counts_by_severity": {
+  "info": 5765,
+  "medium": 291
+ },
+ "finding_counts_by_tool": {
+  "ruff": 4329,
+  "bandit": 1725,
+  "node-check": 2
+ },
+ "total_findings": 6056,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

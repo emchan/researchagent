@@ -1,0 +1,60 @@
+{
+ "project": "deepspeed",
+ "clone": "deepspeed",
+ "revision": "c5423193a52109a8d12dd506f37a140688d19679",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 1205,
+  "png": 235,
+  "md": 170,
+  "h": 126,
+  "cpp": 71,
+  "cu": 47,
+  "yml": 32,
+  "html": 31,
+  "json": 27,
+  "(none)": 26,
+  "rst": 20,
+  "cuh": 15,
+  "txt": 13,
+  "sh": 11,
+  "gif": 11,
+  "scss": 9,
+  "svg": 7,
+  "jpg": 6,
+  "pdf": 6,
+  "bat": 3
+ },
+ "finding_counts_by_severity": {
+  "info": 9590,
+  "medium": 1348,
+  "high": 1
+ },
+ "finding_counts_by_tool": {
+  "ruff": 5000,
+  "bandit": 5000,
+  "mypy": 939
+ },
+ "total_findings": 10939,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

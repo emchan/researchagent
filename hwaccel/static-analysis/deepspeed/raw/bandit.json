@@ -1,7 +1,6 @@
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:23
 {
   "errors": [],
-  "generated_at": "2026-12-09T18:27:20Z",
+  "generated_at": "2026-12-09T23:29:30Z",
   "metrics": {
     "./accelerator/__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -184900,8 +184899,3 @@ Working... ━━━━━━━━━━━━━━━━━━━━━━━
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None

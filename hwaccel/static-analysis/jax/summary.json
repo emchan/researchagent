@@ -1,0 +1,59 @@
+{
+ "project": "jax",
+ "clone": "jax",
+ "revision": "64c594abe8fb850dbfe9349607585cc3fd0141fc",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 1092,
+  "md": 180,
+  "cc": 143,
+  "h": 107,
+  "rst": 92,
+  "(none)": 58,
+  "svg": 56,
+  "pyi": 47,
+  "ipynb": 41,
+  "yml": 40,
+  "sh": 36,
+  "png": 32,
+  "bazel": 22,
+  "txt": 21,
+  "bzl": 14,
+  "yaml": 10,
+  "patch": 9,
+  "toml": 8,
+  "lds": 7,
+  "td": 5
+ },
+ "finding_counts_by_severity": {
+  "info": 5459,
+  "high": 9,
+  "medium": 39
+ },
+ "finding_counts_by_tool": {
+  "bandit": 3631,
+  "mypy": 1876
+ },
+ "total_findings": 5507,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

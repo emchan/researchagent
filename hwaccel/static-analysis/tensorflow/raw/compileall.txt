@@ -1,5 +1,3 @@
-
-[stderr]
 ./tensorflow/python/autograph/tests/early_return_test.py:123: SyntaxWarning: 'return' in a 'finally' block
   return 1  # pylint: disable=lost-exception
 ./tensorflow/python/autograph/tests/early_return_test.py:125: SyntaxWarning: 'return' in a 'finally' block

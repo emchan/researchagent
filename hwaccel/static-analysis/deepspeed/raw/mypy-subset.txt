@@ -1,120 +1,1280 @@
-deepspeed/__init__.py
-setup.py
-deepspeed/autotuning/autotuner.py
-deepspeed/autotuning/config.py
-deepspeed/autotuning/constants.py
-deepspeed/autotuning/scheduler.py
-deepspeed/autotuning/tuner/base_tuner.py
-deepspeed/autotuning/tuner/cost_model.py
-deepspeed/autotuning/tuner/index_based_tuner.py
-deepspeed/autotuning/tuner/model_based_tuner.py
-deepspeed/autotuning/tuner/utils.py
-deepspeed/checkpoint/affine.py
-deepspeed/checkpoint/affine_geometry.py
-deepspeed/checkpoint/affine_replica_policy.py
-deepspeed/checkpoint/affine_transfer.py
-deepspeed/checkpoint/affine_transfer_analysis.py
-deepspeed/checkpoint/affine_transfer_calibration.py
-deepspeed/checkpoint/affine_transfer_cost.py
-deepspeed/checkpoint/affine_transfer_executor.py
-deepspeed/checkpoint/autoep_affine.py
-deepspeed/checkpoint/autoep_universal.py
-deepspeed/checkpoint/autoep_zero3_metadata.py
-deepspeed/checkpoint/deepspeed_checkpoint.py
-deepspeed/checkpoint/ds_to_universal.py
-deepspeed/checkpoint/reshape_3d_utils.py
-deepspeed/checkpoint/reshape_meg_2d.py
-deepspeed/checkpoint/reshape_utils.py
-deepspeed/checkpoint/universal_checkpoint.py
-deepspeed/checkpoint/zero_affine.py
-deepspeed/checkpoint/zero_checkpoint.py
-deepspeed/comm/backend.py
-deepspeed/comm/ccl.py
-deepspeed/comm/comm.py
-deepspeed/comm/custom_collective.py
-deepspeed/comm/mori.py
-deepspeed/comm/pg_utils.py
-deepspeed/comm/reduce_op.py
-deepspeed/comm/torch.py
-deepspeed/compat.py
-deepspeed/compile/custom_ops/all_to_all.py
-deepspeed/compile/custom_ops/sp_compat.py
-deepspeed/compile/custom_ops/sp_dp_registry.py
-deepspeed/compile/custom_ops/tp_collectives.py
-deepspeed/compile/fx.py
-deepspeed/compile/graph_param.py
-deepspeed/compile/inductor.py
-deepspeed/compile/init_sp.py
-deepspeed/compile/init_tp.py
-deepspeed/compile/init_z1_and_2.py
-deepspeed/compile/init_z3.py
-deepspeed/compile/input_storage.py
-deepspeed/compile/list_schedule.py
-deepspeed/compile/partitioner.py
-deepspeed/compile/passes/contract.py
-deepspeed/compile/passes/long_context_checkpointing.py
-deepspeed/compile/passes/offload_activation.py
-deepspeed/compile/passes/offload_adam_states.py
-deepspeed/compile/passes/offload_parameters.py
-deepspeed/compile/passes/prefetch.py
-deepspeed/compile/passes/selective_gather.py
-deepspeed/compile/passes/sp_compile.py
-deepspeed/compile/passes/tp_compile.py
-deepspeed/compile/passes/zero3_compile.py
-deepspeed/compile/passes/zero_1_and_2_compile.py
-deepspeed/compile/patch_compiled_func.py
-deepspeed/compile/patch_fake_tensor.py
-deepspeed/compile/profilers/comm_profile.py
-deepspeed/compile/profilers/graph_profile.py
-deepspeed/compile/util.py
-deepspeed/compile/z3_eager_fallback.py
-deepspeed/compression/helper.py
-deepspeed/env_report.py
-deepspeed/git_version_info.py
-deepspeed/inference/engine.py
-deepspeed/inference/quantization/layers.py
-deepspeed/inference/quantization/quantization.py
-deepspeed/inference/quantization/quantization_context.py
-deepspeed/inference/v2/allocator.py
-deepspeed/inference/v2/checkpoint/base_engine.py
-deepspeed/inference/v2/checkpoint/huggingface_engine.py
-deepspeed/inference/v2/checkpoint/in_memory_engine.py
-deepspeed/inference/v2/config_v2.py
-deepspeed/inference/v2/engine_factory.py
-deepspeed/inference/v2/engine_v2.py
-deepspeed/inference/v2/inference_parameter.py
-deepspeed/inference/v2/inference_utils.py
-deepspeed/inference/v2/kernels/core_ops/bias_activations/bias_activation.py
-deepspeed/inference/v2/kernels/core_ops/blas_kernels/blas_linear.py
-deepspeed/inference/v2/kernels/core_ops/cuda_layer_norm/cuda_fp_ln_base.py
-deepspeed/inference/v2/kernels/core_ops/cuda_layer_norm/cuda_ln.py
-deepspeed/inference/v2/kernels/core_ops/cuda_layer_norm/cuda_post_ln.py
-deepspeed/inference/v2/kernels/core_ops/cuda_layer_norm/cuda_pre_ln.py
-deepspeed/inference/v2/kernels/core_ops/cuda_linear/cuda_linear.py
-deepspeed/inference/v2/kernels/core_ops/cuda_rms_norm/rms_norm.py
-deepspeed/inference/v2/kernels/core_ops/cuda_rms_norm/rms_norm_base.py
-deepspeed/inference/v2/kernels/core_ops/cuda_rms_norm/rms_pre_norm.py
-deepspeed/inference/v2/kernels/core_ops/gated_activations/gated_activation.py
-deepspeed/inference/v2/kernels/cutlass_ops/mixed_gemm/mixed_gemm.py
-accelerator/abstract_accelerator.py
-accelerator/cpu_accelerator.py
-accelerator/cuda_accelerator.py
-accelerator/hpu_accelerator.py
-accelerator/klxpu_accelerator.py
-accelerator/mlu_accelerator.py
-accelerator/mps_accelerator.py
-accelerator/npu_accelerator.py
-accelerator/real_accelerator.py
-accelerator/sdaa_accelerator.py
-accelerator/supa_accelerator.py
-accelerator/xpu_accelerator.py
-ci/accelerate.py
-ci/check_paths.py
-ci/classify_multirank_exit.py
-ci/install_accelerate.py
-ci/test_classify_multirank_exit.py
-ci/test_install_accelerate.py
-ci/test_tests_fetcher.py
-ci/test_torch_latest.py
-ci/tests_fetcher.py
-ci/torch_latest.py
+deepspeed/ops/fp_quantizer/fp8_gemm_triton.py:19: error: Need type annotation for "_fitting_num_stages" (hint: "_fitting_num_stages: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/inference/v2/ragged/sequence_descriptor.py:132: error: "tuple[Any, ...]" has no attribute "shape"  [attr-defined]
+deepspeed/inference/v2/ragged/sequence_descriptor.py:133: error: "tuple[Any, ...]" has no attribute "shape"  [attr-defined]
+deepspeed/inference/v2/inference_utils.py:14: error: Enum members must be left unannotated  [misc]
+deepspeed/inference/v2/inference_utils.py:14: note: See https://typing.readthedocs.io/en/latest/spec/enums.html#defining-members
+deepspeed/inference/v2/inference_utils.py:15: error: Enum members must be left unannotated  [misc]
+deepspeed/inference/v2/inference_utils.py:15: note: See https://typing.readthedocs.io/en/latest/spec/enums.html#defining-members
+deepspeed/comm/constants.py:51: error: Need type annotation for "COMMS_LOGGER_PROF_OPS_DEFAULT" (hint: "COMMS_LOGGER_PROF_OPS_DEFAULT: list[<type>] = ...")  [var-annotated]
+deepspeed/ops/triton_ops/subchannel_quant.py:670: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/ops/triton_ops/group_gemm_triton.py:131: error: "int" has no attribute "to"  [attr-defined]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:64: error: Unsupported operand types for % ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:64: note: Both left and right operands are unions
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:67: error: Unsupported operand types for * ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:67: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:67: note: Left operand is of type "int | Any"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:71: error: Unsupported operand types for <= ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:71: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:71: error: Unsupported operand types for % ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:75: error: Unsupported operand types for > ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:75: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:75: error: Unsupported operand types for % ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:75: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:78: error: Unsupported operand types for <= ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:78: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:96: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:96: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:100: error: Unsupported operand types for + ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:100: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:103: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:103: note: Both left and right operands are unions
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:149: error: Unsupported operand types for <= ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:149: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:150: error: Unsupported operand types for % ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:150: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:153: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:153: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:154: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:154: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:154: error: Unsupported left operand type for // ("None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:154: note: Both left and right operands are unions
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:158: error: Unsupported operand types for % ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:158: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:161: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:161: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:163: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:163: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:163: error: Unsupported left operand type for // ("None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/qkv.py:163: note: Both left and right operands are unions
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:36: error: Unsupported operand types for * ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:36: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:39: error: Unsupported operand types for % ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:39: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:42: error: Unsupported operand types for % ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:42: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:51: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:51: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:56: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:56: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:56: error: Unsupported left operand type for // ("None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:56: note: Both left and right operands are unions
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:97: error: Unsupported operand types for <= ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:97: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:98: error: Unsupported operand types for % ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:98: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:99: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:99: note: Left operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:100: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:100: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:100: error: Unsupported left operand type for // ("None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:100: note: Both left and right operands are unions
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:104: error: Unsupported operand types for % ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:104: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:105: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:105: note: Right operand is of type "int | None"
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:107: error: Unsupported operand types for // ("int" and "None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:107: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:107: error: Unsupported left operand type for // ("None")  [operator]
+deepspeed/inference/v2/model_implementations/sharding/attn_out.py:107: note: Both left and right operands are unions
+deepspeed/moe/ep_router.py:102: error: Incompatible types in assignment (expression has type "RoutingReplay | None", variable has type "None")  [assignment]
+deepspeed/moe/ep_router.py:103: error: Incompatible types in assignment (expression has type "str | None", variable has type "None")  [assignment]
+deepspeed/checkpoint/affine_transfer.py:211: error: No overload variant of "int" matches argument type "object"  [call-overload]
+deepspeed/checkpoint/affine_transfer.py:211: note: Possible overload variants:
+deepspeed/checkpoint/affine_transfer.py:211: note:     def int(str | Buffer | SupportsInt | SupportsIndex = ..., /) -> int
+deepspeed/checkpoint/affine_transfer.py:211: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+deepspeed/checkpoint/affine_transfer.py:212: error: No overload variant of "int" matches argument type "object"  [call-overload]
+deepspeed/checkpoint/affine_transfer.py:212: note: Possible overload variants:
+deepspeed/checkpoint/affine_transfer.py:212: note:     def int(str | Buffer | SupportsInt | SupportsIndex = ..., /) -> int
+deepspeed/checkpoint/affine_transfer.py:212: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+deepspeed/checkpoint/affine_transfer.py:213: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+deepspeed/checkpoint/affine_transfer.py:214: error: No overload variant of "int" matches argument type "object"  [call-overload]
+deepspeed/checkpoint/affine_transfer.py:214: note: Possible overload variants:
+deepspeed/checkpoint/affine_transfer.py:214: note:     def int(str | Buffer | SupportsInt | SupportsIndex = ..., /) -> int
+deepspeed/checkpoint/affine_transfer.py:214: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+deepspeed/checkpoint/affine_transfer.py:215: error: No overload variant of "int" matches argument type "object"  [call-overload]
+deepspeed/checkpoint/affine_transfer.py:215: note: Possible overload variants:
+deepspeed/checkpoint/affine_transfer.py:215: note:     def int(str | Buffer | SupportsInt | SupportsIndex = ..., /) -> int
+deepspeed/checkpoint/affine_transfer.py:215: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+deepspeed/checkpoint/affine_transfer.py:216: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+deepspeed/checkpoint/affine_transfer.py:217: error: No overload variant of "int" matches argument type "object"  [call-overload]
+deepspeed/checkpoint/affine_transfer.py:217: note: Possible overload variants:
+deepspeed/checkpoint/affine_transfer.py:217: note:     def int(str | Buffer | SupportsInt | SupportsIndex = ..., /) -> int
+deepspeed/checkpoint/affine_transfer.py:217: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+deepspeed/checkpoint/affine_transfer.py:664: error: Incompatible types in assignment (expression has type "tuple[ReplicaRequest, ...]", variable has type "list[ReplicaRequest]")  [assignment]
+deepspeed/checkpoint/affine_transfer.py:684: error: Argument 1 to "len" has incompatible type "int | Sequence[ReplicaPart]"; expected "Sized"  [arg-type]
+deepspeed/checkpoint/affine_transfer.py:734: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+deepspeed/checkpoint/affine_transfer.py:769: error: Value of type "Mapping[str, int] | None" is not indexable  [index]
+deepspeed/compat.py:13: error: Incompatible types in assignment (expression has type "None", variable has type Module)  [assignment]
+deepspeed/compat.py:28: error: Incompatible return value type (got "object", expected "dict[str, Any]")  [return-value]
+deepspeed/inference/v2/model_implementations/parameter_base.py:15: error: Type[...] can't contain "Type[...]"  [valid-type]
+deepspeed/inference/v2/model_implementations/parameter_base.py:16: error: Type[...] can't contain "Type[...]"  [valid-type]
+deepspeed/inference/v2/model_implementations/parameter_base.py:163: error: "ParameterBase" has no attribute "n_dependencies"  [attr-defined]
+deepspeed/inference/v2/model_implementations/parameter_base.py:167: error: Item "None" of "type[Any] | None" has no attribute "finalization_callback"  [union-attr]
+deepspeed/inference/v2/model_implementations/parameter_base.py:218: error: Incompatible types in assignment (expression has type "ReferenceType[ParameterBase]", variable has type "ParameterBase")  [assignment]
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:36: error: Invalid type comment or annotation  [valid-type]
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:36: note: Suggestion: use ParamList[...] instead of ParamList(...)
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:49: error: Invalid type comment or annotation  [valid-type]
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:49: note: Suggestion: use ParamList[...] instead of ParamList(...)
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:65: error: Invalid type comment or annotation  [valid-type]
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:65: note: Suggestion: use ParamList[...] instead of ParamList(...)
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:67: error: Invalid type comment or annotation  [valid-type]
+deepspeed/inference/v2/model_implementations/common_parameters/moe_parameters.py:67: note: Suggestion: use ParamList[...] instead of ParamList(...)
+deepspeed/compile/patch_compiled_func.py:11: error: Need type annotation for "backward_inputs" (hint: "backward_inputs: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/patch_compiled_func.py:12: error: Need type annotation for "backward_frame_keys"  [var-annotated]
+deepspeed/compile/patch_compiled_func.py:27: error: Variable "deepspeed.compile.patch_compiled_func.base_meta" is not valid as a type  [valid-type]
+deepspeed/compile/patch_compiled_func.py:27: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/compile/patch_compiled_func.py:27: error: Invalid base class "base_meta"  [misc]
+deepspeed/compile/patch_compiled_func.py:54: error: Name "FunctionMeta" already defined on line 27  [no-redef]
+deepspeed/compile/patch_compiled_func.py:54: error: Variable "deepspeed.compile.patch_compiled_func.base_meta" is not valid as a type  [valid-type]
+deepspeed/compile/patch_compiled_func.py:54: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/compile/patch_compiled_func.py:54: error: Invalid base class "base_meta"  [misc]
+deepspeed/ops/adam/zenflow_torch_adam.py:107: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:108: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:109: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:110: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:111: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:112: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:113: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:210: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:211: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:212: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:213: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:214: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:215: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:217: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:339: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:340: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:341: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:342: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:343: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:344: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:345: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:560: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:561: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:562: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:563: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:564: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:565: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/ops/adam/zenflow_torch_adam.py:567: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/checkpoint/deepspeed_checkpoint.py:243: error: Incompatible return value type (got "Any | None", expected "dict[Any, Any]")  [return-value]
+deepspeed/checkpoint/deepspeed_checkpoint.py:269: error: Need type annotation for "data_map" (hint: "data_map: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/module_inject/containers/features/hybrid_megatron.py:19: error: "HybridMegatronContainer" has no attribute "num_attention_heads"  [attr-defined]
+deepspeed/module_inject/containers/features/hybrid_megatron.py:20: error: "HybridMegatronContainer" has no attribute "num_attention_heads"  [attr-defined]
+deepspeed/module_inject/containers/features/hybrid_megatron.py:61: error: "HybridMegatronContainer" has no attribute "num_attention_heads"  [attr-defined]
+deepspeed/module_inject/containers/features/hybrid_megatron.py:62: error: "HybridMegatronContainer" has no attribute "num_attention_heads"  [attr-defined]
+op_builder/builder.py:214: error: Need type annotation for "_loaded_ops" (hint: "_loaded_ops: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/ops/op_builder/builder.py:214: error: Need type annotation for "_loaded_ops" (hint: "_loaded_ops: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/accelerator/xpu_accelerator.py:174: error: Need type annotation for "_l0_registrations" (hint: "_l0_registrations: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/ops/op_builder/__init__.py:23: error: Need type annotation for "__op_builders__" (hint: "__op_builders__: list[<type>] = ...")  [var-annotated]
+deepspeed/ops/op_builder/__init__.py:46: error: Incompatible types in assignment (expression has type "bool", variable has type "MetaPathFinderProtocol | PathEntryFinderProtocol")  [assignment]
+deepspeed/ops/op_builder/__init__.py:46: error: Value of type variable "AnyOrLiteralStr" of "dirname" cannot be "str | None"  [type-var]
+deepspeed/ops/op_builder/__init__.py:46: error: List item 0 has incompatible type "str | None"; expected "str | bytes | PathLike[str] | PathLike[bytes]"  [list-item]
+deepspeed/module_inject/autotp_config.py:200: error: Value of type "tuple[int | tuple[int, ...], ...] | None" is not indexable  [index]
+deepspeed/module_inject/autotp_config.py:200: error: Incompatible return value type (got "int | tuple[int, ...] | Any", expected "tuple[int, ...] | None")  [return-value]
+deepspeed/module_inject/autotp_config.py:210: error: Argument 1 to "len" has incompatible type "int | tuple[int, ...]"; expected "Sized"  [arg-type]
+deepspeed/module_inject/autotp_config.py:211: error: Unsupported operand types for > ("tuple[int, ...]" and "int")  [operator]
+deepspeed/module_inject/autotp_config.py:211: note: Left operand is of type "int | tuple[int, ...]"
+deepspeed/module_inject/autotp_config.py:212: error: Incompatible return value type (got "int | tuple[int, ...]", expected "int | None")  [return-value]
+accelerator/xpu_accelerator.py:174: error: Need type annotation for "_l0_registrations" (hint: "_l0_registrations: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/ops/transformer/inference/bias_add.py:8: error: Module "deepspeed.ops.op_builder" has no attribute "SpatialInferenceBuilder"  [attr-defined]
+op_builder/cpu/pin_memory.py:9: error: Incompatible import of "PinMemoryBuilder" (imported name has type "type[deepspeed.ops.op_builder.pin_memory.PinMemoryBuilder]", local name has type "type[op_builder.pin_memory.PinMemoryBuilder]")  [assignment]
+deepspeed/ops/op_builder/cpu/pin_memory.py:9: error: Incompatible import of "PinMemoryBuilder" (imported name has type "type[deepspeed.ops.op_builder.pin_memory.PinMemoryBuilder]", local name has type "type[op_builder.pin_memory.PinMemoryBuilder]")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/base.py:9: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceBuilder"  [attr-defined]
+deepspeed/ops/lamb/fused_lamb.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "FusedLambBuilder"  [attr-defined]
+deepspeed/ops/adagrad/cpu_adagrad.py:7: error: Module "deepspeed.ops.op_builder" has no attribute "CPUAdagradBuilder"  [attr-defined]
+deepspeed/ops/random_ltd/dropping_utils.py:8: error: Module "deepspeed.ops.op_builder" has no attribute "RandomLTDBuilder"  [attr-defined]
+op_builder/__init__.py:23: error: Need type annotation for "__op_builders__" (hint: "__op_builders__: list[<type>] = ...")  [var-annotated]
+op_builder/__init__.py:46: error: Incompatible types in assignment (expression has type "bool", variable has type "MetaPathFinderProtocol | PathEntryFinderProtocol")  [assignment]
+op_builder/__init__.py:46: error: Value of type variable "AnyOrLiteralStr" of "dirname" cannot be "str | None"  [type-var]
+op_builder/__init__.py:46: error: List item 0 has incompatible type "str | None"; expected "str | bytes | PathLike[str] | PathLike[bytes]"  [list-item]
+deepspeed/ops/transformer/inference/op_binding/vector_add.py:12: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/vector_add.py:12: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/vector_add.py:12: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/vector_add.py:17: error: Item "None" of "Any | None" has no attribute "_vector_add"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/rms_norm.py:13: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/rms_norm.py:13: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/rms_norm.py:13: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/rms_norm.py:18: error: Item "None" of "Any | None" has no attribute "rms_norm"  [union-attr]
+op_builder/mps/builder.py:13: error: Incompatible import of "OpBuilder" (imported name has type "type[deepspeed.ops.op_builder.builder.OpBuilder]", local name has type "type[op_builder.builder.OpBuilder]")  [assignment]
+op_builder/mps/builder.py:40: error: Need type annotation for "_libraries" (hint: "_libraries: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/ops/op_builder/mps/builder.py:13: error: Incompatible import of "OpBuilder" (imported name has type "type[deepspeed.ops.op_builder.builder.OpBuilder]", local name has type "type[op_builder.builder.OpBuilder]")  [assignment]
+deepspeed/ops/op_builder/mps/builder.py:40: error: Need type annotation for "_libraries" (hint: "_libraries: dict[<type>, <type>] = ...")  [var-annotated]
+op_builder/cpu/builder.py:12: error: Incompatible import of "OpBuilder" (imported name has type "type[deepspeed.ops.op_builder.builder.OpBuilder]", local name has type "type[op_builder.builder.OpBuilder]")  [assignment]
+deepspeed/ops/op_builder/cpu/builder.py:12: error: Incompatible import of "OpBuilder" (imported name has type "type[deepspeed.ops.op_builder.builder.OpBuilder]", local name has type "type[op_builder.builder.OpBuilder]")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/gated_activation.py:15: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/gated_activation.py:15: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/gated_activation.py:15: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/gated_activation.py:20: error: Item "None" of "Any | None" has no attribute "gated_activation"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/pad_transform.py:12: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/pad_transform.py:12: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/pad_transform.py:12: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/pad_transform.py:17: error: Item "None" of "Any | None" has no attribute "pad_transform_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/moe_res_matmul.py:13: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/moe_res_matmul.py:13: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/moe_res_matmul.py:13: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/moe_res_matmul.py:18: error: Item "None" of "Any | None" has no attribute "moe_res_matmul"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/einsum_sec_sm_ecm.py:18: error: Item "None" of "Any | None" has no attribute "einsum_sec_sm_ecm_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/einsum_sec_sm_ecm.py:20: error: Item "None" of "Any | None" has no attribute "einsum_sec_sm_ecm_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/bias_residual.py:18: error: Item "None" of "Any | None" has no attribute "bias_residual_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/bias_residual.py:20: error: Item "None" of "Any | None" has no attribute "bias_residual_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:14: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:14: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:14: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:20: error: Cannot determine type of "layer_norm_func"  [has-type]
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:20: error: Item "None" of "Any | None" has no attribute "layer_norm_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:22: error: Cannot determine type of "layer_norm_func"  [has-type]
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:22: error: Item "None" of "Any | None" has no attribute "layer_norm_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/layer_norm.py:24: error: Cannot determine type of "layer_norm_func"  [has-type]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:152: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:152: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/workspace.py:152: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/workspace.py:160: error: Item "None" of "Any | None" has no attribute "allocate_workspace_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:163: error: Item "None" of "Any | None" has no attribute "allocate_workspace_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:166: error: Item "None" of "Any | None" has no attribute "allocate_workspace_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:169: error: Item "None" of "Any | None" has no attribute "release_workspace"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:170: error: Item "None" of "Any | None" has no attribute "retake_workspace"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/workspace.py:171: error: Item "None" of "Any | None" has no attribute "reset_cache"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/pre_rms_norm.py:14: error: Incompatible default for parameter "config" (default has type "None", parameter has type "DeepSpeedInferenceConfig")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/pre_rms_norm.py:14: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/pre_rms_norm.py:14: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/pre_rms_norm.py:19: error: Item "None" of "Any | None" has no attribute "pre_rms_norm"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/residual_add.py:20: error: Item "None" of "Any | None" has no attribute "residual_add_bias_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/residual_add.py:22: error: Item "None" of "Any | None" has no attribute "residual_add_bias_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/residual_add.py:24: error: Item "None" of "Any | None" has no attribute "residual_add_bias_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/softmax.py:20: error: Item "None" of "Any | None" has no attribute "softmax_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/softmax.py:22: error: Item "None" of "Any | None" has no attribute "softmax_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/softmax.py:24: error: Item "None" of "Any | None" has no attribute "softmax_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/mlp_gemm.py:27: error: Item "None" of "Any | None" has no attribute "mlp_gemm_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/mlp_gemm.py:34: error: Item "None" of "Any | None" has no attribute "rms_mlp_gemm_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/gelu_gemm.py:19: error: Item "None" of "Any | None" has no attribute "fused_gemm_gelu_int8"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/qkv_gemm.py:27: error: Name "__class__" is not defined  [name-defined]
+deepspeed/ops/transformer/inference/op_binding/qkv_gemm.py:31: error: Item "None" of "Any | None" has no attribute "qkv_gemm_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/qkv_gemm.py:38: error: Item "None" of "Any | None" has no attribute "rms_qkv_gemm_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/qkv_gemm.py:43: error: Incompatible types in assignment (expression has type "Callable[[Any, Any, Any, Any, Any, Any, Any, Any, Any, Any], Any]", variable has type "Callable[[Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any], Any]")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/qkv_gemm.py:45: error: Incompatible types in assignment (expression has type "Callable[[Any, Any, Any, Any, Any, Any, Any], Any]", variable has type "Callable[[Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any], Any]")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/qkv_gemm.py:89: error: Too few arguments  [call-arg]
+deepspeed/ops/transformer/inference/op_binding/softmax_context.py:20: error: Item "None" of "Any | None" has no attribute "softmax_context_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/softmax_context.py:22: error: Item "None" of "Any | None" has no attribute "softmax_context_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/softmax_context.py:24: error: Item "None" of "Any | None" has no attribute "softmax_context_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/vector_matmul.py:23: error: Name "__class__" is not defined  [name-defined]
+deepspeed/ops/transformer/inference/op_binding/vector_matmul.py:25: error: Item "None" of "Any | None" has no attribute "vector_matmul_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/vector_matmul.py:27: error: Item "None" of "Any | None" has no attribute "vector_matmul_int8"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/vector_matmul.py:29: error: Item "None" of "Any | None" has no attribute "vector_matmul_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/vector_matmul.py:31: error: Item "None" of "Any | None" has no attribute "vector_matmul_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/linear.py:23: error: Name "__class__" is not defined  [name-defined]
+deepspeed/ops/transformer/inference/op_binding/linear.py:25: error: Item "None" of "Any | None" has no attribute "linear_layer_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/linear.py:26: error: Item "None" of "Any | None" has no attribute "linear_layer_fp16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/linear.py:28: error: Item "None" of "Any | None" has no attribute "linear_layer_bf16"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/linear.py:30: error: Item "None" of "Any | None" has no attribute "linear_layer_fp32"  [union-attr]
+deepspeed/ops/transformer/inference/op_binding/linear.py:32: error: Incompatible types in assignment (expression has type "Callable[[Any, Any, Any, Any, Any, Any, Any, Any], Any]", variable has type "Callable[[Any, Any, Any, Any, Any, Any, Any], Any]")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/linear.py:44: error: Incompatible default for parameter "external_cache" (default has type "None", parameter has type "bool")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/linear.py:44: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/linear.py:44: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/linear.py:45: error: Incompatible default for parameter "num_layers" (default has type "None", parameter has type "int")  [assignment]
+deepspeed/ops/transformer/inference/op_binding/linear.py:45: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/ops/transformer/inference/op_binding/linear.py:45: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/ops/transformer/inference/op_binding/linear.py:46: error: Too many arguments  [call-arg]
+deepspeed/utils/tensor_fragment.py:28: error: Incompatible types in assignment (expression has type "None", variable has type "dict[Any, Any]")  [assignment]
+deepspeed/monitor/comet.py:67: error: Item "None" of "Any | None" has no attribute "__internal_api__log_metric__"  [union-attr]
+deepspeed/module_inject/fusedqkv_utils.py:359: error: Unsupported operand types for // ("None" and "int")  [operator]
+deepspeed/module_inject/fusedqkv_utils.py:359: note: Left operand is of type "int | None"
+deepspeed/accelerator/real_accelerator.py:17: error: Cannot assign to a type  [misc]
+deepspeed/accelerator/real_accelerator.py:17: error: Incompatible types in assignment (expression has type "None", variable has type "type[DeepSpeedAccelerator]")  [assignment]
+deepspeed/accelerator/real_accelerator.py:21: error: Cannot assign to a type  [misc]
+deepspeed/accelerator/real_accelerator.py:21: error: Incompatible types in assignment (expression has type "None", variable has type "type[DeepSpeedAccelerator]")  [assignment]
+deepspeed/utils/groups.py:38: error: Need type annotation for "_EXPERT_PARALLEL_GROUP" (hint: "_EXPERT_PARALLEL_GROUP: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/utils/groups.py:40: error: Need type annotation for "_EXPERT_PARALLEL_GROUP_RANKS" (hint: "_EXPERT_PARALLEL_GROUP_RANKS: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/utils/groups.py:42: error: Need type annotation for "_EXPERT_DATA_PARALLEL_GROUP" (hint: "_EXPERT_DATA_PARALLEL_GROUP: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/utils/groups.py:44: error: Need type annotation for "_EXPERT_DATA_PARALLEL_GROUP_RANKS" (hint: "_EXPERT_DATA_PARALLEL_GROUP_RANKS: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/utils/groups.py:48: error: Need type annotation for "_EXPERT_DATA_PARALLEL_GROUP_TABLE" (hint: "_EXPERT_DATA_PARALLEL_GROUP_TABLE: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/utils/groups.py:58: error: Need type annotation for "_ALL_TO_ALL_GROUP" (hint: "_ALL_TO_ALL_GROUP: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/compiler.py:172: error: Cannot assign to a method  [method-assign]
+deepspeed/runtime/compiler.py:184: error: Cannot assign to a method  [method-assign]
+deepspeed/io/fast_file_writer.py:15: error: Module "deepspeed.ops.op_builder" has no attribute "UtilsBuilder"  [attr-defined]
+deepspeed/ops/fp_quantizer/quantize.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "FPQuantizerBuilder"  [attr-defined]
+deepspeed/ops/fp_quantizer/quantize.py:97: error: Item "None" of "Any | None" has no attribute "quantize"  [union-attr]
+deepspeed/ops/fp_quantizer/quantize.py:101: error: "None" has no attribute "contiguous"  [attr-defined]
+deepspeed/ops/transformer/inference/ds_mlp.py:17: error: Need type annotation for "_inter_w_buffers" (hint: "_inter_w_buffers: list[<type>] = ...")  [var-annotated]
+deepspeed/ops/lion/fused_lion.py:14: error: Module "deepspeed.ops.op_builder" has no attribute "FusedLionBuilder"  [attr-defined]
+deepspeed/ops/lion/cpu_lion.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "CPULionBuilder"  [attr-defined]
+deepspeed/ops/adam/fused_adam.py:15: error: Module "deepspeed.ops.op_builder" has no attribute "FusedAdamBuilder"  [attr-defined]
+deepspeed/ops/adam/cpu_adam.py:13: error: Module "deepspeed.ops.op_builder" has no attribute "CPUAdamBuilder"  [attr-defined]
+deepspeed/runtime/swap_tensor/pipelined_optimizer_swapper.py:9: error: Module "deepspeed.ops.op_builder" has no attribute "AsyncIOBuilder"  [attr-defined]
+deepspeed/runtime/swap_tensor/partitioned_optimizer_swapper.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "AsyncIOBuilder"  [attr-defined]
+deepspeed/runtime/swap_tensor/partitioned_param_swapper.py:15: error: Module "deepspeed.ops.op_builder" has no attribute "AsyncIOBuilder"  [attr-defined]
+deepspeed/runtime/swap_tensor/partitioned_param_swapper.py:16: error: Module "deepspeed.ops.op_builder" has no attribute "GDSBuilder"  [attr-defined]
+deepspeed/ops/transformer/transformer.py:12: error: Module "deepspeed.ops.op_builder" has no attribute "TransformerBuilder"  [attr-defined]
+deepspeed/ops/transformer/transformer.py:12: error: Module "deepspeed.ops.op_builder" has no attribute "StochasticTransformerBuilder"  [attr-defined]
+deepspeed/ops/transformer/inference/ds_attention.py:19: error: Need type annotation for "_qkv_buffers" (hint: "_qkv_buffers: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/lr_schedules.py:368: error: Cannot determine type of "min_lr"  [has-type]
+deepspeed/runtime/lr_schedules.py:380: error: Cannot determine type of "min_lr"  [has-type]
+deepspeed/runtime/lr_schedules.py:728: error: Incompatible default for parameter "warmup_max_lr" (default has type "None", parameter has type "float")  [assignment]
+deepspeed/runtime/lr_schedules.py:728: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/lr_schedules.py:728: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/activation_checkpointing/offload_activations.py:186: error: Item "None" of "Any | None" has no attribute "wait_stream"  [union-attr]
+deepspeed/runtime/activation_checkpointing/offload_activations.py:207: error: Item "None" of "Any | None" has no attribute "record_event"  [union-attr]
+deepspeed/runtime/activation_checkpointing/offload_activations.py:274: error: Item "None" of "Any | None" has no attribute "record_event"  [union-attr]
+deepspeed/runtime/pipe/p2p.py:18: error: Need type annotation for "_async" (hint: "_async: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/util.py:60: error: Need type annotation for "pre_backward_hooks" (hint: "pre_backward_hooks: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/util.py:61: error: Need type annotation for "post_backward_hooks" (hint: "post_backward_hooks: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/util.py:139: error: Need more than 2 values to unpack (3 expected)  [misc]
+deepspeed/compile/util.py:193: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/compile/util.py:194: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+accelerator/real_accelerator.py:17: error: Cannot assign to a type  [misc]
+accelerator/real_accelerator.py:17: error: Incompatible types in assignment (expression has type "None", variable has type "type[DeepSpeedAccelerator]")  [assignment]
+accelerator/real_accelerator.py:21: error: Cannot assign to a type  [misc]
+accelerator/real_accelerator.py:21: error: Incompatible types in assignment (expression has type "None", variable has type "type[DeepSpeedAccelerator]")  [assignment]
+deepspeed/compile/fx.py:18: error: Need type annotation for "_VMAP_NESTING_OPS"  [var-annotated]
+deepspeed/compile/fx.py:66: error: Need type annotation for "env" (hint: "env: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/fx.py:107: error: Incompatible types in assignment (expression has type "tuple[Any, Any]", variable has type "tuple[Any]")  [assignment]
+deepspeed/monitor/config.py:128: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "TensorBoardConfig")  [assignment]
+deepspeed/monitor/config.py:131: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "CometConfig")  [assignment]
+deepspeed/monitor/config.py:134: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "WandbConfig")  [assignment]
+deepspeed/monitor/config.py:137: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "CSVConfig")  [assignment]
+deepspeed/moe/sharded_moe.py:304: error: Incompatible return value type (got "tuple[Any, Any, int, Any, Any, Any, Any]", expected "tuple[Any, Any, Any, Any]")  [return-value]
+deepspeed/moe/sharded_moe.py:398: error: Incompatible return value type (got "tuple[Any, Any, int, Any, Any, Any, Any]", expected "tuple[Any, Any, Any, Any]")  [return-value]
+deepspeed/moe/sharded_moe.py:496: error: Incompatible return value type (got "tuple[Any, Any, int, Any, Any, Any, Any]", expected "tuple[Any, Any, Any, Any]")  [return-value]
+deepspeed/moe/sharded_moe.py:596: error: Incompatible return value type (got "tuple[Any, Any, Any, Any]", expected "tuple[Any, Any, Any]")  [return-value]
+deepspeed/moe/sharded_moe.py:599: error: Variable "deepspeed.moe.sharded_moe.Base" is not valid as a type  [valid-type]
+deepspeed/moe/sharded_moe.py:599: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/moe/sharded_moe.py:599: error: Invalid base class "Base"  [misc]
+deepspeed/runtime/zero/offload_config.py:24: error: Incompatible types in assignment (expression has type "str", variable has type "OffloadDeviceEnum")  [assignment]
+deepspeed/runtime/zero/offload_config.py:58: error: Incompatible types in assignment (expression has type "str", variable has type "OffloadDeviceEnum")  [assignment]
+deepspeed/compile/profilers/graph_profile.py:241: error: "Exception" has no attribute "msg"  [attr-defined]
+deepspeed/compile/profilers/graph_profile.py:427: error: Need type annotation for "mem_record" (hint: "mem_record: list[<type>] = ...")  [var-annotated]
+deepspeed/comm/torch.py:83: error: Name "has_coalescing_manager" already defined (possibly by an import)  [no-redef]
+deepspeed/comm/torch.py:88: error: Name "has_all_reduce_coalesced" already defined (possibly by an import)  [no-redef]
+deepspeed/comm/ccl.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "NotImplementedBuilder"  [attr-defined]
+deepspeed/comm/comm.py:181: error: Item "None" of "Any | None" has no attribute "get_world_group"  [union-attr]
+deepspeed/comm/comm.py:182: error: Item "None" of "Any | None" has no attribute "destroy_process_group"  [union-attr]
+deepspeed/runtime/model_checkpointing/writer_factory.py:7: error: Module "deepspeed.ops.op_builder" has no attribute "AsyncIOBuilder"  [attr-defined]
+deepspeed/runtime/model_checkpointing/writer_factory.py:7: error: Module "deepspeed.ops.op_builder" has no attribute "GDSBuilder"  [attr-defined]
+deepspeed/linear/quantization.py:41: error: Incompatible default for parameter "quantization_config" (default has type "None", parameter has type "QuantizationConfig")  [assignment]
+deepspeed/linear/quantization.py:41: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/quantization.py:41: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/linear/quantization.py:42: error: Incompatible default for parameter "quantizer" (default has type "None", parameter has type "Quantizer")  [assignment]
+deepspeed/linear/quantization.py:42: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/quantization.py:42: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/linear/quantization.py:143: error: Incompatible default for parameter "quantization_config" (default has type "None", parameter has type "QuantizationConfig")  [assignment]
+deepspeed/linear/quantization.py:143: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/quantization.py:143: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/linear/quantization.py:147: error: Cannot determine type of "weight"  [has-type]
+deepspeed/compile/graph_param.py:42: error: Argument 2 to "get_param_nodes" has incompatible type "list[tuple[int, int, int]]"; expected "list[tuple[int, int]]"  [arg-type]
+deepspeed/compile/graph_param.py:65: error: "None" has no attribute "nodes"  [attr-defined]
+deepspeed/compile/list_schedule.py:26: error: Need type annotation for "env" (hint: "env: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/list_schedule.py:60: error: Need type annotation for "edges"  [var-annotated]
+deepspeed/compile/list_schedule.py:81: error: Incompatible types in assignment (expression has type "set[Any]", variable has type "list[Any]")  [assignment]
+deepspeed/compile/list_schedule.py:122: error: Incompatible types in assignment (expression has type "set[Any]", variable has type "list[Any]")  [assignment]
+deepspeed/compile/list_schedule.py:218: error: Need type annotation for "edges"  [var-annotated]
+deepspeed/compile/list_schedule.py:233: error: Incompatible types in assignment (expression has type "set[Any]", variable has type "list[Any]")  [assignment]
+deepspeed/compile/list_schedule.py:424: error: Need type annotation for "gathered_bytes_by_ds_id" (hint: "gathered_bytes_by_ds_id: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/list_schedule.py:435: error: Need type annotation for "release_expected"  [var-annotated]
+deepspeed/compile/list_schedule.py:436: error: Need type annotation for "release_counts"  [var-annotated]
+deepspeed/compile/list_schedule.py:592: error: Need type annotation for "diagnostics"  [var-annotated]
+deepspeed/compile/list_schedule.py:689: error: Argument 1 to "_simulate_path_stats" has incompatible type "_GatheredParamTracker | None"; expected "_GatheredParamTracker"  [arg-type]
+deepspeed/compile/list_schedule.py:691: error: Argument 1 to "_simulate_path_stats" has incompatible type "_GatheredParamTracker | None"; expected "_GatheredParamTracker"  [arg-type]
+deepspeed/compile/list_schedule.py:711: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+deepspeed/compile/list_schedule.py:711: note: Possible overload variants:
+deepspeed/compile/list_schedule.py:711: note:     def __add__(self, list[Any], /) -> list[Any]
+deepspeed/compile/list_schedule.py:711: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+deepspeed/compile/list_schedule.py:711: error: Unsupported operand types for + ("SchedulerMemoryBudget" and "int")  [operator]
+deepspeed/compile/list_schedule.py:711: error: Unsupported operand types for + ("None" and "int")  [operator]
+deepspeed/compile/list_schedule.py:711: note: Left operand is of type "list[Any] | int | SchedulerMemoryBudget | None"
+deepspeed/compile/list_schedule.py:712: error: Item "int" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "extend"  [union-attr]
+deepspeed/compile/list_schedule.py:712: error: Item "SchedulerMemoryBudget" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "extend"  [union-attr]
+deepspeed/compile/list_schedule.py:712: error: Item "None" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "extend"  [union-attr]
+deepspeed/compile/list_schedule.py:728: error: Item "None" of "Any | None" has no attribute "__iter__" (not iterable)  [union-attr]
+deepspeed/compile/list_schedule.py:736: error: Item "None" of "Any | None" has no attribute "__iter__" (not iterable)  [union-attr]
+deepspeed/compile/list_schedule.py:752: error: Item "None" of "_GatheredParamTracker | None" has no attribute "live_bytes"  [union-attr]
+deepspeed/compile/list_schedule.py:753: error: Item "None" of "_GatheredParamTracker | None" has no attribute "peak_bytes"  [union-attr]
+deepspeed/compile/list_schedule.py:759: error: Item "int" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "append"  [union-attr]
+deepspeed/compile/list_schedule.py:759: error: Item "SchedulerMemoryBudget" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "append"  [union-attr]
+deepspeed/compile/list_schedule.py:759: error: Item "None" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "append"  [union-attr]
+deepspeed/compile/list_schedule.py:764: error: Item "int" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "append"  [union-attr]
+deepspeed/compile/list_schedule.py:764: error: Item "SchedulerMemoryBudget" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "append"  [union-attr]
+deepspeed/compile/list_schedule.py:764: error: Item "None" of "list[Any] | int | SchedulerMemoryBudget | None" has no attribute "append"  [union-attr]
+deepspeed/compile/list_schedule.py:765: error: Value of type "list[Any] | int | SchedulerMemoryBudget | None" is not indexable  [index]
+deepspeed/compile/list_schedule.py:766: error: Value of type "list[Any] | int | SchedulerMemoryBudget | None" is not indexable  [index]
+deepspeed/ops/op_builder/all_ops.py:22: error: Incompatible types in assignment (expression has type "bool", variable has type "MetaPathFinderProtocol | PathEntryFinderProtocol")  [assignment]
+deepspeed/ops/op_builder/all_ops.py:22: error: Value of type variable "AnyOrLiteralStr" of "dirname" cannot be "str | None"  [type-var]
+deepspeed/ops/op_builder/all_ops.py:22: error: List item 0 has incompatible type "str | None"; expected "str | bytes | PathLike[str] | PathLike[bytes]"  [list-item]
+deepspeed/runtime/zero/config.py:96: error: Incompatible types in assignment (expression has type "int", variable has type "ZeroStageEnum")  [assignment]
+deepspeed/module_inject/containers/internlm.py:118: error: Need type annotation for "_orig_layer_class" (hint: "_orig_layer_class: list[<type>] = ...")  [var-annotated]
+deepspeed/module_inject/containers/internlm.py:118: error: Incompatible types in assignment (expression has type "list[Never]", base class "DSPolicy" defined the type as "None")  [assignment]
+deepspeed/module_inject/containers/llama2.py:23: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/module_inject/containers/llama.py:73: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/module_inject/containers/gptneox.py:19: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/module_inject/containers/gptneo.py:20: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/module_inject/containers/gptj.py:20: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/module_inject/containers/bloom.py:19: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/runtime/comm/coalesced_collectives.py:31: error: Invalid type comment or annotation  [valid-type]
+deepspeed/runtime/comm/coalesced_collectives.py:34: error: Module has no attribute "QuantizerBuilder"  [attr-defined]
+deepspeed/runtime/comm/coalesced_collectives.py:85: error: Incompatible default for parameter "group" (default has type "None", parameter has type "ProcessGroup")  [assignment]
+deepspeed/runtime/comm/coalesced_collectives.py:85: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/comm/coalesced_collectives.py:85: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/comm/coalesced_collectives.py:98: error: No overload variant of "__setitem__" of "list" matches argument types "int", "list[Any]"  [call-overload]
+deepspeed/runtime/comm/coalesced_collectives.py:98: note: Possible overload variants:
+deepspeed/runtime/comm/coalesced_collectives.py:98: note:     def __setitem__(self, SupportsIndex, None, /) -> None
+deepspeed/runtime/comm/coalesced_collectives.py:98: note:     def __setitem__(self, slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], Iterable[None], /) -> None
+deepspeed/runtime/comm/coalesced_collectives.py:115: error: Value of type "None" is not indexable  [index]
+deepspeed/runtime/comm/coalesced_collectives.py:140: error: Value of type "None" is not indexable  [index]
+deepspeed/module_inject/containers/opt.py:19: error: Definition of "apply_tensor_parallelism" in base class "MetaTensorContainer" is incompatible with definition in base class "HybridEngineContainer"  [misc]
+deepspeed/linear/optimized_linear.py:41: error: Incompatible default for parameter "lora_config" (default has type "None", parameter has type "LoRAConfig")  [assignment]
+deepspeed/linear/optimized_linear.py:41: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/optimized_linear.py:41: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/linear/optimized_linear.py:42: error: Incompatible default for parameter "quantization_config" (default has type "None", parameter has type "QuantizationConfig")  [assignment]
+deepspeed/linear/optimized_linear.py:42: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/optimized_linear.py:42: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/linear/optimized_linear.py:82: error: Incompatible default for parameter "lora_config" (default has type "None", parameter has type "LoRAConfig")  [assignment]
+deepspeed/linear/optimized_linear.py:82: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/optimized_linear.py:82: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/linear/optimized_linear.py:83: error: Incompatible default for parameter "quantization_config" (default has type "None", parameter has type "QuantizationConfig")  [assignment]
+deepspeed/linear/optimized_linear.py:83: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/linear/optimized_linear.py:83: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/compile/passes/offload_activation.py:275: error: Need type annotation for "_skipped"  [var-annotated]
+deepspeed/compile/passes/offload_activation.py:353: error: Need type annotation for "counts"  [var-annotated]
+deepspeed/compile/passes/offload_activation.py:628: error: Need type annotation for "plan"  [var-annotated]
+deepspeed/compile/passes/offload_adam_states.py:224: error: Need type annotation for "_op_task_registry" (hint: "_op_task_registry: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/passes/offload_adam_states.py:345: error: Need type annotation for "offload_tasks" (hint: "offload_tasks: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/passes/offload_adam_states.py:346: error: Need type annotation for "offload_tasks_scheduled" (hint: "offload_tasks_scheduled: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/passes/offload_adam_states.py:350: error: Need type annotation for "reload_tasks_remaining" (hint: "reload_tasks_remaining: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/passes/offload_adam_states.py:380: error: Value of type "ProfilingResult" is not indexable  [index]
+deepspeed/compile/passes/offload_adam_states.py:411: error: Item "None" of "Any | None" has no attribute "state"  [union-attr]
+deepspeed/compile/passes/offload_adam_states.py:411: error: Item "None" of "Any | None" has no attribute "fp32_partitioned_groups_flat"  [union-attr]
+deepspeed/compile/passes/offload_adam_states.py:412: error: Item "None" of "Any | None" has no attribute "hp_params_pin_buffers"  [union-attr]
+deepspeed/compile/passes/offload_parameters.py:24: error: Incompatible types in assignment (expression has type "tuple[Any, int]", variable has type "tuple[Any]")  [assignment]
+deepspeed/compile/passes/offload_parameters.py:38: error: Incompatible types in assignment (expression has type "tuple[Any, int]", variable has type "tuple[Any]")  [assignment]
+deepspeed/compile/passes/selective_gather.py:120: error: "DSGraphParamManager" has no attribute "items"  [attr-defined]
+deepspeed/compile/passes/selective_gather.py:126: error: Need type annotation for "ds_id_to_time"  [var-annotated]
+deepspeed/compile/passes/selective_gather.py:130: error: "DSGraphParamManager" has no attribute "items"  [attr-defined]
+deepspeed/compile/passes/selective_gather.py:175: error: "DSGraphParamManager" has no attribute "items"  [attr-defined]
+deepspeed/compile/passes/prefetch.py:89: error: Need type annotation for "prefetch_ags" (hint: "prefetch_ags: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/passes/prefetch.py:90: error: Need type annotation for "prefetch_ag_groups" (hint: "prefetch_ag_groups: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/passes/prefetch.py:148: error: Need type annotation for "env" (hint: "env: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/passes/zero3_compile.py:285: error: Incompatible default for parameter "allgather_allocation_bytes" (default has type "None", parameter has type "int")  [assignment]
+deepspeed/compile/passes/zero3_compile.py:285: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/compile/passes/zero3_compile.py:285: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/compile/passes/zero3_compile.py:350: error: Item "None" of "Any | None" has no attribute "itemsize"  [union-attr]
+deepspeed/profiling/flops_profiler/profiler.py:23: error: Need type annotation for "module_flop_count" (hint: "module_flop_count: list[<type>] = ...")  [var-annotated]
+deepspeed/profiling/flops_profiler/profiler.py:24: error: Need type annotation for "module_mac_count" (hint: "module_mac_count: list[<type>] = ...")  [var-annotated]
+deepspeed/profiling/flops_profiler/profiler.py:25: error: Need type annotation for "old_functions" (hint: "old_functions: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/profiling/flops_profiler/profiler.py:533: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:533: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:534: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:537: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:537: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:538: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:541: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:541: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:542: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:545: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:545: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:546: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:549: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:549: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:550: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:684: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:684: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:686: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:686: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:687: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:687: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:692: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:695: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:695: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:697: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:697: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:698: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:698: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:702: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/profiling/flops_profiler/profiler.py:706: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:706: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:707: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:707: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:708: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:708: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:709: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:709: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:710: error: Variable "deepspeed.profiling.flops_profiler.profiler.Tensor" is not valid as a type  [valid-type]
+deepspeed/profiling/flops_profiler/profiler.py:710: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+deepspeed/profiling/flops_profiler/profiler.py:717: error: Tensor? has no attribute "numel"  [attr-defined]
+deepspeed/inference/config.py:159: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "DeepSpeedZeroConfig")  [assignment]
+deepspeed/inference/config.py:171: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "bool | DeepSpeedMoEConfig")  [assignment]
+deepspeed/inference/config.py:186: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "QuantizationConfig")  [assignment]
+deepspeed/runtime/utils.py:423: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/utils.py:119: error: No return value expected  [return-value]
+deepspeed/runtime/zero/utils.py:132: error: "get_lst_from_rank0" does not return a value (it only ever returns None)  [func-returns-value]
+deepspeed/runtime/base_optimizer.py:352: error: "ZeROOptimizer" has no attribute "mpu"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:353: error: "ZeROOptimizer" has no attribute "mpu"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:357: error: "ZeROOptimizer" has no attribute "mpu"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:358: error: "ZeROOptimizer" has no attribute "mpu"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:368: error: "ZeROOptimizer" has no attribute "param_names"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:380: error: "ZeROOptimizer" has no attribute "_load_global_state"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:383: error: "ZeROOptimizer" has no attribute "optimizer"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:389: error: "ZeROOptimizer" has no attribute "param_names"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:401: error: "ZeROOptimizer" has no attribute "optimizer"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:403: error: "ZeROOptimizer" has no attribute "optimizer"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:411: error: "ZeROOptimizer" has no attribute "optimizer"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:441: error: "ZeROOptimizer" has no attribute "custom_loss_scaler"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:441: error: "ZeROOptimizer" has no attribute "torch_autocast_gradscaler"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:449: error: "ZeROOptimizer" has no attribute "custom_loss_scaler"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:450: error: "ZeROOptimizer" has no attribute "external_loss_scale"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:451: error: "ZeROOptimizer" has no attribute "torch_autocast_gradscaler"  [attr-defined]
+deepspeed/runtime/base_optimizer.py:452: error: "ZeROOptimizer" has no attribute "torch_autocast_gradscaler"  [attr-defined]
+deepspeed/module_inject/layers.py:290: error: Incompatible return value type (got "tuple[None, Any, Any, Any | None, None]", expected "tuple[None, Any]")  [return-value]
+deepspeed/module_inject/layers.py:413: error: Attribute "tp_world_size" already defined on line 410  [no-redef]
+deepspeed/module_inject/layers.py:414: error: Attribute "tp_index" already defined on line 411  [no-redef]
+deepspeed/module_inject/layers.py:866: error: Attribute "params" already defined on line 864  [no-redef]
+deepspeed/runtime/reflow/engine.py:97: error: Incompatible types in assignment (expression has type "tuple[str, str, str, str, str, str, str]", variable has type "tuple[str, str, str]")  [assignment]
+deepspeed/runtime/zero/stage_1_and_2.py:331: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage_1_and_2.py:618: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage_1_and_2.py:622: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage_1_and_2.py:760: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage_1_and_2.py:1680: error: Need type annotation for "allreduce_sizes" (hint: "allreduce_sizes: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/stage_1_and_2.py:1809: error: Need type annotation for "buckets" (hint: "buckets: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/stage_1_and_2.py:1817: error: Incompatible types in assignment (expression has type "tuple[str, Any, Any]", variable has type "tuple[str, Any]")  [assignment]
+deepspeed/runtime/zero/stage_1_and_2.py:3984: error: Incompatible default for parameter "include" (default has type "None", parameter has type "Container[OffloadStateTypeEnum]")  [assignment]
+deepspeed/runtime/zero/stage_1_and_2.py:3984: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/zero/stage_1_and_2.py:3984: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/zero/stage_1_and_2.py:4003: error: Incompatible types in assignment (expression has type "str", variable has type "OffloadDeviceEnum")  [assignment]
+deepspeed/runtime/zero/partition_parameters.py:68: error: Cannot access instance-only attribute "quantizer_module" on class object  [misc]
+deepspeed/runtime/zero/partition_parameters.py:99: error: Cannot access instance-only attribute "quantizer_module" on class object  [misc]
+deepspeed/runtime/zero/partition_parameters.py:330: error: Need type annotation for "empty_buffers" (hint: "empty_buffers: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/partition_parameters.py:471: error: "_Wrapped[[VarArg(Any), KwArg(Any)], Any, [Any], None]" has no attribute "wrapped"; maybe "__wrapped__"?  [attr-defined]
+deepspeed/runtime/zero/partition_parameters.py:732: error: Need type annotation for "data_buffer" (hint: "data_buffer: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/partition_parameters.py:770: error: Attribute "partitions" already defined on line 745  [no-redef]
+deepspeed/runtime/zero/partition_parameters.py:855: error: Need type annotation for "group_size_cache" (hint: "group_size_cache: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/partition_parameters.py:860: error: Module has no attribute "QuantizerBuilder"  [attr-defined]
+deepspeed/runtime/zero/partition_parameters.py:908: error: Incompatible return value type (got "NoGatherHandle", expected "AllGatherCoalescedHandle")  [return-value]
+deepspeed/runtime/zero/partition_parameters.py:909: error: Incompatible return value type (got "NoGatherCoalescedHandle", expected "AllGatherCoalescedHandle")  [return-value]
+deepspeed/runtime/zero/partition_parameters.py:1352: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/partition_parameters.py:1570: error: Need type annotation for "params_by_group" (hint: "params_by_group: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/partition_parameters.py:1574: error: Incompatible return value type (got "MultipleAllGatherHandles", expected "AllGatherCoalescedHandle")  [return-value]
+deepspeed/runtime/zenflow/zenflow_stage_1_and_2.py:457: error: Missing positional argument "communication_data_type" in call to "gradient_reduction_w_predivide" of "DeepSpeedZeroOptimizer"  [call-arg]
+deepspeed/runtime/zenflow/zenflow_stage_1_and_2.py:464: error: Need type annotation for "rank_and_offsets" (hint: "rank_and_offsets: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/zenflow/zenflow_stage_1_and_2.py:530: error: Need type annotation for "buckets" (hint: "buckets: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/config.py:476: error: Unsupported operand types for / ("int" and "str")  [operator]
+deepspeed/runtime/config.py:476: note: Right operand is of type "str | Any"
+deepspeed/runtime/config.py:476: error: Invalid index type "str" for "str"; expected type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"  [index]
+deepspeed/runtime/zenflow/engine_stage3.py:75: error: Incompatible default for parameter "zenflow_config" (default has type "None", parameter has type "dict[Any, Any]")  [assignment]
+deepspeed/runtime/zenflow/engine_stage3.py:75: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/zenflow/engine_stage3.py:75: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/zenflow/engine_stage3.py:77: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:79: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:82: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "pt_reserved_cores_perc"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:82: error: "dict[Any, Any]" has no attribute "pt_reserved_cores_perc"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:89: error: Incompatible default for parameter "zenflow_config" (default has type "None", parameter has type "dict[Any, Any]")  [assignment]
+deepspeed/runtime/zenflow/engine_stage3.py:89: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/zenflow/engine_stage3.py:89: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/zenflow/engine_stage3.py:92: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:95: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:96: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "full_warm_up_rounds"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:96: error: "dict[Any, Any]" has no attribute "full_warm_up_rounds"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:97: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "offload_selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:97: error: "dict[Any, Any]" has no attribute "offload"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:98: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_overlap_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:98: error: "dict[Any, Any]" has no attribute "overlap_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:100: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "offload_selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:103: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_overlap_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:104: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "process_optimizer_established"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:105: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "first_update_round_after_warmup"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:106: error: Cannot assign to a method  [method-assign]
+deepspeed/runtime/zenflow/engine_stage3.py:108: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_cpu_optimizer_overlap_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:110: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "wait_last_update_and_copy"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:114: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "get_overlap_step_state"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:115: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "start_optimizer_process"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:120: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:126: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "offload_selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:127: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "num_total_param"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:133: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:137: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:143: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:147: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:147: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:147: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "full_warm_up_rounds"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:148: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:148: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "full_warm_up_rounds"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:149: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "select_interval"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:149: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:180: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:181: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:183: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:192: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "grad_sum_buffer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:225: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:226: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "grad_sum_buffer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:228: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "grad_sum_buffer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:229: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "grad_sum_buffer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:240: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:244: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "topk_ratio"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:247: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:251: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "param_id_grad_sum_buffer_offset"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:253: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "grad_sum_buffer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:344: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:353: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:354: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "auto_update"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:355: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_need_update"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:355: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_state"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:356: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "num_need_update"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:357: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_need_update"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:357: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_state"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:358: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "update_interval"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:362: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "update_interval"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:363: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "is_zenflow_select_boundary"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:365: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "selective_optimizer"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:451: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:451: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "full_warm_up_rounds"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:452: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:454: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "auto_update"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:455: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:455: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "update_interval"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:457: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow_state"  [attr-defined]
+deepspeed/runtime/zenflow/engine_stage3.py:462: error: Need type annotation for "offload_fp32_gradients" (hint: "offload_fp32_gradients: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zenflow/engine_stage3.py:463: error: Need type annotation for "offload_fp32_offsets" (hint: "offload_fp32_offsets: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zenflow/engine_stage3.py:527: error: No return value expected  [return-value]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:29: error: Name "debug_rank0" already defined (possibly by an import)  [no-redef]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:94: error: Invalid type comment or annotation  [valid-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:111: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:112: error: Need type annotation for "__most_recent_step_id_param_fetched_for"  [var-annotated]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:113: error: Need type annotation for "__step_id_module_fetched_for"  [var-annotated]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:121: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:121: error: Incompatible types in assignment (expression has type "None", variable has type "deque[Any]")  [assignment]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:131: error: Invalid type comment or annotation  [valid-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:142: error: Invalid type comment or annotation  [valid-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:158: error: Need type annotation for "__ongoing_fetch_leaf_module_events"  [var-annotated]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:197: error: Incompatible types in assignment (expression has type "None", variable has type "deque[Any]")  [assignment]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:227: error: Argument 1 to "len" has incompatible type "Iterable[Any]"; expected "Sized"  [arg-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:230: error: Argument 1 to "len" has incompatible type "Iterable[Any]"; expected "Sized"  [arg-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:235: error: Value of type "Iterable[Any]" is not indexable  [index]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:236: error: Value of type "Iterable[Any]" is not indexable  [index]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:252: error: "Iterable[Any]" has no attribute "append"  [attr-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:264: error: "Iterable[Any]" has no attribute "append"  [attr-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:264: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:391: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:405: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:447: error: Need type annotation for "discarded_from_prefetch_queue" (hint: "discarded_from_prefetch_queue: set[<type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:478: error: Name "param_in_trace" already defined on line 451  [no-redef]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:478: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:499: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:597: error: Argument 1 to "__all_gather_params_" of "PartitionedParameterCoordinator" has incompatible type "list[Any]"; expected "set[Any]"  [arg-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:599: error: Argument 1 to "__all_gather_params_" of "PartitionedParameterCoordinator" has incompatible type "list[Any]"; expected "set[Any]"  [arg-type]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:626: error: Name "__class__" is not defined  [name-defined]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:661: error: Incompatible return value type (got "frozenset[int]", expected "set[int]")  [return-value]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:682: error: Value of type "Iterable[Any]" is not indexable  [index]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:691: error: Incompatible return value type (got "frozenset[Any]", expected "set[int]")  [return-value]
+deepspeed/runtime/zero/partitioned_param_coordinator.py:704: error: Need type annotation for "swap_in_params" (hint: "swap_in_params: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/activation_checkpointing/checkpointing.py:50: error: Need type annotation for "contiguous_data_buffers" (hint: "contiguous_data_buffers: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/activation_checkpointing/checkpointing.py:51: error: Need type annotation for "data_offsets" (hint: "data_offsets: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/activation_checkpointing/checkpointing.py:53: error: Need type annotation for "contiguous_size_buffers" (hint: "contiguous_size_buffers: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/activation_checkpointing/checkpointing.py:54: error: Need type annotation for "size_offsets" (hint: "size_offsets: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/activation_checkpointing/checkpointing.py:855: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/parameter_offload.py:20: error: Need type annotation for "FWD_MODULE_STACK" (hint: "FWD_MODULE_STACK: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/stage3.py:70: error: Name "print_rank_0" already defined (possibly by an import)  [no-redef]
+deepspeed/runtime/zero/stage3.py:359: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:492: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:494: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:510: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:565: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:837: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:844: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:971: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:1028: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/runtime/zero/stage3.py:1853: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:1855: error: Item "None" of "Any | None" has no attribute "narrow"  [union-attr]
+deepspeed/runtime/zero/stage3.py:1859: error: Item "None" of "Any | None" has no attribute "narrow"  [union-attr]
+deepspeed/runtime/zero/stage3.py:1901: error: Item "None" of "Any | None" has no attribute "narrow"  [union-attr]
+deepspeed/runtime/zero/stage3.py:1907: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "is_zenflow_select_boundary"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:1908: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "update_selected_channels"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:1910: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "zenflow"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:1910: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "micro_step"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:1910: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "full_warm_up_rounds"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:1911: error: "DeepSpeedZeroOptimizer_Stage3" has no attribute "_process_selected_fp32_groups_grad"  [attr-defined]
+deepspeed/runtime/zero/stage3.py:2241: error: Need type annotation for "offload_fp32_gradients" (hint: "offload_fp32_gradients: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/stage3.py:2242: error: Need type annotation for "offload_fp32_offsets" (hint: "offload_fp32_offsets: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/runtime/zero/stage3.py:2294: error: No return value expected  [return-value]
+deepspeed/runtime/zero/stage3.py:2300: error: Incompatible default for parameter "additional_buffers_to_allgather" (default has type "None", parameter has type "list[Any]")  [assignment]
+deepspeed/runtime/zero/stage3.py:2300: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/zero/stage3.py:2300: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/zero/stage3.py:3458: error: Need type annotation for "grad_dict"  [var-annotated]
+deepspeed/runtime/zero/stage3.py:4361: error: Incompatible default for parameter "include" (default has type "None", parameter has type "Container[OffloadStateTypeEnum]")  [assignment]
+deepspeed/runtime/zero/stage3.py:4361: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/zero/stage3.py:4361: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/zero/stage3.py:4365: error: Incompatible types in assignment (expression has type "str", variable has type "OffloadDeviceEnum")  [assignment]
+deepspeed/runtime/zero/stage3.py:4406: error: Argument 1 to "add" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4426: error: Argument 1 to "add" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4443: error: Argument 1 to "add" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4452: error: Argument 1 to "add" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4457: error: Argument 1 to "add" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4474: error: Argument 1 to "remove" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4487: error: Argument 1 to "remove" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4506: error: Argument 1 to "remove" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4515: error: Argument 1 to "remove" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/zero/stage3.py:4520: error: Argument 1 to "remove" of "set" has incompatible type "OffloadStateTypeEnum"; expected "OffloadDeviceEnum"  [arg-type]
+deepspeed/runtime/engine.py:6324: error: "Container[OffloadStateTypeEnum]" has no attribute "__iter__" (not iterable)  [attr-defined]
+deepspeed/runtime/engine.py:6329: error: Incompatible default for parameter "include" (default has type "None", parameter has type "Container[OffloadStateTypeEnum]")  [assignment]
+deepspeed/runtime/engine.py:6329: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/engine.py:6329: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/module_inject/auto_tp.py:80: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/module_inject/auto_tp.py:91: error: Item "None" of "Any | None" has no attribute "reshape"  [union-attr]
+deepspeed/module_inject/auto_tp.py:93: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/module_inject/auto_tp.py:105: error: Item "None" of "Any | None" has no attribute "reshape"  [union-attr]
+deepspeed/module_inject/auto_tp.py:113: error: Item "None" of "Any | None" has no attribute "data"  [union-attr]
+deepspeed/module_inject/auto_tp.py:277: error: Need type annotation for "embedding_modules_by_weight_id" (hint: "embedding_modules_by_weight_id: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/module_inject/auto_tp.py:295: error: Need type annotation for "_tied_gathered_column_module_names" (hint: "_tied_gathered_column_module_names: set[<type>] = ...")  [var-annotated]
+deepspeed/module_inject/auto_tp.py:610: error: Unsupported operand types for < ("int" and "None")  [operator]
+deepspeed/__init__.py:250: error: Incompatible types in assignment (expression has type "tuple[str, str, str, str, str, str, str]", variable has type "tuple[str, str, str]")  [assignment]
+deepspeed/__init__.py:252: error: Incompatible types in assignment (expression has type "tuple[str, str, str, str, str, str]", variable has type "tuple[str, str, str]")  [assignment]
+deepspeed/__init__.py:517: error: "None" has no attribute "init_distributed"  [attr-defined]
+deepspeed/__init__.py:561: error: "None" has no attribute "initialize_mesh_device"  [attr-defined]
+deepspeed/__init__.py:566: error: "None" has no attribute "initialize_mesh_device"  [attr-defined]
+deepspeed/__init__.py:572: error: "None" has no attribute "get_world_size"  [attr-defined]
+deepspeed/__init__.py:573: error: "None" has no attribute "get_world_size"  [attr-defined]
+deepspeed/__init__.py:575: error: "None" has no attribute "initialize_mesh_device"  [attr-defined]
+deepspeed/__init__.py:575: error: "None" has no attribute "get_world_size"  [attr-defined]
+deepspeed/comm/custom_collective.py:55: error: Incompatible return value type (got "Literal[False] | Any | None", expected "bool")  [return-value]
+deepspeed/comm/custom_collective.py:55: error: Item "bool" of "bool | None" has no attribute "ready"  [union-attr]
+deepspeed/comm/custom_collective.py:55: error: Item "None" of "bool | None" has no attribute "ready"  [union-attr]
+deepspeed/comm/custom_collective.py:63: error: Incompatible return value type (got "bool | None", expected "bool")  [return-value]
+deepspeed/comm/custom_collective.py:69: error: Item "bool" of "bool | None" has no attribute "max_bytes"  [union-attr]
+deepspeed/comm/custom_collective.py:69: error: Item "None" of "bool | None" has no attribute "max_bytes"  [union-attr]
+deepspeed/comm/custom_collective.py:104: error: Item "bool" of "bool | None" has no attribute "all_reduce"  [union-attr]
+deepspeed/comm/custom_collective.py:104: error: Item "None" of "bool | None" has no attribute "all_reduce"  [union-attr]
+deepspeed/comm/mori.py:216: error: Value of type "Any | None" is not indexable  [index]
+deepspeed/comm/mori.py:217: error: "None" not callable  [misc]
+deepspeed/module_inject/auto_ep_presets/registry.py:139: error: Incompatible types in assignment (expression has type "object", target has type "str")  [assignment]
+deepspeed/module_inject/auto_ep_presets/registry.py:145: error: Incompatible types in assignment (expression has type "bool", target has type "str")  [assignment]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "Literal['fused_3d', 'module_list']"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "Literal['softmax', 'sigmoid']"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "Literal['pre', 'post']"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "bool"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "float"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "dict[str, Any]"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: note: "dict" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/module_inject/auto_ep_presets/registry.py:154: note: Consider using "Mapping" instead, which is covariant in the value type
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "tuple[str, ...]"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:154: error: Argument 2 to "replace" of "MoEModelPreset" has incompatible type "**dict[str, str]"; expected "dict[str, str]"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:199: error: Argument "moe_layer_pattern" to "MoEModelPreset" has incompatible type "str | None"; expected "str"  [arg-type]
+deepspeed/module_inject/auto_ep_presets/registry.py:205: error: Argument "expert_w3" to "MoEModelPreset" has incompatible type "object"; expected "str | None"  [arg-type]
+deepspeed/runtime/superoffload/superoffload_utils.py:286: error: Incompatible default for parameter "hyperparams" (default has type "None", parameter has type "dict[str, Any]")  [assignment]
+deepspeed/runtime/superoffload/superoffload_utils.py:286: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/superoffload/superoffload_utils.py:286: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/superoffload/superoffload_utils.py:316: error: Incompatible return value type (got "dict[str, Any] | None", expected "dict[str, Any]")  [return-value]
+deepspeed/runtime/superoffload/superoffload_utils.py:327: error: Incompatible default for parameter "expected_event_type" (default has type "None", parameter has type "str")  [assignment]
+deepspeed/runtime/superoffload/superoffload_utils.py:327: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/superoffload/superoffload_utils.py:327: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/zero/muon/original_muon.py:154: error: Item "None" of "Any | None" has no attribute "mT"  [union-attr]
+deepspeed/module_inject/auto_ep_comm.py:597: error: Item "None" of "DeepEPCheckpointReplay | None" has no attribute "forward_handle"  [union-attr]
+deepspeed/module_inject/auto_ep_comm.py:603: error: Incompatible types in assignment (expression has type "_PendingDispatch", variable has type "None")  [assignment]
+deepspeed/compile/custom_ops/sp_dp_registry.py:8: error: Need type annotation for "GROUP_REGISTRY" (hint: "GROUP_REGISTRY: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/passes/tp_compile.py:181: error: Argument 1 to "add" of "set" has incompatible type "str | None"; expected "str"  [arg-type]
+deepspeed/compile/passes/tp_compile.py:185: error: Argument 1 to "add" of "set" has incompatible type "str | None"; expected "str"  [arg-type]
+deepspeed/runtime/reflow/reflow_stage3.py:675: error: Need type annotation for "buffers" (hint: "buffers: list[<type>] = ...")  [var-annotated]
+deepspeed/runtime/reflow/reflow_stage3.py:685: error: No return value expected  [return-value]
+deepspeed/runtime/reflow/reflow_stage3.py:800: error: Value of type "Any | None" is not indexable  [index]
+deepspeed/runtime/reflow/reflow_stage3.py:801: error: Value of type "Any | None" is not indexable  [index]
+deepspeed/runtime/reflow/reflow_stage3.py:875: error: No return value expected  [return-value]
+deepspeed/runtime/reflow/reflow_stage3.py:1994: error: Incompatible default for parameter "include" (default has type "None", parameter has type "Container[OffloadStateTypeEnum]")  [assignment]
+deepspeed/runtime/reflow/reflow_stage3.py:1994: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/reflow/reflow_stage3.py:1994: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/superoffload/superoffload_stage3.py:196: error: "SuperOffloadOptimizer_Stage3" has no attribute "_DeepSpeedZeroOptimizer_Stage3__param_id_to_grad_partition"  [attr-defined]
+deepspeed/runtime/superoffload/superoffload_stage3.py:440: error: Incompatible default for parameter "hyperparams" (default has type "None", parameter has type "dict[Any, Any]")  [assignment]
+deepspeed/runtime/superoffload/superoffload_stage3.py:440: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/runtime/superoffload/superoffload_stage3.py:440: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/runtime/quantization/subchannel.py:188: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:188: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:189: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:189: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:200: error: Dict entry 1 has incompatible type "str": "int"; expected "str": "Literal['e4m3', 'e5m2', 'int8', 'none'] | bool"  [dict-item]
+deepspeed/runtime/quantization/subchannel.py:201: error: Dict entry 2 has incompatible type "str": "int"; expected "str": "Literal['e4m3', 'e5m2', 'int8', 'none'] | bool"  [dict-item]
+deepspeed/runtime/quantization/subchannel.py:203: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:203: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "int"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:203: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:204: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:204: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "int"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:204: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:249: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:249: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:250: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:250: error: Argument 3 to "quantize_rows" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:259: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:259: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "int"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:259: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:260: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "str"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:260: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "int"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:260: error: Argument 3 to "quantize_blocks" has incompatible type "**dict[str, Literal['e4m3', 'e5m2', 'int8', 'none'] | bool | Any | None]"; expected "bool"  [arg-type]
+deepspeed/runtime/quantization/subchannel.py:362: error: Incompatible types in assignment (expression has type "partial[Any]", variable has type "None")  [assignment]
+deepspeed/ops/transformer/inference/triton/matmul_ext.py:480: error: Incompatible types in assignment (expression has type "None", variable has type "Fp16Matmul")  [assignment]
+deepspeed/ops/transformer/inference/triton/matmul_ext.py:481: error: Incompatible types in assignment (expression has type "None", variable has type "Callable[[Any, Any, Any, Any, Any, Any], Any]")  [assignment]
+deepspeed/ops/transformer/inference/triton/matmul_ext.py:482: error: Incompatible types in assignment (expression has type "None", variable has type "Callable[[Any, Any], Any]")  [assignment]
+deepspeed/ops/transformer/inference/triton/matmul_ext.py:483: error: Incompatible types in assignment (expression has type "None", variable has type "Callable[[Any, Any, Any, Any], Any]")  [assignment]
+deepspeed/ops/transformer/inference/triton/matmul_ext.py:484: error: Incompatible types in assignment (expression has type "None", variable has type "Callable[[Any, Any, Any], Any]")  [assignment]
+deepspeed/compile/passes/sp_compile.py:85: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:192: error: Item "None" of "Any | None" has no attribute "ndim"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:222: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:227: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:317: error: Item "None" of "Any | None" has no attribute "ndim"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:324: error: Item "None" of "Any | None" has no attribute "ndim"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:362: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:400: error: Item "None" of "Any | None" has no attribute "dtype"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:409: error: Item "None" of "Any | None" has no attribute "dtype"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:496: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:501: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:505: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:507: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/passes/sp_compile.py:514: error: Item "None" of "Any | None" has no attribute "shape"  [union-attr]
+deepspeed/compile/backend.py:72: error: Need type annotation for "frames_needing_bwd" (hint: "frames_needing_bwd: set[<type>] = ...")  [var-annotated]
+deepspeed/compile/backend.py:75: error: Need type annotation for "opt_pass_times" (hint: "opt_pass_times: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/backend.py:76: error: Need type annotation for "opt_passes" (hint: "opt_passes: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/compile/backend.py:78: error: Need type annotation for "fwd_real_inputs" (hint: "fwd_real_inputs: list[<type>] = ...")  [var-annotated]
+deepspeed/compile/backend.py:125: error: Argument 1 to "len" has incompatible type "Any | None"; expected "Sized"  [arg-type]
+deepspeed/compile/backend.py:125: error: Value of type "Any | None" is not indexable  [index]
+deepspeed/compile/backend.py:126: error: Item "None" of "Any | None" has no attribute "popleft"  [union-attr]
+deepspeed/compile/init_z3.py:26: error: Need type annotation for "_DYNAMO_CONFIG_OWNERS" (hint: "_DYNAMO_CONFIG_OWNERS: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/module_inject/auto_ep_layer.py:85: error: Incompatible types in assignment (expression has type "SplitPlan", variable has type "None")  [assignment]
+deepspeed/module_inject/auto_ep_layer.py:91: error: Incompatible return value type (got "None", expected "SplitPlan")  [return-value]
+deepspeed/module_inject/auto_ep_layer.py:819: error: Incompatible types in assignment (expression has type "_PendingSplitPlan", variable has type "None")  [assignment]
+deepspeed/module_inject/auto_ep_layer.py:1005: error: Incompatible types in assignment (expression has type "ReferenceType[Any]", variable has type "None")  [assignment]
+deepspeed/module_inject/auto_ep_layer.py:1046: error: Incompatible types in assignment (expression has type "DeepEPExchange", variable has type "None")  [assignment]
+deepspeed/module_inject/auto_ep_layer.py:1057: error: "None" has no attribute "num_max_tokens_per_rank"  [attr-defined]
+deepspeed/module_inject/auto_ep_layer.py:1060: error: "None" has no attribute "num_max_tokens_per_rank"  [attr-defined]
+deepspeed/module_inject/auto_ep_layer.py:1077: error: Argument 1 to "deepep_dispatch" has incompatible type "None"; expected "DeepEPExchange"  [arg-type]
+deepspeed/module_inject/auto_ep_layer.py:1202: error: "None" has no attribute "spec"  [attr-defined]
+deepspeed/module_inject/auto_ep_layer.py:1267: error: "None" has no attribute "spec"  [attr-defined]
+deepspeed/module_inject/auto_ep_layer.py:1272: error: "None" has no attribute "spec"  [attr-defined]
+deepspeed/module_inject/auto_ep_layer.py:1328: error: Argument 2 to "restore_combined_fused" has incompatible type "RestoreContext | None"; expected "RestoreContext"  [arg-type]
+deepspeed/module_inject/auto_ep_layer.py:1334: error: Argument 2 to "restore_combined" has incompatible type "RestoreContext | None"; expected "RestoreContext"  [arg-type]
+deepspeed/module_inject/auto_ep_layer.py:1338: error: Argument 1 to "dispatch_counters" has incompatible type "RestoreContext | None"; expected "RestoreContext"  [arg-type]
+deepspeed/module_inject/auto_ep_layer.py:1378: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/module_inject/auto_ep_layer.py:1379: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+deepspeed/inference/v2/kernels/cutlass_ops/moe_gemm/moe_gemm.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCutlassBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/cutlass_ops/moe_gemm/mixed_moe_gemm.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCutlassBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/cutlass_ops/mixed_gemm/mixed_gemm.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCutlassBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/moe_scatter/moe_scatter.py:12: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/moe_gather/moe_gather.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/blocked_flash/blocked_flash.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/allocator.py:15: error: Need type annotation for "cache"  [var-annotated]
+deepspeed/inference/v2/modules/ds_module.py:27: error: Missing return statement  [empty-body]
+deepspeed/inference/v2/modules/ds_module.py:27: note: If the method is meant to be abstract, use @abc.abstractmethod
+deepspeed/inference/v2/modules/ds_module.py:37: error: Missing return statement  [empty-body]
+deepspeed/inference/v2/modules/ds_module.py:37: note: If the method is meant to be abstract, use @abc.abstractmethod
+deepspeed/inference/v2/modules/ds_module.py:47: error: Missing return statement  [empty-body]
+deepspeed/inference/v2/modules/ds_module.py:47: note: If the method is meant to be abstract, use @abc.abstractmethod
+deepspeed/sequence/layer.py:327: error: "ProcessGroup" has no attribute "group_name"  [attr-defined]
+deepspeed/sequence/layer.py:374: error: "ProcessGroup" has no attribute "group_name"  [attr-defined]
+deepspeed/sequence/layer.py:465: error: Incompatible return value type (got "tuple[None, Any, None, None, None, None, None, None, None, None]", expected "tuple[None, Any, None, None]")  [return-value]
+deepspeed/sequence/layer.py:499: error: Incompatible default for parameter "num_kv_heads" (default has type "None", parameter has type "int")  [assignment]
+deepspeed/sequence/layer.py:499: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/sequence/layer.py:499: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/sequence/layer.py:516: error: Need type annotation for "overlap_handles" (hint: "overlap_handles: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/sequence/autosp_fusion.py:356: error: Need type annotation for "inner_positions" (hint: "inner_positions: list[<type>] = ...")  [var-annotated]
+deepspeed/inference/v2/kernels/core_ops/cuda_rms_norm/rms_norm_base.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/core_ops/cuda_layer_norm/cuda_fp_ln_base.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:17: error: Type[...] can't contain "Type[...]"  [valid-type]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:18: error: Type[...] can't contain "Type[...]"  [valid-type]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:165: error: Name "LayerContainer" already defined on line 18  [no-redef]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:214: error: "LayerContainer" has no attribute "_annotation_attrs"; maybe "annotation_attrs"?  [attr-defined]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:250: error: "LayerContainer" has no attribute "_n_params"; maybe "n_params"?  [attr-defined]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:254: error: "LayerContainer" has no attribute "_annotation_attrs"; maybe "annotation_attrs"?  [attr-defined]
+deepspeed/inference/v2/model_implementations/layer_container_base.py:266: error: "LayerContainer" has no attribute "_annotation_attrs"; maybe "annotation_attrs"?  [attr-defined]
+deepspeed/inference/v2/kernels/core_ops/gated_activations/gated_activation.py:12: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/core_ops/blas_kernels/blas_linear.py:9: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/core_ops/bias_activations/bias_activation.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/modules/module_registry.py:32: error: "type[DSModuleRegistryBase]" has no attribute "registry"  [attr-defined]
+deepspeed/inference/v2/modules/module_registry.py:33: error: "type[DSModuleRegistryBase]" has no attribute "registry"  [attr-defined]
+deepspeed/inference/v2/modules/module_registry.py:35: error: "type[DSModuleRegistryBase]" has no attribute "registry"  [attr-defined]
+deepspeed/inference/v2/modules/module_registry.py:39: error: "type[DSModuleRegistryBase]" has no attribute "registry"  [attr-defined]
+deepspeed/inference/v2/modules/module_registry.py:57: error: "type[DSModuleRegistryBase]" has no attribute "registry"  [attr-defined]
+deepspeed/inference/v2/modules/module_registry.py:58: error: No return value expected  [return-value]
+deepspeed/inference/v2/model_implementations/exaone4_5/container.py:10: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/exaone4/container.py:9: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/exaone4/container.py:37: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/container.py:54: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/container.py:91: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/qwen_v2/container.py:42: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/qwen_v2/container.py:70: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/qwen/container.py:41: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/qwen/container.py:65: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/phi3/containers.py:42: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/phi3/containers.py:63: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/phi/containers.py:42: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/phi/containers.py:75: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/falcon/container.py:39: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/falcon/container.py:60: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/falcon/container.py:107: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/mixtral/container.py:12: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/mixtral/container.py:36: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/mistral/container.py:41: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/mistral/container.py:65: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/opt/container.py:42: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/opt/container.py:79: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/llama_v2/container.py:42: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/llama_v2/container.py:66: error: Invalid base class "LayerContainer"  [misc]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:12: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedUtilsBuilder"  [attr-defined]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:203: error: Item "None" of "TensorMetadata | None" has no attribute "offset"  [union-attr]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:258: error: Item "None" of "TensorMetadata | None" has no attribute "offset"  [union-attr]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:262: error: Item "None" of "TensorMetadata | None" has no attribute "dtype"  [union-attr]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:262: error: Invalid index type "str | Any | None" for "dict[str, Any]"; expected type "str"  [index]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:263: error: Item "None" of "TensorMetadata | None" has no attribute "shape"  [union-attr]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:263: error: Item "None" of "TensorMetadata | None" has no attribute "strides"  [union-attr]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:264: error: Item "None" of "TensorMetadata | None" has no attribute "offset"  [union-attr]
+deepspeed/inference/v2/model_implementations/flat_model_helpers.py:269: error: Invalid index type "str | None" for "dict[str, Any]"; expected type "str"  [index]
+deepspeed/inference/v2/ragged/ragged_wrapper.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedUtilsBuilder"  [attr-defined]
+deepspeed/inference/v2/ragged/ragged_wrapper.py:118: error: Need type annotation for "_batch_tokens" (hint: "_batch_tokens: list[<type>] = ...")  [var-annotated]
+deepspeed/inference/v2/ragged/ragged_wrapper.py:119: error: Need type annotation for "_inflight_seq_descriptors_shadow_buf" (hint: "_inflight_seq_descriptors_shadow_buf: list[<type>] = ...")  [var-annotated]
+deepspeed/inference/v2/ragged/ragged_wrapper.py:120: error: Need type annotation for "_kv_blocks_ptr_buf" (hint: "_kv_blocks_ptr_buf: list[<type>] = ...")  [var-annotated]
+deepspeed/inference/v2/ragged/ragged_wrapper.py:121: error: Need type annotation for "_token_to_seq_storage_shadow_buf" (hint: "_token_to_seq_storage_shadow_buf: list[<type>] = ...")  [var-annotated]
+deepspeed/inference/v2/kernels/core_ops/cuda_linear/cuda_linear.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/checkpoint/huggingface_engine.py:18: error: Incompatible default for parameter "auth_token" (default has type "None", parameter has type "str")  [assignment]
+deepspeed/inference/v2/checkpoint/huggingface_engine.py:18: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+deepspeed/inference/v2/checkpoint/huggingface_engine.py:18: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+deepspeed/inference/v2/checkpoint/huggingface_engine.py:31: error: Item "None" of "Any | None" has no attribute "max_position_embeddings"  [union-attr]
+deepspeed/autotuning/scheduler.py:267: error: Missing return statement  [return]
+deepspeed/inference/v2/ragged/ragged_manager.py:10: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedUtilsBuilder"  [attr-defined]
+deepspeed/inference/v2/ragged/ragged_manager.py:64: error: Incompatible types in assignment (expression has type "tuple[KVCacheConfig, ...]", variable has type "tuple[KVCacheConfig]")  [assignment]
+deepspeed/inference/v2/ragged/ragged_manager.py:187: error: "DSStateManager" has no attribute "_kv_config"; maybe "_kv_configs" or "_config"?  [attr-defined]
+deepspeed/autotuning/tuner/model_based_tuner.py:34: error: Need type annotation for "visited" (hint: "visited: set[<type>] = ...")  [var-annotated]
+deepspeed/autotuning/tuner/model_based_tuner.py:51: error: Need type annotation for "evaluated_configs" (hint: "evaluated_configs: list[<type>] = ...")  [var-annotated]
+deepspeed/autotuning/tuner/model_based_tuner.py:52: error: Need type annotation for "evaluated_perf" (hint: "evaluated_perf: list[<type>] = ...")  [var-annotated]
+deepspeed/inference/v2/kernels/ragged_ops/top_k_gating/top_k_gating.py:13: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/logits_gather/logits_gather.py:9: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/linear_blocked_kv_rotary/linear_blocked_kv_copy.py:15: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/linear_blocked_kv_rotary/blocked_trained_kv_rotary.py:14: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/linear_blocked_kv_rotary/blocked_kv_rotary.py:9: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/embed/embed.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/kernels/ragged_ops/atom_builder/atom_builder.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedOpsBuilder"  [attr-defined]
+deepspeed/inference/v2/config_v2.py:43: error: Incompatible types in assignment (expression has type "dict[Never, Never]", variable has type "QuantizationConfig")  [assignment]
+deepspeed/inference/v2/model_implementations/inference_model_base.py:23: error: Name "cached_property" already defined (possibly by an import)  [no-redef]
+deepspeed/inference/v2/model_implementations/inference_model_base.py:36: error: Type[...] can't contain "Type[...]"  [valid-type]
+deepspeed/inference/v2/model_implementations/inference_model_base.py:42: error: Type[...] can't contain "Type[...]"  [valid-type]
+deepspeed/inference/v2/model_implementations/inference_model_base.py:124: error: Incompatible types in assignment (expression has type "ModelMetadata", variable has type "None")  [assignment]
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_rms.py:18: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSPreRMSCUDAModule]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_ln.py:19: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSPreLNCUDAModule]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_ln.py:55: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.modules.interfaces.pre_norm_base.DSPreNormBase"  [override]
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_ln.py:55: note:      Superclass:
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_ln.py:55: note:          def forward(self, residual: Any, hidden_states: Any | None, gamma: Any, beta: Any | None = ...) -> tuple[Any, Any]
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_ln.py:55: note:      Subclass:
+deepspeed/inference/v2/modules/implementations/pre_norm/cuda_pre_ln.py:55: note:          def forward(self, residual: Any, hidden_in: Any | None, gamma: Any, beta: Any) -> tuple[Any, Any]
+deepspeed/inference/v2/modules/implementations/post_norm/cuda_post_ln.py:18: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSPostLNCUDAModule]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/post_norm/cuda_post_ln.py:48: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.modules.interfaces.post_norm_base.DSPostNormBase"  [override]
+deepspeed/inference/v2/modules/implementations/post_norm/cuda_post_ln.py:48: note:      Superclass:
+deepspeed/inference/v2/modules/implementations/post_norm/cuda_post_ln.py:48: note:          def forward(self, residual: Any, hidden_states: Any, gamma: Any, beta: Any | None = ...) -> tuple[Any, Any]
+deepspeed/inference/v2/modules/implementations/post_norm/cuda_post_ln.py:48: note:      Subclass:
+deepspeed/inference/v2/modules/implementations/post_norm/cuda_post_ln.py:48: note:          def forward(self, residual: Any, hidden_in: Any, gamma: Any, beta: Any) -> tuple[Any, Any]
+deepspeed/inference/v2/modules/implementations/linear/quantized_linear.py:11: error: Module "deepspeed.ops.op_builder" has no attribute "InferenceCoreBuilder"  [attr-defined]
+deepspeed/inference/v2/modules/implementations/linear/quantized_linear.py:95: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[QuantizedWf6Af16Linear]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/linear/quantized_linear.py:148: error: Incompatible types in assignment (expression has type "CUDABiasActivation", variable has type "CUDAGatedActivation")  [assignment]
+deepspeed/inference/v2/modules/implementations/linear/blas_fp_linear.py:24: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[BlasFPLinear]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/linear/blas_fp_linear.py:68: error: Incompatible types in assignment (expression has type "CUDABiasActivation", variable has type "CUDAGatedActivation")  [assignment]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:25: error: Need type annotation for "POLICIES" (hint: "POLICIES: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:31: error: Need type annotation for "_prefix_map" (hint: "_prefix_map: dict[<type>, <type>] = ...")  [var-annotated]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:37: error: Incompatible return value type (got "None", expected "Iterable[type[Any]]")  [return-value]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:41: error: Incompatible return value type (got "None", expected "type[Any]")  [return-value]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:50: error: Incompatible types in assignment (expression has type "list[type[Any]]", variable has type "None")  [assignment]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:53: error: Incompatible types in assignment (expression has type "type[Any]", variable has type "None")  [assignment]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:66: error: Argument 1 to "len" has incompatible type "Iterable[str] | Any"; expected "Sized"  [arg-type]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:73: error: Value of type "None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:78: error: "None" has no attribute "set_dependency"  [attr-defined]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:86: error: "None" has no attribute "is_initialized"  [attr-defined]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:89: error: Need type annotation for "container"  [var-annotated]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:89: error: Argument 1 to "enumerate" has incompatible type "None"; expected "Iterable[Never]"  [arg-type]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:156: error: Too many arguments for "instantiate_model" of "InferenceV2Policy"  [call-arg]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:205: error: Argument 1 to "make_param_filename" has incompatible type "str | None"; expected "str"  [arg-type]
+deepspeed/inference/v2/model_implementations/inference_policy_base.py:206: error: Argument 1 to "make_metadata_filename" has incompatible type "str | None"; expected "str"  [arg-type]
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:27: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSMultiGemmMoE]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:68: error: Incompatible types in assignment (expression has type "None", variable has type "CUDAGatedActivation")  [assignment]
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:195: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.modules.interfaces.moe_base.DSMoEBase"  [override]
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:195: note:      Superclass:
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:195: note:          def forward(self, hidden_states: Any, gate_w: Any, mlp_1_w: Any, mlp_2_w: Any, mlp_1_b: Any | None = ..., mlp_2_b: Any | None = ...) -> Any
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:195: note:      Subclass:
+deepspeed/inference/v2/modules/implementations/moe/cutlass_multi_gemm.py:195: note:          def forward(self, hidden_states: Any, batch_metadata: RaggedBatchWrapper, gate_w: Any, mlp_1_w: Any, mlp_2_w: Any, mlp_1_b: Any | None = ..., mlp_2_b: Any | None = ...) -> Any
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:20: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSRaggedUnembed]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:63: error: Incompatible types in assignment (expression has type "CUDARMSNorm", variable has type "CUDAFPLN")  [assignment]
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:65: error: Incompatible types in assignment (expression has type "None", variable has type "CUDAFPLN")  [assignment]
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:83: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.modules.interfaces.unembed_base.DSUnembedBase"  [override]
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:83: note:      Superclass:
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:83: note:          def forward(self, hidden_states: Any, vocab_embedding: Any, ragged_metadata: RaggedBatchWrapper, gamma: Any | None = ..., beta: Any | None = ...) -> Any
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:83: note:      Subclass:
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:83: note:          def forward(self, hidden_states: Any, vocab_embedding: Any, ragged_metadata: RaggedBatchWrapper, bias: Any | None = ..., gamma: Any | None = ..., beta: Any | None = ...) -> Any
+deepspeed/inference/v2/modules/implementations/unembed/ragged_unembed.py:109: error: Missing positional argument "beta" in call to "__call__" of "CUDAFPLN"  [call-arg]
+deepspeed/inference/v2/modules/implementations/embedding/ragged_embedding.py:19: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSRaggedEmbedding]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/embedding/ragged_embedding.py:62: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.modules.interfaces.embedding_base.DSEmbeddingBase"  [override]
+deepspeed/inference/v2/modules/implementations/embedding/ragged_embedding.py:62: note:      Superclass:
+deepspeed/inference/v2/modules/implementations/embedding/ragged_embedding.py:62: note:          def forward(self, ragged_batch: RaggedBatchWrapper, word_embeddings: Any, position_embeddings: Any | None = ..., token_type_ids: Any | None = ..., token_type_embeddings: Any | None = ...) -> InferenceParameter
+deepspeed/inference/v2/modules/implementations/embedding/ragged_embedding.py:62: note:      Subclass:
+deepspeed/inference/v2/modules/implementations/embedding/ragged_embedding.py:62: note:          def forward(self, ragged_batch: RaggedBatchWrapper, word_embeddings: Any, position_embeddings: Any | None = ...) -> Any
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:23: error: Module "deepspeed.ops.op_builder" has no attribute "RaggedUtilsBuilder"  [attr-defined]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:32: error: Name "cached_property" already defined (possibly by an import)  [no-redef]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:36: error: Argument 1 to "register_module" of "DSModuleRegistryBase" has incompatible type "type[DSDenseBlockedAttention]"; expected "DSModuleBase"  [arg-type]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:95: error: Incompatible types in assignment (expression has type "BlockedTrainedRotaryEmbeddings", variable has type "LinearBlockedKVCopy")  [assignment]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:100: error: Incompatible types in assignment (expression has type "BlockedRotaryEmbeddings", variable has type "LinearBlockedKVCopy")  [assignment]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:152: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.modules.interfaces.attention_base.DSSelfAttentionBase"  [override]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:152: note:      Superclass:
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:152: note:          def forward(self, q_k_v: Any, kv_cache: Any, batch: RaggedBatchWrapper, attention_mask: Any | None = ..., attention_bias: Any | None = ..., inv_freqs: Any | None = ...) -> tuple[Any, Any]
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:152: note:      Subclass:
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:152: note:          def forward(self, q_k_v: Any, kv_cache: Any, batch: RaggedBatchWrapper, inv_freqs: Any | None = ...) -> Any
+deepspeed/inference/v2/modules/implementations/attention/dense_blocked_attention.py:170: error: Too many arguments for "__call__" of "LinearBlockedKVCopy"  [call-arg]
+deepspeed/inference/v2/model_implementations/exaone4_5/model.py:158: error: Argument 3 of "get_kv_requirements" is incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"; supertype defines the argument type as "tuple[int, ...]"  [override]
+deepspeed/inference/v2/model_implementations/exaone4_5/model.py:158: note: This violates the Liskov substitution principle
+deepspeed/inference/v2/model_implementations/exaone4_5/model.py:158: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#incompatible-overrides
+deepspeed/inference/v2/model_implementations/exaone4/model.py:139: error: Item "None" of "Exaone4NonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/exaone4/model.py:159: error: Value of type "Iterable[Exaone4TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/exaone4/model.py:160: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/exaone4/model.py:190: error: Item "None" of "Exaone4NonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/exaone4/model.py:192: error: Item "None" of "Exaone4NonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/exaone4/model.py:202: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/exaone4/model.py:202: note:      Superclass:
+deepspeed/inference/v2/model_implementations/exaone4/model.py:202: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/exaone4/model.py:202: note:      Subclass:
+deepspeed/inference/v2/model_implementations/exaone4/model.py:202: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:272: error: Item "None" of "Qwen2MoeNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:294: error: Value of type "Iterable[Qwen2MoeTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:295: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:319: error: Value of type "Iterable[Qwen2MoeTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:334: error: Item "None" of "Qwen2MoeNonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:336: error: Item "None" of "Qwen2MoeNonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:350: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:350: note:      Superclass:
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:350: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:350: note:      Subclass:
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:350: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/model.py:354: error: Value of type "Iterable[Qwen2MoeTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:138: error: Item "None" of "Qwen2NonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:160: error: Value of type "Iterable[Qwen2TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:161: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:180: error: Value of type "Iterable[Qwen2TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:195: error: Item "None" of "Qwen2NonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:197: error: Item "None" of "Qwen2NonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:211: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:211: note:      Superclass:
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:211: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:211: note:      Subclass:
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:211: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/qwen_v2/model.py:215: error: Value of type "Iterable[Qwen2TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen/model.py:140: error: Item "None" of "QwenNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen/model.py:162: error: Value of type "Iterable[QwenTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen/model.py:163: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen/model.py:182: error: Value of type "Iterable[QwenTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/qwen/model.py:197: error: Item "None" of "QwenNonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen/model.py:199: error: Item "None" of "QwenNonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/qwen/model.py:213: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/qwen/model.py:213: note:      Superclass:
+deepspeed/inference/v2/model_implementations/qwen/model.py:213: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/qwen/model.py:213: note:      Subclass:
+deepspeed/inference/v2/model_implementations/qwen/model.py:213: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/qwen/model.py:217: error: Value of type "Iterable[QwenTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi3/model.py:125: error: Item "None" of "Phi3NonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi3/model.py:145: error: Value of type "Iterable[Phi3TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi3/model.py:146: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi3/model.py:164: error: Value of type "Iterable[Phi3TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi3/model.py:179: error: Item "None" of "Phi3NonTransformerContainer | None" has no attribute "word_unembed_w"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi3/model.py:181: error: Item "None" of "Phi3NonTransformerContainer | None" has no attribute "final_norm_gamma"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi3/model.py:195: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/phi3/model.py:195: note:      Superclass:
+deepspeed/inference/v2/model_implementations/phi3/model.py:195: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/phi3/model.py:195: note:      Subclass:
+deepspeed/inference/v2/model_implementations/phi3/model.py:195: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/phi3/model.py:198: error: Value of type "Iterable[Phi3TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi/model.py:116: error: Item "None" of "PhiNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi/model.py:136: error: Value of type "Iterable[PhiTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi/model.py:137: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi/model.py:154: error: Value of type "Iterable[PhiTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi/model.py:169: error: Item "None" of "PhiNonTransformerContainer | None" has no attribute "word_unembed_w"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi/model.py:171: error: Item "None" of "PhiNonTransformerContainer | None" has no attribute "word_unembed_b"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi/model.py:172: error: Item "None" of "PhiNonTransformerContainer | None" has no attribute "final_norm_gamma"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi/model.py:173: error: Item "None" of "PhiNonTransformerContainer | None" has no attribute "final_norm_beta"  [union-attr]
+deepspeed/inference/v2/model_implementations/phi/model.py:187: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/phi/model.py:187: note:      Superclass:
+deepspeed/inference/v2/model_implementations/phi/model.py:187: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/phi/model.py:187: note:      Subclass:
+deepspeed/inference/v2/model_implementations/phi/model.py:187: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/phi/model.py:192: error: Value of type "Iterable[PhiTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/phi/model.py:193: error: Value of type "Iterable[PhiTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/falcon/model.py:119: error: Item "None" of "FalconNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/falcon/model.py:141: error: Value of type "Iterable[FalconTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/falcon/model.py:142: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/falcon/model.py:166: error: Value of type "Iterable[FalconTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/falcon/model.py:184: error: Item "None" of "FalconNonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/falcon/model.py:186: error: Item "None" of "FalconNonTransformerContainer | None" has no attribute "final_norm_gamma"  [union-attr]
+deepspeed/inference/v2/model_implementations/falcon/model.py:187: error: Item "None" of "FalconNonTransformerContainer | None" has no attribute "final_norm_beta"  [union-attr]
+deepspeed/inference/v2/model_implementations/falcon/model.py:201: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/falcon/model.py:201: note:      Superclass:
+deepspeed/inference/v2/model_implementations/falcon/model.py:201: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/falcon/model.py:201: note:      Subclass:
+deepspeed/inference/v2/model_implementations/falcon/model.py:201: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/falcon/model.py:206: error: Value of type "Iterable[FalconTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/falcon/model.py:207: error: Value of type "Iterable[FalconTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:180: error: Item "None" of "MixtralNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:202: error: Value of type "Iterable[MixtralTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:203: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:221: error: Value of type "Iterable[MixtralTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:236: error: Item "None" of "MixtralNonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:238: error: Item "None" of "MixtralNonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:252: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/mixtral/model.py:252: note:      Superclass:
+deepspeed/inference/v2/model_implementations/mixtral/model.py:252: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/mixtral/model.py:252: note:      Subclass:
+deepspeed/inference/v2/model_implementations/mixtral/model.py:252: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/mixtral/model.py:256: error: Value of type "Iterable[MixtralTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/mistral/model.py:125: error: Item "None" of "MistralNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/mistral/model.py:147: error: Value of type "Iterable[MistralTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/mistral/model.py:148: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/mistral/model.py:167: error: Value of type "Iterable[MistralTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/mistral/model.py:182: error: Item "None" of "MistralNonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/mistral/model.py:184: error: Item "None" of "MistralNonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/mistral/model.py:198: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/mistral/model.py:198: note:      Superclass:
+deepspeed/inference/v2/model_implementations/mistral/model.py:198: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/mistral/model.py:198: note:      Subclass:
+deepspeed/inference/v2/model_implementations/mistral/model.py:198: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/mistral/model.py:202: error: Value of type "Iterable[MistralTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/opt/model.py:120: error: Item "None" of "OPTNonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/opt/model.py:120: error: Item "None" of "OPTNonTransformerContainer | None" has no attribute "word_emb_pos"  [union-attr]
+deepspeed/inference/v2/model_implementations/opt/model.py:130: error: Value of type "Iterable[OPTTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/opt/model.py:131: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/opt/model.py:153: error: Value of type "Iterable[OPTTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/opt/model.py:167: error: Item "None" of "OPTNonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/opt/model.py:169: error: Item "None" of "OPTNonTransformerContainer | None" has no attribute "final_norm_w"  [union-attr]
+deepspeed/inference/v2/model_implementations/opt/model.py:170: error: Item "None" of "OPTNonTransformerContainer | None" has no attribute "final_norm_b"  [union-attr]
+deepspeed/inference/v2/model_implementations/opt/model.py:184: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/opt/model.py:184: note:      Superclass:
+deepspeed/inference/v2/model_implementations/opt/model.py:184: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/opt/model.py:184: note:      Subclass:
+deepspeed/inference/v2/model_implementations/opt/model.py:184: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/opt/model.py:190: error: Value of type "Iterable[OPTTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/opt/model.py:191: error: Value of type "Iterable[OPTTransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:126: error: Item "None" of "Llama2NonTransformerContainer | None" has no attribute "word_emb"  [union-attr]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:148: error: Value of type "Iterable[Llama2TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:149: error: Item "None" of "DSStateManager | None" has no attribute "get_cache"  [union-attr]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:168: error: Value of type "Iterable[Llama2TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:183: error: Item "None" of "Llama2NonTransformerContainer | None" has no attribute "word_unembed"  [union-attr]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:185: error: Item "None" of "Llama2NonTransformerContainer | None" has no attribute "final_norm"  [union-attr]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:199: error: Signature of "forward" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"  [override]
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:199: note:      Superclass:
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:199: note:          def forward(wrapped_batch) -> Any
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:199: note:      Subclass:
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:199: note:          def forward(self, wrapped_batch: RaggedBatchWrapper) -> Any
+deepspeed/inference/v2/model_implementations/llama_v2/model.py:203: error: Value of type "Iterable[Llama2TransformerContainer] | None" is not indexable  [index]
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:17: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:17: note:      Superclass:
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:17: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:17: note:      Subclass:
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:17: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> Exaone4_5InferenceModel
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:29: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[Exaone4TransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:29: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/exaone4_5/policy.py:29: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:15: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:15: note:      Superclass:
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:15: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:15: note:      Subclass:
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:15: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> Exaone4InferenceModel
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:22: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[Exaone4TransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:22: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/exaone4/policy.py:22: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> Qwen2MoeInferenceModel
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[Qwen2MoeTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/qwen_v2_moe/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> Qwen2InferenceModel
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[Qwen2TransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/qwen_v2/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/qwen/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/qwen/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/qwen/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/qwen/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/qwen/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> QwenInferenceModel
+deepspeed/inference/v2/model_implementations/qwen/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[QwenTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/qwen/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/qwen/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/phi3/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/phi3/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/phi3/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/phi3/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/phi3/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> Phi3InferenceModel
+deepspeed/inference/v2/model_implementations/phi3/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[Phi3TransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/phi3/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/phi3/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/phi/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/phi/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/phi/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/phi/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/phi/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> PhiInferenceModel
+deepspeed/inference/v2/model_implementations/phi/policy.py:25: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[PhiTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/phi/policy.py:25: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/phi/policy.py:25: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/falcon/policy.py:17: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/falcon/policy.py:17: note:      Superclass:
+deepspeed/inference/v2/model_implementations/falcon/policy.py:17: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/falcon/policy.py:17: note:      Subclass:
+deepspeed/inference/v2/model_implementations/falcon/policy.py:17: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> FalconInferenceModel
+deepspeed/inference/v2/model_implementations/falcon/policy.py:26: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[FalconNewArchTransformerContainer | FalconTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/falcon/policy.py:26: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/falcon/policy.py:26: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> MixtralInferenceModel
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:25: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[MixtralTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:25: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/mixtral/policy.py:25: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/mistral/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/mistral/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/mistral/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/mistral/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/mistral/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> MistralInferenceModel
+deepspeed/inference/v2/model_implementations/mistral/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[MistralTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/mistral/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/mistral/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/opt/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/opt/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/opt/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/opt/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/opt/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> OPTInferenceModel
+deepspeed/inference/v2/model_implementations/opt/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[OPTTransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/opt/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/opt/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:16: error: Signature of "instantiate_model" incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_policy_base.InferenceV2Policy"  [override]
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:16: note:      Superclass:
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig) -> DSInferenceModelBase
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:16: note:      Subclass:
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:16: note:          def instantiate_model(self, engine_config: RaggedInferenceEngineConfig, mp_group: Any) -> Llama2InferenceModel
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:24: error: Argument 2 to "set_transformer_params" of "ContainerMap" has incompatible type "list[Llama2TransformerContainer]"; expected "list[type[Any]]"  [arg-type]
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:24: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+deepspeed/inference/v2/model_implementations/llama_v2/policy.py:24: note: Consider using "Sequence" instead, which is covariant
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:44: error: Name "cached_property" already defined (possibly by an import)  [no-redef]
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:414: error: Argument 3 of "get_kv_requirements" is incompatible with supertype "deepspeed.inference.v2.model_implementations.inference_model_base.DSInferenceModelBase"; supertype defines the argument type as "tuple[int, ...]"  [override]
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:414: note: This violates the Liskov substitution principle
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:414: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#incompatible-overrides
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:443: error: Item "None" of "DSStateManager | None" has no attribute "free_blocks"  [union-attr]
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:447: error: Item "None" of "DSStateManager | None" has no attribute "allocate_blocks"  [union-attr]
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:460: error: Incompatible types in assignment (expression has type "KVCacheConfig", variable has type "None")  [assignment]
+deepspeed/inference/v2/model_implementations/inference_transformer_base.py:464: error: Incompatible return value type (got "tuple[None]", expected "tuple[KVCacheConfig, ...]")  [return-value]
+deepspeed/inference/v2/engine_v2.py:146: error: Too many arguments for "forward" of "DSInferenceModelBase"  [call-arg]
+deepspeed/inference/v2/engine_v2.py:146: note: Looks like the first special argument in a method is not named "self", "cls", or "mcs", maybe it is missing?
+deepspeed/inference/v2/engine_v2.py:152: error: Incompatible types in assignment (expression has type "DSSequenceDescriptor | None", variable has type "DSSequenceDescriptor")  [assignment]
+deepspeed/inference/v2/engine_v2.py:178: error: Incompatible types in assignment (expression has type "PlaceholderSequenceDescriptor", variable has type "DSSequenceDescriptor | None")  [assignment]
+deepspeed/inference/v2/engine_v2.py:180: error: Argument 1 to "get_kv_requirements" of "DSInferenceModelBase" has incompatible type "DSSequenceDescriptor | None"; expected "DSSequenceDescriptor"  [arg-type]
+deepspeed/inference/v2/engine_v2.py:204: error: Argument 1 to "len" has incompatible type "Iterable[int]"; expected "Sized"  [arg-type]
+deepspeed/inference/v2/engine_v2.py:212: error: Incompatible types in assignment (expression has type "PlaceholderSequenceDescriptor", variable has type "DSSequenceDescriptor | None")  [assignment]
+deepspeed/inference/v2/engine_v2.py:214: error: Argument 1 to "get_kv_requirements" of "DSInferenceModelBase" has incompatible type "DSSequenceDescriptor | None"; expected "DSSequenceDescriptor"  [arg-type]
+deepspeed/inference/v2/engine_v2.py:265: error: Item "None" of "ModelMetadata | None" has no attribute "json"  [union-attr]
+deepspeed/inference/v2/engine_factory.py:66: error: "InferenceV2Policy" not callable  [operator]
+deepspeed/inference/v2/engine_factory.py:109: error: Incompatible types in assignment (expression has type "Llama2Policy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:115: error: Incompatible types in assignment (expression has type "MistralPolicy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:121: error: Incompatible types in assignment (expression has type "MixtralPolicy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:123: error: Incompatible types in assignment (expression has type "FalconPolicy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:125: error: Incompatible types in assignment (expression has type "PhiPolicy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:127: error: Incompatible types in assignment (expression has type "Phi3Policy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:129: error: Incompatible types in assignment (expression has type "QwenPolicy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:131: error: Incompatible types in assignment (expression has type "Qwen2Policy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:133: error: Incompatible types in assignment (expression has type "Qwen2MoePolicy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:138: error: Incompatible types in assignment (expression has type "Exaone4Policy", variable has type "OPTPolicy")  [assignment]
+deepspeed/inference/v2/engine_factory.py:143: error: Incompatible types in assignment (expression has type "Exaone4_5Policy", variable has type "OPTPolicy")  [assignment]

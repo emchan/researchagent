@@ -10,7 +10,5 @@ SyntaxError: invalid syntax
                  ^
 SyntaxError: invalid syntax
 
-
-[stderr]
 ./torch_npu/optim/npu_fused_rmsprop.py:16: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
   learning rate is thus :math:`\alpha/(\sqrt{v} + \epsilon)` where :math:`\alpha`

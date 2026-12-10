@@ -1,0 +1,58 @@
+{
+ "project": "megatron-lm",
+ "clone": "Megatron-LM",
+ "revision": "7f4f86c2d878cd7abb72f9de4350a07b039af803",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 2522,
+  "json": 545,
+  "yaml": 401,
+  "md": 197,
+  "sh": 149,
+  "yml": 65,
+  "png": 39,
+  "(none)": 11,
+  "sig": 9,
+  "patch": 6,
+  "txt": 5,
+  "gitignore": 4,
+  "jsonl": 4,
+  "args": 4,
+  "csv": 3,
+  "dev": 2,
+  "lts": 2,
+  "cpp": 2,
+  "toml": 2,
+  "cursorrules": 1
+ },
+ "finding_counts_by_severity": {
+  "medium": 137,
+  "info": 4855,
+  "high": 8
+ },
+ "finding_counts_by_tool": {
+  "bandit": 5000
+ },
+ "total_findings": 5000,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

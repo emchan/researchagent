@@ -1,0 +1,60 @@
+{
+ "project": "flash-attention",
+ "clone": "flash-attention",
+ "revision": "373c36b34670919c3b0a2bcfe1e866aca4b7a4b7",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "cu": 606,
+  "py": 266,
+  "yaml": 109,
+  "h": 43,
+  "md": 24,
+  "cpp": 12,
+  "hpp": 12,
+  "jpg": 11,
+  "(none)": 10,
+  "cuh": 7,
+  "yml": 6,
+  "sh": 6,
+  "png": 4,
+  "toml": 3,
+  "in": 2,
+  "pdf": 2,
+  "gitignore": 1,
+  "gitmodules": 1,
+  "flake8": 1,
+  "def": 1
+ },
+ "finding_counts_by_severity": {
+  "info": 4561,
+  "medium": 664,
+  "high": 38
+ },
+ "finding_counts_by_tool": {
+  "ruff": 1528,
+  "bandit": 2872,
+  "mypy": 863
+ },
+ "total_findings": 5263,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

@@ -52,8 +52,63 @@ evidence classes kept separate: no-findings ≠ not-checked ≠ failed ≠ timed
 <div class="filterbar" style="max-width:1100px;margin:0 auto;padding:0 20px">
 <input id="q" type="search" placeholder="Live search all panels…" aria-label="Search">
 </div>
-<section class="panel on" id="panel-index"><h2>Overview</h2></section><section class="panel" id="panel-findings"><h2>Findings</h2><div class="filterbar"><input id="fq" type="search" placeholder="Filter findings…"><select id="sev"><option value="">All severities</option><option>high</option><option>medium</option><option>info</option></select></div><p>No findings rows.</p></section><section class="panel" id="panel-checks"><h2>Checks run</h2></section><section class="panel" id="panel-tools"><h2>Tools</h2></section><section class="panel" id="panel-languages"><h2>Languages</h2></section><section class="panel" id="panel-unscanned"><h2>Unscanned</h2></section>
-
+<section class="panel on" id="panel-index"><h2>Overview</h2><h1 id="static-analysis-transformers">Static analysis — transformers <a href="#static-analysis-transformers" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>Generated 2026-12-09 by Qwen4 35B A3B (hwaccel README step 15). Clone <code>transformers</code> @ <code>6e8080971c92</code>; license: LICENSE.</p>
+<p>**Findings:** 24633 rows — info: 21707, medium: 2921, high: 5.</p>
+<p>**Tools run:** ruff (whole repo), bandit (whole repo), compileall (whole repo), node --check (sample), mypy (bounded subset), secret-pattern git grep (capped, redacted).</p>
+<p>**Not run (honest):** clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, device-code compilation (no GPU toolchains), full-repo mypy.</p>
+<p>Cross-references: <a href="../docs/kernels.md">docs/kernels.md</a> · <a href="../docs/findings.md">docs/findings.md</a> · <a href="../docs/callgraph.md">docs/callgraph.md</a> · <a href="../docs/authors.md">docs/authors.md</a> · <a href="../docs/dependencies.md">docs/dependencies.md</a> · <a href="../docs/drivers.md">docs/drivers.md</a> · <a href="../docs/academy.md">docs/academy.md</a></p></section><section class="panel" id="panel-findings"><h2>Findings</h2><h1 id="transformers-findings">transformers — findings <a href="#transformers-findings" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>24633 rows; by severity: info 21707, medium 2921, high 5.</p>
+<p>See findings.csv / findings.json for the full row set. Evidence classes: no-findings ≠ not-checked ≠ failed ≠ timed-out ≠ unsupported. Secret values [REDACTED].</p></section><section class="panel" id="panel-checks"><h2>Checks run</h2><h1 id="transformers-checks-run">transformers — checks run <a href="#transformers-checks-run" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>Generated 2026-12-09 by Qwen4 35B A3B (hwaccel README step 15).</p>
+<ul>
+<li>**ruff check**: exit 1, 4.7s — whole-repo; JSON in raw/ruff-check.json</li>
+<li>**bandit -r**: exit 1, 119.6s — whole-repo; JSON in raw/bandit.json</li>
+<li>**python -m compileall -q**: exit 0, 168.8s — whole-repo syntax check; failures may be version/extension mismatches</li>
+<li>**node --check**: exit mixed, Nones — 0 .js files sampled; see raw/node-check.json</li>
+<li>**mypy (bounded subset)**: exit 1, Nones — 20 files subset; full-repo mypy not run (runtime)</li>
+<li>**secret-pattern git grep**: exit ran, Nones — 0 raw hits (capped 300); values redacted</li>
+</ul>
+<p>Not run (recorded, not faked): clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs in this environment), full-repo mypy, tests/examples compiler coverage.</p></section><section class="panel" id="panel-tools"><h2>Tools</h2><h1 id="transformers-tool-availability">transformers — tool availability <a href="#transformers-tool-availability" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<ul>
+<li>ruff ruff 0.17.6</li>
+<li>bandit bandit 1.9.4</li>
+<li>mypy mypy 2.4.1 (compiled: yes)</li>
+<li>python 3.14.10 (compileall)</li>
+<li>node v18.19.1</li>
+<li>MISSING (recorded, not faked): clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, go, miri, sanitizers</li>
+</ul></section><section class="panel" id="panel-languages"><h2>Languages</h2><h1 id="transformers-language-inventory">transformers — language inventory <a href="#transformers-language-inventory" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<p>Clone: <code>transformers</code> @ <code>6e8080971c92</code></p>
+<ul>
+<li><code>py</code>: 5247 files</li>
+<li><code>md</code>: 1450 files</li>
+<li><code>yml</code>: 81 files</li>
+<li><code>json</code>: 67 files</li>
+<li><code>(none)</code>: 17 files</li>
+<li><code>txt</code>: 14 files</li>
+<li><code>yaml</code>: 9 files</li>
+<li><code>sh</code>: 6 files</li>
+<li><code>dockerfile</code>: 6 files</li>
+<li><code>model</code>: 6 files</li>
+<li><code>png</code>: 3 files</li>
+<li><code>bak</code>: 2 files</li>
+<li><code>gitignore</code>: 2 files</li>
+<li><code>toml</code>: 2 files</li>
+<li><code>gitattributes</code>: 1 files</li>
+<li><code>cff</code>: 1 files</li>
+<li><code>hcl</code>: 1 files</li>
+<li><code>typed</code>: 1 files</li>
+<li><code>lock</code>: 1 files</li>
+<li><code>jpg</code>: 1 files</li>
+</ul></section><section class="panel" id="panel-unscanned"><h2>Unscanned</h2><h1 id="transformers-unscanned-not-covered">transformers — unscanned / not covered <a href="#transformers-unscanned-not-covered" style="color:var(--muted);font-weight:400;font-size:.8em">#</a></h1>
+<ul>
+<li>Device-code compilation (CUDA/HIP/SYCL/Metal): unsupported in this environment (no toolchains/GPUs) — inventoried via extension counts + symbol index only.</li>
+<li>clang-tidy/cppcheck/semgrep/CodeQL/shellcheck: not installed — recorded as tool-availability gaps.</li>
+<li>Full-repo mypy: not run (runtime); bounded subset only.</li>
+<li>Tests/examples/benchmarks compiler coverage: inventoried, not compiled.</li>
+<li>Secret-pattern scan capped at 300 hits/project (raw totals in normalized/).</li>
+</ul></section>
+<p class="meta">summary.json: <code>{&quot;project&quot;: &quot;transformers&quot;, &quot;clone&quot;: &quot;transformers&quot;, &quot;revision&quot;: &quot;6e8080971c92aad57e61a62c4e684f7d7d3ab27f&quot;, &quot;checked_date&quot;: &quot;2026-12-09&quot;, &quot;license&quot;: &quot;LICENSE&quot;, &quot;language_counts&quot;: {&quot;py&quot;: 5247, &quot;md&quot;: 1450, &quot;yml&quot;: 81, &quot;json&quot;: 67, &quot;(none)&quot;: 17, &quot;txt&quot;: 14, &quot;yaml&quot;: 9, &quot;sh&quot;: 6, &quot;dockerfile&quot;: 6, &quot;model&quot;: 6, &quot;png&quot;: 3, &quot;bak&quot;: 2, &quot;gitignore&quot;: 2, &quot;toml&quot;: 2, &quot;gitattributes&quot;: 1, &quot;cff&quot;: 1, &quot;hcl&quot;: 1, &quot;typed&quot;: 1, &quot;lock&quot;: 1, &quot;jpg&quot;: 1}, &quot;finding_counts_by_severity&quot;: {&quot;medium&quot;: 2921, &quot;info&quot;: 21707, &quot;high&quot;: 5}, &quot;finding_counts_by_tool&quot;: {&quot;ruff&quot;: 84, &quot;bandit&quot;: 5000, &quot;mypy&quot;: 19549}, &quot;total_findings&quot;: 24633, &quot;ran&quot;: [&quot;ruff check&quot;, &quot;bandit -r&quot;, &quot;python -m compileall -q&quot;, &quot;node --check&quot;, &quot;mypy (bounded subset)&quot;, &quot;secret-pattern git grep&quot;], &quot;not_run&quot;: [&quot;clang-tidy&quot;, &quot;cppcheck&quot;, &quot;semgrep&quot;, &quot;CodeQL&quot;, &quot;shellcheck&quot;, &quot;go vet&quot;, &quot;CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)&quot;, &quot;full-repo mypy (runtime)&quot;, &quot;tests/examples compiler coverage (inventoried only)&quot;], &quot;notes&quot;: &quot;secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives&quot;}</code></p>
 </main>
 <footer>hwaccel static-analysis per-project report · AI-generated — may contain mistakes; verify claims against source.
 Shared scaffolding: ../REPORTING.md · aggregate: <a href="../docs/static-analysis.html">docs/static-analysis</a>.</footer>

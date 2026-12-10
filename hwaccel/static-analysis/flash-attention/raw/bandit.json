@@ -1,7 +1,6 @@
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:08
 {
   "errors": [],
-  "generated_at": "2026-12-09T19:38:13Z",
+  "generated_at": "2026-12-09T23:34:01Z",
   "metrics": {
     "./.github/scripts/bump_beta_tag.py": {
       "CONFIDENCE.HIGH": 5,
@@ -62427,10 +62426,3 @@ Working... ━━━━━━━━━━━━━━━━━━━━━━━
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None
-[_py_warnings]	WARNING	"\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
-

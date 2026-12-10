@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-09T19:38:31Z",
+  "generated_at": "2026-12-09T23:46:44Z",
   "metrics": {
     "./bench/bench_baseline.py": {
       "CONFIDENCE.HIGH": 1,
@@ -1853,8 +1853,3 @@
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None

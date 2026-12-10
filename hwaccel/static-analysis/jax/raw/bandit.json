@@ -1,7 +1,6 @@
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:44
 {
   "errors": [],
-  "generated_at": "2026-12-09T18:29:36Z",
+  "generated_at": "2026-12-09T23:35:02Z",
   "metrics": {
     "./.github/workflows/scripts/select_continuous_wheel_test_jobs.py": {
       "CONFIDENCE.HIGH": 0,
@@ -87243,8 +87242,3 @@ Working... ━━━━━━━━━━━━━━━━━━━━━━━
     }
   ]
 }
-[stderr]
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None

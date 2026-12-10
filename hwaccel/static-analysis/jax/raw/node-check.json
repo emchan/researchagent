@@ -1,8 +1,7 @@
-{
- "total_found": 1,
- "checked": 1,
- "skipped_cap": 0,
- "failed": [],
- "passed": 1,
- "timeout": []
-}
+[
+ {
+  "file": "docs/_static/fault_tolerance/fault_tolerance.js",
+  "exit": 0,
+  "stderr": ""
+ }
+]

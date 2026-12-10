@@ -1,0 +1,59 @@
+{
+ "project": "vllm",
+ "clone": "vllm",
+ "revision": "811325430da023b4b18761a04c99ad9f9353db7f",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 6808,
+  "json": 756,
+  "yaml": 550,
+  "rs": 460,
+  "md": 352,
+  "txt": 163,
+  "cu": 147,
+  "sh": 131,
+  "cuh": 91,
+  "png": 87,
+  "jinja": 61,
+  "cpp": 58,
+  "h": 51,
+  "hpp": 48,
+  "yml": 42,
+  "toml": 28,
+  "(none)": 24,
+  "cmake": 11,
+  "in": 9,
+  "js": 7
+ },
+ "finding_counts_by_severity": {
+  "medium": 220,
+  "info": 4790,
+  "high": 1
+ },
+ "finding_counts_by_tool": {
+  "ruff": 11,
+  "bandit": 5000
+ },
+ "total_findings": 5011,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

@@ -1,0 +1,61 @@
+{
+ "project": "sglang",
+ "clone": "sglang",
+ "revision": "be59d5659e8fbdea5bca75b4235db90dd409cf30",
+ "checked_date": "2026-12-09",
+ "license": "LICENSE",
+ "language_counts": {
+  "py": 9602,
+  "json": 949,
+  "rs": 437,
+  "mdx": 401,
+  "cuh": 360,
+  "jsx": 237,
+  "md": 206,
+  "yml": 148,
+  "h": 88,
+  "sh": 86,
+  "png": 81,
+  "yaml": 61,
+  "cu": 55,
+  "cpp": 48,
+  "toml": 34,
+  "(none)": 26,
+  "dockerfile": 16,
+  "proto": 16,
+  "svg": 14,
+  "txt": 12
+ },
+ "finding_counts_by_severity": {
+  "info": 26959,
+  "medium": 895,
+  "high": 16
+ },
+ "finding_counts_by_tool": {
+  "ruff": 5000,
+  "bandit": 5000,
+  "node-check": 2,
+  "mypy": 17868
+ },
+ "total_findings": 27870,
+ "ran": [
+  "ruff check",
+  "bandit -r",
+  "python -m compileall -q",
+  "node --check",
+  "mypy (bounded subset)",
+  "secret-pattern git grep"
+ ],
+ "not_run": [
+  "clang-tidy",
+  "cppcheck",
+  "semgrep",
+  "CodeQL",
+  "shellcheck",
+  "go vet",
+  "CUDA/HIP/SYCL/Metal device compilation (no toolchains/GPUs)",
+  "full-repo mypy (runtime)",
+  "tests/examples compiler coverage (inventoried only)"
+ ],
+ "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives"
+}

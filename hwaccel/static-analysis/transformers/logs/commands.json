@@ -1,94 +1,50 @@
 [
  {
-  "command": "git rev-parse HEAD",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": null,
-  "exit_code": 0,
-  "duration_s": 0.0,
-  "status": "ok"
+  "check": "ruff check",
+  "cmd": "/tmp/opencode/sa-venv/bin/ruff check --output-format json --no-cache .",
+  "exit": 1,
+  "secs": 4.7,
+  "timed_out": false,
+  "note": "whole-repo; JSON in raw/ruff-check.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --output-format json --no-cache",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 11.2,
-  "status": "exit=1"
+  "check": "bandit -r",
+  "cmd": "/tmp/opencode/sa-venv/bin/bandit -r . --format json -q",
+  "exit": 1,
+  "secs": 119.6,
+  "timed_out": false,
+  "note": "whole-repo; JSON in raw/bandit.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --statistics --no-cache",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 7.1,
-  "status": "exit=1"
+  "check": "python -m compileall -q",
+  "cmd": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
+  "exit": 0,
+  "secs": 168.8,
+  "timed_out": false,
+  "note": "whole-repo syntax check; failures may be version/extension mismatches"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff check . --select F --output-format json --no-cache",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 900,
-  "exit_code": 1,
-  "duration_s": 3.4,
-  "status": "exit=1"
+  "check": "node --check",
+  "cmd": "node --check <file> (sample)",
+  "exit": "mixed",
+  "secs": null,
+  "timed_out": false,
+  "note": "0 .js files sampled; see raw/node-check.json"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/ruff format --check . --no-cache",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 600,
-  "exit_code": 1,
-  "duration_s": 8.6,
-  "status": "exit=1"
+  "check": "mypy (bounded subset)",
+  "cmd": "mypy --ignore-missing-imports <top __init__ files>",
+  "exit": 1,
+  "secs": null,
+  "timed_out": false,
+  "note": "20 files subset; full-repo mypy not run (runtime)"
  },
  {
-  "command": "/tmp/opencode/sa-venv/bin/bandit -r . -f json --exit-zero",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 2400,
-  "exit_code": 0,
-  "duration_s": 244.7,
-  "status": "ok"
- },
- {
-  "command": "/home/atc/miniforge3/bin/python3 -m compileall -q .",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 1800,
-  "exit_code": 0,
-  "duration_s": 265.0,
-  "status": "ok"
- },
- {
-  "command": "git status --porcelain",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 120,
-  "exit_code": 0,
-  "duration_s": 3.5,
-  "status": "ok"
- },
- {
-  "command": "(cleanup) removed __pycache__ dirs",
-  "exit_code": null,
-  "duration_s": null,
-  "status": "removed=1218"
- },
- {
-  "command": "node --check (bounded, <=150 files, 15s/file)",
-  "exit_code": null,
-  "duration_s": null,
-  "status": "checked=0 failed=0 timeout=0 skipped_cap=0"
- },
- {
-  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/transformers .circleci/create_circleci_config.py .circleci/parse_test_outputs.py .github/actions/vllm-ci-setup/evict_page_cache.py conftest.py docs/source/_config.py docs/source/ar/_config.py docs/source/de/_config.py docs/source/en/_config.py docs/source/es/_config.py docs/source/fr/_config.py docs/source/it/_config.py docs/source/ko/_config.py docs/source/pt/_config.py docs/source/ro/_config.py docs/source/tr/_config.py examples/generate/continuous_batching.py examples/generate/continuous_batching_simple.py examples/generate/transformers_serve_cb_eval_job.py examples/modular-transformers/configuration_deprecate_attr.py examples/modular-transformers/configuration_dummy.py examples/modular-transformers/configuration_duplicated_method.py examples/modular-transformers/configuration_my_new_model.py examples/modular-transformers/configuration_my_new_model2.py examples/modular-transformers/configuration_new_model.py examples/modular-transformers/configuration_super.py examples/modular-transformers/image_processing_new_imgproc_model.py examples/modular-transformers/modeling_add_function.py examples/modular-transformers/modeling_dummy_bert.py examples/modular-transformers/modeling_from_uppercase_model.py examples/modular-transformers/modeling_global_indexing.py examples/modular-transformers/modeling_multimodal2.py examples/modular-transformers/modeling_my_new_model2.py examples/modular-transformers/modeling_new_task_model.py examples/modular-transformers/modeling_roberta.py examples/modular-transformers/modeling_super.py examples/modular-transformers/modeling_switch_function.py examples/modular-transformers/modeling_test_detr.py examples/modular-transformers/modeling_test_suffix.py examples/modular-transformers/modular_add_function.py examples/modular-transformers/modular_deprecate_attr.py examples/modular-transformers/modular_dummy_bert.py examples/modular-transformers/modular_duplicated_method.py examples/modular-transformers/modular_from_uppercase_model.py examples/modular-transformers/modular_global_indexing.py examples/modular-transformers/modular_multimodal2.py examples/modular-transformers/modular_my_new_model.py examples/modular-transformers/modular_my_new_model2.py examples/modular-transformers/modular_new_imgproc_model.py examples/modular-transformers/modular_new_model.py examples/modular-transformers/modular_new_task_model.py examples/modular-transformers/modular_roberta.py examples/modular-transformers/modular_super.py examples/modular-transformers/modular_switch_function.py examples/modular-transformers/modular_test_detr.py examples/modular-transformers/modular_test_suffix.py examples/modular-transformers/processing_deprecate_attr.py examples/quantization/custom_quantization.py examples/quantization/custom_quantization_int8_example.py examples/scheduler/run_greedy.py scripts/check_tokenizers.py scripts/distributed/torch-distributed-gpu-test.py scripts/stale.py setup.py src/transformers/__init__.py src/transformers/_typing.py src/transformers/activations.py src/transformers/audio_utils.py src/transformers/backbone_utils.py src/transformers/cache_utils.py src/transformers/cli/__init__.py src/transformers/cli/add_new_model_like.py src/transformers/cli/chat.py src/transformers/cli/download.py src/transformers/cli/serve.py src/transformers/cli/serving/__init__.py src/transformers/cli/serving/chat_completion.py src/transformers/cli/serving/completion.py src/transformers/cli/serving/model_manager.py src/transformers/cli/serving/response.py src/transformers/cli/serving/server.py src/transformers/cli/serving/systemone.py src/transformers/cli/serving/transcription.py src/transformers/cli/serving/utils.py src/transformers/cli/system.py src/transformers/cli/transformers.py src/transformers/configuration_utils.py src/transformers/conversion_mapping.py src/transformers/convert_slow_tokenizer.py src/transformers/convert_slow_tokenizers_checkpoints_to_fast.py src/transformers/core_model_loading.py src/transformers/data/__init__.py src/transformers/data/data_collator.py src/transformers/debug_utils.py src/transformers/decision/__init__.py src/transformers/decision/configuration_utils.py src/transformers/decision/modeling_utils.py src/transformers/decision/template_utils.py src/transformers/dependency_versions_check.py src/transformers/dependency_versions_table.py src/transformers/distributed/__init__.py src/transformers/distributed/checkpoint.py src/transformers/distributed/configuration_utils.py src/transformers/distributed/expert_parallel.py src/transformers/distributed/fsdp.py src/transformers/distributed/mixin.py src/transformers/distributed/parallel_utils.py src/transformers/distributed/pipeline_parallel.py src/transformers/distributed/sharding_utils.py src/transformers/distributed/tensor_parallel.py src/transformers/distributed/utils.py src/transformers/dynamic_module_utils.py src/transformers/exporters/__init__.py src/transformers/exporters/auto.py src/transformers/exporters/base.py src/transformers/exporters/configs.py src/transformers/exporters/exporter_dynamo.py src/transformers/exporters/exporter_executorch.py src/transformers/exporters/exporter_onnx.py src/transformers/exporters/exporter_openvino.py src/transformers/exporters/metadata.py",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 600,
-  "exit_code": 2,
-  "duration_s": 0.3,
-  "status": "exit=2"
- },
- {
-  "command": "/tmp/opencode/sa-venv/bin/mypy --ignore-missing-imports --follow-imports=silent --no-color-output --cache-dir /tmp/opencode/mypy-cache/transformers src/transformers/__init__.py conftest.py ... (phase-1b improved subset, <=120 files)",
-  "cwd": "/mnt/f/git-repos/transformers",
-  "timeout_s": 600,
-  "exit_code": 1,
-  "duration_s": 47.9,
-  "status": "exit=1"
+  "check": "secret-pattern git grep",
+  "cmd": "git grep -n -I -E <6 patterns>",
+  "exit": "ran",
+  "secs": null,
+  "timed_out": false,
+  "note": "0 raw hits (capped 300); values redacted"
  }
 ]
