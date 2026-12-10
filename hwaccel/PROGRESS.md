@@ -65,3 +65,14 @@ unverifiable without GPU toolchains.
 - Task 15 split: static-analysis tooling availability probe first, then per-project scans.
 - All snippet/finding claims must carry: project, file, revision, URL, access date, evidence tags;
   `no snippet found` / `not checked` / `unverified` recorded honestly; no invented snippets.
+
+## 2026-12-10 — user decision: delete orphaned docs/static-analysis.html (32 MB)
+
+User option 1: `hwaccel/docs/static-analysis.html` (32 MB, 143,782-row full render) was orphaned
+(nothing linked to it; duplicated the 31 per-project pages + docs/static-analysis.md source +
+findings.db). Removed per user decision (commit 41406af) — deviates from README step 15's
+"render docs/static-analysis.html" line by user choice (repo size over that mirror). Row-level
+data remains available via static-analysis/<PROJECT>/index.html (sortable/filterable),
+findings.csv/json, findings.db, and the docs/static-analysis.md source. Per-project page
+footers now link the aggregate as ../static.html (generator fixed + all 31 pages regenerated).
+The blob remains in git history (8ec8f55); HEAD no longer carries it.
