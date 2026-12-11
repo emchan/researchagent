@@ -82,6 +82,13 @@ Known starting points, verify current paths:
   2.10.0 (dependency versions matter); regional compilation cut compile time 19.4x with no
   runtime penalty; Phase 2 moved GEMMs to MXFP8. Track as company-news trend evidence for
   real-time world-model inference + Blackwell serving economics (`reported` until primary check).
+- **SSD-streamed MoE inference (topic watch):** systems that keep MoE expert weights on NVMe
+  SSDs and stream/prefetch them to the GPU per routing decision (GPU-direct storage, async
+  expert loading, expert caching/eviction) instead of holding all experts in HBM. Check
+  serving-system repos/papers (vLLM/SGLang/DeepSpeed expert offload paths, storage-backed
+  MoE research) + vendor announcements when relevant; treat bandwidth/latency/cost claims as
+  `reported` until primary check. Canonical homes once checked: technique in `llm/`, backend
+  evidence in `hwaccel/`, serving economics in `agentic-ecosystem/`.
 - **Organizations + repositories mentioned in other repositories.** Harvest named labs,
   companies, vendors, authors, foundries, suppliers, customers, frameworks, kernels, models,
   tools, accelerators, memories, interconnects, clouds, benchmarks, and source links from:

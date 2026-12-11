@@ -241,8 +241,9 @@ reports self-contained.
 - **[llm](../llm/README.md)** — LLM architectures and tensor-kernel workloads requiring
   correctness checks; `tensorverify` adds instruction-level verification, not model-survey scope.
 - **[aihw](../aihw/README.md)** — hardware targets, instruction-set references,
-  hardware→ISA/programming-model mappings, memory ordering, coherence, numeric formats, and
-  hardware verification challenges; `tensorverify` owns tensor-kernel verification details.
+  hardware→ISA/programming-model mappings, memory ordering, coherence, numeric formats,
+  managed-memory (UVM/HMM) migration/coherence semantics, and hardware verification
+  challenges; `tensorverify` owns tensor-kernel verification details.
 - **[hwaccel](../hwaccel/README.md)** — real repository kernels, per-backend implementations,
   tests, regression findings, bugs, hangs, dispatch, runtime, and backend coverage; distinguish
   repository testing from formal verification.

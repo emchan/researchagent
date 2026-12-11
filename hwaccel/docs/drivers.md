@@ -142,6 +142,42 @@ NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA and vendor runtimes.
 | DRM scheduler | GPU job scheduling (DRM_SCHED) | Used by DRM_ACCEL and amdgpu/i915 to schedule compute and acceleration workloads |
 | GEM / shmem / [HMM](https://docs.kernel.org/mm/hmm.html) | Graphics memory management | DRM_GEM_* helpers used by DRM_ACCEL for user-space memory; HMM (Heterogeneous Memory Management) mirrors accelerator memory into CPU page tables for on-demand migration and shared access |
 
+### Unified / heterogeneous memory management — NVIDIA UVM and Linux HMM (AMD)
+
+Two different mechanisms give kernels a single virtual address space across CPU and GPU
+memory; both are driver/OS memory management underneath the dispatch paths in
+[`dispatch.md`](dispatch.md) §3.4, not instruction-level features (see `isa-sage`
+memory-ops cheat-sheet scope). Hardware page sizes/TLBs are catalogued in `aihw/`.
+
+- **NVIDIA UVM (`/dev/nvidia-uvm*`).** Managed allocations (`cudaMallocManaged`,
+  `__managed__`) live in one Unified Virtual Addressing (UVA) space. Pages start
+  CPU-resident at system page size; GPU-resident pages use the GPU page size (2 MB) —
+  sizes catalogued in `aihw/`. On a CPU/GPU page fault the UVM driver migrates the
+  pages the faulting side needs and retries the access transparently to the kernel;
+  `cudaMemAdvise` (preferred location / accessed-by / read-mostly — see table above,
+  incl. the CUDA 13 host-location fix in `findings.md`) and `cudaMemPrefetchAsync`
+  steer residency ahead of launch, and oversubscribed managed memory evicts cold pages.
+  Kernel-mode UVM internals are `vendor-doc-only`: no UVM sources were present in the
+  `open-gpu-kernel-modules` clone checked for dispatch, only the device node and the
+  runtime APIs above.
+- **Linux HMM (AMD/ROCm).** Heterogeneous Memory Management is the kernel core
+  (`include/linux/hmm.h`, `migrate_vma_*` in the `linux` clone 15e8f96; authoritative
+  text is kernel.org `mm/hmm.rst`, catalogued in `aihw/`): devices walk shared CPU
+  page tables via `mmu_interval_notifier` (sole API since the `hmm_mirror` removal in
+  Linux 5.10) and `hmm_range_fault()` populates/migrates ranges on faults.
+  AMD wires this through `amdgpu_hmm_register()` (`drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c:130`,
+  fault range at `:202`). On ROCm this surfaces as SVM: `hipMallocManaged`/`__managed__`
+  from Vega onward, and plain host `new`/`malloc()` allocations from CDNA 2 with
+  `XNACK=1` + HMM support — hardware on-demand migration vs driver-managed pre-kernel
+  migration per the ROCm unified-memory docs catalogued in `aihw/`.
+
+| Aspect | NVIDIA UVM | Linux HMM (AMD) |
+| :--- | :--- | :--- |
+| Address space | UVA: one VA space, driver-managed residency | Shared CPU VA; device walks CPU page tables (SVM) |
+| Fault handling | Driver migrates pages to the faulting side, retries | `hmm_range_fault()` populates/migrates (`migrate_vma_*` for device-private) |
+| Allocation API | `cudaMallocManaged`, `cudaMemAdvise*`, prefetch | `hipMallocManaged`/`__managed__`; host `new`/`malloc` with XNACK+HMM (CDNA 2+) |
+| Coherence angle | Managed-access coherence under verification in `tensorverify/` | Same — migration/coherence semantics are the verification surface |
+
 ## Cross-Project Driver Sharing
 
 | Kernel Backend | Projects Sharing This Driver | Shared /dev Node Pattern |

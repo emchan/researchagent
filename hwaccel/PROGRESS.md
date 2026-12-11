@@ -255,3 +255,25 @@ make_findings_html.py mirrors now emit a depth-relative "← Back to main report
 (docs/*.html → ../index.html, docs/software/*.html → ../../index.html). Verified by
 regeneration + parser audit (still 0 bad links) and in-container checker on mirrors.
 Also registered the new isa-sage subproject in the root index (build_index.py).
+
+## 2026-12-11 — step 13 MoE family: SSD/NVMe expert-streaming check added
+
+Prompt-level addition only (no findings rows): step 13 Grouped/MoE GEMM bullet now also
+asks for SSD/NVMe-resident expert streaming evidence where source-present (serving-stack
+offload paths, GPU-direct storage, expert caching), else `not checked`. Prior coverage audit:
+collectives.md §4 covers DeepEP GPU-GPU dispatch/combine; no SSD/NVMe expert-streaming
+findings existed (kernels.md "ssd" hits are kernel names). Technique home: llm; economics:
+agentic-ecosystem memory tiers.
+
+## 2026-12-11 — UVM/HMM memory management now covered (drivers.md section + dispatch §3.4)
+
+Audit: aihw already catalogues UVM/HMM thoroughly (page sizes, Linux HMM internals ref,
+ROCm unified-memory docs); hwaccel had only device/API table rows. Added canonical
+mechanism section to docs/drivers.md ("Unified / heterogeneous memory management —
+NVIDIA UVM and Linux HMM (AMD)": UVA/managed faults/advise/prefetch, vendor-doc-only
+kernel internals; HMM core hmm_range_fault/migrate_vma, amdgpu_hmm_register
+amdgpu_hmm.c:130/:202 in linux 15e8f96, ROCm SVM Vega+/CDNA2 XNACK; comparison table)
+and dispatch.md §3.4 (memory-stage variants: submission unchanged, residency differs).
+Regenerated; parser audit still 0 problems; in-container checker passes index/dispatch/
+drivers mirrors. tensorverify aihw bullet now names managed-memory migration/coherence
+semantics; isa-sage memory-ops scope notes UVM/HMM as driver-level cross-ref.

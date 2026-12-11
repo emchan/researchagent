@@ -63,7 +63,9 @@ while linking to sibling projects for canonical material rather than copying it.
    **matrix/tensor** (mma/MFMA/WMMA/WGMMA/AMX/SME and equivalents), **data movement and
    conversion** (moves, casts, packing, layout transforms such as matrix load/store),
    **memory ops** (loads/stores, atomics, async copy / TMA-style bulk tensor ops,
-   address spaces), **synchronization** (barriers, fences, mbarrier-style objects,
+   address spaces — managed-memory migration under NVIDIA UVM / Linux HMM is driver/OS
+   level, not an instruction; canonical mechanism in `hwaccel/docs/drivers.md`, hardware
+   in `aihw/`), **synchronization** (barriers, fences, mbarrier-style objects,
    warp/wavefront sync), plus control flow/predication and special registers/state
    spaces where the ISA exposes them. Missing capability in a cell is shown as explicit
    N/A with reason (REPORTING.md "no blank combinations" directive), never left blank.
