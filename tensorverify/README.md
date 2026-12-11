@@ -120,7 +120,9 @@ particular attention to two questions:
    following the `hwaccel` `findings.db` pattern. Machine-readable sources first: official
    NVIDIA PTX ISA 9.5 and AMD machine-readable ISA XML + `IsaDecoder` (see
    [ISA References](#isa-references)); instructionsets.com (CC0 dataset) and vendor PDFs as
-   secondary / gap-filling sources.
+   secondary / gap-filling sources. QEMU system targets
+   (<https://www.qemu.org/docs/master/system/targets.html>) are the functional-emulation
+   implementation references per platform (see `isa-sage`).
 
    **Schema (minimum).** Tables: `platforms` (slug, name, vendor, class = cpu / gpu / npu /
    ai-accelerator, notes); `isa_versions` (platform, ISA name, version, introduced /
@@ -181,6 +183,14 @@ particular attention to two questions:
   (CMake ≥3.10; `explorer::Spec` API, decoder examples); prefer these for machine-checkable
   instruction decoding and cross-checking the PDF ISA manuals. Catalogued in `aihw/` and used by
   `hwaccel` step 16 for the dispatch-path ISA cross-check.
+- **AMD ROCm Programming Guide** —
+  <https://rocm-handbook.amd.com/projects/amd-rocm-programming-guide/en/latest>;
+  official HIP programming-model/runtime reference (v10.2.0; source repo
+  `ROCm/amd-rocm-programming-guide`): kernel programming, runtime API incl. memory
+  management (unified memory/HMM entry points), async execution, HIP graphs, cooperative
+  groups, multi-device. Complements the machine-readable AMD ISA XML above at the HIP
+  level (cf. the older HIP docs-6.3.0 unified-memory page cited in `aihw/` — check latest
+  version before citing version-specific behaviour).
 - **NVIDIA PTX ISA** — <https://docs.nvidia.com/cuda/parallel-thread-execution/index.html>;
   official Parallel Thread Execution documentation (PTX ISA 9.5; PDF
   <https://docs.nvidia.com/cuda/pdf/ptx_isa_9.5.pdf>); canonical source for PTX syntax, state

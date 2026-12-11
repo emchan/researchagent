@@ -179,3 +179,22 @@ wave32**. Fixed matrix-engine table: "AMD MI300X (CDNA3) Matrix cores (WMMA)" �
 missing **AMD CDNA5 (MI455X / gfx1250)** row (WMMA, block-scaled FP8/BF8/FP6/BF6/FP4, wave32).
 gfx1250=CDNA5=MI455X confirmed externally (Phoronix/SemiAnalysis/pantheonsim); the ISA doc itself
 uses "CDNA5" (866x) and never "gfx1250" (0x).
+
+## 2026-12-11 — reference added: AMD ROCm Programming Guide (handbook v10.2.0)
+
+Added to README ROCm + optimization references: AMD ROCm Programming Guide
+(https://rocm-handbook.amd.com/projects/amd-rocm-programming-guide/en/latest, v10.2.0;
+source ROCm/amd-rocm-programming-guide) — HIP programming model, kernel programming,
+runtime API memory management/async/graphs/cooperative groups/multi-device, tutorials.
+Note filed: older HIP docs-6.3.0 unified-memory citation in this README should be
+rechecked against the current handbook version before version-specific claims.
+Cross-noted in hwaccel drivers.md (AMD ROCm/HIP) and tensorverify ISA References.
+
+## 2026-12-11 — reference added: QEMU CXL device emulation docs
+
+Added to README CXL references: QEMU CXL emulation
+(https://www.qemu.org/docs/master/system/devices/cxl.html; master docs, accessed
+2026-12-11) — CXL 2.0+ host bridges/root ports/switches/Type 1-3 devices, CFMW/HDM
+interleaving, example topologies; scope single-host functional emulation (no coherency
+protocol/fabric management), so testbed reference only. Cross-noted in hwaccel
+drivers.md (UVM/HMM section) and agentic-ecosystem Ch 12 memory tiers.

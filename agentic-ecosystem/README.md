@@ -200,6 +200,9 @@ required for this report's claims cannot be replaced by a sibling link.
 
 #### Ch 12. Memory
 - **Subheadings**: Memory tiers; HBM/host/CXL/NVMe/KV; pooled memory status; coherence; unified memory.
+  QEMU CXL emulation (<https://www.qemu.org/docs/master/system/devices/cxl.html>) is the
+  functional testbed reference for CXL-attached memory tiers (single-host emulation only —
+  no coherency/fabric emulation; hardware facts remain in `aihw/`).
   - Artifacts:
     - `Ch 12 / Memory tier table`: Tier, capacity, bandwidth, latency, relative to DDR5, holds for agents, cost pressure.
     - `Ch 12 / Pooled memory table`: Product/demo, what it does, status, relevance.

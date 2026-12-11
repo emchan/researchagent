@@ -41,13 +41,33 @@ while linking to sibling projects for canonical material rather than copying it.
    machine-readable ISA XML + `IsaDecoder`, CDNA 3/5 PDFs, Intel AMX, Arm SME, Intel
    vISA, Trainium) and tensorverify step 9's platform coverage, across all three classes:
    - **CPU:** x86-64 (+ AMX tile ops, AVX-512 / AVX10), AArch64 (+ SVE/SVE2, SME/SME2),
-     RISC-V (base + vector + matrix extensions as documented).
+     RISC-V (base + vector + matrix extensions as documented), PowerPC/POWER
+     (PowerNV/pSeries), s390x (incl. CPACF), MIPS + nanoMIPS, SPARC32/SPARC64 (V9),
+     LoongArch, and the QEMU-supported embedded/legacy targets (AVR, ColdFire/m68k,
+     OpenRISC 1000, RX, Xtensa) at catalog depth (see the QEMU paragraph below).
    - **GPU:** NVIDIA PTX + SASS, AMD GCN / RDNA 1–4 / CDNA 1–5, Intel Xe, Apple GPU
      (Metal/AGX — documentation-limited), Qualcomm Adreno, Arm Mali, Imagination
      PowerVR, Moore Threads MUSA.
    - **ASIC / NPU:** Qualcomm Hexagon, Arm Ethos-U, AMD XDNA/AIE, Intel NPU, Google TPU,
      AWS Trainium/Neuron, Huawei Ascend, Habana Gaudi, Tenstorrent, Apple Neural Engine,
      Rockchip RKNPU.
+   **QEMU implementation references (required per family).** Every inventoried ISA must
+   also record its QEMU system-emulator target — the full supported set is the QEMU
+   System Emulator Targets list (Arm, AVR, LoongArch, ColdFire, MIPS, OpenRISC,
+   PowerPC, RISC-V, RX, s390x, Sparc32, Sparc64, x86, Xtensa, Hexagon;
+   <https://www.qemu.org/docs/master/system/targets.html>) — with the per-target docs
+   page and implementation source (`target/<arch>/` in `qemu-project/qemu`, e.g. Arm
+   SVE/SME CPU-feature properties, x86 CPU models, RISC-V extension probing) cited in
+   the cheat sheet. QEMU is functional emulation (TCG; KVM/HVF acceleration is
+   host-only): treat it as an implementation reference below the official ISA
+   specification, never as overriding it, and record emulation limits (e.g. the CXL
+   model's single-host, no-coherency-protocol scope in `aihw/`/`hwaccel/`). Coverage
+   rule: every QEMU system target appears in the master table — AI-relevant targets
+   (x86, AArch64, RISC-V, POWER, s390x, Hexagon, plus the GPU/ASIC families above,
+   most of which have no QEMU system target) get full cheat sheets; legacy/embedded
+   targets (AVR, ColdFire, OpenRISC, RX, Xtensa, SPARC, MIPS, LoongArch) get
+   catalog-level sheets (instruction classes, version timeline, QEMU target and
+   implementation links) unless tensorverify/aihw evidence pulls a family deeper.
    For each ISA record: vendor, family, every version/release, hardware targets
    (`gfx*`, `sm_*`, …), source document title + revision + date + URL + license, and
    access date. Machine-readable sources first (AMD ISA XML, official PTX ISA);
@@ -75,7 +95,10 @@ while linking to sibling projects for canonical material rather than copying it.
    specified, operand table (name/kind/type/width/constraints/encoding fields),
    semantics in pseudocode, introduced/deprecated version, hardware targets, and
    evidence status (`official-pdf`, `machine-readable-xml`, `vendor-doc-only`,
-   `secondary-index`, `inferred`, `not checked`). Include a **version-diff table** per
+   `secondary-index`, `inferred`, `not checked`). Each cheat sheet also carries a **QEMU implementation** line: system target binary
+(`qemu-system-<target>`), target docs page, implementation source directory, and
+relevant CPU-feature flags/limits, or an explicit "no QEMU system target" for
+GPU/ASIC families QEMU does not emulate as CPUs. Include a **version-diff table** per
    family (e.g. CDNA 3 → CDNA 4 → CDNA 5: MFMA/wave64 replaced by WMMA/wave32, block
    scaling, tensor-memory changes — sourced, cross-linked to tensorverify's verified
    findings rather than re-derived). Plain-English explanation before every code sample;

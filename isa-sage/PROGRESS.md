@@ -26,3 +26,16 @@ across CPU/GPU/ASIC, version through time, with cross-ISA equivalents.
   block on it.
 - Reciprocal links added from tensorverify ISA References + cross-reference list and
   from the root README Projects table / Cross-project map (2026-12-11).
+
+## 2026-12-11 — QEMU system-target coverage added to the inventory
+
+Per user request, README step 1 now requires every inventoried ISA to record its QEMU
+system-emulator target + implementation reference (per-target docs, `target/<arch>`
+source, CPU-feature flags and emulation limits), below the official ISA spec in the
+source hierarchy. Coverage checked against the QEMU master targets list (15 system
+targets: Arm, AVR, LoongArch, ColdFire, MIPS, OpenRISC, PowerPC, RISC-V, RX, s390x,
+Sparc32, Sparc64, x86, Xtensa, Hexagon): previously missing from the inventory were
+POWER, s390x, MIPS/nanoMIPS, SPARC32/64, LoongArch, AVR, ColdFire/m68k, OpenRISC,
+RX and Xtensa — all now inventoried (full cheat sheets for AI-relevant targets;
+catalog-level for legacy/embedded). GPU/ASIC families mostly have no QEMU system
+target and are recorded as such. Cross-link added in tensorverify step 9 sources.

@@ -1023,6 +1023,12 @@ cloud + on-prem + edge + datacenter + multi-tenant; confidence `reported` / `est
      refer to **Major cloud provider adoption + roadmap** + **Adoption issue log**.
    - **Verified source starting points.** CXL Consortium <https://computeexpresslink.org/>;
      CXL specification <https://computeexpresslink.org/cxl-specification/>;
+     **QEMU CXL emulation** <https://www.qemu.org/docs/master/system/devices/cxl.html>
+     (QEMU master device docs; CXL 2.0+ host bridges/root ports/switches/Type 3 memory
+     devices, CFMW/HDM-decoder interleaving, x86/aarch64 command-line topologies; scope is
+     single-host functional emulation — electrical/protocol detail, fabric management, and
+     cache-coherency protocols are explicitly out of scope, so it is a testbed reference,
+     not evidence for real-hardware coherence claims);
      CXL 3.1 evaluation copy
      <https://computeexpresslink.org/wp-content/uploads/2024/02/CXL-3.1-Specification.pdf>;
      CXL 4.0 evaluation copy
@@ -3246,6 +3252,13 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
 
 **ROCm + optimization**
 - **ROCm documentation** — <https://rocm.docs.amd.com/>;
+  **AMD ROCm Programming Guide (handbook, v10.2.0)** —
+  <https://rocm-handbook.amd.com/projects/amd-rocm-programming-guide/en/latest>
+  (source: <https://github.com/ROCm/amd-rocm-programming-guide>); official HIP programming
+  model/runtime reference — kernel programming, runtime API (memory management, async
+  execution, HIP graphs, cooperative groups, multi-device), tutorials (matmul, atomics,
+  stencil), compilers; check current version (supersedes older HIP docs-6.3.0 pages cited
+  below for unified memory — recheck before citing version-specific behaviour);
   ROCm hardware / GPU architecture <https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html>;
   **AMD GPU specifications** — <https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html>;
   **AMD GPU architecture documentation** —

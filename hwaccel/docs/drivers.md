@@ -47,7 +47,9 @@ including the `/dev` device nodes, ioctl interfaces, memory-mapping APIs, and re
 ### AMD ROCm / HIP
 
 AMD Instinct accelerators (MI300-series and later) are programmed through the ROCm/HIP runtime via the
-`amdgpu` kernel driver; see the [ROCm documentation](https://rocm.docs.amd.com/en/latest/) and the
+`amdgpu` kernel driver; see the [ROCm documentation](https://rocm.docs.amd.com/en/latest/), the
+[AMD ROCm Programming Guide](https://rocm-handbook.amd.com/projects/amd-rocm-programming-guide/en/latest)
+(HIP programming model, runtime/memory management, graphs; v10.2.0), and the
 [AMD Instinct documentation](https://instinct.docs.amd.com/latest/).
 
 | Interface | Projects | /dev Nodes | Key APIs |
@@ -177,6 +179,13 @@ memory-ops cheat-sheet scope). Hardware page sizes/TLBs are catalogued in `aihw/
 | Fault handling | Driver migrates pages to the faulting side, retries | `hmm_range_fault()` populates/migrates (`migrate_vma_*` for device-private) |
 | Allocation API | `cudaMallocManaged`, `cudaMemAdvise*`, prefetch | `hipMallocManaged`/`__managed__`; host `new`/`malloc` with XNACK+HMM (CDNA 2+) |
 | Coherence angle | Managed-access coherence under verification in `tensorverify/` | Same — migration/coherence semantics are the verification surface |
+
+Related emulation/testbed reference: QEMU's CXL device model
+(<https://www.qemu.org/docs/master/system/devices/cxl.html>) functionally emulates CXL 2.0+
+host bridges, root ports, switches, and Type 3 memory devices (CFMW/HDM-decoder interleaving)
+for software bring-up of exactly these host-managed-memory paths. Its scope is single-host
+functional emulation only — no coherency-protocol or fabric-management emulation — so it
+supports driver/software testing, not hardware coherence claims (see `tensorverify/`).
 
 ## Cross-Project Driver Sharing
 

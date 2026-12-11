@@ -64,3 +64,18 @@ All fragments pass an HTMLParser well-formedness check (0 malformed, 0 unclosed)
      body 389,411 chars. Screenshot: /tmp/opencode/shot-book-final.png.
 4. Spot-check evidence tags and figure-label captions in the final book — pending reviewer pass.
 
+
+## 2026-12-11 — Ch 12 memory tiers: QEMU CXL testbed reference noted
+
+Added pointer under Ch 12 Memory subheadings: QEMU CXL emulation docs
+(https://www.qemu.org/docs/master/system/devices/cxl.html) as the functional testbed
+reference for CXL-attached memory tiers (single-host emulation only; no coherency or
+fabric emulation). Hardware facts remain canonical in aihw.
+
+## 2026-12-11 — chapter back-links + assemble rebasing
+
+All 35 chapter fragments + research analyses now carry a standalone back-link to the
+book index (../index.html); assemble.py rebases them to in-book #main links when
+assembling and re-applies .tablewrap responsive wrapping by construction (skeleton
+lacked it). Book regenerated (35 fragments, 0 placeholders; index copy identical),
+parser/back-link audits clean, in-container checker passes the book at 375/1600px.
