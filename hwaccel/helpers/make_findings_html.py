@@ -1405,6 +1405,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
 .perma:hover,.perma:focus{color:var(--blue);opacity:1}
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc code,.doc a{overflow-wrap:anywhere}
@@ -1712,7 +1713,9 @@ __PANELS__
             "<!doctype html>\n<html lang=en><head><meta charset=utf-8>\n"
             '<meta name=viewport content="width=device-width,initial-scale=1">\n'
             f"<title>Non-CUDA Hardware Optimization — {base[:-3]}</title>\n<style>\n"
-            f"{style_block}\n</style>\n</head>\n<body>\n<div class=\"doc\">\n{html_text}\n</div>\n</body>\n</html>\n"
+            f"{style_block}\n</style>\n</head>\n<body>\n<div class=\"doc\">\n"
+            f'<p class="backlink"><a href="{os.path.relpath(os.path.join(BASE, "index.html"), os.path.dirname(mp))}">\u2190 Back to main report</a></p>\n'
+            f"{html_text}\n</div>\n</body>\n</html>\n"
         )
         with open(mirror, "w", encoding="utf-8") as f:
             f.write(doc_html)

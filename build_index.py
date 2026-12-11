@@ -68,6 +68,13 @@ PROJECTS = [
         source_url="tensorverify/README.md",
     ),
     Project(
+        slug="isa-sage",
+        name="isa-sage",
+        published_url=f"{PUBLISHED_ROOT}/isa-sage/",
+        local_url="isa-sage/README.md",
+        source_url="isa-sage/README.md",
+    ),
+    Project(
         slug="agentic-ecosystem",
         name="agentic-ecosystem",
         published_url=f"{PUBLISHED_ROOT}/agentic-ecosystem/",

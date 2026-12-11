@@ -65,3 +65,14 @@ Directive:
   code-span link existence guard). Narrow-viewport (375px) table/prose overflow fixed in all
   main reports (contained table scroll wrappers + overflow-wrap). All main entry pages pass
   the in-container checker at 375px and 1600px.
+
+## 2026-12-11 CST — follow-up 3: ISA Sage subproject added; subpage back-link directive
+
+- New subproject `isa-sage/` (ISA Sage): README task definition (master ISA component
+  table across CPU/GPU/ASIC, per-instruction cheat sheets by family/version, cross-ISA
+  equivalents, cross-linked both ways with tensorverify) + PROGRESS tracker (TODO, no
+  report yet). Root README Projects table/flow/map updated; build_index.py registers
+  isa-sage and root index.html regenerated (8 projects).
+- REPORTING.md: new directive — every subpage/mirror must back-link to the main report
+  page at its own depth (+ review-checklist item); noted in root README Crosscutting
+  conventions; implemented in hwaccel mirrors (depth-relative back-links, audit-clean).

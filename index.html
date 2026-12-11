@@ -218,10 +218,26 @@
       </div>
       <h3 id="tensorverify-scope" tabindex="-1"><a class="hash-link" href="#tensorverify-scope" aria-label="Jump to Scope">#</a> Scope</h3>
       <p>Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability.</p>
-      <p><strong>Boundaries:</strong> [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md)</p>
+      <p><strong>Boundaries:</strong> [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [isa-sage](isa-sage/README.md)</p>
       <h3 id="tensorverify-outline" tabindex="-1"><a class="hash-link" href="#tensorverify-outline" aria-label="Jump to Outline">#</a> Outline</h3>
       <ol class="outline">
         <li id="tensorverify-outline-1" tabindex="-1">Literature review.</li><li id="tensorverify-outline-2" tabindex="-1">Hardware applicability.</li><li id="tensorverify-outline-3" tabindex="-1">PTX vs. SASS.</li><li id="tensorverify-outline-4" tabindex="-1">Related work.</li><li id="tensorverify-outline-5" tabindex="-1">Write the findings.</li><li id="tensorverify-outline-6" tabindex="-1">References.</li><li id="tensorverify-outline-7" tabindex="-1">ISA references.</li><li id="tensorverify-outline-8" tabindex="-1">Reference/Paper summary.</li><li id="tensorverify-outline-9" tabindex="-1">Build the ISA database + per-platform ISA pages.</li>
+      </ol>
+    </section>
+
+
+    <section class="project" id="isa-sage" data-project="isa-sage" aria-labelledby="isa-sage-heading" tabindex="-1">
+      <h2 id="isa-sage-heading" tabindex="-1"><a class="hash-link" href="#isa-sage-heading" aria-label="Jump to isa-sage">#</a> isa-sage</h2>
+      <div class="project-links">
+        <a class="project-link" href="https://emchan.github.io/researchagent/isa-sage/">Published project</a>
+        <a class="project-link" href="isa-sage/README.md">Project README</a>
+      </div>
+      <h3 id="isa-sage-scope" tabindex="-1"><a class="hash-link" href="#isa-sage-scope" aria-label="Jump to Scope">#</a> Scope</h3>
+      <p>ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA).</p>
+      <p><strong>Boundaries:</strong> [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md)</p>
+      <h3 id="isa-sage-outline" tabindex="-1"><a class="hash-link" href="#isa-sage-outline" aria-label="Jump to Outline">#</a> Outline</h3>
+      <ol class="outline">
+        <li id="isa-sage-outline-1" tabindex="-1">Inventory the ISAs.</li><li id="isa-sage-outline-2" tabindex="-1">Build the master table.</li><li id="isa-sage-outline-3" tabindex="-1">Write per-family cheat sheets, version through time.</li><li id="isa-sage-outline-4" tabindex="-1">Compare equivalents across ISAs.</li><li id="isa-sage-outline-5" tabindex="-1">Cross-link both ways.</li><li id="isa-sage-outline-6" tabindex="-1">Relation to tensorverify step 9 (`isa.db`).</li><li id="isa-sage-outline-7" tabindex="-1">Publish.</li>
       </ol>
     </section>
 

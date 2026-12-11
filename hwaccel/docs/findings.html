@@ -45,6 +45,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
 .perma:hover,.perma:focus{color:var(--blue);opacity:1}
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc code,.doc a{overflow-wrap:anywhere}
@@ -102,6 +103,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 </head>
 <body>
 <div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
 <h1 id="non-cuda-hardware-optimization--findings">Non-CUDA Hardware Optimization — Findings</h1>
 <p>One section per optimization / bug / hang / fix / improvement. Generated from <code>findings.db</code>; commit hashes are full SHAs, authors and dates come from the commits themselves.</p>
 <h2 id="1-sycl-tla--fix-bmg-gemm-performance-regression-846">1. sycl-tla — FIX BMG GEMM Performance regression (#846)</h2>
@@ -1524,6 +1526,8 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <ul><li><strong>Commit:</strong> <code>57e58688f44c77076ad536ef1f6b68741fc6e694</code></li><li><strong>Author / Date:</strong> Ameya Keshava Mallya (2026-01-22)</li><li><strong>File:</strong> <code>src/collectives.cc</code></li><li><strong>Backend:</strong> <code>rccl</code></li><li><strong>Notes:</strong> RCCL: NCCL-API fork; XGMI modeled as NVLink-type links; HIP launch per §3.2 by analogy only (dispatch.md §9.6)</li></ul>
 <h2 id="710-dispatch--processgroupncclall_reduce---ncclapiallreduce-processgroupncclcpp1073-ncclapicpp402">710. dispatch — ProcessGroupNCCL::all_reduce -&gt; NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp:402)</h2>
 <ul><li><strong>Commit:</strong> <code>80de7d1100e5d566c62be25bc8ccaf92ca9a32f4</code></li><li><strong>Author / Date:</strong> Aaron Orenstein (2026-11-30)</li><li><strong>File:</strong> <code>torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp</code></li><li><strong>Backend:</strong> <code>nccl</code></li><li><strong>Notes:</strong> framework: c10d entry, stream start/end events, waitForNcclOperation timeout/watchdog revoke (ProcessGroupNCCL.cpp:177)</li></ul>
+<h2 id="711-dispatch--collective-variants-share-ncclenqueuecheck-entry-ncclalltoall-ncclhin648-ncclsend-collectivescc383">711. dispatch — collective variants share ncclEnqueueCheck entry; ncclAlltoAll nccl.h.in:648, ncclSend collectives.cc:383</h2>
+<ul><li><strong>Commit:</strong> <code>351f33fd087e0c4d0cfb99f1c61dc13da7996c28</code></li><li><strong>Author / Date:</strong> Justus Calvin (2026-11-23)</li><li><strong>File:</strong> <code>src/nccl.h.in</code></li><li><strong>Backend:</strong> <code>nccl</code></li><li><strong>Notes:</strong> variants: reduce-scatter/all-gather ring phases, broadcast/reduce trees, P2P send/recv execution differs, NVLS/CollNet switch compute (dispatch.md §9.9)</li></ul>
 </div>
 </body>
 </html>

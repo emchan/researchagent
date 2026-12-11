@@ -193,3 +193,11 @@ only to documentation-supported depth, gaps marked honestly. Generated outputs:
 family detailing ISA/version/hardware, opcodes/encodings, operands, semantics, and
 evidence. No `isa.db`, helper, or pages exist yet; logged TODO in the deliverable table
 above. Execution not started — separately requested.
+
+## 2026-12-11 — cross-link to new isa-sage subproject
+
+Added reciprocal pointers to the new `isa-sage/` subproject (ISA deep-dive atlas: master
+component table + per-instruction cheat sheets, CPU/GPU/ASIC, version through time,
+cross-ISA equivalents): ISA References bullet and Shared scaffolding cross-reference list.
+Boundary unchanged: tensorverify remains canonical for formal semantics/correctness;
+isa-sage is descriptive reference. No report content changed.
