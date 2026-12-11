@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--pytorch">Findings — pytorch</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 52 findings across 7 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 52 findings across 7 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>14</td><td><code>8d5a3010668c</code> (2026-11-25)</td><td>[CachingHostAllocator] Add thread-routed pinned host memory pools (#200762)</td></tr><tr><td><code>rocm</code></td><td>11</td><td><code>f2a2d5338c8c</code> (2026-11-26)</td><td>[ROCm] Choose the hipMemImportFromShareableHandle fd form at runtime in the caching alloca</td></tr><tr><td><code>cpu</code></td><td>8</td><td><code>f324abd6ddfb</code> (2026-11-23)</td><td>Faster NEON uint8 F.interpolate kernels for bilinear, bicubic, lanczos (#205668)</td></tr><tr><td><code>xpu</code></td><td>6</td><td><code>78e5a04f4e86</code> (2026-11-28)</td><td>[xpu] Fix from_blob on pinned host memory (#206921)</td></tr><tr><td><code>amx</code></td><td>6</td><td><code>96afbf4f37a4</code> (2026-09-17)</td><td>Flash Attention 3 - CPU (AMX - GEMM and AVX - Softmax overlap) (#191780)</td></tr><tr><td><code>metal</code></td><td>5</td><td><code>2f8ab2eccb7c</code> (2026-11-30)</td><td>[MPS] Keep wide contiguous softmax rows in registers (#206248)</td></tr><tr><td><code>ipex</code></td><td>2</td><td><code>d62a80adc344</code> (2023-07-04)</td><td>remove ipex backend (#104329)</td></tr><tr><td><strong>all</strong></td><td><strong>52</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>14</td><td><code>8d5a3010668c</code> (2026-11-25)</td><td>[CachingHostAllocator] Add thread-routed pinned host memory pools (#200762)</td></tr><tr><td><code>rocm</code></td><td>11</td><td><code>f2a2d5338c8c</code> (2026-11-26)</td><td>[ROCm] Choose the hipMemImportFromShareableHandle fd form at runtime in the caching alloca</td></tr><tr><td><code>cpu</code></td><td>8</td><td><code>f324abd6ddfb</code> (2026-11-23)</td><td>Faster NEON uint8 F.interpolate kernels for bilinear, bicubic, lanczos (#205668)</td></tr><tr><td><code>xpu</code></td><td>6</td><td><code>78e5a04f4e86</code> (2026-11-28)</td><td>[xpu] Fix from_blob on pinned host memory (#206921)</td></tr><tr><td><code>amx</code></td><td>6</td><td><code>96afbf4f37a4</code> (2026-09-17)</td><td>Flash Attention 3 - CPU (AMX - GEMM and AVX - Softmax overlap) (#191780)</td></tr><tr><td><code>metal</code></td><td>5</td><td><code>2f8ab2eccb7c</code> (2026-11-30)</td><td>[MPS] Keep wide contiguous softmax rows in registers (#206248)</td></tr><tr><td><code>ipex</code></td><td>2</td><td><code>d62a80adc344</code> (2023-07-04)</td><td>remove ipex backend (#104329)</td></tr><tr><td><strong>all</strong></td><td><strong>52</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-rocm-choose-the-hipmemimportfromshareablehandle-fd-form-at-runtime-in-the-caching-allocator-205966-205966">1. [ROCm] Choose the hipMemImportFromShareableHandle fd form at runtime in the caching allocator (#205966) (#205966)</h3>
 <ul><li><strong>Commit:</strong> <code>f2a2d5338c8c6eb511d1a9af34d529383fbb8196</code></li><li><strong>Author / Date:</strong> Chaitanya Poluri (2026-11-26)</li><li><strong>File:</strong> <code>c10/cuda/CUDACachingAllocator.cpp</code></li><li><strong>Backend:</strong> <code>rocm</code></li><li><strong>Notes:</strong> ROCm: the HIP caching allocator now selects the hipMemImportFromShareableHandle fd form (POSIX fd vs. syncable handle) at runtime instead of at compile time, fixing IPC/host-device memory import across ROCm versions.</li></ul>

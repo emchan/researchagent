@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--jax">Findings — jax</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 22 findings across 6 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 22 findings across 6 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>rocm</code></td><td>6</td><td><code>3b95c4152cf7</code> (2026-11-30)</td><td>[ROCm] Skip the GPU topology fingerprint check in ROCm CI tests</td></tr><tr><td><code>cpu</code></td><td>5</td><td><code>ba9ab6e69671</code> (2026-11-24)</td><td>[XLA:CPU] Add vectorized exp2 intrinsics for f32 and f64 on CPU.</td></tr><tr><td><code>cuda</code></td><td>5</td><td><code>c5de35491e2a</code> (2026-11-26)</td><td>[pallas:mosaic_gpu] Fix <code>AbstractTMEMRef</code> equality, hashing, and <code>update</code></td></tr><tr><td><code>tpu</code></td><td>4</td><td><code>f3766d9d696b</code> (2026-11-25)</td><td>[Pallas:SC] Add tests for unaligned offset vector lengths in indirect DMAs</td></tr><tr><td><code>oneapi</code></td><td>1</td><td><code>5dfc6388b29f</code> (2026-10-26)</td><td>[OneAPI] Enable Thunky integration</td></tr><tr><td><code>triton</code></td><td>1</td><td><code>ad098423b80e</code> (2026-11-30)</td><td>[pallas:triton] Use 64-bit offsets for arrays larger than 2 GiB.</td></tr><tr><td><strong>all</strong></td><td><strong>22</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>rocm</code></td><td>6</td><td><code>3b95c4152cf7</code> (2026-11-30)</td><td>[ROCm] Skip the GPU topology fingerprint check in ROCm CI tests</td></tr><tr><td><code>cpu</code></td><td>5</td><td><code>ba9ab6e69671</code> (2026-11-24)</td><td>[XLA:CPU] Add vectorized exp2 intrinsics for f32 and f64 on CPU.</td></tr><tr><td><code>cuda</code></td><td>5</td><td><code>c5de35491e2a</code> (2026-11-26)</td><td>[pallas:mosaic_gpu] Fix <code>AbstractTMEMRef</code> equality, hashing, and <code>update</code></td></tr><tr><td><code>tpu</code></td><td>4</td><td><code>f3766d9d696b</code> (2026-11-25)</td><td>[Pallas:SC] Add tests for unaligned offset vector lengths in indirect DMAs</td></tr><tr><td><code>oneapi</code></td><td>1</td><td><code>5dfc6388b29f</code> (2026-10-26)</td><td>[OneAPI] Enable Thunky integration</td></tr><tr><td><code>triton</code></td><td>1</td><td><code>ad098423b80e</code> (2026-11-30)</td><td>[pallas:triton] Use 64-bit offsets for arrays larger than 2 GiB.</td></tr><tr><td><strong>all</strong></td><td><strong>22</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-rocm-skip-the-gpu-topology-fingerprint-check-in-rocm-ci-tests">1. [ROCm] Skip the GPU topology fingerprint check in ROCm CI tests</h3>
 <ul><li><strong>Commit:</strong> <code>3b95c4152cf78509a9fbd0fdc64019cd4e112afb</code></li><li><strong>Author / Date:</strong> AratiGanesh (2026-11-30)</li><li><strong>File:</strong> <code>ci/utilities/rocm_test_env.sh</code></li><li><strong>Backend:</strong> <code>rocm</code></li><li><strong>Notes:</strong> ROCm: skips the GPU topology fingerprint check in ROCm CI tests, since AMD multi-GPU topologies differ from the NVLink topology the test assumes.</li></ul>

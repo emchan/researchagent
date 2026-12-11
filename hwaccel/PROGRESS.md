@@ -192,3 +192,47 @@ Browser-verified: GEMM×NCCL and Attention×RCCL show the collective-specific N/
 shows the generic N/A, All-reduce×NCCL still renders its 11-node chain; node --check + chain
 integrity clean. Directive generalized to REPORTING.md (Figures: "No blank combinations") and
 noted in root README Crosscutting conventions per user request.
+
+## 2026-12-11 — root-README review fixes applied; HTML link audit + mirror/SA link rebasing
+
+Follow-up to the directive review of the root README (review-2026-12-11-root-readme.md):
+all suggestions applied to README.md (directives trimmed to pointer bullets, Boundaries
+column reduced to links, relative project links, intro/Purpose differentiated, duplicate
+prompt-location statement removed, two index.html concepts distinguished, subproject
+checklist added, About section renamed + LICENSE line).
+
+HTML audit of all 262 tracked .html files (parser: tag balance, duplicate ids, unresolved
+anchors, missing local targets) found systematic broken relative links in generated mirrors:
+docs/*.html and docs/software/*.html links authored for hwaccel/ depth, and static-analysis
+per-project pages authored for static-analysis/ depth. Fixed at the generators:
+rebase_relative_links() in make_findings_html.py (mirror loop) and make_sa_html.py (page
+write; footer literals corrected to ../../../REPORTING.md + ../../static.html), resolving
+each relative URL against [page dir, hwaccel/docs, hwaccel, repo root]. Also fixed the
+snippets.md placeholder cell `kernel[grid](...)` that rendered as a bogus docs/... link.
+Result on the 154 generated/report files: dup ids 0, unresolved anchors 0, tag errors 0,
+bad local links 332 -> 4 (remaining: stale .infographic/compose.html hm_trim.png build
+artifact, one copied Ascend docs path in findings data, one snapshot link in
+llm/example-outputs — all archival/stale, flagged in the report, left untouched).
+tensorverify index/findings ../notes|references links also corrected (off-by-one level).
+Regenerated: hwaccel index.html + mirrors, 31 static-analysis pages, root index.html.
+
+## 2026-12-11 — container gains Playwright render checker; remaining HTML links + narrow-viewport overflow fixed
+
+- researchagent-podman.sh: image now includes Playwright (Python, optional
+  RESEARCHAGENT_PLAYWRIGHT_VERSION pin) + bundled Chromium (/ms-playwright) and a baked-in
+  `researchagent-check-html` checker (console/page errors, duplicate ids, unresolved
+  anchors, horizontal overflow at 375px+1600px viewports, optional screenshots). Real build
+  verified (Chromium headless shell downloaded, import OK); checker smoke-tested in-container.
+- Remaining audit links fixed: stale hwaccel/docs/.infographic/compose.html removed (referenced
+  deleted hm_trim.png intermediate; recoverable from git history); llm example-outputs README
+  link corrected to ../README.md; mirror generator's docs/*.md code-span link rewrite now
+  requires the target to exist (fixes the bogus docs/zh/... Ascend path link in findings mirrors).
+- Formatting issues found by the new checker at 375px and fixed per the responsive directive:
+  wide tables in hwaccel (doc tables, findings grid, exec-summary tables, coverage table) and
+  in tensorverify/agentic/applications/disruptive/aihw/llm static reports now sit in contained
+  .tablewrap scroll containers; long unbreakable inline code paths and slash-joined prose tokens
+  overflow page width — fixed with overflow-wrap:anywhere at container level (.doc/body;
+  pre exempt, pre scrolls internally); llm grid blowout fixed with .content-area{min-width:0}.
+  Checker offenders exclude tablewrap/pre descendants (contained overflow is by design).
+  Final state: all 12 main entry pages pass the checker at 375px and 1600px (exit 0);
+  parser audit of generated files: 0 dup ids / 0 unresolved anchors / 0 tag errors / 0 bad links.

@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--tvm">Findings — tvm</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 17 findings across 8 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 17 findings across 8 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>rocm</code></td><td>5</td><td><code>c4328e3b97b4</code> (2026-10-16)</td><td>[REFACTOR][TIRx] Return statements from tile dispatch (#20767)</td></tr><tr><td><code>vulkan</code></td><td>3</td><td><code>c5b8f80be49d</code> (2026-10-19)</td><td>[REFACTOR] Separate TIRX test helpers from parent integrations (#20792)</td></tr><tr><td><code>webgpu</code></td><td>3</td><td><code>06a3626f7274</code> (2026-11-18)</td><td>[Web] Expose nonblocking WebGPU command submission (#21005)</td></tr><tr><td><code>cpu</code></td><td>2</td><td><code>9d6712ae2e83</code> (2026-10-15)</td><td>[CI] Simplify native Jenkins pipelines and cache Docker Hub images (#20744)</td></tr><tr><td><code>hexagon</code></td><td>1</td><td><code>074f1a0c98e0</code> (2026-10-14)</td><td>[REFACTOR][HEXAGON] Retire bundled runtime and retain compiler support (#20733)</td></tr><tr><td><code>cuda</code></td><td>1</td><td><code>93a4a644b02a</code> (2026-09-02)</td><td>[Test] Run round ties-to-even test on every backend that implements it (#20252)</td></tr><tr><td><code>metal</code></td><td>1</td><td><code>1bc0ce8a237f</code> (2026-11-15)</td><td>[Fix][DLight] Decline GEMV reductions with only batch spatial axes (#20985)</td></tr><tr><td><code>amx</code></td><td>1</td><td><code>77b6f0eec32a</code> (2023-01-11)</td><td>[Tensorize][TOPI] Add AMX Tensorizing for int8 batch matmul (#13745)</td></tr><tr><td><strong>all</strong></td><td><strong>17</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>rocm</code></td><td>5</td><td><code>c4328e3b97b4</code> (2026-10-16)</td><td>[REFACTOR][TIRx] Return statements from tile dispatch (#20767)</td></tr><tr><td><code>vulkan</code></td><td>3</td><td><code>c5b8f80be49d</code> (2026-10-19)</td><td>[REFACTOR] Separate TIRX test helpers from parent integrations (#20792)</td></tr><tr><td><code>webgpu</code></td><td>3</td><td><code>06a3626f7274</code> (2026-11-18)</td><td>[Web] Expose nonblocking WebGPU command submission (#21005)</td></tr><tr><td><code>cpu</code></td><td>2</td><td><code>9d6712ae2e83</code> (2026-10-15)</td><td>[CI] Simplify native Jenkins pipelines and cache Docker Hub images (#20744)</td></tr><tr><td><code>hexagon</code></td><td>1</td><td><code>074f1a0c98e0</code> (2026-10-14)</td><td>[REFACTOR][HEXAGON] Retire bundled runtime and retain compiler support (#20733)</td></tr><tr><td><code>cuda</code></td><td>1</td><td><code>93a4a644b02a</code> (2026-09-02)</td><td>[Test] Run round ties-to-even test on every backend that implements it (#20252)</td></tr><tr><td><code>metal</code></td><td>1</td><td><code>1bc0ce8a237f</code> (2026-11-15)</td><td>[Fix][DLight] Decline GEMV reductions with only batch spatial axes (#20985)</td></tr><tr><td><code>amx</code></td><td>1</td><td><code>77b6f0eec32a</code> (2023-01-11)</td><td>[Tensorize][TOPI] Add AMX Tensorizing for int8 batch matmul (#13745)</td></tr><tr><td><strong>all</strong></td><td><strong>17</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-refactortir-retire-legacy-cuda-tensorization-and-warp-memory-lowering-20734">1. [REFACTOR][TIR] Retire legacy CUDA tensorization and warp memory lowering (#20734)</h3>
 <ul><li><strong>Commit:</strong> <code>eb2a8f7b8c9e621eea89a978a410da51c913a4ae</code></li><li><strong>Author / Date:</strong> Tianqi Chen (2026-10-14)</li><li><strong>File:</strong> <code>docs/reference/api/python/s_tir/tensor_intrin.rst</code></li><li><strong>Backend:</strong> <code>rocm</code></li><li><strong>Notes:</strong> [REFACTOR][TIR] Retire legacy CUDA tensorization and warp memory lowering (#20734). Removes the old CUDA-specific tensorization passes and replaces them with a backend-agnostic TIRx pipeline; ROCm and Metal code paths now use the shared tensorizer instead of hand-written CUDA emissions, enabling better coverage for non-CUDA backends.</li></ul>

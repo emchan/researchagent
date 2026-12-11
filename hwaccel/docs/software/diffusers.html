@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--diffusers">Findings — diffusers</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 21 findings across 7 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 21 findings across 7 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>6</td><td><code>644aa884c4e4</code> (2026-11-27)</td><td>[hooks] support generic wrapper subclass tensors in group offloading (#15383)</td></tr><tr><td><code>xpu</code></td><td>4</td><td><code>1e004eb6ec94</code> (2026-10-12)</td><td>xpu supports TP as well (#15013)</td></tr><tr><td><code>rocm</code></td><td>3</td><td><code>a4f3082873d1</code> (2026-11-17)</td><td>[ROCm] Copy strided K/V before native SDPA on gfx1100 when they exceed the cache (#15291)</td></tr><tr><td><code>neuron</code></td><td>3</td><td><code>40e551a4380c</code> (2026-10-28)</td><td>[docs] AWS Trainium: rewrite guide for native TorchNeuron support (#15138)</td></tr><tr><td><code>metal</code></td><td>3</td><td><code>e97a1ad2a287</code> (2026-06-23)</td><td>Enable BitsAndBytes quantization in MPS (#13915)</td></tr><tr><td><code>tpu</code></td><td>1</td><td><code>1d5d056ecff3</code> (2026-10-09)</td><td>[TPU] TorchTPU backend integration - eager / torch.compile / tp (#14039)</td></tr><tr><td><code>npu</code></td><td>1</td><td><code>cc8644b447d8</code> (2026-09-21)</td><td>Fix Ascend NPU RMSNorm and fused-attention mask shapes (#14288)</td></tr><tr><td><strong>all</strong></td><td><strong>21</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>6</td><td><code>644aa884c4e4</code> (2026-11-27)</td><td>[hooks] support generic wrapper subclass tensors in group offloading (#15383)</td></tr><tr><td><code>xpu</code></td><td>4</td><td><code>1e004eb6ec94</code> (2026-10-12)</td><td>xpu supports TP as well (#15013)</td></tr><tr><td><code>rocm</code></td><td>3</td><td><code>a4f3082873d1</code> (2026-11-17)</td><td>[ROCm] Copy strided K/V before native SDPA on gfx1100 when they exceed the cache (#15291)</td></tr><tr><td><code>neuron</code></td><td>3</td><td><code>40e551a4380c</code> (2026-10-28)</td><td>[docs] AWS Trainium: rewrite guide for native TorchNeuron support (#15138)</td></tr><tr><td><code>metal</code></td><td>3</td><td><code>e97a1ad2a287</code> (2026-06-23)</td><td>Enable BitsAndBytes quantization in MPS (#13915)</td></tr><tr><td><code>tpu</code></td><td>1</td><td><code>1d5d056ecff3</code> (2026-10-09)</td><td>[TPU] TorchTPU backend integration - eager / torch.compile / tp (#14039)</td></tr><tr><td><code>npu</code></td><td>1</td><td><code>cc8644b447d8</code> (2026-09-21)</td><td>Fix Ascend NPU RMSNorm and fused-attention mask shapes (#14288)</td></tr><tr><td><strong>all</strong></td><td><strong>21</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-rocm-copy-strided-kv-before-native-sdpa-on-gfx1100-when-they-exceed-the-cache-15291">1. [ROCm] Copy strided K/V before native SDPA on gfx1100 when they exceed the cache (#15291)</h3>
 <ul><li><strong>Commit:</strong> <code>a4f3082873d199e352b37329f48ecfd6c4cbf869</code></li><li><strong>Author / Date:</strong> Sylvan Liu (2026-11-17)</li><li><strong>File:</strong> <code>src/diffusers/models/attention_dispatch.py</code></li><li><strong>Backend:</strong> <code>rocm</code></li><li><strong>Notes:</strong> ROCm: copies strided K/V tensors before native SDPA on gfx1100 when they exceed the L2 cache, fixing an AMD attention performance/correctness issue.</li></ul>

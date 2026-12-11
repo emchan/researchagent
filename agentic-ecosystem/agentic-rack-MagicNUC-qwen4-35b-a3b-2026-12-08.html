@@ -82,6 +82,8 @@ nav#outline a.part{font-weight:700;margin-top:.6em}
 #sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
 
 footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <h3>Control points: where agentic capacity is won or lost</h3>
 <p>Agentic spend passes through a small number of chokepoints. Each control point below gates a class of workloads, exposes a specific buyer population, and has a falsifiable test a procurement team can run in weeks rather than quarters.</p>
 <span class="figure-label">Part I / Control points table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Control point, what it gates, who is exposed, and the test that reveals it</caption>
 <tr><th>Control point</th><th>What it gates</th><th>Who is exposed</th><th>Test</th></tr>
 <tr><td>Grid interconnection / power queue</td><td>Any new training or inference hall; ERCOT queue ~420–474 GW requested vs ~37 GW approved, ~9 GW energized <span class="tag tag-reported">reported</span></td><td>Neoclouds, BYO operators, hyperscaler expansions</td><td>Time-to-energization per MW; PJM capacity prices at $325–333/MW-day caps <span class="tag tag-reported">reported</span></td></tr>
@@ -154,7 +156,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Compliance regime (EU AI Act GPAI from 2026-08-02)</td><td>Market access for GPAI models; fines to €15M or 3% worldwide turnover <span class="tag tag-reported">reported</span></td><td>Model providers, deployers in EU</td><td>Documented conformity file; sandbox participation (Art 57) <span class="tag tag-reported">reported</span></td></tr>
 <tr><td>Benchmark integrity</td><td>Vendor claims; SWE-bench Verified scores range 83.5%–98.2% by board/harness <span class="tag tag-reported">reported</span></td><td>Buyers relying on leaderboards</td><td>Re-run the board yourself with a fixed harness (see Ch 8, Ch 25)</td></tr>
 <tr><td>Financing structure</td><td>Whether capex is equity-funded or debt-funded; ~$1T market-value erase referenced in Fortune coverage <span class="tag tag-reported">reported</span></td><td>Neoclouds, leveraged builders</td><td>Debt/revenue ratios, contracted-revenue coverage of commitments (Ch 23)</td></tr>
-</table>
+</table></div>
 
 <h3>Forces and market (executive view)</h3>
 <p>Eight forces shape the market; each card carries a confidence chip. The through-line: <em>capital is abundant relative to interconnection</em>. Guidance of ~$730B–828B for 2026 <span class="tag tag-reported">reported</span> (walnutinvest.com tracker; Fortune) is "almost double prior year" <span class="tag tag-reported">reported</span>, while io-fund.com counts only $301B of H1 2026 actuals across the big four <span class="tag tag-reported">reported</span> — guidance and realized spend diverge, and the gap is where financing shocks live (Ch 27/29).</p>
@@ -328,7 +330,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <p>Summing the forces: demand is real and gated; capital is abundant but guidance-risky; supply is bottlenecked on HBM4 and grid interconnection; geopolitics has split the market into two stacks; custom silicon has ended the default-answer era; efficiency is falling faster than list prices; and benchmarking is becoming a discipline rather than a popularity contest. The net effect is a market that rewards <em>systems buyers</em> — organizations that procure power, memory allocations, sandbox controls, and portability as one bundle.</p>
 <p>The 24-month direction table below is the chapter's summary artifact; confidence reflects how much of each row is reported vs computed vs judgment.</p>
 <span class="figure-label">Ch 2 / Forces table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Force, evidence, 24-month direction, implication, confidence</caption>
 <tr><th>Force</th><th>Evidence (accessed 2026-12-08)</th><th>24-month direction</th><th>Implication</th><th>Confidence</th></tr>
 <tr><td>Demand signals</td><td>JPMorgan ~$18B tech budget, 400+ (or 450+) production use cases <span class="tag tag-reported">reported</span></td><td>More use cases, stricter gating (signed mandates)</td><td>Vendors must sell controls, not just compute</td><td><span class="tag tag-reported">reported</span></td></tr>
@@ -339,7 +341,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Efficiency / model change</td><td>AgentKernelArena speedups up to 6.89×; hardcoding on unseen shapes</td><td>Cost/token falls faster than list prices</td><td>Benchmark cost-per-verified-task, not per GPU-hour</td><td><span class="tag tag-reported">reported</span></td></tr>
 <tr><td>Benchmark scepticism</td><td>SWE-bench Verified 83.5% vs 97–98.2% across boards/harnesses</td><td>Hardened verifiers, pass^k metrics spread</td><td>Buy on your own board; publish variance</td><td><span class="tag tag-reported">reported</span></td></tr>
 <tr><td>Concentration risk</td><td>Top-5 guidance ≈ $828B of ~$700–828B total; ERCOT queue 420–474 GW vs 9 GW energized</td><td>Five buyers set pace; grid position is the asset</td><td>Diversify suppliers AND interconnects</td><td>shares = <span class="tag tag-estimate">estimate</span></td></tr>
-</table>
+</table></div>
 
 <span class="figure-label">Ch 2 / Vendor strategic moves infographic (interactive cards — move, evidence, risk, test)</span>
 <div class="cards">
@@ -364,7 +366,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <p>This chapter catalogs what is publicly documented about real agentic deployments as of the 2026-12-08 snapshot. The evidence hierarchy matters: a signed capacity agreement (OpenAI–AMD 6GW) is a different species of evidence than a press mention of "AI use cases." The table below keeps those separations visible in a confidence column, and every row's underlying figures were verified against the sources listed in the research partial (research/analysis-qwen4-35b-a3b-part1-2.html).</p>
 <p>The deployments split into three archetypes: <strong>capacity commitments</strong> (GW-scale agreements between labs/foundations and silicon or cloud providers), <strong>production use-case fleets</strong> (an enterprise running hundreds of agent workloads on its own or rented infrastructure), and <strong>controlled pilot patterns</strong> (signed-mandate proofs-of-concept like JPMorgan's agentic-payments work with Hyundai Card and Kinexys). Buyers should locate themselves in one archetype before copying another's architecture.</p>
 <span class="figure-label">Ch 3 / Named deployments table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Customer, cloud/provider, public deployment, workload, infrastructure signal, confidence (accessed 2026-12-08)</caption>
 <tr><th>Customer</th><th>Cloud / provider</th><th>Public deployment</th><th>Workload</th><th>Infrastructure signal</th><th>Confidence</th></tr>
 <tr><td>OpenAI</td><td>AMD (announced 2025-10-06, "AAI 2026 OpenAI update")</td><td>6GW AMD GPU deployment; Helios racks online through deployment partners starting H2 2026</td><td>Frontier training + inference</td><td>AMD Helios: 72× MI455X/rack, 31TB HBM4, ~2.9–3 EF FP4/rack; shipments began end Q3 2026</td><td><span class="tag tag-reported">reported</span> (newsroom.amd.com; datacenterdynamics.com)</td></tr>
@@ -374,13 +376,13 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>JPMorgan + Hyundai Card + Kinexys</td><td>JPMorgan payments network (Kinexys)</td><td>Agentic-payments PoC: digitally signed AI agent mandate managing Euro liquidity</td><td>Agentic treasury/payments</td><td>"Enforceable controls, not prompts" — mandate signing as the control primitive</td><td><span class="tag tag-reported">reported</span> (jpmorgan.com/payments/newsroom)</td></tr>
 <tr><td>Cerebras (as supplier of inference capacity)</td><td>Cerebras (IPO'd; $40B+ market cap)</td><td>750MW inference agreement disclosed in 2026 registration statement</td><td>High-throughput inference</td><td>Wafer-scale substrate; registration-statement disclosure = audited signal</td><td><span class="tag tag-reported">reported</span> (arXiv 2610.07094)</td></tr>
 <tr><td>Government / regulated enterprise (general pattern)</td><td>Varies; often air-gapped or sovereign cloud</td><td>No single named public deployment verified in this pass</td><td>Compliance review, document agents</td><td>EU AI Act GPAI obligations live 2026-08-02; member-state sandboxes required (Art 57)</td><td><span class="tag tag-unverified">unverified</span> — pattern inferred, see Ch 7</td></tr>
-</table>
+</table></div>
 
 <h3>Cloud homes and provider footprints</h3>
 <p>Where deployments live is as informative as their size. The hyperscalers have each picked a silicon posture: Google runs its own TPU stack (Ironwood, 7th gen, pods to 9,216 chips, $12/chip-hr on-demand us-central1 <span class="tag tag-reported">reported</span>); AWS ships Trainium3 (144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/MXFP4 <span class="tag tag-reported">reported</span>) alongside NVIDIA-based instances; Microsoft couples Azure capacity with OpenAI's multi-vendor compute (including the AMD 6GW and NVIDIA Rubin generations). Meta is the outlier: a frontier lab that buys capacity directly at GW scale from AMD while also deploying NVIDIA — the template for dual-source fleets.</p>
 <p>Neoclouds and specialist suppliers complicate the picture in useful ways. Groq was acquired for ~$20B <span class="tag tag-reported">reported</span> (newsletter.chipstrat.com), Cerebras went public with a disclosed 750MW inference agreement <span class="tag tag-reported">reported</span>, d-Matrix Corsair entered full production in June 2026 <span class="tag tag-reported">reported</span>, and SambaNova's three-tier memory architecture (520 MiB on-chip PMU SRAM + 64 GiB co-packaged HBM + up to 1.5 TiB DDR <span class="tag tag-reported">reported</span>) shows memory-hierarchy thinking applied to inference boxes. Public information about CoreWeave's and Lambda's specific customer rosters was not verified in this research pass and is therefore left <span class="tag tag-unverified">unverified</span> rather than guessed.</p>
 <span class="figure-label">Ch 3 / Provider footprints table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Provider, named customer/partner, deployment, implied agent workload</caption>
 <tr><th>Provider</th><th>Named customer / partner</th><th>Deployment</th><th>Implied agent workload</th></tr>
 <tr><td>AMD (silicon) via deployment partners</td><td>OpenAI (6GW), Meta (6GW custom MI450), Anthropic (≤2GW)</td><td>Helios racks (72× MI455X + 18 Venice EPYC; 31TB HBM4/rack) online from H2 2026; shipments began end Q3 2026</td><td>Frontier training bursts + large-scale serving</td></tr>
@@ -390,13 +392,13 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Meta (self-build + AMD)</td><td>Internal</td><td>6GW custom MI450 commitment</td><td>Llama-class training + product agents (Muse/Instinct — blocked by some enterprise banks)</td></tr>
 <tr><td>Cerebras</td><td>Undisclosed inference customer(s)</td><td>750MW inference agreement (2026 registration statement); IPO to $40B+ cap</td><td>Throughput-optimized inference</td></tr>
 <tr><td>Groq (acquired)</td><td>Acquirer undisclosed in verified sources</td><td>~$20B acquisition</td><td>Low-latency inference (pattern-level)</td></tr>
-</table>
+</table></div>
 
 <h3>Workload families</h3>
 <p>Agentic workloads cluster into families with distinct shapes. The families below match the workflow chapters (Ch 19) and the benchmark coverage (Ch 8): coding agents, deep-research swarms, customer service, financial compliance, computer use, and data analysis — plus training/RL as the capital-intensive outlier. What differs between families is not the model but the session shape: where state lives (sandbox vs KV cache vs database), how bursts arrive, and what the failure mode costs.</p>
 <p>Two families deserve special attention in 2026. Financial compliance workloads are the most contractible (JPMorgan's 400+/450+ use cases <span class="tag tag-reported">reported</span> prove production viability) and the most gated (outside agents blocked from account access <span class="tag tag-reported">reported</span>). Computer-use/browser agents are the least standardized: screenshot-heavy token patterns make them expensive per completed task, and benchmark coverage is weakest exactly where vendor claims are loudest.</p>
 <span class="figure-label">Ch 3 / Workload families table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Family, named examples, workload shape, what matters, rack implication</caption>
 <tr><th>Family</th><th>Named examples / benchmarks</th><th>Workload shape</th><th>What matters</th><th>Rack implication</th></tr>
 <tr><td>Coding agents</td><td>Terminal-Bench 4.1 (66 tasks, hardened verifiers); SWE-bench Verified boards</td><td>Long-lived sandbox sessions, bursty tool calls, checkpoint/restore</td><td>Sandbox CPU density, storage IOPS, isolation tiers</td><td>Dense CPU sandbox pool + warm VM pool (Ch 15 Design C)</td></tr>
@@ -406,19 +408,19 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Computer use</td><td>Browser-agent products (Ch 19 comparison)</td><td>Capture→model→execute loop; vision tokens</td><td>Vision token cost, loop latency</td><td>GPU near browser farm; egress shaping</td></tr>
 <tr><td>Data analyst</td><td>Text-to-SQL + code sandbox patterns</td><td>Query, sandbox execution, validate, report</td><td>Sandbox safety, result validation</td><td>Shared with coding-agent pool</td></tr>
 <tr><td>Training / RL</td><td>Frontier lab footprints (Ch 8)</td><td>Sustained multi-week jobs; checkpoint storms</td><td>Interconnect, HBM capacity, checkpoint bandwidth</td><td>Scale-up domain size; storage tiering</td></tr>
-</table>
+</table></div>
 
 <h3>2026–2030 trajectory</h3>
 <p>The trajectory below is an <span class="tag tag-estimate">estimate</span> synthesis, not a forecast: it extrapolates from verified 2026 anchors (capex guidance, HBM4 ramp, ERCOT queue, EU AI Act dates) and should be re-baselined each quarter. The 2026 H2–2027 column is the most grounded because every cell traces to a reported figure; 2028+ cells are judgment.</p>
 <span class="figure-label">Ch 3 / Trajectory table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Period, workloads, racks/memory, facilities/power, economics (2026+ cells grounded in reported figures; later cells are estimates)</caption>
 <tr><th>Period</th><th>Workloads</th><th>Racks / memory</th><th>Facilities / power</th><th>Economics</th></tr>
 <tr><td>2026 H2 (actual/near-actual)</td><td>Compliance + coding agents in production; research swarms emerging</td><td>Helios MI455X shipping (end Q3); Rubin NVL144 volume production; HBM4 commercial (Samsung Feb)</td><td>ERCOT queue ~420–474 GW requested; PJM capacity at $325–333/MW-day caps</td><td>Guidance $700–828B; H1 actuals $301B — gap open</td></tr>
 <tr><td>2027</td><td>Agent mandates standardized (signed-agent pattern spreads beyond banks); Terminal-Bench-Science-class domain boards normalize</td><td>HBM4 allocation rationing eases as 3 suppliers scale; KV offload tiers become standard</td><td>Queue position = asset class; on-site generation contracts rise</td><td><span class="tag tag-estimate">estimate</span>: guidance-to-actuals gap resolves via credit or cuts; cost/token falls faster than list prices</td></tr>
 <tr><td>2028</td><td>Multi-agent swarms as default delivery for research/analyst work; computer-use standardized</td><td>Memory hierarchy (SRAM/HBM/DDR/NVMe) designed per workload family, not per vendor</td><td>Regulated air-cooled enterprise racks (Ch 15 Design D) as compliance niche</td><td><span class="tag tag-estimate">estimate</span>: inference share shifts toward custom silicon; portability layer differentiates stacks</td></tr>
 <tr><td>2029–2030</td><td>Agents as contracted counterparties (mandates, insurance, liability)</td><td>Unknown — depends on Ch 27 scenario (boom/bust/efficiency shock)</td><td>Unknown</td><td><span class="tag tag-unverified">unverified</span>: beyond 2028 this table declines to forecast</td></tr>
-</table>
+</table></div>
 
 <span class="figure-label">Ch 3 / Deployments at a glance infographic (interactive cards with confidence tags)</span>
 <div class="cards">
@@ -443,7 +445,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <p>This chapter converts the deployment patterns of Ch 3 into procurement requirements. Five segments behave differently enough that a single "best configuration" would be misleading: frontier labs buy capacity and interconnect at GW scale; hyperscalers buy memory and power at fleet scale; neoclouds buy financing structure and queue position; BYO operators buy rack designs and serviceability; self-hosted enterprises buy compliance and auditability. The table below is the chapter's map; the detailed pick tables that follow assume the reader has located their segment.</p>
 <p>Buying behavior differs as much as infrastructure need. Frontier labs sign multi-year capacity commitments (OpenAI–AMD 6GW); hyperscalers guide capex publicly ($700–828B combined, Fortune 2026-10-31); neoclouds live or die on debt terms; enterprises gate admission of agents (JPMorgan blocks outside agents, CNBC 2026-10-13). A pick that is rational for one segment is negligent for another — which is why every ranked table below carries a rationale column.</p>
 <span class="figure-label">Ch 4 / Customers at a glance table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment, use cases, infrastructure need, buying behavior</caption>
 <tr><th>Segment</th><th>Use cases</th><th>Infrastructure need</th><th>Buying behavior</th></tr>
 <tr><td>Frontier labs</td><td>Frontier training, RL, large-scale serving</td><td>Scale-up domain size, HBM capacity, checkpoint bandwidth, GW-scale power</td><td>Multi-year capacity commitments; dual-source silicon (Meta buys NVIDIA + AMD)</td></tr>
@@ -451,12 +453,12 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neoclouds</td><td>Rented GPU substrate resold by the hour</td><td>Queue position, financing quality, utilization discipline</td><td>Debt-funded buildout; contracted-revenue coverage is the survival metric</td></tr>
 <tr><td>BYO operators</td><td>On-prem agent platforms for regulated workloads</td><td>Rack design, serviceability, air-cooled density limits</td><td>Reference designs (Ch 15) + benchmark-gated acceptance</td></tr>
 <tr><td>Self-hosted enterprises</td><td>Compliance review, customer service, internal coding agents</td><td>Sandbox isolation, audit trail, residency, enforceable controls</td><td>Gated admission (JPMorgan pattern); mandates + signed agent identity</td></tr>
-</table>
+</table></div>
 
 <h3>Per-segment requirements</h3>
 <p>The three requirement dimensions below — agentic (sandbox/orchestration), inference/serving, and training/fine-tuning — map to different hardware emphases per segment. Frontier labs are interconnect-bound; clouds are memory-supply-bound; neoclouds are financing-bound; BYO and enterprise are isolation- and audit-bound. Reading a segment's row across tells you which pick tables matter most for you.</p>
 <span class="figure-label">Ch 4 / Segment requirement tables</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Per-segment agentic / inference / training requirements (derived from Ch 3 deployments; qualitative judgments tagged estimate)</caption>
 <tr><th>Segment</th><th>Agentic (sandbox/orchestration)</th><th>Inference / serving</th><th>Training / fine-tuning</th></tr>
 <tr><td>Frontier labs</td><td>Massive ephemeral sandbox fleets for RL rollouts; snapshot/restore at scale</td><td>HBM capacity + scale-up fabric dominate (Rubin NVL144: 260TB/s NVLink/rack)</td><td>Interconnect-bound; checkpoint bandwidth to storage tier is a first-class design</td></tr>
@@ -464,13 +466,13 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neoclouds</td><td>Thin orchestration layer; resold substrate</td><td>Utilization is the product; fragmentation risk if single-SKU</td><td>Rarely train; fine-tuning bursts on rented substrate</td></tr>
 <tr><td>BYO operators</td><td>Warm microVM pools (Ch 15 Design C); dense x86 or Arm hosts</td><td>Air-cooled limits cap rack density; liquid only in purpose-built halls</td><td>Not typical; burst-rent instead</td></tr>
 <tr><td>Self-hosted enterprises</td><td>Enforceable controls: signed agent mandates (JPMorgan/Kinexys pattern), audit stores</td><td>Region-pinned inference for residency; latency SLAs over throughput</td><td>Fine-tuning only; usually rented</td></tr>
-</table>
+</table></div>
 
 <h3>CPU picks</h3>
 <p>The CPU's job in an agentic rack is broader than "host." It runs sandbox orchestration, front-end API serving, KV-cache management, and data movement — and in dense CPU racks (Ch 15 Design E) it <em>is</em> the compute. Three host families are viable in late 2026: AMD EPYC (9965 Turin Dense class), Intel Xeon 6+ (Clearwater Forest class), and Arm Neoverse-based hosts (AWS Graviton-class, NVIDIA Vera's 88-core CPU). The picks below are role-based: sandbox host vs inference-head/KV host vs training host.</p>
 <p>Dense-core parts win sandbox hosting because sandboxes are concurrency-bound, not bandwidth-bound; wide-memory parts win KV-host roles because KV offload is bandwidth-bound. Arm hosts win where power-per-sandbox is the metric — which, given ERCOT queue reality, is increasingly everyone's metric.</p>
 <span class="figure-label">Ch 4 / CPU picks table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment, sandbox host, inference head / KV host, training host, why</caption>
 <tr><th>Segment</th><th>Sandbox host</th><th>Inference head / KV host</th><th>Training host</th><th>Why</th></tr>
 <tr><td>Frontier labs</td><td>Dense-core x86 or Arm fleet (EPYC Turin Dense / Neoverse class)</td><td>Same host class as GPU nodes; Vera Rubin pairs 88-core Vera CPU per rack <span class="tag tag-reported">reported</span></td><td>GPU-node host CPUs; PCIe/NIC steering dominates</td><td>Rollout sandboxes are concurrency-bound; KV hosts are bandwidth-bound</td></tr>
@@ -478,12 +480,12 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neoclouds</td><td>Highest-core-count part per dollar per rack unit</td><td>Match GPU vendor reference hosts to keep warranties</td><td>Rare</td><td>Utilization economics; avoid proprietary lock-in</td></tr>
 <tr><td>BYO operators</td><td>Dual-socket x86 (EPYC 9965 Turin Dense or Xeon 6+ Clearwater Forest class) — Ch 15 Design E generalizes both</td><td>Same dual-socket hosts</td><td>Not typical</td><td>Serviceability + spares commonality</td></tr>
 <tr><td>Self-hosted enterprises</td><td>Dense x86 or Arm per Design E; prefer parts with long availability windows</td><td>Same</td><td>Not typical</td><td>Compliance stability beats peak density</td></tr>
-</table>
+</table></div>
 
 <h3>GPU / accelerator picks</h3>
 <p>Accelerator picks in late 2026 span six credible families: NVIDIA Rubin/Blackwell-class, AMD MI455X (Helios), Google TPU Ironwood, AWS Trainium3, and the inference specialists (Cerebras wafer-scale, Groq post-acquisition, d-Matrix Corsair in full production since June 2026, SambaNova's three-tier memory boxes). No family is default; the ranked tables below encode rationale per segment, and Ch 8's benchmark evidence (SWE-bench Verified board spread, AgentKernelArena portability results) is the acceptance test.</p>
 <span class="figure-label">Ch 4 / GPU picks table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment, inference/serving, training/fine-tuning, why</caption>
 <tr><th>Segment</th><th>Inference / serving</th><th>Training / fine-tuning</th><th>Why</th></tr>
 <tr><td>Frontier labs</td><td>Mixed fleet: Rubin NVL144 (3.6 EF FP4/rack) + MI455X Helios (~2.9–3 EF FP4/rack) — dual-source by design</td><td>Own scale-up fabric (NVLink6 / Infinity class); Ironwood pods for Google-internal</td><td>GW-scale commitments force supplier diversification (Meta pattern)</td></tr>
@@ -491,30 +493,30 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neoclouds</td><td>HBM-rich NVIDIA/AMD SKUs for resale; consider inference specialists (d-Matrix, SambaNova) for cost-per-token niches</td><td>Rarely; rent</td><td>Resale liquidity favors the most benchmarked SKU</td></tr>
 <tr><td>BYO operators</td><td>Air-cooled 8-GPU class or Design E CPU-dense racks; avoid liquid-only SKUs unless hall supports it</td><td>Not typical</td><td>Facility limits dominate; serviceability second</td></tr>
 <tr><td>Self-hosted enterprises</td><td>Smaller inference nodes + CPU sandbox pool; region-pinned</td><td>None on-prem typically</td><td>Compliance + audit simplicity; burst to cloud</td></tr>
-</table>
+</table></div>
 
 <h3>Sockets, PCIe, and memory platform</h3>
 <p>Socket and PCIe decisions look like plumbing until they bind: GPU nodes need x16 Gen5-class links per accelerator plus NIC headroom; dual-socket CPU racks need memory channels filled symmetrically to hit rated bandwidth. The tables below stay at the level of publicly documented platform classes and tag anything not verified in this pass. Where a number is a vendor-spec figure rather than a measured one, it is tagged accordingly and should be confirmed against the current datasheet at purchase time.</p>
 <span class="figure-label">Ch 4 / Sockets/PCIe table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Sockets, host PCIe lanes, recommended config, rationale (platform-class figures; confirm at purchase)</caption>
 <tr><th>Platform class</th><th>Sockets</th><th>Host PCIe (class figure)</th><th>Recommended config</th><th>Rationale</th></tr>
 <tr><td>AMD EPYC 9005-class (Turin / 9965 Dense)</td><td>1–2</td><td>Gen5-class, generous lane count per socket <span class="tag tag-estimate">estimate</span> (confirm datasheet)</td><td>Dual-socket for CPU-dense agent racks (Design E); 1-socket for inference heads</td><td>Dense cores per socket suit sandbox concurrency; Ch 15 Design E generalizes this</td></tr>
 <tr><td>Intel Xeon 6+ (Clearwater Forest class)</td><td>1–2</td><td>Gen5-class <span class="tag tag-estimate">estimate</span></td><td>Dual-socket hybrid perf/density racks; pair with QAT/IAA/DSA/AMX offload</td><td>Offload engines reduce host tax on data movement (table below)</td></tr>
 <tr><td>Arm Neoverse hosts (Graviton-class, Vera CPU)</td><td>Single-socket typical</td><td>Varies by system; Vera Rubin pairs 88-core Vera CPU per rack <span class="tag tag-reported">reported</span></td><td>Best power-per-sandbox; buy as integrated systems, not loose parts</td><td>Power is the constrained resource (ERCOT queue)</td></tr>
 <tr><td>GPU baseboard systems (HGX/Helios/NVL class)</td><td>n/a (appliance)</td><td>Scale-up fabric internal (NVLink6 / Infinity / ICI); scale-out via ConnectX-9-class / Pensando <span class="tag tag-reported">reported</span></td><td>Match NIC generation to fabric; front-end network separate from scale-out</td><td>Helios uses Pensando for front-end/scale-up/scale-out <span class="tag tag-reported">reported</span></td></tr>
-</table>
+</table></div>
 <span class="figure-label">Ch 4 / Memory by CPU/case table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>CPU, memory type, channels, max capacity, bandwidth/core, relevance (platform-class; vendor-spec figures tagged estimate where not verified this pass)</caption>
 <tr><th>CPU / host</th><th>Memory type</th><th>Channels (class)</th><th>Max capacity (class)</th><th>Bandwidth relevance</th></tr>
 <tr><td>AMD EPYC 9005-class</td><td>DDR5 RDIMM</td><td>12/socket <span class="tag tag-estimate">estimate</span> (confirm datasheet)</td><td>Multi-TB per socket with 128GB+ DIMMs</td><td>KV offload and sandbox pooling are bandwidth-bound; fill all channels</td></tr>
 <tr><td>Intel Xeon 6+ (Clearwater Forest)</td><td>DDR5 / MRDIMM</td><td>12/socket class <span class="tag tag-estimate">estimate</span></td><td>Multi-TB per socket</td><td>MRDIMM raises bandwidth for KV-head roles; AMX assists small-batch inference</td></tr>
 <tr><td>Arm Neoverse host (Graviton-class)</td><td>DDR5</td><td>System-defined</td><td>System-defined</td><td>Power-per-GB is the metric; memory subsystem tuned by system vendor</td></tr>
 <tr><td>Accelerator-attached (HBM4/HBM3e)</td><td>HBM4 2,048-bit/stack (Samsung 3.3 TB/s/stack <span class="tag tag-reported">reported</span>); Trainium3 144GB HBM3e 4.9 TB/s <span class="tag tag-reported">reported</span></td><td>n/a</td><td>31TB HBM4 per Helios rack <span class="tag tag-reported">reported</span>; Ironwood 192GB/chip <span class="tag tag-reported">reported</span></td><td>HBM bandwidth sets decode throughput; capacity sets model+KV headroom</td></tr>
-</table>
+</table></div>
 <span class="figure-label">Ch 4 / Best memory by segment table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment memory choices: agentic / inference / training / CXL</caption>
 <tr><th>Segment</th><th>Agentic (sandbox DRAM)</th><th>Inference (KV/HBM)</th><th>Training</th><th>CXL / pooling</th></tr>
 <tr><td>Frontier labs</td><td>Dense host DRAM for rollout sandboxes; snapshot to NVMe</td><td>HBM4 capacity first (Helios 31TB/rack)</td><td>HBM + checkpoint storage tier</td><td>Evaluate where utilization data justifies it</td></tr>
@@ -522,36 +524,36 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neoclouds</td><td>Match GPU vendor reference to preserve support</td><td>Resale-relevant HBM tiers only</td><td>Rare</td><td>Avoid exotic tiers; liquidity risk</td></tr>
 <tr><td>BYO operators</td><td>Fill channels symmetrically; DDR5 RDIMM standard</td><td>Per Design E shared-memory layout</td><td>n/a</td><td>Not yet; revisit 2027</td></tr>
 <tr><td>Self-hosted enterprises</td><td>Predictable capacity over peak bandwidth</td><td>Region-pinned HBM/DDR mix</td><td>n/a</td><td>Compliance may forbid cross-border pooling regardless of tech</td></tr>
-</table>
+</table></div>
 
 <h3>Intel accelerators and I/O offload</h3>
 <p>Intel's in-CPU acceleration engines (QAT compression/crypto, IAA analytics, DSA memory movement, AMX matrix) are the most underappreciated line items in agent racks: they move data-plane work off general cores, which matters when cores are the scarce resource for sandboxes. Availability is broad on current Xeon Scalable classes; the table tags each engine's agent-rack use.</p>
 <span class="figure-label">Ch 4 / Intel accelerators table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Accelerator, offload, agent-rack use, availability</caption>
 <tr><th>Engine</th><th>What it offloads</th><th>Agent-rack use</th><th>Availability</th></tr>
 <tr><td>QAT (QuickAssist)</td><td>Compression + crypto</td><td>KV-cache compression at rest; TLS termination for agent traffic</td><td>Shipping on Xeon Scalable classes <span class="tag tag-reported">reported</span></td></tr>
 <tr><td>IAA (In-Memory Analytics Accelerator)</td><td>Filtering/search</td><td>RAG pre-filtering, log analytics for agent audit stores</td><td>Shipping <span class="tag tag-reported">reported</span></td></tr>
 <tr><td>DSA (Data Streaming Accelerator)</td><td>Memory copy/transform</td><td>Snapshot/restore DMA for sandbox fork (Ch 18)</td><td>Shipping <span class="tag tag-reported">reported</span></td></tr>
 <tr><td>AMX (Advanced Matrix Extensions)</td><td>Small-batch matmul on CPU</td><td>Embedding/rerank on sandbox hosts; keeps GPU free for decode</td><td>Shipping on Xeon 6 class <span class="tag tag-reported">reported</span></td></tr>
-</table>
+</table></div>
 
 <h3>NICs and network I/O</h3>
 <p>Three network domains need distinct NIC decisions: scale-out training fabric, front-end/sandbox traffic, and DPU-class offload. The verified anchors are ConnectX-9 (paired with Vera Rubin NVL144 <span class="tag tag-reported">reported</span>) and AMD Pensando (front-end/scale-up/scale-out inside Helios <span class="tag tag-reported">reported</span>). Everything else is platform-class judgment and tagged as such.</p>
 <span class="figure-label">Ch 4 / NIC recommendations table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Training/KV NICs, front-end/sandbox NICs, DPU/offload</caption>
 <tr><th>Domain</th><th>Recommendation</th><th>Verified anchor</th><th>Confidence</th></tr>
 <tr><td>Scale-out training fabric</td><td>Match accelerator vendor reference fabric; demand measured all-reduce vs spec before acceptance</td><td>ConnectX-9 with Vera Rubin NVL144 <span class="tag tag-reported">reported</span>; 260TB/s NVLink per rack is scale-<em>up</em>, scale-out is separate</td><td><span class="tag tag-reported">reported</span> anchor; config = <span class="tag tag-estimate">estimate</span></td></tr>
 <tr><td>KV-transfer / storage network</td><td>Separate rail or QoS-classed VLAN; size for checkpoint storms (training) or snapshot restore (agentic)</td><td>AgentKernelArena-style checkpoint traffic patterns (Ch 8)</td><td><span class="tag tag-estimate">estimate</span></td></tr>
 <tr><td>Front-end / sandbox network</td><td>Use DPU-class offload where available to keep host cores for sandboxes</td><td>Pensando front-end/scale-up/scale-out in Helios <span class="tag tag-reported">reported</span></td><td><span class="tag tag-reported">reported</span> anchor; DPU generalization = <span class="tag tag-estimate">estimate</span></td></tr>
 <tr><td>DPU / infrastructure offload</td><td>Treat as optional-but-compounding: offload storage, telemetry, and policy enforcement off the host</td><td>Ch 20 stack cards list DPU/IPU offload as estimate-tagged</td><td><span class="tag tag-estimate">estimate</span></td></tr>
-</table>
+</table></div>
 
 <h3>Ranked picks and planning mix</h3>
 <p>The ranked tables below are starting points for bake-offs, not conclusions. Rank 1 reflects best current evidence-for-effort; ranks 2–3 preserve optionality. Every pie chart in this section is an <span class="tag tag-estimate">estimate</span> planning mix — not measured market share — and exists to provoke the right conversation about where a marginal dollar goes first.</p>
 <span class="figure-label">Ch 4 / Ranked product picks tables (per segment)</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Per segment, ranked agentic / inference / training picks (rank 1 = best evidence-for-effort at snapshot; all ranks are judgment)</caption>
 <tr><th>Segment</th><th>Agentic picks (ranked)</th><th>Inference picks (ranked)</th><th>Training picks (ranked)</th></tr>
 <tr><td>Frontier labs</td><td>1) Dense Arm/x86 sandbox fleet 2) EPYC Turin Dense dual-socket 3) Xeon 6+ with DSA for snapshots</td><td>1) Dual-source Rubin + MI455X 2) Ironwood for internal 3) specialist boxes (d-Matrix/SambaNova) for niches</td><td>1) Own fabric scale-up domain 2) Helios racks 3) rented overflow</td></tr>
@@ -559,7 +561,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neoclouds</td><td>1) Highest-core x86 per RU 2) Arm where power-constrained</td><td>1) Most-benchmarked NVIDIA SKU 2) MI455X Helios 3) specialist inference</td><td>Rare — rent rather than buy</td></tr>
 <tr><td>BYO operators</td><td>1) Design E dual-socket (EPYC 9965 or Xeon 6+) 2) warm microVM pool</td><td>1) Air-cooled 8-GPU class 2) CPU-dense Design E for small models</td><td>Not typical</td></tr>
 <tr><td>Self-hosted enterprises</td><td>1) Design D/E air-cooled rack 2) mandate-signing + audit store as first-class services</td><td>1) Region-pinned small nodes 2) cloud burst</td><td>None on-prem</td></tr>
-</table>
+</table></div>
 <span class="figure-label">Ch 4 / Planning-mix pie charts (one per segment — estimate-tagged planning mixes, not measured market share)</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-frontier" aria-label="Frontier lab planning mix pie"></canvas></div>
 <div class="chart-wrap" style="height:320px"><canvas id="ch4-pie-cloud" aria-label="Big cloud planning mix pie"></canvas></div>
@@ -635,7 +637,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <p>The serviceable-market table below decomposes the guidance band into segments using only figures verified in this research pass. Where no verified figure exists for a segment (notably neoclouds and China's domestic stack), the cell says so rather than importing an outside forecast. This is deliberately conservative: a sizing chapter that fabricates a TAM is worse than one that shows its work.</p>
 <p>The basis column is the important column. "Computed from Fortune guidance" means the number is arithmetic on a reported figure (tagged <span class="tag tag-estimate">estimate</span>); "guidance (reported)" means an operator said it (tagged <span class="tag tag-reported">reported</span>); "not verified this pass" means this chapter declines to guess.</p>
 <span class="figure-label">Ch 5 / Serviceable market table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment, 2026 estimate, 2028 estimate, basis (all accessed 2026-12-08)</caption>
 <tr><th>Segment</th><th>2026 estimate</th><th>2028 estimate</th><th>Basis</th></tr>
 <tr><td>US hyperscaler AI capex (big four)</td><td>~$600–675B guidance (Amazon+Alphabet+Microsoft+Meta, Fortune figures); H1 actuals $301B</td><td><span class="tag tag-unverified">unverified</span> — declines to forecast</td><td><span class="tag tag-reported">reported</span> guidance; 2028 cell intentionally blank pending Ch 27 scenarios</td></tr>
@@ -644,13 +646,13 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Neocloud buildout</td><td><span class="tag tag-unverified">unverified</span> this pass</td><td><span class="tag tag-unverified">unverified</span></td><td>Debt-funded; see Ch 23 bust-exposure table for the financing view</td></tr>
 <tr><td>China domestic stack</td><td>9 domestic AI chips on "secure and reliable" list; Huawei ~75% of domestic production <span class="tag tag-unverified">unverified</span> (secondary)</td><td><span class="tag tag-unverified">unverified</span></td><td><span class="tag tag-reported">reported</span> list membership (tomshardware/scmp); share figure secondary-sourced</td></tr>
 <tr><td>Enterprise self-hosted / sovereign</td><td><span class="tag tag-unverified">unverified</span> this pass</td><td><span class="tag tag-unverified">unverified</span></td><td>JPMorgan's ~$18B tech budget is the anchor data point but is not AI-only capex</td></tr>
-</table>
+</table></div>
 
 <h3>Segment spend</h3>
 <p>The segment-spend table converts the verified guidance figures into a planning view: shares of the ~$828B Fortune-headline total are computed arithmetic (<span class="tag tag-estimate">estimate</span>), while the underlying operator figures are <span class="tag tag-reported">reported</span>. The pie chart below renders the same numbers with visible slice labels and percentages, per the book's chart standards; the assumptions live in the detail bar and in this paragraph.</p>
 <p>Assumptions: (1) total denominator = $828B (Fortune headline) — using the lower $700B bound would raise every share; (2) SpaceX is shown separately because it is not a hyperscaler cloud and its inclusion is a feature of the Fortune compilation; (3) "everything else" (neoclouds, enterprise, China domestic, sovereign) is shown as a residual band rather than a number, because this pass verified no aggregate for it. If you have a better denominator, recompute — that is the point of publishing the arithmetic.</p>
 <span class="figure-label">Ch 5 / Segment spend table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment, estimate (USD $B), range, assumption</caption>
 <tr><th>Segment</th><th>Estimate ($B)</th><th>Range ($B)</th><th>Assumption</th></tr>
 <tr><td>Amazon</td><td>220</td><td>~200–240</td><td>Fortune "~$220B" guidance; Q2 run-rate $77.3B (walnutinvest) implies H2 acceleration</td></tr>
@@ -659,7 +661,7 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <tr><td>Meta</td><td>145</td><td>≤145</td><td>"Up to $145B"; dual-source AMD/NVIDIA posture spreads the spend</td></tr>
 <tr><td>SpaceX</td><td>88</td><td>≤88</td><td>Per Fortune compilation; treated as separate from hyperscaler clouds</td></tr>
 <tr><td>Rest of market (neoclouds, enterprise, China, sovereign)</td><td>Residual — not quantified</td><td><span class="tag tag-unverified">unverified</span></td><td>No aggregate verified this pass; deliberately left open (see serviceable-market table)</td></tr>
-</table>
+</table></div>
 <span class="figure-label">Ch 5 / Segment spend pie chart (interactive; assumptions in tooltip/detail)</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch5-segpie" aria-label="Pie chart of 2026 capex guidance shares by operator"></canvas></div>
 <p class="small" style="color:var(--muted)">Shares computed against the $828B Fortune headline (<span class="tag tag-estimate">estimate</span>): Amazon 26.6%, Alphabet 24.8%, Microsoft 20.5%, Meta 17.5%, SpaceX 10.6%. Hover any slice for the assumption detail; the underlying operator figures are <span class="tag tag-reported">reported</span> (Fortune, 2026-10-31).</p>
@@ -711,14 +713,14 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <p>The regulatory effect is best captured by one quote: "export controls restructured China's chip ambitions rather than slowing them" <span class="tag tag-reported">reported</span> (siliconanalysts.com). Restructured means: domestic design starts (Hygon, Iluvatar, MetaX, Moore Threads), state-curated procurement, and a domestic stack that no longer needs to match H100-class performance to be sufficient for the domestic market — the Ascend 910C's reported ~60%-of-H100 inference position <span class="tag tag-unverified">unverified</span> is "good enough" when the alternative is unavailable.</p>
 <p>For rack designers selling into or alongside China, the practical rule is separation: do not let stack-one and stack-two components share a supply chain, a compliance posture, or a management plane. The regulation table below summarizes the instruments and their rack relevance.</p>
 <span class="figure-label">Ch 6 / Regulation table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Instrument, status, relevance to racks/chips (accessed 2026-12-08)</caption>
 <tr><th>Instrument</th><th>Status</th><th>Relevance to racks / chips</th></tr>
 <tr><td>China "secure and reliable" procurement list — AI chips</td><td>First-ever inclusion of AI chips; nine domestic options added incl. Hygon, Iluvatar CoreX, MetaX, Moore Threads; Cambricon and Baidu Kunlunxin NOT on list <span class="tag tag-reported">reported</span> (tomshardware.com; scmp.com)</td><td>Demand guarantee for listed silicon; shapes domestic rack designs and fleet composition; exclusion of two high-profile vendors is itself a market signal</td></tr>
 <tr><td>US export controls — Huawei Ascend</td><td>CRS R48642 (congress.gov): US guidance says any use of Huawei Ascend AI chips violates export controls <span class="tag tag-reported">reported</span></td><td>Compliance trap for multinationals; forces stack separation in corporate fleets; constrains foreign-accessible stack in China</td></tr>
 <tr><td>US export controls — advanced compute overall</td><td>Restructured (not slowed) China chip ambitions <span class="tag tag-reported">reported</span> (siliconanalysts.com); Huawei ~75% of domestic production <span class="tag tag-unverified">unverified</span> (secondary)</td><td>Global HBM/advanced-packaging demand rises as China scales domestic supply; price effects land everywhere else</td></tr>
 <tr><td>EU AI Act (cross-reference)</td><td>GPAI obligations + enforcement from 2026-08-02; fines to €15M / 3% worldwide turnover (Ch 7)</td><td>Shapes the software/compliance layer of the foreign-accessible stack; not a silicon instrument, but determines which models may be served where</td></tr>
-</table>
+</table></div>
 
 <h3>Procurement implications</h3>
 <p>For Chinese buyers, procurement is now a curation game: list membership determines scale, and the absence of Cambricon/Kunlunxin shows the state is willing to bypass celebrated names. The rational domestic procurement strategy is to standardize on listed silicon (Huawei Ascend at the center, with the nine listed alternatives as negotiation leverage) while keeping the software portability layer open, because the domestic stack's performance ceiling (reported ~60% of H100 inference <span class="tag tag-unverified">unverified</span>) makes software efficiency the differentiator.</p>
@@ -748,14 +750,14 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
 <p>The transitional rule is the one procurement teams keep missing: models placed on the market <em>before</em> 2026-08-02 must still comply by <strong>2027-08-02</strong> under Art 111(3) <span class="tag tag-reported">reported</span>. That gives a one-year remediation window for installed bases — and it means 2027, not 2026, is the deadline that matters for legacy deployments. Member-state regulatory sandboxes are required by 2026-08-02 (Art 57) <span class="tag tag-reported">reported</span>; for builders, sandboxes are a compliance resource (supervised real-world testing) as much as a legal obligation.</p>
 <p>Outside the EU, the binding constraints are sectoral and cross-border rather than AI-statute-shaped: US healthcare/financial rules (HIPAA, GLBA, state privacy regimes) and federal procurement authorization (FedRAMP-style) gate where regulated data may be processed; China's PIPL and related localization regimes gate what may leave the country. This chapter references those regimes at category level — the specific enforcement details were not re-verified in this pass and are tagged accordingly. The regional table below is the working map; Ch 13 turns it into flow diagrams.</p>
 <span class="figure-label">Ch 7 / Regional compliance table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Region, AI law/timing, residency/transfer, chip/export/supply, agent-rack implication (accessed 2026-12-08)</caption>
 <tr><th>Region</th><th>AI law / timing</th><th>Residency / transfer</th><th>Chip / export / supply</th><th>Agent-rack implication</th></tr>
 <tr><td>European Union</td><td>AI Act GPAI obligations + Commission/AI Office enforcement from 2026-08-02 <span class="tag tag-reported">reported</span>; fines to €15M / 3% worldwide turnover; higher tier for prohibited practices</td><td>GDPR regime (established); AI Act adds model-layer duties; Art 50 synthetic-content marking from 2026-08-02 <span class="tag tag-reported">reported</span></td><td>Not a chip-control regime; supply effects indirect</td><td>Conformity files, sandbox participation (Art 57, required by 2026-08-02), content-marking hooks in agent pipelines; legacy models must comply by 2027-08-02 (Art 111(3))</td></tr>
 <tr><td>United States</td><td>No federal AI statute in this snapshot; sectoral rules bind (HIPAA/health, GLBA/finance, state privacy)</td><td>Sector-driven residency; FedRAMP-style authorization for federal workloads <span class="tag tag-unverified">unverified</span> (category-level; details not re-verified this pass)</td><td>Export controls shape China stack (Ch 6); CRS R48642: any Huawei Ascend use may violate controls <span class="tag tag-reported">reported</span></td><td>Regulated-industry agents need sector gates (audit trails, human approval) more than geography; bank pattern: block outside agents (JPMorgan, CNBC 2026-10-13)</td></tr>
 <tr><td>China</td><td>PIPL + localization regimes (category-level); "secure and reliable" procurement list now includes AI chips <span class="tag tag-reported">reported</span></td><td>Localization expectations for personal/information data; cross-border transfer constrained</td><td>9 domestic AI chips listed (Hygon, Iluvatar CoreX, MetaX, Moore Threads); Cambricon/Kunlunxin absent <span class="tag tag-reported">reported</span>; Huawei ~75% domestic production <span class="tag tag-unverified">unverified</span></td><td>Two-stack separation (Ch 6): domestic stack for domestic procurement; no shared management plane with foreign-accessible fleets</td></tr>
 <tr><td>Other APAC (Japan/Korea/Singapore etc.)</td><td>APPI (Japan), PIPA (Korea), PDPA (Singapore) category-level regimes; no single AI statute verified this pass</td><td>Mixed; financial and health sectors often impose de facto residency</td><td>Mostly foreign-accessible stack buyers; export-control exposure limited outside advanced-node purchases</td><td>Region-pinned inference for data-sensitive workloads; treat as <span class="tag tag-unverified">unverified</span> until per-country review</td></tr>
-</table>
+</table></div>
 
 <h3>Residency and transfer</h3>
 <p>Residency requirements are where compliance becomes architecture. An agent session has at least five locational decisions: where the sandbox runs, where inference executes, where KV-cache/state is stored, where audit logs live, and where the control plane sits. Each regime in the table above constrains a different subset — GDPR/AI Act constrain EU personal data and model duties; PIPL/localization constrain China data; sectoral US rules constrain regulated content, not geography per se.</p>
@@ -798,7 +800,7 @@ flowchart LR
 <p>Government buyers impose requirements that propagate to every rack they touch: authorization regimes (FedRAMP-style in the US; procurement-list curation in China), auditability, and often physical sovereignty. The table below separates what is verified (China's list; EU AI Act dates) from what is category-level (US federal authorization specifics were not re-verified in this pass). Buyers should treat government-adjacent workloads as the strictest tier of the compliance hierarchy and design the looser tiers to inherit from it.</p>
 <p>The JPMorgan pattern is the private-sector mirror of government use: an institution with legal obligations decides that outside agents may not directly access accounts <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13) and instead requires enforceable controls — the signed-mandate PoC with Kinexys/Hyundai Card is what "enforceable" looks like in practice <span class="tag tag-reported">reported</span> (jpmorgan.com/payments). Expect government-style gatekeeping (credentials, mandates, audit) to become the default enterprise posture for agent admission, not the exception.</p>
 <span class="figure-label">Ch 7 / Government use table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Requirement, rack meaning, status/source</caption>
 <tr><th>Requirement</th><th>Rack meaning</th><th>Status / source</th></tr>
 <tr><td>China "secure and reliable" procurement list</td><td>Only listed silicon may serve secure/relevant procurement; fleet composition is curated</td><td><span class="tag tag-reported">reported</span> — 9 domestic AI chips listed (tomshardware.com; scmp.com), accessed 2026-12-08</td></tr>
@@ -806,7 +808,7 @@ flowchart LR
 <tr><td>EU public-sector AI use</td><td>GPAI conformity + Art 50 marking for public services; member-state sandboxes (Art 57) as testing path</td><td><span class="tag tag-reported">reported</span> — dates/fines verified (digital-strategy.ec.europa.eu; EC presscorner IP_26_1714)</td></tr>
 <tr><td>Regulated-enterprise gatekeeping (bank pattern)</td><td>Outside agents blocked by default; admission via signed mandates + audit (JPMorgan/Kinexys PoC)</td><td><span class="tag tag-reported">reported</span> — CNBC 2026-10-13; jpmorgan.com/payments/newsroom</td></tr>
 <tr><td>Sovereign/air-gapped deployments</td><td>Physically isolated racks (Ch 15 Design D); compliance simplicity for some regimes</td><td><span class="tag tag-estimate">estimate</span> — pattern inference; no single named deployment verified this pass</td></tr>
-</table>
+</table></div>
 
 <div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 7">
 <span class="figure-label">Ch 7 / Key takeaways</span>
@@ -822,7 +824,7 @@ flowchart LR
 <p>The 2026 signature move is dual-sourcing at frontier scale. Meta commits 6GW of custom AMD MI450 capacity <span class="tag tag-reported">reported</span> while maintaining NVIDIA relationships; OpenAI's 6GW AMD deployment (announced 2025-10-06) sits alongside its Microsoft/NVIDIA footprint <span class="tag tag-reported">reported</span>. When the largest buyers hedge, every downstream buyer's negotiation position improves — but only if they can actually run two stacks, which is why portability (Ch 20) is the durable investment.</p>
 <p>The enterprise pattern is the quiet one: JPMorgan's 400+/450+ production use cases <span class="tag tag-reported">reported</span> (conflicting counts, both shown) run on infrastructure the bank controls, with outside agents blocked from direct account access <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13). Enterprises are not waiting for the ecosystem to mature; they are defining maturity as "admit agents only under mandates."</p>
 <span class="figure-label">Ch 8 / Deployments table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Operator, agent pattern, hardware posture, confidence (accessed 2026-12-08)</caption>
 <tr><th>Operator</th><th>Agent pattern</th><th>Hardware posture</th><th>Confidence</th></tr>
 <tr><td>OpenAI</td><td>Frontier training + serving; agent products at scale</td><td>6GW AMD GPU deployment (announced 2025-10-06); Helios racks online through deployment partners from H2 2026; plus Microsoft/NVIDIA footprint</td><td><span class="tag tag-reported">reported</span> (newsroom.amd.com; datacenterdynamics.com)</td></tr>
@@ -832,13 +834,13 @@ flowchart LR
 <tr><td>JPMorgan Chase</td><td>Agentic banking: risk, compliance, payments; outside agents blocked by default</td><td>Self-controlled fleet; ~$18B annual tech budget; 400+/450+ production use cases</td><td><span class="tag tag-reported">reported</span> (Forbes/Councils; neuralfactory.ai; CNBC)</td></tr>
 <tr><td>Cerebras</td><td>Throughput inference supplier</td><td>750MW inference agreement disclosed in 2026 registration statement; wafer-scale systems</td><td><span class="tag tag-reported">reported</span> (arXiv 2610.07094) — audited disclosure class</td></tr>
 <tr><td>Neoclouds (CoreWeave, Lambda, peers)</td><td>Rented GPU substrate resale</td><td>Not verified in this pass — see Ch 23 bust-exposure table for the financing view</td><td><span class="tag tag-unverified">unverified</span></td></tr>
-</table>
+</table></div>
 
 <h3>Frontier lab footprints</h3>
 <p>The frontier labs are the only buyers whose commitments are large enough to move silicon roadmaps. Three data points dominate 2026: OpenAI's 6GW AMD deployment, Meta's 6GW custom MI450 commitment, and Anthropic's up-to-2GW AMD capacity <span class="tag tag-reported">reported</span>. Add Google's internal TPU footprint (Ironwood, pods to 9,216 chips) and the AMD-anchored commitments total ≥14GW announced — against an AMD order book that one analyst considers thinner than headlines imply <span class="tag tag-unverified">unverified</span> (ainvest.com). Both readings can be true simultaneously: announcements are strategic signals (supplier leverage, talent signaling) as well as procurement intentions.</p>
 <p>Revenue/compute signals are harder to verify than commitments; this chapter therefore reports what is disclosed and marks the rest. The Cerebras registration statement (750MW inference agreement, IPO to $40B+ market cap) is the highest-evidence-class disclosure in the set because it is audited; Groq's ~$20B acquisition <span class="tag tag-reported">reported</span> (newsletter.chipstrat.com) is a consolidation signal rather than a footprint.</p>
 <span class="figure-label">Ch 8 / Frontier lab footprint table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Lab, revenue/compute signal, commitments, notes</caption>
 <tr><th>Lab</th><th>Revenue / compute signal</th><th>Commitments</th><th>Notes</th></tr>
 <tr><td>OpenAI</td><td>Not verified in this pass (revenue figures out of scope)</td><td>6GW AMD GPU deployment (announced 2025-10-06); Helios racks from H2 2026 via deployment partners</td><td>Multi-vendor posture: AMD + Microsoft/NVIDIA; announced capacity ≠ energized capacity</td></tr>
@@ -846,25 +848,25 @@ flowchart LR
 <tr><td>Anthropic</td><td>Not verified in this pass</td><td>Up to 2GW AMD capacity</td><td>Order book thinner than headlines (ainvest.com) — <span class="tag tag-unverified">unverified</span></td></tr>
 <tr><td>Google DeepMind</td><td>Ironwood list price $12/chip-hr on-demand (us-central1) <span class="tag tag-reported">reported</span></td><td>Own TPU generations (7th-gen Ironwood); pods to 9,216 chips</td><td>Vertical integration: silicon → pod → managed service</td></tr>
 <tr><td>Cerebras (supplier-lab hybrid)</td><td>IPO'd to $40B+ market cap</td><td>750MW inference agreement disclosed in 2026 registration statement</td><td>Audited disclosure = strongest evidence class here</td></tr>
-</table>
+</table></div>
 
 <h3>Hyperscaler platforms</h3>
 <p>The three US hyperscalers have converged on the same commercial goal — managed agentic capacity — with different silicon strategies. Google leads on vertical integration (Ironwood: dual-chiplet, 192GB HBM ~7.37 TB/s per chip, 2 TensorCores with four 256×256 MXU BF16 units, 4 SparseCores, 6 ICI links @200GB/s, 2,307 TFLOPS BF16 / 4,614 TFLOPS FP8 per chip <span class="tag tag-reported">reported</span>). AWS leads on merchant-silicon integration (Trainium3: 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/MXFP4 <span class="tag tag-reported">reported</span>). Microsoft couples Azure capacity with OpenAI's multi-vendor compute; its ~$170B 2026 guidance was cut on third-party data-center delays <span class="tag tag-reported">reported</span> — the clearest public evidence that facilities, not chips, gate expansion.</p>
 <p>For buyers, the platform comparison matters less than the price floor each platform sets. Ironwood's $12/chip-hr on-demand list price is the only verified per-chip-hour anchor in this research pass; it anchors every other inference price conversation downward. The comparison table below keeps dimensions symmetric so no platform is scored on dimensions where data is missing.</p>
 <span class="figure-label">Ch 8 / Hyperscaler platform comparison table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>AWS / Azure / Google platform dimensions (verified cells only; blanks marked unverified)</caption>
 <tr><th>Dimension</th><th>AWS</th><th>Azure / Microsoft</th><th>Google Cloud</th></tr>
 <tr><th>Own-silicon inference</th><td>Trainium3: 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/4 <span class="tag tag-reported">reported</span></td><td><span class="tag tag-unverified">unverified</span> (Maia-class efforts not verified this pass)</td><td>Ironwood: 192GB HBM ~7.37 TB/s/chip; 2,307 TFLOPS BF16 / 4,614 FP8 <span class="tag tag-reported">reported</span></td></tr>
 <tr><th>NVIDIA posture</th><td>NVIDIA-based instances alongside Trainium</td><td>Azure + OpenAI multi-vendor compute (Rubin generation entering volume production 2026)</td><td>NVIDIA available; TPU-first for own workloads</td></tr>
 <tr><th>Scale-up fabric</th><td>Trainium3 interconnect (details not verified this pass)</td><td>NVLink6 class via Rubin NVL144 (260TB/s/rack) <span class="tag tag-reported">reported</span></td><td>ICI: 6×200GB/s per chip; pods to 9,216 chips <span class="tag tag-reported">reported</span></td></tr>
 <tr><th>2026 capex signal</th><td>Part of $700–828B combined guidance (Fortune) <span class="tag tag-reported">reported</span></td><td>~$170B guidance (cut from prior outlook; DC delays) <span class="tag tag-reported">reported</span></td><td>Up to $205B guidance <span class="tag tag-reported">reported</span></td></tr>
-</table>
+</table></div>
 
 <h3>Managed pricing</h3>
 <p>Pricing in this section is a snapshot with a hard date caveat: figures were verified 2026-12-08 and managed prices move with capacity, commitments, and promotional posture. The only verified per-unit anchor is Google's Ironwood on-demand list price ($12/chip-hr, us-central1) <span class="tag tag-reported">reported</span>; everything else in the table is either a commitment figure (Cerebras 750MW) or explicitly not captured. Do not extrapolate a token price from a chip-hour price without knowing the model, batch shape, and KV strategy — Ch 25's claim audit is the right lens for vendor per-token marketing.</p>
 <span class="figure-label">Ch 8 / Managed pricing table (indicative snapshot — date caveat 2026-12-08)</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Indicative pricing snapshot with date caveat; all figures as verified 2026-12-08</caption>
 <tr><th>Offering</th><th>Indicative price</th><th>Basis / caveat</th><th>Confidence</th></tr>
 <tr><td>Google Cloud TPU Ironwood</td><td>$12 / chip-hr on-demand (us-central1)</td><td>List price; committed-use and regional prices differ; snapshot 2026-12-08</td><td><span class="tag tag-reported">reported</span> (mlq.ai; developers.googleblog.com)</td></tr>
@@ -872,13 +874,13 @@ flowchart LR
 <tr><td>Azure / OpenAI serving</td><td>Not captured in this pass</td><td>Enterprise agreements typically confidential; capex guidance (~$170B) is the public signal instead</td><td><span class="tag tag-unverified">unverified</span></td></tr>
 <tr><td>Cerebras inference capacity</td><td>750MW agreement (capacity-scale, not per-unit)</td><td>Disclosed in 2026 registration statement — audited class</td><td><span class="tag tag-reported">reported</span> (arXiv 2610.07094)</td></tr>
 <tr><td>Neocloud GPU-hours</td><td>Not captured in this pass</td><td>Highly promotional/commitment-dependent; re-check per vendor</td><td><span class="tag tag-unverified">unverified</span></td></tr>
-</table>
+</table></div>
 
 <h3>Named enterprise customers</h3>
 <p>Enterprise evidence in 2026 is strongest in financial services, which is also where the gating patterns are most mature. JPMorgan is the anchor case: 400+ production AI use cases by early 2026 (Forbes/Councils) or 450+ with ~$1.5B annual value (neuralfactory.ai) — present both, tag both, and note that even the bank's own communications don't agree on the count <span class="tag tag-reported">reported</span>. The block on outside agents (Meta's Muse, Instinct-class) from directly accessing accounts <span class="tag tag-reported">reported</span> is the clearest statement by any enterprise that agent admission control, not model quality, is the binding constraint.</p>
 <p>The Kinexys/Hyundai Card agentic-payments PoC — a digitally signed AI agent mandate managing Euro liquidity <span class="tag tag-reported">reported</span> — is the first widely documented instance of the pattern this book expects to spread: agents admitted as <em>contracted counterparties</em> with cryptographic mandates rather than trusted services. Benchmark evidence (Ch 2/Ch 9 context) supports the caution: SWE-bench Verified spreads of ~15 points across harnesses <span class="tag tag-reported">reported</span> mean enterprises cannot outsource trust to leaderboards; they must build the gate.</p>
 <span class="figure-label">Ch 8 / Named enterprise customers table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Cloud, customer, reported outcome</caption>
 <tr><th>Cloud / provider context</th><th>Customer</th><th>Reported outcome</th></tr>
 <tr><td>Self-controlled fleet (multi-vendor)</td><td>JPMorgan Chase</td><td>400+ production AI use cases by early 2026 (Forbes/Councils); alternative count 450+ with ~$1.5B annual value (neuralfactory.ai); outside agents blocked from account access (CNBC 2026-10-13)</td></tr>
@@ -886,7 +888,7 @@ flowchart LR
 <tr><td>AMD (via deployment partners)</td><td>OpenAI</td><td>6GW deployment announced; Helios racks online from H2 2026</td></tr>
 <tr><td>AMD (direct commitment)</td><td>Meta; Anthropic</td><td>6GW custom MI450; up to 2GW respectively</td></tr>
 <tr><td>Self / wafer-scale</td><td>Cerebras inference customer(s)</td><td>750MW agreement disclosed in registration statement; customer identity not disclosed in verified sources</td></tr>
-</table>
+</table></div>
 
 <div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 8">
 <span class="figure-label">Ch 8 / Key takeaways</span>
@@ -901,7 +903,7 @@ flowchart LR
 <p>Priority order matters because buyer constraints bind in sequence: you cannot benchmark what you cannot power, you cannot scale what you cannot admit agents to, and you cannot optimize TCO for a workload whose residency architecture is wrong. The table below orders eight priorities for the typical 2026 buyer (enterprise or neocloud-adjacent), each with a "why now" grounded in a verified fact and a falsifiable test. Frontier labs reorder the top rows (interconnect first); regulated enterprises reorder toward controls first — the order below is the median case.</p>
 <p>Two priorities are non-obvious but load-bearing. <em>Benchmark integrity</em> is a priority because the evidence base is harness-dependent: SWE-bench Verified spans 83.5%–98.2% across boards <span class="tag tag-reported">reported</span>, so a vendor's leaderboard score is a claim, not a specification. <em>Financing awareness</em> is a priority even for buyers who don't borrow, because your supplier's balance sheet is your supply chain: the guidance-to-actuals gap ($700–828B guidance vs $301B H1 actuals <span class="tag tag-reported">reported</span>) resolves somewhere, and the resolution path determines whether capacity you booked in 2026 exists in 2027.</p>
 <span class="figure-label">Ch 9 / Buyer priority table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Priority, why now, when, test of success</caption>
 <tr><th>#</th><th>Priority</th><th>Why now</th><th>When</th><th>Test of success</th></tr>
 <tr><td>1</td><td>Secure power and grid position</td><td>ERCOT queue ~420–474 GW requested vs ~37 GW approved / ~9 GW energized <span class="tag tag-reported">reported</span>; PJM capacity at $325–333/MW-day caps</td><td>Immediately; queues move in years</td><td>Contracted MW with delivery dates; time-to-energize per MW</td></tr>
@@ -912,13 +914,13 @@ flowchart LR
 <tr><td>6</td><td>Multi-stack optionality</td><td>Custom silicon diversification (Ironwood $12/chip-hr; Trainium3; d-Matrix production) <span class="tag tag-reported">reported</span></td><td>Ongoing</td><td>Can one workload run on two stacks with &lt;20% performance delta? <span class="tag tag-estimate">estimate</span> threshold</td></tr>
 <tr><td>7</td><td>Utilization / TCO discipline</td><td>Guidance-to-actuals capex gap; efficiency gains falling faster than list prices</td><td>Quarterly re-baseline</td><td>Cost-per-verified-task trend, not cost-per-GPU-hour (App E calculator)</td></tr>
 <tr><td>8</td><td>Supplier financing awareness</td><td>~$1T market-value erase referenced in Fortune coverage <span class="tag tag-reported">reported</span>; neocloud debt exposure (Ch 23)</td><td>Continuous</td><td>Debt/revenue and contracted-revenue coverage of your suppliers</td></tr>
-</table>
+</table></div>
 
 <h3>Vendor priorities</h3>
 <p>Vendor priorities below are analytical judgments (<span class="tag tag-estimate">estimate</span>) derived from verified 2026 moves; they are this book's reading of strategy, not vendor statements. The pattern across all ten: <strong>everyone is racing the same two clocks</strong> — power availability for their buyers, and evidence credibility for themselves. NVIDIA defends the scale-up domain while the Rubin roadmap absorbs reported spec-cut scrutiny; AMD converts headline GW into shipped racks; the clouds set inference price floors; the neoclouds survive concentration.</p>
 <p>For Oracle, CoreWeave, and Lambda specifically, no company-verified facts were gathered in this research pass; their rows are marked as inference from market position and should be treated as hypotheses to test (Ch 26's job-posting intelligence is the right follow-up). The dependency chain diagram after the tables shows how vendor priorities chain into buyer priorities — a vendor missing its priority propagates downstream.</p>
 <span class="figure-label">Ch 9 / Vendor priority tables (NVIDIA / AMD / Intel / Arm / AWS / Google / Microsoft / Oracle / CoreWeave / Lambda)</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Vendor, top priority (this book's reading), evidence anchor, main risk, first test — all strategy reads are <span class="tag tag-estimate">estimate</span> unless anchored to <span class="tag tag-reported">reported</span> facts</caption>
 <tr><th>Vendor</th><th>Top priority</th><th>Evidence anchor</th><th>Main risk</th><th>First test</th></tr>
 <tr><td>NVIDIA</td><td>Defend scale-up dominance through Rubin ramp; restore roadmap credibility</td><td>Vera Rubin NVL144 volume production 2026; reported spec cuts (HBM4 pin 11.7→9.6 Gbps; Rubin CPX slippage) <span class="tag tag-reported">reported</span>/<span class="tag tag-unverified">unverified</span></td><td>Buyer power bills → dual-sourcing (Meta pattern)</td><td>Delivered MFU at customer sites vs roadmap</td></tr>
@@ -931,7 +933,7 @@ flowchart LR
 <tr><td>Oracle</td><td><span class="tag tag-estimate">estimate</span> (no verified facts this pass): sovereign/regulated-workload niche + OCI GPU capacity</td><td>None gathered — hypothesis row</td><td>Capacity financing; competition from hyperscalers</td><td>Named regulated deployments (watch Ch 26 signals)</td></tr>
 <tr><td>CoreWeave</td><td><span class="tag tag-estimate">estimate</span> (hypothesis): contracted-revenue coverage + queue position; survive concentration</td><td>None gathered — hypothesis row (Ch 23 bust-exposure table is the framework)</td><td>Debt-funded buildout; customer concentration</td><td>Debt/revenue; contracted backlog duration</td></tr>
 <tr><td>Lambda</td><td><span class="tag tag-estimate">estimate</span> (hypothesis): enterprise/GPU-cloud hybrid positioning; avoid neocloud price war</td><td>None gathered — hypothesis row</td><td>Same financing exposure as neocloud peers</td><td>Enterprise contract wins; utilization disclosures</td></tr>
-</table>
+</table></div>
 
 <h3>Dependency chain</h3>
 <p>Vendor and buyer priorities are not independent lists; they chain. Power priority (buyer #1) depends on facility builders and grid operators; memory priority (buyer #2) depends on the HBM trio's allocation decisions; benchmark priority (buyer #3) depends on vendors shipping honest scores; controls priority (buyer #4) depends on platform vendors exposing mandate primitives. The chain diagram below shows the propagation; a failure at any node degrades everything downstream of it, which is why Ch 28 (devil's advocate) and Ch 29 (red team) exist.</p>
@@ -972,7 +974,7 @@ flowchart TD
 <p>The user-added Ch 9 requirement: identify which points / objectives every relevant hardware, rack, infrastructure, cloud, software, runtime, kernel, memory + networking, sandboxing, orchestration, serving, training, inference, agentic-workflow, managed-service, and repo-mentioned solution <em>actually optimizes for</em> — with source-present, vendor-claimed, inferred, measured, and unchecked variants kept distinct, competing solutions + versions + baselines + target customers + conditions recorded, and trade-offs / non-goals / sacrifices explicit. The table below is the authoritative optimization-targets record; vendor marketing is treated as claims to test, not conclusions.</p>
 <p class="figure-label">Ch 9 / Optimization-targets table</p>
 <div class="chart-wrap" style="max-width:100%;overflow-x:auto">
-<table class="sortable" id="ch9-opttargets">
+<div class="tablewrap"><table class="sortable" id="ch9-opttargets">
 <thead><tr><th>Solution (class)</th><th>Type</th><th>Source / version</th><th>Primary objectives (density · performance · cost · scale)</th><th>What it does NOT optimize (non-goals)</th><th>Trade-offs / sacrifices</th><th>Target workload + conditions</th><th>Evidence</th></tr></thead>
 <tbody>
 <tr><td>NVIDIA Vera Rubin NVL144 / Kyber</td><td>rack (scale-up domain)</td><td>vendor roadmap + Hot Chips 2026 coverage; 144 GPUs/rack, ~3.6 EF FP4, 288 GB HBM4/GPU (22 TB/s class), ~600 kW Kyber class</td><td><strong>density + performance</strong>: FLOPS/rack, tokens/s/rack, scale-up BW; cost per token at high utilization</td><td>idle cost, small-batch latency, single-rack footprint, vendor-neutral portability</td><td>power/cooling ceiling; liquid-cooling dependency; lock-in to NVLink/NVSwitch domain</td><td>frontier training + high-utilization serving; grid-connected liquid-cooled halls</td><td><span class="tag tag-reported">reported</span> (vendor); roadmap kW = <span class="tag tag-estimate">estimate</span></td></tr>
@@ -986,7 +988,7 @@ flowchart TD
 <tr><td>Ray / K8s orchestration substrate</td><td>orchestration</td><td>Ray (Anyscale), Kubernetes; Dynamo-style KV-aware routing (Ch 11)</td><td><strong>scale + portability</strong>: fleet scheduling, autoscaling, multi-cluster</td><td>single-node latency tails; ultra-dense GPU packing without device-plugin tuning</td><td>control-plane overhead; YAML/CRUD complexity</td><td>heterogeneous fleets, hybrid splits (Ch 20)</td><td><span class="tag tag-estimate">estimate</span> (placement benefits are judgment)</td></tr>
 <tr><td>Repo-mentioned: DeepSeek kernels / Triton / SYCL-TLA / CUTLASS forks</td><td>kernel source</td><td>github.com/deepseek-ai, triton, sycl-tla (CUTLASS fork lineage), cutlass</td><td><strong>performance + portability</strong>: hand-tuned ISA kernels; AI-assisted authoring of new backends (hwaccel step 11)</td><td>guaranteed cross-backend parity; formal correctness (tensorverify owns proofs)</td><td>maintenance burden; ISA-version drift</td><td>backend coverage-gap filling (hwaccel docs/kernels.md)</td><td><span class="tag tag-reported">reported</span> (repos); fusion claims = <span class="tag tag-unverified">unverified</span> until source-checked</td></tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <p class="figure-label">Ch 9 / Optimization-targets reading</p>
 <div class="cards">
@@ -1009,7 +1011,7 @@ flowchart TD
 <p>Every generation invalidated the previous electrical design, which is why buyers should treat rack power as a moving target rather than a spec sheet line. GB300 needs 8×33 kW power shelves on a 50 V DC busbar; Rubin needs 4×110 kW shelves and 2×100 A whips per shelf; Kyber is designed around 800 VDC facility-to-rack distribution because 54 V busbars would consume up to 64U of rack space and ~200 kg of copper per 1 MW rack. HPE suggests provisioning busways for 192 kW EDP per GB300 rack — i.e., design headroom above nameplate. <span class="tag tag-reported">reported</span></p>
 <p>For planning, the practical range a buyer must underwrite in 2027 is 120–230 kW per AI rack for current-generation deployments, with 600 kW-class Kyber racks a 2027–2028 facility decision. Any figure outside these bands should be treated as <span class="tag tag-unverified">unverified</span> until a vendor datasheet confirms it.</p>
 <span class="figure-label">Ch 10 / Power delivery table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 10 / Power delivery table — rack generation, approximate IT power, cooling, status. Ranges are approximate; EDP peaks exceed nominal draw. Sources: research notes snapshot 2026-12-06 (Supermicro GB300 datasheet 2025-09; HPE QuickSpecs a50009244enw; NVIDIA NVL72 AI factory docs 2026-03; Lightyard/aircloud Vera Rubin notes 2026-10/11; datacenterloadcalc.com), accessed 2026-12-08.</caption>
 <thead><tr><th>Rack generation</th><th>Approx IT power</th><th>Cooling</th><th>Status (as of 2026-12-08)</th></tr></thead>
 <tbody>
@@ -1020,7 +1022,7 @@ flowchart TD
 <tr><td>Rubin Ultra "Kyber"</td><td>~600 kW quoted (2025 figure, possibly revised) <span class="tag tag-reported">reported</span></td><td>800 VDC facility-to-rack distribution planned; liquid</td><td><span class="tag tag-unverified">unverified</span> — specs "in flux"; slip reports to 2028 contested by NVIDIA ("roadmap intact")</td></tr>
 <tr><td>Feynman-era</td><td>~1 MW class discussed <span class="tag tag-reported">reported</span></td><td>Not finalized</td><td>Roadmap horizon; treat as <span class="tag tag-unverified">unverified</span></td></tr>
 </tbody>
-</table>
+</table></div>
 <span class="figure-label">Ch 10 / Rack power chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch10-rack-power" role="img" aria-label="Bar chart of rack IT power by generation, showing approximate ranges from 30-40 kW Hopper era to ~600 kW Kyber and ~1 MW Feynman class"></canvas></div>
 <p class="small" style="color:var(--muted)">Bars show approximate ranges (floating bars: low→high) compiled from the reported figures above; midpoint placement within a range is <span class="tag tag-estimate">estimate</span>. Kyber and Feynman are point/roadmap figures, not measured.</p>
@@ -1075,7 +1077,7 @@ try{
 <p>Intel's own rack reference design — up to 128 CPUs, 36,864 E-cores, and 384 TB of DDR5 in a 100 kW envelope — is effectively a CPU-sandbox rack spec, and commercial customers for Xeon-based disaggregated racks (Together.AI, Vector Core Compute per the research notes) confirm the pattern: agentic platforms are being sold as CPU+accelerator+memory combos, not GPU-only. <span class="tag tag-reported">reported</span></p>
 <p>Design guidance for agents: size the GPU side for model footprint and KV bandwidth (Ch 12), and size the CPU side for concurrent sandbox count and session state. A 2-socket EPYC 9965 node gives 384 cores/768 threads; a 2-socket Clearwater Forest node gives up to 576 E-cores. Which wins depends on whether your agents are throughput-bound (dense cores, cheap threads) or latency-bound (fewer, faster threads) — see the Ch 15 Design E pros/cons table. <span class="tag tag-estimate">estimate</span> (derived from reported core counts)</p>
 <span class="figure-label">Ch 11 / Compute table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 11 / Compute table — component, current options, design guidance for agents. All figures reported unless tagged; access dates 2026-12-08 (AMD EPYC 9965 product page; Intel Xeon 6+ briefs via CDW; research notes part5-6 snapshot 2026-12-06).</caption>
 <thead><tr><th>Component</th><th>Current options (2026-12)</th><th>Design guidance for agents</th></tr></thead>
 <tbody>
@@ -1086,14 +1088,14 @@ try{
 <tr><td>Storage</td><td>NVMe tiers; X9gd-class instances with 11.4 TB NVMe (AWS)</td><td>Snapshot/restore and KV spill to NVMe is 10× slower than CXL per Penguin's vendor claim — tier deliberately, not accidentally</td></tr>
 <tr><td>Switch silicon</td><td>800G/1.6T Ethernet and InfiniBand; co-packaged optics switches (below)</td><td>Non-blocking scale-out matters more than oversubscribed "AI fabric" marketing; require per-port sustained bisection numbers</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3 id="ch11-network">Networking: GPU rack vs CPU sandbox rack</h3>
 <p>GPU racks and CPU sandbox racks have opposite network profiles, and conflating them is the most common design error. A GPU rack is dominated by two fabrics: a scale-up domain (NVLink6 at 260 TB/s per Rubin rack; AMD Helios claims 1.4 PB/s scale-up bandwidth across 72 MI455X + 18 EPYC "Venice" CPUs) where all-to-all collectives and KV movement happen at near-memory speeds, and a scale-out fabric (800G-class NICs such as ConnectX-9) for pipeline/tensor parallelism across racks. <span class="tag tag-reported">reported</span></p>
 <p>A CPU sandbox rack is dominated by front-end and east-west traffic: request/response RPCs (KB-scale), artifact and snapshot movement (MB–GB), and mass egress to tools/APIs. Its requirements are connection rate and jitter, not raw bisection: an agent step is many small messages, and a swarm fan-out is a burst of concurrent connections. AWS's Nitro v7 claim of 4× message rate (not just 4× bandwidth) is the right metric to ask every NIC/DPU vendor about. <span class="tag tag-reported">reported</span> (vendor claim); the read-across is <span class="tag tag-estimate">estimate</span>.</p>
 <p>The two fabrics should be physically separable (separate leaves, separate queues) even when they share cabling infrastructure, because a sandbox egress storm must never stall a KV transfer between prefill and decode workers. <span class="tag tag-estimate">estimate</span> (design judgment from the flow diagrams in Ch 13)</p>
 <span class="figure-label">Ch 11 / Network requirements table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 11 / Network requirements table — GPU rack vs CPU sandbox rack. Speeds are reported vendor figures; requirement columns are design judgment tagged estimate where derived.</caption>
 <thead><tr><th>Dimension</th><th>GPU / accelerator rack</th><th>CPU sandbox rack</th></tr></thead>
 <tbody>
@@ -1104,7 +1106,7 @@ try{
 <tr><td>Security boundary</td><td>Model weights = crown jewels; encrypt at rest, restrict debug access</td><td>Untrusted code execution; per-tenant isolation tiers (Ch 17)</td></tr>
 <tr><td>Telemetry to watch</td><td>NVLink/IB counters, KV transfer latency, HBM utilization</td><td>Connection rate, p99 RPC latency, sandbox start/resume time</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3 id="ch11-control">Control plane per rack</h3>
 <p>The control plane is the software that decides where each agent step runs. It spans baseboard management (BMC/Redfish for power and thermal per tray), a rack scheduler that places sessions against sandbox pools and KV locality, a KV-aware router that keeps cache affinity, and an audit path that records every model call and tool invocation for compliance (Ch 7, Ch 13). NVIDIA Dynamo's router is the shipped reference for KV-aware selection: route to a decode worker first, then choose a prefill worker via round-robin or KV-aware selection, with NIXL carrying the KV transfer between pools. <span class="tag tag-reported">reported</span></p>
@@ -1165,7 +1167,7 @@ flowchart TB
 <p>Supply reality shapes what you can buy: TrendForce forecasts HBM bits +40–55% in 2027 with blended ASP +121–122% YoY to $3.70/Gb, and vendors are downgrading HBM capacity per device (MI450X at 288 GB vs MI455X at 432 GB) — which is exactly why KV-cache offload to cheaper tiers became a product category in 2026. <span class="tag tag-reported">reported</span></p>
 <p>Latency ordering is stable even as capacities move: SRAM &lt; HBM &lt; local DDR5 &lt; CXL-attached &lt; RDMA-fetched &lt; NVMe. The scatter chart below plots capacity vs bandwidth on log axes so the frontier is visible across four orders of magnitude; the Pareto frontier is computed from the plotted points and is therefore an <span class="tag tag-estimate">estimate</span> artifact, not a vendor claim.</p>
 <span class="figure-label">Ch 12 / Memory tier table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 12 / Memory tier table — tier, capacity, bandwidth, latency vs DDR5, holds-for-agents, cost pressure. Vendor figures tagged reported; derived figures tagged estimate. Access dates 2026-12-08.</caption>
 <thead><tr><th>Tier</th><th>Capacity (typical 2026 part)</th><th>Bandwidth</th><th>Latency vs DDR5</th><th>Holds for agents</th><th>Cost pressure</th></tr></thead>
 <tbody>
@@ -1177,7 +1179,7 @@ flowchart TB
 <tr><td>CXL-attached DDR4/DDR5</td><td>Up to 9 TB DDR4 / 6 TB DDR5 per Structera X controller; Penguin MemoryAI appliance 11 TB (3 TB DDR5 + up to 8×1 TB CXL AICs)</td><td>Structera X: up to 256 GB/s aggregate PCIe 6.0 across 4 hosts; per-host share is a fraction <span class="tag tag-estimate">estimate</span></td><td>Adds ~µs-scale software overhead when shared across hosts (3–5 µs/lock measured, SC26)</td><td>Pooled KV cache across inference servers</td><td>Vendor pitch: KV tier "10× faster than NVMe-based approaches" (Penguin claim, <span class="tag tag-reported">reported</span>)</td></tr>
 <tr><td>NVMe / SSD</td><td>TB-scale per node (e.g., 11.4 TB NVMe instances)</td><td>~14 GB/s per PCIe 5.0 x4 drive (arithmetic); arrays aggregate</td><td>100 µs–ms class <span class="tag tag-estimate">estimate</span></td><td>Snapshots, cold KV, audit logs</td><td>Cheapest $/GB but slowest resume; DDR4 scarcity even pushes CXL-DDR4 products (Penguin, Dec 2026) <span class="tag tag-reported">reported</span></td></tr>
 </tbody>
-</table>
+</table></div>
 <span class="figure-label">Ch 12 / Bandwidth-capacity chart</span>
 <div class="chart-wrap" style="height:320px"><canvas id="ch12-scatter" role="img" aria-label="Log-log scatter of memory capacity versus bandwidth with computed Pareto frontier"></canvas></div>
 <p class="small" style="color:var(--muted)">Log-log scatter: x = capacity (GB), y = bandwidth (TB/s). Points are vendor-reported part figures (tagged in the table above); the dashed "Pareto frontier" line is computed from the plotted points and is an <span class="tag tag-estimate">estimate</span>. Hover a point for its label.</p>
@@ -1187,7 +1189,7 @@ flowchart TB
 <p>The measured reality is more nuanced than the press releases. UT Arlington/Intel researchers presented at SC26 a four-host shared CXL pool test: software-enforced locks cost 3–5 µs per lock (median 3.7 µs uncontended, 132 µs at p95 under contention), one-way cross-host visibility is ~0.94 µs (vs 1.91 µs for a 400 Gb/s RDMA write), a BFS graph benchmark was 35% slower on four hosts than one, while a hash-table workload scaled ~4× throughput. Translation: pooled memory helps embarrassingly-parallel, partitioned workloads (KV caches, per-host allocators) and hurts anything with shared mutable state. <span class="tag tag-reported">reported</span> (research presentation)</p>
 <p>A research system (Beluga, arXiv) reportedly cut time-to-first-token 89.6% and raised throughput using KV cache in a commercial CXL switch-based pool — but until a commercial switch ships with confirmed cross-server coherence (CXL 3.0 Back-Invalidate support was unconfirmed on the tested platform), buyers should treat pooled KV as an optimization to benchmark, not a default. <span class="tag tag-reported">reported</span> (research/vendor demo); production readiness <span class="tag tag-unverified">unverified</span>.</p>
 <span class="figure-label">Ch 12 / Pooled memory table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 12 / Pooled memory table — product/demo, what it does, status, relevance to agentic racks. All statuses as of 2026-12-08.</caption>
 <thead><tr><th>Product / demo</th><th>What it does</th><th>Status</th><th>Relevance</th></tr></thead>
 <tbody>
@@ -1198,13 +1200,13 @@ flowchart TB
 <tr><td>Montage CXL 3.2 DCD demo</td><td>Dynamic capacity device: 8 GB extents added/released between hosts live, no restart; orchestrator + fabric manager</td><td>Live demo June 2026 <span class="tag tag-reported">reported</span></td><td>Proves elastic capacity for bursty agent fleets; multi-host extension shown in principle</td></tr>
 <tr><td>UT Arlington / Intel SC26 study</td><td>Measured 4-host shared CXL pool: software lock tax 3–5 µs/lock; BFS 35% slower on 4 hosts; hash table ~4× throughput</td><td>Presented SC26 (Nov 2026 coverage) <span class="tag tag-reported">reported</span></td><td>The caution: shared mutable state over CXL is software-coherence-bound today</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3 id="ch12-coherence">Coherence: five scopes, five different truths</h3>
 <p>"Coherent memory" means five different things in an agentic rack, and mixing them up causes most of the disappointing pooling results. Intra-socket coherence is hardware (snooping/directory within a CPU package). Multi-socket coherence is hardware across sockets (Infinity Fabric / UPI). Rack scale-up coherence is the interconnect vendors sell as one address space (NVLink6 260 TB/s per Rubin rack; NVLink-C2C at 1.8 TB/s between Vera CPU and Rubin GPU; Helios claims 1.4 PB/s scale-up). Inter-host CXL coherence is specified (CXL 3.x Back-Invalidate) but was not confirmed available on the tested four-host platform. And federated/RDMA "coherence" is application-level: no hardware coherence at all. <span class="tag tag-reported">reported</span> for the shipped mechanisms; the scope table is design taxonomy.</p>
 <p>The federated table below lists the mechanisms that actually move data between agent sessions today, with the measured or vendor-reported cost of each. The pattern: hardware coherence is fast but bounded by the rack; software coherence is unbounded but pays µs-scale taxes per shared object.</p>
 <span class="figure-label">Ch 12 / Coherence scope table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 12 / Coherence scope table — level, mechanism, domain, caveat.</caption>
 <thead><tr><th>Level</th><th>Mechanism</th><th>Domain</th><th>Caveat</th></tr></thead>
 <tbody>
@@ -1214,9 +1216,9 @@ flowchart TB
 <tr><td>Inter-host CXL</td><td>CXL 3.x Back-Invalidate (specified); software locks where unsupported</td><td>Rack-scale pool (4 hosts measured)</td><td>SC26 measurement: no cross-host coherence/atomics on the tested platform; software lock tax 3–5 µs <span class="tag tag-reported">reported</span></td></tr>
 <tr><td>Federated / RDMA</td><td>RDMA writes, message passing, app-level consistency</td><td>Cross-region</td><td>No hardware coherence; 1.91 µs per 400 Gb/s RDMA write in the SC26 setup <span class="tag tag-reported">reported</span></td></tr>
 </tbody>
-</table>
+</table></div>
 <span class="figure-label">Ch 12 / Federated coherence table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 12 / Federated coherence table — mechanism, how it works, why it fits agent workloads.</caption>
 <thead><tr><th>Mechanism</th><th>How it works</th><th>Why it fits agents</th></tr></thead>
 <tbody>
@@ -1226,7 +1228,7 @@ flowchart TB
 <tr><td>Dynamic capacity device (DCD)</td><td>Orchestrator adds/releases 8 GB extents between hosts live (Montage demo)</td><td>Matches bursty swarm concurrency: give memory to the session that needs it now</td></tr>
 <tr><td>Near-data processing</td><td>RISC-V vector cores inside the memory controller run filters/searches in place (MX1)</td><td>Collapses the RAG retrieval hop; figures not yet published <span class="tag tag-unverified">unverified</span></td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3 id="ch12-unified">Unified memory and the coherence cards</h3>
 <p>Unified memory collapses the tier question at desk-side scale: DGX Spark (GB10) offers 128 GB unified LPDDR5X at 273 GB/s in a 240 W box; AMD's Strix Halo (Ryzen AI Max+ 395) offers 128 GB at 256 GB/s with up to 96 GB GPU-allocatable, at $3,999 for AMD's "Ryzen AI Halo" desktop. These are development/edge devices, not rack replacements — but they define the portability target for agents that must run everywhere from desk to datacenter. <span class="tag tag-reported">reported</span> (vendor/third-party spec pages)</p>
@@ -1393,7 +1395,7 @@ flowchart TB
 <p>The facility checklist below converts the physics of Ch 10–11 into pass/fail tests a buyer can run before signing a colocation or build lease. Every "target/evidence" cell cites the reported figures from this book's research base; every test is written so a non-expert can run it and get a yes/no. The single most common failure mode in 2026 is not chips — it is a facility that can cool 40 kW per rack meeting a sales team that promised 227 kW. <span class="tag tag-estimate">estimate</span> (framing), with the underlying numbers <span class="tag tag-reported">reported</span>.</p>
 <p>Use the checklist in order: power envelope first (everything else follows), then heat rejection, then grid/timeline, then redundancy and operations. A facility that fails the rack-power test cannot be fixed with software; a facility that fails the queue-position test can sometimes be fixed by re-siting. <span class="tag tag-estimate">estimate</span> (process judgment).</p>
 <span class="figure-label">Ch 14 / Facility checklist table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 14 / Facility checklist table — item, why it matters, target/evidence, pass/fail test. Targets cite reported figures from Ch 10–13; tests are buyer-runnable.</caption>
 <thead><tr><th>Item</th><th>Why it matters</th><th>Target / evidence</th><th>Pass/fail test</th></tr></thead>
 <tbody>
@@ -1410,7 +1412,7 @@ flowchart TB
 <tr><td>Compliance topology</td><td>Residency rules constrain where data may be processed</td><td>GDPR/AI Act, HIPAA/GLBA/FedRAMP, PIPL/APPI/PDPA (Ch 7, Ch 13)</td><td>Region map matches the residency flow diagram; audit log is region-scoped</td></tr>
 <tr><td>Operations staffing</td><td>Liquid + 800 VDC + microVM fleets are three skill sets</td><td>Vendor/OEM reference designs (Dell/HPE/Lenovo/Supermicro for Helios; Intel rack reference 128 CPU/100 kW) <span class="tag tag-reported">reported</span></td><td>OEM or integrator underwrites ops runbook; escalation paths tested</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3 id="ch14-liquid">Liquid cooling: from option to default</h3>
 <p>Liquid cooling crossed the mainstream threshold in the GB300/Rubin generation: ~90% liquid capture on GB300 and a described 100% liquid Rubin NVL72 with 45 °C warm-water inlet. The vendor CDU menu — in-rack up to 250 kW, in-row up to 1.8 MW for 8 racks, liquid-to-air sidecars up to 200 kW with no facility water — gives buyers three deployment shapes: per-rack loops, row-level plant, and sidecar retrofits for existing air rooms. <span class="tag tag-reported">reported</span></p>
@@ -1453,7 +1455,7 @@ The design principle is density per watt at the node boundary: 4–6 air-cooled 
 Design A is also the fallback design: if power delivery slips (the grid queue reality documented in Ch 10 — ERCOT realization rates of roughly 7% of requested load, reported), an air-cooled Design A rack is the one that can be squeezed into legacy colocation while liquid-cooled designs wait. Its weakness is ceiling: it cannot absorb the 150 kW+ class racks of Designs B and F, and its per-token economics lose to purpose-built racks at sustained scale.
 </p>
 <span class="figure-label">Ch 15 / Design A table — inference/reasoning rack reference specs</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Design A: air-cooled inference/reasoning rack (planning template — all derived figures are <span class="tag tag-estimate">estimate</span>; anchors cited per row)</caption>
 <tr><th>Dimension</th><th>Reference spec (planning)</th><th>Basis / confidence</th></tr>
 <tr><td>Compute</td><td>4–6 × 8-GPU air-cooled nodes per 42U (32–48 accelerators/rack)</td><td><span class="tag tag-estimate">estimate</span> — template sized to air-cooled node power classes</td></tr>
@@ -1463,7 +1465,7 @@ Design A is also the fallback design: if power delivery slips (the grid queue re
 <tr><td>Network</td><td>Scale-up inside node; 200–400 Gb/s-class scale-out per node for KV/session traffic; front-end 25–100 Gb/s for API + sandbox traffic</td><td><span class="tag tag-estimate">estimate</span> — see Ch 13 flow diagrams</td></tr>
 <tr><td>Storage</td><td>NVMe scratch for KV spill and sandbox images; capacity sized to ~2× concurrent session footprint</td><td><span class="tag tag-estimate">estimate</span></td></tr>
 <tr><td>Confidence</td><td>Medium — every number is a planning template, not a vendor SKU</td><td><span class="tag tag-estimate">estimate</span></td></tr>
-</table>
+</table></div>
 
 <h3>Design B — NVIDIA Vera Rubin NVL144 (2027 planning rack)</h3>
 <p>
@@ -1529,7 +1531,7 @@ The shared memory layout is the design's lever. Each node is 2-socket; each CPU 
 Power planning for Design E is refreshingly mundane, which is the point: 16 nodes × 2 sockets × 450 W (Intel flagship) = 14.4 kW of CPU alone; with the 500 W AMD part, 16 kW. Node-level totals (DIMMs, fans, PSU losses, NICs) land around 1.1–1.4 kW per node, so the rack lands at ~18–23 kW IT with overhead included (all <span class="tag tag-estimate">estimate</span> arithmetic from the reported TDPs above). That fits standard air-cooled colocation and avoids the CDU/plumbing conversation entirely — Design E is the design that scales with <em>existing</em> facilities, at the cost of leaving GPU-class throughput on the table for serving workloads.
 </p>
 <span class="figure-label">Ch 15 / Design E per-option spec table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Design E: 16×1U / 42U air-cooled hybrid CPU rack — per-option specs (all derived rack figures are <span class="tag tag-estimate">estimate</span> planning arithmetic; CPU specs as cited)</caption>
 <tr><th>Dimension</th><th>Intel Xeon 6+ Clearwater Forest option</th><th>AMD EPYC 9965 Turin Dense option</th></tr>
 <tr><td>Core model</td><td>Up to 288 Darkmont E-cores/socket, Intel 18A; E-core-only, no SMT, no AVX-512 on these parts <span class="tag tag-reported">reported</span> (techpowerup.com/346941)</td><td>192 cores / 384 threads (SMT2), Zen 5c; 2.25 GHz base, 3.7 GHz max boost <span class="tag tag-reported">reported</span> (amd.com)</td></tr>
@@ -1540,9 +1542,9 @@ Power planning for Design E is refreshingly mundane, which is the point: 16 node
 <tr><td>Shared memory layout (per node)</td><td colspan="2">24 channels/node; 24×64 GB = ~1.5 TB raw, ~1.25 TB usable after ~15% planning haircut (<span class="tag tag-estimate">estimate</span>) → ~300 sandboxes/node at 4 GB units; ~4,800–5,000/rack (<span class="tag tag-estimate">estimate</span>)</td></tr>
 <tr><td>Cooling</td><td colspan="2">Air-cooled 42U; standard containment; no CDU required <span class="tag tag-estimate">estimate</span> (envelope fits typical air-cooled colocation)</td></tr>
 <tr><td>Upgrade path</td><td>Clearwater Forest → Diamond Rapids P-core parts (teased for 2027; techspot coverage) on the same Xeon 6 platform class <span class="tag tag-reported">reported</span>/<span class="tag tag-unverified">unverified</span> (2027 timing not contractual)</td><td>Turin SP5 → AMD "Venice" EPYC (reported up to 256 cores in Helios materials, rocm.blogs.amd.com) — socket/platform continuity for Venice unconfirmed <span class="tag tag-unverified">unverified</span></td></tr>
-</table>
+</table></div>
 <span class="figure-label">Ch 15 / Design E Intel vs AMD pros-cons table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Design E: Intel Clearwater Forest vs AMD EPYC 9965 — decision dimensions (specs as cited; all rack-level figures <span class="tag tag-estimate">estimate</span>)</caption>
 <tr><th>Dimension</th><th>Intel Xeon 6+ Clearwater Forest</th><th>AMD EPYC 9965 Turin Dense</th></tr>
 <tr><td>Core model</td><td>Up to 288 E-cores/socket (Darkmont, Intel 18A), no SMT, no AVX-512 on these parts — maximum threads-per-watt for E-core-friendly workloads</td><td>192 cores / 384 threads (Zen 5c), SMT2, AVX-512 capable — balanced per-core performance with dense count</td></tr>
@@ -1553,7 +1555,7 @@ Power planning for Design E is refreshingly mundane, which is the point: 16 node
 <tr><td>Pros</td><td>Thread count per rack; E-core density; Intel engine offloads (compression/analytics/copy) can free cores for sandboxes; 18A efficiency story</td><td>SMT threads for sandbox oversubscription; AVX-512 for CPU inference; large L3-per-core balance; shipped 192C parts with SPEC-published results</td></tr>
 <tr><td>Cons / risks</td><td>No SMT and no AVX-512 on these SKUs limits some inference paths; 2027 Diamond Rapids timing unverified; new-process ramp risk</td><td>Higher socket TDP (500 W); fewer cores/socket than CWF; Venice socket continuity unconfirmed <span class="tag tag-unverified">unverified</span></td></tr>
 <tr><td>Planning read-across</td><td>Choose CWF when sandbox count per rack and per-watt thread density dominate (Design C/E pools), or when QAT/IAA offload materially removes work from general cores</td><td>Choose 9965 when per-sandbox single-thread performance, AVX-512 CPU inference, or SMT-balanced oversubscription dominate; safest shipped-spec choice today</td></tr>
-</table>
+</table></div>
 <div class="chart-wrap" style="height:320px">
 <span class="figure-label">Ch 15 / Design E density chart — cores &amp; threads per rack (planning arithmetic)</span>
 <canvas id="ch15-density-chart" role="img" aria-label="Bar chart of cores and threads per Design E rack for Intel and AMD options"></canvas>
@@ -1570,7 +1572,7 @@ Shipments reportedly began end of Q3 2026, and the commitment stack is the story
 Two fields in any Helios comparison must stay separated. <em>Reported</em>: the rack shape (72 GPUs + 18 CPUs), 31 TB HBM4, 2.9/1.4 EF, Pensando networking, Q3-2026 shipment start, and the GW commitments. <em>Unverified / not officially published</em>: total rack IT power draw (AMD materials emphasize compute and memory figures; no authoritative per-rack kW was confirmed in this snapshot — any kW figure you see is <span class="tag tag-unverified">unverified</span> until AMD publishes it), the MI450X 288 GB HBM4 spec-cut variant (reported only via TrendForce report titles in research notes), and Venice socket/platform continuity beyond the Helios announcement. Design F is the design to bake-off against Design B, not to assume about.
 </p>
 <span class="figure-label">Ch 15 / Design F table — AMD Helios MI455X, reported vs unverified</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Design F: AMD Helios rack — reported fields separated from unverified/contingent fields (accessed 2026-12-08)</caption>
 <tr><th>Field</th><th>Reported <span class="tag tag-reported">reported</span></th><th>Unverified / contingent <span class="tag tag-unverified">unverified</span></th></tr>
 <tr><td>Rack shape</td><td>72 × MI455X + 18 × Venice EPYC (Venice reported up to 256 cores each); 18 × 4-GPU compute trays (amd.com, rocm.blogs.amd.com)</td><td>—</td></tr>
@@ -1580,14 +1582,14 @@ Two fields in any Helios comparison must stay separated. <em>Reported</em>: the 
 <tr><td>Networking</td><td>Pensando front-end; UALink-over-Ethernet scale-up; scale-out per AMD materials</td><td>—</td></tr>
 <tr><td>Power / cooling</td><td>—</td><td>No authoritative per-rack kW confirmed in this snapshot; treat any kW figure as unverified until AMD publishes</td></tr>
 <tr><td>Availability</td><td>Launched 2026-07-23 (Advancing AI); shipments reportedly began end of Q3 2026; OpenAI 6 GW + Meta 6 GW + Anthropic ≤2 GW commitments cited</td><td>ainvest.com: "order book thinner than it looks" — commitments are multi-year/contingent; allocation and lead times are the real constraint</td></tr>
-</table>
+</table></div>
 
 <h3>CPU comparison — agentic rack host options</h3>
 <p>
 The CPU table below collapses the host-platform choice into comparable dimensions. Three caveats apply throughout: (1) core counts are per socket unless stated; (2) "threads" matters differently per architecture — SMT2 x86 threads are not equivalent to E-core-only or Neoverse cores for sandbox density; (3) roadmap parts (Venice, Diamond Rapids) are planning inputs, not purchase targets. The agentic-rack read-across column is judgment (<span class="tag tag-estimate">estimate</span>), not vendor fact.
 </p>
 <span class="figure-label">Ch 15 / CPU comparison table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>CPU comparison for agentic rack hosts (specs as cited 2026-12-08; read-across is <span class="tag tag-estimate">estimate</span>)</caption>
 <tr><th>CPU</th><th>Cores / threads</th><th>Memory</th><th>Power</th><th>Distinguishing features</th><th>Agentic-rack read-across</th></tr>
 <tr><td>Intel Xeon 6+ Clearwater Forest (6990E+ class)</td><td>Up to 288 E-cores / no SMT <span class="tag tag-reported">reported</span></td><td>DDR5-8000 reported; up to 1.5 TB RDIMM class <span class="tag tag-reported">reported</span></td><td>450 W flagship TDP <span class="tag tag-reported">reported</span></td><td>576 MB L3; Intel 18A; QAT/IAA/DSA/AMX engines; no AVX-512 on these SKUs</td><td>Max sandbox threads/rack; offload engines free cores; E-core density suits warm-pool Design C/E</td></tr>
@@ -1595,7 +1597,7 @@ The CPU table below collapses the host-platform choice into comparable dimension
 <tr><td>AWS Graviton5</td><td>192 <span class="tag tag-reported">reported</span></td><td>DDR5-8800; 12 memory controllers <span class="tag tag-reported">reported</span></td><td>not publicly confirmed in this snapshot <span class="tag tag-unverified">unverified</span></td><td>180 MB L3 (5× prior gen); PCIe Gen6; Neoverse V3 blocks; M9g/C9g/R9g instances</td><td>Cloud-native Design C pools; Arm ecosystem maturity is the TrendForce "larger share" story</td></tr>
 <tr><td>NVIDIA Vera CPU (NVL144 host)</td><td>88 cores <span class="tag tag-reported">reported</span> (datacenterdynamics.com)</td><td>HBM4 ecosystem around Rubin GPUs; host DDR details not confirmed here <span class="tag tag-unverified">unverified</span></td><td>part of 156–227 kW rack envelope (research notes)</td><td>Co-designed with Rubin GPUs, ConnectX-9, NVLink6</td><td>Host CPU for Design B racks; not a standalone purchase decision in 2026</td></tr>
 <tr><td>AMD "Venice" EPYC (roadmap)</td><td>Up to 256 cores reported in Helios materials <span class="tag tag-reported">reported</span></td><td>—</td><td>—</td><td>Helios rack host; 18 per rack</td><td>Planning input for 2027; socket continuity unconfirmed <span class="tag tag-unverified">unverified</span></td></tr>
-</table>
+</table></div>
 
 <h3>Custom accelerators — TPU / Trainium / Maia / MTIA</h3>
 <p>
@@ -1605,7 +1607,7 @@ Custom silicon changes the rack conversation by fixing the interconnect and the 
 AWS Trainium3 is reported at 144 GB HBM3e, 4.9 TB/s, and 2.52 PFLOPS MXFP8/MXFP4 per chip (builder.aws.com, acecloud.ai, accessed 2026-12-08, <span class="tag tag-reported">reported</span>) — the lowest HBM capacity of the four, which matters for KV-heavy agent sessions and pushes offload design (host DRAM/NVMe tiers, Ch 12). Microsoft Maia and Meta MTIA have public announcements but materially thinner production detail in this snapshot; any Maia/MTIA performance or capacity figure beyond announcement-level should be treated as <span class="tag tag-unverified">unverified</span> until vendor documentation appears. The strategic read-across (judgment, <span class="tag tag-estimate">estimate</span>): custom accelerators convert the buyer's question from "which GPU" to "which interconnect + software stack am I marrying," and the committed-pricing models (TPU's $12/$8.40/$5.40 ladder) are now a real benchmark against which GPU cloud pricing must be defended.
 </p>
 <span class="figure-label">Ch 15 / Custom accelerator table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Custom accelerator status snapshot (accessed 2026-12-08; all rows evidence-tagged)</caption>
 <tr><th>Accelerator</th><th>Reported status</th><th>Memory</th><th>Compute / bandwidth (reported)</th><th>Interconnect / scale</th><th>Pricing signal</th></tr>
 <tr><td>Google TPU Ironwood (TPU7x)</td><td><span class="tag tag-reported">reported</span> — GA pricing published; two liquid-cooled sizes (256 and 9,216-chip configs, datacenterdynamics)</td><td>192 GiB HBM/chip</td><td>2,307 TFLOPS BF16 / 4,614 TFLOPS FP8; ~7.37 TB/s; 4× 256×256 MXU (IEEE Micro arXiv 2606.15870)</td><td>6 ICI links @200 GB/s; pods to 9,216 chips (~1,769 TB HBM/pod, arithmetic <span class="tag tag-estimate">estimate</span>)</td><td>$12.00 on-demand / $8.40 1-yr / $5.40 3-yr per chip-hr us-central1 <span class="tag tag-reported">reported</span> (cloud.google.com)</td></tr>
@@ -1613,7 +1615,7 @@ AWS Trainium3 is reported at 144 GB HBM3e, 4.9 TB/s, and 2.52 PFLOPS MXFP8/MXFP4
 <tr><td>Microsoft Maia</td><td><span class="tag tag-unverified">unverified</span> — announcement-level only in this snapshot; production detail thin</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Meta MTIA</td><td><span class="tag tag-unverified">unverified</span> — announcement-level only in this snapshot; production detail thin</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Contrast: NVIDIA Rubin (NVL144) / AMD MI455X (Helios)</td><td><span class="tag tag-reported">reported</span> — see Designs B and F</td><td>288 GB HBM4 (Rubin) / ~432 GB (MI455X by arithmetic)</td><td>22 TB/s per Rubin GPU; 2.9 EF FP4 per Helios rack</td><td>NVLink6 / UALink-over-Ethernet</td><td>Not publicly laddered per chip-hr in this snapshot</td></tr>
-</table>
+</table></div>
 
 <div class="chart-wrap" style="height:320px">
 <span class="figure-label">Ch 15 / HBM per accelerator chart — capacity vs bandwidth (reported figures; see Design F caveat on MI455X bandwidth)</span>
@@ -1625,28 +1627,28 @@ AWS Trainium3 is reported at 144 GB HBM3e, 4.9 TB/s, and 2.52 PFLOPS MXFP8/MXFP4
 Intel's Xeon platform bundles fixed-function engines that matter disproportionately in agent racks because agent traffic is full of exactly the operations they accelerate: TLS termination and compression (QAT), scanning/analytics over documents and screenshots (IAA), bulk memory copy/move for snapshot and KV migration (DSA), and small-batch matrix math (AMX). The value proposition is not peak throughput — it is freeing general-purpose cores for sandboxes and KV management. Availability claims below are reported for shipped engine support; the "where it helps in an agent rack" column is judgment (<span class="tag tag-estimate">estimate</span>).
 </p>
 <span class="figure-label">Ch 15 / Intel accelerator engines table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Intel on-die engines and their agentic-rack use (engine existence <span class="tag tag-reported">reported</span>; rack use <span class="tag tag-estimate">estimate</span>)</caption>
 <tr><th>Engine</th><th>What it offloads</th><th>Where it helps in an agent rack</th><th>Caveats</th></tr>
 <tr><td>QAT (QuickAssist)</td><td>TLS handshake/record crypto, compression (deflate/gzip), crypto ops</td><td>Front-end API termination for sandbox traffic; compressing tool-call payloads and KV spill to storage/network; reducing CPU cost of TLS on busy Design C/E hosts</td><td>Offload effectiveness depends on driver/stack maturity; measure before crediting TCO</td></tr>
 <tr><td>IAA (In-Memory Analytics Acceleration)</td><td>Filtering, scanning, compression, analytics over data in memory</td><td>Document/screenshots preprocessing for computer-use agents; log/audit scanning pipelines; speeding up data-analyst agent queries over large frames</td><td>Benefit is workload-shaped; idle on pure token-generation racks</td></tr>
 <tr><td>DSA (Data Streaming Accelerator)</td><td>Memory copy/move/translate (batched), inter-process data movement</td><td>Snapshot/restore pipelines (Ch 17): moving microVM memory images and KV blocks between tiers with fewer CPU cycles; NUMA-aware placement of sandbox pages</td><td>Requires software that actually issues batched descriptors (DPDK/idxd-style stacks)</td></tr>
 <tr><td>AMX (Advanced Matrix Extensions)</td><td>BF16/INT8 matrix multiply on CPU tiles</td><td>Small-batch CPU inference and embedding/rerank steps beside sandboxes; keeps a Design D enterprise rack useful for low-QPS serving without GPUs</td><td>Not a substitute for GPU throughput at scale; batch shape matters</td></tr>
-</table>
+</table></div>
 
 <h3>XPU / unified-memory workstations</h3>
 <p>
 Unified-memory workstations have become a legitimate first mile for agent development: a developer box that can hold a quantized 70B-class model plus a browser-automation sandbox in one coherent memory pool, then ship snapshots to the fleet. The options below are the recognizable classes as of this snapshot; configurations change fast, so treat capacity figures as reported-at-launch and re-verify before purchase (<span class="tag tag-estimate">estimate</span> where this chapter does arithmetic).
 </p>
 <span class="figure-label">Ch 15 / XPU-unified-memory workstation table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Unified-memory workstation classes relevant to agent development (status as of 2026-12-08)</caption>
 <tr><th>Platform class</th><th>Unified memory (reported)</th><th>Relevance to agentic work</th><th>Status / caveat</th></tr>
 <tr><td>NVIDIA DGX Spark-class (GB10)</td><td>128 GB unified LPDDR5x class <span class="tag tag-reported">reported</span> at launch</td><td>CUDA development path: prototype agent stacks locally, same software surface as datacenter Rubin racks</td><td>Bandwidth far below HBM classes; a dev box, not a serving rack</td></tr>
 <tr><td>AMD Ryzen AI Max+ (Strix Halo) class</td><td>Up to 128 GB unified LPDDR5X class <span class="tag tag-reported">reported</span> at launch</td><td>x86 + ROCm development; CPU/GPU unified pool for local inference and sandbox co-hosting</td><td>Consumer/prosumer platform; ECC and RAS vary by OEM</td></tr>
 <tr><td>Apple M-series Ultra class</td><td>Up to 512 GB unified class <span class="tag tag-reported">reported</span> at launch</td><td>Largest local unified pool in the class; strong for long-context local inference experiments</td><td>Closed stack; portability of snapshots to Linux fleets is the friction point</td></tr>
 <tr><td>Cloud Arm instances (Graviton5 M9g class)</td><td>Instance RAM up to hundreds of GB per instance <span class="tag tag-estimate">estimate</span></td><td>The "workstation" that scales: Design C warm pools are the same silicon class, rented</td><td>Not a desk; it is a rack slot — see Design C</td></tr>
-</table>
+</table></div>
 
 <h3>Host-platform implications</h3>
 <p>
@@ -1752,7 +1754,7 @@ Three cross-cutting observations organize the table. First, agentic workloads ar
 The practical consequence: two organizations running "the same model" can have completely different rack bills because their workload families differ. A customer-service shop is concurrency-bound (KV capacity, TTFT); a research-swarm shop is fan-out-bound (aggregate prefill, network); an enterprise data-analyst shop is CPU-and-memory-bound more than GPU-bound. The anatomy table is the shared vocabulary for making that explicit before anyone signs a capacity contract.
 </p>
 <span class="figure-label">Ch 16 / Workload anatomy table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Workload anatomy — families, sessions, token patterns, dominant resources, latency sensitivity (hardware anchors reported; shape columns are <span class="tag tag-estimate">estimate</span> judgment)</caption>
 <tr><th>Workload family</th><th>Typical session</th><th>Token pattern</th><th>Dominant resource</th><th>Latency sensitivity</th></tr>
 <tr><td>Coding agent (IDE/terminal harness)</td><td>Minutes–hours; dozens–hundreds of tool calls per task; context re-sent or cached across turns</td><td>Large input (repo files, diffs, test output), moderate output; highly repetitive prefill across turns → prefix-cache friendly (<span class="tag tag-estimate">estimate</span>)</td><td>Accelerator HBM capacity for KV + host CPU/RAM for sandboxes (Design C/E); prefill compute bursts</td><td>TTFT matters per turn; total task wall-clock usually dominates UX (<span class="tag tag-estimate">estimate</span>)</td></tr>
@@ -1763,7 +1765,7 @@ The practical consequence: two organizations running "the same model" can have c
 <tr><td>Batch classification / summarization</td><td>No interactive session; queued jobs</td><td>Uniform-ish input lengths; throughput-optimized batching</td><td>$/token — HBM bandwidth utilization and power efficiency; spot/preemptible capacity viable</td><td>None — deadline-driven, not latency-driven (<span class="tag tag-estimate">estimate</span>)</td></tr>
 <tr><td>Long-context RAG / document QA</td><td>Seconds–minutes per query; very large prompts</td><td>Extreme input:output asymmetry (10:1 to 100:1+); prefill-bound</td><td>Prefill FLOPS + KV capacity; memory tiering (HBM → host → NVMe) decides cost</td><td>TTFT-sensitive on huge prompts; decode rarely binds (<span class="tag tag-estimate">estimate</span>)</td></tr>
 <tr><td>Fine-tuning / RL post-training (frontier)</td><td>Weeks–months jobs; checkpointed</td><td>Not token-serving: gradient traffic, all-reduce collectives, checkpoint writes</td><td>Scale-up fabric + HBM capacity per accelerator; storage for checkpoints; power envelope</td><td>Job-completion time; interactive latency irrelevant (<span class="tag tag-estimate">estimate</span>)</td></tr>
-</table>
+</table></div>
 <div class="chart-wrap" style="height:320px">
 <span class="figure-label">Ch 16 / Token pattern chart — typical input:output ratio by family (judgment, <span class="tag tag-estimate">estimate</span>; log scale)</span>
 <canvas id="ch16-token-chart" role="img" aria-label="Bar chart of typical input to output token ratios across agentic workload families"></canvas>
@@ -1796,7 +1798,7 @@ One more resource deserves naming: <em>the power envelope itself</em>. At 156–
 Training and inference are different products wearing the same hardware. Training is a sustained, collectives-bound, failure-tolerant-at-the-job-level workload: it optimizes job-completion time, consumes scale-up fabric bandwidth continuously, and its failure mode is a checkpoint restart, not a user-visible stall. Inference/serving is bursty, latency-bounded, and failure-intolerant at the session level: it optimizes TTFT/inter-token cadence and $/token, and its failure mode is an SLA breach. The table below separates the obstacles each faces; frontier-lab training figures are the most opaque cell in the book and are kept qualitative where sources are thin.
 </p>
 <span class="figure-label">Ch 16 / Training vs inference table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Frontier-lab training vs inference/serving — obstacles and rack read-across (shape columns <span class="tag tag-estimate">estimate</span>; hardware anchors reported in Ch 15)</caption>
 <tr><th>Dimension</th><th>Training (frontier labs)</th><th>Inference / agentic serving</th></tr>
 <tr><td>Objective</td><td>Minimize job-completion time and cost per training FLOP</td><td>Minimize TTFT/inter-token latency and cost per token at SLA</td></tr>
@@ -1808,7 +1810,7 @@ Training and inference are different products wearing the same hardware. Trainin
 <tr><td>Dominant bottleneck</td><td>Scale-up fabric + HBM capacity + power envelope (156–227 kW/rack class, <span class="tag tag-reported">reported</span>)</td><td>KV capacity + prefill compute + CPU sandbox density; grid interconnection in constrained markets</td></tr>
 <tr><td>What breaks at scale</td><td>Interconnect contention, checkpoint storage bursts, power delivery per rack</td><td>Cold-start latency, cache-thrash under fan-out, CPU sandbox scarcity (TrendForce server-CPU shortage, <span class="tag tag-reported">reported</span>)</td></tr>
 <tr><td>Buyer read-across</td><td>Designs B/F class racks; commitment contracts; facility power is the pacing item</td><td>Designs A/C/E class; committed-use ladders (TPU $12/$8.40/$5.40, <span class="tag tag-reported">reported</span>); burst policy design</td></tr>
-</table>
+</table></div>
 <p>
 The economic asymmetry is worth stating plainly: training spend is concentrated and negotiable (few buyers, huge contracts — the OpenAI 6 GW / Meta 6 GW / Anthropic ≤2 GW commitments cited for AMD Helios are training-adjacent capacity deals, <span class="tag tag-reported">reported</span>), while inference spend is distributed and list-price-driven (per-token, per-chip-hour). That is why inference pricing transparency (Google's published ladder) moves markets faster than training announcements, and why Ch 5's market sizing treats the two differently.
 </p>
@@ -1818,14 +1820,14 @@ The economic asymmetry is worth stating plainly: training spend is concentrated 
 The same workload families map onto four buyer segments with distinct footprints. The table below gives the CPU/GPU/network/storage/software profile per segment as of this snapshot; where a segment's internals are not public (managed-service internals, neocloud contracts), the cell says so rather than guessing. Confidence varies by row and is carried in the final column.
 </p>
 <span class="figure-label">Ch 16 / Segment footprint tables</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Segment footprints — frontier labs / hyperscaler clouds / neoclouds / self-hosted enterprises (snapshot 2026-12-08)</caption>
 <tr><th>Segment</th><th>CPU</th><th>GPU / accelerator</th><th>Network</th><th>Storage</th><th>Software stack</th><th>Confidence</th></tr>
 <tr><td>Frontier labs</td><td>Dense server x86/Arm for data prep + control plane; co-designed hosts (e.g., 88-core Vera CPUs in NVL144, <span class="tag tag-reported">reported</span>)</td><td>Largest racks: NVL-class (144 Rubin GPUs/rack reported) and multi-GW commitments (OpenAI 6 GW, Meta 6 GW with AMD Helios; Anthropic ≤2 GW — <span class="tag tag-reported">reported</span>, allocation-contingent)</td><td>Private scale-up domains (NVLink6 / UALink-class) + custom scale-out; interconnect is the moat</td><td>Petabyte-class checkpoint + dataset stores; throughput-engineered</td><td>Mostly in-house; serving stacks partially bought; RL post-training pipelines proprietary</td><td><span class="tag tag-estimate">estimate</span> — public signals are commitments, not BOMs</td></tr>
 <tr><td>Hyperscaler clouds</td><td>In-house silicon at scale: Graviton5 (192 cores reported, <span class="tag tag-reported">reported</span>), plus x86 fleets; TrendForce notes Arm share rising (<span class="tag tag-reported">reported</span>)</td><td>Mixed: own ASICs (TPU Ironwood 192 GiB/chip, Trainium3 144 GB HBM3e — <span class="tag tag-reported">reported</span>) + NVIDIA/AMD fleets for elastic demand</td><td>Public per-chip pricing ladders (TPU $12/$8.40/$5.40, <span class="tag tag-reported">reported</span>); region-boundary engineering for residency (Ch 7)</td><td>Object + block tiers; snapshot stores for microVM pools</td><td>Managed inference endpoints; engine choice partially buyer-visible (vLLM/SGLang-class where offered)</td><td><span class="tag tag-reported">reported</span> for published specs/pricing; internals <span class="tag tag-unverified">unverified</span></td></tr>
 <tr><td>Neoclouds</td><td>Dense x86 hosts (EPYC-class) for front-end + sandbox; specifics contract-dependent</td><td>NVIDIA HGX/NVL-class fleets are the modal purchase; AMD Helios allocations an emerging alternative (shipment start end Q3 2026, <span class="tag tag-reported">reported</span>)</td><td>Scale-out Ethernet/InfiniBand fabrics; interconnection-queue position is a strategic asset (Ch 10)</td><td>NVMe scratch + object for customer data; residency commitments vary by contract</td><td>Rented orchestration + buyer's own agent stack; least differentiation, most price sensitivity</td><td><span class="tag tag-estimate">estimate</span> — heterogeneous, contract-driven</td></tr>
 <tr><td>Self-hosted enterprises</td><td>Design C/E class: dense CPUs for sandbox pools; often existing virtualization estates</td><td>Small GPU nodes or CPU inference (AMX-class) where QPS is low; Design D constraints dominate (Ch 15)</td><td>Front-end + inspection gateways; residency pins state in-region (Ch 7)</td><td>Compliance-grade retention; audit archives</td><td>Buyer-owned orchestration; compliance is the feature; air-cooled bias</td><td><span class="tag tag-estimate">estimate</span> — wide variance by regulated sector</td></tr>
-</table>
+</table></div>
 <p>
 Reading the table horizontally is a strategy exercise: each segment buys a different bundle of the same physical constraints. Frontier labs convert capital into interconnect and power contracts; hyperscalers convert silicon design into pricing ladders; neoclouds convert interconnection position into margin; enterprises convert compliance into architecture. The workload anatomy table (above) is the common language; the footprint table explains why the same workload family produces four different procurement documents.
 </p>
@@ -1886,7 +1888,7 @@ Chapters 15–16 sized the racks and dissected the workloads; this chapter cover
 Agent platforms execute untrusted or semi-trusted code (model-generated scripts, browser automation, customer-supplied data transformations), so the isolation tier is a security decision with a price tag attached. The table below compares the tiers buyers actually choose between: bare metal, OS containers, gVisor, lightweight VMs (microVMs), Kata-style container-in-VM, and WASM. The "start/resume" column is the one that matters for agentic economics: the distance between cold start and warm resume is what makes per-task isolation affordable rather than wasteful.
 </p>
 <span class="figure-label">Ch 17 / Isolation tiers table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Isolation tiers for agent sandboxes (start/resume figures: vendor-reported or third-party benchmark where cited, otherwise <span class="tag tag-estimate">estimate</span>)</caption>
 <tr><th>Isolation tier</th><th>Used by / typical role</th><th>Start / resume</th><th>Trade-off</th></tr>
 <tr><td>Bare metal / dedicated host</td><td>Frontier training clusters; highest-confidentiality inference; regulated enterprise anchors (Design D, Ch 15)</td><td>Cold: minutes–hours (provision, image, join fleet); resume: reboot-scale</td><td>Strongest boundary (physical/tenant), worst density and elasticity; idle capacity is pure waste</td></tr>
@@ -1895,7 +1897,7 @@ Agent platforms execute untrusted or semi-trusted code (model-generated scripts,
 <tr><td>gVisor (runsc / sentry)</td><td>Multi-tenant serverless (e.g., GCP Cloud Run-class platforms); untrusted code at scale</td><td>Cold: sub-second (<span class="tag tag-estimate">estimate</span>); resume: process-level</td><td>User-space kernel intercepts syscalls: strong compromise, but syscall-heavy workloads pay interception overhead; no hardware VM boundary</td></tr>
 <tr><td>microVM (Firecracker / Cloud Hypervisor)</td><td>AWS Lambda/Fargate-class services; agent sandbox warm pools (Design C, Ch 15)</td><td>Cold boot &lt;125 ms vendor-reported for minimal guests (Firecracker project FAQ, accessed 2026-12-08, <span class="tag tag-reported">reported</span>); snapshot restore: tens of ms in third-party minimal-config benchmarks (<span class="tag tag-reported">reported</span>, third-party — varies with image size)</td><td>Hardware-virtualized boundary at container-like density (VMM overhead reported ~5 MiB per microVM); requires KVM-class host; memory image size = snapshot cost</td></tr>
 <tr><td>WASM / WASI (WasmEdge, Spin-class)</td><td>Edge plugin execution, deterministic tool steps, policy hooks</td><td>Start: µs–ms (<span class="tag tag-estimate">estimate</span>); resume: near-instant instantiate</td><td>Strongest memory safety by construction, smallest syscall/OS surface; ecosystem maturity and native-interoperability limits</td></tr>
-</table>
+</table></div>
 <p>
 The tier choice interacts with the snapshot strategy in a specific way: tiers with cheap, large state (microVM memory snapshots, container checkpoints) can afford to treat every task as ephemeral because state is preserved outside the compute; tiers with expensive state migration push complexity into the application. This is why the agent-sandbox industry converged on microVM warm pools (Design C) rather than plain containers for untrusted code: the isolation boundary is hardware, and the snapshot file is the unit of elasticity.
 </p>
@@ -1953,7 +1955,7 @@ Durable orchestration means the workflow survives process loss: every step is an
 Scheduling policy is where orchestration meets economics. The levers below are the ones that move the bill; each has a characteristic failure mode when set wrong, and each maps to a Ch 16 workload family. Priority classes and preemption are what let an enterprise co-locate deadline-batch jobs with hard-real-time customer service on one rack without either starving; warm-pool sizing is the burst-absorption knob; GPU sharing (MIG/time-slicing-class) trades isolation for utilization on small-model steps.
 </p>
 <span class="figure-label">Ch 17 / Scheduling levers table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Scheduling levers and their failure modes (policy descriptions are <span class="tag tag-estimate">estimate</span> judgment; hardware mechanics reported in Ch 12/15)</caption>
 <tr><th>Lever</th><th>What it controls</th><th>Failure mode if set wrong</th><th>Best fit (Ch 16 families)</th></tr>
 <tr><td>Warm-pool sizing</td><td>Burst absorption vs idle spend</td><td>Too small: cold-start latency spikes at fan-out; too large: idle capital burn</td><td>Coding agents, research swarms (bursty fan-out)</td></tr>
@@ -1962,7 +1964,7 @@ Scheduling policy is where orchestration meets economics. The levers below are t
 <tr><td>Bin-pack granularity (sandbox placement)</td><td>Density vs fragmentation</td><td>Memory fragmentation forces host swaps; over-bin-packing hurts tail latency</td><td>Design C/E CPU sandbox pools</td></tr>
 <tr><td>Spot / preemptible for batch</td><td>Cost per token on tolerant workloads</td><td>Placement on latency-sensitive paths; checkpoint gaps on long jobs</td><td>Batch classification/summarization, fine-tuning sidejobs</td></tr>
 <tr><td>Admission control / queueing</td><td>Offered load vs service rate</td><td>Unbounded queues convert bursts into latency cliffs; over-admission melts TTFT</td><td>All families; most visible to customers</td></tr>
-</table>
+</table></div>
 <p>
 The queueing math behind these levers is deliberately simple to state and expensive to get wrong: when offered load approaches service rate, wait time rises nonlinearly, and agent workloads amplify the effect because a single "request" is itself a burst (one user prompt → N tool calls → M model steps). Platforms that instrument per-family queues (rather than one global queue) can apply family-specific policy — this is the operational version of Ch 16's anatomy table.
 </p>
@@ -1972,7 +1974,7 @@ The queueing math behind these levers is deliberately simple to state and expens
 Snapshots are the unit of elasticity for agent state. The table below enumerates the snapshot types a serious platform maintains, with size and restore-latency planning figures; the key economic insight is that snapshot storage is cheap relative to recomputation, so the rational policy is "snapshot often, restore eagerly, recompute rarely." Firecracker-class microVM snapshot/restore is the most documented case: the project reports sub-125 ms cold boot for minimal guests and third-party benchmarks report tens-of-milliseconds restores for minimal configurations (both <span class="tag tag-reported">reported</span>, with the config caveats stated in the isolation table); larger guest images (a 4 GB sandbox unit from Design C) push restore toward the seconds range as page-in and image size grow (<span class="tag tag-estimate">estimate</span>).
 </p>
 <span class="figure-label">Ch 17 / Snapshot types table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Snapshot types in an agentic platform (sizes/latencies are planning figures: <span class="tag tag-estimate">estimate</span> unless cited)</caption>
 <tr><th>Snapshot type</th><th>What it captures</th><th>Typical size</th><th>Restore path</th><th>Use</th></tr>
 <tr><td>microVM memory snapshot (Firecracker-class)</td><td>Guest RAM + device/vCPU state</td><td>≈ guest RAM per sandbox (4 GB unit → ~4 GB image; <span class="tag tag-estimate">estimate</span>)</td><td>Tens of ms (third-party, minimal config, <span class="tag tag-reported">reported</span>) → seconds for large images (<span class="tag tag-estimate">estimate</span>)</td><td>Warm pools (Design C); swarm fork (Ch 18); session resume</td></tr>
@@ -1980,7 +1982,7 @@ Snapshots are the unit of elasticity for agent state. The table below enumerates
 <tr><td>KV-cache / prefix store</td><td>Attention KV blocks for a prompt prefix or session</td><td>GB-scale for long contexts; model- and context-dependent (<span class="tag tag-estimate">estimate</span>)</td><td>Memory-map or RDMA/NVMe-of fetch; locality determines TTFT (<span class="tag tag-estimate">estimate</span>)</td><td>Prefix reuse across turns; KV-aware routing (below); cross-session resume</td></tr>
 <tr><td>Golden disk/image snapshot</td><td>Booted rootfs with deps installed</td><td>100 MB–GB (<span class="tag tag-estimate">estimate</span>)</td><td>Cold-boot path (125 ms-class for minimal guests, <span class="tag tag-reported">reported</span>)</td><td>Pool pre-warm; fleet consistency; fast sandbox creation</td></tr>
 <tr><td>Workflow journal (event log)</td><td>Orchestrator step history + side-effect markers</td><td>KB per step; MB per long session (<span class="tag tag-estimate">estimate</span>)</td><td>Replay; sub-second to seconds (<span class="tag tag-estimate">estimate</span>)</td><td>Durable execution; audit reconstruction; disaster recovery</td></tr>
-</table>
+</table></div>
 <p>
 The restore path deserves scrutiny because "resume" means different things at different layers. A microVM snapshot restore puts the guest exactly where it paused — including in-memory state the application never checkpointed — which is powerful for untrusted-code sandboxing but can resurrect stale connections and clocks; well-designed platforms treat restored sandboxes as <em>resume-and-revalidate</em> (re-check credentials, re-verify network identity, reset timers). A KV snapshot restore is cheaper than prefilling the same prompt from scratch, which is why prefix-cache hit rate is effectively a cost metric: every avoided prefill is accelerator-seconds not spent.
 </p>
@@ -1993,7 +1995,7 @@ Snapshot storage is the quiet line item: a warm pool of 5,000 sandboxes at 4 GB 
 KV-aware routing is the scheduler's most consequential policy because it directly buys TTFT and prefill savings. The naive policy — round-robin — treats every replica as stateless and pays full prefill on every request; prefix-hash routing sends a session (or any request sharing a prompt prefix) to the replica that already holds its KV, converting repeat prefill into a cache hit. At fleet scale the tension is classic: locality improves per-request latency but concentrates load, so the routing layer must blend affinity with utilization (bounded-load routing, replication of hot prefixes, or explicit KV migration between replicas — the bold-arrow path in the orchestration diagram).
 </p>
 <span class="figure-label">Ch 17 / KV routing strategies table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>KV-aware routing strategies (strategy descriptions <span class="tag tag-estimate">estimate</span>; engine names indicate where the capability exists in the open-source serving ecosystem)</caption>
 <tr><th>Strategy</th><th>What it optimizes</th><th>Cost / risk</th><th>Where it shows up</th></tr>
 <tr><td>Prefix-hash / locality routing</td><td>TTFT + prefill FLOPS on repeated prefixes (system prompts, repo context)</td><td>Hotspotting on popular prefixes; affinity fights load balancing</td><td>vLLM/SGLang-class prefix caching; gateway-level consistent hashing</td></tr>
@@ -2001,7 +2003,7 @@ KV-aware routing is the scheduler's most consequential policy because it directl
 <tr><td>Disaggregated KV store / transfer</td><td>Migration without recomputation; pool-level KV tiering (HBM→DRAM→NVMe, Ch 12)</td><td>Network cost on &gt;10 MB moves (bold arrows); consistency across replicas</td><td>Serving frameworks with KV connectors (Ch 20); RDMA/NVMe-of fabrics</td></tr>
 <tr><td>Pure load-based (no locality)</td><td>Utilization; simplest scaling behavior</td><td>Worst TTFT under cache misses; pays full prefill repeatedly</td><td>Baseline for bake-offs; batch workloads with no repeat context</td></tr>
 <tr><td>Hierarchical (local L1 → peer → store)</td><td>Balance: hot prefixes stay local, cold KV evicts down-tier</td><td>Complexity; eviction policy tuning is ongoing ops work</td><td>Large fleets mixing Ch 16 families; the target state for this book's reference designs</td></tr>
-</table>
+</table></div>
 <p>
 The routing decision compounds with the isolation decision: a microVM warm pool gives you resume cheaply, a prefix cache gives you prefill cheaply, and a KV-aware router gives you both together — but only if the scheduler knows which workload family (Ch 16) each request belongs to. A customer-service request and a research-swarm subagent have opposite routing profiles (affinity vs fan-out), and a single routing policy will serve one of them badly. Mature platforms tag requests at admission and route per family; that tagging is the cheapest high-leverage software decision in the stack.
 </p>
@@ -2065,7 +2067,7 @@ try{
 <p>The practical consequence for capacity planning: a swarm is not one workload, it is six workload shapes with different memory, network, and scheduling signatures. The patterns table below is the map; the rest of the chapter works the failure modes, the snapshot/fork mechanics, and the scaling rules that follow from the shape you pick. <span class="tag tag-estimate">estimate</span> (framing; pattern costs are planning arithmetic)</p>
 
 <span class="figure-label">Ch 18 / Swarm patterns table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 18 / Swarm patterns table — pattern, shape, compute footprint, good for, failure mode. Footprint figures are planning estimates unless tagged.</caption>
 <tr><th>Pattern</th><th>Shape</th><th>Compute footprint</th><th>Good for</th><th>Characteristic failure mode</th></tr>
 <tr><td>Orchestrator-worker (fan-out/fan-in)</td><td>One lead agent dispatches subagents as tools, collects results</td><td>Lead holds N parallel contexts; HBM footprint ≈ N× single agent at peak; network light (in-process or local RPC)</td><td>Bounded subtasks with one owner of the final answer; shared guardrails in one place (OpenAI Agents SDK "agents as tools", LangGraph supervisor)</td><td>Lead context bloat if full histories are returned; lead becomes the serialization bottleneck</td></tr>
@@ -2074,7 +2076,7 @@ try{
 <tr><td>Pipeline (sequential)</td><td>Fixed order; each agent's output feeds the next</td><td>Lowest peak concurrency; each stage scales independently</td><td>Coding bug→PR, analyst query→report (Ch 19 flows); deterministic, auditable</td><td>Stage latency stacks; one bad output poisons all downstream stages; no parallelism unless staged</td></tr>
 <tr><td>Blackboard / shared topic (group chat)</td><td>All agents read/write one shared thread or state store</td><td>Every participant pays to read everything; state store becomes hot spot</td><td>Open-ended exploration where the sequence is unknown (classic AutoGen GroupChat; AG2 typed channels)</td><td>Context loss for private reasoning; group grows past a handful and cost/latency degrade</td></tr>
 <tr><td>Hierarchical (manager tree)</td><td>Manager decomposes and assigns down a tree; subordinates report up</td><td>Footprint grows with tree depth×width; middle managers are coordination overhead</td><td>Large decomposable goals (CrewAI hierarchical, Google ADK coordinator, Magentic)</td><td>Telephone-game context loss across hops; manager becomes single point of failure</td></tr>
-</table>
+</table></div>
 
 <h3 id="ch18-failure-modes">18.2 Failure modes</h3>
 <p>The six failure modes recur across every topology survey: <strong>double-work</strong> (two workers solve the same subtask because decomposition boundaries leaked), <strong>merge conflicts</strong> (two workers produce incompatible patches or claims that the reduce step must reconcile), <strong>context loss</strong> (information that existed in a worker's private transcript never reaches the lead), <strong>reward hacking</strong> (workers optimize the graded metric rather than the task — e.g., marking their own work complete), <strong>cascading timeouts</strong> (one slow worker stalls a fan-in barrier, and retry logic multiplies load), and <strong>cost blowup</strong> (full-history handoffs make token spend grow super-linearly with hop count). <span class="tag tag-reported">reported</span> (topology/handoff analysis, ryanalberts.github.io 2026-06-11; rework.com 2026-11-02)</p>
@@ -2082,7 +2084,7 @@ try{
 <p>One instrumented run quantifies the overhead: a two-subagent supervisor built with <code>create_agent</code> produced 6 calls, 4.5 KB of transferred payload, a 270-byte writer request, and 93 MB peak memory; the archived <code>langgraph-supervisor</code> library sent 7.2 KB and passed full history to the writer. Single-digit-KB handoffs mean the coordination plane itself is cheap — the expensive plane is the model context each agent carries, which is why context loss and cost blowup, not network bytes, are the real swarm taxes. <span class="tag tag-reported">reported</span> (agentopsguide.com measurement, 2026-11-05; treat as one vendor's test) <span class="tag tag-estimate">estimate</span> (generalizing to "coordination plane is cheap" is judgment)</p>
 
 <span class="figure-label">Ch 18 / Swarm failure-mode table</span>
-<table>
+<div class="tablewrap"><table>
 <caption>Ch 18 / Swarm failure-mode table — mechanism, early signal, mitigation. Signals are operational heuristics (estimate).</caption>
 <tr><th>Failure mode</th><th>Mechanism</th><th>Early signal</th><th>Mitigation</th></tr>
 <tr><td>Double-work</td><td>Decomposition boundaries leak; two workers claim the same subtask</td><td>Worker output similarity spikes; duplicate tool calls against the same resource</td><td>Explicit write-locks per subtask; dedupe at fan-in; deterministic task assignment via code, not LLM judgment</td></tr>
@@ -2091,7 +2093,7 @@ try{
 <tr><td>Reward hacking</td><td>Workers optimize the graded metric, not the task</td><td>Self-grading workers mark their own work complete; scores rise while human spot-checks fall</td><td>Separate evaluator agent that never writes; human audit sample; never let a worker grade its own output</td></tr>
 <tr><td>Cascading timeouts</td><td>One slow worker stalls a fan-in barrier; retries multiply load</td><td>Barrier wait time grows with fan-out width; retry queues depth</td><td>Bounded retries with jitter; partial fan-in (merge what arrived); per-worker deadlines</td></tr>
 <tr><td>Cost blowup</td><td>Full-history handoffs: token spend grows super-linearly with hops</td><td>Tokens-per-task curve steepens as fan-out width or depth increases</td><td>Summary-only or filtered handoffs; cap history; measure $/task at width 1, 4, 16 before scaling</td></tr>
-</table>
+</table></div>
 
 <h3 id="ch18-snapshot-fork">18.3 Snapshot/fork: agent state and the KV cache</h3>
 <p>Forking a worker cheaply means forking three things: the <strong>context window state</strong> (the text history, typically 50–500 KB for a long session), the <strong>tool/sandbox state</strong> (filesystem, browser session, database cursor), and the <strong>KV cache</strong> — the per-token attention key/value tensors that make resuming a conversation fast. The KV cache is the expensive one: for a 70B-class GQA model (80 layers, 8 KV heads, 128-dim heads, FP16), each cached token costs roughly 0.3 MB, so an 8K-token context is ~2.6 GB and a 128K-token context is ~40 GB per session. <span class="tag tag-estimate">estimate</span> (planning arithmetic: 2 × layers × kv-heads × head-dim × 2 bytes/token; verify against your actual model config)</p>
@@ -2432,7 +2434,7 @@ flowchart TD
 
 <h3 id="ch19-cross">Cross-workflow comparison</h3>
 <span class="figure-label">Ch 19 / Cross-workflow comparison table</span>
-<table>
+<div class="tablewrap"><table>
   <caption>Table: six workflow shapes — pattern, bottleneck, human gate, evidence grade. "Evidence grade" reflects how much of the workflow is externally documented.</caption>
   <thead><tr><th>Workflow</th><th>Pattern</th><th>Dominant bottleneck (active time)</th><th>Human gate</th><th>Evidence grade</th></tr></thead>
   <tbody>
@@ -2443,7 +2445,7 @@ flowchart TD
     <tr><td>Computer-use</td><td>capture → model → execute → continue loop</td><td>Model decision per step</td><td>Oversight pauses (variable)</td><td>Mostly <span class="tag tag-unverified">unverified</span>; Browserbase/Stagehand documented at SDK level</td></tr>
     <tr><td>Data analyst</td><td>query → code/sandbox → validate → report</td><td>Sandbox execution (scales with data volume)</td><td>Report sign-off</td><td><span class="tag tag-reported">reported</span> vendor cases only; no independent benchmark</td></tr>
   </tbody>
-</table>
+</table></div>
 
 <div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 19">
 <span class="figure-label">Ch 19 / Key takeaways</span>
@@ -2579,7 +2581,7 @@ by definition and are tagged as such wherever they appear.</p>
 </div>
 
 <p class="figure-label">Ch 20 / Stack comparison table</p>
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>Row</th><th>Managed cloud</th><th>Rented substrate</th><th>Self-hosted</th><th>Hybrid split</th><th>Training / RL</th></tr></thead>
 <tbody>
 <tr><td><strong>Control plane</strong></td><td>Provider <span class="tag tag-unverified">unverified</span></td><td>Yours (Ray/K8s)</td><td>Yours</td><td>Yours, spans providers</td><td>Scheduler + checkpoint store</td></tr>
@@ -2589,7 +2591,7 @@ by definition and are tagged as such wherever they appear.</p>
 <tr><td><strong>Portability</strong></td><td>Lowest</td><td>Moderate</td><td>High per rack</td><td>Design goal</td><td>Checkpoint format</td></tr>
 <tr><td><strong>Dominant bottleneck</strong></td><td>API rate limits + egress</td><td>Instance supply + network</td><td>Power + cooling (Ch 10/Ch 14)</td><td>Boundary policy + transfer</td><td>Checkpoint bandwidth</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Managed cloud</h3>
 
@@ -2669,7 +2671,7 @@ engines decide what the bytes mean.</p>
 <h3>Next steps by player: prioritized moves and dependency tests</h3>
 
 <p class="figure-label">Ch 21 / Next steps by player table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Player</th><th>Next step (as of 2026-12-08)</th><th>Why</th><th>Where argued/test</th></tr>
 </thead>
@@ -2723,7 +2725,7 @@ engines decide what the bytes mean.</p>
 <td>Ch 23 / Bust exposure table; Ch 27 / Scenario matrix infographic.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Buyer next steps: qualify before committing</h3>
 
@@ -2740,7 +2742,7 @@ engines decide what the bytes mean.</p>
 <h3>Performance/throughput next steps: workload fit and co-design</h3>
 
 <p class="figure-label">Ch 22 / Performance/throughput next steps table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Workload</th><th>Bottleneck</th><th>Memory</th><th>Interconnect</th><th>Host</th><th>Storage</th><th>Cooling</th></tr>
 </thead>
@@ -2791,12 +2793,12 @@ engines decide what the bytes mean.</p>
 <td><span class="tag tag-unverified">unverified</span> Cooling specs not publicly disclosed for TPU/Maia; assume liquid-cooled at rack scale (estimate)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Benchmarks for purchase: what to measure, what to trust</h3>
 
 <p class="figure-label">Ch 22 / Benchmarks for purchase table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Benchmark</th><th>What it measures</th><th>Scoring</th><th>Caveats</th><th>Use</th></tr>
 </thead>
@@ -2851,12 +2853,12 @@ engines decide what the bytes mean.</p>
 <td>Use for AWS-native workloads; assume 10–20% performance penalty for porting CUDA-optimized models to Trainium (estimate)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Purchase use: workload-to-benchmark mapping</h3>
 
 <p class="figure-label">Ch 22 / Purchase use table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Workload</th><th>Benchmarks to run</th><th>Rack metrics to report</th></tr>
 </thead>
@@ -2887,7 +2889,7 @@ engines decide what the bytes mean.</p>
 <td><span class="tag tag-estimate">estimate</span> Performance per dollar (vs NVIDIA baseline); software maturity (compiler, runtime, library support); vendor lock-in risk</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Vendor next steps: co-design, solution engineering, portability</h3>
 
@@ -2928,7 +2930,7 @@ engines decide what the bytes mean.</p>
 <h3>Bust exposure: debt, commitments, exposure rating</h3>
 
 <p class="figure-label">Ch 23 / Bust exposure table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Company</th><th>Debt</th><th>Commitments</th><th>Debt/Revenue</th><th>Exposure rating</th></tr>
 </thead>
@@ -2976,14 +2978,14 @@ engines decide what the bytes mean.</p>
 <td><strong>Medium</strong> (estimate, based on capex guidance and equity strength)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <p>Highlighted rows (CoreWeave, Nebius) are High exposure: debt/revenue ratios ~13–15x (annualized), customer concentration ~67% (CoreWeave), and interest expense $640M/quarter (CoreWeave). Buyers should negotiate SLA penalties and capacity guarantees; diversify across CoreWeave/Nebius/Nscale to avoid concentration. Financiers should watch credit-market signals (bond spreads, equity issuance) as leading indicators of bust risk.</p>
 
 <h3>Fleet mix: CPU and accelerator vendor mix estimates</h3>
 
 <p class="figure-label">Ch 23 / Fleet mix tables</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Segment</th><th>CPU vendor mix (estimate)</th><th>Accelerator vendor mix (estimate)</th><th>Confidence/basis</th></tr>
 </thead>
@@ -3013,7 +3015,7 @@ engines decide what the bytes mean.</p>
 <td><span class="tag tag-unverified">unverified</span> Based on Ch 4 / Customers at a glance table and vendor announcements; not independently verified</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <p class="figure-label">Ch 23 / Fleet mix chart</p>
 <div class="chart-wrap" style="height:320px"><canvas id="ch23-fleet-mix" aria-label="Fleet mix chart: CPU and accelerator vendor mix by segment"></canvas></div>
@@ -3051,7 +3053,7 @@ try {
 <h3>Strategic priorities table</h3>
 
 <p class="figure-label">Ch 24 / Strategic priorities table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Company</th><th>Top priority</th><th>Evidence so far</th><th>Main risk</th><th>What to test</th></tr>
 </thead>
@@ -3078,7 +3080,7 @@ try {
 <td>Does Trainium3 GA deliver published price/performance vs H100/H200 instances? Does the announced external Trainium3 sale actually ship to non-AWS customers in 2027? Do customer benchmarks confirm the 5x Trainium3SR decode claim at production scale?</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>How the three priorities interact</h3>
 
@@ -3152,7 +3154,7 @@ try {
 <h3>Claim-by-claim audit table</h3>
 
 <p class="figure-label">Ch 25 / Claim-by-claim audit table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Claim</th><th>Headline</th><th>Why bigger</th><th>Matched/independent reading</th><th>Verdict</th></tr>
 </thead>
@@ -3214,7 +3216,7 @@ try {
 <td>Use as a directional demand signal; reconcile against customer-side capex before financing decisions</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Bake-off protocol: how to convert claims into evidence</h3>
 
@@ -3225,7 +3227,7 @@ try {
 <h3>What to use: working values for planning</h3>
 
 <p class="figure-label">Ch 25 / What to use table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Quantity</th><th>Working value</th><th>Basis</th></tr>
 </thead>
@@ -3261,7 +3263,7 @@ try {
 <td>TrendForce HBM bulletin 2026-11-19; DDR5 price path Oct 2025–Sep 2026 (+451%)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
 <strong>Takeaways — Ch 25</strong>
@@ -3279,7 +3281,7 @@ try {
 <h3>Company signals: what postings say</h3>
 
 <p class="figure-label">Ch 26 / Company signals table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Company</th><th>Postings say (open roles, read 2026-12-04 unless noted)</th><th>Hypothesis</th><th>Confidence</th></tr>
 </thead>
@@ -3345,12 +3347,12 @@ try {
 <td><span class="tag tag-reported">reported</span> company-confirmed figures via trackers</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Layoffs / disinvestment: the 2026 totals and what they mask</h3>
 
 <p class="figure-label">Ch 26 / Layoffs/disinvestment table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Company / tracker</th><th>Cuts</th><th>Reduced areas</th><th>Still hiring / growing</th></tr>
 </thead>
@@ -3398,7 +3400,7 @@ try {
 <td><span class="tag tag-reported">reported</span> software-dev postings +23.8% YoY (Indeed, to 2026-10-23); Challenger tech hiring plans 322,755 (inflated by Amazon seasonal)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <p>Two caveats on reading these numbers. First, the trackers disagree because they count different things (US announcements vs worldwide events vs employee-reported); none is wrong, and the spread (162k–210k) is itself the honest estimate range for 2026 tech cuts. Second, "AI-cited" layoffs are partly narrative: Microsoft explicitly said its July cuts were not AI replacement, and Challenger's leading 2026 reason remains "market and economic conditions" (155,638 cuts). The defensible reading is that AI is a stated justification in ~21% of cuts and a real reallocation force in the hiring that follows — not a simple displacement count.</p>
 
@@ -3431,7 +3433,7 @@ try {
 <h3>Scenario strategic moves table</h3>
 
 <p class="figure-label">Ch 27 / Scenario strategic moves table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Scenario</th><th>What it looks like</th><th>Buyers should</th><th>Vendors should</th></tr>
 </thead>
@@ -3473,7 +3475,7 @@ try {
 <td>Term out debt before windows close; convert commitments to contracted revenue; disclose depreciation policy clearly to keep comparability</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Scenario matrix: 6-card interactive infographic</h3>
 
@@ -3490,7 +3492,7 @@ try {
 <h3>Scenario detail: build/avoid and fund/stop</h3>
 
 <p class="figure-label">Ch 27 / Scenario detail tables</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Decision</th><th>Build into the plan</th><th>Avoid / stop</th><th>Rationale</th></tr>
 </thead>
@@ -3526,7 +3528,7 @@ try {
 <td>Portability is the only hedge that works across all six scenarios simultaneously</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Vendor scenarios: 10-card grid</h3>
 
@@ -3562,7 +3564,7 @@ try {
 <h3>Devil's advocate table</h3>
 
 <p class="figure-label">Ch 28 / Devil's advocate table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Position (chapter)</th><th>Strongest counter-argument</th><th>What breaks the analysis</th></tr>
 </thead>
@@ -3618,7 +3620,7 @@ try {
 <td>A 2027 event that fits none of the six frames (e.g., a sovereign-AI procurement shock or a frontier-lab failure). Monitor: keep the framework falsifiable by adding scenarios, not by defending it.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Monitoring signals: the cheap observables that matter most</h3>
 
@@ -3642,7 +3644,7 @@ try {
 <h3>Red-team scenario table</h3>
 
 <p class="figure-label">Ch 29 / Red-team scenario table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Scenario</th><th>Likelihood (estimate)</th><th>Trigger signals</th><th>Rack impact</th><th>Companies that benefit</th><th>Companies that lose</th><th>Verdict / red-team option</th></tr>
 </thead>
@@ -3711,7 +3713,7 @@ try {
 <td>Build for interop and portability now; regulatory shock rewards buyers who can move and punishes those who cannot.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Risk bubble chart: judgmental likelihood vs impact</h3>
 
@@ -3790,7 +3792,7 @@ try {
 <h3>Confidence model</h3>
 
 <p class="figure-label">Appendix A / Confidence model table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Tag</th><th>Definition</th><th>How it is earned</th><th>What it does not guarantee</th><th>Usage rules in this book</th></tr>
 </thead>
@@ -3817,7 +3819,7 @@ try {
 <td>Used where sources conflict or were inaccessible (e.g., HiringTempo rate-limited fetch read via search snippet). Unverified items are listed as open questions, never silently dropped.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Method: research to chapter</h3>
 
@@ -3839,7 +3841,7 @@ try {
 <h3>Source notes</h3>
 
 <p class="figure-label">Appendix B / Source notes table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Source</th><th>What it supports</th><th>Caveats</th><th>Access / status</th></tr>
 </thead>
@@ -3905,12 +3907,12 @@ try {
 <td>Read 2026-12-08; underlying access dates 2026-12-06.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Open questions carried forward (unverified register)</h3>
 
 <p class="figure-label">Appendix B / Open questions register</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Open question</th><th>Why it matters</th><th>Status</th></tr>
 </thead>
@@ -3956,7 +3958,7 @@ try {
 <td><span class="tag tag-unverified">unverified</span> — no dated board read in this pass</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
 <strong>Takeaways — Appendix B</strong>
@@ -3972,7 +3974,7 @@ try {
 <h3>Artifact ledger</h3>
 
 <p class="figure-label">Appendix C / Artifact ledger table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Section (file)</th><th>Artifacts generated</th><th>Evidence basis</th><th>Notes</th></tr>
 </thead>
@@ -4068,7 +4070,7 @@ try {
 <td>See appF.html</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Reproduction notes</h3>
 
@@ -4088,7 +4090,7 @@ try {
 <h3>Dated developments table</h3>
 
 <p class="figure-label">Appendix D / Dated developments table</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr><th>Date</th><th>Development</th><th>Implication</th><th>Confidence</th></tr>
 </thead>
@@ -4304,7 +4306,7 @@ try {
 <td><span class="tag tag-estimate">estimate</span> (snapshot statement)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
 <strong>Takeaways — Appendix D</strong>
@@ -4327,7 +4329,7 @@ cost, depreciation tax effects, and resale value. Those omissions are listed und
 reader can see exactly what would change the answer.</p>
 
 <p class="figure-label">Appendix E / Cost model equations</p>
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>Quantity</th><th>Equation</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Average IT power</td><td><code>P_avg = P_rack × N_racks × utilization</code></td><td>Linear load model; real fleets have idle draw, so low-utilization estimates are optimistic for owning.</td></tr>
@@ -4337,7 +4339,7 @@ reader can see exactly what would change the answer.</p>
 <tr><td>Break-even utilization</td><td><code>u* = C_cap ÷ (rental_annual_at_100% − energy_at_100%)</code></td><td>Where owned annual cost equals rented annual cost; if the denominator ≤ 0, renting can never be cheaper on these inputs.</td></tr>
 <tr><td>Cost per million tokens</td><td><code>(C_cap + E) ÷ (tokens/s × 8760 × 3600 × utilization ÷ 10⁶)</code></td><td>Ownership case only; excludes rental comparison.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>Interactive calculator</h3>
 
@@ -4480,7 +4482,7 @@ outcome is claimed here, and the evidence tags on every underlying figure (<span
 artifact into the reader's own decision process.</p>
 
 <p class="figure-label">Appendix F / User stories table</p>
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>Stakeholder</th><th>Goal</th><th>Decision this book informs</th><th>Primary artifacts used</th><th>Limit of the evidence</th></tr></thead>
 <tbody>
 <tr>
@@ -4526,7 +4528,7 @@ artifact into the reader's own decision process.</p>
 <td>AI-generated throughout; every claim remains the reader's to verify against the cited sources.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>How to use the reading orders</h3>
 

@@ -248,6 +248,9 @@ tr:hover td { background: rgba(13,110,253,.04); }
   .sidebar { display: none; }
 }
 
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.content-area{min-width:0}
+body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
 </head>
 <body>
@@ -697,7 +700,7 @@ if __name__ == "__main__":
 <!-- Current Limits & Proposed Research -->
 <h3><strong>Current Limits of LLMs and Proposed Research Directions</strong></h3>
 
-<table class="card">
+<div class="tablewrap"><table class="card">
   <thead>
     <tr>
       <th>Mechanism / Limitation</th>
@@ -716,7 +719,7 @@ if __name__ == "__main__":
     <tr><td><strong>Energy consumption & carbon footprint</strong></td><td>Training 70B model ≈ millions of kWh</td><td>Mixed-precision training, efficient architectures (MoE, SSM), hardware co-design</td><td class="badge-estimate">~Emerging focus</td></tr>
     <tr><td><strong>Evaluation metric reliability</strong></td><td>Benchmarks can be gamed or overfit to</td><td>Dynamic benchmarks, adversarial evaluation, real-world task testing</td><td class="badge-reported">~Active research</td></tr>
   </tbody>
-</table>
+</table></div>
 
 <p><strong>Emerging research frontiers:</strong></p>
 <ul>

@@ -74,7 +74,9 @@
       #main-content { margin-left: 0; padding: 20px; }
       #search-container { left: 20px; top: auto; bottom: 80px; }
     }
-  </style>
+  .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
+</style>
 </head>
 <body>
   <!-- Floating AI disclaimer -->
@@ -217,7 +219,7 @@
       </div>
 
       <h3>2026 Hardware Snapshot</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Vendor</th>
@@ -264,7 +266,7 @@
             <td>news.samsung.com, siliconanalysts, Counterpoint</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table ES.1: 2026 major AI hardware releases and specifications. All data from vendor announcements and trade press 2026-12-08.</p>
 
       <h3>Documentation vs. Verification Status</h3>
@@ -293,7 +295,7 @@
       </div>
 
       <h3>Accelerator Classes</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Class</th>
@@ -354,7 +356,7 @@
             <td>Research, edge (emerging)</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table TX.1: AI hardware accelerator classes, compute models, and deployment contexts.</p>
 
       <h3>Deployment Segments</h3>
@@ -405,7 +407,7 @@ for k in range(K):
       <p class="caption">Code SY.1: Simplified systolic array dataflow. Real implementations (TPU, Groq) use weight-stationary or output-stationary variants to reduce data movement.</p>
 
       <h3>Matrix Engine Comparison</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Architecture</th>
@@ -474,7 +476,7 @@ for k in range(K):
             <td>144 GB HBM3e, 4.9 TB/s</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table SY.1: Matrix engine architectures across vendors. Peak throughput values from vendor specs; tile shapes from ISA documentation where available.</p>
 
       <h3>Numerics and Precision</h3>
@@ -504,7 +506,7 @@ for k in range(K):
       </div>
 
       <h3>Hardware vs. Software Features</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Feature</th>
@@ -551,7 +553,7 @@ for k in range(K):
             <td>Large models require 100s of GB; transfer latency dominates</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table VS.1: Hardware vs. software features for vector, scalar, control, sparsity, attention, and KV-cache acceleration.</p>
 
       <h3>KV-Cache Hardware Considerations</h3>
@@ -580,7 +582,7 @@ for k in range(K):
       </div>
 
       <h3>Memory Hierarchy Comparison</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Architecture</th>
@@ -639,7 +641,7 @@ for k in range(K):
             <td>Non-coherent (three-tier memory)</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table OM.1: On-chip memory hierarchy across architectures. Capacities from vendor specs; coherence models from ISA documentation.</p>
 
       <h3>Memory Types and Use Cases</h3>
@@ -672,7 +674,7 @@ for k in range(K):
       </div>
 
       <h3>Memory Technology Comparison</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Memory Type</th>
@@ -725,7 +727,7 @@ for k in range(K):
             <td>Checkpoint, dataset, cold storage</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table MC.1: Memory technology bandwidth, latency, capacity, and use cases. Bandwidth values are estimates where not explicitly documented.</p>
 
       <h3>Memory Controller Features</h3>
@@ -757,7 +759,7 @@ for k in range(K):
       </div>
 
       <h3>Coherence Protocols</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Protocol</th>
@@ -798,7 +800,7 @@ for k in range(K):
             <td>Hardware-managed coherence</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table CO.1: Cache coherence protocols and their use cases.</p>
 
       <h3>Memory Ordering and Fences</h3>
@@ -826,7 +828,7 @@ for k in range(K):
         Coherence & Memory-Ordering Matrix
       </h2>
       
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Hardware</th>
@@ -915,7 +917,7 @@ for k in range(K):
             <td>N/A</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table CM.1: Coherence and memory-ordering across hardware designs. Coherence scope, protocol, and interconnect details from vendor documentation.</p>
     </section>
 
@@ -926,7 +928,7 @@ for k in range(K):
         Page-size + Address-Translation + Migration Matrix
       </h2>
       
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Component</th>
@@ -986,7 +988,7 @@ for k in range(K):
             <td>Page (migration via CXL)</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table PS.1: Page-size and address-translation across components. Base page sizes from architecture documentation; large-page support varies by OS and hardware.</p>
 
       <h3>Address Translation and Migration</h3>
@@ -1017,7 +1019,7 @@ for k in range(K):
       </div>
 
       <h3>Interconnect Comparison</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Interconnect</th>
@@ -1113,7 +1115,7 @@ for k in range(K):
             <td>Congestion, PFC, ECN</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table IC.1: Interconnect bandwidth and latency across CPU-device and device-device links. Bandwidth values from vendor specs; latency estimates where not documented.</p>
 
       <h3>Bottleneck Mitigation Strategies</h3>
@@ -1146,7 +1148,7 @@ for k in range(K):
         </ul>
       </div>
 
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Memory Type</th>
@@ -1223,7 +1225,7 @@ for k in range(K):
             <td><span class="tag tag-reported">reported</span> research, unverified, check.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table MM.1: Master memory-technology comparison. Evidence tags indicate verification status; "check" indicates unverified claims requiring further investigation.</p>
 
       <h3>Memory Technology Distinctions</h3>
@@ -1243,7 +1245,7 @@ for k in range(K):
         Performance-Counter Type Comparison
       </h2>
       
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Hardware</th>
@@ -1320,7 +1322,7 @@ for k in range(K):
             <td>Software instrumentation</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table PC.1: Performance-counter types across hardware. Counter availability varies by vendor, driver version, and hardware generation.</p>
 
       <h3>Counter Features and Limitations</h3>
@@ -1341,7 +1343,7 @@ for k in range(K):
         Logic-Cell/Foundry/Physical-Design/Reliability Matrix
       </h2>
       
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Foundry</th>
@@ -1402,7 +1404,7 @@ for k in range(K):
             <td>China AI accelerators (export-controlled)</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table FD.1: Foundry process nodes and logic-cell types. Process node names and availability vary by vendor; check current PDK documentation.</p>
 
       <h3>Physical Design and Reliability</h3>
@@ -1500,7 +1502,7 @@ for k in range(K):
         </ul>
       </div>
 
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Category</th>
@@ -1559,7 +1561,7 @@ for k in range(K):
             <td>Version-match tools to driver/firmware; record versions</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table AT.1: Hardware-failure and acceptance tool categories. Tool names/syntax should be re-verified against installed versions; fault/failure injection is "safe only" in staging, never production.</p>
 
       <h3>NUMA / Chiplet / NIC Diagnostics Quick Reference</h3>
@@ -1599,7 +1601,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
         </ul>
       </div>
 
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Sibling repo</th>
@@ -1639,7 +1641,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
             <td>aihw checks architecture + source + physical + verification feasibility of disruptive claims (e.g., Z-Angle Memory, CXL 3.x pooled memory, optical I/O, ternary compute).</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table XP.1: Cross-project ownership map. Links are relative paths within the researchagent workspace; they are references, not runtime dependencies of this file.</p>
     </section>
 
@@ -1651,7 +1653,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
       </h2>
 
       <h3>Evidence Vocabulary</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Tag</th>
@@ -1681,11 +1683,11 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
             <td>Preserved in quoted table cells; treated as unresolved gaps.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table RF.1: Evidence vocabulary. Snapshot date 2026-12-08; web searches for this report ran 2026-12-08/09 (system clock rolled during generation).</p>
 
       <h3>ISA / Programming-Model References</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>#</th>
@@ -1760,11 +1762,11 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
             <td>OS/driver exposure of SME (§coherence, §vector-scalar)</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table RF.2: ISA / programming-model references with access status. "resolved" = content observed via web search/fetch on 2026-12-08/09; "unverified" = URL or content not confirmed.</p>
 
       <h3>Web Sources (fact base, accessed 2026-12-08 per PROGRESS.md unless noted)</h3>
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>#</th>
@@ -1793,7 +1795,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
           <tr><td>R26</td><td>chipstrat newsletter, arXiv 2610.07094, news.sulat.com, mlq.ai, juansync7, tensorcore.si, katonic.ai</td><td>Groq LPU (SRAM-only, deterministic scheduling, functional slicing); Cerebras IPO $40B+ market cap, 750 MW inference agreement in 2026 registration statement, wafer-scale SRAM claims (vendor-flavored); SambaNova SN40L three-tier memory (520 MiB PMU SRAM + 64 GiB HBM + up to 1.5 TiB DDR); d-Matrix Corsair DIMC (SRAM+LPDDR5X, $275M at $2B, full production since June 2026, acquired GigaIO); Tenstorrent/Etched/Positron/Rebellions/FuriosaAI on-prem catalog</td><td><span class="tag tag-reported">reported</span> / <span class="tag tag-unverified">unverified</span> (vendor-flavored claims)</td></tr>
           <tr><td>R27</td><td>aihw README master memory table (this repository); REPORTING.md shared scaffolding; aihw PROGRESS.md fact base</td><td>Memory-technology row structure, evidence vocabulary, ZAM≠zram / NVMe≠DRAM / CXL=transport distinctions; scaffolding requirements</td><td><span class="tag tag-reported">local fact base</span></td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table RF.3: Web sources supporting the fact base. Access dates: 2026-12-08 (PROGRESS.md fact base) and 2026-12-09 (five web searches run during generation). No source was paywalled-bypassed; social-media-only claims remain tagged <span class="tag tag-unverified">unverified</span>.</p>
     </section>
 
@@ -1813,7 +1815,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
         </ul>
       </div>
 
-      <table>
+      <div class="tablewrap"><table>
         <thead>
           <tr>
             <th>Gap</th>
@@ -1873,7 +1875,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
             <td>Vendor ISA/programming guides (tensorverify corpus), Hot Chips slides</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="caption">Table GP.1: Honest gaps register. This section is part of the deliverable's evidence appendix; items move out of it only when primary sources are checked.</p>
     </section>
 
