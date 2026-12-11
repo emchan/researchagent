@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--llama-cpp">Findings — llama-cpp</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 51 findings across 8 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 51 findings across 8 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>vulkan</code></td><td>20</td><td><code>779b413a673d</code> (2026-11-30)</td><td>vulkan: add fp8 and scaled matmul support (#29791)</td></tr><tr><td><code>opencl</code></td><td>15</td><td><code>abeb9e7bd702</code> (2026-11-30)</td><td>opencl: support scaled mm (#33240)</td></tr><tr><td><code>amx</code></td><td>4</td><td><code>37a77fb0579b</code> (2026-06-20)</td><td>ggml : optimize AMX (#24806)</td></tr><tr><td><code>webgpu</code></td><td>3</td><td><code>81a22ceb7bf3</code> (2026-11-30)</td><td>webgpu: mat-vec workgroup size by row length (#33308)</td></tr><tr><td><code>sycl</code></td><td>3</td><td><code>e89795bf78b5</code> (2026-12-01)</td><td>sycl: Add GDN Replay support (#32944)</td></tr><tr><td><code>metal</code></td><td>2</td><td><code>9fde456d34a7</code> (2026-11-30)</td><td>metal : one thread per row for soft_max and sum_rows on short rows (#33189)</td></tr><tr><td><code>rocm</code></td><td>2</td><td><code>bb5aacd61dd8</code> (2026-11-30)</td><td>ggml-cuda: Add GCN HIP sparse fattn (#30370)</td></tr><tr><td><code>cuda</code></td><td>2</td><td><code>713fee7fb05c</code> (2026-12-01)</td><td>llama : budget graph nodes for KV cache rotation (#33382)</td></tr><tr><td><strong>all</strong></td><td><strong>51</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>vulkan</code></td><td>20</td><td><code>779b413a673d</code> (2026-11-30)</td><td>vulkan: add fp8 and scaled matmul support (#29791)</td></tr><tr><td><code>opencl</code></td><td>15</td><td><code>abeb9e7bd702</code> (2026-11-30)</td><td>opencl: support scaled mm (#33240)</td></tr><tr><td><code>amx</code></td><td>4</td><td><code>37a77fb0579b</code> (2026-06-20)</td><td>ggml : optimize AMX (#24806)</td></tr><tr><td><code>webgpu</code></td><td>3</td><td><code>81a22ceb7bf3</code> (2026-11-30)</td><td>webgpu: mat-vec workgroup size by row length (#33308)</td></tr><tr><td><code>sycl</code></td><td>3</td><td><code>e89795bf78b5</code> (2026-12-01)</td><td>sycl: Add GDN Replay support (#32944)</td></tr><tr><td><code>metal</code></td><td>2</td><td><code>9fde456d34a7</code> (2026-11-30)</td><td>metal : one thread per row for soft_max and sum_rows on short rows (#33189)</td></tr><tr><td><code>rocm</code></td><td>2</td><td><code>bb5aacd61dd8</code> (2026-11-30)</td><td>ggml-cuda: Add GCN HIP sparse fattn (#30370)</td></tr><tr><td><code>cuda</code></td><td>2</td><td><code>713fee7fb05c</code> (2026-12-01)</td><td>llama : budget graph nodes for KV cache rotation (#33382)</td></tr><tr><td><strong>all</strong></td><td><strong>51</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-vulkan-add-fp8-and-scaled-matmul-support-29791">1. vulkan: add fp8 and scaled matmul support (#29791)</h3>
 <ul><li><strong>Commit:</strong> <code>779b413a673d8c05b3be7c7108bf5d5e45841f9b</code></li><li><strong>Author / Date:</strong> Ruben Ortlam (2026-11-30)</li><li><strong>File:</strong> <code>ggml/src/ggml-vulkan/ggml-vulkan-debug.cpp</code></li><li><strong>Backend:</strong> <code>vulkan</code></li><li><strong>Notes:</strong> Vulkan backend: adds FP8 and scaled-matmul support, extending low-precision inference on the Vulkan backend.</li></ul>

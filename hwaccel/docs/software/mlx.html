@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--mlx">Findings — mlx</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 15 findings across 3 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 15 findings across 3 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>metal</code></td><td>8</td><td><code>7666ea571897</code> (2026-12-06)</td><td>[Metal] Faster gated_delta_fused_nax kernel (#5074)</td></tr><tr><td><code>cpu</code></td><td>5</td><td><code>26317802e1bf</code> (2026-12-05)</td><td>[CPU] Fix float64 support in convolution (#5055)</td></tr><tr><td><code>cuda</code></td><td>2</td><td><code>2e094ae58873</code> (2026-11-27)</td><td>Zero attention weights of fully masked rows in the SDPA fallback (#4982)</td></tr><tr><td><strong>all</strong></td><td><strong>15</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>metal</code></td><td>8</td><td><code>7666ea571897</code> (2026-12-06)</td><td>[Metal] Faster gated_delta_fused_nax kernel (#5074)</td></tr><tr><td><code>cpu</code></td><td>5</td><td><code>26317802e1bf</code> (2026-12-05)</td><td>[CPU] Fix float64 support in convolution (#5055)</td></tr><tr><td><code>cuda</code></td><td>2</td><td><code>2e094ae58873</code> (2026-11-27)</td><td>Zero attention weights of fully masked rows in the SDPA fallback (#4982)</td></tr><tr><td><strong>all</strong></td><td><strong>15</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-metal-faster-gated_delta_fused_nax-kernel-5074">1. [Metal] Faster gated_delta_fused_nax kernel (#5074)</h3>
 <ul><li><strong>Commit:</strong> <code>7666ea5718970a65111a454d6d8319868af4b0ea</code></li><li><strong>Author / Date:</strong> Yutong Sun (2026-12-06)</li><li><strong>File:</strong> <code>mlx/backend/metal/kernels/gated_delta_update_nax.h</code></li><li><strong>Backend:</strong> <code>metal</code></li><li><strong>Notes:</strong> [Metal] Faster gated_delta_fused_nax kernel (#5074). Optimizes the NAX fused attention+MLA path for Metal, making the implementation byte-for-byte compatible with the CUDA baseline and significantly reducing memory pressure and launch latency on Apple Silicon.</li></ul>

@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,7 +103,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="kernel-academy">Kernel Academy</h1>
-<p>A guided tour of every kernel family in the <a href="docs/kernels.html"><code>docs/kernels.html</code></a> master table. Each section explains what the kernel computes, shows a concept diagram and a short Python reference implementation, and records why it matters, what can substitute for it, and whether it is compute- or memory-bound.</p>
+<p>A guided tour of every kernel family in the <a href="kernels.html"><code>docs/kernels.html</code></a> master table. Each section explains what the kernel computes, shows a concept diagram and a short Python reference implementation, and records why it matters, what can substitute for it, and whether it is compute- or memory-bound.</p>
 <p>The code is intentionally simple: it favours readability over performance, so it is a specification you can check against, not a production kernel. Block/FLOP counts and hardware notes are for the kernel in isolation; real models fuse several of these stages.</p>
 <p><strong>AI-generated — may have errors.</strong> This guide was produced with AI assistance. Verify formulas, reference code and hardware claims against the cited kernels, the surveyed source trees and primary vendor documentation before relying on them.</p>
 <h2 id="contents">Contents</h2>

@@ -7,6 +7,7 @@ highlighting for code, AI-generated disclaimer, model + date attribution.
 Usage: python3 helpers/make_sa_html.py [PROJECT ...]   (default: all trees)
 """
 import csv, html, json, os, re, sys
+from pathlib import Path
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SA = os.path.join(BASE, "static-analysis")
@@ -177,6 +178,30 @@ def md_to_html(text):
     if in_code: out.append("</code></pre>")
     return "\n".join(out)
 
+
+def rebase_relative_links(text, from_dir, bases):
+    """Rewrite relative href/src so they resolve from from_dir (see make_findings_html)."""
+    def repl(m):
+        url = m.group(3) if m.group(3) is not None else m.group(4)
+        if not url or url.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:", "/")):
+            return m.group(0)
+        path, sep, frag = url.partition("#")
+        if not path:
+            return m.group(0)
+        for cand_base in bases:
+            cand = Path(os.path.normpath(os.path.join(cand_base, path)))
+            if cand.exists():
+                rel = os.path.relpath(cand, from_dir)
+                if sep:
+                    rel = rel + "#" + frag
+                if rel == url:
+                    return m.group(0)
+                q = m.group(2)[0]
+                return f"{m.group(1)}={q}{rel}{q}"
+        return m.group(0)
+    return re.sub(r"(href|src)=(\"([^\"]*)\"|'([^']*)')", repl, text)
+
+
 def render_project(proj):
     d = os.path.join(SA, proj)
     def rd(name):
@@ -231,12 +256,14 @@ evidence classes kept separate: no-findings ≠ not-checked ≠ failed ≠ timed
 {('<p class="meta">summary.json: <code>' + summary_line + '</code></p>') if summary_line else ''}
 </main>
 <footer>hwaccel static-analysis per-project report · AI-generated — may contain mistakes; verify claims against source.
-Shared scaffolding: ../REPORTING.md · aggregate: <a href="../static.html">static.html</a>.</footer>
+Shared scaffolding: <a href="../../../REPORTING.md">REPORTING.md</a> · aggregate: <a href="../../static.html">static.html</a>.</footer>
 <div id="ai">⚠ AI-generated — may contain mistakes. Verify important claims against the cited sources.</div>
 <script>{JS}</script>
 </body></html>
 """
     out = os.path.join(d, "index.html")
+    _bases = [d, os.path.join(BASE, "docs"), BASE, os.path.dirname(BASE)]
+    page = rebase_relative_links(page, d, _bases)
     open(out, "w", encoding="utf-8").write(page)
     return out, len(page)
 

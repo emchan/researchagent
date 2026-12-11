@@ -73,6 +73,8 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 .dot{cursor:pointer;transition:r .1s}
 .dot:hover,.dot:focus{stroke:var(--ink);stroke-width:2}
 .rowhl td{background:color-mix(in srgb,var(--accent) 18%,transparent)!important}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
 </head>
 <body>
@@ -99,7 +101,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <p>The 2026 horizon is dominated by four forces that reinforce each other: <strong>capital concentration</strong> (hyperscaler 2026 capex guidance of roughly $700–828B combined, against a ~$1T market-value erase on capex fears), <strong>physical limits becoming the pacing item</strong> (rack power 10× in four years — 30–40 kW Hopper-era → 120–142 kW GB200/GB300 → 156–227 kW Vera Rubin → ~600 kW Rubin Ultra "Kyber" class; ERCOT's large-load queue at ~420–474 GW of requests vs ~9 GW energized), <strong>measurement infrastructure industrializing</strong> (hardened verifiers, pass^k reliability, unseen-configuration protocols, board divergence), and <strong>authority becoming the control plane</strong> (signed agent mandates, enforceable controls over prompts, account-boundary gatekeeping).</p>
 <p>What is <em>already implemented</em> versus <em>currently unfolding</em> versus <em>guessed</em> matters more than any single announcement: EU AI Act GPAI enforcement began 2026-08-02 <span class="tag t-verified">verified</span> (EC sources); HBM4 entered volume shipment (Samsung Feb 2026, 11.7→13 Gbps/pin, 3.3 TB/s per stack = 2.7× HBM3E) <span class="tag t-reported">reported</span>; agent-adoption surveys show doubling year-over-year (McKinsey: 40% of &gt;$1B-revenue orgs scaling agents, up from 27%; Gartner CIO survey: 37% deployed, up from 17%) while only ~5% of custom enterprise AI tools reach production <span class="tag t-reported">reported</span> (secondary). The findings table below carries 28 findings (27 scored + 1 speculative note) across all seven required timeframe categories, each scored for impact, industry disruption, and confidence, with what-would-change-assessment and recommended attention.</p>
 <p class="figure-label">Executive summary / Table 1 — findings by timeframe (counts)</p>
-<table class="sortable">
+<div class="tablewrap"><table class="sortable">
 <thead><tr><th>Timeframe</th><th>Findings</th><th>Highest-impact items</th></tr></thead>
 <tbody>
 <tr><td>Already implemented</td><td>3</td><td>EU AI Act GPAI enforcement; HBM4 volume shipment; CXL production tiers (Meta Vistara)</td></tr>
@@ -110,7 +112,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <tr><td>5+ years</td><td>1</td><td>grid-constrained AI siting / 800 VDC facility standardization</td></tr>
 <tr><td>15+ years</td><td>0 scored; 1 speculative note</td><td>compute-as-utility market structures (guess, low)</td></tr>
 </tbody>
-</table>
+</table></div>
 <div class="takeaways"><strong>Takeaways — executive summary</strong>
 <ul>
 <li>Impact ≠ disruption ≠ confidence: the table keeps them separate per the README rubrics; a verified finding can be low-disruption and a guess can be high-disruption.</li>
@@ -134,7 +136,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <section id="source-watchlist">
 <h2>Source watchlist</h2>
 <p class="figure-label">Source watchlist / Table 2 — organizations, repos, venues, and check status (2026-12-08)</p>
-<table class="sortable">
+<div class="tablewrap"><table class="sortable">
 <thead><tr><th>Organization / source</th><th>Primary pointers</th><th>Check status</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>OpenAI</td><td>github.com/openai; openai.com/index/browsecomp; github.com/openai/mcpfs; github.com/openai/codex-security; github.com/openai/terraform-provider-openai</td><td><span class="tag t-reported">reported</span> via aggregators for model lineup (GPT-5.4/5.5/5.6 Luna, GPT-6 Astra, GPT-6.1 Sol)</td><td>per-model release dates not primary-verified this pass</td></tr>
@@ -154,7 +156,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <tr><td>Venues: NeurIPS, ICML, CVPR, arXiv, Hot Chips 2026, ICLR 2026, OSDI/SOSP/NSDI/ASPLOS/ISCA/MICRO/HPCA, USENIX Security/CCS/S&amp;P, DAC/DATE/ISSCC/VLSI, JEDEC/PCI-SIG/CXL/UCIe/OCP</td><td>proceedings sites; arXiv listings</td><td><span class="tag t-reported">reported</span> via papers cited in this report (arXiv IDs recorded per finding)</td><td>Hot Chips 2026: AMD Helios + Intel Diamond Rapids sessions noted via secondary coverage</td></tr>
 <tr><td>Standards bodies: Linux Foundation (A2A), RISC-V, CXL Consortium, UCIe</td><td>linuxfoundation.org press; a2a-protocol.org; cxlcloud.com</td><td><span class="tag t-reported">reported</span> (A2A &gt;150 organizations, enterprise production use in first year)</td><td>governance-gap analysis arXiv 2606.31498</td></tr>
 </tbody>
-</table>
+</table></div>
 <div class="takeaways"><strong>Takeaways — watchlist</strong>
 <ul>
 <li>Check status is per-source-class: primary-checked, aggregator-reported, or n/a — never upgraded implicitly.</li>
@@ -173,7 +175,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <span id="ftable-count" style="color:var(--muted);font-size:.85rem"></span>
 </div>
 <div class="chart-wrap" style="max-width:100%;overflow-x:auto">
-<table class="sortable" id="findings">
+<div class="tablewrap"><table class="sortable" id="findings">
 <thead><tr><th>#</th><th>Finding</th><th>Timeframe</th><th>Impact 1–5 + rationale</th><th>Disruption 1–5 + rationale</th><th>Confidence</th><th>Evidence + source</th><th>Source projects / labs</th><th>What would change assessment</th><th>Recommended attention / action</th><th>Cross-project relevance</th></tr></thead>
 <tbody>
 <tr id="f01"><td>1</td><td><strong>EU AI Act GPAI enforcement live</strong> — Commission/AI Office powers + Article 50 transparency from 2026-08-02; GPAI fines to €15M/3%; transitional compliance 2027-08-02; member-state sandboxes required</td><td>Already implemented</td><td><strong>3</strong> — material compliance cost + market access rules for GPAI providers; workflow change for EU-facing labs</td><td><strong>3</strong> — category reshaping: compliance function becomes a product requirement; US labs adapt contracts</td><td><span class="tag t-verified">verified</span></td><td>digital-strategy.ec.europa.eu; ec presscorner IP_26_1714 (2026-07-31); taylorwessing.com — accessed 2026-12-08</td><td>EU Commission; all GPAI providers</td><td>Enforcement action against a major provider; fine levied; sandbox uptake</td><td><span class="tag t-na">monitor</span> compliance mapping per jurisdiction; legal review before claims</td><td>applications (compliance sections); agentic-ecosystem Ch 7</td></tr>
@@ -205,7 +207,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <tr id="f27"><td>27</td><td><strong>Grid-constrained AI siting / 800 VDC facility standardization</strong> — queue-position as scarce asset; facility electrical resets (800 VDC); cooling supply chains; PUE/TCO renegotiation</td><td>5+ years</td><td><strong>5</strong> — transformative: where compute lives is set by grid + water + permitting</td><td><strong>4</strong> — utility-industrial complex restructures; regions win/lose</td><td><span class="tag t-guess">guess</span> (structural inference from f09/f22)</td><td>ERCOT/PJM coverage via research partials; facility vendor roadmaps</td><td>Utilities, RTOs, hyperscalers, cooling vendors</td><td>Standards bodies codify 800 VDC; queue reform</td><td><span class="tag t-na">prepare</span> siting strategy; engage regulators early</td><td>agentic-ecosystem Ch 10/14; aihw (power/thermal)</td></tr>
 <tr id="f28"><td>28</td><td><strong>Compute-as-utility market structures mature</strong> — speculative long-horizon note: spot markets for agent workloads, registry-based agent discovery (f13), memory-as-service pooling (f24)</td><td>15+ years</td><td><span class="tag t-na">unknown</span> — not assessable on current evidence</td><td><span class="tag t-na">unknown</span></td><td><span class="tag t-guess">guess</span> (low confidence; included per README's speculative-findings rule)</td><td>synthesis of f13/f24/f25 trajectories</td><td>—</td><td>Any of f13/f24/f25 failing to mature</td><td><span class="tag t-na">ignore only if</span> the underlying trends stall; otherwise monitor as a bundle</td><td>all sibling projects (long-horizon context)</td></tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <div class="takeaways"><strong>Takeaways — findings table</strong>
 <ul>
@@ -287,7 +289,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <section id="winners-losers">
 <h2>Winners, losers, obsolete work, new bottlenecks</h2>
 <p class="figure-label">Analysis / Table 3 — winners / losers / obsolescence / bottlenecks</p>
-<table class="sortable">
+<div class="tablewrap"><table class="sortable">
 <thead><tr><th>Theme</th><th>Benefits</th><th>Loses / pressured</th><th>Becomes obsolete</th><th>New bottleneck</th></tr></thead>
 <tbody>
 <tr><td>Capex concentration (f08)</td><td>suppliers, neoclouds with queue position, cooling/power vendors</td><td>debt-limited challengers; over-leveraged commiters (bust exposure — agentic-ecosystem Ch 23)</td><td>single-region siting assumptions; "chips are the constraint" framing</td><td>grid interconnection; transformer/cooling supply; capital discipline</td></tr>
@@ -298,7 +300,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <tr><td>Standards race MCP+A2A (f13)</td><td>protocol owners; registry/discovery layers; integrators</td><td>proprietary silos; single-vendor agent meshes</td><td>bespoke integration glue</td><td>governance; registry consolidation; identity/permissions across agents</td></tr>
 <tr><td>China bifurcation (f12)</td><td>domestic stack vendors; sovereignty-focused buyers</td><td>export-controlled suppliers' China revenue; single-stack global vendors</td><td>one-world hardware procurement assumption</td><td>process-node maturity; HBM alternatives; software ecosystem parity</td></tr>
 </tbody>
-</table>
+</table></div>
 <div class="takeaways"><strong>Takeaways — winners/losers</strong>
 <ul>
 <li>Scarcity moves: chips → power/queue → memory supply → verification/governance. Each shift creates winners and stranded assets.</li>
@@ -311,7 +313,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <h2>Scenarios, recommendations, monitoring</h2>
 <p>Scenario work (boom/bust/custom-silicon/efficiency/supply/financing-shock) is owned by <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a> Ch 27/29 — this report contributes the trend inputs, not a second scenario matrix. No-regret moves for 2026–2028: (1) attribution records for every evaluation (model+harness+board+date+trials); (2) multi-vendor procurement posture with supply contracts for memory-constrained BOMs; (3) governance + rollback capability before scale promises; (4) facility power/queue position secured early; (5) license-tier review before commercial open-weight adoption; (6) authorized-scope-only security testing with human-owned disclosure.</p>
 <p class="figure-label">Analysis / Table 4 — monitoring signals</p>
-<table class="sortable">
+<div class="tablewrap"><table class="sortable">
 <thead><tr><th>Signal</th><th>Watch</th><th>Would confirm / falsify</th></tr></thead>
 <tbody>
 <tr><td>Capex guidance cuts</td><td>quarterly hyperscaler outlooks</td><td>confirms bust-exposure scenarios; falsifies "guidance is floor" reading</td></tr>
@@ -321,7 +323,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <tr><td>Queue reform / 800 VDC standards</td><td>RTO/ISO dockets; facility vendor roadmaps</td><td>confirms f27; falsified if queues stall without reform</td></tr>
 <tr><td>Agent rollback rates</td><td>vendor surveys; governance maturity reports</td><td>74% rollback figure is the baseline to beat or confirm</td></tr>
 </tbody>
-</table>
+</table></div>
 <div class="takeaways"><strong>Takeaways — scenarios/recommendations</strong>
 <ul>
 <li>No-regret moves are boring on purpose: attribution, contracts, governance, power, licenses, authorized testing.</li>
@@ -355,7 +357,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <section id="references">
 <h2>References + evidence appendix</h2>
 <p class="figure-label">References / Table 5 — key sources (accessed 2026-12-08 unless noted)</p>
-<table class="sortable">
+<div class="tablewrap"><table class="sortable">
 <thead><tr><th>#</th><th>Source</th><th>Supports findings</th><th>Access status</th></tr></thead>
 <tbody>
 <tr><td>1</td><td><a href="https://fortune.com/2026/10/31/big-tech-ai-capital-spending-spree">Fortune — capex fears / ~$1T erase (2026-10-31)</a>; walnutinvest.com AI capex tracker; io-fund.com; gpusmith.com; datacentres.com</td><td>f08</td><td>press/tracker</td></tr>
@@ -380,7 +382,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <tr><td>20</td><td>github.com/microsoft/BitNet; arXiv 2604.25183; 2612.09494</td><td>f26</td><td>repo/arXiv</td></tr>
 <tr><td>21</td><td>agentic-ecosystem research partials (rack power generations, ERCOT/PJM, HBM/DDR5 supply) accessed 2026-12-06</td><td>f09, f22, f27</td><td>sibling research file</td></tr>
 </tbody>
-</table>
+</table></div>
 <h3>Open questions carried forward</h3>
 <ul>
 <li>Per-model release dates: primary lab newsroom verification pending (f04, f25).</li>

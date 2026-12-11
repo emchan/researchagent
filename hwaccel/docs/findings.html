@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -1447,7 +1453,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <h2 id="674-ascend-pytorch--fixtest-adapt-hccldeterministic-ut-to-a5-log-format">674. ascend-pytorch — fix(test): adapt hcclDeterministic UT to A5 log format</h2>
 <ul><li><strong>Commit:</strong> <code>1f594ad7b649e22229c502365c6a66e935a3e505</code></li><li><strong>Author / Date:</strong> Tamaru_DFM (2026-12-03)</li><li><strong>File:</strong> <code>test/distributed/test_hccl_deterministic.py</code></li><li><strong>Backend:</strong> <code>hccl</code></li><li><strong>Notes:</strong> fix(test): adapt hcclDeterministic UT to A5 log format</li></ul>
 <h2 id="675-ascend-pytorch--npushmem-symmetric-memory增加对应文档">675. ascend-pytorch — npushmem symmetric memory增加对应文档</h2>
-<ul><li><strong>Commit:</strong> <code>0198c30dd1d65b6170f45842f303da447ac2b24b</code></li><li><strong>Author / Date:</strong> nicholas_yhr (2026-12-02)</li><li><strong>File:</strong> <a href="docs/zh/api/environment_variable/memory_management/NPU_SHMEM_SYMMETRIC_SIZE.html"><code>docs/zh/api/environment_variable/memory_management/NPU_SHMEM_SYMMETRIC_SIZE.html</code></a></li><li><strong>Backend:</strong> <code>hccl</code></li><li><strong>Notes:</strong> npushmem symmetric memory增加对应文档</li></ul>
+<ul><li><strong>Commit:</strong> <code>0198c30dd1d65b6170f45842f303da447ac2b24b</code></li><li><strong>Author / Date:</strong> nicholas_yhr (2026-12-02)</li><li><strong>File:</strong> <code>docs/zh/api/environment_variable/memory_management/NPU_SHMEM_SYMMETRIC_SIZE.md</code></li><li><strong>Backend:</strong> <code>hccl</code></li><li><strong>Notes:</strong> npushmem symmetric memory增加对应文档</li></ul>
 <h2 id="676-ascend-pytorch--test-add-torchdistributeddistributed_c10dbackendconfig-validation-cases">676. ascend-pytorch — test: add torch.distributed.distributed_c10d.BackendConfig validation cases</h2>
 <ul><li><strong>Commit:</strong> <code>8de147e5c5f39d7e916de6877f3267bcd78b9043</code></li><li><strong>Author / Date:</strong> gcw_3Gq9cIaX (2026-12-02)</li><li><strong>File:</strong> <code>test/distributed/test_c10d_backend_config.py</code></li><li><strong>Backend:</strong> <code>hccl</code></li><li><strong>Notes:</strong> test: add torch.distributed.distributed_c10d.BackendConfig validation cases</li></ul>
 <h2 id="677-ascend-pytorch--fixinductor-preserve-ascend950-layernorm-and-fix-bf16-extrema">677. ascend-pytorch — fix(inductor): preserve Ascend950 LayerNorm and fix BF16 extrema</h2>

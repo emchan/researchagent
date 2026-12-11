@@ -24,6 +24,7 @@ import os
 import re
 import sqlite3
 import tokenize
+from pathlib import Path
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(BASE, "docs")
@@ -505,10 +506,10 @@ def md_to_html(text, base=DOCS, reserved=None):
             body = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 body.append([x.strip() for x in lines[i].strip().strip("|").split("|")]); i += 1
-            out.append("<table><thead><tr>" + "".join(f"<th>{inline(x)}</th>" for x in header)
+            out.append('<div class="tablewrap"><table><thead><tr>' + "".join(f"<th>{inline(x)}</th>" for x in header)
                        + "</tr></thead><tbody>" + "".join(
                            "<tr>" + "".join(f"<td>{inline(x)}</td>" for x in row) + "</tr>" for row in body)
-                       + "</tbody></table>")
+                       + "</tbody></table></div>")
             continue
         m = re.match(r"^(#{1,6})\s+(.*)$", ln)
         if m:
@@ -587,7 +588,9 @@ def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", image, s)
     s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"<code>(docs/[A-Za-z0-9_./-]*\.md)</code>", lambda m: f'<a href="{m.group(1)[:-3]}.html"><code>{m.group(1)[:-3]}.html</code></a>', s)
+    s = re.sub(r"<code>(docs/[A-Za-z0-9_./-]*\.md)</code>",
+               lambda m: (f'<a href="{m.group(1)[:-3]}.html"><code>{m.group(1)[:-3]}.html</code></a>'
+                          if os.path.exists(os.path.join(BASE, m.group(1)[:-3] + ".html")) else m.group(0)), s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     return s
 
@@ -1112,7 +1115,7 @@ def build_exec_summary(rows, master_header, master_rows, section_a_header, secti
 
     chain_html = DRIVER_CHAIN_INFORFA
 
-    return f"""
+    exec_html = f"""
 <div class=exec>
 <h1>Executive summary <a class=perma href="#summary" title="Link to the Executive summary tab" aria-label="Permalink to the Executive summary tab">#</a></h1>
 <p class=lede>This report mines {n_projects} AI software repositories for how they support non-CUDA
@@ -1157,6 +1160,8 @@ first: kernel-family coverage, then findings and project breadth.</p>
 {swot_html}
 </div>
 """
+    exec_html = re.sub(r"<table\b.*?</table>", lambda m: '<div class="tablewrap">' + m.group(0) + "</div>", exec_html, flags=re.S)
+    return exec_html
 
 
 FIG_TOKEN_RE = re.compile(
@@ -1240,6 +1245,39 @@ def number_figures(doc):
     return FIG_TOKEN_RE.sub(repl, doc)
 
 
+def rebase_relative_links(text, from_dir):
+    """Rewrite relative href/src in a standalone mirror so links resolve from its own folder.
+
+    Rendered Markdown links are authored relative to the hwaccel/ tree (BASE), docs/, or the
+    source file's folder depending on the document; mirrors live at varying depths. Each
+    relative URL is resolved against [from_dir, BASE/docs, BASE, repo root] and rewritten to
+    the first existing target as a path relative to from_dir. Unresolvable/external/anchor
+    URLs are left untouched.
+    """
+    bases = [from_dir, os.path.join(BASE, "docs"), BASE, os.path.dirname(BASE)]
+
+    def repl(m):
+        url = m.group(3) if m.group(3) is not None else m.group(4)
+        if not url or url.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:", "/")):
+            return m.group(0)
+        path, sep, frag = url.partition("#")
+        if not path:
+            return m.group(0)
+        for cand_base in bases:
+            cand = Path(os.path.normpath(os.path.join(cand_base, path)))
+            if cand.exists():
+                rel = os.path.relpath(cand, from_dir)
+                if sep:
+                    rel = rel + "#" + frag
+                if rel == url:
+                    return m.group(0)
+                q = m.group(2)[0]
+                return f"{m.group(1)}={q}{rel}{q}"
+        return m.group(0)
+
+    return re.sub(r'(href|src)=("([^"]*)"|\'([^\']*)\')', repl, text)
+
+
 def main():
     rows, md_count = load_findings()
     png = base64.b64encode(open(os.path.join(DOCS, "infographic.png"), "rb").read()).decode()
@@ -1262,6 +1300,7 @@ def main():
     cov_html = ("<table class='cov'><thead><tr><th>project</th>"
                 + "".join(f"<th class='vert'>{b}</th>" for b in backends)
                 + "<th>total</th></tr></thead><tbody>" + "".join(cov_rows) + "</tbody></table>")
+    cov_html = '<div class="tablewrap">' + cov_html + "</div>"
 
     docs = [("kernels", "Kernel catalog", "docs/kernels.md"),
             ("collectives", "Collectives", "docs/collectives.md"),
@@ -1368,6 +1407,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -1376,6 +1417,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -1444,11 +1489,11 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
     <select id=fa><option value="">All authors</option>__AOPTS__</select>
     <button id=reset>Reset</button><span id=count></span>
   </div>
-  <table id=grid><thead><tr>
+  <div class=tablewrap><table id=grid><thead><tr>
     <th data-k="0">#</th><th data-k="1">Project</th><th data-k="2">Backend</th>
     <th data-k="3">Commit message</th><th data-k="4">File</th><th data-k="5">Commit</th>
     <th data-k="6">Author</th><th data-k="7">Date</th><th data-k="8">Notes</th>
-  </tr></thead><tbody>__ROWS__</tbody></table>
+  </tr></thead><tbody>__ROWS__</tbody></table></div>
 </section>
 <section class=panel id=infographic>
   <h1 id=infographic-heading>Infographics <a class=perma href="#infographic" title="Link to the Infographics tab" aria-label="Permalink to the Infographics tab">#</a></h1>
@@ -1661,6 +1706,7 @@ __PANELS__
         if base == "static-analysis.md":
             continue
         html_text = number_figures(md_to_html(open(mp, errors="replace").read()))
+        html_text = rebase_relative_links(html_text, os.path.dirname(mp))
         mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")
         doc_html = (
             "<!doctype html>\n<html lang=en><head><meta charset=utf-8>\n"

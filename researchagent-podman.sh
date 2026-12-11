@@ -30,7 +30,8 @@
 #   cppcheck, shellcheck, shfmt, cmake/ninja/make/gdb, python3 + pipx with
 #   ruff, bandit, mypy, semgrep, pyright, yamllint, node + npm with eslint, typescript,
 #   typescript-language-server, rustup with stable (clippy, rustfmt, rust-analyzer) and
-#   nightly + miri, git/ripgrep/jq/sqlite3/gzip, and the OpenCode V2 binary.
+#   nightly + miri, git/ripgrep/jq/sqlite3/gzip, Playwright + bundled Chromium
+#   (researchagent-check-html render/formatting checker), and the OpenCode V2 binary.
 #
 # Deliberately NOT installed (documented in hwaccel/static-analysis/*/tools.md):
 #   CUDA toolkit (nvcc) and oneAPI (icpx/dpcpp) - multi-GB, driver-dependent; see notes below.
@@ -69,6 +70,7 @@ IMAGE="${RESEARCHAGENT_IMAGE:-localhost/researchagent-dev:latest}"
 BASE_IMAGE="${RESEARCHAGENT_BASE:-ubuntu:24.04}"
 USERNS="${RESEARCHAGENT_USERNS-keep-id}"
 OPENCODE_VERSION="${RESEARCHAGENT_OPENCODE_VERSION:-}"
+PLAYWRIGHT_VERSION="${RESEARCHAGENT_PLAYWRIGHT_VERSION:-}"
 
 REBUILD=0
 BUILD_ONLY=0
@@ -104,6 +106,7 @@ Environment:
   RESEARCHAGENT_BASE      base image    (default: ubuntu:24.04)
   RESEARCHAGENT_USERNS    podman userns (default: keep-id; set empty to disable)
   RESEARCHAGENT_OPENCODE_VERSION  pin a specific OpenCode V2 version (optional)
+  RESEARCHAGENT_PLAYWRIGHT_VERSION  pin a specific Playwright version (optional)
   RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
   RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
   RESEARCHAGENT_MODEL     preferred model (default: lmstudio-nimo/qwen/qwen4-35b-a3b;
@@ -285,6 +288,24 @@ RUN mkdir -p \
       /home/dev/.local/state \
       /home/dev/.cache/opencode
 
+# Browser tooling for render/formatting checks of generated HTML: Playwright (Python) with its
+# bundled Chromium, plus the baked-in researchagent-check-html checker (COPYed from the build
+# context written by researchagent-podman.sh). Browsers live in /ms-playwright for all users.
+USER root
+ARG PLAYWRIGHT_VERSION=""
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN if [ -n "${PLAYWRIGHT_VERSION}" ]; then \
+      pip install --break-system-packages "playwright==${PLAYWRIGHT_VERSION}"; \
+    else \
+      pip install --break-system-packages playwright; \
+    fi \
+ && python3 -m playwright install --with-deps chromium
+COPY researchagent-check-html /usr/local/bin/researchagent-check-html
+RUN chmod +x /usr/local/bin/researchagent-check-html \
+ && researchagent-check-html --help >/dev/null \
+ && python3 -c "from playwright.sync_api import sync_playwright; print('playwright import OK')"
+USER dev
+
 WORKDIR /content
 CMD ["opencode"]
 CONTAINERFILE
@@ -303,6 +324,74 @@ else
     "$CTX/Containerfile"
 fi
 
+cat > "$CTX/researchagent-check-html" <<'CHECKER'
+#!/usr/bin/env python3
+"""Render-check HTML files in headless Chromium (Playwright).
+
+Usage: researchagent-check-html [--widths 375,1600] [--screenshot-dir DIR] FILE...
+Per file and viewport width: console/page errors, duplicate ids, unresolved in-page
+anchors, and horizontal overflow with the worst offending elements. Exit 1 on any failure.
+"""
+import argparse, sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+parser = argparse.ArgumentParser(description="Render-check HTML files for formatting issues.")
+parser.add_argument("files", nargs="+")
+parser.add_argument("--widths", default="375,1600")
+parser.add_argument("--screenshot-dir", default="")
+args = parser.parse_args()
+widths = [int(w) for w in args.widths.split(",") if w.strip()]
+failures = 0
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    for fp in args.files:
+        path = Path(fp).resolve()
+        errors = []
+        for w in widths:
+            page = browser.new_page(viewport={"width": w, "height": 1000})
+            page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
+            page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+            page.goto(path.as_uri())
+            page.wait_for_timeout(300)
+            res = page.evaluate("""() => {
+              const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+              const dupes = ids.filter((v, i) => ids.indexOf(v) !== i);
+              const idset = new Set(ids);
+              const badAnchors = [...document.querySelectorAll('a[href^="#"]')]
+                .map(x => x.getAttribute('href')).filter(h => h.length > 1 && !idset.has(h.slice(1)));
+              const vw = document.documentElement.clientWidth;
+              const offenders = [...document.querySelectorAll('body *')].filter(el => !el.closest('.tablewrap') && !el.closest('pre'))
+                .map(el => { const r = el.getBoundingClientRect();
+                             const cn = (el.className && el.className.baseVal !== undefined) ? '' : '.' + String(el.className).split(' ')[0];
+                             return {r, tag: el.tagName.toLowerCase() + cn}; })
+                .filter(o => o.r.right > vw + 1 && o.r.width > 0)
+                .sort((x, y) => y.r.right - x.r.right).slice(0, 5)
+                .map(o => o.tag + ' (+' + Math.round(o.r.right - vw) + 'px)');
+              return {dupes: [...new Set(dupes)], badAnchors: [...new Set(badAnchors)],
+                      overflow: document.documentElement.scrollWidth > vw + 1, offenders};
+            }""")
+            msgs = []
+            if res["dupes"]: msgs.append(f"duplicate ids: {res['dupes'][:5]}")
+            if res["badAnchors"]: msgs.append(f"unresolved anchors: {res['badAnchors'][:5]}")
+            if res["overflow"]: msgs.append(f"horizontal overflow (offenders: {res['offenders']})")
+            if args.screenshot_dir:
+                Path(args.screenshot_dir).mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(Path(args.screenshot_dir) / f"{path.stem}-{w}.png"), full_page=True)
+            page.close()
+            if msgs:
+                failures += 1
+                print(f"FAIL {fp} @{w}px: " + "; ".join(msgs))
+        for e in errors:
+            failures += 1
+            print(f"FAIL {fp}: {e}")
+        if not errors:
+            print(f"checked {fp}")
+    browser.close()
+sys.exit(1 if failures else 0)
+CHECKER
+
 BUILD_FLAGS=()
 if [ "$REBUILD" -eq 1 ]; then
   BUILD_FLAGS+=(--no-cache)
@@ -316,6 +405,7 @@ podman build \
   --build-arg "UID=$(id -u)" \
   --build-arg "GID=$(id -g)" \
   --build-arg "OPENCODE_VERSION=${OPENCODE_VERSION}" \
+  --build-arg "PLAYWRIGHT_VERSION=${PLAYWRIGHT_VERSION}" \
   -t "$IMAGE" "$CTX"
 
 if [ "$BUILD_ONLY" -eq 1 ]; then

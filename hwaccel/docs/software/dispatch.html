@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--dispatch">Findings — dispatch</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 24 findings across 6 backends. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 24 findings across 6 backends. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>7</td><td><code>d2bf5f98f57b</code> (2026-12-10)</td><td>aten::mm/addmm -&gt; TORCH_IMPL_FUNC(addmm_out_cuda) -&gt; addmm_out_cuda_impl</td></tr><tr><td><code>rocm</code></td><td>7</td><td><code>1eb9a9bf6407</code> (2026-12-10)</td><td>hipModuleLaunchKernel -&gt; ihipLaunchKernel -&gt; ihipModuleLaunchKernel -&gt; ihipLaunchKernelCom</td></tr><tr><td><code>nccl</code></td><td>5</td><td><code>80de7d1100e5</code> (2026-11-30)</td><td>ProcessGroupNCCL::all_reduce -&gt; NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp</td></tr><tr><td><code>linux</code></td><td>3</td><td><code>15e8f9651c20</code> (2026-12-10)</td><td>kfd_ioctl_create_queue -&gt; device queue manager (MQD/HQD programming)</td></tr><tr><td><code>level-zero</code></td><td>1</td><td><code>820495d0b790</code> (2026-12-10)</td><td>ze_command_list_append_launch_kernel / executeCommandLists</td></tr><tr><td><code>rccl</code></td><td>1</td><td><code>57e58688f44c</code> (2026-01-22)</td><td>rccl ncclAllReduce_impl + XGMI LINK_NVL topo (collectives.cc:246; graph/topo.cc:620)</td></tr><tr><td><strong>all</strong></td><td><strong>24</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>7</td><td><code>d2bf5f98f57b</code> (2026-12-10)</td><td>aten::mm/addmm -&gt; TORCH_IMPL_FUNC(addmm_out_cuda) -&gt; addmm_out_cuda_impl</td></tr><tr><td><code>rocm</code></td><td>7</td><td><code>1eb9a9bf6407</code> (2026-12-10)</td><td>hipModuleLaunchKernel -&gt; ihipLaunchKernel -&gt; ihipModuleLaunchKernel -&gt; ihipLaunchKernelCom</td></tr><tr><td><code>nccl</code></td><td>5</td><td><code>80de7d1100e5</code> (2026-11-30)</td><td>ProcessGroupNCCL::all_reduce -&gt; NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp</td></tr><tr><td><code>linux</code></td><td>3</td><td><code>15e8f9651c20</code> (2026-12-10)</td><td>kfd_ioctl_create_queue -&gt; device queue manager (MQD/HQD programming)</td></tr><tr><td><code>level-zero</code></td><td>1</td><td><code>820495d0b790</code> (2026-12-10)</td><td>ze_command_list_append_launch_kernel / executeCommandLists</td></tr><tr><td><code>rccl</code></td><td>1</td><td><code>57e58688f44c</code> (2026-01-22)</td><td>rccl ncclAllReduce_impl + XGMI LINK_NVL topo (collectives.cc:246; graph/topo.cc:620)</td></tr><tr><td><strong>all</strong></td><td><strong>24</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-atenmmaddmm---torch_impl_funcaddmm_out_cuda---addmm_out_cuda_impl">1. aten::mm/addmm -&gt; TORCH_IMPL_FUNC(addmm_out_cuda) -&gt; addmm_out_cuda_impl</h3>
 <ul><li><strong>Commit:</strong> <code>d2bf5f98f57b6edb0faa68f03b37f3bf31536af7</code></li><li><strong>Author / Date:</strong> dispatch-trace (step 16) (2026-12-10)</li><li><strong>File:</strong> <code>aten/src/ATen/native/cuda/Blas.cpp</code></li><li><strong>Backend:</strong> <code>cuda</code></li><li><strong>Notes:</strong> framework-&gt;library: aten::mm dispatches to CUDABlas gemm; direction down; pytorch Blas.cpp:913,556</li></ul>

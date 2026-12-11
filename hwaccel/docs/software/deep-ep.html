@@ -47,6 +47,8 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
 .doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
 .doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
@@ -55,6 +57,10 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
 .doc pre .tok-reg{color:#953800}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
@@ -97,9 +103,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <body>
 <div class="doc">
 <h1 id="findings--deep-ep">Findings — deep-ep</h1>
-<p>Generated from <a href="../findings.db"><code>findings.db</code></a> — 18 findings across 1 backend. See also <a href="findings.html"><code>findings.md</code></a> (all projects) and <a href="../index.html"><code>index.html</code></a> (interactive).</p>
+<p>Generated from <a href="../../findings.db"><code>findings.db</code></a> — 18 findings across 1 backend. See also <a href="../findings.html"><code>findings.md</code></a> (all projects) and <a href="../../index.html"><code>index.html</code></a> (interactive).</p>
 <h2 id="summary-table">Summary table</h2>
-<table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>18</td><td><code>11d1cab604bb</code> (2026-08-04)</td><td>fix: add system-scope release before the GIN barrier when scaleup spans NVLink and RDMA (#</td></tr><tr><td><strong>all</strong></td><td><strong>18</strong></td><td></td><td></td></tr></tbody></table>
+<div class="tablewrap"><table><thead><tr><th>Backend</th><th>Findings</th><th>Latest commit (date)</th><th>Example</th></tr></thead><tbody><tr><td><code>cuda</code></td><td>18</td><td><code>11d1cab604bb</code> (2026-08-04)</td><td>fix: add system-scope release before the GIN barrier when scaleup spans NVLink and RDMA (#</td></tr><tr><td><strong>all</strong></td><td><strong>18</strong></td><td></td><td></td></tr></tbody></table></div>
 <h2 id="findings">Findings</h2>
 <h3 id="1-support-cumem-api-in-cross-process-shared-memory-management-217">1. Support cuMem API in cross process shared memory management (#217)</h3>
 <ul><li><strong>Commit:</strong> <code>9249c25796320441ffd5a41293365e6d7cdc8df9</code></li><li><strong>Author / Date:</strong> fzyzcjy (2025-11-04)</li><li><strong>File:</strong> <code>csrc/deep_ep.cpp</code></li><li><strong>Backend:</strong> <code>cuda</code></li><li><strong>Notes:</strong> Supports the cuMem (CUDA VMM) API for cross-process shared-memory management, replacing cudaIpcMemHandle-style allocation with reserve/map imports.</li></ul>
