@@ -64,6 +64,9 @@ assets) — with:
 - An infographic showing how LLMs have evolved over time.
 - A discussion of current limits of LLMs and proposed research to address
   these issues.
+- MoE expert placement and streaming strategies: HBM-resident vs host-/NVMe-resident experts,
+  on-demand expert streaming/prefetch from SSD (GPU-direct storage), expert caching, and the
+  latency/cost trade-offs vs KV-cache strategies (added 2026-12-11; no coverage before).
 
 ### References
 

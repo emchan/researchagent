@@ -94,3 +94,45 @@ Directive:
   cards now link "GitHub project" (tree URL) instead of "Checked-in generated output".
   Verified: 8 exec links in order, 0 checked-in-output links remain, parser audit and
   in-container checker clean on index.html. Nothing pushed (per directive above).
+
+## 2026-12-11 12:28 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Execute /content/README.md (attached root README): carry out everything it requires that is not already done — verify the repository state against the README (Projects table, Cross-project map, How it works, Crosscutting conventions) and run the Publishing (GitHub Pages/Jekyll) checklist steps 1-4 that can be verified locally (Liquid scan of all tracked Markdown, regenerate root index with build_index.py and any applicable generators, check the staged/working set for junk). Fix anything the README requires that is currently wrong, record timestamped progress and a final completion entry in PROGRESS.md, and do not push (external reviewer pushes).
+
+
+## 2026-12-11 18:29 UTC — progress (container agent, directive of 12:28 CST)
+
+- Started executing README.md requirements: verifying repo state against README (Projects table, Cross-project map, How it works, Crosscutting conventions) and running Publishing checklist steps 1-4 locally.
+
+## 2026-12-11 18:48 UTC — completion: README requirements verified; Publishing checklist steps 1-4 pass locally
+
+- Status: COMPLETE. No blockers. Nothing pushed; all changes left uncommitted in the working tree (branch draft) for the external reviewer.
+- Repo state vs root README (all consistent):
+  - Projects table: 8 rows match the 8 subproject directories 1:1 (applications, disruptive, llm, aihw, hwaccel, tensorverify, isa-sage, agentic-ecosystem); every row's README link and every cross-reference link resolves (scripted check: 0 missing targets).
+  - Cross-project map: root index.html (regenerated, byte-identical) carries all 8 projects with GitHub tree links, published URLs, and outlines; isa-sage outline extracts its 7 numbered procedure items. Executive summary present with one GitHub tree link per project.
+  - How it works: 7/8 subprojects have a folder-root index.html report copy; isa-sage has none because its report does not exist yet (isa-sage/PROGRESS.md: TODO) — the README rule is conditional on a generated report, so this is correct, not a gap.
+  - Crosscutting conventions: all three REPORTING.md anchor targets referenced from the root README exist as headings (Output and document structure, Repository-level index, Figures/charts/tables/infographics); all 8 subproject READMEs link REPORTING.md.
+- Publishing checklist (steps 1-4, locally verifiable):
+  - Step 1 Liquid scan: only 4 tracked Markdown files contain the tag/brace sequences (README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md, tensorverify/PROGRESS.md); every hit is inside a balanced single raw block per file (raw/endraw counts 1:1 in each). The hwaccel/git-repos hits are from untracked, gitignored upstream clones (0 tracked files) and never reach Jekyll.
+  - Step 2 escaping: nothing to escape — no lone/unbalanced sequences in any tracked Markdown.
+  - Step 3 regeneration: build_index.py run twice (before and after the concurrent external edits below) — root index.html byte-identical both times; make_findings_html.py, make_sa_html.py, make_static_html.py all run clean with zero HTML output diffs (git status shows no .html changes). Generators are in sync with checked-in output.
+  - Step 4 junk check: staged set empty; no untracked files, no symlinks in the working set; hwaccel/docs/static-analysis.html untracked + gitignored as documented; no session dumps tracked.
+- Render check: researchagent-check-html passes all 8 main entry pages at 375px and 1600px (exit 0).
+- Observation (not junk, left untouched): an external process edited 5 files mid-session at 18:39 UTC (disruptive/README.md, disruptive/PROGRESS.md, hwaccel/README.md, hwaccel/PROGRESS.md, llm/README.md) — additive topic-watch entries for SSD-streamed MoE inference (+49 lines, 0 deletions). Verified these do not alter generator output (root index identical after re-run) and introduce no Liquid syntax. External reviewer to reconcile with their own edits before pushing.
+- Step 5 (push + watch Pages build) is intentionally NOT done per directive: external reviewer pushes.
+
+- Status: COMPLETE
+
+## 2026-12-11 CST — follow-up 5: NVIDIA UVM + AMD/Linux HMM coverage completed
+
+Verified existing coverage (aihw strong; hwaccel thin) and filled the gaps at their
+canonical homes: hwaccel drivers.md UVM/HMM mechanism section + dispatch §3.4
+memory-stage variants (source-backed: amdgpu_hmm.c/hmm core in linux clone;
+UVM kernel internals marked vendor-doc-only), tensorverify cross-ref bullet,
+isa-sage memory-ops scoping note. Regenerated hwaccel HTML; audit + in-container
+checker clean. Nothing pushed.

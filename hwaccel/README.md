@@ -192,6 +192,10 @@ to sibling projects for canonical material rather than copying it.
       block scaling; packing; dequantization + accumulation; matvec + matmul variants.
     - **Grouped / MoE GEMM:** ragged + expert dispatch; routing; `count_experts`; `topk-moe`;
       `moe-weighted-reduction`; expert combine + output reduction; grouped + quantized variants.
+      Also check SSD/NVMe-resident expert streaming (expert weights streamed/prefetched from
+      NVMe to GPU per routing decision, GPU-direct storage, expert caching) where source-present
+      in serving stacks (vLLM/SGLang/DeepSpeed offload paths); otherwise record `not checked`.
+      Serving-economics context: `agentic-ecosystem` memory tiers.
     - **Attention variants.** Separate source-present snippets for:
       - **Flash / prefill attention:** causal + non-causal; masks; chunked prefill; long context;
         online softmax.

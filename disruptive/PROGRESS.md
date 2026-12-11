@@ -217,3 +217,15 @@ MXFP8 (Phase 2, per post). Perfetto same-stream slice overlap suspected Kineto/C
 artifact (their custom sweep-line script). Trend relevance: real-time world-model inference
 SLAs, Blackwell serving economics, lift-and-shift underperformance, dependency-version
 sensitivity. No findings-db rows (disruptive tracks facts in this log + HTML report).
+
+## 2026-12-11 — topic watch added: SSD-streamed MoE inference
+
+Added to README Source watchlist (Frontier labs + influential companies): SSD-streamed MoE
+inference — expert weights on NVMe streamed/prefetched to GPU per routing decision
+(GPU-direct storage, async expert loading, expert caching/eviction). Coverage audit
+2026-12-11: previously no coverage in llm (prompt or report), hwaccel findings (DeepEP
+GPU-GPU dispatch covered; SSD hits were kernel names), disruptive/applications/tensorverify/
+isa-sage; nearest neighbour is agentic-ecosystem NVMe KV-tier material. Canonical homes once
+checked: technique `llm/`, backend evidence `hwaccel/`, economics `agentic-ecosystem/`.
+Claims from serving-system sources tagged `reported` until primary check. Companion task
+notes added to llm/README.md Ch.3 and hwaccel/README.md step 13 (MoE GEMM family).

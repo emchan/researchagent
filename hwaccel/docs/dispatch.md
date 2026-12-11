@@ -200,6 +200,27 @@ user-space ring path or an RM-control path is a user-mode driver policy — **in
 (`level_zero/api/core/ze_cmdqueue_api_entrypoints.cpp:35`). The deeper NEO/DRM submission path
 (kernel-mode `i915`/`xe` ioctls) is **not checked** in this environment.
 
+### 3.4 Memory-stage variants: managed memory (UVM / HMM)
+
+The chains above assume explicit allocation (`cudaMalloc`/`hipMalloc`) plus copies. With
+managed memory only the allocation/residency stage changes — submission, doorbell, and
+execution are identical:
+
+- **NVIDIA UVM:** `cudaMallocManaged` registers pages with `/dev/nvidia-uvm`; the kernel
+  launches exactly as in §3.1, and first-touch/wrong-side page faults migrate pages
+  transparently (driver fault → migrate → retry; internals `vendor-doc-only`).
+  `cudaMemAdvise` hints and prefetch steer residency before launch. Mechanism detail:
+  [`drivers.md`](drivers.md) "Unified / heterogeneous memory management".
+- **AMD/Linux HMM:** host allocations are accessed device-side through the shared VA
+  (SVM); a GPU fault drives `hmm_range_fault()` migration
+  (`amdgpu_hmm.c:130,202`, `linux` 15e8f96) or direct peer access for coherent pages.
+  Submission is still the §3.2 AQL path; `hipMallocManaged`/`__managed__` (Vega+) and
+  plain `new`/`malloc` with `XNACK=1` (CDNA 2+) are the allocation entry points.
+
+Managed migration is synchronous with the faulting access — neither the kernel nor the
+dispatch order sees it. Coherence/migration semantics are the verification surface in
+`tensorverify/`; page sizes/TLBs are catalogued in `aihw/`.
+
 ## 4. Doorbell, scheduling, execution
 
 ### 4.1 How the host tells the device work exists

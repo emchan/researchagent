@@ -201,3 +201,10 @@ component table + per-instruction cheat sheets, CPU/GPU/ASIC, version through ti
 cross-ISA equivalents): ISA References bullet and Shared scaffolding cross-reference list.
 Boundary unchanged: tensorverify remains canonical for formal semantics/correctness;
 isa-sage is descriptive reference. No report content changed.
+
+## 2026-12-11 — managed-memory (UVM/HMM) coherence angle noted
+
+aihw cross-reference bullet now explicitly includes managed-memory (UVM/HMM)
+migration/coherence semantics in tensorverify's scope — mechanism canonical in
+hwaccel/docs/drivers.md (new UVM/HMM section) + dispatch.md §3.4, hardware/page-size
+facts in aihw. No report content changed.
