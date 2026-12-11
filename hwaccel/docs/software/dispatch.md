@@ -1,6 +1,6 @@
 # Findings — dispatch
 
-Generated from [`findings.db`](../../findings.db) — 24 findings across 6 backends. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
+Generated from [`findings.db`](../../findings.db) — 25 findings across 6 backends. See also [`findings.md`](../findings.md) (all projects) and [`index.html`](../../index.html) (interactive).
 
 ## Summary table
 
@@ -8,11 +8,11 @@ Generated from [`findings.db`](../../findings.db) — 24 findings across 6 backe
 |---|---:|---|---|
 | `cuda` | 7 | `d2bf5f98f57b` (2026-12-10) | aten::mm/addmm -> TORCH_IMPL_FUNC(addmm_out_cuda) -> addmm_out_cuda_impl |
 | `rocm` | 7 | `1eb9a9bf6407` (2026-12-10) | hipModuleLaunchKernel -> ihipLaunchKernel -> ihipModuleLaunchKernel -> ihipLaunchKernelCom |
-| `nccl` | 5 | `80de7d1100e5` (2026-11-30) | ProcessGroupNCCL::all_reduce -> NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp |
+| `nccl` | 6 | `80de7d1100e5` (2026-11-30) | ProcessGroupNCCL::all_reduce -> NcclApi::allReduce (ProcessGroupNCCL.cpp:1073; NcclApi.cpp |
 | `linux` | 3 | `15e8f9651c20` (2026-12-10) | kfd_ioctl_create_queue -> device queue manager (MQD/HQD programming) |
 | `level-zero` | 1 | `820495d0b790` (2026-12-10) | ze_command_list_append_launch_kernel / executeCommandLists |
 | `rccl` | 1 | `57e58688f44c` (2026-01-22) | rccl ncclAllReduce_impl + XGMI LINK_NVL topo (collectives.cc:246; graph/topo.cc:620) |
-| **all** | **24** | | |
+| **all** | **25** | | |
 
 ## Findings
 
@@ -207,4 +207,12 @@ Generated from [`findings.db`](../../findings.db) — 24 findings across 6 backe
 - **File:** `torch/csrc/distributed/c10d/nccl2/ProcessGroupNCCL.cpp`
 - **Backend:** `nccl`
 - **Notes:** framework: c10d entry, stream start/end events, waitForNcclOperation timeout/watchdog revoke (ProcessGroupNCCL.cpp:177)
+
+### 25. collective variants share ncclEnqueueCheck entry; ncclAlltoAll nccl.h.in:648, ncclSend collectives.cc:383
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/nccl.h.in`
+- **Backend:** `nccl`
+- **Notes:** variants: reduce-scatter/all-gather ring phases, broadcast/reduce trees, P2P send/recv execution differs, NVLS/CollNet switch compute (dispatch.md §9.9)
 

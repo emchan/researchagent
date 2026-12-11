@@ -19,7 +19,12 @@ need this repository file in order to render.
   explicitly permits them. Preserve any local restriction against external assets.
 - **Structure.** Include a left-side outline or equivalent navigation, visible section
   headings, clear captions, no hidden essential content, readable styling, and clean professional
-  design. Add stable deep-linkable anchors. Preserve local navigation requirements.
+  design. Add stable deep-linkable anchors. Preserve local navigation requirements. Every
+  subpage — standalone mirror, per-section/per-platform page, or chapter fragment rendered
+  standalone — must carry a visible back-link to the main report page (e.g. “← Back to main
+  report” in the header/nav, keyboard-accessible, correct relative path at the subpage's own
+  directory depth), emitted by the generator by default. Verify the back-link resolves from
+  every subpage depth.
 - **Live search + `#` heading jumps.** Include an always-available live search box; on
   multipage or tabbed reports, provide it on every page/tab or as document-wide search. Filter
   matching section headings and content in real time without reloading. Results should identify
@@ -159,6 +164,8 @@ finishing, verify:
       tables, and minimum content requirements.
 - [ ] Every code sample is syntax-highlighted and preceded by a standalone plain-English
       paragraph explaining what it does.
+- [ ] Every subpage/mirror carries a working back-link to the main report page at its own
+      directory depth.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
 visual polish, accuracy, citations, numbering, source labels, captions, tables, figures, and

@@ -45,6 +45,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
 .perma:hover,.perma:focus{color:var(--blue);opacity:1}
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc code,.doc a{overflow-wrap:anywhere}
@@ -102,6 +103,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 </head>
 <body>
 <div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
 <h1 id="snippets">Snippets</h1>
 <p><strong>AI-generated — may have errors.</strong> Source-grounded, annotated snippet atlas for the <code>hwaccel</code> subproject, produced 2026-12-08/09 from the 33+ repositories cloned under <code>git-repos/</code> (also reachable as <code>hwaccel/git-repos/</code>). Every code block below was extracted verbatim from a working tree at the commit named in its provenance line; line ranges are 1-based inclusive. Excerpts shortened from the original file are marked <code>abridged</code>; nothing is reconstructed. Claims are tagged <code>verified</code> (read in source at the named commit), <code>reported</code> (upstream comment/doc says so), <code>inferred</code> (reasoned from source structure), <code>unverified</code>, <code>not-checked</code>, or <code>no-snippet-found</code>. Canonical cross-references: <a href="kernels.html"><code>kernels.md</code></a> (kernel-family × backend master table), <a href="findings.html"><code>findings.md</code></a> (686 optimization/bug findings), <a href="collectives.html"><code>collectives.md</code></a>, <a href="drivers.html"><code>drivers.md</code></a>, <a href="academy.html"><code>academy.md</code></a>, and the <code>tensorverify</code> / sibling projects. This document does not duplicate those canonical tables; it adds per-snippet mechanism + annotation.</p>
 <h2 id="method-and-evidence-discipline">Method and evidence discipline</h2>

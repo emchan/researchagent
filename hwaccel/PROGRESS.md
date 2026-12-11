@@ -236,3 +236,22 @@ Regenerated: hwaccel index.html + mirrors, 31 static-analysis pages, root index.
   Checker offenders exclude tablewrap/pre descendants (contained overflow is by design).
   Final state: all 12 main entry pages pass the checker at 375px and 1600px (exit 0);
   parser audit of generated files: 0 dup ids / 0 unresolved anchors / 0 tag errors / 0 bad links.
+
+## 2026-12-11 — dispatch §9.9: other collectives/variants noted
+
+Added §9.9 variants table to docs/dispatch.md (all-reduce remains the only stage-by-stage
+trace): reduce-scatter/all-gather (ring phases, same boundaries), broadcast/reduce (root
+trees), send/recv (same enqueue entry, pairwise proxy-progressed execution — detail inferred,
+not line-traced), all-to-all/-v (ncclAlltoAll nccl.h.in:648 in both NCCL and RCCL; DeepEP
+specialised transport cross-ref collectives.md §4), barrier (no library entry point —
+framework-built from all-reduce/broadcast), NVLS/CollNet/symmetric variants (fabric becomes
+compute site; vendor-doc-only), grouped already covered §9.1-9.2. Findings row 711 added;
+index + dispatch mirror regenerated; in-container checker passes both files (exit 0).
+
+## 2026-12-11 — mirror back-links (REPORTING.md subpage directive)
+
+Per new REPORTING.md directive (every subpage back-links to the main report page),
+make_findings_html.py mirrors now emit a depth-relative "← Back to main report" header
+(docs/*.html → ../index.html, docs/software/*.html → ../../index.html). Verified by
+regeneration + parser audit (still 0 bad links) and in-container checker on mirrors.
+Also registered the new isa-sage subproject in the root index (build_index.py).

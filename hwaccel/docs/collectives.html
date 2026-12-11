@@ -45,6 +45,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
 .perma:hover,.perma:focus{color:var(--blue);opacity:1}
 .doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
 .doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
 .doc code,.doc a{overflow-wrap:anywhere}
@@ -102,6 +103,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 </head>
 <body>
 <div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
 <h1 id="collectives-in-ai-systems--analysis">Collectives in AI Systems — Analysis</h1>
 <p>Collectives are the data-movement primitives that let many devices behave like one model. This document is the communication companion to <a href="kernels.html"><code>docs/kernels.html</code></a>: it explains the common collectives, where training and inference use them, how mixture-of-experts (MoE) changes the pattern, what DeepSeek and DeepEP contribute, which frameworks consume which provider, and how the picture changes on non-CUDA hardware. Evidence is drawn from the 26 repositories in this survey, with commit hashes from <code>findings.db</code>.</p>
 <p><strong>AI-generated — may have errors.</strong> Verify topology, version and performance claims against the cited source trees and primary vendor documentation before relying on them.</p>

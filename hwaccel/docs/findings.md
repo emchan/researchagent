@@ -5683,3 +5683,11 @@ commit hashes are full SHAs, authors and dates come from the commits themselves.
 - **Backend:** `nccl`
 - **Notes:** framework: c10d entry, stream start/end events, waitForNcclOperation timeout/watchdog revoke (ProcessGroupNCCL.cpp:177)
 
+## 711. dispatch — collective variants share ncclEnqueueCheck entry; ncclAlltoAll nccl.h.in:648, ncclSend collectives.cc:383
+
+- **Commit:** `351f33fd087e0c4d0cfb99f1c61dc13da7996c28`
+- **Author / Date:** Justus Calvin (2026-11-23)
+- **File:** `src/nccl.h.in`
+- **Backend:** `nccl`
+- **Notes:** variants: reduce-scatter/all-gather ring phases, broadcast/reduce trees, P2P send/recv execution differs, NVLS/CollNet switch compute (dispatch.md §9.9)
+

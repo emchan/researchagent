@@ -360,7 +360,8 @@ NCCL/RCCL communicator, in the same stage order as §§1–5 plus the extra cros
 stages. Other collectives (`all_gather`, `reduce_scatter`, broadcast, send/recv) enter
 through the same library entry pattern — every public collective in `src/collectives.cc`
 builds an `ncclInfo` and ends in `ncclEnqueueCheck` — but only all-reduce is traced
-stage-by-stage here (`inferred` for the others at graph level, kernel loops not traced).
+stage-by-stage here (`inferred` for the others at graph level, kernel loops not traced;
+variant-level differences are tabulated in §9.9).
 Provider landscape and cost models stay in [`collectives.md`](collectives.md); this
 section is the *path*, not the survey.
 
@@ -535,6 +536,25 @@ line-by-line; InfiniBand/Ethernet switch firmware, routing, and congestion contr
 (closed / vendor-doc-only); RCCL's HIP launch lines (by analogy to §3.2 only);
 PXN rail-aggregation beyond the `graph.h` path-type comment; the non-GDR staging
 buffer copy loop; MSCCL++ and DeepEP (see [`collectives.md`](collectives.md)).
+
+### 9.9 Other collectives and variants — what changes in the dispatch path
+
+Only all-reduce is traced stage-by-stage above. The other public collectives enter through
+the same pattern (`src/collectives.cc`: build `ncclInfo` → `ncclEnqueueCheck`, RCCL fork
+identical in shape, `rccl/src/collectives.cc:244-246`), crossing the same five boundaries
+(§9.4) — what differs is algorithm/graph selection and, for two variants, where compute
+happens. Semantics/cost/provider survey remains canonical in
+[`collectives.md`](collectives.md) §1/§5; this table only records dispatch-path deltas.
+
+| Collective / variant | Entry + enqueue | What changes vs the traced all-reduce | Evidence |
+| :--- | :--- | :--- | :--- |
+| Reduce-scatter / All-gather | Same | Literally the two ring phases of §9.4 step 5, run standalone; planner picks ring/tree/NVLS by size — same proxy/NIC boundaries, no new stages | `ncclReduceScatter`/`ncclAllGather` (`nccl.h.in`), `ncclBuildRings` (`rings.cc:29`) |
+| Broadcast / Reduce | Same | Root-based tree (`src/graph/trees.cc`): root sources (broadcast) or sinks (reduce) the data; same boundaries, different graph and root handling | API in `nccl.h.in`; tree graph not line-traced |
+| Send / Recv (P2P) | Same entry (`ncclSend`, `collectives.cc:383` → `ncclEnqueueCheck`) | Execution differs: pairwise per-channel transfer tasks (proxy-progressed, paired by `ncclGroupStart`) instead of ring collectives; matching order is per-pair, not all-rank | Entry source-backed; P2P execution detail `inferred`, not line-traced |
+| All-to-all / All-to-all-v | Same (`ncclAlltoAll`, `nccl.h.in:648`; RCCL same spelling, `rccl/src/nccl.h.in:707`) | Every rank exchanges a distinct chunk with every other (uneven counts in `-v`); MoE dispatch/combine are this pattern at framework level — DeepEP is the specialised transport, see `collectives.md` §4 | API source-backed; DeepEP path out of scope here |
+| Barrier | No library entry | No barrier entry point in the NCCL/RCCL public API; frameworks build it from all-reduce/broadcast, so its dispatch path *is* that collective's path | API list in `nccl.h.in` (absence) |
+| NVLS / CollNet / symmetric variants | Same API | Hardware path differs: reduction in the NVLink switch (NVLS) or IB fabric (CollNet/SHARP), symmetric kernels multicast via registered windows — boundary 4 (fabric) becomes a compute site; copy-engine submission already noted in §9.2 | `collNetTransport` in transport list (§9.3); switch compute `vendor-doc-only` / not checked |
+| Grouped (`ncclGroupStart`/`End`) | Already §9.1–9.2 | Batches several collectives into one plan/launch; no path change per collective | `NcclApi.cpp:573` |
 
 ## 10. What was *not* traced (honest gaps)
 
