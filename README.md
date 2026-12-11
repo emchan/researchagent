@@ -82,6 +82,14 @@ Infographics tab) with deep links to each. Canonical text and verification check
 ~375px and wide ≥1600px viewports): [REPORTING.md — Figures, charts, tables, and
 infographics](REPORTING.md#figures-charts-tables-and-infographics).
 
+**Interactive diagrams must say N/A, never blank (global directive).** When an interactive figure
+offers toggles/filters/tabs (e.g. operation × backend) and the selected combination has no traced
+or data-backed result, render an explicit **N/A** placeholder with the reason — e.g. “N/A — NCCL
+is a collective communication library; select the All-reduce operation” — instead of a blank/empty
+diagram, keeping labels/legends visible. Reference implementation: the hwaccel dispatch swimlane;
+canonical text: [REPORTING.md — Figures, charts, tables, and
+infographics](REPORTING.md#figures-charts-tables-and-infographics).
+
 ## Publishing (GitHub Pages / Jekyll task)
 
 {% raw %}

@@ -93,6 +93,11 @@ practical.
   never hand-numbered captions that drift on regeneration); standalone mirrors keep
   section-local numbering within their own file. Verify after every regeneration that sampled
   captions carry their containing section's number.
+- **No blank combinations.** Interactive diagrams with toggles, filters, or tabs must never render
+  blank for a selected combination that has no traced or data-backed result: show an explicit
+  **N/A** placeholder with the reason (e.g. an operation × backend selector where that backend
+  only implements a different operation class), keeping surrounding structure (labels, axes,
+  legends) visible so the empty state reads as an answer, not a rendering failure.
 - **Specific checks.** When pie charts are used, include visible slice labels and percentages,
   caption and describing text, mouseover detail, readable non-overflowing text, and valid
   slices. When flow diagrams are used, include size-of-transfer and latency estimates where

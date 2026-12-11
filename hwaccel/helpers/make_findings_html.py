@@ -632,9 +632,13 @@ DISPATCH_SWIMLANE = """
 .dsw-ctl .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
 .dsw-ctl button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid #b9c6d4;background:#fff;color:var(--fg);cursor:pointer}
 .dsw-ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.dsw-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fbfdff}
-.dsw svg{display:block;width:100%;height:auto}
-@media (max-width:860px){.dsw svg{min-width:860px}}
+.dsw-scroll{display:flex;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fbfdff}
+/* The swimlane SVG renders at its natural size (legible 11px labels); the scroll box pans
+   horizontally and an HTML lane-label column stays pinned to the left edge. */
+.dsw svg{display:block;width:auto;height:auto;max-width:none}
+.dsw-scroll>svg{flex:0 0 auto}
+.dsw-lanes{position:sticky;left:0;z-index:2;flex:0 0 auto;background:#fff;border-right:1px solid var(--line)}
+.dsw-lane{height:62px;display:flex;align-items:center;font-size:11.5px;font-weight:700;color:#1f3b5c;padding:0 10px;box-sizing:border-box}
 .dsw-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px}
 .dsw-legend .chip{display:inline-flex;align-items:center;gap:5px}
 .dsw-legend .sw{width:11px;height:11px;border-radius:3px;border:2px solid}
@@ -737,13 +741,27 @@ in this environment and are left open rather than filled in.</p>
    if(cur&&w.length<3)w.push(cur);if(w.length===3&&t.split(/\\s+/).length>w.join(" ").split(/\\s+/).length)w[2]+="…";return w}
  function render(){
    var chain=CHAINS[curOp+"|"+curBe]||[];
-   var NW=178,NH=52,RH=62,CW=NW+26,PAD=148,top=34;
+   var NW=178,NH=52,RH=62,CW=NW+26,PAD=16,top=34;
+   var lanesHtml='<div class="dsw-lanes" style="padding-top:20px">'+LANES.map(function(n,i){
+     return '<div class="dsw-lane" style="background:'+(i%2?"#f6f8fa":"#fff")+'">'+esc(n)+'</div>';}).join('')+'</div>';
+   if(!chain.length){
+     var naMsg=(curBe==="nccl"||curBe==="rccl")
+       ? "N/A — "+curBe.toUpperCase()+" is a collective communication library; select the All-reduce operation"
+       : "N/A — no traced dispatch chain for this operation × backend";
+     var pw=720,ph=top+LANES.length*RH+10;
+     var psvg='<svg width="'+pw+'" height="'+ph+'" viewBox="0 0 '+pw+' '+ph+'" role="img" aria-label="N/A">'
+       +'<rect x="0" y="0" width="'+pw+'" height="'+ph+'" fill="#f8fafc"/>'
+       +LANES.map(function(n,i){return '<rect x="0" y="'+(top+i*RH-14)+'" width="'+pw+'" height="'+RH+'" fill="'+(i%2?"#f6f8fa":"#f8fafc")+'"/>';}).join('')
+       +'<text x="'+(pw/2)+'" y="'+(ph/2-8)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#64748b">N/A</text>'
+       +'<text x="'+(pw/2)+'" y="'+(ph/2+22)+'" text-anchor="middle" font-size="13" fill="#475569">'+esc(naMsg)+'</text></svg>';
+     box.innerHTML=lanesHtml+psvg;
+     return;
+   }
    var W=PAD+chain.length*CW+16,H=top+LANES.length*RH+10;
    var svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Dispatch swimlane">';
-   svg+='<defs><marker id="dsw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>';
+   svg+='<defs><marker id="dsw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>';
    LANES.forEach(function(name,i){var y=top+i*RH;
      svg+='<rect x="0" y="'+(y-14)+'" width="'+W+'" height="'+RH+'" fill="'+(i%2?"#f6f8fa":"#fff")+'"/>';
-     svg+='<text x="10" y="'+(y+12)+'" font-size="11.5" font-weight="700" fill="#1f3b5c">'+esc(name)+'</text>';
      svg+='<line x1="0" y1="'+(y-14)+'" x2="'+W+'" y2="'+(y-14)+'" stroke="#e3e9f0"/>';});
    var pts=[];
    chain.forEach(function(id,i){var st=S[id];if(!st)return;
@@ -759,9 +777,9 @@ in this environment and are left open rather than filled in.</p>
    for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];
      var x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2;
      var mx=(x1+x2)/2;
-     svg+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#dsw-arrow)"/>';}
+     svg+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#dsw-arrow)"/>';}
    svg+='</svg>';
-   box.innerHTML=svg;
+   box.innerHTML=lanesHtml+svg;
    box.querySelectorAll('.dsw-node').forEach(function(g){
      var st=S[g.getAttribute('data-id')];
      g.addEventListener('mouseenter',function(){tip.innerHTML='<b>'+esc(st[1])+'</b> — <i>'+esc(st[3])+'</i><br>'+esc(st[2])+'<br><b>src:</b> '+esc(st[4]);tip.style.display='block'});
