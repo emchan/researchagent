@@ -66,7 +66,11 @@ cross-project references where relevant; make project, section, and outline entr
 with the live search box. Apply the same navigation, anchor, accessibility, attribution,
 disclaimer, and rendering checks. Keep generated content synchronized with subproject READMEs;
 provide a reproducible generator rather than maintaining a second hand-written copy when
-practical.
+practical. The root index must open with an executive summary — the first content after the
+header — giving every subproject a clear link (to its source tree on GitHub, not to a checked-in
+output copy, so links stay correct on forks/mirrors) and a one-line description, generated from
+the same project list and scope sources as the rest of the index (never hand-maintained
+separately).
 
 ## Figures, charts, tables, and infographics
 

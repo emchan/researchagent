@@ -87,6 +87,10 @@ a topic is already covered.
   visible link back to the main report page, correct at their own directory depth
   ([REPORTING.md](REPORTING.md#output-and-document-structure) is canonical; reference
   implementation: the hwaccel HTML mirrors).
+- **Top-level executive summary:** the generated root page (`index.html` via `build_index.py`)
+  opens with an executive summary — a clear link and one-line description per subproject, linking
+  each project's GitHub source tree rather than a checked-in output copy
+  ([REPORTING.md](REPORTING.md#repository-level-index) is canonical).
 
 ## Publishing (GitHub Pages / Jekyll task)
 

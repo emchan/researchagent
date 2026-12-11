@@ -76,3 +76,21 @@ Directive:
 - REPORTING.md: new directive — every subpage/mirror must back-link to the main report
   page at its own depth (+ review-checklist item); noted in root README Crosscutting
   conventions; implemented in hwaccel mirrors (depth-relative back-links, audit-clean).
+
+## 2026-12-11 CST — follow-up 4: goal-mode directive verified; top-level executive summary + GitHub project links
+
+- researchagent-podman.sh directive mode is now goal mode: persistent-goal prompts
+  (persist through obstacles; stop early only for absolute blockers), bounded host-side
+  continuation attempts (--directive-attempts, default 3) keyed on the agent's
+  "- Status: COMPLETE/BLOCKED" PROGRESS.md entry, and explicit no-push instructions in
+  both prompts and the recorded directive (external reviewer pushes; changes stay
+  uncommitted). Stub-podman verified: complete-once, fail-fail-complete,
+  blocked-stops, attempts=1-no-marker exits 1 (fixed), invalid attempts rejected,
+  TUI/interactive unchanged.
+- Top-level executive summary directive added (REPORTING.md Repository-level index +
+  root README Crosscutting conventions) and implemented in build_index.py: root
+  index.html opens with an Executive summary — clear GitHub source-tree link + one-line
+  description per subproject (all 8, generator-maintained ONELINE table). Per-project
+  cards now link "GitHub project" (tree URL) instead of "Checked-in generated output".
+  Verified: 8 exec links in order, 0 checked-in-output links remain, parser audit and
+  in-container checker clean on index.html. Nothing pushed (per directive above).
