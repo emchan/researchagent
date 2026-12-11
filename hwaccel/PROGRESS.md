@@ -166,3 +166,29 @@ Academy concept diagram (24, auto-built in the generator from the rendered Acade
 heading ids so links always resolve). The chain infographic also gained its missing
 caption/number (now Figure 2.1.1 via the SECTION placeholder). Verified: all 27 registry
 anchors resolve, placeholder fully replaced, diff-check clean.
+
+## 2026-12-10 — dispatch swimlane rendered as a real flow diagram (browser-verified)
+
+User reported the dispatch swimlane (and its NCCL/RCCL views) "looks more like a PPT than a
+flow diagram". Playwright/browser inspection found the cause: the responsive-figure CSS
+(`.dsw svg{width:100%}`) squashed the 1868-2000px-wide SVG into the ~863px container
+(~2.3x downscale), rendering node labels at ~4.8px and arrows at sub-pixel width — boxes
+read as decorative stamps, not a flow. Fixes in make_findings_html.py: swimlane SVG now
+renders at natural size (width:auto/height:auto/max-width:none + flex:0 0 auto so flex
+doesn't shrink it) inside the horizontal-scroll box; lane labels moved to a sticky HTML
+column pinned to the left edge (in-SVG lane <text> removed, PAD 148→16); arrow stroke
+1.6→2 (#334155). Verified in browser: SVG 1868x726 natural, nodes 178x52 legible,
+scrollable (scrollW 2007 > 863), sticky lane column pinned while panning, GEMM/All-reduce×
+NCCL/All-reduce×RCCL views all render as flow diagrams, 0 console errors.
+
+## 2026-12-10 — swimlane shows explicit N/A for undefined operation × backend combinations
+
+Undefined toggle combinations (e.g. NCCL/RCCL with GEMM/attention/convolution/elementwise —
+collective libraries have no such chains) previously rendered a blank swimlane. render() now
+draws an explicit N/A placeholder (large "N/A" + reason, lane bands/labels retained):
+"N/A — NCCL/RCCL is a collective communication library; select the All-reduce operation" for
+collective backends, generic "no traced dispatch chain for this operation × backend" otherwise.
+Browser-verified: GEMM×NCCL and Attention×RCCL show the collective-specific N/A, All-reduce×CUDA
+shows the generic N/A, All-reduce×NCCL still renders its 11-node chain; node --check + chain
+integrity clean. Directive generalized to REPORTING.md (Figures: "No blank combinations") and
+noted in root README Crosscutting conventions per user request.
