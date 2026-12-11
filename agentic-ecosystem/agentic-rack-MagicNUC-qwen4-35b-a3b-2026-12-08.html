@@ -82,8 +82,7 @@ nav#outline a.part{font-weight:700;margin-top:.6em}
 #sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
 
 footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
-.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
-body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
 </head>
 <body>
@@ -120,6 +119,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <main id="main">
 <!--SECTIONS-->
 <section class="chapter" id="part1" data-part="Part I"><h2>Part I — Executive summary</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Executive thesis</h3>
 <p>Agentic AI is a <strong>systems problem</strong>, not a model problem. The control plane, the sandbox in which agent code runs, the memory and KV-cache path that keeps sessions cheap, the network that moves tensors and tool traffic, the power that feeds the rack, and the compliance regime that decides where data may live <em>jointly</em> determine cost and latency. Every one of those layers is contested in late 2026: hyperscaler 2026 capital-expenditure guidance sums to roughly <strong>$700–828B combined</strong> <span class="tag tag-reported">reported</span> (Fortune, 2026-10-31; GPU Smith and datacentres.com report ~$700–750B / $720–745B <span class="tag tag-reported">reported</span>), yet the binding constraint for most buyers is no longer chips — it is power, memory supply, and enforceable agent controls.</p>
 <p>The demand side is real but unevenly monetized. JPMorgan reports an ~$18B annual technology budget and 400+ production AI use cases by early 2026 <span class="tag tag-reported">reported</span> (Forbes/Councils; a second source counts 450+ use cases and ~$1.5B annual value <span class="tag tag-reported">reported</span>, neuralfactory.ai — conflicting counts are presented side by side rather than averaged). Meanwhile the same bank <em>blocks</em> outside AI agents from directly accessing accounts <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13) and its payments team argues agentic payments need "enforceable controls, not prompts" <span class="tag tag-reported">reported</span> (jpmorgan.com/payments). That tension — massive spend, restrictive gatekeeping — is the central commercial fact of 2026: buyers are purchasing capacity furiously while insisting that agents be treated as untrusted counterparties.</p>
@@ -291,6 +291,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 })();
 </script></section>
 <section class="chapter" id="ch2" data-part="Part II"><h2>Ch 2 — Forces shaping the agentic market</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Demand signals</h3>
 <p>The clearest enterprise demand signal of 2026 comes from banking, the most regulated industry with the deepest budgets. JPMorgan reports an ~$18B annual technology budget and 400+ production AI use cases by early 2026 <span class="tag tag-reported">reported</span> (councils.forbes.com, "Agentic Banking Is Creating A New Category Of Financial Risk"); a second source counts 450+ use cases and ~$1.5B of annual value <span class="tag tag-reported">reported</span> (neuralfactory.ai). The two counts conflict; this book presents both rather than picking one, because the disagreement itself is informative: even sophisticated buyers cannot agree on how to count agent use cases, which is a governance finding as much as a statistics one.</p>
 <p>Demand is real but gated. The same bank blocks outside AI agents — including Meta's Muse and Instinct-class assistants — from directly accessing accounts <span class="tag tag-reported">reported</span> (CNBC, 2026-10-13), and its payments organization publicly argues that agentic payments require "enforceable controls, not prompts," demonstrated via a Hyundai Card + Kinexys proof-of-concept using a digitally signed AI agent mandate to manage Euro liquidity <span class="tag tag-reported">reported</span> (jpmorgan.com/payments/newsroom). Demand therefore arrives in two streams: raw capacity demand (unbounded, capex-driven) and controlled-agency demand (bounded by mandates, signatures, and audit). Vendors selling into enterprises will be judged on the second stream.</p>
@@ -362,6 +363,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </ul>
 </div></section>
 <section class="chapter" id="ch3"><h2>Ch 3 — Customer agentic deployments</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Named deployments</h3>
 <p>This chapter catalogs what is publicly documented about real agentic deployments as of the 2026-12-08 snapshot. The evidence hierarchy matters: a signed capacity agreement (OpenAI–AMD 6GW) is a different species of evidence than a press mention of "AI use cases." The table below keeps those separations visible in a confidence column, and every row's underlying figures were verified against the sources listed in the research partial (research/analysis-qwen4-35b-a3b-part1-2.html).</p>
 <p>The deployments split into three archetypes: <strong>capacity commitments</strong> (GW-scale agreements between labs/foundations and silicon or cloud providers), <strong>production use-case fleets</strong> (an enterprise running hundreds of agent workloads on its own or rented infrastructure), and <strong>controlled pilot patterns</strong> (signed-mandate proofs-of-concept like JPMorgan's agentic-payments work with Hyundai Card and Kinexys). Buyers should locate themselves in one archetype before copying another's architecture.</p>
@@ -441,6 +443,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </ul>
 </div></section>
 <section class="chapter" id="ch4"><h2>Ch 4 — Detailed customer needs by segment</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Customers at a glance</h3>
 <p>This chapter converts the deployment patterns of Ch 3 into procurement requirements. Five segments behave differently enough that a single "best configuration" would be misleading: frontier labs buy capacity and interconnect at GW scale; hyperscalers buy memory and power at fleet scale; neoclouds buy financing structure and queue position; BYO operators buy rack designs and serviceability; self-hosted enterprises buy compliance and auditability. The table below is the chapter's map; the detailed pick tables that follow assume the reader has located their segment.</p>
 <p>Buying behavior differs as much as infrastructure need. Frontier labs sign multi-year capacity commitments (OpenAI–AMD 6GW); hyperscalers guide capex publicly ($700–828B combined, Fortune 2026-10-31); neoclouds live or die on debt terms; enterprises gate admission of agents (JPMorgan blocks outside agents, CNBC 2026-10-13). A pick that is rational for one segment is negligent for another — which is why every ranked table below carries a rationale column.</p>
@@ -619,6 +622,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 })();
 </script></section>
 <section class="chapter" id="ch5"><h2>Ch 5 — Market sizing</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Forecast vintages and scope</h3>
 <p>Every market-size number in this chapter carries a vintage and a scope. The 2026 figures below were compiled 2026-12-08 from operator guidance and press compilations; they are guidance figures (what operators <em>said</em> they would spend), not realized spend, except where noted (io-fund.com's H1 2026 actuals of $301B across the big four <span class="tag tag-reported">reported</span>). Guidance figures move during the year — Microsoft's ~$170B was already cut from a prior outlook because of third-party data-center delays <span class="tag tag-reported">reported</span> — so a single "the market size" number would be dishonest.</p>
 <p>Scope differences explain most of the spread. Fortune's 2026-10-31 compilation references $828B combined and includes SpaceX (up to $88B), a non-hyperscaler cloud name; GPU Smith and datacentres.com report ~$700–750B / $720–745B on presumably narrower definitions; walnutinvest.com's tracker shows full-year guidance ~$730B, almost double the prior year <span class="tag tag-reported">reported</span>. The chapter therefore presents the source band ($700–828B) rather than a point estimate, and charts each source's scope separately below.</p>
@@ -703,6 +707,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 })();
 </script></section>
 <section class="chapter" id="ch6"><h2>Ch 6 — China: the two-stack market and regulation</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>The two-stack market</h3>
 <p>China in late 2026 runs two compute stacks, and the split is now institutionalized. Stack one — the domestic stack — is being curated by the state: the first-ever inclusion of AI chips in a "secure and reliable" procurement list added nine domestic options including Hygon, Iluvatar CoreX, MetaX, and Moore Threads <span class="tag tag-reported">reported</span> (tomshardware.com; scmp.com, accessed 2026-12-08). Stack two — the foreign-accessible stack — is what remains purchasable under export controls, and it shrinks with every regulatory revision. The two stacks use different silicon, different software ecosystems, and increasingly different buyers; treating China as one market is the most common sizing error Western analyses make.</p>
 <p>Within the domestic stack, Huawei is the center of mass: it controls ~75% of China AI chip production, and the Ascend 910C is reported at ~60% of H100 inference performance <span class="tag tag-unverified">unverified</span> (secondary reporting via facebook.com/asiaonecom — this figure is reported-secondary, not benchmark-verified, and should be treated as directional). The nine new list entries matter because procurement lists in this market are demand guarantees: inclusion moves silicon from "available" to "procured at scale," regardless of raw performance.</p>
@@ -745,6 +750,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </ul>
 </div></section>
 <section class="chapter" id="ch7"><h2>Ch 7 — Compliance and legal constraints by region</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Regional AI, data, and sector rules</h3>
 <p>The EU is the only jurisdiction in this snapshot with a dated, enforceable AI statute affecting agentic deployments: GPAI (general-purpose AI) obligations and Commission/AI Office enforcement powers apply from <strong>2026-08-02</strong> <span class="tag tag-reported">reported</span> (digital-strategy.ec.europa.eu; taylorwessing.com; EC presscorner IP_26_1714, 2026-07-31). Fines for GPAI breaches run to €15M or 3% of worldwide turnover, with a higher tier for prohibited practices <span class="tag tag-reported">reported</span>. Article 50 transparency obligations — marking synthetic content — also apply from 2026-08-02 <span class="tag tag-reported">reported</span>, which lands directly on agent-generated content pipelines (Ch 19's workflow diagrams assume marking hooks exist).</p>
 <p>The transitional rule is the one procurement teams keep missing: models placed on the market <em>before</em> 2026-08-02 must still comply by <strong>2027-08-02</strong> under Art 111(3) <span class="tag tag-reported">reported</span>. That gives a one-year remediation window for installed bases — and it means 2027, not 2026, is the deadline that matters for legacy deployments. Member-state regulatory sandboxes are required by 2026-08-02 (Art 57) <span class="tag tag-reported">reported</span>; for builders, sandboxes are a compliance resource (supervised real-world testing) as much as a legal obligation.</p>
@@ -819,6 +825,7 @@ flowchart LR
 </ul>
 </div></section>
 <section class="chapter" id="ch8"><h2>Ch 8 — Who deploys what</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Operator patterns</h3>
 <p>Agentic capacity is being deployed by four operator patterns, and the patterns are not interchangeable: <strong>frontier labs</strong> buy at GW scale and dual-source silicon; <strong>hyperscalers</strong> sell managed capacity and own-silicon inference; <strong>neoclouds</strong> resell substrate under financing pressure; <strong>enterprises</strong> gate agent admission harder than they buy capacity. The deployments table below maps each pattern to its hardware posture with a confidence column, because the evidence classes differ: capacity announcements (OpenAI–AMD), audited registration disclosures (Cerebras), and press-reported use-case counts (JPMorgan) prove different things.</p>
 <p>The 2026 signature move is dual-sourcing at frontier scale. Meta commits 6GW of custom AMD MI450 capacity <span class="tag tag-reported">reported</span> while maintaining NVIDIA relationships; OpenAI's 6GW AMD deployment (announced 2025-10-06) sits alongside its Microsoft/NVIDIA footprint <span class="tag tag-reported">reported</span>. When the largest buyers hedge, every downstream buyer's negotiation position improves — but only if they can actually run two stacks, which is why portability (Ch 20) is the durable investment.</p>
@@ -899,6 +906,7 @@ flowchart LR
 </ul>
 </div></section>
 <section class="chapter" id="ch9"><h2>Ch 9 — Buyer and vendor priorities in order</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Buyer priorities, in order</h3>
 <p>Priority order matters because buyer constraints bind in sequence: you cannot benchmark what you cannot power, you cannot scale what you cannot admit agents to, and you cannot optimize TCO for a workload whose residency architecture is wrong. The table below orders eight priorities for the typical 2026 buyer (enterprise or neocloud-adjacent), each with a "why now" grounded in a verified fact and a falsifiable test. Frontier labs reorder the top rows (interconnect first); regulated enterprises reorder toward controls first — the order below is the median case.</p>
 <p>Two priorities are non-obvious but load-bearing. <em>Benchmark integrity</em> is a priority because the evidence base is harness-dependent: SWE-bench Verified spans 83.5%–98.2% across boards <span class="tag tag-reported">reported</span>, so a vendor's leaderboard score is a claim, not a specification. <em>Financing awareness</em> is a priority even for buyers who don't borrow, because your supplier's balance sheet is your supply chain: the guidance-to-actuals gap ($700–828B guidance vs $301B H1 actuals <span class="tag tag-reported">reported</span>) resolves somewhere, and the resolution path determines whether capacity you booked in 2026 exists in 2027.</p>
@@ -1006,6 +1014,7 @@ flowchart TD
 </div>
 </div></section>
 <section class="chapter" id="ch10" data-part="Part III"><h2>Ch 10 — First principles: what limits an agentic datacenter</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3 id="ch10-power">Power delivery: the 10× in four years</h3>
 <p>An agentic datacenter starts as an electrical problem. Rack IT power has grown roughly tenfold in four years: Hopper-era HGX H100 racks drew <span class="tag tag-reported">reported</span> ~30–40 kW for 8 GPUs; GB200 NVL72 racks <span class="tag tag-reported">reported</span> ~120–130 kW; GB300 NVL72 racks <span class="tag tag-reported">reported</span> 132–140 kW nominal with electrical-design-power (EDRp) peaks quoted up to 142–155 kW; Vera Rubin NVL72 ships in 156 / 187 / 227 kW profiles (MaxLPS / Max-Q / Max-P); Rubin Ultra "Kyber" is quoted at ~600 kW (a 2025 figure that may be revised); and Feynman-era platforms are discussed at the ~1 MW class. Per-GPU power follows the same curve: Blackwell ~1,000–1,400 W per GPU, Rubin guidance ~1,800 W (Max-Q) to ~2,300 W (Max-P), with NVIDIA datasheets assuming 1,800 W/GPU in NVL4 benchmarks. <span class="tag tag-reported">reported</span></p>
 <p>Every generation invalidated the previous electrical design, which is why buyers should treat rack power as a moving target rather than a spec sheet line. GB300 needs 8×33 kW power shelves on a 50 V DC busbar; Rubin needs 4×110 kW shelves and 2×100 A whips per shelf; Kyber is designed around 800 VDC facility-to-rack distribution because 54 V busbars would consume up to 64U of rack space and ~200 kg of copper per 1 MW rack. HPE suggests provisioning busways for 192 kW EDP per GB300 rack — i.e., design headroom above nameplate. <span class="tag tag-reported">reported</span></p>
@@ -1072,6 +1081,7 @@ try{
 </script>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08 unless noted): research notes file analysis-qwen4-35b-a3b-part3-4.html (snapshot 2026-12-06) citing Supermicro GB300 datasheet (2025-09), HPE QuickSpecs a50009244enw, NVIDIA nvl72-ai-factory docs (2026-03), Lightyard Vera Rubin note (2026-10-22), Tom's Hardware Vera Rubin deep dive (2025-11-17), Lenovo LP2357 (2026-08-30), AIxEnergy weekly benchmarks (2026-12-02/03), dchub.cloud interconnection queue (Dec 2026), Kardashev Labs queue tracker (2026-11-04), Modo Energy (2026-11-03), TrendForce HBM bulletin (2026-11-19) and press (2026-09-29, 2026-12-01), TechRadar (2026-11-11), vlsi.kr (2026-11-14), Counterpoint via vlsi.kr.</p></section>
 <section class="chapter" id="ch11"><h2>Ch 11 — Rack architecture design</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3 id="ch11-compute">Compute: what goes in the rack</h3>
 <p>A modern agentic rack mixes three compute roles that were once separate machines: GPU/accelerator trays for model inference and prefill, CPU hosts for sandboxes, orchestration, and KV offload, and DPU/NIC silicon that moves bytes between them. The compute table below maps current options to design guidance. The CPU side is now a first-class citizen: Intel's Xeon 6+ "Clearwater Forest" launched June 1, 2026 with up to 288 Darkmont E-cores per socket on Intel 18A (LGA 7529, 12-channel DDR5, 96 PCIe 5.0 lanes + CXL, 330–450 W, 576 MB L3), AMD ships EPYC 9965 "Turin Dense" with 192 Zen 5c cores / 384 threads per socket (500 W default TDP, cTDP 450–500 W, 12-channel DDR5 to 6000/6400 MT/s, 128 PCIe 5.0 lanes, 384 MB L3, $11,988 at 1k-unit tray pricing), and AWS's Graviton5 (GA June 10, 2026) packs 192 Neoverse V3 cores on TSMC 3nm with PCIe Gen6 and DDR5-8800. <span class="tag tag-reported">reported</span></p>
 <p>Intel's own rack reference design — up to 128 CPUs, 36,864 E-cores, and 384 TB of DDR5 in a 100 kW envelope — is effectively a CPU-sandbox rack spec, and commercial customers for Xeon-based disaggregated racks (Together.AI, Vector Core Compute per the research notes) confirm the pattern: agentic platforms are being sold as CPU+accelerator+memory combos, not GPU-only. <span class="tag tag-reported">reported</span></p>
@@ -1162,6 +1172,7 @@ flowchart TB
 </div>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08): AMD EPYC 9965 product page (amd.com) and 9005-series overview; Intel Xeon 6+ product brief (via CDW); HPCwire/NVIDIA CPO announcements (Quantum-X/Spectrum-X Photonics); Marvell press release 2026-03-17 (Structera S 30260) and StorageReview OCP coverage (Structera X 3406/3506); research notes analysis-qwen4-35b-a3b-part5-6.html (snapshot 2026-12-06) for Clearwater Forest, Graviton5, Helios, Nitro v7 figures; NVIDIA Dynamo documentation (docs.nvidia.com/dynamo).</p></section>
 <section class="chapter" id="ch12"><h2>Ch 12 — Memory</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3 id="ch12-tiers">Memory tiers: the agentic memory hierarchy</h3>
 <p>Agentic workloads touch more memory tiers in one session than a training job does: HBM holds weights and active KV, host DDR5 holds session state and spill, CXL-attached memory holds pooled KV for other sessions, and NVMe holds snapshots. The tier table below uses vendor-reported figures where available and marks derived numbers as estimates. The defining 2026 change is HBM4: JEDEC published JESD270-4 in April 2025 (2,048-bit interface, 32 channels, 8 Gb/s baseline → ~2 TB/s per stack), and all three DRAM makers now ship or sample faster parts — Samsung claims 11.7 Gb/s base, up to 13 Gb/s, and up to 3.3 TB/s per stack with 24–36 GB 12-high (48 GB 16-high planned); SK hynix reports &gt;10 Gb/s; Micron reports &gt;11 Gb/s and &gt;2.8 TB/s per stack, with 36 GB 12-high volume shipment in Q1 2026 designed for NVIDIA Vera Rubin. <span class="tag tag-reported">reported</span></p>
 <p>Supply reality shapes what you can buy: TrendForce forecasts HBM bits +40–55% in 2027 with blended ASP +121–122% YoY to $3.70/Gb, and vendors are downgrading HBM capacity per device (MI450X at 288 GB vs MI455X at 432 GB) — which is exactly why KV-cache offload to cheaper tiers became a product category in 2026. <span class="tag tag-reported">reported</span></p>
@@ -1283,6 +1294,7 @@ try{
 </script>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08): JEDEC JESD270-4 HBM4 standard announcement (April 2025, via industry press); Samsung Semiconductor newsroom HBM4 release (2026-02-12); SK hynix newsroom (2025-09-12) and Q2 2026 call coverage; Micron HBM4 product page; aquanode.io HBM3E-vs-HBM4 comparison (2026-10-08); Marvell Structera press (2026-03-17) and StorageReview OCP coverage (2026-10-13); Penguin Solutions MemoryAI release (2026-03-16) and CXL DDR4 module release (2026-12-07); Tom's Hardware UT Arlington/Intel SC26 CXL study (2026-11-24); Montage Technology DCD demo blog (2026-06-22); StorageReview XCENA MX1 / SK hynix OCP coverage; research notes files (snapshots 2026-12-06).</p></section>
 <section class="chapter" id="ch13"><h2>Ch 13 — Network flow diagrams</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3 id="ch13-intrarack">Intra-rack and pod flows</h3>
 <p>Inside a rack, four networks coexist and they have very different traffic shapes: the scale-up domain (NVLink6 at 260 TB/s per Rubin rack; Helios claims 1.4 PB/s scale-up) carries tensor-parallel all-to-all and KV movement between GPU trays; the scale-out fabric (800G-class NICs such as ConnectX-9) carries pipeline-parallel and cross-rack traffic; the front-end network carries request/response and tool egress; and the sandbox network carries agent-generated traffic from CPU-hosted microVMs. Keeping these on separate leaves/queues is the difference between a predictable p99 and a noisy one. <span class="tag tag-reported">reported</span> speeds; separation is design judgment (<span class="tag tag-estimate">estimate</span>).</p>
 <p>The diagram below annotates each edge with typical payload sizes and hop latencies. All payload/latency figures are <span class="tag tag-estimate">estimate</span> planning arithmetic unless a vendor figure is cited inline; thick arrows mark transfers that can exceed 10 MB (weights, KV blocks, snapshots, image batches).</p>
@@ -1391,6 +1403,7 @@ flowchart TB
 </div>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08): NVIDIA Dynamo documentation (docs.nvidia.com/dynamo — disaggregated serving, KV-aware routing, NIXL); research notes snapshots 2026-12-06 (NVLink6 260 TB/s, Helios 1.4 PB/s, CX9, Firecracker boot figures via vendor-reported sources); Ch 7 regional compliance table (sibling chapter).</p></section>
 <section class="chapter" id="ch14"><h2>Ch 14 — Cooling, power, and facility checklist</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3 id="ch14-checklist">Facility checklist</h3>
 <p>The facility checklist below converts the physics of Ch 10–11 into pass/fail tests a buyer can run before signing a colocation or build lease. Every "target/evidence" cell cites the reported figures from this book's research base; every test is written so a non-expert can run it and get a yes/no. The single most common failure mode in 2026 is not chips — it is a facility that can cool 40 kW per rack meeting a sales team that promised 227 kW. <span class="tag tag-estimate">estimate</span> (framing), with the underlying numbers <span class="tag tag-reported">reported</span>.</p>
 <p>Use the checklist in order: power envelope first (everything else follows), then heat rejection, then grid/timeline, then redundancy and operations. A facility that fails the rack-power test cannot be fixed with software; a facility that fails the queue-position test can sometimes be fixed by re-siting. <span class="tag tag-estimate">estimate</span> (process judgment).</p>
@@ -1438,6 +1451,7 @@ flowchart TB
 </div>
 <p class="small" style="color:var(--muted)">Sources for this chapter: research notes analysis-qwen4-35b-a3b-part3-4.html (snapshot 2026-12-06) citing Supermicro/HPE/Lenovo datasheets, AIxEnergy benchmarks (2026-12-02/03), dchub.cloud (Dec 2026), Modo Energy (2026-11-03), TrendForce (2026-11-19/12-01), TechRadar (2026-11-11), vlsi.kr (2026-11-14); accessed 2026-12-08.</p></section>
 <section class="chapter" id="ch15"><h2>Ch 15 — Reference rack designs</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h2 id="ch15-body">Ch 15 — Reference rack designs</h2>
 
 <p>
@@ -1737,6 +1751,7 @@ try{
 }catch(e){ if(window.console&&console.warn) console.warn('Ch 15 charts failed:',e); }
 </script></section>
 <section class="chapter" id="ch16" data-part="Part IV"><h2>Ch 16 — Anatomy of agentic workloads</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h2 id="ch16-body">Ch 16 — Anatomy of agentic workloads</h2>
 
 <p>
@@ -1877,6 +1892,7 @@ try{
 }catch(e){ if(window.console&&console.warn) console.warn('Ch 16 charts failed:',e); }
 </script></section>
 <section class="chapter" id="ch17"><h2>Ch 17 — Orchestration, snapshots, and scheduling</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h2 id="ch17-body">Ch 17 — Orchestration, snapshots, and scheduling</h2>
 
 <p>
@@ -2061,6 +2077,7 @@ try{
    so the defensive re-render was redundant. */
 </script></section>
 <section class="chapter" id="ch18"><h2>Ch 18 — Multi-agent swarms</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3 id="ch18-what-is-a-swarm">18.1 What a "swarm" is — and the naming trap</h3>
 <p>A multi-agent swarm is several concurrent agent instances coordinating to decompose one task: fan-out to workers, then fan-in to a merge point. The industry vocabulary for these shapes is unstable, and buyers lose time in the collision. OpenAI's original experimental project literally named <em>Swarm</em> was retired in favor of the Agents SDK's <em>Handoffs</em> primitive; LangGraph ships an unrelated prebuilt peer-to-peer handoff library called <code>langgraph-swarm</code>; and a third, larger framework named <em>Swarms</em> (Kye Gomez, swarms.ai) ships nearly all six coordination topologies in one package. None of the three share code, and none is the same product as the others. <span class="tag tag-reported">reported</span> (rework.com framework survey, 2026-11-02; ryanalberts.github.io harness comparison, 2026-06-11)</p>
 <p>Underneath the branding, every surveyed framework implements a small family of topologies: supervisor/orchestrator-worker, sequential pipeline, hierarchical manager tree, peer-to-peer handoff, concurrent fan-out/fan-in, and group-chat/shared-topic (blackboard). Microsoft merged AutoGen and Semantic Kernel into Microsoft Agent Framework, which reached 1.0 GA for .NET and Python on 2026-04-03 with five stable orchestration patterns (Sequential, Concurrent, Handoff, Group Chat, Magentic); AutoGen's own README now says Microsoft provides no bug fixes, security fixes, new features, or support and points new users to Agent Framework. <span class="tag tag-reported">reported</span> (rework.com, 2026-11-02; agentopsguide.com, 2026-11-05)</p>
@@ -2168,6 +2185,7 @@ flowchart TD
 })();
 </script></section>
 <section class="chapter" id="ch19"><h2>Ch 19 — Workflow diagrams: how agents solve common problems</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Most "agents" in production are not novel architectures — they are a handful of recurring workflow shapes with different plumbing. This chapter decomposes six of those shapes: the coding agent, the deep-research swarm, customer service, financial compliance, computer-use, and the data analyst. For each we show the same three artifacts: a comparison card grid (reported fields separated from unverified ones), a stage-time pie chart of <em>active agent time</em>, and a flow diagram with per-stage time/bottleneck estimates. Every time figure without a source is an <span class="tag tag-estimate">estimate</span>; human-approval wait time is excluded from the active-time pies and called out in each caption.</p>
 <p>The honest meta-finding across all six workflows is that <strong>the harness, the benchmark board, and the metric definition move published numbers more than the model does</strong>. The coding-agent section shows SWE-bench Verified scores for one model ranging from 83.5% to 98.2% depending on board and harness; the customer-service section shows the same deployments reported as 15% to 98.3% "resolution" depending on who measured. When you compare vendors, compare the whole stack — model, harness, board, metric — or don't compare at all.</p>
 <p>Read the flow diagrams as templates: if a vendor's diagram does not match one of these shapes, either they have a genuinely new topology (rare) or they have not documented their topology (common). Access date for all sources below: <strong>2026-12-08</strong>.</p>
@@ -2512,6 +2530,7 @@ try{
 })();
 </script></section>
 <section class="chapter" id="ch20"><h2>Ch 20 — Agentic stacks</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Five deployment modes, one stack decomposition</h3>
 
 <p>Every agentic deployment, however it is bought, decomposes into the same five rows: <strong>control
@@ -2664,6 +2683,7 @@ engines decide what the bytes mean.</p>
 </ul>
 </div></section>
 <section class="chapter" id="ch21" data-part="Part V"><h2>Ch 21 — Next steps by player</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>The agentic-AI capacity ecosystem in late 2026 is defined by physical constraints: HBM4 supply, CoWoS packaging, grid interconnection, and facility cooling. Every major player—NVIDIA, AMD, Intel, Arm/AWS, hyperscalers, and neoclouds—faces the same underlying test: deliver rack-scale volume at promised power densities while software maturity (ROCm, oneAPI, vLLM-on-AMD, CUDA) lags hardware announcements. The next steps below are sequenced by player, with the "where argued/test" column linking each move to its evidence base and buyer decision point.</p>
 
 <p>For buyers and builders, the 2026–2027 procurement window is a negotiation over CPX-style decode SKUs, memory downgrades (MI450X at 288 GB vs MI455X 432 GB), and rack power guarantees. Treat every vendor roadmap as a claim to be tested, not a conclusion. The table below is not a forecast; it is a checklist of what to qualify, what to negotiate, and what to watch.</p>
@@ -2735,6 +2755,7 @@ engines decide what the bytes mean.</p>
 
 <p>For detailed workload fit, benchmark selection, and purchase-use mapping, see Ch 22 / Performance/throughput next steps table and Ch 22 / Benchmarks for purchase table.</p></section>
 <section class="chapter" id="ch22"><h2>Ch 22 — Next steps for performance and throughput workloads</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Performance planning for agentic workloads in late 2026 is dominated by four physical constraints: HBM4 supply (3–4x commodity DRAM wafer area per bit-equivalent, blended HBM ASP forecast +121–122% YoY into 2027), interconnect bandwidth (NVLink6 260 TB/s vs CX9 28.8 TB/s vs 1.6 Tbps Nitro v7), host memory capacity (DDR5 16Gb chip contract price $8.70 in Oct 2025 → $48 in Sep 2026, +451%), and cooling (120–227 kW per rack for Rubin NVL72, 600 kW class for Kyber). The tables below map workload families to bottleneck and next-step actions.</p>
 
 <p>This chapter is written for buyers and builders who must choose between NVIDIA Rubin, AMD Helios, Intel Xeon 6+, AWS Graviton5/Trainium3, and custom silicon (Google TPU, Microsoft Maia, AWS Trainium). The "bottleneck" column is not a vendor claim; it is a physical limit that every stack must respect. The "memory/interconnect/host/storage/cooling" columns map to the rack design decisions in Ch 11–15.</p>
@@ -2902,6 +2923,7 @@ engines decide what the bytes mean.</p>
 
 <p>Vendor co-design is the dominant strategy in 2026: NVIDIA pairs Rubin GPU with Vera CPU and CX9 NIC; AMD pairs MI455X with EPYC Venice; Intel pairs Clearwater Forest with Crescent Island and SambaNova RDU; AWS pairs Graviton5 with Trainium3 and Nitro v7. Buyers should test portability before committing: ROCm vs CUDA, oneAPI vs CUDA, and custom silicon (TPU, Trainium, Maia) all carry vendor lock-in risk. The "portability" chip above is not a guarantee; it is a checklist of what to qualify.</p></section>
 <section class="chapter" id="ch23" data-part="Part VI"><h2>Ch 23 — Vendor SWOT analysis</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Vendor SWOT analysis is not a ranking; it is a map of exposure. Each player—NVIDIA, AMD, Intel, Arm/AWS, and Meta (cross-cutting)—has strengths that are real, weaknesses that are structural, opportunities that are conditional, and threats that are systemic. The 6-card interactive SWOT summary below reveals full reasoning on hover/click/focus, with confidence chips indicating whether each claim is <span class="tag tag-reported">reported</span>, <span class="tag tag-estimate">estimate</span>, or <span class="tag tag-unverified">unverified</span>.</p>
 
 <p>The "bust exposure" table is the risk map: debt, commitments, debt/revenue ratios, and exposure ratings. Highlighted rows (High/Medium-high) are not predictions; they are where the systemic risk concentrates. Buyers and financiers should use this table to negotiate SLA penalties, diversify suppliers, and watch for credit-market signals.</p>
@@ -3046,6 +3068,7 @@ try {
 
 <p>The fleet mix chart is an estimate, not a measured market share. It is based on public deployments (Ch 3 / Named deployments table, Ch 3 / Provider footprints table) and vendor announcements. Buyers should not assume these ratios apply to their own fleet; use them as a planning baseline, not a commitment.</p></section>
 <section class="chapter" id="ch24"><h2>Ch 24 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>This chapter is a snapshot as of 2026-12-08 of what AMD, Nvidia, and Arm/AWS are optimizing for, what evidence supports that reading, and what would falsify it. A strategic priority is only real if it shows up in commitments — purchase agreements, foundry bookings, hiring, and product cadence. Where the evidence is a vendor claim, it is tagged <span class="tag tag-reported">reported</span>; where the reading is the writer's inference, it is tagged <span class="tag tag-estimate">estimate</span>.</p>
 
 <p>The three companies are pursuing three different endgames. Nvidia is defending a full-stack monopoly (chip + interconnect + software + acquisition of decode silicon via Groq). AMD is buying share with anchor-customer deals and price/performance. Arm/AWS is vertically integrating the cloud itself so that the silicon choice stops mattering to the customer. Each endgame has a different failure mode, and the "what to test" column below is how a buyer can tell early which endgame is winning.</p>
@@ -3099,6 +3122,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="ch25"><h2>Ch 25 — Vendor claims: a critical audit</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Every vendor number in this book began as a headline. Headlines are optimized for launch events, not for procurement. This chapter audits the major 2026 claims by placing the headline figure next to the most conservative defensible reading, explaining why the headline is bigger, and giving a verdict a buyer can act on. The method is simple: for each claim, ask (1) what exactly is being measured, (2) at what precision, batch, and utilization, (3) whether the comparison baseline is matched, and (4) whether an independent party has reproduced it.</p>
 
 <p>The claim multiplier chart below uses a log scale because the spread between headline and conservative readings spans more than an order of magnitude for some claims and less than 2x for others. A multiplier of 1.0 means the headline equals the most conservative defensible reading; multipliers above 3 should trigger independent verification before any purchase decision.</p>
@@ -3274,6 +3298,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="ch26"><h2>Ch 26 — Job-posting intelligence</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Job postings are the cheapest public signal of strategy: a company posts what it intends to fund next quarter, before earnings calls describe it. This chapter reads 2026 posting and layoff data for the major players. Unlike most speculative sections of this book, the core figures here are dated and tracker-sourced — the layoff totals come from three independent trackers (Challenger, Gray &amp; Christmas; TrueUp; layoffs.fyi), and open-role counts were compiled from company careers sites and Greenhouse/Ashby job boards in late November / early December 2026 (article sources read 2026-12-04; this chapter accessed 2026-12-08).</p>
 
 <p>The headline pattern is substitution, not contraction: 2026 tech layoffs exceeded the full-year 2025 total (Challenger counts 178,450 US tech cuts Jan–Nov vs 154,445 for all of 2025), while data-center, AI-deployment, and AI-sales roles are hired aggressively at the same companies making the cuts. For a buyer of agentic capacity, the signal is that labor is being reallocated from general software work toward the physical build-out and toward selling agentic products — consistent with the capex and backlog data in Ch 5 and Ch 21.</p>
@@ -3426,6 +3451,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="ch27"><h2>Ch 27 — Scenarios</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Scenarios are not forecasts. They are structured "what if" frames that let buyers and financiers test whether their procurement and financing decisions survive being wrong about the future. The six scenarios below — AI boom, AI bust, custom silicon, efficiency shock, supply shock, and financing shock — are drawn from the forces documented in Ch 2 (market forces) and the physical constraints in Ch 10–14. Each scenario is internally consistent; none requires predicting the future, only specifying what observations would confirm it.</p>
 
 <p>The method: for each scenario, state what it looks like in observable terms, what buyers should do, and what vendors should do. Then the 6-card matrix below reveals the full row (observable signals, buyer moves, vendor moves, hedge) on hover, click, or keyboard focus. Scenario likelihoods are deliberately not stated as point probabilities in this chapter; the judgmental likelihood-vs-impact view lives in Ch 29 / Risk bubble chart, tagged estimate.</p>
@@ -3557,6 +3583,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="ch28"><h2>Ch 28 — What breaks: devil's advocate across the analysis</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Every analysis in this book is a set of assumptions wearing evidence. This chapter takes the strongest counter-argument to each major position taken in Parts II–VI and states what observation would break the analysis. The purpose is not skepticism for its own sake; it is to convert the book's conclusions into a monitoring list. If a position below breaks, the affected chapters should be re-read with the new observation in mind — that is the intended failure mode of this chapter, and it working is success, not embarrassment.</p>
 
 <p>The devil's-advocate method used here: for each position, ask (1) who benefits from believing it, (2) what would have to be true for it to be wrong, and (3) what cheap observable would reveal that first. Positions are stated at the strength the evidence supports — some are <span class="tag tag-reported">reported</span>-backed and robust, others are <span class="tag tag-estimate">estimate</span>-backed and fragile; the table marks which.</p>
@@ -3637,6 +3664,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="ch29"><h2>Ch 29 — Red team: strategic options under catastrophic scenarios</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>Red-teaming is adversarial planning: assume the bad thing happens, then work out who benefits, who loses, and what the rational pre-position is. This chapter covers seven catastrophic frames — bubble burst, credit crunch, local-AI demand destruction, efficiency shock, export/supply shock, power/grid failure, and regulatory shock. Likelihood and impact figures here are judgmental and tagged <span class="tag tag-estimate">estimate</span> throughout; they are ordinals (Low/Medium/High) rather than probabilities, because assigning precise probabilities to catastrophic scenarios without a base rate is false precision.</p>
 
 <p>The red-team verdict column is the actionable output: for each scenario, the option that survives being wrong. Note the asymmetry running through all seven: most catastrophic scenarios are survivable for buyers with portable workloads and diversified suppliers, and unsurvivable-as-written-for for buyers with sole-sourced, deeply-integrated, pre-paid capacity. The scenarios are frames, not fortunes.</p>
@@ -3787,6 +3815,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="appA" data-part="Appendices"><h2>Appendix A — Method and confidence</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>This appendix documents how every factual claim in this book was classified and what each classification does and does not guarantee. The three-level evidence vocabulary (<span class="tag tag-reported">reported</span>, <span class="tag tag-estimate">estimate</span>, <span class="tag tag-unverified">unverified</span>) is applied inline at the claim level, not at the chapter level: a single paragraph can legitimately mix all three. The confidence model below is the contract between the research process and the reader.</p>
 
 <h3>Confidence model</h3>
@@ -3836,6 +3865,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="appB"><h2>Appendix B — Sources and confidence notes</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>This appendix compiles the key sources behind Chapters 21–29 and the appendices, compiled from the research partials (snapshot 2026-12-06, all research-partial access dates 2026-12-06) and the writer's targeted supplementary searches (access dates 2026-12-08 where noted). "What it supports" states the specific claims each source grounds; "caveats" states what the source cannot support. Sources marked <em>secondary</em> reached this book via trackers or aggregators rather than primary documents; that distinction is preserved per Appendix A.</p>
 
 <h3>Source notes</h3>
@@ -3969,6 +3999,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="appC"><h2>Appendix C — Generation record / reproduction notes</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>This appendix is the artifact ledger for the chapter set it documents: which sections were generated, what artifacts each contains, and how the set can be reproduced. Per the project README, no changelog narrative is required — the ledger below is the record. Generation metadata: model qwen4-35b-a3b (this research/writer pass), generation date 2026-12-08, research-partial snapshot 2026-12-06.</p>
 
 <h3>Artifact ledger</h3>
@@ -4085,6 +4116,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="appD"><h2>Appendix D — Recent developments (to 2026-12-06)</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <p>This appendix is the dated timeline of developments grounding Chapters 21–29, compiled from the research partials (snapshot 2026-12-06) and the writer's supplementary searches (2026-12-08). Dates are as sourced; where sources disagree on a date, both are shown. Confidence uses the Appendix A vocabulary: <span class="tag tag-reported">reported</span> = company/press statement, <span class="tag tag-estimate">estimate</span> = computed/judgment, <span class="tag tag-unverified">unverified</span> = contested or single-source.</p>
 
 <h3>Dated developments table</h3>
@@ -4317,6 +4349,7 @@ try {
 </ul>
 </div></section>
 <section class="chapter" id="appE"><h2>Appendix E — TCO calculator (interactive)</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>What this calculator does</h3>
 
 <p>Appendix E is a planning instrument, not a quote. It converts eight inputs you control — capital
@@ -4471,6 +4504,7 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
 })();
 </script></section>
 <section class="chapter" id="appF"><h2>Appendix F — Stakeholder user stories</h2>
+<p style="margin:8px 12px;font-family:sans-serif"><a href="#main">← Back to main report</a></p>
 <h3>Who this book is for, and what each reader should do with it</h3>
 
 <p>The README defines the audience as buyers, builders, and financiers of agentic-AI capacity, and

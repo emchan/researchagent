@@ -277,3 +277,17 @@ and dispatch.md §3.4 (memory-stage variants: submission unchanged, residency di
 Regenerated; parser audit still 0 problems; in-container checker passes index/dispatch/
 drivers mirrors. tensorverify aihw bullet now names managed-memory migration/coherence
 semantics; isa-sage memory-ops scope notes UVM/HMM as driver-level cross-ref.
+
+## 2026-12-11 — AMD ROCm Programming Guide noted in drivers.md
+
+AMD ROCm/HIP subsection intro now links the official AMD ROCm Programming Guide
+(handbook v10.2.0, rocm-handbook.amd.com/projects/amd-rocm-programming-guide) alongside
+ROCm/Instinct docs — HIP programming model, runtime/memory management, graphs.
+Canonical cataloguing in aihw; tensorverify ISA References notes it too.
+
+## 2026-12-11 — QEMU CXL emulation noted in drivers.md UVM/HMM section
+
+Added emulation/testbed pointer (QEMU CXL device model: CXL 2.0+ hosts/switches/Type 3,
+CFMW/HDM interleaving) after the UVM-vs-HMM comparison table: single-host functional
+emulation only (no coherency/fabric emulation), useful for driver/software bring-up of
+host-managed memory paths, not hardware coherence evidence. Canonical refs in aihw.

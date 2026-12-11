@@ -67,9 +67,10 @@ with the live search box. Apply the same navigation, anchor, accessibility, attr
 disclaimer, and rendering checks. Keep generated content synchronized with subproject READMEs;
 provide a reproducible generator rather than maintaining a second hand-written copy when
 practical. The root index must open with an executive summary — the first content after the
-header — giving every subproject a clear link to its published page on the site
-(https://emchan.github.io/researchagent/<slug>/), not to a GitHub tree or a checked-in output
-copy, and a one-line description, generated from
+header — giving every subproject a clear relative link to its published page (`<slug>/`
+from the top-level page — never an absolute Pages/GitHub URL or a checked-in output copy,
+so the links work on the deployed site, GitHub, forks, and local serving alike) and a
+one-line description, generated from
 the same project list and scope sources as the rest of the index (never hand-maintained
 separately).
 

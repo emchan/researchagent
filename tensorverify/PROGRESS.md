@@ -208,3 +208,20 @@ aihw cross-reference bullet now explicitly includes managed-memory (UVM/HMM)
 migration/coherence semantics in tensorverify's scope — mechanism canonical in
 hwaccel/docs/drivers.md (new UVM/HMM section) + dispatch.md §3.4, hardware/page-size
 facts in aihw. No report content changed.
+
+## 2026-12-11 — ISA references: AMD ROCm Programming Guide noted
+
+Added to README ISA References: AMD ROCm Programming Guide (handbook v10.2.0,
+https://rocm-handbook.amd.com/projects/amd-rocm-programming-guide/en/latest) as the
+HIP-level programming-model/runtime/memory-management companion to the AMD
+machine-readable ISA XML (streams, graphs, cooperative groups, unified memory/HMM
+entry points). Catalogued canonically in aihw, linked from hwaccel drivers.md.
+No report content changed.
+
+## 2026-12-11 — QEMU system targets noted as implementation references (step 9)
+
+Step 9 source list now names QEMU system targets
+(https://www.qemu.org/docs/master/system/targets.html) as the functional-emulation
+implementation references per platform; canonical per-family QEMU target/source/limit
+recording lives in isa-sage (README step 1 + cheat-sheet QEMU line). No report content
+changed.

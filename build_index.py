@@ -571,7 +571,7 @@ def main() -> None:
         rendered_projects.append(render_project(project, scope, boundaries, outline))
 
     exec_items = "".join(
-        f'<li><strong><a href="{project.published_url}">'
+        f'<li><strong><a href="{project.slug}/">'
         f"{html.escape(project.name)}</a></strong> — {html.escape(ONELINE.get(project.slug, root_scope(project.slug)))}</li>"
         for project in PROJECTS
     )

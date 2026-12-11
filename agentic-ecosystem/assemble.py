@@ -34,6 +34,16 @@ for sec_id, content in sorted(frags.items()):
     else:
         print(f'WARN: no placeholder found for {sec_id}', file=sys.stderr)
 
+# Chapter fragments carry a standalone back-link (../index.html -> the folder index when a
+# chapter is opened on its own). Inside the assembled book that must target the book itself
+# (#main), not the repository root index.
+html = html.replace('href="../index.html">\u2190 Back to main report', 'href="#main">\u2190 Back to main report')
+# Re-apply responsive table wrapping + overflow rules (skeleton alone does not carry them;
+# checked-in books were wrapped post-assembly — keep assembled output in sync by construction).
+if '.tablewrap' not in html:
+    html = re.sub(r"<table\b.*?</table>", lambda m: '<div class="tablewrap">' + m.group(0) + "</div>", html, flags=re.S)
+    html = html.replace("</style>", ".tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}body{overflow-wrap:anywhere}pre{overflow-wrap:normal}\n</style>", 1)
+
 with open(os.path.join(BASE, OUTNAME), 'w', encoding='utf-8') as f:
     f.write(html)
 

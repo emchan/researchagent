@@ -190,3 +190,25 @@ Directive:
 - Final working-tree change set (all uncommitted, nothing pushed by this agent): PROGRESS.md (this log), hwaccel/helpers/make_sa_html.py (back-link + overflow-wrap CSS), 31x hwaccel/static-analysis/*/index.html (regenerated), plus the external process's README.md / REPORTING.md / build_index.py / index.html edits.
 
 - Status: COMPLETE
+
+## 2026-12-11 CST — follow-up 6: top-level TOC links made relative
+
+Per user instruction: executive-summary links in the generated root index and the
+Projects-table project links in this README now use relative paths (`<slug>/`) instead of
+absolute https://emchan.github.io/researchagent/<slug>/ URLs (superseding the previous
+published-URL convention; relative links resolve identically on Pages, GitHub, forks, and
+local serving). REPORTING.md Repository-level index + README Crosscutting bullet updated
+to match. Per-project card "GitHub project" links unchanged. Verified: 8/8 relative exec
+links (0 absolute emchan/github in exec segment), 8/8 relative README project links,
+parser audit clean, in-container checker passes index.html. Nothing pushed.
+
+## 2026-12-11 CST — follow-up 7: exec-summary links relative; back-links tested + book assemble rebasing
+
+- Top-level TOC links are relative (<slug>/) in root index exec summary + README Projects
+  table (superseding absolute Pages URLs); REPORTING/README directive wording updated.
+  Per-project card GitHub links unchanged.
+- Back-link directive strengthened in root README Crosscutting conventions ("and test for
+  it") + Publishing step 3 now requires back-link verification after regeneration.
+- Agentic book: assemble.py rebases standalone chapter ../index.html back-links to
+  in-book #main and re-applies table wrapping by construction; book regenerated clean.
+- ISA Sage completion run launched separately via podman directive (see entries below).
