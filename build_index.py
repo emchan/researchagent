@@ -88,6 +88,20 @@ PROJECTS = [
 PROJECT_SLUGS = [project.slug for project in PROJECTS]
 
 
+# One-line descriptions for the executive summary (keep in sync with the Focus column of the
+# root README Projects table; the generator emits them, never hand-edit index.html).
+ONELINE = {
+    "applications": "Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.",
+    "disruptive": "Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.",
+    "llm": "Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.",
+    "aihw": "AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.",
+    "hwaccel": "Real-world hardware acceleration — kernel catalogs, per-project findings, backend gaps, and repository evidence.",
+    "tensorverify": "Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.",
+    "isa-sage": "ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.",
+    "agentic-ecosystem": "Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.",
+}
+
+
 def slugify(value: str) -> str:
     value = re.sub(r"[*`_\[\]()]", "", value).strip().lower()
     value = re.sub(r"[^a-z0-9]+", "-", value).strip("-")
@@ -207,14 +221,13 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
     source_readme = project.source_url
     published_link = render_link("Published project", project.published_url, "project-link")
     readme_link = render_link("Project README", source_readme, "project-link")
-    local_output_link = ""
-    local_output = ROOT / project.slug / "index.html"
-    if local_output.exists():
-        local_output_link = render_link(
-            "Checked-in generated output",
-            f"{project.slug}/index.html",
-            "project-link",
-        )
+    # Link to the project's source on GitHub (tree URL) rather than a checked-in output copy,
+    # so the link stays correct on forks/mirrors and always lands on the current README tree.
+    github_link = render_link(
+        "GitHub project",
+        f"https://github.com/emchan/researchagent/tree/main/{project.slug}",
+        "project-link",
+    )
 
     outline_items = []
     for index, item in enumerate(outline, start=1):
@@ -231,7 +244,7 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
         )
 
     links = "\n        ".join(
-        link for link in [published_link, readme_link, local_output_link] if link
+        link for link in [published_link, readme_link, github_link] if link
     )
     boundaries_html = ""
     if boundaries:
@@ -253,7 +266,7 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
     """
 
 
-def render(projects_html: str, model: str, generated_date: str) -> str:
+def render(projects_html: str, exec_html: str, model: str, generated_date: str) -> str:
     search_results_heading = heading(2, "search-results-heading", "Search results")
     page_heading = heading(1, "researchagent", "researchagent")
     shared_link = render_link("Shared report scaffolding", "REPORTING.md")
@@ -330,6 +343,7 @@ def render(projects_html: str, model: str, generated_date: str) -> str:
       max-height: 320px; overflow-y: auto;
     }}
     .search-results li {{ margin: 4px 0; }}
+    .exec-summary li {{ margin: 6px 0; }}
     .search-results a {{
       display: block; padding: .45em .6em; border-radius: 8px; text-decoration: none;
     }}
@@ -372,6 +386,7 @@ def render(projects_html: str, model: str, generated_date: str) -> str:
   </header>
 
   <main id="main">
+    {exec_html}
     <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
       {heading(2, "project-search-panel-heading", "Find a project or outline item")}
       <p class="search-help">Live search filters projects and outline entries. Results link to
@@ -555,9 +570,22 @@ def main() -> None:
         outline = project_outline(project.slug, text)
         rendered_projects.append(render_project(project, scope, boundaries, outline))
 
+    exec_items = "".join(
+        f'<li><strong><a href="https://github.com/emchan/researchagent/tree/main/{project.slug}">'
+        f"{html.escape(project.name)}</a></strong> — {html.escape(ONELINE.get(project.slug, root_scope(project.slug)))}</li>"
+        for project in PROJECTS
+    )
+    exec_html = (
+        f'<section class="exec-summary" aria-labelledby="executive-summary-heading">'
+        f'{heading(2, "executive-summary-heading", "Executive summary")}'
+        f"<p>{len(PROJECTS)} linked subprojects, each a controlled test of autonomous deep research "
+        "on a different layer of the stack. Start here, then dive into any project:</p>"
+        f"<ul>{exec_items}</ul></section>"
+    )
+
     generated_date = os.environ.get("REPORT_DATE") or date.today().isoformat()
     model = os.environ.get("REPORT_MODEL") or os.environ.get("MODELNAME") or "model not recorded"
-    output = render("\n".join(rendered_projects), model, generated_date)
+    output = render("\n".join(rendered_projects), exec_html, model, generated_date)
     output = "\n".join(line.rstrip() for line in output.splitlines()) + "\n"
     (ROOT / "index.html").write_text(output, encoding="utf-8")
 

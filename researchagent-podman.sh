@@ -12,9 +12,19 @@
 #
 # Directive mode: --directive TEXT (or --directive-file FILE, or RESEARCHAGENT_DIRECTIVE) is
 # appended to PROGRESS.md in $PWD (host) before launch, passed into the container, and run
-# non-interactively (`opencode run ...`). The agent is instructed to append timestamped
-# progress entries and a final completion entry to that same PROGRESS.md (bind-mounted at
-# /content/PROGRESS.md), so host and container communicate through the file. Add
+# non-interactively (`opencode run ...`). The directive is treated as a persistent goal, not
+# a one-shot prompt: the agent is instructed to pursue it to verified completion, working
+# through errors/ambiguity/partial progress autonomously and stopping early only for an
+# absolute blocker (human input, unobtainable credentials/access, destructive action).
+# Host and container communicate through PROGRESS.md (bind-mounted at /content/PROGRESS.md):
+# the agent appends timestamped progress and ends with a '- Status: COMPLETE' or
+# '- Status: BLOCKED' entry. If an attempt ends without either marker (early stop or
+# transient failure), the host re-invokes with a continuation prompt — PROGRESS.md is the
+# agent's memory between attempts — up to --directive-attempts times (default 3).
+# Exit status: 0 on COMPLETE/BLOCKED, otherwise the last attempt's failure (1 if it exited
+# cleanly but never completed). The agent is also instructed never to push to GitHub or any
+# remote (or merge branches for publication): changes stay uncommitted in the working tree
+# for an external reviewer to inspect and push. Add
 # --directive-interactive to open the TUI instead (directive still recorded in PROGRESS.md;
 # the agent reads it there).
 #
@@ -78,6 +88,8 @@ RUN_SHELL=0
 DIRECTIVE="${RESEARCHAGENT_DIRECTIVE:-}"
 DIRECTIVE_INTERACTIVE=0
 DIRECTIVE_TMP=""
+DIRECTIVE_ATTEMPTS="${RESEARCHAGENT_DIRECTIVE_ATTEMPTS:-3}"
+RECORDED_AT_LINE=0
 OPENCODE_ARGS=()
 
 die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
@@ -99,6 +111,7 @@ Usage: researchagent-podman.sh [options] [-- opencode-args...]
   --directive-file F  same, but the directive text is read from file F
   --directive-interactive  with --directive: open the TUI instead of `opencode run`
                       (directive still recorded in PROGRESS.md; agent reads it there)
+  --directive-attempts N  goal-mode attempts before giving up (default: 3; 1 = run once)
   -h, --help      show this help
 
 Environment:
@@ -109,6 +122,7 @@ Environment:
   RESEARCHAGENT_PLAYWRIGHT_VERSION  pin a specific Playwright version (optional)
   RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
   RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
+  RESEARCHAGENT_DIRECTIVE_ATTEMPTS  goal-mode attempts (default: 3)
   RESEARCHAGENT_MODEL     preferred model (default: lmstudio-nimo/qwen/qwen4-35b-a3b;
                           an explicit --model wins; empty disables the preference)
 
@@ -129,6 +143,10 @@ while [ "$#" -gt 0 ]; do
     --build-only) BUILD_ONLY=1; shift ;;
     --shell)     RUN_SHELL=1; shift ;;
     --directive-interactive) DIRECTIVE_INTERACTIVE=1; shift ;;
+    --directive-attempts)
+      [ "$#" -ge 2 ] || die "--directive-attempts needs an argument"
+      DIRECTIVE_ATTEMPTS="$2"; shift 2 ;;
+    --directive-attempts=*) DIRECTIVE_ATTEMPTS="${1#--directive-attempts=}"; shift ;;
     --directive)
       [ "$#" -ge 2 ] || die "--directive needs an argument"
       if [ -n "$DIRECTIVE" ]; then DIRECTIVE="$DIRECTIVE
@@ -149,6 +167,11 @@ $2"; else DIRECTIVE="$2"; fi
     *)           OPENCODE_ARGS+=("$1"); shift ;;
   esac
 done
+
+case "$DIRECTIVE_ATTEMPTS" in
+  ''|*[!0-9]*) die "--directive-attempts must be a positive integer (got: $DIRECTIVE_ATTEMPTS)" ;;
+esac
+[ "$DIRECTIVE_ATTEMPTS" -ge 1 ] || die "--directive-attempts must be >= 1"
 
 # Preferred model (see header): injected only when the caller picked no model themselves.
 MODEL="${RESEARCHAGENT_MODEL-lmstudio-nimo/qwen/qwen4-35b-a3b}"
@@ -421,13 +444,19 @@ fi
 record_directive() {
   local progress="$PWD/PROGRESS.md" branch
   [ ! -d "$progress" ] || die "PROGRESS.md is a directory; cannot record directive"
-  branch="$(git -C "$PWD" rev-parse --abbrev-ref HEAD 2>/dev/null || printf 'none')"
+    branch="$(git -C "$PWD" rev-parse --abbrev-ref HEAD 2>/dev/null || printf 'none')"
+  if [ -f "$progress" ]; then
+    RECORDED_AT_LINE="$(wc -l < "$progress" | tr -d ' ')"
+  else
+    RECORDED_AT_LINE=0
+  fi
   DIRECTIVE_TMP="$(mktemp "${TMPDIR:-/tmp}/researchagent-directive.XXXXXX")"
   printf '%s\n' "$DIRECTIVE" > "$DIRECTIVE_TMP"
   {
     printf '\n## %s — directive\n\n' "$(date '+%Y-%m-%d %H:%M %Z')"
     printf -- '- Source: researchagent-podman.sh --directive (host %s@%s, branch %s, image %s, model %s)\n' "$(id -un)" "$(hostname)" "$branch" "$IMAGE" "$EFFECTIVE_MODEL"
-    printf -- '- Status: pending — the container agent appends timestamped progress and a final completion entry below (append only).\n\n'
+    printf -- '- Status: pending — goal mode (max %s attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).\n' "$DIRECTIVE_ATTEMPTS"
+    printf -- '- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.\n\n'
     printf 'Directive:\n'
     sed 's/^/> /' "$DIRECTIVE_TMP"
     printf '\n'
@@ -510,9 +539,42 @@ if [ "$USER_MODEL" -eq 0 ] && [ -n "$MODEL" ]; then
 fi
 
 if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
-  PROMPT="Read the latest directive entry in PROGRESS.md in /content and carry it out. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry recording status and any blockers. Directive: $DIRECTIVE"
-  note "Running directive via OpenCode in ${IMAGE} (progress appended to PROGRESS.md)..."
-  podman run "${RUN_ARGS[@]}" "$IMAGE" opencode run "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}" "$PROMPT"
+  # Goal mode: pursue the directive to verified completion. Each attempt is instructed to
+  # persist through obstacles and stop early only for an absolute blocker. PROGRESS.md is
+  # the shared memory: after every attempt the host checks for the agent's terminal
+  # "- Status: COMPLETE" / "- Status: BLOCKED" entry and, if absent, re-invokes with a
+  # continuation prompt (fresh session, file-based state) up to DIRECTIVE_ATTEMPTS times.
+  directive_status() {
+    tail -n "+$((RECORDED_AT_LINE + 1))" "$PWD/PROGRESS.md" 2>/dev/null \
+      | grep -E '^- Status: (COMPLETE|BLOCKED)' | tail -n 1 | sed 's/^- Status: //;s/\r$//'
+  }
+  attempt=1
+  rc=0
+  while :; do
+    if [ "$attempt" -gt 1 ]; then
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Directive: $DIRECTIVE"
+    else
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Directive: $DIRECTIVE"
+    fi
+    note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
+    rc=0
+    podman run "${RUN_ARGS[@]}" "$IMAGE" opencode run "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}" "$PROMPT" || rc=$?
+    status_now="$(directive_status || true)"
+    case "$status_now" in
+      COMPLETE)
+        note "Goal complete (attempt ${attempt}/${DIRECTIVE_ATTEMPTS}); see PROGRESS.md."
+        exit 0 ;;
+      BLOCKED)
+        note "Agent reports BLOCKED (attempt ${attempt}/${DIRECTIVE_ATTEMPTS}); blocker and attempts recorded in PROGRESS.md."
+        exit 0 ;;
+    esac
+    if [ "$attempt" -ge "$DIRECTIVE_ATTEMPTS" ]; then
+      note "warning: goal incomplete after ${DIRECTIVE_ATTEMPTS} attempt(s) (last exit: ${rc}); see PROGRESS.md."
+      if [ "$rc" -ne 0 ]; then exit "$rc"; else exit 1; fi
+    fi
+    note "Goal not yet complete (attempt ${attempt} exited ${rc} without Status: COMPLETE/BLOCKED); continuing (attempt $((attempt + 1))/${DIRECTIVE_ATTEMPTS})..."
+    attempt=$((attempt + 1))
+  done
 else
   note "Starting OpenCode V2 in ${IMAGE} (repository at /content)."
   podman run "${RUN_ARGS[@]}" "$IMAGE" opencode "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}"
