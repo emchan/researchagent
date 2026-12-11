@@ -8,6 +8,21 @@
 #   ./researchagent-podman.sh --build-only # build the image, do not start anything
 #   ./researchagent-podman.sh --shell      # open a bash shell in the container instead of OpenCode
 #   ./researchagent-podman.sh -- --help    # arguments after -- are passed to `opencode`
+#   ./researchagent-podman.sh --directive "fix the failing tests"  # record + run a directive
+#
+# Directive mode: --directive TEXT (or --directive-file FILE, or RESEARCHAGENT_DIRECTIVE) is
+# appended to PROGRESS.md in $PWD (host) before launch, passed into the container, and run
+# non-interactively (`opencode run ...`). The agent is instructed to append timestamped
+# progress entries and a final completion entry to that same PROGRESS.md (bind-mounted at
+# /content/PROGRESS.md), so host and container communicate through the file. Add
+# --directive-interactive to open the TUI instead (directive still recorded in PROGRESS.md;
+# the agent reads it there).
+#
+# Preferred model: Qwen4 35B A3B on LM Studio host "nimo"
+# (provider/model: lmstudio-nimo/qwen/qwen4-35b-a3b) is passed to OpenCode by default when
+# the caller did not pick a model (-- --model ... wins). Override/disable with
+# RESEARCHAGENT_MODEL=<provider/model> (empty disables). The "nimo" hostname is resolved on
+# the host and injected via --add-host so the container can reach it.
 #
 # What the image contains (all static-analysis dependencies this repo records as needed):
 #   gcc/g++ 13, clang 18 + clang-tidy + clang-tools (clang-check, clang-apply-replacements)
@@ -58,6 +73,9 @@ OPENCODE_VERSION="${RESEARCHAGENT_OPENCODE_VERSION:-}"
 REBUILD=0
 BUILD_ONLY=0
 RUN_SHELL=0
+DIRECTIVE="${RESEARCHAGENT_DIRECTIVE:-}"
+DIRECTIVE_INTERACTIVE=0
+DIRECTIVE_TMP=""
 OPENCODE_ARGS=()
 
 die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
@@ -73,6 +91,12 @@ Usage: researchagent-podman.sh [options] [-- opencode-args...]
   --rebuild       rebuild the image without the build cache
   --build-only    build the image and exit
   --shell         open /bin/bash in the container instead of OpenCode
+  --directive TEXT    record TEXT in ./PROGRESS.md and run it non-interactively
+                      (`opencode run`); the agent appends progress/completion
+                      entries to PROGRESS.md as it works
+  --directive-file F  same, but the directive text is read from file F
+  --directive-interactive  with --directive: open the TUI instead of `opencode run`
+                      (directive still recorded in PROGRESS.md; agent reads it there)
   -h, --help      show this help
 
 Environment:
@@ -81,12 +105,17 @@ Environment:
   RESEARCHAGENT_USERNS    podman userns (default: keep-id; set empty to disable)
   RESEARCHAGENT_OPENCODE_VERSION  pin a specific OpenCode V2 version (optional)
   RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
+  RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
+  RESEARCHAGENT_MODEL     preferred model (default: lmstudio-nimo/qwen/qwen4-35b-a3b;
+                          an explicit --model wins; empty disables the preference)
 
 Examples:
   ./researchagent-podman.sh
   ./researchagent-podman.sh --rebuild
   ./researchagent-podman.sh --shell
   ./researchagent-podman.sh -- --model anthropic/claude-sonnet-4-5
+  ./researchagent-podman.sh --directive "run the static analysis and update PROGRESS.md"
+  ./researchagent-podman.sh --directive-file task.txt -- --model anthropic/claude-sonnet-4-5
 EOF
 }
 
@@ -96,11 +125,50 @@ while [ "$#" -gt 0 ]; do
     --rebuild)   REBUILD=1; shift ;;
     --build-only) BUILD_ONLY=1; shift ;;
     --shell)     RUN_SHELL=1; shift ;;
+    --directive-interactive) DIRECTIVE_INTERACTIVE=1; shift ;;
+    --directive)
+      [ "$#" -ge 2 ] || die "--directive needs an argument"
+      if [ -n "$DIRECTIVE" ]; then DIRECTIVE="$DIRECTIVE
+$2"; else DIRECTIVE="$2"; fi
+      shift 2 ;;
+    --directive=*) DIRECTIVE="${1#--directive=}"; shift ;;
+    --directive-file)
+      [ "$#" -ge 2 ] || die "--directive-file needs an argument"
+      [ -f "$2" ] || die "directive file not found: $2"
+      DIRECTIVE="$(cat "$2")"
+      shift 2 ;;
+    --directive-file=*)
+      [ -f "${1#--directive-file=}" ] || die "directive file not found: ${1#--directive-file=}"
+      DIRECTIVE="$(cat "${1#--directive-file=}")"
+      shift ;;
     --)          shift; OPENCODE_ARGS+=("$@"); break ;;
     -*)          die "unknown option: $1 (try --help)" ;;
     *)           OPENCODE_ARGS+=("$1"); shift ;;
   esac
 done
+
+# Preferred model (see header): injected only when the caller picked no model themselves.
+MODEL="${RESEARCHAGENT_MODEL-lmstudio-nimo/qwen/qwen4-35b-a3b}"
+USER_MODEL=0
+NIMO_ARG=0
+for _a in "${OPENCODE_ARGS[@]:-}"; do
+  case "$_a" in
+    --model|--model=*|-m) USER_MODEL=1 ;;
+  esac
+  case "$_a" in
+    *nimo*) NIMO_ARG=1 ;;
+  esac
+done
+unset _a
+OPENCODE_MODEL_ARGS=()
+EFFECTIVE_MODEL="opencode-configured-default"
+if [ "$USER_MODEL" -eq 0 ] && [ -n "$MODEL" ]; then
+  OPENCODE_MODEL_ARGS=(--model "$MODEL")
+  EFFECTIVE_MODEL="$MODEL"
+fi
+NEED_NIMO=0
+case "$EFFECTIVE_MODEL" in *nimo*) NEED_NIMO=1 ;; esac
+if [ "$NIMO_ARG" -eq 1 ]; then NEED_NIMO=1; fi
 
 command -v podman >/dev/null 2>&1 || die \
   "podman not found. Install it first (https://podman.io/docs/installation)."
@@ -134,7 +202,7 @@ fi
 # Image definition
 # ---------------------------------------------------------------------------
 CTX="$(mktemp -d)"
-cleanup() { rm -rf "$CTX"; rm -f "${_RA_SNAPSHOT:-}"; }
+cleanup() { rm -rf "$CTX"; rm -f "${_RA_SNAPSHOT:-}"; rm -f "${DIRECTIVE_TMP:-}"; }
 trap cleanup EXIT
 
 cat > "$CTX/Containerfile" <<'CONTAINERFILE'
@@ -258,6 +326,31 @@ fi
 # ---------------------------------------------------------------------------
 # Run
 # ---------------------------------------------------------------------------
+# Directive mode: record the directive in PROGRESS.md on the host first (the file is
+# bind-mounted at /content/PROGRESS.md, so the container agent reads/writes the same file).
+record_directive() {
+  local progress="$PWD/PROGRESS.md" branch
+  [ ! -d "$progress" ] || die "PROGRESS.md is a directory; cannot record directive"
+  branch="$(git -C "$PWD" rev-parse --abbrev-ref HEAD 2>/dev/null || printf 'none')"
+  DIRECTIVE_TMP="$(mktemp "${TMPDIR:-/tmp}/researchagent-directive.XXXXXX")"
+  printf '%s\n' "$DIRECTIVE" > "$DIRECTIVE_TMP"
+  {
+    printf '\n## %s — directive\n\n' "$(date '+%Y-%m-%d %H:%M %Z')"
+    printf -- '- Source: researchagent-podman.sh --directive (host %s@%s, branch %s, image %s, model %s)\n' "$(id -un)" "$(hostname)" "$branch" "$IMAGE" "$EFFECTIVE_MODEL"
+    printf -- '- Status: pending — the container agent appends timestamped progress and a final completion entry below (append only).\n\n'
+    printf 'Directive:\n'
+    sed 's/^/> /' "$DIRECTIVE_TMP"
+    printf '\n'
+  } >> "$progress"
+  note "Directive recorded in PROGRESS.md"
+}
+
+if [ -n "$DIRECTIVE" ]; then
+  record_directive
+elif [ "$DIRECTIVE_INTERACTIVE" -eq 1 ]; then
+  note "warning: --directive-interactive without --directive; opening the TUI as usual."
+fi
+
 mkdir -p \
   "$HOME/.config/opencode" \
   "$HOME/.local/share/opencode" \
@@ -297,6 +390,21 @@ if [ -f "$HOME/.gitconfig" ]; then
   RUN_ARGS+=(-v "$HOME/.gitconfig:/home/dev/.gitconfig:ro")
 fi
 
+if [ -n "$DIRECTIVE" ]; then
+  RUN_ARGS+=(-e "RESEARCHAGENT_DIRECTIVE=$DIRECTIVE")
+fi
+
+if [ "$NEED_NIMO" -eq 1 ]; then
+  _nimo_ip="$(getent hosts nimo 2>/dev/null | awk 'NR==1{print $1}' || true)"
+  if [ -n "$_nimo_ip" ]; then
+    RUN_ARGS+=(--add-host "nimo:$_nimo_ip")
+    note "nimo host: $_nimo_ip (added to container hosts)"
+  else
+    note "warning: could not resolve 'nimo' on the host; container DNS must resolve it for the preferred model."
+  fi
+  unset _nimo_ip
+fi
+
 # Optional GPU passthrough (uncomment if the host has the drivers/device nodes):
 #   RUN_ARGS+=(--device /dev/dri)                     # Intel/AMD render nodes
 #   RUN_ARGS+=(--device nvidia.com/gpu=all)           # CDI-configured NVIDIA
@@ -307,5 +415,15 @@ if [ "$RUN_SHELL" -eq 1 ]; then
   exit 0
 fi
 
-note "Starting OpenCode V2 in ${IMAGE} (repository at /content)."
-podman run "${RUN_ARGS[@]}" "$IMAGE" opencode "${OPENCODE_ARGS[@]}"
+if [ "$USER_MODEL" -eq 0 ] && [ -n "$MODEL" ]; then
+  note "Model: $MODEL (preferred; override with -- --model <provider/model>)"
+fi
+
+if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
+  PROMPT="Read the latest directive entry in PROGRESS.md in /content and carry it out. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry recording status and any blockers. Directive: $DIRECTIVE"
+  note "Running directive via OpenCode in ${IMAGE} (progress appended to PROGRESS.md)..."
+  podman run "${RUN_ARGS[@]}" "$IMAGE" opencode run "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}" "$PROMPT"
+else
+  note "Starting OpenCode V2 in ${IMAGE} (repository at /content)."
+  podman run "${RUN_ARGS[@]}" "$IMAGE" opencode "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}"
+fi
