@@ -34,6 +34,10 @@ to sibling projects for canonical material rather than copying it.
   GEMM semantics, data movement, kernel fusion, memory ordering, coherence, data exclusivity,
   and verification gaps; `hwaccel` supplies repository testing, regression evidence, bugs, and
   hangs. Cross-reference `tensorverify`; don't replace repository findings with proof claims.
+- **[isa-sage](../isa-sage/)** — descriptive ISA atlas: master component table, per-family/
+  version cheat sheets, cross-ISA equivalents (MFMA vs WMMA vs WGMMA vs AMX vs SME …). `hwaccel`
+  remains canonical for real kernel usage and dispatch evidence per backend; isa-sage cheat
+  sheets cite hwaccel snippets/kernels where a family is actually used, instead of restating them.
 - **[agentic-ecosystem](../agentic-ecosystem/README.md)** — agentic workloads, KV/memory,
   networking, rack/fleet, power/cost, reliability, vendor-choice, compliance, scenario, and
   strategic implications; `hwaccel` supplies per-backend kernel and repository coverage.

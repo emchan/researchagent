@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+"""Build isa-sage/index.html: one fully self-contained interactive ISA atlas.
+
+Combines every Markdown source chapter (isa-sage/sources/NN-*.md, filename order) into a
+single HTML file following the shared scaffolding in REPORTING.md and mirroring the
+scaffolding patterns of hwaccel/helpers/make_findings_html.py:
+
+- self-contained HTML (all CSS/JS inline; no external runtime assets, no network)
+- chapter tabs as outline navigation + live section search (results name section and tab)
+- `#` permalinks on every heading (GitHub-compatible slugs, unique)
+- section-numbered table/code captions (per-section counters, never document-global)
+- responsive sizing: contained table scroll wrappers, overflow-wrap:anywhere prose,
+  overflow-wrap:normal code blocks
+- explicit evidence tags rendered as badges ([verified]/[secondary]/[not-checked]/
+  [proprietary]/[no-source]/[not ratified]) so gaps are never blank
+- model + generation-date attribution, floating AI-generated disclaimer
+- subpage back-links: this project publishes a single main report page (no subpages),
+  so the report carries the depth-correct back-link to the repository index itself
+
+Output: isa-sage/isa-sage-{MODELNAME}-{DATE}.html, copied to isa-sage/index.html.
+The Markdown sources in isa-sage/sources/ remain the source of truth.
+
+Usage:  python3 helpers/make_isa_html.py
+"""
+import datetime
+import html
+import os
+import re
+import shutil
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # isa-sage/
+SOURCES = os.path.join(BASE, "sources")
+MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
+MODELNAME = os.environ.get("REPORT_MODELNAME", "qwen4-35B-A3B")
+DATE = os.environ.get("REPORT_DATE", datetime.date.today().isoformat())
+
+# Tab labels: curated short names keyed by chapter filename prefix (UI chrome only;
+# content is never re-authored here). Falls back to the chapter H1 for future chapters.
+SHORT_LABELS = {
+    "01": "1 · Scope & method",
+    "02": "2 · Master table",
+    "03": "3 · x86-64",
+    "04": "4 · AArch64",
+    "05": "5 · RISC-V",
+    "06": "6 · POWER / s390x / QEMU",
+    "07": "7 · NVIDIA GPU",
+    "08": "8 · AMD GPU",
+    "09": "9 · Intel / Apple / mobile",
+    "10": "10 · ASIC / NPU",
+    "11": "11 · Equivalents",
+    "12": "12 · QEMU targets",
+    "13": "13 · Cross-links",
+}
+
+# Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
+EVIDENCE_TAGS = {
+    "verified": "ev-verified",
+    "secondary": "ev-secondary",
+    "not-checked": "ev-notchecked",
+    "proprietary": "ev-proprietary",
+    "no-source": "ev-nosource",
+    "not ratified": "ev-notratified",
+}
+
+CSS = """
+:root{--bg:#f6f8fa;--fg:#0f172a;--mut:#475569;--line:#dbe3ec;--blue:#1f3b5c;--green:#2d6a4f;
+--bad:#b3261e;--amber:#8a6d00;--panel2:#eef3f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;
+font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
+a{color:var(--blue)}
+header{background:linear-gradient(120deg,#1f3b5c,#2d6a4f);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92}
+header .meta{font-size:12.5px}
+header nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+header nav a{display:inline-block;background:#ffffff22;color:#fff;border:1px solid #ffffff55;
+border-radius:8px;padding:.3em .7em;font-weight:600;text-decoration:none;font-size:12.5px}
+header nav a:hover{background:#ffffff3a}
+nav#tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:#e8eef5;
+border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+nav#tabs button{font:inherit;cursor:pointer;border:1px solid #b9c6d4;background:#fff;color:var(--fg);
+padding:5px 10px;border-radius:6px;font-size:12.5px;font-weight:600}
+nav#tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#findbar{padding:10px 24px 0;position:relative;max-width:1240px;margin:0 auto}
+#find{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+#find input{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;
+background:#fff;color:var(--fg);font-size:14px}
+#sectionq{flex:1 1 320px;max-width:680px}
+#sectionq:focus{outline:2px solid #9cc2e8;outline-offset:1px}
+#rowfilter{flex:0 1 320px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;
+list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px;
+box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;
+border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left;font:inherit;cursor:pointer}
+#sectionhits button:hover,#sectionhits button.on{background:#eaf3fb}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
+#rowcount{color:var(--mut);font-size:12.5px;align-self:center}
+main{padding:14px 24px 60px;max-width:1240px;margin:0 auto}
+section.panel{display:none;background:#fff;padding:18px 24px;border:1px solid var(--line);
+border-radius:8px;margin:0 0 18px}
+section.panel.on{display:block}
+h1,h2,h3,h4{color:var(--blue);scroll-margin-top:64px}
+h1{margin:4px 0 12px}
+h2{border-bottom:2px solid var(--line);padding-bottom:.25em;margin-top:1.4em}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.55}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
+.doc{overflow-wrap:anywhere}
+.doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);
+border-radius:6px;overflow:auto;line-height:1.5;overflow-wrap:normal}
+.doc pre code{background:none;padding:0;border-radius:0;color:inherit;overflow-wrap:normal}
+.doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
+.doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
+.doc pre .tok-reg{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
+.doc blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green);
+background:#f2f8f5;color:#1e293b;border-radius:0 6px 6px 0}
+.doc blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--panel2);position:sticky;top:0;cursor:pointer;user-select:none}
+thead th:hover{background:#dde8f3}
+thead th .arrow{color:var(--mut);font-size:10px}
+tbody tr:nth-child(even){background:#fbfdff}
+tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.figcap-top{display:block;text-align:left;font-size:12px;color:var(--mut);margin:10px 0 0}
+.ev{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:.1em .55em;
+color:#fff;white-space:nowrap}
+.ev-verified{background:var(--green)}.ev-secondary{background:#1d4ed8}
+.ev-notchecked{background:var(--amber)}.ev-proprietary{background:var(--bad)}
+.ev-nosource{background:var(--mut)}.ev-notratified{background:#7a5ea8}
+.ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;
+border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;
+color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.ai-float b{color:#9a3412}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line);
+max-width:1240px;margin:0 auto}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
+@media (max-width:600px){nav#tabs{padding:8px 10px}main{padding:10px 10px 60px}
+header{padding:14px 12px}#findbar{padding:8px 10px 0}}
+"""
+
+JS = """
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)},
+     $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ function activate(key,sync){
+   var panel=document.getElementById(key);
+   var btn=$$('#tabs button').filter(function(b){return b.dataset.tab===key})[0];
+   if(!panel||!btn) return false;
+   $$('#tabs button').forEach(function(b){b.classList.toggle('on',b===btn)});
+   $$('main section.panel').forEach(function(p){p.classList.toggle('on',p===panel)});
+   if(sync&&('#'+key)!==location.hash){
+     try{history.replaceState(null,'','#'+key)}catch(e){location.hash=key}
+   }
+   return true;
+ }
+ $$('#tabs button').forEach(function(btn){
+   btn.addEventListener('click',function(){activate(btn.dataset.tab,true)});
+ });
+ function reveal(key){
+   if(activate(key,false)) return true;
+   var el=document.getElementById(key);
+   if(!el) return false;
+   var panel=el.closest?el.closest('section.panel'):null;
+   if(panel&&panel.id&&activate(panel.id,false)){
+     el.scrollIntoView();
+     return true;
+   }
+   return false;
+ }
+ window.addEventListener('hashchange',function(){
+   var key=decodeURIComponent(location.hash.slice(1));
+   if(key) reveal(key);
+ });
+ if(location.hash) reveal(decodeURIComponent(location.hash.slice(1)),false);
+
+ var sq=$('#sectionq'), hitbox=$('#sectionhits'), sectionIndex=[], activeHit=-1;
+ function tabLabel(key){
+   var b=$$('#tabs button').filter(function(x){return x.dataset.tab===key})[0];
+   return b?b.textContent.trim():key;
+ }
+ function buildSectionIndex(){
+   sectionIndex=$$('main h1,main h2,main h3,main h4,main h5,main h6').map(function(h){
+     if(!h.id) return null;
+     var p=h.closest?h.closest('section.panel'):null;
+     return {id:h.id,text:h.textContent.replace(/\\s*#\\s*$/,'').trim(),
+             tab:p?p.id:'',lvl:+h.tagName.charAt(1)};
+   }).filter(function(x){return x&&x.text;});
+ }
+ function findSections(term){
+   var terms=term.toLowerCase().split(/\\s+/).filter(Boolean);
+   if(!terms.length) return [];
+   return sectionIndex.filter(function(s){
+     var hay=(s.text+' '+tabLabel(s.tab)).toLowerCase();
+     return terms.every(function(t){return hay.indexOf(t)>=0});
+   }).sort(function(a,b){
+     return a.lvl-b.lvl||a.text.length-b.text.length||a.text.localeCompare(b.text);
+   }).slice(0,40);
+ }
+ function paintHits(items){
+   hitbox.innerHTML=''; activeHit=-1;
+   if(!items.length){
+     var d=document.createElement('div'); d.className='none';
+     d.textContent=sq.value.trim()?'No matching sections':'Type to search all chapters';
+     hitbox.appendChild(d); hitbox.hidden=false; return;
+   }
+   items.forEach(function(s){
+     var li=document.createElement('li'), b=document.createElement('button');
+     b.type='button'; b.dataset.id=s.id; b.setAttribute('role','option');
+     var t=document.createElement('span'); t.textContent=s.text;
+     var tag=document.createElement('span'); tag.className='tab'; tag.textContent=tabLabel(s.tab);
+     b.appendChild(t); b.appendChild(tag);
+     b.addEventListener('click',function(){choose(s.id)});
+     li.appendChild(b); hitbox.appendChild(li);
+   });
+   hitbox.hidden=false;
+ }
+ function choose(id){
+   reveal(id);
+   try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}
+   hitbox.hidden=true; sq.value='';
+ }
+ sq.addEventListener('input',function(){paintHits(findSections(sq.value))});
+ sq.addEventListener('keydown',function(e){
+   var btns=$$('#sectionhits button');
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     if(!btns.length) return;
+     e.preventDefault();
+     activeHit=(activeHit+(e.key==='ArrowDown'?1:-1)+btns.length)%btns.length;
+     btns.forEach(function(b,i){b.classList.toggle('on',i===activeHit)});
+     btns[activeHit].scrollIntoView({block:'nearest'});
+   }else if(e.key==='Enter'){
+     if(btns.length){e.preventDefault();choose(btns[Math.max(0,activeHit)].dataset.id)}
+   }else if(e.key==='Escape'){hitbox.hidden=true}
+ });
+ document.addEventListener('click',function(e){
+   if(!$('#find').contains(e.target)) hitbox.hidden=true;
+ });
+ buildSectionIndex();
+
+ /* global table-row filter across every chapter tab */
+ var rf=$('#rowfilter'), rc=$('#rowcount'), allRows=[];
+ $$('main section.panel tbody tr').forEach(function(tr){allRows.push(tr)});
+ function filtRows(){
+   var t=(rf.value||'').trim().toLowerCase(), n=0;
+   allRows.forEach(function(tr){
+     var ok=!t||tr.textContent.toLowerCase().indexOf(t)>=0;
+     tr.style.display=ok?'':'none'; if(ok)n++;
+   });
+   rc.textContent=t?(n+' / '+allRows.length+' rows match'):(allRows.length+' table rows');
+ }
+ rf.addEventListener('input',filtRows);
+ filtRows();
+
+ /* sortable table headers (click to sort, numeric-aware) */
+ $$('main section.panel table').forEach(function(table){
+   $$('thead th',table).forEach(function(th){
+     th.addEventListener('click',function(){
+       var idx=[].indexOf.call(th.parentNode.children,th);
+       var asc=th.dataset.dir!=='asc';
+       $$('thead th',table).forEach(function(h){delete h.dataset.dir;
+         var s=h.querySelector('.arrow'); if(s)s.remove()});
+       th.dataset.dir=asc?'asc':'desc';
+       var sp=document.createElement('span'); sp.className='arrow';
+       sp.textContent=asc?' ▲':' ▼'; th.appendChild(sp);
+       var tbody=$('tbody',table); if(!tbody) return;
+       var rows=$$('tbody tr',tbody);
+       rows.sort(function(a,b){
+         var x=(a.children[idx]?a.children[idx].textContent:'').trim(),
+             y=(b.children[idx]?b.children[idx].textContent:'').trim();
+         var nx=parseFloat(x),ny=parseFloat(y);
+         var c=(!isNaN(nx)&&!isNaN(ny))?nx-ny:x.localeCompare(y,undefined,{numeric:true});
+         return asc?c:-c;
+       });
+       rows.forEach(function(r){tbody.appendChild(r)});
+     });
+   });
+ });
+})();
+"""
+
+
+def heading_slug(text):
+    """GitHub-compatible heading slug (same algorithm as hwaccel/helpers)."""
+    t = html.unescape(re.sub(r"<[^>]+>", "", text)).strip().lower()
+    t = re.sub(r"[^\w\-\s]", "", t)
+    return re.sub(r"\s", "-", t) or "section"
+
+
+def badge(tag_text):
+    cls = EVIDENCE_TAGS.get(tag_text.lower())
+    return f'<span class="ev {cls}">{html.escape(tag_text)}</span>' if cls else None
+
+
+def inline(s):
+    """Inline Markdown -> HTML (escape-first, then links/code/bold/evidence badges)."""
+    s = html.escape(s, quote=False)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    # Evidence tags: [verified] / [secondary] / [not-checked] / [proprietary] /
+    # [no-source] / [not ratified] -> coloured badges (explicit gaps, never blank).
+    s = re.sub(r"\[([a-z][a-z\- ]*)\]",
+               lambda m: badge(m.group(1)) or m.group(0), s)
+    return s
+
+
+def highlight(code, lang):
+    """Minimal syntax highlighting for asm/ptx-ish fenced blocks; everything else escaped."""
+    code = html.escape(code)
+    if lang in ("asm", "ptx", "sass", "gas"):
+        code = re.sub(r"(?m)^(\s*)([a-z][a-z0-9_.]*)", r"\1<span class=\"tok-pre\">\2</span>", code)
+        code = re.sub(r"\b(v|t[0-9]+|r[0-9]+|zr|sp|lr|pc|cpsr|x[0-9]+)\b",
+                      r'<span class="tok-reg">\1</span>', code)
+    elif lang == "text":
+        pass  # plain escaped listing
+    return code
+
+
+def md_to_html(text, reserved):
+    """Minimal Markdown -> HTML converter (headings w/ ids, tables, code, lists,
+    blockquotes). Mirrors hwaccel/helpers/make_findings_html.py:md_to_html plus
+    blockquote support and Liquid-raw-marker stripping for GitHub Pages safety.
+    `reserved` is the shared heading-id set (mutated across chapters so ids are
+    unique document-wide, same contract as hwaccel's)."""
+    lines = text.splitlines()
+    out, i = [], 0
+    seen_ids = reserved
+    in_code = False
+    code_lang = ""
+    code_buf = []
+    while i < len(lines):
+        ln = lines[i]
+        stripped = ln.strip()
+        # Strip Liquid raw markers so the output is safe under GitHub Pages Jekyll.
+        if stripped.startswith("{% raw %}"):
+            i += 1
+            continue
+        if stripped.startswith("{% endraw %}"):
+            i += 1
+            continue
+        if stripped.startswith("```"):
+            if in_code:
+                lang = code_lang or "text"
+                out.append(f'<pre data-lang="{html.escape(lang)}"><code>'
+                           f"{highlight(chr(10).join(code_buf), lang)}</code></pre>")
+                in_code = False
+                code_buf = []
+            else:
+                in_code = True
+                code_lang = stripped[3:].strip() or "text"
+            i += 1
+            continue
+        if in_code:
+            code_buf.append(ln)
+            i += 1
+            continue
+        if not stripped:
+            i += 1
+            continue
+        m = re.match(r"^(#{1,6})\s+(.*)$", stripped)
+        if m:
+            lvl = len(m.group(1))
+            title = m.group(2).strip()
+            hid = heading_slug(title)
+            while hid in seen_ids:
+                hid += "-2"
+            seen_ids.add(hid)
+            out.append(f'<h{lvl} id="{html.escape(hid, quote=True)}">{inline(title)}</h{lvl}>')
+            i += 1
+            continue
+        if stripped.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                row = lines[i].strip()
+                cells = [c.strip() for c in row.strip("|").split("|")]
+                if not all(re.match(r"^:?-+:?$", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            if rows:
+                thead = "<thead><tr>" + "".join(
+                    f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead>"
+                tbody = "<tbody>" + "".join(
+                    "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
+                    for r in rows[1:]) + "</tbody>"
+                out.append(f'<div class="tablewrap"><table>{thead}{tbody}</table></div>')
+            continue
+        # Blockquote run (consecutive '>' lines)
+        if stripped.startswith(">"):
+            quote_lines = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quote_lines.append(re.sub(r"^\s*>\s?", "", lines[i]))
+                i += 1
+            out.append("<blockquote><p>" +
+                       inline(" ".join(q for q in quote_lines if q.strip())) +
+                       "</p></blockquote>")
+            continue
+        if stripped.startswith("---") or stripped == "***":
+            out.append("<hr>")
+            i += 1
+            continue
+        m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", ln)
+        if m:
+            ordered = m.group(2)[0].isdigit()
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>")
+            while i < len(lines):
+                m2 = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", lines[i])
+                if not m2:
+                    break
+                out.append(f"<li>{inline(m2.group(3))}</li>")
+                i += 1
+            out.append(f"</{tag}>")
+            continue
+        out.append(f"<p>{inline(stripped)}</p>")
+        i += 1
+    if in_code and code_buf:
+        lang = code_lang or "text"
+        out.append(f'<pre data-lang="{html.escape(lang)}"><code>'
+                   f"{highlight(chr(10).join(code_buf), lang)}</code></pre>")
+    return "\n".join(out)
+
+
+def add_heading_permalinks(doc):
+    """Add a # permalink to every heading (hwaccel pattern: existing heading ids are
+    preserved as-is — cross-chapter uniqueness is guaranteed by md_to_html's shared
+    reserved set; only id-less headings get a freshly slugged id)."""
+    seen = set(re.findall(r'id="([^"]+)"', doc))
+
+    def repl(m):
+        level, attrs, inner = m.group(1), m.group(2), m.group(3)
+        if re.search(r'class=["\']?perma\b', inner):
+            return m.group(0)
+        idm = re.search(r'id="([^"]+)"', attrs)
+        if idm:
+            hid = idm.group(1)
+        else:
+            hid = heading_slug(re.sub(r"<[^>]+>", "", inner)) or "section"
+            base, n = hid, 2
+            while hid in seen:
+                hid = f"{base}-{n}"
+                n += 1
+            seen.add(hid)
+            attrs = f'{attrs} id="{hid}"'
+        anchor = (f'<a class=perma href="#{html.escape(hid)}" title="Link to this section" '
+                  f'aria-label="Permalink to this section">#</a>')
+        return f"<h{level}{attrs}>{inner} {anchor}</h{level}>"
+
+    return re.sub(r"<h([1-6])([^>]*)>(.*?)</h\1>", repl, doc, flags=re.S)
+
+
+ART_TOKEN_RE = re.compile(
+    r"<h([1-6])([^>]*)>(.*?)</h\1>"
+    r"|<div class=\"tablewrap\">"
+    r"|<pre[^>]*>",
+    re.S)
+
+
+def caption_artifacts(doc):
+    """Section-numbered captions for every table and code block (per-section counters).
+
+    Mirrors hwaccel's number_figures approach: the section comes from the nearest
+    preceding heading's numeric prefix ('2.1 ...') or, for un-numbered chapter H1s,
+    from the H1 ordinal (which equals the chapter number, since chapters are 01..13
+    in filename order and each has exactly one H1). Counters are per (section, kind).
+    """
+    counters = {}
+    state = {"sec": "0", "h1": 0, "h2": 0, "h3": 0}
+    last_heading = ""
+    parts = []
+    pos = 0
+
+    def section_of(level, text):
+        num = re.match(r"(\d+(?:\.\d+)*)\.?(?:\s|$)", text)
+        if num:
+            if level == 1:
+                state["h2"] = state["h3"] = 0
+            elif level == 2:
+                state["h3"] = 0
+            return num.group(1)
+        if level == 1:
+            state["h1"] += 1
+            state["h2"] = state["h3"] = 0
+            return str(state["h1"])
+        if level == 2:
+            state["h2"] += 1
+            state["h3"] = 0
+            return f"{state['h1']}.{state['h2']}" if state["h1"] else str(state["h2"])
+        state["h3"] += 1
+        base = f"{state['h1']}.{state['h2']}" if state["h1"] else str(state["h2"])
+        return f"{base}.{state['h3']}"
+
+    for m in ART_TOKEN_RE.finditer(doc):
+        parts.append(doc[pos:m.start()])
+        pos = m.end()
+        tok = m.group(0)
+        if tok.startswith("<h"):
+            text = html.unescape(re.sub(r"<[^>]+>", " ", m.group(3)))
+            text = re.sub(r"\s+", " ", text).strip()
+            text = re.sub(r"\s*#\s*$", "", text)
+            last_heading = text
+            state["sec"] = section_of(int(m.group(1)), text)
+            parts.append(tok)
+            continue
+        sec = state["sec"]
+        ctx = html.escape(last_heading) if last_heading else ("table" if tok.startswith("<div") else "listing")
+        if tok.startswith("<div"):
+            key = (sec, "t")
+            n = counters.get(key, 0) + 1
+            counters[key] = n
+            parts.append(f'<div class="figcap-top"><b>Table {sec}.{n}:</b> {ctx}</div>')
+        else:
+            key = (sec, "c")
+            n = counters.get(key, 0) + 1
+            counters[key] = n
+            lang = ""
+            lm = re.search(r'data-lang="([^"]*)"', tok)
+            if lm and lm.group(1) and lm.group(1) != "text":
+                lang = f" — {lm.group(1)}"
+            parts.append(f'<div class="figcap-top"><b>Code {sec}.{n}:</b> {ctx}{lang}</div>')
+        parts.append(tok)
+    parts.append(doc[pos:])
+    return "".join(parts)
+
+
+TPL = """<!doctype html>
+<html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=description content="ISA Sage — interactive, self-contained ISA reference atlas: master component table, per-family/version cheat sheets, cross-ISA equivalents.">
+<title>ISA Sage — Interactive ISA Atlas</title>
+<style>__CSS__</style></head><body>
+<header>
+<h1>ISA Sage — Interactive ISA Atlas</h1>
+<p class=meta>Generated by <b>__MODEL__</b> (model) · __DATE__ · __NCH__ source chapters
+(<code>isa-sage/sources/</code>) · evidence tags: __TAGS__ · fully self-contained HTML —
+no external JS, CSS, fonts or images</p>
+<nav>
+<a href="../index.html" title="Back to the repository index">← Repository index</a>
+<a href="#ch02" title="Master ISA component table">Master table</a>
+<a href="#ch11" title="Cross-ISA equivalents">Equivalents</a>
+<a href="#ch12" title="QEMU system-target inventory">QEMU targets</a>
+<a href="#ch13" title="Cross-links (bidirectional)">Cross-links</a>
+</nav>
+</header>
+<nav id=tabs>__TABS__</nav>
+<div id=findbar><div id=find>
+<input id=sectionq type=search placeholder="Search all chapters (e.g. SME, AVX-512, MFMA, AMX)" aria-label="Search all chapters" aria-controls=sectionhits autocomplete=off>
+<input id=rowfilter type=search placeholder="Filter table rows (all tabs)…" aria-label="Filter table rows" autocomplete=off>
+<span id=rowcount></span>
+<ul id=sectionhits role=listbox aria-label="Matching sections" hidden></ul>
+</div></div>
+<main>
+__PANELS__
+</main>
+<div class=ai-float role=note><b>⚠ AI-generated — may have errors.</b> Verify formulas, instruction
+encodings, and hardware claims against the cited primary sources before use.</div>
+<footer>Generated by <code>isa-sage/helpers/make_isa_html.py</code> from the Markdown sources in
+<code>isa-sage/sources/</code> (source of truth; regenerate with <code>python3 helpers/make_isa_html.py</code>).
+Evidence model: <code>[verified]</code> = primary spec/manual, <code>[secondary]</code> = secondary source,
+<code>[not-checked]</code> = not yet verified, <code>[proprietary]</code> = NDA/vendor-only,
+<code>[no-source]</code> = no public source, <code>[not ratified]</code> = task group not ratified.
+Shared scaffolding: <a href="../REPORTING.md">REPORTING.md</a>. AI-generated — may contain mistakes;
+verify important claims against the cited sources.</footer>
+<script>__JS__</script>
+</body></html>
+"""
+
+
+def main():
+    files = sorted(f for f in os.listdir(SOURCES) if f.endswith(".md") and not f.startswith("."))
+    if not files:
+        raise SystemExit(f"no Markdown sources found in {SOURCES}")
+    reserved = set()
+    panels = []
+    tabs = []
+    tag_counts = {t: 0 for t in EVIDENCE_TAGS}
+    for fn in files:
+        prefix = fn.split("-", 1)[0]
+        pid = f"ch{prefix}"
+        text = open(os.path.join(SOURCES, fn), errors="replace").read()
+        for tag in EVIDENCE_TAGS:
+            tag_counts[tag] += len(re.findall(rf"\[{re.escape(tag)}\]", text))
+        if prefix in SHORT_LABELS:
+            label = SHORT_LABELS[prefix]
+        else:
+            m = re.search(r"(?m)^#\s+(.+?)\s*$", text)
+            label = f"{prefix} · {m.group(1) if m else prefix}"
+        content = md_to_html(text, reserved)
+        panels.append((pid, label, content))
+        tabs.append(f'<button data-tab="{pid}">{html.escape(label)}</button>')
+
+    panels_html = "\n".join(
+        f'<section class="panel{" on" if i == 0 else ""}" id="{pid}">{body}</section>'
+        for i, (pid, label, body) in enumerate(panels))
+    tags_line = " · ".join(f"{tag_counts[t]} {t}" for t in EVIDENCE_TAGS)
+    page = (TPL.replace("__CSS__", CSS).replace("__JS__", JS)
+            .replace("__MODEL__", html.escape(MODEL))
+            .replace("__DATE__", html.escape(DATE))
+            .replace("__NCH__", str(len(panels)))
+            .replace("__TAGS__", tags_line)
+            .replace("__TABS__", "\n".join(tabs))
+            .replace("__PANELS__", panels_html))
+    page = add_heading_permalinks(page)
+    page = caption_artifacts(page)
+
+    out_name = f"isa-sage-{MODELNAME}-{DATE}.html"
+    out_path = os.path.join(BASE, out_name)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(page)
+    index_path = os.path.join(BASE, "index.html")
+    shutil.copyfile(out_path, index_path)
+    n_tables = len(re.findall(r'<div class="tablewrap">', page))
+    n_pre = len(re.findall(r"<pre ", page))
+    n_headings = len(re.findall(r"<h[1-6][ >]", page))
+    print(f"wrote {os.path.relpath(out_path, os.path.dirname(BASE))}: {len(page)//1024} KB, "
+          f"{len(panels)} chapter panels, {n_headings} headings, {n_tables} tables, {n_pre} code blocks; "
+          f"copied to isa-sage/index.html")
+
+
+if __name__ == "__main__":
+    main()

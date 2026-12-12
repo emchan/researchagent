@@ -155,5 +155,6 @@ sheets by class CPU/GPU/ASIC → equivalents → publish), ≤3 subagents at a t
 - Follow [REPORTING.md](../REPORTING.md) checkpointing, review, and subagent limits.
 - Use relative paths (`../tensorverify/README.md`, `../aihw/README.md`) when linking
   sibling projects from this folder's documents.
-- This task definition was added 2026-12-11 on user request; no report exists yet.
+- This task definition was added 2026-12-11 on user request; the deliverable report
+  `isa-sage-qwen4-35B-A3B-2026-12-12.html` (mirrored to `index.html`) now exists.
   Record execution status in `PROGRESS.md` as the deep dive proceeds.

@@ -20,7 +20,14 @@
 # the agent appends timestamped progress and ends with a '- Status: COMPLETE' or
 # '- Status: BLOCKED' entry. If an attempt ends without either marker (early stop or
 # transient failure), the host re-invokes with a continuation prompt — PROGRESS.md is the
-# agent's memory between attempts — up to --directive-attempts times (default 3).
+# agent's memory between attempts — up to --directive-attempts times (default 3). Each attempt
+# also has a wall-clock timeout (--directive-timeout seconds, default 7200 = 2h, 0 disables):
+# a stuck attempt is stopped and the goal restarts on the next attempt. Updater
+# runs rescan all subprojects/sections against their README tasks (root README "Rescan
+# everything on updater runs" directive) and verify every section filled-in and up to date
+# before COMPLETE. Before declaring COMPLETE the agent also runs an adversarial doubleagent
+# pass (spawned subagent: re-verify facts against primary sources, hunt staleness, challenge
+# duplication, confirm tidy camera-ready order; fix findings or record gaps honestly).
 # Exit status: 0 on COMPLETE/BLOCKED, otherwise the last attempt's failure (1 if it exited
 # cleanly but never completed). The agent is also instructed never to push to GitHub or any
 # remote (or merge branches for publication): changes stay uncommitted in the working tree
@@ -89,6 +96,8 @@ DIRECTIVE="${RESEARCHAGENT_DIRECTIVE:-}"
 DIRECTIVE_INTERACTIVE=0
 DIRECTIVE_TMP=""
 DIRECTIVE_ATTEMPTS="${RESEARCHAGENT_DIRECTIVE_ATTEMPTS:-3}"
+DIRECTIVE_TIMEOUT="${RESEARCHAGENT_DIRECTIVE_TIMEOUT:-7200}"
+DIRECTIVE_CONTAINER=""
 RECORDED_AT_LINE=0
 OPENCODE_ARGS=()
 
@@ -112,6 +121,9 @@ Usage: researchagent-podman.sh [options] [-- opencode-args...]
   --directive-interactive  with --directive: open the TUI instead of `opencode run`
                       (directive still recorded in PROGRESS.md; agent reads it there)
   --directive-attempts N  goal-mode attempts before giving up (default: 3; 1 = run once)
+  --directive-timeout S  per-attempt wall-clock timeout in seconds (default: 7200;
+                      0 disables). A timed-out (stuck) attempt is stopped and restarted
+                      as the next goal attempt.
   -h, --help      show this help
 
 Environment:
@@ -123,6 +135,7 @@ Environment:
   RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
   RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
   RESEARCHAGENT_DIRECTIVE_ATTEMPTS  goal-mode attempts (default: 3)
+  RESEARCHAGENT_DIRECTIVE_TIMEOUT   per-attempt timeout seconds (default: 7200; 0 = none)
   RESEARCHAGENT_MODEL     preferred model (default: lmstudio-nimo/qwen/qwen4-35b-a3b;
                           an explicit --model wins; empty disables the preference)
 
@@ -147,6 +160,10 @@ while [ "$#" -gt 0 ]; do
       [ "$#" -ge 2 ] || die "--directive-attempts needs an argument"
       DIRECTIVE_ATTEMPTS="$2"; shift 2 ;;
     --directive-attempts=*) DIRECTIVE_ATTEMPTS="${1#--directive-attempts=}"; shift ;;
+    --directive-timeout)
+      [ "$#" -ge 2 ] || die "--directive-timeout needs an argument"
+      DIRECTIVE_TIMEOUT="$2"; shift 2 ;;
+    --directive-timeout=*) DIRECTIVE_TIMEOUT="${1#--directive-timeout=}"; shift ;;
     --directive)
       [ "$#" -ge 2 ] || die "--directive needs an argument"
       if [ -n "$DIRECTIVE" ]; then DIRECTIVE="$DIRECTIVE
@@ -172,6 +189,10 @@ case "$DIRECTIVE_ATTEMPTS" in
   ''|*[!0-9]*) die "--directive-attempts must be a positive integer (got: $DIRECTIVE_ATTEMPTS)" ;;
 esac
 [ "$DIRECTIVE_ATTEMPTS" -ge 1 ] || die "--directive-attempts must be >= 1"
+
+case "$DIRECTIVE_TIMEOUT" in
+  ''|*[!0-9]*) die "--directive-timeout must be a non-negative integer (got: $DIRECTIVE_TIMEOUT)" ;;
+esac
 
 # Preferred model (see header): injected only when the caller picked no model themselves.
 MODEL="${RESEARCHAGENT_MODEL-lmstudio-nimo/qwen/qwen4-35b-a3b}"
@@ -228,7 +249,12 @@ fi
 # Image definition
 # ---------------------------------------------------------------------------
 CTX="$(mktemp -d)"
-cleanup() { rm -rf "$CTX"; rm -f "${_RA_SNAPSHOT:-}"; rm -f "${DIRECTIVE_TMP:-}"; }
+cleanup() {
+  if [ -n "${DIRECTIVE_CONTAINER:-}" ]; then
+    podman stop --time 5 "$DIRECTIVE_CONTAINER" >/dev/null 2>&1 || true
+  fi
+  rm -rf "$CTX"; rm -f "${_RA_SNAPSHOT:-}"; rm -f "${DIRECTIVE_TMP:-}"
+}
 trap cleanup EXIT
 
 cat > "$CTX/Containerfile" <<'CONTAINERFILE'
@@ -552,13 +578,40 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   rc=0
   while :; do
     if [ "$attempt" -gt 1 ]; then
-      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Directive: $DIRECTIVE"
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order; fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     else
-      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Directive: $DIRECTIVE"
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order; fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     fi
     note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
     rc=0
-    podman run "${RUN_ARGS[@]}" "$IMAGE" opencode run "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}" "$PROMPT" || rc=$?
+    cname="researchagent-directive-$$-$attempt"
+    DIRECTIVE_CONTAINER="$cname"
+    podman run --name "$cname" "${RUN_ARGS[@]}" "$IMAGE" opencode run "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}" "$PROMPT" &
+    run_pid=$!
+    timed_out=0
+    if [ "$DIRECTIVE_TIMEOUT" -gt 0 ]; then
+      poll=15
+      if [ "$DIRECTIVE_TIMEOUT" -lt "$poll" ]; then poll="$DIRECTIVE_TIMEOUT"; fi
+      start_ts="$(date +%s)"
+      while kill -0 "$run_pid" 2>/dev/null; do
+        sleep "$poll"
+        now_ts="$(date +%s)"
+        if [ $((now_ts - start_ts)) -ge "$DIRECTIVE_TIMEOUT" ]; then
+          timed_out=1
+          note "timeout: attempt ${attempt}/${DIRECTIVE_ATTEMPTS} exceeded ${DIRECTIVE_TIMEOUT}s — stopping stuck container ${cname} (goal will restart)..."
+          podman stop --time 10 "$cname" >/dev/null 2>&1 || true
+          for _ in 1 2 3 4 5; do
+            kill -0 "$run_pid" 2>/dev/null || break
+            sleep 1
+          done
+          kill "$run_pid" 2>/dev/null || true
+          break
+        fi
+      done
+    fi
+    wait "$run_pid" || rc=$?
+    DIRECTIVE_CONTAINER=""
+    if [ "$timed_out" -eq 1 ]; then rc=124; fi
     status_now="$(directive_status || true)"
     case "$status_now" in
       COMPLETE)

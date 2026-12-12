@@ -198,3 +198,23 @@ Added to README CXL references: QEMU CXL emulation
 interleaving, example topologies; scope single-host functional emulation (no coherency
 protocol/fabric management), so testbed reference only. Cross-noted in hwaccel
 drivers.md (UVM/HMM section) and agentic-ecosystem Ch 12 memory tiers.
+
+## 2026-12-11 — coverage added: AMD gfx1103 + NVIDIA RTX 3060
+
+Per user request, verified both were absent from this README (gfx1103: 0 hits; RTX 3060/
+GA106/sm_86: generic Ampere mentions only, no SKU) and added:
+- `gfx1103` in the AMD target-name enumeration: RDNA 3 Phoenix/Hawk Point iGPU
+  (Radeon 780M/760M/740M, 12/8/4 CU — per AMD ROCm GPU specifications table, which lists
+  gfx1103 under RDNA3); historically HSA_OVERRIDE_GFX_VERSION -> gfx1102 mapping,
+  official ROCm support reported from ROCm 7.13 TP (`check` current support matrix).
+- RTX 3060 in the step-3 NVIDIA inventory: Ampere GA106, CC 8.6/sm_86, 28 SM /
+  3,584 CUDA cores, 112 3rd-gen tensor cores, 12 GB GDDR6 192-bit/360 GB/s launch SKU
+  (`check`), later 8 GB 128-bit variant (`check`).
+No other files changed (isa-sage/tensorverify inherit via family-level coverage).
+
+## 2026-12-12T00:00:00Z — isa-sage back-link (additive)
+- Added an isa-sage entry to README.md "Related repositories" (additive; no existing content
+  changed): aihw remains canonical for the hardware mechanisms behind the ISAs isa-sage describes
+  (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isa-sage cheat sheets link
+  here for the silicon-level treatment instead of restating it.
+- Back-link: isa-sage report published at ../isa-sage/index.html (isa-sage-qwen4-35B-A3B-2026-12-12.html).

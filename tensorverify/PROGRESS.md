@@ -1,7 +1,7 @@
 # tensorverify — progress log
 
 Running log of partial results, written as work proceeds (README directive:
-"write out partial results while processing"). Last updated: 2026-12-06.
+"write out partial results while processing"). Last updated: 2026-12-12.
 
 ## Deliverable status
 
@@ -225,3 +225,41 @@ Step 9 source list now names QEMU system targets
 implementation references per platform; canonical per-family QEMU target/source/limit
 recording lives in isa-sage (README step 1 + cheat-sheet QEMU line). No report content
 changed.
+
+## 2026-12-12 02:10 UTC — updater rescan (container agent): markup fixes + full checker sweep
+
+- Fixed 118 stranded-attribute lines across 13 reference HTML files: an earlier sed had
+  pushed table tag attributes (class/id/style/width) outside the closing tag as stray text
+  nodes; re-attached them into the <table> opening tag in all 13 files.
+- Restored missing heading anchor ids: leandojo-v2.html (+15 h2 ids: overview,
+  key-features, repository-layout, requirements, installation, environment-setup,
+  quick-start, working-with-agents-and-trainers, tracing-and-dataset-generation,
+  leanprogress-step-prediction, proving-theorems, testing, troubleshooting--tips,
+  contributing, license), sparkle.html (+1: quick-start), clafer-compiler-lean.html
+  (+1: assurance-and-validation). All in-page anchors now resolve.
+- Extended the shared overflow-fix style block in all 112 notes/references HTML files:
+  added figure.ltx_minipage{max-width:100%;margin-left:0} and
+  .ltx_listing{max-width:100%;overflow-x:auto}. This clears the pre-existing 375px
+  horizontal overflow in verisoftbench.html (+163px at HEAD -> clean) and
+  tensorlean-paper.html (+2562px at HEAD @375px -> clean; its 1600px overflow was
+  already cleared by the earlier in-flight block).
+- Full checker sweep (researchagent-check-html --widths 375,1600) over all 112 files:
+  0 non-asset failures. Remaining failures are console errors for missing external
+  assets in 22 reference files (136 ERR_FILE_NOT_FOUND + 6 ERR_INVALID_URL); the file
+  set is identical to HEAD (verified) — pre-existing gap: archived copies reference
+  remote images (GitHub/arXiv/Wikipedia media) and protocol-relative URLs that are not
+  vendored. Left unfixed by design (archived verbatim copies; fetching remote binaries
+  is out of scope for this directive).
+- Carried gap closed: notes/trainium-arch.html + notes/txverify.html (overflow at 375px,
+  deferred here from the isa-sage round) now PASS at 375/1600px.
+
+## 2026-12-12 09:05 UTC — doubleagent-pass verification (container agent)
+
+- Adversarial verification pass over this subproject's rescan claims (root PROGRESS.md
+  2026-12-12 02:10 UTC entries), re-measured against primary sources: 112/112 notes+references
+  files swept at 375/1600px -> 0 non-asset failures; console errors exactly 136
+  ERR_FILE_NOT_FOUND + 6 ERR_INVALID_URL across the documented 22 references files (pre-existing
+  gap, unchanged from HEAD, remote images deliberately not vendored — recorded as gap, not a
+  defect); 0 stray stranded-attribute text nodes; anchor restoration confirmed against HEAD
+  (leandojo-v2 0->15 ids, sparkle 0->1, clafer-compiler-lean 0->1); 0 unresolved in-page anchors.
+- No new findings; no fixes required. Gap above remains honestly recorded.

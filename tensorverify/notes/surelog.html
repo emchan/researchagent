@@ -18,6 +18,7 @@ pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:
 blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;font-style:italic}
 .back{font-size:13px;margin-top:30px}
 </style>
+<style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
 </head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
@@ -59,14 +60,14 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 </ul>
 
 <h2>Key results &amp; numbers</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>Claim</th><th>Detail</th></tr>
 <tr><td>Language coverage</td><td>IEEE 1800-2017 (simulation, design+TB); synthesizable subset of IEEE 1800-2023</td></tr>
 <tr><td>Elaboration equivalence</td><td>BlackParrot &amp; Ariane elaboration trees equivalent to Verilator's</td></tr>
 <tr><td>End-to-end synthesis</td><td>Ibex and Earlgrey completely synthesize and run in hardware via Surelog/UHDM/Yosys</td></tr>
 <tr><td>Continuous corpus sweeping</td><td>dozens of open cores swept every other day; formal equivalence vs slang; Verilator co-simulation</td></tr>
 <tr><td>Scale features</td><td>multithread parsing (≤512 threads), <code>-lowmem -mp</code> for large designs, incremental compilation via on-disk ASTs</td></tr>
-</table>
+</table></div>
 
 <h2>Relevance to tensor-kernel verification &amp; cross-hardware transfer</h2>
 <ul>
