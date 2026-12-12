@@ -18,6 +18,7 @@ pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:
 blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;font-style:italic}
 .back{font-size:13px;margin-top:30px}
 </style>
+<style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
 </head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
@@ -64,7 +65,7 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 </ul>
 
 <h2>Key results &amp; numbers</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>Result</th><th>Value</th></tr>
 <tr><td>Designs evaluated / benchmarks</td><td>329 designs across VerilogEval, RTLLM, CVDP, ChipBench</td></tr>
 <tr><td>Functional correctness (LeanHardware)</td><td>98% VerilogEval, 98% RTLLM, 94% CVDP, 91% ChipBench</td></tr>
@@ -80,7 +81,7 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 <tr><td>LLM scaling (Fig. 6c)</td><td>Luna: 56% → 71% (clarification) → 78% (SVA-guided) → 85% (FormalRTL C-ref) → 89% (LeanHardware); Terra: 67% → 91%; Sol: 82% → 96% (verification adds marginal gains for strong models)</td></tr>
 <tr><td>Runtime/cost</td><td>Stage 1 ≈ 1–3 min/design; Stage 2 ≈ 5–10× runtime &amp; token cost vs direct generation</td></tr>
 <tr><td>Case study</td><td>Five-stage RISC-V CPU supporting 38 instructions: generated RTL proven to refine an executable ISA-level spec of the subset</td></tr>
-</table>
+</table></div>
 
 <h2>Relevance to tensor-kernel verification &amp; cross-hardware transfer</h2>
 <ul>

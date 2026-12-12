@@ -19,7 +19,8 @@ blockquote,.ltx_quote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;
 pre,.ltx_verbatim,.ltx_listing{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 .ltx_font_typewriter{font-family:Consolas,Menlo,monospace}
 sup,sub{line-height:0}
-</style></head>
+</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -112,7 +113,7 @@ For instance, Figure <a class="ltx_ref" href="#S1.F1" title="Figure 1 ‣ 1 Int
 <p class="ltx_p" id="S2.p5.1">Table <a class="ltx_ref" href="#S2.T1" title="Table 1 ‣ 2 Background and Motivation ‣ VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean"><span class="ltx_text ltx_ref_tag">1</span></a> gives an overview of existing datasets in light of this discussion. Existing benchmark suites fall short in at least one respect, such as lacking project-specific definitions, multi-module context, or ground-truth proofs for systematic evaluation. Mathematics benchmarks such as MiniF2F, ProofNet, and PutnamBench largely operate within a shared Mathlib ecosystem and do not stress project-local abstractions. LeanDojo draws from a large formal development and provides proofs, but its “project” is Mathlib itself rather than a collection of independent verification codebases with bespoke APIs. On the verification side, FVAPPS and CLEVER focus on verified code generation but are not designed around project-specific libraries, while Verina and MiniCodeProps introduce some local context but do not model the multi-module, codebase-level dependency structure illustrated in Figure <a class="ltx_ref" href="#S1.F1" title="Figure 1 ‣ 1 Introduction ‣ VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean"><span class="ltx_text ltx_ref_tag">1</span></a>(c). These gaps motivate VeriSoftBench, which is constructed to preserve project-specific definitions and cross-file dependencies and to support evaluation in a setting where codebase-local context is crucial for the proof task.</p>
 </div>
 <figure class="ltx_table" id="S2.T1">
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="S2.T1.3">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="S2.T1.3">
 <tr class="ltx_tr" id="S2.T1.3.1" style="--ltx-bg-color:#ECECEC;">
 <td class="ltx_td ltx_align_left ltx_border_t" id="S2.T1.3.1.1" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text ltx_font_bold" id="S2.T1.3.1.1.1" style="font-size:90%;--ltx-bg-color:#ECECEC;">Proof domain</span></td>
 <td class="ltx_td ltx_align_left ltx_border_t" id="S2.T1.3.1.2" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text ltx_font_bold" id="S2.T1.3.1.2.1" style="font-size:90%;--ltx-bg-color:#ECECEC;">Benchmark</span></td>
@@ -232,7 +233,7 @@ For instance, Figure <a class="ltx_ref" href="#S1.F1" title="Figure 1 ‣ 1 Int
 <td class="ltx_td ltx_align_center ltx_border_b ltx_border_tt" id="S2.T1.3.10.5" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S2.T1.3.10.5.1" style="font-size:90%;--ltx-fg-color:#196E02;">✓</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b ltx_border_tt" id="S2.T1.3.10.6" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S2.T1.3.10.6.1" style="font-size:90%;--ltx-fg-color:#196E02;">✓</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b ltx_border_tt" id="S2.T1.3.10.7" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S2.T1.3.10.7.1" style="font-size:90%;--ltx-fg-color:#196E02;">✓</span></td></tr>
-</table>
+</table></div>
 <figcaption class="ltx_caption ltx_centering" style="font-size:90%;"><span class="ltx_tag ltx_tag_table">Table 1: </span>Comparison of theorem proving benchmarks across domains and contextual requirements. Note that while LeanDojo satisfies the listed criteria, its scope is confined to the singular environment of Mathlib; on the other hand, VeriSoftBench features 23 diverse repositories with bespoke contexts.</figcaption>
 </figure>
 </section>
@@ -265,7 +266,7 @@ When selecting benchmarks, we require each task to have a <em class="ltx_emph lt
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F3.4" style="font-size:90%;">Figure 3</span>: </span><span class="ltx_text" id="S3.F3.5" style="font-size:90%;">An example task instance from our benchmark. The goal is to synthesize a proof for the target theorem <span class="ltx_text ltx_font_typewriter" id="S3.F3.5.1">cexec_to_reds</span>, which relates two definitions of program execution in a formalized programming language. The figure illustrates the context that must be provided to or retrieved by the prover: Local File Context includes language syntax and semantic rules, while Repository Dependencies provides base types and generic lemmas. Ellipses (“…”) indicate that each context source contains many additional definitions. Color annotations trace dependencies from the theorem statement to its relevant context, highlighting the challenge: the prover must identify relevant definitions from a large local file and connect domain-specific rules with generic library lemmas.</span></figcaption>
 </figure>
 <figure class="ltx_table ltx_minipage ltx_align_center ltx_align_middle" id="S3.T2.fig1" style="width:345.0pt;">
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="S3.T2.fig1.3">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="S3.T2.fig1.3">
 <tr class="ltx_tr" id="S3.T2.fig1.3.1">
 <td class="ltx_td ltx_align_left ltx_border_t" id="S3.T2.fig1.3.1.1" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text ltx_font_bold" id="S3.T2.fig1.3.1.1.1" style="font-size:90%;">Category</span></td>
 <td class="ltx_td ltx_align_center ltx_border_t" id="S3.T2.fig1.3.1.2" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text ltx_font_bold" id="S3.T2.fig1.3.1.2.1" style="font-size:90%;">Repos</span></td>
@@ -290,7 +291,7 @@ When selecting benchmarks, we require each task to have a <em class="ltx_emph lt
 <td class="ltx_td ltx_align_center ltx_border_b" id="S3.T2.fig1.3.3.5" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S3.T2.fig1.3.3.5.1" style="font-size:90%;">2,928,342</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b" id="S3.T2.fig1.3.3.6" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S3.T2.fig1.3.3.6.1" style="font-size:90%;">30</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b" id="S3.T2.fig1.3.3.7" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S3.T2.fig1.3.3.7.1" style="font-size:90%;">29,112</span></td></tr>
-</table>
+</table></div>
 <figcaption class="ltx_caption ltx_centering" style="font-size:90%;"><span class="ltx_tag ltx_tag_table">Table 2: </span>Dataset statistics across repository categories. Category “Large” contains repositories with a context size exceeding 200k tokens. Values for Curated, Full Repo, and Trans. Deps represent the “average of averages”—the mean of individual repository averages for task token counts and transitive dependency counts, respectively. Repo Total represents the mean number of total transitive dependencies across all repositories within the category.</figcaption>
 </figure>
 <div class="ltx_para ltx_noindent" id="S3.SS1.p5">
@@ -375,7 +376,7 @@ In addition to the base context, it includes only the explicit repository depend
 <section class="ltx_section" id="S5">
 <h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">5 </span>Results and Analysis</h2>
 <figure class="ltx_table ltx_minipage ltx_align_center ltx_align_middle" id="S5.T3.fig1" style="width:345.0pt;">
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="S5.T3.fig1.3">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="S5.T3.fig1.3">
 <tr class="ltx_tr" id="S5.T3.fig1.3.1">
 <td class="ltx_td ltx_border_t" id="S5.T3.fig1.3.1.1" style="padding-top:0.7pt;padding-bottom:0.7pt;"></td>
 <td class="ltx_td ltx_border_t" id="S5.T3.fig1.3.1.2" style="padding-top:0.7pt;padding-bottom:0.7pt;"></td>
@@ -415,7 +416,7 @@ In addition to the base context, it includes only the explicit repository depend
 <td class="ltx_td ltx_align_left ltx_border_b" id="S5.T3.fig1.3.8.1" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S5.T3.fig1.3.8.1.1" style="font-size:90%;">Gemini-3-Pro (Pass@8, <math alttext="r=3" class="ltx_Math" display="inline" id="S5.T3.m14" intent=":literal"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=3</annotation></semantics></math>)</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b" id="S5.T3.fig1.3.8.2" style="padding-top:0.7pt;padding-bottom:0.7pt;"><span class="ltx_text" id="S5.T3.fig1.3.8.2.1" style="font-size:90%;">-</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b" id="S5.T3.fig1.3.8.3" style="padding-top:0.7pt;padding-bottom:0.7pt;"><math alttext="65\%^{*}" class="ltx_math_unparsed" display="inline" id="S5.T3.m15" intent=":literal"><semantics><mrow><mn mathsize="0.900em">65</mn><mo>%</mo><msup><mrow></mrow><mo mathsize="0.900em">∗</mo></msup></mrow><annotation encoding="application/x-tex">65\%^{*}</annotation></semantics></math></td></tr>
-</table>
+</table></div>
 <figcaption class="ltx_caption ltx_centering" style="font-size:90%;"><span class="ltx_tag ltx_tag_table">Table 3: </span>VeriSoftBench evaluation results. Gödel-Prover-v2 was evaluated on <sup class="ltx_sup" id="S5.T3.fig1.16">†</sup> 496 tasks in the Curated Context configuration and <sup class="ltx_sup" id="S5.T3.fig1.17">‡</sup>44 tasks in the Full Context configuration to accommodate model-specific context window limitations; <sup class="ltx_sup" id="S5.T3.fig1.18">∗</sup> for the VeriSoftBench<math alttext="-" class="ltx_Math" display="inline" id="S5.T3.m23" intent=":literal"><semantics><mo>−</mo><annotation encoding="application/x-tex">-</annotation></semantics></math>Aristotle data setting, both models are evaluated on the <em class="ltx_emph ltx_font_italic" id="S5.T3.fig1.19">variation</em> of the Full Context configuration as described in Section <a class="ltx_ref" href="#S3.SS2" title="3.2 Contextual Configurations ‣ 3 VeriSoftBench ‣ VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean"><span class="ltx_text ltx_ref_tag">3.2</span></a>.</figcaption>
 </figure>
 <div class="ltx_para ltx_noindent" id="S5.p1">
@@ -451,7 +452,7 @@ Table <a class="ltx_ref" href="#S5.T3.fig1" title="Table 3 ‣ 5 Results and An
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S5.F6.3" style="font-size:90%;">Figure 6</span>: </span><span class="ltx_text" id="S5.F6.4" style="font-size:90%;">Cumulative distribution of theorem dependency depth (log scale). Line shows mean across repositories; shading indicates ±1 std.</span></figcaption>
 </figure>
 <figure class="ltx_table" id="S5.T4">
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="S5.T4.3">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="S5.T4.3">
 <tr class="ltx_tr" id="S5.T4.3.1">
 <td class="ltx_td ltx_border_t" id="S5.T4.3.1.1" style="padding-top:0.9pt;padding-bottom:0.9pt;"></td>
 <td class="ltx_td ltx_align_center ltx_border_t" id="S5.T4.3.1.2" style="padding-top:0.9pt;padding-bottom:0.9pt;"><span class="ltx_text" id="S5.T4.3.1.2.1" style="font-size:90%;--ltx-bg-color:#E6E6E6;">Thms</span></td>
@@ -511,7 +512,7 @@ Table <a class="ltx_ref" href="#S5.T3.fig1" title="Table 3 ‣ 5 Results and An
 <td class="ltx_td ltx_align_center ltx_border_b" id="S5.T4.3.5.4" style="padding-top:0.9pt;padding-bottom:0.9pt;"><span class="ltx_text" id="S5.T4.3.5.4.1" style="font-size:90%;">3.31</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b" id="S5.T4.3.5.5" style="padding-top:0.9pt;padding-bottom:0.9pt;"><span class="ltx_text" id="S5.T4.3.5.5.1" style="font-size:90%;">0.00</span></td>
 <td class="ltx_td ltx_align_center ltx_border_b" id="S5.T4.3.5.6" style="padding-top:0.9pt;padding-bottom:0.9pt;"><span class="ltx_text" id="S5.T4.3.5.6.1" style="font-size:90%;">0.00</span></td></tr>
-</table>
+</table></div>
 <figcaption class="ltx_caption ltx_centering" style="font-size:90%;"><span class="ltx_tag ltx_tag_table">Table 4: </span>Comparison of dependency footprint across theorem proving benchmarks. Library dependencies count references to external libraries (e.g., Mathlib). Project dependencies count references to definitions and lemmas from the same repository (but excluding same-file helper lemmas). Direct refers to items explicitly referenced by the theorem statement or proof; transitive includes the recursive closure of all such dependencies.</figcaption>
 </figure>
 <div class="ltx_para ltx_noindent" id="S5.p9">
@@ -1356,7 +1357,7 @@ which we feel must be specifically highlighted here.</p>
 <section class="ltx_appendix" id="A2">
 <h2 class="ltx_title ltx_title_appendix"><span class="ltx_tag ltx_tag_appendix">Appendix B </span>Repository Statistics and Dependency Analysis</h2>
 <figure class="ltx_table" id="A2.T5">
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A2.T5.3">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A2.T5.3">
 <tr class="ltx_tr" id="A2.T5.3.1">
 <td class="ltx_td ltx_nopad_l ltx_nopad_r ltx_border_t" id="A2.T5.3.1.1" style="padding:1pt 0.0pt;"></td>
 <td class="ltx_td ltx_nopad_l ltx_align_center ltx_border_t" colspan="2" id="A2.T5.3.1.2" style="padding:1pt 0.0pt;"><span class="ltx_text ltx_font_bold" id="A2.T5.3.1.2.1">Project Dependencies</span></td>
@@ -1554,7 +1555,7 @@ which we feel must be specifically highlighted here.</p>
 <td class="ltx_td ltx_nopad_l ltx_nopad_r ltx_align_center ltx_border_b" id="A2.T5.3.25.5" style="padding:1pt 0.0pt;">2.0</td>
 <td class="ltx_td ltx_nopad_l ltx_nopad_r ltx_align_center ltx_border_b" id="A2.T5.3.25.6" style="padding:1pt 0.0pt;">100.0</td>
 <td class="ltx_td ltx_nopad_l ltx_nopad_r ltx_align_center ltx_border_b" id="A2.T5.3.25.7" style="padding:1pt 0.0pt;">100.0</td></tr>
-</table>
+</table></div>
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table"><span class="ltx_text" id="A2.T5.4" style="font-size:90%;">Table 5</span>: </span><span class="ltx_text" id="A2.T5.5" style="font-size:90%;">Repository statistics and benchmark evaluation results. Columns 2–5 detail the average direct and transitive dependencies for project and library components. The final columns report the success rate under two settings: Curated Context and Full Context.</span></figcaption>
 </figure>
 </section>

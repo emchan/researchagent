@@ -5,7 +5,8 @@
 .banner{background:#fff8e6;border:1px solid #e0c36a;padding:10px 14px;font-size:13.5px;margin-bottom:20px}
 pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 h1{color:#1f3a5f}h2{color:#7a1f1f}
-.back{font-size:13px;margin-top:30px}</style></head>
+.back{font-size:13px;margin-top:30px}</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -53,7 +54,7 @@ of the compute engines and their connectivity to the two on-chip SRAMs: state bu
 <p>In addition, it is often useful to take engine data-path width and frequency into account when optimizing performance for
 a multi-engine operator:</p>
 <blockquote>
-<div><table class="table">
+<div><div class="tablewrap"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Device Architecture</p></th>
 <th class="head"><p>Compute Engine</p></th>
@@ -78,7 +79,7 @@ a multi-engine operator:</p>
 <td><p>1.4</p></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div></blockquote>
 <p>Memory-wise, a NeuronCore-v2 consists of two software-managed on-chip SRAMs, a 24MiB SBUF as the main data storage and a
 2MiB PSUM as a dedicated accumulation buffer for Tensor Engine. Both SBUF and PSUM are considered two-dimensional memories

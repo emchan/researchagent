@@ -5,7 +5,8 @@
 .banner{background:#fff8e6;border:1px solid #e0c36a;padding:10px 14px;font-size:13.5px;margin-bottom:20px}
 pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 h1{color:#1f3a5f}h2{color:#7a1f1f}
-.back{font-size:13px;margin-top:30px}</style></head>
+.back{font-size:13px;margin-top:30px}</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -37,7 +38,7 @@ numerics, performance, or race and deadlock freedom in general (<a href="#limits
   repository both stop with an error. A runner for plain Python environments is planned.</li>
 </ul>
 <h2 id="what-it-checks">What it checks</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Spec</th>
@@ -82,7 +83,7 @@ numerics, performance, or race and deadlock freedom in general (<a href="#limits
 <td>a write to the shared memory or the tensormap a TMA or bulk store may still read (before a <code>cp.async.bulk.wait_group{.read}</code> of its issuing thread completed its group: <code>.read</code> covers both) that the kernel's barriers and waits do not order after that read</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each (compiled variant, input, spec) gets one of four verdicts: <strong>PASS</strong> (the theorem
 is proved), <strong>FAIL</strong> (a certain counterexample, reported at the kernel's source line),
 <strong>ERROR</strong> (LKV, the case or the environment failed and must be fixed) or <strong>UNDECIDED</strong>
@@ -202,7 +203,7 @@ tests/         lean/ (Lean layer), ptx/ (PTX translator), ttgir/ and cute/ (host
                e2e/ (lkv.py end to end)
 </code></pre>
 <h2 id="documentation">Documentation</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Document</th>
@@ -243,7 +244,7 @@ tests/         lean/ (Lean layer), ptx/ (PTX translator), ttgir/ and cute/ (host
 <td>which bug classes are checked, and why</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Verdicts cover only the case's inputs and the compiled variants they select.</li>
@@ -493,7 +494,7 @@ UNDECIDED; an instruction without a row of the PTX op table is an error, ERROR).
   case or LKV needs a fix).</li>
 </ul>
 <h3 id="the-p0-specs">The P0 specs</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>P0</th>
@@ -534,7 +535,7 @@ UNDECIDED; an instruction without a row of the PTX op table is an error, ERROR).
 <td>the P0-1/P0-3 notes of an elided input</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>P0-6 named barriers convergent</strong> (<code>lean/KV/Spec/NamedBarriers.lean</code>, P0-6 KIR only:
 <code>frontend/ptx/nbar.py</code> makes it from every variant's PTX, both families, whatever the
 translation, and for a TLX/Triton launch with a preferred cluster also from its

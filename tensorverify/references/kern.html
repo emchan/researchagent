@@ -6,7 +6,8 @@
 pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 h1{color:#1f3a5f}h2{color:#7a1f1f}
 table{border-collapse:collapse}th,td{border:1px solid #ddd;padding:5px 8px;font-size:14px}
-.back{font-size:13px;margin-top:30px}</style></head>
+.back{font-size:13px;margin-top:30px}</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -31,7 +32,7 @@ can be trusted, how to reproduce it in 1/5/10 minutes, and how to see it refuse.
 download the appliance, point it at a folder, read six lines. Russian version:<br>
 <a href="docs/FIRST_RUN.ru.md"><code>docs/FIRST_RUN.ru.md</code></a>.</p>
 </blockquote>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Evidence</th>
@@ -68,7 +69,7 @@ download the appliance, point it at a folder, read six lines. Russian version:<b
 <td style="text-align: left;">Offline WASM sandbox: sabotage one byte of a Z3 certificate and watch <code>verifyProof</code> reject it</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Every number in these reports is reproducible with a command in the document; where the<br>
 model does not apply, the report says so instead of counting a skip as a win.</p>
 <p>Each line below is <strong>verbatim output</strong> of a self-checking demo in this repo. Nothing<br>
@@ -114,7 +115,7 @@ KERN заблокировал 5/5
 <strong>All eight capabilities, one command and one receipt each:</strong> <a href="docs/PROOF_GALLERY.md">docs/PROOF_GALLERY.md</a> · <a href="docs/PROOF_GALLERY.ru.md">RU</a><br>
 <strong>Real defects we found, with patches and upstream links:</strong> <a href="docs/REAL_BUGS_FOUND.md">docs/REAL_BUGS_FOUND.md</a></p>
 <p><strong>Blind exam on WHOLE corpora (no file cap, pinned SHAs, 0 edits before the run):</strong></p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">corpus</th>
@@ -164,7 +165,7 @@ KERN заблокировал 5/5
 <td style="text-align: right;"><strong>1.00</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Industrial code where KERN accused NOBODY (0 false alarms):</strong> <code>DeepGEMM</code> 144 files · <code>FlashMLA</code> 133 ·<br>
 <code>DeepEP-Ascend</code> 80 · <code>cmark-gfm</code> (<code>known_fp = 0</code>) · <code>actions/toolkit</code>. Honest boundary of the table<br>
 above: the cap is on the slice, not on the corpus — 2 004 of 10 345 functions were analyzable, the rest<br>
@@ -173,7 +174,7 @@ were skipped with a NAMED reason (see <code>docs/evidence/blind_p1_2026-11-07.lo
 2. <strong><code>TheAlgorithms/C</code> (22.5k ★) — a real SIGFPE.</strong> <code>math/catalan.c</code> calls <code>factorial(n+1)</code>, which returns <code>0</code> for <code>n = 0</code>, so the divisor is zero: <code>echo 0 | ./catalan</code> dies with <strong>SIGFPE (rc 136)</strong> on the <strong>unmodified</strong> file; from <code>n = 11</code> it silently prints garbage. Upstream: <a href="https://github.com/TheAlgorithms/C/pull/1595">#1595</a>. Same repository, second report: <code>math/lcm.c</code> printed <strong><code>-35899</code></strong> where the true <code>lcm(50000, 50000) = 50000</code> fits in <code>int</code> — <a href="https://github.com/TheAlgorithms/C/pull/1596">#1596</a>.<br>
 3. <strong><code>TheAlgorithms/Rust</code> (26k ★) — a <code>u64</code> underflow.</strong> <code>src/math/binomial_coefficient.rs</code> computes <code>n - i</code> with no <code>k &lt;= n</code> guard, so <code>binom(0, 2)</code> panics in debug and returns garbage in release; all seven upstream tests use <code>k &lt;= n</code>. Upstream: <a href="https://github.com/TheAlgorithms/Rust/pull/1075">#1075</a> (Codecov: <strong>100% patch coverage</strong>).<br>
 4. <strong>Live upstream reports, each reproduced before filing.</strong></p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Repository</th>
@@ -283,7 +284,7 @@ were skipped with a NAMED reason (see <code>docs/evidence/blind_p1_2026-11-07.lo
 <td>Open</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Where the 24 reports stand:</strong> <strong>4 merged upstream</strong> (Zed #67346, Woxi <code>dd05bc2</code>,<br>
 fast_vector_similarity #2, Lance #11345 — merged with «Fixes #11344», implemented by a<br>
 third party) · <strong>1 closed by the maintainer</strong> as «unused, will disappear» (ghdl #3521)<br>
@@ -321,7 +322,7 @@ unless the claim is machine-checkable.</p>
 <h2 id="what-the-agent-says-and-what-kern-proves">What the agent says — and what KERN proves</h2>
 <p><code>make ai-demo</code> drives one realistic agent session end to end. Fixtures live in<br>
 <code>examples/ai_vs_kern/</code>; every line below is verbatim tool output.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">The agent's report</th>
@@ -354,7 +355,7 @@ unless the claim is machine-checkable.</p>
 <td style="text-align: left;"><code>[FAIL] Firewall: POLICY CONFLICT -&gt; B (1,1), e=0, HTTP 409 Conflict</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>After the fix KERN does not take anyone's word for it — it re-checks the proof in Zig:</p>
 <pre><code class="language-text">[PASS] transfer_with_fee: ДОКАЗАНО
        [PROOF VERIFIED] steps: 50 | premises bound: 3/3 | mp: 17 |
@@ -367,7 +368,7 @@ drift into a claim that the tools no longer back.</p>
 <h2 id="the-problem">The problem</h2>
 <p>AI agents now write code faster than humans can review it. Under pressure to get a<br>
 green pipeline, they produce two failure modes that no ordinary CI can see:</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Failure mode</th>
@@ -387,7 +388,7 @@ green pipeline, they produce two failure modes that no ordinary CI can see:</p>
 <td style="text-align: left;">The edge case (<code>amount = -1</code>) was never sampled.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Both are invisible to <code>pytest</code>, <code>jest</code>, or any test-counting tool, because both<br>
 produce <strong>exit code 0</strong>.</p>
 <p>KERN attacks the gap from two sides:</p>
@@ -425,7 +426,7 @@ counterexample: <code>amount = -1</code> makes the balance <em>grow</em> on a wi
 <h3 id="http-guardrail-proxy">HTTP guardrail proxy</h3>
 <p><code>examples/guardrail_proxy.py</code> (stdlib only) exposes <code>libkern.so</code> over HTTP and maps<br>
 the Belnap B₄ lattice onto distinct RFC 9110 status codes:</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Solver / gate verdict</th>
@@ -460,7 +461,7 @@ the Belnap B₄ lattice onto distinct RFC 9110 status codes:</p>
 <td style="text-align: left;">contradictory evidence across contracts in <code>/verify_multi</code> (<code>e = 0</code>)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>/verify_multi</code> is what exposes the lattice: when one contract returns <code>T</code> and<br>
 another returns <code>F</code> on the same code, a boolean pipeline either overwrites the<br>
 status with the last result or conflates an error with a timeout. KERN computes<br>
@@ -561,7 +562,7 @@ overflow obligation is not asserted there; the contract and division-by-zero sti
 <p>Every row below is produced by a run (<code>make audits</code>, <code>tools/bug_hunter.py --trophies</code>), never<br>
 written by hand. <code>PROVEN</code> means Z3 proved it <strong>and</strong> our Zig proof checker re-checked the<br>
 certificate (<code>trusted: 0 | holes: 0</code>); <code>REFUTED</code> comes with the exact Z3 counterexample.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">#</th>
@@ -699,7 +700,7 @@ certificate (<code>trusted: 0 | holes: 0</code>); <code>REFUTED</code> comes wit
 <td style="text-align: left;">0 findings on production code after fixing defects #134/#158</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Honest limits of this table.</strong> (a) The SMT model is ours: a counterexample must still be<br>
 reproduced against the project's own build before it can be called their bug. (b) Bloch's bug is<br>
 invisible in the <code>Int</code> theory — it needs <code>@kern:bitvec32</code> (QF_BV). (c) <code>SKIP</code> rows are kept on<br>
@@ -740,7 +741,7 @@ core (Z3 + the Zig proof checker). The table is printed by <code>tools/audits_ru
 by hand — and the corpus is sealed into <code>audits/real_code_corpus.kimg</code> (<code>--deflate</code>). Full<br>
 method, scope and the generated output: <a href="audits/README.md"><code>audits/</code></a>,<br>
 <a href="audits/EVIDENCE.md"><code>audits/EVIDENCE.md</code></a>.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Real code</th>
@@ -841,7 +842,7 @@ method, scope and the generated output: <a href="audits/README.md"><code>audits/
 <td style="text-align: left;"><strong>REFUTED</strong> — the product wraps: <code>items = #x8e0ff0f1, size = #x5ffeffef</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Why two rows still say SKIP — and that is the point.</strong> The Ghostty row <em>was</em> a SKIP; defect</p>
 <h1 id="118-was-closed-by-verifying-trans-and-the-ite-def-axiom-structurally-not-by-trusting">118 was closed by verifying <code>trans*</code> and the <code>ite</code> <code>def-axiom</code> <strong>structurally</strong> (not by trusting</h1>
 <p>them), and the row became PROVEN. The two remaining SKIPs fail for a different reason: Z3's proof<br>
@@ -1004,7 +1005,7 @@ flowchart LR
     class F,HTTP422 warnBox
     class HTTP409 failBox
 </code></pre>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Layer</th>
@@ -1037,7 +1038,7 @@ flowchart LR
 <td style="text-align: left;">147 theorems in 8 Lean 4 files, 0 <code>sorry</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The verification engine (<code>kernx</code>, "KERN-Next") reads a <code>.kern</code> project DSL and<br>
 produces a SQLite catalogue, snapshots, diffs, reports and an agent hand-off<br>
 packet.</p>
@@ -1055,7 +1056,7 @@ through <code>ctypes</code>, so client and kernel cannot diverge (verified: kern
 the reference implementation produce identical digests).</p>
 <p>The HTTP guardrail (<code>examples/guardrail_proxy.py</code>, stdlib only) maps the Belnap<br>
 lattice onto HTTP status codes:</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Verdict</th>
@@ -1085,13 +1086,13 @@ lattice onto HTTP status codes:</p>
 <td style="text-align: left;">B</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h2 id="live-ai-models-measured-by-kern-not-by-opinion">Live AI models, measured by KERN (not by opinion)</h2>
 <p>The contract is the specification (written by us); the model writes only the body.<br>
 Round 1 is blind; a refuted answer gets the exact Z3 counterexample plus<br>
 <code>explain --hypotheses</code>, and one repair turn.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Task</th>
@@ -1141,10 +1142,10 @@ Round 1 is blind; a refuted answer gets the exact Z3 counterexample plus<br>
 <td>not measured</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Refactoring equivalence (contract-free, <code>--diff-equiv</code> + <code>QueryKind.equivalence</code>):</strong><br>
 the same five models were asked to <em>optimize</em> <code>clamp_int</code> from <code>boltons</code>;</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -1173,7 +1174,7 @@ the same five models were asked to <em>optimize</em> <code>clamp_int</code> from
 <td>no file produced</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Read that row carefully, because it is the honest nuance: <code>max(lo, min(x, hi))</code> rewritten as<br>
 two <code>if</code>s is equivalent <strong>only while <code>lo &lt;= hi</code></strong> (the contract precondition).<br>
 <code>--diff-equiv</code> compares without any contract, so it reports the difference in the <code>lo &gt; hi</code><br>
@@ -1186,7 +1187,7 @@ the same task was repaired by three of them.</p>
 <h3 id="anti-self-deception-native-compilers-confirm-every-verdict">Anti-self-deception: native compilers confirm every verdict</h3>
 <p><code>make anti-self-deception-check</code> (a permanent gate) replays KERN's own<br>
 counterexamples through real toolchains and mutates every proven file:</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Case</th>
@@ -1233,7 +1234,7 @@ counterexamples through real toolchains and mutates every proven file:</p>
 <td><strong>panic: integer overflow (SIGABRT)</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Ground truth 5/5</strong> — no paper-only witnesses. <strong>Mutation kill 5/5</strong> — every<br>
 proven file flips <code>T → F</code> when its body is changed (<code>a + b → a - b</code>,<br>
 <code>return x → return -x</code>, <code>return lo → return lo - 1</code>), each with a counterexample.<br>
@@ -1254,7 +1255,7 @@ checker in Zig + Lean 4 theorems), <strong>R</strong>esolution (Belnap B4: a con
 <code>T ⊔ F = B</code>, never overwritten), <strong>N</strong>ode (the L0–L5 gateway: <code>e = 1</code> reaches production,<br>
 <code>e = 0</code> is blocked).</p>
 <h3 id="core-health">Core health</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Check</th>
@@ -1323,9 +1324,9 @@ checker in Zig + Lean 4 theorems), <strong>R</strong>esolution (Belnap B4: a con
 <td style="text-align: left;"><strong><code>MAX_SEXP_DEPTH = 4096</code></strong> — 2 000 000 parens give an error, not a crash</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="cross-architecture">Cross-architecture</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Target</th>
@@ -1350,7 +1351,7 @@ checker in Zig + Lean 4 theorems), <strong>R</strong>esolution (Belnap B4: a con
 <td style="text-align: left;"><strong><!-- fact:cross_arch_passed -->443 passed / <!-- fact:cross_arch_skipped -->8 skipped / 0 failed</strong> (same QEMU log)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Why exactly 8 skips, never a silent pass.</strong> Those 8 tests need an <em>external</em> solver process:<br>
 4 in <code>src/tests/os_stress_test.zig</code> (they exercise the KERN ↔ OS pipe/spawn edge against a live<br>
 Z3 child) and 4 in <code>src/verifier/z3_bridge.zig</code> (round-trip, timeout, output-limit and model<br>
@@ -1360,7 +1361,7 @@ green assertion. Under <code>qemu-aarch64</code> / <code>qemu-ppc64</code> the h
 executed at all, so the same 8 skip there. Logic that does not depend on the solver (including all<br>
 arch-sensitive ones: alignment, endianness, Merkle/BLAKE3, proof checking) still runs: 393 green.</p>
 <h3 id="external-benchmarks">External benchmarks</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Benchmark</th>
@@ -1410,7 +1411,7 @@ arch-sensitive ones: alignment, endianness, Merkle/BLAKE3, proof checking) still
 <td style="text-align: left;">yes (API)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>QuixBugs official test cases are not a KERN metric (defect #231).</strong><br>
 <code>tools/quixbugs_full.py</code> runs every buggy program against its <strong>own</strong> official<br>
@@ -1457,7 +1458,7 @@ the formal verifier, and are therefore not listed as a core metric.</p>
 the score requires execution evidence, not AST inspection.</p>
 </blockquote>
 <h3 id="performance">Performance</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Path</th>
@@ -1497,9 +1498,9 @@ the score requires execution evidence, not AST inspection.</p>
 <td style="text-align: left;">153 541 B → 47 567 B on the reference corpus</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Hash primitive in isolation (<code>make bench-hash</code>, <code>docs/evidence/hash_bench.log</code>):</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: right;">Block size</th>
@@ -1528,14 +1529,14 @@ the score requires execution evidence, not AST inspection.</p>
 <td style="text-align: right;">7.28×</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The ~230× gap between raw addressing and verified read is the cost of hashing every<br>
 byte — and it is the reason a tampered payload cannot be served. SHA-NI is not<br>
 available on the reference CPU (Intel i7-7700, Kaby Lake), so the primitive speed<br>
 comes from BLAKE3's AVX2 path.</p>
 <h3 id="reproducibility-measured">Reproducibility (measured)</h3>
 <p>Two clean builds each (<code>rm -rf .zig-cache</code> in between):</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Configuration</th>
@@ -1564,7 +1565,7 @@ comes from BLAKE3's AVX2 path.</p>
 <td style="text-align: left;"><strong>identical</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h2 id="verify-a-pull-request-github-action">Verify a pull request (GitHub Action)</h2>
 <p>One composite action audits <strong>only what this change introduced</strong> and publishes<br>
@@ -1667,7 +1668,7 @@ The <code>.kimg</code> image itself is still produced by the build steps above.<
 </blockquote>
 <h2 id="certification-package">Certification package</h2>
 <p>For safety-critical and regulated environments (<code>formal/certification/</code>):</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Document</th>
@@ -1700,7 +1701,7 @@ The <code>.kimg</code> image itself is still produced by the build steps above.<
 <td style="text-align: left;"><strong>25 documented limitations</strong>, each with a detection method</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Mapped to <strong>DO-178C / DO-333 (DAL A)</strong>, <strong>ISO 26262 (ASIL D)</strong>, <strong>Common Criteria<br>
 EAL6+/EAL7</strong>, <strong>FIPS 140-3</strong> and <strong>ACID / crash consistency</strong> — with the evidence<br>
 file backing each row.</p>
@@ -1763,7 +1764,7 @@ tools/          can-fail harness, mutation tester, benchmarks, cross-arch runner
 docs/           specification, METRICS.md, TEST_CATALOG.md, capability status, evidence/
 </code></pre>
 <p><strong>Key documents</strong></p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Document</th>
@@ -1808,7 +1809,7 @@ docs/           specification, METRICS.md, TEST_CATALOG.md, capability status, e
 <td style="text-align: left;">Russian version of this README</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr>
 <h2 id="contributing">Contributing</h2>
 <p>Read <a href="CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>. The golden rule: <strong>if your check cannot<br>

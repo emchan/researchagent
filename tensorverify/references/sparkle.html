@@ -12,7 +12,8 @@ th{background:#1f3a5f;color:#fff}
 code{font-family:Consolas,Menlo,monospace;font-size:13px;background:#f0f0f0;padding:1px 4px;border-radius:3px}
 pre code{background:transparent;padding:0;color:inherit}
 blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;font-style:italic}
-img{max-width:100%}</style></head>
+img{max-width:100%}</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -39,7 +40,7 @@ tag <code>v0.2.2</code> once it exists, until then on <code>v0.2.1</code> (see t
 compatibility: <a href="docs/reference/PublicAPI.md">PublicAPI.md</a>; changes since 0.2.1, migration and known
 limitations: <a href="docs/releases/0.2.2.md">docs/releases/0.2.2.md</a> (earlier: <a href="docs/releases/0.2.1.md">0.2.1</a>).</p>
 <h3>Three ways in</h3>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>I want to</th>
@@ -60,7 +61,7 @@ limitations: <a href="docs/releases/0.2.2.md">docs/releases/0.2.2.md</a> (earlie
 <td><a href="CONTRIBUTING.md">CONTRIBUTING.md</a>: the entrance for a bug fix, a proof extension, downstream compatibility, docs, or a new IP, and the checks each needs</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Live docs &amp; benchmarks:</strong> the project publishes three hosted pages at
 <a href="https://verilean.github.io/sparkle/">verilean.github.io/sparkle</a>:</p>
 <ul>
@@ -93,7 +94,7 @@ pure <code>Signal.atTime</code> simulation all work under WASM; the native JIT
 path (<code>Sparkle.Core.JIT.compileAndLoad</code>) is stubbed and only
 available from a native <code>lake exe</code> build.</p>
 <h2>What to read</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>You want to</th>
@@ -130,7 +131,7 @@ available from a native <code>lake exe</code> build.</p>
 <td><a href="CONTRIBUTING.md">CONTRIBUTING.md</a>, <a href="docs/research/BuildAndCI.md">BuildAndCI.md</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Everything else is listed in <a href="docs/README.md">docs/README.md</a>. The <code>notes/</code> folder holds
 development work records; you do not need to read it.</p>
 <h2>The Sparkle Way: Verification-Driven Design</h2>
@@ -284,7 +285,7 @@ both out of the box:</p>
   read the generated SV to fix it.</li>
 </ul>
 <h2>Supported Lean versions</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Lean</th>
@@ -314,13 +315,13 @@ both out of the box:</p>
 <td><code>lean-compat.yml</code>, informational (weekly and on demand)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A project that depends on Sparkle uses the toolchain of the Sparkle commit it
 pins (see <a href="docs/reference/How_To_Use.md">How_To_Use.md</a>).  "Supported" means
 the library and the whole VED check set (the per-circuit proofs and the strict
 axiom audit) pass on that version; a change that breaks one supported version
 fails CI.  IP Tests, Downstream and the tutorial run on the pinned version.</p>
-<h2>Quick Start</h2>
+<h2 id="quick-start">Quick Start</h2>
 <p><strong>Prerequisites:</strong> a <strong>glibc ≥ 2.34</strong> Linux (Ubuntu 22.04+,
 Debian 12+, Fedora 35+), macOS, or WSL2.  Older systems
 (e.g. Ubuntu 20.04, glibc 2.31) fail during <code>lake build</code> with</p>
@@ -498,7 +499,7 @@ logic, CPU ISA proofs, BitNet golden-value validation, RV32 firmware,
 H.264 pipelines, YOLOv8 primitives, CDC queue stress, and the Verilator
 co-simulation layer.</p>
 <h2>Comparison with Other HDLs</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Feature</th>
@@ -573,7 +574,7 @@ co-simulation layer.</p>
 <td>N/A</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Project Structure</h2>
 <pre><code>sparkle/
 ├── Sparkle/      # Core library (Signal DSL, IR, Compiler, Backend, Verification)

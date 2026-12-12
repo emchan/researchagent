@@ -172,6 +172,13 @@ finishing, verify:
       paragraph explaining what it does.
 - [ ] Every subpage/mirror carries a working back-link to the main report page at its own
       directory depth.
+- [ ] Rescan completeness (updater runs): every subproject and section rechecked against its
+      README task/deliverables; each section verified filled-in and up to date, or explicitly
+      marked not checked/gap in PROGRESS.md.
+- [ ] Adversarial double-check (doubleagent pass): factual claims re-verified against primary
+      sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
+      challenged, and presentation confirmed tidy/camera-ready at narrow and wide viewports;
+      the producing agent does not grade its own work.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
 visual polish, accuracy, citations, numbering, source labels, captions, tables, figures, and

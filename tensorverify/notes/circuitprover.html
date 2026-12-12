@@ -18,6 +18,7 @@ pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:
 blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;font-style:italic}
 .back{font-size:13px;margin-top:30px}
 </style>
+<style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
 </head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
@@ -57,7 +58,7 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 </ul>
 
 <h2>Key results &amp; numbers</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>Result</th><th>Value</th></tr>
 <tr><td>Main benchmark (63 tasks): CircuitProver vs vanilla agent vs Chicala/Stainless</td><td>63/63 solved · 58/63 (92.1%) · 31/63</td></tr>
 <tr><td>CircuitProver vs vanilla agent (63 tasks)</td><td>proof rounds −50.0% (9.2 → 4.6 avg), verification time −23.2% (658.9 s → 506.2 s), proof LoC −16.3% (129.8 → 108.6); output tokens 66.0K → 61.7K</td></tr>
@@ -66,7 +67,7 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 <tr><td>2×2 ablation (40-round budget)</td><td>library raises within-budget coverage 60→63 (with guidance) and 58→63 (without); guidance advances round-10 solved 53→56 (with library) and reduces rounds to full coverage 29→18; without library guidance raises round-10 from 43→50</td></tr>
 <tr><td>LLM scaling (solved / time s / LoC / tokens K / rounds)</td><td>Haiku 4.5: 31/63, 845.2, 174.3, 301.5, 17.5 · Sonnet 4.6: 47/63, 834.5, 139.0, 480.4, 11.5 · Sonnet 5: 60/63, 642.1, 113.4, 88.9, 11.7 · Opus 4.8: 63/63, 506.2, 108.6, 61.7, 4.6</td></tr>
 <tr><td>Benchmark composition</td><td>63 parameterized Chisel tasks (34 arithmetic, 9 control, 9 memory, 11 misc); avg design LoC 43.4, spec LoC 38.6</td></tr>
-</table>
+</table></div>
 
 <h2>Relevance to tensor-kernel verification &amp; cross-hardware transfer</h2>
 <ul>

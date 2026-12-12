@@ -19,7 +19,8 @@ blockquote,.ltx_quote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;
 pre,.ltx_verbatim,.ltx_listing{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 .ltx_font_typewriter{font-family:Consolas,Menlo,monospace}
 sup,sub{line-height:0}
-</style></head>
+</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -137,14 +138,14 @@ sup,sub{line-height:0}
 </div>
 <div class="ltx_para" id="S3.SS1.p2">
 <p class="ltx_p" id="S3.SS1.p2.1">Consider the following quadratic optimization problem as a representative example:</p>
-<table class="ltx_equationgroup ltx_eqn_align ltx_eqn_table" id="S3.EGx1">
+<div class="tablewrap"><table class="ltx_equationgroup ltx_eqn_align ltx_eqn_table" id="S3.EGx1">
 <tbody id="S3.E1"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_td ltx_align_right ltx_eqn_cell"><math alttext="\displaystyle\min_{x\in\mathbb{R}^{n}}\quad" class="ltx_Math" display="inline" id="S3.E1.m1" intent=":literal"><semantics><mrow><munder><mi>min</mi><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow></munder><mspace style="width:1.167em;" width="1.167em"></mspace></mrow><annotation encoding="application/x-tex">\displaystyle\min_{x\in\mathbb{R}^{n}}\quad</annotation></semantics></math></td>
 <td class="ltx_td ltx_align_left ltx_eqn_cell"><math alttext="\displaystyle f(x)=\frac{1}{2}x^{T}Ax-b^{T}x," class="ltx_Math" display="inline" id="S3.E1.m2" intent=":literal"><semantics><mrow><mrow><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo lspace="0em" rspace="0em">​</mo><msup><mi>x</mi><mi>T</mi></msup><mo lspace="0em" rspace="0em">​</mo><mi>A</mi><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>−</mo><mrow><msup><mi>b</mi><mi>T</mi></msup><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\displaystyle f(x)=\frac{1}{2}x^{T}Ax-b^{T}x,</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
 <td class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right" rowspan="1"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="S3.SS1.p2.2">where <math alttext="A\in\mathbb{R}^{n\times n}" class="ltx_Math" display="inline" id="S3.SS1.p2.m1" intent=":literal"><semantics><mrow><mi>A</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A\in\mathbb{R}^{n\times n}</annotation></semantics></math> is a symmetric positive-definite matrix, and <math alttext="b\in\mathbb{R}^{n}" class="ltx_Math" display="inline" id="S3.SS1.p2.m2" intent=":literal"><semantics><mrow><mi>b</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">b\in\mathbb{R}^{n}</annotation></semantics></math> is a constant vector. The solution to the optimization problem is <math alttext="x^{*}=A^{-1}b" class="ltx_Math" display="inline" id="S3.SS1.p2.m3" intent=":literal"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo lspace="0em" rspace="0em">​</mo><mi>b</mi></mrow></mrow><annotation encoding="application/x-tex">x^{*}=A^{-1}b</annotation></semantics></math>.
 Previous approaches typically model such evaluation problems as existential propositions (i.e., proving there exists <math alttext="x" class="ltx_Math" display="inline" id="S3.SS1.p2.m4" intent=":literal"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, such that <math alttext="x" class="ltx_Math" display="inline" id="S3.SS1.p2.m5" intent=":literal"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is an optimal point of problem (<a class="ltx_ref" href="#S3.E1" title="Equation 1 ‣ 3.1 Evaluation Problems ‣ 3 Formalization for Applied Mathematics ‣ Construction–Verification: A Benchmark for Formalizing Applied Mathematics in Lean 4"><span class="ltx_text ltx_ref_tag">1</span></a>)) <cite class="ltx_cite ltx_citemacro_citep">(<a class="ltx_ref" href="#bib.bib11" title="">Liu et al., 2025c</a>)</cite>. However, logical existence is a significantly weaker condition than constructive derivation. While identifying the explicit solution <math alttext="x^{*}=A^{-1}b" class="ltx_Math" display="inline" id="S3.SS1.p2.m6" intent=":literal"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo lspace="0em" rspace="0em">​</mo><mi>b</mi></mrow></mrow><annotation encoding="application/x-tex">x^{*}=A^{-1}b</annotation></semantics></math> automatically entails its existence, establishing existence via non-constructive means yields no computational insight. For instance, the existence of an optimum can be proven via the extreme value theorem relying solely on domain compactness and function continuity without ever calculating the specific value of <math alttext="x^{*}" class="ltx_Math" display="inline" id="S3.SS1.p2.m7" intent=":literal"><semantics><msup><mi>x</mi><mo>∗</mo></msup><annotation encoding="application/x-tex">x^{*}</annotation></semantics></math>. We observe that LLMs frequently exploit such abstract tactics to prove existence without constructing the explicit solution, as demonstrated by the case studies in Appendix <a class="ltx_ref" href="#A2.SS2" title="B.2 Examples of Different Problem Categories ‣ Appendix B Details and Examples on Formalization Framework ‣ Construction–Verification: A Benchmark for Formalizing Applied Mathematics in Lean 4"><span class="ltx_text ltx_ref_tag">B.2</span></a>. This misalignment allows LLMs to be credited with solving an evaluation problem absent any constructive solution, thereby undermining the benchmark’s goal of assessing applied computational capabilities. To ensure robustness, we require a stricter representation that enforces explicit solution construction.</p>
 </div>
@@ -199,13 +200,13 @@ See more examples in Appendix <a class="ltx_ref" href="#A2.SS2" title="B.2 Exam
 </div>
 <div class="ltx_para" id="S3.SS2.p2">
 <p class="ltx_p" id="S3.SS2.p2.1">Consider the classic gradient descent algorithm for minimizing a differentiable function <math alttext="f(x)" class="ltx_Math" display="inline" id="S3.SS2.p2.m1" intent=":literal"><semantics><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>. This algorithm is described mathematically by specifying an initialization <math alttext="x_{0}" class="ltx_Math" display="inline" id="S3.SS2.p2.m2" intent=":literal"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_{0}</annotation></semantics></math> and an iterative update rule:</p>
-<table class="ltx_equationgroup ltx_eqn_align ltx_eqn_table" id="S3.EGx2">
+<div class="tablewrap"><table class="ltx_equationgroup ltx_eqn_align ltx_eqn_table" id="S3.EGx2">
 <tbody id="S3.E2"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_td ltx_align_right ltx_eqn_cell"><math alttext="\displaystyle x_{k+1}=x_{k}-\alpha_{k}\nabla f(x_{k})," class="ltx_math_unparsed" display="inline" id="S3.E2.m1" intent=":literal"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo lspace="0.167em" rspace="0.167em">∇</mo><mi>f</mi><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\displaystyle x_{k+1}=x_{k}-\alpha_{k}\nabla f(x_{k}),</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
 <td class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right" rowspan="1"><span class="ltx_tag ltx_tag_equation ltx_align_right">(2)</span></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="S3.SS2.p2.2">where <math alttext="\alpha" class="ltx_Math" display="inline" id="S3.SS2.p2.m3" intent=":literal"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> is the step size. The focus is on the constructive definition of how <math alttext="x_{k+1}" class="ltx_Math" display="inline" id="S3.SS2.p2.m4" intent=":literal"><semantics><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">x_{k+1}</annotation></semantics></math> is derived from <math alttext="x_{k}" class="ltx_Math" display="inline" id="S3.SS2.p2.m5" intent=":literal"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_{k}</annotation></semantics></math>.</p>
 </div>
 <div class="ltx_para" id="S3.SS2.p3">
@@ -276,13 +277,13 @@ Once the sequence <math alttext="A" class="ltx_Math" display="inline" id="S3.SS2
 <h6 class="ltx_title ltx_runin ltx_title_theorem"><span class="ltx_tag ltx_tag_theorem"><span class="ltx_text ltx_font_bold" id="S3.Thmtheorem3.2">Definition 3.3</span></span><span class="ltx_text ltx_font_bold" id="S3.Thmtheorem3.3"> </span>(Problem Relaxation and Equivalence)<span class="ltx_text ltx_font_bold" id="S3.Thmtheorem3.4">.</span></h6>
 <div class="ltx_para" id="S3.Thmtheorem3.p1">
 <p class="ltx_p" id="S3.Thmtheorem3.p1.1">We define a binary relation <math alttext="\preceq" class="ltx_Math" display="inline" id="S3.Thmtheorem3.p1.m1" intent=":literal"><semantics><mo>⪯</mo><annotation encoding="application/x-tex">\preceq</annotation></semantics></math> on the space of optimization problems to formalize the structural hierarchy of reducibility. We say that <math alttext="\mathcal{P}_{tgt}" class="ltx_Math" display="inline" id="S3.Thmtheorem3.p1.m2" intent=":literal"><semantics><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>t</mi><mo lspace="0em" rspace="0em">​</mo><mi>g</mi><mo lspace="0em" rspace="0em">​</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{P}_{tgt}</annotation></semantics></math> is a relaxation of <math alttext="\mathcal{P}_{src}" class="ltx_Math" display="inline" id="S3.Thmtheorem3.p1.m3" intent=":literal"><semantics><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>s</mi><mo lspace="0em" rspace="0em">​</mo><mi>r</mi><mo lspace="0em" rspace="0em">​</mo><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{P}_{src}</annotation></semantics></math>, denoted <math alttext="\mathcal{P}_{src}\preceq\mathcal{P}_{tgt}" class="ltx_Math" display="inline" id="S3.Thmtheorem3.p1.m4" intent=":literal"><semantics><mrow><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>s</mi><mo lspace="0em" rspace="0em">​</mo><mi>r</mi><mo lspace="0em" rspace="0em">​</mo><mi>c</mi></mrow></msub><mo>⪯</mo><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>t</mi><mo lspace="0em" rspace="0em">​</mo><mi>g</mi><mo lspace="0em" rspace="0em">​</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal{P}_{src}\preceq\mathcal{P}_{tgt}</annotation></semantics></math>, if every feasible solution in the source problem maps to a feasible solution in the target problem with an identical objective value:</p>
-<table class="ltx_equation ltx_eqn_table" id="S3.E3">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="S3.E3">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\forall x\in X,C(x)\implies\exists y\in Y,C^{\prime}(y)\land f(x)=f^{\prime}(y)." class="ltx_Math" display="block" id="S3.E3.m1" intent=":literal"><semantics><mrow><mrow><mrow><mrow><mo rspace="0.167em">∀</mo><mi>x</mi></mrow><mo>∈</mo><mi>X</mi></mrow><mo>,</mo><mrow><mrow><mi>C</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">⟹</mo><mrow><mo rspace="0.167em">∃</mo><mi>y</mi></mrow><mo>∈</mo><mi>Y</mi></mrow><mo>,</mo><mrow><mrow><mrow><msup><mi>C</mi><mo>′</mo></msup><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>∧</mo><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>=</mo><mrow><msup><mi>f</mi><mo>′</mo></msup><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">\forall x\in X,C(x)\implies\exists y\in Y,C^{\prime}(y)\land f(x)=f^{\prime}(y).</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
 <td class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right" rowspan="1"><span class="ltx_tag ltx_tag_equation ltx_align_right">(3)</span></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="S3.Thmtheorem3.p1.2">Two problems are equivalent if they are mutually comparable under this relation, satisfying the antisymmetric property: <math alttext="\mathcal{P}_{src}\preceq\mathcal{P}_{tgt}\land\mathcal{P}_{tgt}\preceq\mathcal{P}_{src}" class="ltx_Math" display="inline" id="S3.Thmtheorem3.p1.m5" intent=":literal"><semantics><mrow><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>s</mi><mo lspace="0em" rspace="0em">​</mo><mi>r</mi><mo lspace="0em" rspace="0em">​</mo><mi>c</mi></mrow></msub><mo>⪯</mo><mrow><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>t</mi><mo lspace="0em" rspace="0em">​</mo><mi>g</mi><mo lspace="0em" rspace="0em">​</mo><mi>t</mi></mrow></msub><mo>∧</mo><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>t</mi><mo lspace="0em" rspace="0em">​</mo><mi>g</mi><mo lspace="0em" rspace="0em">​</mo><mi>t</mi></mrow></msub></mrow><mo>⪯</mo><msub><mi class="ltx_font_mathcaligraphic">𝒫</mi><mrow><mi>s</mi><mo lspace="0em" rspace="0em">​</mo><mi>r</mi><mo lspace="0em" rspace="0em">​</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal{P}_{src}\preceq\mathcal{P}_{tgt}\land\mathcal{P}_{tgt}\preceq\mathcal{P}_{src}</annotation></semantics></math>.</p>
 </div>
 </div>
@@ -404,12 +405,12 @@ The manual in-depth verification adopts several rounds of team cross-validation,
 <div class="ltx_para" id="S4.SS2.SSS0.Px2.p1">
 <p class="ltx_p" id="S4.SS2.SSS0.Px2.p1.1">Complementing qualitative expert assessment, we quantify the intrinsic information density of our benchmark using Lean’s metaprogramming framework. Unlike text-based datasets where complexity is often proxied by token length, formal environments allow us to measure the conceptual dependency load of a problem statement.
 Concretely, we represent each benchmark instance <math alttext="p" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m1" intent=":literal"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> as the corresponding Lean declaration and model the underlying formal library as a global semantic dependency graph <math alttext="\mathcal{G}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m2" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">𝒢</mi><annotation encoding="application/x-tex">\mathcal{G}</annotation></semantics></math> with vertex set <math alttext="\mathcal{V}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m3" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">𝒱</mi><annotation encoding="application/x-tex">\mathcal{V}</annotation></semantics></math> and directed edge set <math alttext="\mathcal{E}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m4" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">ℰ</mi><annotation encoding="application/x-tex">\mathcal{E}</annotation></semantics></math>, where <math alttext="\mathcal{V}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m5" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">𝒱</mi><annotation encoding="application/x-tex">\mathcal{V}</annotation></semantics></math> consists of formal declarations such as definitions and theorems, and <math alttext="\mathcal{E}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m6" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">ℰ</mi><annotation encoding="application/x-tex">\mathcal{E}</annotation></semantics></math> encodes usage dependencies. For a problem <math alttext="p" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m7" intent=":literal"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, we define the dependency density <math alttext="\rho_{k}(p)" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m8" intent=":literal"><semantics><mrow><msub><mi>ρ</mi><mi>k</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_{k}(p)</annotation></semantics></math> as the size of its non-trivial conceptual neighborhood:</p>
-<table class="ltx_equation ltx_eqn_table" id="S4.Ex1">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="S4.Ex1">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\rho_{k}(p)=\Big|\{v\in\mathcal{V}\mid 1\leq\text{dist}_{\mathcal{G}}(p,v)\leq k\land v\notin\mathcal{S}_{\text{trivial}}\}\Big|," class="ltx_Math" display="block" id="S4.Ex1.m1" intent=":literal"><semantics><mrow><mrow><mrow><msub><mi>ρ</mi><mi>k</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mo maxsize="1.600em" minsize="1.600em" stretchy="true">|</mo><mrow><mo stretchy="false">{</mo><mrow><mi>v</mi><mo>∈</mo><mi class="ltx_font_mathcaligraphic">𝒱</mi></mrow><mo fence="true" lspace="0em" rspace="0em">∣</mo><mrow><mn>1</mn><mo>≤</mo><mrow><msub><mtext>dist</mtext><mi class="ltx_font_mathcaligraphic">𝒢</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mrow><mo>≤</mo><mrow><mi>k</mi><mo>∧</mo><mi>v</mi></mrow><mo>∉</mo><msub><mi class="ltx_font_mathcaligraphic">𝒮</mi><mtext>trivial</mtext></msub></mrow><mo stretchy="false">}</mo></mrow><mo maxsize="1.600em" minsize="1.600em" stretchy="true">|</mo></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\rho_{k}(p)=\Big|\{v\in\mathcal{V}\mid 1\leq\text{dist}_{\mathcal{G}}(p,v)\leq k\land v\notin\mathcal{S}_{\text{trivial}}\}\Big|,</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="S4.SS2.SSS0.Px2.p1.2">where <math alttext="\text{dist}_{\mathcal{G}}(p,v)" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m9" intent=":literal"><semantics><mrow><msub><mtext>dist</mtext><mi class="ltx_font_mathcaligraphic">𝒢</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{dist}_{\mathcal{G}}(p,v)</annotation></semantics></math> denotes the shortest path distance from problem <math alttext="p" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m10" intent=":literal"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> to concept <math alttext="v" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m11" intent=":literal"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> in the dependency graph.
 The set <math alttext="\mathcal{S}_{\text{trivial}}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m12" intent=":literal"><semantics><msub><mi class="ltx_font_mathcaligraphic">𝒮</mi><mtext>trivial</mtext></msub><annotation encoding="application/x-tex">\mathcal{S}_{\text{trivial}}</annotation></semantics></math> acts as a high-pass semantic filter, removing purely syntactic constructs such as logic connectives and basic types to isolate domain-specific knowledge.
 We set the local radius <math alttext="k=3" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m13" intent=":literal"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math> to capture the immediate conceptual prerequisites required to comprehend the statement, avoiding the dilution of metrics by foundational axioms found at deeper levels. A higher <math alttext="\rho_{k}(p)" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m14" intent=":literal"><semantics><mrow><msub><mi>ρ</mi><mi>k</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_{k}(p)</annotation></semantics></math> indicates that the model must successfully retrieve and reason over a dense subgraph of mathematical concepts to even parse the problem correctly, posing a significant challenge to the model’s retrieval-augmented generation (RAG) and long-context understanding capabilities. To quantify the overall complexity of a dataset <math alttext="\mathcal{D}" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m15" intent=":literal"><semantics><mi class="ltx_font_mathcaligraphic">𝒟</mi><annotation encoding="application/x-tex">\mathcal{D}</annotation></semantics></math>, we calculate the average dependency density as the arithmetic mean of the individual densities: <math alttext="\bar{\rho}_{k}(\mathcal{D})=\frac{1}{|\mathcal{D}|}\sum_{p\in\mathcal{D}}\rho_{k}(p)" class="ltx_Math" display="inline" id="S4.SS2.SSS0.Px2.p1.m16" intent=":literal"><semantics><mrow><mrow><msub><mover accent="true"><mi>ρ</mi><mo>¯</mo></mover><mi>k</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi class="ltx_font_mathcaligraphic">𝒟</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mfrac><mn>1</mn><mrow><mo stretchy="false">|</mo><mi class="ltx_font_mathcaligraphic">𝒟</mi><mo stretchy="false">|</mo></mrow></mfrac><mo lspace="0em" rspace="0em">​</mo><mrow><msub><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><mi class="ltx_font_mathcaligraphic">𝒟</mi></mrow></msub><mrow><msub><mi>ρ</mi><mi>k</mi></msub><mo lspace="0em" rspace="0em">​</mo><mrow><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\bar{\rho}_{k}(\mathcal{D})=\frac{1}{|\mathcal{D}|}\sum_{p\in\mathcal{D}}\rho_{k}(p)</annotation></semantics></math>.
@@ -427,7 +428,7 @@ Figure <a class="ltx_ref" href="#S4.F1" title="Figure 1 ‣ Quantitative Formal
 <h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">5 </span>Experiments</h2>
 <figure class="ltx_table" id="S5.T1">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 1: </span>Pass@16 results of various models across different subsets. Each dataset is partitioned into Easy and Hard subsets. </figcaption>
-<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S5.T1.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S5.T1.2">
 <tbody class="ltx_tbody">
 <tr class="ltx_tr" id="S5.T1.2.1">
 <th class="ltx_td ltx_th ltx_th_row ltx_border_tt" id="S5.T1.2.1.1"></th>
@@ -496,7 +497,7 @@ Figure <a class="ltx_ref" href="#S4.F1" title="Figure 1 ‣ Quantitative Formal
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T1.2.7.8">1/25</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T1.2.7.9">0/25</td></tr>
 </tbody>
-</table>
+</table></div>
 </figure>
 <div class="ltx_para" id="S5.p1">
 <p class="ltx_p" id="S5.p1.1">To assess the capabilities of current models on applied mathematics formalization, we conduct a comprehensive evaluation on our AMBER benchmark. Our experiments focus not only on theorem proving, but also on agents’ ability to follow the structural requirements, specifically completing various forms of Lean content including evaluation, algorithm design and representation transformation, outlined in Section <a class="ltx_ref" href="#S3" title="3 Formalization for Applied Mathematics ‣ Construction–Verification: A Benchmark for Formalizing Applied Mathematics in Lean 4"><span class="ltx_text ltx_ref_tag">3</span></a>.</p>
@@ -526,7 +527,7 @@ We report the Pass@<math alttext="k" class="ltx_Math" display="inline" id="S5.SS
 </div>
 <figure class="ltx_table" id="S5.T2">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 2: </span>Pass@k (<math alttext="k=1,16" class="ltx_Math" display="inline" id="S5.T2.m3" intent=":literal"><semantics><mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mo>,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">k=1,16</annotation></semantics></math>) statistics for all models on the full AMBER benchmark. The values represent the percentage of problems solved given <math alttext="k" class="ltx_Math" display="inline" id="S5.T2.m4" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> budget.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S5.T2.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S5.T2.2">
 <tbody class="ltx_tbody">
 <tr class="ltx_tr" id="S5.T2.2.1">
 <th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_tt" id="S5.T2.2.1.1"><span class="ltx_text ltx_font_bold" id="S5.T2.2.1.1.1">Model</span></th>
@@ -557,7 +558,7 @@ We report the Pass@<math alttext="k" class="ltx_Math" display="inline" id="S5.SS
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T2.2.8.2">1.03%</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T2.2.8.3">4.00%</td></tr>
 </tbody>
-</table>
+</table></div>
 </figure>
 <div class="ltx_para" id="S5.SS2.p2">
 <p class="ltx_p" id="S5.SS2.p2.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p2.1.1">General Models Outperform Specialized Provers.</span> A striking observation is that general-purpose reasoning models consistently outperform specialized mathematical provers, a trend that contradicts the typical performance hierarchy where specialized provers dominate standard benchmarks. We attribute this to a phenomenon we term “tactical overfitting”: while extensive fine-tuning on state-tactic pairs maximizes the ability to close logical goals, it appears to induce a “hammer-and-nail” bias where models treat every structural challenge as a pure theorem-proving task. This specialization leads to a catastrophic forgetting of general alignment skills, causing models to ignore the multi-stage nature of applied mathematics. Consequently, they struggle to adhere to the rigid “construction-verification” template, frequently bypassing the required definition (the <span class="ltx_text ltx_font_typewriter" id="S5.SS2.p2.1.2">def</span> block) or erroneously attempting to discharge construction goals using non-constructive proof tactics. In contrast, general-purpose models retain robust instruction-following skills, allowing them to bridge the gap between informal intent and formal syntax to correctly synthesize mathematical objects before entering the verification stage. A Detailed analysis of this phenomenon is provided in Appendix <a class="ltx_ref" href="#A5" title="Appendix E Details on Instructions Following Analysis ‣ Construction–Verification: A Benchmark for Formalizing Applied Mathematics in Lean 4"><span class="ltx_text ltx_ref_tag">E</span></a>.</p>
@@ -570,7 +571,7 @@ We report the Pass@<math alttext="k" class="ltx_Math" display="inline" id="S5.SS
 </div>
 <figure class="ltx_table" id="S5.T3">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 3: </span>Ablation results on the 100-problem subset.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S5.T3.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S5.T3.2">
 <thead class="ltx_thead">
 <tr class="ltx_tr" id="S5.T3.2.1">
 <th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row ltx_border_tt" id="S5.T3.2.1.1"><span class="ltx_text ltx_font_bold" id="S5.T3.2.1.1.1">Prompt Type</span></th>
@@ -587,7 +588,7 @@ We report the Pass@<math alttext="k" class="ltx_Math" display="inline" id="S5.SS
 <th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_bb" id="S5.T3.2.4.1">Traditional Proof-Only</th>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T3.2.4.2">5/100</td></tr>
 </tbody>
-</table>
+</table></div>
 </figure>
 <div class="ltx_para" id="S5.SS3.p2">
 <p class="ltx_p" id="S5.SS3.p2.1">Qualitative analysis reveals that traditional proof-only prompts frequently mislead models into using non-constructive shortcuts. For instance, models often resort to tactics such as <span class="ltx_text ltx_font_typewriter" id="S5.SS3.p2.1.1">Classical.choice</span> to prove existence logically without providing the computational solution. Furthermore, standard completion prompts often lead models to ignore the requirement to fill the definition block and attempt to discharge the entire problem using only proof-search tactics. These findings confirm that explicit structural prompting is essential to prevent models from bypassing the constructive requirements of the benchmark.</p>
@@ -1206,12 +1207,12 @@ For applied mathematics, Mathlib provides the necessary infrastructure, such as:
 </div>
 <div class="ltx_para" id="A2.SS2.SSS1.p2">
 <p class="ltx_p" id="A2.SS2.SSS1.p2.1"><span class="ltx_text ltx_font_bold" id="A2.SS2.SSS1.p2.1.1">Informal Statement.</span> Solve the optimization problem</p>
-<table class="ltx_equation ltx_eqn_table" id="A2.Ex2">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="A2.Ex2">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="f=\|x\|,\text{ s.t. }x\in\left\{(x,y,z)|x^{2}+y^{2}+z^{2}\leq 1\right\}." class="ltx_Math" display="block" id="A2.Ex2.m1" intent=":literal"><semantics><mrow><mrow><mrow><mi>f</mi><mo>=</mo><mrow><mo stretchy="false">‖</mo><mi>x</mi><mo stretchy="false">‖</mo></mrow></mrow><mo>,</mo><mrow><mrow><mtext> s.t. </mtext><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>∈</mo><mrow><mo>{</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><mo lspace="0em" rspace="0em">|</mo><mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow><mo>≤</mo><mn>1</mn></mrow><mo>}</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">f=\|x\|,\text{ s.t. }x\in\left\{(x,y,z)|x^{2}+y^{2}+z^{2}\leq 1\right\}.</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 </div>
 <div class="ltx_para" id="A2.SS2.SSS1.p3">
 <p class="ltx_p" id="A2.SS2.SSS1.p3.1">The theorem-proving approach is to translate optimization problem into an existence theorem , and then extract a witness using <span class="ltx_text ltx_font_typewriter" id="A2.SS2.SSS1.p3.1.1">use</span> tactic as follow.</p>
@@ -1284,18 +1285,18 @@ Below is a representative example of a numerical computation problem involving q
 </div>
 <div class="ltx_para" id="A2.SS2.SSS2.p2">
 <p class="ltx_p" id="A2.SS2.SSS2.p2.1"><span class="ltx_text ltx_font_bold" id="A2.SS2.SSS2.p2.1.1">Informal Statement.</span> Find an optimal point of the following optimization problem.</p>
-<table class="ltx_equation ltx_eqn_table" id="A2.Ex3">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="A2.Ex3">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\begin{array}[]{ll}\text{minimize}&amp;(1/2)x^{T}Px+q^{T}x+r\\
 \text{subject to}&amp;-1\leq x_{i}\leq 1,\quad i=1,2,3,\end{array}" class="ltx_Math" display="block" id="A2.Ex3.m1" intent=":literal"><semantics><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mtext>minimize</mtext></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mo lspace="0em" rspace="0em">​</mo><msup><mi>x</mi><mi>T</mi></msup><mo lspace="0em" rspace="0em">​</mo><mi>P</mi><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>+</mo><mrow><msup><mi>q</mi><mi>T</mi></msup><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>+</mo><mi>r</mi></mrow></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mtext>subject to</mtext></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mo>−</mo><mn>1</mn><mo>≤</mo><mi>x</mi><msub><mrow></mrow><mi>i</mi></msub><mo>≤</mo><mn>1</mn><mo rspace="1.167em">,</mo><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{array}[]{ll}\text{minimize}&amp;(1/2)x^{T}Px+q^{T}x+r\\
 \text{subject to}&amp;-1\leq x_{i}\leq 1,\quad i=1,2,3,\end{array}</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 </div>
 <div class="ltx_para" id="A2.SS2.SSS2.p3">
 <p class="ltx_p" id="A2.SS2.SSS2.p3.1">where</p>
-<table class="ltx_equation ltx_eqn_table" id="A2.Ex4">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="A2.Ex4">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="P=\begin{bmatrix}13&amp;12&amp;-2\\
@@ -1308,7 +1309,7 @@ Below is a representative example of a numerical computation problem involving q
 -14.5\\
 13.0\end{bmatrix},\quad r=1.</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 </div>
 <div class="ltx_para" id="A2.SS2.SSS2.p4">
 <p class="ltx_p" id="A2.SS2.SSS2.p4.1">The example above is a typical numerical computation problem. In the problem, we provide several numerical matrix and vectors, and the task is to construct an optimal point numerically. To complete the lean content, it is required to figure out the result and fill it in the first <span class="ltx_text ltx_font_italic" id="A2.SS2.SSS2.p4.1.1">sorry</span>, and then prove the optimality of the result in the theorem.</p>
@@ -1346,12 +1347,12 @@ Unlike numerical problems, symbolic derivation tasks require the agent to constr
 <p class="ltx_p" id="A2.SS2.SSS2.p8.1"><span class="ltx_text ltx_font_bold" id="A2.SS2.SSS2.p8.1.1">Informal Statement.</span> Derive the analytical solution for the unconstrained quadratic minimization problem:</p>
 </div>
 <div class="ltx_para" id="A2.SS2.SSS2.p9">
-<table class="ltx_equation ltx_eqn_table" id="A2.Ex5">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="A2.Ex5">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\min_{x\in\mathbb{R}^{n}}\quad f(x)=\frac{1}{2}x^{T}Ax+b^{T}x," class="ltx_Math" display="block" id="A2.Ex5.m1" intent=":literal"><semantics><mrow><mrow><munder><mi>min</mi><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow></munder><mspace style="width:1.167em;" width="1.167em"></mspace><mrow><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo lspace="0em" rspace="0em">​</mo><msup><mi>x</mi><mi>T</mi></msup><mo lspace="0em" rspace="0em">​</mo><mi>A</mi><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>+</mo><mrow><msup><mi>b</mi><mi>T</mi></msup><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\min_{x\in\mathbb{R}^{n}}\quad f(x)=\frac{1}{2}x^{T}Ax+b^{T}x,</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="A2.SS2.SSS2.p9.1">where <math alttext="A\in\mathbb{R}^{n\times n}" class="ltx_Math" display="inline" id="A2.SS2.SSS2.p9.m1" intent=":literal"><semantics><mrow><mi>A</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A\in\mathbb{R}^{n\times n}</annotation></semantics></math> is a symmetric positive definite matrix (<math alttext="A\succ 0" class="ltx_Math" display="inline" id="A2.SS2.SSS2.p9.m2" intent=":literal"><semantics><mrow><mi>A</mi><mo>≻</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\succ 0</annotation></semantics></math>) and <math alttext="b\in\mathbb{R}^{n}" class="ltx_Math" display="inline" id="A2.SS2.SSS2.p9.m3" intent=":literal"><semantics><mrow><mi>b</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">b\in\mathbb{R}^{n}</annotation></semantics></math> is an arbitrary constant vector.</p>
 </div>
 <div class="ltx_para" id="A2.SS2.SSS2.p10">
@@ -1435,12 +1436,12 @@ Below, we present a representative example involving the reduction of a matrix a
 </div>
 <div class="ltx_para" id="A2.SS2.SSS4.p2">
 <p class="ltx_p" id="A2.SS2.SSS4.p2.1"><span class="ltx_text ltx_font_bold" id="A2.SS2.SSS4.p2.1.1">Informal Statement.</span> We are given <math alttext="k+1" class="ltx_Math" display="inline" id="A2.SS2.SSS4.p2.m1" intent=":literal"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math> matrices <math alttext="A_{0},\ldots,A_{k}\in\mathbb{R}^{m\times n}" class="ltx_Math" display="inline" id="A2.SS2.SSS4.p2.m2" intent=":literal"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><mrow><msub><mi>A</mi><mi>k</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mi>n</mi></mrow></msup></mrow></mrow><annotation encoding="application/x-tex">A_{0},\ldots,A_{k}\in\mathbb{R}^{m\times n}</annotation></semantics></math>, and need to find <math alttext="x\in\mathbb{R}^{k}" class="ltx_Math" display="inline" id="A2.SS2.SSS4.p2.m3" intent=":literal"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb{R}^{k}</annotation></semantics></math> that minimizes</p>
-<table class="ltx_equation ltx_eqn_table" id="A2.Ex6">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="A2.Ex6">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\|A_{0}+x_{1}A_{1}+\cdots+x_{k}A_{k}\|_{\infty}." class="ltx_Math" display="block" id="A2.Ex6.m1" intent=":literal"><semantics><mrow><msub><mrow><mo stretchy="false">‖</mo><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mrow><msub><mi>x</mi><mn>1</mn></msub><mo lspace="0em" rspace="0em">​</mo><msub><mi>A</mi><mn>1</mn></msub></mrow><mo>+</mo><mo lspace="0em" rspace="0em">⋯</mo><mo>+</mo><mrow><msub><mi>x</mi><mi>k</mi></msub><mo lspace="0em" rspace="0em">​</mo><msub><mi>A</mi><mi>k</mi></msub></mrow></mrow><mo stretchy="false">‖</mo></mrow><mi mathvariant="normal">∞</mi></msub><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">\|A_{0}+x_{1}A_{1}+\cdots+x_{k}A_{k}\|_{\infty}.</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="A2.SS2.SSS4.p2.2">Express this problem as a linear program.</p>
 </div>
 <div class="ltx_para" id="A2.SS2.SSS4.p3">
@@ -1500,7 +1501,7 @@ Consequently, the agent must correctly define a new decision space that includes
 <h2 class="ltx_title ltx_title_appendix"><span class="ltx_tag ltx_tag_appendix">Appendix C </span>Details and Analysis on AMBER Benchmark</h2>
 <figure class="ltx_table" id="A3.T4">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 4: </span>Detailed statistics of the benchmark dataset across different domains.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="A3.T4.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="A3.T4.2">
 <tbody class="ltx_tbody">
 <tr class="ltx_tr" id="A3.T4.2.1">
 <th class="ltx_td ltx_th ltx_th_row ltx_border_tt" id="A3.T4.2.1.1"></th>
@@ -1562,7 +1563,7 @@ Consequently, the agent must correctly define a new decision space that includes
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A3.T4.2.7.7">19</td>
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A3.T4.2.7.8"><span class="ltx_text ltx_font_bold" id="A3.T4.2.7.8.1">200</span></td></tr>
 </tbody>
-</table>
+</table></div>
 </figure>
 <section class="ltx_subsection" id="A3.SS1">
 <h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">C.1 </span>Term Analysis</h3>
@@ -1709,7 +1710,7 @@ Since Mathlib’s directory structure strictly follows mathematical hierarchies,
 </div>
 <figure class="ltx_table" id="A3.T5">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 5: </span>Top-3 Mathlib module dependencies across different benchmarks. The statistics highlight distinct specializations: FATE (Abstract Algebra), MiniF2F (Discrete Math), ProofNet (Topology/Analysis), and AMBER (Numerical/Applied Analysis).</figcaption>
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A3.T5.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A3.T5.2">
 <tbody class="ltx_tbody">
 <tr class="ltx_tr" id="A3.T5.2.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="A3.T5.2.1.1"><span class="ltx_text ltx_font_bold" id="A3.T5.2.1.1.1">Benchmark</span></td>
@@ -1759,7 +1760,7 @@ Since Mathlib’s directory structure strictly follows mathematical hierarchies,
 <td class="ltx_td ltx_align_left ltx_border_bb" id="A3.T5.2.14.1">Mathlib.MeasureTheory.MeasurableSpace</td>
 <td class="ltx_td ltx_align_left ltx_border_bb" id="A3.T5.2.14.2">Probability</td></tr>
 </tbody>
-</table>
+</table></div>
 </figure>
 </section>
 <section class="ltx_subsection" id="A3.SS3">
@@ -1872,13 +1873,13 @@ This multi-dimensional difficulty structure ensures that the benchmark can effec
 <h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">D.3 </span>Unbiased Estimation for Pass@k Results</h3>
 <div class="ltx_para" id="A4.SS3.p1">
 <p class="ltx_p" id="A4.SS3.p1.1">We report the Pass@k metric using the unbiased estimator <cite class="ltx_cite ltx_citemacro_citep">(<a class="ltx_ref" href="#bib.bib34" title="">Chen, 2021</a>)</cite>. Evaluating Pass@k by simply generating <math alttext="k" class="ltx_Math" display="inline" id="A4.SS3.p1.m1" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> samples and checking if at least one is correct results in high variance. To address this, we generate a larger pool of <math alttext="n" class="ltx_Math" display="inline" id="A4.SS3.p1.m2" intent=":literal"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> samples (<math alttext="n\geq k" class="ltx_Math" display="inline" id="A4.SS3.p1.m3" intent=":literal"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n\geq k</annotation></semantics></math>) for each problem and estimate the probability that at least one sample is correct if we were to draw <math alttext="k" class="ltx_Math" display="inline" id="A4.SS3.p1.m4" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> samples from this pool without replacement.Let <math alttext="n" class="ltx_Math" display="inline" id="A4.SS3.p1.m5" intent=":literal"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> be the total number of samples generated for a problem, and let <math alttext="c" class="ltx_Math" display="inline" id="A4.SS3.p1.m6" intent=":literal"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> be the number of correct samples among them. The unbiased estimator for Pass@k is calculated as:</p>
-<table class="ltx_equation ltx_eqn_table" id="A4.E4">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="A4.E4">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\text{Pass}@k:=\mathbb{E}\left[1-\frac{\binom{n-c}{k}}{\binom{n}{k}}\right]" class="ltx_Math" display="block" id="A4.E4.m1" intent=":literal"><semantics><mrow><mrow><mtext>Pass</mtext><mo lspace="0em" rspace="0em">​</mo><mi>@</mi><mo lspace="0em" rspace="0em">​</mo><mi>k</mi></mrow><mo>:=</mo><mrow><mi>𝔼</mi><mo>⁡</mo><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mo>(</mo><mfrac linethickness="0pt"><mrow><mi>n</mi><mo>−</mo><mi>c</mi></mrow><mi>k</mi></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0pt"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></mfrac></mrow><mo>]</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\text{Pass}@k:=\mathbb{E}\left[1-\frac{\binom{n-c}{k}}{\binom{n}{k}}\right]</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
 <td class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right" rowspan="1"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4)</span></td></tr></tbody>
-</table>
+</table></div>
 <p class="ltx_p" id="A4.SS3.p1.2">where <math alttext="\binom{n}{k}" class="ltx_Math" display="inline" id="A4.SS3.p1.m7" intent=":literal"><semantics><mrow><mo>(</mo><mfrac linethickness="0pt"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow><annotation encoding="application/x-tex">\binom{n}{k}</annotation></semantics></math> denotes the binomial coefficient. In our experiments, we set <math alttext="k=1,2,4,8,16" class="ltx_Math" display="inline" id="A4.SS3.p1.m8" intent=":literal"><semantics><mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">k=1,2,4,8,16</annotation></semantics></math> and the total sample size <math alttext="n=16" class="ltx_Math" display="inline" id="A4.SS3.p1.m9" intent=":literal"><semantics><mrow><mi>n</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">n=16</annotation></semantics></math>. When <math alttext="n=k" class="ltx_Math" display="inline" id="A4.SS3.p1.m10" intent=":literal"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n=k</annotation></semantics></math>, this formula simplifies to the empirical accuracy (1 if <math alttext="c&gt;0" class="ltx_Math" display="inline" id="A4.SS3.p1.m11" intent=":literal"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>, 0 otherwise). For cases where <math alttext="n-c&lt;k" class="ltx_Math" display="inline" id="A4.SS3.p1.m12" intent=":literal"><semantics><mrow><mrow><mi>n</mi><mo>−</mo><mi>c</mi></mrow><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n-c&lt;k</annotation></semantics></math>, the term <math alttext="\binom{n-c}{k}" class="ltx_Math" display="inline" id="A4.SS3.p1.m13" intent=":literal"><semantics><mrow><mo>(</mo><mfrac linethickness="0pt"><mrow><mi>n</mi><mo>−</mo><mi>c</mi></mrow><mi>k</mi></mfrac><mo>)</mo></mrow><annotation encoding="application/x-tex">\binom{n-c}{k}</annotation></semantics></math> is defined as 0, resulting in a Pass@k of 1.</p>
 </div>
 <div class="ltx_para" id="A4.SS3.p2">
@@ -1886,7 +1887,7 @@ This multi-dimensional difficulty structure ensures that the benchmark can effec
 </div>
 <figure class="ltx_table" id="A4.T6">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 6: </span>Pass@k (<math alttext="k=1,2,4,8,16" class="ltx_Math" display="inline" id="A4.T6.m3" intent=":literal"><semantics><mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">k=1,2,4,8,16</annotation></semantics></math>) statistics for all models on the full benchmark. The values represent the percentage of problems solved given <math alttext="k" class="ltx_Math" display="inline" id="A4.T6.m4" intent=":literal"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> budget.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="A4.T6.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="A4.T6.2">
 <tbody class="ltx_tbody">
 <tr class="ltx_tr" id="A4.T6.2.1">
 <th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_tt" id="A4.T6.2.1.1"><span class="ltx_text ltx_font_bold" id="A4.T6.2.1.1.1">Model</span></th>
@@ -1935,7 +1936,7 @@ This multi-dimensional difficulty structure ensures that the benchmark can effec
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A4.T6.2.8.5">3.50%</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A4.T6.2.8.6">4.00%</td></tr>
 </tbody>
-</table>
+</table></div>
 </figure>
 </section>
 <section class="ltx_subsection" id="A4.SS4">

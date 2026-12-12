@@ -1,0 +1,83 @@
+# AMD GPU (GCN / CDNA / RDNA) cheat sheet
+
+> **No QEMU system target.** QEMU does not emulate AMD GPU ISAs. Implementation reference: AMD
+> Instinct CDNA ISA guides (CDNA3 / CDNA5), ROCm / AMD GPU-IR docs, `instructionsets.com/amdgpu/`.
+> Cross-links: tensorverify `notes/mi300x-cdna3-isa.html`, `notes/cdna5-isa.html`.
+
+## 8.1 Architecture generations
+
+| Generation | Products | Matrix ISA | Wave | Notes |
+|---|---|---|---|---|
+| GCN (gfx9, Vega/Fiji) | R9 Fury / Vega / MI25 / MI50/60/100 | v_mfma_* (4x4x4 / 16x16x16) | wave64 | first MFMA (gfx900) |
+| CDNA (MI100/MI200/MI300) | MI100 / MI250 / MI300X | **V_MFMA_*** | wave64 | matrix fused-multiply-add; 2:4 sparse (§7.4) |
+| CDNA5 (MI350/MI450-class) | MI350 / MI355 / MI400 | **V_WMMA_*** | wave32 (doc mentions wave64 but device supports only wave32) | block-scaled F4/F6/F8; TDM; clusters; MWAIT |
+| RDNA (gfx10/11/12) | RX 6000/7000/9000 | WMMA (wave32) | wave32 | RDNA3/4 add WMMA 16x16x16 |
+
+## 8.2 CDNA3 (MI300X) vs CDNA5 (MI450-class) — version diff table `[verified]`
+
+Sources: tensorverify `notes/mi300x-cdna3-isa.html` (CDNA3, 561-page PDF, 2025-08-05) and
+`notes/cdna5-isa.html` (CDNA5, 832-page PDF, 2026-07-27). Verified facts:
+
+| Feature | CDNA3 (MI300X) | CDNA5 (MI450-class) | Delta |
+|---|---|---|---|
+| Matrix mnemonic naming | `V_MFMA_*` (zero "WMMA" strings in the CDNA3 PDF) | `V_WMMA_*` | **rename MFMA -> WMMA** |
+| Wave width | wave64 | wave32 (device supports only wave32) | **wave64 -> wave32** |
+| MFMA/WMMA shapes | 4x4x4 / 16x16x{4,8,16,32} / 32x32x{1,2,4,8,16} | 16x16x{4,32,64,128} / 32x16x128 | shape space changed |
+| FP8/BF8 inputs | V_MFMA_F32_16X16X32_FP8_FP8, _BF8_BF8, _BF8_FP8, _FP8_BF8, _FP8_FP8; 32x32x16 variants | V_WMMA_F32_16X16X64_FP8_FP8, K=128 variants | K widened (32->64/128) |
+| Block-scaled F4/F6/F8 | (none) | V_WMMA_SCALE16_F32_16X16X128_F8F6F4, V_WMMA_SCALE_F32_16X16X128_F8F6F4, V_WMMA_SCALE16_F32_32X16X128_F4, V_WMMA_SCALE_F32_32X16X128_F4; scales E8M0/E5M3/E4M3 | **new (CDNA5)** |
+| Sparse (2:4) | 2:4 sparsity (§7.4) | V_SWMMAC_* sparse WMMA | present in both |
+| Tensor Data Mover | (none) | TDM: TENSOR_LOAD_TO_LDS / TENSOR_STORE_FROM_LDS, up to 5-D tensors, TENSORcnt / S_WAIT_TENSORCNT, D# descriptors (2 or 4 SGPR sets), LDS padding | **new (CDNA5)** |
+| Workgroup clusters | (none; device sync via GWS semaphores) | cluster barriers (IDs -3 user / -4 trap), cluster CWSR protocol (§5.6.6.1) | **new (CDNA5)** |
+| MWAIT | (none) | GLOBAL_LOAD_MONITOR_{B32,B64,B128}, FLAT_LOAD_MONITOR_*, S_MONITOR_SLEEP (L2 "M" tag, wake-all) | **new (CDNA5)** |
+| Named barriers | workgroup barrier signal/wait | named barriers 0-16 (S_BARRIER_INIT/JOIN/LEAVE) + cluster barriers | expanded |
+| Dot products | V_DOT2 (F32_F16/I32_I16/U32_U16 + complex), V_DOT4 (I32_I8/U32_U8), V_DOT8 (I32_I4/U32_I4) | V_DOT4 (IU8/U8), V_DOT8 (IU4/U4) | V_DOT2 not listed for CDNA5 in the note |
+| Memory scope | memory scope / temporal control fields on buffer instrs (§9.1.10); relaxed consistency w/ ack ordering | ISA SCOPE 4 levels: 0=WGP, 1=SE, 2=DEV, 3=SYS; acquire=INV, release=WB | scope model formalised |
+| Atomics | BUFFER_ATOMIC_*, FLAT_ATOMIC_*, GLOBAL_ATOMIC_*, scalar atomics, LDS atomics, PK_ADD_F16 | same families + BUFFER_ATOMIC_COND_SUB_U32 / _SUB_CLAMP_U32, PK_ADD_F16/BF16 | CDNA5 adds conditional/clamped |
+| Doc extent | 561 PDF pages (2025-08-05) | 832 PDF pages (2026-07-27) | +271 pages |
+
+## 8.3 AMDGPU instruction catalog (instructionsets.com) `[verified]`
+
+From `instructionsets.com/amdgpu/categories/` (19 categories):
+
+| Category | Forms |
+|---|---|
+| Vector Arithmetic | 597 |
+| Comparison | 316 |
+| Vector Packed Arithmetic | 279 |
+| Scalar Arithmetic | 239 |
+| LDS / Data Share | 233 |
+| Buffer Memory | 182 |
+| Image / Texture Memory | 142 |
+| Flat Memory | 128 |
+| Scalar Memory | 110 |
+| Vector/Global Memory | 101 |
+| Branch & Control | 67 |
+| Scratch Memory | 29 |
+| Vector Interpolation | 6 |
+| LDS Direct / Parameter Fetch | 4 |
+| Lane Operations | 3 |
+| Atomics | 2 |
+| Barriers | 1 |
+| Export | 2 |
+| Matrix Core Operations | 1 |
+
+> "Matrix Core Operations" is listed as 1 category (the MFMA/WMMA family); the per-instruction
+> MFMA/WMMA mnemonics are documented in the AMD ISA PDFs (see 8.2), not as separate catalog rows.
+
+## 8.4 MFMA vs WMMA vs NVIDIA MMA vs Arm SME (cross-ISA)
+
+| Component | AMD CDNA3 MFMA | AMD CDNA5 WMMA | NVIDIA mma/wgmma | Arm SME | Intel AMX |
+|---|---|---|---|---|---|
+| f32 accum, f16/bf16 in | V_MFMA_F32_16X16X16_F16 / _BF16 | V_WMMA_F32_16X16X32_F16 / _BF16 | mma.sync m16n8k16 f16 | SME FMOPA | AMX TDPBF16PS |
+| fp8 | V_MFMA_F32_16X16X32_FP8_FP8 | V_WMMA_F32_16X16X64_FP8_FP8 | mma.sync (fp8)? | (none) | (none) |
+| block-scaled F4/F6/F8 | (none) | V_WMMA_SCALE*_F8F6F4 | (none) | (none) | (none) |
+| int8 | V_MFMA_I32_16X16X32_I8 | V_WMMA_I32_16X16X64_IU8 | mma.sync s8 | SME UMOPA | AMX TDPBSSD |
+| sparse 2:4 | §7.4 | V_SWMMAC_* | (wmma sparse?) | (none) | (none) |
+| accumulator layout | VGPR (lane-mapped, §7.1.4) | VGPR (VOP3P) | registers / tensor memory | ZA tile | tile regs |
+
+## 8.5 Cross-links
+
+- tensorverify: `notes/mi300x-cdna3-isa.html`, `notes/cdna5-isa.html`, `notes/intel-amx.html`,
+  `notes/arm-sme.html`, `notes/trainium-arch.html`.
+- hwaccel: ROCm/HIP kernel dispatch -> `../hwaccel/README.md`.
+- aihw: AMD memory hierarchy / coherence -> `../aihw/`.

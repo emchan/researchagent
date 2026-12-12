@@ -94,6 +94,19 @@ a topic is already covered.
   each project's published page with a relative link (`<slug>/`) rather than an absolute
   Pages/GitHub URL or a checked-in output copy ([REPORTING.md](REPORTING.md#repository-level-index)
   is canonical). Per-project sections may additionally link the GitHub source tree.
+- **Rescan everything on updater runs:** when `researchagent-podman.sh` runs its directive
+  (goal-mode) updater, rescan **all** subprojects and sections against their README task and
+  deliverables — never assume a previously filled section is still current. Double-check that
+  every section is filled in and up to date (or honestly marked `not checked`/gap with what
+  would change it), regenerate affected outputs, and record the rescan outcome in PROGRESS.md
+  before declaring COMPLETE ([REPORTING.md](REPORTING.md#review-checklist) is canonical).
+- **Doubleagent adversarial pass:** before any updater/review run declares COMPLETE, spawn the
+  `doubleagent` subagent — an adversarial reviewer whose job is to question everything: re-verify
+  factual claims against primary sources (not the repo's own summaries), hunt outdated
+  versions/dates/links/tooling, challenge duplication and ownership drift, and check the result
+  is in tidy, camera-ready order (structure, flow, links, formatting at narrow/wide viewports).
+  Findings are fixed or honestly recorded as gaps in PROGRESS.md; the producing agent does not
+  grade its own work ([REPORTING.md](REPORTING.md#review-checklist) is canonical).
 
 ## Publishing (GitHub Pages / Jekyll task)
 

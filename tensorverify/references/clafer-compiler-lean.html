@@ -12,7 +12,8 @@ th{background:#1f3a5f;color:#fff}
 code{font-family:Consolas,Menlo,monospace;font-size:13px;background:#f0f0f0;padding:1px 4px;border-radius:3px}
 pre code{background:transparent;padding:0;color:inherit}
 blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;font-style:italic}
-img{max-width:100%}</style></head>
+img{max-width:100%}</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -51,7 +52,7 @@ Parser and external execution limits are described under
 <p>See the <a href="docs/lessons.md#key-proved-properties">key proved properties</a> for readable
 guarantees, assumptions and theorem links, followed by reuse and comparison findings.</p>
 <h2>Supported scope</h2>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Capability</th>
@@ -88,7 +89,7 @@ guarantees, assumptions and theorem links, followed by reuse and comparison find
 <td><a href="docs/pipeline.md">Pipeline evidence</a>, <a href="docs/qualification.md">qualification</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a href="https://github.com/kbak/clafer-semantics">Clafer Semantics</a> supplies independent
 source meanings and reusable proofs as a commit-pinned Lake dependency. The
 <a href="https://github.com/gsdlab/clafer">Haskell compiler</a> guides syntax and compatibility
@@ -116,7 +117,7 @@ binary needs only the <a href="docs/cli.md#native-runtime">native runtime</a>, w
 Haskell or Java installed. For temporal models, use
 <code>compile-behavioral-source</code> with the separate
 <a href="docs/behavioral-source.md#native-commands-and-bounds">behavioral bounds and property options</a>.</p>
-<h2>Assurance and validation</h2>
+<h2 id="assurance-and-validation">Assurance and validation</h2>
 <p>The kernel-checked results include admission, structural soundness and bounded
 completeness, expression preservation, and full integer source-model composition.
 Behavioral results preserve strict definedness, signed lifetime meaning and one

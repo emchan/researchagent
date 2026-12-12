@@ -6,6 +6,7 @@
 pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 h1{color:#1f3a5f}h2{color:#7a1f1f}
 .back{font-size:13px;margin-top:30px}</style>
+<style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
 </head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
@@ -31,7 +32,7 @@ h1{color:#1f3a5f}h2{color:#7a1f1f}
 <li><a href="#contributing">Contributing</a></li>
 <li><a href="#license">License</a></li>
 </ol>
-<h2>Overview</h2>
+<h2 id="overview">Overview</h2>
 <p>LeanDojo-v2 extends the original LeanDojo stack with the LeanAgent lifelong learning pipeline. It automates the entire loop of:</p>
 <ol>
 <li>Cloning Lean repositories (GitHub or local) and tracing them with Lean instrumentation.</li>
@@ -41,7 +42,7 @@ h1{color:#1f3a5f}h2{color:#7a1f1f}
 <li>Using HuggingFace API for large model inference.</li>
 </ol>
 <p>The codebase is modular: you can reuse the tracing pipeline without the agents, swap in custom trainers, or stand up your own inference service via the external API layer.</p>
-<h2>Key Features</h2>
+<h2 id="key-features">Key Features</h2>
 <ul>
 <li><strong>Unified Agent Abstractions</strong>: <code>BaseAgent</code> orchestrates repository setup, training, and proving. Concrete implementations (<code>HFAgent</code>, <code>LeanAgent</code>, and <code>ExternalAgent</code>) tailor the workflow to Hugging Face models, retrieval-based provers, or REST-backed models.</li>
 <li><strong>Powerful Trainers</strong>: <code>SFTTrainer</code>, <code>GRPOTrainer</code>, and <code>RetrievalTrainer</code> cover LoRA-enabled supervised fine-tuning, group-relative policy optimization, and retriever-only curriculum learning.</li>
@@ -50,8 +51,8 @@ h1{color:#1f3a5f}h2{color:#7a1f1f}
 <li><strong>Dynamic Repository Database</strong>: <code>database</code> tracks repositories, theorems, curriculum difficulty, and sorry status, enabling lifelong training schedules.</li>
 <li><strong>External API</strong>: The <code>external_api</code> folder exposes HTTP endpoints (FastAPI + uvicorn) and Lean frontend snippets so you can query LLMs from Lean editors.</li>
 </ul>
-<h2>Repository Layout</h2>
-<table>
+<h2 id="repository-layout">Repository Layout</h2>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -92,9 +93,9 @@ h1{color:#1f3a5f}h2{color:#7a1f1f}
 <td>Pytest regression suite.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For deeper documentation on the lifelong learning component, see <code>lean_dojo_v2/lean_agent/README.md</code>.</p>
-<h2>Requirements</h2>
+<h2 id="requirements">Requirements</h2>
 <ul>
 <li>Python ≥ 3.11.</li>
 <li>CUDA-capable GPU for training and inference (tested with CUDA 12.6).</li>
@@ -103,7 +104,7 @@ h1{color:#1f3a5f}h2{color:#7a1f1f}
 <li>Adequate disk space for the <code>raid/</code> working directory (datasets, checkpoints, traces).</li>
 </ul>
 <p>Python dependencies are declared in <code>pyproject.toml</code> and include PyTorch, PyTorch Lightning, Transformers, DeepSpeed, TRL, PEFT, and more.</p>
-<h2>Installation</h2>
+<h2 id="installation">Installation</h2>
 <h3>Option 1: From PyPI</h3>
 <pre><code class="language-sh"># Install the core package
 pip install lean-dojo-v2
@@ -127,7 +128,7 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 <blockquote>
 <p>Tip: You can use <a href="https://github.com/astral-sh/uv">uv</a> (<code>uv pip install lean-dojo-v2</code>) as an alternative Python package manager.</p>
 </blockquote>
-<h2>Environment Setup</h2>
+<h2 id="environment-setup">Environment Setup</h2>
 <ol>
 <li><strong>GitHub Access Token (required)</strong><br />
    The tracing pipeline calls the GitHub API extensively. Create a personal access token and export it before running any agent:</li>
@@ -149,7 +150,7 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
    Ensure <code>elan</code> is configured and Lean 4 (e.g., <code>leanprover/lean4:nightly</code>) is available on your <code>$PATH</code>. The tracing scripts look under <code>~/.elan/toolchains/</code>.</p>
 </li>
 </ol>
-<h2>Quick Start</h2>
+<h2 id="quick-start">Quick Start</h2>
 <pre><code class="language-python">from lean_dojo_v2.agent.hf_agent import HFAgent
 from lean_dojo_v2.trainer.sft_trainer import SFTTrainer
 
@@ -176,7 +177,7 @@ agent.prove()
 <li>Fine-tunes the specified Hugging Face model (optionally with LoRA).</li>
 <li>Launches an <code>HFProver</code> backed by Pantograph to search for proofs.</li>
 </ol>
-<h2>Tracing and Dataset Generation</h2>
+<h2 id="tracing-and-dataset-generation">Tracing and Dataset Generation</h2>
 <p>The <code>lean_dojo_v2/lean_dojo/data_extraction</code> package powers repository tracing:</p>
 <ul>
 <li><code>lean.py</code> clones repositories (GitHub, remote, or local), validates Lean versions, and normalizes URLs.</li>
@@ -200,7 +201,7 @@ database.trace_repository(
 )
 </code></pre>
 <p>The <code>build_deps</code> options decides whether LeanDojo will extract the premises from the repository's external dependencies, it is set to <code>False</code> by default. However, if you are using the traced data to train LeanAgent, it must be set to <code>True</code>.  The generated artifacts flow into the <code>DynamicDatabase</code>, which keeps repositories sorted by difficulty and appends new sorrys without retracing everything.</p>
-<h2>Working with Agents and Trainers</h2>
+<h2 id="working-with-agents-and-trainers">Working with Agents and Trainers</h2>
 <h3>Agents</h3>
 <p>Agents orchestrate the full workflow of repository setup, training, and theorem proving. Each agent pairs a trainer with a compatible prover.</p>
 <h4><code>HFAgent</code></h4>
@@ -252,7 +253,7 @@ agent.prove()
 <li>Requires indexed corpus and generator checkpoints.</li>
 </ul>
 <p>Each agent inherits <code>BaseAgent</code>, so you can implement your own by overriding <code>_get_build_deps()</code> and <code>_setup_prover()</code> to register new trainer/prover pairs.</p>
-<h2>LeanProgress Step-Prediction</h2>
+<h2 id="leanprogress-step-prediction">LeanProgress Step-Prediction</h2>
 <ul>
 <li>Generate a JSONL dataset with remaining-step targets (or replace it with your own LeanProgress export):</li>
 </ul>
@@ -272,7 +273,7 @@ agent.prove()
   )</p>
 <p>trainer.train()
   ```</p>
-<h2>Proving Theorems</h2>
+<h2 id="proving-theorems">Proving Theorems</h2>
 <p>LeanDojo-v2 provides three prover implementations, each for different use cases:</p>
 <h3><code>HFProver</code></h3>
 <p>Loads a fine-tuned Hugging Face model from a local checkpoint (supports full models and LoRA adapters) and generates tactics directly, used for locally trained Hugging Face model (e.g. with <code>SFTTrainer</code> and <code>GRPOTrainer</code>).</p>
@@ -303,14 +304,14 @@ agent.prove()
       server=server, goal="∀ {p q : Prop}, p ∧ q → q ∧ p", verbose=False
   )
   ```</p>
-<h2>Testing</h2>
+<h2 id="testing">Testing</h2>
 <p>We use <code>pytest</code> for regression coverage.</p>
 <pre><code class="language-sh">pip install -e .[dev]          # make sure dev extras like pytest/trl are present
 export GITHUB_ACCESS_TOKEN=&lt;token&gt;
 export HF_TOKEN=&lt;hf-token&gt;     # only required for tests touching HF APIs
 pytest -v
 </code></pre>
-<h2>Troubleshooting &amp; Tips</h2>
+<h2 id="troubleshooting--tips">Troubleshooting &amp; Tips</h2>
 <ul>
 <li><strong>401 Bad Credentials / rate limits</strong>: Ensure <code>GITHUB_ACCESS_TOKEN</code> is exported and has <code>repo</code> + <code>read:org</code> scopes.</li>
 <li><strong>Lean tracing failures</strong>: Confirm that the repo’s Lean version exists locally (<code>elan toolchain install &lt;version&gt;</code>).</li>
@@ -318,14 +319,14 @@ pytest -v
 <li><strong>Dataset location</strong>: The default <code>raid/</code> directory can grow large. Point it to high-throughput storage or use symlinks.</li>
 <li><strong>Pantograph errors</strong>: Reinstall Pantograph from source (<code>pip install git+https://github.com/stanford-centaur/PyPantograph</code>) whenever Lean upstream changes.</li>
 </ul>
-<h2>Contributing</h2>
+<h2 id="contributing">Contributing</h2>
 <p>Issues and pull requests are welcome! Please:</p>
 <ol>
 <li>Open an issue describing the bug or feature.</li>
 <li>Run formatters (<code>black</code>, <code>isort</code>) and <code>pytest</code> before submitting.</li>
 <li>Mention if your change touches Lean tracing files so reviewers can re-generate artifacts.</li>
 </ol>
-<h2>License</h2>
+<h2 id="license">License</h2>
 <p>LeanDojo-v2 is released under the MIT License. See <code>LICENSE</code> for details.</p>
 <p class="back"><a href="../findings-qwen4-35B-A3B.html">← back to findings</a></p>
 </body>

@@ -5,7 +5,8 @@
 .banner{background:#fff8e6;border:1px solid #e0c36a;padding:10px 14px;font-size:13.5px;margin-bottom:20px}
 pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 h1{color:#1f3a5f}h2{color:#7a1f1f}
-.back{font-size:13px;margin-top:30px}</style></head>
+.back{font-size:13px;margin-top:30px}</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -37,7 +38,7 @@ python3 proofs/tools/verify.py --build
 </code></pre>
 <h2 id="correctness-bugs-found-by-tensorlean">Correctness Bugs Found by TensorLean</h2>
 <p>With TensorLean, we evaluated 2,078 open-source kernel instances across all 143 kernels of FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel, proving 1,180 of them correct and finding 66 correctness bugs (in 888 instances), plus 6 additional bugs in Triton, TileLang, and TileOPs. Here, we share all 72 correctness bugs of various types found by TensorLean across these production kernel libraries and compilers. All have been reported to developers.</p>
-<table>
+<div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Library</th>
@@ -480,7 +481,7 @@ python3 proofs/tools/verify.py --build
 <td><code>EngramGateConvBwdKernel</code>: inter-block global memory read-write race</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="citation">Citation</h2>
 <pre><code class="language-bibtex">@misc{qiang2026tensorleanformalverificationproduction,
   title={TensorLean: Formal Verification of Production GPU Kernels},

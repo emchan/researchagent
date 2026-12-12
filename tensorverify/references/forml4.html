@@ -19,7 +19,8 @@ blockquote,.ltx_quote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;
 pre,.ltx_verbatim,.ltx_listing{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
 .ltx_font_typewriter{font-family:Consolas,Menlo,monospace}
 sup,sub{line-height:0}
-</style></head>
+</style><style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
+</head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -72,10 +73,10 @@ Extensive experiments demonstrate that <span class="ltx_text ltx_font_smallcaps"
 Moreover, when fine-tuned with data containing detailed process information, <span class="ltx_text ltx_font_smallcaps" id="abstract1.1.10">PDA</span> exhibits enhanced data utilization, resulting in more substantial improvements in autoformalization for Lean 4.</p>
 </div>
 <div class="ltx_para" id="p2">
-<table class="ltx_tabular ltx_align_top" id="p2.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_top" id="p2.1">
 <tr class="ltx_tr" id="p2.1.1">
 <td class="ltx_td ltx_align_left" id="p2.1.1.1"><span class="ltx_rule" style="width:0.0pt;height:24.0pt;--ltx-bg-color:black;display:inline-block;"></span></td></tr>
-</table>
+</table></div>
 </div>
 <section class="ltx_section" id="S1">
 <h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">1 </span>Introduction</h2>
@@ -269,7 +270,7 @@ Based on the obtained informalized data, we conduct a filtering process to furth
 <figure class="ltx_table" id="S3.T1">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 1: </span>Statistics of <span class="ltx_text ltx_font_smallcaps" id="S3.T1.3">FormL4</span>. The test sets do not necessarily require Lean4 ground truth statements and proofs, since the autoformalized output can be verified by the compiler. The real test set only contains natural language queries and answers, without any corresponding Lean4 statements. </figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="S3.T1.4" style="width:397.5pt;height:80.3pt;vertical-align:-37.8pt;"><span class="ltx_transformed_inner" style="transform:translate(-15.2pt,3.1pt) scale(0.928916577511808,0.928916577511808) ;">
-<table class="ltx_tabular ltx_align_middle" id="S3.T1.4.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="S3.T1.4.1">
 <tr class="ltx_tr" id="S3.T1.4.1.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="S3.T1.4.1.1.1" rowspan="3"><span class="ltx_text ltx_font_bold" id="S3.T1.4.1.1.1.1">Dataset</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="S3.T1.4.1.1.2" rowspan="3"><span class="ltx_text ltx_font_bold" id="S3.T1.4.1.1.2.1">Size</span></td>
@@ -331,7 +332,7 @@ Based on the obtained informalized data, we conduct a filtering process to furth
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S3.T1.4.1.7.8">1151</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S3.T1.4.1.7.9">134</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S3.T1.4.1.7.10">4909</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="S3.SS3.p4">
@@ -477,7 +478,7 @@ To evaluate the efficacy of our process-supervised training, we compare two mode
 <figure class="ltx_table" id="S4.T3">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 3: </span>Parameters and variables used in verifier models.</figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="S4.T3.2" style="width:357.7pt;height:116.1pt;vertical-align:-55.9pt;"><span class="ltx_transformed_inner" style="transform:translate(-27.9pt,9.1pt) scale(0.864934541630561,0.864934541630561) ;">
-<table class="ltx_tabular ltx_align_middle" id="S4.T3.2.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="S4.T3.2.1">
 <tr class="ltx_tr" id="S4.T3.2.1.1">
 <td class="ltx_td ltx_align_center ltx_border_tt" id="S4.T3.2.1.1.1"><span class="ltx_text ltx_font_bold" id="S4.T3.2.1.1.1.1">Symbol</span></td>
 <td class="ltx_td ltx_align_left ltx_border_tt" id="S4.T3.2.1.1.2"><span class="ltx_text ltx_font_bold" id="S4.T3.2.1.1.2.1">Description</span></td></tr>
@@ -511,28 +512,28 @@ To evaluate the efficacy of our process-supervised training, we compare two mode
 <tr class="ltx_tr" id="S4.T3.2.1.11">
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S4.T3.2.1.11.1"><math alttext="\theta" class="ltx_Math" display="inline" id="S4.T3.m17" intent=":literal"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></td>
 <td class="ltx_td ltx_align_left ltx_border_bb" id="S4.T3.2.1.11.2">Model parameters</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="S4.SS1.p2">
 <p class="ltx_p" id="S4.SS1.p2.1"><span class="ltx_text ltx_font_bold" id="S4.SS1.p2.1.1">1. Outcome-Supervised Verifier (OSV):</span>
 This model is trained using step-level loss with a uniform label based on the final compilation outcome. Following <cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="#bib.bib33" title="">Lightman et al. (2024)</a></cite> and <cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="#bib.bib57" title="">Wang et al. (2023a)</a></cite>, we train the OSV model using cross-entropy loss:</p>
-<table class="ltx_equation ltx_eqn_table" id="S4.Ex1">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="S4.Ex1">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="[ht]\mathcal{L}_{\text{OSV}}(q,S,Y,\theta)=-\frac{1}{n}\sum_{i=1}^{n}\frac{1}{m_{i}}\sum_{t=1}^{m_{i}}\left[y_{i}\log(r_{i}^{t})+(1-y_{i})\log(1-r_{i}^{t})\right]," class="ltx_math_unparsed" display="block" id="S4.Ex1.m1" intent=":literal"><semantics><mrow><mrow><mo stretchy="false">[</mo><mi>h</mi><mi>t</mi><mo stretchy="false">]</mo></mrow><msub><mi class="ltx_font_mathcaligraphic">ℒ</mi><mtext>OSV</mtext></msub><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo rspace="0em">=</mo><mo lspace="0em">−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mn>1</mn><msub><mi>m</mi><mi>i</mi></msub></mfrac><munderover><mo movablelimits="false" rspace="0em">∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>m</mi><mi>i</mi></msub></munderover><mrow><mo>[</mo><msub><mi>y</mi><mi>i</mi></msub><mi>log</mi><mrow><mo stretchy="false">(</mo><msubsup><mi>r</mi><mi>i</mi><mi>t</mi></msubsup><mo stretchy="false">)</mo></mrow><mo>+</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo rspace="0.167em" stretchy="false">)</mo></mrow><mi>log</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mi>i</mi><mi>t</mi></msubsup><mo stretchy="false">)</mo></mrow><mo>]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">[ht]\mathcal{L}_{\text{OSV}}(q,S,Y,\theta)=-\frac{1}{n}\sum_{i=1}^{n}\frac{1}{m_{i}}\sum_{t=1}^{m_{i}}\left[y_{i}\log(r_{i}^{t})+(1-y_{i})\log(1-r_{i}^{t})\right],</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 </div>
 <div class="ltx_para ltx_noindent" id="S4.SS1.p3">
 <p class="ltx_p" id="S4.SS1.p3.1"><span class="ltx_text ltx_font_bold" id="S4.SS1.p3.1.1">2. Process-Supervised Verifier (PSV):</span>
 This model is trained using the "first error location" labeling strategy with step-level loss. The loss function is structurally similar to that of the OSV model, but it uses step-wise labels <math alttext="y_{i}^{t}" class="ltx_Math" display="inline" id="S4.SS1.p3.m1" intent=":literal"><semantics><msubsup><mi>y</mi><mi>i</mi><mi>t</mi></msubsup><annotation encoding="application/x-tex">y_{i}^{t}</annotation></semantics></math> based on the “first error location” strategy:</p>
-<table class="ltx_equation ltx_eqn_table" id="S4.Ex2">
+<div class="tablewrap"><table class="ltx_equation ltx_eqn_table" id="S4.Ex2">
 <tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
 <td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
 <td class="ltx_eqn_cell ltx_align_center"><math alttext="\mathcal{L}_{\text{PSV}}(q,S,Y,\theta)=-\frac{1}{n}\sum_{i=1}^{n}\frac{1}{m_{i}}\sum_{t=1}^{m_{i}}\left[y_{i}^{t}\log(r_{i}^{t})+(1-y_{i}^{t})\log(1-r_{i}^{t})\right]," class="ltx_math_unparsed" display="block" id="S4.Ex2.m1" intent=":literal"><semantics><mrow><msub><mi class="ltx_font_mathcaligraphic">ℒ</mi><mtext>PSV</mtext></msub><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo rspace="0em">=</mo><mo lspace="0em">−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mn>1</mn><msub><mi>m</mi><mi>i</mi></msub></mfrac><munderover><mo movablelimits="false" rspace="0em">∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>m</mi><mi>i</mi></msub></munderover><mrow><mo>[</mo><msubsup><mi>y</mi><mi>i</mi><mi>t</mi></msubsup><mi>log</mi><mrow><mo stretchy="false">(</mo><msubsup><mi>r</mi><mi>i</mi><mi>t</mi></msubsup><mo stretchy="false">)</mo></mrow><mo>+</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>y</mi><mi>i</mi><mi>t</mi></msubsup><mo rspace="0.167em" stretchy="false">)</mo></mrow><mi>log</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mi>i</mi><mi>t</mi></msubsup><mo stretchy="false">)</mo></mrow><mo>]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\text{PSV}}(q,S,Y,\theta)=-\frac{1}{n}\sum_{i=1}^{n}\frac{1}{m_{i}}\sum_{t=1}^{m_{i}}\left[y_{i}^{t}\log(r_{i}^{t})+(1-y_{i}^{t})\log(1-r_{i}^{t})\right],</annotation></semantics></math></td>
 <td class="ltx_eqn_cell ltx_eqn_center_padright"></td></tr></tbody>
-</table>
+</table></div>
 </div>
 <div class="ltx_para ltx_noindent" id="S4.SS1.p4">
 <p class="ltx_p" id="S4.SS1.p4.1">To ensure a fair comparison between PSV and OSV, both models are trained within a standard language modeling framework. We introduce two special tokens to represent the “correct” and “incorrect” labels during training. By leveraging the process feedback from the Lean 4 compiler, we hypothesize that our method is more suitable and efficient for the task of autoformalization, as it captures the nuanced progression of the proof construction process rather than relying solely on the outcome. The comparative performance analysis of these models is presented in Table <a class="ltx_ref" href="#S5.T5" title="Table 5 ‣ 5.2 Further Enhanced Verifier Performance ‣ 5 Experiments ‣ Process-Driven Autoformalization in Lean 4"><span class="ltx_text ltx_ref_tag">5</span></a>.</p>
@@ -606,7 +607,7 @@ Results are presented in <a class="ltx_ref" href="#S5.T4" title="In 5.1.2 Enhan
 <figure class="ltx_table" id="S5.T4">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 4: </span>Performance of various LLMs on <span class="ltx_text ltx_font_smallcaps" id="S5.T4.4">FormL4</span> in terms of greedy scores. We include both open-source and closed-source LLMs, as well as models finetuned on <span class="ltx_text ltx_font_smallcaps" id="S5.T4.5">FormL4</span> training data. Reported results indicate the percentage of successfully compiled outputs over all the generated ones (%). </figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="S5.T4.6" style="width:298.1pt;height:120.6pt;vertical-align:-59.0pt;"><span class="ltx_transformed_inner" style="transform:translate(-137.4pt,55.5pt) scale(0.520396755079308,0.520396755079308) ;">
-<table class="ltx_tabular ltx_align_middle" id="S5.T4.6.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="S5.T4.6.1">
 <tr class="ltx_tr" id="S5.T4.6.1.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="S5.T4.6.1.1.1" rowspan="2"><span class="ltx_text ltx_font_bold" id="S5.T4.6.1.1.1.1">Model</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" colspan="3" id="S5.T4.6.1.1.2"><span class="ltx_text ltx_font_bold" id="S5.T4.6.1.1.2.1">Test Sets</span></td></tr>
@@ -690,7 +691,7 @@ Results are presented in <a class="ltx_ref" href="#S5.T4" title="In 5.1.2 Enhan
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T4.6.1.19.2">27.43</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T4.6.1.19.3">35.67</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T4.6.1.19.4">26.87</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="S5.SS1.SSS2.p2">
@@ -719,7 +720,7 @@ The success of the combined RFT+VEA approach further underscores the potential f
 <figure class="ltx_table" id="S5.T5">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 5: </span>Comparative performance of the enhanced verifier models.</figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="S5.T5.2" style="width:397.5pt;height:46.4pt;vertical-align:-21.3pt;"><span class="ltx_transformed_inner" style="transform:translate(-65.3pt,7.6pt) scale(0.75257575773334,0.75257575773334) ;">
-<table class="ltx_tabular ltx_align_middle" id="S5.T5.2.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="S5.T5.2.1">
 <tr class="ltx_tr" id="S5.T5.2.1.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="S5.T5.2.1.1.1" rowspan="2"><span class="ltx_text ltx_font_bold" id="S5.T5.2.1.1.1.1">Dataset</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" colspan="3" id="S5.T5.2.1.1.2"><span class="ltx_text ltx_font_bold" id="S5.T5.2.1.1.2.1">OSV</span></td>
@@ -781,7 +782,7 @@ The success of the combined RFT+VEA approach further underscores the potential f
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T5.2.1.5.11">37.11</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T5.2.1.5.12">83.22</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="S5.T5.2.1.5.13">81.33</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="S5.SS2.p3">
@@ -799,7 +800,7 @@ The success of the combined RFT+VEA approach further underscores the potential f
 <figure class="ltx_table" id="S5.T6">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 6: </span>An overview of the human evaluation results of an autoformalization model. Significance tests are conducted using ANOVA and indicated by ‘*’ in the table (*: p&lt;0.05; **: p&lt;0.01; ***: p&lt;0.001).</figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="S5.T6.2" style="width:397.5pt;height:27.2pt;vertical-align:-11.8pt;"><span class="ltx_transformed_inner" style="transform:translate(-75.4pt,5.2pt) scale(0.724842095240125,0.724842095240125) ;">
-<table class="ltx_tabular ltx_align_middle" id="S5.T6.2.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="S5.T6.2.1">
 <tr class="ltx_tr" id="S5.T6.2.1.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="S5.T6.2.1.1.1" rowspan="2"><span class="ltx_text ltx_font_bold" id="S5.T6.2.1.1.1.1">Variable</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" colspan="2" id="S5.T6.2.1.1.2"><span class="ltx_text ltx_font_bold" id="S5.T6.2.1.1.2.1">Overall</span></td>
@@ -827,7 +828,7 @@ The success of the combined RFT+VEA approach further underscores the potential f
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="S5.T6.2.1.3.8">0.85</td>
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="S5.T6.2.1.3.9">0.73</td>
 <td class="ltx_td ltx_nopad_r ltx_align_center ltx_border_bb ltx_border_t" id="S5.T6.2.1.3.10">0.30</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="S5.SS3.p1">
@@ -2450,7 +2451,7 @@ You can use tools like <a class="ltx_ref ltx_url ltx_font_typewriter" href="http
 <h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">E.2 </span>Annotation Results for Informalization Model Comparison</h3>
 <figure class="ltx_table" id="A5.T7">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 7: </span>Comparison of Model Evaluation in Three Metrics</figcaption>
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A5.T7.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A5.T7.2">
 <tr class="ltx_tr" id="A5.T7.2.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="A5.T7.2.1.1"><span class="ltx_text ltx_font_bold" id="A5.T7.2.1.1.1">Model</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A5.T7.2.1.2"><span class="ltx_text ltx_font_bold" id="A5.T7.2.1.2.1">Metric</span></td>
@@ -2482,7 +2483,7 @@ You can use tools like <a class="ltx_ref ltx_url ltx_font_typewriter" href="http
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A5.T7.2.7.1">Model Preference</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A5.T7.2.7.2">22.5%</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A5.T7.2.7.3">55.0%</td></tr>
-</table>
+</table></div>
 </figure>
 </section>
 </section>
@@ -2528,7 +2529,7 @@ In the MMA case, due to the absence of a proof, the Lean 4 compiler can only ret
 <figure class="ltx_table" id="A7.tab1">
 <div class="ltx_block" id="A7.tab1.1">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_block">Table 8: </span>Comparison of one data example from <span class="ltx_text ltx_font_smallcaps" id="A7.tab1.1.2">FormL4</span> and existing datasets. </figcaption>
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A7.tab1.1.3">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A7.tab1.1.3">
 <tr class="ltx_tr" id="A7.tab1.1.3.1">
 <td class="ltx_td ltx_align_left ltx_align_top ltx_border_tt" id="A7.tab1.1.3.1.1">
 <span class="ltx_inline-block ltx_align_top" id="A7.tab1.1.3.1.1.1" style="width:56.9pt;">
@@ -2638,7 +2639,7 @@ In the MMA case, due to the absence of a proof, the Lean 4 compiler can only ret
 </span>
 </span>
 </span></td></tr>
-</table>
+</table></div>
 <section class="ltx_appendix ltx_centering" id="A8">
 <h2 class="ltx_title ltx_title_appendix"><span class="ltx_tag ltx_tag_appendix">Appendix H </span>Human Evaluation: Autoformalization Performance Evaluation</h2>
 <div class="ltx_para ltx_noindent" id="A8.p1">
@@ -2655,7 +2656,7 @@ In the MMA case, due to the absence of a proof, the Lean 4 compiler can only ret
 <figure class="ltx_table" id="A9.T9">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 9: </span>Autoformalizer training hyperparameters. </figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="A9.T9.2" style="width:397.5pt;height:20.6pt;vertical-align:-8.3pt;"><span class="ltx_transformed_inner" style="transform:translate(-44.5pt,2.3pt) scale(0.817017910108188,0.817017910108188) ;">
-<table class="ltx_tabular ltx_align_middle" id="A9.T9.2.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="A9.T9.2.1">
 <tr class="ltx_tr" id="A9.T9.2.1.1">
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A9.T9.2.1.1.1"><span class="ltx_text ltx_font_bold" id="A9.T9.2.1.1.1.1">Hyperparameter</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A9.T9.2.1.1.2">Global Batch Size</td>
@@ -2672,7 +2673,7 @@ In the MMA case, due to the absence of a proof, the Lean 4 compiler can only ret
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A9.T9.2.1.2.5">2048</td>
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A9.T9.2.1.2.6">0</td>
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A9.T9.2.1.2.7">0.03</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="A9.SS1.p2">
@@ -2681,7 +2682,7 @@ In the MMA case, due to the absence of a proof, the Lean 4 compiler can only ret
 <figure class="ltx_table" id="A9.T10">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 10: </span>Verifier training hyperparameters. </figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="A9.T10.2" style="width:397.5pt;height:20.6pt;vertical-align:-8.3pt;"><span class="ltx_transformed_inner" style="transform:translate(-44.5pt,2.3pt) scale(0.817017910108188,0.817017910108188) ;">
-<table class="ltx_tabular ltx_align_middle" id="A9.T10.2.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="A9.T10.2.1">
 <tr class="ltx_tr" id="A9.T10.2.1.1">
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A9.T10.2.1.1.1"><span class="ltx_text ltx_font_bold" id="A9.T10.2.1.1.1.1">Hyperparameter</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A9.T10.2.1.1.2">Global Batch Size</td>
@@ -2698,7 +2699,7 @@ In the MMA case, due to the absence of a proof, the Lean 4 compiler can only ret
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A9.T10.2.1.2.5">2048</td>
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A9.T10.2.1.2.6">0</td>
 <td class="ltx_td ltx_align_center ltx_border_bb ltx_border_t" id="A9.T10.2.1.2.7">0.03</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 </section>
@@ -2735,7 +2736,7 @@ We also developed a multiprocessing framework to streamline the compilation of L
 </div>
 <figure class="ltx_table" id="A9.T11">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 11: </span>Library versions and sources of Lean 4. </figcaption>
-<table class="ltx_tabular ltx_align_middle" id="A9.T11.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="A9.T11.2">
 <tr class="ltx_tr" id="A9.T11.2.1">
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A9.T11.2.1.1"><span class="ltx_text ltx_font_bold" id="A9.T11.2.1.1.1">Name</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A9.T11.2.1.2"><span class="ltx_text ltx_font_bold" id="A9.T11.2.1.2.1">URL</span></td>
@@ -2776,7 +2777,7 @@ We also developed a multiprocessing framework to streamline the compilation of L
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A9.T11.2.8.2">https://github.com/leanprover-community/import-graph.git</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A9.T11.2.8.3">61a7918</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A9.T11.2.8.4">main</td></tr>
-</table>
+</table></div>
 </figure>
 </section>
 <section class="ltx_paragraph" id="A9.SS3.SSS0.Px3">
@@ -2815,7 +2816,7 @@ This evaluation employs both greedy decoding and pass@k sampling methods, as det
 </div>
 <figure class="ltx_table" id="A10.T12">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 12: </span>Comprehensive performance of the enhanced autoformalizer.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A10.T12.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A10.T12.2">
 <tr class="ltx_tr" id="A10.T12.2.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="A10.T12.2.1.1"><span class="ltx_text ltx_font_bold" id="A10.T12.2.1.1.1">Model</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A10.T12.2.1.2"><span class="ltx_text ltx_font_bold" id="A10.T12.2.1.2.1">Dataset</span></td>
@@ -2840,7 +2841,7 @@ This evaluation employs both greedy decoding and pass@k sampling methods, as det
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A10.T12.2.4.3">23.72</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A10.T12.2.4.4">22.29</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A10.T12.2.4.5">40.33</td></tr>
-</table>
+</table></div>
 </figure>
 </section>
 <section class="ltx_appendix ltx_centering" id="A11">
@@ -2904,7 +2905,7 @@ All datasets can be used for benchmarking, allowing for comprehensive evaluation
 </div>
 <figure class="ltx_table" id="A13.T13">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 13: </span>Comparison of models trained on different data sizes.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A13.T13.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A13.T13.2">
 <tr class="ltx_tr" id="A13.T13.2.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="A13.T13.2.1.1"><span class="ltx_text ltx_font_bold" id="A13.T13.2.1.1.1">Model</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A13.T13.2.1.2"><span class="ltx_text ltx_font_bold" id="A13.T13.2.1.2.1">Basic</span></td>
@@ -2925,7 +2926,7 @@ All datasets can be used for benchmarking, allowing for comprehensive evaluation
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A13.T13.2.4.2">28.87</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A13.T13.2.4.3">21.47</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A13.T13.2.4.4">5.34</td></tr>
-</table>
+</table></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="A13.p2">
 <p class="ltx_p" id="A13.p2.1">We demonstrate the following insights:</p>
@@ -2953,7 +2954,7 @@ The results are presented in the following <a class="ltx_ref" href="#A14.T14" t
 </div>
 <figure class="ltx_table" id="A14.T14">
 <figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 14: </span>Comparison of the SFT model’s autoformalization performance, measured by compilation rate (%), on the GSM8K and MATH training sets.</figcaption>
-<table class="ltx_tabular ltx_centering ltx_align_middle" id="A14.T14.2">
+<div class="tablewrap"><table class="ltx_tabular ltx_centering ltx_align_middle" id="A14.T14.2">
 <tr class="ltx_tr" id="A14.T14.2.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="A14.T14.2.1.1"><span class="ltx_text ltx_font_bold" id="A14.T14.2.1.1.1">Model</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" id="A14.T14.2.1.2"><span class="ltx_text ltx_font_bold" id="A14.T14.2.1.2.1">MATH</span></td>
@@ -2970,7 +2971,7 @@ The results are presented in the following <a class="ltx_ref" href="#A14.T14" t
 <td class="ltx_td ltx_align_left ltx_border_bb" id="A14.T14.2.4.1">Mistral (Full)</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A14.T14.2.4.2">0.65 %</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A14.T14.2.4.3">8.16 %</td></tr>
-</table>
+</table></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="A14.p2">
 <p class="ltx_p" id="A14.p2.1">The results in <a class="ltx_ref" href="#A14.T14" title="In Appendix N Autoformalization on Real-World Mathematical Reasonings ‣ Appendix G Case Visualization in Comparision with existing datasets ‣ Process-Driven Autoformalization in Lean 4"><span class="ltx_text ltx_ref_tag">Table</span> <span class="ltx_text ltx_ref_tag">14</span></a> demonstrate that despite fine-tuning with training sets provided by <span class="ltx_text ltx_font_smallcaps" id="A14.p2.1.1">FormL4</span>, the model’s performance on autoformalization tasks for GSM8K and MATH was still not satisfactory. To address this weakness, we employed Mistral (Full) to conduct the autoformalization task on training sets from GSM8K and MATH. For each example, we generated 10 samples with a temperature of 0.7.
@@ -3113,7 +3114,7 @@ We repeat the experiments 5 times and report the 95% confidence intervals with a
 <figure class="ltx_table" id="A16.T15">
 <figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 15: </span>Performance of LLMs on <span class="ltx_text ltx_font_smallcaps" id="A16.T15.3">FormL4</span> in terms of greedy and pass@k scores. We include open-source LLMs that claim integration of formal languages into their pretraining/finetuning. Reported results indicate the percentage of successfully compiled outputs over all the generated ones (%). </figcaption>
 <div class="ltx_inline-block ltx_align_center ltx_transformed_outer" id="A16.T15.4" style="width:397.5pt;height:86.7pt;vertical-align:-42.1pt;"><span class="ltx_transformed_inner" style="transform:translate(-193.0pt,42.1pt) scale(0.507312132443456,0.507312132443456) ;">
-<table class="ltx_tabular ltx_align_middle" id="A16.T15.4.1">
+<div class="tablewrap"><table class="ltx_tabular ltx_align_middle" id="A16.T15.4.1">
 <tr class="ltx_tr" id="A16.T15.4.1.1">
 <td class="ltx_td ltx_align_left ltx_border_tt" id="A16.T15.4.1.1.1" rowspan="2"><span class="ltx_text ltx_font_bold" id="A16.T15.4.1.1.1.1">Model</span></td>
 <td class="ltx_td ltx_align_center ltx_border_tt" colspan="3" id="A16.T15.4.1.1.2"><span class="ltx_text ltx_font_bold" id="A16.T15.4.1.1.2.1">Random Test</span></td>
@@ -3243,7 +3244,7 @@ We repeat the experiments 5 times and report the 95% confidence intervals with a
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A16.T15.4.1.14.8">0.33</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A16.T15.4.1.14.9">0.53</td>
 <td class="ltx_td ltx_align_center ltx_border_bb" id="A16.T15.4.1.14.10">1.96</td></tr>
-</table>
+</table></div>
 </span></div>
 </figure>
 <div class="ltx_para ltx_noindent" id="A16.SS3.p2">

@@ -50,6 +50,11 @@ final report. Follow shared report scaffolding in [REPORTING.md](../REPORTING.md
     `notes/intel-amx.html`, `notes/arm-sme.html`, `notes/trainium-arch.html`, if present.
   - Target-hardware list: AMD GPUs (incl. MI300X / MI455X), TPUs, Trainium, Intel GPUs, Xeon
     CPUs using AMX, Arm CPUs using SME, systolic arrays.
+- **[isa-sage](../isa-sage/)** — descriptive ISA reference atlas: master ISA component table,
+  per-instruction cheat sheets by family/version (CPU/GPU/ASIC, incl. QEMU system targets), and
+  cross-ISA equivalents. `aihw` remains canonical for the hardware mechanisms behind those ISAs
+  (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isa-sage cheat sheets link
+  here for the silicon-level treatment instead of restating it.
 - **[agentic-ecosystem](../agentic-ecosystem/)** — examples of deployments. Refer especially to:
   - **Part III. Physics and rack design**, especially Ch 10 power/memory/interconnect limits,
     Ch 11 rack architecture, Ch 12 memory tiers / HBM / CXL / KV cache / coherence, Ch 13
@@ -162,7 +167,10 @@ program, or improve AI hardware, not merely recite marketing specs.
      `agentic-ecosystem/` deployment segments.
 3. **Inventory AI hardware targets.** Cover at least:
    - NVIDIA GPUs (Hopper H100/H200, Blackwell B200/B300 / GB200, Blackwell Ultra, RTX /
-     Blackwell consumer where relevant, Vera Rubin planning; CUDA Tensor Cores, NVLink,
+     Blackwell consumer where relevant, Vera Rubin planning; Ampere consumer baseline:
+     RTX 3060 (GA106, CC 8.6 / sm_86, 28 SM / 3,584 CUDA cores, 112 3rd-gen tensor cores,
+     12 GB GDDR6 192-bit / 360 GB/s launch SKU `check`, later 8 GB 128-bit variant `check`);
+     CUDA Tensor Cores, NVLink,
      NVSwitch, ConnectX / BlueField, HBM3e / HBM3E / HBM4 where documented).
    - AMD Instinct (MI300X, MI325X, MI350X / MI355X, MI400 / MI450X planning where documented;
      CDNA3, CDNA4, CDNA5; XCD / AID chiplets; Infinity Fabric; HBM; Pensando AI NICs; ROCm
@@ -3246,7 +3254,11 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   instruction encodings.
 - **AMD RDNA / CDNA / GCN ISA docs**; Radeon vs. Instinct distinctions; `gfx942`, `gfx950`,
   `gfx1200`, `gfx1201`, `gfx90a`, `gfx908`, `gfx1030`, `gfx1100` target names; verify target
-  names against ROCm.
+  names against ROCm. `gfx1103` specifically = RDNA 3 Phoenix/Hawk Point iGPU (Radeon
+  780M/760M/740M; 12/8/4 CU per the AMD ROCm GPU specifications table,
+  <https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html>, which lists gfx1103 under
+  RDNA3); historically run via `HSA_OVERRIDE_GFX_VERSION` mapping to gfx1102, with official
+  ROCm support reported from ROCm 7.13 TP `check` against the current support matrix.
 - **AMD GPU ISA manuals as Markdown** community conversions only as secondary references;
   prefer AMD PDFs.
 

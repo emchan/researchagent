@@ -18,6 +18,7 @@ pre{background:#0b1020;color:#e6e6e6;padding:12px;overflow-x:auto;border-radius:
 blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;font-style:italic}
 .back{font-size:13px;margin-top:30px}
 </style>
+<style>body{overflow-wrap:anywhere}pre,pre code{overflow-wrap:normal}img{max-width:100%;height:auto}svg.ltx_picture{max-width:100%;height:auto}.ltx_inline-block{max-width:100%;overflow-x:auto}.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}figure.ltx_minipage{max-width:100%;margin-left:0}.ltx_listing{max-width:100%;overflow-x:auto}</style>
 </head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
@@ -61,7 +62,7 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 </ul>
 
 <h2>Key results &amp; numbers</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>Claim / metric</th><th>Value (as stated in README)</th></tr>
 <tr><td>VED coverage (research snapshot, fixed set of 327 commands)</td><td>243 proved (real IP 168/220; regression circuits 75/107); large arithmetic circuits (e.g., some elliptic-curve point ops), memories in sub-modules, deeper hierarchies mostly refused</td></tr>
 <tr><td>XiangShan round-trip campaign</td><td>99.95% parse→IR→re-emit coverage on MinimalConfig and full Kunminghu DefaultConfig; three-way co-simulation (iverilog golden vs re-emitted RTL vs CSim JIT) clean on every runnable leaf module; CI gate; 2,048 firtool-generated files</td></tr>
@@ -69,7 +70,7 @@ blockquote{border-left:3px solid #ddd;margin:10px 0;padding:2px 14px;color:#555;
 <tr><td>RV32IMA SoC</td><td>boots Linux 6.6.0 on the JIT; Lean theorems about its model; co-sim tests; Verilator flow builds and runs firmware</td></tr>
 <tr><td>Networking stack</td><td>UART→SLIP→IPv4→TCP→HTTP round trip on Tang Nano 50K; <code>lake exe usb-webserver-jit-test</code> completes a GET in seconds</td></tr>
 <tr><td>Compile monitoring</td><td>CI budgets whole-corpus compile time (an O(N²) blowup once caused a 37× slowdown) and gates IR-complexity vs baselines, alongside yosys formal equivalence</td></tr>
-</table>
+</table></div>
 <p><b>IP catalog (selected):</b> BitNet b1.58 (ternary-weight LLM inference accelerator, Lean proofs about its pure spec); YOLOv8n-WorldV2 (golden-value validation); RV32IMA SoC; SV→Sparkle transpiler; control suite (PID, LQR, IIR biquads, Kalman/H∞ with Lean certificates over ℝ transported to fixed-point, Mathlib sidecar); buses (AXI4-Lite/AXI4, PCIe TLP, CAN/CAN-FD, LIN/I²C/SPI, SBUS/CRSF, MIL-STD-1553B); crypto (AES-GCM, SHA-2/Keccak, Ed25519/X25519, P-256/secp256k1, hardware signers, Ethereum wallet stack — byte-exact vs NIST/RFC vectors); TLS 1.3 client/server (interop vs OpenSSL fixtures); zero-knowledge (Merkle/polynomial commitment, mini-STARK verifier, Goldilocks field); H.264 baseline encoder/decoder; CDC infrastructure; Drone/Humanoid SoC status pages.</p>
 
 <h2>Relevance to tensor-kernel verification &amp; cross-hardware transfer</h2>

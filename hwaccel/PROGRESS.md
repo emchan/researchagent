@@ -291,3 +291,19 @@ Added emulation/testbed pointer (QEMU CXL device model: CXL 2.0+ hosts/switches/
 CFMW/HDM interleaving) after the UVM-vs-HMM comparison table: single-host functional
 emulation only (no coherency/fabric emulation), useful for driver/software bring-up of
 host-managed memory paths, not hardware coherence evidence. Canonical refs in aihw.
+
+## 2026-12-12T00:00:00Z — isa-sage back-link (additive)
+- Added an isa-sage entry to README.md "Shared scaffolding" (additive; no existing content
+  changed): hwaccel remains canonical for real kernel usage and dispatch evidence per backend;
+  isa-sage cheat sheets cite hwaccel snippets/kernels where a family is actually used, instead of
+  restating them.
+- Back-link: isa-sage report published at ../isa-sage/index.html (isa-sage-qwen4-35B-A3B-2026-12-12.html).
+
+## 2026-12-12 09:20 UTC — doubleagent-pass clarification: "9 doc panels" vs 11 docs HTML files
+- make_findings_html.py's stdout count "9 doc panels" is its embedded tab-panel list (kernels,
+  collectives, drivers, dispatch, academy, authors, dependencies, callgraph, snippets). The
+  docs/ folder additionally carries findings.html + infographic.html, which are mirror copies of
+  findings.md / infographic.md written by the same mirror loop and linked from the report but
+  embedded via separate mechanisms (findings table tab / infographic tab). Not a back-link or
+  duplication defect; consistency note only. (hwaccel/docs/software/*.html mirrors likewise
+  exist as 33 sibling mirrors.)
