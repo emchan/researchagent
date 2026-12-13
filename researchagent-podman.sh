@@ -31,7 +31,9 @@
 # columns where possible, else scrollable with frozen/floating header; verify [not-checked]
 # cells are intentional gaps, mentioned files (e.g. notes/*.html) are working relative links
 # at correct depth, every subpage shares the main page theme, and every subpage back-links
-# to the main report at its own depth; fix findings or record gaps).
+# to the main report at its own depth; scan tracked Markdown for Jekyll/Liquid breakers
+# (researchagent-check-liquid: balanced raw/endraw per file, no malformed tokens); fix
+# findings or record gaps).
 # Exit status: 0 on COMPLETE/BLOCKED, otherwise the last attempt's failure (1 if it exited
 # cleanly but never completed). The agent is also instructed never to push to GitHub or any
 # remote (or merge branches for publication): changes stay uncommitted in the working tree
@@ -354,8 +356,10 @@ RUN if [ -n "${PLAYWRIGHT_VERSION}" ]; then \
     fi \
  && python3 -m playwright install --with-deps chromium
 COPY researchagent-check-html /usr/local/bin/researchagent-check-html
-RUN chmod +x /usr/local/bin/researchagent-check-html \
+COPY researchagent-check-liquid /usr/local/bin/researchagent-check-liquid
+RUN chmod +x /usr/local/bin/researchagent-check-html /usr/local/bin/researchagent-check-liquid \
  && researchagent-check-html --help >/dev/null \
+ && researchagent-check-liquid --help >/dev/null \
  && python3 -c "from playwright.sync_api import sync_playwright; print('playwright import OK')"
 USER dev
 
@@ -478,6 +482,46 @@ with sync_playwright() as pw:
     browser.close()
 sys.exit(1 if failures else 0)
 CHECKER
+
+cat > "$CTX/researchagent-check-liquid" <<'LIQUID'
+#!/usr/bin/env python3
+"""Scan tracked Markdown for Jekyll/Liquid build breakers (GitHub Pages).
+
+Usage: researchagent-check-liquid [FILE...]   (default: git ls-files '*.md' in cwd)
+Fails per file on: malformed literal token {%%}; unbalanced raw/endraw tag counts;
+or Liquid sequences ({% or {{) outside a raw block. Exit 1 on any failure.
+"""
+import argparse, re, subprocess, sys
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Scan Markdown for Jekyll/Liquid build breakers.")
+parser.add_argument("files", nargs="*", help="files to scan (default: git ls-files '*.md')")
+args = parser.parse_args()
+files = args.files or subprocess.check_output(
+    ["git", "ls-files", "*.md"], text=True).splitlines()
+failures = 0
+for fp in files:
+    path = Path(fp)
+    if not path.exists():
+        continue
+    s = path.read_text(errors="ignore")
+    msgs = []
+    if "{%%}" in s:
+        msgs.append("malformed literal token {%%} (breaks the Jekyll build)")
+    opens = len(re.findall(r"{%\s*raw\s*%}", s))
+    closes = len(re.findall(r"{%\s*endraw\s*%}", s))
+    if opens != closes:
+        msgs.append(f"unbalanced raw/endraw ({opens} raw vs {closes} endraw)")
+    stripped = re.sub(r"{%\s*raw\s*%}.*?{%\s*endraw\s*%}", "", s, flags=re.S)
+    if "{%" in stripped or "{{" in stripped:
+        msgs.append("Liquid sequence outside a raw block")
+    if msgs:
+        failures += 1
+        print(f"FAIL {fp}: " + "; ".join(msgs))
+    else:
+        print(f"ok {fp}")
+sys.exit(1 if failures else 0)
+LIQUID
 
 BUILD_FLAGS=()
 if [ "$REBUILD" -eq 1 ]; then
@@ -616,9 +660,9 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   rc=0
   while :; do
     if [ "$attempt" -gt 1 ]; then
-      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     else
-      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     fi
     note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
     rc=0
