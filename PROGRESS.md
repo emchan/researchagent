@@ -2069,3 +2069,13 @@ Directive:
   hwaccel root back-link via generator + regenerate; template Anthropic watchlist row synced.
 - All changes left UNCOMMITTED in the working tree (no push, no merge, no commit).
 - Status: COMPLETE
+
+## Host note (reader themes/layouts queued) — Light/Dark/Auto + sidebar/tabs switchers
+
+- User request 2026-12-13: reports should offer multiple themes (dark/light) and layouts
+  (horizontal tabs, vertical sidebar, etc.). Encoded in REPORTING.md (Structure switcher
+  requirement + doubleagent checklist clause) and root README Crosscutting conventions.
+  Implementation (generator-level switchers with CSS-variable themes + persisted preference,
+  checker default-theme pairing preserved) queued for the disruptive run's next attempt /
+  end-of-wave relaunch, then per-subproject generators; podman prompt clause + checker
+  switcher gate to follow once the in-flight checker-gate edit lands (avoid file races).
