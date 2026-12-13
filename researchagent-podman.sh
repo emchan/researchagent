@@ -28,12 +28,13 @@
 # before COMPLETE. Before declaring COMPLETE the agent also runs an adversarial doubleagent
 # pass (spawned subagent: re-verify facts against primary sources, hunt staleness, challenge
 # duplication, confirm tidy camera-ready order incl. table cells wrapping >2 lines — widen
-# columns where possible, else scrollable with frozen/floating header; verify [not-checked]
+# columns where possible, else horizontally scrollable with headers frozen on page scroll (never vertically scrolling tables); verify [not-checked]
 # cells are intentional gaps, mentioned files (e.g. notes/*.html) are working relative links
 # at correct depth, every subpage shares the main page theme, and every subpage back-links
-# to the main report at its own depth; scan tracked Markdown for Jekyll/Liquid breakers
-# (researchagent-check-liquid: balanced raw/endraw per file, no malformed tokens); fix
-# findings or record gaps).
+# to the main report at its own depth (subproject mains: to the root index), with fixed-bar/sidebar
+# overlap hit-tested (bars shown); scan tracked Markdown for Jekyll/Liquid breakers
+# (researchagent-check-liquid: balanced raw/endraw per file, no malformed tokens); confirm rich mouseover payloads + de-overlapped shared-cell chart
+# items; fix findings or record gaps).
 # Exit status: 0 on COMPLETE/BLOCKED, otherwise the last attempt's failure (1 if it exited
 # cleanly but never completed). The agent is also instructed never to push to GitHub or any
 # remote (or merge branches for publication): changes stay uncommitted in the working tree
@@ -66,6 +67,8 @@
 #   ~/.config/opencode        -> /home/dev/.config/opencode
 #   ~/.local/share/opencode   -> /home/dev/.local/share/opencode
 #   ~/.cache/opencode         -> /home/dev/.cache/opencode
+#   (~/.config/opencode/service.json is masked with /dev/null in the container — ignored;
+#    only opencode.json / opencode.jsonc global config applies there.)
 #
 # Build caching: toolchain layers are cached by podman, so repeat runs do not reinstall them.
 # On podman >= 4.4 the apt .debs, npm cache and rustup downloads also live in BuildKit-style
@@ -388,10 +391,12 @@ cat > "$CTX/researchagent-check-html" <<'CHECKER'
 Usage: researchagent-check-html [--widths 375,1600] [--screenshot-dir DIR] FILE...
 Per file and viewport width: console/page errors, duplicate ids, unresolved in-page
 anchors, horizontal overflow with the worst offending elements, table cells wrapping
-more than 2 lines outside a scroll wrapper (failure) or inside one (warning), and broken
-local links. Exit 1 on any failure.
+more than 2 lines outside a scroll wrapper (failure) or inside one (warning), broken
+local links, a missing depth-correct ancestor-index back-link on below-root pages, and
+fixed detail/help bars occluded by sidebars or other chrome (hit-tested with bars shown).
+Exit 1 on any failure.
 """
-import argparse, re, sys
+import argparse, posixpath, re, sys
 from urllib.parse import unquote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -444,14 +449,51 @@ with sync_playwright() as pw:
               const fmt = o => o.tag + ' ' + o.lines + ' lines: ' + o.txt;
               const tallCells = cellInfo.filter(o => !o.wrapped).slice(0, 5).map(fmt);
               const tallWrapped = cellInfo.filter(o => o.wrapped).slice(0, 5).map(fmt);
+              const barSel = '[id*=detail i], [class*=detail i], [id*=help i], [class*=help i]';
+              document.querySelectorAll(barSel).forEach(el => { el.hidden = false;
+                if (getComputedStyle(el).display === 'none') el.style.display = 'block'; });
+              const overlaps = [];
+              document.querySelectorAll(barSel).forEach(el => {
+                const cs = getComputedStyle(el);
+                if (!['fixed', 'sticky'].includes(cs.position)) return;
+                const r = el.getBoundingClientRect();
+                if (!r.width || !r.height) return;
+                [0.05, 0.25, 0.5, 0.75, 0.95].forEach(fx => {
+                  const x = r.x + r.width * fx, y = r.y + r.height / 2;
+                  if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) return;
+                  const top = document.elementFromPoint(x, y);
+                  if (!top || el.contains(top) || top === el) return;
+                  if (top.getBoundingClientRect().width < 80) return;
+                  if (['input', 'select', 'textarea', 'button'].includes(top.tagName.toLowerCase())) return;
+                  overlaps.push((el.id || el.className) + ' occluded by ' +
+                                top.tagName.toLowerCase() + '#' + (top.id || ''));
+                });
+              });
+              const hrefs = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
               return {dupes: [...new Set(dupes)], badAnchors: [...new Set(badAnchors)],
-                      overflow, offenders, tallCells, tallWrapped};
+                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs};
             }""")
             msgs = []
             if res["dupes"]: msgs.append(f"duplicate ids: {res['dupes'][:5]}")
             if res["badAnchors"]: msgs.append(f"unresolved anchors: {res['badAnchors'][:5]}")
             if res["overflow"]: msgs.append(f"horizontal overflow (offenders: {res['offenders']})")
             if res["tallCells"]: msgs.append(f"table cells wrapping >2 lines outside a scroll wrapper (widen column or make scrollable with frozen header): {res['tallCells']}")
+            if res.get("overlaps"): msgs.append(f"fixed bar occluded by sidebar/chrome (overlap): {sorted(set(res['overlaps']))[:3]}")
+            given = Path(fp)
+            if given.is_absolute():
+                try: rel = given.relative_to(Path.cwd())
+                except ValueError: rel = None
+            else:
+                rel = given
+            if rel is not None and len(rel.parts) >= 2:
+                base = posixpath.dirname(str(rel)); backlink_ok = False
+                for href in res.get("hrefs", []):
+                    if href.startswith(("#", "http://", "https://", "//", "mailto:", "data:", "javascript:")): continue
+                    target = unquote(href.split("#")[0].split("?")[0])
+                    if not target: continue
+                    joined = posixpath.normpath(posixpath.join(base, target)) if base else posixpath.normpath(target)
+                    if posixpath.basename(joined) == "index.html" and not (rel.name == "index.html" and joined == str(rel)): backlink_ok = True; break
+                if not backlink_ok: msgs.append("missing back-link to an ancestor index.html (required at this depth)")
             if res.get("tallWrapped"): print(f"WARN {fp} @{w}px: table cells wrapping >2 lines inside scroll wrappers (widen columns where possible, otherwise keep scrollable with frozen/floating header): {res['tallWrapped']}")
             if args.screenshot_dir:
                 Path(args.screenshot_dir).mkdir(parents=True, exist_ok=True)
@@ -602,6 +644,14 @@ RUN_ARGS=(
   -e "COLORTERM=${COLORTERM:-truecolor}"
 )
 
+# Ignore the host's service.json in the container (host desktop/service registration must not
+# leak into container OpenCode; global config is opencode.json/opencode.jsonc only). Masking the
+# single file with /dev/null (read-only) hides it while the rest of ~/.config/opencode
+# (auth.json, opencode.json(c), plugins) mounts normally.
+if [ -f "$HOME/.config/opencode/service.json" ]; then
+  RUN_ARGS+=(-v "/dev/null:/home/dev/.config/opencode/service.json:ro")
+fi
+
 # --userns=keep-id maps your host UID/GID inside the container. It is unavailable to
 # rootful podman, and running as root would make /content files root-owned anyway.
 if [ "$(id -u)" -eq 0 ]; then
@@ -660,9 +710,9 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   rc=0
   while :; do
     if [ "$attempt" -gt 1 ]; then
-      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     else
-      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     fi
     note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
     rc=0
