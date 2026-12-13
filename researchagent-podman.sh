@@ -3,7 +3,7 @@
 #
 # Build a ready-to-use container for this repository and start OpenCode V2 in it.
 #
-#   ./researchagent-podman.sh              # build (cached) + mount $PWD at /content + open OpenCode
+#   ./researchagent-podman.sh              # build (cached) + mount the script's repo checkout at /content + open OpenCode
 #   ./researchagent-podman.sh --rebuild    # ignore the build cache and rebuild the image
 #   ./researchagent-podman.sh --build-only # build the image, do not start anything
 #   ./researchagent-podman.sh --shell      # open a bash shell in the container instead of OpenCode
@@ -11,7 +11,7 @@
 #   ./researchagent-podman.sh --directive "fix the failing tests"  # record + run a directive
 #
 # Directive mode: --directive TEXT (or --directive-file FILE, or RESEARCHAGENT_DIRECTIVE) is
-# appended to PROGRESS.md in $PWD (host) before launch, passed into the container, and run
+# appended to PROGRESS.md in the repo checkout (host) before launch, passed into the container, and run
 # non-interactively (`opencode run ...`). The directive is treated as a persistent goal, not
 # a one-shot prompt: the agent is instructed to pursue it to verified completion, working
 # through errors/ambiguity/partial progress autonomously and stopping early only for an
@@ -82,6 +82,18 @@
 
 set -euo pipefail
 
+# Repository root = this script's own directory (symlinks resolved), regardless of the
+# caller's cwd — the checkout mounted at /content must be this repo, never whatever
+# directory the script happened to be invoked from. Carried across the snapshot re-exec
+# below via the environment (in the snapshot, $0/BASH_SOURCE point at the temp copy).
+if [ -n "${_RA_REPO_DIR:-}" ]; then
+  REPO_DIR="$_RA_REPO_DIR"
+else
+  _RA_SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]:-$0}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]:-$0}")"
+  REPO_DIR="$(dirname -- "$_RA_SCRIPT_PATH")"
+  export _RA_REPO_DIR="$REPO_DIR"
+fi
+
 # bash reads a script incrementally. If this file is edited while a long build runs (or lives on
 # a mount that rewrites it), bash resumes at a stale byte offset and reports nonsense such as
 # "line 189: syntax error near unexpected token '|'". Execute a private snapshot instead.
@@ -120,7 +132,7 @@ Build a container with every dependency this repository needs and run OpenCode V
 
 Usage: researchagent-podman.sh [options] [-- opencode-args...]
 
-  (no option)     build (cached) and open OpenCode with $PWD mounted at /content
+  (no option)     build (cached) and open OpenCode with the repo checkout mounted at /content
   --rebuild       rebuild the image without the build cache
   --build-only    build the image and exit
   --shell         open /bin/bash in the container instead of OpenCode
@@ -230,7 +242,7 @@ if [ "$NIMO_ARG" -eq 1 ]; then NEED_NIMO=1; fi
 command -v podman >/dev/null 2>&1 || die \
   "podman not found. Install it first (https://podman.io/docs/installation)."
 
-[ -n "$PWD" ] || die "PWD is empty; run this from the repository root."
+[ -d "$REPO_DIR" ] && [ -f "$REPO_DIR/researchagent-podman.sh" ] || die "cannot resolve repository root (script dir: $REPO_DIR); run this script from its checkout."
 
 # RUN --mount=type=cache needs podman/buildah >= 4.4; fall back to plain layer caching.
 case "${RESEARCHAGENT_CACHE_MOUNTS:-auto}" in
@@ -712,9 +724,9 @@ fi
 # Directive mode: record the directive in PROGRESS.md on the host first (the file is
 # bind-mounted at /content/PROGRESS.md, so the container agent reads/writes the same file).
 record_directive() {
-  local progress="$PWD/PROGRESS.md" branch
+  local progress="$REPO_DIR/PROGRESS.md" branch
   [ ! -d "$progress" ] || die "PROGRESS.md is a directory; cannot record directive"
-    branch="$(git -C "$PWD" rev-parse --abbrev-ref HEAD 2>/dev/null || printf 'none')"
+    branch="$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || printf 'none')"
   if [ -f "$progress" ]; then
     RECORDED_AT_LINE="$(wc -l < "$progress" | tr -d ' ')"
   else
@@ -755,7 +767,7 @@ RUN_ARGS=(
   --rm -it
   --hostname researchagent
   --security-opt label=disable
-  -v "$PWD:/content"
+  -v "$REPO_DIR:/content"
   -w /content
   -v "$HOME/.config/opencode:/home/dev/.config/opencode"
   -v "$HOME/.local/share/opencode:/home/dev/.local/share/opencode"
@@ -826,7 +838,7 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   # "- Status: COMPLETE" / "- Status: BLOCKED" entry and, if absent, re-invokes with a
   # continuation prompt (fresh session, file-based state) up to DIRECTIVE_ATTEMPTS times.
   directive_status() {
-    tail -n "+$((RECORDED_AT_LINE + 1))" "$PWD/PROGRESS.md" 2>/dev/null \
+    tail -n "+$((RECORDED_AT_LINE + 1))" "$REPO_DIR/PROGRESS.md" 2>/dev/null \
       | grep -E '^- Status: (COMPLETE|BLOCKED)' | tail -n 1 | sed 's/^- Status: //;s/\r$//'
   }
   attempt=1
