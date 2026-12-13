@@ -107,6 +107,10 @@ a topic is already covered.
   repo/tree URLs — README readers should land on the published reports. The generated root
   `index.html` itself keeps relative `<slug>/` links (see above) so it works on Pages, GitHub,
   forks, and local serving alike.
+- **Reader themes/layouts:** reports offer selectable Light/Dark/Auto themes and
+  sidebar/tab navigation layouts, persisted and shared with subpages (single theme definition
+  via CSS variables; default theme is the checker baseline) —
+  [REPORTING.md](REPORTING.md#output-and-document-structure) is canonical.
 - **Rescan everything on updater runs:** when `researchagent-podman.sh` runs its directive
   (goal-mode) updater, rescan **all** subprojects and sections against their README task and
   deliverables — never assume a previously filled section is still current. Double-check that

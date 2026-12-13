@@ -18,7 +18,7 @@ CSS = """
 :root{--bg:#f6f8fa;--panel:#fff;--panel2:#e8eef5;--ink:#0f172a;--muted:#475569;--accent:#1f3b5c;
 --accent2:#2d6a4f;--bad:#b3261e;--line:#dbe3ec}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif;
-background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px;overflow-wrap:anywhere}
 a{color:var(--accent)}
 .backlink{margin:0 0 12px}.backlink a{font-weight:600}
 header{padding:22px 20px 4px;max-width:1100px;margin:0 auto}
