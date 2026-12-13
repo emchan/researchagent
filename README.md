@@ -128,7 +128,9 @@ a topic is already covered.
   carries a working back-link to its main report page at its own depth. The pass explicitly
   checks that every subproject main page back-links to the repository root index and that fixed
   sidebars/bars do not occlude infographic detail/help elements (Playwright hit-test at
-  narrow/wide widths with bars shown; `researchagent-check-html` fails both classes).
+  narrow/wide widths with bars shown; `researchagent-check-html` fails both classes). The
+  pass begins from the checker census (every figure/table/chart/bar enumerated per page) and
+  dispositions each enumerated item — sampling never passes an enumerable class.
   Findings are fixed or
   honestly recorded as gaps in PROGRESS.md; the producing agent does not
   grade its own work ([REPORTING.md](REPORTING.md#review-checklist) is canonical).

@@ -74,7 +74,7 @@ tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
    frozen/floating header. .scrollmax caps the wrapper height so the sticky thead
    actually floats; .freeze-first pins column 1 (sticky left, solid backgrounds
    matching row state) so row labels stay visible while scrolling horizontally. */
-.tablewrap.scrollmax{max-height:72vh;overflow:auto}
+.tablewrap.scrollmax{overflow-x:auto}
 .tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:#fff;z-index:1}
 .tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:#fbfdff}
 .tablewrap.freeze-first tbody tr:hover td:first-child{background:#fff3c4}

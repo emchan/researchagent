@@ -395,7 +395,10 @@ more than 2 lines outside a scroll wrapper (failure) or inside one (warning), br
 local links, a missing depth-correct ancestor-index back-link on below-root pages, and
 fixed detail/help bars occluded by sidebars or other chrome (hit-tested with bars shown),
 and overlapping circles in any SVG bubble plot or Chart.js bubble chart (continuous-axis
-scatter plots exempt). Exit 1 on any failure.
+scatter plots exempt), figures without captions, interactive figures without an N/A
+empty-state, missing hover payloads, and vertically-scrolling table wrappers. Prints a
+per-page census (svg/canvas/table/figure counts + theme variables) for reviewer diffing.
+Exit 1 on any failure.
 """
 import argparse, posixpath, re, sys
 from urllib.parse import unquote
@@ -498,9 +501,38 @@ with sync_playwright() as pw:
                   }
                 });
               }
+              const census = {svg: document.querySelectorAll('svg').length,
+                canvas: document.querySelectorAll('canvas').length,
+                tables: document.querySelectorAll('table').length,
+                figures: document.querySelectorAll('figure').length};
+              const figNoCap = [...document.querySelectorAll('figure')]
+                .filter(f => !f.querySelector('figcaption'))
+                .map(f => f.querySelector('svg')?.id || f.querySelector('canvas')?.id || 'figure');
+              const naMissing = [];
+              document.querySelectorAll('figure').forEach(f => {
+                if (!f.querySelector('button, input, select, [tabindex]')) return;
+                const hasNA = [...f.querySelectorAll('*')].some(e => ((e.textContent || '').trim().startsWith('N/A')));
+                if (!hasNA) naMissing.push(f.querySelector('svg')?.id || f.querySelector('canvas')?.id || 'figure');
+              });
+              const tablesV = [...document.querySelectorAll('.tablewrap')]
+                .filter(w => { const cs = getComputedStyle(w);
+                  return cs.maxHeight !== 'none' && ['auto', 'scroll'].includes(cs.overflowY); })
+                .map(w => w.className);
+              let hoverOk = true;
+              const hoverItem = document.querySelector('[data-detail-title], .ig-dot, .ig-focus');
+              if (hoverItem) {
+                hoverItem.dispatchEvent(new MouseEvent('mouseenter', {bubbles: true}));
+                hoverOk = [...document.querySelectorAll('[id*=detail i]')].some(el => {
+                  const r = el.getBoundingClientRect();
+                  return r.height > 0 && getComputedStyle(el).display !== 'none' && (el.textContent || '').trim().length > 40;
+                });
+              }
+              const rootStyle = getComputedStyle(document.documentElement);
+              const theme = {bg: rootStyle.getPropertyValue('--bg').trim(), fg: rootStyle.getPropertyValue('--fg').trim(),
+                font: getComputedStyle(document.body).fontFamily.slice(0, 40), size: getComputedStyle(document.body).fontSize};
               const hrefs = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
               return {dupes: [...new Set(dupes)], badAnchors: [...new Set(badAnchors)],
-                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs, bubbleOverlaps};
+                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs, bubbleOverlaps, census, figNoCap, naMissing, tablesV, hoverOk, theme};
             }""")
             msgs = []
             if res["dupes"]: msgs.append(f"duplicate ids: {res['dupes'][:5]}")
@@ -509,6 +541,10 @@ with sync_playwright() as pw:
             if res["tallCells"]: msgs.append(f"table cells wrapping >2 lines outside a scroll wrapper (widen column or make scrollable with frozen header): {res['tallCells']}")
             if res.get("overlaps"): msgs.append(f"fixed bar occluded by sidebar/chrome (overlap): {sorted(set(res['overlaps']))[:3]}")
             if res.get("bubbleOverlaps"): msgs.append(f"overlapping bubbles (jiggle/de-overlap deterministically): {sorted(set(res['bubbleOverlaps']))[:3]}")
+            if res.get("figNoCap"): msgs.append(f"figure(s) without figcaption: {sorted(set(res['figNoCap']))[:3]}")
+            if res.get("naMissing"): msgs.append(f"interactive figure(s) without N/A empty-state: {sorted(set(res['naMissing']))[:3]}")
+            if res.get("tablesV"): msgs.append(f"table wrapper scrolls vertically (max-height + overflow-y; horizontal-only + page-frozen headers required): {sorted(set(res['tablesV']))[:3]}")
+            if res.get("hoverOk") is False: msgs.append("hover payload missing: mouseenter on first interactive item did not populate any detail bar")
             given = Path(fp)
             if given.is_absolute():
                 try: rel = given.relative_to(Path.cwd())
@@ -549,6 +585,8 @@ with sync_playwright() as pw:
         if broken:
             failures += 1
             print(f"FAIL {fp}: broken local links: {sorted(set(broken))[:5]}")
+        c = res.get("census", {}); th = res.get("theme", {})
+        print(f"CENSUS {fp}: svg={c.get('svg')} canvas={c.get('canvas')} tables={c.get('tables')} figures={c.get('figures')} theme bg={th.get('bg')} fg={th.get('fg')} font={th.get('font')} size={th.get('size')}")
         if not errors:
             print(f"checked {fp}")
     browser.close()
@@ -743,9 +781,9 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   rc=0
   while :; do
     if [ "$attempt" -gt 1 ]; then
-      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; begin from the checker census (every figure/table/chart/bar enumerated per page) and disposition each enumerated item — sampling never passes an enumerable class; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     else
-      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; begin from the checker census (every figure/table/chart/bar enumerated per page) and disposition each enumerated item — sampling never passes an enumerable class; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     fi
     note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
     rc=0

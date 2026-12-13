@@ -135,7 +135,7 @@ tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
    frozen/floating header. .scrollmax caps the wrapper height so the sticky thead
    actually floats; .freeze-first pins column 1 (sticky left, solid backgrounds
    matching row state) so row labels stay visible while scrolling horizontally. */
-.tablewrap.scrollmax{max-height:72vh;overflow:auto}
+.tablewrap.scrollmax{overflow-x:auto}
 .tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:#fff;z-index:1}
 .tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:#fbfdff}
 .tablewrap.freeze-first tbody tr:hover td:first-child{background:#fff3c4}
@@ -357,7 +357,7 @@ def highlight(code, lang):
 #            lines at the table font, so content-heavy columns get proportional room;
 #   clamp  = [COL_FLOOR, COL_CAP] keeps totals sane; wide tables (min-width sum
 #            past the ~1192px content column, or >= WIDE_COLS columns) additionally
-#            get the .scrollmax .freeze-first wrapper: max-height scroll container,
+#            get the .scrollmax .freeze-first wrapper: horizontal-only scroll container,
 #            sticky floating thead (solid bg), frozen first column.
 COL_CW = 6.8            # px per character at the 13px table font (DejaVu-class metrics)
 COL_PAD = 20            # cell padding (5px*2 sides) + border slack
