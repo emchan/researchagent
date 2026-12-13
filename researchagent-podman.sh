@@ -20,7 +20,7 @@
 # the agent appends timestamped progress and ends with a '- Status: COMPLETE' or
 # '- Status: BLOCKED' entry. If an attempt ends without either marker (early stop or
 # transient failure), the host re-invokes with a continuation prompt — PROGRESS.md is the
-# agent's memory between attempts — up to --directive-attempts times (default 3). Each attempt
+# agent's memory between attempts — up to --directive-attempts times (default 5). Each attempt
 # also has a wall-clock timeout (--directive-timeout seconds, default 7200 = 2h, 0 disables):
 # a stuck attempt is stopped and the goal restarts on the next attempt. Updater
 # runs rescan all subprojects/sections against their README tasks (root README "Rescan
@@ -104,7 +104,7 @@ RUN_SHELL=0
 DIRECTIVE="${RESEARCHAGENT_DIRECTIVE:-}"
 DIRECTIVE_INTERACTIVE=0
 DIRECTIVE_TMP=""
-DIRECTIVE_ATTEMPTS="${RESEARCHAGENT_DIRECTIVE_ATTEMPTS:-3}"
+DIRECTIVE_ATTEMPTS="${RESEARCHAGENT_DIRECTIVE_ATTEMPTS:-5}"
 DIRECTIVE_TIMEOUT="${RESEARCHAGENT_DIRECTIVE_TIMEOUT:-7200}"
 DIRECTIVE_CONTAINER=""
 RECORDED_AT_LINE=0
@@ -129,7 +129,7 @@ Usage: researchagent-podman.sh [options] [-- opencode-args...]
   --directive-file F  same, but the directive text is read from file F
   --directive-interactive  with --directive: open the TUI instead of `opencode run`
                       (directive still recorded in PROGRESS.md; agent reads it there)
-  --directive-attempts N  goal-mode attempts before giving up (default: 3; 1 = run once)
+  --directive-attempts N  goal-mode attempts before giving up (default: 5; 1 = run once)
   --directive-timeout S  per-attempt wall-clock timeout in seconds (default: 7200;
                       0 disables). A timed-out (stuck) attempt is stopped and restarted
                       as the next goal attempt.
@@ -143,7 +143,7 @@ Environment:
   RESEARCHAGENT_PLAYWRIGHT_VERSION  pin a specific Playwright version (optional)
   RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
   RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
-  RESEARCHAGENT_DIRECTIVE_ATTEMPTS  goal-mode attempts (default: 3)
+  RESEARCHAGENT_DIRECTIVE_ATTEMPTS  goal-mode attempts (default: 5)
   RESEARCHAGENT_DIRECTIVE_TIMEOUT   per-attempt timeout seconds (default: 7200; 0 = none)
   RESEARCHAGENT_MODEL     preferred model (default: lmstudio-nimo/qwen/qwen4-35b-a3b;
                           an explicit --model wins; empty disables the preference)
