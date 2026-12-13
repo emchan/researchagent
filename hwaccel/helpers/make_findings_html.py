@@ -1459,6 +1459,7 @@ ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
 #swot{table-layout:fixed}#swot th:nth-child(1){width:150px}
 footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
 </style></head><body>
+<p class="backlink"><a href="../index.html">← Repository index</a></p>
 <header><h1>Non-CUDA Hardware Optimization — Interactive Findings</h1>
 <p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p></header>
 <nav id=tabs>

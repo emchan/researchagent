@@ -22,8 +22,9 @@ Transformations applied to the template (all idempotent w.r.t. the template):
   6. References: new rows for MOAT, arXiv:2508.21038v2, Plato's Key, Medium [secondary].
   7. All 6 sortable tables: isa-sage-convention colgroup per-column min-widths (no column
      squeezed to char-per-line wrapping); wide tables (>=8 cols or min-width sum >1000px —
-     the 11-column findings table) additionally get .scrollmax .freeze-first (max-height
-     scroll container, floating sticky thead, frozen first column).
+     the 11-column findings table) additionally get .scrollmax .freeze-first
+     (HORIZONTAL-ONLY scroll wrapper per host directive 2026-12-13 — no max-height,
+     no in-table vertical scroll; sticky thead with solid bg/z-index; frozen first column).
   8. Shared accessible detail bar + runtime JS injected before </body>.
 No external assets; all CSS/JS/data inline (self-contained requirement).
 """
@@ -32,7 +33,10 @@ import json, os, re, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # disruptive/
 HELPERS = os.path.join(BASE, "helpers")
 sys.path.insert(0, HELPERS)
-from findings_prose import PROSE, EXEC_SUMMARY, WINNERS_LOSERS_INTRO, SCENARIOS_INTRO, WATCHLIST_INTRO
+from findings_prose import (PROSE, EXEC_SUMMARY, WINNERS_LOSERS_INTRO, SCENARIOS_INTRO,
+                           WATCHLIST_INTRO, CONF_MEANINGS, ROHAN_EDITIONS)
+from venue_trends import (DEEP_VENUES, TREND_VENUES, FUNDING, TOPIC_CLUSTERS,
+                          TOPIC_BIBLIOGRAPHY)
 
 TEMPLATE = os.path.join(HELPERS, "report-template.html")
 OUT_INDEX = os.path.join(BASE, "index.html")
@@ -90,17 +94,23 @@ function showDetail(title, html){
   bar.classList.add('open');
 }
 function hideDetail(){ bar.hidden = true; bar.classList.remove('open'); }
-barClose.addEventListener('click', hideDetail);
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hideDetail(); });
+barClose.addEventListener('click', function(){ pinnedEl = null; hideDetail(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ pinnedEl = null; hideDetail(); } });
 
+/* hover shows the payload (mouseenter, no click required); click/Enter pins it;
+   mouseleave restores the pinned payload or dismisses; Escape/close dismiss (host
+   directive 2026-12-13: FIGURE MOUSEOVER ENRICHMENT). Click and keyboard-focus keep
+   parity — identical payload via bind(). */
+var pinnedEl = null, pinnedTitle = '', pinnedHtml = '';
 function bind(el, title, html){
   function act(){ showDetail(title, html); }
-  el.addEventListener('click', act);
-  el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
-  el.addEventListener('mouseenter', function(){ el.classList.add('hl'); });
-  el.addEventListener('mouseleave', function(){ el.classList.remove('hl'); });
-  el.addEventListener('focus', function(){ el.classList.add('hl'); });
-  el.addEventListener('blur', function(){ el.classList.remove('hl'); });
+  el.addEventListener('mouseenter', function(){ el.classList.add('hl'); act(); });
+  el.addEventListener('mouseleave', function(){ el.classList.remove('hl');
+    if(pinnedEl){ showDetail(pinnedTitle, pinnedHtml); } else { hideDetail(); } });
+  el.addEventListener('click', function(e){ e.stopPropagation(); pinnedEl = el; pinnedTitle = title; pinnedHtml = html; act(); });
+  el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pinnedEl = el; pinnedTitle = title; pinnedHtml = html; act(); } });
+  el.addEventListener('focus', function(){ el.classList.add('hl'); act(); });
+  el.addEventListener('blur', function(){ el.classList.remove('hl'); if(!pinnedEl){ hideDetail(); } });
 }
 
 /* ---- data (embedded; no external assets) ---- */
@@ -108,6 +118,38 @@ var FINDINGS = __FINDINGS_JSON__;
 var SOURCES = __SOURCES_JSON__;
 var FLOWS = __FLOWS_JSON__;
 var SIGNALS = __SIGNALS_JSON__;
+var PAYLOADS = __PAYLOADS_JSON__;
+
+/* ---- deterministic seeded de-overlap helpers (host directive 2026-12-13:
+   FIGURE 1 BUBBLE DE-OVERLAP). FNV-1a string hash -> mulberry32 PRNG, seeded by
+   finding id: stable across regenerations, no random drift. Layout-only jitter. ---- */
+function strSeed(s){ var h = 2166136261 >>> 0; s = String(s);
+  for(var i = 0; i < s.length; i++){ h = Math.imul(h ^ s.charCodeAt(i), 16777619); }
+  return h >>> 0; }
+function mulberry32(a){ return function(){ a = a + 0x6D2B79F5 | 0;
+  var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* collision-resolution pass: push overlapping circles apart within their cell box */
+function resolveCollisions(items, iters){
+  for(var it = 0; it < iters; it++){
+    var moved = false;
+    for(var i = 0; i < items.length; i++){
+      for(var j = i + 1; j < items.length; j++){
+        var a = items[i], b = items[j];
+        var dx = b.x - a.x, dy = b.y - a.y;
+        var d = Math.sqrt(dx * dx + dy * dy), min = a.r + b.r + 1.5;
+        if(d >= min) continue;
+        moved = true;
+        if(d < 1e-6){ dx = (i % 2 === 0 ? 1 : -1) * 0.5; dy = 0.5; d = Math.sqrt(dx * dx + dy * dy); }
+        var push = (min - d) / 2 / d;
+        a.x -= dx * push; a.y -= dy * push;
+        b.x += dx * push; b.y += dy * push;
+        a.clamp(); b.clamp();
+      }
+    }
+    if(!moved) break;
+  }
+}
 
 /* ---- generic tooltip-on-hover via detail bar (mouseenter shows, click pins) ---- */
 document.querySelectorAll('[data-detail-title]').forEach(function(el){
@@ -159,21 +201,64 @@ document.querySelectorAll('[data-detail-title]').forEach(function(el){
       svg.appendChild(sep);
     });
     var shown = 0;
+    var dots = [];
     FINDINGS.forEach(function(f){
       if(!confFilter.has(f.conf)) return;
       shown++;
       var imp = parseInt0(f.impact), dis = parseInt0(f.disruption);
-      var cx = xFor(f.tf), cy = yFor(imp);
       var r = 4 + (dis === null ? 0 : dis) * 1.9;
+      // deterministic de-overlap cell box (host directive 2026-12-13: jitter is
+      // layout only — x stays within the timeframe band, y within the impact row)
+      var bandW = W0 / tfs.length, bi = tfs.indexOf(f.tf);
+      var x0 = L + bi * bandW + r + 2, x1 = L + (bi + 1) * bandW - r - 2;
+      if(x1 < x0){ var mx = (x0 + x1) / 2; x0 = mx; x1 = mx; }
+      var yBase = (imp === null) ? T + H0 + 20 : yFor(imp);
+      var rowHalf = (H0 / 5.5) / 2 * 0.5;
+      var yMin = (imp === null) ? yBase : Math.max(T + r + 1, yBase - rowHalf);
+      var yMax = (imp === null) ? yBase : Math.min(T + H0 - r - 1, yBase + rowHalf);
+      var rnd = mulberry32(strSeed(f.id));
+      var it = { f: f, imp: imp, dis: dis, r: r };
+      it.x = (x0 + x1) / 2 + (rnd() - 0.5) * Math.max(0, x1 - x0);
+      it.y = yBase + (imp === null ? 0 : (rnd() - 0.5) * Math.max(0, yMax - yMin));
+      it.clamp = function(){
+        this.x = Math.min(Math.max(this.x, Math.min(x0, x1)), Math.max(x0, x1));
+        this.y = Math.min(Math.max(this.y, yMin), yMax);
+      };
+      it.clamp();
+      dots.push(it);
+    });
+    // collision-resolution pass within each (timeframe x impact) cell; deterministic
+    // (seeded initial offsets + fixed iteration order) so regenerations are stable
+    var cells = {};
+    dots.forEach(function(it){
+      var k = it.f.tf + '|' + (it.imp === null ? 'na' : it.imp);
+      (cells[k] = cells[k] || []).push(it);
+    });
+    Object.keys(cells).forEach(function(k){ resolveCollisions(cells[k], 60); });
+    dots.forEach(function(it){
+      var f = it.f, imp = it.imp, dis = it.dis, r = it.r;
+      var p = PAYLOADS[f.id] || {};
+      var confMeaning = p.confMeaning ? ' &mdash; ' + p.confMeaning : '';
+      var descP = p.desc ? '<p>' + p.desc + '</p>' : '';
+      var rationale = '<p><strong>Impact (' + (p.impact || '?') + '):</strong> ' + (p.impactWhy || '&mdash;') +
+        '<br><strong>Disruption (' + (p.disruption || '?') + '):</strong> ' + (p.disruptionWhy || '&mdash;') + '</p>';
+      var evLinks = (p.links || []).map(function(u){ return "<a href=\"" + u + "\">" + u + "</a>"; }).join(' &middot; ');
+      var evLine = (p.evidence ? '<p><strong>Evidence:</strong> ' + p.evidence + '</p>' : '') +
+                   (evLinks ? '<p><strong>Evidence links:</strong> ' + evLinks + '</p>' : '');
+      var rohanLinks = (p.rohan || []).map(function(rq){
+        return "<a href=\"" + rq.url + "\">Rohan Paul edition " + rq.date + "</a> &mdash; " + rq.topic + " [reported]";
+      }).join('<br>');
+      var changeP = p.change ? '<p><strong>What would change the assessment:</strong> ' + p.change.replace(/^What would change the assessment:\s*/i,'') + '</p>' : '';
       var c = document.createElementNS(ns,'circle');
-      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+      c.setAttribute('cx', it.x); c.setAttribute('cy', it.y); c.setAttribute('r', r);
       c.setAttribute('class','ig-dot ig-'+f.cc+' ig-focus');
       c.setAttribute('tabindex','0'); c.setAttribute('role','button');
       c.setAttribute('aria-label', 'Finding '+f.id+': '+f.finding+' — impact '+imp+', disruption '+dis+', confidence '+f.conf);
       bind(c, 'Finding '+f.id+' — '+f.finding.split('—')[0].trim(),
-           '<p><strong>Timeframe:</strong> '+f.tf+' &middot; <strong>Impact:</strong> '+f.impact+
-           ' &middot; <strong>Disruption:</strong> '+f.disruption+' &middot; <strong>Confidence:</strong> '+f.conf+'</p>'+
-           '<p>'+f.finding+'</p><p><strong>Evidence:</strong> '+f.evidence+'</p>');
+           '<p><strong>Timeframe:</strong> '+f.tf+' &middot; <strong>Impact:</strong> '+(p.impact||'')+' &middot; <strong>Disruption:</strong> '+(p.disruption||'')+' &middot; <strong>Confidence:</strong> '+f.conf+confMeaning+'</p>'+
+           descP+rationale+evLine+
+           (rohanLinks?'<p><strong>Rohan Paul editions (secondary/aggregator; reported until primary-checked):</strong><br>'+rohanLinks+'</p>':'')+
+           changeP);
       svg.appendChild(c);
     });
     // unknown-impact lane label
@@ -375,16 +460,18 @@ document.querySelectorAll('[data-detail-title]').forEach(function(el){
 fnd_json = json.dumps([
     dict(id=f['id'], tf=f['timeframe'], impact=f['impact'], disruption=f['disruption'],
          conf=f['confidence'].split('—')[0].strip().split('(')[0].strip().lower(),
+         cc=conf_class(f['confidence']),
          finding=f['finding'], evidence=f['evidence'])
     for f in F.values()], separators=(',', ':'))
 
 # ---- source map data (synced with disruptive/README.md Source watchlist, 2026-12-12)
 sources_json = json.dumps([
     dict(name='OpenAI', cat='Frontier lab', findings=6, pointers='github.com/openai; openai.com/news/; openai.com/index/browsecomp', status='reported via aggregators; model-lineup claims not primary-verified this pass', url='https://openai.com/news/'),
-    dict(name='Anthropic', cat='Frontier lab', findings=5, pointers='github.com/anthropics; anthropic.com/news', status='reported; "Fable" family attribution conflicts across aggregators — unverified', url='https://www.anthropic.com/news'),
+    dict(name='Anthropic', cat='Frontier lab', findings=5, pointers='anthropic.com/news + /research (221 articles) + /engineering (30 articles); github.com/anthropics', status='PRIMARY vendor source; all 3 surfaces enumerated 2026-12-13; IPO closing (2026-11-20, 1.127B shares @ $83.00) primary-verified; "Fable" family attribution conflicts across aggregators — unverified', url='https://www.anthropic.com/news'),
     dict(name='DeepSeek', cat='Frontier lab', findings=4, pointers='github.com/deepseek-ai; deepseek.com', status='reported; pricing claims secondary; no classic blog (api-docs news 404s)', url='https://www.deepseek.com/'),
     dict(name='Hazy Research (Stanford)', cat='Frontier lab', findings=2, pointers='hazyresearch.stanford.edu/ + /blog/', status='primary source (Plato\'s Key 2026-11-25); first tracked entry in watchlist', url='https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key'),
     dict(name='Rohan Paul', cat='Aggregator feed', findings=0, pointers='x.com/rohanpaul_ai; rohan-paul.com ("Rohan\'s Bytes")', status='secondary/aggregator — horizon-scan signal only; claims re-verified against primary sources before use', url='https://www.rohan-paul.com/'),
+    dict(name='Sebastian Raschka', cat='Expert secondary', findings=3, pointers='magazine.sebastianraschka.com ("Ahead of AI"); sebastianraschka.com; github.com/rasbt; X @rasbt (timeline login-walled)', status='expert secondary; 21 specific articles/notes enumerated 2026-12-13; claims `reported` until the underlying paper/vendor primary is checked', url='https://magazine.sebastianraschka.com/'),
     dict(name='Qwen / Alibaba', cat='Vendor', findings=3, pointers='github.com/QwenLM', status='reported; board tops verified via cekura aggregator', url='https://github.com/QwenLM'),
     dict(name='Google / DeepMind', cat='Vendor', findings=2, pointers='github.com/google-deepmind; TPU Ironwood docs', status='IEEE Micro paper arXiv 2606.15870 checked', url='https://github.com/google-deepmind'),
     dict(name='Meta', cat='Vendor', findings=2, pointers='github.com/facebookresearch; meta-llama; MTIA', status='reported; MTIA production detail unchecked', url='https://github.com/facebookresearch'),
@@ -461,11 +548,58 @@ signals_json = json.dumps(dict(
            dict(sig='Queue reform / 800 VDC', finding='27', type='falsify')],
 ), separators=(',', ':'))
 
+# ---- per-finding mouseover payload (host directive 2026-12-13: FIGURE MOUSEOVER
+#      ENRICHMENT). Keys are bare ids ("1".."28") to match fnd_json's f['id'].
+def _split_score(cell):
+    m = re.match(r'\s*(\d+)\s*(?:—|-|–)\s*(.*)', cell or '', re.S)
+    if m:
+        return m.group(1), m.group(2).strip()
+    return (cell or '').strip(), ''
+
+def _first_sentences(text, n):
+    parts = [p for p in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])', (text or '').strip()) if p.strip()]
+    return ' '.join(parts[:n]).strip()
+
+def _extract_links(*texts):
+    urls = []
+    for t in texts:
+        if not t:
+            continue
+        for u in re.findall(r'https?://[^\s<>"\')\]]+', t):
+            u = u.rstrip('.,;:')
+            if u not in urls:
+                urls.append(u)
+        for m in re.findall(r'arXiv[:\s]+(\d{4}\.\d{4,5})', t):
+            u = f'https://arxiv.org/abs/{m}'
+            if u not in urls:
+                urls.append(u)
+    return urls
+
+PAYLOADS = {}
+for fid, f in F.items():
+    imp_score, imp_why = _split_score(f['impact'])
+    dis_score, dis_why = _split_score(f['disruption'])
+    conf_raw = (f['confidence'] or '').split('—')[0].split('(')[0].strip().lower()
+    conf_meaning = next((v for k, v in CONF_MEANINGS.items() if conf_raw.startswith(k)), '')
+    prose = PROSE.get(fid, ['', '', ''])
+    desc = _first_sentences(prose[0] if prose else '', 2)
+    change = prose[2] if len(prose) > 2 else ''
+    links = _extract_links(f['evidence'], *(prose or []))
+    rohan = [dict(date=d, url=f'https://www.rohan-paul.com/p/{slug}', topic=t)
+             for (d, slug, t) in ROHAN_EDITIONS.get(fid, [])]
+    PAYLOADS[str(int(fid[1:]))] = dict(
+        id=f['id'], finding=f['finding'], tf=f['timeframe'],
+        impact=imp_score, impactWhy=imp_why, disruption=dis_score, disruptionWhy=dis_why,
+        confidence=f['confidence'], confMeaning=conf_meaning, desc=desc, change=change,
+        evidence=f['evidence'], links=links, rohan=rohan)
+payloads_json = json.dumps(PAYLOADS, separators=(',', ':'))
+
 runtime = (RUNTIME
            .replace('__FINDINGS_JSON__', fnd_json)
            .replace('__SOURCES_JSON__', sources_json)
            .replace('__FLOWS_JSON__', flows_json)
            .replace('__SIGNALS_JSON__', signals_json)
+           .replace('__PAYLOADS_JSON__', payloads_json)
            .replace('__TF_ORDER_JSON__', json.dumps(TF_ORDER)))
 
 # ---------------------------------------------------------------- CSS + detail bar + figures
@@ -476,6 +610,7 @@ EXTRA_CSS = r'''
   border-top: 2px solid var(--accent, #2563eb); box-shadow: 0 -4px 16px rgba(0,0,0,.18);
   max-height: 38vh; overflow: auto; padding: .6rem .9rem; font-size: .92rem; }
 #ig-detail-bar[hidden] { display: none; }
+@media(min-width:1240px){#ig-detail-bar{left:320px}}
 #ig-detail-bar h3 { margin: 0 1.6rem 0 0; font-size: 1rem; display: inline; }
 #ig-detail-bar-close { position: absolute; top: .35rem; right: .5rem; }
 #ig-detail-bar-body p { margin: .3rem 0; }
@@ -525,12 +660,21 @@ rect.ig-node-find { fill: #f6f8fa; stroke: #57606a; }
 .finding-prose h4 { margin: .2rem 0 .3rem; font-size: .98rem; }
 .finding-prose p { margin: .3rem 0; font-size: .93rem; }
 .finding-prose .fp-meta { font-size: .8rem; color: var(--muted, #57606a); }
-/* wide-table treatment (isa-sage convention, host directive 2026-12-12): the
-   generator injects per-column <colgroup> min-widths so no column is squeezed
-   into char-per-line wrapping; wide tables additionally get .scrollmax
-   (max-height scroll container so the sticky thead actually floats) and
-   .freeze-first (column 1 pinned sticky-left with solid backgrounds). */
-.tablewrap.scrollmax{max-height:72vh;overflow:auto}
+/* wide-table treatment (host directive 2026-12-13, supersedes 2026-12-12):
+   the generator injects per-column <colgroup> min-widths so no column is
+   squeezed into char-per-line wrapping; wide tables additionally get .scrollmax
+   (HORIZONTAL-ONLY scroll: overflow-x:auto, no max-height, no overflow-y —
+   tables never scroll vertically inside the wrapper) and .freeze-first
+   (column 1 pinned sticky-left with solid backgrounds). Header rows freeze on
+   page scroll via thead th sticky (solid bg + z-index below). Note per CSS
+   overflow spec: overflow-x:auto computes overflow-y to auto, making the
+   wrapper a scroll container; the sticky thead is therefore tied to the
+   wrapper's scrollport (horizontal scroll keeps headers visible while
+   reading across; page-scroll freezing is bounded by the wrapper box). */
+.tablewrap{overflow-x:auto;max-width:100%}
+.tablewrap.scrollmax{overflow-x:auto}
+.tablewrap thead th{position:sticky;top:0;background:var(--panel2,#f6f8fa);z-index:2}
+.tablewrap.scrollmax thead th{background:var(--panel2,#f6f8fa)}
 .tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:var(--panel,#fff);z-index:1}
 .tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:color-mix(in srgb,var(--panel2,#f6f8fa) 45%,var(--panel,#fff))}
 .tablewrap.freeze-first tbody tr:hover td:first-child{background:color-mix(in srgb,var(--panel2,#f6f8fa) 70%,var(--panel,#fff))}
@@ -572,7 +716,10 @@ horizon_controls = ('<div class="ig-filters" role="group" aria-label="Confidence
 horizon_fig = figure('Findings by timeframe / Figure 1 — horizon plot: x = the seven mandated timeframe '
                      'categories relative to the 2026-12-08 snapshot (categorical horizons, not dates); '
                      'y = likely impact 1–5; bubble size = industry disruption 1–5; colour = confidence tag '
-                     '(green verified, blue reported, amber mixed, red guess, grey unknown). Hover, click or '
+                     '(green verified, blue reported, amber mixed, red guess, grey unknown). Bubble positions '
+                     'within each (timeframe &times; impact) cell are deterministically de-overlapped (seeded by '
+                     'finding id, stable across regenerations); the jitter is layout-only — the x-band (timeframe) '
+                     'and y-row (impact) encodings are unchanged. Hover, click or '
                      'focus any bubble for the shared detail bar; Escape closes it. Filter chips hide/show '
                      'confidence classes; an empty combination shows an explicit N/A notice.',
                      horizon_controls, horizon_svg, 'horizon-na', 'horizon-count')
@@ -619,6 +766,50 @@ m = re.search(r'(<section id="executive-summary">\s*<h2>Executive summary</h2>\s
 assert m, "exec summary anchor not found"
 h = h[:m.start(2)] + '\n'.join(f'<p>{p}</p>' for p in EXEC_SUMMARY) + '\n' + h[m.start(3):]
 
+# 1b. executive-summary Table 1 breakout (host directive 2026-12-13):
+#     one row per high-impact finding (Likely impact 4-5), ordered by
+#     timeframe then impact; compact timeframe-counts line stays visible
+#     above the table. Description reuses findings_prose (no invented facts).
+def _sentences(text, n):
+    parts = [p for p in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])', text.strip()) if p.strip()]
+    return ' '.join(parts[:n]).strip()
+
+def _score(s):
+    mm = re.match(r'\s*(\d+)', s or '')
+    return int(mm.group(1)) if mm else None
+
+tf_counts = {tf: 0 for tf in TF_ORDER}
+for _f in F.values():
+    tf_counts[_f['timeframe']] = tf_counts.get(_f['timeframe'], 0) + 1
+_counts_line = ' · '.join(f'{tf} {tf_counts[tf]}' for tf in TF_ORDER)
+hi = [(TF_ORDER.index(f['timeframe']), -(_score(f['impact']) or 0), fid)
+      for fid, f in F.items() if (_score(f['impact']) or 0) >= 4]
+hi.sort()
+assert hi, "no high-impact findings found for Table 1 breakout"
+_t1_rows = []
+for _i, _fid in ((a, c) for a, b, c in hi):
+    f = F[_fid]
+    _title = f['finding'].split('—')[0].strip()
+    _why = _sentences(PROSE[_fid][1].replace('Why it matters: ', '', 1), 1)
+    _desc = _sentences(PROSE[_fid][0], 2) + ' ' + _why
+    _t1_rows.append(
+        f'<tr><td><a href="#{_fid}">{_fid} — {esc(_title)}</a></td>'
+        f'<td>{esc(f["timeframe"])}</td><td>{_score(f["impact"])}</td>'
+        f'<td>{_score(f["disruption"])}</td><td>{esc(f["confidence"])}</td>'
+        f'<td>{_desc}</td></tr>')
+_t1 = (f'<p>Findings by timeframe (counts): {_counts_line}. High-impact rows below are '
+       f'defined as Likely impact 4–5 ({len(hi)} of {len(F)} findings), ordered by timeframe then impact.</p>\n'
+       '<p class="figure-label">Executive summary / Table 1 — high-impact findings (Likely impact 4–5) by timeframe</p>\n'
+       '<div class="tablewrap"><table class="sortable"><colgroup>'
+       '<col style="min-width:180px"><col style="min-width:110px"><col style="min-width:56px">'
+       '<col style="min-width:70px"><col style="min-width:90px"><col style="min-width:320px">'
+       '</colgroup>\n<thead><tr><th>Finding</th><th>Timeframe</th><th>Impact</th>'
+       '<th>Disruption</th><th>Confidence</th><th>Description</th></tr></thead>\n<tbody>\n'
+       + '\n'.join(_t1_rows) + '\n</tbody>\n</table></div>\n')
+_t1m = re.search(r'<p class="figure-label">Executive summary / Table 1[^<]*</p>\s*<div class="tablewrap"><table class="sortable">.*?</table></div>', h, re.S)
+assert _t1m, "exec Table 1 block not found"
+h = h[:_t1m.start()] + _t1 + h[_t1m.end():]
+
 # 2. move impact-chart section to immediately after executive-summary section
 cm = re.search(r'\s*<section id="impact-chart">[\s\S]*?</section>', h)
 assert cm, "impact-chart section not found"
@@ -634,6 +825,7 @@ assert wm, "watchlist anchor not found"
 h = h[:wm.end(1)] + f'<p>{WATCHLIST_INTRO[0]}</p>\n{sourcemap_fig}\n' + h[wm.end(1):]
 new_watch_rows = '''<tr><td>Hazy Research (Stanford) <em>(follow added 2026-12-12)</em></td><td>hazyresearch.stanford.edu/ + /blog/</td><td>primary source followed at source</td><td>representation-alignment primary research (Plato's Key 2026-11-25); first tracked entry</td></tr>
 <tr><td>Rohan Paul <em>(secondary/aggregator feed; added 2026-12-12)</em></td><td>x.com/rohanpaul_ai; rohan-paul.com ("Rohan's Bytes")</td><td>reported at best</td><td>horizon-scan signal only; claims re-verified against primary sources before use; never sole evidence</td></tr>
+<tr><td>Sebastian Raschka <em>(expert secondary; added 2026-12-13)</em></td><td>magazine.sebastianraschka.com ("Ahead of AI"); sebastianraschka.com; github.com/rasbt; X @rasbt (timeline login-walled)</td><td>expert secondary — reported until primary-checked</td><td>21 specific articles/notes enumerated (disruptive/PROGRESS.md); architecture-tour signal (Gemma 4 KV sharing, DeepSeek V4 mHC/CSA-HCA, RoPE lineage) used with underlying papers cited as primaries</td></tr>
 <tr><td>Embedding-retrieval limits <em>(topic watch; added 2026-12-12)</em></td><td>arXiv:2508.21038v2 (Weller et al., ICLR'26)</td><td>reported (primary PDF linked in llm/)</td><td>theoretical ceiling on single-vector retrieval; canonical home llm/</td></tr>'''
 tm = re.search(r'(<section id="source-watchlist">[\s\S]*?<tbody>)([\s\S]*?)(</tbody>)', h)
 assert tm, "watchlist tbody not found"
@@ -681,13 +873,14 @@ rm = re.search(r'(<section id="references">[\s\S]*?<tbody>)([\s\S]*?)(</tbody>)'
 assert rm, "references tbody not found"
 h = h[:rm.end(2)] + '\n' + new_ref_rows + h[rm.end(2):]
 
-# 6b. table column sizing (isa-sage convention, host directive 2026-12-12):
-#     every sortable table gets a <colgroup> whose per-column min-width is derived
-#     from its own header + cell content, so no column is squeezed into
-#     char-per-line wrapping at narrow viewports; wide tables (>= WIDE_COLS
-#     columns or min-width sum > WIDE_SUM) additionally get the
-#     .scrollmax .freeze-first wrapper (max-height scroll container, floating
-#     sticky thead, frozen first column).
+# 6b. table column sizing (isa-sage convention, host directive 2026-12-12;
+#     scroll rule superseded 2026-12-13): every sortable table gets a
+#     <colgroup> whose per-column min-width is derived from its own header +
+#     cell content, so no column is squeezed into char-per-line wrapping at
+#     narrow viewports; wide tables (>= WIDE_COLS columns or min-width sum >
+#     WIDE_SUM) additionally get the .scrollmax .freeze-first wrapper
+#     (HORIZONTAL-ONLY scroll: overflow-x:auto, no max-height/overflow-y;
+#     sticky thead solid bg + z-index; frozen first column).
 import html as _htmlmod
 
 COL_CW = 7.0            # px per character at the .85rem (13.6px) table font
@@ -729,6 +922,8 @@ def column_min_widths(header_cells, body_rows):
 
 def _size_table(m):
     open_tag, inner, close = m.group(1), m.group(2), m.group(3)
+    # strip any pre-existing colgroup so repeated passes are idempotent
+    inner = re.sub(r'^\s*<colgroup>.*?</colgroup>', '', inner, count=1, flags=re.S)
     thead_m = re.search(r'<thead><tr>(.*?)</tr></thead>', inner, re.S)
     assert thead_m, "table without thead row"
     head_cells = re.findall(r'<th[^>]*>(.*?)</th>', thead_m.group(1), re.S)
@@ -746,10 +941,135 @@ h, n_sized = re.subn(r'<div class="tablewrap">(<table class="sortable"[^>]*>)(.*
                       _size_table, h, flags=re.S)
 assert n_sized == 6, f"expected 6 sortable tables to size, got {n_sized}"
 
+# ---------------------------------------------------------------- venue trends (five-year watch) + per-topic bibliographies
+# (host directive 2026-12-13). Data lives in helpers/venue_trends.py; generator-driven so
+# the dated copy never diverges from index.html.
+ACCESSED = "2026-12-13"
+
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+def _venue_paper_table(v):
+    cols = [("<col style=\"min-width:280px\">"), ("<col style=\"min-width:210px\">"),
+            ("<col style=\"min-width:110px\">"), ("<col style=\"min-width:150px\">"),
+            ("<col style=\"min-width:330px\">"), ("<col style=\"min-width:150px\">"),
+            ("<col style=\"min-width:120px\">"), ("<col style=\"min-width:260px\">")]
+    rows = []
+    for p in v["papers"]:
+        links = " &middot; ".join(f'<a href="{u}">{_esc(lbl)}</a>' for lbl, u in p["links"])
+        fund = p.get("note", "")
+        rows.append(
+            "<tr><td>{t}</td><td>{a}</td><td>{vy}</td><td>{c}</td><td>{l}</td>"
+            "<td>{r}</td><td>{hf}</td><td>{n}</td></tr>".format(
+                t=_esc(p["title"]), a=_esc(p["authors"]), vy=_esc(p["vy"]),
+                c=_esc(p["crit"]), l=links, r=_esc(p["repo"]), hf=_esc(p["hf"]),
+                n=_esc(fund)))
+    return (
+        '<h3>{name} ({years}) — {tier}</h3>\n'
+        '<p class="figure-label">Selection criterion: {crit}</p>\n'
+        '<p>{syn}</p>\n'
+        '<div class="tablewrap"><table class="sortable"><colgroup>'
+        + "".join(cols) +
+        '</colgroup><thead><tr><th>Paper</th><th>Authors</th><th>Venue+year</th>'
+        '<th>Selection criterion</th><th>Proceedings / PDF links</th><th>GitHub / repo</th>'
+        '<th>Hugging Face</th><th>Notes / funding</th></tr></thead><tbody>'
+        + "".join(rows) + "</tbody></table></div>\n"
+    ).format(name=v["name"], years=", ".join(v["years"]), tier=v["tier"],
+             crit=_esc(v["criterion"]), syn=_esc(v["synthesis"]))
+
+def _funding_table():
+    cols = [("<col style=\"min-width:250px\">"), ("<col style=\"min-width:80px\">"),
+            ("<col style=\"min-width:280px\">"), ("<col style=\"min-width:200px\">"),
+            ("<col style=\"min-width:280px\">"), ("<col style=\"min-width:90px\">")]
+    rows = []
+    for f in FUNDING:
+        rows.append("<tr><td>{c}</td><td>{f}</td><td>{r}</td><td>{rd}</td>"
+                    "<td>{fo}</td><td>{tag}</td></tr>".format(
+                        c=_esc(f["company"]), f=_esc(f["founded"]),
+                        r=_esc(f["raised"]), rd=_esc(f["rounds"]),
+                        fo=_esc(f["founders"]), tag=_esc(f["tag"])))
+    return (
+        '<h3>Funding &amp; founder tracking (all amounts tag `reported` until primary filing checked)</h3>\n'
+        '<p>Public information only. Undisclosed amounts are recorded as undisclosed; no amounts are '
+        'estimated or summed across sources. `reported` = secondary reporting (venue programs, news, '
+        'company announcements as surfaced by search), not yet checked against a primary filing/announcement.</p>\n'
+        '<div class="tablewrap"><table class="sortable"><colgroup>' + "".join(cols) +
+        '</colgroup><thead><tr><th>Company / origin</th><th>Founded</th>'
+        '<th>Total raised (USD, as-of 2026-12-13)</th><th>Rounds</th>'
+        '<th>Founders (university/lab origin)</th><th>Status</th></tr></thead><tbody>'
+        + "".join(rows) + "</tbody></table></div>\n"
+    )
+
+def _topic_bib_table(key, label, desc):
+    entries = TOPIC_BIBLIOGRAPHY[key]
+    n = len(entries)
+    shortfall = "" if n >= 10 else (
+        '<p class="gap-note">HONEST SHORTFALL: {n} distinct sources (&lt;10). Search trail in '
+        'disruptive/PROGRESS.md.</p>'.format(n=n))
+    rows = []
+    for lbl, url, supports in entries:
+        rows.append("<tr><td>{l}</td><td><a href=\"{u}\">{u}</a></td><td>{s}</td>"
+                    "<td>{a}</td></tr>".format(l=_esc(lbl), u=url, s=_esc(supports),
+                                               a=ACCESSED))
+    return (
+        '<h3>{label} — {n} sources</h3>\n<p>{desc}</p>{sf}\n'
+        '<div class="tablewrap"><table class="sortable"><colgroup>'
+        '<col style="min-width:280px"><col style="min-width:330px">'
+        '<col style="min-width:330px"><col style="min-width:100px"></colgroup>'
+        '<thead><tr><th>Source</th><th>Link</th><th>What it supports</th><th>Accessed</th></tr></thead>'
+        '<tbody>' + "".join(rows) + "</tbody></table></div>\n"
+    ).format(label=_esc(label), n=n, desc=_esc(desc), sf=shortfall)
+
+venue_intro = (
+    "<p>Five-year venue-trend watch over the last editions available at the 2026-12-13 snapshot. "
+    "<strong>Tiers:</strong> DEEP-TRACK (NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips) target &ge;5 top "
+    "papers per venue-year; TREND-SCAN (ECCV, ICCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH / SIGGRAPH Asia) target "
+    "&ge;3. <strong>Selection criterion per venue-year:</strong> official best-paper/outstanding awards from the "
+    "venue's own announcement; where awards are sparse the shortfall and search trail are recorded in "
+    "disruptive/PROGRESS.md rather than padded. Hot Chips has no formal paper award (criterion = landmark "
+    "architecture disclosures. Award pages for ACL 2026, EMNLP 2024, 3DV 2026 and SIGGRAPH Asia 2025 were "
+    "fetched at the snapshot and their shortfalls closed; where an awards page is missing or sparse "
+    "(e.g. NAACL 2024, 3DV 2024, COLM 2024, MLSys 2024, SIGGRAPH Asia 2024) the per-venue criterion "
+    "string below records the honest shortfall and search trail. Every tracked paper also counts toward the "
+    "per-topic &ge;10-source bibliographies below (venue-trends topic).</p>"
+)
+venue_html = (
+    '<section id="venue-trends">\n<h2>Venue trends (five-year watch)</h2>\n' + venue_intro +
+    "<h3>Deep-track venues</h3>\n" +
+    "".join(_venue_paper_table(v) for v in DEEP_VENUES) +
+    "<h3>Trend-scan venues</h3>\n" +
+    "".join(_venue_paper_table(v) for v in TREND_VENUES) +
+    _funding_table() +
+    "</section>\n"
+)
+
+topic_intro = (
+    "<p>Per-topic bibliographies for the report's topic clusters, defined by grouping the 28 findings by "
+    "theme. Target &ge;10 distinct linked sources per topic (primary preferred: papers with links, repos, "
+    "venue proceedings, lab/vendor primaries); reputable secondary used only to fill gaps; the Rohan-Paul "
+    "aggregator feed counts once per topic per directive. Each entry records what it supports and the access "
+    "date. Shortfalls are recorded honestly rather than padded with trivia.</p>"
+)
+topic_html = (
+    '<section id="topic-bibliographies">\n<h2>Per-topic bibliographies</h2>\n' + topic_intro +
+    "".join(_topic_bib_table(k, lbl, desc) for k, lbl, desc in TOPIC_CLUSTERS) +
+    "</section>\n"
+)
+
+# splice both new sections in before the references section
+_ref = h.index('<section id="references">')
+h = h[:_ref] + venue_html + topic_html + h[_ref:]
+
+# re-run the column-sizing pass over the new sortable tables (count grows accordingly)
+h, n_sized2 = re.subn(r'<div class="tablewrap">(<table class="sortable"[^>]*>)(.*?)(</table>\s*</div>)',
+                      _size_table, h, flags=re.S)
+
 # 7. CSS + detail bar + runtime before </body>
 h = h.replace('</head>', EXTRA_CSS + '</head>', 1)
 h = h.replace('</body>', DETAIL_BAR + runtime + '</body>', 1)
 
+# main page back-link to the repository root index (visible, depth-correct from disruptive/)
+h = h.replace('<body>', '<body><p class="backlink"><a href="../index.html">← Repository index</a></p>', 1)
 open(OUT_INDEX, 'w').write(h)
 
 # dated copy = index + back-link paragraph (established convention)

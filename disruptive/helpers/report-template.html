@@ -61,9 +61,10 @@ nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--acc
 #sectionhits a{display:block;color:var(--ink);text-decoration:none;padding:.4em .7em;font-size:.85rem;border-bottom:1px solid var(--line)}
 #sectionhits a:hover,#sectionhits a:focus{background:var(--panel2);color:var(--accent)}
 #sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
-#ai-notice{position:fixed;right:12px;bottom:16px;z-index:1250;background:var(--warn);color:#20180a;font-weight:700;font-size:.76rem;border-radius:10px;padding:.5em .8em;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#ai-notice{position:fixed;right:12px;bottom:70px;z-index:1250;background:var(--warn);color:#20180a;font-weight:700;font-size:.76rem;border-radius:10px;padding:.5em .8em;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #detail-bar{position:fixed;top:0;left:0;right:0;z-index:1250;background:var(--panel2);border-bottom:1px solid var(--line);padding:.5em 14px;font-size:.85rem;min-height:2.2em;display:none}
 #detail-bar.visible{display:block}
+@media(min-width:1240px){#detail-bar{left:320px;right:348px}}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:.5em}
 footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);font-size:.85rem}
@@ -140,7 +141,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <thead><tr><th>Organization / source</th><th>Primary pointers</th><th>Check status</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>OpenAI</td><td>github.com/openai; openai.com/index/browsecomp; github.com/openai/mcpfs; github.com/openai/codex-security; github.com/openai/terraform-provider-openai</td><td><span class="tag t-reported">reported</span> via aggregators for model lineup (GPT-5.4/5.5/5.6 Luna, GPT-6 Astra, GPT-6.1 Sol)</td><td>per-model release dates not primary-verified this pass</td></tr>
-<tr><td>Anthropic</td><td>github.com/anthropics; defending-code-reference-harness; oss-scanner; formal-math</td><td><span class="tag t-reported">reported</span> (Claude Opus 4.5–5.5, Sonnet 5/5.5, Fable 5/5.1 lines via boards)</td><td>"Fable" family attribution conflicts across aggregators — unverified</td></tr>
+<tr><td>Anthropic</td><td>blogs: anthropic.com/news + /research (221 articles) + /engineering (30 articles); github.com/anthropics; defending-code-reference-harness; oss-scanner; formal-math</td><td><span class="tag t-verified">primary-verified</span> (IPO closing 2026-11-20 per company announcement; all 3 blog surfaces enumerated 2026-12-13; model lines via boards still reported)</td><td>"Fable" family attribution conflicts across aggregators — unverified; IPO timeline (S-1 10-26, priced 11-18, closed 11-20) supersedes the earlier WSJ-via-Rohan reported expectation</td></tr>
 <tr><td>DeepSeek</td><td>github.com/deepseek-ai</td><td><span class="tag t-reported">reported</span> (V4 / V4 Pro / V4.1 Flash; $0.15–0.30/Mtok off-peak via acquinox)</td><td>pricing claims secondary</td></tr>
 <tr><td>Qwen / Alibaba</td><td>github.com/QwenLM</td><td><span class="tag t-reported">reported</span> (Qwen3.5-397B-A17B tops τ² text pass^1 at 87.9% via cekura; Qwen3.7 Max; Qwen-4)</td><td>verify vs repo leaderboard</td></tr>
 <tr><td>Google / DeepMind</td><td>github.com/google-deepmind; TPU Ironwood docs; developers.googleblog.com</td><td><span class="tag t-reported">reported</span> (Ironwood: 192 GiB HBM, ~7.37 TB/s, 4×256×256 MXU BF16, pods to 9,216; Gemini 3.x/4 Argon/Neon/Pro)</td><td>IEEE Micro paper arXiv 2606.15870 checked</td></tr>

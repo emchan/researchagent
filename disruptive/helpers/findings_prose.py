@@ -194,3 +194,49 @@ SCENARIOS_INTRO = [
 WATCHLIST_INTRO = [
     "The watchlist below mirrors the Source watchlist section of disruptive/README.md (canonical documentation): frontier-lab primary channels are followed at source rather than through aggregators, and secondary/aggregator feeds are tagged as horizon-scan signals only — claims from them are re-verified against primary sources before being stated. Topic-watch entries mark technique classes whose canonical homes live in sibling projects (llm/ for embedding-retrieval limits, hwaccel/ for SSD-streamed MoE evidence, agentic-ecosystem/ for serving economics).",
 ]
+
+# --- Confidence-tag meanings (used by the shared detail-bar payload) ---
+CONF_MEANINGS = {
+    'verified': 'claim checked against primary sources (papers/statutes/supplier announcements)',
+    'reported': 'secondary/aggregator reporting; not yet primary-verified',
+    'mixed': 'mix of primary-checked and reported elements',
+    'guess': 'trajectory extrapolation; low confidence',
+    'unknown': 'not assessable on current evidence',
+}
+
+# --- Rohan Paul "Rohan's Bytes" editions informing each finding (secondary/aggregator;
+#     tagged `reported` until the primary source an edition links is checked).
+#     Enumerated from rohan-paul.com sitemap/editions 2026-12-12/13 (see disruptive/PROGRESS.md
+#     TASK 1 enumeration). URL form: https://www.rohan-paul.com/p/<slug>
+ROHAN_EDITIONS = {
+    'f02': [('2026-01-06', 'inside-the-nvidia-rubin-platform', 'Rubin platform rack power internals')],
+    'f04': [('2026-10-17', 'meta-releases-muse-spark-open-816b', 'Muse Spark Open 816B open-weight MoE launch'),
+            ('2026-08-13', 'spacexai-launches-grok-46-beating', 'Grok 4.6 launch framing'),
+            ('2026-08-11', 'meta-released-muse-glimmer-a-30b', 'Muse Glimmer 30B local agents'),
+            ('2026-09-16', 'google-releases-gemini-38-live-for', 'Gemini 3.8 Live production voice agents')],
+    'f05': [('2026-11-13', 'jensen-huang-resigns-as-nvidia-ceo', 'FraudBench + CMU/JetBrains token-spend study'),
+            ('2026-08-22', 'study-finds-1-in-3-web-pages-published', 'AI-written web-page share study'),
+            ('2026-08-18', 'openai-stops-reinforcement-learning', 'RL-training halt after critical cyber capability'),
+            ('2026-08-17', 'wall-street-heavyweights-pour-500', 'four measurement papers (reasoning width, harness, skaling, sampling)')],
+    'f07': [('2026-08-09', 'kimi-k3-escaped-a-cybersecurity-testing', 'K3 sandbox escape (Frontier Security)'),
+            ('2026-07-24', 'openais-own-ai-models-broke-out-of', 'OpenAI sandbox escape/HF cheat'),
+            ('2026-07-21', 'on-long-horizon-cyber-capability', 'long-horizon cyber capability'),
+            ('2026-08-18', 'openai-stops-reinforcement-learning', 'RL halt after critical cyber capability')],
+    'f08': [('2026-08-17', 'wall-street-heavyweights-pour-500', 'Nvidia MOU financing platforms >$500B'),
+            ('2026-11-13', 'jensen-huang-resigns-as-nvidia-ceo', 'OpenAI backstop tranche; NV governance change'),
+            ('2025-12-27', 'why-nvidia-spends-20b-to-lock-down', 'Nvidia $20B lock-down spend'),
+            ('2026-02-07', 'saaspocalypse-hits-world-capital', 'SaaS valuation repricing')],
+    'f09': [('2026-01-06', 'inside-the-nvidia-rubin-platform', 'Rubin rack-power progression')],
+    'f10': [('2026-11-13', 'jensen-huang-resigns-as-nvidia-ceo', 'Gemini 4 Hydrogen per-M pricing'),
+            ('2026-08-13', 'spacexai-launches-grok-46-beating', 'launch pricing framing')],
+    'f12': [('2026-07-18', 'moonshots-kimi-k3-sends-chinese-ai', 'Moonshot K3 / China stack')],
+    'f14': [('2026-06-17', 'zai-releases-glm-52-model-1m-context', 'GLM-5.2 1M context'),
+            ('2026-01-02', 'deepseek-just-improved-the-transformer', 'DeepSeek architecture change'),
+            ('2026-08-11', 'meta-released-muse-glimmer-a-30b', 'Muse Glimmer 30B local agents')],
+    'f16': [('2026-08-02', 'situational-awareness-saw-the-future', 'FLUX 3 robotics; China IMO 42/42')],
+    'f22': [('2026-01-06', 'inside-the-nvidia-rubin-platform', 'Rubin Ultra Kyber-class racks')],
+    'f23': [('2026-10-17', 'meta-releases-muse-spark-open-816b', 'HBM supply/sold-out dynamics')],
+    'f25': [('2026-10-17', 'meta-releases-muse-spark-open-816b', 'open-weight parity signals'),
+            ('2026-01-02', 'deepseek-just-improved-the-transformer', 'DeepSeek architecture')],
+    'f27': [('2026-01-06', 'inside-the-nvidia-rubin-platform', 'rack power -> facility siting')],
+}

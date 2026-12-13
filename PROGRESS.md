@@ -1214,3 +1214,858 @@ Directive:
   evening push). Those two tokens were paraphrased in place to the words "Liquid sequences";
   meaning unchanged, append-only history otherwise intact. The deliberate balanced raw/endraw
   demonstration pair at line ~318 is untouched; file balance re-verified 1:1 after the fix.
+
+## 2026-12-12 23:43 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+
+
+## Host note (during disruptive deepening restart) — executive-summary Table 1 breakout
+
+- Restarted the disruptive deepening run within minutes of launch to fold in one more
+  requirement before it completes: executive-summary Table 1 must break out each high-impact
+  finding (Likely impact 4-5) into its own row with a short description column, instead of
+  grouping items comma-separated per timeframe. Encoded in the relaunched run directive
+  (directive-disruptive-deepening.txt, exec-summary Table 1 breakout task). Prior attempt was
+  stopped by host SIGTERM at the user's direction; no work product was lost (run had just
+  started; image build had baked researchagent-check-liquid).
+
+## 2026-12-12 23:44 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+
+
+## Host note (disruptive deepening restart 2) — Figure 1 mouseover enrichment
+
+- Second restart of the deepening run within minutes (host SIGTERM, verified stopped) to fold
+  in: Figure 1 and all infographic items must show expanded info on mouseover (hover-triggered
+  shared detail bar: description, scores+rationale, confidence, evidence links incl. specific
+  Rohan Paul posts, what-would-change). Encoded in directive-disruptive-deepening.txt
+  (figure mouseover enrichment task) for the relaunched run.
+
+## Host note (disruptive deepening restart 2) — Figure 1 bubble jiggle
+
+- Folded into the same relaunched run before launch: Figure 1 bubbles must be deterministically
+  jiggled/de-overlapped within their timeframe band + impact row (seeded by finding id, stable
+  across regeneration; layout only, scores unchanged, stated in caption), with before/after
+  overlap counts reported. Encoded in directive-disruptive-deepening.txt.
+
+## 2026-12-12 23:45 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+
+
+## Host note (disruptive deepening restart 3) — jiggle ALL bubble charts
+
+- Generalized before relaunch: deterministic bubble de-overlapping applies to ALL bubble/scatter
+  charts repo-wide (audit every generated bubble/scatter chart, fix via generators, report
+  before/after overlap counts; zero-overlap charts recorded unchanged). REPORTING.md wording made
+  explicit ("In ALL bubble and scatter charts..."). Previous attempt stopped by host SIGTERM.
+
+## 2026-12-12 23:45 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+
+
+## Host note (disruptive deepening restart 4) — five-year venue trend watch
+
+- Relaunched with one more folded-in requirement before start: per-venue five-year trend watch
+  (deep-track NeurIPS/ICML/ICLR/CVPR/ACL/EMNLP/Hot Chips at >=5 top papers per year; trend-scan
+  ICCV/ECCV/NAACL/COLM/MLSys/3DV/SIGGRAPH at >=3; per-paper GitHub, framework adoption, and
+  Hugging Face presence recorded; per-venue trend synthesis in the report). Encoded permanently
+  in disruptive/README.md (Research venues) and in directive-disruptive-deepening.txt. Previous
+  attempt stopped by host SIGTERM within minutes; no work product lost.
+
+## 2026-12-12 23:47 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+
+
+## Host note (disruptive deepening restart 5) — funding/founder tracking + per-task depth
+
+- Folded in before relaunch: (1) track investment raised per tracked idea/paper — rounds,
+  amounts, who invested (lead/named), total to date — plus founders' backgrounds incl.
+  major-university PhD/postdoc origins, sourced, explicit no-spinout otherwise, undisclosed
+  never estimated; encoded in disruptive/README.md venue-trend watch. (2) Depth rule
+  generalized: every task (venue trends, deep-dives, funding tracking, integrations) must
+  rest on >=10 distinct sourced references or an honest shortfall record. Previous attempt
+  stopped by host SIGTERM within minutes; no work product lost.
+
+## 2026-12-12 23:48 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+> 
+> FUNDING + FOUNDER BACKGROUNDS (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - For each tracked venue paper/idea WITH a company or spinout behind it (and for disruptive finding-technologies where a specific company is central, in their prose): record spinout/company name + founded year (if sourced), TOTAL RAISED in USD as-of a stated date, rounds table (date, amount USD, round type, lead + named investors), and FOUNDERS (name, role, university + degree/lab/postdoc origin — flag major-university origins explicitly where applicable). Sources: Crunchbase/company announcements/SEC filings/reputable news, linked per claim; tag `reported` until primary (company filing/announcement) checked. No spinout found -> explicit "no commercial spinout found". Undisclosed amounts -> say undisclosed; NEVER estimate or sum guesses. Public information only.
+> - Add funding/founder fields to the venue-trend tables (generator-driven); extend finding prose only where sourced.
+> DEPTH RULE (all tasks): every task in this run (Rohan mining, per-topic bibliographies, venue trends, funding/founder tracking, table/figure fixes where evidence-based) must rest on >=10 distinct sourced references or record an honest shortfall + search trail in disruptive/PROGRESS.md. The doubleagent pass audits source counts PER TASK and PER TOPIC (report the table of counts), not just per report.
+
+
+## Host note (disruptive deepening restart 6) — sidebar/infographic-bar overlap fixed at source
+
+- Playwright probe (host) reproduced the reported overlap: at 1600px the fixed left outline
+  sidebar occluded the left 300px of the infographic detail bar when shown (hit-test at
+  bottom-left returns the sidebar), and the AI notice crowded the bottom bar at 375px.
+  Host fixed disruptive/helpers/make_disruptive_html.py + report-template.html (sidebar-offset
+  media rules at >=1240px; AI notice raised), regenerated, and re-probed clean (ig bar starts
+  x=320 at 1600px; 375px bottom-left hit is the ig bar). Relaunched deepening run must preserve
+  and re-verify this fix (task in directive-disruptive-deepening.txt). Previous attempt stopped
+  by host SIGTERM; no work product lost.
+
+## 2026-12-12 23:50 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+> 
+> FUNDING + FOUNDER BACKGROUNDS (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - For each tracked venue paper/idea WITH a company or spinout behind it (and for disruptive finding-technologies where a specific company is central, in their prose): record spinout/company name + founded year (if sourced), TOTAL RAISED in USD as-of a stated date, rounds table (date, amount USD, round type, lead + named investors), and FOUNDERS (name, role, university + degree/lab/postdoc origin — flag major-university origins explicitly where applicable). Sources: Crunchbase/company announcements/SEC filings/reputable news, linked per claim; tag `reported` until primary (company filing/announcement) checked. No spinout found -> explicit "no commercial spinout found". Undisclosed amounts -> say undisclosed; NEVER estimate or sum guesses. Public information only.
+> - Add funding/founder fields to the venue-trend tables (generator-driven); extend finding prose only where sourced.
+> DEPTH RULE (all tasks): every task in this run (Rohan mining, per-topic bibliographies, venue trends, funding/founder tracking, table/figure fixes where evidence-based) must rest on >=10 distinct sourced references or record an honest shortfall + search trail in disruptive/PROGRESS.md. The doubleagent pass audits source counts PER TASK and PER TOPIC (report the table of counts), not just per report.
+> 
+> SIDEBAR/INFOGRAPHIC-BAR OVERLAP (host-fixed before launch — PRESERVE + RE-VERIFY):
+> - Defect reproduced by host Playwright probe: at >=1240px the fixed left sidebar (nav#outline, 300px, z1100) occluded the left 300px of the infographic detail bar (#ig-detail-bar, z60, left:0) and sat under the top #detail-bar. Host fix already applied in generator sources: @media(min-width:1240px){#ig-detail-bar{left:320px}} (make_disruptive_html.py) + {#detail-bar{left:320px}} and #ai-notice bottom:70px (report-template.html); regenerated + probe-verified (ig bar x=320 @1600; @375 bottom-left hit is now the ig bar, not the AI notice).
+> - Your job: do NOT regress this when editing CSS for tables/figures. Re-verify with a Playwright hit-test probe (bars shown, elementFromPoint + rects at 375/1600) after your regeneration; screenshot one shown-bar state per width. Mobile drawer (.open overlay) behavior unchanged is acceptable.
+
+
+## 2026-12-13 (container agent) — run start: disruptive deepening
+
+- Read tail-150 PROGRESS.md per context-hygiene mandate. Directive confirmed: scoped re-run of disruptive section (Rohan mining, per-topic >=10 sources, table scroll fix, Table 1 breakout, figure mouseover + jiggle, venue trends, funding/founders, sidebar-overlap re-verify).
+- Plan: TASK 3 (table CSS) first as quick win, then web research (Rohan Paul + venue trends + funding), then generator edits (Table 1 breakout, mouseover, jiggle, venue section), regenerate, verify, doubleagent, close-out. Checkpoint after each cluster. No push/commit.
+
+## Host note (disruptive deepening restart 7) — doubleagent now catches backlink + overlap classes
+
+- Folded in before relaunch: root README doubleagent bullet + REPORTING checklist now explicitly
+  require (a) every subproject main page back-linking to the repository root index, and
+  (b) fixed bars/sidebars hit-tested for occlusion with detail bars shown. researchagent-check-html
+  gained two automated gates: missing depth-correct ancestor-index back-link on below-root pages
+  (strict ancestor for index pages), and fixed detail/help bar occlusion by sidebar/chrome
+  (form controls and <80px chrome exempt). Host-verified: disruptive passes both gates (root link
+  + bar offsets fixed at generator source and regenerated); negative fixtures fail as expected
+  (stripped backlink; left:0 overlap copy reports ig-detail-bar occluded by nav#outline).
+  Podman header + both goal prompts carry the clause; image rebuild on this run bakes the checker.
+  Host also fixed disruptive generator (visible Repository index link on main page) + REPORTING/README
+  root-backlink sentences. Previous attempt stopped by host SIGTERM; no work product lost.
+
+## 2026-12-12 23:52 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+> 
+> FUNDING + FOUNDER BACKGROUNDS (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - For each tracked venue paper/idea WITH a company or spinout behind it (and for disruptive finding-technologies where a specific company is central, in their prose): record spinout/company name + founded year (if sourced), TOTAL RAISED in USD as-of a stated date, rounds table (date, amount USD, round type, lead + named investors), and FOUNDERS (name, role, university + degree/lab/postdoc origin — flag major-university origins explicitly where applicable). Sources: Crunchbase/company announcements/SEC filings/reputable news, linked per claim; tag `reported` until primary (company filing/announcement) checked. No spinout found -> explicit "no commercial spinout found". Undisclosed amounts -> say undisclosed; NEVER estimate or sum guesses. Public information only.
+> - Add funding/founder fields to the venue-trend tables (generator-driven); extend finding prose only where sourced.
+> DEPTH RULE (all tasks): every task in this run (Rohan mining, per-topic bibliographies, venue trends, funding/founder tracking, table/figure fixes where evidence-based) must rest on >=10 distinct sourced references or record an honest shortfall + search trail in disruptive/PROGRESS.md. The doubleagent pass audits source counts PER TASK and PER TOPIC (report the table of counts), not just per report.
+> 
+> SIDEBAR/INFOGRAPHIC-BAR OVERLAP (host-fixed before launch — PRESERVE + RE-VERIFY):
+> - Defect reproduced by host Playwright probe: at >=1240px the fixed left sidebar (nav#outline, 300px, z1100) occluded the left 300px of the infographic detail bar (#ig-detail-bar, z60, left:0) and sat under the top #detail-bar. Host fix already applied in generator sources: @media(min-width:1240px){#ig-detail-bar{left:320px}} (make_disruptive_html.py) + {#detail-bar{left:320px}} and #ai-notice bottom:70px (report-template.html); regenerated + probe-verified (ig bar x=320 @1600; @375 bottom-left hit is now the ig bar, not the AI notice).
+> - Your job: do NOT regress this when editing CSS for tables/figures. Re-verify with a Playwright hit-test probe (bars shown, elementFromPoint + rects at 375/1600) after your regeneration; screenshot one shown-bar state per width. Mobile drawer (.open overlay) behavior unchanged is acceptable.
+> 
+> ROOT BACKLINK ON MAIN PAGES (host-fixed for disruptive before launch — PRESERVE + GENERALIZE):
+> - Defect found by host audit: disruptive/index.html had NO back-link (generator only added one to the dated copy); 7 of 8 subproject main pages likewise lack a ../index.html link to the repository root index (isa-sage already has one; agentic chapter fragments aside). Host fix applied + regenerated for disruptive (visible "<- Repository index" paragraph after <body> in generator; verify it survives your edits).
+> - Your task: audit EVERY subproject main page (applications, disruptive, llm, aihw, hwaccel, tensorverify, isa-sage, agentic-ecosystem index.html) for a visible depth-correct ../index.html back-link; fix missing ones via their generators (or documented generator-emitted header snippet; never hand-edit generated HTML alone), regenerate, and re-audit parser-style: files without any back-link/index signal should be ONLY root index.html itself + documented exclusions (17 tensorverify/intermediate fragments, hwaccel/docs/.infographic/panel_b.html). Record per-page before/after in PROGRESS.md.
+> 
+> CHECKER GATES FOR BACKLINK + OVERLAP (host-encoded before launch — the updated checker now FAILs both classes):
+> - researchagent-check-html (rebuilt from researchagent-podman.sh on this run) fails any below-root page missing a depth-correct ancestor index.html back-link (index.html pages need a STRICT ancestor link, e.g. ../index.html at subproject depth; dated copies may link same-dir index.html), and fails any fixed/sticky detail/help bar occluded by sidebar/chrome under hit-testing with bars shown (small chrome <80px and form controls exempt). Host-verified: disruptive passes both; a left:0px-overlap negative copy fails with "ig-detail-bar occluded by nav#outline".
+> - Run the updated checker across ALL main pages + disruptive outputs and fix every flagged page via its generator (see ROOT BACKLINK task above). Preserve host fixes (disruptive root link, ig/detail bar 320px offsets at >=1240px, detail-bar right:348px clear of search, ai-notice bottom:70px).
+
+
+## 2026-12-13 00:16 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+> 
+> FUNDING + FOUNDER BACKGROUNDS (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - For each tracked venue paper/idea WITH a company or spinout behind it (and for disruptive finding-technologies where a specific company is central, in their prose): record spinout/company name + founded year (if sourced), TOTAL RAISED in USD as-of a stated date, rounds table (date, amount USD, round type, lead + named investors), and FOUNDERS (name, role, university + degree/lab/postdoc origin — flag major-university origins explicitly where applicable). Sources: Crunchbase/company announcements/SEC filings/reputable news, linked per claim; tag `reported` until primary (company filing/announcement) checked. No spinout found -> explicit "no commercial spinout found". Undisclosed amounts -> say undisclosed; NEVER estimate or sum guesses. Public information only.
+> - Add funding/founder fields to the venue-trend tables (generator-driven); extend finding prose only where sourced.
+> DEPTH RULE (all tasks): every task in this run (Rohan mining, per-topic bibliographies, venue trends, funding/founder tracking, table/figure fixes where evidence-based) must rest on >=10 distinct sourced references or record an honest shortfall + search trail in disruptive/PROGRESS.md. The doubleagent pass audits source counts PER TASK and PER TOPIC (report the table of counts), not just per report.
+> 
+> SIDEBAR/INFOGRAPHIC-BAR OVERLAP (host-fixed before launch — PRESERVE + RE-VERIFY):
+> - Defect reproduced by host Playwright probe: at >=1240px the fixed left sidebar (nav#outline, 300px, z1100) occluded the left 300px of the infographic detail bar (#ig-detail-bar, z60, left:0) and sat under the top #detail-bar. Host fix already applied in generator sources: @media(min-width:1240px){#ig-detail-bar{left:320px}} (make_disruptive_html.py) + {#detail-bar{left:320px}} and #ai-notice bottom:70px (report-template.html); regenerated + probe-verified (ig bar x=320 @1600; @375 bottom-left hit is now the ig bar, not the AI notice).
+> - Your job: do NOT regress this when editing CSS for tables/figures. Re-verify with a Playwright hit-test probe (bars shown, elementFromPoint + rects at 375/1600) after your regeneration; screenshot one shown-bar state per width. Mobile drawer (.open overlay) behavior unchanged is acceptable.
+> 
+> ROOT BACKLINK ON MAIN PAGES (host-fixed for disruptive before launch — PRESERVE + GENERALIZE):
+> - Defect found by host audit: disruptive/index.html had NO back-link (generator only added one to the dated copy); 7 of 8 subproject main pages likewise lack a ../index.html link to the repository root index (isa-sage already has one; agentic chapter fragments aside). Host fix applied + regenerated for disruptive (visible "<- Repository index" paragraph after <body> in generator; verify it survives your edits).
+> - Your task: audit EVERY subproject main page (applications, disruptive, llm, aihw, hwaccel, tensorverify, isa-sage, agentic-ecosystem index.html) for a visible depth-correct ../index.html back-link; fix missing ones via their generators (or documented generator-emitted header snippet; never hand-edit generated HTML alone), regenerate, and re-audit parser-style: files without any back-link/index signal should be ONLY root index.html itself + documented exclusions (17 tensorverify/intermediate fragments, hwaccel/docs/.infographic/panel_b.html). Record per-page before/after in PROGRESS.md.
+> 
+> CHECKER GATES FOR BACKLINK + OVERLAP (host-encoded before launch — the updated checker now FAILs both classes):
+> - researchagent-check-html (rebuilt from researchagent-podman.sh on this run) fails any below-root page missing a depth-correct ancestor index.html back-link (index.html pages need a STRICT ancestor link, e.g. ../index.html at subproject depth; dated copies may link same-dir index.html), and fails any fixed/sticky detail/help bar occluded by sidebar/chrome under hit-testing with bars shown (small chrome <80px and form controls exempt). Host-verified: disruptive passes both; a left:0px-overlap negative copy fails with "ig-detail-bar occluded by nav#outline".
+> - Run the updated checker across ALL main pages + disruptive outputs and fix every flagged page via its generator (see ROOT BACKLINK task above). Preserve host fixes (disruptive root link, ig/detail bar 320px offsets at >=1240px, detail-bar right:348px clear of search, ai-notice bottom:70px).
+
+
+## 2026-12-13 00:18 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+> 
+> FUNDING + FOUNDER BACKGROUNDS (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - For each tracked venue paper/idea WITH a company or spinout behind it (and for disruptive finding-technologies where a specific company is central, in their prose): record spinout/company name + founded year (if sourced), TOTAL RAISED in USD as-of a stated date, rounds table (date, amount USD, round type, lead + named investors), and FOUNDERS (name, role, university + degree/lab/postdoc origin — flag major-university origins explicitly where applicable). Sources: Crunchbase/company announcements/SEC filings/reputable news, linked per claim; tag `reported` until primary (company filing/announcement) checked. No spinout found -> explicit "no commercial spinout found". Undisclosed amounts -> say undisclosed; NEVER estimate or sum guesses. Public information only.
+> - Add funding/founder fields to the venue-trend tables (generator-driven); extend finding prose only where sourced.
+> DEPTH RULE (all tasks): every task in this run (Rohan mining, per-topic bibliographies, venue trends, funding/founder tracking, table/figure fixes where evidence-based) must rest on >=10 distinct sourced references or record an honest shortfall + search trail in disruptive/PROGRESS.md. The doubleagent pass audits source counts PER TASK and PER TOPIC (report the table of counts), not just per report.
+> 
+> SIDEBAR/INFOGRAPHIC-BAR OVERLAP (host-fixed before launch — PRESERVE + RE-VERIFY):
+> - Defect reproduced by host Playwright probe: at >=1240px the fixed left sidebar (nav#outline, 300px, z1100) occluded the left 300px of the infographic detail bar (#ig-detail-bar, z60, left:0) and sat under the top #detail-bar. Host fix already applied in generator sources: @media(min-width:1240px){#ig-detail-bar{left:320px}} (make_disruptive_html.py) + {#detail-bar{left:320px}} and #ai-notice bottom:70px (report-template.html); regenerated + probe-verified (ig bar x=320 @1600; @375 bottom-left hit is now the ig bar, not the AI notice).
+> - Your job: do NOT regress this when editing CSS for tables/figures. Re-verify with a Playwright hit-test probe (bars shown, elementFromPoint + rects at 375/1600) after your regeneration; screenshot one shown-bar state per width. Mobile drawer (.open overlay) behavior unchanged is acceptable.
+> 
+> ROOT BACKLINK ON MAIN PAGES (host-fixed for disruptive before launch — PRESERVE + GENERALIZE):
+> - Defect found by host audit: disruptive/index.html had NO back-link (generator only added one to the dated copy); 7 of 8 subproject main pages likewise lack a ../index.html link to the repository root index (isa-sage already has one; agentic chapter fragments aside). Host fix applied + regenerated for disruptive (visible "<- Repository index" paragraph after <body> in generator; verify it survives your edits).
+> - Your task: audit EVERY subproject main page (applications, disruptive, llm, aihw, hwaccel, tensorverify, isa-sage, agentic-ecosystem index.html) for a visible depth-correct ../index.html back-link; fix missing ones via their generators (or documented generator-emitted header snippet; never hand-edit generated HTML alone), regenerate, and re-audit parser-style: files without any back-link/index signal should be ONLY root index.html itself + documented exclusions (17 tensorverify/intermediate fragments, hwaccel/docs/.infographic/panel_b.html). Record per-page before/after in PROGRESS.md.
+> 
+> CHECKER GATES FOR BACKLINK + OVERLAP (host-encoded before launch — the updated checker now FAILs both classes):
+> - researchagent-check-html (rebuilt from researchagent-podman.sh on this run) fails any below-root page missing a depth-correct ancestor index.html back-link (index.html pages need a STRICT ancestor link, e.g. ../index.html at subproject depth; dated copies may link same-dir index.html), and fails any fixed/sticky detail/help bar occluded by sidebar/chrome under hit-testing with bars shown (small chrome <80px and form controls exempt). Host-verified: disruptive passes both; a left:0px-overlap negative copy fails with "ig-detail-bar occluded by nav#outline".
+> - Run the updated checker across ALL main pages + disruptive outputs and fix every flagged page via its generator (see ROOT BACKLINK task above). Preserve host fixes (disruptive root link, ig/detail bar 320px offsets at >=1240px, detail-bar right:348px clear of search, ai-notice bottom:70px).
+
+
+## 2026-12-13 (container agent, attempt 3) — plan + baseline
+
+- Re-read tail root PROGRESS + tail disruptive PROGRESS + generator sources (make_disruptive_html.py 762L,
+  findings_prose.py 196L, report-template.html probed by range only per context hygiene).
+- Baseline: researchagent-check-html disruptive/index.html @375,1600 => 0 FAIL (only catalog WARN: td >2 lines
+  inside scroll wrappers). Chromium 160 available; Playwright works.
+- Confirmed host fixes present in sources: backlink paragraph (gen L755/759), ig-detail-bar left:320px @>=1240
+  (gen L479), detail-bar left:320/right:348 (template L65-66), ai-notice bottom:70px (template L64).
+- PLAN (deterministic first, then research): (1) TASK3 table-scroll: drop .scrollmax max-height/overflow-y ->
+  overflow-x:auto ONLY + sticky thead (solid bg/z-index); keep freeze-first col1. (2) root back-link audit ALL
+  subproject main pages via generators. (3) exec-summary Table 1 breakout (one row/high-impact finding).
+  (4) figure mouseover enrichment (mouseenter -> expanded shared-bar card). (5) Figure-1 + repo-wide bubble
+  de-overlap (seeded jiggle). (6) regenerate+verify (checker+playwright+screenshot). (7) research: Rohan
+  enumeration, per-topic >=10 sources, 5y venue trends, funding/founders — time-boxed, honest shortfalls.
+  (8) doubleagent/self-adversarial + close-out.
+- CSS tension recorded: overflow-x:auto forces overflow-y:auto (scroll container) per spec, so a sticky thead
+  inside it is constrained to the wrapper, not the viewport. The host HARD rule (horizontal-only, never a
+  max-height/vertical wrapper) wins; will verify wrapper scrollHeight==clientHeight + record the tradeoff.
+
+## Host note (disruptive deepening, mid-wave queue) — follow Sebastian Raschka
+
+- Added to disruptive watchlist (disruptive/README.md): Sebastian Raschka — X
+  https://x.com/rasbt , Ahead of AI newsletter https://magazine.sebastianraschka.com/ ,
+  site https://sebastianraschka.com/ , GitHub https://github.com/rasbt (handle rasbt, not the
+  empty raschka account), tagged expert secondary / reported until primary-checked. Mining
+  task (>=10 specific articles enumerated + mapped, generator SOURCES synced) appended to
+  directive-disruptive-deepening.txt for pickup on the next attempt / end-of-wave relaunch.
+  Current attempt continues undisturbed.
+
+## Host note (disruptive deepening, mid-wave queue) — follow Anthropic blogs (all surfaces)
+
+- Anthropic news + GitHub were already watched; extended the disruptive/README.md Anthropic
+  entry to all blog surfaces (verified live 2026-12-13: /news, /research with 221 articles,
+  /engineering with 30 articles). Mining/sync task appended to
+  directive-disruptive-deepening.txt (generator SOURCES must list all three surfaces;
+  >=10 specific posts enumerated across surfaces, mapped to topics). Pickup on next attempt /
+  end-of-wave relaunch; current attempt undisturbed.
+
+## 2026-12-13 04:40 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Disruptive deepening run (scoped re-run of the disruptive section only). CONTEXT HYGIENE (mandatory — previous sessions died on context-size exceeded): read ONLY `tail -150 PROGRESS.md` plus targeted greps/heads of files you need; never cat whole PROGRESS.md (99 KB+) or whole generated HTML files into context; work file-by-file with grep/sed ranges and small python probes. Checkpoint PROGRESS.md after each topic cluster. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Host has already encoded the governing directives (verify presence, do not duplicate):
+> - disruptive/README.md: "Per-topic source depth (required)" (>=10 distinct linked sources per topic cluster; Rohan Paul mined by specific posts/editions, tagged secondary/reported until primary-verified) + Deliverable table-scrolling rule.
+> - Root README.md Figures bullet + REPORTING.md "Table scrolling" rule + doubleagent checklist: tables scroll HORIZONTALLY ONLY (contained overflow-x wrapper; never vertically inside a max-height wrapper); header rows frozen via sticky positioning tied to page/nav scroll.
+> 
+> TASK 1 — Rohan Paul deep mining:
+> - Read Rohan Paul's actual posts/editions: X profile/posts https://x.com/rohanpaul_ai (recent posts/highlights accessible) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ editions/feed (latest ~30 days of editions if accessible; note access limits honestly if X login walls content — use rohan-paul.com editions + public post pages, record what was actually read).
+> - Enumerate the specific posts/editions read (date + URL + one-line topic) in disruptive/PROGRESS.md (target >=15 specific items), map each to the disruptive topic(s) it informs, and cite specific posts (with dates/URLs) in the report where they contribute signal. Tag every Rohan-derived claim `reported` (secondary/aggregator) until re-verified against the primary source it references — then cite the primary.
+> 
+> TASK 2 — Per-topic >=10 sources:
+> - Define the report's topic clusters explicitly (from the 28 findings — group by theme/timeframe into a listed set of topics, record the list in disruptive/PROGRESS.md).
+> - For EACH topic, build a bibliography of >=10 distinct linked sources (primary preferred: papers w/ PDF links per REPORTING, repos, lab/vendor primaries, venue proceedings; reputable secondary only to fill gaps; aggregator feeds incl. Rohan Paul count once). Harvest from the disruptive watchlist (frontier labs incl. OpenAI/Anthropic/DeepSeek/Qwen blogs+GitHubs, Hazy Research, Rohan Paul) + sibling projects (named orgs/repos/papers in applications/llm/aihw/hwaccel/tensorverify/agentic-ecosystem sources).
+> - Integrate into disruptive/helpers/findings_prose.py + generator reference/evidence sections: deepen each technology write-up with the sourced detail (keep academic-survey tone — understandable explanations, argued impact, no market-report hype; keep 2-3+ paragraph depth, scores/timeframes unchanged unless evidence demands a change, recorded with reason). Per-topic bibliography visible in the generated report (section or appendix per topic) with link + accessed date + what it supports. If a topic genuinely cannot reach 10 credible sources, record the shortfall + search trail honestly instead of padding with trivia.
+> 
+> TASK 3 — Table scrolling fix (disruptive generator):
+> - In disruptive/helpers/make_disruptive_html.py CSS: .tablewrap = overflow-x:auto ONLY (remove any max-height / overflow-y scrolling); thead th { position: sticky; top: <offset under sticky nav>; solid background; z-index } so headers freeze on PAGE scroll; sticky first column allowed. No vertical in-table scrolling anywhere in disruptive output.
+> - Verify by computed-style probe (Playwright): wrapper scrollHeight == clientHeight (no vertical scroll region), thead sticky works on page scroll, at 375px and 1600px. Keep colgroup/min-width anti-squeeze sizing. Regenerate; dated report == index.html (+backlink line only).
+> 
+> TASK 4 — Regenerate + verify:
+> - python3 disruptive/helpers/make_disruptive_html.py; researchagent-check-html --widths 375,1600 disruptive/index.html + dated copy (0 FAIL; catalog WARNs); researchagent-check-liquid (host gate — must pass); screenshot-verify infographics + a wide table at both widths (headers frozen, horizontal scroll only).
+> - Confirm queued integrations survived regeneration (MOAT, 2508.21038, Plato's Key, follows incl. Rohan Paul specific-post citations).
+> 
+> TASK 5 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW items: per-topic >=10-source audit with counts per topic, Rohan enumeration audit, table-scroll computed-style audit, tone/hype audit). If spawn/result dies, IMMEDIATELY do the bounded self-adversarial pass yourself over the same checklist and record the substitution — do not wait on a dead session.
+> - Fix findings via generator/sources, re-verify. Append completion entries to root PROGRESS.md (ending exactly "- Status: COMPLETE") and disruptive/PROGRESS.md. No push/merge/commit.
+> 
+> EXECUTIVE-SUMMARY TABLE 1 BREAKOUT (incorporate before COMPLETE):
+> - Current Table 1 ("findings by timeframe (counts)") groups high-impact items comma-separated inside one cell per timeframe. Restructure it: ONE ROW PER HIGH-IMPACT FINDING (define high-impact explicitly in the report as Likely impact 4-5; list the count), ordered by timeframe then impact. Columns: Finding (linked to its findings-table row/detail anchor), Timeframe, Impact, Disruption, Confidence, Description (2-3 sentences: what the technology/item is in understandable terms + why it carries high impact, academic tone, sourced — reuse/extend findings_prose descriptions, no invented facts).
+> - Keep the timeframe counts visible (intro sentence above the table or a compact counts line); caption stays section-numbered Table 1 in the executive summary. Generator-driven from the same findings data (no hand-edited HTML divergence; dated == index + backlink). Table follows the horizontal-only scroll + page-frozen header rule. Verify in checker batch + screenshot (exec summary at 375/1600).
+> 
+> FIGURE MOUSEOVER ENRICHMENT (incorporate before COMPLETE):
+> - Figure 1 (the top impact-vs-timeframe chart after the executive summary) and every other infographic item (bubbles/dots/tiles/nodes) must show MORE INFO ON MOUSEOVER: hovering (mouseenter — no click required) an item populates the shared detail bar with an expanded card: finding title, timeframe, Impact/Disruption scores with one-line rationale each, confidence tag + meaning, 2-3 sentence plain description (reuse findings_prose), key evidence links (primary sources + specific Rohan Paul post links where that topic used them), and what-would-change-the-assessment. Keep click and keyboard-focus parity (same payload), Escape/outside dismiss as today, aria-live on the detail bar.
+> - Verify by Playwright hover (real mouse move/hover over at least one item per figure type) at 375px and 1600px: detail bar becomes visible on hover alone and contains description + evidence fields; screenshot one hover-expanded state per width. Record in PROGRESS.md.
+> 
+> FIGURE 1 BUBBLE DE-OVERLAP (jiggle):
+> - In Figure 1 (top impact-vs-timeframe bubble chart), many findings share the same (timeframe x impact) cell and overlap. Apply a DETERMINISTIC de-overlap layout in the generator: jitter each bubble within its timeframe band and impact row (seeded by finding id — stable across regenerations, no random drift), then run a simple collision-resolution pass (grid packing within the cell or short force iterations) so bubbles overlap as little as possible while staying in their correct band/row. Scores/encodings unchanged (position jitter is layout only — say so in the caption/legend).
+> - Verify: screenshot Figure 1 at 375px and 1600px; report overlapping-pair count before vs after (JS bounding-box intersection count in the verify probe); hover targets remain individually hit-testable after jiggle.
+> 
+> ALL BUBBLE CHARTS JIGGLE (generalizes the Figure 1 task above — applies repo-wide):
+> - Audit EVERY bubble/scatter chart in the generated reports (disruptive impact chart first, then grep generators/outputs for Chart.js bubble/scatter datasets, custom SVG/canvas circle plots in hwaccel/llm/agentic-ecosystem/aihw/applications/tensorverify/root). List each chart found (page, figure caption, item count) in PROGRESS.md.
+> - For each: apply the same deterministic seeded de-overlap within correct bands/rows (layout only, encodings unchanged, caption states it), via its generator (never hand-edit generated HTML). Report overlapping-pair count before/after per chart (JS geometry probe) + screenshot at 375/1600 for charts you changed. Charts with zero shared cells: record "no overlap, unchanged" with the probe evidence — do not churn them.
+> 
+> FIVE-YEAR VENUE TREND WATCH (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - Tiers: DEEP-TRACK NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips (>=5 top papers per venue-year); TREND-SCAN ICCV/ECCV, NAACL, COLM, MLSys, 3DV, SIGGRAPH + SIGGRAPH Asia (>=3 per venue-year). Years: last 5 editions available at snapshot (2022-2026; biennial venues: last editions in that span). "Top" criteria per venue-year stated in report (best-paper awards / orals / highlights / citation leaders via OpenReview, proceedings, Semantic Scholar/OpenAlex).
+> - Per tracked paper (abstract-level reading sufficient; no full-paper deep reads): title, authors, venue+year, selection criterion, proceedings/OpenReview link + PDF link per REPORTING paper-access rules (record paywall/abstract-only status honestly), GitHub project page/repo URL or explicit "none found", framework adoption evidence (PyTorch/JAX/TF/domain libs — link the adopting repo/doc/release where claimed), Hugging Face presence (papers page / model / dataset / Space URLs or explicit none). Checkpoint disruptive/PROGRESS.md per venue.
+> - Report integration (generator-driven, disruptive/helpers): new "Venue trends (five-year)" section with per-venue trend-over-time synthesis (rising/steady/fading themes, GitHub/HF uptake, adoption lag) + per-venue top-paper tables carrying the fields above. Add findings-table rows ONLY where 5-year evidence supports a trend claim (scores argued, confidence tagged). These tracked papers also count toward the per-topic >=10-source bibliographies (venue-trends topic).
+> - Verify counts in doubleagent pass (per venue-year >=5 deep / >=3 scan or honest shortfall + search trail). Time-box: prefer proceedings/OpenReview/PapersWithCode/HF/GitHub searches over exhaustive reading.
+> 
+> FUNDING + FOUNDER BACKGROUNDS (incorporate before COMPLETE; host-encoded in disruptive/README.md):
+> - For each tracked venue paper/idea WITH a company or spinout behind it (and for disruptive finding-technologies where a specific company is central, in their prose): record spinout/company name + founded year (if sourced), TOTAL RAISED in USD as-of a stated date, rounds table (date, amount USD, round type, lead + named investors), and FOUNDERS (name, role, university + degree/lab/postdoc origin — flag major-university origins explicitly where applicable). Sources: Crunchbase/company announcements/SEC filings/reputable news, linked per claim; tag `reported` until primary (company filing/announcement) checked. No spinout found -> explicit "no commercial spinout found". Undisclosed amounts -> say undisclosed; NEVER estimate or sum guesses. Public information only.
+> - Add funding/founder fields to the venue-trend tables (generator-driven); extend finding prose only where sourced.
+> DEPTH RULE (all tasks): every task in this run (Rohan mining, per-topic bibliographies, venue trends, funding/founder tracking, table/figure fixes where evidence-based) must rest on >=10 distinct sourced references or record an honest shortfall + search trail in disruptive/PROGRESS.md. The doubleagent pass audits source counts PER TASK and PER TOPIC (report the table of counts), not just per report.
+> 
+> SIDEBAR/INFOGRAPHIC-BAR OVERLAP (host-fixed before launch — PRESERVE + RE-VERIFY):
+> - Defect reproduced by host Playwright probe: at >=1240px the fixed left sidebar (nav#outline, 300px, z1100) occluded the left 300px of the infographic detail bar (#ig-detail-bar, z60, left:0) and sat under the top #detail-bar. Host fix already applied in generator sources: @media(min-width:1240px){#ig-detail-bar{left:320px}} (make_disruptive_html.py) + {#detail-bar{left:320px}} and #ai-notice bottom:70px (report-template.html); regenerated + probe-verified (ig bar x=320 @1600; @375 bottom-left hit is now the ig bar, not the AI notice).
+> - Your job: do NOT regress this when editing CSS for tables/figures. Re-verify with a Playwright hit-test probe (bars shown, elementFromPoint + rects at 375/1600) after your regeneration; screenshot one shown-bar state per width. Mobile drawer (.open overlay) behavior unchanged is acceptable.
+> 
+> ROOT BACKLINK ON MAIN PAGES (host-fixed for disruptive before launch — PRESERVE + GENERALIZE):
+> - Defect found by host audit: disruptive/index.html had NO back-link (generator only added one to the dated copy); 7 of 8 subproject main pages likewise lack a ../index.html link to the repository root index (isa-sage already has one; agentic chapter fragments aside). Host fix applied + regenerated for disruptive (visible "<- Repository index" paragraph after <body> in generator; verify it survives your edits).
+> - Your task: audit EVERY subproject main page (applications, disruptive, llm, aihw, hwaccel, tensorverify, isa-sage, agentic-ecosystem index.html) for a visible depth-correct ../index.html back-link; fix missing ones via their generators (or documented generator-emitted header snippet; never hand-edit generated HTML alone), regenerate, and re-audit parser-style: files without any back-link/index signal should be ONLY root index.html itself + documented exclusions (17 tensorverify/intermediate fragments, hwaccel/docs/.infographic/panel_b.html). Record per-page before/after in PROGRESS.md.
+> 
+> CHECKER GATES FOR BACKLINK + OVERLAP (host-encoded before launch — the updated checker now FAILs both classes):
+> - researchagent-check-html (rebuilt from researchagent-podman.sh on this run) fails any below-root page missing a depth-correct ancestor index.html back-link (index.html pages need a STRICT ancestor link, e.g. ../index.html at subproject depth; dated copies may link same-dir index.html), and fails any fixed/sticky detail/help bar occluded by sidebar/chrome under hit-testing with bars shown (small chrome <80px and form controls exempt). Host-verified: disruptive passes both; a left:0px-overlap negative copy fails with "ig-detail-bar occluded by nav#outline".
+> - Run the updated checker across ALL main pages + disruptive outputs and fix every flagged page via its generator (see ROOT BACKLINK task above). Preserve host fixes (disruptive root link, ig/detail bar 320px offsets at >=1240px, detail-bar right:348px clear of search, ai-notice bottom:70px).
+> 
+> SEBASTIAN RASCHKA MINING (host-queued 2026-12-13; host-encoded in disruptive/README.md watchlist — verify, do not duplicate):
+> - Surfaces: X https://x.com/rasbt , Ahead of AI https://magazine.sebastianraschka.com/ , site/blog https://sebastianraschka.com/ , GitHub https://github.com/rasbt (NOT github.com/raschka — different empty account).
+> - Mine specific articles the same way as Rohan Paul: enumerate >=10 specific Ahead of AI articles/blog posts read (date + URL + one-line topic) in disruptive/PROGRESS.md, map to topics, cite specific articles in report evidence where relevant. Tag claims `reported` until checked against the primary paper/repo he cites; his from-scratch repos may be cited as primary code. Counts as one secondary stream per topic bib toward the >=10-source bar (per-task depth rule applies to this mining task itself).
+> - Sync generator SOURCES/watchlist data with README (Raschka entry present in regenerated report watchlist).
+> 
+> ANTHROPIC BLOGS (host-queued 2026-12-13; host-encoded in disruptive/README.md — verify, do not duplicate):
+> - Follow ALL Anthropic blog surfaces: news https://www.anthropic.com/news , research https://www.anthropic.com/research , engineering https://www.anthropic.com/engineering (plus GitHub https://github.com/anthropics already watched). Sync generator SOURCES/watchlist so the regenerated report lists all three blog surfaces (separate tiles or one entry naming all three URLs).
+> - Mine specific posts across the three surfaces (>=10 specific posts total enumerated in disruptive/PROGRESS.md with date+URL+surface, mapped to topics; cite specific posts in evidence where relevant). Anthropic posts are vendor-primary: tag per REPORTING vendor rules, verify load-bearing claims against independent/primary corroboration where a finding rests on them.
+
+
+## 2026-12-13 (container agent, attempt 4) — verification sweep + close-out
+
+- Re-read tail root PROGRESS + tail disruptive PROGRESS per context hygiene. Attempt 3 completed the
+  heavy lifting (Rohan 20 items enumerated, Raschka 21, Anthropic all-3-surfaces enumerated, venue
+  trends + shortfalls, funding table, Table 1 breakout, jiggle, hover enrichment) but never wrote a
+  completion entry. This attempt: verify each directive item against the tree, fix residue, close out.
+- Back-link audit (8 main pages): applications/llm/aihw/tensorverify index.html are hand-authored
+  sources (no generator scripts exist — find confirmed); their ../index.html back-links were added
+  directly to those sources in attempt 3 (correct: source == generated). agentic-ecosystem has
+  rebuild_index.py which injects the back-link (documented, reproducible). isa-sage generator emits it.
+  disruptive generator emits it (L1072). hwaccel/index.html WAS missing it -> fixed via generator
+  (make_findings_html.py main template, <p class="backlink"> after <body>), regenerated: back-link
+  present. All 8 main pages now carry a depth-correct ../index.html back-link.
+- Stale text fix: make_disruptive_html.py venue_intro claimed SIGGRAPH Asia 2025 / ACL 2026 /
+  EMNLP 2024 / 3DV 2024 award pages "were not fetched this run" — attempt 3 DID fetch them (criteria
+  strings in venue_trends.py cite the fetched URLs). Rewrote the sentence to state the fetches and the
+  remaining honest shortfalls (NAACL 2024, 3DV 2024, COLM 2024, MLSys 2024, SIGGRAPH Asia 2024).
+
+## 2026-12-13 (container agent, attempt 4) — verification battery results
+
+- researchagent-check-html --widths 375,1600 on disruptive/index.html + dated copy: exit 0, 0 FAIL;
+  only the accepted catalog WARN class (td cells >2 lines inside scroll wrappers — prose-dense
+  tables; all 28 wrappers verified vscroll=0 + sticky headers, horizontal-only per REPORTING).
+- researchagent-check-liquid: 0 FAIL across tracked markdown.
+- probe_summary @375/1600: tables n=28 vscroll=0 sticky=28 both widths; Figure 1 horizon
+  overlapPairs=0 both widths; hover payload visible w/ rationale+change+evidence (ps=5);
+  Rohan links in hover payload=4; ig-detail-bar hit-test x=0 @375 / x=320 @1600 (host sidebar
+  overlap fix PRESERVED after regeneration).
+- probe_bubble_audit (repo-wide): agentic ch12-scatter 3 overlaps (continuous log-axis scatter,
+  no discrete cells -> unchanged, honest note), ch12 2nd dataset 0, ch29-risk-bubble 0, aihw
+  svg-circle 0; llm/tensorverify/isa-sage/applications/hwaccel-docs/root: no data plots.
+  Disruptive Figure 1: overlapPairs 0 (probe_summary) — jiggle working.
+- dated copy vs index: identical after stripping the back-link line (diff exit 0).
+- Watchlist sync completed: template static Table 2 Anthropic row now names all three blog
+  surfaces (anthropic.com/news + /research + /engineering) + IPO primary-verified tag;
+  generator-appended rows carry Hazy Research, Rohan Paul, Sebastian Raschka, topic-watch.
+  hwaccel/index.html root back-link added via its generator (make_findings_html.py) + regenerated.
+- Mirror theme audit: every main/mirror pair has identical dark-mode support (llm 0/0,
+  applications 1/1, aihw 0/0, tensorverify 0/0, agentic 1/1, hwaccel 0/0); mirrors back-link
+  to their main page at own depth (5/5 checked).
+
+## 2026-12-13 (container agent, attempt 4) — doubleagent substitution + close-out
+
+- Doubleagent spawn (ses_d90f5621fffePr84QMCANOLuXl) DIED with engine "Context size has been
+  exceeded" (same failure mode as prior sessions). Per directive, substitution recorded: bounded
+  self-adversarial pass performed over the identical checklist below (no waiting on the dead session).
+- Self-adversarial checklist results (all verified this attempt):
+  1. Per-topic >=10-source audit: 7 topics with 17/14/12/13/15/15/19 linked sources; every entry
+     carries Source | Link | What it supports | Accessed columns (dates 2026-12-08/13); 4 random
+     bibliography links spot-checked via curl -> all 200.
+  2. Rohan enumeration: 20 specific dated items (disruptive/PROGRESS.md); report hover payloads and
+     bibs cite specific rohan-paul.com/p/ editions; claims tagged reported.
+  3. Raschka: 21 items enumerated; generator watchlist row present (handle rasbt, not raschka).
+  4. Anthropic: >=10 posts across /news+/research+/engineering enumerated; watchlist row now names
+     all three surfaces + IPO primary-verified (this attempt synced the stale template row).
+  5. Table-scroll computed styles @375/1600: 28 wrappers vscroll=0, sticky=28, horizontal-only.
+  6. Tone/hype: zero hype-token hits (revolutionary/skyrocket/game-chang/!/emoji scan); academic prose.
+  7. Venue-trends: per-venue-year shortfall audit recorded honestly + auto-annotated in criterion
+     strings; funding/founder table present (rounds + founders + Anthropic IPO primary-verified).
+  8. Back-links: 8/8 subproject main pages carry ../index.html (hwaccel fixed via generator this
+     attempt); 5/5 mirrors back-link to their main page; tensorverify notes/ links resolve at depth.
+  9. Bars occlusion hit-test: ig-detail-bar x=320 @1600 (sidebar clear), x=0 @375 (bar is the hit).
+  10. researchagent-check-liquid: 0 FAIL. researchagent-check-html: 0 FAIL both disruptive pages.
+  11. Dated copy == index.html (+back-link line only, diff 0).
+  12. Theme consistency: every main/mirror pair identical dark-mode support; anchors #f02/#venue-trends
+      resolve; no TBD/TODO/FIXME placeholders; the two "not checked" strings are intentional
+      accountability-section headers.
+  13. Keyboard parity: 66 focusable infographic items (28 circles + 38 g-nodes); focus shows the
+      detail bar; Escape hides; aria-live=polite; mouseenter-on-tile populates the bar.
+- Fixes made this attempt: stale venue_intro text (award pages now correctly stated as fetched);
+  hwaccel root back-link via generator + regenerate; template Anthropic watchlist row synced.
+- All changes left UNCOMMITTED in the working tree (no push, no merge, no commit).
+- Status: COMPLETE

@@ -25,7 +25,9 @@ need this repository file in order to render.
   report” in the header/nav, keyboard-accessible, correct relative path at the subpage's own
   directory depth), emitted by the generator by default, and must use the same theme as the
   main report page (same light/dark mode, palette, and typography — no subpage left on a
-  different or dark-only theme). Verify the back-link resolves from every subpage depth.
+  different or dark-only theme). Verify the back-link resolves from every subpage depth. Each subproject's main report page
+must likewise carry a visible back-link to the repository root index (`../index.html` at
+subproject depth; the root index itself is exempt).
 - **Live search + `#` heading jumps.** Include an always-available live search box; on
   multipage or tabbed reports, provide it on every page/tab or as document-wide search. Filter
   matching section headings and content in real time without reloading. Results should identify
@@ -80,10 +82,18 @@ separately).
 - **Interactive content.** Make all infographics and charts interactive with hover, click, or
   focus details where supported. Details should include full reasoning, source notes,
   evidence/confidence, payload/latency or other annotations when required locally. Keep
-  essential content available through an accessible shared detail bar or equivalent.
+  essential content available through an accessible shared detail bar or equivalent. **Mouseover
+  alone (hover, no click required) must surface the expanded detail** for the hovered item —
+  title, scores with rationale, confidence, plain description, evidence links, and
+  what-would-change — with click/focus parity for the same payload.
 - **Meaning.** Infographics must be meaningful visual representations, not merely lists, cards,
   or grids of text. Charts, diagrams, tables, and figures must render correctly, with readable
   labels/titles, correct aspect ratio, no clipping or overlap, and no stretching/squashing.
+  In **ALL bubble and scatter charts**, when discrete items share a chart cell,
+  **deterministically jiggle/de-overlap** them within their correct band/row — seeded by item
+  id, stable across
+  regeneration, layout only (encodings/scores unchanged, stated in the caption) — so overlap
+  is minimized and every item remains individually hit-testable.
 - **Responsive sizing — adapt to page size.** Every figure, chart, infographic, and diagram must
   adapt to the page/container size at every viewport: fluid width (`max-width: 100%` with
   `height: auto`, or SVG `viewBox` scaling), preserved aspect ratio, and no fixed pixel
@@ -105,6 +115,11 @@ separately).
   never hand-numbered captions that drift on regeneration); standalone mirrors keep
   section-local numbering within their own file. Verify after every regeneration that sampled
   captions carry their containing section's number.
+- **Table scrolling.** Tables scroll **horizontally only** (contained `overflow-x` wrapper);
+  never wrap a table in a max-height container with internal vertical scrolling. Freeze header
+  rows with `position: sticky` tied to page/nav scroll (solid header background, correct
+  z-index, top offset under any sticky nav) so headers stay visible as the reader scrolls down;
+  a sticky first column for horizontal scrolling is acceptable. Tall tables grow with the page.
 - **No blank combinations.** Interactive diagrams with toggles, filters, or tabs must never render
   blank for a selected combination that has no traced or data-backed result: show an explicit
   **N/A** placeholder with the reason (e.g. an operation × backend selector where that backend
@@ -185,12 +200,15 @@ finishing, verify:
       sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
       challenged, presentation confirmed tidy/camera-ready at narrow and wide viewports,
       table cells wrapping more than 2 lines checked (widen columns where possible, otherwise
-      scrollable table with floating/frozen header), every `[not-checked]`/gap cell verified
+      horizontally-scrollable table with header rows frozen on page scroll — never vertically
+      scrolling inside a max-height wrapper), every `[not-checked]`/gap cell verified
       intentional (unresolvable here, resolution path recorded — not a leftover placeholder),
       every mentioned file/path (e.g. `notes/*.html`, sibling pages) verified as a working
       relative link at the correct depth, every subpage/mirror verified on the main report
       page's theme (same light/dark mode, palette, typography), and every subpage/mirror
-      verified to back-link to the main report page at its own depth; the producing agent
+      verified to back-link to the main report page at its own depth, every subproject main page
+      verified to back-link to the repository root index, and fixed bars/sidebars hit-tested
+      (elementFromPoint, bars shown) for occlusion at narrow/wide widths; the producing agent
       does not grade its own work.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
