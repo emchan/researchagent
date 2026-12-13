@@ -81,7 +81,8 @@ llama.cpp issue #29884 `[verified]` / `[secondary]`:
 
 ## 4.4 Cross-links
 
-- tensorverify: `notes/arm-sme.html` (SME deep-dive), `notes/riscv-formal.html` (formal
-  semantics), `notes/trainium-arch.html` (systolic vs vector).
-- aihw: memory-ordering model (Arm weak ordering vs x86-TSO) -> `../aihw/findings-qwen4-35B-A3B.html`.
-- hwaccel: Arm SVE/SME kernel dispatch -> `../hwaccel/README.md`.
+- tensorverify: [`notes/arm-sme.html`](../tensorverify/notes/arm-sme.html) (SME deep-dive),
+  [`notes/riscv-formal.html`](../tensorverify/notes/riscv-formal.html) (formal
+  semantics), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html) (systolic vs vector).
+- aihw: memory-ordering model (Arm weak ordering vs x86-TSO) -> [`../aihw/findings-qwen4-35b-a3b.html`](../aihw/findings-qwen4-35b-a3b.html).
+- hwaccel: Arm SVE/SME kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).

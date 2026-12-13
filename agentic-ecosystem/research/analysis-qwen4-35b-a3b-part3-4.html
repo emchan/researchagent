@@ -17,8 +17,20 @@ th{background:#e8eef7}
 .summary{background:#eef4ff;border-left:4px solid #4a6fa5;padding:.6rem 1rem;margin:.8rem 0}
 .q{background:#fdf6ec;border-left:4px solid #c98a2d;padding:.6rem 1rem;margin:.8rem 0}
 .src{font-size:.8rem;color:#555}
+
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
-</head>
+<style>:root{
+  --bg:#0f1420; --panel:#171e2e; --panel2:#1e2740; --ink:#e8ecf5; --muted:#9fb0cc;
+  --accent:#5aa9ff; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#2a3550;
+  --chip-reported:#2f6f4f; --chip-estimate:#7a5ea8; --chip-unverified:#8a5a2f;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
+    --accent:#0b63d6; --accent2:#0e7a41; --warn:#8a6d00; --bad:#b3261e; --line:#d6deef; }
+}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}</style></head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -37,7 +49,7 @@ th{background:#e8eef7}
 </ul>
 </div>
 <div class="findings">
-<table>
+<div class="tablewrap"><table><colgroup><col style="min-width:108px"><col style="min-width:340px"><col style="min-width:74px"><col style="min-width:250px"></colgroup>
 <tr><th>Finding</th><th>Detail</th><th>Tag</th><th>Source (accessed 2026-12-06)</th></tr>
 <tr><td>Rack power by generation</td><td>~30–40 kW Hopper HGX; ~120–130 kW GB200 NVL72; 132–140 kW (up to 142–155 kW EDPp) GB300 NVL72; 156/187/227 kW Vera Rubin NVL72 (MaxLPS/Max-Q/Max-P); ~600 kW Rubin Ultra Kyber (2025 figure, possibly revised); ~1 MW Feynman-era. HPE suggests provisioning busways for 192 kW EDPp per GB300 rack.</td><td><span class="tag reported">reported</span></td><td class="src">Supermicro GB300 datasheet (2025-09); HPE QuickSpecs a50009244enw; NVIDIA docs nvl72-ai-factory (2026-03); Lightyard/aircloud Vera Rubin notes (2026-10/11); datacenterloadcalc.com AI rack power reference</td></tr>
 <tr><td>Per-GPU power trajectory</td><td>Blackwell ~1,000–1,400 W per GPU; Rubin guidance ~1,800 W (Max-Q) to ~2,300 W (Max-P); NVIDIA datasheet assumes 1,800 W/GPU in NVL4 benchmarks.</td><td><span class="tag reported">reported</span></td><td class="src">Lightyard Vera Rubin note (2026-10-22); Tom's Hardware Vera Rubin deep dive (2025-11-17)</td></tr>
@@ -50,7 +62,7 @@ th{background:#e8eef7}
 <tr><td>Capital limits</td><td>AI capex forecast $1.52T in 2027 (+60% YoY per TrendForce); NVIDIA claims ~$1T in orders through 2027 (Huang, GTC 2026); NVIDIA expects supply bottleneck at least through fiscal 2028; memory cost described by NVIDIA as "extreme pricing conditions."</td><td><span class="tag reported">reported</span></td><td class="src">Herald Corp (2026-11-18); ModulEdge Rubin guide (2026-06-07); insidedeeptech guides (2026-10)</td></tr>
 <tr><td>Memory-driven spec downgrades</td><td>TrendForce: "HBM Downgrade Drives KV Cache Offload Demand" (2026-09-21 report title); GPU/ASIC vendors evaluating reduced HBM capacity per device; MI450X = MI455X compute with 288 GB instead of 432 GB HBM4.</td><td><span class="tag reported">reported</span></td><td class="src">TrendForce report titles (2026); datastudios.org (2026-11-15)</td></tr>
 <tr><td>Commodity compute still constrained</td><td>TrendForce 4Q26: server CPUs (esp. from agentic AI + inference demand) in short supply through 2026; Intel next-gen server launch slipped to 2027; Arm-based server CPUs taking "much larger share."</td><td><span class="tag reported">reported</span></td><td class="src">TrendForce Server DRAM Industry Analysis 4Q26 (2026-12-03)</td></tr>
-</table>
+</table></div>
 </div>
 <div class="q"><strong>Open questions:</strong>
 <ul>

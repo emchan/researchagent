@@ -718,6 +718,7 @@ if __name__ == "__main__":
     <tr><td><strong>Alignment / safety concerns</strong></td><td>Misaligned outputs, jailbreaking</td><td>DPO, Constitutional AI, red-teaming, RLHF variants</td><td class="badge-reported">~Standard practice</td></tr>
     <tr><td><strong>Energy consumption & carbon footprint</strong></td><td>Training 70B model ≈ millions of kWh</td><td>Mixed-precision training, efficient architectures (MoE, SSM), hardware co-design</td><td class="badge-estimate">~Emerging focus</td></tr>
     <tr><td><strong>Evaluation metric reliability</strong></td><td>Benchmarks can be gamed or overfit to</td><td>Dynamic benchmarks, adversarial evaluation, real-world task testing</td><td class="badge-reported">~Active research</td></tr>
+    <tr><td><strong>Theoretical limits of single-vector embedding retrieval</strong></td><td>The number of top-k subsets a query can return is bounded by the embedding dimension — state-of-the-art models fail the LIMIT stress test even on simple queries</td><td>Dimension-aware query design; multi-vector / set-valued representations; architectures beyond the single-vector paradigm (open problem)</td><td class="badge-reported">~Active research (ICLR'26)</td></tr>
   </tbody>
 </table></div>
 
@@ -729,6 +730,8 @@ if __name__ == "__main__":
   <li><strong>Long-horizon memory systems</strong>: Persistent memory across sessions for agents and applications.</li>
   <li><strong>Symbolic-neural integration</strong>: Combining neural networks with symbolic reasoning for better logic and math.</li>
   <li><strong>Distributed / federated training</strong>: Training across organizations while preserving data privacy.</li>
+  <li><strong>Theoretical limits of embedding-based retrieval</strong>: Weller, Boratko, Naim &amp; Lee (<a href="https://arxiv.org/abs/2508.21038v2">arXiv:2508.21038v2</a>, accepted to ICLR'26) connect learning-theory results to embedding dimension — the number of top-k document subsets a query can return is dimension-bounded — and release the LIMIT stress-test dataset, on which even free, directly optimized embeddings fail. <span class="badge badge-reported">reported</span></li>
+  <li><strong>Cross-LLM representation alignment</strong>: Plato's Key (Cheng, Liu, Yau &amp; Ré, <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Stanford Hazy Research, 2026-11-25</a>) shows a closed-form rotation plus one global scale lets one LLM use another's factual key representations (median 41% transfer vs 55% self-swap across 12 base LLMs / 8 families), motivating latent communication between models. <span class="badge badge-reported">reported</span></li>
 </ul>
 
 <div class="info-bar alert-ai-generated">⚠️ AI Generated — Some proposed research directions are extrapolated from current trends. The field evolves rapidly; verify with latest publications.</div>
@@ -808,6 +811,18 @@ if __name__ == "__main__":
     <li><a href="https://arxiv.org/abs/2403.14469" target="_blank">ChatGPT Alternative Solutions: Large Language Models Survey</a><br/>
       <em>Hanieh Alipour, Nick Pendar, Kohinoor Roy</em>, 2024<br/>
       arXiv:2403.14469 — Published in NBIoT / MLCL / NMCO / ARIN / CSITA / ISPR / NATAP-2024.</li>
+
+    <li><strong><a href="https://arxiv.org/abs/2508.21038v2" target="_blank">On the Theoretical Limitations of Embedding-Based Retrieval</a></strong> (added 2026-12-12)<br/>
+      <em>Orion Weller, Michael Boratko, Iftekhar Naim, Jinhyuk Lee</em> (Google) — arXiv:2508.21038v2; v1 2025-08-28, v2 2026-03-12; accepted to ICLR'26.<br/>
+      <i>Connects learning-theory results to embedding dimension: the number of top-k document subsets a query can return is dimension-bounded; free-embedding experiments and the LIMIT stress-test dataset show state-of-the-art single-vector models fail even on simple queries. Primary: <a href="https://arxiv.org/pdf/2508.21038v2">PDF</a>.</i></li>
+
+    <li><strong><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" target="_blank">Plato's Key</a></strong> (added 2026-12-12)<br/>
+      <em>Vivien Cheng, Jerry Liu, Morris Yau, Chris Ré</em> (Stanford Hazy Research) — 2026-11-25.<br/>
+      <i>A closed-form orthogonal Procrustes rotation plus one global scale (fit on &lt;5,000 shared recalled facts) lets one LLM use another's factual key representations: median 41% factual transfer vs 55% self-swap (20 model pairs, 12 base LLMs, 8 families, 1.5B–27B); rotation chains retain 99% of direct-transfer accuracy; 256 PCs retain 74%; rotated donor keys unlock 18% of the recipient's dark memories. Functional evidence for the Platonic Representation Hypothesis.</i></li>
+
+    <li><strong><a href="https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7" target="_blank">Two Lines of Linear Algebra Just Broke the Biggest Assumption About AI</a></strong> [secondary] (added 2026-12-12)<br/>
+      <em>Tanmay Bansal</em> — 2026-12-04 (Medium, Artificial Intelligence in Plain English; member-only — intro accessible 2026-12-12).<br/>
+      <i>Popularization of Plato's Key; used as color only. All claims verified against the primary source above, which is canonical.</i></li>
 
   </ol>
 

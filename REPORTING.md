@@ -23,8 +23,9 @@ need this repository file in order to render.
   subpage — standalone mirror, per-section/per-platform page, or chapter fragment rendered
   standalone — must carry a visible back-link to the main report page (e.g. “← Back to main
   report” in the header/nav, keyboard-accessible, correct relative path at the subpage's own
-  directory depth), emitted by the generator by default. Verify the back-link resolves from
-  every subpage depth.
+  directory depth), emitted by the generator by default, and must use the same theme as the
+  main report page (same light/dark mode, palette, and typography — no subpage left on a
+  different or dark-only theme). Verify the back-link resolves from every subpage depth.
 - **Live search + `#` heading jumps.** Include an always-available live search box; on
   multipage or tabbed reports, provide it on every page/tab or as document-wide search. Filter
   matching section headings and content in real time without reloading. Results should identify
@@ -171,14 +172,22 @@ finishing, verify:
 - [ ] Every code sample is syntax-highlighted and preceded by a standalone plain-English
       paragraph explaining what it does.
 - [ ] Every subpage/mirror carries a working back-link to the main report page at its own
-      directory depth.
+      directory depth and uses the same theme (light/dark mode, palette, typography) as the
+      main report page.
 - [ ] Rescan completeness (updater runs): every subproject and section rechecked against its
       README task/deliverables; each section verified filled-in and up to date, or explicitly
       marked not checked/gap in PROGRESS.md.
 - [ ] Adversarial double-check (doubleagent pass): factual claims re-verified against primary
       sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
-      challenged, and presentation confirmed tidy/camera-ready at narrow and wide viewports;
-      the producing agent does not grade its own work.
+      challenged, presentation confirmed tidy/camera-ready at narrow and wide viewports,
+      table cells wrapping more than 2 lines checked (widen columns where possible, otherwise
+      scrollable table with floating/frozen header), every `[not-checked]`/gap cell verified
+      intentional (unresolvable here, resolution path recorded — not a leftover placeholder),
+      every mentioned file/path (e.g. `notes/*.html`, sibling pages) verified as a working
+      relative link at the correct depth, every subpage/mirror verified on the main report
+      page's theme (same light/dark mode, palette, typography), and every subpage/mirror
+      verified to back-link to the main report page at its own depth; the producing agent
+      does not grade its own work.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
 visual polish, accuracy, citations, numbering, source labels, captions, tables, figures, and

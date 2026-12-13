@@ -4,6 +4,9 @@ Experiments in autonomous deep research: a set of projects that test how well AI
 can investigate complex technical topics and turn their findings into self-contained,
 interactive reports.
 
+**Live site:** [emchan.github.io/researchagent](https://emchan.github.io/researchagent/) — the
+published Pages site for all reports below.
+
 ## Purpose
 
 The research question is whether an AI agent can gather sources, read code and papers,
@@ -19,14 +22,14 @@ mapping itself lives in the Cross-project map below.
 
 | Project | Focus | Boundaries and cross-references |
 | :--- | :--- | :--- |
-| **[applications](applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
-| **[disruptive](disruptive/)** | Horizon scanning for upcoming trends across frontier-lab GitHub, research papers, Hot Chips, company news, and repo-mentioned vendors; groups findings by timeframe; scores likely impact + industry disruption + confidence; interactive impact-vs-timeframe + disruption chart. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [applications](applications/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
-| **[llm](llm/)** | Popular LLM architectures and trends: model mechanisms, evolution, timelines, benchmarks, evolution diagrams, and research directions. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
-| **[aihw](aihw/)** | AI hardware itself: systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, power/thermal, reliability, and vendor hardware manuals. | [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
-| **[hwaccel](hwaccel/)** | Real-world hardware acceleration: kernel catalogs, per-project findings, non-CUDA optimization, dependency resolution, call graphs, backend gaps, and repository evidence. | [aihw](aihw/README.md) · [tensorverify](tensorverify/README.md) |
-| **[tensorverify](tensorverify/)** | Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability. | [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [isa-sage](isa-sage/README.md) |
-| **[isa-sage](isa-sage/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) |
-| **[agentic-ecosystem](agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
+| **[applications](https://emchan.github.io/researchagent/applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
+| **[disruptive](https://emchan.github.io/researchagent/disruptive/)** | Horizon scanning for upcoming trends across frontier-lab GitHub, research papers, Hot Chips, company news, and repo-mentioned vendors; groups findings by timeframe; scores likely impact + industry disruption + confidence; interactive impact-vs-timeframe + disruption chart. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [applications](applications/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
+| **[llm](https://emchan.github.io/researchagent/llm/)** | Popular LLM architectures and trends: model mechanisms, evolution, timelines, benchmarks, evolution diagrams, and research directions. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
+| **[aihw](https://emchan.github.io/researchagent/aihw/)** | AI hardware itself: systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, power/thermal, reliability, and vendor hardware manuals. | [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
+| **[hwaccel](https://emchan.github.io/researchagent/hwaccel/)** | Real-world hardware acceleration: kernel catalogs, per-project findings, non-CUDA optimization, dependency resolution, call graphs, backend gaps, and repository evidence. | [aihw](aihw/README.md) · [tensorverify](tensorverify/README.md) |
+| **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability. | [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [isa-sage](isa-sage/README.md) |
+| **[isa-sage](https://emchan.github.io/researchagent/isa-sage/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) |
+| **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
 
 ## Cross-project map
 
@@ -94,6 +97,11 @@ a topic is already covered.
   each project's published page with a relative link (`<slug>/`) rather than an absolute
   Pages/GitHub URL or a checked-in output copy ([REPORTING.md](REPORTING.md#repository-level-index)
   is canonical). Per-project sections may additionally link the GitHub source tree.
+- **Published-site links in this README:** link to the live GitHub Pages site
+  (`https://emchan.github.io/researchagent/`, per-subproject `.../<slug>/`), not to `github.com`
+  repo/tree URLs — README readers should land on the published reports. The generated root
+  `index.html` itself keeps relative `<slug>/` links (see above) so it works on Pages, GitHub,
+  forks, and local serving alike.
 - **Rescan everything on updater runs:** when `researchagent-podman.sh` runs its directive
   (goal-mode) updater, rescan **all** subprojects and sections against their README task and
   deliverables — never assume a previously filled section is still current. Double-check that
@@ -105,7 +113,15 @@ a topic is already covered.
   factual claims against primary sources (not the repo's own summaries), hunt outdated
   versions/dates/links/tooling, challenge duplication and ownership drift, and check the result
   is in tidy, camera-ready order (structure, flow, links, formatting at narrow/wide viewports).
-  Findings are fixed or honestly recorded as gaps in PROGRESS.md; the producing agent does not
+  For tables specifically, flag any cell wrapping more than 2 lines: widen the column so the cell
+  does not excessively overflow where possible, otherwise make the table scrollable with a
+  floating/frozen header. Also verify every `[not-checked]`/gap cell is intentional (a fact that
+  could not be checked, with what would resolve it recorded — not a leftover placeholder), every
+  mentioned file/path (e.g. `notes/*.html` or a sibling-project page) is a working relative link
+  at the correct directory depth rather than bare code text, every subpage/mirror uses the same
+  theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror
+  carries a working back-link to its main report page at its own depth. Findings are fixed or
+  honestly recorded as gaps in PROGRESS.md; the producing agent does not
   grade its own work ([REPORTING.md](REPORTING.md#review-checklist) is canonical).
 
 ## Publishing (GitHub Pages / Jekyll task)

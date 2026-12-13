@@ -2,7 +2,8 @@
 
 > QEMU system targets: `qemu-system-riscv64`, `qemu-system-riscv32` (TCG + KVM; OpenSBI;
 > `-cpu` exposes extension props). Implementation reference: RISC-V unprivileged / privileged
-> specs; `riscv-matrix` task-group repos; `instructionsets.com/risc-v/`.
+> specs; matrix TG repos (`riscv/integrated-matrix-extension`, `riscv/riscv-vme`,
+> `riscv/riscv-attached-matrix-extension`; re-verified 2026-12-12); `instructionsets.com/risc-v/`.
 
 ## 5.1 Version timeline (extension -> instruction count)
 
@@ -36,7 +37,7 @@ Counts from `instructionsets.com/risc-v/extensions/` `[verified]`:
 | Zawrs | ratified | 2 | (wait-on-reserved? `[not-checked]`) |
 | Zvbb / Zvbc / Zvkg / Zvkned / Zvknh | ratified/draft | 14/2/1/6/3 | VAESDF/VAESDM/VAESEF/VAESEM/VAESKF1/VAESKF2 (Zvkned) `[verified]` |
 | Zvamo (draft) | draft | 14 | (vector atomics; not in catalog) |
-| **matrix TGs: IME / VME / AME** | **in development (not ratified)** | `[not-checked]` | `riscv-matrix/tg/ime`, `/tg/vme`, `/tg/ame`; IME = int matrix ext, VME = vector matrix ext, AME = ? `[not-checked]` |
+| **matrix TGs: IME / VME / AME** | **in development (not ratified)** | `[not-checked]` | `riscv/integrated-matrix-extension` (IME), `riscv/riscv-vme` (VME), `riscv/riscv-attached-matrix-extension` (AME); IME = Integrated Matrix Extension, VME = Vector Matrix Extension, AME = Attached Matrix Extension `[verified]` (RISC-V Tech Hub wiki; TG charters; re-verified 2026-12-12) |
 | H (hypervisor) | ratified | 9 | (hypervisor ext) |
 | Privileged | ratified | 5 | (privilege) |
 | Pseudo | (assembler) | 26 | (pseudo-instructions) |
@@ -61,13 +62,20 @@ From `instructionsets.com/risc-v/extensions/v/` (165 forms; sample of real mnemo
 
 ## 5.3 Matrix task groups (not ratified)
 
-The RISC-V matrix task groups are **in development, not ratified** as of the sources seen:
-- `riscv-matrix/tg/ime` — Integer Matrix Extension
-- `riscv-matrix/tg/vme` — Vector Matrix Extension
-- `riscv-matrix/tg/ame` — (matrix extension; full name `[not-checked]`)
+The RISC-V matrix task groups are **in development, not ratified** as of the sources seen
+(re-verified against primary sources 2026-12-12: IME at Freeze stage —
+`riscv/integrated-matrix-extension` releases, "Zvvm family of Integrated Matrix
+Extensions"; VME at Development Milestone — `riscv/riscv-vme` + VMEX wiki ratification
+plan; AME at charter stage — `riscv/riscv-attached-matrix-extension` +
+riscv-admin/attached-matrix-extension charter):
+- `riscv/integrated-matrix-extension` — **I**ntegrated **M**atrix **E**xtension (IME)
+- `riscv/riscv-vme` — **V**ector **M**atrix **E**xtension (VME; Zvt family)
+- `riscv/riscv-attached-matrix-extension` — **A**ttached **M**atrix **E**xtension (AME) `[verified]`
+  (RISC-V Tech Hub wiki "Attached Matrix Extension"; riscv-admin/attached-matrix-extension
+  charter: "an attached matrix unit executes instructions that are part of the processor")
 
 Instruction mnemonics / encodings `[not-checked]` — the TGs are not ratified, so no stable ISA.
-Recorded as a gap; see `tensorverify/notes/riscv-formal.html` for the formal-semantics view.
+Recorded as a gap; see [`tensorverify/notes/riscv-formal.html`](../tensorverify/notes/riscv-formal.html) for the formal-semantics view.
 
 ## 5.4 Cross-ISA equivalents (RISC-V <-> others)
 

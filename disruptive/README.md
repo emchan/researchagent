@@ -30,6 +30,14 @@ For every finding, answer:
 9. **What would confirm, weaken, falsify, accelerate, or delay it?**
 10. **What should we watch or test?**
 
+**Tone and register:** write as an **academic survey**, not a market/consultancy report — no
+Gartner/McKinsey-style hype, market-sizing rhetoric, vendor superlatives, or ungrounded forecasts.
+Explain each technology in understandable terms for a technical reader outside its subfield: what
+it is, how it works at a level they can follow, why it is emerging now, what evidence supports it,
+and what its impact would be — with specific links/references (papers, primary sources) for the
+details instead of self-contained marketing claims. Impact/disruption scores must read as argued
+assessments tied to evidence, never as sales language.
+
 ## Source watchlist
 
 Check current sources at the report snapshot date. Re-resolve organization / repository names
@@ -48,9 +56,10 @@ or marketing alone.
 
 Known starting points, verify current paths:
 
-- **OpenAI:** `https://github.com/openai`
-- **Anthropic:** `https://github.com/anthropics`
-- **DeepSeek:** `https://github.com/deepseek-ai`
+- **OpenAI:** `https://github.com/openai`; news/blog `https://openai.com/news/`
+- **Anthropic:** `https://github.com/anthropics`; news `https://www.anthropic.com/news`
+- **DeepSeek:** `https://github.com/deepseek-ai`; site/research announcements `https://www.deepseek.com/`
+  (no classic blog; `api-docs.deepseek.com/news/` 404s — do not cite)
 - **Qwen:** `https://github.com/QwenLM`
 - **Google DeepMind / Google Research:** `https://github.com/google-deepmind`,
   `https://github.com/google-research`, Google Research publications, TPU / Gemini / DeepMind
@@ -72,6 +81,15 @@ Known starting points, verify current paths:
   **Fireworks**, **GroqCloud**, **OpenRouter**, **Perplexity**, **Cursor**, **Cognition**,
   **Replit**, **GitHub**, **Vercel**, **Cloudflare**, **Linux Foundation**, **RISC-V**,
   and any additional companies named in sibling researchagent projects.
+- **Hazy Research (Stanford):** `https://hazyresearch.stanford.edu/` + blog
+  `https://hazyresearch.stanford.edu/blog/` — disruptive-pattern primary research (representation
+  alignment / Plato's Key, latent communication, MLPs as Hebbian memories); first tracked entry:
+  Plato's Key (2026-11-25, `https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key`).
+- **Rohan Paul (secondary/aggregator feed):** X `https://x.com/rohanpaul_ai` (@rohanpaul_ai,
+  daily AI-analysis posts) + newsletter "Rohan's Bytes" `https://www.rohan-paul.com/` (daily
+  curated AI developments). Horizon-scan signal only: `reported` at best — re-verify every claim
+  against primary sources before stating it; never cite the feed as sole evidence for a finding.
+  (Added 2026-12-12, host-queued.)
 - **Odyssey (world models):** `https://odyssey.systems/`; company news + engineering blog
   (e.g. AWS ML blog, 2026-12-08, "Odyssey's path to real-time world model inference on Amazon
   EC2 P6-B200" — `https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/`):
@@ -89,6 +107,16 @@ Known starting points, verify current paths:
   MoE research) + vendor announcements when relevant; treat bandwidth/latency/cost claims as
   `reported` until primary check. Canonical homes once checked: technique in `llm/`, backend
   evidence in `hwaccel/`, serving economics in `agentic-ecosystem/`.
+- **Embedding-retrieval theoretical limits (topic watch):** Weller, Boratko, Naim & Lee,
+  "On the Theoretical Limitations of Embedding-Based Retrieval" (`https://arxiv.org/abs/2508.21038v2`,
+  arXiv:2508.21038v2 [cs.IR]; v1 2025-08-28, v2 2026-03-12; accepted to ICLR'26). Connects
+  learning-theory results to embedding dimension: the number of top-k document subsets a query can
+  return is dimension-bounded (sphere-packing lower bound on d); free-embedding experiments and the
+  LIMIT stress-test dataset show state-of-the-art single-vector retrieval models fail even simple
+  queries. Disruptive angle: a theoretical ceiling on the core RAG primitive argues for
+  dimension-aware / multi-vector / set-valued retrieval architectures. Canonical home for the
+  embedding-model discussion: `llm/` (Ch 3 limits table + References); primary PDF:
+  `https://arxiv.org/pdf/2508.21038v2` per REPORTING paper-access rules.
 - **Organizations + repositories mentioned in other repositories.** Harvest named labs,
   companies, vendors, authors, foundries, suppliers, customers, frameworks, kernels, models,
   tools, accelerators, memories, interconnects, clouds, benchmarks, and source links from:
@@ -293,7 +321,11 @@ adoption, or industry impact.
 ### Required impact-vs-timeframe + disruption visualization
 
 Create an interactive infographic **“Impact vs. timeframe + industry disruption”**. Preserve a
-synchronized findings table + chart. Required encoding:
+synchronized findings table + chart. This chart sits at the **top of the report** (after the
+executive summary), and **every major section additionally carries its own meaningful interactive
+infographic** per REPORTING (hover/click/focus details + accessible shared detail bar, responsive
+fluid sizing verified at ~375px and ≥1600px, section-numbered captions, explicit N/A for empty
+combinations — never blank, never merely lists/cards of text). Required encoding:
 
 - **X axis:** required timeframe order: **Already implemented → Currently unfolding → 6 months
   in advance → 1–2 years → 3 years → 5+ years → 15+ years**. Show horizon relative to snapshot
@@ -353,7 +385,10 @@ synchronized findings table + chart. Required encoding:
 7. **Write findings by timeframe.** Group rows under required timeframes; executive summary;
    already implemented; currently unfolding; 6 months; 1–2 years; 3 years; 5+ years; 15+ years;
    verified + speculative; industry disruption + impact; recommendations; monitoring + tests;
-   source notes + references + what couldn't be checked.
+   source notes + references + what couldn't be checked. Every technology/finding gets **2–3
+    paragraphs of prose description** here (what changed, why it matters, evidence + confidence,
+    what would change the assessment), grounded in the finding's table row + sources — table rows
+    alone do not satisfy depth.
 8. **Cross-reference + verify.** Check original sources + links + PDFs + accuracy + numeric
    claims + version + date + quotes + repo + paper + conference + Hot Chips + company + hardware
    + claims + evidence + confidence + output; check output + shared scaffolding + rendering;
@@ -370,7 +405,12 @@ confidence; likely impact + disruption + rationale; evidence + citations + PDF l
 would change assessment; recommendations + monitoring + verification + falsification; winners +
 losers; obsolete technologies + workflows + business models; new bottlenecks; scenarios +
 conditions; cross-project implications; references + source notes; model + generation date +
-AI-generated disclaimer; what was checked + not checked. Render + verify per `REPORTING`.
+AI-generated disclaimer; what was checked + not checked; **2–3 paragraphs of prose per
+technology/finding** (Findings by timeframe, beyond the table row); **interactive infographic at
+the top of the report + a meaningful interactive infographic per major section**, per REPORTING
+(responsive, section-numbered, explicit N/A never blank, self-contained); academic-survey tone throughout (understandable
+explanations, linked references for details, argued impact — no market-report hype). Render +
+verify per `REPORTING`.
 
 ## Cross-project references
 

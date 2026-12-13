@@ -3,11 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Static analysis — transformers</title>
 <style>
-:root{--bg:#f6f8fc;--panel:#fff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;
---accent2:#0e7a41;--bad:#b3261e;--line:#d6deef}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;
---muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--bad:#ff7d7d;--line:#2a3550}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+:root{--bg:#f6f8fa;--panel:#fff;--panel2:#e8eef5;--ink:#0f172a;--muted:#475569;--accent:#1f3b5c;
+--accent2:#2d6a4f;--bad:#b3261e;--line:#dbe3ec}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px;overflow-wrap:anywhere}
 a{color:var(--accent)}
 .backlink{margin:0 0 12px}.backlink a{font-weight:600}
@@ -24,6 +22,9 @@ margin:16px 0;display:none}
 section.panel.on{display:block}
 h2{border-bottom:2px solid var(--line);padding-bottom:.3em;margin-top:.2em}
 table{border-collapse:collapse;width:100%;font-size:.82rem;margin:.6em 0}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.tablewrap thead th{position:sticky;top:0;z-index:2}
 th,td{border:1px solid var(--line);padding:.3em .45em;text-align:left;vertical-align:top}
 th{background:var(--panel2);cursor:pointer;user-select:none}
 tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}

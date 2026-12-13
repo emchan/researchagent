@@ -229,3 +229,59 @@ isa-sage; nearest neighbour is agentic-ecosystem NVMe KV-tier material. Canonica
 checked: technique `llm/`, backend evidence `hwaccel/`, economics `agentic-ecosystem/`.
 Claims from serving-system sources tagged `reported` until primary check. Companion task
 notes added to llm/README.md Ch.3 and hwaccel/README.md step 13 (MoE GEMM family).
+
+## 2026-12-12 — follows verified + added: frontier-lab channels, Hazy Research, Rohan Paul (host-queued set)
+
+README Source watchlist state verified this run (host-encoded entries present, NOT duplicated):
+OpenAI (https://github.com/openai + https://openai.com/news/), Anthropic (https://github.com/anthropics
++ https://www.anthropic.com/news), DeepSeek (https://github.com/deepseek-ai +
+https://www.deepseek.com/; no classic blog — api-docs.deepseek.com/news/ 404s, not cited),
+Hazy Research (https://hazyresearch.stanford.edu/ + /blog/, first tracked entry Plato's Key
+2026-11-25). Added this run per the 14:21-CST host queue: Rohan Paul as a
+secondary/aggregator feed (X @rohanpaul_ai + "Rohan's Bytes" https://www.rohan-paul.com/) —
+horizon-scan signal only, `reported` at best, never sole evidence for a finding. Rationale for
+the frontier-lab follows: watch primary channels at source instead of via aggregators/secondary
+coverage. Regenerated report (see next entries) reflects the updated watchlist.
+
+## 2026-12-12 — queued sources integrated: MOAT (-> hwaccel), embedding-retrieval limits (-> llm + watch), Plato's Key (-> llm + watch)
+
+- MOAT (AMD, Migration Orchestration via Automated Translation;
+  https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html, 2026-12-11,
+  Jeff Daily; https://github.com/AMD-Ecosystem/moat): canonical home hwaccel (docs/drivers.md
+  "AI-agent CUDA→HIP portability at scale: MOAT"); cross-link note in agentic-ecosystem/README.md
+  (agent-pipeline roles + human PR-approval fence). Verified facts (`reported` — vendor blog,
+  fetched 2026-12-12): 5 agent roles (intake/planner/porter/reviewer/validator); 127 completed
+  CUDA->HIP ports as of 2026-11-30 (587 screened, 179 forks); 119 upstream PRs opened / 38
+  merged; ~111M agent tokens, 1,992 failed builds; wave64/wave32/Windows validation gates; 93
+  runtime fault patterns -> open moat-cuda-to-rocm skill; >=70 latent project bugs, 45 ROCm
+  issues, 8 LLVM bugs. hwaccel/index.html + docs mirrors regenerated via
+  make_findings_html.py; checker EXIT=0 (0 FAIL).
+- arXiv:2508.21038v2 (Weller, Boratko, Naim & Lee, "On the Theoretical Limitations of
+  Embedding-Based Retrieval"; v1 2025-08-28, v2 2026-03-12; accepted ICLR'26): canonical home
+  llm (Ch 3 limits-table row + frontiers item + References w/ primary PDF link); disruptive
+  topic-watch bullet added to README Source watchlist this run (theoretical ceiling on the core
+  RAG primitive -> dimension-aware/multi-vector retrieval research).
+- Plato's Key (Cheng, Liu, Yau & Re, Stanford Hazy Research, 2026-11-25;
+  https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key): PRIMARY; canonical home llm
+  (Ch 3 frontiers item + References); disruptive topic-watch covered by the Hazy Research watchlist
+  entry. Medium popularization (Tanmay Bansal, 2026-12-04,
+  https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7)
+  recorded as [secondary] color only; re-checked this run: member-only story, intro accessible;
+  all claims verified against the primary (rotation+scale transfer median 41% vs 55% self-swap,
+  chaining 99%, 256 PCs 74%, dark memories 18%).
+
+## 2026-12-13 — FULL-REGENERATE run (attempt 2): verification + close-out (append-only)
+
+- Regeneration re-verified byte-stable (sha256 -c 13/13 OK); prose coverage re-measured by
+  importing findings_prose: PROSE = 28 findings, paragraph counts min=max=3 (28x3 requirement
+  met); 4 section-numbered infographics (source map, horizon plot, winners/losers flow,
+  monitoring-signals graph) + required impact-vs-timeframe chart immediately after the executive
+  summary; hidden N/A notice per figure; zero external asset loads (self-contained); dated copy
+  = index.html + the single documented back-link line (diff line 158 only).
+- Screenshot-verified at 375 + 1600: overflow-x 0, 0 console errors, all six chart SVGs
+  populated, #detail-bar shows/hides on hover, #ig-detail-bar opens with body text. Hype scan:
+  no market-report rhetoric remains (only analytical "hype-check required" tags and the
+  impact-rubric label "5 — transformative"). Pages URLs: 9/9 HTTP 200.
+- Doubleagent subagent died twice with engine 500 (context size) at close-out in this and prior
+  attempts; per directive fallback a bounded self-adversarial pass over the identical checklist
+  was run in its place by the main session (substitution recorded in root PROGRESS.md).

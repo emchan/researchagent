@@ -7,20 +7,20 @@ isa-sage. All links are relative within `/content`. Gaps are marked; nothing is 
 
 | isa-sage topic | tensorverify source | What it provides |
 |---|---|---|
-| AMD CDNA3 MFMA / CDNA5 WMMA | `../tensorverify/notes/mi300x-cdna3-isa.html`, `../tensorverify/notes/cdna5-isa.html` | verified V_MFMA_* / V_WMMA_* mnemonics, shape spaces, TDM/MWAIT/cluster barriers |
-| Intel AMX (CPU matrix) | `../tensorverify/notes/intel-amx.html` | AMX tile / TDPBSSD / TDPBF16PS |
-| Intel vISA / Xe DPAS | `../tensorverify/notes/intel-visa.html` | Xe GPU matrix path |
-| Arm SME | `../tensorverify/notes/arm-sme.html` | SME FMOPA/FMOPS/UMOPA, ZA tile |
-| RISC-V formal semantics | `../tensorverify/notes/riscv-formal.html` | RISC-V formal model |
-| Trainium / Neuron | `../tensorverify/notes/trainium-arch.html` | TensorE 128x128 systolic vs vector |
-| formal-verification tools | `../tensorverify/notes/*.html` (lean/kani/... ) | verification methodology context |
+| AMD CDNA3 MFMA / CDNA5 WMMA | [`../tensorverify/notes/mi300x-cdna3-isa.html`](../tensorverify/notes/mi300x-cdna3-isa.html), [`../tensorverify/notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html) | verified V_MFMA_* / V_WMMA_* mnemonics, shape spaces, TDM/MWAIT/cluster barriers |
+| Intel AMX (CPU matrix) | [`../tensorverify/notes/intel-amx.html`](../tensorverify/notes/intel-amx.html) | AMX tile / TDPBSSD / TDPBF16PS |
+| Intel vISA / Xe DPAS | [`../tensorverify/notes/intel-visa.html`](../tensorverify/notes/intel-visa.html) | Xe GPU matrix path |
+| Arm SME | [`../tensorverify/notes/arm-sme.html`](../tensorverify/notes/arm-sme.html) | SME FMOPA/FMOPS/UMOPA, ZA tile |
+| RISC-V formal semantics | [`../tensorverify/notes/riscv-formal.html`](../tensorverify/notes/riscv-formal.html) | RISC-V formal model |
+| Trainium / Neuron | [`../tensorverify/notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html) | TensorE 128x128 systolic vs vector |
+| formal-verification tools | [`../tensorverify/notes/`](../tensorverify/index.html) (`*.html`, lean/kani/...) | verification methodology context |
 
 ## 13.2 isa-sage -> aihw
 
 | isa-sage topic | aihw source | What it provides |
 |---|---|---|
-| memory-ordering / coherence models | `../aihw/findings-qwen4-35b-a3b.html` | x86-TSO vs weak (Arm/RISC-V/POWER) vs GPU relaxed models |
-| accelerator memory hierarchy | `../aihw/README.md`, `../aihw/index.html` | cache / LDS / HBM hierarchy context |
+| memory-ordering / coherence models | [`../aihw/findings-qwen4-35b-a3b.html`](../aihw/findings-qwen4-35b-a3b.html) | x86-TSO vs weak (Arm/RISC-V/POWER) vs GPU relaxed models |
+| accelerator memory hierarchy | [`../aihw/README.md`](../aihw/README.md), [`../aihw/index.html`](../aihw/index.html) | cache / LDS / HBM hierarchy context |
 
 > The ISA-level atomics/sync mapping (chapter 11.3) is the **ISA** view; the **microarchitectural**
 > memory-ordering and coherence discussion lives in aihw. Cross-reference, not duplication.
@@ -29,14 +29,14 @@ isa-sage. All links are relative within `/content`. Gaps are marked; nothing is 
 
 | isa-sage topic | hwaccel source | What it provides |
 |---|---|---|
-| kernel dispatch per backend | `../hwaccel/README.md`, `../hwaccel/static.html`, `../hwaccel/index.html` | CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch |
-| static analysis of kernels | `../hwaccel/static-analysis/` | kernel-level static analysis |
+| kernel dispatch per backend | [`../hwaccel/README.md`](../hwaccel/README.md), [`../hwaccel/static.html`](../hwaccel/static.html), [`../hwaccel/index.html`](../hwaccel/index.html) | CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch |
+| static analysis of kernels | [`../hwaccel/static-analysis/`](../hwaccel/static.html) (per-kernel pages, aggregate in [`../hwaccel/static.html`](../hwaccel/static.html)) | kernel-level static analysis |
 
 ## 13.4 Back-links (those repos -> isa-sage)
 
 Each repo's `PROGRESS.md` carries an appended timestamped entry linking back to
-`../isa-sage/index.html` (the isa-sage report). This makes the linking bidirectional without
-modifying any existing content (append-only).
+[`../isa-sage/index.html`](../isa-sage/index.html) (the isa-sage report). This makes the linking
+bidirectional without modifying any existing content (append-only).
 
 ## 13.5 Scope note
 

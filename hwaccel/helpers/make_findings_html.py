@@ -1500,7 +1500,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <h1 id=infographic-heading>Infographics <a class=perma href="#infographic" title="Link to the Infographics tab" aria-label="Permalink to the Infographics tab">#</a></h1>
   <h2>All infographics in this report</h2>
   <p>Every infographic in this report and where it lives. The four dependency/coverage views are shown below with the buttons; the rest open in their home tab.</p>
-  <table class=infolist><thead><tr><th>Infographic</th><th>Home tab</th><th>What it shows</th><th>View</th></tr></thead><tbody>
+  <div class=tablewrap><table class=infolist><thead><tr><th>Infographic</th><th>Home tab</th><th>What it shows</th><th>View</th></tr></thead><tbody>
   <tr><td>Combined dependency + coverage PNG</td><td>Infographics / Executive summary</td><td>Project lineage tree plus project × backend coverage heatmap</td><td><button class=iv data-view=png>Show here</button></td></tr>
   <tr><td>Project lineage tree (SVG)</td><td>Infographics</td><td>Fork / lineage graph of the cloned projects</td><td><button class=iv data-view=svg>Show here</button></td></tr>
   <tr><td>Project × backend coverage table</td><td>Infographics / Executive summary</td><td>Coverage counts per project and backend label</td><td><button class=iv data-view=table>Show here</button></td></tr>
@@ -1508,7 +1508,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <tr><td>Framework → library → driver → hardware chain</td><td>Executive summary</td><td>Layer chain from frameworks through libraries and the Linux compute driver to accelerator hardware</td><td><a href="#driverchain">Open</a></td></tr>
   <tr><td>Dispatch swimlane</td><td>Dispatch path</td><td>One operator dispatch per layer, operation × backend toggles — including All-reduce × NCCL/RCCL cross-machine trace (§9)</td><td><a href="#dsw">Open</a></td></tr>
   __ACADLIST__
-  </tbody></table>
+  </tbody></table></div>
   <div class=controls>
     <button class=iv on data-view=png>Combined PNG</button>
     <button class=iv data-view=svg>Lineage (SVG)</button>

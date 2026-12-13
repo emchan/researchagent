@@ -67,6 +67,11 @@ assets) — with:
 - MoE expert placement and streaming strategies: HBM-resident vs host-/NVMe-resident experts,
   on-demand expert streaming/prefetch from SSD (GPU-direct storage), expert caching, and the
   latency/cost trade-offs vs KV-cache strategies (added 2026-12-11; no coverage before).
+- Theoretical limits of embedding-based retrieval + cross-LLM representation alignment (added
+  2026-12-12): single-vector top-k returnable subsets are dimension-bounded (Weller, Boratko,
+  Naim & Lee, arXiv:2508.21038v2, ICLR'26; LIMIT dataset) and a closed-form rotation+scale
+  transfers factual key representations between LLMs (Plato's Key, Stanford Hazy Research,
+  2026-11-25); coverage in Ch 3 limits table + frontiers list + References.
 
 ### References
 

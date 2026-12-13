@@ -79,3 +79,17 @@ book index (../index.html); assemble.py rebases them to in-book #main links when
 assembling and re-applies .tablewrap responsive wrapping by construction (skeleton
 lacked it). Book regenerated (35 fragments, 0 placeholders; index copy identical),
 parser/back-link audits clean, in-container checker passes the book at 375/1600px.
+
+## 2026-12-12 — topic watch added: MOAT agent-pipeline CUDA→HIP porting (AMD)
+
+Cross-link note added to README.md (Cross-project references section): AMD MOAT
+(https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html,
+2026-12-11, Jeff Daily; repo https://github.com/AMD-Ecosystem/moat) as a concrete instance of
+the role-divided agent pipeline + human PR-approval fence this report's orchestration chapters
+discuss. Key verified facts (`reported` — vendor blog, fetched 2026-12-12): five roles (intake,
+planner, porter, reviewer, validator); 127 completed CUDA→HIP ports as of 2026-11-30 (587
+candidates screened, 179 forks); 119 upstream PRs opened, 38 merged; ~111M agent tokens, 1,992
+failed builds; wave64/wave32/Windows validation gates; 93 runtime fault patterns published as the
+open moat-cuda-to-rocm skill; ≥70 latent project bugs, 45 ROCm issues, 8 LLVM bugs found.
+Canonical kernel/backend home stays hwaccel (docs/drivers.md); this note is the pipeline-pattern
+cross-link only. No book chapter regeneration required (note-level only).

@@ -2,7 +2,7 @@
 
 > **No QEMU system target.** QEMU does not emulate AMD GPU ISAs. Implementation reference: AMD
 > Instinct CDNA ISA guides (CDNA3 / CDNA5), ROCm / AMD GPU-IR docs, `instructionsets.com/amdgpu/`.
-> Cross-links: tensorverify `notes/mi300x-cdna3-isa.html`, `notes/cdna5-isa.html`.
+> Cross-links: tensorverify [`notes/mi300x-cdna3-isa.html`](../tensorverify/notes/mi300x-cdna3-isa.html), [`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html).
 
 ## 8.1 Architecture generations
 
@@ -15,8 +15,8 @@
 
 ## 8.2 CDNA3 (MI300X) vs CDNA5 (MI450-class) — version diff table `[verified]`
 
-Sources: tensorverify `notes/mi300x-cdna3-isa.html` (CDNA3, 561-page PDF, 2025-08-05) and
-`notes/cdna5-isa.html` (CDNA5, 832-page PDF, 2026-07-27). Verified facts:
+Sources: tensorverify [`notes/mi300x-cdna3-isa.html`](../tensorverify/notes/mi300x-cdna3-isa.html) (CDNA3, 561-page PDF, 2025-08-05) and
+[`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html) (CDNA5, 832-page PDF, 2026-07-27). Verified facts:
 
 | Feature | CDNA3 (MI300X) | CDNA5 (MI450-class) | Delta |
 |---|---|---|---|
@@ -77,7 +77,7 @@ From `instructionsets.com/amdgpu/categories/` (19 categories):
 
 ## 8.5 Cross-links
 
-- tensorverify: `notes/mi300x-cdna3-isa.html`, `notes/cdna5-isa.html`, `notes/intel-amx.html`,
-  `notes/arm-sme.html`, `notes/trainium-arch.html`.
-- hwaccel: ROCm/HIP kernel dispatch -> `../hwaccel/README.md`.
-- aihw: AMD memory hierarchy / coherence -> `../aihw/`.
+- tensorverify: [`notes/mi300x-cdna3-isa.html`](../tensorverify/notes/mi300x-cdna3-isa.html), [`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html), [`notes/intel-amx.html`](../tensorverify/notes/intel-amx.html),
+  [`notes/arm-sme.html`](../tensorverify/notes/arm-sme.html), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html).
+- hwaccel: ROCm/HIP kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).
+- aihw: AMD memory hierarchy / coherence -> [`../aihw/`](../aihw/index.html).

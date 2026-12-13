@@ -8,7 +8,7 @@ convention, and links to each project's own static-analysis/<PROJECT>/index.html
 
 Usage: python3 helpers/make_static_html.py
 """
-import csv, json, os, glob, html
+import csv, json, os, glob, html, re
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,11 +17,9 @@ MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
 DATE = os.environ.get("REPORT_DATE", "2026-12-09")
 
 CSS = """
-:root{--bg:#f6f8fc;--panel:#fff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;
---accent2:#0e7a41;--bad:#b3261e;--line:#d6deef}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;
---muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--bad:#ff7d7d;--line:#2a3550}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+:root{--bg:#f6f8fa;--panel:#fff;--panel2:#e8eef5;--ink:#0f172a;--muted:#475569;--accent:#1f3b5c;
+--accent2:#2d6a4f;--bad:#b3261e;--line:#dbe3ec}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
 a{color:var(--accent)}
 header{padding:22px 20px 4px;max-width:1200px;margin:0 auto}
@@ -31,6 +29,9 @@ main{max-width:1200px;margin:0 auto;padding:6px 20px 120px}
 section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
 h2{border-bottom:2px solid var(--line);padding-bottom:.3em;margin-top:.2em}
 table{border-collapse:collapse;width:100%;font-size:.84rem;margin:.6em 0}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.tablewrap thead th{position:sticky;top:0;z-index:2}
 th,td{border:1px solid var(--line);padding:.3em .45em;text-align:left;vertical-align:top}
 th{background:var(--panel2);cursor:pointer;user-select:none}
 tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}
@@ -75,6 +76,31 @@ JS = """
 """
 
 def esc(s): return html.escape(str(s), quote=True)
+
+
+def colgroup_for(rows_html):
+    """Per-column min-widths from header + row content (same anti-squeeze idea as
+    isa-sage/helpers/make_isa_html.py): floor = longest unbreakable token, volume =
+    longest cell wrapped to ~6 lines; clamped to [56, 340] px."""
+    CW, PAD, FLOOR, CAP, TARGET = 6.8, 20, 56, 340, 6
+    head = ["Project", "Clone @ revision", "Findings", "high", "medium", "info", "Tools run"]
+    maxtok = [len(h) for h in head]
+    maxchars = [len(h) for h in head]
+    for row in rows_html:
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+        for c, frag in enumerate(cells[:len(maxtok)]):
+            txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", frag))).strip()
+            for tok in txt.split():
+                if len(tok) > maxtok[c]:
+                    maxtok[c] = len(tok)
+            if len(txt) > maxchars[c]:
+                maxchars[c] = len(txt)
+    widths = []
+    for c in range(len(maxtok)):
+        token_px = maxtok[c] * CW + PAD
+        volume_px = (maxchars[c] / TARGET) * CW + PAD
+        widths.append(max(FLOOR, min(CAP, int(max(token_px, volume_px)))))
+    return "<colgroup>" + "".join(f'<col style="min-width:{w}px">' for w in widths) + "</colgroup>"
 
 def main():
     projects = []
@@ -129,7 +155,7 @@ inventoried, not compiled. clang-tidy/cppcheck/semgrep/CodeQL/shellcheck not ins
 <option value="high">has high</option><option value="medium">has medium</option><option value="info">has info</option></select>
 <span id="count" style="color:var(--muted);font-size:.85rem"></span>
 </div>
-<div style="overflow-x:auto"><table id="projtbl" class="sortable">
+<div class="tablewrap"><table id="projtbl" class="sortable">{colgroup_for(rows_html)}
 <thead><tr><th>Project</th><th>Clone @ revision</th><th>Findings</th><th>high</th><th>medium</th><th>info</th><th>Tools run</th></tr></thead>
 <tbody>
 {"".join(rows_html)}

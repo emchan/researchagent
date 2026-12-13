@@ -76,6 +76,84 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
+
+<style id="depth-infographic-css">
+/* shared detail bar (infographics only; the report's own top #detail-bar is untouched) */
+#ig-detail-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--panel, #fff);
+  border-top: 2px solid var(--accent, #2563eb); box-shadow: 0 -4px 16px rgba(0,0,0,.18);
+  max-height: 38vh; overflow: auto; padding: .6rem .9rem; font-size: .92rem; }
+#ig-detail-bar[hidden] { display: none; }
+#ig-detail-bar h3 { margin: 0 1.6rem 0 0; font-size: 1rem; display: inline; }
+#ig-detail-bar-close { position: absolute; top: .35rem; right: .5rem; }
+#ig-detail-bar-body p { margin: .3rem 0; }
+/* infographics */
+figure.infographic { margin: 1rem 0; padding: .6rem; border: 1px solid var(--line, #d0d7de);
+  border-radius: 8px; background: var(--panel, #fff); }
+figure.infographic svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figure.infographic figcaption { font-size: .85rem; color: var(--muted, #57606a); margin-top: .4rem; }
+.ig-grid { stroke: var(--line, #d0d7de); stroke-width: 1; }
+.ig-axis { fill: var(--muted, #57606a); font-size: 12px; }
+.ig-dot { stroke: rgba(0,0,0,.35); stroke-width: 1; cursor: pointer; }
+.ig-cv { fill: #1a7f37; } .ig-cr { fill: #0969da; } .ig-cm { fill: #9a6700; }
+.ig-cg { fill: #cf222e; } .ig-cu { fill: #6e7781; }
+.ig-focus:focus { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }
+.ig-focus.hl rect, .ig-dot.hl { stroke-width: 2.5; }
+.ig-nodelabel { font-size: 11px; fill: var(--ink, #1f2328); }
+.ig-colhead { font-size: 13px; font-weight: 700; fill: var(--ink, #1f2328); }
+rect.ig-node-theme { fill: #ddf4ff; stroke: #0969da; }
+rect.ig-node-Benefits { fill: #dafbe1; stroke: #1a7f37; }
+rect.ig-node-Loses-pressured { fill: #ffebe9; stroke: #cf222e; }
+rect.ig-node-New-bottlenecks { fill: #fff8c5; stroke: #9a6700; }
+rect.ig-node-sig { fill: #fff1f7; stroke: #bf3989; }
+rect.ig-node-find { fill: #f6f8fa; stroke: #57606a; }
+.ig-edge { fill: none; stroke-width: 1.4; opacity: .55; }
+.ig-edge-Benefits { stroke: #1a7f37; } .ig-edge-Loses-pressured { stroke: #cf222e; }
+.ig-edge-New-bottlenecks { stroke: #9a6700; } .ig-edge-confirm { stroke: #1a7f37; }
+.ig-edge-falsify { stroke: #cf222e; stroke-dasharray: 5 3; }
+.ig-filters { margin: .4rem 0; }
+.ig-filters button { margin: .15rem .25rem .15rem 0; padding: .15rem .55rem; border-radius: 999px;
+  border: 1px solid var(--line, #d0d7de); background: var(--panel, #fff); cursor: pointer; font-size: .8rem; }
+.ig-filters button.off { opacity: .45; text-decoration: line-through; }
+.ig-na { padding: .6rem; border: 1px dashed var(--line, #d0d7de); border-radius: 6px;
+  color: var(--muted, #57606a); font-size: .85rem; }
+/* source map tiles */
+#sourcemap { display: flex; flex-wrap: wrap; gap: .4rem; align-items: stretch; }
+.ig-tile { display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  border-radius: 8px; padding: .45rem .55rem; min-width: 108px; min-height: 64px;
+  border: 1px solid var(--line, #d0d7de); background: var(--panel, #fff); }
+.ig-tile:hover, .ig-tile.hl { border-color: var(--accent, #2563eb); }
+.ig-tile-name { font-weight: 600; font-size: .82rem; }
+.ig-tile-meta { font-size: .75rem; color: var(--muted, #57606a); }
+.ig-cat-Frontier-lab { background: #ddf4ff; } .ig-cat-Vendor { background: #fff8c5; }
+.ig-cat-Research-venues { background: #dafbe1; } .ig-cat-Aggregator-feed { background: #ffebe9; }
+.ig-cat-Topic-watch { background: #f6f8fa; } .ig-cat-Company-news { background: #fbefff; }
+/* finding prose blocks */
+.finding-prose { border-left: 3px solid var(--accent, #2563eb); padding: .2rem 0 .2rem .8rem; margin: .9rem 0; }
+.finding-prose h4 { margin: .2rem 0 .3rem; font-size: .98rem; }
+.finding-prose p { margin: .3rem 0; font-size: .93rem; }
+.finding-prose .fp-meta { font-size: .8rem; color: var(--muted, #57606a); }
+/* wide-table treatment (isa-sage convention, host directive 2026-12-12): the
+   generator injects per-column <colgroup> min-widths so no column is squeezed
+   into char-per-line wrapping; wide tables additionally get .scrollmax
+   (max-height scroll container so the sticky thead actually floats) and
+   .freeze-first (column 1 pinned sticky-left with solid backgrounds). */
+.tablewrap.scrollmax{max-height:72vh;overflow:auto}
+.tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:var(--panel,#fff);z-index:1}
+.tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:color-mix(in srgb,var(--panel2,#f6f8fa) 45%,var(--panel,#fff))}
+.tablewrap.freeze-first tbody tr:hover td:first-child{background:color-mix(in srgb,var(--panel2,#f6f8fa) 70%,var(--panel,#fff))}
+.tablewrap.freeze-first thead th:first-child{position:sticky;top:0;left:0;z-index:3}
+.tablewrap.freeze-first thead th{box-shadow:0 1px 0 var(--line,#d0d7de)}
+.tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line,#d0d7de)}
+@media (prefers-color-scheme: dark) {
+  rect.ig-node-theme { fill: #1c3d5a; } rect.ig-node-Benefits { fill: #1a3626; }
+  rect.ig-node-Loses-pressured { fill: #4a1e1e; } rect.ig-node-New-bottlenecks { fill: #3d3417; }
+  rect.ig-node-sig { fill: #3d1e30; } rect.ig-node-find { fill: #2a2f36; }
+  .ig-cat-Frontier-lab { background: #12293d; } .ig-cat-Vendor { background: #33301a; }
+  .ig-cat-Research-venues { background: #16301f; } .ig-cat-Aggregator-feed { background: #3a1d1d; }
+  .ig-cat-Topic-watch { background: #262b31; } .ig-cat-Company-news { background: #331a33; }
+  .ig-nodelabel { fill: #e6edf3; } .ig-colhead { fill: #e6edf3; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,10 +176,11 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 
 <section id="executive-summary">
 <h2>Executive summary</h2>
-<p>The 2026 horizon is dominated by four forces that reinforce each other: <strong>capital concentration</strong> (hyperscaler 2026 capex guidance of roughly $700–828B combined, against a ~$1T market-value erase on capex fears), <strong>physical limits becoming the pacing item</strong> (rack power 10× in four years — 30–40 kW Hopper-era → 120–142 kW GB200/GB300 → 156–227 kW Vera Rubin → ~600 kW Rubin Ultra "Kyber" class; ERCOT's large-load queue at ~420–474 GW of requests vs ~9 GW energized), <strong>measurement infrastructure industrializing</strong> (hardened verifiers, pass^k reliability, unseen-configuration protocols, board divergence), and <strong>authority becoming the control plane</strong> (signed agent mandates, enforceable controls over prompts, account-boundary gatekeeping).</p>
-<p>What is <em>already implemented</em> versus <em>currently unfolding</em> versus <em>guessed</em> matters more than any single announcement: EU AI Act GPAI enforcement began 2026-08-02 <span class="tag t-verified">verified</span> (EC sources); HBM4 entered volume shipment (Samsung Feb 2026, 11.7→13 Gbps/pin, 3.3 TB/s per stack = 2.7× HBM3E) <span class="tag t-reported">reported</span>; agent-adoption surveys show doubling year-over-year (McKinsey: 40% of &gt;$1B-revenue orgs scaling agents, up from 27%; Gartner CIO survey: 37% deployed, up from 17%) while only ~5% of custom enterprise AI tools reach production <span class="tag t-reported">reported</span> (secondary). The findings table below carries 28 findings (27 scored + 1 speculative note) across all seven required timeframe categories, each scored for impact, industry disruption, and confidence, with what-would-change-assessment and recommended attention.</p>
+<p>This report scans the disruptive-technology horizon around large language models as of the 2026-12-08 snapshot. Its method, per the project README, is source-first: every finding carries an explicit confidence tag (verified / reported / guess), a what-would-change-assessment cell, and citations to primary or trade sources; vendor roadmap language is never converted into committed shipment. Twenty-eight findings span the seven required timeframe categories, each scored separately for impact, industry disruption, and confidence — the three axes are kept independent because a verified finding can be low-disruption and a guess can be high-disruption.</p>
+<p>Four structural themes organise the table. First, measurement: evaluation practice is industrialising (f05, f19, f20), which shifts competitive differentiation toward harnesses, verification and governance rather than raw scores. Second, physical limits: rack power density, grid interconnection and memory supply (f02, f09, f22, f23, f27) have become the pacing items, moving siting and utility relationships into the centre of deployment strategy. Third, authority: regulatory enforcement (f01) and agent-interoperability standards (f13) are becoming control planes that shape who can deploy what. Fourth, labour: agent pipelines for kernels (f06), security research (f07), RTL (f18), research synthesis (f19) and clinical documentation (f17) are measurably changing what experts do, with the human role shifting toward approval, fault-pattern curation and verification.</p>
+<p>The distinction between what is already implemented, what is currently unfolding, and what is guessed is the report's primary analytic device: of the 28 findings, 3 are tagged already implemented (f01-f03), 17 currently unfolding (f04-f20), and the remaining horizon categories carry explicit confidence tags rather than commitments. Readers should treat the confidence column as the load-bearing one: it says how much of each claim rests on checked primary sources versus trade reporting versus trajectory extrapolation.</p>
 <p class="figure-label">Executive summary / Table 1 — findings by timeframe (counts)</p>
-<div class="tablewrap"><table class="sortable">
+<div class="tablewrap"><table class="sortable"><colgroup><col style="min-width:97px"><col style="min-width:97px"><col style="min-width:160px"></colgroup>
 <thead><tr><th>Timeframe</th><th>Findings</th><th>Highest-impact items</th></tr></thead>
 <tbody>
 <tr><td>Already implemented</td><td>3</td><td>EU AI Act GPAI enforcement; HBM4 volume shipment; CXL production tiers (Meta Vistara)</td></tr>
@@ -121,7 +200,32 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </ul></div>
 </section>
 
-<section id="snapshot-scope-method">
+
+
+<section id="impact-chart">
+<h2>Impact vs. timeframe + industry disruption (interactive)</h2>
+<p>The required visualization: <strong>X axis</strong> = the seven mandated timeframe categories in order (Already implemented → Currently unfolding → 6 months in advance → 1–2 years → 3 years → 5+ years → 15+ years), relative to the 2026-12-08 snapshot — categorical horizons, not exact dates. <strong>Y axis</strong> toggles between Likely impact 1–5 and Industry disruption 1–5. <strong>Bubble size</strong> = industry disruption 1–5 (in the impact view) or impact 1–5 (in the disruption view — size then encodes the toggled-away metric). <strong>Color</strong> = confidence class (verified / reported / guess / mixed). Hover or focus a dot for the finding summary; click or press Enter to jump to its row in the findings table. A second scatter plots impact vs disruption directly.</p>
+<div class="filterbar">
+<button id="chart-toggle" type="button" style="background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.4em .8em;font-weight:700;cursor:pointer">Y axis: Likely impact ⇄ Disruption</button>
+<span id="chart-mode" style="color:var(--muted);font-size:.85rem">showing: Likely impact (1–5)</span>
+</div>
+<div class="chart-wrap">
+<p class="figure-label">Findings / Figure 1 — impact (or disruption) vs timeframe bubble chart</p>
+<svg id="tf-chart" viewBox="0 0 980 420" class="svg-chart" role="img" aria-label="Bubble chart of findings by timeframe and impact or disruption" style="width:100%;height:auto"></svg>
+<p style="font-size:.8rem;color:var(--muted)">Encoding: x = timeframe category (categorical, snapshot-relative); y = selected score 1–5; bubble area ∝ the other score; color = confidence (green verified, blue reported, red guess, purple mixed). Categorical horizons are not measured dates; scores are judgments with per-row rationale in the findings table. Dots are keyboard-focusable; Enter jumps to the table row.</p>
+</div>
+<div class="chart-wrap">
+<p class="figure-label">Findings / Figure 2 — impact vs disruption scatter (all scored findings)</p>
+<svg id="id-chart" viewBox="0 0 980 380" class="svg-chart" role="img" aria-label="Scatter plot of impact versus disruption for all findings" style="width:100%;height:auto"></svg>
+<p style="font-size:.8rem;color:var(--muted)">Each point is a finding (hover for id/title; click to jump). High-impact/low-disruption points (e.g., metric instability) are localized; high/high points (rack power+grid, capex, HBM4, security agents, price collapse) are the sector-restructuring cluster.</p>
+</div>
+<div class="takeaways"><strong>Takeaways — chart</strong>
+<ul>
+<li>The "Currently unfolding" column carries the mass — most 2026 change is implementation-in-progress, not future promise.</li>
+<li>Size-vs-color separates magnitude from certainty: several high-size dots are red (guess) — high disruption ≠ high confidence.</li>
+<li>Toggle the Y axis to see which findings are impact-heavy vs disruption-heavy; the scatter shows the correlation is not 1:1.</li>
+</ul></div>
+</section><section id="snapshot-scope-method">
 <h2>Snapshot, scope, and method</h2>
 <p><strong>Snapshot:</strong> 2026-12-08 (all web sources accessed 2026-12-08 unless noted; research partials in <code>disruptive/PROGRESS.md</code> carry the same date). <strong>Scope:</strong> AI, hardware, software, research, applications, infrastructure, and business models — frontier labs (OpenAI, Anthropic, DeepSeek, Qwen required; others per the README watchlist), research venues (NeurIPS, ICML, CVPR, arXiv, Hot Chips, and the systems/security venues), company releases, standards, and capital flows. <strong>Method:</strong> primary-source checks where reachable; aggregator/board claims tagged <span class="tag t-reported">reported</span> and never repeated as fact; speculative horizon items tagged <span class="tag t-guess">guess</span> with falsification tests; confidence in existence, mechanism, timeframe, magnitude, and disruption kept distinct where they differ.</p>
 <p><strong>What was checked vs not checked:</strong> checked — EC enforcement dates (digital-strategy.ec.europa.eu; EC presscorner IP_26_1714), AMD/OpenAI deal facts (newsroom.amd.com), HBM4 supplier claims (news.samsung.com; electronicsweekly; globenewswire), Ironwood specs (mlq.ai; arXiv 2606.15870; developers.googleblog.com), Trainium3 (builder.aws.com), China procurement list (tomshardware; scmp), capex guidance (fortune 2026-10-31; walnutinvest; io-fund), MCP/A2A (linuxfoundation.org press; a2a-protocol.org), adoption surveys (mckinsey State of AI 2026; Gartner via secondary). Not checked / unchecked — per-model release dates from lab newsrooms (aggregators used instead), Groq/NVIDIA acquisition primary confirmation, ERCOT/PJM primary market data, Maia/MTIA production detail, Z-Angle silicon specs, CVDP/ChipBench scale. Each unchecked item appears in the findings table or the open-questions appendix with its tag.</p>
@@ -135,8 +239,10 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 
 <section id="source-watchlist">
 <h2>Source watchlist</h2>
+<p>The watchlist below mirrors the Source watchlist section of disruptive/README.md (canonical documentation): frontier-lab primary channels are followed at source rather than through aggregators, and secondary/aggregator feeds are tagged as horizon-scan signals only — claims from them are re-verified against primary sources before being stated. Topic-watch entries mark technique classes whose canonical homes live in sibling projects (llm/ for embedding-retrieval limits, hwaccel/ for SSD-streamed MoE evidence, agentic-ecosystem/ for serving economics).</p>
+<figure class="infographic"><div class="ig-filters" role="group" aria-label="Category filter"><span>Category:</span><button type="button" class="ig-cat-filter" data-cat="Frontier lab">Frontier lab</button><button type="button" class="ig-cat-filter" data-cat="Vendor">Vendor</button><button type="button" class="ig-cat-filter" data-cat="Research venues">Research venues</button><button type="button" class="ig-cat-filter" data-cat="Aggregator feed">Aggregator feed</button><button type="button" class="ig-cat-filter" data-cat="Topic watch">Topic watch</button><button type="button" class="ig-cat-filter" data-cat="Company news">Company news</button></div><div class="ig-svgwrap"><div id="sourcemap"></div></div><p class="ig-na" id="sourcemap-na" hidden>N/A — no items match the current filter combination (adjust filters to show data).</p><p id="sourcemap-count" class="ig-count" aria-live="polite"></p><figcaption>Source watchlist / Figure 1 — source map: each tile is a watched source; tile size scales with the number of findings-table rows it supports; colour = category. Hover, click or focus a tile for pointers + check status in the shared detail bar; category chips filter the map; an empty combination shows an explicit N/A notice. Mirrors the Source watchlist section of disruptive/README.md (2026-12-12).</figcaption></figure>
 <p class="figure-label">Source watchlist / Table 2 — organizations, repos, venues, and check status (2026-12-08)</p>
-<div class="tablewrap"><table class="sortable">
+<div class="tablewrap"><table class="sortable"><colgroup><col style="min-width:280px"><col style="min-width:280px"><col style="min-width:174px"><col style="min-width:202px"></colgroup>
 <thead><tr><th>Organization / source</th><th>Primary pointers</th><th>Check status</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>OpenAI</td><td>github.com/openai; openai.com/index/browsecomp; github.com/openai/mcpfs; github.com/openai/codex-security; github.com/openai/terraform-provider-openai</td><td><span class="tag t-reported">reported</span> via aggregators for model lineup (GPT-5.4/5.5/5.6 Luna, GPT-6 Astra, GPT-6.1 Sol)</td><td>per-model release dates not primary-verified this pass</td></tr>
@@ -155,7 +261,10 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <tr><td>Neoclouds / clouds: CoreWeave, Lambda, Crusoe, Together, Fireworks, GroqCloud, OpenRouter, Perplexity, Cursor, Cognition, Replit, GitHub, Vercel, Cloudflare</td><td>vendor pages; press</td><td><span class="tag t-reported">reported</span> where named in sibling research (Lambda backlog figure contested → unverified)</td><td>agentic-ecosystem Ch 8 owns deployment detail</td></tr>
 <tr><td>Venues: NeurIPS, ICML, CVPR, arXiv, Hot Chips 2026, ICLR 2026, OSDI/SOSP/NSDI/ASPLOS/ISCA/MICRO/HPCA, USENIX Security/CCS/S&amp;P, DAC/DATE/ISSCC/VLSI, JEDEC/PCI-SIG/CXL/UCIe/OCP</td><td>proceedings sites; arXiv listings</td><td><span class="tag t-reported">reported</span> via papers cited in this report (arXiv IDs recorded per finding)</td><td>Hot Chips 2026: AMD Helios + Intel Diamond Rapids sessions noted via secondary coverage</td></tr>
 <tr><td>Standards bodies: Linux Foundation (A2A), RISC-V, CXL Consortium, UCIe</td><td>linuxfoundation.org press; a2a-protocol.org; cxlcloud.com</td><td><span class="tag t-reported">reported</span> (A2A &gt;150 organizations, enterprise production use in first year)</td><td>governance-gap analysis arXiv 2606.31498</td></tr>
-</tbody>
+
+<tr><td>Hazy Research (Stanford) <em>(follow added 2026-12-12)</em></td><td>hazyresearch.stanford.edu/ + /blog/</td><td>primary source followed at source</td><td>representation-alignment primary research (Plato's Key 2026-11-25); first tracked entry</td></tr>
+<tr><td>Rohan Paul <em>(secondary/aggregator feed; added 2026-12-12)</em></td><td>x.com/rohanpaul_ai; rohan-paul.com ("Rohan's Bytes")</td><td>reported at best</td><td>horizon-scan signal only; claims re-verified against primary sources before use; never sole evidence</td></tr>
+<tr><td>Embedding-retrieval limits <em>(topic watch; added 2026-12-12)</em></td><td>arXiv:2508.21038v2 (Weller et al., ICLR'26)</td><td>reported (primary PDF linked in llm/)</td><td>theoretical ceiling on single-vector retrieval; canonical home llm/</td></tr></tbody>
 </table></div>
 <div class="takeaways"><strong>Takeaways — watchlist</strong>
 <ul>
@@ -175,7 +284,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <span id="ftable-count" style="color:var(--muted);font-size:.85rem"></span>
 </div>
 <div class="chart-wrap" style="max-width:100%;overflow-x:auto">
-<div class="tablewrap"><table class="sortable" id="findings">
+<div class="tablewrap scrollmax freeze-first"><table class="sortable" id="findings"><colgroup><col style="min-width:56px"><col style="min-width:280px"><col style="min-width:97px"><col style="min-width:146px"><col style="min-width:181px"><col style="min-width:160px"><col style="min-width:272px"><col style="min-width:209px"><col style="min-width:188px"><col style="min-width:237px"><col style="min-width:146px"></colgroup>
 <thead><tr><th>#</th><th>Finding</th><th>Timeframe</th><th>Impact 1–5 + rationale</th><th>Disruption 1–5 + rationale</th><th>Confidence</th><th>Evidence + source</th><th>Source projects / labs</th><th>What would change assessment</th><th>Recommended attention / action</th><th>Cross-project relevance</th></tr></thead>
 <tbody>
 <tr id="f01"><td>1</td><td><strong>EU AI Act GPAI enforcement live</strong> — Commission/AI Office powers + Article 50 transparency from 2026-08-02; GPAI fines to €15M/3%; transitional compliance 2027-08-02; member-state sandboxes required</td><td>Already implemented</td><td><strong>3</strong> — material compliance cost + market access rules for GPAI providers; workflow change for EU-facing labs</td><td><strong>3</strong> — category reshaping: compliance function becomes a product requirement; US labs adapt contracts</td><td><span class="tag t-verified">verified</span></td><td>digital-strategy.ec.europa.eu; ec presscorner IP_26_1714 (2026-07-31); taylorwessing.com — accessed 2026-12-08</td><td>EU Commission; all GPAI providers</td><td>Enforcement action against a major provider; fine levied; sandbox uptake</td><td><span class="tag t-na">monitor</span> compliance mapping per jurisdiction; legal review before claims</td><td>applications (compliance sections); agentic-ecosystem Ch 7</td></tr>
@@ -217,35 +326,12 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </ul></div>
 </section>
 
-<section id="impact-chart">
-<h2>Impact vs. timeframe + industry disruption (interactive)</h2>
-<p>The required visualization: <strong>X axis</strong> = the seven mandated timeframe categories in order (Already implemented → Currently unfolding → 6 months in advance → 1–2 years → 3 years → 5+ years → 15+ years), relative to the 2026-12-08 snapshot — categorical horizons, not exact dates. <strong>Y axis</strong> toggles between Likely impact 1–5 and Industry disruption 1–5. <strong>Bubble size</strong> = industry disruption 1–5 (in the impact view) or impact 1–5 (in the disruption view — size then encodes the toggled-away metric). <strong>Color</strong> = confidence class (verified / reported / guess / mixed). Hover or focus a dot for the finding summary; click or press Enter to jump to its row in the findings table. A second scatter plots impact vs disruption directly.</p>
-<div class="filterbar">
-<button id="chart-toggle" type="button" style="background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.4em .8em;font-weight:700;cursor:pointer">Y axis: Likely impact ⇄ Disruption</button>
-<span id="chart-mode" style="color:var(--muted);font-size:.85rem">showing: Likely impact (1–5)</span>
-</div>
-<div class="chart-wrap">
-<p class="figure-label">Findings / Figure 1 — impact (or disruption) vs timeframe bubble chart</p>
-<svg id="tf-chart" viewBox="0 0 980 420" class="svg-chart" role="img" aria-label="Bubble chart of findings by timeframe and impact or disruption" style="width:100%;height:auto"></svg>
-<p style="font-size:.8rem;color:var(--muted)">Encoding: x = timeframe category (categorical, snapshot-relative); y = selected score 1–5; bubble area ∝ the other score; color = confidence (green verified, blue reported, red guess, purple mixed). Categorical horizons are not measured dates; scores are judgments with per-row rationale in the findings table. Dots are keyboard-focusable; Enter jumps to the table row.</p>
-</div>
-<div class="chart-wrap">
-<p class="figure-label">Findings / Figure 2 — impact vs disruption scatter (all scored findings)</p>
-<svg id="id-chart" viewBox="0 0 980 380" class="svg-chart" role="img" aria-label="Scatter plot of impact versus disruption for all findings" style="width:100%;height:auto"></svg>
-<p style="font-size:.8rem;color:var(--muted)">Each point is a finding (hover for id/title; click to jump). High-impact/low-disruption points (e.g., metric instability) are localized; high/high points (rack power+grid, capex, HBM4, security agents, price collapse) are the sector-restructuring cluster.</p>
-</div>
-<div class="takeaways"><strong>Takeaways — chart</strong>
-<ul>
-<li>The "Currently unfolding" column carries the mass — most 2026 change is implementation-in-progress, not future promise.</li>
-<li>Size-vs-color separates magnitude from certainty: several high-size dots are red (guess) — high disruption ≠ high confidence.</li>
-<li>Toggle the Y axis to see which findings are impact-heavy vs disruption-heavy; the scatter shows the correlation is not 1:1.</li>
-</ul></div>
-</section>
-
 <section id="timeframes">
 <h2>Findings by timeframe</h2>
 <p>Grouped by the seven required categories. Status vocabulary per the README: <em>already implemented</em> = shipping/merged with source checked; <em>currently unfolding</em> = active research/development/release/adoption; horizon categories are relative to the 2026-12-08 snapshot and carry confidence tags, not commitments. Vendor roadmap language is never converted into committed shipment.</p>
 
+<figure class="infographic"><div class="ig-filters" role="group" aria-label="Confidence filter" id="horizon-chips"><span>Confidence:</span></div><div class="ig-svgwrap"><svg id="horizon-svg" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Horizon plot: 28 findings by timeframe, impact on the vertical axis, bubble size = industry disruption, colour = confidence tag"></svg></div><p class="ig-na" id="horizon-na" hidden>N/A — no items match the current filter combination (adjust filters to show data).</p><p id="horizon-count" class="ig-count" aria-live="polite"></p><figcaption>Findings by timeframe / Figure 1 — horizon plot: x = the seven mandated timeframe categories relative to the 2026-12-08 snapshot (categorical horizons, not dates); y = likely impact 1–5; bubble size = industry disruption 1–5; colour = confidence tag (green verified, blue reported, amber mixed, red guess, grey unknown). Hover, click or focus any bubble for the shared detail bar; Escape closes it. Filter chips hide/show confidence classes; an empty combination shows an explicit N/A notice.</figcaption></figure>
+<h3>Finding-by-finding descriptions</h3>
 <h3 id="tf-implemented">Already implemented</h3>
 <p><strong>f01</strong> EU AI Act GPAI enforcement (verified) · <strong>f02</strong> HBM4 volume shipment (reported) · <strong>f03</strong> CXL production memory tiers (reported). Adoption limits: "implemented somewhere" ≠ "widely adopted" ≠ "economically disruptive" — EU enforcement is law-in-force but enforcement action against a major provider had not occurred as of the snapshot; HBM4 shipping is supplier-announced with aggregator corroboration; CXL production cases are named (Meta Vistara, Alibaba PolarDB) but pool-scale deployment is 2027+.</p>
 
@@ -272,6 +358,98 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <li>The unfolding column is where monitoring effort pays: most scores move there first.</li>
 <li>Roadmap language (Kyber, ZAM, ternary silicon) stays tagged guess until shipping evidence exists.</li>
 </ul></div>
+<h4 class="fp-tf">Already implemented</h4>
+<div class="finding-prose" id="prose-f01"><h4>ff01 — EU AI Act GPAI enforcement live</h4><p class="fp-meta">Timeframe: Already implemented · Impact: 3 — material compliance cost + market access rules for GPAI providers; workflow change for EU-facing labs · Disruption: 3 — category reshaping: compliance function becomes a product requirement; US labs adapt contracts · Confidence: verified</p><p>The EU AI Act's general-purpose AI (GPAI) obligations became enforceable in stages through 2026: Commission/AI Office supervisory powers and Article 50 transparency duties from 2026-08-02, with fines of up to EUR 15M or 3% of global turnover for GPAI providers and transitional compliance dates running to 2027-08-02 (member-state sandboxes required). This is the first horizontal AI statute whose enforcement machinery (not merely its text) is operating.</p>
+<p>Why it matters: compliance becomes a product requirement rather than a legal afterthought, and the penalty ceiling is indexed to global turnover, so the exposure scales with the same capital concentration documented in f08. Evidence: the Commission digital-strategy pages and presscorner release IP_26_1714 (2026-07-31), corroborated by law-firm summaries (taylorwessing.com), accessed 2026-12-08. Confidence is tagged verified for the legal instruments themselves; enforcement action against a major provider had not occurred at the snapshot date, so the disruptive read (category reshaping of compliance functions) is an argued assessment, not a measurement.</p>
+<p>What would change the assessment: a first enforcement action with a published penalty, or evidence that member-state sandboxes fail to materialise on schedule, would either sharpen or soften the predicted category reshaping.</p></div>
+<div class="finding-prose" id="prose-f02"><h4>ff02 — HBM4 volume shipment + interface doubling</h4><p class="fp-meta">Timeframe: Already implemented · Impact: 4 — memory bandwidth is the inference/training wall; Rubin carries 288 GB HBM4 @ up to 22 TB/s/GPU · Disruption: 4 — supplier leverage + qualification cycles reshape accelerator roadmaps · Confidence: reported</p><p>HBM4 entered volume shipment with an interface that roughly doubles the per-stack bus: 2,048-bit per stack, with Samsung announcing commercial parts in February 2026 (11.7 to 13 Gbps/pin, 3.3 TB/s per stack, about 2.7x HBM3E) and Micron shipping 36 GB 12-high HVM (>11 Gb/s, +20% efficiency). SK Hynix participation completes a three-supplier market for the bandwidth that dominates inference throughput.</p>
+<p>Why it matters: memory bandwidth is the binding resource for both training and inference (see the llm/ project's MoE expert-placement analysis), so interface doubling resets the economics of what fits in a rack and which accelerator generations become competitive. Evidence: supplier announcements (news.samsung.com), trade press (electronicsweekly 2026-03, globenewswire) and Counterpoint-derived aggregator coverage (siliconanalysts), accessed 2026-12-08; confidence is reported (supplier-announced with aggregator corroboration), not independently benchmarked.</p>
+<p>What would change the assessment: third-party bandwidth benchmarks of shipping HBM4 systems, or a supplier miss on 2026-2027 volume commitments, would move this finding from reported toward verified or would expose the supply-crunch dynamics documented in f23.</p></div>
+<div class="finding-prose" id="prose-f03"><h4>ff03 — CXL reaches production memory tiers</h4><p class="fp-meta">Timeframe: Already implemented · Impact: 3 — stranded-DRAM reuse + tiering changes host memory economics · Disruption: 3 — new supplier class (switches, controllers); NUMA policy tooling becomes procurement item · Confidence: reported</p><p>CXL memory expansion reached named production deployments in 2026: Meta's Vistara fleet uses Type-3 CXL 2.0/1.1 devices with recycled DDR4 on 2x72-bit channels at 3200 MT/s; Alibaba runs PolarDB on CXL 2.0 switch-attached memory; Marvell's Structera S 20256 controller is in production with S 302 following (Montage Technology announced CXL 2.0 controller samples 2026-07-31).</p>
+<p>Why it matters: pooled and tiered memory changes the rack bill of materials and creates a new supplier class (switches, controllers, pooling software) alongside the DRAM vendors. The Meta case is notable because it reuses retired DDR4, decoupling capacity growth from new-fab DRAM supply (f02/f23). Evidence: siliconandsystems.com, digitalelectronics 2026-11, marvell.com, montage-tech.com, accessed 2026-12-08; confidence reported — named deployments exist, pool-scale economics do not yet.</p>
+<p>What would change the assessment: CXL 3.1 pooled sleds arriving on the 2027 timeline (f24) with published latency/capacity economics would convert this from 'production niches' to 'rack component'; persistent pool underutilisation would argue the opposite.</p></div>
+<h4 class="fp-tf">Currently unfolding</h4>
+<div class="finding-prose" id="prose-f04"><h4>ff04 — Agent-first frontier releases</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — capability framing shifts from benchmarks to task completion; procurement criteria change · Disruption: 3 — vendor differentiation moves to harness/agent layers; model commoditization pressure · Confidence: reported</p><p>Frontier-model launch posts in late 2026 lead with long-horizon agent capability and reliability metrics rather than static benchmark scores, and open-weight families now top some agent leaderboards — Qwen3.5-397B-A17B is reported at 87.9% tau2-bench text pass^1.</p>
+<p>Why it matters: when vendors market agents instead of scores, the differentiation moves to harnesses, verification and deployment engineering — the layers where the applications/ project documents the production gap (f11). The open-weight result also feeds f25 (parity trajectory). Evidence: launch-post aggregation (aiagentinterviews.com Sep-Nov 2026), cekura.ai, brightsentience.com, accessed 2026-12-08; confidence reported — board positions move faster than this report's snapshot.</p>
+<p>What would change the assessment: a frontier release that re-centres static benchmarks would suggest the agent framing is marketing; sustained open-weight tops on agent boards would firm up f25.</p></div>
+<div class="finding-prose" id="prose-f05"><h4>ff05 — Benchmark-measurement industrialization</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — measurement integrity becomes a buying criterion; marketing claims get audited · Disruption: 3 — eval vendors/harnesses become a layer; leaderboards compete on verifier quality · Confidence: verified (pattern; sources checked across boards)</p><p>Evaluation practice is industrialising: Terminal-Bench 4.1 hardened verifiers, tau-bench's pass^k reliability metric, unseen-configuration protocols (AKA), rolling task sets, and documented board divergence (SWE-bench scores ranging 76.8-98.2% depending on harness) with evaluator-disagreement studies.</p>
+<p>Why it matters: measurement integrity becomes a purchasing criterion. When the same model scores 76.8% or 98.2% on 'the same' benchmark depending on harness, the harness is part of the product; eval vendors and harness maintainers become a layer in the stack. Evidence: applications/PROGRESS.md fact base (snorkel, llmbenchmark, benchleader, theaggregate, kaggle, arXiv 2611.14581), accessed 2026-12-08; confidence verified for the pattern (sources checked across boards).</p>
+<p>What would change the assessment: board convergence on pass^k + rolling sets would confirm industrialisation is stabilising; further fragmentation would raise the cost of every comparison and strengthen the case for attribution records (recommendation 1).</p></div>
+<div class="finding-prose" id="prose-f06"><h4>ff06 — Kernel-optimization agents on open benchmarks + RL rewards</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — kernel expertise bottleneck shifts to verification; vendor lock-in patterns change · Disruption: 4 — sector restructuring potential: kernel authoring labor + vendor ISA strategy · Confidence: reported (abstract primary-checked 2026-12-08)</p><p>Kernel-optimization agents are now evaluated on open benchmarks with real workflow gating: AgentKernelArena (196 tasks, full agent workflows, gated checks) reports mean speedups of 6.89x/6.69x/2.13x across backends, and PyTorch-to-HIP translation is tested on unseen shapes for correctness. AMD's MOAT programme (f: hwaccel/docs/drivers.md) applies the same agent-pipeline pattern to 127 CUDA-to-HIP porting tasks at scale.</p>
+<p>Why it matters: the kernel-expertise bottleneck shifts from individual experts to pipeline design — the human role becomes approval and fault-pattern curation rather than hand-written PTX. Evidence: arXiv 2605.16819 (abstract primary-checked 2026-12-08), github.com/AMD-AGI/AgentKernelArena, rocm.blogs.amd.com; confidence reported — vendor-affiliated results.</p>
+<p>What would change the assessment: independent reproduction of the speedups, or agent-generated kernels shipping in production inference stacks, would move this toward verified; systematic correctness failures on unseen shapes would justify the gating emphasis.</p></div>
+<div class="finding-prose" id="prose-f07"><h4>ff07 — Security-bug-finding agents confirm real zero-days at disclosure scale</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — vulnerability supply changes; defender tooling budgets shift · Disruption: 4 — disclosure economics + maintainer burden; verification/triage becomes the bottleneck · Confidence: reported</p><p>Security-bug-finding agents have confirmed real zero-days at disclosure scale: an ICLR 2026 paper reports 34 confirmed zero-days responsibly disclosed, and a benchmark family (SEC-bench, CVE-Bench — cited 157 times, CyberGym, CyberExplorer, SecTest-Eval) now measures autonomous exploitation and patch generation.</p>
+<p>Why it matters: the supply of vulnerabilities changes on both sides — defenders gain authorized-scope pipelines, while disclosure economics and maintainer burden shift. This is the clearest case in the table where capability is demonstrated (confirmed CVEs) rather than forecast. Evidence: proceedings.iclr.cc, arXiv 2605.26548, arXiv 2602.08023, vendor repos, accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: a major incident attributable to agent-discovered vulnerabilities at scale, or a collapse in disclosure rates, would reweight the disclosure-economics claim.</p></div>
+<div class="finding-prose" id="prose-f08"><h4>ff08 — Hyperscaler capex concentration + market anxiety</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — capital allocation for a decade of infrastructure; supplier order books · Disruption: 4 — concentration risk; neocloud/custom-silicon responses; stranded-asset risk if guidance slips · Confidence: reported</p><p>Hyperscaler 2026 capital-expenditure guidance aggregates to roughly $700-828B (Amazon ~$220B, Alphabet <=$205B, Microsoft ~$170B after a data-centre-delay cut, Meta <=$145B, SpaceX <=$88B), against a documented ~$1T market-value erase on capex fears.</p>
+<p>Why it matters: capital allocation of this size prices a decade of infrastructure and concentrates counterparty risk; the Microsoft cut is the kind of signal the monitoring table tracks (quarterly guidance cuts would confirm bust-exposure scenarios). Evidence: fortune.com 2026-10-31, walnutinvest.com, io-fund.com, gpusmith.com, datacentres.com, accessed 2026-12-08; confidence reported — guidance figures are company statements aggregated by press.</p>
+<p>What would change the assessment: two consecutive quarters of guidance cuts, or credit-stress events among neoclouds, would move the concentration-risk read from argued to evidenced.</p></div>
+<div class="finding-prose" id="prose-f09"><h4>ff09 — Rack power 10× in four years; grid becomes the pacing item</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 5 — transformative: where AI gets built is now set by interconnection queues and cooling, not chips · Disruption: 4 — sector restructuring: utilities, siting, 800 VDC distributions, liquid-cooling supply chains · Confidence: reported (power figures vendor/press; queue figures via research partials)</p><p>Rack power density has roughly a tenfold range in four years: 30-40 kW (Hopper era) to 120-142 kW (GB200/GB300 NVL72), 156-227 kW (Vera Rubin profiles), and ~600 kW (Rubin Ultra 'Kyber' class), with facility designs moving to 800 VDC distribution. ERCOT's large-load queue holds ~420-474 GW of requests against ~9 GW energised.</p>
+<p>Why it matters: when grid interconnection, not silicon, sets the deployment pace, siting becomes an asset class and the utility relationship becomes the core business constraint (f27). Evidence: agentic-ecosystem research partials (ERCOT/PJM, rack generations) accessed 2026-12-06/08, datacenterdynamics, techpowerup; confidence reported for power figures (vendor/press), queue figures from RTO coverage.</p>
+<p>What would change the assessment: queue-reform outcomes in RTO/ISO dockets, or facility standards hardening around 800 VDC, would convert the structural inference (f27) from guess toward evidenced.</p></div>
+<div class="finding-prose" id="prose-f10"><h4>ff10 — Inference-price collapse + Jevons usage growth</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — unit economics reset; margin compression for resellers · Disruption: 4 — value capture shifts to orchestration/agents layer; API resale models pressured · Confidence: reported (trend multi-source; specific $/Mtok per named source)</p><p>Fixed-performance inference pricing has fallen at a median 50x/year (Epoch AI via straitly), with optimised environments approaching $0.40/Mtok and DeepSeek V4.1 Flash listed at $0.15-0.30/Mtok, while usage grows (Jevons effect).</p>
+<p>Why it matters: per-token price collapse shifts value capture toward orchestration, verification and governance — layers that do not compete on price. Evidence: epochai.substack.com, straitly.ai, acquinox.capital, thoughtworks, arXiv 2601.21839/2603.28576, accessed 2026-12-08; confidence reported — trend multi-source, specific $/Mtok figures vary by provider.</p>
+<p>What would change the assessment: a sustained price rise for frontier API access, or evidence that price collapse halts usage growth, would falsify the Jevons framing.</p></div>
+<div class="finding-prose" id="prose-f11"><h4>ff11 — Enterprise agent adoption doubling, production gap persists</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — adoption is real and uneven; the large/small divide is the finding · Disruption: 3 — governance/production engineering becomes the bottleneck discipline · Confidence: reported (survey aggregations; secondary)</p><p>Enterprise agent adoption surveys double year-over-year in some strata (McKinsey State of AI 2026: 40% of >$1B-revenue organisations scaling agents, up from 27%; small organisations flat; Gartner CIO survey: 37% deployed, up from 17%), while only ~5% of custom enterprise AI tools reach production.</p>
+<p>Why it matters: the adoption gap is the finding — governance and production engineering, not model capability, is the limiter for most organisations. Evidence: mckinsey.com State of AI 2026, marketsplash (Gartner survey), prefactor.tech, mavenagi.com, buttondown field guide, accessed 2026-12-08; confidence reported — survey aggregations are secondary.</p>
+<p>What would change the assessment: production-rate statistics (share of pilots reaching production) moving materially in the 2027 survey cycle would reweight the gap claim.</p></div>
+<div class="finding-prose" id="prose-f12"><h4>ff12 — China two-stack bifurcation</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — two hardware stacks with separate roadmaps; procurement politics · Disruption: 3 — supplier bifurcation; export-control regime reshapes rather than slows (siliconanalysts) · Confidence: mixed (list membership conflicts between sources)</p><p>China's two-stack bifurcation is documented by the first domestic-AI-chip 'secure and reliable' procurement list (nine options; Hygon, Iluvatar, MetaX, Moore Threads named; Cambricon/Kunlunxin absent per Tom's Hardware) alongside CRS reporting (R48642) that any procurement decision carries export-control and compatibility consequences.</p>
+<p>Why it matters: two hardware stacks with separate roadmaps fragment the supplier base and make compliance a procurement variable; list membership conflicts between sources are exactly why this row is tagged mixed. Evidence: tomshardware.com, scmp.com, congress.gov CRS R48642, siliconanalysts.com, accessed 2026-12-08.</p>
+<p>What would change the assessment: an official gazette version of the list, or observable procurement volumes per stack, would resolve the membership conflicts.</p></div>
+<div class="finding-prose" id="prose-f13"><h4>ff13 — Agent interoperability standards race: MCP + A2A</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — integration cost drops; vendor-neutral agent meshes become buyable · Disruption: 4 — protocol owners + registry layers capture value; proprietary silos pressured · Confidence: reported</p><p>The agent-interoperability standards race has two poles: MCP (Anthropic, Nov 2024) for agent-to-tool and A2A (Google, Apr 2025) for agent-to-agent, now under the Linux Foundation with >150 organisations and enterprise production use in its first year.</p>
+<p>Why it matters: protocol owners and registry layers become control points analogous to API gateways; the agentic-ecosystem/ project tracks the production patterns (auth, idempotency, rollback) that sit on top. Evidence: linuxfoundation.org press, a2a-protocol.org, architecture.learning.sap.com, arXiv 2606.31498, cacm.acm.org, accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: a third proprietary protocol gaining production share, or a standards-body consolidation, would change where the control points sit.</p></div>
+<div class="finding-prose" id="prose-f14"><h4>ff14 — Open-weight license tiering</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — deployment freedom varies by license tier, not by weights alone · Disruption: 3 — license is the moat/lever; compliance tooling demand · Confidence: reported (aggregator license tables)</p><p>Open-weight licensing has tiered: mid-size families ship under MIT/Apache/OpenMDW (DeepSeek-V4.1-Flash, GLM-5.3-Flash, MiMo-V2.6, Qwen3.8-27B, gpt-oss, Gemma 4, Nemotron) while flagships carry custom licenses (e.g. the Kimi K3 License).</p>
+<p>Why it matters: license is the moat and the lever — deployment freedom varies by tier, and compliance tooling becomes a procurement requirement. Evidence: gpuwerk.com, 9io.ai, krazimo, secondtalent, prompt20 (aggregator license tables), accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: a flagship moving to a permissive license, or a mid-size family adding use restrictions, would shift the tier boundary.</p></div>
+<div class="finding-prose" id="prose-f15"><h4>ff15 — SRAM/dataflow inference challengers exit or scale</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — inference cost/latency alternatives mature; decode-specialized hardware enters racks · Disruption: 3 — vendor landscape reshuffles; acquisition consolidates LPU tech · Confidence: reported</p><p>SRAM/dataflow inference challengers are consolidating: Groq was reported acquired for ~$20B (chipstrat; primary confirmation pending; a DOJ probe and congressional inquiry also reported), while Cerebras IPO'd at $40B+ capitalisation with a 750 MW inference agreement.</p>
+<p>Why it matters: the vendor landscape for latency-sensitive inference reshuffles around acquisitions and capital markets rather than product cycles alone. Evidence: newsletter.chipstrat.com, arXiv 2610.07094, tensorcore.si, mlq.ai, accessed 2026-12-08; confidence reported — the acquisition figure awaits primary confirmation.</p>
+<p>What would change the assessment: a primary filing confirming (or contradicting) the Groq terms; Cerebras delivery volumes against the 750 MW agreement.</p></div>
+<div class="finding-prose" id="prose-f16"><h4>ff16 — Physical AI / robotics leaves the pilot phase (partially)</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 4 — new workload class for racks (simulation farms + inference fleets) · Disruption: 3 — deployment evidence still pilot-scale; hype-check required · Confidence: mixed (vendor optimism vs deployment reality)</p><p>Physical AI is partially past the pilot phase: IDC reports industrial manufacturing scaling fastest (automotive, 3C electronics, warehousing); McKinsey documents value expanding beyond hardware; Figure humanoids are at commercial deployment sites (fortune.com 2026-11-23).</p>
+<p>Why it matters: simulation-to-real transfer and fleet data become rack-level workload classes; deployment evidence is still pilot-scale, hence the mixed tag (vendor optimism vs deployment reality). Evidence: idc.com, mckinsey.com, fortune.com, arXiv 2607.01088, aws.amazon.com, cset.georgetown.edu, accessed 2026-12-08.</p>
+<p>What would change the assessment: fleet-size disclosures or unit-economics publications from deployment sites would move this toward verified.</p></div>
+<div class="finding-prose" id="prose-f17"><h4>ff17 — Medical ambient scribes scale; omission is the dominant error class</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — documentation labor shifts; clinician trust becomes the adoption gate · Disruption: 3 — EHR vendor integration + liability frameworks reshape · Confidence: reported</p><p>Medical ambient scribes scale, with omission as the dominant error class: judges verify presence but not absence of documentation errors (arXiv 2608.31016), and npj Digital Medicine documents scaling barriers (s41746-026-02554-0); PhysicianBench and vendor systems (vals.ai MedScribe) enter the picture.</p>
+<p>Why it matters: documentation-labour shifts to clinicians plus EHR-vendor integration, and liability frameworks have not caught up with omission errors. Evidence: arXiv 2608.31016, nature.com, PMC13052704, vals.ai, accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: malpractice rulings on scribe omission, or a published omission-rate study, would reweight the risk assessment.</p></div>
+<div class="finding-prose" id="prose-f18"><h4>ff18 — RTL-generation benchmark cluster + formal assurance via Lean</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — hardware design labor assists; verification expertise concentrates · Disruption: 3 — EDA + formal-methods tooling demand rises · Confidence: reported</p><p>RTL generation is being benchmarked as a cluster (VerilogEval v2, RTLLM 2.0, CVDP, ChipBench) with formal assurance via Lean: LeanHardware (arXiv 2612.05355) evaluates 329 designs, and RTL-BenchLS reports 10k+ formally verified designs.</p>
+<p>Why it matters: hardware design labour is assisted, and formal-methods tooling demand rises with it; the isa-sage/ and tensorverify/ projects in this repo track the verification-side evidence. Evidence: arXiv 2612.05355, 2606.08976, 2603.11287, 2607.22759, 2604.11615; ieee critical review; accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: tape-outs of agent-generated RTL with published silicon results would move this toward verified.</p></div>
+<div class="finding-prose" id="prose-f19"><h4>ff19 — Deep-research agent benchmark maturation</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 3 — research labor assists; citation faithfulness becomes the trust question · Disruption: 3 — knowledge-work tooling market grows; source-trust infrastructure demand · Confidence: reported</p><p>Deep-research agent benchmarks have matured: BrowseComp reports ~51.5% deep-research accuracy against a 70.8% human give-up rate; DeepResearch Bench (ICLR 2026, cited 295) adds RACE facets; QUEST synthetic-task training yields Quest-35B at 64.6% BrowseComp.</p>
+<p>Why it matters: research labour is assisted and citation-failure modes become measurable; the knowledge-work tooling market grows around these gaps. Evidence: openai.com/index/browsecomp, deepresearch-bench.github.io, arXiv 2605.24218, 2607.21461, 2602.22675, accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: a board where agents exceed human give-up thresholds on open tasks would shift the labour-substitution read.</p></div>
+<div class="finding-prose" id="prose-f20"><h4>ff20 — Customer-support metric instability</h4><p class="fp-meta">Timeframe: Currently unfolding · Impact: 2 — localized: procurement/ops teams affected, not whole industries · Disruption: 2 — niche shakeup: metric hygiene becomes a vendor-evaluation skill · Confidence: reported</p><p>Customer-support metrics are unstable: resolution-rate medians range 58.2-75% by metric name (a 17-point spread), published ranges span 15-98.3% across 195 deployments, and top-vs-bottom quartiles differ 59% vs 22%, with 74% rollback rates reported in some fields.</p>
+<p>Why it matters: metric hygiene becomes a procurement skill; buyers cannot compare vendors without attribution records (recommendation 1). Evidence: myaskai.com, lorikeetcx.ai, gamut.so, supportrequest.ai, mavenagi.com, accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: a standardised resolution-rate definition gaining adoption would compress the spread.</p></div>
+<h4 class="fp-tf">1–2 years</h4>
+<div class="finding-prose" id="prose-f21"><h4>ff21 — Z-Angle Memory (ZAM) prototype path</h4><p class="fp-meta">Timeframe: 1–2 years · Impact: 2 — localized unless it scales: an HBM alternative path · Disruption: not assessable until silicon specs exist · Confidence: guess (commercialization path); reported (prototype existence)</p><p>Z-Angle Memory (ZAM) has a prototype path: an Intel + SAIMEMORY (SoftBank) agreement dated 2026-02-02/03, a 9-layer prototype demo, and vendor-flavored claims of 2-3x capacity, greater bandwidth and ~half power vs HBM.</p>
+<p>Why it matters: if commercialised, ZAM changes memory tiering economics and KV-cache placement (f24); static timing and packaging questions remain. Evidence: saimemory.co.jp press 20260203_01, hpcwire 2026-02-05, tomshardware, trendforce 2026-02-11, museum.vlsi.kr, accessed 2026-12-08; confidence guess (commercialisation path) with reported prototype claims.</p>
+<p>What would change the assessment: a shipping product with third-party benchmarks would move this to reported/verified; silence through 2027 would justify downgrading.</p></div>
+<h4 class="fp-tf">6 months in advance</h4>
+<div class="finding-prose" id="prose-f22"><h4>ff22 — Rubin Ultra &quot;Kyber&quot; ~600 kW class + 800 VDC distribution</h4><p class="fp-meta">Timeframe: 6 months in advance · Impact: 5 — transformative if deployed: facility electrical design resets again · Disruption: 4 — utility/cooling supply chains adapt; early adopters gain siting advantage · Confidence: guess (roadmap language ≠ committed shipment)</p><p>Roadmap reporting places Rubin Ultra 'Kyber'-class racks at ~600 kW with 800 VDC facility-to-rack distribution; the 54 V busbar copper-mass motivation (~200 kg/MW) is part of the same facility redesign pressure as f09.</p>
+<p>Why it matters: facility electrical standards set by a single vendor roadmap become de facto industry standards unless competitors diverge; the guess tag reflects that roadmap language is not committed shipment. Evidence: agentic-ecosystem research partials (MaxLPS/Max-Q/Max-P profiles), vendor roadmap coverage, accessed 2026-12-06/08.</p>
+<p>What would change the assessment: a shipping Kyber-class installation with published facility specs, or a competing rack standard from another vendor.</p></div>
+<div class="finding-prose" id="prose-f23"><h4>ff23 — HBM4 supply sold-out pricing through 2027</h4><p class="fp-meta">Timeframe: 6 months in advance · Impact: 4 — memory pricing power; accelerator BOM costs · Disruption: 3 — supplier leverage; second-source qualification cycles · Confidence: reported</p><p>HBM4 supply is reported sold out through 2027 with pricing power on the supplier side (Samsung 2027 HBM sold out; HBM4 sales up 3x).</p>
+<p>Why it matters: memory pricing power reshapes accelerator BOMs and pushes second-source qualification; it interacts with f02 (interface doubling) and f24 (CXL as pressure valve). Evidence: shattered.io, siliconanalysts, safeguard.sh, accessed 2026-12-08; confidence reported.</p>
+<p>What would change the assessment: spot pricing appearing below contract levels would falsify the sold-out claim (monitoring table).</p></div>
+<h4 class="fp-tf">1–2 years</h4>
+<div class="finding-prose" id="prose-f24"><h4>ff24 — CXL 3.1 pooled-memory sleds arrive (2027)</h4><p class="fp-meta">Timeframe: 1–2 years · Impact: 3 — memory tiering economics change; KV-cache pools become buyable · Disruption: 3 — new rack components + policy tooling (numactl/mbind/memkind) · Confidence: reported (secondary)</p><p>CXL 3.1 silicon is sampling (Samsung/Micron/SK hedges 2026) with volume pooled-memory sleds expected in 2027, making pooled/disaggregated memory a rack component.</p>
+<p>Why it matters: memory tiering economics change for KV caches and expert weights (the llm/ project's MoE placement analysis is the companion view); new rack components and policy tooling follow. Evidence: zhongxindata.hk, cxlcloud.com, cloudrps.com, accessed 2026-12-08; confidence reported (secondary).</p>
+<p>What would change the assessment: published pooled-sled latency/capacity economics from a production deployment.</p></div>
+<h4 class="fp-tf">3 years</h4>
+<div class="finding-prose" id="prose-f25"><h4>ff25 — Open-weight parity across agent boards</h4><p class="fp-meta">Timeframe: 3 years · Impact: 4 — procurement diversification; fine-tuning ecosystems grow · Disruption: 3 — closed-API margin pressure; deployment-on-prem resurgence · Confidence: guess (trajectory extrapolation from current boards)</p><p>Open-weight families are competitive on agent boards: Qwen3.5-397B-A17B tops tau2-bench text pass^1 (87.9%), and GLM-5.2 (78.7%) and DeepSeek V4 Pro (77.6-96.4% by board) are competitive on SWE boards.</p>
+<p>Why it matters: if parity holds across boards, closed-API margin structure faces pressure and deployment freedom rises (f14 license tiering is the lever). Evidence: cekura.ai, llmstiger, theaggregate, gpuwerk license tables, accessed 2026-12-08; confidence guess — a trajectory extrapolation from current board positions, deliberately tagged as such.</p>
+<p>What would change the assessment: closed labs re-accelerating on agent boards in the 2027 cycle would falsify the parity trajectory.</p></div>
+<div class="finding-prose" id="prose-f26"><h4>ff26 — Native 1-bit/ternary accelerators</h4><p class="fp-meta">Timeframe: 3 years · Impact: 3 — if native hardware lands, memory-bandwidth bottleneck shifts to packing/layout · Disruption: not assessable until shipping silicon · Confidence: guess</p><p>Native 1-bit/ternary acceleration is at the research stage: BitNet b1.58 ternary weights exist with Microsoft CPU kernels and NPU/GPU support 'coming'; research accelerators explore lookup-table 1.58-bit hardware (arXiv 2604.25183, 2612.09494).</p>
+<p>Why it matters: if native hardware lands, memory-bandwidth assumptions change fundamentally (f02/f23 are the counterweight); disruption is not assessable until shipping silicon exists. Evidence: github.com/microsoft/BitNet, arXiv 2604.25183, 2612.09494, accessed 2026-12-08; confidence guess.</p>
+<p>What would change the assessment: a shipping accelerator with published ternary-weight throughput would move this to reported.</p></div>
+<h4 class="fp-tf">5+ years</h4>
+<div class="finding-prose" id="prose-f27"><h4>ff27 — Grid-constrained AI siting / 800 VDC facility standardization</h4><p class="fp-meta">Timeframe: 5+ years · Impact: 5 — transformative: where compute lives is set by grid + water + permitting · Disruption: 4 — utility-industrial complex restructures; regions win/lose · Confidence: guess (structural inference from f09/f22)</p><p>Grid-constrained AI siting and 800 VDC facility standardisation is a structural inference from f09/f22: queue position becomes a scarce asset, facility electrical resets follow rack power, and PUE/TCO renegotiation spreads to utility contracts.</p>
+<p>Why it matters: where compute lives stops being a cost-minimisation question and becomes an interconnection-timing question. Evidence: ERCOT/PJM coverage via research partials; facility vendor roadmaps; confidence guess (structural inference).</p>
+<p>What would change the assessment: queue reform outcomes in RTO/ISO dockets; facility standards hardening around 800 VDC would confirm, stalled queues without reform would falsify.</p></div>
+<h4 class="fp-tf">15+ years</h4>
+<div class="finding-prose" id="prose-f28"><h4>ff28 — Compute-as-utility market structures mature</h4><p class="fp-meta">Timeframe: 15+ years · Impact: unknown — not assessable on current evidence · Disruption: unknown · Confidence: guess (low confidence; included per README's speculative-findings rule)</p><p>This speculative note (included per the README's speculative-findings rule, low confidence) anticipates compute-as-utility market structures: spot markets for agent workloads, registry-based agent discovery (f13), and memory-as-service pooling (f24).</p>
+<p>Why it matters: it is the long-horizon synthesis of f13/f24/f25 trajectories; the table keeps its impact/disruption cells 'unknown — not assessable on current evidence' rather than inventing scores. Evidence: synthesis of f13/f24/f25; confidence guess (low).</p>
+<p>What would change the assessment: any of f13/f24/f25 failing to mature would justify ignoring this note; otherwise it stays a monitoring placeholder.</p></div>
 </section>
 
 <section id="verified-vs-guess">
@@ -288,8 +466,10 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 
 <section id="winners-losers">
 <h2>Winners, losers, obsolete work, new bottlenecks</h2>
+<p>The table below is an argued mapping, not a prediction market: each row connects a finding (with its finding id) to the parties whose position changes if the finding holds, and names the new bottleneck that appears. Obsolescence claims are restricted to framings the evidence already undercuts (for example, 'chips are the constraint' once grid queue, not silicon, sets the pace — f09/f27). Confidence in each row inherits the confidence tag of its source finding; no score is upgraded here.</p>
+<figure class="infographic"><div class="ig-svgwrap"><svg id="flow-svg" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Flow diagram: findings themes on the left connect to benefits, loses/pressured and new-bottleneck columns on the right"></svg></div><p class="ig-na" id="flow-na" hidden>N/A — no items match the current filter combination (adjust filters to show data).</p><p id="flow-count" class="ig-count" aria-live="polite"></p><figcaption>Winners, losers / Figure 1 — winners/losers/bottlenecks flow: left column = finding themes (ids in the winners/losers table); right columns = Benefits / Loses–pressured / New bottlenecks; edges colour-matched per column. Hover, click or focus any node for the shared detail bar.</figcaption></figure>
 <p class="figure-label">Analysis / Table 3 — winners / losers / obsolescence / bottlenecks</p>
-<div class="tablewrap"><table class="sortable">
+<div class="tablewrap"><table class="sortable"><colgroup><col style="min-width:125px"><col style="min-width:153px"><col style="min-width:139px"><col style="min-width:153px"><col style="min-width:160px"></colgroup>
 <thead><tr><th>Theme</th><th>Benefits</th><th>Loses / pressured</th><th>Becomes obsolete</th><th>New bottleneck</th></tr></thead>
 <tbody>
 <tr><td>Capex concentration (f08)</td><td>suppliers, neoclouds with queue position, cooling/power vendors</td><td>debt-limited challengers; over-leveraged commiters (bust exposure — agentic-ecosystem Ch 23)</td><td>single-region siting assumptions; "chips are the constraint" framing</td><td>grid interconnection; transformer/cooling supply; capital discipline</td></tr>
@@ -311,9 +491,11 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 
 <section id="scenarios-recommendations">
 <h2>Scenarios, recommendations, monitoring</h2>
+<p>Scenario construction (boom/bust/custom-silicon/efficiency/supply/financing-shock) is owned by the agentic-ecosystem/ project (Ch 27/29); this report contributes trend inputs, not a second scenario matrix. The no-regret moves listed below are derived from the findings' own what-would-change-assessment cells: attribution records for every evaluation (f05, f20), multi-vendor procurement with supply contracts for memory-constrained BOMs (f02, f23), governance and rollback capability before scale promises (f11, f20), early facility power/queue position (f09, f27), license-tier review before commercial open-weight adoption (f14, f25), and authorized-scope-only security testing with human-owned disclosure (f07). Each move is traceable to a finding id, and the monitoring table below names the signals that would confirm or falsify each trend input.</p>
+<figure class="infographic"><div class="ig-filters" role="group" aria-label="Edge mode filter"><button type="button" class="ig-mode-filter" data-mode="confirm">confirm edges</button><button type="button" class="ig-mode-filter off" data-mode="falsify">falsify edges</button></div><div class="ig-svgwrap"><svg id="signals-svg" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Signal graph: monitoring signals on the left connect to the findings they would confirm or falsify on the right"></svg></div><p class="ig-na" id="signals-na" hidden>N/A — no items match the current filter combination (adjust filters to show data).</p><p id="signals-count" class="ig-count" aria-live="polite"></p><figcaption>Scenarios, monitoring / Figure 1 — monitoring-signal graph: left = monitoring signals (Analysis / Table 4), right = the findings they act on; solid edges = would confirm, dashed = would falsify. Hover, click or focus a node for the shared detail bar; toggle edges with the mode chips.</figcaption></figure>
 <p>Scenario work (boom/bust/custom-silicon/efficiency/supply/financing-shock) is owned by <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a> Ch 27/29 — this report contributes the trend inputs, not a second scenario matrix. No-regret moves for 2026–2028: (1) attribution records for every evaluation (model+harness+board+date+trials); (2) multi-vendor procurement posture with supply contracts for memory-constrained BOMs; (3) governance + rollback capability before scale promises; (4) facility power/queue position secured early; (5) license-tier review before commercial open-weight adoption; (6) authorized-scope-only security testing with human-owned disclosure.</p>
 <p class="figure-label">Analysis / Table 4 — monitoring signals</p>
-<div class="tablewrap"><table class="sortable">
+<div class="tablewrap"><table class="sortable"><colgroup><col style="min-width:97px"><col style="min-width:146px"><col style="min-width:146px"></colgroup>
 <thead><tr><th>Signal</th><th>Watch</th><th>Would confirm / falsify</th></tr></thead>
 <tbody>
 <tr><td>Capex guidance cuts</td><td>quarterly hyperscaler outlooks</td><td>confirms bust-exposure scenarios; falsifies "guidance is floor" reading</td></tr>
@@ -357,7 +539,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <section id="references">
 <h2>References + evidence appendix</h2>
 <p class="figure-label">References / Table 5 — key sources (accessed 2026-12-08 unless noted)</p>
-<div class="tablewrap"><table class="sortable">
+<div class="tablewrap"><table class="sortable"><colgroup><col style="min-width:280px"><col style="min-width:272px"><col style="min-width:160px"><col style="min-width:223px"></colgroup>
 <thead><tr><th>#</th><th>Source</th><th>Supports findings</th><th>Access status</th></tr></thead>
 <tbody>
 <tr><td>1</td><td><a href="https://fortune.com/2026/10/31/big-tech-ai-capital-spending-spree">Fortune — capex fears / ~$1T erase (2026-10-31)</a>; walnutinvest.com AI capex tracker; io-fund.com; gpusmith.com; datacentres.com</td><td>f08</td><td>press/tracker</td></tr>
@@ -381,7 +563,10 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <tr><td>19</td><td>cekura.ai; llmstiger.com; theaggregate.ai; kaggle.com; benchleader.com; llmbenchmark.ai; snorkel.ai; hub.harborframework.com</td><td>f04, f05, f25</td><td>boards/aggregators</td></tr>
 <tr><td>20</td><td>github.com/microsoft/BitNet; arXiv 2604.25183; 2612.09494</td><td>f26</td><td>repo/arXiv</td></tr>
 <tr><td>21</td><td>agentic-ecosystem research partials (rack power generations, ERCOT/PJM, HBM/DDR5 supply) accessed 2026-12-06</td><td>f09, f22, f27</td><td>sibling research file</td></tr>
-</tbody>
+
+<tr><td>MOAT — Migration Orchestration via Automated Translation (AMD ROCm blog, Jeff Daily, 2026-12-11); github.com/AMD-Ecosystem/moat</td><td>f06, hwaccel portability</td><td>blog fetched 2026-12-12; port counts vendor-reported</td></tr>
+<tr><td>Weller, Boratko, Naim &amp; Lee — On the Theoretical Limitations of Embedding-Based Retrieval (arXiv:2508.21038v2 [cs.IR]; v2 2026-03-12; ICLR'26); PDF https://arxiv.org/pdf/2508.21038v2</td><td>f25 context; llm/ Ch3</td><td>abstract primary-checked; PDF linked per REPORTING</td></tr>
+<tr><td>Cheng, Liu, Yau &amp; Re — Plato's Key (Stanford Hazy Research, 2026-11-25); https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</td><td>f25 context; representation alignment</td><td>primary source (blog); Medium popularization (ai.plainenglish.io, 2026-12-04) [secondary] verified against primary</td></tr></tbody>
 </table></div>
 <h3>Open questions carried forward</h3>
 <ul>
@@ -627,6 +812,304 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
     var el=document.getElementById(id);
     if(el){setTimeout(function(){el.scrollIntoView({block:'start'});},50);}
   }
+})();
+</script>
+<div id="ig-detail-bar" role="region" aria-label="Infographic detail bar" aria-live="polite" hidden>
+<h3 id="ig-detail-bar-title"></h3><button id="ig-detail-bar-close" type="button" aria-label="Close detail bar">✕</button>
+<div id="ig-detail-bar-body"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var bar = document.getElementById('ig-detail-bar');
+var barTitle = document.getElementById('ig-detail-bar-title');
+var barBody = document.getElementById('ig-detail-bar-body');
+var barClose = document.getElementById('ig-detail-bar-close');
+function showDetail(title, html){
+  barTitle.textContent = title;
+  barBody.innerHTML = html;
+  bar.hidden = false;
+  bar.classList.add('open');
+}
+function hideDetail(){ bar.hidden = true; bar.classList.remove('open'); }
+barClose.addEventListener('click', hideDetail);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hideDetail(); });
+
+function bind(el, title, html){
+  function act(){ showDetail(title, html); }
+  el.addEventListener('click', act);
+  el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+  el.addEventListener('mouseenter', function(){ el.classList.add('hl'); });
+  el.addEventListener('mouseleave', function(){ el.classList.remove('hl'); });
+  el.addEventListener('focus', function(){ el.classList.add('hl'); });
+  el.addEventListener('blur', function(){ el.classList.remove('hl'); });
+}
+
+/* ---- data (embedded; no external assets) ---- */
+var FINDINGS = [{"id":"1","tf":"Already implemented","impact":"3 \u2014 material compliance cost + market access rules for GPAI providers; workflow change for EU-facing labs","disruption":"3 \u2014 category reshaping: compliance function becomes a product requirement; US labs adapt contracts","conf":"verified","finding":"EU AI Act GPAI enforcement live \u2014 Commission/AI Office powers + Article 50 transparency from 2026-08-02; GPAI fines to \u20ac15M/3%; transitional compliance 2027-08-02; member-state sandboxes required","evidence":"digital-strategy.ec.europa.eu; ec presscorner IP_26_1714 (2026-07-31); taylorwessing.com \u2014 accessed 2026-12-08"},{"id":"2","tf":"Already implemented","impact":"4 \u2014 memory bandwidth is the inference/training wall; Rubin carries 288 GB HBM4 @ up to 22 TB/s/GPU","disruption":"4 \u2014 supplier leverage + qualification cycles reshape accelerator roadmaps","conf":"reported","finding":"HBM4 volume shipment + interface doubling \u2014 2,048-bit/stack; Samsung commercial Feb 2026 (11.7\u219213 Gbps/pin, 3.3 TB/s/stack = 2.7\u00d7 HBM3E); Micron 36 GB 12-high HVM (&gt;11 Gb/s, +20% efficiency); SK Hynix ~50% HBM revenue Q2 2026; Samsung 2027 sold out","evidence":"news.samsung.com; electronicsweekly 2026-03; globenewswire; siliconanalysts (Counterpoint) \u2014 accessed 2026-12-08"},{"id":"3","tf":"Already implemented","impact":"3 \u2014 stranded-DRAM reuse + tiering changes host memory economics","disruption":"3 \u2014 new supplier class (switches, controllers); NUMA policy tooling becomes procurement item","conf":"reported","finding":"CXL reaches production memory tiers \u2014 Meta Vistara (Type-3, CXL 2.0/1.1, recycled DDR4, 2\u00d772-bit channels @3200 MT/s); Alibaba PolarDB on CXL 2.0 switch; Marvell Structera S 20256 in production, S 30260 sampling Q3 2026; Montage CXL 3.2 MXC trial production","evidence":"siliconandsystems.com; blog.digitalelectronics.co.in 2026-11; marvell.com; montage-tech.com 2026-07-31 \u2014 accessed 2026-12-08"},{"id":"4","tf":"Currently unfolding","impact":"4 \u2014 capability framing shifts from benchmarks to task completion; procurement criteria change","disruption":"3 \u2014 vendor differentiation moves to harness/agent layers; model commoditization pressure","conf":"reported","finding":"Agent-first frontier releases \u2014 2026 launch posts lead with long-horizon agents + reliability; open-weight families (Qwen3.5-397B-A17B) top some agent boards (\u03c4\u00b2 text pass^1 87.9%)","evidence":"aiagentinterviews.com (Sep\u2013Nov 2026 launches); cekura.ai; brightsentience.com \u2014 accessed 2026-12-08"},{"id":"5","tf":"Currently unfolding","impact":"3 \u2014 measurement integrity becomes a buying criterion; marketing claims get audited","disruption":"3 \u2014 eval vendors/harnesses become a layer; leaderboards compete on verifier quality","conf":"verified","finding":"Benchmark-measurement industrialization \u2014 hardened verifiers (TB 4.1), rolling task sets, pass^k (\u03c4-bench), unseen-configuration protocols (AKA), board divergence (SWE 76.8\u201398.2%), evaluator-disagreement study (arXiv 2611.14581)","evidence":"applications/PROGRESS.md fact base (snorkel; llmbenchmark; benchleader; theaggregate; kaggle; arXiv 2611.14581) \u2014 accessed 2026-12-08"},{"id":"6","tf":"Currently unfolding","impact":"3 \u2014 kernel expertise bottleneck shifts to verification; vendor lock-in patterns change","disruption":"4 \u2014 sector restructuring potential: kernel authoring labor + vendor ISA strategy","conf":"reported","finding":"Kernel-optimization agents on open benchmarks + RL rewards \u2014 AgentKernelArena: 196 tasks, full agent workflows, gated checks, 6.89\u00d7/6.69\u00d7/2.13\u00d7 mean speedups; PyTorch-to-HIP unseen-shape correctness drops (shape hardcoding); AMD uses benchmarks as RL training signal","evidence":"arXiv 2605.16819 (abstract + PDF links); github.com/AMD-AGI/AgentKernelArena; rocm.blogs.amd.com \u2014 accessed 2026-12-08"},{"id":"7","tf":"Currently unfolding","impact":"4 \u2014 vulnerability supply changes; defender tooling budgets shift","disruption":"4 \u2014 disclosure economics + maintainer burden; verification/triage becomes the bottleneck","conf":"reported","finding":"Security-bug-finding agents confirm real zero-days at disclosure scale \u2014 34 confirmed zero-days responsibly disclosed (ICLR 2026 paper); SEC-bench/CVE-Bench/CyberGym/CyberExplorer/SecTest-Eval families; vendor harnesses (Anthropic defending-code, oss-scanner; OpenAI codex-security)","evidence":"proceedings.iclr.cc (34 zero-days); arXiv 2605.26548; CVE-Bench (cited 157); arXiv 2602.08023; vendor repos \u2014 accessed 2026-12-08"},{"id":"8","tf":"Currently unfolding","impact":"4 \u2014 capital allocation for a decade of infrastructure; supplier order books","disruption":"4 \u2014 concentration risk; neocloud/custom-silicon responses; stranded-asset risk if guidance slips","conf":"reported","finding":"Hyperscaler capex concentration + market anxiety \u2014 2026 guidance ~$700\u2013828B combined (Amazon ~$220B, Alphabet \u2264$205B, Microsoft ~$170B cut on DC delays, Meta \u2264$145B, SpaceX \u2264$88B); ~$1T market value erased on capex fears (Fortune 2026-10-31); H1 2026 actual $301B across the four","evidence":"fortune.com 2026-10-31; walnutinvest.com; io-fund.com; gpusmith.com; datacentres.com \u2014 accessed 2026-12-08"},{"id":"9","tf":"Currently unfolding","impact":"5 \u2014 transformative: where AI gets built is now set by interconnection queues and cooling, not chips","disruption":"4 \u2014 sector restructuring: utilities, siting, 800 VDC distributions, liquid-cooling supply chains","conf":"reported","finding":"Rack power 10\u00d7 in four years; grid becomes the pacing item \u2014 30\u201340 kW (Hopper era) \u2192 120\u2013142 kW (GB200/GB300 NVL72) \u2192 156\u2013227 kW (Vera Rubin profiles) \u2192 ~600 kW (Rubin Ultra \"Kyber\"); 800 VDC facility-to-rack motivation (54 V busbar copper mass); ERCOT queue ~420\u2013474 GW requests vs ~37 GW approved / ~9 GW energized (June 2026); PJM capacity prices at $325\u2013333/MW-day caps","evidence":"agentic-ecosystem research partials (ERCOT/PJM, rack generations) accessed 2026-12-06/08; datacenterdynamics; techpowerup"},{"id":"10","tf":"Currently unfolding","impact":"4 \u2014 unit economics reset; margin compression for resellers","disruption":"4 \u2014 value capture shifts to orchestration/agents layer; API resale models pressured","conf":"reported","finding":"Inference-price collapse + Jevons usage growth \u2014 fixed-performance price fell median 50\u00d7/year (Epoch AI via straitly); optimized environments toward $0.40/Mtok; DeepSeek V4.1 Flash $0.15\u20130.30/Mtok; Opus 5.5 $4/$20 below Opus 5's $5/$25 two months prior; test-time-compute pricing surfaces (arXiv 2601.21839, 2603.28576)","evidence":"epochai.substack.com; straitly.ai; acquinox.capital; thoughtworks; arXiv 2601.21839/2603.28576 \u2014 accessed 2026-12-08"},{"id":"11","tf":"Currently unfolding","impact":"4 \u2014 adoption is real and uneven; the large/small divide is the finding","disruption":"3 \u2014 governance/production engineering becomes the bottleneck discipline","conf":"reported","finding":"Enterprise agent adoption doubling, production gap persists \u2014 McKinsey 2026: 40% of &gt;$1B orgs scaling agents (from 27%), small-org flat; Gartner CIO survey: 37% deployed (from 17%); Gartner forecast 40% of enterprise apps feature task-specific agents by end-2026 (from &lt;5%); ~5% of custom tools reach production; 21% mature governance; 74% plan agentic deployment \u22642 years; 74% rolled back \u22651 agent","evidence":"mckinsey.com State of AI 2026; marketsplash (Gartner survey); prefactor.tech; mavenagi.com; buttondown field guide \u2014 accessed 2026-12-08"},{"id":"12","tf":"Currently unfolding","impact":"4 \u2014 two hardware stacks with separate roadmaps; procurement politics","disruption":"3 \u2014 supplier bifurcation; export-control regime reshapes rather than slows (siliconanalysts)","conf":"mixed","finding":"China two-stack bifurcation \u2014 first domestic-AI-chip \"secure and reliable\" procurement list (nine options; Hygon, Iluvatar, MetaX, Moore Threads named; Cambricon/Kunlunxin absent per Tom's); CRS: any use of Huawei Ascend violates US export controls; Huawei ~75% of China AI chip production (unverified secondary); Ascend 910C ~60% of H100 inference (unverified)","evidence":"tomshardware.com; scmp.com; congress.gov CRS R48642; siliconanalysts.com \u2014 accessed 2026-12-08"},{"id":"13","tf":"Currently unfolding","impact":"3 \u2014 integration cost drops; vendor-neutral agent meshes become buyable","disruption":"4 \u2014 protocol owners + registry layers capture value; proprietary silos pressured","conf":"reported","finding":"Agent interoperability standards race: MCP + A2A \u2014 MCP (Anthropic, Nov 2024) agent\u2192tool; A2A (Google, Apr 2025) agent\u2192agent, Linux Foundation, &gt;150 organizations, enterprise production use in first year; SAP ref-arch adopts both; governance-gap analysis (arXiv 2606.31498); registry/discovery as next bottleneck (CACM blog)","evidence":"linuxfoundation.org press; a2a-protocol.org; architecture.learning.sap.com; arXiv 2606.31498; cacm.acm.org \u2014 accessed 2026-12-08"},{"id":"14","tf":"Currently unfolding","impact":"3 \u2014 deployment freedom varies by license tier, not by weights alone","disruption":"3 \u2014 license is the moat/lever; compliance tooling demand","conf":"reported","finding":"Open-weight license tiering \u2014 MIT/Apache/OpenMDW mid-size families (DeepSeek-V4.1-Flash, GLM-5.3-Flash, MiMo-V2.6, Qwen3.8-27B, gpt-oss, Gemma 4, Nemotron) vs custom-license flagships (Kimi K3 License 2.8T/104B, GLM-5.3 License 753B, Llama Community License); \"conditions bite at scale\"; Qwen4-35B-A3B listed Apache 2.0","evidence":"gpuwerk.com; 9io.ai; krazimo; secondtalent; prompt20 \u2014 accessed 2026-12-08"},{"id":"15","tf":"Currently unfolding","impact":"3 \u2014 inference cost/latency alternatives mature; decode-specialized hardware enters racks","disruption":"3 \u2014 vendor landscape reshuffles; acquisition consolidates LPU tech","conf":"reported","finding":"SRAM/dataflow inference challengers exit or scale \u2014 Groq acquired ~$20B (chipstrat; primary confirm pending; DOJ probe + congressional inquiry reported); Cerebras IPO $40B+ cap + 750 MW inference agreement disclosed (arXiv 2610.07094); d-Matrix Corsair DIMC full production June 2026 ($275M @$2B); SambaNova three-tier memory (520 MiB SRAM + 64 GiB HBM + 1.5 TiB DDR)","evidence":"newsletter.chipstrat.com; arXiv 2610.07094; tensorcore.si; mlq.ai \u2014 accessed 2026-12-08"},{"id":"16","tf":"Currently unfolding","impact":"4 \u2014 new workload class for racks (simulation farms + inference fleets)","disruption":"3 \u2014 deployment evidence still pilot-scale; hype-check required","conf":"mixed","finding":"Physical AI / robotics leaves the pilot phase (partially) \u2014 IDC: industrial manufacturing scales fastest (automotive, 3C, warehousing); McKinsey: value expanding beyond hardware; Figure humanoids at BMW Spartanburg \"11 months loading\" reality check; wheels beat walking on flat floors; NEURA on AWS; VLA foundation models (NVIDIA GTC 2026); CSET policy paper","evidence":"idc.com; mckinsey.com; fortune.com 2026-11-23; arXiv 2607.01088; aws.amazon.com; cset.georgetown.edu \u2014 accessed 2026-12-08"},{"id":"17","tf":"Currently unfolding","impact":"3 \u2014 documentation labor shifts; clinician trust becomes the adoption gate","disruption":"3 \u2014 EHR vendor integration + liability frameworks reshape","conf":"reported","finding":"Medical ambient scribes scale; omission is the dominant error class \u2014 judges verify presence not absence (arXiv 2608.31016); npj Digital Medicine scaling barriers (s41746-026-02554-0); PhysicianBench/TeleMedBench/MedScribe/MedConv suites","evidence":"arXiv 2608.31016; nature.com s41746-026-02554-0; PMC13052704; vals.ai MedScribe \u2014 accessed 2026-12-08"},{"id":"18","tf":"Currently unfolding","impact":"3 \u2014 hardware design labor assists; verification expertise concentrates","disruption":"3 \u2014 EDA + formal-methods tooling demand rises","conf":"reported","finding":"RTL-generation benchmark cluster + formal assurance via Lean \u2014 VerilogEval v2/RTLLM 2.0/CVDP/ChipBench evaluated jointly (LeanHardware arXiv 2612.05355, 329 designs); RTL-BenchLS 10k+ formally verified tasks; synthesis-in-the-loop 32-model study; CPU matrix engines (AMX/SME/IBM MMA/RISC-V proposals via CUTEv2 arXiv 2604.11615) enable CPU-side RTL verification","evidence":"arXiv 2612.05355, 2606.08976, 2603.11287, 2607.22759, 2604.11615; ieee critical review \u2014 accessed 2026-12-08"},{"id":"19","tf":"Currently unfolding","impact":"3 \u2014 research labor assists; citation faithfulness becomes the trust question","disruption":"3 \u2014 knowledge-work tooling market grows; source-trust infrastructure demand","conf":"reported","finding":"Deep-research agent benchmark maturation \u2014 BrowseComp (DR ~51.5% vs humans giving up 70.8%); DeepResearch Bench (ICLR 2026, cited 295, RACE facets); QUEST synthetic-task training (Quest-35B 64.6% BrowseComp); AREX self-improving agents","evidence":"openai.com/index/browsecomp; deepresearch-bench.github.io; arXiv 2605.24218, 2607.21461, 2602.22675 \u2014 accessed 2026-12-08"},{"id":"20","tf":"Currently unfolding","impact":"2 \u2014 localized: procurement/ops teams affected, not whole industries","disruption":"2 \u2014 niche shakeup: metric hygiene becomes a vendor-evaluation skill","conf":"reported","finding":"Customer-support metric instability \u2014 resolution-rate medians 58.2\u201375% by metric name (\u00b117 points); published range 15\u201398.3% across 195 deployments; top-vs-bottom quartile 59% vs 22%; 74% rollback rate","evidence":"myaskai.com; lorikeetcx.ai; gamut.so; supportrequest.ai; mavenagi.com \u2014 accessed 2026-12-08"},{"id":"21","tf":"1\u20132 years","impact":"2 \u2014 localized unless it scales: an HBM alternative path","disruption":"not assessable until silicon specs exist","conf":"guess","finding":"Z-Angle Memory (ZAM) prototype path \u2014 Intel + SAIMEMORY (SoftBank) agreement 2026-02-02/03; 9-layer prototype demoed; claims 2\u20133\u00d7 capacity, greater bandwidth, ~half power vs HBM (vendor-flavored); status: prototype FY2027, commercialization FY2029 (VLSI Korea museum); NOT shipping; ZAM \u2260 zram","evidence":"saimemory.co.jp press 20260203_01; hpcwire 2026-02-05; tomshardware; trendforce 2026-02-11; museum.vlsi.kr \u2014 accessed 2026-12-08"},{"id":"22","tf":"6 months in advance","impact":"5 \u2014 transformative if deployed: facility electrical design resets again","disruption":"4 \u2014 utility/cooling supply chains adapt; early adopters gain siting advantage","conf":"guess","finding":"Rubin Ultra \"Kyber\" ~600 kW class + 800 VDC distribution \u2014 roadmap-reported rack power generation beyond NVL144; 54 V busbar copper mass motivation (~200 kg/MW); facility-to-rack 800 VDC design","evidence":"agentic-ecosystem research partials (MaxLPS/Max-Q/Max-P profiles); vendor roadmap coverage \u2014 accessed 2026-12-06/08"},{"id":"23","tf":"6 months in advance","impact":"4 \u2014 memory pricing power; accelerator BOM costs","disruption":"3 \u2014 supplier leverage; second-source qualification cycles","conf":"reported","finding":"HBM4 supply sold-out pricing through 2027 \u2014 Samsung 2027 HBM sold out; HBM4 sales up 3\u00d7; supply crunch dynamics","evidence":"shattered.io; siliconanalysts; safeguard.sh \u2014 accessed 2026-12-08"},{"id":"24","tf":"1\u20132 years","impact":"3 \u2014 memory tiering economics change; KV-cache pools become buyable","disruption":"3 \u2014 new rack components + policy tooling (numactl/mbind/memkind)","conf":"reported","finding":"CXL 3.1 pooled-memory sleds arrive (2027) \u2014 CXL 3.1 silicon sampling (Samsung/Micron/SK 2026); volume pooled sleds 2027; pooled/disaggregated memory becomes a rack component","evidence":"zhongxindata.hk; cxlcloud.com; cloudrps.com \u2014 accessed 2026-12-08"},{"id":"25","tf":"3 years","impact":"4 \u2014 procurement diversification; fine-tuning ecosystems grow","disruption":"3 \u2014 closed-API margin pressure; deployment-on-prem resurgence","conf":"guess","finding":"Open-weight parity across agent boards \u2014 Qwen3.5-397B-A17B tops \u03c4\u00b2 text pass^1 (87.9%); open-weight families competitive on SWE boards (GLM-5.2 78.7%, DeepSeek V4 Pro 77.6\u201396.4% by board)","evidence":"cekura.ai; llmstiger; theaggregate; gpuwerk license tables \u2014 accessed 2026-12-08"},{"id":"26","tf":"3 years","impact":"3 \u2014 if native hardware lands, memory-bandwidth bottleneck shifts to packing/layout","disruption":"not assessable until shipping silicon","conf":"guess","finding":"Native 1-bit/ternary accelerators \u2014 BitNet b1.58 ternary weights (Microsoft framework: CPU kernels, NPU/GPU \"coming\"); research accelerators: lookup-table 1.58-bit hardware exploration (arXiv 2604.25183), BitAcc PNM BitNet decoder (arXiv 2612.09494); weight-only vs full-binary distinction matters","evidence":"github.com/microsoft/BitNet; arXiv 2604.25183, 2612.09494 \u2014 accessed 2026-12-08"},{"id":"27","tf":"5+ years","impact":"5 \u2014 transformative: where compute lives is set by grid + water + permitting","disruption":"4 \u2014 utility-industrial complex restructures; regions win/lose","conf":"guess","finding":"Grid-constrained AI siting / 800 VDC facility standardization \u2014 queue-position as scarce asset; facility electrical resets (800 VDC); cooling supply chains; PUE/TCO renegotiation","evidence":"ERCOT/PJM coverage via research partials; facility vendor roadmaps"},{"id":"28","tf":"15+ years","impact":"unknown \u2014 not assessable on current evidence","disruption":"unknown","conf":"guess","finding":"Compute-as-utility market structures mature \u2014 speculative long-horizon note: spot markets for agent workloads, registry-based agent discovery (f13), memory-as-service pooling (f24)","evidence":"synthesis of f13/f24/f25 trajectories"}];
+var SOURCES = [{"name":"OpenAI","cat":"Frontier lab","findings":6,"pointers":"github.com/openai; openai.com/news/; openai.com/index/browsecomp","status":"reported via aggregators; model-lineup claims not primary-verified this pass","url":"https://openai.com/news/"},{"name":"Anthropic","cat":"Frontier lab","findings":5,"pointers":"github.com/anthropics; anthropic.com/news","status":"reported; \"Fable\" family attribution conflicts across aggregators \u2014 unverified","url":"https://www.anthropic.com/news"},{"name":"DeepSeek","cat":"Frontier lab","findings":4,"pointers":"github.com/deepseek-ai; deepseek.com","status":"reported; pricing claims secondary; no classic blog (api-docs news 404s)","url":"https://www.deepseek.com/"},{"name":"Hazy Research (Stanford)","cat":"Frontier lab","findings":2,"pointers":"hazyresearch.stanford.edu/ + /blog/","status":"primary source (Plato's Key 2026-11-25); first tracked entry in watchlist","url":"https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"},{"name":"Rohan Paul","cat":"Aggregator feed","findings":0,"pointers":"x.com/rohanpaul_ai; rohan-paul.com (\"Rohan's Bytes\")","status":"secondary/aggregator \u2014 horizon-scan signal only; claims re-verified against primary sources before use","url":"https://www.rohan-paul.com/"},{"name":"Qwen / Alibaba","cat":"Vendor","findings":3,"pointers":"github.com/QwenLM","status":"reported; board tops verified via cekura aggregator","url":"https://github.com/QwenLM"},{"name":"Google / DeepMind","cat":"Vendor","findings":2,"pointers":"github.com/google-deepmind; TPU Ironwood docs","status":"IEEE Micro paper arXiv 2606.15870 checked","url":"https://github.com/google-deepmind"},{"name":"Meta","cat":"Vendor","findings":2,"pointers":"github.com/facebookresearch; meta-llama; MTIA","status":"reported; MTIA production detail unchecked","url":"https://github.com/facebookresearch"},{"name":"Microsoft / xAI / Mistral / others","cat":"Vendor","findings":4,"pointers":"github.com/microsoft; vendor releases","status":"reported","url":"https://github.com/microsoft"},{"name":"AMD","cat":"Vendor","findings":2,"pointers":"github.com/AMD-Ecosystem/moat; rocm.blogs.amd.com","status":"MOAT blog fetched 2026-12-12; port counts vendor-reported","url":"https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html"},{"name":"arXiv / venues","cat":"Research venues","findings":8,"pointers":"arxiv.org cs.AI/cs.CL/cs.LG/cs.AR; ICLR/NeurIPS/ICML proceedings","status":"abstracts primary-checked where noted per row","url":"https://arxiv.org/"},{"name":"Embedding-retrieval limits (topic watch)","cat":"Topic watch","findings":1,"pointers":"arXiv:2508.21038v2 (Weller et al., ICLR'26)","status":"canonical home llm/; theoretical ceiling on single-vector retrieval","url":"https://arxiv.org/abs/2508.21038v2"},{"name":"SSD-streamed MoE (topic watch)","cat":"Topic watch","findings":1,"pointers":"serving-system repos/papers; vendor announcements","status":"reported until primary check; homes llm/ + hwaccel/ + agentic-ecosystem/","url":""},{"name":"Odyssey world models","cat":"Company news","findings":1,"pointers":"odyssey.systems; AWS ML blog 2026-12-08","status":"reported until primary check","url":"https://odyssey.systems/"}];
+var FLOWS = {"themes":["Capex concentration (f08)","HBM4 + memory supply (f02, f23)","Inference-price collapse (f10)","Open-weight parity + license tiering (f14, f25)","Security agents at scale (f07)","Agent standards (f13)","Physical AI / robotics (f16)"],"themeIds":{"Capex concentration (f08)":"f08","HBM4 + memory supply (f02, f23)":"f02, f23","Inference-price collapse (f10)":"f10","Open-weight parity + license tiering (f14, f25)":"f14, f25","Security agents at scale (f07)":"f07","Agent standards (f13)":"f13","Physical AI / robotics (f16)":"f16"},"columns":[{"name":"Benefits","items":["suppliers, neoclouds w/ queue position","HBM suppliers (SK/Samsung/Micron)","application-layer builders; end users","on-prem deployers; fine-tuning ecosystems","defenders w/ authorized-scope pipelines","protocol-adjacent tooling","simulation/fleet data ops"]},{"name":"Loses / pressured","items":["debt-limited challengers","memory-light architectures; uncontracted buyers","API resellers; margin intermediaries","closed-API margin structure","vulnerability sellers","proprietary lock-in plays","pilot-only vendors"]},{"name":"New bottlenecks","items":["grid interconnection; capital discipline","KGD test/yield; qualification cycles","orchestration quality; verification","license compliance tooling","maintainer burden; disclosure process","registry/trust layers","sim-to-real transfer evidence"]}],"edges":[{"theme":"Capex concentration (f08)","col":"Benefits","colIdx":0,"item":"suppliers, neoclouds w/ queue position"},{"theme":"Capex concentration (f08)","col":"Loses / pressured","colIdx":1,"item":"debt-limited challengers"},{"theme":"Capex concentration (f08)","col":"New bottlenecks","colIdx":2,"item":"grid interconnection; capital discipline"},{"theme":"HBM4 + memory supply (f02, f23)","col":"Benefits","colIdx":0,"item":"HBM suppliers (SK/Samsung/Micron)"},{"theme":"HBM4 + memory supply (f02, f23)","col":"Loses / pressured","colIdx":1,"item":"memory-light architectures; uncontracted buyers"},{"theme":"HBM4 + memory supply (f02, f23)","col":"New bottlenecks","colIdx":2,"item":"KGD test/yield; qualification cycles"},{"theme":"Inference-price collapse (f10)","col":"Benefits","colIdx":0,"item":"application-layer builders; end users"},{"theme":"Inference-price collapse (f10)","col":"Loses / pressured","colIdx":1,"item":"API resellers; margin intermediaries"},{"theme":"Inference-price collapse (f10)","col":"New bottlenecks","colIdx":2,"item":"orchestration quality; verification"},{"theme":"Open-weight parity + license tiering (f14, f25)","col":"Benefits","colIdx":0,"item":"on-prem deployers; fine-tuning ecosystems"},{"theme":"Open-weight parity + license tiering (f14, f25)","col":"Loses / pressured","colIdx":1,"item":"closed-API margin structure"},{"theme":"Open-weight parity + license tiering (f14, f25)","col":"New bottlenecks","colIdx":2,"item":"license compliance tooling"},{"theme":"Security agents at scale (f07)","col":"Benefits","colIdx":0,"item":"defenders w/ authorized-scope pipelines"},{"theme":"Security agents at scale (f07)","col":"Loses / pressured","colIdx":1,"item":"vulnerability sellers"},{"theme":"Security agents at scale (f07)","col":"New bottlenecks","colIdx":2,"item":"maintainer burden; disclosure process"},{"theme":"Agent standards (f13)","col":"Benefits","colIdx":0,"item":"protocol-adjacent tooling"},{"theme":"Agent standards (f13)","col":"Loses / pressured","colIdx":1,"item":"proprietary lock-in plays"},{"theme":"Agent standards (f13)","col":"New bottlenecks","colIdx":2,"item":"registry/trust layers"},{"theme":"Physical AI / robotics (f16)","col":"Benefits","colIdx":0,"item":"simulation/fleet data ops"},{"theme":"Physical AI / robotics (f16)","col":"Loses / pressured","colIdx":1,"item":"pilot-only vendors"},{"theme":"Physical AI / robotics (f16)","col":"New bottlenecks","colIdx":2,"item":"sim-to-real transfer evidence"}]};
+var SIGNALS = {"signals":["Capex guidance cuts","HBM4 spot pricing","Board convergence","Open-weight board tops","Queue reform / 800 VDC"],"signalDetail":{"Capex guidance cuts":{"watch":"quarterly hyperscaler outlooks","effect":"confirms bust-exposure scenarios; falsifies \"guidance is floor\" reading"},"HBM4 spot pricing":{"watch":"supplier contracts; trendforce-derived coverage","effect":"sold-out claim falsified if spot pricing appears below contract"},"Board convergence":{"watch":"SWE/TB/tau2 boards adopting pass^k + rolling sets","effect":"confirms measurement industrialization; falsified if boards fragment further"},"Open-weight board tops":{"watch":"tau2/SWE top-10 composition","effect":"confirms f25 parity trajectory; falsified if closed re-accelerates"},"Queue reform / 800 VDC":{"watch":"RTO/ISO dockets; facility vendor roadmaps","effect":"confirms f27; falsified if queues stall without reform"}},"findings":["8","2","5","25","27"],"edges":[{"sig":"Capex guidance cuts","finding":"8","type":"confirm"},{"sig":"Capex guidance cuts","finding":"8","type":"falsify"},{"sig":"HBM4 spot pricing","finding":"2","type":"confirm"},{"sig":"HBM4 spot pricing","finding":"2","type":"falsify"},{"sig":"Board convergence","finding":"5","type":"confirm"},{"sig":"Board convergence","finding":"5","type":"falsify"},{"sig":"Open-weight board tops","finding":"25","type":"confirm"},{"sig":"Open-weight board tops","finding":"25","type":"falsify"},{"sig":"Queue reform / 800 VDC","finding":"27","type":"confirm"},{"sig":"Queue reform / 800 VDC","finding":"27","type":"falsify"}]};
+
+/* ---- generic tooltip-on-hover via detail bar (mouseenter shows, click pins) ---- */
+document.querySelectorAll('[data-detail-title]').forEach(function(el){
+  bind(el, el.getAttribute('data-detail-title'), el.getAttribute('data-detail-html'));
+});
+
+/* ---- horizon plot (findings by timeframe section) ---- */
+(function(){
+  var svg = document.getElementById('horizon-svg');
+  if(!svg) return;
+  var W = 960, H = 460, L = 46, R = 16, T = 18, B = 118;
+  var tfs = ["Already implemented", "Currently unfolding", "6 months in advance", "1\u20132 years", "3 years", "5+ years", "15+ years"];
+  var confs = Array.from(new Set(FINDINGS.map(function(f){return f.conf;})));
+  var confFilter = new Set(confs);
+  var W0 = W - L - R, H0 = H - T - B;
+  function parseInt0(s){ var v = parseInt(s, 10); return isNaN(v) ? null : v; }
+  function xFor(tf){ return L + (tfs.indexOf(tf) + 0.5) * (W0 / tfs.length); }
+  function yFor(v){ return v === null ? T + H0 + 20 : T + H0 - ((v - 0.5) / 5.5) * H0; }
+  function render(){
+    var ns = 'http://www.w3.org/2000/svg';
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    // gridlines + y labels (impact 1..5)
+    for(var v=1; v<=5; v++){
+      var gl = document.createElementNS(ns,'line');
+      gl.setAttribute('x1', L); gl.setAttribute('x2', W-R);
+      gl.setAttribute('y1', yFor(v)); gl.setAttribute('y2', yFor(v));
+      gl.setAttribute('class','ig-grid'); svg.appendChild(gl);
+      var yl = document.createElementNS(ns,'text');
+      yl.setAttribute('x', L-8); yl.setAttribute('y', yFor(v)+4);
+      yl.setAttribute('class','ig-axis'); yl.setAttribute('text-anchor','end');
+      yl.textContent = v; svg.appendChild(yl);
+    }
+    // timeframe labels (wrapped)
+    tfs.forEach(function(tf, i){
+      var x = L + (i+0.5)*(W0/tfs.length);
+      var t = document.createElementNS(ns,'text');
+      t.setAttribute('x', x); t.setAttribute('y', H-B+22);
+      t.setAttribute('class','ig-axis'); t.setAttribute('text-anchor','middle');
+      var words = tf.split(' ');
+      words.forEach(function(w, j){
+        var ts = document.createElementNS(ns,'tspan');
+        ts.setAttribute('x', x); ts.setAttribute('dy', j===0?0:13);
+        ts.textContent = w; t.appendChild(ts);
+      });
+      svg.appendChild(t);
+      var sep = document.createElementNS(ns,'line');
+      sep.setAttribute('x1', L + i*(W0/tfs.length)); sep.setAttribute('x2', L + i*(W0/tfs.length));
+      sep.setAttribute('y1', T); sep.setAttribute('y2', T+H0); sep.setAttribute('class','ig-grid');
+      svg.appendChild(sep);
+    });
+    var shown = 0;
+    FINDINGS.forEach(function(f){
+      if(!confFilter.has(f.conf)) return;
+      shown++;
+      var imp = parseInt0(f.impact), dis = parseInt0(f.disruption);
+      var cx = xFor(f.tf), cy = yFor(imp);
+      var r = 4 + (dis === null ? 0 : dis) * 1.9;
+      var c = document.createElementNS(ns,'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+      c.setAttribute('class','ig-dot ig-'+f.cc+' ig-focus');
+      c.setAttribute('tabindex','0'); c.setAttribute('role','button');
+      c.setAttribute('aria-label', 'Finding '+f.id+': '+f.finding+' — impact '+imp+', disruption '+dis+', confidence '+f.conf);
+      bind(c, 'Finding '+f.id+' — '+f.finding.split('—')[0].trim(),
+           '<p><strong>Timeframe:</strong> '+f.tf+' &middot; <strong>Impact:</strong> '+f.impact+
+           ' &middot; <strong>Disruption:</strong> '+f.disruption+' &middot; <strong>Confidence:</strong> '+f.conf+'</p>'+
+           '<p>'+f.finding+'</p><p><strong>Evidence:</strong> '+f.evidence+'</p>');
+      svg.appendChild(c);
+    });
+    // unknown-impact lane label
+    if(FINDINGS.some(function(f){ return parseInt0(f.impact) === null; })){
+      var ul = document.createElementNS(ns,'text');
+      ul.setAttribute('x', L-8); ul.setAttribute('y', T+H0+24);
+      ul.setAttribute('class','ig-axis'); ul.setAttribute('text-anchor','end');
+      ul.textContent = 'n/a'; svg.appendChild(ul);
+    }
+    var na = document.getElementById('horizon-na');
+    if(na) na.hidden = shown > 0;
+    var cnt = document.getElementById('horizon-count');
+    if(cnt) cnt.textContent = shown + ' of ' + FINDINGS.length + ' findings shown';
+  }
+  // build confidence filter chips dynamically from the data
+  var chipHost = document.getElementById('horizon-chips');
+  if(chipHost){
+    confs.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ig-conf-filter'; b.setAttribute('data-conf', c);
+      b.textContent = c;
+      chipHost.appendChild(b);
+    });
+  }
+  document.querySelectorAll('.ig-conf-filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.getAttribute('data-conf');
+      if(confFilter.has(k)) confFilter.delete(k); else confFilter.add(k);
+      btn.classList.toggle('off', !confFilter.has(k));
+      render();
+    });
+  });
+  render();
+})();
+
+/* ---- source map (source watchlist section) ---- */
+(function(){
+  var wrap = document.getElementById('sourcemap');
+  if(!wrap) return;
+  var catFilter = new Set(SOURCES.map(function(s){return s.cat;}));
+  var cats = Array.from(new Set(SOURCES.map(function(s){return s.cat;})));
+  function render(){
+    wrap.innerHTML = '';
+    var shown = 0;
+    SOURCES.forEach(function(s){
+      if(!catFilter.has(s.cat)) return;
+      shown++;
+      var d = document.createElement('div');
+      d.className = 'ig-tile ig-cat-' + s.cat.replace(/\W+/g,'-');
+      d.setAttribute('tabindex','0'); d.setAttribute('role','button');
+      d.setAttribute('aria-label', s.name + ' — ' + s.cat + ' — supports ' + s.findings + ' finding(s)');
+      var size = 1 + Math.min(s.findings, 8);
+      d.style.setProperty('--tile-flex', size);
+      d.innerHTML = '<span class="ig-tile-name">'+s.name+'</span><span class="ig-tile-meta">'+s.findings+' finding'+(s.findings===1?'':'s')+'</span>';
+      bind(d, s.name, '<p><strong>Category:</strong> '+s.cat+' &middot; <strong>Findings supported:</strong> '+s.findings+'</p>'+
+           '<p><strong>Primary pointers:</strong> '+s.pointers+'</p><p><strong>Check status:</strong> '+s.status+'</p>'+
+           (s.url ? "<p><a href='" + s.url + "'>" + s.url + "</a></p>" : ''));
+      wrap.appendChild(d);
+    });
+    var na = document.getElementById('sourcemap-na');
+    if(na) na.hidden = shown > 0;
+    var cnt = document.getElementById('sourcemap-count');
+    if(cnt) cnt.textContent = shown + ' of ' + SOURCES.length + ' sources shown';
+  }
+  document.querySelectorAll('.ig-cat-filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.getAttribute('data-cat');
+      if(catFilter.has(k)) catFilter.delete(k); else catFilter.add(k);
+      btn.classList.toggle('off', !catFilter.has(k));
+      render();
+    });
+  });
+  render();
+})();
+
+/* ---- winners/losers flow diagram ---- */
+(function(){
+  var svg = document.getElementById('flow-svg');
+  if(!svg) return;
+  var ns = 'http://www.w3.org/2000/svg';
+  var W = 1100, H = 560, themes = FLOWS.themes, cols = FLOWS.columns;
+  var colX = [330, 590, 850];
+  var themeY = {}, colY = {};
+  themes.forEach(function(t,i){ themeY[t] = 30 + i*((H-60)/themes.length); });
+  cols.forEach(function(c,j){
+    c.items.forEach(function(it,i){ colY[c.name+'|'+it] = 30 + i*((H-60)/c.items.length); });
+  });
+  function node(x, y, label, cls, title, html){
+    var g = document.createElementNS(ns,'g');
+    g.setAttribute('class','ig-focus'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+    g.setAttribute('aria-label', title);
+    var rect = document.createElementNS(ns,'rect');
+    var w = Math.max(90, Math.min(240, label.length*7+24));
+    rect.setAttribute('x', x); rect.setAttribute('y', y-13);
+    rect.setAttribute('width', w); rect.setAttribute('height', 26); rect.setAttribute('rx', 6);
+    rect.setAttribute('class', cls);
+    var txt = document.createElementNS(ns,'text');
+    txt.setAttribute('x', x+8); txt.setAttribute('y', y+4);
+    txt.setAttribute('class','ig-nodelabel');
+    txt.textContent = label.length > 34 ? label.slice(0,33)+'…' : label;
+    g.appendChild(rect); g.appendChild(txt);
+    bind(g, title, html);
+    svg.appendChild(g);
+    return {x:x, y:y, w:w};
+  }
+  // edges first (under nodes)
+  FLOWS.edges.forEach(function(e){
+    var t = themeY[e.theme];
+    var c = colY[e.col+'|'+e.item];
+    if(t===undefined || c===undefined) return;
+    var x1 = 8 + Math.max(90, Math.min(240, e.theme.length*7+24));
+    var path = document.createElementNS(ns,'path');
+    var x2 = colX[e.colIdx] ;
+    path.setAttribute('d', 'M '+x1+' '+t+' C '+(x1+80)+' '+t+', '+(x2-80)+' '+c+', '+x2+' '+c);
+    path.setAttribute('class','ig-edge ig-edge-'+e.col.replace(/\W+/g,'-'));
+    svg.appendChild(path);
+  });
+  themes.forEach(function(t){ node(8, themeY[t], t, 'ig-node-theme', t,
+    '<p>Theme row of the winners/losers table (finding ids: '+(FLOWS.themeIds[t]||'—')+').</p>'); });
+  cols.forEach(function(c, j){
+    var head = document.createElementNS(ns,'text');
+    head.setAttribute('x', colX[j]); head.setAttribute('y', 16);
+    head.setAttribute('class','ig-colhead'); head.textContent = c.name;
+    svg.appendChild(head);
+    c.items.forEach(function(it){ node(colX[j], colY[c.name+'|'+it], it, 'ig-node-'+c.name.replace(/\W+/g,'-'),
+      c.name+': '+it, '<p><strong>Column:</strong> '+c.name+'</p><p>See the winners/losers table row for the finding ids and rationale.</p>'); });
+  });
+})();
+
+/* ---- monitoring signal graph ---- */
+(function(){
+  var svg = document.getElementById('signals-svg');
+  if(!svg) return;
+  var ns = 'http://www.w3.org/2000/svg';
+  var W = 960, H = 420;
+  var mode = 'confirm';
+  function render(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var sigs = SIGNALS.signals, fids = SIGNALS.findings;
+    var sx = 90, fx = W - 200;
+    var sy = {}, fy = {};
+    sigs.forEach(function(s,i){ sy[s] = 40 + i*((H-80)/Math.max(1,sigs.length-1||1)); });
+    fids.forEach(function(f,i){ fy[f] = 40 + i*((H-80)/Math.max(1,fids.length-1||1)); });
+    SIGNALS.edges.filter(function(e){ return e.type === mode; }).forEach(function(e){
+      var y1 = sy[e.sig], y2 = fy[e.finding];
+      if(y1===undefined || y2===undefined) return;
+      var path = document.createElementNS(ns,'path');
+      path.setAttribute('d','M '+(sx+110)+' '+y1+' C '+(sx+220)+' '+y1+', '+(fx-110)+' '+y2+', '+fx+' '+y2);
+      path.setAttribute('class','ig-edge ig-edge-'+e.type);
+      svg.appendChild(path);
+    });
+    sigs.forEach(function(s){
+      var g = document.createElementNS(ns,'g');
+      g.setAttribute('class','ig-focus'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+      g.setAttribute('aria-label','Monitoring signal: '+s);
+      var r = document.createElementNS(ns,'rect');
+      r.setAttribute('x', sx-14); r.setAttribute('y', sy[s]-13); r.setAttribute('width', 124); r.setAttribute('height', 26); r.setAttribute('rx', 6);
+      r.setAttribute('class','ig-node-sig');
+      var t = document.createElementNS(ns,'text');
+      t.setAttribute('x', sx-6); t.setAttribute('y', sy[s]+4); t.setAttribute('class','ig-nodelabel');
+      t.textContent = s.length>17 ? s.slice(0,16)+'…' : s;
+      g.appendChild(r); g.appendChild(t);
+      bind(g, 'Signal: '+s, '<p><strong>Watch:</strong> '+SIGNALS.signalDetail[s].watch+'</p><p><strong>Would confirm/falsify:</strong> '+SIGNALS.signalDetail[s].effect+'</p>');
+      svg.appendChild(g);
+    });
+    fids.forEach(function(f){
+      var g = document.createElementNS(ns,'g');
+      g.setAttribute('class','ig-focus'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+      g.setAttribute('aria-label','Finding '+f);
+      var r = document.createElementNS(ns,'rect');
+      r.setAttribute('x', fx-14); r.setAttribute('y', fy[f]-13); r.setAttribute('width', 150); r.setAttribute('height', 26); r.setAttribute('rx', 6);
+      r.setAttribute('class','ig-node-find');
+      var t = document.createElementNS(ns,'text');
+      t.setAttribute('x', fx-6); t.setAttribute('y', fy[f]+4); t.setAttribute('class','ig-nodelabel');
+      t.textContent = 'f'+f;
+      g.appendChild(r); g.appendChild(t);
+      bind(g, 'Finding f'+f, '<p>See the findings table row for f'+f+' (finding text, scores, evidence).</p>');
+      svg.appendChild(g);
+    });
+    var na = document.getElementById('signals-na');
+    if(na) na.hidden = SIGNALS.edges.some(function(e){return e.type===mode;});
+    var cnt = document.getElementById('signals-count');
+    if(cnt) cnt.textContent = SIGNALS.edges.filter(function(e){return e.type===mode;}).length + ' '+mode+' edges shown';
+  }
+  document.querySelectorAll('.ig-mode-filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      mode = btn.getAttribute('data-mode');
+      document.querySelectorAll('.ig-mode-filter').forEach(function(b){ b.classList.toggle('off', b.getAttribute('data-mode')!==mode); });
+      render();
+    });
+  });
+  render();
+})();
 })();
 </script>
 </body>
