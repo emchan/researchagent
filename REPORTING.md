@@ -25,7 +25,13 @@ need this repository file in order to render.
   report” in the header/nav, keyboard-accessible, correct relative path at the subpage's own
   directory depth), emitted by the generator by default, and must use the same theme as the
   main report page (same light/dark mode, palette, and typography — no subpage left on a
-  different or dark-only theme). Verify the back-link resolves from every subpage depth. Each subproject's main report page
+  different or dark-only theme). Offer **reader-selectable themes and layouts**: at minimum
+  Light/Dark (plus Auto following `prefers-color-scheme` where feasible), persisted across
+  pages (localStorage) and driven by CSS variables from a single theme definition; and a
+  navigation-layout choice (vertical sidebar outline vs horizontal tab bar) where the report
+  structure supports both without hiding essential content. Switchers must not break anchors,
+  deep links, search, or keyboard access, and the default theme remains the gated baseline
+  for checker comparisons. Verify the back-link resolves from every subpage depth. Each subproject's main report page
 must likewise carry a visible back-link to the repository root index (`../index.html` at
 subproject depth; the root index itself is exempt).
 - **Live search + `#` heading jumps.** Include an always-available live search box; on
@@ -211,7 +217,8 @@ finishing, verify:
       page's theme (same light/dark mode, palette, typography), and every subpage/mirror
       verified to back-link to the main report page at its own depth, every subproject main page
       verified to back-link to the repository root index, and fixed bars/sidebars hit-tested
-      (elementFromPoint, bars shown) for occlusion at narrow/wide widths; the producing agent
+      (elementFromPoint, bars shown) for occlusion at narrow/wide widths, theme/layout switchers
+      present, persisted, and default-consistent across subpages; the producing agent
       does not grade its own work.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
