@@ -1069,11 +1069,11 @@ h = h.replace('</head>', EXTRA_CSS + '</head>', 1)
 h = h.replace('</body>', DETAIL_BAR + runtime + '</body>', 1)
 
 # main page back-link to the repository root index (visible, depth-correct from disruptive/)
-h = h.replace('<body>', '<body><p class="backlink"><a href="../index.html">← Repository index</a></p>', 1)
+h = h.replace('<header class="book">', '<header class="book"><p class="backlink" style="margin-top:24px"><a href="../index.html">← Repository index</a></p>', 1)
 open(OUT_INDEX, 'w').write(h)
 
 # dated copy = index + back-link paragraph (established convention)
-dated = h.replace('<body>', '<body><p class="backlink"><a href="index.html">← Back to main report</a></p>', 1)
+dated = h.replace('<header class="book">', '<header class="book"><p class="backlink" style="margin-top:24px"><a href="index.html">← Back to main report</a></p>', 1)
 open(OUT_DATED, 'w').write(dated)
 
 print(f"wrote {OUT_INDEX}: {len(h)} bytes; dated copy {len(dated)} bytes (+{len(dated)-len(h)} back-link)")
