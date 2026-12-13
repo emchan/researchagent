@@ -52,6 +52,7 @@ SHORT_LABELS = {
     "11": "11 · Equivalents",
     "12": "12 · QEMU targets",
     "13": "13 · Cross-links",
+    "14": "14 · Cheat-sheet index",
 }
 
 # Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
@@ -331,6 +332,35 @@ def inline(s):
     # [no-source] / [not ratified] -> coloured badges (explicit gaps, never blank).
     s = re.sub(r"\[([a-z][a-z\- ]*)\]",
                lambda m: badge(m.group(1)) or m.group(0), s)
+    # Autolink bare/angle URLs and bare domain paths (incl. inside <code> spans) so
+    # cheat-sheet references are clickable, not plain text. Angle forms are placeholder-
+    # protected so the bare pass cannot nest anchors; existing <a> segments untouched.
+    saved = []
+    def _angle(m):
+        saved.append('<a href="%s">%s</a>' % (m.group(1), m.group(1)))
+        return "\x00%d\x00" % (len(saved) - 1)
+    s = re.sub(r"&lt;(https?://[^&<>]+)&gt;", _angle, s)
+    def _bare(m):
+        u = m.group(0); trail = ""
+        while u and u[-1] in ".,;:!?":
+            trail = u[-1] + trail; u = u[:-1]
+        if u.endswith(")") and u.count("(") < u.count(")"):
+            trail = ")" + trail; u = u[:-1]
+        href = u if u.startswith("http") else "https://" + u
+        return '<a href="%s">%s</a>%s' % (href, u, trail)
+    _url_re = r"(?<![\w\"=/.-])(?:https?://[^\s<>\"']+|www\.[^\s<>\"']+|(?:[a-z0-9-]+\.)+(?:com|org|net|io|dev|edu|ai|gov)(?:/[^\s<>\"']*)?)"
+    parts = re.split(r"(<code>.*?</code>|<a href=\"[^\"]*\".*?</a>)", s)
+    for i, part in enumerate(parts):
+        if part.startswith("<a href"):
+            continue
+        if part.startswith("<code>"):
+            inner = part[len("<code>"):-len("</code>")]
+            parts[i] = "<code>" + re.sub(_url_re, _bare, inner) + "</code>"
+        else:
+            parts[i] = re.sub(_url_re, _bare, part)
+    s = "".join(parts)
+    for i, html_a in enumerate(saved):
+        s = s.replace("\x00%d\x00" % i, html_a)
     return s
 
 
