@@ -394,6 +394,7 @@ anchors, horizontal overflow with the worst offending elements, table cells wrap
 more than 2 lines outside a scroll wrapper (failure) or inside one (warning), broken
 local links, a missing depth-correct ancestor-index back-link on below-root pages, and
 fixed detail/help bars occluded by sidebars or other chrome (hit-tested with bars shown),
+back-links occluded at their center point by sidebars/toggles/headers,
 and overlapping circles in any SVG bubble plot or Chart.js bubble chart (continuous-axis
 scatter plots exempt), figures without captions, interactive figures without an N/A
 empty-state, missing hover payloads, and vertically-scrolling table wrappers. Prints a
@@ -531,8 +532,25 @@ with sync_playwright() as pw:
               const theme = {bg: rootStyle.getPropertyValue('--bg').trim(), fg: rootStyle.getPropertyValue('--fg').trim(),
                 font: getComputedStyle(document.body).fontFamily.slice(0, 40), size: getComputedStyle(document.body).fontSize};
               const hrefs = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
+              let backlinkHit = null;
+              {
+                const cands = [...document.querySelectorAll('a[href]')].filter(a => {
+                  const raw = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
+                  if (!raw.endsWith('index.html')) return false;
+                  try { return new URL(a.href).pathname !== location.pathname; } catch(e) { return false; }
+                });
+                const pref = cands.find(a => /back|repository|main report/i.test(a.textContent || '')) || cands[0];
+                if (pref) {
+                  pref.scrollIntoView({block: 'center'});
+                  const r = pref.getBoundingClientRect();
+                  const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                  backlinkHit = {href: pref.getAttribute('href'),
+                    hit: !!(top && (top === pref || pref.contains(top) || top.contains(pref))),
+                    occluder: top ? top.tagName.toLowerCase() + '#' + (top.id || '') : 'none'};
+                }
+              }
               return {dupes: [...new Set(dupes)], badAnchors: [...new Set(badAnchors)],
-                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs, bubbleOverlaps, census, figNoCap, naMissing, tablesV, hoverOk, theme};
+                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs, bubbleOverlaps, census, figNoCap, naMissing, tablesV, hoverOk, theme, backlinkHit};
             }""")
             msgs = []
             if res["dupes"]: msgs.append(f"duplicate ids: {res['dupes'][:5]}")
@@ -541,6 +559,8 @@ with sync_playwright() as pw:
             if res["tallCells"]: msgs.append(f"table cells wrapping >2 lines outside a scroll wrapper (widen column or make scrollable with frozen header): {res['tallCells']}")
             if res.get("overlaps"): msgs.append(f"fixed bar occluded by sidebar/chrome (overlap): {sorted(set(res['overlaps']))[:3]}")
             if res.get("bubbleOverlaps"): msgs.append(f"overlapping bubbles (jiggle/de-overlap deterministically): {sorted(set(res['bubbleOverlaps']))[:3]}")
+            bh = res.get("backlinkHit")
+            if bh and not bh.get("hit"): msgs.append(f"back-link occluded at its center point (by {bh.get('occluder')}; href={bh.get('href')})")
             if res.get("figNoCap"): msgs.append(f"figure(s) without figcaption: {sorted(set(res['figNoCap']))[:3]}")
             if res.get("naMissing"): msgs.append(f"interactive figure(s) without N/A empty-state: {sorted(set(res['naMissing']))[:3]}")
             if res.get("tablesV"): msgs.append(f"table wrapper scrolls vertically (max-height + overflow-y; horizontal-only + page-frozen headers required): {sorted(set(res['tablesV']))[:3]}")
