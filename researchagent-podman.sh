@@ -393,8 +393,9 @@ Per file and viewport width: console/page errors, duplicate ids, unresolved in-p
 anchors, horizontal overflow with the worst offending elements, table cells wrapping
 more than 2 lines outside a scroll wrapper (failure) or inside one (warning), broken
 local links, a missing depth-correct ancestor-index back-link on below-root pages, and
-fixed detail/help bars occluded by sidebars or other chrome (hit-tested with bars shown).
-Exit 1 on any failure.
+fixed detail/help bars occluded by sidebars or other chrome (hit-tested with bars shown),
+and overlapping circles in any SVG bubble plot or Chart.js bubble chart (continuous-axis
+scatter plots exempt). Exit 1 on any failure.
 """
 import argparse, posixpath, re, sys
 from urllib.parse import unquote
@@ -469,9 +470,37 @@ with sync_playwright() as pw:
                                 top.tagName.toLowerCase() + '#' + (top.id || ''));
                 });
               });
+              const bubbleOverlaps = [];
+              document.querySelectorAll('svg').forEach(svg => {
+                const cs = [...svg.querySelectorAll('circle')].map(c => {
+                  const bb = c.getBoundingClientRect();
+                  return {x: bb.x + bb.width / 2, y: bb.y + bb.height / 2, r: Math.max(bb.width, bb.height) / 2};
+                }).filter(c => c.r >= 2.5);
+                outer: for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+                  if (Math.hypot(cs[i].x - cs[j].x, cs[i].y - cs[j].y) < (cs[i].r + cs[j].r) * 0.98) {
+                    bubbleOverlaps.push((svg.id || 'svg') + ' circles overlap'); break outer;
+                  }
+                }
+              });
+              if (window.Chart && Chart.getChart) {
+                document.querySelectorAll('canvas').forEach(cv => {
+                  let ch; try { ch = Chart.getChart(cv); } catch(e) { return; }
+                  if (!ch || ch.config.type !== 'bubble') return;
+                  const pts = [];
+                  ch.data.datasets.forEach((ds, di) => {
+                    const meta = ch.getDatasetMeta(di);
+                    (meta.data || []).forEach((pt, i) => { pts.push({x: pt.x, y: pt.y, r: (ds.data[i] || {}).r || 3}); });
+                  });
+                  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+                    if (Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) < (pts[i].r + pts[j].r) * 0.98) {
+                      bubbleOverlaps.push((cv.id || 'canvas') + ' bubbles overlap'); return;
+                    }
+                  }
+                });
+              }
               const hrefs = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
               return {dupes: [...new Set(dupes)], badAnchors: [...new Set(badAnchors)],
-                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs};
+                      overflow, offenders, tallCells, tallWrapped, overlaps, hrefs, bubbleOverlaps};
             }""")
             msgs = []
             if res["dupes"]: msgs.append(f"duplicate ids: {res['dupes'][:5]}")
@@ -479,6 +508,7 @@ with sync_playwright() as pw:
             if res["overflow"]: msgs.append(f"horizontal overflow (offenders: {res['offenders']})")
             if res["tallCells"]: msgs.append(f"table cells wrapping >2 lines outside a scroll wrapper (widen column or make scrollable with frozen header): {res['tallCells']}")
             if res.get("overlaps"): msgs.append(f"fixed bar occluded by sidebar/chrome (overlap): {sorted(set(res['overlaps']))[:3]}")
+            if res.get("bubbleOverlaps"): msgs.append(f"overlapping bubbles (jiggle/de-overlap deterministically): {sorted(set(res['bubbleOverlaps']))[:3]}")
             given = Path(fp)
             if given.is_absolute():
                 try: rel = given.relative_to(Path.cwd())
