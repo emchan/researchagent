@@ -12,22 +12,22 @@
 | CDNA (MI100/MI200/MI300) | MI100 / MI250 / MI300X | **V_MFMA_*** | wave64 | matrix fused-multiply-add; 2:4 sparse (§7.4) |
 | CDNA5 (MI350/MI450-class) | MI350 / MI355 / MI400 | **V_WMMA_*** | wave32 (doc mentions wave64 but device supports only wave32) | block-scaled F4/F6/F8; TDM; clusters; MWAIT |
 | RDNA (gfx10/11/12) | RX 6000/7000/9000 | WMMA (wave32) | wave32 | RDNA3/4 add WMMA 16x16x16 |
-| RDNA3 iGPU (`gfx1103`) | Phoenix / Hawk Point integrated (Radeon 780M/760M/740M) | WMMA (wave32) | wave32 | `gfx1103` is the RDNA3 integrated-GPU target: 12/8/4 CU for 780M/760M/740M `[verified]`; historically run via `HSA_OVERRIDE_GFX_VERSION` mapping to `gfx1102`, official ROCm support reported from ROCm 7.13 TP `[secondary]` |
+| RDNA3 iGPU (`gfx1103`) | Phoenix / Hawk Point integrated (Radeon 780M/760M/740M) | WMMA (wave32) | wave32 | `gfx1103` is the RDNA3 integrated-GPU target: 12/8/4 CU for 780M/760M/740M [verified]; historically run via `HSA_OVERRIDE_GFX_VERSION` mapping to `gfx1102`, official ROCm support reported from ROCm 7.13 TP `[secondary]` |
 
 **`gfx1103` in detail.** The `gfx1103` target name users meet in ROCm tooling is AMD's RDNA3
 integrated GPU in Phoenix/Hawk Point APUs (Radeon 780M/760M/740M iGPUs), listed under RDNA3 in
-the ROCm GPU specifications table (12/8/4 compute units respectively) `[verified]`
+the ROCm GPU specifications table (12/8/4 compute units respectively) [verified]
 (<https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html>). Before official support,
 `gfx1103` parts were commonly run by overriding the reported GFX version to the discrete
-RDNA3 part `gfx1102` via `HSA_OVERRIDE_GFX_VERSION` `[secondary]`; official support is reported
-from ROCm 7.13 TP — check the current ROCm support matrix before targeting it `[check]`. The neighbouring discrete targets follow the same naming scheme —
+RDNA3 part `gfx1102` via `HSA_OVERRIDE_GFX_VERSION` [secondary]; official support is reported
+from ROCm 7.13 TP — check the current ROCm support matrix before targeting it [check]. The neighbouring discrete targets follow the same naming scheme —
 `gfx1100`/`gfx1101`/`gfx1102` (RDNA3 discrete parts) and `gfx1200`/`gfx1201` (RDNA4), with
-`gfx1030` (RDNA2), `gfx908` (CDNA), and `gfx90a` (CDNA2) on the older branches `[secondary]`
+`gfx1030` (RDNA2), `gfx908` (CDNA), and `gfx90a` (CDNA2) on the older branches [secondary]
 (same ROCm GPU specifications table; verify each target name against the current ROCm support
 matrix). The next integrated step is `gfx1151` — the Radeon 8060S in Strix Halo (Ryzen AI
-Max+ class APUs): RDNA 3.5, 40 CUs `[verified]` (same ROCm GPU specifications table), up to
+Max+ class APUs): RDNA 3.5, 40 CUs [verified] (same ROCm GPU specifications table), up to
 2.9 GHz with shared LPDDR5x-8000 on a 256-bit interface (up to 128 GB unified memory,
-BIOS-allocated GPU carveout) `[secondary]`.
+BIOS-allocated GPU carveout) [secondary].
 
 ## 8.2 CDNA3 (MI300X) vs CDNA5 (MI450-class) — version diff table `[verified]`
 
