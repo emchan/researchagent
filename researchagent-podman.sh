@@ -67,7 +67,7 @@
 #   ~/.config/opencode        -> /home/dev/.config/opencode
 #   ~/.local/share/opencode   -> /home/dev/.local/share/opencode
 #   ~/.cache/opencode         -> /home/dev/.cache/opencode
-#   (~/.config/opencode/service.json is masked with /dev/null in the container — ignored;
+#   (~/.config/opencode/service.json is masked with an empty JSON object in the container — ignored;
 #    only opencode.json / opencode.jsonc global config applies there.)
 #
 # Build caching: toolchain layers are cached by podman, so repeat runs do not reinstall them.
@@ -646,10 +646,13 @@ RUN_ARGS=(
 
 # Ignore the host's service.json in the container (host desktop/service registration must not
 # leak into container OpenCode; global config is opencode.json/opencode.jsonc only). Masking the
-# single file with /dev/null (read-only) hides it while the rest of ~/.config/opencode
-# (auth.json, opencode.json(c), plugins) mounts normally.
+# single file with a read-only empty JSON object hides it while the rest of ~/.config/opencode
+# (auth.json, opencode.json(c), plugins) mounts normally. (A /dev/null mask fails: OpenCode
+# parses service.json and empty input is invalid JSON.) The mask file lives in $CTX, which the
+# cleanup trap already removes.
 if [ -f "$HOME/.config/opencode/service.json" ]; then
-  RUN_ARGS+=(-v "/dev/null:/home/dev/.config/opencode/service.json:ro")
+  printf '{}\n' > "$CTX/service.json.mask"
+  RUN_ARGS+=(-v "$CTX/service.json.mask:/home/dev/.config/opencode/service.json:ro")
 fi
 
 # --userns=keep-id maps your host UID/GID inside the container. It is unavailable to
