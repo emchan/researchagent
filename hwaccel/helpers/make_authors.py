@@ -265,5 +265,10 @@ Regenerate with `python3 helpers/make_authors.py`.
 
 
 if __name__ == "__main__":
-    open(OUT, "w").write(build(load_findings()))
+    # Build content BEFORE opening the output file: load_findings() raises
+    # SystemExit when a findings.db commit is missing from the clone set, and
+    # open(OUT, "w") would otherwise truncate the previous good output first.
+    content = build(load_findings())
+    with open(OUT, "w") as f:
+        f.write(content)
     print("wrote", OUT)

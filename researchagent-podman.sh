@@ -27,7 +27,11 @@
 # everything on updater runs" directive) and verify every section filled-in and up to date
 # before COMPLETE. Before declaring COMPLETE the agent also runs an adversarial doubleagent
 # pass (spawned subagent: re-verify facts against primary sources, hunt staleness, challenge
-# duplication, confirm tidy camera-ready order; fix findings or record gaps honestly).
+# duplication, confirm tidy camera-ready order incl. table cells wrapping >2 lines — widen
+# columns where possible, else scrollable with frozen/floating header; verify [not-checked]
+# cells are intentional gaps, mentioned files (e.g. notes/*.html) are working relative links
+# at correct depth, every subpage shares the main page theme, and every subpage back-links
+# to the main report at its own depth; fix findings or record gaps).
 # Exit status: 0 on COMPLETE/BLOCKED, otherwise the last attempt's failure (1 if it exited
 # cleanly but never completed). The agent is also instructed never to push to GitHub or any
 # remote (or merge branches for publication): changes stay uncommitted in the working tree
@@ -379,9 +383,12 @@ cat > "$CTX/researchagent-check-html" <<'CHECKER'
 
 Usage: researchagent-check-html [--widths 375,1600] [--screenshot-dir DIR] FILE...
 Per file and viewport width: console/page errors, duplicate ids, unresolved in-page
-anchors, and horizontal overflow with the worst offending elements. Exit 1 on any failure.
+anchors, horizontal overflow with the worst offending elements, table cells wrapping
+more than 2 lines outside a scroll wrapper (failure) or inside one (warning), and broken
+local links. Exit 1 on any failure.
 """
-import argparse, sys
+import argparse, re, sys
+from urllib.parse import unquote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -418,13 +425,30 @@ with sync_playwright() as pw:
                 .filter(o => o.r.right > vw + 1 && o.r.width > 0)
                 .sort((x, y) => y.r.right - x.r.right).slice(0, 5)
                 .map(o => o.tag + ' (+' + Math.round(o.r.right - vw) + 'px)');
+              const overflow = document.documentElement.scrollWidth > vw + 1;
+              document.querySelectorAll('section.panel, .panel').forEach(p => { p.style.display = 'block'; });
+              const cellInfo = [...document.querySelectorAll('td, th')]
+                .map(el => { const r = el.getBoundingClientRect();
+                             const cs = getComputedStyle(el);
+                             let lh = parseFloat(cs.lineHeight);
+                             if (!lh) lh = parseFloat(cs.fontSize) * 1.4;
+                             return {lines: Math.round(r.height / lh), tag: el.tagName.toLowerCase(),
+                                     txt: (el.textContent || '').trim().slice(0, 40),
+                                     wrapped: !!el.closest('.tablewrap')}; })
+                .filter(o => o.lines > 2)
+                .sort((a, b) => b.lines - a.lines);
+              const fmt = o => o.tag + ' ' + o.lines + ' lines: ' + o.txt;
+              const tallCells = cellInfo.filter(o => !o.wrapped).slice(0, 5).map(fmt);
+              const tallWrapped = cellInfo.filter(o => o.wrapped).slice(0, 5).map(fmt);
               return {dupes: [...new Set(dupes)], badAnchors: [...new Set(badAnchors)],
-                      overflow: document.documentElement.scrollWidth > vw + 1, offenders};
+                      overflow, offenders, tallCells, tallWrapped};
             }""")
             msgs = []
             if res["dupes"]: msgs.append(f"duplicate ids: {res['dupes'][:5]}")
             if res["badAnchors"]: msgs.append(f"unresolved anchors: {res['badAnchors'][:5]}")
             if res["overflow"]: msgs.append(f"horizontal overflow (offenders: {res['offenders']})")
+            if res["tallCells"]: msgs.append(f"table cells wrapping >2 lines outside a scroll wrapper (widen column or make scrollable with frozen header): {res['tallCells']}")
+            if res.get("tallWrapped"): print(f"WARN {fp} @{w}px: table cells wrapping >2 lines inside scroll wrappers (widen columns where possible, otherwise keep scrollable with frozen/floating header): {res['tallWrapped']}")
             if args.screenshot_dir:
                 Path(args.screenshot_dir).mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=str(Path(args.screenshot_dir) / f"{path.stem}-{w}.png"), full_page=True)
@@ -435,6 +459,20 @@ with sync_playwright() as pw:
         for e in errors:
             failures += 1
             print(f"FAIL {fp}: {e}")
+        broken = []
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', path.read_text(errors="ignore")):
+            href = m.group(1).strip()
+            if not href or href.startswith(("#", "http://", "https://", "//", "mailto:", "data:", "javascript:", "tel:")):
+                continue
+            target = unquote(href.split("#")[0].split("?")[0])
+            if not target:
+                continue
+            cand = path.parent / target
+            if not cand.exists() and not (cand / "index.html").exists():
+                broken.append(href)
+        if broken:
+            failures += 1
+            print(f"FAIL {fp}: broken local links: {sorted(set(broken))[:5]}")
         if not errors:
             print(f"checked {fp}")
     browser.close()
@@ -578,9 +616,9 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   rc=0
   while :; do
     if [ "$attempt" -gt 1 ]; then
-      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order; fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     else
-      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order; fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise scrollable with frozen/floating header; verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     fi
     note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
     rc=0

@@ -31,6 +31,7 @@ The code is intentionally simple: it favours readability over performance, so it
 21. [Linear attention (GDN / SSM / WKV / GLA)](#21-linear-attention-gdn--ssm--wkv--gla)
 22. [Collectives (all-reduce / all-gather)](#22-collectives-all-reduce--all-gather)
 23. [Optimizer step (Adam / AdamW)](#23-optimizer-step-adam--adamw)
+24. [Linux Compute Acceleration Framework (DRM_ACCEL)](#24-linux-compute-acceleration-framework-drm_accel)
 
 ## 1. Dense GEMM (FP16/BF16)
 

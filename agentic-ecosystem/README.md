@@ -45,6 +45,17 @@ sibling-project hyperlinks. Shared report scaffolding is in [REPORTING.md](../RE
 Cross references should identify what the sibling project owns; source citations and evidence
 required for this report's claims cannot be replaced by a sibling link.
 
+**Agent-pipeline pattern, concrete instance (topic watch, added 2026-12-12):** AMD's MOAT
+(Migration Orchestration via Automated Translation; [blog 2026-12-11](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html))
+runs CUDA→HIP porting through five agent roles (intake, planner, porter, reviewer, validator) with
+a human-approval fence: a person decides adoption, license clearance, gate waivers, and approves
+every upstream pull request; at most one PR per project and no scheduled bot follow-ups. As of
+2026-11-30: 127 completed ports, 119 upstream PRs opened / 38 merged (`reported` — vendor blog,
+verified against the post itself). Relevant to this report's orchestration/human-governance
+chapters as a working example of role-divided agents + human-owned upstream authority; the kernel/
+backend evidence stays canonical in [hwaccel](../hwaccel/README.md) (`docs/drivers.md`, "AI-agent
+CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md.
+
 ## Preserve Part organization
 
 ### Part I: Executive summary

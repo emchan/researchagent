@@ -833,6 +833,69 @@ KERNELS = [
     ),
 ]
 
+# ---------------------------------------------------------------------------
+# Extra Academy sections beyond the kernels.md master table.
+#
+# "Linux Compute Acceleration Framework (DRM_ACCEL)" was integrated directly
+# into docs/academy.md at commit 87e3c74 (2026-12-06) and is not a row of the
+# kernels.md master table, so the master-table loop in main() never renders it.
+# Keeping it here makes make_academy.py the single source of truth for the whole
+# document: regeneration reproduces the section (including the hand-authored
+# concept diagram, embedded verbatim below) instead of dropping it. The section
+# text is reproduced byte-for-byte from the integrated content.
+# ---------------------------------------------------------------------------
+LINUX_DRM_ACCEL_FIG_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers"><style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}.box{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.4}.acc{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.4}.warn{fill:#fde8d7;stroke:#b45309;stroke-width:1.4}.ln{stroke:#1f3b5c;stroke-width:1.4;fill:none;marker-end:url(#ar)}</style><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b5c"/></marker></defs><rect x="0" y="0" width="900" height="300" rx="10" fill="#f8fafc" stroke="#dbe3ec"/><text class="t" x="18" y="26">Linux Compute Acceleration Framework (DRM_ACCEL) &amp; AI Accelerator Drivers</text><rect class="box" x="20" y="50" width="180" height="44" rx="8"/><text class="b" x="110" y="72" text-anchor="middle">AI framework (PyTorch, TF, JAX, vLLM…)</text><rect class="box" x="220" y="50" width="160" height="44" rx="8"/><text class="b" x="300" y="72" text-anchor="middle">AI library (NCCL, DeepEP, ROCm…)</text><rect class="box" x="400" y="50" width="150" height="44" rx="8"/><text class="b" x="475" y="72" text-anchor="middle">DRM compute accel driver</text><rect class="acc" x="570" y="50" width="130" height="44" rx="8"/><text class="b" x="635" y="72" text-anchor="middle">AI NPU / GPU</text><line class="ln" x1="200" y1="72" x2="218" y2="72"/><line class="ln" x1="380" y1="72" x2="398" y2="72"/><line class="ln" x1="550" y1="72" x2="568" y2="72"/><text class="s" x="20" y="130">Layer chain: userspace AI framework -> library (collectives / kernels) -></text><text class="s" x="20" y="150">DRM_ACCEL / DRM compute driver -> accelerator hardware (NPU / GPU / TPU).</text><rect class="warn" x="20" y="170" width="860" height="52" rx="8"/><text class="b" x="30" y="198">Frameworks reach hardware either through library-side collective/kernel stacks</text><text class="b" x="30" y="216">or directly through DRM_ACCEL compute devices; the kernel owns scheduling, memory</text><text class="b" x="30" y="234">allocation (GEM / DMA-BUF / HMM) and fault isolation for ML accelerators.</text></svg>
+'''
+
+EXTRA_SECTIONS = [
+    dict(
+        title="Linux Compute Acceleration Framework (DRM_ACCEL)",
+        # Caption/aria title of the concept diagram (differs from the heading).
+        caption_title="Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers",
+        slug="linux-ai-drivers",
+        fig_svg=LINUX_DRM_ACCEL_FIG_SVG,
+        what="The Linux kernel exposes a Compute Acceleration Framework (`DRM_ACCEL`) for "
+             "machine-learning and deep-learning acceleration devices, integrated into the DRM "
+             "subsystem. Drivers for AI/NPUs (AMD AI Engine via `DRM_ACCEL_AMDXDNA`, Intel NPU "
+             "via `DRM_ACCEL_IVPU`, Arm Ethos-U via `DRM_ACCEL_ARM_ETHOSU`, Qualcomm Cloud AI "
+             "via `DRM_ACCEL_QAIC`, Rocket via `DRM_ACCEL_ROCKET`, HabanaLabs via "
+             "`DRM_ACCEL_HABANALABS`) register as acceleration devices behind an `accel/` node "
+             "interface, with userspace submitting workloads through IOCTLs and memory through "
+             "GEM/shmem.",
+        why="Frameworks already sit above libraries (NCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA); "
+            "the next layer down is the kernel driver that actually owns the compute hardware, "
+            "memory and scheduling for AI accelerators. Without a coherent DRM_ACCEL layer, each "
+            "AI framework would talk to vendor-specific userspace drivers rather than a shared "
+            "kernel compute framework.",
+        code="""
+        # Userspace dispatch through the Linux DRM/ACCEL compute interface
+        # (AMD XDNA NPU example: DRM_ACCEL_AMDXDNA -> module amdxdna -> accel device)
+        # The framework provides: allocator, scheduler (DRM_SCHED), GEM/shmem,
+        # firmware loader, HMM mirror, IOCTL submission interface.
+
+        driver = drm_get_accelerator("amdxdna")   # module amdxna bound via DRM_ACCEL
+        engine = driver.create_engine()
+        engine.submit_async(queues=[q0, q1], cmd_buffers=[cmd0, cmd1])
+        """,
+        subs=[
+            "Vendor-specific userspace drivers (vendor SDK → vendor kernel driver without DRM_ACCEL)",
+            "Bare-metal/NPU SDKs (e.g. Qualcomm NNAPI, Arm Ethos-Z, Intel NPU SDK) without DRM integration",
+            "Full GPU-mode drivers (amdgpu/i915) when acceleration hardware overlaps with graphics",
+        ],
+        bound="Compute-bound for inference kernels; memory-bandwidth-bound for training/state "
+              "movement through DMA-BUF / [HMM](https://docs.kernel.org/mm/hmm.html) "
+              "(Heterogeneous Memory Management) device-memory mirroring.",
+        hardware="Relevance rises with CPU-integrated NPUs (AMD Ryzen AI, Intel Meteor Lake, Arm "
+                 "Ethos-U) and PCIe AI accelerators (Qualcomm Cloud AI, HabanaLabs AIP, Rockchip "
+                 "NPU). The DRM_ACCEL framework unifies scheduling, allocation and fault isolation "
+                 "across these.",
+        catalogued="NVIDIA CUDA (via NVIDIA kernel drivers + NVLink), AMD ROCm (amdgpu + AMD AI "
+                   "Engine XDNA), Intel oneAPI (i915 + Intel NPU), Qualcomm/Qualcomm Cloud AI, Arm "
+                   "Ethos-U, Habana/Gaudi, Rockchip/Rocket, Moore Threads/MUSA, and other AI "
+                   "accelerators",
+    ),
+]
+
 
 # ---------------------------------------------------------------------------
 # SVG figures
@@ -1047,6 +1110,9 @@ def main():
     for i, row in enumerate(rows, 1):
         title = normalize(row[0])
         lines.append(f"{i}. [{title}](#{i}-{slugify(title)})")
+    for j, k in enumerate(EXTRA_SECTIONS, len(rows) + 1):
+        title = k["title"]
+        lines.append(f"{j}. [{title}](#{j}-{slugify(title)})")
     lines.append("")
 
     for i, row in enumerate(rows, 1):
@@ -1073,6 +1139,27 @@ def main():
             lines.append(f"{k['extra']}\n")
         lines.append("**Catalogued in this survey:** " +
                      (", ".join(impl) if impl else "no dedicated kernel found") + ".\n")
+        lines.append("---\n")
+
+    # Extra sections beyond the kernels.md master table (see EXTRA_SECTIONS):
+    # rendered with the same layout so the document stays uniform.
+    for j, k in enumerate(EXTRA_SECTIONS, len(rows) + 1):
+        title = k["title"]
+        fig_name = f"fig-{k['slug']}.svg"
+        open(os.path.join(FIGDIR, fig_name), "w").write(k["fig_svg"])
+        lines.append(f"## {j}. {title}\n")
+        lines.append(f"**What it does.** {k['what']}\n")
+        lines.append(f"![Concept diagram for {k['caption_title']}](academy/{fig_name})\n")
+        lines.append(f"**Reference code (Python).**\n")
+        lines.append(code_block(k["code"]) + "\n")
+        lines.append(f"**Why it matters.** {k['why']}\n")
+        lines.append("**Substitutes and alternatives.**\n")
+        for sub in k["subs"]:
+            lines.append(f"- {sub}")
+        lines.append("")
+        lines.append(f"**Compute or memory bound.** {k['bound']}\n")
+        lines.append(f"**Hardware relevance.** {k['hardware']}\n")
+        lines.append("**Catalogued in this survey:** " + k["catalogued"] + ".\n")
         lines.append("---\n")
 
     body = "\n".join(lines).rstrip() + "\n"

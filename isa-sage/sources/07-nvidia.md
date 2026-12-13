@@ -77,7 +77,7 @@ From `instructionsets.com/ptx/categories/` `[verified]` (24 categories):
 
 ## 7.5 Cross-links
 
-- tensorverify: `notes/mi300x-cdna3-isa.html`, `notes/cdna5-isa.html` (AMD matrix),
-  `notes/intel-amx.html` (AMX), `notes/trainium-arch.html` (systolic vs vector).
-- hwaccel: CUDA/PTX kernel dispatch -> `../hwaccel/README.md`.
-- aihw: NVIDIA memory hierarchy / coherence -> `../aihw/`.
+- tensorverify: [`notes/mi300x-cdna3-isa.html`](../tensorverify/notes/mi300x-cdna3-isa.html), [`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html) (AMD matrix),
+  [`notes/intel-amx.html`](../tensorverify/notes/intel-amx.html) (AMX), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html) (systolic vs vector).
+- hwaccel: CUDA/PTX kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).
+- aihw: NVIDIA memory hierarchy / coherence -> [`../aihw/`](../aihw/index.html).

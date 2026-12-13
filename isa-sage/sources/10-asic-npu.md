@@ -28,7 +28,7 @@
 | XDNA / AIE | AMD | AIE tile array (scalar + vector + matrix) | none | `[not-checked]` (AMD XDNA / Vitis AI docs) |
 | Intel NPU (Movidya / VPU) | Intel | VPU / NPU (OpenVINO) | none | `[not-checked]` |
 | TPU (v/edge) | Google | MXU systolic array (128x128? `[not-checked]`) | none | `[not-checked]` (Google TPU docs / papers) |
-| Neuron (Trainium / Inferentia) | AWS | **TensorE 128x128 systolic** (LoadStationary / MultiplyMoving), VectorE, ScalarE | none | `[secondary]` (trainium-arch notes; tensorverify `notes/trainium-arch.html`) |
+| Neuron (Trainium / Inferentia) | AWS | **TensorE 128x128 systolic** (LoadStationary / MultiplyMoving), VectorE, ScalarE | none | `[secondary]` (trainium-arch notes; tensorverify [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html)) |
 | Ascend (Da Vinci) | Huawei | Cube unit (16x16x16 matrix) + Vector + Scalar | none | `[not-checked]` |
 | Gaudi (Habana) | Habana / Intel | Tensor engine (8x? `[not-checked]`) | none | `[not-checked]` |
 | Tenstorrent (Wormhole/Blackhole) | Tenstorrent | Tensix cores (RISC-V + matrix unit) | none | `[not-checked]` |
@@ -45,12 +45,12 @@
 
 > Systolic-array NPUs (Trainium TensorE, TPU MXU, Ascend Cube) have a fundamentally different
 > dataflow (weight-stationary / output-stationary systolic) than the vector/tile matrix paths
-> (SME ZA, AMX tiles, MFMA/WMMA). See tensorverify `notes/trainium-arch.html` for the
+> (SME ZA, AMX tiles, MFMA/WMMA). See tensorverify [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html) for the
 > systolic-vs-vector comparison.
 
 ## 10.4 Cross-links
 
-- tensorverify: `notes/trainium-arch.html`, `notes/arm-sme.html`, `notes/intel-amx.html`,
-  `notes/cdna5-isa.html`.
-- aihw: NPU/accelerator memory hierarchy & coherence -> `../aihw/`.
-- hwaccel: NPU kernel dispatch (OpenVINO / Vitis AI / Neuron / CANN) -> `../hwaccel/README.md`.
+- tensorverify: [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html), [`notes/arm-sme.html`](../tensorverify/notes/arm-sme.html), [`notes/intel-amx.html`](../tensorverify/notes/intel-amx.html),
+  [`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html).
+- aihw: NPU/accelerator memory hierarchy & coherence -> [`../aihw/`](../aihw/index.html).
+- hwaccel: NPU kernel dispatch (OpenVINO / Vitis AI / Neuron / CANN) -> [`../hwaccel/README.md`](../hwaccel/README.md).

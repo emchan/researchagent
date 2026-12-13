@@ -15,8 +15,19 @@
   .summary { background: #eef4ff; border-left: 4px solid #3366cc; padding: .6rem 1rem; margin: .8rem 0; }
   .src { color: #555; font-size: 0.85rem; }
   .oq { background: #fff3f3; border-left: 4px solid #b00020; padding: .6rem 1rem; }
+
+body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
-</head>
+<style>:root{
+  --bg:#0f1420; --panel:#171e2e; --panel2:#1e2740; --ink:#e8ecf5; --muted:#9fb0cc;
+  --accent:#5aa9ff; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#2a3550;
+  --chip-reported:#2f6f4f; --chip-estimate:#7a5ea8; --chip-unverified:#8a5a2f;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
+    --accent:#0b63d6; --accent2:#0e7a41; --warn:#8a6d00; --bad:#b3261e; --line:#d6deef; }
+}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}</style></head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 

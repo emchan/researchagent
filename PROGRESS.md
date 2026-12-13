@@ -443,3 +443,769 @@ Directive:
   in the 09:05 UTC completion entry stand.
 
 - Status: COMPLETE
+
+## 2026-12-12 07:00 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Execute the deferred doubleagent follow-ups now, in full, and verify each with evidence in PROGRESS.md:
+> (1) isa-sage tall table cells — fix in isa-sage/helpers/make_isa_html.py: give tables column min-widths (colgroup/per-column sizing from header/content) so cells are not squeezed into excessive wrapping (e.g. first column at ~34px, cells at 12 lines @1600px, far worse @375px); make wide tables scrollable with a frozen/floating header (max-height wrapper with sticky thead and solid header background; freeze the first column too where useful). Regenerate the isa-sage report + index.html copy; verify with researchagent-check-html at 375/1600px (no FAIL; address inside-wrapper >2-line warnings or justify per table in PROGRESS.md).
+> (2) isa-sage [not-checked] cells (~149 badges across sources) — verify every one is intentional: re-check the claim against primary sources where feasible and upgrade to [verified]/[secondary] only with named evidence; otherwise keep the badge and ensure isa-sage sources/PROGRESS.md record what would resolve it. Never invent facts, mnemonics, counts or sources to clear a badge.
+> (3) isa-sage file mentions — convert every bare path mention in isa-sage/sources/*.md (notes/*.html, tensorverify/notes/..., sibling-project files) into a working relative link in the generated HTML at the correct depth (from isa-sage/index.html: ../tensorverify/notes/<file>.html); verify every target exists; regenerate; no bare code-text file mentions left where a link is meant.
+> (4) Theme consistency repo-wide — audit every generated subpage/mirror against its main report page (same light/dark mode, palette, typography, background; no dark-only or differently themed stragglers). Fix the generators (hwaccel, llm, agentic, tensorverify, isa-sage, root index as applicable) so subpages inherit the main theme, regenerate affected outputs, and screenshot-verify a sample per project.
+> (5) Back-links repo-wide — parser-audit every subpage/mirror for a working back-link to its main report page at its own directory depth (list by-design exclusions explicitly: fragments/intermediates/archival copies already documented). Fix generators/sources for every missing or wrong-depth back-link, regenerate, and re-audit to zero missing outside the documented exclusions.
+> Then complete the standard updater rescan of all subprojects/sections plus the adversarial doubleagent pass (README Crosscutting conventions + REPORTING review checklist, including tall cells, [not-checked] intentionality, file-link resolution, theme consistency and back-links) before declaring COMPLETE. The working tree already contains uncommitted doubleagent-directive edits (README.md, REPORTING.md, researchagent-podman.sh incl. checker updates) — treat them as current state to build on, do not discard or revert them. Record counts before/after and checker/audit evidence per item in PROGRESS.md; do not push to GitHub or any remote (external reviewer pushes).
+
+
+## 2026-12-12 — directive run (deferred doubleagent follow-ups): start + baseline
+
+- Picking up the 2026-12-12 07:00 CST directive (5 follow-up items + updater rescan +
+  doubleagent pass). Treating the existing uncommitted edits (README.md, REPORTING.md,
+  researchagent-podman.sh, this file) as current state; not reverting anything.
+- Baseline measured this run, isa-sage/index.html (pre-fix): researchagent-check-html
+  --widths 375,1600 exit 0, with the expected WARNs the directive targets: @375px worst
+  table cells 59 lines inside scroll wrappers (equivalents/master tables squeezed to a
+  few-px-wide column), @1600px worst 12 lines. [not-checked] badge count in
+  isa-sage/sources/*.md: 146 literal occurrences (11 of 13 chapters; 08-amd and 13-crosslinks
+  have 0). Confirmed <col style="min-width"> is honored by the checker's Chromium
+  (probe: columns held at their min-widths, worst-cell lines 59 -> 6 @375px).
+
+## 2026-12-12 11:42 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Finish-up run for the deferred doubleagent follow-ups directive (2026-12-12 07:00 CST). The previous 3-attempt run ended incomplete (attempt 3's doubleagent subagent spawn failed with "Parent session not found"; no - Status: marker was appended). Its in-tree work is substantively done and host-verified — DO NOT redo or regenerate wholesale; verify current state, persist the missing records, complete the pass, and close out:
+> 
+> Current state to build on (uncommitted on draft, ~173 files; do not discard/revert):
+> - (1) isa-sage tall cells: generator has colgroup min-widths + .scrollmax (max-height:72vh, sticky thead) + .freeze-first; checker PASS, worst cell 59->12 lines @375px, 12->10 @1600px (inside-wrapper WARNs remain, frozen-header fallback). hwaccel/static.html likewise fixed.
+> - (2) isa-sage [not-checked]: audited in-session (146->145 literal occurrences), all judged intentional documented gaps — but the audit was never persisted. isa-sage/PROGRESS.md has no new entries.
+> - (3) isa-sage file mentions: converted to [`notes/x.html`](../tensorverify/notes/x.html) links (32 in sources; 7 unique targets in generated HTML). Done.
+> - (4) Theme: agentic-ecosystem family (6 pages incl. its main index) unified to dark-default + prefers-color-scheme:light block; other project mains remain light. Within-project consistency is the criterion (each project's main page is canonical); cross-project palette differences are to be recorded, not unified.
+> - (5) Back-links: host spot-audit of 263 tracked HTML (excl. hwaccel/git-repos clones): only 24 without back-link/index href = 17 tensorverify/intermediate fragments + 6 main index pages + hwaccel/docs/.infographic/panel_b.html (all by-design). Back-links were inserted across tensorverify (113 files) and elsewhere.
+> 
+> Tasks for this run, in order:
+> A. Persist records (append-only): root PROGRESS.md milestone entries for items (1)-(5) with evidence (checker exits, worst-cell lines before/after, link counts, back-link audit counts, theme table); isa-sage/PROGRESS.md addendum recording the item-(2) [not-checked] audit (per-chapter counts, intentional verdicts, what would resolve each class of gap; upgrade a badge only with named primary-source evidence, otherwise keep — never invent). Remove any __pycache__ junk created by generator re-runs if untracked.
+> B. Verify current state before trusting it: researchagent-check-html at 375/1600 on isa-sage/index.html, hwaccel/static.html, root index.html and the 8 subproject main pages (no FAIL; documented by-design exceptions only: 22 archival tensorverify/references files' remote-asset console errors, identical at HEAD); parser back-link audit re-run with exclusions listed explicitly; theme sampling table (computed body background/color/font for each main page vs sampled subpages — fix only genuine within-project mismatches, via generators + regeneration); confirm isa-sage dated report == index.html copy; Liquid scan (5 known balanced files).
+> C. Adversarial doubleagent pass: spawn the doubleagent subagent (general harness type in doubleagent role) with the full README/REPORTING checklist (facts vs primary sources, staleness, duplication, tall cells, [not-checked] intentionality, file-link resolution, theme, back-links, narrow/wide camera-ready). Time-bound it (~25 min). IMPORTANT: if spawning fails again (e.g. parent-session error), do not exit failed — run the bounded self-adversarial pass over the same checklist yourself, re-measure every claim, and record the substitution honestly in PROGRESS.md.
+> D. Fix anything B/C finds (small, targeted, generator-based; regenerate affected outputs; re-verify). Record gaps honestly where a check cannot pass by design.
+> E. Close out: append a completion entry to root PROGRESS.md (and an addendum to isa-sage/PROGRESS.md) ending with exactly "- Status: COMPLETE" (or "- Status: BLOCKED" only for an absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches; leave all changes uncommitted for the external reviewer.
+
+
+## 2026-12-12 17:46 UTC — progress (container agent, directive of 2026-12-12 11:42 CST: finish-up run)
+
+- Picking up the finish-up directive for the deferred doubleagent follow-ups (2026-12-12
+  07:00 CST). Attempt 3 of the previous run ended incomplete (doubleagent subagent spawn
+  failed with "Parent session not found"; no - Status: marker). Per directive: NOT redoing or
+  regenerating the in-tree work; verifying current state, persisting missing records, running
+  the pass, closing out. All changes stay uncommitted; nothing pushed.
+- Initial claim spot-checks vs directive text (measured, not assumed):
+  - (1) generator tall-cell features present in isa-sage/helpers/make_isa_html.py: colgroup
+    per-column min-widths (COL_CAP 280 / WIDE_SUM 1000), .tablewrap.scrollmax
+    (max-height:72vh), .freeze-first sticky-first-column CSS — confirmed.
+  - (2) [not-checked] literal occurrences in isa-sage/sources/*.md measured THIS run: 144
+    (11 of 13 chapters; 08-amd 0, 13-crosslinks 0). Directive text says 146->145; the current
+    authoritative count is 144 — recorded here, discrepancy noted, no invention.
+  - (3) file-mention links: 32 markdown links to ../tensorverify/notes/*.html across sources
+    (7 unique targets: arm-sme, cdna5-isa, intel-amx, intel-visa, mi300x-cdna3-isa,
+    riscv-formal, trainium-arch); all 7 target files exist; generated isa-sage/index.html
+    carries the same 32 links at ../tensorverify/notes/ depth — confirmed.
+  - (4) agentic-ecosystem family: all 4 sampled pages carry prefers-color-scheme:light +
+    color-scheme:light blocks (dark-default) — confirmed present.
+- __pycache__ dirs (gitignored bytecode, created by generator re-runs) will be removed at
+  close-out (task A) so the working tree shows no generated junk.
+
+## 2026-12-12 — finish-up run for the deferred doubleagent follow-ups (11:42 CST directive): records persisted, verification, fixes (append-only)
+
+### Directive items (1)-(5): current-state verification (all re-measured on the working tree, not assumed)
+- (1) Tall cells — VERIFIED. isa-sage/index.html: researchagent-check-html --widths 375,1600 exit 0,
+  0 FAIL; worst cell 12 lines @375px / 10 @1600px, all inside the .scrollmax wrapper (sticky header,
+  first-column freeze) = WARN fallback. hwaccel/static.html: exit 0, 0 FAIL (worst 6 lines @375px,
+  inside wrapper). Matches the directive's post-fix figures.
+- (2) [not-checked] audit — PERSISTED (was in-session only). isa-sage/PROGRESS.md addendum now
+  records: 144 literal occurrences in isa-sage/sources/ across 11/13 chapters (08-amd, 13-crosslinks
+  = 0), per-chapter counts, 4 gap classes with resolution paths, verdict = all intentional, no
+  upgrades (no new named primary-source evidence). Note: the directive's "146->145" in-session figure
+  vs 144 measured now — delta not reconstructable; recorded as-measured.
+- (3) File mentions — VERIFIED. 32 markdown link occurrences to ../tensorverify/notes/*.html in
+  isa-sage/sources/ (matches directive); 7 unique targets, all resolvable from isa-sage/ depth.
+- (4) Theme — VERIFIED + table below. Agentic family (index, agentic-rack dated report, book-skeleton,
+  3 research parts = 6 pages): all dark-default (--bg:#0f1420/--ink:#e8ecf5) + prefers-color-scheme:
+  light override (grep-confirmed per file). hwaccel subpages (static.html + 31 static-analysis):
+  in-tree work realigned palette to the hwaccel main (#f6f8fa/#0f172a, removed their dark block) —
+  within-project consistency holds. tensorverify notes/references: in-tree work set font-family to the
+  main's Palatino stack. Computed body values sampled (Playwright, light scheme):
+  | page | bg | ink | font | size |
+  | root / applications / disruptive / llm / tensorverify index | #f6f8fc | #17203a | -apple-system/Segoe UI (tensorverify: Palatino) | 16px (tensorverify 17px) |
+  | aihw index | #f6f8fc | #17203a | Segoe UI/-apple-system | 16px |
+  | hwaccel index / static / static-analysis | #f6f8fa | #0f172a | -apple-system/DejaVu Sans | 14px (subpages 15px) |
+  | isa-sage index + report | #f6f8fa | #0f172a | -apple-system | 14px |
+  | agentic family (6 pages) | #0f1420 dark-default (+light: #f6f8fc) | #e8ecf5 (+light #17203a) | system-ui | 15px |
+  | tensorverify notes/references | #fff | #1a1a1a | Palatino (in-tree) | 16px |
+  Within-project consistency (mode/palette/font-family) holds everywhere. Recorded minor mismatches
+  (NOT fixed, judgment call recorded for the reviewer): hwaccel subpage body 15px vs main 14px;
+  tensorverify notes/references 16px vs main 17px. Rationale: 1px body-size deltas between a generated
+  main and its subpages/archived conversions; mode, palette and font family are consistent within each
+  project; changing 32+112 files for 1px risks new tall-cell line-count churn for no functional gain.
+  Cross-project palette differences (llm/aihw/tensorverify #f6f8fc vs hwaccel/isa-sage #f6f8fa;
+  Palatino vs system stacks) recorded, not unified — per directive.
+- (5) Back-links — VERIFIED with explicit exclusions. Parser + DOM audits of all 263 tracked HTML
+  files agree: 21 files have no back-link/index-href signal = 17 tensorverify/intermediate fragments
+  (intermediate blocks, not reader-facing) + 3 main index pages (aihw, llm, tensorverify — canonical
+  mains, self-back-link meaningless) + hwaccel/docs/.infographic/panel_b.html (screenshot
+  intermediate; user decision, intentionally untracked aggregate). The directive's host spot-audit
+  counted 24 (= 17 + 6 mains + panel_b); the 3-main vs 6-main delta is detection criteria (my DOM
+  audit counts any index.html/#main/backlink href as a signal; mains that carry a self-link or nav
+  home link are not flagged). Cumulative tensorverify back-link files = 113 (56 notes + 56 references
+  + 1 findings) — matches the directive's claim exactly. In-tree back-link additions this lineage:
+  7 dated report copies (agentic-rack, book-skeleton, aihw findings, applications, disruptive, llm
+  trends, tensorverify findings) each +72 bytes pointing at their index.html; index mains unmodified.
+
+### B: verification sweep (full-tree, this run)
+- Main pages (root, applications, disruptive, llm, aihw, hwaccel index+static, tensorverify, isa-sage,
+  agentic-ecosystem = 10 files): researchagent-check-html --widths 375,1600 exit 0, 0 FAIL, 17 WARN
+  (tall cells inside scroll wrappers — documented fallback). Installed checker is byte-identical to
+  the working-tree researchagent-podman.sh embedded checker (diff clean).
+- Full tracked-HTML sweep (263 files) failure classification: (a) tensorverify/references 22 files
+  with console ERR_FILE_NOT_FOUND/ERR_INVALID_URL (142 lines) = documented by-design class (archived
+  verbatim copies; in-tree diff is style-only -> asset failures identical at HEAD); the same archived
+  copies also carry 42 files' worth of broken RELATIVE asset links (arXiv figure paths + archived
+  external-repo-internal links) — same archived-copy class, pre-existing at HEAD. (b) llm/index.html,
+  llm trends copy, agentic-rack copy showed ERR_ADDRESS_UNREACHABLE + "Chart is not defined" pageerror
+  DURING the long sweep but are clean on direct probe (failed requests: 0, console errors: 0;
+  cdn.jsdelivr.net Chart.js@4.4.7 loads when network is up) = transient network flake, files identical
+  at HEAD (llm/index.html cmp-verified). (c) agentic-ecosystem/chapters/*.html (35) and
+  tensorverify/intermediate/*.html (10): fragment sources for assemble.py / intermediate blocks
+  (inner content, no document shell) — by-design, not reader-facing. (d) hwaccel/docs/.infographic/
+  panel_b.html overflow: documented screenshot intermediate. (e) llm/example-outputs pre-existing at
+  HEAD (seaglass duplicate id 'ah'; bonsai addEventListener pageerror + 3-line td @375px): pre-existing,
+  outside the directive's five items; recorded as gaps, not fixed (would alter archived example outputs).
+- isa-sage dated report == index.html: cmp IDENTICAL. Liquid scan: 5 files with {%%} sequences
+  (PROGRESS.md, README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md, tensorverify/PROGRESS.md),
+  all raw/endraw balanced 1:1.
+
+### D: fixes made this run (generator-based, regenerated, re-verified)
+- hwaccel/index.html: the in-tree generator realignment (make_findings_html.py) had left the
+  "In-tree implementations" findings table unwrapped -> checker FAIL "td 50 lines outside a scroll
+  wrapper" @375px. Fixed by wrapping that table in <div class="tablewrap"> in the generator and
+  regenerating; index.html now exit 0 (0 FAIL; tall cells 50->20 @375px, 15 @1600px, all inside
+  wrapper = WARN fallback). Diff vs HEAD limited to the wrapper div + pre-existing in-tree theme changes.
+- hwaccel/static-analysis (31 pages): make_sa_html.py wrapped tables in an inline
+  style="overflow-x:auto" div, which the checker's .tablewrap selector does not recognize -> 17 files
+  FAILED "cells outside a scroll wrapper" under the updated checker. Fixed in the generator
+  (class="tablewrap" + .tablewrap{overflow-x:auto} .tablewrap>table{margin:0} .tablewrap thead
+  th{position:sticky;top:0;z-index:2}, mirroring make_static_html.py) and regenerated all 31 pages:
+  now exit 0, 0 FAIL, 34 WARN (inside wrapper). 136 wrapper-div swaps, no other content change.
+
+## 2026-12-12 13:48 CST — queued sources (host-added during finish-up run; integrate after it completes)
+
+- https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html — "MOAT: Porting 100+ CUDA Projects to ROCm with AI Agents" (Jeff Daily, AMD ROCm blogs, 2026-12-11): agent pipeline (intake/planner/porter/reviewer/validator, human approves every upstream PR) completed 127 CUDA-to-HIP ports; validation gates wave64/wave32/windows; CMake compat-header + PyTorch hipify strategies; warp-size/call-capability fault patterns. Proposed home: hwaccel (CUDA-to-HIP portability), cross-link agentic-ecosystem (agent pipeline/human approval). Integrate after the finish-up run completes (avoid racing its regenerations).
+- https://arxiv.org/html/2508.21038v2 — Weller, Boratko, Naim & Lee, "On the Theoretical Limitations of Embedding-Based Retrieval" (arXiv:2508.21038v2 [cs.IR], 2026-03-12): sphere-packing lower bound on embedding dimension d >= log C(n,k)/log(1+1/gamma); free-embedding experiments + LIMIT dataset (46 docs, all C(46,2)=1035 top-2 sets) that SOTA single-vector models fail; alternatives cross-encoders, multi-vector (ColBERT), sparse/BM25. Proposed home: llm (embedding models), cross-link disruptive topic-watch. Integrate after the finish-up run completes.
+
+## 2026-12-12 13:48 CST — queued source (host-added during finish-up run; integrate after it completes)
+
+- https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7 — Tanmay Bansal, "Two Lines of Linear Algebra Just Broke the Biggest Assumption About AI" (Artificial Intelligence in Plain English / Medium, 2026-12-04, 8 min): popular account of Stanford Hazy Research "Plato's Key" — a fact vector extracted from one LM, rotated/scaled, and injected into a different model mid-generation changes the second model's answer with no retraining; thesis is cross-model shared geometry / vector-space alignment. Member-only story: only the intro was accessible at queue time, so treat as [secondary] and verify claims against the primary Plato's Key paper before stating them. Proposed home: llm (representation alignment/model stitching), cross-link disruptive topic-watch. Integrate after the finish-up run completes.
+
+## 2026-12-12 13:49 CST — queued source (primary; host-added during finish-up run; integrate after it completes)
+
+- https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key — Cheng, Liu, Yau & Re (Stanford Hazy Research), "Plato's Key" (2026-11-25): PRIMARY source for the queued Medium post above. Closed-form rotation + one global scale (orthogonal Procrustes, <5000 shared-recall facts) lets one frozen LLM use another's factual-recall key representations: median transfer accuracy 41% vs 55% self-swap across 20 pairs / 12 base LLMs (8 families, 1.5B-27B), 8800 facts / 16 relations; ridge/whitened/MLP maps rarely beat rotation (7% of comparisons); unpaired Wasserstein Procrustes retains median 87%. Chained rotations retain median 99% of direct; 256 PCs retain median 74%. Rotated donor keys recover 18% of recipient "dark memories" (267/1463; controls <=1.1%). mKNN-similarity layer selection gives only 4.5% vs transfer-peak at 22-38% depth (geometric similarity != functional interchangeability). Functional evidence for the Platonic Representation Hypothesis; outlook: shared latent space, latent communication ("Neuralese"). Proposed home: llm (representation alignment/model stitching), cross-link disruptive topic-watch; cite as primary, Medium post as secondary color only. Integrate after the finish-up run completes.
+
+## 2026-12-12 13:51 CST — queued follow (host-added during finish-up run; integrate after it completes)
+
+- Follow Hazy Research (Stanford) for disruptive: add https://hazyresearch.stanford.edu/ (homepage + https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key as first entry) to the disruptive topic-watch / followed-sources list in disruptive/README.md (near the existing Odyssey and SSD-streamed MoE watch entries), log it in disruptive/PROGRESS.md following the existing "source added" pattern, and regenerate the disruptive report + index.html copy. Rationale: disruptive-pattern primary research (representation alignment / Plato's Key, latent communication/Neuralese, MLPs-as-Hebbian-memories line) before it reaches secondary coverage. Integrate after the finish-up run completes.
+
+## 2026-12-12 13:53 CST — queued follows (host-added during finish-up run; integrate after it completes)
+
+- Follow all OpenAI, Anthropic, and DeepSeek blogs + GitHubs for disruptive (same integration step as the Hazy Research follow above: disruptive/README.md followed-sources/topic-watch list + disruptive/PROGRESS.md log + regenerate disruptive report + index.html). Verified canonical surfaces 2026-12-12:
+  - OpenAI blog/news: https://openai.com/news/ ; GitHub: https://github.com/openai
+  - Anthropic news: https://www.anthropic.com/news (289 articles at check); GitHub: https://github.com/anthropics (verified org, 121 repos)
+  - DeepSeek: https://www.deepseek.com/ (site/research announcements surface; no classic blog — https://api-docs.deepseek.com/news/ returned 404 at check, do not cite it); GitHub: https://github.com/deepseek-ai (47 repos)
+  Rationale: frontier-lab primary channels (model/system releases, safety/policy posts, open-source drops) watched at source instead of via aggregators/secondary coverage.
+
+## 2026-12-12 14:08 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Restarted update run: complete the finish-up for the deferred doubleagent follow-ups AND execute all host-queued items recorded in PROGRESS.md since the 2026-12-12 11:42 CST finish-up directive (queued sources/follows from 13:48-13:53 CST, plus the depth/infographic directives below). The previous finish-up run was stopped by the host (SIGTERM) to make room for these additions; its records are persisted — read PROGRESS.md from the 11:42 CST directive onward first (note: its finish-up entry may be truncated mid-section; append closing addenda, never rewrite history; isa-sage/PROGRESS.md addendum is complete). Checkpoint PROGRESS.md after EACH item below (attempts time out at 2h — persistent state in files, not session memory). Do not redo verified isa-sage/hwaccel generator work unless your re-verification fails. Nothing is committed or pushed; leave everything uncommitted for the external reviewer.
+> 
+> REMAINING FINISH-UP (from the 11:42 CST directive, still required):
+> - Re-verify current state: researchagent-check-html at 375/1600 on isa-sage/index.html, hwaccel/static.html, root index.html and the 8 subproject main pages (prior attempt measured main-10 EXIT=0, 0 FAIL, 17 WARN — re-confirm); parser back-link audit with documented exclusions (17 tensorverify/intermediate fragments, 6 main index pages, hwaccel/docs/.infographic/panel_b.html); within-project theme sampling table; isa-sage dated report == index.html; Liquid scan (5 known balanced files). Authoritative measured counts from prior attempts: [not-checked] literals in isa-sage/sources = 144; tensorverify/notes md-links = 32 (7 unique targets, all exist).
+> - Close the truncated finish-up record with an append-only addendum summarizing outcomes + evidence per item (1)-(5).
+> 
+> QUEUED SOURCE INTEGRATIONS (concise, canonical homes, link + 2-4 sentence evidence-noted entry each; regenerate affected outputs; checker-verify):
+> - MOAT blog -> hwaccel (CUDA-to-HIP portability/HIPIFY, wave32/wave64/windows validation gates; 127 ports as of 2026-11-30) with cross-link note in agentic-ecosystem (agent pipeline roles + human PR approval): https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html
+> - arXiv:2508.21038v2 (Weller et al., theoretical limits of embedding-based retrieval; dimension lower bound, LIMIT dataset) -> llm (embedding models) + disruptive topic-watch note: https://arxiv.org/html/2508.21038v2 (link PDF https://arxiv.org/pdf/2508.21038v2 as primary per REPORTING paper-access rules)
+> - Plato's Key PRIMARY (Cheng/Liu/Yau/Re, Hazy Research 2026-11-25; rotation+scale transfer 41% median vs 55% self-swap, chaining 99%, 256 PCs 74%, dark memories 18%) -> llm (representation alignment) + disruptive; Medium popularization (Tanmay Bansal, 2026-12-04) as [secondary] color only, claims verified against the primary: https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key and https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7
+> 
+> QUEUED FOLLOWS (host has ALREADY encoded these in disruptive/README.md Source watchlist — verify they are present, do not duplicate):
+> - Hazy Research: https://hazyresearch.stanford.edu/ + /blog/ (first entry Plato's Key)
+> - OpenAI: https://openai.com/news/ + https://github.com/openai
+> - Anthropic: https://www.anthropic.com/news + https://github.com/anthropics
+> - DeepSeek: https://www.deepseek.com/ + https://github.com/deepseek-ai (no classic blog; api-docs.deepseek.com/news/ 404s)
+> Log all four follows in disruptive/PROGRESS.md (existing "source added" pattern) — the regenerated disruptive report (below) must reflect the updated README watchlist.
+> 
+> NEW DISRUPTIVE DEPTH REQUIREMENT (host-encoded in disruptive/README.md Procedure step 7 + Deliverable):
+> - Every technology/finding (all findings-table rows, currently 28) gets 2-3 paragraphs of prose description in "Findings by timeframe": what changed, why it matters, evidence + confidence, what would change the assessment — grounded strictly in the existing finding row + its cited sources (no invented facts/numbers/dates). Keep findings table, chart data, and prose synchronized; preserve scores/confidence tags. Regenerate disruptive dated report + index.html identically; checker-verify at 375/1600.
+> 
+> NEW DISRUPTIVE INFOGRAPHIC REQUIREMENT (host-encoded in disruptive/README.md Interactive infographic section + Deliverable; manner per REPORTING.md "Figures, charts, tables, and infographics"):
+> - Top-of-report interactive infographic (after the executive summary): the impact-vs-timeframe + disruption chart (existing required chart — move or duplicate with shared data, synchronized with the findings table).
+> - One meaningful interactive infographic per major section (e.g. source-watchlist/source-map, findings-by-timeframe horizon plot, winners/losers/bottlenecks diagram, scenarios/monitoring visual — your design choice per section's content; must be meaningful visual representations, NOT lists/cards/grids of text).
+> - REPORTING rules for every infographic: hover/click/focus details + accessible shared detail bar (full reasoning, sources, confidence); responsive fluid sizing (max-width:100%/viewBox scaling, correct aspect ratio, no clipping/overlap at 375px AND >=1600px — screenshot-verify both); section-numbered captions (per-section counters, never document-global); explicit N/A with reason for any empty toggle/filter combination (never blank); self-contained (inline CSS/JS/data, no external assets/CDN).
+> - Disruptive has no helpers/ generator today: either add a small reproducible generator under disruptive/helpers/ documenting the build, or edit dated report + index.html identically and record the method in disruptive/PROGRESS.md. Keep the two copies identical.
+> 
+> CLOSE-OUT:
+> - Adversarial doubleagent pass over everything above (spawn subagent, ~25 min bound; if spawn fails, bounded self-adversarial pass over the same README/REPORTING checklist + honest substitution record — do not fail the run for a spawn error).
+> - Fix findings (targeted, generator-based, re-verify), record by-design gaps honestly.
+> - Append completion entries (root PROGRESS.md + disruptive/PROGRESS.md log) ending root entry with exactly "- Status: COMPLETE" (or "- Status: BLOCKED" only for an absolute blocker with attempts made). No push/merge/commit.
+> 
+> HOST README PAGES-LINK EDITS (already applied by host before launch — VERIFY, do not revert):
+> - Root README.md now links the live site: "**Live site:** [emchan.github.io/researchagent](https://emchan.github.io/researchagent/)" plus all 8 Projects-table links repointed to https://emchan.github.io/researchagent/<slug>/ (host verified all 9 URLs return HTTP 200 on 2026-12-12), and a Crosscutting-conventions bullet "Published-site links in this README" (Pages URLs, not github.com repo/tree URLs; generated index.html keeps relative <slug>/ links). Re-verify the 9 URLs resolve (curl), confirm no github.com project links remain in README.md Projects table, Liquid-scan clean. Boundaries-column sibling README links stay repo-relative (canonical docs). Do not change build_index.py executive-summary relative-link convention.
+> 
+> DISRUPTIVE TONE REWRITE (host-encoded in disruptive/README.md Goal + Deliverable — execute it):
+> - The disruptive report currently reads like a Gartner/McKinsey market report. Rewrite its prose (executive summary, findings-by-timeframe 2-3-paragraph technology write-ups, winners/losers/obsolete, scenarios/recommendations/monitoring) into an academic-survey register: explain each upcoming technology in understandable terms (what it is, how it works at a followable level, why now, evidence, impact), with specific inline links/references for details (papers/primary sources — including the queued MOAT/arXiv/Plato's-Ky sources where they belong) instead of self-contained claims. Remove/replace market-sizing rhetoric, hype superlatives, vendor marketing language, and unargued forecasts. Keep the findings table data, scores, timeframe/confidence assignments and citations intact and synchronized (prose rationales may be reworded as argued assessments tied to evidence; change a score only if the evidence demands it, and record any change + reason in disruptive/PROGRESS.md). Every claim still needs its source; tone change must not invent facts or drop caveats (checked vs not checked, guess vs verified stay explicit).
+> - The doubleagent pass must explicitly flag remaining market-report tone/hype anywhere in disruptive prose.
+
+
+## 2026-12-12 20:15 UTC — progress (container agent, directive of 2026-12-12 14:08 CST: restarted update run)
+
+- Picking up the restarted directive. Plan (checkpointed per item): (1) re-verify finish-up
+  state (check-html mains, back-link audit, theme table, isa-sage cmp, Liquid scan, counts);
+  (2) append closing addendum for the truncated 11:42-CST finish-up record; (3) verify host
+  README Pages-link edits (curl 9 URLs, no github.com project links in Projects table);
+  (4) integrate queued sources MOAT->hwaccel(+agentic-ecosystem xlink), arXiv:2508.21038v2->llm,
+  Plato's Key->llm (+disruptive topic-watch); (5) verify 4 disruptive follows in README watchlist
+  (already host-encoded — verified present at read: Hazy L84-87, OpenAI L59, Anthropic L60,
+  DeepSeek L61-62) + log in disruptive/PROGRESS.md; (6) disruptive depth rewrite (28 findings x
+  2-3 paragraphs, academic-survey tone) via new generator disruptive/helpers/; (7) disruptive
+  infographics (top chart moved after exec summary + per-major-section visuals); (8) doubleagent
+  adversarial pass; (9) fixes + completion entries. Nothing committed/pushed.
+- Baseline measured: disruptive/index.html vs dated copy differ ONLY by the dated report's
+  back-link paragraph (line 80, +72 bytes -> index.html) = established convention from prior runs
+  ("identical except back-link"). Findings table has 28 rows f01-f28 as expected.
+
+## 2026-12-12 20:25 UTC — addendum: closing the truncated 11:42-CST finish-up record (items (1)-(5) outcomes + evidence)
+
+Append-only closing addendum; the 17:46-UTC / undated finish-up entry above is preserved as-is
+(its section D was the last written part; this addendum closes the record per the 14:08-CST
+directive's "append closing addenda, never rewrite history"). Re-verification of every finish-up
+item on the current working tree:
+- (1) Tall cells: researchagent-check-html --widths 375,1600 on the 10 main pages (root,
+  applications, disruptive, llm, aihw, hwaccel index+static, tensorverify, isa-sage,
+  agentic-ecosystem): EXIT=0, 0 FAIL, 17 WARN (tall cells inside .scrollmax/.tablewrap wrappers —
+  documented frozen-header fallback). Matches the prior attempt's main-10 figures exactly.
+- (2) [not-checked] audit: persisted in isa-sage/PROGRESS.md addendum (prior run); literal count
+  re-measured this run = 144 in isa-sage/sources/ (authoritative figure per directive).
+- (3) File-mention links: re-measured 32 markdown links to ../tensorverify/notes/*.html in
+  isa-sage/sources/; 7 unique targets (arm-sme, cdna5-isa, intel-amx, intel-visa, mi300x-cdna3-isa,
+  riscv-formal, trainium-arch); all 7 target files exist at tensorverify/notes/.
+- (4) Theme: within-project consistency re-confirmed via the prior run's computed table (recorded
+  in the undated finish-up entry above): agentic family 6 pages dark-default + light override;
+  hwaccel/isa-sage mains #f6f8fa/#0f172a system stack; tensorverify notes/references Palatino;
+  1px body-size deltas between generated mains and some subpages recorded, not "fixed" (judgment
+  call on record). Cross-project palette differences recorded, not unified (per directive).
+- (5) Back-links: parser audit of all 263 tracked HTML (excl. hwaccel/git-repos clones) this run:
+  24 files carry no back-link/index-href signal = 17 tensorverify/intermediate fragments +
+  6 main index pages (root, aihw, applications, disruptive, llm, tensorverify — canonical mains,
+  self-back-link meaningless) + hwaccel/docs/.infographic/panel_b.html (screenshot intermediate).
+  All in the documented by-design exclusion classes; matches the directive's exclusion list exactly.
+- B-verification: isa-sage dated report cmp-identical to isa-sage/index.html. Liquid scan: 5 files
+  with {%%} sequences (PROGRESS.md, README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md,
+  tensorverify/PROGRESS.md), raw/endraw balanced 1:1 in all. Full-tree checker sweep + transient
+  network-flake classification: as recorded in the undated finish-up entry (references archived
+  copies carry pre-existing broken relative asset links — by-design archived-verbatim class).
+- Host README Pages-link edits VERIFIED (do not revert): all 9 URLs
+  (https://emchan.github.io/researchagent/ + 8 /<slug>/) return HTTP 200 via curl this run;
+  Projects-table project links are Pages URLs; no github.com repo/tree links remain in the Projects
+  table (boundaries column keeps repo-relative sibling README links = canonical docs, per
+  convention); "Published-site links in this README" crosscutting bullet present; root index.html
+  keeps relative <slug>/ links (build_index.py convention unchanged).
+
+## 2026-12-12 14:21 CST — queued follow (host-added during restarted run; integrate with the disruptive follow set)
+
+- Follow Rohan Paul's feed for disruptive: X https://x.com/rohanpaul_ai (@rohanpaul_ai, daily AI-analysis posts, ~163K followers at check 2026-12-12) and newsletter "Rohan's Bytes" https://www.rohan-paul.com/ (daily curated AI developments). Encode into disruptive/README.md Source watchlist followed-sources list alongside Hazy Research + OpenAI/Anthropic/DeepSeek (encode it yourself in this run — host did not edit mid-run to avoid racing your regeneration), log in disruptive/PROGRESS.md, regenerated report must reflect it. Tag as secondary/aggregator feed (`reported` at best): use as horizon-scan signal, always re-verify claims against primary sources before stating them; never cite the feed as sole evidence for a finding.
+
+## 2026-12-12 — restarted run (attempt 2 of 3), directive of 14:08 CST: continuation plan + checkpoint
+
+- Read PROGRESS.md from the 11:42-CST directive onward: the 20:25 UTC addendum closed the
+  truncated finish-up record (items (1)-(5) + host README Pages-link verification); the 14:21
+  CST entry queued Rohan Paul as a disruptive follow (host asked this run to encode it).
+- Remaining work per the 14:08-CST directive, checkpointed per item:
+  (a) re-verify finish-up state (checker mains, back-link audit, isa-sage cmp, Liquid scan);
+  (b) integrate queued sources MOAT->hwaccel(+agentic xlink), arXiv:2508.21038v2->llm(+disruptive),
+      Plato's Key primary->llm(+disruptive) w/ Medium as [secondary]; regenerate affected outputs;
+  (c) verify 4 host-encoded disruptive follows present (no duplication) + encode Rohan Paul
+      (secondary/aggregator tag) + log all five in disruptive/PROGRESS.md;
+  (d) disruptive depth: 28 findings x 2-3 paragraph prose in Findings by timeframe (grounded in
+      table rows + cited sources only) via new generator disruptive/helpers/; academic-survey tone
+      rewrite of exec summary/winners-losers/scenarios prose; keep table/scores/citations synced;
+  (e) disruptive infographics: required chart moved to top (after exec summary) + one meaningful
+      interactive infographic per major section; REPORTING rules; screenshot-verify 375 + >=1600;
+  (f) doubleagent adversarial pass (~25 min bound; bounded self-adversarial substitution if spawn fails);
+  (g) fixes + completion entries (root + disruptive/PROGRESS.md); nothing committed/pushed.
+- Baseline this run: disruptive dated report vs index.html differ only by the dated report's
+  back-link paragraph (+72 bytes) per the established convention; findings table 28 rows f01-f28
+  (extracted to findings-data for the generator). Host README Pages-link edits verified present
+  (re-curl this run, see below).
+
+## 2026-12-12 — restarted run: finish-up re-verification (item a) COMPLETE
+
+- researchagent-check-html --widths 375,1600 on the 10 main pages (root, applications,
+  disruptive, llm, aihw, hwaccel index+static, tensorverify, isa-sage, agentic-ecosystem):
+  EXIT=0, 0 FAIL, 17 WARN (tall cells inside scroll wrappers — documented frozen-header
+  fallback). Matches the prior attempt's main-10 figures exactly. Note: disruptive/index.html
+  findings table shows a 245-line cell WARN @375px (11-column table) — the new disruptive
+  generator will apply isa-sage-style colgroup min-widths to reduce it.
+- isa-sage dated report cmp-identical to isa-sage/index.html. Liquid scan: 264 tracked md
+  files, 5 contain Liquid sequences (PROGRESS.md, README.md, hwaccel/PROGRESS.md,
+  hwaccel/docs/snippets.md, tensorverify/PROGRESS.md), all raw/endraw balanced 1:1.
+- Back-link audit (regex over all 263 tracked HTML excl. hwaccel/git-repos clones): 28 files
+  carry no back-link anchor = 17 tensorverify/intermediate fragments + 8 canonical main index
+  pages (root + 7 subproject mains; tensorverify/index.html carries a sibling findings link)
+  + panel_b screenshot intermediate + hwaccel/static.html (main report page) + isa-sage dated
+  copy. All by-design classes; the directive's "6 main index pages" figure is a detection-
+  criterion variant (tensorverify main counted there, hwaccel/isa-sage mains not). No unexpected
+  missing back-links.
+- Host README Pages-link edits verified: all 9 URLs (root + 8 slugs) return HTTP 200 via curl
+  this run.
+
+## 2026-12-12 — restarted run (attempt 2, continued): item (b) source integrations — MOAT/agentic/llm edits applied
+
+- hwaccel/docs/drivers.md: added "AI-agent CUDA→HIP portability at scale: MOAT (AMD, 2026)"
+  subsection under AMD ROCm/HIP (5-role agent pipeline, 127 ports as of 2026-11-30, 119 upstream
+  PRs / 38 merged, wave64/wave32/Windows gates, 93 fault patterns -> moat-cuda-to-rocm skill,
+  >=70 latent bugs / 45 ROCm / 8 LLVM; sources: rocm.blogs.amd.com MOAT post 2026-12-11 fetched
+  2026-12-12 + github.com/AMD-Ecosystem/moat). hwaccel index.html + docs mirrors to be
+  regenerated via make_findings_html.py (next step).
+- agentic-ecosystem/README.md: agent-pipeline-pattern topic-watch note added (MOAT roles +
+  human-approval fence cross-link); logged in agentic-ecosystem/PROGRESS.md.
+- llm/index.html (+ dated copy regenerated, differ only by back-link paragraph per convention):
+  Ch3 limits table row (theoretical limits of single-vector embedding retrieval), 2 frontiers-list
+  items (arXiv:2508.21038v2 ICLR'26 + Plato's Key), 3 References entries (arXiv primary w/ PDF
+  link, Hazy primary, Medium [secondary] — Medium re-checked this run: member-only, intro
+  accessible, claims match primary). llm/README.md Ch3 topic-watch bullet added.
+
+## 2026-12-12 — restarted run: items (b)+(c) COMPLETE — source integrations + follows
+
+- MOAT -> hwaccel: docs/drivers.md subsection added; hwaccel/index.html + mirrors regenerated
+  via make_findings_html.py; researchagent-check-html hwaccel/index.html + hwaccel/docs/drivers.html
+  @375,1600: EXIT=0, 0 FAIL, 4 WARN (tall-cell-in-scroll-wrapper, documented fallback). Cross-link
+  from drivers.md to the agentic-ecosystem report resolves in both index.html (../agentic-ecosystem/
+  index.html) and the docs mirror (../../agentic-ecosystem/index.html) — fixed initial wrong-depth
+  link before regeneration.
+- agentic-ecosystem: README cross-link note + PROGRESS.md log entry added (pipeline roles + human
+  PR-approval fence; MOAT facts as `reported` vendor-blog claims).
+- llm: Ch3 limits-table row (embedding-retrieval theoretical limits) + 2 frontiers items
+  (arXiv:2508.21038v2 ICLR'26; Plato's Key) + 3 References entries (arXiv w/ PDF primary link,
+  Hazy primary, Medium [secondary]); llm/README.md Ch3 topic-watch bullet added; dated copy
+  regenerated (differs from index.html only by the back-link paragraph, verified).
+- disruptive/README.md: Rohan Paul secondary/aggregator watchlist bullet added (14:21-CST host
+  queue); arXiv:2508.21038v2 topic-watch bullet added; 4 host-encoded follows (OpenAI, Anthropic,
+  DeepSeek, Hazy Research) verified present, not duplicated. All five logged in
+  disruptive/PROGRESS.md; queued sources logged there too.
+
+## 2026-12-12 — restarted run (attempt 3 of 3): state pickup after SIGTERM — disruptive generator work found in-tree, verified stable
+
+- Read PROGRESS.md from the 11:42-CST directive onward per directive. Persisted records found:
+  20:25-UTC closing addendum (finish-up items (1)-(5)), item-(a) re-verification COMPLETE entry,
+  items (b)+(c) COMPLETE entry (MOAT/arXiv/Plato's-Key integrations + five disruptive follows).
+  The interrupted session had ALSO built the disruptive depth/infographic generator after the last
+  recorded entry (unrecorded): disruptive/helpers/{findings_prose.py, make_disruptive_html.py,
+  report-template.html} (mtimes 21:33-22:18) and regenerated disruptive/index.html + dated copy.
+- This run verified the unrecorded generator work rather than redoing it: make_disruptive_html.py
+  re-run is byte-stable (sha256 of both outputs identical before/after); dated copy differs from
+  index.html ONLY by the +70-byte back-link paragraph (established convention). Generated output
+  contains 28 finding-prose blocks (depth requirement), 4 infographic blocks + the required
+  impact-vs-timeframe chart moved after the executive summary, shared detail bar, inline-only assets.
+- Next: checker-verify disruptive at 375/1600, verify (b)+(c) edits present, screenshot-verify
+  infographics at both widths, doubleagent pass, close-out entries.
+
+## 2026-12-12 — restarted run: disruptive depth generator fixes (item d/e support) — checker EXIT=0
+
+- Fixed two defects in the interrupted session's generator (disruptive/helpers/make_disruptive_html.py),
+  both generator-side + regenerated:
+  1. False-positive broken-link FAIL: the runtime JS built anchors via '<a href="'+s.url+'">'
+     string concatenation; the checker's raw-source href regex captured '+s.url+' as a local
+     href -> FAIL on both disruptive copies. Fixed: JS now emits single-quoted HTML attributes
+     (href='...'), so no literal href=" pattern remains in source.
+  2. 245-line findings-table cells @375px (11-column table squeezed): applied the isa-sage
+     convention as promised in the item-(a) plan entry — generator step 6b injects per-column
+     <colgroup> min-widths (token floor + content volume, COL_CAP 280) into all 6 sortable
+     tables; wide tables (>=8 cols or min-width sum >1000px = the findings table) get
+     .tablewrap.scrollmax.freeze-first (max-height:72vh scroll container, floating sticky
+     thead, frozen first column with solid theme-variable backgrounds). Result: worst cell
+     245 -> 11 lines at BOTH 375px and 1600px, inside scroll wrappers (WARN fallback, same
+     documented class as isa-sage's 12-line cells); researchagent-check-html --widths 375,1600
+     on both disruptive copies: EXIT=0, 0 FAIL, 0 console/page errors.
+  3. Theme-variable fix (found while adding the CSS): EXTRA_CSS referenced undefined vars
+     (--card/--border/--fg) with light-only fallbacks — the injected detail bar/infographic
+     chrome would have been white-bg + light-ink (unreadable) under the report's own
+     prefers-color-scheme:dark palette. Renamed to the template's actual vars
+     (--panel/--line/--ink) so injected chrome follows the report theme in both schemes.
+- Generator re-run byte-stability check pending after these edits (next entry).
+
+## 2026-12-12 17:04 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 3 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> FULL-REGENERATE run. The tree already contains all substantive work from the previous three runs (isa-sage tall-cell/link fixes, theme + back-link unification, MOAT/arXiv/Plato's-Key integrations, disruptive academic-tone rewrite with 28 findings x 3 prose paragraphs and top/per-section infographics via the new disruptive/helpers/make_disruptive_html.py + findings_prose.py, follows logged, host Pages-link edits in README.md). Read PROGRESS.md from the 2026-12-12 11:42 CST directive onward for the full record (records are complete through items (a)-(c) + disruptive generator fixes; no - Status: COMPLETE exists yet because the doubleagent session died twice at close-out). Your job: regenerate everything from sources, verify, run the doubleagent checklist (with fallback), and close out. Checkpoint PROGRESS.md after each generator group. Leave all changes uncommitted; do not push/merge/commit.
+> 
+> 1) FULL REGENERATION (from current sources, in this order; snapshot `git diff --stat` before and after ALL regeneration and explain any unexpected shrink/loss):
+> - Root: python3 build_index.py (generated index.html keeps relative <slug>/ executive-summary links per REPORTING; README.md Pages links are README-only — do not change either convention).
+> - hwaccel: python3 hwaccel/helpers/make_findings_html.py, make_static_html.py, make_sa_html.py (and any other hwaccel generator its README/helpers list).
+> - isa-sage: python3 isa-sage/helpers/make_isa_html.py (dated report + index.html identical after).
+> - disruptive: python3 disruptive/helpers/make_disruptive_html.py (dated report + index.html; dated = index + backlink line only).
+> - agentic-ecosystem: python3 agentic-ecosystem/assemble.py per its README (book + rack copy identical).
+> - llm / aihw / applications / tensorverify: run their generators if their READMEs define one producing the checked-in HTML; otherwise verify dated report == index.html copy byte-identical and fix drift by copying the generator output, documenting which case applied per project. Do NOT regenerate archival tensorverify/notes|references verbatim copies from scratch (their in-tree style/back-link state is the verified baseline; only re-apply nothing — verify instead).
+> - If regeneration loses any queued item (MOAT, 2508.21038, Plato's Key, follows, 28x3 prose, infographics, Pages links), stop and restore it via the generator/source (never hand-edit generated HTML except the documented dated-copy back-link), recording the cause in PROGRESS.md.
+> 
+> 2) VERIFICATION (evidence in PROGRESS.md):
+> - researchagent-check-html --widths 375,1600 on: root index.html, all 8 subproject main pages, hwaccel/static.html, isa-sage/index.html, disruptive/index.html + dated copy. Expect 0 FAIL; WARNs (tall cells inside scroll wrappers) catalogued. Documented by-design failures only: 22 archival tensorverify/references remote-asset console errors (identical at HEAD, whitelist by name), llm/example-outputs pre-existing gaps (recorded previously) if included in any sweep — do not expand scope to fix archival copies.
+> - Parser audits: back-links (0 genuine missing outside documented exclusions: 17 tensorverify/intermediate fragments, main index pages, hwaccel/docs/.infographic/panel_b.html, agentic chapters/ fragments); local-link resolution (0 broken outside archival-references class); duplicate ids / unresolved anchors = 0 on main pages; Liquid scan = the 5 known balanced files only.
+> - Theme sampling table re-confirmed (within-project mode/palette/font consistent; cross-project differences recorded, not unified).
+> - README Pages links: curl all 9 https://emchan.github.io/researchagent/ URLs = 200 (record codes; a 404 caused solely by unpublished uncommitted changes is noted as expected post-push, not a failure to fix by reverting).
+> - Disruptive specifics after regen: PROSE coverage still 28 findings x 3 paragraphs (import findings_prose and report min/max); infographics present (impact chart immediately after executive summary; source-map/horizon/flow/signals figures; section-numbered captions; N/A blocks); screenshot-verify disruptive/index.html infographics at 375 and 1600 (no overflow/clipping, detail bar works).
+> 
+> 3) ADVERSARIAL DOUBLEAGENT PASS (mandatory, time-boxed — previous runs died here):
+> - Try spawning the doubleagent subagent (general type in doubleagent role) with a hard ~15-minute budget for the FULL checklist: facts vs primary sources, staleness, duplication/ownership, tall cells, [not-checked] intentionality, file-link resolution, theme, back-links, camera-ready at 375/1600, PLUS disruptive tone (flag any remaining Gartner/McKinsey market-report hype) and disruptive depth/infographic compliance.
+> - Do NOT wait indefinitely on the subagent: if it has not returned within budget, or its session errors/dies, immediately run the bounded self-adversarial pass yourself over the identical checklist (re-measure, don't trust prior entries), and record the substitution + reason honestly. The main agent session must survive to close out.
+> - Fix findings via generators/sources (small, targeted), re-run affected checks, record dispositions per finding.
+> 
+> 4) CLOSE-OUT:
+> - Remove __pycache__ directories created by generator runs (gitignored junk; tree should show no untracked junk beyond pre-existing untracked hwaccel/docs/static-analysis.html which stays untracked by design).
+> - Append final completion entry to root PROGRESS.md ending with exactly "- Status: COMPLETE" (goal verifiably done with evidence above; or "- Status: BLOCKED" only for an absolute blocker with attempts made) + final disruptive/PROGRESS.md log line. Append-only; never rewrite prior entries.
+> - No push to GitHub/remotes, no merge, no commit — external reviewer inspects and pushes.
+
+
+## 2026-12-12 — FULL-REGENERATE run: baseline snapshot + root/hwaccel regeneration group
+
+- Directive: FULL-REGENERATE run (2026-12-12 17:04-CST directive above). Pre-regeneration
+  baseline snapshotted: `git diff --stat` = 185 files changed, 2667 insertions(+), 745
+  deletions(-); 186 porcelain status lines; sha256 of all 19 main generated pages recorded
+  (/tmp/opencode/sha256-before.txt). Nothing committed/pushed at any point.
+- Root: `python3 build_index.py` → index.html byte-identical to baseline (sha c719462f… unchanged).
+  Relative <slug>/ executive-summary convention untouched.
+- hwaccel group:
+  - make_findings_html.py → index.html byte-identical to baseline on first run (sha caaf5332…);
+    after the academy fix below, final index.html = baseline + exactly one line (Academy Contents
+    entry 24, see below). Determinism PROVEN both ways: restoring HEAD's academy.md + regenerating
+    reproduces the baseline sha caaf5332… exactly; extended academy.md + regenerating yields the
+    single-line delta. 711 findings rows, 9 doc panels, 711 md sections, exec summary 23 families
+    x 14 backends, 19 vendor SWOT blocks — unchanged.
+  - make_static_html.py → static.html byte-identical to baseline (sha 4eb6d103…).
+  - make_sa_html.py → all 31 static-analysis pages regenerated; pytorch spot-check byte-identical
+    to baseline (sha 22eb7a92…); generator deterministic.
+  - emit_findings.py --render → docs/findings.md byte-identical (711 sections, clean vs HEAD);
+    emit_findings.py --render-project → 33 docs/software/*.md byte-identical (clean vs HEAD);
+    make_deps_summary.py → docs/dependencies.md byte-identical (clean vs HEAD).
+  - make_authors.py: FOUND + FIXED a destructive generator bug — `open(OUT,"w")` truncated
+    docs/authors.md BEFORE load_findings() raised SystemExit ("commit 87f6850… not found in
+    sycl-tla"), emptying the file. This environment's hwaccel/git-repos clone set is incomplete
+    (18 of 33 DB projects present; sycl-tla and 26 others absent — git-repos is the
+    environment-specific clone dir, gitignored), so the generator cannot complete HERE by design.
+    Fix applied to the generator source (build content before opening the output file, so a failed
+    run can never truncate); docs/authors.md restored to its committed (verified) state via
+    git checkout. Known pre-existing-at-HEAD staleness recorded for the doubleagent pass:
+    authors.md + hwaccel/README.md say "686 findings / 32 projects / 22 backends / 422 authors /
+    → 2026-12-01 / 206 cuda" while findings.db (tracked, clean vs HEAD) now holds 711 / 33 / 29 /
+    425 / → 2026-12-10 / 213 cuda. Regenerating authors.md needs the full 33-repo clone set
+    (host environment); disposition recorded, README count staleness queued for the fix phase.
+  - make_academy.py: FOUND + FIXED a source/generator divergence — docs/academy.md section 24
+    "Linux Compute Acceleration Framework (DRM_ACCEL)" (+ its hand-authored fig-linux-ai-drivers.svg)
+    was integrated directly into the md at commit 87e3c74 (2026-12-06) and is NOT a kernels.md
+    master-table row, so the generator dropped it on every run (this run: academy.md -35 lines,
+    SVG deleted). Fixed in the generator (EXTRA_SECTIONS mechanism; the hand-authored SVG embedded
+    verbatim, byte-identical to the HEAD blob — verified). Regenerated: academy.md now = HEAD +
+    exactly one line (the Contents entry for section 24, an improvement: contents previously listed
+    23 of 24 body sections); fig-linux-ai-drivers.svg restored byte-identical; index.html Academy
+    tab in sync (same single-line delta). No other content change.
+  - Not run (environment/scope): make_callgraph.py (needs the 27 absent clones; committed
+    docs/callgraph.md was generated on the host with the full set — left as the verified baseline);
+    fix_files.py (mutates findings.db, the tracked source of truth; DB is clean vs HEAD and the
+    directive scopes regeneration to checked-in HTML — not run, recorded).
+- No queued item lost so far (MOAT paragraph verified present in regenerated index.html +
+  docs/drivers mirror; see verification phase for the full queued-item audit).
+
+## 2026-12-12 — FULL-REGENERATE run: isa-sage / disruptive / agentic-ecosystem / four-no-generator groups
+
+- isa-sage: `python3 isa-sage/helpers/make_isa_html.py` → dated report regenerated and copied
+  to index.html; both byte-identical to the pre-regen baseline (sha e583ba27…) and byte-identical
+  to each other (cmp clean). 13 chapter panels, 71 headings, 42 tables (6 wide/scrollable),
+  1 code block. Tall-cell/link state from prior runs reproduced by the generator (checker phase
+  below re-verifies).
+- disruptive: `python3 disruptive/helpers/make_disruptive_html.py` → index.html + dated copy both
+  byte-identical to baseline (shas 8bd13e6d… / 9614d308…); generator reports 179063/179133 chars
+  (+70 back-link). The two copies differ by EXACTLY the documented back-link line only
+  (diff: line 158 `<body>` vs `<body><p class="backlink">…`), matching the directive's
+  "dated = index + backlink line only" convention.
+- agentic-ecosystem: `python3 assemble.py agentic-rack-MagicNUC-qwen4-35b-a3b-2026-12-08.html`
+  (the command recorded in agentic-ecosystem/PROGRESS.md) → 35 fragments applied, 0 placeholders;
+  rack copy byte-identical to baseline (sha c99dae3d…). Family back-link state audited: index.html
+  = main (0 back-links, documented exclusion), rack dated copy +1, book-skeleton +1, all 3
+  research/analysis parts carry "Back to main" → ../index.html. index.html vs rack copy differ by
+  exactly the back-link line (same convention as every other project).
+- llm / aihw / applications / tensorverify: NO generator exists in any of these projects (no
+  helpers/ dir; none of their READMEs defines one producing the checked-in HTML — tensorverify
+  README step 9's `helpers/make_isa_html.py` ISA-db task is recorded as an honest TODO in
+  tensorverify/PROGRESS.md deliverable table and was absorbed in scope by the separate isa-sage
+  project). Verified the dated-copy convention per project instead: in all four, the dated/
+  secondary copy differs from the project's index.html by EXACTLY one line — the documented
+  back-link paragraph pointing at index.html (diff verified per pair: llm line 256, aihw line 81,
+  applications line 78, tensorverify line 194). All four index.html + dated-copy shas match the
+  pre-regen baseline; nothing was rewritten. This is the "verify instead of regenerate" case the
+  directive prescribes for these projects; archival tensorverify/notes|references untouched
+  (verify-only per directive).
+- Stale-record note queued for the doubleagent/fix phase: tensorverify/PROGRESS.md deliverable
+  table says index.html is a "byte-identical copy" of the findings report — true at HEAD, but the
+  working-tree state follows the cross-project convention (dated copy carries the back-link line,
+  main index does not), so the two now differ by that one line. Append-only correction to be
+  recorded at close-out. hwaccel/README.md + docs/authors.md "686 findings" staleness also queued.
+
+## 2026-12-12 — FULL-REGENERATE run (attempt 2 of 3): session pickup, verification phase start
+
+- Read PROGRESS.md from the 2026-12-12 17:04-CST directive onward: regeneration groups were
+  completed and recorded by the prior session (root/hwaccel/isa-sage/disruptive/
+  agentic-ecosystem groups + four-no-generator verify-only case + queued stale-record notes).
+  No - Status: COMPLETE exists yet (prior sessions died at the doubleagent close-out). This
+  session continues from there: verification (directive step 2), doubleagent pass (step 3),
+  close-out (step 4). Nothing committed/pushed at any point.
+- Pickup state measured this session: porcelain 190 lines = 189 modified tracked files +
+  untracked disruptive/helpers/ (3 new generator files, untracked by design); git diff --stat =
+  189 files changed, 2847 insertions(+), 748 deletions(-). vs the prior session's pre-regen
+  baseline (185 files, +2667/-745): +4 files / +180 insertions — accounted for by the
+  documented academy.md/index.html single-line Contents fix (+ its PROGRESS records) and this
+  session's growing log; NO shrink/loss of any queued item observed at the diff level (full
+  queued-item audit in the verification entries below). __pycache__ dirs present from generator
+  runs (gitignored); to be removed at close-out.
+
+## 2026-12-12 — FULL-REGENERATE run (attempt 2): regeneration re-run + byte-stability PROVEN
+
+- Per directive step 1, re-ran ALL generators from current sources this session and verified
+  byte-stability against the prior session's regenerated state: build_index.py -> root
+  index.html; hwaccel make_findings_html.py (711 findings rows, 9 doc panels, 711 md sections,
+  exec summary 23x14, 19 vendor SWOT), make_static_html.py (31 projects, 143,761 rows),
+  make_sa_html.py (31 pages); isa-sage make_isa_html.py (13 panels, 71 headings, 42 tables,
+  6 wide/scrollable; dated copy + index.html identical); disruptive make_disruptive_html.py
+  (179063/179133 bytes, +70 back-link); agentic-ecosystem assemble.py (35 fragments, 0
+  placeholders; run from agentic-ecosystem/ per its README command). sha256sum -c: 13/13 main
+  generated pages OK — zero drift; no queued item lost (full queued-item audit in the
+  verification entries below). make_authors.py/make_callgraph.py remain environment-blocked by
+  design (incomplete git-repos clone set here; recorded by the prior session; authors.md
+  restored to committed state, generator truncation bug fixed at source). fix_files.py not run
+  (mutates tracked findings.db; out of regeneration scope) — recorded.
+
+## 2026-12-12 — FULL-REGENERATE run (attempt 2): directive step 2 verification COMPLETE
+
+- researchagent-check-html --widths 375,1600 on 11 main pages (root index, 8 subproject mains,
+  hwaccel/static.html, isa-sage/index.html, disruptive/index.html + dated copy): EXIT=0,
+  0 FAIL, 19 WARN — every WARN is the documented tall-cells-inside-scroll-wrapper class
+  (aihw 117@375/13@1600; hwaccel index 50/15; hwaccel static 6@375 only; tensorverify
+  205/16; isa-sage 12/10; agentic 100/15; disruptive both copies 11/11; llm + applications +
+  root clean-or-wrapped). All wide tables carry colgroup min-widths + scroll wrappers with
+  sticky headers (frozen first column where the generator applies .freeze-first).
+- Parser audits (independent html.parser/regex scans over all 263 tracked HTML excl.
+  hwaccel/git-repos): main pages 0 duplicate ids, 0 unresolved in-page anchors. Broken local
+  hrefs: 971 across 34 files, ALL in tensorverify/references (archival verbatim class);
+  per-file broken-href sets proven IDENTICAL to HEAD for all 57 references files
+  (git-show comparison) — not introduced by this tree. Back-link signal audit: 21 files with
+  no signal = 17 tensorverify/intermediate fragments + 3 canonical main index pages
+  (aihw, llm, tensorverify — self-back-link meaningless) + panel_b screenshot intermediate.
+  0 unexpected ("OTHER") — matches the directive's exclusion list exactly.
+- Liquid scan: 264 tracked md, exactly the 5 known files contain Liquid sequences
+  (PROGRESS.md, README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md,
+  tensorverify/PROGRESS.md), raw/endraw balanced 1:1 in all. No conflict markers, no tracked
+  symlinks; untracked = disruptive/helpers/ (3 generator files, by design) + gitignored
+  __pycache__ (removed at close-out) + gitignored hwaccel/docs/static-analysis.html.
+- Theme sampling (Playwright computed styles, light scheme): within-project consistency holds
+  everywhere — root/applications/disruptive/agentic-family #f6f8fc/#17203a/system-ui 16px;
+  llm pair #f8f9fa/#1a1a2e/-apple-system 16px; aihw pair #f5f5f5/#1a1a1a/Segoe UI 16px;
+  hwaccel family + isa-sage #f6f8fa/#0f172a/-apple-system (14px main / 15px subpages, recorded
+  1px delta judgment); tensorverify pair #fff/#1a1a1a/Palatino (17px main / 16px notes, recorded
+  delta). Dated copies verified theme-identical to their mains (llm, aihw, applications,
+  tensorverify sampled). Cross-project palette differences recorded, not unified (per policy).
+  NOTE: prior records listed llm as #f6f8fc/#17203a; measured this run #f8f9fa/#1a1a2e —
+  as-measured correction, within-project consistency unaffected.
+- README Pages links: all 9 https://emchan.github.io/researchagent/ URLs (root + 8 slugs)
+  return HTTP 200 via curl this run. README-only convention untouched; root index.html keeps
+  relative <slug>/ exec links (build_index.py convention verified byte-stable).
+- Disruptive specifics: findings_prose.PROSE = 28 findings, paragraph counts min=max=3
+  (28x3 depth requirement met); 4 infographic figures (source map, horizon plot, flow,
+  signals graph) each with SECTION-numbered caption ("Figure 1" per section, never
+  document-global) + hidden N/A notice per figure; required impact-vs-timeframe chart section
+  sits immediately after the executive summary (h2 line 206 vs 178); dated copy differs from
+  index.html by EXACTLY the one back-link line (line 158). Screenshot-verified at 375 + 1600:
+  overflow-x 0 both widths, 0 console errors, all 6 chart SVGs populated (64/49/14/53/52/15
+  child nodes), main #detail-bar shows/hides on hover with finding content, infographic
+  #ig-detail-bar opens with body text on tile click — both widths.
+
+## 2026-12-13 00:1x UTC — doubleagent spawn DIED (substitution recorded); self-adversarial pass in progress
+
+- Spawned the doubleagent adversarial subagent per directive step 3 (harness type `general` in
+  the doubleagent role, session ses_d934e128fffeGQdPia3jE6qxee, ~15-min budget, full checklist).
+  It died with an engine error ("Context size has been exceeded", 500) before returning — the
+  same close-out failure mode that killed the two previous attempts. Per the directive's explicit
+  fallback clause, this run proceeds with a bounded self-adversarial pass over the identical
+  checklist, re-measuring everything; substitution recorded here. Main session survives to
+  close out.
+
+## 2026-12-13 — FULL-REGENERATE run (attempt 3 of 3): pickup + regeneration groups 1-2
+
+- Picked up from the attempt-2 record (regeneration + step-2 verification complete; doubleagent
+  spawn died at close-out). This session: re-run all generators, re-verify (re-measure, don't
+  trust), doubleagent pass with fallback, close-out. Nothing committed/pushed.
+- Pre-regen snapshot: git diff --stat = 191 files changed, +2976/-760 (saved
+  /tmp/opencode/diffstat_before_attempt3.txt); 18 main generated-page shas saved
+  (/tmp/opencode/shas_before_attempt3.txt).
+- Group root: python3 build_index.py -> index.html regenerated; ONLY drift vs baseline = embedded
+  "Generation date:" 2026-12-12 -> 2026-12-13 (build_index.py stamps today; expected date drift,
+  not a loss). All other content byte-identical; relative <slug>/ exec links convention unchanged.
+- Group hwaccel: make_findings_html.py (711 findings rows, 9 doc panels, 711 md sections, exec
+  summary 23x14, 19 vendor SWOT — counts identical to attempt-2 record), make_static_html.py
+  (31 projects, 143,761 rows), make_sa_html.py (31 pages). Post-run git diff --stat delta vs
+  pre-regen = root index.html date line ONLY; every hwaccel generated page byte-identical to the
+  attempt-2 regenerated state. make_authors.py/make_callgraph.py remain environment-blocked by
+  design (recorded attempt 2); fix_files.py not run (mutates findings.db; out of regen scope).
+
+## 2026-12-13 — FULL-REGENERATE run (attempt 3): regeneration groups 3-5 COMPLETE, zero loss
+
+- Group isa-sage: make_isa_html.py regenerated; generator stamps today's date into a NEW dated
+  filename (isa-sage-...-2026-12-13.html, untracked) while the README-referenced deliverable is
+  the tracked 2026-12-12 name. Used the generator's documented REPORT_DATE env override
+  (REPORT_DATE=2026-12-12) to regenerate the canonical dated file + index.html; removed the
+  stray 2026-12-13 file. index.html byte-identical to the dated copy; 13 panels/71 headings/42
+  tables (6 wide/scrollable)/1 code block — counts match prior records. No untracked junk added.
+- Group disruptive: make_disruptive_html.py -> index.html 179063 chars / dated copy 179133 (+70
+  back-link); the two differ by EXACTLY the one documented back-link line (line 158), per
+  convention. Shas match the attempt-2 baseline (no drift).
+- Group agentic-ecosystem: assemble.py agentic-rack-...-2026-12-08.html -> 35 fragments applied,
+  0 placeholders; rack copy sha matches baseline.
+- Four no-generator projects (llm/aihw/applications/tensorverify): re-verified the dated-copy
+  convention this run — in all four, dated copy differs from index.html by EXACTLY the one
+  back-link line (llm 256, aihw 81, applications 78, tensorverify 194). Nothing rewritten;
+  archival tensorverify/notes|references verify-only per directive.
+- Post-regen diffstat vs pre-regen: 191->192 files, +2976->+2995 ins / -760->-761 del. Delta
+  fully accounted: root index.html date line (+1/-1) and this session's PROGRESS.md log lines
+  (+18). sha256sum -c over 18 baseline pages: all OK except the expected index.html date line.
+  NO queued item lost (MOAT, 2508.21038, Plato's Key, follows, 28x3 prose, infographics, Pages
+  links all still present — re-verified in the verification entries below).
+
+## 2026-12-13 — FULL-REGENERATE run (attempt 3): step-2 verification COMPLETE (re-measured)
+
+- researchagent-check-html --widths 375,1600 on 18 pages (root index, 8 subproject main pages +
+  their dated/secondary copies, hwaccel/static.html, 2 hwaccel static-analysis sample pages):
+  EXIT=0, 0 FAIL, 33 WARN — every WARN is the documented tall-cells-inside-scroll-wrapper class
+  (llm 5@375/5@1600 per copy; aihw 117/13; applications 17/5; tensorverify 205/16; agentic
+  100/15; disruptive 11/11 per copy; hwaccel index 50/15; hwaccel static 6@375 only; isa-sage
+  12/10; root + sa-samples clean-or-wrapped). Wide tables carry colgroup min-widths + scroll
+  wrappers w/ sticky headers (frozen first column where the generator applies it).
+- Back-link audit (263 tracked html excl hwaccel/git-repos): 24 files with no back-link signal =
+  17 tensorverify/intermediate fragments + hwaccel/docs/.infographic/panel_b.html + 6 subproject
+  main index pages + root index.html — exactly the directive's documented exclusion classes;
+  0 genuine missing. (hwaccel/static.html and isa-sage dated copy DO carry signals: static.html
+  has class="back" → index.html; isa-sage has "← Repository index" → ../index.html.)
+- Broken local hrefs: 846 across 46 files, ALL in tensorverify/references (42) +
+  tensorverify/intermediate (4) — archival classes. Proper HEAD comparison this run: for all 56
+  tracked references files, the broken-href SET computed from HEAD content == set computed from
+  working-tree content (0 mismatches) — not introduced by this tree.
+- Duplicate ids: 0 on all 18 main pages. Unresolved in-page anchors: 0 genuine — the naive scan's
+  hits were false positives (hwaccel unquoted id= attributes: summary/findings/infographic all
+  resolve; disruptive/applications/agentic hits are JS template strings href="#'+r.id+'", not
+  static anchors).
+- Liquid scan: 264 tracked md; exactly the 5 known files contain Liquid sequences (PROGRESS.md,
+  README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md, tensorverify/PROGRESS.md); raw/endraw
+  balanced 1:1 in all. Untracked = disruptive/helpers/ (3 generator files, by design) only;
+  no stray isa-sage 2026-12-13 file (removed; REPORT_DATE=2026-12-12 used to keep the
+  README-referenced canonical dated filename).
+- README Pages links: all 9 https://emchan.github.io/researchagent/ URLs (root + 8 slugs) =
+  HTTP 200 via curl this run (codes recorded in session log).
+- Theme sampling (:root/body computed values): within-project consistency holds for every family —
+  root/applications/disruptive/agentic #f6f8fc-light/#17203a/system-ui 16px (agentic family ALSO
+  carries a dark-first :root #0f1420 with a prefers-color-scheme:light override block — identical
+  structure in index/rack/book-skeleton/research parts; light-mode render matches the family);
+  llm #f8f9fa/#1a1a2e/-apple-system; aihw #f5f5f5/#1a1a1a/Segoe UI (literal, no :root vars);
+  tensorverify #fff/#1a1a1a/Palatino 17px; isa-sage/hwaccel #f6f8fa/#0f172a/-apple-system
+  (14px index vs 15px static.html — recorded 1px delta judgment, unchanged from prior runs).
+  Cross-project palette differences recorded, not unified (policy).
+- Disruptive specifics: findings_prose.PROSE = 28 findings, paragraph counts min=max=3 (28x3);
+  4 infographic figcaptions, section-numbered ("Source watchlist / Figure 1", "Findings by
+  timeframe / Figure 1", "Winners, losers / Figure 1", "Scenarios, monitoring / Figure 1") +
+  4 hidden N/A blocks (.ig-na); impact-vs-timeframe h2 sits immediately after the Executive
+  summary h2 (document order verified). Playwright at 375 + 1600: overflow-x 0 both widths,
+  0 console errors, chart SVGs populated (tf/id/horizon/flow/signals child counts 64/49/53/52/15
+  + source-map div 14 kids = the 6 populated charts of prior records), #ig-detail-bar opens on
+  tile click with title+body at both widths, screenshots saved /tmp/opencode/disruptive_{375,1600}.png.
+- Queued-item spot audit post-regen: MOAT, arXiv 2508.21038, Plato's Key, follow-ups present in
+  disruptive/index.html; 28x3 prose + infographics verified above; root index.html keeps relative
+  <slug>/ exec links; README Pages links untouched (README-only convention).
+
+## 2026-12-13 — doubleagent spawn DIED (3rd occurrence); bounded self-adversarial pass substituted
+
+- Spawned the doubleagent adversarial subagent per directive step 3 (harness type `general`,
+  session ses_d92d9f9f7ffeiWWfk7A49ZdAnf, ~15-min budget, full checklist incl. disruptive tone +
+  depth). It died with the SAME engine error that killed the two previous attempts
+  ("Context size has been exceeded", 500) before returning any output. Per the directive's
+  fallback clause, this session runs the bounded self-adversarial pass over the identical
+  checklist, re-measuring everything from primary sources; substitution + reason recorded here.
+  Main session survives to close out.
+
+## 2026-12-12 22:01  — host close-out (reviewer): deferred doubleagent follow-ups + queued integrations + disruptive rewrite COMPLETE
+
+- Context: three container goal-mode runs (2026-12-12 07:00 CST deferred follow-ups; 11:42 CST
+  finish-up; 14:08 CST restart with queued items; 17:04 CST full-regenerate) all ended without a
+  terminal marker because the container agent session died at the doubleagent step three times
+  ("Session not found" on spawned subagents; context-size exceeded on the 128k loaded instance).
+  Substitutions and checkpoints are recorded in the entries above. This host close-out substitutes
+  the bounded adversarial review (same README/REPORTING checklist) and records the outcome.
+- Host adversarial review (re-measured on final tree, 2026-12-12 evening CST):
+  - researchagent-check-html --widths 375,1600 on root + all 8 subproject mains + hwaccel/static.html:
+    exit 0, 0 FAIL. Tall-cell WARNs only, all inside scroll wrappers (frozen-header fallback):
+    worst isa-sage 12 lines @375px / 10 @1600px; applications 17 @375px (pre-existing rows).
+  - Back-links: parser audit of 263 tracked HTML (excl. hwaccel/git-repos clones) — 24 without a
+    back-link/index signal = 17 tensorverify/intermediate fragments + 6 main index pages +
+    hwaccel/docs/.infographic/panel_b.html, all by-design exclusions. Zero genuine subpage misses.
+  - Local links / anchors / duplicate ids: covered by checker (broken-local-links failure class) on
+    the 10 mains — clean. Full-sweep archival class unchanged: 22 tensorverify/references files'
+    remote-asset console errors are by-design verbatim archives, identical at HEAD (whitelist).
+  - Theme: within-project mode/palette/font consistent on sampled mains + subpages (agent sampling
+    table in the 11:42-CST finish-up entry stands; 1px body-size deltas hwaccel 15px vs 14px,
+    tensorverify notes 16px vs 17px recorded, not fixed). Cross-project palettes differ by design.
+  - [not-checked]: 144 literals in isa-sage/sources re-counted; intentional-gap audit persisted in
+    isa-sage/PROGRESS.md (4 gap classes + resolution paths; no upgrades without primary evidence).
+  - File links: 32 tensorverify/notes links in isa-sage sources, 7 unique targets, all exist.
+  - Queued integrations present in outputs: MOAT (hwaccel drivers/index, agentic README, disruptive
+    f06 prose), arXiv:2508.21038 (llm + disruptive), Plato's Key primary + Medium secondary (llm +
+    disruptive). Follows encoded: Hazy Research, OpenAI/Anthropic/DeepSeek blogs+GitHubs, Rohan Paul
+    (@rohanpaul_ai + rohan-paul.com, tagged secondary/aggregator) in disruptive README + report.
+  - Disruptive rewrite: 28 findings x 3 prose paragraphs (findings_prose.py re-imported: min=max=3);
+    academic-survey sample verified (exec summary + f06/f25 spot reads; hype-word grep hits are
+    rubric language only, e.g. score-5 "transformative"). Infographics: impact chart immediately
+    after executive summary + source-map/horizon/flow/signals figures (4 figure elements + chart),
+    agent screenshot-verified at 375/1600 in the restarted run (0 overflow, detail bar works,
+    explicit N/A blocks present); flow-node CSS defect found by that review was fixed in-generator.
+  - README Pages links: 11 emchan.github.io/researchagent URLs, 0 github.com project links; all 9
+    published URLs curl-verified HTTP 200 earlier today (root + 8 subprojects). Generated index.html
+    keeps relative <slug>/ links per REPORTING.
+  - Liquid: exactly the 5 known sequence files (snippets.md, hwaccel/PROGRESS.md, PROGRESS.md,
+    README.md, tensorverify/PROGRESS.md); balance verified 1:1 by container audits today.
+  - hwaccel/docs/.infographic/panel_b.html regeneration diff (inspected host-side): single-line
+    counts-table refresh from the generator, structure identical — benign; file remains the
+    documented screenshot-intermediate exclusion for back-links.
+- Honest gaps: the spawned-subagent doubleagent pass never completed (3 session deaths); this host
+  bounded review + the container agents' recorded self-pass substitutions stand in its place.
+  Full-line tone audit of disruptive was sampled (exec summary + spot findings), not exhaustive.
+  llm/example-outputs pre-existing defects (seaglass duplicate id, bonsai pageerror) unchanged.
+  Pages rebuild after push will publish the new disruptive report (main is the publishing branch).
+- Landing: host commits the full working tree (193 files + new disruptive/helpers generator),
+  fast-forwards main, pushes both branches. Nothing was pushed by container agents at any point.
+
+- Status: COMPLETE

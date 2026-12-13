@@ -9,8 +9,10 @@ scaffolding patterns of hwaccel/helpers/make_findings_html.py:
 - chapter tabs as outline navigation + live section search (results name section and tab)
 - `#` permalinks on every heading (GitHub-compatible slugs, unique)
 - section-numbered table/code captions (per-section counters, never document-global)
-- responsive sizing: contained table scroll wrappers, overflow-wrap:anywhere prose,
-  overflow-wrap:normal code blocks
+- responsive sizing: contained table scroll wrappers, per-column min-widths via
+  <colgroup> (sized from header + cell content so no column is squeezed into
+  excessive wrapping), sticky floating thead + frozen first column on wide
+  tables, overflow-wrap:anywhere prose, overflow-wrap:normal code blocks
 - explicit evidence tags rendered as badges ([verified]/[secondary]/[not-checked]/
   [proprietary]/[no-source]/[not ratified]) so gaps are never blank
 - model + generation-date attribution, floating AI-generated disclaimer
@@ -122,13 +124,24 @@ background:#f2f8f5;color:#1e293b;border-radius:0 6px 6px 0}
 .doc blockquote p{margin:0}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
 th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-thead th{background:var(--panel2);position:sticky;top:0;cursor:pointer;user-select:none}
+thead th{background:var(--panel2);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none}
 thead th:hover{background:#dde8f3}
 thead th .arrow{color:var(--mut);font-size:10px}
 tbody tr:nth-child(even){background:#fbfdff}
 tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
 .tablewrap>table{margin:0}
+/* Wide tables (per-column min-widths sum past the container): scrollable with a
+   frozen/floating header. .scrollmax caps the wrapper height so the sticky thead
+   actually floats; .freeze-first pins column 1 (sticky left, solid backgrounds
+   matching row state) so row labels stay visible while scrolling horizontally. */
+.tablewrap.scrollmax{max-height:72vh;overflow:auto}
+.tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:#fbfdff}
+.tablewrap.freeze-first tbody tr:hover td:first-child{background:#fff3c4}
+.tablewrap.freeze-first thead th:first-child{position:sticky;top:0;left:0;z-index:3}
+.tablewrap.freeze-first thead th{box-shadow:0 1px 0 var(--line)}
+.tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line)}
 .figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .figcap-top{display:block;text-align:left;font-size:12px;color:var(--mut);margin:10px 0 0}
 .ev{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:.1em .55em;
@@ -144,7 +157,14 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 max-width:1240px;margin:0 auto}
 .backlink{margin:0 0 12px}.backlink a{font-weight:600}
 @media (max-width:600px){nav#tabs{padding:8px 10px}main{padding:10px 10px 60px}
-header{padding:14px 12px}#findbar{padding:8px 10px 0}}
+header{padding:14px 12px}#findbar{padding:8px 10px 0}
+/* At phone widths every table is wider than the viewport: freeze column 1 on
+   all of them so row labels stay visible while the table scrolls sideways. */
+.tablewrap tbody td:first-child{position:sticky;left:0;background:#fff;z-index:1;
+box-shadow:inset -1px 0 0 var(--line)}
+.tablewrap tbody tr:nth-child(even) td:first-child{background:#fbfdff}
+.tablewrap tbody tr:hover td:first-child{background:#fff3c4}
+.tablewrap thead th:first-child{position:sticky;top:0;left:0;z-index:3}}
 """
 
 JS = """
@@ -326,6 +346,60 @@ def highlight(code, lang):
     return code
 
 
+# --- per-column table sizing (anti-squeeze) ---------------------------------
+# Auto table layout with overflow-wrap:anywhere prose can squeeze a column down
+# to a few px wide (cells then wrap one-or-two-chars per line — e.g. a ~34px
+# first column). To prevent that, every table gets a <colgroup> whose per-column
+# min-width is derived from the column's own header + cell content:
+#   floor  = longest unbreakable token (word / evidence badge / code span), so
+#            nothing is squeezed to char-per-line wrapping;
+#   volume = the column's longest cell, sized to wrap to at most ~CELL_TARGET_LINES
+#            lines at the table font, so content-heavy columns get proportional room;
+#   clamp  = [COL_FLOOR, COL_CAP] keeps totals sane; wide tables (min-width sum
+#            past the ~1192px content column, or >= WIDE_COLS columns) additionally
+#            get the .scrollmax .freeze-first wrapper: max-height scroll container,
+#            sticky floating thead (solid bg), frozen first column.
+COL_CW = 6.8            # px per character at the 13px table font (DejaVu-class metrics)
+COL_PAD = 20            # cell padding (5px*2 sides) + border slack
+COL_FLOOR = 56          # narrowest any column is allowed to be
+COL_CAP = 280           # widest a single column may demand from min-widths
+CELL_TARGET_LINES = 6   # volume sizing: longest cell wraps to ~this many lines
+WIDE_SUM = 1000         # min-width sum above which a table is treated as "wide"
+WIDE_COLS = 8            # column count at/above which a table is treated as "wide"
+
+
+def _plain_text(frag):
+    """Rendered-HTML fragment -> single-spaced plain text (tags stripped, entities unescaped)."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", frag))).strip()
+
+
+def column_min_widths(header_cells, body_rows):
+    """Per-column min-width px from header + body content (token floor + content volume)."""
+    ncols = max([len(header_cells)] + [len(r) for r in body_rows]) if (header_cells or body_rows) else 0
+    maxtok = [0] * ncols
+    maxtok_hdr = [0] * ncols
+    maxchars = [0] * ncols
+    for cells in [header_cells] + body_rows:
+        for c, frag in enumerate(cells):
+            txt = _plain_text(frag)
+            for tok in txt.split():
+                if len(tok) > maxtok[c]:
+                    maxtok[c] = len(tok)
+            if cells is header_cells:
+                for tok in txt.split():
+                    if len(tok) > maxtok_hdr[c]:
+                        maxtok_hdr[c] = len(tok)
+            if len(txt) > maxchars[c]:
+                maxchars[c] = len(txt)
+    widths = []
+    for c, (t, th, n) in enumerate(zip(maxtok, maxtok_hdr, maxchars)):
+        # Header cells are bold: ~18% wider glyphs than body text at the same size.
+        token_px = max(t, int(th * 1.18)) * COL_CW + COL_PAD
+        volume_px = (n / CELL_TARGET_LINES) * COL_CW + COL_PAD
+        widths.append(max(COL_FLOOR, min(COL_CAP, int(max(token_px, volume_px)))))
+    return widths
+
+
 def md_to_html(text, reserved):
     """Minimal Markdown -> HTML converter (headings w/ ids, tables, code, lists,
     blockquotes). Mirrors hwaccel/helpers/make_findings_html.py:md_to_html plus
@@ -387,12 +461,19 @@ def md_to_html(text, reserved):
                     rows.append(cells)
                 i += 1
             if rows:
+                head_cells = [inline(c) for c in rows[0]]
+                body_rows = [[inline(c) for c in r] for r in rows[1:]]
+                minw = column_min_widths(head_cells, body_rows)
+                colgroup = "<colgroup>" + "".join(
+                    f'<col style="min-width:{w}px">' for w in minw) + "</colgroup>"
                 thead = "<thead><tr>" + "".join(
-                    f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead>"
+                    f"<th>{c}</th>" for c in head_cells) + "</tr></thead>"
                 tbody = "<tbody>" + "".join(
-                    "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
-                    for r in rows[1:]) + "</tbody>"
-                out.append(f'<div class="tablewrap"><table>{thead}{tbody}</table></div>')
+                    "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                    for r in body_rows) + "</tbody>"
+                wide = sum(minw) > WIDE_SUM or len(head_cells) >= WIDE_COLS
+                wrap_cls = "tablewrap scrollmax freeze-first" if wide else "tablewrap"
+                out.append(f'<div class="{wrap_cls}"><table>{colgroup}{thead}{tbody}</table></div>')
             continue
         # Blockquote run (consecutive '>' lines)
         if stripped.startswith(">"):
@@ -460,7 +541,7 @@ def add_heading_permalinks(doc):
 
 ART_TOKEN_RE = re.compile(
     r"<h([1-6])([^>]*)>(.*?)</h\1>"
-    r"|<div class=\"tablewrap\">"
+    r"|<div class=\"tablewrap[^\"]*\">"
     r"|<pre[^>]*>",
     re.S)
 
@@ -618,11 +699,13 @@ def main():
         f.write(page)
     index_path = os.path.join(BASE, "index.html")
     shutil.copyfile(out_path, index_path)
-    n_tables = len(re.findall(r'<div class="tablewrap">', page))
+    n_tables = len(re.findall(r'<div class="tablewrap', page))
+    n_wide = len(re.findall(r'<div class="tablewrap scrollmax', page))
     n_pre = len(re.findall(r"<pre ", page))
     n_headings = len(re.findall(r"<h[1-6][ >]", page))
     print(f"wrote {os.path.relpath(out_path, os.path.dirname(BASE))}: {len(page)//1024} KB, "
-          f"{len(panels)} chapter panels, {n_headings} headings, {n_tables} tables, {n_pre} code blocks; "
+          f"{len(panels)} chapter panels, {n_headings} headings, {n_tables} tables "
+          f"({n_wide} wide/scrollable), {n_pre} code blocks; "
           f"copied to isa-sage/index.html")
 
 

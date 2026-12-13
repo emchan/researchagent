@@ -111,3 +111,52 @@ Working model: Qwen4 35B A3B. Append-only log.
   tensorverify/notes/trainium-arch.html and txverify.html overflow at 375px — left for the
   tensorverify directive run.
 - Status: COMPLETE
+
+## 2026-12-12 — finish-up run (11:42 CST directive): [not-checked] audit persisted, verification, close-out (append-only)
+
+### Directive item (2) — [not-checked] audit, persisted (was performed in-session by the 07:00-directive attempts but never written here)
+- Measured on the current tree: 144 literal `[not-checked]` occurrences in isa-sage/sources/,
+  across 11 of 13 chapters: 01-scope-inventory 3, 02-master-table 60, 03-x86 10, 04-aarch64 3,
+  05-riscv 6, 06-power-s390x-others 23, 07-nvidia 5, 08-amd 0, 09-intel-gpu-apple-mobile 10,
+  10-asic-npu 16, 11-equivalents 7, 12-qemu-inventory 1, 13-crosslinks 0 (128 in table cells,
+  16 in prose). The 07:00 directive records "146->145" from the in-session audit; the current-tree
+  measurement is 144 in sources/ — the delta is not reconstructable (the in-session figure may have
+  counted the root README.md/REPORTING.md legend occurrences or predate later edits). Recorded
+  as-measured; NO badges upgraded this run (no new named primary-source evidence obtained; per
+  directive: upgrade only with named primary-source evidence, otherwise keep — never invent).
+- Context sampling across all 13 chapters classifies every occurrence into intentional, documented
+  gap classes:
+  1. Legend/meta definitions of the badge itself (01-scope-inventory L27/L32, 02-master-table L9,
+     11-equivalents L4) — self-referential by design; not gaps.
+  2. Secondary-source cross-check counts (02-master-table secondary-count column; cross-check
+     columns in 03/05/06/09/11, e.g. "push/pop?", "tlbie?/hrfid?/rfid?") — resolvable by
+     re-counting each family against the authoritative primary manuals (Intel SDM, AMD PPR,
+     ARM ARM, RISC-V spec revisions) when accessible.
+  3. Proprietary / no-public-source classes (09: Adreno/Mali/PowerVR/MUSA marked
+     `[proprietary]`/`[not-checked]`; 10: NPU instruction sets, "no public PRM seen in this
+     build") — resolvable only with vendor/NDA documentation; unresolvable in-repo by design.
+  4. Secondary-source-only claims (03: APX via freenode news; TDPBSSD/TDPBF16PS via secondary
+     sources; 12: QEMU TCG TDPBSSD/TDPBF16PS execution) — resolvable by checking the Intel/AMD
+     primary documents or QEMU source/version when accessible.
+- Verdict: all kept as intentional documented gaps. The generated report renders the badge system
+  as class-based markup (isa-sage/index.html carries 147 'not-checked' markup/text instances incl.
+  1 literal legend token); legend explanation lives in sources/01-scope-inventory.md.
+
+### Directive item (1) — tall cells, verified
+- researchagent-check-html --widths 375,1600 isa-sage/index.html: exit 0, 0 FAIL. Tall cells are
+  now WARNs inside the .scrollmax wrapper (sticky header + first-column freeze): worst cell
+  12 lines @375px, 10 @1600px — matches the 07:00 directive's post-fix figures (pre-fix: 59
+  @375px, outside-wrapper FAIL). hwaccel/static.html likewise WARN-only (worst 6 lines @375px).
+
+### Directive item (3) — file mentions, verified
+- 32 markdown link occurrences to ../tensorverify/notes/*.html in sources/ (matches the directive's
+  "32 in sources"); 7 unique targets (arm-sme, cdna5-isa, intel-amx, intel-visa, mi300x-cdna3-isa,
+  riscv-formal, trainium-arch), all resolvable from isa-sage/ depth (checked).
+
+### Directive items (4)-(5) — theme & back-links, isa-sage scope
+- isa-sage/index.html: light theme, consistent with all project mains except the agentic-ecosystem
+  family (dark-default by design). index.html and the dated report copy are byte-identical (cmp).
+- Back-links: no isa-sage file appears in the repo-wide set of 21 files lacking a back-link/index
+  href (17 tensorverify/intermediate fragments + 3 main index pages aihw/llm/tensorverify +
+  hwaccel/docs/.infographic/panel_b.html — all by-design; see root PROGRESS.md).
+- Status: COMPLETE

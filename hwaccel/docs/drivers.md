@@ -60,6 +60,25 @@ AMD Instinct accelerators (MI300-series and later) are programmed through the RO
 | HIP graphs | triton, tvm | `/dev/rocm*` | `hipGraphCreate`, `hipGraphLaunch` |
 | ROCm kernel compilation | tvm, deepspeed | `/dev/rocm*` | kernel object compilation, GCN assembly |
 
+#### AI-agent CUDA→HIP portability at scale: MOAT (AMD, 2026)
+
+AMD's [MOAT](https://github.com/AMD-Ecosystem/moat) (*Migration Orchestration via Automated
+Translation*; [ROCm blog, 2026-12-11](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html),
+Jeff Daily) drives off-the-shelf coding agents (Claude Code / Codex) through five roles — intake,
+planner, porter, reviewer, validator — to port CUDA projects to ROCm/HIP. As of 2026-11-30 it had
+completed **127 ports** (from 587 screened candidates, 179 adopted forks), opened **119 upstream
+pull requests** (38 merged/landed, incl. Meta's FAISS and PyTorch3D and NVIDIA's barney/cuBQL),
+and recorded ~111M agent tokens and 1,992 failed builds (`reported` — vendor blog; a port counts
+as done only after the project's own test suite passes on real AMD hardware, and a person approves
+every upstream-visible step). The validation gates are the transferable lesson for this catalog:
+ports must pass on **wave64** (GCN + CDNA 1–4), **wave32** (RDNA + CDNA 5 / MI450), and
+**Windows** hardware — the wave64 gate catches the most bugs (code hard-coding 32-lane warp
+assumptions), and 93 runtime fault patterns were distilled into the open
+[`moat-cuda-to-rocm` skill](https://github.com/amd/skills/blob/main/skills/moat-cuda-to-rocm/SKILL.md).
+Counting conservatively, MOAT surfaced ≥70 latent bugs in the ported projects themselves, 45 issues
+against ROCm/AMD libraries, and 8 LLVM compiler bugs (`reported`). Cross-link: the agent-pipeline
+roles + human PR-approval pattern is noted in the [agentic-ecosystem report](../../agentic-ecosystem/index.html).
+
 ### Intel oneAPI / XPU
 
 | Interface | Projects | /dev Nodes | Key APIs |
@@ -251,4 +270,4 @@ supports driver/software testing, not hardware coherence claims (see `tensorveri
 
 ## Authors and Contributors
 
-Driver analysis compiled from `findings.db` (686 findings, 32 projects, 22 backends, including the Linux Compute Acceleration Framework and AI accelerator drivers). Kernel-to-driver mappings cross-referenced against `docs/kernels.md`, `docs/dependencies.md`, and per-project `docs/software/{PROJECT}.md` files.
+Driver analysis compiled from `findings.db` (711 findings, 33 projects, 29 backends, including the Linux Compute Acceleration Framework and AI accelerator drivers). Kernel-to-driver mappings cross-referenced against `docs/kernels.md`, `docs/dependencies.md`, and per-project `docs/software/{PROJECT}.md` files.

@@ -263,3 +263,17 @@ changed.
   defect); 0 stray stranded-attribute text nodes; anchor restoration confirmed against HEAD
   (leandojo-v2 0->15 ids, sparkle 0->1, clafer-compiler-lean 0->1); 0 unresolved in-page anchors.
 - No new findings; no fixes required. Gap above remains honestly recorded.
+
+## 2026-12-13 — append-only correction (FULL-REGENERATE run, attempt 2)
+
+- The deliverable table's "index.html is a byte-identical copy of the findings report" line is
+  true at HEAD but no longer describes the working tree: the cross-project convention (established
+  2026-12-12 and applied in all projects with a dated copy) puts a single back-link paragraph
+  (<- Back to main report -> index.html) in the DATED copy only; tensorverify/index.html (main)
+  carries none. Verified this run: the dated findings copy differs from index.html by exactly that
+  one line (diff line 194). Not a defect; recorded so the table is not read as a regression.
+- Back-link/parser audits this run: 263 tracked HTML (excl. git-repos) — 0 duplicate ids,
+  0 unresolved in-page anchors on mains; broken local hrefs confined to the documented archival
+  references class (broken-href sets proven identical to HEAD for all 57 references files);
+  back-link-signal absence = 21 files, all documented exclusion classes (17 intermediate
+  fragments + 3 canonical mains + panel_b).

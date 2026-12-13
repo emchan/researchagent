@@ -101,7 +101,7 @@ with a QEMU TCG target (see [ASIC chapter](#asic--npu-families-cheat-sheet)).
 |---|---|---|
 | x86-64 | Intel SDMs + AVX-512 / AVX10 / APX specs; AMD APM + PPRs; `instructionsets.com/x86/` catalog | `[verified]` catalog counts |
 | AArch64 | Arm ARM (DDI 0487); `instructionsets.com/arm/` catalog; QEMU arm target docs | `[verified]` catalog counts |
-| RISC-V | RISC-V unprivileged/privileged specs; `riscv-matrix` TG repos; `instructionsets.com/risc-v/` catalog | `[verified]` catalog counts |
+| RISC-V | RISC-V unprivileged/privileged specs; matrix TG repos (`riscv/integrated-matrix-extension`, `riscv/riscv-vme`, `riscv/riscv-attached-matrix-extension`; re-verified 2026-12-12); `instructionsets.com/risc-v/` catalog | `[verified]` catalog counts |
 | POWER | IBM Power ISA (openpower); `instructionsets.com/powerisa/` catalog | `[verified]` catalog counts |
 | s390x | IBM z/Architecture Principles of Operation; IBM vector redbook | `[secondary]` (redbook) |
 | NVIDIA GPU | NVIDIA PTX ISA doc (9.5); CUDA docs; SASS = proprietary | PTX `[verified]`; SASS `[proprietary]` |

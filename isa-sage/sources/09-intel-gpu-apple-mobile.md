@@ -34,8 +34,8 @@ vISA (Intel's GPU ISA) catalog counts from `instructionsets.com/` (fetched) `[ve
 | Gather / Scatter | 3 | — |
 
 - **DPAS (Xe-HPC / Xe core matrix):** dot-product accumulate for int8/fp16/bf16; the Intel
-  counterpart to NVIDIA mma / AMD MFMA / Arm SME. Cross-link: tensorverify `notes/intel-amx.html`
-  (CPU AMX) and `notes/intel-visa.html`.
+  counterpart to NVIDIA mma / AMD MFMA / Arm SME. Cross-link: tensorverify [`notes/intel-amx.html`](../tensorverify/notes/intel-amx.html)
+  (CPU AMX) and [`notes/intel-visa.html`](../tensorverify/notes/intel-visa.html).
 - Intel discrete GPU matrix path: DPAS (Xe-HPC) + DP4A (media). Intel integrated GPU: EU/Xe
   vector ops. `[not-checked]` for exact DPAS shapes.
 
