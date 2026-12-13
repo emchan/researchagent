@@ -20,7 +20,11 @@ the ROCm GPU specifications table (12/8/4 compute units respectively) `[verified
 (<https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html>). Before official support,
 `gfx1103` parts were commonly run by overriding the reported GFX version to the discrete
 RDNA3 part `gfx1102` via `HSA_OVERRIDE_GFX_VERSION` `[secondary]`; official support is reported
-from ROCm 7.13 TP — check the current ROCm support matrix before targeting it `[check]`.
+from ROCm 7.13 TP — check the current ROCm support matrix before targeting it `[check]`. The neighbouring discrete targets follow the same naming scheme —
+`gfx1100`/`gfx1101`/`gfx1102` (RDNA3 discrete parts) and `gfx1200`/`gfx1201` (RDNA4), with
+`gfx1030` (RDNA2), `gfx908` (CDNA), and `gfx90a` (CDNA2) on the older branches `[secondary]`
+(same ROCm GPU specifications table; verify each target name against the current ROCm support
+matrix).
 
 ## 8.2 CDNA3 (MI300X) vs CDNA5 (MI450-class) — version diff table `[verified]`
 
