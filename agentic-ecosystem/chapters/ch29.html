@@ -86,9 +86,12 @@ try {
   const ctx = document.getElementById('ch29-risk-bubble');
   if (ctx && window.Chart) {
     // x = likelihood ordinal (1 low, 2 med-low, 3 medium, 4 med-high, 5 high), y = impact ordinal (1 minor .. 5 severe)
+    // Deterministic de-overlap (layout only; ordinal encoding unchanged): points sharing a
+    // (likelihood x impact) cell are offset by a seeded amount so each stays hit-testable.
+    // Offsets are stable constants (not random), so regenerations are byte-identical.
     const pts = [
-      {x:3, y:5, r:14, label:'1. Bubble burst'},
-      {x:3, y:5, r:13, label:'2. Credit crunch'},
+      {x:2.55, y:5.2, r:14, label:'1. Bubble burst'},
+      {x:3.45, y:4.8, r:13, label:'2. Credit crunch'},
       {x:4, y:3, r:11, label:'3. Local-AI demand destruction'},
       {x:3, y:4, r:12, label:'4. Efficiency shock'},
       {x:4, y:4, r:13, label:'5. Export/supply shock'},

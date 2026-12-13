@@ -54,10 +54,26 @@ repository activity + releases + commits + issues + pull requests + documentatio
 support + evaluations + integrations + adoption; don't infer capability or adoption from stars
 or marketing alone.
 
+**Per-topic source depth (required):** every topic cluster in the report (a finding theme /
+category, not each individual table row) must be followed through **at least 10 distinct
+sources** — primary sources preferred (papers, repositories, lab/vendor primaries), reputable
+secondary sources only to fill gaps, each listed with link + accessed date in the report's
+per-topic bibliography. Aggregated feeds (e.g. Rohan Paul's X posts / newsletter) count as one
+source stream each but must be mined by **specific posts/editions** (enumerate the post dates +
+URLs actually read for the topic), with claims re-verified against primary sources before being
+stated (`reported` until then). A topic resting on a single source does not satisfy depth —
+widen the net (venues, repos, labs, companies named in sibling projects) until the ≥10-source
+bar is met, or record the gap honestly. Apply the same ≥10-distinct-sources bar to **every
+task** in this project (venue trend watch, technology deep-dives, funding/founder tracking,
+follow/source integrations): each task's claims must rest on ≥10 sourced references or an
+honest shortfall + search trail — depth is per task, not per report.
+
 Known starting points, verify current paths:
 
 - **OpenAI:** `https://github.com/openai`; news/blog `https://openai.com/news/`
-- **Anthropic:** `https://github.com/anthropics`; news `https://www.anthropic.com/news`
+- **Anthropic:** `https://github.com/anthropics`; blogs — news/announcements
+  `https://www.anthropic.com/news`, research `https://www.anthropic.com/research`,
+  engineering `https://www.anthropic.com/engineering`
 - **DeepSeek:** `https://github.com/deepseek-ai`; site/research announcements `https://www.deepseek.com/`
   (no classic blog; `api-docs.deepseek.com/news/` 404s — do not cite)
 - **Qwen:** `https://github.com/QwenLM`
@@ -90,6 +106,13 @@ Known starting points, verify current paths:
   curated AI developments). Horizon-scan signal only: `reported` at best — re-verify every claim
   against primary sources before stating it; never cite the feed as sole evidence for a finding.
   (Added 2026-12-12, host-queued.)
+- **Sebastian Raschka (expert secondary):** X `https://x.com/rasbt` (@rasbt) + *Ahead of AI*
+  newsletter `https://magazine.sebastianraschka.com/` + site/blog
+  `https://sebastianraschka.com/` + GitHub `https://github.com/rasbt` (handle is `rasbt`,
+  not the empty `raschka` account) — in-depth LLM research explainers (from-scratch builds,
+  paper teardowns, architecture analyses). Mine by specific articles (dates + URLs) like the
+  Rohan Paul feed; tag `reported` until checked against the primary paper/repo he cites (his
+  own from-scratch repositories are primary code). (Added 2026-12-13, host-queued.)
 - **Odyssey (world models):** `https://odyssey.systems/`; company news + engineering blog
   (e.g. AWS ML blog, 2026-12-08, "Odyssey's path to real-time world model inference on Amazon
   EC2 P6-B200" — `https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/`):
@@ -164,6 +187,23 @@ text; record `no free full text found`, `abstract-only`, `paywall`, `unverified`
   kernel repos; compiler releases; driver / firmware releases; accelerator + memory + NIC +
   packaging + foundry announcements; cloud + custom-silicon launches; benchmark + evaluation
   releases; product + agent + workflow releases; scientific applications.
+
+**Five-year venue trend watch (required):** for each venue above, follow the **top papers of
+each of the last 5 years** — deep-track NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, and Hot Chips
+(≥5 papers per venue-year), trend-scan ICCV/ECCV, NAACL, COLM, MLSys, 3DV, and
+SIGGRAPH/SIGGRAPH Asia (≥3 papers per venue-year). "Top" = best-paper awards, orals/highlights,
+or citation leaders — state the criteria used per venue-year. For every tracked paper record:
+proceedings/OpenReview + PDF links (per REPORTING paper access), GitHub project page/repository
+(or explicit none-found), adoption/mentions in major frameworks (PyTorch/JAX/TensorFlow and
+domain libraries, with links), and Hugging Face presence (paper page, models/datasets/Spaces,
+or explicit none). Synthesize a per-venue **trend-over-time** section in the report (themes
+rising/steady/fading across the five years, GitHub/Hugging Face uptake patterns, adoption lag);
+venue-trend findings enter the findings table only where the evidence supports a trend claim.
+For each tracked paper/idea with a company or spinout behind it, also record **investment
+raised** (rounds with dates + amounts in USD, lead and named investors, total to date) and
+**founders' backgrounds** (names, roles, universities — PhD/postdoc origins at major
+universities where applicable, with sources); record explicit "no commercial spinout found"
+otherwise, and never estimate undisclosed amounts.
 
 ## What counts as a trend
 
@@ -397,7 +437,9 @@ combinations — never blank, never merely lists/cards of text). Required encodi
 ## Deliverable
 
 Write **`disruptive-research-{MODELNAME}-{DATE}.html`**, one self-contained interactive HTML
-report. Include executive summary; snapshot + scope; method + confidence; source watchlist;
+report. Include executive summary (Table 1 breaks out each high-impact finding, Impact 4–5, into its
+own row with a short description — never comma-grouped into one cell); snapshot + scope;
+method + confidence; source watchlist;
 GitHub + research-paper + conference + Hot Chips + company scan; companies + repos mentioned in
 other repos; trend clusters; **complete findings table**; **impact-vs-timeframe + industry-
 disruption interactive infographic**; sections for every required timeframe; verified + guess +
@@ -409,7 +451,8 @@ AI-generated disclaimer; what was checked + not checked; **2–3 paragraphs of p
 technology/finding** (Findings by timeframe, beyond the table row); **interactive infographic at
 the top of the report + a meaningful interactive infographic per major section**, per REPORTING
 (responsive, section-numbered, explicit N/A never blank, self-contained); academic-survey tone throughout (understandable
-explanations, linked references for details, argued impact — no market-report hype). Render +
+explanations, linked references for details, argued impact — no market-report hype); tables scroll **horizontally only** with header rows frozen on page
+scroll (never vertically scrolling inside a max-height wrapper) per REPORTING. Render +
 verify per `REPORTING`.
 
 ## Cross-project references

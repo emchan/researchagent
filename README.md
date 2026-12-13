@@ -82,8 +82,12 @@ Repeated wording should not mean repeated ownership: link to the canonical proje
 a topic is already covered.
 
 - **Figures:** adapt to page size, are numbered by section, and are listed in a single
-  registry/index view — [REPORTING.md](REPORTING.md#figures-charts-tables-and-infographics)
-  is canonical (reference implementation: the hwaccel report).
+  registry/index view. Tables scroll **horizontally only** — never vertically inside a
+  max-height wrapper — with header rows frozen via sticky positioning so they stay visible
+  as the reader scrolls down the page —
+  [REPORTING.md](REPORTING.md#figures-charts-tables-and-infographics) is canonical
+  (reference implementation: the hwaccel report); chart items carry rich mouseover payloads
+  and shared-cell bubbles are deterministically de-overlapped.
 - **Interactive diagrams:** explicit N/A with reason for untraced combinations, never blank
   (same REPORTING.md section; reference implementation: the hwaccel dispatch swimlane).
 - **Back-link every subpage — and test for it:** standalone mirrors and per-section/per-platform
@@ -91,7 +95,8 @@ a topic is already covered.
   and every generated subpage is checked for a resolving back-link before publishing (parser
   audit + `researchagent-check-html` in the dev container)
   ([REPORTING.md](REPORTING.md#output-and-document-structure) is canonical; reference
-  implementation: the hwaccel HTML mirrors).
+  implementation: the hwaccel HTML mirrors). Subproject main pages likewise back-link to the
+  root repository index (`../index.html` from subproject depth).
 - **Top-level executive summary:** the generated root page (`index.html` via `build_index.py`)
   opens with an executive summary — a clear link and one-line description per subproject, linking
   each project's published page with a relative link (`<slug>/`) rather than an absolute
@@ -120,7 +125,11 @@ a topic is already covered.
   mentioned file/path (e.g. `notes/*.html` or a sibling-project page) is a working relative link
   at the correct directory depth rather than bare code text, every subpage/mirror uses the same
   theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror
-  carries a working back-link to its main report page at its own depth. Findings are fixed or
+  carries a working back-link to its main report page at its own depth. The pass explicitly
+  checks that every subproject main page back-links to the repository root index and that fixed
+  sidebars/bars do not occlude infographic detail/help elements (Playwright hit-test at
+  narrow/wide widths with bars shown; `researchagent-check-html` fails both classes).
+  Findings are fixed or
   honestly recorded as gaps in PROGRESS.md; the producing agent does not
   grade its own work ([REPORTING.md](REPORTING.md#review-checklist) is canonical).
 

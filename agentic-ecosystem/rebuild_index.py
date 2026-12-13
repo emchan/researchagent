@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Rebuild agentic-ecosystem/index.html from the chapter sources.
+
+Pipeline (documented so regeneration never regresses the host back-link fix):
+  1. assemble.py merges book-skeleton.html + chapters/*.html -> base book HTML.
+  2. Re-apply the host back-link fix that lives ONLY in the assembled output:
+       a. inject `.backlink{margin:8px 0 12px}.backlink a{font-weight:600}` CSS
+       b. rewrite the <body> back-link to the depth-correct root link
+          (<a href="../index.html">Repository index</a>) with inline margin.
+This keeps index.html == assemble(sources) + host-fix, deterministically.
+"""
+import os, sys, subprocess
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE)
+
+# 1. assemble from sources (writes the dated rack file by default; we capture to a temp then post-process)
+tmp = os.path.join(BASE, "_regen_base.html")
+subprocess.run([sys.executable, os.path.join(BASE, "assemble.py"), tmp], check=True)
+
+with open(tmp, encoding="utf-8") as f:
+    h = f.read()
+os.remove(tmp)
+
+# 2a. inject .backlink CSS (host fix) right after the first <style> open
+css = ".backlink{margin:8px 0 12px}.backlink a{font-weight:600}"
+marker = "<style>"
+i = h.index(marker) + len(marker)
+h = h[:i] + css + h[i:]
+
+# 2b. rewrite the <body> back-link to the depth-correct root index (host fix)
+old = '<body><p class="backlink"><a href="index.html">\u2190 Back to main report</a></p>'
+new = '<body><p class="backlink" style="margin:8px 0 12px"><a href="../index.html">\u2190 Repository index</a></p>'
+assert old in h, "body back-link pattern not found — assemble output changed"
+h = h.replace(old, new, 1)
+
+out = os.path.join(BASE, "index.html")
+with open(out, "w", encoding="utf-8") as f:
+    f.write(h)
+print(f"rebuilt {out}: {len(h)} bytes")
