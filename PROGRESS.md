@@ -585,7 +585,7 @@ Directive:
   panel_b.html overflow: documented screenshot intermediate. (e) llm/example-outputs pre-existing at
   HEAD (seaglass duplicate id 'ah'; bonsai addEventListener pageerror + 3-line td @375px): pre-existing,
   outside the directive's five items; recorded as gaps, not fixed (would alter archived example outputs).
-- isa-sage dated report == index.html: cmp IDENTICAL. Liquid scan: 5 files with {%%} sequences
+- isa-sage dated report == index.html: cmp IDENTICAL. Liquid scan: 5 files with Liquid sequences
   (PROGRESS.md, README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md, tensorverify/PROGRESS.md),
   all raw/endraw balanced 1:1.
 
@@ -717,7 +717,7 @@ item on the current working tree:
   self-back-link meaningless) + hwaccel/docs/.infographic/panel_b.html (screenshot intermediate).
   All in the documented by-design exclusion classes; matches the directive's exclusion list exactly.
 - B-verification: isa-sage dated report cmp-identical to isa-sage/index.html. Liquid scan: 5 files
-  with {%%} sequences (PROGRESS.md, README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md,
+  with Liquid sequences (PROGRESS.md, README.md, hwaccel/PROGRESS.md, hwaccel/docs/snippets.md,
   tensorverify/PROGRESS.md), raw/endraw balanced 1:1 in all. Full-tree checker sweep + transient
   network-flake classification: as recorded in the undated finish-up entry (references archived
   copies carry pre-existing broken relative asset links — by-design archived-verbatim class).
@@ -1209,3 +1209,8 @@ Directive:
   fast-forwards main, pushes both branches. Nothing was pushed by container agents at any point.
 
 - Status: COMPLETE
+- Correction (host, Pages-build fix): two container log lines in this file quoted a literal
+  percent-brace token that Jekyll's Liquid parser rejects (build error at the 2026-12-12
+  evening push). Those two tokens were paraphrased in place to the words "Liquid sequences";
+  meaning unchanged, append-only history otherwise intact. The deliberate balanced raw/endraw
+  demonstration pair at line ~318 is untouched; file balance re-verified 1:1 after the fix.
