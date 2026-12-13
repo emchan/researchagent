@@ -138,14 +138,20 @@ Run this task before pushing to `main`:
 
 1. **Scan every Markdown file for Liquid syntax** (including `PROGRESS.md` notes, which are also
    rendered): `grep -rn "{%\|{{" --include="*.md" .` — every hit must be a deliberate Liquid
-   expression or wrapped in a Liquid raw block (`raw` / `endraw` tags).
+   expression or wrapped in a Liquid raw block (`raw` / `endraw` tags). Also catch malformed
+   tokens that are not valid tags at all (e.g. a literal percent-brace pair, which broke the
+   build on 2026-12-12): per-file `raw`/`endraw` counts must balance and no `{%`/`{{` may remain
+   outside a raw block. In the dev container this whole scan is one command —
+   `researchagent-check-liquid` (exit 1 on any breaker) — run it before every push to `main`.
 2. **Escape literal sequences:** wrap the smallest span that contains the literal, never leave a
    lone `{%` or `{{`; prefer whole-file wrapping for machine-generated atlases such as
-   `hwaccel/docs/snippets.md`.
+   `hwaccel/docs/snippets.md`. When quoting a scan result or error message inside Markdown,
+   paraphrase the literal token in words instead of copying it verbatim into prose.
 3. **Regenerate after any generator or source edit:** `python3 build_index.py` (root index) and,
    as applicable, `hwaccel/helpers/make_findings_html.py`, `hwaccel/helpers/make_sa_html.py`,
    `hwaccel/helpers/make_static_html.py`. Then verify every subpage still back-links to its main
-   report page at its own directory depth.
+   report page at its own directory depth. Re-run `researchagent-check-liquid` after
+   regeneration (generators and agents append to `*.md` logs too).
 4. **Check the staged set:** `git status --short` must not include junk, session dumps, symlinks,
    or `hwaccel/docs/static-analysis.html` (deliberately untracked — see `.gitignore`).
 5. **Push and watch the build:** a failed Pages build reports the file and line (for example

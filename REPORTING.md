@@ -174,6 +174,10 @@ finishing, verify:
 - [ ] Every subpage/mirror carries a working back-link to the main report page at its own
       directory depth and uses the same theme (light/dark mode, palette, typography) as the
       main report page.
+- [ ] Jekyll/Liquid build safety (root README Publishing checklist is canonical): every tracked
+      `*.md` scanned — no malformed tokens (e.g. literal percent-brace pairs), per-file
+      raw/endraw balance, no Liquid sequences outside raw blocks (dev container:
+      `researchagent-check-liquid`, exit 1 on any breaker); literals wrapped or paraphrased.
 - [ ] Rescan completeness (updater runs): every subproject and section rechecked against its
       README task/deliverables; each section verified filled-in and up to date, or explicitly
       marked not checked/gap in PROGRESS.md.
