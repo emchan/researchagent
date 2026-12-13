@@ -24,7 +24,10 @@ from ROCm 7.13 TP — check the current ROCm support matrix before targeting it 
 `gfx1100`/`gfx1101`/`gfx1102` (RDNA3 discrete parts) and `gfx1200`/`gfx1201` (RDNA4), with
 `gfx1030` (RDNA2), `gfx908` (CDNA), and `gfx90a` (CDNA2) on the older branches `[secondary]`
 (same ROCm GPU specifications table; verify each target name against the current ROCm support
-matrix).
+matrix). The next integrated step is `gfx1151` — the Radeon 8060S in Strix Halo (Ryzen AI
+Max+ class APUs): RDNA 3.5, 40 CUs `[verified]` (same ROCm GPU specifications table), up to
+2.9 GHz with shared LPDDR5x-8000 on a 256-bit interface (up to 128 GB unified memory,
+BIOS-allocated GPU carveout) `[secondary]`.
 
 ## 8.2 CDNA3 (MI300X) vs CDNA5 (MI450-class) — version diff table `[verified]`
 

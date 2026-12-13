@@ -3259,6 +3259,8 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   <https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html>, which lists gfx1103 under
   RDNA3); historically run via `HSA_OVERRIDE_GFX_VERSION` mapping to gfx1102, with official
   ROCm support reported from ROCm 7.13 TP `check` against the current support matrix.
+  `gfx1151` = RDNA 3.5 Strix Halo iGPU (Radeon 8060S; 40 CU, up to 2.9 GHz, shared
+  LPDDR5x-8000) per the same ROCm GPU specifications table.
 - **AMD GPU ISA manuals as Markdown** community conversions only as secondary references;
   prefer AMD PDFs.
 
