@@ -523,9 +523,20 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
     row.classList.add('rowhl');
     try{history.replaceState(null,'','#'+id);}catch(e){}
   }
-  function jitter(n,k){ /* deterministic spread within a category column */
-    var out=[];for(var j=0;j<n;j++){out.push((j-(n-1)/2));}return out;
-  }
+  function seededRnd(s){ var h=2166136261>>>0; s=String(s);
+    for(var i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),16777619); }
+    return function(){ h=h+0x6D2B79F5|0; var t=Math.imul(h^h>>>15,1|h);
+      t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function resolveDots(items,iters){
+    for(var it=0;it<iters;it++){ var moved=false;
+      for(var i=0;i<items.length;i++)for(var j=i+1;j<items.length;j++){
+        var a=items[i],b=items[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy),min=a.r+b.r+1.5;
+        if(d>=min)continue; moved=true;
+        if(d<1e-6){dx=(i%2?1:-1)*0.5;dy=0.5;d=Math.sqrt(dx*dx+dy*dy);}
+        var push=(min-d)/2/d; a.x-=dx*push; a.y-=dy*push; b.x+=dx*push; b.y+=dy*push;
+        a.x=Math.min(Math.max(a.x,a.bx0),a.bx1); a.y=Math.min(Math.max(a.y,a.by0),a.by1);
+        b.x=Math.min(Math.max(b.x,b.bx0),b.bx1); b.y=Math.min(Math.max(b.y,b.by0),b.by1);
+      } if(!moved)break; } }
   function renderTF(){
     var W=980,H=420,padL=54,padR=16,padT=16,padB=64;
     var cw=(W-padL-padR)/7;
@@ -549,23 +560,33 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
     });
     parts.push('<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--ink)" stroke-width="1.5"/>');
     parts.push('<text x="'+(padL-40)+'" y="'+(H/2)+'" font-size="12" fill="var(--ink)" transform="rotate(-90 '+(padL-40)+' '+(H/2)+')" text-anchor="middle">'+(mode==='impact'?'Likely impact (1–5)':'Industry disruption (1–5; 0 = not assessable)')+'</text>');
-    /* dots: group by category for jitter */
-    var byCat={};DATA.forEach(function(d){(byCat[d.tf]=byCat[d.tf]||[]).push(d);});
+    /* dots: seeded jiggle + collision resolution within (timeframe x value) cells */
+    var plotH=H-padT-padB;
+    var items=[];
     DATA.forEach(function(d){
-      var group=byCat[d.tf];
-      var pos=group.indexOf(d);
-      var n=group.length;
-      var spread=n>1?(pos-(n-1)/2)*Math.min(26,(cw-30)/n):0;
-      var cx=padL+cw*d.tf+cw/2+spread;
       var val=mode==='impact'?d.i:d.d;
-      var y;
-      if(mode==='impact'){y=padT+(H-padT-padB)*(1-(Math.max(val,1)-1)/4);}
-      else{y=padT+(H-padT-padB)*(1-val/5);}
-      if(val===0){y=H-padB-6;}
       var other=mode==='impact'?d.d:d.i;
       var r=4+other*1.6;
+      var yBase;
+      if(mode==='impact'){yBase=padT+plotH*(1-(Math.max(val,1)-1)/4);}
+      else{yBase=padT+plotH*(1-val/5);}
+      if(val===0)yBase=H-padB-6;
+      var rowHalf=mode==='impact'?plotH/4/2*0.8:plotH/5/2*0.8;
+      var rnd=seededRnd(d.id);
+      var bx0=padL+cw*d.tf+r+2, bx1=padL+cw*(d.tf+1)-r-2;
+      if(bx1<bx0){var mx=(bx0+bx1)/2;bx0=mx;bx1=mx;}
+      var by0=val===0?yBase:Math.max(padT+r+1,yBase-rowHalf);
+      var by1=val===0?yBase:Math.min(padT+plotH-r-1,yBase+rowHalf);
+      items.push({d:d,r:r,bx0:bx0,bx1:bx1,by0:by0,by1:by1,cell:d.tf+'|'+val,
+        x:(bx0+bx1)/2+(rnd()-0.5)*Math.max(0,bx1-bx0),
+        y:val===0?yBase:yBase+(rnd()-0.5)*Math.max(0,by1-by0)});
+    });
+    var cells={};items.forEach(function(it){(cells[it.cell]=cells[it.cell]||[]).push(it);});
+    Object.keys(cells).forEach(function(k){resolveDots(cells[k],60);});
+    items.forEach(function(it){
+      var d=it.d;
       var color=CONF_COLOR[d.c]||'var(--muted)';
-      parts.push('<circle class="dot" tabindex="0" role="button" data-id="'+d.id+'" cx="'+cx+'" cy="'+y+'" r="'+r+'" fill="'+color+'" fill-opacity="0.75" stroke="var(--panel)" stroke-width="1"><title>'+d.id+' · '+d.t+' · '+TF[d.tf]+' · impact '+(d.i||'n/a')+' · disruption '+(d.d||'n/a')+' · '+d.c+'</title></circle>');
+      parts.push('<circle class="dot" tabindex="0" role="button" data-id="'+d.id+'" cx="'+it.x+'" cy="'+it.y+'" r="'+it.r+'" fill="'+color+'" fill-opacity="0.75" stroke="var(--panel)" stroke-width="1"><title>'+d.id+' · '+d.t+' · '+TF[d.tf]+' · impact '+(d.i||'n/a')+' · disruption '+(d.d||'n/a')+' · '+d.c+'</title></circle>');
     });
     svgTF.innerHTML=parts.join('');
     bindDots(svgTF);
@@ -586,18 +607,26 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
     }
     parts.push('<text x="'+(padL-40)+'" y="'+(H/2)+'" font-size="12" fill="var(--ink)" transform="rotate(-90 '+(padL-40)+' '+(H/2)+')" text-anchor="middle">Likely impact (1–5)</text>');
     parts.push('<text x="'+((padL+W-padR)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--ink)">Industry disruption (1–5)</text>');
-    /* jitter overlapping points deterministically */
-    var seen={};
+    /* seeded jiggle + collision resolution within (impact x disruption) cells */
+    var plotH=H-padT-padB, plotW=W-padL-padR;
+    var items=[];
     DATA.forEach(function(d){
       if(!d.i&&!d.d)return;
-      var key=d.i+'-'+d.d;
-      seen[key]=(seen[key]||0);
-      var off=seen[key]*7;seen[key]++;
-      var x=padL+(W-padL-padR)*((d.i||1)-1)/4+((seen[key]%2)?off:-off)*0.4;
-      var y=padT+(H-padT-padB)*(1-((d.d||1)-1)/4);
-      x=Math.max(padL+6,Math.min(W-padR-6,x));
-      var color=CONF_COLOR[d.c]||'var(--muted)';
-      parts.push('<circle class="dot" tabindex="0" role="button" data-id="'+d.id+'" cx="'+x+'" cy="'+y+'" r="7" fill="'+color+'" fill-opacity="0.7" stroke="var(--panel)"><title>'+d.id+' · '+d.t+'</title></circle>');
+      var r=7, rnd=seededRnd(d.id);
+      var xBase=padL+plotW*((d.i||1)-1)/4, yBase=padT+plotH*(1-((d.d||1)-1)/4);
+      var cellW=plotW/4, cellH=plotH/4;
+      var bx0=Math.max(padL+r+1,xBase-cellW/2+r+1), bx1=Math.min(W-padR-r-1,xBase+cellW/2-r-1);
+      var by0=Math.max(padT+r+1,yBase-cellH/2*0.8), by1=Math.min(padT+plotH-r-1,yBase+cellH/2*0.8);
+      if(bx1<bx0){var mx=(bx0+bx1)/2;bx0=mx;bx1=mx;}
+      if(by1<by0){var my=(by0+by1)/2;by0=my;by1=my;}
+      items.push({d:d,r:r,bx0:bx0,bx1:bx1,by0:by0,by1:by1,cell:(d.i||1)+'-'+(d.d||1),
+        x:(bx0+bx1)/2+(rnd()-0.5)*Math.max(0,bx1-bx0), y:(by0+by1)/2+(rnd()-0.5)*Math.max(0,by1-by0)});
+    });
+    var cells={};items.forEach(function(it){(cells[it.cell]=cells[it.cell]||[]).push(it);});
+    Object.keys(cells).forEach(function(k){resolveDots(cells[k],60);});
+    items.forEach(function(it){
+      var d=it.d; var color=CONF_COLOR[d.c]||'var(--muted)';
+      parts.push('<circle class="dot" tabindex="0" role="button" data-id="'+d.id+'" cx="'+it.x+'" cy="'+it.y+'" r="7" fill="'+color+'" fill-opacity="0.7" stroke="var(--panel)"><title>'+d.id+' · '+d.t+'</title></circle>');
     });
     svgID.innerHTML=parts.join('');
     bindDots(svgID);

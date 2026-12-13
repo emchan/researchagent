@@ -201,7 +201,9 @@ finishing, verify:
       challenged, presentation confirmed tidy/camera-ready at narrow and wide viewports,
       table cells wrapping more than 2 lines checked (widen columns where possible, otherwise
       horizontally-scrollable table with header rows frozen on page scroll — never vertically
-      scrolling inside a max-height wrapper), every `[not-checked]`/gap cell verified
+      scrolling inside a max-height wrapper), every bubble/scatter chart enumerated by
+      circle/point geometry (all SVG/canvas plots, not only hero figures) and de-overlapped,
+      every `[not-checked]`/gap cell verified
       intentional (unresolvable here, resolution path recorded — not a leftover placeholder),
       every mentioned file/path (e.g. `notes/*.html`, sibling pages) verified as a working
       relative link at the correct depth, every subpage/mirror verified on the main report
