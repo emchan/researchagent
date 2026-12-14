@@ -519,8 +519,9 @@ def layout_tabs_to_sidebar(extra=""):
         "white-space:normal;margin:0 0 4px}"
         'html[data-layout="sidebar"] main{margin-left:248px}'
         'html[data-layout="sidebar"] header,html[data-layout="sidebar"] footer,'
-        'html[data-layout="sidebar"] #findbar,html[data-layout="sidebar"] .backlink'
-        "{margin-left:248px}"
+        'html[data-layout="sidebar"] #findbar,html[data-layout="sidebar"] .backlink,'
+        'html[data-layout="sidebar"] .ra-controls'
+        "{margin-left:248px !important}"
         'html[data-layout="sidebar"] nav#tabs a{display:block;margin:0 0 4px}'
         '}' + extra)
 
