@@ -29,8 +29,11 @@ import html
 import os
 import re
 import shutil
+import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # isa-sage/
+sys.path.insert(0, os.path.dirname(BASE))
+import reader_controls as rc  # noqa: E402  (shared reader theme/layout controls)
 SOURCES = os.path.join(BASE, "sources")
 MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
 MODELNAME = os.environ.get("REPORT_MODELNAME", "qwen4-35B-A3B")
@@ -66,44 +69,43 @@ EVIDENCE_TAGS = {
 }
 
 CSS = """
-:root{--bg:#f6f8fa;--fg:#0f172a;--mut:#475569;--line:#dbe3ec;--blue:#1f3b5c;--green:#2d6a4f;
---bad:#b3261e;--amber:#8a6d00;--panel2:#eef3f8}
+:root{__ROOTVARS__}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;
 font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
 a{color:var(--blue)}
-header{background:linear-gradient(120deg,#1f3b5c,#2d6a4f);color:#fff;padding:18px 24px}
+header{background:linear-gradient(120deg,var(--brand1),var(--brand2));color:var(--headink);padding:18px 24px}
 header h1{margin:0;font-size:24px}
 header p{margin:4px 0 0;opacity:.92}
 header .meta{font-size:12.5px}
 header nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-header nav a{display:inline-block;background:#ffffff22;color:#fff;border:1px solid #ffffff55;
+header nav a{display:inline-block;background:var(--navchip);color:var(--headink);border:1px solid var(--navchip-border);
 border-radius:8px;padding:.3em .7em;font-weight:600;text-decoration:none;font-size:12.5px}
-header nav a:hover{background:#ffffff3a}
-nav#tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:#e8eef5;
+header nav a:hover{background:var(--navchip-hover)}
+nav#tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:var(--navbg);
 border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-nav#tabs button{font:inherit;cursor:pointer;border:1px solid #b9c6d4;background:#fff;color:var(--fg);
+nav#tabs button{font:inherit;cursor:pointer;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);
 padding:5px 10px;border-radius:6px;font-size:12.5px;font-weight:600}
-nav#tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+nav#tabs button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
 #findbar{padding:10px 24px 0;position:relative;max-width:1240px;margin:0 auto}
 #find{display:flex;gap:10px;flex-wrap:wrap;position:relative}
 #find input{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;
-background:#fff;color:var(--fg);font-size:14px}
+background:var(--panel);color:var(--fg);font-size:14px}
 #sectionq{flex:1 1 320px;max-width:680px}
-#sectionq:focus{outline:2px solid #9cc2e8;outline-offset:1px}
+#sectionq:focus{outline:2px solid var(--focusring);outline-offset:1px}
 #rowfilter{flex:0 1 320px}
 #sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;
-list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px;
+list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;
 box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
 #sectionhits[hidden]{display:none}
 #sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;
 border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left;font:inherit;cursor:pointer}
-#sectionhits button:hover,#sectionhits button.on{background:#eaf3fb}
+#sectionhits button:hover,#sectionhits button.on{background:var(--hitbg)}
 #sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 #sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
 #rowcount{color:var(--mut);font-size:12.5px;align-self:center}
 main{padding:14px 24px 60px;max-width:1240px;margin:0 auto}
-section.panel{display:none;background:#fff;padding:18px 24px;border:1px solid var(--line);
+section.panel{display:none;background:var(--panel);padding:18px 24px;border:1px solid var(--line);
 border-radius:8px;margin:0 0 18px}
 section.panel.on{display:block}
 h1,h2,h3,h4{color:var(--blue);scroll-margin-top:64px}
@@ -112,24 +114,24 @@ h2{border-bottom:2px solid var(--line);padding-bottom:.25em;margin-top:1.4em}
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.55}
 .perma:hover,.perma:focus{color:var(--blue);opacity:1}
 .doc{overflow-wrap:anywhere}
-.doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code{background:var(--codebg);padding:1px 4px;border-radius:3px}
 .doc code,.doc a{overflow-wrap:anywhere}
-.doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);
+.doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);
 border-radius:6px;overflow:auto;line-height:1.5;overflow-wrap:normal}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit;overflow-wrap:normal}
-.doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
-.doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
-.doc pre .tok-reg{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
+.doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
+.doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
+.doc pre .tok-reg{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
 .doc blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--green);
-background:#f2f8f5;color:#1e293b;border-radius:0 6px 6px 0}
+background:var(--callout-bg);color:var(--soft);border-radius:0 6px 6px 0}
 .doc blockquote p{margin:0}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
 th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 thead th{background:var(--panel2);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none}
-thead th:hover{background:#dde8f3}
+thead th:hover{background:var(--theadhover)}
 thead th .arrow{color:var(--mut);font-size:10px}
-tbody tr:nth-child(even){background:#fbfdff}
-tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
 .tablewrap>table{margin:0}
 /* Wide tables (per-column min-widths sum past the container): scrollable with a
@@ -137,23 +139,23 @@ tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
    actually floats; .freeze-first pins column 1 (sticky left, solid backgrounds
    matching row state) so row labels stay visible while scrolling horizontally. */
 .tablewrap.scrollmax{overflow-x:auto}
-.tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:#fff;z-index:1}
-.tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:#fbfdff}
-.tablewrap.freeze-first tbody tr:hover td:first-child{background:#fff3c4}
+.tablewrap.freeze-first tbody td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.tablewrap.freeze-first tbody tr:nth-child(even) td:first-child{background:var(--zebra)}
+.tablewrap.freeze-first tbody tr:hover td:first-child{background:var(--rowhover)}
 .tablewrap.freeze-first thead th:first-child{position:sticky;top:0;left:0;z-index:3}
 .tablewrap.freeze-first thead th{box-shadow:0 1px 0 var(--line)}
 .tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line)}
 .figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .figcap-top{display:block;text-align:left;font-size:12px;color:var(--mut);margin:10px 0 0}
 .ev{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:.1em .55em;
-color:#fff;white-space:nowrap}
-.ev-verified{background:var(--green)}.ev-secondary{background:#1d4ed8}
+color:var(--onaccent);white-space:nowrap}
+.ev-verified{background:var(--green)}.ev-secondary{background:var(--ev-sec)}
 .ev-notchecked{background:var(--amber)}.ev-proprietary{background:var(--bad)}
-.ev-nosource{background:var(--mut)}.ev-notratified{background:#7a5ea8}
+.ev-nosource{background:var(--mut)}.ev-notratified{background:var(--tag-purple)}
 .ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;
-border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;
-color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
-.ai-float b{color:#9a3412}
+border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);
+color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.ai-float b{color:var(--aif-b)}
 footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line);
 max-width:1240px;margin:0 auto}
 .backlink{margin:0 0 12px}.backlink a{font-weight:600}
@@ -161,10 +163,10 @@ max-width:1240px;margin:0 auto}
 header{padding:14px 12px}#findbar{padding:8px 10px 0}
 /* At phone widths every table is wider than the viewport: freeze column 1 on
    all of them so row labels stay visible while the table scrolls sideways. */
-.tablewrap tbody td:first-child{position:sticky;left:0;background:#fff;z-index:1;
+.tablewrap tbody td:first-child{position:sticky;left:0;background:var(--panel);z-index:1;
 box-shadow:inset -1px 0 0 var(--line)}
-.tablewrap tbody tr:nth-child(even) td:first-child{background:#fbfdff}
-.tablewrap tbody tr:hover td:first-child{background:#fff3c4}
+.tablewrap tbody tr:nth-child(even) td:first-child{background:var(--zebra)}
+.tablewrap tbody tr:hover td:first-child{background:var(--rowhover)}
 .tablewrap thead th:first-child{position:sticky;top:0;left:0;z-index:3}}
 """
 
@@ -654,6 +656,7 @@ TPL = """<!doctype html>
 <p class=meta>Generated by <b>__MODEL__</b> (model) · __DATE__ · __NCH__ source chapters
 (<code>isa-sage/sources/</code>) · evidence tags: __TAGS__ · fully self-contained HTML —
 no external JS, CSS, fonts or images</p>
+<p><strong>Foundation:</strong> new to instruction execution? Start with the <a href="../academy/">Academy</a> Ch. 1 (CPUs) and Ch. 2 (GPUs) first.</p>
 <nav>
 <a href="../index.html" title="Back to the repository index">← Repository index</a>
 <a href="#ch02" title="Master ISA component table">Master table</a>
@@ -713,7 +716,11 @@ def main():
         f'<section class="panel{" on" if i == 0 else ""}" id="{pid}">{body}</section>'
         for i, (pid, label, body) in enumerate(panels))
     tags_line = " · ".join(f"{tag_counts[t]} {t}" for t in EVIDENCE_TAGS)
-    page = (TPL.replace("__CSS__", CSS).replace("__JS__", JS)
+    # Reader theme variables (shared reader_controls): light values are this
+    # page's committed palette verbatim; dark values derived from the repo
+    # reference dark set with the page's accent hues adapted.
+    _light = rc.isa_light()
+    page = (TPL.replace("__CSS__", CSS.replace("__ROOTVARS__", rc._v(_light))).replace("__JS__", JS)
             .replace("__MODEL__", html.escape(MODEL))
             .replace("__DATE__", html.escape(DATE))
             .replace("__NCH__", str(len(panels)))
@@ -722,6 +729,12 @@ def main():
             .replace("__PANELS__", panels_html))
     page = add_heading_permalinks(page)
     page = caption_artifacts(page)
+    # Reader theme + layout switcher (shared reader_controls): this page is
+    # tab-native (nav#tabs) -> default layout stays tabs; sidebar mode renders
+    # the tab list as a vertical sidebar column. Light/Dark/Auto via ra-theme.
+    page = rc.inject(page, "hw", _light, rc.isa_dark(),
+                     default_layout="tabs",
+                     layout_css=rc.layout_tabs_to_sidebar())
 
     out_name = f"isa-sage-{MODELNAME}-{DATE}.html"
     out_path = os.path.join(BASE, out_name)

@@ -1,0 +1,21 @@
+# Academy — progress log
+
+## 2026-12-13 — created (extracted from hwaccel)
+
+- User direction: pull the Kernel Academy out of `hwaccel` and make it a separate
+  crosscutting subproject covering GPU/CPU/LLM/AI basics at high-school to
+  college-freshman level, as the foundation for the rest of `researchagent`; make it
+  the **first** section; all subprojects refer to it and build on it; Feynman-style
+  simple explanations as the crown-jewel explanation layer. Quantum computing added
+  as its own chapter (AI/crypto/applications relations, big players by modality).
+- Moved from hwaccel: `docs/academy.md` → `sources/98-kernel-academy.md`,
+  `docs/academy/*.svg` (24 figures) → `assets/`, `helpers/make_academy.py` →
+  `helpers/make_kernel_academy.py` (paths adapted: reads hwaccel kernels master
+  table, emits `sources/98-*.md` + `assets/`).
+- New basics chapters (hand-written, Feynman-style): 01 computers/CPUs,
+  02 parallelism/GPUs, 03 numbers/linear algebra, 04 AI/ML, 05 LLMs,
+  06 kernels/systems, 07 quantum computing.
+- New generator `helpers/make_academy_html.py` (sidebar layout, shared reader
+  theme/layout switchers, section-numbered figures/tables); README charter.
+- hwaccel: Academy tab removed from the findings generator (link to `../academy/`),
+  task 12 rewritten as the moved-academy cross-reference, static page link updated.

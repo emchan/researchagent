@@ -26,6 +26,13 @@ class Project:
 
 PROJECTS = [
     Project(
+        slug="academy",
+        name="academy",
+        published_url=f"{PUBLISHED_ROOT}/academy/",
+        local_url="academy/README.md",
+        source_url="academy/README.md",
+    ),
+    Project(
         slug="applications",
         name="applications",
         published_url=f"{PUBLISHED_ROOT}/applications/",
@@ -91,6 +98,7 @@ PROJECT_SLUGS = [project.slug for project in PROJECTS]
 # One-line descriptions for the executive summary (keep in sync with the Focus column of the
 # root README Projects table; the generator emits them, never hand-edit index.html).
 ONELINE = {
+    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it.",
     "applications": "Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.",
     "disruptive": "Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.",
     "llm": "Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.",
@@ -561,6 +569,10 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str) 
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import reader_controls as rc
+
     rendered_projects: list[str] = []
     for project in PROJECTS:
         readme_path = ROOT / project.slug / "README.md"
@@ -586,6 +598,23 @@ def main() -> None:
     generated_date = os.environ.get("REPORT_DATE") or date.today().isoformat()
     model = os.environ.get("REPORT_MODEL") or os.environ.get("MODELNAME") or "model not recorded"
     output = render("\n".join(rendered_projects), exec_html, model, generated_date)
+    # Reader theme switcher (Light/Dark/Auto, shared ra-theme key). Layout toggle
+    # omitted: the root index is a single scrolling page with no tab/sidebar
+    # structure to switch (disposition recorded in PROGRESS.md). Light values are
+    # this page's committed palette verbatim; dark values are the page's existing
+    # prefers-color-scheme dark set (repo reference dark palette).
+    light_root = {
+        "--bg": "#f6f8fc", "--panel": "#ffffff", "--ink": "#17203a",
+        "--muted": "#4a5a7a", "--accent": "#0b63d6", "--line": "#d6deef",
+        "--warn": "#fff4cc",
+    }
+    dark_root = {
+        "--bg": "#0f1420", "--panel": "#171e2e", "--ink": "#e8ecf5",
+        "--muted": "#9fb0cc", "--accent": "#5aa9ff", "--line": "#2a3550",
+        "--warn": "#2c2412",
+    }
+    output = rc.inject(output, "root", light_root, dark_root,
+                       default_layout=None, controls_anchor="<header")
     output = "\n".join(line.rstrip() for line in output.splitlines()) + "\n"
     (ROOT / "index.html").write_text(output, encoding="utf-8")
 

@@ -22,6 +22,7 @@ mapping itself lives in the Cross-project map below.
 
 | Project | Focus | Boundaries and cross-references |
 | :--- | :--- | :--- |
+| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track; the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isa-sage](isa-sage/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
 | **[applications](https://emchan.github.io/researchagent/applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[disruptive](https://emchan.github.io/researchagent/disruptive/)** | Horizon scanning for upcoming trends across frontier-lab GitHub, research papers, Hot Chips, company news, and repo-mentioned vendors; groups findings by timeframe; scores likely impact + industry disruption + confidence; interactive impact-vs-timeframe + disruption chart. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [applications](applications/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[llm](https://emchan.github.io/researchagent/llm/)** | Popular LLM architectures and trends: model mechanisms, evolution, timelines, benchmarks, evolution diagrams, and research directions. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
@@ -97,7 +98,13 @@ a topic is already covered.
   ([REPORTING.md](REPORTING.md#output-and-document-structure) is canonical; reference
   implementation: the hwaccel HTML mirrors). Subproject main pages likewise back-link to the
   root repository index (`../index.html` from subproject depth).
-- **Top-level executive summary:** the generated root page (`index.html` via `build_index.py`)
+- **Academy foundation (first):** [`academy`](academy/README.md) is the crosscutting
+  prerequisite subproject — it comes first in the project table and the generated
+  index, and every subproject README/report header links to the Academy chapters its
+  readers should start with. New subprojects must add an Academy-foundation pointer;
+  terminology changes must keep the pointer current
+  ([academy/README.md](academy/README.md) is canonical).
+- **Top-level executive summary: the generated root page (`index.html` via `build_index.py`)
   opens with an executive summary — a clear link and one-line description per subproject, linking
   each project's published page with a relative link (`<slug>/`) rather than an absolute
   Pages/GitHub URL or a checked-in output copy ([REPORTING.md](REPORTING.md#repository-level-index)

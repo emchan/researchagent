@@ -23,6 +23,7 @@ import keyword
 import os
 import re
 import sqlite3
+import sys
 import tokenize
 from pathlib import Path
 
@@ -30,6 +31,9 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(BASE, "docs")
 OUT = os.path.join(BASE, "index.html")
 DB = os.path.join(BASE, "findings.db")
+
+sys.path.insert(0, os.path.dirname(BASE))
+import reader_controls as rc  # noqa: E402  (shared reader theme/layout controls)
 
 
 def load_findings():
@@ -628,25 +632,25 @@ compute framework, then the device driver and finally the AI accelerator. Hover 
 DISPATCH_SWIMLANE = """
 <div class="dsw" id="dsw">
 <style>
-.dsw{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;overflow:hidden}
+.dsw{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;overflow:hidden}
 .dsw h2{margin:2px 0 6px;color:var(--blue)}
 .dsw-sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 .dsw-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .dsw-ctl .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
-.dsw-ctl button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid #b9c6d4;background:#fff;color:var(--fg);cursor:pointer}
-.dsw-ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.dsw-scroll{display:flex;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fbfdff}
+.dsw-ctl button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);cursor:pointer}
+.dsw-ctl button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
+.dsw-scroll{display:flex;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--zebra)}
 /* The swimlane SVG renders at its natural size (legible 11px labels); the scroll box pans
    horizontally and an HTML lane-label column stays pinned to the left edge. */
 .dsw svg{display:block;width:auto;height:auto;max-width:none}
 .dsw-scroll>svg{flex:0 0 auto}
-.dsw-lanes{position:sticky;left:0;z-index:2;flex:0 0 auto;background:#fff;border-right:1px solid var(--line)}
-.dsw-lane{height:62px;display:flex;align-items:center;font-size:11.5px;font-weight:700;color:#1f3b5c;padding:0 10px;box-sizing:border-box}
+.dsw-lanes{position:sticky;left:0;z-index:2;flex:0 0 auto;background:var(--panel);border-right:1px solid var(--line)}
+.dsw-lane{height:62px;display:flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--blue);padding:0 10px;box-sizing:border-box}
 .dsw-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px}
 .dsw-legend .chip{display:inline-flex;align-items:center;gap:5px}
 .dsw-legend .sw{width:11px;height:11px;border-radius:3px;border:2px solid}
-.dsw-tip{position:fixed;z-index:99;max-width:460px;background:#0f172a;color:#fff;padding:9px 11px;border-radius:7px;font-size:12px;line-height:1.4;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
-.dsw-tip b{color:#9ecbff}
+.dsw-tip{position:fixed;z-index:99;max-width:460px;background:var(--tipbg);color:var(--tipink);padding:9px 11px;border-radius:7px;font-size:12px;line-height:1.4;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+.dsw-tip b{color:var(--tipaccent)}
 </style>
 <h2 data-sec="0">Dispatch swimlane — framework → library → runtime → submission → proxy/transport → driver → hardware → NIC/fabric → completion → interrupt → wake-up</h2>
 <p class="dsw-sub">One row per layer; arrows follow one operator dispatch. Toggle the operation and the
@@ -733,9 +737,9 @@ in this environment and are left open rather than filled in.</p>
  };
  var OPS=[["gemm","GEMM / matmul"],["attn","Attention"],["conv","Convolution"],["elem","Elementwise / norm"],["allreduce","All-reduce (collective)"]];
  var BES=[["cuda","CUDA"],["rocm","ROCm"],["lz","Level Zero"],["nccl","NCCL"],["rccl","RCCL"]];
- var STY={source:["#2d6a4f","#eef7f1","source-backed"],binary:["#b3261e","#fdeeec","binary only"],
-          closed:["#6d28d9","#f3eefd","closed firmware"],inferred:["#b45309","#fdf3e3","inferred"],
-          unchecked:["#64748b","#f1f5f9","not checked"]};
+ var STY={source:["var(--ev-source-ink)","var(--ev-source-bg)","source-backed"],binary:["var(--ev-binary-ink)","var(--ev-binary-bg)","binary only"],
+          closed:["var(--ev-closed-ink)","var(--ev-closed-bg)","closed firmware"],inferred:["var(--ev-inferred-ink)","var(--ev-inferred-bg)","inferred"],
+          unchecked:["var(--ev-unchecked-ink)","var(--ev-unchecked-bg)","not checked"]};
  var curOp="gemm",curBe="cuda";
  var box=document.getElementById('dsw-box'),tip=document.getElementById('dsw-tip');
  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -746,17 +750,17 @@ in this environment and are left open rather than filled in.</p>
    var chain=CHAINS[curOp+"|"+curBe]||[];
    var NW=178,NH=52,RH=62,CW=NW+26,PAD=16,top=34;
    var lanesHtml='<div class="dsw-lanes" style="padding-top:20px">'+LANES.map(function(n,i){
-     return '<div class="dsw-lane" style="background:'+(i%2?"#f6f8fa":"#fff")+'">'+esc(n)+'</div>';}).join('')+'</div>';
+     return '<div class="dsw-lane" style="background:'+(i%2?"var(--lane1)":"var(--lane2)")+'">'+esc(n)+'</div>';}).join('')+'</div>';
    if(!chain.length){
      var naMsg=(curBe==="nccl"||curBe==="rccl")
        ? "N/A — "+curBe.toUpperCase()+" is a collective communication library; select the All-reduce operation"
        : "N/A — no traced dispatch chain for this operation × backend";
      var pw=720,ph=top+LANES.length*RH+10;
      var psvg='<svg width="'+pw+'" height="'+ph+'" viewBox="0 0 '+pw+' '+ph+'" role="img" aria-label="N/A">'
-       +'<rect x="0" y="0" width="'+pw+'" height="'+ph+'" fill="#f8fafc"/>'
-       +LANES.map(function(n,i){return '<rect x="0" y="'+(top+i*RH-14)+'" width="'+pw+'" height="'+RH+'" fill="'+(i%2?"#f6f8fa":"#f8fafc")+'"/>';}).join('')
-       +'<text x="'+(pw/2)+'" y="'+(ph/2-8)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#64748b">N/A</text>'
-       +'<text x="'+(pw/2)+'" y="'+(ph/2+22)+'" text-anchor="middle" font-size="13" fill="#475569">'+esc(naMsg)+'</text></svg>';
+       +'<rect x="0" y="0" width="'+pw+'" height="'+ph+'" style="fill:var(--na-bg)"/>'
+       +LANES.map(function(n,i){return '<rect x="0" y="'+(top+i*RH-14)+'" width="'+pw+'" height="'+RH+'" style="fill:'+((i%2)?"var(--lane1)":"var(--na-bg)")+'"/>';}).join('')
+       +'<text x="'+(pw/2)+'" y="'+(ph/2-8)+'" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--ev-unchecked-ink)">N/A</text>'
+       +'<text x="'+(pw/2)+'" y="'+(ph/2+22)+'" text-anchor="middle" font-size="13" style="fill:var(--mut)">'+esc(naMsg)+'</text></svg>';
      box.innerHTML=lanesHtml+psvg;
      return;
    }
@@ -764,8 +768,8 @@ in this environment and are left open rather than filled in.</p>
    var svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Dispatch swimlane">';
    svg+='<defs><marker id="dsw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>';
    LANES.forEach(function(name,i){var y=top+i*RH;
-     svg+='<rect x="0" y="'+(y-14)+'" width="'+W+'" height="'+RH+'" fill="'+(i%2?"#f6f8fa":"#fff")+'"/>';
-     svg+='<line x1="0" y1="'+(y-14)+'" x2="'+W+'" y2="'+(y-14)+'" stroke="#e3e9f0"/>';});
+     svg+='<rect x="0" y="'+(y-14)+'" width="'+W+'" height="'+RH+'" style="fill:'+((i%2)?"var(--lane1)":"var(--lane2)")+'"/>';
+     svg+='<line x1="0" y1="'+(y-14)+'" x2="'+W+'" y2="'+(y-14)+'" style="stroke:var(--svgline)"/>';});
    var pts=[];
    chain.forEach(function(id,i){var st=S[id];if(!st)return;
      var lane=st[0],x=PAD+i*CW,y=top+lane*RH-14+5;
@@ -774,13 +778,13 @@ in this environment and are left open rather than filled in.</p>
      var lines=wrap(st[1],30);
      svg+='<g class="dsw-node" data-id="'+esc(id)+'" data-sec="'+esc(st[5])+'" style="cursor:pointer">';
      svg+='<rect x="'+x+'" y="'+y+'" width="'+NW+'" height="'+NH+'" rx="8" fill="'+col[1]+'" stroke="'+col[0]+'" stroke-width="2"/>';
-     lines.forEach(function(ln,j){svg+='<text x="'+(x+9)+'" y="'+(y+17+j*13)+'" font-size="11" font-weight="600" fill="#0f172a">'+esc(ln)+'</text>'});
+     lines.forEach(function(ln,j){svg+='<text x="'+(x+9)+'" y="'+(y+17+j*13)+'" font-size="11" font-weight="600" style="fill:var(--fg)">'+esc(ln)+'</text>'});
      svg+='<text x="'+(x+9)+'" y="'+(y+NH-7)+'" font-size="9.5" fill="'+col[0]+'">'+esc(st[3])+'</text>';
      svg+='</g>';});
    for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];
      var x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2;
      var mx=(x1+x2)/2;
-     svg+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#dsw-arrow)"/>';}
+     svg+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" fill="none" style="stroke:var(--ink2)" stroke-width="2" marker-end="url(#dsw-arrow)"/>';}
    svg+='</svg>';
    box.innerHTML=lanesHtml+svg;
    box.querySelectorAll('.dsw-node').forEach(function(g){
@@ -795,7 +799,7 @@ in this environment and are left open rather than filled in.</p>
    var hs=panel.querySelectorAll('h2,h3,h4');
    for(var i=0;i<hs.length;i++){var t=hs[i].textContent.replace(/\\s*#\\s*$/,'').trim();
      if(t.indexOf(sec)===0){hs[i].scrollIntoView({block:'start',behavior:'smooth'});
-       hs[i].style.transition='background .3s';hs[i].style.background='#fff3c4';
+       hs[i].style.transition='background .3s';hs[i].style.background='var(--rowhover)';
        setTimeout(function(){hs[i].style.background=''},1600);return;}}
  }
  function mkBtns(host,items,cur,fn){items.forEach(function(it){var b=document.createElement('button');
@@ -1306,12 +1310,11 @@ def main():
             ("collectives", "Collectives", "docs/collectives.md"),
             ("drivers", "Drivers", "docs/drivers.md"),
             ("dispatch", "Dispatch path", "docs/dispatch.md"),
-            ("academy", "Academy", "docs/academy.md"),
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
             ("snippets", "Snippets", "docs/snippets.md")]
-    tab_ids = {"summary", "academy", "findings", "infographic", "kernels", "collectives", "drivers",
+    tab_ids = {"summary", "findings", "infographic", "kernels", "collectives", "drivers",
                "dispatch", "authors", "dependencies", "callgraph", "snippets"}
     heading_ids = set(tab_ids)
     panels = []
@@ -1364,59 +1367,59 @@ def main():
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Non-CUDA Hardware Optimization — Interactive Findings</title>
 <style>
-:root{--bg:#f6f8fa;--fg:#0f172a;--mut:#475569;--line:#dbe3ec;--blue:#1f3b5c;--green:#2d6a4f}
+:root{__ROOTVARS__}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
-header{background:linear-gradient(120deg,#1f3b5c,#2d6a4f);color:#fff;padding:18px 24px}
+header{background:linear-gradient(120deg,var(--brand1),var(--brand2));color:var(--headink);padding:18px 24px}
 header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:#e8eef5;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:var(--panel2);border-bottom:1px solid var(--line)}
 #findbar{padding:10px 24px 0;position:relative}
 #find{max-width:680px;position:relative}
-#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg);font-size:14px}
-#sectionq:focus{outline:2px solid #9cc2e8;outline-offset:1px}
-#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid var(--focusring);outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
 #sectionhits[hidden]{display:none}
 #sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
-#sectionhits button:hover,#sectionhits button.on{background:#eaf3fb}
+#sectionhits button:hover,#sectionhits button.on{background:var(--hitbg)}
 #sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 #sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
-button{font:inherit;cursor:pointer;border:1px solid #b9c6d4;background:#fff;color:var(--fg);padding:6px 12px;border-radius:6px}
-button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button{font:inherit;cursor:pointer;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:6px}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
 main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
-input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--fg)}
+input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
 input#q{min-width:280px}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
 th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-thead th{background:#eef3f8;position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
-thead th:hover{background:#dde8f3}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
-tbody tr:nth-child(even){background:#fbfdff}
-tbody tr:hover{background:#fff3c4;outline:1px solid #e0b400}
-td.notes{max-width:420px;color:#334155}td.file{font-family:ui-monospace,monospace;font-size:12px;color:#334155}
-td.hash{font-family:ui-monospace,monospace;font-size:12px;color:#1d4ed8}td.num{color:var(--mut)}
+thead th{background:var(--thead);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{background:var(--theadhover)}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
+td.notes{max-width:420px;color:var(--ink2)}td.file{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2)}
+td.hash{font-family:ui-monospace,monospace;font-size:12px;color:var(--link)}td.num{color:var(--mut)}
 .backend{font-weight:700}.backend[data-b]::before{content:attr(data-b);font-size:11px}
-#tip{position:fixed;z-index:99;max-width:520px;background:#0f172a;color:#fff;padding:9px 12px;border-radius:7px;
+#tip{position:fixed;z-index:99;max-width:520px;background:var(--tipbg);color:var(--tipink);padding:9px 12px;border-radius:7px;
      font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
 #count{color:var(--mut);margin-left:auto}
-.imgbox{margin:10px 0;border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px}
+.imgbox{margin:10px 0;border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:8px}
 figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
 .figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .imgbox img{max-width:100%;height:auto;display:block;margin:auto}
 .panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
 .perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
 .perma:hover,.perma:focus{color:var(--blue);opacity:1}
-.doc{max-width:1200px;background:#fff;padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.doc{max-width:1200px;background:var(--panel);padding:18px 24px;border:1px solid var(--line);border-radius:8px}
 .backlink{margin:0 0 12px}.backlink a{font-weight:600}
 .doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
-.doc code{background:#eef2f7;padding:1px 4px;border-radius:3px}
+.doc code{background:var(--codebg);padding:1px 4px;border-radius:3px}
 .doc code,.doc a{overflow-wrap:anywhere}
 .doc pre code{overflow-wrap:normal}
-.doc pre{background:#f6f8fa;color:#0f172a;padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
+.doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit}
-.doc pre .tok-kw{color:#cf222e;font-weight:600}.doc pre .tok-str{color:#0a3069}
-.doc pre .tok-com{color:#6e7781;font-style:italic}.doc pre .tok-num{color:#0550ae}
-.doc pre .tok-bi{color:#8250df}.doc pre .tok-fn{color:#8250df}.doc pre .tok-op{color:#cf222e}
-.doc pre .tok-type{color:#953800}.doc pre .tok-pre{color:#8250df;font-weight:600}
-.doc pre .tok-reg{color:#953800}
+.doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
+.doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
+.doc pre .tok-bi{color:var(--tok-purple)}.doc pre .tok-fn{color:var(--tok-purple)}.doc pre .tok-op{color:var(--tok-kw)}
+.doc pre .tok-type{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
+.doc pre .tok-reg{color:var(--tok-type)}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
 .tablewrap>table{margin:0}
@@ -1424,32 +1427,32 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre{overflow-wrap:normal}
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
-.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
-.ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid #d97706;border-left:5px solid #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12;box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
-.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px 24px;margin:14px 0}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
 .doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
 .doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
-.doc .chain-node{width:100%;min-width:0;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-node{width:100%;min-width:0;background:var(--prebg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
 .doc .chain-flow .chain-node:last-child{margin-bottom:0}
 .doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
-.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:#1f3b5c}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:var(--blue)}
 .doc .chain-link{width:2px;background:var(--line);min-height:18px}
 .doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
-.ai-float b{color:#9a3412}
+.ai-float b{color:var(--aif-b)}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
-table.cov td{text-align:center}table.cov td.c-cuda{background:#cfe2f6}table.cov td.c-non{background:#d9f0df}
-table.cov td.c-cpu{background:#fdf0d0}table.cov td.tot{background:#e2e8f0;font-weight:700}
+table.cov td{text-align:center}table.cov td.c-cuda{background:var(--cov-cuda)}table.cov td.c-non{background:var(--cov-non)}
+table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--cov-tot);font-weight:700}
 #svgbox svg{max-width:100%;height:auto}
 .exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
-.lede{max-width:1100px;color:#1e293b;font-size:15px}
+.lede{max-width:1100px;color:var(--soft);font-size:15px}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.stat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
 .stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
 .stat span{color:var(--mut);font-size:12px}
 #quickstart td,#swot td{font-size:12.5px}
 #quickstart td.vn,#swot td.vn{font-weight:700;white-space:nowrap}
 .ev{font-weight:400;color:var(--mut);font-size:11px}
-ol.steps{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
 ol.steps li{margin:7px 0}
 .tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
 #mastertbl{font-size:12px;min-width:1500px}
@@ -1461,10 +1464,9 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 </style></head><body>
 <p class="backlink"><a href="../index.html">← Repository index</a></p>
 <header><h1>Non-CUDA Hardware Optimization — Interactive Findings</h1>
-<p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p></header>
+<p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p><p><strong>Foundation:</strong> new to GPU/kernel basics? Start with the <a href="../academy/">Academy</a> (Ch. 2 GPUs, Ch. 3 numbers, Ch. 6 kernels, plus the Kernel Academy track).</p></header>
 <nav id=tabs>
   <button class=on data-tab=summary>Executive summary</button>
-  <button data-tab=academy>Academy</button>
   <button data-tab=findings>Findings table</button>
   <button data-tab=infographic>Infographics</button>
   <button data-tab=kernels>Kernels</button>
@@ -1695,6 +1697,12 @@ __PANELS__
 
     # Write HTML mirror copies of each Markdown report, rendered with the same style as index.html.
     # The Markdown files remain the source of truth; the mirrors are styled HTML copies for linking.
+    # Reader theme variables (shared reader_controls): light values are this page's
+    # committed palette verbatim; __ROOTVARS__ fills the :root rule. The switcher is
+    # injected into the index page (theme + layout) and into every mirror (theme only;
+    # mirrors are single scrolling documents with no tab/sidebar structure to switch).
+    _light = rc.hw_light()
+    tpl = tpl.replace("__ROOTVARS__", rc._v(_light))
     style_block = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
     md_paths = sorted(
         glob.glob(os.path.join(DOCS, "*.md")) + glob.glob(os.path.join(DOCS, "software", "*.md")))
@@ -1718,6 +1726,9 @@ __PANELS__
             f'<p class="backlink"><a href="{os.path.relpath(os.path.join(BASE, "index.html"), os.path.dirname(mp))}">\u2190 Back to main report</a></p>\n'
             f"{html_text}\n</div>\n</body>\n</html>\n"
         )
+        # Reader theme switcher (theme only: mirrors are single scrolling docs).
+        doc_html = rc.inject(doc_html, "hw", _light, rc.hw_dark(),
+                             default_layout=None)
         with open(mirror, "w", encoding="utf-8") as f:
             f.write(doc_html)
         written_mirrors.append(os.path.basename(mirror))
@@ -1743,6 +1754,12 @@ __PANELS__
             if re.match(r"\d+\.", _t):
                 _rows.append(f'<tr><td>Concept diagram — {html.escape(_t)}</td><td>Academy</td><td>Kernel-family concept diagram</td><td><a href="#{html.escape(_hid)}">Open</a></td></tr>')
     page = page.replace("__ACADLIST__", "\n".join(_rows))
+    # Reader theme + layout switcher (shared reader_controls): default layout is
+    # this page's committed layout (horizontal tabs); sidebar mode re-renders the
+    # tab list as a vertical sidebar column. Light/Dark/Auto persists via ra-theme.
+    page = rc.inject(page, "hw", _light, rc.hw_dark(),
+                     default_layout="tabs",
+                     layout_css=rc.layout_tabs_to_sidebar())
     open(OUT, "w").write(page)
     print(f"wrote {OUT}: {len(page)//1024} KB, {len(rows)} findings rows, {len(panels)} doc panels, "
           f"{md_count} sections across per-project md files, executive summary "

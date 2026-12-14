@@ -1,5 +1,8 @@
 # applications
 
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 4 (AI/ML), Ch. 5 (LLMs) and Ch. 7 (quantum claims) come first; applications assume them.
+
+
 Survey concrete **applications and benchmarks** for agentic AI: what real users need, what agents
 must accomplish, how tasks are constructed, which tools and policies matter, and how success,
 reliability, safety, cost, and generalization are measured.

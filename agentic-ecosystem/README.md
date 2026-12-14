@@ -1,4 +1,7 @@
 ## Agentic ecosystem deep dive
+
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 5 (LLMs) and Ch. 6 (kernels/systems) provide the vocabulary for agents and serving.
+
 **Purpose**: Generate a single, self-contained, interactive HTML research article that faithfully reproduces the themes, evidence posture, and artifact coverage of the agentic-rack research article, while preserving its **Part I–VI organization**.
 
 ## Global requirements

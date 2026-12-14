@@ -1,5 +1,8 @@
 # Understanding Popular LLM Architectures and Trends
 
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 4 (AI/ML) and Ch. 5 (LLMs: tokens, attention, training stages, inference) are the prerequisites.
+
+
 Goal: research popular large language model (LLM) architectures and trends,
 then produce a single self-contained, interactive HTML report.
 

@@ -1,5 +1,8 @@
 # tensorverify
 
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 3 (numbers/floating point) and Ch. 6 (kernels) explain what the verified operations mean.
+
+
 Survey of state-of-the-art work on **formal verification of tensor kernels**, and
 an assessment of how those methods translate to other hardware targets.
 

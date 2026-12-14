@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='sidebar';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Hardware: Findings — Qwen4 35B A3B · 2026-12-08</title>
@@ -93,8 +93,8 @@ th{background:#1f3b5c}
 .takeaways{background:#eef3f8;border-left-color:#1f3b5c}
 td:first-child,th:first-child{min-width:150px}
 </style>
-</head>
-<body>
+<style id="ra-controls-style">.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] #outline-nav{position:static;width:auto;height:auto;max-height:none;overflow-x:auto;overflow-y:hidden;display:flex;flex-wrap:nowrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px}html[data-layout="tabs"] #outline-nav h2{flex:0 0 auto;border-bottom:0;padding:6px 10px;white-space:nowrap;margin-bottom:0}html[data-layout="tabs"] #outline-nav ul{display:flex;flex-wrap:nowrap;overflow-x:auto}html[data-layout="tabs"] #outline-nav li{flex:0 0 auto}html[data-layout="tabs"] #outline-nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}html[data-layout="tabs"] #outline-nav a:hover,html[data-layout="tabs"] #outline-nav a.active{border-left:0;border-bottom-color:var(--accent)}html[data-layout="tabs"] #main-content{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--ink:#17203a;--panel:#ffffff;--panel2:#eef3f8;--line:#dbe3ec;--muted:#475569;--accent:#1f3b5c;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sidebg:#171e2e;--sideink:#e8ecf5;--blue:#5aa9ff;--gray:#9fb0cc;--slate:#b6c2d9;--callout-bg:#16301f;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sidebg:#171e2e;--sideink:#e8ecf5;--blue:#5aa9ff;--gray:#9fb0cc;--slate:#b6c2d9;--callout-bg:#16301f;color-scheme:dark;}}</style></head>
+<body><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme and layout" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span><span class="ra-group" role="group" aria-label="Layout"><button type="button" data-ra-layout="sidebar" aria-pressed="false">Sidebar</button><button type="button" data-ra-layout="tabs" aria-pressed="false">Tabs</button></span></div>
   <!-- Floating AI disclaimer -->
   <div id="ai-disclaimer">
     <strong>AI-Generated — May Contain Mistakes</strong><br>
@@ -134,7 +134,7 @@ td:first-child,th:first-child{min-width:150px}
   </div>
 
   <!-- Main content -->
-  <div id="main-content"><p class="backlink" style="margin-top:48px"><a href="../index.html">← Repository index</a></p>
+  <div id="main-content"><p class="backlink" style="margin-top:48px"><a href="../index.html">← Repository index</a></p><p class="foundation-note"><strong>New to the basics?</strong> Start with the <a href="../academy/">Academy</a> foundation chapters for this subject.</p>
     <!-- Attribution header -->
     <div id="attribution">
       <h1>AI Hardware: Mechanisms, Memory, and Deployment</h1>
@@ -2125,5 +2125,38 @@ bottom layer, statements about how these gates are replicated, pipelined, and cl
     });
     </script>
   </div>
-</body>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
+      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+  });
+  sync();
+})();
+</script></body>
 </html>

@@ -15,13 +15,13 @@ import re
 import sys
 import textwrap
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # academy/
+sys.path.insert(0, os.path.normpath(os.path.join(BASE, "..", "hwaccel", "helpers")))
 from make_findings_html import heading_slug, parse_md_table
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = os.path.join(BASE, "docs")
-OUT = os.path.join(DOCS, "academy.md")
-FIGDIR = os.path.join(DOCS, "academy")
+HB_DOCS = os.path.normpath(os.path.join(BASE, "..", "hwaccel", "docs"))  # kernels.md input (hwaccel)
+OUT = os.path.join(BASE, "sources", "98-kernel-academy.md")
+FIGDIR = os.path.join(BASE, "assets")
 
 
 # ---------------------------------------------------------------------------
@@ -1079,7 +1079,7 @@ def implementations(header, row):
 
 
 def main():
-    text = open(os.path.join(DOCS, "kernels.md"), errors="replace").read()
+    text = open(os.path.join(HB_DOCS, "kernels.md"), errors="replace").read()
     header, rows = parse_md_table(
         text, "## Master comparison — kernel families × backends", "## Backend index")
     by_title = {normalize(k["title"]): k for k in KERNELS}
@@ -1093,8 +1093,8 @@ def main():
             os.remove(os.path.join(FIGDIR, name))
 
     lines = []
-    lines.append("# Kernel Academy\n")
-    lines.append("A guided tour of every kernel family in the `docs/kernels.md` master table. "
+    lines.append("# Kernel Academy — kernel families, from first principles\n")
+    lines.append("A guided tour of every kernel family in the hwaccel `docs/kernels.md` master table — the capstone track of the Academy, after the basics chapters. "
                  "Each section explains what the kernel computes, shows a concept diagram and a "
                  "short Python reference implementation, and records why it matters, what can "
                  "substitute for it, and whether it is compute- or memory-bound.\n")
@@ -1125,7 +1125,7 @@ def main():
         impl = implementations(header, row)
         lines.append(f"## {i}. {title}\n")
         lines.append(f"**What it does.** {k['what']}\n")
-        lines.append(f"![Concept diagram for {title}](academy/{fig_name})\n")
+        lines.append(f"![Concept diagram for {title}](../assets/{fig_name})\n")
         lines.append(f"**Reference code (Python).**\n")
         lines.append(code_block(k["code"]) + "\n")
         lines.append(f"**Why it matters.** {k['why']}\n")
@@ -1149,7 +1149,7 @@ def main():
         open(os.path.join(FIGDIR, fig_name), "w").write(k["fig_svg"])
         lines.append(f"## {j}. {title}\n")
         lines.append(f"**What it does.** {k['what']}\n")
-        lines.append(f"![Concept diagram for {k['caption_title']}](academy/{fig_name})\n")
+        lines.append(f"![Concept diagram for {k['caption_title']}](../assets/{fig_name})\n")
         lines.append(f"**Reference code (Python).**\n")
         lines.append(code_block(k["code"]) + "\n")
         lines.append(f"**Why it matters.** {k['why']}\n")

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='sidebar';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Understanding Popular LLM Architectures and Trends — 2026</title>
@@ -252,11 +252,11 @@ tr:hover td { background: rgba(13,110,253,.04); }
 .content-area{min-width:0}
 body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
-</head>
+<style id="ra-controls-style">.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--border-color);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--text-primary);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--border-color)}.ra-controls button[aria-pressed="true"]{background:var(--accent-blue);color:var(--bg-primary);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent-blue);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--text-secondary);font-weight:600}html[data-layout="tabs"] .main-wrapper{grid-template-columns:1fr}html[data-layout="tabs"] nav.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--border-color);position:sticky;top:0;z-index:50}html[data-layout="tabs"] .sidebar-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}html[data-layout="tabs"] .sidebar-item{flex:0 0 auto}html[data-layout="tabs"] .sidebar-link{white-space:nowrap}html[data-layout="tabs"] .sidebar-title{padding:10px 18px 4px}html[data-theme="light"]{--bg-primary:#f8f9fa;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#1a1a2e;--text-secondary:#495057;--accent-blue:#0d6efd;--accent-purple:#6f42c1;--accent-green:#198754;--accent-orange:#dc3545;--border-color:#dee2e6;--shadow-sm:0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);--shadow-md:0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.05);--shadow-lg:0 10px 25px rgba(0,0,0,.1);--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--max-width:960px;--header-height:72px;color-scheme:light;}html[data-theme="dark"]{--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#1e2740;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--accent-purple:#b794f6;--accent-green:#7ee0a3;--accent-orange:#ff7d7d;--border-color:#2a3550;--shadow-sm:0 1px 3px rgba(0,0,0,.4);--shadow-md:0 4px 6px rgba(0,0,0,.4);--shadow-lg:0 10px 25px rgba(0,0,0,.5);color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#1e2740;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--accent-purple:#b794f6;--accent-green:#7ee0a3;--accent-orange:#ff7d7d;--border-color:#2a3550;--shadow-sm:0 1px 3px rgba(0,0,0,.4);--shadow-md:0 4px 6px rgba(0,0,0,.4);--shadow-lg:0 10px 25px rgba(0,0,0,.5);color-scheme:dark;}}</style></head>
 <body>
 
 <!-- ===== HEADER ===== -->
-<header>
+<header><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme and layout" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span><span class="ra-group" role="group" aria-label="Layout"><button type="button" data-ra-layout="sidebar" aria-pressed="false">Sidebar</button><button type="button" data-ra-layout="tabs" aria-pressed="false">Tabs</button></span></div>
 <div class="header-inner">
   <a href="#" class="logo" title="LLM Research Report">
     <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12"/><path d="M5.3 14l7.4-7.4 1.4 1.4L20.9 14.6C20.2 15.3 19.3 15.3 18.6 14.6L18 14c-.7 0-1.3.6-1.6 1.4l-.6.6"/></svg>
@@ -272,7 +272,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </header>
 
 <!-- ===== MAIN CONTENT ===== -->
-<main class="main-wrapper"><p class="backlink" style="margin-top:150px"><a href="index.html">← Back to main report</a></p>
+<main class="main-wrapper"><p class="backlink" style="margin-top:150px"><a href="index.html">← Back to main report</a></p><p class="foundation-note"><strong>New to the basics?</strong> Start with the <a href="../academy/">Academy</a> foundation chapters for this subject.</p>
 
 <!-- SIDEBAR OUTLINE -->
 <nav class="sidebar" aria-label="Outline">
@@ -1187,5 +1187,38 @@ document.querySelectorAll('.card, .info-card').forEach(el => {
 console.log('%LLM Research Report v1.0 — Self-contained HTML document loaded successfully.');
 </script>
 
-</body>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
+      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+  });
+  sync();
+})();
+</script></body>
 </html>
