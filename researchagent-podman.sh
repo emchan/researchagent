@@ -69,10 +69,10 @@
 # lives in the repo's PROGRESS.md, not in sessions) — host and container never share an
 # opencode.db. service.json is deliberately never copied (ignored entirely).
 #
-# Build caching: toolchain layers are cached by podman, so repeat runs do not reinstall them.
-# On podman >= 4.4 the apt .debs, npm cache and rustup downloads also live in BuildKit-style
-# cache mounts, so even `--rebuild` (--no-cache) reuses them instead of redownloading. Disable
-# with RESEARCHAGENT_CACHE_MOUNTS=0 (layer cache still applies).
+# Builds are UNCACHED by default (disk-space priority): every launch does a full
+# --no-cache build, cache mounts are off unless RESEARCHAGENT_CACHE_MOUNTS=1, and builder +
+# dangling-image caches are pruned right after each build. Slower builds, but no accumulating
+# layer/mount caches on a tight disk. (--rebuild is kept as a no-op for compatibility.)
 #
 # Requirements: podman 4+, network access on first build, and a terminal (the TUI is interactive).
 # The container runs as a non-root user whose UID/GID match yours, so files written to /content
@@ -131,7 +131,7 @@ Build a container with every dependency this repository needs and run OpenCode V
 Usage: researchagent-podman.sh [options] [-- opencode-args...]
 
   (no option)     build (cached) and open OpenCode with the repo checkout mounted at /content
-  --rebuild       rebuild the image without the build cache
+  --rebuild       compat no-op: builds are always --no-cache now
   --build-only    build the image and exit
   --shell         open /bin/bash in the container instead of OpenCode
   --directive TEXT    record TEXT in ./PROGRESS.md and run it non-interactively
@@ -152,7 +152,7 @@ Environment:
   RESEARCHAGENT_USERNS    podman userns (default: keep-id; set empty to disable)
   RESEARCHAGENT_OPENCODE_VERSION  pin a specific OpenCode V2 version (optional)
   RESEARCHAGENT_PLAYWRIGHT_VERSION  pin a specific Playwright version (optional)
-  RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: auto, 1 on podman >= 4.4)
+  RESEARCHAGENT_CACHE_MOUNTS      1/0: build cache mounts (default: 0/off; opt-in 1, podman >= 4.4)
   RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
   RESEARCHAGENT_DIRECTIVE_ATTEMPTS  goal-mode attempts (default: 5)
   RESEARCHAGENT_DIRECTIVE_TIMEOUT   per-attempt timeout seconds (default: 7200; 0 = none)
@@ -243,9 +243,9 @@ command -v podman >/dev/null 2>&1 || die \
 [ -d "$REPO_DIR" ] && [ -f "$REPO_DIR/researchagent-podman.sh" ] || die "cannot resolve repository root (script dir: $REPO_DIR); run this script from its checkout."
 
 # RUN --mount=type=cache needs podman/buildah >= 4.4; fall back to plain layer caching.
-case "${RESEARCHAGENT_CACHE_MOUNTS:-auto}" in
-  0|no|false|off) CACHE_MOUNTS=0 ;;
-  *)              CACHE_MOUNTS=1 ;;
+case "${RESEARCHAGENT_CACHE_MOUNTS:-0}" in
+  1|yes|true|on) CACHE_MOUNTS=1 ;;
+  *)             CACHE_MOUNTS=0 ;;
 esac
 if [ "$CACHE_MOUNTS" -eq 1 ]; then
   pver="$(podman --version 2>/dev/null | awk '{print $NF}')"
@@ -695,10 +695,8 @@ for fp in files:
 sys.exit(1 if failures else 0)
 LIQUID
 
-BUILD_FLAGS=()
-if [ "$REBUILD" -eq 1 ]; then
-  BUILD_FLAGS+=(--no-cache)
-fi
+# No build caching by default (disk-space priority): always a full --no-cache build.
+BUILD_FLAGS=(--no-cache)
 
 note "Building ${IMAGE} (base: ${BASE_IMAGE}, uid/gid: $(id -u)/$(id -g))..."
 note "First build downloads the toolchain; later runs reuse the cache."
@@ -710,6 +708,12 @@ podman build \
   --build-arg "OPENCODE_VERSION=${OPENCODE_VERSION}" \
   --build-arg "PLAYWRIGHT_VERSION=${PLAYWRIGHT_VERSION}" \
   -t "$IMAGE" "$CTX"
+
+# Disk-space hygiene: prune builder cache + dangling images from this build so repeated
+# builds don't accumulate layers/caches. Tagged image is kept; best-effort (never fatal).
+podman builder prune -f >/dev/null 2>&1 || true
+podman image prune -f >/dev/null 2>&1 || true
+note "Build caches pruned (uncached builds by default; disk-space priority)."
 
 if [ "$BUILD_ONLY" -eq 1 ]; then
   note "Built ${IMAGE}. Not starting a container (--build-only)."
