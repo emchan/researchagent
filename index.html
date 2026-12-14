@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl=null;if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Index of researchagent subprojects, scope, outlines, and shared report scaffolding.">
@@ -100,10 +100,10 @@
       .ai-disclaimer { left: 12px; right: 12px; max-width: none; }
     }
   </style>
-</head>
+<style id="ra-controls-style">.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;color-scheme:dark;}}</style></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header>
+  <header><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme and layout" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
     <h1 id="researchagent" tabindex="-1"><a class="hash-link" href="#researchagent" aria-label="Jump to researchagent">#</a> researchagent</h1>
     <p>Experiments in autonomous deep research across linked subprojects. Shared report
        scaffolding: <a href="REPORTING.md">Shared report scaffolding</a>. Repository instructions: <a href="README.md">Repository README</a>.</p>
@@ -112,7 +112,7 @@
   </header>
 
   <main id="main">
-    <section class="exec-summary" aria-labelledby="executive-summary-heading"><h2 id="executive-summary-heading" tabindex="-1"><a class="hash-link" href="#executive-summary-heading" aria-label="Jump to Executive summary">#</a> Executive summary</h2><p>8 linked subprojects, each a controlled test of autonomous deep research on a different layer of the stack. Start here, then dive into any project:</p><ul><li><strong><a href="applications/">applications</a></strong> — Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.</li><li><strong><a href="disruptive/">disruptive</a></strong> — Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.</li><li><strong><a href="llm/">llm</a></strong> — Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.</li><li><strong><a href="aihw/">aihw</a></strong> — AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.</li><li><strong><a href="hwaccel/">hwaccel</a></strong> — Real-world hardware acceleration — kernel catalogs, per-project findings, backend gaps, and repository evidence.</li><li><strong><a href="tensorverify/">tensorverify</a></strong> — Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.</li><li><strong><a href="isa-sage/">isa-sage</a></strong> — ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.</li><li><strong><a href="agentic-ecosystem/">agentic-ecosystem</a></strong> — Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.</li></ul></section>
+    <section class="exec-summary" aria-labelledby="executive-summary-heading"><h2 id="executive-summary-heading" tabindex="-1"><a class="hash-link" href="#executive-summary-heading" aria-label="Jump to Executive summary">#</a> Executive summary</h2><p>9 linked subprojects, each a controlled test of autonomous deep research on a different layer of the stack. Start here, then dive into any project:</p><ul><li><strong><a href="academy/">academy</a></strong> — The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it.</li><li><strong><a href="applications/">applications</a></strong> — Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.</li><li><strong><a href="disruptive/">disruptive</a></strong> — Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.</li><li><strong><a href="llm/">llm</a></strong> — Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.</li><li><strong><a href="aihw/">aihw</a></strong> — AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.</li><li><strong><a href="hwaccel/">hwaccel</a></strong> — Real-world hardware acceleration — kernel catalogs, per-project findings, backend gaps, and repository evidence.</li><li><strong><a href="tensorverify/">tensorverify</a></strong> — Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.</li><li><strong><a href="isa-sage/">isa-sage</a></strong> — ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.</li><li><strong><a href="agentic-ecosystem/">agentic-ecosystem</a></strong> — Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.</li></ul></section>
     <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
       <h2 id="project-search-panel-heading" tabindex="-1"><a class="hash-link" href="#project-search-panel-heading" aria-label="Jump to Find a project or outline item">#</a> Find a project or outline item</h2>
       <p class="search-help">Live search filters projects and outline entries. Results link to
@@ -123,6 +123,23 @@
       <p id="search-status" class="muted" aria-live="polite"></p>
       <h2 id="search-results-heading" tabindex="-1"><a class="hash-link" href="#search-results-heading" aria-label="Jump to Search results">#</a> Search results</h2>
       <ul id="search-results" class="search-results"></ul>
+    </section>
+
+
+    <section class="project" id="academy" data-project="academy" aria-labelledby="academy-heading" tabindex="-1">
+      <h2 id="academy-heading" tabindex="-1"><a class="hash-link" href="#academy-heading" aria-label="Jump to academy">#</a> academy</h2>
+      <div class="project-links">
+        <a class="project-link" href="https://emchan.github.io/researchagent/academy/">Published project</a>
+        <a class="project-link" href="academy/README.md">Project README</a>
+        <a class="project-link" href="https://github.com/emchan/researchagent/tree/main/academy">GitHub project</a>
+      </div>
+      <h3 id="academy-scope" tabindex="-1"><a class="hash-link" href="#academy-scope" aria-label="Jump to Scope">#</a> Scope</h3>
+      <p>**Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track; the shared prerequisite layer every other subproject builds on.</p>
+      <p><strong>Boundaries:</strong> [hwaccel](hwaccel/README.md) · [isa-sage](isa-sage/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md)</p>
+      <h3 id="academy-outline" tabindex="-1"><a class="hash-link" href="#academy-outline" aria-label="Jump to Outline">#</a> Outline</h3>
+      <ol class="outline">
+        <li id="academy-outline-1" tabindex="-1">No numbered procedure headings found; see project README.</li>
+      </ol>
     </section>
 
 
@@ -206,7 +223,7 @@
       <p><strong>Boundaries:</strong> [aihw](aihw/README.md) · [tensorverify](tensorverify/README.md)</p>
       <h3 id="hwaccel-outline" tabindex="-1"><a class="hash-link" href="#hwaccel-outline" aria-label="Jump to Outline">#</a> Outline</h3>
       <ol class="outline">
-        <li id="hwaccel-outline-1" tabindex="-1">Clone / update repositories.</li><li id="hwaccel-outline-2" tabindex="-1">Mine the commit logs.</li><li id="hwaccel-outline-3" tabindex="-1">Catalog kernels.</li><li id="hwaccel-outline-4" tabindex="-1">Document findings.</li><li id="hwaccel-outline-5" tabindex="-1">Document authors.</li><li id="hwaccel-outline-6" tabindex="-1">Build the findings database.</li><li id="hwaccel-outline-7" tabindex="-1">Resolve AI dependencies.</li><li id="hwaccel-outline-8" tabindex="-1">Draw the dependency graph.</li><li id="hwaccel-outline-9" tabindex="-1">Note key functions and call graphs.</li><li id="hwaccel-outline-10" tabindex="-1">Combined interactive html.</li><li id="hwaccel-outline-11" tabindex="-1">Document backend coverage gaps.</li><li id="hwaccel-outline-12" tabindex="-1">Kernel academy.</li><li id="hwaccel-outline-13" tabindex="-1">Backend snippet atlas.</li><li id="hwaccel-outline-14" tabindex="-1">Study fused kernels.</li><li id="hwaccel-outline-15" tabindex="-1">Broad per-project static analysis.</li><li id="hwaccel-outline-16" tabindex="-1">Trace the end-to-end accelerator dispatch path.</li>
+        <li id="hwaccel-outline-1" tabindex="-1">Clone / update repositories.</li><li id="hwaccel-outline-2" tabindex="-1">Mine the commit logs.</li><li id="hwaccel-outline-3" tabindex="-1">Catalog kernels.</li><li id="hwaccel-outline-4" tabindex="-1">Document findings.</li><li id="hwaccel-outline-5" tabindex="-1">Document authors.</li><li id="hwaccel-outline-6" tabindex="-1">Build the findings database.</li><li id="hwaccel-outline-7" tabindex="-1">Resolve AI dependencies.</li><li id="hwaccel-outline-8" tabindex="-1">Draw the dependency graph.</li><li id="hwaccel-outline-9" tabindex="-1">Note key functions and call graphs.</li><li id="hwaccel-outline-10" tabindex="-1">Combined interactive html.</li><li id="hwaccel-outline-11" tabindex="-1">Document backend coverage gaps.</li><li id="hwaccel-outline-12" tabindex="-1">Kernel academy (moved).</li><li id="hwaccel-outline-13" tabindex="-1">Backend snippet atlas.</li><li id="hwaccel-outline-14" tabindex="-1">Study fused kernels.</li><li id="hwaccel-outline-15" tabindex="-1">Broad per-project static analysis.</li><li id="hwaccel-outline-16" tabindex="-1">Trace the end-to-end accelerator dispatch path.</li>
       </ol>
     </section>
 
@@ -416,5 +433,38 @@
       }
     })();
   </script>
-</body>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
+      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+  });
+  sync();
+})();
+</script></body>
 </html>

@@ -1,5 +1,8 @@
 # ISA Sage (isa-sage)
 
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 1 (CPUs) and Ch. 2 (GPU execution) come before the ISA cheat sheets.
+
+
 ## Goal
 
 Deep-dive every instruction-set architecture (ISA) referenced by

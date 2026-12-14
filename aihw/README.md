@@ -1,5 +1,8 @@
 # aihw
 
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 1 (CPUs), Ch. 2 (GPUs), Ch. 3 (numbers) and Ch. 6 (kernels/systems) come first.
+
+
 Survey of **AI hardware itself**: accelerator microarchitecture, systolic arrays, tensor cores,
 matrix engines, vector/scalar units, analog AI, in-memory / processing-in-memory compute,
 on-chip and off-chip memory, co-packaged memory, memory controllers, NICs, network fabrics,

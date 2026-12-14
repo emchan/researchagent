@@ -1,5 +1,8 @@
 # disruptive
 
+> **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 4–7 (AI/ML, LLMs, kernels/systems, quantum) are the skim-first basics behind every horizon claim.
+
+
 Survey **upcoming trends and potentially disruptive findings** in AI, hardware, software,
 research, applications, infrastructure, and business models. Watch influential frontier labs,
 companies, repositories, research papers, conference proceedings, hardware presentations, and
@@ -123,6 +126,58 @@ Known starting points, verify current paths:
   2.10.0 (dependency versions matter); regional compilation cut compile time 19.4x with no
   runtime penalty; Phase 2 moved GEMMs to MXFP8. Track as company-news trend evidence for
   real-time world-model inference + Blackwell serving economics (`reported` until primary check).
+- **World models and physical AI (topic watch):** predictive world models (video/latent/
+  action-conditioned simulators, JEPA-style latent prediction) and embodied/physical AI
+  (robot foundation/VLA models, sim-to-real transfer, dexterous manipulation, autonomy
+  stacks at the model layer). Check primary papers + lab/company releases (e.g. the Odyssey
+  world-model systems tracked above) + benchmark/deployment evidence; capability and
+  autonomy claims `reported` until primary check. Canonical homes once checked: models in
+  `llm/`, applications in `applications/`, inference/serving evidence in `hwaccel/` +
+  `agentic-ecosystem/`.
+- **Explainability and interpretability (topic watch):** mechanistic interpretability
+  (circuits, sparse-autoencoder feature dictionaries, activation patching/probing),
+  explainability methods for deployed models (attribution, concept-based explanations,
+  counterfactuals), and interpretability-for-safety/agents (reasoning-trace monitoring,
+  faithfulness evaluation). Check primary papers (lab interpretability teams, venue
+  proceedings) + open tooling/repos (SAE/feature-circuit libraries, attribution toolkits) +
+  framework adoption; faithfulness and completeness claims `reported` until primary check.
+  Canonical homes once checked: methods in `llm/`, safety monitoring in
+  `agentic-ecosystem/` + `applications/`, verification overlap in `tensorverify/`.
+- **AI safety: agent containment / sandbox escape (topic watch):** where agents escape their
+  sandboxes — container/VM isolation breakouts, tool-mediated data exfiltration,
+  prompt-injection-driven privilege escalation, guardrail bypass, and containment
+  evaluations/incident reports. Check primary incident reports and lab safety evaluations
+  (red-team/agent-containment results), isolation-mechanism disclosures (OS/kernel/container
+  boundaries), and hardening practice (capability restriction, syscall/filesystem/network
+  confinement, monitoring); escape and autonomy claims `reported` until primary check.
+  Canonical homes once checked: safety methods in `llm/`, agent applications in
+  `applications/` + `agentic-ecosystem/`, isolation mechanisms in `hwaccel/`, formal
+  isolation claims in `tensorverify/`.
+- **AI finding bugs and security issues (topic watch):** AI-assisted vulnerability discovery
+  and software security auditing — LLM/agent fuzzing, static/dynamic analysis augmentation,
+  exploit synthesis and validation, automated patching, and coordinated disclosure of
+  AI-found bugs. Check primary disclosures (vendor/lab advisories, CVE records), benchmark
+  and evaluation papers, and reproduction evidence; severity and exploitability claims
+  `reported` until primary-checked or reproduced in `hwaccel/`. Canonical homes once
+  checked: benchmarks/applications in `applications/`, static-analysis/kernel evidence in
+  `hwaccel/`, methods in `llm/`, formal-verification overlap in `tensorverify/`.
+- **Security of AI-generated code (topic watch):** vulnerabilities introduced by AI-generated
+  code (insecure patterns, hallucinated APIs and dependencies/package confusion, secret
+  handling) and securing the generation pipeline itself (scanning generated output,
+  sandboxed execution, provenance/supply-chain checks). Check primary studies and benchmarks
+  (vulnerable-code generation rates, scanner and CVE follow-ups), lab/vendor guidance, and
+  reproduction evidence; insecurity-rate claims `reported` until primary-checked. Canonical
+  homes once checked: benchmarks in `applications/` (coding agents), static-analysis
+  evidence in `hwaccel/`, generation methods in `llm/`, formal verification of generated
+  kernels in `tensorverify/`.
+- **Formal verification of AI code (topic watch):** proving properties of AI-generated and
+  AI-system code — kernel correctness (PTX/SASS and other ISAs), proof-assistant workflows
+  for generated programs (Lean/Coq-class), verified compilation and runtime checks for
+  generated code, and evidence-vs-test arguments for agent-written software. Check primary
+  papers and proof artifacts (link the artifacts themselves, not just claims) and tool
+  releases; correctness claims `reported` until the proof artifact is inspected. Canonical
+  homes once checked: `tensorverify/` (kernel/ISA correctness), `hwaccel/` (kernel
+  evidence), `llm/` (generation methods), `applications/` (agent-code benchmarks).
 - **SSD-streamed MoE inference (topic watch):** systems that keep MoE expert weights on NVMe
   SSDs and stream/prefetch them to the GPU per routing decision (GPU-direct storage, async
   expert loading, expert caching/eviction) instead of holding all experts in HBM. Check
@@ -130,6 +185,29 @@ Known starting points, verify current paths:
   MoE research) + vendor announcements when relevant; treat bandwidth/latency/cost claims as
   `reported` until primary check. Canonical homes once checked: technique in `llm/`, backend
   evidence in `hwaccel/`, serving economics in `agentic-ecosystem/`.
+- **Model quantization (topic watch):** weight/activation/KV-cache quantization — INT8/FP8/FP4
+  and microscaling (MX) formats, post-training methods (GPTQ/AWQ/QuaRot-class), LLM.int8()-style
+  outlier handling, quantization-aware training, and local formats (GGUF-class) — plus hardware
+  support in tensor cores/TPUs/NPUs and quantized-KV serving paths. Check primary papers +
+  framework/kernel evidence (llama.cpp, vLLM/SGLang quantized kernels) + vendor silicon
+  announcements; accuracy/latency/memory claims `reported` until primary check. Canonical
+  homes once checked: technique in `llm/`, numeric formats/hardware in `aihw/` + `isa-sage/`,
+  kernel evidence in `hwaccel/`.
+- **Reinforcement learning for LLMs and agents (topic watch):** RLHF/RLVR-class post-training,
+  RL for reasoning and tool/agent use, reward modeling and verifiable rewards, and RL
+  infrastructure (rollout generation, policy optimization, reward/verifier serving at scale).
+  Check primary papers (lab releases, arXiv, venue proceedings) + framework repos and adoption
+  evidence; capability and reward-hacking claims `reported` until primary check. Canonical
+  homes once checked: methods in `llm/`, agent applications in `applications/` +
+  `agentic-ecosystem/`, training hardware paths in `hwaccel/`.
+- **Kernel generation / kernel programming languages (topic watch):** Triton, Mojo, and sibling
+  tile-level programming models for AI kernels — autotuning, codegen quality vs hand-written
+  kernels, agent-generated kernels (see the kernel-optimization-agents finding), and portability
+  across NVIDIA/AMD/other backends. Check primary docs/repos/releases (Triton/Mojo upstream,
+  framework integrations in PyTorch/JAX/serving stacks) + benchmark evidence in `hwaccel/`;
+  speedup/portability claims `reported` until primary-checked or reproduced. Canonical homes
+  once checked: kernels/backends in `hwaccel/`, correctness in `tensorverify/`, targets in
+  `aihw/`.
 - **Embedding-retrieval theoretical limits (topic watch):** Weller, Boratko, Naim & Lee,
   "On the Theoretical Limitations of Embedding-Based Retrieval" (`https://arxiv.org/abs/2508.21038v2`,
   arXiv:2508.21038v2 [cs.IR]; v1 2025-08-28, v2 2026-03-12; accepted to ICLR'26). Connects
@@ -399,6 +477,12 @@ combinations — never blank, never merely lists/cards of text). Required encodi
    companies + repos + venues + questions; preserve source revision + accessed / checked dates;
    inventory named organizations + vendors + repos + papers + hardware + benchmarks across
    sibling repos; check what changed since last report.
+   **Suggest new topics (every run):** close the scope step by proposing candidate research
+   topics not yet tracked — each with the signal that surfaced it (paper, release, repository,
+   funding, or adoption evidence, with links) and why it may become disruptive. Record the
+   suggestion list in `disruptive/PROGRESS.md` under `Suggested new topics` (tag `reported`
+   until checked) for adoption into the Source watchlist and findings on later runs; a run
+   that surfaces no credible candidate says so explicitly instead of padding the list.
 2. **Scan primary sources.** Check GitHub repo activity + releases + commits + docs + issues +
    PRs + model cards + technical reports + papers + proceedings + slides + videos + product +
    research announcements + roadmaps + benchmarks + evaluations + independent analyses +

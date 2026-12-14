@@ -10,10 +10,17 @@
   --bg:#f6f8fc; --panel:#ffffff; --panel2:#eef2fa; --ink:#17203a; --muted:#4a5a7a;
   --accent:#0b63d6; --accent2:#0e7a41; --warn:#8a6d00; --bad:#b3261e; --line:#d6deef;
   --c-verified:#1a6b1a; --c-reported:#0b63d6; --c-guess:#b00020; --c-mixed:#7a5ea8; --c-med:#8a6d00; --c-low:#4a5a7a;
+  --onaccent:#ffffff; --warnink:#20180a;
+  --ig-node-theme:#ddf4ff; --ig-node-benefits:#dafbe1; --ig-node-loses:#ffebe9; --ig-node-new:#fff8c5; --ig-node-sig:#fff1f7; --ig-node-find:#f6f8fa;
+  --ig-cat-frontier:#ddf4ff; --ig-cat-vendor:#fff8c5; --ig-cat-venues:#dafbe1; --ig-cat-aggregator:#ffebe9; --ig-cat-topic:#f6f8fa; --ig-cat-company:#fbefff;
+  --ig-node-label:#1f2328;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0f1420; --panel:#171e2e; --panel2:#1e2740; --ink:#e8ecf5; --muted:#9fb0cc;
-    --accent:#5aa9ff; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#2a3550; }
+    --accent:#5aa9ff; --accent2:#7ee0a3; --warn:#ffcf6b; --bad:#ff7d7d; --line:#2a3550;
+    --ig-node-theme:#1c3d5a; --ig-node-benefits:#1a3626; --ig-node-loses:#4a1e1e; --ig-node-new:#3d3417; --ig-node-sig:#3d1e30; --ig-node-find:#2a2f36;
+    --ig-cat-frontier:#12293d; --ig-cat-vendor:#33301a; --ig-cat-venues:#16301f; --ig-cat-aggregator:#3a1d1d; --ig-cat-topic:#262b31; --ig-cat-company:#331a33;
+    --ig-node-label:#e6edf3; }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -34,7 +41,7 @@ th{background:var(--panel2);cursor:pointer;user-select:none;position:sticky;top:
 th:hover{color:var(--accent)}
 th .arrow{font-size:.75em;opacity:.7}
 tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}
-.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:.1em .5em;color:#fff;vertical-align:middle;white-space:nowrap}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:.1em .5em;color:var(--onaccent);vertical-align:middle;white-space:nowrap}
 .t-verified{background:var(--c-verified)}.t-reported{background:var(--c-reported)}.t-guess{background:var(--c-guess)}.t-mixed{background:var(--c-mixed)}.t-med{background:var(--c-med)}.t-low{background:var(--c-low)}.t-na{background:var(--muted)}
 .figure-label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.9em 0 .25em}
 .chart-wrap{position:relative;width:100%;max-width:1000px;margin:.6em auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
@@ -47,7 +54,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent
 .takeaways strong{display:block;margin-bottom:.3em}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.8em 1em;overflow-x:auto;font-size:.85rem}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-#outline-toggle{position:fixed;top:10px;left:10px;z-index:1200;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.5em .8em;font-weight:700;cursor:pointer}
+#outline-toggle{position:fixed;top:10px;left:10px;z-index:1200;background:var(--accent);color:var(--onaccent);border:0;border-radius:8px;padding:.5em .8em;font-weight:700;cursor:pointer}
 nav#outline{position:fixed;top:0;left:0;bottom:0;width:300px;background:var(--panel);border-right:1px solid var(--line);padding:56px 10px 90px;overflow-y:auto;transform:translateX(-100%);transition:transform .2s;z-index:1100}
 nav#outline.open{transform:translateX(0)}
 nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:.26em .5em;border-radius:6px;font-size:.85rem}
@@ -61,12 +68,12 @@ nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--acc
 #sectionhits a{display:block;color:var(--ink);text-decoration:none;padding:.4em .7em;font-size:.85rem;border-bottom:1px solid var(--line)}
 #sectionhits a:hover,#sectionhits a:focus{background:var(--panel2);color:var(--accent)}
 #sectionhits .nohit{padding:.5em .7em;color:var(--muted);font-size:.85rem}
-#ai-notice{position:fixed;right:12px;bottom:70px;z-index:1250;background:var(--warn);color:#20180a;font-weight:700;font-size:.76rem;border-radius:10px;padding:.5em .8em;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#ai-notice{position:fixed;right:12px;bottom:70px;z-index:1250;background:var(--warn);color:var(--warnink);font-weight:700;font-size:.76rem;border-radius:10px;padding:.5em .8em;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #detail-bar{position:fixed;top:0;left:0;right:0;z-index:1250;background:var(--panel2);border-bottom:1px solid var(--line);padding:.5em 14px;font-size:.85rem;min-height:2.2em;display:none}
 #detail-bar.visible{display:block}
 @media(min-width:1240px){#detail-bar{left:320px;right:348px}}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:.5em}
+.skip:focus{left:8px;top:8px;z-index:2000;background:var(--accent);color:var(--onaccent);padding:.5em}
 footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);font-size:.85rem}
 .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0;align-items:center}
 .filterbar input,.filterbar select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35em .6em;font-size:.85rem}
@@ -93,6 +100,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
   <h1>Disruptive trends horizon scan</h1>
   <p class="meta">Generated by <strong>Qwen4 35B A3B</strong> · <strong>2026-12-08</strong> · researchagent <code>disruptive</code> subproject · snapshot date 2026-12-08 ·
   Confidence vocabulary: <span class="tag t-verified">verified</span> key finding + source checked against original material; <span class="tag t-reported">reported</span> vendor/press/leaderboard claim; <span class="tag t-guess">guess</span> speculative inference; <span class="tag t-med">medium</span>/<span class="tag t-low">low</span> confidence levels; <span class="tag t-mixed">mixed</span> contested sources; <span class="tag t-na">n/a</span> not assessable. Impact and Disruption are 1–5 scores with rationale (rubrics in the README). A future prediction is never "verified" merely because its sources are real.</p>
+  <p><strong>Foundation:</strong> new to the underlying concepts? Skim the <a href="../academy/">Academy</a> basics (Ch. 4–7) before the horizon claims.</p>
 </header>
 
 <main id="main">
@@ -222,7 +230,7 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 <h2>Impact vs. timeframe + industry disruption (interactive)</h2>
 <p>The required visualization: <strong>X axis</strong> = the seven mandated timeframe categories in order (Already implemented → Currently unfolding → 6 months in advance → 1–2 years → 3 years → 5+ years → 15+ years), relative to the 2026-12-08 snapshot — categorical horizons, not exact dates. <strong>Y axis</strong> toggles between Likely impact 1–5 and Industry disruption 1–5. <strong>Bubble size</strong> = industry disruption 1–5 (in the impact view) or impact 1–5 (in the disruption view — size then encodes the toggled-away metric). <strong>Color</strong> = confidence class (verified / reported / guess / mixed). Hover or focus a dot for the finding summary; click or press Enter to jump to its row in the findings table. A second scatter plots impact vs disruption directly.</p>
 <div class="filterbar">
-<button id="chart-toggle" type="button" style="background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.4em .8em;font-weight:700;cursor:pointer">Y axis: Likely impact ⇄ Disruption</button>
+<button id="chart-toggle" type="button" style="background:var(--accent);color:var(--onaccent);border:0;border-radius:8px;padding:.4em .8em;font-weight:700;cursor:pointer">Y axis: Likely impact ⇄ Disruption</button>
 <span id="chart-mode" style="color:var(--muted);font-size:.85rem">showing: Likely impact (1–5)</span>
 </div>
 <div class="chart-wrap">

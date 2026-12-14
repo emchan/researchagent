@@ -1,6 +1,6 @@
-# Kernel Academy
+# Kernel Academy — kernel families, from first principles
 
-A guided tour of every kernel family in the `docs/kernels.md` master table. Each section explains what the kernel computes, shows a concept diagram and a short Python reference implementation, and records why it matters, what can substitute for it, and whether it is compute- or memory-bound.
+A guided tour of every kernel family in the hwaccel `docs/kernels.md` master table — the capstone track of the Academy, after the basics chapters. Each section explains what the kernel computes, shows a concept diagram and a short Python reference implementation, and records why it matters, what can substitute for it, and whether it is compute- or memory-bound.
 
 The code is intentionally simple: it favours readability over performance, so it is a specification you can check against, not a production kernel. Block/FLOP counts and hardware notes are for the kernel in isolation; real models fuse several of these stages.
 
@@ -37,7 +37,7 @@ The code is intentionally simple: it favours readability over performance, so it
 
 **What it does.** Dense GEMM computes C = A × B: every output element is the dot product of one row of A and one column of B. It is the workhorse behind linear layers, Q/K/V projections, attention output projections and the MLP blocks in a transformer.
 
-![Concept diagram for Dense GEMM (FP16/BF16)](academy/fig-dense-gemm.svg)
+![Concept diagram for Dense GEMM (FP16/BF16)](../assets/fig-dense-gemm.svg)
 
 **Reference code (Python).**
 
@@ -76,7 +76,7 @@ def gemm(A, B):
 
 **What it does.** Weights are stored at low precision (4 or 8 bits) with a scale and sometimes a zero point per group of columns. The kernel dequantizes a weight on the fly, multiplies it by the activation, and accumulates in FP16/FP32.
 
-![Concept diagram for Quantized mat-vec / matmul](academy/fig-quantized-matvec.svg)
+![Concept diagram for Quantized mat-vec / matmul](../assets/fig-quantized-matvec.svg)
 
 **Reference code (Python).**
 
@@ -117,7 +117,7 @@ def quantized_matvec(qW, scales, zeros, x, group=32):
 
 **What it does.** A mixture-of-experts layer routes each token to a small set of experts. Each expert is a pair of GEMMs, so the kernel batches tokens by expert and runs several GEMMs (a grouped GEMM) instead of one dense GEMM.
 
-![Concept diagram for Grouped / MoE GEMM](academy/fig-moe-gemm.svg)
+![Concept diagram for Grouped / MoE GEMM](../assets/fig-moe-gemm.svg)
 
 **Reference code (Python).**
 
@@ -156,7 +156,7 @@ def moe_layer(x, experts, gate, top_k=2):
 
 **What it does.** Attention compares every query with every key: S = Q·Kᵀ, softmax over the keys, then O = P·V. Prefill runs this over all prompt tokens at once. Flash attention tiles the calculation so the full T×T score matrix is never written to memory.
 
-![Concept diagram for Flash/prefill attention](academy/fig-prefill-attention.svg)
+![Concept diagram for Flash/prefill attention](../assets/fig-prefill-attention.svg)
 
 **Reference code (Python).**
 
@@ -201,7 +201,7 @@ def attention(Q, K, V, causal=True):
 
 **What it does.** During generation the model has one new query token per step but must attend to the whole KV cache. The kernel computes q·Kᵀ for a single row, softmaxes it, and forms the weighted sum of cached values.
 
-![Concept diagram for Decode attention](academy/fig-decode-attention.svg)
+![Concept diagram for Decode attention](../assets/fig-decode-attention.svg)
 
 **Reference code (Python).**
 
@@ -241,7 +241,7 @@ def decode_attention(q, K_cache, V_cache):
 
 **What it does.** Instead of one contiguous KV tensor per request, the cache is split into fixed-size blocks. A per-sequence block table maps logical token positions to physical blocks, and the attention kernel gathers the pages it needs.
 
-![Concept diagram for Paged / KV-cache attention](academy/fig-paged-attention.svg)
+![Concept diagram for Paged / KV-cache attention](../assets/fig-paged-attention.svg)
 
 **Reference code (Python).**
 
@@ -276,7 +276,7 @@ def paged_attention(q, block_table, blocks, block_size=16):
 
 **What it does.** Softmax turns a vector of logits into a probability distribution: subtract the maximum for numerical stability, exponentiate, then divide by the sum.
 
-![Concept diagram for Softmax](academy/fig-softmax.svg)
+![Concept diagram for Softmax](../assets/fig-softmax.svg)
 
 **Reference code (Python).**
 
@@ -310,7 +310,7 @@ def softmax(x):
 
 **What it does.** Normalization rescales each token's activations. LayerNorm subtracts the mean and divides by the standard deviation; RMSNorm skips the mean and divides by the root-mean-square, then applies a learned scale (and sometimes a shift).
 
-![Concept diagram for RMSNorm / LayerNorm](academy/fig-norm.svg)
+![Concept diagram for RMSNorm / LayerNorm](../assets/fig-norm.svg)
 
 **Reference code (Python).**
 
@@ -348,7 +348,7 @@ def layer_norm(x, weight, bias, eps=1e-5):
 
 **What it does.** Rotary position embedding rotates pairs of query/key dimensions by an angle proportional to the token position. The dot product of two rotated vectors then depends on their relative distance.
 
-![Concept diagram for RoPE / positional](academy/fig-rope.svg)
+![Concept diagram for RoPE / positional](../assets/fig-rope.svg)
 
 **Reference code (Python).**
 
@@ -386,7 +386,7 @@ def rope(x, position, base=10000.0):
 
 **What it does.** Gated linear units split a projection into a gate and an up branch, apply a nonlinearity to the gate, multiply the branches elementwise, then project back down. GeGLU uses GELU; SwiGLU uses SiLU/Swish.
 
-![Concept diagram for GeGLU / SiLU / GLU](academy/fig-glu.svg)
+![Concept diagram for GeGLU / SiLU / GLU](../assets/fig-glu.svg)
 
 **Reference code (Python).**
 
@@ -423,7 +423,7 @@ def swiglu(x, W_gate, W_up, W_down):
 
 **What it does.** A token id selects one row from an embedding table. The kernel is a gather: for each id it copies d contiguous values from the table into the output activation.
 
-![Concept diagram for get_rows / embedding](academy/fig-get-rows.svg)
+![Concept diagram for get_rows / embedding](../assets/fig-get-rows.svg)
 
 **Reference code (Python).**
 
@@ -454,7 +454,7 @@ def get_rows(table, ids):
 
 **What it does.** These kernels rank values. Argmax returns the index of the largest value; top-k returns the k largest values and indices; argsort returns a full ordering.
 
-![Concept diagram for Argmax / argsort / top-k](academy/fig-top-k.svg)
+![Concept diagram for Argmax / argsort / top-k](../assets/fig-top-k.svg)
 
 **Reference code (Python).**
 
@@ -492,7 +492,7 @@ def top_k(values, k):
 
 **What it does.** A prefix scan replaces each element with the sum (or another associative operation) of all elements up to and including it. A cumsum is the addition case.
 
-![Concept diagram for Cumsum / scans](academy/fig-scan.svg)
+![Concept diagram for Cumsum / scans](../assets/fig-scan.svg)
 
 **Reference code (Python).**
 
@@ -538,7 +538,7 @@ def parallel_scan(x):
 
 **What it does.** Convolution slides a learned filter over an input volume. At each position it multiplies the filter by the overlapping input patch and sums the products into one output value.
 
-![Concept diagram for Conv2D / Conv3D](academy/fig-conv.svg)
+![Concept diagram for Conv2D / Conv3D](../assets/fig-conv.svg)
 
 **Reference code (Python).**
 
@@ -580,7 +580,7 @@ def conv2d(image, kernel, stride=1, pad=0):
 
 **What it does.** Pooling reduces each spatial window to one value: max pooling keeps the strongest activation, average pooling averages the window. It shrinks the feature map between convolution stages.
 
-![Concept diagram for Pooling](academy/fig-pooling.svg)
+![Concept diagram for Pooling](../assets/fig-pooling.svg)
 
 **Reference code (Python).**
 
@@ -618,7 +618,7 @@ def max_pool(x, size=2, stride=2):
 
 **What it does.** im2col copies every receptive field of an image into a column of a matrix, turning convolution into a single GEMM. col2im reverses the transformation to accumulate gradients back into the image layout.
 
-![Concept diagram for im2col / col2im](academy/fig-im2col.svg)
+![Concept diagram for im2col / col2im](../assets/fig-im2col.svg)
 
 **Reference code (Python).**
 
@@ -657,7 +657,7 @@ def im2col(image, kernel_size):
 
 **What it does.** Quantization maps floating-point values to a small integer grid using a scale (and often a zero point); dequantization maps them back. The affine formula is q = round(x / scale) + zero, and x ≈ (q − zero) × scale.
 
-![Concept diagram for Quantize / dequantize](academy/fig-quantize.svg)
+![Concept diagram for Quantize / dequantize](../assets/fig-quantize.svg)
 
 **Reference code (Python).**
 
@@ -690,7 +690,7 @@ def dequantize(q, scale, zero=0):
 
 **What it does.** These kernels move data between buffers and/or change its representation: FP32→FP16, NCHW→NHWC, contiguous↔strided, or a plain device-to-device copy.
 
-![Concept diagram for Copy / convert / cast](academy/fig-copy-cast.svg)
+![Concept diagram for Copy / convert / cast](../assets/fig-copy-cast.svg)
 
 **Reference code (Python).**
 
@@ -725,7 +725,7 @@ def nchw_to_nhwc(x):
 
 **What it does.** Pointwise kernels apply the same operation to every element: add two tensors, multiply by a scalar, apply a mask, or combine several tensors in one expression.
 
-![Concept diagram for Elementwise add/mul/scale](academy/fig-elementwise.svg)
+![Concept diagram for Elementwise add/mul/scale](../assets/fig-elementwise.svg)
 
 **Reference code (Python).**
 
@@ -756,7 +756,7 @@ def elementwise(a, b, scale=1.0, bias=0.0):
 
 **What it does.** A reduction combines a vector into a scalar or a smaller vector: sum, mean, max, min or argmax. Parallel implementations use a tree so many lanes work at once.
 
-![Concept diagram for Reductions (sum/mean/argmax)](academy/fig-reductions.svg)
+![Concept diagram for Reductions (sum/mean/argmax)](../assets/fig-reductions.svg)
 
 **Reference code (Python).**
 
@@ -794,7 +794,7 @@ def tree_sum(x):
 
 **What it does.** Linear attention replaces the T×T attention matrix with a recurrent state. Each new token updates a fixed-size state matrix, and the output is read from that state, giving O(T) work instead of O(T²).
 
-![Concept diagram for Linear attention (GDN / SSM / WKV / GLA)](academy/fig-linear-attention.svg)
+![Concept diagram for Linear attention (GDN / SSM / WKV / GLA)](../assets/fig-linear-attention.svg)
 
 **Reference code (Python).**
 
@@ -831,7 +831,7 @@ def linear_attention_step(x_t, state, W_k, W_v, W_q, decay=0.99):
 
 **What it does.** Collectives move data between devices. **All-reduce** combines a buffer across ranks (usually a sum) and gives the result to every rank. **All-gather** concatenates each rank's shard onto every rank. **Reduce-scatter** reduces and then scatters one reduced chunk per rank. **All-to-all** sends a distinct chunk to every other rank, and **all-to-all-v** allows a different count per destination. **Broadcast** distributes one rank's buffer, and **send/recv** moves data point to point. Training uses all-reduce for data-parallel gradients, all-gather plus reduce-scatter for ZeRO/FSDP parameter sharding, all-gather/all-reduce at tensor-parallel layer boundaries, and send/recv between pipeline stages. Inference uses many small all-reduces for tensor-parallel decode. Mixture-of-experts (MoE) adds a data-dependent all-to-all-v: each token is dispatched to the ranks that own its top-k experts, then combined back.
 
-![Concept diagram for Collectives (all-reduce / all-gather)](academy/fig-collectives.svg)
+![Concept diagram for Collectives (all-reduce / all-gather)](../assets/fig-collectives.svg)
 
 **Reference code (Python).**
 
@@ -883,7 +883,7 @@ def moe_all_to_all(tokens, route, world, expert_fn):
 
 **What it does.** The optimizer updates parameters from gradients. Adam keeps a running mean and variance of past gradients and applies a bias-corrected, per-parameter step; AdamW decouples weight decay from the gradient update.
 
-![Concept diagram for Optimizer step (Adam / AdamW)](academy/fig-optimizer.svg)
+![Concept diagram for Optimizer step (Adam / AdamW)](../assets/fig-optimizer.svg)
 
 **Reference code (Python).**
 
@@ -920,7 +920,7 @@ def adamw_step(params, grads, m, v, lr=1e-3, beta1=0.9, beta2=0.999,
 
 **What it does.** The Linux kernel exposes a Compute Acceleration Framework (`DRM_ACCEL`) for machine-learning and deep-learning acceleration devices, integrated into the DRM subsystem. Drivers for AI/NPUs (AMD AI Engine via `DRM_ACCEL_AMDXDNA`, Intel NPU via `DRM_ACCEL_IVPU`, Arm Ethos-U via `DRM_ACCEL_ARM_ETHOSU`, Qualcomm Cloud AI via `DRM_ACCEL_QAIC`, Rocket via `DRM_ACCEL_ROCKET`, HabanaLabs via `DRM_ACCEL_HABANALABS`) register as acceleration devices behind an `accel/` node interface, with userspace submitting workloads through IOCTLs and memory through GEM/shmem.
 
-![Concept diagram for Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers](academy/fig-linux-ai-drivers.svg)
+![Concept diagram for Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers](../assets/fig-linux-ai-drivers.svg)
 
 **Reference code (Python).**
 

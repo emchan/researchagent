@@ -16,9 +16,12 @@ SA = os.path.join(BASE, "static-analysis")
 MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
 DATE = os.environ.get("REPORT_DATE", "2026-12-09")
 
+import sys
+sys.path.insert(0, os.path.dirname(BASE))
+import reader_controls as rc  # noqa: E402  (shared reader theme/layout controls)
+
 CSS = """
-:root{--bg:#f6f8fa;--panel:#fff;--panel2:#e8eef5;--ink:#0f172a;--muted:#475569;--accent:#1f3b5c;
---accent2:#2d6a4f;--bad:#b3261e;--line:#dbe3ec}
+:root{__ROOTVARS__}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
 a{color:var(--accent)}
@@ -35,13 +38,13 @@ table{border-collapse:collapse;width:100%;font-size:.84rem;margin:.6em 0}
 th,td{border:1px solid var(--line);padding:.3em .45em;text-align:left;vertical-align:top}
 th{background:var(--panel2);cursor:pointer;user-select:none}
 tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}
-.tag{display:inline-block;font-size:.66rem;font-weight:700;border-radius:999px;padding:.08em .5em;color:#fff}
-.t-high{background:var(--bad)}.t-medium{background:#8a6d00}.t-info{background:var(--muted)}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;border-radius:999px;padding:.08em .5em;color:var(--onaccent)}
+.t-high{background:var(--bad)}.t-medium{background:var(--amber)}.t-info{background:var(--muted)}
 #q,#sev{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.4em .7em;font-size:.9rem}
-#ai{position:fixed;right:12px;bottom:14px;z-index:90;background:#8a6d00;color:#20180a;font-weight:700;
+#ai{position:fixed;right:12px;bottom:14px;z-index:90;background:var(--amber);color:var(--warnink);font-weight:700;
 font-size:.74rem;border-radius:10px;padding:.5em .8em;max-width:230px}
 .filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.5em 0}
-.back{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:.4em .9em;
+.back{display:inline-block;background:var(--accent);color:var(--onaccent);border-radius:8px;padding:.4em .9em;
 font-weight:700;text-decoration:none;margin:8px 20px}
 footer{max-width:1200px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.82rem}
 """
@@ -130,11 +133,18 @@ def main():
             f'<td><code>{esc(p["clone"])}@{esc(p["rev"])}</code></td>'
             f'<td>{p["n"]}</td><td>{p["high"]}</td><td>{p["med"]}</td><td>{p["info"]}</td>'
             f'<td>{esc(", ".join(p["ran"][:5]))}{"…" if len(p["ran"]) > 5 else ""}</td></tr>')
+    # Reader theme variables (shared reader_controls): light values are this
+    # page's committed palette verbatim; dark values derived from the repo
+    # reference dark set with the page's accent hues adapted. This aggregate
+    # page has no tab/sidebar structure to switch, so it gets theme-only
+    # controls (recorded in PROGRESS.md).
+    _light = rc.hw_light(rc.SA_EXTRA_LIGHT)
+    _css = CSS.replace("__ROOTVARS__", rc._v(_light))
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Static analysis — aggregate · hwaccel</title>
-<style>{CSS}</style></head>
+<style>{_css}</style></head>
 <body>
 <a class="back" href="index.html">← combined report (index.html)</a>
 <header>
@@ -185,7 +195,7 @@ go vet, miri, sanitizers.</li>
 <a href="docs/snippets.md">snippets</a> · <a href="docs/kernels.md">kernels</a> ·
 <a href="docs/findings.md">findings</a> · <a href="docs/callgraph.md">callgraph</a> ·
 <a href="docs/authors.md">authors</a> · <a href="docs/dependencies.md">dependencies</a> ·
-<a href="docs/drivers.md">drivers</a> · <a href="docs/academy.md">academy</a> ·
+<a href="docs/drivers.md">drivers</a> · <a href="../academy/index.html">academy (now the crosscutting Academy subproject)</a> ·
 tensorverify · applications · aihw · llm · disruptive · agentic-ecosystem</p>
 </section>
 </main>
@@ -196,6 +206,8 @@ Shared scaffolding: <a href="../REPORTING.md">REPORTING.md</a>.</footer>
 </body></html>
 """
     out = os.path.join(BASE, "static.html")
+    page = rc.inject(page, "hwstatic", _light, rc.hw_dark(rc.SA_EXTRA_DARK),
+                     default_layout=None)
     open(out, "w", encoding="utf-8").write(page)
     print(f"wrote {out}: {len(page)//1024} KB, {len(projects)} projects, {total:,} finding rows summarized")
 
