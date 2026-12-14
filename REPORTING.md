@@ -218,7 +218,17 @@ finishing, verify:
       verified to back-link to the main report page at its own depth, every subproject main page
       verified to back-link to the repository root index, and fixed bars/sidebars hit-tested
       (elementFromPoint, bars shown) for occlusion at narrow/wide widths, theme/layout switchers
-      present, persisted, and default-consistent across subpages; the producing agent
+      present, persisted, and default-consistent across subpages, and a concurrent-write
+      duplicate audit over every file touched in the run: duplicates left by overlapping or
+      interrupted writers (parallel agents, repeated attempts, host edits during a container
+      run) — duplicated injected snippets/CSS/init scripts or controls, duplicated
+      sections/rows/captions/TOC/catalog/chart items, stray near-duplicate files, diverging
+      dated-vs-index copies, duplicated adjacent lines/blocks, interleaved or corrupted
+      hunks, and double-appended (rather than regenerated) generator output. The audit is a
+      census of all touched files (git status/diff, hash/diff of index vs dated copies,
+      per-page counts of controls and ids); each duplicate found is removed via its generator
+      with outputs regenerated idempotently before COMPLETE, and a "none found" claim must
+      state the census method used; the producing agent
       does not grade its own work.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
@@ -236,7 +246,14 @@ remain unrun or failing. Rendering checks do not replace factual verification.
 - **Context hygiene.** Keep raw research out of the orchestrator/main context. Use dedicated
   research, writer, reviewer, or per-project subagents when requested or when work is large;
   return distilled findings. Keep per-agent context within local limits, often 64k tokens;
-  reduce context or chunk work on timeouts. Follow any local API timeout strategy.
+  reduce context or chunk work on timeouts. Follow any local API timeout strategy. If
+  "Context size has been exceeded" errors recur **3 times** in one session/attempt, reduce
+  context immediately: checkpoint state to PROGRESS.md at once, switch to tail/grep/head-only
+  reads, summarize long tool/checker output instead of ingesting it whole, and delegate large
+  audits to bounded subagents; if the pressure persists, end the attempt without COMPLETE so
+  the goal loop restarts a fresh session from the PROGRESS.md checkpoint (the host launcher
+  also stops an attempt after 3 such errors and restarts it fresh — `--directive-context-limit`,
+  default 3, 0 disables).
 - **Parallelism.** Run at most **3 subagents at a time**, usually with one main/orchestrator
   agent; queue remaining work and start more as slots free up. Preserve stricter local limits.
   Split independent topics, sources, chapters, sections, repositories, or output parts into
