@@ -102,3 +102,50 @@ fragmentary whitepaper coverage, less consolidated than AMD's single MES spec `[
 - **Not the scheduler:** the HuC (media authentication) and GSC (graphics security
   controller — PXP/HDCP root of trust, reached via the GSCCS engine) microcontrollers handle
   security/media duties, not workload scheduling `[verified]` (same kernel firmware docs).
+
+## 9.6 Apple GPU scheduling — API-level only; hardware scheduler undocumented `[verified]`
+
+Apple publishes no hardware scheduler/firmware specification comparable to AMD's MES
+document (§8.6) — and no named scheduler engine (contrast §7.6, §9.5). Public Apple
+documentation is entirely at the Metal API level `[verified]`: a command queue executes
+command buffers in enqueue order; a committed buffer is scheduled once dependencies on
+prior buffers are satisfied (scheduled/completed handlers expose exactly this); and Metal
+automatically overlaps independent vertex/fragment/compute workloads on the GPU's
+independent hardware channels, tracking dependencies only at resource granularity
+(<https://developer.apple.com/documentation/metal/mtlcommandbuffer>;
+<https://developer.apple.com/videos/play/wwdc2020/10632/>). The tile-based deferred
+rendering architecture itself is described only at that level. The underlying ISA remains
+proprietary (§9.2).
+
+What detailed hardware/scheduling structure is public comes from reverse engineering
+`[secondary]`: the Asahi Linux AGX documentation describes the OS interface as brokered by
+an ASC coprocessor running Apple firmware (RTKit channels), with per-work-type work
+channels (TA tile accelerator / 3D / compute), GPU work queues, work items, and firmware
+micro-sequences, and notes the community driver was built with "no hardware documentation
+of any kind" (<https://asahilinux.org/docs/hw/soc/agx/>; Mesa Asahi driver docs at
+<https://docs.mesa3d.org/drivers/asahi.html>). Recorded as an explicit gap: no public
+Apple scheduler specification found (checked 2026-12-13).
+
+## 9.7 Qualcomm Adreno scheduling — CP firmware, documented by open-source drivers `[verified]`
+
+Qualcomm likewise publishes no MES-comparable scheduler/firmware architecture
+specification (none found in a 2026-12-13 search; public Qualcomm materials are product
+briefs and API-level programming content). Adreno scheduling lives in the **command
+processor (CP) firmware**: the driver writes PM4 command packets into ring buffers and the
+CP firmware parses and executes the stream, including context save/restore on switches.
+The de facto documentation is the open-source Mesa freedreno driver `[verified]`:
+
+- **Adreno 2xx-4xx:** CP = Prefetch Parser (PFP) + Micro Engine (ME) micro-controllers.
+- **Adreno 5xx/6xx+:** a unified firmware ISA ("afuc", QRisc in newer Mesa) on a single
+  SQE microcontroller that processes the command stream and writes hardware registers,
+  with per-cluster register contexts (CP_MEMPOOL) pipelining state updates ahead of draws
+  and draw-state batching for tiled rendering. LPAC (a660+) is a cut-down SQE copy for
+  low-priority async compute, booted by the SQE; on a7xx the SQE splits into BR/BV for
+  concurrent binning.
+- Register/context-switch interfaces are also visible in the upstream msm kernel headers
+  (CP ring-buffer and context-switch save/restore registers) `[secondary]`.
+
+Sources: <https://docs.mesa3d.org/drivers/freedreno.html> (CP/PFP/ME/SQE/LPAC roles,
+pipelining, draw states); Mesa `afuc` firmware documentation (two-controller design,
+firmware ISA, queues). Official scheduling policy remains undocumented; recorded as a gap
+with the open-source driver documentation as the closest primary-quality source.
