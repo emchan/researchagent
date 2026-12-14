@@ -69,10 +69,10 @@
 # lives in the repo's PROGRESS.md, not in sessions) — host and container never share an
 # opencode.db. service.json is deliberately never copied (ignored entirely).
 #
-# Builds are UNCACHED by default (disk-space priority): every launch does a full
-# --no-cache build, cache mounts are off unless RESEARCHAGENT_CACHE_MOUNTS=1, and builder +
-# dangling-image caches are pruned right after each build. Slower builds, but no accumulating
-# layer/mount caches on a tight disk. (--rebuild is kept as a no-op for compatibility.)
+# Image caching: normal launches reuse the podman layer cache, so relaunching is fast
+# (seconds when nothing changed); --rebuild forces a full --no-cache build. Package download
+# caches (apt/npm/rustup mounts) are OFF by default (RESEARCHAGENT_CACHE_MOUNTS=1 opt-in) so
+# download caches don't accumulate on a tight disk; dangling images are pruned after builds.
 #
 # Requirements: podman 4+, network access on first build, and a terminal (the TUI is interactive).
 # The container runs as a non-root user whose UID/GID match yours, so files written to /content
@@ -131,7 +131,7 @@ Build a container with every dependency this repository needs and run OpenCode V
 Usage: researchagent-podman.sh [options] [-- opencode-args...]
 
   (no option)     build (cached) and open OpenCode with the repo checkout mounted at /content
-  --rebuild       compat no-op: builds are always --no-cache now
+  --rebuild       rebuild the image without the build cache
   --build-only    build the image and exit
   --shell         open /bin/bash in the container instead of OpenCode
   --directive TEXT    record TEXT in ./PROGRESS.md and run it non-interactively
@@ -695,8 +695,12 @@ for fp in files:
 sys.exit(1 if failures else 0)
 LIQUID
 
-# No build caching by default (disk-space priority): always a full --no-cache build.
-BUILD_FLAGS=(--no-cache)
+# Image layer cache is reused on normal launches (fast relaunch); --rebuild forces --no-cache.
+# Package download caches stay off by default (see CACHE_MOUNTS above).
+BUILD_FLAGS=()
+if [ "$REBUILD" -eq 1 ]; then
+  BUILD_FLAGS+=(--no-cache)
+fi
 
 note "Building ${IMAGE} (base: ${BASE_IMAGE}, uid/gid: $(id -u)/$(id -g))..."
 note "First build downloads the toolchain; later runs reuse the cache."
@@ -709,11 +713,11 @@ podman build \
   --build-arg "PLAYWRIGHT_VERSION=${PLAYWRIGHT_VERSION}" \
   -t "$IMAGE" "$CTX"
 
-# Disk-space hygiene: prune builder cache + dangling images from this build so repeated
-# builds don't accumulate layers/caches. Tagged image is kept; best-effort (never fatal).
-podman builder prune -f >/dev/null 2>&1 || true
+# Disk-space hygiene: drop dangling (untagged intermediate) images from this build. The
+# builder/layer cache is RETAINED so relaunch reuses the built image; package download
+# caches (mounts) stay off by default above. Tagged image is kept; best-effort.
 podman image prune -f >/dev/null 2>&1 || true
-note "Build caches pruned (uncached builds by default; disk-space priority)."
+note "Dangling images pruned (image layer cache retained for fast relaunch)."
 
 if [ "$BUILD_ONLY" -eq 1 ]; then
   note "Built ${IMAGE}. Not starting a container (--build-only)."
