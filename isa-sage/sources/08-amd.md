@@ -97,3 +97,42 @@ From `instructionsets.com/amdgpu/categories/` (19 categories):
   [`notes/arm-sme.html`](../tensorverify/notes/arm-sme.html), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html).
 - hwaccel: ROCm/HIP kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).
 - aihw: AMD memory hierarchy / coherence -> [`../aihw/`](../aihw/index.html).
+
+## 8.6 RDNA 3 MES firmware architecture doc (GPUOpen, 2024) `[verified]`
+
+AMD published the *Micro Engine Scheduler Specification* via GPUOpen in May 2024 (release
+announced 2024-05-09; the document itself is internally dated April 2024) — a 54-page PDF
+describing the RDNA 3 scheduling architecture: the Micro Engine Scheduler (MES) firmware
+and the hardware Queue Manager components that participate in scheduling graphics and
+compute work on RDNA 3 GPUs. AMD states the document introduces the overall scheduling
+architecture and is *not* meant to serve as a programming guide `[verified]`
+(<https://gpuopen.com/download/micro_engine_scheduler.pdf>; indexed at
+<https://gpuopen.com/amd-gpu-architecture-programming-documentation/>).
+
+Key points `[verified]` (from the PDF):
+
+- **Two-level scheduling.** The GPU frontend has three micro-processors for scheduling,
+  compute, and gfx firmware. Scheduler firmware maps application queues onto the hardware
+  queues attached to the GFX/compute pipes; the Queue Manager hardware then selects a ready
+  hardware queue (a "connected queue") to run on the shader complex. Firmware influences
+  Queue Manager selection via knobs such as hardware-queue priority and quantum.
+- **Scheduler firmware components.** Scheduler APIs (driver -> MES queue ring commands),
+  scheduler context (HQD / VMID / GDS / process / gang state), API processor, core
+  scheduler, and an interrupt handler for message, queue-manager, timer, and software
+  interrupts.
+- **Scheduling algorithm.** Round-robin over 12 queue lists (queue type x priority level),
+  with four priority levels — Real-time, Focus, Normal, Low — mirroring the Microsoft GPU
+  scheduling specification. Prioritization knobs include mid-command-buffer preemption,
+  wave limiting, pipe priority, dispatch tunneling, queue quantum, and compute-unit
+  reservation.
+- **MES API surface (pp. 16-46).** Catalogued driver-to-firmware operations include
+  `MES_SCH_API_ADD_QUEUE` / `REMOVE_QUEUE`, `SUSPEND` / `RESUME`, `PERFORM_YIELD`,
+  `SET_SCHEDULING_CONFIG`, gang-priority and scheduling-config APIs, scheduler-status
+  queries, and misc register/memory/debug operations (`WRITE_REG`, `READ_REG`, ...).
+
+Boundary note: MES is a firmware/hardware scheduling interface, not an instruction ISA;
+it is recorded here as an execution-model companion to the RDNA 3 ISA guides (canonical
+catalog entry in `aihw/`). The release was reported at the time as AMD making the
+documentation public (without NDA) while the MES firmware source itself remained under
+internal legal review `[secondary]`
+(<https://www.phoronix.com/news/AMD-MES-Firmware-Docs>, 2024-05-09).

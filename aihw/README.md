@@ -3238,6 +3238,13 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   canonical index for public PDF ISAs: RDNA 1 / 2 / 3 / 3.5 / 4, CDNA 1 / 2 / 3 / 4 / 5,
   Vega / GCN 3, plus the RDNA 3 MES (micro engine scheduler) firmware overview;
   check revision + hardware target; `tensorverify/` is the canonical ISA-verification layer.
+- **Micro Engine Scheduler Specification (RDNA 3 MES firmware, GPUOpen)** —
+  <https://gpuopen.com/download/micro_engine_scheduler.pdf>; 54-page PDF internally dated
+  April 2024, published May 2024 (announced 2024-05-09); MES firmware + Queue Manager
+  scheduling architecture for RDNA 3 (two-level scheduling, scheduler API/context/API
+  processor/core scheduler/interrupt handler, round-robin + four priority levels, MES API
+  surface pp. 16-46); an architecture overview, explicitly not a programming guide or ISA;
+  cross-ref `isa-sage` Ch. 8.6.
 - **GPUOpen: AMD machine-readable GPU ISA documentation** —
   <https://gpuopen.com/machine-readable-isa/>;
   XML ISA specifications (instructions, encodings, operands, data formats, descriptions)
