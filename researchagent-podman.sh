@@ -63,13 +63,11 @@
 #   Go toolchain - this repo has zero .go files.
 #   GPU execution / compute-sanitizer / rocprof - requires real GPUs.
 #
-# OpenCode state (provider logins, sessions, cache) is mounted from the host, so you only
-# authenticate once:
-#   ~/.config/opencode        -> /home/dev/.config/opencode
-#   ~/.local/share/opencode   -> /home/dev/.local/share/opencode
-#   ~/.cache/opencode         -> /home/dev/.cache/opencode
-#   (~/.config/opencode/service.json is masked with an empty JSON object in the container — ignored;
-#    only opencode.json / opencode.jsonc global config applies there.)
+# OpenCode config is COPIED (not bind-mounted) into the container at launch: opencode.json(c),
+# cli.json, auth.json (if present), and extension dirs (plugins/skills/commands/agents/themes)
+# from ~/.config/opencode. Sessions and cache are container-local/ephemeral (goal-loop state
+# lives in the repo's PROGRESS.md, not in sessions) — host and container never share an
+# opencode.db. service.json is deliberately never copied (ignored entirely).
 #
 # Build caching: toolchain layers are cached by podman, so repeat runs do not reinstall them.
 # On podman >= 4.4 the apt .debs, npm cache and rustup downloads also live in BuildKit-style
@@ -752,16 +750,18 @@ elif [ "$DIRECTIVE_INTERACTIVE" -eq 1 ]; then
   note "warning: --directive-interactive without --directive; opening the TUI as usual."
 fi
 
-mkdir -p \
-  "$HOME/.config/opencode" \
-  "$HOME/.local/share/opencode" \
-  "$HOME/.cache/opencode"
-
-for d in "$HOME/.config/opencode" "$HOME/.local/share/opencode" "$HOME/.cache/opencode"; do
-  if [ ! -w "$d" ]; then
-    note "warning: $d is not writable; OpenCode cannot save state there (fix its ownership)."
-  fi
+# Stage a copy of the host OpenCode config (see header): whitelist-copy config files + auth +
+# extension dirs into $CTX/ocfg (0700 temp dir, removed by the cleanup trap). Sessions/cache
+# are NOT copied or mounted — the container starts with a fresh, ephemeral session store.
+OPENCODE_CFG_STAGE="$CTX/ocfg"
+mkdir -p "$OPENCODE_CFG_STAGE"
+for _f in opencode.json opencode.jsonc cli.json auth.json; do
+  if [ -f "$HOME/.config/opencode/$_f" ]; then cp -a "$HOME/.config/opencode/$_f" "$OPENCODE_CFG_STAGE/"; fi
 done
+for _d in plugins skills commands agents themes; do
+  if [ -d "$HOME/.config/opencode/$_d" ]; then cp -a "$HOME/.config/opencode/$_d" "$OPENCODE_CFG_STAGE/"; fi
+done
+unset _f _d
 
 RUN_ARGS=(
   --rm -it
@@ -769,23 +769,12 @@ RUN_ARGS=(
   --security-opt label=disable
   -v "$REPO_DIR:/content"
   -w /content
-  -v "$HOME/.config/opencode:/home/dev/.config/opencode"
-  -v "$HOME/.local/share/opencode:/home/dev/.local/share/opencode"
-  -v "$HOME/.cache/opencode:/home/dev/.cache/opencode"
+  -v "$OPENCODE_CFG_STAGE:/home/dev/.config/opencode"
   -e "TERM=${TERM:-xterm-256color}"
   -e "COLORTERM=${COLORTERM:-truecolor}"
 )
 
-# Ignore the host's service.json in the container (host desktop/service registration must not
-# leak into container OpenCode; global config is opencode.json/opencode.jsonc only). Masking the
-# single file with a read-only empty JSON object hides it while the rest of ~/.config/opencode
-# (auth.json, opencode.json(c), plugins) mounts normally. (A /dev/null mask fails: OpenCode
-# parses service.json and empty input is invalid JSON.) The mask file lives in $CTX, which the
-# cleanup trap already removes.
-if [ -f "$HOME/.config/opencode/service.json" ]; then
-  printf '{}\n' > "$CTX/service.json.mask"
-  RUN_ARGS+=(-v "$CTX/service.json.mask:/home/dev/.config/opencode/service.json:ro")
-fi
+# (service.json needs no masking anymore: it is simply never copied into the staging dir.)
 
 # --userns=keep-id maps your host UID/GID inside the container. It is unavailable to
 # rootful podman, and running as root would make /content files root-owned anyway.
