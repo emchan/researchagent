@@ -81,3 +81,36 @@ From `instructionsets.com/ptx/categories/` `[verified]` (24 categories):
   [`notes/intel-amx.html`](../tensorverify/notes/intel-amx.html) (AMX), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html) (systolic vs vector).
 - hwaccel: CUDA/PTX kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).
 - aihw: NVIDIA memory hierarchy / coherence -> [`../aihw/`](../aihw/index.html).
+
+## 7.6 GigaThread Engine — no dedicated public specification (contrast §8.6) `[verified]`
+
+Counterpart check to the AMD MES document (§8.6): as of a 2026-12-13 search of NVIDIA's
+whitepapers, `docs.nvidia.com`, and the open GPU documentation set, NVIDIA does **not**
+appear to publish a dedicated GigaThread Engine specification comparable to AMD's 54-page
+MES firmware document (no public firmware/API-level architecture spec for the GigaThread
+Engine was found). Recorded as an explicit gap rather than left blank. Closest primary
+sources `[verified]`:
+
+- **Fermi (GF100) whitepaper (2010)** — the most detailed dedicated treatment: a two-level
+  distributed thread scheduler in which the chip-level GigaThread global work-distribution
+  engine schedules thread blocks to SMs while per-SM warp schedulers issue warps; credited
+  with <25 us application context switching and concurrent kernel execution
+  (<https://www.nvidia.com/content/PDF/fermi_white_papers/NVIDIA_Fermi_Compute_Architecture_Whitepaper.pdf>).
+- **Volta / Turing / Ampere whitepapers** — the GigaThread Engine appears in block diagrams
+  (spanning the GPCs, attached to the host interface) with little functional detail
+  (Volta: <https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/volta-architecture-whitepaper.pdf>;
+  Turing: <https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf>;
+  Ampere GA102: <https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.pdf>).
+- **Ampere A100 whitepaper, MIG section** — the most detailed modern functional description:
+  the Sys Pipe, "part of the new A100 GigaThread Engine", communicates with the host CPU and
+  schedules work to a GPC/SMs in a GPU slice (seven Sys Pipes for MIG compute instances)
+  (<https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf>).
+- **open-gpu-doc register manuals** (Volta/Turing/Ampere, <https://github.com/NVIDIA/open-gpu-doc>) —
+  the driver-visible scheduling machinery at register level (PFIFO runlists/channels, PBDMA
+  pushbuffers/GPFIFO, compute-class methods): the closest register-level analogue to the MES
+  API documentation, but not a GigaThread architecture specification.
+- **GSP / GSP-RM** — NVIDIA's modern firmware counterpart to MES-style scheduling/resource
+  management runs on the RISC-V GPU System Processor (since Turing); it is documented mainly
+  through the open GPU kernel-modules source and the Nova driver's GSP-interface
+  stabilization work, with no standalone public architecture-spec PDF found `[secondary]`
+  (role description); the GigaThread Engine itself remains documented only as above.
