@@ -135,6 +135,13 @@ a topic is already covered.
   narrow/wide widths with bars shown; `researchagent-check-html` fails both classes). The
   pass begins from the checker census (every figure/table/chart/bar enumerated per page) and
   dispositions each enumerated item — sampling never passes an enumerable class.
+  It also runs a concurrent-write duplicate audit over every file touched in the run:
+  duplicated injected controls/snippets/CSS, sections, rows, captions, TOC/catalog entries,
+  chart items, stray near-duplicate files, diverging dated-vs-index copies, duplicated
+  adjacent blocks, and interleaved hunks left by overlapping or interrupted writers
+  (parallel agents, repeated attempts, host edits during a container run) are enumerated,
+  removed via generators, and outputs regenerated idempotently; a "none found" claim must
+  state the census method used.
   Findings are fixed or
   honestly recorded as gaps in PROGRESS.md; the producing agent does not
   grade its own work ([REPORTING.md](REPORTING.md#review-checklist) is canonical).

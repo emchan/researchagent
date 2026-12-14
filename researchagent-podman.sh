@@ -22,7 +22,11 @@
 # transient failure), the host re-invokes with a continuation prompt — PROGRESS.md is the
 # agent's memory between attempts — up to --directive-attempts times (default 5). Each attempt
 # also has a wall-clock timeout (--directive-timeout seconds, default 7200 = 2h, 0 disables):
-# a stuck attempt is stopped and the goal restarts on the next attempt. Updater
+# a stuck attempt is stopped and the goal restarts on the next attempt. Context-size guard:
+# if an attempt logs 3 "Context size has been exceeded" errors (--directive-context-limit,
+# default 3, 0 disables), the host stops it and the next attempt restarts fresh from
+# PROGRESS.md; the agent is likewise instructed to checkpoint and shrink its own context
+# (tail/grep-only reads, summarized tool output, bounded subagents) after repeated exceedances. Updater
 # runs rescan all subprojects/sections against their README tasks (root README "Rescan
 # everything on updater runs" directive) and verify every section filled-in and up to date
 # before COMPLETE. Before declaring COMPLETE the agent also runs an adversarial doubleagent
@@ -34,7 +38,11 @@
 # to the main report at its own depth (subproject mains: to the root index), with fixed-bar/sidebar
 # overlap hit-tested (bars shown); theme/layout switchers present + persisted; scan tracked
 # Markdown for Jekyll/Liquid breakers
-# (researchagent-check-liquid: balanced raw/endraw per file, no malformed tokens); confirm rich mouseover payloads + de-overlapped shared-cell chart
+# (researchagent-check-liquid: balanced raw/endraw per file, no malformed tokens); run a
+# concurrent-write duplicate audit over every touched file (duplicated injected blocks,
+# sections/rows/captions, stray near-duplicate files, diverging dated-vs-index copies,
+# interleaved hunks — census all touched files, remove via generators, regenerate
+# idempotently); confirm rich mouseover payloads + de-overlapped shared-cell chart
 # items; fix findings or record gaps).
 # Exit status: 0 on COMPLETE/BLOCKED, otherwise the last attempt's failure (1 if it exited
 # cleanly but never completed). The agent is also instructed never to push to GitHub or any
@@ -117,6 +125,7 @@ DIRECTIVE_INTERACTIVE=0
 DIRECTIVE_TMP=""
 DIRECTIVE_ATTEMPTS="${RESEARCHAGENT_DIRECTIVE_ATTEMPTS:-5}"
 DIRECTIVE_TIMEOUT="${RESEARCHAGENT_DIRECTIVE_TIMEOUT:-7200}"
+CONTEXT_LIMIT="${RESEARCHAGENT_CONTEXT_LIMIT:-3}"
 DIRECTIVE_CONTAINER=""
 RECORDED_AT_LINE=0
 OPENCODE_ARGS=()
@@ -144,6 +153,9 @@ Usage: researchagent-podman.sh [options] [-- opencode-args...]
   --directive-timeout S  per-attempt wall-clock timeout in seconds (default: 7200;
                       0 disables). A timed-out (stuck) attempt is stopped and restarted
                       as the next goal attempt.
+  --directive-context-limit N  context-size guard (default: 3; 0 disables). After N
+                      "Context size has been exceeded" errors in one attempt, the host
+                      stops it and the next attempt restarts fresh from PROGRESS.md.
   -h, --help      show this help
 
 Environment:
@@ -156,6 +168,8 @@ Environment:
   RESEARCHAGENT_DIRECTIVE         directive text (optional; --directive flags override)
   RESEARCHAGENT_DIRECTIVE_ATTEMPTS  goal-mode attempts (default: 5)
   RESEARCHAGENT_DIRECTIVE_TIMEOUT   per-attempt timeout seconds (default: 7200; 0 = none)
+  RESEARCHAGENT_CONTEXT_LIMIT   context-exceeded errors per attempt before host stops it
+                      and restarts fresh (default: 3; 0 = off)
   RESEARCHAGENT_MODEL     preferred model (default: lmstudio-nimo/qwen/qwen4-35b-a3b;
                           an explicit --model wins; empty disables the preference)
 
@@ -184,6 +198,10 @@ while [ "$#" -gt 0 ]; do
       [ "$#" -ge 2 ] || die "--directive-timeout needs an argument"
       DIRECTIVE_TIMEOUT="$2"; shift 2 ;;
     --directive-timeout=*) DIRECTIVE_TIMEOUT="${1#--directive-timeout=}"; shift ;;
+    --directive-context-limit)
+      [ "$#" -ge 2 ] || die "--directive-context-limit needs an argument"
+      CONTEXT_LIMIT="$2"; shift 2 ;;
+    --directive-context-limit=*) CONTEXT_LIMIT="${1#--directive-context-limit=}"; shift ;;
     --directive)
       [ "$#" -ge 2 ] || die "--directive needs an argument"
       if [ -n "$DIRECTIVE" ]; then DIRECTIVE="$DIRECTIVE
@@ -212,6 +230,10 @@ esac
 
 case "$DIRECTIVE_TIMEOUT" in
   ''|*[!0-9]*) die "--directive-timeout must be a non-negative integer (got: $DIRECTIVE_TIMEOUT)" ;;
+esac
+
+case "$CONTEXT_LIMIT" in
+  ''|*[!0-9]*) die "--directive-context-limit must be a non-negative integer (got: $CONTEXT_LIMIT)" ;;
 esac
 
 # Preferred model (see header): injected only when the caller picked no model themselves.
@@ -842,9 +864,9 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
   rc=0
   while :; do
     if [ "$attempt" -gt 1 ]; then
-      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; begin from the checker census (every figure/table/chart/bar enumerated per page) and disposition each enumerated item — sampling never passes an enumerable class; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped, reader theme/layout switchers (Light/Dark/Auto + sidebar/tabs where supported) present and persisted; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL NOT YET COMPLETE (attempt $attempt of $DIRECTIVE_ATTEMPTS): re-read PROGRESS.md in /content — the latest directive entry and the previous progress entries are your state; continue from there, do not restart from scratch. Pursue the goal to verified completion: when something fails or is ambiguous, investigate and try another approach instead of stopping at partial progress. Stop before completion only if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record what you tried. Context hygiene: if "Context size has been exceeded" errors recur 3 times in one session, checkpoint state to PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md — the host also stops an attempt after 3 such errors and restarts it with fresh, reduced context. Append timestamped progress entries (append only; never rewrite existing entries) and finish with exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; begin from the checker census (every figure/table/chart/bar enumerated per page) and disposition each enumerated item — sampling never passes an enumerable class; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped, reader theme/layout switchers (Light/Dark/Auto + sidebar/tabs where supported) present and persisted; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE; run a concurrent-write duplicate audit over every file touched in the run — duplicated injected controls/snippets/CSS, sections/rows/captions/TOC/catalog/chart items, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks, and interleaved hunks from overlapping or interrupted writers (host and container, parallel agents, repeated attempts): enumerate all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators, regenerate idempotently, and record the census method if none found); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     else
-      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; begin from the checker census (every figure/table/chart/bar enumerated per page) and disposition each enumerated item — sampling never passes an enumerable class; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped, reader theme/layout switchers (Light/Dark/Auto + sidebar/tabs where supported) present and persisted; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
+      PROMPT="GOAL: read the latest directive entry in PROGRESS.md in /content and pursue it to verified completion — treat the directive as a persistent goal, not a one-shot request. Work autonomously through errors, ambiguity, and partial progress: investigate, try alternatives, and keep going instead of handing back early. Only stop before completion if absolutely necessary (human-only input, unobtainable credentials/access, or a destructive/irreversible action) and record exactly what you tried. Context hygiene: if "Context size has been exceeded" errors recur 3 times in one session, checkpoint state to PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md — the host also stops an attempt after 3 such errors and restarts it with fresh, reduced context. Append timestamped progress entries to PROGRESS.md as you work (append only; never rewrite existing entries) and finish with a completion entry containing exactly '- Status: COMPLETE' (goal verifiably done, with evidence) or '- Status: BLOCKED' (absolute blocker, with attempts made). Do not push to GitHub or any remote and do not merge branches for publication; leave all changes uncommitted in the working tree for an external reviewer to inspect and push. Rescan all subprojects and sections against their README tasks/deliverables on this run — do not assume previously filled sections are current; verify each section is filled in and up to date (or honestly marked not checked/gap in PROGRESS.md) before declaring COMPLETE — after an adversarial doubleagent pass (spawn the doubleagent subagent to question every factual claim, re-verify against primary sources, hunt outdated versions/dates/links, challenge duplication, and confirm tidy camera-ready order (including table cells wrapping more than 2 lines: widen columns where possible, otherwise horizontally scrollable with header rows frozen on page scroll (never vertically scrolling tables); verify every [not-checked]/gap cell is intentional rather than a leftover placeholder, every mentioned file/path such as notes/*.html is a working relative link at the correct directory depth, every subpage/mirror uses the same theme (light/dark mode, palette, typography) as its main report page, and every subpage/mirror back-links to its main report page at its own depth, every subproject main page back-links to the repository root index, and fixed bars/sidebars pass overlap hit-tests with detail bars shown; begin from the checker census (every figure/table/chart/bar enumerated per page) and disposition each enumerated item — sampling never passes an enumerable class; confirm chart items carry rich mouseover payloads and shared-cell items are deterministically de-overlapped, reader theme/layout switchers (Light/Dark/Auto + sidebar/tabs where supported) present and persisted; scan tracked Markdown for Jekyll/Liquid build breakers (per-file raw/endraw balance, no malformed percent-brace tokens) and fix before COMPLETE; run a concurrent-write duplicate audit over every file touched in the run — duplicated injected controls/snippets/CSS, sections/rows/captions/TOC/catalog/chart items, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks, and interleaved hunks from overlapping or interrupted writers (host and container, parallel agents, repeated attempts): enumerate all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators, regenerate idempotently, and record the census method if none found); fix its findings or record gaps honestly — do not grade your own work). Directive: $DIRECTIVE"
     fi
     note "Running directive via OpenCode in ${IMAGE} (goal mode, attempt ${attempt}/${DIRECTIVE_ATTEMPTS}; progress appended to PROGRESS.md)..."
     rc=0
@@ -853,29 +875,43 @@ if [ -n "$DIRECTIVE" ] && [ "$DIRECTIVE_INTERACTIVE" -eq 0 ]; then
     podman run --name "$cname" "${RUN_ARGS[@]}" "$IMAGE" opencode run "${OPENCODE_MODEL_ARGS[@]}" "${OPENCODE_ARGS[@]}" "$PROMPT" &
     run_pid=$!
     timed_out=0
-    if [ "$DIRECTIVE_TIMEOUT" -gt 0 ]; then
+    ctx_overflow=0
+    stop_attempt() {
+      podman stop --time 10 "$cname" >/dev/null 2>&1 || true
+      for _ in 1 2 3 4 5; do
+        kill -0 "$run_pid" 2>/dev/null || break
+        sleep 1
+      done
+      kill "$run_pid" 2>/dev/null || true
+    }
+    if [ "$DIRECTIVE_TIMEOUT" -gt 0 ] || [ "$CONTEXT_LIMIT" -gt 0 ]; then
       poll=15
-      if [ "$DIRECTIVE_TIMEOUT" -lt "$poll" ]; then poll="$DIRECTIVE_TIMEOUT"; fi
+      if [ "$DIRECTIVE_TIMEOUT" -gt 0 ] && [ "$DIRECTIVE_TIMEOUT" -lt "$poll" ]; then poll="$DIRECTIVE_TIMEOUT"; fi
       start_ts="$(date +%s)"
       while kill -0 "$run_pid" 2>/dev/null; do
         sleep "$poll"
         now_ts="$(date +%s)"
-        if [ $((now_ts - start_ts)) -ge "$DIRECTIVE_TIMEOUT" ]; then
+        if [ "$DIRECTIVE_TIMEOUT" -gt 0 ] && [ $((now_ts - start_ts)) -ge "$DIRECTIVE_TIMEOUT" ]; then
           timed_out=1
           note "timeout: attempt ${attempt}/${DIRECTIVE_ATTEMPTS} exceeded ${DIRECTIVE_TIMEOUT}s — stopping stuck container ${cname} (goal will restart)..."
-          podman stop --time 10 "$cname" >/dev/null 2>&1 || true
-          for _ in 1 2 3 4 5; do
-            kill -0 "$run_pid" 2>/dev/null || break
-            sleep 1
-          done
-          kill "$run_pid" 2>/dev/null || true
+          stop_attempt
           break
+        fi
+        if [ "$CONTEXT_LIMIT" -gt 0 ]; then
+          ctx_count="$(podman logs "$cname" 2>/dev/null | grep -c "Context size has been exceeded" || true)"
+          case "$ctx_count" in ''|*[!0-9]*) ctx_count=0 ;; esac
+          if [ "$ctx_count" -ge "$CONTEXT_LIMIT" ]; then
+            ctx_overflow=1
+            note "context limit: attempt ${attempt}/${DIRECTIVE_ATTEMPTS} logged ${ctx_count} 'Context size has been exceeded' errors (>= ${CONTEXT_LIMIT}) — stopping container ${cname}; next attempt restarts fresh from PROGRESS.md with reduced context..."
+            stop_attempt
+            break
+          fi
         fi
       done
     fi
     wait "$run_pid" || rc=$?
     DIRECTIVE_CONTAINER=""
-    if [ "$timed_out" -eq 1 ]; then rc=124; fi
+    if [ "$timed_out" -eq 1 ]; then rc=124; elif [ "$ctx_overflow" -eq 1 ]; then rc=125; fi
     status_now="$(directive_status || true)"
     case "$status_now" in
       COMPLETE)
