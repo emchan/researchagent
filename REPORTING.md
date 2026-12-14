@@ -247,13 +247,13 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   research, writer, reviewer, or per-project subagents when requested or when work is large;
   return distilled findings. Keep per-agent context within local limits, often 64k tokens;
   reduce context or chunk work on timeouts. Follow any local API timeout strategy. If
-  "Context size has been exceeded" errors recur **3 times** in one session/attempt, reduce
+  "Context size has been exceeded" errors recur **10 times** in one session/attempt, reduce
   context immediately: checkpoint state to PROGRESS.md at once, switch to tail/grep/head-only
   reads, summarize long tool/checker output instead of ingesting it whole, and delegate large
   audits to bounded subagents; if the pressure persists, end the attempt without COMPLETE so
   the goal loop restarts a fresh session from the PROGRESS.md checkpoint (the host launcher
-  also stops an attempt after 3 such errors and restarts it fresh — `--directive-context-limit`,
-  default 3, 0 disables).
+  also stops an attempt after 10 such errors and restarts it fresh — `--directive-context-limit`,
+  default 10, 0 disables).
 - **Parallelism.** Run at most **3 subagents at a time**, usually with one main/orchestrator
   agent; queue remaining work and start more as slots free up. Preserve stricter local limits.
   Split independent topics, sources, chapters, sections, repositories, or output parts into

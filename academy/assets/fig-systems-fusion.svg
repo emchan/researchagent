@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" width="920" height="240" role="img" aria-label="Operator fusion and memory traffic">
+<style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}
+.box{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.3}.acc{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.3}.warn{fill:#fde8d7;stroke:#b45309;stroke-width:1.3}
+.arr{stroke:#1f3b5c;stroke-width:1.4;fill:none;marker-end:url(#a))}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b5c"/></marker></defs>
+<rect x="0" y="0" width="920" height="240" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26">Why kernels/systems matter: fuse work to avoid memory round-trips</text>
+<text class="b" x="40" y="58" font-weight="600">Unfused (3 kernels)</text>
+<rect class="box" x="40" y="72" width="90" height="36" rx="6"/><text class="b" x="85" y="95" text-anchor="middle">matmul</text>
+<path class="arr" d="M130,90 L170,90"/><rect class="warn" x="170" y="72" width="80" height="36" rx="6"/><text class="s" x="210" y="88" text-anchor="middle">write/read</text><text class="s" x="210" y="101" text-anchor="middle">DRAM</text>
+<path class="arr" d="M250,90 L290,90"/><rect class="box" x="290" y="72" width="70" height="36" rx="6"/><text class="b" x="325" y="95" text-anchor="middle">bias</text>
+<path class="arr" d="M360,90 L400,90"/><rect class="warn" x="400" y="72" width="80" height="36" rx="6"/><text class="s" x="440" y="88" text-anchor="middle">write/read</text><text class="s" x="440" y="101" text-anchor="middle">DRAM</text>
+<path class="arr" d="M480,90 L520,90"/><rect class="box" x="520" y="72" width="70" height="36" rx="6"/><text class="b" x="555" y="95" text-anchor="middle">ReLU</text>
+<text class="s" x="330" y="132" text-anchor="middle">3 launches, 4 extra global-memory trips</text>
+
+<text class="b" x="40" y="170" font-weight="600">Fused (1 kernel)</text>
+<rect class="acc" x="40" y="184" width="260" height="36" rx="8"/><text class="b" x="170" y="207" text-anchor="middle">matmul + bias + ReLU  (in registers)</text>
+<text class="s" x="360" y="207">1 launch, data stays on-chip between steps</text>
+<text class="s" x="18" y="232">Most LLM ops are memory-bound at small batch: saving memory traffic beats adding FLOPs.</text>
+</svg>

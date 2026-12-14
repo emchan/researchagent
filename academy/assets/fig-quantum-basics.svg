@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" width="920" height="240" role="img" aria-label="Quantum qubit and post-quantum timeline">
+<style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}
+.box{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.3}.acc{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.3}.warn{fill:#fde8d7;stroke:#b45309;stroke-width:1.3}.bad{fill:#fee2e2;stroke:#b3261e;stroke-width:1.3}
+.arr{stroke:#1f3b5c;stroke-width:1.4;fill:none;marker-end:url(#a))}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b5c"/></marker></defs>
+<rect x="0" y="0" width="920" height="240" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26">Quantum basics: a qubit is a probability coin; crypto faces a deadline</text>
+<text class="b" x="70" y="58" font-weight="600">Qubit (before measurement)</text>
+<circle cx="120" cy="120" r="52" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M120,68 L120,172" stroke="#7c3aed" stroke-dasharray="4 3"/>
+<path d="M68,120 L172,120" stroke="#7c3aed" stroke-dasharray="4 3"/>
+<circle cx="145" cy="92" r="5" fill="#1f3b5c"/><text class="s" x="154" y="90">state</text>
+<text class="b" x="120" y="62" text-anchor="middle">|0⟩</text>
+<text class="b" x="120" y="190" text-anchor="middle">|1⟩</text>
+<text class="s" x="120" y="212" text-anchor="middle">measure → 0 or 1 (probabilistic)</text>
+
+<text class="b" x="360" y="58" font-weight="600">Why error correction is hard</text>
+<rect class="box" x="320" y="75" width="90" height="36" rx="6"/><text class="b" x="365" y="98" text-anchor="middle">many noisy</text><text class="s" x="365" y="125" text-anchor="middle">physical qubits</text>
+<path class="arr" d="M410,93 L455,93"/>
+<rect class="acc" x="455" y="75" width="100" height="36" rx="6"/><text class="b" x="505" y="98" text-anchor="middle">1 logical qubit</text><text class="s" x="505" y="125" text-anchor="middle">error-corrected</text>
+<text class="s" x="430" y="155" text-anchor="middle">need rate below a threshold;</text>
+<text class="s" x="430" y="170" text-anchor="middle">overhead is huge (today: demo scale)</text>
+
+<text class="b" x="700" y="58" font-weight="600">Crypto deadline (harvest now, decrypt later)</text>
+<rect class="warn" x="610" y="78" width="110" height="34" rx="6"/><text class="s" x="665" y="100" text-anchor="middle">record traffic now</text>
+<path class="arr" d="M720,95 L760,95"/>
+<rect class="bad" x="760" y="78" width="120" height="34" rx="6"/><text class="s" x="820" y="100" text-anchor="middle">future Shor breaks RSA/ECC</text>
+<path class="arr" d="M665,112 L665,150 L760,150"/>
+<rect class="acc" x="760" y="133" width="120" height="34" rx="6"/><text class="s" x="820" y="155" text-anchor="middle">migrate to PQC now</text>
+<text class="s" x="760" y="190" text-anchor="middle">defense: post-quantum crypto (PQC)</text>
+</svg>

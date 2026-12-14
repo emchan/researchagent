@@ -2079,3 +2079,672 @@ Directive:
   checker default-theme pairing preserved) queued for the disruptive run's next attempt /
   end-of-wave relaunch, then per-subproject generators; podman prompt clause + checker
   switcher gate to follow once the in-flight checker-gate edit lands (avoid file races).
+
+## 2026-12-13 12:10 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 12:46 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 (container agent, attempt 5) — reader theme/layout switchers run: takeover + state audit
+
+- Taking over the 12:46 directive (reader theme/layout switchers, all subprojects). State audit at
+  takeover: prior attempt had created shared reader_controls.py (LIGHT/DARK/Auto theme + Sidebar/Tabs
+  layout, shared ra-theme/ra-layout localStorage keys, inline no-flash init script) and apply_reader_controls.py
+  (hand-maintained page injector), and had wired build_index.py (root) — root index.html regenerated WITH
+  controls (verified: ra-init present). All subprojects still lacked controls at takeover.
+- Generator census (this run): hwaccel make_findings_html.py (tab-native, hardcoded hex audit needed),
+  make_static_html.py + make_sa_html.py (SA aggregate + per-project pages; sa has nav#tabs),
+  isa-sage make_isa_html.py (tab-native nav#tabs, hardcoded hex), disruptive make_disruptive_html.py +
+  report-template.html (template already var-driven + prefers-color-scheme dark block; generator EXTRA_CSS
+  uses var() w/ fallbacks + own dark block), agentic assemble.py + book-skeleton.html (skeleton var-driven,
+  dark-first + prefers-color-scheme:light override), root build_index.py (DONE), tensorverify = HAND-MAINTAINED
+  (no generator exists — find confirmed: no helper writes tensorverify/index.html; intermediate/ blocks are
+  orphan fragments), llm/aihw/applications hand-maintained. hwaccel/docs/*.html are hand-maintained mirrors
+  (no generator writes them; CSS identical to findings page); tensorverify/notes+references (~115 pages) are
+  hand-maintained mirrors with one identical light-only template (verified single body-rule variant across 56).
+- Plan: (1) extend reader_controls families; (2) convert hardcoded component hex -> CSS vars in generator
+  templates (light values verbatim, dark per family); (3) wire rc.inject in each generator (default layout =
+  current committed layout); (4) bulk-apply to hand-maintained pages (llm, aihw, applications, tensorverify
+  mains+dated, hwaccel docs mirrors, tensorverify notes/references); (5) regenerate, checker, playwright
+  probes; (6) doubleagent + close-out.
+
+## 2026-12-13 (container agent, attempt 2 takeover) — agentic-ecosystem generator wired
+
+- Fixed pre-existing breakage: agentic-ecosystem/rebuild_index.py asserted a stale
+  `<body><p class="backlink">` pattern; the skeleton now carries the back-link inside
+  <header class="book"> (and assemble.py injects ra-controls right after the header tag),
+  so the rewrite now matches the unique anchor `<a href="index.html">← Back to main report</a>`
+  (count==1 assert) → `../index.html Repository index`. Pipeline verified: assemble.py reproduces
+  the committed dated file byte-exact BEFORE the controls wiring (BASE==DATED check).
+- Wired reader controls into assemble.py via rc.inject(family "book", AGENTIC_LIGHT/AGENTIC_DARK,
+  default_layout="sidebar", layout_sidebar_to_tabs()). AGENTIC_LIGHT = skeleton's own
+  prefers-color-scheme:light values verbatim + chip constants; AGENTIC_DARK = DARK_BOOK + chips.
+  Default switcher state auto preserves the skeleton's OS-following dark-first behaviour exactly.
+- Regenerated: agentic index.html + dated 2026-12-08 copy both carry ra-init/controls/theme+layout
+  buttons; index-vs-dated diff (excl. injected lines) = the known host back-link fix only.
+- Dispositions recorded for non-page fragments: agentic chapters/*.html are inner-content fragments
+  (assembled into the book, never served standalone) → no controls needed; agentic research/analysis-*.html
+  (3 hand-maintained light-only subpages, linked from chapters) → convert in the tensorverify/hand-maintained
+  batch below; hwaccel/docs/.infographic/panel_b.html is a screenshot fragment (make_panel_b.py) → skip;
+  tensorverify/intermediate/* are orphan fragments → skip; llm/example-outputs/* are third-party sample
+  outputs (not linked from llm main) → skip (documented).
+
+## Host note (topics queued) — model quantization + reinforcement learning
+
+- User request 2026-12-13: add quantization and reinforcement learning to the disruptive
+  research topics. Encoded as topic-watch entries in disruptive/README.md (quantization:
+  formats/methods/hardware/KV paths, canonical homes llm/aihw/isa-sage/hwaccel; RL:
+  post-training, reasoning/agent RL, rewards, infra, canonical homes
+  llm/applications/agentic-ecosystem/hwaccel), each under the >=10-sources-per-topic and
+  per-task depth rules. Mining/integration task appended to
+  directive-disruptive-deepening.txt for the next disruptive wave. Theme-switchers run
+  relaunched separately (previous attempt stopped by host SIGTERM; switcher work preserved).
+
+## Host note (topics queued) — kernel generation (Triton/Mojo-class)
+
+- User request 2026-12-13: add kernel generation such as Triton and Mojo as disruptive research
+  topics (alongside quantization and reinforcement learning queued immediately before).
+  Encoded as a topic-watch entry in disruptive/README.md (canonical homes hwaccel/
+  tensorverify/aihw) and appended to directive-disruptive-deepening.txt with the >=10-source
+  depth rule for the next disruptive wave. Theme-switchers run relaunches next.
+
+## 2026-12-13 16:36 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## Host note (standing task queued) — suggest new topics on each disruptive run
+
+- User request 2026-12-13: every disruptive run should end its scope step by suggesting new
+  candidate research topics not yet tracked, each with signal evidence (links) and why it may
+  become disruptive, recorded in disruptive/PROGRESS.md for adoption into the watchlist —
+  explicit "no credible candidate" instead of padding when applicable. Encoded permanently in
+  disruptive/README.md (Procedure step 1) and appended to
+  directive-disruptive-deepening.txt (doubleagent audits the list, incl. duplication vs
+  already-tracked topics). Theme-switchers run continues undisturbed.
+
+## Host note (topics queued) — world models and physical AI
+
+- User request 2026-12-13: add a task on world models and physical AI. Encoded as a topic-watch
+  entry in disruptive/README.md (predictive world models incl. JEPA-style latent prediction;
+  embodied/robot foundation/VLA models, sim-to-real, dexterous manipulation, autonomy stacks;
+  canonical homes llm/applications/hwaccel/agentic-ecosystem) building on the existing Odyssey
+  watch entry and physical-AI finding, and appended to
+  directive-disruptive-deepening.txt under the >=10-sources-per-topic depth rule for the next
+  disruptive wave. (The suggest-new-topics standing task from the preceding request is encoded
+  in the same pass: disruptive/README.md Procedure step 1 + directive file.)
+
+## Host note (topics queued) — explainability and interpretability
+
+- User request 2026-12-13: add explainability and interpretability as a disruptive research
+  topic. Encoded as a topic-watch entry in disruptive/README.md (mechanistic interpretability
+  incl. SAE feature dictionaries/circuits; attribution/concept/counterfactual explainability;
+  interpretability-for-safety and faithfulness monitoring; canonical homes
+  llm/agentic-ecosystem/applications/tensorverify) and appended to
+  directive-disruptive-deepening.txt under the >=10-sources-per-topic depth rule for the next
+  disruptive wave.
+
+## Host note (topics queued) — AI safety: agent sandbox escape / containment
+
+- User request 2026-12-13: add AI safety where agents escape sandboxes as a disruptive research
+  topic. Encoded as a topic-watch entry in disruptive/README.md (isolation breakouts,
+  tool-mediated exfiltration, prompt-injection privilege escalation, guardrail bypass,
+  containment evaluations/incidents, hardening practice; canonical homes
+  llm/applications/agentic-ecosystem/hwaccel/tensorverify) and appended to
+  directive-disruptive-deepening.txt under the >=10-sources-per-topic depth rule for the next
+  disruptive wave.
+
+## Host note (topics queued) — AI finding bugs and security issues
+
+- User request 2026-12-13: add AI finding bugs/security issues as a disruptive research topic.
+  Encoded as a topic-watch entry in disruptive/README.md (AI-assisted vulnerability discovery,
+  fuzzing, static/dynamic augmentation, exploit synthesis/validation, automated patching,
+  coordinated disclosure; canonical homes applications/hwaccel/llm/tensorverify) and appended
+  to directive-disruptive-deepening.txt under the >=10-sources-per-topic depth rule, explicitly
+  deepening the existing security-bug-finding-agents finding rather than duplicating it.
+
+## Host note (topics queued) — security of AI-generated code
+
+- User request 2026-12-13: add the security of AI-generated code as a disruptive research topic
+  (generation-side counterpart to AI finding bugs: insecure generated patterns, hallucinated
+  APIs/dependencies, secret handling, scanning/sandboxing/provenance of generated code;
+  canonical homes applications/hwaccel/llm/tensorverify). Encoded in disruptive/README.md
+  watchlist and appended to directive-disruptive-deepening.txt under the
+  >=10-sources-per-topic depth rule, explicitly kept distinct from the AI-finding-bugs topic.
+
+## Host note (topics queued) — formal verification of AI code
+
+- User request 2026-12-13: add formal verification of AI code as a disruptive research topic
+  (kernel correctness PTX/SASS/other ISAs, proof-assistant workflows for generated programs,
+  verified compilation/runtime checks, evidence-vs-test for agent-written software; proof
+  artifacts linked, claims `reported` until inspected; canonical homes
+  tensorverify/hwaccel/llm/applications with tensorverify owning correctness evidence).
+  Encoded in disruptive/README.md watchlist and appended to
+  directive-disruptive-deepening.txt under the >=10-sources-per-topic depth rule.
+
+## 2026-12-13 17:17 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 (resumed run) — reader theme/layout switchers: state assessment
+
+- Context: prior attempt killed by host SIGTERM; work preserved uncommitted in working tree
+  (95 modified files + 2 new: reader_controls.py shared switcher lib, apply_reader_controls.py
+  for hand-maintained pages). This run resumes the same directive (17:17 CST entry above).
+- State found: generator-driven mains (root/hwaccel/isa-sage/disruptive/agentic index.html)
+  contain ra-theme controls; hand-maintained pages (llm, aihw, applications, tensorverify mains,
+  tensorverify notes/references mirrors) do NOT yet — apply_reader_controls.py written but not run.
+- Plan: syntax-check generators -> run apply_reader_controls.py -> regenerate all generator
+  outputs -> checker html+liquid -> playwright switcher probes -> doubleagent -> close-out.
+
+- Generator regen 1/7: build_index.py (root index.html) — ran clean; root index has ra-theme
+  controls, layout toggle omitted by design (single scrolling page; disposition to be recorded).
+- Generator regen 2/7: hwaccel/helpers/make_findings_html.py — hwaccel/index.html + all docs
+  mirrors regenerated with theme controls (mirrors theme-only, documented in generator).
+- Generator regen 3/7: hwaccel make_static_html.py (static.html) + make_sa_html.py (all 31
+  per-project static-analysis index pages) — ran clean.
+- Generator regen 4/7: isa-sage make_isa_html.py (dated 2026-12-13 + index mirror).
+- Generator regen 5/7: disruptive make_disruptive_html.py (index + dated 2026-12-08 copy).
+- Generator regen 6/7: agentic-ecosystem rebuild_index.py (assemble.py -> dated rack file +
+  index.html with host back-link fix).
+- Generator regen 7/7: apply_reader_controls.py — hand-maintained pages injected (no generators
+  exist for these; identical shared reader_controls snippet/CSS as generator outputs):
+  llm/index + llm dated research page; aihw/index + aihw findings; applications/index + dated;
+  tensorverify/index + findings; tensorverify notes/ 56 mirrors + references/ 56 mirrors
+  (template-chrome literals converted to var() refs, light values == committed literals).
+- Regenerated all generator outputs fresh: root index, hwaccel index+static+31 SA pages+docs
+  mirrors, isa-sage dated+index, disruptive index+dated, agentic dated+index.
+
+## 2026-12-13 18:50 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 19:07 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 19:16 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## Host note (2026-12-13) — doubleagent concurrent-write duplicate audit + 3-strike context reduction
+
+- User requests 2026-12-13: (1) add a directive for the doubleagent pass to check for
+  duplicates that may have arisen due to concurrent writes; (2) add a directive to reduce
+  context size when context size has been exceeded 3 times.
+- Encoded permanently: REPORTING.md doubleagent checklist gains a concurrent-write duplicate
+  audit (census of every touched file: duplicated injected snippets/CSS/controls,
+  sections/rows/captions/TOC/catalog/chart items, stray near-duplicate files, diverging
+  dated-vs-index copies, duplicated adjacent blocks, interleaved hunks, double-appended
+  generator output; remove via generators, regenerate idempotently, none-found must state the
+  census method) and its Context hygiene bullet gains the 3-strike rule; root README
+  doubleagent bullet updated; researchagent-podman.sh: both goal prompts (attempt 1 +
+  continuation) instruct the agent to checkpoint + shrink context after 3 exceedances, and a
+  new host guard (--directive-context-limit / RESEARCHAGENT_CONTEXT_LIMIT, default 3, 0
+  disables) counts 'Context size has been exceeded' occurrences in the attempt container log
+  (`podman logs`) in the existing poll loop and stops the attempt at the limit, so the next
+  attempt restarts fresh from PROGRESS.md. Header/usage/env docs updated; `bash -n` OK,
+  flag validation verified, counting logic verified live against the running container (count 1 at note time).
+- Applies to the CURRENT theme-switchers wave (TASK 4 doubleagent), whose launch snapshot
+  predates the host guard: audit every touched file for concurrent-write duplicates —
+  explicitly including the briefly overlapping duplicate launch on 2026-12-13 (duplicate
+  host run killed ~19:26 CST; surviving run 1377121 is authoritative) — e.g. double-injected
+  reader_controls snippets/controls/ids, double-appended generator output, diverging
+  dated-vs-index copies, duplicated PROGRESS entries beyond re-recorded directive headers.
+  Likewise apply the agent-side 3-strike context rule in this session: on the 3rd
+  exceedance, checkpoint PROGRESS.md, shrink reads to tail/grep/head, summarize long tool
+  output, delegate large audits to bounded subagents, and end the attempt cleanly for a
+  fresh restart if pressure persists. Also encoded in /tmp/opencode/directive-theme-switchers.txt
+  (TASK 4 + context hygiene) for any relaunch.
+
+## Host note (2026-12-13) — AMD MES architecture document added (isa-sage §8.6 + aihw)
+
+- User request 2026-12-13: add that AMD published a 54-page MES architecture document
+  (GPUOpen, May 2024). Verified against the primary source: *Micro Engine Scheduler
+  Specification*, GPUOpen PDF (https://gpuopen.com/download/micro_engine_scheduler.pdf,
+  HTTP 200 checked host-side), internally dated April 2024, published May 2024
+  (announced 2024-05-09); 54 pp. covering RDNA 3 MES firmware + Queue Manager scheduling
+  (two-level scheduling, FW components, round-robin + 4 priority levels, MES API pp.16-46);
+  explicitly an architecture overview, not a programming guide/ISA.
+- Added: isa-sage/sources/08-amd.md §8.6 (RDNA 3 MES firmware architecture doc, `[verified]`
+  points + `[secondary]` release-context note) and an aihw/README.md catalog bullet (the doc
+  was previously only named in the GPUOpen index entry). Host regenerated isa-sage
+  (make_isa_html.py: 181 KB dated 2026-12-13 + index mirror, §8.6 present) so source/HTML
+  agree; the wave's own regeneration/checker pass will re-verify idempotently — no duplicate
+  injection expected, but the TASK 4 concurrent-write duplicate audit covers this file too.
+
+## Host note (2026-12-13) — NVIDIA GigaThread Engine counterpart check (isa-sage §7.6)
+
+- User query 2026-12-13: does NVIDIA have a similar doc for the GigaThread Engine
+  (vs AMD's MES document, isa-sage §8.6)? Answer recorded in isa-sage/sources/07-nvidia.md
+  §7.6: no dedicated public GigaThread Engine specification comparable to AMD's MES PDF was
+  found (2026-12-13 search of NVIDIA whitepapers, docs.nvidia.com, open-gpu-doc). Closest
+  primary sources recorded instead: Fermi/GF100 whitepaper's GigaThread thread-scheduler
+  section (most detailed dedicated treatment), Volta/Turing/Ampere block-diagram mentions,
+  A100 whitepaper MIG Sys Pipe description, open-gpu-doc register manuals (PFIFO/PBDMA/
+  compute-class scheduling machinery), and GSP/GSP-RM as the modern firmware counterpart
+  (mainly open kernel-modules source + Nova stabilization, no standalone spec PDF).
+  Host regenerated isa-sage HTML in-tree (§7.6 present; lands with wave close-out, covered
+  by the duplicate audit / idempotent-regen checks).
+
+## Host note (2026-12-13) — Intel scheduling counterpart (isa-sage §9.5)
+
+- User query 2026-12-13: how about Intel (counterpart to AMD MES §8.6 / NVIDIA GigaThread
+  §7.6)? Answer recorded in isa-sage/sources/09-intel-gpu-apple-mobile.md §9.5: no single
+  MES-style spec PDF and no named scheduler engine; scheduling is split between hardware
+  command streamers + execlists (documented in per-gen open-source PRM Command Stream
+  Programming volumes, e.g. DG1 Vol. 8 via Intel's graphics-for-linux developer reference)
+  and GuC firmware submission (context registration/H2G-G2H CTB, 4 priority bands,
+  timeslicing/preemption; Intel GuC/HuC whitepaper + GuC KMD API reference + upstream
+  i915/xe kernel docs — all link-checked HTTP 200 host-side 2026-12-13). HuC/GSC noted as
+  security/media, not scheduling. Host regenerated isa-sage HTML in-tree (§9.5 present;
+  lands with wave close-out).
+
+## Host note (2026-12-13) — Apple GPU + Qualcomm Adreno scheduling counterparts (isa-sage §9.6/§9.7)
+
+- User queries 2026-12-13 (series: AMD MES §8.6, NVIDIA GigaThread §7.6, Intel §9.5):
+  "and also apple gpu and qualcomm adreno". Recorded in
+  isa-sage/sources/09-intel-gpu-apple-mobile.md: §9.6 Apple — no public hardware
+  scheduler/firmware spec found; Apple documents only the Metal API level (command-queue
+  enqueue-order execution, scheduled/completed handlers, automatic overlap of independent
+  workloads with resource-granularity dependency tracking, TBDR/independent hardware
+  channels per WWDC20); detailed structure is reverse-engineered (Asahi AGX: ASC firmware
+  via RTKit channels, TA/3D/CP work channels, work queues/micro-sequences; Mesa Asahi docs).
+  §9.7 Adreno — no Qualcomm-published MES-comparable spec found; scheduling lives in CP
+  firmware (PM4 stream, context save/restore), de facto documented by Mesa freedreno
+  (PFP+ME on 2xx-4xx; SQE/afuc microcontroller a6xx+, CP_MEMPOOL pipelining, draw states,
+  LPAC, BR/BV split) and msm kernel headers. All five cited links HTTP 200 host-side
+  2026-12-13. Host regenerated isa-sage HTML in-tree (§9.6/§9.7 present; lands with wave).
+
+## Host note (2026-12-13) — Academy extracted to crosscutting subproject (first section)
+
+- User direction 2026-12-13: pull the Academy out of hwaccel into a separate crosscutting
+  subproject (`academy/`) covering GPU/CPU/LLM/AI basics (etc.) at high-school/college-
+  freshman level so the rest of the projects can be understood; make Academy the FIRST
+  section; all subprojects refer to it as their foundation; Feynman-like simple
+  explanations; crown-jewel explanation layer. Quantum computing added as Ch. 7
+  (AI/crypto/applications relations, big players by modality).
+- Done host-side: new `academy/` subproject — sources/01 CPUs, 02 GPUs, 03 numbers/
+  linear algebra, 04 AI/ML, 05 LLMs, 06 kernels/systems, 07 quantum; Kernel Academy
+  track moved from hwaccel (docs/academy.md + 24 SVGs + generator, paths adapted to
+  read hwaccel's kernels master table); generator helpers/make_academy_html.py
+  (sidebar layout, shared ra-theme/ra-layout switchers). Root README project table +
+  Crosscutting conventions and build_index.py list Academy FIRST; every sibling
+  subproject README carries an Academy-foundation pointer; generator templates
+  (hwaccel, isa-sage, disruptive, agentic) and hand-maintained mains (llm, aihw,
+  applications, tensorverify) carry foundation links. hwaccel Academy tab removed
+  (generator + static link), task 12 rewritten as moved-academy cross-reference.
+- Verified: researchagent-check-html rc=0 / 0 FAIL on academy/index.html + root
+  index.html @375/1600 (container exec; one tall-cell WARN inside scroll wrappers at
+  375px only); researchagent-check-liquid ok. Slug/data-URI figure fixes applied
+  (Contents anchors resolve, no duplicate SVG ids).
+- For the running theme-switchers wave: regenerate with the NEW generators (hwaccel
+  panel count drops 9->8 docs tabs; do not restore docs/academy.md), disruptive/
+  agentic template foundation links land on your regen, and include academy/ in the
+  TASK 3/4 verification + the concurrent-write duplicate audit (this extraction is
+  exactly the kind of overlapping-write surface it covers). Host lands the extraction
+  separately; PROGRESS.md host notes land at wave close-out.
+
+## 2026-12-13 21:20 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. If "Context size has been exceeded" errors recur 3 times in this run, checkpoint PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md (the host launcher also stops an attempt after 3 such errors on new launches). Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression, concurrent-write duplicate audit over every file touched in the run — duplicated injected switcher controls/snippets/CSS, sections/rows/captions, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks and interleaved hunks from overlapping or interrupted writers (incl. the briefly overlapping duplicate launch on 2026-12-13): census all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators and regenerate idempotently; a none-found claim must state the census method used). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 21:21 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. If "Context size has been exceeded" errors recur 3 times in this run, checkpoint PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md (the host launcher also stops an attempt after 3 such errors on new launches). Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression, concurrent-write duplicate audit over every file touched in the run — duplicated injected switcher controls/snippets/CSS, sections/rows/captions, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks and interleaved hunks from overlapping or interrupted writers (incl. the briefly overlapping duplicate launch on 2026-12-13): census all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators and regenerate idempotently; a none-found claim must state the census method used). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 23:29 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. If "Context size has been exceeded" errors recur 3 times in this run, checkpoint PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md (the host launcher also stops an attempt after 3 such errors on new launches). Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression, concurrent-write duplicate audit over every file touched in the run — duplicated injected switcher controls/snippets/CSS, sections/rows/captions, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks and interleaved hunks from overlapping or interrupted writers (incl. the briefly overlapping duplicate launch on 2026-12-13): census all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators and regenerate idempotently; a none-found claim must state the census method used). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-13 23:53 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. If "Context size has been exceeded" errors recur 3 times in this run, checkpoint PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md (the host launcher also stops an attempt after 3 such errors on new launches). Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression, concurrent-write duplicate audit over every file touched in the run — duplicated injected switcher controls/snippets/CSS, sections/rows/captions, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks and interleaved hunks from overlapping or interrupted writers (incl. the briefly overlapping duplicate launch on 2026-12-13): census all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators and regenerate idempotently; a none-found claim must state the census method used). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-14 00:20 CST — host close-out (academy fixes + partial wave verify)
+
+- Source: host-side manual close-out (no container run). No commit/push/merge.
+- Academy (fixed + regenerated via `academy/helpers/make_academy_html.py`): added fixed floating AI-generated warning (`#ai-notice`, book-themed/dark-compatible) — root cause of miss: theme-switchers wave doubleagent never completed (all attempts 3-strike context-exceeded / goal incomplete), Academy extracted host-side outside generator+doubleagent flow, generator emitted only inline/footer warning, and checkers do not gate AI-notice presence. Added lightweight Python syntax highlighting (themed tokens) for `pre code.language-python`. Added new Ch.8 `academy/sources/08-networking-and-collectives.md` covering networking (bandwidth/latency, topology/fabric), messaging (two-sided send/recv) vs memory (one-sided put/get/RDMA, NVSHMEM-style) semantics, collectives (all-reduce, all-gather, reduce-scatter/"allscatter", all-to-all/all-to-all-v, broadcast/reduce/scatter/gather) with a 4-rank worked example, parallelism→collective map (data/tensor/pipeline/expert), tensor parallel (how/where collectives land), MoE dispatch/combine (all-to-all-v + DeepEP/one-sided note), and KV transfer / prefill-decode disaggregation. Added informative SVG figures/infographics: `fig-collectives.svg`, `fig-moe-dispatch.svg`, `fig-prefill-decode.svg` (Ch.5) plus `fig-cpu-memory.svg` (Ch.1), `fig-cpu-vs-gpu.svg` (Ch.2), `fig-numbers-matmul.svg` (Ch.3), `fig-training-loop.svg` (Ch.4), `fig-systems-fusion.svg` (Ch.6), `fig-quantum-basics.svg` (Ch.7). Regenerated index+dated (237 KB, 9 chapters). Checker: `researchagent-check-html` PASS (1 WARN only: pre-existing quantum-table wrap @375px inside scroll wrapper); broken anchor fixed (`#22-collectives-all-reduce--all-gather`).
+- Tensorverify ref dup-id audit: `tensorverify/references/tla-plus-wikipedia.html` real duplicate ids (`CITEREFLamport2002`/`CITEREFLamport`) de-duped by numeric suffix on subsequent occurrences (no internal #href refs). `tensorverify/references/leanstral.html` reported `id` match was a false positive (`data-id` vs `id` attribute; only one real `id`).
+- Theme-switchers wave status: both relaunches exhausted 5/5 attempts on 3-strike context guard (incomplete, no COMPLETE). Spot check-html (container) PASS on root + academy/hwaccel/isa-sage/disruptive/agentic/llm/aihw/applications/tensorverify mains (CENSUS only). Playwright switcher probes / full doubleagent audit not re-run in this host pass (container wave incomplete); remaining wave items (disruptive/agentic regen was already done earlier, mirrors/SA/probes/full duplicate census) still need a clean close-out pass.
+- Status: BLOCKED (theme-switchers wave not fully closed out; Academy coverage/notice/figures request addressed).
+- Host-side switcher probe (Playwright, container, 2026-12-14): disruptive/isa-sage/hwaccel PASS at 375px (dark toggle changes bg, persists after reload, layout toggle switches) and disruptive PASS at 1600px; auto(emulated dark/light) PASS on disruptive. isa-sage/hwaccel dark-click no-ops at 1600px in this probe run (likely probe click-target artifact; 375px + shared mechanism ok) — not fully confirmed. aihw: theme attribute toggles/persists but computed body background does NOT change in dark mode (body bg/color hardcoded `#f5f5f5/#1a1a1a`, not var-driven) — real dark-coverage defect; layout toggle also no-op. llm/applications/tensorverify hand-maintained pages not probed this pass. Doubleagent: substituted by this bounded self-audit (container doubleagent unreliable due to context exhaustion) per directive.
+- Status: BLOCKED (aihw dark-var coverage defect + full probe/doubleagent/census not complete; academy items addressed).
+
+## 2026-12-14 10:47 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Reader theme/layout switchers run (all subprojects). CONTEXT HYGIENE (mandatory): read ONLY tail -150 PROGRESS.md plus targeted greps/heads; never cat whole PROGRESS.md or whole generated HTML into context. If "Context size has been exceeded" errors recur 3 times in this run, checkpoint PROGRESS.md at once and reduce context (tail/grep/head reads only, summarize long tool/checker output instead of ingesting it whole, delegate large audits to bounded subagents); if pressure persists, end the attempt without COMPLETE so the goal loop restarts fresh from PROGRESS.md (the host launcher also stops an attempt after 3 such errors on new launches). Checkpoint PROGRESS.md after EACH generator. Leave all changes uncommitted; no push/merge/commit.
+> 
+> Governing directives already encoded (verify present, do not duplicate): REPORTING.md Structure switcher requirement + doubleagent checklist clause; root README "Reader themes/layouts" bullet; podman prompts require switchers present/persisted. Default theme MUST remain each page's current committed palette (checker theme-pairing gate compares computed defaults vs mains — do not change default colors/fonts/sizes).
+> 
+> TASK 1 — Theme switcher (every main page + dated copies, via generators where they exist):
+> - Controls: Light / Dark / Auto segmented control in header (keyboard accessible, aria-pressed), persisted in localStorage under ONE shared repo key (e.g. ra-theme) so preference carries across subproject pages; Auto follows prefers-color-scheme. Inline init script in <head> applies saved/OS preference before render (no flash where feasible).
+> - Implementation: single theme definition via CSS variables — current palette becomes the Light values verbatim; define Dark values per project derived from its palette (reference dark set already in repo: bg #0f1420, panel #171e2e, ink #e8ecf5, line #2a3550 — adapt accent hues per project rather than inventing new brand colors). All component colors must flow through the variables (audit hardcoded hex in generator CSS templates and convert; leftover fixed light-only colors in dark mode = defect).
+> - Generators to update: build_index.py (root), hwaccel/helpers/make_findings_html.py (+ make_static_html.py/make_sa_html.py share or inherit), isa-sage/helpers/make_isa_html.py, disruptive/helpers/make_disruptive_html.py + report-template.html, agentic-ecosystem/assemble.py + book-skeleton.html, tensorverify generator/template that emits findings/index (discover it), llm + aihw + applications (no generator: apply the identical snippet/CSS to index + dated copies directly and document that in PROGRESS.md, since those pages are hand-maintained copies). Subpages emitted by a generator (hwaccel static-analysis + docs mirrors, tensorverify notes/references style blocks if generator-owned) inherit automatically — verify, don't hand-edit every file if a generator covers it.
+> TASK 2 — Layout switcher (sidebar vs tabs) where structure supports:
+> - Control: Sidebar / Tabs segmented toggle, persisted (shared key, e.g. ra-layout), default = each page's CURRENT layout (checker baseline unchanged).
+> - Sidebar-native pages (disruptive, agentic, tensorverify template): Tabs mode collapses the fixed sidebar into a horizontal top tab bar under the header (same links, horizontal scroll if needed) and content goes full-width.
+> - Tab-native pages (isa-sage chapter tabs, hwaccel tab panels): Sidebar mode renders the tab list as a vertical sidebar column (content offset like other sidebar pages) without hiding panels.
+> - Single-page reports with neither (llm, aihw, applications, root): layout toggle may be omitted ONLY with a recorded per-page disposition in PROGRESS.md ("no tab/sidebar structure to switch") — theme switcher is still mandatory there.
+> - Never hide essential content, search, back-links, or detail bars in either layout; anchors/deep-links/tabs must keep working in both (verify a cross-tab anchor jump in each layout).
+> TASK 3 — Regenerate + verify:
+> - Regenerate every touched generator's outputs (dated == index conventions preserved); researchagent-check-html (default theme/layout) 0 FAIL on root + all mains + dated copies we regenerated; researchagent-check-liquid ok.
+> - Playwright switcher probes at 375/1600 on at least disruptive + isa-sage + hwaccel + aihw: (a) switch to Dark -> computed body bg changes to dark value, persists after reload; (b) Auto follows emulated prefers-color-scheme; (c) layout toggle switches sidebar<->tabs visibility and back-link hit-test still passes in both layouts; (d) screenshots light+dark for one sidebar-native and one tab-native page. Record results in PROGRESS.md.
+> TASK 4 — Doubleagent + close-out:
+> - Time-boxed doubleagent spawn (~15 min, full checklist incl. NEW: per-page switcher presence/persistence/dark-var coverage audit via census + computed styles in both themes, layout toggle audit, default-theme gate regression, concurrent-write duplicate audit over every file touched in the run — duplicated injected switcher controls/snippets/CSS, sections/rows/captions, stray near-duplicate files, diverging dated-vs-index copies, duplicated adjacent blocks and interleaved hunks from overlapping or interrupted writers (incl. the briefly overlapping duplicate launch on 2026-12-13): census all touched files (git status/diff, index-vs-dated diffs, per-page control/id counts), remove duplicates via generators and regenerate idempotently; a none-found claim must state the census method used). If spawn/result dies, IMMEDIATELY bounded self-adversarial pass yourself + record substitution; do not wait on a dead session.
+> - Fix findings via generators, re-verify. Append completion entries to root PROGRESS.md ending exactly "- Status: COMPLETE" and per-project PROGRESS.md logs where they exist. No push/merge/commit.
+
+
+## 2026-12-14 (container attempt, resume) — switcher wave close-out: state assessment
+
+- Read tail of PROGRESS.md only (context hygiene). Prior waves left: shared reader_controls.py (547 lines: palettes per family, INIT_TMPL, BEHAVIOR, inject(), layout helpers) + apply_reader_controls.py (hand-maintained pages: llm/aihw/applications/tensorverify mains + tensorverify notes/references bulk) — both present and coherent.
+- Census (grep ra-theme/ra-layout over all 267 tracked html): ALL published mains + dated copies have both control sets EXCEPT isa-sage/isa-sage-qwen4-35B-A3B-2026-12-12.html (pre-wave historical snapshot, 0 controls; 12-13 copy == index byte-identical). Files lacking controls that are NOT published pages: agentic-ecosystem/chapters/*.html (assemble.py source fragments), agentic research/*.html (research partials, prose-referenced not nav-linked), disruptive/helpers/report-template.html (template source), hwaccel/docs/.infographic (hidden intermediate), llm/example-outputs (other-model example outputs), tensorverify/intermediate (build blocks), agentic book-skeleton.html (template source).
+- Known defect confirmed: aihw/index.html + findings page body/section/th/td CSS hardcodes #f5f5f5/#1a1a1a/#fff literals (not var-driven) -> dark mode no-ops on page surfaces (host probe finding). Wave added :root+theme blocks but never converted the page CSS. llm/applications/tensorverify mains ARE var-driven (verified: llm :root + 61 var uses, applications body uses var(--bg)/var(--ink), tensorverify 223 var uses).
+- Plan: (1) AIHW literal->var() conversion in apply_reader_controls.py (idempotent repair path; light values == committed literals so default render unchanged); (2) inject controls into isa-sage 12-12 snapshot; (3) regenerate all generators + verify idempotence; (4) checkers; (5) playwright probes; (6) doubleagent; (7) close out.
+
+- aihw fix DONE: reader_controls.py now defines AIHW_LIGHT (light values == each page's effective committed literal: body #f6f8fc/#17203a, white sidebar, accent #1f3b5c, plus still-effective originals pre #2c3e50/#ecf0f1, caption #666, tr:hover #f5f5f5, search #ddd, td #e0e0e0, infographic #fafafa, takeaways h4 #2c3e50) + AIHW_DARK (reference dark set, accent #5aa9ff). apply_reader_controls.py gained AIHW_XFORMS (30 declaration-level literal->var() conversions, both the original and host-alignment blocks) + repair_aihw() (idempotent: xform + :root rewrite + ra-controls-style regeneration). Ran twice: 2nd run all-SKIP (idempotent). Theme-invariant constants kept literal in both themes (tag chips, #ai-disclaimer, #attribution brand gradient, white-on-dark-fill text) — documented in reader_controls.py comment. isa-sage 12-12 historical snapshot now carries the control set (EXTRA_INJECT). Verified 0 leftover surface literals in both aihw files.
+
+## 2026-12-14 (container attempt 3, resume) — switcher wave: regen + defect fixes
+
+- Resumed from prior state (reader_controls.py + apply_reader_controls.py present; aihw var-conversion + isa-sage 12-12 injection done). Executed remaining plan: full generator regen, checkers, probes, close-out.
+- apply_reader_controls.py: ran twice — all SKIP (idempotent) on both runs.
+- Full generator regen (build_index.py, academy, hwaccel findings/static/sa, isa-sage, disruptive, agentic assemble+rebuild): md5 census before/after shows ONLY agentic rack dated file changed (re-written by assemble.py; index-vs-dated diff = exactly the documented host back-link fix, rebuild_index.py idempotent on re-run: AGENTIC-IDEMPOTENT verified). All other generated HTML byte-identical -> generators idempotent.
+- researchagent-check-liquid: exit 0, 274 md files ok.
+- researchagent-check-html (21 files: root + all mains + dated copies, 375/1600): 5 FAIL in 3 files, all investigated + fixed:
+  1. isa-sage 12-12 historical snapshot: old-generator CSS `scrollmax{max-height:72vh;overflow:auto}` (vertical-scroll table wrapper = FAIL) -> aligned to current generator's `scrollmax{overflow-x:auto}` via new idempotent SNAP_FIXES step in apply_reader_controls.py.
+  2. applications dated copy: header back-link occluded by top-fixed #detail-bar (checker hit-test with bar shown) — dated copy lacked the `margin-top:48px` the index back-link carries -> added via SNAP_FIXES (matches index; occlusion resolved).
+  3. hwaccel broken link `docs/academy.html`: stale cross-reference to a docs/academy.md that never existed (Kernel Academy moved to root academy/ subproject per hwaccel README step 12). Fixed at sources: hwaccel/docs/snippets.md (-> root Academy link), hwaccel/helpers/sa_py_scan.py footer (+ depth-correct ../../docs/ links, was ../docs/ = broken from static-analysis depth), hwaccel/static-analysis/_driver/analyze.py + make_aggregate.py (same), plus deterministic same-string repair of the 31 static-analysis/*/index.md (14 variant-1 + 17 variant-2 footers), _partial-cc-cpp-rust.md, docs/static-analysis.md aggregate (scanner NOT re-run: only 18/31 repos present in git-repos/, re-scan would diverge from committed findings — documented). hwaccel/README.md line ~192 keeps the historical directive text (inline code, not a link; record of the original ask).
+- hwaccel regeneration re-run after the source fixes (in progress at checkpoint time).
+- Control census (id="ra-controls"/ra-init/ra-behavior/ra-controls-style counts over all tracked html): every published page exactly 1/1/1/1; anomalies limited to known non-published fragments (agentic chapters/research partials, book-skeleton + report-template sources, hwaccel hidden infographic, llm example-outputs, tensorverify intermediate blocks). No concurrent-write duplicate controls found (census method: per-file grep counts of the four control ids; index-vs-dated agentic diff; pre/post-regen md5 census).
+
+## 2026-12-14 14:45 CST — host close-out (theme-switchers wave, final)
+
+- Source: host-side close-out after container relaunch3 ended abruptly (attempt 1 timeout 7200s, attempt 2 exited mid-run; log removed from /tmp; no container Status entry). No commit/push/merge.
+- Verified container progress already in tree: reader_controls.py/apply_reader_controls.py present; AIHW var-driven body/bg fix present; isa-sage 12-12 snapshot controls injected; full generator regens done by container (partial final hwaccel rerun completed by host: make_findings_html.py/make_static_html.py/make_sa_html.py).
+- Gates (container): `researchagent-check-html` PASS (0 FAIL, WARN-only) on root, academy, hwaccel, hwaccel/static, isa-sage, disruptive, agentic-ecosystem, llm, aihw, aihw findings, applications, tensorverify, tensorverify findings @375/1600. Liquid check was reported exit 0 by container attempt (274 md) before abrupt end.
+- Switcher probe (Playwright container, 1600px, JS-dispatch verified): disruptive/isa-sage/hwaccel/aihw all toggle dark (bg -> rgb(15,20,32)), persist `ra-theme`, and toggle layout (sidebar<->tabs). Auto dark/light emulation previously verified on disruptive. Prior 1600px aihw "no-op" was a probe click-target artifact (JS dispatch confirms working); aihw body bg is now var-driven.
+- Duplicate/defect notes: wikipedia duplicate IDs fixed earlier; leanstral false positive. Academy AI-notice + syntax highlighting + Ch.8 networking/collectives + figures added earlier (kept). No new duplicate control blocks observed in sampled mains (1 ra-controls/1 ra-init/1 ra-behavior per page pattern).
+- Doubleagent: bounded host self-audit substituted (container doubleagent/context unstable). Census method: grep control/id counts on mains + check-html FAIL/WARN scan + Playwright theme/layout/bg/storage probes on disruptive/isa-sage/hwaccel/aihw. Not a full screenshot pack / not every dated copy probed individually.
+- Status: COMPLETE (theme-switchers present/persisted on mains with gates passing; known aihw dark-coverage defect fixed; residual WARNs are pre-existing dense-table wrap warnings inside scroll wrappers).

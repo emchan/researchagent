@@ -46,6 +46,8 @@ code, but the *idea* is exactly the loop above: small steps, repeated quickly.
 
 ## Memory: a hierarchy of sticky notes and warehouses
 
+![CPU fetch-decode-execute loop and memory hierarchy](../assets/fig-cpu-memory.svg)
+
 Fetching everything from main memory (RAM) every cycle would be too slow, so computers
 keep a **memory hierarchy**, like an office:
 

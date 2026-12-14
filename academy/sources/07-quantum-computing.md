@@ -30,6 +30,8 @@ machines*: arrange interference so the answer you need is the likely measurement
 
 ## Why quantum machines are so hard to build
 
+![Qubit intuition and the post-quantum crypto deadline](../assets/fig-quantum-basics.svg)
+
 Those spinning coins despise the world: heat, vibration, and stray electromagnetic noise
 jostle them (**decoherence**), and operations themselves err. Today's devices run
 hundreds-to-thousands of error-prone **physical qubits**; useful computation needs
