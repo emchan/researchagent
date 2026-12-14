@@ -44,6 +44,16 @@ if '.tablewrap' not in html:
     html = re.sub(r"<table\b.*?</table>", lambda m: '<div class="tablewrap">' + m.group(0) + "</div>", html, flags=re.S)
     html = html.replace("</style>", ".tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}body{overflow-wrap:anywhere}pre{overflow-wrap:normal}\n</style>", 1)
 
+# Reader theme/layout controls (shared repo-wide module; directive: reader
+# theme/layout switchers run). Default layout = the skeleton's committed layout
+# (sidebar-native: fixed nav#outline + #outline-toggle at >=1200px).
+sys.path.insert(0, os.path.dirname(BASE))
+import reader_controls as rc  # noqa: E402
+html = rc.inject(html, "book", rc.AGENTIC_LIGHT, rc.AGENTIC_DARK,
+                 default_layout="sidebar",
+                 layout_css=rc.layout_sidebar_to_tabs(),
+                 controls_anchor="<header")
+
 with open(os.path.join(BASE, OUTNAME), 'w', encoding='utf-8') as f:
     f.write(html)
 

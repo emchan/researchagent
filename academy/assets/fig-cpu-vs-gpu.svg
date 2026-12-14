@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" role="img" aria-label="CPU vs GPU architecture and SIMT">
+<style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}
+.core{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1}.sm{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1}.ctrl{fill:#fde8d7;stroke:#b45309;stroke-width:1}</style>
+<rect x="0" y="0" width="920" height="250" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26">CPU vs GPU: a few smart cores vs many simple lanes (SIMT)</text>
+<text class="b" x="120" y="56" text-anchor="middle" font-weight="600">CPU (few, powerful cores)</text>
+<rect class="ctrl" x="40" y="70" width="70" height="26" rx="4"/><text class="s" x="75" y="87" text-anchor="middle">control</text>
+<rect class="core" x="115" y="70" width="90" height="26" rx="4"/><text class="s" x="160" y="87" text-anchor="middle">big core + cache</text>
+<rect class="ctrl" x="40" y="102" width="70" height="26" rx="4"/><text class="s" x="75" y="119" text-anchor="middle">control</text>
+<rect class="core" x="115" y="102" width="90" height="26" rx="4"/><text class="s" x="160" y="119" text-anchor="middle">big core + cache</text>
+<rect class="ctrl" x="40" y="134" width="70" height="26" rx="4"/><text class="s" x="75" y="151" text-anchor="middle">control</text>
+<rect class="core" x="115" y="134" width="90" height="26" rx="4"/><text class="s" x="160" y="151" text-anchor="middle">big core + cache</text>
+<rect class="ctrl" x="40" y="166" width="70" height="26" rx="4"/><text class="s" x="75" y="183" text-anchor="middle">control</text>
+<rect class="core" x="115" y="166" width="90" height="26" rx="4"/><text class="s" x="160" y="183" text-anchor="middle">big core + cache</text>
+<text class="s" x="120" y="214" text-anchor="middle">Low latency, complex branching, few threads</text>
+
+<text class="b" x="520" y="56" text-anchor="middle" font-weight="600">GPU (many lanes, shared control)</text>
+<rect class="ctrl" x="320" y="70" width="400" height="22" rx="4"/><text class="s" x="520" y="85" text-anchor="middle">shared control / schedulers</text>
+<g>
+  <!-- 8x4 grid of small cores -->
+  <rect class="sm" x="320" y="98" width="46" height="22" rx="3"/><rect class="sm" x="370" y="98" width="46" height="22" rx="3"/><rect class="sm" x="420" y="98" width="46" height="22" rx="3"/><rect class="sm" x="470" y="98" width="46" height="22" rx="3"/><rect class="sm" x="520" y="98" width="46" height="22" rx="3"/><rect class="sm" x="570" y="98" width="46" height="22" rx="3"/><rect class="sm" x="620" y="98" width="46" height="22" rx="3"/><rect class="sm" x="670" y="98" width="46" height="22" rx="3"/>
+  <rect class="sm" x="320" y="124" width="46" height="22" rx="3"/><rect class="sm" x="370" y="124" width="46" height="22" rx="3"/><rect class="sm" x="420" y="124" width="46" height="22" rx="3"/><rect class="sm" x="470" y="124" width="46" height="22" rx="3"/><rect class="sm" x="520" y="124" width="46" height="22" rx="3"/><rect class="sm" x="570" y="124" width="46" height="22" rx="3"/><rect class="sm" x="620" y="124" width="46" height="22" rx="3"/><rect class="sm" x="670" y="124" width="46" height="22" rx="3"/>
+  <rect class="sm" x="320" y="150" width="46" height="22" rx="3"/><rect class="sm" x="370" y="150" width="46" height="22" rx="3"/><rect class="sm" x="420" y="150" width="46" height="22" rx="3"/><rect class="sm" x="470" y="150" width="46" height="22" rx="3"/><rect class="sm" x="520" y="150" width="46" height="22" rx="3"/><rect class="sm" x="570" y="150" width="46" height="22" rx="3"/><rect class="sm" x="620" y="150" width="46" height="22" rx="3"/><rect class="sm" x="670" y="150" width="46" height="22" rx="3"/>
+  <rect class="sm" x="320" y="176" width="46" height="22" rx="3"/><rect class="sm" x="370" y="176" width="46" height="22" rx="3"/><rect class="sm" x="420" y="176" width="46" height="22" rx="3"/><rect class="sm" x="470" y="176" width="46" height="22" rx="3"/><rect class="sm" x="520" y="176" width="46" height="22" rx="3"/><rect class="sm" x="570" y="176" width="46" height="22" rx="3"/><rect class="sm" x="620" y="176" width="46" height="22" rx="3"/><rect class="sm" x="670" y="176" width="46" height="22" rx="3"/>
+</g>
+<text class="s" x="520" y="214" text-anchor="middle">High throughput: many threads run the same instruction (SIMT). Divergence = lanes wait.</text>
+<text class="s" x="18" y="238">Analogy: CPU = 4 expert chefs; GPU = 200 line cooks making the same sandwich in parallel.</text>
+</svg>

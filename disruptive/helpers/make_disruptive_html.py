@@ -26,6 +26,9 @@ Transformations applied to the template (all idempotent w.r.t. the template):
      (HORIZONTAL-ONLY scroll wrapper per host directive 2026-12-13 — no max-height,
      no in-table vertical scroll; sticky thead with solid bg/z-index; frozen first column).
   8. Shared accessible detail bar + runtime JS injected before </body>.
+  9. Reader theme/layout switcher injected (shared reader_controls.py: Light/
+     Dark/Auto theme via ra-theme, Sidebar/Tabs layout via ra-layout; sidebar
+     default = the committed layout; template's own OS-dark media query kept).
 No external assets; all CSS/JS/data inline (self-contained requirement).
 """
 import json, os, re, sys
@@ -37,6 +40,9 @@ from findings_prose import (PROSE, EXEC_SUMMARY, WINNERS_LOSERS_INTRO, SCENARIOS
                            WATCHLIST_INTRO, CONF_MEANINGS, ROHAN_EDITIONS)
 from venue_trends import (DEEP_VENUES, TREND_VENUES, FUNDING, TOPIC_CLUSTERS,
                           TOPIC_BIBLIOGRAPHY)
+
+sys.path.insert(0, os.path.dirname(BASE))
+import reader_controls as rc  # noqa: E402  (shared reader theme/layout controls)
 
 TEMPLATE = os.path.join(HELPERS, "report-template.html")
 OUT_INDEX = os.path.join(BASE, "index.html")
@@ -626,14 +632,14 @@ figure.infographic figcaption { font-size: .85rem; color: var(--muted, #57606a);
 .ig-cg { fill: #cf222e; } .ig-cu { fill: #6e7781; }
 .ig-focus:focus { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }
 .ig-focus.hl rect, .ig-dot.hl { stroke-width: 2.5; }
-.ig-nodelabel { font-size: 11px; fill: var(--ink, #1f2328); }
-.ig-colhead { font-size: 13px; font-weight: 700; fill: var(--ink, #1f2328); }
-rect.ig-node-theme { fill: #ddf4ff; stroke: #0969da; }
-rect.ig-node-Benefits { fill: #dafbe1; stroke: #1a7f37; }
-rect.ig-node-Loses-pressured { fill: #ffebe9; stroke: #cf222e; }
-rect.ig-node-New-bottlenecks { fill: #fff8c5; stroke: #9a6700; }
-rect.ig-node-sig { fill: #fff1f7; stroke: #bf3989; }
-rect.ig-node-find { fill: #f6f8fa; stroke: #57606a; }
+.ig-nodelabel { font-size: 11px; fill: var(--ig-node-label,#1f2328); }
+.ig-colhead { font-size: 13px; font-weight: 700; fill: var(--ig-node-label,#1f2328); }
+rect.ig-node-theme { fill: var(--ig-node-theme,#ddf4ff); stroke: #0969da; }
+rect.ig-node-Benefits { fill: var(--ig-node-benefits,#dafbe1); stroke: #1a7f37; }
+rect.ig-node-Loses-pressured { fill: var(--ig-node-loses,#ffebe9); stroke: #cf222e; }
+rect.ig-node-New-bottlenecks { fill: var(--ig-node-new,#fff8c5); stroke: #9a6700; }
+rect.ig-node-sig { fill: var(--ig-node-sig,#fff1f7); stroke: #bf3989; }
+rect.ig-node-find { fill: var(--ig-node-find,#f6f8fa); stroke: #57606a; }
 .ig-edge { fill: none; stroke-width: 1.4; opacity: .55; }
 .ig-edge-Benefits { stroke: #1a7f37; } .ig-edge-Loses-pressured { stroke: #cf222e; }
 .ig-edge-New-bottlenecks { stroke: #9a6700; } .ig-edge-confirm { stroke: #1a7f37; }
@@ -652,9 +658,9 @@ rect.ig-node-find { fill: #f6f8fa; stroke: #57606a; }
 .ig-tile:hover, .ig-tile.hl { border-color: var(--accent, #2563eb); }
 .ig-tile-name { font-weight: 600; font-size: .82rem; }
 .ig-tile-meta { font-size: .75rem; color: var(--muted, #57606a); }
-.ig-cat-Frontier-lab { background: #ddf4ff; } .ig-cat-Vendor { background: #fff8c5; }
-.ig-cat-Research-venues { background: #dafbe1; } .ig-cat-Aggregator-feed { background: #ffebe9; }
-.ig-cat-Topic-watch { background: #f6f8fa; } .ig-cat-Company-news { background: #fbefff; }
+.ig-cat-Frontier-lab { background: var(--ig-cat-frontier,#ddf4ff); } .ig-cat-Vendor { background: var(--ig-cat-vendor,#fff8c5); }
+.ig-cat-Research-venues { background: var(--ig-cat-venues,#dafbe1); } .ig-cat-Aggregator-feed { background: var(--ig-cat-aggregator,#ffebe9); }
+.ig-cat-Topic-watch { background: var(--ig-cat-topic,#f6f8fa); } .ig-cat-Company-news { background: var(--ig-cat-company,#fbefff); }
 /* finding prose blocks */
 .finding-prose { border-left: 3px solid var(--accent, #2563eb); padding: .2rem 0 .2rem .8rem; margin: .9rem 0; }
 .finding-prose h4 { margin: .2rem 0 .3rem; font-size: .98rem; }
@@ -681,15 +687,6 @@ rect.ig-node-find { fill: #f6f8fa; stroke: #57606a; }
 .tablewrap.freeze-first thead th:first-child{position:sticky;top:0;left:0;z-index:3}
 .tablewrap.freeze-first thead th{box-shadow:0 1px 0 var(--line,#d0d7de)}
 .tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line,#d0d7de)}
-@media (prefers-color-scheme: dark) {
-  rect.ig-node-theme { fill: #1c3d5a; } rect.ig-node-Benefits { fill: #1a3626; }
-  rect.ig-node-Loses-pressured { fill: #4a1e1e; } rect.ig-node-New-bottlenecks { fill: #3d3417; }
-  rect.ig-node-sig { fill: #3d1e30; } rect.ig-node-find { fill: #2a2f36; }
-  .ig-cat-Frontier-lab { background: #12293d; } .ig-cat-Vendor { background: #33301a; }
-  .ig-cat-Research-venues { background: #16301f; } .ig-cat-Aggregator-feed { background: #3a1d1d; }
-  .ig-cat-Topic-watch { background: #262b31; } .ig-cat-Company-news { background: #331a33; }
-  .ig-nodelabel { fill: #e6edf3; } .ig-colhead { fill: #e6edf3; }
-}
 </style>
 '''
 
@@ -1070,6 +1067,16 @@ h = h.replace('</body>', DETAIL_BAR + runtime + '</body>', 1)
 
 # main page back-link to the repository root index (visible, depth-correct from disruptive/)
 h = h.replace('<header class="book">', '<header class="book"><p class="backlink" style="margin-top:24px"><a href="../index.html">← Repository index</a></p>', 1)
+
+# 8. Reader theme/layout switcher (shared reader_controls). The template ships a
+# var palette + OS-dark media query (committed behaviour, preserved); light dict
+# = its committed :root verbatim, dark dict = DARK_BOOK reference set + chip vars.
+# Sidebar-native page: default layout = sidebar (committed); tabs mode collapses
+# nav#outline into a horizontal top bar (layout_sidebar_to_tabs).
+h = rc.inject(h, "hwstatic", rc.DISRUPTIVE_LIGHT, rc.DISRUPTIVE_DARK,
+              default_layout="sidebar",
+              layout_css=rc.layout_sidebar_to_tabs(),
+              controls_anchor='<header class="book">')
 open(OUT_INDEX, 'w').write(h)
 
 # dated copy = index + back-link paragraph (established convention)

@@ -26,6 +26,8 @@ most useful diagnostic in this Academy:
 
 ## The optimizer's toolbox, in plain words
 
+![Operator fusion reduces memory round-trips](../assets/fig-systems-fusion.svg)
+
 - **Tiling:** cut the work into chunks sized to fit fast on-chip memory, so each byte
   fetched from main memory is reused many times before eviction.
 - **Fusion:** merge several small operations into one kernel pass, avoiding round-trips

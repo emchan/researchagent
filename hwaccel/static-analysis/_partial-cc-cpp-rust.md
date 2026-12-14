@@ -2021,6 +2021,6 @@ Scope: 17 cloned repos under `/mnt/f/git-repos/`. Clones kept unmodified; all ou
 
 ## Cross-links
 
-docs/findings.md (686 commit-derived findings — different provenance), docs/kernels.md, docs/drivers.md, docs/callgraph.md, docs/authors.md, docs/dependencies.md, docs/academy.md. Orchestrator merges this partial into `docs/static-analysis.md`.
+docs/findings.md (686 commit-derived findings — different provenance), docs/kernels.md, docs/drivers.md, docs/callgraph.md, docs/authors.md, docs/dependencies.md, the root Academy. Orchestrator merges this partial into `docs/static-analysis.md`.
 
 AI-generated — may have mistakes. Verify claims; see per-project `unscanned.md` for coverage gaps.

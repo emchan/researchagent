@@ -8,4 +8,4 @@ Generated 2026-12-09 by Qwen4 35B A3B (hwaccel README step 15). Clone `mindspore
 
 **Not run (honest):** clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, device-code compilation (no GPU toolchains), full-repo mypy.
 
-Cross-references: [docs/kernels.md](../docs/kernels.md) · [docs/findings.md](../docs/findings.md) · [docs/callgraph.md](../docs/callgraph.md) · [docs/authors.md](../docs/authors.md) · [docs/dependencies.md](../docs/dependencies.md) · [docs/drivers.md](../docs/drivers.md) · [docs/academy.md](../docs/academy.md)
+Cross-references: [docs/kernels.md](../../docs/kernels.md) · [docs/findings.md](../../docs/findings.md) · [docs/callgraph.md](../../docs/callgraph.md) · [docs/authors.md](../../docs/authors.md) · [docs/dependencies.md](../../docs/dependencies.md) · [docs/drivers.md](../../docs/drivers.md) · [Academy](../../../academy/index.html)

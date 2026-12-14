@@ -36,6 +36,8 @@ branches — the crowd can only follow one choreography at a time (this is calle
 
 ## A supermarket analogy for CPU vs GPU
 
+![CPU vs GPU: few powerful cores versus many SIMT lanes](../assets/fig-cpu-vs-gpu.svg)
+
 Summing a receipt is a CPU job: sequential, branchy, dependent on the previous step.
 Scanning ten thousand receipts to total every item is a GPU job: the same addition,
 repeated independently ten thousand times. Rule of thumb: *independent repetitions* →

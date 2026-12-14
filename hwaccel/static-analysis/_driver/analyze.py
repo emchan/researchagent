@@ -603,7 +603,7 @@ See `checks.md` (commands + exit codes), `tools.md` (availability matrix),
 - [docs/findings.md](../../docs/findings.md) (686 commit-derived findings; different provenance)
 - [docs/kernels.md](../../docs/kernels.md), [docs/drivers.md](../../docs/drivers.md),
   [docs/callgraph.md](../../docs/callgraph.md), [docs/authors.md](../../docs/authors.md),
-  [docs/dependencies.md](../../docs/dependencies.md), [docs/academy.md](../../docs/academy.md)
+  [docs/dependencies.md](../../docs/dependencies.md), [Academy](../../../academy/index.html)
 - Aggregate: [static-analysis/_partial-cc-cpp-rust.md](../_partial-cc-cpp-rust.md)
 
 AI-generated — may have mistakes. Verify claims against source at the pinned revision.

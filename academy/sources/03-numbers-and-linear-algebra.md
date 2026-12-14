@@ -60,6 +60,8 @@ print(C)  # [[58, 64], [139, 154]]
 
 ## Why this operation dominates AI
 
+![Floating-point bit layouts and matrix-multiply shapes](../assets/fig-numbers-matmul.svg)
+
 A transformer layer (Chapter 5) is a stack of matrix multiplications: projections, attention
 scores, feed-forward networks — all matmuls against model weights, billions of multiply-adds
 per token. That is why the Kernel Academy begins with "Dense GEMM" (general matrix

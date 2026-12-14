@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" role="img" aria-label="Floating point formats and matrix multiply">
+<style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}
+.sign{fill:#fde8d7;stroke:#b45309;stroke-width:1}.exp{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1}.man{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1}
+.box{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.3}.acc{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.3}</style>
+<rect x="0" y="0" width="920" height="250" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26">Numbers for AI: floating-point bit fields and a matmul shape</text>
+<text class="b" x="30" y="58" font-weight="600">Bit layouts (sign / exponent / mantissa)</text>
+<text class="s" x="30" y="80">FP32</text>
+<rect class="sign" x="70" y="66" width="18" height="20"/><rect class="exp" x="88" y="66" width="90" height="20"/><rect class="man" x="178" y="66" width="230" height="20"/>
+<text class="s" x="74" y="80">s</text><text class="s" x="120" y="80">8 exp</text><text class="s" x="270" y="80">23 mantissa</text>
+<text class="s" x="30" y="108">BF16</text>
+<rect class="sign" x="70" y="94" width="18" height="20"/><rect class="exp" x="88" y="94" width="90" height="20"/><rect class="man" x="178" y="94" width="70" height="20"/>
+<text class="s" x="74" y="108">s</text><text class="s" x="120" y="108">8 exp</text><text class="s" x="196" y="108">7 man</text><text class="s" x="260" y="108">(same range as FP32, less precision)</text>
+<text class="s" x="30" y="136">FP16</text>
+<rect class="sign" x="70" y="122" width="18" height="20"/><rect class="exp" x="88" y="122" width="60" height="20"/><rect class="man" x="148" y="122" width="100" height="20"/>
+<text class="s" x="74" y="136">s</text><text class="s" x="105" y="136">5 exp</text><text class="s" x="178" y="136">10 man</text>
+<text class="s" x="30" y="164">INT8</text>
+<rect class="exp" x="70" y="150" width="178" height="20"/><text class="s" x="140" y="164">8 integer bits (scaled)</text>
+<text class="s" x="30" y="196">Trade-off: fewer bits → faster/cheaper, but rounding error.</text>
+<text class="s" x="30" y="214">Accumulation is often kept in FP32 to stay accurate.</text>
+
+<text class="b" x="560" y="58" font-weight="600">Matrix multiply: (M×K) · (K×N) = (M×N)</text>
+<rect class="box" x="520" y="80" width="90" height="110" rx="6"/><text class="b" x="565" y="140" text-anchor="middle">A</text><text class="s" x="565" y="205" text-anchor="middle">M×K</text>
+<text class="t" x="622" y="140">×</text>
+<rect class="box" x="645" y="95" width="110" height="80" rx="6"/><text class="b" x="700" y="140" text-anchor="middle">B</text><text class="s" x="700" y="190" text-anchor="middle">K×N</text>
+<text class="t" x="767" y="140">=</text>
+<rect class="acc" x="790" y="80" width="100" height="110" rx="6"/><text class="b" x="840" y="140" text-anchor="middle">C</text><text class="s" x="840" y="205" text-anchor="middle">M×N</text>
+<text class="s" x="560" y="232">Each output = dot product of one row of A and one column of B.</text>
+</svg>

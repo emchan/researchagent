@@ -143808,4 +143808,4 @@ Generated 2026-12-09 by Qwen4 35B A3B · hwaccel README step 15 · snapshot of c
 
 ## Cross-references
 
-[docs/kernels.md](kernels.md) · [docs/findings.md](findings.md) · [docs/callgraph.md](callgraph.md) · [docs/authors.md](authors.md) · [docs/dependencies.md](dependencies.md) · [docs/drivers.md](drivers.md) · [docs/academy.md](academy.md) · [docs/snippets.md](snippets.md) · tensorverify · applications · aihw · llm · disruptive · agentic-ecosystem
+[docs/kernels.md](kernels.md) · [docs/findings.md](findings.md) · [docs/callgraph.md](callgraph.md) · [docs/authors.md](authors.md) · [docs/dependencies.md](dependencies.md) · [docs/drivers.md](drivers.md) · [Academy](../../academy/index.html) · [docs/snippets.md](snippets.md) · tensorverify · applications · aihw · llm · disruptive · agentic-ecosystem

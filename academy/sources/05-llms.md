@@ -55,6 +55,9 @@ Each generated token is sampled from the predicted distribution — **temperatur
 how flat or peaked that distribution is (low = deterministic, high = adventurous). The
 **context window** is the maximum token span the model can attend over at all.
 
+
+![Prefill builds the KV cache; decode reads it one token at a time](../assets/fig-prefill-decode.svg)
+
 ## What LLMs are, and are not
 
 - They are superb **statistical pattern engines**: excellent at drafting, summarizing,

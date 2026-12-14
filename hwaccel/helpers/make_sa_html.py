@@ -14,9 +14,11 @@ SA = os.path.join(BASE, "static-analysis")
 MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
 DATE = os.environ.get("REPORT_DATE", "2026-12-08")
 
+sys.path.insert(0, os.path.dirname(BASE))
+import reader_controls as rc  # noqa: E402  (shared reader theme/layout controls)
+
 CSS = """
-:root{--bg:#f6f8fa;--panel:#fff;--panel2:#e8eef5;--ink:#0f172a;--muted:#475569;--accent:#1f3b5c;
---accent2:#2d6a4f;--bad:#b3261e;--line:#dbe3ec}
+:root{__ROOTVARS__}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px;overflow-wrap:anywhere}
 a{color:var(--accent)}
@@ -28,7 +30,7 @@ main{max-width:1100px;margin:0 auto;padding:6px 20px 120px}
 nav#tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 20px;max-width:1100px;margin:0 auto}
 nav#tabs button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;
 padding:.35em .8em;font-weight:600;cursor:pointer}
-nav#tabs button.on{background:var(--accent);color:#fff}
+nav#tabs button.on{background:var(--accent);color:var(--onaccent)}
 section.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;
 margin:16px 0;display:none}
 section.panel.on{display:block}
@@ -40,15 +42,15 @@ table{border-collapse:collapse;width:100%;font-size:.82rem;margin:.6em 0}
 th,td{border:1px solid var(--line);padding:.3em .45em;text-align:left;vertical-align:top}
 th{background:var(--panel2);cursor:pointer;user-select:none}
 tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent)}
-.tag{display:inline-block;font-size:.66rem;font-weight:700;border-radius:999px;padding:.08em .5em;color:#fff}
-.t-high{background:var(--bad)}.t-medium{background:#8a6d00}.t-info{background:var(--muted)}
-.t-reported{background:var(--accent)}.t-verified{background:var(--accent2)}.t-unverified{background:#7a5ea8}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;border-radius:999px;padding:.08em .5em;color:var(--onaccent)}
+.t-high{background:var(--bad)}.t-medium{background:var(--amber)}.t-info{background:var(--muted)}
+.t-reported{background:var(--accent)}.t-verified{background:var(--accent2)}.t-unverified{background:var(--tag-purple)}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.7em .9em;overflow-x:auto;font-size:.8rem;overflow-wrap:normal}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 pre code{overflow-wrap:normal}
 #q{width:min(420px,90%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;
 padding:.4em .7em;font-size:.9rem;margin:6px 0}
-#ai{position:fixed;right:12px;bottom:14px;z-index:90;background:#8a6d00;color:#20180a;font-weight:700;
+#ai{position:fixed;right:12px;bottom:14px;z-index:90;background:var(--amber);color:var(--warnink);font-weight:700;
 font-size:.74rem;border-radius:10px;padding:.5em .8em;max-width:230px}
 .filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.5em 0}
 .filterbar input,.filterbar select{background:var(--panel);color:var(--ink);border:1px solid var(--line);
@@ -239,11 +241,17 @@ def render_project(proj):
                    for i, (k, t, body) in enumerate(panels))
     summary_line = esc(json.dumps(summary)[:2000]) if summary else ""
     back = html.escape(os.path.relpath(os.path.join(BASE, "index.html"), d))
+    # Reader theme variables (shared reader_controls): light values are this
+    # page's committed palette verbatim; dark values derived from the repo
+    # reference dark set (bg #0f1420 / panel #171e2e / ink #e8ecf5 / line
+    # #2a3550) with the page's accent hues adapted.
+    _light = rc.hw_light(rc.SA_EXTRA_LIGHT)
+    _css = CSS.replace("__ROOTVARS__", rc._v(_light))
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Static analysis — {esc(proj)}</title>
-<style>{CSS}</style></head>
+<style>{_css}</style></head>
 <body>
 <header>
 <p class="backlink"><a href="{back}">← Back to main report</a></p>
@@ -269,6 +277,12 @@ Shared scaffolding: <a href="../../../REPORTING.md">REPORTING.md</a> · aggregat
     out = os.path.join(d, "index.html")
     _bases = [d, os.path.join(BASE, "docs"), BASE, os.path.dirname(BASE)]
     page = rebase_relative_links(page, d, _bases)
+    # Reader theme + layout switcher (shared reader_controls): this page is
+    # tab-native (nav#tabs) -> default layout stays tabs; sidebar mode renders
+    # the tab list as a vertical sidebar column. Light/Dark/Auto via ra-theme.
+    page = rc.inject(page, "hwstatic", _light, rc.hw_dark(rc.SA_EXTRA_DARK),
+                     default_layout="tabs",
+                     layout_css=rc.layout_tabs_to_sidebar())
     open(out, "w", encoding="utf-8").write(page)
     return out, len(page)
 

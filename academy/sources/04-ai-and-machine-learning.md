@@ -8,6 +8,8 @@ direction that made the guesses better — repeat until useful.
 
 ## Training is tuning; inference is using
 
+![Training loop and overfitting vs generalization](../assets/fig-training-loop.svg)
+
 Two phases, never to be confused:
 
 - **Training:** the machine makes guesses on examples whose answers we know, computes a

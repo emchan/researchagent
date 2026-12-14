@@ -286,7 +286,7 @@ def scan_project(proj):
         f"**Findings:** {len(findings)} rows — " + ", ".join(f"{k}: {v}" for k, v in sev_counts.most_common()) + ".\n\n"
         f"**Tools run:** ruff (whole repo), bandit (whole repo), compileall (whole repo), node --check (sample), mypy (bounded subset), secret-pattern git grep (capped, redacted).\n\n"
         "**Not run (honest):** clang-tidy, cppcheck, semgrep, CodeQL, shellcheck, device-code compilation (no GPU toolchains), full-repo mypy.\n\n"
-        "Cross-references: [docs/kernels.md](../docs/kernels.md) · [docs/findings.md](../docs/findings.md) · [docs/callgraph.md](../docs/callgraph.md) · [docs/authors.md](../docs/authors.md) · [docs/dependencies.md](../docs/dependencies.md) · [docs/drivers.md](../docs/drivers.md) · [docs/academy.md](../docs/academy.md)\n")
+        "Cross-references: [docs/kernels.md](../../docs/kernels.md) · [docs/findings.md](../../docs/findings.md) · [docs/callgraph.md](../../docs/callgraph.md) · [docs/authors.md](../../docs/authors.md) · [docs/dependencies.md](../../docs/dependencies.md) · [docs/drivers.md](../../docs/drivers.md) · [Academy](../../../academy/index.html)\n")
     return {"project": proj, "findings": len(findings), "sev": dict(sev_counts),
             "ruff": ruff_summary, "bandit": bandit_summary, "compileall": ca_summary,
             "secrets": len(secret_hits), "js_checked": len(js_files), "mypy_files": len(init_files)}

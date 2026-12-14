@@ -28,10 +28,14 @@ marker = "<style>"
 i = h.index(marker) + len(marker)
 h = h[:i] + css + h[i:]
 
-# 2b. rewrite the <body> back-link to the depth-correct root index (host fix)
-old = '<body><p class="backlink"><a href="index.html">\u2190 Back to main report</a></p>'
-new = '<body><p class="backlink" style="margin:8px 0 12px"><a href="../index.html">\u2190 Repository index</a></p>'
-assert old in h, "body back-link pattern not found — assemble output changed"
+# 2b. rewrite the header back-link to the depth-correct root index (host fix).
+# The skeleton carries the back-link inside <header class="book"> (it moved there
+# from <body> when the header was introduced); assemble.py now injects the reader
+# controls right after the <header> opening tag, so match the anchor itself
+# (unique in the assembled output) rather than the contiguous header line.
+old = '<a href="index.html">\u2190 Back to main report</a>'
+new = '<a href="../index.html">\u2190 Repository index</a>'
+assert h.count(old) == 1, "header back-link pattern not found/ambiguous — skeleton changed"
 h = h.replace(old, new, 1)
 
 out = os.path.join(BASE, "index.html")

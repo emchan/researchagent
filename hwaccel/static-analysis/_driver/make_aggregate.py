@@ -87,7 +87,7 @@ w("")
 w("## Cross-links")
 w("")
 w("docs/findings.md (686 commit-derived findings — different provenance), docs/kernels.md, docs/drivers.md, "
-  "docs/callgraph.md, docs/authors.md, docs/dependencies.md, docs/academy.md. "
+  "docs/callgraph.md, docs/authors.md, docs/dependencies.md, the root Academy. "
   "Orchestrator merges this partial into `docs/static-analysis.md`.")
 w("")
 w("AI-generated — may have mistakes. Verify claims; see per-project `unscanned.md` for coverage gaps.")
