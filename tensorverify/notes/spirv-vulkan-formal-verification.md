@@ -34,4 +34,4 @@ Status: `[secondary]` / `[not-checked]` (scoping note; not a proof)
 - Vulkan Validation Layers — https://github.com/KhronosGroup/Vulkan-ValidationLayers
 - Khronos Vulkan Memory Model overview — https://www.khronos.org/blog/comparing-the-vulkan-spir-v-memory-model-to-cs-basically-what-you-need-to-know
 
-Cross-links: `isagent/sources/15-spirv.md` (ISA/IR cheat sheet), `hwaccel/` (runtime/dispatch), `aihw/` (hardware mechanisms).
+Cross-links: `isagent/sources/10-spirv.md` (ISA/IR cheat sheet), `hwaccel/` (runtime/dispatch), `aihw/` (hardware mechanisms).
