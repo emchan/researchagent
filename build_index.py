@@ -75,11 +75,11 @@ PROJECTS = [
         source_url="tensorverify/README.md",
     ),
     Project(
-        slug="isa-sage",
-        name="isa-sage",
-        published_url=f"{PUBLISHED_ROOT}/isa-sage/",
-        local_url="isa-sage/README.md",
-        source_url="isa-sage/README.md",
+        slug="isagent",
+        name="isagent",
+        published_url=f"{PUBLISHED_ROOT}/isagent/",
+        local_url="isagent/README.md",
+        source_url="isagent/README.md",
     ),
     Project(
         slug="agentic-ecosystem",
@@ -105,7 +105,7 @@ ONELINE = {
     "aihw": "AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.",
     "hwaccel": "Real-world hardware acceleration — kernel catalogs, per-project findings, backend gaps, and repository evidence.",
     "tensorverify": "Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.",
-    "isa-sage": "ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.",
+    "isagent": "ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.",
     "agentic-ecosystem": "Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.",
 }
 

@@ -1,4 +1,4 @@
-# isa-sage — progress log
+# isagent — progress log
 
 Directive: build the ISA deep-dive atlas (master component table, per-instruction cheat sheets
 by family/version with version-through-time diffs, cross-ISA equivalents, QEMU system-target
@@ -8,8 +8,8 @@ Working model: Qwen4 35B A3B. Append-only log.
 ## 2026-12-11T00:00:00Z — directive received, scope fixed
 - Read directive in /content/PROGRESS.md; read all three root READMEs (README.md,
   REPORTING.md, tensorverify/README.md) and sibling structure (aihw/, hwaccel/, llm/,
-  agentic-ecosystem/, disruptive/, applications/). Root README already carries the isa-sage row.
-- Confirmed target repo dir /content/isa-sage exists and was empty (no sources yet).
+  agentic-ecosystem/, disruptive/, applications/). Root README already carries the isagent row.
+- Confirmed target repo dir /content/isagent exists and was empty (no sources yet).
 - Model name for report filename: Qwen4 35B A3B -> qwen4-35B-A3B (matches aihw
   findings-qwen4-35B-A3B.html convention). Date 2026-12-11.
 
@@ -18,10 +18,10 @@ Working model: Qwen4 35B A3B. Append-only log.
   references/ + intermediate/. tensorverify notes already contain ISA-adjacent material:
   mi300x-cdna3-isa.html, cdna5-isa.html (+cdna5-isa.pdf), intel-amx.html, intel-visa.html,
   arm-sme.html, trainium-arch.html, riscv-formal.html -> cross-link targets.
-- tensorverify/README.md already cross-links ../isa-sage/README.md in two places (ISA
+- tensorverify/README.md already cross-links ../isagent/README.md in two places (ISA
   References + Shared scaffolding). aihw/README.md "Related repositories" links tensorverify
-  but NOT isa-sage yet -> will add (additive). hwaccel/README.md "Shared scaffolding" links
-  applications/disruptive/llm/aihw/tensorverify/agentic-ecosystem but not isa-sage yet ->
+  but NOT isagent yet -> will add (additive). hwaccel/README.md "Shared scaffolding" links
+  applications/disruptive/llm/aihw/tensorverify/agentic-ecosystem but not isagent yet ->
   will add (additive).
 - helpers/check_html.py exists (researchagent-check-html). REPORTING.md read: 26 rules;
   generator must emit section-numbered figures, responsive sizing, explicit N/A, back-links,
@@ -84,30 +84,30 @@ Working model: Qwen4 35B A3B. Append-only log.
 
 ## 2026-12-12T00:00:00Z — directive resumed (SIGKILL recovery), report generator + audits
 - Previous directive run was SIGKILLed during source survey; the 13 Markdown source chapters
-  (isa-sage/sources/01..13) and this log were already written and verified. Resumed from them
+  (isagent/sources/01..13) and this log were already written and verified. Resumed from them
   per directive; no research redone.
-- Reciprocal cross-links: added isa-sage bullets to aihw/README.md "Related repositories" and
+- Reciprocal cross-links: added isagent bullets to aihw/README.md "Related repositories" and
   hwaccel/README.md "Shared scaffolding" (tensorverify back-link already present). Verified all
   four README cross-links resolve; root index regenerated (only generation date changed).
 - Source fixes: 4 broken in-page anchors in 01-scope-inventory.md (x86-64/aarch64/s390x/ASIC
   cheat-sheet links -> correct GitHub-slug ids); 1 ellipsis link in 04-aarch64.md ->
   ../aihw/findings-qwen4-35B-A3B.html.
-- Wrote isa-sage/helpers/make_isa_html.py (re-runnable generator mirroring hwaccel's
+- Wrote isagent/helpers/make_isa_html.py (re-runnable generator mirroring hwaccel's
   make_findings_html.py scaffolding): self-contained HTML, chapter tabs + live section search +
   `#` permallinks, section-numbered table/code captions, contained table scroll wrappers,
   overflow-wrap:anywhere prose / normal code, evidence-tag badges, em-dash explicit N/A cells,
   model+date attribution, floating AI-generated disclaimer, back-link to repository index.
   Fixed a heading-id double-dedup bug (added `-2` suffixes) by matching hwaccel's id-preservation
   semantics. Filled 64 empty Notes cells in 5 source chapters with `—` (explicit N/A, never blank).
-- Generated isa-sage/isa-sage-qwen4-35B-A3B-2026-12-12.html (138 KB, 13 chapter panels, 71
-  headings, 42 tables, 1 code block) and copied to isa-sage/index.html.
+- Generated isagent/isagent-qwen4-35B-A3B-2026-12-12.html (138 KB, 13 chapter panels, 71
+  headings, 42 tables, 1 code block) and copied to isagent/index.html.
 - Audits: researchagent-check-html PASSES at 375px and 1600px (0 duplicate ids, 0 unresolved
   anchors, no horizontal overflow). Parser/link audit: 75 in-page anchors all resolve, 0 duplicate
   ids, 0 empty `<td>`, 0 Liquid tokens, all relative file links resolve. Visual check via
   screenshots at both widths.
 - Rescan of sibling HTML pages: index.html, hwaccel/{index,static}.html, tensorverify/index.html,
   aihw/{index,findings-qwen4-35B-A3B}.html all PASS at 375/1600px. Pre-existing failures
-  (NOT caused by this run; files tracked+unmodified, outside isa-sage scope):
+  (NOT caused by this run; files tracked+unmodified, outside isagent scope):
   tensorverify/notes/trainium-arch.html and txverify.html overflow at 375px — left for the
   tensorverify directive run.
 - Status: COMPLETE
@@ -115,7 +115,7 @@ Working model: Qwen4 35B A3B. Append-only log.
 ## 2026-12-12 — finish-up run (11:42 CST directive): [not-checked] audit persisted, verification, close-out (append-only)
 
 ### Directive item (2) — [not-checked] audit, persisted (was performed in-session by the 07:00-directive attempts but never written here)
-- Measured on the current tree: 144 literal `[not-checked]` occurrences in isa-sage/sources/,
+- Measured on the current tree: 144 literal `[not-checked]` occurrences in isagent/sources/,
   across 11 of 13 chapters: 01-scope-inventory 3, 02-master-table 60, 03-x86 10, 04-aarch64 3,
   05-riscv 6, 06-power-s390x-others 23, 07-nvidia 5, 08-amd 0, 09-intel-gpu-apple-mobile 10,
   10-asic-npu 16, 11-equivalents 7, 12-qemu-inventory 1, 13-crosslinks 0 (128 in table cells,
@@ -139,11 +139,11 @@ Working model: Qwen4 35B A3B. Append-only log.
      sources; 12: QEMU TCG TDPBSSD/TDPBF16PS execution) — resolvable by checking the Intel/AMD
      primary documents or QEMU source/version when accessible.
 - Verdict: all kept as intentional documented gaps. The generated report renders the badge system
-  as class-based markup (isa-sage/index.html carries 147 'not-checked' markup/text instances incl.
+  as class-based markup (isagent/index.html carries 147 'not-checked' markup/text instances incl.
   1 literal legend token); legend explanation lives in sources/01-scope-inventory.md.
 
 ### Directive item (1) — tall cells, verified
-- researchagent-check-html --widths 375,1600 isa-sage/index.html: exit 0, 0 FAIL. Tall cells are
+- researchagent-check-html --widths 375,1600 isagent/index.html: exit 0, 0 FAIL. Tall cells are
   now WARNs inside the .scrollmax wrapper (sticky header + first-column freeze): worst cell
   12 lines @375px, 10 @1600px — matches the 07:00 directive's post-fix figures (pre-fix: 59
   @375px, outside-wrapper FAIL). hwaccel/static.html likewise WARN-only (worst 6 lines @375px).
@@ -151,12 +151,12 @@ Working model: Qwen4 35B A3B. Append-only log.
 ### Directive item (3) — file mentions, verified
 - 32 markdown link occurrences to ../tensorverify/notes/*.html in sources/ (matches the directive's
   "32 in sources"); 7 unique targets (arm-sme, cdna5-isa, intel-amx, intel-visa, mi300x-cdna3-isa,
-  riscv-formal, trainium-arch), all resolvable from isa-sage/ depth (checked).
+  riscv-formal, trainium-arch), all resolvable from isagent/ depth (checked).
 
-### Directive items (4)-(5) — theme & back-links, isa-sage scope
-- isa-sage/index.html: light theme, consistent with all project mains except the agentic-ecosystem
+### Directive items (4)-(5) — theme & back-links, isagent scope
+- isagent/index.html: light theme, consistent with all project mains except the agentic-ecosystem
   family (dark-default by design). index.html and the dated report copy are byte-identical (cmp).
-- Back-links: no isa-sage file appears in the repo-wide set of 21 files lacking a back-link/index
+- Back-links: no isagent file appears in the repo-wide set of 21 files lacking a back-link/index
   href (17 tensorverify/intermediate fragments + 3 main index pages aihw/llm/tensorverify +
   hwaccel/docs/.infographic/panel_b.html — all by-design; see root PROGRESS.md).
 - Status: COMPLETE

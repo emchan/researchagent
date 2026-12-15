@@ -1,4 +1,4 @@
-# ISA Sage (isa-sage)
+# ISAgent (isagent)
 
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 1 (CPUs) and Ch. 2 (GPU execution) come before the ISA cheat sheets.
 
@@ -12,7 +12,7 @@ instruction of every family and version through time (e.g. CDNA 3 vs CDNA 5, PTX
 revisions, RDNA generations), and cross-ISA comparisons of equivalents (e.g. MFMA vs
 WMMA vs WGMMA vs `mma.sync` vs AMX tiles vs SME matrix ops).
 
-`isa-sage` is the descriptive ISA reference atlas of this repository. It does not replace
+`isagent` is the descriptive ISA reference atlas of this repository. It does not replace
 proofs: **formal semantics and correctness remain canonical in `tensorverify`**; hardware
 mechanisms remain canonical in `aihw/`; real kernel usage/dispatch evidence remains in
 `hwaccel/`. Cheat sheets link to those homes instead of restating them.
@@ -31,7 +31,7 @@ while linking to sibling projects for canonical material rather than copying it.
   prose dumps.
 - **[aihw](../aihw/README.md)** — hardware mechanisms behind the ISAs (tensor cores /
   matrix units, memory systems, interconnects, packaging) and vendor manuals;
-  `isa-sage` describes instructions, `aihw` describes the silicon executing them.
+  `isagent` describes instructions, `aihw` describes the silicon executing them.
 - **[hwaccel](../hwaccel/README.md)** — real kernels, dispatch paths, and driver evidence
   per backend; cheat-sheet examples and equivalents should cite hwaccel snippets/kernels
   where a family is actually used.
@@ -124,13 +124,13 @@ GPU/ASIC families QEMU does not emulate as CPUs. Include a **version-diff table*
    here for descriptive ISA facts. Do not copy tensorverify proof content or aihw
    silicon descriptions into cheat sheets beyond the sentence needed to orient the reader.
 6. **Relation to tensorverify step 9 (`isa.db`).** `isa.db` is the machine-readable,
-   row-per-instruction database (tensorverify step 9); `isa-sage` cheat sheets are the
+   row-per-instruction database (tensorverify step 9); `isagent` cheat sheets are the
    human-readable atlas. When `isa.db` exists, generate/refresh cheat-sheet tables from
    it where practical and keep the two consistent (same source documents, revisions,
    access dates, evidence vocabulary). Until then, vendor documents are the source and
    `isa.db` step 9 remains a separate tensorverify task — do not block cheat sheets on it.
 7. **Publish.** Generate one self-contained interactive HTML report
-   `isa-sage-{MODELNAME}-{DATE}.html` in this folder (then copy it to `index.html` per
+   `isagent-{MODELNAME}-{DATE}.html` in this folder (then copy it to `index.html` per
    the repository convention), plus the Markdown sources it is rendered from. The master
    table anchors the executive summary; cheat sheets and equivalents are its main body.
 
@@ -138,7 +138,7 @@ GPU/ASIC families QEMU does not emulate as CPUs. Include a **version-diff table*
 
 | Output | Contents |
 | :--- | :--- |
-| `isa-sage-{MODELNAME}-{DATE}.html` (+ `index.html` copy) | Self-contained interactive ISA atlas: master component table, per-family/version cheat sheets with every instruction, version-diff tables, cross-ISA equivalent comparisons, searchable/filterable instruction tables, `#` permalinks + deep links, live section search, model + generation-date attribution, floating AI-generated disclaimer, section-numbered figures/tables/code per REPORTING.md |
+| `isagent-{MODELNAME}-{DATE}.html` (+ `index.html` copy) | Self-contained interactive ISA atlas: master component table, per-family/version cheat sheets with every instruction, version-diff tables, cross-ISA equivalent comparisons, searchable/filterable instruction tables, `#` permalinks + deep links, live section search, model + generation-date attribution, floating AI-generated disclaimer, section-numbered figures/tables/code per REPORTING.md |
 | Markdown sources for the report | Source of truth for the HTML; checked in alongside it |
 | `PROGRESS.md` | Checkpoint log: ISA inventory status, per-family coverage, gaps (`not checked`, `no source available`, `proprietary`) |
 
@@ -159,5 +159,5 @@ sheets by class CPU/GPU/ASIC → equivalents → publish), ≤3 subagents at a t
 - Use relative paths (`../tensorverify/README.md`, `../aihw/README.md`) when linking
   sibling projects from this folder's documents.
 - This task definition was added 2026-12-11 on user request; the deliverable report
-  `isa-sage-qwen4-35B-A3B-2026-12-12.html` (mirrored to `index.html`) now exists.
+  `isagent-qwen4-35B-A3B-2026-12-12.html` (mirrored to `index.html`) now exists.
   Record execution status in `PROGRESS.md` as the deep dive proceeds.

@@ -225,7 +225,7 @@ inference — expert weights on NVMe streamed/prefetched to GPU per routing deci
 (GPU-direct storage, async expert loading, expert caching/eviction). Coverage audit
 2026-12-11: previously no coverage in llm (prompt or report), hwaccel findings (DeepEP
 GPU-GPU dispatch covered; SSD hits were kernel names), disruptive/applications/tensorverify/
-isa-sage; nearest neighbour is agentic-ecosystem NVMe KV-tier material. Canonical homes once
+isagent; nearest neighbour is agentic-ecosystem NVMe KV-tier material. Canonical homes once
 checked: technique `llm/`, backend evidence `hwaccel/`, economics `agentic-ecosystem/`.
 Claims from serving-system sources tagged `reported` until primary check. Companion task
 notes added to llm/README.md Ch.3 and hwaccel/README.md step 13 (MoE GEMM family).
@@ -431,7 +431,7 @@ Funding/founder data points harvested (tagged reported, per FUNDING task):
 
 ### Cluster checkpoint — root backlinks (2026-12-13)
 - Audit result: back-links to ../index.html PRESENT: disruptive (generator, host fix),
-  isa-sage, hwaccel (via ../agentic-ecosystem/index.html cross-link; checker-accepted).
+  isagent, hwaccel (via ../agentic-ecosystem/index.html cross-link; checker-accepted).
   MISSING (checker FAIL "missing back-link"): applications, llm, aihw, tensorverify,
   agentic-ecosystem index.html. These 5 have NO generator script (static hand-authored
   sources — verified: no make_*html generator references them); fixed at source level with
@@ -625,7 +625,7 @@ snippets from official sources (blog.neurips.cc, icml.cc, blog.iclr.cc, cvpr.the
   0 overlap at 375 AND 1600. agentic ch12-scatter (12 items, log-log continuous axes): 3-5 close pairs
   are distinct data values on continuous log axes; de-overlap jitter would misrepresent the encoding, so
   recorded "no discrete cells, unchanged" (honest, not churned). ch12 Pareto dataset (4) = 0 overlap.
-  aihw svg-circle (9) = 0 overlap (decorative, unchanged). llm/hwaccel/tensorverify/isa-sage/applications/
+  aihw svg-circle (9) = 0 overlap (decorative, unchanged). llm/hwaccel/tensorverify/isagent/applications/
   root = no bubble/scatter data plots.
 - BACK-LINK audit: all 9 main pages (root + 8 subprojects) pass researchagent-check-html (0 FAIL), which
   now enforces depth-correct ancestor index.html back-link + fixed-bar occlusion. agentic rebuild preserved

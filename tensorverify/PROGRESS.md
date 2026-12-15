@@ -194,13 +194,13 @@ family detailing ISA/version/hardware, opcodes/encodings, operands, semantics, a
 evidence. No `isa.db`, helper, or pages exist yet; logged TODO in the deliverable table
 above. Execution not started — separately requested.
 
-## 2026-12-11 — cross-link to new isa-sage subproject
+## 2026-12-11 — cross-link to new isagent subproject
 
-Added reciprocal pointers to the new `isa-sage/` subproject (ISA deep-dive atlas: master
+Added reciprocal pointers to the new `isagent/` subproject (ISA deep-dive atlas: master
 component table + per-instruction cheat sheets, CPU/GPU/ASIC, version through time,
 cross-ISA equivalents): ISA References bullet and Shared scaffolding cross-reference list.
 Boundary unchanged: tensorverify remains canonical for formal semantics/correctness;
-isa-sage is descriptive reference. No report content changed.
+isagent is descriptive reference. No report content changed.
 
 ## 2026-12-11 — managed-memory (UVM/HMM) coherence angle noted
 
@@ -223,7 +223,7 @@ No report content changed.
 Step 9 source list now names QEMU system targets
 (https://www.qemu.org/docs/master/system/targets.html) as the functional-emulation
 implementation references per platform; canonical per-family QEMU target/source/limit
-recording lives in isa-sage (README step 1 + cheat-sheet QEMU line). No report content
+recording lives in isagent (README step 1 + cheat-sheet QEMU line). No report content
 changed.
 
 ## 2026-12-12 02:10 UTC — updater rescan (container agent): markup fixes + full checker sweep
@@ -251,7 +251,7 @@ changed.
   vendored. Left unfixed by design (archived verbatim copies; fetching remote binaries
   is out of scope for this directive).
 - Carried gap closed: notes/trainium-arch.html + notes/txverify.html (overflow at 375px,
-  deferred here from the isa-sage round) now PASS at 375/1600px.
+  deferred here from the isagent round) now PASS at 375/1600px.
 
 ## 2026-12-12 09:05 UTC — doubleagent-pass verification (container agent)
 

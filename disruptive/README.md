@@ -191,7 +191,7 @@ Known starting points, verify current paths:
   support in tensor cores/TPUs/NPUs and quantized-KV serving paths. Check primary papers +
   framework/kernel evidence (llama.cpp, vLLM/SGLang quantized kernels) + vendor silicon
   announcements; accuracy/latency/memory claims `reported` until primary check. Canonical
-  homes once checked: technique in `llm/`, numeric formats/hardware in `aihw/` + `isa-sage/`,
+  homes once checked: technique in `llm/`, numeric formats/hardware in `aihw/` + `isagent/`,
   kernel evidence in `hwaccel/`.
 - **Reinforcement learning for LLMs and agents (topic watch):** RLHF/RLVR-class post-training,
   RL for reasoning and tool/agent use, reward modeling and verifiable rewards, and RL

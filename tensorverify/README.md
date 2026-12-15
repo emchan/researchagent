@@ -125,7 +125,7 @@ particular attention to two questions:
    [ISA References](#isa-references)); instructionsets.com (CC0 dataset) and vendor PDFs as
    secondary / gap-filling sources. QEMU system targets
    (<https://www.qemu.org/docs/master/system/targets.html>) are the functional-emulation
-   implementation references per platform (see `isa-sage`).
+   implementation references per platform (see `isagent`).
 
    **Schema (minimum).** Tables: `platforms` (slug, name, vendor, class = cpu / gpu / npu /
    ai-accelerator, notes); `isa_versions` (platform, ISA name, version, introduced /
@@ -233,10 +233,10 @@ particular attention to two questions:
 - **ARM SME** — <https://support.arm.com/documentation/109246/0101/SME-Overview/SME-and-SME2>
 - **Intel vISA** — <https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md>
 - **Trainium** — <https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html>
-- **ISA Sage deep-dive** — [../isa-sage/README.md](../isa-sage/README.md);
+- **ISAgent deep-dive** — [../isagent/README.md](../isagent/README.md);
   master ISA component table and per-instruction cheat sheets (CPU/GPU/ASIC, by version through
   time, cross-ISA equivalents such as MFMA vs WMMA vs WGMMA) for the ISAs listed here.
-  `isa-sage` is the descriptive reference atlas; `tensorverify` remains canonical for formal
+  `isagent` is the descriptive reference atlas; `tensorverify` remains canonical for formal
   semantics/correctness use of those facts.
 
 ## Shared scaffolding + cross-project references
@@ -260,7 +260,7 @@ reports self-contained.
 - **[hwaccel](../hwaccel/README.md)** — real repository kernels, per-backend implementations,
   tests, regression findings, bugs, hangs, dispatch, runtime, and backend coverage; distinguish
   repository testing from formal verification.
-- **[isa-sage](../isa-sage/README.md)** — ISA deep-dive atlas (master component table,
+- **[isagent](../isagent/README.md)** — ISA deep-dive atlas (master component table,
   per-instruction cheat sheets by family/version, cross-ISA equivalents) for the ISAs in
   ISA References above; lookup/reference companion — formal correctness stays here.
 - **[agentic-ecosystem](../agentic-ecosystem/README.md)** — agentic inference/workloads,

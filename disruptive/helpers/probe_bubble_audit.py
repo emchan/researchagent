@@ -11,7 +11,7 @@ PAGES = [
     "aihw/index.html",
     "hwaccel/docs/findings.html",
     "tensorverify/index.html",
-    "isa-sage/index.html",
+    "isagent/index.html",
     "applications/index.html",
     "index.html",
 ]

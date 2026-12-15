@@ -2,7 +2,7 @@
 
 ## 1.1 What this atlas is
 
-`isa-sage` is the **descriptive ISA reference atlas** for the `/content` workspace: an inventory of
+`isagent` is the **descriptive ISA reference atlas** for the `/content` workspace: an inventory of
 every instruction set architecture (ISA) referenced across the CPU / GPU / ASIC landscape that the
 sibling analyses (`tensorverify`, `aihw`, `hwaccel`, `llm`, `disruptive`, `applications`,
 `agentic-ecosystem`) touch, with:

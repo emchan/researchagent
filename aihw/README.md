@@ -53,10 +53,10 @@ final report. Follow shared report scaffolding in [REPORTING.md](../REPORTING.md
     `notes/intel-amx.html`, `notes/arm-sme.html`, `notes/trainium-arch.html`, if present.
   - Target-hardware list: AMD GPUs (incl. MI300X / MI455X), TPUs, Trainium, Intel GPUs, Xeon
     CPUs using AMX, Arm CPUs using SME, systolic arrays.
-- **[isa-sage](../isa-sage/)** — descriptive ISA reference atlas: master ISA component table,
+- **[isagent](../isagent/)** — descriptive ISA reference atlas: master ISA component table,
   per-instruction cheat sheets by family/version (CPU/GPU/ASIC, incl. QEMU system targets), and
   cross-ISA equivalents. `aihw` remains canonical for the hardware mechanisms behind those ISAs
-  (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isa-sage cheat sheets link
+  (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isagent cheat sheets link
   here for the silicon-level treatment instead of restating it.
 - **[agentic-ecosystem](../agentic-ecosystem/)** — examples of deployments. Refer especially to:
   - **Part III. Physics and rack design**, especially Ch 10 power/memory/interconnect limits,
@@ -3247,7 +3247,7 @@ software dispatch; `agentic-ecosystem/` for deployment choices.
   scheduling architecture for RDNA 3 (two-level scheduling, scheduler API/context/API
   processor/core scheduler/interrupt handler, round-robin + four priority levels, MES API
   surface pp. 16-46); an architecture overview, explicitly not a programming guide or ISA;
-  cross-ref `isa-sage` Ch. 8.6.
+  cross-ref `isagent` Ch. 8.6.
 - **GPUOpen: AMD machine-readable GPU ISA documentation** —
   <https://gpuopen.com/machine-readable-isa/>;
   XML ISA specifications (instructions, encodings, operands, data formats, descriptions)

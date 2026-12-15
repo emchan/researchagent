@@ -254,7 +254,7 @@ Per new REPORTING.md directive (every subpage back-links to the main report page
 make_findings_html.py mirrors now emit a depth-relative "← Back to main report" header
 (docs/*.html → ../index.html, docs/software/*.html → ../../index.html). Verified by
 regeneration + parser audit (still 0 bad links) and in-container checker on mirrors.
-Also registered the new isa-sage subproject in the root index (build_index.py).
+Also registered the new isagent subproject in the root index (build_index.py).
 
 ## 2026-12-11 — step 13 MoE family: SSD/NVMe expert-streaming check added
 
@@ -276,7 +276,7 @@ amdgpu_hmm.c:130/:202 in linux 15e8f96, ROCm SVM Vega+/CDNA2 XNACK; comparison t
 and dispatch.md §3.4 (memory-stage variants: submission unchanged, residency differs).
 Regenerated; parser audit still 0 problems; in-container checker passes index/dispatch/
 drivers mirrors. tensorverify aihw bullet now names managed-memory migration/coherence
-semantics; isa-sage memory-ops scope notes UVM/HMM as driver-level cross-ref.
+semantics; isagent memory-ops scope notes UVM/HMM as driver-level cross-ref.
 
 ## 2026-12-11 — AMD ROCm Programming Guide noted in drivers.md
 
@@ -292,12 +292,12 @@ CFMW/HDM interleaving) after the UVM-vs-HMM comparison table: single-host functi
 emulation only (no coherency/fabric emulation), useful for driver/software bring-up of
 host-managed memory paths, not hardware coherence evidence. Canonical refs in aihw.
 
-## 2026-12-12T00:00:00Z — isa-sage back-link (additive)
-- Added an isa-sage entry to README.md "Shared scaffolding" (additive; no existing content
+## 2026-12-12T00:00:00Z — isagent back-link (additive)
+- Added an isagent entry to README.md "Shared scaffolding" (additive; no existing content
   changed): hwaccel remains canonical for real kernel usage and dispatch evidence per backend;
-  isa-sage cheat sheets cite hwaccel snippets/kernels where a family is actually used, instead of
+  isagent cheat sheets cite hwaccel snippets/kernels where a family is actually used, instead of
   restating them.
-- Back-link: isa-sage report published at ../isa-sage/index.html (isa-sage-qwen4-35B-A3B-2026-12-12.html).
+- Back-link: isagent report published at ../isagent/index.html (isagent-qwen4-35B-A3B-2026-12-12.html).
 
 ## 2026-12-12 09:20 UTC — doubleagent-pass clarification: "9 doc panels" vs 11 docs HTML files
 - make_findings_html.py's stdout count "9 doc panels" is its embedded tab-panel list (kernels,

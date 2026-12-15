@@ -20,7 +20,7 @@ Transformations applied to the template (all idempotent w.r.t. the template):
   5. Winners/losers + scenarios: intro prose rewritten (academic register) + flow /
      signal-graph infographics.
   6. References: new rows for MOAT, arXiv:2508.21038v2, Plato's Key, Medium [secondary].
-  7. All 6 sortable tables: isa-sage-convention colgroup per-column min-widths (no column
+  7. All 6 sortable tables: isagent-convention colgroup per-column min-widths (no column
      squeezed to char-per-line wrapping); wide tables (>=8 cols or min-width sum >1000px —
      the 11-column findings table) additionally get .scrollmax .freeze-first
      (HORIZONTAL-ONLY scroll wrapper per host directive 2026-12-13 — no max-height,
@@ -870,7 +870,7 @@ rm = re.search(r'(<section id="references">[\s\S]*?<tbody>)([\s\S]*?)(</tbody>)'
 assert rm, "references tbody not found"
 h = h[:rm.end(2)] + '\n' + new_ref_rows + h[rm.end(2):]
 
-# 6b. table column sizing (isa-sage convention, host directive 2026-12-12;
+# 6b. table column sizing (isagent convention, host directive 2026-12-12;
 #     scroll rule superseded 2026-12-13): every sortable table gets a
 #     <colgroup> whose per-column min-width is derived from its own header +
 #     cell content, so no column is squeezed into char-per-line wrapping at
