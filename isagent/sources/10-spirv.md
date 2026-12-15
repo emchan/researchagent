@@ -1,4 +1,4 @@
-# 15) SPIR-V / Vulkan compute (`[secondary]`, some `[not-checked]`)
+# SPIR-V / Vulkan compute (`[secondary]`, some `[not-checked]`)
 
 This chapter covers **SPIR-V** (Standard Portable Intermediate Representation), the binary instruction format used by **Vulkan** compute shaders / kernels (and also by OpenCL and other Khronos flows). It is an **ISA-like IR** (instruction set with opcodes, types, memory model, and execution model), not a CPU/GPU vendor silicon ISA like PTX/SASS/GFX. Treat vendor GPU ISA manuals as canonical for what executes on hardware; treat SPIR-V as the portable kernel ISA consumed by Vulkan drivers/compilers.
 

@@ -51,12 +51,12 @@ SHORT_LABELS = {
     "07": "7 · NVIDIA GPU",
     "08": "8 · AMD GPU",
     "09": "9 · Intel / Apple / mobile",
-    "10": "10 · ASIC / NPU",
-    "11": "11 · Equivalents",
-    "12": "12 · QEMU targets",
-    "13": "13 · Cross-links",
-    "14": "14 · Cheat-sheet index",
-    "15": "15 · SPIR-V / Vulkan compute",
+    "10": "10 · SPIR-V / Vulkan compute",
+    "11": "11 · ASIC / NPU",
+    "12": "12 · Equivalents",
+    "13": "13 · QEMU targets",
+    "14": "14 · Cross-links",
+    "15": "15 · Cheat-sheet index",
 }
 
 # Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
