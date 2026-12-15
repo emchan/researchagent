@@ -18,6 +18,10 @@ particular attention to two questions:
    too high at the PTX layer and SASS behaves differently on other kinds of
    hardware?
 
+
+## SPIR-V / Vulkan compute (scoping)
+
+SPIR-V is a relevant portable kernel ISA for Vulkan compute (analogous to PTX as an IR-level verification target). See `notes/spirv-vulkan-formal-verification.md` for formal-verification scope and trust boundaries, and `../isagent/sources/15-spirv.md` for the ISA/IR cheat sheet.
 ## Procedure
 
 1. **Literature review.** Study the Tensorlean paper
