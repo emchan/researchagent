@@ -482,13 +482,15 @@ def layout_aihw():
 def layout_llm():
     """llm pattern: main.main-wrapper grid 280px|1fr + nav.sidebar."""
     return (
-        'html[data-layout="tabs"] .main-wrapper{grid-template-columns:1fr}'
-        'html[data-layout="tabs"] nav.sidebar{height:auto;overflow:visible;'
-        "border-right:0;border-bottom:1px solid var(--border-color);position:sticky;top:0;z-index:50}"
+        'html[data-layout="tabs"] .main-wrapper{display:flex;flex-direction:column;grid-template-columns:none}'
+        'html[data-layout="tabs"] nav.sidebar{display:block !important;position:static;height:auto;overflow:visible;'
+        "border-right:0;border-bottom:1px solid var(--border-color);z-index:auto}"
         'html[data-layout="tabs"] .sidebar-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}'
         'html[data-layout="tabs"] .sidebar-item{flex:0 0 auto}'
         'html[data-layout="tabs"] .sidebar-link{white-space:nowrap}'
-        'html[data-layout="tabs"] .sidebar-title{padding:10px 18px 4px}')
+        'html[data-layout="tabs"] .sidebar-title{padding:10px 18px 4px}'
+        'html[data-layout="tabs"] .content{width:100%;max-width:100%}' 
+        '@media (max-width:768px){html[data-layout="sidebar"] nav.sidebar{display:block !important;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--border-color)}}')
 
 
 def layout_tensorverify():
@@ -496,12 +498,12 @@ def layout_tensorverify():
     return (
         'html[data-layout="tabs"] .layout{flex-direction:column;align-items:stretch}'
         'html[data-layout="tabs"] #sidebar{flex:0 0 auto;width:auto;max-height:none;'
-        "position:static;border-right:0;border-bottom:1px solid var(--line);overflow:visible}"
+        "position:static;border-right:0;border-bottom:1px solid var(--line);overflow:visible;transform:none !important;left:auto !important;top:auto !important}"
         'html[data-layout="tabs"] #sidebar ul{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}'
         'html[data-layout="tabs"] #sidebar li{flex:0 0 auto}'
         'html[data-layout="tabs"] #sidebar a{white-space:nowrap}'
         'html[data-layout="tabs"] #navtoggle{display:none}'
-        'html[data-layout="tabs"] main.wrap{margin:0 auto}')
+        'html[data-layout="tabs"] main.wrap,html[data-layout="tabs"] .content,html[data-layout="tabs"] main{margin-left:0 !important;max-width:100%}')
 
 
 def layout_tabs_to_sidebar(extra=""):
@@ -523,6 +525,7 @@ def layout_tabs_to_sidebar(extra=""):
         'html[data-layout="sidebar"] .ra-controls'
         "{margin-left:248px !important}"
         'html[data-layout="sidebar"] nav#tabs a{display:block;margin:0 0 4px}'
+        'html[data-layout="sidebar"] nav:not(#tabs):not([id]){display:none !important}'
         '}' + extra)
 
 
