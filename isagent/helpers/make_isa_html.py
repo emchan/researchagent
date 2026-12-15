@@ -56,6 +56,7 @@ SHORT_LABELS = {
     "12": "12 · QEMU targets",
     "13": "13 · Cross-links",
     "14": "14 · Cheat-sheet index",
+    "15": "15 · SPIR-V / Vulkan compute",
 }
 
 # Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
