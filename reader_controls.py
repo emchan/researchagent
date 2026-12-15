@@ -54,27 +54,27 @@ DARK_BOOK = {  # applications / disruptive / agentic / root "book" family
 # --- hw/isa family: base palette (shared naming --fg/--mut/--blue/--green) ---
 
 HW_BASE_LIGHT = {
-    "--bg": "#f6f8fa", "--fg": "#0f172a", "--mut": "#475569",
-    "--line": "#dbe3ec", "--blue": "#1f3b5c", "--green": "#2d6a4f",
+    "--bg": "#f6f8fc", "--fg": "#17203a", "--mut": "#5b6a86",
+    "--line": "#d6deef", "--blue": "#0b63d6", "--green": "#2d6a4f",
 }
 HW_BASE_DARK = {
     "--bg": "#0f1420", "--fg": "#e8ecf5", "--mut": "#9fb0cc",
     "--line": "#2a3550", "--blue": "#5aa9ff", "--green": "#7ee0a3",
 }
 
-# Semantic component variables shared by the hwaccel-findings and isa-sage
+# Semantic component variables shared by the hwaccel-findings and isagent
 # pages (both use the same --fg/--mut/--blue/--green base). LIGHT values are
 # each page's current committed hex verbatim (default render unchanged);
 # DARK values are derived from the reference dark set.
 HW_EXTRA_LIGHT = {
     "--panel": "#ffffff", "--panel2": "#e8eef5", "--thead": "#eef3f8",
-    "--ink": "#0f172a",  # alias used by the nav's inline-styled static.html link
+    "--ink": "#17203a",  # alias used by the nav's inline-styled static.html link
     "--theadhover": "#dde8f3", "--zebra": "#fbfdff",
     "--rowhover": "#fff3c4", "--rowhoverline": "#e0b400",
     "--ink2": "#334155", "--link": "#1d4ed8", "--btnline": "#b9c6d4",
     "--hitbg": "#eaf3fb", "--focusring": "#9cc2e8",
-    "--tipbg": "#0f172a", "--tipink": "#ffffff", "--tipaccent": "#9ecbff",
-    "--prebg": "#f6f8fa", "--codebg": "#eef2f7",
+    "--tipbg": "#17203a", "--tipink": "#ffffff", "--tipaccent": "#9ecbff",
+    "--prebg": "#f6f8fc", "--codebg": "#eef2f7",
     "--tok-kw": "#cf222e", "--tok-str": "#0a3069", "--tok-com": "#6e7781",
     "--tok-num": "#0550ae", "--tok-purple": "#8250df", "--tok-type": "#953800",
     "--cov-cuda": "#cfe2f6", "--cov-non": "#d9f0df", "--cov-cpu": "#fdf0d0",
@@ -82,14 +82,14 @@ HW_EXTRA_LIGHT = {
     "--aif-bg": "#fff7ed", "--aif-ink": "#7c2d12", "--aif-line": "#d97706",
     "--aif-line2": "#b45309", "--aif-b": "#9a3412",
     "--soft": "#1e293b", "--callout-bg": "#f2f8f5",
-    "--lane1": "#f6f8fa", "--lane2": "#ffffff", "--na-bg": "#f8fafc",
+    "--lane1": "#f6f8fc", "--lane2": "#ffffff", "--na-bg": "#f8fafc",
     "--svgline": "#e3e9f0", "--onaccent": "#ffffff",
     "--ev-source-ink": "#2d6a4f", "--ev-source-bg": "#eef7f1",
     "--ev-binary-ink": "#b3261e", "--ev-binary-bg": "#fdeeec",
     "--ev-closed-ink": "#6d28d9", "--ev-closed-bg": "#f3eefd",
     "--ev-inferred-ink": "#b45309", "--ev-inferred-bg": "#fdf3e3",
     "--ev-unchecked-ink": "#64748b", "--ev-unchecked-bg": "#f1f5f9",
-    "--brand1": "#1f3b5c", "--brand2": "#2d6a4f", "--headink": "#ffffff",
+    "--brand1": "#0b63d6", "--brand2": "#2d6a4f", "--headink": "#ffffff",
     "--navchip": "#ffffff",  # translucent-white chips on the brand gradient
 }
 HW_EXTRA_DARK = {
@@ -115,11 +115,11 @@ HW_EXTRA_DARK = {
     "--ev-closed-ink": "#d2a8ff", "--ev-closed-bg": "#2a1f3d",
     "--ev-inferred-ink": "#ffa657", "--ev-inferred-bg": "#33270f",
     "--ev-unchecked-ink": "#9fb0cc", "--ev-unchecked-bg": "#24304a",
-    "--brand1": "#1f3b5c", "--brand2": "#2d6a4f", "--headink": "#ffffff",
+    "--brand1": "#0b63d6", "--brand2": "#2d6a4f", "--headink": "#ffffff",
     "--navchip": "#ffffff",
 }
 
-# isa-sage adds these to the shared base (its committed :root).
+# isagent adds these to the shared base (its committed :root).
 # --tag-purple is a committed constant kept identical in both themes (the page
 # had a single fixed purple chip; dark mode keeps it for palette fidelity).
 # --navchip* are the header's translucent-white chips over the brand gradient —
@@ -149,7 +149,7 @@ def isa_dark():
 # hwaccel static.html / static-analysis pages (--ink/--muted/--accent naming):
 # base hw palette + their committed :root names. --tag-purple/--warnink are
 # committed constants kept identical in both themes.
-SA_EXTRA_LIGHT = {"--accent": "#1f3b5c", "--accent2": "#2d6a4f", "--bad": "#b3261e",
+SA_EXTRA_LIGHT = {"--accent": "#0b63d6", "--accent2": "#2d6a4f", "--bad": "#b3261e",
                   "--muted": "#475569", "--amber": "#8a6d00",
                   "--tag-purple": "#7a5ea8", "--warnink": "#20180a"}
 SA_EXTRA_DARK = {"--accent": "#5aa9ff", "--accent2": "#7ee0a3", "--bad": "#ff7d7d",
@@ -174,10 +174,10 @@ DISRUPTIVE_LIGHT = {
     # infographic node/tile fills (generator EXTRA_CSS): light = committed values
     "--ig-node-theme": "#ddf4ff", "--ig-node-benefits": "#dafbe1",
     "--ig-node-loses": "#ffebe9", "--ig-node-new": "#fff8c5",
-    "--ig-node-sig": "#fff1f7", "--ig-node-find": "#f6f8fa",
+    "--ig-node-sig": "#fff1f7", "--ig-node-find": "#f6f8fc",
     "--ig-cat-frontier": "#ddf4ff", "--ig-cat-vendor": "#fff8c5",
     "--ig-cat-venues": "#dafbe1", "--ig-cat-aggregator": "#ffebe9",
-    "--ig-cat-topic": "#f6f8fa", "--ig-cat-company": "#fbefff",
+    "--ig-cat-topic": "#f6f8fc", "--ig-cat-company": "#fbefff",
     "--ig-node-label": "#1f2328",
 }
 DISRUPTIVE_DARK = dict(DARK_BOOK, **{
@@ -241,7 +241,7 @@ DARK_HWSTATIC = {  # hwaccel static.html / static-analysis (--ink/--muted naming
 
 # aihw (hand-maintained): the page's effective committed palette is the
 # "host style alignment (2026-12-13)" override block (body #f6f8fc/#17203a,
-# white sidebar, accent #1f3b5c) plus a few still-effective literals from the
+# white sidebar, accent #0b63d6) plus a few still-effective literals from the
 # original block (pre #2c3e50/#ecf0f1, caption #666, tr:hover #f5f5f5,
 # search-box #ddd, td/infographic #e0e0e0/#fafafa, takeaways h4 #2c3e50).
 # AIHW_LIGHT maps every var the page CSS references to those committed values
@@ -253,10 +253,10 @@ AIHW_LIGHT = {
     "--bg": "#f6f8fc", "--fg": "#17203a", "--ink": "#17203a",
     "--panel": "#ffffff", "--panel2": "#eef3f8",
     "--line": "#dbe3ec", "--line2": "#e0e0e0", "--line3": "#ddd",
-    "--muted": "#666", "--accent": "#1f3b5c",
+    "--muted": "#666", "--accent": "#0b63d6",
     "--sideink": "#334155", "--slate": "#2c3e50",
     "--hoverrow": "#f5f5f5", "--prebg": "#2c3e50", "--preink": "#ecf0f1",
-    "--infobg": "#fafafa", "--thead": "#1f3b5c",
+    "--infobg": "#fafafa", "--thead": "#0b63d6",
 }
 AIHW_DARK = {
     "--bg": "#0f1420", "--fg": "#e8ecf5", "--ink": "#e8ecf5",
@@ -507,7 +507,7 @@ def layout_tensorverify():
 
 
 def layout_tabs_to_sidebar(extra=""):
-    """Tab-native pages (isa-sage / hwaccel / hwaccel-SA pattern: horizontal
+    """Tab-native pages (isagent / hwaccel / hwaccel-SA pattern: horizontal
     nav#tabs of buttons): Sidebar mode renders the tab list as a vertical
     sidebar column with content offset (desktop widths); narrow screens keep
     the horizontal bar (no essential content hidden in either layout)."""

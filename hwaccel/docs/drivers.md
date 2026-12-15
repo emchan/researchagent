@@ -167,7 +167,7 @@ NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA and vendor runtimes.
 
 Two different mechanisms give kernels a single virtual address space across CPU and GPU
 memory; both are driver/OS memory management underneath the dispatch paths in
-[`dispatch.md`](dispatch.md) §3.4, not instruction-level features (see `isa-sage`
+[`dispatch.md`](dispatch.md) §3.4, not instruction-level features (see `isagent`
 memory-ops cheat-sheet scope). Hardware page sizes/TLBs are catalogued in `aihw/`.
 
 - **NVIDIA UVM (`/dev/nvidia-uvm*`).** Managed allocations (`cudaMallocManaged`,

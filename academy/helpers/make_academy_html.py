@@ -194,7 +194,7 @@ def render_md(text, srcdir, chapter, ids):
 
 FOUNDATION_ROWS = [
     ("hwaccel", "Ch. 2 GPUs · Ch. 3 Numbers · Ch. 6 Kernels · Kernel Academy track"),
-    ("isa-sage", "Ch. 1 CPUs · Ch. 2 GPUs (execution basics before ISA charts)"),
+    ("isagent", "Ch. 1 CPUs · Ch. 2 GPUs (execution basics before ISA charts)"),
     ("aihw", "Ch. 1 CPUs · Ch. 2 GPUs · Ch. 3 Numbers · Ch. 6 Systems"),
     ("tensorverify", "Ch. 3 Numbers · Ch. 6 Kernels (what the proofs are about)"),
     ("llm", "Ch. 4 AI/ML · Ch. 5 LLMs (read before architectures and trends)"),
@@ -324,7 +324,7 @@ parallelism, numbers and linear algebra, AI/ML, LLMs, kernels and systems, quant
 computing — and the Kernel Academy track of real accelerator kernels.</p>
 <p class="foundation-note"><strong>This subproject comes first.</strong> Every other
 researchagent subproject assumes these basics and links back here; if a term in
-<a href="../hwaccel/">hwaccel</a>, <a href="../isa-sage/">isa-sage</a>,
+<a href="../hwaccel/">hwaccel</a>, <a href="../isagent/">isagent</a>,
 <a href="../llm/">llm</a>, or any sibling report is unfamiliar, start with the matching
 chapter below. The style is Feynman-like: one idea at a time, a plain analogy, a tiny
 worked example you can check by hand, and questions to test yourself before moving on.</p>

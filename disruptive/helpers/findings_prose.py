@@ -111,7 +111,7 @@ PROSE["f17"] = [
 
 PROSE["f18"] = [
     "RTL generation is being benchmarked as a cluster (VerilogEval v2, RTLLM 2.0, CVDP, ChipBench) with formal assurance via Lean: LeanHardware (arXiv 2612.05355) evaluates 329 designs, and RTL-BenchLS reports 10k+ formally verified designs.",
-    "Why it matters: hardware design labour is assisted, and formal-methods tooling demand rises with it; the isa-sage/ and tensorverify/ projects in this repo track the verification-side evidence. Evidence: arXiv 2612.05355, 2606.08976, 2603.11287, 2607.22759, 2604.11615; ieee critical review; accessed 2026-12-08; confidence reported.",
+    "Why it matters: hardware design labour is assisted, and formal-methods tooling demand rises with it; the isagent/ and tensorverify/ projects in this repo track the verification-side evidence. Evidence: arXiv 2612.05355, 2606.08976, 2603.11287, 2607.22759, 2604.11615; ieee critical review; accessed 2026-12-08; confidence reported.",
     "What would change the assessment: tape-outs of agent-generated RTL with published silicon results would move this toward verified.",
 ]
 

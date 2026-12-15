@@ -22,14 +22,14 @@ mapping itself lives in the Cross-project map below.
 
 | Project | Focus | Boundaries and cross-references |
 | :--- | :--- | :--- |
-| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track; the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isa-sage](isa-sage/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
+| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track; the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isagent](isagent/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
 | **[applications](https://emchan.github.io/researchagent/applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[disruptive](https://emchan.github.io/researchagent/disruptive/)** | Horizon scanning for upcoming trends across frontier-lab GitHub, research papers, Hot Chips, company news, and repo-mentioned vendors; groups findings by timeframe; scores likely impact + industry disruption + confidence; interactive impact-vs-timeframe + disruption chart. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [applications](applications/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[llm](https://emchan.github.io/researchagent/llm/)** | Popular LLM architectures and trends: model mechanisms, evolution, timelines, benchmarks, evolution diagrams, and research directions. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[aihw](https://emchan.github.io/researchagent/aihw/)** | AI hardware itself: systolic arrays, tensor cores, memory controllers, NICs, NUMA, chiplets, multi-die designs, interconnects, packaging, power/thermal, reliability, and vendor hardware manuals. | [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[hwaccel](https://emchan.github.io/researchagent/hwaccel/)** | Real-world hardware acceleration: kernel catalogs, per-project findings, non-CUDA optimization, dependency resolution, call graphs, backend gaps, and repository evidence. | [aihw](aihw/README.md) · [tensorverify](tensorverify/README.md) |
-| **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability. | [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [isa-sage](isa-sage/README.md) |
-| **[isa-sage](https://emchan.github.io/researchagent/isa-sage/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) |
+| **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability. | [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [isagent](isagent/README.md) |
+| **[isagent](https://emchan.github.io/researchagent/isagent/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) |
 | **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
 
 ## Cross-project map
@@ -40,7 +40,7 @@ a live search box. Regenerate it after changing subproject scope or outlines.
 
 **Suggested flow:** horizon scan in `disruptive` + concrete requirements + benchmarks in
 `applications` → model requirements in `llm` → hardware mechanisms in `aihw` → working kernels
-and backend coverage in `hwaccel` → correctness in `tensorverify` (ISA lookups in `isa-sage`) → rack, cluster, economic,
+and backend coverage in `hwaccel` → correctness in `tensorverify` (ISA lookups in `isagent`) → rack, cluster, economic,
 policy, vendor, and strategic implications in `agentic-ecosystem`. Verification can proceed in
 parallel once kernels and target instruction sets are known; `agentic-ecosystem` should synthesize
 results rather than re-derive them.
@@ -53,7 +53,7 @@ Shared topics should have one canonical home and links from sibling projects:
 - **Hardware mechanisms:** `aihw`; deployment implications in `agentic-ecosystem`.
 - **Kernels and backend coverage:** `hwaccel`; hardware instruction requirements in `aihw`.
 - **ISA and formal correctness:** `tensorverify`; ISA deep-dive, master component table, and
-  cheat sheets in `isa-sage`; hardware/programming-model mapping in `aihw`.
+  cheat sheets in `isagent`; hardware/programming-model mapping in `aihw`.
 - **Cloud/custom-silicon adoption, vendor claims, SWOT, scenarios:** `agentic-ecosystem`, with
   hardware facts checked in `aihw`, not duplicated from vendor marketing.
 

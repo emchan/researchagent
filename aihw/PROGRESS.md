@@ -210,11 +210,11 @@ GA106/sm_86: generic Ampere mentions only, no SKU) and added:
 - RTX 3060 in the step-3 NVIDIA inventory: Ampere GA106, CC 8.6/sm_86, 28 SM /
   3,584 CUDA cores, 112 3rd-gen tensor cores, 12 GB GDDR6 192-bit/360 GB/s launch SKU
   (`check`), later 8 GB 128-bit variant (`check`).
-No other files changed (isa-sage/tensorverify inherit via family-level coverage).
+No other files changed (isagent/tensorverify inherit via family-level coverage).
 
-## 2026-12-12T00:00:00Z — isa-sage back-link (additive)
-- Added an isa-sage entry to README.md "Related repositories" (additive; no existing content
-  changed): aihw remains canonical for the hardware mechanisms behind the ISAs isa-sage describes
-  (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isa-sage cheat sheets link
+## 2026-12-12T00:00:00Z — isagent back-link (additive)
+- Added an isagent entry to README.md "Related repositories" (additive; no existing content
+  changed): aihw remains canonical for the hardware mechanisms behind the ISAs isagent describes
+  (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isagent cheat sheets link
   here for the silicon-level treatment instead of restating it.
-- Back-link: isa-sage report published at ../isa-sage/index.html (isa-sage-qwen4-35B-A3B-2026-12-12.html).
+- Back-link: isagent report published at ../isagent/index.html (isagent-qwen4-35B-A3B-2026-12-12.html).

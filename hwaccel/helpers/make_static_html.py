@@ -83,7 +83,7 @@ def esc(s): return html.escape(str(s), quote=True)
 
 def colgroup_for(rows_html):
     """Per-column min-widths from header + row content (same anti-squeeze idea as
-    isa-sage/helpers/make_isa_html.py): floor = longest unbreakable token, volume =
+    isagent/helpers/make_isa_html.py): floor = longest unbreakable token, volume =
     longest cell wrapped to ~6 lines; clamped to [56, 340] px."""
     CW, PAD, FLOOR, CAP, TARGET = 6.8, 20, 56, 340, 6
     head = ["Project", "Clone @ revision", "Findings", "high", "medium", "info", "Tools run"]

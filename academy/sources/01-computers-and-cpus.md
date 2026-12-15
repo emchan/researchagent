@@ -84,6 +84,6 @@ when the recipe is the same for everyone, hire a crowd instead of a genius.
 3. Why does adding a second core not double the speed of a program that is one single
    recipe with no parallel version? (Hint: one cook, one long recipe.)
 
-**Go deeper in researchagent:** [`isa-sage`](../isa-sage/README.md) catalogues what CPU
+**Go deeper in researchagent:** [`isagent`](../isagent/README.md) catalogues what CPU
 instructions actually are; [`aihw`](../aihw/README.md) covers the memory hierarchy and
 interconnects in hardware detail.

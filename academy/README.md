@@ -41,7 +41,7 @@ Academy track, which assumes Chapters 1–5. Chapter 7 stands alone after Chapte
 
 - [`hwaccel`](../hwaccel/README.md) — Ch. 2, 3, 6 + the Kernel Academy track (its former
   in-report Academy tab; the track moved here, hwaccel links to it).
-- [`isa-sage`](../isa-sage/README.md) — Ch. 1–2 (what instructions and warps are, before
+- [`isagent`](../isagent/README.md) — Ch. 1–2 (what instructions and warps are, before
   the per-ISA cheat sheets).
 - [`aihw`](../aihw/README.md) — Ch. 1, 2, 3, 6 (hardware, memory hierarchy, numerics).
 - [`tensorverify`](../tensorverify/README.md) — Ch. 3, 6 (what the verified kernels compute).

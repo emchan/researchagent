@@ -76,5 +76,5 @@ frame. Same crowd, different traffic plan.
 
 **Go deeper in researchagent:** the Kernel Academy track in this subproject walks 24
 real kernel families; [`hwaccel`](../hwaccel/README.md) catalogues how real libraries
-exploit GPUs across vendors; [`isa-sage`](../isa-sage/README.md) Ch. 7–8 details NVIDIA
+exploit GPUs across vendors; [`isagent`](../isagent/README.md) Ch. 7–8 details NVIDIA
 PTX/SASS and AMD GPU execution models.

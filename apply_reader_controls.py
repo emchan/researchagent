@@ -256,17 +256,17 @@ BULK = {
 }
 
 # Historical dated snapshots that predate the switcher wave: give them the same
-# shared control set as the current pages (isa-sage 12-12; the 12-13 copy is
+# shared control set as the current pages (isagent 12-12; the 12-13 copy is
 # byte-identical to the generator output and already carries controls).
 EXTRA_INJECT = {
-    "isa-sage/isa-sage-qwen4-35B-A3B-2026-12-12.html":
+    "isagent/isagent-qwen4-35B-A3B-2026-12-12.html":
         ("isa", rc.isa_light(), rc.isa_dark(), "tabs", rc.layout_tabs_to_sidebar()),
 }
 
 # Surgical, idempotent fixes for checker-flagged defects in hand-maintained or
 # historical pages that no generator regenerates (each old-string disappears
 # after the fix, so re-runs report SKIP):
-#   * isa-sage 12-12 historical snapshot: its older generator emitted
+#   * isagent 12-12 historical snapshot: its older generator emitted
 #     scrollmax{max-height:72vh;overflow:auto} (vertical-scrolling table
 #     wrapper = checker FAIL); align with the current generator's horizontal-
 #     only scrollmax{overflow-x:auto}.
@@ -274,7 +274,7 @@ EXTRA_INJECT = {
 #     that index.html carries, so the top-fixed detail bar (shown during the
 #     checker's occlusion hit-test) occludes it at every width.
 SNAP_FIXES = {
-    "isa-sage/isa-sage-qwen4-35B-A3B-2026-12-12.html": [
+    "isagent/isagent-qwen4-35B-A3B-2026-12-12.html": [
         ("scrollmax{max-height:72vh;overflow:auto}", "scrollmax{overflow-x:auto}"),
     ],
     "applications/applications-research-qwen4-35b-a3b-2026-12-08.html": [
@@ -331,7 +331,7 @@ def main():
         else:
             print(f"SKIP (aihw repair idempotent): {rel}")
     # 2) historical dated snapshots that predate the switcher wave get the
-    #    shared control set (isa-sage 12-12; its 12-13 copy == index).
+    #    shared control set (isagent 12-12; its 12-13 copy == index).
     for rel, (family, light, dark, layout, layout_css) in EXTRA_INJECT.items():
         path = os.path.join(BASE, rel)
         if inject_file(path, family, light, dark, layout, layout_css, None):
