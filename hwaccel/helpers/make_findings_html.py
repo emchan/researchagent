@@ -1719,6 +1719,9 @@ __PANELS__
             continue
         html_text = number_figures(md_to_html(open(mp, errors="replace").read()))
         html_text = rebase_relative_links(html_text, os.path.dirname(mp))
+        # Liquid-safety for mirrors too (same rule as the index postprocess):
+        # entity-encode opening-brace sequences from code/diagram content.
+        html_text = html_text.replace("{%", "&#123;%").replace("{{", "&#123;{")
         mirror = os.path.join(os.path.dirname(mp), base[:-3] + ".html")
         doc_html = (
             "<!doctype html>\n<html lang=en><head><meta charset=utf-8>\n"
