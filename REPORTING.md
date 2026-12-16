@@ -253,7 +253,13 @@ finishing, verify:
       verified to back-link to the main report page at its own depth, every subproject main page
       verified to back-link to the repository root index, and fixed bars/sidebars hit-tested
       (elementFromPoint, bars shown) for occlusion at narrow/wide widths, theme/layout switchers
-      present, persisted, and default-consistent across subpages, and a concurrent-write
+      present, persisted, and default-consistent across subpages, Jekyll/GitHub Pages
+      safety (front-matter audit — any file carrying front matter is fully Liquid-checked
+      for balanced tags and valid tokens; tracked-Markdown Liquid scan exit 0; published
+      HTML mains and generated mirrors strict-scanned for Liquid sequences, with every hit
+      either fixed at its generator or explicitly dispositioned in writing as a static
+      no-front-matter file that Jekyll copies verbatim; no new `_config`/front-matter
+      regressions), and a concurrent-write
       duplicate audit over every file touched in the run: duplicates left by overlapping or
       interrupted writers (parallel agents, repeated attempts, host edits during a container
       run) — duplicated injected snippets/CSS/init scripts or controls, duplicated
