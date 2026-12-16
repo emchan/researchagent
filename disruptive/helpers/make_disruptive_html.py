@@ -1074,7 +1074,7 @@ h = h.replace('<header class="book">', '<header class="book"><p class="backlink"
 # Sidebar-native page: default layout = sidebar (committed); tabs mode collapses
 # nav#outline into a horizontal top bar (layout_sidebar_to_tabs).
 h = rc.inject(h, "hwstatic", rc.DISRUPTIVE_LIGHT, rc.DISRUPTIVE_DARK,
-              default_layout="sidebar",
+              default_layout="tabs",
               layout_css=rc.layout_sidebar_to_tabs(),
               controls_anchor='<header class="book">')
 open(OUT_INDEX, 'w').write(h)

@@ -9,6 +9,41 @@ remain local unless this document or the subproject says otherwise.
 This file governs report authoring. It is not a runtime asset: generated HTML reports must not
 need this repository file in order to render.
 
+## Master report template (canonical)
+
+- Canonical master template: `templates/applications-report-template.html` (copied from
+  `applications/index.html`). Regenerate/rebuild report pages to use this template's shell
+  (theme/controls/outline/search/AI-notice/header/footer/backlink structure) while preserving
+  page-specific content and interactive behavior. Generators must emit output consistent with
+  this master template; regeneration must not revert to older shells.
+
+## Canonical look — ISAgent style (required)
+
+User directive (2026-12-15): the `isagent` page is the best-looking page in this repository;
+**all pages must adopt the ISAgent look**. Concretely:
+
+- **Gradient header:** blue-to-green gradient (`#0b63d6` to `#2d6a4f`, via the page's brand
+  variables where defined) with white title, meta text, and links. Reader controls sit in the
+  header: white-on-transparent buttons, pressed state white background with blue text.
+- **Tab-bar navigation:** primary navigation is a horizontal tab bar directly under the header
+  (sticky on scroll, horizontally scrollable on narrow screens). Sidebar layout mode converts
+  it to a vertical sidebar column. Where a page has the layout toggle, its **default layout
+  is tabs**.
+- **Tables:** horizontally scrollable wrappers only (never vertically scrolling); header rows
+  frozen (sticky) on page scroll; wide tables use the `scrollmax freeze-first` treatment
+  (frozen first column). Per-column min-widths via colgroup so no column is squeezed.
+- **Palette/typography:** root values (`--bg #f6f8fc`, ink `#17203a`, accent `#0b63d6`, line
+  `#d6deef` in light mode; dark equivalents), system font stack, white content panels.
+- **Chrome:** shared Light/Dark/Auto + Sidebar/Tabs controls persisted, floating `#ai-notice`,
+  depth-correct back-link to the repository index, Academy foundation link.
+- **Exceptions:** the root index and `hwaccel/static.html` carry theme controls but no layout
+  toggle (no sidebar/tab structure; gradient header still applies). Mirrored reference
+  subpages keep their content with controls/palette injected. Interactive generator shells
+  (hwaccel dashboard, isagent atlas) keep their behavior and adopt this look.
+- **Verification:** `researchagent-check-html` PASS plus a mobile pass at phone widths
+  (375px and 390px, both layouts, light and dark) before declaring complete; a desktop-only
+  pass does not satisfy this section.
+
 ## Output and document structure
 
 - **Self-contained HTML.** Produce a polished, responsive, keyboard-accessible HTML report,

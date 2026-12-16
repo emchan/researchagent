@@ -440,7 +440,23 @@ def controls_css(family):
         + accent + ");color:var(" + bg + ");font-weight:600}"
         ".ra-controls button:focus-visible{outline:2px solid var("
         + accent + ");outline-offset:-2px}"
-        ".ra-controls .ra-lbl{color:var(" + muted + ");font-weight:600}")
+        ".ra-controls .ra-lbl{color:var(" + muted + ");font-weight:600}"
+        # ISAgent canonical look (REPORTING.md directive 2026-12-15): blue->green
+        # gradient header with white text; header controls white-on-transparent;
+        # wide tables freeze their first column; tabs-mode nav links as pills.
+        "header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f));color:#fff}"
+        "header h1,header.book h1{color:#fff}"
+        "header .meta,header.book .meta{color:#eaf2ff}"
+        "header a{color:#fff}"
+        "header .ra-controls button{color:#fff}"
+        "header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}"
+        "header .ra-controls button[aria-pressed=\"true\"]{background:#fff;color:#0b63d6}"
+        ".tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}"
+        ".tablewrap.scrollmax thead th:first-child{z-index:3}"
+        'html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}'
+        # Full-bleed gradient header (ISAgent): content column stays centered.
+        "header.book{max-width:none;margin-right:0}"
+        "header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}")
 
 
 # ------------------------------------------------------------ layout rules ---
