@@ -260,7 +260,9 @@ finishing, verify:
       a 2:1 ratio, evaluating gradient backgrounds by their stop colors; a probe that
       only checks the body background changed does NOT pass, since header-scoped white
       rules can otherwise white-out panel/table text in light mode), Jekyll/GitHub Pages
-      safety (front-matter audit — any file carrying front matter is fully Liquid-checked
+      safety (every mermaid diagram block parses with zero errors via the Mermaid
+      parser — semicolons inside labels act as statement terminators, so labels must use
+      commas; front-matter audit — any file carrying front matter is fully Liquid-checked
       for balanced tags and valid tokens; tracked-Markdown Liquid scan exit 0; published
       HTML mains and generated mirrors strict-scanned for Liquid sequences, with every hit
       either fixed at its generator or explicitly dispositioned in writing as a static

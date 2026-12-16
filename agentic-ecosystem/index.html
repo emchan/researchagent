@@ -1315,13 +1315,13 @@ sequenceDiagram
   participant M as Model (prefill→decode)
   participant K as KV store / pool
   participant A as Audit log
-  U->>GW: request (KB text; MB with attachments)
+  U->>GW: request (KB text, MB with attachments)
   GW->>O: routed request (KB) ~sub-ms intra-pod
   O->>S: place session (KB control)
-  S->>X: start/resume sandbox (control KB; cold boot ~125 ms, warm ~ms)
-  X->>M: prompt + tool results (KB-MB; image batches can exceed 10 MB)
+  S->>X: start/resume sandbox (control KB, cold boot ~125 ms, warm ~ms)
+  X->>M: prompt + tool results (KB-MB, image batches can exceed 10 MB)
   M->>K: prefill KV write (GB-scale per long context)
-  K-->>M: decode reads KV (GB-scale; NIXL path)
+  K-->>M: decode reads KV (GB-scale, NIXL path)
   M-->>X: streamed tokens (KB chunks, tens of ms TTFT class)
   X->>A: tool call + model call events (KB each, async)
   X-->>U: final response (KB-MB)
