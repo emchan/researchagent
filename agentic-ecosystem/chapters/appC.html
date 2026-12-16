@@ -104,7 +104,7 @@
 
 <h3>Reproduction notes</h3>
 
-<p>The chapter fragments in <code>chapters/*.html</code> are assembled into the final book by <code>assemble.py</code>, which injects each fragment into the matching <code>&lt;section class="chapter" id="..."&gt;</code> placeholder in <code>book-skeleton.html</code> and writes <code>agentic-rack-MagicNUC-qwen4-35b-a3b-YYYY-MM-DD.html</code>. Runtime dependencies: Chart.js 4.4.7 and Mermaid 10 via CDN (permitted by the skeleton); no other external assets. Interactive behaviors (card reveal via <code>data-detail</code>, detail bar, TTS, outline) are provided by the skeleton's shared scripts; chapter fragments contribute content plus chapter-local chart/calculator scripts placed after content, each wrapped in try/catch.</p>
+<p>The chapter fragments in <code>chapters/*.html</code> are assembled into the final book by <code>assemble.py</code>, which injects each fragment into the matching <code>&lt;section class="chapter" id="..."&gt;</code> placeholder in <code>book-skeleton.html</code> and writes <code>agentic-rack-MagicNUC-qwen4-35b-a3b-YYYY-MM-DD.html</code>. Runtime dependencies: Chart.js 4.4.7 and Mermaid 10 via CDN (permitted by the skeleton); no other external assets. Interactive behaviors (card reveal via <code>data-detail</code>, detail bar, outline) are provided by the skeleton's shared scripts; chapter fragments contribute content plus chapter-local chart/calculator scripts placed after content, each wrapped in try/catch.</p>
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
 <strong>Takeaways — Appendix C</strong>

@@ -364,7 +364,8 @@ the linked primary sources in each chapter's project references.</p>
 
     page = rc.inject(page, "book", LIGHT_BOOK, rc.DARK_BOOK,
                      default_layout="sidebar",
-                     layout_css=rc.layout_sidebar_to_tabs())
+                     layout_css=rc.layout_sidebar_to_tabs(),
+                     controls_anchor="<header")
     out = os.path.join(BASE, f"academy-{MODELNAME}-{DATE}.html")
     open(out, "w", encoding="utf-8").write(page)
     shutil.copyfile(out, os.path.join(BASE, "index.html"))

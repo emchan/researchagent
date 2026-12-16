@@ -281,6 +281,68 @@ SNAP_FIXES = {
         ('<p class="backlink"><a href="index.html">',
          '<p class="backlink" style="margin-top:48px"><a href="index.html">'),
     ],
+    # Master-template shell conversion (2026-12-15 directive) put the
+    # back-link + foundation-note block inside <header class="book"> (canonical
+    # applications shell position); the pre-existing body-level copies at the top
+    # of <main id="main"> were left behind as adjacent duplicate blocks. Remove
+    # the body-level duplicate, keep the header-level one. The prefix anchor
+    # (</header> ... <main id="main">) makes each old-string unique even where
+    # the two blocks are otherwise byte-identical. Idempotent: once removed the
+    # fix reports SKIP.
+    "llm/index.html": [
+        ('</header>\n\n<main id="main">\n'
+         '<p class="backlink" style="margin-top:150px"><a href="../index.html">'
+         '\u2190 Repository index</a></p><p class="foundation-note">'
+         '<strong>New to the basics?</strong> Start with the '
+         '<a href="../academy/">Academy</a> foundation chapters for this '
+         'subject.</p>',
+         '</header>\n\n<main id="main">\n'),
+    ],
+    "llm/llm-research-LLM-Trends-2026.html": [
+        ('</header>\n\n<main id="main">\n'
+         '<p class="backlink" style="margin-top:150px"><a href="../index.html">'
+         '\u2190 Repository index</a></p><p class="foundation-note">'
+         '<strong>New to the basics?</strong> Start with the '
+         '<a href="../academy/">Academy</a> foundation chapters for this '
+         'subject.</p>',
+         '</header>\n\n<main id="main">\n'),
+    ],
+    "aihw/index.html": [
+        ('</header>\n<main id="main">\n'
+         '<p class="backlink" style="margin-top:48px"><a href="../index.html">'
+         '\u2190 Repository index</a></p><p class="foundation-note">'
+         '<strong>New to the basics?</strong> Start with the '
+         '<a href="../academy/">Academy</a> foundation chapters for this '
+         'subject.</p>',
+         '</header>\n<main id="main">\n'),
+    ],
+    "aihw/findings-qwen4-35b-a3b.html": [
+        ('</header>\n<main id="main">\n'
+         '<p class="backlink" style="margin-top:48px"><a href="../index.html">'
+         '\u2190 Repository index</a></p><p class="foundation-note">'
+         '<strong>New to the basics?</strong> Start with the '
+         '<a href="../academy/">Academy</a> foundation chapters for this '
+         'subject.</p>',
+         '</header>\n<main id="main">\n'),
+    ],
+    "tensorverify/index.html": [
+        ('</header>\n<main id="main">\n'
+         '<p class="backlink" style="margin-top:48px"><a href="../index.html">'
+         '\u2190 Repository index</a></p><p class="foundation-note">'
+         '<strong>New to the basics?</strong> Start with the '
+         '<a href="../academy/">Academy</a> foundation chapters for this '
+         'subject.</p>',
+         '</header>\n<main id="main">\n'),
+    ],
+    "tensorverify/findings-qwen4-35B-A3B.html": [
+        ('</header>\n<main id="main">\n'
+         '<p class="backlink" style="margin-top:48px"><a href="../index.html">'
+         '\u2190 Repository index</a></p><p class="foundation-note">'
+         '<strong>New to the basics?</strong> Start with the '
+         '<a href="../academy/">Academy</a> foundation chapters for this '
+         'subject.</p>',
+         '</header>\n<main id="main">\n'),
+    ],
 }
 
 # Dated copies regenerated from their sub-project index ("dated == index"
@@ -298,6 +360,24 @@ REGEN_FROM = {
           '<a href="index.html">\u2190 Back to main report</a>')],
     ),
 }
+
+# Directive (2026-12-15): table header rows must be frozen on page scroll
+# (tables stay horizontally scrollable, never vertically). The shared rule
+# lives in rc.controls_css(); pages injected before that change carry an older
+# style block, so this idempotent step guarantees the rule in every page this
+# applier touches (hand-maintained mains, historical snapshots, tv mirrors).
+STICKY_THEAD_RULE = "thead th{position:sticky;top:0;z-index:2}"
+STICKY_ANCHOR = '<style id="ra-controls-style">'
+
+
+def ensure_sticky_thead(html):
+    if STICKY_THEAD_RULE in html:
+        return html
+    i = html.find(STICKY_ANCHOR)
+    if i < 0:
+        return html
+    j = i + len(STICKY_ANCHOR)
+    return html[:j] + STICKY_THEAD_RULE + html[j:]
 
 
 def inject_file(path, family, light, dark, layout, layout_css, anchor, xform=None):
@@ -394,6 +474,31 @@ def main():
                 n += 1
         print(f"BULK: {pattern}: {n} pages injected")
         changed.append(f"{pattern} ({n})")
+    # 5) Directive (2026-12-15): guarantee the sticky-thead rule (table header
+    # rows frozen on page scroll; tables stay horizontally scrollable, never
+    # vertically scrolling) in EVERY published page carrying the shared reader
+    # control style block. Idempotent: pages already carrying the rule are
+    # untouched; the rule is position-only so each page's own thead background
+    # is preserved. Non-published fragments (no ra-controls-style anchor) and
+    # third-party example-outputs / git-repos clones / intermediate build
+    # blocks are skipped by the anchor check or the exclusions below.
+    n_sticky = 0
+    for path in sorted(glob.glob(os.path.join(BASE, "**", "*.html"),
+                                 recursive=True)):
+        rel = os.path.relpath(path, BASE)
+        if any(part in rel.split(os.sep) for part in
+               ("git-repos", "example-outputs", "intermediate")):
+            continue
+        with open(path, encoding="utf-8") as f:
+            before = f.read()
+        after = ensure_sticky_thead(before)
+        if after != before:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(after)
+            n_sticky += 1
+            changed.append(rel)
+            print(f"STICKY-THEAD: {rel}")
+    print(f"sticky-thead rule guaranteed: {n_sticky} pages updated")
     print(f"done: {len(changed)} targets processed")
 
 

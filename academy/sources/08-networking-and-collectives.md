@@ -81,6 +81,36 @@ all-reduces cut latency for small messages. Reduce-scatter is the first half (ea
 ends with one summed chunk); all-gather is the second half (chunks exchanged so all have
 the full sum). That is why reduce-scatter + all-gather = all-reduce.
 
+### Worked example: reduce-scatter on 4 ranks
+
+Now give every rank a *vector* of 4 chunks, not just one number:
+
+| Rank | Chunk 0 | Chunk 1 | Chunk 2 | Chunk 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 2 | 3 | 4 |
+| 1 | 10 | 20 | 30 | 40 |
+| 2 | 100 | 200 | 300 | 400 |
+| 3 | 1000 | 2000 | 3000 | 4000 |
+
+First **reduce**: sum chunk-by-chunk across ranks → `[1111, 2222, 3333, 4444]`.
+Then **scatter**: rank *r* keeps only chunk *r* of that sum:
+
+```python
+# reduce-scatter (sum): every rank keeps ONE summed chunk.
+#   rank 0 -> [1111]   rank 1 -> [2222]   rank 2 -> [3333]   rank 3 -> [4444]
+```
+
+That is the whole trick. Nobody ends with the full vector — each rank owns the slice it
+will update (in ZeRO/FSDP training, exactly the gradient shard it must apply to its
+parameter shard), so the next step can stay local. Cost check: reduce-scatter moves
+`(N-1)/N · S` bytes per rank, about **half** an all-reduce (`2(N-1)/N · S`) — because
+all-reduce is reduce-scatter *plus* all-gather. Pairing the two (as in ZeRO-1/2 and
+FSDP gradient handling) buys the same maths for less traffic and no full-gradient
+replica.
+
+*Deeper / production:* [`hwaccel` collectives §1 (cost table)](../hwaccel/docs/collectives.html#1-the-common-collectives)
+and [§2 training map (ZeRO/FSDP rows)](../hwaccel/docs/collectives.html#2-where-collectives-appear-in-training).
+
 ## How parallelism maps to collectives
 
 | Parallelism | What is split | Collectives you pay |
@@ -102,6 +132,35 @@ full output. Attention uses a similar split across heads. The cost: a collective
 every layer — cheap at prefill (big matrices, bandwidth-bound) but painful at decode (tiny
 per-token work, latency-bound).
 
+### Worked example: one tensor-parallel MLP on 2 ranks
+
+Say the first linear (+ nonlinearity) has already produced hidden units
+`h = [1, 2, 3, 4]`, and the second linear computes a scalar output
+`y = h₀·1 + h₁·2 + h₂·3 + h₃·4`. Split the hidden dimension by rows of the second weight:
+
+| Rank | Owns (hidden slice) | Local partial sum |
+| --- | --- | --- |
+| 0 | `h₀, h₁ = 1, 2` with weights `1, 2` | `1·1 + 2·2 = 5` |
+| 1 | `h₂, h₃ = 3, 4` with weights `3, 4` | `3·3 + 4·4 = 25` |
+
+```python
+# tensor-parallel row linear: partial sums, then one all-reduce.
+partials = [5, 25]        # rank 0 partial, rank 1 partial (computed locally)
+y = sum(partials)         # all-reduce (sum) -> 30 on BOTH ranks
+print(y)                  # 30  (= 1 + 4 + 9 + 16, the unsplit result)
+```
+
+No communication was needed for the first (column-parallel) linear — each rank had the
+same input rows and computed different output columns locally. The bill arrives at the
+row-parallel boundary: **one all-reduce per layer** (twice per transformer layer counting
+attention), on the critical path, with nothing to overlap it against at decode time.
+Variants swap that all-reduce for a reduce-scatter + all-gather pair when the next layer
+is column-parallel — same maths, different placement of the copies (see the
+reduce-scatter example above).
+
+*Deeper / production:* [`hwaccel` collectives §2 (tensor-parallel row)](../hwaccel/docs/collectives.html#2-where-collectives-appear-in-training)
+and [§3 tensor-parallel decode](../hwaccel/docs/collectives.html#3-where-collectives-appear-in-inference).
+
 ## MoE dispatch and combine
 
 A **Mixture-of-Experts (MoE)** layer has many "expert" feed-forward networks but routes
@@ -118,6 +177,51 @@ data-dependent all-to-all phases happen per MoE layer:
 This traffic is irregular and latency-sensitive at decode, which is why systems use
 specialized kernels (e.g. DeepEP-style dispatch/combine) and often prefer one-sided/memory
 semantics to overlap movement with compute.
+
+### Worked example: MoE dispatch/combine is two all-to-alls back to back
+
+Put 8 experts on 4 ranks (2 per rank: rank 0 owns E0/E1, rank 1 owns E2/E3, rank 2 owns
+E4/E5, rank 3 owns E6/E7). Routing here is top-1 for clarity — with top-k, each token is
+duplicated k times in dispatch and its partial results are weighted-summed in combine.
+Each rank starts with 2 tokens:
+
+| Token | Origin rank | Chosen expert | Destination rank |
+| --- | --- | --- | --- |
+| a | 0 | E2 | 1 |
+| b | 0 | E4 | 2 |
+| c | 1 | E0 | 0 |
+| d | 1 | E6 | 3 |
+| e | 2 | E1 | 0 |
+| f | 2 | E3 | 1 |
+| g | 3 | E5 | 2 |
+| h | 3 | E7 | 3 (local — no movement) |
+
+**The all-to-all underneath dispatch.** Count tokens per (origin → destination) pair —
+this matrix is the dispatch plan, and every entry is a *different* chunk (unlike
+all-reduce, where everyone receives the same sum):
+
+| Origin ↓ / Dest → | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 1 (a) | 1 (b) | 0 |
+| 1 | 1 (c) | 0 | 0 | 1 (d) |
+| 2 | 1 (e) | 1 (f) | 0 | 0 |
+| 3 | 0 | 0 | 1 (g) | 1 (h, local) |
+
+Because row counts differ (0s and 1s here; in real batches, skewed by hot experts), this
+is **all-to-all-v**: ranks first exchange counts/offsets (metadata), then move
+variable-size hidden states. Each rank then runs its local experts as a grouped GEMM
+(rank 0: E0 on c, E1 on e; rank 1: E2 on a, E3 on f; …).
+
+**Combine is the same all-to-all, reversed.** Results travel back along the transpose of
+that matrix to their origin ranks, where top-k outputs are multiplied by the routing
+weights and summed. Token h never leaves rank 3 in either phase. So per MoE layer:
+`route → dispatch (all-to-all-v) → grouped GEMM → combine (all-to-all-v) → weighted sum`
+— forward does it twice, backward more, which is why expert parallelism is the most
+communication-hungry (and most imbalance-sensitive) form of parallelism in the table above.
+
+*Deeper / production:* [`hwaccel` collectives §4.1 (how an MoE layer communicates)](../hwaccel/docs/collectives.html#41-how-an-moe-layer-communicates),
+[§4.3 (why MoE collectives are harder than all-reduce)](../hwaccel/docs/collectives.html#43-why-moe-collectives-are-harder-than-all-reduce),
+and the [§1 all-to-all / all-to-all-v cost rows](../hwaccel/docs/collectives.html#1-the-common-collectives).
 
 ## KV transfer and prefill/decode disaggregation
 
@@ -148,9 +252,12 @@ everything in this chapter — bandwidth/latency, topology, and messaging-vs-mem
 
 - **Deeper mechanics:** the [Kernel Academy collectives section](#22-collectives-all-reduce--all-gather)
   (Ch. 9 track) covers NCCL/RCCL/HCCL/DeepEP details and per-collective reference code.
-- **Project context:** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.md) and
-  the hwaccel findings; LLM serving/training notes in [`llm/`](../llm/README.md) and
-  [`aihw/`](../aihw/README.md).
+- **Project context (production collectives):** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.md) —
+  [§1 common collectives + costs](../hwaccel/docs/collectives.html#1-the-common-collectives),
+  [§2 training (tensor/expert parallel, ZeRO/FSDP)](../hwaccel/docs/collectives.html#2-where-collectives-appear-in-training),
+  [§3 inference (tensor-parallel decode, EP decode)](../hwaccel/docs/collectives.html#3-where-collectives-appear-in-inference),
+  [§4.1 MoE dispatch/combine](../hwaccel/docs/collectives.html#41-how-an-moe-layer-communicates);
+  LLM serving/training notes in [`llm/`](../llm/README.md) and [`aihw/`](../aihw/README.md).
 - **Sources (orientation):** NCCL/RCCL/HCCL and NVSHMEM/rocSHMEM documentation; MPI
   standard (two-sided vs one-sided); DeepEP (MoE dispatch/combine); vLLM/SGLang and
   DistServe/Splitwise-style papers on prefill/decode disaggregation `[reported]`.
