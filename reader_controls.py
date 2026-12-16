@@ -252,7 +252,7 @@ DARK_HWSTATIC = {  # hwaccel static.html / static-analysis (--ink/--muted naming
 AIHW_LIGHT = {
     "--bg": "#f6f8fc", "--fg": "#17203a", "--ink": "#17203a",
     "--panel": "#ffffff", "--panel2": "#eef3f8",
-    "--line": "#dbe3ec", "--line2": "#e0e0e0", "--line3": "#ddd",
+    "--line": "#d6deef", "--line2": "#e0e0e0", "--line3": "#ddd",
     "--muted": "#666", "--accent": "#0b63d6",
     "--sideink": "#334155", "--slate": "#2c3e50",
     "--hoverrow": "#f5f5f5", "--prebg": "#2c3e50", "--preink": "#ecf0f1",
@@ -424,6 +424,10 @@ def controls_css(family):
     themes: pressed button uses accent bg + page bg text)."""
     ink, muted, border, accent, bg = CTL_VARS[family]
     return (
+        # Directive (2026-12-15): table header rows frozen on page scroll;
+        # tables stay horizontally scrollable, never vertically scrolling.
+        # Position-only rule: each page's own thead background is preserved.
+        "thead th{position:sticky;top:0;z-index:2}"
         ".ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;"
         "font-size:.78rem;margin:8px 0}"
         ".ra-controls .ra-group{display:inline-flex;border:1px solid "
@@ -459,12 +463,19 @@ def layout_sidebar_to_tabs(extra=""):
         'html[data-layout="tabs"] footer{order:4}'
         'html[data-layout="tabs"] #outline-toggle{display:none}'
         'html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}'
+        # Mobile tabs: main/header are flex items with margin:0 auto + a large
+        # max-width, so they size to fit-content (widest table) and overflow a
+        # phone viewport. Cap them at the viewport width on narrow screens.
+        '@media(max-width:900px){html[data-layout="tabs"] main,'
+        'html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}'
+        'html[data-layout="tabs"] body{overflow-x:hidden}}'
         + extra)
 
 
 def layout_aihw():
-    """aihw pattern: fixed #outline-nav + #main-content margin-left:280px."""
-    return (
+    """aihw pattern: master-template shell nav#outline (formerly #outline-nav +
+    #main-content margin-left:280px; legacy selectors kept harmless)."""
+    return layout_sidebar_to_tabs() + (
         'html[data-layout="tabs"] #outline-nav{position:static;width:auto;height:auto;'
         "max-height:none;overflow-x:auto;overflow-y:hidden;display:flex;flex-wrap:nowrap;"
         "align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px}"
@@ -480,8 +491,9 @@ def layout_aihw():
 
 
 def layout_llm():
-    """llm pattern: main.main-wrapper grid 280px|1fr + nav.sidebar."""
-    return (
+    """llm pattern: master-template shell nav#outline (formerly main.main-wrapper
+    grid 280px|1fr + nav.sidebar; legacy selectors kept harmless)."""
+    return layout_sidebar_to_tabs() + (
         'html[data-layout="tabs"] .main-wrapper{display:flex;flex-direction:column;grid-template-columns:none}'
         'html[data-layout="tabs"] nav.sidebar{display:block !important;position:static;height:auto;overflow:visible;'
         "border-right:0;border-bottom:1px solid var(--border-color);z-index:auto}"
@@ -525,7 +537,12 @@ def layout_tabs_to_sidebar(extra=""):
         'html[data-layout="sidebar"] .ra-controls'
         "{margin-left:248px !important}"
         'html[data-layout="sidebar"] nav#tabs a{display:block;margin:0 0 4px}'
-        'html[data-layout="sidebar"] nav:not(#tabs):not([id]){display:none !important}'
+        # Hide redundant unnamed navs in sidebar mode, EXCEPT any carrying a
+        # back-link or a search control (directive: never hide essential
+        # content/back-links/search in either layout).
+        'html[data-layout="sidebar"] nav:not(#tabs):not([id])'
+        ':not(:has(a[href*="index.html"])):not(:has(input))'
+        '{display:none !important}'
         '}' + extra)
 
 

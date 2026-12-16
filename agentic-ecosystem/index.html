@@ -55,11 +55,6 @@ nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:.28em 
 nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--accent)}
 nav#outline a.part{font-weight:700;margin-top:.6em}
 @media(min-width:1200px){nav#outline{transform:translateX(0)}main,header.book{margin-left:300px;max-width:980px}}
-/* TTS bar */
-#tts-bar{position:fixed;left:0;right:0;bottom:0;z-index:1300;background:var(--panel);border-top:1px solid var(--line);padding:.5em 12px;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;font-size:.85rem}
-#tts-bar button,#tts-bar select,#tts-bar input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35em .6em;cursor:pointer}
-#tts-bar button:hover{border-color:var(--accent)}
-#tts-bar .grow{flex:1}
 .block.reading{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:6px}
 /* Detail bar */
 #detail-bar{position:fixed;top:0;left:0;right:0;z-index:1250;background:var(--panel2);border-bottom:1px solid var(--line);padding:.5em 14px;font-size:.85rem;min-height:2.2em;display:none}
@@ -84,7 +79,7 @@ nav#outline a.part{font-weight:700;margin-top:.6em}
 footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}code{overflow-wrap:anywhere}a{overflow-wrap:anywhere}pre code{overflow-wrap:normal}body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </style>
-<style id="ra-controls-style">.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;--chip-reported:#2f6f4f;--chip-estimate:#7a5ea8;--chip-unverified:#8a5a2f;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;--chip-reported:#2f6f4f;--chip-estimate:#7a5ea8;--chip-unverified:#8a5a2f;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;--chip-reported:#2f6f4f;--chip-estimate:#7a5ea8;--chip-unverified:#8a5a2f;color-scheme:dark;}}</style></head>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;--chip-reported:#2f6f4f;--chip-estimate:#7a5ea8;--chip-unverified:#8a5a2f;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;--chip-reported:#2f6f4f;--chip-estimate:#7a5ea8;--chip-unverified:#8a5a2f;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;--chip-reported:#2f6f4f;--chip-estimate:#7a5ea8;--chip-unverified:#8a5a2f;color-scheme:dark;}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
@@ -97,19 +92,6 @@ footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);fon
   <div id="sectionhits" role="listbox" aria-label="Search results"></div>
 </div>
 
-<div id="tts-bar" role="region" aria-label="Text-to-speech controls">
-  <strong>TTS</strong>
-  <button id="tts-play" aria-label="Play reading">▶ Play</button>
-  <button id="tts-pause" aria-label="Pause reading">⏸ Pause</button>
-  <button id="tts-stop" aria-label="Stop reading">⏹ Stop</button>
-  <button id="tts-prev" aria-label="Previous block">⏮ Prev</button>
-  <button id="tts-next" aria-label="Next block">⏭ Next</button>
-  <label>Rate <input id="tts-rate" type="range" min="0.5" max="2.5" step="0.1" value="1" style="width:90px"></label>
-  <label>Voice <select id="tts-voice"></select></label>
-  <span class="grow"></span>
-  <span id="tts-status" aria-live="polite">Ready</span>
-  <button id="tts-resume" aria-label="Resume reading from last position">↺ Resume reading</button>
-</div>
 
 <header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme and layout" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span><span class="ra-group" role="group" aria-label="Layout"><button type="button" data-ra-layout="sidebar" aria-pressed="false">Sidebar</button><button type="button" data-ra-layout="tabs" aria-pressed="false">Tabs</button></span></div><p class="backlink" style="margin-top:48px"><a href="../index.html">← Repository index</a></p>
   <h1>Agentic ecosystem deep dive</h1>
@@ -4109,7 +4091,7 @@ try {
 
 <h3>Reproduction notes</h3>
 
-<p>The chapter fragments in <code>chapters/*.html</code> are assembled into the final book by <code>assemble.py</code>, which injects each fragment into the matching <code>&lt;section class="chapter" id="..."&gt;</code> placeholder in <code>book-skeleton.html</code> and writes <code>agentic-rack-MagicNUC-qwen4-35b-a3b-YYYY-MM-DD.html</code>. Runtime dependencies: Chart.js 4.4.7 and Mermaid 10 via CDN (permitted by the skeleton); no other external assets. Interactive behaviors (card reveal via <code>data-detail</code>, detail bar, TTS, outline) are provided by the skeleton's shared scripts; chapter fragments contribute content plus chapter-local chart/calculator scripts placed after content, each wrapped in try/catch.</p>
+<p>The chapter fragments in <code>chapters/*.html</code> are assembled into the final book by <code>assemble.py</code>, which injects each fragment into the matching <code>&lt;section class="chapter" id="..."&gt;</code> placeholder in <code>book-skeleton.html</code> and writes <code>agentic-rack-MagicNUC-qwen4-35b-a3b-YYYY-MM-DD.html</code>. Runtime dependencies: Chart.js 4.4.7 and Mermaid 10 via CDN (permitted by the skeleton); no other external assets. Interactive behaviors (card reveal via <code>data-detail</code>, detail bar, outline) are provided by the skeleton's shared scripts; chapter fragments contribute content plus chapter-local chart/calculator scripts placed after content, each wrapped in try/catch.</p>
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
 <strong>Takeaways — Appendix C</strong>
@@ -4619,45 +4601,6 @@ silently resolved.</p>
 
 /* ---------- Evidence tag helper: writer fragments may use class="tag tag-reported" etc. ---------- */
 
-/* ---------- TTS engine ---------- */
-(function(){
-  const synth=window.speechSynthesis;
-  const playBtn=document.getElementById('tts-play'),pauseBtn=document.getElementById('tts-pause'),stopBtn=document.getElementById('tts-stop'),
-        prevBtn=document.getElementById('tts-prev'),nextBtn=document.getElementById('tts-next'),rateEl=document.getElementById('tts-rate'),
-        voiceEl=document.getElementById('tts-voice'),statusEl=document.getElementById('tts-status'),resumeBtn=document.getElementById('tts-resume');
-  const LS_KEY='agenticRack.tts';
-  let blocks=[],idx=0,playing=false;
-  function getBlocks(){return Array.from(document.querySelectorAll('main section.chapter h2, main section.chapter p, main section.chapter td, main section.chapter th, main section.chapter li, main section.chapter figcaption'));}
-  function loadVoices(){try{const vs=synth.getVoices();voiceEl.innerHTML='';vs.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';voiceEl.appendChild(o);});}catch(e){}}
-  if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
-  function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({idx:idx,rate:parseFloat(rateEl.value),voice:voiceEl.value}));}catch(e){}}
-  function restore(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(!s)return null;return s;}catch(e){return null;}}
-  function highlight(i){
-    blocks=getBlocks();
-    document.querySelectorAll('.block.reading').forEach(el=>el.classList.remove('reading'));
-    if(i>=0&&i<blocks.length){const el=blocks[i];el.classList.add('reading');el.scrollIntoView({block:'center',behavior:'smooth'});statusEl.textContent='Block '+(i+1)+' / '+blocks.length;}
-  }
-  function speakCurrent(){
-    if(!synth){statusEl.textContent='TTS not supported in this browser';return;}
-    blocks=getBlocks();
-    if(idx<0||idx>=blocks.length)return;
-    const u=new SpeechSynthesisUtterance(blocks[idx].textContent);
-    u.rate=parseFloat(rateEl.value);
-    const v=synth.getVoices()[parseInt(voiceEl.value||'0',10)];if(v)u.voice=v;
-    u.onend=()=>{if(playing){idx++;if(idx>=blocks.length){playing=false;statusEl.textContent='Finished';save();return;}highlight(idx);save();speakCurrent();}};
-    u.onerror=()=>{playing=false;statusEl.textContent='TTS stopped';};
-    synth.speak(u);
-  }
-  playBtn.addEventListener('click',()=>{if(playing)return;playing=true;statusEl.textContent='Playing';if(!blocks.length)blocks=getBlocks();speakCurrent();save();});
-  pauseBtn.addEventListener('click',()=>{if(synth)synth.pause();playing=false;statusEl.textContent='Paused';save();});
-  stopBtn.addEventListener('click',()=>{if(synth)synth.cancel();playing=false;idx=0;highlight(-1);statusEl.textContent='Stopped';save();});
-  prevBtn.addEventListener('click',()=>{idx=Math.max(0,idx-1);highlight(idx);save();if(playing){if(synth)synth.cancel();speakCurrent();}});
-  nextBtn.addEventListener('click',()=>{idx=Math.min(Math.max(blocks.length-1,0),idx+1);highlight(idx);save();if(playing){if(synth)synth.cancel();speakCurrent();}});
-  rateEl.addEventListener('change',save);
-  voiceEl.addEventListener('change',save);
-  resumeBtn.addEventListener('click',()=>{const s=restore();if(s){if(typeof s.idx==='number'){idx=s.idx;highlight(idx);}if(s.rate)rateEl.value=s.rate;if(s.voice!==undefined)voiceEl.value=s.voice;statusEl.textContent='Resumed at block '+(idx+1);}else{statusEl.textContent='No saved position';}});
-  window.addEventListener('beforeunload',save);
-})();
 
 /* ---------- Mermaid init ---------- */
 try{if(window.mermaid)mermaid.initialize({startOnLoad:true,theme:'dark'});}catch(e){}

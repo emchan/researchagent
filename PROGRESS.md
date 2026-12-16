@@ -2748,3 +2748,137 @@ Directive:
 - Duplicate/defect notes: wikipedia duplicate IDs fixed earlier; leanstral false positive. Academy AI-notice + syntax highlighting + Ch.8 networking/collectives + figures added earlier (kept). No new duplicate control blocks observed in sampled mains (1 ra-controls/1 ra-init/1 ra-behavior per page pattern).
 - Doubleagent: bounded host self-audit substituted (container doubleagent/context unstable). Census method: grep control/id counts on mains + check-html FAIL/WARN scan + Playwright theme/layout/bg/storage probes on disruptive/isagent/hwaccel/aihw. Not a full screenshot pack / not every dated copy probed individually.
 - Status: COMPLETE (theme-switchers present/persisted on mains with gates passing; known aihw dark-coverage defect fixed; residual WARNs are pre-existing dense-table wrap warnings inside scroll wrappers).
+
+## 2026-12-14 23:54 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Regenerate all content using the master report template.
+> 
+> Master template (canonical): `templates/applications-report-template.html` (copied from `applications/index.html`). This template defines the required report shell: root/applications palette (light/dark/auto), reader controls (theme + sidebar/tabs layout) persisted via ra-theme/ra-layout, outline sidebar + search, AI-notice, back-link to repo root index at correct depth, foundation link to Academy, header/meta/footer, and the shared CSS/JS behavior.
+> 
+> Work required (all subprojects, content-preserving):
+> 1. Inventory every published HTML report/page in the repo (root index, academy, aihw, applications, agentic-ecosystem, disruptive, hwaccel + static/docs/static-analysis as applicable, isagent, llm, tensorverify and their dated/index variants). Record the census in PROGRESS.md.
+> 2. Regenerate/rebuild each page so it uses the master template shell consistently while preserving content and required page-specific interactive behavior (tabs, filters, charts, DB-driven views, figures, search, outline). Remove TTS UI/JS where present. Keep content intact; do not drop sections.
+> 3. Update generators/templates so regeneration emits the master-template shell (build_index.py, academy/helpers/make_academy_html.py, isagent/helpers/make_isa_html.py, disruptive helpers, hwaccel helpers/make_findings_html.py/make_static_html.py/make_sa_html.py, agentic-ecosystem assemble/rebuild/skeleton as needed, apply_reader_controls/reader_controls.py, and any hand-maintained page builders). Future regeneration must not revert to older shells.
+> 4. Verify every regenerated page: researchagent-check-html PASS (no FAIL), researchagent-check-liquid PASS for tracked md, theme/layout controls present and working (dark/light/auto + sidebar/tabs where supported), no broken relative links/back-links, no duplicate control/ID blocks, no TTS remnants. Run a bounded Playwright pass over main pages in both layouts and dark mode; capture evidence.
+> 5. Run an adversarial doubleagent pass (census first: enumerate every figure/table/chart/bar per page; disposition each item; check for duplicated injected blocks/interleaved hunks/double-appended output; fix findings).
+> 6. Append timestamped progress to PROGRESS.md (append-only). Finish with exactly `- Status: COMPLETE` (with evidence) or `- Status: BLOCKED` (with what was tried). Do not push/merge/commit.
+> 
+> Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for review.
+
+
+## 2026-12-15 (container) — directive: regenerate all content using master report template — census + start
+
+- Source: directive at 2026-12-14 23:54 CST (pending above). Pursuing to verified completion. No push/merge/commit; working tree left for review.
+- Prior-attempt state found: templates/applications-report-template.html created (byte-identical copy of applications/index.html, md5 9d511b90…); aihw/index.html, llm/index.html, tensorverify/index.html converted to the master-template shell (uncommitted); llm/llm-research-LLM-Trends-2026.html palette-aligned only. Content audit of those conversions (heading + word-count vs HEAD): all headings preserved (only h1 titles changed to master-shell titles); no sections dropped.
+- Master-template shell definition applied repo-wide: applications palette family (light --bg:#f6f8fc/--accent:#0b63d6; dark #0f1420/#5aa9ff; auto follows prefers-color-scheme), reader controls (ra-init/ra-controls-style/ra-controls/ra-behavior; localStorage ra-theme/ra-layout), outline nav + live search, AI-notice, depth-correct back-link to root index, Academy foundation link, header/meta/footer. hw-family pages (isagent/hwaccel) share the identical palette values + shared ra-behavior (md5 c088457147 on every page except the two hand-converted llm/tensorverify mains, being reconciled this run) and keep their tab-native structure per directive item 2 (page-specific interactive behavior preserved; layout switcher renders tabs as sidebar).
+
+### Census (item 1) — tracked HTML inventory (267 files) and disposition
+
+- PUBLISHED report pages on master shell (BOOK+OUTLINE/SEARCH+AINOTICE+CTRL+INIT+BEHAV): applications/index + dated (canonical source), disruptive/index + dated, agentic-ecosystem/index + dated (TTS present → removed this run via skeleton), aihw/index (converted prior attempt), llm/index (converted prior attempt; behavior script being canonicalized), tensorverify/index (converted prior attempt; reffig overflow being fixed).
+- PUBLISHED hw-family pages (CTRL+INIT+BEHAV + own tab-native structure, same palette values): isagent/index + 3 dated; hwaccel/index, hwaccel/static.html, hwaccel/docs/*.html (44: 10 top mirrors + 34 software mirrors), hwaccel/static-analysis/*/index.html (31). Disposition: structure preserved per directive item 2 (tabs/filters/DB views are the page-specific behavior); shared controls/theme/search/notice/back-links verified; AI-notice coverage of mirrors audited + normalized this run where generator-owned.
+- PUBLISHED tensorverify mirrors: notes/ (56) + references/ (56) full-text mirrors — CTRL+INIT+BEHAV chrome, template-only; AI-notice normalized this run (bulk idempotent path).
+- Root index.html: generated by build_index.py; applications palette family, controls + live search + theme; exempt from back-link (root). Verified, kept.
+- NON-published (source/intermediate, disposition: not pages; left as-is): agentic-ecosystem/chapters/*.html (35 assemble.py source fragments), agentic-ecosystem/research/*.html (3 research partials), agentic-ecosystem/book-skeleton.html (template source — TTS removed here so regeneration stays clean), tensorverify/intermediate/* (17 build blocks; splice_*.py are historical one-off builders with stale /mnt/f paths), hwaccel/docs/.infographic (hidden intermediate), llm/example-outputs (2 other-model example outputs, unlinked reference samples — TTS left intact as third-party artifacts), disruptive/helpers/report-template.html (template source).
+- templates/applications-report-template.html: new untracked canonical template (copy of applications/index.html) per directive.
+- Baseline verification (this run, before fixes): researchagent-check-html on 21 mains+dated → 1 FAIL (tensorverify/index.html @375px img.reffig-img horizontal overflow, pre-existing class sizing gap exposed by shell conversion) + 38 pre-existing WARNs (dense-table cells >2 lines inside scroll wrappers; checker-acceptable fallback). researchagent-check-liquid on 274 tracked md → exit 0.
+
+## 2026-12-15 (container, attempt 2 of 5) — master-template directive: pickup + checker baseline
+
+- Picked up from the attempt-1 record (census entry above). Host has since committed the
+  switcher waves (HEAD 2ee4eb7 "Reorganize isagent chapters and align subproject themes");
+  the working tree now carries only attempt 1's master-template conversions: M on 11 files
+  (agentic index/rack/book-skeleton/chapters-appC, aihw index+findings, llm index+dated,
+  tensorverify index+findings, PROGRESS.md) + untracked templates/. No push/commit by agent.
+- Checker baseline (researchagent-check-html --widths 375,1600, 22 files = root index +
+  academy (index+2 dated) + applications (index+dated) + aihw (index+findings) + llm
+  (index+dated) + tensorverify (index+findings) + isagent (index+3 dated) + disruptive
+  (index+dated) + hwaccel (index+static) + agentic (index+dated)): EXIT=0, 0 FAIL,
+  38 WARN — every WARN is the documented "table cells >2 lines inside scroll wrappers"
+  class (horizontal-only wrappers, page-frozen headers per the 2026-12-12 table-scrolling
+  directive). Attempt 1's tensorverify/index.html reffig-img @375px FAIL is resolved in the
+  working tree (tensorverify/index.html M-diff carries the fix; verified 0 FAIL this run).
+- TTS scan (grep speechsynthesis/tts-control classes over all tracked HTML excl. git-repos
+  clones + llm/example-outputs third-party samples): 0 published-page hits. Clean.
+- Next: generator-compliance test (item 3) — full regen with md5 census before/after; then
+  control/id census, liquid check, Playwright switcher probes, doubleagent pass, close-out.
+
+## 2026-12-15 (container, attempt 2) — master-template directive: full regen census (item 3) COMPLETE
+
+- Full generator regen run this session: build_index.py; academy make_academy_html.py
+  (REPORT_DATE=2026-12-14, canonical dated name kept); hwaccel make_findings_html.py
+  (711 findings rows, 8 doc panels, 711 md sections, exec 23x14, 19 SWOT),
+  make_static_html.py (31 projects, 143,761 rows), make_sa_html.py (31 pages);
+  isagent make_isa_html.py (REPORT_DATE=2026-12-14; 15 chapter panels, 94 headings,
+  56 tables, 6 wide/scrollable); disruptive make_disruptive_html.py (index + dated
+  +94-byte back-link convention); agentic rebuild_index.py (35 fragments, 0
+  placeholders) + assemble.py rack-copy idempotence check (RACK-BYTE-STABLE);
+  apply_reader_controls.py (all SKIP = idempotent on hand-maintained pages).
+- md5 census (266 tracked HTML in audit scope, before vs after ALL regeneration):
+  ONLY 3 files changed — root index.html (generation-date stamp 2026-12-14 ->
+  2026-12-15, expected), disruptive/index.html + dated copy (ONE line each:
+  --ig-node-find/--ig-cat-topic light values #f6f8fa -> #f6f8fc — the committed
+  output had drifted from the committed reader_controls.py DISRUPTIVE_LIGHT which
+  defines #f6f8fc; regeneration re-syncs output to generator = source of truth per
+  directive item 3; near-identical near-white chip colors, default page palette
+  (bg/ink/accent) unchanged). All other generated HTML byte-identical -> generators
+  idempotent AND emit the master-template shell (controls 1/1/1/1, applications
+  palette family, ra-theme/ra-layout persistence). No queued item lost.
+- Control/id census (concurrent-write duplicate audit): per-file grep counts of
+  id="ra-controls"/"ra-init"/"ra-behavior"/"ra-controls-style" over all 266 tracked
+  HTML in scope: 208 files exactly 1/1/1/1; 58 files 0/0/0/0, ALL in documented
+  non-published classes (35 agentic chapters fragments + 3 research partials +
+  book-skeleton template source + disruptive report-template source + 17
+  tensorverify/intermediate build blocks + hwaccel/docs/.infographic panel_b hidden
+  intermediate). ZERO duplicate control blocks anywhere. Duplicate-id audit (html.parser)
+  over the 22 main pages: 0 files with duplicate ids.
+- TTS scan (all tracked HTML excl. git-repos + llm/example-outputs third-party):
+  0 published-page hits (example-outputs keep their TTS as third-party artifacts,
+  documented disposition).
+- researchagent-check-liquid: exit 0 (all tracked md ok).
+- Dated-copy conventions re-verified: academy index==12-14 dated; aihw index==findings;
+  llm index==dated; tensorverify index==findings; applications/disruptive/agentic
+  index-vs-dated differ by exactly the documented back-link line(s) only.
+
+## 2026-12-15 (container, attempt 4 of 5) — master-template directive: pickup + state assessment
+
+- Picked up per goal-loop instruction: attempt-2 record ends after the full-regen census
+  (item 3) — generators verified idempotent AND master-shell-emitting; control/id census
+  208x1/1/1/1 + 58 documented non-published 0/0/0/0; TTS scan clean; liquid exit 0;
+  dated-copy conventions re-verified. Remaining per directive: item 4 verification
+  (Playwright pass in both layouts + dark mode, back-link audit, control census re-confirm),
+  item 5 doubleagent adversarial pass, item 6 close-out.
+- Working tree: 16 M files + untracked templates/ (attempt-1 conversions + attempt-2 regen
+  deltas), HEAD 2ee4eb7. Nothing committed/pushed by the agent.
+
+## 2026-12-15 (main agent, host retry) — master-template rebuild: regen + verification checkpoint
+
+- Retried in main agent (container goal loop had timed out 5/5). Host-side:
+  - Academy collectives examples added (directive-academy-collectives-examples.txt + item 2a in master directive): reduce-scatter 4-rank numeric example, tensor-parallel partials [5,25]->30 example, MoE dispatch count matrix + combine-as-reversed-all-to-all example; each links to hwaccel/docs/collectives.html anchors (s1/s2/s3/4.1/4.3). Academy regenerated (REPORT_DATE=2026-12-14, 246KB, 9 chapters); check-html PASS.
+  - Full generator regen (build_index.py; academy; isagent REPORT_DATE=2026-12-14; disruptive; agentic rebuild_index; hwaccel make_findings/make_static/make_sa; apply_reader_controls): md5 census over 268 tracked HTML before vs after = IDENTICAL (idempotent, generators emit master shell).
+  - researchagent-check-liquid: exit 0 (279 md ok, safe.directory fix in container).
+  - researchagent-check-html: PASS rc=0 all mains (root, academy, aihw, applications, agentic, disruptive, hwaccel, hwaccel/static, isagent, llm, tensorverify), WARN-only dense-table wrap.
+  - Playwright (fresh contexts, 1400px): dark toggles bg + persists ra-theme on all 11 mains; layout toggles + persists ra-layout where present. Root index + hwaccel/static.html have NO layout control by disposition (no sidebar/tab structure; theme control present) - recorded here per REPORTING omission rule.
+  - Mobile (390px) defects found + FIXED: llm outline builder missed h1 chapter titles (0 links -> 4 links, tabs bar visible); aihw tabs CSS targeted legacy #outline-nav (off-canvas in tabs -> patched ra-controls-style to nav#outline sidebar-to-tabs rules in aihw index+findings; reader_controls.layout_aihw/layout_llm updated to prepend layout_sidebar_to_tabs()). Sidebar mode on mobile = master-template drawer (toggle present, same as applications).
+  - X watchlist recorded (agentic-ecosystem/research/x-watchlist.md): @omarsar0, @tomshardware, @ChipsandCheese9, @SemiAnalysis_ - no authenticated X session, so watchlist not a confirmed follow.
+- Pending at checkpoint: adversarial doubleagent verdict (subagent running), then final close-out entry.
+
+## 2026-12-15 (main agent, host retry) — master-template rebuild: doubleagent + close-out
+
+- Adversarial doubleagent (subagent ses_d8321e888ffecgYL7B0UTKjTas, read-only census-first audit of 22 mains + 268 tracked HTML): PASS controls 22/22 exactly 1/1/1/1 (208 tracked 1/1/1/1 + 60 documented non-published 0/0/0/0 incl. 2 llm/example-outputs third-party), 0 duplicate DOM ids on mains, TTS 0 hits on published pages, Academy Ch.8 examples + all 5 hwaccel collectives anchors verified resolving, no duplicated/interleaved/double-appended blocks. FAIL found: isagent 2026-12-12/13 dated copies retained effective old light palette (#0f172a/#1f3b5c/#dbe3ec/#f6f8fa in :root + light block + header gradient); minor: aihw --line:#dbe3ec.
+- Fixes applied same session: aligned both isagent dated copies to master tokens (--fg/--ink/#tipbg -> #17203a, --mut -> #5b6a86, --line -> #d6deef, --blue/--brand1/header gradient -> #0b63d6, --prebg/--bg/.doc pre -> #f6f8fc; post-fix counts #1f3b5c=0 #0f172a=0 #dbe3ec=0 #f6f8fa=0, controls=1); aihw index+findings --line -> #d6deef and reader_controls AIHW light --line aligned. Re-verified: check-html rc=0 PASS on both isagent dated + both aihw files; isagent/academy regen still idempotent (md5 pre/post identical); apply_reader_controls no-op (SKIP/0 updates); patches intact after regen (dated snapshots are not generator outputs).
+- Residual dispositions (honest): dense-table wrap WARNs remain (pre-existing, inside scroll wrappers); root index + hwaccel/static.html omit layout toggle (no sidebar/tab structure, per REPORTING disposition rule, theme control present); llm/example-outputs keep third-party TTS artifacts; academy 2026-12-13 dated copy is a frozen pre-Ch.8 snapshot (controls 1/1/1/1, check-html PASS in prior census); mobile sidebar mode is the master-template drawer (toggle present).
+- Evidence summary: full regen md5-identical over 268 tracked HTML; check-liquid exit 0 (279 md); check-html PASS all 11 mains + patched dated; Playwright fresh-context dark+layout persistence PASS on mains; mobile tabs nav visible llm/tensorverify/aihw after fixes.
+- Status: COMPLETE
+
+## 2026-12-15 (main agent) — mobile phone-size verification addendum (new directive item 4)
+
+- Directive updated first: /tmp/opencode/directive-regenerate-master-template.txt item 4 now requires 375px check-html + Playwright at 375/390px in both layouts and light/dark (nav visible in tabs, toggle-reachable drawer in sidebar, controls tappable, no page-level h-overflow, no occlusion); academy-collectives directive updated to match.
+- Playwright mobile matrix over 11 mains x {375,390} x {sidebar,tabs} x {light,dark} (root/static: sidebar only, no layout control by disposition) = 80 combos: FIRST RUN 14 FAILS, all H-OVERFLOW in tabs mode only (aihw/disruptive/llm/tensorverify). Root cause: tabs-mode body is flex-column; main/header.book flex items with margin:0 auto + large max-width size to fit-content (widest wrapped table) instead of shrinking to the phone viewport (main w=1180/907/849/386 vs vw 375).
+- Fix: reader_controls.layout_sidebar_to_tabs() gained `@media(max-width:900px){html[data-layout="tabs"] main,header.book{max-width:100% !important;min-width:0} body{overflow-x:hidden}}`; same rule patched into hand-maintained aihw/llm/tensorverify index+dated copies; disruptive/agentic/academy regenerated from updated generator (+~178B CSS each).
+- Re-verification: mobile matrix RE-RUN = 80 combos, 0 fails; researchagent-check-html rc=0 PASS on disruptive(+dated)/agentic/academy/aihw/llm/tensorverify; index==dated md5 intact for academy/llm/aihw/tensorverify.
+- Status: COMPLETE
