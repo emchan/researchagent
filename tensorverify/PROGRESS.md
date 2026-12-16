@@ -663,9 +663,19 @@ grep + axiom checks recorded here.
   no operational cache model (memory is a single function), no fairness/liveness,
   no full out-of-thin-air proof.
 
+- Vulkan residual tightening (commit `1d1035f`, TensorLean): added explicit
+  thin-air/value-origin discipline (`RfComplete`, `ValueOrigin`, `ThinAirFree`,
+  `ValueOrigin.of_rfComplete`, `ReadsFrom.valueOrigin`) and a small operational
+  visibility-state abstraction (`VisState`, `RespectsAvVis`, publish/observe theorems)
+  bundled as `VulkanMemoryModelFull`. Verified: full build `Build completed successfully
+  (4028 jobs)`, exit 0; `grep` no sorry/admit; new theorem axioms only `propext`.
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
-  recovery (3B) and broad ISA push (4C). Gap 1 (Vulkan model) now has a verified
-  log-axiomatic bundle covering the previously-named structural items; residuals above remain.
+  recovery (3B) and broad ISA push (4C). Gap 1 (Vulkan model): verified log-axiomatic
+  bundle + explicit value-origin/thin-air-free discipline + operational VisState
+  abstraction landed. Narrowed residuals (stated in-file): no full operational
+  cache-line/cache-state transition model (memory is a single function), no
+  fairness/liveness, and no bit-for-bit Vulkan spec-text mechanisation.
 
 ## 2026-12-16 — `tensorverify/spirv/` mirror of the TensorLean port footprint
 

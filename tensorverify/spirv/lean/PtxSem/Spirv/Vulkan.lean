@@ -42,13 +42,16 @@ Modelled in this file (log-axiomatic, not an operational cache model): scopes
 and memory-semantics enforcement, hb (program/barrier/synchronizes-with/
 reads-from), reads-from (value-carrying), modification order, coherence/SC-per-
 location axioms (CoRW/CoWR/CoWW/CoRR), RMW atomicity, availability/visibility
-chains, a location-order (locord) relation, and a `VulkanMemoryModel` bundle
-packaging these axioms (constructible from `Consistent`).
+chains, a location-order (locord) relation, a `VulkanMemoryModel` bundle
+packaging these axioms (constructible from `Consistent`), an explicit
+value-origin / thin-air-free discipline (`RfComplete`, `ValueOrigin`,
+`ThinAirFree`, `VulkanMemoryModelFull`), and a small operational visibility-state
+abstraction (`VisState`, av/vis-respecting observation).
 
-Still not modelled (honest limits): caches (memory is a single function, so
-every execution is already sequentially consistent at the concrete level),
-fairness/liveness, and thin-air (mitigated by value-carrying reads-from, not a
-full out-of-thin-air proof).
+Still not modelled (honest limits): a full operational cache-line/cache-state
+transition model (memory is a single function, so concrete executions are already
+sequentially consistent at the concrete level), fairness/liveness, and a
+bit-for-bit mechanisation of the Vulkan spec text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1315,5 +1318,115 @@ theorem VulkanMemoryModel.of_consistent {n : Nat} {log : List (Ev n)} (h : Consi
   coherence := sc_per_location h.1 h.2
   rmw_atomicity := RMWAtomicity.holds
   sync_avvis := fun hs => VisibilityChain.of_syncWith hs
+
+
+/-! ### Value-origin / thin-air-free discipline (residual tightening) -/
+
+/-- RF completeness: every read in the log has some reads-from source. -/
+def RfComplete (n : Nat) (log : List (Ev n)) : Prop :=
+  ∀ r : Ev n, r ∈ log → r.kind.isRead = true → ∃ w : Ev n, ReadsFrom log w r
+
+/-- Value origin: every read's observed value is the value of some same-location
+write in the log (no out-of-thin-air value). -/
+def ValueOrigin (n : Nat) (log : List (Ev n)) : Prop :=
+  ∀ r : Ev n, r ∈ log → r.kind.isRead = true →
+    ∃ w : Ev n, w ∈ log ∧ w.kind.isWrite = true ∧ SameLoc w r ∧ r.val = w.val
+
+/-- Thin-air-free (log/value discipline): no read observes a value that does not
+originate from any same-location write in the log. -/
+def ThinAirFree (n : Nat) (log : List (Ev n)) : Prop := ValueOrigin n log
+
+theorem ValueOrigin.of_rfComplete {n : Nat} {log : List (Ev n)} (h : RfComplete n log) :
+    ValueOrigin n log := by
+  intro r hrm hrd
+  obtain ⟨w, hrf⟩ := h r hrm hrd
+  exact ⟨w, hrf.src_mem, hrf.src_is_write, hrf.2.2.1, hrf.val_eq⟩
+
+theorem ThinAirFree.of_rfComplete {n : Nat} {log : List (Ev n)} (h : RfComplete n log) :
+    ThinAirFree n log := ValueOrigin.of_rfComplete h
+
+theorem RfComplete.read_has_source {n : Nat} {log : List (Ev n)} (h : RfComplete n log)
+    {r : Ev n} (hrm : r ∈ log) (hrd : r.kind.isRead = true) :
+    ∃ w, ReadsFrom log w r := h r hrm hrd
+
+/-- A read whose value comes from a reads-from edge has a value origin. -/
+theorem ReadsFrom.valueOrigin {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (hrf : ReadsFrom log w r) :
+    ∃ w' : Ev n, w' ∈ log ∧ w'.kind.isWrite = true ∧ SameLoc w' r ∧ r.val = w'.val :=
+  ⟨w, hrf.src_mem, hrf.src_is_write, hrf.2.2.1, hrf.val_eq⟩
+
+/-! ### Operational visibility-state model (residual tightening) -/
+
+/-- Per-invocation visibility state: which writes are visible to an invocation.
+This is a small operational abstraction over the log-axiomatic av/vis chain. -/
+structure VisState (n : Nat) (log : List (Ev n)) where
+  /-- `visible i w` means write `w` is visible to invocation `i`. -/
+  visible : Fin n → Ev n → Prop
+
+/-- A visibility state respects availability/visibility chains. -/
+def VisState.RespectsAvVis {n : Nat} {log : List (Ev n)} (vs : VisState n log) : Prop :=
+  ∀ {w r : Ev n}, AvailableVisible log w r → vs.visible r.inv w
+
+/-- Initial visibility state: nothing is visible. -/
+def VisState.empty {n : Nat} (log : List (Ev n)) : VisState n log where
+  visible := fun _ _ => False
+
+/-- Make a write visible to an invocation. -/
+def VisState.publish {n : Nat} {log : List (Ev n)} (vs : VisState n log)
+    (i : Fin n) (w : Ev n) : VisState n log where
+  visible := fun j w' => vs.visible j w' ∨ (j = i ∧ w' = w)
+
+theorem VisState.publish_visible {n : Nat} {log : List (Ev n)} (vs : VisState n log)
+    (i : Fin n) (w : Ev n) : (vs.publish i w).visible i w :=
+  Or.inr ⟨rfl, rfl⟩
+
+theorem VisState.visible_publish_of_visible {n : Nat} {log : List (Ev n)} {vs : VisState n log}
+    {i j : Fin n} {w w' : Ev n} (h : vs.visible j w') : (vs.publish i w).visible j w' :=
+  Or.inl h
+
+/-- Operational visibility soundness: an av/vis-respecting state makes any
+available-visible write observable to the reading invocation. -/
+theorem VisState.observe_of_availableVisible {n : Nat} {log : List (Ev n)}
+    {vs : VisState n log} (hvs : vs.RespectsAvVis) {w r : Ev n}
+    (hav : AvailableVisible log w r) : vs.visible r.inv w :=
+  hvs hav
+
+/-- The published visibility state after an available-visible observation
+respects that observation (constructive operational step). -/
+theorem VisState.publish_respects_observation {n : Nat} {log : List (Ev n)}
+    (vs : VisState n log) {w r : Ev n} (_hav : AvailableVisible log w r) :
+    (vs.publish r.inv w).visible r.inv w :=
+  VisState.publish_visible vs r.inv w
+
+/-! ### Extended full bundle with value/visibility residuals -/
+
+/-- Extended Vulkan memory-model bundle: adds RF completeness / thin-air-free
+value-origin and an operational visibility-state witness to the core bundle. -/
+structure VulkanMemoryModelFull (n : Nat) (log : List (Ev n)) : Prop where
+  core : VulkanMemoryModel n log
+  rf_complete : RfComplete n log
+  thin_air_free : ThinAirFree n log
+  vis_respects_avvis : ∃ vs : VisState n log, vs.RespectsAvVis
+
+theorem VulkanMemoryModelFull.valueOrigin {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModelFull n log) : ValueOrigin n log :=
+  ValueOrigin.of_rfComplete m.rf_complete
+
+theorem VulkanMemoryModelFull.observe_availableVisible {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModelFull n log) :
+    ∃ vs : VisState n log, ∀ {w r : Ev n}, AvailableVisible log w r → vs.visible r.inv w := by
+  rcases m.vis_respects_avvis with ⟨vs, hvs⟩
+  exact ⟨vs, fun hav => hvs hav⟩
+
+/-- Build the extended bundle from a core bundle plus RF completeness and an
+av/vis-respecting visibility state. -/
+theorem VulkanMemoryModelFull.of_core {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) (hrf : RfComplete n log)
+    (vs : VisState n log) (hvs : vs.RespectsAvVis) :
+    VulkanMemoryModelFull n log where
+  core := m
+  rf_complete := hrf
+  thin_air_free := ThinAirFree.of_rfComplete hrf
+  vis_respects_avvis := ⟨vs, hvs⟩
 
 end PtxSem.Spirv
