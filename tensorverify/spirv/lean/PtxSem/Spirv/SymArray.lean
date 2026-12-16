@@ -70,7 +70,7 @@ theorem read_apply (A : SArray) (sc : StorageClass) (a : Nat) : read A sc a = A 
 
 theorem read_empty (sc : StorageClass) (a : Nat) : read empty sc a = none := rfl
 
-theorem read_write (A : SArray) (sc a sc' : StorageClass) (a' : Nat) (v : SymVal) :
+theorem read_write (A : SArray) (sc : StorageClass) (a : Nat) (sc' : StorageClass) (a' : Nat) (v : SymVal) :
     read (write A sc a v) sc' a' =
       if sc' = sc ∧ a' = a then some v else read A sc' a' := by
   simp [read, write]
@@ -101,17 +101,15 @@ theorem write_write_same (A : SArray) (sc : StorageClass) (a : Nat) (v1 v2 : Sym
   · simp only [write, if_neg h]
 
 /-- Writes at distinct cells commute. -/
-theorem write_comm (A : SArray) (sc a sc' : StorageClass) (a' : Nat)
+theorem write_comm (A : SArray) (sc : StorageClass) (a : Nat) (sc' : StorageClass) (a' : Nat)
     (v1 v2 : SymVal) (h : ¬ (sc' = sc ∧ a' = a)) :
     write (write A sc a v1) sc' a' v2 = write (write A sc' a' v2) sc a v1 := by
   funext s'' a''
-  by_cases h1 : s'' = sc' ∧ a'' = a'
-  · by_cases h2 : s'' = sc ∧ a'' = a
-    · exact absurd (⟨h1.1.symm.trans h2.1, h1.2.symm.trans h2.2⟩) h
-    · simp only [write, if_pos h1, if_neg h2]
-  · by_cases h2 : s'' = sc' ∧ a'' = a'
-    · simp only [write, if_neg h1, if_pos h2]
-    · simp only [write, if_neg h1, if_neg h2]
+  by_cases h1 : s'' = sc' ∧ a'' = a' <;> by_cases h2 : s'' = sc ∧ a'' = a
+  · exact (h ⟨h1.1.symm.trans h2.1, h1.2.symm.trans h2.2⟩).elim
+  · simp only [write, if_pos h1, if_neg h2]
+  · simp only [write, if_neg h1, if_pos h2]
+  · simp only [write, if_neg h1, if_neg h2]
 
 end SArray
 
@@ -130,8 +128,11 @@ theorem Equiv.trans {A B C : SArray} (h1 : Equiv A B) (h2 : Equiv B C) : Equiv A
   fun sc a => (h1 sc a).trans (h2 sc a)
 
 theorem Equiv.write_congr {A B : SArray} (h : Equiv A B) (sc : StorageClass) (a : Nat)
-    (v : SymVal) : Equiv (SArray.write A sc a v) (SArray.write B sc a v) :=
-  fun sc' a' => by simp [SArray.write, h]
+    (v : SymVal) : Equiv (SArray.write A sc a v) (SArray.write B sc a v) := by
+  intro sc' a'
+  by_cases hc : sc' = sc ∧ a' = a
+  · simp [SArray.write, hc]
+  · simp [SArray.write, hc, h sc' a']
 
 theorem Equiv.read_congr {A B : SArray} (h : Equiv A B) (sc : StorageClass) (a : Nat) :
     SArray.read A sc a = SArray.read B sc a := h sc a
@@ -156,7 +157,7 @@ theorem EqUnder.trans {p : PathCond} {f g h : (Nat → Int) → SArray}
 theorem EqUnder.write_congr {p : PathCond} {f g : (Nat → Int) → SArray}
     (h : EqUnder p f g) (sc : StorageClass) (a : Nat) (v : SymVal) :
     EqUnder p (fun σ => SArray.write (f σ) sc a v) (fun σ => SArray.write (g σ) sc a v) :=
-  fun σ hp => by rw [h σ hp]
+  fun σ hp => by simp [h σ hp]
 
 /-- **Aliasing rule.** Writes at addresses the path condition forces equal
 preserve equivalence under that condition. -/
@@ -166,25 +167,14 @@ theorem EqUnder.write_alias {p : PathCond} {f g : (Nat → Int) → SArray}
     EqUnder p (fun σ => SArray.write (f σ) sc (a1 σ) v)
       (fun σ => SArray.write (g σ) sc (a2 σ) v) := by
   intro σ hp
-  have hf : f σ = g σ := h σ hp
-  have ha' : a1 σ = a2 σ := ha σ hp
-  funext sc' a'
-  simp only [SArray.write]
-  by_cases hc1 : sc' = sc ∧ a' = a1 σ
-  · by_cases hc2 : sc' = sc ∧ a' = a2 σ
-    · simp [hc1, hc2]
-    · exact absurd (⟨hc1.1, hc1.2.trans ha'⟩ : sc' = sc ∧ a' = a2 σ) hc2
-  · by_cases hc2 : sc' = sc ∧ a' = a2 σ
-    · exact absurd (⟨hc2.1, hc2.2.trans ha'.symm⟩ : sc' = sc ∧ a' = a1 σ) hc1
-    · simp [hc1, hc2]
-      rw [hf]
+  simp [h σ hp, ha σ hp]
 
 /-- Writes at semantically equal addresses (under `σ`) produce pointwise-equal
 arrays. -/
 theorem write_alias_addr {σ : Nat → Int} {e1 e2 : SymExpr}
     (h : (e1.eval σ).toNat = (e2.eval σ).toNat) (A : SArray) (sc : StorageClass) (v : SymVal) :
     Equiv (SArray.write A sc (e1.eval σ).toNat v) (SArray.write A sc (e2.eval σ).toNat v) := by
-  funext sc' a'
+  intro sc' a'
   simp [SArray.write, h]
 
 end SArray
@@ -217,21 +207,15 @@ theorem SMem.toArray_concrete (σ : Nat → Int) :
       SMem.concrete σ sm sc a = Option.map (SymVal.concrete σ) (SMem.toArray σ sm sc a) := by
   intro sm
   induction sm with
-  | nil => simp [SMem.concrete, SMem.toArray]
+  | nil => intro sc a; simp [SMem.concrete, SMem.toArray, SArray.empty]
   | cons hd tl ih =>
     obtain ⟨sc', e', v'⟩ := hd
-    have h1 : SMem.concrete σ ((sc', e', v') :: tl) sc a =
-        if sc' = sc ∧ a = (e'.eval σ).toNat then some (v'.concrete σ)
-          else SMem.concrete σ tl sc a := by
-      simp [SMem.concrete, updMem]
-    have h2 : SMem.toArray σ ((sc', e', v') :: tl) sc a =
-        if sc' = sc ∧ a = (e'.eval σ).toNat then some v' else SMem.toArray σ tl sc a := by
-      simp [SMem.toArray, SArray.write]
-    rw [h1, h2]
+    intro sc a
     by_cases hc : sc' = sc ∧ a = (e'.eval σ).toNat
-    · simp only [if_pos hc]
-    · simp only [if_neg hc]
-      exact ih
+    · simp [SMem.concrete, SMem.toArray, SArray.write, updMem, hc]
+    · have hc' : ¬ (sc = sc' ∧ a = (e'.eval σ).toNat) := by
+        intro ⟨h1, h2⟩; exact hc ⟨h1.symm, h2⟩
+      simp [SMem.concrete, SMem.toArray, SArray.write, updMem, hc', ih sc a]
 
 /-- A concrete configuration's memory is the concrete reading of the symbolic
 write list's array view. -/
@@ -249,19 +233,21 @@ def SMem.symView (sm : SMem) : StorageClass → SymExpr → Option SymVal :=
 
 theorem SMem.symView_empty (sc : StorageClass) (e : SymExpr) : SMem.symView [] sc e = none := rfl
 
-theorem SMem.symView_store (sm : SMem) (sc e sc' : StorageClass) (e' : SymExpr) (v : SymVal) :
+theorem SMem.symView_store (sm : SMem) (sc : StorageClass) (e : SymExpr) (v : SymVal)
+    (sc' : StorageClass) (e' : SymExpr) :
     SMem.symView (SMem.store sm sc e v) sc' e' =
       if sc' = sc ∧ e' = e then some v else SMem.symView sm sc' e' := by
-  simp [SMem.symView, SMem.store, SMem.load]
+  simp only [SMem.symView, SMem.store, SMem.load]
+  grind
 
 theorem SMem.symView_store_diff_sc (sm : SMem) {sc sc' : StorageClass} (e e' : SymExpr)
     (v : SymVal) (h : sc' ≠ sc) :
     SMem.symView (SMem.store sm sc e v) sc' e' = SMem.symView sm sc' e' := by
   simp [SMem.symView_store, h]
 
-theorem SMem.symView_store_diff_addr (sm : SMem) (sc sc' : StorageClass) {e e' : SymExpr}
+theorem SMem.symView_store_diff_addr (sm : SMem) (sc : StorageClass) {e e' : SymExpr}
     (v : SymVal) (h : e' ≠ e) :
-    SMem.symView (SMem.store sm sc e v) sc' e' = SMem.symView sm sc' e' := by
+    SMem.symView (SMem.store sm sc e v) sc e' = SMem.symView sm sc e' := by
   simp [SMem.symView_store, h]
 
 /-- Two write lists are equivalent when their load functions agree. This is an
@@ -302,7 +288,7 @@ theorem SMem.EqUnder.symm {p : PathCond} {sm1 sm2 : SMem} (h : SMem.EqUnder p sm
     SMem.EqUnder p sm2 sm1 := fun σ hp => (h σ hp).symm
 
 theorem SMem.EqUnder.trans {p : PathCond} {sm1 sm2 sm3 : SMem}
-    (h1 : SMem.EqUnder p sm1 sm2) (h2 : SMM.EqUnder p sm2 sm3) : SMem.EqUnder p sm1 sm3 :=
+    (h1 : SMem.EqUnder p sm1 sm2) (h2 : SMem.EqUnder p sm2 sm3) : SMem.EqUnder p sm1 sm3 :=
   fun σ hp => (h1 σ hp).trans (h2 σ hp)
 
 /-- **Path-conditioned aliasing rule.** If a path condition forces two address
@@ -321,8 +307,7 @@ theorem SMem.EqUnder.of_arrayEqUnder {p : PathCond} {sm1 sm2 : SMem}
     SMem.EqUnder p sm1 sm2 := by
   intro σ hp
   funext sc a
-  rw [← SMem.toArray_concrete σ, ← SMem.toArray_concrete σ]
-  congr 1
-  exact congrFun (congrFun (h σ hp) sc) a
+  rw [SMem.toArray_concrete σ sm1 sc a, SMem.toArray_concrete σ sm2 sc a]
+  exact congrArg (Option.map (SymVal.concrete σ)) (congrFun (congrFun (h σ hp) sc) a)
 
 end PtxSem.Spirv
