@@ -646,9 +646,26 @@ grep + axiom checks recorded here.
   `concrete_store_alias`/`concrete_store_alias_under_path`/`EqUnder.of_arrayEqUnder`/
   `SArray.write_comm`/`SArray.EqUnder.write_alias` → only
   `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`. 
-- **Still in progress (gaps 1/3/4 of the maximal scope):** structural original-rf bridge
-  recovery (3B), full Vulkan memory model (1B), broad ISA push (4C). These are not
-  finished in this turn.
+- Vulkan memory-model axiom layer (commit `f7960e2`, TensorLean `spirv-port-attempt`):
+  extended `lean/PtxSem/Spirv/Vulkan.lean` with an explicit scope lattice/inclusion
+  (`Scope.rank/le`, antisymmetry/transitivity), storage-class/scope compatibility,
+  RMW atomicity (`Ev.isRMW`, `RMWAtomicity` derived from `ReadsFrom.no_write_between`),
+  availability/visibility chains (`AvailabilityChain`/`VisibilityChain`/`AvailableVisible`
+  with `AvailableVisible.to_hb`), location-order `LocOrd`, and a named
+  `VulkanMemoryModel` axiom bundle (nodup, atomic totality, hb consistency, rf
+  uniqueness/value, mo totality, SC-per-location coherence, RMW atomicity, sync-avvis)
+  with projections and `VulkanMemoryModel.of_consistent` constructor. Verified:
+  `lake -d lean build PtxSem.Spirv.Vulkan` exit 0; full `lake -d lean build` →
+  `Build completed successfully (4028 jobs)`, exit 0; `grep -R "sorry\|admit" lean/PtxSem/Spirv/`
+  → no matches; `#print axioms` on `RMWAtomicity.holds`/`AvailableVisible.to_hb`/
+  `VulkanMemoryModel.{atomicCoherent,consistent,vulkanAxiomSubset,no_hb_cycle_sameLoc,availability_visibility_sound,rmw_no_intervening_write,of_consistent}`/`Scope.le_antisymm`
+  → only `propext`/`Quot.sound`, no `sorryAx`. Honest residuals (stated in-file):
+  no operational cache model (memory is a single function), no fairness/liveness,
+  no full out-of-thin-air proof.
+
+- **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
+  recovery (3B) and broad ISA push (4C). Gap 1 (Vulkan model) now has a verified
+  log-axiomatic bundle covering the previously-named structural items; residuals above remain.
 
 ## 2026-12-16 — `tensorverify/spirv/` mirror of the TensorLean port footprint
 

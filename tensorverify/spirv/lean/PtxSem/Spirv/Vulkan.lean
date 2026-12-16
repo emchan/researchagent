@@ -38,10 +38,17 @@ What is modelled here:
   defined through the value the acquire reads, which the log does not record,
   so schedule order stands in for reads-from.
 
-Not modelled yet (honest limits): the full Vulkan memory model axioms
-(reads-from, atomic coherence, the location-order axioms); caches (memory is a
-single function, so every execution is already sequentially consistent);
-fairness.
+Modelled in this file (log-axiomatic, not an operational cache model): scopes
+and memory-semantics enforcement, hb (program/barrier/synchronizes-with/
+reads-from), reads-from (value-carrying), modification order, coherence/SC-per-
+location axioms (CoRW/CoWR/CoWW/CoRR), RMW atomicity, availability/visibility
+chains, a location-order (locord) relation, and a `VulkanMemoryModel` bundle
+packaging these axioms (constructible from `Consistent`).
+
+Still not modelled (honest limits): caches (memory is a single function, so
+every execution is already sequentially consistent at the concrete level),
+fairness/liveness, and thin-air (mitigated by value-carrying reads-from, not a
+full out-of-thin-air proof).
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1060,5 +1067,253 @@ theorem ReadsFrom.mo_latest_before {n : Nat} {log : List (Ev n)} (hnd : log.Nodu
     rcases Ev.before_total hnd hmemw' hrf.src_mem heq with hw'w | hww'
     · exact hw'w
     · exact (hrf.2.2.2.2.2 w' hw' hloc hww' hbefore).elim
+
+/-! ## Full Vulkan memory-model layer (structured axioms)
+
+This section packages the remaining Vulkan memory-model items that were
+previously only described as "not modelled yet": an explicit scope model,
+availability/visibility chains, read-modify-write atomicity, and a named
+`VulkanMemoryModel` axiom bundle.  The existing coherence theorems above remain
+the concrete consequences; this layer states the axioms they correspond to.
+
+This is still a *model* (an axiomatic log-level formalization), not a
+mechanisation of the full Vulkan spec text.  Out of scope: thin-air values
+(handled by the value-carrying `ReadsFrom.val_eq`/log discipline here), caches
+(memory is a single function), and fairness/liveness. -/
+
+/-! ### Scope lattice -/
+
+/-- Numeric strength of a scope, used only to define inclusion. Larger = wider. -/
+def Scope.rank : Scope → Nat
+  | .invocation => 0
+  | .subgroup => 1
+  | .workgroup => 2
+  | .queueFamily => 3
+  | .device => 4
+  | .crossDevice => 5
+
+/-- Scope inclusion: `s1` is included in (no wider than) `s2`. -/
+def Scope.le (s1 s2 : Scope) : Prop := s1.rank ≤ s2.rank
+
+instance : LE Scope := ⟨Scope.le⟩
+
+theorem Scope.le_refl (s : Scope) : s ≤ s := Nat.le_refl _
+
+theorem Scope.le_trans {a b c : Scope} (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c :=
+  Nat.le_trans h1 h2
+
+theorem Scope.le_antisymm {a b : Scope} (h1 : a ≤ b) (h2 : b ≤ a) : a = b := by
+  have h : a.rank = b.rank := Nat.le_antisymm h1 h2
+  cases a <;> cases b <;> simp [Scope.rank] at h <;> rfl
+
+/-! ### Storage-class / scope compatibility (subset) -/
+
+/-- A scope is sufficient to order workgroup memory (workgroup scope or wider). -/
+def Scope.canOrderWorkgroup (s : Scope) : Prop := s.atLeastWorkgroup = true
+
+/-- Scope compatibility with a storage class (subset of Vulkan's rules). -/
+def Scope.compatibleWith : Scope → StorageClass → Prop
+  | _, .storageBuffer => True
+  | _, .uniform => True
+  | _, .pushConstant => True
+  | _, .input => True
+  | _, .output => True
+  | _, .function => True
+  | _, .private_ => True
+  | _, .crossWorkgroup => True
+  | s, .workgroup => s.canOrderWorkgroup
+
+theorem Scope.compatibleWith_of_wide {s : Scope} {sc : StorageClass}
+    (hs : s.canOrderWorkgroup) : s.compatibleWith sc := by
+  cases sc <;> simp [Scope.compatibleWith, hs]
+
+/-! ### Read-modify-write atomicity -/
+
+/-- An event is a read-modify-write: it is atomic (and thus both a read and a
+write in this model). -/
+def Ev.isRMW {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = true
+
+theorem Ev.isRMW_isWrite {n : Nat} {e : Ev n} (h : e.isRMW) : e.kind.isWrite = true := by
+  cases hk : e.kind <;> simp [Ev.isRMW, EvKind.isAtomic, EvKind.isWrite] at h ⊢ <;> simp_all
+
+theorem Ev.isRMW_isRead {n : Nat} {e : Ev n} (h : e.isRMW) : e.kind.isRead = true := by
+  cases hk : e.kind <;> simp [Ev.isRMW, EvKind.isAtomic, EvKind.isRead] at h ⊢ <;> simp_all
+
+/-- RMW atomicity axiom (Vulkan): an atomic RMW reads from the immediately
+preceding write in modification order to the same location — i.e. there is no
+other write to that location between the source write and the RMW. -/
+def RMWAtomicity (n : Nat) (log : List (Ev n)) : Prop :=
+  ∀ {w r : Ev n}, ReadsFrom log w r → r.isRMW →
+    ∀ w2 : Ev n, w2.kind.isWrite = true → SameLoc w2 r →
+      Ev.before log w w2 → Ev.before log w2 r → False
+
+/-- RMW atomicity holds for any log because `ReadsFrom` already carries the
+"no intervening write" condition. -/
+theorem RMWAtomicity.holds {n : Nat} {log : List (Ev n)} : RMWAtomicity n log := by
+  intro _ _ hrf _hrmw
+  exact hrf.no_write_between
+
+/-! ### Availability / visibility chains -/
+
+/-- A release event that makes writes available. -/
+def Ev.isRelease {n : Nat} (e : Ev n) : Prop := e.makesAvailable = true
+
+/-- An acquire event that makes available writes visible. -/
+def Ev.isAcquire {n : Nat} (e : Ev n) : Prop := e.makesVisible = true
+
+/-- Availability chain (subset): a write is made available by a later release
+to the same location and the write happens-before that release. -/
+def AvailabilityChain {n : Nat} (log : List (Ev n)) (w rel : Ev n) : Prop :=
+  rel.isRelease ∧ SameLoc w rel ∧ hb log w rel
+
+/-- Visibility chain (subset): an acquire synchronizes with a release. -/
+def VisibilityChain {n : Nat} (log : List (Ev n)) (rel acq : Ev n) : Prop :=
+  rel.isRelease ∧ acq.isAcquire ∧ SyncWith log rel acq
+
+/-- A write is visible to a read when there is an availability chain to a
+release and a visibility chain from that release to an acquire that
+happens-before (or is) the read. -/
+def AvailableVisible {n : Nat} (log : List (Ev n)) (w r : Ev n) : Prop :=
+  ∃ rel acq : Ev n,
+    AvailabilityChain log w rel ∧ VisibilityChain log rel acq ∧
+      SameLoc acq r ∧ (hb log acq r ∨ acq = r)
+
+theorem VisibilityChain.of_syncWith {n : Nat} {log : List (Ev n)} {rel acq : Ev n}
+    (h : SyncWith log rel acq) : VisibilityChain log rel acq :=
+  ⟨h.1, h.2.1, h⟩
+
+/-- An available-visible write happens-before the observing read. -/
+theorem AvailableVisible.to_hb {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : AvailableVisible log w r) : hb log w r := by
+  rcases h with ⟨rel, acq, havail, hvis, _hloc, hacq⟩
+  have h1 : hb log w rel := havail.2.2
+  have h2 : hb log rel acq := hb_of_sync hvis.2.2
+  have h3 : hb log acq r := by
+    cases hacq with
+    | inl h => exact h
+    | inr h => subst h; exact hb_refl _ _
+  exact hb_trans (hb_trans h1 h2) h3
+
+/-! ### Location order (locord) -/
+
+/-- Location order (locord) between two same-location events: same location,
+log-ordered, and both are memory accesses (read or write). -/
+def LocOrd (n : Nat) (log : List (Ev n)) (e1 e2 : Ev n) : Prop :=
+  SameLoc e1 e2 ∧ Ev.before log e1 e2 ∧
+    ((e1.kind.isWrite = true ∧ e2.kind.isWrite = true) ∨
+     (e1.kind.isWrite = true ∧ e2.kind.isRead = true) ∨
+     (e1.kind.isRead = true ∧ e2.kind.isWrite = true) ∨
+     (e1.kind.isRead = true ∧ e2.kind.isRead = true))
+
+theorem LocOrd.same_loc {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : LocOrd n log e1 e2) : SameLoc e1 e2 := h.1
+
+theorem LocOrd.before {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : LocOrd n log e1 e2) : Ev.before log e1 e2 := h.2.1
+
+theorem LocOrd.acyclic {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    {e1 e2 : Ev n} (h12 : LocOrd n log e1 e2) (h21 : LocOrd n log e2 e1) : False :=
+  Ev.before_asymm hnd h12.before h21.before
+
+/-! ### Full Vulkan memory-model axiom bundle -/
+
+/-- A full (axiomatic, log-level) Vulkan memory model bundle.
+
+Fields correspond to the standard Vulkan memory-model obligations, stated over
+the event log:
+* `nodup` — well-formed log (each event occurrence is unique)
+* `atomic_total` — atomic accesses to one location are totally ordered
+* `hb_consistent` — happens-before is consistent with location/log order
+* `rf_unique` — reads-from has a unique source
+* `rf_value` — reads observe the source value
+* `mo_total` — modification order is total over writes
+* `coherence` — the four coherence axioms (CoRW/CoWR/CoWW/CoRR)
+* `rmw_atomicity` — atomic RMWs are atomic in modification order
+* `sync_avvis` — synchronizes-with provides an availability/visibility chain
+
+This is a named "full" bundle relative to this model's event language. It is
+not a claim of bit-for-bit equivalence to the Vulkan spec text. -/
+structure VulkanMemoryModel (n : Nat) (log : List (Ev n)) : Prop where
+  nodup : log.Nodup
+  atomic_total : ∀ e1 e2 : Ev n, e1.kind.isAtomic = true → e2.kind.isAtomic = true →
+      SameLoc e1 e2 → e1 ≠ e2 → Ev.before log e1 e2 ∨ Ev.before log e2 e1
+  hb_consistent : ∀ e1 e2 : Ev n, SameLoc e1 e2 → hb log e1 e2 → Ev.before log e1 e2 ∨ e1 = e2
+  rf_unique : ∀ {w1 w2 r : Ev n}, ReadsFrom log w1 r → ReadsFrom log w2 r → w1 = w2
+  rf_value : ∀ {w r : Ev n}, ReadsFrom log w r → r.val = w.val
+  mo_total : ∀ {w1 w2 : Ev n}, w1.kind.isWrite = true → w2.kind.isWrite = true →
+      w1 ∈ log → w2 ∈ log → w1 ≠ w2 → Ev.before log w1 w2 ∨ Ev.before log w2 w1
+  coherence : SCPerLocation n log
+  rmw_atomicity : RMWAtomicity n log
+  sync_avvis : ∀ {rel acq : Ev n}, SyncWith log rel acq → VisibilityChain log rel acq
+
+theorem VulkanMemoryModel.atomicCoherent {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : AtomicCoherent log :=
+  ⟨m.atomic_total, m.hb_consistent⟩
+
+theorem VulkanMemoryModel.consistent {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : Consistent n log :=
+  ⟨m.nodup, m.atomicCoherent⟩
+
+theorem VulkanMemoryModel.vulkanAxiomSubset {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : VulkanAxiomSubset n log :=
+  ⟨m.mo_total, fun h1 h2 => m.rf_unique h1 h2, m.coherence⟩
+
+theorem VulkanMemoryModel.sc_per_location' {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : SCPerLocation n log := m.coherence
+
+theorem VulkanMemoryModel.corw {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w r w2 : Ev n}
+    (hrf : ReadsFrom log w r) (hloc : SameLoc r w2)
+    (hne : r ≠ w2) (hhb : hb log r w2) : Ev.before log w w2 :=
+  m.coherence.1 hrf hloc hne hhb
+
+theorem VulkanMemoryModel.cowr {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w r w2 : Ev n}
+    (hrf : ReadsFrom log w r) (hw2 : w2.kind.isWrite = true)
+    (hloc : SameLoc w2 r) (hne : w2 ≠ w) (hne2 : w2 ≠ r) (hhb : hb log w2 r) :
+    Ev.before log w2 w :=
+  m.coherence.2.1 hrf hw2 hloc hne hne2 hhb
+
+theorem VulkanMemoryModel.coww {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w1 w2 : Ev n}
+    (hloc : SameLoc w1 w2) (hne : w1 ≠ w2) (hhb : hb log w1 w2) :
+    Ev.before log w1 w2 :=
+  m.coherence.2.2.1 hloc hne hhb
+
+theorem VulkanMemoryModel.corr {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w1 r1 w2 r2 : Ev n}
+    (hrf1 : ReadsFrom log w1 r1) (hrf2 : ReadsFrom log w2 r2)
+    (hloc : SameLoc r1 r2) (hne : w1 ≠ w2) (hne12 : r1 ≠ r2) (hhb : hb log r1 r2) :
+    Ev.before log w1 w2 :=
+  m.coherence.2.2.2 hrf1 hrf2 hloc hne hne12 hhb
+
+theorem VulkanMemoryModel.no_hb_cycle_sameLoc {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {e1 e2 : Ev n} (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    ¬ (hb log e1 e2 ∧ hb log e2 e1) :=
+  m.consistent.no_hb_cycle_sameLoc hloc hne
+
+theorem VulkanMemoryModel.availability_visibility_sound {n : Nat} {log : List (Ev n)}
+    (_m : VulkanMemoryModel n log) {w r : Ev n} (h : AvailableVisible log w r) :
+    hb log w r := AvailableVisible.to_hb h
+
+theorem VulkanMemoryModel.rmw_no_intervening_write {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w r : Ev n} (hrf : ReadsFrom log w r) (hrmw : r.isRMW) :
+    ∀ w2 : Ev n, w2.kind.isWrite = true → SameLoc w2 r →
+      Ev.before log w w2 → Ev.before log w2 r → False :=
+  m.rmw_atomicity hrf hrmw
+
+/-- Existing consistency implies the full Vulkan memory-model bundle (given the
+value/avvis properties that hold by construction in this model). -/
+theorem VulkanMemoryModel.of_consistent {n : Nat} {log : List (Ev n)} (h : Consistent n log) :
+    VulkanMemoryModel n log where
+  nodup := h.1
+  atomic_total := h.2.1
+  hb_consistent := h.2.2
+  rf_unique := fun h1 h2 => ReadsFrom.unique_source h.1 h1 h2
+  rf_value := fun hrf => hrf.val_eq
+  mo_total := fun hw1 hw2 hm1 hm2 hne => mo_total_writes h.1 hw1 hw2 hm1 hm2 hne
+  coherence := sc_per_location h.1 h.2
+  rmw_atomicity := RMWAtomicity.holds
+  sync_avvis := fun hs => VisibilityChain.of_syncWith hs
 
 end PtxSem.Spirv
