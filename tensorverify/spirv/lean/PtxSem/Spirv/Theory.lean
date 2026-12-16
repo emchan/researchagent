@@ -1,0 +1,88 @@
+module
+
+public import PtxSem.Spirv.Semantics
+
+@[expose] public section
+
+/-! First theorems about the SPIR-V skeleton (`PtxSem.Spirv.Semantics`): the
+step relation is deterministic, an integer add instruction computes the
+modular sum of its operands, a store followed by a load returns the stored
+value, and a concrete four-instruction module computes `7 + 9 = 16`.
+
+These are small lemmas about the skeleton's own definitions. They do not say
+anything yet about SPIR-V's workgroup or memory-model semantics. -/
+
+namespace PtxSem.Spirv
+
+/-- A one-step execution has at most one successor. -/
+theorem step_deterministic {m : Module} {c c₁ c₂ : Config}
+    (h₁ : step m c = .next c₁) (h₂ : step m c = .next c₂) : c₁ = c₂ := by
+  rw [h₁] at h₂
+  cases h₂
+  rfl
+
+/-- Two runs of the same fuel from the same state end in the same state. -/
+theorem run_deterministic (m : Module) (n : Nat) :
+    ∀ {c c₁ c₂ : Config}, run m n c = .next c₁ → run m n c = .next c₂ → c₁ = c₂ := by
+  induction n with
+  | zero => intro c c₁ c₂ h₁ _; cases h₁
+  | succ n ih =>
+    intro c c₁ c₂ h₁ h₂
+    cases h : step m c with
+    | next c' =>
+      simp only [run, h] at h₁ h₂
+      exact ih h₁ h₂
+    | wrong why =>
+      simp only [run, h] at h₁
+      cases h₁
+    | block =>
+      simp only [run, h] at h₁
+      cases h₁
+
+/-- `OpIAdd` of two `w`-bit integers: the result is the modular sum. -/
+theorem exec_ibin_add {c : Config} {ty r a b : Id} {w : Nat} {s : Bool} {x y : Int}
+    (hty : c.types ty = some (.int w s))
+    (ha : c.vals a = some (.int x w))
+    (hb : c.vals b = some (.int y w)) :
+    exec (.ibin .add ty r a b) c = .next (c.setVal r (.int ((x + y) % 2 ^ w) w)) := by
+  simp [exec, intBin, hty, ha, hb]
+
+/-- The modular sum does not depend on the representatives of its operands. -/
+theorem add_emod_two_pow (w : Nat) (x y : Int) :
+    (x + y) % (2 : Int) ^ w = (x % (2 : Int) ^ w + y % (2 : Int) ^ w) % (2 : Int) ^ w :=
+  Int.add_emod x y ((2 : Int) ^ w)
+
+/-- `OpStore` of a value into a pointer's cell. -/
+theorem exec_store {c : Config} {p v : Id} {sc : StorageClass} {a : Nat} {x : Val}
+    (hp : c.vals p = some (.ptr sc a)) (hv : c.vals v = some x) :
+    exec (.store p v) c = .next (c.setMem sc a (some x)) := by
+  simp [exec, hp, hv]
+
+/-- `OpLoad` of a stored value of the result type. -/
+theorem exec_load {c : Config} {ty r p : Id} {t : SpvTy} {sc : StorageClass} {a : Nat} {x : Val}
+    (ht : c.types ty = some t) (hp : c.vals p = some (.ptr sc a))
+    (hm : c.mem sc a = some x) (hf : t.fits x = true) :
+    exec (.load ty r p) c = .next (c.setVal r x) := by
+  simp [exec, ht, hp, hm, hf]
+
+/-- A store followed by a load of the same pointer returns the stored value. -/
+theorem exec_store_load {c : Config} {p v ty r : Id} {t : SpvTy} {sc : StorageClass} {a : Nat}
+    {x : Val} (hp : c.vals p = some (.ptr sc a)) (hv : c.vals v = some x)
+    (ht : c.types ty = some t) (hf : t.fits x = true) :
+    exec (.store p v) c = .next (c.setMem sc a (some x)) ∧
+      exec (.load ty r p) (c.setMem sc a (some x)) = .next ((c.setMem sc a (some x)).setVal r x) := by
+  refine ⟨exec_store hp hv, ?_⟩
+  exact exec_load ht hp (updMem_same c.mem sc a (some x)) hf
+
+/-- A module computing `7 + 9` into id 3. -/
+def prog : Module :=
+  #[.typeInt 0 32 false, .constantInt 0 1 7, .constantInt 0 2 9, .ibin .add 0 3 1 2]
+
+/-- The empty initial state. -/
+def initial : Config := {}
+
+/-- The four instructions compute `16` into id 3. -/
+theorem prog_computes : (runTo prog 4 initial).vals 3 = some (.int 16 32) := by
+  decide
+
+end PtxSem.Spirv

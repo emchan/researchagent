@@ -1,0 +1,1064 @@
+module
+
+public import Mathlib.Logic.Relation
+public import PtxSem.Spirv.Workgroup
+
+@[expose] public section
+
+/-! Phase 2 of `SPIRV_PORT.md` §5: a small Vulkan-memory-model subset on top of
+the workgroup semantics.
+
+What is modelled here:
+
+* **Scope and memory-semantics operands are enforced, not just carried.**
+  `barrierOrdersWorkgroup` requires an execution scope of `Workgroup`, a
+  memory scope at least as wide as the workgroup, and acquire+release
+  semantics over workgroup memory. Only barriers that order workgroup memory
+  contribute a release edge to happens-before.
+* **Events and happens-before.** An execution of a schedule is instrumented
+  with an event log (`read`/`write`/`atomic` accesses, barrier `arrive` and
+  `release` events). Happens-before is the reflexive-transitive closure of
+  program order (same invocation, earlier in the log) and barrier order (from
+  an arrival at round `r` to a release of the same round). The instrumentation
+  wraps the Phase 1 semantics (`vstep` calls `wstep`), and `vstep_wg` proves it
+  never changes the underlying workgroup state.
+* **A first DRF-style lemma.** `raceFree_of_barrier_separated`: if every pair
+  of conflicting accesses (same location, at least one write, different
+  invocations) is separated by a barrier round in one direction or the other,
+  then the log has no race. `example_hb` instantiates this on the
+  two-invocation `store; barrier; load` log: the store happens-before the
+  load.
+
+* **Availability/visibility and synchronizes-with (subset).** A release atomic
+  with `MakeAvailable` at workgroup scope or wider makes prior writes available
+  (`Ev.makesAvailable`), an acquire atomic with `MakeVisible` makes them
+  visible (`Ev.makesVisible`), and a same-location release/acquire pair with
+  the release earlier in the log is a `SyncWith` edge in happens-before. This
+  is the Vulkan axiom's shape, not its full statement: the real relation is
+  defined through the value the acquire reads, which the log does not record,
+  so schedule order stands in for reads-from.
+
+Not modelled yet (honest limits): the full Vulkan memory model axioms
+(reads-from, atomic coherence, the location-order axioms); caches (memory is a
+single function, so every execution is already sequentially consistent);
+fairness.
+
+The instrumentation is downstream of the semantics: `vstep` records events
+from the pre-state and the instruction, and the state transition itself is
+exactly `wstep` (`vstep_wg`). -/
+
+namespace PtxSem.Spirv
+
+namespace MemorySemantics
+
+/-- The acquire side of the semantics bits: `Acquire`, `AcquireRelease` or
+`SequentiallyConsistent`. -/
+def hasAcquire (m : MemorySemantics) : Bool :=
+  has m acquire || has m acquireRelease || has m sequentiallyConsistent
+
+/-- The release side of the semantics bits: `Release`, `AcquireRelease` or
+`SequentiallyConsistent`. -/
+def hasRelease (m : MemorySemantics) : Bool :=
+  has m release || has m acquireRelease || has m sequentiallyConsistent
+
+end MemorySemantics
+
+/-- Is the scope at least as wide as the workgroup (cross-device, device, or
+workgroup)? `Subgroup`, `Invocation` and the special `QueueFamily` scope are
+not treated as workgroup-wide here. -/
+def Scope.atLeastWorkgroup : Scope → Bool
+  | .crossDevice | .device | .workgroup => true
+  | .subgroup | .invocation | .queueFamily => false
+
+/-- The scope id resolves to a scope value in an invocation. -/
+def Inv.scopeOf (i : Inv) (id : Id) : Option Scope :=
+  match i.vals id with
+  | some (.int z _) => Scope.fromNat? z.toNat
+  | _ => none
+
+/-- The memory-semantics id resolves to its bit mask in an invocation. -/
+def Inv.semOf (i : Inv) (id : Id) : Option MemorySemantics :=
+  match i.vals id with
+  | some (.int z _) => some z.toNat
+  | _ => none
+
+/-- The scope id resolves to a scope value in a configuration. -/
+def Config.scopeOf (c : Config) (id : Id) : Option Scope :=
+  match c.vals id with
+  | some (.int z _) => Scope.fromNat? z.toNat
+  | _ => none
+
+/-- The memory-semantics id resolves to its bit mask in a configuration. -/
+def Config.semOf (c : Config) (id : Id) : Option MemorySemantics :=
+  match c.vals id with
+  | some (.int z _) => some z.toNat
+  | _ => none
+
+/-- Does this barrier order workgroup memory for this invocation? `OpBarrier`
+is defined as `OpControlBarrier` with workgroup execution and memory scope and
+acquire-release semantics over workgroup memory, so it orders; a
+`OpControlBarrier` orders only if its operands say so. -/
+def barrierOrdersWorkgroup (i : Inv) : Op → Bool
+  | .barrier => true
+  | .controlBarrier exec mem sem =>
+    (i.scopeOf exec == some .workgroup) &&
+      (match i.scopeOf mem with
+       | some s => s.atLeastWorkgroup
+       | none => false) &&
+      (match i.semOf sem with
+       | some s => MemorySemantics.hasAcquire s && MemorySemantics.hasRelease s &&
+         MemorySemantics.has s MemorySemantics.workgroupMemory
+       | none => false)
+  | _ => false
+
+/-- An access event's kind. Atomics carry the scope and memory-semantics
+operands so that synchronization can be classified later. -/
+inductive EvKind where
+  | read (sc : StorageClass) (a : Nat)
+  | write (sc : StorageClass) (a : Nat)
+  | atomic (sc : StorageClass) (a : Nat) (scope : Option Scope) (sem : MemorySemantics)
+  | arrive (r : Nat)
+  | release (r : Nat) (orders : Bool)
+  deriving Repr, DecidableEq
+
+/-- An event: which invocation did it, what happened, and (for accesses) the
+value involved - the value written by a store, the value a load reads, the
+pre-operation value an atomic reads. -/
+structure Ev (n : Nat) where
+  inv : Fin n
+  kind : EvKind
+  val : Option Int := none
+  deriving Repr, DecidableEq
+
+/-- The memory location of an access event, if it is one. -/
+def EvKind.loc : EvKind → Option (StorageClass × Nat)
+  | .read sc a => some (sc, a)
+  | .write sc a => some (sc, a)
+  | .atomic sc a _ _ => some (sc, a)
+  | .arrive _ => none
+  | .release _ _ => none
+
+/-- Is this access a write (a plain store or an atomic)? -/
+def EvKind.isWrite : EvKind → Bool
+  | .write _ _ => true
+  | .atomic _ _ _ _ => true
+  | _ => false
+
+/-- Is this access a read (a load or an atomic)? -/
+def EvKind.isRead : EvKind → Bool
+  | .read _ _ => true
+  | .atomic _ _ _ _ => true
+  | _ => false
+
+/-- Is this access atomic? -/
+def EvKind.isAtomic : EvKind → Bool
+  | .atomic _ _ _ _ => true
+  | _ => false
+
+/-- Two accesses are at the same location. -/
+def SameLoc {n : Nat} (e1 e2 : Ev n) : Prop :=
+  ∃ (sc : StorageClass) (a : Nat), e1.kind.loc = some (sc, a) ∧ e2.kind.loc = some (sc, a)
+
+/-- Does an atomic event order memory at workgroup level? Its scope must be at
+least workgroup-wide and its semantics must carry an acquire or release side. -/
+def AtomicOrders (k : EvKind) : Bool :=
+  match k with
+  | .atomic _ _ scope sem =>
+    (match scope with
+     | some s => s.atLeastWorkgroup
+     | none => false) &&
+      (MemorySemantics.hasAcquire sem || MemorySemantics.hasRelease sem)
+  | _ => false
+
+/-- An invocation-scoped atomic does not order workgroup memory. -/
+theorem atomic_invocation_scope_not_orders {sc : StorageClass} {a : Nat}
+    {sem : MemorySemantics} :
+    AtomicOrders (.atomic sc a (some Scope.invocation) sem) = false := by
+  simp [AtomicOrders, Scope.atLeastWorkgroup]
+
+/-- The integer value of a concrete value, if it is one. -/
+def Val.intVal? : Val → Option Int
+  | .int z _ => some z
+  | _ => none
+
+/-- The accesses performed by one instruction in a configuration, with the value
+involved: a load reads (the value in memory), a store writes (the stored value),
+an atomic does both (recorded as one atomic event with its scope and semantics,
+valued by the pre-operation value it reads). Instructions that access no memory
+produce no events. -/
+def accessKinds (op : Op) (c : Config) : List (EvKind × Option Int) :=
+  match op with
+  | .load _ _ p =>
+    match c.vals p with
+    | some (.ptr sc a) => [(.read sc a, (c.mem sc a).bind Val.intVal?)]
+    | _ => []
+  | .store p v =>
+    match c.vals p with
+    | some (.ptr sc a) => [(.write sc a, (c.vals v).bind Val.intVal?)]
+    | _ => []
+  | .atom _ _ _ p scope sem _ _ =>
+    match c.vals p with
+    | some (.ptr sc a) =>
+      [(.atomic sc a (c.scopeOf scope) ((c.semOf sem).getD 0), (c.mem sc a).bind Val.intVal?)]
+    | _ => []
+  | _ => []
+
+/-- A workgroup execution with an event log. -/
+structure VConfig (n : Nat) where
+  wg : WgConfig n
+  log : List (Ev n) := []
+
+/-- The result of one instrumented step. -/
+inductive VOutcome (n : Nat) where
+  | next (v : VConfig n)
+  | wrong (why : String)
+  | block
+
+/-- The events of one workgroup step, from the pre-state `w` and successor
+`w'`: an arrival at the current round, the release events when the round
+completed (each with whether that waiting invocation's barrier orders
+workgroup memory), or the memory accesses of an ordinary instruction. -/
+def stepEvents {n : Nat} (m : Module) (i : Fin n) (w : WgConfig n) (w' : WgConfig n) :
+    List (Ev n) :=
+  let inv := w.invs i
+  match m[inv.pc]? with
+  | none => []
+  | some op =>
+    if isBlockingBarrier inv op then
+      match w.wait i with
+      | some _ => []
+      | none =>
+        [⟨i, .arrive w.round, none⟩] ++
+          (if w'.round = w.round + 1 then
+            (List.finRange n).filterMap fun j =>
+              match w.wait j, m[(w.invs j).pc]? with
+              | some r, some op' =>
+                if r = w.round then
+                  some ⟨j, .release w.round (barrierOrdersWorkgroup (w.invs j) op'), none⟩
+                else none
+              | _, _ => none
+          else [])
+    else
+      (accessKinds op (inv.toConfig w.mem)).map fun kv => ⟨i, kv.1, kv.2⟩
+
+/-- One instrumented step: `wstep` for the state, plus the events it appends to
+the log. -/
+def vstep {n : Nat} (m : Module) (i : Fin n) (v : VConfig n) : VOutcome n :=
+  match wstep m i v.wg with
+  | .next w' => .next { wg := w', log := v.log ++ stepEvents m i v.wg w' }
+  | .wrong why => .wrong why
+  | .block => .block
+
+/-- Run a schedule, accumulating the event log. -/
+def vrun {n : Nat} (m : Module) : List (Fin n) → VConfig n → VConfig n
+  | [], v => v
+  | i :: is, v =>
+    match vstep m i v with
+    | .next v' => vrun m is v'
+    | _ => v
+
+/-- The instrumentation does not change the workgroup state. -/
+theorem vstep_wg {n : Nat} {m : Module} {i : Fin n} {v v' : VConfig n}
+    (h : vstep m i v = .next v') : wstep m i v.wg = .next v'.wg := by
+  unfold vstep at h
+  split at h
+  · rename_i w' hw
+    simp only [VOutcome.next.injEq] at h
+    rw [← h]
+    exact hw
+  · cases h
+  · cases h
+
+/-! ### Happens-before and races -/
+
+/-- `e1` occurs before `e2` in the log (at earlier positions). -/
+def Ev.before {n : Nat} (log : List (Ev n)) (e1 e2 : Ev n) : Prop :=
+  ∃ i j : Fin log.length, i < j ∧ log.get i = e1 ∧ log.get j = e2
+
+/-- Program order: same invocation, earlier in the log. -/
+def ProgramOrder {n : Nat} (log : List (Ev n)) (e1 e2 : Ev n) : Prop :=
+  e1.inv = e2.inv ∧ Ev.before log e1 e2
+
+/-- Barrier order at a fixed round: from before an arrival at round `r` to
+after a release of round `r` that orders workgroup memory. -/
+def BarrierBeforeAt {n : Nat} (log : List (Ev n)) (r : Nat) (e1 e2 : Ev n) : Prop :=
+  (∃ j : Fin n, Ev.before log e1 ⟨j, .arrive r, none⟩) ∧
+    (∃ j' : Fin n, Ev.before log ⟨j', .release r true, none⟩ e2)
+
+instance {n : Nat} (log : List (Ev n)) (e1 e2 : Ev n) : Decidable (Ev.before log e1 e2) := by
+  unfold Ev.before
+  infer_instance
+
+instance {n : Nat} (log : List (Ev n)) (r : Nat) (e1 e2 : Ev n) :
+    Decidable (BarrierBeforeAt log r e1 e2) := by
+  unfold BarrierBeforeAt
+  infer_instance
+
+/-- Barrier order: barrier order at some round. -/
+def BarrierBefore {n : Nat} (log : List (Ev n)) (e1 e2 : Ev n) : Prop :=
+  ∃ r : Nat, BarrierBeforeAt log r e1 e2
+
+/-- An event makes prior writes available (Vulkan availability): a release-side
+atomic at workgroup scope or wider, carrying the `MakeAvailable` bit. -/
+def Ev.makesAvailable {n : Nat} (e : Ev n) : Bool :=
+  match e.kind with
+  | .atomic _ _ scope sem =>
+    (match scope with
+     | some s => s.atLeastWorkgroup
+     | none => false) &&
+      MemorySemantics.hasRelease sem &&
+      MemorySemantics.has sem MemorySemantics.makeAvailable
+  | _ => false
+
+/-- An event makes available writes visible (Vulkan visibility): an
+acquire-side atomic at workgroup scope or wider, carrying the `MakeVisible`
+bit. -/
+def Ev.makesVisible {n : Nat} (e : Ev n) : Bool :=
+  match e.kind with
+  | .atomic _ _ scope sem =>
+    (match scope with
+     | some s => s.atLeastWorkgroup
+     | none => false) &&
+      MemorySemantics.hasAcquire sem &&
+      MemorySemantics.has sem MemorySemantics.makeVisible
+  | _ => false
+
+/-- Availability implies an ordering atomic: `AtomicOrders` holds for every
+event that makes writes available. -/
+theorem makesAvailable_orders {n : Nat} {e : Ev n} (h : e.makesAvailable = true) :
+    AtomicOrders e.kind = true := by
+  obtain ⟨inv, kind⟩ := e
+  cases kind with
+  | atomic sc a scope sem =>
+    simp only [Ev.makesAvailable] at h
+    rw [Bool.and_eq_true, Bool.and_eq_true] at h
+    obtain ⟨⟨hs, hrel⟩, _⟩ := h
+    simp [AtomicOrders, hs, hrel]
+  | read sc a => simp [Ev.makesAvailable] at h
+  | write sc a => simp [Ev.makesAvailable] at h
+  | arrive r => simp [Ev.makesAvailable] at h
+  | release r orders => simp [Ev.makesAvailable] at h
+
+/-- Atomic synchronizes-with: a release that makes writes available, an
+acquire that makes them visible, the same location, and the release earlier in
+the log. (Vulkan defines it through the value read; the log does not record
+values, so schedule order is the stand-in here.) -/
+def SyncWith {n : Nat} (log : List (Ev n)) (e1 e2 : Ev n) : Prop :=
+  e1.makesAvailable = true ∧ e2.makesVisible = true ∧
+    (∃ (sc : StorageClass) (a : Nat), e1.kind.loc = some (sc, a) ∧ e2.kind.loc = some (sc, a)) ∧
+    Ev.before log e1 e2
+
+theorem SyncWith.before {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : SyncWith log e1 e2) : Ev.before log e1 e2 := h.2.2.2
+
+theorem SyncWith.makesAvailable {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : SyncWith log e1 e2) : e1.makesAvailable = true := h.1
+
+theorem SyncWith.makesVisible {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : SyncWith log e1 e2) : e2.makesVisible = true := h.2.1
+
+theorem SyncWith.same_loc {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : SyncWith log e1 e2) : SameLoc e1 e2 := by
+  rcases h.2.2.1 with ⟨sc, a, h1, h2⟩
+  exact ⟨sc, a, h1, h2⟩
+
+/-- A read reads from an earlier write to the same location, and no write to
+that location comes between them: reads-from consistent with the modification
+order, without recording values. -/
+def ReadsFrom {n : Nat} (log : List (Ev n)) (e1 e2 : Ev n) : Prop :=
+  e1.kind.isWrite = true ∧ e2.kind.isRead = true ∧ SameLoc e1 e2 ∧
+    e2.val = e1.val ∧
+    Ev.before log e1 e2 ∧
+      ∀ e3 : Ev n, e3.kind.isWrite = true → SameLoc e3 e2 →
+        Ev.before log e1 e3 → ¬ Ev.before log e3 e2
+
+theorem ReadsFrom.src_mem {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : ReadsFrom log w r) : w ∈ log := by
+  obtain ⟨_, _, _, _, ⟨i, _, _, hi, _⟩, _⟩ := h
+  exact hi ▸ List.get_mem log i
+
+theorem ReadsFrom.read_mem {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : ReadsFrom log w r) : r ∈ log := by
+  obtain ⟨_, _, _, _, ⟨_, j, _, _, hj⟩, _⟩ := h
+  exact hj ▸ List.get_mem log j
+
+theorem ReadsFrom.src_before_read {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : ReadsFrom log w r) : Ev.before log w r := h.2.2.2.2.1
+
+/-- The read observes the source's value. -/
+theorem ReadsFrom.val_eq {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : ReadsFrom log w r) : r.val = w.val := h.2.2.2.1
+
+theorem ReadsFrom.src_is_write {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : ReadsFrom log w r) : w.kind.isWrite = true := h.1
+
+theorem ReadsFrom.read_is_read {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : ReadsFrom log w r) : r.kind.isRead = true := h.2.1
+
+/-- The modification-order condition of a reads-from pair: no write lies between
+the source and the read. -/
+theorem ReadsFrom.no_write_between {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : ReadsFrom log e1 e2) :
+    ∀ e3 : Ev n, e3.kind.isWrite = true → SameLoc e3 e2 →
+      Ev.before log e1 e3 → ¬ Ev.before log e3 e2 :=
+  h.2.2.2.2.2
+
+/-- Happens-before: the reflexive-transitive closure of program order, barrier
+order, atomic synchronizes-with, and reads-from. -/
+def hb {n : Nat} (log : List (Ev n)) : Ev n → Ev n → Prop :=
+  Relation.ReflTransGen fun e1 e2 =>
+    ProgramOrder log e1 e2 ∨ BarrierBefore log e1 e2 ∨ SyncWith log e1 e2 ∨ ReadsFrom log e1 e2
+
+theorem hb_refl {n : Nat} (log : List (Ev n)) (e : Ev n) : hb log e e :=
+  Relation.ReflTransGen.refl
+
+theorem hb_trans {n : Nat} {log : List (Ev n)} {e1 e2 e3 : Ev n}
+    (h12 : hb log e1 e2) (h23 : hb log e2 e3) : hb log e1 e3 :=
+  Relation.ReflTransGen.trans h12 h23
+
+theorem hb_of_programOrder {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : ProgramOrder log e1 e2) : hb log e1 e2 :=
+  Relation.ReflTransGen.single (Or.inl h)
+
+theorem hb_of_barrier {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : BarrierBefore log e1 e2) : hb log e1 e2 :=
+  Relation.ReflTransGen.single (Or.inr (Or.inl h))
+
+/-- Synchronizes-with edges are part of happens-before. -/
+theorem hb_of_sync {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : SyncWith log e1 e2) : hb log e1 e2 :=
+  Relation.ReflTransGen.single (Or.inr (Or.inr (Or.inl h)))
+
+/-- Reads-from edges are part of happens-before. -/
+theorem hb_of_readsFrom {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    (h : ReadsFrom log e1 e2) : hb log e1 e2 :=
+  Relation.ReflTransGen.single (Or.inr (Or.inr (Or.inr h)))
+
+/-- A memory-ordering consequence for the semantics: a write before an
+arrival at round `r`, and a read after a workgroup-ordering release of round
+`r`, are happens-before related. -/
+theorem hb_of_arrive_release {n : Nat} {log : List (Ev n)} {e1 e2 : Ev n}
+    {r : Nat} {j j' : Fin n}
+    (h1 : Ev.before log e1 ⟨j, .arrive r, none⟩)
+    (h2 : Ev.before log ⟨j', .release r true, none⟩ e2) :
+    hb log e1 e2 :=
+  hb_of_barrier ⟨r, ⟨j, h1⟩, ⟨j', h2⟩⟩
+
+/-- Two accesses conflict if they are from different invocations, touch the same
+location, at least one of them writes, and they are not both atomic: two atomic
+accesses are coordinated by the memory model rather than being a data race
+(Vulkan/C++ model). -/
+def Conflict {n : Nat} (e1 e2 : Ev n) : Prop :=
+  e1.inv ≠ e2.inv ∧
+    ¬ (e1.kind.isAtomic = true ∧ e2.kind.isAtomic = true) ∧
+    ∃ (sc : StorageClass) (a : Nat),
+      e1.kind.loc = some (sc, a) ∧ e2.kind.loc = some (sc, a) ∧
+        (e1.kind.isWrite = true ∨ e2.kind.isWrite = true)
+
+/-- A race: conflicting accesses not ordered by happens-before in either
+direction. -/
+def Race {n : Nat} (log : List (Ev n)) : Prop :=
+  ∃ e1 e2 : Ev n, Conflict e1 e2 ∧ ¬ hb log e1 e2 ∧ ¬ hb log e2 e1
+
+/-- Data-race freedom: no race. -/
+def RaceFree {n : Nat} (log : List (Ev n)) : Prop := ¬ Race log
+
+/-- **First DRF-style lemma.** If every conflicting pair is separated by a
+barrier round (one direction or the other), the log is race-free. This links
+data-race freedom to the workgroup barrier semantics: barrier order is part of
+happens-before, so a barrier-separated pair cannot form a race. -/
+theorem raceFree_of_barrier_separated {n : Nat} {log : List (Ev n)}
+    (h : ∀ e1 e2 : Ev n, Conflict e1 e2 →
+      BarrierBefore log e1 e2 ∨ BarrierBefore log e2 e1) :
+    RaceFree log := by
+  rintro ⟨e1, e2, hc, h1, h2⟩
+  rcases h e1 e2 hc with hb | hb
+  · exact h1 (hb_of_barrier hb)
+  · exact h2 (hb_of_barrier hb)
+
+/-- **DRF-style lemma with synchronizes-with.** If every conflicting pair is
+separated by a barrier round or by an atomic release/acquire pair (in one
+direction or the other), the log is race-free. -/
+theorem raceFree_of_barrier_or_sync_separated {n : Nat} {log : List (Ev n)}
+    (h : ∀ e1 e2 : Ev n, Conflict e1 e2 →
+      BarrierBefore log e1 e2 ∨ BarrierBefore log e2 e1 ∨
+        SyncWith log e1 e2 ∨ SyncWith log e2 e1) :
+    RaceFree log := by
+  rintro ⟨e1, e2, hc, h1, h2⟩
+  rcases h e1 e2 hc with hb | hb | hb | hb
+  · exact h1 (hb_of_barrier hb)
+  · exact h2 (hb_of_barrier hb)
+  · exact h1 (hb_of_sync hb)
+  · exact h2 (hb_of_sync hb)
+
+/-- **DRF-style lemma with reads-from.** If every conflicting pair is separated
+by a barrier round, an atomic release/acquire pair, or a reads-from edge (in one
+direction or the other), the log is race-free. -/
+theorem raceFree_of_separated {n : Nat} {log : List (Ev n)}
+    (h : ∀ e1 e2 : Ev n, Conflict e1 e2 →
+      BarrierBefore log e1 e2 ∨ BarrierBefore log e2 e1 ∨
+        SyncWith log e1 e2 ∨ SyncWith log e2 e1 ∨
+        ReadsFrom log e1 e2 ∨ ReadsFrom log e2 e1) :
+    RaceFree log := by
+  rintro ⟨e1, e2, hc, h1, h2⟩
+  rcases h e1 e2 hc with hb | hb | hb | hb | hb | hb
+  · exact h1 (hb_of_barrier hb)
+  · exact h2 (hb_of_barrier hb)
+  · exact h1 (hb_of_sync hb)
+  · exact h2 (hb_of_sync hb)
+  · exact h1 (hb_of_readsFrom hb)
+  · exact h2 (hb_of_readsFrom hb)
+
+/-! ### Atomic coherence and location order (Vulkan subset) -/
+
+/-- Same location is symmetric. -/
+theorem SameLoc.symm {n : Nat} {e1 e2 : Ev n} (h : SameLoc e1 e2) : SameLoc e2 e1 := by
+  obtain ⟨sc, a, h1, h2⟩ := h
+  exact ⟨sc, a, h2, h1⟩
+
+/-- Atomic coherence, the subset of the Vulkan memory-model axioms this
+mock-up can state without values: atomic accesses to one location are totally
+ordered in the log (location order), and happens-before is consistent with
+that order (a same-location hb pair is log-ordered). -/
+def AtomicCoherent {n : Nat} (log : List (Ev n)) : Prop :=
+  (∀ e1 e2 : Ev n, e1.kind.isAtomic = true → e2.kind.isAtomic = true → SameLoc e1 e2 →
+      e1 ≠ e2 → Ev.before log e1 e2 ∨ Ev.before log e2 e1) ∧
+    (∀ e1 e2 : Ev n, SameLoc e1 e2 → hb log e1 e2 → Ev.before log e1 e2 ∨ e1 = e2)
+
+/-- Location order: atomics at one location are log-ordered. -/
+theorem atomic_before_of_coherent {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    {e1 e2 : Ev n} (h1 : e1.kind.isAtomic = true) (h2 : e2.kind.isAtomic = true)
+    (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    Ev.before log e1 e2 ∨ Ev.before log e2 e1 :=
+  h.1 e1 e2 h1 h2 hloc hne
+
+/-- Coherence: a same-location happens-before pair is log-ordered. -/
+theorem before_of_hb_of_coherent {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    {e1 e2 : Ev n} (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) (hhb : hb log e1 e2) :
+    Ev.before log e1 e2 := by
+  rcases h.2 e1 e2 hloc hhb with hb | heq
+  · exact hb
+  · exact absurd heq hne
+
+/-- Log order is antisymmetric on a duplicate-free log. -/
+theorem Ev.before_asymm {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e1 e2 : Ev n} :
+    Ev.before log e1 e2 → ¬ Ev.before log e2 e1 := by
+  rintro ⟨i, j, hij, hi, hj⟩ ⟨i', j', hij', hi', hj'⟩
+  have hji : j = i' := by
+    have h : log.get j = log.get i' := by rw [hj, hi']
+    exact hnd.get_inj_iff.mp h
+  have hij2 : i = j' := by
+    have h : log.get i = log.get j' := by rw [hi, hj']
+    exact hnd.get_inj_iff.mp h
+  have h1 : (i : Nat) < (j : Nat) := hij
+  have h2 : (i' : Nat) < (j' : Nat) := hij'
+  have h3 : (j : Nat) = (i' : Nat) := congrArg Fin.val hji
+  have h4 : (i : Nat) = (j' : Nat) := congrArg Fin.val hij2
+  omega
+
+/-- A read cannot be ordered before the write it reads from. -/
+theorem ReadsFrom.not_before_source {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    {w r : Ev n} (hrf : ReadsFrom log w r) : ¬ Ev.before log r w :=
+  Ev.before_asymm hnd hrf.src_before_read
+
+/-- Atomic coherence rules out a happens-before cycle between two distinct
+atomics at one location. -/
+theorem coherent_atomic_hb_antisymm {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    (hnd : log.Nodup) {e1 e2 : Ev n}
+    (h1 : e1.kind.isAtomic = true) (h2 : e2.kind.isAtomic = true)
+    (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    ¬ (hb log e1 e2 ∧ hb log e2 e1) := by
+  rintro ⟨hab, hba⟩
+  have hb1 := before_of_hb_of_coherent h hloc hne hab
+  have hb2 := before_of_hb_of_coherent h (SameLoc.symm hloc) (Ne.symm hne) hba
+  exact Ev.before_asymm hnd hb1 hb2
+
+/-- Coherence consequence for reads-from: a read cannot happen-before the write
+it reads from (the modification order puts the source before the read, and
+happens-before is consistent with it). -/
+theorem rf_not_hb_back {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    (hnd : log.Nodup) {e1 e2 : Ev n} (hrf : ReadsFrom log e1 e2) :
+    ¬ hb log e2 e1 := by
+  have hbefore : Ev.before log e1 e2 := hrf.2.2.2.2.1
+  have hne : e2 ≠ e1 := by
+    rintro rfl
+    exact Ev.before_asymm hnd hbefore hbefore
+  intro hback
+  have hloc : SameLoc e2 e1 := SameLoc.symm hrf.2.2.1
+  exact Ev.before_asymm hnd hbefore (before_of_hb_of_coherent h hloc hne hback)
+
+/-- Same location is transitive. -/
+theorem SameLoc.trans {n : Nat} {e1 e2 e3 : Ev n} (h12 : SameLoc e1 e2)
+    (h23 : SameLoc e2 e3) : SameLoc e1 e3 := by
+  obtain ⟨sc, a, h1, h2⟩ := h12
+  obtain ⟨sc', a', h2', h3⟩ := h23
+  rw [h2] at h2'
+  cases h2'
+  exact ⟨sc, a, h1, h3⟩
+
+/-- Write-write coherence: two distinct writes at one location that are ordered
+by happens-before are ordered by the modification order. -/
+theorem ww_coherence {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    {w1 w2 : Ev n} (hloc : SameLoc w1 w2) (hne : w1 ≠ w2) (hhb : hb log w1 w2) :
+    Ev.before log w1 w2 :=
+  before_of_hb_of_coherent h hloc hne hhb
+
+/-- Reads-from against the modification order: a write at the read's location
+that happens-after the source cannot come before the read (the read must not
+skip it). -/
+theorem rf_mo {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    {w r w2 : Ev n} (hrf : ReadsFrom log w r) (hw2 : w2.kind.isWrite = true)
+    (hloc : SameLoc w2 r) (hne : w ≠ w2) (hhb : hb log w w2) :
+    ¬ Ev.before log w2 r := by
+  have hloc' : SameLoc w w2 := SameLoc.trans hrf.2.2.1 (SameLoc.symm hloc)
+  exact ReadsFrom.no_write_between hrf w2 hw2 hloc (ww_coherence h hloc' hne hhb)
+
+/-- No event occurs before itself in a duplicate-free log. -/
+theorem Ev.before_irrefl {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e : Ev n} :
+    ¬ Ev.before log e e := by
+  intro ⟨i, j, hij, hi, hj⟩
+  exact Nat.ne_of_lt hij ((List.Nodup.getElem_inj_iff hnd).1 (hi.trans hj.symm))
+
+theorem ReadsFrom.irrefl {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e : Ev n} :
+    ¬ ReadsFrom log e e := fun h => Ev.before_irrefl hnd h.src_before_read
+
+theorem SyncWith.irrefl {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e : Ev n} :
+    ¬ SyncWith log e e := fun h => Ev.before_irrefl hnd h.before
+
+/-- Log order is transitive (duplicate-free log). -/
+theorem Ev.before_trans {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e1 e2 e3 : Ev n}
+    (h12 : Ev.before log e1 e2) (h23 : Ev.before log e2 e3) : Ev.before log e1 e3 := by
+  obtain ⟨i, j, hij, hi, hj⟩ := h12
+  obtain ⟨j', k, hjk, hj', hk⟩ := h23
+  have hjj : j = j' := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hj.trans hj'.symm))
+  subst hjj
+  exact ⟨i, k, Nat.lt_trans hij hjk, hi, hk⟩
+
+theorem Ev.before_ne {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e1 e2 : Ev n}
+    (h : Ev.before log e1 e2) : e1 ≠ e2 := by
+  intro heq; subst heq; exact Ev.before_irrefl hnd h
+
+/-- Log order is total on distinct events of a duplicate-free log: the
+modification order a memory model assumes. -/
+theorem Ev.before_total {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) {e1 e2 : Ev n}
+    (h1 : e1 ∈ log) (h2 : e2 ∈ log) (hne : e1 ≠ e2) :
+    Ev.before log e1 e2 ∨ Ev.before log e2 e1 := by
+  obtain ⟨i, hi⟩ := List.get_of_mem h1
+  obtain ⟨j, hj⟩ := List.get_of_mem h2
+  have hij : i ≠ j := fun he => hne (by rw [← hi, ← hj, he])
+  rcases lt_or_gt_of_ne hij with hlt | hlt
+  · exact Or.inl ⟨i, j, hlt, hi, hj⟩
+  · exact Or.inr ⟨j, i, hlt, hj, hi⟩
+
+/-- Modification order as a strict total order on a duplicate-free log. -/
+theorem Ev.mo_strict_total {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) :
+    (∀ e : Ev n, ¬ Ev.before log e e) ∧
+    (∀ a b c : Ev n, Ev.before log a b → Ev.before log b c → Ev.before log a c) ∧
+    (∀ e1 e2 : Ev n, e1 ∈ log → e2 ∈ log → e1 ≠ e2 → Ev.before log e1 e2 ∨ Ev.before log e2 e1) :=
+  ⟨fun _ => Ev.before_irrefl hnd, fun _ _ _ h1 h2 => Ev.before_trans hnd h1 h2,
+   fun _ _ h1 h2 hne => Ev.before_total hnd h1 h2 hne⟩
+
+/-- Happens-before (log order) is a strict partial order on a duplicate-free log. -/
+theorem Ev.hb_strict_partial {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) :
+    (∀ e : Ev n, ¬ Ev.before log e e) ∧
+    (∀ a b c : Ev n, Ev.before log a b → Ev.before log b c → Ev.before log a c) :=
+  ⟨fun _ => Ev.before_irrefl hnd, fun _ _ _ h1 h2 => Ev.before_trans hnd h1 h2⟩
+
+/-- No happens-before cycle of length 2. -/
+theorem Ev.before_acyclic2 {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    {a b : Ev n} (hab : Ev.before log a b) (hba : Ev.before log b a) : False :=
+  Ev.before_irrefl hnd (Ev.before_trans hnd hab hba)
+
+
+/-- Read coherence (read-to-write): a write that happens-after a read is after the
+read's source in modification order (duplicate-free log). -/
+theorem rw_coherence {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (h : AtomicCoherent log)
+    {w r w2 : Ev n} (hrf : ReadsFrom log w r) (hloc : SameLoc r w2) (hne : r ≠ w2)
+    (hhb : hb log r w2) : Ev.before log w w2 := by
+  obtain ⟨i, j, hij, hi, hj⟩ := hrf.2.2.2.2.1
+  obtain ⟨j', k, hjk, hj', hk⟩ := before_of_hb_of_coherent h hloc hne hhb
+  have hjj : j = j' := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hj.trans hj'.symm))
+  subst hjj
+  exact ⟨i, k, Nat.lt_trans hij hjk, hi, hk⟩
+
+/-- From-read (fr): `r` reads from `w`, and `w2` is a different same-location write mo-after `w`. -/
+def FromRead (n : Nat) (log : List (Ev n)) (r w2 : Ev n) : Prop :=
+  ∃ w, ReadsFrom log w r ∧ w2.kind.isWrite = true ∧ SameLoc w2 r ∧ w2 ≠ r ∧ w ≠ w2 ∧ Ev.before log w w2
+
+theorem FromRead.mo_after_source {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : ∃ w, ReadsFrom log w r ∧ Ev.before log w w2 := by
+  rcases hfr with ⟨w, hrf, _, _, _, _, hmo⟩
+  exact ⟨w, hrf, hmo⟩
+
+theorem FromRead.write {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : w2.kind.isWrite = true := by
+  rcases hfr with ⟨_, _, hw2, _, _, _, _⟩; exact hw2
+
+theorem FromRead.same_loc {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : SameLoc w2 r := by
+  rcases hfr with ⟨_, _, _, hloc, _, _, _⟩; exact hloc
+
+theorem FromRead.ne_read {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : w2 ≠ r := by
+  rcases hfr with ⟨_, _, _, _, hne, _, _⟩; exact hne
+
+theorem FromRead.ne_source {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : ∃ w, ReadsFrom log w r ∧ w ≠ w2 := by
+  rcases hfr with ⟨w, hrf, _, _, _, hne, _⟩
+  exact ⟨w, hrf, hne⟩
+
+theorem FromRead.src_before_read {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : ∃ w, ReadsFrom log w r ∧ Ev.before log w r := by
+  rcases hfr with ⟨w, hrf, _, _, _, _, _⟩
+  exact ⟨w, hrf, hrf.src_before_read⟩
+
+theorem FromRead.read_mem {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : r ∈ log := by
+  rcases hfr with ⟨w, hrf, _, _, _, _, _⟩; exact hrf.read_mem
+
+theorem FromRead.source_mem {n : Nat} {log : List (Ev n)} {r w2 : Ev n}
+    (hfr : FromRead n log r w2) : ∃ w, ReadsFrom log w r ∧ w ∈ log := by
+  rcases hfr with ⟨w, hrf, _, _, _, _, _⟩; exact ⟨w, hrf, hrf.src_mem⟩
+
+/-- From-read coherence: a write that happens-before a read is mo-before the read's
+source, otherwise it would intervene between source and read. -/
+theorem fr_coherence_hb {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w r w2 : Ev n} (hrf : ReadsFrom log w r) (hw2 : w2.kind.isWrite = true)
+    (hloc : SameLoc w2 r) (hne : w2 ≠ w) (hne2 : w2 ≠ r) (hhb : hb log w2 r) :
+    Ev.before log w2 w := by
+  have h2r : Ev.before log w2 r := before_of_hb_of_coherent hcoh hloc hne2 hhb
+  obtain ⟨iw2, ir, hi2r, hiw2, hir⟩ := h2r
+  obtain ⟨iw, ir', hwr, hiw, hir'⟩ := hrf.2.2.2.2.1
+  have hirr : ir = ir' := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hir.trans hir'.symm))
+  subst hirr
+  have hmem2 : w2 ∈ log := hiw2 ▸ List.get_mem log iw2
+  have hmemw : w ∈ log := hiw ▸ List.get_mem log iw
+  rcases Ev.before_total hnd hmem2 hmemw hne with h2w | hw2
+  · exact h2w
+  · obtain ⟨iw1, iw2p, hww2, hiw1, hiw2p⟩ := hw2
+    have hiw1eq : iw1 = iw := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hiw1.trans hiw.symm))
+    have hiw2eq : iw2p = iw2 := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hiw2p.trans hiw2.symm))
+    rw [hiw1eq] at hww2 hiw1
+    rw [hiw2eq] at hww2 hiw2p
+    exact False.elim ((ReadsFrom.no_write_between hrf w2 hw2 hloc ⟨iw, iw2, hww2, hiw, hiw2⟩) ⟨iw2, ir, hi2r, hiw2, hir⟩)
+
+/-- Read-read coherence (CoRR): if two reads in hb order read from different
+writes to the same location, the first read's source is mo-before the second's. -/
+theorem rr_coherence {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w1 r1 w2 r2 : Ev n}
+    (hrf1 : ReadsFrom log w1 r1) (hrf2 : ReadsFrom log w2 r2)
+    (hloc : SameLoc r1 r2) (hne : w1 ≠ w2) (hne12 : r1 ≠ r2)
+    (hhb : hb log r1 r2) : Ev.before log w1 w2 := by
+  have h12 : Ev.before log r1 r2 := before_of_hb_of_coherent hcoh hloc hne12 hhb
+  obtain ⟨ir1, ir2, hir12, hir1, hir2⟩ := h12
+  obtain ⟨iw1, ir1', hw1r1, hiw1, hir1'⟩ := hrf1.2.2.2.2.1
+  obtain ⟨iw2, ir2', hw2r2, hiw2, hir2'⟩ := hrf2.2.2.2.2.1
+  have hir1eq : ir1' = ir1 := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hir1'.trans hir1.symm))
+  have hir2eq : ir2' = ir2 := Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 (hir2'.trans hir2.symm))
+  rw [hir1eq] at hw1r1 hir1'
+  rw [hir2eq] at hw2r2 hir2'
+  have hmem1 : w1 ∈ log := hiw1 ▸ List.get_mem log iw1
+  have hmem2 : w2 ∈ log := hiw2 ▸ List.get_mem log iw2
+  rcases Ev.before_total hnd hmem1 hmem2 hne with h12w | h21
+  · exact h12w
+  · -- w2 before w1, but w1 before r1 before r2 means w1 is between w2 and r2
+    have hw1r2 : Ev.before log w1 r2 := ⟨iw1, ir2, Nat.lt_trans hw1r1 hir12, hiw1, hir2⟩
+    exact False.elim ((ReadsFrom.no_write_between hrf2 w1 hrf1.1
+      (SameLoc.trans hrf1.2.2.1 hloc) h21) hw1r2)
+
+/-- No write may be happens-before-between a read's source and that read. -/
+theorem no_hb_write_between_rf {n : Nat} {log : List (Ev n)} (hcoh : AtomicCoherent log)
+    {w r w2 : Ev n} (hrf : ReadsFrom log w r) (hw2 : w2.kind.isWrite = true)
+    (hloc : SameLoc w2 r) (hne1 : w ≠ w2) (hne2 : w2 ≠ r)
+    (hww2 : hb log w w2) (hw2r : hb log w2 r) : False := by
+  have hloc1 : SameLoc w w2 := SameLoc.trans hrf.2.2.1 (SameLoc.symm hloc)
+  have hbw : Ev.before log w w2 := before_of_hb_of_coherent hcoh hloc1 hne1 hww2
+  have hbr : Ev.before log w2 r := before_of_hb_of_coherent hcoh hloc hne2 hw2r
+  exact (ReadsFrom.no_write_between hrf w2 hw2 hloc hbw) hbr
+
+/-- Modification order is total over distinct writes in a duplicate-free log
+(Vulkan memory-model property: mo is a strict total order per location). -/
+theorem mo_total_writes {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    {w1 w2 : Ev n} (_h1 : w1.kind.isWrite = true) (_h2 : w2.kind.isWrite = true)
+    (hm1 : w1 ∈ log) (hm2 : w2 ∈ log) (hne : w1 ≠ w2) :
+    Ev.before log w1 w2 ∨ Ev.before log w2 w1 :=
+  Ev.before_total hnd hm1 hm2 hne
+
+/-- SC-per-location coherence property (CoRW/CoWR/CoWW/CoRR). -/
+def SCPerLocation (n : Nat) (log : List (Ev n)) : Prop :=
+  (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w w2) ∧
+  (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w2 w) ∧
+  (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w1 w2) ∧
+  (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w1 w2)
+
+/-- SC-per-location coherence bundle (CoRW/CoWR/CoWW/CoRR) for a coherent duplicate-free log. -/
+theorem sc_per_location {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (hcoh : AtomicCoherent log) :
+    SCPerLocation n log := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro w r w2 hrf hloc hne hhb; exact rw_coherence hnd hcoh hrf hloc hne hhb
+  · intro w r w2 hrf hw2 hloc hne hne2 hhb; exact fr_coherence_hb hnd hcoh hrf hw2 hloc hne hne2 hhb
+  · intro w1 w2 hloc hne hhb; exact ww_coherence hcoh hloc hne hhb
+  · intro w1 r1 w2 r2 hrf1 hrf2 hloc hne hne12 hhb; exact rr_coherence hnd hcoh hrf1 hrf2 hloc hne hne12 hhb
+
+
+/-- Coherence makes happens-before antisymmetric on any two distinct accesses at
+one location (not only atomics). -/
+theorem hb_antisymm_sameLoc {n : Nat} {log : List (Ev n)} (h : AtomicCoherent log)
+    (hnd : log.Nodup) {e1 e2 : Ev n} (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    ¬ (hb log e1 e2 ∧ hb log e2 e1) := by
+  rintro ⟨hab, hba⟩
+  have hb1 := before_of_hb_of_coherent h hloc hne hab
+  have hb2 := before_of_hb_of_coherent h (SameLoc.symm hloc) (Ne.symm hne) hba
+  exact Ev.before_asymm hnd hb1 hb2
+
+/-! ### Concrete example: the store/barrier/load log of `Workgroup.lean` -/
+
+/-- The instrumented run of `exProg` under `exSchedule`. -/
+def exLog : List (Ev 2) := (vrun exProg exSchedule ⟨exW, []⟩).log
+
+/-- The store by invocation 0 is barrier-separated from the load by
+invocation 1 in the logged execution (round 0). -/
+theorem example_barrier_before :
+    BarrierBeforeAt exLog 0 ⟨0, .write .workgroup 8, some 42⟩ ⟨1, .read .workgroup 8, some 42⟩ := by
+  decide
+
+/-- Therefore the store happens-before the load: the logged execution's
+barrier establishes the ordering that makes the load see the stored value. -/
+theorem example_hb :
+    hb exLog ⟨0, .write .workgroup 8, some 42⟩ ⟨1, .read .workgroup 8, some 42⟩ :=
+  hb_of_barrier ⟨0, example_barrier_before⟩
+
+/-! ### Concrete atomic synchronization example -/
+
+/-- Two atomics on workgroup address 8: invocation 0 releases with
+`MakeAvailable`, invocation 1 acquires with `MakeVisible`. -/
+def exAtomicLog : List (Ev 2) :=
+  [⟨0, .atomic .workgroup 8 (some .workgroup) 0x2004, none⟩,
+   ⟨1, .atomic .workgroup 8 (some .workgroup) 0x4002, none⟩]
+
+/-- The release/acquire pair synchronizes: availability, visibility, same
+location, and the release earlier in the log. -/
+theorem example_sync :
+    SyncWith exAtomicLog ⟨0, .atomic .workgroup 8 (some .workgroup) 0x2004, none⟩
+      ⟨1, .atomic .workgroup 8 (some .workgroup) 0x4002, none⟩ := by
+  unfold SyncWith
+  refine ⟨rfl, rfl, ⟨.workgroup, 8, rfl, rfl⟩, ?_⟩
+  decide
+
+/-- Hence the release happens-before the acquire. -/
+theorem example_hb_sync :
+    hb exAtomicLog ⟨0, .atomic .workgroup 8 (some .workgroup) 0x2004, none⟩
+      ⟨1, .atomic .workgroup 8 (some .workgroup) 0x4002, none⟩ :=
+  hb_of_sync example_sync
+
+/-- No rf;hb;mo^-1 cycle (CoRW interaction): a read-from source cannot be
+mo-after a write that happens-after the read. -/
+theorem no_rf_hb_mo_cycle {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w r w2 : Ev n} (hrf : ReadsFrom log w r) (hloc : SameLoc r w2) (hne : r ≠ w2)
+    (hhb : hb log r w2) (hmo : Ev.before log w2 w) : False :=
+  Ev.before_asymm hnd (rw_coherence hnd hcoh hrf hloc hne hhb) hmo
+
+/-- No mo;hb;rf^-1 cycle (CoWR/FR interaction): a write that happens-before a
+read cannot be mo-after the read's source. -/
+theorem no_mo_hb_rf_cycle {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w r w2 : Ev n} (hrf : ReadsFrom log w r) (hw2 : w2.kind.isWrite = true)
+    (hloc : SameLoc w2 r) (hne : w2 ≠ w) (hne2 : w2 ≠ r)
+    (hhb : hb log w2 r) (hmo : Ev.before log w w2) : False :=
+  Ev.before_asymm hnd (fr_coherence_hb hnd hcoh hrf hw2 hloc hne hne2 hhb) hmo
+
+/-- No rf;hb;rf^-1;mo^-1 cycle (CoRR interaction): two reads in hb order cannot
+read from sources in the opposite mo order. -/
+theorem no_rf_hb_rf_mo_cycle {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w1 r1 w2 r2 : Ev n} (hrf1 : ReadsFrom log w1 r1) (hrf2 : ReadsFrom log w2 r2)
+    (hloc : SameLoc r1 r2) (hne : w1 ≠ w2) (hne12 : r1 ≠ r2)
+    (hhb : hb log r1 r2) (hmo : Ev.before log w2 w1) : False :=
+  Ev.before_asymm hnd (rr_coherence hnd hcoh hrf1 hrf2 hloc hne hne12 hhb) hmo
+
+/-- hb-ordered same-location writes cannot be in the opposite mo order. -/
+theorem no_ww_hb_mo_cycle {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w1 w2 : Ev n} (hloc : SameLoc w1 w2) (hne : w1 ≠ w2)
+    (hhb : hb log w1 w2) (hmo : Ev.before log w2 w1) : False :=
+  Ev.before_asymm hnd (ww_coherence hcoh hloc hne hhb) hmo
+
+/-- From-read contradicts a happens-before from the write to the read (CoWR / fr;hb no-cycle). -/
+theorem FromRead.not_hb {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (hcoh : AtomicCoherent log)
+    {r w2 : Ev n} (hfr : FromRead n log r w2) (hhb : hb log w2 r) : False := by
+  rcases hfr with ⟨w, hrf, hw2, hloc, hne2, hne, hmo⟩
+  have hmo' := fr_coherence_hb hnd hcoh hrf hw2 hloc hne.symm hne2 hhb
+  exact Ev.before_asymm hnd hmo' hmo
+
+/-- A write hb-before an rf source is mo-before that source (and thus before the read). -/
+theorem hb_write_before_source_before_read {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log)
+    {w2 w r : Ev n} (hrf : ReadsFrom log w r)
+    (hloc : SameLoc w2 w) (hne : w2 ≠ w) (hhb : hb log w2 w) : Ev.before log w2 r :=
+  Ev.before_trans hnd (ww_coherence hcoh hloc hne hhb) hrf.src_before_read
+
+/-- hb then mo composes to mo (CoWW transitivity). -/
+theorem hb_mo_trans {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (hcoh : AtomicCoherent log)
+    {w1 w2 w3 : Ev n} (hloc : SameLoc w1 w2) (hne : w1 ≠ w2)
+    (hhb : hb log w1 w2) (hmo : Ev.before log w2 w3) : Ev.before log w1 w3 :=
+  Ev.before_trans hnd (ww_coherence hcoh hloc hne hhb) hmo
+
+/-- mo then hb composes to mo (CoWW transitivity, other side). -/
+theorem mo_hb_trans {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (hcoh : AtomicCoherent log)
+    {w1 w2 w3 : Ev n} (hloc : SameLoc w2 w3) (hne : w2 ≠ w3)
+    (hmo : Ev.before log w1 w2) (hhb : hb log w2 w3) : Ev.before log w1 w3 :=
+  Ev.before_trans hnd hmo (ww_coherence hcoh hloc hne hhb)
+
+/-- The four coherence no-cycle interactions (CoWW/CoRW/CoWR/CoRR) as a bundle. -/
+theorem coherence_no_cycles {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    (hcoh : AtomicCoherent log) :
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w2 w1 → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w2 w → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w w2 → False) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w2 w1 → False) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro w1 w2 hloc hne hhb hmo; exact no_ww_hb_mo_cycle hnd hcoh hloc hne hhb hmo
+  · intro w r w2 hrf hloc hne hhb hmo; exact no_rf_hb_mo_cycle hnd hcoh hrf hloc hne hhb hmo
+  · intro w r w2 hrf hw2 hloc hne hne2 hhb hmo; exact no_mo_hb_rf_cycle hnd hcoh hrf hw2 hloc hne hne2 hhb hmo
+  · intro w1 r1 w2 r2 hrf1 hrf2 hloc hne hne12 hhb hmo; exact no_rf_hb_rf_mo_cycle hnd hcoh hrf1 hrf2 hloc hne hne12 hhb hmo
+
+/-- Reads-from is functional in its source for a duplicate-free log: two writes
+that both read-from the same read must be the same event. -/
+theorem ReadsFrom.unique_source {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    {w1 w2 r : Ev n} (hrf1 : ReadsFrom log w1 r) (hrf2 : ReadsFrom log w2 r) : w1 = w2 := by
+  by_contra hne
+  rcases Ev.before_total hnd hrf1.src_mem hrf2.src_mem hne with h12 | h21
+  · exact hrf1.2.2.2.2.2 w2 hrf2.1 hrf2.2.2.1 h12 hrf2.2.2.2.2.1
+  · exact hrf2.2.2.2.2.2 w1 hrf1.1 hrf1.2.2.1 h21 hrf1.2.2.2.2.1
+
+/-- Named Vulkan memory-model axiom subset: total mo over writes, unique rf source,
+and SC-per-location coherence. This is an explicit subset, not a complete Vulkan model. -/
+def VulkanAxiomSubset (n : Nat) (log : List (Ev n)) : Prop :=
+  (∀ {w1 w2 : Ev n}, w1.kind.isWrite = true → w2.kind.isWrite = true → w1 ∈ log → w2 ∈ log → w1 ≠ w2 →
+      Ev.before log w1 w2 ∨ Ev.before log w2 w1) ∧
+  (∀ {w1 w2 r : Ev n}, ReadsFrom log w1 r → ReadsFrom log w2 r → w1 = w2) ∧
+  SCPerLocation n log
+
+theorem VulkanAxiomSubset.mo_total {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) {w1 w2 : Ev n}
+    (hw1 : w1.kind.isWrite = true) (hw2 : w2.kind.isWrite = true)
+    (hm1 : w1 ∈ log) (hm2 : w2 ∈ log) (hne : w1 ≠ w2) :
+    Ev.before log w1 w2 ∨ Ev.before log w2 w1 :=
+  h.1 hw1 hw2 hm1 hm2 hne
+
+theorem VulkanAxiomSubset.rf_unique {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) {w1 w2 r : Ev n}
+    (h1 : ReadsFrom log w1 r) (h2 : ReadsFrom log w2 r) : w1 = w2 :=
+  h.2.1 h1 h2
+
+theorem VulkanAxiomSubset.sc_per_location {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) : SCPerLocation n log :=
+  h.2.2
+
+theorem VulkanAxiomSubset.corw {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) {w r w2 : Ev n}
+    (hrf : ReadsFrom log w r) (hloc : SameLoc r w2) (hne : r ≠ w2) (hhb : hb log r w2) :
+    Ev.before log w w2 :=
+  h.sc_per_location.1 hrf hloc hne hhb
+
+theorem VulkanAxiomSubset.cowr {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) {w r w2 : Ev n}
+    (hrf : ReadsFrom log w r) (hw2 : w2.kind.isWrite = true) (hloc : SameLoc w2 r)
+    (hne : w2 ≠ w) (hne2 : w2 ≠ r) (hhb : hb log w2 r) :
+    Ev.before log w2 w :=
+  h.sc_per_location.2.1 hrf hw2 hloc hne hne2 hhb
+
+theorem VulkanAxiomSubset.coww {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) {w1 w2 : Ev n}
+    (hloc : SameLoc w1 w2) (hne : w1 ≠ w2) (hhb : hb log w1 w2) :
+    Ev.before log w1 w2 :=
+  h.sc_per_location.2.2.1 hloc hne hhb
+
+theorem VulkanAxiomSubset.corr {n : Nat} {log : List (Ev n)}
+    (h : VulkanAxiomSubset n log) {w1 r1 w2 r2 : Ev n}
+    (hrf1 : ReadsFrom log w1 r1) (hrf2 : ReadsFrom log w2 r2) (hloc : SameLoc r1 r2)
+    (hne : w1 ≠ w2) (hne12 : r1 ≠ r2) (hhb : hb log r1 r2) :
+    Ev.before log w1 w2 :=
+  h.sc_per_location.2.2.2 hrf1 hrf2 hloc hne hne12 hhb
+
+theorem vulkan_axiom_subset_holds {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (hcoh : AtomicCoherent log) :
+    VulkanAxiomSubset n log := by
+  refine ⟨?_, ?_, sc_per_location hnd hcoh⟩
+  · intro w1 w2 hw1 hw2 hm1 hm2 hne; exact mo_total_writes hnd hw1 hw2 hm1 hm2 hne
+  · intro w1 w2 r h1 h2; exact ReadsFrom.unique_source hnd h1 h2
+
+/-- A consistent log: duplicate-free and atomically coherent. -/
+def Consistent (n : Nat) (log : List (Ev n)) : Prop :=
+  log.Nodup ∧ AtomicCoherent log
+
+theorem Consistent.vulkan_axiom_subset {n : Nat} {log : List (Ev n)} (h : Consistent n log) :
+    VulkanAxiomSubset n log :=
+  vulkan_axiom_subset_holds h.1 h.2
+
+theorem Consistent.sc_per_location {n : Nat} {log : List (Ev n)} (h : Consistent n log) :
+    SCPerLocation n log :=
+  PtxSem.Spirv.sc_per_location h.1 h.2
+
+theorem Consistent.no_hb_cycle_sameLoc {n : Nat} {log : List (Ev n)} (h : Consistent n log)
+    {e1 e2 : Ev n} (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    ¬ (hb log e1 e2 ∧ hb log e2 e1) :=
+  hb_antisymm_sameLoc h.2 h.1 hloc hne
+
+theorem Consistent.rf_not_hb_back {n : Nat} {log : List (Ev n)} (h : Consistent n log)
+    {e1 e2 : Ev n} (hrf : ReadsFrom log e1 e2) : ¬ hb log e2 e1 :=
+  PtxSem.Spirv.rf_not_hb_back h.2 h.1 hrf
+
+theorem Consistent.hb_mo_trans {n : Nat} {log : List (Ev n)} (h : Consistent n log)
+    {w1 w2 w3 : Ev n} (hloc : SameLoc w1 w2) (hne : w1 ≠ w2)
+    (hhb : hb log w1 w2) (hmo : Ev.before log w2 w3) : Ev.before log w1 w3 :=
+  PtxSem.Spirv.hb_mo_trans h.1 h.2 hloc hne hhb hmo
+
+theorem Consistent.mo_hb_trans {n : Nat} {log : List (Ev n)} (h : Consistent n log)
+    {w1 w2 w3 : Ev n} (hloc : SameLoc w2 w3) (hne : w2 ≠ w3)
+    (hmo : Ev.before log w1 w2) (hhb : hb log w2 w3) : Ev.before log w1 w3 :=
+  PtxSem.Spirv.mo_hb_trans h.1 h.2 hloc hne hmo hhb
+
+theorem Consistent.coherence_no_cycles {n : Nat} {log : List (Ev n)} (h : Consistent n log) :
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w2 w1 → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w2 w → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w w2 → False) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w2 w1 → False) :=
+  PtxSem.Spirv.coherence_no_cycles h.1 h.2
+
+/-- A compact Vulkan-consistency bundle: mo totality over writes, rf uniqueness,
+and SC-per-location coherence. (Still a subset of a full Vulkan memory model.) -/
+theorem vulkan_consistency_bundle {n : Nat} {log : List (Ev n)} (hnd : log.Nodup) (hcoh : AtomicCoherent log) :
+    (∀ {w1 w2 : Ev n}, w1.kind.isWrite = true → w2.kind.isWrite = true → w1 ∈ log → w2 ∈ log → w1 ≠ w2 →
+      Ev.before log w1 w2 ∨ Ev.before log w2 w1) ∧
+    (∀ {w1 w2 r : Ev n}, ReadsFrom log w1 r → ReadsFrom log w2 r → w1 = w2) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w w2) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w2 w) ∧
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w1 w2) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w1 w2) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro w1 w2 hw1 hw2 hm1 hm2 hne; exact mo_total_writes hnd hw1 hw2 hm1 hm2 hne
+  · intro w1 w2 r h1 h2; exact ReadsFrom.unique_source hnd h1 h2
+  · intro w r w2 hrf hloc hne hhb; exact rw_coherence hnd hcoh hrf hloc hne hhb
+  · intro w r w2 hrf hw2 hloc hne hne2 hhb; exact fr_coherence_hb hnd hcoh hrf hw2 hloc hne hne2 hhb
+  · intro w1 w2 hloc hne hhb; exact ww_coherence hcoh hloc hne hhb
+  · intro w1 r1 w2 r2 hrf1 hrf2 hloc hne hne12 hhb; exact rr_coherence hnd hcoh hrf1 hrf2 hloc hne hne12 hhb
+
+/-- The rf source is the mo-latest same-location write before the read. -/
+theorem ReadsFrom.mo_latest_before {n : Nat} {log : List (Ev n)} (hnd : log.Nodup)
+    {w r w' : Ev n} (hrf : ReadsFrom log w r) (hw' : w'.kind.isWrite = true)
+    (hloc : SameLoc w' r) (hbefore : Ev.before log w' r) :
+    w' = w ∨ Ev.before log w' w := by
+  by_cases heq : w' = w
+  · exact Or.inl heq
+  · right
+    have hmemw' : w' ∈ log := by
+      obtain ⟨i, _, _, hi, _⟩ := hbefore
+      exact hi ▸ List.get_mem log i
+    rcases Ev.before_total hnd hmemw' hrf.src_mem heq with hw'w | hww'
+    · exact hw'w
+    · exact (hrf.2.2.2.2.2 w' hw' hloc hww' hbefore).elim
+
+end PtxSem.Spirv
