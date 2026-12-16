@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='sidebar';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='tabs';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tensor Kernel Formal Verification — Survey and Assessment</title>
@@ -49,7 +49,7 @@ img{max-width:100%;height:auto}
 .reffig-img{max-width:340px;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 figure.fig{margin:1em 0}
 </style>
-<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}</style></head>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f));color:#fff}header h1,header.book h1{color:#fff}header .meta,header.book .meta{color:#eaf2ff}header a{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}header.book{max-width:none;margin-right:0}header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
@@ -274,7 +274,7 @@ and <b>coherence / exclusivity</b> (who may observe or mutate a cell while anoth
 Table 2.1 summarizes; the subsections detail each family.
 </p>
 
-<div class="tablewrap"><table style="min-width:1500px">
+<div class="tablewrap scrollmax freeze-first"><table style="min-width:1500px">
 <caption><b>Table 2.1.</b> ISA comparison table across architectures (the README-required table): instruction categories &mdash; data movement, compute/GEMM, synchronization, coherence/exclusivity &mdash; compared across the target ISA families. &ldquo;SIMT&rdquo; = single-instruction,
 multiple-thread; &ldquo;engine stream&rdquo; = independently sequenced data-path engines.</caption>
 <thead><tr>
@@ -550,7 +550,7 @@ FlashAttention&rsquo;s loss kernel (<span class="mono">-inf - (-inf) = NaN</span
 </p>
 
 <h3 id="3-5-trust-boundaries-compared">3.5 Trust boundaries compared</h3>
-<div class="tablewrap"><table>
+<div class="tablewrap scrollmax freeze-first"><table>
 <caption><b>Table 3.1.</b> What each system proves vs. what it trusts.</caption>
 <thead><tr><th>System</th><th>Subject of proof</th><th>Proved properties</th><th>Trusted (unmachine-checked)</th></tr></thead>
 <tbody>
@@ -662,7 +662,7 @@ a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
 <h2>Code samples: formal verification of tensor kernels</h2>
 
 <h2 id="summary">Summary</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap scrollmax freeze-first"><table>
 <thead><tr><th>#</th><th>Source</th><th>Language</th><th>What it shows</th></tr></thead>
 <tr><td>1</td><td>TensorLean paper, Listing (arXiv:2612.05654v1)</td><td>Lean 4</td><td>TensorLean kernel specification (operator library import + spec)</td></tr>
 <tr><td>2</td><td>TensorLean paper</td><td>Lean 4</td><td>Happens-before relation (inductive definition)</td></tr>
@@ -1084,7 +1084,7 @@ def attention_fwd(q_ptr, k_ptr, v_ptr, o_ptr, seqlen, d: tl.constexpr,
 <p class="small"><b>Semantic delta:</b> attention composes all three problems — GEMM accumulation order (QK<sup>⊤</sup>), online-softmax rescaling, and producer/consumer synchronization (the mbarrier predicates above). This is why SentryWard targets exactly this kernel class, and why the happens-before model (<a href="#s3math">§3.6</a>) is the load-bearing abstraction.</p>
 <h3 id="s39">3.9 Lean cheat sheet</h3>
 <p>A compact reference for readers meeting Lean 4 here for the first time; the six conceptual pillars below are summarized from the official <em>Functional Programming in Lean</em> book (see the <a href="#ov-lean">executive-summary &ldquo;Lean in a nutshell&rdquo; tab</a>).</p>
-<div class="tablewrap"><table style="min-width:1700px">
+<div class="tablewrap scrollmax freeze-first"><table style="min-width:1700px">
 <caption><b>Table 3.2.</b> Lean 4 cheat sheet: language basics, function syntax, and the tactics you will actually use.</caption>
 <thead><tr><th>Area</th><th>Form</th><th>Meaning / notes</th></tr></thead>
 <tbody>
@@ -1236,7 +1236,7 @@ regions are larger.
 
 
 <h2 id="table-1-bugs-and-potential-issues-found-using-formal-verification-methods">Table 4.1. Bugs and potential issues found using formal verification methods</h2>
-<div class="tscroll"><div class="tablewrap"><table>
+<div class="tscroll"><div class="tablewrap scrollmax freeze-first"><table>
 <thead><tr><th>ID</th><th>Bug / issue</th><th>Found by (tool/paper)</th><th>Where found (kernel/component)</th><th>Type</th><th>Severity (assessed)</th><th>Likelihood (assessed)</th><th>Status</th></tr></thead>
 <tbody>
 <tr><td style="white-space:nowrap">TL-001</td><td><code>flash_attn_varlen_func</code> with a paged KV cache whose page table has no column crashes with an illegal memory access (SM90) <a href="https://github.com/Dao-AILab/flash-attention/issues/3165">#3165</a></td><td>TensorLean (arXiv 2612.05654 §6.2; repo bug table)</td><td>FlashAttention — flash_attn_varlen_func (paged KV, SM90)</td><td>Memory access error</td><td style="color:var(--sev-high);font-weight:600;white-space:nowrap">High</td><td style="color:var(--sev-med);font-weight:600;white-space:nowrap">Medium</td><td>Reported upstream</td></tr>
@@ -1366,7 +1366,7 @@ regions are larger.
 </div>
 
 <h2 id="table-2-potential-issues-inherent-to-the-ptx-layer-abstraction">Table 4.2. Potential issues inherent to the PTX-layer abstraction</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap scrollmax freeze-first"><table>
 <thead><tr><th>Issue</th><th>Why it matters</th><th>Severity (assessed)</th><th>Likelihood (assessed)</th><th>Mitigation</th></tr></thead>
 <tbody>
 <tr><td><strong>Tensor-core accumulation order underspecified</strong></td><td>FP addition is non-associative; tensor-core MMA accumulation order depends on hardware and warp scheduling. Tools that treat FP as exact reals (TxVerify, SentryWard equivalence) cannot capture order-dependent round-off, and tolerance-based checks (allclose) can hide it.</td><td style="color:var(--sev-high);font-weight:600;white-space:nowrap">High</td><td style="color:var(--sev-med);font-weight:600;white-space:nowrap">Medium</td><td>TensorLean’s inductive round-off bound inference (§4.4) extends real-valued proofs to floating-point PTX; MojoProof models floats bit-for-bit; specify explicit tolerance contracts.</td></tr><tr><td><strong>Full weak-memory model unmodeled by some tools</strong></td><td>SentryWard: "Fences and the full PTX memory model are not modeled. The hardware model follows our reading of the PTX documentation, which does not specify every detail." TxVerify leaves relaxed lock-free reasoning out of scope. Weak hardware ordering can admit outcomes the model never considers (or assume more than the ISA guarantees).</td><td style="color:var(--sev-high);font-weight:600;white-space:nowrap">High</td><td style="color:var(--sev-med);font-weight:600;white-space:nowrap">Medium</td><td>TensorLean formalizes PTX semantics and proves happens-before soundness + weak-memory reduction (Thm 2) in Lean 4; conservative core readings with disclosed interpretations (TxVerify); race witnesses for failed checks (SentryWard).</td></tr><tr><td><strong>Asynchronous-engine completion (TMA / cp.async / commit groups)</strong></td><td>TMA loads complete on mbarriers, cp.async needs <code>fence.proxy.async</code>, <code>tcgen05.ld/st</code> need <code>wait::ld/st</code>, and <code>tcgen05.cp</code> needs a commit; missing waits produce latent races masked by current ptxas/hardware scheduling (e.g. TL-005, TL-008, TL-009, DG #528, TileLang <code>st.bulk</code> misses).</td><td style="color:var(--sev-high);font-weight:600;white-space:nowrap">High</td><td style="color:var(--sev-med);font-weight:600;white-space:nowrap">Medium</td><td>Model async engines as separate threads in the happens-before graph (TensorLean); LKV P1-1/P1-2 specs over tcgen05 and bulk async completion; SentryWard well-synchronization incl. TMA byte counts.</td></tr><tr><td><strong>Undefined behavior</strong></td><td>The PTX ISA leaves behavior undefined for constructs like <code>mbarrier_init</code> from every lane, integer division by zero, and signed overflow; UB can compile to anything, and some UB bugs are latent because ptxas/hardware scheduling currently masks them (paper: 9 of 66 bugs latent).</td><td style="color:var(--sev-high);font-weight:600;white-space:nowrap">High</td><td style="color:var(--sev-med);font-weight:600;white-space:nowrap">Medium</td><td>Treat PTX-ISA UB as verification failures (TensorLean category 7; LKV <code>undefined_behavior</code> verdicts); avoid relying on masking behavior; re-verify after toolchain changes.</td></tr><tr><td><strong>Scheduling / liveness assumptions</strong></td><td>Tools assume CTA-uniform guards and loop bounds (TensorLean’s "Uniform": 10 DeepGEMM instances unsupported due to dynamic mbarriers / atomic ticket queues), fixed problem sizes and launches (SentryWard), and case-file inputs only (LKV); guarantees are conditional on these assumptions and on warp-ahead readings for arrive-based protocols.</td><td style="color:var(--sev-med);font-weight:600;white-space:nowrap">Medium</td><td style="color:var(--sev-high);font-weight:600;white-space:nowrap">High</td><td>Disclose per-kernel assumptions (TxVerify <code>Assumptions.lean</code> + <code>reading_uses.py</code>); verify every compiled PTX instance; cross-check with dynamic testing (NaN-fill, unaligned shapes, all autotune configs per LKV taxonomy §5).</td></tr>
@@ -1507,7 +1507,7 @@ numerical semantics (rounding rules, accumulation order, tolerance); and <b>(R6)
 Table 6.1 scores each target on these steps; the subsections discuss the interesting cases.
 </p>
 
-<div class="tablewrap"><table>
+<div class="tablewrap scrollmax freeze-first"><table>
 <caption><b>Table 6.1.</b> Transfer scorecard. &#10003; = method transfers with modest re-instantiation;
 &#9679; = transfers with structural change; &#10007; = does not transfer as-is.</caption>
 <thead><tr><th>Target</th><th>R1 contract</th><th>R2 semantics</th><th>R3 concurrency model</th><th>R4 tensor spec</th><th>R5 numerics</th><th>Key obstacle</th></tr></thead>
@@ -1572,7 +1572,7 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
 </p>
 
 <h3 id="6-4-focus-areas-across-hardware">6.4 Focus areas across hardware</h3>
-<div class="tablewrap"><table>
+<div class="tablewrap scrollmax freeze-first"><table>
 <caption><b>Table 6.2.</b> The README&rsquo;s focus areas, mapped to where each is hardest and what the methods provide.</caption>
 <thead><tr><th>Focus area</th><th>Hardest targets</th><th>What the formal methods contribute</th><th>Residual risk after proof</th></tr></thead>
 <tbody>
@@ -1673,7 +1673,7 @@ provided statements are parameterized over SME&rsquo;s scalable VL.
 
 <h3 id="s7chal">7.4 Challenges of formally verifying each ISA, ranked by difficulty</h3>
 <p>The ranking below is an assessment made for this survey (1 = easiest to verify formally, 5 = hardest). It reflects the size of the semantic contract a verifier must capture, not the availability of tooling alone — note how the two rankings diverge for NVIDIA PTX, which has the largest hazard surface but the most mature tooling.</p>
-<div class="tablewrap"><table>
+<div class="tablewrap scrollmax freeze-first"><table>
 <caption><b>Table 7.1.</b> Challenges of formally verifying each ISA, with assessed difficulty ranking. &ldquo;Difficulty&rdquo; = how hard it is to formally verify tensor kernels on this ISA (1 = easiest, 5 = hardest; assessed).</caption>
 <thead><tr>
 <th>Rank</th><th>ISA / family</th><th>Key challenges of formal verification</th><th>Difficulty (assessed)</th><th>Why / mitigations</th>

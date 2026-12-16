@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='sidebar';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='tabs';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Hardware Deep-Dive 2026</title>
@@ -41,7 +41,7 @@ nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--acc
 footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);font-size:.85rem}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}
 </style>
-<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-layout="tabs"] #outline-nav{position:static;width:auto;height:auto;max-height:none;overflow-x:auto;overflow-y:hidden;display:flex;flex-wrap:nowrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px}html[data-layout="tabs"] #outline-nav h2{flex:0 0 auto;border-bottom:0;padding:6px 10px;white-space:nowrap;margin-bottom:0}html[data-layout="tabs"] #outline-nav ul{display:flex;flex-wrap:nowrap;overflow-x:auto}html[data-layout="tabs"] #outline-nav li{flex:0 0 auto}html[data-layout="tabs"] #outline-nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}html[data-layout="tabs"] #outline-nav a:hover,html[data-layout="tabs"] #outline-nav a.active{border-left:0;border-bottom-color:var(--accent)}html[data-layout="tabs"] #main-content{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--ink:#17203a;--panel:#ffffff;--panel2:#eef3f8;--line:#d6deef;--line2:#e0e0e0;--line3:#ddd;--muted:#666;--accent:#0b63d6;--sideink:#334155;--slate:#2c3e50;--hoverrow:#f5f5f5;--prebg:#2c3e50;--preink:#ecf0f1;--infobg:#fafafa;--thead:#0b63d6;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--line2:#2a3550;--line3:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sideink:#9fb0cc;--slate:#b6c2d9;--hoverrow:#1e2740;--prebg:#0b1020;--preink:#e6e6e6;--infobg:#131a2b;--thead:#26314e;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--line2:#2a3550;--line3:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sideink:#9fb0cc;--slate:#b6c2d9;--hoverrow:#1e2740;--prebg:#0b1020;--preink:#e6e6e6;--infobg:#131a2b;--thead:#26314e;color-scheme:dark;}}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}</style></head>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-layout="tabs"] #outline-nav{position:static;width:auto;height:auto;max-height:none;overflow-x:auto;overflow-y:hidden;display:flex;flex-wrap:nowrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px}html[data-layout="tabs"] #outline-nav h2{flex:0 0 auto;border-bottom:0;padding:6px 10px;white-space:nowrap;margin-bottom:0}html[data-layout="tabs"] #outline-nav ul{display:flex;flex-wrap:nowrap;overflow-x:auto}html[data-layout="tabs"] #outline-nav li{flex:0 0 auto}html[data-layout="tabs"] #outline-nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}html[data-layout="tabs"] #outline-nav a:hover,html[data-layout="tabs"] #outline-nav a.active{border-left:0;border-bottom-color:var(--accent)}html[data-layout="tabs"] #main-content{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--ink:#17203a;--panel:#ffffff;--panel2:#eef3f8;--line:#d6deef;--line2:#e0e0e0;--line3:#ddd;--muted:#666;--accent:#0b63d6;--sideink:#334155;--slate:#2c3e50;--hoverrow:#f5f5f5;--prebg:#2c3e50;--preink:#ecf0f1;--infobg:#fafafa;--thead:#0b63d6;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--line2:#2a3550;--line3:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sideink:#9fb0cc;--slate:#b6c2d9;--hoverrow:#1e2740;--prebg:#0b1020;--preink:#e6e6e6;--infobg:#131a2b;--thead:#26314e;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--line2:#2a3550;--line3:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sideink:#9fb0cc;--slate:#b6c2d9;--hoverrow:#1e2740;--prebg:#0b1020;--preink:#e6e6e6;--infobg:#131a2b;--thead:#26314e;color-scheme:dark;}}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f));color:#fff}header h1,header.book h1{color:#fff}header .meta,header.book .meta{color:#eaf2ff}header a{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}header.book{max-width:none;margin-right:0}header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
@@ -154,7 +154,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
       </div>
 
       <h3>2026 Hardware Snapshot</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Vendor</th>
@@ -230,7 +230,7 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
       </div>
 
       <h3>Accelerator Classes</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Class</th>
@@ -342,7 +342,7 @@ for k in range(K):
       <p class="caption">Code SY.1: Simplified systolic array dataflow. Real implementations (TPU, Groq) use weight-stationary or output-stationary variants to reduce data movement.</p>
 
       <h3>Matrix Engine Comparison</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Architecture</th>
@@ -441,7 +441,7 @@ for k in range(K):
       </div>
 
       <h3>Hardware vs. Software Features</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Feature</th>
@@ -517,7 +517,7 @@ for k in range(K):
       </div>
 
       <h3>Memory Hierarchy Comparison</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Architecture</th>
@@ -609,7 +609,7 @@ for k in range(K):
       </div>
 
       <h3>Memory Technology Comparison</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Memory Type</th>
@@ -694,7 +694,7 @@ for k in range(K):
       </div>
 
       <h3>Coherence Protocols</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Protocol</th>
@@ -763,7 +763,7 @@ for k in range(K):
         Coherence & Memory-Ordering Matrix
       </h2>
       
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Hardware</th>
@@ -863,7 +863,7 @@ for k in range(K):
         Page-size + Address-Translation + Migration Matrix
       </h2>
       
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Component</th>
@@ -954,7 +954,7 @@ for k in range(K):
       </div>
 
       <h3>Interconnect Comparison</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Interconnect</th>
@@ -1083,7 +1083,7 @@ for k in range(K):
         </ul>
       </div>
 
-      <div class="tablewrap"><table style="min-width:1600px">
+      <div class="tablewrap scrollmax freeze-first"><table style="min-width:1600px">
         <thead>
           <tr>
             <th>Memory Type</th>
@@ -1180,7 +1180,7 @@ for k in range(K):
         Performance-Counter Type Comparison
       </h2>
       
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Hardware</th>
@@ -1267,7 +1267,7 @@ for k in range(K):
       NVIDIA names, rocprof/RGP counter lists for AMD, the kernel perf-event list for CPU PMU
       events). Software-instrumentation rows (TPU, Trainium) are profiler-derived rather than
       dedicated hardware counters, as noted in Table PC.1.</p>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead><tr><th>Counter / event</th><th>Hardware</th><th>What it counts</th><th>Scope</th><th>Access / tool</th></tr></thead>
         <tbody><tr><td>CPU</td><td>cycles (<font face='monospace'>CPU_CLK_UNHALTED.THREAD</font>)</td><td>Core cycles not halted</td><td>Per-core</td><td>perf</td></tr><tr><td>CPU</td><td>instructions (<font face='monospace'>INST_RETIRED</font>)</td><td>Instructions retired</td><td>Per-core</td><td>perf</td></tr><tr><td>CPU</td><td>branch-misses</td><td>Mispredicted branches</td><td>Per-core</td><td>perf, PAPI</td></tr><tr><td>CPU</td><td>cache-references / cache-misses</td><td>Last-level-cache references and misses</td><td>Per-socket (uncore where exposed)</td><td>perf</td></tr><tr><td>CPU</td><td>L1-dcache-load-misses</td><td>L1 data-cache load misses</td><td>Per-core</td><td>perf</td></tr><tr><td>CPU</td><td>dTLB-load-misses</td><td>Data TLB load misses</td><td>Per-core</td><td>perf</td></tr><tr><td>CPU</td><td>context-switches / cpu-migrations / page-faults</td><td>OS scheduling and paging events</td><td>Per-CPU / system</td><td>perf stat</td></tr><tr><td>GPU (NVIDIA)</td><td><font face='monospace'>sm__throughput.avg.pct_of_peak_sustained_elapsed</font></td><td>SM pipe throughput as % of peak sustained</td><td>Per-kernel / per-SM</td><td>Nsight Compute (CUPTI)</td></tr><tr><td>GPU (NVIDIA)</td><td><font face='monospace'>dram__throughput.avg.pct_of_peak_sustained_elapsed</font></td><td>DRAM throughput as % of peak sustained</td><td>Per-kernel</td><td>Nsight Compute (CUPTI)</td></tr><tr><td>GPU (NVIDIA)</td><td><font face='monospace'>dram__bytes_read.sum</font> / <font face='monospace'>dram__bytes_write.sum</font></td><td>HBM bytes read / written</td><td>Per-kernel</td><td>Nsight Compute (CUPTI)</td></tr><tr><td>GPU (NVIDIA)</td><td><font face='monospace'>sm__warps_active.avg.pct_of_peak_sustained_active</font></td><td>Active warps as % of peak sustained-active (occupancy)</td><td>Per-SM / per-kernel</td><td>Nsight Compute (CUPTI)</td></tr><tr><td>GPU (NVIDIA)</td><td><font face='monospace'>gpu__time_duration.sum</font></td><td>Kernel duration (ns)</td><td>Per-kernel</td><td>Nsight Compute / Systems</td></tr><tr><td>GPU (AMD)</td><td><font face='monospace'>SQ_WAVES</font></td><td>Wavefronts dispatched to compute units</td><td>Per-CU / per-kernel</td><td>rocprof / RGP</td></tr><tr><td>GPU (AMD)</td><td><font face='monospace'>SQ_ACTIVE_INST_VALU</font></td><td>Vector-ALU instructions active (VALU utilization proxy)</td><td>Per-CU / per-kernel</td><td>rocprof / RGP</td></tr><tr><td>GPU (AMD)</td><td><font face='monospace'>TCC_HIT</font> / <font face='monospace'>TCC_MISS</font></td><td>L2 (texture-cache controller) hits / misses</td><td>Per-kernel</td><td>rocprof / RGP</td></tr><tr><td>GPU (AMD)</td><td><font face='monospace'>GRBM_GUI_ACTIVE</font></td><td>Graphics command processor busy cycles</td><td>Per-kernel</td><td>rocprof / RGP</td></tr><tr><td>GPU (AMD)</td><td>LDS access/conflict counters (<font face='monospace'>SQ_LDS_*</font> family)</td><td>Local data store accesses and bank conflicts</td><td>Per-CU / per-kernel</td><td>rocprof / RGP</td></tr><tr><td>NIC</td><td><font face='monospace'>rx_bytes</font> / <font face='monospace'>rx_packets</font> / <font face='monospace'>tx_bytes</font> / <font face='monospace'>tx_packets</font></td><td>Bytes/packets received and transmitted</td><td>Per-port</td><td>ethtool, perfquery</td></tr><tr><td>NIC</td><td><font face='monospace'>rx_errors</font> / <font face='monospace'>rx_dropped</font> / <font face='monospace'>tx_errors</font></td><td>Receive/transmit errors and drops</td><td>Per-port</td><td>ethtool, driver stats</td></tr><tr><td>NIC</td><td><font face='monospace'>PortXmitData</font> / <font face='monospace'>PortRcvData</font></td><td>InfiniBand port byte counters</td><td>Per-port</td><td>perfquery, ibv_devinfo</td></tr><tr><td>NIC</td><td><font face='monospace'>LinkDowned</font> / link-down events</td><td>Link-down transitions (flap detection)</td><td>Per-port</td><td>perfquery, mlnx_perf</td></tr><tr><td>Memory</td><td>CAS read/write counts (memory-controller uncore)</td><td>DRAM read/write commands issued</td><td>Per-channel</td><td>Intel MLC, AMD uProf</td></tr><tr><td>Memory</td><td>Row hits / row misses / refresh count</td><td>Row-buffer behaviour and refresh overhead</td><td>Per-channel / per-DIMM</td><td>Vendor memory-controller tools</td></tr><tr><td>CXL</td><td>CXL device PMU read/write bytes + latency histograms</td><td>Bytes moved and latency distribution per device (CXL 3.1 PMU)</td><td>Per-device</td><td>Linux perf (CXL events), vendor tools</td></tr><tr><td>TPU (software)</td><td>MXU utilization (op-time share in MXU ops)</td><td>Matrix-unit busy fraction from profiler traces</td><td>Per-chip / per-pod</td><td>JAX / TensorFlow profiler (software)</td></tr><tr><td>TPU (software)</td><td>HBM bandwidth utilization (profiler)</td><td>Profiled HBM traffic vs peak</td><td>Per-chip</td><td>JAX / TensorFlow profiler (software)</td></tr><tr><td>Trainium (software)</td><td>NeuronCore utilization</td><td>NeuronCore busy fraction</td><td>Per-chip</td><td>Neuron Monitor (software)</td></tr><tr><td>Trainium (software)</td><td>NeuronLink traffic</td><td>Interconnect bytes/messages between NeuronCores</td><td>Per-cluster</td><td>Neuron Monitor (software)</td></tr></tbody>
       </table></div>
@@ -1294,7 +1294,7 @@ for k in range(K):
         Logic-Cell/Foundry/Physical-Design/Reliability Matrix
       </h2>
       
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Foundry</th>
@@ -1453,7 +1453,7 @@ for k in range(K):
         </ul>
       </div>
 
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Category</th>
@@ -1552,7 +1552,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
         </ul>
       </div>
 
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Sibling repo</th>
@@ -1604,7 +1604,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
       </h2>
 
       <h3>Evidence Vocabulary</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Tag</th>
@@ -1638,7 +1638,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
       <p class="caption">Table RF.1: Evidence vocabulary. Snapshot date 2026-12-08; web searches for this report ran 2026-12-08/09 (system clock rolled during generation).</p>
 
       <h3>ISA / Programming-Model References</h3>
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>#</th>
@@ -1717,7 +1717,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
       <p class="caption">Table RF.2: ISA / programming-model references with access status. "resolved" = content observed via web search/fetch on 2026-12-08/09; "unverified" = URL or content not confirmed.</p>
 
       <h3>Web Sources (fact base, accessed 2026-12-08 per PROGRESS.md unless noted)</h3>
-      <div class="tablewrap"><table style="min-width:1400px">
+      <div class="tablewrap scrollmax freeze-first"><table style="min-width:1400px">
         <thead>
           <tr>
             <th>#</th>
@@ -1766,7 +1766,7 @@ cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
         </ul>
       </div>
 
-      <div class="tablewrap"><table>
+      <div class="tablewrap scrollmax freeze-first"><table>
         <thead>
           <tr>
             <th>Gap</th>
@@ -1845,7 +1845,7 @@ diagram is shorthand for that switch network plus its truth table.</p>
 <p class="caption">Figure LG.1: Standard two-input logic gate symbols. Inputs A (top) and B
 (bottom) enter at left; output Y exits at right. The small circle at the output of NAND, NOR,
 XNOR, and NOT denotes logical negation. BUFFER passes its single input A through unchanged.</p>
-<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th><th>NOT A</th><th>BUF</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<div class="tablewrap scrollmax freeze-first"><table><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th><th>NOT A</th><th>BUF</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
 <p class="caption">Table LG.1: Truth tables for the gates in Figure LG.1 (1 = true/high, 0 = false/low).
 NOT A inverts input A only; BUF copies A. NAND and NOR each output 0 for exactly one input
 combination, which is why either family alone can build every other gate.</p>

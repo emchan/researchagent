@@ -50,7 +50,7 @@ if '.tablewrap' not in html:
 sys.path.insert(0, os.path.dirname(BASE))
 import reader_controls as rc  # noqa: E402
 html = rc.inject(html, "book", rc.AGENTIC_LIGHT, rc.AGENTIC_DARK,
-                 default_layout="sidebar",
+                 default_layout="tabs",
                  layout_css=rc.layout_sidebar_to_tabs(),
                  controls_anchor="<header")
 

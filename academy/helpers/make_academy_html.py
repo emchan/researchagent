@@ -363,8 +363,16 @@ the linked primary sources in each chapter's project references.</p>
 </html>"""
 
     page = rc.inject(page, "book", LIGHT_BOOK, rc.DARK_BOOK,
-                     default_layout="sidebar",
-                     layout_css=rc.layout_sidebar_to_tabs(),
+                     default_layout="tabs",
+                     layout_css=rc.layout_sidebar_to_tabs(
+                         # Academy outline is div.nav-title + ol>li stack: flatten to a
+                         # single horizontal tab row in Tabs mode (ISAgent look).
+                         'html[data-layout="tabs"] nav#outline{align-items:center}'
+                         'html[data-layout="tabs"] nav#outline .nav-title,'
+                         'html[data-layout="tabs"] nav#outline .nav-sub{display:none}'
+                         'html[data-layout="tabs"] nav#outline ol{display:flex;flex-wrap:nowrap;'
+                         'gap:6px;list-style:none;margin:0;padding:0}'
+                         'html[data-layout="tabs"] nav#outline li{flex:0 0 auto}'),
                      controls_anchor="<header")
     out = os.path.join(BASE, f"academy-{MODELNAME}-{DATE}.html")
     open(out, "w", encoding="utf-8").write(page)
