@@ -632,12 +632,23 @@ recovery → (1) full Vulkan memory model → (4) broad ISA push. Each increment
 verified local commit on `spirv-port-attempt` (never pushed), with build + sorry/admit
 grep + axiom checks recorded here.
 
-- **In progress:** symbolic-array theory — new module `lean/PtxSem/Spirv/SymArray.lean`:
-  first-class `SArray` (select/store laws), pointwise and path-conditioned equivalence,
-  aliasing rules, `SMem` bridge views (`toArray` concrete-address view, `symView`
-  syntactic view), concrete-memory equivalence theorem. Draft written; two defects
-  found in review and fixed before first build (a false `write_write_diff_sc` statement
-  removed, `write_comm`/`write_write_same` proofs made robust).
+- Symbolic-array theory (commit `602a94a`, TensorLean `spirv-port-attempt`): new
+  `lean/PtxSem/Spirv/SymArray.lean` — first-class `SArray` (select/store laws,
+  `read_write_*`, frame, `write_write_same`, `write_comm`), pointwise `SArray.Equiv`
+  and path-conditioned `SArray.EqUnder`, aliasing rule `EqUnder.write_alias`/
+  `write_alias_addr`, concrete-address bridge `SMem.toArray` with
+  `toArray_concrete` and `MatchMem.toArray_eq`, syntactic view `SMem.symView` with
+  store/load laws and `SMem.Equiv`, and concrete/path-conditioned equivalence
+  (`SMem.concrete_store_alias`, `SMem.EqUnder`, `of_arrayEqUnder`). Verified:
+  `lake -d lean build PtxSem.Spirv.SymArray` exit 0; full `lake -d lean build` →
+  `Build completed successfully (4028 jobs)`, exit 0; `grep -R "sorry\|admit" lean/PtxSem/Spirv/`
+  → no matches; `#print axioms` on `toArray_concrete`/`MatchMem.toArray_eq`/
+  `concrete_store_alias`/`concrete_store_alias_under_path`/`EqUnder.of_arrayEqUnder`/
+  `SArray.write_comm`/`SArray.EqUnder.write_alias` → only
+  `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`. 
+- **Still in progress (gaps 1/3/4 of the maximal scope):** structural original-rf bridge
+  recovery (3B), full Vulkan memory model (1B), broad ISA push (4C). These are not
+  finished in this turn.
 
 ## 2026-12-16 — `tensorverify/spirv/` mirror of the TensorLean port footprint
 
