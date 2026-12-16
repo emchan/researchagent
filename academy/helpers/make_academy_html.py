@@ -322,6 +322,8 @@ def main():
 <p class="subtitle">Complex subjects, explained simply: computers and CPUs, GPUs and
 parallelism, numbers and linear algebra, AI/ML, LLMs, kernels and systems, quantum
 computing — and the Kernel Academy track of real accelerator kernels.</p>
+</header>
+<main>
 <p class="foundation-note"><strong>This subproject comes first.</strong> Every other
 researchagent subproject assumes these basics and links back here; if a term in
 <a href="../hwaccel/">hwaccel</a>, <a href="../isagent/">isagent</a>,
@@ -329,8 +331,6 @@ researchagent subproject assumes these basics and links back here; if a term in
 chapter below. The style is Feynman-like: one idea at a time, a plain analogy, a tiny
 worked example you can check by hand, and questions to test yourself before moving on.</p>
 {intro}
-</header>
-<main>
 {sections}
 </main>
 <footer>

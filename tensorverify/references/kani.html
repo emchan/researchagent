@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl=null;if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kani — full-text copy</title>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kani — full-text copy</title>
 <style>body{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-size:17px;max-width:900px;margin:36px auto;padding:0 22px;line-height:1.6;color:var(--ink);background:var(--bg)}
 .banner{background:var(--warnbg);border:1px solid var(--warnline);padding:10px 14px;font-size:13.5px;margin-bottom:20px}
 pre{background:var(--code);color:var(--codeink);padding:12px;overflow-x:auto;border-radius:6px;font-size:13px}
@@ -108,8 +108,7 @@ Rust is primarily distributed under the terms of both the MIT license and the Ap
         d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
       }
       if(el.hasAttribute('data-ra-layout')){
-        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
-        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout','sidebar');
       }
     }catch(err){}
     sync();
@@ -117,7 +116,7 @@ Rust is primarily distributed under the terms of both the MIT license and the Ap
   window.addEventListener('storage',function(e){
     if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
     if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
-      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+      d.setAttribute('data-layout','sidebar');sync();}
   });
   sync();
 })();

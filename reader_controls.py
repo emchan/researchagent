@@ -353,8 +353,7 @@ INIT_TMPL = (
     '<script id="ra-init">(function(){{try{{var d=document.documentElement,'
     "t=localStorage.getItem('{theme_key}'),l=localStorage.getItem('{layout_key}');"
     "d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');"
-    "var dl={default_layout};"
-    "if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);"
+    "d.setAttribute('data-layout','sidebar');"
     "}}catch(e){{}}}})();</script>"
 )
 
@@ -378,16 +377,15 @@ BEHAVIOR = """<script id="ra-behavior">
         d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
       }
       if(el.hasAttribute('data-ra-layout')){
-        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
-        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
       }
     }catch(err){}
     sync();
   });
   window.addEventListener('storage',function(e){
     if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
-    if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
-      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
   });
   sync();
 })();
@@ -406,15 +404,9 @@ def controls_html(layout=None):
     theme_btns = "".join(
         f'<button type="button" data-ra-theme="{t}" aria-pressed="false">{lab}</button>'
         for t, lab in (("light", "Light"), ("dark", "Dark"), ("auto", "Auto")))
-    layout_html = ""
-    if layout:
-        layout_btns = "".join(
-            f'<button type="button" data-ra-layout="{l}" aria-pressed="false">{lab}</button>'
-            for l, lab in (("sidebar", "Sidebar"), ("tabs", "Tabs")))
-        layout_html = (f'<span class="ra-group" role="group" '
-                       f'aria-label="Layout">{layout_btns}</span>')
+    layout_html = ""  # sidebar-only: no layout toggle (2026-12-16 directive)
     return (f'<div class="ra-controls" id="ra-controls" role="group" '
-            f'aria-label="Reader theme and layout" style="margin-left:auto">'
+            f'aria-label="Reader theme" style="margin-left:auto">'
             f'<span class="ra-group" role="group" '
             f'aria-label="Theme">{theme_btns}</span>{layout_html}</div>')
 
@@ -444,10 +436,11 @@ def controls_css(family):
         # ISAgent canonical look (REPORTING.md directive 2026-12-15): blue->green
         # gradient header with white text; header controls white-on-transparent;
         # wide tables freeze their first column; tabs-mode nav links as pills.
-        "header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f));color:#fff}"
+        "header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}"
         "header h1,header.book h1{color:#fff}"
-        "header .meta,header.book .meta{color:#eaf2ff}"
-        "header a{color:#fff}"
+        "header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}"
+        "header .backlink a{color:#fff}"
+        "header .foundation-note a,header p a,header .perma{color:#fff}"
         "header .ra-controls button{color:#fff}"
         "header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}"
         "header .ra-controls button[aria-pressed=\"true\"]{background:#fff;color:#0b63d6}"

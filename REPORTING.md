@@ -25,24 +25,24 @@ User directive (2026-12-15): the `isagent` page is the best-looking page in this
 - **Gradient header:** blue-to-green gradient (`#0b63d6` to `#2d6a4f`, via the page's brand
   variables where defined) with white title, meta text, and links. Reader controls sit in the
   header: white-on-transparent buttons, pressed state white background with blue text.
-- **Tab-bar navigation:** primary navigation is a horizontal tab bar directly under the header
-  (sticky on scroll, horizontally scrollable on narrow screens). Sidebar layout mode converts
-  it to a vertical sidebar column. Where a page has the layout toggle, its **default layout
-  is tabs**.
+- **Sidebar navigation only:** primary navigation is the fixed left outline sidebar (drawer
+  with toggle on narrow screens). There is **no tabs mode and no layout toggle** on any page
+  (user directive 2026-12-16, superseding the earlier tabs-default adoption); the layout is
+  forced to `sidebar` regardless of any previously stored preference.
 - **Tables:** horizontally scrollable wrappers only (never vertically scrolling); header rows
   frozen (sticky) on page scroll; wide tables use the `scrollmax freeze-first` treatment
   (frozen first column). Per-column min-widths via colgroup so no column is squeezed.
 - **Palette/typography:** root values (`--bg #f6f8fc`, ink `#17203a`, accent `#0b63d6`, line
   `#d6deef` in light mode; dark equivalents), system font stack, white content panels.
-- **Chrome:** shared Light/Dark/Auto + Sidebar/Tabs controls persisted, floating `#ai-notice`,
-  depth-correct back-link to the repository index, Academy foundation link.
-- **Exceptions:** the root index and `hwaccel/static.html` carry theme controls but no layout
-  toggle (no sidebar/tab structure; gradient header still applies). Mirrored reference
+- **Chrome:** shared Light/Dark/Auto theme controls persisted (no layout controls), floating
+  `#ai-notice`, depth-correct back-link to the repository index, Academy foundation link.
+- **Exceptions:** the root index and `hwaccel/static.html` carry theme controls only (no
+  outline sidebar structure; gradient header still applies). Mirrored reference
   subpages keep their content with controls/palette injected. Interactive generator shells
   (hwaccel dashboard, isagent atlas) keep their behavior and adopt this look.
 - **Verification:** `researchagent-check-html` PASS plus a mobile pass at phone widths
-  (375px and 390px, both layouts, light and dark) before declaring complete; a desktop-only
-  pass does not satisfy this section.
+  (375px and 390px, sidebar layout, light and dark, including text-contrast checks in both
+  themes) before declaring complete; a desktop-only pass does not satisfy this section.
 
 ## Output and document structure
 
@@ -62,9 +62,9 @@ User directive (2026-12-15): the `isagent` page is the best-looking page in this
   main report page (same light/dark mode, palette, and typography — no subpage left on a
   different or dark-only theme). Offer **reader-selectable themes and layouts**: at minimum
   Light/Dark (plus Auto following `prefers-color-scheme` where feasible), persisted across
-  pages (localStorage) and driven by CSS variables from a single theme definition; and a
-  navigation-layout choice (vertical sidebar outline vs horizontal tab bar) where the report
-  structure supports both without hiding essential content. Switchers must not break anchors,
+  pages (localStorage) and driven by CSS variables from a single theme definition. Navigation
+  layout is sidebar-only (no tabs mode or layout toggle anywhere; any stored layout
+  preference is ignored and forced to sidebar). Switchers must not break anchors,
   deep links, search, or keyboard access, and the default theme remains the gated baseline
   for checker comparisons. Verify the back-link resolves from every subpage depth. Each subproject's main report page
 must likewise carry a visible back-link to the repository root index (`../index.html` at
@@ -252,8 +252,14 @@ finishing, verify:
       page's theme (same light/dark mode, palette, typography), and every subpage/mirror
       verified to back-link to the main report page at its own depth, every subproject main page
       verified to back-link to the repository root index, and fixed bars/sidebars hit-tested
-      (elementFromPoint, bars shown) for occlusion at narrow/wide widths, theme/layout switchers
-      present, persisted, and default-consistent across subpages, Jekyll/GitHub Pages
+      (elementFromPoint, bars shown) for occlusion at narrow/wide widths, theme switchers
+      present and persisted (and **no tabs/layout toggle anywhere** — sidebar-only forced),
+      **text contrast
+      verified in BOTH light and dark themes** (computed foreground/background contrast
+      for text elements on every main page in each theme — flag any content text below
+      a 2:1 ratio, evaluating gradient backgrounds by their stop colors; a probe that
+      only checks the body background changed does NOT pass, since header-scoped white
+      rules can otherwise white-out panel/table text in light mode), Jekyll/GitHub Pages
       safety (front-matter audit — any file carrying front matter is fully Liquid-checked
       for balanced tags and valid tokens; tracked-Markdown Liquid scan exit 0; published
       HTML mains and generated mirrors strict-scanned for Liquid sequences, with every hit
