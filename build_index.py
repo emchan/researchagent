@@ -371,7 +371,7 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str) 
     .outline li {{ break-inside: avoid; margin: .35em 0; }}
     .outline li:focus {{ outline: 2px solid var(--accent); outline-offset: 3px; }}
     [hidden] {{ display: none !important; }}
-    .ai-disclaimer {{
+    #ai-notice {{
       position: fixed; right: 12px; bottom: 12px; z-index: 100;
       max-width: min(360px, calc(100vw - 24px)); background: var(--warn); color: var(--ink);
       border: 1px solid var(--line); border-radius: 10px; padding: .65em .8em;
@@ -379,7 +379,7 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str) 
     }}
     @media (max-width: 720px) {{
       .outline {{ columns: 1; }}
-      .ai-disclaimer {{ left: 12px; right: 12px; max-width: none; }}
+      #ai-notice {{ left: 12px; right: 12px; max-width: none; }}
     }}
   </style>
 </head>
@@ -410,7 +410,7 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str) 
     {projects_html}
   </main>
 
-  <div class="ai-disclaimer" role="note">
+  <div id="ai-notice" role="note">
     <strong>AI-generated — may have mistakes.</strong> Verify important claims against cited
     sources. Model + generation date are shown above; use <code>model not recorded</code> /
     <code>date not recorded</code> when attribution is unavailable.
