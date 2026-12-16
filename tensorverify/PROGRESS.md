@@ -670,12 +670,26 @@ grep + axiom checks recorded here.
   bundled as `VulkanMemoryModelFull`. Verified: full build `Build completed successfully
   (4028 jobs)`, exit 0; `grep` no sorry/admit; new theorem axioms only `propext`.
 
+- Vulkan cache/liveness tightening (commit `be6c7a1`, TensorLean): added operational
+  `CacheLine`/`CacheState`/`CacheStep` transitions (localWrite/publish/invalidate/
+  acquireLoad) with `releaseAcquire_makes_visible`/`releaseAcquire_observes`, and a
+  minimal barrier fairness/liveness property (`FairSchedule`, `BarrierFairLiveness`,
+  `barrierFairLiveness_holds` proved via `wstep_barrier_release`). Verified: full
+  `lake -d lean build` → `Build completed successfully (4028 jobs)`, exit 0; no
+  sorry/admit; axioms for new theorems only `propext`/`Classical.choice`/`Quot.sound`.
+
+- **Gap 1 status (Vulkan model):** verified log-axiomatic bundle + scope/RMW/avvis/LocOrd
+  + value-origin/thin-air-free discipline + operational VisState + operational
+  cache-state transition model + minimal barrier liveness. Remaining residuals (explicit,
+  in-file): no full multi-cache operational memory system wired into `vstep`/`wstep`
+  transitions (concrete memory remains a single function), no full scheduler
+  fairness/liveness framework beyond the barrier-round liveness witness, and no
+  bit-for-bit Vulkan spec-text mechanisation. These remaining items require either
+  a larger semantic refactor / spec-text mechanisation effort or an explicit user
+  narrowing of scope.
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
-  recovery (3B) and broad ISA push (4C). Gap 1 (Vulkan model): verified log-axiomatic
-  bundle + explicit value-origin/thin-air-free discipline + operational VisState
-  abstraction landed. Narrowed residuals (stated in-file): no full operational
-  cache-line/cache-state transition model (memory is a single function), no
-  fairness/liveness, and no bit-for-bit Vulkan spec-text mechanisation.
+  recovery (3B) and broad ISA push (4C).
 
 ## 2026-12-16 — `tensorverify/spirv/` mirror of the TensorLean port footprint
 
