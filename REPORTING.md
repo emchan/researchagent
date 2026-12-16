@@ -262,7 +262,10 @@ finishing, verify:
       rules can otherwise white-out panel/table text in light mode), Jekyll/GitHub Pages
       safety (every mermaid diagram block parses with zero errors via the Mermaid
       parser — semicolons inside labels act as statement terminators, so labels must use
-      commas; front-matter audit — any file carrying front matter is fully Liquid-checked
+      commas; every figure audited for errors — zero broken images (naturalWidth>0),
+      inline and embedded SVGs well-formed/renderable, canvas charts initialized, zero
+      console/page/request errors on main pages; front-matter audit — any file carrying
+      front matter is fully Liquid-checked
       for balanced tags and valid tokens; tracked-Markdown Liquid scan exit 0; published
       HTML mains and generated mirrors strict-scanned for Liquid sequences, with every hit
       either fixed at its generator or explicitly dispositioned in writing as a static
