@@ -3770,7 +3770,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_f1
     <span class="tok-type">uint32_t</span> data1, flag1, data2, flag2;
     <span class="tok-type">int</span> spins <span class="tok-op">=</span> <span class="tok-num">0</span>;
     <span class="tok-kw">do</span> {
-      <span class="tok-kw">asm</span> <span class="tok-kw">volatile</span>(<span class="tok-str">&quot;ld.volatile.global.v4.u32 {%0,%1,%2,%3}, [%4];&quot;</span>
+      <span class="tok-kw">asm</span> <span class="tok-kw">volatile</span>(<span class="tok-str">&quot;ld.volatile.global.v4.u32 &#123;%0,%1,%2,%3}, [%4];&quot;</span>
                    <span class="tok-op">:</span> <span class="tok-str">&quot;=r&quot;</span>(data1), <span class="tok-str">&quot;=r&quot;</span>(flag1), <span class="tok-str">&quot;=r&quot;</span>(data2), <span class="tok-str">&quot;=r&quot;</span>(flag2)
                    <span class="tok-op">:</span> <span class="tok-str">&quot;l&quot;</span>(<span class="tok-op">&amp;</span>src<span class="tok-op">-&gt;</span>i4)
                    <span class="tok-op">:</span> <span class="tok-str">&quot;memory&quot;</span>);
