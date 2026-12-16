@@ -277,3 +277,305 @@ changed.
   references class (broken-href sets proven identical to HEAD for all 57 references files);
   back-link-signal absence = 21 files, all documented exclusion classes (17 intermediate
   fragments + 3 canonical mains + panel_b).
+
+## 2026-12-15 — TensorLean container run reproduced (logged); AMD 780M plan re-ordered SPIR-V-first
+
+- Ran the TensorLean proof-checking image (`localhost/tensorlean-lean:4.34.1`, CPU-only podman,
+  repo mounted at /workspace, `LAKE_JOBS=2` to hold memory down) on the checkout at
+  /home/emchan/TensorLean (commit 6d255d5, branch main): stage 1 mathlib cache re-fetched 8,908
+  files; stage 2 `lake build` (lean/) = **4,020 jobs, success**; stage 3 `lake build` (specs/) =
+  **2,690 jobs, success**. 0 errors, no `sorry`, 3,065 linter warnings in the core build (1
+  deprecation warning in specs) — matches README-tensorlean.md. Logs:
+  TensorLean/logs/{11-mathlib-cache,12-lean-build,13-specs-build}.log.
+- AMD 780M (gfx1103, RDNA3, wave32, WMMA) implementation plan re-ordered per user request:
+  **SPIR-V / Vulkan-compute semantics first**, AMDGPU gfx1103 ISA semantics second. Rationale
+  (see notes/spirv-vulkan-formal-verification.md): SPIR-V has a documented memory model and is
+  the realistic execution path on a 780M (Vulkan) while ROCm support for gfx1103 is recent;
+  the tensor-level spec layer is shared either way. The SPIR-V → gfx1103 lowering stays an
+  explicit trust boundary (the PTX → SASS analogue), so AMDGPU semantics remains the
+  full-assurance step, not a replacement.
+
+## 2026-12-15 (cont.) — target set widened: AMD 8060S + NVIDIA GTX 1080; SPIR-V kept first
+
+Per user request, the bring-up target set now considers three GPUs:
+
+- **Radeon 780M (`gfx1103`, RDNA3, 12 CU, wave32, WMMA)** and **Radeon 8060S (`gfx1151`,
+  RDNA 3.5, Strix Halo, 40 CU, up to 2.9 GHz, LPDDR5x-8000 up to 128 GB unified)** share the
+  wave32/WMMA model, so one RDNA3-family semantics plus a 3.5 delta serves both. The 8060S is
+  the stronger AMD bring-up target (public RDNA 3.5 ISA guide; real ROCm presence: hwaccel
+  gfx1151 CI jobs, sglang gfx1151 kernels), while the 780M stays the smaller first
+  instantiation. The 8060S's 128 GB unified memory also removes the tight-memory constraint
+  if development moves to that machine.
+- **NVIDIA GTX 1080 (`sm_61`, Pascal, no tensor cores)**: same virtual PTX ISA as TensorLean's
+  current target but an older microarchitecture. PTX-level proofs transfer in principle; the
+  deltas are pre-Volta memory-consistency guarantees (the PTX formal memory model is scoped
+  to sm_70+ `[check]` against PTX ISA 9.5), no `mma.sync`/`cp.async`/TMA (so the production
+  tensor-kernel suite cannot run on it), and current CUDA toolchain support for sm_61
+  `[check]`. Useful as a low-end soundness/abstraction check on simple kernels, not for
+  reproducing FA/DeepGEMM results.
+- **SPIR-V-first is strengthened by this set**: SPIR-V/Vulkan compute is the only single ISA
+  path shared by all three GPUs (and the RTX 3060 present on this host), and it has the
+  documented Vulkan memory model. The SPIR-V → vendor-ISA lowerings (radv for AMD, NVIDIA's
+  Vulkan compiler) remain explicit trust boundaries, so AMDGPU (RDNA3/3.5) and PTX semantics
+  stay the full-assurance steps.
+- Suggested order: (1) SPIR-V subset + small GEMM/attention specs; (2) AMDGPU RDNA3 →
+  RDNA 3.5 semantics for gfx1103/gfx1151; (3) PTX sm_61 transfer check; (4) CDNA3/CDNA5
+  (MI300X/MI455X) later, since MFMA/wave64 differ beyond the shared AMDGPU state model.
+- No hardware for any of the three is on this host (Intel UHD 630 + RTX 3060 only):
+  compilation can run here; execution/trace validation needs those machines.
+
+## 2026-12-15 (cont.) — SPIR-V mock-up Phase 1 delivered
+
+- TensorLean branch `spirv-port-attempt` in /home/emchan/TensorLean (local commits only):
+  `2e7c579` architecture assessment + single-invocation skeleton, `dc18e4b` workgroup
+  semantics (`lean/PtxSem/Spirv/Workgroup.lean`: invocations sharing one memory, barrier
+  rounds with arrival/release, explicit schedules; proved round bookkeeping, last-arrival
+  release, memory-preservation and write-visibility lemmas, and a concrete two-invocation
+  store/barrier/load example that loads the stored value).
+- Verified: `LAKE_JOBS=2 lake -d lean build` → success (4024 jobs); no sorry/admit; axiom
+  check gives propext (plus Quot.sound on the barrier lemmas), no sorryAx. Limits recorded
+  in TensorLean/SPIRV_PORT.md §7: no Vulkan memory model (availability/visibility), no
+  subgroup scopes, no caches, schedule-driven progress only.
+- Phase 2 subset (commit `3226475`): `lean/PtxSem/Spirv/Vulkan.lean` adds scope/semantics
+  enforcement (`barrierOrdersWorkgroup`; atomics carry resolved scope/semantics and
+  `AtomicOrders` classifies them), an instrumented event log over the workgroup semantics
+  (`vstep_wg`: instrumentation never changes the state), happens-before as the closure of
+  program order + barrier order, and the first DRF-style lemma
+  (`raceFree_of_barrier_separated`) with a concrete store/barrier/load HB example.
+  Build: success (4025 jobs); axioms propext (+ Quot.sound on the decide examples), no sorryAx.
+- Phase 2 completion + Phase 3 start (commit `8c8a164`): `Vulkan.lean` adds Vulkan
+  availability/visibility predicates (`makesAvailable`/`makesVisible`, with
+  `makesAvailable_orders`), atomic synchronizes-with edges folded into happens-before, and
+  the extended DRF lemma `raceFree_of_barrier_or_sync_separated` (concrete `example_sync` /
+  `example_hb_sync`). `Symbolic.lean` starts the SPIR-V symbolic engine (`SymExpr`, `SymVal`,
+  `SymRegs`, `Match`) with step soundness for `OpIAdd` (`symIAdd_sound`). Build: success
+  (4026 jobs); axioms propext (+ Quot.sound on decide examples), no sorryAx.
+- Phase 3 extension (commit `5691cb8`): `Symbolic.lean` now has symbolic memory (`SMem`,
+  `Match` over registers and memory) with step soundness for `OpLoad`/`OpStore`, generalized
+  integer-op soundness (`symIBin_sound`: `OpIAdd`/`OpISub`/`OpIMul`), and a first merge lemma
+  (`SymVal.merge_int_sound` via `ite_eval_correct`). Build: success (4026 jobs); axioms
+  propext (+ Quot.sound on decide examples), no sorryAx.
+- Phase 3 merge soundness (commit `a54d621`): `Symbolic.lean` adds `SymRegs.merge` (register
+  file merged under a path condition into `ite` expressions) and `merge_matchRegs_sound`
+  (if both symbolic files match the same concrete configuration, so does the merge), plus
+  `SymVal.merge_int_or_none`. Build: success (4026 jobs); axioms propext, no sorryAx.
+
+## Queued tasks / notes (2026-12-15, user request)
+
+- **Task (queued, not started): map Vulkan SPIR-V back to the original PTX.** For the
+  kernels under study, establish the SPIR-V → PTX correspondence (translation validation
+  or a documented semantic mapping) so the new SPIR-V semantics can be connected to
+  TensorLean's existing PTX semantics.
+- **Note (queued, not started): look into verifying the Vulkan Flash Attention kernel in
+  GGML** (ggml-vulkan backend) against the SPIR-V semantics.
+- Float semantics (commit `9d28c5c`): `floatBin` in `Semantics.lean` now computes exact
+  IEEE-754 add/sub/mul for 16/32/64-bit formats by reusing TensorLean's shared numeric core
+  (decode → exact ℚ operation → round-to-nearest-even → encode; NaN results are the
+  canonical quiet NaN; division still stubbed); lemmas `floatBin_emod_x`/`floatBin_emod_y`
+  and `floatBin_range`. `Symbolic.lean` adds `MatchFloat`, `SymRegs.symFAdd` and
+  `symFAdd_sound` (OpFAdd step soundness). Build: success (4026 jobs); no sorryAx; no
+  sorry/admit.
+- Path conditions (commit `3dbb64e`): `Symbolic.lean` adds `SymCond` (`nz`/`eq`),
+  `PathCond`, `Holds`, the path-carrying `SymState`, `SymState.branch`, `MatchWith`, and
+  branch/merge soundness (`holds_branch_true`/`holds_branch_false`, `merge_state_sound`,
+  `merge_branches_sound`). Build: success (4026 jobs); axioms propext, Classical.choice,
+  Quot.sound (classical reasoning, no sorryAx).
+- Path-carrying steps (commit `f58ead3`): `SymState.step`/`stepRegs`/`stepMem`, `step_path`
+  (straight-line instructions leave the path unchanged), and `MatchWith` soundness per
+  instruction (`step_ibin_sound`, `step_load_sound`, `step_store_sound`, `step_fadd_sound`
+  via `MatchRegs.setFloat`/`MatchFloat.setFloat`). Build: success (4026 jobs); axioms
+  propext, Classical.choice, Quot.sound; no sorryAx.
+- Floats in Match + simplification (commit `90bc57a`): `MatchRegs` now includes `MatchFloat`
+  as its third component, so `symFAdd_sound` and `step_fadd_sound` conclude the full
+  `Match`/`MatchWith` (no separate float hypothesis). Added the sound constant-folding pass
+  `SymExpr.simplify` (`foldAdd`/`foldSub`/`foldMul`) with `SymExpr.eval_simplify` (eval
+  preserved). Build: success (4026 jobs); axioms propext, Classical.choice, Quot.sound; no
+  sorryAx.
+- Simplified steps + reads-from (commit `71a68fa`): `SymState.simplify`,
+  `MatchRegs.simplify`/`simplify_matchWith_sound`, `SymState.stepSimp` with simplified
+  step soundness for ibin/load/store/fadd. `Vulkan.lean`: `ReadsFrom` (earlier write to the
+  location a load reads) is now an edge in happens-before (`hb_of_readsFrom`), and
+  `raceFree_of_separated` extends the DRF lemma to barrier/sync/reads-from separation.
+  Reads-from is an approximation (no values or last-write tracking); atomic coherence
+  still unmodelled. Build: success (4026 jobs); no sorryAx.
+- Atomic coherence subset (commit `3a1a0e2`): `AtomicCoherent` (location order for atomics +
+  hb consistent with log order), with `atomic_before_of_coherent`,
+  `before_of_hb_of_coherent`, `Ev.before_asymm` and `coherent_atomic_hb_antisymm` proved;
+  `Conflict` now excludes atomic-atomic pairs, so `raceFree_of_separated` is re-checked in
+  the refined model. Build: success (4026 jobs); axioms propext/Quot.sound; no sorryAx.
+  Remaining: values in reads-from and the full mo/rf/hb interaction.
+- Pointer-valued memory (commit `8e641b2`): `SymVal.concrete`/`MatchVal` cover integer,
+  pointer and float values; `MatchMem` matches all of them uniformly; `symLoad_ptr_sound`
+  and `symStore_ptr_sound` prove load/store soundness for pointer values. Build: success
+  (4026 jobs); axioms propext, Classical.choice, Quot.sound; no sorryAx. Pointer
+  addresses remain concrete.
+- Float division (commit `df0dee3`): `floatCore` now models `OpFDiv` with the shared
+  `FP.div` (an exact-zero divisor takes the positive-zero convention since the exact-value
+  model has no signed zero); `Symbolic.lean` adds `SymExpr.fdiv`, `SymRegs.symFDiv` and
+  `symFDiv_sound`/`step_fdiv_sound`/`stepSimp_fdiv_sound`. Build: success (4026 jobs);
+  axioms propext, Classical.choice, Quot.sound; no sorryAx.
+- Pre-simplified operand steps (commit `13a5af2`): `SymState.stepPre` simplifies the
+  register file first, then executes; `stepPre_ibin_sound`, `stepPre_load_sound`,
+  `stepPre_store_sound`, `stepPre_fadd_sound`, `stepPre_fdiv_sound` prove `MatchWith`
+  soundness with preconditions stated on the simplified state. Build: success (4026 jobs);
+  axioms propext, Classical.choice, Quot.sound; no sorryAx.
+- Symbolic pointer addresses (commit `a8827ce`): `SymVal.ptr` now carries a `SymExpr`
+  address; memory is a newest-first write list (`SMem.concrete`, `MatchMem` as memory
+  equality); `SMem.load_concrete` proves a load reads the newest write at the address under
+  the `SMem.Stable` no-alias side condition; `symLoad_sound`, `symLoad_ptr_sound` and the
+  general `symStore_sound` (any stored value) are re-proved. Build: success (4026 jobs);
+  axioms propext, Classical.choice, Quot.sound; no sorryAx. Remaining: a full symbolic-array
+  theory instead of the Stable side condition.
+- OpSelect / branching (commit `5628a21`): `OpSelect` in the syntax and `exec`,
+  `SymExpr.emod` (width-truncated condition), `SymRegs.symSelect` and
+  `symSelect_sound` (merged `ite` follows the concrete branch, via `MatchRegs.upd`), plus
+  `holds_select_true`/`holds_select_false` tying the two outcomes to the `nz`/`eq` path
+  conditions of `SymState.branch`/`merge_branches_sound`. Build: success (4026 jobs);
+  axioms propext, Classical.choice, Quot.sound; no sorryAx.
+- Select in the step engine (commit `34a35ff`): `.select` added to `SymRegs.stepRegs`,
+  with `step_select_sound`, `stepPre_select_sound` and `stepSimp_select_sound` proved
+  from `symSelect_sound`. Build: success (4026 jobs); axioms propext, Classical.choice,
+  Quot.sound; no sorryAx.
+- SymTerm bridge started (commit `e6e518b`): `Bridge.lean` defines `SymExpr.Supported` and a
+  partial translation `SymExpr.toTerm` into `PtxSem.Symbolic.SymTerm` (width-reduced
+  constants, `Var.param` variables, PTX `ibin` arithmetic, `unknown` otherwise). The first
+  soundness lemma is NOT proved: `SymTerm.eval`/`Fn2.eval` are not `@[expose]`d, so they do
+  not reduce in tactic proofs across the module boundary (needs an upstream `@[expose]` or a
+  restatement via exported metatheory lemmas). Build: success (4027 jobs); no sorryAx.
+- SymTerm bridge soundness (commit `06018dd`): exposed `Fn2.eval`/`SymTerm.eval` with
+  `@[expose]` (module visibility only; the whole-section variant broke `private` helpers in
+  SymTerm.lean and was reverted), then proved `SymExpr.toTerm_eval` (and helper
+  `fn2_eval_ibin_unsigned`): for the supported subset, `SymTerm.eval` agrees with
+  `SymExpr.eval` modulo the integer width. Axioms propext/Classical.choice/Quot.sound; no
+  sorryAx. Full-library rebuild launched to confirm the exposure change.
+- Register-level bridge (commit `0d79fd2`): `SymVal.toTerm`, `MatchTerms` (a term file
+  realizes the SPIR-V register file) and `symIBin_matchTerms` (the correspondence is
+  preserved by a symbolic integer-binary step); the PTX side is modelled as a function
+  `Id → SymTerm`, an abstraction of the real `SymRegs` hash map. Axioms: propext; no sorryAx.
+- Real-`SymRegs` bridge (commit `89b360e`): `MatchTermsMap` and `symIBin_matchTermsMap`
+  restate the register correspondence against `PtxSem.Symbolic.SymRegs` (hash map), using
+  `@[expose]`d `SymRegs.get`/`SymRegs.set` (module visibility only) and the local
+  `symRegs_get_set`/`symRegs_get_set_ne` lemmas. Axioms propext/Classical.choice/Quot.sound;
+  no sorryAx.
+- OpSNegate (commit `e950ce6`): ninth instruction form - syntax + `exec`, `SymRegs.symNeg`
+  and `symNeg_sound`, with `step_neg_sound`/`stepPre_neg_sound`/`stepSimp_neg_sound` in the
+  step engine. Axioms propext/Classical.choice/Quot.sound; no sorryAx. Full-library rebuild
+  relaunched after the change.
+- Path-sensitive memory (commit `27ef399`): `SMem.loadPaths` returns each possible load
+  value with its path condition (`e' = ae` / `e' ≠ ae` per newer write, other storage
+  classes skipped), and `SMem.loadPaths_concrete` proves every outcome is the concrete
+  value when its path holds (address nonnegativity still assumed). This replaces the
+  no-alias half of `SMem.Stable` at the memory level; it is not yet threaded through the
+  symbolic state/instruction steps. Axioms propext/Classical.choice/Quot.sound; no sorryAx.
+- Path-sensitive loads through the state (commit `b7a72df`): `SymState.loadPaths` yields one
+  state/memory outcome per path (`pc ++ st.path`), and `symLoadPaths_step_sound` proves each
+  outcome sound: if its path holds, the loaded register matches the concrete `OpLoad`
+  result (with `Holds.append`). Axioms propext/Classical.choice/Quot.sound; no sorryAx.
+  The general step engine still uses `SMem.Stable`.
+- Path-sensitive step variant (commit `73d88fe`): `SymState.stepPaths` (loads yield the
+  `loadPaths` outcomes, other instructions the ordinary step), `stepPaths_load_sound` and
+  `stepPaths_not_load`. Axioms propext/Classical.choice/Quot.sound (propext/Quot.sound for
+  the non-load lemma); no sorryAx.
+- OpCopyObject + full stepPaths coverage (commit `08ab5b1`): tenth instruction form
+  (`copy` in syntax/`exec`, `SymRegs.symCopy`, `symCopy_sound`,
+  `step_copy_sound`/`stepPre_copy_sound`/`stepSimp_copy_sound`), and path-sensitive step
+  soundness for every instruction via `stepPaths_sound_of_step` (`stepPaths_ibin_sound`,
+  `stepPaths_store_sound`, `stepPaths_fadd_sound`, `stepPaths_fdiv_sound`,
+  `stepPaths_select_sound`, `stepPaths_neg_sound`, `stepPaths_copy_sound`; loads use
+  `stepPaths_load_sound`). Axioms propext/Classical.choice/Quot.sound; no sorryAx.
+- Full-library confirmation: `lake -d lean build` → **Build completed successfully
+  (4027 jobs)**, exit 0, on the current tree (after the SymTerm/SymRegs exposure
+  changes). The earlier "build failed" was overlapping Lake processes in one build
+  directory, not a code error (a clean rerun passed with no error lines).
+- Modification-order reads-from (commit `262332d`): `ReadsFrom` now also requires
+  that no write to the read's location lies between the source and the read
+  (`ReadsFrom.no_write_between`), and `SameLoc` moved to the shared event section. Axioms:
+  propext; no sorryAx.
+- OpUConvert (commit `3c858e2`): eleventh instruction form (`uconvert` in syntax/`exec`,
+  `SymRegs.symUConvert` via `SymExpr.emod`, `symUConvert_sound`, plus step, pre-simplified,
+  post-simplified and path-sensitive wrappers). Axioms propext/Classical.choice/Quot.sound;
+  no sorryAx.
+- OpShiftLeftLogical (commit `1bd647b`): twelfth instruction form (`shl` in syntax/`exec`,
+  `SymExpr.shl`, `SymRegs.symShl` with the exponent reduced modulo its operand width,
+  `symShl_sound` via `pow_two_emod`/`mul_pow_two_emod`, and the four wrapper levels).
+  Full-library build after the change: success (4027 jobs, exit 0); axioms
+  propext/Classical.choice/Quot.sound; no sorryAx.
+- Reads-from coherence (commit `bb23cb7`): `rf_not_hb_back` - a read cannot happen-before
+  the write it reads from - derived from `AtomicCoherent`, `Ev.before_asymm` and
+  `before_of_hb_of_coherent`. Full-library build: success (4027 jobs, exit 0); axioms
+  propext/Quot.sound; no sorryAx.
+- hb antisymmetry (commit `6db167a`): `hb_antisymm_sameLoc` extends the antisymmetry
+  result from atomics to any two distinct accesses at one location (from `AtomicCoherent`,
+  `Ev.before_asymm` and `before_of_hb_of_coherent`). Full-library build: success (4027
+  jobs, exit 0); axioms propext/Quot.sound; no sorryAx.
+  Note: pointer addresses in `SymVal.ptr` are already symbolic (`SymExpr`) since the
+  write-list memory change (`a8827ce`); that earlier item is closed.
+- Load-path characterization (commits `b5bbabc`, `2bac37d`): `SMem.loadPaths_nil_iff` -
+  the path-sensitive load has no outcome exactly when no write targets the read's storage
+  class (so such a read gets initial memory). The design question for making the default
+  engine path-sensitive (relational step or a fresh symbolic value plus valuation update)
+  is recorded as SPIRV_PORT.md §6 item 11. Full-library build: success (4027 jobs, exit 0);
+  axioms propext/Quot.sound; no sorryAx.
+- Path-sensitive default load step (commit `945d898`): `SymState.loadStep` returns the
+  `loadPaths` outcomes, or - when no write targets the read's storage class - one outcome
+  binding the result to zero (initial memory). `loadStep_sound` proves every outcome sound
+  if its path holds, given nonnegative addresses and zero initial memory. Full-library
+  build: success (4027 jobs, exit 0); axioms propext/Classical.choice/Quot.sound; no sorryAx.
+- Load-model relationship (commit `93ec708`): `SMem.load_mem_loadPaths` - under
+  `SMem.Stable`, every syntactic load result is a path-sensitive outcome whose path
+  condition holds, so the Stable-based load theorem is a branch of the path-sensitive one
+  (the retirement-by-derivation option; the old theorem is kept, not deleted). Full-library
+  build: success (4027 jobs, exit 0); axioms propext/Classical.choice/Quot.sound; no sorryAx.
+- Path-sensitive default load (commit `16e1c8d`): `SymState.step`'s load case now takes the
+  first `loadPaths` outcome (path extended); the `stepRegs` load branch was removed and
+  `step_load_sound`/`stepPre_load_sound`/`stepSimp_load_sound` were re-proved path-based
+  (requiring the outcome path to hold); `step_path` is now stated for non-load
+  instructions. The `SMem.Stable`-based load survives only as a library theorem.
+  Full-library build: success (4027 jobs, exit 0); axioms
+  propext/Classical.choice/Quot.sound; no sorryAx.
+- Value-aware reads-from (commit `7226bd7`): `Ev` carries `val : Option Int` (written value
+  for stores, read value for loads, recorded by `stepEvents` via `accessKinds`), and
+  `ReadsFrom` requires the read to observe the write's value (`e2.val = e1.val`) in addition
+  to same location, no intervening write and log order. `raceFree_of_separated`,
+  `hb_of_readsFrom` and `rf_not_hb_back` re-proved; atomics still record no value.
+  Full-library build: success (4027 jobs, exit 0); no sorryAx.
+- Atomic event values (commit `00bf183`): `accessKinds` records the pre-operation
+  value an atomic reads, so `Ev.val` covers stores (written value), loads (read value) and
+  atomics (old value); `raceFree_of_separated` and `rf_not_hb_back` re-checked.
+  Full-library build: success (4027 jobs, exit 0); no sorryAx.
+- Total log order (commit `c60aab6`): `Ev.before_total` - log order is total on distinct events of a duplicate-free log (the modification order a memory model assumes). Full-library build: success (4027 jobs, exit 0); axioms propext; no sorryAx.
+- Write-write/rf-mo coherence (commit `c60aab6`): `SameLoc.trans`, `ww_coherence`
+  (hb-ordered distinct writes at one location follow modification order) and `rf_mo` (a
+  write that hb-follows the source of a read cannot intervene before that read) proved in
+  `Vulkan.lean`. Full-library build: success (4027 jobs, exit 0); axioms propext (no sorryAx).
+- Read-write/from-read coherence (commit `72fee9a`): `rw_coherence` (a write hb-after a
+  read is mo-after the read's source) and `fr_coherence_hb` (a write hb-before a read is
+  mo-before the read's source), both under a duplicate-free log and coherence; uses
+  `Ev.before_total`/`ReadsFrom.no_write_between`. Full-library build: success (4027 jobs,
+  exit 0); axioms propext/Quot.sound; no sorryAx.
+- Step-level SymTerm bridge (commits `a2adf42`, `6304873`): lifted `MatchTerms`/`MatchTermsMap`
+  ibin correspondence to the actual path-carrying `SymState.step`/`stepRegs` engine
+  (`stepRegs_ibin_matchTerms`, `step_ibin_matchTerms`, and `*Map` forms) in
+  `lean/PtxSem/Spirv/Bridge.lean`. Full-library build: success (4027 jobs, exit 0);
+  axioms propext/Classical.choice/Quot.sound (no sorryAx).
+- SymTerm bridge for copy (commit `47e6a68`): `symCopy_matchTerms`/`step_copy_matchTerms`
+  and `*Map` forms preserve the `MatchTerms`/`MatchTermsMap` correspondence across
+  `OpCopyObject` in the path-carrying `SymState.step`. Full-library build: success (4027
+  jobs, exit 0); axioms propext/Classical.choice/Quot.sound; no sorryAx.
+- ReadsFrom well-formedness (commit `9d9f3dd`): `ReadsFrom.src_mem`, `ReadsFrom.read_mem`,
+  `ReadsFrom.src_before_read` in `Vulkan.lean`. Full-library build: success (4027 jobs,
+  exit 0); axioms propext; no sorryAx.
+- Read-read coherence (commit `aa7119b`): `rr_coherence` (CoRR) - two hb-ordered reads
+  from different writes to the same location observe sources in modification order.
+  Full-library build: success (4027 jobs, exit 0); axioms propext/Quot.sound; no sorryAx.
+- Barrier symbolic soundness (commit `459e77e`): `step_barrier_sound`,
+  `step_controlBarrier_sound`, `step_memoryBarrier_sound` (single-invocation no-op
+  semantics) in `Symbolic.lean`. Full-library build: success (4027 jobs, exit 0); axioms
+  propext/Classical.choice/Quot.sound; no sorryAx.
+- Return symbolic soundness (commit `6d5e350`): `step_return_sound` for `OpReturn`
+  (status-only change; MatchWith regs/mem/path preserved). Full-library build: success
+  (4027 jobs, exit 0); axioms propext/Classical.choice/Quot.sound; no sorryAx.
+- SymTerm frame for uconvert/neg (commit `7ee5b1e`): `step_uconvert_matchTerms_frame` and
+  `step_neg_matchTerms_frame` preserve `MatchTerms` on non-destination registers across
+  `OpUConvert`/`OpSNegate` path-carrying steps. Full-library build: success (4027 jobs,
+  exit 0); axioms propext; no sorryAx.
