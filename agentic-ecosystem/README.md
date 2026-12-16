@@ -101,12 +101,13 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
     - `Ch 2 / Vendor strategic moves infographic`: Interactive cards by vendor/cross-cutting hyperscaler showing strategic move, evidence, risk, and test.
 
 #### Ch 3. Customer agentic deployments
-- **Subheadings**: Named deployments; cloud homes; workload families; evidence limits; 2026–2030 trajectory.
+- **Subheadings**: Named deployments; cloud homes; workload families; evidence limits (announced vs shipped vs measured); 2026–2030 trajectory with forecast vintages.
   - Artifacts:
     - `Ch 3 / Named deployments table`: Customer, cloud/provider, public deployment, workload, infrastructure signal, confidence.
     - `Ch 3 / Provider footprints table`: Provider, named customer/partner, deployment, implied agent workload.
     - `Ch 3 / Workload families table`: Family, named examples, workload shape, what matters, rack implication.
     - `Ch 3 / Trajectory table`: Period, workloads, racks/memory, facilities/power, economics.
+    - `Ch 3 / Evidence discipline table`: Deployment, announced / shipped / measured status, what the evidence does not show.
     - `Ch 3 / Deployments at a glance infographic`: Interactive cards with confidence tags and links to detailed tables.
 
 #### Ch 4. Detailed customer needs by segment
@@ -124,6 +125,7 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
     - `Ch 4 / Ranked product picks tables`: Per segment, ranked agentic/inference/training picks.
     - `Ch 4 / Planning-mix pie charts`: One interactive pie per segment; estimate-tagged, not measured market share.
     - `Ch 4 / Ranked preferences infographic`: Interactive cards showing rank 1 and full ranking on hover/click.
+    - `Ch 4 / Segment needs radar chart`: Qualitative radar of infrastructure needs by segment (estimate-tagged, not measured).
 
 #### Ch 5. Market sizing
 - **Subheadings**: Forecast vintages and scope; hyperscaler capex; serviceable market; segment spend.
@@ -253,20 +255,25 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
     - `Ch 15 / Intel accelerator engines table`: QAT/IAA/DSA/AMX and where they help.
     - `Ch 15 / XPU/unified-memory workstation tables`: Relevant options and status.
     - `Ch 15 / Host-platform implications infographic`: Interactive vendor cards with full reasoning and confidence chips.
+    - `Ch 15 / Four optimization points table`: Ranked optimization points for rack/host design, gain, cost, test of success.
 
 ### Part IV: Agentic workloads and software
 #### Ch 16. Anatomy of agentic workloads
-- **Subheadings**: Workload families; session shape; token pattern; dominant resource; latency sensitivity; training vs inference.
+- **Subheadings**: Workload families; session shape; session-memory budget; token pattern; dominant resource; latency sensitivity and cascading latency; SMT and determinism; training vs inference.
   - Artifacts:
     - `Ch 16 / Workload anatomy table`: Workload, typical session, token pattern, dominant resource, latency sensitivity.
     - `Ch 16 / Training vs inference table`: Frontier lab training vs inference/serving obstacles.
     - `Ch 16 / Segment footprint tables`: Frontier labs/clouds/neoclouds/enterprises CPU/GPU/network/storage/software stack.
+    - `Ch 16 / Session-memory budget table`: Component (weights, KV, sandbox/tool state, snapshot), per-session share, host headroom implication; illustrative stacked companion chart, estimate-tagged.
+    - `Ch 16 / SMT and determinism table`: Workload, SMT on/off and determinism need, latency/throughput/reproducibility trade-off.
+    - `Ch 16 / Cascading latency table`: Slow stage, retry/queue amplification, end-to-end effect across steps and fan-out.
 
 #### Ch 17. Orchestration, snapshots, and scheduling
-- **Subheadings**: Durable orchestration; session scheduling; sandbox isolation tiers; snapshot/restore; KV-aware routing.
+- **Subheadings**: Durable orchestration; session scheduling; sandbox isolation tiers; snapshot/restore; spot capacity and failover; KV-aware routing.
   - Artifacts:
     - `Ch 17 / Isolation tiers table`: Isolation, used by, start/resume, trade-off.
     - `Ch 17 / Orchestration flow mermaid`: Request -> orchestrator -> scheduler -> sandbox -> model -> tools -> audit.
+    - `Ch 17 / Spot capacity table`: Capacity type, interruption risk, checkpoint/resume cost, when snapshot-resumable agents can use each tier (pricing-page sourced, dated).
 
 #### Ch 18. Multi-agent swarms
 - **Subheadings**: Swarm patterns; failure modes; scaling rules; snapshot/fork; concurrency vs total agents.
@@ -324,6 +331,7 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
     - `Ch 23 / Bust exposure table`: Debt, commitments, debt/revenue, exposure rating; highlight High/Medium-high rows.
     - `Ch 23 / Fleet mix tables`: CPU and accelerator vendor mix estimates with confidence/basis.
     - `Ch 23 / Fleet mix chart/infographic`: Interactive visual of estimated CPU/accelerator mix.
+    - `Ch 23 / Vendor watch-list infographic`: Interactive per-player cards — what to watch, trigger, what would change the assessment.
 
 #### Ch 24. Strategic priorities: AMD, Nvidia and Arm (current snapshot)
 - **Subheadings**: Top priority; evidence so far; main risk; what to watch.
@@ -331,10 +339,11 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
     - `Ch 24 / Strategic priorities table`: Company, top priority, evidence, main risk, what to test.
 
 #### Ch 25. Vendor claims: a critical audit
-- **Subheadings**: Headline vs conservative reading; claim audit; bake-off protocol; what to use.
+- **Subheadings**: Headline vs conservative reading; claim patterns; claim audit; bake-off protocol; what to use.
   - Artifacts:
     - `Ch 25 / Claim multiplier chart`: Log-scale headline multiplier vs most conservative defensible reading.
     - `Ch 25 / Claim-by-claim audit table`: Claim, headline, why bigger, matched/independent reading, verdict.
+    - `Ch 25 / Claim patterns table`: Pattern (best-figure selection, substituted bandwidth, unloaded-system numbers, etc.), how to detect it, matched reading; plus where vendors are understated.
     - `Ch 25 / What to use table`: Quantity, working value, basis.
 
 #### Ch 26. Job-posting intelligence: what the major players may be thinking
