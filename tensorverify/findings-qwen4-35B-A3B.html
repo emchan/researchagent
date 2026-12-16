@@ -274,7 +274,7 @@ and <b>coherence / exclusivity</b> (who may observe or mutate a cell while anoth
 Table 2.1 summarizes; the subsections detail each family.
 </p>
 
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1500px">
 <caption><b>Table 2.1.</b> ISA comparison table across architectures (the README-required table): instruction categories &mdash; data movement, compute/GEMM, synchronization, coherence/exclusivity &mdash; compared across the target ISA families. &ldquo;SIMT&rdquo; = single-instruction,
 multiple-thread; &ldquo;engine stream&rdquo; = independently sequenced data-path engines.</caption>
 <thead><tr>
@@ -1084,7 +1084,7 @@ def attention_fwd(q_ptr, k_ptr, v_ptr, o_ptr, seqlen, d: tl.constexpr,
 <p class="small"><b>Semantic delta:</b> attention composes all three problems — GEMM accumulation order (QK<sup>⊤</sup>), online-softmax rescaling, and producer/consumer synchronization (the mbarrier predicates above). This is why SentryWard targets exactly this kernel class, and why the happens-before model (<a href="#s3math">§3.6</a>) is the load-bearing abstraction.</p>
 <h3 id="s39">3.9 Lean cheat sheet</h3>
 <p>A compact reference for readers meeting Lean 4 here for the first time; the six conceptual pillars below are summarized from the official <em>Functional Programming in Lean</em> book (see the <a href="#ov-lean">executive-summary &ldquo;Lean in a nutshell&rdquo; tab</a>).</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1700px">
 <caption><b>Table 3.2.</b> Lean 4 cheat sheet: language basics, function syntax, and the tactics you will actually use.</caption>
 <thead><tr><th>Area</th><th>Form</th><th>Meaning / notes</th></tr></thead>
 <tbody>

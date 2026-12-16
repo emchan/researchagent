@@ -82,7 +82,7 @@ The economic asymmetry is worth stating plainly: training spend is concentrated 
 The same workload families map onto four buyer segments with distinct footprints. The table below gives the CPU/GPU/network/storage/software profile per segment as of this snapshot; where a segment's internals are not public (managed-service internals, neocloud contracts), the cell says so rather than guessing. Confidence varies by row and is carried in the final column.
 </p>
 <span class="figure-label">Ch 16 / Segment footprint tables</span>
-<table>
+<table style="min-width:1400px">
 <caption>Segment footprints — frontier labs / hyperscaler clouds / neoclouds / self-hosted enterprises (snapshot 2026-12-08)</caption>
 <tr><th>Segment</th><th>CPU</th><th>GPU / accelerator</th><th>Network</th><th>Storage</th><th>Software stack</th><th>Confidence</th></tr>
 <tr><td>Frontier labs</td><td>Dense server x86/Arm for data prep + control plane; co-designed hosts (e.g., 88-core Vera CPUs in NVL144, <span class="tag tag-reported">reported</span>)</td><td>Largest racks: NVL-class (144 Rubin GPUs/rack reported) and multi-GW commitments (OpenAI 6 GW, Meta 6 GW with AMD Helios; Anthropic ≤2 GW — <span class="tag tag-reported">reported</span>, allocation-contingent)</td><td>Private scale-up domains (NVLink6 / UALink-class) + custom scale-out; interconnect is the moat</td><td>Petabyte-class checkpoint + dataset stores; throughput-engineered</td><td>Mostly in-house; serving stacks partially bought; RL post-training pipelines proprietary</td><td><span class="tag tag-estimate">estimate</span> — public signals are commitments, not BOMs</td></tr>

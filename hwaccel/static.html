@@ -23,7 +23,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent
 .tag{display:inline-block;font-size:.66rem;font-weight:700;border-radius:999px;padding:.08em .5em;color:var(--onaccent)}
 .t-high{background:var(--bad)}.t-medium{background:var(--amber)}.t-info{background:var(--muted)}
 #q,#sev{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.4em .7em;font-size:.9rem}
-#ai{position:fixed;right:12px;bottom:14px;z-index:90;background:var(--amber);color:var(--warnink);font-weight:700;
+#ai-notice{position:fixed;right:12px;bottom:14px;z-index:90;background:var(--amber);color:var(--warnink);font-weight:700;
 font-size:.74rem;border-radius:10px;padding:.5em .8em;max-width:230px}
 .filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.5em 0}
 .back{display:inline-block;background:var(--accent);color:var(--onaccent);border-radius:8px;padding:.4em .9em;
@@ -86,7 +86,7 @@ tensorverify · applications · aihw · llm · disruptive · agentic-ecosystem</
 </main>
 <footer>hwaccel static-analysis aggregate · AI-generated — may contain mistakes; verify claims against source.
 Shared scaffolding: <a href="../REPORTING.md">REPORTING.md</a>.</footer>
-<div id="ai">⚠ AI-generated — may contain mistakes. Verify important claims against the cited sources.</div>
+<div id="ai-notice">⚠ AI-generated — may contain mistakes. Verify important claims against the cited sources.</div>
 <script>
 (function(){
   var q=document.getElementById('q'),sev=document.getElementById('sev'),count=document.getElementById('count');

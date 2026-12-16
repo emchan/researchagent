@@ -911,7 +911,7 @@ flowchart LR
 <p>Vendor priorities below are analytical judgments (<span class="tag tag-estimate">estimate</span>) derived from verified 2026 moves; they are this book's reading of strategy, not vendor statements. The pattern across all ten: <strong>everyone is racing the same two clocks</strong> — power availability for their buyers, and evidence credibility for themselves. NVIDIA defends the scale-up domain while the Rubin roadmap absorbs reported spec-cut scrutiny; AMD converts headline GW into shipped racks; the clouds set inference price floors; the neoclouds survive concentration.</p>
 <p>For Oracle, CoreWeave, and Lambda specifically, no company-verified facts were gathered in this research pass; their rows are marked as inference from market position and should be treated as hypotheses to test (Ch 26's job-posting intelligence is the right follow-up). The dependency chain diagram after the tables shows how vendor priorities chain into buyer priorities — a vendor missing its priority propagates downstream.</p>
 <span class="figure-label">Ch 9 / Vendor priority tables (NVIDIA / AMD / Intel / Arm / AWS / Google / Microsoft / Oracle / CoreWeave / Lambda)</span>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <caption>Vendor, top priority (this book's reading), evidence anchor, main risk, first test — all strategy reads are <span class="tag tag-estimate">estimate</span> unless anchored to <span class="tag tag-reported">reported</span> facts</caption>
 <tr><th>Vendor</th><th>Top priority</th><th>Evidence anchor</th><th>Main risk</th><th>First test</th></tr>
 <tr><td>NVIDIA</td><td>Defend scale-up dominance through Rubin ramp; restore roadmap credibility</td><td>Vera Rubin NVL144 volume production 2026; reported spec cuts (HBM4 pin 11.7→9.6 Gbps; Rubin CPX slippage) <span class="tag tag-reported">reported</span>/<span class="tag tag-unverified">unverified</span></td><td>Buyer power bills → dual-sourcing (Meta pattern)</td><td>Delivered MFU at customer sites vs roadmap</td></tr>
@@ -965,7 +965,7 @@ flowchart TD
 <p>The user-added Ch 9 requirement: identify which points / objectives every relevant hardware, rack, infrastructure, cloud, software, runtime, kernel, memory + networking, sandboxing, orchestration, serving, training, inference, agentic-workflow, managed-service, and repo-mentioned solution <em>actually optimizes for</em> — with source-present, vendor-claimed, inferred, measured, and unchecked variants kept distinct, competing solutions + versions + baselines + target customers + conditions recorded, and trade-offs / non-goals / sacrifices explicit. The table below is the authoritative optimization-targets record; vendor marketing is treated as claims to test, not conclusions.</p>
 <p class="figure-label">Ch 9 / Optimization-targets table</p>
 <div class="chart-wrap" style="max-width:100%;overflow-x:auto">
-<div class="tablewrap"><table class="sortable" id="ch9-opttargets">
+<div class="tablewrap"><table class="sortable" id="ch9-opttargets" style="min-width:1400px">
 <thead><tr><th>Solution (class)</th><th>Type</th><th>Source / version</th><th>Primary objectives (density · performance · cost · scale)</th><th>What it does NOT optimize (non-goals)</th><th>Trade-offs / sacrifices</th><th>Target workload + conditions</th><th>Evidence</th></tr></thead>
 <tbody>
 <tr><td>NVIDIA Vera Rubin NVL144 / Kyber</td><td>rack (scale-up domain)</td><td>vendor roadmap + Hot Chips 2026 coverage; 144 GPUs/rack, ~3.6 EF FP4, 288 GB HBM4/GPU (22 TB/s class), ~600 kW Kyber class</td><td><strong>density + performance</strong>: FLOPS/rack, tokens/s/rack, scale-up BW; cost per token at high utilization</td><td>idle cost, small-batch latency, single-rack footprint, vendor-neutral portability</td><td>power/cooling ceiling; liquid-cooling dependency; lock-in to NVLink/NVSwitch domain</td><td>frontier training + high-utilization serving; grid-connected liquid-cooled halls</td><td><span class="tag tag-reported">reported</span> (vendor); roadmap kW = <span class="tag tag-estimate">estimate</span></td></tr>
@@ -1818,7 +1818,7 @@ The economic asymmetry is worth stating plainly: training spend is concentrated 
 The same workload families map onto four buyer segments with distinct footprints. The table below gives the CPU/GPU/network/storage/software profile per segment as of this snapshot; where a segment's internals are not public (managed-service internals, neocloud contracts), the cell says so rather than guessing. Confidence varies by row and is carried in the final column.
 </p>
 <span class="figure-label">Ch 16 / Segment footprint tables</span>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <caption>Segment footprints — frontier labs / hyperscaler clouds / neoclouds / self-hosted enterprises (snapshot 2026-12-08)</caption>
 <tr><th>Segment</th><th>CPU</th><th>GPU / accelerator</th><th>Network</th><th>Storage</th><th>Software stack</th><th>Confidence</th></tr>
 <tr><td>Frontier labs</td><td>Dense server x86/Arm for data prep + control plane; co-designed hosts (e.g., 88-core Vera CPUs in NVL144, <span class="tag tag-reported">reported</span>)</td><td>Largest racks: NVL-class (144 Rubin GPUs/rack reported) and multi-GW commitments (OpenAI 6 GW, Meta 6 GW with AMD Helios; Anthropic ≤2 GW — <span class="tag tag-reported">reported</span>, allocation-contingent)</td><td>Private scale-up domains (NVLink6 / UALink-class) + custom scale-out; interconnect is the moat</td><td>Petabyte-class checkpoint + dataset stores; throughput-engineered</td><td>Mostly in-house; serving stacks partially bought; RL post-training pipelines proprietary</td><td><span class="tag tag-estimate">estimate</span> — public signals are commitments, not BOMs</td></tr>
@@ -2674,7 +2674,7 @@ engines decide what the bytes mean.</p>
 <h3>Next steps by player: prioritized moves and dependency tests</h3>
 
 <p class="figure-label">Ch 21 / Next steps by player table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Player</th><th>Next step (as of 2026-12-08)</th><th>Why</th><th>Where argued/test</th></tr>
 </thead>
@@ -2746,7 +2746,7 @@ engines decide what the bytes mean.</p>
 <h3>Performance/throughput next steps: workload fit and co-design</h3>
 
 <p class="figure-label">Ch 22 / Performance/throughput next steps table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Workload</th><th>Bottleneck</th><th>Memory</th><th>Interconnect</th><th>Host</th><th>Storage</th><th>Cooling</th></tr>
 </thead>
@@ -2935,7 +2935,7 @@ engines decide what the bytes mean.</p>
 <h3>Bust exposure: debt, commitments, exposure rating</h3>
 
 <p class="figure-label">Ch 23 / Bust exposure table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Company</th><th>Debt</th><th>Commitments</th><th>Debt/Revenue</th><th>Exposure rating</th></tr>
 </thead>
@@ -2990,7 +2990,7 @@ engines decide what the bytes mean.</p>
 <h3>Fleet mix: CPU and accelerator vendor mix estimates</h3>
 
 <p class="figure-label">Ch 23 / Fleet mix tables</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Segment</th><th>CPU vendor mix (estimate)</th><th>Accelerator vendor mix (estimate)</th><th>Confidence/basis</th></tr>
 </thead>
@@ -3059,7 +3059,7 @@ try {
 <h3>Strategic priorities table</h3>
 
 <p class="figure-label">Ch 24 / Strategic priorities table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Company</th><th>Top priority</th><th>Evidence so far</th><th>Main risk</th><th>What to test</th></tr>
 </thead>
@@ -3161,7 +3161,7 @@ try {
 <h3>Claim-by-claim audit table</h3>
 
 <p class="figure-label">Ch 25 / Claim-by-claim audit table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Claim</th><th>Headline</th><th>Why bigger</th><th>Matched/independent reading</th><th>Verdict</th></tr>
 </thead>
@@ -3289,7 +3289,7 @@ try {
 <h3>Company signals: what postings say</h3>
 
 <p class="figure-label">Ch 26 / Company signals table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Company</th><th>Postings say (open roles, read 2026-12-04 unless noted)</th><th>Hypothesis</th><th>Confidence</th></tr>
 </thead>
@@ -3655,7 +3655,7 @@ try {
 <h3>Red-team scenario table</h3>
 
 <p class="figure-label">Ch 29 / Red-team scenario table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Scenario</th><th>Likelihood (estimate)</th><th>Trigger signals</th><th>Rack impact</th><th>Companies that benefit</th><th>Companies that lose</th><th>Verdict / red-team option</th></tr>
 </thead>
@@ -3857,7 +3857,7 @@ try {
 <h3>Source notes</h3>
 
 <p class="figure-label">Appendix B / Source notes table</p>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table style="min-width:1400px">
 <thead>
 <tr><th>Source</th><th>What it supports</th><th>Caveats</th><th>Access / status</th></tr>
 </thead>

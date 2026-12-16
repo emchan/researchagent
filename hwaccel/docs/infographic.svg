@@ -7,7 +7,7 @@
 <svg width="1906pt" height="669pt"
  viewBox="0.00 0.00 1906.40 669.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 662.2)">
-<title>G</title>
+<title>Toolchain dependency graph</title>
 <polygon fill="white" stroke="transparent" points="-7.2,7.2 -7.2,-662.2 1899.2,-662.2 1899.2,7.2 -7.2,7.2"/>
 <!-- LLVM -->
 <g id="node1" class="node">

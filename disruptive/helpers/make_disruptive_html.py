@@ -798,8 +798,8 @@ _t1 = (f'<p>Findings by timeframe (counts): {_counts_line}. High-impact rows bel
        f'defined as Likely impact 4–5 ({len(hi)} of {len(F)} findings), ordered by timeframe then impact.</p>\n'
        '<p class="figure-label">Executive summary / Table 1 — high-impact findings (Likely impact 4–5) by timeframe</p>\n'
        '<div class="tablewrap"><table class="sortable"><colgroup>'
-       '<col style="min-width:180px"><col style="min-width:110px"><col style="min-width:56px">'
-       '<col style="min-width:70px"><col style="min-width:90px"><col style="min-width:320px">'
+       '<col style="min-width:320px"><col style="min-width:150px"><col style="min-width:56px">'
+       '<col style="min-width:70px"><col style="min-width:90px"><col style="min-width:460px">'
        '</colgroup>\n<thead><tr><th>Finding</th><th>Timeframe</th><th>Impact</th>'
        '<th>Disruption</th><th>Confidence</th><th>Description</th></tr></thead>\n<tbody>\n'
        + '\n'.join(_t1_rows) + '\n</tbody>\n</table></div>\n')
@@ -880,11 +880,11 @@ h = h[:rm.end(2)] + '\n' + new_ref_rows + h[rm.end(2):]
 #     sticky thead solid bg + z-index; frozen first column).
 import html as _htmlmod
 
-COL_CW = 7.0            # px per character at the .85rem (13.6px) table font
+COL_CW = 7.8            # px per character at the .85rem (13.6px) table font
 COL_PAD = 20            # cell padding + border slack
 COL_FLOOR = 56          # narrowest any column is allowed to be
-COL_CAP = 280           # widest a single column may demand from min-widths
-CELL_TARGET_LINES = 6   # volume sizing: longest cell wraps to ~this many lines
+COL_CAP = 340           # widest a single column may demand from min-widths
+CELL_TARGET_LINES = 4   # volume sizing: longest cell wraps to ~this many lines
 WIDE_SUM = 1000         # min-width sum above which a table is treated as "wide"
 WIDE_COLS = 8            # column count at/above which a table is treated as "wide"
 

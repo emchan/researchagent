@@ -65,7 +65,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc figure{max-width:100%}
 #dispatch .doc{max-width:1720px}
 .doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
-.ai-float{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+#ai-notice{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
 .doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
 .doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
 .doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
@@ -75,7 +75,7 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:var(--blue)}
 .doc .chain-link{width:2px;background:var(--line);min-height:18px}
 .doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
-.ai-float b{color:var(--aif-b)}
+#ai-notice b{color:var(--aif-b)}
 table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
 table.cov td{text-align:center}table.cov td.c-cuda{background:var(--cov-cuda)}table.cov td.c-non{background:var(--cov-non)}
 table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--cov-tot);font-weight:700}
@@ -92,8 +92,9 @@ table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--c
 ol.steps{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
 ol.steps li{margin:7px 0}
 .tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
-#mastertbl{font-size:12px;min-width:1500px}
+#mastertbl{font-size:12px;min-width:2200px}
 #mastertbl thead th{position:sticky;top:0;z-index:2}
+.doc .tblwrap>table{min-width:1400px}
 .hint{color:var(--mut);font-size:12px}
 ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
 #swot{table-layout:fixed}#swot th:nth-child(1){width:150px}
