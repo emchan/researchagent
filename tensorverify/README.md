@@ -66,7 +66,7 @@ SPIR-V is a relevant portable kernel ISA for Vulkan compute (analogous to PTX as
    - **Specification languages and formal methods (TLA+, etc.)**
      - **Leslie: TLA in Lean 4** — a shallow embedding of TLA in Lean 4 — <https://github.com/rupakm/leslie>
      - **TLA+** — Wikipedia — <https://en.wikipedia.org/wiki/TLA%2B>
-     - **TLA+ to Lean 4 Rosetta Stone** — indicogni — <https://indicogni.com/learn/prove-it/reference/tla-to-lean>
+     - **TLA+ to Lean 4 Rosetta Stone** — indicogni — <https://indicogni.com/learn/prove-it/26-state-machines/05-spec-first-with-an-agent/>
      - **Hydro Lean, TLA+ and Veil** — Hydro — <https://hydro.run/docs/hydro-lean/using/comparison/>
      - **The internet discovers TLA+. Now what?** — Reasonable — <https://reasonable.io/blog/tla-tutorial/>
      - **Fizzbee** — formal methods language for distributed systems, microservices, and cloud applications — <https://github.com/fizzbee-io/fizzbee>

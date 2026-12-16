@@ -1754,6 +1754,11 @@ __PANELS__
             if re.match(r"\d+\.", _t):
                 _rows.append(f'<tr><td>Concept diagram — {html.escape(_t)}</td><td>Academy</td><td>Kernel-family concept diagram</td><td><a href="#{html.escape(_hid)}">Open</a></td></tr>')
     page = page.replace("__ACADLIST__", "\n".join(_rows))
+    # Liquid-safety: PTX operands ({%0,...}) and mermaid labels ({{...}}) in
+    # embedded code/diagrams must not survive as literal Liquid sequences in the
+    # emitted HTML (the .md sources are {% raw %}-wrapped; the HTML is not).
+    # Entity-encode the opening brace; browsers/mermaid decode it identically.
+    page = page.replace("{%", "&#123;%").replace("{{", "&#123;{")
     # Reader theme + layout switcher (shared reader_controls): default layout is
     # this page's committed layout (horizontal tabs); sidebar mode re-renders the
     # tab list as a vertical sidebar column. Light/Dark/Auto persists via ra-theme.
