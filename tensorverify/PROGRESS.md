@@ -1,7 +1,7 @@
 # tensorverify — progress log
 
 Running log of partial results, written as work proceeds (README directive:
-"write out partial results while processing"). Last updated: 2026-12-12.
+"write out partial results while processing"). Last updated: 2026-12-16.
 
 ## Deliverable status
 
@@ -579,3 +579,75 @@ Per user request, the bring-up target set now considers three GPUs:
   `step_neg_matchTerms_frame` preserve `MatchTerms` on non-destination registers across
   `OpUConvert`/`OpSNegate` path-carrying steps. Full-library build: success (4027 jobs,
   exit 0); axioms propext; no sorryAx.
+
+## 2026-12-16 — log backfill: TensorLean commits `432ea1a`…`8ae3893` (grouped)
+
+Backfill of the ~100 local `spirv-port-attempt` commits landed after `7ee5b1e` (none
+pushed). Verified state at `8ae3893`: `LAKE_JOBS=2 lake -d lean build` → **Build
+completed successfully (4027 jobs)**, exit 0; `grep -R "sorry\|admit" lean/PtxSem/Spirv/`
+→ no matches; sampled `#print axioms` on landed SPIR-V theorems → only
+propext/Classical.choice/Quot.sound, no sorryAx.
+
+- Symbolic bitwise ops (`56383d2`, `f959c61`, `8b3a489`, `2dfa4cb`): `SymExpr`
+  band/bor/bxor via `Nat.land`/`lor`/`xor`, `symIBin_bitwise_sound`, bitwise
+  `SymExpr.Supported`/`toTerm_eval` and `MatchTerms` correspondence.
+- Simplification operand-read integration (`a413a1b`, `ddfbbfa`, `a2f927d`, `24aaa8b`,
+  `0fa0f7c`, `3e03ac8`): `SymExpr.simplify`/`SymVal.simplify` threaded into ibin/neg,
+  fadd/fdiv, uconvert/sconvert, select/shl and copy operand reads;
+  `SymRegs.stepRegsSimp`/`SymState.stepPre` with `stepPre_regs_eq_stepRegsSimp`.
+- Path-carrying memory theory (`74d4a3a`…`05a6a63`, `2962637`): load/store path
+  properties (same/diff address, diff storage class), `loadStep` mem preservation and
+  degenerate-pointer property, `loadPaths_path_mono`, store-then-load symbolic/concrete
+  properties, non-store step/path memory invariants.
+- Named Vulkan bundles (`4581959`, `ad297da`, `86d20c6`, `226f3f7`, `6a6ae37`, `26eae8f`,
+  `0bb8763`, `94c10cd`, `796d0cd`): `VulkanAxiomSubset` + `Consistent` log predicate,
+  named projections (mo/rf/sc-per-location/CoWW/CoRW/CoWR/CoRR), hb/mo interaction
+  projections, coherence no-cycle bundle packaged on `Consistent`.
+- OpSConvert end-to-end (`3d5f6e2`): syntax/exec/symbolic soundness (step/stepSimp/
+  stepPre/stepPaths) + bridge frame.
+- Simplification bridge semantic recovery (`c3b00f9`, `8ae3893`): eval-level commuting
+  (`SymExpr.simplify_supported`, `SymExpr.toTerm_simplify_eval`) and original-rf-shaped
+  semantic recovery (`ibin/neg/copy_simplified_term_sem_eq_original`); register-level
+  structural original-rf recovery was still open (now in scope — see below).
+- `SPIRV_PORT.md` §7 updated honestly (`5e23e52`).
+
+## 2026-12-16 — §7 scope decision: maximal scope on all four gaps (user)
+
+User selected the maximal option for each SPIRV_PORT.md §7 structural gap:
+
+1. **Full Vulkan memory model** (1B): encode the relevant Vulkan memory-model
+   axioms/interactions (scopes, storage classes, availability/visibility chains,
+   synchronizes-with variants, RMWs, fences/barriers) and prove the standard
+   interaction/litmus theorems.
+2. **Full symbolic-array theory** (2B): first-class symbolic array/memory model
+   (select/store arrays, aliasing rules) with equivalence to `SMem` and
+   symbolic-exec equivalence theorems.
+3. **Structural original-rf recovery** (3B): refactor the bridge so the register-level
+   correspondence recovers original-rf-shaped terms structurally/equationally, not only
+   semantically.
+4. **Broad ISA push** (4C): keep adding ops/control flow toward real kernels.
+
+Work sequence (dependency order): (2) symbolic-array theory → (3) structural original-rf
+recovery → (1) full Vulkan memory model → (4) broad ISA push. Each increment lands as a
+verified local commit on `spirv-port-attempt` (never pushed), with build + sorry/admit
+grep + axiom checks recorded here.
+
+- **In progress:** symbolic-array theory — new module `lean/PtxSem/Spirv/SymArray.lean`:
+  first-class `SArray` (select/store laws), pointwise and path-conditioned equivalence,
+  aliasing rules, `SMem` bridge views (`toArray` concrete-address view, `symView`
+  syntactic view), concrete-memory equivalence theorem. Draft written; two defects
+  found in review and fixed before first build (a false `write_write_diff_sc` statement
+  removed, `write_comm`/`write_write_same` proofs made robust).
+
+## 2026-12-16 — `tensorverify/spirv/` mirror of the TensorLean port footprint
+
+New folder `tensorverify/spirv/` mirrors every file the SPIR-V port changes in
+`/home/emchan/TensorLean` (branch `spirv-port-attempt`, base: local `main` at
+`d83b242`): `SPIRV_PORT.md`, all 9 `lean/PtxSem/Spirv/*.lean` modules (incl. the
+in-progress `SymArray.lean`), full copies of the two touched upstream files
+(`Symbolic/SymRegs.lean`, `Symbolic/SymTerm.lean`), `upstream-changes.patch`
+(attribute-only `@[expose]` diff vs. the branch point), and `local-env/` (the
+uncommitted container-build plumbing). Kept in sync by `spirv/sync-from-tensorlean.sh`
+— run after each landed TensorLean increment, then commit here. Mirror verified
+byte-identical to the source at sync time.
+
