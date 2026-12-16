@@ -153,6 +153,7 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
     - `Ch 8 / Deployments table`: Operator, agent pattern, hardware posture, confidence.
     - `Ch 8 / Frontier lab footprint table`: Lab, revenue/compute signal, commitments, notes.
     - `Ch 8 / Hyperscaler platform comparison table`: AWS/Azure/Google platform dimensions.
+    - `research/google-agent-substrate.md`: Google Agent Substrate (GKE/OSS) note — actor/worker suspend-resume runtime, security model, limits (2026-12-15, secondary).
     - `Ch 8 / Managed pricing table`: Indicative pricing snapshot with date caveat.
     - `Ch 8 / Named enterprise customers table`: Cloud, customer, reported outcome.
 
