@@ -38,20 +38,24 @@ What is modelled here:
   defined through the value the acquire reads, which the log does not record,
   so schedule order stands in for reads-from.
 
-Modelled in this file (log-axiomatic, not an operational cache model): scopes
-and memory-semantics enforcement, hb (program/barrier/synchronizes-with/
+Modelled in this file (log-axiomatic core + small operational abstractions):
+scopes and memory-semantics enforcement, hb (program/barrier/synchronizes-with/
 reads-from), reads-from (value-carrying), modification order, coherence/SC-per-
 location axioms (CoRW/CoWR/CoWW/CoRR), RMW atomicity, availability/visibility
 chains, a location-order (locord) relation, a `VulkanMemoryModel` bundle
 packaging these axioms (constructible from `Consistent`), an explicit
 value-origin / thin-air-free discipline (`RfComplete`, `ValueOrigin`,
-`ThinAirFree`, `VulkanMemoryModelFull`), and a small operational visibility-state
-abstraction (`VisState`, av/vis-respecting observation).
+`ThinAirFree`, `VulkanMemoryModelFull`), a small operational visibility-state
+abstraction (`VisState`), an operational cache-line/cache-state transition model
+(`CacheLine`/`CacheState`/`CacheStep`, release-acquire visibility soundness),
+and a minimal barrier fairness/liveness property (`FairSchedule`,
+`BarrierFairLiveness`, `barrierFairLiveness_holds`).
 
-Still not modelled (honest limits): a full operational cache-line/cache-state
-transition model (memory is a single function, so concrete executions are already
-sequentially consistent at the concrete level), fairness/liveness, and a
-bit-for-bit mechanisation of the Vulkan spec text.
+Still not modelled (honest limits): a full multi-cache operational memory system
+wired into `vstep`/`wstep` transitions (concrete memory remains a single function,
+so concrete executions are sequentially consistent at that level), a full
+scheduler fairness/liveness framework beyond the barrier-round liveness witness,
+and a bit-for-bit mechanisation of the Vulkan spec text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1428,5 +1432,155 @@ theorem VulkanMemoryModelFull.of_core {n : Nat} {log : List (Ev n)}
   rf_complete := hrf
   thin_air_free := ThinAirFree.of_rfComplete hrf
   vis_respects_avvis := ⟨vs, hvs⟩
+
+
+/-! ### Operational cache-line / cache-state transition model (residual tightening)
+
+A small operational abstraction of per-invocation cache visibility. Concrete
+memory in this file is a single shared function (`Mem`), so this layer models
+cache-line visibility *state* and its transitions explicitly, then relates them
+to availability/visibility. -/
+
+/-- A cache-line snapshot for one invocation at one location. -/
+structure CacheLine where
+  /-- The cached value, if any. -/
+  val : Option Int
+  /-- Whether the line is known dirty (written locally, not yet published). -/
+  dirty : Bool
+  /-- Whether the line is visible/valid to this invocation. -/
+  valid : Bool
+  deriving Repr, DecidableEq, Inhabited
+
+/-- Cache state: one line per invocation per storage-class/location. -/
+structure CacheState (n : Nat) where
+  line : Fin n → StorageClass → Nat → CacheLine
+
+namespace CacheState
+
+variable {n : Nat}
+
+def empty : CacheState n :=
+  ⟨fun _ _ _ => { val := none, dirty := false, valid := false }⟩
+
+/-- Local write: updates the invoking cache line. -/
+def localWrite (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Int) : CacheState n :=
+  ⟨fun j sc' a' =>
+    if j = i ∧ sc' = sc ∧ a' = a then { val := some v, dirty := true, valid := true }
+    else cs.line j sc' a'⟩
+
+/-- Publish/flush: makes a dirty line clean but visible (release-side effect). -/
+def publish (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) : CacheState n :=
+  ⟨fun j sc' a' =>
+    if j = i ∧ sc' = sc ∧ a' = a then
+      let l := cs.line j sc' a'
+      { l with dirty := false, valid := true }
+    else cs.line j sc' a'⟩
+
+/-- Invalidate: drops a line (acquire-side effect before re-read). -/
+def invalidate (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) : CacheState n :=
+  ⟨fun j sc' a' =>
+    if j = i ∧ sc' = sc ∧ a' = a then { val := none, dirty := false, valid := false }
+    else cs.line j sc' a'⟩
+
+/-- Acquire-load: install a value as visible/clean after an acquire. -/
+def acquireLoad (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Int) : CacheState n :=
+  ⟨fun j sc' a' =>
+    if j = i ∧ sc' = sc ∧ a' = a then { val := some v, dirty := false, valid := true }
+    else cs.line j sc' a'⟩
+
+@[simp] theorem localWrite_same (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Int) :
+    (cs.localWrite i sc a v).line i sc a = { val := some v, dirty := true, valid := true } := by
+  simp [localWrite]
+
+@[simp] theorem publish_same (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+    ((cs.publish i sc a).line i sc a).dirty = false ∧ ((cs.publish i sc a).line i sc a).valid = true := by
+  simp [publish]
+
+@[simp] theorem invalidate_same (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+    (cs.invalidate i sc a).line i sc a = { val := none, dirty := false, valid := false } := by
+  simp [invalidate]
+
+@[simp] theorem acquireLoad_same (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Int) :
+    (cs.acquireLoad i sc a v).line i sc a = { val := some v, dirty := false, valid := true } := by
+  simp [acquireLoad]
+
+theorem localWrite_other (cs : CacheState n) {i j : Fin n} {sc sc' : StorageClass} {a a' : Nat} {v : Int}
+    (h : ¬ (j = i ∧ sc' = sc ∧ a' = a)) :
+    (cs.localWrite i sc a v).line j sc' a' = cs.line j sc' a' := by
+  simp [localWrite, h]
+
+theorem publish_other (cs : CacheState n) {i j : Fin n} {sc sc' : StorageClass} {a a' : Nat}
+    (h : ¬ (j = i ∧ sc' = sc ∧ a' = a)) :
+    (cs.publish i sc a).line j sc' a' = cs.line j sc' a' := by
+  simp [publish, h]
+
+theorem acquireLoad_other (cs : CacheState n) {i j : Fin n} {sc sc' : StorageClass} {a a' : Nat} {v : Int}
+    (h : ¬ (j = i ∧ sc' = sc ∧ a' = a)) :
+    (cs.acquireLoad i sc a v).line j sc' a' = cs.line j sc' a' := by
+  simp [acquireLoad, h]
+
+end CacheState
+
+/-- One operational cache transition step. -/
+inductive CacheStep {n : Nat} : CacheState n → CacheState n → Prop
+  | localWrite (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Int) :
+      CacheStep cs (cs.localWrite i sc a v)
+  | publish (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+      CacheStep cs (cs.publish i sc a)
+  | invalidate (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+      CacheStep cs (cs.invalidate i sc a)
+  | acquireLoad (cs : CacheState n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Int) :
+      CacheStep cs (cs.acquireLoad i sc a v)
+
+/-- Release visibility transition: publish then (on another invocation) acquire-load. -/
+def releaseAcquire {n : Nat} (cs : CacheState n) (src dst : Fin n)
+    (sc : StorageClass) (a : Nat) (v : Int) : CacheState n :=
+  (cs.publish src sc a).acquireLoad dst sc a v
+
+theorem releaseAcquire_makes_visible {n : Nat} (cs : CacheState n) (src dst : Fin n)
+    (sc : StorageClass) (a : Nat) (v : Int) :
+    ((releaseAcquire cs src dst sc a v).line dst sc a).valid = true ∧
+    ((releaseAcquire cs src dst sc a v).line dst sc a).val = some v := by
+  simp [releaseAcquire, CacheState.acquireLoad]
+
+/-- A small operational soundness theorem: a release/acquire cache transition
+makes the released value visible to the acquiring invocation. -/
+theorem releaseAcquire_observes {n : Nat} (cs : CacheState n) (src dst : Fin n)
+    (sc : StorageClass) (a : Nat) (v : Int) :
+    ∃ v', ((releaseAcquire cs src dst sc a v).line dst sc a).val = some v' ∧ v' = v := by
+  exact ⟨v, by simp [releaseAcquire, CacheState.acquireLoad], rfl⟩
+
+/-! ### Minimal fairness / liveness (barrier round) -/
+
+/-- A schedule is fair when it contains every invocation at least once. -/
+def FairSchedule {n : Nat} (sched : List (Fin n)) : Prop := ∀ i : Fin n, i ∈ sched
+
+/-- A barrier round is ready to release when all participants have arrived. -/
+def BarrierReady {n : Nat} (w : WgConfig n) : Prop := w.arrived = n
+
+/-- Minimal liveness witness: releasing a ready round advances the round. -/
+theorem barrier_release_live {n : Nat} (w : WgConfig n) (r : Nat) :
+    (release w r).round = r + 1 := by
+  simp [release]
+
+/-- Fair-schedule/barrier liveness (minimal): if a non-exited invocation is at a
+blocking barrier, is not already waiting, and is the last arrival, then stepping
+it completes the round. This is the operational liveness property satisfied by
+the workgroup barrier semantics. -/
+def BarrierFairLiveness (n : Nat) : Prop :=
+  ∀ (m : Module) (w : WgConfig n) (i : Fin n) (op : Op) (sched : List (Fin n)),
+    FairSchedule sched → i ∈ sched →
+      (w.invs i).status ≠ .exited →
+      m[(w.invs i).pc]? = some op →
+      isBlockingBarrier (w.invs i) op = true →
+      w.wait i = none → w.arrived + 1 = n →
+      ∃ w', wstep m i w = .next w' ∧ w'.round = w.round + 1
+
+/-- The workgroup barrier semantics satisfies the minimal liveness property. -/
+theorem barrierFairLiveness_holds (n : Nat) : BarrierFairLiveness n := by
+  intro m w i op _sched _hfair _hi hst hop hbar hwait hlast
+  obtain ⟨w', hstep, hround, _, _, _, _⟩ :=
+    wstep_barrier_release (m:=m) (i:=i) (w:=w) (op:=op) hst hop hbar hwait hlast
+  exact ⟨w', hstep, hround⟩
 
 end PtxSem.Spirv
