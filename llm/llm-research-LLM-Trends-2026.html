@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl='tabs';if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Research Report (2026) — A Living Survey</title>
@@ -70,7 +70,7 @@ nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--acc
 footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);font-size:.85rem}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}.tablewrap>table{margin:0}
 </style>
-<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;--chip-reported:#1a6b1a;--chip-estimate:#7a5ea8;--chip-unverified:#b00020;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f));color:#fff}header h1,header.book h1{color:#fff}header .meta,header.book .meta{color:#eaf2ff}header a{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}header.book{max-width:none;margin-right:0}header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}</style></head>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;--chip-reported:#1a6b1a;--chip-estimate:#7a5ea8;--chip-unverified:#b00020;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .subtitle,header .foundation-note{color:#eaf2ff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}header.book{max-width:none;margin-right:0}header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}pre code .tok-kw{color:#7c3aed;font-weight:600}pre code .tok-fn{color:#0b63d6}pre code .tok-str{color:#0e7a41}pre code .tok-num{color:#b45309}pre code .tok-com{color:#6b7280;font-style:italic}html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}html[data-theme="dark"] pre code .tok-num{color:#f0c36b}html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}@media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}html[data-theme="auto"] pre code .tok-num{color:#f0c36b}html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <button id="outline-toggle" aria-controls="outline" aria-expanded="false">☰ Outline</button>
@@ -81,7 +81,7 @@ footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 </div>
 <div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. Verify important claims against the cited sources.</div>
 
-<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme and layout" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span><span class="ra-group" role="group" aria-label="Layout"><button type="button" data-ra-layout="sidebar" aria-pressed="false">Sidebar</button><button type="button" data-ra-layout="tabs" aria-pressed="false">Tabs</button></span></div><p class="backlink" style="margin-top:48px"><a href="../index.html">← Repository index</a></p><p class="foundation-note"><strong>New to the basics?</strong> Start with the <a href="../academy/">Academy</a> foundation chapters for this subject.</p>
+<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme and layout" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div><p class="backlink" style="margin-top:48px"><a href="../index.html">← Repository index</a></p><p class="foundation-note"><strong>New to the basics?</strong> Start with the <a href="../academy/">Academy</a> foundation chapters for this subject.</p>
   <h1>LLM Research Report (2026) — A Living Survey</h1>
   <p class="meta">Generated 2026-12-08 (local) · <strong>Qwen4 35B A3B</strong> · Read ~15–20 min</p>
 </header>
@@ -187,10 +187,12 @@ footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <!-- Minimal PyTorch Example -->
 <h3><strong>Minimal PyTorch LLM Example</strong></h3>
 
-<div class="pytorch-example" id="pytorch-llm">
+<div class="pytorch-example" id="pytorch-llm"><pre><code class="language-python">
+import math
 
+import torch
 from torch import nn, Tensor
-from typing import Tuple, Dict, Any
+from typing import Tuple, Dict, Any, List
 
 # ── Tokenizer (simplified) ────────────────────────────────
 VOCAB_SIZE = 5000
@@ -213,7 +215,7 @@ class AttentionBlock(nn.Module):
         super().__init__()
         assert d_model % n_heads == 0
         self.n_heads = n_heads
-        head_dim = d_model // n_heads
+        self.head_dim = d_model // n_heads
 
         # Query, Key, Value projections
         self.q_proj = nn.Linear(d_model, d_model)
@@ -233,11 +235,11 @@ class AttentionBlock(nn.Module):
         B, T, D = x.size()
         
         # ── Attention ────────────────────────────────────────
-        Q = self.q_proj(x).view(B, T, self.n_heads, head_dim).transpose(1, 2)
-        K = self.k_proj(x).view(B, T, self.n_heads, head_dim).transpose(1, 2)
-        V = self.v_proj(x).view(B, T, self.n_heads, head_dim).transpose(1, 2)
+        Q = self.q_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        K = self.k_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        V = self.v_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
 
-        attn_scores = torch.matmul(Q, K.transpose(-2, -1)) / (head_dim ** 0.5)
+        attn_scores = torch.matmul(Q, K.transpose(-2, -1)) / (self.head_dim ** 0.5)
         # Causal mask for autoregressive decoding
         mask = torch.triu(torch.ones(B, T, T), diagonal=1).float()
         attn_scores -= 1e9 * mask
@@ -248,7 +250,7 @@ class AttentionBlock(nn.Module):
         # ── Feed-forward (SwiGLU) ────────────────────────────
         ff_out = self.ffn_up(x)
         gate = self.ffn_gate(ff_out)
-        out_ff = gate * torch.relu(ff_out - gate).view(out.shape)
+        out_ff = gate * ff_out
         out = self.ffn_down(out_ff)
 
         # ── Layer Norm + Residual ────────────────────────────
@@ -260,16 +262,17 @@ class AttentionBlock(nn.Module):
 class SimpleTransformer(nn.Module):
     def __init__(self, vocab_size: int, d_model: int = 128, n_layers: int = 4, n_heads: int = 8):
         super().__init__()
+        self.d_model = d_model
         self.embed = nn.Embedding(vocab_size, d_model)
         
         # Positional encoding (learned)
-        pos_embed = nn.Parameter(torch.randn(n_layers + 1, d_model))
+        pos_embed = nn.Parameter(torch.randn(512, d_model))  # learned, max seq len 512
         self.register_buffer("pos_embed", pos_embed)
         
         layers = []
         for _ in range(n_layers):
             layers.append(AttentionBlock(d_model, n_heads))
-        self.layers = nn.Sequential(*layers)
+        self.layers = nn.ModuleList(layers)
         
         # Output projection (logits → vocab)
         self.out_proj = nn.Linear(d_model, vocab_size)
@@ -305,7 +308,7 @@ def train_step(model: SimpleTransformer, input_ids: Tensor) -> Tuple[float, Dict
     
     # Create target (shifted by 1)
     targets = input_ids[:, 1:].long()
-    logits = model(input_ids)["logits"]
+    logits = model(input_ids[:, :-1])["logits"]  # predict the next token
     
     # Cross-entropy over all tokens except the last position
     loss_fn = nn.CrossEntropyLoss(reduction='mean')
@@ -316,7 +319,6 @@ def train_step(model: SimpleTransformer, input_ids: Tensor) -> Tuple[float, Dict
 
 # ── Demo ────────────────────────────────────────────────────
 if __name__ == "__main__":
-    import math
     
     # Build a tiny model (for demonstration)
     vocab = ["the", "cat", "sat", "on", "a", "mat", "and", "ate"]
@@ -340,7 +342,7 @@ if __name__ == "__main__":
     loss, info = train_step(model, batch)
     print(f"\nTraining loss: {loss:.4f}")
 
-</div>
+</code></pre></div>
 
 </section>
 
@@ -800,8 +802,7 @@ console.log('%LLM Research Report v1.0 — Self-contained HTML document loaded s
         d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
       }
       if(el.hasAttribute('data-ra-layout')){
-        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
-        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout','sidebar');
       }
     }catch(err){}
     sync();
@@ -809,7 +810,7 @@ console.log('%LLM Research Report v1.0 — Self-contained HTML document loaded s
   window.addEventListener('storage',function(e){
     if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
     if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
-      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+      d.setAttribute('data-layout','sidebar');sync();}
   });
   sync();
 })();
@@ -845,6 +846,25 @@ function buildOutline(){
     btn.addEventListener('click', function(){ var open=nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(open)); });
   }
 buildOutline(); setupSearch(); setupOutlineToggle();
+})();
+</script>
+<script>
+(function(){
+  function hi(code){
+    var s = code.textContent;
+    var ph=[];
+    function put(h){ph.push(h); return 'zzPH'+(ph.length-1)+'zz';}
+    s = s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    s = s.replace(/(\/\/.*?$|#.*?$)/gm, function(m){return put('<span class="tok-com">'+m+'</span>');});
+    s = s.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g, function(m){return put('<span class="tok-str">'+m+'</span>');});
+    s = s.replace(/\b(0x[0-9a-fA-F]+|\d+\.?\d*(?:e[+\-]?\d+)?)\b/g, function(m){return put('<span class="tok-num">'+m+'</span>');});
+    var kw=/\b(def|return|if|else|elif|for|while|in|not|and|or|import|from|as|class|with|try|except|raise|True|False|None|print|range|len|sum|min|max|float|int|void|const|static|struct|unsigned|char|auto|template|typename|using|namespace|include|switch|case|break|continue|new|delete)\b/g;
+    s = s.replace(kw, function(m){return put('<span class="tok-kw">'+m+'</span>');});
+    s = s.replace(/zzPH(\d+)zz/g, function(_,n){return ph[+n];});
+    s = s.replace(/(<span class="tok-kw">def<\/span>\s+)([A-Za-z_][A-Za-z0-9_]*)/g,'$1<span class="tok-fn">$2</span>');
+    code.innerHTML = s;
+  }
+  document.querySelectorAll('pre code').forEach(function(c){ if(!c.querySelector('.tok-kw')) hi(c); });
 })();
 </script>
 </body>

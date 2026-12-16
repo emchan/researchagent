@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');var dl=null;if(dl)d.setAttribute('data-layout',(l==='sidebar'||l==='tabs')?l:dl);}catch(e){}})();</script>
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>llm-formal-specs — detailed notes</title>
@@ -67,8 +67,7 @@ pre{background:var(--code);color:var(--codeink);padding:12px;overflow-x:auto;bor
         d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
       }
       if(el.hasAttribute('data-ra-layout')){
-        localStorage.setItem('ra-layout',el.getAttribute('data-ra-layout'));
-        d.setAttribute('data-layout',el.getAttribute('data-ra-layout'));
+        d.setAttribute('data-layout','sidebar');
       }
     }catch(err){}
     sync();
@@ -76,7 +75,7 @@ pre{background:var(--code);color:var(--codeink);padding:12px;overflow-x:auto;bor
   window.addEventListener('storage',function(e){
     if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
     if(e.key==='ra-layout'){var l=localStorage.getItem('ra-layout');
-      if(l==='sidebar'||l==='tabs')d.setAttribute('data-layout',l);sync();}
+      d.setAttribute('data-layout','sidebar');sync();}
   });
   sync();
 })();
