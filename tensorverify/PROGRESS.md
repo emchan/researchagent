@@ -368,6 +368,14 @@ Per user request, the bring-up target set now considers three GPUs:
   TensorLean's existing PTX semantics.
 - **Note (queued, not started): look into verifying the Vulkan Flash Attention kernel in
   GGML** (ggml-vulkan backend) against the SPIR-V semantics.
+- **Task (queued, not started): create `SPIR-V-port-summary.html`** — a Feynman-style,
+  college-freshman-level explanation of the SPIR-V port: what the port is and why it
+  exists, the methodology (log-axiomatic mock-up model + clause-by-clause mechanisation of
+  the Vulkan 1.3 spec text + container-pinned builds), how the proofs are verified
+  (kernel type-checking via `lake build`, no `sorry`/`admit`, `#print axioms` census), and
+  the results so far (which memory-model clauses are covered, verified theorem/structure
+  counts, and the honest list of remaining gaps). Plain-language analogies, no jargon
+  unexplained; deliverable name as given: `SPIR-V-port-summary.html`.
 - Float semantics (commit `9d28c5c`): `floatBin` in `Semantics.lean` now computes exact
   IEEE-754 add/sub/mul for 16/32/64-bit formats by reusing TensorLean's shared numeric core
   (decode → exact ℚ operation → round-to-nearest-even → encode; NaN results are the
@@ -930,3 +938,193 @@ Verification per protocol: full `lake -d lean build` in the pinned container
 `Build completed successfully (4029 jobs)`, exit 0; `grep sorry|admit` empty;
 `#print axioms` on all 11 new/modified theorems: `propext` only, several
 axiom-free, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Availability/visibility semantics + per-instruction av/vis (TensorLean cc617ab)
+
+Mechanized the two remaining av/vis appendix sections of the Vulkan 1.3
+Memory Model (memory-model-availability-visibility-semantics,
+memory-model-instruction-av-vis) as clause structures in `VulkanSpec.lean`:
+
+- `Scope.domainOf` — spec scope-to-domain selection (Device→shader,
+  QueueFamily/Workgroup/Subgroup→their instance domains, Invocation→none;
+  CrossDevice not in the spec's device-instruction list → none) with
+  rfl-theorems.
+- `MemDomain.rank`/`nestedIn` — domain nesting in the spec's list order
+  (shaderCall at the printed position, proven not broader than
+  queueFamily); `AvVisClosesUnderNesting` — the smaller-instance closure
+  rule, with `avVisCloses_device_broad`.
+- `ImplicitOpSandwich` + 4 theorems — program-order position of implicit
+  availability/visibility operations (barrier: prior→op→instruction and
+  instruction→op→later; per-instruction: write→op→later and
+  prior→op→read), observable content as far→near happens-before.
+- `ImplicitAvailabilityOp`/`ImplicitVisibilityOp` — barrier MakeAvailable/
+  MakeVisible clauses: source/destination scopes, domain selection,
+  invocation-none, and the effects (covered program-ordered writes are
+  made available; released writes synchronizing with the acquire are
+  visible to subsequent same-location reads — both proved by
+  `write_available_of`/`read_visible_of`).
+- `PerInstructionAvailability`/`PerInstructionVisibility` —
+  MakePointer/MakeTexel/MakeElement Available/Visible clauses with the
+  flipped sandwich; the flags themselves are obligations (not recorded by
+  the mock-up's instruction semantics).
+- `AvailabilityChainN`/`VisibilityChainN` — multi-element av/vis chains
+  with `to_hb`; dual-scope-instance/widening obligations recorded.
+- `AvVisOpsOrderedBySemantics`; `readsFrom_no_intervening_write` (the
+  no-revival rule: an intervening same-location write excludes reads-from
+  to the earlier write).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 19 new theorems: only
+standard axioms (`propext`, one `Classical.choice`/`Quot.sound`), several
+axiom-free, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — API system-sync enumeration + memory-dependency domain ops (TensorLean 8de14d3)
+
+Mechanized the remaining system-synchronizes-with depth item and the
+memory-dependency operation enumeration of the Vulkan 1.3 Memory Model
+(memory-model-system-synchronizes-with,
+memory-model-vulkan-availability-visibility) in `VulkanSpec.lean`:
+
+- `ExecutionDependency` — source/destination synchronization scopes with
+  the recorded obligation and log-level happens-before ordering.
+- `SystemSyncFromExecDep` — the section's main clause: an execution
+  dependency between A and B makes first-scope ops
+  system-synchronize-with second-scope ops (`systemSyncs` projection).
+- `SystemSynchronizedBefore`/`SystemSynchronizedAfter` — the appendix's
+  terminology, with the after↔before swap proven (`Iff.rfl`).
+- `SystemSyncSemantics` — implicit inclusion of all storage class
+  semantics and `CrossDevice` scope (`crossDevice` proven).
+- `SystemSyncCoverage` — the note's four covered API cases (device ops
+  before a signaled primitive; waits before subsequent device ops; signals
+  before waiting host ops; host ops before vkQueueSubmit) as happens-
+  before obligations.
+- `MemoryDependencyAvVis` — the four operations a memory dependency
+  generates (host→device domain op on HOST_WRITE; availability op
+  first-access-scope→device; visibility op device→second-access-scope;
+  device→host domain op on HOST_READ/WRITE) plus the order-listed
+  obligation; theorems that both domain ops are genuine transfers
+  (src ≠ dst) and that avail/vis target/source the device domain.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 12 new declarations:
+`propext` only or axiom-free, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Inter-thread-HB<SC> + host-HB integration (TensorLean bef843c)
+
+Mechanized the full inter-thread-happens-before<SC> and happens-before
+clause sets (memory-model-inter-thread-happens-before,
+memory-model-happens-before) in `VulkanSpec.lean`, plus one additive bit
+in `Syntax.lean`:
+
+- `MemorySemantics.outputMemory` (0x1000 — the unused gap in the bit
+  mask, matching SPIR-V's OutputMemory).
+- `Ev.semOf`, `StorageClass.semBit`, `MemorySemantics.coversSC` — storage
+  class semantics applicability per the spec's four flags; flagless
+  classes vacuously covered (documented modeling choice).
+- `Ev.memInSC`/`Ev.semIncludes` — the bullets' two side conditions.
+- `ITBSetup` (system-sync relation, host relation, host-op predicate) +
+  `SpecInterThreadHB` — the spec's six bullets as an inductive, including
+  the guarded host bullet (bullet5) and transitivity (bullet6).
+- `interThreadHB_implies_hb` — every bullet lands in `hb`;
+  `interThreadHB_host_then_sync` — bullet5→bullet6 composition;
+  `interThreadHB_trans`.
+- `SpecHappensBeforeClause` — appendix happens-before
+  (program-order ∨ ∃SC inter-thread-HB<SC>) with
+  `specHappensBeforeClause_implies_hb`.
+- `programOrder_trans` (needs Nodup, via `Ev.before_trans`);
+  `HostHB.evRel`/`HostHB.evRel_asymm` — bullet5's host-language relation
+  bridged from the existing `HostHB` strict partial order;
+  `HbChainCaveat` — the no-mixed-chains obligation (hb not transitive
+  across components).
+
+Housekeeping: a leftover background script (previous session's
+duplicate-`end` cleanup) was found hung in an infinite loop at 100% CPU
+before any write; it was terminated. `git diff` confirmed
+`VulkanSpec.lean` unmodified vs HEAD, one `end` marker, module rebuilt
+green.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 15 new declarations:
+`propext` (one with `Quot.sound`) or axiom-free, no `sorryAx`. Mirror
+synced (byte-identical).
+
+
+## 2026-12-17 — Shader-call-related + shader-call-order full clauses (TensorLean 850e36d)
+
+Mechanized the last recorded §7 depth item of the Vulkan 1.3 Memory Model:
+the ray-tracing shader-call sections (shader-call-related,
+shader-call-order) in `VulkanSpec.lean`:
+
+- `ShaderCallSetup` (which dynamic instances are shader-call
+  instructions + invocation-level `createdBy`) with `createsEv`
+  ("executed by an invocation created by A") and `NextDynamic` ("the next
+  dynamic instance executed by the same invocation", log-level: program
+  order with no same-invocation instance strictly between).
+- `RelatedClosure` — shader-call-related as the symmetric and transitive
+  closure of the creation relation; theorems: symmetry, transitivity, and
+  reflexivity on the creation relation's domain (`refl_of_related`).
+- `ShaderCallOrdered` — the four spec bullets as an inductive: program
+  order, shader call entry, shader call exit (three-instance shape: call
+  A, next-of-A instance B, created-by-A instance C ⇒ C before B), and
+  transitive closure; named theorems for bullets 1 and 4.
+- `shaderCallOrdered_struct` — the bullet-derived relation inhabits the
+  pre-existing `ShaderCallOrder` structure; `shaderCallOrSyncOrder_of_ordered`
+  bridges into `ShaderCallOrSyncOrder`.
+- `ShaderCallOrderPartial` — partial order (irreflexive ⇒ antisymmetric
+  with transitivity), complete definition, and the shader-call-related
+  gate recorded as well-formedness obligations (they need creation
+  acyclicity that the log alone does not carry — honest gap, not a
+  hidden `sorry`).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 10 new declarations:
+nine axiom-free, one `propext`, no `sorryAx`. Mirror synced
+(byte-identical).
+
+With this, all recorded §7 depth items of the Vulkan model are
+mechanized (image layout, av/vis semantics + per-instruction, API
+system-sync enumeration, inter-thread-HB<SC> + host-HB, shader-call
+order). Remaining goal items: gap 3 (structural original-rf recovery),
+gap 4 (broad ISA push), and the queued tasks (SPIR-V→PTX mapping, ggml
+flash attention, SPIR-V-port-summary.html).
+
+
+## 2026-12-17 — Gap 3 done: commuting toTerm structure equality + original-rf structural recovery (TensorLean 8d99b48)
+
+Completed the recorded "Simplification bridge" remaining gap in
+`Bridge.lean`:
+
+- `SymTerm.simplifyFold` — the term-level mirror of
+  `SymExpr.simplify`'s constant folding: bottom-up folding of
+  `ibin add/sub/mulLo` frames with constant operands (fold iff both
+  constant), every other frame passing through with folded operands.
+- `SymExpr.toTerm_simplifyFold` — the **full commuting structure
+  equality**, unconditional over all 13 `SymExpr` constructors:
+  `e.simplify.toTerm t = SymTerm.simplifyFold (e.toTerm t)`. Structural
+  counterpart of the eval-level `toTerm_simplify_eval`; the add/sub/mul
+  cases split on the operands' simplified forms and close via
+  `emod_add`/`emod_sub`/`emod_mul` (the width-reduction commute), the
+  bitwise cases rewrite with the induction hypotheses, and the
+  unsupported-constructor cases are `rfl` (both sides `.unknown`).
+- `ibin/neg/copy_simplified_term_struct_original` — the
+  **original-rf-shaped structural register-bridge recovery**: each
+  refactored simplified bridge term equals the original-rf-shaped bridge
+  frame with `simplifyFold` applied to its operand leaves (structural
+  counterparts of the existing `*_sem_eq_original` theorems).
+
+`SPIRV_PORT.md`'s simplification-bridge gap note updated: commuting
+equality + structural recovery recorded as done; the only remaining
+aspect is that the `rf.set` sites still store simplified terms
+(recovery is via the structural theorems, not an API reversion).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 5 new declarations:
+`propext` only, no `sorryAx`. Mirror synced (byte-identical).

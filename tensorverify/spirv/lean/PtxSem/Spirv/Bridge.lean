@@ -1042,7 +1042,7 @@ theorem neg_simplified_term_sem_eq_original {σ : Nat → Int} {env : Var → Op
   simp only [SymTerm.eval]
   rw [SymExpr.toTerm_simplify_eval hbasic hσ hsa]
 
-/-- Original-rf-shaped semantic recovery for simplified copy bridge term (int). -/
+/-- Original-rf-shaped structural recovery for simplified copy bridge term (int). -/
 theorem copy_simplified_term_sem_eq_original {σ : Nat → Int} {env : Var → Option Int}
     {t : ITy} (hbasic : t.basic = .u)
     (hσ : ∀ x, env (.param x t.width) = some (σ x % 2 ^ t.width.bits))
@@ -1050,6 +1050,116 @@ theorem copy_simplified_term_sem_eq_original {σ : Nat → Int} {env : Var → O
     ((SymVal.int w e.simplify).toTerm t).map (·.eval env) =
     ((SymVal.int w e).toTerm t).map (·.eval env) := by
   simp [SymVal.toTerm, SymExpr.toTerm_simplify_eval hbasic hσ hs]
+
+/-- Bottom-up constant folding of `ibin add/sub/mulLo` frames with constant
+operands — the term-level mirror of `SymExpr.simplify`'s
+foldAdd/foldSub/foldMul (which fold exactly when both operands are
+constants). Every other application passes through with folded operands,
+mirroring the structure-preserving cases of `SymExpr.simplify`; leaves
+pass through unchanged. -/
+def SymTerm.simplifyFold : SymTerm → SymTerm
+  | .app2 (.ibin .add t) a b =>
+    match simplifyFold a, simplifyFold b with
+    | .const x, .const y => .const ((x + y) % 2 ^ t.width.bits)
+    | a', b' => .app2 (.ibin .add t) a' b'
+  | .app2 (.ibin .sub t) a b =>
+    match simplifyFold a, simplifyFold b with
+    | .const x, .const y => .const ((x - y) % 2 ^ t.width.bits)
+    | a', b' => .app2 (.ibin .sub t) a' b'
+  | .app2 (.ibin .mulLo t) a b =>
+    match simplifyFold a, simplifyFold b with
+    | .const x, .const y => .const ((x * y) % 2 ^ t.width.bits)
+    | a', b' => .app2 (.ibin .mulLo t) a' b'
+  | .app1 f a => .app1 f (simplifyFold a)
+  | .app2 f a b => .app2 f (simplifyFold a) (simplifyFold b)
+  | .app3 f a b c => .app3 f (simplifyFold a) (simplifyFold b) (simplifyFold c)
+  | a => a
+
+/-- **Commuting structure equality**: `toTerm` commutes with `simplify` and
+`simplifyFold` — for every expression (supported or not), the term of the
+simplified expression is the `simplifyFold` of the term of the expression.
+This is the structural counterpart of the eval-level
+`SymExpr.toTerm_simplify_eval` and the missing commuting
+`toTerm`-structure equality of the simplification bridge. -/
+theorem SymExpr.toTerm_simplifyFold (t : ITy) : ∀ e : SymExpr,
+    e.simplify.toTerm t = SymTerm.simplifyFold (e.toTerm t)
+  | .const z => rfl
+  | .var x => rfl
+  | .add a b => by
+    have ihA : a.simplify.toTerm t = SymTerm.simplifyFold (a.toTerm t) :=
+      toTerm_simplifyFold t a
+    have ihB : b.simplify.toTerm t = SymTerm.simplifyFold (b.toTerm t) :=
+      toTerm_simplifyFold t b
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [← ihA, ← ihB]
+    clear ihA ihB
+    cases ha : a.simplify <;> cases hb : b.simplify <;>
+      simp only [SymExpr.foldAdd, SymExpr.toTerm, emod_add]
+  | .sub a b => by
+    have ihA : a.simplify.toTerm t = SymTerm.simplifyFold (a.toTerm t) :=
+      toTerm_simplifyFold t a
+    have ihB : b.simplify.toTerm t = SymTerm.simplifyFold (b.toTerm t) :=
+      toTerm_simplifyFold t b
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [← ihA, ← ihB]
+    clear ihA ihB
+    cases ha : a.simplify <;> cases hb : b.simplify <;>
+      simp only [SymExpr.foldSub, SymExpr.toTerm, emod_sub]
+  | .mul a b => by
+    have ihA : a.simplify.toTerm t = SymTerm.simplifyFold (a.toTerm t) :=
+      toTerm_simplifyFold t a
+    have ihB : b.simplify.toTerm t = SymTerm.simplifyFold (b.toTerm t) :=
+      toTerm_simplifyFold t b
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [← ihA, ← ihB]
+    clear ihA ihB
+    cases ha : a.simplify <;> cases hb : b.simplify <;>
+      simp only [SymExpr.foldMul, SymExpr.toTerm, emod_mul]
+  | .band w a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
+  | .bor w a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
+  | .bxor w a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
+  | .ite c d e => rfl
+  | .fadd w a b => rfl
+  | .fdiv w a b => rfl
+  | .shl a b => rfl
+  | .emod a w => rfl
+
+/-- Original-rf-shaped structural recovery for simplified ibin bridge
+terms: the refactored bridge term is the original-rf-shaped bridge frame
+(`app2` of the PTX ibin operation) with `simplifyFold` applied to its
+operand leaves — the structural counterpart of
+`ibin_simplified_term_sem_eq_original`. -/
+theorem ibin_simplified_term_struct_original {t : ITy} {op : IOp}
+    {ea eb : SymExpr} :
+    SymTerm.app2 (.ibin (IOp.toIBin op) t) (ea.simplify.toTerm t)
+        (eb.simplify.toTerm t)
+      = SymTerm.app2 (.ibin (IOp.toIBin op) t)
+          (SymTerm.simplifyFold (ea.toTerm t))
+          (SymTerm.simplifyFold (eb.toTerm t)) := by
+  rw [← SymExpr.toTerm_simplifyFold, ← SymExpr.toTerm_simplifyFold]
+
+/-- Original-rf-shaped structural recovery for simplified neg bridge
+terms. -/
+theorem neg_simplified_term_struct_original {t : ITy} {ea : SymExpr} :
+    SymTerm.app2 (.ibin .sub t) (.const 0) (ea.simplify.toTerm t)
+      = SymTerm.app2 (.ibin .sub t) (.const 0)
+          (SymTerm.simplifyFold (ea.toTerm t)) := by
+  rw [← SymExpr.toTerm_simplifyFold]
+
+/-- Original-rf-shaped structural recovery for simplified copy bridge
+term (int). -/
+theorem copy_simplified_term_struct_original {t : ITy} {w : Nat}
+    {e : SymExpr} :
+    ((SymVal.int w e.simplify).toTerm t)
+      = ((SymVal.int w e).toTerm t).map SymTerm.simplifyFold := by
+  simp only [SymVal.toTerm, Option.map_some]
+  rw [← SymExpr.toTerm_simplifyFold]
 
 end PtxSem.Spirv
 
