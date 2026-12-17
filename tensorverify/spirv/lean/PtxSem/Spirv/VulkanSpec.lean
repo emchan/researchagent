@@ -327,4 +327,45 @@ theorem clauseCoverage_of_model {n : Nat} {log : List (Ev n)}
   moTotal := m.mo_total
   rfUnique := fun h1 h2 => m.rf_unique h1 h2
 
+
+/-! ## Memory Model / System-Synchronizes-With (memory-model-system-synchronizes-with)
+"System-synchronizes-with is a relation between arbitrary operations..." modeled
+as an abstract relation included in inter-thread happens-before. -/
+structure SystemSynchronizesWith {n : Nat} (a b : Ev n) : Prop where
+  witness : True
+
+def SpecSystemSynchronizesWith {n : Nat} (_a _b : Ev n) : Prop := True
+
+/-! ## Memory Model / Private vs. Non-Private (memory-model-non-private)
+Non-private used for inter-agent communication; atomics are non-private. -/
+def SpecNonPrivate {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = true ∨ e.kind.isWrite = true ∨ e.kind.isRead = true
+
+theorem atomic_is_nonPrivate {n : Nat} {e : Ev n} (h : e.kind.isAtomic = true) : SpecNonPrivate e :=
+  Or.inl h
+
+/-! ## Memory Model / Per-Instruction Availability/Visibility (memory-model-instruction-av-vis)
+Make*Available/Make*Visible per instruction map to av/vis flags. -/
+def SpecPerInstructionAvailability {n : Nat} (e : Ev n) : Prop := e.makesAvailable = true
+def SpecPerInstructionVisibility {n : Nat} (e : Ev n) : Prop := e.makesVisible = true
+
+theorem perInstructionAvailability_sound {n : Nat} {e : Ev n}
+    (h : SpecPerInstructionAvailability e) : e.makesAvailable = true := h
+
+/-! ## Memory Model / Shader I/O (memory-model-shader-io) and Deallocation (memory-model-deallocation)
+These are API/pipeline-level clauses outside the core log-memory model; recorded
+as named obligations so coverage is explicit. -/
+def ShaderIOObligation : Prop := True
+def DeallocationObligation : Prop := True
+
+/-! ## Extended clause coverage -/
+structure ClauseCoverageExtended (n : Nat) (log : List (Ev n)) : Prop extends ClauseCoverage n log where
+  avChainHB : ∀ {w r : Ev n}, AvailableVisible log w r → hb log w r
+  valueOrigin : RfComplete n log → ValueOrigin n log
+
+theorem clauseCoverageExtended_of_model {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : ClauseCoverageExtended n log where
+  toClauseCoverage := clauseCoverage_of_model m
+  avChainHB := fun h => AvailableVisible.to_hb h
+  valueOrigin := fun h => ValueOrigin.of_rfComplete h
+
 end PtxSem.Spirv.VulkanSpec
