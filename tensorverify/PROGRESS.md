@@ -971,3 +971,36 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 19 new theorems: only
 standard axioms (`propext`, one `Classical.choice`/`Quot.sound`), several
 axiom-free, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — API system-sync enumeration + memory-dependency domain ops (TensorLean 8de14d3)
+
+Mechanized the remaining system-synchronizes-with depth item and the
+memory-dependency operation enumeration of the Vulkan 1.3 Memory Model
+(memory-model-system-synchronizes-with,
+memory-model-vulkan-availability-visibility) in `VulkanSpec.lean`:
+
+- `ExecutionDependency` — source/destination synchronization scopes with
+  the recorded obligation and log-level happens-before ordering.
+- `SystemSyncFromExecDep` — the section's main clause: an execution
+  dependency between A and B makes first-scope ops
+  system-synchronize-with second-scope ops (`systemSyncs` projection).
+- `SystemSynchronizedBefore`/`SystemSynchronizedAfter` — the appendix's
+  terminology, with the after↔before swap proven (`Iff.rfl`).
+- `SystemSyncSemantics` — implicit inclusion of all storage class
+  semantics and `CrossDevice` scope (`crossDevice` proven).
+- `SystemSyncCoverage` — the note's four covered API cases (device ops
+  before a signaled primitive; waits before subsequent device ops; signals
+  before waiting host ops; host ops before vkQueueSubmit) as happens-
+  before obligations.
+- `MemoryDependencyAvVis` — the four operations a memory dependency
+  generates (host→device domain op on HOST_WRITE; availability op
+  first-access-scope→device; visibility op device→second-access-scope;
+  device→host domain op on HOST_READ/WRITE) plus the order-listed
+  obligation; theorems that both domain ops are genuine transfers
+  (src ≠ dst) and that avail/vis target/source the device domain.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 12 new declarations:
+`propext` only or axiom-free, no `sorryAx`. Mirror synced (byte-identical).
