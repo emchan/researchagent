@@ -554,9 +554,54 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   and some path-carrying ops/frames) and SMem/SymState have basic path-carrying properties (loadPaths/store-load/concrete, loadPaths_mem/loadStep_mem, loadPaths/loadStep path-monotonicity, store-then-loadStep_same); this is not a full theory (no general symbolic-array memory model, no full path-merging state proof, no path-carrying symbolic-exec-equivalence theorem for the broader instruction set).
 - **Simplification bridge is partly structural, partly semantic (not fully commuting at term structure).**
   `SymExpr/SymVal/SymRegs.simplify` defs were moved earlier (before `symIBin/stepRegs`) to remove the forward-ref blocker. Operand reads are now simplified in `symIBin/symNeg/symCopy/symFAdd/symFDiv/symUConvert/symSelect/symShl` (and `OpSConvert` via `symUConvert`), with soundness/bridge proofs updated. For ibin/neg/copy the register-level SymTerm bridge was refactored to target simplified terms (`ea.simplify.toTerm` / `v.simplify.toTerm`) instead of original rf-term lookup (structural API change). A semantic commuting bridge exists at eval level for the supported fragment (`SymExpr.simplify_supported`, `SymExpr.toTerm_simplify_eval`) and original-rf-shaped semantic recovery exists for simplified ibin/neg/copy bridge terms (`ibin/neg/copy_simplified_term_sem_eq_original`). `stepRegsSimp` + proved `stepPre` equivalence still exist. A full commuting `toTerm`-structure equality now exists: `SymExpr.toTerm_simplifyFold` (`e.simplify.toTerm t = SymTerm.simplifyFold (e.toTerm t)` for every expression, with `SymTerm.simplifyFold` the term-level mirror of `SymExpr.simplify`'s constant folding), and original-rf-shaped structural register-bridge recovery exists for simplified ibin/neg/copy (`ibin/neg/copy_simplified_term_struct_original`: the refactored bridge terms are the original-rf-shaped frames with `simplifyFold` applied to their operand leaves). **Remaining:** the register-level bridge API still stores simplified terms at the `rf.set` sites (recovery is via the structural theorems, not an API reversion); no other `stepRegs` operand-read site remains unsimplified.
-- **Symbolic/exec instruction/semantic coverage remains a subset.** Covered: ibin
-  add/sub/mul/and/or/xor, load/store, fadd/fdiv, select, ineg, copy, uconvert/sconvert (incl. step/stepSimp/stepPre/stepPaths soundness), shl,
-  barriers/return/atom (frame). `IOp.symSupported` / `SymExpr.ofIBin_unsupported` mark the symbolic ibin boundary (unsupported ibin ops fall back to left operand, no soundness claim). Many SPIR-V ops/control-flow/shapes remain unmodeled.
+- **Symbolic/exec instruction/semantic coverage remains a subset.** Covered: **all
+  twelve `IOp` constructors via `.ibin`** — add/sub/mul/and/or/xor, sdiv/udiv/smod/umod
+  (div/mod family: `symIBin_divmod_sound`/`step_ibin_divmod_sound`, the
+  `*_ibin_divmod_matchTerms(Map)` bridge family, `SymExpr.idiv/imod`), and shl/shr
+  (`symIBin_shl_sound`/`symIBin_shr_sound` + `step_ibin_shl/shr_sound`: shl mirrors
+  `symShl`'s reduced-shift-amount shape and the `mul_pow_two_emod` argument; shr uses
+  Euclidean division on the width-reduced dividend, with `Int.tdiv_eq_ediv` covering
+  signed result types; bridges: frame-only for shl — `step_ibin_shl_matchTerms(Map)_frame`
+  and `stepPaths_..._frame`, matching the dedicated `OpShl` frames since the shift
+  destination term is not claimed — and destination-claiming for shr:
+  `symIBin_shr_matchTerms(Map)`, `step*_ibin_shr_*`, `stepPaths_ibin_shr_matchTermsMap`,
+  with `SymExpr.toTerm` mapping shl/shr to `Fn2.shl`/`Fn2.shr` and
+  `toTerm_simplifyFold` covering the commuting square for all sixteen constructors;
+  `IOp.symSupported` and `SymExpr.ofIBin` are now total over `IOp`, so
+  `SymExpr.ofIBin_unsupported` is vacuous), **integer comparisons** (`OpIEqual` and
+  friends via the new `Op.icmp`: `signedOf`/`intCmp` in exec, `SymExpr.icmp` with
+  `symIcmp_sound`/`step_icmp_sound` and `stepSimp`/`stepPre`/`stepPaths` wrappers,
+  `Fn2.setp` result terms via `ICmp.toCmp`/`ICmp.setpTy`, bridges
+  `symIcmp_matchTerms(Map)`/`step*_icmp_*`/`stepPaths_icmp_matchTermsMap`; the boolean
+  result is the integer 0/1 at the operands' width — the representation `OpSelect`
+  already consumes as its condition; the divmod/shl/shr families also gained their
+  `stepSimp`/`stepPre`/`stepPaths` soundness wrappers in this increment), load/store,
+  fadd/fdiv, select, ineg, copy, uconvert/sconvert (incl.
+  step/stepSimp/stepPre/stepPaths soundness), the dedicated
+  `OpShl`, barriers/return/atom (frame). `SymExpr.Supported`/`toTerm_eval` (the
+  eval-correspondence fragment) still cover only const/var/add/sub/mul/bitwise — shifts,
+  div/mod and comparisons translate to terms but stay outside that fragment. **Bitcast**
+  (`Op.bitcast`, the tag-changing int↔float reinterpretations at equal width) is covered:
+  `Op.bitcast` + exec, `SymRegs.symBitcast` (a value-level tag swap — no new `SymExpr`),
+  `symBitcast_sound`/`step_bitcast_sound` + `stepSimp`/`stepPre`/`stepPaths` wrappers, and
+  frame bridges `step_bitcast_matchTerms(Map)_frame` + `stepPaths_..._frame` (the
+  destination's term shape changes, so only non-destination registers are claimed, like
+  the other shape-changing instructions); identity and pointer bitcasts report `wrong`.
+  **Logical operations**
+  (`OpLogicalAnd`/`OpLogicalOr`/`OpLogicalNot` on the 0/1 boolean representation): exec
+  uses the same `Nat.land`/`lor`/`xor` formulas the symbolic layer evaluates (on boolean
+  operands the bitwise formulas agree with the logical ones), with
+  `symLogicalAnd/Or/Not_sound` + `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers —
+  and/or dispatch through `symIBin` with `IOp.and`/`IOp.or`, so their bridges reuse the
+  bitwise matchTerms theorems, while not gets its own `symLogicalNot` and
+  xor-with-1 result term. **Control flow (bounded)**: `OpLabel` (a no-op), `OpBranch` and
+  `OpBranchConditional` (program-counter updates with the nonzero condition convention)
+  are modeled — the driver (`step`) preserves a jump instruction's computed target via
+  `Op.isJump` instead of incrementing the pc, with driver-level landing theorems
+  (`step_branch_pc`, `step_branchConditional_pc`), register-preservation soundness for
+  all three (`step_label/branch/branchConditional_sound` + stepSimp/stepPre/stepPaths
+  wrappers) and barrier-style term bridges; `Match` does not relate the pc, so the
+  correspondence is preserved. Structured-control-flow declarations `OpLoopMerge`/`OpSelectionMerge` (no-op recordings of the merge target and control hint) and label resolution (`Module.targetsResolved`, with the `label 0; branch 0` instance) are now modeled; bounded **merge validation** — `Module.mergesResolved` and the combined `Module.cfResolved` well-formedness predicates with proved instances (`cfResolved_label_branch_merge`, `not_targetsResolved_branch_out_of_range`) — are modeled, as is the bounded **forward-merge discipline** — `Module.mergesForward` (every merge target strictly after its own instruction) with proved instances covering the double-witness `branchConditional` case (`targetsResolved_branchConditional`, `mergesForward_selectionMerge`, `not_mergesForward_merge_in_place`), and the bounded **back-edge discipline** — `Module.branchesForward` (every branch target strictly after its own instruction) with positive/negative instances (`branchesForward_branch`, `not_branchesForward_branch_back`, `not_branchesForward_cond_back`) bundled with the others into the bounded structured-CF checklist `Module.cfDiscipline` (targets resolve + merges forward + branches forward) and its instance `cfDiscipline_branchConditional`; the full structured-control-flow discipline (nesting/dominance validation) and **value-level composites** (vector/array/matrix *values* and the `OpComposite*`/vector-arithmetic operations, which would ripple through `Val`/`SymVal`) remain unmodeled. The shape *types* themselves are now modeled: `SpvTy.vector`/`array`/`matrix` (component/element/column ids stored unresolved, like `pointer`'s pointee; lengths as resolved naturals, like branch targets), `OpTypeVector`/`OpTypeArray`/`OpTypeMatrix` with SPIR-V's positive-count guards (`exec_typeVector/array/matrix` + `_zero` theorems), following the existing type-declaration treatment (no register/memory soundness obligations — `Match` does not relate types; `SpvTy.fits`'s catch-all rejects the new types against every value).
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

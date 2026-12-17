@@ -85,4 +85,40 @@ def initial : Config := {}
 theorem prog_computes : (runTo prog 4 initial).vals 3 = some (.int 16 32) := by
   decide
 
+
+/-- `OpTypeVector` with a positive element count declares the vector
+type. -/
+theorem exec_typeVector {c : Config} {ty comp : Id} {n : Nat} (hn : n ≠ 0) :
+    exec (.typeVector ty comp n) c = .next (c.setTy ty (.vector comp n)) := by
+  simp [exec, hn]
+
+/-- `OpTypeVector` with a zero element count is invalid. -/
+theorem exec_typeVector_zero {c : Config} {ty comp : Id} :
+    exec (.typeVector ty comp 0) c =
+      .wrong "OpTypeVector: the element count must be positive" := by
+  simp [exec]
+
+/-- `OpTypeArray` with a positive length declares the array type. -/
+theorem exec_typeArray {c : Config} {ty elem : Id} {len : Nat} (hl : len ≠ 0) :
+    exec (.typeArray ty elem len) c = .next (c.setTy ty (.array elem len)) := by
+  simp [exec, hl]
+
+/-- `OpTypeArray` with a zero length is invalid. -/
+theorem exec_typeArray_zero {c : Config} {ty elem : Id} :
+    exec (.typeArray ty elem 0) c =
+      .wrong "OpTypeArray: the element count must be positive" := by
+  simp [exec]
+
+/-- `OpTypeMatrix` with a positive column count declares the matrix
+type. -/
+theorem exec_typeMatrix {c : Config} {ty col : Id} {n : Nat} (hn : n ≠ 0) :
+    exec (.typeMatrix ty col n) c = .next (c.setTy ty (.matrix col n)) := by
+  simp [exec, hn]
+
+/-- `OpTypeMatrix` with a zero column count is invalid. -/
+theorem exec_typeMatrix_zero {c : Config} {ty col : Id} :
+    exec (.typeMatrix ty col 0) c =
+      .wrong "OpTypeMatrix: the column count must be positive" := by
+  simp [exec]
+
 end PtxSem.Spirv

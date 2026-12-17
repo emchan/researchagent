@@ -87,6 +87,14 @@ inductive SpvTy
   | int (width : Nat) (signed : Bool)
   | float (width : Nat)
   | pointer (sc : StorageClass) (pointee : Id)
+  /-- A vector of `n` elements of the component type `comp` (the
+  component type id is stored unresolved, like `pointer`'s pointee). -/
+  | vector (comp : Id) (n : Nat)
+  /-- An array of `len` elements of the element type `elem` (the
+  length is the resolved natural, like the subset's branch targets). -/
+  | array (elem : Id) (len : Nat)
+  /-- A matrix of `n` columns of the column type `col`. -/
+  | matrix (col : Id) (n : Nat)
   deriving Repr, DecidableEq
 
 /-- Integer binary operations of the subset (`OpIAdd` and friends). -/
@@ -103,6 +111,14 @@ inductive IOp
   | xor
   | shl
   | shr
+  deriving Repr, DecidableEq
+
+/-- Integer comparisons of the subset (`OpIEqual` and friends); the signed
+variants interpret the (width-reduced) operands as two's-complement. -/
+inductive ICmp
+  | eq | ne
+  | slt | sle | sgt | sge
+  | ult | ule | ugt | uge
   deriving Repr, DecidableEq
 
 /-- Float binary operations of the subset (`OpFAdd` and friends). -/
@@ -141,6 +157,15 @@ inductive Op where
   | typeInt (id : Id) (width : Nat) (signed : Bool)
   | typeFloat (id : Id) (width : Nat)
   | typePointer (id : Id) (sc : StorageClass) (pointee : Id)
+  /-- `OpTypeVector`: declares a vector type of `n` (positive) elements
+  of the component type. -/
+  | typeVector (ty comp : Id) (n : Nat)
+  /-- `OpTypeArray`: declares an array type of `len` (positive) elements
+  of the element type. -/
+  | typeArray (ty elem : Id) (len : Nat)
+  /-- `OpTypeMatrix`: declares a matrix type of `n` (positive) columns of
+  the column type. -/
+  | typeMatrix (ty col : Id) (n : Nat)
   | constantInt (ty id : Id) (value : Int)
   | constantFloat (ty id : Id) (bits : Int)
   | variable (ty id : Id) (sc : StorageClass)
@@ -159,6 +184,39 @@ inductive Op where
   /-- `OpShiftLeftLogical`: the first operand shifted left by the second. -/
   | shl (ty r a b : Id)
   | ibin (op : IOp) (ty id a b : Id)
+  /-- `OpIEqual` and friends: the boolean result is represented as the
+  integer 0/1 at the operands' width (the subset's representation of
+  booleans; `OpSelect` reads its condition as a nonzero integer). -/
+  | icmp (c : ICmp) (ty r a b : Id)
+  /-- `OpBitcast`: the subset supports the tag-changing bitcasts between
+  integers and floats at equal width (the bits are reinterpreted);
+  identity and pointer bitcasts report `wrong`. -/
+  | bitcast (ty r a : Id)
+  /-- `OpLogicalAnd`/`OpLogicalOr`: logical operations on the subset's
+  boolean representation (the integer 0/1); on those operands the
+  bitwise `land`/`lor` formulas that the symbolic layer uses agree with
+  the logical ones. -/
+  | logicalAnd (ty r a b : Id)
+  | logicalOr (ty r a b : Id)
+  /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
+  representation (`xor` with 1). -/
+  | logicalNot (ty r a : Id)
+  /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
+  | label (id : Id)
+  /-- `OpBranch`: an unconditional jump; the target is the resolved
+  program counter (label resolution is a front-end concern of the
+  subset). -/
+  | branch (target : Nat)
+  /-- `OpBranchConditional`: a conditional jump on the nonzero test of
+  the condition (the same nonzero convention as `OpSelect`); targets are
+  resolved program counters. -/
+  | branchConditional (cond : Id) (t f : Nat)
+  /-- `OpLoopMerge`/`OpSelectionMerge`: structured-control-flow
+  declarations naming their merge target (a resolved program counter)
+  and control hint (encoded as a natural); the subset records them as
+  no-ops and does not validate that branches respect the merges. -/
+  | loopMerge (merge loopControl : Nat)
+  | selectionMerge (merge selControl : Nat)
   | fbin (op : FOp) (ty id a b : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)
@@ -168,7 +226,61 @@ inductive Op where
   | atom (op : AtomOp) (ty id ptr scope sem value : Id) (comparand : Option Id := none)
   | return
 
+/-- Whether an instruction transfers control: the driver preserves the
+program counter such an instruction computes instead of incrementing it. -/
+def Op.isJump : Op → Bool
+  | .branch _ | .branchConditional _ _ _ => true
+  | _ => false
+
 /-- A SPIR-V module: its instructions in order. -/
 abbrev Module := Array Op
+
+/-- Label resolution (well-formedness): every branch target of the
+module is the position of a label instruction. -/
+def Module.targetsResolved (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .branch t => ∃ id, m[t]? = some (.label id)
+    | .branchConditional _ t f =>
+      ∃ id₁ id₂, m[t]? = some (.label id₁) ∧ m[f]? = some (.label id₂)
+    | _ => True
+
+/-- Merge-target resolution (bounded merge validation): every
+`OpLoopMerge`/`OpSelectionMerge` target of the module is the position of
+a label instruction. -/
+def Module.mergesResolved (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ => ∃ id, m[t]? = some (.label id)
+    | .selectionMerge t _ => ∃ id, m[t]? = some (.label id)
+    | _ => True
+
+/-- Bounded control-flow well-formedness: branch and merge targets all
+resolve to labels (the full structured-control-flow discipline —
+nesting and dominance — remains unmodeled). -/
+def Module.cfResolved (m : Module) : Prop :=
+  Module.targetsResolved m ∧ Module.mergesResolved m
+
+/-- Bounded forward-merge discipline: every merge declaration's target
+is a strictly later instruction position, so a merge block never names
+its own instruction or an earlier one. -/
+def Module.mergesForward (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ => p.val < t
+    | .selectionMerge t _ => p.val < t
+    | _ => True
+
+/-- Bounded back-edge discipline: every branch target is a strictly
+later instruction position, so the module's jumps are forward-only. -/
+def Module.branchesForward (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .branch t => p.val < t
+    | .branchConditional _ t f => p.val < t ∧ p.val < f
+    | _ => True
+
+/-- The bounded structured-control-flow discipline the subset checks:
+targets resolve to labels, merges point forward, branches are
+forward-only (the full discipline — nesting and dominance — remains
+unmodeled). -/
+def Module.cfDiscipline (m : Module) : Prop :=
+  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m
 
 end PtxSem.Spirv

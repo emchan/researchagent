@@ -1128,3 +1128,360 @@ Verification per protocol: full `lake -d lean build` in the pinned
 container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 5 new declarations:
 `propext` only, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: symbolic coverage of the div/mod ISA family (TensorLean 09d29d8)
+
+Broad ISA push: `OpSDiv`/`OpUDiv`/`OpSRem`/`OpUMod` (`.ibin`
+sdiv/udiv/smod/umod) now cross the symbolic boundary end to end in
+`Symbolic.lean` + `Bridge.lean`:
+
+- `SymExpr.idiv`/`imod` constructors carrying a width and a `trunc`
+  flag: the evaluation mirrors `intBin` exactly (width-reduced operands,
+  `tdiv`/`/` and `tmod`/`%` chosen per flag — Lean's `Int./` is
+  Euclidean, so the flag avoids any cross-convention lemma), with
+  division by zero totalized to 0 where `exec` reports `wrong`.
+- `SymExpr.simplify`/`eval_simplify`/`Supported` surface extended;
+  `IOp.symSupported` and `SymExpr.ofIBin` cover the four ops
+  (`ofIBin_unsupported` still closes: the new ops discharge its premise).
+- `symIBin_divmod_sound` + `step_ibin_divmod_sound`: step soundness —
+  four op cases, `by_cases` on the zero divisor (exec `wrong` branch
+  vs defined branch), Match blocks mirroring `symIBin_sound`.
+- Bridge: `IOp.toIBin` maps div/mod to `IBin.div`/`rem`; `toTerm` maps
+  `idiv`/`imod` to `app2 ibin div/rem`; premise-false cases added to
+  `simplify_supported`/`toTerm_eval`; `toTerm_simplifyFold` cases keep
+  the commuting structure square holding for the new constructors.
+- Full bridge family: `symIBin_divmod_matchTerms(Map)`,
+  `stepRegs`/`step_ibin_divmod_matchTerms(Map)`,
+  `stepPaths_ibin_divmod_matchTermsMap`.
+- `SPIRV_PORT.md` coverage note updated: the symbolic ibin boundary now
+  sits at the `IOp.shl`/`IOp.shr` constructors.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 10 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only (the same
+standard trio as the existing soundness theorems), no `sorryAx`. Mirror
+synced (byte-identical).
+
+With gap 4 started and the div/mod family complete, the remaining goal
+items are: further gap-4 breadth (shl/shr symbolic constructors, other
+SPIR-V ops/control flow) and the queued tasks (SPIR-V→PTX mapping, ggml
+flash attention, SPIR-V-port-summary.html).
+
+
+## 2026-12-17 — Gap 4 continued: shl/shr symbolic coverage, IOp boundary closed (TensorLean d487403)
+
+All twelve `IOp` constructors now cross the symbolic boundary
+(`Symbolic.lean` + `Bridge.lean`):
+
+- `SymExpr.shr` constructor — eval mirrors `intBin`'s shr exactly
+  (width-reduced dividend and shift amount, Euclidean division, zero
+  totalization when the amount is at/past the width).
+- `IOp.symSupported` and `SymExpr.ofIBin` are now **total over `IOp`**
+  (shl → `.shl` with the shift amount reduced mod the operand width,
+  mirroring `symShl`; shr → `.shr`); both former catch-alls removed, so
+  `SymExpr.ofIBin_unsupported` is vacuous (trailing simp dropped).
+- `symIBin_shl_sound` + `step_ibin_shl_sound` — mirrors `symShl`'s
+  `mul_pow_two_emod` argument through the `symIBin` skeleton.
+- `symIBin_shr_sound` + `step_ibin_shr_sound` — `by_cases` on the shift
+  guard and on the result type's signedness; the signed branch closes
+  via `Int.tdiv_eq_ediv` on the non-negative reduced dividend (Lean's
+  `Int./` is Euclidean — confirmed by probe).
+- Bridge: `toTerm` maps shl/shr to `Fn2.shl`/`Fn2.shr`;
+  `toTerm_simplifyFold` updated (shl case now rewrite-based, +shr) so
+  the commuting structure square covers **all sixteen `SymExpr`
+  constructors**; `simplify_supported` +shr.
+- Bridges: shl gets frame-only families (`step_ibin_shl_matchTerms(Map)_frame`
+  + `stepPaths_..._frame`) matching the dedicated `OpShl` frames — the
+  shift destination term is honestly not claimed; shr gets
+  destination-claiming families (`symIBin_shr_matchTerms(Map)`,
+  step/stepRegs wrappers, `stepPaths_ibin_shr_matchTermsMap`).
+
+`SPIRV_PORT.md`: the symbolic ibin boundary is **closed**; remaining
+unmodeled surface = other SPIR-V ops (comparisons, logical/bitcast,
+control flow) and shapes; `Supported`/`toTerm_eval` stays the
+const/var/add/sub/mul/bitwise eval-correspondence fragment.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 15 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4 continued: integer comparison family (TensorLean 5b2295b)
+
+New `Op.icmp` instruction family (`OpIEqual` and friends) end to end:
+
+- **Syntax**: `ICmp` (eq/ne + six signed/unsigned variants) and
+  `Op.icmp`; the boolean result is represented as the integer 0/1 at
+  the operands' width — the representation `OpSelect` already consumes
+  as its condition.
+- **Semantics**: `signedOf` (two's-complement reinterpretation of the
+  stored representative) and `intCmp`; exec case with result-type
+  (bool), operand-integer and width checks.
+- **Symbolic**: `SymExpr.icmp` (width-reduced operands, `intCmp`
+  semantics, 0/1 result), simplify/eval_simplify cases,
+  `SymRegs.symIcmp` + `symIcmp_eq`, `stepRegs` dispatch;
+  `symIcmp_sound` + `step_icmp_sound` + `stepSimp`/`stepPre`/
+  `stepPaths` wrappers — the exec width check discharges via `ite_true`
+  so no case split is needed.
+- **Backfill**: `stepSimp`/`stepPre`/`stepPaths` soundness wrappers for
+  the divmod, shl and shr families (they had step soundness but lacked
+  the simplified/pre/path variants the original families have).
+- **Bridge**: `ICmp.toCmp` + `ICmp.setpTy` (signedness carried by the
+  `setp` term's `ITy`), `toTerm` maps icmp to `Fn2.setp`,
+  `toTerm_simplifyFold`/`simplify_supported` cases (commuting square
+  over all seventeen `SymExpr` constructors); bridges
+  `symIcmp_matchTerms(Map)`, `step/stepRegs_icmp_*`,
+  `stepPaths_icmp_matchTermsMap`.
+
+`SPIRV_PORT.md`: comparisons recorded as covered; remaining unmodeled
+surface = logical/bitcast, control flow and shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 16 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4 continued: OpBitcast (TensorLean 37c50c4)
+
+New `Op.bitcast` instruction family (int↔float tag-changing bitcasts):
+
+- **Syntax**: `Op.bitcast (ty r a)`; the subset supports the
+  tag-changing casts at equal width (bits reinterpreted); identity and
+  pointer bitcasts report `wrong`.
+- **Semantics**: operand-kind-driven exec with result-type validation
+  (int operand ⇒ float result of the same width, float operand ⇒
+  integer result) — so the symbolic layer needs no type table.
+- **Symbolic**: `SymRegs.symBitcast` — a value-level tag swap on the
+  simplified operand, **no new `SymExpr` constructor** — with eq lemmas
+  for both directions; `symBitcast_sound` proves `Match` via
+  `MatchRegs.upd` (stored bits are the operand's; the flipped tag's
+  concrete value agrees by `eval_simplify`), casing on the operand's
+  value and the result type; `step_bitcast_sound` plus
+  `stepSimp`/`stepPre`/`stepPaths` wrappers.
+- **Bridge**: frame bridges (`step_bitcast_matchTerms(Map)_frame` +
+  `stepPaths_..._frame`) — the destination's term shape changes (float
+  results carry no term), so only non-destination registers are
+  claimed, matching the other shape-changing instructions.
+- `SPIRV_PORT.md`: bitcast covered; remaining unmodeled = logical ops,
+  control flow, shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 11 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4 continued: logical operations (TensorLean 4500cd5)
+
+New logical instruction family (`OpLogicalAnd`/`OpLogicalOr`/
+`OpLogicalNot`) on the subset's 0/1 boolean representation:
+
+- **Syntax/semantics**: the three `Op` constructors; exec cases mirror
+  the icmp structure (bool result type, integer operands, width check)
+  with the exact `Nat.land`/`lor`/`xor` formulas the symbolic layer
+  evaluates — on boolean operands the bitwise formulas agree with the
+  logical ones (recorded in the docstrings); `logicalNot` xors with
+  `(1 % 2^w)` to mirror `bxor`-with-1 byte for byte.
+- **Symbolic**: `SymRegs.symLogicalNot` (`bxor` with `const 1` on the
+  simplified operand) + eq lemma; and/or dispatch through `symIBin`
+  with `IOp.and`/`IOp.or`; `symLogicalAnd/Or/Not_sound` — the Match
+  closes by `rfl` after unfolding `eval`/`ofIBin`/`eval_simplify`
+  because exec's formula is literally the symbolic evaluation — plus
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers (12 across the
+  three ops).
+- **Bridge** (9 theorems): and/or reuse the bitwise matchTerms theorems
+  through the `symIBin` dispatch (one-liners, with `IOp.toIBin` in the
+  simp set); `not` gets its own matchTerms/Map pair (xor-with-1 result
+  term) and path-carrying variants.
+- Cleaned the resulting unused-simp-argument warnings (`ite_true`/`hwa`
+  were already handled by the preceding rewrites).
+
+`SPIRV_PORT.md`: logical ops covered; remaining unmodeled surface =
+control flow and shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 16 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: control flow, bounded (TensorLean abfc5ce)
+
+Bounded control-flow increment for the SPIR-V subset:
+
+- **Syntax**: `OpLabel` (a no-op at the instruction level), `OpBranch`
+  and `OpBranchConditional` (program-counter updates; targets are
+  resolved pcs — label resolution is a front-end concern);
+  `Op.isJump` marks the control-transfer instructions.
+- **Semantics**: exec cases (the conditional uses the same nonzero
+  convention as `OpSelect`); the driver (`step`) now preserves a jump
+  instruction's computed target via `Op.isJump` instead of always
+  incrementing the pc — sequential instructions keep `pc + 1`, so
+  `run`/`runTo` needed no change (the driver never emits a jump
+  `Outcome`); driver-level landing theorems `step_branch_pc` and
+  `step_branchConditional_pc`.
+- **Soundness**: register-preservation for all three (label is a
+  no-op; branches only write the pc, which `Match` does not relate),
+  with `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers (12 total);
+  the conditional case reads the condition but writes no register.
+- **Bridges**: barrier-style term bridges
+  (`step_label/branch/branchConditional_matchTerms(Map)`) — registers
+  unchanged.
+- `SPIRV_PORT.md`: control flow recorded (bounded); remaining
+  unmodeled = structured-CF merges/validation, label resolution, and
+  vector/array/matrix shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0 —
+including `Theory.lean`'s `run_deterministic` and the `prog_computes`
+test against the driver change; `grep sorry|admit` empty;
+`#print axioms` on all 12 checked declarations:
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: structured-CF merges + label resolution (TensorLean 01d346a)
+
+Completes the recorded control-flow remainder (bounded):
+
+- **Syntax**: `OpLoopMerge`/`OpSelectionMerge` — declarative merge
+  records (merge target as a resolved pc + control hint as a natural);
+  the subset records them and does not validate that branches respect
+  the merges.
+- **Semantics**: both exec cases are no-ops (declarations change no
+  state); `Module.targetsResolved` — the label-resolution
+  well-formedness predicate (every branch target is the position of a
+  label) — with the concrete instance `targetsResolved_branch_to_label`
+  for the two-instruction label-then-branch module (instance proved in
+  Bridge where `fin_cases` is available; the predicate lives in Syntax
+  next to `Module`, which has no Mathlib import).
+- **Soundness**: register-preservation for both merges +
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers (mirroring the
+  label family), and barrier-style term bridges (`matchTerms`/`Map`
+  for both).
+- `SPIRV_PORT.md`: merges + label resolution recorded; remaining
+  unmodeled = merge validation and vector/array/matrix shapes (the
+  latter would ripple through `Val`/`SymVal`).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 9 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: bounded merge validation (TensorLean 35ee37b)
+
+- **Syntax**: `Module.mergesResolved` (every `OpLoopMerge`/
+  `OpSelectionMerge` target is a label position) and
+  `Module.cfResolved` (branch **and** merge targets resolve — the
+  bounded control-flow well-formedness check; the full
+  structured-control-flow discipline remains unmodeled).
+- **Instances (Bridge)**: `cfResolved_label_branch_merge` proves both
+  predicates for a three-instruction construct (label, branch to it,
+  merge to it) via `fin_cases`+`simp`; the negative instance
+  `not_targetsResolved_branch_out_of_range` shows a branch past the
+  end resolves to nothing.
+- Honest limitation recorded: the predicates cover every instruction
+  shape (including the double-witness `branchConditional` case), but a
+  positive instance exercising that case hits a `simp` limitation on
+  Fin-indexed array gets (`#[..][(fun i => i) ⟨k, ⋯⟩]` does not
+  reduce) — investigated via standalone probes (only `rfl`/`decide`
+  reduce that index form).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 4 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: shape types (TensorLean 946c625)
+
+Shapes extension at the type level:
+
+- **Syntax**: `SpvTy.vector`/`array`/`matrix` — component/element/column
+  ids stored unresolved (mirroring `pointer`'s pointee id) and lengths
+  as resolved naturals (mirroring the subset's branch targets);
+  `OpTypeVector`/`OpTypeArray`/`OpTypeMatrix` constructors.
+- **Semantics**: exec cases with SPIR-V's positive-count guards (zero
+  count reports `wrong`), following the existing type-declaration
+  treatment — no register/memory soundness obligations (`Match` does not
+  relate types).
+- **Theory**: six guard theorems (`exec_typeVector`/`typeArray`/
+  `typeMatrix` and their `_zero` counterparts).
+- **Symbolic**: `symBitcast_sound`'s exhaustive `SpvTy` cases extended
+  with the three new types (premise-false, like `void`/`bool`).
+- **No `Val`/`SymVal` changes**: composite *values* and
+  `OpComposite*`/vector-arithmetic operations remain unmodeled — the
+  recorded `Val`/`SymVal` ripple applies to those; `SpvTy.fits`'s
+  catch-all rejects the new types against every value.
+- `SPIRV_PORT.md`: shape types recorded as modeled; remaining =
+  value-level composites and the full structured-CF discipline.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 6 new theorems:
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
+
+## 2026-12-17 — Gap 4: forward-merge discipline + branchConditional instances (TensorLean 20e3008)
+
+Bounded structured-CF discipline, one increment beyond merge resolution:
+
+- **Syntax**: `Module.mergesForward` — every `OpLoopMerge`/
+  `OpSelectionMerge` target is a strictly later instruction position
+  (a merge never names its own instruction or an earlier one; the
+  back-edge shape of the full discipline stays unmodeled).
+- **Bridge instances** (the previously-remaining double-witness case):
+  `targetsResolved_branchConditional` — a six-instruction construct
+  with a conditional branch whose two targets both resolve to labels;
+  `mergesForward_selectionMerge` — the same construct's merge points
+  forward; `not_mergesForward_merge_in_place` — a merge naming itself
+  fails the discipline.
+- Proof technique: `intro p; fin_cases p <;> simp` with inline array
+  literals (`simp` will not unfold a named def-wrapped module when
+  reducing the Fin-indexed gets).
+- `SPIRV_PORT.md`: instances recorded as modeled; remaining =
+  full structured-CF (nesting/dominance/back-edge) and value-level
+  composites.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on the 3 new theorems
+(`propext`/`Classical.choice`/`Quot.sound` only — the negative
+instance uses no `Classical.choice`; no `sorryAx`). Mirror synced
+(byte-identical).
+
+## 2026-12-17 — Gap 4: back-edge discipline + cfDiscipline bundle (TensorLean f0ab143)
+
+Second bounded structured-CF increment, closing the back-edge half:
+
+- **Syntax**: `Module.branchesForward` — every `OpBranch`/
+  `OpBranchConditional` target is a strictly later instruction
+  position (forward-only jumps); `Module.cfDiscipline` — the bundled
+  bounded checklist `cfResolved ∧ mergesForward ∧ branchesForward`.
+- **Bridge instances**: `branchesForward_branch` (forward
+  unconditional jump), `not_branchesForward_branch_back` (backwards
+  branch fails), `not_branchesForward_cond_back` (one backward target
+  fails the conjunction's second component), and
+  `cfDiscipline_branchConditional` — the six-instruction construct
+  satisfies the whole bounded discipline (`refine ⟨⟨?_, ?_⟩, ?_, ?_⟩`
+  over four `fin_cases <;> simp` subgoals).
+- `SPIRV_PORT.md` + `cfResolved` docstring updated: remaining
+  structured-CF item is now only nesting/dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0 (twice —
+once for the code, again after docstring edits); `grep sorry|admit`
+empty; `#print axioms` on the 4 new theorems:
+`propext`/`Classical.choice`/`Quot.sound` only (the two negative
+instances use no `Classical.choice`); no `sorryAx`. Mirror synced.

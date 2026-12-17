@@ -152,6 +152,27 @@ def intBin (op : IOp) (w : Nat) (signed : Bool) (x y : Int) : Option Int :=
       some (if signed then x.tdiv ((2 : Int) ^ y.toNat) else x / ((2 : Int) ^ y.toNat))
     else none
 
+/-- The two's-complement interpretation of the width-`w` unsigned
+representative `z` (as stored: `0 ≤ z < 2 ^ w`). -/
+def signedOf (w : Nat) (z : Int) : Int :=
+  if 2 ^ (w - 1) ≤ z then z - 2 ^ w else z
+
+/-- An integer comparison at width `w` on the stored (width-reduced,
+non-negative) representatives: the signed variants reinterpret them as
+two's-complement. -/
+def intCmp (c : ICmp) (w : Nat) (x y : Int) : Bool :=
+  match c with
+  | .eq => decide (x = y)
+  | .ne => decide (x ≠ y)
+  | .slt => decide (signedOf w x < signedOf w y)
+  | .sle => decide (signedOf w x ≤ signedOf w y)
+  | .sgt => decide (signedOf w x > signedOf w y)
+  | .sge => decide (signedOf w x ≥ signedOf w y)
+  | .ult => decide (x < y)
+  | .ule => decide (x ≤ y)
+  | .ugt => decide (x > y)
+  | .uge => decide (x ≥ y)
+
 /-- The PTX float type of a SPIR-V float width, so the SPIR-V semantics can
 reuse the shared numeric core. -/
 def ftyOfWidth : Nat → Option PtxSem.Semantics.FTy
@@ -271,6 +292,15 @@ def exec (i : Op) (c : Config) : Outcome :=
   | .typeInt r w s => .next (c.setTy r (.int w s))
   | .typeFloat r w => .next (c.setTy r (.float w))
   | .typePointer r sc p => .next (c.setTy r (.pointer sc p))
+  | .typeVector ty comp n =>
+    if n = 0 then .wrong "OpTypeVector: the element count must be positive"
+    else .next (c.setTy ty (.vector comp n))
+  | .typeArray ty elem len =>
+    if len = 0 then .wrong "OpTypeArray: the element count must be positive"
+    else .next (c.setTy ty (.array elem len))
+  | .typeMatrix ty col n =>
+    if n = 0 then .wrong "OpTypeMatrix: the column count must be positive"
+    else .next (c.setTy ty (.matrix col n))
   | .constantInt ty r v =>
     match c.types ty with
     | some (.int w _) => .next (c.setVal r (.int (v % 2 ^ w) w))
@@ -343,6 +373,57 @@ def exec (i : Op) (c : Config) : Outcome :=
         | none => .wrong "an integer operation is undefined on its operands (division by zero or a shift past the width)"
       else .wrong "an integer operation's operands are not of the result type's width"
     | _, _, _ => .wrong "an integer operation's result type or operand is not an integer"
+  | .icmp cmp ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some .bool, some (.int x w'), some (.int y w'') =>
+      if w' = w'' then
+        .next (c.setVal r (.int ((if intCmp cmp w' x y then 1 else 0) % 2 ^ w') w'))
+      else .wrong "an integer comparison's operands are not of the same width"
+    | some .bool, _, _ => .wrong "an integer comparison's operands are not integers"
+    | _, _, _ => .wrong "an integer comparison's result type is not a bool"
+  | .bitcast ty r a =>
+    match c.vals a with
+    | some (.int x w') =>
+      if c.types ty = some (.float w') then .next (c.setVal r (.float x w'))
+      else .wrong "OpBitcast: expected a float result of the operand's width"
+    | some (.float x w') =>
+      match c.types ty with
+      | some (.int w _) =>
+        if w = w' then .next (c.setVal r (.int x w'))
+        else .wrong "OpBitcast: width mismatch"
+      | _ => .wrong "OpBitcast: expected an integer result type"
+    | _ => .wrong "OpBitcast: operand is not numeric"
+  | .logicalAnd ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some .bool, some (.int x w'), some (.int y w'') =>
+      if w' = w'' then
+        .next (c.setVal r (.int (Int.ofNat (Nat.land (x.toNat) (y.toNat)) % 2 ^ w') w'))
+      else .wrong "a logical operation's operands are not of the same width"
+    | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
+    | _, _, _ => .wrong "a logical operation's result type is not a bool"
+  | .logicalOr ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some .bool, some (.int x w'), some (.int y w'') =>
+      if w' = w'' then
+        .next (c.setVal r (.int (Int.ofNat (Nat.lor (x.toNat) (y.toNat)) % 2 ^ w') w'))
+      else .wrong "a logical operation's operands are not of the same width"
+    | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
+    | _, _, _ => .wrong "a logical operation's result type is not a bool"
+  | .logicalNot ty r a =>
+    match c.types ty, c.vals a with
+    | some .bool, some (.int x w') =>
+      .next (c.setVal r (.int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w').toNat)) % 2 ^ w') w'))
+    | some .bool, _ => .wrong "OpLogicalNot: the operand is not an integer"
+    | _, _ => .wrong "OpLogicalNot: the result type is not a bool"
+  | .label _ => .next c
+  | .branch target => .next { c with pc := target }
+  | .branchConditional cond t f =>
+    match c.vals cond with
+    | some (.int z _) =>
+      .next { c with pc := if z ≠ 0 then t else f }
+    | _ => .wrong "OpBranchConditional: the condition is not an integer"
+  | .loopMerge _ _ => .next c
+  | .selectionMerge _ _ => .next c
   | .fbin op ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.float w), some (.float x w'), some (.float y w'') =>
@@ -393,7 +474,8 @@ def step (m : Module) (c : Config) : Outcome :=
     | none => .block
     | some i =>
       match exec i c with
-      | .next c' => .next { c' with pc := c.pc + 1 }
+      | .next c' =>
+        .next { c' with pc := if Op.isJump i then c'.pc else c.pc + 1 }
       | .wrong why => .wrong why
       | .block => .block
 
@@ -413,6 +495,20 @@ def runTo (m : Module) : Nat → Config → Config
     match step m c with
     | .next c' => runTo m n c'
     | _ => c
+
+/-- A branch instruction lands the driver on its target. -/
+theorem step_branch_pc (m : Module) (c : Config) (t : Nat)
+    (hst : c.status ≠ .exited) (hm : m[c.pc]? = some (.branch t)) :
+    ∃ c', step m c = .next c' ∧ c'.pc = t := by
+  simp [step, hst, hm, exec, Op.isJump]
+
+/-- A conditional branch lands the driver on the selected target. -/
+theorem step_branchConditional_pc (m : Module) (c : Config) (cond : Id)
+    (t f z w : Nat) (hst : c.status ≠ .exited)
+    (hm : m[c.pc]? = some (.branchConditional cond t f))
+    (hv : c.vals cond = some (.int z w)) :
+    ∃ c', step m c = .next c' ∧ c'.pc = if z ≠ 0 then t else f := by
+  simp [step, hst, hm, exec, Op.isJump, hv]
 
 
 end PtxSem.Spirv
