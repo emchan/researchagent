@@ -1133,6 +1133,93 @@ theorem DeallocationFullClause.no_access_after_free {n : Nat} {log : List (Ev n)
     (hne : e ≠ c.free) : hb log e c.free :=
   (c.to_single hl).no_access_after hacc hmem hne
 
+/-! ## Memory Model / Tessellation Output Ordering (memory-model-tessellation-output-ordering)
+"Operation X is tessellation-output-ordered before operation Y" when there is
+a dynamic instance of an OpControlBarrier instruction C such that X is
+program-ordered before C in AX and C is program-ordered before Y in AY, and
+AX and AY are in the same instance of C's execution scope. If AX and AY are
+in the TessellationControl execution model and X, Y are memory operations on
+the Output storage class, tessellation-output-ordered with Workgroup scope,
+then X is location-ordered before Y, and if X is a write and Y a read then X
+is visible-to Y. The subset represents OpControlBarrier instances as
+barrier-round arrive events (one per invocation); the execution-model and
+scope conditions are API-level obligations. -/
+
+/-- X is tessellation-output-ordered before Y: barrier instances of the same
+round sit between them in program order, and the invocations share the
+barrier's execution-scope instance. -/
+structure TessOutputOrdered {n : Nat} (log : List (Ev n)) (x y : Ev n) where
+  /-- the barrier instance executed in AX -/
+  cAX : Ev n
+  /-- the barrier instance executed in AY -/
+  cAY : Ev n
+  /-- X is program-ordered before the barrier instance in AX -/
+  xBefore : ProgramOrder log x cAX
+  /-- the barrier instance is program-ordered before Y in AY -/
+  cBefore : ProgramOrder log cAY y
+  /-- both instances are arrivals at the same round (the same
+  OpControlBarrier execution) -/
+  sameRound : ∃ r : Nat, cAX.kind = EvKind.arrive r ∧
+    cAY.kind = EvKind.arrive r
+  /-- obligation: AX and AY are in the same instance of the barrier's
+  execution scope (API-level, not modeled) -/
+  sameExecScope : Prop
+
+/-- Tessellation-output-ordering constructor from its fields. -/
+def tessOutputOrdered_of {n : Nat} {log : List (Ev n)} {x y cAX cAY : Ev n}
+    (hb1 : ProgramOrder log x cAX) (hb2 : ProgramOrder log cAY y)
+    (hr : ∃ r : Nat, cAX.kind = EvKind.arrive r ∧ cAY.kind = EvKind.arrive r)
+    (hs : Prop) : TessOutputOrdered log x y :=
+  ⟨cAX, cAY, hb1, hb2, hr, hs⟩
+
+/-- The tessellation-output conclusion: Output-class memory operations by
+TessellationControl invocations, tessellation-output-ordered with Workgroup
+scope, are location-ordered before each other, and a write/read pair is
+visible-to. -/
+structure TessOutputClause {n : Nat} (log : List (Ev n)) where
+  x : Ev n
+  y : Ev n
+  /-- both are memory operations on Output storage-class locations -/
+  output : (∃ a : Nat, x.kind.loc = some (StorageClass.output, a)) ∧
+    (∃ a : Nat, y.kind.loc = some (StorageClass.output, a))
+  /-- X is tessellation-output-ordered before Y -/
+  ordered : TessOutputOrdered log x y
+  /-- obligation: TessellationControl execution model and Workgroup scope
+  (API-level, not modeled) -/
+  scope : Prop
+  /-- X is location-ordered before Y -/
+  locationOrdered : SpecLocationOrdered log x y
+  /-- when X is a write and Y is a read, X is visible-to Y -/
+  visibleTo : IsWrite x → IsRead y → SpecVisibleTo log x y
+
+/-- Tessellation-output conclusion constructor from its fields. -/
+def tessOutputClause_of {n : Nat} {log : List (Ev n)} {x y : Ev n}
+    (hout : (∃ a : Nat, x.kind.loc = some (StorageClass.output, a)) ∧
+      (∃ a : Nat, y.kind.loc = some (StorageClass.output, a)))
+    (hord : TessOutputOrdered log x y) (hs : Prop)
+    (hloc : SpecLocationOrdered log x y)
+    (hvis : IsWrite x → IsRead y → SpecVisibleTo log x y) :
+    TessOutputClause log :=
+  ⟨x, y, hout, hord, hs, hloc, hvis⟩
+
+/-- The location-order conclusion includes log-order of X before Y. -/
+theorem TessOutputClause.before {n : Nat} {log : List (Ev n)}
+    (c : TessOutputClause (n := n) (log := log)) : Ev.before log c.x c.y :=
+  c.locationOrdered.2.1
+
+/-- A write/read tessellation-output pair is visible-to (the conditional
+conclusion of the clause). -/
+theorem TessOutputClause.write_read_visibleTo {n : Nat} {log : List (Ev n)}
+    (c : TessOutputClause (n := n) (log := log))
+    (hw : IsWrite c.x) (hr : IsRead c.y) : SpecVisibleTo log c.x c.y :=
+  c.visibleTo hw hr
+
+/-- ...and hence the write is log-ordered before the read. -/
+theorem TessOutputClause.write_read_before {n : Nat} {log : List (Ev n)}
+    (c : TessOutputClause (n := n) (log := log))
+    (hw : IsWrite c.x) (hr : IsRead c.y) : Ev.before log c.x c.y :=
+  visibleTo_implies_before (c.visibleTo hw hr)
+
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
   base : ClauseCoverageExtended n log
