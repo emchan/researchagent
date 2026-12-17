@@ -1460,3 +1460,28 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 (`propext`/`Classical.choice`/`Quot.sound` only — the negative
 instance uses no `Classical.choice`; no `sorryAx`). Mirror synced
 (byte-identical).
+
+## 2026-12-17 — Gap 4: back-edge discipline + cfDiscipline bundle (TensorLean f0ab143)
+
+Second bounded structured-CF increment, closing the back-edge half:
+
+- **Syntax**: `Module.branchesForward` — every `OpBranch`/
+  `OpBranchConditional` target is a strictly later instruction
+  position (forward-only jumps); `Module.cfDiscipline` — the bundled
+  bounded checklist `cfResolved ∧ mergesForward ∧ branchesForward`.
+- **Bridge instances**: `branchesForward_branch` (forward
+  unconditional jump), `not_branchesForward_branch_back` (backwards
+  branch fails), `not_branchesForward_cond_back` (one backward target
+  fails the conjunction's second component), and
+  `cfDiscipline_branchConditional` — the six-instruction construct
+  satisfies the whole bounded discipline (`refine ⟨⟨?_, ?_⟩, ?_, ?_⟩`
+  over four `fin_cases <;> simp` subgoals).
+- `SPIRV_PORT.md` + `cfResolved` docstring updated: remaining
+  structured-CF item is now only nesting/dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0 (twice —
+once for the code, again after docstring edits); `grep sorry|admit`
+empty; `#print axioms` on the 4 new theorems:
+`propext`/`Classical.choice`/`Quot.sound` only (the two negative
+instances use no `Classical.choice`); no `sorryAx`. Mirror synced.
