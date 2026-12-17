@@ -60,16 +60,18 @@ single-function `Mem` for compatibility with the existing proven semantics; the
 multi-copy cache model (`MCMem`/`MCWConfig`/`mcwstep`) and cached layer
 (`CWConfig`/`cwstep`) are explicit operational layers with projection/visibility,
 one-step bisimulation/lifting (`mcwstep_wg`, `mcwstep_lifts_wstep`,
-`mcwstep_iff_wstep_next`), and simulation theorems (`simulation_read_eq_main`,
-`simulation_release_acquire`) showing equivalence to single-function memory
-observations under coherence/publish-acquire (accepted in-place equivalent layer,
-not an invasive rewrite of the concrete step functions). Fairness/liveness is
-provided as barrier-round, multi-round, and infinite-schedule weak/strong fairness
-properties with a strong-fairness characterization (`strongFairness_iff`) and
-liveness theorems; this covers the modeled schedule-indexed behavior but is not a
-complete mechanized scheduler framework for every possible infinite program
-behavior. This is a mechanized model of the Vulkan memory-model obligations
-captured here, not a bit-for-bit mechanisation of the Vulkan specification text.
+`mcwstep_iff_wstep_next`), trace-level execution-path projection/lifting
+(`runMCWg`/`runWgMem`, `runMCWg_projects`, `runWgMem_lifts_to_runMCWg`), and
+simulation theorems (`simulation_read_eq_main`, `simulation_release_acquire`)
+showing equivalence to single-function memory observations under coherence/publish-
+acquire (equivalent execution layer; not an invasive rewrite of the concrete step
+functions). Fairness/liveness is provided as barrier-round, multi-round, and
+infinite-schedule weak/strong fairness properties with a strong-fairness
+characterization (`strongFairness_iff`) and liveness theorems; this covers the
+modeled schedule-indexed behavior but is not a complete mechanized scheduler
+framework for every possible infinite program behavior. This is a mechanized model
+of the Vulkan memory-model obligations captured here, not a bit-for-bit
+mechanisation of the Vulkan specification text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1830,6 +1832,73 @@ theorem mcwstep_iff_wstep_next {n : Nat} {m : Module} {i : Fin n} {cw : MCWConfi
   constructor
   · intro ⟨mc', h⟩; exact mcwstep_wg h
   · intro h; exact mcwstep_lifts_wstep h
+
+/-- Concrete MC execution path (deterministic schedule-indexed). -/
+def runMCWg {n : Nat} (m : Module) : List (Fin n) → MCWConfig n → Option (MCWConfig n)
+  | [], cw => some cw
+  | i :: is, cw =>
+      match mcwstep m i cw with
+      | (.next w', mc') => runMCWg m is ⟨w', mc'⟩
+      | _ => none
+
+/-- Concrete single-function-memory workgroup execution path (for equivalence). -/
+def runWgMem {n : Nat} (m : Module) : List (Fin n) → WgConfig n → Option (WgConfig n)
+  | [], w => some w
+  | i :: is, w =>
+      match wstep m i w with
+      | .next w' => runWgMem m is w'
+      | _ => none
+
+/-- Trace-level projection: MC execution path projects to the single-function
+`wstep` execution path. -/
+theorem runMCWg_projects {n : Nat} (m : Module) :
+    ∀ (sched : List (Fin n)) (cw : MCWConfig n) (cw' : MCWConfig n),
+      runMCWg m sched cw = some cw' → runWgMem m sched cw.wg = some cw'.wg := by
+  intro sched
+  induction sched with
+  | nil =>
+      intro cw cw' h
+      simp only [runMCWg, Option.some.injEq] at h
+      subst h
+      simp [runWgMem]
+  | cons i is ih =>
+      intro cw cw' h
+      simp only [runMCWg] at h
+      cases hstep : mcwstep m i cw with
+      | mk o mc1 =>
+          cases o with
+          | next w'' =>
+              simp only [hstep] at h
+              have hw : wstep m i cw.wg = .next w'' := mcwstep_wg (cw:=cw) (m:=m) (i:=i) (w':=w'') (mc':=mc1) (by simp [hstep])
+              simp only [runWgMem, hw]
+              exact ih ⟨w'', mc1⟩ cw' h
+          | wrong why => simp [hstep] at h
+          | block => simp [hstep] at h
+
+/-- Trace-level lifting: any single-function `wstep` execution path is realized by
+the MC execution path (with some MC state). -/
+theorem runWgMem_lifts_to_runMCWg {n : Nat} (m : Module) :
+    ∀ (sched : List (Fin n)) (cw : MCWConfig n) (w' : WgConfig n),
+      runWgMem m sched cw.wg = some w' →
+      ∃ mc', runMCWg m sched cw = some ⟨w', mc'⟩ := by
+  intro sched
+  induction sched with
+  | nil =>
+      intro cw w' h
+      simp [runWgMem] at h
+      subst h
+      exact ⟨cw.mc, by simp [runMCWg]⟩
+  | cons i is ih =>
+      intro cw w' h
+      simp [runWgMem] at h
+      cases hw : wstep m i cw.wg with
+      | next w'' =>
+          simp [hw] at h
+          rcases mcwstep_lifts_wstep (cw:=cw) (m:=m) (i:=i) (w':=w'') hw with ⟨mc1, hmc⟩
+          rcases ih ⟨w'', mc1⟩ w' h with ⟨mc', hrun⟩
+          exact ⟨mc', by simp [runMCWg, hmc, hrun]⟩
+      | wrong why => simp [hw] at h
+      | block => simp [hw] at h
 
 
 /-! ### Infinite-schedule fairness / liveness framework -/
