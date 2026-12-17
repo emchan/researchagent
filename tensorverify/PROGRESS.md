@@ -368,6 +368,14 @@ Per user request, the bring-up target set now considers three GPUs:
   TensorLean's existing PTX semantics.
 - **Note (queued, not started): look into verifying the Vulkan Flash Attention kernel in
   GGML** (ggml-vulkan backend) against the SPIR-V semantics.
+- **Task (queued, not started): create `SPIR-V-port-summary.html`** — a Feynman-style,
+  college-freshman-level explanation of the SPIR-V port: what the port is and why it
+  exists, the methodology (log-axiomatic mock-up model + clause-by-clause mechanisation of
+  the Vulkan 1.3 spec text + container-pinned builds), how the proofs are verified
+  (kernel type-checking via `lake build`, no `sorry`/`admit`, `#print axioms` census), and
+  the results so far (which memory-model clauses are covered, verified theorem/structure
+  counts, and the honest list of remaining gaps). Plain-language analogies, no jargon
+  unexplained; deliverable name as given: `SPIR-V-port-summary.html`.
 - Float semantics (commit `9d28c5c`): `floatBin` in `Semantics.lean` now computes exact
   IEEE-754 add/sub/mul for 16/32/64-bit formats by reusing TensorLean's shared numeric core
   (decode → exact ℚ operation → round-to-nearest-even → encode; NaN results are the
