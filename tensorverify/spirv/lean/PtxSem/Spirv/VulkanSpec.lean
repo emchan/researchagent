@@ -55,6 +55,90 @@ theorem accessesLoc_sameLoc {n : Nat} {e1 e2 : Ev n}
   rcases h1 with ⟨⟨sc, a⟩, h1, h2⟩
   exact ⟨sc, a, h1, h2⟩
 
+/-! ## Memory Model / Allocation (memory-model-allocation)
+"The values stored in memory locations newly allocated by the API are set to 0
+if allocated with VK_MEMORY_ALLOCATE_ZERO_INITIALIZE_BIT_EXT flag, otherwise
+they are poison. At the time an allocation is created there have been no memory
+operations to any of its memory locations. Using an initializer for a SPIR-V
+variable is not considered to be a memory operation." Allocation and initializer
+events are API/shader-setup level: the subset's execution never emits them, so
+these are clause-level event kinds over logs that contain them. -/
+
+/-- State of memory locations newly allocated by the API: zero when allocated
+with `VK_MEMORY_ALLOCATE_ZERO_INITIALIZE_BIT_EXT`, poison otherwise. For
+SPIR-V variables the initial values are determined by the SPIR-V Specification
+(recorded as the `spirvInitValues` obligation of `AllocationClause`). -/
+inductive MemInitState where
+  | zeroInit
+  | poison
+deriving Repr, DecidableEq
+
+/-- Every allocation state is one of the two spec-defined states (zero or
+poison): the memory-model-allocation value dichotomy. -/
+theorem MemInitState.eq_zeroInit_or_poison (s : MemInitState) :
+    s = .zeroInit ∨ s = .poison := by
+  cases s <;> simp
+
+/-- An allocation event is not a memory operation: allocation creates memory
+locations but does not read or write them. -/
+theorem alloc_not_memory_op {n : Nat} {e : Ev n} {sc : StorageClass} {a : Nat}
+    (h : e.kind = .alloc sc a) : ¬ IsRead e ∧ ¬ IsWrite e := by
+  simp [IsRead, IsWrite, EvKind.isRead, EvKind.isWrite, h]
+
+/-- Using an initializer for a SPIR-V variable is not considered to be a
+memory operation (memory-model-allocation). -/
+theorem init_not_memory_op {n : Nat} {e : Ev n} {sc : StorageClass} {a : Nat}
+    (h : e.kind = .init sc a) : ¬ IsRead e ∧ ¬ IsWrite e := by
+  simp [IsRead, IsWrite, EvKind.isRead, EvKind.isWrite, h]
+
+/-- Allocation clause (memory-model-allocation): an allocation event creates a
+memory location whose initial state is zero or poison, no memory operation
+before the allocation touches that location, and SPIR-V variable initializer
+values are an API obligation. -/
+structure AllocationClause {n : Nat} (log : List (Ev n)) where
+  /-- the allocation event -/
+  alloc : Ev n
+  /-- the allocation occurs in the log -/
+  alloc_mem : alloc ∈ log
+  /-- the allocation event is an allocation kind -/
+  alloc_is : ∃ sc a, alloc.kind = .alloc sc a
+  /-- the allocated memory location -/
+  loc : MemLoc
+  /-- initial state: zero (zero-initialize bit) or poison -/
+  initState : MemInitState
+  /-- obligation: initial values of SPIR-V variables follow the SPIR-V
+  Specification (API-level, not modeled) -/
+  spirvInitValues : Prop
+  /-- at allocation time there have been no memory operations to the
+  allocated location: every earlier event accessing it is neither a read
+  nor a write -/
+  fresh : ∀ e : Ev n, Ev.before log e alloc → AccessesLoc e loc →
+    ¬ IsRead e ∧ ¬ IsWrite e
+
+/-- Allocation clause constructor from its fields. -/
+def allocationClause_of {n : Nat} {log : List (Ev n)} {al : Ev n} {loc : MemLoc}
+    (hmem : al ∈ log) (hkind : ∃ sc a, al.kind = .alloc sc a) (s : MemInitState)
+    (hp : Prop)
+    (hfresh : ∀ e : Ev n, Ev.before log e al → AccessesLoc e loc →
+      ¬ IsRead e ∧ ¬ IsWrite e) : AllocationClause log :=
+  ⟨al, hmem, hkind, loc, s, hp, hfresh⟩
+
+/-- No memory operation on the allocated location precedes the allocation:
+at allocation time there have been no memory operations to it. -/
+theorem AllocationClause.no_mem_op_before_alloc {n : Nat} {log : List (Ev n)}
+    (c : AllocationClause (n := n) (log := log)) {e : Ev n}
+    (hbefore : Ev.before log e c.alloc) (hacc : AccessesLoc e c.loc) :
+    ¬ IsRead e ∧ ¬ IsWrite e :=
+  c.fresh e hbefore hacc
+
+/-- In particular, a read of the allocated location cannot occur before the
+allocation: the location comes into existence at the allocation. -/
+theorem AllocationClause.read_not_before_alloc {n : Nat} {log : List (Ev n)}
+    (c : AllocationClause (n := n) (log := log)) {e : Ev n}
+    (hread : IsRead e) (hacc : AccessesLoc e c.loc) :
+    ¬ Ev.before log e c.alloc :=
+  fun h => (c.fresh e h hacc).1 hread
+
 /-! ## Memory Model / Program-Order (memory-model-program-order)
 "Program-order is an ordering on dynamic instances of instructions executed by a
 single shader invocation..." Mapped to `ProgramOrder`. -/
@@ -129,6 +213,8 @@ theorem makeAvailable_isRelease {n : Nat} {e : Ev n} (h : e.makesAvailable = tru
   | write _ _ => simp [Ev.makesAvailable] at h
   | arrive _ => simp [Ev.makesAvailable] at h
   | release _ _ => simp [Ev.makesAvailable] at h
+  | alloc _ _ => simp [Ev.makesAvailable] at h
+  | init _ _ => simp [Ev.makesAvailable] at h
 
 theorem makeVisible_isAcquire {n : Nat} {e : Ev n} (h : e.makesVisible = true) :
     ∃ sc a scope sem, e.kind = .atomic sc a scope sem ∧ SpecAcquire sem := by
@@ -142,6 +228,8 @@ theorem makeVisible_isAcquire {n : Nat} {e : Ev n} (h : e.makesVisible = true) :
   | write _ _ => simp [Ev.makesVisible] at h
   | arrive _ => simp [Ev.makesVisible] at h
   | release _ _ => simp [Ev.makesVisible] at h
+  | alloc _ _ => simp [Ev.makesVisible] at h
+  | init _ _ => simp [Ev.makesVisible] at h
 
 /-! ## Memory Model / Release Sequence (memory-model-release-sequence)
 Release sequence headed by A: A plus atomic RMWs in A's scoped modification

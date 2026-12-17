@@ -150,13 +150,17 @@ def barrierOrdersWorkgroup (i : Inv) : Op → Bool
   | _ => false
 
 /-- An access event's kind. Atomics carry the scope and memory-semantics
-operands so that synchronization can be classified later. -/
+operands so that synchronization can be classified later. `alloc` marks an
+API allocation of a memory location and `init` a SPIR-V variable initializer;
+neither is a memory operation (memory-model-allocation). -/
 inductive EvKind where
   | read (sc : StorageClass) (a : Nat)
   | write (sc : StorageClass) (a : Nat)
   | atomic (sc : StorageClass) (a : Nat) (scope : Option Scope) (sem : MemorySemantics)
   | arrive (r : Nat)
   | release (r : Nat) (orders : Bool)
+  | alloc (sc : StorageClass) (a : Nat)
+  | init (sc : StorageClass) (a : Nat)
   deriving Repr, DecidableEq
 
 /-- An event: which invocation did it, what happened, and (for accesses) the
@@ -175,6 +179,8 @@ def EvKind.loc : EvKind → Option (StorageClass × Nat)
   | .atomic sc a _ _ => some (sc, a)
   | .arrive _ => none
   | .release _ _ => none
+  | .alloc _ _ => none
+  | .init _ _ => none
 
 /-- Is this access a write (a plain store or an atomic)? -/
 def EvKind.isWrite : EvKind → Bool
@@ -376,6 +382,8 @@ theorem makesAvailable_orders {n : Nat} {e : Ev n} (h : e.makesAvailable = true)
   | write sc a => simp [Ev.makesAvailable] at h
   | arrive r => simp [Ev.makesAvailable] at h
   | release r orders => simp [Ev.makesAvailable] at h
+  | alloc _ _ => simp [Ev.makesAvailable] at h
+  | init _ _ => simp [Ev.makesAvailable] at h
 
 /-- Atomic synchronizes-with: a release that makes writes available, an
 acquire that makes them visible, the same location, and the release earlier in

@@ -770,6 +770,20 @@ grep + axiom checks recorded here.
   `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
   for the new theorems only `propext` (several axiom-free).
 
+- **Allocation clause group (TensorLean commit `b610099`):** mechanized the
+  Vulkan 1.3 memory-model allocation clauses (memory-model-allocation):
+  newly allocated memory is zero (`VK_MEMORY_ALLOCATE_ZERO_INITIALIZE_BIT_EXT`)
+  or poison (`MemInitState` + zero/poison dichotomy theorem); at allocation
+  time there have been no memory operations to the allocated locations
+  (`AllocationClause.fresh`, `no_mem_op_before_alloc`,
+  `read_not_before_alloc`); using an initializer for a SPIR-V variable is not
+  a memory operation (`init_not_memory_op`, `alloc_not_memory_op`). Required
+  new clause-level event kinds `EvKind.alloc`/`EvKind.init` (neither maps to
+  a memory location; `EvKind.loc` extended, av/vis shape proofs extended).
+  SPIR-V initializer values recorded as an API obligation field. Verified:
+  full build `Build completed successfully (4029 jobs)`, exit 0; no
+  sorry/admit; axioms for the new theorems only `propext`.
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
