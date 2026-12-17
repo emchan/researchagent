@@ -678,15 +678,23 @@ grep + axiom checks recorded here.
   `lake -d lean build` → `Build completed successfully (4028 jobs)`, exit 0; no
   sorry/admit; axioms for new theorems only `propext`/`Classical.choice`/`Quot.sound`.
 
+- Vulkan cached-step/liveness wiring (commit `154f099`, TensorLean): added
+  `CWConfig`/`cacheEffect`/`cwstep` (explicit per-invocation cache state consulted by
+  cached workgroup step transitions) with `cwstep_wg` projection to `wstep` and
+  `cacheEffect_store_visible`/`cacheEffect_load_acquires`/`cw_release_acquire_coherence`
+  visibility theorems; extended fairness/liveness with `BarrierMultiRoundLiveness`/
+  `barrierMultiRoundLiveness_one` and `EventuallyScheduled`. Verified: full build
+  `Build completed successfully (4028 jobs)`, exit 0; no sorry/admit; axioms only
+  `propext`/`Classical.choice`/`Quot.sound` (and `eventuallyScheduled_of_fair` has no axioms).
+
 - **Gap 1 status (Vulkan model):** verified log-axiomatic bundle + scope/RMW/avvis/LocOrd
   + value-origin/thin-air-free discipline + operational VisState + operational
-  cache-state transition model + minimal barrier liveness. Remaining residuals (explicit,
-  in-file): no full multi-cache operational memory system wired into `vstep`/`wstep`
-  transitions (concrete memory remains a single function), no full scheduler
-  fairness/liveness framework beyond the barrier-round liveness witness, and no
-  bit-for-bit Vulkan spec-text mechanisation. These remaining items require either
-  a larger semantic refactor / spec-text mechanisation effort or an explicit user
-  narrowing of scope.
+  cache-state transition model wired via `CWConfig`/`cwstep` (projection + visibility
+  theorems) + barrier fairness/liveness including multi-round witness. Remaining
+  residuals (explicit, in-file, narrowed): concrete `Mem` inside `step`/`wstep`/`vstep`
+  is still a single shared function (not replaced by a full multi-copy cache-coherence
+  operational memory), scheduler fairness/liveness is not a complete framework for
+  arbitrary infinite schedules, and no bit-for-bit Vulkan spec-text mechanisation.
 
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
