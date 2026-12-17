@@ -803,6 +803,59 @@ theorem stepPaths_icmp_matchTermsMap {t : ITy} {st : SymState}
   rcases hmem with ⟨rfl, rfl⟩
   exact step_icmp_matchTermsMap h ha hb
 
+/-- `OpBitcast` preserves term correspondence on non-destination
+registers (frame): the destination's tag flips (an integer result may
+carry a term, a float result none), so only the frame is claimed, like
+the other value-shape-changing instructions. -/
+theorem step_bitcast_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {ty r a : Id}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.bitcast ty r a)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.bitcast ty r a)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symBitcast]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases va with
+      | int w e => simp [upd_ne _ _ _ hne]
+      | float w e => simp [upd_ne _ _ _ hne]
+      | ptr sc a0 => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Map variant of `step_bitcast_matchTerms_frame`. -/
+theorem step_bitcast_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r a : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.bitcast ty r a)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.bitcast ty r a)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symBitcast]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases va with
+      | int w e => simp [upd_ne _ _ _ hne]
+      | float w e => simp [upd_ne _ _ _ hne]
+      | ptr sc a0 => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Path-carrying frame bridge for `OpBitcast`. -/
+theorem stepPaths_bitcast_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r a : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.bitcast ty r a) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_bitcast_matchTermsMap_frame h
+
 /-! ### Copy bridge -/
 
 /-- Copy preserves the term-register correspondence. -/

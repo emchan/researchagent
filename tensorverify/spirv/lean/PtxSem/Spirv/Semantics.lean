@@ -372,6 +372,18 @@ def exec (i : Op) (c : Config) : Outcome :=
       else .wrong "an integer comparison's operands are not of the same width"
     | some .bool, _, _ => .wrong "an integer comparison's operands are not integers"
     | _, _, _ => .wrong "an integer comparison's result type is not a bool"
+  | .bitcast ty r a =>
+    match c.vals a with
+    | some (.int x w') =>
+      if c.types ty = some (.float w') then .next (c.setVal r (.float x w'))
+      else .wrong "OpBitcast: expected a float result of the operand's width"
+    | some (.float x w') =>
+      match c.types ty with
+      | some (.int w sg) =>
+        if w = w' then .next (c.setVal r (.int x w'))
+        else .wrong "OpBitcast: width mismatch"
+      | _ => .wrong "OpBitcast: expected an integer result type"
+    | _ => .wrong "OpBitcast: operand is not numeric"
   | .fbin op ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.float w), some (.float x w'), some (.float y w'') =>

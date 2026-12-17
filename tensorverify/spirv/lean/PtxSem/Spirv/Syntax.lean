@@ -171,6 +171,10 @@ inductive Op where
   integer 0/1 at the operands' width (the subset's representation of
   booleans; `OpSelect` reads its condition as a nonzero integer). -/
   | icmp (c : ICmp) (ty r a b : Id)
+  /-- `OpBitcast`: the subset supports the tag-changing bitcasts between
+  integers and floats at equal width (the bits are reinterpreted);
+  identity and pointer bitcasts report `wrong`. -/
+  | bitcast (ty r a : Id)
   | fbin (op : FOp) (ty id a b : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)

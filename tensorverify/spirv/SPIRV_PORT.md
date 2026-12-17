@@ -580,8 +580,14 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   step/stepSimp/stepPre/stepPaths soundness), the dedicated
   `OpShl`, barriers/return/atom (frame). `SymExpr.Supported`/`toTerm_eval` (the
   eval-correspondence fragment) still cover only const/var/add/sub/mul/bitwise — shifts,
-  div/mod and comparisons translate to terms but stay outside that fragment. Many other
-  SPIR-V ops (logical/bitcast, control flow) and shapes remain unmodeled.
+  div/mod and comparisons translate to terms but stay outside that fragment. **Bitcast**
+  (`Op.bitcast`, the tag-changing int↔float reinterpretations at equal width) is covered:
+  `Op.bitcast` + exec, `SymRegs.symBitcast` (a value-level tag swap — no new `SymExpr`),
+  `symBitcast_sound`/`step_bitcast_sound` + `stepSimp`/`stepPre`/`stepPaths` wrappers, and
+  frame bridges `step_bitcast_matchTerms(Map)_frame` + `stepPaths_..._frame` (the
+  destination's term shape changes, so only non-destination registers are claimed, like
+  the other shape-changing instructions); identity and pointer bitcasts report `wrong`.
+  Many other SPIR-V ops (logical, control flow) and shapes remain unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

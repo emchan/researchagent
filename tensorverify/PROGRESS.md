@@ -1245,3 +1245,34 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 16 checked
 declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4 continued: OpBitcast (TensorLean 37c50c4)
+
+New `Op.bitcast` instruction family (int↔float tag-changing bitcasts):
+
+- **Syntax**: `Op.bitcast (ty r a)`; the subset supports the
+  tag-changing casts at equal width (bits reinterpreted); identity and
+  pointer bitcasts report `wrong`.
+- **Semantics**: operand-kind-driven exec with result-type validation
+  (int operand ⇒ float result of the same width, float operand ⇒
+  integer result) — so the symbolic layer needs no type table.
+- **Symbolic**: `SymRegs.symBitcast` — a value-level tag swap on the
+  simplified operand, **no new `SymExpr` constructor** — with eq lemmas
+  for both directions; `symBitcast_sound` proves `Match` via
+  `MatchRegs.upd` (stored bits are the operand's; the flipped tag's
+  concrete value agrees by `eval_simplify`), casing on the operand's
+  value and the result type; `step_bitcast_sound` plus
+  `stepSimp`/`stepPre`/`stepPaths` wrappers.
+- **Bridge**: frame bridges (`step_bitcast_matchTerms(Map)_frame` +
+  `stepPaths_..._frame`) — the destination's term shape changes (float
+  results carry no term), so only non-destination registers are
+  claimed, matching the other shape-changing instructions.
+- `SPIRV_PORT.md`: bitcast covered; remaining unmodeled = logical ops,
+  control flow, shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 11 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).

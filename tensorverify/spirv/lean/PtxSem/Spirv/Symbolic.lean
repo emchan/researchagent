@@ -1201,6 +1201,70 @@ theorem symCopy_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
   rw [SymRegs.symCopy_eq ha]
   exact MatchRegs.upd hM.1 (SymVal.concrete_simplify σ v).symm
 
+/-- Symbolic `OpBitcast`: the value-level tag swap between integer and
+float at the same width (the expression is kept). -/
+def SymRegs.symBitcast (s : SymRegs) (r a : Id) : SymRegs :=
+  match (s a).map SymVal.simplify with
+  | some (.int w e) => upd s r (some (.float w e))
+  | some (.float w e) => upd s r (some (.int w e))
+  | _ => s
+
+theorem SymRegs.symBitcast_eq_int {s : SymRegs} {r a : Id} {w : Nat} {e : SymExpr}
+    (ha : s a = some (.int w e)) :
+    s.symBitcast r a = upd s r (some (.float w e.simplify)) := by
+  simp [SymRegs.symBitcast, SymVal.simplify, ha]
+
+theorem SymRegs.symBitcast_eq_float {s : SymRegs} {r a : Id} {w : Nat} {e : SymExpr}
+    (ha : s a = some (.float w e)) :
+    s.symBitcast r a = upd s r (some (.int w e.simplify)) := by
+  simp [SymRegs.symBitcast, SymVal.simplify, ha]
+
+/-- **Step soundness for `OpBitcast`.** The bits are kept: the stored
+concrete value is the operand's, and the flipped symbolic tag's concrete
+value is the same by `eval_simplify`. -/
+theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {v : SymVal}
+    (hM : Match σ s sm c) (ha : s a = some v)
+    (hexec : exec (.bitcast ty r a) c = .next c') :
+    Match σ (s.symBitcast r a) sm c' := by
+  have hcv : c.vals a = some (v.concrete σ) := hM.1.concrete ha
+  cases v with
+  | int w e =>
+    cases hc : c.types ty with
+    | none => simp [exec, hcv, hc, SymVal.concrete] at hexec
+    | some sT =>
+      cases sT with
+      | float w0 =>
+        simp only [exec, hcv, hc, SymVal.concrete] at hexec
+        split at hexec
+        · cases hexec
+          rw [SymRegs.symBitcast_eq_int ha]
+          refine ⟨MatchRegs.upd hM.1 ?_, hM.2⟩
+          simp [SymVal.concrete, SymExpr.eval_simplify]
+        · simp at hexec
+      | int w0 sg => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | void => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | bool => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | pointer sc p => simp [exec, hcv, hc, SymVal.concrete] at hexec
+  | float w e =>
+    cases hc : c.types ty with
+    | none => simp [exec, hcv, hc, SymVal.concrete] at hexec
+    | some sT =>
+      cases sT with
+      | int w0 sg =>
+        simp only [exec, hcv, hc, SymVal.concrete] at hexec
+        split at hexec
+        · cases hexec
+          rw [SymRegs.symBitcast_eq_float ha]
+          refine ⟨MatchRegs.upd hM.1 ?_, hM.2⟩
+          simp [SymVal.concrete, SymExpr.eval_simplify]
+        · simp at hexec
+      | float w0 => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | void => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | bool => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | pointer sc p => simp [exec, hcv, hc, SymVal.concrete] at hexec
+  | ptr sc a0 => simp [exec, hcv, SymVal.concrete] at hexec
+
 /-- Symbolic `OpUConvert` (simplifies operand expression). -/
 def SymRegs.symUConvert (s : SymRegs) (r a : Id) : SymRegs :=
   match (s a).map SymVal.simplify with
@@ -1747,6 +1811,7 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .sconvert _ r a => s.symUConvert r a
   | .shl _ r a b => s.symShl r a b
   | .icmp c _ r a b => s.symIcmp c r a b
+  | .bitcast _ r a => s.symBitcast r a
   | _ => s
 
 
@@ -2455,6 +2520,15 @@ theorem step_neg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Co
     MatchWith σ (st.step sm (.ineg ty r a)).1 (st.step sm (.ineg ty r a)).2 c' :=
   ⟨symNeg_sound hM.1 hty ha hexec, hM.2⟩
 
+/-- Step soundness for `OpBitcast` through `SymState`. -/
+theorem step_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (ha : st.regs a = some v)
+    (hexec : exec (.bitcast ty r a) c = .next c') :
+    MatchWith σ (st.step sm (.bitcast ty r a)).1 (st.step sm (.bitcast ty r a)).2 c' :=
+  ⟨symBitcast_sound hM.1 ha hexec, hM.2⟩
+
 /-- Step soundness for `OpCopyObject` through `SymState`. -/
 theorem step_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a : Id} {v : SymVal}
@@ -2775,6 +2849,26 @@ theorem stepSimp_neg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' 
     MatchWith σ (st.stepSimp sm (.ineg ty r a)).1 (st.stepSimp sm (.ineg ty r a)).2 c' :=
   simplify_matchWith_sound (step_neg_sound hM hty ha hexec)
 
+/-- The simplified bitcast step is sound. -/
+theorem stepSimp_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (ha : st.regs a = some v)
+    (hexec : exec (.bitcast ty r a) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.bitcast ty r a)).1 (st.stepSimp sm (.bitcast ty r a)).2 c' :=
+  simplify_matchWith_sound (step_bitcast_sound hM ha hexec)
+
+/-- Path-sensitive bitcast step soundness. -/
+theorem stepPaths_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (ha : st.regs a = some v)
+    (hexec : exec (.bitcast ty r a) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.bitcast ty r a) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_bitcast_sound hM ha hexec)
+
 /-- The simplified copy step is sound. -/
 theorem stepSimp_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a : Id} {v : SymVal}
@@ -2918,6 +3012,15 @@ theorem stepPre_icmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' 
     (hexec : exec (.icmp cmp ty r a b) c = .next c') :
     MatchWith σ (st.stepPre sm (.icmp cmp ty r a b)).1 (st.stepPre sm (.icmp cmp ty r a b)).2 c' :=
   step_icmp_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
+/-- The pre-simplified bitcast step is sound. -/
+theorem stepPre_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (ha : st.simplify.regs a = some v)
+    (hexec : exec (.bitcast ty r a) c = .next c') :
+    MatchWith σ (st.stepPre sm (.bitcast ty r a)).1 (st.stepPre sm (.bitcast ty r a)).2 c' :=
+  step_bitcast_sound (simplify_matchWith_sound hM) ha hexec
 
 /-- The pre-simplified load step is sound. -/
 theorem stepPre_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
