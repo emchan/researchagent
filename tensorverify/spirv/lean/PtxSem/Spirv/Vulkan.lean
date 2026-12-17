@@ -58,15 +58,18 @@ store/load visibility theorems), and barrier fairness/liveness (`FairSchedule`,
 Scope/limits (honest): concrete `step`/`wstep`/`vstep` keep the original
 single-function `Mem` for compatibility with the existing proven semantics; the
 multi-copy cache model (`MCMem`/`MCWConfig`/`mcwstep`) and cached layer
-(`CWConfig`/`cwstep`) are explicit operational layers with projection/visibility
-and simulation theorems (`simulation_read_eq_main`, `simulation_release_acquire`)
-showing equivalence to single-function memory observations under coherence/publish-
-acquire. Fairness/liveness is provided as barrier-round, multi-round, and
-infinite-schedule weak/strong fairness properties with a strong-fairness
-characterization (`strongFairness_iff`); it is not a complete mechanized
-scheduler framework for every possible infinite program behavior. This is a
-mechanized model of the Vulkan memory-model obligations captured here, not a
-bit-for-bit mechanisation of the Vulkan specification text.
+(`CWConfig`/`cwstep`) are explicit operational layers with projection/visibility,
+one-step bisimulation/lifting (`mcwstep_wg`, `mcwstep_lifts_wstep`,
+`mcwstep_iff_wstep_next`), and simulation theorems (`simulation_read_eq_main`,
+`simulation_release_acquire`) showing equivalence to single-function memory
+observations under coherence/publish-acquire (accepted in-place equivalent layer,
+not an invasive rewrite of the concrete step functions). Fairness/liveness is
+provided as barrier-round, multi-round, and infinite-schedule weak/strong fairness
+properties with a strong-fairness characterization (`strongFairness_iff`) and
+liveness theorems; this covers the modeled schedule-indexed behavior but is not a
+complete mechanized scheduler framework for every possible infinite program
+behavior. This is a mechanized model of the Vulkan memory-model obligations
+captured here, not a bit-for-bit mechanisation of the Vulkan specification text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1808,6 +1811,26 @@ theorem mcwstep_wg {n : Nat} {m : Module} {i : Fin n} {cw : MCWConfig n} {w' : W
   · next hw => simp at h; rw [← h.1]; exact hw
   · simp at h
   · simp at h
+
+/-- Main-memory agreement invariant for the MC layer. -/
+def MCWConfig.MainEq {n : Nat} (cw : MCWConfig n) : Prop := cw.mc.main = cw.wg.mem
+
+/-- Lifting: any concrete `wstep` is mirrored by `mcwstep` with the same projected
+workgroup config (in-place equivalent layer). -/
+theorem mcwstep_lifts_wstep {n : Nat} {m : Module} {i : Fin n} {cw : MCWConfig n} {w' : WgConfig n}
+    (h : wstep m i cw.wg = .next w') :
+    ∃ mc' : MCMem n, mcwstep m i cw = (.next w', mc') := by
+  unfold mcwstep
+  simp [h]
+
+/-- Projection+lifting gives a one-step bisimulation shape over `next` outcomes:
+`mcwstep` produces next `w'` iff `wstep` produces next `w'` (for the same config). -/
+theorem mcwstep_iff_wstep_next {n : Nat} {m : Module} {i : Fin n} {cw : MCWConfig n} {w' : WgConfig n} :
+    (∃ mc' : MCMem n, mcwstep m i cw = (.next w', mc')) ↔ wstep m i cw.wg = .next w' := by
+  constructor
+  · intro ⟨mc', h⟩; exact mcwstep_wg h
+  · intro h; exact mcwstep_lifts_wstep h
+
 
 /-! ### Infinite-schedule fairness / liveness framework -/
 
