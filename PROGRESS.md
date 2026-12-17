@@ -3082,3 +3082,125 @@ Next: md5 census before generators, regenerate (rebuild_index.py + assemble.py),
 
 - Added Executive summary as first isagent panel (generator-side): scope, evidence census (tag counts), master-table-at-a-glance (one headline row per ISA family derived from Ch.2 Mat/Vec cells), chapter map (data-tab buttons; delegated click binding added so in-panel buttons navigate), takeaways. Probe: default panel=summary, chmap click switches to ch12, 0 page errors, check-html PASS.
 - Queued /tmp/opencode/directive-queue-isagent-notchecked.txt: 161 [not-checked] cells (worst: 02-master-table 60, 06-power-s390x 23, 11-asic-npu 16); resolve/convert to [verified] on next regenerate, census before/after.
+
+## 2026-12-17 02:35 UTC (container agent, attempt 4/5) — agentic-ecosystem regeneration: verification pass
+
+- Picked up from attempt-2/3 state. Attempt-4 findings so far: (a) all 7 README-required artifact
+  groups verified present in chapters ch3/4/15/16/17/23/25 (grep census); (b) concurrent-writer
+  observation: host-side agent bulk-rewrote index/rack/REPORTING.md/PROGRESS.md/ch3-ch9 at 02:56:14
+  (chapter content md5-identical to 02:44 census; index/rack restored to generator-consistent sizes
+  686691/686635); my independent regeneration (rebuild_index.py + assemble.py) reproduces both files
+  BYTE-IDENTICAL (index md5 0d69e190c2e736f8bc5625f8b438b76a, rack md5 536a1bca954111f64ba0a6c519d7d1d3);
+  index-vs-rack diff = exactly the documented 2 hunks (backlink CSS + back-link line).
+- A transient 627016-byte rack observed at 02:49 during the host's write window was superseded by the
+  host's 02:56:14 reconciliation; current state is generator-consistent and stable (20s md5 watch: STABLE).
+- Proceeding with the full verification battery: generator idempotency census, check-html/check-liquid,
+  mobile 375/390 light+dark, contrast both themes, figure audit, Jekyll safety, doubleagent, subproject rescan.
+
+## 2026-12-17 00:43 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> # Directive: isagent — objdump/LLVM disassembler & assembly-generation sources + opcode encoding bitfields
+> 
+> Task: for EVERY ISA family covered in isagent, link the primary-source disassembler and
+> assembly-generation routines in GNU Binutils (objdump/gas) and LLVM (llvm-project), and
+> document how opcodes are encoded and what the bitfields mean, read from those sources.
+> 
+> ## Scope (enumerate first, do not guess)
+> 
+> - Inventory the ISA families from isagent/sources itself: 01-scope-inventory.md,
+>   02-master-table.md, 13-qemu-inventory.md, and the per-ISA chapters (03-x86, 04-aarch64,
+>   05-riscv, 06-power-s390x-others, 07-nvidia, 08-amd, 09-intel-gpu-apple-mobile, 10-spirv,
+>   11-asic-npu) plus QEMU-catalog targets (AVR, ColdFire/m68k, OpenRISC 1000, RX, Xtensa,
+>   LoongArch, MIPS, SPARC32/SPARC64, etc.). Every inventoried family gets both link sets or an
+>   honest recorded gap — no family skipped silently.
+> 
+> ## TASK 1 — Disassembler & assembly-generation source links (per ISA family)
+> 
+> GNU Binutils (binutils-gdb; use sourceware.org/git/binutils-gdb.git or the GitHub mirror
+> bminor/binutils-gdb; pin a release tag/commit where feasible):
+> - Disassembler (objdump): the actual source files implementing it — e.g. opcodes/i386-dis.c,
+>   opcodes/aarch64-dis.c, opcodes/riscv-dis.c, opcodes/ppc-dis.c, opcodes/s390*-dis.c,
+>   opcodes/m68k-dis.c, opcodes/avr-dis.c, opcodes/or1k-dis.c, opcodes/rx-dis.c,
+>   opcodes/xtensa-dis.c, opcodes/loongarch-dis.c, opcodes/sparc*-dis.c — record the EXACT
+>   filenames as they exist in the tree (do not assume; verify each path).
+> - Assembly generation (as/gas + BFD): gas/config/tc-<arch>.c, gas/<arch>-*.c opcode/encoding
+>   tables, include/opcode/*.h and opcodes/*-opc* tables where present; record exact files/symbols.
+> - Link per-file (sourceware cgit or GitHub blob URLs at the pinned tag), not just repo roots.
+> 
+> LLVM (github.com/llvm/llvm-project; pin a release tag, e.g. llvmorg-18/19/20):
+> - Disassembler: llvm/lib/Target/<Target>/... (Disassembler/ subdir or MCTargetDesc — record the
+>   actual layout per target, e.g. AArch64/RISC-V Disassembler/<T>Disassembler.cpp, X86 equivalent).
+> - Assembly generation/emission: <Target>AsmPrinter.cpp, AsmParser/MCCodeEmitter paths, and the
+>   .td files that define instruction encodings/bitfields for that target (record exact filenames).
+> - Verify every URL resolves (HTTP 200 / file exists at the pinned ref); record access date 2026-12-17.
+> 
+> Gaps must be honest, not invented:
+> - Where objdump/LLVM do not cover a family (NVIDIA SASS — proprietary nvdisasm/cuobjdump; Apple
+>   GPU/Metal; Intel vISA/GPU compiler; most ASIC/NPU; PTX itself is source-level, not machine
+>   code), record the gap explicitly and link the closest primary/open-source reference (vendor
+>   disassembler/assembler docs, QEMU target/<arch>/translate.c + decode tables as an open
+>   reference decoder, vendor ISA XML like AMD's machine-readable ISA, etc.) with dates.
+> 
+> ## TASK 2 — Opcode encoding & bitfields (per ISA family)
+> 
+> - Read the actual encoding tables in the linked binutils/LLVM sources and document, per family
+>   (and per major revision/extension where encodings differ): the opcode bit layout — primary
+>   opcode fields, ModR/M/SIB or equivalent, extension/opcode-map fields, immediate placement,
+>   and what each bitfield means.
+> - Add/extend an "Encoding & bitfields" subsection in each affected isagent/sources chapter with a
+>   table: field | bits | meaning | source (file + symbol/line anchor). Cite the specific source
+>   file/symbol, not just the repo root. Note GNU-vs-LLVM divergences where they exist.
+> - Tag claims [verified] with source; keep genuinely unresolvable cells [not-checked] with a
+>   resolution-path sentence (consistent with the queued directive-queue-isagent-notchecked.txt
+>   policy — resolve [not-checked] cells opportunistically while in these files).
+> 
+> ## TASK 3 — Integration & verification (all required before COMPLETE)
+> 
+> - Update isagent/sources/*.md; regenerate isagent HTML via isagent/helpers/make_isa_html.py;
+>   generators idempotent (md5 census before/after recorded in PROGRESS.md).
+> - researchagent-check-html PASS (no FAIL) on isagent index + dated copy; check-liquid exit 0;
+>   switcher probe (Light/Dark/Auto persisted + layout toggle) before declaring done.
+> - Adversarial doubleagent pass before COMPLETE (census first; duplicate/concurrency audit over
+>   touched files; disposition each item).
+> - Append timestamped progress to isagent/PROGRESS.md and root PROGRESS.md (append-only);
+>   finish with exactly "- Status: COMPLETE" (with evidence) or "- Status: BLOCKED" (with attempts).
+>   Do not push/merge/commit; leave changes uncommitted for review.
+
+
+## 2026-12-17 11:55 UTC — progress (container agent, attempt 5/5, isagent objdump/LLVM directive): state pickup
+
+- Picked up attempt-4 state per directive (read PROGRESS.md tail + targeted greps; did NOT restart
+  from scratch). In-tree work found from the killed attempt, all verified stable this session
+  (md5 identical over 20s watch; no concurrent writer processes):
+  - isagent/helpers/gen_encoding_sources.py (untracked, 55 KB): generates sources/16-objdump-
+    llvm-sources.md + injects "## Encoding & bitfields" sections into chapters 03/04/05/06/07/08/
+    09/10/11/13 (10/10 chapters confirmed present via grep census).
+  - isagent/sources/16-objdump-llvm-sources.md (untracked, 63.7 KB / 479 lines): full link matrix
+    (binutils-2_47 @ 6ce87bbc521c, llvmorg-23.1.8 @ 8bd1f7f0e771, QEMU master), per-file blob URLs,
+    gap ledger, takeaways box.
+  - STALE OUTPUT FOUND: isagent/index.html (mtime 05:09) predates the 11:35 source injections ->
+    does NOT yet contain ch.16/encoding sections. Regeneration is the remaining TASK 3 work.
+  - Stray untracked near-duplicate: isagent/isagent-qwen4-35B-A3B-2026-12-16.html (byte-identical
+    to the stale index.html) — to be superseded by a 2026-12-17 dated copy and removed.
+- Remaining plan: (1) run gen_encoding_sources.py, md5 idempotency census; (2) regenerate isagent
+  HTML (make_isa_html.py, today's date), md5 census; (3) URL verification of every cited blob URL
+  (HTTP 200 at pinned refs, access date 2026-12-17); (4) check-html/check-liquid/switcher/contrast
+  probes; (5) duplicate/concurrency audit of touched files; (6) doubleagent adversarial pass
+  (bounded; bounded self-pass fallback per directive); (7) close-out entries. Nothing pushed.
+
+## 2026-12-17 — host close-out (isagent objdump/LLVM directive)
+
+- Directive run (5/5 attempts, launcher warned goal-incomplete on last timeout) landed its work; isagent/PROGRESS.md ends "- Status: COMPLETE". Host verification of the rebuild:
+  - isagent/index.html byte-identical to isagent/isagent-qwen4-35B-A3B-2026-12-17.html (cmp + md5sum -c OK after regenerating with helpers/make_isa_html.py — output byte-stable/idempotent; 17 chapter panels incl. new ch.16).
+  - researchagent-check-html rc=0 (no FAIL) on isagent index + dated copy.
+  - researchagent-check-liquid ok on all isagent/sources/*.md incl. new 16-objdump-llvm-sources.md.
+  - Content present in generated HTML: 12 "Encoding & bitfields" sections (chapters 03-13), ch.16 link matrix (binutils-gdb/llvmorg/sourceware links; pinned refs binutils-2_47 @ 6ce87bbc521c, llvmorg-23.1.8 @ 8bd1f7f0e771, links verified 2026-12-17).
+- New files: isagent/helpers/gen_encoding_sources.py (generates ch.16 + injects per-chapter encoding sections), isagent/sources/16-objdump-llvm-sources.md, isagent/isagent-qwen4-35B-A3B-2026-12-17.html.
+- Encoded the directive permanently into isagent/README.md on user request (Procedure step 8 + Other notes dated entry).
+- Uncommitted as required (no push/merge/commit without explicit instruction).
+- Status: COMPLETE
