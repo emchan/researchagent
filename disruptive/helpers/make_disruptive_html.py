@@ -476,7 +476,6 @@ sources_json = json.dumps([
     dict(name='Anthropic', cat='Frontier lab', findings=5, pointers='anthropic.com/news + /research (221 articles) + /engineering (30 articles); github.com/anthropics', status='PRIMARY vendor source; all 3 surfaces enumerated 2026-12-13; IPO closing (2026-11-20, 1.127B shares @ $83.00) primary-verified; "Fable" family attribution conflicts across aggregators — unverified', url='https://www.anthropic.com/news'),
     dict(name='DeepSeek', cat='Frontier lab', findings=4, pointers='github.com/deepseek-ai; deepseek.com', status='reported; pricing claims secondary; no classic blog (api-docs news 404s)', url='https://www.deepseek.com/'),
     dict(name='Hazy Research (Stanford)', cat='Frontier lab', findings=2, pointers='hazyresearch.stanford.edu/ + /blog/', status='primary source (Plato\'s Key 2026-11-25); first tracked entry in watchlist', url='https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key'),
-    dict(name='Rohan Paul', cat='Aggregator feed', findings=0, pointers='x.com/rohanpaul_ai; rohan-paul.com ("Rohan\'s Bytes")', status='secondary/aggregator — horizon-scan signal only; claims re-verified against primary sources before use', url='https://www.rohan-paul.com/'),
     dict(name='Sebastian Raschka', cat='Expert secondary', findings=3, pointers='magazine.sebastianraschka.com ("Ahead of AI"); sebastianraschka.com; github.com/rasbt; X @rasbt (timeline login-walled)', status='expert secondary; 21 specific articles/notes enumerated 2026-12-13; claims `reported` until the underlying paper/vendor primary is checked', url='https://magazine.sebastianraschka.com/'),
     dict(name='Qwen / Alibaba', cat='Vendor', findings=3, pointers='github.com/QwenLM', status='reported; board tops verified via cekura aggregator', url='https://github.com/QwenLM'),
     dict(name='Google / DeepMind', cat='Vendor', findings=2, pointers='github.com/google-deepmind; TPU Ironwood docs', status='IEEE Micro paper arXiv 2606.15870 checked', url='https://github.com/google-deepmind'),
@@ -821,7 +820,6 @@ wm = re.search(r'(<section id="source-watchlist">\s*<h2>Source watchlist</h2>\s*
 assert wm, "watchlist anchor not found"
 h = h[:wm.end(1)] + f'<p>{WATCHLIST_INTRO[0]}</p>\n{sourcemap_fig}\n' + h[wm.end(1):]
 new_watch_rows = '''<tr><td>Hazy Research (Stanford) <em>(follow added 2026-12-12)</em></td><td>hazyresearch.stanford.edu/ + /blog/</td><td>primary source followed at source</td><td>representation-alignment primary research (Plato's Key 2026-11-25); first tracked entry</td></tr>
-<tr><td>Rohan Paul <em>(secondary/aggregator feed; added 2026-12-12)</em></td><td>x.com/rohanpaul_ai; rohan-paul.com ("Rohan's Bytes")</td><td>reported at best</td><td>horizon-scan signal only; claims re-verified against primary sources before use; never sole evidence</td></tr>
 <tr><td>Sebastian Raschka <em>(expert secondary; added 2026-12-13)</em></td><td>magazine.sebastianraschka.com ("Ahead of AI"); sebastianraschka.com; github.com/rasbt; X @rasbt (timeline login-walled)</td><td>expert secondary — reported until primary-checked</td><td>21 specific articles/notes enumerated (disruptive/PROGRESS.md); architecture-tour signal (Gemma 4 KV sharing, DeepSeek V4 mHC/CSA-HCA, RoPE lineage) used with underlying papers cited as primaries</td></tr>
 <tr><td>Embedding-retrieval limits <em>(topic watch; added 2026-12-12)</em></td><td>arXiv:2508.21038v2 (Weller et al., ICLR'26)</td><td>reported (primary PDF linked in llm/)</td><td>theoretical ceiling on single-vector retrieval; canonical home llm/</td></tr>'''
 tm = re.search(r'(<section id="source-watchlist">[\s\S]*?<tbody>)([\s\S]*?)(</tbody>)', h)
@@ -1037,6 +1035,7 @@ venue_html = (
     "<h3>Trend-scan venues</h3>\n" +
     "".join(_venue_paper_table(v) for v in TREND_VENUES) +
     _funding_table() +
+    '<div class="takeaways"><strong>Takeaways — Venue trends (five-year watch)</strong><ul><li>Venue share shifts track where the field\'s verification problem is moving, not just publication volume.</li><li>Award and highlight patterns are leading indicators; treat them as signals to verify, not conclusions.</li></ul></div>\n'
     "</section>\n"
 )
 
@@ -1050,6 +1049,7 @@ topic_intro = (
 topic_html = (
     '<section id="topic-bibliographies">\n<h2>Per-topic bibliographies</h2>\n' + topic_intro +
     "".join(_topic_bib_table(k, lbl, desc) for k, lbl, desc in TOPIC_CLUSTERS) +
+    '<div class="takeaways"><strong>Takeaways — Per-topic bibliographies</strong><ul><li>Bibliographies are curated starting points; primary sources still decide load-bearing claims.</li><li>Missing or thin topic lists mark open gaps rather than settled areas.</li><li>Shortfalls are recorded honestly rather than padded with trivia.</li></ul></div>\n'
     "</section>\n"
 )
 

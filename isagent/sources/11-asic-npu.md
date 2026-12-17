@@ -54,3 +54,11 @@
   [`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html).
 - aihw: NPU/accelerator memory hierarchy & coherence -> [`../aihw/`](../aihw/index.html).
 - hwaccel: NPU kernel dispatch (OpenVINO / Vitis AI / Neuron / CANN) -> [`../hwaccel/README.md`](../hwaccel/README.md).
+
+<div class="takeaways"><strong>Takeaways — ASIC and NPU families</strong>
+<ul>
+<li>Hexagon is the only NPU family with a QEMU TCG target, and the chapter is explicit that QEMU supports its HVX and HLX vector extensions but not HMX matrix operations or User-DMA.</li>
+<li>The Hexagon section separates what is documented — the HVX vector engine from its programmer's reference — from what is not: exact HLX version gating and the HMX instruction set are marked not-checked.</li>
+<li>The survey table of other families — Ethos-U, XDNA/AIE, Intel NPU, TPU, Neuron, Ascend, Gaudi, Tenstorrent, ANE, and RKNPU — records each matrix path with its documentation status, so proprietary and not-checked families are gaps rather than inventions.</li>
+<li>The cross-ISA table contrasts systolic-array NPUs such as Trainium TensorE, the TPU MXU, and the Ascend Cube with the vector and tile-based matrix paths of SME and AMX, a dataflow difference the chapter highlights as fundamental.</li>
+</ul></div>

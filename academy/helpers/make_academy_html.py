@@ -123,6 +123,20 @@ def render_md(text, srcdir, chapter, ids):
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
+        if stripped.startswith('<p class="figure-label">'):
+            flush_para()
+            out.append(stripped)
+            i += 1
+            continue
+        if stripped.startswith('<div class="takeaways">'):
+            flush_para()
+            block = [line]
+            i += 1
+            while i < len(lines) and '</div>' not in block[-1]:
+                block.append(lines[i])
+                i += 1
+            out.append('\n'.join(block))
+            continue
         if stripped.startswith("```"):
             flush_para()
             lang = stripped[3:].strip()
@@ -259,6 +273,8 @@ table{border-collapse:collapse;width:100%;background:var(--panel)}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
 thead th{background:var(--panel2);position:sticky;top:0}
 .figcap-top{font-size:13.5px;color:var(--muted);margin:14px 0 4px}
+.takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:var(--panel2)}
+.takeaways strong{display:block;margin-bottom:.3em}
 figure.fig{margin:14px 0}
 figure.fig svg{background:#ffffff;border:1px solid var(--line);border-radius:8px;
 max-width:100%;height:auto;padding:8px}
@@ -345,15 +361,15 @@ the linked primary sources in each chapter's project references.</p>
   function hi(code){{
     var s = code.textContent;
     var ph=[];
-    function put(h){{ph.push(h); return '\\x00'+(ph.length-1)+'\\x00';}}
+    function put(h){{ph.push(h); return 'zzPH'+(ph.length-1)+'zz';}}
     s = s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     s = s.replace(/(#.*?$)/gm, function(m){{return put('<span class="tok-com">'+m+'</span>');}});
     s = s.replace(/("(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')/g, function(m){{return put('<span class="tok-str">'+m+'</span>');}});
-    s = s.replace(/\\b(0x[0-9a-fA-F]+|\\d+\\.?\\d*(?:e[+\\-]?\\d+)?)\\b/g,'<span class="tok-num">$1</span>');
+    s = s.replace(/\\b(0x[0-9a-fA-F]+|\\d+\\.?\\d*(?:e[+\-]?\\d+)?)\\b/g, function(m){{return put('<span class="tok-num">'+m+'</span>');}});
     var kw=/\\b(def|return|if|else|elif|for|while|in|not|and|or|import|from|as|class|with|try|except|raise|True|False|None|print|range|len|sum|min|max|float|int|enumerate|zip|map|assert|pass|break|continue|lambda|yield)\\b/g;
-    s = s.replace(kw,'<span class="tok-kw">$1</span>');
-    s = s.replace(/(<span class="tok-kw">def<\\/span>\\s+)([A-Za-z_][A-Za-z0-9_]*)/g,'$1<span class="tok-fn">$2</span>');
-    s = s.replace(/\\x00(\\d+)\\x00/g, function(_,n){{return ph[+n];}});
+    s = s.replace(kw, function(m){{return put('<span class="tok-kw">'+m+'</span>');}});
+    s = s.replace(/zzPH(\\d+)zz/g, function(_,n){{return ph[+n];}});
+    s = s.replace(/(<span class="tok-kw">def<\/span>\\s+)([A-Za-z_][A-Za-z0-9_]*)/g,'$1<span class="tok-fn">$2</span>');
     code.innerHTML = s;
   }}
   document.querySelectorAll('pre code.language-python, pre code.language-py').forEach(function(c){{hi(c);}});

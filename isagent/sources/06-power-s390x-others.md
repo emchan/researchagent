@@ -66,3 +66,11 @@ These are QEMU TCG targets; no public instruction catalog was found in this buil
 
 > **No QEMU system target exists for any GPU or NPU ISA** except Hexagon (see the ASIC chapter).
 > QEMU emulates CPUs (and some devices), not GPU/NPU instruction sets.
+
+<div class="takeaways"><strong>Takeaways — POWER, s390x and other QEMU targets</strong>
+<ul>
+<li>The POWER section lists catalog form counts by extension, from base and floating point through VMX AltiVec and VSX, and highlights the MMA outer-product instructions.</li>
+<li>Power MMA is presented as general element-wise rank outer-product operations accumulating into a wide accumulator composed of vector registers, covering float and integer variants plus accumulator control and masked prefixed forms.</li>
+<li>The s390x section describes the vector facility and its later enhancements from secondary sources, and explicitly records the missing public instruction catalog as a not-checked gap.</li>
+<li>The remaining QEMU CPU families — MIPS, LoongArch, SPARC, AVR, m68k, OpenRISC, RX, Xtensa, and the user-mode-only targets — are tabulated as not-checked gaps with the QEMU target as implementation reference, and the chapter notes there is no QEMU system target for GPU or NPU ISAs except Hexagon.</li>
+</ul></div>

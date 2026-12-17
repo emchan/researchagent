@@ -24,6 +24,8 @@ The formats you will meet everywhere in AI, largest to smallest:
 - **INT8** and below (8 bits and fewer): integers only — blazing fast and tiny, but you
   must choose a scale factor, and values outside the chosen range clip.
 
+![Floating-point bit fields by format: FP64, FP32, TF32, BF16, FP16 and FP8 variants, showing sign, exponent and mantissa widths](../assets/fig-float-bits.svg)
+
 A useful mental image: FP32 is a ruler marked every millimeter over a kilometer; BF16
 marks every centimeter over the same kilometer; INT8 is a ruler with only 256 marks total,
 placed wherever you choose. AI mostly needs the *shape* right, not the last digit — which
@@ -46,6 +48,7 @@ table of numbers, rows × columns. Two operations cover nearly everything in thi
 - **Matrix multiplication:** every output entry is one dot product — a row of the first
   matrix against a column of the second. Shapes must line up: `(2×3) × (3×4) → (2×4)`.
 
+<p class="figure-label">Code: Matrix multiplication as dot products (shapes must line up)</p>
 ```python
 # Matrix multiplication is just many dot products. Shapes: (2x3) @ (3x2) -> (2x2)
 A = [[1, 2, 3],
@@ -64,7 +67,7 @@ print(C)  # [[58, 64], [139, 154]]
 
 A transformer layer (Chapter 5) is a stack of matrix multiplications: projections, attention
 scores, feed-forward networks — all matmuls against model weights, billions of multiply-adds
-per token. That is why the Kernel Academy begins with "Dense GEMM" (general matrix
+per token. That is why the Kernel Academy begins with "Dense [GEMM](../hwaccel/docs/kernels.html)" (general matrix
 multiplication), why GPUs with tensor cores exist (Chapter 2's crowd, specialized for
 matmul), and why memory bandwidth (Chapter 6) so often decides speed: generating one token
 means streaming the *entire weight matrix* past the arithmetic units.
@@ -75,8 +78,17 @@ means streaming the *entire weight matrix* past the arithmetic units.
 2. Compute `[2, -1] · [3, 4]`. Is the result positive, negative, or zero — and what does
    that say geometrically?
 3. A model has 70 billion parameters stored in BF16. How many gigabytes is that, roughly,
-   and why does that number haunt every LLM inference discussion?
+   and why does that number haunt every [LLM](../llm/index.html) inference discussion?
 
 **Go deeper in researchagent:** [`tensorverify`](../tensorverify/README.md) proves what
 these operations compute exactly, bit for bit; the Kernel Academy track's sections 1–3
 walk GEMM variants end-first.
+
+<div class="takeaways"><strong>Takeaways — Ch 3</strong>
+<ul>
+<li>Floating-point formats trade precision against range; BF16 keeps FP32-like range with coarser steps, while FP16 can overflow.</li>
+<li>Lower-precision integer formats are fast and compact but need a chosen scale and can clip out-of-range values.</li>
+<li>A dot product measures vector alignment, and matrix multiplication is many such dot products with matching shapes.</li>
+<li>Most AI computation is repeated matrix multiplication against model weights, making memory bandwidth often decisive.</li>
+<li>Floating-point rounding errors are unavoidable and accumulate when summing many terms.</li>
+</ul></div>

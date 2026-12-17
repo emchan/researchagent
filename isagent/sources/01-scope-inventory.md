@@ -111,3 +111,11 @@ with a QEMU TCG target (see [ASIC chapter](#asic--npu-families-cheat-sheet)).
 | Adreno / Mali / PowerVR / MUSA | vendor docs / NDA | `[no-source]` / `[not-checked]` |
 | Hexagon | Qualcomm HVX/HLX PRMs (80-N2040-61, 80-N3040-23); QEMU hexagon target | `[secondary]` |
 | TPU / Neuron / Ascend / Gaudi / Tenstorrent / ANE / RKNPU / Ethos-U / XDNA | vendor papers / docs | mixed; gaps marked per chapter |
+
+<div class="takeaways"><strong>Takeaways — Scope and evidence model</strong>
+<ul>
+<li>This atlas is a descriptive ISA lookup companion: it inventories CPU, GPU, and ASIC/NPU families and their QEMU targets, while formal semantics stays in tensorverify, hardware mechanisms in aihw, and kernel-dispatch evidence in hwaccel.</li>
+<li>Every fact carries an evidence tag — verified, secondary, not-checked, proprietary, or no-source — and unverified items are recorded as gaps with a pointer, never invented.</li>
+<li>The method is to build a master component table and per-family cheat sheets with version timelines, version-diff tables, and cross-ISA equivalents, then cross-link the sibling analyses in both directions.</li>
+<li>The inventory and implementation-reference tables cover the main CPU families and remaining QEMU CPU targets, the GPU families from NVIDIA to MUSA, and the ASIC/NPU families, noting that no QEMU system target exists for GPU ISAs and Hexagon is the one NPU family with a QEMU TCG target.</li>
+</ul></div>

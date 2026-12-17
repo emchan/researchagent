@@ -112,6 +112,26 @@ The restore path deserves scrutiny because "resume" means different things at di
 Snapshot storage is the quiet line item: a warm pool of 5,000 sandboxes at 4 GB units is ~20 TB of snapshot data before deduplication (arithmetic: <span class="tag tag-estimate">estimate</span>), and KSM-style page dedup or delta snapshots can cut that substantially but add CPU cost on the write path. The planning rule of thumb for this book: budget snapshot storage at roughly the same order as live sandbox memory, treat it as NVMe-class (not cold object) for anything on the resume path, and replicate across failure domains only what compliance requires (Ch 7's residency rules may forbid cross-region snapshot replication entirely).
 </p>
 
+<h3>Spot capacity and failover</h3>
+<p>
+Interruptible capacity is the cheapest compute in the ecosystem — and the most abused. The table below states, per capacity tier, the documented interruption risk, the checkpoint/resume cost a snapshot-resumable agent platform must carry, and when each tier is the right home for agent state. Discount ceilings below are vendor-stated maxima, not expected values; interruption mechanics were read from the vendors' own public pages on 2026-12-16 (source column).
+</p>
+<span class="figure-label">Ch 17 / Spot capacity table (capacity type, interruption risk, checkpoint/resume cost, snapshot-resumable-agent fit; pricing pages accessed 2026-12-16)</span>
+<table style="min-width:1400px">
+<caption>Capacity tiers for snapshot-resumable agents (interruption mechanics <span class="tag tag-reported">reported</span> per vendor pages accessed 2026-12-16; fit columns are <span class="tag tag-estimate">estimate</span> design judgment)</caption>
+<thead>
+<tr><th>Capacity tier</th><th>Interruption risk (documented)</th><th>Checkpoint / resume cost</th><th>Fit for snapshot-resumable agents</th><th>Source (accessed 2026-12-16)</th></tr>
+</thead>
+<tr><td>On-demand / pay-as-you-go</td><td>None capacity-driven; host maintenance events still apply (GCP: standard GPU VMs get 1 h advance notice)</td><td>Not required for capacity reasons; carried anyway for host-failure resume</td><td>Control plane, latency-critical decode, anything with an SLA obligation</td><td><span class="tag tag-reported">reported</span> vendor pricing pages below</td></tr>
+<tr><td>Committed / reserved (Savings Plans, CUDs, Azure Reservations; TPU ladder $12/$8.40/$5.40 per chip-hour)</td><td>No capacity interruption; the risk is commitment term, not eviction</td><td>None required; checkpoint for host failure only</td><td>Baseline floor capacity; the only tier that belongs in an availability SLA</td><td><span class="tag tag-reported">reported</span> vendor pricing pages</td></tr>
+<tr><td>Spot / preemptible</td><td>AWS: 2-minute interruption notice + earlier rebalance-recommendation signal; stop/hibernate option instead of terminate. GCP: notice duration configurable 120 s or 0 (default), shutdown best-effort ≤30 s, STOP/DELETE actions, no SLA. Azure: eviction on capacity reclamation or max-price exceedance; 30 s notice via scheduled events; Deallocate/Delete policies; no SLA</td><td>Snapshot write ≈ guest RAM per sandbox (4 GB unit → ~4 GB image); restore tens of ms (minimal config) → seconds (large images); GCP does not bill VM hours for preemptions &lt;1 min after start</td><td>Burst sandbox pools, batch/RL rollouts, stateless fan-out workers with journal replay (Ch 18); not tightly-coupled stateful work</td><td><span class="tag tag-reported">reported</span> aws.amazon.com/ec2/spot/pricing; docs.aws.amazon.com spot best practices; cloud.google.com/compute/docs/instances/spot; azure.microsoft.com/en-us/pricing/spot</td></tr>
+<tr><td>Spot GPUs (GCP GPU spot; AWS capacity-optimized fleets)</td><td>GCP: GPUs on spot VMs are preempted by default during maintenance events and cannot be auto-restarted; preemption probability is generally low but varies by day/zone; GPUs persist only for the life of the VM</td><td>Checkpoint of accelerator state is the expensive case (weights + KV); RL rollout frameworks checkpoint at step boundaries instead</td><td>Offline eval, batch fine-tuning, burst prefill; pair with MIG/instance-flexibility to pick lowest-preemption pools</td><td><span class="tag tag-reported">reported</span> cloud.google.com/compute/docs/instances/spot (GPUs section)</td></tr>
+<tr><td>Scheduled / maintenance-event capacity (standard VMs, planned drains)</td><td>Planned, not random: GCP gives 1 h notice for maintenance on standard GPU VMs; AWS rebalance recommendations signal elevated risk before the 2-minute notice</td><td>Drain-and-replace: snapshot before the event, recreate after (MIG re-creates preempted VMs automatically)</td><td>Rolling fleet upgrades; the predictable window where checkpoint-before-drain is nearly free</td><td><span class="tag tag-reported">reported</span> cloud.google.com/compute/docs/instances/spot; docs.aws.amazon.com spot best practices</td></tr>
+</table>
+<p>
+The economics of the spot row are the reason this book exists at rack level: a snapshot-resumable platform converts an eviction from a loss into a checkpoint cost, so the effective price of completed work approaches the spot price plus checkpoint overhead. AWS explicitly documents the two failure modes buyers ignore — interruptibility is not guaranteed capacity, and failing over to on-demand during spot shortages can drive interruptions of your other spot instances. Azure states spot VMs carry no SLA and do not accrue EA discounts; GCP excludes spot from its Compute Engine SLA entirely. If a workload's SLA cannot be met by committed capacity underneath, spot is not the place for it — the tier table above is the ordering to enforce.
+</p>
+
 <h3>KV-aware routing</h3>
 <p>
 KV-aware routing is the scheduler's most consequential policy because it directly buys TTFT and prefill savings. The naive policy — round-robin — treats every replica as stateless and pays full prefill on every request; prefix-hash routing sends a session (or any request sharing a prompt prefix) to the replica that already holds its KV, converting repeat prefill into a cache hit. At fleet scale the tension is classic: locality improves per-request latency but concentrates load, so the routing layer must blend affinity with utilization (bounded-load routing, replication of hot prefixes, or explicit KV migration between replicas — the bold-arrow path in the orchestration diagram).
@@ -182,3 +202,10 @@ try{
    ("Uncaught (in promise) #<Object>"). No fragment injects mermaid after load,
    so the defensive re-render was redundant. */
 </script>
+<div class="takeaways"><strong>Takeaways — Ch 17</strong>
+<ul>
+<li>State is the product in agent platforms, and durable orchestration, scheduling, snapshot and restore, failover, and KV-aware routing are what turn hardware into usable economics.</li>
+<li>Isolation tier is a priced security boundary rather than a virtue ranking, so the right choice should be stated per workload family.</li>
+<li>Cheap snapshot and restore makes tasks feel ephemeral because state survives outside the compute, turning idle capacity into burst headroom.</li>
+<li>The open boundary is where KV-routing intelligence lives across serving engine, gateway, and orchestrator, and that boundary is still moving.</li>
+</ul></div>

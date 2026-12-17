@@ -44,6 +44,26 @@ Token pattern determines where compute binds. Prefill-heavy families (long-conte
 The third shape variable is <em>arrival burstiness</em>, and it is the one most often missed in rack sizing. Agentic traffic arrives in task-shaped bursts (a research swarm fans out N subagents at once; a CI system fires hundreds of coding sessions after a merge). Sizing to average concurrency guarantees queueing delays at burst; sizing to peak concurrency wastes capital between bursts. The mitigation is the same in every stack: warm sandbox pools and snapshot/restore (Ch 17), KV-aware routing that keeps prefix locality (Ch 17), and committed-use pricing ladders — Google's published TPU Ironwood ladder of $12.00 on-demand / $8.40 1-yr / $5.40 3-yr per chip-hour (cloud.google.com/tpu/pricing, verified 2026-12-08, <span class="tag tag-reported">reported</span>) is the clearest public example of selling burstiness as a priced product.
 </p>
 
+<h3>Session-memory budget</h3>
+<p>
+A session's memory bill has four private components — KV cache, sandbox/tool state, snapshot reserve, and journal — plus one shared component (model weights) that is amortized across every session a replica serves. The table below budgets them per session for an illustrative workload mix; every number is a planning figure (<span class="tag tag-estimate">estimate</span>), derived by arithmetic you can re-run: KV cache for an 8B-class GQA model (32 layers, 8 KV heads, head dim 128, FP16) is 2 × 32 × 8 × 128 × 2 bytes ≈ 128 KB per token, so a 32k-context session holds ≈ 4 GB of KV alone. The host-headroom column is the point: private per-session state is what converts a concurrency target into a rack.
+</p>
+<span class="figure-label">Ch 16 / Session-memory budget table (+ illustrative stacked companion chart below; all components estimate-tagged)</span>
+<table>
+<caption>Component, per-session share (illustrative), growth driver, host headroom implication (illustrative figures are <span class="tag tag-estimate">estimate</span> planning arithmetic, not measurements)</caption>
+<tr><th>Component</th><th>Per-session share (illustrative)</th><th>Growth driver</th><th>Host headroom implication</th><th>Evidence</th></tr>
+<tr><td>Model weights (shared)</td><td>Not per-session: GB per replica, amortized over concurrency (e.g., 8B-class FP16 ≈ 16 GB per replica)</td><td>Model size + precision; shared across sessions on one replica</td><td>Sets the floor: a replica cannot serve more sessions than its memory allows after weights; weights are capex, KV is the marginal cost</td><td><span class="tag tag-estimate">estimate</span> arithmetic</td></tr>
+<tr><td>KV cache (private)</td><td>≈ 128 KB/token at 8B-class GQA FP16 → ≈ 4 GB at 32k context; scales linearly with context</td><td>Context length × concurrency; prefix sharing cuts repeat cost, not unique-session cost</td><td>The concurrency limiter: HBM capacity per accelerator ÷ KV per session = sessions per accelerator before offload; drives Ch 12 tier choices and Ch 17 KV routing</td><td><span class="tag tag-estimate">estimate</span> arithmetic</td></tr>
+<tr><td>Sandbox / tool state (private)</td><td>≈ 4 GB per sandbox unit (Design C unit); grows with workspace, not context</td><td>Concurrent sandboxes per session (fan-out multiplies it)</td><td>CPU + NVMe pressure on the sandbox host, not the GPU host; warm pools convert cold allocation into resident memory</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Snapshot reserve (private)</td><td>≈ same order as live sandbox memory (Ch 17 planning rule): ~4 GB per 4 GB unit before dedup</td><td>Snapshot frequency × retained session count; KSM/delta dedup cuts storage, adds write-path CPU</td><td>NVMe-class budget on the resume path; object-store cold tier only for compliance-retained snapshots</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Orchestrator journal (private)</td><td>KB per step; MB per long session</td><td>Steps per session; side-effect markers for replay</td><td>Negligible per session, database-scale at fleet level; durable execution depends on it (Ch 17)</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+</table>
+<span class="figure-label">Ch 16 / Session-memory stacked chart — illustrative per-session private state by workload family (GB; estimate, not measured)</span>
+<div class="chart-wrap" style="height:360px"><canvas id="ch16-session-memory-stack" role="img" aria-label="Stacked bar chart of illustrative per-session private memory: KV cache, sandbox and tool state, and snapshot reserve across six agentic workload families"></canvas></div>
+<p>
+Read the stacked chart as a sizing prompt, not a measurement: computer-use and long-context-RAG sessions are KV-dominated (vision tokens and 128k context respectively), coding-agent sessions are balanced across KV, sandbox, and snapshot, and customer-service sessions are small but numerous — so their aggregate memory is a concurrency problem, while the others are a context problem. The same six families appear in the token-pattern chart above; the two charts answer different questions (compute shape vs memory shape) and should be read together.
+</p>
+
 <h3>Dominant resource and latency sensitivity</h3>
 <p>
 "Dominant resource" is the column buyers most often get wrong, usually by answering "the GPU" for every family. For data-analyst agents the binder is host CPU and DRAM; for computer-use agents it is a mix of vision encoding and sandbox CPU; for batch classification it is power efficiency ($/token), which is why spot/preemptible capacity and efficiency-optimized parts (Micron's +20% power-efficiency HBM claim, <span class="tag tag-reported">reported</span>) matter more there than latency. The anatomy table's dominant-resource column exists to force the per-family answer before hardware selection; Ch 22 turns each answer into a benchmark to run.
@@ -54,6 +74,42 @@ Latency sensitivity splits the families into three bands. Hard-real-time bands (
 <p>
 One more resource deserves naming: <em>the power envelope itself</em>. At 156–227 kW per Vera-Rubin-class rack (research notes, <span class="tag tag-reported">reported</span>) and rack generations that have grown ~10× in four years (Ch 10), the marginal constraint in 2026–2027 is frequently grid interconnection, not hardware availability — ERCOT's large-load queue held ~420+ GW of requests against ~37 GW approved and ~9 GW energized as of mid-2026 (research notes, <span class="tag tag-reported">reported</span>). A workload family that looks GPU-bound on a spec sheet can be grid-bound in a constrained market; the anatomy table should be read together with Ch 10's first-principles limits.
 </p>
+
+<h3>Cascading latency</h3>
+<p>
+Agent requests are pipelines of stages, and a slow stage does not stay local: retries re-queue upstream stages, queueing deepens downstream, and fan-out multiplies whatever variance exists at each stage. End-to-end latency is therefore worse than the sum of stage latencies whenever any stage has a retry path; the table below enumerates the amplification mechanisms buyers should instrument (all shape claims <span class="tag tag-estimate">estimate</span>; the mechanism is structural, not vendor-specific).
+</p>
+<span class="figure-label">Ch 16 / Cascading latency table (slow stage, retry/queue amplification, end-to-end effect across steps and fan-out)</span>
+<table>
+<caption>Slow stage, retry/queue amplification, end-to-end effect across steps and fan-out (mechanism-level; magnitudes are <span class="tag tag-estimate">estimate</span> until instrumented per deployment)</caption>
+<tr><th>Slow stage</th><th>Retry / queue amplification</th><th>End-to-end effect across steps and fan-out</th></tr>
+<tr><td>Prefill queue saturation (long-context bursts)</td><td>Timeout → client retry re-enters the same queue; batch scheduler delays grow superlinearly near capacity (queueing theory: wait ∝ 1/(1−ρ))</td><td>Every downstream stage idles behind TTFT; a research swarm's N subagents share the prefill queue, so fan-out turns a p99 spike into N× queued work</td></tr>
+<tr><td>Sandbox cold start (warm-pool exhaustion)</td><td>Pool empties under burst → cold boot per session; health-check retries add seconds each; orchestrator may reschedule mid-step</td><td>Session wall-clock grows by (cold-start − warm-start) × steps-per-session; CI-style merge bursts fire hundreds of sessions at once (Ch 16 burstiness)</td></tr>
+<tr><td>External tool / API egress (search, rate-limited SaaS)</td><td>429/timeout → exponential backoff; one slow tool blocks the agent step, and the model may re-plan, doubling tool calls</td><td>The classic silent amplifier: a 2× tool-latency increase can become >2× task time because retries and re-plans compound across steps</td></tr>
+<tr><td>KV migration between replicas (locality miss)</td><td>Router sends session to cold replica → full prefill; migration traffic contends with serving traffic on the same rail</td><td>TTFT regressions cluster on hot prefixes; without KV-aware routing (Ch 17) the fleet pays prefill repeatedly and p95 degrades with concurrency</td></tr>
+<tr><td>Human approval gate (compliance, mandates)</td><td>Not a compute queue — wall-clock hours; automated retries must NOT treat it as a failure (Ch 19 excludes approval wait from active slices)</td><td>Misclassifying the gate as latency causes retry storms against a workflow that is working as designed</td></tr>
+<tr><td>Checkpoint / snapshot storms</td><td>Concurrent checkpoints of N sandboxes saturate NVMe write path; restore storms after a failure re-load simultaneously</td><td>Storage-tier contention slows every session on the host; snapshot policy (Ch 17 "snapshot often") must be rate-limited per failure domain</td></tr>
+<tr><td>Timeout-induced retry storms (cross-stage)</td><td>Upstream timeout shorter than downstream p99 → systematic retry of work that would have completed; amplification factor ≈ 1/(1 − retry-rate) per step</td><td>The compounding case: each stage's safety timeout becomes the next stage's load; fleet-wide, retry traffic can exceed useful traffic (Ch 18 swarm failure modes)</td></tr>
+</table>
+<p>
+The planning rule that falls out: set timeouts from measured p99 (not averages), budget retry headroom explicitly in capacity (Ch 22 benchmarks should report amplification factor, not just latency), and treat fan-out as a variance multiplier — a swarm of N subagents experiences the worst stage, not the average one.
+</p>
+
+<h3>SMT and determinism</h3>
+<p>
+SMT (simultaneous multithreading) and bit-level determinism pull in opposite directions: SMT raises throughput per core by sharing execution resources across threads (at unpredictable per-thread latency), while determinism demands reproducible execution that shared, contended resources make harder. Intel's dense E-core SKUs (Clearwater Forest: up to 288 E-cores/socket, no SMT on these SKUs — Ch 15) are the hardware expression of the determinism-leaning choice; hyperthreaded x86 and some Arm configurations express the throughput-leaning choice. The table below gives the per-workload answer.
+</p>
+<span class="figure-label">Ch 16 / SMT and determinism table (workload, SMT on/off and determinism need, latency/throughput/reproducibility trade-off)</span>
+<table>
+<caption>Workload, SMT on/off and determinism need, latency/throughput/reproducibility trade-off (trade-off shape is <span class="tag tag-estimate">estimate</span> judgment; hardware anchors reported in Ch 15)</caption>
+<tr><th>Workload</th><th>SMT on/off</th><th>Determinism need</th><th>Latency / throughput / reproducibility trade-off</th></tr>
+<tr><td>Customer service (streaming)</td><td>SMT on (throughput-leaning)</td><td>Low bit-determinism; high response-consistency (same question → same policy outcome via gates, not via float order)</td><td>SMT buys sessions/core at the cost of p99 jitter; acceptable because SLA is band-based, not bit-based</td></tr>
+<tr><td>Coding agent (sandbox execution)</td><td>SMT off on sandbox hosts (density per watt matters more than thread overlap); on for prefill/serving hosts if benchmarks win</td><td>Medium: builds/tests must be reproducible for audit; float non-determinism in generated code execution is tolerated, tool outcomes are not</td><td>SMT off simplifies capacity math (cores ≈ sandboxes) and improves per-thread predictability; measure before flipping either way</td></tr>
+<tr><td>Financial compliance review</td><td>SMT off (determinism-leaning; E-core dense SKUs fit)</td><td>High: audit requires replayable decisions; journal + mandate signing (Ch 17) carry reproducibility, hardware determinism is a bonus not a guarantee</td><td>Throughput per core drops with SMT off; compensated by core density (Design E) — the rack absorbs it, the audit benefits</td></tr>
+<tr><td>Deep-research swarm (fan-out)</td><td>SMT off during merge/validate stages; on during retrieval fan-out</td><td>Low per subagent; high at merge (dedupe must be deterministic over identical inputs)</td><td>Mixed policy per stage is operationally complex; most platforms land on SMT off for predictability and buy concurrency with cores instead</td></tr>
+<tr><td>Batch classification / offline eval</td><td>SMT on (deadline band: cost-only)</td><td>Low; run-to-run variance absorbed by sample size</td><td>Maximum throughput per watt is the only objective; spot/preemptible capacity pairs well here (Ch 17)</td></tr>
+<tr><td>Training / RL rollouts</td><td>Not SMT-sensitive (GPU-bound); determinism matters for RL reproducibility (seeded rollouts, checkpoint discipline)</td><td>Medium-high for RL (reward comparability across runs); low for pretraining</td><td>RL reproducibility is a software/seed problem more than a CPU SMT problem; do not spend sandbox-host budget here</td></tr>
+</table>
 
 <h3>Training vs inference</h3>
 <p>
@@ -135,6 +191,45 @@ try{
         }
       });
     })();
+    (function(){
+      // Ch 16 / Session-memory stacked chart — illustrative per-session private state (GB, estimate)
+      var el=document.getElementById('ch16-session-memory-stack');
+      if(!el) return;
+      var ink=(function(){try{return getComputedStyle(document.body).color||'#e8ecf5';}catch(e){return '#e8ecf5';}})();
+      new Chart(el.getContext('2d'),{
+        type:'bar',
+        data:{
+          labels:['Customer-service agent','Coding agent','Computer-use / browser','Data-analyst agent','Deep-research swarm','Long-context RAG'],
+          datasets:[
+            {label:'KV cache per session (GB, estimate)',data:[0.5,4,2,1,8,16],backgroundColor:'#5aa9ff',stack:'mem'},
+            {label:'Sandbox / tool state (GB, estimate)',data:[0.5,4,2,4,1,0.5],backgroundColor:'#7ee0a3',stack:'mem'},
+            {label:'Snapshot reserve (GB, estimate)',data:[0.5,4,2,2,4,1],backgroundColor:'#ffcf6b',stack:'mem'}
+          ]
+        },
+        options:{
+          responsive:true,maintainAspectRatio:false,
+          plugins:{
+            title:{display:true,text:'Ch 16 / Session-memory budget — illustrative per-session private state, GB (estimate; not measured)',color:ink},
+            legend:{labels:{color:ink}},
+            tooltip:{callbacks:{
+              label:function(ctx){return ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+' GB';},
+              afterBody:function(items){return 'Illustrative planning arithmetic (estimate); model weights are a shared per-replica floor, not per-session.';}
+            }}
+          },
+          scales:{
+            x:{stacked:true,ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'}},
+            y:{stacked:true,beginAtZero:true,ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'GB per session (private state only)',color:'#9fb0cc'}}
+          }
+        }
+      });
+    })();
   }
 }catch(e){ if(window.console&&console.warn) console.warn('Ch 16 charts failed:',e); }
 </script>
+<div class="takeaways"><strong>Takeaways — Ch 16</strong>
+<ul>
+<li>Agentic AI is a family of workload shapes differing in session length, token pattern, dominant resource, and latency sensitivity, not a single workload to size from one average.</li>
+<li>These workloads are prefill-heavy, bursty, and partly CPU-bound, so token throughput alone misses sandbox, memory, and burst-capacity costs.</li>
+<li>Session-memory budgets, cascading latency, determinism concerns, and the split between training and inference all change what a rack must provide.</li>
+<li>Different segments buy different bundles of the same physical constraints, which is why reading segment footprints horizontally is a strategy exercise rather than a sizing shortcut.</li>
+</ul></div>

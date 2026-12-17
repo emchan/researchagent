@@ -48,3 +48,11 @@ bidirectional without modifying any existing content (append-only).
 - **hwaccel** owns kernel dispatch; isagent points to it for the per-backend dispatch view.
 - No content is duplicated across repos; each repo is the source of truth for its domain, and
   isagent cross-references rather than re-derives.
+
+<div class="takeaways"><strong>Takeaways — Cross-links</strong>
+<ul>
+<li>Linking is bidirectional and entirely relative within the workspace: this atlas links out to tensorverify, aihw, and hwaccel, and each of those repos links back append-only from its progress log without modifying existing content.</li>
+<li>tensorverify is the primary source for verified GPU and NPU matrix mnemonics and formal semantics, covering AMD CDNA, Intel AMX and vISA, Arm SME, RISC-V formal models, and Trainium architecture.</li>
+<li>aihw owns the microarchitectural memory-ordering and coherence treatment and accelerator memory hierarchy, whereas this atlas provides only the ISA-level atomics and synchronization mapping.</li>
+<li>hwaccel owns per-backend kernel dispatch and kernel static analysis, so this atlas cross-references those views instead of duplicating them — each repo remains the source of truth for its own domain.</li>
+</ul></div>
