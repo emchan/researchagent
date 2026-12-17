@@ -43,6 +43,8 @@ def SymExpr.toTerm (t : ITy) : SymExpr → SymTerm
   | .band _ a b => .app2 (.ibin .and t) (a.toTerm t) (b.toTerm t)
   | .bor _ a b => .app2 (.ibin .or t) (a.toTerm t) (b.toTerm t)
   | .bxor _ a b => .app2 (.ibin .xor t) (a.toTerm t) (b.toTerm t)
+  | .idiv _ _ a b => .app2 (.ibin .div t) (a.toTerm t) (b.toTerm t)
+  | .imod _ _ a b => .app2 (.ibin .rem t) (a.toTerm t) (b.toTerm t)
   | _ => .unknown
 
 /-- On unsigned integers the existing `Fn2` arithmetic is the modular operation. -/
@@ -96,6 +98,8 @@ theorem SymExpr.simplify_supported {tw : Nat} : ∀ e : SymExpr,
   | .fdiv _ _ _, h => by simp [SymExpr.Supported] at h
   | .shl _ _, h => by simp [SymExpr.Supported] at h
   | .emod _ _, h => by simp [SymExpr.Supported] at h
+  | .idiv _ _ _ _, h => by simp [SymExpr.Supported] at h
+  | .imod _ _ _ _, h => by simp [SymExpr.Supported] at h
 
 
 /-- **First bridge soundness.** For supported expressions the existing symbolic
@@ -222,6 +226,8 @@ def IOp.toIBin : IOp → IBin
   | .and => .and
   | .or => .or
   | .xor => .xor
+  | .sdiv | .udiv => .div
+  | .smod | .umod => .rem
   | _ => .add
 
 /-- A term register file realizes the SPIR-V register file at integer type `t`:
@@ -423,6 +429,102 @@ theorem step_ibin_bitwise_matchTermsMap {t : ITy} {st : SymState} {r : _root_.Pt
         (SymTerm.app2 (.ibin (IOp.toIBin op) t)
           (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
   simpa [SymState.step] using stepRegs_ibin_bitwise_matchTermsMap (sm := sm) (ty := ty) h ha hb hop
+
+/-- Division/remainder variant of `symIBin_matchTerms`. -/
+theorem symIBin_divmod_matchTerms {t : ITy} {s : SymRegs} {r : Id → SymTerm}
+    {op : IOp} {r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t s r)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    MatchTerms t (s.symIBin op r' a b)
+      (upd r r' (SymTerm.app2 (.ibin (IOp.toIBin op) t) (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro i v tm hi ht
+  rw [SymRegs.symIBin_eq ha hb] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [upd_same, ← ht]
+    rcases hop with rfl | rfl | rfl | rfl <;> rfl
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [upd_ne _ _ _ hir]
+    exact h i v tm hi ht
+
+/-- Division/remainder variant of `symIBin_matchTermsMap`. -/
+theorem symIBin_divmod_matchTermsMap {t : ITy} {s : SymRegs} {r : _root_.PtxSem.Symbolic.SymRegs}
+    {op : IOp} {r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t s r)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    MatchTermsMap t (s.symIBin op r' a b)
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.ibin (IOp.toIBin op) t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro i v tm hi ht
+  rw [SymRegs.symIBin_eq ha hb] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [symRegs_get_set, ← ht]
+    rcases hop with rfl | rfl | rfl | rfl <;> rfl
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [symRegs_get_set_ne hir]
+    exact h i v tm hi ht
+
+theorem stepRegs_ibin_divmod_matchTerms {t : ITy} {s : SymRegs} {r : Id → SymTerm}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t s r) (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    MatchTerms t (s.stepRegs sm (.ibin op ty r' a b))
+      (upd r r' (SymTerm.app2 (.ibin (IOp.toIBin op) t) (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymRegs.stepRegs] using symIBin_divmod_matchTerms h ha hb hop
+
+theorem step_ibin_divmod_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t st.regs r) (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    MatchTerms t (st.step sm (.ibin op ty r' a b)).1.regs
+      (upd r r' (SymTerm.app2 (.ibin (IOp.toIBin op) t) (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step] using stepRegs_ibin_divmod_matchTerms (sm := sm) (ty := ty) h ha hb hop
+
+theorem stepRegs_ibin_divmod_matchTermsMap {t : ITy} {s : SymRegs} {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t s r) (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    MatchTermsMap t (s.stepRegs sm (.ibin op ty r' a b))
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.ibin (IOp.toIBin op) t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymRegs.stepRegs] using symIBin_divmod_matchTermsMap h ha hb hop
+
+theorem step_ibin_divmod_matchTermsMap {t : ITy} {st : SymState} {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    MatchTermsMap t (st.step sm (.ibin op ty r' a b)).1.regs
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.ibin (IOp.toIBin op) t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step] using stepRegs_ibin_divmod_matchTermsMap (sm := sm) (ty := ty) h ha hb hop
+
+/-- Path-carrying bridge: division/remainder ibin preserves term correspondence
+on every path outcome. -/
+theorem stepPaths_ibin_divmod_matchTermsMap {t : ITy} {st : SymState} {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r' a b) →
+      MatchTermsMap t st'.regs
+        (r.set (.bits t.width) r'
+          (SymTerm.app2 (.ibin (IOp.toIBin op) t)
+            (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_ibin_divmod_matchTermsMap h ha hb hop
 
 /-! ### Copy bridge -/
 
@@ -1129,6 +1231,12 @@ theorem SymExpr.toTerm_simplifyFold (t : ITy) : ∀ e : SymExpr,
   | .fdiv w a b => rfl
   | .shl a b => rfl
   | .emod a w => rfl
+  | .idiv _ _ a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
+  | .imod _ _ a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
 
 /-- Original-rf-shaped structural recovery for simplified ibin bridge
 terms: the refactored bridge term is the original-rf-shaped bridge frame
