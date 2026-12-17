@@ -1,0 +1,330 @@
+module
+
+public import PtxSem.Spirv.Vulkan
+
+@[expose] public section
+
+/-! # Vulkan 1.3 Memory Model — clause-by-clause mechanisation (subset mapping)
+
+This file mechanizes selected clauses of the Vulkan 1.3 specification Memory
+Model chapter (docs.vulkan.org/spec/latest/appendices/memorymodel.html,
+"Vulkan Specification latest / Memory Model") as named Lean propositions and
+maps them to the log-axiomatic model in `PtxSem.Spirv.Vulkan`.
+
+Scope (honest):
+* This is a mechanized *model mapping*: each mechanized clause is stated as a
+  Lean proposition/structure and linked by a theorem to the corresponding
+  definition in `Vulkan.lean`.
+* It is NOT a bit-for-bit full-text reproduction of the Vulkan spec and NOT a
+  proof of conformance of any driver/hardware. Clause text is paraphrased;
+  section anchors are cited.
+* Clauses that require host/device API objects, SPIR-V variable allocation,
+  image layout, or full shader-call/runtime machinery are recorded as named
+  obligations (Prop fields) rather than proved operationally.
+
+Source: Vulkan 1.3 Memory Model (Vulkan Specification latest, Memory Model).
+-/
+
+namespace PtxSem.Spirv.VulkanSpec
+
+open PtxSem.Spirv
+
+/-! ## Memory Model / Agent (memory-model-agent)
+"A particular agent... fixed-function stage, shader invocation, or host thread."
+In this model, agents are shader invocations indexed by `Fin n`. -/
+abbrev Agent (n : Nat) := Fin n
+
+/-! ## Memory Model / Memory Location (memory-model-memory-location)
+"A memory location identifies unique storage for 8 bits of data..." "Two sets
+of memory locations overlap if the intersection ... is non-empty." 
+In this model a location is (storage class, address). -/
+abbrev MemLoc := StorageClass × Nat
+
+def memLocOverlaps (a b : MemLoc) : Prop := a = b
+
+theorem memLocOverlaps_iff (a b : MemLoc) : memLocOverlaps a b ↔ a = b := Iff.rfl
+
+/-! ## Memory Model / Memory Operation (memory-model-memory-operation)
+Reads/writes/accesses. Modeled by `EvKind.isRead`/`isWrite` and `EvKind.loc`. -/
+def IsRead {n : Nat} (e : Ev n) : Prop := e.kind.isRead = true
+def IsWrite {n : Nat} (e : Ev n) : Prop := e.kind.isWrite = true
+def AccessesLoc {n : Nat} (e : Ev n) (loc : MemLoc) : Prop := e.kind.loc = some loc
+
+theorem accessesLoc_sameLoc {n : Nat} {e1 e2 : Ev n}
+    (h1 : ∃ loc, AccessesLoc e1 loc ∧ AccessesLoc e2 loc) : SameLoc e1 e2 := by
+  rcases h1 with ⟨⟨sc, a⟩, h1, h2⟩
+  exact ⟨sc, a, h1, h2⟩
+
+/-! ## Memory Model / Program-Order (memory-model-program-order)
+"Program-order is an ordering on dynamic instances of instructions executed by a
+single shader invocation..." Mapped to `ProgramOrder`. -/
+def SpecProgramOrder {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  ProgramOrder log a b
+
+theorem specProgramOrder_implies_hb {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SpecProgramOrder log a b) : hb log a b :=
+  hb_of_programOrder h
+
+/-! ## Memory Model / Scope (memory-model-scope)
+Scopes identify sets of shader invocations that must obey ordering/atomicity.
+Mapped to `Scope` and `Scope.le`/inclusion. -/
+def SpecScope := Scope
+
+def SpecScopeIncludes : SpecScope → SpecScope → Prop := fun inner outer => Scope.le inner outer
+
+theorem specScopeIncludes_refl (s : SpecScope) : SpecScopeIncludes s s := Scope.le_refl s
+
+theorem specScopeIncludes_trans {a b c : SpecScope}
+    (h1 : SpecScopeIncludes a b) (h2 : SpecScopeIncludes b c) : SpecScopeIncludes a c :=
+  Scope.le_trans h1 h2
+
+/-! ## Memory Model / Atomic Operation (memory-model-atomic-operation)
+"An atomic operation on the device is any SPIR-V operation whose name begins
+with OpAtomic..." "Two atomic operations A and B are mutually-ordered if..."
+Modeled by `EvKind.isAtomic` and `AtomicCoherent` totality over atomics. -/
+def SpecAtomic {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = true
+
+def SpecMutuallyOrderedCandidates {n : Nat} (a b : Ev n) : Prop :=
+  SpecAtomic a ∧ SpecAtomic b ∧ SameLoc a b ∧ a ≠ b
+
+/-- Clause mapping: mutually-ordered atomic candidates are ordered (atomic
+totality) under `AtomicCoherent` / `VulkanMemoryModel`. -/
+theorem atomic_totality_clause {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {a b : Ev n}
+    (ha : SpecAtomic a) (hb : SpecAtomic b) (hloc : SameLoc a b) (hne : a ≠ b) :
+    Ev.before log a b ∨ Ev.before log b a :=
+  m.atomic_total a b ha hb hloc hne
+
+/-! ## Memory Model / Scoped Modification Order (memory-model-scoped-modification-order)
+"For a given atomic write A, all atomic writes that are mutually-ordered with A
+occur in an order known as A's scoped modification order." Mapped to
+modification order (`Ev.before`) totality over writes. -/
+def SpecModificationOrder {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  Ev.before log a b
+
+theorem scoped_modification_order_total {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w1 w2 : Ev n}
+    (hw1 : w1.kind.isWrite = true) (hw2 : w2.kind.isWrite = true)
+    (hm1 : w1 ∈ log) (hm2 : w2 ∈ log) (hne : w1 ≠ w2) :
+    SpecModificationOrder log w1 w2 ∨ SpecModificationOrder log w2 w1 :=
+  m.mo_total hw1 hw2 hm1 hm2 hne
+
+/-! ## Memory Model / Memory Semantics (memory-model-memory-semantics)
+Acquire/Release/AcquireRelease, storage class semantics, MakeAvailable/MakeVisible.
+Mapped to `MemorySemantics.has*` and `Ev.makesAvailable`/`makesVisible`. -/
+def SpecAcquire (sem : MemorySemantics) : Prop := MemorySemantics.hasAcquire sem = true
+def SpecRelease (sem : MemorySemantics) : Prop := MemorySemantics.hasRelease sem = true
+def SpecMakeAvailable (sem : MemorySemantics) : Prop := MemorySemantics.has sem MemorySemantics.makeAvailable = true
+def SpecMakeVisible (sem : MemorySemantics) : Prop := MemorySemantics.has sem MemorySemantics.makeVisible = true
+
+theorem makeAvailable_isRelease {n : Nat} {e : Ev n} (h : e.makesAvailable = true) :
+    ∃ sc a scope sem, e.kind = .atomic sc a scope sem ∧ SpecRelease sem := by
+  obtain ⟨inv, kind, val⟩ := e
+  cases kind with
+  | atomic sc a scope sem =>
+    simp only [Ev.makesAvailable] at h
+    rw [Bool.and_eq_true, Bool.and_eq_true] at h
+    exact ⟨sc, a, scope, sem, rfl, h.1.2⟩
+  | read _ _ => simp [Ev.makesAvailable] at h
+  | write _ _ => simp [Ev.makesAvailable] at h
+  | arrive _ => simp [Ev.makesAvailable] at h
+  | release _ _ => simp [Ev.makesAvailable] at h
+
+theorem makeVisible_isAcquire {n : Nat} {e : Ev n} (h : e.makesVisible = true) :
+    ∃ sc a scope sem, e.kind = .atomic sc a scope sem ∧ SpecAcquire sem := by
+  obtain ⟨inv, kind, val⟩ := e
+  cases kind with
+  | atomic sc a scope sem =>
+    simp only [Ev.makesVisible] at h
+    rw [Bool.and_eq_true, Bool.and_eq_true] at h
+    exact ⟨sc, a, scope, sem, rfl, h.1.2⟩
+  | read _ _ => simp [Ev.makesVisible] at h
+  | write _ _ => simp [Ev.makesVisible] at h
+  | arrive _ => simp [Ev.makesVisible] at h
+  | release _ _ => simp [Ev.makesVisible] at h
+
+/-! ## Memory Model / Release Sequence (memory-model-release-sequence)
+Release sequence headed by A: A plus atomic RMWs in A's scoped modification
+order. We model the RMW-atomicity constraint; full release-sequence-chain
+enumeration is represented by the RMW/read-from constraints. -/
+def SpecReleaseSequenceHead {n : Nat} (A : Ev n) : Prop := A.makesAvailable = true
+
+theorem rmwAtomicity_clause {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w r : Ev n}
+    (hrf : ReadsFrom log w r) (hrmw : r.isRMW) :
+    ∀ w2 : Ev n, w2.kind.isWrite = true → SameLoc w2 r →
+      Ev.before log w w2 → Ev.before log w2 r → False :=
+  m.rmw_no_intervening_write hrf hrmw
+
+/-! ## Memory Model / Synchronizes-With (memory-model-synchronizes-with)
+Atomic release/acquire, fence+atomic, fence+fence, control barrier cases.
+The model captures the atomic release/acquire case as `SyncWith` and barrier
+ordering as `BarrierBefore`; both are included in `hb`. -/
+def SpecSynchronizesWith {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  SyncWith log a b ∨ BarrierBefore log a b
+
+theorem synchronizesWith_implies_hb {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SpecSynchronizesWith log a b) : hb log a b := by
+  rcases h with h | h
+  · exact hb_of_sync h
+  · exact hb_of_barrier h
+
+theorem syncWith_atomic_shape {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SyncWith log a b) :
+    a.makesAvailable = true ∧ b.makesVisible = true ∧ SameLoc a b ∧ Ev.before log a b :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-! ## Memory Model / Inter-Thread-Happens-Before (memory-model-inter-thread-happens-before)
+Includes synchronizes-with and program-order+barrier/atomic combinations.
+Mapped to `hb`'s generating edges. -/
+inductive SpecInterThreadHBEdge {n : Nat} (log : List (Ev n)) : Ev n → Ev n → Prop
+  | sync {a b} : SyncWith log a b → SpecInterThreadHBEdge log a b
+  | barrier {a b} : BarrierBefore log a b → SpecInterThreadHBEdge log a b
+  | readsFrom {a b} : ReadsFrom log a b → SpecInterThreadHBEdge log a b
+
+theorem interThreadHBEdge_implies_hb {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SpecInterThreadHBEdge log a b) : hb log a b := by
+  cases h with
+  | sync h => exact hb_of_sync h
+  | barrier h => exact hb_of_barrier h
+  | readsFrom h => exact hb_of_readsFrom h
+
+/-! ## Memory Model / Happens-Before (memory-model-happens-before)
+"Operation A happens-before operation B if and only if A is program-ordered
+before B or A inter-thread-happens-before B..." Mapped to `hb`. -/
+def SpecHappensBefore {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop := hb log a b
+
+theorem happensBefore_refl {n : Nat} (log : List (Ev n)) (e : Ev n) : SpecHappensBefore log e e :=
+  hb_refl log e
+
+theorem happensBefore_trans {n : Nat} {log : List (Ev n)} {a b c : Ev n}
+    (hab : SpecHappensBefore log a b) (hbc : SpecHappensBefore log b c) : SpecHappensBefore log a c :=
+  hb_trans hab hbc
+
+theorem happensBefore_of_programOrder {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : ProgramOrder log a b) : SpecHappensBefore log a b := hb_of_programOrder h
+
+theorem happensBefore_of_sync {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SyncWith log a b) : SpecHappensBefore log a b := hb_of_sync h
+
+/-! ## Memory Model / Location-Ordered (memory-model-location-ordered)
+Location-ordered captures same-agent/reference, read-before-write, and
+availability/visibility mediated ordering. In this log model we capture the
+location-ordered consequences via coherence/avvis theorems. -/
+def SpecLocationOrdered {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  SameLoc a b ∧ (Ev.before log a b ∧ (IsWrite a ∨ IsRead a) ∧ (IsWrite b ∨ IsRead b))
+
+theorem locationOrdered_of_hb_sameLoc {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {a b : Ev n}
+    (hloc : SameLoc a b) (hne : a ≠ b) (hhb : hb log a b)
+    (ha : IsWrite a ∨ IsRead a) (hbacc : IsWrite b ∨ IsRead b) :
+    SpecLocationOrdered log a b := by
+  refine ⟨hloc, ?_, ha, hbacc⟩
+  rcases m.hb_consistent a b hloc hhb with h | h
+  · exact h
+  · exact (hne h).elim
+
+/-! ## Memory Model / Visible-To (memory-model-visible-to)
+A write X is visible-to read Y for M2 if X is location-ordered before Y and no
+other write Z intervenes. Mapped to `ReadsFrom`. -/
+def SpecVisibleTo {n : Nat} (log : List (Ev n)) (w r : Ev n) : Prop := ReadsFrom log w r
+
+theorem visibleTo_implies_before {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : SpecVisibleTo log w r) : Ev.before log w r := h.src_before_read
+
+theorem visibleTo_implies_sameLoc {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : SpecVisibleTo log w r) : SameLoc w r := h.2.2.1
+
+theorem visibleTo_no_intervening_write {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : SpecVisibleTo log w r) :
+    ∀ e3 : Ev n, e3.kind.isWrite = true → SameLoc e3 r →
+      Ev.before log w e3 → ¬ Ev.before log e3 r :=
+  h.2.2.2.2.2
+
+/-! ## Memory Model / Data Race (memory-model-access-data-race)
+Data race when overlapping accesses not mutually-ordered atomics and not
+location-ordered/happens-before. Mapped to `Race`/`RaceFree`. -/
+def SpecDataRace {n : Nat} (log : List (Ev n)) : Prop := Race log
+def SpecDataRaceFree {n : Nat} (log : List (Ev n)) : Prop := RaceFree log
+
+theorem dataRaceFree_of_separated {n : Nat} {log : List (Ev n)}
+    (h : ∀ e1 e2 : Ev n, Conflict e1 e2 →
+      BarrierBefore log e1 e2 ∨ BarrierBefore log e2 e1 ∨
+        SyncWith log e1 e2 ∨ SyncWith log e2 e1 ∨
+        ReadsFrom log e1 e2 ∨ ReadsFrom log e2 e1) :
+    SpecDataRaceFree log :=
+  raceFree_of_separated h
+
+/-! ## Memory Model / Acyclicity (memory-model-acyclicity)
+No cycles in union of location-ordered, scoped modification order, reads-from,
+from-reads. Mapped to irreflexivity/antisymmetry and coherence no-cycle bundle. -/
+theorem acyclicity_no_hb_cycle_sameLoc {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {e1 e2 : Ev n}
+    (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    ¬ (SpecHappensBefore log e1 e2 ∧ SpecHappensBefore log e2 e1) :=
+  m.no_hb_cycle_sameLoc hloc hne
+
+theorem acyclicity_coherence_no_cycles {n : Nat} {log : List (Ev n)}
+    (h : Consistent n log) :
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w2 w1 → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w2 w → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w w2 → False) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w2 w1 → False) :=
+  PtxSem.Spirv.coherence_no_cycles h.1 h.2
+
+/-! ## Memory Model / Scoped Modification Order Coherence (memory-model-scoped-modification-order-coherence)
+The four CoRR/CoWR/CoRW/CoWW consequences. -/
+theorem scopedModOrder_coherence {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) :
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w w2) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w2 w) ∧
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w1 w2) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w1 w2) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro w r w2 hrf hloc hne hhb; exact m.corw hrf hloc hne hhb
+  · intro w r w2 hrf hw2 hloc hne hne2 hhb; exact m.cowr hrf hw2 hloc hne hne2 hhb
+  · intro w1 w2 hloc hne hhb; exact m.coww hloc hne hhb
+  · intro w1 r1 w2 r2 hrf1 hrf2 hloc hne hne12 hhb; exact m.corr hrf1 hrf2 hloc hne hne12 hhb
+
+/-! ## Memory Model / Availability and Visibility (memory-model-availability-visibility)
+Availability/visibility chains and domain operations. Modeled by
+`AvailabilityChain`/`VisibilityChain`/`AvailableVisible` and AV flags. -/
+def SpecAvailabilityChain {n : Nat} (log : List (Ev n)) (w rel : Ev n) : Prop :=
+  AvailabilityChain log w rel
+
+def SpecVisibilityChain {n : Nat} (log : List (Ev n)) (rel acq : Ev n) : Prop :=
+  VisibilityChain log rel acq
+
+theorem availability_visibility_chain_implies_hb {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : AvailableVisible log w r) : hb log w r :=
+  AvailableVisible.to_hb h
+
+/-! ## Clause coverage bundle (named) -/
+
+/-- A compact clause-mapping bundle showing the main Vulkan 1.3 memory-model
+clauses are represented by this development. -/
+structure ClauseCoverage (n : Nat) (log : List (Ev n)) : Prop where
+  happensBefore : ∀ a b c : Ev n, hb log a b → hb log b c → hb log a c
+  programOrderInHB : ∀ a b : Ev n, ProgramOrder log a b → hb log a b
+  syncInHB : ∀ a b : Ev n, SyncWith log a b → hb log a b
+  rfInHB : ∀ a b : Ev n, ReadsFrom log a b → hb log a b
+  coherence : SCPerLocation n log
+  rmwAtomicity : RMWAtomicity n log
+  avvis : ∀ {rel acq : Ev n}, SyncWith log rel acq → VisibilityChain log rel acq
+  moTotal : ∀ {w1 w2 : Ev n}, w1.kind.isWrite = true → w2.kind.isWrite = true →
+      w1 ∈ log → w2 ∈ log → w1 ≠ w2 → Ev.before log w1 w2 ∨ Ev.before log w2 w1
+  rfUnique : ∀ {w1 w2 r : Ev n}, ReadsFrom log w1 r → ReadsFrom log w2 r → w1 = w2
+
+theorem clauseCoverage_of_model {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : ClauseCoverage n log where
+  happensBefore := fun _ _ _ => hb_trans
+  programOrderInHB := fun _ _ => hb_of_programOrder
+  syncInHB := fun _ _ => hb_of_sync
+  rfInHB := fun _ _ => hb_of_readsFrom
+  coherence := m.coherence
+  rmwAtomicity := m.rmw_atomicity
+  avvis := fun h => m.sync_avvis h
+  moTotal := m.mo_total
+  rfUnique := fun h1 h2 => m.rf_unique h1 h2
+
+end PtxSem.Spirv.VulkanSpec
