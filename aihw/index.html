@@ -166,21 +166,21 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
         </thead>
         <tbody>
           <tr>
-            <td><strong>NVIDIA</strong></td>
+            <td><a href="#compiler-nvidia"><strong>NVIDIA</strong></a></td>
             <td>Vera Rubin NVL144</td>
             <td>144 Rubin GPUs w/ HBM4, 88-core Vera CPUs, ConnectX-9, NVLink6; 3.6 EF FP4 inference, 1.2 EF FP8 training; 13 TB/s HBM4 aggregate, 260 TB/s NVLink6</td>
             <td>Volume production 2026 <span class="tag tag-reported">reported</span></td>
             <td>techpowerup.com/342049, datacenterdynamics</td>
           </tr>
           <tr>
-            <td><strong>AMD</strong></td>
+            <td><a href="#compiler-amd"><strong>AMD</strong></a></td>
             <td>MI400/Helios</td>
             <td>72x MI455X + 18 Venice EPYC CPUs per rack, 31 TB HBM4, ~2.9–3 EF FP4; Pensando networking</td>
             <td>Launched July 23, 2026; shipments end Q3 2026 <span class="tag tag-reported">reported</span></td>
             <td>Advancing AI keynote, nowosci.ai, fierce-network</td>
           </tr>
           <tr>
-            <td><strong>Google</strong></td>
+            <td><a href="#compiler-google"><strong>Google</strong></a></td>
             <td>TPU Ironwood (7th gen)</td>
             <td>192 GiB HBM ~7.37 TB/s per chip, 2 TensorCores (four 256x256 MXU arrays), 4 SparseCores, 6 ICI links @ 200 GB/s; 2,307 TFLOPS BF16 / 4,614 TFLOPS FP8 per chip</td>
             <td>Shipping; pods up to 9,216 chips <span class="tag tag-reported">reported</span></td>
@@ -1602,6 +1602,38 @@ routing/offload (Part IV).</td>
     </section>
 
     <!-- References + Evidence Appendix -->
+<section id="compiler-notes">
+<h2>Compiler &amp; toolchain support notes (GCC / LLVM / Clang)</h2>
+<p>What GCC and LLVM/Clang actually provide per backend; the hardware rows above link
+here per vendor. Checked 2026-12-14.</p>
+<h3 id="compiler-nvidia">NVIDIA (CUDA / PTX)</h3>
+<ul>
+<li>clang compiles CUDA directly (<code>clang -x cuda</code>, NVVM/PTX middle end); nvcc
+remains the reference driver compiler and uses the host GCC/Clang for host code.
+Sources: <a href="https://clang.llvm.org/docs/index.html">Clang docs</a>,
+<a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html">nvcc docs</a>.</li>
+<li>LLVM IR / NVVM is the shared middle end for both nvcc and the clang CUDA path.
+Source: <a href="https://llvm.org/docs/LangRef.html">LLVM LangRef</a>.</li>
+</ul>
+<h3 id="compiler-amd">AMD (ROCm / HIP)</h3>
+<ul><li>hipcc wraps clang/LLVM to target CDNA/RDNA GPUs; the HIP runtime ships with ROCm.
+Source: <a href="https://rocm.docs.amd.com/">ROCm docs</a>.</li></ul>
+<h3 id="compiler-intel">Intel (SYCL / oneAPI)</h3>
+<ul><li>DPC++/SYCL is compiled by icx (clang-based) or the dpcpp compiler; LLVM provides
+the Intel GPU target path. Source:
+<a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpcpp-compiler.html">Intel oneAPI DPC++ docs</a>.</li></ul>
+<h3 id="compiler-apple">Apple (Metal)</h3>
+<ul><li>Metal Shading Language is compiled by Apple's clang-based toolchain (the
+<code>metal</code> driver); Metal performance shaders do not go through GCC. Source:
+<a href="https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf">MSL spec</a>.</li></ul>
+<h3 id="compiler-google">Google (TPU)</h3>
+<ul><li>TPU compilation is via XLA (not a GCC/LLVM GPU-style backend); XLA lowers to TPU
+instructions. Source: <a href="https://www.tensorflow.org/xla">XLA docs</a>.</li></ul>
+<h3 id="compiler-others">GCC's general role</h3>
+<ul><li>GCC has no native GPU backend; its role is host compilation (nvcc/hipcc host code,
+driver and runtime builds). Source: <a href="https://gcc.gnu.org/onlinedocs/gcc/">GCC manual</a>.</li></ul>
+</section>
+
     <section id="references">
       <h2>
         <a href="#references" class="permalink">#</a>

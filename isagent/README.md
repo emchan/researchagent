@@ -166,3 +166,9 @@ sheets by class CPU/GPU/ASIC → equivalents → publish), ≤3 subagents at a t
   request (Procedure step 8); delivered in `isagent-qwen4-35B-A3B-2026-12-17.html` (mirrored
   to `index.html`) with chapter `sources/16-objdump-llvm-sources.md` and per-chapter
   "Encoding & bitfields" sections.
+
+## Steering — user directives (append-only)
+
+- 2026-12-14 (user): Make isagent a **single scrollable page**: when each section ends, navigate to
+  the next (scroll-snap section navigation; tab buttons become in-page quick-nav, all sections
+  visible in one document).

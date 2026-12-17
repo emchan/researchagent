@@ -544,6 +544,39 @@ rect.ig-node-find { fill: var(--ig-node-find,#f6f8fa); stroke: #57606a; }
 </section>
 
 <section id="cross-project-implications">
+<h2 id="ai-vs-superintelligence">AI vs. superintelligence: what the words mean</h2>
+<p>Three terms get used interchangeably in coverage and are not the same thing:</p>
+<ul>
+<li><strong>AI (narrow)</strong> — systems that perform specific tasks (translation, retrieval,
+control loops). Every deployed system today, including the ones in this report, is narrow AI
+or a general-purpose <em>model</em> applied to narrow tasks.</li>
+<li><strong>AGI (general intelligence)</strong> — a hypothetical system matching human breadth
+across cognitive tasks; a definition-dependent milestone, not an observed property of current
+systems.</li>
+<li><strong>Superintelligence</strong> — a hypothetical system exceeding human expertise across
+virtually all cognitive tasks (Bostrom's definition; the "intelligence explosion" argument
+traces to I.J. Good). It is a theoretical construct in the literature, not a product category:
+no deployed system is documented as superintelligence, and claims otherwise should be treated
+as marketing unless a benchmark and methodology are cited.</li>
+</ul>
+<p>Why the distinction matters for disruption analysis: capability jumps in this report are
+narrow-task or scaling events (cost per token, context length, agent reliability), whereas
+"superintelligence" discussions concern takeoff/agentic-risk scenarios with different
+timeframes and controls. Mixing the terms inflates or deflates impact estimates depending on
+direction. Definitions and sources: <a href="https://www.superintelligence.org/">Bostrom,
+<em>Superintelligence</em> (site)</a>; <a href="https://en.wikipedia.org/wiki/Superintelligence">survey of terms</a>.</p>
+<h3 id="private-sovereign-ai">Private and sovereign AI</h3>
+<p>"Private AI" (on-prem / self-hosted deployment for data control) and "sovereign AI"
+(national or regional infrastructure and models, jurisdiction-controlled) appear across the
+repository: agentic-ecosystem chapters
+(<a href="../agentic-ecosystem/chapters/ch3.html">ch3</a>,
+<a href="../agentic-ecosystem/chapters/ch5.html">ch5</a>,
+<a href="../agentic-ecosystem/chapters/ch7.html">ch7</a>,
+<a href="../agentic-ecosystem/chapters/ch9.html">ch9</a>,
+<a href="../agentic-ecosystem/chapters/ch28.html">ch28</a>) discuss on-prem racks and
+jurisdiction; aihw covers the hardware side. This page's findings table records which
+deployments are on-prem vs. cloud per finding. There is no dedicated sovereign-AI page yet;
+the cross-links above are the current coverage.</p>
 <h2>Cross-project implications</h2>
 <p>Canonical homes per the root README: <a href="../applications/README.md">applications</a> owns concrete application + benchmark detail (this report's findings f05–f07, f17–f20 point there); <a href="../llm/README.md">llm</a> owns model architecture evolution (f04, f14, f25); <a href="../aihw/README.md">aihw</a> owns hardware mechanisms (f02, f03, f09, f21, f26, f27); <a href="../hwaccel/README.md">hwaccel</a> owns kernel/backend repository evidence (f06); <a href="../tensorverify/README.md">tensorverify</a> owns formal verification (f06, f18, f26); <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a> owns infrastructure/economics/strategy/scenarios (f08–f12, f22, f24, f27). Repetition across projects is limited to what is truly crosscutting; each row of the findings table names its cross-project relevance so siblings can pick up verification work without duplication.</p>
 <div class="takeaways"><strong>Takeaways — cross-project</strong>
@@ -1364,5 +1397,42 @@ document.querySelectorAll('[data-detail-title]').forEach(function(el){
   });
   sync();
 })();
-</script></body>
+</script><style id="ra-notes-pop-css">
+#ra-notes-pop{position:fixed;z-index:3000;max-width:min(560px,92vw);background:var(--panel,#fff);color:var(--ink,#17203a);border:1px solid var(--line,#d6deef);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:.85rem;display:none}
+#ra-notes-pop .t{font-weight:700;margin-bottom:4px}
+#ra-notes-pop .p{color:var(--mut,#5b6b8c);margin-top:2px}
+</style>
+<div id="ra-notes-pop" role="tooltip" aria-hidden="true"></div>
+<script>
+(function(){
+ var HREF='href';
+ var pop=document.getElementById('ra-notes-pop');
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function notesCol(table){var ths=table.querySelectorAll('thead th');for(var i=0;i<ths.length;i++){if(/notes/i.test(ths[i].textContent))return i;}return -1;}
+ function show(td){
+  var table=td.closest('table');if(!table)return;var ci=notesCol(table);if(ci<0||td.cellIndex!==ci)return;
+  var row=td.closest('tr');if(!row)return;
+  var first=row.cells[0]?row.cells[0].textContent.trim():'';
+  var html='<div class="t">'+esc(first||'Notes')+'</div><div>'+esc(td.textContent.trim()||'(empty)')+'</div>';
+  var rec=null;
+  if(window.SOURCES&&SOURCES.length){for(var i=0;i<SOURCES.length;i++){if(SOURCES[i].name&&first.indexOf(SOURCES[i].name)===0){rec=SOURCES[i];break;}}}
+  if(rec){
+   html+='<div class="p">Category: '+esc(rec.cat||'')+(rec.findings!=null?' · findings: '+esc(String(rec.findings)):'')+'</div>';
+   if(rec.pointers)html+='<div class="p">Pointers: '+esc(Array.isArray(rec.pointers)?rec.pointers.join(' · '):String(rec.pointers))+'</div>';
+   if(rec.status)html+='<div class="p">Status: '+esc(String(rec.status))+'</div>';
+   if(rec.url)html+='<div class="p"><a '+HREF+'="'+esc(rec.url)+'">'+esc(rec.url)+'</a></div>';
+  }
+  pop.innerHTML=html;pop.style.display='block';pop.setAttribute('aria-hidden','false');
+  var r=td.getBoundingClientRect();var w=pop.offsetWidth;
+  var x=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-w-8));
+  var y=r.bottom+6;if(y+pop.offsetHeight>window.innerHeight-8)y=Math.max(8,r.top-pop.offsetHeight-6);
+  pop.style.left=x+'px';pop.style.top=y+'px';
+ }
+ function hide(){pop.style.display='none';pop.setAttribute('aria-hidden','true');}
+ document.addEventListener('mouseover',function(e){var td=e.target&&e.target.closest?e.target.closest('td'):null;if(td)show(td);});
+ document.addEventListener('mouseout',function(e){var td=e.target&&e.target.closest?e.target.closest('td'):null;if(td)hide();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+})();
+</script>
+</body>
 </html>

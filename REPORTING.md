@@ -184,6 +184,11 @@ separately).
   never hand-numbered captions that drift on regeneration); standalone mirrors keep
   section-local numbering within their own file. Verify after every regeneration that sampled
   captions carry their containing section's number.
+- **Table width (wide screens).** Table width adjusts to page width: on wide viewports a
+  table stretches to fill the available content width (`width: 100%`, columns expand to
+  fill via min-width/colgroup), never leaving a narrow table floating inside a wide
+  container; horizontal scroll is the narrow-screen fallback only (when the content
+  min-width exceeds the viewport).
 - **Table scrolling.** Tables scroll **horizontally only** (contained `overflow-x` wrapper);
   never wrap a table in a max-height container with internal vertical scrolling. Freeze header
   rows with `position: sticky` tied to page/nav scroll (solid header background, correct
@@ -262,13 +267,21 @@ finishing, verify:
       `*.md` scanned — no malformed tokens (e.g. literal percent-brace pairs), per-file
       raw/endraw balance, no Liquid sequences outside raw blocks (dev container:
       `researchagent-check-liquid`, exit 1 on any breaker); literals wrapped or paraphrased.
+      Log/progress appends are themselves breakers: never write literal percent-brace or
+      double-brace sequences in PROGRESS.md/REPORTING.md entries (paraphrase or wrap in raw);
+      run the liquid scan after the FINAL append of a wave, not just mid-wave.
+- [ ] Reader-toggle states verified visually per page (Playwright): theme Light/Dark/Auto and
+      layout sidebar/tabs exercised in both directions with reload persistence; nav/menus present
+      and non-overlapping in every mode; interactive captions/panels update on click (no stale
+      "N/A" text). Source-only inspection is not sufficient.
 - [ ] Rescan completeness (updater runs): every subproject and section rechecked against its
       README task/deliverables; each section verified filled-in and up to date, or explicitly
       marked not checked/gap in PROGRESS.md.
 - [ ] Adversarial double-check (doubleagent pass): factual claims re-verified against primary
       sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
       challenged, every shipped page scanned for unescaped generator temp code (placeholder
-      tokens, %s/%d format remnants, {{ }}/{% %} template syntax outside legitimate CSS/JS,
+      tokens, %s/%d format remnants, double-brace / percent-brace template syntax outside
+      legitimate CSS/JS,
       __TOKEN__/TODO/FIXME/PLACEHOLDER markers, unconverted evidence-tag markers), presentation
       confirmed tidy/camera-ready at narrow and wide viewports,
       table cells wrapping more than 2 lines checked (widen columns where possible, otherwise
