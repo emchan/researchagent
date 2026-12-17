@@ -819,6 +819,19 @@ grep + axiom checks recorded here.
   `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
   for the new theorems only `propext`.
 
+- **Tessellation output ordering clauses (TensorLean commit `7064c62`):**
+  mechanized the Vulkan 1.3 tessellation-output-ordering clauses
+  (memory-model-tessellation-output-ordering): `TessOutputOrdered` (x/y
+  parameterized — barrier instances `cAX`/`cAY` as per-invocation arrive
+  events at the same round, X program-ordered before the AX instance, the AY
+  instance program-ordered before Y, shared execution-scope obligation) and
+  `TessOutputClause` (Output-class memory ops both sides, WG-scope /
+  TessellationControl obligations, `SpecLocationOrdered` conclusion,
+  conditional visible-to for write/read pairs) with projection theorems
+  `before`, `write_read_visibleTo`, `write_read_before`. Verified: full
+  build `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit;
+  axioms for the new theorems only `propext` (one axiom-free).
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
