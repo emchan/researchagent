@@ -729,6 +729,27 @@ grep + axiom checks recorded here.
   text mechanisation (remaining clause groups are structured/theorem-level but not
   full line-for-line spec prose/API-pipeline semantics).
 
+- **Scheduler-completeness best effort (TensorLean commit `76c2978`):** user chose
+  "try all 3 formulations and see which gets the furthest". Findings:
+  (1) *Constructive round-robin fair-schedule witness* — **attempted, failed**: the
+  Nat-mod arithmetic (`sched k = ⟨k % n, ...⟩`-style) proof did not close cleanly;
+  recorded as a comment in `Vulkan.lean`, no theorem committed (nothing false
+  shipped). (2) *Standard weak/strong fairness framework (enabled/taken)* —
+  **furthest: closed**. `WeakFairness`/`StrongFairness` predicates,
+  `strongFairness_implies_weakFairness`, and `fairInfinite_is_strongFairness_schedule`
+  (both directions vs `FairInfinite`) all compile; this is a complete standalone
+  fairness framework over enabled/taken characterizations. (3) *Infinite MC/WG trace
+  + liveness over fair schedules* — **closed**: `runMCWgInf`/`runWgMemInf` infinite
+  runners, `runMCWgInf_projects` (MC trace projects to WG trace at every length),
+  `fairInfinite_liveness_runMCWgInf` (fair schedule ⇒ each invocation is
+  eventually scheduled at any point). Verdict: (2) got furthest as a framework,
+  (3) successfully ties fairness to the infinite execution trace; together they
+  still do not cover *every* possible infinite program behavior (no constructive
+  schedule witness, no full scheduler-model completeness), so the honest limit
+  stands. Verified: full build `Build completed successfully (4029 jobs)`, exit 0;
+  no sorry/admit; axioms only `propext`/`Classical.choice`/`Quot.sound` (the two
+  fairness theorems have no axioms).
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
