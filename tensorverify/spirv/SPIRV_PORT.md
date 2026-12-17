@@ -1,0 +1,536 @@
+# Porting TensorLean's verification stack to SPIR-V: first assessment
+
+Status: engineering spike on branch `spirv-port-attempt` (checkout
+`/home/emchan/TensorLean`, based on local `main` at `d83b242`, whose parent is
+the `6d255d5` mentioned in the task context; Lean `v4.34.1`). Not a port, not a
+proof of anything about SPIR-V yet. This document records what I found in the
+existing PTX stack, how PTX concepts map to SPIR-V/Vulkan, what the trust
+boundaries are, a phased plan, and open questions. A progress section at the
+end says what actually compiled.
+
+## 1. What is in the checkout
+
+The Lean library `lean/PtxSem` has 40 files (~19.8k lines): 26 under
+`PtxSem/Semantics/` (instruction syntax, values and memory, thread/CTA/grid
+steps, float semantics, TMA, mbarrier, tcgen05, wgmma) and 14 under
+`PtxSem/Symbolic/` (symbolic terms, symbolic registers, simplification, and the
+meta-theory soundness proofs). Around it sit `Frontend/` (PTX source frontend),
+`Reconstruct/` (proof reconstruction, the DRF model, numeric reasoning),
+`Spec/` (tensor-level specification language) and `specs/` (CUDA/CuTe kernels'
+specifications). `PtxSemSemantics.lean` and `ProofCore.lean` are the umbrella
+modules.
+
+## 2. What is ISA-generic and what is PTX-specific today
+
+| Layer | Where | Verdict | Why |
+|---|---|---|---|
+| Tensor-level spec language | `lean/Spec/`, `specs/` | **ISA-generic** | `Tensor ℝ`, `requires`, `spec_math`, `spec_layout`, `spec_tol` describe the mathematical result and data layout of a kernel. CUDA/CuTe naming is surface syntax. Reusable unchanged for a SPIR-V target. |
+| Float formats and exact-value numerics | `lean/Spec/Numerics/`, `PtxSem/Semantics/Float.lean`, `FloatBits.lean`, `Reconstruct/Numerics/` | **Mostly ISA-generic** | `FloatFormat` (IEEE exponent/mantissa fields, rounding), exact values in a linearly ordered field, round-off bounds and perturbation reasoning. The PTX `FTy` enum (`f16`, `bf16`, `f32x2`, …) and `Val 𝕜` wrapper are PTX-specific packaging. |
+| Values, cells, memory interface | `PtxSem/Semantics/Memory.lean`, `MemoryCells.lean` | **Mixed** | `Val 𝕜 = int | num | pair` and the element-granular `MemRead`/`rd`/`wr` abstraction are ISA-neutral; `Space` (`.global .shared .param .generic`), mbarriers and tensor maps are PTX concepts. |
+| Instruction AST | `PtxSem/Semantics/Syntax.lean` (586 lines) | **PTX-specific** | `Instr` is the PTX ISA: `ld/st` with state spaces, `setp`, `fma`, `wgmma`, `tcgen05.*`, `mbarrier.*`, `cp.async.bulk`, `vote/shfl/redux`, `bar`, clusters. The *shape* (typed registers, `Operand τ`, `Address τ`, guards, program = array) is portable. |
+| Per-thread step | `ThreadState.lean`, `ThreadStep.lean` (1090 lines) | **PTX-specific** | `exec : Instr → Thread → CTAShared → Outcome` with `Outcome = next | block | wrong`; one case per PTX instruction. The monad/outcome style is portable. |
+| CTA / warp / grid steps | `CTAState.lean`, `WarpStep.lean`, `CTAStep.lean`, `GridStep.lean` | **PTX-specific** | Interleaving semantics for PTX threads, warp collectives, mbarrier rounds, TMA async agents, cluster barriers, grid-level launch/cancel. The thread/CTA/grid decomposition maps to SPIR-V's invocation/workgroup/dispatch only approximately. |
+| Structured control flow | `PtxSem/Semantics/Structured/` | **Mixed** | `Stmt = skip | instr | seq | ite | doWhile` is generic; `instr` carries a PTX `GInstr`, and `bra`/`ret` handling is PTX's. |
+| PTX frontend | `lean/Frontend/` | **PTX-specific** | Lexer/parser/translate PTX text into `Instr`. A SPIR-V port needs a SPIR-V binary decoder instead. |
+| Symbolic term language | `PtxSem/Symbolic/SymTerm.lean` (2278 lines) | **Architecture generic, signature PTX-specific** | `SymTerm` over variables and `Fn1/Fn2/Fn3` is a good reusable design, but the function symbols *are* PTX operations (`iun`, `cvt`, `fun1`, `wgmma`, …), and `Var` includes PTX concepts (`sreg`, `warpValue`, `tmapBytes`, `initShared`, `globalLoad`). |
+| Symbolic execution | `SymRegs.lean`, `Simplify/` | **PTX-specific** | `SymRegs.step` is a case per PTX instruction; the simplification engine is mostly arithmetic over terms (reusable). |
+| Soundness meta-theory | `Symbolic/MetaTheory/` (~9k lines) | **PTX-specific proofs** | `StepSound`, `StepSoundVal`, `GridSoundVal` (`sgrid_finished_finalMem_sound`), `LoopSound` prove the symbolic engine against the PTX `exec` semantics. They must be redone for any new ISA semantics. |
+| Proof reconstruction / memory model | `Reconstruct/` | **Mixed** | `Numerics/` is generic float reasoning; `DlfDrf/` is the PTX weak-memory DRF-SC development; `Rules`, `CertRules`, `Denote`, `StmtCert` are tied to PTX instructions and the symbolic terms. |
+
+Bottom line: TensorLean's *pipeline architecture* (PTX → structured program →
+symbolic terms → happens-before graph → DRF/termination → sequential
+functional correctness vs. a tensor spec → float round-off bounds) and its
+*top and bottom* layers (spec language, float numerics) are ISA-generic. The
+middle of the stack (instruction AST, thread/CTA/grid semantics, symbolic
+instruction signature, memory-model reconstruction) is PTX throughout. A
+SPIR-V port is a re-instantiation of the pipeline, not a patch of the PTX
+files.
+
+## 3. PTX → SPIR-V concept mapping
+
+| Concept | PTX (TensorLean model) | SPIR-V / Vulkan |
+|---|---|---|
+| Execution hierarchy | thread → warp (32) → CTA → cluster → grid (`Launch`, `CTAConfig`, `GridConfig`) | invocation → subgroup → workgroup → (no cluster in core) → workgroups of a dispatch. Entry point `OpEntryPoint GLCompute`, sizes via `OpExecutionMode LocalSize` / `WorkgroupSize`; builtins `WorkgroupId`, `LocalInvocationId`, `GlobalInvocationId`, `NumWorkgroups`, `SubgroupLocalInvocationId`, `SubgroupId`. AMD subgroups are wave32 or wave64, not always 32. |
+| Registers | typed `Reg τ` (`pred`, `b8…b128`) | SSA ids of `OpTypeInt/Bool/Float/Pointer` results; no predicate register class (booleans are values), no register-width notion beyond the type |
+| Memory spaces | `.global .shared .param .generic` (+ const/local in PTX proper) | storage classes: `StorageBuffer`/`Uniform` (global), `Workgroup` (shared), `Private`/`Function` (thread-local), `PushConstant`, `UniformConstant`, `Input`/`Output`; `PhysicalStorageBuffer` (buffer device address) for raw pointers |
+| Addressing | 64-bit global/param/generic, 32-bit shared; generic addresses placed by `Launch.spaceAt` | logical pointers (`OpTypePointer`) per storage class; conversion with `OpConvertPtrToU`, `OpConvertUToPtr`, `OpPtrAccessChain`; no generic space unless `PhysicalStorageBuffer` |
+| Memory model | PTX weak model: `.weak/.relaxed/.acquire/.release/.volatile/.sc`, scopes `.cta .cluster .gpu .sys`, proxy fences (`fence.proxy.async`), mbarrier; the DRF development in `Reconstruct/DlfDrf` | SPIR-V has a default (pre-Vulkan, GLSL-like) memory model and the optional **Vulkan memory model** (`VK_KHR_vulkan_memory_model`): scopes `Invocation/Subgroup/Workgroup/Device/CrossDevice/QueueFamily`, semantics bits `Acquire/Release/AcquireRelease/SequentiallyConsistent`, availability/visibility (`MakeAvailable`/`MakeVisible`), plus storage-class bits (`UniformMemory`, `WorkgroupMemory`, `CrossWorkgroupMemory`, `SubgroupMemory`, …). This is the closest analogue to PTX's axiomatic model. |
+| Barriers | `bar.sync/arrive`, `barrier.cluster.arrive/wait`, `membar`, `fence.proxy.async` | `OpControlBarrier` (execution scope, memory scope, memory semantics), `OpMemoryBarrier` (memory scope, semantics), `OpBarrier` (= workgroup-scope acquire-release on workgroup memory). Subgroup barriers are `OpControlBarrier` with `Subgroup` scope. |
+| Warp/subgroup collective | `vote.sync`, `ballot`, `shfl.sync`, `redux.sync`, `match` | `OpGroupNonUniformAll/Any/Ballot/Shuffle/ShuffleUp/ShuffleDown/ShuffleXor/Reduce*/Elect`, `OpSubgroupBallotKHR` (legacy) |
+| Atom/red | `atom/red` with `.sem/.scope`, integer or `add` float, vector forms | `OpAtomicLoad/Store/Exchange/CompareExchange/IAdd/ISub/SMin/SMax/UMin/UMax/And/Or/Xor`, `OpAtomicFAddEXT`; each takes a scope id and a semantics id. Split-phase via `OpAtomicFlag*` |
+| mbarrier | `mbarrier.init/arrive/expect_tx/try_wait/inval` (`MBar`) | no direct equivalent; Vulkan synchronisation is barriers, semaphores and fences. Closest patterns: `OpControlBarrier` + `OpAtomic*` flags |
+| Async copies / TMA | `cp.async.*`, `cp.async.bulk*`, tensor maps (`TensorMap`) | no core TMA equivalent; `SPV_KHR_*` async-copy extensions and cooperative-matrix load/store are the nearest pieces |
+| Matrix / cooperative ops | `mma.sync`, `wgmma`, `tcgen05.mma/ld/st/cp`, `ldmatrix/stmatrix` | `OpTypeCooperativeMatrixKHR` + `OpCooperativeMatrixLoad/Store/MulAddKHR` (`SPV_KHR_cooperative_matrix`), `SPV_NV_cooperative_matrix2`, `SPV_NV_tensor_addressing`; on AMD RDNA3 these lower to WMMA. WGMMA's warpgroup asynchrony and tcgen05 tensor memory have no core SPIR-V analogue. |
+| Tensor memory | tcgen05 tensor memory (`Launch.tmemBase`) | none |
+| Special registers | `%tid/%ctaid/%nctaid/%laneid/%gridid/...` (`SReg`) | builtin variables (`gl_*`, decorated `BuiltIn`), plus `WorkgroupSize` |
+| Kernel parameters | `.param` space, tensor maps | `Uniform`/`StorageBuffer` descriptors, `PushConstant` block, and **specialization constants** (`OpSpecConstant`, `OpSpecConstantOp`, `OpDecorate SpecId`), which are shape/parameter values fixed at pipeline creation rather than dispatch |
+| Launch | `Launch` (ctaid, nctaid, ntid, cluster, tmaps, param block) | dispatch dimensions + `LocalSize` + descriptor sets; no cluster equivalent in the core model |
+
+The important asymmetries: SPIR-V is SSA, so the register file is replaced by
+an id → value map; the Vulkan memory model needs availability/visibility
+reasoning that PTX expresses with proxies and mbarriers; and SPIR-V has no
+mbarrier/TMA/tensor-memory concepts, so kernels that rely on them do not port
+without extensions or a different decomposition.
+
+## 4. Trust boundaries
+
+On the PTX side the chain is: CUDA/Triton source → PTX → `ptxas` → SASS →
+hardware. TensorLean reasons about the PTX *operational semantics model*
+(`PtxSem/Semantics/`) and, at the bottom, about exact float values; the
+model-to-ISA and compiler/hardware steps are explicit trust assumptions.
+
+For a SPIR-V target the chain is:
+
+```
+kernel source (Triton / GLSL / MLIR / HIP …)
+        │  producer: trusted unless validated
+        ▼
+SPIR-V module ── spirv-val ──► validated structure, not semantics
+        │
+        │  ← what a SPIR-V port of TensorLean would model (spec semantics)
+        ▼
+Vulkan driver compiler (Mesa RADV/ACO, or AMDVLK/LLPC)
+        │  trusted unless translation-validated
+        ▼
+AMD GPU ISA: gfx1103 / gfx1151 (RDNA3-family; gfx1151 is RDNA3.5)
+        │  hardware memory model + instruction semantics: trusted
+        ▼
+silicon
+```
+
+So a SPIR-V-level proof is *relative to* (i) the SPIR-V specification version
+and enabled extensions, (ii) the Vulkan memory model if the module uses it,
+(iii) the driver compiler's lowering, (iv) AMD's implementation of the ISA and
+memory model. TensorLean's PTX work has the same shape of boundary at
+`ptxas`/SASS/hardware; the SPIR-V side additionally has to pin down which
+memory model (default vs. Vulkan) and which driver version.
+
+## 5. Phased plan
+
+**Phase 0 (this spike, started): SPIR-V syntax and single-invocation core.**
+A SPIR-V instruction/type AST for a scalar compute subset, a `Config` with id →
+type/value tables and storage-class memory, `exec`/`step`/`run` in the style of
+`ThreadStep`, and first theorems (determinism, modular-add correctness,
+store/load, a concrete computed program). *Delivered here: see the progress
+section; barriers and float arithmetic are stubs.*
+
+**Phase 1 (first milestone after the spike): workgroup-level semantics.**
+Extend the configuration to `n` invocations sharing `Workgroup` memory and add
+`OpControlBarrier`/`OpMemoryBarrier` with execution scope `Workgroup` and
+memory semantics `AcquireRelease | WorkgroupMemory`, including blocking until
+all invocations arrive and a barrier-round notion in the style of
+`CTAConfig.barDone`/`releaseBar`. Prove progress (every arriving round
+completes) and memory-visibility lemmas (a workgroup write before a barrier is
+visible to a load after it). This is the smallest layer where SPIR-V's memory
+model has observable content. *Delivered in `lean/PtxSem/Spirv/Workgroup.lean`
+after the spike: see §7.*
+
+**Phase 2: Vulkan-memory-model subset and DRF.**
+Formalize the subset of `VK_KHR_vulkan_memory_model` used by compute kernels
+(scope/semantics on atomics and barriers, availability/visibility), build the
+happens-before graph over it, and re-prove the DRF-SC reduction analogue of
+`Reconstruct/DlfDrf` for that subset. Decide explicitly between the default
+SPIR-V model and the Vulkan model. *Partially delivered in
+`lean/PtxSem/Spirv/Vulkan.lean` (scope/semantics enforcement, event log,
+happens-before, first DRF separation lemma): see §7.*
+
+**Phase 3: symbolic engine for SPIR-V and step soundness.**
+Give `SymTerm` a SPIR-V instruction signature (`Fn*` constructors for the
+subset), port `SymRegs.step` and the `StepSound`/`StepSoundVal` style proof
+against the Phase 1/2 semantics, then re-use the ISA-generic parts of the
+pipeline (spec language, float numerics, SMT bridge) for functional
+correctness. *Started in `lean/PtxSem/Spirv/Symbolic.lean` (SymExpr / SymRegs /
+SMem / Match, step soundness for `OpIAdd`/`OpISub`/`OpIMul`, `OpLoad`/`OpStore`
+and `OpFAdd`, first merge lemma): see §7.*
+
+**Later phases:** cooperative-matrix extension subset (Phase 3's model must
+include `OpCooperativeMatrix*` before any tensor-core kernel can be verified);
+translation validation or an explicit trust statement for RADV/ACO's SPIR-V →
+RDNA lowering; integration with the existing `Spec` library.
+
+**First three concrete milestones** (the ones above, in order): (1) workgroup
+semantics with barriers and progress/visibility lemmas; (2) Vulkan memory model
+subset + happens-before + DRF reduction; (3) symbolic execution + step
+soundness for the scalar subset.
+
+## 6. Open questions
+
+1. **Which SPIR-V environment?** SPIR-V version, Vulkan version, and whether
+   kernels use `VK_KHR_vulkan_memory_model`. The default SPIR-V memory model and
+   the Vulkan one are different formal objects.
+2. **Which producer?** Triton's SPIR-V backend, glslang from GLSL, MLIR's SPIR-V
+   dialect, or HIP/ROCm paths produce very different subsets. The subset to
+   model should be chosen from actual produced modules, not from the spec.
+3. **Subgroup size.** AMD waves are 32 or 64 depending on the kernel/mode;
+   NVIDIA's warp is 32. Any proof about warp collectives must state the wave
+   size, and kernels that assume 32 do not port unchanged.
+4. **Cooperative matrix extension.** `SPV_KHR_cooperative_matrix` vs.
+   `SPV_NV_cooperative_matrix2` vs. vendor extensions; what RADV exposes on
+   gfx1103/gfx1151; how `OpCooperativeMatrixLoadKHR` maps to WMMA fragments.
+5. **Pointer model.** Descriptor-set based pointers (`StorageBuffer` +
+   `OpAccessChain`) vs. buffer device address (`PhysicalStorageBuffer`). The
+   latter is closer to PTX's 64-bit global addresses but needs an extension and
+   alignment rules.
+6. **Float semantics.** SPIR-V allows relaxed precision and `FastMath`
+   decorations. TensorLean's float reasoning is exact-value based; the port
+   needs a policy (exact by default, decorations as explicit assumptions).
+7. **Async copies / mbarrier / TMA.** SPIR-V/Vulkan has no direct analogue.
+   Do we restrict to kernels that only use barriers, or model Vulkan's
+   semaphore/extension machinery?
+8. **Reuse boundary.** Which of `Spec`, `Reconstruct/Numerics` and the SMT
+   bridge can be reused unchanged, and which symbolic/meta-theory files must be
+   forked per ISA? My reading: `Spec` and the numerics are reusable; the
+   symbolic engine needs a new signature and the soundness proofs a new
+   development.
+9. **Driver trust.** Is the RADV/ACO lowering to be trusted (assumption) or
+   translation-validated? The latter is a project of its own.
+10. **Bitwise instructions.** A symbolic `OpIAnd` needs an `Int`-level bitwise-and
+    with modular lemmas; the imported Mathlib modules provide only `Nat` bitwise
+    operations (`Int.land` is not available here), so the concrete `intBin` uses
+    `Nat`-land on residues while a symbolic counterpart would need that lemma first.
+11. **Path-sensitive default engine.** `SymState.step` is a function, so it cannot
+    branch on addresses. `SymState.loadStep` now provides the path-sensitive default load
+    step (with a zero-initial-memory fallback outcome when no write targets the address,
+    `SMem.loadPaths_nil_iff`) and `loadStep_sound` proves it; the remaining question is
+    whether to replace the `SMem.Stable`-based `step` load entirely or keep both.
+
+## 7. Progress and findings (this spike)
+
+**Build result.** `LAKE_JOBS=2 lake -d lean build` in the TensorLean Lean
+container: `Build completed successfully (4023 jobs).` with exit status 0
+(the 3 new jobs are the 3 new modules; the checkout was at 4020 jobs before).
+No `sorry` or `admit` appears in the new files; `#print axioms` on every new
+theorem reports only `propext` (no `sorryAx`).
+
+**Files created** (all uncommitted work of this spike):
+
+- `SPIRV_PORT.md` (this document)
+- `lean/PtxSem/Spirv/Syntax.lean`:
+  `Id`, `StorageClass`, `Scope`, `MemorySemantics` bits, `SpvTy`, `IOp`,
+  `FOp`, `AtomOp`, and `Op` with type declarations, `OpConstant`,
+  `OpVariable`, `OpLoad`, `OpStore`, integer/float binary ops, `OpBarrier`,
+  `OpControlBarrier`, `OpMemoryBarrier`, atomics and `OpReturn`.
+- `lean/PtxSem/Spirv/Semantics.lean`: `Val`, storage-class memory, `Config`
+  (id → type and id → value tables, memory, status), `Outcome`
+  (`next | wrong | block`), `exec`, `step`, `run`, `runTo`.
+- `lean/PtxSem/Spirv/Theory.lean`: the proved lemmas below.
+
+**Proved** (small, honest characterization):
+
+- `step_deterministic`: two one-step successors of the same configuration are
+  equal. Because `step` is a *function*, this is inherited from the definition;
+  the theorem records it but its content is in the deterministic case analysis
+  of `exec`, not in the proof.
+- `run_deterministic`: `n` steps from one state end in one state (induction on
+  the fuel).
+- `exec_ibin_add`: `OpIAdd` on two `w`-bit integers writes the modular sum.
+- `add_emod_two_pow`: the modular sum does not depend on the operands'
+  representatives (`Int.add_emod`).
+- `exec_store`, `exec_load`, `exec_store_load`: a store, a load, and the
+  two-instruction store-then-load readback.
+- `prog_computes`: a concrete four-instruction module
+  (`OpTypeInt`, two `OpConstant`s, `OpIAdd`) computes `7 + 9 = 16` into id 3,
+  by `decide` (kernel evaluation, no `native_decide`).
+
+These do not prove anything about SPIR-V as a specification: they are lemmas
+about the skeleton's own definitions.
+
+**Stubbed or not modelled** (all visible in the code):
+
+- float arithmetic: `OpFAdd`/`OpFSub`/`OpFMul`/`OpFDiv` are IEEE-754 operations
+  (decode, exact arithmetic, round to nearest even, encode) for the widths
+  16/32/64, reusing the shared numeric core; signed zeros and NaN payloads are
+  not modelled (the exact-value model has one zero, so division by zero takes
+  the positive-zero convention, and NaN results are the canonical quiet NaN);
+- `OpBarrier`, `OpControlBarrier`, `OpMemoryBarrier`: a single invocation has
+  nothing to wait for, so they are steps that change nothing; scopes and
+  memory-semantics operands are carried by the AST but not enforced (the
+  workgroup-level model in `Workgroup.lean` adds blocking rounds and workgroup
+  scope checking; the Vulkan memory model and subgroup scopes are still not
+  modelled);
+- atomic scope/semantics: every atomic is one sequential step (the memory
+  model is not modelled); only the value effect is;
+- `OpVariable`: allocation is address = result id in its storage class (no
+  aliasing, no layout, no alignment checks);
+- type declarations are executed as instructions (fine for straight-line
+  modules, not for SPIR-V's module-global declarations);
+- no control flow (`OpBranch`, selection/loop), no vectors, no
+  `OpCooperativeMatrix*`, no entry points or builtins, no multiple
+  invocations/workgroups, no specialization constants.
+
+**Checked vs. assumed.**
+
+- Checked: the Lean code compiles in the pinned toolchain as part of the
+  `PtxSem` library; the theorems have no `sorryAx`; the SPIR-V memory-semantics
+  and scope constants used in `Syntax.lean` (Acquire 0x2, Release 0x4,
+  AcquireRelease 0x8, SequentiallyConsistent 0x10, UniformMemory 0x40,
+  SubgroupMemory 0x80, WorkgroupMemory 0x100, CrossWorkgroupMemory 0x200,
+  MakeAvailable 0x2000, MakeVisible 0x4000, Volatile 0x8000; Scope 0–5) were
+  matched against the SPIR-V unified specification HTML fetched from
+  `registry.khronos.org/SPIR-V`.
+- Assumed, not checked: the intended meaning of each instruction (e.g. that
+  `OpBarrier` is equivalent to `OpControlBarrier Workgroup Workgroup
+  AcquireRelease|WorkgroupMemory`) is taken from the specification but is not
+  modelled here; the Vulkan memory model is not formalized; nothing is proved
+  about AMD RDNA3/RDNA3.5 hardware or the RADV/ACO lowering; the PTX→SPIR-V
+  mapping in §3 is an assessment from reading the code and my knowledge of
+  both ISAs, not a verified translation.
+
+**Phase 1 delivered** (`lean/PtxSem/Spirv/Workgroup.lean`). Workgroup-level
+semantics: `WgConfig n` holds `n` invocations (`Inv`: program counter, id
+tables, status), one shared `Mem`, a `wait : Fin n → Option Nat` table, a round
+counter and an arrival counter. `wstep m i w` runs invocation `i`: barrier
+instructions are intercepted (an arrival is registered; the last arrival
+releases the round, clears the wait table, advances every waiter's program
+counter past its barrier and starts round `r+1`); every other instruction is
+the single-invocation `step` with memory read from and written back to the
+shared `Mem`. `wrun m schedule` runs an explicit schedule of invocation
+indices. `OpBarrier` is a workgroup barrier; `OpControlBarrier` blocks only
+when its execution-scope operand resolves to `Workgroup`.
+
+Proved in that file:
+
+- `release_round`/`release_arrived`/`release_wait`/`release_mem`,
+  `release_pc_of_wait`/`release_pc_of_not_wait`: the release's round, counter,
+  wait table, memory and per-invocation program counters;
+- `arrive_not_last`/`arrive_last`: an arrival either records the wait or
+  releases the round;
+- `wstep_barrier_release`: the last arrival determines the successor state
+  (round `r+1`, empty wait table, unchanged memory, every waiting invocation
+  advanced past its barrier);
+- `arrive_mem`, `wstep_barrier_mem`, `barrier_write_visible`: barrier steps do
+  not change memory, so a workgroup write before a barrier is visible to a
+  load after it;
+- `example_store_barrier_load`: two invocations on `store; barrier; load` with
+  schedule `0,0,1,1` end with invocation 1 loading `42` into id 6, by kernel
+  evaluation (`decide`).
+
+Build after adding the module: `LAKE_JOBS=2 lake -d lean build` →
+`Build completed successfully (4024 jobs).` Axiom check on the new theorems:
+`propext` for all, plus `Quot.sound` on the barrier lemmas; no `sorryAx`.
+
+**Phase 2 delivered (in part)** (`lean/PtxSem/Spirv/Vulkan.lean`). A Vulkan-memory-model
+subset on top of the workgroup semantics:
+
+- *Scope/semantics enforcement.* `barrierOrdersWorkgroup` requires execution scope
+  `Workgroup`, a memory scope at least workgroup-wide, and acquire+release semantics over
+  workgroup memory (`MemorySemantics.hasAcquire`/`hasRelease` cover the `AcquireRelease`
+  and `SequentiallyConsistent` bits, not just the separate `Acquire`/`Release` bits);
+  `OpBarrier` orders by definition. Only ordering releases contribute to happens-before.
+  Atomics carry their resolved scope and memory-semantics operands in the event log, and
+  `AtomicOrders` classifies when an atomic orders at workgroup level (proved:
+  `atomic_invocation_scope_not_orders`).
+- *Instrumented execution.* `VConfig = WgConfig + event log`; `stepEvents` logs
+  read/write/atomic accesses and barrier `arrive`/`release` events (release events only
+  when a round completes, each flagged with whether that waiting invocation's barrier
+  orders workgroup memory); `vstep` wraps `wstep` and `vstep_wg` proves the
+  instrumentation never changes the underlying workgroup state.
+- *Happens-before.* `Ev.before` (position based), `ProgramOrder` (same invocation),
+  `BarrierBeforeAt log r` (before an arrival at round `r` to after an ordering release of
+  round `r`), `BarrierBefore`, and `hb` as the reflexive-transitive closure of their
+  union; lemmas `hb_refl`, `hb_trans`, `hb_of_programOrder`, `hb_of_barrier`,
+  `hb_of_arrive_release`.
+- *First DRF-style lemma.* `Conflict` (different invocations, same location, at least one
+  write), `Race`, `RaceFree`, and `raceFree_of_barrier_separated`: if every conflicting
+  pair is barrier-separated in one direction or the other, there is no race. On the
+  concrete `store; barrier; load` log, `example_barrier_before` is checked by `decide`
+  and `example_hb` concludes that the store happens-before the load.
+
+Build after adding the module: `LAKE_JOBS=2 lake -d lean build` →
+`Build completed successfully (4025 jobs).` Axioms: `propext` on all new theorems
+(plus `Quot.sound` on the `decide`-checked examples); no `sorryAx`.
+
+Atomic coherence subset: `AtomicCoherent` states location order for atomics (they are
+totally ordered per location in the log) and that happens-before is consistent with log
+order at a location; consequences proved: `atomic_before_of_coherent`,
+`before_of_hb_of_coherent`, `Ev.before_asymm` (log order is antisymmetric on a
+duplicate-free log) and `coherent_atomic_hb_antisymm` (no happens-before cycle between
+distinct atomics at one location). `Conflict` now excludes atomic-atomic pairs (they are
+not data races), so `raceFree_of_separated` is re-checked in the refined model.
+`rf_not_hb_back` is the reads-from coherence consequence: a read cannot happen-before the
+write it reads from. `hb_antisymm_sameLoc` extends antisymmetry from atomics to any two
+distinct accesses at one location. `Ev.before_total` proves log order is total on
+distinct events of a duplicate-free log (the modification order a memory model assumes).
+`SameLoc.trans`, `ww_coherence` (hb-ordered distinct writes at one location follow mo),
+`rf_mo` (a write that hb-follows the source of a read cannot intervene before that read),
+`rw_coherence` (a write hb-after a read is mo-after the read's source),
+`fr_coherence_hb` (a write hb-before a read is mo-before the read's source) and
+`rr_coherence` (two hb-ordered reads from different writes see sources in mo order),
+and `no_hb_write_between_rf` (no write may be hb-between a read's source and that read)
+give the basic write-write/read-write/from-read/read-read coherence consequences (under a
+duplicate-free log where noted).
+
+Not modelled in this Phase 2 subset (honest limits): the remaining Vulkan axioms (the full
+modification-order/reads-from/happens-before interaction); reads-from values are tracked
+for integer accesses (`Ev.val`; an atomic records the pre-operation value it reads) and
+`SyncWith` still approximates synchronizes-with by schedule order; caches (memory is a single function, so every
+execution of the model is already sequentially consistent); fairness; the memory model's
+location/conflict formalism beyond the simple address-based one above.
+
+**Phase 3 started** (`lean/PtxSem/Spirv/Symbolic.lean`). `SymExpr`
+(const/var/add/sub/mul/ite/fadd), `SymVal` (integer of a width + expression, or pointer with a
+concrete address), `SymRegs`, symbolic memory `SMem`, and `Match σ s sm c` (a concrete
+configuration realizes the symbolic registers and memory under valuation σ).
+Symbolic addresses and pointer-valued memory: `SymVal.ptr` carries a symbolic address,
+`SymVal.concrete`/`MatchVal` give the concrete value of every symbolic value (integer,
+pointer, float), and memory is a newest-first write list with a concrete interpretation
+(`SMem.concrete`, `MatchMem` as memory equality). `SMem.load_concrete` reads the newest
+write at an address under the `SMem.Stable` side condition (addresses nonnegative and
+syntactically distinct when concretely distinct); `symLoad_sound`/`symLoad_ptr_sound` and
+the general `symStore_sound` (any stored value) prove load/store soundness.
+Path-sensitive memory: `SMem.loadPaths` returns each possible value with the path
+condition under which it is read (`e' = ae` / `e' ≠ ae` per newer write), and
+`SMem.loadPaths_concrete` proves every outcome is the concrete value when its path holds
+(nonnegativity of addresses stays an assumption). This is the alternative to the
+`SMem.Stable` no-alias condition. Threaded through the state: `SymState.loadPaths`
+produces one state/memory outcome per path (`path := pc ++ st.path`), and
+`symLoadPaths_step_sound` proves each outcome sound: if its path condition holds, the
+loaded register matches the concrete `OpLoad` result. `SymState.loadStep` is the
+path-sensitive default load step: the `loadPaths` outcomes, or - when no write targets the
+read's storage class - one outcome binding the result to zero, the model's value for
+initial memory; `loadStep_sound` proves every outcome sound if its path holds, given that
+the address is nonnegative and initial memory there is zero.
+The two load models are related: `SMem.load_mem_loadPaths` proves that under
+`SMem.Stable` every syntactic load result is a path-sensitive outcome whose path
+condition holds, so the `SMem.Stable`-based theorem is a branch of the path-sensitive
+one. The general step engine gets a
+path-sensitive variant: `SymState.stepPaths` (a load yields the `loadPaths` outcomes,
+every other instruction the ordinary step), with `stepPaths_load_sound` and
+`stepPaths_not_load`, and `SMem.loadPaths_nil_iff` (an empty outcome list means no write targets the read storage class); for non-load instructions `stepPaths_sound_of_step` reduces
+soundness to the ordinary step lemmas (`stepPaths_ibin_sound`, `stepPaths_store_sound`,
+`stepPaths_fadd_sound`, `stepPaths_fdiv_sound`, `stepPaths_select_sound`,
+`stepPaths_neg_sound`, `stepPaths_copy_sound`). Step
+soundness proved so far: `symIBin_sound` (`OpIAdd`/`OpISub`/`OpIMul`),
+`symLoad_sound` and `symStore_sound`, the first merge lemma
+(`SymVal.merge_int_sound`, via `ite_eval_correct`: both branches agreeing with the same
+concrete value make the merged `ite` sound), and `merge_matchRegs_sound`: the merged
+register file `SymRegs.merge` matches the same concrete configuration as both branches.
+Float step soundness: `MatchFloat` (a component of `MatchRegs`), `SymRegs.symFAdd` and
+`symFAdd_sound` (`OpFAdd`, now concluding the full `Match`), `SymRegs.symFDiv` and
+`symFDiv_sound` (`OpFDiv`), resting on
+`floatBin_emod_x`/`floatBin_emod_y` (the result depends on operands only through their
+residues) and `floatBin_range` (a result is already a `w`-bit pattern).
+Simplification: `SymExpr.simplify` (bottom-up constant folding through
+`foldAdd`/`foldSub`/`foldMul`) and `SymExpr.eval_simplify` (it preserves `eval`).
+Path conditions: `SymCond` (`nz`/`eq`), `PathCond`, `Holds`, `SymState` (registers +
+path), `SymState.branch`, `MatchWith`, `holds_branch_true`/`holds_branch_false`, and
+`merge_branches_sound`: merging the two branches of a conditional is sound under the
+parent path (`merge_state_sound`).
+Steps on the path-carrying state: `SymState.step` (a load takes the first
+path-sensitive outcome of `loadPaths`, extending the path; every other instruction
+the deterministic effect), `step_path` (a non-load instruction leaves the path
+unchanged), and `MatchWith` soundness for the modelled instructions
+(`step_ibin_sound`, `step_load_sound` (path-based, requiring the outcome path to
+hold), `step_store_sound`; `step_fadd_sound` preserves `MatchWith` and the separate
+`MatchFloat` predicate, via `MatchRegs.setFloat`/`MatchFloat.setFloat`).
+Select (branching): `OpSelect` in the syntax and `exec`, `SymExpr.emod` (the
+width-truncated condition), `SymRegs.symSelect` and `symSelect_sound` (the merged `ite`
+follows the branch the concrete execution takes, via `MatchRegs.upd`);
+`holds_select_true`/`holds_select_false` identify the two outcomes with the `nz`/`eq` path
+conditions used by `SymState.branch` and `merge_branches_sound`; `stepRegs` runs it
+(`step_select_sound`, `stepPre_select_sound`, `stepSimp_select_sound`).
+Negation: `OpSNegate` in the syntax and `exec`, `SymRegs.symNeg` and `symNeg_sound`, with
+`step_neg_sound`/`stepPre_neg_sound`/`stepSimp_neg_sound` in the step engine.
+Copy: `OpCopyObject` in the syntax and `exec`, `SymRegs.symCopy` and `symCopy_sound`, with
+`step_copy_sound`/`stepPre_copy_sound`/`stepSimp_copy_sound`.
+Unsigned conversion: `OpUConvert` in the syntax and `exec`, `SymRegs.symUConvert` and
+`symUConvert_sound` (the operand's expression reduced modulo its own width, matching the
+concrete truncation), with the step, pre-simplified, post-simplified and path-sensitive
+wrappers.
+Shift: `OpShiftLeftLogical` in the syntax and `exec`, `SymRegs.symShl` and `symShl_sound`
+(the exponent is reduced modulo its operand width so its `toNat` is the concrete shift
+amount; `pow_two_emod` and `mul_pow_two_emod` are the modular lemmas), with the four
+wrapper levels.
+Bridge to the existing metatheory: `lean/PtxSem/Spirv/Bridge.lean` defines
+`SymExpr.Supported` and a partial translation `SymExpr.toTerm` into
+`PtxSem.Symbolic.SymTerm` (constants width-reduced, variables as `Var.param`,
+add/sub/mul as PTX `ibin`, everything else `unknown`), and **`SymExpr.toTerm_eval`**:
+for supported expressions, `SymTerm.eval` agrees with `SymExpr.eval` modulo the
+integer width (unsigned type, environment mapping each parameter to its
+variable's value; helper `fn2_eval_ibin_unsigned`). This needed `@[expose]` on
+`Fn2.eval` and `SymTerm.eval` (module visibility only, no semantic change).
+Register-level bridge: `SymVal.toTerm` (integer values only), `MatchTerms` (the term
+file realizes the SPIR-V file) and `symIBin_matchTerms` (the correspondence is preserved
+by a symbolic integer-binary step); the PTX side is modelled as a function `Id → SymTerm`,
+an abstraction of the real `SymRegs` hash map. The same correspondence is restated
+against the real `PtxSem.Symbolic.SymRegs`: `MatchTermsMap` and `symIBin_matchTermsMap`,
+using `@[expose]`d `SymRegs.get`/`SymRegs.set` (module visibility only) and the local
+`get_set`/`get_set_ne` lemmas; `stepRegs_ibin_matchTerms`/`step_ibin_matchTerms` (and the
+`*Map` forms) lift it to the actual path-carrying `SymState.step`/`stepRegs` engine. `symCopy_matchTerms`/`step_copy_matchTerms` (and `*Map` forms) preserve the correspondence for `OpCopyObject`.
+`symRegs_get_set`/`symRegs_get_set_ne` lemmas.
+Simplified steps: `SymState.simplify` folds register expressions,
+`MatchRegs.simplify`/`simplify_matchWith_sound` prove it preserves matching,
+`SymState.stepSimp` simplifies the result of each step (`stepSimp_*` for the covered
+instructions) and `SymState.stepPre` simplifies the operands first
+(`stepPre_ibin_sound`, `stepPre_load_sound`, `stepPre_store_sound`,
+`stepPre_fadd_sound`, `stepPre_fdiv_sound`).
+Reads-from: `ReadsFrom` (an earlier write to the location read by a load, with the
+read observing the write's value - events carry `Ev.val` - and no write in between:
+reads-from consistent with the modification order, `ReadsFrom.no_write_between`) is
+part of happens-before (`hb_of_readsFrom`), and `raceFree_of_separated` extends the
+DRF lemma to barrier, synchronizes-with and reads-from separation.
+Build: `LAKE_JOBS=2 lake -d lean build` → `Build completed successfully (4026 jobs).`
+Axioms: `propext` (plus `Quot.sound` on the `decide` examples); no `sorryAx`.
+
+**Status update (continuation, verified).** Full build: `LAKE_JOBS=2 lake -d lean build`
+(container `localhost/tensorlean-lean:4.34.1`) -> `Build completed successfully (4027 jobs)`,
+exit 0. `grep -R "sorry\|admit" lean/PtxSem/Spirv/` -> none. Sampled `#print axioms` for new
+theorems show only `propext` / `Classical.choice` / `Quot.sound` (no `sorryAx`).
+
+Additional proved work in this continuation (not a claim that the mock-up is finished):
+- Symbolic bitwise ibin: `SymExpr.band/bor/bxor` (Nat.land/lor/xor on width-modular reps),
+  `SymExpr.ofIBin` mapping, and proved step/stepSimp/stepPre/stepPaths soundness for
+  and/or/xor (`symIBin_bitwise_sound`, ...).
+- Bridge extensions: `IOp.toIBin`/`SymExpr.toTerm` for and/or/xor; `SymExpr.Supported`/
+  `toTerm_eval` extended with width-consistent bitwise cases; bitwise ibin MatchTerms/Map +
+  step/stepRegs/path-carrying correspondence; neg result-correspondence bridge; path-carrying
+  bridge for no-reg-change ops (atom/barrier/controlBarrier/memoryBarrier/return/store) and
+  for ibin/copy, plus path-carrying frame bridge for select/ineg/shl/fadd/fdiv/uconvert.
+- Simplification integration (safe): `SymRegs.simplify`, `SymRegs.stepRegsSimp`, and
+  `SymState.stepPre_regs_eq_stepRegsSimp` (stepPre's non-load register effect is stepRegsSimp).
+- Vulkan/mo/rf/hb subset additions: `Ev.hb_strict_partial`, `Ev.before_acyclic2`,
+  `no_rf_hb_mo_cycle`, `no_mo_hb_rf_cycle`, `no_rf_hb_rf_mo_cycle`, `no_ww_hb_mo_cycle`,
+  `coherence_no_cycles`, `ReadsFrom.unique_source`, `ReadsFrom.mo_latest_before`,
+  `hb_mo_trans`, `mo_hb_trans`, `hb_write_before_source_before_read`,
+  `ReadsFrom.val_eq/src_is_write/read_is_read`, explicit `FromRead` (fr) relation with
+  `ReadsFrom.not_before_source` / `ReadsFrom.irrefl` / `SyncWith.irrefl` (rf/sw ordering irreflexivity consequences),
+  `FromRead.not_hb` (fr;hb no-cycle), `FromRead.mo_after_source`, `FromRead.write/same_loc/ne_read/ne_source/src_before_read/read_mem/source_mem`,
+  named `SCPerLocation` property + `sc_per_location`,
+  named `Consistent` log predicate + `Consistent.vulkan_axiom_subset/sc_per_location/no_hb_cycle_sameLoc/rf_not_hb_back/hb_mo_trans/mo_hb_trans/coherence_no_cycles`,
+  named `VulkanAxiomSubset` + `vulkan_axiom_subset_holds` (+ mo_total/rf_unique/sc_per_location/corw/cowr/coww/corr projections) (mo-totality + rf-uniqueness + SC-per-location as explicit axiom subset),
+  `vulkan_consistency_bundle` (mo-totality + rf-uniqueness + SC-per-location coherence bundle), and
+  `SyncWith.before/makesAvailable/makesVisible/same_loc` accessors.
+- Symbolic-array/state small properties: `SMem.loadPaths_nil`, `SMem.loadPaths_store_same`,
+  `SMem.loadPaths_store_diff_addr` (aliasing eq-path + disequality-guarded older outcomes),
+  `SMem.loadPaths_store_diff_sc` (different storage class does not alias),
+  `SMem.concrete_store_same` / `SMem.concrete_store_diff_sc` / `SMem.concrete_store_diff_addr`
+  (concrete memory readback/non-aliasing for symbolic stores),
+  `step_store_then_loadPaths_same` / `step_store_then_step_load_same` (store-then-load same
+  symbolic address returns the stored value on the empty path in the path-carrying model),
+  `step_store_mem` (store step memory form),
+  `step_store_then_load_mem` (store then load preserves stored symbolic memory),
+  `step_store_same_concrete` / `step_store_diff_sc_concrete` (state-step store effects on concrete memory),
+  `step_store_diff_sc_load_concrete` (disjoint-storage-class store leaves loaded concrete address unchanged),
+  `step_store_diff_sc_then_loadPaths_fst` (disjoint-storage-class store preserves path-carrying load state outcomes),
+  `SymState.loadPaths_mem` / `SymState.loadPaths_none` / `SymState.loadPaths_not_ptr` / `SymState.loadPaths_empty_mem` / `step_load_mem` / `stepPaths_load_mem` / `step_load_eq_first_loadPath` / `SymState.loadStep_not_ptr` (load path/memory/default-step properties),
+  `SymRegs.stepMem_eq_of_not_store` / `step_mem_of_not_store` (non-store ops preserve symbolic memory),
+  `stepPaths_mem_of_not_store` (all non-store path-carrying outcomes preserve symbolic memory),
+  `stepPaths_store_mem` (store stepPaths carries stepped memory), and
+  `stepPaths_non_load` (non-load stepPaths is singleton).
+
+**Still not done (remaining gaps, honest):**
+- **Not a complete Vulkan axiom/interaction model.** The current model proves a coherence
+  subset (SC-per-location / CoWW,CoRW,CoWR,CoRR, mo_strict_total, hb strict-partial/acyclic2,
+  no-cycle interactions, rf source uniqueness) but not the full Vulkan memory-model
+  axiom/interaction set.
+- **No full path-carrying `SymState`/symbolic-array theory.** Bridge covers selected
+  supported-expr/ibin/copy/neg/frame/register-preservation correspondences (including bitwise
+  and some path-carrying ops/frames) and SMem/SymState have basic path-carrying properties (loadPaths/store-load/concrete, loadPaths_mem/loadStep_mem, loadPaths/loadStep path-monotonicity, store-then-loadStep_same); this is not a full theory (no general symbolic-array memory model, no full path-merging state proof, no path-carrying symbolic-exec-equivalence theorem for the broader instruction set).
+- **Simplification bridge is partly structural, partly semantic (not fully commuting at term structure).**
+  `SymExpr/SymVal/SymRegs.simplify` defs were moved earlier (before `symIBin/stepRegs`) to remove the forward-ref blocker. Operand reads are now simplified in `symIBin/symNeg/symCopy/symFAdd/symFDiv/symUConvert/symSelect/symShl` (and `OpSConvert` via `symUConvert`), with soundness/bridge proofs updated. For ibin/neg/copy the register-level SymTerm bridge was refactored to target simplified terms (`ea.simplify.toTerm` / `v.simplify.toTerm`) instead of original rf-term lookup (structural API change). A semantic commuting bridge exists at eval level for the supported fragment (`SymExpr.simplify_supported`, `SymExpr.toTerm_simplify_eval`) and original-rf-shaped semantic recovery exists for simplified ibin/neg/copy bridge terms (`ibin/neg/copy_simplified_term_sem_eq_original`). `stepRegsSimp` + proved `stepPre` equivalence still exist. **Remaining:** no full commuting `toTerm`-structure equality / original-rf-shaped structural register-bridge recovery for simplified ibin/neg/copy (register-level bridge API still targets simplified terms); no other `stepRegs` operand-read site remains unsimplified.
+- **Symbolic/exec instruction/semantic coverage remains a subset.** Covered: ibin
+  add/sub/mul/and/or/xor, load/store, fadd/fdiv, select, ineg, copy, uconvert/sconvert (incl. step/stepSimp/stepPre/stepPaths soundness), shl,
+  barriers/return/atom (frame). `IOp.symSupported` / `SymExpr.ofIBin_unsupported` mark the symbolic ibin boundary (unsupported ibin ops fall back to left operand, no soundness claim). Many SPIR-V ops/control-flow/shapes remain unmodeled.
+- **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
+  Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
+  not complete.

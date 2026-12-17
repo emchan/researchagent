@@ -1,0 +1,418 @@
+module
+
+public import PtxSem.Semantics.Float
+public import PtxSem.Spirv.Syntax
+
+@[expose] public section
+
+/-! A small-step operational semantics for the SPIR-V compute subset of
+`PtxSem.Spirv.Syntax`, in the style of the PTX semantics
+(`PtxSem.Semantics.ThreadStep`): `exec` is one instruction on one invocation's
+state, `step` adds instruction fetch and the program counter, and `run` iterates
+it with a fuel argument.
+
+This is a skeleton, not a full model:
+
+* one invocation only: `OpBarrier`, `OpControlBarrier` and `OpMemoryBarrier`
+  are steps that change nothing (there is no other invocation to wait for and
+  no other invocation's writes to order with). A workgroup semantics would make
+  a barrier block until every invocation arrives and would model the memory
+  semantics bits;
+* the scope and memory-semantics operands of atomics and barriers are resolved
+  by the module but not enforced: every atomic is a single sequential step;
+* `OpVariable` allocates at address = its result id in its storage class, so
+  variables never alias; alignment and the storage-class layout of a real
+  implementation are not modelled;
+* float arithmetic reuses the shared numeric core (`PtxSem.Semantics.FP`):
+  add, sub, mul and div are IEEE-754 operations rounded to nearest even in
+  the format named by the width (16/32/64 bits), with NaN results encoded as
+  the canonical quiet NaN; signed zeros are not distinguished (the
+  exact-value model has one zero, so a division by zero takes the positive-zero
+  convention). Integer arithmetic, loads, stores and atomics are real. -/
+
+namespace PtxSem.Spirv
+
+/-- A value: an integer of a width, a float's bit pattern of a width, or a
+pointer into a storage class. Integers are the unsigned representative of
+their width (modulo `2 ^ w`), as in SPIR-V's interpretation of signedness. -/
+inductive Val where
+  | int (z : Int) (w : Nat)
+  | float (bits : Int) (w : Nat)
+  | ptr (sc : StorageClass) (addr : Nat)
+  deriving Repr, DecidableEq
+
+/-- The bit width of a numeric value (0 for a pointer). -/
+def Val.width : Val → Nat
+  | .int _ w | .float _ w => w
+  | .ptr _ _ => 0
+
+/-- `f` with `a` mapped to `b`. -/
+def upd {α β : Type} [DecidableEq α] (f : α → β) (a : α) (b : β) : α → β :=
+  fun x => if x = a then b else f x
+
+@[simp] theorem upd_same {α β : Type} [DecidableEq α] (f : α → β) (a : α) (b : β) : upd f a b a = b := by
+  simp [upd]
+
+theorem upd_ne {α β : Type} [DecidableEq α] (f : α → β) (a : α) (b : β) {x : α} (h : x ≠ a) :
+    upd f a b x = f x := by
+  simp [upd, h]
+
+/-- An element-granular memory: a value per storage class and byte address
+(`none`: nothing stored there). -/
+abbrev Mem := StorageClass → Nat → Option Val
+
+/-- `mem` with `v` at (`sc`, `a`). -/
+def updMem (mem : Mem) (sc : StorageClass) (a : Nat) (v : Option Val) : Mem :=
+  fun sc' a' => if sc' = sc ∧ a' = a then v else mem sc' a'
+
+@[simp] theorem updMem_same (mem : Mem) (sc : StorageClass) (a : Nat) (v : Option Val) :
+    updMem mem sc a v sc a = v := by
+  simp [updMem]
+
+theorem updMem_ne_sc {mem : Mem} {sc sc' : StorageClass} {a a' : Nat} {v : Option Val}
+    (h : sc' ≠ sc) : updMem mem sc a v sc' a' = mem sc' a' := by
+  simp [updMem, h]
+
+theorem updMem_ne_addr {mem : Mem} {sc : StorageClass} {a a' : Nat} {v : Option Val}
+    (h : a' ≠ a) : updMem mem sc a v sc a' = mem sc a' := by
+  simp [updMem, h]
+
+/-- A thread's lifecycle. As in the PTX semantics there is no separate blocked
+state: an instruction that cannot complete makes `exec` return `block`. -/
+inductive Status
+  | running
+  | exited
+  deriving Repr, DecidableEq
+
+/-- One invocation's state: the program counter, the type and value tables that
+the module's ids name, memory, and the thread's status. Types and values live in
+functions from ids; a structure update only changes one cell.
+
+In real SPIR-V the type declarations are module-global, not executed. Here they
+are instructions that fill the type table as the program runs, which is
+equivalent for the straight-line modules of the subset (declare before use). -/
+structure Config where
+  pc : Nat := 0
+  types : Id → Option SpvTy := fun _ => none
+  vals : Id → Option Val := fun _ => none
+  mem : Mem := fun _ _ => none
+  status : Status := .running
+
+namespace Config
+
+def setTy (c : Config) (r : Id) (t : SpvTy) : Config := { c with types := upd c.types r (some t) }
+
+def setVal (c : Config) (r : Id) (v : Val) : Config := { c with vals := upd c.vals r (some v) }
+
+def setMem (c : Config) (sc : StorageClass) (a : Nat) (v : Option Val) : Config :=
+  { c with mem := updMem c.mem sc a v }
+
+@[simp] theorem setVal_vals (c : Config) (r : Id) (v : Val) : (c.setVal r v).vals r = some v := by
+  simp [setVal]
+
+@[simp] theorem setMem_mem (c : Config) (sc : StorageClass) (a : Nat) (v : Option Val) :
+    (c.setMem sc a v).mem sc a = v := by
+  simp [setMem]
+
+end Config
+
+/-- Does a value belong to a type (as far as the skeleton checks: width and, for
+pointers, storage class)? -/
+def SpvTy.fits : SpvTy → Val → Bool
+  | .int w _, .int _ w' => w = w'
+  | .float w, .float _ w' => w = w'
+  | .pointer sc _, .ptr sc' _ => sc = sc'
+  | _, _ => false
+
+/-- The result of an `exec`: the next state, an undefined behavior with its
+reason, or a wait (no step). -/
+inductive Outcome where
+  | next (c : Config)
+  | wrong (why : String)
+  | block
+
+/-- An integer binary operation on `w`-bit representatives; `none` where the
+SPIR-V operation is undefined (division by zero, a shift past the width). The
+caller reduces the result modulo `2 ^ w`. -/
+def intBin (op : IOp) (w : Nat) (signed : Bool) (x y : Int) : Option Int :=
+  match op with
+  | .add => some (x + y)
+  | .sub => some (x - y)
+  | .mul => some (x * y)
+  | .sdiv => if y = 0 then none else some (x.tdiv y)
+  | .udiv => if y = 0 then none else some (x / y)
+  | .smod => if y = 0 then none else some (x.tmod y)
+  | .umod => if y = 0 then none else some (x % y)
+  | .and => some (((x % 2 ^ w).toNat &&& (y % 2 ^ w).toNat : Nat) : Int)
+  | .or => some (((x % 2 ^ w).toNat ||| (y % 2 ^ w).toNat : Nat) : Int)
+  | .xor => some (((x % 2 ^ w).toNat ^^^ (y % 2 ^ w).toNat : Nat) : Int)
+  | .shl => if y.toNat < w then some (x * (2 : Int) ^ y.toNat) else none
+  | .shr =>
+    if y.toNat < w then
+      some (if signed then x.tdiv ((2 : Int) ^ y.toNat) else x / ((2 : Int) ^ y.toNat))
+    else none
+
+/-- The PTX float type of a SPIR-V float width, so the SPIR-V semantics can
+reuse the shared numeric core. -/
+def ftyOfWidth : Nat → Option PtxSem.Semantics.FTy
+  | 16 => some .f16
+  | 32 => some .f32
+  | 64 => some .f64
+  | _ => none
+
+/-- The canonical quiet NaN code of a format. -/
+def qnan (F : Spec.Numerics.FloatFormat) : Int :=
+  ((2 ^ F.ebits - 1) * 2 ^ F.mbits + 2 ^ (F.mbits - 1) : Nat)
+
+/-- Encode an exact extended-real result: infinities as their codes, finite values
+rounded to nearest even in the format, overflow to the signed infinity. -/
+def encodeResult (t : PtxSem.Semantics.FTy) (z : PtxSem.Semantics.ExtReal ℚ) : Option Int :=
+  let F := t.fmt
+  if z = ⊤ then PtxSem.Semantics.FP.toBits F (⊤ : PtxSem.Semantics.ExtReal ℚ)
+  else if z = ⊥ then PtxSem.Semantics.FP.toBits F (⊥ : PtxSem.Semantics.ExtReal ℚ)
+  else
+    match PtxSem.Semantics.ExtReal.toReal? z with
+    | none => none
+    | some y =>
+      if |y| ≥ (F.maxFinite : ℚ) + (PtxSem.Semantics.FP.halfUlpMax F : ℚ) then
+        if 0 ≤ y then PtxSem.Semantics.FP.toBits F (⊤ : PtxSem.Semantics.ExtReal ℚ)
+        else PtxSem.Semantics.FP.toBits F (⊥ : PtxSem.Semantics.ExtReal ℚ)
+      else PtxSem.Semantics.FP.toBits F (((F.round (𝕜 := ℚ) y) : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+
+/-- The arithmetic core of `floatBin`, before the final width reduction. -/
+def floatCore (op : FOp) (w : Nat) (x y : Int) : Option Int :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match PtxSem.Semantics.FP.ofBits F x, PtxSem.Semantics.FP.ofBits F y with
+    | some a, some b =>
+      let r : Option (PtxSem.Semantics.ExtReal ℚ) :=
+        match op with
+        | .add => PtxSem.Semantics.FP.add a b
+        | .sub => PtxSem.Semantics.FP.sub a b
+        | .mul => PtxSem.Semantics.FP.mul a b
+        | .div =>
+          if b.toReal? = some 0 then
+            match a.toReal? with
+            | some q =>
+              if 0 < q then some (⊤ : PtxSem.Semantics.ExtReal ℚ)
+              else if q < 0 then some (⊥ : PtxSem.Semantics.ExtReal ℚ) else none
+            | none =>
+              if a = ⊤ then some (⊤ : PtxSem.Semantics.ExtReal ℚ)
+              else some (⊥ : PtxSem.Semantics.ExtReal ℚ)
+          else PtxSem.Semantics.FP.div a b
+      match r with
+      | none => some (qnan F)
+      | some z => encodeResult t z
+    | _, _ => some (qnan F)
+
+/-- Exact IEEE-754 arithmetic on bit patterns for the widths 16/32/64, reusing
+the shared numeric core: decode, compute exactly, round to nearest even, encode.
+NaN results (and NaN operands) become the canonical quiet NaN. Division is not
+modelled. Both operands and the result are reduced modulo `2 ^ w`. -/
+def floatBin (op : FOp) (w : Nat) (x y : Int) : Option Int :=
+  (floatCore op w (x % 2 ^ w) (y % 2 ^ w)).map (fun z => z % 2 ^ w)
+
+/-- A representative of an integer's residue is its own residue (the `2 ^ w`
+form used by the SPIR-V semantics). -/
+theorem emod_pow2_self (x : Int) (w : Nat) : x % 2 ^ w % 2 ^ w = x % 2 ^ w := by
+  have h1 : 0 ≤ x % 2 ^ w := Int.emod_nonneg x (by positivity)
+  have h2 : x % 2 ^ w < 2 ^ w := Int.emod_lt_of_pos x (by positivity)
+  exact Int.emod_eq_of_lt h1 h2
+
+/-- `floatBin` depends on its operands only through their residues. -/
+theorem floatBin_emod_x (op : FOp) (w : Nat) (x y : Int) :
+    floatBin op w (x % 2 ^ w) y = floatBin op w x y := by
+  simp only [floatBin]
+  rw [emod_pow2_self x w]
+
+/-- `floatBin` depends on its second operand only through its residue. -/
+theorem floatBin_emod_y (op : FOp) (w : Nat) (x y : Int) :
+    floatBin op w x (y % 2 ^ w) = floatBin op w x y := by
+  simp only [floatBin]
+  rw [emod_pow2_self y w]
+
+/-- A `floatBin` result is already a `w`-bit pattern. -/
+theorem floatBin_range {op : FOp} {w : Nat} {x y z : Int}
+    (h : floatBin op w x y = some z) : z % 2 ^ w = z := by
+  unfold floatBin at h
+  cases hc : floatCore op w (x % 2 ^ w) (y % 2 ^ w) with
+  | none => simp [hc] at h
+  | some z0 =>
+    simp [hc] at h
+    subst h
+    exact emod_pow2_self z0 w
+
+/-- The signed reading of a `w`-bit unsigned representative. -/
+def toSigned (w : Nat) (z : Int) : Int := if 2 ^ (w - 1) ≤ z then z - 2 ^ w else z
+
+/-- An atomic operation's new value from the old one and the operand; `none`
+for the compare-exchange, which needs its comparand. -/
+def AtomOp.apply (op : AtomOp) (w : Nat) (old v : Int) : Option Int :=
+  match op with
+  | .iadd => some (old + v)
+  | .isub => some (old - v)
+  | .umin => some (min (old % 2 ^ w) (v % 2 ^ w))
+  | .umax => some (max (old % 2 ^ w) (v % 2 ^ w))
+  | .smin => some (min (toSigned w (old % 2 ^ w)) (toSigned w (v % 2 ^ w)))
+  | .smax => some (max (toSigned w (old % 2 ^ w)) (toSigned w (v % 2 ^ w)))
+  | .and => some (((old % 2 ^ w).toNat &&& (v % 2 ^ w).toNat : Nat) : Int)
+  | .or => some (((old % 2 ^ w).toNat ||| (v % 2 ^ w).toNat : Nat) : Int)
+  | .xor => some (((old % 2 ^ w).toNat ^^^ (v % 2 ^ w).toNat : Nat) : Int)
+  | .exchange => some v
+  | .compareExchange => none
+
+/-- Execute one instruction. The program counter is left to `step`. -/
+def exec (i : Op) (c : Config) : Outcome :=
+  match i with
+  | .typeVoid r => .next (c.setTy r .void)
+  | .typeBool r => .next (c.setTy r .bool)
+  | .typeInt r w s => .next (c.setTy r (.int w s))
+  | .typeFloat r w => .next (c.setTy r (.float w))
+  | .typePointer r sc p => .next (c.setTy r (.pointer sc p))
+  | .constantInt ty r v =>
+    match c.types ty with
+    | some (.int w _) => .next (c.setVal r (.int (v % 2 ^ w) w))
+    | _ => .wrong "OpConstant: result type is not an integer type"
+  | .constantFloat ty r bits =>
+    match c.types ty with
+    | some (.float w) => .next (c.setVal r (.float (bits % 2 ^ w) w))
+    | _ => .wrong "OpConstant: result type is not a float type"
+  | .variable ty r sc =>
+    match c.types ty with
+    | some (.pointer sc' _) =>
+      if sc' = sc then .next (c.setVal r (.ptr sc r))
+      else .wrong "OpVariable: the pointer type's storage class differs from the variable's"
+    | _ => .wrong "OpVariable: result type is not a pointer type"
+  | .load ty r p =>
+    match c.types ty, c.vals p with
+    | some t, some (.ptr sc a) =>
+      match c.mem sc a with
+      | some v => if t.fits v then .next (c.setVal r v) else .wrong "OpLoad: the stored value is not of the result type"
+      | none => .wrong "OpLoad: the pointer names no stored value"
+    | _, _ => .wrong "OpLoad: bad result type or pointer operand"
+  | .store p v =>
+    match c.vals p, c.vals v with
+    | some (.ptr sc a), some x => .next (c.setMem sc a (some x))
+    | _, _ => .wrong "OpStore: bad pointer or value operand"
+  | .select _ty r cond obj1 obj2 =>
+    match c.vals cond with
+    | some (.int z _) =>
+      if z ≠ 0 then
+        match c.vals obj1 with
+        | some v => .next (c.setVal r v)
+        | none => .wrong "OpSelect: the chosen operand is undefined"
+      else
+        match c.vals obj2 with
+        | some v => .next (c.setVal r v)
+        | none => .wrong "OpSelect: the chosen operand is undefined"
+    | _ => .wrong "OpSelect: the condition is not an integer"
+  | .ineg ty r a =>
+    match c.types ty, c.vals a with
+    | some (.int w _), some (.int x w') =>
+      if w' = w then .next (c.setVal r (.int ((0 - x) % 2 ^ w) w))
+      else .wrong "OpSNegate: the operand is not of the result type's width"
+    | _, _ => .wrong "OpSNegate: bad result type or operand"
+  | .copy _ty r a =>
+    match c.vals a with
+    | some v => .next (c.setVal r v)
+    | none => .wrong "OpCopyObject: the operand is undefined"
+  | .uconvert ty r a =>
+    match c.types ty, c.vals a with
+    | some (.int w _), some (.int x _) => .next (c.setVal r (.int (x % 2 ^ w) w))
+    | _, _ => .wrong "OpUConvert: bad result type or operand"
+  | .sconvert ty r a =>
+    match c.types ty, c.vals a with
+    | some (.int w _), some (.int x _) => .next (c.setVal r (.int (x % 2 ^ w) w))
+    | _, _ => .wrong "OpSConvert: bad result type or operand"
+  | .shl ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some (.int w _), some (.int x w'), some (.int y w'') =>
+      if w' = w ∧ w'' = w then
+        if y.toNat < w then .next (c.setVal r (.int ((x * 2 ^ y.toNat) % 2 ^ w) w))
+        else .wrong "OpShiftLeftLogical: shift amount past the width"
+      else .wrong "OpShiftLeftLogical: operands are not of the result type's width"
+    | _, _, _ => .wrong "OpShiftLeftLogical: bad result type or operands"
+  | .ibin op ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some (.int w s), some (.int x w'), some (.int y w'') =>
+      if w' = w ∧ w'' = w then
+        match intBin op w s x y with
+        | some z => .next (c.setVal r (.int (z % 2 ^ w) w))
+        | none => .wrong "an integer operation is undefined on its operands (division by zero or a shift past the width)"
+      else .wrong "an integer operation's operands are not of the result type's width"
+    | _, _, _ => .wrong "an integer operation's result type or operand is not an integer"
+  | .fbin op ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some (.float w), some (.float x w'), some (.float y w'') =>
+      if w' = w ∧ w'' = w then
+        match floatBin op w x y with
+        | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
+        | none => .wrong "float arithmetic is not modelled in this skeleton"
+      else .wrong "a float operation's operands are not of the result type's width"
+    | _, _, _ => .wrong "a float operation's result type or operand is not a float"
+  | .barrier => .next c
+  | .controlBarrier _scope _mem _sem => .next c
+  | .memoryBarrier _mem _sem => .next c
+  | .atom op ty r p _scope _sem v comp =>
+    match c.types ty, c.vals p, c.vals v with
+    | some (.int w _), some (.ptr sc a), some (.int x w') =>
+      if w' = w then
+        match c.mem sc a with
+        | some (.int old w'') =>
+          if w'' = w then
+            match op with
+            | .compareExchange =>
+              match comp with
+              | some cid =>
+                match c.vals cid with
+                | some (.int cmp w3) =>
+                  if w3 = w then
+                    if old % 2 ^ w = cmp % 2 ^ w then
+                      .next ((c.setVal r (.int old w)).setMem sc a (some (.int (x % 2 ^ w) w)))
+                    else .next ((c.setVal r (.int old w)).setMem sc a (some (.int (cmp % 2 ^ w) w)))
+                  else .wrong "OpAtomicCompareExchange: the comparand is not of the result type's width"
+                | _ => .wrong "OpAtomicCompareExchange: bad comparand"
+              | none => .wrong "OpAtomicCompareExchange: no comparand"
+            | _ =>
+              match op.apply w old x with
+              | some z => .next ((c.setVal r (.int old w)).setMem sc a (some (.int (z % 2 ^ w) w)))
+              | none => .wrong "an atomic operation is undefined on its operands"
+          else .wrong "an atomic operation's stored value is not of the result type's width"
+        | _ => .wrong "an atomic operation on uninitialized memory"
+      else .wrong "an atomic operation's value is not of the result type's width"
+    | _, _, _ => .wrong "an atomic operation's result type, pointer or value is bad"
+  | .return => .next { c with status := .exited }
+
+/-- Fetch and execute the instruction at the program counter. -/
+def step (m : Module) (c : Config) : Outcome :=
+  if c.status = .exited then .block
+  else
+    match m[c.pc]? with
+    | none => .block
+    | some i =>
+      match exec i c with
+      | .next c' => .next { c' with pc := c.pc + 1 }
+      | .wrong why => .wrong why
+      | .block => .block
+
+/-- Run `n` steps, stopping early on a wait or an error. -/
+def run (m : Module) : Nat → Config → Outcome
+  | 0, _ => .block
+  | n + 1, c =>
+    match step m c with
+    | .next c' => run m n c'
+    | o => o
+
+/-- Run `n` steps and return the last configuration reached (for tests of the
+skeleton; unlike `run`, it keeps the state when the module stops). -/
+def runTo (m : Module) : Nat → Config → Config
+  | 0, c => c
+  | n + 1, c =>
+    match step m c with
+    | .next c' => runTo m n c'
+    | _ => c
+
+
+end PtxSem.Spirv

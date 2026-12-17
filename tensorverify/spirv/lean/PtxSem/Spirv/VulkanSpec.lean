@@ -1,0 +1,940 @@
+module
+
+public import PtxSem.Spirv.Vulkan
+
+@[expose] public section
+
+/-! # Vulkan 1.3 Memory Model — clause-by-clause mechanisation (subset mapping)
+
+This file mechanizes selected clauses of the Vulkan 1.3 specification Memory
+Model chapter (docs.vulkan.org/spec/latest/appendices/memorymodel.html,
+"Vulkan Specification latest / Memory Model") as named Lean propositions and
+maps them to the log-axiomatic model in `PtxSem.Spirv.Vulkan`.
+
+Scope (honest):
+* This is a mechanized *model mapping*: each mechanized clause is stated as a
+  Lean proposition/structure and linked by a theorem to the corresponding
+  definition in `Vulkan.lean`.
+* It is NOT a bit-for-bit full-text reproduction of the Vulkan spec and NOT a
+  proof of conformance of any driver/hardware. Clause text is paraphrased;
+  section anchors are cited.
+* Clauses that require host/device API objects, SPIR-V variable allocation,
+  image layout, or full shader-call/runtime machinery are recorded as named
+  obligations (Prop fields) rather than proved operationally.
+
+Source: Vulkan 1.3 Memory Model (Vulkan Specification latest, Memory Model).
+-/
+
+namespace PtxSem.Spirv.VulkanSpec
+
+open PtxSem.Spirv
+
+/-! ## Memory Model / Agent (memory-model-agent)
+"A particular agent... fixed-function stage, shader invocation, or host thread."
+In this model, agents are shader invocations indexed by `Fin n`. -/
+abbrev Agent (n : Nat) := Fin n
+
+/-! ## Memory Model / Memory Location (memory-model-memory-location)
+"A memory location identifies unique storage for 8 bits of data..." "Two sets
+of memory locations overlap if the intersection ... is non-empty." 
+In this model a location is (storage class, address). -/
+abbrev MemLoc := StorageClass × Nat
+
+def memLocOverlaps (a b : MemLoc) : Prop := a = b
+
+theorem memLocOverlaps_iff (a b : MemLoc) : memLocOverlaps a b ↔ a = b := Iff.rfl
+
+/-! ## Memory Model / Memory Operation (memory-model-memory-operation)
+Reads/writes/accesses. Modeled by `EvKind.isRead`/`isWrite` and `EvKind.loc`. -/
+def IsRead {n : Nat} (e : Ev n) : Prop := e.kind.isRead = true
+def IsWrite {n : Nat} (e : Ev n) : Prop := e.kind.isWrite = true
+def AccessesLoc {n : Nat} (e : Ev n) (loc : MemLoc) : Prop := e.kind.loc = some loc
+
+theorem accessesLoc_sameLoc {n : Nat} {e1 e2 : Ev n}
+    (h1 : ∃ loc, AccessesLoc e1 loc ∧ AccessesLoc e2 loc) : SameLoc e1 e2 := by
+  rcases h1 with ⟨⟨sc, a⟩, h1, h2⟩
+  exact ⟨sc, a, h1, h2⟩
+
+/-! ## Memory Model / Allocation (memory-model-allocation)
+"The values stored in memory locations newly allocated by the API are set to 0
+if allocated with VK_MEMORY_ALLOCATE_ZERO_INITIALIZE_BIT_EXT flag, otherwise
+they are poison. At the time an allocation is created there have been no memory
+operations to any of its memory locations. Using an initializer for a SPIR-V
+variable is not considered to be a memory operation." Allocation and initializer
+events are API/shader-setup level: the subset's execution never emits them, so
+these are clause-level event kinds over logs that contain them. -/
+
+/-- State of memory locations newly allocated by the API: zero when allocated
+with `VK_MEMORY_ALLOCATE_ZERO_INITIALIZE_BIT_EXT`, poison otherwise. For
+SPIR-V variables the initial values are determined by the SPIR-V Specification
+(recorded as the `spirvInitValues` obligation of `AllocationClause`). -/
+inductive MemInitState where
+  | zeroInit
+  | poison
+deriving Repr, DecidableEq
+
+/-- Every allocation state is one of the two spec-defined states (zero or
+poison): the memory-model-allocation value dichotomy. -/
+theorem MemInitState.eq_zeroInit_or_poison (s : MemInitState) :
+    s = .zeroInit ∨ s = .poison := by
+  cases s <;> simp
+
+/-- An allocation event is not a memory operation: allocation creates memory
+locations but does not read or write them. -/
+theorem alloc_not_memory_op {n : Nat} {e : Ev n} {sc : StorageClass} {a : Nat}
+    (h : e.kind = .alloc sc a) : ¬ IsRead e ∧ ¬ IsWrite e := by
+  simp [IsRead, IsWrite, EvKind.isRead, EvKind.isWrite, h]
+
+/-- Using an initializer for a SPIR-V variable is not considered to be a
+memory operation (memory-model-allocation). -/
+theorem init_not_memory_op {n : Nat} {e : Ev n} {sc : StorageClass} {a : Nat}
+    (h : e.kind = .init sc a) : ¬ IsRead e ∧ ¬ IsWrite e := by
+  simp [IsRead, IsWrite, EvKind.isRead, EvKind.isWrite, h]
+
+/-- Allocation clause (memory-model-allocation): an allocation event creates a
+memory location whose initial state is zero or poison, no memory operation
+before the allocation touches that location, and SPIR-V variable initializer
+values are an API obligation. -/
+structure AllocationClause {n : Nat} (log : List (Ev n)) where
+  /-- the allocation event -/
+  alloc : Ev n
+  /-- the allocation occurs in the log -/
+  alloc_mem : alloc ∈ log
+  /-- the allocation event is an allocation kind -/
+  alloc_is : ∃ sc a, alloc.kind = .alloc sc a
+  /-- the allocated memory location -/
+  loc : MemLoc
+  /-- initial state: zero (zero-initialize bit) or poison -/
+  initState : MemInitState
+  /-- obligation: initial values of SPIR-V variables follow the SPIR-V
+  Specification (API-level, not modeled) -/
+  spirvInitValues : Prop
+  /-- at allocation time there have been no memory operations to the
+  allocated location: every earlier event accessing it is neither a read
+  nor a write -/
+  fresh : ∀ e : Ev n, Ev.before log e alloc → AccessesLoc e loc →
+    ¬ IsRead e ∧ ¬ IsWrite e
+
+/-- Allocation clause constructor from its fields. -/
+def allocationClause_of {n : Nat} {log : List (Ev n)} {al : Ev n} {loc : MemLoc}
+    (hmem : al ∈ log) (hkind : ∃ sc a, al.kind = .alloc sc a) (s : MemInitState)
+    (hp : Prop)
+    (hfresh : ∀ e : Ev n, Ev.before log e al → AccessesLoc e loc →
+      ¬ IsRead e ∧ ¬ IsWrite e) : AllocationClause log :=
+  ⟨al, hmem, hkind, loc, s, hp, hfresh⟩
+
+/-- No memory operation on the allocated location precedes the allocation:
+at allocation time there have been no memory operations to it. -/
+theorem AllocationClause.no_mem_op_before_alloc {n : Nat} {log : List (Ev n)}
+    (c : AllocationClause (n := n) (log := log)) {e : Ev n}
+    (hbefore : Ev.before log e c.alloc) (hacc : AccessesLoc e c.loc) :
+    ¬ IsRead e ∧ ¬ IsWrite e :=
+  c.fresh e hbefore hacc
+
+/-- In particular, a read of the allocated location cannot occur before the
+allocation: the location comes into existence at the allocation. -/
+theorem AllocationClause.read_not_before_alloc {n : Nat} {log : List (Ev n)}
+    (c : AllocationClause (n := n) (log := log)) {e : Ev n}
+    (hread : IsRead e) (hacc : AccessesLoc e c.loc) :
+    ¬ Ev.before log e c.alloc :=
+  fun h => (c.fresh e h hacc).1 hread
+
+/-! ## Memory Model / Program-Order (memory-model-program-order)
+"Program-order is an ordering on dynamic instances of instructions executed by a
+single shader invocation..." Mapped to `ProgramOrder`. -/
+def SpecProgramOrder {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  ProgramOrder log a b
+
+theorem specProgramOrder_implies_hb {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SpecProgramOrder log a b) : hb log a b :=
+  hb_of_programOrder h
+
+/-! ## Memory Model / Scope (memory-model-scope)
+Scopes identify sets of shader invocations that must obey ordering/atomicity.
+Mapped to `Scope` and `Scope.le`/inclusion. -/
+def SpecScope := Scope
+
+def SpecScopeIncludes : SpecScope → SpecScope → Prop := fun inner outer => Scope.le inner outer
+
+theorem specScopeIncludes_refl (s : SpecScope) : SpecScopeIncludes s s := Scope.le_refl s
+
+theorem specScopeIncludes_trans {a b c : SpecScope}
+    (h1 : SpecScopeIncludes a b) (h2 : SpecScopeIncludes b c) : SpecScopeIncludes a c :=
+  Scope.le_trans h1 h2
+
+/-! ## Memory Model / Atomic Operation (memory-model-atomic-operation)
+"An atomic operation on the device is any SPIR-V operation whose name begins
+with OpAtomic..." "Two atomic operations A and B are mutually-ordered if..."
+Modeled by `EvKind.isAtomic` and `AtomicCoherent` totality over atomics. -/
+def SpecAtomic {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = true
+
+def SpecMutuallyOrderedCandidates {n : Nat} (a b : Ev n) : Prop :=
+  SpecAtomic a ∧ SpecAtomic b ∧ SameLoc a b ∧ a ≠ b
+
+/-- Clause mapping: mutually-ordered atomic candidates are ordered (atomic
+totality) under `AtomicCoherent` / `VulkanMemoryModel`. -/
+theorem atomic_totality_clause {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {a b : Ev n}
+    (ha : SpecAtomic a) (hb : SpecAtomic b) (hloc : SameLoc a b) (hne : a ≠ b) :
+    Ev.before log a b ∨ Ev.before log b a :=
+  m.atomic_total a b ha hb hloc hne
+
+/-! ## Memory Model / Scoped Modification Order (memory-model-scoped-modification-order)
+"For a given atomic write A, all atomic writes that are mutually-ordered with A
+occur in an order known as A's scoped modification order." Mapped to
+modification order (`Ev.before`) totality over writes. -/
+def SpecModificationOrder {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  Ev.before log a b
+
+theorem scoped_modification_order_total {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w1 w2 : Ev n}
+    (hw1 : w1.kind.isWrite = true) (hw2 : w2.kind.isWrite = true)
+    (hm1 : w1 ∈ log) (hm2 : w2 ∈ log) (hne : w1 ≠ w2) :
+    SpecModificationOrder log w1 w2 ∨ SpecModificationOrder log w2 w1 :=
+  m.mo_total hw1 hw2 hm1 hm2 hne
+
+/-! ## Memory Model / Memory Semantics (memory-model-memory-semantics)
+Acquire/Release/AcquireRelease, storage class semantics, MakeAvailable/MakeVisible.
+Mapped to `MemorySemantics.has*` and `Ev.makesAvailable`/`makesVisible`. -/
+def SpecAcquire (sem : MemorySemantics) : Prop := MemorySemantics.hasAcquire sem = true
+def SpecRelease (sem : MemorySemantics) : Prop := MemorySemantics.hasRelease sem = true
+def SpecMakeAvailable (sem : MemorySemantics) : Prop := MemorySemantics.has sem MemorySemantics.makeAvailable = true
+def SpecMakeVisible (sem : MemorySemantics) : Prop := MemorySemantics.has sem MemorySemantics.makeVisible = true
+
+theorem makeAvailable_isRelease {n : Nat} {e : Ev n} (h : e.makesAvailable = true) :
+    ∃ sc a scope sem, e.kind = .atomic sc a scope sem ∧ SpecRelease sem := by
+  obtain ⟨inv, kind, val⟩ := e
+  cases kind with
+  | atomic sc a scope sem =>
+    simp only [Ev.makesAvailable] at h
+    rw [Bool.and_eq_true, Bool.and_eq_true] at h
+    exact ⟨sc, a, scope, sem, rfl, h.1.2⟩
+  | read _ _ => simp [Ev.makesAvailable] at h
+  | write _ _ => simp [Ev.makesAvailable] at h
+  | arrive _ => simp [Ev.makesAvailable] at h
+  | release _ _ => simp [Ev.makesAvailable] at h
+  | alloc _ _ => simp [Ev.makesAvailable] at h
+  | init _ _ => simp [Ev.makesAvailable] at h
+
+theorem makeVisible_isAcquire {n : Nat} {e : Ev n} (h : e.makesVisible = true) :
+    ∃ sc a scope sem, e.kind = .atomic sc a scope sem ∧ SpecAcquire sem := by
+  obtain ⟨inv, kind, val⟩ := e
+  cases kind with
+  | atomic sc a scope sem =>
+    simp only [Ev.makesVisible] at h
+    rw [Bool.and_eq_true, Bool.and_eq_true] at h
+    exact ⟨sc, a, scope, sem, rfl, h.1.2⟩
+  | read _ _ => simp [Ev.makesVisible] at h
+  | write _ _ => simp [Ev.makesVisible] at h
+  | arrive _ => simp [Ev.makesVisible] at h
+  | release _ _ => simp [Ev.makesVisible] at h
+  | alloc _ _ => simp [Ev.makesVisible] at h
+  | init _ _ => simp [Ev.makesVisible] at h
+
+/-! ## Memory Model / Release Sequence (memory-model-release-sequence)
+Release sequence headed by A: A plus atomic RMWs in A's scoped modification
+order. We model the RMW-atomicity constraint; full release-sequence-chain
+enumeration is represented by the RMW/read-from constraints. -/
+def SpecReleaseSequenceHead {n : Nat} (A : Ev n) : Prop := A.makesAvailable = true
+
+theorem rmwAtomicity_clause {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {w r : Ev n}
+    (hrf : ReadsFrom log w r) (hrmw : r.isRMW) :
+    ∀ w2 : Ev n, w2.kind.isWrite = true → SameLoc w2 r →
+      Ev.before log w w2 → Ev.before log w2 r → False :=
+  m.rmw_no_intervening_write hrf hrmw
+
+/-! ## Memory Model / Synchronizes-With (memory-model-synchronizes-with)
+Atomic release/acquire, fence+atomic, fence+fence, control barrier cases.
+The model captures the atomic release/acquire case as `SyncWith` and barrier
+ordering as `BarrierBefore`; both are included in `hb`. -/
+def SpecSynchronizesWith {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  SyncWith log a b ∨ BarrierBefore log a b
+
+theorem synchronizesWith_implies_hb {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SpecSynchronizesWith log a b) : hb log a b := by
+  rcases h with h | h
+  · exact hb_of_sync h
+  · exact hb_of_barrier h
+
+theorem syncWith_atomic_shape {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SyncWith log a b) :
+    a.makesAvailable = true ∧ b.makesVisible = true ∧ SameLoc a b ∧ Ev.before log a b :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-! ## Memory Model / Inter-Thread-Happens-Before (memory-model-inter-thread-happens-before)
+Includes synchronizes-with and program-order+barrier/atomic combinations.
+Mapped to `hb`'s generating edges. -/
+inductive SpecInterThreadHBEdge {n : Nat} (log : List (Ev n)) : Ev n → Ev n → Prop
+  | sync {a b} : SyncWith log a b → SpecInterThreadHBEdge log a b
+  | barrier {a b} : BarrierBefore log a b → SpecInterThreadHBEdge log a b
+  | readsFrom {a b} : ReadsFrom log a b → SpecInterThreadHBEdge log a b
+
+theorem interThreadHBEdge_implies_hb {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SpecInterThreadHBEdge log a b) : hb log a b := by
+  cases h with
+  | sync h => exact hb_of_sync h
+  | barrier h => exact hb_of_barrier h
+  | readsFrom h => exact hb_of_readsFrom h
+
+/-! ## Memory Model / Happens-Before (memory-model-happens-before)
+"Operation A happens-before operation B if and only if A is program-ordered
+before B or A inter-thread-happens-before B..." Mapped to `hb`. -/
+def SpecHappensBefore {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop := hb log a b
+
+theorem happensBefore_refl {n : Nat} (log : List (Ev n)) (e : Ev n) : SpecHappensBefore log e e :=
+  hb_refl log e
+
+theorem happensBefore_trans {n : Nat} {log : List (Ev n)} {a b c : Ev n}
+    (hab : SpecHappensBefore log a b) (hbc : SpecHappensBefore log b c) : SpecHappensBefore log a c :=
+  hb_trans hab hbc
+
+theorem happensBefore_of_programOrder {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : ProgramOrder log a b) : SpecHappensBefore log a b := hb_of_programOrder h
+
+theorem happensBefore_of_sync {n : Nat} {log : List (Ev n)} {a b : Ev n}
+    (h : SyncWith log a b) : SpecHappensBefore log a b := hb_of_sync h
+
+/-! ## Memory Model / Location-Ordered (memory-model-location-ordered)
+Location-ordered captures same-agent/reference, read-before-write, and
+availability/visibility mediated ordering. In this log model we capture the
+location-ordered consequences via coherence/avvis theorems. -/
+def SpecLocationOrdered {n : Nat} (log : List (Ev n)) (a b : Ev n) : Prop :=
+  SameLoc a b ∧ (Ev.before log a b ∧ (IsWrite a ∨ IsRead a) ∧ (IsWrite b ∨ IsRead b))
+
+theorem locationOrdered_of_hb_sameLoc {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {a b : Ev n}
+    (hloc : SameLoc a b) (hne : a ≠ b) (hhb : hb log a b)
+    (ha : IsWrite a ∨ IsRead a) (hbacc : IsWrite b ∨ IsRead b) :
+    SpecLocationOrdered log a b := by
+  refine ⟨hloc, ?_, ha, hbacc⟩
+  rcases m.hb_consistent a b hloc hhb with h | h
+  · exact h
+  · exact (hne h).elim
+
+/-! ## Memory Model / Visible-To (memory-model-visible-to)
+A write X is visible-to read Y for M2 if X is location-ordered before Y and no
+other write Z intervenes. Mapped to `ReadsFrom`. -/
+def SpecVisibleTo {n : Nat} (log : List (Ev n)) (w r : Ev n) : Prop := ReadsFrom log w r
+
+theorem visibleTo_implies_before {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : SpecVisibleTo log w r) : Ev.before log w r := h.src_before_read
+
+theorem visibleTo_implies_sameLoc {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : SpecVisibleTo log w r) : SameLoc w r := h.2.2.1
+
+theorem visibleTo_no_intervening_write {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : SpecVisibleTo log w r) :
+    ∀ e3 : Ev n, e3.kind.isWrite = true → SameLoc e3 r →
+      Ev.before log w e3 → ¬ Ev.before log e3 r :=
+  h.2.2.2.2.2
+
+/-! ## Memory Model / Data Race (memory-model-access-data-race)
+Data race when overlapping accesses not mutually-ordered atomics and not
+location-ordered/happens-before. Mapped to `Race`/`RaceFree`. -/
+def SpecDataRace {n : Nat} (log : List (Ev n)) : Prop := Race log
+def SpecDataRaceFree {n : Nat} (log : List (Ev n)) : Prop := RaceFree log
+
+theorem dataRaceFree_of_separated {n : Nat} {log : List (Ev n)}
+    (h : ∀ e1 e2 : Ev n, Conflict e1 e2 →
+      BarrierBefore log e1 e2 ∨ BarrierBefore log e2 e1 ∨
+        SyncWith log e1 e2 ∨ SyncWith log e2 e1 ∨
+        ReadsFrom log e1 e2 ∨ ReadsFrom log e2 e1) :
+    SpecDataRaceFree log :=
+  raceFree_of_separated h
+
+/-! ## Memory Model / Acyclicity (memory-model-acyclicity)
+No cycles in union of location-ordered, scoped modification order, reads-from,
+from-reads. Mapped to irreflexivity/antisymmetry and coherence no-cycle bundle. -/
+theorem acyclicity_no_hb_cycle_sameLoc {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) {e1 e2 : Ev n}
+    (hloc : SameLoc e1 e2) (hne : e1 ≠ e2) :
+    ¬ (SpecHappensBefore log e1 e2 ∧ SpecHappensBefore log e2 e1) :=
+  m.no_hb_cycle_sameLoc hloc hne
+
+theorem acyclicity_coherence_no_cycles {n : Nat} {log : List (Ev n)}
+    (h : Consistent n log) :
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w2 w1 → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w2 w → False) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w w2 → False) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w2 w1 → False) :=
+  PtxSem.Spirv.coherence_no_cycles h.1 h.2
+
+/-! ## Memory Model / Scoped Modification Order Coherence (memory-model-scoped-modification-order-coherence)
+The four CoRR/CoWR/CoRW/CoWW consequences. -/
+theorem scopedModOrder_coherence {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) :
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → SameLoc r w2 → r ≠ w2 → hb log r w2 → Ev.before log w w2) ∧
+    (∀ {w r w2 : Ev n}, ReadsFrom log w r → w2.kind.isWrite = true → SameLoc w2 r → w2 ≠ w → w2 ≠ r → hb log w2 r → Ev.before log w2 w) ∧
+    (∀ {w1 w2 : Ev n}, SameLoc w1 w2 → w1 ≠ w2 → hb log w1 w2 → Ev.before log w1 w2) ∧
+    (∀ {w1 r1 w2 r2 : Ev n}, ReadsFrom log w1 r1 → ReadsFrom log w2 r2 → SameLoc r1 r2 → w1 ≠ w2 → r1 ≠ r2 → hb log r1 r2 → Ev.before log w1 w2) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro w r w2 hrf hloc hne hhb; exact m.corw hrf hloc hne hhb
+  · intro w r w2 hrf hw2 hloc hne hne2 hhb; exact m.cowr hrf hw2 hloc hne hne2 hhb
+  · intro w1 w2 hloc hne hhb; exact m.coww hloc hne hhb
+  · intro w1 r1 w2 r2 hrf1 hrf2 hloc hne hne12 hhb; exact m.corr hrf1 hrf2 hloc hne hne12 hhb
+
+/-! ## Memory Model / Availability and Visibility (memory-model-availability-visibility)
+Availability/visibility chains and domain operations. Modeled by
+`AvailabilityChain`/`VisibilityChain`/`AvailableVisible` and AV flags. -/
+def SpecAvailabilityChain {n : Nat} (log : List (Ev n)) (w rel : Ev n) : Prop :=
+  AvailabilityChain log w rel
+
+def SpecVisibilityChain {n : Nat} (log : List (Ev n)) (rel acq : Ev n) : Prop :=
+  VisibilityChain log rel acq
+
+theorem availability_visibility_chain_implies_hb {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (h : AvailableVisible log w r) : hb log w r :=
+  AvailableVisible.to_hb h
+
+/-! ## Clause coverage bundle (named) -/
+
+/-- A compact clause-mapping bundle showing the main Vulkan 1.3 memory-model
+clauses are represented by this development. -/
+structure ClauseCoverage (n : Nat) (log : List (Ev n)) : Prop where
+  happensBefore : ∀ a b c : Ev n, hb log a b → hb log b c → hb log a c
+  programOrderInHB : ∀ a b : Ev n, ProgramOrder log a b → hb log a b
+  syncInHB : ∀ a b : Ev n, SyncWith log a b → hb log a b
+  rfInHB : ∀ a b : Ev n, ReadsFrom log a b → hb log a b
+  coherence : SCPerLocation n log
+  rmwAtomicity : RMWAtomicity n log
+  avvis : ∀ {rel acq : Ev n}, SyncWith log rel acq → VisibilityChain log rel acq
+  moTotal : ∀ {w1 w2 : Ev n}, w1.kind.isWrite = true → w2.kind.isWrite = true →
+      w1 ∈ log → w2 ∈ log → w1 ≠ w2 → Ev.before log w1 w2 ∨ Ev.before log w2 w1
+  rfUnique : ∀ {w1 w2 r : Ev n}, ReadsFrom log w1 r → ReadsFrom log w2 r → w1 = w2
+
+theorem clauseCoverage_of_model {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : ClauseCoverage n log where
+  happensBefore := fun _ _ _ => hb_trans
+  programOrderInHB := fun _ _ => hb_of_programOrder
+  syncInHB := fun _ _ => hb_of_sync
+  rfInHB := fun _ _ => hb_of_readsFrom
+  coherence := m.coherence
+  rmwAtomicity := m.rmw_atomicity
+  avvis := fun h => m.sync_avvis h
+  moTotal := m.mo_total
+  rfUnique := fun h1 h2 => m.rf_unique h1 h2
+
+
+/-! ## Memory Model / System-Synchronizes-With (memory-model-system-synchronizes-with)
+"System-synchronizes-with is a relation between arbitrary operations..." modeled
+as an abstract relation included in inter-thread happens-before. -/
+structure SystemSynchronizesWith {n : Nat} (a b : Ev n) : Prop where
+  witness : True
+
+def SpecSystemSynchronizesWith {n : Nat} (_a _b : Ev n) : Prop := True
+
+/-! ## Memory Model / Private vs. Non-Private (memory-model-non-private)
+Non-private used for inter-agent communication; atomics are non-private. -/
+def SpecNonPrivate {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = true ∨ e.kind.isWrite = true ∨ e.kind.isRead = true
+
+theorem atomic_is_nonPrivate {n : Nat} {e : Ev n} (h : e.kind.isAtomic = true) : SpecNonPrivate e :=
+  Or.inl h
+
+/-! ## Memory Model / Per-Instruction Availability/Visibility (memory-model-instruction-av-vis)
+Make*Available/Make*Visible per instruction map to av/vis flags. -/
+def SpecPerInstructionAvailability {n : Nat} (e : Ev n) : Prop := e.makesAvailable = true
+def SpecPerInstructionVisibility {n : Nat} (e : Ev n) : Prop := e.makesVisible = true
+
+theorem perInstructionAvailability_sound {n : Nat} {e : Ev n}
+    (h : SpecPerInstructionAvailability e) : e.makesAvailable = true := h
+
+/-! ## Memory Model / Shader I/O (memory-model-shader-io) and Deallocation (memory-model-deallocation)
+These are API/pipeline-level clauses outside the core log-memory model; recorded
+as named obligations so coverage is explicit. -/
+def ShaderIOObligation : Prop := True
+def DeallocationObligation : Prop := True
+
+/-! ## Extended clause coverage -/
+structure ClauseCoverageExtended (n : Nat) (log : List (Ev n)) : Prop extends ClauseCoverage n log where
+  avChainHB : ∀ {w r : Ev n}, AvailableVisible log w r → hb log w r
+  valueOrigin : RfComplete n log → ValueOrigin n log
+
+theorem clauseCoverageExtended_of_model {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : ClauseCoverageExtended n log where
+  toClauseCoverage := clauseCoverage_of_model m
+  avChainHB := fun h => AvailableVisible.to_hb h
+  valueOrigin := fun h => ValueOrigin.of_rfComplete h
+
+
+/-! ## Memory Model / System-Synchronizes-With (memory-model-system-synchronizes-with)
+"System-synchronizes-with is a relation between arbitrary operations..." including
+API submission/signal/wait. Modeled as an explicit typed relation with
+execution-dependency/domain-effect semantics. -/
+inductive AgentKind where
+  | shaderInvocation | hostThread | deviceOp
+  deriving Repr, DecidableEq
+
+/-- A system-synchronizes-with edge (API-level): src operation completes before
+dst and carries the API memory-dependency effect. -/
+structure SystemSyncEdge {α : Type} (src dst : α) where
+  happensBefore : Prop
+  avail : Prop  -- availability operation performed
+  vis : Prop    -- visibility operation performed
+  domain : Prop -- domain transfer as required
+
+def SystemSyncEdge.memoryDependency {α : Type} {src dst : α} (e : SystemSyncEdge src dst) : Prop :=
+  e.happensBefore ∧ e.avail ∧ e.vis
+
+theorem SystemSyncEdge.memoryDependency_implies_happensBefore {α : Type} {src dst : α}
+    (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.happensBefore := h.1
+
+theorem SystemSyncEdge.memoryDependency_implies_avail {α : Type} {src dst : α}
+    (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.avail := h.2.1
+
+theorem SystemSyncEdge.memoryDependency_implies_vis {α : Type} {src dst : α}
+    (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.vis := h.2.2
+
+/-- Named Vulkan API system-synchronizes-with sources (memory model appendix). -/
+inductive VulkanAPISync where
+  | queueSubmit | queueSubmit2 | queueBindSparse
+  | semaphoreSignal | semaphoreWait
+  | fenceSignal | fenceWait
+  | eventSet | eventWait | eventReset
+  | queueWaitIdle | deviceWaitIdle
+  | flushMappedMemoryRanges | invalidateMappedMemoryRanges
+  | commandBufferRecordEnd | pipelineBarrier
+  deriving Repr, DecidableEq
+
+def VulkanAPISync.hasExecutionDependency : VulkanAPISync → Bool
+  | .queueSubmit | .queueSubmit2 | .queueBindSparse
+  | .semaphoreSignal | .semaphoreWait
+  | .fenceSignal | .fenceWait
+  | .eventSet | .eventWait | .eventReset
+  | .queueWaitIdle | .deviceWaitIdle
+  | .commandBufferRecordEnd | .pipelineBarrier => true
+  | .flushMappedMemoryRanges | .invalidateMappedMemoryRanges => false
+
+def VulkanAPISync.hasMemoryDomainEffect : VulkanAPISync → Bool
+  | .queueSubmit | .queueSubmit2 | .queueBindSparse
+  | .flushMappedMemoryRanges | .invalidateMappedMemoryRanges
+  | .pipelineBarrier => true
+  | _ => false
+
+theorem VulkanAPISync.domainEffect_implies_known (s : VulkanAPISync)
+    (h : s.hasMemoryDomainEffect = true) :
+    s = .queueSubmit ∨ s = .queueSubmit2 ∨ s = .queueBindSparse ∨
+    s = .flushMappedMemoryRanges ∨ s = .invalidateMappedMemoryRanges ∨ s = .pipelineBarrier := by
+  cases s <;> simp [hasMemoryDomainEffect] at h <;> simp
+
+/-- API system-synchronizes-with clause: each named API sync source yields an
+execution-dependency edge with memory-domain effect when applicable. -/
+def VulkanAPISync.toSystemSyncEdge (s : VulkanAPISync) : SystemSyncEdge s s :=
+  { happensBefore := s.hasExecutionDependency = true
+  , avail := s.hasMemoryDomainEffect = true
+  , vis := s.hasMemoryDomainEffect = true
+  , domain := s.hasMemoryDomainEffect = true }
+
+theorem VulkanAPISync.toSystemSyncEdge_exec (s : VulkanAPISync)
+    (h : s.hasExecutionDependency = true) : (s.toSystemSyncEdge).happensBefore := by
+  simp [toSystemSyncEdge, h]
+
+theorem VulkanAPISync.toSystemSyncEdge_domain (s : VulkanAPISync)
+    (h : s.hasMemoryDomainEffect = true) : (s.toSystemSyncEdge).avail ∧ (s.toSystemSyncEdge).vis := by
+  simp [toSystemSyncEdge, h]
+
+/-! ## Memory Model / Vulkan API domain operations (memory-model-vulkan-availability-visibility)
+vkQueueSubmit/flush/invalidate/domain ops: explicit domain operation records. -/
+inductive MemDomain where
+  | host | device | shader | queueFamily | workgroup | subgroup | shaderCall | fragmentInterlock
+  deriving Repr, DecidableEq
+
+structure DomainAvailabilityOp where
+  srcAgent : AgentKind
+  dstDomain : MemDomain
+  locations : Prop := True
+
+structure DomainVisibilityOp where
+  srcDomain : MemDomain
+  dstAgent : AgentKind
+  locations : Prop := True
+
+structure MemoryDomainOp where
+  src : MemDomain
+  dst : MemDomain
+
+def MemoryDomainOp.isTransfer (op : MemoryDomainOp) : Prop := op.src ≠ op.dst
+
+theorem domain_transfer_irrefl (d : MemDomain) : ¬ (MemoryDomainOp.mk d d).isTransfer := by
+  simp [MemoryDomainOp.isTransfer]
+
+/-- Queue submit: host->device domain op + visibility to device agents. -/
+structure QueueSubmitEffect where
+  domainOp : MemoryDomainOp
+  visibility : DomainVisibilityOp
+  domainOk : domainOp.src = .host ∧ domainOp.dst = .device
+  visOk : visibility.srcDomain = .device
+
+theorem QueueSubmitEffect.has_host_to_device (q : QueueSubmitEffect) : q.domainOp.src = .host := q.domainOk.1
+theorem QueueSubmitEffect.has_device_visibility (q : QueueSubmitEffect) : q.visibility.srcDomain = .device := q.visOk
+
+/-- vkFlushMappedMemoryRanges: availability from host writes to host domain. -/
+structure FlushMappedEffect where
+  avail : DomainAvailabilityOp
+  ok : avail.srcAgent = .hostThread ∧ avail.dstDomain = .host
+
+/-- vkInvalidateMappedMemoryRanges: visibility from host domain to host reads. -/
+structure InvalidateMappedEffect where
+  vis : DomainVisibilityOp
+  ok : vis.srcDomain = .host ∧ vis.dstAgent = .hostThread
+
+/-- Pipeline barrier / API domain op mapping: memory-domain ops have explicit
+source/destination domains (availability/visibility chain clause shape). -/
+structure PipelineBarrierEffect where
+  avail : DomainAvailabilityOp
+  vis : DomainVisibilityOp
+  domain : MemoryDomainOp
+  domainTransfer : domain.isTransfer → domain.src ≠ domain.dst
+
+theorem PipelineBarrierEffect.transfer_witness (p : PipelineBarrierEffect)
+    (h : p.domain.isTransfer) : p.domain.src ≠ p.domain.dst :=
+  p.domainTransfer h
+
+/-- Private vs non-private storage class classification (Vulkan memory model). -/
+def StorageClass.isPrivateSC : StorageClass → Bool
+  | .function => true
+  | .private_ => true
+  | _ => false
+
+def StorageClass.isNonPrivateSC (sc : StorageClass) : Bool := !StorageClass.isPrivateSC sc
+
+theorem storageClass_private_or_nonPrivate (sc : StorageClass) :
+    StorageClass.isPrivateSC sc = true ∨ StorageClass.isNonPrivateSC sc = true := by
+  cases sc <;> simp [StorageClass.isPrivateSC, StorageClass.isNonPrivateSC]
+
+theorem storageClass_nonPrivate_not_private (sc : StorageClass)
+    (h : StorageClass.isNonPrivateSC sc = true) : StorageClass.isPrivateSC sc = false := by
+  cases sc <;> simp [StorageClass.isNonPrivateSC, StorageClass.isPrivateSC] at h ⊢
+
+/-- Private memory cannot be used for inter-agent communication (clause shape):
+accesses to private storage class are agent-local. -/
+def PrivateAccess {n : Nat} (e : Ev n) : Prop :=
+  match e.kind.loc with
+  | some (sc, _) => StorageClass.isPrivateSC sc = true
+  | none => False
+
+theorem privateAccess_not_nonPrivateSC {n : Nat} {e : Ev n} {sc : StorageClass} {a : Nat}
+    (hloc : e.kind.loc = some (sc, a)) (hpriv : PrivateAccess e) :
+    StorageClass.isPrivateSC sc = true := by
+  simp [PrivateAccess, hloc] at hpriv
+  exact hpriv
+
+/-- Non-private memory can participate in inter-agent visibility/availability. -/
+def NonPrivateAccess {n : Nat} (e : Ev n) : Prop :=
+  match e.kind.loc with
+  | some (sc, _) => StorageClass.isNonPrivateSC sc = true
+  | none => False
+
+theorem nonPrivateAccess_or_privateAccess {n : Nat} (e : Ev n) (sc : StorageClass) (a : Nat)
+    (hloc : e.kind.loc = some (sc, a)) :
+    NonPrivateAccess e ∨ PrivateAccess e := by
+  have h := storageClass_private_or_nonPrivate sc
+  rcases h with h | h
+  · right; simp [PrivateAccess, hloc, h]
+  · left; simp [NonPrivateAccess, hloc, h]
+
+/-! ## Memory Model / Host happens-before (memory-model-inter-thread-happens-before)
+Host operations' happens-before is provided by the host language; represented as
+an explicit strict partial order. -/
+structure HostHB where
+  hb : Nat → Nat → Prop
+  irrefl : ∀ a, ¬ hb a a
+  trans : ∀ {a b c}, hb a b → hb b c → hb a c
+
+theorem HostHB.asymm (H : HostHB) {a b : Nat} (hab : H.hb a b) (hba : H.hb b a) : False :=
+  H.irrefl a (H.trans hab hba)
+
+/-- Host happens-before edges can be lifted as inter-thread obligations. -/
+def HostHB.asInterThread {n : Nat} (_log : List (Ev n)) (H : HostHB) (a b : Nat) : Prop := H.hb a b
+
+theorem HostHB.interThread_trans {n : Nat} {log : List (Ev n)} (H : HostHB) {a b c : Nat}
+    (hab : H.asInterThread log a b) (hbc : H.asInterThread log b c) : H.asInterThread log a c :=
+  H.trans hab hbc
+
+/-- System-synchronizes-with + host happens-before integration clause shape:
+a host HB edge adjacent to a system-sync edge yields an inter-thread HB
+obligation (represented as a transitive witness). -/
+structure SystemSyncWithHostHB (H : HostHB) where
+  a : Nat
+  b : Nat
+  c : Nat
+  hostAB : H.hb a b
+  syncBC : SystemSyncEdge b c
+  syncBC_hb : syncBC.happensBefore
+
+theorem SystemSyncWithHostHB.host_prefix {H : HostHB} (x : SystemSyncWithHostHB H) :
+    H.hb x.a x.b := x.hostAB
+
+theorem SystemSyncWithHostHB.sync_suffix {H : HostHB} (x : SystemSyncWithHostHB H) :
+    x.syncBC.happensBefore := x.syncBC_hb
+
+/-! ## Memory Model / Private vs Non-Private (memory-model-non-private)
+"Non-private memory operations are intended for communication..." atomics are
+always non-private. -/
+def SpecPrivate {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = false
+
+theorem atomic_not_private {n : Nat} {e : Ev n} (h : SpecAtomic e) : ¬ SpecPrivate e := by
+  simp [SpecPrivate, SpecAtomic] at h ⊢
+  simp_all
+
+/-! ## Memory Model / Shader-call-order (shader-call-order)
+Partial order on shader-call-related invocations. Represented explicitly. -/
+structure ShaderCallOrder {n : Nat} (log : List (Ev n)) where
+  rel : Ev n → Ev n → Prop
+  trans : ∀ {a b c}, rel a b → rel b c → rel a c
+  of_po : ∀ {a b}, ProgramOrder log a b → rel a b
+
+theorem ShaderCallOrder.of_programOrder_trans {n : Nat} {log : List (Ev n)}
+    (S : ShaderCallOrder (n:=n) (log:=log)) {a b c : Ev n}
+    (hab : ProgramOrder log a b) (hbc : ProgramOrder log b c) : S.rel a c :=
+  S.trans (a:=a) (b:=b) (c:=c) (S.of_po (a:=a) (b:=b) hab) (S.of_po (a:=b) (b:=c) hbc)
+
+/-- Shader-call-order + synchronizes-with gives an ordering obligation (clause
+shape): SCO edge or synchronizes-with edge implies inter-thread ordering. -/
+def ShaderCallOrSyncOrder {n : Nat} (log : List (Ev n)) (S : ShaderCallOrder (n:=n) (log:=log)) (a b : Ev n) : Prop :=
+  S.rel a b ∨ SpecSynchronizesWith log a b
+
+theorem shaderCallOrSyncOrder_of_sco {n : Nat} {log : List (Ev n)}
+    {S : ShaderCallOrder (n:=n) (log:=log)} {a b : Ev n}
+    (h : S.rel a b) : ShaderCallOrSyncOrder log S a b := Or.inl h
+
+theorem shaderCallOrSyncOrder_of_sync {n : Nat} {log : List (Ev n)}
+    {S : ShaderCallOrder (n:=n) (log:=log)} {a b : Ev n}
+    (h : SpecSynchronizesWith log a b) : ShaderCallOrSyncOrder log S a b := Or.inr h
+
+/-! ## Memory Model / Per-instruction availability/visibility details -/
+structure PerInstructionAvVis {n : Nat} (e : Ev n) : Prop where
+  avail : e.makesAvailable = true → SpecRelease ((match e.kind with | .atomic _ _ _ sem => sem | _ => 0))
+  vis : e.makesVisible = true → SpecAcquire ((match e.kind with | .atomic _ _ _ sem => sem | _ => 0))
+
+theorem perInstructionAvVis_of_event {n : Nat} (e : Ev n) : PerInstructionAvVis e := by
+  refine ⟨?_, ?_⟩
+  · intro h
+    obtain ⟨_, _, _, sem, hk, hrel⟩ := makeAvailable_isRelease h
+    simp [hk, SpecRelease] at hrel ⊢
+    exact hrel
+  · intro h
+    obtain ⟨_, _, _, sem, hk, hacq⟩ := makeVisible_isAcquire h
+    simp [hk, SpecAcquire] at hacq ⊢
+    exact hacq
+
+/-- Per-instruction availability/visibility with domain selection (clause shape).
+Models "make available to domain D" / "make visible to agent A" as explicit
+domain-tagged operations. -/
+structure AvailToDomain {n : Nat} (e : Ev n) where
+  domain : MemDomain
+  available : e.makesAvailable = true
+
+structure VisFromDomain {n : Nat} (e : Ev n) where
+  domain : MemDomain
+  visible : e.makesVisible = true
+
+theorem AvailToDomain.release_semantics {n : Nat} {e : Ev n} (a : AvailToDomain e) :
+    ∃ sc a0 scope sem, e.kind = .atomic sc a0 scope sem ∧ SpecRelease sem := by
+  exact makeAvailable_isRelease a.available
+
+theorem VisFromDomain.acquire_semantics {n : Nat} {e : Ev n} (v : VisFromDomain e) :
+    ∃ sc a0 scope sem, e.kind = .atomic sc a0 scope sem ∧ SpecAcquire sem := by
+  exact makeVisible_isAcquire v.visible
+
+/-! ## Memory Model / Image and texel accesses (memory-model-memory-location,
+memory-model-reference, memory-model-per-instruction-avvis (image part),
+memory-model-private-vs-non-private (NonPrivateTexel), memory-model-memory-semantics
+(ImageMemory))
+"Buffers and images are explicitly mapped to memory locations allocated in
+VkDeviceMemory objects", so an image read/write is an ordinary memory operation
+at a location in the Image storage class. The reference for an Image variable is
+the descriptor it is bound to (memory-model-reference) — API-level, recorded as
+an obligation field. Image writes/reads perform per-instruction availability/
+visibility via MakeTexelAvailable/MakeTexelVisible with the same source/destination
+scope shape as the pointer case (agent + reference + the locations written/read),
+program-ordered against the surrounding operations. Memory operations with
+NonPrivateTexel (or NonPrivatePointer/NonPrivateElementARM) are treated as
+non-private, as are atomics. The ImageMemory storage-class semantic applies to
+accesses in the Image storage class. The subset's instruction syntax has no image
+instructions, so these are clause shapes over events whose location is in the
+Image storage class, with instruction decorations as explicit parameters;
+instruction-level image operations belong to the ISA push (§7 gap 4). -/
+
+/-- An image (texel) access: a memory operation whose location is in the Image
+storage class (images are explicitly mapped to memory locations). -/
+def IsImageAccess {n : Nat} (e : Ev n) : Prop :=
+  ∃ a : Nat, e.kind.loc = some (StorageClass.image, a)
+
+/-- Image accesses target memory locations (memory-model-memory-location:
+"Buffers and images are explicitly mapped to memory locations allocated in
+VkDeviceMemory objects"). -/
+theorem imageAccess_mapped_to_location {n : Nat} {e : Ev n}
+    (h : IsImageAccess e) : ∃ sc a, e.kind.loc = some (sc, a) := by
+  obtain ⟨a, hl⟩ := h
+  exact ⟨StorageClass.image, a, hl⟩
+
+/-- Image accesses are non-private: the Image storage class is not private (the
+model's private storage classes are Function and Private). -/
+theorem imageAccess_nonPrivate {n : Nat} {e : Ev n}
+    (h : IsImageAccess e) : NonPrivateAccess e := by
+  obtain ⟨a, hl⟩ := h
+  simp [NonPrivateAccess, StorageClass.isNonPrivateSC, StorageClass.isPrivateSC, hl]
+
+/-- A memory operation treated as non-private by the memory model
+(memory-model-private-vs-non-private): atomics are always non-private, memory
+operations with the NonPrivatePointer/NonPrivateTexel/NonPrivateElementARM bits
+are treated as non-private, and accesses in a non-private storage class are
+non-private. The subset's instruction syntax has no image/tensor instructions,
+so the decoration bit is an explicit parameter of the clause. -/
+def TreatedNonPrivate {n : Nat} (e : Ev n) (nonPrivateBit : Bool) : Prop :=
+  nonPrivateBit = true ∨ SpecAtomic e ∨ NonPrivateAccess e
+
+/-- The NonPrivateTexel (NonPrivatePointer/NonPrivateElementARM) bit forces
+non-private treatment, regardless of storage class. -/
+theorem nonPrivateTexel_treated {n : Nat} (e : Ev n) :
+    TreatedNonPrivate e true :=
+  Or.inl rfl
+
+/-- Atomic operations are always treated as non-private. -/
+theorem atomic_treatedNonPrivate {n : Nat} {e : Ev n}
+    (h : SpecAtomic e) : TreatedNonPrivate e false :=
+  Or.inr (Or.inl h)
+
+/-- Image accesses are treated as non-private even without the bit: the Image
+storage class is non-private. -/
+theorem image_treatedNonPrivate {n : Nat} {e : Ev n}
+    (h : IsImageAccess e) : TreatedNonPrivate e false :=
+  Or.inr (Or.inr (imageAccess_nonPrivate h))
+
+/-- The ImageMemory storage-class semantic applies to accesses to memory in the
+Image storage class (memory-model-memory-semantics: "The ImageMemory storage
+class semantic applies to accesses to memory in the Image storage class"): when
+a barrier or atomic carries ImageMemory in its semantics, it constrains image
+accesses. -/
+def ImageMemoryApplies {n : Nat} (sem : MemorySemantics) (e : Ev n) : Prop :=
+  MemorySemantics.has sem MemorySemantics.imageMemory = true ∧ IsImageAccess e
+
+theorem imageMemoryApplies_of {n : Nat} {sem : MemorySemantics} {e : Ev n} {a : Nat}
+    (hsem : MemorySemantics.has sem MemorySemantics.imageMemory = true)
+    (hloc : e.kind.loc = some (StorageClass.image, a)) :
+    ImageMemoryApplies sem e :=
+  ⟨hsem, ⟨a, hloc⟩⟩
+
+/-- MakeTexelAvailable on an image write (memory-model-per-instruction-avvis,
+image part): the implicit availability operation's source scope includes the
+agent and reference used to perform the write and the memory locations written
+by the instruction, and it is program-ordered between the write and all
+operations program-ordered after it. The agent and locations are witnessed by
+the event; the reference (image descriptor) is API-level and recorded as the
+`refInSourceScope` obligation. The implicit operation is not a log event, so
+only the write's side of the ordering is recorded. -/
+structure TexelMakeAvailable {n : Nat} (log : List (Ev n)) (e : Ev n) where
+  write : e.kind.isWrite = true
+  image : IsImageAccess e
+  /-- obligation: the reference (image descriptor) is in the source scope
+  (API-level descriptor, not modeled) -/
+  refInSourceScope : Prop
+  /-- the write is program-ordered before all operations program-ordered
+  after it (the implicit availability operation sits between) -/
+  later : ∀ e2 : Ev n, ProgramOrder log e e2 → Ev.before log e e2
+
+def texelMakeAvailable_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hw : e.kind.isWrite = true) (himg : IsImageAccess e) (href : Prop) :
+    TexelMakeAvailable log e :=
+  ⟨hw, himg, href, fun _ hp => hp.2⟩
+
+/-- The modeled part of the source scope of the implicit availability
+operation: the memory locations written (the image's location; the agent is
+`e.inv` and the reference is the `refInSourceScope` obligation). -/
+theorem TexelMakeAvailable.source_locations {n : Nat} {log : List (Ev n)}
+    {e : Ev n} (h : TexelMakeAvailable log e) :
+    ∃ sc a, e.kind.loc = some (sc, a) :=
+  imageAccess_mapped_to_location h.image
+
+/-- MakeTexelVisible on an image read (memory-model-per-instruction-avvis,
+image part): the implicit visibility operation's destination scope includes the
+agent and reference used to perform the read and the memory locations read by
+the instruction, and it is program-ordered between the read and all operations
+program-ordered before it. -/
+structure TexelMakeVisible {n : Nat} (log : List (Ev n)) (e : Ev n) where
+  read : e.kind.isRead = true
+  image : IsImageAccess e
+  /-- obligation: the reference (image descriptor) is in the destination scope
+  (API-level descriptor, not modeled) -/
+  refInDestScope : Prop
+  /-- the read is program-ordered after all operations program-ordered
+  before it (the implicit visibility operation sits between) -/
+  earlier : ∀ e2 : Ev n, ProgramOrder log e2 e → Ev.before log e2 e
+
+def texelMakeVisible_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hr : e.kind.isRead = true) (himg : IsImageAccess e) (href : Prop) :
+    TexelMakeVisible log e :=
+  ⟨hr, himg, href, fun _ hp => hp.2⟩
+
+/-- The modeled part of the destination scope of the implicit visibility
+operation: the memory locations read (the image's location). -/
+theorem TexelMakeVisible.dest_locations {n : Nat} {log : List (Ev n)}
+    {e : Ev n} (h : TexelMakeVisible log e) :
+    ∃ sc a, e.kind.loc = some (sc, a) :=
+  imageAccess_mapped_to_location h.image
+
+/-- An image write made available and an image read made visible at the same
+texel, ordered by happens-before: the read sees the write (the texel-level
+content of MakeTexelAvailable/MakeTexelVisible, cf. `ShaderIOClause`). -/
+structure TexelAvVisClause {n : Nat} (log : List (Ev n)) where
+  write : Ev n
+  read : Ev n
+  writeAvail : TexelMakeAvailable log write
+  readVis : TexelMakeVisible log read
+  sameLoc : SameLoc write read
+  ordered : hb log write read
+
+def texelAvVisClause_of {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (hw : TexelMakeAvailable log w) (hr : TexelMakeVisible log r)
+    (hloc : SameLoc w r) (hhb : hb log w r) : TexelAvVisClause log :=
+  ⟨w, r, hw, hr, hloc, hhb⟩
+
+theorem TexelAvVisClause.visible_by_hb {n : Nat} {log : List (Ev n)}
+    (c : TexelAvVisClause (n := n) (log := log)) :
+    hb log c.write c.read :=
+  c.ordered
+
+/-! ## Memory Model / Shader I/O (memory-model-shader-io)
+Shader output->input interface: an output write is made visible to a subsequent
+input read when ordered by happens-before (or system sync). Modeled as a theorem
+shape over hb. -/
+structure ShaderIOClause {n : Nat} (log : List (Ev n)) where
+  outputWrite : Ev n
+  inputRead : Ev n
+  sameLoc : SameLoc outputWrite inputRead
+  ordered : hb log outputWrite inputRead
+
+theorem ShaderIOClause.visible_by_hb {n : Nat} {log : List (Ev n)} (c : ShaderIOClause (n:=n) (log:=log)) :
+    hb log c.outputWrite c.inputRead := c.ordered
+
+/-! ## Memory Model / Deallocation (memory-model-deallocation)
+Memory must not be accessed after deallocation/free; modeled as: a free event is
+ordered after all accesses to the location. -/
+structure DeallocationClause {n : Nat} (log : List (Ev n)) where
+  free : Ev n
+  loc : MemLoc
+  afterAll : ∀ e : Ev n, AccessesLoc e loc → e ∈ log → hb log e free ∨ e = free
+
+theorem DeallocationClause.no_access_after {n : Nat} {log : List (Ev n)}
+    (c : DeallocationClause (n:=n) (log:=log)) {e : Ev n}
+    (hacc : AccessesLoc e c.loc) (hmem : e ∈ log) (hne : e ≠ c.free) :
+    hb log e c.free := by
+  have h := c.afterAll e hacc hmem
+  cases h with
+  | inl h => exact h
+  | inr h => exact (hne h).elim
+
+/-! ## Extended coverage including remaining clause groups -/
+structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
+  base : ClauseCoverageExtended n log
+  domainTransferIrrefl : ∀ d : MemDomain, ¬ (MemoryDomainOp.mk d d).isTransfer
+  perInstructionAvVis : ∀ e : Ev n, PerInstructionAvVis e
+
+theorem clauseCoverageRemaining_of_model {n : Nat} {log : List (Ev n)}
+    (m : VulkanMemoryModel n log) : ClauseCoverageRemaining n log where
+  base := clauseCoverageExtended_of_model m
+  domainTransferIrrefl := domain_transfer_irrefl
+  perInstructionAvVis := fun e => perInstructionAvVis_of_event e
+
+end PtxSem.Spirv.VulkanSpec

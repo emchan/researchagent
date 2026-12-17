@@ -1,0 +1,172 @@
+module
+
+public import Mathlib.Data.Int.Basic
+
+@[expose] public section
+
+/-! SPIR-V instruction syntax for a small compute subset.
+
+This is the syntax half of a first, bounded port of TensorLean's ISA layer to
+SPIR-V (see `SPIRV_PORT.md` at the repository root). It follows the shape of
+`PtxSem.Semantics.Syntax`: an instruction is an inductive datatype, types and
+result ids are numbered (`Id`), and a module is a flat array of instructions.
+
+The subset is the scalar core of a compute shader: type declarations, constants,
+variables, loads and stores, integer and float arithmetic, workgroup barriers,
+and a few atomics. It is deliberately small; vectors, control flow, cooperative
+matrix operations and the Vulkan memory model are not modelled yet. -/
+
+namespace PtxSem.Spirv
+
+/-- A SPIR-V result id or type id: ids are numbered within a module. -/
+abbrev Id := Nat
+
+/-- Storage classes of the subset (SPIR-V `Storage Class`). -/
+inductive StorageClass
+  | function
+  | private_
+  | workgroup
+  | uniform
+  | storageBuffer
+  | pushConstant
+  | input
+  | output
+  | crossWorkgroup
+  | image
+  deriving Repr, DecidableEq
+
+/-- Execution and memory scopes (SPIR-V `Scope`), as Vulkan uses them. -/
+inductive Scope
+  | crossDevice
+  | device
+  | workgroup
+  | subgroup
+  | invocation
+  | queueFamily
+  deriving Repr, DecidableEq
+
+/-- The scope of a `Scope` operand's value, `none` if it is not one. -/
+def Scope.fromNat? : Nat → Option Scope
+  | 0 => some .crossDevice
+  | 1 => some .device
+  | 2 => some .workgroup
+  | 3 => some .subgroup
+  | 4 => some .invocation
+  | 5 => some .queueFamily
+  | _ => none
+
+/-- Memory semantics are a bit mask (SPIR-V `Memory Semantics`). -/
+abbrev MemorySemantics := Nat
+
+namespace MemorySemantics
+
+def acquire : MemorySemantics := 0x2
+def release : MemorySemantics := 0x4
+def acquireRelease : MemorySemantics := 0x8
+def sequentiallyConsistent : MemorySemantics := 0x10
+def uniformMemory : MemorySemantics := 0x40
+def subgroupMemory : MemorySemantics := 0x80
+def workgroupMemory : MemorySemantics := 0x100
+def crossWorkgroupMemory : MemorySemantics := 0x200
+def imageMemory : MemorySemantics := 0x800
+def makeAvailable : MemorySemantics := 0x2000
+def makeVisible : MemorySemantics := 0x4000
+def volatile : MemorySemantics := 0x8000
+
+/-- Whether bit `bit` is set in `m`. -/
+def has (m bit : MemorySemantics) : Bool := m &&& bit ≠ 0
+
+end MemorySemantics
+
+/-- A SPIR-V type of the subset, as a type declaration gives it. -/
+inductive SpvTy
+  | void
+  | bool
+  | int (width : Nat) (signed : Bool)
+  | float (width : Nat)
+  | pointer (sc : StorageClass) (pointee : Id)
+  deriving Repr, DecidableEq
+
+/-- Integer binary operations of the subset (`OpIAdd` and friends). -/
+inductive IOp
+  | add
+  | sub
+  | mul
+  | sdiv
+  | udiv
+  | smod
+  | umod
+  | and
+  | or
+  | xor
+  | shl
+  | shr
+  deriving Repr, DecidableEq
+
+/-- Float binary operations of the subset (`OpFAdd` and friends). -/
+inductive FOp
+  | add
+  | sub
+  | mul
+  | div
+  deriving Repr, DecidableEq
+
+/-- Atomic operations of the subset (`OpAtomicIAdd` and friends). -/
+inductive AtomOp
+  | iadd
+  | isub
+  | umin
+  | umax
+  | smin
+  | smax
+  | and
+  | or
+  | xor
+  | exchange
+  | compareExchange
+  deriving Repr, DecidableEq
+
+/-- A SPIR-V instruction of the subset.
+
+The id conventions are SPIR-V's: `ty` is a result-type id, `id` the result id
+(none for instructions without a result), and the operands are ids of earlier
+results. `barrier` is `OpBarrier` (execution and memory scope workgroup,
+acquire-release on workgroup memory, implied); `controlBarrier` and
+`memoryBarrier` carry their scope and semantics operands. -/
+inductive Op where
+  | typeVoid (id : Id)
+  | typeBool (id : Id)
+  | typeInt (id : Id) (width : Nat) (signed : Bool)
+  | typeFloat (id : Id) (width : Nat)
+  | typePointer (id : Id) (sc : StorageClass) (pointee : Id)
+  | constantInt (ty id : Id) (value : Int)
+  | constantFloat (ty id : Id) (bits : Int)
+  | variable (ty id : Id) (sc : StorageClass)
+  | load (ty id ptr : Id)
+  | store (ptr value : Id)
+  /-- `OpSelect`: result is `obj1` if the condition is nonzero, else `obj2`. -/
+  | select (ty r cond obj1 obj2 : Id)
+  /-- `OpSNegate`: the two's-complement negation of an integer. -/
+  | ineg (ty r a : Id)
+  /-- `OpCopyObject`: the result is the operand. -/
+  | copy (ty r a : Id)
+  /-- `OpUConvert`: the operand reduced to the result's unsigned width. -/
+  | uconvert (ty r a : Id)
+  /-- `OpSConvert`: the operand reduced to the result's width (signedness-agnostic in this skeleton). -/
+  | sconvert (ty r a : Id)
+  /-- `OpShiftLeftLogical`: the first operand shifted left by the second. -/
+  | shl (ty r a b : Id)
+  | ibin (op : IOp) (ty id a b : Id)
+  | fbin (op : FOp) (ty id a b : Id)
+  | barrier
+  | controlBarrier (exec : Id) (mem : Id) (sem : Id)
+  | memoryBarrier (mem : Id) (sem : Id)
+  /-- `OpAtomic*`: result type and id, pointer, scope, memory semantics, value;
+  the comparand is `OpAtomicCompareExchange`'s. -/
+  | atom (op : AtomOp) (ty id ptr scope sem value : Id) (comparand : Option Id := none)
+  | return
+
+/-- A SPIR-V module: its instructions in order. -/
+abbrev Module := Array Op
+
+end PtxSem.Spirv

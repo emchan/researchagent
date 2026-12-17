@@ -1,0 +1,36 @@
+diff --git a/lean/PtxSem/Symbolic/SymRegs.lean b/lean/PtxSem/Symbolic/SymRegs.lean
+index 44ad20f..86d45c7 100644
+--- a/lean/PtxSem/Symbolic/SymRegs.lean
++++ b/lean/PtxSem/Symbolic/SymRegs.lean
+@@ -33,8 +33,8 @@ instance : Inhabited SymRegs := ⟨{}⟩
+ 
+ namespace SymRegs
+ 
+-def get (r : SymRegs) (τ : Ty) (i : Nat) : SymTerm := r.map.getD (tyCode τ, i) (.var (.initReg (tyCode τ) i))
+-def set (r : SymRegs) (τ : Ty) (i : Nat) (v : SymTerm) : SymRegs := { r with map := r.map.insert (tyCode τ, i) v }
++@[expose] def get (r : SymRegs) (τ : Ty) (i : Nat) : SymTerm := r.map.getD (tyCode τ, i) (.var (.initReg (tyCode τ) i))
++@[expose] def set (r : SymRegs) (τ : Ty) (i : Nat) (v : SymTerm) : SymRegs := { r with map := r.map.insert (tyCode τ, i) v }
+ 
+ /-- A shared symbol's address, `off` past the thread's CTA's shared address (`base`), in `w` bits. -/
+ def sharedAddr (r : SymRegs) (w : Width) (off : Int) : SymTerm :=
+diff --git a/lean/PtxSem/Symbolic/SymTerm.lean b/lean/PtxSem/Symbolic/SymTerm.lean
+index a5d8ce6..f5c8869 100644
+--- a/lean/PtxSem/Symbolic/SymTerm.lean
++++ b/lean/PtxSem/Symbolic/SymTerm.lean
+@@ -660,6 +660,7 @@ address `x` the value `env` gives that cell (`Var.initCell`), the other symbols
+   | .initCell w, x => env (.initCell x w)
+   | f, x => f.eval x
+ 
++@[expose]
+ def Fn2.eval : Fn2 → ℤ → ℤ → Option ℤ
+   | .ibin op t, x, y => (op.eval t (t.read x) (t.read y)).map (· % 2 ^ t.width.bits)
+   | .shl t, x, n => some (x * 2 ^ (min n.toNat t.width.bits) % 2 ^ t.width.bits)
+@@ -890,7 +891,7 @@ where
+ 
+ /-- The value under an assignment of the variables; `none` if it reaches `unknown` or an unassigned
+ variable (a `selp` evaluates only the operand it picks). -/
+-@[implemented_by evalShared]
++@[expose, implemented_by evalShared]
+ def eval (env : Var → Option ℤ) : SymTerm → Option ℤ
+   | .const z => some z
+   | .var v => env v

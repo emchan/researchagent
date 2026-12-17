@@ -1,0 +1,12 @@
+/.lake/
+/lean/.lake/
+/specs/.lake/
+/proofs/.lake/
+*.olean
+*.ilean
+*.c
+*.o
+__pycache__/
+.DS_Store
+/logs/
+/.cache/
