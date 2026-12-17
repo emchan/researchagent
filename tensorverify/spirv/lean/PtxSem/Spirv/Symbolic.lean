@@ -48,6 +48,13 @@ inductive SymExpr where
   conventions: `tmod` (`OpSRem`) when `trunc`, `%` (`OpUMod`) otherwise;
   same operand reduction and zero totalization as `idiv`. -/
   | imod (w : Nat) (trunc : Bool) (a b : SymExpr)
+  /-- Logical/arithmetic shift right at width `w`, mirroring `intBin`'s
+  `shr`: the (width-reduced) shift amount must be below the width
+  (exec reports `wrong` otherwise, totalized to 0 here), the dividend is
+  width-reduced, and the division is Euclidean (`/`); on a non-negative
+  dividend this equals the truncated form `intBin` uses for signed
+  types. -/
+  | shr (w : Nat) (a b : SymExpr)
   deriving Repr, DecidableEq
 
 /-- Evaluate an expression under a valuation of its variables. `ite` takes the
@@ -74,6 +81,10 @@ def SymExpr.eval (σ : Nat → Int) : SymExpr → Int
     if b.eval σ % 2 ^ w = 0 then 0
     else if trunc then (a.eval σ % 2 ^ w).tmod (b.eval σ % 2 ^ w)
       else (a.eval σ % 2 ^ w) % (b.eval σ % 2 ^ w)
+  | .shr w a b =>
+    if (b.eval σ % 2 ^ w).toNat < w then
+      (a.eval σ % 2 ^ w) / (2 ^ (b.eval σ % 2 ^ w).toNat)
+    else 0
 
 @[simp] theorem SymExpr.eval_add (σ : Nat → Int) (a b : SymExpr) :
     (SymExpr.add a b).eval σ = a.eval σ + b.eval σ := rfl
@@ -179,17 +190,18 @@ def SymExpr.ofIBin (w : Nat) : IOp → SymExpr → SymExpr → SymExpr
   | .udiv, a, b => .idiv w false a b
   | .smod, a, b => .imod w true a b
   | .umod, a, b => .imod w false a b
-  | _, a, _ => a
+  | .shl, a, b => .shl a (.emod b w)
+  | .shr, a, b => .shr w a b
 
 /-- ibin ops with a symbolic expression/soundness mapping. -/
 def IOp.symSupported : IOp → Bool
   | .add | .sub | .mul | .and | .or | .xor
-  | .sdiv | .udiv | .smod | .umod => true
-  | _ => false
+  | .sdiv | .udiv | .smod | .umod
+  | .shl | .shr => true
 
 theorem SymExpr.ofIBin_unsupported (w : Nat) (op : IOp) (a b : SymExpr)
     (h : op.symSupported = false) : SymExpr.ofIBin w op a b = a := by
-  cases op <;> simp [IOp.symSupported] at h <;> simp [SymExpr.ofIBin]
+  cases op <;> simp [IOp.symSupported] at h
 
 /-- Fold an addition of two already-simplified expressions. -/
 def SymExpr.foldAdd : SymExpr → SymExpr → SymExpr
@@ -223,6 +235,7 @@ def SymExpr.simplify : SymExpr → SymExpr
   | .emod a w => .emod a.simplify w
   | .idiv w trunc a b => .idiv w trunc a.simplify b.simplify
   | .imod w trunc a b => .imod w trunc a.simplify b.simplify
+  | .shr w a b => .shr w a.simplify b.simplify
 
 /-- Simplify a register value's expression. -/
 def SymVal.simplify : SymVal → SymVal
@@ -332,6 +345,9 @@ theorem SymExpr.eval_simplify (σ : Nat → Int) : ∀ e : SymExpr, e.simplify.e
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
   | .imod _ _ a b => by
+    simp only [SymExpr.simplify, SymExpr.eval,
+      SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
+  | .shr _ a b => by
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
 
@@ -2124,6 +2140,180 @@ theorem step_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c
     (hexec : exec (.ibin op ty r a b) c = .next c') :
     MatchWith σ (st.step sm (.ibin op ty r a b)).1 (st.step sm (.ibin op ty r a b)).2 c' :=
   ⟨symIBin_divmod_sound hM.1 hty ha hb hwa hwb hop hexec, hM.2⟩
+
+/-- **Step soundness for `OpShiftLeftLogical` via `.ibin .shl`.** The
+symbolic result matches `symShl`'s shape (the shift amount reduced
+modulo the operand width), so the same `mul_pow_two_emod` argument
+applies. -/
+theorem symIBin_shl_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {sg : Bool} {op : IOp} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shl)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    Match σ (s.symIBin op r a b) sm c' := by
+  have hca : c.vals a = some (.int (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.1 a wa ea ha
+  have hcb : c.vals b = some (.int (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.1 b wb eb hb
+  rcases hop with rfl
+  simp only [exec, hty, hca, hcb, ite_true, true_and, intBin] at hexec
+  by_cases hk : (eb.eval σ % 2 ^ w).toNat < w
+  · simp [hk] at hexec
+    cases hexec
+    have hmain : (ea.eval σ * 2 ^ (eb.eval σ % 2 ^ w).toNat) % 2 ^ w =
+        ((ea.eval σ % 2 ^ w) * 2 ^ (eb.eval σ % 2 ^ w).toNat) % 2 ^ w :=
+      mul_pow_two_emod (ea.eval σ) hk
+    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    · intro j w' e' hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+        rw [Config.setVal_vals, hwa]
+        rw [show (SymExpr.eval σ (SymExpr.ofIBin w IOp.shl ea.simplify eb.simplify)) =
+            ea.eval σ * 2 ^ (eb.eval σ % 2 ^ w).toNat by
+          simp [SymExpr.ofIBin, SymExpr.eval, SymExpr.eval_simplify]]
+        exact congrArg (fun z => some (Val.int z w)) hmain.symm
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.1 j w' e' hj
+    · intro j sc a' hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.1 j sc a' hj
+    · intro j w' e' hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2 j w' e' hj
+  · simp [hk] at hexec
+
+/-- **Step soundness for shift-right via `.ibin .shr`.** The symbolic
+evaluation uses Euclidean division on the width-reduced dividend, which
+`intBin` matches exactly for unsigned types and, on a non-negative
+dividend, for signed types via `Int.tdiv_eq_ediv`. -/
+theorem symIBin_shr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {sg : Bool} {op : IOp} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    Match σ (s.symIBin op r a b) sm c' := by
+  have hca : c.vals a = some (.int (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.1 a wa ea ha
+  have hcb : c.vals b = some (.int (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.1 b wb eb hb
+  have hx : 0 ≤ ea.eval σ % 2 ^ w := Int.emod_nonneg (ea.eval σ) (by positivity)
+  rcases hop with rfl
+  simp only [exec, hty, hca, hcb, ite_true, true_and, intBin] at hexec
+  by_cases hk : (eb.eval σ % 2 ^ w).toNat < w
+  · simp [hk] at hexec
+    by_cases hsg : sg = true
+    · simp [hsg] at hexec
+      cases hexec
+      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, hwa]
+          simp [SymExpr.ofIBin, SymExpr.eval, SymExpr.eval_simplify, hk,
+            Int.tdiv_eq_ediv, hx]
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2 j w' e' hj
+    · simp [hsg] at hexec
+      cases hexec
+      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, hwa]
+          simp [SymExpr.ofIBin, SymExpr.eval, SymExpr.eval_simplify, hk]
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2 j w' e' hj
+  · simp [hk] at hexec
+
+/-- Step soundness for `OpShiftLeftLogical` via `SymState`. -/
+theorem step_ibin_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shl)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.ibin op ty r a b)).1 (st.step sm (.ibin op ty r a b)).2 c' :=
+  ⟨symIBin_shl_sound hM.1 hty ha hb hwa hwb hop hexec, hM.2⟩
+
+/-- Step soundness for shift-right via `SymState`. -/
+theorem step_ibin_shr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.ibin op ty r a b)).1 (st.step sm (.ibin op ty r a b)).2 c' :=
+  ⟨symIBin_shr_sound hM.1 hty ha hb hwa hwb hop hexec, hM.2⟩
 
 /-- Step soundness for a load through `SymState`. -/
 theorem step_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}

@@ -45,6 +45,8 @@ def SymExpr.toTerm (t : ITy) : SymExpr → SymTerm
   | .bxor _ a b => .app2 (.ibin .xor t) (a.toTerm t) (b.toTerm t)
   | .idiv _ _ a b => .app2 (.ibin .div t) (a.toTerm t) (b.toTerm t)
   | .imod _ _ a b => .app2 (.ibin .rem t) (a.toTerm t) (b.toTerm t)
+  | .shl a b => .app2 (.shl t) (a.toTerm t) (b.toTerm t)
+  | .shr _ a b => .app2 (.shr t) (a.toTerm t) (b.toTerm t)
   | _ => .unknown
 
 /-- On unsigned integers the existing `Fn2` arithmetic is the modular operation. -/
@@ -100,6 +102,7 @@ theorem SymExpr.simplify_supported {tw : Nat} : ∀ e : SymExpr,
   | .emod _ _, h => by simp [SymExpr.Supported] at h
   | .idiv _ _ _ _, h => by simp [SymExpr.Supported] at h
   | .imod _ _ _ _, h => by simp [SymExpr.Supported] at h
+  | .shr _ _ _, h => by simp [SymExpr.Supported] at h
 
 
 /-- **First bridge soundness.** For supported expressions the existing symbolic
@@ -525,6 +528,159 @@ theorem stepPaths_ibin_divmod_matchTermsMap {t : ITy} {st : SymState} {r : _root
   simp [SymState.stepPaths, SymState.step] at hmem
   rcases hmem with ⟨rfl, rfl⟩
   exact step_ibin_divmod_matchTermsMap h ha hb hop
+
+/-- `.ibin IOp.shl` preserves term correspondence on non-destination
+registers (frame): the shift's destination term is not claimed, matching
+the dedicated `OpShl` frame bridges. -/
+theorem step_ibin_shl_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {op : IOp} {ty r a b : Id}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.ibin op ty r a b)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.ibin op ty r a b)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symIBin]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases hb : (st.regs b).map SymVal.simplify with
+      | none => simp
+      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Map variant of `step_ibin_shl_matchTerms_frame`. -/
+theorem step_ibin_shl_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r a b : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.ibin op ty r a b)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.ibin op ty r a b)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symIBin]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases hb : (st.regs b).map SymVal.simplify with
+      | none => simp
+      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Path-carrying frame bridge for `.ibin IOp.shl`. -/
+theorem stepPaths_ibin_shl_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r a b : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r a b) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_ibin_shl_matchTermsMap_frame h
+
+/-- Shift-right variant of `symIBin_matchTerms`: the result term is the
+`Fn2.shr` application on the operands' simplified terms. -/
+theorem symIBin_shr_matchTerms {t : ITy} {s : SymRegs} {r : Id → SymTerm}
+    {op : IOp} {r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t s r)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .shr) :
+    MatchTerms t (s.symIBin op r' a b)
+      (upd r r' (SymTerm.app2 (.shr t) (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro i v tm hi ht
+  rw [SymRegs.symIBin_eq ha hb] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [upd_same, ← ht]
+    rcases hop with rfl
+    rfl
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [upd_ne _ _ _ hir]
+    exact h i v tm hi ht
+
+/-- Map variant of `symIBin_shr_matchTerms`. -/
+theorem symIBin_shr_matchTermsMap {t : ITy} {s : SymRegs}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {op : IOp} {r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t s r)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .shr) :
+    MatchTermsMap t (s.symIBin op r' a b)
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.shr t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro i v tm hi ht
+  rw [SymRegs.symIBin_eq ha hb] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [symRegs_get_set, ← ht]
+    rcases hop with rfl
+    rfl
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [symRegs_get_set_ne hir]
+    exact h i v tm hi ht
+
+theorem stepRegs_ibin_shr_matchTerms {t : ITy} {s : SymRegs} {r : Id → SymTerm}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t s r) (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .shr) :
+    MatchTerms t (s.stepRegs sm (.ibin op ty r' a b))
+      (upd r r' (SymTerm.app2 (.shr t) (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymRegs.stepRegs] using symIBin_shr_matchTerms h ha hb hop
+
+theorem step_ibin_shr_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) (hop : op = .shr) :
+    MatchTerms t (st.step sm (.ibin op ty r' a b)).1.regs
+      (upd r r' (SymTerm.app2 (.shr t) (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step] using stepRegs_ibin_shr_matchTerms (sm := sm) (ty := ty) h ha hb hop
+
+theorem stepRegs_ibin_shr_matchTermsMap {t : ITy} {s : SymRegs}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t s r) (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hop : op = .shr) :
+    MatchTermsMap t (s.stepRegs sm (.ibin op ty r' a b))
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.shr t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymRegs.stepRegs] using symIBin_shr_matchTermsMap h ha hb hop
+
+theorem step_ibin_shr_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) (hop : op = .shr) :
+    MatchTermsMap t (st.step sm (.ibin op ty r' a b)).1.regs
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.shr t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step] using stepRegs_ibin_shr_matchTermsMap (sm := sm) (ty := ty) h ha hb hop
+
+/-- Path-carrying bridge: shift-right ibin preserves term correspondence
+on every path outcome. -/
+theorem stepPaths_ibin_shr_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {op : IOp} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) (hop : op = .shr) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r' a b) →
+      MatchTermsMap t st'.regs
+        (r.set (.bits t.width) r'
+          (SymTerm.app2 (.shr t)
+            (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_ibin_shr_matchTermsMap h ha hb hop
 
 /-! ### Copy bridge -/
 
@@ -1229,8 +1385,13 @@ theorem SymExpr.toTerm_simplifyFold (t : ITy) : ∀ e : SymExpr,
   | .ite c d e => rfl
   | .fadd w a b => rfl
   | .fdiv w a b => rfl
-  | .shl a b => rfl
+  | .shl a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
   | .emod a w => rfl
+  | .shr _ a b => by
+    simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
+    rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
   | .idiv _ _ a b => by
     simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
     rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
