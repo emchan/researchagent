@@ -40,9 +40,10 @@ border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left;font
 #sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
 #rowcount{color:var(--mut);font-size:12.5px;align-self:center}
 main{padding:14px 24px 60px;max-width:1240px;margin:0 auto}
-section.panel{display:none;background:var(--panel);padding:18px 24px;border:1px solid var(--line);
-border-radius:8px;margin:0 0 18px}
+section.panel{display:block;background:var(--panel);padding:18px 24px;border:1px solid var(--line);
+border-radius:8px;margin:0 0 18px;scroll-snap-align:start}
 section.panel.on{display:block}
+html{scroll-snap-type:y proximity}
 h1,h2,h3,h4{color:var(--blue);scroll-margin-top:64px}
 h1{margin:4px 0 12px}
 h2{border-bottom:2px solid var(--line);padding-bottom:.25em;margin-top:1.4em}
@@ -1616,19 +1617,20 @@ verify important claims against the cited sources.</footer>
 (function(){
  var $=function(s,r){return (r||document).querySelector(s)},
      $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
- function activate(key,sync){
+ function activate(key,sync,scroll){
    var panel=document.getElementById(key);
    var btn=$$('#tabs button').filter(function(b){return b.dataset.tab===key})[0];
    if(!panel||!btn) return false;
    $$('#tabs button').forEach(function(b){b.classList.toggle('on',b===btn)});
    $$('main section.panel').forEach(function(p){p.classList.toggle('on',p===panel)});
+   if(scroll&&panel&&panel.scrollIntoView)panel.scrollIntoView({behavior:'smooth',block:'start'});
    if(sync&&('#'+key)!==location.hash){
      try{history.replaceState(null,'','#'+key)}catch(e){location.hash=key}
    }
    return true;
  }
  $$('#tabs button').forEach(function(btn){
-   btn.addEventListener('click',function(){activate(btn.dataset.tab,true)});
+   btn.addEventListener('click',function(){activate(btn.dataset.tab,true,true)});
  });
  // chapter-map / in-panel data-tab buttons also navigate
  document.addEventListener('click',function(e){

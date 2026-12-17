@@ -102,3 +102,11 @@ assets) — with:
   repository versions.
 - Follow shared source, evidence, no-invention, checked-vs-unverified, and verification rules;
   preserve this project's fact-versus-inference and approximate-number vocabulary.
+
+## Steering — user directives (append-only)
+
+- 2026-12-14 (user): Transformer block diagram: clicking a block must **update the caption/panel**
+  (figcaption currently reads "N/A — no block selected" permanently; the detail panel updates but
+  the caption does not).
+- 2026-12-14 (user): Page theme should be **consistent with the root page** palette (see aihw
+  steering item; apply the same rule here).
