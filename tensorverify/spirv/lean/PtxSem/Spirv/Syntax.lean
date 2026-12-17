@@ -33,6 +33,7 @@ inductive StorageClass
   | output
   | crossWorkgroup
   | image
+  | physicalStorageBuffer
   deriving Repr, DecidableEq
 
 /-- Execution and memory scopes (SPIR-V `Scope`), as Vulkan uses them. -/

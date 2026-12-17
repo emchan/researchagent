@@ -784,6 +784,81 @@ grep + axiom checks recorded here.
   full build `Build completed successfully (4029 jobs)`, exit 0; no
   sorry/admit; axioms for the new theorems only `propext`.
 
+- **Reference clause group (TensorLean commit `469c666`):** mechanized the
+  Vulkan 1.3 memory-model reference clauses (memory-model-references):
+  `RefKind` (host virtual address / descriptor / buffer range / common
+  workgroup block / variable) with `StorageClass.referenceKind` classifier
+  and taxonomy theorems (Image/Uniform/StorageBuffer → descriptor,
+  PhysicalStorageBuffer → address range, block-decorated Workgroup → shared
+  common reference, otherwise the variable itself); `Ev.refKind` +
+  `refKind_image`; `aliased_block_share_locations` (Aliased block-decorated
+  Workgroup variables share memory locations); `DistinctRefAvVis`
+  ("two memory accesses through distinct references may require availability
+  and visibility operations" — obligation field, hb-ordered). Required new
+  `StorageClass.physicalStorageBuffer` constructor (+ `Scope.compatibleWith`
+  case). Lean gotcha found and fixed: structure `where` fields do NOT accept
+  multi-name binders (`x y : T` silently drops the second name) — fields must
+  be declared one per line. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  for the new theorems only `propext` (one axiom-free).
+
+- **Full shader-I/O and deallocation clauses (TensorLean commit `563c87e`):**
+  mechanized the complete Vulkan 1.3 spec sentences for the two pipeline
+  clause groups: `ShaderIOFullClause` (memory-model-shader-io) — a non-Vertex
+  read X from an `Input` object (isRead + input-class location), a write to
+  the corresponding `Output` variable (isWrite + output-class location),
+  pipeline obligation (stage/generating-invocation/variable-correspondence,
+  API-level), `SystemSynchronizesWith` (X system-synchronized-after the
+  write), `SpecVisibleTo` (writes visible-to X) — with projection theorems
+  `visible_to`, `ordered` (reads-from ⊆ hb), `to_basic` (implies the existing
+  hb-shaped clause). `DeallocationFullClause` (memory-model-deallocation) —
+  free event, object location set `MemLoc → Prop`, `isFree` obligation
+  (vkFreeMemory or system-managed SPIR-V variable), `afterAll` over every
+  location of the object — with `to_single` (specializes to the existing
+  single-location clause) and `no_access_after_free`. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  for the new theorems only `propext`.
+
+- **Tessellation output ordering clauses (TensorLean commit `7064c62`):**
+  mechanized the Vulkan 1.3 tessellation-output-ordering clauses
+  (memory-model-tessellation-output-ordering): `TessOutputOrdered` (x/y
+  parameterized — barrier instances `cAX`/`cAY` as per-invocation arrive
+  events at the same round, X program-ordered before the AX instance, the AY
+  instance program-ordered before Y, shared execution-scope obligation) and
+  `TessOutputClause` (Output-class memory ops both sides, WG-scope /
+  TessellationControl obligations, `SpecLocationOrdered` conclusion,
+  conditional visible-to for write/read pairs) with projection theorems
+  `before`, `write_read_visibleTo`, `write_read_before`. Verified: full
+  build `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit;
+  axioms for the new theorems only `propext` (one axiom-free).
+
+- **Cooperative matrix clauses (TensorLean commit `4e3f269`):** mechanized the
+  final normative Vulkan 1.3 memory-model section
+  (memory-model-cooperative-matrix): `CoopMatrixLoadClause` — every location
+  accessed by a dynamic cooperative-matrix load instance is served by some
+  invocation's non-atomic load within the matrix-scope instance (obligation);
+  `CoopMatrixStoreClause` — every accessed location served by a non-atomic
+  store with a single serving invocation (obligation); constructors +
+  `serves` projections. Cooperative-matrix instruction syntax is out of the
+  subset (ISA push, gap 4), noted in the section doc. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  only `propext`.
+
+- **Milestone — all normative memory-model appendix sections now have clause
+  structures in `VulkanSpec.lean`:** agent, memory location, allocation,
+  memory operation, reference, program-order, shader-call order, scope,
+  atomics, scoped modification order, memory semantics, release sequence,
+  synchronizes-with, system-synchronizes-with, private/non-private,
+  inter-thread-HB, happens-before, availability/visibility (+ domain ops,
+  av/vis semantics, per-instruction av/vis incl. image/texel), location-
+  ordered, data race, visible-to, acyclicity (+ scoped-mod-order coherence),
+  shader I/O (full), deallocation (full), tessellation output ordering,
+  cooperative matrix. Remaining depth gaps (content, not sections): full
+  API-level system-sync semantics enumeration, full host-HB integration,
+  full shader-call-order ray-tracing semantics, image layout (outside the
+  memory-model appendix), and instruction-level image/cooperative-matrix
+  operations (gap 4 ISA push).
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
@@ -799,3 +874,59 @@ uncommitted container-build plumbing). Kept in sync by `spirv/sync-from-tensorle
 — run after each landed TensorLean increment, then commit here. Mirror verified
 byte-identical to the source at sync time.
 
+
+## 2026-12-16 — Verification protocol (how TensorLean claims are checked)
+
+Every theorem/clause claim reported from the SPIR-V port is machine-checked,
+never self-assessed:
+
+1. **Proofs live in TensorLean** — `/home/emchan/TensorLean/lean/PtxSem/Spirv/*.lean`
+   (branch `spirv-port-attempt`). A proof is a kernel-accepted term or tactic
+   script; a wrong one is a compile error.
+2. **Build = kernel type-checking** — `lake` is not on host PATH and memory is
+   tight, so each check runs in the pinned container:
+   `podman run --rm -v /home/emchan/TensorLean:/workspace -w /workspace -e LAKE_JOBS=2 localhost/tensorlean-lean:4.34.1 bash -lc 'lake -d lean build'`.
+   Pass criterion: `Build completed successfully (4029 jobs)`, exit 0, no
+   `^error:` lines. Lean's kernel re-checks every declaration of every module.
+3. **No placeholders** — `grep -rn "sorry\|admit"` over touched files must be
+   empty (a `sorry` compiles, so this alone is insufficient → check 4).
+4. **Axiom census** — scratch file with `#print axioms PtxSem.Spirv.<thm>` per
+   new theorem, run via `lake -d lean env lean AxChk.lean`. Acceptable:
+   `propext`/`Classical.choice`/`Quot.sound` (standard Lean/Mathlib logical
+   axioms; many theorems are axiom-free). Disqualifying: `sorryAx` (hidden
+   `sorry`) or anything unusual.
+5. **Then** local commit in TensorLean (never pushed), `spirv/sync-from-tensorlean.sh`
+   mirror sync, and a researchagent `draft` push with a PROGRESS.md entry
+   recording the build + axiom results.
+
+Applied per clause group; the six groups landed 2026-12-16 (image/texel,
+allocation, reference, full shader-I/O + deallocation, tessellation output
+ordering, cooperative matrix) each passed all of the above.
+
+
+## 2026-12-16 — Image layout transition clauses (TensorLean c0450fb)
+
+Mechanized the Synchronization chapter's image layout transitions section
+(docs.vulkan.org/spec/latest/chapters/synchronization.html,
+#synchronization-image-layout-transitions) as clause structures in
+`VulkanSpec.lean`, with `EvKind.layoutTransition (sc, a, oldL, newL)` and
+`ImageLayout` (undefined / concrete) in `Vulkan.lean`:
+
+- `ImageLayoutTransition` — transition event present in the log.
+- `LayoutTransitionContents` — old layout must be UNDEFINED or match current
+  (contents preserved vs may-discard; API-level image state as obligations).
+- `LayoutTransitionInMemDep` — happens-after availability ops, happens-before
+  visibility ops of the memory dependency.
+- `LayoutTransitionAvVis` — writes-available-before requirement (log-level);
+  automatic visibility/availability of transition writes as obligations.
+- `LayoutTransitionAccessOrder` — after old-layout accesses, before new.
+- `LayoutTransitionSubmissionOrder` — log order stands in for submission
+  order on distinct transitions; actual-accesses and no-other-commands caveats
+  as obligations.
+- `layoutTransition_unordered_is_race` — transition + conflicting write
+  unordered both ways yields a data race.
+
+Verification per protocol: full `lake -d lean build` in the pinned container
+`Build completed successfully (4029 jobs)`, exit 0; `grep sorry|admit` empty;
+`#print axioms` on all 11 new/modified theorems: `propext` only, several
+axiom-free, no `sorryAx`. Mirror synced (byte-identical).
