@@ -1596,6 +1596,525 @@ theorem LayoutTransitionSubmissionOrder.distinct_ordered {n : Nat}
     Ev.before log t1 t2 ∨ Ev.before log t2 t1 :=
   c.ordered t1 t2 h1 h2 m1 m2 hne
 
+/-! ## Memory Model / Availability and Visibility Semantics
+(memory-model-availability-visibility-semantics) and Per-Instruction
+Availability/Visibility details (memory-model-instruction-av-vis)
+
+"A memory barrier or atomic operation via agent A that includes MakeAvailable
+in its semantics performs an availability operation whose source scope
+includes agent A and all references in the storage classes in that
+instruction's storage class semantics, and all memory locations, and whose
+destination scope is a set of memory domains selected as specified below.
+The implicit availability operation is program-ordered between the barrier
+or atomic and all other operations program-ordered before the barrier or
+atomic." The visibility dual: source scope = the selected memory domains,
+destination scope = agent, references, and all memory locations, with the
+implicit operation program-ordered between the instruction and all
+operations program-ordered after it. Domain selection: `Device` scope uses
+the shader domain, `QueueFamily` the queue family instance domain,
+`Workgroup` the workgroup instance domain, `Subgroup` the subgroup instance
+domain, and `Invocation` performs no availability/visibility operations
+(`FragmentInterlock` and `ShaderCallKHR` scopes are not part of this
+model's `Scope` type). Including a domain in a scope brings in the domains
+of the smaller scope instances containing the agent (smaller-instance
+rule). The per-instruction variants attach the operations to the write/read
+carrying `MakePointerAvailable`/`MakeTexelAvailable`/`MakeElementAvailableARM`
+or the visible counterparts, with the source/destination scopes swapped and
+the program-order sandwich flipped; the flags themselves are not recorded
+by this mock-up's instruction semantics and stay obligations. Multi-element
+availability/visibility chains and the no-revival rule complete the
+section. -/
+
+/-- Memory domain selected by an instruction's memory scope for its
+implicit availability/visibility operations: `Device` uses the shader
+domain, `QueueFamily` the queue family instance domain, `Workgroup` the
+workgroup instance domain, `Subgroup` the subgroup instance domain,
+`Invocation` performs no availability/visibility operations, and
+`CrossDevice` (the implicit scope of host atomics, not in the spec's
+device-instruction list) selects no domain here. -/
+def Scope.domainOf : Scope → Option MemDomain
+  | .crossDevice => none
+  | .device => some .shader
+  | .workgroup => some .workgroup
+  | .subgroup => some .subgroup
+  | .invocation => none
+  | .queueFamily => some .queueFamily
+
+/-- `Device` scope selects the shader domain. -/
+theorem Scope.domainOf_device : Scope.domainOf .device = some MemDomain.shader :=
+  rfl
+
+/-- `Invocation` scope selects no domain (performs no availability or
+visibility operations). -/
+theorem Scope.domainOf_invocation : Scope.domainOf .invocation = none :=
+  rfl
+
+/-- Nesting order of memory domains: domains later in the spec's list are
+nested in (are subsets of the scope instances of) domains earlier in the
+list — `subgroup ⊆ workgroup ⊆ shaderCall ⊆ fragmentInterlock ⊆ queueFamily
+⊆ shader ⊆ device ⊆ host`. The shader call instance sits at the spec's
+printed list position (implementation-dependent; the spec only requires it
+not be broader than the queue family instance domain). -/
+def MemDomain.rank : MemDomain → Nat
+  | .subgroup => 0
+  | .workgroup => 1
+  | .shaderCall => 2
+  | .fragmentInterlock => 3
+  | .queueFamily => 4
+  | .shader => 5
+  | .device => 6
+  | .host => 7
+
+/-- `d1` is nested in `d2`: every scope instance of `d1` is a subset of a
+scope instance of `d2` (nested memory domains). -/
+def MemDomain.nestedIn (d1 d2 : MemDomain) : Prop := d1.rank ≤ d2.rank
+
+theorem MemDomain.nestedIn_refl (d : MemDomain) : MemDomain.nestedIn d d :=
+  Nat.le_refl _
+
+theorem MemDomain.nestedIn_trans {a b c : MemDomain}
+    (h1 : MemDomain.nestedIn a b) (h2 : MemDomain.nestedIn b c) :
+    MemDomain.nestedIn a c :=
+  Nat.le_trans h1 h2
+
+/-- The shader call instance domain is not broader than the queue family
+instance domain. -/
+theorem memDomain_shaderCall_not_broader_queueFamily :
+    MemDomain.nestedIn .shaderCall .queueFamily := by
+  simp [MemDomain.nestedIn, MemDomain.rank]
+
+/-- The subgroup instance domain is nested in the workgroup instance
+domain. -/
+theorem memDomain_subgroup_nested_workgroup :
+    MemDomain.nestedIn .subgroup .workgroup := by
+  simp [MemDomain.nestedIn, MemDomain.rank]
+
+/-- A set of memory domains is closed under the smaller-instance rule:
+including a domain brings in the domains nested in it (the domains of the
+smaller scope instances containing the performing agent). -/
+def AvVisClosesUnderNesting (ds : MemDomain → Prop) : Prop :=
+  ∀ d1 d2, ds d1 → MemDomain.nestedIn d2 d1 → ds d2
+
+/-- Closure under nesting propagates a broad domain's membership to every
+narrower device-side domain. -/
+theorem avVisCloses_device_broad {ds : MemDomain → Prop}
+    (h : AvVisClosesUnderNesting ds) (hd : ds .device) :
+    ds .shader ∧ ds .queueFamily ∧ ds .workgroup ∧ ds .subgroup := by
+  refine ⟨h _ _ hd (by simp [MemDomain.nestedIn, MemDomain.rank]),
+    h _ _ hd (by simp [MemDomain.nestedIn, MemDomain.rank]),
+    h _ _ hd (by simp [MemDomain.nestedIn, MemDomain.rank]),
+    h _ _ hd (by simp [MemDomain.nestedIn, MemDomain.rank])⟩
+
+/-- Program-order sandwich of an implicit availability/visibility operation:
+the operation lies program-ordered between the far-side operations and the
+near-side operations around the instruction. The implicit operation is not
+itself a log event, so the sandwich's observable content is that every
+far-side operation happens-before every near-side operation. -/
+structure ImplicitOpSandwich {n : Nat} (log : List (Ev n))
+    (far near : Ev n → Prop) where
+  /-- every far-side operation happens-before every near-side operation -/
+  ordered : ∀ f g : Ev n, far f → near g → hb log f g
+
+/-- Sandwich of the implicit availability operation of a barrier or atomic:
+after every operation program-ordered before the instruction and before the
+instruction (and everything after it). -/
+theorem implicitAvail_barrier_sandwich {n : Nat} {log : List (Ev n)}
+    {e : Ev n} :
+    ImplicitOpSandwich log
+      (fun f => ProgramOrder log f e)
+      (fun g => g = e ∨ ProgramOrder log e g) :=
+  ⟨fun f g hf hg => by
+    rcases hg with rfl | hpg
+    · exact hb_of_programOrder hf
+    · exact hb_trans (hb_of_programOrder hf) (hb_of_programOrder hpg)⟩
+
+/-- Sandwich of the implicit visibility operation of a barrier or atomic:
+after the instruction (and everything before it) and before every operation
+program-ordered after it. -/
+theorem implicitVis_barrier_sandwich {n : Nat} {log : List (Ev n)}
+    {e : Ev n} :
+    ImplicitOpSandwich log
+      (fun f => f = e ∨ ProgramOrder log f e)
+      (fun g => ProgramOrder log e g) :=
+  ⟨fun f g hf hg => by
+    rcases hf with rfl | hpf
+    · exact hb_of_programOrder hg
+    · exact hb_trans (hb_of_programOrder hpf) (hb_of_programOrder hg)⟩
+
+/-- Sandwich of the per-instruction availability operation of a write:
+after the write and before every operation program-ordered after it. -/
+theorem implicitAvail_perInstruction_sandwich {n : Nat} {log : List (Ev n)}
+    {e : Ev n} :
+    ImplicitOpSandwich log
+      (fun f => f = e)
+      (fun g => ProgramOrder log e g) :=
+  ⟨fun f g hf hg => by
+    rcases hf with rfl
+    exact hb_of_programOrder hg⟩
+
+/-- Sandwich of the per-instruction visibility operation of a read: after
+every operation program-ordered before the read and before the read. -/
+theorem implicitVis_perInstruction_sandwich {n : Nat} {log : List (Ev n)}
+    {e : Ev n} :
+    ImplicitOpSandwich log
+      (fun f => ProgramOrder log f e)
+      (fun g => g = e) :=
+  ⟨fun f g hf hg => by
+    rcases hg with rfl
+    exact hb_of_programOrder hf⟩
+
+/-- A write program-ordered before a `MakeAvailable` instruction at the same
+location is made available: the instruction itself heads the availability
+chain from the write. -/
+theorem write_available_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hav : e.makesAvailable = true) {w : Ev n} (_hw : w.kind.isWrite = true)
+    (hpo : ProgramOrder log w e) (hloc : SameLoc w e)
+    (_hsc : ∃ sc a, w.kind.loc = some (sc, a)) :
+    AvailabilityChain log w e :=
+  ⟨hav, hloc, hb_of_programOrder hpo⟩
+
+/-- A write made available by a release that synchronizes with a
+`MakeVisible` instruction is visible to a read by the same invocation
+program-ordered after the instruction at the same location. -/
+theorem read_visible_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hvis : e.makesVisible = true) {w rel r : Ev n}
+    (hav : AvailabilityChain log w rel) (hsync : SyncWith log rel e)
+    (_hread : r.kind.isRead = true) (hpo : ProgramOrder log e r)
+    (hloc : SameLoc w r) : AvailableVisible log w r := by
+  have hwr : SameLoc w rel := hav.2.1
+  have hre : ∃ (sc : StorageClass) (a : Nat),
+      rel.kind.loc = some (sc, a) ∧ e.kind.loc = some (sc, a) :=
+    hsync.2.2.1
+  obtain ⟨sc, a, hw, hr⟩ := hwr
+  obtain ⟨sc', a', hrel, he⟩ := hre
+  obtain ⟨sc'', a'', hw', hrr⟩ := hloc
+  have he' : e.kind.loc = some (sc, a) :=
+    he.trans (hrel.symm.trans hr)
+  have hrr' : r.kind.loc = some (sc, a) :=
+    hrr.trans (hw'.symm.trans hw)
+  exact ⟨rel, e, hav, ⟨hav.1, hvis, hsync⟩, ⟨sc, a, he', hrr'⟩,
+    Or.inl (hb_of_programOrder hpo)⟩
+
+/-- Implicit availability operation of a barrier or atomic that includes
+`MakeAvailable` (availability-visibility-semantics): source scope = agent,
+references in the storage classes in the instruction's storage class
+semantics, and all memory locations; destination scope = the memory domains
+selected by the instruction's scope, closed under the smaller-instance
+rule. -/
+structure ImplicitAvailabilityOp {n : Nat} (log : List (Ev n)) (e : Ev n) where
+  /-- the instruction carries `MakeAvailable` -/
+  isAvail : e.makesAvailable = true
+  /-- the instruction's memory scope operand -/
+  scope : Option Scope
+  /-- obligation: the source scope includes the agent, the references in
+  the storage classes in the instruction's storage class semantics, and all
+  memory locations -/
+  srcScope : Prop
+  /-- the storage classes covered by the instruction's storage class
+  semantics (UniformMemory/WorkgroupMemory/ImageMemory/OutputMemory) -/
+  covers : StorageClass → Prop
+  /-- the destination memory domains selected by `scope` -/
+  dest : MemDomain → Prop
+  /-- smaller-instance rule: a destination domain brings in the domains
+  nested in it -/
+  dest_nested : AvVisClosesUnderNesting dest
+  /-- the domain selected by the instruction's scope is a destination
+  domain -/
+  dest_selected : ∀ (s : Scope) (d : MemDomain), scope = some s →
+    Scope.domainOf s = some d → dest d
+  /-- `Invocation` scope performs no availability operations -/
+  invocation_none : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+    ∀ d, ¬ dest d
+  /-- the implicit operation's program-order sandwich -/
+  sandwich : ImplicitOpSandwich log
+    (fun f => ProgramOrder log f e)
+    (fun g => g = e ∨ ProgramOrder log e g)
+  /-- every covered write by the same invocation, program-ordered before the
+  instruction and at the same location, is made available (an availability
+  chain from the write to the instruction) -/
+  write_available : ∀ w : Ev n, w.kind.isWrite = true → ProgramOrder log w e →
+    SameLoc w e → (∃ sc a, w.kind.loc = some (sc, a) ∧ covers sc) →
+    AvailabilityChain log w e
+
+/-- Convenience constructor for `ImplicitAvailabilityOp`. -/
+def implicitAvailabilityOp_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hav : e.makesAvailable = true) (scope : Option Scope) (hsrc : Prop)
+    (covers : StorageClass → Prop) (dest : MemDomain → Prop)
+    (hnested : AvVisClosesUnderNesting dest)
+    (hsel : ∀ (s : Scope) (d : MemDomain), scope = some s →
+      Scope.domainOf s = some d → dest d)
+    (hinv : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+      ∀ d, ¬ dest d) :
+    ImplicitAvailabilityOp (n := n) (log := log) e :=
+  ⟨hav, scope, hsrc, covers, dest, hnested, hsel, hinv,
+    implicitAvail_barrier_sandwich,
+    fun w hw hpo hloc hsc =>
+      write_available_of hav hw hpo hloc
+        (by obtain ⟨sc, a, h⟩ := hsc; exact ⟨sc, a, h.1⟩)⟩
+
+/-- `Device` scope selects the shader domain as a destination. -/
+theorem ImplicitAvailabilityOp.device_selects_shader {n : Nat}
+    {log : List (Ev n)} {e : Ev n}
+    (c : ImplicitAvailabilityOp (n := n) (log := log) e)
+    (hs : c.scope = some Scope.device) : c.dest MemDomain.shader :=
+  c.dest_selected _ _ hs Scope.domainOf_device
+
+/-- `Invocation` scope leaves no destination domain. -/
+theorem ImplicitAvailabilityOp.invocation_no_dest {n : Nat}
+    {log : List (Ev n)} {e : Ev n}
+    (c : ImplicitAvailabilityOp (n := n) (log := log) e)
+    (hs : c.scope = some Scope.invocation) (d : MemDomain) : ¬ c.dest d :=
+  c.invocation_none _ hs Scope.domainOf_invocation d
+
+/-- Implicit visibility operation of a barrier or atomic that includes
+`MakeVisible` (availability-visibility-semantics): source scope = the
+memory domains selected by the instruction's scope, closed under the
+smaller-instance rule; destination scope = agent, references in the storage
+classes in the instruction's storage class semantics, and all memory
+locations. -/
+structure ImplicitVisibilityOp {n : Nat} (log : List (Ev n)) (e : Ev n) where
+  /-- the instruction carries `MakeVisible` -/
+  isVis : e.makesVisible = true
+  /-- the instruction's memory scope operand -/
+  scope : Option Scope
+  /-- obligation: the destination scope includes the agent, the references
+  in the storage classes in the instruction's storage class semantics, and
+  all memory locations -/
+  destScope : Prop
+  /-- the source memory domains selected by `scope` -/
+  src : MemDomain → Prop
+  /-- smaller-instance rule: a source domain brings in the domains nested
+  in it -/
+  src_nested : AvVisClosesUnderNesting src
+  /-- the domain selected by the instruction's scope is a source domain -/
+  src_selected : ∀ (s : Scope) (d : MemDomain), scope = some s →
+    Scope.domainOf s = some d → src d
+  /-- `Invocation` scope performs no visibility operations -/
+  invocation_none : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+    ∀ d, ¬ src d
+  /-- the implicit operation's program-order sandwich -/
+  sandwich : ImplicitOpSandwich log
+    (fun f => f = e ∨ ProgramOrder log f e)
+    (fun g => ProgramOrder log e g)
+  /-- a write made available by a release that synchronizes with the
+  instruction is visible to reads by the same invocation program-ordered
+  after the instruction at the same location -/
+  read_visible : ∀ (w rel r : Ev n), AvailabilityChain log w rel →
+    SyncWith log rel e → r.kind.isRead = true → ProgramOrder log e r →
+    SameLoc w r → AvailableVisible log w r
+
+/-- Convenience constructor for `ImplicitVisibilityOp`. -/
+def implicitVisibilityOp_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hvis : e.makesVisible = true) (scope : Option Scope) (hdst : Prop)
+    (src : MemDomain → Prop) (hnested : AvVisClosesUnderNesting src)
+    (hsel : ∀ (s : Scope) (d : MemDomain), scope = some s →
+      Scope.domainOf s = some d → src d)
+    (hinv : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+      ∀ d, ¬ src d) :
+    ImplicitVisibilityOp (n := n) (log := log) e :=
+  ⟨hvis, scope, hdst, src, hnested, hsel, hinv,
+    implicitVis_barrier_sandwich,
+    fun _w _rel _r hav' hsync' hread hpo' hloc' =>
+      read_visible_of hvis hav' hsync' hread hpo' hloc'⟩
+
+/-- `Device` scope selects the shader domain as a source. -/
+theorem ImplicitVisibilityOp.device_selects_shader {n : Nat}
+    {log : List (Ev n)} {e : Ev n}
+    (c : ImplicitVisibilityOp (n := n) (log := log) e)
+    (hs : c.scope = some Scope.device) : c.src MemDomain.shader :=
+  c.src_selected _ _ hs Scope.domainOf_device
+
+/-- Per-instruction availability of a memory write that includes
+`MakePointerAvailable`, an image write that includes `MakeTexelAvailable`,
+or a tensor write that includes `MakeElementAvailableARM`
+(per-instruction-av-vis): source scope = the agent and reference used for
+the write and the memory locations written; destination scope = the memory
+domains selected by the instruction's `Scope` operand; the implicit
+operation is program-ordered between the write and all operations
+program-ordered after it. The flags are not recorded by this mock-up's
+instruction semantics and stay an obligation. -/
+structure PerInstructionAvailability {n : Nat} (log : List (Ev n))
+    (e : Ev n) where
+  /-- the event is a memory write -/
+  isWrite : e.kind.isWrite = true
+  /-- obligation: the instruction carries `MakePointerAvailable` /
+  `MakeTexelAvailable` / `MakeElementAvailableARM` -/
+  hasFlag : Prop
+  /-- the instruction's `Scope` operand -/
+  scope : Option Scope
+  /-- obligation: the source scope includes the agent and reference used
+  for the write and the memory locations written -/
+  srcScope : Prop
+  /-- the destination memory domains selected by `scope` -/
+  dest : MemDomain → Prop
+  /-- smaller-instance rule -/
+  dest_nested : AvVisClosesUnderNesting dest
+  /-- the domain selected by the scope operand is a destination domain -/
+  dest_selected : ∀ (s : Scope) (d : MemDomain), scope = some s →
+    Scope.domainOf s = some d → dest d
+  /-- `Invocation` scope performs no availability operations -/
+  invocation_none : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+    ∀ d, ¬ dest d
+  /-- the implicit operation's program-order sandwich -/
+  sandwich : ImplicitOpSandwich log
+    (fun f => f = e)
+    (fun g => ProgramOrder log e g)
+
+/-- Convenience constructor for `PerInstructionAvailability`. -/
+def perInstructionAvailability_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hw : e.kind.isWrite = true) (hflag : Prop) (scope : Option Scope)
+    (hsrc : Prop) (dest : MemDomain → Prop)
+    (hnested : AvVisClosesUnderNesting dest)
+    (hsel : ∀ (s : Scope) (d : MemDomain), scope = some s →
+      Scope.domainOf s = some d → dest d)
+    (hinv : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+      ∀ d, ¬ dest d) :
+    PerInstructionAvailability (n := n) (log := log) e :=
+  ⟨hw, hflag, scope, hsrc, dest, hnested, hsel, hinv,
+    implicitAvail_perInstruction_sandwich⟩
+
+/-- Per-instruction visibility of a memory read that includes
+`MakePointerVisible`, an image read that includes `MakeTexelVisible`, or a
+tensor read that includes `MakeElementVisibleARM`
+(per-instruction-av-vis): source scope = the memory domains selected by the
+instruction's `Scope` operand; destination scope = the agent and reference
+used for the read and the memory locations read; the implicit operation is
+program-ordered between the read and all operations program-ordered before
+it. The flags are not recorded by this mock-up's instruction semantics and
+stay an obligation. -/
+structure PerInstructionVisibility {n : Nat} (log : List (Ev n))
+    (e : Ev n) where
+  /-- the event is a memory read -/
+  isRead : e.kind.isRead = true
+  /-- obligation: the instruction carries `MakePointerVisible` /
+  `MakeTexelVisible` / `MakeElementVisibleARM` -/
+  hasFlag : Prop
+  /-- the instruction's `Scope` operand -/
+  scope : Option Scope
+  /-- obligation: the destination scope includes the agent and reference
+  used for the read and the memory locations read -/
+  destScope : Prop
+  /-- the source memory domains selected by `scope` -/
+  src : MemDomain → Prop
+  /-- smaller-instance rule -/
+  src_nested : AvVisClosesUnderNesting src
+  /-- the domain selected by the scope operand is a source domain -/
+  src_selected : ∀ (s : Scope) (d : MemDomain), scope = some s →
+    Scope.domainOf s = some d → src d
+  /-- `Invocation` scope performs no visibility operations -/
+  invocation_none : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+    ∀ d, ¬ src d
+  /-- the implicit operation's program-order sandwich -/
+  sandwich : ImplicitOpSandwich log
+    (fun f => ProgramOrder log f e)
+    (fun g => g = e)
+
+/-- Convenience constructor for `PerInstructionVisibility`. -/
+def perInstructionVisibility_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hr : e.kind.isRead = true) (hflag : Prop) (scope : Option Scope)
+    (hdst : Prop) (src : MemDomain → Prop)
+    (hnested : AvVisClosesUnderNesting src)
+    (hsel : ∀ (s : Scope) (d : MemDomain), scope = some s →
+      Scope.domainOf s = some d → src d)
+    (hinv : ∀ s : Scope, scope = some s → Scope.domainOf s = none →
+      ∀ d, ¬ src d) :
+    PerInstructionVisibility (n := n) (log := log) e :=
+  ⟨hr, hflag, scope, hdst, src, hnested, hsel, hinv,
+    implicitVis_perInstruction_sandwich⟩
+
+/-- A multi-element availability chain (availability-visibility): a
+sequence of availability operations to increasingly broad memory domains,
+each happening-before the next, that makes a write available to the final
+element's destination domain. A chain with a single element is just the
+availability operation. -/
+inductive AvailabilityChainN {n : Nat} (log : List (Ev n)) (w : Ev n) :
+    Ev n → Prop
+  | single {rel : Ev n} (h : AvailabilityChain log w rel) :
+      AvailabilityChainN log w rel
+  | step {rel rel' : Ev n} (h : AvailabilityChainN log w rel)
+      (h' : AvailabilityChain log rel rel') : AvailabilityChainN log w rel'
+
+/-- The write happens-before the end of its availability chain. -/
+theorem AvailabilityChainN.to_hb {n : Nat} {log : List (Ev n)} {w last : Ev n}
+    (c : AvailabilityChainN (n := n) (log := log) w last) : hb log w last := by
+  induction c with
+  | single h => exact h.2.2
+  | step h h' ih => exact hb_trans ih h'.2.2
+
+/-- Obligations accompanying a multi-element availability chain
+(availability-visibility): each element after the first is performed in the
+dual scope instance of the previous element's destination memory domain,
+and the destination memory domains get increasingly broad. -/
+structure AvailabilityChainObligations where
+  /-- obligation: dual scope instance condition between consecutive
+  elements -/
+  dual_scopes : Prop
+  /-- obligation: destination memory domains get increasingly broad -/
+  widening : Prop
+
+/-- Convenience constructor for `AvailabilityChainObligations`. -/
+def availabilityChainObligations_of (hd hw : Prop) :
+    AvailabilityChainObligations :=
+  ⟨hd, hw⟩
+
+/-- A multi-element visibility chain (availability-visibility): a sequence
+of visibility operations from increasingly narrow memory domains, each
+happening-before the next, that makes an available write visible to the
+final acquire. A chain with a single element is just the visibility
+operation. -/
+inductive VisibilityChainN {n : Nat} (log : List (Ev n)) : Ev n → Ev n → Prop
+  | single {rel acq : Ev n} (h : VisibilityChain log rel acq) :
+      VisibilityChainN log rel acq
+  | step {rel acq acq' : Ev n} (h : VisibilityChainN log rel acq)
+      (h' : VisibilityChain log acq acq') : VisibilityChainN log rel acq'
+
+/-- The head of a visibility chain happens-before its end. -/
+theorem VisibilityChainN.to_hb {n : Nat} {log : List (Ev n)}
+    {rel last : Ev n} (c : VisibilityChainN (n := n) (log := log) rel last) :
+    hb log rel last := by
+  induction c with
+  | single h => exact hb_of_sync h.2.2
+  | step h h' ih => exact hb_trans ih (hb_of_sync h'.2.2)
+
+/-- Obligations accompanying a multi-element visibility chain
+(availability-visibility): each element after the first is performed in the
+dual scope instance of the source memory domain of the next element, and
+the source memory domains get increasingly narrow. -/
+structure VisibilityChainObligations where
+  /-- obligation: dual scope instance condition between consecutive
+  elements -/
+  dual_scopes : Prop
+  /-- obligation: source memory domains get increasingly narrow -/
+  narrowing : Prop
+
+/-- Convenience constructor for `VisibilityChainObligations`. -/
+def visibilityChainObligations_of (hd hn : Prop) :
+    VisibilityChainObligations :=
+  ⟨hd, hn⟩
+
+/-- Availability, memory domain, and visibility operations are treated like
+other non-atomic memory accesses for the purpose of memory semantics: they
+can be ordered by release-acquire sequences and memory barriers. -/
+structure AvVisOpsOrderedBySemantics where
+  /-- obligation: implicit availability/visibility and memory-domain
+  operations are ordered by release-acquire sequences and memory barriers
+  like non-atomic memory accesses -/
+  ordered : Prop
+
+/-- Convenience constructor for `AvVisOpsOrderedBySemantics`. -/
+def avVisOpsOrderedBySemantics_of (h : Prop) : AvVisOpsOrderedBySemantics :=
+  ⟨h⟩
+
+/-- No-revival rule (availability-visibility): once a write `w2` to the
+same location comes between `w` and a read `r` in log order, `r` cannot
+read from `w` — the earlier write's value is superseded for those locations
+and no later availability/visibility/domain operation can revive it. -/
+theorem readsFrom_no_intervening_write {n : Nat} {log : List (Ev n)}
+    {w w2 r : Ev n} (hb1 : Ev.before log w w2) (hb2 : Ev.before log w2 r)
+    (hw2 : w2.kind.isWrite = true) (hloc : SameLoc w2 r) :
+    ¬ ReadsFrom log w r :=
+  fun h => h.2.2.2.2.2 w2 hw2 hloc hb1 hb2
+
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
   base : ClauseCoverageExtended n log
