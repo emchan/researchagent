@@ -851,3 +851,10 @@ EOF
 
 40 findings sit at the intersection of a non-CUDA backend **and** a graph/memory API — the
 clearest evidence of CUDA mechanisms being ported to other hardware.
+
+## Steering — user directives (append-only)
+
+- 2026-12-14 (user): Vendor SWOT analysis: **fix overlapping text** (table-layout:fixed dense
+  cells; verify with a rendered probe at narrow+wide viewports, not source-only).
+- 2026-12-14 (done): Sidebar-layout overlap of reader controls — fixed by offsetting `.ra-controls`
+  in tab-native sidebar mode (reader_controls.py `layout_tabs_to_sidebar`).

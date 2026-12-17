@@ -610,3 +610,8 @@ verify per `REPORTING`.
   **policy response** + **monitoring signals**.
 - Run checkpointed parallel research per shared `REPORTING`, preserving disjoint source /
   timeframe / company / topic assignments + progress + notes + sources + partial outputs.
+
+## Steering — user directives (append-only)
+
+- 2026-12-14 (user): Fix **weird header indentation** on the disruptive main page (header.book /
+  reader-controls alignment); verify with a rendered probe at narrow+wide viewports.
