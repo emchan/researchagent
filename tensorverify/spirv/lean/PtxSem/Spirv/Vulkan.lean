@@ -58,12 +58,15 @@ store/load visibility theorems), and barrier fairness/liveness (`FairSchedule`,
 Scope/limits (honest): concrete `step`/`wstep`/`vstep` keep the original
 single-function `Mem` for compatibility with the existing proven semantics; the
 multi-copy cache model (`MCMem`/`MCWConfig`/`mcwstep`) and cached layer
-(`CWConfig`/`cwstep`) are provided as explicit operational layers with
-projection/visibility theorems. Fairness/liveness is provided as barrier-round,
-multi-round, and infinite-schedule (weak/strong fairness) properties, not a
-complete mechanized scheduler framework for every possible infinite program
-behavior. This is a mechanized model of the Vulkan memory-model obligations
-captured here, not a bit-for-bit mechanisation of the Vulkan specification text.
+(`CWConfig`/`cwstep`) are explicit operational layers with projection/visibility
+and simulation theorems (`simulation_read_eq_main`, `simulation_release_acquire`)
+showing equivalence to single-function memory observations under coherence/publish-
+acquire. Fairness/liveness is provided as barrier-round, multi-round, and
+infinite-schedule weak/strong fairness properties with a strong-fairness
+characterization (`strongFairness_iff`); it is not a complete mechanized
+scheduler framework for every possible infinite program behavior. This is a
+mechanized model of the Vulkan memory-model obligations captured here, not a
+bit-for-bit mechanisation of the Vulkan specification text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
