@@ -1053,3 +1053,44 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 15 new declarations:
 `propext` (one with `Quot.sound`) or axiom-free, no `sorryAx`. Mirror
 synced (byte-identical).
+
+
+## 2026-12-17 — Shader-call-related + shader-call-order full clauses (TensorLean 850e36d)
+
+Mechanized the last recorded §7 depth item of the Vulkan 1.3 Memory Model:
+the ray-tracing shader-call sections (shader-call-related,
+shader-call-order) in `VulkanSpec.lean`:
+
+- `ShaderCallSetup` (which dynamic instances are shader-call
+  instructions + invocation-level `createdBy`) with `createsEv`
+  ("executed by an invocation created by A") and `NextDynamic` ("the next
+  dynamic instance executed by the same invocation", log-level: program
+  order with no same-invocation instance strictly between).
+- `RelatedClosure` — shader-call-related as the symmetric and transitive
+  closure of the creation relation; theorems: symmetry, transitivity, and
+  reflexivity on the creation relation's domain (`refl_of_related`).
+- `ShaderCallOrdered` — the four spec bullets as an inductive: program
+  order, shader call entry, shader call exit (three-instance shape: call
+  A, next-of-A instance B, created-by-A instance C ⇒ C before B), and
+  transitive closure; named theorems for bullets 1 and 4.
+- `shaderCallOrdered_struct` — the bullet-derived relation inhabits the
+  pre-existing `ShaderCallOrder` structure; `shaderCallOrSyncOrder_of_ordered`
+  bridges into `ShaderCallOrSyncOrder`.
+- `ShaderCallOrderPartial` — partial order (irreflexive ⇒ antisymmetric
+  with transitivity), complete definition, and the shader-call-related
+  gate recorded as well-formedness obligations (they need creation
+  acyclicity that the log alone does not carry — honest gap, not a
+  hidden `sorry`).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 10 new declarations:
+nine axiom-free, one `propext`, no `sorryAx`. Mirror synced
+(byte-identical).
+
+With this, all recorded §7 depth items of the Vulkan model are
+mechanized (image layout, av/vis semantics + per-instruction, API
+system-sync enumeration, inter-thread-HB<SC> + host-HB, shader-call
+order). Remaining goal items: gap 3 (structural original-rf recovery),
+gap 4 (broad ISA push), and the queued tasks (SPIR-V→PTX mapping, ggml
+flash attention, SPIR-V-port-summary.html).
