@@ -1018,6 +1018,62 @@ structure ShaderIOClause {n : Nat} (log : List (Ev n)) where
 theorem ShaderIOClause.visible_by_hb {n : Nat} {log : List (Ev n)} (c : ShaderIOClause (n:=n) (log:=log)) :
     hb log c.outputWrite c.inputRead := c.ordered
 
+/-- Full shader I/O clause (memory-model-shader-io): "If a shader invocation
+A in a shader stage other than Vertex performs a memory read operation X from
+an object in storage class ... `Input`, then X is system-synchronized-after all
+writes to the corresponding ... `Output` storage variable(s) in the shader
+invocation(s) that contribute to generating invocation A, and those writes are
+all visible-to X." The subset's storage classes cover Input/Output (the
+ray-payload classes are out of the subset: ISA push, §7 gap 4); the non-Vertex
+stage condition, the generating-invocation identity, and the Input/Output
+variable correspondence are pipeline-level and recorded as the `pipeline`
+obligation. -/
+structure ShaderIOFullClause {n : Nat} (log : List (Ev n)) where
+  /-- the read X, from an Input object -/
+  read : Ev n
+  /-- a write to the corresponding Output variable -/
+  write : Ev n
+  /-- X is a read of an Input storage-class location -/
+  inputRead : read.kind.isRead = true ∧
+    ∃ a : Nat, read.kind.loc = some (StorageClass.input, a)
+  /-- the write is a write to an Output storage-class location -/
+  outputWrite : write.kind.isWrite = true ∧
+    ∃ a : Nat, write.kind.loc = some (StorageClass.output, a)
+  /-- obligation: reading stage is not Vertex, the writing invocation(s)
+  generated invocation A, and the variables correspond (pipeline-level,
+  not modeled) -/
+  pipeline : Prop
+  /-- X is system-synchronized-after the write -/
+  sysSyncAfter : SystemSynchronizesWith write read
+  /-- the write is visible-to X -/
+  visibleTo : SpecVisibleTo log write read
+
+/-- Full shader-I/O clause constructor from its fields. -/
+def shaderIOFullClause_of {n : Nat} {log : List (Ev n)} {r w : Ev n}
+    (hin : r.kind.isRead = true ∧ ∃ a : Nat, r.kind.loc = some (StorageClass.input, a))
+    (hout : w.kind.isWrite = true ∧ ∃ a : Nat, w.kind.loc = some (StorageClass.output, a))
+    (hp : Prop) (hs : SystemSynchronizesWith w r)
+    (hv : SpecVisibleTo log w r) : ShaderIOFullClause log :=
+  ⟨r, w, hin, hout, hp, hs, hv⟩
+
+/-- The writes of the full shader-I/O clause are visible-to the read. -/
+theorem ShaderIOFullClause.visible_to {n : Nat} {log : List (Ev n)}
+    (c : ShaderIOFullClause (n := n) (log := log)) :
+    SpecVisibleTo log c.write c.read :=
+  c.visibleTo
+
+/-- ...and the read happens after the write (reads-from is included in
+happens-before). -/
+theorem ShaderIOFullClause.ordered {n : Nat} {log : List (Ev n)}
+    (c : ShaderIOFullClause (n := n) (log := log)) : hb log c.write c.read :=
+  hb_of_readsFrom c.visibleTo
+
+/-- The full clause implies the basic hb-shaped shader-I/O clause. -/
+def ShaderIOFullClause.to_basic {n : Nat} {log : List (Ev n)}
+    (c : ShaderIOFullClause (n := n) (log := log)) :
+    ShaderIOClause (n := n) (log := log) :=
+  ⟨c.write, c.read, visibleTo_implies_sameLoc c.visibleTo, hb_of_readsFrom c.visibleTo⟩
+
 /-! ## Memory Model / Deallocation (memory-model-deallocation)
 Memory must not be accessed after deallocation/free; modeled as: a free event is
 ordered after all accesses to the location. -/
@@ -1034,6 +1090,48 @@ theorem DeallocationClause.no_access_after {n : Nat} {log : List (Ev n)}
   cases h with
   | inl h => exact h
   | inr h => exact (hne h).elim
+
+/-- Full deallocation clause (memory-model-deallocation): "A call to
+vkFreeMemory must happen-after all memory operations on all memory locations
+in that VkDeviceMemory object. ... The deallocation of SPIR-V variables is
+managed by the system and happens-after all operations on those variables."
+The object's location set is an allocation-level parameter (the subset's log
+does not record VkDeviceMemory objects), and `isFree` records which of the
+two free variants (vkFreeMemory or system-managed SPIR-V variable) applies. -/
+structure DeallocationFullClause {n : Nat} (log : List (Ev n)) where
+  /-- the free event -/
+  free : Ev n
+  /-- the memory locations of the freed object -/
+  locs : MemLoc → Prop
+  /-- obligation: `free` is a vkFreeMemory call or a system-managed SPIR-V
+  variable deallocation (API-level, not modeled) -/
+  isFree : Prop
+  /-- every memory operation on every location of the object happens-before
+  the free (or is the free): nothing follows the free -/
+  afterAll : ∀ (e : Ev n) (l : MemLoc), locs l → AccessesLoc e l →
+    e ∈ log → hb log e free ∨ e = free
+
+/-- Full deallocation clause constructor from its fields. -/
+def deallocationFullClause_of {n : Nat} {log : List (Ev n)} {f : Ev n}
+    {locs : MemLoc → Prop} (hp : Prop)
+    (hf : ∀ (e : Ev n) (l : MemLoc), locs l → AccessesLoc e l →
+      e ∈ log → hb log e f ∨ e = f) : DeallocationFullClause log :=
+  ⟨f, locs, hp, hf⟩
+
+/-- The full clause specializes to the single-location deallocation clause
+at any location of the freed object. -/
+def DeallocationFullClause.to_single {n : Nat} {log : List (Ev n)}
+    (c : DeallocationFullClause (n := n) (log := log)) {l : MemLoc}
+    (hl : c.locs l) : DeallocationClause (n := n) (log := log) :=
+  ⟨c.free, l, fun e hacc hmem => c.afterAll e l hl hacc hmem⟩
+
+/-- No memory operation on any location of the freed object follows the
+free: the free happens-after all of them. -/
+theorem DeallocationFullClause.no_access_after_free {n : Nat} {log : List (Ev n)}
+    (c : DeallocationFullClause (n := n) (log := log)) {e : Ev n} {l : MemLoc}
+    (hl : c.locs l) (hacc : AccessesLoc e l) (hmem : e ∈ log)
+    (hne : e ≠ c.free) : hb log e c.free :=
+  (c.to_single hl).no_access_after hacc hmem hne
 
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where

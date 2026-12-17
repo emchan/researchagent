@@ -802,6 +802,23 @@ grep + axiom checks recorded here.
   `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
   for the new theorems only `propext` (one axiom-free).
 
+- **Full shader-I/O and deallocation clauses (TensorLean commit `563c87e`):**
+  mechanized the complete Vulkan 1.3 spec sentences for the two pipeline
+  clause groups: `ShaderIOFullClause` (memory-model-shader-io) — a non-Vertex
+  read X from an `Input` object (isRead + input-class location), a write to
+  the corresponding `Output` variable (isWrite + output-class location),
+  pipeline obligation (stage/generating-invocation/variable-correspondence,
+  API-level), `SystemSynchronizesWith` (X system-synchronized-after the
+  write), `SpecVisibleTo` (writes visible-to X) — with projection theorems
+  `visible_to`, `ordered` (reads-from ⊆ hb), `to_basic` (implies the existing
+  hb-shaped clause). `DeallocationFullClause` (memory-model-deallocation) —
+  free event, object location set `MemLoc → Prop`, `isFree` obligation
+  (vkFreeMemory or system-managed SPIR-V variable), `afterAll` over every
+  location of the object — with `to_single` (specializes to the existing
+  single-location clause) and `no_access_after_free`. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  for the new theorems only `propext`.
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
