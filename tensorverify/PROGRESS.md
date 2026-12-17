@@ -1276,3 +1276,38 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 11 checked
 declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4 continued: logical operations (TensorLean 4500cd5)
+
+New logical instruction family (`OpLogicalAnd`/`OpLogicalOr`/
+`OpLogicalNot`) on the subset's 0/1 boolean representation:
+
+- **Syntax/semantics**: the three `Op` constructors; exec cases mirror
+  the icmp structure (bool result type, integer operands, width check)
+  with the exact `Nat.land`/`lor`/`xor` formulas the symbolic layer
+  evaluates — on boolean operands the bitwise formulas agree with the
+  logical ones (recorded in the docstrings); `logicalNot` xors with
+  `(1 % 2^w)` to mirror `bxor`-with-1 byte for byte.
+- **Symbolic**: `SymRegs.symLogicalNot` (`bxor` with `const 1` on the
+  simplified operand) + eq lemma; and/or dispatch through `symIBin`
+  with `IOp.and`/`IOp.or`; `symLogicalAnd/Or/Not_sound` — the Match
+  closes by `rfl` after unfolding `eval`/`ofIBin`/`eval_simplify`
+  because exec's formula is literally the symbolic evaluation — plus
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers (12 across the
+  three ops).
+- **Bridge** (9 theorems): and/or reuse the bitwise matchTerms theorems
+  through the `symIBin` dispatch (one-liners, with `IOp.toIBin` in the
+  simp set); `not` gets its own matchTerms/Map pair (xor-with-1 result
+  term) and path-carrying variants.
+- Cleaned the resulting unused-simp-argument warnings (`ite_true`/`hwa`
+  were already handled by the preceding rewrites).
+
+`SPIRV_PORT.md`: logical ops covered; remaining unmodeled surface =
+control flow and shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 16 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
