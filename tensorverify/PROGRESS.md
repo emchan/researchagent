@@ -1432,3 +1432,31 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 6 new theorems:
 `propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
 synced (byte-identical).
+
+## 2026-12-17 — Gap 4: forward-merge discipline + branchConditional instances (TensorLean 20e3008)
+
+Bounded structured-CF discipline, one increment beyond merge resolution:
+
+- **Syntax**: `Module.mergesForward` — every `OpLoopMerge`/
+  `OpSelectionMerge` target is a strictly later instruction position
+  (a merge never names its own instruction or an earlier one; the
+  back-edge shape of the full discipline stays unmodeled).
+- **Bridge instances** (the previously-remaining double-witness case):
+  `targetsResolved_branchConditional` — a six-instruction construct
+  with a conditional branch whose two targets both resolve to labels;
+  `mergesForward_selectionMerge` — the same construct's merge points
+  forward; `not_mergesForward_merge_in_place` — a merge naming itself
+  fails the discipline.
+- Proof technique: `intro p; fin_cases p <;> simp` with inline array
+  literals (`simp` will not unfold a named def-wrapped module when
+  reducing the Fin-indexed gets).
+- `SPIRV_PORT.md`: instances recorded as modeled; remaining =
+  full structured-CF (nesting/dominance/back-edge) and value-level
+  composites.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on the 3 new theorems
+(`propext`/`Classical.choice`/`Quot.sound` only — the negative
+instance uses no `Classical.choice`; no `sorryAx`). Mirror synced
+(byte-identical).
