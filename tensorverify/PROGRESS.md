@@ -1012,3 +1012,44 @@ Verification per protocol: full `lake -d lean build` in the pinned
 container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 12 new declarations:
 `propext` only or axiom-free, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Inter-thread-HB<SC> + host-HB integration (TensorLean bef843c)
+
+Mechanized the full inter-thread-happens-before<SC> and happens-before
+clause sets (memory-model-inter-thread-happens-before,
+memory-model-happens-before) in `VulkanSpec.lean`, plus one additive bit
+in `Syntax.lean`:
+
+- `MemorySemantics.outputMemory` (0x1000 — the unused gap in the bit
+  mask, matching SPIR-V's OutputMemory).
+- `Ev.semOf`, `StorageClass.semBit`, `MemorySemantics.coversSC` — storage
+  class semantics applicability per the spec's four flags; flagless
+  classes vacuously covered (documented modeling choice).
+- `Ev.memInSC`/`Ev.semIncludes` — the bullets' two side conditions.
+- `ITBSetup` (system-sync relation, host relation, host-op predicate) +
+  `SpecInterThreadHB` — the spec's six bullets as an inductive, including
+  the guarded host bullet (bullet5) and transitivity (bullet6).
+- `interThreadHB_implies_hb` — every bullet lands in `hb`;
+  `interThreadHB_host_then_sync` — bullet5→bullet6 composition;
+  `interThreadHB_trans`.
+- `SpecHappensBeforeClause` — appendix happens-before
+  (program-order ∨ ∃SC inter-thread-HB<SC>) with
+  `specHappensBeforeClause_implies_hb`.
+- `programOrder_trans` (needs Nodup, via `Ev.before_trans`);
+  `HostHB.evRel`/`HostHB.evRel_asymm` — bullet5's host-language relation
+  bridged from the existing `HostHB` strict partial order;
+  `HbChainCaveat` — the no-mixed-chains obligation (hb not transitive
+  across components).
+
+Housekeeping: a leftover background script (previous session's
+duplicate-`end` cleanup) was found hung in an infinite loop at 100% CPU
+before any write; it was terminated. `git diff` confirmed
+`VulkanSpec.lean` unmodified vs HEAD, one `end` marker, module rebuilt
+green.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 15 new declarations:
+`propext` (one with `Quot.sound`) or axiom-free, no `sorryAx`. Mirror
+synced (byte-identical).

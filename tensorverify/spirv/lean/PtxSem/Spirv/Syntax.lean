@@ -70,6 +70,7 @@ def subgroupMemory : MemorySemantics := 0x80
 def workgroupMemory : MemorySemantics := 0x100
 def crossWorkgroupMemory : MemorySemantics := 0x200
 def imageMemory : MemorySemantics := 0x800
+def outputMemory : MemorySemantics := 0x1000
 def makeAvailable : MemorySemantics := 0x2000
 def makeVisible : MemorySemantics := 0x4000
 def volatile : MemorySemantics := 0x8000

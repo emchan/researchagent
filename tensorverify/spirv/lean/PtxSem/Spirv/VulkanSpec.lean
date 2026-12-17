@@ -2328,6 +2328,203 @@ theorem MemoryDependencyAvVis.vis_from_device (c : MemoryDependencyAvVis) :
   obtain ⟨op, hs, _⟩ := c.vis_second_scope
   exact ⟨op, hs⟩
 
+/-! ## Memory Model / Inter-Thread-Happens-Before<SC> and Happens-Before
+— full clause set (memory-model-inter-thread-happens-before,
+memory-model-happens-before)
+
+"Let SC be a non-empty set of storage class semantics. Then operation A
+inter-thread-happens-before<SC> operation B if and only if any of the
+following is true: A system-synchronizes-with B; A synchronizes-with B,
+and both A and B have all of SC in their semantics; A is an operation on
+memory in a storage class in SC or that has all of SC in its semantics, B
+is a release barrier or release atomic with all of SC in its semantics,
+and A is program-ordered before B; A is an acquire barrier or acquire
+atomic with all of SC in its semantics, B is an operation on memory in a
+storage class in SC or that has all of SC in its semantics, and A is
+program-ordered before B; A and B are both host operations and A
+inter-thread-happens-before B as defined in the host language
+specification; A inter-thread-happens-before<SC> some X and X
+inter-thread-happens-before<SC> B." Happens-before: "A happens-before B
+if and only if A is program-ordered before B, or A
+inter-thread-happens-before<SC> B for some set of storage classes SC."
+The caveats: happens-before is not transitive (chains must not mix the
+two components), while program order and inter-thread-happens-before<SC>
+are each transitive. In this model the release/acquire instructions of
+bullets 3/4 are release/acquire atomics (`Ev.isRelease`/`Ev.isAcquire`
+plus their memory semantics); the host-language relation of bullet5 is
+supplied through `ITBSetup.hostOp`/`ITBSetup.hostRel`, with `HostHB`
+providing the underlying strict partial order. Non-emptiness of SC is an
+obligation of each application. -/
+
+/-- The memory-semantics operand of an event, if it has one (atomics in
+this model). -/
+def Ev.semOf {n : Nat} (e : Ev n) : Option MemorySemantics :=
+  match e.kind with
+  | .atomic _ _ _ sem => some sem
+  | _ => none
+
+/-- The storage-class semantics bit governing accesses to `sc`
+(memory-semantics storage-class flags): `UniformMemory` covers
+`PhysicalStorageBuffer`/`Uniform`/`StorageBuffer`, `WorkgroupMemory`
+covers `Workgroup`, `ImageMemory` covers `Image`, `OutputMemory` covers
+`Output`. Vulkan ignores the remaining SPIR-V storage-class semantics
+flags, and the remaining storage classes have no governing flag. -/
+def StorageClass.semBit : StorageClass → Option MemorySemantics
+  | .physicalStorageBuffer => some MemorySemantics.uniformMemory
+  | .uniform => some MemorySemantics.uniformMemory
+  | .storageBuffer => some MemorySemantics.uniformMemory
+  | .workgroup => some MemorySemantics.workgroupMemory
+  | .image => some MemorySemantics.imageMemory
+  | .output => some MemorySemantics.outputMemory
+  | _ => none
+
+/-- Whether semantics `sem` includes storage class `sc`. A storage class
+with no governing flag is vacuously included — Vulkan imposes no
+constraint on it through the semantics operand. -/
+def MemorySemantics.coversSC (sem : MemorySemantics)
+    (sc : StorageClass) : Bool :=
+  match StorageClass.semBit sc with
+  | none => true
+  | some bit => MemorySemantics.has sem bit
+
+/-- The event's operation is on memory in a storage class in `SC`. -/
+def Ev.memInSC {n : Nat} (e : Ev n) (SC : StorageClass → Prop) : Prop :=
+  ∃ (sc : StorageClass) (a : Nat), e.kind.loc = some (sc, a) ∧ SC sc
+
+/-- The event has all of `SC` in its memory semantics. -/
+def Ev.semIncludes {n : Nat} (e : Ev n) (SC : StorageClass → Prop) : Prop :=
+  ∃ sem : MemorySemantics, Ev.semOf e = some sem ∧
+    ∀ sc : StorageClass, SC sc → MemorySemantics.coversSC sem sc = true
+
+/-- The relations inter-thread-happens-before<SC> is parameterized by:
+the system-synchronizes-with relation (bullet1), the host-language
+relation (bullet5), and the predicate marking host operations (bullet5's
+"both host operations"). -/
+structure ITBSetup (n : Nat) where
+  /-- the system-synchronizes-with relation -/
+  ssync : Ev n → Ev n → Prop
+  /-- the host-language inter-thread-happens-before relation -/
+  hostRel : Ev n → Ev n → Prop
+  /-- which events are host operations -/
+  hostOp : Ev n → Prop
+
+/-- Convenience constructor for `ITBSetup`. -/
+def itbSetup_of {n : Nat} (ssync hostRel : Ev n → Ev n → Prop)
+    (hostOp : Ev n → Prop) : ITBSetup n :=
+  ⟨ssync, hostRel, hostOp⟩
+
+/-- Inter-thread-happens-before<SC> (inter-thread-happens-before): the
+spec's six bullets, parameterized by the relations in `ITBSetup` and the
+set of storage class semantics SC. -/
+inductive SpecInterThreadHB {n : Nat} (log : List (Ev n))
+    (s : ITBSetup n) (SC : StorageClass → Prop) : Ev n → Ev n → Prop
+  | systemSync {a b : Ev n} (h : s.ssync a b) :
+      SpecInterThreadHB log s SC a b
+  | syncSem {a b : Ev n} (h : SyncWith log a b)
+      (hsc : Ev.semIncludes a SC ∧ Ev.semIncludes b SC) :
+      SpecInterThreadHB log s SC a b
+  | relPo {a b : Ev n}
+      (ha : Ev.memInSC a SC ∨ Ev.semIncludes a SC)
+      (hrel : Ev.isRelease b ∧ Ev.semIncludes b SC)
+      (hpo : ProgramOrder log a b) :
+      SpecInterThreadHB log s SC a b
+  | acqPo {a b : Ev n}
+      (hacq : Ev.isAcquire a ∧ Ev.semIncludes a SC)
+      (hmem : Ev.memInSC b SC ∨ Ev.semIncludes b SC)
+      (hpo : ProgramOrder log a b) :
+      SpecInterThreadHB log s SC a b
+  | host {a b : Ev n} (ha : s.hostOp a) (hbo : s.hostOp b)
+      (h : s.hostRel a b) :
+      SpecInterThreadHB log s SC a b
+  | trans {a b c : Ev n} (h1 : SpecInterThreadHB log s SC a b)
+      (h2 : SpecInterThreadHB log s SC b c) :
+      SpecInterThreadHB log s SC a c
+
+/-- Every inter-thread-happens-before<SC> edge lands in happens-before,
+given the system-sync and host relations do. -/
+theorem interThreadHB_implies_hb {n : Nat} {log : List (Ev n)}
+    {s : ITBSetup n} {SC : StorageClass → Prop}
+    (hssync : ∀ a b : Ev n, s.ssync a b → hb log a b)
+    (hhost : ∀ a b : Ev n, s.hostRel a b → hb log a b)
+    {a b : Ev n} (h : SpecInterThreadHB log s SC a b) : hb log a b := by
+  induction h with
+  | systemSync he => exact hssync _ _ he
+  | syncSem he _ => exact hb_of_sync he
+  | relPo _ _ hpo => exact hb_of_programOrder hpo
+  | acqPo _ _ hpo => exact hb_of_programOrder hpo
+  | host _ _ he => exact hhost _ _ he
+  | trans h1 h2 ih1 ih2 => exact hb_trans ih1 ih2
+
+/-- Inter-thread-happens-before<SC> is transitive (bullet6). -/
+theorem interThreadHB_trans {n : Nat} {log : List (Ev n)}
+    {s : ITBSetup n} {SC : StorageClass → Prop} {a b c : Ev n}
+    (h1 : SpecInterThreadHB log s SC a b)
+    (h2 : SpecInterThreadHB log s SC b c) :
+    SpecInterThreadHB log s SC a c :=
+  SpecInterThreadHB.trans h1 h2
+
+/-- A host-language edge (bullet5) followed by a system-synchronizes-with
+edge (bullet1) is inter-thread-happens-before<SC> (bullet6). -/
+theorem interThreadHB_host_then_sync {n : Nat} {log : List (Ev n)}
+    {s : ITBSetup n} {SC : StorageClass → Prop} {a b c : Ev n}
+    (ha : s.hostOp a) (hbo : s.hostOp b) (hh : s.hostRel a b)
+    (hs : s.ssync b c) : SpecInterThreadHB log s SC a c :=
+  SpecInterThreadHB.trans (SpecInterThreadHB.host ha hbo hh)
+    (SpecInterThreadHB.systemSync hs)
+
+/-- Happens-before, appendix form: A happens-before B iff A is
+program-ordered before B, or A inter-thread-happens-before<SC> B for some
+set of storage classes SC (happens-before). -/
+def SpecHappensBeforeClause {n : Nat} (log : List (Ev n))
+    (s : ITBSetup n) (a b : Ev n) : Prop :=
+  ProgramOrder log a b ∨ ∃ SC : StorageClass → Prop,
+    SpecInterThreadHB log s SC a b
+
+/-- The appendix's happens-before implies the model's `hb` (given the
+system-sync and host relations land in `hb`). -/
+theorem specHappensBeforeClause_implies_hb {n : Nat} {log : List (Ev n)}
+    {s : ITBSetup n} {a b : Ev n}
+    (hssync : ∀ x y : Ev n, s.ssync x y → hb log x y)
+    (hhost : ∀ x y : Ev n, s.hostRel x y → hb log x y)
+    (h : SpecHappensBeforeClause log s a b) : hb log a b := by
+  rcases h with hpo | ⟨SC, hitb⟩
+  · exact hb_of_programOrder hpo
+  · exact interThreadHB_implies_hb hssync hhost hitb
+
+/-- Program order is transitive (a duplicate-free log is needed for
+position transitivity). -/
+theorem programOrder_trans {n : Nat} {log : List (Ev n)}
+    (hnd : log.Nodup) {a b c : Ev n} (hab : ProgramOrder log a b)
+    (hbc : ProgramOrder log b c) : ProgramOrder log a c :=
+  ⟨hab.1.trans hbc.1, Ev.before_trans hnd hab.2 hbc.2⟩
+
+/-- The host-language relation of inter-thread-happens-before bullet5
+induced by a `HostHB` on host-operation indices of events. -/
+def HostHB.evRel {n : Nat} (H : HostHB) (idx : Ev n → Nat) :
+    Ev n → Ev n → Prop :=
+  fun a b => H.hb (idx a) (idx b)
+
+/-- The induced host relation is asymmetric (`HostHB` is a strict partial
+order), so no event pair is host-related in both directions. -/
+theorem HostHB.evRel_asymm {n : Nat} (H : HostHB) (idx : Ev n → Nat)
+    {a b : Ev n} (h1 : H.evRel idx a b) (h2 : H.evRel idx b a) : False :=
+  H.asymm h1 h2
+
+/-- The happens-before section's caveats: the appendix's happens-before
+(the two-bullet definition) is not transitive — chains must not mix
+program-order steps with inter-thread-happens-before<SC> steps — while
+each component is transitive on its own (program order:
+`programOrder_trans`; inter-thread-happens-before<SC>:
+`interThreadHB_trans`). -/
+structure HbChainCaveat where
+  /-- obligation: chains mixing program-order and
+  inter-thread-happens-before<SC> steps are not valid (mixing the two
+  components is neither necessary nor allowed) -/
+  noMixedChains : Prop
+
+/-- Convenience constructor for `HbChainCaveat`. -/
+def hbChainCaveat_of (h : Prop) : HbChainCaveat := ⟨h⟩
+
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
   base : ClauseCoverageExtended n log
