@@ -3258,6 +3258,52 @@ theorem stepPaths_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_branchConditional_sound hM hexec)
 
+theorem step_loopMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge loopControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.loopMerge merge loopControl) c = .next c') :
+    MatchWith σ (st.step sm (.loopMerge merge loopControl)).1 (st.step sm (.loopMerge merge loopControl)).2 c' := by
+  simp only [exec] at hexec
+  cases hexec
+  simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+
+theorem step_selectionMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge selControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.selectionMerge merge selControl) c = .next c') :
+    MatchWith σ (st.step sm (.selectionMerge merge selControl)).1 (st.step sm (.selectionMerge merge selControl)).2 c' := by
+  simp only [exec] at hexec
+  cases hexec
+  simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+
+theorem stepSimp_loopMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge loopControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.loopMerge merge loopControl) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.loopMerge merge loopControl)).1 (st.stepSimp sm (.loopMerge merge loopControl)).2 c' :=
+  simplify_matchWith_sound (step_loopMerge_sound hM hexec)
+
+theorem stepSimp_selectionMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge selControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.selectionMerge merge selControl) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.selectionMerge merge selControl)).1 (st.stepSimp sm (.selectionMerge merge selControl)).2 c' :=
+  simplify_matchWith_sound (step_selectionMerge_sound hM hexec)
+
+theorem stepPaths_loopMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge loopControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.loopMerge merge loopControl) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.loopMerge merge loopControl) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_loopMerge_sound hM hexec)
+
+theorem stepPaths_selectionMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge selControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.selectionMerge merge selControl) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.selectionMerge merge selControl) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_selectionMerge_sound hM hexec)
+
 theorem stepSimp_barrier_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     (hM : MatchWith σ st sm c) (hexec : exec .barrier c = .next c') :
     MatchWith σ (st.stepSimp sm .barrier).1 (st.stepSimp sm .barrier).2 c' :=
@@ -3534,6 +3580,18 @@ theorem stepPre_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm :
     (hM : MatchWith σ st sm c) (hexec : exec (.branchConditional cond t f) c = .next c') :
     MatchWith σ (st.stepPre sm (.branchConditional cond t f)).1 (st.stepPre sm (.branchConditional cond t f)).2 c' :=
   step_branchConditional_sound (simplify_matchWith_sound hM) hexec
+
+theorem stepPre_loopMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge loopControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.loopMerge merge loopControl) c = .next c') :
+    MatchWith σ (st.stepPre sm (.loopMerge merge loopControl)).1 (st.stepPre sm (.loopMerge merge loopControl)).2 c' :=
+  step_loopMerge_sound (simplify_matchWith_sound hM) hexec
+
+theorem stepPre_selectionMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {merge selControl : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.selectionMerge merge selControl) c = .next c') :
+    MatchWith σ (st.stepPre sm (.selectionMerge merge selControl)).1 (st.stepPre sm (.selectionMerge merge selControl)).2 c' :=
+  step_selectionMerge_sound (simplify_matchWith_sound hM) hexec
 
 theorem stepPre_barrier_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     (hM : MatchWith σ st sm c) (hexec : exec .barrier c = .next c') :

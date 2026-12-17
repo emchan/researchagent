@@ -413,6 +413,8 @@ def exec (i : Op) (c : Config) : Outcome :=
     | some (.int z _) =>
       .next { c with pc := if z ≠ 0 then t else f }
     | _ => .wrong "OpBranchConditional: the condition is not an integer"
+  | .loopMerge _ _ => .next c
+  | .selectionMerge _ _ => .next c
   | .fbin op ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.float w), some (.float x w'), some (.float y w'') =>

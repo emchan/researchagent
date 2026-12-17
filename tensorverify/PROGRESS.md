@@ -1346,3 +1346,33 @@ test against the driver change; `grep sorry|admit` empty;
 `#print axioms` on all 12 checked declarations:
 `propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
 synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: structured-CF merges + label resolution (TensorLean 01d346a)
+
+Completes the recorded control-flow remainder (bounded):
+
+- **Syntax**: `OpLoopMerge`/`OpSelectionMerge` — declarative merge
+  records (merge target as a resolved pc + control hint as a natural);
+  the subset records them and does not validate that branches respect
+  the merges.
+- **Semantics**: both exec cases are no-ops (declarations change no
+  state); `Module.targetsResolved` — the label-resolution
+  well-formedness predicate (every branch target is the position of a
+  label) — with the concrete instance `targetsResolved_branch_to_label`
+  for the two-instruction label-then-branch module (instance proved in
+  Bridge where `fin_cases` is available; the predicate lives in Syntax
+  next to `Module`, which has no Mathlib import).
+- **Soundness**: register-preservation for both merges +
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers (mirroring the
+  label family), and barrier-style term bridges (`matchTerms`/`Map`
+  for both).
+- `SPIRV_PORT.md`: merges + label resolution recorded; remaining
+  unmodeled = merge validation and vector/array/matrix shapes (the
+  latter would ripple through `Val`/`SymVal`).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 9 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).

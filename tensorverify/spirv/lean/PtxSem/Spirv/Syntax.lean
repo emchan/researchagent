@@ -194,6 +194,12 @@ inductive Op where
   the condition (the same nonzero convention as `OpSelect`); targets are
   resolved program counters. -/
   | branchConditional (cond : Id) (t f : Nat)
+  /-- `OpLoopMerge`/`OpSelectionMerge`: structured-control-flow
+  declarations naming their merge target (a resolved program counter)
+  and control hint (encoded as a natural); the subset records them as
+  no-ops and does not validate that branches respect the merges. -/
+  | loopMerge (merge loopControl : Nat)
+  | selectionMerge (merge selControl : Nat)
   | fbin (op : FOp) (ty id a b : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)
@@ -211,5 +217,14 @@ def Op.isJump : Op → Bool
 
 /-- A SPIR-V module: its instructions in order. -/
 abbrev Module := Array Op
+
+/-- Label resolution (well-formedness): every branch target of the
+module is the position of a label instruction. -/
+def Module.targetsResolved (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .branch t => ∃ id, m[t]? = some (.label id)
+    | .branchConditional _ t f =>
+      ∃ id₁ id₂, m[t]? = some (.label id₁) ∧ m[f]? = some (.label id₂)
+    | _ => True
 
 end PtxSem.Spirv

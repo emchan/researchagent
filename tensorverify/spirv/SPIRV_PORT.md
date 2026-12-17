@@ -601,9 +601,7 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   (`step_branch_pc`, `step_branchConditional_pc`), register-preservation soundness for
   all three (`step_label/branch/branchConditional_sound` + stepSimp/stepPre/stepPaths
   wrappers) and barrier-style term bridges; `Match` does not relate the pc, so the
-  correspondence is preserved. Structured-control-flow declarations
-  (`OpLoopMerge`/`OpSelectionMerge`), label resolution, and merge validation remain
-  unmodeled, as do vector/array/matrix shapes (types beyond `SpvTy`'s five).
+  correspondence is preserved. Structured-control-flow declarations `OpLoopMerge`/`OpSelectionMerge` (no-op recordings of the merge target and control hint) and label resolution (`Module.targetsResolved`, with the `label 0; branch 0` instance) are now modeled; **merge validation** (that branches respect the merges) and vector/array/matrix shapes (types beyond `SpvTy`'s five, which would ripple through `Val`/`SymVal`) remain unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

@@ -48,6 +48,13 @@ def ICmp.setpTy (t : ITy) (c : ICmp) : ITy :=
   | .slt | .sle | .sgt | .sge => ⟨.s, t.width⟩
   | _ => ⟨.u, t.width⟩
 
+/-- The two-instruction module `label 0; branch 0` resolves its
+target. -/
+theorem targetsResolved_branch_to_label :
+    Module.targetsResolved #[.label 0, .branch 0] := by
+  intro p
+  fin_cases p <;> simp
+
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
 and the arithmetic uses PTX `ibin` operations (the product is the low half). -/
@@ -1040,6 +1047,32 @@ theorem step_branchConditional_matchTermsMap {t : ITy} {st : SymState}
     {rf : _root_.PtxSem.Symbolic.SymRegs}
     {sm : SMem} {cond : Id} {t' f : Nat} (h : MatchTermsMap t st.regs rf) :
     MatchTermsMap t (st.step sm (.branchConditional cond t' f)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+theorem step_loopMerge_matchTerms {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {merge loopControl : Nat}
+    (h : MatchTerms t st.regs rf) :
+    MatchTerms t (st.step sm (.loopMerge merge loopControl)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+theorem step_loopMerge_matchTermsMap {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {merge loopControl : Nat}
+    (h : MatchTermsMap t st.regs rf) :
+    MatchTermsMap t (st.step sm (.loopMerge merge loopControl)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+theorem step_selectionMerge_matchTerms {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {merge selControl : Nat}
+    (h : MatchTerms t st.regs rf) :
+    MatchTerms t (st.step sm (.selectionMerge merge selControl)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+theorem step_selectionMerge_matchTermsMap {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {merge selControl : Nat}
+    (h : MatchTermsMap t st.regs rf) :
+    MatchTermsMap t (st.step sm (.selectionMerge merge selControl)).1.regs rf := by
   simpa [SymState.step, SymRegs.stepRegs] using h
 
 /-! ### Copy bridge -/
