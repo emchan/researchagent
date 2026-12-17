@@ -102,6 +102,40 @@ theorem not_mergesForward_merge_in_place :
   have h1 := h 1
   simp at h1
 
+/-- An unconditional branch jumping forward over an instruction. -/
+theorem branchesForward_branch :
+    Module.branchesForward #[.label 0, .branch 2, .label 1, .label 2] := by
+  intro p
+  fin_cases p <;> simp
+
+/-- A branch jumping backwards does not satisfy the discipline. -/
+theorem not_branchesForward_branch_back :
+    ¬ Module.branchesForward #[.label 0, .branch 0] := by
+  intro h
+  have h1 := h 1
+  simp at h1
+
+/-- A conditional branch with one backward target fails the discipline
+(the second conjunct of the conditional case). -/
+theorem not_branchesForward_cond_back :
+    ¬ Module.branchesForward #[.label 0, .branchConditional 0 1 0] := by
+  intro h
+  have h1 := h 1
+  simp at h1
+
+/-- The six-instruction construct satisfies the whole bounded
+structured-control-flow discipline: targets resolve, the merge points
+forward, and the conditional branch jumps forward to its labels. -/
+theorem cfDiscipline_branchConditional :
+    Module.cfDiscipline
+      #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
+        .label 3, .label 4, .label 5] := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  · intro p; fin_cases p <;> simp
+  · intro p; fin_cases p <;> simp
+  · intro p; fin_cases p <;> simp
+  · intro p; fin_cases p <;> simp
+
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
 and the arithmetic uses PTX `ibin` operations (the product is the low half). -/

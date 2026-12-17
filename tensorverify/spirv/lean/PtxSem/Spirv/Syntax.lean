@@ -255,18 +255,32 @@ def Module.mergesResolved (m : Module) : Prop :=
 
 /-- Bounded control-flow well-formedness: branch and merge targets all
 resolve to labels (the full structured-control-flow discipline —
-nesting, dominance, back-edge shape — remains unmodeled). -/
+nesting and dominance — remains unmodeled). -/
 def Module.cfResolved (m : Module) : Prop :=
   Module.targetsResolved m ∧ Module.mergesResolved m
 
 /-- Bounded forward-merge discipline: every merge declaration's target
 is a strictly later instruction position, so a merge block never names
-its own instruction or an earlier one (the back-edge shape of the full
-discipline remains unmodeled). -/
+its own instruction or an earlier one. -/
 def Module.mergesForward (m : Module) : Prop :=
   ∀ (p : Fin m.size), match m[p] with
     | .loopMerge t _ => p.val < t
     | .selectionMerge t _ => p.val < t
     | _ => True
+
+/-- Bounded back-edge discipline: every branch target is a strictly
+later instruction position, so the module's jumps are forward-only. -/
+def Module.branchesForward (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .branch t => p.val < t
+    | .branchConditional _ t f => p.val < t ∧ p.val < f
+    | _ => True
+
+/-- The bounded structured-control-flow discipline the subset checks:
+targets resolve to labels, merges point forward, branches are
+forward-only (the full discipline — nesting and dominance — remains
+unmodeled). -/
+def Module.cfDiscipline (m : Module) : Prop :=
+  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m
 
 end PtxSem.Spirv
