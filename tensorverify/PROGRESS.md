@@ -902,3 +902,31 @@ never self-assessed:
 Applied per clause group; the six groups landed 2026-12-16 (image/texel,
 allocation, reference, full shader-I/O + deallocation, tessellation output
 ordering, cooperative matrix) each passed all of the above.
+
+
+## 2026-12-16 — Image layout transition clauses (TensorLean c0450fb)
+
+Mechanized the Synchronization chapter's image layout transitions section
+(docs.vulkan.org/spec/latest/chapters/synchronization.html,
+#synchronization-image-layout-transitions) as clause structures in
+`VulkanSpec.lean`, with `EvKind.layoutTransition (sc, a, oldL, newL)` and
+`ImageLayout` (undefined / concrete) in `Vulkan.lean`:
+
+- `ImageLayoutTransition` — transition event present in the log.
+- `LayoutTransitionContents` — old layout must be UNDEFINED or match current
+  (contents preserved vs may-discard; API-level image state as obligations).
+- `LayoutTransitionInMemDep` — happens-after availability ops, happens-before
+  visibility ops of the memory dependency.
+- `LayoutTransitionAvVis` — writes-available-before requirement (log-level);
+  automatic visibility/availability of transition writes as obligations.
+- `LayoutTransitionAccessOrder` — after old-layout accesses, before new.
+- `LayoutTransitionSubmissionOrder` — log order stands in for submission
+  order on distinct transitions; actual-accesses and no-other-commands caveats
+  as obligations.
+- `layoutTransition_unordered_is_race` — transition + conflicting write
+  unordered both ways yields a data race.
+
+Verification per protocol: full `lake -d lean build` in the pinned container
+`Build completed successfully (4029 jobs)`, exit 0; `grep sorry|admit` empty;
+`#print axioms` on all 11 new/modified theorems: `propext` only, several
+axiom-free, no `sorryAx`. Mirror synced (byte-identical).
