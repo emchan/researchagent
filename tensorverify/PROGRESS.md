@@ -784,6 +784,24 @@ grep + axiom checks recorded here.
   full build `Build completed successfully (4029 jobs)`, exit 0; no
   sorry/admit; axioms for the new theorems only `propext`.
 
+- **Reference clause group (TensorLean commit `469c666`):** mechanized the
+  Vulkan 1.3 memory-model reference clauses (memory-model-references):
+  `RefKind` (host virtual address / descriptor / buffer range / common
+  workgroup block / variable) with `StorageClass.referenceKind` classifier
+  and taxonomy theorems (Image/Uniform/StorageBuffer → descriptor,
+  PhysicalStorageBuffer → address range, block-decorated Workgroup → shared
+  common reference, otherwise the variable itself); `Ev.refKind` +
+  `refKind_image`; `aliased_block_share_locations` (Aliased block-decorated
+  Workgroup variables share memory locations); `DistinctRefAvVis`
+  ("two memory accesses through distinct references may require availability
+  and visibility operations" — obligation field, hb-ordered). Required new
+  `StorageClass.physicalStorageBuffer` constructor (+ `Scope.compatibleWith`
+  case). Lean gotcha found and fixed: structure `where` fields do NOT accept
+  multi-name binders (`x y : T` silently drops the second name) — fields must
+  be declared one per line. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  for the new theorems only `propext` (one axiom-free).
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
