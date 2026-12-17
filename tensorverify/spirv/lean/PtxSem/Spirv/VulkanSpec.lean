@@ -574,6 +574,19 @@ theorem ShaderCallOrder.of_programOrder_trans {n : Nat} {log : List (Ev n)}
     (hab : ProgramOrder log a b) (hbc : ProgramOrder log b c) : S.rel a c :=
   S.trans (a:=a) (b:=b) (c:=c) (S.of_po (a:=a) (b:=b) hab) (S.of_po (a:=b) (b:=c) hbc)
 
+/-- Shader-call-order + synchronizes-with gives an ordering obligation (clause
+shape): SCO edge or synchronizes-with edge implies inter-thread ordering. -/
+def ShaderCallOrSyncOrder {n : Nat} (log : List (Ev n)) (S : ShaderCallOrder (n:=n) (log:=log)) (a b : Ev n) : Prop :=
+  S.rel a b ∨ SpecSynchronizesWith log a b
+
+theorem shaderCallOrSyncOrder_of_sco {n : Nat} {log : List (Ev n)}
+    {S : ShaderCallOrder (n:=n) (log:=log)} {a b : Ev n}
+    (h : S.rel a b) : ShaderCallOrSyncOrder log S a b := Or.inl h
+
+theorem shaderCallOrSyncOrder_of_sync {n : Nat} {log : List (Ev n)}
+    {S : ShaderCallOrder (n:=n) (log:=log)} {a b : Ev n}
+    (h : SpecSynchronizesWith log a b) : ShaderCallOrSyncOrder log S a b := Or.inr h
+
 /-! ## Memory Model / Per-instruction availability/visibility details -/
 structure PerInstructionAvVis {n : Nat} (e : Ev n) : Prop where
   avail : e.makesAvailable = true → SpecRelease ((match e.kind with | .atomic _ _ _ sem => sem | _ => 0))
@@ -589,6 +602,25 @@ theorem perInstructionAvVis_of_event {n : Nat} (e : Ev n) : PerInstructionAvVis 
     obtain ⟨_, _, _, sem, hk, hacq⟩ := makeVisible_isAcquire h
     simp [hk, SpecAcquire] at hacq ⊢
     exact hacq
+
+/-- Per-instruction availability/visibility with domain selection (clause shape).
+Models "make available to domain D" / "make visible to agent A" as explicit
+domain-tagged operations. -/
+structure AvailToDomain {n : Nat} (e : Ev n) where
+  domain : MemDomain
+  available : e.makesAvailable = true
+
+structure VisFromDomain {n : Nat} (e : Ev n) where
+  domain : MemDomain
+  visible : e.makesVisible = true
+
+theorem AvailToDomain.release_semantics {n : Nat} {e : Ev n} (a : AvailToDomain e) :
+    ∃ sc a0 scope sem, e.kind = .atomic sc a0 scope sem ∧ SpecRelease sem := by
+  exact makeAvailable_isRelease a.available
+
+theorem VisFromDomain.acquire_semantics {n : Nat} {e : Ev n} (v : VisFromDomain e) :
+    ∃ sc a0 scope sem, e.kind = .atomic sc a0 scope sem ∧ SpecAcquire sem := by
+  exact makeVisible_isAcquire v.visible
 
 /-! ## Memory Model / Shader I/O (memory-model-shader-io)
 Shader output->input interface: an output write is made visible to a subsequent
