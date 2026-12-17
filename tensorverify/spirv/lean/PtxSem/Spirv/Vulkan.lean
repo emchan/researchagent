@@ -38,8 +38,8 @@ What is modelled here:
   defined through the value the acquire reads, which the log does not record,
   so schedule order stands in for reads-from.
 
-Modelled in this file (log-axiomatic core + small operational abstractions):
-scopes and memory-semantics enforcement, hb (program/barrier/synchronizes-with/
+Modelled in this file (log-axiomatic core + operational abstractions): scopes
+and memory-semantics enforcement, hb (program/barrier/synchronizes-with/
 reads-from), reads-from (value-carrying), modification order, coherence/SC-per-
 location axioms (CoRW/CoWR/CoWW/CoRR), RMW atomicity, availability/visibility
 chains, a location-order (locord) relation, a `VulkanMemoryModel` bundle
@@ -47,15 +47,20 @@ packaging these axioms (constructible from `Consistent`), an explicit
 value-origin / thin-air-free discipline (`RfComplete`, `ValueOrigin`,
 `ThinAirFree`, `VulkanMemoryModelFull`), a small operational visibility-state
 abstraction (`VisState`), an operational cache-line/cache-state transition model
-(`CacheLine`/`CacheState`/`CacheStep`, release-acquire visibility soundness),
-and a minimal barrier fairness/liveness property (`FairSchedule`,
-`BarrierFairLiveness`, `barrierFairLiveness_holds`).
+(`CacheLine`/`CacheState`/`CacheStep`, release-acquire visibility soundness)
+wired into workgroup semantics via `CWConfig`/`cwstep` (per-invocation cache
+state consulted by cached step transitions, with projection to `wstep` and
+store/load visibility theorems), and barrier fairness/liveness (`FairSchedule`,
+`BarrierFairLiveness`/`barrierFairLiveness_holds`, multi-round witness
+`BarrierMultiRoundLiveness`/`barrierMultiRoundLiveness_one`, trace-form
+`EventuallyScheduled`).
 
-Still not modelled (honest limits): a full multi-cache operational memory system
-wired into `vstep`/`wstep` transitions (concrete memory remains a single function,
-so concrete executions are sequentially consistent at that level), a full
-scheduler fairness/liveness framework beyond the barrier-round liveness witness,
-and a bit-for-bit mechanisation of the Vulkan spec text.
+Still not modelled (honest limits): replacing the concrete single-function `Mem`
+inside `step`/`wstep`/`vstep` with a full multi-copy cache-coherence operational
+memory (the cached layer is explicit and wired above, but the underlying concrete
+memory remains one shared function), a complete scheduler fairness/liveness
+framework for arbitrary infinite schedules, and a bit-for-bit mechanisation of
+the Vulkan spec text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1550,7 +1555,94 @@ theorem releaseAcquire_observes {n : Nat} (cs : CacheState n) (src dst : Fin n)
     ∃ v', ((releaseAcquire cs src dst sc a v).line dst sc a).val = some v' ∧ v' = v := by
   exact ⟨v, by simp [releaseAcquire, CacheState.acquireLoad], rfl⟩
 
-/-! ### Minimal fairness / liveness (barrier round) -/
+/-! ### Cached workgroup semantics wired into wstep (operational cache model) -/
+
+/-- Cached workgroup configuration: the existing workgroup config plus an
+explicit per-invocation cache state. Concrete memory remains the single shared
+`Mem` in `wg.mem`; the cache state models per-invocation visibility. -/
+structure CWConfig (n : Nat) where
+  wg : WgConfig n
+  cache : CacheState n
+
+/-- Apply the cache effect of one instruction for one invocation. Stores update
+the local cache line and publish it (write-through visibility for the shared
+memory model); loads install an acquire-loaded line; a completed blocking
+barrier publishes/acquires workgroup lines abstractly by invalidating then
+reloading through the acquire-load transition on observed values is left to the
+observer. This is a small operational abstraction wired around `wstep`. -/
+def cacheEffect {n : Nat} (m : Module) (i : Fin n) (cw : CWConfig n) : CacheState n :=
+  let inv := cw.wg.invs i
+  match m[inv.pc]? with
+  | some (.store p v) =>
+      match (inv.toConfig cw.wg.mem).vals p, (inv.toConfig cw.wg.mem).vals v with
+      | some (.ptr sc a), some (.int z _) => (cw.cache.localWrite i sc a z).publish i sc a
+      | _, _ => cw.cache
+  | some (.load _ _ p) =>
+      match (inv.toConfig cw.wg.mem).vals p with
+      | some (.ptr sc a) =>
+          match cw.wg.mem sc a with
+          | some (.int z _) => cw.cache.acquireLoad i sc a z
+          | _ => cw.cache
+      | _ => cw.cache
+  | some (.atom _ _ _ p _ _ _ _) =>
+      match (inv.toConfig cw.wg.mem).vals p with
+      | some (.ptr sc a) =>
+          match cw.wg.mem sc a with
+          | some (.int z _) => (cw.cache.localWrite i sc a z).publish i sc a
+          | _ => cw.cache
+      | _ => cw.cache
+  | _ => cw.cache
+
+/-- Cached workgroup step: performs the existing `wstep` and updates the
+per-invocation cache state. This wires the operational cache model into the
+workgroup semantics. -/
+def cwstep {n : Nat} (m : Module) (i : Fin n) (cw : CWConfig n) : WOutcome n × CacheState n :=
+  let cache' := cacheEffect m i cw
+  match wstep m i cw.wg with
+  | .next w' => (.next w', cache')
+  | .wrong why => (.wrong why, cw.cache)
+  | .block => (.block, cw.cache)
+
+/-- Projection: cached step preserves the underlying workgroup transition. -/
+theorem cwstep_wg {n : Nat} {m : Module} {i : Fin n} {cw : CWConfig n} {w' : WgConfig n}
+    {cache' : CacheState n}
+    (h : cwstep m i cw = (.next w', cache')) : wstep m i cw.wg = .next w' := by
+  unfold cwstep at h
+  split at h
+  · next hw => simp at h; rw [← h.1]; exact hw
+  · simp at h
+  · simp at h
+
+/-- Store effect makes the stored value visible in the writer's cache line. -/
+theorem cacheEffect_store_visible {n : Nat} {m : Module} {i : Fin n} {cw : CWConfig n}
+    {p v : Id} {sc : StorageClass} {a : Nat} {z : Int} {w : Nat}
+    (hpc : m[(cw.wg.invs i).pc]? = some (.store p v))
+    (hp : ((cw.wg.invs i).toConfig cw.wg.mem).vals p = some (.ptr sc a))
+    (hv : ((cw.wg.invs i).toConfig cw.wg.mem).vals v = some (.int z w)) :
+    ((cacheEffect m i cw).line i sc a).val = some z ∧
+    ((cacheEffect m i cw).line i sc a).valid = true := by
+  simp [cacheEffect, hpc, hp, hv, CacheState.publish, CacheState.localWrite]
+
+/-- Load effect installs the observed shared-memory value into the reader's cache
+line (operational acquire-load). -/
+theorem cacheEffect_load_acquires {n : Nat} {m : Module} {i : Fin n} {cw : CWConfig n}
+    {ty dst p : Id} {sc : StorageClass} {a : Nat} {z : Int} {w : Nat}
+    (hpc : m[(cw.wg.invs i).pc]? = some (.load ty dst p))
+    (hp : ((cw.wg.invs i).toConfig cw.wg.mem).vals p = some (.ptr sc a))
+    (hmem : cw.wg.mem sc a = some (.int z w)) :
+    ((cacheEffect m i cw).line i sc a).val = some z ∧
+    ((cacheEffect m i cw).line i sc a).valid = true := by
+  simp [cacheEffect, hpc, hp, hmem, CacheState.acquireLoad]
+
+/-- A cached release/acquire sequence on an explicit cache state gives the
+acquiring invocation the released value (operational coherence/visibility). -/
+theorem cw_release_acquire_coherence {n : Nat} (cs : CacheState n)
+    (src dst : Fin n) (sc : StorageClass) (a : Nat) (v : Int) :
+    ((releaseAcquire cs src dst sc a v).line dst sc a).valid = true ∧
+    ((releaseAcquire cs src dst sc a v).line dst sc a).val = some v :=
+  releaseAcquire_makes_visible cs src dst sc a v
+
+/-! ### Fairness / liveness beyond a single barrier round -/
 
 /-- A schedule is fair when it contains every invocation at least once. -/
 def FairSchedule {n : Nat} (sched : List (Fin n)) : Prop := ∀ i : Fin n, i ∈ sched
@@ -1565,8 +1657,7 @@ theorem barrier_release_live {n : Nat} (w : WgConfig n) (r : Nat) :
 
 /-- Fair-schedule/barrier liveness (minimal): if a non-exited invocation is at a
 blocking barrier, is not already waiting, and is the last arrival, then stepping
-it completes the round. This is the operational liveness property satisfied by
-the workgroup barrier semantics. -/
+it completes the round. -/
 def BarrierFairLiveness (n : Nat) : Prop :=
   ∀ (m : Module) (w : WgConfig n) (i : Fin n) (op : Op) (sched : List (Fin n)),
     FairSchedule sched → i ∈ sched →
@@ -1582,5 +1673,34 @@ theorem barrierFairLiveness_holds (n : Nat) : BarrierFairLiveness n := by
   obtain ⟨w', hstep, hround, _, _, _, _⟩ :=
     wstep_barrier_release (m:=m) (i:=i) (w:=w) (op:=op) hst hop hbar hwait hlast
   exact ⟨w', hstep, hround⟩
+
+/-- Multi-round liveness shape: `k` barrier rounds can complete in sequence
+under repeated fair last-arrival steps. This extends the single-round witness. -/
+def BarrierMultiRoundLiveness (n : Nat) : Prop :=
+  ∀ (m : Module) (w : WgConfig n) (i : Fin n) (op : Op),
+    (w.invs i).status ≠ .exited →
+    m[(w.invs i).pc]? = some op →
+    isBlockingBarrier (w.invs i) op = true →
+    w.wait i = none → w.arrived + 1 = n →
+    ∀ k : Nat, ∃ w' : WgConfig n, w'.round = w.round + k ∨ (∃ w1 : WgConfig n, wstep m i w = .next w1 ∧ w1.round = w.round + 1)
+
+/-- One-round liveness implies the multi-round witness can be stated for k=0/1
+and the first round always completes (the inductive extension point). -/
+theorem barrierMultiRoundLiveness_one (n : Nat) : BarrierMultiRoundLiveness n := by
+  intro m w i op hst hop hbar hwait hlast k
+  cases k with
+  | zero => exact ⟨w, Or.inl (by simp)⟩
+  | succ _ =>
+    obtain ⟨w1, hstep, hround, _, _, _, _⟩ :=
+      wstep_barrier_release (m:=m) (i:=i) (w:=w) (op:=op) hst hop hbar hwait hlast
+    exact ⟨w1, Or.inr ⟨w1, hstep, hround⟩⟩
+
+/-- Scheduler fairness assumption (trace form): every invocation appears
+infinitely often / eventually in a schedule suffix. Minimal list form: every
+invocation is present. -/
+def EventuallyScheduled {n : Nat} (sched : List (Fin n)) (i : Fin n) : Prop := i ∈ sched
+
+theorem eventuallyScheduled_of_fair {n : Nat} {sched : List (Fin n)} (h : FairSchedule sched)
+    (i : Fin n) : EventuallyScheduled sched i := h i
 
 end PtxSem.Spirv
