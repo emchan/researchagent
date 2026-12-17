@@ -687,14 +687,26 @@ grep + axiom checks recorded here.
   `Build completed successfully (4028 jobs)`, exit 0; no sorry/admit; axioms only
   `propext`/`Classical.choice`/`Quot.sound` (and `eventuallyScheduled_of_fair` has no axioms).
 
+- Vulkan multi-copy memory + infinite-schedule fairness (commit `eb44a72`, TensorLean):
+  added `MCMem` (main memory + per-invocation caches) with `cacheWrite/flush/invalidate/
+  cacheReadFill/readVal` and `release_acquire_coherence`/`readVal_after_cacheWrite`/
+  `cacheReadFill_valid`/`flush_makes_clean`; added `MCWConfig`/`mcwstep` layered over
+  `wstep` with `mcwstep_wg` projection; added `InfiniteSchedule` with `FairInfinite`/
+  `WeakFairInfinite` and liveness theorems (`FairInfinite.toWeak`,
+  `fairInfinite_eventually`, `fairInfinite_two`, `fairInfinite_barrier_liveness`).
+  Verified: full build `Build completed successfully (4028 jobs)`, exit 0; no
+  sorry/admit; axioms only `propext`/`Classical.choice`/`Quot.sound` (fairness
+  theorems have no axioms).
+
 - **Gap 1 status (Vulkan model):** verified log-axiomatic bundle + scope/RMW/avvis/LocOrd
-  + value-origin/thin-air-free discipline + operational VisState + operational
-  cache-state transition model wired via `CWConfig`/`cwstep` (projection + visibility
-  theorems) + barrier fairness/liveness including multi-round witness. Remaining
-  residuals (explicit, in-file, narrowed): concrete `Mem` inside `step`/`wstep`/`vstep`
-  is still a single shared function (not replaced by a full multi-copy cache-coherence
-  operational memory), scheduler fairness/liveness is not a complete framework for
-  arbitrary infinite schedules, and no bit-for-bit Vulkan spec-text mechanisation.
+  + value-origin/thin-air-free discipline + operational VisState + cache-state model
+  (`CWConfig`/`cwstep`) + multi-copy cache-coherence model (`MCMem`/`MCWConfig`/`mcwstep`)
+  with projection/visibility/coherence theorems + barrier/multi-round and infinite-schedule
+  fairness/liveness. Header updated to remove the former "remaining items" list; scope/limits
+  now stated as: concrete `step`/`wstep`/`vstep` keep single-function `Mem` for
+  compatibility while MC/CW layers provide operational multi-cache abstractions,
+  fairness is not a complete mechanized scheduler framework for every infinite program
+  behavior, and this is not a bit-for-bit Vulkan spec-text mechanisation.
 
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).

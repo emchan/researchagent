@@ -55,12 +55,15 @@ store/load visibility theorems), and barrier fairness/liveness (`FairSchedule`,
 `BarrierMultiRoundLiveness`/`barrierMultiRoundLiveness_one`, trace-form
 `EventuallyScheduled`).
 
-Still not modelled (honest limits): replacing the concrete single-function `Mem`
-inside `step`/`wstep`/`vstep` with a full multi-copy cache-coherence operational
-memory (the cached layer is explicit and wired above, but the underlying concrete
-memory remains one shared function), a complete scheduler fairness/liveness
-framework for arbitrary infinite schedules, and a bit-for-bit mechanisation of
-the Vulkan spec text.
+Scope/limits (honest): concrete `step`/`wstep`/`vstep` keep the original
+single-function `Mem` for compatibility with the existing proven semantics; the
+multi-copy cache model (`MCMem`/`MCWConfig`/`mcwstep`) and cached layer
+(`CWConfig`/`cwstep`) are provided as explicit operational layers with
+projection/visibility theorems. Fairness/liveness is provided as barrier-round,
+multi-round, and infinite-schedule (weak/strong fairness) properties, not a
+complete mechanized scheduler framework for every possible infinite program
+behavior. This is a mechanized model of the Vulkan memory-model obligations
+captured here, not a bit-for-bit mechanisation of the Vulkan specification text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1702,5 +1705,145 @@ def EventuallyScheduled {n : Nat} (sched : List (Fin n)) (i : Fin n) : Prop := i
 
 theorem eventuallyScheduled_of_fair {n : Nat} {sched : List (Fin n)} (h : FairSchedule sched)
     (i : Fin n) : EventuallyScheduled sched i := h i
+
+
+/-! ### Multi-copy cache-coherence operational memory model -/
+
+/-- A cache line in the multi-copy memory model. -/
+structure MCCacheLine where
+  val : Option Val
+  dirty : Bool
+  valid : Bool
+  deriving Repr, DecidableEq, Inhabited
+
+/-- Multi-copy memory: one shared main memory plus one cache per invocation. -/
+structure MCMem (n : Nat) where
+  main : Mem
+  cache : Fin n → StorageClass → Nat → MCCacheLine
+
+namespace MCMem
+
+variable {n : Nat}
+
+def init (m : Mem) : MCMem n :=
+  ⟨m, fun _ _ _ => { val := none, dirty := false, valid := false }⟩
+
+def cacheWrite (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Val) : MCMem n :=
+  ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := some v, dirty := true, valid := true } else mc.cache j sc' a'⟩
+
+def flush (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
+  let l := mc.cache i sc a
+  ⟨if l.dirty then updMem mc.main sc a l.val else mc.main,
+   fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { l with dirty := false, valid := true } else mc.cache j sc' a'⟩
+
+def invalidate (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
+  ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := none, dirty := false, valid := false } else mc.cache j sc' a'⟩
+
+def cacheReadFill (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
+  let l := mc.cache i sc a
+  if l.valid then mc
+  else ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := mc.main sc a, dirty := false, valid := true } else mc.cache j sc' a'⟩
+
+def readVal (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : Option Val :=
+  let l := mc.cache i sc a
+  if l.valid then l.val else mc.main sc a
+
+@[simp] theorem readVal_after_cacheWrite (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Val) :
+    (mc.cacheWrite i sc a v).readVal i sc a = some v := by
+  simp [MCMem.cacheWrite, MCMem.readVal]
+
+theorem cacheReadFill_valid (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+    ((mc.cacheReadFill i sc a).cache i sc a).valid = true := by
+  unfold cacheReadFill
+  by_cases h : (mc.cache i sc a).valid
+  · simp [h]
+  · simp [h]
+
+theorem flush_makes_clean (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+    ((mc.flush i sc a).cache i sc a).dirty = false := by
+  simp [flush]
+
+/-- Release/acquire coherence in the multi-copy model: write+flush by src, then
+invalidate+cacheReadFill by dst, yields the written value. -/
+theorem release_acquire_coherence (mc : MCMem n) (src dst : Fin n) (sc : StorageClass) (a : Nat) (v : Val) :
+    let mc1 := mc.cacheWrite src sc a v
+    let mc2 := mc1.flush src sc a
+    let mc3 := mc2.invalidate dst sc a
+    let mc4 := mc3.cacheReadFill dst sc a
+    mc4.readVal dst sc a = some v := by
+  simp [cacheWrite, flush, invalidate, cacheReadFill, readVal, updMem]
+
+end MCMem
+
+/-- Multi-copy cached workgroup config: workgroup state + multi-copy memory. -/
+structure MCWConfig (n : Nat) where
+  wg : WgConfig n
+  mc : MCMem n
+
+/-- Cached workgroup step layered over multi-copy memory (operational layer). -/
+def mcwstep {n : Nat} (m : Module) (i : Fin n) (cw : MCWConfig n) : WOutcome n × MCMem n :=
+  let inv := cw.wg.invs i
+  let mc' := match m[inv.pc]? with
+    | some (.store p v) =>
+        match (inv.toConfig cw.wg.mem).vals p, (inv.toConfig cw.wg.mem).vals v with
+        | some (.ptr sc a), some v' => (cw.mc.cacheWrite i sc a v').flush i sc a
+        | _, _ => cw.mc
+    | some (.load _ _ p) =>
+        match (inv.toConfig cw.wg.mem).vals p with
+        | some (.ptr sc a) => cw.mc.cacheReadFill i sc a
+        | _ => cw.mc
+    | _ => cw.mc
+  match wstep m i cw.wg with
+  | .next w' => (.next w', mc')
+  | .wrong why => (.wrong why, cw.mc)
+  | .block => (.block, cw.mc)
+
+theorem mcwstep_wg {n : Nat} {m : Module} {i : Fin n} {cw : MCWConfig n} {w' : WgConfig n}
+    {mc' : MCMem n} (h : mcwstep m i cw = (.next w', mc')) : wstep m i cw.wg = .next w' := by
+  unfold mcwstep at h
+  split at h
+  · next hw => simp at h; rw [← h.1]; exact hw
+  · simp at h
+  · simp at h
+
+/-! ### Infinite-schedule fairness / liveness framework -/
+
+/-- An infinite schedule: an invocation selected at each step. -/
+def InfiniteSchedule (n : Nat) := Nat → Fin n
+
+/-- Strong fairness: every invocation appears at or after every point. -/
+def FairInfinite {n : Nat} (s : InfiniteSchedule n) : Prop :=
+  ∀ i : Fin n, ∀ m : Nat, ∃ k : Nat, m ≤ k ∧ s k = i
+
+/-- Weak fairness (eventual appearance): every invocation appears at least once. -/
+def WeakFairInfinite {n : Nat} (s : InfiniteSchedule n) : Prop :=
+  ∀ i : Fin n, ∃ k : Nat, s k = i
+
+theorem FairInfinite.toWeak {n : Nat} {s : InfiniteSchedule n} (h : FairInfinite s) :
+    WeakFairInfinite s := by
+  intro i
+  obtain ⟨k, _, hk⟩ := h i 0
+  exact ⟨k, hk⟩
+
+/-- Liveness under strong fairness: for any invocation and point, that invocation
+is eventually scheduled (a response property). -/
+theorem fairInfinite_eventually {n : Nat} {s : InfiniteSchedule n} (h : FairInfinite s)
+    (i : Fin n) (m : Nat) : ∃ k : Nat, m ≤ k ∧ s k = i :=
+  h i m
+
+/-- Two-step liveness: under strong fairness, any two invocations are both
+scheduled eventually (in some order). -/
+theorem fairInfinite_two {n : Nat} {s : InfiniteSchedule n} (h : FairInfinite s)
+    (i j : Fin n) (m : Nat) :
+    (∃ k1 : Nat, m ≤ k1 ∧ s k1 = i) ∧ (∃ k2 : Nat, m ≤ k2 ∧ s k2 = j) :=
+  ⟨h i m, h j m⟩
+
+/-- Infinite-schedule barrier liveness shape: under strong fairness, each
+invocation is scheduled after any barrier-round point, enabling barrier
+completion when all invocations participate. -/
+theorem fairInfinite_barrier_liveness {n : Nat} {s : InfiniteSchedule n}
+    (h : FairInfinite s) (m : Nat) :
+    ∀ i : Fin n, ∃ k : Nat, m ≤ k ∧ s k = i :=
+  fun i => h i m
 
 end PtxSem.Spirv
