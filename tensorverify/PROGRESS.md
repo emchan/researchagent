@@ -1311,3 +1311,38 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 16 checked
 declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: control flow, bounded (TensorLean abfc5ce)
+
+Bounded control-flow increment for the SPIR-V subset:
+
+- **Syntax**: `OpLabel` (a no-op at the instruction level), `OpBranch`
+  and `OpBranchConditional` (program-counter updates; targets are
+  resolved pcs — label resolution is a front-end concern);
+  `Op.isJump` marks the control-transfer instructions.
+- **Semantics**: exec cases (the conditional uses the same nonzero
+  convention as `OpSelect`); the driver (`step`) now preserves a jump
+  instruction's computed target via `Op.isJump` instead of always
+  incrementing the pc — sequential instructions keep `pc + 1`, so
+  `run`/`runTo` needed no change (the driver never emits a jump
+  `Outcome`); driver-level landing theorems `step_branch_pc` and
+  `step_branchConditional_pc`.
+- **Soundness**: register-preservation for all three (label is a
+  no-op; branches only write the pc, which `Match` does not relate),
+  with `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers (12 total);
+  the conditional case reads the condition but writes no register.
+- **Bridges**: barrier-style term bridges
+  (`step_label/branch/branchConditional_matchTerms(Map)`) — registers
+  unchanged.
+- `SPIRV_PORT.md`: control flow recorded (bounded); remaining
+  unmodeled = structured-CF merges/validation, label resolution, and
+  vector/array/matrix shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0 —
+including `Theory.lean`'s `run_deterministic` and the `prog_computes`
+test against the driver change; `grep sorry|admit` empty;
+`#print axioms` on all 12 checked declarations:
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
