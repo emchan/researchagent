@@ -371,23 +371,34 @@ theorem clauseCoverageExtended_of_model {n : Nat} {log : List (Ev n)}
 
 /-! ## Memory Model / System-Synchronizes-With (memory-model-system-synchronizes-with)
 "System-synchronizes-with is a relation between arbitrary operations..." including
-API submission/signal/wait. Modeled as an explicit edge relation. -/
+API submission/signal/wait. Modeled as an explicit typed relation with
+execution-dependency/domain-effect semantics. -/
 inductive AgentKind where
   | shaderInvocation | hostThread | deviceOp
   deriving Repr, DecidableEq
 
-structure SystemSyncEdge where
-  src : AgentKind
-  dst : AgentKind
-  note : String := ""
+/-- A system-synchronizes-with edge (API-level): src operation completes before
+dst and carries the API memory-dependency effect. -/
+structure SystemSyncEdge {α : Type} (src dst : α) where
+  happensBefore : Prop
+  avail : Prop  -- availability operation performed
+  vis : Prop    -- visibility operation performed
+  domain : Prop -- domain transfer as required
 
-def SystemSync {n : Nat} (_log : List (Ev n)) (_a _b : Ev n) : Prop := False
--- Note: this model's log contains shader-invocation events only; system-sync edges
--- are represented as external obligations recorded by `SystemSyncEdge`.
+def SystemSyncEdge.memoryDependency {α : Type} {src dst : α} (e : SystemSyncEdge src dst) : Prop :=
+  e.happensBefore ∧ e.avail ∧ e.vis
+
+theorem SystemSyncEdge.memoryDependency_implies_happensBefore {α : Type} {src dst : α}
+    (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.happensBefore := h.1
+
+theorem SystemSyncEdge.memoryDependency_implies_avail {α : Type} {src dst : α}
+    (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.avail := h.2.1
+
+theorem SystemSyncEdge.memoryDependency_implies_vis {α : Type} {src dst : α}
+    (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.vis := h.2.2
 
 /-! ## Memory Model / Vulkan API domain operations (memory-model-vulkan-availability-visibility)
-vkQueueSubmit/flush/invalidate/domain ops: represented as explicit domain
-operation records mapping to availability/visibility/memory-domain concepts. -/
+vkQueueSubmit/flush/invalidate/domain ops: explicit domain operation records. -/
 inductive MemDomain where
   | host | device | shader | queueFamily | workgroup | subgroup | shaderCall | fragmentInterlock
   deriving Repr, DecidableEq
@@ -395,34 +406,68 @@ inductive MemDomain where
 structure DomainAvailabilityOp where
   srcAgent : AgentKind
   dstDomain : MemDomain
+  locations : Prop := True
 
 structure DomainVisibilityOp where
   srcDomain : MemDomain
   dstAgent : AgentKind
+  locations : Prop := True
 
 structure MemoryDomainOp where
   src : MemDomain
   dst : MemDomain
 
-def QueueSubmitDomainEffect : Prop := True -- API-level: host->device domain op + visibility to device agents
+def MemoryDomainOp.isTransfer (op : MemoryDomainOp) : Prop := op.src ≠ op.dst
+
+theorem domain_transfer_irrefl (d : MemDomain) : ¬ (MemoryDomainOp.mk d d).isTransfer := by
+  simp [MemoryDomainOp.isTransfer]
+
+/-- Queue submit: host->device domain op + visibility to device agents. -/
+structure QueueSubmitEffect where
+  domainOp : MemoryDomainOp
+  visibility : DomainVisibilityOp
+  domainOk : domainOp.src = .host ∧ domainOp.dst = .device
+  visOk : visibility.srcDomain = .device
+
+theorem QueueSubmitEffect.has_host_to_device (q : QueueSubmitEffect) : q.domainOp.src = .host := q.domainOk.1
+theorem QueueSubmitEffect.has_device_visibility (q : QueueSubmitEffect) : q.visibility.srcDomain = .device := q.visOk
+
+/-- vkFlushMappedMemoryRanges: availability from host writes to host domain. -/
+structure FlushMappedEffect where
+  avail : DomainAvailabilityOp
+  ok : avail.srcAgent = .hostThread ∧ avail.dstDomain = .host
+
+/-- vkInvalidateMappedMemoryRanges: visibility from host domain to host reads. -/
+structure InvalidateMappedEffect where
+  vis : DomainVisibilityOp
+  ok : vis.srcDomain = .host ∧ vis.dstAgent = .hostThread
 
 /-! ## Memory Model / Host happens-before (memory-model-inter-thread-happens-before)
 Host operations' happens-before is provided by the host language; represented as
-an explicit transitive relation. -/
+an explicit strict partial order. -/
 structure HostHB where
   hb : Nat → Nat → Prop
-  trans : ∀ {a b c}, hb a b → hb b c → hb a c
   irrefl : ∀ a, ¬ hb a a
+  trans : ∀ {a b c}, hb a b → hb b c → hb a c
+
+theorem HostHB.asymm (H : HostHB) {a b : Nat} (hab : H.hb a b) (hba : H.hb b a) : False :=
+  H.irrefl a (H.trans hab hba)
+
+/-- Host happens-before edges can be lifted as inter-thread obligations. -/
+def HostHB.asInterThread {n : Nat} (_log : List (Ev n)) (H : HostHB) (a b : Nat) : Prop := H.hb a b
+
+theorem HostHB.interThread_trans {n : Nat} {log : List (Ev n)} (H : HostHB) {a b c : Nat}
+    (hab : H.asInterThread log a b) (hbc : H.asInterThread log b c) : H.asInterThread log a c :=
+  H.trans hab hbc
 
 /-! ## Memory Model / Private vs Non-Private (memory-model-non-private)
 "Non-private memory operations are intended for communication..." atomics are
 always non-private. -/
 def SpecPrivate {n : Nat} (e : Ev n) : Prop := e.kind.isAtomic = false
 
-theorem nonPrivate_or_private {n : Nat} (e : Ev n) : SpecNonPrivate e ∨ SpecPrivate e := by
-  by_cases h : e.kind.isAtomic = true
-  · exact Or.inl (Or.inl h)
-  · right; simp [SpecPrivate, h]
+theorem atomic_not_private {n : Nat} {e : Ev n} (h : SpecAtomic e) : ¬ SpecPrivate e := by
+  simp [SpecPrivate, SpecAtomic] at h ⊢
+  simp_all
 
 /-! ## Memory Model / Shader-call-order (shader-call-order)
 Partial order on shader-call-related invocations. Represented explicitly. -/
@@ -430,6 +475,11 @@ structure ShaderCallOrder {n : Nat} (log : List (Ev n)) where
   rel : Ev n → Ev n → Prop
   trans : ∀ {a b c}, rel a b → rel b c → rel a c
   of_po : ∀ {a b}, ProgramOrder log a b → rel a b
+
+theorem ShaderCallOrder.of_programOrder_trans {n : Nat} {log : List (Ev n)}
+    (S : ShaderCallOrder (n:=n) (log:=log)) {a b c : Ev n}
+    (hab : ProgramOrder log a b) (hbc : ProgramOrder log b c) : S.rel a c :=
+  S.trans (a:=a) (b:=b) (c:=c) (S.of_po (a:=a) (b:=b) hab) (S.of_po (a:=b) (b:=c) hbc)
 
 /-! ## Memory Model / Per-instruction availability/visibility details -/
 structure PerInstructionAvVis {n : Nat} (e : Ev n) : Prop where
@@ -460,19 +510,13 @@ def deallocationClause_default : DeallocationClause := ⟨True⟩
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
   base : ClauseCoverageExtended n log
-  hostHBShape : True
-  domainOpsShape : True
-  shaderCallOrderShape : True
-  shaderIOShape : True
-  deallocationShape : True
+  domainTransferIrrefl : ∀ d : MemDomain, ¬ (MemoryDomainOp.mk d d).isTransfer
+  perInstructionAvVis : ∀ e : Ev n, PerInstructionAvVis e
 
 theorem clauseCoverageRemaining_of_model {n : Nat} {log : List (Ev n)}
     (m : VulkanMemoryModel n log) : ClauseCoverageRemaining n log where
   base := clauseCoverageExtended_of_model m
-  hostHBShape := trivial
-  domainOpsShape := trivial
-  shaderCallOrderShape := trivial
-  shaderIOShape := trivial
-  deallocationShape := trivial
+  domainTransferIrrefl := domain_transfer_irrefl
+  perInstructionAvVis := fun e => perInstructionAvVis_of_event e
 
 end PtxSem.Spirv.VulkanSpec
