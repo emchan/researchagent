@@ -57,6 +57,7 @@ SHORT_LABELS = {
     "13": "13 · QEMU targets",
     "14": "14 · Cross-links",
     "15": "15 · Cheat-sheet index",
+    "16": "16 · Disassembler & encoding sources",
 }
 
 # Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
@@ -758,7 +759,10 @@ def main():
                     for want in ("Mat", "Vec", "S-int"):
                         for r in rows:
                             if r and want in r[0] and len(r) > ci + 1:
-                                head = re.sub(r"\[.*?\]", "", r[ci + 1]).strip()
+                                c = r[ci + 1]
+                                c = re.sub(r"\[([^\]]*)\]\(([^)]*)\)", r"\1", c)  # [text](url) -> text
+                                c = c.replace("`", "")  # strip inline-code markers
+                                head = re.sub(r"\s+", " ", c).strip()
                                 break
                         if head:
                             break
