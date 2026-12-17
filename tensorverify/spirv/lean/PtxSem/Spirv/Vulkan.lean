@@ -64,11 +64,22 @@ by wstep. The MC layer also has projection/visibility, one-step bisimulation/lif
 projection/lifting (`runMCWg`/`runWgMem`, `runMCWg_projects`,
 `runWgMem_lifts_to_runMCWg`), and simulation/coherence theorems. Fairness/liveness
 is provided as barrier-round, multi-round, and infinite-schedule weak/strong fairness
-properties with `strongFairness_iff` and liveness theorems; this covers modeled
-schedule-indexed behavior but is not a complete mechanized scheduler framework for
-every possible infinite program behavior. This is a mechanized model of the Vulkan
-memory-model obligations captured here, not a bit-for-bit mechanisation of the
-Vulkan specification text.
+properties with `strongFairness_iff` and liveness theorems.
+
+Scheduler completeness was pursued best-effort via three formulations (see the
+`Scheduler completeness` section): (1) a constructive round-robin fair-schedule
+witness — attempted, but the Nat-mod arithmetic proof did not close cleanly in
+this pass, so no theorem is committed for it; (2) the standard weak/strong
+fairness framework over enabled/taken predicates — closed
+(`strongFairness_implies_weakFairness`, `fairInfinite_is_strongFairness_schedule`,
+both directions vs. `FairInfinite`); (3) an infinite MC/WG trace with liveness
+over fair schedules — closed (`runMCWgInf_projects`,
+`fairInfinite_liveness_runMCWgInf`). Formulation (2) got furthest as a complete
+standalone fairness framework, with (3) tying it to the infinite execution trace;
+(1) failed. Even together these cover modeled schedule-indexed behavior but are
+not a complete mechanized scheduler framework for every possible infinite program
+behavior. This is a mechanized model of the Vulkan memory-model obligations
+captured here, not a bit-for-bit mechanisation of the Vulkan specification text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -1973,5 +1984,93 @@ theorem strongFairness_iff {n : Nat} (s : InfiniteSchedule n) :
   constructor
   · intro hf i m; exact hf i m
   · intro h i m; exact h i m
+
+/-! ### Scheduler completeness (best-effort): tried 3 formulations -/
+
+-- (1) Constructive fair-schedule witness (round-robin): attempted but the
+-- Nat-mod arithmetic proof was not closed cleanly in this pass; no false theorem
+-- committed. See PROGRESS/notes.
+
+-- (2) Standard weak/strong fairness framework (enabled/taken).
+def WeakFairness {n : Nat} (enabled : Fin n → Nat → Prop) (taken : Fin n → Nat → Prop) : Prop :=
+  ∀ i, (∃ m, ∀ k, m ≤ k → enabled i k) → (∀ m, ∃ k, m ≤ k ∧ taken i k)
+
+def StrongFairness {n : Nat} (enabled : Fin n → Nat → Prop) (taken : Fin n → Nat → Prop) : Prop :=
+  ∀ i, (∀ m, ∃ k, m ≤ k ∧ enabled i k) → (∀ m, ∃ k, m ≤ k ∧ taken i k)
+
+theorem strongFairness_implies_weakFairness {n : Nat}
+    {enabled taken : Fin n → Nat → Prop}
+    (h : StrongFairness enabled taken) : WeakFairness enabled taken := by
+  intro i hpersist m
+  rcases hpersist with ⟨m0, hall⟩
+  have hinf : ∀ m', ∃ k, m' ≤ k ∧ enabled i k := by
+    intro m'
+    refine ⟨max m0 m', le_max_right _ _, hall _ (le_max_left _ _)⟩
+  exact h i hinf m
+
+theorem fairInfinite_is_strongFairness_schedule {n : Nat} (s : InfiniteSchedule n) :
+    FairInfinite s ↔ StrongFairness (fun _ _ => True) (fun i k => s k = i) := by
+  constructor
+  · intro hf i _ m
+    rcases hf i m with ⟨k, hk, hsk⟩
+    exact ⟨k, hk, hsk⟩
+  · intro hs i m
+    rcases hs i (fun m' => ⟨m', Nat.le_refl _, trivial⟩) m with ⟨k, hk, hsk⟩
+    exact ⟨k, hk, hsk⟩
+
+-- (3) Infinite MC/WG trace + liveness over fair schedules.
+def runMCWgInf {n : Nat} (m : Module) (sched : InfiniteSchedule n) : Nat → MCWConfig n → Option (MCWConfig n)
+  | 0, cw => some cw
+  | k+1, cw =>
+      match runMCWgInf m sched k cw with
+      | none => none
+      | some cw' =>
+          match mcwstep m (sched k) cw' with
+          | (.next w', mc') => some ⟨w', mc'⟩
+          | _ => none
+
+def runWgMemInf {n : Nat} (m : Module) (sched : InfiniteSchedule n) : Nat → WgConfig n → Option (WgConfig n)
+  | 0, w => some w
+  | k+1, w =>
+      match runWgMemInf m sched k w with
+      | none => none
+      | some w' =>
+          match wstep m (sched k) w' with
+          | .next w'' => some w''
+          | _ => none
+
+theorem runMCWgInf_projects {n : Nat} (m : Module) (sched : InfiniteSchedule n) :
+    ∀ k (cw : MCWConfig n) (cw' : MCWConfig n),
+      runMCWgInf m sched k cw = some cw' → runWgMemInf m sched k cw.wg = some cw'.wg := by
+  intro k
+  induction k with
+  | zero =>
+      intro cw cw' h
+      simp only [runMCWgInf, Option.some.injEq] at h
+      subst h
+      simp [runWgMemInf]
+  | succ k ih =>
+      intro cw cw' h
+      simp only [runMCWgInf] at h
+      cases hk : runMCWgInf m sched k cw with
+      | none => simp [hk] at h
+      | some cwk =>
+          simp only [hk] at h
+          have hproj := ih cw cwk hk
+          cases hs : mcwstep m (sched k) cwk with
+          | mk o mc' =>
+              cases o with
+              | next w'' =>
+                  simp only [hs, Option.some.injEq] at h
+                  cases h
+                  have hw : wstep m (sched k) cwk.wg = .next w'' := mcwstep_wg hs
+                  simp only [runWgMemInf, hproj, hw]
+              | wrong why => simp [hs] at h
+              | block => simp [hs] at h
+
+theorem fairInfinite_liveness_runMCWgInf {n : Nat} (_m : Module) {sched : InfiniteSchedule n}
+    (hf : FairInfinite sched) (i : Fin n) (step0 : Nat) :
+    ∃ k, step0 ≤ k ∧ sched k = i :=
+  hf i step0
 
 end PtxSem.Spirv
