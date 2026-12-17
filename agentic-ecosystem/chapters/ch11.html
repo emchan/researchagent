@@ -88,3 +88,10 @@ flowchart TB
 </ul>
 </div>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08): AMD EPYC 9965 product page (amd.com) and 9005-series overview; Intel Xeon 6+ product brief (via CDW); HPCwire/NVIDIA CPO announcements (Quantum-X/Spectrum-X Photonics); Marvell press release 2026-03-17 (Structera S 30260) and StorageReview OCP coverage (Structera X 3406/3506); research notes analysis-qwen4-35b-a3b-part5-6.html (snapshot 2026-12-06) for Clearwater Forest, Graviton5, Helios, Nitro v7 figures; NVIDIA Dynamo documentation (docs.nvidia.com/dynamo).</p>
+<div class="takeaways"><strong>Takeaways — Ch 11</strong>
+<ul>
+<li>A modern agentic rack combines accelerator trays, CPU hosts for sandboxes and orchestration, and DPU or NIC silicon that moves data between them.</li>
+<li>Scale-up, scale-out, and front-end sandbox networks carry different traffic shapes and should be sized separately instead of being treated as one fabric.</li>
+<li>Accelerator capacity should follow model footprint and KV bandwidth, while CPU hosts should follow concurrent sandbox count and session state.</li>
+<li>Optical interconnect maturity is uneven across approaches, so co-packaged optics claims need per-vendor evidence before they become design assumptions.</li>
+</ul></div>

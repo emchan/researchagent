@@ -96,3 +96,12 @@ Short answer: **parts of it can, but “Vulkan” as a whole is not one monolith
 - SPIR-V Tools (`spirv-val`, `spirv-opt`) — https://github.com/KhronosGroup/SPIRV-Tools `[secondary]`
 - Vulkan Validation Layers — https://github.com/KhronosGroup/Vulkan-ValidationLayers `[secondary]`
 - Vulkan Memory Model materials (Khronos) — https://www.khronos.org/blog/comparing-the-vulkan-spir-v-memory-model-to-cs-basically-what-you-need-to-know `[secondary]`
+
+<div class="takeaways"><strong>Takeaways — SPIR-V and Vulkan compute</strong>
+<ul>
+<li>SPIR-V is framed as a portable, typed binary IR consumed by Vulkan drivers — an ISA-like format, not a vendor silicon ISA — with the driver compiler to a vendor GPU ISA as an explicit trust boundary analogous to PTX-to-SASS lowering.</li>
+<li>The chapter assigns each layer a canonical home: descriptive SPIR-V reference here, kernel correctness proofs in tensorverify, dispatch and runtime evidence in hwaccel, and post-lowering hardware behaviour in aihw.</li>
+<li>The compute execution model covers invocations, workgroups, subgroups, dispatch, and execution modes, and the instruction-category table groups the typed SSA-form opcodes from structure and control flow through memory, atomics, barriers, subgroup, and cooperative-matrix extension operations.</li>
+<li>Memory and synchronization are flagged as the verification hotspot: storage classes, aliasing rules, atomic scopes and semantics, and execution-versus-memory barriers must all be modelled correctly for a sound proof.</li>
+<li>The verification outlook is graded rather than blanket: module validity is mechanically checkable, the Vulkan memory model is the strongest formal foundation, individual kernels are provable in principle, but end-to-end driver-plus-hardware proof is recorded as very hard, with opcode-level and extension coverage left as gaps.</li>
+</ul></div>

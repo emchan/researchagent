@@ -62,7 +62,7 @@ path; most players target it for the late 2020s `[reported]` (company roadmaps b
 
 ## Relation to AI: complements, not replacements
 
-- **No near-term LLM speedup:** language models are giant classical matmuls (Chapters 3–6);
+- **No near-term [LLM](../llm/index.html) speedup:** language models are giant classical matmuls (Chapters 3–6);
   quantum devices do not accelerate them, and loading classical data into qubits
   ("QRAM") is not expected to be practical. Anyone claiming quantum LLMs soon is selling
   something.
@@ -128,3 +128,12 @@ better too, so every quantum-advantage claim must be re-checked against them.
 claims with evidence labels; [`hwaccel`](../hwaccel/README.md) documents GPU simulation of
 quantum circuits; [`tensorverify`](../tensorverify/README.md) covers verification, the
 field quantum software most conspicuously lacks.
+
+<div class="takeaways"><strong>Takeaways — Ch 7</strong>
+<ul>
+<li>Qubits use superposition, interference, and entanglement; algorithms shape measurement probabilities toward desired answers.</li>
+<li>Noise and decoherence require quantum error correction to build reliable logical qubits from physical ones.</li>
+<li>Most credible quantum advantages fit specific shapes such as simulating nature, Shor factoring, or Grover search.</li>
+<li>Quantum devices offer no near-term LLM speedup, while classical AI increasingly helps quantum hardware itself.</li>
+<li>Shor-capable machines would threaten RSA and elliptic-curve cryptography, making post-quantum migration urgent now.</li>
+</ul></div>

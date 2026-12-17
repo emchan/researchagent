@@ -136,6 +136,11 @@
   <div class="card" data-detail="Self-hosted enterprises: 1) Design D air-cooled compliance rack 2) mandate signing + audit store 3) region-pinned inference. Rationale: enforceable controls, not prompts (JPMorgan pattern)."><h4>Enterprise — rank 1: controls first</h4><div class="small">Hardware last: buy the audit trail before the GPUs.</div></div>
 </div>
 
+<h3>Segment needs radar (qualitative)</h3>
+<p>The radar below compresses the whole chapter into one qualitative view: how each segment weights seven infrastructure needs, on a 1–5 judgment scale. It is an <span class="tag tag-estimate">estimate</span> — a structured opinion derived from the picks tables above, not a measured market survey. Its purpose is to make disagreement cheap: if you think a segment's shape is wrong, move the polygon and re-argue from the picks tables, not from the chart.</p>
+<span class="figure-label">Ch 4 / Segment needs radar chart (qualitative, estimate-tagged; 1 = low need, 5 = binding constraint)</span>
+<div class="chart-wrap" style="height:420px"><canvas id="ch4-radar-needs" role="img" aria-label="Radar chart of qualitative infrastructure needs by segment: sandbox CPU density, memory bandwidth and capacity, network and interconnect, storage and checkpoints, power efficiency, isolation and compliance, cost flexibility"></canvas></div>
+
 <div style="border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:1.2em 0" data-detail="Three takeaways from Ch 4">
 <span class="figure-label">Ch 4 / Key takeaways</span>
 <ul>
@@ -173,6 +178,29 @@
   pie('ch4-pie-neocloud',['GPU substrate (resale)','Power/cooling fit-out','Network','Financing/reserve','Orchestration software'],[50,20,10,15,5],['#5aa9ff','#ff7d7d','#ffcf6b','#7ee0a3','#9fb0cc'],'Neocloud planning mix (estimate)');
   pie('ch4-pie-byo',['CPU-dense racks','GPU inference node','Facility/power','Spare/ops','Network'],[35,25,20,12,8],['#ffcf6b','#5aa9ff','#ff7d7d','#7ee0a3','#9fb0cc'],'BYO operator planning mix (estimate)');
   pie('ch4-pie-enterprise',['Controls/audit/mandates','Inference nodes','Sandbox fleet','Compliance/residency tooling','Burst cloud reserve'],[30,25,15,20,10],['#7ee0a3','#5aa9ff','#ffcf6b','#ff7d7d','#9fb0cc'],'Self-hosted enterprise planning mix (estimate)');
+  // Ch 4 / Segment needs radar chart — qualitative 1-5 judgment scale (estimate, not measured).
+  var radarEl=document.getElementById('ch4-radar-needs');
+  if(radarEl&&window.Chart){
+    var radarDims=['Sandbox CPU density','Memory bandwidth/capacity','Network/interconnect','Storage/checkpoints','Power efficiency ($/W)','Isolation/compliance','Cost flexibility'];
+    new Chart(radarEl,{type:'radar',data:{labels:radarDims,datasets:[
+      {label:'Frontier labs',data:[3,5,5,4,3,2,2],backgroundColor:'rgba(90,169,255,0.18)',borderColor:'#5aa9ff',pointBackgroundColor:'#5aa9ff'},
+      {label:'Big clouds',data:[3,4,4,3,4,3,3],backgroundColor:'rgba(126,224,163,0.16)',borderColor:'#7ee0a3',pointBackgroundColor:'#7ee0a3'},
+      {label:'Neoclouds',data:[2,4,3,2,4,2,5],backgroundColor:'rgba(255,125,125,0.14)',borderColor:'#ff7d7d',pointBackgroundColor:'#ff7d7d'},
+      {label:'BYO operators',data:[4,3,2,3,4,3,4],backgroundColor:'rgba(255,207,107,0.16)',borderColor:'#ffcf6b',pointBackgroundColor:'#ffcf6b'},
+      {label:'Self-hosted enterprises',data:[4,2,2,3,3,5,3],backgroundColor:'rgba(159,176,204,0.16)',borderColor:'#9fb0cc',pointBackgroundColor:'#9fb0cc'}
+    ]},options:{responsive:true,maintainAspectRatio:false,
+      plugins:{title:{display:true,text:'Ch 4 / Segment needs radar — qualitative 1-5 (estimate; not measured market data)'},
+        legend:{position:'right'},
+        tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': '+ctx.parsed.r+'/5 (judgment, estimate);'}}}}},
+      scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:'transparent'},pointLabels:{callback:function(l){return l;}}}}});
+  }
  }catch(e){ if(window.console)console.warn('ch4 charts:',e); }
 })();
 </script>
+<div class="takeaways"><strong>Takeaways — Ch 4</strong>
+<ul>
+<li>There is no single best configuration, because frontier labs, hyperscalers, neoclouds, and enterprises optimise for very different constraints.</li>
+<li>Segment needs differ in kind: interconnect and capacity, memory and power, financing terms, or isolation and compliance can each become the binding issue.</li>
+<li>Ranked hardware picks only make sense inside their segment context, so the rationale column matters as much as the ranking itself.</li>
+<li>CPU and memory choices are also power choices, making power per sandbox or per token more informative than peak throughput alone.</li>
+</ul></div>

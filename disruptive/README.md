@@ -71,6 +71,14 @@ task** in this project (venue trend watch, technology deep-dives, funding/founde
 follow/source integrations): each task's claims must rest on ≥10 sourced references or an
 honest shortfall + search trail — depth is per task, not per report.
 
+**Per-topic findings floor (required):** every topic/source tracked in this project must carry
+**at least 3 findings** in the findings set (counted per topic/source in the report's source
+table) — a source or topic listed with 0–2 findings (e.g. an aggregator feed mined but never
+converted into findings) does not satisfy coverage: mine it into ≥3 evidence-tagged findings
+with primary re-verification, widen to additional sources for that topic, or remove it from the
+tracked list with the reason recorded. Verify by per-topic finding-count census before
+COMPLETE; record any topic honestly below the floor as a gap with its search trail.
+
 Known starting points, verify current paths:
 
 - **OpenAI:** `https://github.com/openai`; news/blog `https://openai.com/news/`
@@ -104,11 +112,17 @@ Known starting points, verify current paths:
   `https://hazyresearch.stanford.edu/blog/` — disruptive-pattern primary research (representation
   alignment / Plato's Key, latent communication, MLPs as Hebbian memories); first tracked entry:
   Plato's Key (2026-11-25, `https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key`).
-- **Rohan Paul (secondary/aggregator feed):** X `https://x.com/rohanpaul_ai` (@rohanpaul_ai,
-  daily AI-analysis posts) + newsletter "Rohan's Bytes" `https://www.rohan-paul.com/` (daily
-  curated AI developments). Horizon-scan signal only: `reported` at best — re-verify every claim
-  against primary sources before stating it; never cite the feed as sole evidence for a finding.
-  (Added 2026-12-12, host-queued.)
+- **Rohan Paul (aggregator, not a tracked source):** X `https://x.com/rohanpaul_ai` + newsletter
+  "Rohan's Bytes" `https://www.rohan-paul.com/` are an aggregator feed, not a primary source —
+  he is **not** listed as a tracked source/finding row. What his feed links is attributed
+  per finding: specific editions informing a finding are credited in that finding's detail
+  (`Rohan Paul editions` links, `reported` until primary-checked). Horizon-scan signal only:
+  re-verify every claim against the primary source an edition links; never cite the feed as
+  sole evidence for a finding.
+- **HPC conferences (tracked venues):** SuperComputing (SC, `https://supercomputing.org/`) and
+  ISC High Performance — proceedings, Gordon Bell finalists, birds-of-a-feather and vendor
+  announcements are first-class disruptive signals; mine per-edition (year, session/paper,
+  URL) like venue sources, tag `reported` until primary-checked.
 - **Sebastian Raschka (expert secondary):** X `https://x.com/rasbt` (@rasbt) + *Ahead of AI*
   newsletter `https://magazine.sebastianraschka.com/` + site/blog
   `https://sebastianraschka.com/` + GitHub `https://github.com/rasbt` (handle is `rasbt`,

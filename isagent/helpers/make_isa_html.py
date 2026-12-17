@@ -148,6 +148,8 @@ tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
 .tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line)}
 .figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
 .figcap-top{display:block;text-align:left;font-size:12px;color:var(--mut);margin:10px 0 0}
+.takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--panel2)}
+.takeaways strong{display:block;margin-bottom:.3em}
 .ev{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:.1em .55em;
 color:var(--onaccent);white-space:nowrap}
 .ev-verified{background:var(--green)}.ev-secondary{background:var(--ev-sec)}
@@ -188,6 +190,13 @@ JS = """
  }
  $$('#tabs button').forEach(function(btn){
    btn.addEventListener('click',function(){activate(btn.dataset.tab,true)});
+ });
+ // chapter-map / in-panel data-tab buttons also navigate
+ document.addEventListener('click',function(e){
+   var el=e.target&&e.target.closest?e.target.closest('[data-tab]'):null;
+   if(el&&el.dataset.tab&&!el.closest('#tabs')){
+     if(activate(el.dataset.tab,true)){var pn=document.getElementById(el.dataset.tab);if(pn)pn.scrollIntoView({block:'start'});}
+   }
  });
  function reveal(key){
    if(activate(key,false)) return true;
@@ -449,6 +458,18 @@ def md_to_html(text, reserved):
         ln = lines[i]
         stripped = ln.strip()
         # Strip Liquid raw markers so the output is safe under GitHub Pages Jekyll.
+        if stripped.startswith('<p class="figure-label">'):
+            out.append(stripped)
+            i += 1
+            continue
+        if stripped.startswith('<div class="takeaways">'):
+            block = [ln]
+            i += 1
+            while i < len(lines) and '</div>' not in block[-1]:
+                block.append(lines[i])
+                i += 1
+            out.append('\n'.join(block))
+            continue
         if stripped.startswith("{% raw %}"):
             i += 1
             continue
@@ -713,10 +734,73 @@ def main():
         panels.append((pid, label, content))
         tabs.append(f'<button data-tab="{pid}">{html.escape(label)}</button>')
 
+    tags_line = " · ".join(f"{tag_counts[t]} {t}" for t in EVIDENCE_TAGS)
+    nchapters = len(panels)
+
+    # --- Executive summary panel (first tab): scope, evidence census, condensed
+    # master table (one headline row per family, derived from Ch. 2 Mat/Vec cells),
+    # chapter map, takeaways. Inserted ahead of the chapter panels. ---
+    def _cells(line):
+        return [c.strip() for c in line.strip().strip("|").split("|")]
+    glance_rows = []
+    try:
+        mt = open(os.path.join(SOURCES, "02-master-table.md"), errors="replace").read().splitlines()
+        i = 0
+        while i < len(mt):
+            if mt[i].strip().startswith("|") and i + 1 < len(mt) and re.match(r"^\s*\|[\s:|-]+\|\s*$", mt[i + 1]):
+                hdr = _cells(mt[i])[1:]
+                rows = []
+                j = i + 2
+                while j < len(mt) and mt[j].strip().startswith("|"):
+                    rows.append(_cells(mt[j])); j += 1
+                for ci, fam in enumerate(hdr):
+                    head = ""
+                    for want in ("Mat", "Vec", "S-int"):
+                        for r in rows:
+                            if r and want in r[0] and len(r) > ci + 1:
+                                head = re.sub(r"\[.*?\]", "", r[ci + 1]).strip()
+                                break
+                        if head:
+                            break
+                    glance_rows.append((fam, head))
+                i = j
+                continue
+            i += 1
+    except OSError:
+        pass
+    glance_trs = "".join(
+        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{html.escape(h[:110])}</td></tr>"
+        for f, h in glance_rows if f)
+    chmap = "".join(
+        f'<li><button type="button" data-tab="{pid}">{html.escape(label)}</button></li>'
+        for pid, label, _ in panels)
+    exec_body = (
+        "<h2>Executive summary</h2>"
+        "<p>This atlas catalogues every instruction-set architecture referenced across the "
+        "repository — CPU, GPU, and ASIC/NPU families — as component-class tables plus "
+        "per-family cheat sheets, with cross-ISA equivalents for matrix/vector operations.</p>"
+        f"<p><strong>Evidence census:</strong> {html.escape(tags_line)} — every cell carries "
+        "its tag; gaps are marked, never blank.</p>"
+        "<h3>Master table at a glance</h3>"
+        "<p>One headline row per ISA family, condensed from the Ch. 2 master table "
+        "(matrix/vector headline cells). Full component-by-family counts live in Ch. 2.</p>"
+        '<div class="tablewrap scrollmax freeze-first"><table><caption><b>Executive summary / Master table at a glance.</b> Family headlines derived from Ch. 2 component cells.</caption>'
+        "<thead><tr><th>ISA family</th><th>Headline (Mat/Vec cells, Ch. 2)</th></tr></thead>"
+        f"<tbody>{glance_trs}</tbody></table></div>"
+        "<h3>Chapter map</h3>"
+        f'<ol class="chmap">{chmap}</ol>'
+        '<div class="takeaways"><strong>Takeaways — Executive summary</strong><ul>'
+        "<li>Start from the master table for breadth, then drop into the family chapter for instruction-level detail.</li>"
+        "<li>Equivalents (Ch. 12) translate between MFMA/WMMA/WGMMA/mma.sync/AMX/SME matrix ops; Ch. 2 is the counting layer.</li>"
+        "<li>SPIR-V (Ch. 10) is the portable IR layer — formal semantics stay canonical in tensorverify.</li>"
+        "<li>Untagged or not-checked cells are explicit gaps with resolution paths, not omissions.</li>"
+        "</ul></div>")
+    panels.insert(0, ("summary", "Executive summary", exec_body))
+    tabs.insert(0, '<button data-tab="summary">Executive summary</button>')
+
     panels_html = "\n".join(
         f'<section class="panel{" on" if i == 0 else ""}" id="{pid}">{body}</section>'
         for i, (pid, label, body) in enumerate(panels))
-    tags_line = " · ".join(f"{tag_counts[t]} {t}" for t in EVIDENCE_TAGS)
     # Reader theme variables (shared reader_controls): light values are this
     # page's committed palette verbatim; dark values derived from the repo
     # reference dark set with the page's accent hues adapted.
@@ -724,7 +808,7 @@ def main():
     page = (TPL.replace("__CSS__", CSS.replace("__ROOTVARS__", rc._v(_light))).replace("__JS__", JS)
             .replace("__MODEL__", html.escape(MODEL))
             .replace("__DATE__", html.escape(DATE))
-            .replace("__NCH__", str(len(panels)))
+            .replace("__NCH__", str(nchapters))
             .replace("__TAGS__", tags_line)
             .replace("__TABS__", "\n".join(tabs))
             .replace("__PANELS__", panels_html))

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Floating-point bit fields by format: FP64, FP32, TF32, BF16, FP16, FP8 E4M3 and FP8 E5M2, showing sign, exponent and mantissa bit counts">
+<style>
+text{font-family:'Segoe UI',DejaVu Sans,Arial,sans-serif}
+.lbl{font-size:15px;font-weight:600;fill:#17203a}
+.seg{font-size:12px;font-weight:600;fill:#ffffff}
+.note{font-size:12px;fill:#4a5a7a}
+.t{font-size:15px;font-weight:700;fill:#17203a}
+</style>
+<rect x="0" y="0" width="960" height="360" rx="10" fill="#f6f8fc" stroke="#d6deef"/>
+<text class="t" x="20" y="30">Floating-point bit fields: sign | exponent | mantissa</text>
+<!-- FP64: 1/11/52, scale 9px/bit -->
+<text class="lbl" x="20" y="72">FP64 · 64-bit</text>
+<rect x="150" y="52" width="9" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="152" y="68">S</text>
+<rect x="161" y="52" width="99" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="196" y="68">exp 11</text>
+<rect x="262" y="52" width="468" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="210" y="68"></text><text class="seg" x="470" y="68">mantissa 52</text>
+<text class="note" x="742" y="68">widest range + precision</text>
+<!-- FP32: 1/8/23, scale 18px/bit -->
+<text class="lbl" x="20" y="112">FP32 · 32-bit</text>
+<rect x="150" y="92" width="18" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="155" y="108">S</text>
+<rect x="170" y="92" width="144" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="226" y="108">exp 8</text>
+<rect x="316" y="92" width="414" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="500" y="108">mantissa 23</text>
+<text class="note" x="742" y="108">classic default</text>
+<!-- TF32: 1/8/10, scale 18px/bit -->
+<text class="lbl" x="20" y="152">TF32 · 19-bit</text>
+<rect x="150" y="132" width="18" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="155" y="148">S</text>
+<rect x="170" y="132" width="144" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="226" y="148">exp 8</text>
+<rect x="316" y="132" width="180" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="376" y="148">mantissa 10</text>
+<text class="note" x="742" y="148">FP32 range, tensor-core speed</text>
+<!-- BF16: 1/8/7, scale 18px/bit -->
+<text class="lbl" x="20" y="192">BF16 · 16-bit</text>
+<rect x="150" y="172" width="18" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="155" y="188">S</text>
+<rect x="170" y="172" width="144" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="226" y="188">exp 8</text>
+<rect x="316" y="172" width="126" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="356" y="188">mantissa 7</text>
+<text class="note" x="742" y="188">same range as FP32, coarse steps</text>
+<!-- FP16: 1/5/10, scale 18px/bit -->
+<text class="lbl" x="20" y="232">FP16 · 16-bit</text>
+<rect x="150" y="212" width="18" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="155" y="228">S</text>
+<rect x="170" y="212" width="90" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="188" y="228">exp 5</text>
+<rect x="262" y="212" width="180" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="322" y="228">mantissa 10</text>
+<text class="note" x="742" y="228">half storage, narrow range</text>
+<!-- FP8 E4M3: 1/4/3, scale 18px/bit -->
+<text class="lbl" x="20" y="272">FP8 E4M3 · 8-bit</text>
+<rect x="150" y="252" width="18" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="155" y="268">S</text>
+<rect x="170" y="252" width="72" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="182" y="268">exp 4</text>
+<rect x="244" y="252" width="54" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="250" y="268">m3</text>
+<text class="note" x="310" y="268">quantization workhorse</text>
+<!-- FP8 E5M2: 1/5/2 -->
+<text class="lbl" x="20" y="312">FP8 E5M2 · 8-bit</text>
+<rect x="150" y="292" width="18" height="24" rx="3" fill="#0b63d6"/><text class="seg" x="155" y="308">S</text>
+<rect x="170" y="292" width="90" height="24" rx="3" fill="#0e7a41"/><text class="seg" x="188" y="308">exp 5</text>
+<rect x="262" y="292" width="36" height="24" rx="3" fill="#8a6d00"/><text class="seg" x="267" y="308">m2</text>
+<text class="note" x="310" y="308">wider range, coarser steps</text>
+<text class="note" x="20" y="342">Blue = sign (1 bit) · green = exponent (range) · amber = mantissa (precision). Bar lengths are proportional to bit counts within each row (row scales differ above FP32).</text>
+</svg>

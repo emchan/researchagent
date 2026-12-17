@@ -136,3 +136,11 @@ catalog entry in `aihw/`). The release was reported at the time as AMD making th
 documentation public (without NDA) while the MES firmware source itself remained under
 internal legal review `[secondary]`
 (<https://www.phoronix.com/news/AMD-MES-Firmware-Docs>, 2024-05-09).
+
+<div class="takeaways"><strong>Takeaways — AMD GPU (GCN / CDNA / RDNA)</strong>
+<ul>
+<li>The generations table traces AMD GPU architecture from GCN through CDNA and RDNA to CDNA5-class parts, including the shift from MFMA on wave64 to WMMA on wave32 and the naming of the RDNA3 integrated gfx1103 target.</li>
+<li>The CDNA3-versus-CDNA5 diff table and the verified instructionsets.com catalog together show how matrix shapes, data types, sparse support, and block-scaled formats evolved between generations.</li>
+<li>The cross-ISA table contrasts AMD MFMA and WMMA accumulator layouts and supported precisions with NVIDIA MMA, Arm SME, and Intel AMX, including CDNA5-only block-scaled and sparse forms.</li>
+<li>The RDNA 3 MES section documents a two-level scheduling design — scheduler firmware mapping application queues to hardware queues, with queue-manager selection — and catalogues its driver-to-firmware API surface, while noting MES is a scheduling interface rather than an instruction ISA.</li>
+</ul></div>

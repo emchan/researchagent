@@ -114,3 +114,12 @@ sources `[verified]`:
   through the open GPU kernel-modules source and the Nova driver's GSP-interface
   stabilization work, with no standalone public architecture-spec PDF found `[secondary]`
   (role description); the GigaThread Engine itself remains documented only as above.
+
+<div class="takeaways"><strong>Takeaways — NVIDIA PTX and SASS</strong>
+<ul>
+<li>The PTX timeline runs from the earliest PTX versions to the current verified version list, with matrix milestones at warp-level MMA, warpgroup MMA on Hopper, and fifth-generation TensorCore operations on Blackwell; SASS itself remains proprietary and there is no QEMU target.</li>
+<li>The catalog section records both vendor-doc and instructionsets.com-granularity counts and stresses that the two catalog scopes differ rather than contradict each other.</li>
+<li>The verified matrix table distinguishes warp MMA and WMMA, async warpgroup MMA with shared-memory operands, and CTA/tensor-memory level fifth-generation operations, with some shape details still marked not-checked.</li>
+<li>The cross-ISA table maps PTX f16, int8, and bf16 matmul and their register or tensor-memory accumulators against AMD, Intel, Arm SME, and POWER MMA equivalents.</li>
+<li>On scheduling, the chapter records an explicit gap: no dedicated public GigaThread Engine specification comparable to AMD's MES document was found, so it points to whitepapers, the open GPU register manuals, and the GSP firmware role as the closest sources.</li>
+</ul></div>

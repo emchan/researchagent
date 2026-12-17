@@ -73,3 +73,12 @@ models, data, and compute grow — explain why frontier AI is an industrial-scal
 benchmarks; [`applications`](../applications/README.md) evaluates real-world uses and
 their failure modes; [`tensorverify`](../tensorverify/README.md) asks what can be *proved*
 about these systems.
+
+<div class="takeaways"><strong>Takeaways — Ch 4</strong>
+<ul>
+<li>Machine learning tunes adjustable parameters by measuring loss and stepping downhill via gradients, computed efficiently by backpropagation.</li>
+<li>Training fits the model on known examples; inference applies the tuned model to new questions.</li>
+<li>Neural networks stack dot products with nonlinearities, with architectures differing mainly in how information flows between layers.</li>
+<li>Generalization to held-out data is the real test; memorizing training examples is overfitting.</li>
+<li>Trained models are statistical pattern-matchers, not logic engines, so they can be confidently and fluently wrong.</li>
+</ul></div>
