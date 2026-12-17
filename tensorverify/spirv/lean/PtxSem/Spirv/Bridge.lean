@@ -1001,6 +1001,47 @@ theorem stepPaths_logicalNot_matchTermsMap {t : ITy} {st : SymState}
   rcases hmem with ⟨rfl, rfl⟩
   exact step_logicalNot_matchTermsMap h ha
 
+/-- `OpLabel` preserves term correspondence (a no-op). -/
+theorem step_label_matchTerms {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {id : Id} (h : MatchTerms t st.regs rf) :
+    MatchTerms t (st.step sm (.label id)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+/-- Map variant of `step_label_matchTerms`. -/
+theorem step_label_matchTermsMap {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {id : Id} (h : MatchTermsMap t st.regs rf) :
+    MatchTermsMap t (st.step sm (.label id)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+/-- `OpBranch` preserves term correspondence (it only changes the
+program counter, which the term correspondence does not relate). -/
+theorem step_branch_matchTerms {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {target : Nat} (h : MatchTerms t st.regs rf) :
+    MatchTerms t (st.step sm (.branch target)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+/-- Map variant of `step_branch_matchTerms`. -/
+theorem step_branch_matchTermsMap {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {target : Nat} (h : MatchTermsMap t st.regs rf) :
+    MatchTermsMap t (st.step sm (.branch target)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+/-- `OpBranchConditional` preserves term correspondence (it reads but
+does not write registers). -/
+theorem step_branchConditional_matchTerms {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {cond : Id} {t' f : Nat} (h : MatchTerms t st.regs rf) :
+    MatchTerms t (st.step sm (.branchConditional cond t' f)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
+/-- Map variant of `step_branchConditional_matchTerms`. -/
+theorem step_branchConditional_matchTermsMap {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {cond : Id} {t' f : Nat} (h : MatchTermsMap t st.regs rf) :
+    MatchTermsMap t (st.step sm (.branchConditional cond t' f)).1.regs rf := by
+  simpa [SymState.step, SymRegs.stepRegs] using h
+
 /-! ### Copy bridge -/
 
 /-- Copy preserves the term-register correspondence. -/

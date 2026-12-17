@@ -594,8 +594,16 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   `symLogicalAnd/Or/Not_sound` + `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers —
   and/or dispatch through `symIBin` with `IOp.and`/`IOp.or`, so their bridges reuse the
   bitwise matchTerms theorems, while not gets its own `symLogicalNot` and
-  xor-with-1 result term. Many other SPIR-V ops (control flow) and shapes remain
-  unmodeled.
+  xor-with-1 result term. **Control flow (bounded)**: `OpLabel` (a no-op), `OpBranch` and
+  `OpBranchConditional` (program-counter updates with the nonzero condition convention)
+  are modeled — the driver (`step`) preserves a jump instruction's computed target via
+  `Op.isJump` instead of incrementing the pc, with driver-level landing theorems
+  (`step_branch_pc`, `step_branchConditional_pc`), register-preservation soundness for
+  all three (`step_label/branch/branchConditional_sound` + stepSimp/stepPre/stepPaths
+  wrappers) and barrier-style term bridges; `Match` does not relate the pc, so the
+  correspondence is preserved. Structured-control-flow declarations
+  (`OpLoopMerge`/`OpSelectionMerge`), label resolution, and merge validation remain
+  unmodeled, as do vector/array/matrix shapes (types beyond `SpvTy`'s five).
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

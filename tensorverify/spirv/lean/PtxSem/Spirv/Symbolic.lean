@@ -3168,6 +3168,96 @@ theorem stepSimp_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' 
     MatchWith σ (st.stepSimp sm (.shl ty r a b)).1 (st.stepSimp sm (.shl ty r a b)).2 c' :=
   simplify_matchWith_sound (step_shl_sound hM hty ha hb hwa hwb hexec)
 
+/-- Step soundness for `OpLabel` (a no-op at the instruction level). -/
+theorem step_label_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {id : Id}
+    (hM : MatchWith σ st sm c) (hexec : exec (.label id) c = .next c') :
+    MatchWith σ (st.step sm (.label id)).1 (st.step sm (.label id)).2 c' := by
+  simp only [exec] at hexec
+  cases hexec
+  simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+
+/-- Step soundness for `OpBranch`: it only changes the program counter,
+which `Match` does not relate, so the register/memory correspondence is
+preserved. -/
+theorem step_branch_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {target : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branch target) c = .next c') :
+    MatchWith σ (st.step sm (.branch target)).1 (st.step sm (.branch target)).2 c' := by
+  simp only [exec] at hexec
+  cases hexec
+  simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+
+/-- Step soundness for `OpBranchConditional`: like the unconditional
+branch, it only changes the program counter (after reading the
+condition, which it does not write). -/
+theorem step_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cond : Id} {t f : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branchConditional cond t f) c = .next c') :
+    MatchWith σ (st.step sm (.branchConditional cond t f)).1 (st.step sm (.branchConditional cond t f)).2 c' := by
+  simp only [exec] at hexec
+  cases hc : c.vals cond with
+  | none => simp [hc] at hexec
+  | some v =>
+    cases v with
+    | int z w =>
+      simp [hc] at hexec
+      cases hexec
+      simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+    | float b w => simp [hc] at hexec
+    | ptr sc a => simp [hc] at hexec
+
+/-- The simplified label step is sound. -/
+theorem stepSimp_label_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {id : Id}
+    (hM : MatchWith σ st sm c) (hexec : exec (.label id) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.label id)).1 (st.stepSimp sm (.label id)).2 c' :=
+  simplify_matchWith_sound (step_label_sound hM hexec)
+
+/-- The simplified branch step is sound. -/
+theorem stepSimp_branch_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {target : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branch target) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.branch target)).1 (st.stepSimp sm (.branch target)).2 c' :=
+  simplify_matchWith_sound (step_branch_sound hM hexec)
+
+/-- The simplified conditional-branch step is sound. -/
+theorem stepSimp_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cond : Id} {t f : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branchConditional cond t f) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.branchConditional cond t f)).1 (st.stepSimp sm (.branchConditional cond t f)).2 c' :=
+  simplify_matchWith_sound (step_branchConditional_sound hM hexec)
+
+/-- Path-sensitive label step soundness. -/
+theorem stepPaths_label_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {id : Id}
+    (hM : MatchWith σ st sm c) (hexec : exec (.label id) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.label id) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_label_sound hM hexec)
+
+/-- Path-sensitive branch step soundness. -/
+theorem stepPaths_branch_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {target : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branch target) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.branch target) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_branch_sound hM hexec)
+
+/-- Path-sensitive conditional-branch step soundness. -/
+theorem stepPaths_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cond : Id} {t f : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branchConditional cond t f) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.branchConditional cond t f) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_branchConditional_sound hM hexec)
+
 theorem stepSimp_barrier_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     (hM : MatchWith σ st sm c) (hexec : exec .barrier c = .next c') :
     MatchWith σ (st.stepSimp sm .barrier).1 (st.stepSimp sm .barrier).2 c' :=
@@ -3423,6 +3513,27 @@ theorem stepPre_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' :
     (hexec : exec (.shl ty r a b) c = .next c') :
     MatchWith σ (st.stepPre sm (.shl ty r a b)).1 (st.stepPre sm (.shl ty r a b)).2 c' :=
   step_shl_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
+/-- The pre-simplified label step is sound. -/
+theorem stepPre_label_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {id : Id}
+    (hM : MatchWith σ st sm c) (hexec : exec (.label id) c = .next c') :
+    MatchWith σ (st.stepPre sm (.label id)).1 (st.stepPre sm (.label id)).2 c' :=
+  step_label_sound (simplify_matchWith_sound hM) hexec
+
+/-- The pre-simplified branch step is sound. -/
+theorem stepPre_branch_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {target : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branch target) c = .next c') :
+    MatchWith σ (st.stepPre sm (.branch target)).1 (st.stepPre sm (.branch target)).2 c' :=
+  step_branch_sound (simplify_matchWith_sound hM) hexec
+
+/-- The pre-simplified conditional-branch step is sound. -/
+theorem stepPre_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cond : Id} {t f : Nat}
+    (hM : MatchWith σ st sm c) (hexec : exec (.branchConditional cond t f) c = .next c') :
+    MatchWith σ (st.stepPre sm (.branchConditional cond t f)).1 (st.stepPre sm (.branchConditional cond t f)).2 c' :=
+  step_branchConditional_sound (simplify_matchWith_sound hM) hexec
 
 theorem stepPre_barrier_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     (hM : MatchWith σ st sm c) (hexec : exec .barrier c = .next c') :

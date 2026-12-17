@@ -379,7 +379,7 @@ def exec (i : Op) (c : Config) : Outcome :=
       else .wrong "OpBitcast: expected a float result of the operand's width"
     | some (.float x w') =>
       match c.types ty with
-      | some (.int w sg) =>
+      | some (.int w _) =>
         if w = w' then .next (c.setVal r (.int x w'))
         else .wrong "OpBitcast: width mismatch"
       | _ => .wrong "OpBitcast: expected an integer result type"
@@ -406,6 +406,13 @@ def exec (i : Op) (c : Config) : Outcome :=
       .next (c.setVal r (.int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w').toNat)) % 2 ^ w') w'))
     | some .bool, _ => .wrong "OpLogicalNot: the operand is not an integer"
     | _, _ => .wrong "OpLogicalNot: the result type is not a bool"
+  | .label _ => .next c
+  | .branch target => .next { c with pc := target }
+  | .branchConditional cond t f =>
+    match c.vals cond with
+    | some (.int z _) =>
+      .next { c with pc := if z ≠ 0 then t else f }
+    | _ => .wrong "OpBranchConditional: the condition is not an integer"
   | .fbin op ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.float w), some (.float x w'), some (.float y w'') =>
@@ -456,7 +463,8 @@ def step (m : Module) (c : Config) : Outcome :=
     | none => .block
     | some i =>
       match exec i c with
-      | .next c' => .next { c' with pc := c.pc + 1 }
+      | .next c' =>
+        .next { c' with pc := if Op.isJump i then c'.pc else c.pc + 1 }
       | .wrong why => .wrong why
       | .block => .block
 
@@ -476,6 +484,20 @@ def runTo (m : Module) : Nat → Config → Config
     match step m c with
     | .next c' => runTo m n c'
     | _ => c
+
+/-- A branch instruction lands the driver on its target. -/
+theorem step_branch_pc (m : Module) (c : Config) (t : Nat)
+    (hst : c.status ≠ .exited) (hm : m[c.pc]? = some (.branch t)) :
+    ∃ c', step m c = .next c' ∧ c'.pc = t := by
+  simp [step, hst, hm, exec, Op.isJump]
+
+/-- A conditional branch lands the driver on the selected target. -/
+theorem step_branchConditional_pc (m : Module) (c : Config) (cond : Id)
+    (t f z w : Nat) (hst : c.status ≠ .exited)
+    (hm : m[c.pc]? = some (.branchConditional cond t f))
+    (hv : c.vals cond = some (.int z w)) :
+    ∃ c', step m c = .next c' ∧ c'.pc = if z ≠ 0 then t else f := by
+  simp [step, hst, hm, exec, Op.isJump, hv]
 
 
 end PtxSem.Spirv

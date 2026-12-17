@@ -184,6 +184,16 @@ inductive Op where
   /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
   representation (`xor` with 1). -/
   | logicalNot (ty r a : Id)
+  /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
+  | label (id : Id)
+  /-- `OpBranch`: an unconditional jump; the target is the resolved
+  program counter (label resolution is a front-end concern of the
+  subset). -/
+  | branch (target : Nat)
+  /-- `OpBranchConditional`: a conditional jump on the nonzero test of
+  the condition (the same nonzero convention as `OpSelect`); targets are
+  resolved program counters. -/
+  | branchConditional (cond : Id) (t f : Nat)
   | fbin (op : FOp) (ty id a b : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)
@@ -192,6 +202,12 @@ inductive Op where
   the comparand is `OpAtomicCompareExchange`'s. -/
   | atom (op : AtomOp) (ty id ptr scope sem value : Id) (comparand : Option Id := none)
   | return
+
+/-- Whether an instruction transfers control: the driver preserves the
+program counter such an instruction computes instead of incrementing it. -/
+def Op.isJump : Op → Bool
+  | .branch _ | .branchConditional _ _ _ => true
+  | _ => false
 
 /-- A SPIR-V module: its instructions in order. -/
 abbrev Module := Array Op
