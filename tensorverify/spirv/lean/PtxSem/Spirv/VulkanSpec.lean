@@ -429,6 +429,22 @@ theorem VulkanAPISync.domainEffect_implies_known (s : VulkanAPISync)
     s = .flushMappedMemoryRanges ∨ s = .invalidateMappedMemoryRanges ∨ s = .pipelineBarrier := by
   cases s <;> simp [hasMemoryDomainEffect] at h <;> simp
 
+/-- API system-synchronizes-with clause: each named API sync source yields an
+execution-dependency edge with memory-domain effect when applicable. -/
+def VulkanAPISync.toSystemSyncEdge (s : VulkanAPISync) : SystemSyncEdge s s :=
+  { happensBefore := s.hasExecutionDependency = true
+  , avail := s.hasMemoryDomainEffect = true
+  , vis := s.hasMemoryDomainEffect = true
+  , domain := s.hasMemoryDomainEffect = true }
+
+theorem VulkanAPISync.toSystemSyncEdge_exec (s : VulkanAPISync)
+    (h : s.hasExecutionDependency = true) : (s.toSystemSyncEdge).happensBefore := by
+  simp [toSystemSyncEdge, h]
+
+theorem VulkanAPISync.toSystemSyncEdge_domain (s : VulkanAPISync)
+    (h : s.hasMemoryDomainEffect = true) : (s.toSystemSyncEdge).avail ∧ (s.toSystemSyncEdge).vis := by
+  simp [toSystemSyncEdge, h]
+
 /-! ## Memory Model / Vulkan API domain operations (memory-model-vulkan-availability-visibility)
 vkQueueSubmit/flush/invalidate/domain ops: explicit domain operation records. -/
 inductive MemDomain where
@@ -519,6 +535,23 @@ def HostHB.asInterThread {n : Nat} (_log : List (Ev n)) (H : HostHB) (a b : Nat)
 theorem HostHB.interThread_trans {n : Nat} {log : List (Ev n)} (H : HostHB) {a b c : Nat}
     (hab : H.asInterThread log a b) (hbc : H.asInterThread log b c) : H.asInterThread log a c :=
   H.trans hab hbc
+
+/-- System-synchronizes-with + host happens-before integration clause shape:
+a host HB edge adjacent to a system-sync edge yields an inter-thread HB
+obligation (represented as a transitive witness). -/
+structure SystemSyncWithHostHB (H : HostHB) where
+  a : Nat
+  b : Nat
+  c : Nat
+  hostAB : H.hb a b
+  syncBC : SystemSyncEdge b c
+  syncBC_hb : syncBC.happensBefore
+
+theorem SystemSyncWithHostHB.host_prefix {H : HostHB} (x : SystemSyncWithHostHB H) :
+    H.hb x.a x.b := x.hostAB
+
+theorem SystemSyncWithHostHB.sync_suffix {H : HostHB} (x : SystemSyncWithHostHB H) :
+    x.syncBC.happensBefore := x.syncBC_hb
 
 /-! ## Memory Model / Private vs Non-Private (memory-model-non-private)
 "Non-private memory operations are intended for communication..." atomics are
