@@ -139,6 +139,116 @@ theorem AllocationClause.read_not_before_alloc {n : Nat} {log : List (Ev n)}
     ¬ Ev.before log e c.alloc :=
   fun h => (c.fresh e h hacc).1 hread
 
+/-! ## Memory Model / Reference (memory-model-references)
+"A reference is an object that a particular agent can use to access a set of
+memory locations." On the host a reference is a host virtual address; on the
+device it is the descriptor a variable is bound to (Image, Uniform,
+StorageBuffer), the address range of a PhysicalStorageBuffer buffer, a single
+common reference for block-decorated Workgroup variables (Aliased ones share
+memory locations), or the variable itself. "Two memory accesses through
+distinct references may require availability and visibility operations."
+The subset's events do not record variable identity, so block/Aliased
+decorations are explicit parameters of the classification. -/
+
+/-- The class of reference an agent uses to reach memory locations
+(memory-model-references). -/
+inductive RefKind where
+  | hostVirtualAddress
+  | descriptor
+  | bufferRange
+  | commonWorkgroupBlock
+  | variable
+  deriving Repr, DecidableEq
+
+/-- The device reference class for a variable in storage class `sc` whose
+type is block-decorated (`block`): descriptors for Image/Uniform/
+StorageBuffer, an address range for PhysicalStorageBuffer, a shared common
+reference for block-decorated Workgroup variables, the variable itself
+otherwise. -/
+def StorageClass.referenceKind (sc : StorageClass) (block : Bool) : RefKind :=
+  match sc with
+  | .image | .uniform | .storageBuffer => .descriptor
+  | .physicalStorageBuffer => .bufferRange
+  | .workgroup => if block then .commonWorkgroupBlock else .variable
+  | _ => .variable
+
+/-- Image, Uniform and StorageBuffer variables are reached through the
+descriptor they are bound to (memory-model-references). -/
+theorem StorageClass.referenceKind_descriptor (block : Bool) :
+    StorageClass.referenceKind .image block = .descriptor ∧
+    StorageClass.referenceKind .uniform block = .descriptor ∧
+    StorageClass.referenceKind .storageBuffer block = .descriptor := by
+  simp [StorageClass.referenceKind]
+
+/-- PhysicalStorageBuffer buffers are reached through their address range
+(memory-model-references). -/
+theorem StorageClass.referenceKind_bufferRange (block : Bool) :
+    StorageClass.referenceKind .physicalStorageBuffer block = .bufferRange :=
+  rfl
+
+/-- Block-decorated Workgroup variables share a single common reference;
+non-block Workgroup variables and variables in all other storage classes are
+their own reference (memory-model-references). -/
+theorem StorageClass.referenceKind_workgroup :
+    StorageClass.referenceKind .workgroup true = .commonWorkgroupBlock ∧
+    StorageClass.referenceKind .workgroup false = .variable :=
+  ⟨rfl, rfl⟩
+
+/-- The reference class used for an access event's location, given the block
+decoration of the variable it accesses; non-access events (no location) have
+no reference. -/
+def Ev.refKind {n : Nat} (e : Ev n) (block : Bool) : Option RefKind :=
+  match e.kind.loc with
+  | some (sc, _) => some (StorageClass.referenceKind sc block)
+  | none => none
+
+/-- An image access is reached through its descriptor. -/
+theorem Ev.refKind_image {n : Nat} {e : Ev n} {a : Nat} {block : Bool}
+    (h : e.kind.loc = some (StorageClass.image, a)) :
+    Ev.refKind e block = some .descriptor := by
+  simp [Ev.refKind, h, StorageClass.referenceKind]
+
+/-- Aliased block-decorated Workgroup variables share a set of memory
+locations (memory-model-memory-location + memory-model-references): two
+workgroup accesses at the same address are at the same location. -/
+theorem aliased_block_share_locations {n : Nat} {e1 e2 : Ev n} {a : Nat}
+    (h1 : e1.kind.loc = some (StorageClass.workgroup, a))
+    (h2 : e2.kind.loc = some (StorageClass.workgroup, a)) : SameLoc e1 e2 :=
+  ⟨StorageClass.workgroup, a, h1, h2⟩
+
+/-- Two memory accesses through distinct references at the same location may
+require availability and visibility operations (memory-model-references):
+the same-(agent,reference) case of location-order does not apply, so ordering
+must go through an availability/visibility chain or system synchronization.
+Modeled as a clause over events with their reference classes; `requiresAvVis`
+records the av/vis obligation. -/
+structure DistinctRefAvVis {n : Nat} (log : List (Ev n)) where
+  x : Ev n
+  y : Ev n
+  refX : RefKind
+  refY : RefKind
+  /-- the references are distinct -/
+  distinct : refX ≠ refY
+  /-- the accesses overlap at a location -/
+  sameLoc : SameLoc x y
+  /-- obligation: location-ordering of x before y uses an availability/
+  visibility chain or system synchronization, not the same-reference case -/
+  requiresAvVis : Prop
+  /-- the accesses are ordered by happens-before -/
+  ordered : hb log x y
+
+/-- Distinct-reference clause constructor from its fields. -/
+def distinctRefAvVis_of {n : Nat} {log : List (Ev n)} {x y : Ev n}
+    {rx ry : RefKind} (hne : rx ≠ ry) (hloc : SameLoc x y) (hob : Prop)
+    (hhb : hb log x y) : DistinctRefAvVis log :=
+  ⟨x, y, rx, ry, hne, hloc, hob, hhb⟩
+
+/-- The accesses of a distinct-reference clause are ordered by
+happens-before. -/
+theorem DistinctRefAvVis.ordered_by_hb {n : Nat} {log : List (Ev n)}
+    (c : DistinctRefAvVis (n := n) (log := log)) : hb log c.x c.y :=
+  c.ordered
+
 /-! ## Memory Model / Program-Order (memory-model-program-order)
 "Program-order is an ordering on dynamic instances of instructions executed by a
 single shader invocation..." Mapped to `ProgramOrder`. -/
