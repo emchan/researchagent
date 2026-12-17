@@ -1265,6 +1265,158 @@ theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Co
       | pointer sc p => simp [exec, hcv, hc, SymVal.concrete] at hexec
   | ptr sc a0 => simp [exec, hcv, SymVal.concrete] at hexec
 
+/-- Symbolic `OpLogicalNot`: the negation of the 0/1 boolean
+representation (`xor` with 1 on the simplified operand). -/
+def SymRegs.symLogicalNot (s : SymRegs) (r a : Id) : SymRegs :=
+  match (s a).map SymVal.simplify with
+  | some (.int w e) => upd s r (some (.int w (.bxor w e (.const 1))))
+  | _ => s
+
+theorem SymRegs.symLogicalNot_eq {s : SymRegs} {r a : Id} {w : Nat} {e : SymExpr}
+    (ha : s a = some (.int w e)) :
+    s.symLogicalNot r a =
+      upd s r (some (.int w (.bxor w e.simplify (.const 1)))) := by
+  simp [SymRegs.symLogicalNot, SymVal.simplify, ha]
+
+/-- **Step soundness for `OpLogicalAnd`.** The exec formula is the
+symbolic `band` evaluation on the width-reduced operands, so the Match
+closes by `rfl` after unfolding. -/
+theorem symLogicalAnd_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some .bool)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    Match σ (s.symIBin IOp.and r a b) sm c' := by
+  have hca : c.vals a = some (.int (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.1 a wa ea ha
+  have hcb : c.vals b = some (.int (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.1 b wb eb hb
+  simp only [exec, hty, hca, hcb, true_and] at hexec
+  cases hexec
+  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals, hwa]
+      simp only [SymExpr.eval, SymExpr.ofIBin, SymExpr.eval_simplify]
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc a' hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc a' hj
+  · intro j w' e' hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2 j w' e' hj
+
+/-- **Step soundness for `OpLogicalOr`.** -/
+theorem symLogicalOr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some .bool)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    Match σ (s.symIBin IOp.or r a b) sm c' := by
+  have hca : c.vals a = some (.int (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.1 a wa ea ha
+  have hcb : c.vals b = some (.int (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.1 b wb eb hb
+  simp only [exec, hty, hca, hcb, true_and] at hexec
+  cases hexec
+  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals, hwa]
+      simp only [SymExpr.eval, SymExpr.ofIBin, SymExpr.eval_simplify]
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc a' hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc a' hj
+  · intro j w' e' hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2 j w' e' hj
+
+/-- **Step soundness for `OpLogicalNot`.** The exec formula is the
+symbolic `bxor`-with-1 evaluation on the width-reduced operand. -/
+theorem symLogicalNot_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a w : Nat} {wa : Nat} {ea : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some .bool)
+    (ha : s a = some (.int wa ea))
+    (hwa : wa = w)
+    (hexec : exec (.logicalNot ty r a) c = .next c') :
+    Match σ (s.symLogicalNot r a) sm c' := by
+  have hca : c.vals a = some (.int (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.1 a wa ea ha
+  simp only [exec, hty, hca] at hexec
+  cases hexec
+  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    rw [SymRegs.symLogicalNot_eq ha] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals, hwa]
+      simp only [SymExpr.eval, SymExpr.eval_simplify, hwa]
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc a' hj
+    rw [SymRegs.symLogicalNot_eq ha] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc a' hj
+  · intro j w' e' hj
+    rw [SymRegs.symLogicalNot_eq ha] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2 j w' e' hj
+
 /-- Symbolic `OpUConvert` (simplifies operand expression). -/
 def SymRegs.symUConvert (s : SymRegs) (r a : Id) : SymRegs :=
   match (s a).map SymVal.simplify with
@@ -1812,6 +1964,9 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .shl _ r a b => s.symShl r a b
   | .icmp c _ r a b => s.symIcmp c r a b
   | .bitcast _ r a => s.symBitcast r a
+  | .logicalAnd _ r a b => s.symIBin IOp.and r a b
+  | .logicalOr _ r a b => s.symIBin IOp.or r a b
+  | .logicalNot _ r a => s.symLogicalNot r a
   | _ => s
 
 
@@ -2529,6 +2684,39 @@ theorem step_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' 
     MatchWith σ (st.step sm (.bitcast ty r a)).1 (st.step sm (.bitcast ty r a)).2 c' :=
   ⟨symBitcast_sound hM.1 ha hexec, hM.2⟩
 
+/-- Step soundness for `OpLogicalAnd` through `SymState`. -/
+theorem step_logicalAnd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.logicalAnd ty r a b)).1 (st.step sm (.logicalAnd ty r a b)).2 c' :=
+  ⟨symLogicalAnd_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
+
+/-- Step soundness for `OpLogicalOr` through `SymState`. -/
+theorem step_logicalOr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.logicalOr ty r a b)).1 (st.step sm (.logicalOr ty r a b)).2 c' :=
+  ⟨symLogicalOr_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
+
+/-- Step soundness for `OpLogicalNot` through `SymState`. -/
+theorem step_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a w : Nat} {wa : Nat} {ea : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea))
+    (hwa : wa = w)
+    (hexec : exec (.logicalNot ty r a) c = .next c') :
+    MatchWith σ (st.step sm (.logicalNot ty r a)).1 (st.step sm (.logicalNot ty r a)).2 c' :=
+  ⟨symLogicalNot_sound hM.1 hty ha hwa hexec, hM.2⟩
+
 /-- Step soundness for `OpCopyObject` through `SymState`. -/
 theorem step_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a : Id} {v : SymVal}
@@ -2869,6 +3057,78 @@ theorem stepPaths_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_bitcast_sound hM ha hexec)
 
+/-- The simplified logical-and step is sound. -/
+theorem stepSimp_logicalAnd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.logicalAnd ty r a b)).1 (st.stepSimp sm (.logicalAnd ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_logicalAnd_sound hM hty ha hb hwa hwb hexec)
+
+/-- The simplified logical-or step is sound. -/
+theorem stepSimp_logicalOr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.logicalOr ty r a b)).1 (st.stepSimp sm (.logicalOr ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_logicalOr_sound hM hty ha hb hwa hwb hexec)
+
+/-- The simplified logical-not step is sound. -/
+theorem stepSimp_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a w : Nat} {wa : Nat} {ea : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea))
+    (hwa : wa = w)
+    (hexec : exec (.logicalNot ty r a) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.logicalNot ty r a)).1 (st.stepSimp sm (.logicalNot ty r a)).2 c' :=
+  simplify_matchWith_sound (step_logicalNot_sound hM hty ha hwa hexec)
+
+/-- Path-sensitive logical-and step soundness. -/
+theorem stepPaths_logicalAnd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalAnd ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_logicalAnd_sound hM hty ha hb hwa hwb hexec)
+
+/-- Path-sensitive logical-or step soundness. -/
+theorem stepPaths_logicalOr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalOr ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_logicalOr_sound hM hty ha hb hwa hwb hexec)
+
+/-- Path-sensitive logical-not step soundness. -/
+theorem stepPaths_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a w : Nat} {wa : Nat} {ea : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea))
+    (hwa : wa = w)
+    (hexec : exec (.logicalNot ty r a) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalNot ty r a) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_logicalNot_sound hM hty ha hwa hexec)
+
 /-- The simplified copy step is sound. -/
 theorem stepSimp_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a : Id} {v : SymVal}
@@ -3021,6 +3281,39 @@ theorem stepPre_bitcast_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c 
     (hexec : exec (.bitcast ty r a) c = .next c') :
     MatchWith σ (st.stepPre sm (.bitcast ty r a)).1 (st.stepPre sm (.bitcast ty r a)).2 c' :=
   step_bitcast_sound (simplify_matchWith_sound hM) ha hexec
+
+/-- The pre-simplified logical-and step is sound. -/
+theorem stepPre_logicalAnd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.simplify.regs a = some (.int wa ea)) (hb : st.simplify.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.logicalAnd ty r a b)).1 (st.stepPre sm (.logicalAnd ty r a b)).2 c' :=
+  step_logicalAnd_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
+/-- The pre-simplified logical-or step is sound. -/
+theorem stepPre_logicalOr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.simplify.regs a = some (.int wa ea)) (hb : st.simplify.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.logicalOr ty r a b)).1 (st.stepPre sm (.logicalOr ty r a b)).2 c' :=
+  step_logicalOr_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
+/-- The pre-simplified logical-not step is sound. -/
+theorem stepPre_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a w : Nat} {wa : Nat} {ea : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.simplify.regs a = some (.int wa ea))
+    (hwa : wa = w)
+    (hexec : exec (.logicalNot ty r a) c = .next c') :
+    MatchWith σ (st.stepPre sm (.logicalNot ty r a)).1 (st.stepPre sm (.logicalNot ty r a)).2 c' :=
+  step_logicalNot_sound (simplify_matchWith_sound hM) hty ha hwa hexec
 
 /-- The pre-simplified load step is sound. -/
 theorem stepPre_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}

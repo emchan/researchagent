@@ -175,6 +175,15 @@ inductive Op where
   integers and floats at equal width (the bits are reinterpreted);
   identity and pointer bitcasts report `wrong`. -/
   | bitcast (ty r a : Id)
+  /-- `OpLogicalAnd`/`OpLogicalOr`: logical operations on the subset's
+  boolean representation (the integer 0/1); on those operands the
+  bitwise `land`/`lor` formulas that the symbolic layer uses agree with
+  the logical ones. -/
+  | logicalAnd (ty r a b : Id)
+  | logicalOr (ty r a b : Id)
+  /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
+  representation (`xor` with 1). -/
+  | logicalNot (ty r a : Id)
   | fbin (op : FOp) (ty id a b : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)

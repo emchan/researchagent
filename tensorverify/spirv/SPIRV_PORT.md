@@ -587,7 +587,15 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   frame bridges `step_bitcast_matchTerms(Map)_frame` + `stepPaths_..._frame` (the
   destination's term shape changes, so only non-destination registers are claimed, like
   the other shape-changing instructions); identity and pointer bitcasts report `wrong`.
-  Many other SPIR-V ops (logical, control flow) and shapes remain unmodeled.
+  **Logical operations**
+  (`OpLogicalAnd`/`OpLogicalOr`/`OpLogicalNot` on the 0/1 boolean representation): exec
+  uses the same `Nat.land`/`lor`/`xor` formulas the symbolic layer evaluates (on boolean
+  operands the bitwise formulas agree with the logical ones), with
+  `symLogicalAnd/Or/Not_sound` + `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers —
+  and/or dispatch through `symIBin` with `IOp.and`/`IOp.or`, so their bridges reuse the
+  bitwise matchTerms theorems, while not gets its own `symLogicalNot` and
+  xor-with-1 result term. Many other SPIR-V ops (control flow) and shapes remain
+  unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

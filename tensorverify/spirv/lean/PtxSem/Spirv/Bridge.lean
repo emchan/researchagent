@@ -856,6 +856,151 @@ theorem stepPaths_bitcast_matchTermsMap_frame {t : ITy} {st : SymState}
   rcases hmem with ⟨rfl, rfl⟩
   exact step_bitcast_matchTermsMap_frame h
 
+/-- `OpLogicalAnd` preserves term correspondence: the dispatch reuses
+`symIBin` with `IOp.and`, so the bitwise bridge applies directly. -/
+theorem step_logicalAnd_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}
+    {sm : SMem} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) :
+    MatchTerms t (st.step sm (.logicalAnd ty r' a b)).1.regs
+      (upd r r' (SymTerm.app2 (.ibin .and t)
+        (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step, SymRegs.stepRegs, IOp.toIBin] using
+    symIBin_bitwise_matchTerms h ha hb (Or.inl rfl)
+
+/-- Map variant of `step_logicalAnd_matchTerms`. -/
+theorem step_logicalAnd_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) :
+    MatchTermsMap t (st.step sm (.logicalAnd ty r' a b)).1.regs
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.ibin .and t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step, SymRegs.stepRegs, IOp.toIBin] using
+    symIBin_bitwise_matchTermsMap h ha hb (Or.inl rfl)
+
+/-- `OpLogicalOr` preserves term correspondence (dispatch reuses
+`symIBin` with `IOp.or`). -/
+theorem step_logicalOr_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}
+    {sm : SMem} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTerms t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) :
+    MatchTerms t (st.step sm (.logicalOr ty r' a b)).1.regs
+      (upd r r' (SymTerm.app2 (.ibin .or t)
+        (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step, SymRegs.stepRegs, IOp.toIBin] using
+    symIBin_bitwise_matchTerms h ha hb (Or.inr (Or.inl rfl))
+
+/-- Map variant of `step_logicalOr_matchTerms`. -/
+theorem step_logicalOr_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) :
+    MatchTermsMap t (st.step sm (.logicalOr ty r' a b)).1.regs
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.ibin .or t)
+          (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  simpa [SymState.step, SymRegs.stepRegs, IOp.toIBin] using
+    symIBin_bitwise_matchTermsMap h ha hb (Or.inr (Or.inl rfl))
+
+/-- `OpLogicalNot` preserves term correspondence: the result term is the
+`xor` with the constant 1. -/
+theorem step_logicalNot_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}
+    {sm : SMem} {ty r' a : Id} {wa : Nat} {ea : SymExpr}
+    (h : MatchTerms t st.regs r) (ha : st.regs a = some (.int wa ea)) :
+    MatchTerms t (st.step sm (.logicalNot ty r' a)).1.regs
+      (upd r r' (SymTerm.app2 (.ibin .xor t) (ea.simplify.toTerm t)
+        (.const (1 % 2 ^ t.width.bits)))) := by
+  intro i v tm hi ht
+  simp only [SymState.step, SymRegs.stepRegs] at hi
+  rw [SymRegs.symLogicalNot_eq ha] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [upd_same, ← ht]
+    rfl
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [upd_ne _ _ _ hir]
+    exact h i v tm hi ht
+
+/-- Map variant of `step_logicalNot_matchTerms`. -/
+theorem step_logicalNot_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a : Id} {wa : Nat} {ea : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea)) :
+    MatchTermsMap t (st.step sm (.logicalNot ty r' a)).1.regs
+      (r.set (.bits t.width) r'
+        (SymTerm.app2 (.ibin .xor t) (ea.simplify.toTerm t)
+          (.const (1 % 2 ^ t.width.bits)))) := by
+  intro i v tm hi ht
+  simp only [SymState.step, SymRegs.stepRegs] at hi
+  rw [SymRegs.symLogicalNot_eq ha] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [symRegs_get_set, ← ht]
+    rfl
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [symRegs_get_set_ne hir]
+    exact h i v tm hi ht
+
+/-- Path-carrying bridge: logical-and preserves term correspondence on
+every path outcome. -/
+theorem stepPaths_logicalAnd_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalAnd ty r' a b) →
+      MatchTermsMap t st'.regs
+        (r.set (.bits t.width) r'
+          (SymTerm.app2 (.ibin .and t)
+            (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_logicalAnd_matchTermsMap h ha hb
+
+/-- Path-carrying bridge: logical-or preserves term correspondence on
+every path outcome. -/
+theorem stepPaths_logicalOr_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea))
+    (hb : st.regs b = some (.int wb eb)) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalOr ty r' a b) →
+      MatchTermsMap t st'.regs
+        (r.set (.bits t.width) r'
+          (SymTerm.app2 (.ibin .or t)
+            (ea.simplify.toTerm t) (eb.simplify.toTerm t))) := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_logicalOr_matchTermsMap h ha hb
+
+/-- Path-carrying bridge: logical-not preserves term correspondence on
+every path outcome. -/
+theorem stepPaths_logicalNot_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a : Id} {wa : Nat} {ea : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.int wa ea)) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalNot ty r' a) →
+      MatchTermsMap t st'.regs
+        (r.set (.bits t.width) r'
+          (SymTerm.app2 (.ibin .xor t) (ea.simplify.toTerm t)
+            (.const (1 % 2 ^ t.width.bits)))) := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_logicalNot_matchTermsMap h ha
+
 /-! ### Copy bridge -/
 
 /-- Copy preserves the term-register correspondence. -/

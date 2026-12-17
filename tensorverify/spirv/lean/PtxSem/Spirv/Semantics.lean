@@ -384,6 +384,28 @@ def exec (i : Op) (c : Config) : Outcome :=
         else .wrong "OpBitcast: width mismatch"
       | _ => .wrong "OpBitcast: expected an integer result type"
     | _ => .wrong "OpBitcast: operand is not numeric"
+  | .logicalAnd ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some .bool, some (.int x w'), some (.int y w'') =>
+      if w' = w'' then
+        .next (c.setVal r (.int (Int.ofNat (Nat.land (x.toNat) (y.toNat)) % 2 ^ w') w'))
+      else .wrong "a logical operation's operands are not of the same width"
+    | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
+    | _, _, _ => .wrong "a logical operation's result type is not a bool"
+  | .logicalOr ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some .bool, some (.int x w'), some (.int y w'') =>
+      if w' = w'' then
+        .next (c.setVal r (.int (Int.ofNat (Nat.lor (x.toNat) (y.toNat)) % 2 ^ w') w'))
+      else .wrong "a logical operation's operands are not of the same width"
+    | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
+    | _, _, _ => .wrong "a logical operation's result type is not a bool"
+  | .logicalNot ty r a =>
+    match c.types ty, c.vals a with
+    | some .bool, some (.int x w') =>
+      .next (c.setVal r (.int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w').toNat)) % 2 ^ w') w'))
+    | some .bool, _ => .wrong "OpLogicalNot: the operand is not an integer"
+    | _, _ => .wrong "OpLogicalNot: the result type is not a bool"
   | .fbin op ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.float w), some (.float x w'), some (.float y w'') =>
