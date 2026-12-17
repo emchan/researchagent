@@ -930,3 +930,44 @@ Verification per protocol: full `lake -d lean build` in the pinned container
 `Build completed successfully (4029 jobs)`, exit 0; `grep sorry|admit` empty;
 `#print axioms` on all 11 new/modified theorems: `propext` only, several
 axiom-free, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Availability/visibility semantics + per-instruction av/vis (TensorLean cc617ab)
+
+Mechanized the two remaining av/vis appendix sections of the Vulkan 1.3
+Memory Model (memory-model-availability-visibility-semantics,
+memory-model-instruction-av-vis) as clause structures in `VulkanSpec.lean`:
+
+- `Scope.domainOf` — spec scope-to-domain selection (Device→shader,
+  QueueFamily/Workgroup/Subgroup→their instance domains, Invocation→none;
+  CrossDevice not in the spec's device-instruction list → none) with
+  rfl-theorems.
+- `MemDomain.rank`/`nestedIn` — domain nesting in the spec's list order
+  (shaderCall at the printed position, proven not broader than
+  queueFamily); `AvVisClosesUnderNesting` — the smaller-instance closure
+  rule, with `avVisCloses_device_broad`.
+- `ImplicitOpSandwich` + 4 theorems — program-order position of implicit
+  availability/visibility operations (barrier: prior→op→instruction and
+  instruction→op→later; per-instruction: write→op→later and
+  prior→op→read), observable content as far→near happens-before.
+- `ImplicitAvailabilityOp`/`ImplicitVisibilityOp` — barrier MakeAvailable/
+  MakeVisible clauses: source/destination scopes, domain selection,
+  invocation-none, and the effects (covered program-ordered writes are
+  made available; released writes synchronizing with the acquire are
+  visible to subsequent same-location reads — both proved by
+  `write_available_of`/`read_visible_of`).
+- `PerInstructionAvailability`/`PerInstructionVisibility` —
+  MakePointer/MakeTexel/MakeElement Available/Visible clauses with the
+  flipped sandwich; the flags themselves are obligations (not recorded by
+  the mock-up's instruction semantics).
+- `AvailabilityChainN`/`VisibilityChainN` — multi-element av/vis chains
+  with `to_hb`; dual-scope-instance/widening obligations recorded.
+- `AvVisOpsOrderedBySemantics`; `readsFrom_no_intervening_write` (the
+  no-revival rule: an intervening same-location write excludes reads-from
+  to the earlier write).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 19 new theorems: only
+standard axioms (`propext`, one `Classical.choice`/`Quot.sound`), several
+axiom-free, no `sorryAx`. Mirror synced (byte-identical).
