@@ -51,6 +51,22 @@ try {
 
 <p>Reading the chart: the Groq 3 LPU "~150 TB/s vs Rubin HBM 22 TB/s" comparison (~6.8x) is the largest apparent multiplier, but it compares SRAM bandwidth to HBM bandwidth — different memory classes serving different roles, not a like-for-like win. The DDR5 price inflation bar (5.5x, $8.70 → $48 per 16Gb chip, Oct 2025 → Sep 2026) is a market fact rather than a vendor claim, but vendors use it to justify price increases; the conservative reading is that it reflects a supply cycle that TrendForce expects to narrow quarter by quarter into 2027. The MI455X bandwidth bar (1.19x, 23.3 vs 19.6 TB/s) is small but matters: it is an unresolved discrepancy inside AMD's own coverage.</p>
 
+<h3>Claim patterns</h3>
+<p>
+Vendor claims fail in recurring, detectable ways. The table below names the patterns, gives a detection test a buyer can run, the matched reading the test should produce, and — the column buyers rarely see — where vendors are <em>understated</em>: claims that understate real capability because the vendor's own framing hides the win. The final column is included because an audit that only discounts claims mis-prices the vendors who deserve credit; Ch 25's job is symmetric accuracy, not skepticism theater.
+</p>
+<span class="figure-label">Ch 25 / Claim patterns table (pattern, detection test, matched reading, where vendors are understated)</span>
+<table>
+<caption>Claim patterns: detection test and matched reading per pattern (understated column is <span class="tag tag-estimate">estimate</span> judgment; detection tests are runnable in the Ch 22 bake-off protocol)</caption>
+<tr><th>Pattern</th><th>How to detect it (detection test)</th><th>Matched reading</th><th>Where vendors are understated</th></tr>
+<tr><td>Best-figure selection (sparse/peak headline numbers)</td><td>Demand the same precision, batch, and sequence-length distribution as the headline; re-run at dense sustained settings</td><td>Usable throughput scales with achieved MFU (commonly 30–50% for large-model serving); sparse-peak EF figures shrink toward dense sustained numbers</td><td>Memory-capacity plays: a vendor whose advantage is GB/accelerator (not FLOPs) is understated by FLOPs-first framing — capacity decides which models fit, and fit is binary</td></tr>
+<tr><td>Substituted bandwidth (spec-sheet TB/s vs measured)</td><td>Run a memory-bandwidth benchmark (STREAM-class or HBM-specific) on the delivered part, at the delivered clock, and compare to the spec sheet</td><td>Measured bandwidth typically lands below spec-sheet peak; the ratio is the number to carry into decode-throughput models</td><td>Dense E-core CPU hosts with many memory channels: aggregate host bandwidth can beat a single-socket spec-sheet comparison because channel count is hidden in per-socket framing</td></tr>
+<tr><td>Unloaded-system numbers (no contention, single tenant)</td><td>Re-benchmark at production concurrency, with noisy neighbors, over a 24 h profile including burst events</td><td>Throughput per watt and p99 latency degrade under contention; the unloaded figure is an upper bound, not a planning value</td><td>Sandbox density per watt: vendors selling "cores per rack" understate sessions-per-kW at SLA, which is the metric that matters to agent platforms (Ch 16)</td></tr>
+<tr><td>GW headline vs shipped racks</td><td>Classify per Ch 3 / Evidence discipline table: announced vs shipped vs measured; demand registration-statement-class disclosure or shipping dates</td><td>Committed power ≠ delivered silicon ≠ metered load; the three numbers diverge by years, not months</td><td>Audited disclosures (Cerebras-class): a company that publishes MW in a registration statement is stating a stronger claim than a press release — discount it <em>upward</em>, not downward</td></tr>
+<tr><td>Peak vs sustained power/throughput</td><td>Instrument a sustained 24 h run: power draw, thermal steady-state, throughput decay over hours</td><td>Sustained figures sit below peak by the duty-cycle and thermal-throttle delta; rack design must use the sustained figure</td><td>Efficiency-optimized parts (e.g., HBM claims of +20% power efficiency): marketing frames them as a feature, but the compounding effect on $/token at scale is the real claim — vendors understate their own economics when they lead with watts instead of dollars</td></tr>
+<tr><td>Definition shopping (backlog, capex, "deployment")</td><td>Demand written definitions: what counts as committed, what ships when, what is recognized as revenue/capex</td><td>Definitions move the number more than performance does; two vendors with identical reality can differ 2× on definition</td><td>Neocloud liquidity: a neocloud that defines commitments conservatively looks smaller than peers and can be acquired or contracted at a discount — the understatement is a buying opportunity, and the risk is covenant opacity (Ch 23 bust-exposure table)</td></tr>
+</table>
+
 <h3>Claim-by-claim audit table</h3>
 
 <p class="figure-label">Ch 25 / Claim-by-claim audit table</p>
@@ -173,3 +189,10 @@ try {
 <li><span class="tag tag-estimate">estimate</span> Capex and backlog headlines are definition-dependent; use ranges with stated definitions and underwrite neocloud exposure at ~13–15x debt-to-revenue until filings are checked.</li>
 </ul>
 </div>
+<div class="takeaways"><strong>Takeaways — Ch 25</strong>
+<ul>
+<li>Headline vendor numbers are optimised for launch events rather than procurement, so they need to be read against the most conservative defensible interpretation.</li>
+<li>Large gaps between headline and conservative readings usually signal mismatched baselines, and matched bake-offs are needed before treating any claim as delivered performance.</li>
+<li>Where specifications disagree between sources, planning should stay at conservative values until vendors publish authoritative datasheets.</li>
+<li>A disciplined bake-off protocol converts claims into evidence, and the resulting working values are what planning should actually use.</li>
+</ul></div>

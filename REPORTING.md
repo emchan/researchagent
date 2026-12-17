@@ -118,6 +118,26 @@ one-line description, generated from
 the same project list and scope sources as the rest of the index (never hand-maintained
 separately).
 
+## Acronym links in Academy (required)
+
+- In Academy chapters, where an acronym/technology name is mentioned (CUDA, ROCm, XDNA,
+  NCCL/RCCL, NVLink/NVSwitch, RDMA, HBM, GEMM, MoE, KV, and peers), link its first mention
+  in each chapter to the best page in this repository for that topic (canonical home per the
+  cross-project map — e.g. collectives/library topics to `hwaccel/docs/collectives.html`,
+  ISA topics to the matching `isagent` chapter, hardware mechanisms to `aihw`, serving
+  topics to `llm`), at the correct relative depth — where such a page exists. Do not link
+  acronyms to external marketing pages when a repo page covers the topic.
+
+## Direct links in top-level outlines (required)
+
+- Every top-level outline entry must be a **direct link**: on the root index, each
+  subproject entry links directly to that subproject's published page; on each subproject
+  main page, each outline entry links directly to its section/chapter anchor.
+- Outline links must be present as real `href` anchors in the shipped HTML (not
+  JS-only generated, button-triggered, or click-handler navigation), keyboard-focusable,
+  and resolvable at the correct relative depth — they must work with scripts disabled
+  and from a plain static serve. Verify by link/anchor census before COMPLETE.
+
 ## Figures, charts, tables, and infographics
 
 - **Interactive content.** Make all infographics and charts interactive with hover, click, or
@@ -146,7 +166,15 @@ separately).
   default, and verification must include a narrow-viewport (~375px) and a wide-viewport
   (≥1600px) check with no clipped or overflowing figure.
 - **Captions and numbering.** Give every table, chart, figure, code block, mermaid diagram, and
-  infographic a visible caption or label. Number **all figures, code blocks, tables, and
+  infographic a visible caption or label. Every code snippet (`<pre>` block) must carry its own
+  visible label immediately before it (a `Code:`/`figure-label` line or section-numbered code
+  caption naming what the snippet shows) — a bare snippet with only surrounding prose does not
+  pass; verify by snippet/label census before COMPLETE. Every section/chapter must end with a
+  **takeaways box**: a visible `Takeaways — <section>` box containing 3–5 bullets summarizing
+  that section's actual content (no invented numbers); verify by section/box census before
+  COMPLETE. Every tracked topic/source must carry at least 3 findings (per-topic
+  finding-count census before COMPLETE; topics at 0–2 findings are mined into tagged
+  findings, widened, removed with reason, or honestly recorded as gaps). Number **all figures, code blocks, tables, and
   infographics according to the section in which they appear**, not with document-global
   sequential IDs. Use section-based artifact labels such as `Ch 4 / Segment mix chart`,
   `2.3 / Memory table`, `2.3 / Kernel listing`, or section-relative numbers such as `4.1` /

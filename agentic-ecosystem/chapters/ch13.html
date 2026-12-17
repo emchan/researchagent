@@ -106,3 +106,10 @@ flowchart TB
 </ul>
 </div>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08): NVIDIA Dynamo documentation (docs.nvidia.com/dynamo — disaggregated serving, KV-aware routing, NIXL); research notes snapshots 2026-12-06 (NVLink6 260 TB/s, Helios 1.4 PB/s, CX9, Firecracker boot figures via vendor-reported sources); Ch 7 regional compliance table (sibling chapter).</p>
+<div class="takeaways"><strong>Takeaways — Ch 13</strong>
+<ul>
+<li>Inside a rack and pod, several networks coexist with very different traffic shapes, and an agent step is a chain of small messages punctuated by large transfers.</li>
+<li>Capacity planning should focus on the large transfers such as KV blocks, snapshots, and image batches, while latency planning covers the intervening steps.</li>
+<li>Residency rules constrain topology across regions, favouring patterns that keep payloads in place and confine the global control plane to metrics.</li>
+<li>Co-located serving suits shorter sessions, while longer or mixed-tenancy work favours disaggregated serving with KV-aware routing, tempered by the coherence cost of pooling.</li>
+</ul></div>

@@ -4,7 +4,7 @@
 <p>Supply reality shapes what you can buy: TrendForce forecasts HBM bits +40–55% in 2027 with blended ASP +121–122% YoY to $3.70/Gb, and vendors are downgrading HBM capacity per device (MI450X at 288 GB vs MI455X at 432 GB) — which is exactly why KV-cache offload to cheaper tiers became a product category in 2026. <span class="tag tag-reported">reported</span></p>
 <p>Latency ordering is stable even as capacities move: SRAM &lt; HBM &lt; local DDR5 &lt; CXL-attached &lt; RDMA-fetched &lt; NVMe. The scatter chart below plots capacity vs bandwidth on log axes so the frontier is visible across four orders of magnitude; the Pareto frontier is computed from the plotted points and is therefore an <span class="tag tag-estimate">estimate</span> artifact, not a vendor claim.</p>
 <span class="figure-label">Ch 12 / Memory tier table</span>
-<table>
+<table style="min-width:1400px">
 <caption>Ch 12 / Memory tier table — tier, capacity, bandwidth, latency vs DDR5, holds-for-agents, cost pressure. Vendor figures tagged reported; derived figures tagged estimate. Access dates 2026-12-08.</caption>
 <thead><tr><th>Tier</th><th>Capacity (typical 2026 part)</th><th>Bandwidth</th><th>Latency vs DDR5</th><th>Holds for agents</th><th>Cost pressure</th></tr></thead>
 <tbody>
@@ -119,3 +119,10 @@ try{
 }catch(e){console.error('ch12 chart',e);}
 </script>
 <p class="small" style="color:var(--muted)">Sources for this chapter (accessed 2026-12-08): JEDEC JESD270-4 HBM4 standard announcement (April 2025, via industry press); Samsung Semiconductor newsroom HBM4 release (2026-02-12); SK hynix newsroom (2025-09-12) and Q2 2026 call coverage; Micron HBM4 product page; aquanode.io HBM3E-vs-HBM4 comparison (2026-10-08); Marvell Structera press (2026-03-17) and StorageReview OCP coverage (2026-10-13); Penguin Solutions MemoryAI release (2026-03-16) and CXL DDR4 module release (2026-12-07); Tom's Hardware UT Arlington/Intel SC26 CXL study (2026-11-24); Montage Technology DCD demo blog (2026-06-22); StorageReview XCENA MX1 / SK hynix OCP coverage; research notes files (snapshots 2026-12-06).</p>
+<div class="takeaways"><strong>Takeaways — Ch 12</strong>
+<ul>
+<li>A single agentic session touches several memory tiers, from accelerator memory for weights and active KV to host memory, pooled memory, and snapshot storage.</li>
+<li>Pooled memory is moving from sampling toward purchasable systems, but shared mutable state carries a coherence and locking cost.</li>
+<li>Coherence guarantees differ by scope, so unified-memory marketing should not be read as identical behaviour across local, pooled, and remote access.</li>
+<li>Supply pressure on premium memory is what turns KV offload into a product category, and routing should favour cache affinity across the latency hierarchy.</li>
+</ul></div>

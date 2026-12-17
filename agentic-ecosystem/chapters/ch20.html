@@ -150,3 +150,10 @@ engines decide what the bytes mean.</p>
 <li>Training/RL is a separate bottleneck regime (checkpoint bandwidth, not TTFT) — its portability contract is the checkpoint format, and RL loops couple training and serving substrate tightly enough that format changes become migration projects.</li>
 </ul>
 </div>
+<div class="takeaways"><strong>Takeaways — Ch 20</strong>
+<ul>
+<li>Whatever the deployment mode, the stack decomposes into control plane, sandbox, software, KV path, and portability, and the rows without buyer choice shape the later exit bill.</li>
+<li>Managed, rented, self-hosted, hybrid, and training-oriented modes differ mainly in what the buyer can configure versus what the buyer can actually see.</li>
+<li>Connectors move bytes while engines decide meaning, yet KV-transfer connectors are among the newest and least standardised parts of the stack.</li>
+<li>Orchestration substrates and DPU or IPU offload cut across every mode, and tightly coupled formats can turn routine change into a migration project.</li>
+</ul></div>

@@ -11,3 +11,11 @@ these are recorded as a watchlist to check/monitor, not as confirmed "followed" 
 | @SemiAnalysis_ | SemiAnalysis (Dylan Patel @dylan522p, founder/CEO) | AI infrastructure, chip/data-center supply chain |
 
 Canonical URLs: https://x.com/omarsar0 · https://x.com/tomshardware · https://x.com/ChipsandCheese9 · https://x.com/SemiAnalysis_
+
+## HPC conferences to track (added 2026-12-16)
+
+- **SuperComputing (SC)** — https://supercomputing.org/ — annual HPC conference; track
+  proceedings, Gordon Bell Prize finalists/winners, and vendor announcements per edition.
+  (Official X handle rotates by year; track via supercomputing.org + proceedings, not a
+  fixed handle.)
+- **ISC High Performance** — European counterpart edition; same per-edition tracking.

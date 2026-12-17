@@ -234,6 +234,23 @@ The interactive cards below state the host-platform implication per vendor with 
 </ul>
 </div>
 
+<h3>Four optimization points — ranked for rack/host design</h3>
+<p>
+Across Designs A–F the same four levers decide cost-per-token and cost-per-session; they are ranked below by how generally they pay off (rank 1 helps every design, rank 4 helps fewer but binds harder when it binds). Each row carries a gain, a cost, and a test of success so the ranking is falsifiable in a bake-off (Ch 22) rather than accepted on argument. All gain/cost figures are planning arithmetic: <span class="tag tag-estimate">estimate</span> unless an anchor is reported elsewhere in this chapter.
+</p>
+<span class="figure-label">Ch 15 / Four optimization points table (ranked; gain, cost, test of success)</span>
+<table>
+<caption>Ranked optimization points for rack/host design — rank 1 = broadest payoff; tests are the acceptance criteria a buyer should demand (shape columns are <span class="tag tag-estimate">estimate</span> design judgment; anchors reported in this chapter)</caption>
+<tr><th>Rank</th><th>Optimization point</th><th>Gain</th><th>Cost</th><th>Test of success</th></tr>
+<tr><td>1</td><td>Memory bandwidth per dollar (channel population, DDR5/MRDIMM speed, NUMA locality)</td><td>Decode tokens/s per rack scales with aggregate bandwidth; the binding resource for decode-heavy families (Ch 16 anatomy table)</td><td>DIMM cost + power per channel; dense E-core SKUs trade per-core speed for channels (Design E Intel vs AMD table)</td><td>Matched decode throughput (tokens/s) at equal rack power, same model + precision + batch, on both candidate hosts</td></tr>
+<tr><td>2</td><td>Sandbox density per watt (cores/RU, warm-pool hit rate)</td><td>Sessions per kW is the unit economics of agent platforms; Design E lands ~18–23 kW/rack air-cooled (<span class="tag tag-estimate">estimate</span>) vs 150 kW+ liquid classes</td><td>NUMA contention, serviceability, burst headroom for task-shaped arrival spikes (Ch 16)</td><td>Concurrent sandbox sessions per kW at SLA (p95 resume latency bounded), measured over a 24 h burst profile</td></tr>
+<tr><td>3</td><td>KV / session locality (prefix-cache hit rate, NVMe spill tier)</td><td>Every avoided prefill is accelerator-seconds saved; TTFT p95 improves with locality (Ch 17 KV routing)</td><td>Storage tier + routing complexity; hot-prefix hotspotting; snapshot storage ~order of live sandbox memory (Ch 17)</td><td>Prefix-cache hit rate → $/token curve; TTFT p95 with vs without affinity routing at equal load</td></tr>
+<tr><td>4</td><td>Scale-out network headroom for fan-out (NIC/rail capacity, offload)</td><td>Swarm completion time and checkpoint/storm resilience; fan-out events multiply concurrency (Ch 18)</td><td>NIC/switch capex + power; DPU/offload is optional-but-compounding (Ch 4 NIC table)</td><td>Fan-out p95 completion at N× concurrency without queue amplification (Ch 16 cascading-latency table)</td></tr>
+</table>
+<p>
+The ranking is deliberately ordinal, not cardinal: it says which lever to pull first when power or budget binds, not by how much. A facility with abundant power and scarce floor area re-ranks 1↔2; a regulated air-cooled enterprise (Design D) re-ranks 3 upward because residency forces locality. Re-run the ranking at every generation boundary — that is the point of the test-of-success column.
+</p>
+
 <script>
 /* Ch 15 charts — defensive, non-fatal */
 try{
@@ -297,3 +314,10 @@ try{
   }
 }catch(e){ if(window.console&&console.warn) console.warn('Ch 15 charts failed:',e); }
 </script>
+<div class="takeaways"><strong>Takeaways — Ch 15</strong>
+<ul>
+<li>Several reference designs are needed because no single rack fits every workload, spanning air-cooled inference, future liquid-cooled accelerator racks, CPU sandbox pools, and regulated enterprise builds.</li>
+<li>Air-cooled CPU-dense designs remain the deployable present for facilities that cannot support the power and cooling envelopes of denser accelerator racks.</li>
+<li>Host-platform options including server CPUs, custom accelerators, on-chip acceleration engines, and unified-memory workstations interact with rack choice rather than sitting outside it.</li>
+<li>The optimisation ranking is ordinal rather than cardinal, so planners should pull the binding lever first and re-rank it as facility scarcity, residency duties, and hardware generations change.</li>
+</ul></div>

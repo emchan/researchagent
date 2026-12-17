@@ -102,83 +102,54 @@ footer{max-width:1080px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 <p>This chapter introduces the major architectures that power today's most capable large language models, explains the core mathematics behind how they work, and provides a minimal PyTorch implementation.</p>
 
 <!-- Architecture Infographic -->
-<h3>Model Architecture Overview</h3>
-
-<div class="tiles-grid">
-
-<div class="card tile-card" data-arch="transformer">
-  <div class="tile-title"><span>⚙️</span> Transformer</div>
-  <div class="tile-desc">The dominant architecture behind GPT, BERT, T5, LLaMA, and Mistral. Uses self-attention mechanism with positional encoding.</div>
-</div>
-
-<div class="card tile-card" data-arch="moe">
-  <div class="tile-title"><span>🧩</span> Mixture of Experts (MoE)</div>
-  <div class="tile-desc">Mixtral, DeepSeek, and GShard. Only a subset of parameters is activated per token, offering compute efficiency at scale.</div>
-</div>
-
-<div class="card tile-card" data-arch="rnn">
-  <div class="tile-title"><span>🔄</span> RNN / LSTM / GRU</div>
-  <div class="tile-desc">Historical predecessors to transformers. Limited context window and poor parallelization made them largely superseded.</div>
-</div>
-
-<div class="card tile-card" data-arch="ssm">
-  <div class="tile-title"><span>📐</span> State Space Models (SSM)</div>
-  <div class="tile-desc">Mamba and RWKV offer linear-time attention alternatives with O(n) sequence scaling vs O(n²) for transformers.</div>
-</div>
-
-<div class="card tile-card" data-arch="hybrid">
-  <div class="tile-title"><span>🎨</span> Multimodal</div>
-  <div class="tile-desc">GPT-4o, Gemini 1.5 Pro, and Claude 3.5 Sonnet process text, images, audio, and code simultaneously.</div>
-</div>
-
-<div class="card tile-card" data-arch="rnn-alt">
-  <div class="tile-title"><span>🧮</span> Linear Attention / Performer</div>
-  <div class="tile-desc">Kernel-based approximations of softmax attention (Performer, Linear Transformer) for sub-quadratic scaling.</div>
-</div>
-
-<div class="card tile-card" data-arch="causal-decoder">
-  <div class="tile-title"><span>🔓</span> Causal Decoder</div>
-  <div class="tile-desc">Autoregressive generation only. No future tokens visible during training. Powers GPT, LLaMA, Mistral.</div>
-</div>
-
-<div class="card tile-card" data-arch="encoder-decoder">
-  <div class="tile-title"><span>📥</span> Encoder-Decoder</div>
-  <div class="tile-desc">BART, T5, PEGASUS. Used for summarization and translation. Full context available during pre-training.</div>
-</div>
-
-<div class="card tile-card" data-arch="prompt-tuning">
-  <div class="tile-title"><span>📝</span> Prompt / Instruction Tuning</div>
-  <div class="tile-desc">Alpaca, Llama-Instruct, Vicuna. Fine-tuned to follow instructions rather than just complete text.</div>
-</div>
-
-<div class="card tile-card" data-arch="rlhf">
-  <div class="tile-title"><span>🎯</span> RLHF / DPO</div>
-  <div class="tile-desc">Reinforcement Learning from Human Feedback (DPO, IPO) shapes model behavior post-pre-training.</div>
-</div>
-
-<div class="card tile-card" data-arch="speculative-decode">
-  <div class="tile-title"><span>⚡</span> Speculative Decoding</div>
-  <div class="tile-desc">Uses a small "draft" model to propose tokens, verified by the large target model. Speeds up inference.</div>
-</div>
-
-</div>
+<h3>Model Architecture Overview — click a block</h3>
+<figure class="fig" id="arch-infographic">
+<svg viewBox="0 0 920 470" role="img" aria-label="Transformer block diagram: input tokens, embedding plus positional encoding, repeated blocks of norm, multi-head attention, residual, norm, feed-forward or MoE, residual, final norm and output head" style="width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px">
+<style>
+.ab{cursor:pointer}
+.ab rect{fill:#fff;stroke:#0b63d6;stroke-width:1.6}
+.ab text{font-family:system-ui,sans-serif;font-size:13px;font-weight:600;fill:#17203a;pointer-events:none}
+.ab .sub{font-size:10.5px;font-weight:400;fill:#4a5a7a}
+.ab:hover rect,.ab:focus rect{fill:#eaf2ff;outline:none}
+.ab.sel rect{fill:#0b63d6}
+.ab.sel text{fill:#fff}
+.ab.sel .sub{fill:#dbeafe}
+.arr{stroke:#4a5a7a;stroke-width:1.6;fill:none;marker-end:url(#ah)}
+</style>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4a5a7a"/></marker></defs>
+<g class="ab" data-arch="embed" tabindex="0" role="button" aria-label="Input tokens and embedding">
+<rect x="330" y="12" width="260" height="52" rx="9"/><text x="460" y="34" text-anchor="middle">Input tokens</text><text class="sub" x="460" y="52" text-anchor="middle">tokenizer → ids → embedding + position (RoPE)</text></g>
+<path class="arr" d="M460,64 L460,84"/>
+<g class="ab" data-arch="norm1" tabindex="0" role="button" aria-label="RMSNorm before attention">
+<rect x="360" y="86" width="200" height="40" rx="9"/><text x="460" y="111" text-anchor="middle">RMSNorm</text></g>
+<path class="arr" d="M460,126 L460,146"/>
+<g class="ab" data-arch="attention" tabindex="0" role="button" aria-label="Multi-head self-attention">
+<rect x="320" y="148" width="280" height="58" rx="9"/><text x="460" y="172" text-anchor="middle">Multi-head self-attention</text><text class="sub" x="460" y="192" text-anchor="middle">Q·Kᵀ / √d · causal mask · softmax · ×V</text></g>
+<path class="arr" d="M460,206 L460,226"/>
+<g class="ab" data-arch="residual1" tabindex="0" role="button" aria-label="Residual connection after attention">
+<rect x="360" y="228" width="200" height="40" rx="9"/><text x="460" y="253" text-anchor="middle">Add residual</text></g>
+<path class="arr" d="M460,268 L460,288"/>
+<g class="ab" data-arch="ffn" tabindex="0" role="button" aria-label="Feed-forward network or mixture of experts">
+<rect x="320" y="290" width="280" height="58" rx="9"/><text x="460" y="314" text-anchor="middle">Feed-forward / MoE</text><text class="sub" x="460" y="334" text-anchor="middle">SwiGLU MLP — or top-k experts (all-to-all)</text></g>
+<path class="arr" d="M460,348 L460,368"/>
+<g class="ab" data-arch="residual2" tabindex="0" role="button" aria-label="Residual connection after feed-forward">
+<rect x="360" y="370" width="200" height="40" rx="9"/><text x="460" y="395" text-anchor="middle">Add residual ×N layers</text></g>
+<path class="arr" d="M460,410 L460,428"/>
+<g class="ab" data-arch="head" tabindex="0" role="button" aria-label="Final norm and output head">
+<rect x="330" y="430" width="260" height="34" rx="9"/><text x="460" y="452" text-anchor="middle">Final norm → output head</text></g>
+<text x="640" y="180" font-family="system-ui,sans-serif" font-size="12" fill="#4a5a7a">repeat this block</text>
+<text x="640" y="198" font-family="system-ui,sans-serif" font-size="12" fill="#4a5a7a">N times (e.g. dozens)</text>
+</svg>
+<figcaption><b>Figure: Transformer block (decoder).</b> <span>N/A — no block selected; the panel below shows the overview.</span>  Click or focus any block for what it does, a worked intuition, and its cost. Variants (MoE, SSM, linear attention) swap individual blocks — see the detail panel.</figcaption>
+</figure>
+<div class="takeaways" id="arch-detail" aria-live="polite"><strong>Transformer block diagram</strong><ul><li>Click any block above (or tab to it and press Enter) for its role, mechanics, and cost.</li><li>Read top-to-bottom as one decoder layer; the whole stack repeats N times.</li><li>Alternatives swap blocks: MoE replaces the FFN, SSM/linear attention replaces attention.</li></ul></div>
 
 <!-- LLM Fundamentals -->
 <h3>LLM Fundamentals — The Mathematics</h3>
 
 <p>A Large Language Model is fundamentally a statistical function that maps sequences of input tokens to sequences of output tokens, trained to maximize likelihood under cross-entropy loss.</p>
 
-<div class="math-block">
-  <div class="eq-line"><span class="eq-label">Input embedding</span><span class="math-content">x_t ∈ ℝ^d</span></div>
-  <div class="eq-line"><span class="eq-label">Positional encoding (RoPE)</span><span class="math-content">E(t, x) = (x_t ⊗ cos(B·t)) ⨂ (x_t ⊗ sin(B·t))</span></div>
-  <div class="eq-line"><span class="eq-label">Self-attention</span><span class="math-content">Attention(Q,K,V) = softmax(√dₖ · QKᵀ)V</span></div>
-  <div class="eq-line"><span class="eq-label">Feed-forward layer</span><span class="math-content">FFN(x) = max(0, xW₁ + b₁)W₂ + b₂</span></div>
-  <div class="eq-line"><span class="eq-label">Multi-head attention</span><span class="math-content">MHA(Q,K,V) = Concat(h₁,...hₕ)/√dₖ · Wₒ</span></div>
-  <div class="eq-line"><span class="eq-label">Residual connection</span><span class="math-content">y = x + Sublayer(x)</span></div>
-  <div class="eq-line"><span class="eq-label">Layer normalization</span><span class="math-content">LayerNorm(x) = γ · (x − μ)/σ + β</span></div>
-  <div class="eq-line"><span class="eq-label">Next token prediction</span><span class="math-content">p(yₜ|y<ₜ) ∝ exp(zᵀ·h / √dₖ)</span></div>
-  <div class="eq-line"><span class="eq-label">Cross-entropy loss</span><span class="math-content">ℒ = −∑ᵢ log p(yᵢ|y<ᵢ)</span></div>
-</div>
+<div class="tablewrap scrollmax freeze-first"><table><caption><b>LLM fundamentals — the mathematics, concept by concept.</b> Each row: what it is called, the compact formula, and what it does.</caption><thead><tr><th>Concept</th><th>Formula</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Input embedding</strong></td><td><code>x_t ∈ R^d</code></td><td>Token t becomes a dense vector x_t (a row of the embedding table).</td></tr><tr><td><strong>Positional encoding (RoPE)</strong></td><td><code>rotate pairs of x_t by angle ∝ t</code></td><td>Intersection-free way to inject order: dimensions are rotated, so relative distance is preserved.</td></tr><tr><td><strong>Self-attention (one head)</strong></td><td><code>Attention(Q,K,V) = softmax(QKᵀ / √d_k) · V</code></td><td>Each position mixes values from all (allowed) positions, weighted by query–key similarity.</td></tr><tr><td><strong>Feed-forward layer</strong></td><td><code>FFN(x) = W2 · act(W1 · x)</code></td><td>Per-token MLP; typically gated (SwiGLU): act = silu(gate) ⊙ up.</td></tr><tr><td><strong>Multi-head attention</strong></td><td><code>MHA = Concat(head_1 … head_h) · W_O</code></td><td>Heads run in parallel on different subspaces, then are re-mixed by one output projection.</td></tr><tr><td><strong>Residual connection</strong></td><td><code>y = x + Sublayer(x)</code></td><td>The sublayer learns a correction to its input; the identity path stabilises deep stacks.</td></tr><tr><td><strong>Normalization (RMSNorm)</strong></td><td><code>RMSNorm(x) = x / RMS(x) · γ</code></td><td>Rescales activations to unit RMS (no mean subtraction); pre-norm placement is the modern default.</td></tr><tr><td><strong>Next-token prediction</strong></td><td><code>p(y_t | y_<t) = softmax(z_t)</code></td><td>Final logits z_t over the vocabulary give the next-token distribution.</td></tr><tr><td><strong>Cross-entropy loss</strong></td><td><code>L = −Σ log p(y_t | y_<t)</code></td><td>Training maximizes likelihood of the true next tokens; perplexity is its exponential.</td></tr></tbody></table></div>
 
 <p><strong>Key concepts:</strong> Transformers stack N transformer layers, each with multi-head self-attention + FFN + residual connections. During training, the model minimizes cross-entropy loss over next-token predictions on a massive corpus (e.g., 100s of billions of tokens). At inference time, it generates text autoregressively — one token at a time.</p>
 
@@ -344,6 +315,7 @@ if __name__ == "__main__":
 
 </code></pre></div>
 
+<div class="takeaways"><strong>Takeaways — Chapter 1: LLM landscape</strong><ul><li>Transformer variants differ mainly in attention efficiency, normalization, and feed-forward design — architecture choice drives cost more than raw parameter count.</li><li>Scaling laws reward balanced growth of parameters, data, and compute; unbalanced scaling wastes budget.</li><li>The minimal PyTorch example shows the moving parts — tokenizer, attention block, residual + norm, output head — that real models scale up.</li></ul></div>
 </section>
 
 <!-- ===== CHAPTER 2: EVOLUTION OF LLMS ===== -->
@@ -355,9 +327,7 @@ if __name__ == "__main__":
 <!-- Timeline -->
 <h3>The Evolution Timeline</h3>
 
-<div class="timeline-container" id="llm-timeline">
-  <!-- Timeline items injected via JS below -->
-</div>
+<div class="timeline-container" id="llm-timeline"><figure class="fig" id="tl-infographic"><svg viewBox="0 0 1180 330" role="img" aria-label="LLM evolution timeline from neural networks to speculative decoding" style="width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px"><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4a5a7a"/></marker></defs><line x1="40" y1="165" x2="1140" y2="165" stroke="#4a5a7a" stroke-width="2.5" marker-end="url(#ah2)"/><line x1="70" y1="165" x2="70" y2="150" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="0" tabindex="0" role="button" aria-label="1980s: Neural Networks" style="cursor:pointer"><circle cx="70" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="70" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">1980s</text><text x="70" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Neural Networks</text><line x1="150" y1="165" x2="150" y2="180" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="1" tabindex="0" role="button" aria-label="2004: Word2Vec / GloVe" style="cursor:pointer"><circle cx="150" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="150" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2004</text><text x="150" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Word2Vec / GloVe</text><line x1="230" y1="165" x2="230" y2="150" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="2" tabindex="0" role="button" aria-label="2017: Transformer" style="cursor:pointer"><circle cx="230" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="230" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2017</text><text x="230" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Transformer</text><line x1="310" y1="165" x2="310" y2="180" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="3" tabindex="0" role="button" aria-label="2018: BERT / GPT-2" style="cursor:pointer"><circle cx="310" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="310" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2018</text><text x="310" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">BERT / GPT-2</text><line x1="390" y1="165" x2="390" y2="150" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="4" tabindex="0" role="button" aria-label="2020: GPT-3 (175B)" style="cursor:pointer"><circle cx="390" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="390" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2020</text><text x="390" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">GPT-3 (175B)</text><line x1="470" y1="165" x2="470" y2="180" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="5" tabindex="0" role="button" aria-label="2021: BERT-Large era" style="cursor:pointer"><circle cx="470" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="470" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2021</text><text x="470" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">BERT-Large era</text><line x1="550" y1="165" x2="550" y2="150" stroke="#0b63d6" stroke-width="1.6"/><g class="tl-node" data-i="6" tabindex="0" role="button" aria-label="2022: GPT-4 era" style="cursor:pointer"><circle cx="550" cy="165" r="10" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><text x="550" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2022</text><text x="550" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">GPT-4 era</text><line x1="630" y1="165" x2="630" y2="180" stroke="#0e7a41" stroke-width="1.6"/><g class="tl-node" data-i="7" tabindex="0" role="button" aria-label="2023: LLaMA / Mistral / Claude 3" style="cursor:pointer"><circle cx="630" cy="165" r="10" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><text x="630" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2023</text><text x="630" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">LLaMA / Mistral / Clau</text><line x1="710" y1="165" x2="710" y2="150" stroke="#0e7a41" stroke-width="1.6"/><g class="tl-node" data-i="8" tabindex="0" role="button" aria-label="2024: Gemini 1.5 / DeepSeek V2-V3 / Qwen 2.5" style="cursor:pointer"><circle cx="710" cy="165" r="10" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><text x="710" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2024</text><text x="710" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Gemini 1.5 / DeepSeek </text><line x1="790" y1="165" x2="790" y2="180" stroke="#0e7a41" stroke-width="1.6"/><g class="tl-node" data-i="9" tabindex="0" role="button" aria-label="2024: LLaMA 3 family" style="cursor:pointer"><circle cx="790" cy="165" r="10" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><text x="790" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2024</text><text x="790" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">LLaMA 3 family</text><line x1="870" y1="165" x2="870" y2="150" stroke="#0e7a41" stroke-width="1.6"/><g class="tl-node" data-i="10" tabindex="0" role="button" aria-label="2024: Mistral Large / Claude 3.5" style="cursor:pointer"><circle cx="870" cy="165" r="10" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><text x="870" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2024</text><text x="870" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Mistral Large / Claude</text><line x1="950" y1="165" x2="950" y2="180" stroke="#8a6d00" stroke-width="1.6"/><g class="tl-node" data-i="11" tabindex="0" role="button" aria-label="2024: Hunyuan-Large" style="cursor:pointer"><circle cx="950" cy="165" r="10" fill="#8a6d00" stroke="#fff" stroke-width="2"/></g><text x="950" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2024</text><text x="950" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Hunyuan-Large</text><line x1="1030" y1="165" x2="1030" y2="150" stroke="#8a6d00" stroke-width="1.6"/><g class="tl-node" data-i="12" tabindex="0" role="button" aria-label="2024-25: Mamba / RWKV (SSMs)" style="cursor:pointer"><circle cx="1030" cy="165" r="10" fill="#8a6d00" stroke="#fff" stroke-width="2"/></g><text x="1030" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2024-25</text><text x="1030" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Mamba / RWKV (SSMs)</text><line x1="1110" y1="165" x2="1110" y2="180" stroke="#8a6d00" stroke-width="1.6"/><g class="tl-node" data-i="13" tabindex="0" role="button" aria-label="2024-25: Speculative decoding + DPO" style="cursor:pointer"><circle cx="1110" cy="165" r="10" fill="#8a6d00" stroke="#fff" stroke-width="2"/></g><text x="1110" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#17203a">2024-25</text><text x="1110" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#4a5a7a">Speculative decoding +</text></svg><span>N/A — no milestone selected; the panel below shows the overview.</span><figcaption><b>Figure: LLM evolution timeline.</b> Click or focus a milestone for its significance. Parameter counts are as publicly reported at the time (undisclosed counts marked ~).</figcaption></figure><div class="takeaways" id="tl-detail" aria-live="polite"><strong>LLM evolution timeline</strong><ul><li>Click any milestone above (or tab to it and press Enter) for what changed and why it mattered.</li><li>Read left to right: embeddings, then attention, then scale, then efficiency/alignment techniques.</li><li>Undisclosed parameter counts are shown as reported at the time, never reconstructed.</li></ul></div></div>
 
 <div class="info-bar alert-ai-generated">⚠️ Timeline includes only models with publicly reported parameters. Undisclosed parameter counts are marked as "~".</div>
 
@@ -384,6 +354,7 @@ if __name__ == "__main__":
 
 <div class="info-bar alert-approximate">~ Benchmark scores are approximate or estimated. GPT-4o's exact score is undisclosed by OpenAI.</div>
 
+<div class="takeaways"><strong>Takeaways — Chapter 2: Evolution</strong><ul><li>Parameter growth slowed as training compute, data quality, and inference cost became the binding constraints.</li><li>Architectures converged on decoder-only transformers with RMSNorm, rotary embeddings, and grouped-query attention.</li><li>Benchmarks saturate quickly; capability claims need harness, data, and contamination caveats.</li></ul></div>
 </section>
 
 <!-- ===== CHAPTER 3: WHERE LLMs ARE HEADED ===== -->
@@ -393,107 +364,9 @@ if __name__ == "__main__":
 <p>This chapter summarizes ancestral LLM mechanisms, traces the evolution of model design patterns, and discusses current research frontiers addressing key limitations.</p>
 
 <!-- Ancestral Mechanisms Infographic -->
-<h3>Ancestral LLM Mechanisms</h3>
-
-<div class="infographic-grid">
-
-<div class="card info-card" data-mech="attention">
-  <div class="number">1980s</div>
-  <div class="label">Neural Networks</div>
-  <div class="sub-label">Early perceptrons, MLPs</div>
-</div>
-
-<div class="card info-card" data-mech="transformer">
-  <div class="number">2017</div>
-  <div class="label">Transformer</div>
-  <div class="sub-label">Attention is All You Need (Vaswani et al.)</div>
-</div>
-
-<div class="card info-card" data-mech="bert">
-  <div class="number">2018</div>
-  <div class="label">BERT / BERT-base</div>
-  <div class="sub-label">Bidirectional, 110M params</div>
-</div>
-
-<div class="card info-card" data-mech="gpt3">
-  <div class="number">2020</div>
-  <div class="label">GPT-3 (175B)</div>
-  <div class="sub-label">Emergent abilities, supervised fine-tuning</div>
-</div>
-
-<div class="card info-card" data-mech="llama2">
-  <div class="number">2023</div>
-  <div class="label">LLaMA (7B)</div>
-  <div class="sub-label">Open-source, instruction-tuned, MoE variants</div>
-</div>
-
-<div class="card info-card" data-mech="mamba">
-  <div class="number">2023–2024</div>
-  <div class="label">Mamba / SSM</div>
-  <div class="sub-label">Linear-time attention, state space models</div>
-</div>
-
-<div class="card info-card" data-mech="multimodal">
-  <div class="number">2023–2024</div>
-  <div class="label">Multimodal (GPT-4o)</div>
-  <div class="sub-label">Text + vision + audio in single architecture</div>
-</div>
-
-<div class="card info-card" data-mech="moe-large">
-  <div class="number">2024–2025</div>
-  <div class="label">MoE Scaling (Hunyuan-Large)</div>
-  <div class="sub-label">389B total, 52B activated params</div>
-</div>
-
-</div>
-
+<figure class="fig" id="anc-infographic"><svg viewBox="0 0 1180 300" role="img" aria-label="anc interactive diagram" style="width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px"><defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4a5a7a"/></marker></defs><line x1="30" y1="150" x2="1150" y2="150" stroke="#4a5a7a" stroke-width="2.5" marker-end="url(#ah3)"/><line x1="80" y1="150" x2="80" y2="92" stroke="#0b63d6" stroke-width="1.6"/><g class="anc-node" data-k="0" tabindex="0" role="button" aria-label="Neural Networks" style="cursor:pointer"><circle cx="80" cy="150" r="11" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><rect x="18" y="50" width="124" height="52" rx="9" fill="#fff" stroke="#0b63d6" stroke-width="1.6"/><text x="80" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">Neural Networks</text><text x="80" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">1980s</text><line x1="226" y1="150" x2="226" y2="208" stroke="#0b63d6" stroke-width="1.6"/><g class="anc-node" data-k="1" tabindex="0" role="button" aria-label="Transformer" style="cursor:pointer"><circle cx="226" cy="150" r="11" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><rect x="164" y="166" width="124" height="52" rx="9" fill="#fff" stroke="#0b63d6" stroke-width="1.6"/><text x="226" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">Transformer</text><text x="226" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2017</text><line x1="371" y1="150" x2="371" y2="92" stroke="#0b63d6" stroke-width="1.6"/><g class="anc-node" data-k="2" tabindex="0" role="button" aria-label="BERT" style="cursor:pointer"><circle cx="371" cy="150" r="11" fill="#0b63d6" stroke="#fff" stroke-width="2"/></g><rect x="309" y="50" width="124" height="52" rx="9" fill="#fff" stroke="#0b63d6" stroke-width="1.6"/><text x="371" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">BERT</text><text x="371" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2018</text><line x1="517" y1="150" x2="517" y2="208" stroke="#0e7a41" stroke-width="1.6"/><g class="anc-node" data-k="3" tabindex="0" role="button" aria-label="GPT-3 (175B)" style="cursor:pointer"><circle cx="517" cy="150" r="11" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><rect x="455" y="166" width="124" height="52" rx="9" fill="#fff" stroke="#0e7a41" stroke-width="1.6"/><text x="517" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">GPT-3 (175B)</text><text x="517" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2020</text><line x1="663" y1="150" x2="663" y2="92" stroke="#0e7a41" stroke-width="1.6"/><g class="anc-node" data-k="4" tabindex="0" role="button" aria-label="LLaMA (7B)" style="cursor:pointer"><circle cx="663" cy="150" r="11" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><rect x="601" y="50" width="124" height="52" rx="9" fill="#fff" stroke="#0e7a41" stroke-width="1.6"/><text x="663" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">LLaMA (7B)</text><text x="663" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2023</text><line x1="809" y1="150" x2="809" y2="208" stroke="#0e7a41" stroke-width="1.6"/><g class="anc-node" data-k="5" tabindex="0" role="button" aria-label="Mamba / SSM" style="cursor:pointer"><circle cx="809" cy="150" r="11" fill="#0e7a41" stroke="#fff" stroke-width="2"/></g><rect x="747" y="166" width="124" height="52" rx="9" fill="#fff" stroke="#0e7a41" stroke-width="1.6"/><text x="809" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">Mamba / SSM</text><text x="809" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2023-24</text><line x1="954" y1="150" x2="954" y2="92" stroke="#8a6d00" stroke-width="1.6"/><g class="anc-node" data-k="6" tabindex="0" role="button" aria-label="Multimodal (GPT-4o)" style="cursor:pointer"><circle cx="954" cy="150" r="11" fill="#8a6d00" stroke="#fff" stroke-width="2"/></g><rect x="892" y="50" width="124" height="52" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="954" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">Multimodal (GPT-4o</text><text x="954" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2023-24</text><line x1="1100" y1="150" x2="1100" y2="208" stroke="#8a6d00" stroke-width="1.6"/><g class="anc-node" data-k="7" tabindex="0" role="button" aria-label="MoE scaling" style="cursor:pointer"><circle cx="1100" cy="150" r="11" fill="#8a6d00" stroke="#fff" stroke-width="2"/></g><rect x="1038" y="166" width="124" height="52" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="1100" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">MoE scaling</text><text x="1100" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#4a5a7a">2024-25</text></svg><span>N/A — no mechanism selected; the panel below shows the overview.</span><figcaption><b>Figure: Ancestral LLM mechanisms.</b> Click or focus a milestone to see what it added and what it replaced.</figcaption></figure><div class="takeaways" id="anc-detail" aria-live="polite"><strong>Ancestral LLM mechanisms</strong><ul><li>Click any milestone above (or tab to it and press Enter) for its mechanism and legacy.</li><li>The chain reads left to right: recurrence-free attention replaced sequential state, then scale and sparsity took over.</li><li>Every modern block (attention, FFN/MoE, SSM scan) traces to one of these ancestors.</li></ul></div>
 <!-- Evolution Infographic -->
-<h3>Model Architecture Evolution</h3>
-
-<div class="tiles-grid">
-
-<div class="card tile-card" data-evol="transformer-base">
-  <div class="tile-title"><span>📐</span> Standard Transformer</div>
-  <div class="tile-desc">N layers of Multi-Head Attention + FFN + Residuals. Baseline for GPT, BERT, T5.</div>
-</div>
-
-<div class="card tile-card" data-evol="causal-decoder">
-  <div class="tile-title"><span>🔓</span> Causal Decoder Only</div>
-  <div class="tile-desc">GPT-family models. No future tokens visible during training. Autoregressive generation only.</div>
-</div>
-
-<div class="card tile-card" data-evol="moe-parallel">
-  <div class="tile-title"><span>🧩</span> Mixture of Experts</div>
-  <div class="tile-desc">Mixtral, DeepSeek. Only a fraction of parameters active per token → better compute efficiency.</div>
-</div>
-
-<div class="card tile-card" data-evol="ssm-linear">
-  <div class="tile-title"><span>📐</span> State Space Models</div>
-  <div class="tile-desc">Mamba, RWKV. O(n) sequence scaling vs O(n²) for softmax attention.</div>
-</div>
-
-<div class="card tile-card" data-evol="multimodal-unified">
-  <div class="tile-title"><span>🎨</span> Unified Multimodal</div>
-  <div class="tile-desc">GPT-4o, Gemini 1.5 Pro, Claude 3.5 Sonnet process all modalities in one architecture.</div>
-</div>
-
-<div class="card tile-card" data-evol="speculative-decode">
-  <div class="tile-title"><span>⚡</span> Speculative Decoding</div>
-  <div class="tile-desc">Small draft model proposes tokens, large model verifies. Up to 2–5× inference speedup.</div>
-</div>
-
-<div class="card tile-card" data-evol="rlla">
-  <div class="tile-title"><span>🔁</span> RL-based Alignment</div>
-  <div class="tile-desc">DPO, IPO replace expensive RLHF training with direct preference optimization.</div>
-</div>
-
-<div class="card tile-card" data-evol="long-context-window">
-  <div class="tile-title"><span>📜</span> Long Context Windows</div>
-  <div class="tile-desc">Qwen2.5 (256K), LLaMA3.1 (128K), Gemini 1.5 Pro (1M) — context windows expanding rapidly.</div>
-</div>
-
-</div>
-
+<figure class="fig" id="evo-infographic"><svg viewBox="0 0 1180 430" role="img" aria-label="Model architecture evolution: variants branching from a standard transformer" style="width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px"><defs><marker id="ah4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4a5a7a"/></marker></defs><rect x="30" y="170" width="220" height="90" rx="12" fill="#0b63d6"/><text x="140" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#fff">Standard</text><text x="140" y="230" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#fff">Transformer</text><text x="140" y="250" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#dbeafe">N x [attention + FFN]</text><path d="M250,215 C 330,215 360,60 440,60" stroke="#8a6d00" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="0" tabindex="0" role="button" aria-label="Standard Transformer" style="cursor:pointer"><rect x="445" y="36" width="330" height="46" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="610" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">Standard Transformer</text></g><path d="M250,215 C 330,215 360,112 440,112" stroke="#0e7a41" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="1" tabindex="0" role="button" aria-label="Causal Decoder Only" style="cursor:pointer"><rect x="445" y="88" width="330" height="46" rx="9" fill="#fff" stroke="#0e7a41" stroke-width="1.6"/><text x="610" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">Causal Decoder Only</text></g><path d="M250,215 C 330,215 360,164 440,164" stroke="#8a6d00" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="2" tabindex="0" role="button" aria-label="Mixture of Experts" style="cursor:pointer"><rect x="445" y="140" width="330" height="46" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="610" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">Mixture of Experts</text></g><path d="M250,215 C 330,215 360,216 440,216" stroke="#0e7a41" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="3" tabindex="0" role="button" aria-label="State Space Models" style="cursor:pointer"><rect x="445" y="192" width="330" height="46" rx="9" fill="#fff" stroke="#0e7a41" stroke-width="1.6"/><text x="610" y="220" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">State Space Models</text></g><path d="M250,215 C 330,215 360,268 440,268" stroke="#8a6d00" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="4" tabindex="0" role="button" aria-label="Unified Multimodal" style="cursor:pointer"><rect x="445" y="244" width="330" height="46" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="610" y="272" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">Unified Multimodal</text></g><path d="M250,215 C 330,215 360,320 440,320" stroke="#0e7a41" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="5" tabindex="0" role="button" aria-label="Speculative Decoding" style="cursor:pointer"><rect x="445" y="296" width="330" height="46" rx="9" fill="#fff" stroke="#0e7a41" stroke-width="1.6"/><text x="610" y="324" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">Speculative Decoding</text></g><path d="M250,215 C 330,215 360,372 440,372" stroke="#8a6d00" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="6" tabindex="0" role="button" aria-label="RL-based Alignment" style="cursor:pointer"><rect x="445" y="348" width="330" height="46" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="610" y="376" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#17203a">RL-based Alignment</text></g><path d="M140,260 L140,392" stroke="#8a6d00" stroke-width="1.8" fill="none" marker-end="url(#ah4)"/><g class="evo-node" data-k="7" tabindex="0" role="button" aria-label="Long Context Windows" style="cursor:pointer"><rect x="30" y="398" width="300" height="26" rx="9" fill="#fff" stroke="#8a6d00" stroke-width="1.6"/><text x="180" y="416" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#17203a">Long Context Windows</text></g></svg><span>N/A — no variant selected; the panel below shows the overview.</span><figcaption><b>Figure: Model architecture evolution.</b> Each variant swaps one block of the standard transformer. Click or focus a variant for what changes and what it costs.</figcaption></figure><div class="takeaways" id="evo-detail" aria-live="polite"><strong>Model architecture evolution</strong><ul><li>Click any variant above (or tab to it and press Enter) for what block it swaps and the trade-off.</li><li>Variants compose: a model can be causal + MoE + long-context at once.</li><li>The standard transformer remains the baseline every variant is measured against.</li></ul></div>
 <!-- Current Limits & Proposed Research -->
 <h3><strong>Current Limits of LLMs and Proposed Research Directions</strong></h3>
 
@@ -533,6 +406,7 @@ if __name__ == "__main__":
 
 <div class="info-bar alert-ai-generated">⚠️ AI Generated — Some proposed research directions are extrapolated from current trends. The field evolves rapidly; verify with latest publications.</div>
 
+<div class="takeaways"><strong>Takeaways — Chapter 3: Directions</strong><ul><li>Inference economics (KV cache, quantization, disaggregation) now decides deployment cost as much as training does.</li><li>Retrieval, tool use, and longer context shift the bottleneck from parameters to memory movement.</li><li>Open-weight ecosystems compress the gap fastest where serving stacks commoditize.</li></ul></div>
 </section>
 
 <!-- ===== REFERENCES ===== -->
@@ -625,6 +499,7 @@ if __name__ == "__main__":
 
 </div>
 
+<div class="takeaways"><strong>Takeaways — References</strong><ul><li>Prefer primary sources (papers, official docs, model cards) over secondary summaries for any load-bearing claim.</li><li>Record access dates: model and benchmark facts decay quickly.</li><li>Where sources conflict, keep both readings visible rather than averaging them.</li></ul></div>
 </section>
 
 </div>
@@ -655,33 +530,6 @@ const timelineData = [
   { year: "2024–2025", label: "Mamba / RWKV (SSMs)", desc: "State space models offering O(n) sequence scaling" },
   { year: "2024–2025", label: "Speculative Decoding, DPO Alignment", desc: "Inference acceleration and preference optimization techniques" },
 ];
-
-// Build timeline DOM
-const timelineContainer = document.getElementById('llm-timeline');
-timelineData.forEach(item => {
-  const dot = document.createElement('div');
-  dot.className = 'timeline-dot';
-  dot.setAttribute('data-year', item.year);
-  
-  const content = document.createElement('div');
-  content.className = 'timeline-content';
-  content.innerHTML = `<strong>${item.label}</strong><br>${item.desc}`;
-  
-  dot.appendChild(content);
-  timelineContainer.appendChild(dot);
-});
-
-// Hover effect on timeline dots
-document.querySelectorAll('.timeline-dot').forEach(dot => {
-  dot.addEventListener('mouseenter', function() {
-    this.style.transform = 'scale(1.5)';
-    this.nextElementSibling.style.opacity = '0.7';
-  });
-  dot.addEventListener('mouseleave', function() {
-    this.style.transform = 'scale(1)';
-    this.nextElementSibling.style.opacity = '1';
-  });
-});
 
 // ============================================================
 // CHART 1: Parameter Count Growth Over Time
@@ -865,6 +713,58 @@ buildOutline(); setupSearch(); setupOutlineToggle();
     code.innerHTML = s;
   }
   document.querySelectorAll('pre code').forEach(function(c){ if(!c.querySelector('.tok-kw')) hi(c); });
+})();
+</script>
+<script>
+(function(){
+  var DETAIL={
+    embed:{t:"Input tokens → embedding + position",b:["A tokenizer maps text to integer ids; an embedding table turns each id into a vector.", "Position is injected (RoPE rotates pairs by angle ∝ position) so attention can tell order apart.", "Cost: embedding lookup is memory-bound; the table itself can be a large share of parameters."]},
+    norm1:{t:"RMSNorm (pre-norm)",b:["Rescales each vector to unit root-mean-square before the sublayer; no mean subtraction, no bias.", "Pre-norm placement keeps gradients stable in deep stacks (60+ layers).", "Cost: negligible FLOPs, but a memory-bandwidth pass over activations."]},
+    attention:{t:"Multi-head self-attention",b:["Each head projects Q, K, V; scores are QKᵀ/√d with a causal mask, softmaxed, then mixed over V.", "Heads run in parallel and are concatenated through an output projection.", "Cost: O(T²·d) compute and O(T²) attention memory in training; KV cache dominates decode memory. Variants: GQA shares KV heads; linear attention/SSM replace this block entirely."]},
+    residual1:{t:"Residual connection (attention)",b:["Output = x + Attention(Norm(x)): the sublayer learns a correction, not a replacement.", "The identity path lets gradients flow unchanged through depth.", "Cost: one elementwise add over the activation tensor."]},
+    ffn:{t:"Feed-forward / MoE block",b:["Per-token MLP (typically SwiGLU: gate × up, then down-projection) applied independently at every position.", "MoE variant: a router sends each token to top-k experts on other ranks (all-to-all dispatch/combine) — computed capacity grows, active FLOPs stay similar.", "Cost: MLP matmuls dominate block FLOPs; MoE trades dense compute for all-to-all traffic."]},
+    residual2:{t:"Residual connection (FFN) — repeat ×N",b:["Output = x + FFN(Norm(x)), completing one transformer layer.", "The identical block repeats N times; depth is the main scaling lever.", "Cost: another elementwise add; total cost is block cost × N."]},
+    head:{t:"Final norm → output head",b:["A final norm, then a projection to vocabulary logits (often weight-tied to the embedding).", "Softmax over logits gives next-token probabilities; sampling/greedy picks the emitted token.", "Cost: logits are [batch, seq, vocab] — the head matmul is a major inference cost at large vocab."]}
+  };
+  var panel=document.getElementById('arch-detail');
+  var blocks=document.querySelectorAll('#arch-infographic .ab');
+  function show(k){
+    var d=DETAIL[k]; if(!d||!panel) return;
+    panel.innerHTML='<strong>'+d.t+'</strong><ul>'+d.b.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+    blocks.forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-arch')===k); });
+  }
+  blocks.forEach(function(b){
+    var k=b.getAttribute('data-arch');
+    b.addEventListener('click', function(){ show(k); });
+    b.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(k); } });
+    b.addEventListener('mouseenter', function(){ show(k); });
+    b.addEventListener('focus', function(){ show(k); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var D=[["1980s", "Neural Networks", "Perceptrons, early MLPs; no sequence modeling"], ["2004", "Word2Vec / GloVe", "Statistical language models via neural embeddings"], ["2017", "Transformer", "Self-attention mechanism; foundation for all modern LLMs (GPT/BERT era begins)"], ["2018", "BERT / GPT-2", "Bidirectional and causal decoder architectures at scale"], ["2020", "GPT-3 (175B)", "Emergent abilities at scale; benchmark jumps"], ["2021", "BERT-Large era", "Continued scaling; first multimodal approaches begin"], ["2022", "GPT-4 era", "Instruction following and reasoning become the headline capability"], ["2023", "LLaMA / Mistral / Claude 3", "Open-weight wave; instruction-tuned models become standard"], ["2024", "Gemini 1.5 / DeepSeek V2-V3 / Qwen 2.5", "Multimodal models, long context, strong open MoE"], ["2024", "LLaMA 3 family", "Meta large family including MoE variants"], ["2024", "Mistral Large / Claude 3.5", "Efficient architectures; unified multimodal processing"], ["2024", "Hunyuan-Large", "Large open MoE from Tencent (sparse activation)"], ["2024-25", "Mamba / RWKV (SSMs)", "State-space models with linear-time sequence scaling"], ["2024-25", "Speculative decoding + DPO", "Inference acceleration and preference alignment techniques"]];
+  var panel=document.getElementById('tl-detail');
+  function show(i){ var d=D[i]; if(!d||!panel) return; panel.innerHTML='<strong>'+d[0]+' — '+d[1]+'</strong><ul><li>'+d[2]+'</li></ul>'; }
+  document.querySelectorAll('.tl-node').forEach(function(n){ var i=+n.getAttribute('data-i'); n.addEventListener('click',function(){show(i);}); n.addEventListener('mouseenter',function(){show(i);}); n.addEventListener('focus',function(){show(i);}); n.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(i);} }); });
+})();
+</script>
+<script>
+(function(){
+  var D=[["1980s", "Neural Networks", "Early perceptrons and MLPs: fixed-size inputs, no sequence memory. Everything later adds a way to carry context forward."], ["2017", "Transformer", "Vaswani et al.: self-attention replaces recurrence \u2014 every token attends to every other in parallel. The ancestral mechanism all modern LLMs inherit."], ["2018", "BERT", "Bidirectional encoder pretrained with masked-language modeling: reads both directions, excels at understanding tasks."], ["2020", "GPT-3 (175B)", "Causal decoder at scale: next-token prediction alone yields broad emergent capability with few-shot prompting."], ["2023", "LLaMA (7B)", "Open weights reset the field: small, well-trained open models beat larger closed ones on efficiency."], ["2023-24", "Mamba / SSM", "State-space recurrence with linear-time scaling: a selective-scan alternative to quadratic attention."], ["2023-24", "Multimodal (GPT-4o)", "One architecture over text, vision, and audio tokens \u2014 modality encoders feed a shared transformer trunk."], ["2024-25", "MoE scaling", "Sparse expert layers (e.g. Hunyuan-Large class): total capacity grows while per-token active compute stays bounded."]];
+  var panel=document.getElementById('anc-detail');
+  function show(i){ var d=D[i]; if(!d||!panel) return; panel.innerHTML='<strong>'+d[0]+' — '+d[1]+'</strong><ul><li>'+d[2]+'</li></ul>'; }
+  document.querySelectorAll('.anc-node').forEach(function(n){ var i=+n.getAttribute('data-k'); n.addEventListener('click',function(){show(i);}); n.addEventListener('mouseenter',function(){show(i);}); n.addEventListener('focus',function(){show(i);}); n.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(i);} }); });
+})();
+</script>
+<script>
+(function(){
+  var D=[["transformer-base", "Standard Transformer", "N identical blocks of multi-head attention + FFN + residuals. GPT, BERT, and T5 all start here; every variant below swaps one block."], ["causal-decoder", "Causal Decoder Only", "Mask the future: each position sees only earlier tokens. This is what makes autoregressive generation and KV-cached decoding work (GPT/LLaMA/Mistral lineage)."], ["moe-parallel", "Mixture of Experts", "Replace the dense FFN with top-k routed experts: per-token FLOPs stay flat while total parameters climb. Cost moves to all-to-all dispatch/combine."], ["ssm-linear", "State Space Models", "Replace attention with a selective state-space recurrence (Mamba/RWKV): O(n) time/memory in sequence length instead of attention's O(n\u00b2)."], ["multimodal-unified", "Unified Multimodal", "Modality encoders project image/audio into the token stream of one transformer (GPT-4o, Gemini, Claude class)."], ["speculative-decode", "Speculative Decoding", "A small draft model proposes several tokens; the large target verifies them in one parallel pass. Same output distribution, fewer sequential steps."], ["rlla", "RL-based Alignment", "DPO/IPO optimize preferences directly on policy/reference log-ratios, replacing multi-stage RLHF pipelines with a classification-style loss."], ["long-context-window", "Long Context Windows", "RoPE scaling, sparse/efficient attention, and KV management push windows from 4K to 128K\u20131M tokens; memory and latency, not parameters, become the limit."]];
+  var panel=document.getElementById('evo-detail');
+  function show(i){ var d=D[i]; if(!d||!panel) return; panel.innerHTML='<strong>'+d[1]+'</strong><ul><li>'+d[2]+'</li></ul>'; }
+  document.querySelectorAll('.evo-node').forEach(function(n){ var i=+n.getAttribute('data-k'); n.addEventListener('click',function(){show(i);}); n.addEventListener('mouseenter',function(){show(i);}); n.addEventListener('focus',function(){show(i);}); n.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(i);} }); });
 })();
 </script>
 </body>

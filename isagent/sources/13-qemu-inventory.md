@@ -4,6 +4,7 @@ Authoritative source: the QEMU source tree `target/` directory (gitlab.com/qemu-
 The `target/` directory lists every architecture QEMU can emulate. Verified listing (current
 upstream, cross-checked against the revng/qemu and reims-go/qemu forks of `target/`):
 
+<p class="figure-label">Code 14.1: QEMU system-target inventory</p>
 ```
 alpha  arm  avr  hexagon  hppa  i386  loongarch  m68k  microblaze  mips  or1k
 ppc  riscv  rx  s390x  sh4  sparc  tricore  xtensa
@@ -63,3 +64,11 @@ AMD XDNA/AIE. The sole NPU-family exception is **Qualcomm Hexagon** (QEMU TCG CP
 user-mode only; HVX+HLX but not HMX/User-DMA).
 
 This is an explicit, verified gap — recorded here so the absence is documented, not assumed.
+
+<div class="takeaways"><strong>Takeaways — QEMU system-target inventory</strong>
+<ul>
+<li>The inventory takes the QEMU source tree target directory as the authoritative list of emulated architectures, and notes which historically present targets have been removed or deprecated upstream.</li>
+<li>The system-versus-user-mode table distinguishes full qemu-system targets from user-mode-only targets, records the classification ambiguity for a few targets as-is rather than resolving it, and notes Hexagon has no system target.</li>
+<li>The TCG completeness table highlights notable emulation depth — x86 AVX-512 and AMX, AArch64 SVE and SME under TCG but not KVM, RISC-V, s390x vector enhancements, Hexagon HVX/HLX without HMX or User-DMA, and POWER machine types.</li>
+<li>There is no QEMU system target for any GPU ISA or for NPU families other than Hexagon, and the chapter records that absence as an explicit verified gap rather than an assumption.</li>
+</ul></div>

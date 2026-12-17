@@ -105,3 +105,10 @@ flowchart TD
   }catch(e){console.error('ch18 chart failed',e);}
 })();
 </script>
+<div class="takeaways"><strong>Takeaways — Ch 18</strong>
+<ul>
+<li>The word swarm hides a naming trap: buyers should pick a topology and handoff contract rather than a framework brand.</li>
+<li>Supervisor, pipeline, hierarchical, peer handoff, fan-out and fan-in, and shared-topic shapes impose different memory, network, and scheduling signatures.</li>
+<li>Agent state and the KV cache are the real unit of swarm capacity, since forking long-context state creates transfers that belong on the interconnect.</li>
+<li>Scaling is limited by how decomposable the task is and by merge cost, so teams should measure real speedup before committing rack capacity.</li>
+</ul></div>

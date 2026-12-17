@@ -55,7 +55,7 @@ memories at all. Three ideas carry most of the practicality:
 - **Occupancy:** having more warps resident per SM than you strictly need hides memory
   latency — while one warp waits for data, another computes. More dancers on stage cover
   the pauses.
-- **Bandwidth:** GPUs pair with very wide, fast memory (HBM) precisely because the crowd
+- **Bandwidth:** GPUs pair with very wide, fast memory ([HBM](../aihw/index.html)) precisely because the crowd
   eats data at a ferocious rate; Chapter 6 turns this into the "memory-bound vs
   compute-bound" distinction.
 
@@ -78,3 +78,12 @@ frame. Same crowd, different traffic plan.
 real kernel families; [`hwaccel`](../hwaccel/README.md) catalogues how real libraries
 exploit GPUs across vendors; [`isagent`](../isagent/README.md) Ch. 7–8 details NVIDIA
 PTX/SASS and AMD GPU execution models.
+
+<div class="takeaways"><strong>Takeaways — Ch 2</strong>
+<ul>
+<li>A GPU runs many simple threads in lockstep warps, applying the same instruction to different data.</li>
+<li>When threads in a warp diverge into different branches, execution must serialize, reducing efficiency.</li>
+<li>Coalesced memory access, occupancy, and wide memory bandwidth are central to practical GPU performance.</li>
+<li>Independent repetitions suit GPUs; long dependent, branchy chains suit CPUs, which still launch and feed GPU work.</li>
+<li>Mobile tile-based rendering shades whole screen tiles on-chip to save traffic, unlike traditional immediate-mode desktop rendering.</li>
+</ul></div>

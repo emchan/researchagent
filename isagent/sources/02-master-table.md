@@ -75,3 +75,11 @@ synchronization, **Ctrl** control flow / predication, **State** special state / 
 
 > "partial" = component class exists but this build did not verify its instruction-level detail
 > (proprietary / no public catalog / not checked). Never read "partial" as "absent".
+
+<div class="takeaways"><strong>Takeaways — Master ISA component table</strong>
+<ul>
+<li>The master table is organised by component class — scalar integer and floating point, vector, matrix, data movement, memory, synchronization, control, and state — across CPU, GPU, and ASIC/NPU family tables, with version sub-labels inside cells.</li>
+<li>Catalog counts are taken at the granularity of the instructionsets.com catalogs where available, and the chapter warns that those granularities differ from vendor counts, so counts from different catalogs are not directly comparable.</li>
+<li>A not-checked cell is a documented gap in this build, not evidence that a component class is absent; the per-family chapters carry the detail and source pointers for each cell.</li>
+<li>The presence summary shows most CPU and GPU families covering every component class, RISC-V matrix still at task-group stage, s390x without a dedicated matrix ISA, and ASIC/NPU families marked partial where the class exists but its instruction-level detail was not verified.</li>
+</ul></div>

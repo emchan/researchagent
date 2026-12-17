@@ -84,3 +84,11 @@ at the per-family cheat sheets in this atlas.
 | `LoadStationary` / `MultiplyMoving` (Neuron TensorE) | Proprietary encoding — no public bit-level docs `[proprietary]` | [Trainium note](../tensorverify/notes/trainium-arch.html) | Ch. 10 |
 | `MXU` systolic array ops (TPU) | Proprietary — systolic dataflow as documented in Ch. 10 `[not-checked]` | — (proprietary; see Ch. 10) | Ch. 10 |
 | `HMX` (Hexagon matrix extension) | Not implemented in QEMU (Ch. 10) — no public bit-level docs `[not-checked]` | — (see Ch. 10) | Ch. 10 |
+
+<div class="takeaways"><strong>Takeaways — Instruction cheat-sheet index</strong>
+<ul>
+<li>The index lists one row per instruction or instruction group across the x86, Arm, RISC-V, POWER/s390x, NVIDIA PTX, AMD GPU, Intel/Apple/mobile, and ASIC/NPU chapters, linking each row to its detailed documentation and cheat-sheet chapter.</li>
+<li>Encoding and bit-field detail is shown only where the chapter sources actually document it; otherwise the detailed docs own that detail and no encodings are invented here.</li>
+<li>Where encodings are genuinely undocumented the rows say so explicitly — for example the unratified RISC-V matrix task groups, the future APX encoding marked not-checked, and the proprietary or not-QEMU-implemented NPU matrix operations.</li>
+<li>Rows that do carry documented fields point at the chapter diff tables that define them, such as AMD CDNA3-versus-CDNA5 shape and datatype fields, tensor-descriptor forms, and memory-monitor width forms.</li>
+</ul></div>

@@ -149,3 +149,12 @@ Sources: <https://docs.mesa3d.org/drivers/freedreno.html> (CP/PFP/ME/SQE/LPAC ro
 pipelining, draw states); Mesa `afuc` firmware documentation (two-controller design,
 firmware ISA, queues). Official scheduling policy remains undocumented; recorded as a gap
 with the open-source driver documentation as the closest primary-quality source.
+
+<div class="takeaways"><strong>Takeaways — Intel GPU, Apple and mobile GPUs</strong>
+<ul>
+<li>Intel Xe is covered through the vISA catalog, whose category table includes DPAS dot-product accumulate as the Xe matrix path, with detailed semantics delegated to the linked Intel vISA note.</li>
+<li>Apple Metal is recorded as a proprietary ISA behind the Metal Shading Language, with simdgroup_matrix as the not-checked warp-level matrix counterpart and the Apple Neural Engine likewise proprietary.</li>
+<li>Adreno, Mali, PowerVR, and MUSA are tabulated purely as documented gaps — proprietary or not-checked, with no invented instruction detail and no QEMU target for any of them.</li>
+<li>The cross-ISA GPU table aligns Intel DPAS, NVIDIA MMA/wgmma, AMD MFMA/WMMA, Arm SME, and Apple simdgroup_matrix by precision and by execution level, from warp and warpgroup to streaming SME and simdgroup.</li>
+<li>The scheduling sections contrast the vendors: Intel splits scheduling between command streamers and GuC firmware with no single branded spec, Apple documents only the API level with the hardware scheduler undocumented, and Qualcomm Adreno scheduling is documented de facto by the open-source Mesa command-processor firmware.</li>
+</ul></div>

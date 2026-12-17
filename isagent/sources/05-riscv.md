@@ -85,3 +85,11 @@ Recorded as a gap; see [`tensorverify/notes/riscv-formal.html`](../tensorverify/
 | vector add | VADD.VV | SVE ADD (predicated) | VPADDB?/VADDPS? | vaddvsh? `[not-checked]` |
 | mask / predication | v0-v7 mask regs (V 1.0) | SVE P0-P15 | k0-k7 opmask | VSX? |
 | vector length | vtype/vl CSRs (VLA) | VL (SVE) | fixed (512-bit) | fixed (VSX) |
+
+<div class="takeaways"><strong>Takeaways — RISC-V</strong>
+<ul>
+<li>The extension timeline lists ratified extensions with catalog form counts, including the ratified vector extension and the Zba/Zbb/Zbc/Zbs integer extensions.</li>
+<li>The verified vector-family table groups V instructions by arithmetic, reduction, permute, and mask operations, plus the Zvk crypto vector instructions.</li>
+<li>Matrix support is not ratified: the chapter tracks the integrated, vector, and attached matrix task groups at their respective development stages, and records their mnemonics and encodings as not-checked because there is no stable ISA yet.</li>
+<li>The cross-ISA table contrasts RISC-V vector-length agnosticism via vtype/vl and its mask registers with SVE predication, fixed-width AVX-512, and fixed-width POWER vector forms.</li>
+</ul></div>
