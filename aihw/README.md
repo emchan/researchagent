@@ -4629,3 +4629,18 @@ date; source revision dates should come from documents, not invented.
 - [ ] Keep every claim tagged `reported`, `estimate`, `unverified`; keep unchecked vendor
       claims honest; include errata / issue table; list gaps; list exact document revision
       and source URL for key facts.
+
+## Steering — user directives (append-only)
+
+- 2026-12-14 (user): Classify **all Hot Chips talks from the last 30 years (~1996–2026)** into the
+  report's taxonomy categories; add new categories where the existing ones do not fit. Coverage
+  must be verifiable (per-year/per-talk census, gaps marked honestly).
+- 2026-12-14 (user): Add **arXiv 2210.04055** — Reuther et al., "AI and ML Accelerator Survey and
+  Trends" (IEEE HPEC 2022) — as a source; integrate its taxonomy/numbers where relevant.
+- 2026-12-14 (user): Master memory-technology comparison: add an **infographic showing how each
+  memory technology works** (in addition to the table) — per-technology working-principle figures
+  (DRAM cells/banks, HBM stack/TSV, GDDR, SRAM cell arrays, HMM/3D-stacked, CXL-attached, NVM/PIM).
+- 2026-12-14 (user): All **web source links must be clickable** — every web source URL in shipped
+  pages must be a real anchor (verified with a probe, not just source inspection).
+- 2026-12-14 (user): Page theme should be **consistent with the root page** palette (Light/Dark/Auto
+  values aligned; per-page accent may differ only where the palette family requires it).
