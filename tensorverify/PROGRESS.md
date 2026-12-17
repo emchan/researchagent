@@ -698,15 +698,23 @@ grep + axiom checks recorded here.
   sorry/admit; axioms only `propext`/`Classical.choice`/`Quot.sound` (fairness
   theorems have no axioms).
 
+- Vulkan simulation + stronger fairness (commit `f17b531`, TensorLean): added
+  `MCMem.CoherentAt/Coherent`, `init_coherent`, `readVal_cacheReadFill_of_invalid`,
+  `readVal_eq_main_of_coherent`, `flush_clean`, `simulation_read_eq_main`,
+  `simulation_release_acquire` (multi-copy observations equal single-function `Mem`
+  under coherence/publish-acquire), and `ScheduleProp/SafetyProp/LivenessProp`,
+  `fairness_gives_liveness`, `strongFairness_iff`. Verified: full build 4028 jobs,
+  exit 0; no sorry/admit; axioms only `propext`/`Quot.sound` or none.
+
 - **Gap 1 status (Vulkan model):** verified log-axiomatic bundle + scope/RMW/avvis/LocOrd
   + value-origin/thin-air-free discipline + operational VisState + cache-state model
   (`CWConfig`/`cwstep`) + multi-copy cache-coherence model (`MCMem`/`MCWConfig`/`mcwstep`)
-  with projection/visibility/coherence theorems + barrier/multi-round and infinite-schedule
-  fairness/liveness. Header updated to remove the former "remaining items" list; scope/limits
-  now stated as: concrete `step`/`wstep`/`vstep` keep single-function `Mem` for
-  compatibility while MC/CW layers provide operational multi-cache abstractions,
-  fairness is not a complete mechanized scheduler framework for every infinite program
-  behavior, and this is not a bit-for-bit Vulkan spec-text mechanisation.
+  with projection/visibility/coherence/simulation theorems + barrier/multi-round and
+  infinite-schedule fairness/liveness (strong-fairness equivalence). Scope/limits
+  (explicit): concrete `step`/`wstep`/`vstep` keep single-function `Mem` for
+  compatibility (MC/CW layers provide operational multi-cache abstractions + simulation);
+  not a bit-for-bit Vulkan spec-text mechanisation (blocked without a machine-readable
+  spec artifact / explicit scope decision).
 
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
