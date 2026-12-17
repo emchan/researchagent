@@ -259,4 +259,14 @@ nesting, dominance, back-edge shape — remains unmodeled). -/
 def Module.cfResolved (m : Module) : Prop :=
   Module.targetsResolved m ∧ Module.mergesResolved m
 
+/-- Bounded forward-merge discipline: every merge declaration's target
+is a strictly later instruction position, so a merge block never names
+its own instruction or an earlier one (the back-edge shape of the full
+discipline remains unmodeled). -/
+def Module.mergesForward (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ => p.val < t
+    | .selectionMerge t _ => p.val < t
+    | _ => True
+
 end PtxSem.Spirv

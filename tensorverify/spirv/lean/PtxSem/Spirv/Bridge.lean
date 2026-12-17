@@ -76,6 +76,32 @@ theorem not_targetsResolved_branch_out_of_range :
   have h0 := h 0
   simp at h0
 
+/-- A six-instruction construct exercising the double-witness case: a
+conditional branch whose two targets both resolve to labels (with an
+intervening merge declaration). -/
+theorem targetsResolved_branchConditional :
+    Module.targetsResolved
+      #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
+        .label 3, .label 4, .label 5] := by
+  intro p
+  fin_cases p <;> simp
+
+/-- The same construct's merge declaration names a strictly later
+instruction, so it satisfies the bounded forward-merge discipline. -/
+theorem mergesForward_selectionMerge :
+    Module.mergesForward
+      #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
+        .label 3, .label 4, .label 5] := by
+  intro p
+  fin_cases p <;> simp
+
+/-- A merge that names its own instruction position is not forward. -/
+theorem not_mergesForward_merge_in_place :
+    ¬ Module.mergesForward #[.label 0, .selectionMerge 1 0] := by
+  intro h
+  have h1 := h 1
+  simp at h1
+
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
 and the arithmetic uses PTX `ibin` operations (the product is the low half). -/
