@@ -87,6 +87,14 @@ inductive SpvTy
   | int (width : Nat) (signed : Bool)
   | float (width : Nat)
   | pointer (sc : StorageClass) (pointee : Id)
+  /-- A vector of `n` elements of the component type `comp` (the
+  component type id is stored unresolved, like `pointer`'s pointee). -/
+  | vector (comp : Id) (n : Nat)
+  /-- An array of `len` elements of the element type `elem` (the
+  length is the resolved natural, like the subset's branch targets). -/
+  | array (elem : Id) (len : Nat)
+  /-- A matrix of `n` columns of the column type `col`. -/
+  | matrix (col : Id) (n : Nat)
   deriving Repr, DecidableEq
 
 /-- Integer binary operations of the subset (`OpIAdd` and friends). -/
@@ -149,6 +157,15 @@ inductive Op where
   | typeInt (id : Id) (width : Nat) (signed : Bool)
   | typeFloat (id : Id) (width : Nat)
   | typePointer (id : Id) (sc : StorageClass) (pointee : Id)
+  /-- `OpTypeVector`: declares a vector type of `n` (positive) elements
+  of the component type. -/
+  | typeVector (ty comp : Id) (n : Nat)
+  /-- `OpTypeArray`: declares an array type of `len` (positive) elements
+  of the element type. -/
+  | typeArray (ty elem : Id) (len : Nat)
+  /-- `OpTypeMatrix`: declares a matrix type of `n` (positive) columns of
+  the column type. -/
+  | typeMatrix (ty col : Id) (n : Nat)
   | constantInt (ty id : Id) (value : Int)
   | constantFloat (ty id : Id) (bits : Int)
   | variable (ty id : Id) (sc : StorageClass)

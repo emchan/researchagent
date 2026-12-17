@@ -1246,6 +1246,9 @@ theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Co
       | void => simp [exec, hcv, hc, SymVal.concrete] at hexec
       | bool => simp [exec, hcv, hc, SymVal.concrete] at hexec
       | pointer sc p => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | vector comp n => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | array elem len => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | matrix col n => simp [exec, hcv, hc, SymVal.concrete] at hexec
   | float w e =>
     cases hc : c.types ty with
     | none => simp [exec, hcv, hc, SymVal.concrete] at hexec
@@ -1263,6 +1266,9 @@ theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Co
       | void => simp [exec, hcv, hc, SymVal.concrete] at hexec
       | bool => simp [exec, hcv, hc, SymVal.concrete] at hexec
       | pointer sc p => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | vector comp n => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | array elem len => simp [exec, hcv, hc, SymVal.concrete] at hexec
+      | matrix col n => simp [exec, hcv, hc, SymVal.concrete] at hexec
   | ptr sc a0 => simp [exec, hcv, SymVal.concrete] at hexec
 
 /-- Symbolic `OpLogicalNot`: the negation of the 0/1 boolean

@@ -292,6 +292,15 @@ def exec (i : Op) (c : Config) : Outcome :=
   | .typeInt r w s => .next (c.setTy r (.int w s))
   | .typeFloat r w => .next (c.setTy r (.float w))
   | .typePointer r sc p => .next (c.setTy r (.pointer sc p))
+  | .typeVector ty comp n =>
+    if n = 0 then .wrong "OpTypeVector: the element count must be positive"
+    else .next (c.setTy ty (.vector comp n))
+  | .typeArray ty elem len =>
+    if len = 0 then .wrong "OpTypeArray: the element count must be positive"
+    else .next (c.setTy ty (.array elem len))
+  | .typeMatrix ty col n =>
+    if n = 0 then .wrong "OpTypeMatrix: the column count must be positive"
+    else .next (c.setTy ty (.matrix col n))
   | .constantInt ty r v =>
     match c.types ty with
     | some (.int w _) => .next (c.setVal r (.int (v % 2 ^ w) w))
