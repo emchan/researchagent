@@ -1376,3 +1376,29 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 9 checked
 declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: bounded merge validation (TensorLean 35ee37b)
+
+- **Syntax**: `Module.mergesResolved` (every `OpLoopMerge`/
+  `OpSelectionMerge` target is a label position) and
+  `Module.cfResolved` (branch **and** merge targets resolve — the
+  bounded control-flow well-formedness check; the full
+  structured-control-flow discipline remains unmodeled).
+- **Instances (Bridge)**: `cfResolved_label_branch_merge` proves both
+  predicates for a three-instruction construct (label, branch to it,
+  merge to it) via `fin_cases`+`simp`; the negative instance
+  `not_targetsResolved_branch_out_of_range` shows a branch past the
+  end resolves to nothing.
+- Honest limitation recorded: the predicates cover every instruction
+  shape (including the double-witness `branchConditional` case), but a
+  positive instance exercising that case hits a `simp` limitation on
+  Fin-indexed array gets (`#[..][(fun i => i) ⟨k, ⋯⟩]` does not
+  reduce) — investigated via standalone probes (only `rfl`/`decide`
+  reduce that index form).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 4 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
