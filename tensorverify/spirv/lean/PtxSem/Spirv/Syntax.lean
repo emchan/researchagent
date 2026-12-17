@@ -32,6 +32,7 @@ inductive StorageClass
   | input
   | output
   | crossWorkgroup
+  | image
   deriving Repr, DecidableEq
 
 /-- Execution and memory scopes (SPIR-V `Scope`), as Vulkan uses them. -/
@@ -67,6 +68,7 @@ def uniformMemory : MemorySemantics := 0x40
 def subgroupMemory : MemorySemantics := 0x80
 def workgroupMemory : MemorySemantics := 0x100
 def crossWorkgroupMemory : MemorySemantics := 0x200
+def imageMemory : MemorySemantics := 0x800
 def makeAvailable : MemorySemantics := 0x2000
 def makeVisible : MemorySemantics := 0x4000
 def volatile : MemorySemantics := 0x8000

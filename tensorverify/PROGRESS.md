@@ -750,6 +750,26 @@ grep + axiom checks recorded here.
   no sorry/admit; axioms only `propext`/`Classical.choice`/`Quot.sound` (the two
   fairness theorems have no axioms).
 
+- **Image/texel clause group (TensorLean commit `03ba01a`):** mechanized the
+  Vulkan 1.3 memory-model image/texel clauses against the spec text
+  (memory-model-memory-location, memory-model-reference, memory-model-
+  per-instruction-avvis image part, memory-model-private-vs-non-private
+  NonPrivateTexel, memory-model-memory-semantics ImageMemory):
+  `Syntax.lean` gains `StorageClass.image` and `MemorySemantics.imageMemory
+  := 0x800`; `Vulkan.lean` `Scope.compatibleWith` gains an image case
+  (images accessible at any scope in the subset); `VulkanSpec.lean` gains
+  `IsImageAccess` (image accesses are memory locations — "buffers and images
+  explicitly mapped to memory locations"), `imageAccess_nonPrivate`,
+  `TreatedNonPrivate` (NonPrivateTexel bit / atomics / non-private storage
+  classes force non-private treatment), `ImageMemoryApplies` (ImageMemory
+  storage-class semantic), `TexelMakeAvailable`/`TexelMakeVisible`
+  (per-instruction av/vis for image writes/reads: agent + reference +
+  locations in scope, program-ordered; image-descriptor reference recorded
+  as an API obligation field), and `TexelAvVisClause` (write made available,
+  read made visible, same texel, hb-ordered). Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  for the new theorems only `propext` (several axiom-free).
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 

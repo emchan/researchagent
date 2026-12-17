@@ -1140,6 +1140,7 @@ def Scope.compatibleWith : Scope → StorageClass → Prop
   | _, .function => True
   | _, .private_ => True
   | _, .crossWorkgroup => True
+  | _, .image => True
   | s, .workgroup => s.canOrderWorkgroup
 
 theorem Scope.compatibleWith_of_wide {s : Scope} {sc : StorageClass}

@@ -649,6 +649,164 @@ theorem VisFromDomain.acquire_semantics {n : Nat} {e : Ev n} (v : VisFromDomain 
     ∃ sc a0 scope sem, e.kind = .atomic sc a0 scope sem ∧ SpecAcquire sem := by
   exact makeVisible_isAcquire v.visible
 
+/-! ## Memory Model / Image and texel accesses (memory-model-memory-location,
+memory-model-reference, memory-model-per-instruction-avvis (image part),
+memory-model-private-vs-non-private (NonPrivateTexel), memory-model-memory-semantics
+(ImageMemory))
+"Buffers and images are explicitly mapped to memory locations allocated in
+VkDeviceMemory objects", so an image read/write is an ordinary memory operation
+at a location in the Image storage class. The reference for an Image variable is
+the descriptor it is bound to (memory-model-reference) — API-level, recorded as
+an obligation field. Image writes/reads perform per-instruction availability/
+visibility via MakeTexelAvailable/MakeTexelVisible with the same source/destination
+scope shape as the pointer case (agent + reference + the locations written/read),
+program-ordered against the surrounding operations. Memory operations with
+NonPrivateTexel (or NonPrivatePointer/NonPrivateElementARM) are treated as
+non-private, as are atomics. The ImageMemory storage-class semantic applies to
+accesses in the Image storage class. The subset's instruction syntax has no image
+instructions, so these are clause shapes over events whose location is in the
+Image storage class, with instruction decorations as explicit parameters;
+instruction-level image operations belong to the ISA push (§7 gap 4). -/
+
+/-- An image (texel) access: a memory operation whose location is in the Image
+storage class (images are explicitly mapped to memory locations). -/
+def IsImageAccess {n : Nat} (e : Ev n) : Prop :=
+  ∃ a : Nat, e.kind.loc = some (StorageClass.image, a)
+
+/-- Image accesses target memory locations (memory-model-memory-location:
+"Buffers and images are explicitly mapped to memory locations allocated in
+VkDeviceMemory objects"). -/
+theorem imageAccess_mapped_to_location {n : Nat} {e : Ev n}
+    (h : IsImageAccess e) : ∃ sc a, e.kind.loc = some (sc, a) := by
+  obtain ⟨a, hl⟩ := h
+  exact ⟨StorageClass.image, a, hl⟩
+
+/-- Image accesses are non-private: the Image storage class is not private (the
+model's private storage classes are Function and Private). -/
+theorem imageAccess_nonPrivate {n : Nat} {e : Ev n}
+    (h : IsImageAccess e) : NonPrivateAccess e := by
+  obtain ⟨a, hl⟩ := h
+  simp [NonPrivateAccess, StorageClass.isNonPrivateSC, StorageClass.isPrivateSC, hl]
+
+/-- A memory operation treated as non-private by the memory model
+(memory-model-private-vs-non-private): atomics are always non-private, memory
+operations with the NonPrivatePointer/NonPrivateTexel/NonPrivateElementARM bits
+are treated as non-private, and accesses in a non-private storage class are
+non-private. The subset's instruction syntax has no image/tensor instructions,
+so the decoration bit is an explicit parameter of the clause. -/
+def TreatedNonPrivate {n : Nat} (e : Ev n) (nonPrivateBit : Bool) : Prop :=
+  nonPrivateBit = true ∨ SpecAtomic e ∨ NonPrivateAccess e
+
+/-- The NonPrivateTexel (NonPrivatePointer/NonPrivateElementARM) bit forces
+non-private treatment, regardless of storage class. -/
+theorem nonPrivateTexel_treated {n : Nat} (e : Ev n) :
+    TreatedNonPrivate e true :=
+  Or.inl rfl
+
+/-- Atomic operations are always treated as non-private. -/
+theorem atomic_treatedNonPrivate {n : Nat} {e : Ev n}
+    (h : SpecAtomic e) : TreatedNonPrivate e false :=
+  Or.inr (Or.inl h)
+
+/-- Image accesses are treated as non-private even without the bit: the Image
+storage class is non-private. -/
+theorem image_treatedNonPrivate {n : Nat} {e : Ev n}
+    (h : IsImageAccess e) : TreatedNonPrivate e false :=
+  Or.inr (Or.inr (imageAccess_nonPrivate h))
+
+/-- The ImageMemory storage-class semantic applies to accesses to memory in the
+Image storage class (memory-model-memory-semantics: "The ImageMemory storage
+class semantic applies to accesses to memory in the Image storage class"): when
+a barrier or atomic carries ImageMemory in its semantics, it constrains image
+accesses. -/
+def ImageMemoryApplies {n : Nat} (sem : MemorySemantics) (e : Ev n) : Prop :=
+  MemorySemantics.has sem MemorySemantics.imageMemory = true ∧ IsImageAccess e
+
+theorem imageMemoryApplies_of {n : Nat} {sem : MemorySemantics} {e : Ev n} {a : Nat}
+    (hsem : MemorySemantics.has sem MemorySemantics.imageMemory = true)
+    (hloc : e.kind.loc = some (StorageClass.image, a)) :
+    ImageMemoryApplies sem e :=
+  ⟨hsem, ⟨a, hloc⟩⟩
+
+/-- MakeTexelAvailable on an image write (memory-model-per-instruction-avvis,
+image part): the implicit availability operation's source scope includes the
+agent and reference used to perform the write and the memory locations written
+by the instruction, and it is program-ordered between the write and all
+operations program-ordered after it. The agent and locations are witnessed by
+the event; the reference (image descriptor) is API-level and recorded as the
+`refInSourceScope` obligation. The implicit operation is not a log event, so
+only the write's side of the ordering is recorded. -/
+structure TexelMakeAvailable {n : Nat} (log : List (Ev n)) (e : Ev n) where
+  write : e.kind.isWrite = true
+  image : IsImageAccess e
+  /-- obligation: the reference (image descriptor) is in the source scope
+  (API-level descriptor, not modeled) -/
+  refInSourceScope : Prop
+  /-- the write is program-ordered before all operations program-ordered
+  after it (the implicit availability operation sits between) -/
+  later : ∀ e2 : Ev n, ProgramOrder log e e2 → Ev.before log e e2
+
+def texelMakeAvailable_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hw : e.kind.isWrite = true) (himg : IsImageAccess e) (href : Prop) :
+    TexelMakeAvailable log e :=
+  ⟨hw, himg, href, fun _ hp => hp.2⟩
+
+/-- The modeled part of the source scope of the implicit availability
+operation: the memory locations written (the image's location; the agent is
+`e.inv` and the reference is the `refInSourceScope` obligation). -/
+theorem TexelMakeAvailable.source_locations {n : Nat} {log : List (Ev n)}
+    {e : Ev n} (h : TexelMakeAvailable log e) :
+    ∃ sc a, e.kind.loc = some (sc, a) :=
+  imageAccess_mapped_to_location h.image
+
+/-- MakeTexelVisible on an image read (memory-model-per-instruction-avvis,
+image part): the implicit visibility operation's destination scope includes the
+agent and reference used to perform the read and the memory locations read by
+the instruction, and it is program-ordered between the read and all operations
+program-ordered before it. -/
+structure TexelMakeVisible {n : Nat} (log : List (Ev n)) (e : Ev n) where
+  read : e.kind.isRead = true
+  image : IsImageAccess e
+  /-- obligation: the reference (image descriptor) is in the destination scope
+  (API-level descriptor, not modeled) -/
+  refInDestScope : Prop
+  /-- the read is program-ordered after all operations program-ordered
+  before it (the implicit visibility operation sits between) -/
+  earlier : ∀ e2 : Ev n, ProgramOrder log e2 e → Ev.before log e2 e
+
+def texelMakeVisible_of {n : Nat} {log : List (Ev n)} {e : Ev n}
+    (hr : e.kind.isRead = true) (himg : IsImageAccess e) (href : Prop) :
+    TexelMakeVisible log e :=
+  ⟨hr, himg, href, fun _ hp => hp.2⟩
+
+/-- The modeled part of the destination scope of the implicit visibility
+operation: the memory locations read (the image's location). -/
+theorem TexelMakeVisible.dest_locations {n : Nat} {log : List (Ev n)}
+    {e : Ev n} (h : TexelMakeVisible log e) :
+    ∃ sc a, e.kind.loc = some (sc, a) :=
+  imageAccess_mapped_to_location h.image
+
+/-- An image write made available and an image read made visible at the same
+texel, ordered by happens-before: the read sees the write (the texel-level
+content of MakeTexelAvailable/MakeTexelVisible, cf. `ShaderIOClause`). -/
+structure TexelAvVisClause {n : Nat} (log : List (Ev n)) where
+  write : Ev n
+  read : Ev n
+  writeAvail : TexelMakeAvailable log write
+  readVis : TexelMakeVisible log read
+  sameLoc : SameLoc write read
+  ordered : hb log write read
+
+def texelAvVisClause_of {n : Nat} {log : List (Ev n)} {w r : Ev n}
+    (hw : TexelMakeAvailable log w) (hr : TexelMakeVisible log r)
+    (hloc : SameLoc w r) (hhb : hb log w r) : TexelAvVisClause log :=
+  ⟨w, r, hw, hr, hloc, hhb⟩
+
+theorem TexelAvVisClause.visible_by_hb {n : Nat} {log : List (Ev n)}
+    (c : TexelAvVisClause (n := n) (log := log)) :
+    hb log c.write c.read :=
+  c.ordered
+
 /-! ## Memory Model / Shader I/O (memory-model-shader-io)
 Shader output->input interface: an output write is made visible to a subsequent
 input read when ordered by happens-before (or system sync). Modeled as a theorem
