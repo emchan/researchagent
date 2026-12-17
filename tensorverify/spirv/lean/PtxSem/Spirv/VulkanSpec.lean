@@ -397,6 +397,38 @@ theorem SystemSyncEdge.memoryDependency_implies_avail {α : Type} {src dst : α}
 theorem SystemSyncEdge.memoryDependency_implies_vis {α : Type} {src dst : α}
     (e : SystemSyncEdge src dst) (h : e.memoryDependency) : e.vis := h.2.2
 
+/-- Named Vulkan API system-synchronizes-with sources (memory model appendix). -/
+inductive VulkanAPISync where
+  | queueSubmit | queueSubmit2 | queueBindSparse
+  | semaphoreSignal | semaphoreWait
+  | fenceSignal | fenceWait
+  | eventSet | eventWait | eventReset
+  | queueWaitIdle | deviceWaitIdle
+  | flushMappedMemoryRanges | invalidateMappedMemoryRanges
+  | commandBufferRecordEnd | pipelineBarrier
+  deriving Repr, DecidableEq
+
+def VulkanAPISync.hasExecutionDependency : VulkanAPISync → Bool
+  | .queueSubmit | .queueSubmit2 | .queueBindSparse
+  | .semaphoreSignal | .semaphoreWait
+  | .fenceSignal | .fenceWait
+  | .eventSet | .eventWait | .eventReset
+  | .queueWaitIdle | .deviceWaitIdle
+  | .commandBufferRecordEnd | .pipelineBarrier => true
+  | .flushMappedMemoryRanges | .invalidateMappedMemoryRanges => false
+
+def VulkanAPISync.hasMemoryDomainEffect : VulkanAPISync → Bool
+  | .queueSubmit | .queueSubmit2 | .queueBindSparse
+  | .flushMappedMemoryRanges | .invalidateMappedMemoryRanges
+  | .pipelineBarrier => true
+  | _ => false
+
+theorem VulkanAPISync.domainEffect_implies_known (s : VulkanAPISync)
+    (h : s.hasMemoryDomainEffect = true) :
+    s = .queueSubmit ∨ s = .queueSubmit2 ∨ s = .queueBindSparse ∨
+    s = .flushMappedMemoryRanges ∨ s = .invalidateMappedMemoryRanges ∨ s = .pipelineBarrier := by
+  cases s <;> simp [hasMemoryDomainEffect] at h <;> simp
+
 /-! ## Memory Model / Vulkan API domain operations (memory-model-vulkan-availability-visibility)
 vkQueueSubmit/flush/invalidate/domain ops: explicit domain operation records. -/
 inductive MemDomain where
