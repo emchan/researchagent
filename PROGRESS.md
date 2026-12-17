@@ -3204,3 +3204,9 @@ Directive:
 - Encoded the directive permanently into isagent/README.md on user request (Procedure step 8 + Other notes dated entry).
 - Uncommitted as required (no push/merge/commit without explicit instruction).
 - Status: COMPLETE
+
+## 2026-12-14 — user notes + doubleagent directive (host)
+
+- User notes (queued for future waves): https://github.com/gvisor/gvisor (container sandboxing — candidate for agentic-ecosystem sandbox isolation + disruptive "AI safety sandbox escape" topics); https://github.com/firecracker-microvm/firecracker (microVM sandboxing — same candidates).
+- Doubleagent directive added (REPORTING.md, README.md, researchagent-podman.sh prompts): scan every shipped page for unescaped generator temp code (placeholder tokens, %s/%d format remnants, {{ }}/{% %} template syntax outside legitimate CSS/JS, __TOKEN__/TODO/FIXME/PLACEHOLDER markers, unconverted evidence-tag markers).
+- isagent spir-v temp-code scan: generated isagent/index.html + dated copies have 0 NUL bytes, no %s/%d/{{ placeholder leaks; literal [not-checked]/[secondary]/[verified] evidence-tag text remains only as accepted honest-gap markers.

@@ -127,8 +127,11 @@ a topic is already covered.
 - **Doubleagent adversarial pass:** before any updater/review run declares COMPLETE, spawn the
   `doubleagent` subagent — an adversarial reviewer whose job is to question everything: re-verify
   factual claims against primary sources (not the repo's own summaries), hunt outdated
-  versions/dates/links/tooling, challenge duplication and ownership drift, and check the result
-  is in tidy, camera-ready order (structure, flow, links, formatting at narrow/wide viewports).
+  versions/dates/links/tooling, challenge duplication and ownership drift, scan every shipped
+  page for unescaped generator temp code (placeholder tokens, %s/%d format remnants, template
+  syntax leaking outside legitimate CSS/JS, __TOKEN__/TODO/FIXME markers, unconverted
+  evidence-tag markers), and check the result is in tidy, camera-ready order (structure, flow,
+  links, formatting at narrow/wide viewports).
   For tables specifically, flag any cell wrapping more than 2 lines: widen the column so the cell
   does not excessively overflow where possible, otherwise make the table scrollable with a
   floating/frozen header. Also verify every `[not-checked]`/gap cell is intentional (a fact that
