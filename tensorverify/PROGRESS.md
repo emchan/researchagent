@@ -874,3 +874,31 @@ uncommitted container-build plumbing). Kept in sync by `spirv/sync-from-tensorle
 — run after each landed TensorLean increment, then commit here. Mirror verified
 byte-identical to the source at sync time.
 
+
+## 2026-12-16 — Verification protocol (how TensorLean claims are checked)
+
+Every theorem/clause claim reported from the SPIR-V port is machine-checked,
+never self-assessed:
+
+1. **Proofs live in TensorLean** — `/home/emchan/TensorLean/lean/PtxSem/Spirv/*.lean`
+   (branch `spirv-port-attempt`). A proof is a kernel-accepted term or tactic
+   script; a wrong one is a compile error.
+2. **Build = kernel type-checking** — `lake` is not on host PATH and memory is
+   tight, so each check runs in the pinned container:
+   `podman run --rm -v /home/emchan/TensorLean:/workspace -w /workspace -e LAKE_JOBS=2 localhost/tensorlean-lean:4.34.1 bash -lc 'lake -d lean build'`.
+   Pass criterion: `Build completed successfully (4029 jobs)`, exit 0, no
+   `^error:` lines. Lean's kernel re-checks every declaration of every module.
+3. **No placeholders** — `grep -rn "sorry\|admit"` over touched files must be
+   empty (a `sorry` compiles, so this alone is insufficient → check 4).
+4. **Axiom census** — scratch file with `#print axioms PtxSem.Spirv.<thm>` per
+   new theorem, run via `lake -d lean env lean AxChk.lean`. Acceptable:
+   `propext`/`Classical.choice`/`Quot.sound` (standard Lean/Mathlib logical
+   axioms; many theorems are axiom-free). Disqualifying: `sorryAx` (hidden
+   `sorry`) or anything unusual.
+5. **Then** local commit in TensorLean (never pushed), `spirv/sync-from-tensorlean.sh`
+   mirror sync, and a researchagent `draft` push with a PROGRESS.md entry
+   recording the build + axiom results.
+
+Applied per clause group; the six groups landed 2026-12-16 (image/texel,
+allocation, reference, full shader-I/O + deallocation, tessellation output
+ordering, cooperative matrix) each passed all of the above.
