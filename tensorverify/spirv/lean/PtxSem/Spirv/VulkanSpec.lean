@@ -497,15 +497,35 @@ theorem perInstructionAvVis_of_event {n : Nat} (e : Ev n) : PerInstructionAvVis 
     simp [hk, SpecAcquire] at hacq ⊢
     exact hacq
 
-/-! ## Memory Model / Shader I/O and Deallocation (explicit obligations) -/
-structure ShaderIOClause where
-  outputVisibleToInput : Prop
+/-! ## Memory Model / Shader I/O (memory-model-shader-io)
+Shader output->input interface: an output write is made visible to a subsequent
+input read when ordered by happens-before (or system sync). Modeled as a theorem
+shape over hb. -/
+structure ShaderIOClause {n : Nat} (log : List (Ev n)) where
+  outputWrite : Ev n
+  inputRead : Ev n
+  sameLoc : SameLoc outputWrite inputRead
+  ordered : hb log outputWrite inputRead
 
-structure DeallocationClause where
-  freeAfterOps : Prop
+theorem ShaderIOClause.visible_by_hb {n : Nat} {log : List (Ev n)} (c : ShaderIOClause (n:=n) (log:=log)) :
+    hb log c.outputWrite c.inputRead := c.ordered
 
-def shaderIOClause_default : ShaderIOClause := ⟨True⟩
-def deallocationClause_default : DeallocationClause := ⟨True⟩
+/-! ## Memory Model / Deallocation (memory-model-deallocation)
+Memory must not be accessed after deallocation/free; modeled as: a free event is
+ordered after all accesses to the location. -/
+structure DeallocationClause {n : Nat} (log : List (Ev n)) where
+  free : Ev n
+  loc : MemLoc
+  afterAll : ∀ e : Ev n, AccessesLoc e loc → e ∈ log → hb log e free ∨ e = free
+
+theorem DeallocationClause.no_access_after {n : Nat} {log : List (Ev n)}
+    (c : DeallocationClause (n:=n) (log:=log)) {e : Ev n}
+    (hacc : AccessesLoc e c.loc) (hmem : e ∈ log) (hne : e ≠ c.free) :
+    hb log e c.free := by
+  have h := c.afterAll e hacc hmem
+  cases h with
+  | inl h => exact h
+  | inr h => exact (hne h).elim
 
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
