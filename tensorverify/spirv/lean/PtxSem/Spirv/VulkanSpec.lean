@@ -474,6 +474,34 @@ structure InvalidateMappedEffect where
   vis : DomainVisibilityOp
   ok : vis.srcDomain = .host ∧ vis.dstAgent = .hostThread
 
+/-- Pipeline barrier / API domain op mapping: memory-domain ops have explicit
+source/destination domains (availability/visibility chain clause shape). -/
+structure PipelineBarrierEffect where
+  avail : DomainAvailabilityOp
+  vis : DomainVisibilityOp
+  domain : MemoryDomainOp
+  domainTransfer : domain.isTransfer → domain.src ≠ domain.dst
+
+theorem PipelineBarrierEffect.transfer_witness (p : PipelineBarrierEffect)
+    (h : p.domain.isTransfer) : p.domain.src ≠ p.domain.dst :=
+  p.domainTransfer h
+
+/-- Private vs non-private storage class classification (Vulkan memory model). -/
+def StorageClass.isPrivateSC : StorageClass → Bool
+  | .function => true
+  | .private_ => true
+  | _ => false
+
+def StorageClass.isNonPrivateSC (sc : StorageClass) : Bool := !StorageClass.isPrivateSC sc
+
+theorem storageClass_private_or_nonPrivate (sc : StorageClass) :
+    StorageClass.isPrivateSC sc = true ∨ StorageClass.isNonPrivateSC sc = true := by
+  cases sc <;> simp [StorageClass.isPrivateSC, StorageClass.isNonPrivateSC]
+
+theorem storageClass_nonPrivate_not_private (sc : StorageClass)
+    (h : StorageClass.isNonPrivateSC sc = true) : StorageClass.isPrivateSC sc = false := by
+  cases sc <;> simp [StorageClass.isNonPrivateSC, StorageClass.isPrivateSC] at h ⊢
+
 /-! ## Memory Model / Host happens-before (memory-model-inter-thread-happens-before)
 Host operations' happens-before is provided by the host language; represented as
 an explicit strict partial order. -/
