@@ -174,8 +174,8 @@ inventoried, not compiled. clang-tidy/cppcheck/semgrep/CodeQL/shellcheck not ins
 Severity convention: <span class="tag t-high">high</span> secret-pattern hits (status: reported, unverified,
 possible false positive — test fixtures/type annotations dominate), environment-limited gcc syntax errors,
 bandit HIGH; <span class="tag t-medium">medium</span> ruff correctness (F/B/S), bandit MEDIUM, gcc warnings;
-<span class="tag t-info">info</span> ruff style, node --check ESM-in-CJS false positives, bandit LOW.</p>
-</section>
+<span class="tag t-info">info</span> ruff style, node --check ESM-in-CJS false positives, <div class="takeaways"><strong>Takeaways — Per-project summaries</strong><ul><li>Finding counts reflect tool coverage and clone state, not code quality rankings.</li><li>Severity tiers are conventions of this survey; high does not mean exploitable.</li><li>Zero-findings rows mean no hits from the installed tools, not clean code.</li></ul></div>
+
 <section>
 <h2>Tool availability</h2>
 <ul>
@@ -186,9 +186,8 @@ nccl4rust's cuda-oxide git dep, recorded), node 18 (--check), python 3.14 (compi
 <li><strong>Not installed (recorded, not faked):</strong> clang-tidy, cppcheck, semgrep, CodeQL, shellcheck,
 go vet, miri, sanitizers.</li>
 <li><strong>Unsupported in this environment:</strong> CUDA/HIP/SYCL/Metal/OpenCL/Vulkan device compilation
-(no toolchains/GPUs) — kernel-device findings remain unverifiable here; hardware would change the assessment.</li>
-</ul>
-</section>
+(no toolchains/GPUs) — kernel-device findings remain unverifiable here; <div class="takeaways"><strong>Takeaways — Tool availability</strong><ul><li>Only installed tools produced findings; missing tools are recorded, not faked.</li><li>Device compilation is unsupported here, so kernel-device claims stay unverifiable in this aggregate.</li><li>Re-running with full toolchains could change several rows.</li></ul></div>
+
 <section>
 <h2>Cross-references</h2>
 <p><a href="index.html">combined report (index.html)</a> ·
@@ -196,8 +195,8 @@ go vet, miri, sanitizers.</li>
 <a href="docs/findings.md">findings</a> · <a href="docs/callgraph.md">callgraph</a> ·
 <a href="docs/authors.md">authors</a> · <a href="docs/dependencies.md">dependencies</a> ·
 <a href="docs/drivers.md">drivers</a> · <a href="../academy/index.html">academy (now the crosscutting Academy subproject)</a> ·
-tensorverify · applications · aihw · llm · disruptive · agentic-ecosystem</p>
-</section>
+<div class="takeaways"><strong>Takeaways — Cross-references</strong><ul><li>Static-analysis evidence feeds the combined report; kernel and driver claims live in their sibling docs.</li><li>Academy chapters explain the machinery behind the findings.</li><li>Follow the combined report for synthesis; use this page for audit detail.</li></ul></div>
+
 </main>
 <footer>hwaccel static-analysis aggregate · AI-generated — may contain mistakes; verify claims against source.
 Shared scaffolding: <a href="../REPORTING.md">REPORTING.md</a>.</footer>

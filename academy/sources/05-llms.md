@@ -2,7 +2,7 @@
 
 ## The one-sentence idea
 
-A **large language model (LLM)** is a neural network trained on a colossal amount of text
+A **large language model ([LLM](../llm/index.html))** is a neural network trained on a colossal amount of text
 to do one humble thing — guess the most plausible **next token** — and, trained at
 sufficient scale, that single skill produces systems that can summarize, code, translate,
 and converse, because predicting text well forces learning an enormous amount about the
@@ -41,7 +41,7 @@ context-aware representations, ending in a probability distribution over the nex
    so outputs are helpful, harmless, and formatted usefully. This stage is why raw
    capability and product behavior often feel like different models.
 
-## Inference: prefill, decode, and the KV cache
+## Inference: prefill, decode, and the [KV](../llm/index.html) cache
 
 At run time the model works in two modes:
 
@@ -82,3 +82,12 @@ how flat or peaked that distribution is (low = deterministic, high = adventurous
 trends properly; [`agentic-ecosystem`](../agentic-ecosystem/README.md) covers agents,
 serving, and cost; the Kernel Academy track (in this subproject) derives attention and
 KV-cache kernels operation by operation.
+
+<div class="takeaways"><strong>Takeaways — Ch 5</strong>
+<ul>
+<li>An LLM learns by predicting the next token from tokenized text represented as numeric embeddings.</li>
+<li>Transformers stack attention, which gathers information from relevant earlier tokens, with per-token feed-forward layers.</li>
+<li>Development proceeds through pretraining, instruction tuning, and preference or RLHF-style alignment.</li>
+<li>Inference splits into parallel prefill and one-token-at-a-time decode, with the KV cache growing as context and batch grow.</li>
+<li>LLMs are statistical pattern engines rather than databases or oracles, so hallucination and approximate arithmetic remain possible.</li>
+</ul></div>

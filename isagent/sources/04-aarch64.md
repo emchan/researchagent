@@ -86,3 +86,12 @@ llama.cpp issue #29884 `[verified]` / `[secondary]`:
   semantics), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html) (systolic vs vector).
 - aihw: memory-ordering model (Arm weak ordering vs x86-TSO) -> [`../aihw/findings-qwen4-35b-a3b.html`](../aihw/findings-qwen4-35b-a3b.html).
 - hwaccel: Arm SVE/SME kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).
+
+<div class="takeaways"><strong>Takeaways — AArch64 (Arm)</strong>
+<ul>
+<li>The feature timeline maps Arm features to architecture versions, from base A64 and fixed-width NEON through SVE, SVE2, and the SME family, with catalog counts per feature group.</li>
+<li>NEON is fixed-width SIMD, whereas SVE and SVE2 are vector-length agnostic with predicated execution, and the scalable vector length is the key difference from fixed-width vector ISAs.</li>
+<li>SME takes the matrix path via outer-product operations into the ZA tile in streaming mode, complemented by I8MM int8 dot products and BF16 matrix instructions in the component table.</li>
+<li>The component-class table spans scalar integer (including LSE atomics, PAC, MTE, and MOPS), scalar floating point, vector, matrix, movement, memory, synchronization, control, and architectural state.</li>
+<li>QEMU TCG supports SVE and SME through feature properties, while the chapter records that SME is not supported by KVM at this time.</li>
+</ul></div>

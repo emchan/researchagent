@@ -2936,3 +2936,149 @@ Directive:
 - Regression caught during fix: make_kernel_academy.py deleted ALL fig-*.svg in academy/assets/ before writing its own 24, including 8 basics-chapter figures (fig-cpu-memory, fig-moe-dispatch, etc.) still referenced by chapters 1-8. Cleanup restricted to its own kernel-slug set; deleted assets restored from git; academy regenerated (241KB, 32 assets intact, broken-image list empty).
 - Post-fix figure audit: GREEN across all mains (0 broken images of 50, 0 bad SVGs of 29, 0 chart errors of 32 canvases, 14/14 mermaid pre blocks rendered to SVG, 0 console/page/request errors total).
 - Doubleagent now explicitly checks figures (REPORTING.md + researchagent-podman.sh prompts + master-template directive): zero broken images, well-formed/renderable inline and embedded data-URI SVGs, initialized canvas charts, zero console/page/request errors on mains, every mermaid block parses.
+
+## 2026-12-16 15:18 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> Regenerate agentic-ecosystem content to the current README specification, using only public sources.
+> 
+> Context: agentic-ecosystem/README.md was just updated in place (Ch. 3/4/15/16/17/23/25 subheadings and artifact lists). The generated book (agentic-ecosystem/index.html + dated rack copy, assembled from book-skeleton.html + chapters/*.html via assemble.py / rebuild_index.py) must be regenerated so it actually contains those artifacts. Do not copy numbers, tables, charts, or prose from any attached/private document; rebuild from public primary sources with reported/estimate/unverified tags and access dates. Links may be referred to and must be re-verified.
+> 
+> Master shell: templates/applications-report-template.html + REPORTING.md canonical ISAgent look (gradient header, sidebar-only layout — no tabs mode or layout toggle anywhere, stored layout preferences ignored/forced sidebar, Light/Dark/Auto persisted, floating #ai-notice, depth-correct back-link, Academy foundation link). All mermaid blocks must parse (no semicolons inside labels — use commas).
+> 
+> New/updated content to add or complete in the book (content-preserving regeneration; do not drop existing sections):
+> 1. Ch. 3: evidence-discipline framing (announced vs shipped vs measured per deployment) and trajectory with forecast vintages.
+> 2. Ch. 4: qualitative segment-needs radar chart (estimate-tagged).
+> 3. Ch. 15: ranked four-optimization-points table for rack/host design (gain, cost, test of success).
+> 4. Ch. 16: session-memory budget table (+ illustrative stacked chart, estimate-tagged); SMT and determinism table (training vs inference); cascading-latency table (retry/queue amplification across steps and fan-out).
+> 5. Ch. 17: spot-capacity table for snapshot-resumable agents (interruption risk, checkpoint/resume cost, pricing-page sourced and dated).
+> 6. Ch. 23: vendor watch-list infographic (what to watch, trigger, what would change the assessment).
+> 7. Ch. 25: claim-patterns table (pattern, detection test, matched reading, where vendors are understated).
+> 
+> Verification (all required before COMPLETE):
+> - Regenerate via generators only (rebuild_index.py + assemble.py rack copy); generators idempotent (md5 census before/after recorded in PROGRESS.md).
+> - researchagent-check-html PASS (no FAIL) on agentic index + dated rack copy; researchagent-check-liquid PASS on tracked md.
+> - researchagent-check-html at 375px plus Playwright at 375px and 390px (sidebar layout, light and dark): nav reachable via outline toggle, controls visible/tappable, no page-level horizontal overflow, no occlusion, back-links hit-testable. Record mobile evidence per page in PROGRESS.md.
+> - Text contrast in BOTH light and dark themes on the agentic pages: computed foreground/background contrast per text element, flag ratio below 2:1, gradients by stop colors (body-background-only probes do not pass).
+> - Figure audit: every mermaid block parses with zero errors; zero broken images; well-formed/renderable inline and embedded SVGs; initialized canvas charts; zero console/page/request errors.
+> - Jekyll safety: front-matter audit, tracked-md liquid scan exit 0, strict published-HTML liquid scan (fix at generators or disposition in writing).
+> - Adversarial doubleagent pass (census first: enumerate every figure/table/chart/bar; disposition each item; duplicate/concurrency audit over touched files; fix findings). A doubleagent report omitting contrast, figures/mermaid, mobile, or Jekyll sections does not pass.
+> 
+> Append timestamped progress to PROGRESS.md (append-only) and finish with exactly `- Status: COMPLETE` (with evidence) or `- Status: BLOCKED` (with attempts made). Do not push/merge/commit; leave changes uncommitted for review.
+
+
+## 2026-12-16 21:30 UTC (container agent) — directive: regenerate agentic-ecosystem to README spec
+
+- Directive read from this file (append-only log). Scope: add the 7 new/updated artifact groups the
+  updated agentic-ecosystem/README.md (commit 53c4216) requires: Ch3 evidence-discipline table +
+  trajectory forecast-vintage framing; Ch4 segment-needs radar; Ch15 four-optimization-points table;
+  Ch16 session-memory budget table (+stacked chart), SMT/determinism table, cascading-latency table;
+  Ch17 spot-capacity table (pricing-page sourced, dated); Ch23 vendor watch-list infographic;
+  Ch25 claim-patterns table. Then full verification (generators idempotent md5 census, check-html/liquid,
+  mobile 375/390, contrast both themes, figure audit, Jekyll safety, adversarial doubleagent).
+- Baseline: working tree clean except PROGRESS.md; HEAD 53c4216; index.html md5 023c085195c229b7600ad56b8d584ea0,
+  dated rack 75b2f35dcbfab52d7eda529a8d17f34b (pre-regen census recorded here for idempotency check).
+
+## 2026-12-16 (UTC) — agentic-ecosystem regeneration: 7 new/updated artifacts (content pass)
+Directive: regenerate agentic-ecosystem content to current README spec from public sources only.
+Content written into chapters/*.html (all new artifacts README-listed; verified against README lines 104/110/128/258/262-269/276/334/346):
+- Ch 3 / Evidence discipline table: announced-vs-shipped-vs-measured per deployment (7 rows; Cerebras registration-statement class = highest evidence; OpenAI/Meta/Anthropic GW commitments classified; Groq/ainvest marked unverified). Trajectory table gained "Forecast vintage" column (h3 renamed "2026–2030 trajectory (with forecast vintages)"); 2029–30 row carries deliberate no-vintage refusal.
+- Ch 4 / Segment needs radar chart: Chart.js radar, 5 segments × 7 needs, 1–5 qualitative scale, estimate-tagged in title/tooltip/aria; init added to existing ch4 script block (adaptive ink via Chart.defaults).
+- Ch 15 / Four optimization points table: ranked 1–4 (bandwidth-per-dollar, sandbox density per watt, KV/session locality, scale-out fan-out headroom) with gain/cost/test-of-success; inserted before ch15 script block.
+- Ch 16: Session-memory budget table (weights/KV/sandbox/snapshot/journal; KV arithmetic 2×32×8×128×2 B ≈128 KB/token at 8B-class GQA FP16 shown so buyers can re-run) + illustrative stacked Chart.js bar (ch16-session-memory-stack, estimate-tagged); Cascading latency table (7 rows incl. queueing theory wait ∝ 1/(1−ρ), timeout retry amplification ≈1/(1−retry-rate)); SMT and determinism table (6 workload rows).
+- Ch 17 / Spot capacity table: 5 capacity tiers with documented interruption mechanics sourced from vendor pages accessed 2026-12-16: AWS Spot up to 90% off + 2-min interruption notice + rebalance-recommendation signal + stop/hibernate option (docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html); GCP Spot up to 91% off, notice duration 120 s or 0 default, shutdown best-effort ≤30 s, STOP/DELETE, no SLA, GPUs-on-spot preempted by default, standard GPU VMs 1 h maintenance notice (cloud.google.com/compute/docs/instances/spot); Azure Spot up to 90% off PAYG, eviction on capacity/max-price, 30 s scheduled-event notice, Deallocate/Delete policies, no SLA, no EA discount (azure.microsoft.com/en-us/pricing/spot). Search engines (DDG) bot-blocked; direct doc-URL probing used instead — GCP spot page found at /compute/docs/instances/spot after 404s on /compute/docs/spot-vms.
+- Ch 23 / Vendor watch-list infographic: 6 cards (NVIDIA, AMD, Intel, Arm/AWS, Hyperscalers, Neoclouds/financing) each with what-to-watch, trigger, what-would-change-the-assessment; data-detail pattern matching ch23 cards.
+- Ch 25 / Claim patterns table: 6 patterns (best-figure selection, substituted bandwidth, unloaded-system numbers, GW headline vs shipped racks, peak vs sustained, definition shopping) × detection test × matched reading × where vendors are understated.
+Next: md5 census before generators, regenerate (rebuild_index.py + assemble.py), idempotency check, then checkers + mobile + contrast + doubleagent.
+
+## 2026-12-16 (UTC) — attempt 2/5 pickup: regeneration + verification of the 7 new artifacts
+
+- Picked up from the content-pass entry above (chapters ch3/4/15/16/17/23/25.html carry the new
+  artifacts). This attempt: verify content present, md5 census -> generators (rebuild_index.py +
+  assemble.py rack copy) -> idempotency census, then check-html/check-liquid, mobile 375/390,
+  contrast light+dark, figure audit, Jekyll safety, doubleagent, close-out. Nothing pushed.
+
+## 2026-12-16 (UTC) — agentic regeneration verification: generators idempotent; checkers/contrast/mobile/figures green
+
+- Generators: rebuild_index.py + assemble.py run twice each; md5 census stable across runs
+  (index 172e187c546505076c0656c5a4ee3f88, rack dated 75bbb6100d6a5f4bad4c737e6a5ed089 —
+  recorded /tmp/opencode/md5_census_before.txt + after). index vs rack dated copy differ by
+  EXACTLY the documented back-link line + .backlink CSS injection (diff = 2 hunks, 56 bytes).
+- researchagent-check-html --widths 375,1600 on agentic index + rack copy: EXIT 0, 0 FAIL,
+  WARN = documented tall-cells-inside-scroll-wrapper class only (appA legend table 39 lines
+  @375 pre-existing; ch23 watch-list 10 @1600 pre-existing pattern). Census: svg=14 canvas=32
+  tables=85 on both copies.
+- researchagent-check-liquid on all 280 tracked md: exit 0, 0 FAIL. Front-matter audit: 0/280
+  tracked md files carry front matter. Strict liquid scan of published agentic HTML (index +
+  rack + skeleton + 35 chapters): exit 0; raw (percent-brace) / (double-brace) sequence count = 0 in both generated copies.
+- Mobile (Playwright, both copies, 375+390px, light+dark): h-overflow 0 on all 8 combos;
+  layout=sidebar forced despite stored ra-layout=tabs; 0 layout-toggle buttons; 3 theme buttons
+  (Light/Dark/Auto) visible+tappable (44x26px); outline toggle opens nav (280px, 42 links,
+  first link hit-testable true); back-links hit-testable (../index.html on index; index.html on
+  rack copy) both true.
+- Contrast (computed fg/bg per text element, nearest painted background, gradients by stop
+  colors): DARK theme 0 hits <2:1 on both copies both widths. LIGHT theme 2 hits = mermaid
+  nodeLabel spans ("China region", "Procurement-list gate") — probe attributes bg to PRE.mermaid
+  but the labels sit on dark SVG node fills (rgb(71,73,73)/rgb(31,32,32); measured fg
+  rgb(249,255,254)/rgb(204,204,204) -> ~9:1 and ~10:1 actual); screenshot-verified readable
+  (/tmp/opencode/mermaid_china_light.png). Same documented probe-artifact class as prior runs.
+- Figure audit (Playwright both copies @375/390, both themes): 14/14 mermaid blocks render to
+  SVG, 0 syntax errors; 0 broken images; 0 bad inline SVGs of 14; 32/32 canvas charts
+  initialized; 0 console/page/request errors.
+- Duplicate/concurrency census on touched files: id="ai-notice"/"outline-toggle"/"outline" = 1
+  each per copy; 0 duplicate captions; 0 duplicate figure-labels (175 unique); 0 dup ids;
+  35 sections; control counts identical between index and rack copy. No interleaved hunks.
+- Back-link audit over all 42 agentic-family HTML: every page carries a back-link/index signal
+  (chapters are fragment sources rebased to #main by assemble.py; index -> ../index.html;
+  rack copy -> index.html; research parts -> ../index.html).
+- README spec cross-check: all 7 required artifact groups present in assembled output
+  (Ch3 evidence-discipline + forecast vintages; Ch4 radar; Ch15 four-optimization-points;
+  Ch16 session-memory budget + stacked chart, SMT/determinism, cascading-latency; Ch17
+  spot-capacity; Ch23 watch-list; Ch25 claim-patterns) — counts probed in index.html.
+- Doubleagent adversarial subagent spawned (session ses_d7ec84219ffeGpT4Uh5YzCRC2U, 20-min
+  bound, findings -> /tmp/opencode/doubleagent_findings.md). Bounded self-adversarial pass
+  above stands as fallback if it dies (prior attempts died at this step 3x).
+
+## 2026-12-16 (main agent) — code-snippet labels complete; takeaways boxes on all mains; academy float-bits figure + highlighter fix
+
+- Code-snippet labels: census over all mains found 12 unlabeled snippets (academy 3, isagent 1, tensorverify 8). All now carry a visible Code label immediately before the block (academy labels moved into markdown sources after learning the generator escapes raw HTML; tensorverify labels inserted in index+findings; isagent label in source). Re-probe: 0 unlabeled snippets repo-wide on mains. REPORTING.md captions rule, launcher prompts, and regenerate directive now require snippet labels verified by census.
+- Academy highlighter fixed at generator: placeholder-protected spans (zzPH) replacing the old hex-placeholder version whose keyword/number regexes corrupted its own inserted span markup (displayed as literal class text). Screenshot verified clean highlighted code; rendered-text leak check negative.
+- Academy Ch. 3 floating-point figure added: new academ/assets/fig-float-bits.svg (FP64/FP32/TF32/BF16/FP16/FP8-E4M3/FP8-E5M2 bit-accurate sign/exponent/mantissa bars, XML-valid, naturalWidth 960) embedded in Ch. 3 after the format list.
+- Takeaways boxes (3-5 bullets each) added at section/chapter level on every main: academy 8 chapters (generator passthrough + CSS added), isagent 15 chapters (same passthrough fix), agentic ch2-ch29 (28 boxes, regenerated index+rack), hwaccel 11 panels (8 doc panels + exec summary + findings + infographics, at generator), hwaccel/static 3 sections, llm 4 chapters, applications 20/20 (incl. references), aihw 19 boxes, disruptive 14/14 (venue/topic at generator, references in template), tensorverify 19 boxes across h2 sections, root exec-summary box. Section/box census probe confirms coverage above; check-html PASS all 11 mains; liquid exit 0 (280 ok; one container-log line reworded for liquid safety).
+- Note: the background container regeneration (attempt 2) is still running and also editing agentic-ecosystem; reconcile on its completion before committing this batch.
+
+## 2026-12-16 (main agent) — Academy acronym links directive + application; takeaways/code-labels close-out
+
+- Academy acronym linking applied: first mentions per chapter of CUDA/ROCm/XDNA/x peers (NCCL/RCCL/NVSHMEM, NVLink/NVSwitch, RDMA/InfiniBand, PCIe/HBM/CXL, TPU/NPU/ASIC, GEMM, MoE, KV, LLM) in academy/sources/01-08 now link to the best researchagent page (hwaccel collectives/drivers/kernels, isagent, aihw, llm) at correct depth. Chapter 8 gained 11 such links; chapters 1/2/3/5/6/7 gained theirs; regenerated academy check-html PASS (links resolve).
+- Directive recorded in REPORTING.md (new "Acronym links in Academy" section), both researchagent-podman.sh goal prompts, and the active regenerate directive.
+- Takeaways + code-label state (from prior entries, verified this session): snippet/label census 0 unlabeled on all mains; takeaways boxes present at chapter/section level on all mains (academy 8, isagent 15 after passthrough fix, agentic 28, hwaccel 11+3 static, llm 4, tensorverify 19, aihw 19, applications 20/20, disruptive 14/14, root exec summary); liquid exit 0; check-html PASS all mains. Generator passthroughs for raw takeaways/figure-label lines added in academy + isagent generators so badges survive regeneration.
+- Note: background container regeneration attempt 2 still running on agentic-ecosystem; reconcile before commit.
+
+## 2026-12-16 (main agent) — Rohan Paul removed as tracked source (attribution kept); HPC conferences tracked
+
+- Why the count was 0: the disruptive source table's findings field is hand-set per source (primary-attributed findings), and Rohan Paul was entered as findings=0 by design (secondary/aggregator, never primary). He nonetheless informs 14 findings via 30 enumerated newsletter editions (ROHAN_EDITIONS), rendered per finding.
+- Change: removed Rohan Paul from the disruptive sources data and the source-watchlist table row in the generator (regenerated; tiles/rows no longer list him). Per-finding edition attribution is unchanged: detail payloads still link the specific Rohan's Bytes editions (30 links) as reported-until-primary-checked. disruptive/README.md now states he is an aggregator, not a tracked source, with feed-linked material attributed per finding.
+- HPC conferences added to tracking: SuperComputing (SC) and ISC High Performance recorded in disruptive/README.md tracked venues and agentic-ecosystem/research/x-watchlist.md (per-edition proceedings/Gordon Bell tracking; no fixed handle claimed).
+
+## 2026-12-16 (main agent) — llm architecture overview converted to interactive infographic; Rohan Paul following rule confirmed
+
+- LLM Model Architecture Overview: replaced the inert tile cards (data-arch hooks with no handler) with a clickable SVG transformer-block infographic (input/embedding, RMSNorm, multi-head attention, residuals, FFN/MoE, final norm/head) plus a live detail panel; blocks respond to click, hover, focus, and Enter/Space with per-block role/cost/variant bullets. Screenshot + click-probe verified (attention and FFN blocks update the panel; zero page errors).
+- Rohan Paul: continued-feed rule stands as implemented — disruptive no longer lists him as a tracked source, his editions are attributed per finding (30 links over 14 findings), and findings cite the primary sources his editions link to (reported until primary-checked). Aggregator is a discovery signal only, never a listed primary source.
+
+## 2026-12-16 (main agent) — logic gates moved aihw to Academy Ch.1; aihw table widths widened
+
+- Moved the Logic Gates section (prose, gate-symbol SVG, truth table) from aihw (index+findings) into Academy Ch. 1 as "Logic gates: the primitive operations" with a markdown truth table; SVG saved as academy/assets/fig-logic-gates.svg (xmlns + width/height added so the data-URI embed renders; naturalWidth 960, broken-image count 0). Aihw section and its stray takeaways box removed (boxes 19).
+- Aihw wrapped tables checked and widened: worst cells at 1600px improved (11->9 cross-reference table at 1900px, ZAM table 2100px, references tables 1900-2000px, remaining tables min-width 1700px). At 375px tables now scroll horizontally inside wrappers instead of crushing cells (WARN-only).
+
+## 2026-12-16 (main agent) — tensorverify executive-summary tabs repaired
+
+- Probe showed all six overview panels rendering at once and tab clicks doing nothing (no .tab-panel CSS or click handler survived the master-shell conversion). Restored tab CSS (pill buttons, .tab-panel none/show) and a click handler toggling active/show in both tensorverify/index.html and findings copy. Re-probe: exactly one panel visible at a time, active pill moves on click, zero page errors; check-html PASS.
+
+## 2026-12-16 (main agent) — isagent executive summary + queued not-checked audit
+
+- Added Executive summary as first isagent panel (generator-side): scope, evidence census (tag counts), master-table-at-a-glance (one headline row per ISA family derived from Ch.2 Mat/Vec cells), chapter map (data-tab buttons; delegated click binding added so in-panel buttons navigate), takeaways. Probe: default panel=summary, chmap click switches to ch12, 0 page errors, check-html PASS.
+- Queued /tmp/opencode/directive-queue-isagent-notchecked.txt: 161 [not-checked] cells (worst: 02-master-table 60, 06-power-s390x 23, 11-asic-npu 16); resolve/convert to [verified] on next regenerate, census before/after.

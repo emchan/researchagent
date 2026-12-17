@@ -1163,6 +1163,7 @@ come from <code>findings.db</code>. Opportunities follow the gap-filling options
 (substitution or AI-assisted authoring from a reference kernel). Rows are ranked most capable
 first: kernel-family coverage, then findings and project breadth.</p>
 {swot_html}
+<div class="takeaways"><strong>Takeaways — Executive summary</strong><ul><li>Non-CUDA coverage is broad but uneven: catalog presence does not imply production maturity.</li><li>Depth varies by backend family; check the master table cell-by-cell before committing.</li><li>Vendor SWOT balances capability against exposure; read both halves before choosing.</li></ul></div>
 </div>
 """
     exec_html = re.sub(r"<table\b.*?</table>", lambda m: '<div class="tablewrap">' + m.group(0) + "</div>", exec_html, flags=re.S)
@@ -1325,6 +1326,19 @@ def main():
             content = md_to_html(open(p, errors="replace").read(), reserved=heading_ids)
             if key == "dispatch":
                 content = DISPATCH_SWIMLANE + content
+            _tk = {
+                "kernels": ("Kernel catalog", ["Coverage is uneven: most families have a representative kernel on CUDA first, with non-CUDA backends trailing.","A missing cell means no DB-labelled kernel was found in the cloned trees, not that support is impossible.","Use the catalog to find porting starting points, then verify against the source repos."]),
+                "collectives": ("Collectives", ["Collective choice follows the parallelism strategy: data parallel, tensor parallel, expert parallel each pay different operations.","Latency-bound decode collectives and bandwidth-bound prefill collectives need different protocols.","DeepEP-style all-to-all dispatch/combine is the MoE-specialized path."]),
+                "drivers": ("Drivers", ["Driver and runtime layers decide which kernels are actually reachable from frameworks.","Backend gaps are usually dispatch and driver gaps before they are kernel gaps.","Verify driver claims against the cloned trees, not vendor pages alone."]),
+                "dispatch": ("Dispatch path", ["Dispatch traverses framework, library, runtime, and driver layers; each layer can drop or reroute a kernel.","The swimlane is the fastest way to see where a backend falls out of the path.","Profile the dispatch path before blaming kernel performance."]),
+                "authors": ("Authors", ["Authorship and maintenance activity signal which backends are actively sustained.","Single-maintainer backends carry bus-factor risk for production use.","Treat author counts as maintenance evidence, not quality scores."]),
+                "dependencies": ("Dependencies", ["Dependency chains explain why some backends inherit support and others stall.","A backend is only as portable as its least-portable dependency.","Check version pins before assuming a kernel transfers between stacks."]),
+                "callgraph": ("Call graph", ["Call graphs show how frameworks reach kernels through libraries and runtimes.","Hot paths cluster around a few dispatch hubs; optimize those first.","Missing edges usually mark abstraction boundaries worth inspecting."]),
+                "snippets": ("Snippets", ["Snippets are abridged evidence, not drop-in code; provenance is recorded per snippet.","PTX and inline-asm examples need the surrounding memory-model context to be safe.","Prefer the cited source trees for anything load-bearing."]),
+            }.get(key)
+            if _tk:
+                _lis = "".join(f"<li>{b}</li>" for b in _tk[1])
+                content += f'<div class="takeaways"><strong>Takeaways — {_tk[0]}</strong><ul>{_lis}</ul></div>'
             panels.append((key, label, content))
     inf_src_path = os.path.join(BASE, "docs/infographic.md")
     inf_src = (md_to_html(open(inf_src_path, errors="replace").read(), reserved=heading_ids)
@@ -1500,6 +1514,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
     <th data-k="3">Commit message</th><th data-k="4">File</th><th data-k="5">Commit</th>
     <th data-k="6">Author</th><th data-k="7">Date</th><th data-k="8">Notes</th>
   </tr></thead><tbody>__ROWS__</tbody></table></div>
+<div class="takeaways"><strong>Takeaways — Findings table</strong><ul><li>Filter by project, backend, or author before drawing conclusions; raw counts mix activity with importance.</li><li>Commit messages are claims; check the linked file and hash before citing a finding.</li><li>Absence of rows for a backend usually means no DB-labelled activity, not zero work.</li></ul></div>
 </section>
 <section class=panel id=infographic>
   <h1 id=infographic-heading>Infographics <a class=perma href="#infographic" title="Link to the Infographics tab" aria-label="Permalink to the Infographics tab">#</a></h1>
@@ -1524,6 +1539,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <div class=imgbox id=vsvg style="display:none" >__SVG__</div>
   <div class=imgbox id=vtable style="display:none">__COV__</div>
   <div class=imgbox id=vsrc style="display:none"><div class=doc>__INFSRC__</div></div>
+  <div class="takeaways"><strong>Takeaways — Infographics</strong><ul><li>Coverage counts summarize catalogued kernels, not production usage or performance.</li><li>Lineage shows inheritance between projects; shared code is not independent evidence.</li><li>Use the infographics tab views to inspect the PNG, SVG, and table forms of the same data.</li></ul></div>
 </section>
 __PANELS__
 </main>

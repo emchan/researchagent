@@ -33,6 +33,7 @@ in a blink because each step takes a fraction of a nanosecond-scale heartbeat (t
 
 Try it mentally with three instructions:
 
+<p class="figure-label">Code: CPU fetch-decode-execute loop in Python (running total)</p>
 ```python
 # A tiny recipe: sum the numbers 1 + 2 + 3 + 4 + 5
 total = 0
@@ -57,7 +58,7 @@ keep a **memory hierarchy**, like an office:
 - **Storage (SSD/disk)** — the archive downstairs: huge, slowest, permanent.
 
 Most of the art of fast programs is keeping the data you need *soon* as close to the CPU
-as possible. Almost everything later in this Academy — GPUs, kernels, LLM inference — is
+as possible. Almost everything later in this Academy — GPUs, kernels, [LLM](../llm/index.html) inference — is
 that same story told again at larger scale.
 
 ## Cores, threads, and why your laptop feels smarter than it is
@@ -87,3 +88,42 @@ when the recipe is the same for everyone, hire a crowd instead of a genius.
 **Go deeper in researchagent:** [`isagent`](../isagent/README.md) catalogues what CPU
 instructions actually are; [`aihw`](../aihw/README.md) covers the memory hierarchy and
 interconnects in hardware detail.
+
+## Logic gates: the primitive operations
+
+Every datapath in this Academy — adder trees and multipliers inside processing elements,
+comparators in control units, decoders, arbiters, and the AND/OR/XOR networks inside
+tensor-core operand collectors — is ultimately built from a small set of two-input logic
+gates. The eight symbols below are the complete working vocabulary: **AND**, **OR**, their
+negations **NAND** and **NOR** (either one alone is functionally complete — any Boolean
+function can be built from NANDs only, or NORs only), **XOR**/**XNOR** (the workhorses of
+adders and parity), and the single-input **NOT** (inverter) and **BUFFER**. In CMOS each
+gate is a complementary pull-up/pull-down transistor network; the symbol a reader sees in
+a block diagram is shorthand for that switch network plus its truth table.
+
+![Logic gate symbols: AND, OR, NAND, NOR, XOR, XNOR, NOT and BUFFER](../assets/fig-logic-gates.svg)
+
+| A | B | AND | OR | NAND | NOR | XOR | XNOR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+NOT inverts its single input; BUFFER copies it. NAND and NOR each output 0 for exactly one
+input combination, which is why either family alone can build every other gate.
+
+Why this matters for accelerators: a k-bit adder is mostly XOR/XNOR gates for sum bits plus
+AND/OR carry logic; a multiplier array is AND partial products feeding adder trees; and the
+control planes of systolic arrays and warp schedulers are NOT/AND/OR/NAND networks.
+Precision and datapath discussions elsewhere in this repository (numerics, matrix engines)
+are, at the bottom layer, statements about how these gates are replicated, pipelined, and
+clocked. Hardware mechanisms in depth live in `aihw` — this section is the vocabulary.
+
+<div class="takeaways"><strong>Takeaways — Ch 1</strong>
+<ul>
+<li>A CPU repeatedly fetches, decodes, and executes simple instructions, using registers as fast scratch space.</li>
+<li>Information is stored as bits and bytes, and the memory hierarchy keeps soon-needed data close to the CPU.</li>
+<li>Multiple cores let the operating system interleave processes and threads, creating the appearance of multitasking.</li>
+<li>Clever single-stream CPU design suits intricate dependent work poorly matched to repeating one simple operation over huge data — the motivation for GPUs.</li>
+</ul></div>

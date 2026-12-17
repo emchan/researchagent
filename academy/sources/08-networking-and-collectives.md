@@ -16,9 +16,9 @@ matters), but every decoding step may need a tiny synchronization (latency matte
 
 | Link (illustrative) | Typical role | Character |
 | --- | --- | --- |
-| PCIe | CPU ↔ GPU, general I/O | moderate bandwidth, higher latency than on-package links |
-| NVLink / NVSwitch | GPU ↔ GPU inside a node | very high bandwidth, lower latency |
-| InfiniBand / RoCE Ethernet | node ↔ node fabric | high bandwidth, fabric latency; RDMA-capable |
+| [PCIe](../aihw/index.html) | CPU ↔ GPU, general I/O | moderate bandwidth, higher latency than on-package links |
+| [NVLink](../hwaccel/docs/collectives.html#1-the-common-collectives) / [NVSwitch](../hwaccel/docs/collectives.html#1-the-common-collectives) | GPU ↔ GPU inside a node | very high bandwidth, lower latency |
+| [InfiniBand](../hwaccel/docs/collectives.html#1-the-common-collectives) / RoCE Ethernet | node ↔ node fabric | high bandwidth, fabric latency; [RDMA](../hwaccel/docs/collectives.html#1-the-common-collectives)-capable |
 | Plain TCP/Ethernet | general networking | flexible, but software overhead is higher |
 
 `[secondary]` Numbers vary by generation; treat the rows as character, not a spec sheet.
@@ -41,10 +41,10 @@ There are two ways for machines to move data:
 - **Memory (one-sided) semantics.** The initiator acts alone: a *put* writes into remote
   memory, a *get* reads it, atomics update it — often over **RDMA** (remote direct memory
   access), which lets the NIC move data without waking the remote CPU. The target does not
-  post a matching receive. Libraries such as NVSHMEM/rocSHMEM expose this model.
+  post a matching receive. Libraries such as [NVSHMEM](../hwaccel/docs/collectives.html#5-who-provides-collectives)/rocSHMEM expose this model.
 
 The difference matters: one-sided ops can lower latency and overlap communication with
-compute (great for fine-grained MoE dispatch), but they need careful synchronization and
+compute (great for fine-grained [MoE](../hwaccel/docs/collectives.html#41-how-an-moe-layer-communicates) dispatch), but they need careful synchronization and
 symmetric memory layout. Messaging is simpler to reason about; memory semantics can be
 faster for irregular, data-dependent traffic.
 
@@ -95,6 +95,7 @@ Now give every rank a *vector* of 4 chunks, not just one number:
 First **reduce**: sum chunk-by-chunk across ranks → `[1111, 2222, 3333, 4444]`.
 Then **scatter**: rank *r* keeps only chunk *r* of that sum:
 
+<p class="figure-label">Code: Reduce-scatter (sum): each rank keeps one summed chunk</p>
 ```python
 # reduce-scatter (sum): every rank keeps ONE summed chunk.
 #   rank 0 -> [1111]   rank 1 -> [2222]   rank 2 -> [3333]   rank 3 -> [4444]
@@ -209,7 +210,7 @@ all-reduce, where everyone receives the same sum):
 
 Because row counts differ (0s and 1s here; in real batches, skewed by hot experts), this
 is **all-to-all-v**: ranks first exchange counts/offsets (metadata), then move
-variable-size hidden states. Each rank then runs its local experts as a grouped GEMM
+variable-size hidden states. Each rank then runs its local experts as a grouped [GEMM](../hwaccel/docs/kernels.html)
 (rank 0: E0 on c, E1 on e; rank 1: E2 on a, E3 on f; …).
 
 **Combine is the same all-to-all, reversed.** Results travel back along the transpose of
@@ -223,7 +224,7 @@ communication-hungry (and most imbalance-sensitive) form of parallelism in the t
 [§4.3 (why MoE collectives are harder than all-reduce)](../hwaccel/docs/collectives.html#43-why-moe-collectives-are-harder-than-all-reduce),
 and the [§1 all-to-all / all-to-all-v cost rows](../hwaccel/docs/collectives.html#1-the-common-collectives).
 
-## KV transfer and prefill/decode disaggregation
+## [KV](../llm/index.html) transfer and prefill/decode disaggregation
 
 Chapter 5 introduced **prefill** (process the prompt, compute-bound, builds the KV cache)
 and **decode** (generate one token at a time, memory-bandwidth-bound, reads the KV cache).
@@ -251,13 +252,22 @@ everything in this chapter — bandwidth/latency, topology, and messaging-vs-mem
 ## Where to go next
 
 - **Deeper mechanics:** the [Kernel Academy collectives section](#22-collectives-all-reduce--all-gather)
-  (Ch. 9 track) covers NCCL/RCCL/HCCL/DeepEP details and per-collective reference code.
+  (Ch. 9 track) covers [NCCL](../hwaccel/docs/collectives.html#5-who-provides-collectives)/RCCL/HCCL/DeepEP details and per-collective reference code.
 - **Project context (production collectives):** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.md) —
   [§1 common collectives + costs](../hwaccel/docs/collectives.html#1-the-common-collectives),
   [§2 training (tensor/expert parallel, ZeRO/FSDP)](../hwaccel/docs/collectives.html#2-where-collectives-appear-in-training),
   [§3 inference (tensor-parallel decode, EP decode)](../hwaccel/docs/collectives.html#3-where-collectives-appear-in-inference),
   [§4.1 MoE dispatch/combine](../hwaccel/docs/collectives.html#41-how-an-moe-layer-communicates);
-  LLM serving/training notes in [`llm/`](../llm/README.md) and [`aihw/`](../aihw/README.md).
+  [LLM](../llm/index.html) serving/training notes in [`llm/`](../llm/README.md) and [`aihw/`](../aihw/README.md).
 - **Sources (orientation):** NCCL/RCCL/HCCL and NVSHMEM/rocSHMEM documentation; MPI
   standard (two-sided vs one-sided); DeepEP (MoE dispatch/combine); vLLM/SGLang and
   DistServe/Splitwise-style papers on prefill/decode disaggregation `[reported]`.
+
+<div class="takeaways"><strong>Takeaways — Ch 8</strong>
+<ul>
+<li>Bandwidth describes how much data a link carries, while latency describes how long the first byte takes to arrive.</li>
+<li>Two-sided messaging coordinates both peers, whereas one-sided RDMA-style memory operations can act without a posted receive.</li>
+<li>All-reduce equals reduce-scatter followed by all-gather, while all-to-all sends different slices to each rank.</li>
+<li>Data, tensor, pipeline, and expert parallelism each impose different collectives and communication patterns.</li>
+<li>Disaggregated serving must transfer the KV cache from prefill to decode workers efficiently over the fabric.</li>
+</ul></div>

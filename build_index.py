@@ -592,7 +592,12 @@ def main() -> None:
         f'{heading(2, "executive-summary-heading", "Executive summary")}'
         f"<p>{len(PROJECTS)} linked subprojects, each a controlled test of autonomous deep research "
         "on a different layer of the stack. Start here, then dive into any project:</p>"
-        f"<ul>{exec_items}</ul></section>"
+        f"<ul>{exec_items}</ul>"
+        '<div class="takeaways"><strong>Takeaways — Executive summary</strong><ul>'
+        "<li>Each subproject owns one layer of the stack; start from the Academy basics, then follow cross-links.</li>"
+        "<li>Canonical homes decide conflicts: hardware mechanisms, ISA facts, kernel evidence, and proofs each live in exactly one project.</li>"
+        "<li>Every claim carries evidence tags and access dates; reported is not the same as reproduced.</li>"
+        "</ul></div></section>"
     )
 
     generated_date = os.environ.get("REPORT_DATE") or date.today().isoformat()

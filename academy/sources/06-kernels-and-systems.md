@@ -44,7 +44,7 @@ Frontier training and serving span many accelerators, split three ways that comb
 freely: **data parallel** (same model, different data shards, periodically averaged),
 **tensor parallel** (each matmul sliced across devices), and **pipeline parallel**
 (different layers on different devices, work flowing like an assembly line). Inference
-systems add scheduling concerns — batching many users' decodes together, KV-cache paging
+systems add scheduling concerns — batching many users' decodes together, [KV](../llm/index.html)-cache paging
 (Chapter 5) — and the interconnect and memory hierarchy (Chapter 1, scaled up) decide how
 much of the theoretical speed survives contact with reality. This is the home territory
 of [`aihw`](../aihw/README.md), [`hwaccel`](../hwaccel/README.md), and
@@ -53,7 +53,7 @@ of [`aihw`](../aihw/README.md), [`hwaccel`](../hwaccel/README.md), and
 ## The capstone: the Kernel Academy track
 
 Everything above converges in this subproject's **Kernel Academy track** (Chapter 98):
-24 kernel families — GEMM, attention in its three regimes, norms, quantization, collectives,
+24 kernel families — [GEMM](../hwaccel/docs/kernels.html), attention in its three regimes, norms, quantization, collectives,
 optimizers, and the Linux acceleration framework — each explained from first principles,
 with a concept diagram, a plain reference implementation, its substitutes, and its
 compute/memory-bound character. Read Chapters 1–5 first; the track assumes them.
@@ -70,3 +70,11 @@ compute/memory-bound character. Read Chapters 1–5 first; the track assumes the
 **Go deeper in researchagent:** [`hwaccel`](../hwaccel/README.md) is the working kernel
 catalog this track teaches toward; [`tensorverify`](../tensorverify/README.md) verifies
 kernel outputs exactly; [`disruptive`](../disruptive/README.md) tracks what changes next.
+
+<div class="takeaways"><strong>Takeaways — Ch 6</strong>
+<ul>
+<li>The first kernel diagnosis is whether it is compute-bound by arithmetic or memory-bound by data supply.</li>
+<li>Big matmuls tend to be compute-bound, while one-token decoding and elementwise operations tend to be memory-bound.</li>
+<li>Tiling, fusion, lower precision, and good parallelism layout reduce wasted memory traffic and latency.</li>
+<li>Large systems combine data, tensor, and pipeline parallelism, with serving adding batching and KV-cache management.</li>
+</ul></div>

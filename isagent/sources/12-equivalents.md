@@ -60,3 +60,12 @@ Consolidated cross-ISA equivalent tables. Each row maps one component concept ac
 | TPU MXU | systolic array | (MXU) | `[not-checked]` |
 | Ascend Cube | 16x16x16 cube | (Cube) | `[not-checked]` |
 | Hexagon HMX | (matrix unit) | (HMX) | not in QEMU |
+
+<div class="takeaways"><strong>Takeaways — Cross-ISA equivalents</strong>
+<ul>
+<li>This master chapter consolidates one-concept-per-row equivalent tables across families, carrying not-checked and proprietary gap marks through rather than inventing mappings.</li>
+<li>The matrix multiply-accumulate table aligns int8, f16/bf16, fp8, block-scaled, and sparse forms across AMX, SME/SVE2, POWER MMA, PTX MMA families, AMD MFMA/WMMA, and Intel DPAS, with differing accumulator structures per family.</li>
+<li>The vector table contrasts fixed-width and scalable-vector designs and their masking or predication mechanisms, and the atomics table maps compare-exchange, fetch-add, and barriers per family alongside each family's named memory model.</li>
+<li>The data-movement table covers unit-stride and indexed loads, conversions, prefetch, and cache management, while explicitly leaving the memory-ordering deep dive to aihw.</li>
+<li>The closing dataflow comparison classifies each matrix path as tile outer-product, ger outer-product, warp or warpgroup MMA, or systolic, with its accumulator storage noted per family.</li>
+</ul></div>
