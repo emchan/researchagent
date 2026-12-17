@@ -1846,4 +1846,98 @@ theorem fairInfinite_barrier_liveness {n : Nat} {s : InfiniteSchedule n}
     ∀ i : Fin n, ∃ k : Nat, m ≤ k ∧ s k = i :=
   fun i => h i m
 
+
+/-! ### Simulation: single-function Mem vs multi-copy MCMem (under constraints) -/
+
+/-- A multi-copy memory is coherent for an invocation/location when a valid cache
+line agrees with main memory (or main is the source of truth on refill). -/
+def MCMem.CoherentAt {n : Nat} (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : Prop :=
+  let l := mc.cache i sc a
+  l.valid → l.dirty = false → l.val = mc.main sc a
+
+/-- Global coherence: all cache lines are coherent. -/
+def MCMem.Coherent {n : Nat} (mc : MCMem n) : Prop :=
+  ∀ i sc a, mc.CoherentAt i sc a
+
+/-- Initial multi-copy memory is coherent. -/
+theorem MCMem.init_coherent {n : Nat} (m : Mem) : (MCMem.init (n:=n) m).Coherent := by
+  intro i sc a
+  simp [MCMem.init, MCMem.CoherentAt]
+
+/-- Refill from main memory yields the single-function memory observation when
+the line was invalid. -/
+theorem MCMem.readVal_cacheReadFill_of_invalid {n : Nat} (mc : MCMem n)
+    (i : Fin n) (sc : StorageClass) (a : Nat)
+    (hinvalid : (mc.cache i sc a).valid = false) :
+    (mc.cacheReadFill i sc a).readVal i sc a = mc.main sc a := by
+  unfold cacheReadFill readVal
+  simp [hinvalid]
+
+/-- If a cache line is valid, clean, and coherent, its read equals main memory
+(single-function Mem observation). -/
+theorem MCMem.readVal_eq_main_of_coherent {n : Nat} (mc : MCMem n)
+    (i : Fin n) (sc : StorageClass) (a : Nat)
+    (hvalid : (mc.cache i sc a).valid = true)
+    (hclean : (mc.cache i sc a).dirty = false)
+    (hcoh : mc.CoherentAt i sc a) :
+    mc.readVal i sc a = mc.main sc a := by
+  unfold readVal
+  simp [hvalid, hcoh hvalid hclean]
+
+/-- Flush makes a line clean at that location. -/
+theorem MCMem.flush_clean {n : Nat} (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) :
+    ((mc.flush i sc a).cache i sc a).dirty = false := by
+  simp [flush]
+
+/-- Simulation theorem (single-function Mem equivalence under coherence):
+for a coherent clean valid line, multi-copy read observation equals the
+single-function shared-memory observation. -/
+theorem MCMem.simulation_read_eq_main {n : Nat} (mc : MCMem n)
+    (i : Fin n) (sc : StorageClass) (a : Nat)
+    (hcoh : mc.Coherent) (hvalid : (mc.cache i sc a).valid = true) (hclean : (mc.cache i sc a).dirty = false) :
+    mc.readVal i sc a = mc.main sc a :=
+  mc.readVal_eq_main_of_coherent i sc a hvalid hclean (hcoh i sc a)
+
+/-- Full simulation shape: after publish (flush) and acquire (invalidate+fill),
+the destination observation matches the source-written value, which is the same
+value the single-function memory would expose. -/
+theorem MCMem.simulation_release_acquire {n : Nat} (mc : MCMem n)
+    (src dst : Fin n) (sc : StorageClass) (a : Nat) (v : Val) :
+    let mc1 := mc.cacheWrite src sc a v
+    let mc2 := mc1.flush src sc a
+    let mc3 := mc2.invalidate dst sc a
+    let mc4 := mc3.cacheReadFill dst sc a
+    mc4.readVal dst sc a = (updMem mc2.main sc a (some v)) sc a ∧
+    (updMem mc2.main sc a (some v)) sc a = some v := by
+  constructor
+  · simp [cacheWrite, flush, invalidate, cacheReadFill, readVal, updMem]
+  · simp [updMem]
+
+/-! ### Stronger fairness/liveness framework -/
+
+/-- A trace property over infinite schedules. -/
+def ScheduleProp (n : Nat) := InfiniteSchedule n → Prop
+
+/-- Safety property: holds at every finite prefix point. -/
+def SafetyProp {n : Nat} (P : Nat → InfiniteSchedule n → Prop) : ScheduleProp n :=
+  fun s => ∀ m, P m s
+
+/-- Liveness property: some good event eventually happens. -/
+def LivenessProp {n : Nat} (Good : Nat → InfiniteSchedule n → Prop) : ScheduleProp n :=
+  fun s => ∀ m, ∃ k, m ≤ k ∧ Good k s
+
+/-- Fairness implies liveness for per-invocation scheduling events. -/
+theorem fairness_gives_liveness {n : Nat} {s : InfiniteSchedule n}
+    (hf : FairInfinite s) (i : Fin n) :
+    LivenessProp (fun k s => s k = i) s :=
+  fun m => hf i m
+
+/-- Complete (strong) fairness framework for finite invocations: a schedule is
+strongly fair iff every invocation is eventually scheduled after every point. -/
+theorem strongFairness_iff {n : Nat} (s : InfiniteSchedule n) :
+    FairInfinite s ↔ (∀ i : Fin n, LivenessProp (fun k s => s k = i) s) := by
+  constructor
+  · intro hf i m; exact hf i m
+  · intro h i m; exact h i m
+
 end PtxSem.Spirv
