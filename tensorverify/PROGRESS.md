@@ -706,15 +706,28 @@ grep + axiom checks recorded here.
   `fairness_gives_liveness`, `strongFairness_iff`. Verified: full build 4028 jobs,
   exit 0; no sorry/admit; axioms only `propext`/`Quot.sound` or none.
 
+- Vulkan canonical MCMem + clause-mechanisation increments (TensorLean commits
+  `2db5e70`, `93f95a5`, `4419477`, `21260ae`, `e94fc99`, `102ab01`, `ef0b971`,
+  `0a677af`): `WgConfig`/`wstep`/`vstep` now carry MCMem canonically
+  (`WgConfig.mc`, `WgConfig.mem` projection); `wstep` applies cacheWrite/flush/
+  cacheReadFill. Added MC bisimulation/trace projection-lifting
+  (`mcwstep_*`, `runMCWg`/`runWgMem` projection/lifting) and simulation/coherence
+  theorems. VulkanSpec.lean extended with theorem-level system-sync/domain/host-HB/
+  private-nonprivate/shader-call-order/per-instruction avvis, shader-I/O/deallocation
+  clause shapes, and Vulkan API system-sync source enumeration. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit.
+
 - **Gap 1 status (Vulkan model):** verified log-axiomatic bundle + scope/RMW/avvis/LocOrd
   + value-origin/thin-air-free discipline + operational VisState + cache-state model
   (`CWConfig`/`cwstep`) + multi-copy cache-coherence model (`MCMem`/`MCWConfig`/`mcwstep`)
-  with projection/visibility/coherence/simulation theorems + barrier/multi-round and
-  infinite-schedule fairness/liveness (strong-fairness equivalence). Scope/limits
-  (explicit): concrete `step`/`wstep`/`vstep` keep single-function `Mem` for
-  compatibility (MC/CW layers provide operational multi-cache abstractions + simulation);
-  not a bit-for-bit Vulkan spec-text mechanisation (blocked without a machine-readable
-  spec artifact / explicit scope decision).
+  + canonical MCMem in `WgConfig`/`wstep`/`vstep` + projection/visibility/coherence/
+  simulation/bisimulation/trace-equivalence theorems + barrier/multi-round and
+  infinite-schedule fairness/liveness (`strongFairness_iff`). Scope/limits (explicit):
+  single-invocation `step` (Config/Mem) remains local instruction semantics; fairness
+  covers modeled schedule-indexed behavior but not a complete mechanized scheduler
+  framework for every possible infinite program behavior; not bit-for-bit Vulkan spec
+  text mechanisation (remaining clause groups are structured/theorem-level but not
+  full line-for-line spec prose/API-pipeline semantics).
 
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).

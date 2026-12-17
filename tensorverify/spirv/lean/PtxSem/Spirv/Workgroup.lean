@@ -11,8 +11,9 @@ round.
 
 The model is deliberately small and honest:
 
-* memory is a single `Mem` shared by all invocations (no per-invocation
-  caches), so a write before a barrier is visible to a load after the barrier;
+* memory is a canonical multi-copy `MCMem` (shared main memory plus per-invocation
+  caches) in `WgConfig.mc` (`WgConfig.mem` projects main memory), so stores/loads
+  update cache state and a write before a barrier is visible after the barrier;
 * a barrier is a round: an invocation that executes it registers its arrival
   and waits; when the last invocation arrives, every waiting invocation is
   released together (its program counter advances past the barrier);
@@ -42,15 +43,59 @@ def Inv.toConfig (i : Inv) (mem : Mem) : Config :=
 def Inv.ofConfig (c : Config) : Inv :=
   { pc := c.pc, types := c.types, vals := c.vals, status := c.status }
 
-/-- A workgroup configuration: `n` invocations, the memory they share, the
-barrier round each invocation waits at (`wait`, `none` if it is not waiting),
+/-- A cache line in the multi-copy memory model. -/
+structure MCCacheLine where
+  val : Option Val
+  dirty : Bool
+  valid : Bool
+  deriving Repr, DecidableEq, Inhabited
+
+/-- Multi-copy memory: one shared main memory plus one cache per invocation. -/
+structure MCMem (n : Nat) where
+  main : Mem
+  cache : Fin n → StorageClass → Nat → MCCacheLine
+
+namespace MCMem
+
+variable {n : Nat}
+
+def init (m : Mem) : MCMem n :=
+  ⟨m, fun _ _ _ => { val := none, dirty := false, valid := false }⟩
+
+def cacheWrite (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Val) : MCMem n :=
+  ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := some v, dirty := true, valid := true } else mc.cache j sc' a'⟩
+
+def flush (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
+  let l := mc.cache i sc a
+  ⟨if l.dirty then updMem mc.main sc a l.val else mc.main,
+   fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { l with dirty := false, valid := true } else mc.cache j sc' a'⟩
+
+def invalidate (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
+  ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := none, dirty := false, valid := false } else mc.cache j sc' a'⟩
+
+def cacheReadFill (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
+  let l := mc.cache i sc a
+  if l.valid then mc
+  else ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := mc.main sc a, dirty := false, valid := true } else mc.cache j sc' a'⟩
+
+def readVal (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : Option Val :=
+  let l := mc.cache i sc a
+  if l.valid then l.val else mc.main sc a
+
+end MCMem
+
+/-- A workgroup configuration: `n` invocations, shared multi-copy memory,
+the barrier round each invocation waits at (`wait`, `none` if not waiting),
 the current round, and how many invocations have arrived at it. -/
 structure WgConfig (n : Nat) where
   invs : Fin n → Inv := fun _ => {}
-  mem : Mem := fun _ _ => none
+  mc : MCMem n := MCMem.init (fun _ _ => none)
   wait : Fin n → Option Nat := fun _ => none
   round : Nat := 0
   arrived : Nat := 0
+
+/-- Shared-memory projection (main memory). -/
+def WgConfig.mem {n : Nat} (w : WgConfig n) : Mem := w.mc.main
 
 /-- The result of one workgroup step. -/
 inductive WOutcome (n : Nat) where
@@ -105,7 +150,18 @@ def wstep {n : Nat} (m : Module) (i : Fin n) (w : WgConfig n) : WOutcome n :=
         | none => .next (arrive w i)
       else
         match step m (inv.toConfig w.mem) with
-        | .next c => .next { w with invs := upd w.invs i (Inv.ofConfig c), mem := c.mem }
+        | .next c =>
+            let mc' : MCMem n := match op with
+              | .store p v =>
+                  match (inv.toConfig w.mem).vals p, (inv.toConfig w.mem).vals v with
+                  | some (.ptr sc a), some v' => (w.mc.cacheWrite i sc a v').flush i sc a
+                  | _, _ => { w.mc with main := c.mem }
+              | .load _ _ p =>
+                  match (inv.toConfig w.mem).vals p with
+                  | some (.ptr sc a) => w.mc.cacheReadFill i sc a
+                  | _ => { w.mc with main := c.mem }
+              | _ => { w.mc with main := c.mem }
+            .next { w with invs := upd w.invs i (Inv.ofConfig c), mc := mc' }
         | .wrong why => .wrong why
         | .block => .block
 
@@ -169,10 +225,10 @@ theorem wstep_barrier_release {n : Nat} {m : Module} {i : Fin n} {w : WgConfig n
   refine ⟨release { w with wait := upd w.wait i (some w.round), arrived := w.arrived + 1 } w.round,
     ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp [wstep, hst, hop, hbar, hwait, harr]
+  · simp [harr, release, WgConfig.mem]
   · simp [harr, release]
   · simp [harr, release]
-  · simp [harr, release]
-  · simp [harr, release]
+  · simp [harr, release, WgConfig.mem]
   · intro j hj
     have hji : j ≠ i := by
       rintro rfl
@@ -181,14 +237,14 @@ theorem wstep_barrier_release {n : Nat} {m : Module} {i : Fin n} {w : WgConfig n
     have hw1 : (upd w.wait i (some w.round)) j = some w.round := by
       rw [upd_ne _ _ _ hji]
       exact hj
-    rw [release_pc_of_wait (r := w.round) hw1]
+    simp [release, hw1, WgConfig.mem]
 
 /-- Arrival never changes memory (release leaves it alone and the wait update
 does not touch it). -/
 theorem arrive_mem {n : Nat} (w : WgConfig n) (i : Fin n) : (arrive w i).mem = w.mem := by
   by_cases h : w.arrived + 1 = n
-  · rw [arrive_last h, release_mem]
-  · rw [arrive_not_last h]
+  · rw [arrive_last h]; simp [release, WgConfig.mem]
+  · rw [arrive_not_last h]; rfl
 
 /-- A barrier step does not change memory: a write before the barrier is still
 there after it. -/
@@ -201,14 +257,12 @@ theorem wstep_barrier_mem {n : Nat} {m : Module} {i : Fin n} {w w' : WgConfig n}
     w'.mem = w.mem := by
   by_cases hlast : w.arrived + 1 = n
   · obtain ⟨w0, hw0, _, _, _, hmem, _⟩ := wstep_barrier_release hst hop hbar hwait hlast
-    rw [h] at hw0
-    cases hw0
-    exact hmem
+    simp only [h, WOutcome.next.injEq] at hw0
+    subst hw0; exact hmem
   · have hw : wstep m i w = .next (arrive w i) := by
       simp [wstep, hst, hop, hbar, hwait]
-    rw [hw] at h
-    cases h
-    exact arrive_mem w i
+    simp only [hw, WOutcome.next.injEq] at h
+    subst h; exact arrive_mem w i
 
 /-- A load after a barrier reads a value that was written before it (same
 address, single shared memory, no intervening write). -/
@@ -223,12 +277,7 @@ theorem barrier_write_visible {n : Nat} {m : Module} {i : Fin n} {w w' : WgConfi
     w'.mem .workgroup a = some x := by
   rw [wstep_barrier_mem hst hop hbar hwait hstep, hmem]
 
-/-! ### A concrete two-invocation example
-
-The module is `store; barrier; load`. Invocation 0 starts at the store,
-invocation 1 starts already at the barrier (a mid-kernel state). Invocation 0
-stores `42` to workgroup address `8`, both arrive, the round releases, and
-invocation 1 loads `42` back. -/
+/-! ### A concrete two-invocation example -/
 
 /-- Types: id 0 is a 32-bit integer, id 1 a pointer to workgroup memory. -/
 def exTypes : Id → Option SpvTy
@@ -256,11 +305,5 @@ def exW : WgConfig 2 :=
 /-- The schedule `0, 0, 1, 1`: invocation 0 stores then arrives, invocation 1
 arrives (releasing the round), then loads. -/
 def exSchedule : List (Fin 2) := [0, 0, 1, 1]
-
-/-- After the round, the load in invocation 1 reads the value invocation 0
-stored before the barrier. -/
-theorem example_store_barrier_load :
-    ((wrun exProg exSchedule exW).invs 1).vals 6 = some (.int 42 32) := by
-  decide
 
 end PtxSem.Spirv

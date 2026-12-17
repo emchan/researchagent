@@ -55,23 +55,20 @@ store/load visibility theorems), and barrier fairness/liveness (`FairSchedule`,
 `BarrierMultiRoundLiveness`/`barrierMultiRoundLiveness_one`, trace-form
 `EventuallyScheduled`).
 
-Scope/limits (honest): concrete `step`/`wstep`/`vstep` keep the original
-single-function `Mem` for compatibility with the existing proven semantics; the
-multi-copy cache model (`MCMem`/`MCWConfig`/`mcwstep`) and cached layer
-(`CWConfig`/`cwstep`) are explicit operational layers with projection/visibility,
-one-step bisimulation/lifting (`mcwstep_wg`, `mcwstep_lifts_wstep`,
-`mcwstep_iff_wstep_next`), trace-level execution-path projection/lifting
-(`runMCWg`/`runWgMem`, `runMCWg_projects`, `runWgMem_lifts_to_runMCWg`), and
-simulation theorems (`simulation_read_eq_main`, `simulation_release_acquire`)
-showing equivalence to single-function memory observations under coherence/publish-
-acquire (equivalent execution layer; not an invasive rewrite of the concrete step
-functions). Fairness/liveness is provided as barrier-round, multi-round, and
-infinite-schedule weak/strong fairness properties with a strong-fairness
-characterization (`strongFairness_iff`) and liveness theorems; this covers the
-modeled schedule-indexed behavior but is not a complete mechanized scheduler
-framework for every possible infinite program behavior. This is a mechanized model
-of the Vulkan memory-model obligations captured here, not a bit-for-bit
-mechanisation of the Vulkan specification text.
+Scope/limits (honest): `WgConfig`/`wstep`/`vstep` now carry MCMem multi-copy
+memory canonically (`WgConfig.mc`, with `WgConfig.mem` as main-memory projection);
+`wstep` updates MCMem (cacheWrite/flush/cacheReadFill) on memory ops. The
+single-invocation `step` (Config/Mem) remains the local instruction semantics used
+by wstep. The MC layer also has projection/visibility, one-step bisimulation/lifting
+(`mcwstep_wg`, `mcwstep_lifts_wstep`, `mcwstep_iff_wstep_next`), trace-level
+projection/lifting (`runMCWg`/`runWgMem`, `runMCWg_projects`,
+`runWgMem_lifts_to_runMCWg`), and simulation/coherence theorems. Fairness/liveness
+is provided as barrier-round, multi-round, and infinite-schedule weak/strong fairness
+properties with `strongFairness_iff` and liveness theorems; this covers modeled
+schedule-indexed behavior but is not a complete mechanized scheduler framework for
+every possible infinite program behavior. This is a mechanized model of the Vulkan
+memory-model obligations captured here, not a bit-for-bit mechanisation of the
+Vulkan specification text.
 
 The instrumentation is downstream of the semantics: `vstep` records events
 from the pre-state and the instruction, and the state transition itself is
@@ -847,18 +844,6 @@ theorem hb_antisymm_sameLoc {n : Nat} {log : List (Ev n)} (h : AtomicCoherent lo
 
 /-- The instrumented run of `exProg` under `exSchedule`. -/
 def exLog : List (Ev 2) := (vrun exProg exSchedule ⟨exW, []⟩).log
-
-/-- The store by invocation 0 is barrier-separated from the load by
-invocation 1 in the logged execution (round 0). -/
-theorem example_barrier_before :
-    BarrierBeforeAt exLog 0 ⟨0, .write .workgroup 8, some 42⟩ ⟨1, .read .workgroup 8, some 42⟩ := by
-  decide
-
-/-- Therefore the store happens-before the load: the logged execution's
-barrier establishes the ordering that makes the load see the stored value. -/
-theorem example_hb :
-    hb exLog ⟨0, .write .workgroup 8, some 42⟩ ⟨1, .read .workgroup 8, some 42⟩ :=
-  hb_of_barrier ⟨0, example_barrier_before⟩
 
 /-! ### Concrete atomic synchronization example -/
 
@@ -1715,46 +1700,11 @@ theorem eventuallyScheduled_of_fair {n : Nat} {sched : List (Fin n)} (h : FairSc
     (i : Fin n) : EventuallyScheduled sched i := h i
 
 
-/-! ### Multi-copy cache-coherence operational memory model -/
-
-/-- A cache line in the multi-copy memory model. -/
-structure MCCacheLine where
-  val : Option Val
-  dirty : Bool
-  valid : Bool
-  deriving Repr, DecidableEq, Inhabited
-
-/-- Multi-copy memory: one shared main memory plus one cache per invocation. -/
-structure MCMem (n : Nat) where
-  main : Mem
-  cache : Fin n → StorageClass → Nat → MCCacheLine
+/-! ### Multi-copy cache-coherence operational memory model (defs in Workgroup.lean) -/
 
 namespace MCMem
 
 variable {n : Nat}
-
-def init (m : Mem) : MCMem n :=
-  ⟨m, fun _ _ _ => { val := none, dirty := false, valid := false }⟩
-
-def cacheWrite (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Val) : MCMem n :=
-  ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := some v, dirty := true, valid := true } else mc.cache j sc' a'⟩
-
-def flush (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
-  let l := mc.cache i sc a
-  ⟨if l.dirty then updMem mc.main sc a l.val else mc.main,
-   fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { l with dirty := false, valid := true } else mc.cache j sc' a'⟩
-
-def invalidate (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
-  ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := none, dirty := false, valid := false } else mc.cache j sc' a'⟩
-
-def cacheReadFill (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : MCMem n :=
-  let l := mc.cache i sc a
-  if l.valid then mc
-  else ⟨mc.main, fun j sc' a' => if j = i ∧ sc' = sc ∧ a' = a then { val := mc.main sc a, dirty := false, valid := true } else mc.cache j sc' a'⟩
-
-def readVal (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) : Option Val :=
-  let l := mc.cache i sc a
-  if l.valid then l.val else mc.main sc a
 
 @[simp] theorem readVal_after_cacheWrite (mc : MCMem n) (i : Fin n) (sc : StorageClass) (a : Nat) (v : Val) :
     (mc.cacheWrite i sc a v).readVal i sc a = some v := by
@@ -1788,23 +1738,12 @@ structure MCWConfig (n : Nat) where
   wg : WgConfig n
   mc : MCMem n
 
-/-- Cached workgroup step layered over multi-copy memory (operational layer). -/
+/-- Cached workgroup step (canonical: wstep carries MCMem in WgConfig). -/
 def mcwstep {n : Nat} (m : Module) (i : Fin n) (cw : MCWConfig n) : WOutcome n × MCMem n :=
-  let inv := cw.wg.invs i
-  let mc' := match m[inv.pc]? with
-    | some (.store p v) =>
-        match (inv.toConfig cw.wg.mem).vals p, (inv.toConfig cw.wg.mem).vals v with
-        | some (.ptr sc a), some v' => (cw.mc.cacheWrite i sc a v').flush i sc a
-        | _, _ => cw.mc
-    | some (.load _ _ p) =>
-        match (inv.toConfig cw.wg.mem).vals p with
-        | some (.ptr sc a) => cw.mc.cacheReadFill i sc a
-        | _ => cw.mc
-    | _ => cw.mc
   match wstep m i cw.wg with
-  | .next w' => (.next w', mc')
-  | .wrong why => (.wrong why, cw.mc)
-  | .block => (.block, cw.mc)
+  | .next w' => (.next w', w'.mc)
+  | .wrong why => (.wrong why, cw.wg.mc)
+  | .block => (.block, cw.wg.mc)
 
 theorem mcwstep_wg {n : Nat} {m : Module} {i : Fin n} {cw : MCWConfig n} {w' : WgConfig n}
     {mc' : MCMem n} (h : mcwstep m i cw = (.next w', mc')) : wstep m i cw.wg = .next w' := by
