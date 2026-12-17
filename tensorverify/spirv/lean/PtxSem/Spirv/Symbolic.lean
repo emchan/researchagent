@@ -55,6 +55,11 @@ inductive SymExpr where
   dividend this equals the truncated form `intBin` uses for signed
   types. -/
   | shr (w : Nat) (a b : SymExpr)
+  /-- Integer comparison at width `w` (`OpIEqual` and friends): the
+  operands are width-reduced and compared per `intCmp` (the signed
+  variants reinterpret them as two's-complement), yielding the integer
+  0/1 — the subset's representation of booleans. -/
+  | icmp (w : Nat) (c : ICmp) (a b : SymExpr)
   deriving Repr, DecidableEq
 
 /-- Evaluate an expression under a valuation of its variables. `ite` takes the
@@ -85,6 +90,8 @@ def SymExpr.eval (σ : Nat → Int) : SymExpr → Int
     if (b.eval σ % 2 ^ w).toNat < w then
       (a.eval σ % 2 ^ w) / (2 ^ (b.eval σ % 2 ^ w).toNat)
     else 0
+  | .icmp w c a b =>
+    if intCmp c w (a.eval σ % 2 ^ w) (b.eval σ % 2 ^ w) then 1 else 0
 
 @[simp] theorem SymExpr.eval_add (σ : Nat → Int) (a b : SymExpr) :
     (SymExpr.add a b).eval σ = a.eval σ + b.eval σ := rfl
@@ -236,6 +243,7 @@ def SymExpr.simplify : SymExpr → SymExpr
   | .idiv w trunc a b => .idiv w trunc a.simplify b.simplify
   | .imod w trunc a b => .imod w trunc a.simplify b.simplify
   | .shr w a b => .shr w a.simplify b.simplify
+  | .icmp w c a b => .icmp w c a.simplify b.simplify
 
 /-- Simplify a register value's expression. -/
 def SymVal.simplify : SymVal → SymVal
@@ -348,6 +356,9 @@ theorem SymExpr.eval_simplify (σ : Nat → Int) : ∀ e : SymExpr, e.simplify.e
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
   | .shr _ a b => by
+    simp only [SymExpr.simplify, SymExpr.eval,
+      SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
+  | .icmp _ _ a b => by
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
 
@@ -1710,6 +1721,20 @@ each supported instruction's step is sound against the concrete `exec`
 (`step_ibin_sound`, `step_load_sound`, `step_store_sound`, `step_fadd_sound`),
 reusing the instruction soundness lemmas above. -/
 
+/-- Symbolic `OpIEqual` and friends: the operands are simplified and the
+comparison yields the integer 0/1 at the first operand's width. -/
+def SymRegs.symIcmp (s : SymRegs) (cmp : ICmp) (r a b : Id) : SymRegs :=
+  match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
+  | some (.int wa ea), some (.int _ eb) => upd s r (some (.int wa (SymExpr.icmp wa cmp ea eb)))
+  | _, _ => s
+
+theorem SymRegs.symIcmp_eq {s : SymRegs} {cmp : ICmp} {r a b : Id} {wa wb : Nat}
+    {ea eb : SymExpr}
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb)) :
+    s.symIcmp cmp r a b =
+      upd s r (some (.int wa (SymExpr.icmp wa cmp ea.simplify eb.simplify))) := by
+  simp [SymRegs.symIcmp, ha, hb, SymVal.simplify]
+
 /-- The register effect of one instruction (unchanged for unsupported ones). -/
 def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .ibin op _ r a b => s.symIBin op r a b
@@ -1721,6 +1746,7 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .uconvert _ r a => s.symUConvert r a
   | .sconvert _ r a => s.symUConvert r a
   | .shl _ r a b => s.symShl r a b
+  | .icmp c _ r a b => s.symIcmp c r a b
   | _ => s
 
 
@@ -2315,6 +2341,66 @@ theorem step_ibin_shr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c'
     MatchWith σ (st.step sm (.ibin op ty r a b)).1 (st.step sm (.ibin op ty r a b)).2 c' :=
   ⟨symIBin_shr_sound hM.1 hty ha hb hwa hwb hop hexec, hM.2⟩
 
+/-- **Step soundness for the integer comparisons** (`OpIEqual` and
+friends): the boolean result is the integer 0/1, so the symbolic
+evaluation (per `intCmp` on the width-reduced operands) matches `exec`
+directly. -/
+theorem symIcmp_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {cmp : ICmp} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some .bool)
+    (ha : s a = some (.int wa ea)) (hb : s b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    Match σ (s.symIcmp cmp r a b) sm c' := by
+  have hca : c.vals a = some (.int (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.1 a wa ea ha
+  have hcb : c.vals b = some (.int (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.1 b wb eb hb
+  simp only [exec, hty, hca, hcb, ite_true, true_and] at hexec
+  cases hexec
+  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    rw [SymRegs.symIcmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals, hwa]
+      simp only [SymExpr.eval, SymExpr.eval_simplify, hwa]
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc a' hj
+    rw [SymRegs.symIcmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc a' hj
+  · intro j w' e' hj
+    rw [SymRegs.symIcmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2 j w' e' hj
+
+/-- Step soundness for an integer comparison via `SymState`. -/
+theorem step_icmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : ICmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.icmp cmp ty r a b)).1 (st.step sm (.icmp cmp ty r a b)).2 c' :=
+  ⟨symIcmp_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
+
 /-- Step soundness for a load through `SymState`. -/
 theorem step_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r p : Id} {sc : StorageClass} {ae : SymExpr} {w : Nat} {sg : Bool}
@@ -2577,6 +2663,53 @@ theorem stepSimp_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SMe
     MatchWith σ (st.stepSimp sm (.ibin op ty r a b)).1 (st.stepSimp sm (.ibin op ty r a b)).2 c' :=
   simplify_matchWith_sound (step_ibin_bitwise_sound hM hty ha hb hwa hwb hop hexec)
 
+/-- The simplified division/remainder step is sound. -/
+theorem stepSimp_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.ibin op ty r a b)).1 (st.stepSimp sm (.ibin op ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_ibin_divmod_sound hM hty ha hb hwa hwb hop hexec)
+
+/-- The simplified shift-left step is sound. -/
+theorem stepSimp_ibin_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shl)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.ibin op ty r a b)).1 (st.stepSimp sm (.ibin op ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_ibin_shl_sound hM hty ha hb hwa hwb hop hexec)
+
+/-- The simplified shift-right step is sound. -/
+theorem stepSimp_ibin_shr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.ibin op ty r a b)).1 (st.stepSimp sm (.ibin op ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_ibin_shr_sound hM hty ha hb hwa hwb hop hexec)
+
+/-- The simplified integer-comparison step is sound. -/
+theorem stepSimp_icmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : ICmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.icmp cmp ty r a b)).1 (st.stepSimp sm (.icmp cmp ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_icmp_sound hM hty ha hb hwa hwb hexec)
+
 /-- The simplified load step is sound. -/
 theorem stepSimp_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r p : Id} {sc : StorageClass} {ae : SymExpr} {w : Nat} {sg : Bool}
@@ -2739,6 +2872,53 @@ theorem stepPre_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SMem
     MatchWith σ (st.stepPre sm (.ibin op ty r a b)).1 (st.stepPre sm (.ibin op ty r a b)).2 c' :=
   step_ibin_bitwise_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hop hexec
 
+/-- The pre-simplified division/remainder step is sound. -/
+theorem stepPre_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.simplify.regs a = some (.int wa ea)) (hb : st.simplify.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.ibin op ty r a b)).1 (st.stepPre sm (.ibin op ty r a b)).2 c' :=
+  step_ibin_divmod_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hop hexec
+
+/-- The pre-simplified shift-left step is sound. -/
+theorem stepPre_ibin_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.simplify.regs a = some (.int wa ea)) (hb : st.simplify.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shl)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.ibin op ty r a b)).1 (st.stepPre sm (.ibin op ty r a b)).2 c' :=
+  step_ibin_shl_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hop hexec
+
+/-- The pre-simplified shift-right step is sound. -/
+theorem stepPre_ibin_shr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.simplify.regs a = some (.int wa ea)) (hb : st.simplify.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.ibin op ty r a b)).1 (st.stepPre sm (.ibin op ty r a b)).2 c' :=
+  step_ibin_shr_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hop hexec
+
+/-- The pre-simplified integer-comparison step is sound. -/
+theorem stepPre_icmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : ICmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.simplify.regs a = some (.int wa ea)) (hb : st.simplify.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.icmp cmp ty r a b)).1 (st.stepPre sm (.icmp cmp ty r a b)).2 c' :=
+  step_icmp_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
 /-- The pre-simplified load step is sound. -/
 theorem stepPre_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r p : Id} {sc : StorageClass} {ae : SymExpr} {w : Nat} {sg : Bool}
@@ -2898,6 +3078,57 @@ theorem stepPaths_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SM
     (step_ibin_bitwise_sound hM hty ha hb hwa hwb hop hexec)
 
 /-- Path-sensitive step soundness for `OpStore`. -/
+theorem stepPaths_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .sdiv ∨ op = .udiv ∨ op = .smod ∨ op = .umod)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_ibin_divmod_sound hM hty ha hb hwa hwb hop hexec)
+
+theorem stepPaths_ibin_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shl)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_ibin_shl_sound hM hty ha hb hwa hwb hop hexec)
+
+theorem stepPaths_ibin_shr_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.int w sg))
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hop : op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_ibin_shr_sound hM hty ha hb hwa hwb hop hexec)
+
+theorem stepPaths_icmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : ICmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.icmp cmp ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_icmp_sound hM hty ha hb hwa hwb hexec)
+
 theorem stepPaths_store_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {p v : Id} {sc : StorageClass} {ae : SymExpr} {vv : SymVal}
     (hM : MatchWith σ st sm c)

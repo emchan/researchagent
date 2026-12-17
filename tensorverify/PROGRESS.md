@@ -1208,3 +1208,40 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 15 checked
 declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4 continued: integer comparison family (TensorLean 5b2295b)
+
+New `Op.icmp` instruction family (`OpIEqual` and friends) end to end:
+
+- **Syntax**: `ICmp` (eq/ne + six signed/unsigned variants) and
+  `Op.icmp`; the boolean result is represented as the integer 0/1 at
+  the operands' width — the representation `OpSelect` already consumes
+  as its condition.
+- **Semantics**: `signedOf` (two's-complement reinterpretation of the
+  stored representative) and `intCmp`; exec case with result-type
+  (bool), operand-integer and width checks.
+- **Symbolic**: `SymExpr.icmp` (width-reduced operands, `intCmp`
+  semantics, 0/1 result), simplify/eval_simplify cases,
+  `SymRegs.symIcmp` + `symIcmp_eq`, `stepRegs` dispatch;
+  `symIcmp_sound` + `step_icmp_sound` + `stepSimp`/`stepPre`/
+  `stepPaths` wrappers — the exec width check discharges via `ite_true`
+  so no case split is needed.
+- **Backfill**: `stepSimp`/`stepPre`/`stepPaths` soundness wrappers for
+  the divmod, shl and shr families (they had step soundness but lacked
+  the simplified/pre/path variants the original families have).
+- **Bridge**: `ICmp.toCmp` + `ICmp.setpTy` (signedness carried by the
+  `setp` term's `ITy`), `toTerm` maps icmp to `Fn2.setp`,
+  `toTerm_simplifyFold`/`simplify_supported` cases (commuting square
+  over all seventeen `SymExpr` constructors); bridges
+  `symIcmp_matchTerms(Map)`, `step/stepRegs_icmp_*`,
+  `stepPaths_icmp_matchTermsMap`.
+
+`SPIRV_PORT.md`: comparisons recorded as covered; remaining unmodeled
+surface = logical/bitcast, control flow and shapes.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 16 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).

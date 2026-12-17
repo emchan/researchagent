@@ -568,12 +568,20 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   with `SymExpr.toTerm` mapping shl/shr to `Fn2.shl`/`Fn2.shr` and
   `toTerm_simplifyFold` covering the commuting square for all sixteen constructors;
   `IOp.symSupported` and `SymExpr.ofIBin` are now total over `IOp`, so
-  `SymExpr.ofIBin_unsupported` is vacuous), load/store, fadd/fdiv, select, ineg, copy,
-  uconvert/sconvert (incl. step/stepSimp/stepPre/stepPaths soundness), the dedicated
+  `SymExpr.ofIBin_unsupported` is vacuous), **integer comparisons** (`OpIEqual` and
+  friends via the new `Op.icmp`: `signedOf`/`intCmp` in exec, `SymExpr.icmp` with
+  `symIcmp_sound`/`step_icmp_sound` and `stepSimp`/`stepPre`/`stepPaths` wrappers,
+  `Fn2.setp` result terms via `ICmp.toCmp`/`ICmp.setpTy`, bridges
+  `symIcmp_matchTerms(Map)`/`step*_icmp_*`/`stepPaths_icmp_matchTermsMap`; the boolean
+  result is the integer 0/1 at the operands' width — the representation `OpSelect`
+  already consumes as its condition; the divmod/shl/shr families also gained their
+  `stepSimp`/`stepPre`/`stepPaths` soundness wrappers in this increment), load/store,
+  fadd/fdiv, select, ineg, copy, uconvert/sconvert (incl.
+  step/stepSimp/stepPre/stepPaths soundness), the dedicated
   `OpShl`, barriers/return/atom (frame). `SymExpr.Supported`/`toTerm_eval` (the
-  eval-correspondence fragment) still cover only const/var/add/sub/mul/bitwise — shifts
-  and div/mod translate to terms but stay outside that fragment. Many other SPIR-V ops
-  (comparisons, logical/bitcast, control flow) and shapes remain unmodeled.
+  eval-correspondence fragment) still cover only const/var/add/sub/mul/bitwise — shifts,
+  div/mod and comparisons translate to terms but stay outside that fragment. Many other
+  SPIR-V ops (logical/bitcast, control flow) and shapes remain unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

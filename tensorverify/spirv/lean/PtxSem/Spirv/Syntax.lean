@@ -105,6 +105,14 @@ inductive IOp
   | shr
   deriving Repr, DecidableEq
 
+/-- Integer comparisons of the subset (`OpIEqual` and friends); the signed
+variants interpret the (width-reduced) operands as two's-complement. -/
+inductive ICmp
+  | eq | ne
+  | slt | sle | sgt | sge
+  | ult | ule | ugt | uge
+  deriving Repr, DecidableEq
+
 /-- Float binary operations of the subset (`OpFAdd` and friends). -/
 inductive FOp
   | add
@@ -159,6 +167,10 @@ inductive Op where
   /-- `OpShiftLeftLogical`: the first operand shifted left by the second. -/
   | shl (ty r a b : Id)
   | ibin (op : IOp) (ty id a b : Id)
+  /-- `OpIEqual` and friends: the boolean result is represented as the
+  integer 0/1 at the operands' width (the subset's representation of
+  booleans; `OpSelect` reads its condition as a nonzero integer). -/
+  | icmp (c : ICmp) (ty r a b : Id)
   | fbin (op : FOp) (ty id a b : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)
