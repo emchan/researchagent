@@ -518,6 +518,33 @@ theorem storageClass_nonPrivate_not_private (sc : StorageClass)
     (h : StorageClass.isNonPrivateSC sc = true) : StorageClass.isPrivateSC sc = false := by
   cases sc <;> simp [StorageClass.isNonPrivateSC, StorageClass.isPrivateSC] at h ⊢
 
+/-- Private memory cannot be used for inter-agent communication (clause shape):
+accesses to private storage class are agent-local. -/
+def PrivateAccess {n : Nat} (e : Ev n) : Prop :=
+  match e.kind.loc with
+  | some (sc, _) => StorageClass.isPrivateSC sc = true
+  | none => False
+
+theorem privateAccess_not_nonPrivateSC {n : Nat} {e : Ev n} {sc : StorageClass} {a : Nat}
+    (hloc : e.kind.loc = some (sc, a)) (hpriv : PrivateAccess e) :
+    StorageClass.isPrivateSC sc = true := by
+  simp [PrivateAccess, hloc] at hpriv
+  exact hpriv
+
+/-- Non-private memory can participate in inter-agent visibility/availability. -/
+def NonPrivateAccess {n : Nat} (e : Ev n) : Prop :=
+  match e.kind.loc with
+  | some (sc, _) => StorageClass.isNonPrivateSC sc = true
+  | none => False
+
+theorem nonPrivateAccess_or_privateAccess {n : Nat} (e : Ev n) (sc : StorageClass) (a : Nat)
+    (hloc : e.kind.loc = some (sc, a)) :
+    NonPrivateAccess e ∨ PrivateAccess e := by
+  have h := storageClass_private_or_nonPrivate sc
+  rcases h with h | h
+  · right; simp [PrivateAccess, hloc, h]
+  · left; simp [NonPrivateAccess, hloc, h]
+
 /-! ## Memory Model / Host happens-before (memory-model-inter-thread-happens-before)
 Host operations' happens-before is provided by the host language; represented as
 an explicit strict partial order. -/
