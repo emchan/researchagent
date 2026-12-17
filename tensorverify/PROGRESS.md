@@ -1094,3 +1094,37 @@ system-sync enumeration, inter-thread-HB<SC> + host-HB, shader-call
 order). Remaining goal items: gap 3 (structural original-rf recovery),
 gap 4 (broad ISA push), and the queued tasks (SPIR-V→PTX mapping, ggml
 flash attention, SPIR-V-port-summary.html).
+
+
+## 2026-12-17 — Gap 3 done: commuting toTerm structure equality + original-rf structural recovery (TensorLean 8d99b48)
+
+Completed the recorded "Simplification bridge" remaining gap in
+`Bridge.lean`:
+
+- `SymTerm.simplifyFold` — the term-level mirror of
+  `SymExpr.simplify`'s constant folding: bottom-up folding of
+  `ibin add/sub/mulLo` frames with constant operands (fold iff both
+  constant), every other frame passing through with folded operands.
+- `SymExpr.toTerm_simplifyFold` — the **full commuting structure
+  equality**, unconditional over all 13 `SymExpr` constructors:
+  `e.simplify.toTerm t = SymTerm.simplifyFold (e.toTerm t)`. Structural
+  counterpart of the eval-level `toTerm_simplify_eval`; the add/sub/mul
+  cases split on the operands' simplified forms and close via
+  `emod_add`/`emod_sub`/`emod_mul` (the width-reduction commute), the
+  bitwise cases rewrite with the induction hypotheses, and the
+  unsupported-constructor cases are `rfl` (both sides `.unknown`).
+- `ibin/neg/copy_simplified_term_struct_original` — the
+  **original-rf-shaped structural register-bridge recovery**: each
+  refactored simplified bridge term equals the original-rf-shaped bridge
+  frame with `simplifyFold` applied to its operand leaves (structural
+  counterparts of the existing `*_sem_eq_original` theorems).
+
+`SPIRV_PORT.md`'s simplification-bridge gap note updated: commuting
+equality + structural recovery recorded as done; the only remaining
+aspect is that the `rf.set` sites still store simplified terms
+(recovery is via the structural theorems, not an API reversion).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 5 new declarations:
+`propext` only, no `sorryAx`. Mirror synced (byte-identical).
