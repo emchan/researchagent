@@ -555,8 +555,17 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
 - **Simplification bridge is partly structural, partly semantic (not fully commuting at term structure).**
   `SymExpr/SymVal/SymRegs.simplify` defs were moved earlier (before `symIBin/stepRegs`) to remove the forward-ref blocker. Operand reads are now simplified in `symIBin/symNeg/symCopy/symFAdd/symFDiv/symUConvert/symSelect/symShl` (and `OpSConvert` via `symUConvert`), with soundness/bridge proofs updated. For ibin/neg/copy the register-level SymTerm bridge was refactored to target simplified terms (`ea.simplify.toTerm` / `v.simplify.toTerm`) instead of original rf-term lookup (structural API change). A semantic commuting bridge exists at eval level for the supported fragment (`SymExpr.simplify_supported`, `SymExpr.toTerm_simplify_eval`) and original-rf-shaped semantic recovery exists for simplified ibin/neg/copy bridge terms (`ibin/neg/copy_simplified_term_sem_eq_original`). `stepRegsSimp` + proved `stepPre` equivalence still exist. A full commuting `toTerm`-structure equality now exists: `SymExpr.toTerm_simplifyFold` (`e.simplify.toTerm t = SymTerm.simplifyFold (e.toTerm t)` for every expression, with `SymTerm.simplifyFold` the term-level mirror of `SymExpr.simplify`'s constant folding), and original-rf-shaped structural register-bridge recovery exists for simplified ibin/neg/copy (`ibin/neg/copy_simplified_term_struct_original`: the refactored bridge terms are the original-rf-shaped frames with `simplifyFold` applied to their operand leaves). **Remaining:** the register-level bridge API still stores simplified terms at the `rf.set` sites (recovery is via the structural theorems, not an API reversion); no other `stepRegs` operand-read site remains unsimplified.
 - **Symbolic/exec instruction/semantic coverage remains a subset.** Covered: ibin
-  add/sub/mul/and/or/xor, load/store, fadd/fdiv, select, ineg, copy, uconvert/sconvert (incl. step/stepSimp/stepPre/stepPaths soundness), shl,
-  barriers/return/atom (frame). `IOp.symSupported` / `SymExpr.ofIBin_unsupported` mark the symbolic ibin boundary (unsupported ibin ops fall back to left operand, no soundness claim). Many SPIR-V ops/control-flow/shapes remain unmodeled.
+  add/sub/mul/and/or/xor **and sdiv/udiv/smod/umod** (the division/remainder family now
+  has symbolic step soundness `symIBin_divmod_sound`/`step_ibin_divmod_sound`, the
+  register-level and path-carrying bridges `symIBin_divmod_matchTerms(Map)` /
+  `step*_ibin_divmod_matchTerms(Map)` / `stepPaths_ibin_divmod_matchTermsMap`, and
+  `toTerm`/`toTerm_simplifyFold` cases via `SymExpr.idiv/imod`), load/store, fadd/fdiv,
+  select, ineg, copy, uconvert/sconvert (incl. step/stepSimp/stepPre/stepPaths soundness),
+  shl, barriers/return/atom (frame). `IOp.symSupported` / `SymExpr.ofIBin_unsupported`
+  mark the symbolic ibin boundary (remaining unsupported ibin ops: the `IOp.shl`/`IOp.shr`
+  constructors — unsupported ops fall back to left operand, no soundness claim; `OpSDiv`/
+  `OpUDiv`/`OpSRem`/`OpUMod` via `.ibin` are now supported). Many SPIR-V
+  ops/control-flow/shapes remain unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.

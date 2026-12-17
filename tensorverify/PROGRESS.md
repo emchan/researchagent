@@ -1128,3 +1128,43 @@ Verification per protocol: full `lake -d lean build` in the pinned
 container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 5 new declarations:
 `propext` only, no `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: symbolic coverage of the div/mod ISA family (TensorLean 09d29d8)
+
+Broad ISA push: `OpSDiv`/`OpUDiv`/`OpSRem`/`OpUMod` (`.ibin`
+sdiv/udiv/smod/umod) now cross the symbolic boundary end to end in
+`Symbolic.lean` + `Bridge.lean`:
+
+- `SymExpr.idiv`/`imod` constructors carrying a width and a `trunc`
+  flag: the evaluation mirrors `intBin` exactly (width-reduced operands,
+  `tdiv`/`/` and `tmod`/`%` chosen per flag — Lean's `Int./` is
+  Euclidean, so the flag avoids any cross-convention lemma), with
+  division by zero totalized to 0 where `exec` reports `wrong`.
+- `SymExpr.simplify`/`eval_simplify`/`Supported` surface extended;
+  `IOp.symSupported` and `SymExpr.ofIBin` cover the four ops
+  (`ofIBin_unsupported` still closes: the new ops discharge its premise).
+- `symIBin_divmod_sound` + `step_ibin_divmod_sound`: step soundness —
+  four op cases, `by_cases` on the zero divisor (exec `wrong` branch
+  vs defined branch), Match blocks mirroring `symIBin_sound`.
+- Bridge: `IOp.toIBin` maps div/mod to `IBin.div`/`rem`; `toTerm` maps
+  `idiv`/`imod` to `app2 ibin div/rem`; premise-false cases added to
+  `simplify_supported`/`toTerm_eval`; `toTerm_simplifyFold` cases keep
+  the commuting structure square holding for the new constructors.
+- Full bridge family: `symIBin_divmod_matchTerms(Map)`,
+  `stepRegs`/`step_ibin_divmod_matchTerms(Map)`,
+  `stepPaths_ibin_divmod_matchTermsMap`.
+- `SPIRV_PORT.md` coverage note updated: the symbolic ibin boundary now
+  sits at the `IOp.shl`/`IOp.shr` constructors.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 10 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only (the same
+standard trio as the existing soundness theorems), no `sorryAx`. Mirror
+synced (byte-identical).
+
+With gap 4 started and the div/mod family complete, the remaining goal
+items are: further gap-4 breadth (shl/shr symbolic constructors, other
+SPIR-V ops/control flow) and the queued tasks (SPIR-V→PTX mapping, ggml
+flash attention, SPIR-V-port-summary.html).
