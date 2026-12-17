@@ -3210,3 +3210,9 @@ Directive:
 - User notes (queued for future waves): https://github.com/gvisor/gvisor (container sandboxing — candidate for agentic-ecosystem sandbox isolation + disruptive "AI safety sandbox escape" topics); https://github.com/firecracker-microvm/firecracker (microVM sandboxing — same candidates).
 - Doubleagent directive added (REPORTING.md, README.md, researchagent-podman.sh prompts): scan every shipped page for unescaped generator temp code (placeholder tokens, %s/%d format remnants, {{ }}/{% %} template syntax outside legitimate CSS/JS, __TOKEN__/TODO/FIXME/PLACEHOLDER markers, unconverted evidence-tag markers).
 - isagent spir-v temp-code scan: generated isagent/index.html + dated copies have 0 NUL bytes, no %s/%d/{{ placeholder leaks; literal [not-checked]/[secondary]/[verified] evidence-tag text remains only as accepted honest-gap markers.
+
+## 2026-12-14 (host) — ATE paper + survey-paper tracking directive
+
+- Added arXiv:2612.17438 (Munyikwa et al., "The Agentic Task Ecosystem: A Supply-Side Record of Agentic Automation", submitted 2026-09-24; 694,411 tools / 123,069 MCP listings; O*NET task mapping) to disruptive references via generator new_ref_rows; regenerated disruptive/index.html + dated copy; check-html PASS both (WARN-only, pre-existing dense-table wrap).
+- Added "Survey papers (per-topic tracking, required)" directive to disruptive/README.md: track surveys across all major topics (LLMs, agentic AI, AI systems, rack-scale, RL, + every tracked cluster), tag `(survey)`, count toward ≥10-source bar but never replace primary sources, convert survey taxonomy/open-problems into findings or record why not, honest gap records. Liquid check ok.
+- Uncommitted. No push.

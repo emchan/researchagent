@@ -297,6 +297,28 @@ raised** (rounds with dates + amounts in USD, lead and named investors, total to
 universities where applicable, with sources); record explicit "no commercial spinout found"
 otherwise, and never estimate undisclosed amounts.
 
+### Survey papers (per-topic tracking, required)
+
+Track **survey papers** across all major topics — LLMs, agentic AI, AI systems, rack-scale
+infrastructure, reinforcement learning, and every other topic cluster tracked in this report.
+Survey papers give a good view of disruptive topics: they consolidate a field, date the
+frontier, expose open problems, and show how the field itself frames what matters.
+
+- For **every topic cluster** tracked in the report (per-topic bibliographies,
+  `helpers/venue_trends.py` clusters, and the topic-watch entries above), search for survey
+  papers — "A Survey of …", "SoK", survey + tutorial papers in venue proceedings, arXiv
+  survey listings, journal surveys — and record them in the per-topic bibliography tagged
+  `(survey)`, with PDF link per shared `REPORTING` paper-access rules.
+- Survey papers count toward the ≥10-distinct-sources bar per topic, but never replace
+  primary sources: findings still require primary verification, and survey-derived claims are
+  tagged `reported` until cross-checked against the primary papers the survey cites.
+- When a survey's taxonomy / open-problems section suggests a trend, convert it into findings
+  per the topic floor, or record why not.
+- Topics that do not yet have a dedicated cluster (e.g., agentic AI, rack-scale) are tracked
+  here as survey-watch entries; when a topic matures into findings, create / assign a cluster.
+- Record gaps honestly: if a topic has no recent survey, record the search trail
+  ("no survey found as of <date>") rather than padding.
+
 ## What counts as a trend
 
 Look for **specific, consequential changes**, not generic “AI is changing everything.” Cover:
