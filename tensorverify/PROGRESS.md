@@ -1168,3 +1168,43 @@ With gap 4 started and the div/mod family complete, the remaining goal
 items are: further gap-4 breadth (shl/shr symbolic constructors, other
 SPIR-V ops/control flow) and the queued tasks (SPIR-V→PTX mapping, ggml
 flash attention, SPIR-V-port-summary.html).
+
+
+## 2026-12-17 — Gap 4 continued: shl/shr symbolic coverage, IOp boundary closed (TensorLean d487403)
+
+All twelve `IOp` constructors now cross the symbolic boundary
+(`Symbolic.lean` + `Bridge.lean`):
+
+- `SymExpr.shr` constructor — eval mirrors `intBin`'s shr exactly
+  (width-reduced dividend and shift amount, Euclidean division, zero
+  totalization when the amount is at/past the width).
+- `IOp.symSupported` and `SymExpr.ofIBin` are now **total over `IOp`**
+  (shl → `.shl` with the shift amount reduced mod the operand width,
+  mirroring `symShl`; shr → `.shr`); both former catch-alls removed, so
+  `SymExpr.ofIBin_unsupported` is vacuous (trailing simp dropped).
+- `symIBin_shl_sound` + `step_ibin_shl_sound` — mirrors `symShl`'s
+  `mul_pow_two_emod` argument through the `symIBin` skeleton.
+- `symIBin_shr_sound` + `step_ibin_shr_sound` — `by_cases` on the shift
+  guard and on the result type's signedness; the signed branch closes
+  via `Int.tdiv_eq_ediv` on the non-negative reduced dividend (Lean's
+  `Int./` is Euclidean — confirmed by probe).
+- Bridge: `toTerm` maps shl/shr to `Fn2.shl`/`Fn2.shr`;
+  `toTerm_simplifyFold` updated (shl case now rewrite-based, +shr) so
+  the commuting structure square covers **all sixteen `SymExpr`
+  constructors**; `simplify_supported` +shr.
+- Bridges: shl gets frame-only families (`step_ibin_shl_matchTerms(Map)_frame`
+  + `stepPaths_..._frame`) matching the dedicated `OpShl` frames — the
+  shift destination term is honestly not claimed; shr gets
+  destination-claiming families (`symIBin_shr_matchTerms(Map)`,
+  step/stepRegs wrappers, `stepPaths_ibin_shr_matchTermsMap`).
+
+`SPIRV_PORT.md`: the symbolic ibin boundary is **closed**; remaining
+unmodeled surface = other SPIR-V ops (comparisons, logical/bitcast,
+control flow) and shapes; `Supported`/`toTerm_eval` stays the
+const/var/add/sub/mul/bitwise eval-correspondence fragment.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 15 checked
+declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx`. Mirror synced (byte-identical).
