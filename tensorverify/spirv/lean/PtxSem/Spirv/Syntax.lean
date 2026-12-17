@@ -227,4 +227,19 @@ def Module.targetsResolved (m : Module) : Prop :=
       ∃ id₁ id₂, m[t]? = some (.label id₁) ∧ m[f]? = some (.label id₂)
     | _ => True
 
+/-- Merge-target resolution (bounded merge validation): every
+`OpLoopMerge`/`OpSelectionMerge` target of the module is the position of
+a label instruction. -/
+def Module.mergesResolved (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ => ∃ id, m[t]? = some (.label id)
+    | .selectionMerge t _ => ∃ id, m[t]? = some (.label id)
+    | _ => True
+
+/-- Bounded control-flow well-formedness: branch and merge targets all
+resolve to labels (the full structured-control-flow discipline —
+nesting, dominance, back-edge shape — remains unmodeled). -/
+def Module.cfResolved (m : Module) : Prop :=
+  Module.targetsResolved m ∧ Module.mergesResolved m
+
 end PtxSem.Spirv

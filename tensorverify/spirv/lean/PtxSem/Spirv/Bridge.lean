@@ -55,6 +55,27 @@ theorem targetsResolved_branch_to_label :
   intro p
   fin_cases p <;> simp
 
+/-- A three-instruction construct — label, branch to it, merge to it —
+is control-flow well-formed: all branch and merge targets resolve to
+labels. -/
+theorem cfResolved_label_branch_merge :
+    Module.cfResolved #[.label 0, .branch 0, .selectionMerge 0 0] := by
+  have h1 : Module.targetsResolved #[.label 0, .branch 0, .selectionMerge 0 0] := by
+    intro p
+    fin_cases p <;> simp
+  have h2 : Module.mergesResolved #[.label 0, .branch 0, .selectionMerge 0 0] := by
+    intro p
+    fin_cases p <;> simp
+  exact ⟨h1, h2⟩
+
+/-- A branch past the end of a one-instruction module has no label to
+resolve to. -/
+theorem not_targetsResolved_branch_out_of_range :
+    ¬ Module.targetsResolved #[.branch 5] := by
+  intro h
+  have h0 := h 0
+  simp at h0
+
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
 and the arithmetic uses PTX `ibin` operations (the product is the low half). -/
