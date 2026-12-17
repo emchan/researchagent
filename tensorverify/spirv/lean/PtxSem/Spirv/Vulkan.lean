@@ -149,10 +149,22 @@ def barrierOrdersWorkgroup (i : Inv) : Op → Bool
        | none => false)
   | _ => false
 
+/-- Image layouts as far as the memory model cares: `undefined` is
+`VK_IMAGE_LAYOUT_UNDEFINED` (the contents of the subresource range may be
+discarded by a transition), `concrete tag` is any other layout value (a
+matching old layout preserves the contents of the range). -/
+inductive ImageLayout where
+  | undefined
+  | concrete (tag : Nat)
+  deriving Repr, DecidableEq
+
 /-- An access event's kind. Atomics carry the scope and memory-semantics
 operands so that synchronization can be classified later. `alloc` marks an
-API allocation of a memory location and `init` a SPIR-V variable initializer;
-neither is a memory operation (memory-model-allocation). -/
+API allocation of a memory location, `init` a SPIR-V variable initializer, and
+`layoutTransition` an image layout transition on a subresource range with an
+old and a new layout (synchronization-image-layout-transitions); none of the
+three is itself a memory operation (memory-model-allocation; a transition
+*may* perform read/write accesses, recorded as a clause obligation). -/
 inductive EvKind where
   | read (sc : StorageClass) (a : Nat)
   | write (sc : StorageClass) (a : Nat)
@@ -161,6 +173,7 @@ inductive EvKind where
   | release (r : Nat) (orders : Bool)
   | alloc (sc : StorageClass) (a : Nat)
   | init (sc : StorageClass) (a : Nat)
+  | layoutTransition (sc : StorageClass) (a : Nat) (oldL newL : ImageLayout)
   deriving Repr, DecidableEq
 
 /-- An event: which invocation did it, what happened, and (for accesses) the
@@ -172,7 +185,9 @@ structure Ev (n : Nat) where
   val : Option Int := none
   deriving Repr, DecidableEq
 
-/-- The memory location of an access event, if it is one. -/
+/-- The memory location an event applies to, if it has one: for accesses,
+the location accessed; for an image layout transition, the subresource range
+it applies to. -/
 def EvKind.loc : EvKind → Option (StorageClass × Nat)
   | .read sc a => some (sc, a)
   | .write sc a => some (sc, a)
@@ -181,6 +196,7 @@ def EvKind.loc : EvKind → Option (StorageClass × Nat)
   | .release _ _ => none
   | .alloc _ _ => none
   | .init _ _ => none
+  | .layoutTransition sc a _ _ => some (sc, a)
 
 /-- Is this access a write (a plain store or an atomic)? -/
 def EvKind.isWrite : EvKind → Bool
@@ -384,6 +400,7 @@ theorem makesAvailable_orders {n : Nat} {e : Ev n} (h : e.makesAvailable = true)
   | release r orders => simp [Ev.makesAvailable] at h
   | alloc _ _ => simp [Ev.makesAvailable] at h
   | init _ _ => simp [Ev.makesAvailable] at h
+  | layoutTransition _ _ _ _ => simp [Ev.makesAvailable] at h
 
 /-- Atomic synchronizes-with: a release that makes writes available, an
 acquire that makes them visible, the same location, and the release earlier in

@@ -19,10 +19,16 @@ Scope (honest):
   proof of conformance of any driver/hardware. Clause text is paraphrased;
   section anchors are cited.
 * Clauses that require host/device API objects, SPIR-V variable allocation,
-  image layout, or full shader-call/runtime machinery are recorded as named
-  obligations (Prop fields) rather than proved operationally.
+  or full shader-call/runtime machinery are recorded as named obligations
+  (Prop fields) rather than proved operationally. Image layout transitions
+  (Synchronization chapter) are mechanized as clause structures whose
+  API-level image state (current layout, contents fate, peer memory, sample
+  locations) stays an obligation.
 
-Source: Vulkan 1.3 Memory Model (Vulkan Specification latest, Memory Model).
+Source: Vulkan 1.3 Memory Model (Vulkan Specification latest, Memory Model);
+Synchronization chapter, "Image Layout Transitions"
+(docs.vulkan.org/spec/latest/chapters/synchronization.html,
+#synchronization-image-layout-transitions).
 -/
 
 namespace PtxSem.Spirv.VulkanSpec
@@ -325,6 +331,7 @@ theorem makeAvailable_isRelease {n : Nat} {e : Ev n} (h : e.makesAvailable = tru
   | release _ _ => simp [Ev.makesAvailable] at h
   | alloc _ _ => simp [Ev.makesAvailable] at h
   | init _ _ => simp [Ev.makesAvailable] at h
+  | layoutTransition _ _ _ _ => simp [Ev.makesAvailable] at h
 
 theorem makeVisible_isAcquire {n : Nat} {e : Ev n} (h : e.makesVisible = true) :
     ∃ sc a scope sem, e.kind = .atomic sc a scope sem ∧ SpecAcquire sem := by
@@ -340,6 +347,7 @@ theorem makeVisible_isAcquire {n : Nat} {e : Ev n} (h : e.makesVisible = true) :
   | release _ _ => simp [Ev.makesVisible] at h
   | alloc _ _ => simp [Ev.makesVisible] at h
   | init _ _ => simp [Ev.makesVisible] at h
+  | layoutTransition _ _ _ _ => simp [Ev.makesVisible] at h
 
 /-! ## Memory Model / Release Sequence (memory-model-release-sequence)
 Release sequence headed by A: A plus atomic RMWs in A's scoped modification
@@ -1286,6 +1294,307 @@ theorem CoopMatrixStoreClause.serves {n : Nat} {log : List (Ev n)}
     (hl : c.locs l) : ∃ e : Ev n, e ∈ log ∧ e.kind.isWrite = true ∧
       e.kind.isAtomic = false ∧ AccessesLoc e l :=
   c.served l hl
+
+/-! ## Synchronization / Image Layout Transitions (synchronization-image-layout-transitions)
+"Image subresources can be transitioned from one layout to another as part of
+a memory dependency (e.g. by using an image memory barrier). When a layout
+transition is specified in a memory dependency, it happens-after the
+availability operations in the memory dependency, and happens-before the
+visibility operations. Image layout transitions may perform read and write
+accesses on all memory bound to the image subresource range, so applications
+must ensure that all memory writes have been made available before a layout
+transition is executed. Available memory is automatically made visible to a
+layout transition, and writes performed by a layout transition are
+automatically made available." (Synchronization chapter, "Image Layout
+Transitions".) The transition is an API-level event in the log — the
+instruction semantics does not generate it; `EvKind.layoutTransition` carries
+the subresource range and the old/new layouts. API-level image state (current
+layout, contents fate, peer-memory capabilities, sample locations) is recorded
+as obligations. Layout transitions interact with memory aliasing (locations
+are shared as in `aliased_block_share_locations`). -/
+
+/-- `e` is an image layout transition on some subresource range, from some
+old layout to some new layout. -/
+def IsLayoutTransition {n : Nat} (e : Ev n) : Prop :=
+  ∃ (sc : StorageClass) (a : Nat) (oldL newL : ImageLayout),
+    e.kind = EvKind.layoutTransition sc a oldL newL
+
+/-- An image layout transition is not itself a memory operation: it *may*
+perform read and write accesses on all memory bound to the range (the
+`mayAccess` obligation of `LayoutTransitionAvVis`), but the event is neither
+a read nor a write. -/
+theorem layoutTransition_not_memory_op {n : Nat} {e : Ev n}
+    {sc : StorageClass} {a : Nat} {oldL newL : ImageLayout}
+    (h : e.kind = EvKind.layoutTransition sc a oldL newL) :
+    ¬ IsRead e ∧ ¬ IsWrite e := by
+  simp [IsRead, IsWrite, EvKind.isRead, EvKind.isWrite, h]
+
+/-- The image layout transition `t` on subresource range (sc, a) from oldL to
+newL, present in the log. -/
+structure ImageLayoutTransition {n : Nat} (log : List (Ev n)) (t : Ev n) where
+  /-- the storage class of the subresource range -/
+  sc : StorageClass
+  /-- the address of the subresource range -/
+  a : Nat
+  /-- the old layout of the range -/
+  oldL : ImageLayout
+  /-- the new layout of the range -/
+  newL : ImageLayout
+  /-- the event is that transition -/
+  isTransition : t.kind = EvKind.layoutTransition sc a oldL newL
+  /-- the transition is in the log -/
+  inLog : t ∈ log
+
+/-- Image layout transition constructor from its fields. -/
+def imageLayoutTransition_of {n : Nat} {log : List (Ev n)} {t : Ev n}
+    {sc : StorageClass} {a : Nat} {oldL newL : ImageLayout}
+    (hk : t.kind = EvKind.layoutTransition sc a oldL newL) (hmem : t ∈ log) :
+    ImageLayoutTransition log t :=
+  ⟨sc, a, oldL, newL, hk, hmem⟩
+
+/-- The transition applies to its subresource range: the event's location is
+that range (so `SameLoc` relates the transition to accesses on it). -/
+theorem ImageLayoutTransition.range {n : Nat} {log : List (Ev n)} {t : Ev n}
+    (c : ImageLayoutTransition (n := n) (log := log) t) :
+    ∃ (sc : StorageClass) (a : Nat), t.kind.loc = some (sc, a) :=
+  ⟨c.sc, c.a, by simp [c.isTransition, EvKind.loc]⟩
+
+/-- The content fate of an image layout transition (the old-layout paragraph):
+"Layout transitions always apply to a particular image subresource range, and
+specify both an old layout and new layout. The old layout must either be
+VK_IMAGE_LAYOUT_UNDEFINED, or match the current layout of the image
+subresource range. If the old layout matches the current layout of the image
+subresource range, the transition preserves the contents of that range. If
+the old layout is VK_IMAGE_LAYOUT_UNDEFINED, the contents of that range may
+be discarded." The current layout and the contents are API-level image state;
+`oldMatches`, `contentsPreserved` and `contentsMayDiscard` carry them. -/
+structure LayoutTransitionContents {n : Nat} {log : List (Ev n)} {t : Ev n}
+    (c : ImageLayoutTransition (n := n) (log := log) t) where
+  /-- obligation: the old layout matches the current layout of the range
+  (API-level image state, not modeled) -/
+  oldMatches : Prop
+  /-- the old layout must be VK_IMAGE_LAYOUT_UNDEFINED or match the current
+  layout of the range -/
+  oldValid : c.oldL = ImageLayout.undefined ∨ oldMatches
+  /-- obligation: with a matching old layout the transition preserves the
+  contents of the range -/
+  contentsPreserved : Prop
+  /-- obligation: with VK_IMAGE_LAYOUT_UNDEFINED the contents of the range
+  may be discarded -/
+  contentsMayDiscard : Prop
+  /-- a matching old layout preserves the contents of the range -/
+  oldMatches_preserves : oldMatches → contentsPreserved
+  /-- VK_IMAGE_LAYOUT_UNDEFINED allows the contents of the range to be
+  discarded -/
+  oldUndefined_discard : c.oldL = ImageLayout.undefined → contentsMayDiscard
+  /-- obligation: a chained VkSampleLocationsInfoEXT does not match the
+  sample-location state last used to render the range (API-level) -/
+  sampleLocMismatch : Prop
+  /-- a sample-locations mismatch makes the contents poison as if the old
+  layout were VK_IMAGE_LAYOUT_UNDEFINED -/
+  sampleLoc_poison : sampleLocMismatch → contentsMayDiscard
+
+/-- Layout-transition contents constructor from its fields. -/
+def layoutTransitionContents_of {n : Nat} {log : List (Ev n)} {t : Ev n}
+    {c : ImageLayoutTransition (n := n) (log := log) t}
+    (hm : Prop) (hv : c.oldL = ImageLayout.undefined ∨ hm)
+    (hp : Prop) (hd : Prop) (hmp : hm → hp)
+    (hud : c.oldL = ImageLayout.undefined → hd)
+    (hsl : Prop) (hsp : hsl → hd) : LayoutTransitionContents c :=
+  ⟨hm, hv, hp, hd, hmp, hud, hsl, hsp⟩
+
+/-- A transition whose old layout is not VK_IMAGE_LAYOUT_UNDEFINED preserves
+the contents of the range: its old layout then matches the current layout by
+validity. -/
+theorem LayoutTransitionContents.preserves_of_not_undefined {n : Nat}
+    {log : List (Ev n)} {t : Ev n}
+    {c : ImageLayoutTransition (n := n) (log := log) t}
+    (h : LayoutTransitionContents c) (hne : c.oldL ≠ ImageLayout.undefined) :
+    h.contentsPreserved := by
+  rcases h.oldValid with h | hm
+  · exact (hne h).elim
+  · exact h.oldMatches_preserves hm
+
+/-- A transition whose old layout is VK_IMAGE_LAYOUT_UNDEFINED may discard
+the contents of the range. -/
+theorem LayoutTransitionContents.discardable_of_undefined {n : Nat}
+    {log : List (Ev n)} {t : Ev n}
+    {c : ImageLayoutTransition (n := n) (log := log) t}
+    (h : LayoutTransitionContents c) (heq : c.oldL = ImageLayout.undefined) :
+    h.contentsMayDiscard :=
+  h.oldUndefined_discard heq
+
+/-- Position in a memory dependency: "When a layout transition is specified in
+a memory dependency, it happens-after the availability operations in the
+memory dependency, and happens-before the visibility operations." The
+dependency's availability and visibility operations are given as predicates
+(the log does not record which operations belong to which memory
+dependency). -/
+structure LayoutTransitionInMemDep {n : Nat} (log : List (Ev n)) (t : Ev n)
+    (avail vis : Ev n → Prop) where
+  /-- the event is an image layout transition -/
+  isTransition : IsLayoutTransition t
+  /-- the transition happens-after every availability operation of the
+  memory dependency -/
+  afterAvail : ∀ e : Ev n, avail e → e ∈ log → hb log e t
+  /-- the transition happens-before every visibility operation of the
+  memory dependency -/
+  beforeVis : ∀ e : Ev n, vis e → e ∈ log → hb log t e
+
+/-- Image layout transition in a memory dependency constructor from its
+fields. -/
+theorem layoutTransitionInMemDep_of {n : Nat} {log : List (Ev n)} {t : Ev n}
+    {avail vis : Ev n → Prop} (hi : IsLayoutTransition t)
+    (ha : ∀ e : Ev n, avail e → e ∈ log → hb log e t)
+    (hv : ∀ e : Ev n, vis e → e ∈ log → hb log t e) :
+    LayoutTransitionInMemDep log t avail vis :=
+  ⟨hi, ha, hv⟩
+
+/-- The transition happens-after an availability operation of its memory
+dependency. -/
+theorem LayoutTransitionInMemDep.happens_after_avail {n : Nat}
+    {log : List (Ev n)} {t : Ev n} {avail vis : Ev n → Prop}
+    (c : LayoutTransitionInMemDep (n := n) (log := log) t avail vis)
+    {e : Ev n} (he : avail e) (hmem : e ∈ log) : hb log e t :=
+  c.afterAvail e he hmem
+
+/-- The transition happens-before a visibility operation of its memory
+dependency. -/
+theorem LayoutTransitionInMemDep.happens_before_vis {n : Nat}
+    {log : List (Ev n)} {t : Ev n} {avail vis : Ev n → Prop}
+    (c : LayoutTransitionInMemDep (n := n) (log := log) t avail vis)
+    {e : Ev n} (he : vis e) (hmem : e ∈ log) : hb log t e :=
+  c.beforeVis e he hmem
+
+/-- Availability/visibility of a layout transition: "Image layout transitions
+may perform read and write accesses on all memory bound to the image
+subresource range, so applications must ensure that all memory writes have
+been made available before a layout transition is executed. Available memory
+is automatically made visible to a layout transition, and writes performed by
+a layout transition are automatically made available." `writesAvailableBefore`
+is the application-side requirement in log-level terms; the two automatic
+directions and the peer-memory capability check are driver/API-level
+guarantees recorded as obligations. -/
+structure LayoutTransitionAvVis {n : Nat} (log : List (Ev n)) (t : Ev n) where
+  /-- the event is an image layout transition -/
+  isTransition : IsLayoutTransition t
+  /-- obligation: the transition may perform read and write accesses on all
+  memory bound to the subresource range (API/driver-level) -/
+  mayAccess : Prop
+  /-- every write to the range before the transition has been made available
+  before the transition executes: an availability chain to a release that
+  happens-before the transition -/
+  writesAvailableBefore : ∀ w : Ev n, w.kind.isWrite = true → SameLoc w t →
+    Ev.before log w t → ∃ rel : Ev n, AvailabilityChain log w rel ∧ hb log rel t
+  /-- obligation: available memory is automatically visible to the
+  transition (no explicit visibility operation is required) -/
+  autoVisible : Prop
+  /-- obligation: writes performed by the transition are automatically made
+  available (no explicit availability operation is required) -/
+  autoAvailable : Prop
+  /-- obligation: if the range is bound to peer memory in the current device
+  mask, the bound memory's heap supports the generic peer-source and
+  peer-destination capabilities (vkGetDeviceGroupPeerMemoryFeatures) -/
+  peerMemory : Prop
+
+/-- Image layout transition availability/visibility constructor from its
+fields. -/
+def layoutTransitionAvVis_of {n : Nat} {log : List (Ev n)} {t : Ev n}
+    (hi : IsLayoutTransition t) (hmay : Prop)
+    (hw : ∀ w : Ev n, w.kind.isWrite = true → SameLoc w t →
+      Ev.before log w t → ∃ rel : Ev n, AvailabilityChain log w rel ∧
+        hb log rel t)
+    (hav : Prop) (hvi : Prop) (hpeer : Prop) : LayoutTransitionAvVis log t :=
+  ⟨hi, hmay, hw, hav, hvi, hpeer⟩
+
+/-- A write made available before the transition happens-before the
+transition: the availability chain orders the write before its release, and
+the release happens-before the transition. -/
+theorem LayoutTransitionAvVis.available_before {n : Nat} {log : List (Ev n)}
+    {t : Ev n} (c : LayoutTransitionAvVis (n := n) (log := log) t)
+    {w : Ev n} (hw : w.kind.isWrite = true) (hloc : SameLoc w t)
+    (hbefore : Ev.before log w t) : hb log w t := by
+  obtain ⟨rel, hchain, hrel⟩ := c.writesAvailableBefore w hw hloc hbefore
+  have hwr : hb log w rel := hchain.2.2
+  exact hb_trans hwr hrel
+
+/-- Ordering with old/new-layout accesses: "Applications must ensure that
+layout transitions happen-after all operations accessing the image with the
+old layout, and happen-before any operations that will access the image with
+the new layout." Which operations access with which layout is API-level (the
+log does not record layouts of ordinary accesses), so the two operation sets
+are given as predicates. -/
+structure LayoutTransitionAccessOrder {n : Nat} (log : List (Ev n)) (t : Ev n)
+    (oldAccess newAccess : Ev n → Prop) where
+  /-- the event is an image layout transition -/
+  isTransition : IsLayoutTransition t
+  /-- the transition happens-after every operation accessing the image with
+  the old layout -/
+  afterOld : ∀ e : Ev n, oldAccess e → e ∈ log → hb log e t
+  /-- the transition happens-before every operation that will access the
+  image with the new layout -/
+  beforeNew : ∀ e : Ev n, newAccess e → e ∈ log → hb log t e
+
+/-- Image layout transition access-order constructor from its fields. -/
+theorem layoutTransitionAccessOrder_of {n : Nat} {log : List (Ev n)} {t : Ev n}
+    {oldAccess newAccess : Ev n → Prop} (hi : IsLayoutTransition t)
+    (ha : ∀ e : Ev n, oldAccess e → e ∈ log → hb log e t)
+    (hb2 : ∀ e : Ev n, newAccess e → e ∈ log → hb log t e) :
+    LayoutTransitionAccessOrder log t oldAccess newAccess :=
+  ⟨hi, ha, hb2⟩
+
+/-- The spec's data-race warning in model terms: "Layout transitions are
+potentially read/write operations, so not defining appropriate memory
+dependencies to guarantee this will result in a data race." An image layout
+transition and a write to its subresource range by another invocation
+conflict (the transition may perform accesses on the range), so an execution
+that leaves them unordered in both directions has a data race. -/
+theorem layoutTransition_unordered_is_race {n : Nat} {log : List (Ev n)}
+    {t w : Ev n} (ht : IsLayoutTransition t) (hw : w.kind.isWrite = true)
+    (hloc : SameLoc t w) (hinv : t.inv ≠ w.inv)
+    (hunord : ¬ hb log t w ∧ ¬ hb log w t) : Race log := by
+  obtain ⟨_, _, _, _, hk⟩ := ht
+  obtain ⟨sc, a, htloc, hwloc⟩ := hloc
+  exact ⟨t, w, ⟨hinv, by simp [hk, EvKind.isAtomic], sc, a, htloc, hwloc,
+    Or.inr hw⟩, hunord.1, hunord.2⟩
+
+/-- Submission order: "Layout transitions that are performed via image memory
+barriers execute in their entirety in submission order, relative to other
+image layout transitions submitted to the same queue, including those
+performed by render passes. This ordering of image layout transitions only
+applies if the implementation performs actual read/write operations during
+the transition. An application must not rely on ordering of image layout
+transitions to influence ordering of other commands." Log order stands in for
+submission order (a single queue); the two API-level caveats are
+obligations. -/
+structure LayoutTransitionSubmissionOrder {n : Nat} (log : List (Ev n)) where
+  /-- distinct transitions in the log are ordered by submission (log) order -/
+  ordered : ∀ t1 t2 : Ev n, IsLayoutTransition t1 → IsLayoutTransition t2 →
+    t1 ∈ log → t2 ∈ log → t1 ≠ t2 →
+      Ev.before log t1 t2 ∨ Ev.before log t2 t1
+  /-- obligation: the ordering applies only if the implementation performs
+  actual read/write operations during the transition -/
+  actualAccesses : Prop
+  /-- obligation: applications must not rely on transition ordering to
+  influence the ordering of other commands -/
+  noOtherCommands : Prop
+
+/-- Submission-order constructor: log order is total on distinct events of a
+duplicate-free log, so distinct transitions are ordered. -/
+def layoutTransitionSubmissionOrder_of {n : Nat} {log : List (Ev n)}
+    (hnd : log.Nodup) (ha : Prop) (ho : Prop) :
+    LayoutTransitionSubmissionOrder (n := n) (log := log) :=
+  ⟨fun _t1 _t2 _ _ m1 m2 hne => Ev.before_total hnd m1 m2 hne, ha, ho⟩
+
+/-- Distinct image layout transitions in the log are ordered by submission
+(log) order. -/
+theorem LayoutTransitionSubmissionOrder.distinct_ordered {n : Nat}
+    {log : List (Ev n)}
+    (c : LayoutTransitionSubmissionOrder (n := n) (log := log))
+    {t1 t2 : Ev n} (h1 : IsLayoutTransition t1) (h2 : IsLayoutTransition t2)
+    (m1 : t1 ∈ log) (m2 : t2 ∈ log) (hne : t1 ≠ t2) :
+    Ev.before log t1 t2 ∨ Ev.before log t2 t1 :=
+  c.ordered t1 t2 h1 h2 m1 m2 hne
 
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
