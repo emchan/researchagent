@@ -1220,6 +1220,73 @@ theorem TessOutputClause.write_read_before {n : Nat} {log : List (Ev n)}
     (hw : IsWrite c.x) (hr : IsRead c.y) : Ev.before log c.x c.y :=
   visibleTo_implies_before (c.visibleTo hw hr)
 
+/-! ## Memory Model / Cooperative Matrix Memory Access (memory-model-cooperative-matrix)
+"For each dynamic instance of a cooperative matrix load instruction ...
+some implementation-dependent invocation(s) within the instance of the
+matrix's scope perform a non-atomic load from each memory location that is
+defined to be accessed by the instruction. For each memory location accessed
+by a dynamic instance of a cooperative matrix store instruction ... a single
+implementation-dependent invocation within the instance of the matrix's
+scope performs a non-atomic store to that memory location." The subset's
+instruction syntax has no cooperative-matrix instructions (ISA push, §7 gap
+4), so these are clause shapes over the location set the instruction accesses,
+with the matrix-scope instance as an obligation. -/
+
+/-- Cooperative matrix load clause: every location the dynamic load instance
+accesses is served by some invocation's non-atomic load within the matrix
+scope instance. -/
+structure CoopMatrixLoadClause {n : Nat} (log : List (Ev n)) where
+  /-- the memory locations defined to be accessed by the instruction -/
+  locs : MemLoc → Prop
+  /-- obligation: the matrix-scope instance (API-level, not modeled) -/
+  matrixScope : Prop
+  /-- each accessed location is served by a non-atomic load -/
+  served : ∀ l : MemLoc, locs l → ∃ e : Ev n, e ∈ log ∧
+    e.kind.isRead = true ∧ e.kind.isAtomic = false ∧ AccessesLoc e l
+
+/-- Cooperative matrix load clause constructor from its fields. -/
+def coopMatrixLoadClause_of {n : Nat} {log : List (Ev n)}
+    {locs : MemLoc → Prop} (hs : Prop)
+    (hserv : ∀ l : MemLoc, locs l → ∃ e : Ev n, e ∈ log ∧
+      e.kind.isRead = true ∧ e.kind.isAtomic = false ∧ AccessesLoc e l) :
+    CoopMatrixLoadClause log :=
+  ⟨locs, hs, hserv⟩
+
+/-- Each accessed location of a cooperative matrix load is served. -/
+theorem CoopMatrixLoadClause.serves {n : Nat} {log : List (Ev n)}
+    (c : CoopMatrixLoadClause (n := n) (log := log)) {l : MemLoc}
+    (hl : c.locs l) : ∃ e : Ev n, e ∈ log ∧ e.kind.isRead = true ∧
+      e.kind.isAtomic = false ∧ AccessesLoc e l :=
+  c.served l hl
+
+/-- Cooperative matrix store clause: every location the dynamic store
+instance accesses is served by a non-atomic store, performed by a single
+implementation-dependent invocation within the matrix scope instance. -/
+structure CoopMatrixStoreClause {n : Nat} (log : List (Ev n)) where
+  /-- the memory locations accessed by the instruction -/
+  locs : MemLoc → Prop
+  /-- obligation: the matrix-scope instance and the single serving
+  invocation (API-level, not modeled) -/
+  matrixScope : Prop
+  /-- each accessed location is served by a non-atomic store -/
+  served : ∀ l : MemLoc, locs l → ∃ e : Ev n, e ∈ log ∧
+    e.kind.isWrite = true ∧ e.kind.isAtomic = false ∧ AccessesLoc e l
+
+/-- Cooperative matrix store clause constructor from its fields. -/
+def coopMatrixStoreClause_of {n : Nat} {log : List (Ev n)}
+    {locs : MemLoc → Prop} (hs : Prop)
+    (hserv : ∀ l : MemLoc, locs l → ∃ e : Ev n, e ∈ log ∧
+      e.kind.isWrite = true ∧ e.kind.isAtomic = false ∧ AccessesLoc e l) :
+    CoopMatrixStoreClause log :=
+  ⟨locs, hs, hserv⟩
+
+/-- Each accessed location of a cooperative matrix store is served. -/
+theorem CoopMatrixStoreClause.serves {n : Nat} {log : List (Ev n)}
+    (c : CoopMatrixStoreClause (n := n) (log := log)) {l : MemLoc}
+    (hl : c.locs l) : ∃ e : Ev n, e ∈ log ∧ e.kind.isWrite = true ∧
+      e.kind.isAtomic = false ∧ AccessesLoc e l :=
+  c.served l hl
+
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
   base : ClauseCoverageExtended n log

@@ -832,6 +832,33 @@ grep + axiom checks recorded here.
   build `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit;
   axioms for the new theorems only `propext` (one axiom-free).
 
+- **Cooperative matrix clauses (TensorLean commit `4e3f269`):** mechanized the
+  final normative Vulkan 1.3 memory-model section
+  (memory-model-cooperative-matrix): `CoopMatrixLoadClause` — every location
+  accessed by a dynamic cooperative-matrix load instance is served by some
+  invocation's non-atomic load within the matrix-scope instance (obligation);
+  `CoopMatrixStoreClause` — every accessed location served by a non-atomic
+  store with a single serving invocation (obligation); constructors +
+  `serves` projections. Cooperative-matrix instruction syntax is out of the
+  subset (ISA push, gap 4), noted in the section doc. Verified: full build
+  `Build completed successfully (4029 jobs)`, exit 0; no sorry/admit; axioms
+  only `propext`.
+
+- **Milestone — all normative memory-model appendix sections now have clause
+  structures in `VulkanSpec.lean`:** agent, memory location, allocation,
+  memory operation, reference, program-order, shader-call order, scope,
+  atomics, scoped modification order, memory semantics, release sequence,
+  synchronizes-with, system-synchronizes-with, private/non-private,
+  inter-thread-HB, happens-before, availability/visibility (+ domain ops,
+  av/vis semantics, per-instruction av/vis incl. image/texel), location-
+  ordered, data race, visible-to, acyclicity (+ scoped-mod-order coherence),
+  shader I/O (full), deallocation (full), tessellation output ordering,
+  cooperative matrix. Remaining depth gaps (content, not sections): full
+  API-level system-sync semantics enumeration, full host-HB integration,
+  full shader-call-order ray-tracing semantics, image layout (outside the
+  memory-model appendix), and instruction-level image/cooperative-matrix
+  operations (gap 4 ISA push).
+
 - **Still in progress (gaps 3/4 of the maximal scope):** structural original-rf bridge
   recovery (3B) and broad ISA push (4C).
 
