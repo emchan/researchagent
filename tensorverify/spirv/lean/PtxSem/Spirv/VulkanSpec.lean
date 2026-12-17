@@ -2115,6 +2115,219 @@ theorem readsFrom_no_intervening_write {n : Nat} {log : List (Ev n)}
     ¬ ReadsFrom log w r :=
   fun h => h.2.2.2.2.2 w2 hw2 hloc hb1 hb2
 
+/-! ## Memory Model / System-Synchronizes-With — execution dependencies
+and API enumeration (memory-model-system-synchronizes-with); memory
+dependency domain operations (memory-model-vulkan-availability-visibility)
+
+"If there is an execution dependency between two operations A and B, then
+the operation in the first synchronization scope system-synchronizes-with
+the operation in the second synchronization scope. ... System-synchronizes-
+with implicitly includes all storage class semantics and has `CrossDevice`
+scope. If A system-synchronizes-with B, we also say A is system-synchronized-
+before B and B is system-synchronized-after A." The note enumerates the
+covered primitives: device operations executing before a synchronization
+primitive is signaled; wait operations happening before subsequent device
+operations; signal operations happening before host operations that wait
+on them; host operations happening before vkQueueSubmit. The
+availability/visibility section enumerates what a memory dependency
+generates: a host→device domain operation when the source access mask
+includes HOST_WRITE; an availability operation from all writes in the
+first access scope to the device domain; a visibility operation from the
+device domain to the second access scope; a device→host domain operation
+when the destination access mask includes HOST_READ or HOST_WRITE — the
+described operations are system-synchronized with each other in the order
+listed. -/
+
+/-- An execution dependency (Synchronization chapter): operations in the
+first synchronization scope are ordered before operations in the second. -/
+structure ExecutionDependency {n : Nat} (log : List (Ev n))
+    (srcOps dstOps : Ev n → Prop) where
+  /-- obligation: the API records this execution dependency between the
+  two synchronization scopes -/
+  recorded : Prop
+  /-- every source-scope operation happens-before every destination-scope
+  operation -/
+  ordered : ∀ a b : Ev n, srcOps a → dstOps b → hb log a b
+
+/-- Convenience constructor for `ExecutionDependency`. -/
+def executionDependency_of {n : Nat} {log : List (Ev n)}
+    {srcOps dstOps : Ev n → Prop} (hrec : Prop)
+    (hord : ∀ a b : Ev n, srcOps a → dstOps b → hb log a b) :
+    ExecutionDependency (n := n) (log := log) srcOps dstOps :=
+  ⟨hrec, hord⟩
+
+/-- System-synchronizes-with from an execution dependency: the operation
+in the first synchronization scope system-synchronizes-with the operation
+in the second; log-level, the system-sync edge is the happens-before edge
+the dependency provides. -/
+structure SystemSyncFromExecDep {n : Nat} (log : List (Ev n))
+    (srcOps dstOps : Ev n → Prop) where
+  /-- the underlying execution dependency -/
+  dep : ExecutionDependency log srcOps dstOps
+  /-- every source-scope operation system-synchronizes-with every
+  destination-scope operation -/
+  syncs : ∀ a b : Ev n, srcOps a → dstOps b → hb log a b
+
+/-- Convenience constructor for `SystemSyncFromExecDep`. -/
+def systemSyncFromExecDep_of {n : Nat} {log : List (Ev n)}
+    {srcOps dstOps : Ev n → Prop} (hrec : Prop)
+    (hord : ∀ a b : Ev n, srcOps a → dstOps b → hb log a b) :
+    SystemSyncFromExecDep (n := n) (log := log) srcOps dstOps :=
+  ⟨executionDependency_of hrec hord, hord⟩
+
+/-- The system-synchronizes-with edge of an execution dependency. -/
+theorem SystemSyncFromExecDep.systemSyncs {n : Nat} {log : List (Ev n)}
+    {srcOps dstOps : Ev n → Prop}
+    (c : SystemSyncFromExecDep (n := n) (log := log) srcOps dstOps)
+    {a b : Ev n} (ha : srcOps a) (hdst : dstOps b) : hb log a b :=
+  c.syncs a b ha hdst
+
+/-- A is system-synchronized-before B when A system-synchronizes-with B
+(the supplied system-sync relation). -/
+def SystemSynchronizedBefore {n : Nat} (a b : Ev n)
+    (ssync : Ev n → Ev n → Prop) : Prop :=
+  ssync a b
+
+/-- B is system-synchronized-after A is the same edge viewed from B. -/
+def SystemSynchronizedAfter {n : Nat} (a b : Ev n)
+    (ssync : Ev n → Ev n → Prop) : Prop :=
+  ssync b a
+
+/-- The after-terminology is the before-terminology with the operations
+swapped. -/
+theorem systemSynchronizedAfter_comm {n : Nat} {a b : Ev n}
+    {ssync : Ev n → Ev n → Prop} :
+    SystemSynchronizedAfter a b ssync ↔ SystemSynchronizedBefore b a ssync :=
+  Iff.rfl
+
+/-- System-synchronizes-with implicitly includes all storage class
+semantics and has `CrossDevice` scope. -/
+structure SystemSyncSemantics where
+  /-- obligation: the edge includes all storage class semantics
+  (UniformMemory/WorkgroupMemory/ImageMemory/OutputMemory) -/
+  allStorageClasses : Prop
+  /-- the scope of the system-sync edge -/
+  scope : Scope
+  /-- it is the CrossDevice scope -/
+  scope_crossDevice : scope = Scope.crossDevice
+
+/-- Convenience constructor for `SystemSyncSemantics`. -/
+def systemSyncSemantics_of (hall : Prop) : SystemSyncSemantics :=
+  ⟨hall, Scope.crossDevice, rfl⟩
+
+/-- The system-synchronizes-with scope is CrossDevice. -/
+theorem SystemSyncSemantics.crossDevice (c : SystemSyncSemantics) :
+    c.scope = Scope.crossDevice :=
+  c.scope_crossDevice
+
+/-- The four API cases the appendix's note names as covered by
+system-synchronizes-with, each as a happens-before obligation between the
+named operation sets. -/
+structure SystemSyncCoverage {n : Nat} (log : List (Ev n))
+    (deviceOps signalOps waitOps hostOps submitOps : Ev n → Prop) where
+  /-- device operations executing before a synchronization primitive is
+  signaled -/
+  deviceBeforeSignal : ∀ a b : Ev n, deviceOps a → signalOps b → hb log a b
+  /-- wait operations happening before subsequent device operations -/
+  waitBeforeDevice : ∀ a b : Ev n, waitOps a → deviceOps b → hb log a b
+  /-- signal operations happening before host operations that wait on
+  them -/
+  signalBeforeHostWait : ∀ a b : Ev n, signalOps a → hostOps b → hb log a b
+  /-- host operations happening before vkQueueSubmit -/
+  hostBeforeSubmit : ∀ a b : Ev n, hostOps a → submitOps b → hb log a b
+
+/-- Convenience constructor for `SystemSyncCoverage`. -/
+theorem systemSyncCoverage_of {n : Nat} {log : List (Ev n)}
+    {deviceOps signalOps waitOps hostOps submitOps : Ev n → Prop}
+    (h1 : ∀ a b : Ev n, deviceOps a → signalOps b → hb log a b)
+    (h2 : ∀ a b : Ev n, waitOps a → deviceOps b → hb log a b)
+    (h3 : ∀ a b : Ev n, signalOps a → hostOps b → hb log a b)
+    (h4 : ∀ a b : Ev n, hostOps a → submitOps b → hb log a b) :
+    SystemSyncCoverage (n := n) (log := log) deviceOps signalOps waitOps
+      hostOps submitOps :=
+  ⟨h1, h2, h3, h4⟩
+
+/-- An operation that performs a memory dependency generates, in the order
+listed (the described operations are system-synchronized with each other
+in that order): a host→device memory domain operation when the source
+access mask includes `VK_ACCESS_HOST_WRITE_BIT`; an availability
+operation with source all writes in the first access scope and
+destination the device domain; a visibility operation with source the
+device domain and destination the second access scope; a device→host
+memory domain operation when the destination access mask includes
+`VK_ACCESS_HOST_READ_BIT` or `VK_ACCESS_HOST_WRITE_BIT`. -/
+structure MemoryDependencyAvVis where
+  /-- obligation: the source access mask includes
+  `VK_ACCESS_HOST_WRITE_BIT` -/
+  srcHostWrite : Prop
+  /-- obligation: the destination access mask includes `HOST_READ` or
+  `HOST_WRITE` -/
+  dstHostAccess : Prop
+  /-- host writes in the source scope generate a host→domain operation to
+  the device domain -/
+  host_to_device : srcHostWrite →
+    ∃ op : MemoryDomainOp, op.src = MemDomain.host ∧
+      op.dst = MemDomain.device
+  /-- the availability operation covers the writes of the first access
+  scope with destination the device domain -/
+  avail_first_scope : ∃ op : DomainAvailabilityOp,
+    op.dstDomain = MemDomain.device ∧ op.locations
+  /-- the visibility operation sources the device domain with destination
+  the second access scope -/
+  vis_second_scope : ∃ op : DomainVisibilityOp,
+    op.srcDomain = MemDomain.device ∧ op.locations
+  /-- host reads/writes in the destination scope generate a domain
+  operation to the host domain -/
+  device_to_host : dstHostAccess →
+    ∃ op : MemoryDomainOp, op.src = MemDomain.device ∧
+      op.dst = MemDomain.host
+  /-- obligation: when multiple operations are described they are
+  system-synchronized with each other in the order listed -/
+  ordered : Prop
+
+/-- Convenience constructor for `MemoryDependencyAvVis`. -/
+def memoryDependencyAvVis_of (hs hdst : Prop)
+    (hh : hs → ∃ op : MemoryDomainOp, op.src = MemDomain.host ∧
+      op.dst = MemDomain.device)
+    (hav : ∃ op : DomainAvailabilityOp, op.dstDomain = MemDomain.device ∧
+      op.locations)
+    (hvi : ∃ op : DomainVisibilityOp, op.srcDomain = MemDomain.device ∧
+      op.locations)
+    (hd : hdst → ∃ op : MemoryDomainOp, op.src = MemDomain.device ∧
+      op.dst = MemDomain.host)
+    (hord : Prop) : MemoryDependencyAvVis :=
+  ⟨hs, hdst, hh, hav, hvi, hd, hord⟩
+
+/-- The host→device domain operation generated by a memory dependency with
+host writes in its source scope is a genuine domain transfer. -/
+theorem MemoryDependencyAvVis.srcHostWrite_transfer
+    (c : MemoryDependencyAvVis) (h : c.srcHostWrite) :
+    ∃ op : MemoryDomainOp, op.isTransfer := by
+  obtain ⟨op, hs, hd⟩ := c.host_to_device h
+  exact ⟨op, fun heq => by simp [hs, hd] at heq⟩
+
+/-- The device→host domain operation generated by a memory dependency with
+host accesses in its destination scope is a genuine domain transfer. -/
+theorem MemoryDependencyAvVis.dstHostAccess_transfer
+    (c : MemoryDependencyAvVis) (h : c.dstHostAccess) :
+    ∃ op : MemoryDomainOp, op.isTransfer := by
+  obtain ⟨op, hs, hd⟩ := c.device_to_host h
+  exact ⟨op, fun heq => by simp [hs, hd] at heq⟩
+
+/-- The memory dependency's availability operation targets the device
+domain. -/
+theorem MemoryDependencyAvVis.avail_to_device (c : MemoryDependencyAvVis) :
+    ∃ op : DomainAvailabilityOp, op.dstDomain = MemDomain.device := by
+  obtain ⟨op, hd, _⟩ := c.avail_first_scope
+  exact ⟨op, hd⟩
+
+/-- The memory dependency's visibility operation sources the device
+domain. -/
+theorem MemoryDependencyAvVis.vis_from_device (c : MemoryDependencyAvVis) :
+    ∃ op : DomainVisibilityOp, op.srcDomain = MemDomain.device := by
+  obtain ⟨op, hs, _⟩ := c.vis_second_scope
+  exact ⟨op, hs⟩
+
 /-! ## Extended coverage including remaining clause groups -/
 structure ClauseCoverageRemaining (n : Nat) (log : List (Ev n)) : Prop where
   base : ClauseCoverageExtended n log
