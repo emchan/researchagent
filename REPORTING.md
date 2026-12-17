@@ -267,7 +267,10 @@ finishing, verify:
       marked not checked/gap in PROGRESS.md.
 - [ ] Adversarial double-check (doubleagent pass): factual claims re-verified against primary
       sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
-      challenged, presentation confirmed tidy/camera-ready at narrow and wide viewports,
+      challenged, every shipped page scanned for unescaped generator temp code (placeholder
+      tokens, %s/%d format remnants, {{ }}/{% %} template syntax outside legitimate CSS/JS,
+      __TOKEN__/TODO/FIXME/PLACEHOLDER markers, unconverted evidence-tag markers), presentation
+      confirmed tidy/camera-ready at narrow and wide viewports,
       table cells wrapping more than 2 lines checked (widen columns where possible, otherwise
       horizontally-scrollable table with header rows frozen on page scroll — never vertically
       scrolling inside a max-height wrapper), every bubble/scatter chart enumerated by
