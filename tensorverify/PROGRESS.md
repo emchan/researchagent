@@ -1402,3 +1402,33 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty; `#print axioms` on all 4 checked
 declarations: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx`. Mirror synced (byte-identical).
+
+
+## 2026-12-17 — Gap 4: shape types (TensorLean 946c625)
+
+Shapes extension at the type level:
+
+- **Syntax**: `SpvTy.vector`/`array`/`matrix` — component/element/column
+  ids stored unresolved (mirroring `pointer`'s pointee id) and lengths
+  as resolved naturals (mirroring the subset's branch targets);
+  `OpTypeVector`/`OpTypeArray`/`OpTypeMatrix` constructors.
+- **Semantics**: exec cases with SPIR-V's positive-count guards (zero
+  count reports `wrong`), following the existing type-declaration
+  treatment — no register/memory soundness obligations (`Match` does not
+  relate types).
+- **Theory**: six guard theorems (`exec_typeVector`/`typeArray`/
+  `typeMatrix` and their `_zero` counterparts).
+- **Symbolic**: `symBitcast_sound`'s exhaustive `SpvTy` cases extended
+  with the three new types (premise-false, like `void`/`bool`).
+- **No `Val`/`SymVal` changes**: composite *values* and
+  `OpComposite*`/vector-arithmetic operations remain unmodeled — the
+  recorded `Val`/`SymVal` ripple applies to those; `SpvTy.fits`'s
+  catch-all rejects the new types against every value.
+- `SPIRV_PORT.md`: shape types recorded as modeled; remaining =
+  value-level composites and the full structured-CF discipline.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty; `#print axioms` on all 6 new theorems:
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
