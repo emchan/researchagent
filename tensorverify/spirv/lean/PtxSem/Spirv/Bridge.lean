@@ -206,6 +206,71 @@ theorem not_mergesDominate_branch_skips_merge :
     (Module.AvReaches.step 1 5 5 (by simp) (by simp [Module.Next, Op.isJump])
       (Module.AvReaches.done 5 (by simp))))
 
+/-- A structured-loop example: `label; loopMerge(merge=6, continue=4);
+header(2); conditional exit-or-continue; continue block(4); back-edge to
+the header(2); merge(6); return`. The branch at position5 is the
+SPIR-V-shaped back-edge the forward-only discipline rejects. -/
+def loopEx : Module :=
+  #[.label 10, .loopMerge 6 4, .label 20, .branchConditional 7 6 4,
+    .label 30, .branch 2, .label 40, .return]
+
+/-- The loop example's branch and merge targets all resolve to labels. -/
+theorem targetsResolved_loop : Module.targetsResolved loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx]
+
+/-- The loop example's merge declaration points forward. -/
+theorem mergesForward_loop : Module.mergesForward loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx]
+
+/-- The loop example's merge declarations name label positions. -/
+theorem mergesResolved_loop : Module.mergesResolved loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx]
+
+/-- The loop example satisfies the loop-aware back-edge discipline: the
+conditional exits/continues forward, and the latch's branch to the header
+is a shaped back-edge (`loopMerge` at1, continue block at4, latch at5,
+merge at6). -/
+theorem branchesLoopShaped_loop : Module.branchesLoopShaped loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx, Module.loopBackEdgeAt]
+
+/-- The loop example's branches stay inside the loop block (the back-edge
+targets the header, which is inside the block). -/
+theorem blocksNest_loop : Module.blocksNest loopEx := by
+  intro p
+  fin_cases p <;> try simp [loopEx] <;>
+    try (intro q hql hqh; interval_cases q <;> simp [loopEx])
+
+/-- In the loop example the loop merge instruction dominates every position
+from itself through its merge target: every path from the entry falls
+through onto the merge instruction, so no path avoids it. -/
+theorem mergesDominate_loop : Module.mergesDominate loopEx := by
+  intro p
+  fin_cases p <;> try simp [loopEx] <;>
+    try (intro q hql hqh; interval_cases q <;>
+      (intro h; cases h with
+        | step a b c ha hn ht =>
+          simp [loopEx, Module.Next, Op.isJump] at hn
+          subst hn
+          exact Module.AvReaches_start_avoid ht))
+
+/-- The loop example satisfies the whole loop-aware structured-control-flow
+discipline. -/
+theorem cfDisciplineLoops_loop : Module.cfDisciplineLoops loopEx :=
+  ⟨⟨targetsResolved_loop, mergesResolved_loop⟩, mergesForward_loop,
+    branchesLoopShaped_loop, blocksNest_loop, mergesDominate_loop⟩
+
+/-- A backward branch with no enclosing loop declaration is not a shaped
+back-edge, so the loop-aware discipline still rejects it. -/
+theorem not_branchesLoopShaped_free_back :
+    ¬ Module.branchesLoopShaped #[.label 0, .label 1, .branch 0] := by
+  intro h
+  have h1 := h ⟨2, by simp⟩
+  simp [Module.loopBackEdgeAt] at h1
+
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
 and the arithmetic uses PTX `ibin` operations (the product is the low half). -/

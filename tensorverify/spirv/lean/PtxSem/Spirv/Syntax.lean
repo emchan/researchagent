@@ -386,6 +386,46 @@ def Module.mergesDominate (m : Module) : Prop :=
       ∀ q, p.val ≤ q → q ≤ t → Module.dominates m p.val q
     | _ => True
 
+/-- A loop-shaped back-edge: `m[h]` is an `OpLoopMerge merge continue` and
+the branch at position `q` — inside the loop body, at or after the continue
+block — targets the loop header `h + 1`. This is the SPIR-V shape (the
+back-edge runs from the continue block to the header) that the forward-only
+`branchesForward` discipline rejects. -/
+def Module.loopBackEdgeAt (m : Module) (h q : Nat) : Prop :=
+  ∃ merge cont : Nat, m[h]? = some (.loopMerge merge cont) ∧
+    h < cont ∧ cont ≤ q ∧ q < merge
+
+/-- Bounded loop-aware back-edge discipline: every branch target is either
+strictly forward or a SPIR-V-shaped loop back-edge — the target is the
+header of a loop (an `OpLoopMerge` immediately before it) whose body
+encloses the branch and whose continue block precedes it. This **relaxes**
+`branchesForward`, which rejects every backward jump; see
+`branchesForward_branchesLoopShaped` for the containment. -/
+def Module.branchesLoopShaped (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .branch t => p.val < t ∨ (0 < t ∧ Module.loopBackEdgeAt m (t - 1) p.val)
+    | .branchConditional _ t f =>
+        (p.val < t ∨ (0 < t ∧ Module.loopBackEdgeAt m (t - 1) p.val)) ∧
+        (p.val < f ∨ (0 < f ∧ Module.loopBackEdgeAt m (f - 1) p.val))
+    | _ => True
+
+/-- The relaxation is conservative: every forward-only module satisfies the
+loop-aware discipline. -/
+theorem Module.branchesForward_branchesLoopShaped {m : Module}
+    (h : Module.branchesForward m) : Module.branchesLoopShaped m := by
+  intro p
+  cases he : m[p] with
+  | branch t =>
+    left
+    have hp := h p
+    simp [he] at hp
+    exact hp
+  | branchConditional c t f =>
+    have hp := h p
+    simp [he] at hp
+    exact ⟨Or.inl hp.1, Or.inl hp.2⟩
+  | _ => trivial
+
 /-- The bounded structured-control-flow discipline the subset checks:
 targets resolve to labels, merges point forward, branches are
 forward-only, blocks do not let their branches escape, and the merge
@@ -395,5 +435,18 @@ obligations by `mergesDominate`). -/
 def Module.cfDiscipline (m : Module) : Prop :=
   Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m ∧
     Module.blocksNest m ∧ Module.mergesDominate m
+
+/-- The loop-aware variant of the bounded structured-control-flow
+discipline: identical to `cfDiscipline` except that branches may be
+SPIR-V-shaped loop back-edges instead of being forward-only. -/
+def Module.cfDisciplineLoops (m : Module) : Prop :=
+  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesLoopShaped m ∧
+    Module.blocksNest m ∧ Module.mergesDominate m
+
+/-- Every forward-only module satisfies the loop-aware discipline. -/
+theorem Module.cfDiscipline_cfDisciplineLoops {m : Module}
+    (h : Module.cfDiscipline m) : Module.cfDisciplineLoops m :=
+  ⟨h.1, h.2.1, Module.branchesForward_branchesLoopShaped h.2.2.1,
+    h.2.2.2.1, h.2.2.2.2⟩
 
 end PtxSem.Spirv

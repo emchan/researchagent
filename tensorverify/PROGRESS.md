@@ -2029,7 +2029,9 @@ clauses — and the straight-line arithmetic between barriers (twelve
    `4b3acf2`, deterministic Taylor-approximation semantics, both sides
    call the same function);
 5. a structured loop construct (relax `branchesForward` to
-   SPIR-V-shaped back-edges: continue-target → header);
+   SPIR-V-shaped back-edges: continue-target → header) — **done
+   2026-12-18** (TensorLean `4692a32`, `branchesLoopShaped` +
+   `cfDisciplineLoops` + a proved loop instance);
 6. integer dot product + a quantization block theory for the MMQ
    path.
 
@@ -2282,3 +2284,56 @@ Theory guards were lost this way and re-added).
 Path-to-verification item 4 is now **done**; next up is item 5 (a
 structured loop construct — relax `branchesForward` to SPIR-V-shaped
 back-edges).
+
+
+## 2026-12-18 — SPIR-V structured-loop discipline (ggml-FA path item 5)
+
+TensorLean `4692a32` on `spirv-port-attempt` (3 files, +135/-1 lines).
+Item 5 on the ggml flash-attention path: real FA kernels loop over KV
+tiles, but the bounded control-flow discipline (`branchesForward`:
+every branch target strictly later) rejected **every** backward jump, so
+SPIR-V loops were unrepresentable in the checklist.
+
+**What was added:**
+
+- `Module.loopBackEdgeAt m h q`: `m[h]` is an `OpLoopMerge merge cont`
+  and the branch at `q` is inside the loop body (`h < cont ≤ q < merge`)
+  — i.e. the branch sits at or after the continue block and before the
+  merge, the SPIR-V back-edge shape (continue-block → header).
+- `Module.branchesLoopShaped`: every branch target is strictly forward
+  **or** a shaped back-edge targeting the loop header `h + 1` (the
+  `OpLoopMerge` immediately before it). This is the requested relaxation.
+- `branchesForward_branchesLoopShaped`: the relaxation is **conservative**
+  — every forward-only module still satisfies it (so no existing instance
+  loses its meaning).
+- `Module.cfDisciplineLoops`: the loop-aware checklist (identical to
+  `cfDiscipline` except `branchesLoopShaped` replaces `branchesForward`),
+  with `cfDiscipline_cfDisciplineLoops` the containment theorem.
+- A proved eight-instruction loop instance `loopEx`
+  (`label; loopMerge 6 4; header; conditional exit/continue; continue
+  block; back-edge to header; merge; return`) with the full instance set:
+  `targetsResolved_loop`, `mergesResolved_loop`, `mergesForward_loop`,
+  `branchesLoopShaped_loop`, `blocksNest_loop`, `mergesDominate_loop`,
+  `cfDisciplineLoops_loop` — the dominance instance reuses the existing
+  `AvReaches`-avoidance tactic pattern (the entry falls through onto the
+  merge instruction, so no path avoids it).
+- Negative instance `not_branchesLoopShaped_free_back`: a backward branch
+  with **no** enclosing loop declaration is still rejected — the
+  relaxation accepts shaped loops, not arbitrary back-jumps.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on all 10 new theorems → subsets of
+  `[propext, Classical.choice, Quot.sound]` (two are the smaller
+  `[propext, Quot.sound]`), **0 `sorryAx`**;
+- commit `4692a32` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md`
+  coverage bullet extended with the relaxation record.
+
+**Gotcha added:** `continue` is a Lean keyword — the `loopBackEdgeAt`
+existential witness is named `cont`.
+
+Path-to-verification item 5 is now **done**; next up is item 6 (integer
+dot product + a quantization block theory for the MMQ path).
