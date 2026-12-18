@@ -133,4 +133,28 @@ theorem exec_ibin_vector_count {c : Config} {op : IOp} {ty r a b comp : Id}
       .wrong "an integer operation's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- A componentwise logical operation whose operand does not have the
+result vector's component count reports `wrong`. -/
+theorem exec_logicalAnd_vector_count {c : Config} {ty r a b comp : Id}
+    {n : Nat} {xs ys : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : c.vals a = some (.vec xs)) (hb : c.vals b = some (.vec ys))
+    (hlen : xs.length ≠ n) :
+    exec (.logicalAnd ty r a b) c =
+      .wrong "a logical operation's operands do not have the result type's component count" := by
+  simp [exec, hty, htc, ha, hb, hlen]
+
+/-- A componentwise logical operation whose operand does not have the
+result vector's component count reports `wrong`. -/
+theorem exec_logicalOr_vector_count {c : Config} {ty r a b comp : Id}
+    {n : Nat} {xs ys : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : c.vals a = some (.vec xs)) (hb : c.vals b = some (.vec ys))
+    (hlen : xs.length ≠ n) :
+    exec (.logicalOr ty r a b) c =
+      .wrong "a logical operation's operands do not have the result type's component count" := by
+  simp [exec, hty, htc, ha, hb, hlen]
+
 end PtxSem.Spirv

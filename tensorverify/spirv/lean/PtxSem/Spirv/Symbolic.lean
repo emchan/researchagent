@@ -2779,6 +2779,60 @@ theorem SymVal.zipOfIBin_concrete {σ : Nat → Int} {op : IOp} {w : Nat} {sg : 
     | float w1 e1 => simp [Val.zipIBin, SymVal.concrete] at hcon
     | vec vs => simp [Val.zipIBin, SymVal.concrete] at hcon
 
+/-- The componentwise symbolic logical operation commutes with
+concretization: on component lists standing for each other, a successful
+concrete width-free zip is the concretization of the symbolic one. -/
+theorem SymVal.zipLogical_concrete {σ : Nat → Int} {op : IOp}
+    {xs ys : List SymVal} {zs : List Val}
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hcon : Val.zipLogical op (xs.map (SymVal.concrete σ))
+      (ys.map (SymVal.concrete σ)) = some zs) :
+    ∃ zs', SymVal.zipOfIBin op xs ys = some zs' ∧ zs = zs'.map (SymVal.concrete σ) := by
+  induction xs generalizing ys zs with
+  | nil =>
+    cases ys with
+    | nil =>
+      simp [Val.zipLogical] at hcon
+      subst hcon
+      exact ⟨[], rfl, rfl⟩
+    | cons y ys' => simp [Val.zipLogical] at hcon
+  | cons x xs ih =>
+    cases x with
+    | int w1 e1 =>
+      cases ys with
+      | nil => simp [Val.zipLogical, SymVal.concrete] at hcon
+      | cons y ys' =>
+        cases y with
+        | int w2 e2 =>
+          simp only [Val.zipLogical, SymVal.concrete, List.map_cons] at hcon
+          split at hcon
+          · next hw =>
+            simp only [hw] at hcon
+            cases hib : intBin op w2 false (SymExpr.eval σ e1 % 2 ^ w2)
+                (SymExpr.eval σ e2 % 2 ^ w2) with
+            | none => simp [hib] at hcon
+            | some z =>
+              cases hz : Val.zipLogical op (xs.map (SymVal.concrete σ))
+                  (ys'.map (SymVal.concrete σ)) with
+              | none => simp [hib, hz] at hcon
+              | some zst =>
+                simp only [hib, hz, Option.bind_some, Option.map_some,
+                  Option.some.injEq] at hcon
+                subst hcon
+                obtain ⟨zs', hzip, heq⟩ := @ih ys' zst hz
+                refine ⟨.int w1 (SymExpr.ofIBin w1 op e1 e2) :: zs', ?_, ?_⟩
+                · simp [SymVal.zipOfIBin, hw, hzip]
+                · simp only [List.map_cons, SymVal.concrete, hw, heq]
+                  rw [(eval_ofIBin_intBin hop hib rfl rfl).symm]
+          · next hw => simp at hcon
+        | ptr sc a2 => simp [Val.zipLogical, SymVal.concrete] at hcon
+        | float w2 e2 => simp [Val.zipLogical, SymVal.concrete] at hcon
+        | vec vs => simp [Val.zipLogical, SymVal.concrete] at hcon
+    | ptr sc a1 => simp [Val.zipLogical, SymVal.concrete] at hcon
+    | float w1 e1 => simp [Val.zipLogical, SymVal.concrete] at hcon
+    | vec vs => simp [Val.zipLogical, SymVal.concrete] at hcon
+
 /-- **Step soundness for the componentwise integer operation on
 vectors.** The component type supplies the width; `MatchVec` realizes
 the components positionally, and the elementwise zip commutes with
@@ -2810,6 +2864,116 @@ theorem symIBin_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
       intro hexec
       cases hexec
       obtain ⟨zs', hzip, heq⟩ := SymVal.zipOfIBin_concrete hop hz
+      rw [SymRegs.symIBin_eq_vec ha hb hzip]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for the componentwise logical operation on
+vectors** (`.logicalAnd`): the component type is a bool, the width comes
+from each component pair, and `MatchVec` realizes the components
+positionally. -/
+theorem symLogicalAnd_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    Match σ (s.symIBin IOp.and r a b) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
+  have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
+  simp only [exec, hty, htc, hca, hcb] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.zipLogical IOp.and (xs.map (SymVal.concrete σ))
+        (ys.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hzip, heq⟩ := SymVal.zipLogical_concrete (by simp) hz
+      rw [SymRegs.symIBin_eq_vec ha hb hzip]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for the componentwise logical operation on
+vectors** (`.logicalOr`): the component type is a bool, the width comes
+from each component pair, and `MatchVec` realizes the components
+positionally. -/
+theorem symLogicalOr_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    Match σ (s.symIBin IOp.or r a b) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
+  have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
+  simp only [exec, hty, htc, hca, hcb] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.zipLogical IOp.or (xs.map (SymVal.concrete σ))
+        (ys.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hzip, heq⟩ := SymVal.zipLogical_concrete (by simp) hz
       rw [SymRegs.symIBin_eq_vec ha hb hzip]
       refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
@@ -4550,6 +4714,100 @@ theorem stepPaths_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMe
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_ibin_vector_sound hM hty htc ha hb hop hexec)
+/-- Step soundness for the componentwise logical operation on vectors
+(`.logicalAnd`) through `SymState`. -/
+theorem step_logicalAnd_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.logicalAnd ty r a b)).1 (st.step sm (.logicalAnd ty r a b)).2 c' :=
+  ⟨symLogicalAnd_vector_sound hM.1 hty htc ha hb hexec, hM.2⟩
+
+/-- The simplified componentwise logical vector step is sound. -/
+theorem stepSimp_logicalAnd_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.logicalAnd ty r a b)).1 (st.stepSimp sm (.logicalAnd ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_logicalAnd_vector_sound hM hty htc ha hb hexec)
+
+/-- The pre-simplified componentwise logical vector step is sound. -/
+theorem stepPre_logicalAnd_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.logicalAnd ty r a b)).1 (st.stepPre sm (.logicalAnd ty r a b)).2 c' :=
+  step_logicalAnd_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hexec
+
+/-- Path-sensitive componentwise logical vector step soundness. -/
+theorem stepPaths_logicalAnd_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.logicalAnd ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalAnd ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_logicalAnd_vector_sound hM hty htc ha hb hexec)
+
+/-- Step soundness for the componentwise logical operation on vectors
+(`.logicalOr`) through `SymState`. -/
+theorem step_logicalOr_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.logicalOr ty r a b)).1 (st.step sm (.logicalOr ty r a b)).2 c' :=
+  ⟨symLogicalOr_vector_sound hM.1 hty htc ha hb hexec, hM.2⟩
+
+/-- The simplified componentwise logical vector step is sound. -/
+theorem stepSimp_logicalOr_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.logicalOr ty r a b)).1 (st.stepSimp sm (.logicalOr ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_logicalOr_vector_sound hM hty htc ha hb hexec)
+
+/-- The pre-simplified componentwise logical vector step is sound. -/
+theorem stepPre_logicalOr_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.logicalOr ty r a b)).1 (st.stepPre sm (.logicalOr ty r a b)).2 c' :=
+  step_logicalOr_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hexec
+
+/-- Path-sensitive componentwise logical vector step soundness. -/
+theorem stepPaths_logicalOr_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.logicalOr ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalOr ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_logicalOr_vector_sound hM hty htc ha hb hexec)
+
 
 theorem stepPaths_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}

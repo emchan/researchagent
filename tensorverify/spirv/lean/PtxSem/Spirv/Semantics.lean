@@ -192,6 +192,20 @@ def Val.zipIBin (op : IOp) (w : Nat) (sg : Bool) : List Val → List Val → Opt
     else none
   | _, _ => none
 
+/-- The componentwise logical operation on two component lists:
+`none` where the shapes disagree or a component is not an integer of
+the other's width. The boolean representation carries no width of its
+own, so the width comes from each pair (unlike the integer families'
+type-supplied width). -/
+def Val.zipLogical (op : IOp) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .int x w :: xs, .int y w' :: ys =>
+    if w = w' then
+      (intBin op w false x y).bind fun z =>
+        (zipLogical op xs ys).map fun zs => .int (z % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
+
 /-- The two's-complement interpretation of the width-`w` unsigned
 representative `z` (as stored: `0 ≤ z < 2 ^ w`). -/
 def signedOf (w : Nat) (z : Int) : Int :=
@@ -448,6 +462,15 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w'' then
         .next (c.setVal r (.int (Int.ofNat (Nat.land (x.toNat) (y.toNat)) % 2 ^ w') w'))
       else .wrong "a logical operation's operands are not of the same width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipLogical IOp.and xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "a logical operation is undefined on a component or a component's width mismatches"
+        else .wrong "a logical operation's operands do not have the result type's component count"
+      | _ => .wrong "a logical operation's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
     | _, _, _ => .wrong "a logical operation's result type is not a bool"
   | .logicalOr ty r a b =>
@@ -456,6 +479,15 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w'' then
         .next (c.setVal r (.int (Int.ofNat (Nat.lor (x.toNat) (y.toNat)) % 2 ^ w') w'))
       else .wrong "a logical operation's operands are not of the same width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipLogical IOp.or xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "a logical operation is undefined on a component or a component's width mismatches"
+        else .wrong "a logical operation's operands do not have the result type's component count"
+      | _ => .wrong "a logical operation's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
     | _, _, _ => .wrong "a logical operation's result type is not a bool"
   | .logicalNot ty r a =>
