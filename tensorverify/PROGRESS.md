@@ -382,7 +382,13 @@ Per user request, the bring-up target set now considers three GPUs:
   (2026-12-17): does not fit the current subset as-is (loops/back-edges, access chains,
   GLSL.std.450 exp/tanh, subgroup ops, integer dot product, quantized dequant paths);
   memory-model/barrier structure and straight-line arithmetic slices do fit.*
-- **Task (queued, not started): create `SPIR-V-port-summary.html`** — a Feynman-style,
+- **Task (done 2026-12-17): create `SPIR-V-port-summary.html`** — delivered at
+  `tensorverify/SPIR-V-port-summary.html` (21 KB, self-contained, well-formed: 0 parse
+  errors, table totals cross-checked against the source files: 806/347/101); covers
+  what/why, the three-layer methodology, the three verification gates (build/no-sorry/
+  axiom census in plain English), results (memory-model clause list, instruction
+  coverage, PTX correspondence, counted tables), the honest gaps incl. the ggml FA
+  verdict, and a reproduce-it section. Original request: a Feynman-style,
   college-freshman-level explanation of the SPIR-V port: what the port is and why it
   exists, the methodology (log-axiomatic mock-up model + clause-by-clause mechanisation of
   the Vulkan 1.3 spec text + container-pinned builds), how the proofs are verified
