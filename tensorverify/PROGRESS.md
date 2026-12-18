@@ -2025,7 +2025,9 @@ clauses — and the straight-line arithmetic between barriers (twelve
    concept-mapped) — **done 2026-12-18** (TensorLean `f4096e6`,
    Shuffle/ShuffleUp/ShuffleDown/Broadcast at the workgroup level);
 4. `OpExtInst` for `exp`/`tanh` with an axiomatized or
-   float-validated semantics;
+   float-validated semantics — **done 2026-12-18** (TensorLean
+   `4b3acf2`, deterministic Taylor-approximation semantics, both sides
+   call the same function);
 5. a structured loop construct (relax `branchesForward` to
    SPIR-V-shaped back-edges: continue-target → header);
 6. integer dot product + a quantization block theory for the MMQ
@@ -2225,3 +2227,58 @@ false conjunct immediately. `#eval` is unavailable for `WgConfig`
 
 Path-to-verification item 3 is now **done**; next up is item 4 (`OpExtInst`
 for `exp`/`tanh`).
+
+
+## 2026-12-18 — SPIR-V `OpExtInst` for `exp`/`tanh` (ggml-FA path item 4)
+
+TensorLean `4b3acf2` on `spirv-port-attempt` (6 files, +260 lines).
+Item 4 on the ggml flash-attention path: softmax needs `exp`, and the
+subset had no extended-instruction support at all.
+
+**Design decision — deterministic approximation, soundness-independent of
+its value** (the path allowed "axiomatized or float-validated"; this is the
+axiomatized-in-the-model reading, with no Lean `axiom` added):
+
+- `ratExp` computes the model's exponential as a **fixed 64-term Taylor
+  polynomial on the rationals** — a deterministic approximation, *not* the
+  correctly-rounded IEEE value; agreement with hardware is not claimed
+  (recorded limitation). There is no `axiom` declaration: every theorem
+  goes through this same plain function on both the concrete and symbolic
+  sides, so the soundness proofs do not depend on what it returns (the
+  `#print axioms` census stays clean).
+- `glslCore` mirrors `floatCore`'s conventions (NaN operand → canonical
+  qNaN; `exp(+∞)=+∞`, `exp(-∞)=0`, `tanh(±∞)=±1`; zero denominator in the
+  tanh identity → qNaN); `glslApp` mirrors `floatBin`, with
+  `glslApp_emod` the residue lemma (via the existing `emod_pow2_self`).
+- `exec` checks the instruction number (`27` = Exp, `21` = Tanh — others
+  report `wrong`), operand width and float types; **scalar floats only**
+  (vector operands report `wrong` — recorded), and the extended-
+  instruction-set operand is not checked (GLSL.std.450 assumed —
+  recorded).
+
+**Proved (12 theorems):** `glslApp_emod`, `symFExt_sound` (the same
+`hsame`/`hz` bridge shape as `symFAdd_sound`), the four wrappers
+(`step`/`stepSimp`/`stepPre`/`stepPaths_fext_sound`),
+`exec_extInst_unsupported` + `exec_extInst_no_type` guards, the three
+frame bridges, and `exShuffle_result` regressed.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on all 12 sampled new theorems → subsets of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `4b3acf2` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md` §3.1 row
+  + coverage bullet updated (including the honest "no hardware
+  agreement claimed" note).
+
+**Gotcha added:** `ExtReal` (= `WithBot (WithTop ℚ)`) has **no `Neg`
+instance** — write `((-1 : ℚ) : ExtReal ℚ)` (coerce the negated
+rational), never `-(x : ExtReal ℚ)`; and a Lean script that aborts on a
+failed `assert` silently skips the *later* edits in the same script (the
+Theory guards were lost this way and re-added).
+
+Path-to-verification item 4 is now **done**; next up is item 5 (a
+structured loop construct — relax `branchesForward` to SPIR-V-shaped
+back-edges).
