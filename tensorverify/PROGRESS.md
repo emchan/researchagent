@@ -362,10 +362,21 @@ Per user request, the bring-up target set now considers three GPUs:
 
 ## Queued tasks / notes (2026-12-15, user request)
 
-- **Task (queued, not started): map Vulkan SPIR-V back to the original PTX.** For the
+- **Task (done 2026-12-17): map Vulkan SPIR-V back to the original PTX.** For the
   kernels under study, establish the SPIR-V → PTX correspondence (translation validation
   or a documented semantic mapping) so the new SPIR-V semantics can be connected to
   TensorLean's existing PTX semantics.
+  *Done:* `SPIRV_PORT.md` §3.1 tabulates the instruction-level
+  correspondence for the whole modeled subset at three levels
+  (expressions via `SymExpr.toTerm`/`toTerm_eval`; instructions via
+  the per-op `sym*_sound` + `*_matchTerms` square, row by row with the
+  honest gaps — div/mod/comparisons outside the eval fragment,
+  floats/composites frame-only; programs via the step simulation) and
+  `lean/PtxSem/Spirv/Correspondence.lean` carries the machine-checked
+  translation-validation witness `prog_translation_validates` — the
+  example kernel computes `16` in both the SPIR-V and PTX-term
+  readings (`prog_computes` + `prog_result_toTerm_eval`, an instance
+  of the general bridge).
 - **Note (queued, not started): look into verifying the Vulkan Flash Attention kernel in
   GGML** (ggml-vulkan backend) against the SPIR-V semantics.
 - **Task (queued, not started): create `SPIR-V-port-summary.html`** — a Feynman-style,
@@ -1884,3 +1895,44 @@ recorded as modeled, and the residual gaps live only in the declared
 "Still not done (remaining gaps, honest)" section (full Vulkan axiom
 set, path-carrying SymState theory, term-structure commuting bridge,
 coverage subset — the spike's declared scope boundary).
+
+## 2026-12-17 — Queued task: SPIR-V → PTX mapping (TensorLean)
+
+Delivered the queued "map Vulkan SPIR-V back to the original PTX"
+task in both sanctioned forms — a documented semantic mapping **and**
+a machine-checked translation-validation witness:
+
+- **Documented mapping**: new `SPIRV_PORT.md` §3.1
+  "Instruction-level correspondence for the modeled subset" —
+  three levels:
+  - *expressions*: `SymExpr.toTerm` + `SymExpr.toTerm_eval`
+    (supported fragment, modulo the width, unsigned) and
+    `toTerm_simplifyFold` (structural commuting square);
+  - *instructions*: a row-per-op table (constants, ibin add/sub/mul,
+    bitwise, div/mod, shifts, comparisons, logical, neg, copy,
+    converts, select, bitcast, floats, load/store, atomics, barriers,
+    control flow, composites, type declarations) naming the exact
+    connecting theorems — the `sym*_sound` + `*_matchTerms(Map)`
+    commuting square — and the honest gaps (div/mod/comparisons
+    outside the eval-correspondence fragment; floats and composites
+    frame-only since `SymVal.toTerm` is `none` for non-scalars;
+    `Match` does not relate pc or types);
+  - *programs*: per-step simulation (`step_*_sound` preserves the
+    term file outside the destination via `step_*_matchTerms*`) so
+    whole-module execution preserves the correspondence.
+- **Translation validation**: new `lean/PtxSem/Spirv/Correspondence.lean`
+  (auto-included by the lake `PtxSem.+` glob) with
+  `prog_result_toTerm_eval` (the general `toTerm_eval` instantiated
+  on the kernel's result expression `7 + 9`) and
+  `prog_translation_validates` — **both readings of the example
+  kernel agree**: the SPIR-V driver reaches `16` in id 3
+  (`prog_computes`) and the translated PTX term evaluates to `16`.
+- Queue entry in the tasks section flipped from "queued, not
+  started" to "done" with the outcome pointer.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4030 jobs)` (the new module
+included), exit 0; `grep sorry|admit` empty, zero
+`declaration uses sorry` warnings; `#print axioms` on the two new
+theorems: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx` (79-entry clean census). Mirror synced (byte-identical).
