@@ -1612,3 +1612,43 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty, zero `declaration uses sorry` warnings;
 `#print axioms` on the new theorems (`propext`/`Classical.choice`/
 `Quot.sound` only, no `sorryAx`). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector integer arithmetic for all twelve IOps (TensorLean 7b53cec)
+
+Completing the vector-ibin soundness hop from the six total operations
+to every `IOp` constructor:
+
+- `eval_ofIBin_intBin` gains six branches:
+  - **div/mod** (sdiv/udiv/smod/umod): `split at h` on the zero
+    condition (the else-branch carries the negation), then the eval
+    side's zero-if is reduced by that negated condition after
+    `subst hx/hy` aligns the forms;
+  - **shl**: `split at h` on the shift bound, then
+    `mul_pow_two_emod` (the existing shift lemma) closes the
+    correspondence exactly;
+  - **shr**: outer split on the shift bound, inner split on the
+    signedness; the signed branch bridges `tdiv` with
+    `Int.tdiv_eq_ediv` + `0 ≤ dividend` (`Int.emod_nonneg`),
+    the unsigned branch closes directly.
+- `hop` widened in `SymVal.zipOfIBin_concrete`,
+  `symIBin_vector_sound` and the four step wrappers — the exec and
+  zip sides already applied `intBin` to every operation, so only the
+  proof-side premise grew.
+- Gotchas recorded: `split at h` provides the negation in the
+  else-branch (unlike guessing), while a full `simp at h` would erase
+  the hypothesis by substituting the equation — inject first, `simp`
+  the goal; the leading `simp only [intBin] at h` means later
+  `intBin` simp args are unused (linter).
+- `SPIRV_PORT.md`: vector integer arithmetic complete for all twelve
+  `IOp`s; remaining vector variants = float, comparison and logical
+  (boolean-result operations need width-free component handling since
+  `.bool` carries no width, unlike the integer families' type-
+  supplied width).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions; `#print axioms` census
+(34 entries incl. the widened `eval_ofIBin_intBin`):
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
