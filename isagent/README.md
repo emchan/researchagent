@@ -1,5 +1,7 @@
 # ISAgent (isagent)
 
+> **Stack level — ISA (HW-silicon contract):** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. This subproject studies the **ISA (HW-silicon contract)** layer: the instruction-set contract where software meets silicon Level map: [Academy Ch. 0 — Anatomy of an agent viewed from each level](../academy/README.md).
+
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 1 (CPUs) and Ch. 2 (GPU execution) come before the ISA cheat sheets.
 
 

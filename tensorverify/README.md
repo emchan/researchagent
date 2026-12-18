@@ -1,5 +1,7 @@
 # tensorverify
 
+> **Stack level — SW:** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. This subproject studies the **SW** layer: formal verification of AI/tensor programs Level map: [Academy Ch. 0 — Anatomy of an agent viewed from each level](../academy/README.md).
+
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 3 (numbers/floating point) and Ch. 6 (kernels) explain what the verified operations mean.
 
 
