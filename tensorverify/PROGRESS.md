@@ -2018,7 +2018,8 @@ clauses — and the straight-line arithmetic between barriers (twelve
 `IOp`s, `icmp`, `select`, `fadd`/`fdiv`, composites).
 
 **Path to verification** (ordered against §5's phases):
-1. `OpAccessChain` + array indexing (unblocks all buffer access);
+1. `OpAccessChain` + array indexing (unblocks all buffer access)
+   — **done 2026-12-18** (TensorLean `b8d1b58`, single-index chains);
 2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
 3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
    concept-mapped);
@@ -2058,3 +2059,62 @@ Expanded the queued deliverable at the user's request (55 KB,921 lines):
   (whole-run/loop soundness), plus A.10 listing the deliberate differences.
 - Validation: HTML parser0 errors/0 unclosed, all TOC anchors resolve,
  17 content checks pass; PTX-side theorem counts grepped from the sources.
+
+
+## 2026-12-18 — SPIR-V `OpAccessChain` + array indexing (ggml-FA blocker #1)
+
+TensorLean `b8d1b58` on `spirv-port-attempt` (5 files, +240 lines). This was
+blocker #1 on the ggml flash-attention path: every real kernel indexes buffers
+(`data_qv4[q_idx]`, `kvsh[...]`), and the subset had no access-chain
+instruction (0 matches in `Syntax.lean` before this increment).
+
+**What was added, per the established pattern:**
+
+- `Syntax.lean`: `Op.accessChain (ty r base idxs)` with a docstring recording
+  the scope decision — **single-index** chains only, using the model's
+  element-granular addressing (each cell holds one element of the pointee
+  type, so the result pointer is `base + index`). Multi-index/nested/struct
+  descent is rejected by `exec` (recorded limitation, not modelled).
+- `Semantics.lean`: `exec` computes `base + i.toNat` under three checks —
+  result type is a pointer with the base's storage class, the index is an
+  integer, and the chain has exactly one index; otherwise `.wrong` with a
+  specific message.
+- `Symbolic.lean`: `symAccessChain` mirrors the address as
+  `ae + (e mod 2^w)` (width-reduced index, same convention as the load
+  bridges), with an `symAccessChain_eq` rewriting lemma and a `stepRegs`
+  dispatch entry; `symAccessChain_sound` (side condition: nonnegative base
+  address, exactly the side condition the existing load bridges carry) plus
+  the four standard wrappers `step/stepSimp/stepPre/stepPaths_accessChain_sound`.
+- `Theory.lean`: guard theorems `exec_accessChain_multi_index` (two indices →
+  the "only single-index ... modelled" wrong) and `exec_accessChain_no_type`.
+- `Bridge.lean`: frame bridges `step_accessChain_matchTerms_frame` /
+  `..._matchTermsMap_frame` + path-carrying variant. The destination register
+  becomes a pointer, which carries no PTX term, so — like `compositeInsert` —
+  no value (`_matchTerms`) theorem is possible; only the frame claim
+  (non-destination registers unchanged) is stated.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`, 0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on all 10 new theorems (`prog_translation_validates`,
+  `prog_result_toTerm_eval`, both guards, `symAccessChain_sound`, all four
+  wrappers, the map frame bridge) → every entry `[propext, Classical.choice,
+  Quot.sound]`, **0 `sorryAx`**;
+- commit `b8d1b58` → `sync-from-tensorlean.sh` (10 port modules synced).
+
+**Lean gotchas hit this increment** (added to the session's list):
+
+- `cases hb : e` cannot substitute an occurrence of `e` that sits under an
+  **unreduced `match` branch body** (the pattern-bound variable shadows the
+  context one), so the match stays stuck; `simp [hb]` closes it instead
+  (probe-verified: `simp [h]` rewrites the scrutinee and reduces the match).
+- `Int.toNat_add` is the right lemma name (`Int.add_toNat` does not exist),
+  and its nonnegativity argument must be supplied explicitly as
+  `Int.emod_nonneg (SymExpr.eval σ e) (by positivity)` — `by positivity`
+  alone fails inside the application ("failed to prove nonzeroness").
+- `congrArg` through `some (Val.ptr sc q)` needs the `some` wrapper in the
+  function, not around the result.
+
+Path-to-verification item 1 is now **done**; next up is item 2 (symbolic
+`fsub`/`fmul`).

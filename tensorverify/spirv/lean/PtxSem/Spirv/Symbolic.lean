@@ -2429,6 +2429,25 @@ theorem SymRegs.symIcmp_eq_vec {s : SymRegs} {cmp : ICmp} {r a b : Id}
     s.symIcmp cmp r a b = upd s r (some (.vec vs)) := by
   simp [SymRegs.symIcmp, ha, hb, SymVal.simplify, hz]
 
+/-- Symbolic `OpAccessChain`: the base pointer plus the width-reduced
+index as a symbolic address. The concrete side is `base + index`, so the
+address expression is `ae + (e mod 2^w)`; soundness needs the base
+address nonnegative (the same side condition the load bridges use). -/
+def SymRegs.symAccessChain (s : SymRegs) (_ty r base : Id) (idxs : List Id) : SymRegs :=
+  match idxs, s base with
+  | [ix], some (.ptr sc ae) =>
+    match s ix with
+    | some (.int w e) => upd s r (some (.ptr sc (SymExpr.add ae (SymExpr.emod e w))))
+    | _ => s
+  | _, _ => s
+
+theorem SymRegs.symAccessChain_eq {s : SymRegs} {ty r base ix : Id}
+    {sc : StorageClass} {ae : SymExpr} {w : Nat} {e : SymExpr}
+    (hb : s base = some (.ptr sc ae)) (hi : s ix = some (.int w e)) :
+    s.symAccessChain ty r base [ix] =
+      upd s r (some (.ptr sc (SymExpr.add ae (SymExpr.emod e w)))) := by
+  simp [SymRegs.symAccessChain, hb, hi]
+
 /-- The register effect of one instruction (unchanged for unsupported ones). -/
 def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .ibin op _ r a b => s.symIBin op r a b
@@ -2448,6 +2467,7 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .compositeConstruct _ r xs => s.symCompositeConstruct r xs
   | .compositeExtract _ r x idx => s.symCompositeExtract r x idx
   | .compositeInsert _ r obj src idx => s.symCompositeInsert r obj src idx
+  | .accessChain ty r base idxs => s.symAccessChain ty r base idxs
   | _ => s
 
 
@@ -3444,6 +3464,55 @@ theorem symFDiv_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
         · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
           exact hM.1.2.2.2 j xs' hj
   · next hlen => simp at hexec
+
+/-- **Step soundness for `OpAccessChain`.** The result pointer is the
+base plus the width-reduced index; the address expression's
+concretization agrees with the concrete sum under a nonnegative base
+address (the same side condition the load bridges use). -/
+theorem symAccessChain_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : s base = some (.ptr sc ae))
+    (hi : s ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    Match σ (s.symAccessChain ty r base [ix]) sm c' := by
+  have hcb : c.vals base = some (.ptr sc (SymExpr.eval σ ae).toNat) :=
+    hM.1.2.1 base sc ae hb
+  have hci : c.vals ix = some (.int (SymExpr.eval σ e % 2 ^ w) w) :=
+    hM.1.1 ix w e hi
+  simp only [exec, hty, hcb, hci] at hexec
+  cases hexec
+  rw [SymRegs.symAccessChain_eq hb hi]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc' a' hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals]
+      have hnn : 0 ≤ SymExpr.eval σ e % 2 ^ w :=
+        Int.emod_nonneg (SymExpr.eval σ e) (by positivity)
+      simp only [SymExpr.eval]
+      exact congrArg (fun q => some (Val.ptr sc q)) (Int.toNat_add hae hnn).symm
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc' a' hj
+  · intro j w' e' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs' hj
 
 theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
     {ty r a b w : Nat} {sg : Bool} {op : IOp} {wa wb : Nat} {ea eb : SymExpr}
@@ -5298,6 +5367,59 @@ theorem stepPaths_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_logicalNot_vector_sound hM hty htc hx hexec)
+
+/-- Step soundness for `OpAccessChain` through `SymState`. -/
+theorem step_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.regs base = some (.ptr sc ae))
+    (hi : st.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    MatchWith σ (st.step sm (.accessChain ty r base [ix])).1
+      (st.step sm (.accessChain ty r base [ix])).2 c' :=
+  ⟨symAccessChain_sound hM.1 hty hb hi hae hexec, hM.2⟩
+
+/-- The simplified `OpAccessChain` step is sound. -/
+theorem stepSimp_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.regs base = some (.ptr sc ae))
+    (hi : st.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.accessChain ty r base [ix])).1
+      (st.stepSimp sm (.accessChain ty r base [ix])).2 c' :=
+  simplify_matchWith_sound (step_accessChain_sound hM hty hb hi hae hexec)
+
+/-- The pre-simplified `OpAccessChain` step is sound. -/
+theorem stepPre_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.simplify.regs base = some (.ptr sc ae))
+    (hi : st.simplify.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    MatchWith σ (st.stepPre sm (.accessChain ty r base [ix])).1
+      (st.stepPre sm (.accessChain ty r base [ix])).2 c' :=
+  step_accessChain_sound (simplify_matchWith_sound hM) hty hb hi hae hexec
+
+/-- Path-sensitive `OpAccessChain` step soundness. -/
+theorem stepPaths_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.regs base = some (.ptr sc ae))
+    (hi : st.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.accessChain ty r base [ix]) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_accessChain_sound hM hty hb hi hae hexec)
 
 /-- Step soundness for the componentwise integer comparison on
 vectors through `SymState`. -/

@@ -1071,6 +1071,88 @@ theorem stepPaths_bitcast_matchTermsMap_frame {t : ITy} {st : SymState}
   rcases hmem with ⟨rfl, rfl⟩
   exact step_bitcast_matchTermsMap_frame h
 
+/-- `OpAccessChain` preserves term correspondence on non-destination
+registers: the destination becomes a pointer, which carries no PTX
+term, so only the frame claim is made. -/
+theorem step_accessChain_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {ty r base : Id} {idxs : List Id}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.accessChain ty r base idxs)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.accessChain ty r base idxs)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symAccessChain]
+    cases idxs with
+    | nil => simp
+    | cons ix rest =>
+      cases rest with
+      | nil =>
+        cases ha : st.regs base with
+        | none => simp
+        | some va =>
+          cases va with
+          | int w e => simp
+          | float w e => simp
+          | ptr sc ae =>
+            cases hb : st.regs ix with
+            | none => simp [hb]
+            | some vb =>
+              cases vb with
+              | int w e => simp [hb, upd_ne _ _ _ hne]
+              | float w e => simp [hb]
+              | ptr sc0 a0 => simp [hb]
+              | vec xs => simp [hb]
+          | vec xs => simp
+      | cons ix2 rest2 => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Map variant of `step_accessChain_matchTerms_frame`. -/
+theorem step_accessChain_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r base : Id} {idxs : List Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.accessChain ty r base idxs)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.accessChain ty r base idxs)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symAccessChain]
+    cases idxs with
+    | nil => simp
+    | cons ix rest =>
+      cases rest with
+      | nil =>
+        cases ha : st.regs base with
+        | none => simp
+        | some va =>
+          cases va with
+          | int w e => simp
+          | float w e => simp
+          | ptr sc ae =>
+            cases hb : st.regs ix with
+            | none => simp [hb]
+            | some vb =>
+              cases vb with
+              | int w e => simp [hb, upd_ne _ _ _ hne]
+              | float w e => simp [hb]
+              | ptr sc0 a0 => simp [hb]
+              | vec xs => simp [hb]
+          | vec xs => simp
+      | cons ix2 rest2 => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Path-carrying frame bridge for `OpAccessChain`. -/
+theorem stepPaths_accessChain_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r base : Id} {idxs : List Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.accessChain ty r base idxs) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_accessChain_matchTermsMap_frame h
+
 /-- `OpLogicalAnd` preserves term correspondence: the dispatch reuses
 `symIBin` with `IOp.and`, so the bitwise bridge applies directly. -/
 theorem step_logicalAnd_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}

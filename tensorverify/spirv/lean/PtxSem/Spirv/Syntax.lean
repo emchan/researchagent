@@ -213,6 +213,13 @@ inductive Op where
   inside a composite (any depth; the result must fit the result
   type). -/
   | compositeInsert (ty r obj src : Id) (idx : List Nat)
+  /-- `OpAccessChain`: a pointer to an element of what the base pointer
+  addresses. The subset models **single-index** chains with the model's
+  element-granular addressing (each cell holds one element of the
+  pointee type, so the result is `base + index`); multi-index chains
+  are rejected by `exec` (recorded limitation — nested and struct
+  descent are not modelled). -/
+  | accessChain (ty r base : Id) (idxs : List Id)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved

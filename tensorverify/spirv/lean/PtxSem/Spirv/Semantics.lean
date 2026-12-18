@@ -405,6 +405,18 @@ def exec (i : Op) (c : Config) : Outcome :=
       if sc' = sc then .next (c.setVal r (.ptr sc r))
       else .wrong "OpVariable: the pointer type's storage class differs from the variable's"
     | _ => .wrong "OpVariable: result type is not a pointer type"
+  | .accessChain ty r base idxs =>
+    match c.types ty, c.vals base with
+    | some (.pointer sc _), some (.ptr sc' a) =>
+      if sc = sc' then
+        match idxs with
+        | [ix] =>
+          match c.vals ix with
+          | some (.int i _) => .next (c.setVal r (.ptr sc (a + i.toNat)))
+          | _ => .wrong "OpAccessChain: the index is not an integer"
+        | _ => .wrong "OpAccessChain: only single-index access chains are modelled"
+      else .wrong "OpAccessChain: the result type's storage class differs from the base pointer's"
+    | _, _ => .wrong "OpAccessChain: the result type is not a pointer or the base is undefined"
   | .load ty r p =>
     match c.types ty, c.vals p with
     | some t, some (.ptr sc a) =>

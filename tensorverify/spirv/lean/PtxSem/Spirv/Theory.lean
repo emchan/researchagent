@@ -181,6 +181,23 @@ theorem exec_icmp_vector_count {c : Config} {cmp : ICmp} {ty r a b comp : Id}
       .wrong "an integer comparison's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- A multi-index access chain reports `wrong` (the subset models
+single-index chains; nested and struct descent are not modelled). -/
+theorem exec_accessChain_multi_index {c : Config} {ty r base i j : Id}
+    {sc : StorageClass} {pointee : Id} {a : Nat}
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : c.vals base = some (.ptr sc a)) :
+    exec (.accessChain ty r base [i, j]) c =
+      .wrong "OpAccessChain: only single-index access chains are modelled" := by
+  simp [exec, hty, hb]
+
+/-- An access chain whose result type is not a pointer reports `wrong`. -/
+theorem exec_accessChain_no_type {c : Config} {ty r base ix : Id}
+    (hty : c.types ty = none) :
+    exec (.accessChain ty r base [ix]) c =
+      .wrong "OpAccessChain: the result type is not a pointer or the base is undefined" := by
+  simp [exec, hty]
+
 /-- A componentwise float operation whose operand does not have the
 result vector's component count reports `wrong`. -/
 theorem exec_fbin_vector_count {c : Config} {op : FOp} {ty r a b comp : Id}
