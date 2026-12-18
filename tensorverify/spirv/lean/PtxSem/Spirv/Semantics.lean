@@ -651,6 +651,9 @@ def exec (i : Op) (c : Config) : Outcome :=
         | _ => .wrong "an atomic operation on uninitialized memory"
       else .wrong "an atomic operation's value is not of the result type's width"
     | _, _, _ => .wrong "an atomic operation's result type, pointer or value is bad"
+  | .groupShuffle _ _ _ _ _ | .groupShuffleUp _ _ _ _ _
+  | .groupShuffleDown _ _ _ _ _ | .groupBroadcast _ _ _ _ _ =>
+    .wrong "subgroup collectives are executed by the workgroup model, not by exec"
   | .return => .next { c with status := .exited }
 
 /-- Fetch and execute the instruction at the program counter. -/

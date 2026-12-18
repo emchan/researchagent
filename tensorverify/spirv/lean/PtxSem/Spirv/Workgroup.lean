@@ -115,6 +115,90 @@ def isBlockingBarrier (i : Inv) : Op → Bool
   | .controlBarrier exec _mem _sem => scopeIsWorkgroup i exec
   | _ => false
 
+/-- Does the scope operand `id` resolve to subgroup scope in this invocation? -/
+def scopeIsSubgroup (i : Inv) (id : Id) : Bool :=
+  match i.vals id with
+  | some (.int z _) => Scope.fromNat? z.toNat == some .subgroup
+  | _ => false
+
+/-- Is this instruction a subgroup collective? -/
+def isGroupOp : Op → Bool
+  | .groupShuffle .. | .groupShuffleUp .. | .groupShuffleDown ..
+  | .groupBroadcast .. => true
+  | _ => false
+
+/-- Advance invocation `i` past a collective: register `r` receives `v` and
+the program counter moves on. Memory is untouched. -/
+def groupAdvance {n : Nat} (w : WgConfig n) (i : Fin n) (r : Id) (v : Val) : WgConfig n :=
+  { w with invs := upd w.invs i { w.invs i with
+      vals := upd (w.invs i).vals r (some v), pc := (w.invs i).pc + 1 } }
+
+/-- Execute a subgroup collective for invocation `i`. The group is modelled as
+the **whole workgroup** — a stated simplification: real subgroups are
+partitions of the workgroup, so this view reads only values other invocations
+actually hold, but it may read across a partition boundary that hardware would
+not. A scope operand that is not `Subgroup`, a source invocation outside the
+group or without the value reports `wrong`; `ShuffleUp`/`ShuffleDown` fall
+back to the invoking invocation's own value when the source would leave the
+group (SPIR-V leaves that case undefined, so any refinement is sound). The
+result type operand is not checked (recorded limitation). -/
+def groupStep {n : Nat} (i : Fin n) (op : Op) (w : WgConfig n) : WOutcome n :=
+  let inv := w.invs i
+  match op with
+  | .groupShuffle _ r val scope id =>
+    if scopeIsSubgroup inv scope then
+      match inv.vals id with
+      | some (.int z _) =>
+        if h : z.toNat < n then
+          match (w.invs ⟨z.toNat, h⟩).vals val with
+          | some v => .next (groupAdvance w i r v)
+          | none => .wrong "a subgroup collective's source invocation does not have the value"
+        else .wrong "a subgroup collective's source invocation is not in the group"
+      | _ => .wrong "OpGroupNonUniformShuffle: the source id is not an integer"
+    else .wrong "OpGroupNonUniformShuffle: the execution scope is not Subgroup"
+  | .groupBroadcast _ r val scope id =>
+    if scopeIsSubgroup inv scope then
+      match inv.vals id with
+      | some (.int z _) =>
+        if h : z.toNat < n then
+          match (w.invs ⟨z.toNat, h⟩).vals val with
+          | some v => .next (groupAdvance w i r v)
+          | none => .wrong "a subgroup collective's source invocation does not have the value"
+        else .wrong "a subgroup collective's source invocation is not in the group"
+      | _ => .wrong "OpGroupNonUniformBroadcast: the source id is not an integer"
+    else .wrong "OpGroupNonUniformBroadcast: the execution scope is not Subgroup"
+  | .groupShuffleDown _ r val scope delta =>
+    if scopeIsSubgroup inv scope then
+      match inv.vals delta with
+      | some (.int d _) =>
+        if h : i.val + d.toNat < n then
+          match (w.invs ⟨i.val + d.toNat, h⟩).vals val with
+          | some v => .next (groupAdvance w i r v)
+          | none => .wrong "a subgroup collective's source invocation does not have the value"
+        else
+          match inv.vals val with
+          | some v => .next (groupAdvance w i r v)
+          | none => .wrong "a subgroup collective's invoking invocation does not have the value"
+      | _ => .wrong "OpGroupNonUniformShuffleDown: the delta is not an integer"
+    else .wrong "OpGroupNonUniformShuffleDown: the execution scope is not Subgroup"
+  | .groupShuffleUp _ r val scope delta =>
+    if scopeIsSubgroup inv scope then
+      match inv.vals delta with
+      | some (.int d _) =>
+        if _h : d.toNat ≤ i.val then
+          if h2 : i.val - d.toNat < n then
+            match (w.invs ⟨i.val - d.toNat, h2⟩).vals val with
+            | some v => .next (groupAdvance w i r v)
+            | none => .wrong "a subgroup collective's source invocation does not have the value"
+          else .wrong "a subgroup collective's source invocation is not in the group"
+        else
+          match inv.vals val with
+          | some v => .next (groupAdvance w i r v)
+          | none => .wrong "a subgroup collective's invoking invocation does not have the value"
+      | _ => .wrong "OpGroupNonUniformShuffleUp: the delta is not an integer"
+    else .wrong "OpGroupNonUniformShuffleUp: the execution scope is not Subgroup"
+  | _ => .wrong "groupStep: not a subgroup collective"
+
 /-- Release everyone waiting at round `r`: advance each waiting invocation's
 program counter past its barrier, clear the wait table, and start round `r+1`.
 Memory is untouched. -/
@@ -134,9 +218,11 @@ def arrive {n : Nat} (w : WgConfig n) (i : Fin n) : WgConfig n :=
 
 /-- One instruction of invocation `i` in the workgroup. Barrier instructions
 are intercepted: an invocation waiting at the current round is blocked, a new
-arrival is registered, and the last arrival releases the round. Every other
-instruction is the single-invocation `step`, with memory read from and written
-back to the shared `WgConfig.mem`. -/
+arrival is registered, and the last arrival releases the round. Subgroup
+collectives are intercepted next, because only this multi-invocation view can
+read the source invocation's registers. Every other instruction is the
+single-invocation `step`, with memory read from and written back to the shared
+`WgConfig.mem`. -/
 def wstep {n : Nat} (m : Module) (i : Fin n) (w : WgConfig n) : WOutcome n :=
   let inv := w.invs i
   if inv.status = .exited then .block
@@ -148,6 +234,8 @@ def wstep {n : Nat} (m : Module) (i : Fin n) (w : WgConfig n) : WOutcome n :=
         match w.wait i with
         | some _ => .block
         | none => .next (arrive w i)
+      else if isGroupOp op then
+        groupStep i op w
       else
         match step m (inv.toConfig w.mem) with
         | .next c =>
@@ -277,6 +365,169 @@ theorem barrier_write_visible {n : Nat} {m : Module} {i : Fin n} {w w' : WgConfi
     w'.mem .workgroup a = some x := by
   rw [wstep_barrier_mem hst hop hbar hwait hstep, hmem]
 
+/-- A collective's advance never touches memory. -/
+theorem groupAdvance_mem {n : Nat} (w : WgConfig n) (i : Fin n) (r : Id) (v : Val) :
+    (groupAdvance w i r v).mem = w.mem := rfl
+
+/-- A collective's advance leaves every other invocation untouched. -/
+theorem groupAdvance_invs_ne {n : Nat} {w : WgConfig n} {i : Fin n} {r : Id} {v : Val}
+    {j : Fin n} (h : j ≠ i) :
+    (groupAdvance w i r v).invs j = w.invs j := by
+  simp [groupAdvance, upd_ne _ _ _ h]
+
+/-- Single-invocation `exec` rejects subgroup collectives: only the
+workgroup model can see the other invocations. -/
+theorem exec_groupOp_wrong {c : Config} {op : Op} (h : isGroupOp op = true) :
+    exec op c = .wrong "subgroup collectives are executed by the workgroup model, not by exec" := by
+  cases op <;> simp [isGroupOp, exec] at h ⊢
+
+/-- A shuffle reads the source invocation's register and advances. -/
+theorem groupStep_groupShuffle {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id} {z : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = some (.int z wd))
+    (hsrc : z.toNat < n)
+    (hv : (w.invs ⟨z.toNat, hsrc⟩).vals val = some v) :
+    groupStep i (.groupShuffle ty r val scope id) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hid, hv, hsrc]
+
+/-- A broadcast reads the source invocation's register and advances. -/
+theorem groupStep_groupBroadcast {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id} {z : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = some (.int z wd))
+    (hsrc : z.toNat < n)
+    (hv : (w.invs ⟨z.toNat, hsrc⟩).vals val = some v) :
+    groupStep i (.groupBroadcast ty r val scope id) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hid, hv, hsrc]
+
+/-- A shuffle-down whose source is still in the group reads that
+invocation's register. -/
+theorem groupStep_groupShuffleDown {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id} {d : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hdd : (w.invs i).vals delta = some (.int d wd))
+    (hsrc : i.val + d.toNat < n)
+    (hv : (w.invs ⟨i.val + d.toNat, hsrc⟩).vals val = some v) :
+    groupStep i (.groupShuffleDown ty r val scope delta) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hdd, hv, hsrc]
+
+/-- A shuffle-down whose source would leave the group falls back to the
+invoking invocation's own value (SPIR-V leaves that case undefined). -/
+theorem groupStep_groupShuffleDown_own {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id} {d : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hdd : (w.invs i).vals delta = some (.int d wd))
+    (hno : ¬(i.val + d.toNat < n))
+    (hv : (w.invs i).vals val = some v) :
+    groupStep i (.groupShuffleDown ty r val scope delta) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hdd, hv, hno]
+
+/-- A shuffle-up whose source is still in the group reads that invocation's
+register. -/
+theorem groupStep_groupShuffleUp {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id} {d : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hdd : (w.invs i).vals delta = some (.int d wd))
+    (hle : d.toNat ≤ i.val)
+    (hsrc : i.val - d.toNat < n)
+    (hv : (w.invs ⟨i.val - d.toNat, hsrc⟩).vals val = some v) :
+    groupStep i (.groupShuffleUp ty r val scope delta) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hdd, hle, hv, hsrc]
+
+/-- A shuffle-up whose source would leave the group falls back to the
+invoking invocation's own value. -/
+theorem groupStep_groupShuffleUp_own {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id} {d : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hdd : (w.invs i).vals delta = some (.int d wd))
+    (hnle : ¬(d.toNat ≤ i.val))
+    (hv : (w.invs i).vals val = some v) :
+    groupStep i (.groupShuffleUp ty r val scope delta) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hdd, hv, hnle]
+
+/-- A collective whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupShuffle_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupShuffle ty r val scope id) w
+      = .wrong "OpGroupNonUniformShuffle: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- A shuffle-down whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupShuffleDown_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupShuffleDown ty r val scope delta) w
+      = .wrong "OpGroupNonUniformShuffleDown: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- A shuffle-up whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupShuffleUp_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupShuffleUp ty r val scope delta) w
+      = .wrong "OpGroupNonUniformShuffleUp: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- A broadcast whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupBroadcast_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupBroadcast ty r val scope id) w
+      = .wrong "OpGroupNonUniformBroadcast: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- A shuffle whose source id is not an integer reports `wrong`. -/
+theorem groupStep_groupShuffle_bad_id {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = none) :
+    groupStep i (.groupShuffle ty r val scope id) w
+      = .wrong "OpGroupNonUniformShuffle: the source id is not an integer" := by
+  simp [groupStep, hsc, hid]
+
+/-- A shuffle whose source invocation lacks the value reports `wrong`. -/
+theorem groupStep_groupShuffle_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id} {z : Int} {wd : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = some (.int z wd))
+    (hsrc : z.toNat < n)
+    (hv : (w.invs ⟨z.toNat, hsrc⟩).vals val = none) :
+    groupStep i (.groupShuffle ty r val scope id) w
+      = .wrong "a subgroup collective's source invocation does not have the value" := by
+  simp [groupStep, hsc, hid, hv, hsrc]
+
+/-- The workgroup step runs a shuffle end to end. -/
+theorem wstep_groupShuffle {m : Module} {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id} {z : Int} {wd : Nat} {v : Val}
+    (hst : (w.invs i).status ≠ .exited)
+    (hm : m[(w.invs i).pc]? = some (.groupShuffle ty r val scope id))
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = some (.int z wd))
+    (hsrc : z.toNat < n)
+    (hv : (w.invs ⟨z.toNat, hsrc⟩).vals val = some v) :
+    wstep m i w = .next (groupAdvance w i r v) := by
+  simp [wstep, hst, hm, isBlockingBarrier, isGroupOp, groupStep, hsc, hid, hv, hsrc]
+
+/-- The workgroup step runs a shuffle-down end to end. -/
+theorem wstep_groupShuffleDown {m : Module} {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope delta : Id} {d : Int} {wd : Nat} {v : Val}
+    (hst : (w.invs i).status ≠ .exited)
+    (hm : m[(w.invs i).pc]? = some (.groupShuffleDown ty r val scope delta))
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hdd : (w.invs i).vals delta = some (.int d wd))
+    (hsrc : i.val + d.toNat < n)
+    (hv : (w.invs ⟨i.val + d.toNat, hsrc⟩).vals val = some v) :
+    wstep m i w = .next (groupAdvance w i r v) := by
+  simp [wstep, hst, hm, isBlockingBarrier, isGroupOp, groupStep, hsc, hdd, hv, hsrc]
+
 /-! ### A concrete two-invocation example -/
 
 /-- Types: id 0 is a 32-bit integer, id 1 a pointer to workgroup memory. -/
@@ -305,5 +556,43 @@ def exW : WgConfig 2 :=
 /-- The schedule `0, 0, 1, 1`: invocation 0 stores then arrives, invocation 1
 arrives (releasing the round), then loads. -/
 def exSchedule : List (Fin 2) := [0, 0, 1, 1]
+
+/-- Subgroup-collective example values: register 7 holds `42` in every
+invocation, register 8 selects source invocation 0, register 9 is the
+`Subgroup` scope (3). -/
+def exShuffleVals : Id → Option Val
+  | 7 => some (.int 42 32)
+  | 8 => some (.int 0 32)
+  | 9 => some (.int 3 32)
+  | _ => none
+
+/-- An invocation at program counter `pc` with those values. -/
+def exShuffleInv (pc : Nat) : Inv :=
+  { pc := pc, vals := exShuffleVals }
+
+/-- `groupShuffle` into register 10: every invocation reads invocation 0's
+register 7. -/
+def exShuffleProg : Module := #[.groupShuffle 0 10 7 9 8]
+
+/-- Both invocations start at pc0 with the shared values. -/
+def exShuffleW : WgConfig 2 :=
+  { invs := fun _ => exShuffleInv 0 }
+
+/-- The schedule `0, 1`. -/
+def exShuffleSchedule : List (Fin 2) := [0, 1]
+
+/-- After the schedule, invocation 1 holds `42` in register 10 (the result)
+and has advanced past the collective; so does invocation 0 (it shuffles its
+own register 7, the id being 0). -/
+theorem exShuffle_result :
+    (((wrun exShuffleProg exShuffleSchedule exShuffleW).invs 1).vals 10
+      = some (.int 42 32) ∧
+      ((wrun exShuffleProg exShuffleSchedule exShuffleW).invs 1).pc = 1) ∧
+    (((wrun exShuffleProg exShuffleSchedule exShuffleW).invs 0).vals 10
+      = some (.int 42 32) ∧
+      ((wrun exShuffleProg exShuffleSchedule exShuffleW).invs 0).pc = 1) := by
+  simp [wrun, wstep, exShuffleProg, exShuffleW, exShuffleSchedule, exShuffleInv,
+    exShuffleVals, isBlockingBarrier, isGroupOp, groupStep, scopeIsSubgroup,
+    Scope.fromNat?, groupAdvance, upd]
 
 end PtxSem.Spirv
