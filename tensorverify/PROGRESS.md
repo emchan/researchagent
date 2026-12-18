@@ -2118,3 +2118,48 @@ instruction (0 matches in `Syntax.lean` before this increment).
 
 Path-to-verification item 1 is now **done**; next up is item 2 (symbolic
 `fsub`/`fmul`).
+
+
+## 2026-12-18 — SPIR-V symbolic `fsub`/`fmul` (ggml-FA blocker #2)
+
+TensorLean `82892d4` on `spirv-port-attempt` (2 files, +607/-10 lines).
+Blocker #2 on the ggml flash-attention path: `exec`'s `floatBin` already
+computed all four float operations (IEEE decode → exact compute → encode),
+but `stepRegs` only dispatched `fadd`/`fdiv`, so `fsub`/`fmul` results were
+silently unclaimed by the symbolic side.
+
+**The real fix was deeper than two dispatch lines** — the symbolic mirror
+needed faithful representations:
+
+- `SymExpr` gained `.fsub`/`.fmul` constructors (previously `ofFOp` had a
+  catch-all mapping sub/mul **to `fadd`**, so a symbolic `OpFSub` would have
+  eval'd as an addition — unprovable soundness). `ofFOp` is now total over
+  `FOp` (add/sub/mul/div → fadd/fsub/fmul/fdiv); `eval`, `simplify`,
+  `eval_simplify` and the Bridge's `Supported`/`toTerm_eval`/
+  `toTerm_simplifyFold` rows all grew the two new cases.
+- `symFSub`/`symFMul` defs + scalar/vector eq lemmas, mirroring `symFAdd`.
+- `SymVal.zipFbinS_concrete` generalized: its `hop` premise was
+  `op = .add ∨ op = .div`; now `op = .add ∨ op = .sub ∨ op = .mul ∨
+  op = .div` with sub/mul `rcases` branches (the commutation proof itself
+  is op-generic — `floatBin_emod_x/y` are stated for any `FOp`).
+- Soundness: scalar + vector `symFSub`/`symFMul` `_sound`, plus the full
+  wrapper family (step/stepSimp/stepPre/stepPaths × scalar × vector) =
+  16 wrapper theorems, `stepRegs` dispatch, and Bridge frame + map-frame +
+  path-frame bridges for both ops.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines (the Bridge target built with **0 errors on the first
+  attempt** — all twins generated from the fadd blocks by a checked
+  token-transform with leftover-token assertions);
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on 18 sampled new theorems (`symFSub/symFMul_sound`,
+  both vector soundness theorems, 8 scalar/vector wrappers,
+  `zipFbinS_concrete`, both frame-bridge endpoints,
+  `prog_translation_validates` regressed) → all
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `82892d4` → `sync-from-tensorlean.sh` (2 port modules changed).
+
+Path-to-verification item 2 is now **done**; next up is item 3 (subgroup
+group-ops/shuffles, `OpGroupNonUniform*`).

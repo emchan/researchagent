@@ -275,6 +275,8 @@ theorem SymExpr.simplify_supported {tw : Nat} : ∀ e : SymExpr,
   | .ite _ _ _, h => by simp [SymExpr.Supported] at h
   | .fadd _ _ _, h => by simp [SymExpr.Supported] at h
   | .fdiv _ _ _, h => by simp [SymExpr.Supported] at h
+  | .fsub _ _ _, h => by simp [SymExpr.Supported] at h
+  | .fmul _ _ _, h => by simp [SymExpr.Supported] at h
   | .shl _ _, h => by simp [SymExpr.Supported] at h
   | .emod _ _, h => by simp [SymExpr.Supported] at h
   | .idiv _ _ _ _, h => by simp [SymExpr.Supported] at h
@@ -334,6 +336,8 @@ theorem SymExpr.toTerm_eval {σ : Nat → Int} {env : Var → Option Int}
   | .ite c t f, h => by simp [SymExpr.Supported] at h
   | .fadd w a b, h => by simp [SymExpr.Supported] at h
   | .fdiv w a b, h => by simp [SymExpr.Supported] at h
+  | .fsub w a b, h => by simp [SymExpr.Supported] at h
+  | .fmul w a b, h => by simp [SymExpr.Supported] at h
   | .emod a w, h => by simp [SymExpr.Supported] at h
   | .band w a b, h => by
     simp only [SymExpr.Supported, Bool.and_eq_true, beq_iff_eq] at h
@@ -1578,6 +1582,74 @@ theorem step_fadd_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTer
         | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
+/-- `OpFSub` preserves term correspondence on non-destination registers. -/
+theorem step_fsub_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {ty r a b : Id}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.fbin .sub ty r a b)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.fbin .sub ty r a b)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFSub]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases hb : (st.regs b).map SymVal.simplify with
+      | none => simp
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .sub els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- `OpFMul` preserves term correspondence on non-destination registers. -/
+theorem step_fmul_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {ty r a b : Id}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.fbin .mul ty r a b)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.fbin .mul ty r a b)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFMul]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases hb : (st.regs b).map SymVal.simplify with
+      | none => simp
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .mul els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
+  exact h i v tm (hsame ▸ hi) ht
+
 /-- `OpFDiv` preserves term correspondence on non-destination registers. -/
 theorem step_fdiv_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
     {sm : SMem} {ty r a b : Id}
@@ -1632,6 +1704,74 @@ theorem step_fadd_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.Ptx
           cases vb with
           | vec els2 =>
             cases hz : SymVal.zipFbinS .add els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- `OpFSub` preserves real-SymRegs correspondence on non-destination registers. -/
+theorem step_fsub_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r a b : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.fbin .sub ty r a b)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.fbin .sub ty r a b)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFSub]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases hb : (st.regs b).map SymVal.simplify with
+      | none => simp
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .sub els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- `OpFMul` preserves real-SymRegs correspondence on non-destination registers. -/
+theorem step_fmul_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r a b : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.fbin .mul ty r a b)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.fbin .mul ty r a b)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFMul]
+    cases ha : (st.regs a).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases hb : (st.regs b).map SymVal.simplify with
+      | none => simp
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .mul els1 els2 <;> simp only [hz] <;>
               simp [upd_ne _ _ _ hne]
           | float w e => simp [upd_ne _ _ _ hne]
           | ptr sc e => simp
@@ -1931,6 +2071,30 @@ theorem stepPaths_fadd_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root
   rcases hmem with ⟨rfl, rfl⟩
   exact step_fadd_matchTermsMap_frame h
 
+/-- Path-carrying frame bridge for fsub (non-destination registers preserved). -/
+theorem stepPaths_fsub_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r a b : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fbin .sub ty r a b) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_fsub_matchTermsMap_frame h
+
+/-- Path-carrying frame bridge for fmul (non-destination registers preserved). -/
+theorem stepPaths_fmul_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r a b : Id}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fbin .mul ty r a b) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_fmul_matchTermsMap_frame h
+
 /-- Path-carrying frame bridge for fdiv (non-destination registers preserved). -/
 theorem stepPaths_fdiv_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
     {sm : SMem} {ty r a b : Id}
@@ -2136,6 +2300,8 @@ theorem SymExpr.toTerm_simplifyFold (t : ITy) : ∀ e : SymExpr,
   | .ite c d e => rfl
   | .fadd w a b => rfl
   | .fdiv w a b => rfl
+  | .fsub w a b => rfl
+  | .fmul w a b => rfl
   | .shl a b => by
     simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
     rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]
