@@ -1652,3 +1652,50 @@ new linter warnings in the touched regions; `#print axioms` census
 (34 entries incl. the widened `eval_ofIBin_intBin`):
 `propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
 synced (byte-identical).
+
+## 2026-12-17 — Gap 4: bounded dominance discipline (TensorLean 5c6c62e)
+
+Reachability-based dominance for the forward-jump subset:
+
+- **Syntax**: `Module.Next` (driver successors — fallthrough of a
+  non-jump instruction, targets of a jump); `Module.AvReaches` — an
+  inductive `a → b` reachability that never lands on an avoided
+  position (`done`/`step` constructors, indices made explicit so
+  derivations can be written positionally), with
+  `Module.AvReaches_start_avoid` (a derivation starting on the
+  avoided position is impossible — both constructors carry the
+  `d ≠ d` side condition).
+- `Module.dominates m d p := ¬ Module.AvReaches m d 0 p` — no path
+  from the entry reaches `p` while avoiding `d` (unreachable
+  positions are vacuously dominated; self-domination is automatic
+  since no derivation can land on `d`).
+- **`Module.mergesDominate`**: the merge instruction dominates every
+  position from itself through its merge target — the
+  header-dominates-merge-block obligation of structured control flow
+  (general pairwise dominance beyond the merge obligation remains
+  unmodeled, honestly recorded).
+- **Bundle**: `Module.cfDiscipline` gains the fifth conjunct
+  (targets resolve + merges forward + branches forward + blocks
+  nest + **merges dominate**); `cfDiscipline_branchConditional`
+  extended with the sixth bullet (`fin_cases` → `interval_cases` on
+  the block positions → successor analysis).
+- **Instances**: `mergesDominate_branchConditional` (positive — from
+  the entry the only successor of position 0 is the merge itself, so
+  every avoiding path is blocked at the first step) and
+  `not_mergesDominate_branch_skips_merge` (negative — an explicit
+  two-step `AvReaches` derivation: entry → branch → merge target,
+  avoiding the merge instruction).
+- Gotchas recorded: dot-notation on `.step` resolved to
+  `Next.step` (use fully-qualified constructor names); a `have` whose
+  type is a def-wrapped `¬` does not pin the expected type of a
+  dot-notation application (annotate the `¬ AvReaches ...` form first);
+  `step`'s three explicit index arguments must all be supplied; a
+  bare `?` hole is a parse error (use `?_`).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions; `#print axioms` on the new
+theorems — `Module.AvReaches_start_avoid` uses `propext` only, the
+two instances `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`
+(37-entry census). Mirror synced (byte-identical).

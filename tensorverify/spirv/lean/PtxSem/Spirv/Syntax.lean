@@ -302,12 +302,58 @@ def Module.blocksNest (m : Module) : Prop :=
         | _ => True
     | _ => True
 
+/-- The successor positions of `a`: the fallthrough of a non-jump
+instruction, and the targets of a jump (the driver's rule). -/
+def Module.Next (m : Module) (a b : Nat) : Prop :=
+  match m[a]? with
+  | none => False
+  | some i =>
+    (¬ Op.isJump i ∧ b = a + 1) ∨
+      match i with
+      | .branch t => b = t
+      | .branchConditional _ t f => b = t ∨ b = f
+      | _ => False
+
+namespace Module
+
+/-- Reachability from `a` to `b` that never lands on `avoid`: a path
+of driver successors avoiding one position. -/
+inductive AvReaches (m : Module) (avoid : Nat) : Nat → Nat → Prop where
+  | done (a : Nat) : a ≠ avoid → AvReaches m avoid a a
+  | step (a b c : Nat) (ha : a ≠ avoid) (hn : Next m a b)
+      (ht : AvReaches m avoid b c) : AvReaches m avoid a c
+
+/-- A derivation that starts on the avoided position does not exist. -/
+theorem AvReaches_start_avoid {m : Module} {d c : Nat}
+    (h : AvReaches m d d c) : False := by
+  cases h <;> simp_all
+
+end Module
+
+/-- `d` dominates `p`: no path from the entry reaches `p` while
+avoiding `d` (unreachable positions are vacuously dominated). -/
+def Module.dominates (m : Module) (d p : Nat) : Prop :=
+  ¬ Module.AvReaches m d 0 p
+
+/-- Bounded dominance discipline: the merge instruction dominates
+every position from itself through its merge target — no path from
+the entry reaches the merge block or any position up to its merge
+label without landing on the merge instruction (the
+header-dominates-merge-block obligation of structured control flow;
+general pairwise dominance remains unmodeled). -/
+def Module.mergesDominate (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ | .selectionMerge t _ =>
+      ∀ q, p.val ≤ q → q ≤ t → Module.dominates m p.val q
+    | _ => True
+
 /-- The bounded structured-control-flow discipline the subset checks:
 targets resolve to labels, merges point forward, branches are
-forward-only, and blocks do not let their branches escape (the full
-discipline — dominance — remains unmodeled). -/
+forward-only, blocks do not let their branches escape, and the merge
+instruction dominates its block (the full discipline — general
+pairwise dominance — remains unmodeled). -/
 def Module.cfDiscipline (m : Module) : Prop :=
   Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m ∧
-    Module.blocksNest m
+    Module.blocksNest m ∧ Module.mergesDominate m
 
 end PtxSem.Spirv
