@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8"
 
-<style>body{overflow-wrap:anywhere}</style></head>
+<style>body{overflow-wrap:anywhere}</style><style id="ra-wrapfix">body,td,th{overflow-wrap:break-word;word-break:break-word}</style><style id="ra-twrap-css">.tablewrap.scrollmax{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tablewrap.scrollmax>table{margin:0}</style><style id="ra-stickhead">.ra-twrap>table>thead th{position:sticky;top:0;z-index:2}.tablewrap.scrollmax>table>thead th{position:sticky;top:0;z-index:2}.ra-twrap.scrollmax{overflow-x:auto}.ra-twrap>table{min-width:max-content}</style><style id="ra-palette-align">html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}}@media (prefers-color-scheme: light){html[data-theme="auto"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}}</style></head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -126,5 +126,17 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <p>This is a placeholder for the final interactive report. The actual implementation will be completed using appropriate tools and frameworks.</p>
+<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})();<button id="speakButton" hidden aria-hidden="true"></button>
+<script>
+(function(){
+  document.querySelectorAll('table').forEach(function(t){
+    if(t.closest('.ra-twrap,.tablewrap,.scrollmax'))return;
+    var d=document.createElement('div');
+    d.className='ra-twrap scrollmax';
+    t.parentNode.insertBefore(d,t);
+    d.appendChild(t);
+  });
+})();
+</script>
 </body>
 </html>

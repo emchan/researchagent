@@ -110,7 +110,6 @@ main{padding:14px 24px 60px;max-width:1240px;margin:0 auto}
 section.panel{display:block;background:var(--panel);padding:18px 24px;border:1px solid var(--line);
 border-radius:8px;margin:0 0 18px;scroll-snap-align:start}
 section.panel.on{display:block}
-html{scroll-snap-type:y proximity}
 h1,h2,h3,h4{color:var(--blue);scroll-margin-top:64px}
 h1{margin:4px 0 12px}
 h2{border-bottom:2px solid var(--line);padding-bottom:.25em;margin-top:1.4em}
@@ -122,6 +121,7 @@ h2{border-bottom:2px solid var(--line);padding-bottom:.25em;margin-top:1.4em}
 .doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);
 border-radius:6px;overflow:auto;line-height:1.5;overflow-wrap:normal}
 .doc pre code{background:none;padding:0;border-radius:0;color:inherit;overflow-wrap:normal}
+pre{overflow-x:auto;max-width:100%}
 .doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
 .doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
 .doc pre .tok-reg{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
@@ -775,7 +775,7 @@ def main():
     except OSError:
         pass
     glance_trs = "".join(
-        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{html.escape(h[:110])}</td></tr>"
+        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{html.escape(h)}</td></tr>"
         for f, h in glance_rows if f)
     chmap = "".join(
         f'<li><button type="button" data-tab="{pid}">{html.escape(label)}</button></li>'

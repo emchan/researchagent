@@ -1,4 +1,4 @@
-<h2 id="overview">Executive summary &mdash; interactive overview</h2>
+<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif !important}</style><h2 id="overview">Executive summary &mdash; interactive overview</h2>
 <p class="small">Click a tab, then click the cards / nodes to reveal detail. Everything below is embedded in this single file &mdash; no external assets.</p>
 
 <div class="tabs" role="tablist">
@@ -12,22 +12,22 @@
   <div class="ov-grid">
     <div class="ov-card"><span class="ov-tag">arXiv:2612.05654</span><h4>TensorLean</h4>
       <p>PTX-level Lean&nbsp;4 verification of production kernels. 4 theorems; 2,078 instances over 143 kernels; 1,180 proved; <b>66 unique bugs</b> found.</p>
-      <p class="ov-jump"><a href="#s4">&rarr; Section 4.1 results</a></p></div>
+      <p class="ov-jump"><a href="../index.html#s4">&rarr; Section 4.1 results</a></p></div>
     <div class="ov-card"><span class="ov-tag">MLC-AI</span><h4>TxVerify</h4>
       <p>Lean&nbsp;4 verification of <em>compiled</em> production GPU kernels at the PTX level; race-freedom and functional correctness.</p>
-      <p class="ov-jump"><a href="#s4">&rarr; Section 4.2</a></p></div>
+      <p class="ov-jump"><a href="../index.html#s4">&rarr; Section 4.2</a></p></div>
     <div class="ov-card"><span class="ov-tag">gpu-verifier</span><h4>SentryWard</h4>
       <p>Automatic verification for <em>warp-specialized</em> kernels (producer/consumer warps); models barrier and shared-memory hand-off.</p>
-      <p class="ov-jump"><a href="#ref-03">&rarr; reference entry</a></p></div>
+      <p class="ov-jump"><a href="../index.html#ref-03">&rarr; reference entry</a></p></div>
     <div class="ov-card"><span class="ov-tag">Nihal Pasham</span><h4>cuda-oxide</h4>
       <p>Rust <span class="mono">#[verify]</span> attribute discharges GPU-kernel obligations to Lean&nbsp;4 at compile time.</p>
-      <p class="ov-jump"><a href="#ref-02">&rarr; reference entry</a></p></div>
+      <p class="ov-jump"><a href="../index.html#ref-02">&rarr; reference entry</a></p></div>
     <div class="ov-card"><span class="ov-tag">Robertboy18</span><h4>MojoProof</h4>
       <p>Machine-checked proofs for compiled Mojo GPU kernels, expressed in Lean.</p>
-      <p class="ov-jump"><a href="#ref-07">&rarr; reference entry</a></p></div>
+      <p class="ov-jump"><a href="../index.html#ref-07">&rarr; reference entry</a></p></div>
     <div class="ov-card"><span class="ov-tag">Meta</span><h4>lean_kernel_verify</h4>
       <p>PTX &rarr; KIR &rarr; Lean pipeline; <span class="mono">native_decide</span>; P0/P1 specs for Triton/TLX and CuTe DSL kernels.</p>
-      <p class="ov-jump"><a href="#ref-08">&rarr; reference entry</a></p></div>
+      <p class="ov-jump"><a href="../index.html#ref-08">&rarr; reference entry</a></p></div>
   </div>
 </div>
 
@@ -51,13 +51,13 @@
   <div class="ov-grid">
     <div class="ov-card"><span class="ov-tag">Guiding question 1</span><h4>Cross-hardware applicability</h4>
       <p><b>Real but conditional.</b> The method transfers to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order. The tensor-spec layer transfers everywhere; &ldquo;thread&rdquo; generalizes to an engine instruction stream.</p>
-      <p class="ov-jump"><a href="#s6">&rarr; Section 6 scorecard</a></p></div>
+      <p class="ov-jump"><a href="../index.html#s6">&rarr; Section 6 scorecard</a></p></div>
     <div class="ov-card"><span class="ov-tag">Guiding question 2</span><h4>PTX vs. SASS</h4>
       <p><b>Correct w.r.t. the PTX contract, not a proof about silicon.</b> The guarantee composes as model &times; lowering &times; silicon; only the model is machine-checked. Gaps: tensor-core accumulation order, full weak-memory model, async-engine completion, undefined behavior.</p>
-      <p class="ov-jump"><a href="#s5">&rarr; Section 5</a></p></div>
+      <p class="ov-jump"><a href="../index.html#s5">&rarr; Section 5</a></p></div>
     <div class="ov-card"><span class="ov-tag">Composition</span><h4>model &times; lowering &times; silicon</h4>
       <p>The overall correctness guarantee is a product of three factors; verifying at PTX pins down only the first. A cross-hardware proof must <em>re-derive</em> its assumptions rather than inherit them.</p>
-      <p class="ov-jump"><a href="#s7">&rarr; Section 7 decision rule</a></p></div>
+      <p class="ov-jump"><a href="../index.html#s7">&rarr; Section 7 decision rule</a></p></div>
   </div>
 </div>
 
@@ -70,4 +70,4 @@
     <div class="ov-card"><h4>Google TPU</h4><p class="meter-label">medium</p><div class="meter"><span style="width:55%"></span></div><p>Verification shifts to the compiler (XLA); the systolic array itself is largely opaque at kernel level.</p></div>
     <div class="ov-card"><h4>Arm SME</h4><p class="meter-label">simplifying</p><div class="meter"><span style="width:70%"></span></div><p>Streaming SVE mode + outer-matrix instructions; single-threaded tile semantics remove most races.</p></div>
   </div>
-</div>
+</div><p class="ra-backlink" style="margin:8px 12px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif"><a href="../../index.html">← Back to main report</a></p><style id="ra-palette-align">html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}}@media (prefers-color-scheme: light){html[data-theme="auto"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}}</style>

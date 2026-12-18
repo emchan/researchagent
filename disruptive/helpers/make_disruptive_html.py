@@ -686,6 +686,14 @@ rect.ig-node-find { fill: var(--ig-node-find,#f6f8fa); stroke: #57606a; }
 .tablewrap.freeze-first thead th:first-child{position:sticky;top:0;left:0;z-index:3}
 .tablewrap.freeze-first thead th{box-shadow:0 1px 0 var(--line,#d0d7de)}
 .tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line,#d0d7de)}
+/* deep-dive wave (2026-12-18): sources/*.md chapters */
+table.deepdive-table{border-collapse:collapse;width:100%;font-size:.92rem}
+table.deepdive-table th,table.deepdive-table td{border:1px solid var(--line,#d0d7de);padding:.35em .55em;text-align:left;vertical-align:top}
+table.deepdive-table thead th{background:var(--panel2,#f6f8fa);position:sticky;top:0;z-index:2}
+table.deepdive-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--panel2,#f6f8fa) 40%,transparent)}
+section[id^="deepdive-"] h2{border-top:3px solid var(--accent,#2563eb);padding-top:.6em}
+section[id^="deepdive-"] h3{margin-top:1.2em}
+section[id^="deepdive-"] .tablewrap{margin:10px 0}
 </style>
 '''
 
@@ -1054,9 +1062,60 @@ topic_html = (
     "</section>\n"
 )
 
-# splice both new sections in before the references section
+# ---------------------------------------------------------------- deep-dive wave (2026-12-18 directive)
+# disruptive/sources/NN-slug.md -> one top-level <section> per topic, spliced before the
+# references section. deepdive_md.py converts the md subset (headings, lists, pipe tables,
+# inline code/links/bold/italic, blockquotes); a heading starting with "Takeaways" becomes
+# the report's .takeaways box; the `## References` pipe table is counted (reference-count
+# census printed below and recorded in PROGRESS.md). Anchor ids are deterministic
+# (dd-NN-slug-N). No raw HTML is accepted from sources (escaped by the converter).
+import glob as _glob
+from deepdive_md import convert_topic as _convert_topic
+
+_dd_files = sorted(_glob.glob(os.path.join(BASE, "sources", "[0-9][0-9]-*.md")))
+_dd_sections, _dd_census = [], []
+for _p in _dd_files:
+    _base = os.path.basename(_p)[:-3]                      # NN-slug
+    _nn, _slug = _base.split("-", 1)
+    _body, _title, _refs = _convert_topic(open(_p, encoding="utf-8").read(), _nn, _slug)
+    _dd_sections.append('<section id="deepdive-%s-%s">\n<h2>%s</h2>\n%s\n</section>\n'
+                        % (_nn, _slug, _esc(_title), _body))
+    _dd_census.append((_base, _refs))
+
+_dd_intro_html = ""
+if _dd_sections:
+    _dd_rows = "".join(
+        "<tr><td><a href=\"#deepdive-%s-%s\">%s</a></td><td>%d</td><td>%s</td></tr>"
+        % (_b.split("-", 1)[0], _b.split("-", 1)[1], _esc(_b), _n,
+           ("PASS (>=10)" if _n >= 10 else "SHORTFALL recorded in %s/PROGRESS.md" % _esc(_b)))
+        for _b, _n in _dd_census)
+    _dd_intro_html = (
+        '<section id="deep-dive-topics">\n<h2>Deep-dive topics</h2>\n'
+        '<p>Deep-dive chapters added by the 2026-12-18 directive wave (quantization, RL '
+        'post-training, kernel generation, world models, interpretability, safety/sandbox '
+        'escape, AI bug finding, security of AI-generated code, formal verification of AI). '
+        'Each chapter is authored in <code>sources/NN-slug.md</code> and converted by '
+        '<code>helpers/deepdive_md.py</code>; the reference-count census below is printed by '
+        'the generator and recorded in PROGRESS.md. Every reference was link-checked at the '
+        'access date recorded in each chapter.</p>\n'
+        '<div class="tablewrap"><table class="sortable"><colgroup>'
+        '<col style="min-width:260px"><col style="min-width:110px"><col style="min-width:220px">'
+        '</colgroup><thead><tr><th>Chapter</th><th>Reference rows</th><th>Census (&ge;10 bar)</th>'
+        '</tr></thead><tbody>' + _dd_rows + '</tbody></table></div>\n'
+        '<div class="takeaways"><strong>Takeaways — Deep-dive topics</strong><ul>'
+        '<li>Each chapter is a sourced deep dive: definition, mechanics, 2024-2026 state of the art, players, numbers, gaps.</li>'
+        '<li>Reference rows are counted by the generator, not by eye; shortfalls (if any) are recorded, not padded.</li>'
+        '<li>Cross-links point at sibling subprojects for canonical depth rather than duplicating them here.</li>'
+        '</ul></div>\n'
+        '</section>\n')
+    print("deep-dive census: " + ", ".join("%s=%d" % c for c in _dd_census))
+    _short = [c for c in _dd_census if c[1] < 10]
+    if _short:
+        print("WARNING: reference-count shortfalls: %r" % (_short,))
+
+# splice the new sections in before the references section
 _ref = h.index('<section id="references">')
-h = h[:_ref] + venue_html + topic_html + h[_ref:]
+h = h[:_ref] + venue_html + topic_html + _dd_intro_html + "".join(_dd_sections) + h[_ref:]
 
 # re-run the column-sizing pass over the new sortable tables (count grows accordingly)
 h, n_sized2 = re.subn(r'<div class="tablewrap">(<table class="sortable"[^>]*>)(.*?)(</table>\s*</div>)',

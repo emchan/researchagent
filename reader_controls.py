@@ -420,6 +420,10 @@ def controls_css(family):
         # tables stay horizontally scrollable, never vertically scrolling.
         # Position-only rule: each page's own thead background is preserved.
         "thead th{position:sticky;top:0;z-index:2}"
+        # 2026-12-18: min-width floor on cells so auto table layout cannot
+        # squeeze label columns to slivers (tall multi-line wraps) in wide
+        # matrices; wrappers stay horizontally scrollable (checker policy).
+        "td,th{min-width:5.5em}"
         ".ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;"
         "font-size:.78rem;margin:8px 0}"
         ".ra-controls .ra-group{display:inline-flex;border:1px solid "

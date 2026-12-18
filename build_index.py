@@ -22,6 +22,7 @@ class Project:
     published_url: str
     local_url: str
     source_url: str
+    doc_links: tuple = ()
 
 
 PROJECTS = [
@@ -73,6 +74,7 @@ PROJECTS = [
         published_url=f"{PUBLISHED_ROOT}/tensorverify/",
         local_url="tensorverify/README.md",
         source_url="tensorverify/README.md",
+        doc_links=(("SPIR-V port assessment", "tensorverify/spirv/SPIRV_PORT.md"),),
     ),
     Project(
         slug="isagent",
@@ -252,7 +254,14 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
         )
 
     links = "\n        ".join(
-        link for link in [published_link, readme_link, github_link] if link
+        link
+        for link in [
+            published_link,
+            readme_link,
+            github_link,
+            *(render_link(label, target, "project-link") for label, target in project.doc_links),
+        ]
+        if link
     )
     boundaries_html = ""
     if boundaries:
@@ -311,7 +320,7 @@ def ledger_section() -> str:
           "full ledger in <a href=\"token_ledger.json\">token_ledger.json</a> "
           "and the README. Most work ran on local Qwen4 via LM Studio, so the real "
           "cost was electricity only.</p>"
-        + f"<table><thead><tr><th>Category</th><th>Tokens</th></tr></thead><tbody>{body_rows}</tbody></table>"
+        + f'<div class="tablewrap" tabindex="0"><table><thead><tr><th>Category</th><th>Tokens</th></tr></thead><tbody>{body_rows}</tbody></table></div>'
         + f"<p><strong>Actual cost:</strong> {html.escape(cost.get('actual', 'n/a'))}</p>"
         + f"<p><strong>Hypothetical API-list-price cost of the same volume:</strong></p><ul>{api_items}</ul>"
         + "</section>"
@@ -412,6 +421,10 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
       border: 1px solid var(--line); border-radius: 8px; padding: .35em .65em;
       text-decoration: none;
     }}
+    .tablewrap {{ overflow-x: auto; }}
+    .tablewrap table {{ border-collapse: collapse; width: 100%; min-width: 520px; }}
+    .tablewrap th, .tablewrap td {{ border: 1px solid var(--line); padding: .45em .6em; text-align: left; }}
+    .tablewrap thead th {{ background: var(--panel); }}
     .outline {{ columns: 2; column-gap: 32px; padding-left: 1.4em; }}
     .outline li {{ break-inside: avoid; margin: .35em 0; }}
     .outline li:focus {{ outline: 2px solid var(--accent); outline-offset: 3px; }}
