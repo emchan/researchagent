@@ -2022,7 +2022,8 @@ clauses — and the straight-line arithmetic between barriers (twelve
    — **done 2026-12-18** (TensorLean `b8d1b58`, single-index chains);
 2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
 3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
-   concept-mapped);
+   concept-mapped) — **done 2026-12-18** (TensorLean `f4096e6`,
+   Shuffle/ShuffleUp/ShuffleDown/Broadcast at the workgroup level);
 4. `OpExtInst` for `exp`/`tanh` with an axiomatized or
    float-validated semantics;
 5. a structured loop construct (relax `branchesForward` to
@@ -2163,3 +2164,64 @@ needed faithful representations:
 
 Path-to-verification item 2 is now **done**; next up is item 3 (subgroup
 group-ops/shuffles, `OpGroupNonUniform*`).
+
+
+## 2026-12-18 — SPIR-V subgroup collectives (ggml-FA path item 3)
+
+TensorLean `f4096e6` on `spirv-port-attempt` (4 files, +358/-6 lines).
+Item 3 on the ggml flash-attention path: `OpGroupNonUniform*` were
+concept-mapped only (SPIRV_PORT §3, warp/subgroup collective row); real
+ggml kernels use subgroup shuffles for cross-lane softmax exchange.
+
+**Design (recorded honestly in the docstrings + SPIRV_PORT):**
+
+- The single-invocation `exec` **rejects** collectives (`exec_groupOp_wrong`
+  guard) — only the multi-invocation workgroup view can read another
+  invocation's registers. `wstep` intercepts them before delegating to
+  `step`, alongside the barrier interception.
+- `groupStep` models the group as the **whole workgroup** — a stated
+  simplification: real subgroups are partitions of the workgroup, so the
+  model reads only values other invocations actually hold, but may read
+  across a partition boundary hardware would not.
+- Out-of-range `ShuffleUp`/`ShuffleDown` sources fall back to the invoking
+  invocation's own value (SPIR-V leaves the case undefined, so any
+  refinement is sound); non-`Subgroup` scope, a bad source id/delta, or a
+  missing source value report `wrong`.
+- Recorded limits: the result-type operand is not checked;
+  votes/reduce/elect/ballot (`GroupNonUniformAll/Any/Reduce/Elect/Ballot`)
+  remain unmodeled; and — like the rest of the workgroup phase — the
+  collective layer is **concrete-level**: no symbolic `Match` layer for
+  `wstep` yet.
+
+**Proved (18 theorems):** `groupAdvance_mem` + `groupAdvance_invs_ne`
+(memory + frame), six computation equations (`groupStep_groupShuffle`,
+`groupStep_groupBroadcast`, `groupShuffleDown` + `_own` fallback,
+`groupShuffleUp` + `_own` fallback), four scope guards, bad-id and
+missing-value guards, `wstep_groupShuffle`/`wstep_groupShuffleDown`
+end-to-end wrappers, and `exShuffle_result` — a two-invocation `wrun`
+example where both invocations read `42` into register 10.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches** (a
+  temporary `sorry` used while debugging the example was removed before
+  the final build — the grep is the proof);
+- `#print axioms` census on all 18 new theorems → subsets of
+  `[propext, Classical.choice, Quot.sound]` (most are `propext`-only or
+  axiom-free), **0 `sorryAx`**;
+- commit `f4096e6` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md` updated
+  in the same commit (§3.1 rows for accessChain + collectives, coverage
+  bullet extended, the stale "only those two float operations" sentence
+  corrected to all four).
+
+**Debugging note (added to the Lean-gotcha list):** the example theorem
+failed with `⊢ False` after simp — the cause was a wrong *program* (the
+example module used result register `1` instead of `10`), not a wrong
+proof: isolating the conjunction into four probe theorems identified the
+false conjunct immediately. `#eval` is unavailable for `WgConfig`
+(function fields), so probe theorems are the debugging tool.
+
+Path-to-verification item 3 is now **done**; next up is item 4 (`OpExtInst`
+for `exp`/`tanh`).
