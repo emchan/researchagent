@@ -23,7 +23,8 @@ metatheory. -/
 
 namespace PtxSem.Spirv
 
-/-- Symbolic integer expressions. -/
+/-- Symbolic expressions (integers, boolean bit-patterns and float
+bit-pattern expressions). -/
 inductive SymExpr where
   | const (z : Int)
   | var (name : Nat)
@@ -35,6 +36,8 @@ inductive SymExpr where
   | bxor (w : Nat) (a b : SymExpr)
   | ite (c t f : SymExpr)
   | fadd (w : Nat) (a b : SymExpr)
+  | fsub (w : Nat) (a b : SymExpr)
+  | fmul (w : Nat) (a b : SymExpr)
   | fdiv (w : Nat) (a b : SymExpr)
   | shl (a b : SymExpr)
   | emod (a : SymExpr) (w : Nat)
@@ -75,6 +78,8 @@ def SymExpr.eval (σ : Nat → Int) : SymExpr → Int
   | .bxor w a b => Int.ofNat (Nat.xor ((a.eval σ % 2 ^ w).toNat) ((b.eval σ % 2 ^ w).toNat))
   | .ite c t f => if c.eval σ = 0 then f.eval σ else t.eval σ
   | .fadd w a b => (floatBin .add w (a.eval σ) (b.eval σ)).getD 0
+  | .fsub w a b => (floatBin .sub w (a.eval σ) (b.eval σ)).getD 0
+  | .fmul w a b => (floatBin .mul w (a.eval σ) (b.eval σ)).getD 0
   | .fdiv w a b => (floatBin .div w (a.eval σ) (b.eval σ)).getD 0
   | .shl a b => a.eval σ * 2 ^ (b.eval σ).toNat
   | .emod a w => a.eval σ % 2 ^ w
@@ -267,6 +272,8 @@ def SymExpr.simplify : SymExpr → SymExpr
   | .bxor w a b => .bxor w a.simplify b.simplify
   | .ite c t f => .ite c.simplify t.simplify f.simplify
   | .fadd w a b => .fadd w a.simplify b.simplify
+  | .fsub w a b => .fsub w a.simplify b.simplify
+  | .fmul w a b => .fmul w a.simplify b.simplify
   | .fdiv w a b => .fdiv w a.simplify b.simplify
   | .shl a b => .shl a.simplify b.simplify
   | .emod a w => .emod a.simplify w
@@ -385,6 +392,12 @@ theorem SymExpr.eval_simplify (σ : Nat → Int) : ∀ e : SymExpr, e.simplify.e
     simp only [SymExpr.simplify, SymExpr.eval, SymExpr.eval_simplify σ c,
       SymExpr.eval_simplify σ t, SymExpr.eval_simplify σ f]
   | .fadd w a b => by
+    simp only [SymExpr.simplify, SymExpr.eval,
+      SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
+  | .fsub w a b => by
+    simp only [SymExpr.simplify, SymExpr.eval,
+      SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
+  | .fmul w a b => by
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
   | .fdiv w a b => by
@@ -1108,18 +1121,22 @@ theorem merge_matchRegs_sound {σ : Nat → Int} {cond : SymExpr} {s1 s2 : SymRe
 
 /-! ### Symbolic floats
 
-`SymVal.float` carries a bit-pattern expression; `symFAdd` is symbolic
-`OpFAdd`, and `symFAdd_sound` proves a successful concrete step is matched,
-using `floatBin_emod_x`, `floatBin_emod_y` and `floatBin_range`. -/
+`SymVal.float` carries a bit-pattern expression; `symFAdd`, `symFSub`,
+`symFMul` and `symFDiv` are the symbolic `OpFAdd`/`OpFSub`/`OpFMul`/
+`OpFDiv`, and their `_sound` theorems prove a successful concrete step
+is matched, using `floatBin_emod_x`, `floatBin_emod_y` and
+`floatBin_range`. -/
 
 
-/-- The supported float operations as symbolic expressions (the subset
-models `OpFAdd`/`OpFDiv`; the other float operations fall back to
-`fadd` and are not claimed sound, mirroring the scalar subset). -/
+/-- The float operations as symbolic expressions: each `FOp` maps to
+its own symbolic constructor (`fadd`/`fsub`/`fmul`/`fdiv`), so the
+symbolic mirror of `exec`'s `floatBin` is faithful for all four
+operations. -/
 def SymExpr.ofFOp (w : Nat) : FOp → SymExpr → SymExpr → SymExpr
   | .add, a, b => .fadd w a b
+  | .sub, a, b => .fsub w a b
+  | .mul, a, b => .fmul w a b
   | .div, a, b => .fdiv w a b
-  | _, a, b => .fadd w a b
 
 /-- The componentwise symbolic float operation: pairs equal-width
 float components (the result type's width is checked concretely). -/
@@ -1152,6 +1169,48 @@ theorem SymRegs.symFAdd_eq_vec {s : SymRegs} {r a b : Id} {xs ys vs : List SymVa
     (hz : SymVal.zipFbinS .add xs ys = some vs) :
     s.symFAdd r a b = upd s r (some (.vec vs)) := by
   simp [SymRegs.symFAdd, ha, hb, SymVal.simplify, hz]
+
+/-- Symbolic `OpFSub` (simplifies operand expressions). -/
+def SymRegs.symFSub (s : SymRegs) (r a b : Id) : SymRegs :=
+  match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
+  | some (.float wa ea), some (.float _ eb) => upd s r (some (.float wa (.fsub wa ea eb)))
+  | some (.vec xs), some (.vec ys) =>
+    match SymVal.zipFbinS .sub xs ys with
+    | some vs => upd s r (some (.vec vs))
+    | none => s
+  | _, _ => s
+
+theorem SymRegs.symFSub_eq {s : SymRegs} {r a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (ha : s a = some (.float wa ea)) (hb : s b = some (.float wb eb)) :
+    s.symFSub r a b = upd s r (some (.float wa (.fsub wa ea.simplify eb.simplify))) := by
+  simp [SymRegs.symFSub, ha, hb, SymVal.simplify]
+
+theorem SymRegs.symFSub_eq_vec {s : SymRegs} {r a b : Id} {xs ys vs : List SymVal}
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hz : SymVal.zipFbinS .sub xs ys = some vs) :
+    s.symFSub r a b = upd s r (some (.vec vs)) := by
+  simp [SymRegs.symFSub, ha, hb, SymVal.simplify, hz]
+
+/-- Symbolic `OpFMul` (simplifies operand expressions). -/
+def SymRegs.symFMul (s : SymRegs) (r a b : Id) : SymRegs :=
+  match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
+  | some (.float wa ea), some (.float _ eb) => upd s r (some (.float wa (.fmul wa ea eb)))
+  | some (.vec xs), some (.vec ys) =>
+    match SymVal.zipFbinS .mul xs ys with
+    | some vs => upd s r (some (.vec vs))
+    | none => s
+  | _, _ => s
+
+theorem SymRegs.symFMul_eq {s : SymRegs} {r a b : Id} {wa wb : Nat} {ea eb : SymExpr}
+    (ha : s a = some (.float wa ea)) (hb : s b = some (.float wb eb)) :
+    s.symFMul r a b = upd s r (some (.float wa (.fmul wa ea.simplify eb.simplify))) := by
+  simp [SymRegs.symFMul, ha, hb, SymVal.simplify]
+
+theorem SymRegs.symFMul_eq_vec {s : SymRegs} {r a b : Id} {xs ys vs : List SymVal}
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hz : SymVal.zipFbinS .mul xs ys = some vs) :
+    s.symFMul r a b = upd s r (some (.vec vs)) := by
+  simp [SymRegs.symFMul, ha, hb, SymVal.simplify, hz]
 
 /-- Symbolic `OpFDiv` (simplifies operand expressions). -/
 def SymRegs.symFDiv (s : SymRegs) (r a b : Id) : SymRegs :=
@@ -1346,6 +1405,64 @@ theorem symFAdd_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
       simp only [SymExpr.eval, SymExpr.eval_simplify, hsame, Option.getD_some]
     refine ⟨?_, hM.2⟩
     rw [SymRegs.symFAdd_eq ha hb]
+    exact MatchRegs.setFloat hM.1 hwa hz
+
+/-- **Step soundness for `OpFSub`.** -/
+theorem symFSub_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : s a = some (.float wa ea)) (hb : s b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    Match σ (s.symFSub r a b) sm c' := by
+  have hca : c.vals a = some (.float (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.2.2.1 a wa ea ha
+  have hcb : c.vals b = some (.float (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.2.2.1 b wb eb hb
+  simp only [exec, hty, hca, hcb, ite_true, true_and] at hexec
+  cases hf : floatBin .sub w (ea.eval σ % 2 ^ w) (eb.eval σ % 2 ^ w) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    have hsame : floatBin .sub w (ea.eval σ) (eb.eval σ) = some z := by
+      rw [← floatBin_emod_x, ← floatBin_emod_y]
+      exact hf
+    have hz : z % 2 ^ w = (SymExpr.fsub wa ea.simplify eb.simplify).eval σ % 2 ^ w := by
+      rw [hwa]
+      simp only [SymExpr.eval, SymExpr.eval_simplify, hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFSub_eq ha hb]
+    exact MatchRegs.setFloat hM.1 hwa hz
+
+/-- **Step soundness for `OpFMul`.** -/
+theorem symFMul_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : s a = some (.float wa ea)) (hb : s b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    Match σ (s.symFMul r a b) sm c' := by
+  have hca : c.vals a = some (.float (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.2.2.1 a wa ea ha
+  have hcb : c.vals b = some (.float (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.2.2.1 b wb eb hb
+  simp only [exec, hty, hca, hcb, ite_true, true_and] at hexec
+  cases hf : floatBin .mul w (ea.eval σ % 2 ^ w) (eb.eval σ % 2 ^ w) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    have hsame : floatBin .mul w (ea.eval σ) (eb.eval σ) = some z := by
+      rw [← floatBin_emod_x, ← floatBin_emod_y]
+      exact hf
+    have hz : z % 2 ^ w = (SymExpr.fmul wa ea.simplify eb.simplify).eval σ % 2 ^ w := by
+      rw [hwa]
+      simp only [SymExpr.eval, SymExpr.eval_simplify, hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFMul_eq ha hb]
     exact MatchRegs.setFloat hM.1 hwa hz
 
 /-- **Step soundness for `OpFDiv`.** -/
@@ -2429,10 +2546,31 @@ theorem SymRegs.symIcmp_eq_vec {s : SymRegs} {cmp : ICmp} {r a b : Id}
     s.symIcmp cmp r a b = upd s r (some (.vec vs)) := by
   simp [SymRegs.symIcmp, ha, hb, SymVal.simplify, hz]
 
+/-- Symbolic `OpAccessChain`: the base pointer plus the width-reduced
+index as a symbolic address. The concrete side is `base + index`, so the
+address expression is `ae + (e mod 2^w)`; soundness needs the base
+address nonnegative (the same side condition the load bridges use). -/
+def SymRegs.symAccessChain (s : SymRegs) (_ty r base : Id) (idxs : List Id) : SymRegs :=
+  match idxs, s base with
+  | [ix], some (.ptr sc ae) =>
+    match s ix with
+    | some (.int w e) => upd s r (some (.ptr sc (SymExpr.add ae (SymExpr.emod e w))))
+    | _ => s
+  | _, _ => s
+
+theorem SymRegs.symAccessChain_eq {s : SymRegs} {ty r base ix : Id}
+    {sc : StorageClass} {ae : SymExpr} {w : Nat} {e : SymExpr}
+    (hb : s base = some (.ptr sc ae)) (hi : s ix = some (.int w e)) :
+    s.symAccessChain ty r base [ix] =
+      upd s r (some (.ptr sc (SymExpr.add ae (SymExpr.emod e w)))) := by
+  simp [SymRegs.symAccessChain, hb, hi]
+
 /-- The register effect of one instruction (unchanged for unsupported ones). -/
 def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .ibin op _ r a b => s.symIBin op r a b
   | .fbin .add _ r a b => s.symFAdd r a b
+  | .fbin .sub _ r a b => s.symFSub r a b
+  | .fbin .mul _ r a b => s.symFMul r a b
   | .fbin .div _ r a b => s.symFDiv r a b
   | .select _ r cond obj1 obj2 => s.symSelect r cond obj1 obj2
   | .ineg _ r a => s.symNeg r a
@@ -2448,6 +2586,7 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .compositeConstruct _ r xs => s.symCompositeConstruct r xs
   | .compositeExtract _ r x idx => s.symCompositeExtract r x idx
   | .compositeInsert _ r obj src idx => s.symCompositeInsert r obj src idx
+  | .accessChain ty r base idxs => s.symAccessChain ty r base idxs
   | _ => s
 
 
@@ -3004,7 +3143,7 @@ successful concrete zip at the result type's width is the
 concretization of the symbolic one. -/
 theorem SymVal.zipFbinS_concrete {σ : Nat → Int} {op : FOp} {w : Nat}
     {xs ys : List SymVal} {zs : List Val}
-    (hop : op = .add ∨ op = .div)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div)
     (hcon : Val.zipFbin op w (xs.map (SymVal.concrete σ))
       (ys.map (SymVal.concrete σ)) = some zs) :
     ∃ zs', SymVal.zipFbinS op xs ys = some zs' ∧ zs = zs'.map (SymVal.concrete σ) := by
@@ -3043,8 +3182,18 @@ theorem SymVal.zipFbinS_concrete {σ : Nat → Int} {op : FOp} {w : Nat}
                 refine ⟨.float w1 (SymExpr.ofFOp w1 op e1 e2) :: zs', ?_, ?_⟩
                 · simp [SymVal.zipFbinS, hw, hzip]
                 · simp only [List.map_cons, SymVal.concrete, hw.1, heq]
-                  rcases hop with rfl | rfl
+                  rcases hop with rfl | rfl | rfl | rfl
                   · have hsame : floatBin .add w (SymExpr.eval σ e1)
+                        (SymExpr.eval σ e2) = some z := by
+                      rw [← floatBin_emod_x, ← floatBin_emod_y]
+                      exact hf
+                    simp only [SymExpr.eval, SymExpr.ofFOp, hsame, Option.getD_some]
+                  · have hsame : floatBin .sub w (SymExpr.eval σ e1)
+                        (SymExpr.eval σ e2) = some z := by
+                      rw [← floatBin_emod_x, ← floatBin_emod_y]
+                      exact hf
+                    simp only [SymExpr.eval, SymExpr.ofFOp, hsame, Option.getD_some]
+                  · have hsame : floatBin .mul w (SymExpr.eval σ e1)
                         (SymExpr.eval σ e2) = some z := by
                       rw [← floatBin_emod_x, ← floatBin_emod_y]
                       exact hf
@@ -3391,6 +3540,116 @@ theorem symFAdd_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
   · next hlen => simp at hexec
 
 /-- **Step soundness for the componentwise float operation on
+vectors** (`sub`): the component type supplies the width,
+`MatchVec` realizes the components positionally. -/
+theorem symFSub_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    Match σ (s.symFSub r a b) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
+  have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
+  simp only [exec, hty, htc, hca, hcb] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.zipFbin .sub w (xs.map (SymVal.concrete σ))
+        (ys.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hzip, heq⟩ :=
+        SymVal.zipFbinS_concrete (by simp) hz
+      rw [SymRegs.symFSub_eq_vec ha hb hzip]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j f' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j f' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for the componentwise float operation on
+vectors** (`mul`): the component type supplies the width,
+`MatchVec` realizes the components positionally. -/
+theorem symFMul_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    Match σ (s.symFMul r a b) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
+  have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
+  simp only [exec, hty, htc, hca, hcb] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.zipFbin .mul w (xs.map (SymVal.concrete σ))
+        (ys.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hzip, heq⟩ :=
+        SymVal.zipFbinS_concrete (by simp) hz
+      rw [SymRegs.symFMul_eq_vec ha hb hzip]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j f' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j f' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for the componentwise float operation on
 vectors** (`div`): the component type supplies the width,
 `MatchVec` realizes the components positionally. -/
 theorem symFDiv_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
@@ -3444,6 +3703,55 @@ theorem symFDiv_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
         · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
           exact hM.1.2.2.2 j xs' hj
   · next hlen => simp at hexec
+
+/-- **Step soundness for `OpAccessChain`.** The result pointer is the
+base plus the width-reduced index; the address expression's
+concretization agrees with the concrete sum under a nonnegative base
+address (the same side condition the load bridges use). -/
+theorem symAccessChain_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : s base = some (.ptr sc ae))
+    (hi : s ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    Match σ (s.symAccessChain ty r base [ix]) sm c' := by
+  have hcb : c.vals base = some (.ptr sc (SymExpr.eval σ ae).toNat) :=
+    hM.1.2.1 base sc ae hb
+  have hci : c.vals ix = some (.int (SymExpr.eval σ e % 2 ^ w) w) :=
+    hM.1.1 ix w e hi
+  simp only [exec, hty, hcb, hci] at hexec
+  cases hexec
+  rw [SymRegs.symAccessChain_eq hb hi]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc' a' hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals]
+      have hnn : 0 ≤ SymExpr.eval σ e % 2 ^ w :=
+        Int.emod_nonneg (SymExpr.eval σ e) (by positivity)
+      simp only [SymExpr.eval]
+      exact congrArg (fun q => some (Val.ptr sc q)) (Int.toNat_add hae hnn).symm
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc' a' hj
+  · intro j w' e' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs' hj
 
 theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
     {ty r a b w : Nat} {sg : Bool} {op : IOp} {wa wb : Nat} {ea eb : SymExpr}
@@ -4177,6 +4485,28 @@ theorem step_fadd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : C
     MatchWith σ (st.step sm (.fbin .add ty r a b)).1 (st.step sm (.fbin .add ty r a b)).2 c' :=
   ⟨symFAdd_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
 
+/-- Step soundness for `OpFSub` through `SymState`. -/
+theorem step_fsub_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.fbin .sub ty r a b)).1 (st.step sm (.fbin .sub ty r a b)).2 c' :=
+  ⟨symFSub_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
+
+/-- Step soundness for `OpFMul` through `SymState`. -/
+theorem step_fmul_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.fbin .mul ty r a b)).1 (st.step sm (.fbin .mul ty r a b)).2 c' :=
+  ⟨symFMul_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
+
 /-- Step soundness for `OpFDiv` through `SymState`. -/
 theorem step_fdiv_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b w wa wb : Nat} {ea eb : SymExpr}
@@ -4402,6 +4732,28 @@ theorem stepSimp_fadd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c'
     (hexec : exec (.fbin .add ty r a b) c = .next c') :
     MatchWith σ (st.stepSimp sm (.fbin .add ty r a b)).1 (st.stepSimp sm (.fbin .add ty r a b)).2 c' :=
   simplify_matchWith_sound (step_fadd_sound hM hty ha hb hwa hwb hexec)
+
+/-- The simplified `OpFSub` step is sound. -/
+theorem stepSimp_fsub_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fbin .sub ty r a b)).1 (st.stepSimp sm (.fbin .sub ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_fsub_sound hM hty ha hb hwa hwb hexec)
+
+/-- The simplified `OpFMul` step is sound. -/
+theorem stepSimp_fmul_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fbin .mul ty r a b)).1 (st.stepSimp sm (.fbin .mul ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_fmul_sound hM hty ha hb hwa hwb hexec)
 
 /-- The simplified division step is sound. -/
 theorem stepSimp_fdiv_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -4989,6 +5341,30 @@ theorem stepPre_fadd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' 
     MatchWith σ (st.stepPre sm (.fbin .add ty r a b)).1 (st.stepPre sm (.fbin .add ty r a b)).2 c' :=
   step_fadd_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
 
+/-- The pre-simplified `OpFSub` step is sound. -/
+theorem stepPre_fsub_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.simplify.regs a = some (.float wa ea))
+    (hb : st.simplify.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fbin .sub ty r a b)).1 (st.stepPre sm (.fbin .sub ty r a b)).2 c' :=
+  step_fsub_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
+/-- The pre-simplified `OpFMul` step is sound. -/
+theorem stepPre_fmul_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.simplify.regs a = some (.float wa ea))
+    (hb : st.simplify.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fbin .mul ty r a b)).1 (st.stepPre sm (.fbin .mul ty r a b)).2 c' :=
+  step_fmul_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
 /-- The pre-simplified `OpFDiv` step is sound. -/
 theorem stepPre_fdiv_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b w wa wb : Nat} {ea eb : SymExpr}
@@ -5299,6 +5675,59 @@ theorem stepPaths_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_logicalNot_vector_sound hM hty htc hx hexec)
 
+/-- Step soundness for `OpAccessChain` through `SymState`. -/
+theorem step_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.regs base = some (.ptr sc ae))
+    (hi : st.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    MatchWith σ (st.step sm (.accessChain ty r base [ix])).1
+      (st.step sm (.accessChain ty r base [ix])).2 c' :=
+  ⟨symAccessChain_sound hM.1 hty hb hi hae hexec, hM.2⟩
+
+/-- The simplified `OpAccessChain` step is sound. -/
+theorem stepSimp_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.regs base = some (.ptr sc ae))
+    (hi : st.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.accessChain ty r base [ix])).1
+      (st.stepSimp sm (.accessChain ty r base [ix])).2 c' :=
+  simplify_matchWith_sound (step_accessChain_sound hM hty hb hi hae hexec)
+
+/-- The pre-simplified `OpAccessChain` step is sound. -/
+theorem stepPre_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.simplify.regs base = some (.ptr sc ae))
+    (hi : st.simplify.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    MatchWith σ (st.stepPre sm (.accessChain ty r base [ix])).1
+      (st.stepPre sm (.accessChain ty r base [ix])).2 c' :=
+  step_accessChain_sound (simplify_matchWith_sound hM) hty hb hi hae hexec
+
+/-- Path-sensitive `OpAccessChain` step soundness. -/
+theorem stepPaths_accessChain_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r base ix : Id} {sc : StorageClass} {pointee : Id} {w : Nat} {ae e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.pointer sc pointee))
+    (hb : st.regs base = some (.ptr sc ae))
+    (hi : st.regs ix = some (.int w e))
+    (hae : 0 ≤ SymExpr.eval σ ae)
+    (hexec : exec (.accessChain ty r base [ix]) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.accessChain ty r base [ix]) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_accessChain_sound hM hty hb hi hae hexec)
+
 /-- Step soundness for the componentwise integer comparison on
 vectors through `SymState`. -/
 theorem step_icmp_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -5395,6 +5824,104 @@ theorem stepPaths_fadd_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMe
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_fadd_vector_sound hM hty htc ha hb hexec)
+
+/-- Step soundness for the componentwise float operation on vectors
+(`sub`) through `SymState`. -/
+theorem step_fsub_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.fbin .sub ty r a b)).1 (st.step sm (.fbin .sub ty r a b)).2 c' :=
+  ⟨symFSub_vector_sound hM.1 hty htc ha hb hexec, hM.2⟩
+
+/-- The simplified componentwise float vector step is sound. -/
+theorem stepSimp_fsub_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fbin .sub ty r a b)).1
+      (st.stepSimp sm (.fbin .sub ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_fsub_vector_sound hM hty htc ha hb hexec)
+
+/-- The pre-simplified componentwise float vector step is sound. -/
+theorem stepPre_fsub_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fbin .sub ty r a b)).1
+      (st.stepPre sm (.fbin .sub ty r a b)).2 c' :=
+  step_fsub_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hexec
+
+/-- Path-sensitive componentwise float vector step soundness. -/
+theorem stepPaths_fsub_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fbin .sub ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fsub_vector_sound hM hty htc ha hb hexec)
+
+/-- Step soundness for the componentwise float operation on vectors
+(`mul`) through `SymState`. -/
+theorem step_fmul_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.fbin .mul ty r a b)).1 (st.step sm (.fbin .mul ty r a b)).2 c' :=
+  ⟨symFMul_vector_sound hM.1 hty htc ha hb hexec, hM.2⟩
+
+/-- The simplified componentwise float vector step is sound. -/
+theorem stepSimp_fmul_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fbin .mul ty r a b)).1
+      (st.stepSimp sm (.fbin .mul ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_fmul_vector_sound hM hty htc ha hb hexec)
+
+/-- The pre-simplified componentwise float vector step is sound. -/
+theorem stepPre_fmul_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fbin .mul ty r a b)).1
+      (st.stepPre sm (.fbin .mul ty r a b)).2 c' :=
+  step_fmul_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hexec
+
+/-- Path-sensitive componentwise float vector step soundness. -/
+theorem stepPaths_fmul_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fbin .mul ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fmul_vector_sound hM hty htc ha hb hexec)
 
 /-- Step soundness for the componentwise float operation on vectors
 (`div`) through `SymState`. -/
@@ -5555,6 +6082,32 @@ theorem stepPaths_fadd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_fadd_sound hM hty ha hb hwa hwb hexec)
+
+/-- Path-sensitive step soundness for `OpFSub`. -/
+theorem stepPaths_fsub_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .sub ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fbin .sub ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fsub_sound hM hty ha hb hwa hwb hexec)
+
+/-- Path-sensitive step soundness for `OpFMul`. -/
+theorem stepPaths_fmul_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b w wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fbin .mul ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fbin .mul ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fmul_sound hM hty ha hb hwa hwb hexec)
 
 /-- Path-sensitive step soundness for `OpFDiv`. -/
 theorem stepPaths_fdiv_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}

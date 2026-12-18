@@ -2018,10 +2018,12 @@ clauses — and the straight-line arithmetic between barriers (twelve
 `IOp`s, `icmp`, `select`, `fadd`/`fdiv`, composites).
 
 **Path to verification** (ordered against §5's phases):
-1. `OpAccessChain` + array indexing (unblocks all buffer access);
+1. `OpAccessChain` + array indexing (unblocks all buffer access)
+   — **done 2026-12-18** (TensorLean `b8d1b58`, single-index chains);
 2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
 3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
-   concept-mapped);
+   concept-mapped) — **done 2026-12-18** (TensorLean `f4096e6`,
+   Shuffle/ShuffleUp/ShuffleDown/Broadcast at the workgroup level);
 4. `OpExtInst` for `exp`/`tanh` with an axiomatized or
    float-validated semantics;
 5. a structured loop construct (relax `branchesForward` to
@@ -2058,3 +2060,168 @@ Expanded the queued deliverable at the user's request (55 KB,921 lines):
   (whole-run/loop soundness), plus A.10 listing the deliberate differences.
 - Validation: HTML parser0 errors/0 unclosed, all TOC anchors resolve,
  17 content checks pass; PTX-side theorem counts grepped from the sources.
+
+
+## 2026-12-18 — SPIR-V `OpAccessChain` + array indexing (ggml-FA blocker #1)
+
+TensorLean `b8d1b58` on `spirv-port-attempt` (5 files, +240 lines). This was
+blocker #1 on the ggml flash-attention path: every real kernel indexes buffers
+(`data_qv4[q_idx]`, `kvsh[...]`), and the subset had no access-chain
+instruction (0 matches in `Syntax.lean` before this increment).
+
+**What was added, per the established pattern:**
+
+- `Syntax.lean`: `Op.accessChain (ty r base idxs)` with a docstring recording
+  the scope decision — **single-index** chains only, using the model's
+  element-granular addressing (each cell holds one element of the pointee
+  type, so the result pointer is `base + index`). Multi-index/nested/struct
+  descent is rejected by `exec` (recorded limitation, not modelled).
+- `Semantics.lean`: `exec` computes `base + i.toNat` under three checks —
+  result type is a pointer with the base's storage class, the index is an
+  integer, and the chain has exactly one index; otherwise `.wrong` with a
+  specific message.
+- `Symbolic.lean`: `symAccessChain` mirrors the address as
+  `ae + (e mod 2^w)` (width-reduced index, same convention as the load
+  bridges), with an `symAccessChain_eq` rewriting lemma and a `stepRegs`
+  dispatch entry; `symAccessChain_sound` (side condition: nonnegative base
+  address, exactly the side condition the existing load bridges carry) plus
+  the four standard wrappers `step/stepSimp/stepPre/stepPaths_accessChain_sound`.
+- `Theory.lean`: guard theorems `exec_accessChain_multi_index` (two indices →
+  the "only single-index ... modelled" wrong) and `exec_accessChain_no_type`.
+- `Bridge.lean`: frame bridges `step_accessChain_matchTerms_frame` /
+  `..._matchTermsMap_frame` + path-carrying variant. The destination register
+  becomes a pointer, which carries no PTX term, so — like `compositeInsert` —
+  no value (`_matchTerms`) theorem is possible; only the frame claim
+  (non-destination registers unchanged) is stated.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`, 0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on all 10 new theorems (`prog_translation_validates`,
+  `prog_result_toTerm_eval`, both guards, `symAccessChain_sound`, all four
+  wrappers, the map frame bridge) → every entry `[propext, Classical.choice,
+  Quot.sound]`, **0 `sorryAx`**;
+- commit `b8d1b58` → `sync-from-tensorlean.sh` (10 port modules synced).
+
+**Lean gotchas hit this increment** (added to the session's list):
+
+- `cases hb : e` cannot substitute an occurrence of `e` that sits under an
+  **unreduced `match` branch body** (the pattern-bound variable shadows the
+  context one), so the match stays stuck; `simp [hb]` closes it instead
+  (probe-verified: `simp [h]` rewrites the scrutinee and reduces the match).
+- `Int.toNat_add` is the right lemma name (`Int.add_toNat` does not exist),
+  and its nonnegativity argument must be supplied explicitly as
+  `Int.emod_nonneg (SymExpr.eval σ e) (by positivity)` — `by positivity`
+  alone fails inside the application ("failed to prove nonzeroness").
+- `congrArg` through `some (Val.ptr sc q)` needs the `some` wrapper in the
+  function, not around the result.
+
+Path-to-verification item 1 is now **done**; next up is item 2 (symbolic
+`fsub`/`fmul`).
+
+
+## 2026-12-18 — SPIR-V symbolic `fsub`/`fmul` (ggml-FA blocker #2)
+
+TensorLean `82892d4` on `spirv-port-attempt` (2 files, +607/-10 lines).
+Blocker #2 on the ggml flash-attention path: `exec`'s `floatBin` already
+computed all four float operations (IEEE decode → exact compute → encode),
+but `stepRegs` only dispatched `fadd`/`fdiv`, so `fsub`/`fmul` results were
+silently unclaimed by the symbolic side.
+
+**The real fix was deeper than two dispatch lines** — the symbolic mirror
+needed faithful representations:
+
+- `SymExpr` gained `.fsub`/`.fmul` constructors (previously `ofFOp` had a
+  catch-all mapping sub/mul **to `fadd`**, so a symbolic `OpFSub` would have
+  eval'd as an addition — unprovable soundness). `ofFOp` is now total over
+  `FOp` (add/sub/mul/div → fadd/fsub/fmul/fdiv); `eval`, `simplify`,
+  `eval_simplify` and the Bridge's `Supported`/`toTerm_eval`/
+  `toTerm_simplifyFold` rows all grew the two new cases.
+- `symFSub`/`symFMul` defs + scalar/vector eq lemmas, mirroring `symFAdd`.
+- `SymVal.zipFbinS_concrete` generalized: its `hop` premise was
+  `op = .add ∨ op = .div`; now `op = .add ∨ op = .sub ∨ op = .mul ∨
+  op = .div` with sub/mul `rcases` branches (the commutation proof itself
+  is op-generic — `floatBin_emod_x/y` are stated for any `FOp`).
+- Soundness: scalar + vector `symFSub`/`symFMul` `_sound`, plus the full
+  wrapper family (step/stepSimp/stepPre/stepPaths × scalar × vector) =
+  16 wrapper theorems, `stepRegs` dispatch, and Bridge frame + map-frame +
+  path-frame bridges for both ops.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines (the Bridge target built with **0 errors on the first
+  attempt** — all twins generated from the fadd blocks by a checked
+  token-transform with leftover-token assertions);
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on 18 sampled new theorems (`symFSub/symFMul_sound`,
+  both vector soundness theorems, 8 scalar/vector wrappers,
+  `zipFbinS_concrete`, both frame-bridge endpoints,
+  `prog_translation_validates` regressed) → all
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `82892d4` → `sync-from-tensorlean.sh` (2 port modules changed).
+
+Path-to-verification item 2 is now **done**; next up is item 3 (subgroup
+group-ops/shuffles, `OpGroupNonUniform*`).
+
+
+## 2026-12-18 — SPIR-V subgroup collectives (ggml-FA path item 3)
+
+TensorLean `f4096e6` on `spirv-port-attempt` (4 files, +358/-6 lines).
+Item 3 on the ggml flash-attention path: `OpGroupNonUniform*` were
+concept-mapped only (SPIRV_PORT §3, warp/subgroup collective row); real
+ggml kernels use subgroup shuffles for cross-lane softmax exchange.
+
+**Design (recorded honestly in the docstrings + SPIRV_PORT):**
+
+- The single-invocation `exec` **rejects** collectives (`exec_groupOp_wrong`
+  guard) — only the multi-invocation workgroup view can read another
+  invocation's registers. `wstep` intercepts them before delegating to
+  `step`, alongside the barrier interception.
+- `groupStep` models the group as the **whole workgroup** — a stated
+  simplification: real subgroups are partitions of the workgroup, so the
+  model reads only values other invocations actually hold, but may read
+  across a partition boundary hardware would not.
+- Out-of-range `ShuffleUp`/`ShuffleDown` sources fall back to the invoking
+  invocation's own value (SPIR-V leaves the case undefined, so any
+  refinement is sound); non-`Subgroup` scope, a bad source id/delta, or a
+  missing source value report `wrong`.
+- Recorded limits: the result-type operand is not checked;
+  votes/reduce/elect/ballot (`GroupNonUniformAll/Any/Reduce/Elect/Ballot`)
+  remain unmodeled; and — like the rest of the workgroup phase — the
+  collective layer is **concrete-level**: no symbolic `Match` layer for
+  `wstep` yet.
+
+**Proved (18 theorems):** `groupAdvance_mem` + `groupAdvance_invs_ne`
+(memory + frame), six computation equations (`groupStep_groupShuffle`,
+`groupStep_groupBroadcast`, `groupShuffleDown` + `_own` fallback,
+`groupShuffleUp` + `_own` fallback), four scope guards, bad-id and
+missing-value guards, `wstep_groupShuffle`/`wstep_groupShuffleDown`
+end-to-end wrappers, and `exShuffle_result` — a two-invocation `wrun`
+example where both invocations read `42` into register 10.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches** (a
+  temporary `sorry` used while debugging the example was removed before
+  the final build — the grep is the proof);
+- `#print axioms` census on all 18 new theorems → subsets of
+  `[propext, Classical.choice, Quot.sound]` (most are `propext`-only or
+  axiom-free), **0 `sorryAx`**;
+- commit `f4096e6` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md` updated
+  in the same commit (§3.1 rows for accessChain + collectives, coverage
+  bullet extended, the stale "only those two float operations" sentence
+  corrected to all four).
+
+**Debugging note (added to the Lean-gotcha list):** the example theorem
+failed with `⊢ False` after simp — the cause was a wrong *program* (the
+example module used result register `1` instead of `10`), not a wrong
+proof: isolating the conjunction into four probe theorems identified the
+false conjunct immediately. `#eval` is unavailable for `WgConfig`
+(function fields), so probe theorems are the debugging tool.
+
+Path-to-verification item 3 is now **done**; next up is item 4 (`OpExtInst`
+for `exp`/`tanh`).

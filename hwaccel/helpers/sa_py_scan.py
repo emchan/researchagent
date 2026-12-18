@@ -13,6 +13,11 @@ Honest-evidence rules (README step 15):
 Usage: python3 helpers/sa_py_scan.py [PROJECT ...]   (default: the 14 Python/JS repos)
 """
 import csv, json, os, re, subprocess, sys, time
+def gz_text(path, newline=""):
+    """Text handle that writes UTF-8 gz-compressed data to path + '.gz'."""
+    import gzip, io
+    return io.TextIOWrapper(gzip.open(path + ".gz", "wb"), encoding="utf-8",
+                            newline=newline, errors="replace")
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -242,8 +247,8 @@ def scan_project(proj):
         "notes": "secret values redacted; secret-pattern severity=high convention matches C/C++ half; node --check failures may be ESM-in-CJS false positives",
     }
     json.dump(summary, open(os.path.join(outdir, "summary.json"), "w"), indent=1)
-    json.dump(findings, open(os.path.join(outdir, "findings.json"), "w"), indent=1)
-    with open(os.path.join(outdir, "findings.csv"), "w", newline="") as f:
+    json.dump(findings, gz_text(os.path.join(outdir, "findings.json")), indent=1)
+    with gz_text(os.path.join(outdir, "findings.csv")) as f:
         w = csv.writer(f)
         w.writerow(["id", "project", "file", "line", "tool", "rule", "severity", "confidence",
                     "message", "snippet", "category", "checked_date", "revision", "status"])

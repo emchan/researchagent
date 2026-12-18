@@ -395,6 +395,43 @@ def inject_file(path, family, light, dark, layout, layout_css, anchor, xform=Non
     return True
 
 
+def unify_pass():
+    """Canonical light-palette unification post-pass (user directive
+    2026-12-14: all pages must render the root page's light palette).
+
+    Appends the /*ra-canon*/ override CSS to every page that carries an
+    injected ra-controls-style block, mapped through the page's family variable
+    names. Idempotent (marker check). External scraped reference snapshots
+    (tensorverify/references) and historical example outputs are left untouched.
+    """
+    import subprocess
+    files = subprocess.run(["git", "ls-files", "*.html"], cwd=BASE,
+                           capture_output=True, text=True, check=True).stdout.split()
+    EXCL = ("tensorverify/references/", "llm/example-outputs/")
+    FAM = (("llm/", "llm"), ("aihw/", "aihw"),
+           ("hwaccel/static-analysis/", "hwstatic"), ("hwaccel/", "hw"),
+           ("isa-sage/", "isa"), ("isagent/", "isa"),
+           ("tensorverify/", "tensorverify"), ("disruptive/", "book"),
+           ("agentic-ecosystem/", "book"), ("applications/", "book"),
+           ("academy/", "book"), ("index.html", "book"))
+    changed = []
+    for rel in files:
+        if any(rel.startswith(e) for e in EXCL):
+            continue
+        path = os.path.join(BASE, rel)
+        with open(path, encoding="utf-8") as f:
+            h = f.read()
+        if 'id="ra-controls-style"' not in h or "/*ra-canon*/" in h:
+            continue
+        fam = next((f for p, f in FAM if rel.startswith(p)), "book")
+        h = h.replace('<style id="ra-controls-style">',
+                      '<style id="ra-controls-style">' + rc.canon_light_css(fam), 1)
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(h)
+        changed.append(rel)
+    return changed
+
+
 def main():
     changed = []
     # 1) aihw literal->var() repair (idempotent; pages already carry ra-init)
@@ -499,6 +536,9 @@ def main():
             changed.append(rel)
             print(f"STICKY-THEAD: {rel}")
     print(f"sticky-thead rule guaranteed: {n_sticky} pages updated")
+    u = unify_pass()
+    changed.extend(u)
+    print(f"unify: {len(u)} pages canon-patched")
     print(f"done: {len(changed)} targets processed")
 
 

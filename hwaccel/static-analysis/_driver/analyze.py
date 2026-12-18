@@ -23,6 +23,11 @@ import re
 import shutil
 import subprocess
 import sys
+def gz_text(path, newline=""):
+    """Text handle that writes UTF-8 gz-compressed data to path + '.gz'."""
+    import gzip, io
+    return io.TextIOWrapper(gzip.open(path + ".gz", "wb"), encoding="utf-8",
+                            newline=newline, errors="replace")
 
 REPOS = "/mnt/f/git-repos"
 OUT = "/mnt/f/researchagent/hwaccel/static-analysis"
@@ -445,9 +450,9 @@ def main():
                     path_class=classify_path(project, r["file"]),
                     checked_date=TODAY, revision=head, status="reported (unverified)"))
 
-        with open(os.path.join(pdir, "findings.json"), "w") as fh:
+        with gz_text(os.path.join(pdir, "findings.json")) as fh:
             json.dump(findings, fh, indent=1)
-        with open(os.path.join(pdir, "findings.csv"), "w", newline="") as fh:
+        with gz_text(os.path.join(pdir, "findings.csv")) as fh:
             w = csv.DictWriter(fh, fieldnames=["id", "project", "file", "line", "tool", "rule",
                                                 "severity", "confidence", "message", "snippet",
                                                 "category", "path_class", "checked_date", "revision", "status"])
@@ -612,7 +617,7 @@ AI-generated — may have mistakes. Verify claims against source at the pinned r
         all_findings.extend(findings)
         print(f"   findings={len(findings)} gcc={gcc_outcomes} node={len(node_results)} py={len(py_results)}", flush=True)
 
-    with open(os.path.join(OUT, "_all-findings.json"), "w") as fh:
+    with gz_text(os.path.join(OUT, "_all-findings.json")) as fh:
         json.dump(all_findings, fh, indent=1)
     with open(os.path.join(OUT, "_all-summaries.json"), "w") as fh:
         json.dump(per_project, fh, indent=1)

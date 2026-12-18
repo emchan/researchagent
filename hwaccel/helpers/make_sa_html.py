@@ -7,6 +7,13 @@ highlighting for code, AI-generated disclaimer, model + date attribution.
 Usage: python3 helpers/make_sa_html.py [PROJECT ...]   (default: all trees)
 """
 import csv, html, json, os, re, sys
+def open_text(path, newline=""):
+    """Transparently open plain or gz-compressed text evidence files."""
+    import gzip, io
+    if os.path.exists(path):
+        return open(path, newline=newline, errors="replace")
+    return io.TextIOWrapper(gzip.open(path + ".gz", "rb"), encoding="utf-8",
+                            errors="replace", newline=newline)
 from pathlib import Path
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -215,7 +222,7 @@ def render_project(proj):
     findings_rows = []
     fp = os.path.join(d, "findings.csv")
     if os.path.exists(fp):
-        with open(fp, newline="", errors="replace") as f:
+        with open_text(fp) as f:
             rdr = csv.reader(f)
             findings_rows = [r for r in rdr]
     summary = {}
