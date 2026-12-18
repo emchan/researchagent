@@ -1485,3 +1485,170 @@ once for the code, again after docstring edits); `grep sorry|admit`
 empty; `#print axioms` on the 4 new theorems:
 `propext`/`Classical.choice`/`Quot.sound` only (the two negative
 instances use no `Classical.choice`); no `sorryAx`. Mirror synced.
+
+## 2026-12-17 — Gap 4: value-level composites (TensorLean 134bc07)
+
+The last major "remain unmodeled" item — composite values:
+
+- **Values**: `Val.vec`/`SymVal.vec` record vector/array/matrix values as
+  a component list (all three shape kinds share the representation);
+  `SymVal.simplify` leaves composites untouched (elementwise simplify
+  through a nested `List` would need well-founded recursion — recorded
+  design choice, and `concrete_simplify` stays a one-liner).
+- **Ops**: `OpCompositeConstruct`/`OpCompositeExtract`/
+  `OpCompositeInsert` with exec guards (result type must be composite
+  via `SpvTy.compositeLen`, constituent count must match, index paths
+  validated by `Val.extract`/`Val.insert`, result must `SpvTy.fits` —
+  which now matches composites by component count).
+- **Symbolic**: `SymRegs.symCompositeConstruct/Extract/Insert` (extract/
+  insert first, simplify the result), step soundness + the full
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrapper family — the same
+  generic lifting the other ops use.
+- **Matching**: `MatchRegs` gains a fourth `MatchVec` component
+  (appended after `MatchFloat`, so only float projections shifted);
+  `MatchRegs.concrete`/`upd`/`simplify` extended, plus
+  `MatchRegs.upd_not_vec` for non-composite destinations.
+- **Commutation lemmas**: `List.mapM_concrete` (positional symbolic/
+  concrete reads), `SymVal.extract_concrete`, `SymVal.insert_concrete`
+  (index walks commute with concretization).
+- **Ripple** (the anticipated `Val`/`SymVal` sweep): ~10 exhaustive
+  `cases v` sites gained `vec` alternatives, `SymVal.toTerm` returns
+  `none` for composites (no SymTerm representation — frame-only
+  bridges), bitcast frame bridges, loadPaths/loadStep/merge/simplify
+  cases, and ~27 `MatchRegs`-rebuilding soundness proofs gained a
+  fourth bullet (batch-scripted, with per-site manual fixes for merge,
+  setFloat, simplify and the loadPaths `change`-style site).
+- **Honest notes**: `Val` no longer derives `DecidableEq` (the deriving
+  handler cannot handle the nested `List`; the only consumer was
+  `prog_computes`, which now proves by `rfl`), `MCCacheLine` dropped its
+  unused `DecidableEq`, and `SymVal.concrete` no longer reduces by
+  defeq (nested recursion through `List.map`) — proofs use
+  `simp [SymVal.concrete]`.
+- `SPIRV_PORT.md`: composites recorded as modeled; remaining =
+  **vector arithmetic** (componentwise ops on vector-typed operands —
+  would ripple through the ibin/fbin/icmp soundness and bridge
+  families) and nesting/dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` on 27 theorems (3 new soundness + 12 wrappers + 4
+commutation/matching + prior set + `prog_computes`):
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector integer arithmetic (TensorLean b4c5029)
+
+Componentwise application of the total integer operations
+(add/sub/mul/and/or/xor) to vector-typed operands:
+
+- **Exec**: `Val.zipIBin` zips two component lists at the result type's
+  component width (each component must be an integer of that width;
+  shapes must agree); the `.ibin` exec case gains a vector branch —
+  the vector type's component id is looked up (`SpvTy.vector`'s
+  unresolved component id, resolved through the type table), the
+  component count is checked (`exec_ibin_vector_count` guard theorem).
+- **Symbolic**: `SymVal.zipOfIBin` pairs components at their own width
+  (as the scalar `symIBin` takes the width from the operand), through
+  `SymExpr.ofIBin`; `symIBin` gains the vec/vec case.
+- **Lemmas**: `eval_ofIBin_intBin` (the six-operation formula
+  correspondence — emod_add/sub/mul for the arithmetic, the
+  double-emod congruence for the bitwise, mirroring the scalar
+  proofs) and `SymVal.zipOfIBin_concrete` (the elementwise commutation
+  lemma: a successful concrete zip on realizing component lists is the
+  concretization of the symbolic one).
+- **Soundness**: `symIBin_vector_sound` + the full
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrapper family. The scalar
+  soundness and bridge families are premise-pinned to scalar types
+  (`hty : c.types ty = some (.int w sg)`), so the new vector exec
+  branch does not affect them — verified by the full build staying
+  green apart from the two bridge frame sites that case on operands
+  (`step_ibin_shl_matchTerms_frame` + map variant): the double-vec
+  case needs the `zipOfIBin` match split — `cases h : e` does not
+  rewrite occurrences under a `match` (dependent-elimination motive
+  limitation; probed), so the fix is `cases hz : e <;> simp only [hz]`.
+- **Design notes**: `simp only [...]` needs `List.map_cons` +
+  `SymVal.concrete` in the set to reduce `zipIBin` over mapped
+  component lists (nested-recursion `SymVal.concrete` does not reduce
+  by defeq); `induction ... generalizing` yields implicit binders, so
+  the IH applies as `@ih ...`.
+- `SPIRV_PORT.md`: vector integer arithmetic recorded as modeled;
+  remaining = vector div/mod, shifts, float, comparison and logical
+  variants (would extend the divmod/shl/shr/fbin/icmp families
+  elementwise) + nesting/dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` on 35 theorems (8 new: eval_ofIBin_intBin,
+zipOfIBin_concrete, symIBin_vector_sound + 4 wrappers,
+exec_ibin_vector_count): `propext`/`Classical.choice`/`Quot.sound`
+only, no `sorryAx`. Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: bounded nesting discipline (TensorLean 555cd68)
+
+Closing the nesting half of the structured-CF bullet:
+
+- **Syntax**: `Module.blocksNest` — a branch originating inside a
+  structured block (`loopMerge`/`selectionMerge` at `p`, target `t`)
+  lands at `u ≤ t`, i.e. blocks do not let their branches escape
+  (entries from outside are unconstrained; back-edges remain
+  `branchesForward`'s concern; indexed via `m[q]?` so no bound proof is
+  needed in the statement).
+- **Bundle**: `Module.cfDiscipline` gains the fourth conjunct —
+  targets resolve + merges forward + branches forward + **blocks
+  nest**; the `cfDiscipline_branchConditional` instance proof adds the
+  fifth bullet with `interval_cases q` after `fin_cases` (the block
+  positions are finite once the merge bounds are in context).
+- **Instances**: `blocksNest_loopMerge` (a loop block's forward branch
+  stays inside) and `not_blocksNest_branch_escapes` (a branch jumping
+  past the merge target fails; derived by applying the predicate at
+  the merge position and the interior position).
+- `SPIRV_PORT.md`: nesting recorded as modeled; the remaining
+  structured-CF item is dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` on the new theorems (`propext`/`Classical.choice`/
+`Quot.sound` only, no `sorryAx`). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector integer arithmetic for all twelve IOps (TensorLean 7b53cec)
+
+Completing the vector-ibin soundness hop from the six total operations
+to every `IOp` constructor:
+
+- `eval_ofIBin_intBin` gains six branches:
+  - **div/mod** (sdiv/udiv/smod/umod): `split at h` on the zero
+    condition (the else-branch carries the negation), then the eval
+    side's zero-if is reduced by that negated condition after
+    `subst hx/hy` aligns the forms;
+  - **shl**: `split at h` on the shift bound, then
+    `mul_pow_two_emod` (the existing shift lemma) closes the
+    correspondence exactly;
+  - **shr**: outer split on the shift bound, inner split on the
+    signedness; the signed branch bridges `tdiv` with
+    `Int.tdiv_eq_ediv` + `0 ≤ dividend` (`Int.emod_nonneg`),
+    the unsigned branch closes directly.
+- `hop` widened in `SymVal.zipOfIBin_concrete`,
+  `symIBin_vector_sound` and the four step wrappers — the exec and
+  zip sides already applied `intBin` to every operation, so only the
+  proof-side premise grew.
+- Gotchas recorded: `split at h` provides the negation in the
+  else-branch (unlike guessing), while a full `simp at h` would erase
+  the hypothesis by substituting the equation — inject first, `simp`
+  the goal; the leading `simp only [intBin] at h` means later
+  `intBin` simp args are unused (linter).
+- `SPIRV_PORT.md`: vector integer arithmetic complete for all twelve
+  `IOp`s; remaining vector variants = float, comparison and logical
+  (boolean-result operations need width-free component handling since
+  `.bool` carries no width, unlike the integer families' type-
+  supplied width).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions; `#print axioms` census
+(34 entries incl. the widened `eval_ofIBin_intBin`):
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
