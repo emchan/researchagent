@@ -661,7 +661,8 @@ def main() -> None:
     )
 
     generated_date = os.environ.get("REPORT_DATE") or date.today().isoformat()
-    model = os.environ.get("REPORT_MODEL") or os.environ.get("MODELNAME") or "model not recorded"
+    model = (os.environ.get("REPORT_MODEL") or os.environ.get("MODELNAME")
+             or "Qwen4 35B A3B (lmstudio-nimo/qwen/qwen4-35b-a3b)")
     output = render("\n".join(rendered_projects), exec_html, model, generated_date,
                     ledger_html=ledger_section())
     # Reader theme switcher (Light/Dark/Auto, shared ra-theme key). Layout toggle

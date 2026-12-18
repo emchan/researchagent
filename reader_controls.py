@@ -334,6 +334,40 @@ TVNOTES_LIGHT = {
     "--th-ink": "#ffffff", "--codebg": "#f0f0f0",
 }
 
+# Canonical LIGHT palette shared by every page family (user directive
+# 2026-12-14: "page themes are still not consistent with the root page" ->
+# unify all pages to the root page's light values; dark already shared via
+# the DARK_BOOK base). Per-family variable NAMES are mapped through CTL_VARS
+# below, so each family's own naming convention is preserved while the values
+# become identical site-wide.
+CANON_LIGHT_VALUES = {"ink": "#17203a", "muted": "#5b6a86", "line": "#d6deef",
+                      "accent": "#0b63d6", "bg": "#f6f8fc", "panel": "#ffffff"}
+# variable name holding the panel/card surface per family
+PANEL_VAR = {"llm": "--bg-secondary"}
+
+
+def canon_light_vars(family):
+    """Canonical light palette expressed in a family's variable names."""
+    ink, muted, line, accent, bg = CTL_VARS[family]
+    return {ink: CANON_LIGHT_VALUES["ink"], muted: CANON_LIGHT_VALUES["muted"],
+            line: CANON_LIGHT_VALUES["line"], accent: CANON_LIGHT_VALUES["accent"],
+            bg: CANON_LIGHT_VALUES["bg"],
+            PANEL_VAR.get(family, "--panel"): CANON_LIGHT_VALUES["panel"]}
+
+
+def canon_light_css(family):
+    """CSS overriding light-theme surfaces site-wide to the canonical values.
+
+    Emitted last in each page's injected style block: unscoped :root (OS-light
+    under auto) + explicit light + auto-OS-light media, so every page renders
+    the root page's light palette regardless of its committed per-family base.
+    """
+    v = _v(canon_light_vars(family))
+    return ('/*ra-canon*/:root{' + v + '}'
+            'html[data-theme="light"]{' + v + '}'
+            '@media (prefers-color-scheme:light){html[data-theme="auto"]{' + v + '}}')
+
+
 # control-CSS variable names per family (ink, muted, border, accent, bg)
 CTL_VARS = {
     "book": ("--ink", "--muted", "--line", "--accent", "--bg"),
@@ -581,7 +615,7 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
     html = html.replace("<head>", "<head>" + init_script(default_layout or ""), 1)
     # 2) style block: last in <head> so it wins equal-specificity ties
     style = ("<style id=\"ra-controls-style\">"
-             + controls_css(family) + layout_css
+             + controls_css(family) + layout_css + canon_light_css(family)
              + f'html[data-theme="light"]{{{_v(light)}color-scheme:light;}}'
              + f'html[data-theme="dark"]{{{_v(dark)}color-scheme:dark;}}'
              + '@media (prefers-color-scheme: dark){html[data-theme="auto"]{'

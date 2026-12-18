@@ -336,9 +336,20 @@ def badge(tag_text):
     return f'<span class="ev {cls}">{html.escape(tag_text)}</span>' if cls else None
 
 
+_SAFE_TAGS = (r"(?:p|br|b|strong|i|em|code|a|span|div|ul|ol|li|table|thead|"
+              r"tbody|tfoot|tr|td|th|h[1-6]|blockquote|hr|caption|pre)")
+_BLOCK_TAG_RE = re.compile(r"</?(?:" + _SAFE_TAGS + r")\b")
+
+
 def inline(s):
-    """Inline Markdown -> HTML (escape-first, then links/code/bold/evidence badges)."""
+    """Inline Markdown -> HTML (escape-first, then links/code/bold/evidence badges).
+
+    The isagent sources mix raw HTML (tables, takeaways divs, inline tags) into
+    Markdown; after the escape-first pass we re-enable the whitelisted safe tags
+    (with their attributes) so they render as markup instead of literal text."""
     s = html.escape(s, quote=False)
+    s = re.sub(r"&lt;(\/?)(" + _SAFE_TAGS + r")((?:\s+[a-zA-Z-]+(?:=&quot;[^&]*?&quot;|=\"[^\"]*\"|='[^']*')?)*)\s*\/?&gt;",
+               lambda m: "<" + m.group(1) + m.group(2) + m.group(3) + ">", s)
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
@@ -472,6 +483,27 @@ def md_to_html(text, reserved):
                 block.append(lines[i])
                 i += 1
             out.append('\n'.join(block))
+            continue
+        # Raw-HTML block lines / comments pass through verbatim (the isagent
+        # sources use an HTML-in-Markdown dialect; escape-first would show them
+        # as literal text).
+        if stripped.startswith("<!--") and stripped.endswith("-->"):
+            out.append(stripped)
+            i += 1
+            continue
+        if re.match(r"<table\b", stripped):
+            block = [ln]
+            i += 1
+            while i < len(lines) and "</table>" not in block[-1]:
+                block.append(lines[i])
+                i += 1
+            out.append('<div class="tablewrap scrollmax freeze-first">')
+            out.append('\n'.join(block))
+            out.append('</div>')
+            continue
+        if _BLOCK_TAG_RE.match(stripped):
+            out.append(stripped)
+            i += 1
             continue
         if stripped.startswith("{% raw %}"):
             i += 1
