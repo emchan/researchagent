@@ -421,11 +421,17 @@ def unify_pass():
         path = os.path.join(BASE, rel)
         with open(path, encoding="utf-8") as f:
             h = f.read()
-        if 'id="ra-controls-style"' not in h or "/*ra-canon*/" in h:
+        if 'id="ra-controls-style"' not in h:
             continue
         fam = next((f for p, f in FAM if rel.startswith(p)), "book")
-        h = h.replace('<style id="ra-controls-style">',
-                      '<style id="ra-controls-style">' + rc.canon_light_css(fam), 1)
+        if "/*ra-canon*/" in h and "/*ra-narrow*/" in h:
+            continue
+        if "/*ra-canon*/" not in h:
+            h = h.replace('<style id="ra-controls-style">',
+                          '<style id="ra-controls-style">' + rc.canon_light_css(fam), 1)
+        if "/*ra-narrow*/" not in h:
+            h = h.replace('<style id="ra-controls-style">',
+                          '<style id="ra-controls-style">' + rc.narrow_menu_css(), 1)
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(h)
         changed.append(rel)

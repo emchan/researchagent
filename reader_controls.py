@@ -368,6 +368,28 @@ def canon_light_css(family):
             '@media (prefers-color-scheme:light){html[data-theme="auto"]{' + v + '}}')
 
 
+# Shared narrow-viewport menu rule: sidebar-native pages keep their outline
+# off-canvas (translateX(-100%)) behind a per-page toggle button below 900px;
+# user directive 2026-12-14 ("sidebar mode hides menus") -> make the outline
+# a static, visible, scrollable block at narrow widths and drop the now-redundant
+# toggle buttons there. Scoped to the outline nav ids used across the repo.
+NARROW_MENU_CSS = (
+    '/*ra-narrow*/@media (max-width:899px){'
+    'nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{'
+    'position:static!important;transform:none!important;width:auto!important;'
+    'height:auto!important;max-height:40vh;overflow:auto;'
+    'border-right:0!important;border-bottom:1px solid var(--line);'
+    'margin:0!important;padding:8px 10px;z-index:auto!important}'
+    'nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,'
+    'nav#sidebar ul{display:block;overflow-x:visible}'
+    '.outline-toggle,#navtoggle{display:none!important}'
+    'main,#main-content{margin-left:0!important}}')
+
+
+def narrow_menu_css():
+    return NARROW_MENU_CSS
+
+
 # control-CSS variable names per family (ink, muted, border, accent, bg)
 CTL_VARS = {
     "book": ("--ink", "--muted", "--line", "--accent", "--bg"),
@@ -457,7 +479,7 @@ def controls_css(family):
         # 2026-12-18: min-width floor on cells so auto table layout cannot
         # squeeze label columns to slivers (tall multi-line wraps) in wide
         # matrices; wrappers stay horizontally scrollable (checker policy).
-        "td,th{min-width:5.5em}"
+        "td,th{min-width:7em}"
         ".ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;"
         "font-size:.78rem;margin:8px 0}"
         ".ra-controls .ra-group{display:inline-flex;border:1px solid "
@@ -616,6 +638,7 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
     # 2) style block: last in <head> so it wins equal-specificity ties
     style = ("<style id=\"ra-controls-style\">"
              + controls_css(family) + layout_css + canon_light_css(family)
+             + NARROW_MENU_CSS
              + f'html[data-theme="light"]{{{_v(light)}color-scheme:light;}}'
              + f'html[data-theme="dark"]{{{_v(dark)}color-scheme:dark;}}'
              + '@media (prefers-color-scheme: dark){html[data-theme="auto"]{'
