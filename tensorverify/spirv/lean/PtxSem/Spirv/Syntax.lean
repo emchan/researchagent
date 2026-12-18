@@ -213,6 +213,29 @@ inductive Op where
   inside a composite (any depth; the result must fit the result
   type). -/
   | compositeInsert (ty r obj src : Id) (idx : List Nat)
+  /-- `OpAccessChain`: a pointer to an element of what the base pointer
+  addresses. The subset models **single-index** chains with the model's
+  element-granular addressing (each cell holds one element of the
+  pointee type, so the result is `base + index`); multi-index chains
+  are rejected by `exec` (recorded limitation — nested and struct
+  descent are not modelled). -/
+  | accessChain (ty r base : Id) (idxs : List Id)
+  /-- `OpGroupNonUniformShuffle`: the value held by the invocation with the
+  given id. A subgroup collective: the subset executes it in the workgroup
+  model (which sees every invocation) and rejects it in the single-invocation
+  `exec`. The id is read as a natural (a negative literal would read
+  invocation 0; invalid modules are out of scope). -/
+  | groupShuffle (ty r val scope id : Id)
+  /-- `OpGroupNonUniformShuffleUp`: the value from `delta` invocations  earlier; when that would leave the group the invoking invocation's own
+  value is used (SPIR-V leaves the out-of-range case undefined, so any
+  refinement is sound). -/
+  | groupShuffleUp (ty r val scope delta : Id)
+  /-- `OpGroupNonUniformShuffleDown`: the value from `delta` invocations  later, with the same out-of-range convention as `groupShuffleUp`. -/
+  | groupShuffleDown (ty r val scope delta : Id)
+  /-- `OpGroupNonUniformBroadcast`: the value of the invocation with the
+  given id — semantically the id-directed read of `groupShuffle`, kept as
+  its own instruction because the SPIR-V opcode differs. -/
+  | groupBroadcast (ty r val scope id : Id)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved
