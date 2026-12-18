@@ -1584,3 +1584,31 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 zipOfIBin_concrete, symIBin_vector_sound + 4 wrappers,
 exec_ibin_vector_count): `propext`/`Classical.choice`/`Quot.sound`
 only, no `sorryAx`. Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: bounded nesting discipline (TensorLean 555cd68)
+
+Closing the nesting half of the structured-CF bullet:
+
+- **Syntax**: `Module.blocksNest` — a branch originating inside a
+  structured block (`loopMerge`/`selectionMerge` at `p`, target `t`)
+  lands at `u ≤ t`, i.e. blocks do not let their branches escape
+  (entries from outside are unconstrained; back-edges remain
+  `branchesForward`'s concern; indexed via `m[q]?` so no bound proof is
+  needed in the statement).
+- **Bundle**: `Module.cfDiscipline` gains the fourth conjunct —
+  targets resolve + merges forward + branches forward + **blocks
+  nest**; the `cfDiscipline_branchConditional` instance proof adds the
+  fifth bullet with `interval_cases q` after `fin_cases` (the block
+  positions are finite once the merge bounds are in context).
+- **Instances**: `blocksNest_loopMerge` (a loop block's forward branch
+  stays inside) and `not_blocksNest_branch_escapes` (a branch jumping
+  past the merge target fails; derived by applying the predicate at
+  the merge position and the interior position).
+- `SPIRV_PORT.md`: nesting recorded as modeled; the remaining
+  structured-CF item is dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` on the new theorems (`propext`/`Classical.choice`/
+`Quot.sound` only, no `sorryAx`). Mirror synced (byte-identical).

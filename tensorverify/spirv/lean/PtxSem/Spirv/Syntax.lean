@@ -288,11 +288,26 @@ def Module.branchesForward (m : Module) : Prop :=
     | .branchConditional _ t f => p.val < t ∧ p.val < f
     | _ => True
 
+/-- Bounded nesting discipline: a branch originating inside a
+structured block lands inside the block or at its merge target, so a
+block's branches do not escape it (entries from outside are not
+constrained here). -/
+def Module.blocksNest (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ | .selectionMerge t _ =>
+      ∀ q, p.val < q → q < t →
+        match m[q]? with
+        | some (.branch u) => u ≤ t
+        | some (.branchConditional _ u v) => u ≤ t ∧ v ≤ t
+        | _ => True
+    | _ => True
+
 /-- The bounded structured-control-flow discipline the subset checks:
 targets resolve to labels, merges point forward, branches are
-forward-only (the full discipline — nesting and dominance — remains
-unmodeled). -/
+forward-only, and blocks do not let their branches escape (the full
+discipline — dominance — remains unmodeled). -/
 def Module.cfDiscipline (m : Module) : Prop :=
-  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m
+  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m ∧
+    Module.blocksNest m
 
 end PtxSem.Spirv

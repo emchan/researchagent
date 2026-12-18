@@ -125,16 +125,36 @@ theorem not_branchesForward_cond_back :
 
 /-- The six-instruction construct satisfies the whole bounded
 structured-control-flow discipline: targets resolve, the merge points
-forward, and the conditional branch jumps forward to its labels. -/
+forward, the conditional branch jumps forward to its labels, and no
+branch escapes the block. -/
 theorem cfDiscipline_branchConditional :
     Module.cfDiscipline
       #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
         .label 3, .label 4, .label 5] := by
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
+  · intro p
+    fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;> simp)
+
+/-- A branch inside a structured block that jumps past the block's
+merge target does not satisfy the nesting discipline. -/
+theorem not_blocksNest_branch_escapes :
+    ¬ Module.blocksNest
+      #[.label 0, .selectionMerge 3 0, .branch 4, .label 1, .label 2, .label 3] := by
+  intro h
+  have h1 := h ⟨1, by simp⟩
+  simp at h1
+  have h2 := h1 2 (by simp) (by simp)
+  simp at h2
+
+/-- A loop block's forward branch satisfies the nesting discipline. -/
+theorem blocksNest_loopMerge :
+    Module.blocksNest #[.loopMerge 3 0, .branch 2, .label 1, .label 2] := by
+  intro p
+  fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;> simp)
 
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
