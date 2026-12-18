@@ -2605,15 +2605,17 @@ theorem SymRegs.symIBin_eq_vec {s : SymRegs} {op : IOp} {r a b : Id}
     s.symIBin op r a b = upd s r (some (.vec zs')) := by
   simp [SymRegs.symIBin, ha, hb, SymVal.simplify, hz]
 
-/-- On the total integer operations the symbolic expression the componentwise
-bridge builds evaluates to the concrete formula modulo the width. -/
+/-- On every integer operation the symbolic expression the componentwise
+bridge builds evaluates to the concrete formula modulo the width (the
+div/mod and shift families under their success conditions). -/
 theorem eval_ofIBin_intBin {σ : Nat → Int} {op : IOp} {w : Nat} {sg : Bool}
     {x y z : Int} {e1 e2 : SymExpr}
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (h : intBin op w sg x y = some z)
     (hx : x = SymExpr.eval σ e1 % 2 ^ w) (hy : y = SymExpr.eval σ e2 % 2 ^ w) :
     SymExpr.eval σ (SymExpr.ofIBin w op e1 e2) % 2 ^ w = z % 2 ^ w := by
-  rcases hop with rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hop with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · simp only [intBin] at h
     injection h with hz
     subst hz
@@ -2630,14 +2632,41 @@ theorem eval_ofIBin_intBin {σ : Nat → Int} {op : IOp} {w : Nat} {sg : Bool}
     simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
     exact (emod_mul w _ _).symm
   · simp only [intBin] at h
-    injection h with hz
-    subst hz
-    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
-    congr 1
-    have hem : ∀ z : Int, (z % (2 : Int) ^ w % (2 : Int) ^ w) = (z % (2 : Int) ^ w) := by
-      intro z; exact Int.emod_emod_of_dvd z (dvd_refl _)
-    simp only [hem]
-    rfl
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
   · simp only [intBin] at h
     injection h with hz
     subst hz
@@ -2656,13 +2685,53 @@ theorem eval_ofIBin_intBin {σ : Nat → Int} {op : IOp} {w : Nat} {sg : Bool}
       intro z; exact Int.emod_emod_of_dvd z (dvd_refl _)
     simp only [hem]
     rfl
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    congr 1
+    have hem : ∀ z : Int, (z % (2 : Int) ^ w % (2 : Int) ^ w) = (z % (2 : Int) ^ w) := by
+      intro z; exact Int.emod_emod_of_dvd z (dvd_refl _)
+    simp only [hem]
+    rfl
+  · simp only [intBin] at h
+    split at h
+    · next hk =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp only [SymExpr.ofIBin, SymExpr.eval]
+      exact mul_pow_two_emod _ hk
+    · next hk => simp at h
+  · simp only [intBin] at h
+    split at h
+    · next hk =>
+      split at h
+      · next hsg =>
+        injection h with hz
+        subst hz
+        subst hx
+        subst hy
+        have hxnn : 0 ≤ SymExpr.eval σ e1 % 2 ^ w :=
+          Int.emod_nonneg _ (by positivity)
+        simp only [SymExpr.ofIBin, SymExpr.eval, hk]
+        simp [Int.tdiv_eq_ediv, hxnn]
+      · next hsg =>
+        injection h with hz
+        subst hz
+        subst hx
+        subst hy
+        simp [SymExpr.ofIBin, SymExpr.eval, hk]
+    · next hk => simp at h
 
 /-- The componentwise symbolic integer operation commutes with
 concretization: on component lists standing for each other, a successful
 concrete zip is the concretization of the symbolic one. -/
 theorem SymVal.zipOfIBin_concrete {σ : Nat → Int} {op : IOp} {w : Nat} {sg : Bool}
     {xs ys : List SymVal} {zs : List Val}
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (hcon : Val.zipIBin op w sg (xs.map (SymVal.concrete σ))
       (ys.map (SymVal.concrete σ)) = some zs) :
     ∃ zs', SymVal.zipOfIBin op xs ys = some zs' ∧ zs = zs'.map (SymVal.concrete σ) := by
@@ -2721,7 +2790,8 @@ theorem symIBin_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
     (hty : c.types ty = some (.vector comp n))
     (htc : c.types comp = some (.int w sg))
     (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (hexec : exec (.ibin op ty r a b) c = .next c') :
     Match σ (s.symIBin op r a b) sm c' := by
   have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
@@ -2992,7 +3062,8 @@ theorem step_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c
     (hty : c.types ty = some (.vector comp n))
     (htc : c.types comp = some (.int w sg))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (hexec : exec (.ibin op ty r a b) c = .next c') :
     MatchWith σ (st.step sm (.ibin op ty r a b)).1 (st.step sm (.ibin op ty r a b)).2 c' :=
   ⟨symIBin_vector_sound hM.1 hty htc ha hb hop hexec, hM.2⟩
@@ -3637,7 +3708,8 @@ theorem stepSimp_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem
     (hty : c.types ty = some (.vector comp n))
     (htc : c.types comp = some (.int w sg))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (hexec : exec (.ibin op ty r a b) c = .next c') :
     MatchWith σ (st.stepSimp sm (.ibin op ty r a b)).1 (st.stepSimp sm (.ibin op ty r a b)).2 c' :=
   simplify_matchWith_sound (step_ibin_vector_sound hM hty htc ha hb hop hexec)
@@ -4149,7 +4221,8 @@ theorem stepPre_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
     (hty : c.types ty = some (.vector comp n))
     (htc : c.types comp = some (.int w sg))
     (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (hexec : exec (.ibin op ty r a b) c = .next c') :
     MatchWith σ (st.stepPre sm (.ibin op ty r a b)).1 (st.stepPre sm (.ibin op ty r a b)).2 c' :=
   step_ibin_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hop hexec
@@ -4470,7 +4543,8 @@ theorem stepPaths_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMe
     (hty : c.types ty = some (.vector comp n))
     (htc : c.types comp = some (.int w sg))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
-    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .and ∨ op = .or ∨ op = .xor)
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
     (hexec : exec (.ibin op ty r a b) c = .next c') :
     ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r a b) → Holds σ st'.path →
       MatchWith σ st' sm' c' :=
