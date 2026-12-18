@@ -206,6 +206,71 @@ theorem not_mergesDominate_branch_skips_merge :
     (Module.AvReaches.step 1 5 5 (by simp) (by simp [Module.Next, Op.isJump])
       (Module.AvReaches.done 5 (by simp))))
 
+/-- A structured-loop example: `label; loopMerge(merge=6, continue=4);
+header(2); conditional exit-or-continue; continue block(4); back-edge to
+the header(2); merge(6); return`. The branch at position5 is the
+SPIR-V-shaped back-edge the forward-only discipline rejects. -/
+def loopEx : Module :=
+  #[.label 10, .loopMerge 6 4, .label 20, .branchConditional 7 6 4,
+    .label 30, .branch 2, .label 40, .return]
+
+/-- The loop example's branch and merge targets all resolve to labels. -/
+theorem targetsResolved_loop : Module.targetsResolved loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx]
+
+/-- The loop example's merge declaration points forward. -/
+theorem mergesForward_loop : Module.mergesForward loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx]
+
+/-- The loop example's merge declarations name label positions. -/
+theorem mergesResolved_loop : Module.mergesResolved loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx]
+
+/-- The loop example satisfies the loop-aware back-edge discipline: the
+conditional exits/continues forward, and the latch's branch to the header
+is a shaped back-edge (`loopMerge` at1, continue block at4, latch at5,
+merge at6). -/
+theorem branchesLoopShaped_loop : Module.branchesLoopShaped loopEx := by
+  intro p
+  fin_cases p <;> simp [loopEx, Module.loopBackEdgeAt]
+
+/-- The loop example's branches stay inside the loop block (the back-edge
+targets the header, which is inside the block). -/
+theorem blocksNest_loop : Module.blocksNest loopEx := by
+  intro p
+  fin_cases p <;> try simp [loopEx] <;>
+    try (intro q hql hqh; interval_cases q <;> simp [loopEx])
+
+/-- In the loop example the loop merge instruction dominates every position
+from itself through its merge target: every path from the entry falls
+through onto the merge instruction, so no path avoids it. -/
+theorem mergesDominate_loop : Module.mergesDominate loopEx := by
+  intro p
+  fin_cases p <;> try simp [loopEx] <;>
+    try (intro q hql hqh; interval_cases q <;>
+      (intro h; cases h with
+        | step a b c ha hn ht =>
+          simp [loopEx, Module.Next, Op.isJump] at hn
+          subst hn
+          exact Module.AvReaches_start_avoid ht))
+
+/-- The loop example satisfies the whole loop-aware structured-control-flow
+discipline. -/
+theorem cfDisciplineLoops_loop : Module.cfDisciplineLoops loopEx :=
+  ⟨⟨targetsResolved_loop, mergesResolved_loop⟩, mergesForward_loop,
+    branchesLoopShaped_loop, blocksNest_loop, mergesDominate_loop⟩
+
+/-- A backward branch with no enclosing loop declaration is not a shaped
+back-edge, so the loop-aware discipline still rejects it. -/
+theorem not_branchesLoopShaped_free_back :
+    ¬ Module.branchesLoopShaped #[.label 0, .label 1, .branch 0] := by
+  intro h
+  have h1 := h ⟨2, by simp⟩
+  simp [Module.loopBackEdgeAt] at h1
+
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
 and the arithmetic uses PTX `ibin` operations (the product is the low half). -/
@@ -277,6 +342,7 @@ theorem SymExpr.simplify_supported {tw : Nat} : ∀ e : SymExpr,
   | .fdiv _ _ _, h => by simp [SymExpr.Supported] at h
   | .fsub _ _ _, h => by simp [SymExpr.Supported] at h
   | .fmul _ _ _, h => by simp [SymExpr.Supported] at h
+  | .fext _ _ _, h => by simp [SymExpr.Supported] at h
   | .shl _ _, h => by simp [SymExpr.Supported] at h
   | .emod _ _, h => by simp [SymExpr.Supported] at h
   | .idiv _ _ _ _, h => by simp [SymExpr.Supported] at h
@@ -338,6 +404,7 @@ theorem SymExpr.toTerm_eval {σ : Nat → Int} {env : Var → Option Int}
   | .fdiv w a b, h => by simp [SymExpr.Supported] at h
   | .fsub w a b, h => by simp [SymExpr.Supported] at h
   | .fmul w a b, h => by simp [SymExpr.Supported] at h
+  | .fext w inst a, h => by simp [SymExpr.Supported] at h
   | .emod a w, h => by simp [SymExpr.Supported] at h
   | .band w a b, h => by
     simp only [SymExpr.Supported, Bool.and_eq_true, beq_iff_eq] at h
@@ -2107,6 +2174,61 @@ theorem stepPaths_fdiv_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root
   rcases hmem with ⟨rfl, rfl⟩
   exact step_fdiv_matchTermsMap_frame h
 
+/-- `OpExtInst` preserves term correspondence on non-destination registers:
+the destination becomes a float, which carries no PTX term, so only the
+frame claim is made. -/
+theorem step_fext_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {ty r set arg : Id} {inst : Nat}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.extInst ty r set inst arg)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.extInst ty r set inst arg)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFExt]
+    cases ha : (st.regs arg).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases va with
+      | int w e => simp [upd_ne _ _ _ hne]
+      | float w e => simp [upd_ne _ _ _ hne]
+      | ptr sc a0 => simp
+      | vec xs => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Map variant of `step_fext_matchTerms_frame`. -/
+theorem step_fext_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r set arg : Id} {inst : Nat}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.extInst ty r set inst arg)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.extInst ty r set inst arg)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFExt]
+    cases ha : (st.regs arg).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases va with
+      | int w e => simp [upd_ne _ _ _ hne]
+      | float w e => simp [upd_ne _ _ _ hne]
+      | ptr sc a0 => simp
+      | vec xs => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Path-carrying frame bridge for `OpExtInst`. -/
+theorem stepPaths_fext_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r set arg : Id} {inst : Nat}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.extInst ty r set inst arg) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_fext_matchTermsMap_frame h
+
+
 /-- Path-carrying frame bridge for uconvert (non-destination registers preserved). -/
 theorem stepPaths_uconvert_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
     {sm : SMem} {ty r a : Id}
@@ -2302,6 +2424,7 @@ theorem SymExpr.toTerm_simplifyFold (t : ITy) : ∀ e : SymExpr,
   | .fdiv w a b => rfl
   | .fsub w a b => rfl
   | .fmul w a b => rfl
+  | .fext w inst a => rfl
   | .shl a b => by
     simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
     rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]

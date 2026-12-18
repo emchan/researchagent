@@ -210,4 +210,19 @@ theorem exec_fbin_vector_count {c : Config} {op : FOp} {ty r a b comp : Id}
       .wrong "a float operation's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- An extended instruction other than GLSL.std.450 `Exp` (27) or `Tanh` (21)
+reports `wrong`. -/
+theorem exec_extInst_unsupported {c : Config} {ty r set arg : Id} {inst : Nat}
+    (h : inst ≠ 27) (h2 : inst ≠ 21) :
+    exec (.extInst ty r set inst arg) c =
+      .wrong "OpExtInst: only GLSL.std.450 Exp (27) and Tanh (21) are modelled" := by
+  simp [exec, h, h2]
+
+/-- An extended instruction whose result type is not a float reports `wrong`. -/
+theorem exec_extInst_no_type {c : Config} {ty r set arg : Id}
+    (h : c.types ty = none) :
+    exec (.extInst ty r set 27 arg) c =
+      .wrong "OpExtInst: the result type is not a float or the operand is not a float" := by
+  simp [exec, h]
+
 end PtxSem.Spirv
