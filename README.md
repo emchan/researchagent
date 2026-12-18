@@ -44,6 +44,14 @@ mapping itself lives in the Cross-project map below.
 | **[isagent](https://emchan.github.io/researchagent/isagent/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) |
 | **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
 
+## Tracked follows
+
+- **Nidhi Chappell** (CVP Azure AI Infrastructure → Global President AI
+  Infrastructure, Nscale; ex-Intel AI product strategy): feed log
+  [follows/nidhi-chappell.md](follows/nidhi-chappell.md), rescanned monthly by
+  an automation job; her cluster-scale/interconnect posts are primary-source
+  material for `hwaccel`, `academy` Ch.8, `disruptive`, `isagent`.
+
 ## Cross-project map
 
 **Generated repository index:** [index.html](index.html) links to every subproject with its scope,
