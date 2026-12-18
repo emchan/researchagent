@@ -9,6 +9,13 @@ convention, and links to each project's own static-analysis/<PROJECT>/index.html
 Usage: python3 helpers/make_static_html.py
 """
 import csv, json, os, glob, html, re
+def open_text(path, newline=""):
+    """Transparently open plain or gz-compressed text evidence files."""
+    import gzip, io
+    if os.path.exists(path):
+        return open(path, newline=newline, errors="replace")
+    return io.TextIOWrapper(gzip.open(path + ".gz", "rb"), encoding="utf-8",
+                            errors="replace", newline=newline)
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,7 +124,7 @@ def main():
         fcsv = os.path.join(d, "findings.csv")
         nrows = 0
         if os.path.exists(fcsv):
-            with open(fcsv, newline="", errors="replace") as f:
+            with open_text(fcsv) as f:
                 nrows = max(0, sum(1 for _ in f) - 1)
         sev = s.get("finding_counts_by_severity", {}) or {}
         high, med, info = sev.get("high", 0), sev.get("medium", 0), sev.get("info", 0)
