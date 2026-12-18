@@ -1,5 +1,7 @@
 # Academy — the foundation of researchagent
 
+> **Stack level — all levels (the foundation):** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. The Academy is the foundation: its Ch. 0, "Anatomy of an agent viewed from each level", is the map for every other subproject, and each Academy chapter zooms into one level of that anatomy.
+
 > **Read this first.** The Academy is the crosscutting foundation subproject of
 > `researchagent`: a high-school / college-freshman-level, Feynman-style tour of the
 > subjects every other subproject builds on — computers and CPUs, GPUs and parallelism,

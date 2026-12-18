@@ -1,8 +1,10 @@
 # researchagent
 
-Experiments in autonomous deep research: a set of projects that test how well AI agents
-can investigate complex technical topics and turn their findings into self-contained,
-interactive reports.
+**researchagent — using agents to research how agents work, from agent to LLM to SW to HW
+to silicon, and making cross-layer insights along the way.** A set of linked projects that
+test how well AI agents can investigate complex technical topics and turn their findings
+into self-contained, interactive reports — where the subject of the research is the stack
+that does the researching.
 
 **Live site:** [emchan.github.io/researchagent](https://emchan.github.io/researchagent/) — the
 published Pages site for all reports below.
@@ -13,6 +15,16 @@ The research question is whether an AI agent can gather sources, read code and p
 synthesize findings, and present them in a polished, navigable report — reliably and at
 depth. Each subproject below is one controlled test of that question on a different layer
 of the stack.
+
+The stack being introspected, top to bottom: **agent** (loops, tools, memory, evaluation —
+`agentic-ecosystem`, `applications`, `disruptive`), **LLM** (architectures, training,
+inference — `llm`), **SW** (kernels, serving stacks, formal verification — `hwaccel`,
+`tensorverify`), **HW** (accelerators, memory hierarchies, interconnect — `aihw`,
+`isagent`), and **silicon** (transistors, systolic arrays, packaging — `aihw`, `isagent`,
+with `academy` as the foundation chapters). [Academy](academy/README.md) is the shared
+foundation: its Ch. 0, "Anatomy of an agent viewed from each level," is the map; every
+other subproject is one level of that anatomy studied in depth, and cross-layer insights
+are recorded as they emerge.
 
 ## Projects
 
@@ -199,3 +211,28 @@ Run this task before pushing to `main`:
 > [!WARNING]
 > All generated pages are AI-generated and may contain mistakes. Verify important claims
 > against the cited sources before relying on them.
+
+<!-- TOKEN_LEDGER_START -->
+## Token usage & cost (estimates)
+
+Total token usage across the researchagent waves (kept current by
+`python3 update_token_ledger.py`; details in [token_ledger.json](token_ledger.json)):
+
+| Category | Tokens |
+| --- | ---: |
+| Input (context sent to the model) | 629,593,532 |
+| Output / writing | 5,234,548 |
+| Thinking / reasoning | 5,186,948 |
+| Error-correction work (proxy: failed/interrupted sessions) | 137,241,924 in / 612,972 out / 954,363 think |
+| Cache reads (prompt cache) | 925,803,377 |
+
+Most of the work ran on **local Qwen4 via LM Studio**, so the real cost was
+**electricity only** (~48 h of busy time ≈ ~12 kWh ≈ ~$1.80).
+Had the same token volume been bought at popular API list prices it would have
+cost roughly $2,245 (Claude
+Sonnet-class) to $2,784 (GPT-4o-class),
+~$271 at Gemini Flash-class
+prices. Container goal-mode runs are not recorded in the host OpenCode database,
+so they are included as a documented estimate (16 waves ×
+3 attempts × 2,500,000 input tokens/attempt).
+<!-- TOKEN_LEDGER_END -->

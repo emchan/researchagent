@@ -1,5 +1,7 @@
 # disruptive
 
+> **Stack level — cross-layer (horizon scanning):** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. This subproject studies the **cross-layer (horizon scanning)** layer: horizon scanning across every level of the stack, grouped by timeframe Level map: [Academy Ch. 0 — Anatomy of an agent viewed from each level](../academy/README.md).
+
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 4–7 (AI/ML, LLMs, kernels/systems, quantum) are the skim-first basics behind every horizon claim.
 
 

@@ -1,5 +1,7 @@
 # aihw
 
+> **Stack level — HW:** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. This subproject studies the **HW** layer: accelerators, memory hierarchies, interconnect, and packaging Level map: [Academy Ch. 0 — Anatomy of an agent viewed from each level](../academy/README.md).
+
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 1 (CPUs), Ch. 2 (GPUs), Ch. 3 (numbers) and Ch. 6 (kernels/systems) come first.
 
 

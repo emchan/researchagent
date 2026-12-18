@@ -1,5 +1,7 @@
 ## Agentic ecosystem deep dive
 
+> **Stack level — agent:** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. This subproject studies the **agent** layer: agent loops, racks, and ecosystems — the layer where agents orchestrate other agents Level map: [Academy Ch. 0 — Anatomy of an agent viewed from each level](../academy/README.md).
+
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 5 (LLMs) and Ch. 6 (kernels/systems) provide the vocabulary for agents and serving.
 
 **Purpose**: Generate a single, self-contained, interactive HTML research article that faithfully reproduces the themes, evidence posture, and artifact coverage of the agentic-rack research article, while preserving its **Part I–VI organization**.

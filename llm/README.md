@@ -1,5 +1,7 @@
 # Understanding Popular LLM Architectures and Trends
 
+> **Stack level — LLM:** researchagent uses agents to research how agents work, from agent to LLM to SW to HW to silicon, making cross-layer insights along the way. This subproject studies the **LLM** layer: model architectures, training, and inference Level map: [Academy Ch. 0 — Anatomy of an agent viewed from each level](../academy/README.md).
+
 > **Academy foundation:** New to the basics? Start with the [`academy`](../academy/README.md) subproject — Ch. 4 (AI/ML) and Ch. 5 (LLMs: tokens, attention, training stages, inference) are the prerequisites.
 
 

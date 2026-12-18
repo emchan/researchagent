@@ -274,7 +274,52 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
     """
 
 
-def render(projects_html: str, exec_html: str, model: str, generated_date: str) -> str:
+def ledger_section() -> str:
+    """Render the token-usage/cost block on the root index from
+    token_ledger.json (written by update_token_ledger.py)."""
+    import json
+    path = ROOT / "token_ledger.json"
+    if not path.exists():
+        return ""
+    try:
+        led = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    t = led.get("totals", {})
+    cost = led.get("cost", {})
+    api = cost.get("hypothetical_api_prices_usd", {})
+    api_items = "".join(f"<li>{html.escape(k)}: ${v:,.0f}</li>" for k, v in api.items())
+
+    def fmt(n):
+        return f"{n:,.0f}"
+
+    rows = [
+        ("Input (context sent to the model)", fmt(t.get("input", 0))),
+        ("Output / writing", fmt(t.get("output_writing", 0))),
+        ("Thinking / reasoning", fmt(t.get("thinking", 0))),
+        ("Error-correction work (proxy: failed/interrupted sessions)",
+         f"{fmt(t.get('error_correction_proxy_input', 0))} in / "
+         f"{fmt(t.get('error_correction_proxy_output', 0))} out / "
+         f"{fmt(t.get('error_correction_proxy_thinking', 0))} think"),
+        ("Cache reads (prompt cache)", fmt(t.get("cache_read", 0))),
+    ]
+    body_rows = "".join(f"<tr><td>{html.escape(a)}</td><td>{b}</td></tr>" for a, b in rows)
+    return (
+        '<section class="exec-summary" id="token-ledger" aria-labelledby="token-ledger-heading">'
+        + heading(2, "token-ledger-heading", "Token usage & cost (estimates)")
+        + "<p class=\"muted\">Kept current by <code>update_token_ledger.py</code>; "
+          "full ledger in <a href=\"token_ledger.json\">token_ledger.json</a> "
+          "and the README. Most work ran on local Qwen4 via LM Studio, so the real "
+          "cost was electricity only.</p>"
+        + f"<table><thead><tr><th>Category</th><th>Tokens</th></tr></thead><tbody>{body_rows}</tbody></table>"
+        + f"<p><strong>Actual cost:</strong> {html.escape(cost.get('actual', 'n/a'))}</p>"
+        + f"<p><strong>Hypothetical API-list-price cost of the same volume:</strong></p><ul>{api_items}</ul>"
+        + "</section>"
+    )
+
+
+def render(projects_html: str, exec_html: str, model: str, generated_date: str,
+           ledger_html: str = "") -> str:
     search_results_heading = heading(2, "search-results-heading", "Search results")
     page_heading = heading(1, "researchagent", "researchagent")
     shared_link = render_link("Shared report scaffolding", "REPORTING.md")
@@ -387,14 +432,16 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str) 
   <a class="skip-link" href="#main">Skip to content</a>
   <header>
     {page_heading}
-    <p>Experiments in autonomous deep research across linked subprojects. Shared report
-       scaffolding: {shared_link}. Repository instructions: {readme_link}.</p>
+    <p><strong>researchagent — using agents to research how agents work, from agent to
+       LLM to SW to HW to silicon, and making cross-layer insights along the way.</strong>
+       Shared report scaffolding: {shared_link}. Repository instructions: {readme_link}.</p>
     <p class="meta"><strong>Model:</strong> {html.escape(model)} ·
        <strong>Generation date:</strong> {html.escape(generated_date)}</p>
   </header>
 
   <main id="main">
     {exec_html}
+    {ledger_html}
     <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
       {heading(2, "project-search-panel-heading", "Find a project or outline item")}
       <p class="search-help">Live search filters projects and outline entries. Results link to
@@ -602,7 +649,8 @@ def main() -> None:
 
     generated_date = os.environ.get("REPORT_DATE") or date.today().isoformat()
     model = os.environ.get("REPORT_MODEL") or os.environ.get("MODELNAME") or "model not recorded"
-    output = render("\n".join(rendered_projects), exec_html, model, generated_date)
+    output = render("\n".join(rendered_projects), exec_html, model, generated_date,
+                    ledger_html=ledger_section())
     # Reader theme switcher (Light/Dark/Auto, shared ra-theme key). Layout toggle
     # omitted: the root index is a single scrolling page with no tab/sidebar
     # structure to switch (disposition recorded in PROGRESS.md). Light values are
