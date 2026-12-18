@@ -169,4 +169,16 @@ theorem exec_logicalNot_vector_count {c : Config} {ty r x comp : Id}
       .wrong "OpLogicalNot: the operand does not have the result type's component count" := by
   simp [exec, hty, htc, hx, hlen]
 
+/-- A componentwise integer comparison whose operand does not have the
+result vector's component count reports `wrong`. -/
+theorem exec_icmp_vector_count {c : Config} {cmp : ICmp} {ty r a b comp : Id}
+    {n : Nat} {xs ys : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : c.vals a = some (.vec xs)) (hb : c.vals b = some (.vec ys))
+    (hlen : xs.length ≠ n) :
+    exec (.icmp cmp ty r a b) c =
+      .wrong "an integer comparison's operands do not have the result type's component count" := by
+  simp [exec, hty, htc, ha, hb, hlen]
+
 end PtxSem.Spirv

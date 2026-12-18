@@ -237,6 +237,19 @@ def intCmp (c : ICmp) (w : Nat) (x y : Int) : Bool :=
   | .ugt => decide (x > y)
   | .uge => decide (x ≥ y)
 
+/-- The componentwise integer comparison on two component lists:
+`none` where the shapes disagree or a component is not an integer of
+the other's width; each boolean result component carries the pair's
+width, as in the scalar comparison. -/
+def Val.zipIcmp (cmp : ICmp) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .int x w :: xs, .int y w' :: ys =>
+    if w = w' then
+      (zipIcmp cmp xs ys).map fun zs =>
+        .int ((if intCmp cmp w x y then 1 else 0) % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
+
 /-- The PTX float type of a SPIR-V float width, so the SPIR-V semantics can
 reuse the shared numeric core. -/
 def ftyOfWidth : Nat → Option PtxSem.Semantics.FTy
@@ -452,6 +465,15 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w'' then
         .next (c.setVal r (.int ((if intCmp cmp w' x y then 1 else 0) % 2 ^ w') w'))
       else .wrong "an integer comparison's operands are not of the same width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipIcmp cmp xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "an integer comparison is undefined on a component or a component's width mismatches"
+        else .wrong "an integer comparison's operands do not have the result type's component count"
+      | _ => .wrong "an integer comparison's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "an integer comparison's operands are not integers"
     | _, _, _ => .wrong "an integer comparison's result type is not a bool"
   | .bitcast ty r a =>

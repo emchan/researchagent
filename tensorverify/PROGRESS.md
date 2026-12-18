@@ -1769,3 +1769,33 @@ unused-simp warnings are pre-existing scalar sites shifted by the
 insertions); `#print axioms` — 8 new entries, all
 `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`. Mirror
 synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector integer comparisons (TensorLean e4bbfe9)
+
+- **Syntax/exec**: `Val.zipIcmp` — componentwise comparison pairing
+  equal-width integer components; each boolean result component
+  carries the pair's width, as in the scalar comparison (placed
+  after `intCmp`, which it uses). The `.icmp` exec case gains a
+  vector arm (component type `.bool`, component-count guard
+  `exec_icmp_vector_count`).
+- **Symbolic**: `SymVal.zipIcmpS` + the `symIcmp` vec case;
+  `symIcmp_eq_vec` is the register-update equation.
+- **Lemmas**: `eval_icmp` (the comparison formula correspondence —
+  both sides identical after unfolding `eval`) and
+  `SymVal.zipIcmpS_concrete` (commutation; the width-equality guard
+  splits like the logical family's).
+- **Soundness**: `symIcmp_vector_sound` + all four wrappers; gotcha
+  recorded — a docstring left directly above the new definition
+  creates a double-docstring parse error (`unexpected token '/--'`);
+  move the original docstring down to its own declaration.
+- `SPIRV_PORT.md`: vector comparisons recorded as modeled;
+  remaining vector variant = float arithmetic.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions (the reported deprecated
+`if_pos`/`if_neg` and unused-variable warnings are pre-existing
+scalar sites shifted by the insertions); `#print axioms` — 8 new
+entries, all `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`
+(65-entry clean census). Mirror synced (byte-identical).

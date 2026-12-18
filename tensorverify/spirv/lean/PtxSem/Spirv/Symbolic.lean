@@ -2355,11 +2355,25 @@ each supported instruction's step is sound against the concrete `exec`
 (`step_ibin_sound`, `step_load_sound`, `step_store_sound`, `step_fadd_sound`),
 reusing the instruction soundness lemmas above. -/
 
+/-- The componentwise symbolic integer comparison (each boolean result
+component carries the pair's width, as in the scalar comparison). -/
+def SymVal.zipIcmpS (cmp : ICmp) : List SymVal → List SymVal → Option (List SymVal)
+  | [], [] => some []
+  | .int w1 e1 :: xs, .int w2 e2 :: ys =>
+    if w1 = w2 then
+      (zipIcmpS cmp xs ys).map fun zs => .int w1 (SymExpr.icmp w1 cmp e1 e2) :: zs
+    else none
+  | _, _ => none
+
 /-- Symbolic `OpIEqual` and friends: the operands are simplified and the
 comparison yields the integer 0/1 at the first operand's width. -/
 def SymRegs.symIcmp (s : SymRegs) (cmp : ICmp) (r a b : Id) : SymRegs :=
   match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
   | some (.int wa ea), some (.int _ eb) => upd s r (some (.int wa (SymExpr.icmp wa cmp ea eb)))
+  | some (.vec xs), some (.vec ys) =>
+    match SymVal.zipIcmpS cmp xs ys with
+    | some vs => upd s r (some (.vec vs))
+    | none => s
   | _, _ => s
 
 theorem SymRegs.symIcmp_eq {s : SymRegs} {cmp : ICmp} {r a b : Id} {wa wb : Nat}
@@ -2368,6 +2382,13 @@ theorem SymRegs.symIcmp_eq {s : SymRegs} {cmp : ICmp} {r a b : Id} {wa wb : Nat}
     s.symIcmp cmp r a b =
       upd s r (some (.int wa (SymExpr.icmp wa cmp ea.simplify eb.simplify))) := by
   simp [SymRegs.symIcmp, ha, hb, SymVal.simplify]
+
+theorem SymRegs.symIcmp_eq_vec {s : SymRegs} {cmp : ICmp} {r a b : Id}
+    {xs ys vs : List SymVal}
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hz : SymVal.zipIcmpS cmp xs ys = some vs) :
+    s.symIcmp cmp r a b = upd s r (some (.vec vs)) := by
+  simp [SymRegs.symIcmp, ha, hb, SymVal.simplify, hz]
 
 /-- The register effect of one instruction (unchanged for unsupported ones). -/
 def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
@@ -2884,6 +2905,60 @@ theorem SymVal.mapNotS_concrete {σ : Nat → Int} {xs : List SymVal} {zs : List
     | float w1 e1 => simp [Val.mapNot, SymVal.concrete] at hcon
     | vec vs => simp [Val.mapNot, SymVal.concrete] at hcon
 
+/-- The symbolic comparison formula evaluates to the concrete one
+modulo the width. -/
+theorem eval_icmp (σ : Nat → Int) (cmp : ICmp) (w : Nat) (e1 e2 : SymExpr) :
+    SymExpr.eval σ (SymExpr.icmp w cmp e1 e2) % 2 ^ w =
+      ((if intCmp cmp w (SymExpr.eval σ e1 % 2 ^ w) (SymExpr.eval σ e2 % 2 ^ w)
+        then 1 else 0) : Int) % 2 ^ w := by
+  simp [SymExpr.eval]
+
+/-- The componentwise symbolic integer comparison commutes with
+concretization. -/
+theorem SymVal.zipIcmpS_concrete {σ : Nat → Int} {cmp : ICmp}
+    {xs ys : List SymVal} {zs : List Val}
+    (hcon : Val.zipIcmp cmp (xs.map (SymVal.concrete σ))
+      (ys.map (SymVal.concrete σ)) = some zs) :
+    ∃ zs', SymVal.zipIcmpS cmp xs ys = some zs' ∧ zs = zs'.map (SymVal.concrete σ) := by
+  induction xs generalizing ys zs with
+  | nil =>
+    cases ys with
+    | nil =>
+      simp [Val.zipIcmp] at hcon
+      subst hcon
+      exact ⟨[], rfl, rfl⟩
+    | cons y ys' => simp [Val.zipIcmp] at hcon
+  | cons x xs ih =>
+    cases x with
+    | int w1 e1 =>
+      cases ys with
+      | nil => simp [Val.zipIcmp, SymVal.concrete] at hcon
+      | cons y ys' =>
+        cases y with
+        | int w2 e2 =>
+          simp only [Val.zipIcmp, SymVal.concrete, List.map_cons] at hcon
+          split at hcon
+          · next hw =>
+            simp only [hw] at hcon
+            cases hz : Val.zipIcmp cmp (xs.map (SymVal.concrete σ))
+                (ys'.map (SymVal.concrete σ)) with
+            | none => simp [hz] at hcon
+            | some zst =>
+              simp only [hz, Option.map_some, Option.some.injEq] at hcon
+              subst hcon
+              obtain ⟨zs', hzip, heq⟩ := @ih ys' zst hz
+              refine ⟨.int w1 (SymExpr.icmp w1 cmp e1 e2) :: zs', ?_, ?_⟩
+              · simp [SymVal.zipIcmpS, hw, hzip]
+              · simp only [List.map_cons, SymVal.concrete, hw, heq]
+                rw [(eval_icmp σ cmp w2 e1 e2).symm]
+          · next hw => simp at hcon
+        | ptr sc a2 => simp [Val.zipIcmp, SymVal.concrete] at hcon
+        | float w2 e2 => simp [Val.zipIcmp, SymVal.concrete] at hcon
+        | vec vs => simp [Val.zipIcmp, SymVal.concrete] at hcon
+    | ptr sc a1 => simp [Val.zipIcmp, SymVal.concrete] at hcon
+    | float w1 e1 => simp [Val.zipIcmp, SymVal.concrete] at hcon
+    | vec vs => simp [Val.zipIcmp, SymVal.concrete] at hcon
+
 /-- **Step soundness for the componentwise integer operation on
 vectors.** The component type supplies the width; `MatchVec` realizes
 the components positionally, and the elementwise zip commutes with
@@ -3077,6 +3152,60 @@ theorem symLogicalNot_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} 
       cases hexec
       obtain ⟨zs', hmap, heq⟩ := SymVal.mapNotS_concrete hz
       rw [SymRegs.symLogicalNot_eq_vec hx hmap]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for the componentwise integer comparison on
+vectors**: the component type is a bool, the width comes from each
+component pair, and `MatchVec` realizes the components positionally. -/
+theorem symIcmp_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {cmp : ICmp} {xs ys : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    Match σ (s.symIcmp cmp r a b) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
+  have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
+  simp only [exec, hty, htc, hca, hcb] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.zipIcmp cmp (xs.map (SymVal.concrete σ))
+        (ys.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hzip, heq⟩ := SymVal.zipIcmpS_concrete hz
+      rw [SymRegs.symIcmp_eq_vec ha hb hzip]
       refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         by_cases hjr : j = r
@@ -4956,6 +5085,55 @@ theorem stepPaths_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_logicalNot_vector_sound hM hty htc hx hexec)
+
+/-- Step soundness for the componentwise integer comparison on
+vectors through `SymState`. -/
+theorem step_icmp_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {cmp : ICmp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.icmp cmp ty r a b)).1 (st.step sm (.icmp cmp ty r a b)).2 c' :=
+  ⟨symIcmp_vector_sound hM.1 hty htc ha hb hexec, hM.2⟩
+
+/-- The simplified componentwise integer comparison vector step is sound. -/
+theorem stepSimp_icmp_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {cmp : ICmp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.icmp cmp ty r a b)).1
+      (st.stepSimp sm (.icmp cmp ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_icmp_vector_sound hM hty htc ha hb hexec)
+
+/-- The pre-simplified componentwise integer comparison vector step is sound. -/
+theorem stepPre_icmp_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {cmp : ICmp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.icmp cmp ty r a b)).1
+      (st.stepPre sm (.icmp cmp ty r a b)).2 c' :=
+  step_icmp_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hexec
+
+/-- Path-sensitive componentwise integer comparison vector step soundness. -/
+theorem stepPaths_icmp_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n : Nat} {cmp : ICmp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hexec : exec (.icmp cmp ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.icmp cmp ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_icmp_vector_sound hM hty htc ha hb hexec)
 
 
 theorem stepPaths_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
