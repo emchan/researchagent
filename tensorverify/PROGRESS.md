@@ -1699,3 +1699,39 @@ new linter warnings in the touched regions; `#print axioms` on the new
 theorems — `Module.AvReaches_start_avoid` uses `propext` only, the
 two instances `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`
 (37-entry census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector logical and/or (TensorLean 49290d7)
+
+Width-free component handling for the boolean-representation families:
+
+- **Syntax/exec**: `Val.zipLogical` — the componentwise logical
+  operation pairing equal-width integer components (`.bool` carries
+  no width, so unlike the integer families' type-supplied width the
+  width comes from each pair; the per-pair `intBin` at that width
+  matches `ofIBin`/`.band`'s eval). The `.logicalAnd`/`.logicalOr`
+  exec cases gain vector arms: the component type must be `.bool`,
+  the component counts must match (`exec_logicalAnd/Or_vector_count`
+  guard theorems).
+- **Commutation**: `SymVal.zipLogical_concrete` — parallel to
+  `zipOfIBin_concrete` but with the single width-equality guard;
+  the head case reuses `eval_ofIBin_intBin` (and/or branches).
+- **Soundness**: `symLogicalAnd_vector_sound` /
+  `symLogicalOr_vector_sound` + all four wrapper families each —
+  the symbolic side needs no new code: logical operations dispatch
+  through `symIBin IOp.and`/`IOp.or`, which already carries the
+  vector case and `symIBin_eq_vec`.
+- **Gotcha**: the exec vector arm was initially appended after the
+  catch-all (`| _, _, _`) — Lean's "redundant alternative" error
+  caught it; arms must precede the catch-all.
+- `SPIRV_PORT.md`: vector logical and/or recorded as modeled;
+  remaining vector variants = logical-not (needs a symbolic
+  component map), float arithmetic, comparisons.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions (the two reported unused-
+simp warnings are pre-existing scalar sites shifted by the
+insertions); `#print axioms` — 13 new entries, all
+`propext`/`Classical.choice`/`Quot.sound`, no `sorryAx` (49-entry
+clean census). Mirror synced (byte-identical).
