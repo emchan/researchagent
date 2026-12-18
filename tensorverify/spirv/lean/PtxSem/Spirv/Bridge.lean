@@ -180,6 +180,16 @@ theorem mergesDominate_branchConditional :
         subst hn
         exact Module.AvReaches_start_avoid ht))
 
+/-- A non-entry position does not dominate the entry (the empty
+path at the entry avoids it), showing the predicate discriminates
+non-entry pairs. -/
+theorem not_dominates_late_entry :
+    ¬ Module.dominates
+      #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
+        .label 3, .label 4, .label 5] 5 0 := by
+  intro h
+  exact h (Module.AvReaches.done 0 (by simp))
+
 /-- A branch before the merge jumps straight to the merge target, so
 the merge instruction does not dominate its block (the path
 entry → branch → merge target avoids the merge instruction). -/

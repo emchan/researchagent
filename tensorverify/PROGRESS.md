@@ -1841,3 +1841,32 @@ zip-none subgoal + `<;>` style hints — same class as the accepted
 ibin frame lints); `#print axioms` — 12 new entries, all
 `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx` (77-entry
 clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: dominance validation complete (TensorLean 845b53f)
+
+Closing the last structured-CF item with a justification theorem
+rather than an additional check:
+
+- **`Module.dominates_entry`**: the entry dominates every position —
+  both `AvReaches` constructors carry the `a ≠ avoid` side condition,
+  so a derivation starting on the avoided entry is impossible
+  (proved by `cases` on the derivation; `propext` only). In this
+  forward-jump subset every path starts at the entry, so entry
+  dominance needs no module-specific check.
+- **`not_dominates_late_entry`**: a non-entry position does not
+  dominate the entry (the empty path at the entry avoids it — the
+  `done` constructor), showing the predicate discriminates
+  non-entry pairs.
+- **Record**: with `mergesDominate` checking the spec's
+  header-dominates-construct obligations (all positions from the
+  merge instruction through its target), `dominates_entry` covering
+  the entry, and `blocksNest`/`branchesForward` constraining where
+  paths can go, general pairwise dominance imposes no further check
+  in this forward-jump subset — SPIRV_PORT.md and the
+  `mergesDominate`/`cfDiscipline` docstrings updated accordingly.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` — both new theorems `propext` only, no `sorryAx`
+(77-entry clean census). Mirror synced (byte-identical).

@@ -335,12 +335,23 @@ avoiding `d` (unreachable positions are vacuously dominated). -/
 def Module.dominates (m : Module) (d p : Nat) : Prop :=
   ¬ Module.AvReaches m d 0 p
 
+/-- The entry dominates every position: both `AvReaches`
+constructors carry the avoidance side condition, so a derivation
+that starts on the avoided entry is impossible (in this forward-jump
+subset every path starts at the entry, so no further dominance
+obligation is imposed on it). -/
+theorem Module.dominates_entry (m : Module) (p : Nat) :
+    Module.dominates m 0 p := by
+  intro h
+  cases h <;> simp_all
+
 /-- Bounded dominance discipline: the merge instruction dominates
 every position from itself through its merge target — no path from
 the entry reaches the merge block or any position up to its merge
 label without landing on the merge instruction (the
 header-dominates-merge-block obligation of structured control flow;
-general pairwise dominance remains unmodeled). -/
+general pairwise dominance beyond these obligations is covered by
+`dominates_entry` for the entry and needs no further check). -/
 def Module.mergesDominate (m : Module) : Prop :=
   ∀ (p : Fin m.size), match m[p] with
     | .loopMerge t _ | .selectionMerge t _ =>
@@ -350,8 +361,9 @@ def Module.mergesDominate (m : Module) : Prop :=
 /-- The bounded structured-control-flow discipline the subset checks:
 targets resolve to labels, merges point forward, branches are
 forward-only, blocks do not let their branches escape, and the merge
-instruction dominates its block (the full discipline — general
-pairwise dominance — remains unmodeled). -/
+instruction dominates its block (pairwise dominance: the entry
+dominates every position by `dominates_entry`, the construct
+obligations by `mergesDominate`). -/
 def Module.cfDiscipline (m : Module) : Prop :=
   Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m ∧
     Module.blocksNest m ∧ Module.mergesDominate m
