@@ -147,8 +147,8 @@ sub,sup{font-size:.75em}
 
 footer{border-top:1px solid var(--border);margin-top:3rem;padding-top:1rem;color:var(--muted);font-size:.85rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-</style>
-<style>body{overflow-wrap:anywhere}</style></head>
+</style><style id="ra-occl-fix">@media (max-width:600px){#outlineToggle{top:auto;bottom:.5rem;left:auto;right:.5rem}}</style>
+<style>body{overflow-wrap:anywhere}</style><style id="ra-palette-align">html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}}@media (prefers-color-scheme: light){html[data-theme="auto"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}}</style></head>
 <body>
 <p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
 
@@ -840,8 +840,9 @@ function svgMini(kind,color){
   color=color||'#2563eb';
   const W=240,H=120,c=esc(color);
   const box=(x,y,w,h,fill,label)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill||'#fff'}" stroke="${c}" stroke-width="1.4"/>`+(label?`<text x="${x+w/2}" y="${y+h/2+3.5}" text-anchor="middle" font-size="9" fill="#1a1d21">${esc(label)}</text>`:'');
-  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="1.2" marker-end="url(#ah)"/>`;
-  const defs=`<defs><marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#64748b"/></marker></defs>`;
+  window.__ahn=(window.__ahn||0)+1; const __ahid='ah'+window.__ahn;
+  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="1.2" marker-end="url(#${__ahid})"/>`;
+  const defs=`<defs><marker id="${__ahid}" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#64748b"/></marker></defs>`;
   let body='';
   switch(kind){
     case 'decoder': case 'ngram': case 'nplm': case 'rnn': case 'lstm': case 'pretrain': case 'obj': case 'scale': case 'rlhf': case 'reason':
@@ -1325,5 +1326,67 @@ document.getElementById('aiWarnClose').addEventListener('click',()=>document.get
 function init(){renderArch();renderPopular();renderHfLikes();renderTimeline();renderParamChart();renderBenchToggles();renderBench();renderAncestry();renderEvolution();renderDirections();buildOutline();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 </script>
-</body>
+<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style><script>
+function deoverlapSvg(svg){
+  try{
+    var cs=Array.prototype.slice.call(svg.querySelectorAll('circle'));
+    var pos=cs.map(function(c){return {el:c,x:parseFloat(c.getAttribute('cx'))||0,y:parseFloat(c.getAttribute('cy'))||0,r:parseFloat(c.getAttribute('r'))||0};});
+    for(var pass=0;pass<24;pass++){
+      var moved=false;
+      for(var i=0;i<pos.length;i++)for(var j=i+1;j<pos.length;j++){
+        var a=pos[i],b=pos[j];
+        var dx=b.x-a.x,dy=b.y-a.y,min=a.r+b.r+1;
+        var d2=dx*dx+dy*dy;
+        if(d2<min*min){
+          var d=Math.sqrt(d2)||0.001;
+          var push=min-d;
+          var ux=dx/d,uy=dy/d;
+          if(d<0.01){ux=0;uy=1;}
+          b.x+=ux*push*0.5; b.y+=uy*push*0.5;
+          a.x-=ux*push*0.5; a.y-=uy*push*0.5;
+          moved=true;
+        }
+      }
+      if(!moved)break;
+    }
+    pos.forEach(function(p){p.el.setAttribute('cx',p.x.toFixed(1));p.el.setAttribute('cy',p.y.toFixed(1));});
+  }catch(e){}
+}
+window.addEventListener('load',function(){
+  try{
+    var seen={};
+    document.querySelectorAll('[id]').forEach(function(el){
+      var id=el.id; if(!id) return;
+      if(seen[id]){ var n=1; while(document.getElementById(id+'-dup'+n)) n++; el.id=id+'-dup'+n; }
+      else seen[id]=1;
+    });
+    document.querySelectorAll('svg').forEach(function(svg){ deoverlapSvg(svg); });
+    try{
+      var __dq={};
+      function __deq(svg){
+        if(!svg)return;
+        var key=svg.__dqkey||(svg.__dqkey='k'+(svg.__dqn=(svg.__dqn||0)+1));
+        if(__dq[key])return;
+        __dq[key]=1;
+        setTimeout(function(){__dq[key]=0;deoverlapSvg(svg);},60);
+      }
+      new MutationObserver(function(muts){
+        muts.forEach(function(m){
+          if(m.type==='attributes'&&m.target){
+            var sv0=m.target.ownerSVGElement||(m.target.closest?m.target.closest('svg'):null);
+            if(sv0)__deq(sv0);
+          }
+          m.addedNodes&&[...m.addedNodes].forEach(function(n){
+            if(n.nodeType===1){
+              if(n.tagName&&n.tagName.toLowerCase()==='svg')__deq(n);
+              if(n.querySelectorAll) n.querySelectorAll('svg').forEach(function(sv){__deq(sv);});
+            }
+          });
+        });
+      }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['cx','cy','r']});
+      window.addEventListener('resize',function(){document.querySelectorAll('svg').forEach(function(svg){deoverlapSvg(svg);});});
+    }catch(e){}
+  }catch(e){}
+});
+</script></body>
 </html>

@@ -3216,3 +3216,93 @@ Directive:
 - Added arXiv:2612.17438 (Munyikwa et al., "The Agentic Task Ecosystem: A Supply-Side Record of Agentic Automation", submitted 2026-09-24; 694,411 tools / 123,069 MCP listings; O*NET task mapping) to disruptive references via generator new_ref_rows; regenerated disruptive/index.html + dated copy; check-html PASS both (WARN-only, pre-existing dense-table wrap).
 - Added "Survey papers (per-topic tracking, required)" directive to disruptive/README.md: track surveys across all major topics (LLMs, agentic AI, AI systems, rack-scale, RL, + every tracked cluster), tag `(survey)`, count toward ≥10-source bar but never replace primary sources, convert survey taxonomy/open-problems into findings or record why not, honest gap records. Liquid check ok.
 - Uncommitted. No push.
+
+## 2026-12-17 20:33 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> # Directive: disruptive deepening wave — expand disruptive/ with new deep-dive topics
+> 
+> Goal mode. Progress/state in PROGRESS.md (append-only). Container agent never commits/merges/pushes.
+> 
+> ## TASK 1 — New deep-dive topics (queued)
+> 
+> For EACH topic below, add a new deep-dive section/chapter to the disruptive subproject
+> (disruptive/sources/*.md + regenerate via disruptive/helpers/make_disruptive_html.py), with
+> **at least 10 sourced references each** (primary vendor docs, arXiv, standards, official repos —
+> record exact URLs; verify links resolve; no fabricated citations). Each topic must include:
+> definition, how it works, current state of the art (2024-2026), key players/vendors,
+> quantified numbers where available, cross-links to related subprojects (academy/ foundation
+> first, hwaccel, isa-sage, tensorverify, applications, aihw, llm, agentic-ecosystem), and an
+> honest gap list where sourcing is thin.
+> 
+> Queued topics:
+> 1. Quantization (PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration)
+> 2. Reinforcement learning (RLHF/RLAIF/RL-for-reasoning, GRPO/PPO/DPO landscape, reward models)
+> 3. Kernel generation (Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness)
+> 4. World models / physical AI (video-predictive world models, embodied/robotics, sim2real)
+> 5. Explainability / interpretability (mech-interp, SAEs, probing, circuit analysis, tooling)
+> 6. AI safety sandbox escape (jailbreaks, prompt injection, container/agent escape, red-teaming)
+> 7. AI finding bugs / security (fuzzing with LLMs, vuln discovery, patch generation, CTF results)
+> 8. Security of AI-generated code (vuln rates, audits, SAST/SCA for AI code, supply chain)
+> 9. Formal verification of AI code (TLA+/Lean/CoQAL-style verification applied to AI systems, TensorLean-class work)
+> 
+> ## TASK 2 — Suggest new candidate topics (standing)
+> 
+> Append to disruptive/PROGRESS.md a dated list of NEW candidate deep-dive topics (5-10) observed
+> during the run (do not add them to content this run unless trivial), each with 2-3 sentence
+> justification and where primary sources would come from.
+> 
+> ## TASK 3 — Verify + close-out
+> 
+> - Re-run researchagent-check-html on every touched main/dated page (PASS, no FAIL) and
+>   researchagent-check-liquid on tracked md (exit 0).
+> - Playwright pass on touched pages at 375/1600 in light+dark: theme toggle persists, layout toggle
+>   works, no horizontal page overflow, nav reachable, back-links hit-testable.
+> - Adversarial doubleagent: census every new figure/table/chart per page, disposition each item;
+>   duplicate audit over every touched file (duplicated injected blocks, double-appended generator
+>   output, stray near-duplicate files); record census method in PROGRESS.md.
+> - Keep shared reader controls (ra-theme/ra-layout) consistent with root page palette family.
+> - Append timestamped entries to PROGRESS.md; finish with exactly "- Status: COMPLETE" or
+>   "- Status: BLOCKED" with what was tried. No push/merge/commit.
+
+
+## 2026-12-18 — directive pickup: disruptive deepening wave (container agent)
+
+- Picked up directive "disruptive deepening wave — expand disruptive/ with new deep-dive topics"
+  (root PROGRESS.md tail; status was pending). Tasks: (1) 9 new deep-dive topics into
+  disruptive/sources/*.md + regenerate via helpers/make_disruptive_html.py, >=10 sourced refs each,
+  links verified, no fabricated citations; (2) suggest new candidate topics (dated list in
+  disruptive/PROGRESS.md); (3) verify + close-out (check-html/check-liquid, Playwright 375/1600
+  light+dark, adversarial census/duplicate audit, ra-theme/ra-layout consistency).
+- Constraints honored: no commit/push/merge; append-only PROGRESS.md.
+- State survey: disruptive/ has index.html (347,067 B) + dated 2026-12-08 copy; helpers/ has
+  make_disruptive_html.py (1087 lines, template-based build), findings_prose.py, venue_trends.py,
+  report-template.html; sources/ dir does NOT exist yet -> creating it this run (isagent pattern:
+  sources/*.md -> generator injection). Git: branch draft, only PROGRESS.md modified so far.
+
+## 2026-12-18 — noted external repo (user directive): cleett/amda
+
+- Noted, not yet integrated: <https://github.com/cleett/amda> — "AMDA: a CUDA-compatible AMD GPU
+  computing stack, written in pure Rust. Zero ROCm." (repo page fetched 2026-12-18: 233 stars,
+  15 forks, Apache-2.0, 65 commits, topics amd/cuda/rocm/rust; std-only Rust workspace of 11
+  crates; drop-in shims libcuda/libcudart/libcublas/libnccl/libnvml; benchmark tables vs Stock
+  ROCm 10.2 on 8x MI300X / MI325X; bare-metal 8x MI300X credits acknowledged to Hot Aisle.)
+- Claims to verify against primary sources in a future wave: runs unmodified NVIDIA CUDA binaries on
+  AMD GPUs; benchmark results vs ROCm on MI300X; compiles CUDA/C++ to AMDGPU ELF64 object files.
+- Candidate integration points when picked up: hwaccel (AMD backend gaps / non-CUDA optimization
+  docs), isagent/sources/08-amd.md (AMD GPU cheat sheet), disruptive (horizon scanning).
+- No report/content changes made by this note (append-only audit entry).
+
+## 2026-12-18 — all-pages audit (host, Playwright 375/1600) + table-cell min-width floor
+
+- Audit scope: 11 mains (root, academy, hwaccel, hwaccel/static, isagent, disruptive, agentic-ecosystem, llm, aihw, applications, tensorverify).
+- Theme controls: Light/Dark/Auto present on every main (census grep + probe). Layout (sidebar/tabs) toggle intentionally absent per 2026-12-16 sidebar-only directive (REPORTING.md) — not a regression.
+- "Sidebar mode hides menus": NOT reproduced as a defect. At 375 the sidebar-native pages (disruptive/agentic/llm/aihw/applications/tensorverify) keep the outline off-canvas behind a visible "☰ Outline" button; probe clicked it on every page: drawer opens (x=-300→0) and closes again. Academy outline is inline at 375. Tab-native pages (hwaccel/isagent) show the horizontal tab bar at 375. At 1600 all outlines/navs on-screen.
+- Table-cell wrap census (tables containing >=1 cell wrapping >2.5 lines): 375px root 1/1, academy 5/10, hwaccel 3/55, static 1/1, isagent 56/57, disruptive 28/28, agentic 85/85, llm 2/2, aihw 8/20, applications 16/16, tensorverify 9/10; 1600px root 0, academy 3, hwaccel 3, static 1, isagent 27, disruptive 25, agentic 85, llm 2, aihw 8, applications 12, tensorverify 8.
+- Fix applied: shared reader-controls CSS gains `td,th{min-width:5.5em}` (reader_controls.py controls_css + baked into 212 HTML files). Removes sliver-column squeeze in wide matrices (probe had found columns as narrow as 38px producing 100-280px-tall cells). No page-level horizontal scroll introduced (hscroll=False on all pages/widths); check-html 11 mains: 0 FAIL, WARN-only (pre-existing dense-table wrap WARNs inside scroll wrappers, accepted policy).
+- Residual: prose cells in dense matrices still wrap at any width unless columns are forced wider (table width:max-content or font shrink) — intrinsic to content-dense tables; checker treats >2-line wraps inside scroll wrappers as WARN. Stronger per-table treatment only on explicit instruction.
+- Status: COMPLETE (all-pages audit done; no hidden-menu defect; wrap census recorded; sliver-squeeze fixed; gates green).
