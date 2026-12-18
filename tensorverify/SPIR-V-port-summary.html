@@ -15,7 +15,7 @@
     margin: 0; background: var(--paper); color: var(--ink);
     font: 17px/1.65 Georgia, "Times New Roman", serif;
   }
-  .wrap { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
   header { border-bottom: 3px solid var(--ink); padding-bottom: 1.25rem; margin-bottom: 2rem; }
   h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 .4rem; }
   .sub { color: #555; font-style: italic; margin: 0; }
@@ -24,6 +24,7 @@
     border-left: 6px solid var(--accent); padding-left: .6rem;
   }
   h3 { font-size: 1.12rem; margin: 1.6rem 0 .5rem; color: var(--accent2); }
+  h4 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
   p { margin: .7rem 0; }
   .card {
     background: var(--card); border: 1px solid var(--line);
@@ -34,7 +35,7 @@
   .warnbox { background: #faf3ea; border-left: 5px solid var(--warn); }
   .term { background: var(--soft); padding: .05rem .35rem; border-radius: 4px;
           font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95em; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92em; }
   th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
   th { background: var(--soft); }
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -49,6 +50,18 @@
   pre code { background: none; color: inherit; padding: 0; }
   .ok { color: var(--accent); font-weight: bold; }
   .no { color: var(--warn); font-weight: bold; }
+  .chain { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em;
+           background: var(--soft); padding: 1rem 1.25rem; border-radius: 8px;
+           white-space: pre; overflow-x: auto; line-height: 1.7; }
+  .v { display: inline-block; border-radius: 999px; padding: .05rem .6rem;
+       font-size: .78em; font-family: sans-serif; font-weight: bold; white-space: nowrap; }
+  .v-eq  { background: #d9efe2; color: #1d6b45; }
+  .v-part{ background: #f7ecd7; color: #8a5a2b; }
+  .v-only{ background: #dde7f1; color: #2b5f8a; }
+  .v-none{ background: #eceae4; color: #6b675e; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+         padding: .9rem 1.4rem; margin: 1.4rem 0; font-size: .95em; }
+  .toc ol { columns: 2; margin: .3rem 0; }
   footer { margin-top: 3.5rem; border-top: 1px solid var(--line);
            padding-top: 1rem; font-size: .85em; color: #666; }
   .badge { display: inline-block; background: var(--accent); color: #fff;
@@ -63,11 +76,27 @@
   <h1>The SPIR-V Port, Explained Like You're in First Year</h1>
   <p class="sub">What it is, why it exists, how it's checked — and what's still missing.
   A plain-language companion to <code>SPIRV_PORT.md</code> (TensorLean, branch
-  <code>spirv-port-attempt</code>).</p>
+  <code>spirv-port-attempt</code>). Includes an appendix summarizing every proof
+  family with its PTX and SPIR-V versions.</p>
 </header>
 
+<div class="toc">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#s1">What problem does this solve?</a></li>
+  <li><a href="#s2">How was it built? (methodology)</a></li>
+  <li><a href="#s3">Trust boundaries — what this does <em>not</em> prove</a></li>
+  <li><a href="#s4">How do we know the proofs are real?</a></li>
+  <li><a href="#s5">What's in it today? (results)</a></li>
+  <li><a href="#s6">What's still missing? (the honest list)</a></li>
+  <li><a href="#s7">Reproduce it yourself</a></li>
+  <li><a href="#appA">Appendix A — Proof summary: PTX vs SPIR-V</a></li>
+  <li><a href="#appB">Appendix B — Concept cheat-sheet</a></li>
+</ol>
+</div>
+
 <!-- ============================================================ -->
-<h2>1. What problem does this thing solve?</h2>
+<h2 id="s1">1. What problem does this thing solve?</h2>
 
 <p>Graphics-driver code (the kind that runs on your GPU when you run an AI model)
 comes in two languages:</p>
@@ -100,8 +129,34 @@ to kitchen A's audited book.
       agree.</li>
 </ol>
 
+<h3>1.1 What's already in the shop (the checkout)</h3>
+<p>The Lean library <code>lean/PtxSem</code> has <strong>40 files (~19.8k
+lines)</strong> before the port:26 instruction-semantics files (instruction
+syntax, values and memory, thread/CTA/grid steps, float semantics, TMA,
+mbarrier, tcgen05, wgmma) and14 symbolic files (symbolic terms, symbolic
+registers, simplification, and ~9k lines of soundness meta-theory). Around it
+sit a PTX source frontend, a proof-reconstruction / DRF development, a
+tensor-level specification language (<code>Spec/</code>) and CUDA/CuTe kernel
+specifications (<code>specs/</code>). The port <em>adds</em> a parallel stack
+under <code>lean/PtxSem/Spirv/</code> — it does not patch the PTX files.</p>
+
+<h3>1.2 What is reusable, what had to be rebuilt</h3>
+<table>
+  <tr><th>Layer</th><th>Verdict</th><th>Why</th></tr>
+  <tr><td>Tensor-level spec language (<code>Spec/</code>)</td><td><span class="v v-eq">ISA-generic</span></td>
+      <td>Describes a kernel's mathematical result and data layout; CUDA naming is surface syntax. Reused unchanged.</td></tr>
+  <tr><td>Float formats &amp; exact-value numerics</td><td><span class="v v-eq">mostly generic</span></td>
+      <td>IEEE formats, exact values, round-off bounds are portable; the PTX <code>FTy</code> packaging is not. The SPIR-V <code>floatBin</code> reuses this shared core.</td></tr>
+  <tr><td>Symbolic term language (<code>SymTerm</code>)</td><td><span class="v v-part">generic shape, PTX signature</span></td>
+      <td>Variables + function symbols is a good design, but the function symbols <em>are</em> PTX operations — the bridge targets it rather than forking it.</td></tr>
+  <tr><td>Instruction AST, per-thread/CTA/grid steps, symbolic execution, soundness proofs</td><td><span class="v v-only">PTX-specific — rebuilt for SPIR-V</span></td>
+      <td>One case per PTX instruction. A SPIR-V port is a re-instantiation of the pipeline, not a patch: <code>Syntax/Semantics/Symbolic</code> under <code>Spirv/</code> are new.</td></tr>
+  <tr><td>Pipeline architecture (source → instructions → symbolic terms → happens-before → DRF → functional correctness vs spec)</td><td><span class="v v-eq">ISA-generic</span></td>
+      <td>The same staged design is followed on the SPIR-V side.</td></tr>
+</table>
+
 <!-- ============================================================ -->
-<h2>2. How was it built? (The methodology)</h2>
+<h2 id="s2">2. How was it built? (The methodology)</h2>
 
 <h3>2.1 A log-axiomatic model — "the courtroom rules"</h3>
 <p>The Vulkan memory model is a set of rules about which reads may see which
@@ -138,7 +193,13 @@ theorems,66 named structures). The file's own header is honest about scope: it i
 a <em>model mapping</em>, not a word-for-word copy of the spec, and clauses that
 need real driver/host objects (things a shader program never touches) are recorded
 as named <em>obligations</em> — open promises, clearly labeled, rather than fake
-proofs.</p>
+proofs. What was checked beyond the text: the SPIR-V memory-semantics and scope
+<em>bit constants</em> used in the code (Acquire 0x2, Release 0x4,
+AcquireRelease 0x8, SequentiallyConsistent 0x10, UniformMemory 0x40,
+SubgroupMemory 0x80, WorkgroupMemory 0x100, CrossWorkgroupMemory 0x200,
+MakeAvailable 0x2000, MakeVisible 0x4000, Volatile 0x8000; scopes0–5) were
+matched against the official SPIR-V specification HTML from
+<code>registry.khronos.org/SPIR-V</code>.</p>
 
 <h3>2.3 A mock-up SPIR-V semantics — "the tiny CPU simulator"</h3>
 <p>On top of the memory rules sits a small interpreter for SPIR-V instructions:
@@ -146,9 +207,16 @@ what each arithmetic instruction computes, how the program counter jumps, what
 loads and stores do to memory. It's a <em>mock-up</em> in the sense that it
 covers a carefully chosen subset of SPIR-V — the part that compute kernels like
 attention kernels actually lean on — not every instruction the full standard
-defines. Files: <span class="term">Syntax.lean</span> (the instruction list),
-<span class="term">Semantics.lean</span> (what each instruction does),
-<span class="term">Theory.lean</span> (worked examples).</p>
+defines. Files: <span class="term">Syntax.lean</span> (the instruction list —
+types, constants, memory, arithmetic, comparisons, floats, barriers, atomics,
+control flow, composites), <span class="term">Semantics.lean</span> (what each
+instruction does: <code>exec</code>, the driver <code>step</code>, fuel-based
+<code>run</code>), <span class="term">Theory.lean</span> (worked examples and
+determinism).</p>
+<p>Two design notes worth knowing: booleans are represented as the integers
+0/1 (no separate predicate register — SPIR-V has none either), and the driver
+preserves a jump instruction's computed target instead of blindly incrementing
+the program counter, so forward branches land where the instruction says.</p>
 
 <h3>2.4 A symbolic layer + a certified dictionary — "the calculator with unknowns"</h3>
 <p>Running an interpreter instruction-by-instruction only tells you about one
@@ -158,18 +226,80 @@ of constants — so statements like "this result is always <em>x</em>+7 modulo t
 width" become provable for <em>all</em> inputs at once. The
 <span class="term">Bridge.lean</span> file (139 theorems) then translates these
 symbolic SPIR-V expressions into TensorLean's PTX symbolic language, with proofs
-(the <code>*_matchTerms</code> family) that both sides compute the same value —
-the certified dictionary promised in §1.</p>
+(the <code>*_matchTerms</code> family —107 of them) that both sides compute the
+same value — the certified dictionary promised in §1. Appendix A walks through
+what each proof family says in both languages.</p>
 
 <h3>2.5 Container-pinned builds — "the same oven every time"</h3>
 <p>Proofs are worthless if they only run on one person's laptop. Every build in
 this project runs inside a pinned container image
 (<code>localhost/tensorlean-lean:4.34.1</code> — one fixed version of Lean and
 all its libraries) with a fixed job count, so any machine gets bit-for-bit the
-same checking. The exact command is in §6.</p>
+same checking. The exact command is in §7.</p>
+
+<h3>2.6 The phased plan and what each phase delivered</h3>
+<table>
+  <tr><th>Phase (from SPIRV_PORT.md §5)</th><th>Goal</th><th>Status</th></tr>
+  <tr><td>Phase 0 — spike</td><td>SPIR-V instruction/type AST, a config with
+      id→type/value tables, <code>exec</code>/<code>step</code>/<code>run</code>,
+      first theorems (determinism, modular add, store/load, a computed program)</td>
+      <td><span class="v v-eq">delivered</span> — plus barriers and floats moved
+      from stubs to real semantics</td></tr>
+  <tr><td>Phase 1 — workgroup semantics</td><td><code>n</code> invocations sharing
+      Workgroup memory, blocking barriers with rounds, progress + visibility
+      lemmas</td>
+      <td><span class="v v-eq">delivered</span> — <code>Workgroup.lean</code>
+      (<code>release_*</code>/<code>arrive_*</code>, <code>barrier_write_visible</code>,
+      a <code>decide</code>-checked two-invocation example)</td></tr>
+  <tr><td>Phase 2 — Vulkan memory-model subset + DRF</td><td>scopes/semantics
+      enforcement, event log, happens-before, a DRF-style reduction analogue</td>
+      <td><span class="v v-part">delivered as an honest subset</span> —
+      <code>Vulkan.lean</code> + <code>VulkanSpec.lean</code> (coherence subset;
+      the full axiom set is a recorded gap)</td></tr>
+  <tr><td>Phase 3 — symbolic engine + step soundness</td><td>symbolic terms,
+      symbolic registers, per-instruction soundness against the semantics</td>
+      <td><span class="v v-eq">delivered</span> — <code>Symbolic.lean</code> +
+      <code>Bridge.lean</code> + <code>SymArray.lean</code>, extended this
+      session to composites, all vector families and the correspondence witness</td></tr>
+  <tr><td>Later phases</td><td>cooperative-matrix extension, translation
+      validation for the RADV/ACO SPIR-V→RDNA lowering, integration with the
+      <code>Spec</code> library</td>
+      <td><span class="v v-none">not started</span> — recorded as future work</td></tr>
+</table>
 
 <!-- ============================================================ -->
-<h2>3. How do we know the proofs are real?</h2>
+<h2 id="s3">3. Trust boundaries — what this does <em>not</em> prove</h2>
+
+<p>A proof is always a proof <em>relative to</em> something. On the PTX side the
+chain is: CUDA/Triton source → PTX → <code>ptxas</code> → SASS → hardware;
+TensorLean reasons about the PTX <em>model</em>, and the model-to-ISA and
+compiler/hardware steps are explicit trust assumptions. For a SPIR-V target the
+chain looks like this:</p>
+
+<div class="chain">kernel source (Triton / GLSL / MLIR / HIP …)
+        │  producer: trusted unless validated
+        ▼
+SPIR-V module ── spirv-val ──► validated structure, not semantics
+        │
+        │  ← what this port models (spec semantics)
+        ▼
+Vulkan driver compiler (Mesa RADV/ACO, or AMDVLK/LLPC)
+        │  trusted unless translation-validated
+        ▼
+AMD GPU ISA: gfx1103 / gfx1151 (RDNA3-family)
+        │  hardware memory model + instruction semantics: trusted
+        ▼
+silicon</div>
+
+<p>In plain terms: a SPIR-V-level proof here is <em>relative to</em> (i) the
+SPIR-V specification version and enabled extensions, (ii) the Vulkan memory
+model if the module uses it, (iii) the driver compiler's lowering, and (iv) the
+hardware's implementation. Nothing in this repo proves that a real driver or a
+real GPU conforms — that would be a separate project (translation validation of
+RADV/ACO, listed as future work).</p>
+
+<!-- ============================================================ -->
+<h2 id="s4">4. How do we know the proofs are real?</h2>
 
 <p>Three gates run on every single increment. All three must pass before
 anything is committed:</p>
@@ -179,7 +309,8 @@ anything is committed:</p>
 <code>lake -d lean build</code> type-checks every file and re-checks every proof
 term. Latest full run: <span class="ok">Build completed successfully (4030
 jobs)</span>, exit code 0. If a proof is malformed, this fails — there is no
-"looks right to me" in Lean.</p>
+"looks right to me" in Lean. (The protocol is written out in SPIRV_PORT.md §7:
+build, then gates2–4, and only then commit → mirror sync → push.)</p>
 
 <p><strong>Gate 2 — no escape hatches.</strong>
 <code>grep -rn "sorry|admit" lean/PtxSem/Spirv/</code> returns
@@ -214,9 +345,9 @@ worth something.
 </div>
 
 <!-- ============================================================ -->
-<h2>4. What's in it today? (Results)</h2>
+<h2 id="s5">5. What's in it today? (Results)</h2>
 
-<h3>4.1 By the numbers</h3>
+<h3>5.1 By the numbers</h3>
 <table>
   <tr><th>Module (file)</th><th>Theorems</th><th>Definitions</th><th>Types (inductive/structure)</th></tr>
   <tr><td><code>Symbolic.lean</code> — symbolic layer &amp; per-instruction soundness</td><td class="num">291</td><td class="num">63</td><td class="num">4</td></tr>
@@ -231,9 +362,12 @@ worth something.
   <tr><td><code>Correspondence.lean</code> — translation-validation witness</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
   <tr><th>Total</th><th class="num">806</th><th class="num">347</th><th class="num">101</th></tr>
 </table>
-<p>Plus the rest of TensorLean (the PTX side) — the bridge's counterpart.</p>
+<p>Plus the rest of TensorLean (the PTX side) — the bridge's counterpart:
+125 +50 step-soundness theorems in <code>MetaTheory/StepSound(.Val).lean</code>,
+55 grid-soundness and24 loop-soundness theorems, and38 DRF-model theorems in
+<code>Reconstruct/DlfDrf/DrfModel.lean</code> (names in Appendix A).</p>
 
-<h3>4.2 Which Vulkan memory-model clauses are covered</h3>
+<h3>5.2 Which Vulkan memory-model clauses are covered</h3>
 <p>Mechanized as named propositions linked to the model (not exhaustive of the
 spec — the honest scope):</p>
 <ul>
@@ -260,7 +394,7 @@ spec — the honest scope):</p>
       projections and a constructor from consistency.</li>
 </ul>
 
-<h3>4.3 Which SPIR-V instructions are covered</h3>
+<h3>5.3 Which SPIR-V instructions are covered</h3>
 <p>The modeled subset, each with exec semantics, symbolic mirror, and soundness
 theorems (plus the four proof wrappers — ordinary, simplified, pre-simplified,
 path-carrying — per instruction):</p>
@@ -287,9 +421,10 @@ path-carrying — per instruction):</p>
       its block (a reachability-based dominance check).</li>
 </ul>
 
-<h3>4.4 The certified dictionary to PTX (SPIR-V → PTX)</h3>
+<h3>5.4 The certified dictionary to PTX (SPIR-V → PTX)</h3>
 <p>Three levels, tabulated instruction-by-instruction in
-<code>SPIRV_PORT.md</code> §3.1:</p>
+<code>SPIRV_PORT.md</code> §3.1 (reproduced in condensed form in
+Appendix B):</p>
 <ol>
   <li><strong>Expressions:</strong> <code>SymExpr.toTerm</code> translates a
       SPIR-V expression to a PTX term; <code>toTerm_eval</code> proves the two
@@ -304,8 +439,37 @@ path-carrying — per instruction):</p>
       the translated PTX term agree.</li>
 </ol>
 
+<h3>5.5 Open questions the port is still deciding (SPIRV_PORT.md §6)</h3>
+<ol>
+  <li><strong>Which SPIR-V environment?</strong> SPIR-V/Vulkan version and
+      whether kernels enable <code>VK_KHR_vulkan_memory_model</code> — the
+      default and Vulkan memory models are different formal objects.</li>
+  <li><strong>Which producer?</strong> Triton, glslang, MLIR or HIP produce very
+      different subsets; the subset should be chosen from real modules.</li>
+  <li><strong>Subgroup size</strong> — AMD waves are32 or64; proofs about
+      collectives must state the wave size.</li>
+  <li><strong>Cooperative-matrix extension</strong> — which extension RADV
+      exposes, and how matrix loads map to WMMA fragments.</li>
+  <li><strong>Pointer model</strong> — descriptor-based pointers vs buffer
+      device addresses.</li>
+  <li><strong>Float policy</strong> — relaxed precision / FastMath decorations
+      vs the exact-value core (current policy: exact by default).</li>
+  <li><strong>Async copies / mbarrier / TMA</strong> — no direct Vulkan
+      analogue; restrict kernels or model the extension machinery?</li>
+  <li><strong>Reuse boundary</strong> — resolved in practice: <code>Spec</code>
+      and the numerics are reused; the symbolic engine and its soundness are
+      per-ISA.</li>
+  <li><strong>Driver trust</strong> — trusted or translation-validated? The
+      latter is a project of its own.</li>
+  <li><strong>Bitwise instructions</strong> — resolved: modeled with
+      <code>Nat</code>-land on residues plus the modular lemmas.</li>
+  <li><strong>Path-sensitive default load</strong> — resolved in the model:
+      <code>loadStep</code>/<code>loadPaths</code> exist with soundness; both
+      load models are related by <code>SMem.load_mem_loadPaths</code>.</li>
+</ol>
+
 <!-- ============================================================ -->
-<h2>5. What's still missing? (The honest list)</h2>
+<h2 id="s6">6. What's still missing? (The honest list)</h2>
 
 <div class="card warnbox">
 <p>Everything below is recorded in <code>SPIRV_PORT.md</code> under
@@ -313,7 +477,7 @@ path-carrying — per instruction):</p>
 everything would be lying. In plain terms:</p>
 <ol>
   <li><strong>Not the complete Vulkan axiom set.</strong> We prove a
-      <em>coherence subset</em> of the memory model (the items in §4.2), not
+      <em>coherence subset</em> of the memory model (the items in §5.2), not
       every rule in the specification's appendix — and nothing here proves any
       real driver or GPU conforms to it;</li>
   <li><strong>No full path-carrying theory.</strong> The symbolic memory has
@@ -334,7 +498,7 @@ everything would be lying. In plain terms:</p>
 </ol>
 </div>
 
-<h3>5.1 What this means for a real kernel: the ggml Vulkan Flash Attention study</h3>
+<h3>6.1 What this means for a real kernel: the ggml Vulkan Flash Attention study</h3>
 <p>We investigated whether the flash-attention kernel from the ggml Vulkan
 backend (<code>src/ggml-vulkan/vulkan-shaders/flash_attn.comp</code> and its
 prefill/decode/quantized variants) could be verified against this semantics
@@ -353,7 +517,7 @@ instructions → structured loops → dot product/quantization), with a first
 bounded target: a forward-only, barrier-delimited attention tile slice.</p>
 
 <!-- ============================================================ -->
-<h2>6. Reproduce it yourself</h2>
+<h2 id="s7">7. Reproduce it yourself</h2>
 <p>Any machine with <code>podman</code> and the pinned image:</p>
 <pre><code>podman run --rm -v /home/emchan/TensorLean:/workspace -w /workspace \
   -e LAKE_JOBS=2 localhost/tensorlean-lean:4.34.1 \
@@ -363,15 +527,392 @@ the escape-hatch check and the axiom census:</p>
 <pre><code>grep -rn "sorry\|admit" lean/PtxSem/Spirv/     # expect: no output
 # in Lean: #print axioms &lt;theorem&gt;            # expect: propext, Classical.choice, Quot.sound</code></pre>
 
+<!-- ============================================================ -->
+<h2 id="appA">Appendix A — Proof summary: the PTX and SPIR-V versions</h2>
+
+<p>The port ships <strong>806 theorems</strong>. Listing them one by one would
+bury the reader, so they are grouped into <em>proof families</em> — each family
+states one mathematical claim. For every family this appendix gives:
+<strong>(a)</strong> the claim in plain English, <strong>(b)</strong> the PTX
+side's version (where one exists), <strong>(c)</strong> the SPIR-V side's
+version, and <strong>(d)</strong> the verdict — whether the two versions are
+<em>equivalent</em>, only <em>partial</em> analogues, or one side only.</p>
+
+<p>Verdict keys: <span class="v v-eq">equivalent</span> same claim,
+<span class="v v-part">partial</span> same idea, different scope or depth,
+<span class="v v-only">SPIR-V only</span> / <span class="v v-none">PTX only</span>
+no counterpart in this repo.</p>
+
+<h4>A.1 — "The calculator doesn't drift": one-instruction soundness
+(<span class="term">32 +186 theorems</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>If the concrete execution of one instruction succeeds, then after the
+        symbolic step, everything the symbolic state <em>claims</em> is really
+        there in the concrete state: each register the symbolic file mentions
+        holds the value it says, and the symbolic memory matches the real one.
+        In symbols: <code>Match σ s sm c → Match σ s' sm' c'</code> for one
+        step. This is the workhorse: it is what lets you reason about all
+        inputs instead of one.</td>
+    <td><code>PtxSem/Symbolic/MetaTheory/StepSound.lean</code> (125 theorems)
+        and <code>StepSoundVal.lean</code> (50): the same claim for PTX's
+        <code>exec</code> over a thread + CTA + launch state, including
+        <code>execSeq_sound_val</code> (sequences of instructions).</td>
+    <td><code>Symbolic.lean</code>: <code>symIBin_sound</code>,
+        <code>symLoad_sound</code>, <code>symStore_sound</code>,
+        <code>symFAdd/FDiv_sound</code>, <code>symIcmp_sound</code>,
+        <code>symLogical*_sound</code>, <code>symBitcast_sound</code>,
+        <code>symComposite*_sound</code>, <code>sym*_vector_sound</code>
+        (32 total), each with four wrappers — ordinary step, simplified step
+        (<code>stepSimp</code>), operand-pre-simplified step
+        (<code>stepPre</code>) and path-carrying step (<code>stepPaths</code>)
+        — for186 wrapper theorems.</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — Same claim and
+    same "commuting square" shape, different engines: the PTX proof runs over
+    thread/CTA/launch state with warp-level instructions; the SPIR-V proof runs
+    over a single-invocation config with an id→value table. The SPIR-V side adds
+    the simplify/path wrapper variants (its symbolic layer has extra execution
+    modes); the PTX side has no path-carrying layer because its loads are
+    plain. Neither side's theorem implies the other's — they are two
+    instantiations of the same idea.</td></tr>
+</table>
+
+<h4>A.2 — "The whole run is what it says": end-to-end &amp; loop soundness
+(<span class="term">PTX:79 · SPIR-V: determinism + examples</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>If a whole (symbolic) program run finishes, the final memory is the
+        one the concrete run produces — the symbolic engine never drifts over
+        an entire grid launch, loops included.</td>
+    <td><code>MetaTheory/GridSoundVal.lean</code> (55 theorems):
+        <code>sgrid_finished_finalMem_sound</code> (+ a no-CLC variant);
+        <code>LoopSound.lean</code> (24) for loops;
+        <code>AcyclicSystem.stratified_dag_sound</code> for scheduling.</td>
+    <td>No counterpart: the subset has no loops and no grid. What exists:
+        <code>step_deterministic</code>/<code>run_deterministic</code> (a fuelled
+        run from one state ends in one state — deterministic by construction)
+        and the worked <code>prog_computes</code> example.</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-none">PTX only</span> — the
+    whole-program/loop layer is a recorded gap on the SPIR-V side (no loops in
+    the forward-jump subset). The SPIR-V "program-level" claim that <em>does</em>
+    exist is the correspondence witness in A.5, not a final-memory theorem.</td></tr>
+</table>
+
+<h4>A.3 — "Race-free means sequential": memory-model / DRF proofs
+(<span class="term">SPIR-V:295 theorems · PTX:38 + the DRF development</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>If a program has no data races (in the model's precise sense), its
+        behaviors are the sequentially-consistent ones; and the coherence
+        bookkeeping holds: writes to one place are ordered, a read sees one
+        write and not a later one, reads can't see "the future", reads-from
+        doesn't run backwards against happens-before, and happens-before has
+        no cycles at one location.</td>
+    <td><code>Reconstruct/DlfDrf/DrfModel.lean</code> (38 theorems):
+        <code>ptx_proxy_scoped_drf_sc</code> (proxy-scoped DRF ⇒ SC traces),
+        <code>ptx_output_atomics_drf_sc</code>, <code>drf_sc_traces_agree</code>,
+        <code>spokernel_ptx_drf_sc_end_to_end</code> (an end-to-end kernel
+        check), plus reads-from/causality lemmas
+        (<code>rf_sub_ppBaseCausality</code> …) — built on PTX's weak model
+        with proxy fences and mbarriers.</td>
+    <td><code>Vulkan.lean</code> (159): <code>sc_per_location</code>,
+        <code>Consistent</code> (the named log predicate packaging
+        mo-totality + rf-uniqueness + SC-per-location + no-hb-cycles),
+        <code>raceFree_of_barrier_separated</code>/<code>raceFree_of_separated</code>,
+        <code>ww/rw/fr/rr_coherence</code>, <code>rf_not_hb_back</code>,
+        <code>coherence_no_cycles</code>, RMW atomicity and
+        availability/visibility soundness; <code>VulkanSpec.lean</code> (136)
+        links each spec clause to these definitions.</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — Same philosophy
+    ("race-freedom buys you sequential consistency"), different depth. The PTX
+    result is a full DRF→SC theorem over traces for its weak model. The SPIR-V
+    result proves the coherence consequences <em>under an explicit consistency
+    predicate</em> with the residual axioms honestly listed (no caches — every
+    execution in the model is already sequentially consistent; no fairness;
+    synchronizes-with approximated by schedule order). Not equivalent, and the
+    SPIR-V file says so in its own header.</td></tr>
+</table>
+
+<h4>A.4 — "The numbers are the right numbers": floating point
+(<span class="term">shared core, two proof styles</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>A float instruction's result is the correctly rounded exact value:
+        decode the bits, do the arithmetic exactly, round to nearest even,
+        encode back — and the result is already a valid bit pattern of that
+        width.</td>
+    <td><code>PtxSem/Semantics/Float.lean</code> + <code>Spec/Numerics</code>
+        + <code>Reconstruct/Numerics</code> (FwdReplay/InfReplay): the same
+        exact-value core, <em>plus</em> forward error analysis — round-off
+        bounds and perturbation theorems for whole kernels.</td>
+    <td><code>Semantics.floatBin</code> (decode → exact ℚ → round → encode for
+        16/32/64), with <code>floatBin_emod_x</code>/<code>floatBin_emod_y</code>
+        (the result depends on operands only through their residues) and
+        <code>floatBin_range</code>; step soundness <code>symFAdd_sound</code>/
+        <code>symFDiv_sound</code> (+ vector versions).</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — For add/div at
+    16/32/64 bits the two reuse the <em>same</em> <code>FloatFormat</code>
+    numeric core, so the bit-level results are equivalent. The SPIR-V subset
+    covers only add/div symbolically (no fsub/fmul), takes the positive-zero
+    convention for division by zero, and produces only the canonical quiet
+    NaN; it proves no error bounds (the PTX side does).</td></tr>
+</table>
+
+<h4>A.5 — "The dictionary is faithful": the direct SPIR-V ↔ PTX bridge
+(<span class="term">Bridge.lean:139 theorems, incl.107 matchTerms</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td><strong>Expression level:</strong> translating a SPIR-V expression into
+        a PTX term does not change its value (modulo the integer width): both
+        evaluate to the same number.</td>
+    <td>The <em>target</em> language itself: <code>SymTerm.eval</code>
+        (<code>PtxSem/Symbolic/SymTerm.lean</code>, <code>ValueEval.lean</code>)
+        is the PTX symbolic engine's own evaluation function — the bridge proves
+        agreement with it, not with a second copy.</td>
+    <td><code>SymExpr.toTerm_eval</code> (for the
+        <code>Supported</code> fragment: constants, variables, add/sub/mul,
+        bitwise) + <code>fn2_eval_ibin_unsigned</code> (the operator map
+        <code>IOp.toIBin</code> matches <code>Fn2.ibin</code>) +
+        <code>toTerm_simplifyFold</code> (commutes with constant folding).</td>
+  </tr>
+  <tr>
+    <td><strong>Instruction level:</strong> after a symbolic SPIR-V step, every
+        register <em>other than the one being written</em> still holds the same
+        PTX term as before — so the term file tracks the computation without
+        lying.</td>
+    <td>The register file being tracked is the PTX engine's
+        <code>PtxSem.Symbolic.SymRegs</code> (a hash map, with
+        <code>get</code>/<code>set</code> exposed for the bridge) — the same
+        structure the PTX step-soundness theorems (A.1) run on.</td>
+    <td><code>*_matchTerms</code> / <code>*_matchTermsMap</code> (107
+        theorems): one per operation — claiming (destination-claiming) for
+        integer arithmetic, comparisons, copy, divmod, shr, store; frame-only
+        (non-destination registers only) for shape-changing ops: converts,
+        select, bitcast, floats, composites.</td>
+  </tr>
+  <tr>
+    <td><strong>Program level:</strong> the two readings of a whole kernel
+        agree — the example module computes the same value whether you run the
+        SPIR-V interpreter or evaluate the translated PTX term.</td>
+    <td>Consumed via <code>SymTerm.eval</code>; no separate PTX-side theorem —
+        the claim <em>is</em> that the PTX term equals the SPIR-V result.</td>
+    <td><code>Correspondence.lean</code>: <code>prog_result_toTerm_eval</code>
+        (instance of the general bridge) and <code>prog_translation_validates</code>
+        — SPIR-V driver reaches <code>16 = 7 + 9</code> in id3
+        (<code>prog_computes</code>) and the PTX term evaluates to
+        <code>16</code>.</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — Equivalent where
+    the fragment covers (both sides compute the same value by theorem, not by
+    testing). Known asymmetries, all recorded: div/mod, shifts and comparisons
+    translate to PTX terms but are <em>outside</em> the value-correspondence
+    fragment; floats and composites carry no PTX term at all (frame-only
+    claims); SPIR-V constants are width-reduced into PTX terms (SPIR-V's
+    integers are exact, PTX's are fixed-width — the theorem relates them modulo
+    <code>2^width</code>).</td></tr>
+</table>
+
+<h4>A.6 — "The program text is sane": well-formedness &amp; control-flow
+disciplines (<span class="term">SPIR-V:15 theorems</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>The instruction stream is structurally sound: every branch target is
+        the position of a label; every jump goes forward; a structured block's
+        branches never land outside the block; and no path from the entry can
+        reach a merge block while skipping the merge instruction (dominance).
+        Bundled as <code>Module.cfDiscipline</code> with positive and negative
+        worked instances.</td>
+    <td><code>PtxSem/Semantics/Structured/</code>: the PTX side uses a
+        <em>structured</em> statement AST (<code>skip | instr | seq | ite |
+        doWhile</code>) — bad jumps cannot even be written down, so no
+        dominance checks exist or are needed; loops are first-class.</td>
+    <td><code>targetsResolved</code>, <code>mergesForward</code>,
+        <code>branchesForward</code>, <code>blocksNest</code>,
+        <code>mergesDominate</code> (+ reachability
+        <code>Next</code>/<code>AvReaches</code>, <code>dominates_entry</code>)
+        with instances <code>cfDiscipline_branchConditional</code>,
+        <code>not_blocksNest_branch_escapes</code>,
+        <code>not_mergesDominate_branch_skips_merge</code> …</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — Same intent
+    (structured programs only), opposite mechanisms: PTX guarantees it by
+    <em>construction</em> (the AST cannot express an arbitrary jump),
+    SPIR-V checks it by <em>validation</em> (the text is a flat array of
+    instructions with raw targets, so the discipline is a predicate after the
+    fact). The SPIR-V version is forward-jump-only (no loops — the honest
+    gap in A.2); the PTX AST has <code>doWhile</code>.</td></tr>
+</table>
+
+<h4>A.7 — "The barrier is real": workgroup synchronization
+(<span class="term">SPIR-V:8 theorems · PTX: CTA/warp/mbarrier stack</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>A barrier doesn't change memory; it only lets threads pass. So a value
+        written before the barrier is the value a load sees after it — the
+        oldest visibility fact there is, checked on a two-thread
+        <code>store; barrier; load</code> example (the second thread loads
+        42, by kernel evaluation).</td>
+    <td><code>PtxSem/Semantics/CTAState/WarpStep/CTAStep</code> +
+        <code>MBar.lean</code>: <code>bar.sync</code> rounds at warp/CTA
+        scope, mbarrier arrive/expect/try-wait rounds, cluster barriers — a
+        much richer synchronization vocabulary; DRF for barrier/loop programs
+        in <code>Reconstruct/DlfDrf/BarSyncLoopDrf.lean</code>.</td>
+    <td><code>Workgroup.lean</code>: <code>n</code> invocations, arrival
+        counter, release rounds — <code>release_*</code>/<code>arrive_*</code>,
+        <code>wstep_barrier_release</code>, <code>arrive_mem</code>,
+        <code>barrier_write_visible</code>,
+        <code>example_store_barrier_load</code> (<code>decide</code>-checked);
+        <code>OpControlBarrier</code> blocks only at execution scope
+        <code>Workgroup</code>.</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — Not equivalent
+    synchronization objects: PTX models warps of32, clusters, mbarriers and
+    async agents; SPIR-V models n-invocation workgroup rounds with a
+    scope-checked barrier and no subgroups. What is equivalent is the proved
+    consequence both sides establish: the barrier separates conflicting
+    accesses, so pre-barrier writes are visible after it.</td></tr>
+</table>
+
+<h4>A.8 — "The calculator's folding is safe": simplification soundness
+(<span class="term">part of Symbolic.lean's291</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>Constant-folding and simplifying an expression doesn't change what it
+        evaluates to; a simplified step and a pre-simplified step still match
+        the concrete execution.</td>
+    <td><code>PtxSem/Symbolic/Simplify/</code> — the PTX simplification
+        engine with its own soundness (same role, PTX terms).</td>
+    <td><code>SymExpr.eval_simplify</code>, <code>simplify_matchWith_sound</code>,
+        <code>stepSimp_*</code>/<code>stepPre_*</code> wrappers,
+        <code>toTerm_simplifyFold</code>.</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-eq">equivalent</span> — same claim
+    (folding preserves meaning) on both sides; the SPIR-V side additionally
+    proves the structural square between its simplifier and the PTX term
+    translator.</td></tr>
+</table>
+
+<h4>A.9 — "Nothing crashes": guards, determinism and worked examples
+(<span class="term">Theory:20 · exec guards:16</span>)</h4>
+<table>
+  <tr><th style="width:34%">What the proof says (plain English)</th><th style="width:30%">PTX version</th><th style="width:30%">SPIR-V version</th></tr>
+  <tr>
+    <td>An instruction with ill-typed operands reports <code>wrong</code>
+        instead of producing nonsense (component counts match, widths match,
+        index paths stay inside the composite); a one-step and an n-step run
+        are deterministic; and concrete kernels compute their documented
+        results (<code>7 + 9 = 16</code>; two threads through a barrier end
+        with42 in the right register; the store happens-before the load).</td>
+    <td>The PTX <code>exec</code> is likewise a function (determinism by
+        construction), with kernel-level end-to-end checks such as
+        <code>spokernel_ptx_drf_sc_end_to_end</code> playing the
+        "documented result" role.</td>
+    <td><code>step_deterministic</code>, <code>run_deterministic</code>,
+        <code>exec_*_vector_count</code>/<code>exec_type*_zero</code> guard
+        theorems (16), <code>prog_computes</code>,
+        <code>example_store_barrier_load</code>,
+        <code>example_hb</code> (all <code>decide</code>-checked — kernel
+        evaluation, no <code>native_decide</code>).</td>
+  </tr>
+  <tr><td colspan="3"><span class="v v-part">partial</span> — Determinism is
+    the same claim on both sides. The guard-theorem style (a per-operation
+    "<code>wrong</code> on bad input" theorem) is a SPIR-V-side habit; the PTX
+    side gets the same behavior from its <code>Outcome</code> type without
+    naming a theorem per guard. The examples are skeleton-sanity checks: they
+    prove the model computes what it claims, not anything about real SPIR-V
+    (SPIRV_PORT.md §7 says exactly this).</td></tr>
+</table>
+
+<h4>A.10 — Where the two stacks deliberately differ</h4>
+<ul>
+  <li><strong>Loops and grids:</strong> PTX has <code>doWhile</code>,
+      <code>LoopSound</code>, <code>GridSoundVal</code>; SPIR-V has neither —
+      forward jumps only (recorded gap).</li>
+  <li><strong>Synchronization vocabulary:</strong> PTX warp/cluster/mbarrier/TMA
+      vs SPIR-V workgroup barriers + atomics; no subgroup operations on the
+      SPIR-V side (the ggml study's blocker #4).</li>
+  <li><strong>Memory-model depth:</strong> PTX's DRF→SC is a trace theorem for
+      a weak model with proxies; SPIR-V's is a coherence subset under an
+      explicit consistency predicate with listed residual axioms.</li>
+  <li><strong>Error analysis:</strong> PTX proves float round-off bounds for
+      kernels; SPIR-V currently proves only per-instruction float
+      correctness.</li>
+  <li><strong>The bridge itself</strong> exists only SPIR-V→PTX (that is the
+      direction of the port); there is no PTX→SPIR-V theorem because nothing
+      needs it.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="appB">Appendix B — Concept cheat-sheet (condensed from SPIRV_PORT.md §3)</h2>
+
+<p>The structural mapping between the two worlds, condensed from the full table
+in <code>SPIRV_PORT.md</code> §3 (the semantic, theorem-backed version is
+§3.1):</p>
+
+<table>
+  <tr><th>Concept</th><th>PTX (TensorLean model)</th><th>SPIR-V / Vulkan</th></tr>
+  <tr><td>Execution hierarchy</td><td>thread → warp(32) → CTA → cluster → grid</td>
+      <td>invocation → subgroup → workgroup → dispatch; AMD subgroups are wave32 <em>or</em> wave64</td></tr>
+  <tr><td>Registers</td><td>typed <code>Reg τ</code> (<code>pred</code>, <code>b8…b128</code>)</td>
+      <td>SSA ids; booleans are values (no predicate class)</td></tr>
+  <tr><td>Memory spaces</td><td><code>.global .shared .param .generic</code></td>
+      <td>storage classes: StorageBuffer/Uniform, Workgroup, Private/Function,
+      PushConstant, Input/Output, PhysicalStorageBuffer</td></tr>
+  <tr><td>Memory model</td><td>PTX weak model (<code>.weak…sc</code>, scopes,
+      proxy fences, mbarrier) + the DRF development</td>
+      <td>default model vs the optional <strong>Vulkan memory model</strong>
+      (scopes Invocation…QueueFamily, Acquire/Release bits,
+      MakeAvailable/MakeVisible) — the closest analogue</td></tr>
+  <tr><td>Barriers</td><td><code>bar.sync/arrive</code>, <code>membar</code>,
+      <code>fence.proxy.async</code></td>
+      <td><code>OpControlBarrier</code>, <code>OpMemoryBarrier</code>,
+      <code>OpBarrier</code></td></tr>
+  <tr><td>Collectives</td><td><code>vote/ballot/shfl/redux.sync</code></td>
+      <td><code>OpGroupNonUniform*</code> (not modeled — ggml blocker)</td></tr>
+  <tr><td>Atomics</td><td><code>atom/red</code> with sem/scope</td>
+      <td><code>OpAtomic*</code> with scope + semantics ids (modeled)</td></tr>
+  <tr><td>mbarrier / TMA / tensor memory</td><td><code>mbarrier.*</code>,
+      <code>cp.async.bulk*</code>, tcgen05</td>
+      <td>no core analogue — kernels relying on them do not port</td></tr>
+  <tr><td>Matrix ops</td><td><code>mma/wgmma/ldmatrix</code></td>
+      <td><code>OpCooperativeMatrix*</code> extensions (future phase)</td></tr>
+  <tr><td>Special registers</td><td><code>%tid/%ctaid/%laneid…</code></td>
+      <td>builtin variables (<code>gl_WorkgroupID</code> …)</td></tr>
+  <tr><td>Parameters</td><td><code>.param</code> space, tensor maps</td>
+      <td>descriptors, PushConstant block, specialization constants</td></tr>
+  <tr><td>Launch</td><td><code>Launch</code> (ctaid, ntid, cluster, …)</td>
+      <td>dispatch dimensions + LocalSize; no cluster in core</td></tr>
+</table>
+<p>The three asymmetries to remember: SPIR-V is <strong>SSA</strong> (an id→value
+map replaces the register file); Vulkan needs <strong>availability/visibility</strong>
+reasoning that PTX expresses with proxies and mbarriers; and SPIR-V has
+<strong>no mbarrier/TMA/tensor-memory</strong> concepts, so kernels built on
+them need extensions or a different decomposition.</p>
+
 <footer>
   <p><span class="badge">SPIR-V port</span> Companion summary generated
-  2026-12-17 for the TensorLean <code>spirv-port-attempt</code> branch.
-  Sources: <code>SPIRV_PORT.md</code> (progress &amp; honest gaps),
-  <code>tensorverify/PROGRESS.md</code> (per-increment verification log),
-  the Lean modules counted in §4.1, and the ggml investigation entry of
-  2026-12-17 (kernel inventory from <code>ggml-org/ggml</code>,
-  <code>src/ggml-vulkan/vulkan-shaders/</code>). Every number in this page
-  comes from those files; every gap is listed where the code records it.</p>
+  2026-12-17 for the TensorLean <code>spirv-port-attempt</code> branch (expanded
+  the same day with SPIRV_PORT.md detail and the proof appendix).
+  Sources: <code>SPIRV_PORT.md</code> (§1 checkout, §2 ISA-generic table,
+  §3/§3.1 concept + instruction correspondence, §4 trust boundaries, §5 phases,
+  §6 open questions, §7 progress), <code>tensorverify/PROGRESS.md</code>
+  (per-increment verification log), the Lean modules counted in §5.1 and the
+  PTX-side theorem counts quoted in Appendix A
+  (<code>MetaTheory/</code>, <code>Reconstruct/DlfDrf/</code>), and the ggml
+  investigation entry of 2026-12-17. Every number in this page comes from
+  those files; every gap is listed where the code records it.</p>
 </footer>
 
 </div>

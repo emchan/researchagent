@@ -2032,3 +2032,29 @@ clauses — and the straight-line arithmetic between barriers (twelve
 A first bounded target would be a forward-only, barrier-delimited
 FA tile slice (Q·K dot + softmax rescale, no loops, no subgroup
 reductions) once access chains exist.
+
+## 2026-12-17 — SPIR-V-port-summary.html expanded (SPIRV_PORT detail + proof appendix)
+
+Expanded the queued deliverable at the user's request (55 KB,921 lines):
+
+- **More from SPIRV_PORT.md**: new §1.1 (checkout inventory —40 files/~19.8k
+  lines + Frontend/Reconstruct/Spec), §1.2 (ISA-generic vs PTX-specific
+  reuse table), §2.6 (phased plan Phase0–3 with delivered status), §3
+  **trust boundaries** (the kernel-source → SPIR-V → spirv-val → driver →
+  GPU-ISA → silicon chain and what a proof here is relative to), §5.5 (the11
+  open questions, resolved-vs-open), and Appendix B (condensed concept
+  cheat-sheet from §3).
+- **New Appendix A — proof summary, PTX vs SPIR-V**: the806 theorems grouped
+  into ten proof families; each row gives the claim in plain English, the PTX
+  version (verified names: `StepSound.lean`125 / `StepSoundVal`50 /
+  `GridSoundVal`55 incl. `sgrid_finished_finalMem_sound` / `LoopSound`24 /
+  `DrfModel`38 incl. `ptx_proxy_scoped_drf_sc`, `drf_sc_traces_agree`,
+  `spokernel_ptx_drf_sc_end_to_end`, the `Structured/` AST, the CTA/mbarrier
+  stack, `Simplify/`) and the SPIR-V version (`sym*`32 + wrappers186,
+  `*_matchTerms`107, `Vulkan`159 + `VulkanSpec`136, `cfDiscipline`15,
+  `Workgroup`8, guards16, examples), with per-family verdict badges:
+  equivalent (simplification), partial (step soundness, memory model, floats,
+  bridge fragment, control-flow disciplines, barriers, guards), PTX-only
+  (whole-run/loop soundness), plus A.10 listing the deliberate differences.
+- Validation: HTML parser0 errors/0 unclosed, all TOC anchors resolve,
+ 17 content checks pass; PTX-side theorem counts grepped from the sources.
