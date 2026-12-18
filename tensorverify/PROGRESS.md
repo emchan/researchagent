@@ -1485,3 +1485,54 @@ once for the code, again after docstring edits); `grep sorry|admit`
 empty; `#print axioms` on the 4 new theorems:
 `propext`/`Classical.choice`/`Quot.sound` only (the two negative
 instances use no `Classical.choice`); no `sorryAx`. Mirror synced.
+
+## 2026-12-17 — Gap 4: value-level composites (TensorLean 134bc07)
+
+The last major "remain unmodeled" item — composite values:
+
+- **Values**: `Val.vec`/`SymVal.vec` record vector/array/matrix values as
+  a component list (all three shape kinds share the representation);
+  `SymVal.simplify` leaves composites untouched (elementwise simplify
+  through a nested `List` would need well-founded recursion — recorded
+  design choice, and `concrete_simplify` stays a one-liner).
+- **Ops**: `OpCompositeConstruct`/`OpCompositeExtract`/
+  `OpCompositeInsert` with exec guards (result type must be composite
+  via `SpvTy.compositeLen`, constituent count must match, index paths
+  validated by `Val.extract`/`Val.insert`, result must `SpvTy.fits` —
+  which now matches composites by component count).
+- **Symbolic**: `SymRegs.symCompositeConstruct/Extract/Insert` (extract/
+  insert first, simplify the result), step soundness + the full
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrapper family — the same
+  generic lifting the other ops use.
+- **Matching**: `MatchRegs` gains a fourth `MatchVec` component
+  (appended after `MatchFloat`, so only float projections shifted);
+  `MatchRegs.concrete`/`upd`/`simplify` extended, plus
+  `MatchRegs.upd_not_vec` for non-composite destinations.
+- **Commutation lemmas**: `List.mapM_concrete` (positional symbolic/
+  concrete reads), `SymVal.extract_concrete`, `SymVal.insert_concrete`
+  (index walks commute with concretization).
+- **Ripple** (the anticipated `Val`/`SymVal` sweep): ~10 exhaustive
+  `cases v` sites gained `vec` alternatives, `SymVal.toTerm` returns
+  `none` for composites (no SymTerm representation — frame-only
+  bridges), bitcast frame bridges, loadPaths/loadStep/merge/simplify
+  cases, and ~27 `MatchRegs`-rebuilding soundness proofs gained a
+  fourth bullet (batch-scripted, with per-site manual fixes for merge,
+  setFloat, simplify and the loadPaths `change`-style site).
+- **Honest notes**: `Val` no longer derives `DecidableEq` (the deriving
+  handler cannot handle the nested `List`; the only consumer was
+  `prog_computes`, which now proves by `rfl`), `MCCacheLine` dropped its
+  unused `DecidableEq`, and `SymVal.concrete` no longer reduces by
+  defeq (nested recursion through `List.map`) — proofs use
+  `simp [SymVal.concrete]`.
+- `SPIRV_PORT.md`: composites recorded as modeled; remaining =
+  **vector arithmetic** (componentwise ops on vector-typed operands —
+  would ripple through the ibin/fbin/icmp soundness and bridge
+  families) and nesting/dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` on 27 theorems (3 new soundness + 12 wrappers + 4
+commutation/matching + prior set + `prog_computes`):
+`propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
+synced (byte-identical).
