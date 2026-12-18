@@ -57,7 +57,10 @@ memories at all. Three ideas carry most of the practicality:
   the pauses.
 - **Bandwidth:** GPUs pair with very wide, fast memory ([HBM](../aihw/index.html)) precisely because the crowd
   eats data at a ferocious rate; Chapter 6 turns this into the "memory-bound vs
-  compute-bound" distinction.
+  compute-bound" distinction. That HBM bandwidth is not free: stacked DRAM costs roughly
+  three times the wafer area per bit of ordinary DDR5 — the reasons (TSVs, bank/interface
+  parallelism, base logic die, stacked-die yield) are itemized in the
+  [aihw report](../aihw/index.html#hbm-wafer-tax).
 
 ## A different rendering bet: tile-based GPUs
 

@@ -390,6 +390,16 @@ the linked primary sources in each chapter's project references.</p>
                          'gap:6px;list-style:none;margin:0;padding:0}'
                          'html[data-layout="tabs"] nav#outline li{flex:0 0 auto}'),
                      controls_anchor="<header")
+    # Rewrite intra-academy source links (rendered page lives in academy/,
+    # sources live in academy/sources/): chapter .md cross-links become
+    # in-page anchors; root index depth corrected for the rendered page.
+    link_map = {}
+    for _t, _hid, _b, fn in chapters:
+        link_map[fn] = f'href="#{_hid}"'
+        link_map[f'sources/{fn}'] = f'href="#{_hid}"'
+    for pat, rep in link_map.items():
+        page = page.replace(f'href="{pat}"', rep)
+    page = page.replace('href="../../index.html"', 'href="../index.html"')
     out = os.path.join(BASE, f"academy-{MODELNAME}-{DATE}.html")
     open(out, "w", encoding="utf-8").write(page)
     shutil.copyfile(out, os.path.join(BASE, "index.html"))
