@@ -192,6 +192,30 @@ def Val.zipIBin (op : IOp) (w : Nat) (sg : Bool) : List Val → List Val → Opt
     else none
   | _, _ => none
 
+/-- The componentwise logical operation on two component lists:
+`none` where the shapes disagree or a component is not an integer of
+the other's width. The boolean representation carries no width of its
+own, so the width comes from each pair (unlike the integer families'
+type-supplied width). -/
+def Val.zipLogical (op : IOp) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .int x w :: xs, .int y w' :: ys =>
+    if w = w' then
+      (intBin op w false x y).bind fun z =>
+        (zipLogical op xs ys).map fun zs => .int (z % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
+
+/-- The componentwise logical negation on a component list: `none`
+where a component is not an integer (each component carries its own
+width, as in the scalar operation). -/
+def Val.mapNot : List Val → Option (List Val)
+  | [] => some []
+  | .int x w :: xs =>
+    (mapNot xs).map fun zs =>
+      .int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w).toNat)) % 2 ^ w) w :: zs
+  | _ => none
+
 /-- The two's-complement interpretation of the width-`w` unsigned
 representative `z` (as stored: `0 ≤ z < 2 ^ w`). -/
 def signedOf (w : Nat) (z : Int) : Int :=
@@ -212,6 +236,19 @@ def intCmp (c : ICmp) (w : Nat) (x y : Int) : Bool :=
   | .ule => decide (x ≤ y)
   | .ugt => decide (x > y)
   | .uge => decide (x ≥ y)
+
+/-- The componentwise integer comparison on two component lists:
+`none` where the shapes disagree or a component is not an integer of
+the other's width; each boolean result component carries the pair's
+width, as in the scalar comparison. -/
+def Val.zipIcmp (cmp : ICmp) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .int x w :: xs, .int y w' :: ys =>
+    if w = w' then
+      (zipIcmp cmp xs ys).map fun zs =>
+        .int ((if intCmp cmp w x y then 1 else 0) % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
 
 /-- The PTX float type of a SPIR-V float width, so the SPIR-V semantics can
 reuse the shared numeric core. -/
@@ -274,6 +311,19 @@ NaN results (and NaN operands) become the canonical quiet NaN. Division is not
 modelled. Both operands and the result are reduced modulo `2 ^ w`. -/
 def floatBin (op : FOp) (w : Nat) (x y : Int) : Option Int :=
   (floatCore op w (x % 2 ^ w) (y % 2 ^ w)).map (fun z => z % 2 ^ w)
+
+/-- The componentwise float operation on two component lists at the
+result type's width: `none` where the shapes disagree or a component
+is not a float of that width (or the operation is undefined on a
+component). -/
+def Val.zipFbin (op : FOp) (w : Nat) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .float x w1 :: xs, .float y w2 :: ys =>
+    if w1 = w ∧ w2 = w then
+      (floatBin op w x y).bind fun z =>
+        (zipFbin op w xs ys).map fun zs => .float (z % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
 
 /-- A representative of an integer's residue is its own residue (the `2 ^ w`
 form used by the SPIR-V semantics). -/
@@ -428,6 +478,15 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w'' then
         .next (c.setVal r (.int ((if intCmp cmp w' x y then 1 else 0) % 2 ^ w') w'))
       else .wrong "an integer comparison's operands are not of the same width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipIcmp cmp xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "an integer comparison is undefined on a component or a component's width mismatches"
+        else .wrong "an integer comparison's operands do not have the result type's component count"
+      | _ => .wrong "an integer comparison's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "an integer comparison's operands are not integers"
     | _, _, _ => .wrong "an integer comparison's result type is not a bool"
   | .bitcast ty r a =>
@@ -448,6 +507,15 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w'' then
         .next (c.setVal r (.int (Int.ofNat (Nat.land (x.toNat) (y.toNat)) % 2 ^ w') w'))
       else .wrong "a logical operation's operands are not of the same width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipLogical IOp.and xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "a logical operation is undefined on a component or a component's width mismatches"
+        else .wrong "a logical operation's operands do not have the result type's component count"
+      | _ => .wrong "a logical operation's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
     | _, _, _ => .wrong "a logical operation's result type is not a bool"
   | .logicalOr ty r a b =>
@@ -456,12 +524,30 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w'' then
         .next (c.setVal r (.int (Int.ofNat (Nat.lor (x.toNat) (y.toNat)) % 2 ^ w') w'))
       else .wrong "a logical operation's operands are not of the same width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipLogical IOp.or xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "a logical operation is undefined on a component or a component's width mismatches"
+        else .wrong "a logical operation's operands do not have the result type's component count"
+      | _ => .wrong "a logical operation's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "a logical operation's operands are not integers"
     | _, _, _ => .wrong "a logical operation's result type is not a bool"
   | .logicalNot ty r a =>
     match c.types ty, c.vals a with
     | some .bool, some (.int x w') =>
       .next (c.setVal r (.int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w').toNat)) % 2 ^ w') w'))
+    | some (.vector comp n), some (.vec xs) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n then
+          match Val.mapNot xs with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "OpLogicalNot: a component is not an integer"
+        else .wrong "OpLogicalNot: the operand does not have the result type's component count"
+      | _ => .wrong "OpLogicalNot: the result vector component type is not a bool"
     | some .bool, _ => .wrong "OpLogicalNot: the operand is not an integer"
     | _, _ => .wrong "OpLogicalNot: the result type is not a bool"
   | .compositeConstruct ty r xs =>
@@ -512,6 +598,15 @@ def exec (i : Op) (c : Config) : Outcome :=
         | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
         | none => .wrong "float arithmetic is not modelled in this skeleton"
       else .wrong "a float operation's operands are not of the result type's width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some (.float w) =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipFbin op w xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "a float operation is undefined on a component or a component's width mismatches"
+        else .wrong "a float operation's operands do not have the result type's component count"
+      | _ => .wrong "a float operation's result vector component type is not a float"
     | _, _, _ => .wrong "a float operation's result type or operand is not a float"
   | .barrier => .next c
   | .controlBarrier _scope _mem _sem => .next c
