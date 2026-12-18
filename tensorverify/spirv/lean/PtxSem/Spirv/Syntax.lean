@@ -201,6 +201,18 @@ inductive Op where
   /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
   representation (`xor` with 1). -/
   | logicalNot (ty r a : Id)
+  /-- `OpCompositeConstruct`: build a composite value (vector, array or
+  matrix — all recorded as `Val.vec` in this skeleton) from its
+  constituents; the result type must be a composite type whose length
+  matches the number of constituents. -/
+  | compositeConstruct (ty r : Id) (xs : List Id)
+  /-- `OpCompositeExtract`: descend a composite by literal indices to a
+  sub-value (any depth; the result must fit the result type). -/
+  | compositeExtract (ty r x : Id) (idx : List Nat)
+  /-- `OpCompositeInsert`: replace the sub-value at the literal indices
+  inside a composite (any depth; the result must fit the result
+  type). -/
+  | compositeInsert (ty r obj src : Id) (idx : List Nat)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved

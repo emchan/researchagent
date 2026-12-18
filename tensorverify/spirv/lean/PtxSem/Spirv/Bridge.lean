@@ -328,6 +328,7 @@ def SymVal.toTerm (t : ITy) : SymVal → Option SymTerm
   | .int _ e => some (e.toTerm t)
   | .ptr _ _ => none
   | .float _ _ => none
+  | .vec _ => none
 
 /-- The SPIR-V integer operation as its PTX counterpart. -/
 def IOp.toIBin : IOp → IBin
@@ -910,6 +911,7 @@ theorem step_bitcast_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → Sym
       | int w e => simp [upd_ne _ _ _ hne]
       | float w e => simp [upd_ne _ _ _ hne]
       | ptr sc a0 => simp
+      | vec xs => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Map variant of `step_bitcast_matchTerms_frame`. -/
@@ -929,6 +931,7 @@ theorem step_bitcast_matchTermsMap_frame {t : ITy} {st : SymState}
       | int w e => simp [upd_ne _ _ _ hne]
       | float w e => simp [upd_ne _ _ _ hne]
       | ptr sc a0 => simp
+      | vec xs => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Path-carrying frame bridge for `OpBitcast`. -/

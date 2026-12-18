@@ -83,7 +83,7 @@ def initial : Config := {}
 
 /-- The four instructions compute `16` into id 3. -/
 theorem prog_computes : (runTo prog 4 initial).vals 3 = some (.int 16 32) := by
-  decide
+  rfl
 
 
 /-- `OpTypeVector` with a positive element count declares the vector
