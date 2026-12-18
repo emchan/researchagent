@@ -382,8 +382,15 @@ NARROW_MENU_CSS = (
     'margin:0!important;padding:8px 10px;z-index:auto!important}'
     'nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,'
     'nav#sidebar ul{display:block;overflow-x:visible}'
-    '.outline-toggle,#navtoggle{display:none!important}'
-    'main,#main-content{margin-left:0!important}}')
+    '.outline-toggle,#navtoggle,#outline-toggle{display:none!important}'
+    'input[type="search"],#search,.search{position:static!important;margin:6px 0}'
+    'body{display:flex;flex-direction:column}'
+    'body>header,body>header.book{order:1}'
+    'body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,'
+    'body>#sidebar,body>.layout{order:2}'
+    'body>main,body>#main-content,body>.main-wrapper{order:3}'
+    'body>footer{order:4}'
+    'main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}')
 
 
 def narrow_menu_css():
