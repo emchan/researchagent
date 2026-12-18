@@ -181,4 +181,16 @@ theorem exec_icmp_vector_count {c : Config} {cmp : ICmp} {ty r a b comp : Id}
       .wrong "an integer comparison's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- A componentwise float operation whose operand does not have the
+result vector's component count reports `wrong`. -/
+theorem exec_fbin_vector_count {c : Config} {op : FOp} {ty r a b comp : Id}
+    {n w : Nat} {xs ys : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float w))
+    (ha : c.vals a = some (.vec xs)) (hb : c.vals b = some (.vec ys))
+    (hlen : xs.length ≠ n) :
+    exec (.fbin op ty r a b) c =
+      .wrong "a float operation's operands do not have the result type's component count" := by
+  simp [exec, hty, htc, ha, hb, hlen]
+
 end PtxSem.Spirv

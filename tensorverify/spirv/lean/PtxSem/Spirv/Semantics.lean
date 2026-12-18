@@ -312,6 +312,19 @@ modelled. Both operands and the result are reduced modulo `2 ^ w`. -/
 def floatBin (op : FOp) (w : Nat) (x y : Int) : Option Int :=
   (floatCore op w (x % 2 ^ w) (y % 2 ^ w)).map (fun z => z % 2 ^ w)
 
+/-- The componentwise float operation on two component lists at the
+result type's width: `none` where the shapes disagree or a component
+is not a float of that width (or the operation is undefined on a
+component). -/
+def Val.zipFbin (op : FOp) (w : Nat) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .float x w1 :: xs, .float y w2 :: ys =>
+    if w1 = w ∧ w2 = w then
+      (floatBin op w x y).bind fun z =>
+        (zipFbin op w xs ys).map fun zs => .float (z % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
+
 /-- A representative of an integer's residue is its own residue (the `2 ^ w`
 form used by the SPIR-V semantics). -/
 theorem emod_pow2_self (x : Int) (w : Nat) : x % 2 ^ w % 2 ^ w = x % 2 ^ w := by
@@ -585,6 +598,15 @@ def exec (i : Op) (c : Config) : Outcome :=
         | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
         | none => .wrong "float arithmetic is not modelled in this skeleton"
       else .wrong "a float operation's operands are not of the result type's width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some (.float w) =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipFbin op w xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "a float operation is undefined on a component or a component's width mismatches"
+        else .wrong "a float operation's operands do not have the result type's component count"
+      | _ => .wrong "a float operation's result vector component type is not a float"
     | _, _, _ => .wrong "a float operation's result type or operand is not a float"
   | .barrier => .next c
   | .controlBarrier _scope _mem _sem => .next c

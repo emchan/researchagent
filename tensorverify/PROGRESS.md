@@ -1799,3 +1799,45 @@ new linter warnings in the touched regions (the reported deprecated
 scalar sites shifted by the insertions); `#print axioms` — 8 new
 entries, all `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`
 (65-entry clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector float arithmetic (TensorLean 0515f25)
+
+Completing the vector-variant families:
+
+- **Syntax/exec**: `Val.zipFbin` — componentwise float operation
+  pairing components at the result type's float width (placed after
+  `floatBin`, which it uses); the `.fbin` exec case gains a vector
+  arm (component type `.float`, component-count guard
+  `exec_fbin_vector_count`).
+- **Symbolic**: `SymExpr.ofFOp` (only `fadd`/`fdiv` are modeled —
+  mirroring the scalar subset, which dispatches only those two) +
+  `SymVal.zipFbinS`; `symFAdd`/`symFDiv` gain vec cases and
+  `symFAdd_eq_vec`/`symFDiv_eq_vec` equations.
+- **Commutation**: `SymVal.zipFbinS_concrete` — the head is bridged
+  per operation by `rcases`-ing the supported-operations premise and
+  using `floatBin_emod_x/y` + `Option.getD_some` (exactly the scalar
+  proof's bridge); width-equality guard splits like the other
+  families.
+- **Soundness**: `symFAdd/symFDiv_vector_sound` + all four wrappers
+  each; the four fadd/fdiv frame bridges (frame + map variants)
+  split the `zipFbinS` match in the double-vec case (the same
+  `cases hz … <;> simp only [hz]` technique as the ibin frames).
+- **Gotchas**: `Val.zipFbin` initially landed before `floatBin` (same
+  class as the earlier `intBin`/`intCmp` placement issues — helpers
+  must follow their dependencies); the third double-docstring
+  occurrence (a stranded `/-- Symbolic OpFAdd -/` above the new
+  definition) — move the original docstring onto its own
+  declaration.
+- `SPIRV_PORT.md`: **the vector-variant families (integer
+  arithmetic, logical, comparisons, float) are complete**; the
+  remaining structured-CF item is general pairwise dominance beyond
+  the merge obligation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings; six
+cosmetic lints in the new frame fixes (unused `upd_ne` in the
+zip-none subgoal + `<;>` style hints — same class as the accepted
+ibin frame lints); `#print axioms` — 12 new entries, all
+`propext`/`Classical.choice`/`Quot.sound`, no `sorryAx` (77-entry
+clean census). Mirror synced (byte-identical).

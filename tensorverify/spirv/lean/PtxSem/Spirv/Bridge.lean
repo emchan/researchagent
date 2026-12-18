@@ -1466,7 +1466,24 @@ theorem step_fadd_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTer
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .add els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpFDiv` preserves term correspondence on non-destination registers. -/
@@ -1483,7 +1500,24 @@ theorem step_fdiv_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTer
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .div els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpFAdd` preserves real-SymRegs correspondence on non-destination registers. -/
@@ -1500,7 +1534,24 @@ theorem step_fadd_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.Ptx
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .add els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpFDiv` preserves real-SymRegs correspondence on non-destination registers. -/
@@ -1517,7 +1568,24 @@ theorem step_fdiv_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.Ptx
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .div els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpShiftLeftLogical` preserves real-SymRegs correspondence on non-destination registers. -/
