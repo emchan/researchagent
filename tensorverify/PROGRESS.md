@@ -1870,3 +1870,17 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 `grep sorry|admit` empty, zero `declaration uses sorry` warnings;
 `#print axioms` — both new theorems `propext` only, no `sorryAx`
 (77-entry clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — SPIRV_PORT consistency: dominance-remaining sentence removed (TensorLean)
+
+The §7 structured-CF paragraph still carried the pre-completion
+sentence "the full structured-control-flow discipline (general
+pairwise dominance, beyond the merge obligation) remains unmodeled"
+after the later dominance-completion statement had superseded it.
+Replaced with a pointer to `dominates_entry` + the `mergesDominate`
+obligations; a full-text scan now finds **zero** "remains unmodeled"
+markers in SPIRV_PORT.md — every previously-open model item is
+recorded as modeled, and the residual gaps live only in the declared
+"Still not done (remaining gaps, honest)" section (full Vulkan axiom
+set, path-carrying SymState theory, term-structure commuting bridge,
+coverage subset — the spike's declared scope boundary).
