@@ -1536,3 +1536,51 @@ container `Build completed successfully (4029 jobs)`, exit 0;
 commutation/matching + prior set + `prog_computes`):
 `propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
 synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector integer arithmetic (TensorLean b4c5029)
+
+Componentwise application of the total integer operations
+(add/sub/mul/and/or/xor) to vector-typed operands:
+
+- **Exec**: `Val.zipIBin` zips two component lists at the result type's
+  component width (each component must be an integer of that width;
+  shapes must agree); the `.ibin` exec case gains a vector branch —
+  the vector type's component id is looked up (`SpvTy.vector`'s
+  unresolved component id, resolved through the type table), the
+  component count is checked (`exec_ibin_vector_count` guard theorem).
+- **Symbolic**: `SymVal.zipOfIBin` pairs components at their own width
+  (as the scalar `symIBin` takes the width from the operand), through
+  `SymExpr.ofIBin`; `symIBin` gains the vec/vec case.
+- **Lemmas**: `eval_ofIBin_intBin` (the six-operation formula
+  correspondence — emod_add/sub/mul for the arithmetic, the
+  double-emod congruence for the bitwise, mirroring the scalar
+  proofs) and `SymVal.zipOfIBin_concrete` (the elementwise commutation
+  lemma: a successful concrete zip on realizing component lists is the
+  concretization of the symbolic one).
+- **Soundness**: `symIBin_vector_sound` + the full
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrapper family. The scalar
+  soundness and bridge families are premise-pinned to scalar types
+  (`hty : c.types ty = some (.int w sg)`), so the new vector exec
+  branch does not affect them — verified by the full build staying
+  green apart from the two bridge frame sites that case on operands
+  (`step_ibin_shl_matchTerms_frame` + map variant): the double-vec
+  case needs the `zipOfIBin` match split — `cases h : e` does not
+  rewrite occurrences under a `match` (dependent-elimination motive
+  limitation; probed), so the fix is `cases hz : e <;> simp only [hz]`.
+- **Design notes**: `simp only [...]` needs `List.map_cons` +
+  `SymVal.concrete` in the set to reduce `zipIBin` over mapped
+  component lists (nested-recursion `SymVal.concrete` does not reduce
+  by defeq); `induction ... generalizing` yields implicit binders, so
+  the IH applies as `@ih ...`.
+- `SPIRV_PORT.md`: vector integer arithmetic recorded as modeled;
+  remaining = vector div/mod, shifts, float, comparison and logical
+  variants (would extend the divmod/shl/shr/fbin/icmp families
+  elementwise) + nesting/dominance validation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` on 35 theorems (8 new: eval_ofIBin_intBin,
+zipOfIBin_concrete, symIBin_vector_sound + 4 wrappers,
+exec_ibin_vector_count): `propext`/`Classical.choice`/`Quot.sound`
+only, no `sorryAx`. Mirror synced (byte-identical).

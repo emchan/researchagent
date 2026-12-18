@@ -655,7 +655,34 @@ theorem step_ibin_shl_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → Sy
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipOfIBin op els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | int w e => simp
+          | ptr sc e => simp
+          | float w e => simp
+        | int w e =>
+          cases vb with
+          | int w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | float w e => simp
+          | vec els => simp
+        | ptr sc e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
+        | float w e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Map variant of `step_ibin_shl_matchTerms_frame`. -/
@@ -673,7 +700,34 @@ theorem step_ibin_shl_matchTermsMap_frame {t : ITy} {st : SymState}
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipOfIBin op els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | int w e => simp
+          | ptr sc e => simp
+          | float w e => simp
+        | int w e =>
+          cases vb with
+          | int w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | float w e => simp
+          | vec els => simp
+        | ptr sc e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
+        | float w e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Path-carrying frame bridge for `.ibin IOp.shl`. -/

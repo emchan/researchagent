@@ -121,4 +121,16 @@ theorem exec_typeMatrix_zero {c : Config} {ty col : Id} :
       .wrong "OpTypeMatrix: the column count must be positive" := by
   simp [exec]
 
+/-- A componentwise integer operation whose operand does not have the
+result vector's component count reports `wrong`. -/
+theorem exec_ibin_vector_count {c : Config} {op : IOp} {ty r a b comp : Id}
+    {n w : Nat} {sg : Bool} {xs ys : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.int w sg))
+    (ha : c.vals a = some (.vec xs)) (hb : c.vals b = some (.vec ys))
+    (hlen : xs.length ≠ n) :
+    exec (.ibin op ty r a b) c =
+      .wrong "an integer operation's operands do not have the result type's component count" := by
+  simp [exec, hty, htc, ha, hb, hlen]
+
 end PtxSem.Spirv

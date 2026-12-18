@@ -180,6 +180,18 @@ def intBin (op : IOp) (w : Nat) (signed : Bool) (x y : Int) : Option Int :=
       some (if signed then x.tdiv ((2 : Int) ^ y.toNat) else x / ((2 : Int) ^ y.toNat))
     else none
 
+/-- The componentwise integer binary operation on two component lists:
+`none` where the shapes disagree or a component is not an integer of the
+result type's width (the operation is undefined on a component). -/
+def Val.zipIBin (op : IOp) (w : Nat) (sg : Bool) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .int x w1 :: xs, .int y w2 :: ys =>
+    if w1 = w ∧ w2 = w then
+      (intBin op w sg x y).bind fun z =>
+        (zipIBin op w sg xs ys).map fun zs => .int (z % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
+
 /-- The two's-complement interpretation of the width-`w` unsigned
 representative `z` (as stored: `0 ≤ z < 2 ^ w`). -/
 def signedOf (w : Nat) (z : Int) : Int :=
@@ -400,6 +412,15 @@ def exec (i : Op) (c : Config) : Outcome :=
         | some z => .next (c.setVal r (.int (z % 2 ^ w) w))
         | none => .wrong "an integer operation is undefined on its operands (division by zero or a shift past the width)"
       else .wrong "an integer operation's operands are not of the result type's width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some (.int w s) =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipIBin op w s xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "an integer operation is undefined on a component or a component's width mismatches"
+        else .wrong "an integer operation's operands do not have the result type's component count"
+      | _ => .wrong "an integer operation's result vector component type is not an integer"
     | _, _, _ => .wrong "an integer operation's result type or operand is not an integer"
   | .icmp cmp ty r a b =>
     match c.types ty, c.vals a, c.vals b with
