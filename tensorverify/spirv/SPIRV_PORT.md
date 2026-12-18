@@ -72,6 +72,60 @@ reasoning that PTX expresses with proxies and mbarriers; and SPIR-V has no
 mbarrier/TMA/tensor-memory concepts, so kernels that rely on them do not port
 without extensions or a different decomposition.
 
+### 3.1 Instruction-level correspondence for the modeled subset (SPIR-V → PTX)
+
+The concept table above is structural; this is the **semantic
+correspondence**, at three levels, each row naming the theorem that
+establishes it. The connection point to TensorLean's existing PTX
+semantics is `SymExpr.toTerm : ITy → SymExpr → SymTerm` (in
+`lean/PtxSem/Spirv/Bridge.lean`), with the operator maps
+`IOp.toIBin` and `ICmp.toCmp`/`ICmp.setpTy`.
+
+**Level 1 — expressions.** `SymExpr.toTerm_eval`: for every
+`Supported` expression (constants, variables, add/sub/mul, bitwise at
+the result width) under an unsigned integer type, the PTX term's
+`SymTerm.eval` equals the SPIR-V `SymExpr.eval` modulo the width;
+`SymExpr.toTerm_simplifyFold` is the structural commuting square with
+constant folding.
+
+**Level 2 — instructions** (the commuting square: concrete `exec` ↔
+symbolic step ↔ PTX term register file):
+
+| SPIR-V (modeled subset) | PTX form | correspondence theorems |
+|---|---|---|
+| `OpConstant`, variable reads | `SymTerm.const (z % 2^bits)`, `SymTerm.var (.param x w)` | `SymExpr.toTerm_eval` (const/var cases) |
+| `OpIAdd`/`OpISub`/`OpIMul` (`.ibin` add/sub/mul) | `Fn2.ibin` via `IOp.toIBin` (`add`/`sub`/`mul.lo`) | `fn2_eval_ibin_unsigned`, `SymExpr.toTerm_eval`, `symIBin_sound`, `step_ibin_sound`, `symIBin_matchTerms`, `step_ibin_matchTerms(Map)` |
+| `OpBitwise*` (and/or/xor) | `Fn2.ibin and/or/xor` | `symIBin_bitwise_sound`, `step_ibin_bitwise_matchTerms(Map)` |
+| `OpSDiv`/`OpUDiv`/`OpSMod`/`OpUMod` | `Fn2.ibin div/rem` | mapped by `toTerm`; **outside the `Supported` eval fragment** (honest gap — the div-by-zero/signedness conventions are not yet related at eval level); register level: `symIBin_divmod_sound`, `step_ibin_divmod_matchTerms(Map)` |
+| `OpShiftRight*` (in-`.ibin`) and `OpShiftLeftLogical` | `Fn2.shl`/`Fn2.shr` | `symIBin_shl_sound`, `symIBin_shr_sound`, `step_ibin_shl/shr_matchTerms(_frame)`, `step_shl_matchTerms_frame` — also outside the eval fragment |
+| `OpIEqual` and friends (`.icmp`) | `Fn2.setp (ICmp.toCmp c) (ICmp.setpTy t c)` | `symIcmp_sound`, `symIcmp_matchTerms`, `step_icmp_matchTerms(Map)` — also outside the eval fragment |
+| `OpLogicalAnd`/`OpLogicalOr` | `Fn2.ibin and/or` on the 0/1 representation | `symLogicalAnd/Or_sound`, `step_logicalAnd/Or_matchTerms(Map)` |
+| `OpLogicalNot` | xor-with-1 term | `symLogicalNot_sound`, `step_logicalNot_matchTerms(Map)` |
+| `OpSNegate` | PTX negation | `symNeg_sound`, `symNeg_matchTermsMap`, `step_neg_matchTerms(_frame)` |
+| `OpCopyObject` | register copy | `symCopy_sound`, `symCopy_matchTerms`, `step_copy_matchTerms(Map)` |
+| `OpUConvert`/`OpSConvert` | width-reducing conversion | `symUConvert_sound`; **frame-only** (`step_uconvert/sconvert_matchTerms_frame`) — the destination's term shape changes |
+| `OpSelect` | conditional merge of the two operand terms | `symSelect_sound`, `step_select_matchTerms(_frame)` |
+| `OpBitcast` | value-level tag swap (no term change) | `symBitcast_sound`, `step_bitcast_matchTerms_frame` |
+| `OpFAdd`/`OpFDiv` | PTX float arithmetic | `symFAdd/FDiv_sound`; **frame-only** (`step_fadd/fdiv_matchTerms_frame`) — float values carry no PTX term (`SymVal.toTerm` returns `none`) |
+| `OpLoad`/`OpStore` | PTX memory | correspondence at the `Match`/`MatchMem` level (`SMem.concrete` ↔ memory), not terms: `symLoad/symStore_sound`, `step_load/store_sound`, `step_store_matchTerms(Map)` |
+| `OpAtomic*` | PTX atomics | `step_atom_matchTerms(Map)`, `stepPaths_atom_matchTermsMap` |
+| `OpBarrier`/`OpControlBarrier`/`OpMemoryBarrier`/`OpReturn` | `bar.sync`/`membar`/exit | `step_barrier/controlBarrier/memoryBarrier/return_matchTerms*` (frame) |
+| `OpLabel`/`OpBranch`/`OpBranchConditional`/`OpLoopMerge`/`OpSelectionMerge` | program counter | pc-level: `step_branch_pc`, `step_branchConditional_pc`, plus `step_label/branch/branchConditional/loopMerge/selectionMerge_matchTerms*`; `Match` does not relate the pc (documented) |
+| `OpComposite*` and vector arithmetic | no PTX term counterpart (`SymVal.toTerm` is `none` for non-scalars) | SPIR-V-internal soundness only (`symComposite*_sound`, `sym*_vector_sound`); term correspondence not claimed (honest gap) |
+| `OpType*`/`OpVariable` declarations | — | `Match` does not relate types, so no correspondence obligation (documented) |
+
+**Level 3 — programs.** Each symbolic step matches a concrete step
+(`step_*_sound`) and preserves the PTX term file outside the
+destination (`step_*_matchTerms*`), so by induction a whole module's
+execution preserves the correspondence; the pc is deliberately not
+related by `Match`. The **translation-validation witness** is
+`lean/PtxSem/Spirv/Correspondence.lean`: `prog_translation_validates`
+shows the example kernel `prog` computes the same value in both
+readings — the SPIR-V driver reaches `16 = 7 + 9` in id `3`
+(`prog_computes`) and the PTX term of the kernel's result expression
+evaluates to `16` — with `prog_result_toTerm_eval` deriving the term
+side from the general `SymExpr.toTerm_eval`.
+
 ## 4. Trust boundaries
 
 On the PTX side the chain is: CUDA/Triton source → PTX → `ptxas` → SASS →
