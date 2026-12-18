@@ -377,8 +377,11 @@ Per user request, the bring-up target set now considers three GPUs:
   example kernel computes `16` in both the SPIR-V and PTX-term
   readings (`prog_computes` + `prog_result_toTerm_eval`, an instance
   of the general bridge).
-- **Note (queued, not started): look into verifying the Vulkan Flash Attention kernel in
-  GGML** (ggml-vulkan backend) against the SPIR-V semantics.
+- **Note (done 2026-12-17): look into verifying the Vulkan Flash Attention kernel in
+  GGML** (ggml-vulkan backend) against the SPIR-V semantics. *Investigated — findings below
+  (2026-12-17): does not fit the current subset as-is (loops/back-edges, access chains,
+  GLSL.std.450 exp/tanh, subgroup ops, integer dot product, quantized dequant paths);
+  memory-model/barrier structure and straight-line arithmetic slices do fit.*
 - **Task (queued, not started): create `SPIR-V-port-summary.html`** — a Feynman-style,
   college-freshman-level explanation of the SPIR-V port: what the port is and why it
   exists, the methodology (log-axiomatic mock-up model + clause-by-clause mechanisation of
@@ -1936,3 +1939,90 @@ included), exit 0; `grep sorry|admit` empty, zero
 `declaration uses sorry` warnings; `#print axioms` on the two new
 theorems: `propext`/`Classical.choice`/`Quot.sound` only, no
 `sorryAx` (79-entry clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Queued note: ggml Vulkan Flash Attention vs the SPIR-V semantics (investigation)
+
+**Source studied** — `ggml-org/ggml` @ master, fetched 2026-12-17,
+`src/ggml-vulkan/vulkan-shaders/` (file inventory from the GitHub
+tree pages; `flash_attn.comp` fetched in full, ~600 lines):
+
+- main kernel `flash_attn.comp` + shared machinery
+  `flash_attn_base.glsl`, `fa_types.glsl`, `flash_attn_dequant.glsl`,
+  `flash_attn_mmq_funcs.glsl`, `flash_attn_decode_quant.glsl`,
+  `dot_product_funcs.glsl`;
+- variants: `flash_attn_prefill.comp`,
+  `flash_attn_decode_phase_1/2.comp`, `flash_attn_cm1/cm2(_flip).comp`,
+  `flash_attn_mask_opt.comp`, `flash_attn_kv_rows_copy.comp`,
+  `flash_attn_split_k_reduce.comp`, `flash_attn_sparse_compact.comp`.
+
+**What the kernel does** (from the fetched source): tiled
+FlashAttention — Q/K/V tiles staged through workgroup `shared`
+arrays, per-tile `dot_product(Qf, K_Tf, …)` Q·Kᵀ scores, online
+softmax (running max `Mf`, sum `Lf`, rescale of the output `Of`),
+ALiBi slopes, causal/bias mask staging through `masksh` with
+`barrier()` phases, subgroup reductions
+(`subgroupShuffleXor`/`subgroupAll`/`subgroupClusteredMax/Add`),
+f16/f32 inputs (`FLOAT_TYPEV4`/`f16vec4` buffers), optional
+quantized-K MMQ path (`dotPacked4x8EXT`, `pack32`, nibble/byte
+dequant block math), logit softcap (`tanh`), sink tokens, and
+split-k resolve (`exp`, reciprocal, `clamp`).
+
+**Fit against the modeled subset** (SPIRV_PORT §3/§3.1/§5):
+
+*Fits today (per-instruction):* SSBO/push-constant/shared storage
+classes with loads/stores; `barrier()` → `OpControlBarrier`
+(workgroup scope, modeled as a frame/no-op instruction);
+uint32 index arithmetic — the full twelve `IOp`s, `icmp`,
+select/ternaries; `vec4`/`f16vec4` → `OpTypeVector` + the
+`Val.vec` composites modeled this session; float add/sub/mul/div at
+the exec level (`floatBin`, exact IEEE-75416/32/64).
+
+*Missing — blocks verification as-is:*
+
+1. **Loops / back-edges**: `for (j = start_j; j < end_j; ++j)` and
+   the unrolled-loop remnants → `OpLoopMerge` with a back-edge; the
+   subset is forward-jump only (`Module.branchesForward` forbids
+   back-edges) — no loop construct is modeled.
+2. **Buffer indexing**: `data_qv4[q_idx]`, `kvsh[…]`, `Of[r][d]` →
+   `OpAccessChain`/`OpInBoundsAccessChain` and array values — the
+   subset has no access-chain instruction at all (0 matches in
+   `Syntax.lean`); `OpCompositeExtract` alone does not cover
+   pointer arithmetic into SSBOs/shared arrays.
+3. **GLSL.std.450 extended instructions**: `exp`, `tanh` (softcap),
+   `clamp` → `OpExtInst` — not in the subset.
+4. **Subgroup/group ops**: `subgroupShuffleXor`, `subgroupAll`,
+   `subgroupClusteredMax/Add`, `gl_SubgroupInvocationID`,
+   `gl_NumSubgroups` → `OpGroupNonUniform*` — concept-mapped in §3
+   but not modeled.
+5. **Integer dot product**: `dotPacked4x8EXT`
+   (`GL_EXT_integer_dot_product`) in the MMQ path.
+6. **Quantized dequant paths**: Q4_*/Q5_*/Q8_0/IQ* block math,
+   `dequantize4`, `pack32`/`i8vec4` packing — a quantization theory
+   beyond the subset.
+7. **Symbolic float sub/mul**: exec `floatBin` computes all four
+   float operations, but the symbolic layer dispatches only
+   `OpFAdd`/`OpFDiv` (`stepRegs` has no `symFSub`/`symFMul`).
+
+**Verdict.** The ggml Vulkan flash-attention family **cannot be
+verified against the current semantics as-is** (gaps 1–6 above).
+What is verifiable today: its memory-model skeleton — the
+workgroup-barrier/shared-memory phase structure maps onto
+`OpControlBarrier` + `Workgroup` storage + the modeled Vulkan
+clauses — and the straight-line arithmetic between barriers (twelve
+`IOp`s, `icmp`, `select`, `fadd`/`fdiv`, composites).
+
+**Path to verification** (ordered against §5's phases):
+1. `OpAccessChain` + array indexing (unblocks all buffer access);
+2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
+3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
+   concept-mapped);
+4. `OpExtInst` for `exp`/`tanh` with an axiomatized or
+   float-validated semantics;
+5. a structured loop construct (relax `branchesForward` to
+   SPIR-V-shaped back-edges: continue-target → header);
+6. integer dot product + a quantization block theory for the MMQ
+   path.
+
+A first bounded target would be a forward-only, barrier-delimited
+FA tile slice (Q·K dot + softmax rescale, no loops, no subgroup
+reductions) once access chains exist.
