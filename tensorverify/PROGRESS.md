@@ -1735,3 +1735,37 @@ simp warnings are pre-existing scalar sites shifted by the
 insertions); `#print axioms` — 13 new entries, all
 `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx` (49-entry
 clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector logical not (TensorLean 4aa64d9)
+
+Completing the vector logical family:
+
+- **Syntax/exec**: `Val.mapNot` — componentwise xor-with-one, each
+  component carrying its own width (mirroring the scalar
+  operand-width formula; no type-supplied width, like and/or). The
+  `.logicalNot` exec case gains a vector arm (component type `.bool`,
+  component-count guard `exec_logicalNot_vector_count`).
+- **Symbolic**: `SymVal.mapNotS` + the `symLogicalNot` vec case
+  (elements are not simplified — the design-b composite treatment —
+  so no `eval_simplify` bridge is needed); `symLogicalNot_eq_vec`
+  is the register-update equation.
+- **Lemmas**: `eval_bxor_one` (the xor-with-one formula
+  correspondence — both sides identical after unfolding `eval`) and
+  `SymVal.mapNotS_concrete` (commutation by induction, head bridged
+  through `eval_bxor_one`).
+- **Soundness**: `symLogicalNot_vector_sound` + all four wrappers;
+  gotcha — the exec-unfold simp must include `htc` (the component
+  type hypothesis), otherwise `split` hits the unreduced
+  `match c.types comp` and the dependent elimination fails with a
+  `Decidable.rec` motive error.
+- `SPIRV_PORT.md`: vector logical family (and/or/not) complete;
+  remaining vector variants = float arithmetic and comparisons.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions (the two reported
+unused-simp warnings are pre-existing scalar sites shifted by the
+insertions); `#print axioms` — 8 new entries, all
+`propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`. Mirror
+synced (byte-identical).

@@ -206,6 +206,16 @@ def Val.zipLogical (op : IOp) : List Val → List Val → Option (List Val)
     else none
   | _, _ => none
 
+/-- The componentwise logical negation on a component list: `none`
+where a component is not an integer (each component carries its own
+width, as in the scalar operation). -/
+def Val.mapNot : List Val → Option (List Val)
+  | [] => some []
+  | .int x w :: xs =>
+    (mapNot xs).map fun zs =>
+      .int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w).toNat)) % 2 ^ w) w :: zs
+  | _ => none
+
 /-- The two's-complement interpretation of the width-`w` unsigned
 representative `z` (as stored: `0 ≤ z < 2 ^ w`). -/
 def signedOf (w : Nat) (z : Int) : Int :=
@@ -494,6 +504,15 @@ def exec (i : Op) (c : Config) : Outcome :=
     match c.types ty, c.vals a with
     | some .bool, some (.int x w') =>
       .next (c.setVal r (.int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w').toNat)) % 2 ^ w') w'))
+    | some (.vector comp n), some (.vec xs) =>
+      match c.types comp with
+      | some .bool =>
+        if xs.length = n then
+          match Val.mapNot xs with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "OpLogicalNot: a component is not an integer"
+        else .wrong "OpLogicalNot: the operand does not have the result type's component count"
+      | _ => .wrong "OpLogicalNot: the result vector component type is not a bool"
     | some .bool, _ => .wrong "OpLogicalNot: the operand is not an integer"
     | _, _ => .wrong "OpLogicalNot: the result type is not a bool"
   | .compositeConstruct ty r xs =>

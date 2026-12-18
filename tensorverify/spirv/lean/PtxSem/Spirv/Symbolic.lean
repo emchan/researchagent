@@ -1498,11 +1498,21 @@ theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Co
   | ptr sc a0 => simp [exec, hcv, SymVal.concrete] at hexec
   | vec xs => simp [exec, hcv, SymVal.concrete] at hexec
 
+/-- The componentwise symbolic logical negation. -/
+def SymVal.mapNotS : List SymVal → Option (List SymVal)
+  | [] => some []
+  | .int w e :: xs => (mapNotS xs).map fun zs => .int w (.bxor w e (.const 1)) :: zs
+  | _ => none
+
 /-- Symbolic `OpLogicalNot`: the negation of the 0/1 boolean
 representation (`xor` with 1 on the simplified operand). -/
 def SymRegs.symLogicalNot (s : SymRegs) (r a : Id) : SymRegs :=
   match (s a).map SymVal.simplify with
   | some (.int w e) => upd s r (some (.int w (.bxor w e (.const 1))))
+  | some (.vec xs) =>
+    match SymVal.mapNotS xs with
+    | some vs => upd s r (some (.vec vs))
+    | none => s
   | _ => s
 
 theorem SymRegs.symLogicalNot_eq {s : SymRegs} {r a : Id} {w : Nat} {e : SymExpr}
@@ -1510,6 +1520,11 @@ theorem SymRegs.symLogicalNot_eq {s : SymRegs} {r a : Id} {w : Nat} {e : SymExpr
     s.symLogicalNot r a =
       upd s r (some (.int w (.bxor w e.simplify (.const 1)))) := by
   simp [SymRegs.symLogicalNot, SymVal.simplify, ha]
+
+theorem SymRegs.symLogicalNot_eq_vec {s : SymRegs} {r a : Id} {xs vs : List SymVal}
+    (ha : s a = some (.vec xs)) (hz : SymVal.mapNotS xs = some vs) :
+    s.symLogicalNot r a = upd s r (some (.vec vs)) := by
+  simp [SymRegs.symLogicalNot, SymVal.simplify, ha, hz]
 
 /-- **Step soundness for `OpLogicalAnd`.** The exec formula is the
 symbolic `band` evaluation on the width-reduced operands, so the Match
@@ -2833,6 +2848,42 @@ theorem SymVal.zipLogical_concrete {σ : Nat → Int} {op : IOp}
     | float w1 e1 => simp [Val.zipLogical, SymVal.concrete] at hcon
     | vec vs => simp [Val.zipLogical, SymVal.concrete] at hcon
 
+/-- The symbolic xor-with-one formula evaluates to the concrete one
+modulo the width. -/
+theorem eval_bxor_one (σ : Nat → Int) (w : Nat) (e : SymExpr) :
+    SymExpr.eval σ (SymExpr.bxor w e (.const 1)) % 2 ^ w =
+      Int.ofNat (Nat.xor ((SymExpr.eval σ e % 2 ^ w).toNat)
+        (((1 : Int) % 2 ^ w).toNat)) % 2 ^ w := by
+  simp [SymExpr.eval]
+
+/-- The componentwise symbolic logical negation commutes with
+concretization. -/
+theorem SymVal.mapNotS_concrete {σ : Nat → Int} {xs : List SymVal} {zs : List Val}
+    (hcon : Val.mapNot (xs.map (SymVal.concrete σ)) = some zs) :
+    ∃ zs', SymVal.mapNotS xs = some zs' ∧ zs = zs'.map (SymVal.concrete σ) := by
+  induction xs generalizing zs with
+  | nil =>
+    simp [Val.mapNot] at hcon
+    subst hcon
+    exact ⟨[], rfl, rfl⟩
+  | cons x xs ih =>
+    cases x with
+    | int w1 e1 =>
+      simp only [Val.mapNot, SymVal.concrete, List.map_cons] at hcon
+      cases hz : Val.mapNot (xs.map (SymVal.concrete σ)) with
+      | none => simp [hz] at hcon
+      | some zst =>
+        simp only [hz, Option.map_some, Option.some.injEq] at hcon
+        subst hcon
+        obtain ⟨zs', hmap, heq⟩ := @ih zst hz
+        refine ⟨.int w1 (.bxor w1 e1 (.const 1)) :: zs', ?_, ?_⟩
+        · simp [SymVal.mapNotS, hmap]
+        · simp only [List.map_cons, SymVal.concrete, heq]
+          rw [(eval_bxor_one σ w1 e1).symm]
+    | ptr sc a1 => simp [Val.mapNot, SymVal.concrete] at hcon
+    | float w1 e1 => simp [Val.mapNot, SymVal.concrete] at hcon
+    | vec vs => simp [Val.mapNot, SymVal.concrete] at hcon
+
 /-- **Step soundness for the componentwise integer operation on
 vectors.** The component type supplies the width; `MatchVec` realizes
 the components positionally, and the elementwise zip commutes with
@@ -2975,6 +3026,57 @@ theorem symLogicalOr_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {
       cases hexec
       obtain ⟨zs', hzip, heq⟩ := SymVal.zipLogical_concrete (by simp) hz
       rw [SymRegs.symIBin_eq_vec ha hb hzip]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for the componentwise logical negation on
+vectors**: each component carries its own width, `MatchVec` realizes
+the components positionally. -/
+theorem symLogicalNot_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r x comp : Id} {n : Nat} {xs : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (hx : s x = some (.vec xs))
+    (hexec : exec (.logicalNot ty r x) c = .next c') :
+    Match σ (s.symLogicalNot r x) sm c' := by
+  have hcx : c.vals x = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 x xs hx
+  simp only [exec, hty, htc, hcx] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.mapNot (xs.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hmap, heq⟩ := SymVal.mapNotS_concrete hz
+      rw [SymRegs.symLogicalNot_eq_vec hx hmap]
       refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         by_cases hjr : j = r
@@ -4807,6 +4909,53 @@ theorem stepPaths_logicalOr_vector_sound {σ : Nat → Int} {st : SymState} {sm 
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_logicalOr_vector_sound hM hty htc ha hb hexec)
+
+/-- Step soundness for the componentwise logical negation on vectors
+through `SymState`. -/
+theorem step_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x comp : Id} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (hx : st.regs x = some (.vec xs))
+    (hexec : exec (.logicalNot ty r x) c = .next c') :
+    MatchWith σ (st.step sm (.logicalNot ty r x)).1 (st.step sm (.logicalNot ty r x)).2 c' :=
+  ⟨symLogicalNot_vector_sound hM.1 hty htc hx hexec, hM.2⟩
+
+/-- The simplified componentwise logical vector negation step is sound. -/
+theorem stepSimp_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x comp : Id} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (hx : st.regs x = some (.vec xs))
+    (hexec : exec (.logicalNot ty r x) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.logicalNot ty r x)).1 (st.stepSimp sm (.logicalNot ty r x)).2 c' :=
+  simplify_matchWith_sound (step_logicalNot_vector_sound hM hty htc hx hexec)
+
+/-- The pre-simplified componentwise logical vector negation step is sound. -/
+theorem stepPre_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x comp : Id} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (hx : st.simplify.regs x = some (.vec xs))
+    (hexec : exec (.logicalNot ty r x) c = .next c') :
+    MatchWith σ (st.stepPre sm (.logicalNot ty r x)).1 (st.stepPre sm (.logicalNot ty r x)).2 c' :=
+  step_logicalNot_vector_sound (simplify_matchWith_sound hM) hty htc hx hexec
+
+/-- Path-sensitive componentwise logical vector negation step soundness. -/
+theorem stepPaths_logicalNot_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x comp : Id} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (hx : st.regs x = some (.vec xs))
+    (hexec : exec (.logicalNot ty r x) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.logicalNot ty r x) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_logicalNot_vector_sound hM hty htc hx hexec)
 
 
 theorem stepPaths_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}

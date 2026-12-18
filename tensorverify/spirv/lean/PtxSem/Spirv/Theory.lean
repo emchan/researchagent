@@ -157,4 +157,16 @@ theorem exec_logicalOr_vector_count {c : Config} {ty r a b comp : Id}
       .wrong "a logical operation's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- A componentwise logical negation whose operand does not have the
+result vector's component count reports `wrong`. -/
+theorem exec_logicalNot_vector_count {c : Config} {ty r x comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (hx : c.vals x = some (.vec xs))
+    (hlen : xs.length ≠ n) :
+    exec (.logicalNot ty r x) c =
+      .wrong "OpLogicalNot: the operand does not have the result type's component count" := by
+  simp [exec, hty, htc, hx, hlen]
+
 end PtxSem.Spirv
