@@ -125,19 +125,27 @@ theorem not_branchesForward_cond_back :
 
 /-- The six-instruction construct satisfies the whole bounded
 structured-control-flow discipline: targets resolve, the merge points
-forward, the conditional branch jumps forward to its labels, and no
-branch escapes the block. -/
+forward, the conditional branch jumps forward to its labels, no
+branch escapes the block, and the merge instruction dominates every
+position up to its target. -/
 theorem cfDiscipline_branchConditional :
     Module.cfDiscipline
       #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
         .label 3, .label 4, .label 5] := by
-  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p
     fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;> simp)
+  · intro p
+    fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;>
+      (intro h; cases h with
+        | step a b c ha hn ht =>
+          simp [Module.Next, Op.isJump] at hn
+          subst hn
+          exact Module.AvReaches_start_avoid ht))
 
 /-- A branch inside a structured block that jumps past the block's
 merge target does not satisfy the nesting discipline. -/
@@ -155,6 +163,48 @@ theorem blocksNest_loopMerge :
     Module.blocksNest #[.loopMerge 3 0, .branch 2, .label 1, .label 2] := by
   intro p
   fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;> simp)
+
+/-- In the six-instruction construct the merge instruction dominates
+every position from itself through its merge target: no path from the
+entry reaches the merge block without landing on the merge
+instruction. -/
+theorem mergesDominate_branchConditional :
+    Module.mergesDominate
+      #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
+        .label 3, .label 4, .label 5] := by
+  intro p
+  fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;>
+    (intro h; cases h with
+      | step a b c ha hn ht =>
+        simp [Module.Next, Op.isJump] at hn
+        subst hn
+        exact Module.AvReaches_start_avoid ht))
+
+/-- A non-entry position does not dominate the entry (the empty
+path at the entry avoids it), showing the predicate discriminates
+non-entry pairs. -/
+theorem not_dominates_late_entry :
+    ¬ Module.dominates
+      #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
+        .label 3, .label 4, .label 5] 5 0 := by
+  intro h
+  exact h (Module.AvReaches.done 0 (by simp))
+
+/-- A branch before the merge jumps straight to the merge target, so
+the merge instruction does not dominate its block (the path
+entry → branch → merge target avoids the merge instruction). -/
+theorem not_mergesDominate_branch_skips_merge :
+    ¬ Module.mergesDominate
+      #[.label 0, .branch 5, .selectionMerge 5 0, .label 1, .label 2, .label 3] := by
+  intro h
+  have h2 := h ⟨2, by simp⟩
+  have hd := h2 5 (by simp) (by simp)
+  have h' : ¬ Module.AvReaches
+      #[.label 0, .branch 5, .selectionMerge 5 0, .label 1, .label 2, .label 3]
+      2 0 5 := hd
+  exact h' (Module.AvReaches.step 0 1 5 (by simp) (by simp [Module.Next, Op.isJump])
+    (Module.AvReaches.step 1 5 5 (by simp) (by simp [Module.Next, Op.isJump])
+      (Module.AvReaches.done 5 (by simp))))
 
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
@@ -1426,7 +1476,24 @@ theorem step_fadd_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTer
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .add els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpFDiv` preserves term correspondence on non-destination registers. -/
@@ -1443,7 +1510,24 @@ theorem step_fdiv_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTer
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .div els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpFAdd` preserves real-SymRegs correspondence on non-destination registers. -/
@@ -1460,7 +1544,24 @@ theorem step_fadd_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.Ptx
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .add els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpFDiv` preserves real-SymRegs correspondence on non-destination registers. -/
@@ -1477,7 +1578,24 @@ theorem step_fdiv_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.Ptx
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipFbinS .div els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | float w e => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | float w e =>
+          cases vb with
+          | vec els2 => simp
+          | float w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | int w e => simp
+        | ptr sc e => cases vb <;> simp
+        | int w e => cases vb <;> simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- `OpShiftLeftLogical` preserves real-SymRegs correspondence on non-destination registers. -/

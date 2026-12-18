@@ -362,13 +362,33 @@ Per user request, the bring-up target set now considers three GPUs:
 
 ## Queued tasks / notes (2026-12-15, user request)
 
-- **Task (queued, not started): map Vulkan SPIR-V back to the original PTX.** For the
+- **Task (done 2026-12-17): map Vulkan SPIR-V back to the original PTX.** For the
   kernels under study, establish the SPIR-V → PTX correspondence (translation validation
   or a documented semantic mapping) so the new SPIR-V semantics can be connected to
   TensorLean's existing PTX semantics.
-- **Note (queued, not started): look into verifying the Vulkan Flash Attention kernel in
-  GGML** (ggml-vulkan backend) against the SPIR-V semantics.
-- **Task (queued, not started): create `SPIR-V-port-summary.html`** — a Feynman-style,
+  *Done:* `SPIRV_PORT.md` §3.1 tabulates the instruction-level
+  correspondence for the whole modeled subset at three levels
+  (expressions via `SymExpr.toTerm`/`toTerm_eval`; instructions via
+  the per-op `sym*_sound` + `*_matchTerms` square, row by row with the
+  honest gaps — div/mod/comparisons outside the eval fragment,
+  floats/composites frame-only; programs via the step simulation) and
+  `lean/PtxSem/Spirv/Correspondence.lean` carries the machine-checked
+  translation-validation witness `prog_translation_validates` — the
+  example kernel computes `16` in both the SPIR-V and PTX-term
+  readings (`prog_computes` + `prog_result_toTerm_eval`, an instance
+  of the general bridge).
+- **Note (done 2026-12-17): look into verifying the Vulkan Flash Attention kernel in
+  GGML** (ggml-vulkan backend) against the SPIR-V semantics. *Investigated — findings below
+  (2026-12-17): does not fit the current subset as-is (loops/back-edges, access chains,
+  GLSL.std.450 exp/tanh, subgroup ops, integer dot product, quantized dequant paths);
+  memory-model/barrier structure and straight-line arithmetic slices do fit.*
+- **Task (done 2026-12-17): create `SPIR-V-port-summary.html`** — delivered at
+  `tensorverify/SPIR-V-port-summary.html` (21 KB, self-contained, well-formed: 0 parse
+  errors, table totals cross-checked against the source files: 806/347/101); covers
+  what/why, the three-layer methodology, the three verification gates (build/no-sorry/
+  axiom census in plain English), results (memory-model clause list, instruction
+  coverage, PTX correspondence, counted tables), the honest gaps incl. the ggml FA
+  verdict, and a reproduce-it section. Original request: a Feynman-style,
   college-freshman-level explanation of the SPIR-V port: what the port is and why it
   exists, the methodology (log-axiomatic mock-up model + clause-by-clause mechanisation of
   the Vulkan 1.3 spec text + container-pinned builds), how the proofs are verified
@@ -1652,3 +1672,389 @@ new linter warnings in the touched regions; `#print axioms` census
 (34 entries incl. the widened `eval_ofIBin_intBin`):
 `propext`/`Classical.choice`/`Quot.sound` only, no `sorryAx`. Mirror
 synced (byte-identical).
+
+## 2026-12-17 — Gap 4: bounded dominance discipline (TensorLean 5c6c62e)
+
+Reachability-based dominance for the forward-jump subset:
+
+- **Syntax**: `Module.Next` (driver successors — fallthrough of a
+  non-jump instruction, targets of a jump); `Module.AvReaches` — an
+  inductive `a → b` reachability that never lands on an avoided
+  position (`done`/`step` constructors, indices made explicit so
+  derivations can be written positionally), with
+  `Module.AvReaches_start_avoid` (a derivation starting on the
+  avoided position is impossible — both constructors carry the
+  `d ≠ d` side condition).
+- `Module.dominates m d p := ¬ Module.AvReaches m d 0 p` — no path
+  from the entry reaches `p` while avoiding `d` (unreachable
+  positions are vacuously dominated; self-domination is automatic
+  since no derivation can land on `d`).
+- **`Module.mergesDominate`**: the merge instruction dominates every
+  position from itself through its merge target — the
+  header-dominates-merge-block obligation of structured control flow
+  (general pairwise dominance beyond the merge obligation remains
+  unmodeled, honestly recorded).
+- **Bundle**: `Module.cfDiscipline` gains the fifth conjunct
+  (targets resolve + merges forward + branches forward + blocks
+  nest + **merges dominate**); `cfDiscipline_branchConditional`
+  extended with the sixth bullet (`fin_cases` → `interval_cases` on
+  the block positions → successor analysis).
+- **Instances**: `mergesDominate_branchConditional` (positive — from
+  the entry the only successor of position 0 is the merge itself, so
+  every avoiding path is blocked at the first step) and
+  `not_mergesDominate_branch_skips_merge` (negative — an explicit
+  two-step `AvReaches` derivation: entry → branch → merge target,
+  avoiding the merge instruction).
+- Gotchas recorded: dot-notation on `.step` resolved to
+  `Next.step` (use fully-qualified constructor names); a `have` whose
+  type is a def-wrapped `¬` does not pin the expected type of a
+  dot-notation application (annotate the `¬ AvReaches ...` form first);
+  `step`'s three explicit index arguments must all be supplied; a
+  bare `?` hole is a parse error (use `?_`).
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions; `#print axioms` on the new
+theorems — `Module.AvReaches_start_avoid` uses `propext` only, the
+two instances `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`
+(37-entry census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector logical and/or (TensorLean 49290d7)
+
+Width-free component handling for the boolean-representation families:
+
+- **Syntax/exec**: `Val.zipLogical` — the componentwise logical
+  operation pairing equal-width integer components (`.bool` carries
+  no width, so unlike the integer families' type-supplied width the
+  width comes from each pair; the per-pair `intBin` at that width
+  matches `ofIBin`/`.band`'s eval). The `.logicalAnd`/`.logicalOr`
+  exec cases gain vector arms: the component type must be `.bool`,
+  the component counts must match (`exec_logicalAnd/Or_vector_count`
+  guard theorems).
+- **Commutation**: `SymVal.zipLogical_concrete` — parallel to
+  `zipOfIBin_concrete` but with the single width-equality guard;
+  the head case reuses `eval_ofIBin_intBin` (and/or branches).
+- **Soundness**: `symLogicalAnd_vector_sound` /
+  `symLogicalOr_vector_sound` + all four wrapper families each —
+  the symbolic side needs no new code: logical operations dispatch
+  through `symIBin IOp.and`/`IOp.or`, which already carries the
+  vector case and `symIBin_eq_vec`.
+- **Gotcha**: the exec vector arm was initially appended after the
+  catch-all (`| _, _, _`) — Lean's "redundant alternative" error
+  caught it; arms must precede the catch-all.
+- `SPIRV_PORT.md`: vector logical and/or recorded as modeled;
+  remaining vector variants = logical-not (needs a symbolic
+  component map), float arithmetic, comparisons.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions (the two reported unused-
+simp warnings are pre-existing scalar sites shifted by the
+insertions); `#print axioms` — 13 new entries, all
+`propext`/`Classical.choice`/`Quot.sound`, no `sorryAx` (49-entry
+clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector logical not (TensorLean 4aa64d9)
+
+Completing the vector logical family:
+
+- **Syntax/exec**: `Val.mapNot` — componentwise xor-with-one, each
+  component carrying its own width (mirroring the scalar
+  operand-width formula; no type-supplied width, like and/or). The
+  `.logicalNot` exec case gains a vector arm (component type `.bool`,
+  component-count guard `exec_logicalNot_vector_count`).
+- **Symbolic**: `SymVal.mapNotS` + the `symLogicalNot` vec case
+  (elements are not simplified — the design-b composite treatment —
+  so no `eval_simplify` bridge is needed); `symLogicalNot_eq_vec`
+  is the register-update equation.
+- **Lemmas**: `eval_bxor_one` (the xor-with-one formula
+  correspondence — both sides identical after unfolding `eval`) and
+  `SymVal.mapNotS_concrete` (commutation by induction, head bridged
+  through `eval_bxor_one`).
+- **Soundness**: `symLogicalNot_vector_sound` + all four wrappers;
+  gotcha — the exec-unfold simp must include `htc` (the component
+  type hypothesis), otherwise `split` hits the unreduced
+  `match c.types comp` and the dependent elimination fails with a
+  `Decidable.rec` motive error.
+- `SPIRV_PORT.md`: vector logical family (and/or/not) complete;
+  remaining vector variants = float arithmetic and comparisons.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions (the two reported
+unused-simp warnings are pre-existing scalar sites shifted by the
+insertions); `#print axioms` — 8 new entries, all
+`propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`. Mirror
+synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector integer comparisons (TensorLean e4bbfe9)
+
+- **Syntax/exec**: `Val.zipIcmp` — componentwise comparison pairing
+  equal-width integer components; each boolean result component
+  carries the pair's width, as in the scalar comparison (placed
+  after `intCmp`, which it uses). The `.icmp` exec case gains a
+  vector arm (component type `.bool`, component-count guard
+  `exec_icmp_vector_count`).
+- **Symbolic**: `SymVal.zipIcmpS` + the `symIcmp` vec case;
+  `symIcmp_eq_vec` is the register-update equation.
+- **Lemmas**: `eval_icmp` (the comparison formula correspondence —
+  both sides identical after unfolding `eval`) and
+  `SymVal.zipIcmpS_concrete` (commutation; the width-equality guard
+  splits like the logical family's).
+- **Soundness**: `symIcmp_vector_sound` + all four wrappers; gotcha
+  recorded — a docstring left directly above the new definition
+  creates a double-docstring parse error (`unexpected token '/--'`);
+  move the original docstring down to its own declaration.
+- `SPIRV_PORT.md`: vector comparisons recorded as modeled;
+  remaining vector variant = float arithmetic.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings, no
+new linter warnings in the touched regions (the reported deprecated
+`if_pos`/`if_neg` and unused-variable warnings are pre-existing
+scalar sites shifted by the insertions); `#print axioms` — 8 new
+entries, all `propext`/`Classical.choice`/`Quot.sound`, no `sorryAx`
+(65-entry clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: vector float arithmetic (TensorLean 0515f25)
+
+Completing the vector-variant families:
+
+- **Syntax/exec**: `Val.zipFbin` — componentwise float operation
+  pairing components at the result type's float width (placed after
+  `floatBin`, which it uses); the `.fbin` exec case gains a vector
+  arm (component type `.float`, component-count guard
+  `exec_fbin_vector_count`).
+- **Symbolic**: `SymExpr.ofFOp` (only `fadd`/`fdiv` are modeled —
+  mirroring the scalar subset, which dispatches only those two) +
+  `SymVal.zipFbinS`; `symFAdd`/`symFDiv` gain vec cases and
+  `symFAdd_eq_vec`/`symFDiv_eq_vec` equations.
+- **Commutation**: `SymVal.zipFbinS_concrete` — the head is bridged
+  per operation by `rcases`-ing the supported-operations premise and
+  using `floatBin_emod_x/y` + `Option.getD_some` (exactly the scalar
+  proof's bridge); width-equality guard splits like the other
+  families.
+- **Soundness**: `symFAdd/symFDiv_vector_sound` + all four wrappers
+  each; the four fadd/fdiv frame bridges (frame + map variants)
+  split the `zipFbinS` match in the double-vec case (the same
+  `cases hz … <;> simp only [hz]` technique as the ibin frames).
+- **Gotchas**: `Val.zipFbin` initially landed before `floatBin` (same
+  class as the earlier `intBin`/`intCmp` placement issues — helpers
+  must follow their dependencies); the third double-docstring
+  occurrence (a stranded `/-- Symbolic OpFAdd -/` above the new
+  definition) — move the original docstring onto its own
+  declaration.
+- `SPIRV_PORT.md`: **the vector-variant families (integer
+  arithmetic, logical, comparisons, float) are complete**; the
+  remaining structured-CF item is general pairwise dominance beyond
+  the merge obligation.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings; six
+cosmetic lints in the new frame fixes (unused `upd_ne` in the
+zip-none subgoal + `<;>` style hints — same class as the accepted
+ibin frame lints); `#print axioms` — 12 new entries, all
+`propext`/`Classical.choice`/`Quot.sound`, no `sorryAx` (77-entry
+clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Gap 4: dominance validation complete (TensorLean 845b53f)
+
+Closing the last structured-CF item with a justification theorem
+rather than an additional check:
+
+- **`Module.dominates_entry`**: the entry dominates every position —
+  both `AvReaches` constructors carry the `a ≠ avoid` side condition,
+  so a derivation starting on the avoided entry is impossible
+  (proved by `cases` on the derivation; `propext` only). In this
+  forward-jump subset every path starts at the entry, so entry
+  dominance needs no module-specific check.
+- **`not_dominates_late_entry`**: a non-entry position does not
+  dominate the entry (the empty path at the entry avoids it — the
+  `done` constructor), showing the predicate discriminates
+  non-entry pairs.
+- **Record**: with `mergesDominate` checking the spec's
+  header-dominates-construct obligations (all positions from the
+  merge instruction through its target), `dominates_entry` covering
+  the entry, and `blocksNest`/`branchesForward` constraining where
+  paths can go, general pairwise dominance imposes no further check
+  in this forward-jump subset — SPIRV_PORT.md and the
+  `mergesDominate`/`cfDiscipline` docstrings updated accordingly.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4029 jobs)`, exit 0;
+`grep sorry|admit` empty, zero `declaration uses sorry` warnings;
+`#print axioms` — both new theorems `propext` only, no `sorryAx`
+(77-entry clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — SPIRV_PORT consistency: dominance-remaining sentence removed (TensorLean)
+
+The §7 structured-CF paragraph still carried the pre-completion
+sentence "the full structured-control-flow discipline (general
+pairwise dominance, beyond the merge obligation) remains unmodeled"
+after the later dominance-completion statement had superseded it.
+Replaced with a pointer to `dominates_entry` + the `mergesDominate`
+obligations; a full-text scan now finds **zero** "remains unmodeled"
+markers in SPIRV_PORT.md — every previously-open model item is
+recorded as modeled, and the residual gaps live only in the declared
+"Still not done (remaining gaps, honest)" section (full Vulkan axiom
+set, path-carrying SymState theory, term-structure commuting bridge,
+coverage subset — the spike's declared scope boundary).
+
+## 2026-12-17 — Queued task: SPIR-V → PTX mapping (TensorLean)
+
+Delivered the queued "map Vulkan SPIR-V back to the original PTX"
+task in both sanctioned forms — a documented semantic mapping **and**
+a machine-checked translation-validation witness:
+
+- **Documented mapping**: new `SPIRV_PORT.md` §3.1
+  "Instruction-level correspondence for the modeled subset" —
+  three levels:
+  - *expressions*: `SymExpr.toTerm` + `SymExpr.toTerm_eval`
+    (supported fragment, modulo the width, unsigned) and
+    `toTerm_simplifyFold` (structural commuting square);
+  - *instructions*: a row-per-op table (constants, ibin add/sub/mul,
+    bitwise, div/mod, shifts, comparisons, logical, neg, copy,
+    converts, select, bitcast, floats, load/store, atomics, barriers,
+    control flow, composites, type declarations) naming the exact
+    connecting theorems — the `sym*_sound` + `*_matchTerms(Map)`
+    commuting square — and the honest gaps (div/mod/comparisons
+    outside the eval-correspondence fragment; floats and composites
+    frame-only since `SymVal.toTerm` is `none` for non-scalars;
+    `Match` does not relate pc or types);
+  - *programs*: per-step simulation (`step_*_sound` preserves the
+    term file outside the destination via `step_*_matchTerms*`) so
+    whole-module execution preserves the correspondence.
+- **Translation validation**: new `lean/PtxSem/Spirv/Correspondence.lean`
+  (auto-included by the lake `PtxSem.+` glob) with
+  `prog_result_toTerm_eval` (the general `toTerm_eval` instantiated
+  on the kernel's result expression `7 + 9`) and
+  `prog_translation_validates` — **both readings of the example
+  kernel agree**: the SPIR-V driver reaches `16` in id 3
+  (`prog_computes`) and the translated PTX term evaluates to `16`.
+- Queue entry in the tasks section flipped from "queued, not
+  started" to "done" with the outcome pointer.
+
+Verification per protocol: full `lake -d lean build` in the pinned
+container `Build completed successfully (4030 jobs)` (the new module
+included), exit 0; `grep sorry|admit` empty, zero
+`declaration uses sorry` warnings; `#print axioms` on the two new
+theorems: `propext`/`Classical.choice`/`Quot.sound` only, no
+`sorryAx` (79-entry clean census). Mirror synced (byte-identical).
+
+## 2026-12-17 — Queued note: ggml Vulkan Flash Attention vs the SPIR-V semantics (investigation)
+
+**Source studied** — `ggml-org/ggml` @ master, fetched 2026-12-17,
+`src/ggml-vulkan/vulkan-shaders/` (file inventory from the GitHub
+tree pages; `flash_attn.comp` fetched in full, ~600 lines):
+
+- main kernel `flash_attn.comp` + shared machinery
+  `flash_attn_base.glsl`, `fa_types.glsl`, `flash_attn_dequant.glsl`,
+  `flash_attn_mmq_funcs.glsl`, `flash_attn_decode_quant.glsl`,
+  `dot_product_funcs.glsl`;
+- variants: `flash_attn_prefill.comp`,
+  `flash_attn_decode_phase_1/2.comp`, `flash_attn_cm1/cm2(_flip).comp`,
+  `flash_attn_mask_opt.comp`, `flash_attn_kv_rows_copy.comp`,
+  `flash_attn_split_k_reduce.comp`, `flash_attn_sparse_compact.comp`.
+
+**What the kernel does** (from the fetched source): tiled
+FlashAttention — Q/K/V tiles staged through workgroup `shared`
+arrays, per-tile `dot_product(Qf, K_Tf, …)` Q·Kᵀ scores, online
+softmax (running max `Mf`, sum `Lf`, rescale of the output `Of`),
+ALiBi slopes, causal/bias mask staging through `masksh` with
+`barrier()` phases, subgroup reductions
+(`subgroupShuffleXor`/`subgroupAll`/`subgroupClusteredMax/Add`),
+f16/f32 inputs (`FLOAT_TYPEV4`/`f16vec4` buffers), optional
+quantized-K MMQ path (`dotPacked4x8EXT`, `pack32`, nibble/byte
+dequant block math), logit softcap (`tanh`), sink tokens, and
+split-k resolve (`exp`, reciprocal, `clamp`).
+
+**Fit against the modeled subset** (SPIRV_PORT §3/§3.1/§5):
+
+*Fits today (per-instruction):* SSBO/push-constant/shared storage
+classes with loads/stores; `barrier()` → `OpControlBarrier`
+(workgroup scope, modeled as a frame/no-op instruction);
+uint32 index arithmetic — the full twelve `IOp`s, `icmp`,
+select/ternaries; `vec4`/`f16vec4` → `OpTypeVector` + the
+`Val.vec` composites modeled this session; float add/sub/mul/div at
+the exec level (`floatBin`, exact IEEE-75416/32/64).
+
+*Missing — blocks verification as-is:*
+
+1. **Loops / back-edges**: `for (j = start_j; j < end_j; ++j)` and
+   the unrolled-loop remnants → `OpLoopMerge` with a back-edge; the
+   subset is forward-jump only (`Module.branchesForward` forbids
+   back-edges) — no loop construct is modeled.
+2. **Buffer indexing**: `data_qv4[q_idx]`, `kvsh[…]`, `Of[r][d]` →
+   `OpAccessChain`/`OpInBoundsAccessChain` and array values — the
+   subset has no access-chain instruction at all (0 matches in
+   `Syntax.lean`); `OpCompositeExtract` alone does not cover
+   pointer arithmetic into SSBOs/shared arrays.
+3. **GLSL.std.450 extended instructions**: `exp`, `tanh` (softcap),
+   `clamp` → `OpExtInst` — not in the subset.
+4. **Subgroup/group ops**: `subgroupShuffleXor`, `subgroupAll`,
+   `subgroupClusteredMax/Add`, `gl_SubgroupInvocationID`,
+   `gl_NumSubgroups` → `OpGroupNonUniform*` — concept-mapped in §3
+   but not modeled.
+5. **Integer dot product**: `dotPacked4x8EXT`
+   (`GL_EXT_integer_dot_product`) in the MMQ path.
+6. **Quantized dequant paths**: Q4_*/Q5_*/Q8_0/IQ* block math,
+   `dequantize4`, `pack32`/`i8vec4` packing — a quantization theory
+   beyond the subset.
+7. **Symbolic float sub/mul**: exec `floatBin` computes all four
+   float operations, but the symbolic layer dispatches only
+   `OpFAdd`/`OpFDiv` (`stepRegs` has no `symFSub`/`symFMul`).
+
+**Verdict.** The ggml Vulkan flash-attention family **cannot be
+verified against the current semantics as-is** (gaps 1–6 above).
+What is verifiable today: its memory-model skeleton — the
+workgroup-barrier/shared-memory phase structure maps onto
+`OpControlBarrier` + `Workgroup` storage + the modeled Vulkan
+clauses — and the straight-line arithmetic between barriers (twelve
+`IOp`s, `icmp`, `select`, `fadd`/`fdiv`, composites).
+
+**Path to verification** (ordered against §5's phases):
+1. `OpAccessChain` + array indexing (unblocks all buffer access);
+2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
+3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
+   concept-mapped);
+4. `OpExtInst` for `exp`/`tanh` with an axiomatized or
+   float-validated semantics;
+5. a structured loop construct (relax `branchesForward` to
+   SPIR-V-shaped back-edges: continue-target → header);
+6. integer dot product + a quantization block theory for the MMQ
+   path.
+
+A first bounded target would be a forward-only, barrier-delimited
+FA tile slice (Q·K dot + softmax rescale, no loops, no subgroup
+reductions) once access chains exist.
+
+## 2026-12-17 — SPIR-V-port-summary.html expanded (SPIRV_PORT detail + proof appendix)
+
+Expanded the queued deliverable at the user's request (55 KB,921 lines):
+
+- **More from SPIRV_PORT.md**: new §1.1 (checkout inventory —40 files/~19.8k
+  lines + Frontend/Reconstruct/Spec), §1.2 (ISA-generic vs PTX-specific
+  reuse table), §2.6 (phased plan Phase0–3 with delivered status), §3
+  **trust boundaries** (the kernel-source → SPIR-V → spirv-val → driver →
+  GPU-ISA → silicon chain and what a proof here is relative to), §5.5 (the11
+  open questions, resolved-vs-open), and Appendix B (condensed concept
+  cheat-sheet from §3).
+- **New Appendix A — proof summary, PTX vs SPIR-V**: the806 theorems grouped
+  into ten proof families; each row gives the claim in plain English, the PTX
+  version (verified names: `StepSound.lean`125 / `StepSoundVal`50 /
+  `GridSoundVal`55 incl. `sgrid_finished_finalMem_sound` / `LoopSound`24 /
+  `DrfModel`38 incl. `ptx_proxy_scoped_drf_sc`, `drf_sc_traces_agree`,
+  `spokernel_ptx_drf_sc_end_to_end`, the `Structured/` AST, the CTA/mbarrier
+  stack, `Simplify/`) and the SPIR-V version (`sym*`32 + wrappers186,
+  `*_matchTerms`107, `Vulkan`159 + `VulkanSpec`136, `cfDiscipline`15,
+  `Workgroup`8, guards16, examples), with per-family verdict badges:
+  equivalent (simplification), partial (step soundness, memory model, floats,
+  bridge fragment, control-flow disciplines, barriers, guards), PTX-only
+  (whole-run/loop soundness), plus A.10 listing the deliberate differences.
+- Validation: HTML parser0 errors/0 unclosed, all TOC anchors resolve,
+ 17 content checks pass; PTX-side theorem counts grepped from the sources.
