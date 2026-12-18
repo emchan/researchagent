@@ -106,12 +106,15 @@ def SymExpr.eval (σ : Nat → Int) : SymExpr → Int
     (SymExpr.ite c t f).eval σ = if c.eval σ = 0 then f.eval σ else t.eval σ := rfl
 
 /-- A symbolic value: an integer of a width with an expression, a pointer with
-a symbolic address, or a float of a width with an expression. -/
+a symbolic address, a float of a width with an expression, or a composite
+(vector, array and matrix values are all recorded as a list of component
+values). -/
 inductive SymVal where
   | int (w : Nat) (e : SymExpr)
   | ptr (sc : StorageClass) (a : SymExpr)
   | float (w : Nat) (e : SymExpr)
-  deriving Repr, DecidableEq
+  | vec (elems : List SymVal)
+  deriving Repr
 
 /-- The concrete value a symbolic value stands for under `σ`: a pointer address
 is evaluated and truncated to `Nat`. -/
@@ -119,6 +122,7 @@ def SymVal.concrete (σ : Nat → Int) : SymVal → Val
   | .int w e => .int (e.eval σ % 2 ^ w) w
   | .ptr sc a => .ptr sc (a.eval σ).toNat
   | .float w e => .float (e.eval σ % 2 ^ w) w
+  | .vec xs => .vec (xs.map (concrete σ))
 
 /-- A concrete value realizes a symbolic value under `σ`. -/
 def MatchVal (σ : Nat → Int) (v : SymVal) (x : Val) : Prop := x = v.concrete σ
@@ -150,12 +154,17 @@ def SMem.load (sc : StorageClass) (e : SymExpr) : SMem → Option SymVal
 def MatchFloat (σ : Nat → Int) (s : SymRegs) (c : Config) : Prop :=
   ∀ r w e, s r = some (.float w e) → c.vals r = some (.float (e.eval σ % 2 ^ w) w)
 
+/-- A concrete register file realizes symbolic composite values under `σ`:
+each component realizes its symbolic counterpart. -/
+def MatchVec (σ : Nat → Int) (s : SymRegs) (c : Config) : Prop :=
+  ∀ r xs, s r = some (.vec xs) → c.vals r = some (.vec (xs.map (SymVal.concrete σ)))
+
 /-- A concrete register file realizes a symbolic one under `σ` (integer,
-pointer and float entries). -/
+pointer, float and composite entries). -/
 def MatchRegs (σ : Nat → Int) (s : SymRegs) (c : Config) : Prop :=
   (∀ r w e, s r = some (.int w e) → c.vals r = some (.int (e.eval σ % 2 ^ w) w)) ∧
     (∀ r sc a, s r = some (.ptr sc a) → c.vals r = some (.ptr sc (a.eval σ).toNat)) ∧
-      MatchFloat σ s c
+      (MatchFloat σ s c ∧ MatchVec σ s c)
 
 /-- A concrete memory realizes a symbolic one under `σ`: it is the memory the
 symbolic write list stands for. -/
@@ -170,9 +179,30 @@ def Match (σ : Nat → Int) (s : SymRegs) (sm : SMem) (c : Config) : Prop :=
 theorem MatchRegs.concrete {σ : Nat → Int} {s : SymRegs} {c : Config} (h : MatchRegs σ s c)
     {r : Id} {v : SymVal} (hv : s r = some v) : c.vals r = some (v.concrete σ) := by
   cases v with
-  | int w e => exact h.1 r w e hv
-  | ptr sc a => exact h.2.1 r sc a hv
-  | float w e => exact h.2.2 r w e hv
+  | int w e => simpa [SymVal.concrete] using h.1 r w e hv
+  | ptr sc a => simpa [SymVal.concrete] using h.2.1 r sc a hv
+  | float w e => simpa [SymVal.concrete] using h.2.2.1 r w e hv
+  | vec xs => simpa [SymVal.concrete] using h.2.2.2 r xs hv
+
+/-- Reading a list of registers symbolically and concretely agrees:
+the concrete reads realize the symbolic ones positionally. -/
+theorem List.mapM_concrete {σ : Nat → Int} {xs : List Id} {s : SymRegs} {c : Config}
+    {vs : List SymVal} (hM : MatchRegs σ s c)
+    (h : xs.mapM (fun x => s x) = some vs) :
+    xs.mapM (fun x => c.vals x) = some (vs.map (SymVal.concrete σ)) := by
+  induction xs generalizing vs with
+  | nil =>
+    simp_all [List.mapM.loop]
+  | cons x xs ih =>
+    cases hx : s x with
+    | none => simp [List.mapM_cons, hx] at h
+    | some v =>
+      cases hxs : xs.mapM (fun x => s x) with
+      | none => simp [List.mapM_cons, hx, hxs] at h
+      | some vs' =>
+        simp [List.mapM_cons, hx, hxs] at h
+        subst h
+        simp [hM.concrete hx, @ih vs' hxs]
 
 /-- A register write leaves every other register's id table entry alone. -/
 theorem Config.setVal_vals_ne {c : Config} {r j : Id} (h : j ≠ r) (v : Val) :
@@ -250,15 +280,31 @@ def SymVal.simplify : SymVal → SymVal
   | .int w e => .int w e.simplify
   | .ptr sc a => .ptr sc a
   | .float w e => .float w e.simplify
+  | .vec xs => .vec xs
 
 /-- Simplify every register value. -/
 def SymRegs.simplify (s : SymRegs) : SymRegs :=
   fun r => (s r).map SymVal.simplify
 
+/-- The componentwise symbolic counterpart of `Val.zipIBin`: pairs the
+components, keeping only same-width integer pairs (the operation's
+width is the pair's own, as in the scalar `symIBin`). -/
+def SymVal.zipOfIBin (op : IOp) : List SymVal → List SymVal → Option (List SymVal)
+  | [], [] => some []
+  | .int w1 e1 :: xs, .int w2 e2 :: ys =>
+    if w1 = w2 then
+      (zipOfIBin op xs ys).map fun zs => .int w1 (SymExpr.ofIBin w1 op e1 e2) :: zs
+    else none
+  | _, _ => none
+
 /-- Symbolic integer binary operation on registers (simplifies operand expressions). -/
 def SymRegs.symIBin (s : SymRegs) (op : IOp) (r a b : Id) : SymRegs :=
   match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
   | some (.int wa ea), some (.int _ eb) => upd s r (some (.int wa (SymExpr.ofIBin wa op ea eb)))
+  | some (.vec xs), some (.vec ys) =>
+    match SymVal.zipOfIBin op xs ys with
+    | some vs => upd s r (some (.vec vs))
+    | none => s
   | _, _ => s
 
 theorem SymRegs.symIBin_eq {s : SymRegs} {op : IOp} {r a b : Id} {wa wb : Nat}
@@ -366,6 +412,64 @@ theorem SymVal.concrete_simplify (σ : Nat → Int) (v : SymVal) :
     v.simplify.concrete σ = v.concrete σ := by
   cases v <;> simp [SymVal.simplify, SymVal.concrete, SymExpr.eval_simplify]
 
+/-- Descend a symbolic value by literal indices to a sub-value. -/
+def SymVal.extract : List Nat → SymVal → Option SymVal
+  | [], v => some v
+  | i :: is, .vec xs => (xs[i]?).bind (extract is)
+  | _, _ => none
+
+/-- Replace the sub-value at the literal indices inside a symbolic composite. -/
+def SymVal.insert : List Nat → SymVal → SymVal → Option SymVal
+  | [], _dst, src => some src
+  | i :: is, .vec xs, src =>
+    (xs[i]?).bind fun child =>
+      (insert is child src).map fun v' => .vec (xs.set i v')
+  | _, _, _ => none
+
+/-- Extraction commutes with concretization: descending a symbolic value
+realizes descending its concrete value. -/
+theorem SymVal.extract_concrete (σ : Nat → Int) (idx : List Nat) (v : SymVal) :
+    (SymVal.extract idx v).map (SymVal.concrete σ) =
+      Val.extract idx (v.concrete σ) := by
+  induction idx generalizing v with
+  | nil => simp [SymVal.extract, Val.extract]
+  | cons i is ih =>
+    cases v with
+    | int w e => simp [SymVal.extract, Val.extract, SymVal.concrete]
+    | ptr sc a => simp [SymVal.extract, Val.extract, SymVal.concrete]
+    | float w e => simp [SymVal.extract, Val.extract, SymVal.concrete]
+    | vec xs =>
+      simp only [SymVal.concrete, SymVal.extract, Val.extract]
+      cases h : xs[i]? with
+      | none => simp [h, List.getElem?_map]
+      | some child =>
+        simp [h, List.getElem?_map, Option.map_some, Option.bind_some, ih]
+
+/-- Insertion commutes with concretization: replacing inside a symbolic
+value realizes replacing inside its concrete value. -/
+theorem SymVal.insert_concrete (σ : Nat → Int) (idx : List Nat) (dst src : SymVal) :
+    (SymVal.insert idx dst src).map (SymVal.concrete σ) =
+      Val.insert idx (dst.concrete σ) (src.concrete σ) := by
+  induction idx generalizing dst src with
+  | nil => simp [SymVal.insert, Val.insert]
+  | cons i is ih =>
+    cases dst with
+    | int w e => simp [SymVal.insert, Val.insert, SymVal.concrete]
+    | ptr sc a => simp [SymVal.insert, Val.insert, SymVal.concrete]
+    | float w e => simp [SymVal.insert, Val.insert, SymVal.concrete]
+    | vec xs =>
+      simp only [SymVal.concrete, SymVal.insert, Val.insert]
+      cases h : xs[i]? with
+      | none => simp [h, List.getElem?_map]
+      | some child =>
+        simp only [h, Option.bind_some, Option.map_some, List.getElem?_map]
+        have hcomp : (SymVal.concrete σ ∘ (fun v' => SymVal.vec (xs.set i v'))) =
+            ((fun w : Val => Val.vec (((xs.map (SymVal.concrete σ)).set i w))) ∘
+              SymVal.concrete σ) := by
+          funext v'
+          simp [Function.comp, SymVal.concrete, List.map_set]
+        rw [Option.map_map, hcomp, ← Option.map_map, ih]
+
 private theorem emod_nat_lor (w : Nat) (x y : Int) :
     ((Int.ofNat (Nat.lor ((x % 2 ^ w).toNat) ((y % 2 ^ w).toNat))) % (2 : Int) ^ w)
       = (Int.ofNat (Nat.lor ((x % 2 ^ w).toNat) ((y % 2 ^ w).toNat))) := by
@@ -406,7 +510,7 @@ theorem symIBin_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
   rcases hop with rfl | rfl | rfl <;>
     simp only [exec, hty, hca, hcb, ite_true, true_and, intBin] at hexec
   · cases hexec
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -436,9 +540,18 @@ theorem symIBin_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
         cases hj
       · rw [upd_ne _ _ _ hjr] at hj
         rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
   · cases hexec
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -468,9 +581,18 @@ theorem symIBin_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
         cases hj
       · rw [upd_ne _ _ _ hjr] at hj
         rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
   · cases hexec
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -500,7 +622,16 @@ theorem symIBin_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
         cases hj
       · rw [upd_ne _ _ _ hjr] at hj
         rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
 
 /-- Step soundness for bitwise `OpIAnd`/`OpIOr`/`OpIXor`. -/
 theorem symIBin_bitwise_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
@@ -519,7 +650,7 @@ theorem symIBin_bitwise_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c'
   rcases hop with rfl | rfl | rfl <;>
     simp only [exec, hty, hca, hcb, ite_true, true_and, intBin] at hexec
   · cases hexec
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -544,9 +675,15 @@ theorem symIBin_bitwise_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c'
       by_cases hjr : j = r
       · subst hjr; rw [upd_same] at hj; cases hj
       · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr; rw [upd_same] at hj; cases hj
+      · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
   · cases hexec
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -572,9 +709,15 @@ theorem symIBin_bitwise_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c'
       by_cases hjr : j = r
       · subst hjr; rw [upd_same] at hj; cases hj
       · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr; rw [upd_same] at hj; cases hj
+      · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
   · cases hexec
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -600,7 +743,13 @@ theorem symIBin_bitwise_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c'
       by_cases hjr : j = r
       · subst hjr; rw [upd_same] at hj; cases hj
       · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr; rw [upd_same] at hj; cases hj
+      · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
 
 /-- A memory write leaves every other address alone. -/
 theorem updMem_ne {mem : Mem} {sc sc' : StorageClass} {a a' : Nat} {v : Option Val}
@@ -677,13 +826,13 @@ theorem symLoad_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
   have hcp : c.vals p = some (.ptr sc (ae.eval σ).toNat) := hM.1.2.1 p sc ae hp
   have hcm : c.mem sc (ae.eval σ).toNat = some (.int (e.eval σ % 2 ^ w) w) := by
     rw [hM.2]
-    exact SMem.load_concrete sm sc ae (.int w e) hv hs
+    simpa [SymVal.concrete] using SMem.load_concrete sm sc ae (.int w e) hv hs
   simp only [exec, hty, hcp, hcm] at hexec
   rw [show (SpvTy.int w sg).fits (Val.int (e.eval σ % 2 ^ w) w) = true by
     simp [SpvTy.fits]] at hexec
   simp only [ite_true, true_and] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symLoad_eq hp hv] at hj
     by_cases hjr : j = r
@@ -711,7 +860,16 @@ theorem symLoad_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symLoad_eq hp hv] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- **Step soundness for `OpLoad` of a pointer value.** -/
 theorem symLoad_ptr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
@@ -727,13 +885,13 @@ theorem symLoad_ptr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
   have hcp : c.vals p = some (.ptr sc (ae.eval σ).toNat) := hM.1.2.1 p sc ae hp
   have hcm : c.mem sc (ae.eval σ).toNat = some (.ptr scv (av.eval σ).toNat) := by
     rw [hM.2]
-    exact SMem.load_concrete sm sc ae (.ptr scv av) hv hs
+    simpa [SymVal.concrete] using SMem.load_concrete sm sc ae (.ptr scv av) hv hs
   simp only [exec, hty, hcp, hcm] at hexec
   rw [show (SpvTy.pointer scv pointee).fits (Val.ptr scv (av.eval σ).toNat) = true by
     simp [SpvTy.fits]] at hexec
   simp only [ite_true, true_and] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symLoad_eq hp hv] at hj
     by_cases hjr : j = r
@@ -761,7 +919,16 @@ theorem symLoad_ptr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symLoad_eq hp hv] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- Symbolic `OpStore`: writes the symbolic value into symbolic memory. -/
 def SymRegs.symStore (s : SymRegs) (sm : SMem) (p v : Id) : SMem :=
@@ -784,7 +951,7 @@ theorem symStore_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Conf
     (hexec : exec (.store p v) c = .next c') :
     Match σ s (s.symStore sm p v) c' := by
   have hcp : c.vals p = some (.ptr sc (ae.eval σ).toNat) := hM.1.2.1 p sc ae hp
-  have hcv : c.vals v = some (vv.concrete σ) := hM.1.concrete hv
+  have hcv : c.vals v = some (vv.concrete σ) := by simpa [SymVal.concrete] using hM.1.concrete hv
   simp only [exec, hcp, hcv] at hexec
   cases hexec
   refine ⟨hM.1, ?_⟩
@@ -836,8 +1003,10 @@ theorem SymVal.merge_int_or_none {cond : SymExpr} {v1 v2 v : SymVal}
         cases h
     | ptr sc2 a2 => cases h
     | float w2 e2 => cases h
+    | vec xs2 => cases h
   | ptr sc1 a1 => cases v2 <;> cases h
   | float w1 e1 => cases v2 <;> cases h
+  | vec xs1 => cases v2 <;> cases h
 
 /-- A merged integer value is sound: if both branches evaluate to the same
 concrete `w`-bit value, the merged value does too. -/
@@ -864,7 +1033,7 @@ conditional expression agrees with the concrete value on both branches. -/
 theorem merge_matchRegs_sound {σ : Nat → Int} {cond : SymExpr} {s1 s2 : SymRegs}
     {c : Config} (h1 : MatchRegs σ s1 c) (h2 : MatchRegs σ s2 c) :
     MatchRegs σ (s1.merge cond s2) c := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro r w e h
     unfold SymRegs.merge at h
     cases h1r : s1 r with
@@ -898,8 +1067,10 @@ theorem merge_matchRegs_sound {σ : Nat → Int} {cond : SymExpr} {s1 s2 : SymRe
               cases h
           | ptr sc2 a2 => cases h
           | float w2 e2 => cases h
+          | vec xs2 => cases h
         | ptr sc1 a1 => cases v2 <;> cases h
         | float w1 e1 => cases v2 <;> cases h
+        | vec xs1 => cases v2 <;> cases h
   · intro r sc a h
     unfold SymRegs.merge at h
     cases h1r : s1 r with
@@ -921,6 +1092,18 @@ theorem merge_matchRegs_sound {σ : Nat → Int} {cond : SymExpr} {s1 s2 : SymRe
       | some v2 =>
         simp only [h1r, h2r] at h
         obtain ⟨w', e', he⟩ := SymVal.merge_int_or_none h
+        cases he
+
+  · intro r xs h
+    unfold SymRegs.merge at h
+    cases h1r : s1 r with
+    | none => simp [h1r] at h
+    | some v1 =>
+      cases h2r : s2 r with
+      | none => simp [h1r, h2r] at h
+      | some v2 =>
+        simp only [h1r, h2r] at h
+        obtain ⟨w, e, he⟩ := SymVal.merge_int_or_none h
         cases he
 
 /-! ### Symbolic floats
@@ -959,7 +1142,7 @@ theorem MatchRegs.setFloat {σ : Nat → Int} {s : SymRegs} {c : Config} {r wa w
     {e : SymExpr} {z : Int} (h : MatchRegs σ s c) (hzw : wa = w)
     (hz : z = e.eval σ % 2 ^ w) :
     MatchRegs σ (upd s r (some (.float wa e))) (c.setVal r (.float z w)) := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro j w' e' hj
     by_cases hjr : j = r
     · subst hjr
@@ -985,14 +1168,22 @@ theorem MatchRegs.setFloat {σ : Nat → Int} {s : SymRegs} {c : Config} {r wa w
       exact congrArg (fun q => some (Val.float q w)) hz
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact h.2.2 j w' e' hj
+      exact h.2.2.1 j w' e' hj
+  · intro j xs hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact h.2.2.2 j xs hj
 
 /-- A register updated with a value the concrete configuration realizes at the
 same register keeps matching. -/
 theorem MatchRegs.upd {σ : Nat → Int} {s : SymRegs} {c : Config} {r : Id} {v : SymVal}
     {x : Val} (h : MatchRegs σ s c) (hv : x = v.concrete σ) :
     MatchRegs σ (upd s r (some v)) (c.setVal r x) := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro j w' e' hj
     by_cases hjr : j = r
     · subst hjr
@@ -1022,7 +1213,33 @@ theorem MatchRegs.upd {σ : Nat → Int} {s : SymRegs} {c : Config} {r : Id} {v 
       simp [SymVal.concrete]
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact h.2.2 j w' e' hj
+      exact h.2.2.1 j w' e' hj
+  · intro j xs hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals, hv]
+      simp [SymVal.concrete]
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact h.2.2.2 j xs hj
+
+/-- Updating a register with a non-composite symbolic value satisfies the
+composite component of the matching relation at every register. -/
+theorem MatchRegs.upd_not_vec {σ : Nat → Int} {s : SymRegs} {c : Config} {r : Id}
+    {v : SymVal} {x : Val} (h : MatchRegs σ s c) (hne : ∀ xs, v ≠ .vec xs) :
+    ∀ j xs, (_root_.PtxSem.Spirv.upd s r (some v)) j = some (.vec xs) →
+      (c.setVal r x).vals j = some (.vec (xs.map (SymVal.concrete σ))) := by
+  intro j xs hj
+  by_cases hjr : j = r
+  · subst hjr
+    rw [upd_same] at hj
+    have hvc : v = .vec xs := Option.some.inj hj
+    exact (hne xs hvc).elim
+  · rw [upd_ne _ _ _ hjr] at hj
+    rw [Config.setVal_vals_ne hjr]
+    exact h.2.2.2 j xs hj
 
 /-- Symbolic `OpSelect`: when the condition and both operands are known
 integers of one width, the result is the merged conditional expression. -/
@@ -1044,9 +1261,9 @@ theorem symSelect_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Con
     (h1 : s obj1 = some (.int w e1)) (h2 : s obj2 = some (.int w e2))
     (hexec : exec (.select ty r cond obj1 obj2) c = .next c') :
     Match σ (s.symSelect r cond obj1 obj2) sm c' := by
-  have hcc : c.vals cond = some (.int (ec.eval σ % 2 ^ w) w) := hM.1.concrete hcond
-  have hc1 : c.vals obj1 = some (.int (e1.eval σ % 2 ^ w) w) := hM.1.concrete h1
-  have hc2 : c.vals obj2 = some (.int (e2.eval σ % 2 ^ w) w) := hM.1.concrete h2
+  have hcc : c.vals cond = some (.int (ec.eval σ % 2 ^ w) w) := by simpa [SymVal.concrete] using hM.1.concrete hcond
+  have hc1 : c.vals obj1 = some (.int (e1.eval σ % 2 ^ w) w) := by simpa [SymVal.concrete] using hM.1.concrete h1
+  have hc2 : c.vals obj2 = some (.int (e2.eval σ % 2 ^ w) w) := by simpa [SymVal.concrete] using hM.1.concrete h2
   have hsel : s.symSelect r cond obj1 obj2 =
       upd s r (some (.int w (.ite (SymExpr.emod ec.simplify w) e1.simplify e2.simplify))) := by
     simp [SymRegs.symSelect, hcond, h1, h2, SymVal.merge_int_int, SymVal.simplify]
@@ -1073,9 +1290,9 @@ theorem symFAdd_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
     (hexec : exec (.fbin .add ty r a b) c = .next c') :
     Match σ (s.symFAdd r a b) sm c' := by
   have hca : c.vals a = some (.float (ea.eval σ % 2 ^ w) w) := by
-    simpa [hwa] using hM.1.2.2 a wa ea ha
+    simpa [hwa] using hM.1.2.2.1 a wa ea ha
   have hcb : c.vals b = some (.float (eb.eval σ % 2 ^ w) w) := by
-    simpa [hwb] using hM.1.2.2 b wb eb hb
+    simpa [hwb] using hM.1.2.2.1 b wb eb hb
   simp only [exec, hty, hca, hcb, ite_true, true_and] at hexec
   cases hf : floatBin .add w (ea.eval σ % 2 ^ w) (eb.eval σ % 2 ^ w) with
   | none => simp [hf] at hexec
@@ -1102,9 +1319,9 @@ theorem symFDiv_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
     (hexec : exec (.fbin .div ty r a b) c = .next c') :
     Match σ (s.symFDiv r a b) sm c' := by
   have hca : c.vals a = some (.float (ea.eval σ % 2 ^ w) w) := by
-    simpa [hwa] using hM.1.2.2 a wa ea ha
+    simpa [hwa] using hM.1.2.2.1 a wa ea ha
   have hcb : c.vals b = some (.float (eb.eval σ % 2 ^ w) w) := by
-    simpa [hwb] using hM.1.2.2 b wb eb hb
+    simpa [hwb] using hM.1.2.2.1 b wb eb hb
   simp only [exec, hty, hca, hcb, ite_true, true_and] at hexec
   cases hf : floatBin .div w (ea.eval σ % 2 ^ w) (eb.eval σ % 2 ^ w) with
   | none => simp [hf] at hexec
@@ -1140,10 +1357,10 @@ theorem symNeg_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config
     (ha : s a = some (.int w e))
     (hexec : exec (.ineg ty r a) c = .next c') :
     Match σ (s.symNeg r a) sm c' := by
-  have hca : c.vals a = some (.int (e.eval σ % 2 ^ w) w) := hM.1.concrete ha
+  have hca : c.vals a = some (.int (e.eval σ % 2 ^ w) w) := by simpa [SymVal.concrete] using hM.1.concrete ha
   simp only [exec, hty, hca, ite_true, true_and] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symNeg_eq ha] at hj
     by_cases hjr : j = r
@@ -1176,7 +1393,16 @@ theorem symNeg_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symNeg_eq ha] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- Symbolic `OpCopyObject` (simplifies operand value). -/
 def SymRegs.symCopy (s : SymRegs) (r a : Id) : SymRegs :=
@@ -1194,7 +1420,7 @@ theorem symCopy_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
     (hM : Match σ s sm c) (ha : s a = some v)
     (hexec : exec (.copy ty r a) c = .next c') :
     Match σ (s.symCopy r a) sm c' := by
-  have hcv : c.vals a = some (v.concrete σ) := hM.1.concrete ha
+  have hcv : c.vals a = some (v.concrete σ) := by simpa [SymVal.concrete] using hM.1.concrete ha
   simp only [exec, hcv] at hexec
   cases hexec
   refine ⟨?_, hM.2⟩
@@ -1227,7 +1453,7 @@ theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Co
     (hM : Match σ s sm c) (ha : s a = some v)
     (hexec : exec (.bitcast ty r a) c = .next c') :
     Match σ (s.symBitcast r a) sm c' := by
-  have hcv : c.vals a = some (v.concrete σ) := hM.1.concrete ha
+  have hcv : c.vals a = some (v.concrete σ) := by simpa [SymVal.concrete] using hM.1.concrete ha
   cases v with
   | int w e =>
     cases hc : c.types ty with
@@ -1270,6 +1496,7 @@ theorem symBitcast_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Co
       | array elem len => simp [exec, hcv, hc, SymVal.concrete] at hexec
       | matrix col n => simp [exec, hcv, hc, SymVal.concrete] at hexec
   | ptr sc a0 => simp [exec, hcv, SymVal.concrete] at hexec
+  | vec xs => simp [exec, hcv, SymVal.concrete] at hexec
 
 /-- Symbolic `OpLogicalNot`: the negation of the 0/1 boolean
 representation (`xor` with 1 on the simplified operand). -/
@@ -1301,7 +1528,7 @@ theorem symLogicalAnd_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' :
     simpa [hwb] using hM.1.1 b wb eb hb
   simp only [exec, hty, hca, hcb, true_and] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symIBin_eq ha hb] at hj
     by_cases hjr : j = r
@@ -1330,7 +1557,16 @@ theorem symLogicalAnd_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' :
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- **Step soundness for `OpLogicalOr`.** -/
 theorem symLogicalOr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
@@ -1347,7 +1583,7 @@ theorem symLogicalOr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : 
     simpa [hwb] using hM.1.1 b wb eb hb
   simp only [exec, hty, hca, hcb, true_and] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symIBin_eq ha hb] at hj
     by_cases hjr : j = r
@@ -1376,7 +1612,16 @@ theorem symLogicalOr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : 
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symIBin_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- **Step soundness for `OpLogicalNot`.** The exec formula is the
 symbolic `bxor`-with-1 evaluation on the width-reduced operand. -/
@@ -1392,7 +1637,7 @@ theorem symLogicalNot_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' :
     simpa [hwa] using hM.1.1 a wa ea ha
   simp only [exec, hty, hca] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symLogicalNot_eq ha] at hj
     by_cases hjr : j = r
@@ -1421,7 +1666,139 @@ theorem symLogicalNot_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' :
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symLogicalNot_eq ha] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
+
+/-- Symbolic `OpCompositeConstruct`: the composite of the operands'
+symbolic values (composites are not further simplified in this
+skeleton). -/
+def SymRegs.symCompositeConstruct (s : SymRegs) (r : Id) (xs : List Id) : SymRegs :=
+  match xs.mapM (fun x => s x) with
+  | some vs => upd s r (some (.vec vs))
+  | none => s
+
+theorem SymRegs.symCompositeConstruct_eq {s : SymRegs} {r : Id} {xs : List Id}
+    {vs : List SymVal} (h : xs.mapM (fun x => s x) = some vs) :
+    s.symCompositeConstruct r xs = upd s r (some (.vec vs)) := by
+  simp [SymRegs.symCompositeConstruct, h]
+
+/-- Symbolic `OpCompositeExtract`. -/
+def SymRegs.symCompositeExtract (s : SymRegs) (r x : Id) (idx : List Nat) : SymRegs :=
+  match s x with
+  | some v =>
+    match SymVal.extract idx v with
+    | some v' => upd s r (some v'.simplify)
+    | none => s
+  | none => s
+
+theorem SymRegs.symCompositeExtract_eq {s : SymRegs} {r x : Id} {idx : List Nat}
+    {v v' : SymVal} (hx : s x = some v)
+    (he : SymVal.extract idx v = some v') :
+    s.symCompositeExtract r x idx = upd s r (some v'.simplify) := by
+  simp [SymRegs.symCompositeExtract, hx, he]
+
+/-- Symbolic `OpCompositeInsert`. -/
+def SymRegs.symCompositeInsert (s : SymRegs) (r obj src : Id) (idx : List Nat) : SymRegs :=
+  match s obj, s src with
+  | some dst, some v =>
+    match SymVal.insert idx dst v with
+    | some v' => upd s r (some v'.simplify)
+    | none => s
+  | _, _ => s
+
+theorem SymRegs.symCompositeInsert_eq {s : SymRegs} {r obj src : Id} {idx : List Nat}
+    {dst v v' : SymVal} (hobj : s obj = some dst) (hsrc : s src = some v)
+    (hi : SymVal.insert idx dst v = some v') :
+    s.symCompositeInsert r obj src idx = upd s r (some v'.simplify) := by
+  simp [SymRegs.symCompositeInsert, hobj, hsrc, hi]
+
+/-- **Step soundness for `OpCompositeConstruct`.** Every constituent's
+symbolic value realizes the concrete one read by `exec`, so the
+composite of them realizes the composite `exec` stores. -/
+theorem symCompositeConstruct_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r : Id} {xs : List Id} {vs : List SymVal}
+    (hM : Match σ s sm c) (hsm : xs.mapM (fun x => s x) = some vs)
+    (hexec : exec (.compositeConstruct ty r xs) c = .next c') :
+    Match σ (s.symCompositeConstruct r xs) sm c' := by
+  have hcv : xs.mapM (fun x => c.vals x) = some (vs.map (SymVal.concrete σ)) :=
+    List.mapM_concrete hM.1 hsm
+  cases hc : (c.types ty).bind SpvTy.compositeLen with
+  | none => simp [exec, hc] at hexec
+  | some n =>
+    simp only [exec, hc, hcv] at hexec
+    split at hexec
+    · next hlen =>
+      cases hexec
+      rw [SymRegs.symCompositeConstruct_eq hsm]
+      exact ⟨MatchRegs.upd hM.1 (by simp [SymVal.concrete]), hM.2⟩
+    · next hlen => simp at hexec
+
+/-- **Step soundness for `OpCompositeExtract`.** -/
+theorem symCompositeExtract_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r x : Id} {idx : List Nat} {v : SymVal}
+    (hM : Match σ s sm c) (hx : s x = some v)
+    (hexec : exec (.compositeExtract ty r x idx) c = .next c') :
+    Match σ (s.symCompositeExtract r x idx) sm c' := by
+  have hcv : c.vals x = some (v.concrete σ) := by simpa [SymVal.concrete] using hM.1.concrete hx
+  simp only [exec, hcv] at hexec
+  cases he : Val.extract idx (v.concrete σ) with
+  | none => simp [he] at hexec
+  | some v' =>
+    simp only [he] at hexec
+    cases hc : c.types ty with
+    | none => simp [hc] at hexec
+    | some t =>
+      simp only [hc] at hexec
+      split at hexec
+      · next hfits =>
+        cases hexec
+        have hcom : (SymVal.extract idx v).map (SymVal.concrete σ) = some v' := by
+          rw [SymVal.extract_concrete σ idx v, he]
+        cases hse : SymVal.extract idx v with
+        | none => simp [hse] at hcom
+        | some vs' =>
+          simp only [hse, Option.map_some, Option.some.injEq] at hcom
+          rw [SymRegs.symCompositeExtract_eq hx hse]
+          exact ⟨MatchRegs.upd hM.1 (hcom.symm.trans (SymVal.concrete_simplify σ vs').symm), hM.2⟩
+      · next hfits => simp at hexec
+
+/-- **Step soundness for `OpCompositeInsert`.** -/
+theorem symCompositeInsert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r obj src : Id} {idx : List Nat} {dst v : SymVal}
+    (hM : Match σ s sm c) (hobj : s obj = some dst) (hsrc : s src = some v)
+    (hexec : exec (.compositeInsert ty r obj src idx) c = .next c') :
+    Match σ (s.symCompositeInsert r obj src idx) sm c' := by
+  have hcobj : c.vals obj = some (dst.concrete σ) := by simpa [SymVal.concrete] using hM.1.concrete hobj
+  have hcsrc : c.vals src = some (v.concrete σ) := by simpa [SymVal.concrete] using hM.1.concrete hsrc
+  simp only [exec, hcobj, hcsrc] at hexec
+  cases he : Val.insert idx (dst.concrete σ) (v.concrete σ) with
+  | none => simp [he] at hexec
+  | some v' =>
+    simp only [he] at hexec
+    cases hc : c.types ty with
+    | none => simp [hc] at hexec
+    | some t =>
+      simp only [hc] at hexec
+      split at hexec
+      · next hfits =>
+        cases hexec
+        have hcom : (SymVal.insert idx dst v).map (SymVal.concrete σ) = some v' := by
+          rw [SymVal.insert_concrete σ idx dst v, he]
+        cases hse : SymVal.insert idx dst v with
+        | none => simp [hse] at hcom
+        | some vs' =>
+          simp only [hse, Option.map_some, Option.some.injEq] at hcom
+          rw [SymRegs.symCompositeInsert_eq hobj hsrc hse]
+          exact ⟨MatchRegs.upd hM.1 (hcom.symm.trans (SymVal.concrete_simplify σ vs').symm), hM.2⟩
+      · next hfits => simp at hexec
 
 /-- Symbolic `OpUConvert` (simplifies operand expression). -/
 def SymRegs.symUConvert (s : SymRegs) (r a : Id) : SymRegs :=
@@ -1442,10 +1819,10 @@ theorem symUConvert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
     (ha : s a = some (.int w e))
     (hexec : exec (.uconvert ty r a) c = .next c') :
     Match σ (s.symUConvert r a) sm c' := by
-  have hca : c.vals a = some (.int (e.eval σ % 2 ^ w) w) := hM.1.concrete ha
+  have hca : c.vals a = some (.int (e.eval σ % 2 ^ w) w) := by simpa [SymVal.concrete] using hM.1.concrete ha
   simp only [exec, hty, hca] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symUConvert_eq ha] at hj
     by_cases hjr : j = r
@@ -1474,7 +1851,16 @@ theorem symUConvert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symUConvert_eq ha] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- Powers of two below `2 ^ w` are their own residue. -/
 theorem pow_two_emod {k w : Nat} (hk : k < w) : (2 : Int) ^ k % 2 ^ w = 2 ^ k := by
@@ -1519,7 +1905,7 @@ theorem symShl_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config
     have hmain : (ea.eval σ * 2 ^ (eb.eval σ % 2 ^ w).toNat) % 2 ^ w =
         ((ea.eval σ % 2 ^ w) * 2 ^ (eb.eval σ % 2 ^ w).toNat) % 2 ^ w :=
       mul_pow_two_emod (ea.eval σ) hk
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symShl_eq ha hb] at hj
       by_cases hjr : j = r
@@ -1551,7 +1937,16 @@ theorem symShl_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config
         cases hj
       · rw [upd_ne _ _ _ hjr] at hj
         rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symShl_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
   · rw [if_neg hk] at hexec
     simp at hexec
 
@@ -1837,6 +2232,7 @@ theorem SymState.loadPaths_mem (st : SymState) (sm : SMem) (r p : Id) :
       rfl
     | int w e => simp [hp] at hx
     | float w e => simp [hp] at hx
+    | vec xs => simp [hp] at hx
 
 theorem SymState.loadPaths_none (st : SymState) (sm : SMem) (r p : Id)
     (hp : st.regs p = none) : st.loadPaths sm r p = [] := by
@@ -1849,6 +2245,7 @@ theorem SymState.loadPaths_not_ptr (st : SymState) (sm : SMem) (r p : Id)
   | ptr sc ae => exact (hnp sc ae rfl).elim
   | int w e => simp [SymState.loadPaths, hp]
   | float w e => simp [SymState.loadPaths, hp]
+  | vec xs => simp [SymState.loadPaths, hp]
 
 /-- With no symbolic writes, a load has no path-sensitive outcomes. -/
 theorem SymState.loadPaths_empty_mem (st : SymState) (r p : Id) (sc : StorageClass) (ae : SymExpr)
@@ -1973,6 +2370,9 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .logicalAnd _ r a b => s.symIBin IOp.and r a b
   | .logicalOr _ r a b => s.symIBin IOp.or r a b
   | .logicalNot _ r a => s.symLogicalNot r a
+  | .compositeConstruct _ r xs => s.symCompositeConstruct r xs
+  | .compositeExtract _ r x idx => s.symCompositeExtract r x idx
+  | .compositeInsert _ r obj src idx => s.symCompositeInsert r obj src idx
   | _ => s
 
 
@@ -2199,6 +2599,244 @@ theorem stepPaths_sound_of_step {σ : Nat → Int} {st : SymState} {sm : SMem}
 `intBin` exactly: width-reduced operands, `intBin`'s truncation
 convention selected by the `trunc` flag, and division by zero totalized
 to 0 where `exec` reports `wrong`. -/
+theorem SymRegs.symIBin_eq_vec {s : SymRegs} {op : IOp} {r a b : Id}
+    {xs ys zs' : List SymVal} (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hz : SymVal.zipOfIBin op xs ys = some zs') :
+    s.symIBin op r a b = upd s r (some (.vec zs')) := by
+  simp [SymRegs.symIBin, ha, hb, SymVal.simplify, hz]
+
+/-- On every integer operation the symbolic expression the componentwise
+bridge builds evaluates to the concrete formula modulo the width (the
+div/mod and shift families under their success conditions). -/
+theorem eval_ofIBin_intBin {σ : Nat → Int} {op : IOp} {w : Nat} {sg : Bool}
+    {x y z : Int} {e1 e2 : SymExpr}
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (h : intBin op w sg x y = some z)
+    (hx : x = SymExpr.eval σ e1 % 2 ^ w) (hy : y = SymExpr.eval σ e2 % 2 ^ w) :
+    SymExpr.eval σ (SymExpr.ofIBin w op e1 e2) % 2 ^ w = z % 2 ^ w := by
+  rcases hop with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    exact (emod_add w _ _).symm
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    exact (emod_sub w _ _).symm
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    exact (emod_mul w _ _).symm
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    split at h
+    · next hy0 => simp at h
+    · next hy0 =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp [SymExpr.ofIBin, SymExpr.eval, hy0]
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    congr 1
+    have hem : ∀ z : Int, (z % (2 : Int) ^ w % (2 : Int) ^ w) = (z % (2 : Int) ^ w) := by
+      intro z; exact Int.emod_emod_of_dvd z (dvd_refl _)
+    simp only [hem]
+    rfl
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    congr 1
+    have hem : ∀ z : Int, (z % (2 : Int) ^ w % (2 : Int) ^ w) = (z % (2 : Int) ^ w) := by
+      intro z; exact Int.emod_emod_of_dvd z (dvd_refl _)
+    simp only [hem]
+    rfl
+  · simp only [intBin] at h
+    injection h with hz
+    subst hz
+    simp only [SymExpr.ofIBin, SymExpr.eval, hx, hy]
+    congr 1
+    have hem : ∀ z : Int, (z % (2 : Int) ^ w % (2 : Int) ^ w) = (z % (2 : Int) ^ w) := by
+      intro z; exact Int.emod_emod_of_dvd z (dvd_refl _)
+    simp only [hem]
+    rfl
+  · simp only [intBin] at h
+    split at h
+    · next hk =>
+      injection h with hz
+      subst hz
+      subst hx
+      subst hy
+      simp only [SymExpr.ofIBin, SymExpr.eval]
+      exact mul_pow_two_emod _ hk
+    · next hk => simp at h
+  · simp only [intBin] at h
+    split at h
+    · next hk =>
+      split at h
+      · next hsg =>
+        injection h with hz
+        subst hz
+        subst hx
+        subst hy
+        have hxnn : 0 ≤ SymExpr.eval σ e1 % 2 ^ w :=
+          Int.emod_nonneg _ (by positivity)
+        simp only [SymExpr.ofIBin, SymExpr.eval, hk]
+        simp [Int.tdiv_eq_ediv, hxnn]
+      · next hsg =>
+        injection h with hz
+        subst hz
+        subst hx
+        subst hy
+        simp [SymExpr.ofIBin, SymExpr.eval, hk]
+    · next hk => simp at h
+
+/-- The componentwise symbolic integer operation commutes with
+concretization: on component lists standing for each other, a successful
+concrete zip is the concretization of the symbolic one. -/
+theorem SymVal.zipOfIBin_concrete {σ : Nat → Int} {op : IOp} {w : Nat} {sg : Bool}
+    {xs ys : List SymVal} {zs : List Val}
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hcon : Val.zipIBin op w sg (xs.map (SymVal.concrete σ))
+      (ys.map (SymVal.concrete σ)) = some zs) :
+    ∃ zs', SymVal.zipOfIBin op xs ys = some zs' ∧ zs = zs'.map (SymVal.concrete σ) := by
+  induction xs generalizing ys zs with
+  | nil =>
+    cases ys with
+    | nil =>
+      simp [Val.zipIBin] at hcon
+      subst hcon
+      exact ⟨[], rfl, rfl⟩
+    | cons y ys' => simp [Val.zipIBin] at hcon
+  | cons x xs ih =>
+    cases x with
+    | int w1 e1 =>
+      cases ys with
+      | nil => simp [Val.zipIBin, SymVal.concrete] at hcon
+      | cons y ys' =>
+        cases y with
+        | int w2 e2 =>
+          simp only [Val.zipIBin, SymVal.concrete, List.map_cons] at hcon
+          split at hcon
+          · next hw =>
+            simp only [hw] at hcon
+            cases hib : intBin op w sg (SymExpr.eval σ e1 % 2 ^ w)
+                (SymExpr.eval σ e2 % 2 ^ w) with
+            | none => simp [hib] at hcon
+            | some z =>
+              cases hz : Val.zipIBin op w sg (xs.map (SymVal.concrete σ))
+                  (ys'.map (SymVal.concrete σ)) with
+              | none => simp [hib, hz] at hcon
+              | some zst =>
+                simp only [hib, hz, Option.bind_some, Option.map_some,
+                  Option.some.injEq] at hcon
+                subst hcon
+                obtain ⟨zs', hzip, heq⟩ := @ih ys' zst hz
+                refine ⟨.int w1 (SymExpr.ofIBin w1 op e1 e2) :: zs', ?_, ?_⟩
+                · simp [SymVal.zipOfIBin, hw, hzip]
+                · simp only [List.map_cons, SymVal.concrete, hw.1, heq]
+                  rw [(eval_ofIBin_intBin hop hib rfl rfl).symm]
+          · next hw => simp at hcon
+        | ptr sc a2 => simp [Val.zipIBin, SymVal.concrete] at hcon
+        | float w2 e2 => simp [Val.zipIBin, SymVal.concrete] at hcon
+        | vec vs => simp [Val.zipIBin, SymVal.concrete] at hcon
+    | ptr sc a1 => simp [Val.zipIBin, SymVal.concrete] at hcon
+    | float w1 e1 => simp [Val.zipIBin, SymVal.concrete] at hcon
+    | vec vs => simp [Val.zipIBin, SymVal.concrete] at hcon
+
+/-- **Step soundness for the componentwise integer operation on
+vectors.** The component type supplies the width; `MatchVec` realizes
+the components positionally, and the elementwise zip commutes with
+concretization. -/
+theorem symIBin_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {sg : Bool} {op : IOp}
+    {xs ys : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.int w sg))
+    (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    Match σ (s.symIBin op r a b) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
+  have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
+    simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
+  simp only [exec, hty, htc, hca, hcb] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.zipIBin op w sg (xs.map (SymVal.concrete σ))
+        (ys.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zs =>
+      intro hexec
+      cases hexec
+      obtain ⟨zs', hzip, heq⟩ := SymVal.zipOfIBin_concrete hop hz
+      rw [SymRegs.symIBin_eq_vec ha hb hzip]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
 theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
     {ty r a b w : Nat} {sg : Bool} {op : IOp} {wa wb : Nat} {ea eb : SymExpr}
     (hM : Match σ s sm c)
@@ -2219,7 +2857,7 @@ theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
     · simp [hy] at hexec
     · simp [hy] at hexec
       cases hexec
-      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         rw [SymRegs.symIBin_eq ha hb] at hj
         by_cases hjr : j = r
@@ -2249,13 +2887,22 @@ theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
           cases hj
         · rw [upd_ne _ _ _ hjr] at hj
           rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2 j w' e' hj
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs hj
   · -- udiv
     by_cases hy : eb.eval σ % 2 ^ w = 0
     · simp [hy] at hexec
     · simp [hy] at hexec
       cases hexec
-      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         rw [SymRegs.symIBin_eq ha hb] at hj
         by_cases hjr : j = r
@@ -2285,13 +2932,22 @@ theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
           cases hj
         · rw [upd_ne _ _ _ hjr] at hj
           rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2 j w' e' hj
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs hj
   · -- smod
     by_cases hy : eb.eval σ % 2 ^ w = 0
     · simp [hy] at hexec
     · simp [hy] at hexec
       cases hexec
-      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         rw [SymRegs.symIBin_eq ha hb] at hj
         by_cases hjr : j = r
@@ -2321,13 +2977,22 @@ theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
           cases hj
         · rw [upd_ne _ _ _ hjr] at hj
           rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2 j w' e' hj
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs hj
   · -- umod
     by_cases hy : eb.eval σ % 2 ^ w = 0
     · simp [hy] at hexec
     · simp [hy] at hexec
       cases hexec
-      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         rw [SymRegs.symIBin_eq ha hb] at hj
         by_cases hjr : j = r
@@ -2357,7 +3022,16 @@ theorem symIBin_divmod_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' 
           cases hj
         · rw [upd_ne _ _ _ hjr] at hj
           rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2 j w' e' hj
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs hj
 theorem step_ibin_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
     (hM : MatchWith σ st sm c)
@@ -2382,6 +3056,18 @@ theorem step_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {
   ⟨symIBin_bitwise_sound hM.1 hty ha hb hwa hwb hop hexec, hM.2⟩
 
 /-- Step soundness for the division/remainder family via `SymState`. -/
+theorem step_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {sg : Bool} {op : IOp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.int w sg))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.ibin op ty r a b)).1 (st.step sm (.ibin op ty r a b)).2 c' :=
+  ⟨symIBin_vector_sound hM.1 hty htc ha hb hop hexec, hM.2⟩
+
 theorem step_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
     (hM : MatchWith σ st sm c)
@@ -2418,7 +3104,7 @@ theorem symIBin_shl_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
     have hmain : (ea.eval σ * 2 ^ (eb.eval σ % 2 ^ w).toNat) % 2 ^ w =
         ((ea.eval σ % 2 ^ w) * 2 ^ (eb.eval σ % 2 ^ w).toNat) % 2 ^ w :=
       mul_pow_two_emod (ea.eval σ) hk
-    refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
     · intro j w' e' hj
       rw [SymRegs.symIBin_eq ha hb] at hj
       by_cases hjr : j = r
@@ -2450,7 +3136,16 @@ theorem symIBin_shl_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
         cases hj
       · rw [upd_ne _ _ _ hjr] at hj
         rw [Config.setVal_vals_ne hjr]
-        exact hM.1.2.2 j w' e' hj
+        exact hM.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      rw [SymRegs.symIBin_eq ha hb] at hj
+      by_cases hjr : j = r
+      · subst hjr
+        rw [upd_same] at hj
+        cases hj
+      · rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.2.2.2 j xs hj
   · simp [hk] at hexec
 
 /-- **Step soundness for shift-right via `.ibin .shr`.** The symbolic
@@ -2478,7 +3173,7 @@ theorem symIBin_shr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
     by_cases hsg : sg = true
     · simp [hsg] at hexec
       cases hexec
-      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         rw [SymRegs.symIBin_eq ha hb] at hj
         by_cases hjr : j = r
@@ -2508,10 +3203,19 @@ theorem symIBin_shr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
           cases hj
         · rw [upd_ne _ _ _ hjr] at hj
           rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2 j w' e' hj
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs hj
     · simp [hsg] at hexec
       cases hexec
-      refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
       · intro j w' e' hj
         rw [SymRegs.symIBin_eq ha hb] at hj
         by_cases hjr : j = r
@@ -2540,7 +3244,16 @@ theorem symIBin_shr_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
           cases hj
         · rw [upd_ne _ _ _ hjr] at hj
           rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2 j w' e' hj
+          exact hM.1.2.2.1 j w' e' hj
+      · intro j xs hj
+        rw [SymRegs.symIBin_eq ha hb] at hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+        · rw [upd_ne _ _ _ hjr] at hj
+          rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs hj
   · simp [hk] at hexec
 
 /-- Step soundness for `OpShiftLeftLogical` via `SymState`. -/
@@ -2585,7 +3298,7 @@ theorem symIcmp_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
     simpa [hwb] using hM.1.1 b wb eb hb
   simp only [exec, hty, hca, hcb, ite_true, true_and] at hexec
   cases hexec
-  refine ⟨⟨?_, ?_, ?_⟩, hM.2⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
   · intro j w' e' hj
     rw [SymRegs.symIcmp_eq ha hb] at hj
     by_cases hjr : j = r
@@ -2614,7 +3327,16 @@ theorem symIcmp_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
       cases hj
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
-      exact hM.1.2.2 j w' e' hj
+      exact hM.1.2.2.1 j w' e' hj
+  · intro j xs hj
+    rw [SymRegs.symIcmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- Step soundness for an integer comparison via `SymState`. -/
 theorem step_icmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -2723,6 +3445,36 @@ theorem step_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c 
     MatchWith σ (st.step sm (.logicalNot ty r a)).1 (st.step sm (.logicalNot ty r a)).2 c' :=
   ⟨symLogicalNot_sound hM.1 hty ha hwa hexec, hM.2⟩
 
+/-- Step soundness for `OpCompositeConstruct` through `SymState`. -/
+theorem step_compositeConstruct_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r : Id} {xs : List Id} {vs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hsm : xs.mapM (fun x => st.regs x) = some vs)
+    (hexec : exec (.compositeConstruct ty r xs) c = .next c') :
+    MatchWith σ (st.step sm (.compositeConstruct ty r xs)).1
+      (st.step sm (.compositeConstruct ty r xs)).2 c' :=
+  ⟨symCompositeConstruct_sound hM.1 hsm hexec, hM.2⟩
+
+/-- Step soundness for `OpCompositeExtract` through `SymState`. -/
+theorem step_compositeExtract_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x : Id} {idx : List Nat} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hx : st.regs x = some v)
+    (hexec : exec (.compositeExtract ty r x idx) c = .next c') :
+    MatchWith σ (st.step sm (.compositeExtract ty r x idx)).1
+      (st.step sm (.compositeExtract ty r x idx)).2 c' :=
+  ⟨symCompositeExtract_sound hM.1 hx hexec, hM.2⟩
+
+/-- Step soundness for `OpCompositeInsert` through `SymState`. -/
+theorem step_compositeInsert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r obj src : Id} {idx : List Nat} {dst v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hobj : st.regs obj = some dst) (hsrc : st.regs src = some v)
+    (hexec : exec (.compositeInsert ty r obj src idx) c = .next c') :
+    MatchWith σ (st.step sm (.compositeInsert ty r obj src idx)).1
+      (st.step sm (.compositeInsert ty r obj src idx)).2 c' :=
+  ⟨symCompositeInsert_sound hM.1 hobj hsrc hexec, hM.2⟩
+
 /-- Step soundness for `OpCopyObject` through `SymState`. -/
 theorem step_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a : Id} {v : SymVal}
@@ -2750,7 +3502,7 @@ theorem symSConvert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : C
     (ha : s a = some (.int w e))
     (hexec : exec (.sconvert ty r a) c = .next c') :
     Match σ (s.symUConvert r a) sm c' := by
-  have hca : c.vals a = some (.int (e.eval σ % 2 ^ w) w) := hM.1.concrete ha
+  have hca : c.vals a = some (.int (e.eval σ % 2 ^ w) w) := by simpa [SymVal.concrete] using hM.1.concrete ha
   have hexec' : exec (.uconvert ty r a) c = .next c' := by
     simpa [exec, hty, hca] using hexec
   exact symUConvert_sound hM hty ha hexec'
@@ -2857,7 +3609,7 @@ def SymState.simplify (st : SymState) : SymState :=
 theorem MatchRegs.simplify {σ : Nat → Int} {s : SymRegs} {c : Config}
     (h : MatchRegs σ s c) :
     MatchRegs σ (fun r => (s r).map SymVal.simplify) c := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro j w e hj
     cases hv : s j with
     | none => simp [hv] at hj
@@ -2871,6 +3623,7 @@ theorem MatchRegs.simplify {σ : Nat → Int} {s : SymRegs} {c : Config}
         exact h.1 j w' e' hv
       | ptr sc a => simp [SymVal.simplify] at hj
       | float w' e' => simp [SymVal.simplify] at hj
+      | vec xs => simp [SymVal.simplify] at hj
   · intro j sc a hj
     cases hv : s j with
     | none => simp [hv] at hj
@@ -2884,6 +3637,7 @@ theorem MatchRegs.simplify {σ : Nat → Int} {s : SymRegs} {c : Config}
         rw [← h1, ← h2]
         exact h.2.1 j sc' a' hv
       | float w' e' => simp [SymVal.simplify] at hj
+      | vec xs => simp [SymVal.simplify] at hj
   · intro j w e hj
     cases hv : s j with
     | none => simp [hv] at hj
@@ -2896,7 +3650,23 @@ theorem MatchRegs.simplify {σ : Nat → Int} {s : SymRegs} {c : Config}
         simp only [SymVal.simplify, Option.map_some, Option.some.injEq] at hj
         injection hj with h1 h2
         rw [← h1, ← h2, SymExpr.eval_simplify]
-        exact h.2.2 j w' e' hv
+        exact h.2.2.1 j w' e' hv
+      | vec xs => simp [SymVal.simplify] at hj
+
+  · intro j xs hj
+    cases hv : s j with
+    | none => simp [hv] at hj
+    | some v =>
+      simp only [hv] at hj
+      cases v with
+      | int w' e' => simp [SymVal.simplify] at hj
+      | ptr sc a => simp [SymVal.simplify] at hj
+      | float w' e' => simp [SymVal.simplify] at hj
+      | vec xs' =>
+        simp only [SymVal.simplify, Option.map_some, Option.some.injEq] at hj
+        injection hj with h1
+        subst h1
+        exact h.2.2.2 j xs' hv
 
 /-- Simplifying the registers of a matching state preserves `MatchWith`. -/
 theorem simplify_matchWith_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c : Config}
@@ -2932,6 +3702,18 @@ theorem stepSimp_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SMe
   simplify_matchWith_sound (step_ibin_bitwise_sound hM hty ha hb hwa hwb hop hexec)
 
 /-- The simplified division/remainder step is sound. -/
+theorem stepSimp_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {sg : Bool} {op : IOp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.int w sg))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.ibin op ty r a b)).1 (st.stepSimp sm (.ibin op ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_ibin_vector_sound hM hty htc ha hb hop hexec)
+
 theorem stepSimp_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
     (hM : MatchWith σ st sm c)
@@ -3096,6 +3878,36 @@ theorem stepSimp_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
     MatchWith σ (st.stepSimp sm (.logicalNot ty r a)).1 (st.stepSimp sm (.logicalNot ty r a)).2 c' :=
   simplify_matchWith_sound (step_logicalNot_sound hM hty ha hwa hexec)
 
+/-- The simplified composite-construct step is sound. -/
+theorem stepSimp_compositeConstruct_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r : Id} {xs : List Id} {vs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hsm : xs.mapM (fun x => st.regs x) = some vs)
+    (hexec : exec (.compositeConstruct ty r xs) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.compositeConstruct ty r xs)).1
+      (st.stepSimp sm (.compositeConstruct ty r xs)).2 c' :=
+  simplify_matchWith_sound (step_compositeConstruct_sound hM hsm hexec)
+
+/-- The simplified composite-extract step is sound. -/
+theorem stepSimp_compositeExtract_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x : Id} {idx : List Nat} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hx : st.regs x = some v)
+    (hexec : exec (.compositeExtract ty r x idx) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.compositeExtract ty r x idx)).1
+      (st.stepSimp sm (.compositeExtract ty r x idx)).2 c' :=
+  simplify_matchWith_sound (step_compositeExtract_sound hM hx hexec)
+
+/-- The simplified composite-insert step is sound. -/
+theorem stepSimp_compositeInsert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r obj src : Id} {idx : List Nat} {dst v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hobj : st.regs obj = some dst) (hsrc : st.regs src = some v)
+    (hexec : exec (.compositeInsert ty r obj src idx) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.compositeInsert ty r obj src idx)).1
+      (st.stepSimp sm (.compositeInsert ty r obj src idx)).2 c' :=
+  simplify_matchWith_sound (step_compositeInsert_sound hM hobj hsrc hexec)
+
 /-- Path-sensitive logical-and step soundness. -/
 theorem stepPaths_logicalAnd_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
@@ -3134,6 +3946,39 @@ theorem stepPaths_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem
       MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_logicalNot_sound hM hty ha hwa hexec)
+
+/-- Path-sensitive composite-construct step soundness. -/
+theorem stepPaths_compositeConstruct_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
+    {c c' : Config} {ty r : Id} {xs : List Id} {vs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hsm : xs.mapM (fun x => st.regs x) = some vs)
+    (hexec : exec (.compositeConstruct ty r xs) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.compositeConstruct ty r xs) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_compositeConstruct_sound hM hsm hexec)
+
+/-- Path-sensitive composite-extract step soundness. -/
+theorem stepPaths_compositeExtract_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
+    {c c' : Config} {ty r x : Id} {idx : List Nat} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hx : st.regs x = some v)
+    (hexec : exec (.compositeExtract ty r x idx) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.compositeExtract ty r x idx) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_compositeExtract_sound hM hx hexec)
+
+/-- Path-sensitive composite-insert step soundness. -/
+theorem stepPaths_compositeInsert_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
+    {c c' : Config} {ty r obj src : Id} {idx : List Nat} {dst v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hobj : st.regs obj = some dst) (hsrc : st.regs src = some v)
+    (hexec : exec (.compositeInsert ty r obj src idx) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.compositeInsert ty r obj src idx) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_compositeInsert_sound hM hobj hsrc hexec)
 
 /-- The simplified copy step is sound. -/
 theorem stepSimp_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -3182,7 +4027,7 @@ theorem step_label_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : 
   simp only [exec] at hexec
   cases hexec
   simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
-        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat, MatchVec] using hM
 
 /-- Step soundness for `OpBranch`: it only changes the program counter,
 which `Match` does not relate, so the register/memory correspondence is
@@ -3194,7 +4039,7 @@ theorem step_branch_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' :
   simp only [exec] at hexec
   cases hexec
   simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
-        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat, MatchVec] using hM
 
 /-- Step soundness for `OpBranchConditional`: like the unconditional
 branch, it only changes the program counter (after reading the
@@ -3212,9 +4057,10 @@ theorem step_branchConditional_sound {σ : Nat → Int} {st : SymState} {sm : SM
       simp [hc] at hexec
       cases hexec
       simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
-        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat, MatchVec] using hM
     | float b w => simp [hc] at hexec
     | ptr sc a => simp [hc] at hexec
+    | vec xs => simp [hc] at hexec
 
 /-- The simplified label step is sound. -/
 theorem stepSimp_label_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -3271,7 +4117,7 @@ theorem step_loopMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c
   simp only [exec] at hexec
   cases hexec
   simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
-        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat, MatchVec] using hM
 
 theorem step_selectionMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {merge selControl : Nat}
@@ -3280,7 +4126,7 @@ theorem step_selectionMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
   simp only [exec] at hexec
   cases hexec
   simpa [SymState.step, SymRegs.stepRegs, SymRegs.stepMem,
-        MatchWith, Match, MatchRegs, MatchMem, MatchFloat] using hM
+        MatchWith, Match, MatchRegs, MatchMem, MatchFloat, MatchVec] using hM
 
 theorem stepSimp_loopMerge_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {merge loopControl : Nat}
@@ -3369,6 +4215,18 @@ theorem stepPre_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SMem
   step_ibin_bitwise_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hop hexec
 
 /-- The pre-simplified division/remainder step is sound. -/
+theorem stepPre_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {sg : Bool} {op : IOp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.int w sg))
+    (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.ibin op ty r a b)).1 (st.stepPre sm (.ibin op ty r a b)).2 c' :=
+  step_ibin_vector_sound (simplify_matchWith_sound hM) hty htc ha hb hop hexec
+
 theorem stepPre_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
     (hM : MatchWith σ st sm c)
@@ -3456,6 +4314,36 @@ theorem stepPre_logicalNot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} 
     (hexec : exec (.logicalNot ty r a) c = .next c') :
     MatchWith σ (st.stepPre sm (.logicalNot ty r a)).1 (st.stepPre sm (.logicalNot ty r a)).2 c' :=
   step_logicalNot_sound (simplify_matchWith_sound hM) hty ha hwa hexec
+
+/-- The pre-simplified composite-construct step is sound. -/
+theorem stepPre_compositeConstruct_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
+    {c c' : Config} {ty r : Id} {xs : List Id} {vs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hsm : xs.mapM (fun x => st.simplify.regs x) = some vs)
+    (hexec : exec (.compositeConstruct ty r xs) c = .next c') :
+    MatchWith σ (st.stepPre sm (.compositeConstruct ty r xs)).1
+      (st.stepPre sm (.compositeConstruct ty r xs)).2 c' :=
+  step_compositeConstruct_sound (simplify_matchWith_sound hM) hsm hexec
+
+/-- The pre-simplified composite-extract step is sound. -/
+theorem stepPre_compositeExtract_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
+    {c c' : Config} {ty r x : Id} {idx : List Nat} {v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hx : st.simplify.regs x = some v)
+    (hexec : exec (.compositeExtract ty r x idx) c = .next c') :
+    MatchWith σ (st.stepPre sm (.compositeExtract ty r x idx)).1
+      (st.stepPre sm (.compositeExtract ty r x idx)).2 c' :=
+  step_compositeExtract_sound (simplify_matchWith_sound hM) hx hexec
+
+/-- The pre-simplified composite-insert step is sound. -/
+theorem stepPre_compositeInsert_sound {σ : Nat → Int} {st : SymState} {sm : SMem}
+    {c c' : Config} {ty r obj src : Id} {idx : List Nat} {dst v : SymVal}
+    (hM : MatchWith σ st sm c)
+    (hobj : st.simplify.regs obj = some dst) (hsrc : st.simplify.regs src = some v)
+    (hexec : exec (.compositeInsert ty r obj src idx) c = .next c') :
+    MatchWith σ (st.stepPre sm (.compositeInsert ty r obj src idx)).1
+      (st.stepPre sm (.compositeInsert ty r obj src idx)).2 c' :=
+  step_compositeInsert_sound (simplify_matchWith_sound hM) hobj hsrc hexec
 
 /-- The pre-simplified load step is sound. -/
 theorem stepPre_load_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -3649,6 +4537,20 @@ theorem stepPaths_ibin_bitwise_sound {σ : Nat → Int} {st : SymState} {sm : SM
     (step_ibin_bitwise_sound hM hty ha hb hwa hwb hop hexec)
 
 /-- Path-sensitive step soundness for `OpStore`. -/
+theorem stepPaths_ibin_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a b comp : Id} {n w : Nat} {sg : Bool} {op : IOp} {xs ys : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.int w sg))
+    (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
+    (hop : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .sdiv ∨ op = .udiv ∨ op = .smod ∨
+      op = .umod ∨ op = .and ∨ op = .or ∨ op = .xor ∨ op = .shl ∨ op = .shr)
+    (hexec : exec (.ibin op ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ibin op ty r a b) → Holds σ st'.path →
+      MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_ibin_vector_sound hM hty htc ha hb hop hexec)
+
 theorem stepPaths_ibin_divmod_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {op : IOp} {ty r a b w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
     (hM : MatchWith σ st sm c)
@@ -3867,6 +4769,7 @@ theorem SymState.loadStep_not_ptr (st : SymState) (sm : SMem) (r p : Id) (w : Na
     | ptr sc ae => exact (hp sc ae h).elim
     | int w0 e => simp
     | float w0 e => simp
+    | vec xs0 => simp
 
 /-- Path-sensitive load outcomes preserve symbolic memory. -/
 theorem SymState.loadStep_mem (st : SymState) (sm : SMem) (r p : Id) (w : Nat) :
@@ -3940,6 +4843,7 @@ theorem SymState.loadPaths_path_mono (st : SymState) (sm : SMem) (r p : Id) :
     cases v with
     | int _ _ => simp [hp] at hx
     | float _ _ => simp [hp] at hx
+    | vec _ => simp [hp] at hx
     | ptr sc ae =>
       simp only [hp, List.mem_map] at hx
       rcases hx with ⟨⟨v0, pc0⟩, _, rfl⟩
@@ -3977,7 +4881,7 @@ theorem loadStep_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Co
     rw [show (SpvTy.int w sg).fits (Val.int 0 w) = true by simp [SpvTy.fits]] at hexec
     simp only [ite_true, true_and] at hexec
     cases hexec
-    refine ⟨⟨⟨?_, ?_, ?_⟩, hM.1.2⟩, hpath⟩
+    refine ⟨⟨⟨?_, ?_, ?_, ?_⟩, hM.1.2⟩, hpath⟩
     · intro j w' e' hj
       by_cases hjr : j = r
       · subst hjr
@@ -4011,7 +4915,17 @@ theorem loadStep_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Co
       · change upd st.regs r (some (.int w (.const 0))) j = some (.float w' e') at hj
         rw [upd_ne _ _ _ hjr] at hj
         rw [Config.setVal_vals_ne hjr]
-        exact hM.1.1.2.2 j w' e' hj
+        exact hM.1.1.2.2.1 j w' e' hj
+    · intro j xs hj
+      by_cases hjr : j = r
+      · subst hjr
+        change upd st.regs j (some (.int w (.const 0))) j = some (.vec xs) at hj
+        rw [upd_same] at hj
+        cases hj
+      · change upd st.regs r (some (.int w (.const 0))) j = some (.vec xs) at hj
+        rw [upd_ne _ _ _ hjr] at hj
+        rw [Config.setVal_vals_ne hjr]
+        exact hM.1.1.2.2.2 j xs hj
   | cons head rest =>
     have hmem : out ∈ st.loadPaths sm r p := by
       simp only [SymState.loadPaths, hp]

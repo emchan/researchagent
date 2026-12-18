@@ -201,6 +201,18 @@ inductive Op where
   /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
   representation (`xor` with 1). -/
   | logicalNot (ty r a : Id)
+  /-- `OpCompositeConstruct`: build a composite value (vector, array or
+  matrix — all recorded as `Val.vec` in this skeleton) from its
+  constituents; the result type must be a composite type whose length
+  matches the number of constituents. -/
+  | compositeConstruct (ty r : Id) (xs : List Id)
+  /-- `OpCompositeExtract`: descend a composite by literal indices to a
+  sub-value (any depth; the result must fit the result type). -/
+  | compositeExtract (ty r x : Id) (idx : List Nat)
+  /-- `OpCompositeInsert`: replace the sub-value at the literal indices
+  inside a composite (any depth; the result must fit the result
+  type). -/
+  | compositeInsert (ty r obj src : Id) (idx : List Nat)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved
@@ -276,11 +288,26 @@ def Module.branchesForward (m : Module) : Prop :=
     | .branchConditional _ t f => p.val < t ∧ p.val < f
     | _ => True
 
+/-- Bounded nesting discipline: a branch originating inside a
+structured block lands inside the block or at its merge target, so a
+block's branches do not escape it (entries from outside are not
+constrained here). -/
+def Module.blocksNest (m : Module) : Prop :=
+  ∀ (p : Fin m.size), match m[p] with
+    | .loopMerge t _ | .selectionMerge t _ =>
+      ∀ q, p.val < q → q < t →
+        match m[q]? with
+        | some (.branch u) => u ≤ t
+        | some (.branchConditional _ u v) => u ≤ t ∧ v ≤ t
+        | _ => True
+    | _ => True
+
 /-- The bounded structured-control-flow discipline the subset checks:
 targets resolve to labels, merges point forward, branches are
-forward-only (the full discipline — nesting and dominance — remains
-unmodeled). -/
+forward-only, and blocks do not let their branches escape (the full
+discipline — dominance — remains unmodeled). -/
 def Module.cfDiscipline (m : Module) : Prop :=
-  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m
+  Module.cfResolved m ∧ Module.mergesForward m ∧ Module.branchesForward m ∧
+    Module.blocksNest m
 
 end PtxSem.Spirv

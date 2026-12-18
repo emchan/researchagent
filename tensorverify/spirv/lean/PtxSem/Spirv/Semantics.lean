@@ -32,19 +32,23 @@ This is a skeleton, not a full model:
 
 namespace PtxSem.Spirv
 
-/-- A value: an integer of a width, a float's bit pattern of a width, or a
-pointer into a storage class. Integers are the unsigned representative of
-their width (modulo `2 ^ w`), as in SPIR-V's interpretation of signedness. -/
+/-- A value: an integer of a width, a float's bit pattern of a width, a
+pointer into a storage class, or a composite (vector, array and matrix
+values are all recorded as a list of component values in this
+skeleton). Integers are the unsigned representative of their width
+(modulo `2 ^ w`), as in SPIR-V's interpretation of signedness. -/
 inductive Val where
   | int (z : Int) (w : Nat)
   | float (bits : Int) (w : Nat)
   | ptr (sc : StorageClass) (addr : Nat)
-  deriving Repr, DecidableEq
+  | vec (elems : List Val)
+  deriving Repr
 
-/-- The bit width of a numeric value (0 for a pointer). -/
+/-- The bit width of a numeric value (0 for pointers and composites). -/
 def Val.width : Val → Nat
   | .int _ w | .float _ w => w
   | .ptr _ _ => 0
+  | .vec _ => 0
 
 /-- `f` with `a` mapped to `b`. -/
 def upd {α β : Type} [DecidableEq α] (f : α → β) (a : α) (b : β) : α → β :=
@@ -117,12 +121,36 @@ def setMem (c : Config) (sc : StorageClass) (a : Nat) (v : Option Val) : Config 
 end Config
 
 /-- Does a value belong to a type (as far as the skeleton checks: width and, for
-pointers, storage class)? -/
+pointers, storage class; composites are checked by component count)? -/
 def SpvTy.fits : SpvTy → Val → Bool
   | .int w _, .int _ w' => w = w'
   | .float w, .float _ w' => w = w'
   | .pointer sc _, .ptr sc' _ => sc = sc'
+  | .vector _ n, .vec xs => xs.length = n
+  | .array _ n, .vec xs => xs.length = n
+  | .matrix _ n, .vec xs => xs.length = n
   | _, _ => false
+
+/-- The element count of a composite type (`none` for the other types). -/
+def SpvTy.compositeLen : SpvTy → Option Nat
+  | .vector _ n | .array _ n | .matrix _ n => some n
+  | _ => none
+
+/-- Descend a value by literal indices to a sub-value; `none` where an
+index leaves the composite (or enters a scalar). -/
+def Val.extract : List Nat → Val → Option Val
+  | [], v => some v
+  | i :: is, .vec xs => (xs[i]?).bind (extract is)
+  | _, _ => none
+
+/-- Replace the sub-value at the literal indices inside a composite;
+`none` where an index leaves the composite (or enters a scalar). -/
+def Val.insert : List Nat → Val → Val → Option Val
+  | [], _dst, src => some src
+  | i :: is, .vec xs, src =>
+    (xs[i]?).bind fun child =>
+      (insert is child src).map fun v' => .vec (xs.set i v')
+  | _, _, _ => none
 
 /-- The result of an `exec`: the next state, an undefined behavior with its
 reason, or a wait (no step). -/
@@ -151,6 +179,18 @@ def intBin (op : IOp) (w : Nat) (signed : Bool) (x y : Int) : Option Int :=
     if y.toNat < w then
       some (if signed then x.tdiv ((2 : Int) ^ y.toNat) else x / ((2 : Int) ^ y.toNat))
     else none
+
+/-- The componentwise integer binary operation on two component lists:
+`none` where the shapes disagree or a component is not an integer of the
+result type's width (the operation is undefined on a component). -/
+def Val.zipIBin (op : IOp) (w : Nat) (sg : Bool) : List Val → List Val → Option (List Val)
+  | [], [] => some []
+  | .int x w1 :: xs, .int y w2 :: ys =>
+    if w1 = w ∧ w2 = w then
+      (intBin op w sg x y).bind fun z =>
+        (zipIBin op w sg xs ys).map fun zs => .int (z % 2 ^ w) w :: zs
+    else none
+  | _, _ => none
 
 /-- The two's-complement interpretation of the width-`w` unsigned
 representative `z` (as stored: `0 ≤ z < 2 ^ w`). -/
@@ -372,6 +412,15 @@ def exec (i : Op) (c : Config) : Outcome :=
         | some z => .next (c.setVal r (.int (z % 2 ^ w) w))
         | none => .wrong "an integer operation is undefined on its operands (division by zero or a shift past the width)"
       else .wrong "an integer operation's operands are not of the result type's width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys) =>
+      match c.types comp with
+      | some (.int w s) =>
+        if xs.length = n ∧ ys.length = n then
+          match Val.zipIBin op w s xs ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "an integer operation is undefined on a component or a component's width mismatches"
+        else .wrong "an integer operation's operands do not have the result type's component count"
+      | _ => .wrong "an integer operation's result vector component type is not an integer"
     | _, _, _ => .wrong "an integer operation's result type or operand is not an integer"
   | .icmp cmp ty r a b =>
     match c.types ty, c.vals a, c.vals b with
@@ -415,6 +464,37 @@ def exec (i : Op) (c : Config) : Outcome :=
       .next (c.setVal r (.int (Int.ofNat (Nat.xor (x.toNat) (((1 : Int) % 2 ^ w').toNat)) % 2 ^ w') w'))
     | some .bool, _ => .wrong "OpLogicalNot: the operand is not an integer"
     | _, _ => .wrong "OpLogicalNot: the result type is not a bool"
+  | .compositeConstruct ty r xs =>
+    match (c.types ty).bind SpvTy.compositeLen, xs.mapM (fun x => c.vals x) with
+    | some n, some vs =>
+      if xs.length = n then .next (c.setVal r (.vec vs))
+      else .wrong "OpCompositeConstruct: the number of constituents does not match the result type"
+    | some _, none => .wrong "OpCompositeConstruct: a constituent is undefined"
+    | none, _ => .wrong "OpCompositeConstruct: the result type is not a composite type"
+  | .compositeExtract ty r x idx =>
+    match c.vals x with
+    | some v =>
+      match Val.extract idx v with
+      | some v' =>
+        match c.types ty with
+        | some t =>
+          if t.fits v' then .next (c.setVal r v')
+          else .wrong "OpCompositeExtract: the result is not of the result type"
+        | none => .wrong "OpCompositeExtract: the result type is not declared"
+      | none => .wrong "OpCompositeExtract: the index path leaves the composite"
+    | none => .wrong "OpCompositeExtract: the composite is undefined"
+  | .compositeInsert ty r obj src idx =>
+    match c.vals obj, c.vals src with
+    | some dst, some v =>
+      match Val.insert idx dst v with
+      | some v' =>
+        match c.types ty with
+        | some t =>
+          if t.fits v' then .next (c.setVal r v')
+          else .wrong "OpCompositeInsert: the result is not of the result type"
+        | none => .wrong "OpCompositeInsert: the result type is not declared"
+      | none => .wrong "OpCompositeInsert: the index path leaves the composite"
+    | _, _ => .wrong "OpCompositeInsert: bad composite or object operand"
   | .label _ => .next c
   | .branch target => .next { c with pc := target }
   | .branchConditional cond t f =>

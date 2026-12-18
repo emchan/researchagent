@@ -48,7 +48,7 @@ structure MCCacheLine where
   val : Option Val
   dirty : Bool
   valid : Bool
-  deriving Repr, DecidableEq, Inhabited
+  deriving Repr, Inhabited
 
 /-- Multi-copy memory: one shared main memory plus one cache per invocation. -/
 structure MCMem (n : Nat) where

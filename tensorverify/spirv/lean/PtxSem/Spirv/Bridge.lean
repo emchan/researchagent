@@ -125,16 +125,36 @@ theorem not_branchesForward_cond_back :
 
 /-- The six-instruction construct satisfies the whole bounded
 structured-control-flow discipline: targets resolve, the merge points
-forward, and the conditional branch jumps forward to its labels. -/
+forward, the conditional branch jumps forward to its labels, and no
+branch escapes the block. -/
 theorem cfDiscipline_branchConditional :
     Module.cfDiscipline
       #[.label 0, .selectionMerge 5 0, .branchConditional 0 3 4,
         .label 3, .label 4, .label 5] := by
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
   · intro p; fin_cases p <;> simp
+  · intro p
+    fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;> simp)
+
+/-- A branch inside a structured block that jumps past the block's
+merge target does not satisfy the nesting discipline. -/
+theorem not_blocksNest_branch_escapes :
+    ¬ Module.blocksNest
+      #[.label 0, .selectionMerge 3 0, .branch 4, .label 1, .label 2, .label 3] := by
+  intro h
+  have h1 := h ⟨1, by simp⟩
+  simp at h1
+  have h2 := h1 2 (by simp) (by simp)
+  simp at h2
+
+/-- A loop block's forward branch satisfies the nesting discipline. -/
+theorem blocksNest_loopMerge :
+    Module.blocksNest #[.loopMerge 3 0, .branch 2, .label 1, .label 2] := by
+  intro p
+  fin_cases p <;> try simp <;> try (intro q hql hqh; interval_cases q <;> simp)
 
 /-- Translate a supported expression into the existing `SymTerm` language at
 integer type `t`: constants are reduced to the width, variables are parameters,
@@ -328,6 +348,7 @@ def SymVal.toTerm (t : ITy) : SymVal → Option SymTerm
   | .int _ e => some (e.toTerm t)
   | .ptr _ _ => none
   | .float _ _ => none
+  | .vec _ => none
 
 /-- The SPIR-V integer operation as its PTX counterpart. -/
 def IOp.toIBin : IOp → IBin
@@ -654,7 +675,34 @@ theorem step_ibin_shl_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → Sy
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipOfIBin op els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | int w e => simp
+          | ptr sc e => simp
+          | float w e => simp
+        | int w e =>
+          cases vb with
+          | int w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | float w e => simp
+          | vec els => simp
+        | ptr sc e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
+        | float w e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Map variant of `step_ibin_shl_matchTerms_frame`. -/
@@ -672,7 +720,34 @@ theorem step_ibin_shl_matchTermsMap_frame {t : ITy} {st : SymState}
     | some va =>
       cases hb : (st.regs b).map SymVal.simplify with
       | none => simp
-      | some vb => cases va <;> cases vb <;> simp [upd_ne _ _ _ hne]
+      | some vb =>
+        cases va with
+        | vec els1 =>
+          cases vb with
+          | vec els2 =>
+            cases hz : SymVal.zipOfIBin op els1 els2 <;> simp only [hz] <;>
+              simp [upd_ne _ _ _ hne]
+          | int w e => simp
+          | ptr sc e => simp
+          | float w e => simp
+        | int w e =>
+          cases vb with
+          | int w2 e2 => simp [upd_ne _ _ _ hne]
+          | ptr sc e => simp
+          | float w e => simp
+          | vec els => simp
+        | ptr sc e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
+        | float w e =>
+          cases vb with
+          | int w2 e2 => simp
+          | ptr sc e2 => simp
+          | float w e2 => simp
+          | vec els => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Path-carrying frame bridge for `.ibin IOp.shl`. -/
@@ -910,6 +985,7 @@ theorem step_bitcast_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → Sym
       | int w e => simp [upd_ne _ _ _ hne]
       | float w e => simp [upd_ne _ _ _ hne]
       | ptr sc a0 => simp
+      | vec xs => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Map variant of `step_bitcast_matchTerms_frame`. -/
@@ -929,6 +1005,7 @@ theorem step_bitcast_matchTermsMap_frame {t : ITy} {st : SymState}
       | int w e => simp [upd_ne _ _ _ hne]
       | float w e => simp [upd_ne _ _ _ hne]
       | ptr sc a0 => simp
+      | vec xs => simp
   exact h i v tm (hsame ▸ hi) ht
 
 /-- Path-carrying frame bridge for `OpBitcast`. -/
