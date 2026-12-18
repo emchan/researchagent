@@ -338,6 +338,56 @@ theorem floatBin_emod_x (op : FOp) (w : Nat) (x y : Int) :
   simp only [floatBin]
   rw [emod_pow2_self x w]
 
+/-- The model's exponential on a rational: a fixed 64-term Taylor
+polynomial `Σ_{k<64} x^k / k!`. This is a deterministic approximation, not
+the correctly-rounded IEEE value — agreement with hardware is not claimed
+(recorded limitation). Every theorem about `OpExtInst` goes through this
+same function on both the concrete and the symbolic side, so soundness does
+not depend on what it returns. -/
+def ratExp (x : ℚ) : ℚ :=
+  (List.range 64).foldl (fun s k => s + x ^ k / (k.factorial : ℚ)) 0
+
+/-- The arithmetic core of `glslApp`: decode the operand at width `w`, apply
+the modelled GLSL.std.450 instruction (`27` = `Exp`, `21` = `Tanh`), encode
+the result. Mirrors `floatCore`'s conventions: a NaN operand gives the
+canonical quiet NaN; infinite operands use the extended-real rules
+(`exp(+∞)=+∞`, `exp(-∞)=0`, `tanh(±∞)=±1`); a zero denominator in the tanh
+identity gives the canonical quiet NaN. -/
+def glslCore (inst w : Nat) (x : Int) : Option Int :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match PtxSem.Semantics.FP.ofBits F x with
+    | none => some (qnan F)
+    | some a =>
+      let r : Option (PtxSem.Semantics.ExtReal ℚ) :=
+        match a.toReal? with
+        | none =>
+          if inst = 27 then
+            some (if a = ⊤ then (⊤ : PtxSem.Semantics.ExtReal ℚ) else ((0 : ℚ) : PtxSem.Semantics.ExtReal ℚ))
+          else
+            some (if a = ⊤ then ((1 : ℚ) : PtxSem.Semantics.ExtReal ℚ) else ((((-1 : ℚ)) : PtxSem.Semantics.ExtReal ℚ)))
+        | some q =>
+          if inst = 27 then some ((ratExp q : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+          else
+            let e := ratExp (2 * q)
+            if e + 1 = 0 then none else some (((e - 1) / (e + 1) : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+      match r with
+      | none => some (qnan F)
+      | some z => encodeResult t z
+
+/-- The model's GLSL.std.450 application on a width-`w` operand, with the
+final width reduction (mirrors `floatBin`). -/
+def glslApp (inst w : Nat) (x : Int) : Option Int :=
+  (glslCore inst w (x % 2 ^ w)).map (fun z => z % 2 ^ w)
+
+/-- `glslApp` depends on its operand only through its residue (the mirror of
+`floatBin_emod_x`). -/
+theorem glslApp_emod (inst w : Nat) (x : Int) :
+    glslApp inst w (x % 2 ^ w) = glslApp inst w x := by
+  simp only [glslApp, emod_pow2_self]
+
 /-- `floatBin` depends on its second operand only through its residue. -/
 theorem floatBin_emod_y (op : FOp) (w : Nat) (x y : Int) :
     floatBin op w x (y % 2 ^ w) = floatBin op w x y := by
@@ -620,6 +670,17 @@ def exec (i : Op) (c : Config) : Outcome :=
         else .wrong "a float operation's operands do not have the result type's component count"
       | _ => .wrong "a float operation's result vector component type is not a float"
     | _, _, _ => .wrong "a float operation's result type or operand is not a float"
+  | .extInst ty r _set inst arg =>
+    if inst = 27 ∨ inst = 21 then
+      match c.types ty, c.vals arg with
+      | some (.float w), some (.float x w') =>
+        if w' = w then
+          match glslApp inst w x with
+          | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
+          | none => .wrong "OpExtInst: the extended instruction is not defined on its operand"
+        else .wrong "OpExtInst: the operand is not of the result type's width"
+      | _, _ => .wrong "OpExtInst: the result type is not a float or the operand is not a float"
+    else .wrong "OpExtInst: only GLSL.std.450 Exp (27) and Tanh (21) are modelled"
   | .barrier => .next c
   | .controlBarrier _scope _mem _sem => .next c
   | .memoryBarrier _mem _sem => .next c

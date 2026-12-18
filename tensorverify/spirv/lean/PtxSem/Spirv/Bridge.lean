@@ -277,6 +277,7 @@ theorem SymExpr.simplify_supported {tw : Nat} : ∀ e : SymExpr,
   | .fdiv _ _ _, h => by simp [SymExpr.Supported] at h
   | .fsub _ _ _, h => by simp [SymExpr.Supported] at h
   | .fmul _ _ _, h => by simp [SymExpr.Supported] at h
+  | .fext _ _ _, h => by simp [SymExpr.Supported] at h
   | .shl _ _, h => by simp [SymExpr.Supported] at h
   | .emod _ _, h => by simp [SymExpr.Supported] at h
   | .idiv _ _ _ _, h => by simp [SymExpr.Supported] at h
@@ -338,6 +339,7 @@ theorem SymExpr.toTerm_eval {σ : Nat → Int} {env : Var → Option Int}
   | .fdiv w a b, h => by simp [SymExpr.Supported] at h
   | .fsub w a b, h => by simp [SymExpr.Supported] at h
   | .fmul w a b, h => by simp [SymExpr.Supported] at h
+  | .fext w inst a, h => by simp [SymExpr.Supported] at h
   | .emod a w, h => by simp [SymExpr.Supported] at h
   | .band w a b, h => by
     simp only [SymExpr.Supported, Bool.and_eq_true, beq_iff_eq] at h
@@ -2107,6 +2109,61 @@ theorem stepPaths_fdiv_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root
   rcases hmem with ⟨rfl, rfl⟩
   exact step_fdiv_matchTermsMap_frame h
 
+/-- `OpExtInst` preserves term correspondence on non-destination registers:
+the destination becomes a float, which carries no PTX term, so only the
+frame claim is made. -/
+theorem step_fext_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTerm}
+    {sm : SMem} {ty r set arg : Id} {inst : Nat}
+    (h : MatchTerms t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.extInst ty r set inst arg)).1.regs i = some v →
+      v.toTerm t = some tm → rf i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.extInst ty r set inst arg)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFExt]
+    cases ha : (st.regs arg).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases va with
+      | int w e => simp [upd_ne _ _ _ hne]
+      | float w e => simp [upd_ne _ _ _ hne]
+      | ptr sc a0 => simp
+      | vec xs => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Map variant of `step_fext_matchTerms_frame`. -/
+theorem step_fext_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r set arg : Id} {inst : Nat}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ i v tm, i ≠ r → (st.step sm (.extInst ty r set inst arg)).1.regs i = some v →
+      v.toTerm t = some tm → rf.get (.bits t.width) i = tm := by
+  intro i v tm hne hi ht
+  have hsame : (st.step sm (.extInst ty r set inst arg)).1.regs i = st.regs i := by
+    simp only [SymState.step, SymRegs.stepRegs, SymRegs.symFExt]
+    cases ha : (st.regs arg).map SymVal.simplify with
+    | none => simp
+    | some va =>
+      cases va with
+      | int w e => simp [upd_ne _ _ _ hne]
+      | float w e => simp [upd_ne _ _ _ hne]
+      | ptr sc a0 => simp
+      | vec xs => simp
+  exact h i v tm (hsame ▸ hi) ht
+
+/-- Path-carrying frame bridge for `OpExtInst`. -/
+theorem stepPaths_fext_matchTermsMap_frame {t : ITy} {st : SymState}
+    {rf : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r set arg : Id} {inst : Nat}
+    (h : MatchTermsMap t st.regs rf) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.extInst ty r set inst arg) →
+      ∀ i v tm, i ≠ r → st'.regs i = some v → v.toTerm t = some tm →
+        rf.get (.bits t.width) i = tm := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_fext_matchTermsMap_frame h
+
+
 /-- Path-carrying frame bridge for uconvert (non-destination registers preserved). -/
 theorem stepPaths_uconvert_matchTermsMap_frame {t : ITy} {st : SymState} {rf : _root_.PtxSem.Symbolic.SymRegs}
     {sm : SMem} {ty r a : Id}
@@ -2302,6 +2359,7 @@ theorem SymExpr.toTerm_simplifyFold (t : ITy) : ∀ e : SymExpr,
   | .fdiv w a b => rfl
   | .fsub w a b => rfl
   | .fmul w a b => rfl
+  | .fext w inst a => rfl
   | .shl a b => by
     simp only [SymExpr.simplify, SymExpr.toTerm, SymTerm.simplifyFold]
     rw [toTerm_simplifyFold t a, toTerm_simplifyFold t b]

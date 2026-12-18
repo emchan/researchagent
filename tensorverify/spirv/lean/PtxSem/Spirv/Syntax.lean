@@ -236,6 +236,11 @@ inductive Op where
   given id — semantically the id-directed read of `groupShuffle`, kept as
   its own instruction because the SPIR-V opcode differs. -/
   | groupBroadcast (ty r val scope id : Id)
+  /-- `OpExtInst`: an extended instruction from an imported instruction set.
+  The subset models the single-operand GLSL.std.450 instructions `Exp` (27)
+  and `Tanh` (21); the set operand is not checked (the subset assumes
+  GLSL.std.450) and other instruction numbers are rejected by `exec`. -/
+  | extInst (ty r set arg : Id) (inst : Nat)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved

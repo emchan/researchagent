@@ -107,6 +107,7 @@ symbolic step ↔ PTX term register file):
 | `OpSelect` | conditional merge of the two operand terms | `symSelect_sound`, `step_select_matchTerms(_frame)` |
 | `OpBitcast` | value-level tag swap (no term change) | `symBitcast_sound`, `step_bitcast_matchTerms_frame` |
 | `OpFAdd`/`OpFSub`/`OpFMul`/`OpFDiv` | PTX float arithmetic | `symFAdd/FSub/Mul/Div_sound`; **frame-only** (`step_fadd/fsub/fmul/fdiv_matchTerms_frame`) — float values carry no PTX term (`SymVal.toTerm` returns `none`) |
+| `OpExtInst` (GLSL.std.450 `Exp`/`Tanh`) | no PTX term counterpart (float values carry none; PTX has no exp instruction in the modelled subset) | **frame-only** (`step_fext_matchTerms(Map)_frame`, `stepPaths_..._frame`), plus `symFExt_sound`, guards `exec_extInst_unsupported`/`exec_extInst_no_type`; the exp/tanh value is the model's fixed Taylor approximation (no hardware agreement claimed) |
 | `OpLoad`/`OpStore` | PTX memory | correspondence at the `Match`/`MatchMem` level (`SMem.concrete` ↔ memory), not terms: `symLoad/symStore_sound`, `step_load/store_sound`, `step_store_matchTerms(Map)` |
 | `OpAtomic*` | PTX atomics | `step_atom_matchTerms(Map)`, `stepPaths_atom_matchTermsMap` |
 | `OpBarrier`/`OpControlBarrier`/`OpMemoryBarrier`/`OpReturn` | `bar.sync`/`membar`/exit | `step_barrier/controlBarrier/memoryBarrier/return_matchTerms*` (frame) |
@@ -700,6 +701,22 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   (`GroupNonUniformAll/Any/Reduce/Elect/Ballot`) remain unmodeled, and — like the rest
   of the workgroup phase — the collective layer is concrete-level: there is no symbolic
   `Match` layer for `wstep` yet.
+
+  **Extended instructions** — `OpExtInst` for the single-operand GLSL.std.450
+  instructions `Exp` (27) and `Tanh` (21) — are now modeled on the scalar float
+  type: `ratExp` is the model's exponential (a fixed 64-term Taylor polynomial —
+  a deterministic approximation, **not** the correctly-rounded IEEE value;
+  agreement with hardware is not claimed, a recorded limitation), `glslCore`
+  mirrors `floatCore`'s conventions (NaN operand → canonical qNaN,
+  `exp(+∞)=+∞`/`exp(-∞)=0`/`tanh(±∞)=±1`, zero denominator → qNaN), `glslApp`
+  mirrors `floatBin` (with `glslApp_emod` the residue lemma), and the `exec`
+  case checks the instruction number and operand width. The symbolic side is
+  `SymExpr.fext` with `symFExt` + `symFExt_sound` (the same `hsame`/`hz` bridge
+  shape as `symFAdd_sound`, since both sides call the same `glslApp`), the four
+  wrappers, `exec_extInst_unsupported`/`exec_extInst_no_type` guards and
+  frame bridges. Recorded limits: the extended-instruction-set operand is not
+  checked (GLSL.std.450 assumed), vector operands report `wrong`, and other
+  GLSL.std.450 instructions (`Pow`, `Sqrt`, ...) are unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.
