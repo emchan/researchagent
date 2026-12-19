@@ -388,6 +388,34 @@ theorem glslApp_emod (inst w : Nat) (x : Int) :
     glslApp inst w (x % 2 ^ w) = glslApp inst w x := by
   simp only [glslApp, emod_pow2_self]
 
+/-- The model's GLSL.std.450 `Clamp` (43) core: decode the three operands,
+clamp in the extended-real order (`min(max(x, lo), hi)`), encode the
+result. A NaN operand (a failed decode) gives the canonical quiet NaN, and
+the infinities clamp in the extended order — mirroring `glslCore`'s
+conventions; agreement with hardware is not claimed (recorded limitation).
+Every theorem about `OpExtInst` `Clamp` goes through this same function on
+both the concrete and the symbolic side, so soundness does not depend on
+what it returns. -/
+def glslClampCore (w : Nat) (x lo hi : Int) : Option Int :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match PtxSem.Semantics.FP.ofBits F x, PtxSem.Semantics.FP.ofBits F lo,
+        PtxSem.Semantics.FP.ofBits F hi with
+    | some a, some b, some c => encodeResult t (max (min a b) c)
+    | _, _, _ => some (qnan F)
+
+/-- The model's GLSL.std.450 `Clamp` on width-`w` operands, with the final
+width reduction (mirrors `glslApp`). -/
+def glslClamp (w : Nat) (x lo hi : Int) : Option Int :=
+  (glslClampCore w (x % 2 ^ w) (lo % 2 ^ w) (hi % 2 ^ w)).map (fun z => z % 2 ^ w)
+
+/-- `glslClamp` depends on its operands only through their residues. -/
+theorem glslClamp_emod (w : Nat) (x lo hi : Int) :
+    glslClamp w (x % 2 ^ w) (lo % 2 ^ w) (hi % 2 ^ w) = glslClamp w x lo hi := by
+  simp only [glslClamp, emod_pow2_self]
+
 /-- `floatBin` depends on its second operand only through its residue. -/
 theorem floatBin_emod_y (op : FOp) (w : Nat) (x y : Int) :
     floatBin op w x (y % 2 ^ w) = floatBin op w x y := by
@@ -776,6 +804,15 @@ def exec (i : Op) (c : Config) : Outcome :=
         else .wrong "OpExtInst: the operand is not of the result type's width"
       | _, _ => .wrong "OpExtInst: the result type is not a float or the operand is not a float"
     else .wrong "OpExtInst: only GLSL.std.450 Exp (27) and Tanh (21) are modelled"
+  | .fclamp ty r x lo hi =>
+    match c.types ty, c.vals x, c.vals lo, c.vals hi with
+    | some (.float w), some (.float xv wx), some (.float lv wl), some (.float hv wh) =>
+      if wx = w ∧ wl = w ∧ wh = w then
+        match glslClamp w xv lv hv with
+        | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
+        | none => .wrong "OpExtInst Clamp: the result type's width is not a modelled float width"
+      else .wrong "OpExtInst Clamp: an operand is not of the result type's width"
+    | _, _, _, _ => .wrong "OpExtInst Clamp: the result type is not a float or an operand is not a float"
   | .barrier => .next c
   | .controlBarrier _scope _mem _sem => .next c
   | .memoryBarrier _mem _sem => .next c

@@ -40,6 +40,10 @@ inductive SymExpr where
   | fmul (w : Nat) (a b : SymExpr)
   | fdiv (w : Nat) (a b : SymExpr)
   | fext (w inst : Nat) (a : SymExpr)
+  /-- GLSL.std.450 `Clamp` at width `w`: `min(max(x, lo), hi)` through the
+  model's `glslClamp` (mirrors `fext`'s record-the-function shape, with the
+  three operands). -/
+  | fclamp (w : Nat) (x lo hi : SymExpr)
   | shl (a b : SymExpr)
   | emod (a : SymExpr) (w : Nat)
   /-- Integer division at width `w`, mirroring `intBin`'s two conventions:
@@ -83,6 +87,7 @@ def SymExpr.eval (σ : Nat → Int) : SymExpr → Int
   | .fmul w a b => (floatBin .mul w (a.eval σ) (b.eval σ)).getD 0
   | .fdiv w a b => (floatBin .div w (a.eval σ) (b.eval σ)).getD 0
   | .fext w inst a => (glslApp inst w (a.eval σ)).getD 0
+  | .fclamp w x lo hi => (glslClamp w (x.eval σ) (lo.eval σ) (hi.eval σ)).getD 0
   | .shl a b => a.eval σ * 2 ^ (b.eval σ).toNat
   | .emod a w => a.eval σ % 2 ^ w
   | .idiv w trunc a b =>
@@ -278,6 +283,7 @@ def SymExpr.simplify : SymExpr → SymExpr
   | .fmul w a b => .fmul w a.simplify b.simplify
   | .fdiv w a b => .fdiv w a.simplify b.simplify
   | .fext w inst a => .fext w inst a.simplify
+  | .fclamp w x lo hi => .fclamp w x.simplify lo.simplify hi.simplify
   | .shl a b => .shl a.simplify b.simplify
   | .emod a w => .emod a.simplify w
   | .idiv w trunc a b => .idiv w trunc a.simplify b.simplify
@@ -406,6 +412,10 @@ theorem SymExpr.eval_simplify (σ : Nat → Int) : ∀ e : SymExpr, e.simplify.e
   | .fext w inst a => by
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a]
+  | .fclamp w x lo hi => by
+    simp only [SymExpr.simplify, SymExpr.eval,
+      SymExpr.eval_simplify σ x, SymExpr.eval_simplify σ lo,
+      SymExpr.eval_simplify σ hi]
   | .fdiv w a b => by
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
@@ -1347,6 +1357,23 @@ theorem SymRegs.symFExt_eq {s : SymRegs} {r inst a : Id} {wa : Nat} {ea : SymExp
     s.symFExt r inst a = upd s r (some (.float wa (.fext wa inst ea.simplify))) := by
   simp [SymRegs.symFExt, ha, SymVal.simplify]
 
+/-- Symbolic `OpExtInst` `Clamp`: the operands' simplified float expressions
+with the modelled clamp recorded (simplifies the operands, mirroring
+`symFExt`; the result width is the first operand's). -/
+def SymRegs.symFClamp (s : SymRegs) (r x lo hi : Id) : SymRegs :=
+  match (s x).map SymVal.simplify, (s lo).map SymVal.simplify, (s hi).map SymVal.simplify with
+  | some (.float w ex), some (.float _ elo), some (.float _ ehi) =>
+    upd s r (some (.float w (SymExpr.fclamp w ex elo ehi)))
+  | _, _, _ => s
+
+theorem SymRegs.symFClamp_eq {s : SymRegs} {r x lo hi : Id} {w : Nat}
+    {ex elo ehi : SymExpr}
+    (hx : s x = some (.float w ex)) (hlo : s lo = some (.float w elo))
+    (hhi : s hi = some (.float w ehi)) :
+    s.symFClamp r x lo hi =
+      upd s r (some (.float w (.fclamp w ex.simplify elo.simplify ehi.simplify))) := by
+  simp [SymRegs.symFClamp, hx, hlo, hhi, SymVal.simplify]
+
 /-- A register file updated with a float value still matches a concrete
 configuration updated at the same register: the integer/pointer lookups at that
 register are impossible and the others are unchanged. -/
@@ -1638,6 +1665,46 @@ theorem symFExt_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Confi
     refine ⟨?_, hM.2⟩
     rw [SymRegs.symFExt_eq ha]
     exact MatchRegs.setFloat hM.1 hwa hz
+
+/-- **Step soundness for `OpExtInst` `Clamp`** (GLSL.std.450 43). The
+concrete side computes `glslClamp w` on the operands' residues; the symbolic
+side records the same function in `SymExpr.fclamp`, so the bridge is the same
+`hsame`/`hz` shape as `symFExt_sound`. -/
+theorem symFClamp_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r x lo hi : Id} {w w1 w2 w3 : Nat} {e1 e2 e3 : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float w))
+    (hx : s x = some (.float w1 e1)) (hw1 : w1 = w)
+    (hlo : s lo = some (.float w2 e2)) (hw2 : w2 = w)
+    (hhi : s hi = some (.float w3 e3)) (hw3 : w3 = w)
+    (hexec : exec (.fclamp ty r x lo hi) c = .next c') :
+    Match σ (s.symFClamp r x lo hi) sm c' := by
+  have hcax : c.vals x = some (.float (e1.eval σ % 2 ^ w) w) := by
+    simpa [hw1] using hM.1.2.2.1 x w1 e1 hx
+  have hcal : c.vals lo = some (.float (e2.eval σ % 2 ^ w) w) := by
+    simpa [hw2] using hM.1.2.2.1 lo w2 e2 hlo
+  have hcah : c.vals hi = some (.float (e3.eval σ % 2 ^ w) w) := by
+    simpa [hw3] using hM.1.2.2.1 hi w3 e3 hhi
+  simp only [exec, hty, hcax, hcal, hcah, ite_true, true_and] at hexec
+  cases hf : glslClamp w (e1.eval σ % 2 ^ w) (e2.eval σ % 2 ^ w) (e3.eval σ % 2 ^ w) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    rw [hw1] at hx
+    rw [hw2] at hlo
+    rw [hw3] at hhi
+    have hsame : glslClamp w (e1.eval σ) (e2.eval σ) (e3.eval σ) = some z := by
+      rw [← glslClamp_emod w (e1.eval σ) (e2.eval σ) (e3.eval σ)]
+      exact hf
+    have hz : z % 2 ^ w =
+        (SymExpr.fclamp w e1.simplify e2.simplify e3.simplify).eval σ % 2 ^ w := by
+      simp only [SymExpr.eval, SymExpr.eval_simplify σ e1,
+        SymExpr.eval_simplify σ e2, SymExpr.eval_simplify σ e3,
+        hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFClamp_eq hx hlo hhi]
+    exact MatchRegs.setFloat hM.1 rfl hz
 
 /-- Equal-length lists dot to `some`. -/
 theorem dotProd_some {xs ys : List Int} (h : xs.length = ys.length) :
@@ -3270,6 +3337,7 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .fbin .mul _ r a b => s.symFMul r a b
   | .fbin .div _ r a b => s.symFDiv r a b
   | .extInst _ r _ inst arg => s.symFExt r inst arg
+  | .fclamp _ r x lo hi => s.symFClamp r x lo hi
   | .udot _ r a b packed => s.symIDot false packed r a b
   | .sdot _ r a b packed => s.symIDot true packed r a b
   | .select _ r cond obj1 obj2 => s.symSelect r cond obj1 obj2
@@ -5231,6 +5299,19 @@ theorem step_fext_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : C
       (st.step sm (.extInst ty r set inst arg)).2 c' :=
   ⟨symFExt_sound hM.1 hty ha hwa hinst hexec, hM.2⟩
 
+/-- Step soundness for `OpExtInst` `Clamp` through `SymState`. -/
+theorem step_fclamp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x lo hi : Id} {w w1 w2 w3 : Nat} {e1 e2 e3 : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (hx : st.regs x = some (.float w1 e1)) (hw1 : w1 = w)
+    (hlo : st.regs lo = some (.float w2 e2)) (hw2 : w2 = w)
+    (hhi : st.regs hi = some (.float w3 e3)) (hw3 : w3 = w)
+    (hexec : exec (.fclamp ty r x lo hi) c = .next c') :
+    MatchWith σ (st.step sm (.fclamp ty r x lo hi)).1
+      (st.step sm (.fclamp ty r x lo hi)).2 c' :=
+  ⟨symFClamp_sound hM.1 hty hx hw1 hlo hw2 hhi hw3 hexec, hM.2⟩
+
 /-! ### Simplification
 
 A constant-folding pass for expressions and its soundness: `eval` is preserved. -/
@@ -5491,6 +5572,19 @@ theorem stepSimp_fext_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c'
     MatchWith σ (st.stepSimp sm (.extInst ty r set inst arg)).1
       (st.stepSimp sm (.extInst ty r set inst arg)).2 c' :=
   simplify_matchWith_sound (step_fext_sound hM hty ha hwa hinst hexec)
+
+/-- The simplified `OpExtInst` `Clamp` step is sound. -/
+theorem stepSimp_fclamp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x lo hi : Id} {w w1 w2 w3 : Nat} {e1 e2 e3 : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (hx : st.regs x = some (.float w1 e1)) (hw1 : w1 = w)
+    (hlo : st.regs lo = some (.float w2 e2)) (hw2 : w2 = w)
+    (hhi : st.regs hi = some (.float w3 e3)) (hw3 : w3 = w)
+    (hexec : exec (.fclamp ty r x lo hi) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fclamp ty r x lo hi)).1
+      (st.stepSimp sm (.fclamp ty r x lo hi)).2 c' :=
+  simplify_matchWith_sound (step_fclamp_sound hM hty hx hw1 hlo hw2 hhi hw3 hexec)
 
 /-- The simplified select step is sound. -/
 theorem stepSimp_select_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -6115,6 +6209,19 @@ theorem stepPre_fext_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' 
     MatchWith σ (st.stepPre sm (.extInst ty r set inst arg)).1
       (st.stepPre sm (.extInst ty r set inst arg)).2 c' :=
   step_fext_sound (simplify_matchWith_sound hM) hty ha hwa hinst hexec
+
+/-- The pre-simplified `OpExtInst` `Clamp` step is sound. -/
+theorem stepPre_fclamp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x lo hi : Id} {w w1 w2 w3 : Nat} {e1 e2 e3 : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (hx : st.simplify.regs x = some (.float w1 e1)) (hw1 : w1 = w)
+    (hlo : st.simplify.regs lo = some (.float w2 e2)) (hw2 : w2 = w)
+    (hhi : st.simplify.regs hi = some (.float w3 e3)) (hw3 : w3 = w)
+    (hexec : exec (.fclamp ty r x lo hi) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fclamp ty r x lo hi)).1
+      (st.stepPre sm (.fclamp ty r x lo hi)).2 c' :=
+  step_fclamp_sound (simplify_matchWith_sound hM) hty hx hw1 hlo hw2 hhi hw3 hexec
 
 /-- The pre-simplified select step is sound. -/
 theorem stepPre_select_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
@@ -6959,6 +7066,20 @@ theorem stepPaths_fext_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c
       Holds σ st'.path → MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_fext_sound hM hty ha hwa hinst hexec)
+
+/-- Path-sensitive `OpExtInst` `Clamp` step soundness. -/
+theorem stepPaths_fclamp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r x lo hi : Id} {w w1 w2 w3 : Nat} {e1 e2 e3 : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (hx : st.regs x = some (.float w1 e1)) (hw1 : w1 = w)
+    (hlo : st.regs lo = some (.float w2 e2)) (hw2 : w2 = w)
+    (hhi : st.regs hi = some (.float w3 e3)) (hw3 : w3 = w)
+    (hexec : exec (.fclamp ty r x lo hi) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fclamp ty r x lo hi) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fclamp_sound hM hty hx hw1 hlo hw2 hhi hw3 hexec)
 
 /-- Path-sensitive step soundness for `OpSelect`. -/
 theorem stepPaths_select_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
