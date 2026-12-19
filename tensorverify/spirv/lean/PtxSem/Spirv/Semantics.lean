@@ -416,6 +416,106 @@ theorem glslClamp_emod (w : Nat) (x lo hi : Int) :
     glslClamp w (x % 2 ^ w) (lo % 2 ^ w) (hi % 2 ^ w) = glslClamp w x lo hi := by
   simp only [glslClamp, emod_pow2_self]
 
+/-- The arithmetic core of `fcvtApp`: re-encode the float conversion's
+operand at the result format. `f2f` decodes at the source format and
+re-encodes (round to nearest even; a NaN operand gives the canonical
+quiet NaN at the destination — mirroring `glslCore`); `u2f` reads the
+operand as its unsigned value and `s2f` as two's-complement, both
+re-encoded exactly. A width outside the float formats (16/32/64)
+gives `none`. -/
+def fcvtCore (kind : FCvt) (ws wd : Nat) (x : Int) : Option Int :=
+  match ftyOfWidth wd with
+  | none => none
+  | some td =>
+    match kind with
+    | .f2f =>
+      match ftyOfWidth ws with
+      | none => none
+      | some ts =>
+        match PtxSem.Semantics.FP.ofBits ts.fmt x with
+        | none => some (qnan td.fmt)
+        | some a => encodeResult td a
+    | .u2f => encodeResult td ((x : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+    | .s2f =>
+      let v := x % 2 ^ ws
+      let sv := if v < 2 ^ (ws - 1) then v else v - 2 ^ ws
+      encodeResult td ((sv : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+
+/-- The model's float conversion (`OpFConvert`/`OpConvertUToF`/
+`OpConvertSToF`) on a width-`ws` operand, with the final width reduction
+(mirrors `glslApp`). -/
+def fcvtApp (kind : FCvt) (ws wd : Nat) (x : Int) : Option Int :=
+  (fcvtCore kind ws wd (x % 2 ^ ws)).map (fun z => z % 2 ^ wd)
+
+/-- `fcvtApp` depends on its operand only through its residue. -/
+theorem fcvtApp_emod (kind : FCvt) (ws wd : Nat) (x : Int) :
+    fcvtApp kind ws wd (x % 2 ^ ws) = fcvtApp kind ws wd x := by
+  simp only [fcvtApp, emod_pow2_self]
+
+/-- The model's float negation (`OpFNegate`): flip the sign bit of the
+`w`-bit pattern — identical to IEEE-754 negation for every value,
+including ±0 (where the ExtReal reading would lose the sign) and
+infinities; a NaN keeps its payload with the sign set. A width outside
+the float formats gives `none`. -/
+def fnegApp (w : Nat) (x : Int) : Option Int :=
+  match ftyOfWidth w with
+  | none => none
+  | some _ => some (Int.ofNat ((x % 2 ^ w).toNat ^^^ (2 ^ (w - 1))))
+
+/-- `fnegApp` depends on its operand only through its residue. -/
+theorem fnegApp_emod (w : Nat) (x : Int) :
+    fnegApp w (x % 2 ^ w) = fnegApp w x := by
+  simp only [fnegApp]
+  cases h : ftyOfWidth w with
+  | none => rfl
+  | some t => simp [Int.emod_emod]
+
+/-- The model's float comparison (`OpFOrd*`/`OpFUnordNotEqual`) on two
+width-`w` operands: the ordered comparisons are false when either operand
+is a NaN (a failed decode), and `une` (GLSL's `!=`) is true on a NaN
+operand — the `!ordered-equal` reading. -/
+def fcmpCore (c : FCmp) (w : Nat) (x y : Int) : Bool :=
+  match ftyOfWidth w with
+  | none => false
+  | some t =>
+    match (PtxSem.Semantics.FP.ofBits t.fmt x
+        : Option (PtxSem.Semantics.ExtReal ℚ)),
+        (PtxSem.Semantics.FP.ofBits t.fmt y
+        : Option (PtxSem.Semantics.ExtReal ℚ)) with
+    | none, _ | _, none => decide (c = FCmp.une)
+    | some a, some b =>
+      match c with
+      | .oeq => decide (a = b)
+      | .one => decide (a ≠ b)
+      | .olt => decide (a < b)
+      | .ole => decide (a ≤ b)
+      | .ogt => decide (b < a)
+      | .oge => decide (b ≤ a)
+      | .une => decide (a ≠ b)
+
+/-- The model's float comparison on width-`w` operands, with the operands
+reduced to their residues first (mirrors `glslApp`). -/
+def fcmpApp (c : FCmp) (w : Nat) (x y : Int) : Bool :=
+  fcmpCore c w (x % 2 ^ w) (y % 2 ^ w)
+
+/-- `fcmpApp` depends on its operands only through their residues. -/
+theorem fcmpApp_emod (c : FCmp) (w : Nat) (x y : Int) :
+    fcmpApp c w (x % 2 ^ w) (y % 2 ^ w) = fcmpApp c w x y := by
+  simp only [fcmpApp, emod_pow2_self]
+
+/-- The componentwise float conversion on a component list at the result
+width `wd` (the vector reading of `OpFConvert`/`OpConvertUToF`/
+`OpConvertSToF`): `none` where a component is not numeric or the
+conversion is undefined on a component. -/
+def Val.mapFcvt (kind : FCvt) (wd : Nat) : List Val → Option (List Val)
+  | [] => some []
+  | .float x ws :: vs | .int x ws :: vs =>
+    match fcvtApp kind ws wd x with
+    | none => none
+    | some z =>
+      (Val.mapFcvt kind wd vs).map fun zs => .float (z % 2 ^ wd) wd :: zs
+  | _ => none
+
 /-- `floatBin` depends on its second operand only through its residue. -/
 theorem floatBin_emod_y (op : FOp) (w : Nat) (x y : Int) :
     floatBin op w x (y % 2 ^ w) = floatBin op w x y := by
@@ -619,6 +719,15 @@ def exec (i : Op) (c : Config) : Outcome :=
       if w' = w then .next (c.setVal r (.int ((0 - x) % 2 ^ w) w))
       else .wrong "OpSNegate: the operand is not of the result type's width"
     | _, _ => .wrong "OpSNegate: bad result type or operand"
+  | .fneg ty r a =>
+    match c.types ty, c.vals a with
+    | some (.float w), some (.float x w') =>
+      if w' = w then
+        match fnegApp w x with
+        | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
+        | none => .wrong "OpFNegate: the result type's width is not a float width"
+      else .wrong "OpFNegate: the operand is not of the result type's width"
+    | _, _ => .wrong "OpFNegate: the result type is not a float or the operand is not a float"
   | .copy _ty r a =>
     match c.vals a with
     | some v => .next (c.setVal r v)
@@ -631,6 +740,60 @@ def exec (i : Op) (c : Config) : Outcome :=
     match c.types ty, c.vals a with
     | some (.int w _), some (.int x _) => .next (c.setVal r (.int (x % 2 ^ w) w))
     | _, _ => .wrong "OpSConvert: bad result type or operand"
+  | .fconvert ty r a wd =>
+    match c.types ty, c.vals a with
+    | some (.float w2), some (.float x ws) =>
+      if w2 = wd then
+        match fcvtApp .f2f ws wd x with
+        | some z => .next (c.setVal r (.float (z % 2 ^ wd) wd))
+        | none => .wrong "OpFConvert: the conversion is not defined on its operand"
+      else .wrong "OpFConvert: the result type's width does not match the resolved width"
+    | some (.vector comp n), some (.vec xs) =>
+      match c.types comp with
+      | some (.float w2) =>
+        if w2 = wd ∧ xs.length = n then
+          match Val.mapFcvt .f2f wd xs with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "OpFConvert: the conversion is undefined on a component"
+        else .wrong "OpFConvert: the vector shape or component width does not match"
+      | _ => .wrong "OpFConvert: the result vector's component type is not a float"
+    | _, _ => .wrong "OpFConvert: the result type is not a float or the operand is not a float"
+  | .ufconvert ty r a wd =>
+    match c.types ty, c.vals a with
+    | some (.float w2), some (.int x ws) =>
+      if w2 = wd then
+        match fcvtApp .u2f ws wd x with
+        | some z => .next (c.setVal r (.float (z % 2 ^ wd) wd))
+        | none => .wrong "OpConvertUToF: the conversion is not defined on its operand"
+      else .wrong "OpConvertUToF: the result type's width does not match the resolved width"
+    | some (.vector comp n), some (.vec xs) =>
+      match c.types comp with
+      | some (.float w2) =>
+        if w2 = wd ∧ xs.length = n then
+          match Val.mapFcvt .u2f wd xs with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "OpConvertUToF: the conversion is undefined on a component"
+        else .wrong "OpConvertUToF: the vector shape or component width does not match"
+      | _ => .wrong "OpConvertUToF: the result vector's component type is not a float"
+    | _, _ => .wrong "OpConvertUToF: the result type is not a float or the operand is not an integer"
+  | .sfconvert ty r a wd =>
+    match c.types ty, c.vals a with
+    | some (.float w2), some (.int x ws) =>
+      if w2 = wd then
+        match fcvtApp .s2f ws wd x with
+        | some z => .next (c.setVal r (.float (z % 2 ^ wd) wd))
+        | none => .wrong "OpConvertSToF: the conversion is not defined on its operand"
+      else .wrong "OpConvertSToF: the result type's width does not match the resolved width"
+    | some (.vector comp n), some (.vec xs) =>
+      match c.types comp with
+      | some (.float w2) =>
+        if w2 = wd ∧ xs.length = n then
+          match Val.mapFcvt .s2f wd xs with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "OpConvertSToF: the conversion is undefined on a component"
+        else .wrong "OpConvertSToF: the vector shape or component width does not match"
+      | _ => .wrong "OpConvertSToF: the result vector's component type is not a float"
+    | _, _ => .wrong "OpConvertSToF: the result type is not a float or the operand is not an integer"
   | .shl ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.int w _), some (.int x w'), some (.int y w'') =>
@@ -674,6 +837,14 @@ def exec (i : Op) (c : Config) : Outcome :=
       | _ => .wrong "an integer comparison's result vector component type is not a bool"
     | some .bool, _, _ => .wrong "an integer comparison's operands are not integers"
     | _, _, _ => .wrong "an integer comparison's result type is not a bool"
+  | .fcmp cmp ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some .bool, some (.float x w'), some (.float y w'') =>
+      if w' = w'' then
+        .next (c.setVal r (.int ((if fcmpApp cmp w' x y then 1 else 0) % 2 ^ w') w'))
+      else .wrong "a float comparison's operands are not of the same width"
+    | some .bool, _, _ => .wrong "a float comparison's operands are not floats"
+    | _, _, _ => .wrong "a float comparison's result type is not a bool"
   | .bitcast ty r a =>
     match c.vals a with
     | some (.int x w') =>

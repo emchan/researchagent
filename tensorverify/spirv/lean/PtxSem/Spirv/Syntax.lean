@@ -121,6 +121,19 @@ inductive ICmp
   | ult | ule | ugt | uge
   deriving Repr, DecidableEq
 
+/-- Float conversions of the subset: float→float (`OpFConvert`),
+uint→float (`OpConvertUToF`) and sint→float (`OpConvertSToF`), the tag
+each `SymExpr.cvtF` node records. -/
+inductive FCvt
+  | f2f | u2f | s2f
+  deriving Repr, DecidableEq
+
+/-- Float comparisons of the subset: the ordered `OpFOrd*` family plus
+`une` for `OpFUnordNotEqual` (GLSL's `!=`, true on a NaN operand). -/
+inductive FCmp
+  | oeq | one | olt | ole | ogt | oge | une
+  deriving Repr, DecidableEq
+
 /-- Float binary operations of the subset (`OpFAdd` and friends). -/
 inductive FOp
   | add
@@ -175,12 +188,25 @@ inductive Op where
   | select (ty r cond obj1 obj2 : Id)
   /-- `OpSNegate`: the two's-complement negation of an integer. -/
   | ineg (ty r a : Id)
+  /-- `OpFNegate`: the float negation (the sign bit of the operand's
+  pattern flipped; result type equals the operand type). -/
+  | fneg (ty r a : Id)
   /-- `OpCopyObject`: the result is the operand. -/
   | copy (ty r a : Id)
   /-- `OpUConvert`: the operand reduced to the result's unsigned width. -/
   | uconvert (ty r a : Id)
   /-- `OpSConvert`: the operand reduced to the result's width (signedness-agnostic in this skeleton). -/
   | sconvert (ty r a : Id)
+  /-- `OpFConvert`: the float operand re-encoded at the front-end-resolved
+  result width `wd` (type resolution is a front-end concern, as for branch
+  targets; `exec` checks `wd` against the result type). -/
+  | fconvert (ty r a : Id) (wd : Nat)
+  /-- `OpConvertUToF`: the unsigned operand value re-encoded as a float at
+  the front-end-resolved result width `wd`. -/
+  | ufconvert (ty r a : Id) (wd : Nat)
+  /-- `OpConvertSToF`: the operand read as two's-complement and re-encoded
+  as a float at the front-end-resolved result width `wd`. -/
+  | sfconvert (ty r a : Id) (wd : Nat)
   /-- `OpShiftLeftLogical`: the first operand shifted left by the second. -/
   | shl (ty r a b : Id)
   | ibin (op : IOp) (ty id a b : Id)
@@ -188,6 +214,10 @@ inductive Op where
   integer 0/1 at the operands' width (the subset's representation of
   booleans; `OpSelect` reads its condition as a nonzero integer). -/
   | icmp (c : ICmp) (ty r a b : Id)
+  /-- `OpFOrd*`/`OpFUnordNotEqual`: the boolean result is represented as
+  the integer 0/1 at the operands' width (as for `icmp`; the result type
+  is `Bool`). -/
+  | fcmp (c : FCmp) (ty r a b : Id)
   /-- `OpBitcast`: the subset supports the tag-changing bitcasts between
   integers and floats at equal width (the bits are reinterpreted);
   identity and pointer bitcasts report `wrong`. -/

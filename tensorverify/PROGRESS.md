@@ -2821,3 +2821,62 @@ The document consolidates, with evidence:
 **Evidence:** the document itself (§4-§8 with commit refs), the
 `producer/` artifacts, and the PROGRESS entries it indexes. No TensorLean
 change in this entry (doc-only).
+
+## 2026-12-19 — float family increment #7 landed (FA coverage top gap)
+
+First of the three coverage-driven increments from the producer study:
+the float conversions/compares/negate family — the largest semantic gap
+in the real FA modules (union `OpConvertUToF` ×206, `OpFConvert` ×112,
+`OpConvertSToF` ×40, `OpFOrd*`/`OpFUnordNotEqual` ×~30, `OpFNegate` ×2).
+
+**What changed (TensorLean `a6a9542`, six files, +1353/−241):**
+
+- **Syntax**: `FCvt`/`FCmp` enums; `Op.fconvert`/`ufconvert`/`sfconvert`
+  (the result width `wd` resolved by the front end — the branch-target
+  precedent, checked against the result type in `exec`), `Op.fcmp`
+  (0/1 at the operand width, as `icmp`), `Op.fneg`.
+- **Semantics**: `glslApp`-shaped `fcvtApp`/`fnegApp`/`fcmpApp` with
+  residue lemmas; `Val.mapFcvt` componentwise map; `exec` branches with
+  scalar **and** vector shapes (the module bytes showed f16vec4↔vec4
+  `OpFConvert` ×6-8/module, so vector conversions are in scope; vector
+  float *compares* ×1-2 recorded as a limitation).
+- **Semantics notes**: `s2f` reads two's-complement at the operand width
+  (the real modules contain s8→f16); `fnegApp` flips the sign bit —
+  correct at ±0 where an ExtReal negation would not be; `fcmpApp`'s
+  ordered comparisons are false on NaN and `une` (GLSL `!=`) true.
+- **Symbolic**: `SymExpr.cvtF`/`fcmp`/`fneg` nodes (eval/simplify/
+  `eval_simplify`), `symFCvt`/`symFNeg`/`symFCmp` + eq lemmas, the
+  `mapFcvtS_concrete` componentwise bridge, **8 soundness theorems**
+  (scalar+vector per conversion, `fneg`, `fcmp`), **32
+  `step`/`stepSimp`/`stepPre`/`stepPaths` wrappers** (scalar+vector
+  families), `stepRegs` dispatch.
+- **Bridge**: `Supported`/`toTerm`/`toTerm_simplifyFold` arms + **15
+  frame bridges** (frame/map/path per op).
+- **Theory**: five `exec_*_no_type` guards.
+- `SPIRV_PORT.md`: producer open question **resolved (glslang)** with the
+  coverage numbers, plus a coverage-table row for the float family.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `fc_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 88 new/changed declarations** (10 defs
+  + 2 enums, 3 residue lemmas, 12 symbolic defs/eqs/bridge lemma, 8
+  soundness, 5 guards, 32 wrappers, 15 frames, 4 re-proved regressions):
+  every entry a subset of `[propext, Classical.choice, Quot.sound]`,
+  **0 `sorryAx`** (evidence `ax_g4.txt`);
+- commit `a6a9542` → `sync-from-tensorlean.sh` (11 port modules).
+
+**Coverage delta (regenerated `producer/coverage-report.md`):** scalar
+fp32 gaps **278 → 194** (modelled 4376 → 4460); scalar f16 **284 → 194**;
+dot2 **282 → 200**; mmq **364 → 274**; cm2 **278 → 234**. Remaining gaps
+are exactly the recorded backlog: #8 subgroup tail (`ShuffleXor` ×20,
+float group ops), #9 GLSL ext-inst tail (`FMax` ×38, `Fma`, `Pow`, …),
+decoder mappings (`BitwiseAnd/Or/Xor` ×414 → `ibin`, structural
+normalization: calls/phis/switches), and the cm2 Phase-3 family.
+
+**Known limitation recorded:** vector float compares (×1-2/module) and
+vector `ConvertUToF`/`SToF` instances (cm2-only) report `wrong` at exec —
+the conversions' vector *mirror and soundness* are in place; the compare's
+vector form is the next small follow-up.

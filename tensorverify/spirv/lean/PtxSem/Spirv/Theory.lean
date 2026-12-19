@@ -245,6 +245,43 @@ theorem exec_fclamp_bad_width {c : Config} {ty r x lo hi : Id} {w : Nat}
       .wrong "OpExtInst Clamp: the result type's width is not a modelled float width" := by
   simp [exec, hty, hx, hl, hh, hw, hfw, glslClamp, glslClampCore]
 
+/-- A float conversion whose result type is not a float reports `wrong`. -/
+theorem exec_fconvert_no_type {c : Config} {ty r a : Id} {wd : Nat}
+    (h : c.types ty = none) :
+    exec (.fconvert ty r a wd) c =
+      .wrong "OpFConvert: the result type is not a float or the operand is not a float" := by
+  simp [exec, h]
+
+/-- An unsigned-to-float conversion whose result type is not a float
+reports `wrong`. -/
+theorem exec_ufconvert_no_type {c : Config} {ty r a : Id} {wd : Nat}
+    (h : c.types ty = none) :
+    exec (.ufconvert ty r a wd) c =
+      .wrong "OpConvertUToF: the result type is not a float or the operand is not an integer" := by
+  simp [exec, h]
+
+/-- A signed-to-float conversion whose result type is not a float
+reports `wrong`. -/
+theorem exec_sfconvert_no_type {c : Config} {ty r a : Id} {wd : Nat}
+    (h : c.types ty = none) :
+    exec (.sfconvert ty r a wd) c =
+      .wrong "OpConvertSToF: the result type is not a float or the operand is not an integer" := by
+  simp [exec, h]
+
+/-- A float comparison whose result type is not a bool reports `wrong`. -/
+theorem exec_fcmp_no_type {c : Config} {cmp : FCmp} {ty r a b : Id}
+    (h : c.types ty = none) :
+    exec (.fcmp cmp ty r a b) c =
+      .wrong "a float comparison's result type is not a bool" := by
+  simp [exec, h]
+
+/-- A float negation whose result type is not a float reports `wrong`. -/
+theorem exec_fneg_no_type {c : Config} {ty r a : Id}
+    (h : c.types ty = none) :
+    exec (.fneg ty r a) c =
+      .wrong "OpFNegate: the result type is not a float or the operand is not a float" := by
+  simp [exec, h]
+
 /-- A dot product whose result type is not an integer or whose operand is
 not a vector reports `wrong`. -/
 theorem exec_dot_no_type {c : Config} {op : Op} {ty r a b : Id} {packed : Bool}
