@@ -480,14 +480,28 @@ with sync_playwright() as pw:
                 .map(o => o.tag + ' (+' + Math.round(o.r.right - vw) + 'px)');
               const overflow = document.documentElement.scrollWidth > vw + 1;
               document.querySelectorAll('section.panel, .panel').forEach(p => { p.style.display = 'block'; });
+              // Own-text line census: count line boxes each cell's OWN text
+              // flows occupy (per text node, distinct y bands), NOT the row
+              // height -- row height inflates every short cell in a tall row.
+              const ownLines = el => {
+                let mx = 0;
+                const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                let n;
+                while ((n = w.nextNode())) {
+                  if (!n.nodeValue || !n.nodeValue.trim()) continue;
+                  const rg = document.createRange();
+                  rg.selectNodeContents(n);
+                  const ys = new Set();
+                  for (const rc of rg.getClientRects())
+                    if (rc.height || rc.width) ys.add(Math.round(rc.top));
+                  mx = Math.max(mx, ys.size);
+                }
+                return mx;
+              };
               const cellInfo = [...document.querySelectorAll('td, th')]
-                .map(el => { const r = el.getBoundingClientRect();
-                             const cs = getComputedStyle(el);
-                             let lh = parseFloat(cs.lineHeight);
-                             if (!lh) lh = parseFloat(cs.fontSize) * 1.4;
-                             return {lines: Math.round(r.height / lh), tag: el.tagName.toLowerCase(),
-                                     txt: (el.textContent || '').trim().slice(0, 40),
-                                     wrapped: !!el.closest('.tablewrap')}; })
+                .map(el => ({lines: ownLines(el), tag: el.tagName.toLowerCase(),
+                             txt: (el.textContent || '').trim().slice(0, 40),
+                             wrapped: !!el.closest('.tablewrap')}))
                 .filter(o => o.lines > 2)
                 .sort((a, b) => b.lines - a.lines);
               const fmt = o => o.tag + ' ' + o.lines + ' lines: ' + o.txt;
