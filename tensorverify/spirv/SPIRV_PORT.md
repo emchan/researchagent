@@ -115,7 +115,7 @@ symbolic step ↔ PTX term register file):
 | `OpComposite*` and vector arithmetic | no PTX term counterpart (`SymVal.toTerm` is `none` for non-scalars) | SPIR-V-internal soundness only (`symComposite*_sound`, `sym*_vector_sound`); term correspondence not claimed (honest gap) |
 | `OpAccessChain` (single-index) | address arithmetic (pointers carry no PTX term) | **frame-only** (`step_accessChain_matchTerms(Map)_frame`, `stepPaths_..._frame`), plus `symAccessChain_sound`, guards `exec_accessChain_multi_index`/`exec_accessChain_no_type` |
 | `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view) | concrete-level only: `groupStep_groupShuffle*` + the two `wstep` wrappers (`wstep_groupShuffle`, `wstep_groupShuffleDown`) — no symbolic `Match` layer for `wstep` (honest gap) |
-| `OpUDot`/`OpSDot` (scalar-int vector shape, explicit `packed` flag) | PTX integer dot-product path (MMQ) | correspondence chain: `symUDot_sound`/`symSDot_sound` + `step_udot/sdot_sound`, `stepSimp_…`, `stepPre_…`, `stepPaths_…` (eight wrappers), guard `zipIDotS_concrete`, frame bridges; **packed** byte-splitting executed concretely but not mirrored symbolically (honest gap) |
+| `OpUDot`/`OpSDot` (scalar-int vector shape, explicit `packed` flag) | PTX integer dot-product path (MMQ) | correspondence chain: `symUDot_sound`/`symSDot_sound` + `step_udot/sdot_sound`, `stepSimp_…`, `stepPre_…`, `stepPaths_…` (eight wrappers), guards `zipIDotS_concrete` (unpacked) + `zipIDotS_packed_concrete` (packed, 32-bit), frame bridges; **both readings mirrored** (`SymExpr.dotSum` / `SymExpr.dotSumPacked`) |
 | `OpType*`/`OpVariable` declarations | — | `Match` does not relate types, so no correspondence obligation (documented) |
 
 **Level 3 — programs.** Each symbolic step matches a concrete step
@@ -730,13 +730,17 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   capabilities, which the model does not track — recorded limitation). `exec` delegates
   to `dotStep` (equal-length, nonempty integer components at the result width; the
   wider-result unpacked form reports `wrong` — recorded), the symbolic mirror is
-  `SymVal.zipIDotS` + `SymExpr.dotSum` (nonrecursive, mirroring `dotResult`; the
-  **packed** byte-splitting reading is executed concretely but not mirrored symbolically —
-  recorded), and soundness rests on the correspondence chain
+  `SymVal.zipIDotS` (with `sg`/`packed` flags, mirroring `dotResult`'s checks —
+  `SymExpr.dotSum` for the unpacked reading, `SymExpr.dotSumPacked` +
+  `packedPair`/`packedByte`/`sgbyte` for the packed 4×8 reading), and soundness rests on the
+  correspondence chains
   `zipIDotS_concrete` (via `intsW_map_concrete(_cons)`, `allIntsW_of_intsW`,
-  `dotProd_emod_some`, `dotSum_eval`, `map_eval_mod`, `intExprs_length`) with
+  `dotProd_emod_some`, `dotSum_eval`, `map_eval_mod`, `intExprs_length`) and
+  `zipIDotS_packed_concrete` (via `packedBytes_eval`, `packedByte_eval_bounds`,
+  `sgbyte_eval`, `packedPair_eval`, `dotSumPacked_eval`; forces `w = 32`) with
   `symUDot_sound`/`symSDot_sound` + the eight `step`/`stepSimp`/`stepPre`/`stepPaths`
-  wrappers, guards `exec_dot_no_type`/`exec_dot_len`, and frame bridges. The
+  wrappers (sharing `Match_setVal_int`), guards `exec_dot_no_type`/`exec_dot_len`, and
+  frame bridges. The
   **quantization block theory** is `dotProd_scale_left`/`dotProd_scale_left_emod`:
   factoring a block's scale out of a quantized dot product is exact in the integers
   (hence mod any width) — the algebra that lets a quantized integer dot stand in for

@@ -2201,7 +2201,7 @@ theorem step_idot_matchTerms_frame {t : ITy} {st : SymState} {rf : Id → SymTer
           | float w2 e2 => simp
           | ptr sc a0 => simp
           | vec ys =>
-            cases hz : SymVal.zipIDotS packed xs ys with
+            cases hz : SymVal.zipIDotS false packed xs ys with
             | some v => simp [hz, upd_ne _ _ _ hne]
             | none => simp [hz]
   exact h i v tm (hsame ▸ hi) ht
@@ -2232,7 +2232,7 @@ theorem step_idot_matchTermsMap_frame {t : ITy} {st : SymState}
           | float w2 e2 => simp
           | ptr sc a0 => simp
           | vec ys =>
-            cases hz : SymVal.zipIDotS packed xs ys with
+            cases hz : SymVal.zipIDotS false packed xs ys with
             | some v => simp [hz, upd_ne _ _ _ hne]
             | none => simp [hz]
   exact h i v tm (hsame ▸ hi) ht
