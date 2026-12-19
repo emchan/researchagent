@@ -2944,3 +2944,78 @@ decoder-mapping items (`BitwiseAnd/Or/Xor` ×414 → `ibin`,
 `VectorTimesScalar` ×81, `VectorShuffle` ×20) and the structural
 normalization (calls/returns/phis/switches) for the binary decoder, plus
 the cm2 Phase-3 family.
+
+## 2026-12-19 — subgroup tail increment #8 (OpAll, ShuffleXor, float group FAdd/FMax)
+
+Third of the coverage-driven increments, and the last FA-specific
+semantic gap: the subgroup collectives that made `exec`/`groupStep`
+report `wrong` on real FA modules. Frequencies from the five compiled
+modules: `OpGroupNonUniformShuffleXor` x20 (the FA reduction tree),
+`OpGroupNonUniformFAdd` x1 and `OpGroupNonUniformFMax` x1 (both
+`GroupOperation = ClusteredReduce` with a **runtime-loaded cluster size
+of 8**), `OpAll` x4.
+
+**What changed (TensorLean `5c81c02`, six files, +577/−2):**
+
+- **Semantics**: `Val.allAny` — the `OpAll`/`OpAny` reading of a boolean
+  component list: `none` unless every component is an integer, otherwise
+  the **head component's width** and whether every/some component is
+  nonzero (`&&`/`||` fold). Bool results carry the operand width, as the
+  other boolean-producing ops do. Plus `Val.allAny_int_cons`, a one-step
+  unfold lemma (proved by `simp [Val.allAny]`, since `rfl` does not
+  unfold the nested match).
+- **exec**: `.allAny` branch with the full type check — result type must
+  be `vector comp n`, `comp` must be `bool`, the operand's component
+  count must equal `n`, and every component must be an integer — result
+  `.int ((if b then 1 else 0) % 2^wd) wd`.
+- **Workgroup** (the `groupStep` layer, gap-2's `groupStep` templates):
+  `groupFloatsIn` (floats held by invocations in `[lo, hi)`, `none` on a
+  hole), `isGroupOp` extended, and three new branches:
+  - `groupShuffleXor`: reads the mask from a register (as
+    `groupShuffle` does), source invocation `i xor id`, `wrong` if that
+    id is outside the group or lacks the value.
+  - `groupFAdd`/`groupFMax` in **Reduce** (`gop = 0`, whole group) and
+    **ClusteredReduce** (`gop = 3`, cluster base `(i / cz) * cz`, size
+    `cz` from a register) form; `gop = 1/2` (scan variants) report
+    `wrong`, as `groupReduce` does. Sums fold `floatBin .add` over the
+    residues; maxima fold `glslBinApp 40` (`FMax`), both recorded as
+    deterministic conventions (SPIR-V leaves the order
+    implementation-defined).
+  - **12 `groupStep_*` theorems** (happy path, no-scope, missing value,
+    bad mask / non-positive cluster size).
+- **Symbolic**: `SymVal.allAnyS` — each component's nonzero test as
+  `icmp w .ne e (const 0)` at the component's own width, folded with an
+  `ite` chain (`ite hd tail (const 0)` for All, `ite hd (const 1) tail`
+  for Any) so the evaluation is *exactly* the concrete `&&`/`||` fold;
+  `SymRegs.symAllAny` + `_eq`; `SymVal.allAnyS_concrete` (the bridge);
+  `symAllAny_sound`; **4 wrappers** (`step`/`stepSimp`/`stepPre`/
+  `stepPaths`); the `stepRegs` dispatch arm.
+- **Bridge**: `step_allAny_matchTerms`, `step_allAny_matchTermsMap`,
+  `stepPaths_allAny_matchTermsMap`.
+- **Theory**: `exec_allAny_vector_count`, `exec_allAny_no_type`,
+  `exec_allAny_no_bool_type`, `exec_allAny_no_bools`.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `e8_fullbuild2.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 36 new/changed declarations** (4
+  Syntax, 2 Semantics, 14 Workgroup, 9 Symbolic, 3 Bridge, 4 Theory):
+  every entry a subset of `[propext, Classical.choice, Quot.sound]`,
+  **0 `sorryAx`** (evidence `ax_g6.txt`);
+- commit `5c81c02` → `sync-from-tensorlean.sh` (11 port modules).
+
+**Proof notes (recorded for the next agent):** `simp` normalises
+`¬(decide (x % 2^w ≠ 0))` into `2^w ∣ x`, which silently orphans a
+`generalize hd : decide (...) = D` — case on the *normal form*
+(`Classical.em (2^w ∣ ...)`) instead; `Val.allAny`'s nested match is not
+`rfl`-reducible, so the one-step unfold lemma needs `simp [Val.allAny]`;
+`Val.int`'s first argument is `Int`, so a lemma binder declared `Nat`
+makes the simp pattern `Val.int ↑z …` and never matches.
+
+**Remaining backlog (unchanged, in order):** decoder-mapping items
+(`BitwiseAnd`/`Or`/`Xor` x414 → `ibin`, `VectorTimesScalar` x81,
+`VectorShuffle` x20), structural normalization (calls/returns/phis/
+switch) + the SPIR-V binary decoder milestone, gap-6 block math,
+Phase-3 cm2, and the deferred RADV/ACO validation decision.
