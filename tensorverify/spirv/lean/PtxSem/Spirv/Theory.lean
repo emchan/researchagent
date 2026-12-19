@@ -225,6 +225,26 @@ theorem exec_extInst_no_type {c : Config} {ty r set arg : Id}
       .wrong "OpExtInst: the result type is not a float or the operand is not a float" := by
   simp [exec, h]
 
+/-- A `Clamp` whose result type is not a float or an operand is not a float
+reports `wrong`. -/
+theorem exec_fclamp_no_type {c : Config} {ty r x lo hi : Id}
+    (h : c.types ty = none) :
+    exec (.fclamp ty r x lo hi) c =
+      .wrong "OpExtInst Clamp: the result type is not a float or an operand is not a float" := by
+  simp [exec, h]
+
+/-- A `Clamp` at a width the float model does not cover reports `wrong`. -/
+theorem exec_fclamp_bad_width {c : Config} {ty r x lo hi : Id} {w : Nat}
+    {xv lv hv : Int} {wx wl wh : Nat}
+    (hty : c.types ty = some (.float w))
+    (hx : c.vals x = some (.float xv wx)) (hl : c.vals lo = some (.float lv wl))
+    (hh : c.vals hi = some (.float hv wh))
+    (hw : wx = w ∧ wl = w ∧ wh = w)
+    (hfw : ftyOfWidth w = none) :
+    exec (.fclamp ty r x lo hi) c =
+      .wrong "OpExtInst Clamp: the result type's width is not a modelled float width" := by
+  simp [exec, hty, hx, hl, hh, hw, hfw, glslClamp, glslClampCore]
+
 /-- A dot product whose result type is not an integer or whose operand is
 not a vector reports `wrong`. -/
 theorem exec_dot_no_type {c : Config} {op : Op} {ty r a b : Id} {packed : Bool}

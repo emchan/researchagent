@@ -2668,3 +2668,56 @@ pattern is `simp only [groupStep, hsc, hvals]; simp only [hall]; simp`
 
 **Remaining recorded gap:** #3 `OpExtInst` `Clamp` (needs the 3-arg
 extInst syntax change).
+
+## 2026-12-19 — SPIR-V `OpExtInst` `Clamp` (recorded gap #3 closed)
+
+Closed the third and last of the three recorded gaps: GLSL.std.450
+`Clamp` (43) — `min(max(x, lo), hi)` over three float operands — was
+unmodelled (`extInst` carries a single operand).
+
+**Design note (recorded):** rather than re-shaping `Op.extInst` to an
+operand list (which would ripple through `FASlice`'s seven `.extInst`
+sites, the `symFExt` family and the `exec_extInst_*` guards), `Clamp` is
+modelled as its own constructor `Op.fclamp ty r x lo hi` — following the
+subset's `Op.barrier` precedent (SPIR-V defines `OpBarrier` as sugar for
+`OpControlBarrier`, yet the subset keeps both constructors).
+
+**What changed (TensorLean `45b540e`, six files, +288/−7):**
+
+- **Semantics**: `glslClampCore`/`glslClamp` — decode the three operands
+  (`FP.ofBits`, NaN → canonical qNaN), clamp in the extended-real order
+  (`max (min a b) c`, infinities included), encode — plus the residue
+  lemma `glslClamp_emod`; the `exec` branch checks the result type and
+  all three operand widths.
+- **Theory**: guards `exec_fclamp_no_type`, `exec_fclamp_bad_width`.
+- **Symbolic**: new `SymExpr.fclamp` node (eval/simplify/
+  `eval_simplify` arms), `symFClamp` + `symFClamp_eq` +
+  `symFClamp_sound` (the same `hsame`/`hz` bridge shape as
+  `symFExt_sound` — both sides call the same `glslClamp`), the
+  `stepRegs` dispatch, and the four `step`/`stepSimp`/`stepPre`/
+  `stepPaths` wrappers.
+- **Bridge**: `simplify_supported`/`toTerm_eval`/`toTerm_simplifyFold`
+  arms for the new node, plus the three `fclamp` frame bridges (frame,
+  map-frame, path-frame).
+- `SPIRV_PORT.md`: coverage row + extended-instructions paragraph.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `cl_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 20 new/changed declarations** (2 defs +
+  constructor + residue lemma, 2 guards, the symbolic family of 7, the
+  three frames, and the four re-proved regression matches
+  `SymExpr.eval_simplify`/`simplify_supported`/`toTerm_eval`/
+  `toTerm_simplifyFold`): every entry a subset of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`** (evidence
+  `ax_g3.txt`);
+- commit `45b540e` → `sync-from-tensorlean.sh` (11 port modules);
+- docs updated as above.
+
+**All three recorded gaps from the audit/path review are now closed**
+(packed `OpUDot` mirror `26245f9`, `GroupNonUniformAll/Any/Reduce`
+`3dbbdff`, `OpExtInst` `Clamp` `45b540e`). Remaining open items are the
+two user decisions from the audit (SPIR-V producer choice; RADV/ACO
+validation) and the quantized-K MMQ block-math half of gap 6.
