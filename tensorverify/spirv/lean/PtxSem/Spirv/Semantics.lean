@@ -808,7 +808,8 @@ def exec (i : Op) (c : Config) : Outcome :=
       else .wrong "an atomic operation's value is not of the result type's width"
     | _, _, _ => .wrong "an atomic operation's result type, pointer or value is bad"
   | .groupShuffle _ _ _ _ _ | .groupShuffleUp _ _ _ _ _
-  | .groupShuffleDown _ _ _ _ _ | .groupBroadcast _ _ _ _ _ =>
+  | .groupShuffleDown _ _ _ _ _ | .groupBroadcast _ _ _ _ _
+  | .groupAll _ _ _ _ | .groupAny _ _ _ _ | .groupReduce _ _ _ _ _ =>
     .wrong "subgroup collectives are executed by the workgroup model, not by exec"
   | .udot ty r a b packed => dotStep false ty r a b packed c
   | .sdot ty r a b packed => dotStep true ty r a b packed c

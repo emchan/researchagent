@@ -114,7 +114,7 @@ symbolic step ↔ PTX term register file):
 | `OpLabel`/`OpBranch`/`OpBranchConditional`/`OpLoopMerge`/`OpSelectionMerge` | program counter | pc-level: `step_branch_pc`, `step_branchConditional_pc`, plus `step_label/branch/branchConditional/loopMerge/selectionMerge_matchTerms*`; `Match` does not relate the pc (documented) |
 | `OpComposite*` and vector arithmetic | no PTX term counterpart (`SymVal.toTerm` is `none` for non-scalars) | SPIR-V-internal soundness only (`symComposite*_sound`, `sym*_vector_sound`); term correspondence not claimed (honest gap) |
 | `OpAccessChain` (single-index) | address arithmetic (pointers carry no PTX term) | **frame-only** (`step_accessChain_matchTerms(Map)_frame`, `stepPaths_..._frame`), plus `symAccessChain_sound`, guards `exec_accessChain_multi_index`/`exec_accessChain_no_type` |
-| `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view) | concrete-level only: `groupStep_groupShuffle*` + the two `wstep` wrappers (`wstep_groupShuffle`, `wstep_groupShuffleDown`) — no symbolic `Match` layer for `wstep` (honest gap) |
+| `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast`/`All`/`Any`/`Reduce` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view), `vote.sync`/`redux.sync` (votes and reduce) | concrete-level only: `groupStep_groupShuffle*` + `groupStep_groupAll`/`groupAny`/`groupReduce` (+ guards) and the `wstep` wrappers (`wstep_groupShuffle`, `wstep_groupShuffleDown`, `wstep_groupAll`) — no symbolic `Match` layer for `wstep` (honest gap) |
 | `OpUDot`/`OpSDot` (scalar-int vector shape, explicit `packed` flag) | PTX integer dot-product path (MMQ) | correspondence chain: `symUDot_sound`/`symSDot_sound` + `step_udot/sdot_sound`, `stepSimp_…`, `stepPre_…`, `stepPaths_…` (eight wrappers), guards `zipIDotS_concrete` (unpacked) + `zipIDotS_packed_concrete` (packed, 32-bit), frame bridges; **both readings mirrored** (`SymExpr.dotSum` / `SymExpr.dotSumPacked`) |
 | `OpType*`/`OpVariable` declarations | — | `Match` does not relate types, so no correspondence obligation (documented) |
 
@@ -706,7 +706,7 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   modeled on both the concrete and symbolic sides**.
 
   **Subgroup collectives** — `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/
-  `Broadcast` — are now modeled at the **workgroup level** (`groupStep` in
+  `Broadcast`/`All`/`Any`/`Reduce` — are now modeled at the **workgroup level** (`groupStep` in
   `Workgroup.lean`, intercepted by `wstep` before the single-invocation `step`, which
   rejects them via the `exec_groupOp_wrong` guard): the group is the whole workgroup
   (stated simplification — real subgroups are partitions of the workgroup, so the model
@@ -714,13 +714,20 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   boundary hardware would not), out-of-range shuffle-up/down sources fall back to the
   invoking invocation's own value (SPIR-V leaves that case undefined, so any refinement
   is sound), and a non-`Subgroup` scope, a bad source id/delta or a missing source value
-  reports `wrong`. Proved: `groupAdvance_mem`/`groupAdvance_invs_ne` (memory and frame),
-  the six computation equations (`groupStep_groupShuffle`/`groupBroadcast`/
-  `groupShuffleDown`(+`_own`)/`groupShuffleUp`(+`_own`)), four scope guards, bad-id and
-  missing-value guards, `wstep`-level wrappers and a two-invocation `wrun` example
+  reports `wrong`. `All`/`Any` read every invocation's integer at `value` through the
+  `groupIntVals` group read (a hole anywhere in the group reports `wrong`) and store the
+  32-bit `1`/`0`; `Reduce` sums the group's integers modulo `2 ^ 32` at the plain
+  `Reduce` operation (`gop = 0`) and rejects the scans. Proved:
+  `groupAdvance_mem`/`groupAdvance_invs_ne` (memory and frame),
+  the computation equations (`groupStep_groupShuffle`/`groupBroadcast`/
+  `groupShuffleDown`(+`_own`)/`groupShuffleUp`(+`_own`) and
+  `groupStep_groupAll`(+`_zero`)/`groupStep_groupAny`(+`_zero`)/`groupStep_groupReduce`),
+  seven scope guards (one per op), bad-id and missing-value guards (including the
+  `groupIntVals = none` hole guards), the `groupStep_groupReduce_scan` rejection, the
+  `wstep`-level wrappers (`wstep_groupAll` added) and a two-invocation `wrun` example
   (`exShuffle_result`: both invocations read `42` into register 10). Recorded limits:
-  the result type operand is not checked, votes/reduce/elect/ballot
-  (`GroupNonUniformAll/Any/Reduce/Elect/Ballot`) remain unmodeled, and — like the rest
+  the result type operand is not checked, elect/ballot
+  (`GroupNonUniformElect/Ballot`) remain unmodeled, the `Reduce` scans are rejected, and — like the rest
   of the workgroup phase — the collective layer is concrete-level: there is no symbolic
   `Match` layer for `wstep` yet.
 

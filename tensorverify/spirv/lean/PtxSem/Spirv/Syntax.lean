@@ -236,6 +236,20 @@ inductive Op where
   given id — semantically the id-directed read of `groupShuffle`, kept as
   its own instruction because the SPIR-V opcode differs. -/
   | groupBroadcast (ty r val scope id : Id)
+  /-- `OpGroupNonUniformAll`: `1` when every invocation in the group holds a
+  nonzero integer at `value`, `0` otherwise. SPIR-V allows a bool or 32-bit
+  int result; the subset stores the 32-bit int reading (the result type is
+  not checked, as for the other collectives). -/
+  | groupAll (ty r val scope : Id)
+  /-- `OpGroupNonUniformAny`: `1` when some invocation in the group holds a
+  nonzero integer at `value`, `0` otherwise (same result convention as
+  `groupAll`). -/
+  | groupAny (ty r val scope : Id)
+  /-- `OpGroupNonUniformReduce`: the group operation is recorded as an
+  encoded natural (`0` = Reduce, `1` = InclusiveScan, `2` = ExclusiveScan);
+  the subset models the plain sum (`0`) at the 32-bit width and rejects the
+  scans (recorded limitation). -/
+  | groupReduce (ty r val scope : Id) (gop : Nat)
   /-- `OpExtInst`: an extended instruction from an imported instruction set.
   The subset models the single-operand GLSL.std.450 instructions `Exp` (27)
   and `Tanh` (21); the set operand is not checked (the subset assumes

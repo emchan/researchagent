@@ -121,10 +121,19 @@ def scopeIsSubgroup (i : Inv) (id : Id) : Bool :=
   | some (.int z _) => Scope.fromNat? z.toNat == some .subgroup
   | _ => false
 
+/-- The integers every invocation of the group holds at `val`: `none` when
+some invocation lacks an integer there (the group-wide collectives read the
+whole group, so a single hole makes the read undefined). -/
+def groupIntVals {n : Nat} (w : WgConfig n) (val : Id) : Option (List Int) :=
+  (List.finRange n).foldl (init := some []) fun acc j =>
+    match acc, (w.invs j).vals val with
+    | some zs, some (.int z _) => some (z :: zs)
+    | _, _ => none
+
 /-- Is this instruction a subgroup collective? -/
 def isGroupOp : Op → Bool
   | .groupShuffle .. | .groupShuffleUp .. | .groupShuffleDown ..
-  | .groupBroadcast .. => true
+  | .groupBroadcast .. | .groupAll .. | .groupAny .. | .groupReduce .. => true
   | _ => false
 
 /-- Advance invocation `i` past a collective: register `r` receives `v` and
@@ -140,8 +149,12 @@ actually hold, but it may read across a partition boundary that hardware would
 not. A scope operand that is not `Subgroup`, a source invocation outside the
 group or without the value reports `wrong`; `ShuffleUp`/`ShuffleDown` fall
 back to the invoking invocation's own value when the source would leave the
-group (SPIR-V leaves that case undefined, so any refinement is sound). The
-result type operand is not checked (recorded limitation). -/
+group (SPIR-V leaves that case undefined, so any refinement is sound).
+`All`/`Any` read every invocation's integer at `value` (a hole anywhere in
+the group reports `wrong`) and store the 32-bit `1`/`0`; `Reduce` sums the
+group's integers modulo `2 ^ 32` at the plain `Reduce` operation and rejects
+the scans (recorded). The result type operand is not checked (recorded
+limitation). -/
 def groupStep {n : Nat} (i : Fin n) (op : Op) (w : WgConfig n) : WOutcome n :=
   let inv := w.invs i
   match op with
@@ -197,6 +210,30 @@ def groupStep {n : Nat} (i : Fin n) (op : Op) (w : WgConfig n) : WOutcome n :=
           | none => .wrong "a subgroup collective's invoking invocation does not have the value"
       | _ => .wrong "OpGroupNonUniformShuffleUp: the delta is not an integer"
     else .wrong "OpGroupNonUniformShuffleUp: the execution scope is not Subgroup"
+  | .groupAll _ r val scope =>
+    if scopeIsSubgroup inv scope then
+      match groupIntVals w val with
+      | some zs =>
+        .next (groupAdvance w i r
+          (.int (if (zs.all fun z => decide (z ≠ 0)) then 1 else 0) 32))
+      | none => .wrong "a subgroup collective's invocation does not have the integer value"
+    else .wrong "OpGroupNonUniformAll: the execution scope is not Subgroup"
+  | .groupAny _ r val scope =>
+    if scopeIsSubgroup inv scope then
+      match groupIntVals w val with
+      | some zs =>
+        .next (groupAdvance w i r
+          (.int (if (zs.any fun z => decide (z ≠ 0)) then 1 else 0) 32))
+      | none => .wrong "a subgroup collective's invocation does not have the integer value"
+    else .wrong "OpGroupNonUniformAny: the execution scope is not Subgroup"
+  | .groupReduce _ r val scope gop =>
+    if scopeIsSubgroup inv scope then
+      if gop = 0 then
+        match groupIntVals w val with
+        | some zs => .next (groupAdvance w i r (.int (zs.sum % 2 ^ 32) 32))
+        | none => .wrong "a subgroup collective's invocation does not have the integer value"
+      else .wrong "OpGroupNonUniformReduce: only the plain Reduce operation is modelled"
+    else .wrong "OpGroupNonUniformReduce: the execution scope is not Subgroup"
   | _ => .wrong "groupStep: not a subgroup collective"
 
 /-- Release everyone waiting at round `r`: advance each waiting invocation's
@@ -503,6 +540,141 @@ theorem groupStep_groupShuffle_missing {n : Nat} {i : Fin n} {w : WgConfig n}
     groupStep i (.groupShuffle ty r val scope id) w
       = .wrong "a subgroup collective's source invocation does not have the value" := by
   simp [groupStep, hsc, hid, hv, hsrc]
+
+/-- An `All` over a group where every invocation holds a nonzero integer
+reads `1`. -/
+theorem groupStep_groupAll {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {zs : List Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = some zs)
+    (hall : (zs.all fun z => decide (z ≠ 0)) = true) :
+    groupStep i (.groupAll ty r val scope) w
+      = .next (groupAdvance w i r (.int 1 32)) := by
+  simp only [groupStep, hsc, hvals]
+  simp only [hall]
+  simp
+
+/-- An `All` over a group holding a zero reads `0`. -/
+theorem groupStep_groupAll_zero {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {zs : List Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = some zs)
+    (hall : (zs.all fun z => decide (z ≠ 0)) = false) :
+    groupStep i (.groupAll ty r val scope) w
+      = .next (groupAdvance w i r (.int 0 32)) := by
+  simp only [groupStep, hsc, hvals]
+  simp only [hall]
+  simp
+
+/-- An `Any` over a group holding a nonzero integer reads `1`. -/
+theorem groupStep_groupAny {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {zs : List Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = some zs)
+    (hany : (zs.any fun z => decide (z ≠ 0)) = true) :
+    groupStep i (.groupAny ty r val scope) w
+      = .next (groupAdvance w i r (.int 1 32)) := by
+  simp only [groupStep, hsc, hvals]
+  simp only [hany]
+  simp
+
+/-- An `Any` over a group of zeros reads `0`. -/
+theorem groupStep_groupAny_zero {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {zs : List Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = some zs)
+    (hany : (zs.any fun z => decide (z ≠ 0)) = false) :
+    groupStep i (.groupAny ty r val scope) w
+      = .next (groupAdvance w i r (.int 0 32)) := by
+  simp only [groupStep, hsc, hvals]
+  simp only [hany]
+  simp
+
+/-- A `Reduce` over the group sums the integers modulo `2 ^ 32`. -/
+theorem groupStep_groupReduce {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {zs : List Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 0)
+    (hvals : groupIntVals w val = some zs) :
+    groupStep i (.groupReduce ty r val scope gop) w
+      = .next (groupAdvance w i r (.int (zs.sum % 2 ^ 32) 32)) := by
+  simp [groupStep, hsc, hgop, hvals]
+
+/-- An `All` whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupAll_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupAll ty r val scope) w
+      = .wrong "OpGroupNonUniformAll: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- An `Any` whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupAny_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupAny ty r val scope) w
+      = .wrong "OpGroupNonUniformAny: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- A `Reduce` whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupReduce_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupReduce ty r val scope gop) w
+      = .wrong "OpGroupNonUniformReduce: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- An `All` whose group has a hole (some invocation lacks the integer)
+reports `wrong`. -/
+theorem groupStep_groupAll_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = none) :
+    groupStep i (.groupAll ty r val scope) w
+      = .wrong "a subgroup collective's invocation does not have the integer value" := by
+  simp [groupStep, hsc, hvals]
+
+/-- An `Any` whose group has a hole reports `wrong`. -/
+theorem groupStep_groupAny_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = none) :
+    groupStep i (.groupAny ty r val scope) w
+      = .wrong "a subgroup collective's invocation does not have the integer value" := by
+  simp [groupStep, hsc, hvals]
+
+/-- A `Reduce` whose group has a hole reports `wrong`. -/
+theorem groupStep_groupReduce_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 0)
+    (hvals : groupIntVals w val = none) :
+    groupStep i (.groupReduce ty r val scope gop) w
+      = .wrong "a subgroup collective's invocation does not have the integer value" := by
+  simp [groupStep, hsc, hgop, hvals]
+
+/-- A `Reduce` with a scan operation (inclusive or exclusive) reports
+`wrong` (recorded limitation). -/
+theorem groupStep_groupReduce_scan {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop ≠ 0) :
+    groupStep i (.groupReduce ty r val scope gop) w
+      = .wrong "OpGroupNonUniformReduce: only the plain Reduce operation is modelled" := by
+  simp [groupStep, hsc, hgop]
+
+/-- The workgroup step runs an `All` end to end. -/
+theorem wstep_groupAll {m : Module} {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {zs : List Int}
+    (hst : (w.invs i).status ≠ .exited)
+    (hm : m[(w.invs i).pc]? = some (.groupAll ty r val scope))
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hvals : groupIntVals w val = some zs)
+    (hall : (zs.all fun z => decide (z ≠ 0)) = true) :
+    wstep m i w = .next (groupAdvance w i r (.int 1 32)) := by
+  simp only [wstep, hst, hm, isBlockingBarrier, isGroupOp, groupStep, hsc, hvals]
+  simp only [hall]
+  simp
 
 /-- The workgroup step runs a shuffle end to end. -/
 theorem wstep_groupShuffle {m : Module} {n : Nat} {i : Fin n} {w : WgConfig n}
