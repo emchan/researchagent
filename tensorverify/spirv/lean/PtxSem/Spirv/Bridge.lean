@@ -1377,6 +1377,66 @@ theorem stepPaths_logicalNot_matchTermsMap {t : ITy} {st : SymState}
   rcases hmem with ⟨rfl, rfl⟩
   exact step_logicalNot_matchTermsMap h ha
 
+/-- `OpAll`/`OpAny` preserves term correspondence: the result term is
+the boolean fold's term. -/
+theorem step_allAny_matchTerms {t : ITy} {st : SymState} {r : Id → SymTerm}
+    {sm : SMem} {ty r' a : Id} {isAll : Bool} {xs : List SymVal}
+    {wd : Nat} {e : SymExpr}
+    (h : MatchTerms t st.regs r) (ha : st.regs a = some (.vec xs))
+    (hz : SymVal.allAnyS isAll xs = some (wd, e)) :
+    MatchTerms t (st.step sm (.allAny isAll ty r' a)).1.regs
+      (upd r r' (e.toTerm t)) := by
+  intro i v tm hi ht
+  simp only [SymState.step, SymRegs.stepRegs] at hi
+  rw [SymRegs.symAllAny_eq ha hz] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [upd_same, ← ht]
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [upd_ne _ _ _ hir]
+    exact h i v tm hi ht
+
+/-- Map variant of `step_allAny_matchTerms`. -/
+theorem step_allAny_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a : Id} {isAll : Bool} {xs : List SymVal}
+    {wd : Nat} {e : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.vec xs))
+    (hz : SymVal.allAnyS isAll xs = some (wd, e)) :
+    MatchTermsMap t (st.step sm (.allAny isAll ty r' a)).1.regs
+      (r.set (.bits t.width) r' (e.toTerm t)) := by
+  intro i v tm hi ht
+  simp only [SymState.step, SymRegs.stepRegs] at hi
+  rw [SymRegs.symAllAny_eq ha hz] at hi
+  by_cases hir : i = r'
+  · subst hir
+    rw [upd_same] at hi
+    cases hi
+    simp only [SymVal.toTerm, Option.some.injEq] at ht
+    rw [symRegs_get_set, ← ht]
+  · rw [upd_ne _ _ _ hir] at hi
+    rw [symRegs_get_set_ne hir]
+    exact h i v tm hi ht
+
+/-- Path-carrying bridge: `OpAll`/`OpAny` preserves term correspondence
+on every path outcome. -/
+theorem stepPaths_allAny_matchTermsMap {t : ITy} {st : SymState}
+    {r : _root_.PtxSem.Symbolic.SymRegs}
+    {sm : SMem} {ty r' a : Id} {isAll : Bool} {xs : List SymVal}
+    {wd : Nat} {e : SymExpr}
+    (h : MatchTermsMap t st.regs r) (ha : st.regs a = some (.vec xs))
+    (hz : SymVal.allAnyS isAll xs = some (wd, e)) :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.allAny isAll ty r' a) →
+      MatchTermsMap t st'.regs
+        (r.set (.bits t.width) r' (e.toTerm t)) := by
+  intro st' sm' hmem
+  simp [SymState.stepPaths, SymState.step] at hmem
+  rcases hmem with ⟨rfl, rfl⟩
+  exact step_allAny_matchTermsMap h ha hz
+
 /-- `OpLabel` preserves term correspondence (a no-op). -/
 theorem step_label_matchTerms {t : ITy} {st : SymState} {rf : Id → SymTerm}
     {sm : SMem} {id : Id} (h : MatchTerms t st.regs rf) :

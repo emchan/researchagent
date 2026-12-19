@@ -231,6 +231,10 @@ inductive Op where
   /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
   representation (`xor` with 1). -/
   | logicalNot (ty r a : Id)
+  /-- `OpAll`/`OpAny`: whether every (`isAll = true`) or some component of
+  a boolean vector is nonzero; the result is the subset's integer 0/1 at
+  the condition's component width. -/
+  | allAny (isAll : Bool) (ty r a : Id)
   /-- `OpCompositeConstruct`: build a composite value (vector, array or
   matrix — all recorded as `Val.vec` in this skeleton) from its
   constituents; the result type must be a composite type whose length
@@ -280,6 +284,16 @@ inductive Op where
   the subset models the plain sum (`0`) at the 32-bit width and rejects the
   scans (recorded limitation). -/
   | groupReduce (ty r val scope : Id) (gop : Nat)
+  /-- `OpGroupNonUniformShuffleXor`: the value of the invocation with id
+  `i xor id` (the FA reduction tree; the model reads the mask from a
+  register as for `groupShuffle`). -/
+  | groupShuffleXor (ty r val scope id : Id)
+  /-- `OpGroupNonUniformFAdd`/`OpGroupNonUniformFMax` with a
+  `GroupOperation` (`0` = Reduce over the group, `3` = ClusteredReduce
+  over the invoking invocation's cluster of the size in `cluster`; the
+  scans report `wrong`, as for `groupReduce`). -/
+  | groupFAdd (ty r val scope : Id) (gop : Nat) (cluster : Id)
+  | groupFMax (ty r val scope : Id) (gop : Nat) (cluster : Id)
   /-- `OpExtInst`: an extended instruction from an imported instruction set.
   The subset models the single-operand GLSL.std.450 instructions `Exp` (27)
   and `Tanh` (21); the set operand is not checked (the subset assumes
