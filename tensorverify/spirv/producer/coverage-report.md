@@ -74,6 +74,14 @@ Produced by `coverage.py`.
 | OpFNegate | 2 | fneg |
 | OpFUnordNotEqual | 1 | fcmp.une (scalar; recorded) |
 | OpSDot | 1 | sdot |
+| OpBitwiseAnd | 380 |  |
+| OpReturnValue | 218 |  |
+| OpFunctionCall | 166 |  |
+| OpVectorShuffle | 20 |  |
+| OpPhi | 62 |  |
+| OpSwitch | 25 |  |
+| OpBitwiseOr | 22 |  |
+| OpGroupNonUniformShuffleXor | 20 |  |
 
 ### Declarative / structural (decoder skip)
 
@@ -112,37 +120,6 @@ Produced by `coverage.py`.
 
 | opcode | total | note |
 |---|---|---|
-| OpBitwiseAnd | 380 |  |
-| OpReturnValue | 218 |  |
-| OpFunctionCall | 166 |  |
-| OpVectorTimesScalar | 81 |  |
-| OpPhi | 62 |  |
-| OpSwitch | 25 |  |
-| OpBitwiseOr | 22 |  |
-| OpGroupNonUniformShuffleXor | 20 |  |
-| OpVectorShuffle | 20 |  |
-| OpUnreachable | 14 |  |
-| OpCooperativeMatrixPerElementOpEXT | 14 |  |
-| OpBitwiseXor | 12 |  |
-| OpTensorLayoutSliceNV | 8 |  |
-| OpCooperativeMatrixLoadTensorNV | 7 |  |
-| OpCreateTensorLayoutNV | 6 |  |
-| OpTensorLayoutSetDimensionNV | 6 |  |
-| OpCooperativeMatrixReduceEXT | 6 |  |
-| OpTensorLayoutSetStrideNV | 5 |  |
-| OpAll | 4 |  |
-| OpCooperativeMatrixMulAddKHR | 3 |  |
-| OpCooperativeMatrixLengthKHR | 3 |  |
-| OpFDot2MixAcc32VALVE | 2 |  |
-| OpCreateTensorViewNV | 2 |  |
-| OpTensorLayoutSetBlockSizeNV | 2 |  |
-| OpVectorExtractDynamic | 2 |  |
-| OpGroupNonUniformFMax | 1 |  |
-| OpConvertFToS | 1 |  |
-| OpGroupNonUniformFAdd | 1 |  |
-| OpMatrixTimesScalar | 1 |  |
-| OpTensorLayoutSetClampValueNV | 1 |  |
-| OpCooperativeMatrixStoreTensorNV | 1 |  |
 
 ## Operand-level detail
 
