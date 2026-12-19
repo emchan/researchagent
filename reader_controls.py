@@ -513,10 +513,14 @@ def controls_css(family):
         "header .ra-controls button[aria-pressed=\"true\"]{background:#fff;color:#0b63d6}"
         ".tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}"
         ".tablewrap.scrollmax thead th:first-child{z-index:3}"
-        'html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}'
-        # Full-bleed gradient header (ISAgent): content column stays centered.
-        "header.book{max-width:none;margin-right:0}"
-        "header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}")
+        'html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}')
+        # NOTE: a previous wave injected "header.book{max-width:none;margin-right:0}"
+        # + "header.book>*{max-width:1080px;margin-left:auto;margin-right:auto}" here
+        # for a full-bleed header. On sidebar pages whose main column is left-anchored
+        # (margin-left:<sidebar-width>px + max-width), that stretched the banner to the
+        # viewport edge and centered its text, so the banner read mis-indented versus
+        # the content column at wide viewports. Removed 2026-12-14; the header now
+        # follows each page's own header.book/main column rules.)
 
 
 # ------------------------------------------------------------ layout rules ---
