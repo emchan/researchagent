@@ -47,7 +47,7 @@ SHORT_LABELS = {
     "03": "3 · x86-64",
     "04": "4 · AArch64",
     "05": "5 · RISC-V",
-    "06": "6 · POWER / s390x / QEMU",
+    "06": "6 · POWER / s390x / other",
     "07": "7 · NVIDIA GPU",
     "08": "8 · AMD GPU",
     "09": "9 · Intel / Apple / mobile",
