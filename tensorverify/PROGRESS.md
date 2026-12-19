@@ -3019,3 +3019,17 @@ makes the simp pattern `Val.int ↑z …` and never matches.
 `VectorShuffle` x20), structural normalization (calls/returns/phis/
 switch) + the SPIR-V binary decoder milestone, gap-6 block math,
 Phase-3 cm2, and the deferred RADV/ACO validation decision.
+
+## Increment #9 — GLSL ext-inst tail (fext2/ffma/iumin, FAbs/Round vector)
+- **Lean code**: Syntax (`FCvt`/`FCmp` enums + `fext2`/`ffma`/`iumin` ctors), Semantics
+  (`ratPowNat`/`ratFloor`/`ratRound`/`ratLog`/`ratPow`, restructured `glslCore` {27,21,4,1},
+  `glslBinCore/App` + emod, `glslFmaCore/App` + emod, `iuminApp` + emod, `Val.mapFext`/`mapFclamp`,
+  widened extInst exec branch + vector branch, fclamp vector branch, 3 new exec branches), Theory
+  (`exec_extInst_unsupported` widened to four hypotheses with the FAbs/Round message; 5 new guards),
+  Symbolic (nodes `fext2`/`ffma`/`iumin` + eval/simplify/eval_simplify, `symFext2`/`symFFma`/
+  `symIUmin` + eqs, `mapFextS`/`mapFclampS`, concrete variants, 8 soundness incl.
+  `symFExt_vector_sound`/`symFClamp_vector_sound`; hinst widened at 5 sites; 20 wrappers), Bridge
+  (9 match arms, fext frames vec-cases, fclamp frames rewritten with full shape tree, 9 new frames).
+- **Evidence**: `/home/emchan/.axchk-work/e9_fullbuild.txt` — `Build completed successfully (4031 jobs)`, EXIT=0;
+  probe `AxChkG5.lean` (`/home/emchan/.axchk-work/v10.txt`) — all 62 printed lemmas ⊆ `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- **Protocol**: TensorLean commit `0665c6f` → sync → PROGRESS entry (this) → draft push → merge main.

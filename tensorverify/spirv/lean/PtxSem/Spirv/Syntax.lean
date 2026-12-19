@@ -348,6 +348,10 @@ inductive Op where
   | loopMerge (merge loopControl : Nat)
   | selectionMerge (merge selControl : Nat)
   | fbin (op : FOp) (ty id a b : Id)
+  /-- `OpVectorTimesScalar`: each component of the float vector combined
+  with the scalar float at the result width (SPIR-V defines this for
+  multiplication). -/
+  | vectorTimesScalar (ty r v s : Id)
   | barrier
   | controlBarrier (exec : Id) (mem : Id) (sem : Id)
   | memoryBarrier (mem : Id) (sem : Id)

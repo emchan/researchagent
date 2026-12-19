@@ -325,6 +325,20 @@ def Val.zipFbin (op : FOp) (w : Nat) : List Val → List Val → Option (List Va
     else none
   | _, _ => none
 
+/-- The componentwise reading of `OpVectorTimesScalar`: every vector
+component combined with the fixed scalar through `floatBin` at the
+result width; `none` where a component is not a float of that width or
+the operation is undefined there. -/
+def Val.mapFScale (op : FOp) (w : Nat) : List Val → Int → Option (List Val)
+  | [], _ => some []
+  | .float x wx :: xs, y =>
+    if wx = w then
+      match floatBin op w x y with
+      | none => none
+      | some q => (Val.mapFScale op w xs y).map fun rs => .float (q % 2 ^ w) w :: rs
+    else none
+  | _, _ => none
+
 /-- A representative of an integer's residue is its own residue (the `2 ^ w`
 form used by the SPIR-V semantics). -/
 theorem emod_pow2_self (x : Int) (w : Nat) : x % 2 ^ w % 2 ^ w = x % 2 ^ w := by
@@ -1164,6 +1178,18 @@ def exec (i : Op) (c : Config) : Outcome :=
         else .wrong "a float operation's operands do not have the result type's component count"
       | _ => .wrong "a float operation's result vector component type is not a float"
     | _, _, _ => .wrong "a float operation's result type or operand is not a float"
+  | .vectorTimesScalar ty r v s =>
+    match c.types ty, c.vals v, c.vals s with
+    | some (.vector comp n), some (.vec xs), some (.float y w'') =>
+      match c.types comp with
+      | some (.float w) =>
+        if xs.length = n ∧ w'' = w then
+          match Val.mapFScale .mul w xs y with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none => .wrong "OpVectorTimesScalar: the operation is undefined on a component or a component's width mismatches"
+        else .wrong "OpVectorTimesScalar: the operand shape or the scalar width does not match the result type"
+      | _ => .wrong "OpVectorTimesScalar: the result vector component type is not a float"
+    | _, _, _ => .wrong "OpVectorTimesScalar: the result type or an operand is not a float vector/scalar"
   | .extInst ty r _set inst arg =>
     if inst = 27 ∨ inst = 21 ∨ inst = 4 ∨ inst = 1 then
       match c.types ty, c.vals arg with
