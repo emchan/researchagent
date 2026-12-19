@@ -2880,3 +2880,67 @@ normalization: calls/phis/switches), and the cm2 Phase-3 family.
 vector `ConvertUToF`/`SToF` instances (cm2-only) report `wrong` at exec —
 the conversions' vector *mirror and soundness* are in place; the compare's
 vector form is the next small follow-up.
+
+## 2026-12-19 — GLSL std.450 tail increment #9 (FMax/Pow/Fma/UMin + FAbs/Round + vector readings)
+
+Second of the three coverage-driven increments: the GLSL.std.450
+instruction tail that made `exec` report `wrong` at runtime on real FA
+modules — union frequencies `FMax` ×38, `Fma` ×8, `Pow` ×5, `UMin` ×5,
+`FAbs`/`Round`/`FClamp` ×1-3 each (the last three in their **vector**
+component shapes, which the gap-3 scalar `fclamp` did not cover).
+
+**What changed (TensorLean `1d6b404`, six files, +1309/−44):**
+
+- **Semantics**: `ratPowNat`/`ratFloor`/`ratRound`/`ratLog`/`ratPow` —
+  `Pow`'s semantics chosen from the module bytes (its exponent is a
+  runtime-loaded value, so: exact integer-exponent fast path, otherwise
+  the model's Taylor `exp (y · ln x)`; `Round` rounds half away from
+  zero; all recorded as deterministic conventions, hardware agreement not
+  claimed); `glslBinApp` (`FMax` = extended-real max, `Pow`),
+  `glslFmaApp` (fused exact product-sum rounded once), `iuminApp`
+  (minimum of unsigned residues) — all `glslApp`-shaped with residue
+  lemmas; `Val.mapFext` (unary vector, strict widths) and
+  `Val.mapFclamp` (ternary vector, strict widths).
+- **exec**: unary set widened to `{Exp, Tanh, FAbs, Round}` with a vector
+  component branch; three new branches (`fext2` validating
+  `inst ∈ {40,26}`, `ffma`, `iumin`); `fclamp` gained its vector branch.
+- **Syntax**: `Op.fext2 (inst)`, `Op.ffma`, `Op.iumin` — dedicated
+  constructors following the `fclamp`/`barrier` precedent.
+- **Symbolic**: `SymExpr.fext2`/`ffma`/`iumin` nodes; `mapFextS`/
+  `mapFclampS` with `mapFextS_concrete`/`mapFclampS_concrete` bridges;
+  `symFext2`/`symFFma`/`symIUmin` + eqs; **vector arms for `symFExt` and
+  `symFClamp`** (+ eq_vec lemmas); **7 soundness theorems** (scalar+vector
+  extInst, scalar+vector fclamp, fext2, ffma, iumin); **20 wrappers**;
+  `symFExt_sound`'s `hinst` widened to the four unary instructions.
+- **Theory**: `exec_extInst_unsupported` widened (+5 new guards, incl.
+  `exec_fext2_bad_inst` and the corrected `exec_fext2_no_type`, which
+  needs the instruction-number hypothesis to be true).
+- **Bridge**: `Supported`/`toTerm`/`simplifyFold` arms for the new nodes,
+  vector cases in the `fext`/`fclamp` frame bridges (the strict width
+  checks align the result widths), **9 new frame bridges**.
+- `SPIRV_PORT.md`: extInst + float-family coverage rows and the
+  extended-instructions narrative updated.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `e9_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 87 new/changed declarations** (17
+  Semantics defs/lemmas, 20 symbolic defs/eqs/bridges, 7 soundness, 20
+  wrappers, 6 Theory guards, 17 Bridge frames/regressions): every entry a
+  subset of `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**
+  (evidence `ax_g5.txt`);
+- commit `1d6b404` → `sync-from-tensorlean.sh` (11 port modules).
+
+**Note on coverage accounting:** `FMax`/`Fma`/`Pow`/`UMin`/`FAbs`/`Round`
+are `OpExtInst` *instruction numbers*, not opcodes — the coverage
+classifier keys on opcodes, so the numbers are unchanged; the
+instruction-level modelled set is recorded in the `OpExtInst` row of
+`producer/README.md`/the report's operand detail. Remaining gaps are
+exactly the recorded backlog: **#8 subgroup tail**
+(`ShuffleXor` ×20, `GroupNonUniformFAdd`/`FMax` ×1-2, `OpAll` ×4), the
+decoder-mapping items (`BitwiseAnd/Or/Xor` ×414 → `ibin`,
+`VectorTimesScalar` ×81, `VectorShuffle` ×20) and the structural
+normalization (calls/returns/phis/switches) for the binary decoder, plus
+the cm2 Phase-3 family.

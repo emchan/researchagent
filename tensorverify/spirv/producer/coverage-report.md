@@ -35,13 +35,13 @@ Produced by `coverage.py`.
 | OpConvertUToF | 206 | ufconvert (vector via Val.mapFcvt) |
 | OpBitcast | 142 | bitcast |
 | OpCompositeConstruct | 133 | compositeConstruct |
-| OpFConvert | 112 | fconvert (wd resolved front-end; vector via Val.mapFcvt) |
+| OpFConvert | 112 | fconvert (vector via Val.mapFcvt) |
 | OpUMod | 109 | ibin.umod |
 | OpUConvert | 105 | uconvert |
 | OpControlBarrier | 100 | controlBarrier |
 | OpTypeArray | 99 | typeArray |
 | OpFAdd | 99 | fbin.add |
-| OpExtInst | 89 | extInst (27/21) / fclamp (43) |
+| OpExtInst | 89 | extInst (27/21/4/1, scalar+vector) / fclamp (43, scalar+vector) |
 | OpUGreaterThan | 60 | icmp.ugt |
 | OpIEqual | 48 | icmp.eq |
 | OpTypeVector | 47 | typeVector |
