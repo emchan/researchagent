@@ -1151,6 +1151,39 @@ def SymExpr.dotSum : List SymExpr → List SymExpr → SymExpr
   | a :: as, b :: bs => .add (.mul a b) (dotSum as bs)
   | _, _ => .const 0
 
+/-- Byte `k` (little-endian) of a 32-bit word, mirroring `packedBytes`:
+the word reduced mod 2^32, divided by `256 ^ k`, reduced mod 256. The
+divisor is a closed `const`, so each byte is a closed term once the word
+is. -/
+def SymExpr.packedByte (k : Nat) (e : SymExpr) : SymExpr :=
+  .emod (.idiv 32 false e (.const (256 ^ k))) 8
+
+/-- A packed-dot byte, sign-extended for the signed reading (mirroring
+`sbyte`): the unsigned reading takes the byte as-is. The comparison is
+unsigned at width 32 on a value already in `[0, 256)`, so it decides the
+same proposition as `sbyte`'s `b < 128`. -/
+def SymExpr.sgbyte (sg : Bool) (b : SymExpr) : SymExpr :=
+  if sg then .ite (.icmp 32 .ult b (.const 128)) b (.sub b (.const 256))
+  else b
+
+/-- The byte-wise product sum of one component pair (the packed 4×8
+reading): four little-endian bytes of each operand, optionally
+sign-extended, pairwise products summed — mirroring `sumZipProd` over
+`packedBytes` (including the trailing `+ 0` of the empty tail). -/
+def SymExpr.packedPair (sg : Bool) (a b : SymExpr) : SymExpr :=
+  let f : Nat → SymExpr := fun k =>
+    .mul (SymExpr.sgbyte sg (SymExpr.packedByte k a))
+      (SymExpr.sgbyte sg (SymExpr.packedByte k b))
+  .add (f 0) (.add (f 1) (.add (f 2) (.add (f 3) (.const 0))))
+
+/-- The packed symbolic dot over component lists, mirroring
+`dotProdPacked`: per component pair the byte-wise product sum, then over
+all pairs (a length mismatch truncates to the sum built so far, which the
+guards rule out). -/
+def SymExpr.dotSumPacked (sg : Bool) : List SymExpr → List SymExpr → SymExpr
+  | a :: as, b :: bs => .add (SymExpr.packedPair sg a b) (SymExpr.dotSumPacked sg as bs)
+  | _, _ => .const 0
+
 /-- The componentwise symbolic float operation: pairs equal-width
 float components (the result type's width is checked concretely). -/
 def SymVal.zipFbinS (op : FOp) : List SymVal → List SymVal → Option (List SymVal)
@@ -1178,34 +1211,43 @@ def SymVal.intExprs : List SymVal → List SymExpr
 
 /-- The componentwise symbolic dot: integer components of equal width pair
 into the additive dot expression (nonempty — a head is required — equal
-lengths, every component at the head's width). The packed reading is **not**
-mirrored (a recorded limitation — byte-splitting the symbolic operands), so
-`packed = true` gives `none`, leaving the register file unchanged. -/
-def SymVal.zipIDotS (packed : Bool) : List SymVal → List SymVal → Option SymVal
+lengths, every component at the head's width). The packed reading mirrors
+`dotResult`'s packed branch: the components must be 32-bit, and each pair
+contributes the byte-wise product sum (`sg` selects the sign-extension of
+the packed signed dot). -/
+def SymVal.zipIDotS (sg packed : Bool) : List SymVal → List SymVal → Option SymVal
   | .int w1 e1 :: xs, .int w2 e2 :: ys =>
-    if w1 = w2 && !packed && xs.length = ys.length &&
-        SymVal.allIntsW w1 (.int w1 e1 :: xs) &&
-        SymVal.allIntsW w1 (.int w2 e2 :: ys) then
-      some (.int w1 (SymExpr.dotSum (e1 :: SymVal.intExprs xs)
-        (e2 :: SymVal.intExprs ys)))
-    else none
+    if packed then
+      if w1 = 32 && xs.length = ys.length &&
+          SymVal.allIntsW 32 (.int w1 e1 :: xs) &&
+          SymVal.allIntsW 32 (.int w2 e2 :: ys) then
+        some (.int 32 (SymExpr.dotSumPacked sg
+          (e1 :: SymVal.intExprs xs) (e2 :: SymVal.intExprs ys)))
+      else none
+    else
+      if w1 = w2 && xs.length = ys.length &&
+          SymVal.allIntsW w1 (.int w1 e1 :: xs) &&
+          SymVal.allIntsW w1 (.int w2 e2 :: ys) then
+        some (.int w1 (SymExpr.dotSum (e1 :: SymVal.intExprs xs)
+          (e2 :: SymVal.intExprs ys)))
+      else none
   | _, _ => none
 
-/-- Symbolic `OpUDot`/`OpSDot` (the unpacked reading; simplifies the
-operands). -/
-def SymRegs.symIDot (s : SymRegs) (packed : Bool) (r a b : Id) : SymRegs :=
+/-- Symbolic `OpUDot`/`OpSDot` (`sg` selects the signed/unsigned byte
+reading of the packed form; simplifies the operands). -/
+def SymRegs.symIDot (s : SymRegs) (sg packed : Bool) (r a b : Id) : SymRegs :=
   match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
   | some (.vec xs), some (.vec ys) =>
-    match SymVal.zipIDotS packed xs ys with
+    match SymVal.zipIDotS sg packed xs ys with
     | some v => upd s r (some v)
     | none => s
   | _, _ => s
 
-theorem SymRegs.symIDot_eq {s : SymRegs} {packed : Bool} {r a b : Id}
+theorem SymRegs.symIDot_eq {s : SymRegs} {sg packed : Bool} {r a b : Id}
     {xs ys : List SymVal} {v : SymVal}
     (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
-    (hz : SymVal.zipIDotS packed xs ys = some v) :
-    s.symIDot packed r a b = upd s r (some v) := by
+    (hz : SymVal.zipIDotS sg packed xs ys = some v) :
+    s.symIDot sg packed r a b = upd s r (some v) := by
   simp [SymRegs.symIDot, ha, hb, SymVal.simplify, hz]
 
 /-- Symbolic `OpFAdd` (simplifies operand expressions). -/
@@ -1627,6 +1669,85 @@ theorem dotSum_eval (σ : Nat → Int) :
     simp [SymExpr.dotSum, SymExpr.eval, dotProd, List.map_cons,
       dotSum_eval σ as bs h2]
 
+/-- The symbolic packed bytes evaluate to the concrete `packedBytes` of the
+32-bit-reduced component word (the concretized operand). -/
+theorem packedBytes_eval (σ : Nat → Int) (e : SymExpr) :
+    [(SymExpr.packedByte 0 e).eval σ, (SymExpr.packedByte 1 e).eval σ,
+      (SymExpr.packedByte 2 e).eval σ, (SymExpr.packedByte 3 e).eval σ]
+      = packedBytes (e.eval σ % 2 ^ 32) := by
+  simp [SymExpr.packedByte, SymExpr.eval, packedBytes, Int.emod_emod]
+
+/-- Each symbolic packed byte is a value in `[0, 256)` (the four divisors
+`256 ^ k` for `k < 4` are below `2 ^ 32`, so the `idiv` guard fires on a
+nonzero divisor). -/
+theorem packedByte_eval_bounds (σ : Nat → Int) {k : Nat} (hk : k < 4)
+    (a : SymExpr) :
+    0 ≤ (SymExpr.packedByte k a).eval σ ∧
+      (SymExpr.packedByte k a).eval σ < 256 := by
+  rcases (by omega : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3) with rfl | rfl | rfl | rfl
+  all_goals simp [SymExpr.packedByte, SymExpr.eval] <;> omega
+
+/-- The symbolic sign-extension wrapper evaluates to the concrete `sbyte`
+reading of a byte (a value in `[0, 256)` — where `byte % 2 ^ 32 = byte`,
+so the unsigned width-32 comparison decides the same proposition). -/
+theorem sgbyte_eval (σ : Nat → Int) (sg : Bool) (b : SymExpr)
+    (hb : 0 ≤ b.eval σ ∧ b.eval σ < 256) :
+    (SymExpr.sgbyte sg b).eval σ = if sg then sbyte (b.eval σ) else b.eval σ := by
+  have h32 : b.eval σ % 4294967296 = b.eval σ := by omega
+  cases sg with
+  | false => simp [SymExpr.sgbyte]
+  | true =>
+    by_cases hb : b.eval σ < 128 <;>
+      simp [SymExpr.sgbyte, SymExpr.eval, sbyte, intCmp, h32, hb]
+
+/-- The byte-wise product sum of one component pair evaluates to the
+concrete packed sum over `packedBytes` of the concretized operands (the
+`sumZipProd` of the `sbyte`-mapped bytes — including the trailing `+ 0`). -/
+theorem packedPair_eval (σ : Nat → Int) (sg : Bool) (a b : SymExpr) :
+    sumZipProd
+      ((packedBytes (a.eval σ % 2 ^ 32)).map fun x => if sg then sbyte x else x)
+      ((packedBytes (b.eval σ % 2 ^ 32)).map fun x => if sg then sbyte x else x)
+    = (SymExpr.packedPair sg a b).eval σ := by
+  rw [← packedBytes_eval σ a, ← packedBytes_eval σ b]
+  simp only [List.map_cons, List.map_nil, sumZipProd, SymExpr.packedPair,
+    SymExpr.eval_add, SymExpr.eval_mul, SymExpr.eval]
+  simp only [sgbyte_eval σ sg (SymExpr.packedByte 0 a)
+      (packedByte_eval_bounds σ (by omega) a),
+    sgbyte_eval σ sg (SymExpr.packedByte 1 a)
+      (packedByte_eval_bounds σ (by omega) a),
+    sgbyte_eval σ sg (SymExpr.packedByte 2 a)
+      (packedByte_eval_bounds σ (by omega) a),
+    sgbyte_eval σ sg (SymExpr.packedByte 3 a)
+      (packedByte_eval_bounds σ (by omega) a),
+    sgbyte_eval σ sg (SymExpr.packedByte 0 b)
+      (packedByte_eval_bounds σ (by omega) b),
+    sgbyte_eval σ sg (SymExpr.packedByte 1 b)
+      (packedByte_eval_bounds σ (by omega) b),
+    sgbyte_eval σ sg (SymExpr.packedByte 2 b)
+      (packedByte_eval_bounds σ (by omega) b),
+    sgbyte_eval σ sg (SymExpr.packedByte 3 b)
+      (packedByte_eval_bounds σ (by omega) b)]
+
+/-- The packed symbolic dot evaluates to the concrete `dotProdPacked` of the
+concretized (32-bit-reduced) component words — the mirror of `dotSum_eval`
+for the packed reading (equal lengths; a length mismatch returns `none`,
+which the guards rule out). -/
+theorem dotSumPacked_eval (σ : Nat → Int) (sg : Bool) :
+    ∀ (as bs : List SymExpr), as.length = bs.length →
+      dotProdPacked sg (as.map (fun e => e.eval σ % 2 ^ 32))
+        (bs.map (fun e => e.eval σ % 2 ^ 32)) =
+        some ((SymExpr.dotSumPacked sg as bs).eval σ)
+  | [], [] => fun _ => rfl
+  | _ :: _, [] => fun h => absurd h (by simp)
+  | [], _ :: _ => fun h => absurd h (by simp)
+  | a :: as, b :: bs => fun h => by
+    have h2 : as.length = bs.length := by simpa [List.length_cons] using h
+    simp only [dotProdPacked, List.map_cons]
+    rw [dotSumPacked_eval σ sg as bs h2]
+    simp only [Option.map_some]
+    rw [packedPair_eval σ sg a b]
+    simp only [SymExpr.dotSumPacked, SymExpr.eval_add]
+
 /-- Concretizing an all-integer component list extracts exactly its
 expressions' residues at the component width. -/
 theorem intsW_map_concrete {σ : Nat → Int} {w : Nat} :
@@ -1766,7 +1887,7 @@ theorem zipIDotS_concrete {σ : Nat → Int} {sg : Bool} {w : Nat}
     {xs ys : List SymVal} {z : Int}
     (hcon : dotResult sg false w (xs.map (SymVal.concrete σ))
       (ys.map (SymVal.concrete σ)) = some z) :
-    ∃ e, SymVal.zipIDotS false xs ys = some (.int w e) ∧
+    ∃ e, SymVal.zipIDotS sg false xs ys = some (.int w e) ∧
       SymExpr.eval σ e % 2 ^ w = z % 2 ^ w := by
   simp only [dotResult] at hcon
   split at hcon
@@ -1863,117 +1984,212 @@ theorem zipIDotS_concrete {σ : Nat → Int} {sg : Bool} {w : Nat}
       simp [hx, SymVal.concrete, Val.intsW, List.map_cons] at hcon
   · next hlen => cases hcon
 
-/-- **Step soundness for `OpUDot`** (the unpacked reading — `zipIDotS`
-mirrors `packed = false`; the packed form's symbolic mirror is a recorded
-limitation). -/
+/-- The packed dot-result/zip correspondence: when the concrete packed dot
+succeeds on concretized components (which forces the 32-bit reading), the
+symbolic packed zip produces the matching symbolic 32-bit integer whose
+evaluation agrees modulo `2 ^ 32` — the mirror of `zipIDotS_concrete` for
+the packed reading. -/
+theorem zipIDotS_packed_concrete {σ : Nat → Int} {sg : Bool} {w : Nat}
+    {xs ys : List SymVal} {z : Int}
+    (hcon : dotResult sg true w (xs.map (SymVal.concrete σ))
+      (ys.map (SymVal.concrete σ)) = some z) :
+    w = 32 ∧ ∃ e, SymVal.zipIDotS sg true xs ys = some (.int 32 e) ∧
+      SymExpr.eval σ e % 2 ^ 32 = z % 2 ^ 32 := by
+  simp only [dotResult] at hcon
+  split at hcon
+  · next hlen =>
+    have hlen2 : xs.length = ys.length := by
+      simpa [List.length_map] using hlen.1
+    have hne : xs.length ≠ 0 := by
+      simpa [List.length_map] using hlen.2
+    simp only [if_true] at hcon
+    split at hcon
+    · next hw =>
+      obtain ⟨x, xs', rfl⟩ : ∃ x xs', xs = x :: xs' := by
+        cases xs with
+        | nil => simp at hne
+        | cons x xs' => exact ⟨x, xs', rfl⟩
+      obtain ⟨y, ys', rfl⟩ : ∃ y ys', ys = y :: ys' := by
+        cases ys with
+        | nil => simp at hlen2
+        | cons y ys' => exact ⟨y, ys', rfl⟩
+      have hlen3 : xs'.length = ys'.length := by
+        simpa [List.length_cons] using hlen2
+      cases hx : x with
+      | int w1 e1 =>
+        cases hix : Val.intsW 32
+            (SymVal.concrete σ (.int w1 e1) :: List.map (SymVal.concrete σ) xs') with
+        | none => simp [hx, hix] at hcon
+        | some us =>
+          cases hy : y with
+          | int w2 e2 =>
+            cases hiy : Val.intsW 32
+                (SymVal.concrete σ (.int w2 e2) :: List.map (SymVal.concrete σ) ys') with
+            | none => simp [hx, hy, hix, hiy] at hcon
+            | some vs =>
+              simp [hx, hy, hix, hiy] at hcon
+              have hallx := allIntsW_of_intsW (.int w1 e1 :: xs') hix
+              have hally := allIntsW_of_intsW (.int w2 e2 :: ys') hiy
+              simp only [SymVal.allIntsW] at hallx
+              split at hallx
+              · next hw1 =>
+                simp only [SymVal.allIntsW] at hally
+                split at hally
+                · next hw2 =>
+                  have hlenI : (SymVal.intExprs (x :: xs')).length =
+                      (SymVal.intExprs (y :: ys')).length := by
+                    simp [hx, hy, SymVal.intExprs,
+                      SymVal.intExprs_length xs' hallx,
+                      SymVal.intExprs_length ys' hally,
+                      List.length_cons, hlen3, Nat.add_right_cancel]
+                  have hus' := intsW_map_concrete_cons hw1 hallx hix
+                  have hvs' := intsW_map_concrete_cons hw2 hally hiy
+                  subst hus'
+                  subst hvs'
+                  have hpre : dotProdPacked sg
+                      ((SymVal.intExprs (x :: xs')).map
+                        fun e => SymExpr.eval σ e % 2 ^ 32)
+                      ((SymVal.intExprs (y :: ys')).map
+                        fun e => SymExpr.eval σ e % 2 ^ 32) = some z := by
+                    simp only [hx, hy, SymVal.intExprs, List.map_cons]
+                    exact hcon
+                  rw [dotSumPacked_eval σ sg
+                    (SymVal.intExprs (x :: xs')) (SymVal.intExprs (y :: ys'))
+                    hlenI] at hpre
+                  injection hpre with heqb
+                  simp only [hx, hy, SymVal.intExprs] at heqb
+                  refine
+                    ⟨hw, SymExpr.dotSumPacked sg
+                      (e1 :: SymVal.intExprs xs')
+                      (e2 :: SymVal.intExprs ys'), ?_, ?_⟩
+                  · simp [hx, hy, SymVal.zipIDotS, SymVal.allIntsW,
+                      SymVal.intExprs, hlen3, hallx, hally, hw1, hw2]
+                  · rw [heqb]
+                · next hw2 => simp at hally
+              · next hw1 => simp at hallx
+          | float b w' =>
+            simp [hx, hy, hix, SymVal.concrete, Val.intsW, List.map_cons] at hcon
+          | ptr sc a =>
+            simp [hx, hy, hix, SymVal.concrete, Val.intsW, List.map_cons] at hcon
+          | vec xs2 =>
+            simp [hx, hy, hix, SymVal.concrete, Val.intsW, List.map_cons] at hcon
+      | float b w' =>
+        simp [hx, SymVal.concrete, Val.intsW, List.map_cons] at hcon
+      | ptr sc a =>
+        simp [hx, SymVal.concrete, Val.intsW, List.map_cons] at hcon
+      | vec xs2 =>
+        simp [hx, SymVal.concrete, Val.intsW, List.map_cons] at hcon
+    · next hw' => cases hcon
+  · next hlen => cases hcon
+
+/-- Updating one register to a concrete 32-bit-style integer: the four
+register-file components of `Match` survive the update (the written entry
+matches by the evaluation hypothesis; the others are untouched). -/
+theorem Match_setVal_int {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c : Config}
+    {r : Id} {w : Nat} {e : SymExpr} {z : Int}
+    (hM : Match σ s sm c)
+    (he : SymExpr.eval σ e % 2 ^ w = z % 2 ^ w) :
+    Match σ (upd s r (some (.int w e))) sm (c.setVal r (.int (z % 2 ^ w) w)) := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj
+      injection hj with hie
+      injection hie with hw' he'
+      subst hw'; subst he'
+      rw [Config.setVal_vals]
+      simp [he]
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc a' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc a' hj
+  · intro j f' e' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.1 j f' e' hj
+  · intro j xs' hj
+    by_cases hjr : j = r
+    · subst hjr; rw [upd_same] at hj; cases hj
+    · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs' hj
+
+/-- **Step soundness for `OpUDot`** (both readings — the unpacked reading
+via `zipIDotS_concrete`, the packed 32-bit reading via
+`zipIDotS_packed_concrete`). -/
 theorem symUDot_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : Match σ s sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
     (hexec : exec (.udot ty r a b packed) c = .next c') :
-    Match σ (s.symIDot packed r a b) sm c' := by
+    Match σ (s.symIDot false packed r a b) sm c' := by
   have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
     simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
   have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
     simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
-  simp only [exec, dotStep, hty, hca, hcb, hnp] at hexec
+  simp only [exec, dotStep, hty, hca, hcb] at hexec
   split at hexec
   · next hlen => cases hexec
   · next hlen =>
     revert hexec
-    generalize hz : dotResult false false w (xs.map (SymVal.concrete σ))
+    generalize hz : dotResult false packed w (xs.map (SymVal.concrete σ))
       (ys.map (SymVal.concrete σ)) = e
     cases e with
     | none => intro hexec; simp at hexec
     | some z =>
       intro hexec
       cases hexec
-      obtain ⟨e, hzip, he⟩ := zipIDotS_concrete hz
-      rw [hnp, SymRegs.symIDot_eq ha hb hzip]
-      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
-      · intro j w' e' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj
-          injection hj with hie
-          injection hie with hw' he'
-          subst hw'; subst he'
-          rw [Config.setVal_vals]
-          simp [he]
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.1 j w' e' hj
-      · intro j sc a' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj; cases hj
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.1 j sc a' hj
-      · intro j f' e' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj; cases hj
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2.1 j f' e' hj
-      · intro j xs' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj; cases hj
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2.2 j xs' hj
+      cases packed with
+      | false =>
+        obtain ⟨e, hzip, he⟩ := zipIDotS_concrete hz
+        rw [SymRegs.symIDot_eq ha hb hzip]
+        exact Match_setVal_int hM he
+      | true =>
+        obtain ⟨hw, e, hzip, he⟩ := zipIDotS_packed_concrete hz
+        subst hw
+        rw [SymRegs.symIDot_eq ha hb hzip]
+        exact Match_setVal_int hM he
 
-/-- **Step soundness for `OpSDot`** (the unpacked reading — `zipIDotS`
-mirrors `packed = false`; the packed form's symbolic mirror is a recorded
-limitation). -/
+/-- **Step soundness for `OpSDot`** (both readings — the unpacked reading
+via `zipIDotS_concrete`, the packed 32-bit reading via
+`zipIDotS_packed_concrete`). -/
 theorem symSDot_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : Match σ s sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : s a = some (.vec xs)) (hb : s b = some (.vec ys))
     (hexec : exec (.sdot ty r a b packed) c = .next c') :
-    Match σ (s.symIDot packed r a b) sm c' := by
+    Match σ (s.symIDot true packed r a b) sm c' := by
   have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) := by
     simpa [SymVal.concrete] using hM.1.2.2.2 a xs ha
   have hcb : c.vals b = some (.vec (ys.map (SymVal.concrete σ))) := by
     simpa [SymVal.concrete] using hM.1.2.2.2 b ys hb
-  simp only [exec, dotStep, hty, hca, hcb, hnp] at hexec
+  simp only [exec, dotStep, hty, hca, hcb] at hexec
   split at hexec
   · next hlen => cases hexec
   · next hlen =>
     revert hexec
-    generalize hz : dotResult true false w (xs.map (SymVal.concrete σ))
+    generalize hz : dotResult true packed w (xs.map (SymVal.concrete σ))
       (ys.map (SymVal.concrete σ)) = e
     cases e with
     | none => intro hexec; simp at hexec
     | some z =>
       intro hexec
       cases hexec
-      obtain ⟨e, hzip, he⟩ := zipIDotS_concrete hz
-      rw [hnp, SymRegs.symIDot_eq ha hb hzip]
-      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
-      · intro j w' e' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj
-          injection hj with hie
-          injection hie with hw' he'
-          subst hw'; subst he'
-          rw [Config.setVal_vals]
-          simp [he]
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.1 j w' e' hj
-      · intro j sc a' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj; cases hj
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.1 j sc a' hj
-      · intro j f' e' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj; cases hj
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2.1 j f' e' hj
-      · intro j xs' hj
-        by_cases hjr : j = r
-        · subst hjr; rw [upd_same] at hj; cases hj
-        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
-          exact hM.1.2.2.2 j xs' hj
+      cases packed with
+      | false =>
+        obtain ⟨e, hzip, he⟩ := zipIDotS_concrete hz
+        rw [SymRegs.symIDot_eq ha hb hzip]
+        exact Match_setVal_int hM he
+      | true =>
+        obtain ⟨hw, e, hzip, he⟩ := zipIDotS_packed_concrete hz
+        subst hw
+        rw [SymRegs.symIDot_eq ha hb hzip]
+        exact Match_setVal_int hM he
 
 /-- Symbolic `OpSNegate`: the two's-complement negation as `0 - e` (simplifies operand). -/
 def SymRegs.symNeg (s : SymRegs) (r a : Id) : SymRegs :=
@@ -3054,8 +3270,8 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .fbin .mul _ r a b => s.symFMul r a b
   | .fbin .div _ r a b => s.symFDiv r a b
   | .extInst _ r _ inst arg => s.symFExt r inst arg
-  | .udot _ r a b packed => s.symIDot packed r a b
-  | .sdot _ r a b packed => s.symIDot packed r a b
+  | .udot _ r a b packed => s.symIDot false packed r a b
+  | .sdot _ r a b packed => s.symIDot true packed r a b
   | .select _ r cond obj1 obj2 => s.symSelect r cond obj1 obj2
   | .ineg _ r a => s.symNeg r a
   | .copy _ r a => s.symCopy r a
@@ -6648,40 +6864,36 @@ theorem stepPaths_fdiv_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c
 /-- Step soundness for `OpUDot` through `SymState`. -/
 theorem step_udot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
     (hexec : exec (.udot ty r a b packed) c = .next c') :
     MatchWith σ (st.step sm (.udot ty r a b packed)).1 (st.step sm (.udot ty r a b packed)).2 c' :=
-  ⟨symUDot_sound hnp hM.1 hty ha hb hexec, hM.2⟩
+  ⟨symUDot_sound hM.1 hty ha hb hexec, hM.2⟩
 
 /-- The simplified `OpUDot` step is sound. -/
 theorem stepSimp_udot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
     (hexec : exec (.udot ty r a b packed) c = .next c') :
     MatchWith σ (st.stepSimp sm (.udot ty r a b packed)).1 (st.stepSimp sm (.udot ty r a b packed)).2 c' :=
-  simplify_matchWith_sound (step_udot_sound hnp hM hty ha hb hexec)
+  simplify_matchWith_sound (step_udot_sound hM hty ha hb hexec)
 
 /-- The pre-simplified `OpUDot` step is sound. -/
 theorem stepPre_udot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
     (hexec : exec (.udot ty r a b packed) c = .next c') :
     MatchWith σ (st.stepPre sm (.udot ty r a b packed)).1 (st.stepPre sm (.udot ty r a b packed)).2 c' :=
-  step_udot_sound hnp (simplify_matchWith_sound hM) hty ha hb hexec
+  step_udot_sound (simplify_matchWith_sound hM) hty ha hb hexec
 
 /-- Path-sensitive `OpUDot` step soundness. -/
 theorem stepPaths_udot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
@@ -6689,45 +6901,41 @@ theorem stepPaths_udot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c
     ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.udot ty r a b packed) →
       Holds σ st'.path → MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_udot_sound hnp hM hty ha hb hexec)
+    (step_udot_sound hM hty ha hb hexec)
 
 /-- Step soundness for `OpSDot` through `SymState`. -/
 theorem step_sdot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
     (hexec : exec (.sdot ty r a b packed) c = .next c') :
     MatchWith σ (st.step sm (.sdot ty r a b packed)).1 (st.step sm (.sdot ty r a b packed)).2 c' :=
-  ⟨symSDot_sound hnp hM.1 hty ha hb hexec, hM.2⟩
+  ⟨symSDot_sound hM.1 hty ha hb hexec, hM.2⟩
 
 /-- The simplified `OpSDot` step is sound. -/
 theorem stepSimp_sdot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
     (hexec : exec (.sdot ty r a b packed) c = .next c') :
     MatchWith σ (st.stepSimp sm (.sdot ty r a b packed)).1 (st.stepSimp sm (.sdot ty r a b packed)).2 c' :=
-  simplify_matchWith_sound (step_sdot_sound hnp hM hty ha hb hexec)
+  simplify_matchWith_sound (step_sdot_sound hM hty ha hb hexec)
 
 /-- The pre-simplified `OpSDot` step is sound. -/
 theorem stepPre_sdot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.simplify.regs a = some (.vec xs)) (hb : st.simplify.regs b = some (.vec ys))
     (hexec : exec (.sdot ty r a b packed) c = .next c') :
     MatchWith σ (st.stepPre sm (.sdot ty r a b packed)).1 (st.stepPre sm (.sdot ty r a b packed)).2 c' :=
-  step_sdot_sound hnp (simplify_matchWith_sound hM) hty ha hb hexec
+  step_sdot_sound (simplify_matchWith_sound hM) hty ha hb hexec
 
 /-- Path-sensitive `OpSDot` step soundness. -/
 theorem stepPaths_sdot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
     {ty r a b : Id} {packed : Bool} {w : Nat} {sgr : Bool} {xs ys : List SymVal}
-    (hnp : packed = false)
     (hM : MatchWith σ st sm c)
     (hty : c.types ty = some (.int w sgr))
     (ha : st.regs a = some (.vec xs)) (hb : st.regs b = some (.vec ys))
@@ -6735,7 +6943,7 @@ theorem stepPaths_sdot_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c
     ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.sdot ty r a b packed) →
       Holds σ st'.path → MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_sdot_sound hnp hM hty ha hb hexec)
+    (step_sdot_sound hM hty ha hb hexec)
 
 
 /-- Path-sensitive `OpExtInst` step soundness. -/

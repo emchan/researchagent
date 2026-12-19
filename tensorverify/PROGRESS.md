@@ -2378,7 +2378,8 @@ Item 6 — the last item on the "Path to verification" list: ggml's MMQ
   integer dot stand in for the scale-times-dequantized dot on the MMQ path.
 - **Symbolic**: `SymExpr.dotSum` (add-mul chain), `SymVal.zipIDotS`
   (nonrecursive, mirroring `dotResult`'s checks — the packed byte-splitting
-  reading is concrete-only, recorded), `symIDot` + eq lemma,
+  reading was concrete-only at this commit; closed by the packed-mirror
+  increment below), `symIDot` + eq lemma,
   `symUDot_sound`/`symSDot_sound` + the eight `step`/`stepSimp`/`stepPre`/
   `stepPaths` wrappers, `stepRegs` dispatch.
 - **Soundness chain** (the hard part — a 20-iteration proof
@@ -2562,3 +2563,56 @@ the "independent audit" recommendation from the path review; the two
 remaining recommendations — choosing a real SPIR-V producer (Triton vs
 glslang vs MLIR, version pending) and RADV/ACO translation validation /
 cooperative-matrix support (deferred) — are user decisions.
+
+## 2026-12-19 — SPIR-V packed dot symbolic mirror (recorded gap #1 closed)
+
+Closed the first of the three recorded gaps from the audit/path review: the
+**packed** 4×8 reading of `OpUDot`/`OpSDot` (the `dotPacked4x8EXT` →
+`GL_EXT_integer_dot_product` shape ggml's quantized-K MMQ path needs) was
+executed concretely but had no symbolic mirror — `zipIDotS` returned `none`
+for `packed = true`, and `symUDot_sound`/`symSDot_sound` carried
+`hnp : packed = false`.
+
+**What changed (TensorLean `26245f9`, `Symbolic.lean` + `Bridge.lean`):**
+
+- **`sg` flag threaded through the mirror**: `SymVal.zipIDotS`,
+  `SymRegs.symIDot`, `symIDot_eq` gained `sg : Bool` (unsigned/signed byte
+  reading); `stepRegs` dispatches `.udot → symIDot false`,
+  `.sdot → symIDot true`.
+- **Packed branch of `zipIDotS`**: mirrors `dotResult`'s packed branch —
+  32-bit components (`allIntsW 32`), equal lengths, result `.int 32` with
+  `SymExpr.dotSumPacked sg` (the previous increment's `packedPair`/
+  `packedByte`/`sgbyte` builders).
+- **New guard `zipIDotS_packed_concrete`**: `dotResult sg true w … = some z`
+  → `w = 32 ∧ ∃ e, zipIDotS sg true xs ys = some (.int 32 e) ∧ eval e % 2^32
+  = z % 2^32`, via `packedBytes_eval`, `packedByte_eval_bounds`,
+  `sgbyte_eval`, `packedPair_eval`, `dotSumPacked_eval` (the packed eval
+  chain needs no residue-commutation lemma — `dotSumPacked_eval` states the
+  residue form directly).
+- **New shared lemma `Match_setVal_int`**: the four-field `Match`-update
+  block duplicated across the two dot soundness proofs, extracted once.
+- **`symUDot_sound`/`symSDot_sound` now case on `packed`** (unpacked →
+  `zipIDotS_concrete`, packed → `zipIDotS_packed_concrete`); the
+  `hnp : packed = false` hypothesis is **removed from all eight
+  `step`/`stepSimp`/`stepPre`/`stepPaths` `udot`/`sdot` wrappers**; the two
+  Bridge frame cases updated (`zipIDotS false packed`).
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `sym_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 26 new/changed declarations** (4 packed
+  builders, 5 packed eval lemmas, `zipIDotS`/`symIDot`/`symIDot_eq`,
+  `zipIDotS_concrete`, `zipIDotS_packed_concrete`, `Match_setVal_int`,
+  both soundness theorems, `stepRegs`, the eight wrappers): every entry a
+  subset of `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**
+  (evidence `ax_g1.txt`);
+- commit `26245f9` → `sync-from-tensorlean.sh` (11 port modules);
+- docs: `SPIRV_PORT.md` coverage row + §3 detail now say **both readings
+  mirrored**; the item-6 "packed concrete-only" wording above marked as
+  closed by this increment.
+
+**Remaining recorded gaps:** #2 `GroupNonUniformAll/Any/Reduce` concrete
+model (mirroring the item-3 `groupStep_groupShuffle*` templates) and #3
+`OpExtInst` `Clamp` (needs the 3-arg extInst syntax change).
