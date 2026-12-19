@@ -225,4 +225,29 @@ theorem exec_extInst_no_type {c : Config} {ty r set arg : Id}
       .wrong "OpExtInst: the result type is not a float or the operand is not a float" := by
   simp [exec, h]
 
+/-- A dot product whose result type is not an integer or whose operand is
+not a vector reports `wrong`. -/
+theorem exec_dot_no_type {c : Config} {op : Op} {ty r a b : Id} {packed : Bool}
+    (hop : op = .udot ty r a b packed ∨ op = .sdot ty r a b packed)
+    (h : c.types ty = none) :
+    exec op c =
+      .wrong "a dot product's result type is not an integer or an operand is not a vector" := by
+  rcases hop with h1 | h2
+  · simp [exec, dotStep, h1, h]
+  · simp [exec, dotStep, h2, h]
+
+/-- A dot product whose operands do not have the same component count
+reports `wrong`. -/
+theorem exec_dot_len {c : Config} {op : Op} {ty r a b : Id} {packed : Bool}
+    {w : Nat} {sg : Bool} {xs ys : List Val}
+    (hop : op = .udot ty r a b packed ∨ op = .sdot ty r a b packed)
+    (hty : c.types ty = some (.int w sg))
+    (ha : c.vals a = some (.vec xs)) (hb : c.vals b = some (.vec ys))
+    (hlen : xs.length ≠ ys.length) :
+    exec op c =
+      .wrong "a dot product's operands do not have the same component count" := by
+  rcases hop with h1 | h2
+  · simp [exec, dotStep, h1, hty, ha, hb, hlen]
+  · simp [exec, dotStep, h2, hty, ha, hb, hlen]
+
 end PtxSem.Spirv
