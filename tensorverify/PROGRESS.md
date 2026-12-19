@@ -2721,3 +2721,66 @@ subset's `Op.barrier` precedent (SPIR-V defines `OpBarrier` as sugar for
 `3dbbdff`, `OpExtInst` `Clamp` `45b540e`). Remaining open items are the
 two user decisions from the audit (SPIR-V producer choice; RADV/ACO
 validation) and the quantized-K MMQ block-math half of gap 6.
+
+## 2026-12-19 — SPIR-V producer decision: glslang on ggml's FA shaders (+ coverage evidence)
+
+Closed the "which producer?" decision (audit recommendation; `SPIRV_PORT.md`
+open question 2) with a **glslang** ruling and produced the first
+real-module coverage evidence against the `Op` inductive.
+
+**Decision: glslang** — it is ggml-vulkan's own producer (shaderc/glslang at
+build time), so the verified SPIR-V is what ggml ships and RADV consumes;
+the model's subset was reverse-engineered from exactly these shaders;
+Triton's SPIR-V backend (experimental, fork-based) and the MLIR/LLVM
+SPIR-V backend (experimental, not ggml's kernels) would validate a
+different program. Recorded in `tensorverify/spirv/producer/README.md`;
+the `SPIRV_PORT.md` open-question update rides with the next TensorLean
+code increment (deliberate: one doc pass per increment, per the audit's
+staleness discipline).
+
+**Pipeline** (`tensorverify/spirv/producer/`, all pinned + reproducible via
+`fetch_and_build.sh`): glslang `16.7.0` release → ggml `flash_attn.comp` +
+`flash_attn_cm2.comp` and their includes at ggml pin
+`9be313313c8ecb9488911bd64550190e3ed80f38` → five FA variants replicating
+`vulkan-shaders-gen.cpp`'s `string_to_spv` define sets (scalar fp32/f16,
+dot2, mmq int8, cm2) → `coverage.py` (SPIR-V binary walker; grammar JSONs
+pinned at SPIRV-Headers `ce4f29cd5a7b`) → `coverage-report.md`.
+Recorded deviations from ggml's build: glslangValidator for glslc (same
+front-end), no spirv-opt `-O` (opcode set unaffected, counts
+pre-optimization), `GL_GOOGLE_include_directive` injection (preprocessor
+only).
+
+**Coverage headline** (instructions/module): scalar fp32 5686 → 4376
+modelled (77%) / 1032 declarative (18%) / 278 gap (5%); mmq 6604 →
+5076/1164/364; cm2 3470 → 2199/993/278. Findings:
+
+- FA hot loop covered; `OpExtInst FClamp` (43) occurs ×3 — real-module
+  validation of yesterday's `Op.fclamp` (gap 3); `OpGroupNonUniformAll` ×4
+  exercises gap 2; `Exp` ×23 / `Tanh` ×5 (item 4).
+- **Scalar FA needs only core Vulkan 1.2 + `Float16`** — no
+  `VulkanMemoryModel`, no `PhysicalStorageBufferAddresses` (evidence for
+  open questions 1/5 on the scalar path); mmq adds `DotProduct*` +
+  `GroupNonUniformClustered`; cm2 is the Phase-3 family (cooperative
+  matrix/tensor/BDA/VulkanMemoryModel).
+- Top gaps (union): `OpBitwiseAnd` ×380, `OpReturnValue` ×218,
+  `OpConvertUToF` ×206, `OpFunctionCall` ×166, `OpFConvert` ×112,
+  `OpVectorTimesScalar` ×81, `OpPhi` ×62, `OpSwitch` ×25, **predicted
+  `OpGroupNonUniformShuffleXor` ×20** (FA reduction tree), `OpVectorShuffle`
+  ×20, `OpFOrd*` ×~30; unmodelled GLSL ext insts `FMax` ×38, `Fma` ×8,
+  `Pow` ×5, `FAbs`/`Round`/`UMin`.
+- Surprises: `OpUDot` never emitted (0×; `OpSDot` ×1 despite
+  `DotProductInput4x8BitPacked`); `OpGroupNonUniformIAdd` (gap 2's
+  `groupReduce`) never exercised by FA — it is exercised by ggml's other
+  `subgroupAdd` users.
+
+**Proposed increments** (priority = frequency × ease, in README): #7 float
+family (conversions/compares/FNegate), #8 subgroup tail (ShuffleXor, float
+group ops), #9 GLSL ext-inst tail (FMax/Fma/Pow/… via the `glslClamp`
+template), plus a decoder-side `BitwiseAnd/Or/Xor → ibin` mapping decision
+and a structural normalization pass (inline functions, lower `OpPhi`,
+expand `OpSwitch`) for the binary decoder.
+
+**Evidence:** `tensorverify/spirv/producer/` — README (decision record),
+`fetch_and_build.sh`, `coverage.py`, `coverage-report.md`, five `.spv`
+artifacts, pinned shader sources. No TensorLean change this round (no
+build protocol triggered); `check-liquid.py` runs on merge as usual.
