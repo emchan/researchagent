@@ -2616,3 +2616,55 @@ for `packed = true`, and `symUDot_sound`/`symSDot_sound` carried
 **Remaining recorded gaps:** #2 `GroupNonUniformAll/Any/Reduce` concrete
 model (mirroring the item-3 `groupStep_groupShuffle*` templates) and #3
 `OpExtInst` `Clamp` (needs the 3-arg extInst syntax change).
+
+## 2026-12-19 — SPIR-V `GroupNonUniformAll/Any/Reduce` concrete model (recorded gap #2 closed)
+
+Closed the second of the three recorded gaps: `OpGroupNonUniformAll`,
+`OpGroupNonUniformAny` and `OpGroupNonUniformReduce` were listed as
+unmodelled (only the four shuffles/broadcast were ported with item 3).
+
+**What changed (TensorLean `3dbbdff`, `Syntax.lean` + `Semantics.lean` +
+`Workgroup.lean`):**
+
+- **Syntax**: `Op.groupAll`/`Op.groupAny` (4 ids each) and
+  `Op.groupReduce` (plus the group-operation operand encoded as a `Nat`:
+  `0` = Reduce, `1`/`2` = the scans).
+- **Semantics**: single-invocation `exec` rejects the three like the other
+  collectives ("executed by the workgroup model"); `isGroupOp` extended so
+  `wstep` intercepts them.
+- **Workgroup**: new `groupIntVals` group read (every invocation's integer
+  at `val`, `none` on a hole) + three `groupStep` branches — `All`/`Any`
+  store the 32-bit `1`/`0` from `zs.all`/`zs.any` of `z ≠ 0`, `Reduce`
+  sums modulo `2 ^ 32` at `gop = 0`; non-`Subgroup` scope, a hole, and a
+  scan operation report `wrong`.
+- **13 new theorems** mirroring the item-3 templates:
+  `groupStep_groupAll`(+`_zero`), `groupStep_groupAny`(+`_zero`),
+  `groupStep_groupReduce`, seven `*_no_scope` guards (one per op, four
+  pre-existing + three new), `groupStep_groupAll`/`groupAny`/`Reduce`
+  `_missing` hole guards, `groupStep_groupReduce_scan`, and the end-to-end
+  `wstep_groupAll`.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `wg_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 16 new/changed declarations**
+  (`groupIntVals`, `isGroupOp`, the 13 new theorems, and the re-proved
+  regression `exec_groupOp_wrong`): every entry a subset of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`** (evidence
+  `ax_g2.txt`);
+- commit `3dbbdff` → `sync-from-tensorlean.sh` (11 port modules);
+- docs: `SPIRV_PORT.md` coverage row extended to the seven collectives and
+  the collective paragraph updated — only `Elect`/`Ballot` remain
+  unmodelled; recorded limits now note the rejected `Reduce` scans.
+
+**Proof note (recorded):** the `All`/`Any` equations cannot be closed by a
+single `simp [.., hall]` — plain `simp` normalizes the `zs.all`
+condition (via `List.all_eq_true` → `0 ∉ zs`) past the hypothesis's
+left-hand side, leaving it "unused" (probed in `ProbeO.lean`). The working
+pattern is `simp only [groupStep, hsc, hvals]; simp only [hall]; simp`
+(`ProbeP.lean`), applied to the five Bool-eq theorems.
+
+**Remaining recorded gap:** #3 `OpExtInst` `Clamp` (needs the 3-arg
+extInst syntax change).
