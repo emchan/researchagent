@@ -107,14 +107,15 @@ symbolic step ↔ PTX term register file):
 | `OpSelect` | conditional merge of the two operand terms | `symSelect_sound`, `step_select_matchTerms(_frame)` |
 | `OpBitcast` | value-level tag swap (no term change) | `symBitcast_sound`, `step_bitcast_matchTerms_frame` |
 | `OpFAdd`/`OpFSub`/`OpFMul`/`OpFDiv` | PTX float arithmetic | `symFAdd/FSub/Mul/Div_sound`; **frame-only** (`step_fadd/fsub/fmul/fdiv_matchTerms_frame`) — float values carry no PTX term (`SymVal.toTerm` returns `none`) |
-| `OpExtInst` (GLSL.std.450 `Exp`/`Tanh`) | no PTX term counterpart (float values carry none; PTX has no exp instruction in the modelled subset) | **frame-only** (`step_fext_matchTerms(Map)_frame`, `stepPaths_..._frame`), plus `symFExt_sound`, guards `exec_extInst_unsupported`/`exec_extInst_no_type`; the exp/tanh value is the model's fixed Taylor approximation (no hardware agreement claimed) |
+| `OpExtInst` (GLSL.std.450 `Exp`/`Tanh`; `Clamp` (43) as its own `Op.fclamp`) | no PTX term counterpart (float values carry none; PTX has no exp instruction in the modelled subset) | **frame-only** (`step_fext_matchTerms(Map)_frame`, `stepPaths_..._frame`, and the `fclamp` frames), plus `symFExt_sound`/`symFClamp_sound`, guards `exec_extInst_unsupported`/`exec_extInst_no_type`/`exec_fclamp_no_type`/`exec_fclamp_bad_width`; the exp/tanh value is the model's fixed Taylor approximation (no hardware agreement claimed) |
 | `OpLoad`/`OpStore` | PTX memory | correspondence at the `Match`/`MatchMem` level (`SMem.concrete` ↔ memory), not terms: `symLoad/symStore_sound`, `step_load/store_sound`, `step_store_matchTerms(Map)` |
 | `OpAtomic*` | PTX atomics | `step_atom_matchTerms(Map)`, `stepPaths_atom_matchTermsMap` |
 | `OpBarrier`/`OpControlBarrier`/`OpMemoryBarrier`/`OpReturn` | `bar.sync`/`membar`/exit | `step_barrier/controlBarrier/memoryBarrier/return_matchTerms*` (frame) |
 | `OpLabel`/`OpBranch`/`OpBranchConditional`/`OpLoopMerge`/`OpSelectionMerge` | program counter | pc-level: `step_branch_pc`, `step_branchConditional_pc`, plus `step_label/branch/branchConditional/loopMerge/selectionMerge_matchTerms*`; `Match` does not relate the pc (documented) |
 | `OpComposite*` and vector arithmetic | no PTX term counterpart (`SymVal.toTerm` is `none` for non-scalars) | SPIR-V-internal soundness only (`symComposite*_sound`, `sym*_vector_sound`); term correspondence not claimed (honest gap) |
 | `OpAccessChain` (single-index) | address arithmetic (pointers carry no PTX term) | **frame-only** (`step_accessChain_matchTerms(Map)_frame`, `stepPaths_..._frame`), plus `symAccessChain_sound`, guards `exec_accessChain_multi_index`/`exec_accessChain_no_type` |
-| `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view) | concrete-level only: `groupStep_groupShuffle*` + `wstep_groupShuffle*` — no symbolic `Match` layer for `wstep` (honest gap) |
+| `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast`/`All`/`Any`/`Reduce` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view), `vote.sync`/`redux.sync` (votes and reduce) | concrete-level only: `groupStep_groupShuffle*` + `groupStep_groupAll`/`groupAny`/`groupReduce` (+ guards) and the `wstep` wrappers (`wstep_groupShuffle`, `wstep_groupShuffleDown`, `wstep_groupAll`) — no symbolic `Match` layer for `wstep` (honest gap) |
+| `OpUDot`/`OpSDot` (scalar-int vector shape, explicit `packed` flag) | PTX integer dot-product path (MMQ) | correspondence chain: `symUDot_sound`/`symSDot_sound` + `step_udot/sdot_sound`, `stepSimp_…`, `stepPre_…`, `stepPaths_…` (eight wrappers), guards `zipIDotS_concrete` (unpacked) + `zipIDotS_packed_concrete` (packed, 32-bit), frame bridges; **both readings mirrored** (`SymExpr.dotSum` / `SymExpr.dotSumPacked`) |
 | `OpType*`/`OpVariable` declarations | — | `Match` does not relate types, so no correspondence obligation (documented) |
 
 **Level 3 — programs.** Each symbolic step matches a concrete step
@@ -169,7 +170,8 @@ A SPIR-V instruction/type AST for a scalar compute subset, a `Config` with id �
 type/value tables and storage-class memory, `exec`/`step`/`run` in the style of
 `ThreadStep`, and first theorems (determinism, modular-add correctness,
 store/load, a concrete computed program). *Delivered here: see the progress
-section; barriers and float arithmetic are stubs.*
+section (barriers and float arithmetic were stubs at the spike and are now
+modelled — see §7).*
 
 **Phase 1 (first milestone after the spike): workgroup-level semantics.**
 Extend the configuration to `n` invocations sharing `Workgroup` memory and add
@@ -269,8 +271,8 @@ self-assessed:
 2. **Build = kernel type-checking** — `lake` is not on host PATH and memory is
    tight, so each check runs in the pinned container:
    `podman run --rm -v /home/emchan/TensorLean:/workspace -w /workspace -e LAKE_JOBS=2 localhost/tensorlean-lean:4.34.1 bash -lc 'lake -d lean build'`.
-   Pass criterion: `Build completed successfully (N jobs)` (4029 jobs as of
-   the clause-group work), exit 0, no `^error:` lines. Lean's kernel re-checks
+   Pass criterion: `Build completed successfully (N jobs)` (4030 jobs as of
+   the integer-dot/quantization increment), exit 0, no `^error:` lines. Lean's kernel re-checks
    every declaration of every module; an unsolved goal, wrong tactic, or type
    mismatch is a hard error that must be fixed before committing.
 3. **No placeholders** — `grep -rn "sorry\|admit"` over the touched files must
@@ -337,9 +339,13 @@ about the skeleton's own definitions.
   aliasing, no layout, no alignment checks);
 - type declarations are executed as instructions (fine for straight-line
   modules, not for SPIR-V's module-global declarations);
-- no control flow (`OpBranch`, selection/loop), no vectors, no
-  `OpCooperativeMatrix*`, no entry points or builtins, no multiple
-  invocations/workgroups, no specialization constants.
+- no `OpCooperativeMatrix*`, no entry points or builtins, no
+  specialization constants. (Control flow — `OpBranch`/
+  `OpBranchConditional`/`OpLoopMerge`/`OpSelectionMerge` — and vectors
+  were added after the spike, and the workgroup-level model in
+  `Workgroup.lean` provides multiple invocations sharing workgroup
+  memory; subgroup partitions, entry points and the Vulkan memory model
+  remain unmodelled.)
 
 **Checked vs. assumed.**
 
@@ -700,7 +706,7 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   modeled on both the concrete and symbolic sides**.
 
   **Subgroup collectives** — `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/
-  `Broadcast` — are now modeled at the **workgroup level** (`groupStep` in
+  `Broadcast`/`All`/`Any`/`Reduce` — are now modeled at the **workgroup level** (`groupStep` in
   `Workgroup.lean`, intercepted by `wstep` before the single-invocation `step`, which
   rejects them via the `exec_groupOp_wrong` guard): the group is the whole workgroup
   (stated simplification — real subgroups are partitions of the workgroup, so the model
@@ -708,29 +714,67 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   boundary hardware would not), out-of-range shuffle-up/down sources fall back to the
   invoking invocation's own value (SPIR-V leaves that case undefined, so any refinement
   is sound), and a non-`Subgroup` scope, a bad source id/delta or a missing source value
-  reports `wrong`. Proved: `groupAdvance_mem`/`groupAdvance_invs_ne` (memory and frame),
-  the six computation equations (`groupStep_groupShuffle`/`groupBroadcast`/
-  `groupShuffleDown`(+`_own`)/`groupShuffleUp`(+`_own`)), four scope guards, bad-id and
-  missing-value guards, `wstep`-level wrappers and a two-invocation `wrun` example
+  reports `wrong`. `All`/`Any` read every invocation's integer at `value` through the
+  `groupIntVals` group read (a hole anywhere in the group reports `wrong`) and store the
+  32-bit `1`/`0`; `Reduce` sums the group's integers modulo `2 ^ 32` at the plain
+  `Reduce` operation (`gop = 0`) and rejects the scans. Proved:
+  `groupAdvance_mem`/`groupAdvance_invs_ne` (memory and frame),
+  the computation equations (`groupStep_groupShuffle`/`groupBroadcast`/
+  `groupShuffleDown`(+`_own`)/`groupShuffleUp`(+`_own`) and
+  `groupStep_groupAll`(+`_zero`)/`groupStep_groupAny`(+`_zero`)/`groupStep_groupReduce`),
+  seven scope guards (one per op), bad-id and missing-value guards (including the
+  `groupIntVals = none` hole guards), the `groupStep_groupReduce_scan` rejection, the
+  `wstep`-level wrappers (`wstep_groupAll` added) and a two-invocation `wrun` example
   (`exShuffle_result`: both invocations read `42` into register 10). Recorded limits:
-  the result type operand is not checked, votes/reduce/elect/ballot
-  (`GroupNonUniformAll/Any/Reduce/Elect/Ballot`) remain unmodeled, and — like the rest
+  the result type operand is not checked, elect/ballot
+  (`GroupNonUniformElect/Ballot`) remain unmodeled, the `Reduce` scans are rejected, and — like the rest
   of the workgroup phase — the collective layer is concrete-level: there is no symbolic
   `Match` layer for `wstep` yet.
 
+  **Integer dot product + quantization block theory** (the MMQ path) are now modeled on
+  the scalar-int vector shape: `OpUDot`/`OpSDot` with an explicit `packed` flag
+  (SPIR-V derives the packed/unpacked interpretation from `DotProductInput*`
+  capabilities, which the model does not track — recorded limitation). `exec` delegates
+  to `dotStep` (equal-length, nonempty integer components at the result width; the
+  wider-result unpacked form reports `wrong` — recorded), the symbolic mirror is
+  `SymVal.zipIDotS` (with `sg`/`packed` flags, mirroring `dotResult`'s checks —
+  `SymExpr.dotSum` for the unpacked reading, `SymExpr.dotSumPacked` +
+  `packedPair`/`packedByte`/`sgbyte` for the packed 4×8 reading), and soundness rests on the
+  correspondence chains
+  `zipIDotS_concrete` (via `intsW_map_concrete(_cons)`, `allIntsW_of_intsW`,
+  `dotProd_emod_some`, `dotSum_eval`, `map_eval_mod`, `intExprs_length`) and
+  `zipIDotS_packed_concrete` (via `packedBytes_eval`, `packedByte_eval_bounds`,
+  `sgbyte_eval`, `packedPair_eval`, `dotSumPacked_eval`; forces `w = 32`) with
+  `symUDot_sound`/`symSDot_sound` + the eight `step`/`stepSimp`/`stepPre`/`stepPaths`
+  wrappers (sharing `Match_setVal_int`), guards `exec_dot_no_type`/`exec_dot_len`, and
+  frame bridges. The
+  **quantization block theory** is `dotProd_scale_left`/`dotProd_scale_left_emod`:
+  factoring a block's scale out of a quantized dot product is exact in the integers
+  (hence mod any width) — the algebra that lets a quantized integer dot stand in for
+  the scale-times-dequantized dot on the MMQ path.
+
   **Extended instructions** — `OpExtInst` for the single-operand GLSL.std.450
-  instructions `Exp` (27) and `Tanh` (21) — are now modeled on the scalar float
+  instructions `Exp` (27) and `Tanh` (21), plus `Clamp` (43) modelled as its
+  own `Op.fclamp` constructor (three operands, following the `OpBarrier`
+  precedent) — are now modeled on the scalar float
   type: `ratExp` is the model's exponential (a fixed 64-term Taylor polynomial —
   a deterministic approximation, **not** the correctly-rounded IEEE value;
   agreement with hardware is not claimed, a recorded limitation), `glslCore`
   mirrors `floatCore`'s conventions (NaN operand → canonical qNaN,
   `exp(+∞)=+∞`/`exp(-∞)=0`/`tanh(±∞)=±1`, zero denominator → qNaN), `glslApp`
   mirrors `floatBin` (with `glslApp_emod` the residue lemma), and the `exec`
-  case checks the instruction number and operand width. The symbolic side is
-  `SymExpr.fext` with `symFExt` + `symFExt_sound` (the same `hsame`/`hz` bridge
-  shape as `symFAdd_sound`, since both sides call the same `glslApp`), the four
-  wrappers, `exec_extInst_unsupported`/`exec_extInst_no_type` guards and
-  frame bridges. Recorded limits: the extended-instruction-set operand is not
+  case checks the instruction number and operand width. `Clamp` is
+  `min(max(x, lo), hi)` in the extended-real order through
+  `glslClampCore`/`glslClamp` (NaN operand → canonical qNaN, infinities clamp
+  in the extended order; `glslClamp_emod` the residue lemma; guards
+  `exec_fclamp_no_type`/`exec_fclamp_bad_width`). The symbolic side is
+  `SymExpr.fext` with `symFExt` + `symFExt_sound` and `SymExpr.fclamp` with
+  `symFClamp` + `symFClamp_sound` (the same `hsame`/`hz` bridge
+  shape as `symFAdd_sound`, since both sides call the same
+  `glslApp`/`glslClamp`), the four wrappers each,
+  `exec_extInst_unsupported`/`exec_extInst_no_type` guards and
+  frame bridges (the `fclamp` frames too). Recorded limits: the
+  extended-instruction-set operand is not
   checked (GLSL.std.450 assumed), vector operands report `wrong`, and other
   GLSL.std.450 instructions (`Pow`, `Sqrt`, ...) are unmodeled.
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
