@@ -119,7 +119,7 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
       ["Annual energy cost (owned)", "$"+fmt(r.eOwn/1e6)+" M/yr"],
       ["Annual owned total", "$"+fmt(r.ownTotal/1e6)+" M/yr"],
       ["Annual rented equivalent", "$"+fmt(r.rOwn/1e6)+" M/yr"],
-      ["Break-even utilization", r.breakeven===null? "renting never cheaper on these inputs" : fmt(r.breakeven*100,1)+"%"],
+      ["Break-even utilization", r.breakeven===null? "none ≤100% — renting cheaper at every utilization" : fmt(r.breakeven*100,1)+"%"],
       ["Cost per 1M tokens (owned)", isFinite(r.costPerMTok)? "$"+fmt(r.costPerMTok,4) : "—"],
       ["Tokens/year at current util", fmt(r.tokensPerYear/1e12,2)+" T"],
       ["Owned vs rented at current util", r.ownTotal<=r.rOwn? "owning cheaper by $"+fmt((r.rOwn-r.ownTotal)/1e6,1)+" M/yr" : "renting cheaper by $"+fmt((r.ownTotal-r.rOwn)/1e6,1)+" M/yr"]
@@ -127,7 +127,7 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
     res.innerHTML=cells.map(function(c){return '<div style="background:var(--panel,#171e2e);border:1px solid var(--line,#2a3550);border-radius:8px;padding:8px 10px;"><div style="color:var(--muted,#9fb0cc);font-size:.78rem;">'+c[0]+'</div><div style="font-weight:700;">'+c[1]+'</div></div>';}).join("");
     var bt=$("tco-breakeven-text");
     bt.innerHTML = r.breakeven===null
-      ? 'Break-even: <span class="tag tag-estimate">estimate</span> — with these inputs the rented annual cost never exceeds the owned annual cost as utilization rises (energy+capital slope ≥ rental slope), so renting dominates at every utilization.'
+      ? 'Break-even: <span class="tag tag-estimate">estimate</span> — with these inputs owned annual cost exceeds rented annual cost at every utilization up to 100% (the capital line does not amortize against the rental-minus-energy gap within the horizon), so renting dominates at every utilization.'
       : 'Break-even utilization u* = <strong>'+fmt(r.breakeven*100,1)+'%</strong> <span class="tag tag-estimate">estimate</span> — below it owning is more expensive per year than the comparable rental; above it, owned energy economics win. Marker shown on the chart.';
     if(chartsExist()){
       try{
@@ -158,7 +158,7 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
   document.querySelectorAll('table').forEach(function(t){
     if(t.closest('.ra-twrap,.tablewrap,.scrollmax'))return;
     var d=document.createElement('div');
-    d.className='ra-twrap scrollmax';
+    d.className='tablewrap ra-twrap scrollmax';
     t.parentNode.insertBefore(d,t);
     d.appendChild(t);
   });
