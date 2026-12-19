@@ -2784,3 +2784,40 @@ expand `OpSwitch`) for the binary decoder.
 `fetch_and_build.sh`, `coverage.py`, `coverage-report.md`, five `.spv`
 artifacts, pinned shader sources. No TensorLean change this round (no
 build protocol triggered); `check-liquid.py` runs on merge as usual.
+
+## 2026-12-19 — flash attention study COMPLETE (capstone document)
+
+The queued note "look into verifying the Vulkan Flash Attention kernel in
+GGML against the SPIR-V semantics" (2026-12-15 request, investigated
+2026-12-17) is closed with a capstone document:
+**`tensorverify/notes/ggml-flash-attention-study.md`** (status COMPLETE).
+
+The document consolidates, with evidence:
+
+- **all seven original gaps → status table**: six closed with commit refs
+  (`4692a32` loops, `b8d1b58` access chains, `4b3acf2`+`45b540e`
+  ext-inst, `f4096e6`+`3dbbdff` subgroup ops, `17bec90`+`26245f9`
+  integer dot, `82892d4` symbolic fsub/fmul); gap 6's quantization-block
+  half explicitly open;
+- **the study's six-item path-to-verification: six for six landed**,
+  plus the bounded FA tile slice (`FASlice`, `1883e01`) and the three
+  post-audit gap closures (`26245f9`, `3dbbdff`, `45b540e`);
+- **producer question answered** (glslang, `822eb48`) with the five
+  real compiled FA modules and the coverage table (77%/18%/5% scalar;
+  `ShuffleXor` ×20 confirmed; scalar path needs only core Vulkan 1.2 +
+  `Float16`);
+- **the remaining proof backlog, precisely scoped with real-module
+  frequencies**: #7 float family (design settled from the module bytes:
+  fcvt-with-resolved-width, glslApp-shaped helpers, fcmp mirroring icmp,
+  fneg as sign-bit flip, vector FConvert in, vector fcmp recorded),
+  #8 subgroup tail, #9 GLSL ext-inst tail, decoder mappings
+  (BitwiseAnd→ibin, structural normalization), gap 6 block math, Phase 3,
+  and the deferred RADV/ACO decision;
+- **updated verdict**: the original "cannot be verified as-is" is resolved
+  for the study's purpose — every scalar-path blocker is closed or
+  precisely characterized; what remains is the enumerated backlog, not an
+  open study question.
+
+**Evidence:** the document itself (§4-§8 with commit refs), the
+`producer/` artifacts, and the PROGRESS entries it indexes. No TensorLean
+change in this entry (doc-only).
