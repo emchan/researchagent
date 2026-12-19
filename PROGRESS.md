@@ -3426,3 +3426,12 @@ and workload-hardware co-evolution lenses applied):
 - Host addendum (cont.): Topic 18 queued — NPUs in heterogeneous SoCs (Apple ANE, AMD XDNA, Qualcomm Hexagon,
   Intel NPU/AI Boost/Gaudi: TOPS, precision, memory coupling, software stack, fit in topic-13 picture; vendor
   architecture docs + independent analysis cited). Same quality bar as topics 1-17.
+
+## 2026-12-19 — host verification pass ("check all pages")
+
+- researchagent-check-html on all 274 tracked HTML: 0 FAIL, 319 WARN (all one accepted class: dense-table cells wrapping >2 lines inside horizontal scroll wrappers; checker allows scrollable wrappers for dense tables).
+- Playwright probe (375+1600, all 10 mains): Light/Dark/Auto controls present on every page; Dark click flips body bg to rgb(15,20,32), stores ra-theme, persists across reload; no page JS errors.
+- Menus: every subproject page has a visible nav at both widths; 6 pages expose a "☰ Outline" toggle at 375px; root index has no nav by design (catalog page). Layout toggle intentionally absent (a6cb8d7 sidebar-only).
+- Palette parity vs root confirmed: light {bg #f6f8fc, ink #17203a, line #d6deef, accent #0b63d6} and dark {bg #0f1420, panel #171e2e, ink #e8ecf5, accent #5aa9ff} identical across llm/aihw/isagent/hwaccel/mains (ec12e5c unification holds). aihw pre/code token highlighting present. No stale isa-sage links after rename.
+- Uncommitted: 7 isagent files (chapter-6 label rename "QEMU"→"other") from an interrupted wave; left uncommitted.
+- Status: COMPLETE (verification only; no commits/pushes).
