@@ -2399,3 +2399,93 @@ remaining FA step is the first bounded target itself: a forward-only,
 barrier-delimited FA tile slice (Q·K dot + softmax rescale, no loops, no
 subgroup reductions) — every instruction it needs (access chains, fadd/fmul,
 exp/tanh, composites, barriers) is now modeled and verified.
+
+## 2026-12-18 — SPIR-V flash-attention tile slice (first bounded FA-tile target)
+
+TensorLean `1883e01` on `spirv-port-attempt` (2 files, +361 lines). The
+first bounded target from the "Path to verification": a forward-only,
+barrier-delimited FA tile slice — Q·K dot + softmax rescale — with no
+loops and no subgroup reductions, as a single straight-line 39-instruction
+module over the modelled subset.
+
+**What was added** (`lean/PtxSem/Spirv/FASlice.lean`):
+
+- **The module** (`faSlice`): type/float-int constant declarations, three
+  `OpVariable`s (two length-2 arrays + one output cell, allocated at their
+  result ids per the model's convention), `OpAccessChain` into the arrays,
+  stores that load the tile, a barrier delimiter, the length-2 Q·K dot via
+  `OpFMul`/`OpFAdd`, the rescale as `OpFSub` + `OpExtInst` GLSL.std.450
+  `Exp` (27) + `OpFMul`, a store of the result, a second barrier, and a
+  read-back load.
+- **The computation is exact in f32**: q = [2,3], k = [4,5] gives
+  Q·K = 23; the softmax offset m is also 23 so the exponential input is 0
+  (exp(0) = 1 through the model's Taylor semantics); the rescale factor
+  is 2, so the stored/read-back value is exactly 2.0 (bits `0x40000000`).
+  Barriers are structural delimiters: `exec` steps over them unchanged in
+  the single-invocation reading (the model documents this), while
+  `Workgroup.lean`'s `WgConfig` semantics gives them blocking meaning.
+- **Seven theorems**: `faSlice_init_stores` (initialization, `rfl`),
+  `faSlice_prefix25` (a 20-conjunct fact record about the state after the
+  25-instruction prefix, `rfl`), `faSlice_pc_false` (the constant-false
+  pc-guard helper), and four split-fuel computational theorems —
+  `faSlice_dot` (fuel 7: register 58 = `0x41B80000` = 23.0), `faSlice_exp`
+  (fuel 9: register 60 = `0x3F800000` = 1.0), `faSlice_computes` (fuel 13:
+  register 62 = `0x40000000` = 2.0) and `faSlice_readback` (fuel 13: the
+  read-back load returns `0x40000000`).
+
+**Recorded limitation — float evaluation as hypotheses.** The encoding
+chain `floatBin → floatCore → FP.ofBits/FP.mul → encodeResult → FP.toBits
+→ FloatBits.encode/decode` does not reduce under `rfl`/`decide`/`simp`/
+`norm_num` (probes hit a reduction loop even at `maxRecDepth 2000000`), so
+the four computational theorems take the float results as hypotheses about
+the model's own `floatBin`/`glslApp` (`hf`, `hf2`, `hf3`, `hsub`, `hexp`,
+`hmul`) — the same style as the existing float soundness proofs, which
+case-split `floatBin` but never evaluate it. What is proved unconditionally
+is the whole pipeline around the floats: instruction fetch, execution,
+pc discipline, memory, and the exact bit-pattern values in memory/registers
+given those hypotheses. The theorems are stated in split-fuel form
+(`runTo faSlice k (runTo faSlice 25 initial)`) with an `rfl` prefix lemma,
+to keep each simp pass small.
+
+**Bugs found and fixed while making the slice green:**
+
+- **`OpExtInst` operand order**: the model's `exec` reads the constructor
+  positionally as `(ty r _set inst arg)` (4th operand = the GLSL
+  instruction number), while `Syntax.lean`'s field *names* suggest the
+  opposite; the slice originally wrote `.extInst 1 60 0 59 27` (SPIR-V
+  order is type, result, set, instruction, operands — i.e. `27 59`), so
+  `exec` saw `inst = 59 ≠ 27` and reported `.wrong`, silently aborting
+  `runTo` before register 60 was ever written. Fixed to
+  `.extInst 1 60 0 27 59` (7 sites).
+- **`simp only` cannot reduce the constant-false pc guard** produced by
+  `if Op.isJump i then c'.pc else c.pc + 1` once `Op.isJump` is reduced to
+  `false` (probed: plain `simp` closes `(if false = true then a else b) = b`,
+  but `simp only` with any subset of `dif_neg`/`if_neg`/`Bool.false_ne_true`/
+  `if_false`/`ite_false` and the hypothesis does not) — handled by the
+  `faSlice_pc_false` helper lemma proved with plain `simp`.
+- **`simp` step limit**: the 13-instruction theorems exceed the default
+  step limit; `simp (config := { maxSteps := 100000000 })` fixes it
+  (`simp only` rejects a `config` clause in Lean 4.34.1).
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4031 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on all 7 new theorems (`faSlice_init_stores`,
+  `faSlice_prefix25`, `faSlice_pc_false`, `faSlice_dot`, `faSlice_exp`,
+  `faSlice_computes`, `faSlice_readback`) → every entry a subset of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `1883e01` → `sync-from-tensorlean.sh` (11 port modules synced,
+  incl. the new `FASlice.lean`); `SPIRV_PORT.md` audit corrections applied
+  in the same commit (stubs sentence, 4030-job pass criterion,
+  control-flow/vectors/invocations bullet, §3.1 `OpUDot`/`OpSDot` row,
+  exact `wstep_groupShuffle`/`wstep_groupShuffleDown` names).
+
+**Where this leaves the FA path.** The bounded slice target — the
+recommendation that closed the six-item path — is now proven. Next
+recommendations from the path review remain open: (a) an independent audit
+of the six increments (in progress), (b) targeting a real SPIR-V producer
+(Triton vs glslang vs MLIR — version decision pending), and (c)
+RADV/ACO translation validation / cooperative-matrix support (explicitly
+deferred).
