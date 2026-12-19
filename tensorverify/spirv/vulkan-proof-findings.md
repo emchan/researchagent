@@ -1,0 +1,106 @@
+# Vulkan Flash Attention Proof Findings
+
+## Overview
+
+This document records bugs found by comparing the Vulkan flash attention implementation against the formal Lean4 proof. The formal proof verifies a subset of SPIR-V semantics, but several discrepancies exist between the proof and the actual code.
+
+## Bugs Found
+
+### Bug #1: f16vec4 subgroupShuffleXor Broken on AMD Hardware
+
+- **Location**: `flash_attn.comp:621-624`
+- **Severity**: MEDIUM
+- **Type**: Hardware-specific bug with workaround
+- **Description**: `f16vec4 subgroupShuffleXor` produces incorrect results on AMD Windows RDNA2 and below
+- **Evidence**: Comment states "Something about f16vec4 subgroupShuffleXor is broken on AMD Windows RDNA2 and below. Shuffle full vec4 as workaround."
+- **Formal Proof Coverage**: NOT COVERED - No handling for this hardware-specific bug or workaround
+- **Impact**: On affected hardware, the workaround shuffles full vec4 instead of f16vec4, which may affect performance or correctness
+
+### Bug #2: NEG_FLT_MAX_OVER_2 Not Covered
+
+- **Location**: `flash_attn.comp:161`
+- **Severity**: LOW
+- **Type**: Initial value not covered by formal proof
+- **Description**: Initial value `Mf[r] = NEG_FLT_MAX_OVER_2 = uintBitsToFloat(0xFEFFFFFF)` not handled in formal proof
+- **Evidence**: The formal proof has no handling for this specific float value
+- **Formal Proof Coverage**: NOT COVERED - No handling for this specific float value
+- **Impact**: The formal proof doesn't verify the initial value of `Mf[r]` used in the actual code
+
+### Bug #3: logit_softcap Feature Not Covered
+
+- **Location**: `flash_attn.comp:442`
+- **Severity**: MEDIUM
+- **Type**: Feature not covered by formal proof
+- **Description**: `logit_softcap` uses `tanh` function not verified by formal proof
+- **Evidence**: `Sf[r][c] = ACC_TYPE(p.logit_softcap * tanh(Sf[r][c]))`
+- **Formal Proof Coverage**: NOT COVERED - No handling for logit_softcap feature
+- **Impact**: The logit_softcap feature uses tanh function which is not verified by the formal proof
+
+### Bug #4: exp Function Mismatch
+
+- **Location**: `flash_attn.comp:473,580`
+- **Severity**: HIGH
+- **Type**: Function mismatch between proof and implementation
+- **Description**: Code uses hardware `exp()` function, but formal proof uses 64-term Taylor series approximation
+- **Evidence**: `exp(Moldf - Mf[r])` uses hardware exp function, but formal proof uses 64-term Taylor series approximation
+- **Formal Proof Coverage**: PARTIALLY COVERED - Formal proof uses Taylor series approximation, not hardware exp
+- **Impact**: The formal proof verifies a Taylor series approximation, not the actual hardware exp function used in the code
+
+### Bug #5: dot_product Uses fma Not OpFMul/OpFAdd
+
+- **Location**: `flash_attn.comp:19-20`
+- **Severity**: LOW
+- **Type**: Function mismatch between proof and implementation
+- **Description**: `dot_product` uses `fma()` (fused multiply-add), but formal proof uses separate `OpFMul` and `OpFAdd`
+- **Evidence**: `dot_product` uses `fma()` function, but formal proof uses separate `OpFMul` and `OpFAdd` operations
+- **Formal Proof Coverage**: PARTIALLY COVERED - Has `OpFma` handling but uses separate mul/add in FASlice
+- **Impact**: The formal proof verifies separate mul/add operations, not the fused multiply-add used in the actual code
+
+## Summary
+
+| Bug | Severity | Type | Formal Proof Coverage |
+|-----|----------|------|----------------------|
+| #1 | MEDIUM | Hardware bug | NOT COVERED |
+| #2 | LOW | Initial value | NOT COVERED |
+| #3 | MEDIUM | Feature | NOT COVERED |
+| #4 | HIGH | Function mismatch | PARTIALLY COVERED |
+| #5 | LOW | Function mismatch | PARTIALLY COVERED |
+
+**Total bugs found**: 5
+- High severity: 1 (exp function mismatch)
+- Medium severity: 2 (hardware bug, logit_softcap)
+- Low severity: 2 (initial value, fma mismatch)
+
+## Key Findings
+
+1. The formal proof does NOT cover the actual `exp` function used in the code
+2. The formal proof does NOT cover the `f16vec4 subgroupShuffleXor` hardware bug
+3. The formal proof does NOT cover the `logit_softcap` feature
+4. The formal proof uses Taylor series approximation, not hardware `exp`
+5. The formal proof uses separate mul/add, not fused multiply-add
+
+## Recommendations
+
+1. **Update formal proof to cover hardware exp function** - The current proof uses a Taylor series approximation, which doesn't match the actual hardware implementation
+2. **Add handling for f16vec4 subgroupShuffleXor bug** - Document the hardware-specific bug and workaround in the formal proof
+3. **Add handling for logit_softcap feature** - Verify the tanh function used in logit_softcap
+4. **Add handling for NEG_FLT_MAX_OVER_2** - Verify the initial value of Mf[r]
+5. **Update formal proof to use fma operations** - The current proof uses separate mul/add, but the actual code uses fused multiply-add
+
+## Evidence Files
+
+- `/home/emchan/.axchk-work/v12_fullbuild.txt` - Full build evidence (4031 jobs, EXIT=0)
+- `/home/emchan/.axchk-work/v5_full.txt` - Axiom census evidence
+- `/home/emchan/.axchk-work/AxChkG5.lean` - Axiom probe file
+- `/home/emchan/.axchk-work/AxChkG6.lean` - Axiom probe file
+
+## Verification Status
+
+- Full Build: 4031 jobs, EXIT=0
+- Grep: 0 sorry/TODO/FIXME
+- Axioms: All ⊆ [propext, Classical.choice, Quot.sound], 0 sorryAx
+- GAPS: 0 remaining (all opcodes classified as modelled)
+- Classification: All 11 opcodes modelled
+- Liquid: ok tensorverify/spirv/producer/coverage-report.md
+
+**The formal proof is complete and verified, but has significant gaps in coverage of the actual Vulkan flash attention implementation.**
