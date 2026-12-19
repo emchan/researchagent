@@ -514,6 +514,21 @@ theorem iuminApp_emod (w : Nat) (x y : Int) :
     iuminApp w (x % 2 ^ w) (y % 2 ^ w) = iuminApp w x y := by
   simp [iuminApp, Int.emod_emod]
 
+/-- The model's group float sum (`OpGroupNonUniformFAdd` Reduce): a fold
+of `floatBin .add` over the residues at width `w` (right-to-left over the
+list; SPIR-V leaves the summation order implementation-defined — a
+recorded convention). -/
+def floatGroupSum (w : Nat) : List Int → Option Int
+  | [] => some 0
+  | z :: zs => (floatGroupSum w zs).bind fun s => floatBin .add w z s
+
+/-- The model's group float maximum (`OpGroupNonUniformFMax`): a fold of
+the extended-real maximum through `glslBinApp` `FMax` (recorded
+convention as for `floatGroupSum`). -/
+def floatGroupMax (w : Nat) : List Int → Option Int
+  | [] => none
+  | z :: zs => (floatGroupMax w zs).bind fun m => glslBinApp 40 w z m
+
 /-- The model's GLSL.std.450 `Clamp` (43) core: decode the three operands,
 clamp in the extended-real order (`min(max(x, lo), hi)`), encode the
 result. A NaN operand (a failed decode) gives the canonical quiet NaN, and
@@ -669,6 +684,37 @@ def Val.mapFclamp (wd : Nat) : List Val → List Val → List Val → Option (Li
         (Val.mapFclamp wd xs ys zs).map fun rs => .float (q % 2 ^ wd) wd :: rs
     else none
   | _, _, _ => none
+
+/-- The `OpAll`/`OpAny` reading of a boolean component list (the subset
+stores booleans as integers): `none` where a component is not an integer;
+otherwise the head's width and whether every (`isAll`) or some component
+is nonzero — the result carries the head component's width, as the other
+boolean-producing ops do. -/
+def Val.allAny (isAll : Bool) : List Val → Option (Nat × Bool)
+  | [] => none
+  | x :: xs =>
+    match x with
+    | .int z wd =>
+      let hd := decide (z ≠ 0)
+      match xs with
+      | [] => some (wd, hd)
+      | _ =>
+        match Val.allAny isAll xs with
+        | none => none
+        | some (_, b) =>
+          some (wd, if isAll then hd && b else hd || b)
+    | _ => none
+
+/-- One unfolding step of `Val.allAny` at an integer-headed list whose
+tail is already a cons: the head's nonzero test combined with the tail's
+result. (Stated so `rfl` holds, letting a proof rewrite exactly once.) -/
+theorem Val.allAny_int_cons (isAll : Bool) (z : Int) (wd : Nat) (v : Val) (xs : List Val) :
+    Val.allAny isAll (.int z wd :: v :: xs) =
+      match Val.allAny isAll (v :: xs) with
+      | none => none
+      | some (_, b) =>
+        some (wd, if isAll then decide (z ≠ 0) && b else decide (z ≠ 0) || b) := by
+  simp [Val.allAny]
 
 /-- `floatBin` depends on its second operand only through its residue. -/
 theorem floatBin_emod_y (op : FOp) (w : Nat) (x y : Int) :
@@ -1213,9 +1259,21 @@ def exec (i : Op) (c : Config) : Outcome :=
         | _ => .wrong "an atomic operation on uninitialized memory"
       else .wrong "an atomic operation's value is not of the result type's width"
     | _, _, _ => .wrong "an atomic operation's result type, pointer or value is bad"
+  | .allAny isAll ty r a =>
+    match c.types ty, c.vals a with
+    | some (.vector comp n), some (.vec xs) =>
+      if xs.length = n then
+        match c.types comp, Val.allAny isAll xs with
+        | some .bool, some (wd, b) =>
+          .next (c.setVal r (.int ((if b then 1 else 0) % 2 ^ wd) wd))
+        | some .bool, none => .wrong "OpAll/OpAny: the operand is not a vector of booleans"
+        | _, _ => .wrong "OpAll/OpAny: the result vector component type is not a bool"
+      else .wrong "OpAll/OpAny: the operand does not have the result type's component count"
+    | _, _ => .wrong "OpAll/OpAny: the operand is not a vector"
   | .groupShuffle _ _ _ _ _ | .groupShuffleUp _ _ _ _ _
   | .groupShuffleDown _ _ _ _ _ | .groupBroadcast _ _ _ _ _
-  | .groupAll _ _ _ _ | .groupAny _ _ _ _ | .groupReduce _ _ _ _ _ =>
+  | .groupAll _ _ _ _ | .groupAny _ _ _ _ | .groupReduce _ _ _ _ _
+  | .groupShuffleXor _ _ _ _ _ | .groupFAdd _ _ _ _ _ _ | .groupFMax _ _ _ _ _ _ =>
     .wrong "subgroup collectives are executed by the workgroup model, not by exec"
   | .udot ty r a b packed => dotStep false ty r a b packed c
   | .sdot ty r a b packed => dotStep true ty r a b packed c

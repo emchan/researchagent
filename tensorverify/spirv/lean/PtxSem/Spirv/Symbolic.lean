@@ -1397,6 +1397,26 @@ def SymVal.mapFextS (inst : Nat) : List SymVal → Option (List SymVal)
     (SymVal.mapFextS inst vs).map fun zs => .float w (SymExpr.fext w inst e) :: zs
   | _ => none
 
+/-- The symbolic `OpAll`/`OpAny` reading of a boolean component list:
+the nonzero test of each component (`icmp ne0` at its own width) folded
+with an `ite` chain — `ite hd tail (const 0)` for `All` (conjunction),
+`ite hd (const 1) tail` for `Any` (disjunction) — mirroring the concrete
+`&&`/`||` fold of `Val.allAny`. Returns the head component's width and
+the fold; `none` where a component is not an integer. -/
+def SymVal.allAnyS (isAll : Bool) : List SymVal → Option (Nat × SymExpr)
+  | [] => none
+  | .int w e :: xs =>
+    let hd := SymExpr.icmp w .ne e (.const 0)
+    match xs with
+    | [] => some (w, hd)
+    | _ =>
+      match SymVal.allAnyS isAll xs with
+      | none => none
+      | some (_, e') =>
+        some (w, if isAll then SymExpr.ite hd e' (.const 0)
+                 else SymExpr.ite hd (.const 1) e')
+  | _ => none
+
 /-- The componentwise symbolic three-operand clamp (the vector reading of
 `Op.fclamp`). -/
 def SymVal.mapFclampS : List SymVal → List SymVal → List SymVal → Option (List SymVal)
@@ -3397,6 +3417,24 @@ theorem SymRegs.symLogicalNot_eq_vec {s : SymRegs} {r a : Id} {xs vs : List SymV
     s.symLogicalNot r a = upd s r (some (.vec vs)) := by
   simp [SymRegs.symLogicalNot, SymVal.simplify, ha, hz]
 
+/-- Symbolic `OpAll`/`OpAny`: the boolean vector's components folded to
+their conjunction/disjunction (the subset stores booleans as 0/1
+integers; the result carries the head component's width). -/
+def SymRegs.symAllAny (s : SymRegs) (isAll : Bool) (r a : Id) : SymRegs :=
+  match (s a).map SymVal.simplify with
+  | some (.vec xs) =>
+    match SymVal.allAnyS isAll xs with
+    | some (wd, e) => upd s r (some (.int wd e))
+    | none => s
+  | _ => s
+
+theorem SymRegs.symAllAny_eq {s : SymRegs} {isAll : Bool} {r a : Id}
+    {xs : List SymVal} {wd : Nat} {e : SymExpr}
+    (ha : s a = some (.vec xs))
+    (hz : SymVal.allAnyS isAll xs = some (wd, e)) :
+    s.symAllAny isAll r a = upd s r (some (.int wd e)) := by
+  simp [SymRegs.symAllAny, SymVal.simplify, ha, hz]
+
 /-- **Step soundness for `OpLogicalAnd`.** The exec formula is the
 symbolic `band` evaluation on the width-reduced operands, so the Match
 closes by `rfl` after unfolding. -/
@@ -3562,6 +3600,101 @@ theorem symLogicalNot_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' :
     · rw [upd_ne _ _ _ hjr] at hj
       rw [Config.setVal_vals_ne hjr]
       exact hM.1.2.2.2 j xs hj
+
+/-- The symbolic `OpAll`/`OpAny` fold reads the concrete components'
+nonzero-ness exactly: each component's `icmp ne0` test evaluates to the
+same 0/1 as `Val.allAny`'s `decide (z ≠ 0)`, and the `ite` chain folds
+them as the concrete `&&`/`||` do. -/
+theorem SymVal.allAnyS_concrete {σ : Nat → Int} {isAll : Bool}
+    (xs : List SymVal) :
+    ∀ (wd : Nat) (b : Bool),
+      Val.allAny isAll (xs.map (SymVal.concrete σ)) = some (wd, b) →
+      ∃ e, SymVal.allAnyS isAll xs = some (wd, e) ∧ e.eval σ = if b then 1 else 0 := by
+  induction xs with
+  | nil =>
+    intro wd b h
+    simp [Val.allAny] at h
+  | cons x xs ih =>
+    intro wd b h
+    cases hx : x with
+    | int w e =>
+      subst hx
+      revert h
+      revert ih
+      cases xs with
+      | nil =>
+        intro ih h
+        simp only [SymVal.concrete, Val.allAny, List.map_cons, List.map_nil,
+          Option.some.injEq, Prod.mk.injEq] at h
+        obtain ⟨hwd, hb⟩ := h
+        rw [← hwd]
+        subst hb
+        simp only [SymVal.allAnyS]
+        refine ⟨SymExpr.icmp w .ne e (.const 0), rfl, ?_⟩
+        simp [SymExpr.eval, intCmp]
+      | cons y ys =>
+        intro ih h
+        simp only [SymVal.concrete, List.map_cons] at h
+        simp only [Val.allAny_int_cons] at h
+        cases hp : Val.allAny isAll (SymVal.concrete σ y :: ys.map (SymVal.concrete σ)) with
+        | none => simp [hp] at h
+        | some p =>
+          obtain ⟨wd', b'⟩ := p
+          simp only [hp, Option.some.injEq, Prod.mk.injEq] at h
+          obtain ⟨hwd, hb⟩ := h
+          rw [← hwd]
+          subst hb
+          obtain ⟨e', he's, hev⟩ := ih wd' b' hp
+          simp only [SymVal.allAnyS, he's]
+          by_cases hia : isAll = true <;> simp [hia]
+          · try refine ⟨SymExpr.ite (SymExpr.icmp w .ne e (.const 0)) e' (.const 0), rfl, ?_⟩
+            simp [SymExpr.eval, intCmp, hev]
+            rcases Classical.em (2 ^ w ∣ SymExpr.eval σ e) with hD | hD <;> simp [hD]
+          · try refine ⟨SymExpr.ite (SymExpr.icmp w .ne e (.const 0)) (.const 1) e', rfl, ?_⟩
+            simp [SymExpr.eval, intCmp, hev]
+            rcases Classical.em (2 ^ w ∣ SymExpr.eval σ e) with hD | hD <;> simp [hD]
+    | float w e =>
+      subst hx
+      simp [SymVal.concrete, Val.allAny] at h
+    | ptr sc a =>
+      subst hx
+      simp [SymVal.concrete, Val.allAny] at h
+    | vec ys =>
+      subst hx
+      simp [SymVal.concrete, Val.allAny] at h
+
+/-- **Step soundness for `OpAll`/`OpAny`.** The exec formula folds the
+components' nonzero-ness (`Val.allAny`); the symbolic side records the
+same fold as an `ite` chain over each component's `icmp ne0` test, so
+the bridge is the `allAnyS_concrete` equality. -/
+theorem symAllAny_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {isAll : Bool} {n : Nat} {xs : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : s a = some (.vec xs))
+    (hexec : exec (.allAny isAll ty r a) c = .next c') :
+    Match σ (s.symAllAny isAll r a) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) :=
+    hM.1.2.2.2 a xs ha
+  simp only [exec, hty, hca, htc] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    cases hp : Val.allAny isAll (xs.map (SymVal.concrete σ)) with
+    | none => intro hexec; simp at hexec
+    | some q =>
+      obtain ⟨wd, b⟩ := q
+      intro hexec
+      simp at hexec
+      cases hexec
+      obtain ⟨e, he's, hev⟩ := SymVal.allAnyS_concrete xs wd b hp
+      rw [SymRegs.symAllAny_eq ha he's]
+      refine ⟨MatchRegs.upd hM.1 ?_, hM.2⟩
+      simp only [SymVal.concrete]
+      rw [← hev]
+  · next hlen =>
+    simp at hexec
 
 /-- Symbolic `OpCompositeConstruct`: the composite of the operands'
 symbolic values (composites are not further simplified in this
@@ -4310,6 +4443,7 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .logicalAnd _ r a b => s.symIBin IOp.and r a b
   | .logicalOr _ r a b => s.symIBin IOp.or r a b
   | .logicalNot _ r a => s.symLogicalNot r a
+  | .allAny isAll _ r a => s.symAllAny isAll r a
   | .compositeConstruct _ r xs => s.symCompositeConstruct r xs
   | .compositeExtract _ r x idx => s.symCompositeExtract r x idx
   | .compositeInsert _ r obj src idx => s.symCompositeInsert r obj src idx
@@ -8442,6 +8576,52 @@ theorem stepPaths_fext2_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c 
       Holds σ st'.path → MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_fext2_sound hM hty ha hb hwa hwb hinst hexec)
+
+/-- Step soundness for `.allAny isAll ty r a` through `SymState`. -/
+theorem step_allAny_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {isAll : Bool} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.allAny isAll ty r a) c = .next c') :
+    MatchWith σ (st.step sm (.allAny isAll ty r a)).1 (st.step sm (.allAny isAll ty r a)).2 c' :=
+  ⟨symAllAny_sound hM.1 hty htc ha hexec, hM.2⟩
+
+/-- The simplified `.allAny isAll ty r a` step is sound. -/
+theorem stepSimp_allAny_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {isAll : Bool} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.allAny isAll ty r a) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.allAny isAll ty r a)).1 (st.stepSimp sm (.allAny isAll ty r a)).2 c' :=
+  simplify_matchWith_sound (step_allAny_sound hM hty htc ha hexec)
+
+/-- The pre-simplified `.allAny isAll ty r a` step is sound. -/
+theorem stepPre_allAny_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {isAll : Bool} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.simplify.regs a = some (.vec xs))
+    (hexec : exec (.allAny isAll ty r a) c = .next c') :
+    MatchWith σ (st.stepPre sm (.allAny isAll ty r a)).1 (st.stepPre sm (.allAny isAll ty r a)).2 c' :=
+  step_allAny_sound (simplify_matchWith_sound hM) hty htc ha hexec
+
+/-- Path-sensitive `.allAny isAll ty r a` step soundness. -/
+theorem stepPaths_allAny_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {isAll : Bool} {n : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some .bool)
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.allAny isAll ty r a) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.allAny isAll ty r a) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_allAny_sound hM hty htc ha hexec)
 
 /-- Step soundness for `.ffma ty r x y z` through `SymState`. -/
 theorem step_ffma_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}

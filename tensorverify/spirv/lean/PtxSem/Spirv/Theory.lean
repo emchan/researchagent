@@ -181,6 +181,49 @@ theorem exec_icmp_vector_count {c : Config} {cmp : ICmp} {ty r a b comp : Id}
       .wrong "an integer comparison's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- An `OpAll`/`OpAny` whose operand does not have the result vector's
+component count reports `wrong`. -/
+theorem exec_allAny_vector_count {c : Config} {isAll : Bool} {ty r a comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (ha : c.vals a = some (.vec xs))
+    (hlen : xs.length ≠ n) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the operand does not have the result type's component count" := by
+  simp [exec, hty, ha, hlen]
+
+/-- An `OpAll`/`OpAny` whose result type is not a vector reports `wrong`. -/
+theorem exec_allAny_no_type {c : Config} {isAll : Bool} {ty r a : Id}
+    (h : c.types ty = none) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the operand is not a vector" := by
+  simp [exec, h]
+
+/-- An `OpAll`/`OpAny` whose vector's component type is not a bool reports
+`wrong`. -/
+theorem exec_allAny_no_bool_type {c : Config} {isAll : Bool} {ty r a comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (ha : c.vals a = some (.vec xs))
+    (hlen : xs.length = n)
+    (htc : c.types comp = none) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the result vector component type is not a bool" := by
+  simp [exec, hty, ha, hlen, htc]
+
+/-- An `OpAll`/`OpAny` whose operand has a non-integer component reports
+`wrong`. -/
+theorem exec_allAny_no_bools {c : Config} {isAll : Bool} {ty r a comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (ha : c.vals a = some (.vec xs))
+    (hlen : xs.length = n)
+    (htc : c.types comp = some .bool)
+    (hval : Val.allAny isAll xs = none) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the operand is not a vector of booleans" := by
+  simp [exec, hty, ha, hlen, htc, hval]
+
 /-- A multi-index access chain reports `wrong` (the subset models
 single-index chains; nested and struct descent are not modelled). -/
 theorem exec_accessChain_multi_index {c : Config} {ty r base i j : Id}
