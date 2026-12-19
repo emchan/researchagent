@@ -1476,7 +1476,7 @@ ol.steps li{margin:7px 0}
 .doc .tblwrap>table{min-width:1400px}
 .hint{color:var(--mut);font-size:12px}
 ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
-#swot{table-layout:fixed}#swot th:nth-child(1){width:150px}
+#swot{table-layout:fixed;min-width:1000px}#swot th:nth-child(1){width:150px}
 footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
 </style></head><body>
 <p class="backlink"><a href="../index.html">← Repository index</a></p>

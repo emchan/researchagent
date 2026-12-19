@@ -147,12 +147,25 @@ async def audit_page(browser, path, widths, root_palette):
 
     # 5. table-wrap census (WARN)
     wraps = await pg.evaluate("""() => {
+        // Own-text line census (per text node, distinct y bands) -- not row
+        // height, which inflates every short cell sharing a tall row.
+        const ownLines = el => {
+            let mx = 0;
+            const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = w.nextNode())) {
+                if (!n.nodeValue || !n.nodeValue.trim()) continue;
+                const rg = document.createRange();
+                rg.selectNodeContents(n);
+                const ys = new Set();
+                for (const rc of rg.getClientRects())
+                    if (rc.height || rc.width) ys.add(Math.round(rc.top));
+                mx = Math.max(mx, ys.size);
+            }
+            return mx;
+        };
         let n = 0;
-        document.querySelectorAll('td, th').forEach(c => {
-            const r = c.getBoundingClientRect();
-            const lh = parseFloat(getComputedStyle(c).lineHeight) || 20;
-            if (r.height > lh * 2.5) n++;
-        });
+        document.querySelectorAll('td, th').forEach(c => { if (ownLines(c) > 2) n++; });
         return n;
     }""")
     if wraps:
