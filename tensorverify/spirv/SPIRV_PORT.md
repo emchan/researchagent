@@ -114,7 +114,8 @@ symbolic step ↔ PTX term register file):
 | `OpLabel`/`OpBranch`/`OpBranchConditional`/`OpLoopMerge`/`OpSelectionMerge` | program counter | pc-level: `step_branch_pc`, `step_branchConditional_pc`, plus `step_label/branch/branchConditional/loopMerge/selectionMerge_matchTerms*`; `Match` does not relate the pc (documented) |
 | `OpComposite*` and vector arithmetic | no PTX term counterpart (`SymVal.toTerm` is `none` for non-scalars) | SPIR-V-internal soundness only (`symComposite*_sound`, `sym*_vector_sound`); term correspondence not claimed (honest gap) |
 | `OpAccessChain` (single-index) | address arithmetic (pointers carry no PTX term) | **frame-only** (`step_accessChain_matchTerms(Map)_frame`, `stepPaths_..._frame`), plus `symAccessChain_sound`, guards `exec_accessChain_multi_index`/`exec_accessChain_no_type` |
-| `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view) | concrete-level only: `groupStep_groupShuffle*` + `wstep_groupShuffle*` — no symbolic `Match` layer for `wstep` (honest gap) |
+| `OpGroupNonUniformShuffle`/`ShuffleUp`/`ShuffleDown`/`Broadcast` (workgroup model) | `shfl.sync` (the PTX `WarpStep` lane view) | concrete-level only: `groupStep_groupShuffle*` + the two `wstep` wrappers (`wstep_groupShuffle`, `wstep_groupShuffleDown`) — no symbolic `Match` layer for `wstep` (honest gap) |
+| `OpUDot`/`OpSDot` (scalar-int vector shape, explicit `packed` flag) | PTX integer dot-product path (MMQ) | correspondence chain: `symUDot_sound`/`symSDot_sound` + `step_udot/sdot_sound`, `stepSimp_…`, `stepPre_…`, `stepPaths_…` (eight wrappers), guard `zipIDotS_concrete`, frame bridges; **packed** byte-splitting executed concretely but not mirrored symbolically (honest gap) |
 | `OpType*`/`OpVariable` declarations | — | `Match` does not relate types, so no correspondence obligation (documented) |
 
 **Level 3 — programs.** Each symbolic step matches a concrete step
@@ -169,7 +170,8 @@ A SPIR-V instruction/type AST for a scalar compute subset, a `Config` with id �
 type/value tables and storage-class memory, `exec`/`step`/`run` in the style of
 `ThreadStep`, and first theorems (determinism, modular-add correctness,
 store/load, a concrete computed program). *Delivered here: see the progress
-section; barriers and float arithmetic are stubs.*
+section (barriers and float arithmetic were stubs at the spike and are now
+modelled — see §7).*
 
 **Phase 1 (first milestone after the spike): workgroup-level semantics.**
 Extend the configuration to `n` invocations sharing `Workgroup` memory and add
@@ -269,8 +271,8 @@ self-assessed:
 2. **Build = kernel type-checking** — `lake` is not on host PATH and memory is
    tight, so each check runs in the pinned container:
    `podman run --rm -v /home/emchan/TensorLean:/workspace -w /workspace -e LAKE_JOBS=2 localhost/tensorlean-lean:4.34.1 bash -lc 'lake -d lean build'`.
-   Pass criterion: `Build completed successfully (N jobs)` (4029 jobs as of
-   the clause-group work), exit 0, no `^error:` lines. Lean's kernel re-checks
+   Pass criterion: `Build completed successfully (N jobs)` (4030 jobs as of
+   the integer-dot/quantization increment), exit 0, no `^error:` lines. Lean's kernel re-checks
    every declaration of every module; an unsolved goal, wrong tactic, or type
    mismatch is a hard error that must be fixed before committing.
 3. **No placeholders** — `grep -rn "sorry\|admit"` over the touched files must
@@ -337,9 +339,13 @@ about the skeleton's own definitions.
   aliasing, no layout, no alignment checks);
 - type declarations are executed as instructions (fine for straight-line
   modules, not for SPIR-V's module-global declarations);
-- no control flow (`OpBranch`, selection/loop), no vectors, no
-  `OpCooperativeMatrix*`, no entry points or builtins, no multiple
-  invocations/workgroups, no specialization constants.
+- no `OpCooperativeMatrix*`, no entry points or builtins, no
+  specialization constants. (Control flow — `OpBranch`/
+  `OpBranchConditional`/`OpLoopMerge`/`OpSelectionMerge` — and vectors
+  were added after the spike, and the workgroup-level model in
+  `Workgroup.lean` provides multiple invocations sharing workgroup
+  memory; subgroup partitions, entry points and the Vulkan memory model
+  remain unmodelled.)
 
 **Checked vs. assumed.**
 
