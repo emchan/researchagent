@@ -2880,3 +2880,142 @@ normalization: calls/phis/switches), and the cm2 Phase-3 family.
 vector `ConvertUToF`/`SToF` instances (cm2-only) report `wrong` at exec —
 the conversions' vector *mirror and soundness* are in place; the compare's
 vector form is the next small follow-up.
+
+## 2026-12-19 — GLSL std.450 tail increment #9 (FMax/Pow/Fma/UMin + FAbs/Round + vector readings)
+
+Second of the three coverage-driven increments: the GLSL.std.450
+instruction tail that made `exec` report `wrong` at runtime on real FA
+modules — union frequencies `FMax` ×38, `Fma` ×8, `Pow` ×5, `UMin` ×5,
+`FAbs`/`Round`/`FClamp` ×1-3 each (the last three in their **vector**
+component shapes, which the gap-3 scalar `fclamp` did not cover).
+
+**What changed (TensorLean `1d6b404`, six files, +1309/−44):**
+
+- **Semantics**: `ratPowNat`/`ratFloor`/`ratRound`/`ratLog`/`ratPow` —
+  `Pow`'s semantics chosen from the module bytes (its exponent is a
+  runtime-loaded value, so: exact integer-exponent fast path, otherwise
+  the model's Taylor `exp (y · ln x)`; `Round` rounds half away from
+  zero; all recorded as deterministic conventions, hardware agreement not
+  claimed); `glslBinApp` (`FMax` = extended-real max, `Pow`),
+  `glslFmaApp` (fused exact product-sum rounded once), `iuminApp`
+  (minimum of unsigned residues) — all `glslApp`-shaped with residue
+  lemmas; `Val.mapFext` (unary vector, strict widths) and
+  `Val.mapFclamp` (ternary vector, strict widths).
+- **exec**: unary set widened to `{Exp, Tanh, FAbs, Round}` with a vector
+  component branch; three new branches (`fext2` validating
+  `inst ∈ {40,26}`, `ffma`, `iumin`); `fclamp` gained its vector branch.
+- **Syntax**: `Op.fext2 (inst)`, `Op.ffma`, `Op.iumin` — dedicated
+  constructors following the `fclamp`/`barrier` precedent.
+- **Symbolic**: `SymExpr.fext2`/`ffma`/`iumin` nodes; `mapFextS`/
+  `mapFclampS` with `mapFextS_concrete`/`mapFclampS_concrete` bridges;
+  `symFext2`/`symFFma`/`symIUmin` + eqs; **vector arms for `symFExt` and
+  `symFClamp`** (+ eq_vec lemmas); **7 soundness theorems** (scalar+vector
+  extInst, scalar+vector fclamp, fext2, ffma, iumin); **20 wrappers**;
+  `symFExt_sound`'s `hinst` widened to the four unary instructions.
+- **Theory**: `exec_extInst_unsupported` widened (+5 new guards, incl.
+  `exec_fext2_bad_inst` and the corrected `exec_fext2_no_type`, which
+  needs the instruction-number hypothesis to be true).
+- **Bridge**: `Supported`/`toTerm`/`simplifyFold` arms for the new nodes,
+  vector cases in the `fext`/`fclamp` frame bridges (the strict width
+  checks align the result widths), **9 new frame bridges**.
+- `SPIRV_PORT.md`: extInst + float-family coverage rows and the
+  extended-instructions narrative updated.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `e9_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 87 new/changed declarations** (17
+  Semantics defs/lemmas, 20 symbolic defs/eqs/bridges, 7 soundness, 20
+  wrappers, 6 Theory guards, 17 Bridge frames/regressions): every entry a
+  subset of `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**
+  (evidence `ax_g5.txt`);
+- commit `1d6b404` → `sync-from-tensorlean.sh` (11 port modules).
+
+**Note on coverage accounting:** `FMax`/`Fma`/`Pow`/`UMin`/`FAbs`/`Round`
+are `OpExtInst` *instruction numbers*, not opcodes — the coverage
+classifier keys on opcodes, so the numbers are unchanged; the
+instruction-level modelled set is recorded in the `OpExtInst` row of
+`producer/README.md`/the report's operand detail. Remaining gaps are
+exactly the recorded backlog: **#8 subgroup tail**
+(`ShuffleXor` ×20, `GroupNonUniformFAdd`/`FMax` ×1-2, `OpAll` ×4), the
+decoder-mapping items (`BitwiseAnd/Or/Xor` ×414 → `ibin`,
+`VectorTimesScalar` ×81, `VectorShuffle` ×20) and the structural
+normalization (calls/returns/phis/switches) for the binary decoder, plus
+the cm2 Phase-3 family.
+
+## 2026-12-19 — subgroup tail increment #8 (OpAll, ShuffleXor, float group FAdd/FMax)
+
+Third of the coverage-driven increments, and the last FA-specific
+semantic gap: the subgroup collectives that made `exec`/`groupStep`
+report `wrong` on real FA modules. Frequencies from the five compiled
+modules: `OpGroupNonUniformShuffleXor` x20 (the FA reduction tree),
+`OpGroupNonUniformFAdd` x1 and `OpGroupNonUniformFMax` x1 (both
+`GroupOperation = ClusteredReduce` with a **runtime-loaded cluster size
+of 8**), `OpAll` x4.
+
+**What changed (TensorLean `5c81c02`, six files, +577/−2):**
+
+- **Semantics**: `Val.allAny` — the `OpAll`/`OpAny` reading of a boolean
+  component list: `none` unless every component is an integer, otherwise
+  the **head component's width** and whether every/some component is
+  nonzero (`&&`/`||` fold). Bool results carry the operand width, as the
+  other boolean-producing ops do. Plus `Val.allAny_int_cons`, a one-step
+  unfold lemma (proved by `simp [Val.allAny]`, since `rfl` does not
+  unfold the nested match).
+- **exec**: `.allAny` branch with the full type check — result type must
+  be `vector comp n`, `comp` must be `bool`, the operand's component
+  count must equal `n`, and every component must be an integer — result
+  `.int ((if b then 1 else 0) % 2^wd) wd`.
+- **Workgroup** (the `groupStep` layer, gap-2's `groupStep` templates):
+  `groupFloatsIn` (floats held by invocations in `[lo, hi)`, `none` on a
+  hole), `isGroupOp` extended, and three new branches:
+  - `groupShuffleXor`: reads the mask from a register (as
+    `groupShuffle` does), source invocation `i xor id`, `wrong` if that
+    id is outside the group or lacks the value.
+  - `groupFAdd`/`groupFMax` in **Reduce** (`gop = 0`, whole group) and
+    **ClusteredReduce** (`gop = 3`, cluster base `(i / cz) * cz`, size
+    `cz` from a register) form; `gop = 1/2` (scan variants) report
+    `wrong`, as `groupReduce` does. Sums fold `floatBin .add` over the
+    residues; maxima fold `glslBinApp 40` (`FMax`), both recorded as
+    deterministic conventions (SPIR-V leaves the order
+    implementation-defined).
+  - **12 `groupStep_*` theorems** (happy path, no-scope, missing value,
+    bad mask / non-positive cluster size).
+- **Symbolic**: `SymVal.allAnyS` — each component's nonzero test as
+  `icmp w .ne e (const 0)` at the component's own width, folded with an
+  `ite` chain (`ite hd tail (const 0)` for All, `ite hd (const 1) tail`
+  for Any) so the evaluation is *exactly* the concrete `&&`/`||` fold;
+  `SymRegs.symAllAny` + `_eq`; `SymVal.allAnyS_concrete` (the bridge);
+  `symAllAny_sound`; **4 wrappers** (`step`/`stepSimp`/`stepPre`/
+  `stepPaths`); the `stepRegs` dispatch arm.
+- **Bridge**: `step_allAny_matchTerms`, `step_allAny_matchTermsMap`,
+  `stepPaths_allAny_matchTermsMap`.
+- **Theory**: `exec_allAny_vector_count`, `exec_allAny_no_type`,
+  `exec_allAny_no_bool_type`, `exec_allAny_no_bools`.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `e8_fullbuild2.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 36 new/changed declarations** (4
+  Syntax, 2 Semantics, 14 Workgroup, 9 Symbolic, 3 Bridge, 4 Theory):
+  every entry a subset of `[propext, Classical.choice, Quot.sound]`,
+  **0 `sorryAx`** (evidence `ax_g6.txt`);
+- commit `5c81c02` → `sync-from-tensorlean.sh` (11 port modules).
+
+**Proof notes (recorded for the next agent):** `simp` normalises
+`¬(decide (x % 2^w ≠ 0))` into `2^w ∣ x`, which silently orphans a
+`generalize hd : decide (...) = D` — case on the *normal form*
+(`Classical.em (2^w ∣ ...)`) instead; `Val.allAny`'s nested match is not
+`rfl`-reducible, so the one-step unfold lemma needs `simp [Val.allAny]`;
+`Val.int`'s first argument is `Int`, so a lemma binder declared `Nat`
+makes the simp pattern `Val.int ↑z …` and never matches.
+
+**Remaining backlog (unchanged, in order):** decoder-mapping items
+(`BitwiseAnd`/`Or`/`Xor` x414 → `ibin`, `VectorTimesScalar` x81,
+`VectorShuffle` x20), structural normalization (calls/returns/phis/
+switch) + the SPIR-V binary decoder milestone, gap-6 block math,
+Phase-3 cm2, and the deferred RADV/ACO validation decision.

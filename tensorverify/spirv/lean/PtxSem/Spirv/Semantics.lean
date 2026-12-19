@@ -347,6 +347,54 @@ not depend on what it returns. -/
 def ratExp (x : ℚ) : ℚ :=
   (List.range 64).foldl (fun s k => s + x ^ k / (k.factorial : ℚ)) 0
 
+/-- ℚ exponentiation by a natural, by repeated multiplication (no `Pow`
+instance needed). -/
+def ratPowNat (x : ℚ) : Nat → ℚ
+  | 0 => 1
+  | n + 1 => x * ratPowNat x n
+
+/-- Euclidean floor of a rational (`q.den > 0`, so the positive-division
+identities hold under either division convention). -/
+def ratFloor (q : ℚ) : ℤ :=
+  if 0 ≤ q then q.num / (q.den : Int)
+  else -(((-q).num + ((-q).den : Int) - 1) / ((-q).den : Int))
+
+/-- The model's rounding of a rational to an integer, halfway cases
+away from zero (the model's `Round`; a deterministic convention,
+hardware agreement not claimed). -/
+def ratRound (q : ℚ) : ℚ :=
+  let z := ratFloor q
+  if 2 * q - 2 * (z : ℚ) ≥ 1 then (z : ℚ) + 1
+  else if 2 * (z : ℚ) - 2 * q ≥ 1 then (z : ℚ) - 1
+  else (z : ℚ)
+
+/-- The model's natural logarithm: the `atanh` series
+`ln x = 2 · Σ_{k<32} u^(2k+1)/(2k+1)` with `u = (x-1)/(x+1)` — a
+deterministic Taylor approximation in the spirit of `ratExp`
+(hardware agreement not claimed); `none` for `x ≤ 0`. -/
+def ratLog (x : ℚ) : Option ℚ :=
+  if x ≤ 0 then none
+  else
+    let u := (x - 1) / (x + 1)
+    some (2 * (List.range 32).foldl
+      (fun s k => s + ratPowNat u (2 * k + 1) / ((2 * k + 1 : Nat) : ℚ)) 0)
+
+/-- The model's `Pow` on decoded rationals: an integer exponent is exact
+(`x^n`, `1/x^|-n|`, `0^-n` undefined); otherwise `exp (y · ln x)`
+through the model's Taylor `ratLog`/`ratExp`, with a non-positive base
+giving `none` (→ canonical qNaN). Deterministic approximation; hardware
+agreement not claimed (recorded). -/
+def ratPow (x y : ℚ) : Option ℚ :=
+  if y.den = 1 then
+    if 0 ≤ y then some (ratPowNat x y.num.toNat)
+    else
+      let m := (-y).num.toNat
+      if x = 0 then none else some (1 / ratPowNat x m)
+  else
+    match ratLog x with
+    | none => none
+    | some l => some (ratExp (y * l))
+
 /-- The arithmetic core of `glslApp`: decode the operand at width `w`, apply
 the modelled GLSL.std.450 instruction (`27` = `Exp`, `21` = `Tanh`), encode
 the result. Mirrors `floatCore`'s conventions: a NaN operand gives the
@@ -362,17 +410,21 @@ def glslCore (inst w : Nat) (x : Int) : Option Int :=
     | none => some (qnan F)
     | some a =>
       let r : Option (PtxSem.Semantics.ExtReal ℚ) :=
-        match a.toReal? with
-        | none =>
-          if inst = 27 then
-            some (if a = ⊤ then (⊤ : PtxSem.Semantics.ExtReal ℚ) else ((0 : ℚ) : PtxSem.Semantics.ExtReal ℚ))
-          else
-            some (if a = ⊤ then ((1 : ℚ) : PtxSem.Semantics.ExtReal ℚ) else ((((-1 : ℚ)) : PtxSem.Semantics.ExtReal ℚ)))
-        | some q =>
-          if inst = 27 then some ((ratExp q : ℚ) : PtxSem.Semantics.ExtReal ℚ)
-          else
-            let e := ratExp (2 * q)
-            if e + 1 = 0 then none else some (((e - 1) / (e + 1) : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+        match inst, a.toReal? with
+        | 27, none =>
+          some (if a = ⊤ then (⊤ : PtxSem.Semantics.ExtReal ℚ) else ((0 : ℚ) : PtxSem.Semantics.ExtReal ℚ))
+        | 21, none =>
+          some (if a = ⊤ then ((1 : ℚ) : PtxSem.Semantics.ExtReal ℚ) else ((((-1 : ℚ)) : PtxSem.Semantics.ExtReal ℚ)))
+        | 4, none => some (⊤ : PtxSem.Semantics.ExtReal ℚ)
+        | 1, none => some a
+        | _, none => none
+        | 27, some q => some ((ratExp q : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+        | 21, some q =>
+          let e := ratExp (2 * q)
+          if e + 1 = 0 then none else some (((e - 1) / (e + 1) : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+        | 4, some q => some ((if 0 ≤ q then q else -q : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+        | 1, some q => some ((ratRound q : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+        | _, some _ => none
       match r with
       | none => some (qnan F)
       | some z => encodeResult t z
@@ -387,6 +439,95 @@ def glslApp (inst w : Nat) (x : Int) : Option Int :=
 theorem glslApp_emod (inst w : Nat) (x : Int) :
     glslApp inst w (x % 2 ^ w) = glslApp inst w x := by
   simp only [glslApp, emod_pow2_self]
+
+/-- The model's binary GLSL.std.450 application (`FMax` 40, `Pow` 26) on
+width-`w` operands: `FMax` is the extended-real maximum; `Pow` goes
+through `ratPow` (integer exponents exact, otherwise the model's Taylor
+`exp (y · ln x)`), with a NaN/undefined operand giving the canonical
+quiet NaN. Deterministic; hardware agreement not claimed (recorded). -/
+def glslBinCore (inst w : Nat) (x y : Int) : Option Int :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match (PtxSem.Semantics.FP.ofBits F x : Option (PtxSem.Semantics.ExtReal ℚ)),
+        (PtxSem.Semantics.FP.ofBits F y : Option (PtxSem.Semantics.ExtReal ℚ)) with
+    | none, _ | _, none => some (qnan F)
+    | some a, some b =>
+      match inst with
+      | 40 => encodeResult t (max a b)
+      | 26 =>
+        match a.toReal?, b.toReal? with
+        | some p, some q =>
+          match ratPow p q with
+          | some v => encodeResult t ((v : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+          | none => some (qnan F)
+        | _, _ => some (qnan F)
+      | _ => none
+
+/-- The model's binary GLSL.std.450 application on width-`w` operands,
+with the final width reduction (both operands residue-reduced first,
+mirrors `glslApp`). -/
+def glslBinApp (inst w : Nat) (x y : Int) : Option Int :=
+  (glslBinCore inst w (x % 2 ^ w) (y % 2 ^ w)).map (fun z => z % 2 ^ w)
+
+/-- `glslBinApp` depends on its operands only through their residues. -/
+theorem glslBinApp_emod (inst w : Nat) (x y : Int) :
+    glslBinApp inst w (x % 2 ^ w) (y % 2 ^ w) = glslBinApp inst w x y := by
+  simp only [glslBinApp, emod_pow2_self]
+
+/-- The model's GLSL.std.450 `Fma` (50) core: `x·y + z` computed exactly
+on the decoded rationals and rounded once — the fused semantics; a NaN
+or infinite operand gives the canonical quiet NaN (recorded). -/
+def glslFmaCore (w : Nat) (x y z : Int) : Option Int :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match (PtxSem.Semantics.FP.ofBits F x : Option (PtxSem.Semantics.ExtReal ℚ)),
+        (PtxSem.Semantics.FP.ofBits F y : Option (PtxSem.Semantics.ExtReal ℚ)),
+        (PtxSem.Semantics.FP.ofBits F z : Option (PtxSem.Semantics.ExtReal ℚ)) with
+    | some a, some b, some c =>
+      match a.toReal?, b.toReal?, c.toReal? with
+      | some p, some q, some r =>
+        encodeResult t ((p * q + r : ℚ) : PtxSem.Semantics.ExtReal ℚ)
+      | _, _, _ => some (qnan F)
+    | _, _, _ => some (qnan F)
+
+/-- The model's `Fma` on width-`w` operands, with the final width
+reduction (mirrors `glslClamp`). -/
+def glslFmaApp (w : Nat) (x y z : Int) : Option Int :=
+  (glslFmaCore w (x % 2 ^ w) (y % 2 ^ w) (z % 2 ^ w)).map (fun r => r % 2 ^ w)
+
+/-- `glslFmaApp` depends on its operands only through their residues. -/
+theorem glslFmaApp_emod (w : Nat) (x y z : Int) :
+    glslFmaApp w (x % 2 ^ w) (y % 2 ^ w) (z % 2 ^ w) = glslFmaApp w x y z := by
+  simp only [glslFmaApp, emod_pow2_self]
+
+/-- The model's `UMin` (38) on width-`w` operands: the minimum of the
+unsigned residues (the subset's integer representation of the operands). -/
+def iuminApp (w : Nat) (x y : Int) : Int :=
+  min (x % 2 ^ w) (y % 2 ^ w)
+
+/-- `iuminApp` depends on its operands only through their residues. -/
+theorem iuminApp_emod (w : Nat) (x y : Int) :
+    iuminApp w (x % 2 ^ w) (y % 2 ^ w) = iuminApp w x y := by
+  simp [iuminApp, Int.emod_emod]
+
+/-- The model's group float sum (`OpGroupNonUniformFAdd` Reduce): a fold
+of `floatBin .add` over the residues at width `w` (right-to-left over the
+list; SPIR-V leaves the summation order implementation-defined — a
+recorded convention). -/
+def floatGroupSum (w : Nat) : List Int → Option Int
+  | [] => some 0
+  | z :: zs => (floatGroupSum w zs).bind fun s => floatBin .add w z s
+
+/-- The model's group float maximum (`OpGroupNonUniformFMax`): a fold of
+the extended-real maximum through `glslBinApp` `FMax` (recorded
+convention as for `floatGroupSum`). -/
+def floatGroupMax (w : Nat) : List Int → Option Int
+  | [] => none
+  | z :: zs => (floatGroupMax w zs).bind fun m => glslBinApp 40 w z m
 
 /-- The model's GLSL.std.450 `Clamp` (43) core: decode the three operands,
 clamp in the extended-real order (`min(max(x, lo), hi)`), encode the
@@ -515,6 +656,65 @@ def Val.mapFcvt (kind : FCvt) (wd : Nat) : List Val → Option (List Val)
     | some z =>
       (Val.mapFcvt kind wd vs).map fun zs => .float (z % 2 ^ wd) wd :: zs
   | _ => none
+
+/-- The componentwise unary GLSL application on a component list (the
+vector reading of `OpExtInst`): `none` where a component is not a float
+of the result width `wd` or the instruction is undefined on it. -/
+def Val.mapFext (inst wd : Nat) : List Val → Option (List Val)
+  | [] => some []
+  | .float x ws :: vs =>
+    if ws = wd then
+      match glslApp inst ws x with
+      | none => none
+      | some z =>
+        (Val.mapFext inst wd vs).map fun zs => .float (z % 2 ^ wd) wd :: zs
+    else none
+  | _ => none
+
+/-- The componentwise three-operand clamp on component lists (the vector
+reading of `Op.fclamp`): `none` where a component is not a float of the
+result width `wd`. -/
+def Val.mapFclamp (wd : Nat) : List Val → List Val → List Val → Option (List Val)
+  | [], [], [] => some []
+  | .float x wx :: xs, .float y wy :: ys, .float z wz :: zs =>
+    if wx = wd ∧ wy = wd ∧ wz = wd then
+      match glslClamp wd x y z with
+      | none => none
+      | some q =>
+        (Val.mapFclamp wd xs ys zs).map fun rs => .float (q % 2 ^ wd) wd :: rs
+    else none
+  | _, _, _ => none
+
+/-- The `OpAll`/`OpAny` reading of a boolean component list (the subset
+stores booleans as integers): `none` where a component is not an integer;
+otherwise the head's width and whether every (`isAll`) or some component
+is nonzero — the result carries the head component's width, as the other
+boolean-producing ops do. -/
+def Val.allAny (isAll : Bool) : List Val → Option (Nat × Bool)
+  | [] => none
+  | x :: xs =>
+    match x with
+    | .int z wd =>
+      let hd := decide (z ≠ 0)
+      match xs with
+      | [] => some (wd, hd)
+      | _ =>
+        match Val.allAny isAll xs with
+        | none => none
+        | some (_, b) =>
+          some (wd, if isAll then hd && b else hd || b)
+    | _ => none
+
+/-- One unfolding step of `Val.allAny` at an integer-headed list whose
+tail is already a cons: the head's nonzero test combined with the tail's
+result. (Stated so `rfl` holds, letting a proof rewrite exactly once.) -/
+theorem Val.allAny_int_cons (isAll : Bool) (z : Int) (wd : Nat) (v : Val) (xs : List Val) :
+    Val.allAny isAll (.int z wd :: v :: xs) =
+      match Val.allAny isAll (v :: xs) with
+      | none => none
+      | some (_, b) =>
+        some (wd, if isAll then decide (z ≠ 0) && b else decide (z ≠ 0) || b) := by
+  simp [Val.allAny]
 
 /-- `floatBin` depends on its second operand only through its residue. -/
 theorem floatBin_emod_y (op : FOp) (w : Nat) (x y : Int) :
@@ -965,7 +1165,7 @@ def exec (i : Op) (c : Config) : Outcome :=
       | _ => .wrong "a float operation's result vector component type is not a float"
     | _, _, _ => .wrong "a float operation's result type or operand is not a float"
   | .extInst ty r _set inst arg =>
-    if inst = 27 ∨ inst = 21 then
+    if inst = 27 ∨ inst = 21 ∨ inst = 4 ∨ inst = 1 then
       match c.types ty, c.vals arg with
       | some (.float w), some (.float x w') =>
         if w' = w then
@@ -973,8 +1173,17 @@ def exec (i : Op) (c : Config) : Outcome :=
           | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
           | none => .wrong "OpExtInst: the extended instruction is not defined on its operand"
         else .wrong "OpExtInst: the operand is not of the result type's width"
+      | some (.vector comp n), some (.vec xs) =>
+        match c.types comp with
+        | some (.float w2) =>
+          if xs.length = n then
+            match Val.mapFext inst w2 xs with
+            | some zs => .next (c.setVal r (.vec zs))
+            | none => .wrong "OpExtInst: the extended instruction is not defined on a component"
+          else .wrong "OpExtInst: the vector shape does not match the result type"
+        | _ => .wrong "OpExtInst: the result vector's component type is not a float"
       | _, _ => .wrong "OpExtInst: the result type is not a float or the operand is not a float"
-    else .wrong "OpExtInst: only GLSL.std.450 Exp (27) and Tanh (21) are modelled"
+    else .wrong "OpExtInst: only GLSL.std.450 Exp (27), Tanh (21), FAbs (4) and Round (1) are modelled"
   | .fclamp ty r x lo hi =>
     match c.types ty, c.vals x, c.vals lo, c.vals hi with
     | some (.float w), some (.float xv wx), some (.float lv wl), some (.float hv wh) =>
@@ -983,7 +1192,42 @@ def exec (i : Op) (c : Config) : Outcome :=
         | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
         | none => .wrong "OpExtInst Clamp: the result type's width is not a modelled float width"
       else .wrong "OpExtInst Clamp: an operand is not of the result type's width"
+    | some (.vector comp n), some (.vec xs), some (.vec ys), some (.vec zs) =>
+      match c.types comp with
+      | some (.float w3) =>
+        if xs.length = n ∧ ys.length = n ∧ zs.length = n then
+          match Val.mapFclamp w3 xs ys zs with
+          | some qs => .next (c.setVal r (.vec qs))
+          | none => .wrong "OpExtInst Clamp: the instruction is undefined on a component"
+        else .wrong "OpExtInst Clamp: the vector shape does not match the result type"
+      | _ => .wrong "OpExtInst Clamp: the result vector's component type is not a float"
     | _, _, _, _ => .wrong "OpExtInst Clamp: the result type is not a float or an operand is not a float"
+  | .fext2 inst ty r a b =>
+    if inst = 40 ∨ inst = 26 then
+      match c.types ty, c.vals a, c.vals b with
+      | some (.float w), some (.float x w1), some (.float y w2) =>
+        if w1 = w ∧ w2 = w then
+          match glslBinApp inst w x y with
+          | some z => .next (c.setVal r (.float (z % 2 ^ w) w))
+          | none => .wrong "OpExtInst: the extended instruction is not defined on its operands"
+        else .wrong "OpExtInst: an operand is not of the result type's width"
+      | _, _, _ => .wrong "OpExtInst: the result type is not a float or an operand is not a float"
+    else .wrong "OpExtInst: only FMax (40) and Pow (26) are modelled"
+  | .ffma ty r x y z =>
+    match c.types ty, c.vals x, c.vals y, c.vals z with
+    | some (.float w), some (.float xv wx), some (.float yv wy), some (.float zv wz) =>
+      if wx = w ∧ wy = w ∧ wz = w then
+        match glslFmaApp w xv yv zv with
+        | some z0 => .next (c.setVal r (.float (z0 % 2 ^ w) w))
+        | none => .wrong "OpExtInst Fma: the instruction is not defined on its operands"
+      else .wrong "OpExtInst Fma: an operand is not of the result type's width"
+    | _, _, _, _ => .wrong "OpExtInst Fma: the result type is not a float or an operand is not a float"
+  | .iumin ty r a b =>
+    match c.types ty, c.vals a, c.vals b with
+    | some (.int w _), some (.int x w1), some (.int y w2) =>
+      if w1 = w ∧ w2 = w then .next (c.setVal r (.int ((iuminApp w x y) % 2 ^ w) w))
+      else .wrong "OpExtInst UMin: an operand is not of the result type's width"
+    | _, _, _ => .wrong "OpExtInst UMin: the result type is not an integer or an operand is not an integer"
   | .barrier => .next c
   | .controlBarrier _scope _mem _sem => .next c
   | .memoryBarrier _mem _sem => .next c
@@ -1015,9 +1259,21 @@ def exec (i : Op) (c : Config) : Outcome :=
         | _ => .wrong "an atomic operation on uninitialized memory"
       else .wrong "an atomic operation's value is not of the result type's width"
     | _, _, _ => .wrong "an atomic operation's result type, pointer or value is bad"
+  | .allAny isAll ty r a =>
+    match c.types ty, c.vals a with
+    | some (.vector comp n), some (.vec xs) =>
+      if xs.length = n then
+        match c.types comp, Val.allAny isAll xs with
+        | some .bool, some (wd, b) =>
+          .next (c.setVal r (.int ((if b then 1 else 0) % 2 ^ wd) wd))
+        | some .bool, none => .wrong "OpAll/OpAny: the operand is not a vector of booleans"
+        | _, _ => .wrong "OpAll/OpAny: the result vector component type is not a bool"
+      else .wrong "OpAll/OpAny: the operand does not have the result type's component count"
+    | _, _ => .wrong "OpAll/OpAny: the operand is not a vector"
   | .groupShuffle _ _ _ _ _ | .groupShuffleUp _ _ _ _ _
   | .groupShuffleDown _ _ _ _ _ | .groupBroadcast _ _ _ _ _
-  | .groupAll _ _ _ _ | .groupAny _ _ _ _ | .groupReduce _ _ _ _ _ =>
+  | .groupAll _ _ _ _ | .groupAny _ _ _ _ | .groupReduce _ _ _ _ _
+  | .groupShuffleXor _ _ _ _ _ | .groupFAdd _ _ _ _ _ _ | .groupFMax _ _ _ _ _ _ =>
     .wrong "subgroup collectives are executed by the workgroup model, not by exec"
   | .udot ty r a b packed => dotStep false ty r a b packed c
   | .sdot ty r a b packed => dotStep true ty r a b packed c

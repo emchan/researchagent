@@ -181,6 +181,49 @@ theorem exec_icmp_vector_count {c : Config} {cmp : ICmp} {ty r a b comp : Id}
       .wrong "an integer comparison's operands do not have the result type's component count" := by
   simp [exec, hty, htc, ha, hb, hlen]
 
+/-- An `OpAll`/`OpAny` whose operand does not have the result vector's
+component count reports `wrong`. -/
+theorem exec_allAny_vector_count {c : Config} {isAll : Bool} {ty r a comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (ha : c.vals a = some (.vec xs))
+    (hlen : xs.length ≠ n) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the operand does not have the result type's component count" := by
+  simp [exec, hty, ha, hlen]
+
+/-- An `OpAll`/`OpAny` whose result type is not a vector reports `wrong`. -/
+theorem exec_allAny_no_type {c : Config} {isAll : Bool} {ty r a : Id}
+    (h : c.types ty = none) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the operand is not a vector" := by
+  simp [exec, h]
+
+/-- An `OpAll`/`OpAny` whose vector's component type is not a bool reports
+`wrong`. -/
+theorem exec_allAny_no_bool_type {c : Config} {isAll : Bool} {ty r a comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (ha : c.vals a = some (.vec xs))
+    (hlen : xs.length = n)
+    (htc : c.types comp = none) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the result vector component type is not a bool" := by
+  simp [exec, hty, ha, hlen, htc]
+
+/-- An `OpAll`/`OpAny` whose operand has a non-integer component reports
+`wrong`. -/
+theorem exec_allAny_no_bools {c : Config} {isAll : Bool} {ty r a comp : Id}
+    {n : Nat} {xs : List Val}
+    (hty : c.types ty = some (.vector comp n))
+    (ha : c.vals a = some (.vec xs))
+    (hlen : xs.length = n)
+    (htc : c.types comp = some .bool)
+    (hval : Val.allAny isAll xs = none) :
+    exec (.allAny isAll ty r a) c =
+      .wrong "OpAll/OpAny: the operand is not a vector of booleans" := by
+  simp [exec, hty, ha, hlen, htc, hval]
+
 /-- A multi-index access chain reports `wrong` (the subset models
 single-index chains; nested and struct descent are not modelled). -/
 theorem exec_accessChain_multi_index {c : Config} {ty r base i j : Id}
@@ -213,10 +256,10 @@ theorem exec_fbin_vector_count {c : Config} {op : FOp} {ty r a b comp : Id}
 /-- An extended instruction other than GLSL.std.450 `Exp` (27) or `Tanh` (21)
 reports `wrong`. -/
 theorem exec_extInst_unsupported {c : Config} {ty r set arg : Id} {inst : Nat}
-    (h : inst ≠ 27) (h2 : inst ≠ 21) :
+    (h : inst ≠ 27) (h2 : inst ≠ 21) (h3 : inst ≠ 4) (h4 : inst ≠ 1) :
     exec (.extInst ty r set inst arg) c =
-      .wrong "OpExtInst: only GLSL.std.450 Exp (27) and Tanh (21) are modelled" := by
-  simp [exec, h, h2]
+      .wrong "OpExtInst: only GLSL.std.450 Exp (27), Tanh (21), FAbs (4) and Round (1) are modelled" := by
+  simp [exec, h, h2, h3, h4]
 
 /-- An extended instruction whose result type is not a float reports `wrong`. -/
 theorem exec_extInst_no_type {c : Config} {ty r set arg : Id}
@@ -280,6 +323,41 @@ theorem exec_fneg_no_type {c : Config} {ty r a : Id}
     (h : c.types ty = none) :
     exec (.fneg ty r a) c =
       .wrong "OpFNegate: the result type is not a float or the operand is not a float" := by
+  simp [exec, h]
+
+/-- A binary GLSL.std.450 instruction outside `FMax`/`Pow` reports
+`wrong`. -/
+theorem exec_fext2_bad_inst {c : Config} {inst : Nat} {ty r a b : Id}
+    (h : inst ≠ 40) (h2 : inst ≠ 26) :
+    exec (.fext2 inst ty r a b) c =
+      .wrong "OpExtInst: only FMax (40) and Pow (26) are modelled" := by
+  simp only [exec]
+  rw [if_neg (by
+    intro hc
+    rcases hc with hc | hc
+    · exact h hc
+    · exact h2 hc)]
+
+/-- A binary GLSL.std.450 instruction whose result type is not a float
+reports `wrong` (for the modelled instruction numbers). -/
+theorem exec_fext2_no_type {c : Config} {inst : Nat} {ty r a b : Id}
+    (h : c.types ty = none) (hi : inst = 40 ∨ inst = 26) :
+    exec (.fext2 inst ty r a b) c =
+      .wrong "OpExtInst: the result type is not a float or an operand is not a float" := by
+  simp [exec, h, hi]
+
+/-- A `Fma` whose result type is not a float reports `wrong`. -/
+theorem exec_ffma_no_type {c : Config} {ty r x y z : Id}
+    (h : c.types ty = none) :
+    exec (.ffma ty r x y z) c =
+      .wrong "OpExtInst Fma: the result type is not a float or an operand is not a float" := by
+  simp [exec, h]
+
+/-- A `UMin` whose result type is not an integer reports `wrong`. -/
+theorem exec_iumin_no_type {c : Config} {ty r a b : Id}
+    (h : c.types ty = none) :
+    exec (.iumin ty r a b) c =
+      .wrong "OpExtInst UMin: the result type is not an integer or an operand is not an integer" := by
   simp [exec, h]
 
 /-- A dot product whose result type is not an integer or whose operand is

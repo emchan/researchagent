@@ -231,6 +231,10 @@ inductive Op where
   /-- `OpLogicalNot`: the logical negation of the 0/1 boolean
   representation (`xor` with 1). -/
   | logicalNot (ty r a : Id)
+  /-- `OpAll`/`OpAny`: whether every (`isAll = true`) or some component of
+  a boolean vector is nonzero; the result is the subset's integer 0/1 at
+  the condition's component width. -/
+  | allAny (isAll : Bool) (ty r a : Id)
   /-- `OpCompositeConstruct`: build a composite value (vector, array or
   matrix — all recorded as `Val.vec` in this skeleton) from its
   constituents; the result type must be a composite type whose length
@@ -280,16 +284,39 @@ inductive Op where
   the subset models the plain sum (`0`) at the 32-bit width and rejects the
   scans (recorded limitation). -/
   | groupReduce (ty r val scope : Id) (gop : Nat)
+  /-- `OpGroupNonUniformShuffleXor`: the value of the invocation with id
+  `i xor id` (the FA reduction tree; the model reads the mask from a
+  register as for `groupShuffle`). -/
+  | groupShuffleXor (ty r val scope id : Id)
+  /-- `OpGroupNonUniformFAdd`/`OpGroupNonUniformFMax` with a
+  `GroupOperation` (`0` = Reduce over the group, `3` = ClusteredReduce
+  over the invoking invocation's cluster of the size in `cluster`; the
+  scans report `wrong`, as for `groupReduce`). -/
+  | groupFAdd (ty r val scope : Id) (gop : Nat) (cluster : Id)
+  | groupFMax (ty r val scope : Id) (gop : Nat) (cluster : Id)
   /-- `OpExtInst`: an extended instruction from an imported instruction set.
   The subset models the single-operand GLSL.std.450 instructions `Exp` (27)
   and `Tanh` (21); the set operand is not checked (the subset assumes
   GLSL.std.450) and other instruction numbers are rejected by `exec`. -/
   | extInst (ty r set arg : Id) (inst : Nat)
+  /-- A binary GLSL.std.450 instruction (`FMax` = 40, `Pow` = 26): two
+  float operands, the instruction number recorded (as for `extInst`;
+  the subset validates it in `exec`). -/
+  | fext2 (inst : Nat) (ty r a b : Id)
+  /-- `OpExtInst` GLSL.std.450 `Fma` (50): `x·y + z` computed exactly on
+  the decoded values and rounded once — the fused multiply-add.
+  Modelled as its own instruction (as `OpBarrier` and `fclamp`); the
+  result type's width is taken from `exec`'s type lookup (scalar shape). -/
+  | ffma (ty r x y z : Id)
+  /-- `OpExtInst` GLSL.std.450 `UMin` (38): the unsigned minimum of two
+  integer operands (its own instruction, as for `fclamp`). -/
+  | iumin (ty r a b : Id)
   /-- `OpExtInst` GLSL.std.450 `Clamp` (43): `min(max(x, lo), hi)` on three
   float operands. Modelled as its own instruction — following `OpBarrier`,
   which SPIR-V defines as sugar for `OpControlBarrier` and the subset keeps
   as its own constructor — because the three operands do not fit
-  `extInst`'s single-operand shape. -/
+  `extInst`'s single-operand shape (scalar and vector component shapes;
+  the result width comes from `exec`'s type lookup). -/
   | fclamp (ty r x lo hi : Id)
   /-- `OpUDot`: the unsigned integer dot product of two equal-length
   vectors (componentwise products summed, modulo the result width). The

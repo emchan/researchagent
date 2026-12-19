@@ -130,10 +130,21 @@ def groupIntVals {n : Nat} (w : WgConfig n) (val : Id) : Option (List Int) :=
     | some zs, some (.int z _) => some (z :: zs)
     | _, _ => none
 
+/-- The floats held by the invocations in `[lo, hi)` at `val`, in index
+order: `none` when some member of the range lacks a float there. -/
+def groupFloatsIn {n : Nat} (w : WgConfig n) (val lo hi : Nat) : Option (List Int) :=
+  (List.finRange n).foldl (init := some []) fun acc j =>
+    if lo ≤ j.val ∧ j.val < hi then
+      match acc, (w.invs j).vals val with
+      | some zs, some (.float z _) => some (zs ++ [z])
+      | _, _ => none
+    else acc
+
 /-- Is this instruction a subgroup collective? -/
 def isGroupOp : Op → Bool
   | .groupShuffle .. | .groupShuffleUp .. | .groupShuffleDown ..
-  | .groupBroadcast .. | .groupAll .. | .groupAny .. | .groupReduce .. => true
+  | .groupBroadcast .. | .groupAll .. | .groupAny .. | .groupReduce ..
+  | .groupShuffleXor .. | .groupFAdd .. | .groupFMax .. => true
   | _ => false
 
 /-- Advance invocation `i` past a collective: register `r` receives `v` and
@@ -234,6 +245,73 @@ def groupStep {n : Nat} (i : Fin n) (op : Op) (w : WgConfig n) : WOutcome n :=
         | none => .wrong "a subgroup collective's invocation does not have the integer value"
       else .wrong "OpGroupNonUniformReduce: only the plain Reduce operation is modelled"
     else .wrong "OpGroupNonUniformReduce: the execution scope is not Subgroup"
+  | .groupShuffleXor _ r val scope id =>
+    if scopeIsSubgroup inv scope then
+      match inv.vals id with
+      | some (.int z _) =>
+        if h : (i.val ^^^ z.toNat) < n then
+          match (w.invs ⟨i.val ^^^ z.toNat, h⟩).vals val with
+          | some v => .next (groupAdvance w i r v)
+          | none => .wrong "a subgroup collective's source invocation does not have the value"
+        else .wrong "a subgroup collective's source invocation is not in the group"
+      | _ => .wrong "OpGroupNonUniformShuffleXor: the source id is not an integer"
+    else .wrong "OpGroupNonUniformShuffleXor: the execution scope is not Subgroup"
+  | .groupFAdd _ r val scope gop cluster =>
+    if scopeIsSubgroup inv scope then
+      match gop, inv.vals val with
+      | 0, some (.float _ wd) =>
+        match groupFloatsIn w val 0 n with
+        | some zs =>
+          match floatGroupSum wd zs with
+          | some z => .next (groupAdvance w i r (.float z wd))
+          | none => .wrong "a subgroup collective's float sum is undefined"
+        | none => .wrong "a subgroup collective's invocation does not have the float value"
+      | 3, some (.float _ wd) =>
+        match inv.vals cluster with
+        | some (.int cz _) =>
+          if cz.toNat = 0 then
+            .wrong "OpGroupNonUniformFAdd: the cluster size is not positive"
+          else
+            let base := (i.val / cz.toNat) * cz.toNat
+            match groupFloatsIn w val base (min (base + cz.toNat) n) with
+            | some zs =>
+              match floatGroupSum wd zs with
+              | some z => .next (groupAdvance w i r (.float z wd))
+              | none => .wrong "a subgroup collective's float sum is undefined"
+            | none => .wrong "a subgroup collective's invocation does not have the float value"
+        | _ => .wrong "OpGroupNonUniformFAdd: the cluster size is not an integer"
+      | 1, _ | 2, _ =>
+        .wrong "OpGroupNonUniformFAdd: only Reduce and ClusteredReduce are modelled"
+      | _, _ => .wrong "a subgroup collective's invocation does not have the float value"
+    else .wrong "OpGroupNonUniformFAdd: the execution scope is not Subgroup"
+  | .groupFMax _ r val scope gop cluster =>
+    if scopeIsSubgroup inv scope then
+      match gop, inv.vals val with
+      | 0, some (.float _ wd) =>
+        match groupFloatsIn w val 0 n with
+        | some zs =>
+          match floatGroupMax wd zs with
+          | some z => .next (groupAdvance w i r (.float z wd))
+          | none => .wrong "a subgroup collective's float maximum is undefined"
+        | none => .wrong "a subgroup collective's invocation does not have the float value"
+      | 3, some (.float _ wd) =>
+        match inv.vals cluster with
+        | some (.int cz _) =>
+          if cz.toNat = 0 then
+            .wrong "OpGroupNonUniformFMax: the cluster size is not positive"
+          else
+            let base := (i.val / cz.toNat) * cz.toNat
+            match groupFloatsIn w val base (min (base + cz.toNat) n) with
+            | some zs =>
+              match floatGroupMax wd zs with
+              | some z => .next (groupAdvance w i r (.float z wd))
+              | none => .wrong "a subgroup collective's float maximum is undefined"
+            | none => .wrong "a subgroup collective's invocation does not have the float value"
+        | _ => .wrong "OpGroupNonUniformFMax: the cluster size is not an integer"
+      | 1, _ | 2, _ =>
+        .wrong "OpGroupNonUniformFMax: only Reduce and ClusteredReduce are modelled"
+      | _, _ => .wrong "a subgroup collective's invocation does not have the float value"
+    else .wrong "OpGroupNonUniformFMax: the execution scope is not Subgroup"
   | _ => .wrong "groupStep: not a subgroup collective"
 
 /-- Release everyone waiting at round `r`: advance each waiting invocation's
@@ -675,6 +753,148 @@ theorem wstep_groupAll {m : Module} {n : Nat} {i : Fin n} {w : WgConfig n}
   simp only [wstep, hst, hm, isBlockingBarrier, isGroupOp, groupStep, hsc, hvals]
   simp only [hall]
   simp
+
+
+/-- A shuffle-xor reads the `i xor id` invocation's register and advances
+(the FA reduction tree). -/
+theorem groupStep_groupShuffleXor {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id} {z : Int} {wd : Nat} {v : Val}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = some (.int z wd))
+    (hsrc : i.val ^^^ z.toNat < n)
+    (hv : (w.invs ⟨i.val ^^^ z.toNat, hsrc⟩).vals val = some v) :
+    groupStep i (.groupShuffleXor ty r val scope id) w
+      = .next (groupAdvance w i r v) := by
+  simp [groupStep, hsc, hid, hv, hsrc]
+
+/-- A shuffle-xor whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupShuffleXor_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupShuffleXor ty r val scope id) w
+      = .wrong "OpGroupNonUniformShuffleXor: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- A shuffle-xor whose mask is not an integer reports `wrong`. -/
+theorem groupStep_groupShuffleXor_bad_id {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = none) :
+    groupStep i (.groupShuffleXor ty r val scope id) w
+      = .wrong "OpGroupNonUniformShuffleXor: the source id is not an integer" := by
+  simp [groupStep, hsc, hid]
+
+/-- A shuffle-xor whose source invocation lacks the value reports `wrong`. -/
+theorem groupStep_groupShuffleXor_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope id : Id} {z : Int} {wd : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hid : (w.invs i).vals id = some (.int z wd))
+    (hsrc : i.val ^^^ z.toNat < n)
+    (hv : (w.invs ⟨i.val ^^^ z.toNat, hsrc⟩).vals val = none) :
+    groupStep i (.groupShuffleXor ty r val scope id) w
+      = .wrong "a subgroup collective's source invocation does not have the value" := by
+  simp [groupStep, hsc, hid, hv, hsrc]
+
+/-- An `FAdd` Reduce sums the group's floats at the invoking
+invocation's width. -/
+theorem groupStep_groupFAdd {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+        {fv : Int} {wd : Nat} {zs : List Int} {z : Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 0)
+    (hwd : (w.invs i).vals val = some (.float fv wd))
+    (hvals : groupFloatsIn w val 0 n = some zs)
+    (hf : floatGroupSum wd zs = some z) :
+    groupStep i (.groupFAdd ty r val scope gop cluster) w
+      = .next (groupAdvance w i r (.float z wd)) := by
+  simp [groupStep, hsc, hgop, hwd, hvals, hf]
+
+/-- An `FAdd` ClusteredReduce sums the invoking invocation's cluster of
+the size in the `cluster` register. -/
+theorem groupStep_groupFAdd_cluster {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    {fv : Int} {wd : Nat} {cz : Int} {cw : Nat} {zs : List Int} {z : Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 3)
+    (hwd : (w.invs i).vals val = some (.float fv wd))
+    (hcl : (w.invs i).vals cluster = some (.int cz cw))
+    (hpos : cz.toNat ≠ 0)
+    (hvals : groupFloatsIn w val ((i.val / cz.toNat) * cz.toNat)
+      (min ((i.val / cz.toNat) * cz.toNat + cz.toNat) n) = some zs)
+    (hf : floatGroupSum wd zs = some z) :
+    groupStep i (.groupFAdd ty r val scope gop cluster) w
+      = .next (groupAdvance w i r (.float z wd)) := by
+  simp [groupStep, hsc, hgop, hwd, hcl, hpos, hvals, hf]
+
+/-- An `FAdd` whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupFAdd_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupFAdd ty r val scope gop cluster) w
+      = .wrong "OpGroupNonUniformFAdd: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- An `FAdd` whose group has a hole (some invocation lacks the float)
+reports `wrong`. -/
+theorem groupStep_groupFAdd_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    {fv : Int} {wd : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 0)
+    (hwd : (w.invs i).vals val = some (.float fv wd))
+    (hvals : groupFloatsIn w val 0 n = none) :
+    groupStep i (.groupFAdd ty r val scope gop cluster) w
+      = .wrong "a subgroup collective's invocation does not have the float value" := by
+  simp [groupStep, hsc, hgop, hwd, hvals]
+
+/-- An `FMax` Reduce folds the group's floats to their maximum. -/
+theorem groupStep_groupFMax {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    {fv : Int} {wd : Nat} {zs : List Int} {z : Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 0)
+    (hwd : (w.invs i).vals val = some (.float fv wd))
+    (hvals : groupFloatsIn w val 0 n = some zs)
+    (hf : floatGroupMax wd zs = some z) :
+    groupStep i (.groupFMax ty r val scope gop cluster) w
+      = .next (groupAdvance w i r (.float z wd)) := by
+  simp [groupStep, hsc, hgop, hwd, hvals, hf]
+
+/-- An `FMax` ClusteredReduce folds the invoking invocation's cluster. -/
+theorem groupStep_groupFMax_cluster {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    {fv : Int} {wd : Nat} {cz : Int} {cw : Nat} {zs : List Int} {z : Int}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 3)
+    (hwd : (w.invs i).vals val = some (.float fv wd))
+    (hcl : (w.invs i).vals cluster = some (.int cz cw))
+    (hpos : cz.toNat ≠ 0)
+    (hvals : groupFloatsIn w val ((i.val / cz.toNat) * cz.toNat)
+      (min ((i.val / cz.toNat) * cz.toNat + cz.toNat) n) = some zs)
+    (hf : floatGroupMax wd zs = some z) :
+    groupStep i (.groupFMax ty r val scope gop cluster) w
+      = .next (groupAdvance w i r (.float z wd)) := by
+  simp [groupStep, hsc, hgop, hwd, hcl, hpos, hvals, hf]
+
+/-- An `FMax` whose scope operand is not `Subgroup` reports `wrong`. -/
+theorem groupStep_groupFMax_no_scope {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    (hsc : scopeIsSubgroup (w.invs i) scope = false) :
+    groupStep i (.groupFMax ty r val scope gop cluster) w
+      = .wrong "OpGroupNonUniformFMax: the execution scope is not Subgroup" := by
+  simp [groupStep, hsc]
+
+/-- An `FMax` whose group has a hole reports `wrong`. -/
+theorem groupStep_groupFMax_missing {n : Nat} {i : Fin n} {w : WgConfig n}
+    {ty r val scope : Id} {gop : Nat} {cluster : Id}
+    {fv : Int} {wd : Nat}
+    (hsc : scopeIsSubgroup (w.invs i) scope = true)
+    (hgop : gop = 0)
+    (hwd : (w.invs i).vals val = some (.float fv wd))
+    (hvals : groupFloatsIn w val 0 n = none) :
+    groupStep i (.groupFMax ty r val scope gop cluster) w
+      = .wrong "a subgroup collective's invocation does not have the float value" := by
+  simp [groupStep, hsc, hgop, hwd, hvals]
 
 /-- The workgroup step runs a shuffle end to end. -/
 theorem wstep_groupShuffle {m : Module} {n : Nat} {i : Fin n} {w : WgConfig n}

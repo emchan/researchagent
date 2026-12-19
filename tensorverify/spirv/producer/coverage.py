@@ -61,7 +61,7 @@ MODELLED = {
     "OpFDiv": "fbin.div",
     # float family (increment #7): conversions with front-end-resolved wd,
     # comparisons as 0/1 at the operand width, sign-bit negation
-    "OpFConvert": "fconvert (wd resolved front-end; vector via Val.mapFcvt)",
+    "OpFConvert": "fconvert (vector via Val.mapFcvt)",
     "OpConvertUToF": "ufconvert (vector via Val.mapFcvt)",
     "OpConvertSToF": "sfconvert (vector via Val.mapFcvt)",
     "OpFNegate": "fneg",
@@ -73,7 +73,7 @@ MODELLED = {
     "OpFOrdGreaterThanEqual": "fcmp.oge (scalar; recorded)",
     "OpFUnordNotEqual": "fcmp.une (scalar; recorded)",
     # extended instructions (checked per instruction number)
-    "OpExtInst": "extInst (27/21) / fclamp (43)",
+    "OpExtInst": "extInst (27/21/4/1, scalar+vector) / fclamp (43, scalar+vector)",
     # integer dot
     "OpUDot": "udot", "OpSDot": "sdot",
     # subgroup collectives
