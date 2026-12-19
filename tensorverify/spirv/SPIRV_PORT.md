@@ -108,6 +108,7 @@ symbolic step ↔ PTX term register file):
 | `OpBitcast` | value-level tag swap (no term change) | `symBitcast_sound`, `step_bitcast_matchTerms_frame` |
 | `OpFAdd`/`OpFSub`/`OpFMul`/`OpFDiv` | PTX float arithmetic | `symFAdd/FSub/Mul/Div_sound`; **frame-only** (`step_fadd/fsub/fmul/fdiv_matchTerms_frame`) — float values carry no PTX term (`SymVal.toTerm` returns `none`) |
 | `OpExtInst` (GLSL.std.450 `Exp`/`Tanh`; `Clamp` (43) as its own `Op.fclamp`) | no PTX term counterpart (float values carry none; PTX has no exp instruction in the modelled subset) | **frame-only** (`step_fext_matchTerms(Map)_frame`, `stepPaths_..._frame`, and the `fclamp` frames), plus `symFExt_sound`/`symFClamp_sound`, guards `exec_extInst_unsupported`/`exec_extInst_no_type`/`exec_fclamp_no_type`/`exec_fclamp_bad_width`; the exp/tanh value is the model's fixed Taylor approximation (no hardware agreement claimed) |
+| `OpFConvert`/`OpConvertUToF`/`OpConvertSToF`, `OpFOrd*`/`OpFUnordNotEqual`, `OpFNegate` (the FA float family, increment #7) | no PTX term counterpart for the float results; the comparisons yield the subset's 0/1 integer at the operand width | **frame-only** (`step_fconvert/ufconvert/sfconvert/fcmp/fneg_matchTerms(Map)_frame` + path frames), `symFConvert`/`symUFConvert`/`symSFConvert`/`symFNeg`/`symFCmp_sound` + the scalar/vector wrapper families, guards `exec_*_no_type`; the conversion result width is front-end-resolved in the `Op` (`wd`, the branch-target precedent), helpers `fcvtApp`/`fnegApp`/`fcmpApp` are `glslApp`-shaped with residue lemmas, `fnegApp` flips the sign bit (correct at ±0) |
 | `OpLoad`/`OpStore` | PTX memory | correspondence at the `Match`/`MatchMem` level (`SMem.concrete` ↔ memory), not terms: `symLoad/symStore_sound`, `step_load/store_sound`, `step_store_matchTerms(Map)` |
 | `OpAtomic*` | PTX atomics | `step_atom_matchTerms(Map)`, `stepPaths_atom_matchTermsMap` |
 | `OpBarrier`/`OpControlBarrier`/`OpMemoryBarrier`/`OpReturn` | `bar.sync`/`membar`/exit | `step_barrier/controlBarrier/memoryBarrier/return_matchTerms*` (frame) |
@@ -220,6 +221,16 @@ soundness for the scalar subset.
 2. **Which producer?** Triton's SPIR-V backend, glslang from GLSL, MLIR's SPIR-V
    dialect, or HIP/ROCm paths produce very different subsets. The subset to
    model should be chosen from actual produced modules, not from the spec.
+   **Resolved 2026-12-19: glslang** — ggml-vulkan's own build-time producer.
+   Five real flash-attention modules (scalar fp32/f16, dot2, MMQ int8,
+   cooperative-matrix2; SPIR-V 1.5/1.6) were compiled at pinned versions
+   (glslang 16.7.0, ggml `9be3133`) and classified instruction-by-
+   instruction against the `Op` inductive in
+   `tensorverify/spirv/producer/` — 77% modelled / 18% declarative / 5%
+   gap on the scalar path, with the prioritized gap backlog (#7 float
+   family, #8 subgroup tail, #9 GLSL ext-inst tail) recorded there.
+   Triton/MLIR deferred: they would verify a different program than
+   ggml's.
 3. **Subgroup size.** AMD waves are 32 or 64 depending on the kernel/mode;
    NVIDIA's warp is 32. Any proof about warp collectives must state the wave
    size, and kernels that assume 32 do not port unchanged.

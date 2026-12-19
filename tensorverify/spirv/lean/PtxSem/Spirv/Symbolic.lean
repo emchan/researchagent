@@ -44,6 +44,14 @@ inductive SymExpr where
   model's `glslClamp` (mirrors `fext`'s record-the-function shape, with the
   three operands). -/
   | fclamp (w : Nat) (x lo hi : SymExpr)
+  /-- Float conversion at the front-end-resolved widths (`OpFConvert`,
+  `OpConvertUToF`, `OpConvertSToF` through `fcvtApp`). -/
+  | cvtF (kind : FCvt) (ws wd : Nat) (a : SymExpr)
+  /-- Float comparison (`OpFOrd*`/`OpFUnordNotEqual` through `fcmpApp`),
+  yielding the subset's integer 0/1 at the operands' width. -/
+  | fcmp (c : FCmp) (w : Nat) (a b : SymExpr)
+  /-- Float negation (`OpFNegate` through `fnegApp`). -/
+  | fneg (w : Nat) (a : SymExpr)
   | shl (a b : SymExpr)
   | emod (a : SymExpr) (w : Nat)
   /-- Integer division at width `w`, mirroring `intBin`'s two conventions:
@@ -88,6 +96,9 @@ def SymExpr.eval (σ : Nat → Int) : SymExpr → Int
   | .fdiv w a b => (floatBin .div w (a.eval σ) (b.eval σ)).getD 0
   | .fext w inst a => (glslApp inst w (a.eval σ)).getD 0
   | .fclamp w x lo hi => (glslClamp w (x.eval σ) (lo.eval σ) (hi.eval σ)).getD 0
+  | .cvtF kind ws wd a => (fcvtApp kind ws wd (a.eval σ)).getD 0
+  | .fcmp c w a b => if fcmpApp c w (a.eval σ) (b.eval σ) then 1 else 0
+  | .fneg w a => (fnegApp w (a.eval σ)).getD 0
   | .shl a b => a.eval σ * 2 ^ (b.eval σ).toNat
   | .emod a w => a.eval σ % 2 ^ w
   | .idiv w trunc a b =>
@@ -284,6 +295,9 @@ def SymExpr.simplify : SymExpr → SymExpr
   | .fdiv w a b => .fdiv w a.simplify b.simplify
   | .fext w inst a => .fext w inst a.simplify
   | .fclamp w x lo hi => .fclamp w x.simplify lo.simplify hi.simplify
+  | .cvtF kind ws wd a => .cvtF kind ws wd a.simplify
+  | .fcmp c w a b => .fcmp c w a.simplify b.simplify
+  | .fneg w a => .fneg w a.simplify
   | .shl a b => .shl a.simplify b.simplify
   | .emod a w => .emod a.simplify w
   | .idiv w trunc a b => .idiv w trunc a.simplify b.simplify
@@ -416,6 +430,13 @@ theorem SymExpr.eval_simplify (σ : Nat → Int) : ∀ e : SymExpr, e.simplify.e
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ x, SymExpr.eval_simplify σ lo,
       SymExpr.eval_simplify σ hi]
+  | .cvtF kind ws wd a => by
+    simp only [SymExpr.simplify, SymExpr.eval, SymExpr.eval_simplify σ a]
+  | .fcmp c w a b => by
+    simp only [SymExpr.simplify, SymExpr.eval,
+      SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
+  | .fneg w a => by
+    simp only [SymExpr.simplify, SymExpr.eval, SymExpr.eval_simplify σ a]
   | .fdiv w a b => by
     simp only [SymExpr.simplify, SymExpr.eval,
       SymExpr.eval_simplify σ a, SymExpr.eval_simplify σ b]
@@ -1374,6 +1395,77 @@ theorem SymRegs.symFClamp_eq {s : SymRegs} {r x lo hi : Id} {w : Nat}
       upd s r (some (.float w (.fclamp w ex.simplify elo.simplify ehi.simplify))) := by
   simp [SymRegs.symFClamp, hx, hlo, hhi, SymVal.simplify]
 
+/-- The componentwise symbolic counterpart of `Val.mapFcvt`: the numeric
+components converted to the result width `wd`. -/
+def SymVal.mapFCvtS (kind : FCvt) (wd : Nat) : List SymVal → Option (List SymVal)
+  | [] => some []
+  | .float w e :: vs | .int w e :: vs =>
+    (SymVal.mapFCvtS kind wd vs).map fun zs =>
+      .float wd (SymExpr.cvtF kind w wd e) :: zs
+  | _ => none
+
+/-- Symbolic float conversion (`OpFConvert`/`OpConvertUToF`/
+`OpConvertSToF`): the operand's simplified expression converted to the
+front-end-resolved result width `wd` — scalar or componentwise
+(mirrors `symUConvert`'s shape dispatch). -/
+def SymRegs.symFCvt (s : SymRegs) (r a : Id) (kind : FCvt) (wd : Nat) : SymRegs :=
+  match (s a).map SymVal.simplify with
+  | some (.float w e) | some (.int w e) =>
+    upd s r (some (.float wd (SymExpr.cvtF kind w wd e)))
+  | some (.vec xs) =>
+    match SymVal.mapFCvtS kind wd xs with
+    | some zs => upd s r (some (.vec zs))
+    | none => s
+  | _ => s
+
+theorem SymRegs.symFCvt_eq_float {s : SymRegs} {r a : Id} {kind : FCvt}
+    {wd w : Nat} {e : SymExpr}
+    (ha : s a = some (.float w e)) :
+    s.symFCvt r a kind wd =
+      upd s r (some (.float wd (SymExpr.cvtF kind w wd e.simplify))) := by
+  simp [SymRegs.symFCvt, ha, SymVal.simplify]
+
+theorem SymRegs.symFCvt_eq_int {s : SymRegs} {r a : Id} {kind : FCvt}
+    {wd w : Nat} {e : SymExpr}
+    (ha : s a = some (.int w e)) :
+    s.symFCvt r a kind wd =
+      upd s r (some (.float wd (SymExpr.cvtF kind w wd e.simplify))) := by
+  simp [SymRegs.symFCvt, ha, SymVal.simplify]
+
+theorem SymRegs.symFCvt_eq_vec {s : SymRegs} {r a : Id} {kind : FCvt}
+    {wd : Nat} {xs ys : List SymVal}
+    (ha : s a = some (.vec xs)) (hz : SymVal.mapFCvtS kind wd xs = some ys) :
+    s.symFCvt r a kind wd = upd s r (some (.vec ys)) := by
+  simp [SymRegs.symFCvt, ha, SymVal.simplify, hz]
+
+/-- Symbolic `OpFNegate`: the operand's simplified float expression with
+its sign flipped through `fnegApp` (mirrors `symFExt`). -/
+def SymRegs.symFNeg (s : SymRegs) (r a : Id) : SymRegs :=
+  match (s a).map SymVal.simplify with
+  | some (.float wa e) => upd s r (some (.float wa (SymExpr.fneg wa e)))
+  | _ => s
+
+theorem SymRegs.symFNeg_eq {s : SymRegs} {r a : Id} {wa : Nat} {e : SymExpr}
+    (ha : s a = some (.float wa e)) :
+    s.symFNeg r a = upd s r (some (.float wa (SymExpr.fneg wa e.simplify))) := by
+  simp [SymRegs.symFNeg, ha, SymVal.simplify]
+
+/-- Symbolic `OpFOrd*`/`OpFUnordNotEqual`: the operands' simplified float
+expressions compared per `fcmpApp`, yielding the integer 0/1 at the
+operands' width (mirrors `symIcmp`). -/
+def SymRegs.symFCmp (s : SymRegs) (c : FCmp) (r a b : Id) : SymRegs :=
+  match (s a).map SymVal.simplify, (s b).map SymVal.simplify with
+  | some (.float wa ea), some (.float _ eb) =>
+    upd s r (some (.int wa (SymExpr.fcmp c wa ea eb)))
+  | _, _ => s
+
+theorem SymRegs.symFCmp_eq {s : SymRegs} {c : FCmp} {r a b : Id}
+    {wa wb : Nat} {ea eb : SymExpr}
+    (ha : s a = some (.float wa ea)) (hb : s b = some (.float wb eb)) :
+    s.symFCmp c r a b =
+      upd s r (some (.int wa (SymExpr.fcmp c wa ea.simplify eb.simplify))) := by
+  simp [SymRegs.symFCmp, ha, hb, SymVal.simplify]
+
 /-- A register file updated with a float value still matches a concrete
 configuration updated at the same register: the integer/pointer lookups at that
 register are impossible and the others are unchanged. -/
@@ -1705,6 +1797,373 @@ theorem symFClamp_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Con
     refine ⟨?_, hM.2⟩
     rw [SymRegs.symFClamp_eq hx hlo hhi]
     exact MatchRegs.setFloat hM.1 rfl hz
+
+/-- The concrete componentwise conversion realizes the symbolic one:
+when `Val.mapFcvt` succeeds on the concretized components, `mapFCvtS`
+produces the matching symbolic list (the `mapNotS_concrete` shape — the
+per-component bridge is `fcvtApp_emod`). -/
+theorem SymVal.mapFcvtS_concrete {σ : Nat → Int} {kind : FCvt} {wd : Nat}
+    {xs : List SymVal} {zs : List Val}
+    (hcon : Val.mapFcvt kind wd (xs.map (SymVal.concrete σ)) = some zs) :
+    ∃ zs', SymVal.mapFCvtS kind wd xs = some zs' ∧
+      zs = zs'.map (SymVal.concrete σ) := by
+  induction xs generalizing zs with
+  | nil =>
+    simp [Val.mapFcvt] at hcon
+    subst hcon
+    exact ⟨[], rfl, rfl⟩
+  | cons x xs ih =>
+    cases x with
+    | float w1 e1 =>
+      simp only [Val.mapFcvt, SymVal.concrete, List.map_cons] at hcon
+      cases hz : fcvtApp kind w1 wd (SymExpr.eval σ e1 % 2 ^ w1) with
+      | none => simp [hz] at hcon
+      | some z =>
+        cases hzt : Val.mapFcvt kind wd (xs.map (SymVal.concrete σ)) with
+        | none => simp [hz, hzt] at hcon
+        | some zst =>
+          simp only [hz, hzt, Option.map_some, Option.some.injEq] at hcon
+          subst hcon
+          rw [fcvtApp_emod kind w1 wd (SymExpr.eval σ e1)] at hz
+          obtain ⟨zs', hmap, heq⟩ := @ih zst hzt
+          refine ⟨.float wd (SymExpr.cvtF kind w1 wd e1) :: zs', ?_, ?_⟩
+          · simp [SymVal.mapFCvtS, hmap]
+          · simp only [List.map_cons, SymVal.concrete, SymExpr.eval, hz,
+              Option.getD_some, heq]
+    | int w1 e1 =>
+      simp only [Val.mapFcvt, SymVal.concrete, List.map_cons] at hcon
+      cases hz : fcvtApp kind w1 wd (SymExpr.eval σ e1 % 2 ^ w1) with
+      | none => simp [hz] at hcon
+      | some z =>
+        cases hzt : Val.mapFcvt kind wd (xs.map (SymVal.concrete σ)) with
+        | none => simp [hz, hzt] at hcon
+        | some zst =>
+          simp only [hz, hzt, Option.map_some, Option.some.injEq] at hcon
+          subst hcon
+          rw [fcvtApp_emod kind w1 wd (SymExpr.eval σ e1)] at hz
+          obtain ⟨zs', hmap, heq⟩ := @ih zst hzt
+          refine ⟨.float wd (SymExpr.cvtF kind w1 wd e1) :: zs', ?_, ?_⟩
+          · simp [SymVal.mapFCvtS, hmap]
+          · simp only [List.map_cons, SymVal.concrete, SymExpr.eval, hz,
+              Option.getD_some, heq]
+    | ptr sc a1 => simp [Val.mapFcvt, SymVal.concrete] at hcon
+    | vec xs2 => simp [Val.mapFcvt, SymVal.concrete] at hcon
+
+/-- **Step soundness for `OpFConvert`** (scalar float operand): the
+concrete side re-encodes at the resolved width through `fcvtApp`; the
+symbolic side records the same function in `SymExpr.cvtF` — the
+`hsame`/`hz` bridge of `symFExt_sound`. -/
+theorem symFConvert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : s a = some (.float ws e))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    Match σ (s.symFCvt r a .f2f wd) sm c' := by
+  have hca : c.vals a = some (.float (e.eval σ % 2 ^ ws) ws) :=
+    hM.1.2.2.1 a ws e ha
+  simp only [exec, hty, hca, ite_true] at hexec
+  cases hf : fcvtApp .f2f ws wd (e.eval σ % 2 ^ ws) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    have hsame : fcvtApp .f2f ws wd (e.eval σ) = some z := by
+      rw [← fcvtApp_emod .f2f ws wd (e.eval σ)]
+      exact hf
+    have hz : z % 2 ^ wd =
+        (SymExpr.cvtF .f2f ws wd e.simplify).eval σ % 2 ^ wd := by
+      simp only [SymExpr.eval, SymExpr.eval_simplify σ e, hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFCvt_eq_float ha]
+    exact MatchRegs.setFloat hM.1 rfl hz
+
+/-- **Step soundness for `OpFConvert` on vectors**: the componentwise
+bridge is `mapFcvtS_concrete`, and the `Match` update is positionally
+`MatchVec`. -/
+theorem symFConvert_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : s a = some (.vec xs))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    Match σ (s.symFCvt r a .f2f wd) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) :=
+    hM.1.2.2.2 a xs ha
+  simp only [exec, hty, hca, htc, true_and] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.mapFcvt .f2f wd (xs.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zsC =>
+      intro hexec
+      cases hexec
+      obtain ⟨zsS, hsym, heq⟩ := SymVal.mapFcvtS_concrete hz
+      rw [SymRegs.symFCvt_eq_vec ha hsym]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j f' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for `OpConvertUToF`** (scalar unsigned operand). -/
+theorem symUFConvert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : s a = some (.int ws e))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    Match σ (s.symFCvt r a .u2f wd) sm c' := by
+  have hca : c.vals a = some (.int (e.eval σ % 2 ^ ws) ws) :=
+    hM.1.1 a ws e ha
+  simp only [exec, hty, hca, ite_true] at hexec
+  cases hf : fcvtApp .u2f ws wd (e.eval σ % 2 ^ ws) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    have hsame : fcvtApp .u2f ws wd (e.eval σ) = some z := by
+      rw [← fcvtApp_emod .u2f ws wd (e.eval σ)]
+      exact hf
+    have hz : z % 2 ^ wd =
+        (SymExpr.cvtF .u2f ws wd e.simplify).eval σ % 2 ^ wd := by
+      simp only [SymExpr.eval, SymExpr.eval_simplify σ e, hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFCvt_eq_int ha]
+    exact MatchRegs.setFloat hM.1 rfl hz
+
+/-- **Step soundness for `OpConvertUToF` on vectors. -/
+theorem symUFConvert_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : s a = some (.vec xs))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    Match σ (s.symFCvt r a .u2f wd) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) :=
+    hM.1.2.2.2 a xs ha
+  simp only [exec, hty, hca, htc, true_and] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.mapFcvt .u2f wd (xs.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zsC =>
+      intro hexec
+      cases hexec
+      obtain ⟨zsS, hsym, heq⟩ := SymVal.mapFcvtS_concrete hz
+      rw [SymRegs.symFCvt_eq_vec ha hsym]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j f' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for `OpConvertSToF`** (scalar signed operand). -/
+theorem symSFConvert_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : s a = some (.int ws e))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    Match σ (s.symFCvt r a .s2f wd) sm c' := by
+  have hca : c.vals a = some (.int (e.eval σ % 2 ^ ws) ws) :=
+    hM.1.1 a ws e ha
+  simp only [exec, hty, hca, ite_true] at hexec
+  cases hf : fcvtApp .s2f ws wd (e.eval σ % 2 ^ ws) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    have hsame : fcvtApp .s2f ws wd (e.eval σ) = some z := by
+      rw [← fcvtApp_emod .s2f ws wd (e.eval σ)]
+      exact hf
+    have hz : z % 2 ^ wd =
+        (SymExpr.cvtF .s2f ws wd e.simplify).eval σ % 2 ^ wd := by
+      simp only [SymExpr.eval, SymExpr.eval_simplify σ e, hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFCvt_eq_int ha]
+    exact MatchRegs.setFloat hM.1 rfl hz
+
+/-- **Step soundness for `OpConvertSToF` on vectors. -/
+theorem symSFConvert_vector_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : s a = some (.vec xs))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    Match σ (s.symFCvt r a .s2f wd) sm c' := by
+  have hca : c.vals a = some (.vec (xs.map (SymVal.concrete σ))) :=
+    hM.1.2.2.2 a xs ha
+  simp only [exec, hty, hca, htc, true_and] at hexec
+  split at hexec
+  · next hlen =>
+    revert hexec
+    generalize hz : Val.mapFcvt .s2f wd (xs.map (SymVal.concrete σ)) = e
+    cases e with
+    | none => intro hexec; simp at hexec
+    | some zsC =>
+      intro hexec
+      cases hexec
+      obtain ⟨zsS, hsym, heq⟩ := SymVal.mapFcvtS_concrete hz
+      rw [SymRegs.symFCvt_eq_vec ha hsym]
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+      · intro j w' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.1 j w' e' hj
+      · intro j sc a' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.1 j sc a' hj
+      · intro j f' e' hj
+        by_cases hjr : j = r
+        · subst hjr; rw [upd_same] at hj; cases hj
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.1 j f' e' hj
+      · intro j xs' hj
+        by_cases hjr : j = r
+        · subst hjr
+          rw [upd_same] at hj
+          cases hj
+          rw [Config.setVal_vals, heq]
+        · rw [upd_ne _ _ _ hjr] at hj; rw [Config.setVal_vals_ne hjr]
+          exact hM.1.2.2.2 j xs' hj
+  · next hlen => simp at hexec
+
+/-- **Step soundness for `OpFNegate`**: `fnegApp` flips the sign bit on
+both sides. -/
+theorem symFNeg_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {w : Nat} {e : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : s a = some (.float w e))
+    (hexec : exec (.fneg ty r a) c = .next c') :
+    Match σ (s.symFNeg r a) sm c' := by
+  have hca : c.vals a = some (.float (e.eval σ % 2 ^ w) w) :=
+    hM.1.2.2.1 a w e ha
+  simp only [exec, hty, hca, ite_true] at hexec
+  cases hf : fnegApp w (e.eval σ % 2 ^ w) with
+  | none => simp [hf] at hexec
+  | some z =>
+    simp [hf] at hexec
+    cases hexec
+    have hsame : fnegApp w (e.eval σ) = some z := by
+      rw [← fnegApp_emod w (e.eval σ)]
+      exact hf
+    have hz : z % 2 ^ w =
+        (SymExpr.fneg w e.simplify).eval σ % 2 ^ w := by
+      simp only [SymExpr.eval, SymExpr.eval_simplify σ e, hsame, Option.getD_some]
+    refine ⟨?_, hM.2⟩
+    rw [SymRegs.symFNeg_eq ha]
+    exact MatchRegs.setFloat hM.1 rfl hz
+
+/-- **Step soundness for `OpFOrd*`/`OpFUnordNotEqual`**: the boolean
+result is the integer 0/1 at the operands' width, bridged by
+`fcmpApp_emod` (the `symIcmp_sound` shape). -/
+theorem symFCmp_sound {σ : Nat → Int} {s : SymRegs} {sm : SMem} {c c' : Config}
+    {ty r a b w : Nat} {cmp : FCmp} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : Match σ s sm c)
+    (hty : c.types ty = some .bool)
+    (ha : s a = some (.float wa ea)) (hb : s b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fcmp cmp ty r a b) c = .next c') :
+    Match σ (s.symFCmp cmp r a b) sm c' := by
+  have hca : c.vals a = some (.float (ea.eval σ % 2 ^ w) w) := by
+    simpa [hwa] using hM.1.2.2.1 a wa ea ha
+  have hcb : c.vals b = some (.float (eb.eval σ % 2 ^ w) w) := by
+    simpa [hwb] using hM.1.2.2.1 b wb eb hb
+  simp only [exec, hty, hca, hcb, ite_true] at hexec
+  cases hexec
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, hM.2⟩
+  · intro j w' e' hj
+    rw [SymRegs.symFCmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+      rw [Config.setVal_vals, hwa]
+      rw [fcmpApp_emod cmp w (ea.eval σ) (eb.eval σ)]
+      simp only [SymExpr.eval, SymExpr.eval_simplify σ ea,
+        SymExpr.eval_simplify σ eb]
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.1 j w' e' hj
+  · intro j sc a' hj
+    rw [SymRegs.symFCmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.1 j sc a' hj
+  · intro j f' e' hj
+    rw [SymRegs.symFCmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.1 j f' e' hj
+  · intro j xs hj
+    rw [SymRegs.symFCmp_eq ha hb] at hj
+    by_cases hjr : j = r
+    · subst hjr
+      rw [upd_same] at hj
+      cases hj
+    · rw [upd_ne _ _ _ hjr] at hj
+      rw [Config.setVal_vals_ne hjr]
+      exact hM.1.2.2.2 j xs hj
 
 /-- Equal-length lists dot to `some`. -/
 theorem dotProd_some {xs ys : List Int} (h : xs.length = ys.length) :
@@ -3338,6 +3797,11 @@ def SymRegs.stepRegs (s : SymRegs) (sm : SMem) : Op → SymRegs
   | .fbin .div _ r a b => s.symFDiv r a b
   | .extInst _ r _ inst arg => s.symFExt r inst arg
   | .fclamp _ r x lo hi => s.symFClamp r x lo hi
+  | .fconvert _ r a wd => s.symFCvt r a .f2f wd
+  | .ufconvert _ r a wd => s.symFCvt r a .u2f wd
+  | .sfconvert _ r a wd => s.symFCvt r a .s2f wd
+  | .fcmp c _ r a b => s.symFCmp c r a b
+  | .fneg _ r a => s.symFNeg r a
   | .udot _ r a b packed => s.symIDot false packed r a b
   | .sdot _ r a b packed => s.symIDot true packed r a b
   | .select _ r cond obj1 obj2 => s.symSelect r cond obj1 obj2
@@ -7081,264 +7545,355 @@ theorem stepPaths_fclamp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c
   stepPaths_sound_of_step (by intro ty r p h; cases h)
     (step_fclamp_sound hM hty hx hw1 hlo hw2 hhi hw3 hexec)
 
-/-- Path-sensitive step soundness for `OpSelect`. -/
-theorem stepPaths_select_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r cond obj1 obj2 : Id} {w : Nat} {ec e1 e2 : SymExpr}
+/-- Step soundness for `.fconvert ty r a wd` through `SymState`. -/
+theorem step_fconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
     (hM : MatchWith σ st sm c)
-    (hcond : st.regs cond = some (.int w ec))
-    (h1 : st.regs obj1 = some (.int w e1)) (h2 : st.regs obj2 = some (.int w e2))
-    (hexec : exec (.select ty r cond obj1 obj2) c = .next c') :
-    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.select ty r cond obj1 obj2) → Holds σ st'.path →
-      MatchWith σ st' sm' c' :=
-  stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_select_sound hM hcond h1 h2 hexec)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.float ws e))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.step sm (.fconvert ty r a wd)).1 (st.step sm (.fconvert ty r a wd)).2 c' :=
+  ⟨symFConvert_sound hM.1 hty ha hexec, hM.2⟩
 
-/-- Path-sensitive step soundness for `OpSNegate`. -/
-theorem stepPaths_neg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r a : Id} {w : Nat} {sg : Bool} {e : SymExpr}
+/-- The simplified `.fconvert ty r a wd` step is sound. -/
+theorem stepSimp_fconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
     (hM : MatchWith σ st sm c)
-    (hty : c.types ty = some (.int w sg))
-    (ha : st.regs a = some (.int w e))
-    (hexec : exec (.ineg ty r a) c = .next c') :
-    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ineg ty r a) → Holds σ st'.path →
-      MatchWith σ st' sm' c' :=
-  stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_neg_sound hM hty ha hexec)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.float ws e))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fconvert ty r a wd)).1 (st.stepSimp sm (.fconvert ty r a wd)).2 c' :=
+  simplify_matchWith_sound (step_fconvert_sound hM hty ha hexec)
 
-/-- Path-sensitive step soundness for `OpCopyObject`. -/
-theorem stepPaths_copy_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r a : Id} {v : SymVal}
+/-- The pre-simplified `.fconvert ty r a wd` step is sound. -/
+theorem stepPre_fconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
     (hM : MatchWith σ st sm c)
-    (ha : st.regs a = some v)
-    (hexec : exec (.copy ty r a) c = .next c') :
-    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.copy ty r a) → Holds σ st'.path →
-      MatchWith σ st' sm' c' :=
-  stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_copy_sound hM ha hexec)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.simplify.regs a = some (.float ws e))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fconvert ty r a wd)).1 (st.stepPre sm (.fconvert ty r a wd)).2 c' :=
+  step_fconvert_sound (simplify_matchWith_sound hM) hty ha hexec
 
-/-- Path-sensitive step soundness for `OpUConvert`. -/
-theorem stepPaths_uconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r a : Id} {w : Nat} {sg : Bool} {e : SymExpr}
+/-- Path-sensitive `.fconvert ty r a wd` step soundness. -/
+theorem stepPaths_fconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
     (hM : MatchWith σ st sm c)
-    (hty : c.types ty = some (.int w sg))
-    (ha : st.regs a = some (.int w e))
-    (hexec : exec (.uconvert ty r a) c = .next c') :
-    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.uconvert ty r a) → Holds σ st'.path →
-      MatchWith σ st' sm' c' :=
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.float ws e))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fconvert ty r a wd) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_uconvert_sound hM hty ha hexec)
+    (step_fconvert_sound hM hty ha hexec)
 
-/-- Path-sensitive step soundness for `OpSConvert`. -/
-theorem stepPaths_sconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r a : Id} {w : Nat} {sg : Bool} {e : SymExpr}
+/-- Step soundness for `.fconvert ty r a wd` on vectors through `SymState`. -/
+theorem step_fconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
     (hM : MatchWith σ st sm c)
-    (hty : c.types ty = some (.int w sg))
-    (ha : st.regs a = some (.int w e))
-    (hexec : exec (.sconvert ty r a) c = .next c') :
-    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.sconvert ty r a) → Holds σ st'.path →
-      MatchWith σ st' sm' c' :=
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.step sm (.fconvert ty r a wd)).1 (st.step sm (.fconvert ty r a wd)).2 c' :=
+  ⟨symFConvert_vector_sound hM.1 hty htc ha hexec, hM.2⟩
+
+/-- The simplified `.fconvert ty r a wd` vector step is sound. -/
+theorem stepSimp_fconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fconvert ty r a wd)).1 (st.stepSimp sm (.fconvert ty r a wd)).2 c' :=
+  simplify_matchWith_sound (step_fconvert_vector_sound hM hty htc ha hexec)
+
+/-- The pre-simplified `.fconvert ty r a wd` vector step is sound. -/
+theorem stepPre_fconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.simplify.regs a = some (.vec xs))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fconvert ty r a wd)).1 (st.stepPre sm (.fconvert ty r a wd)).2 c' :=
+  step_fconvert_vector_sound (simplify_matchWith_sound hM) hty htc ha hexec
+
+/-- Path-sensitive `.fconvert ty r a wd` vector step soundness. -/
+theorem stepPaths_fconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.fconvert ty r a wd) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fconvert ty r a wd) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
   stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_sconvert_sound hM hty ha hexec)
+    (step_fconvert_vector_sound hM hty htc ha hexec)
 
-/-- Path-sensitive step soundness for `OpShiftLeftLogical`. -/
-theorem stepPaths_shl_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r a b : Id} {w : Nat} {sg : Bool} {wa wb : Nat} {ea eb : SymExpr}
+/-- Step soundness for `.ufconvert ty r a wd` through `SymState`. -/
+theorem step_ufconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
     (hM : MatchWith σ st sm c)
-    (hty : c.types ty = some (.int w sg))
-    (ha : st.regs a = some (.int wa ea)) (hb : st.regs b = some (.int wb eb))
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.int ws e))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.step sm (.ufconvert ty r a wd)).1 (st.step sm (.ufconvert ty r a wd)).2 c' :=
+  ⟨symUFConvert_sound hM.1 hty ha hexec, hM.2⟩
+
+/-- The simplified `.ufconvert ty r a wd` step is sound. -/
+theorem stepSimp_ufconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.int ws e))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.ufconvert ty r a wd)).1 (st.stepSimp sm (.ufconvert ty r a wd)).2 c' :=
+  simplify_matchWith_sound (step_ufconvert_sound hM hty ha hexec)
+
+/-- The pre-simplified `.ufconvert ty r a wd` step is sound. -/
+theorem stepPre_ufconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.simplify.regs a = some (.int ws e))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepPre sm (.ufconvert ty r a wd)).1 (st.stepPre sm (.ufconvert ty r a wd)).2 c' :=
+  step_ufconvert_sound (simplify_matchWith_sound hM) hty ha hexec
+
+/-- Path-sensitive `.ufconvert ty r a wd` step soundness. -/
+theorem stepPaths_ufconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.int ws e))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ufconvert ty r a wd) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_ufconvert_sound hM hty ha hexec)
+
+/-- Step soundness for `.ufconvert ty r a wd` on vectors through `SymState`. -/
+theorem step_ufconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.step sm (.ufconvert ty r a wd)).1 (st.step sm (.ufconvert ty r a wd)).2 c' :=
+  ⟨symUFConvert_vector_sound hM.1 hty htc ha hexec, hM.2⟩
+
+/-- The simplified `.ufconvert ty r a wd` vector step is sound. -/
+theorem stepSimp_ufconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.ufconvert ty r a wd)).1 (st.stepSimp sm (.ufconvert ty r a wd)).2 c' :=
+  simplify_matchWith_sound (step_ufconvert_vector_sound hM hty htc ha hexec)
+
+/-- The pre-simplified `.ufconvert ty r a wd` vector step is sound. -/
+theorem stepPre_ufconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.simplify.regs a = some (.vec xs))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepPre sm (.ufconvert ty r a wd)).1 (st.stepPre sm (.ufconvert ty r a wd)).2 c' :=
+  step_ufconvert_vector_sound (simplify_matchWith_sound hM) hty htc ha hexec
+
+/-- Path-sensitive `.ufconvert ty r a wd` vector step soundness. -/
+theorem stepPaths_ufconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.ufconvert ty r a wd) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.ufconvert ty r a wd) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_ufconvert_vector_sound hM hty htc ha hexec)
+
+/-- Step soundness for `.sfconvert ty r a wd` through `SymState`. -/
+theorem step_sfconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.int ws e))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.step sm (.sfconvert ty r a wd)).1 (st.step sm (.sfconvert ty r a wd)).2 c' :=
+  ⟨symSFConvert_sound hM.1 hty ha hexec, hM.2⟩
+
+/-- The simplified `.sfconvert ty r a wd` step is sound. -/
+theorem stepSimp_sfconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.int ws e))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.sfconvert ty r a wd)).1 (st.stepSimp sm (.sfconvert ty r a wd)).2 c' :=
+  simplify_matchWith_sound (step_sfconvert_sound hM hty ha hexec)
+
+/-- The pre-simplified `.sfconvert ty r a wd` step is sound. -/
+theorem stepPre_sfconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.simplify.regs a = some (.int ws e))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepPre sm (.sfconvert ty r a wd)).1 (st.stepPre sm (.sfconvert ty r a wd)).2 c' :=
+  step_sfconvert_sound (simplify_matchWith_sound hM) hty ha hexec
+
+/-- Path-sensitive `.sfconvert ty r a wd` step soundness. -/
+theorem stepPaths_sfconvert_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {wd ws : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float wd))
+    (ha : st.regs a = some (.int ws e))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.sfconvert ty r a wd) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_sfconvert_sound hM hty ha hexec)
+
+/-- Step soundness for `.sfconvert ty r a wd` on vectors through `SymState`. -/
+theorem step_sfconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.step sm (.sfconvert ty r a wd)).1 (st.step sm (.sfconvert ty r a wd)).2 c' :=
+  ⟨symSFConvert_vector_sound hM.1 hty htc ha hexec, hM.2⟩
+
+/-- The simplified `.sfconvert ty r a wd` vector step is sound. -/
+theorem stepSimp_sfconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.sfconvert ty r a wd)).1 (st.stepSimp sm (.sfconvert ty r a wd)).2 c' :=
+  simplify_matchWith_sound (step_sfconvert_vector_sound hM hty htc ha hexec)
+
+/-- The pre-simplified `.sfconvert ty r a wd` vector step is sound. -/
+theorem stepPre_sfconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.simplify.regs a = some (.vec xs))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    MatchWith σ (st.stepPre sm (.sfconvert ty r a wd)).1 (st.stepPre sm (.sfconvert ty r a wd)).2 c' :=
+  step_sfconvert_vector_sound (simplify_matchWith_sound hM) hty htc ha hexec
+
+/-- Path-sensitive `.sfconvert ty r a wd` vector step soundness. -/
+theorem stepPaths_sfconvert_vector_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a comp : Id} {n wd : Nat} {xs : List SymVal}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.vector comp n))
+    (htc : c.types comp = some (.float wd))
+    (ha : st.regs a = some (.vec xs))
+    (hexec : exec (.sfconvert ty r a wd) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.sfconvert ty r a wd) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_sfconvert_vector_sound hM hty htc ha hexec)
+
+/-- Step soundness for `.fcmp cmp ty r a b` through `SymState`. -/
+theorem step_fcmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : FCmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
     (hwa : wa = w) (hwb : wb = w)
-    (hexec : exec (.shl ty r a b) c = .next c') :
-    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.shl ty r a b) → Holds σ st'.path →
-      MatchWith σ st' sm' c' :=
-  stepPaths_sound_of_step (by intro ty r p h; cases h)
-    (step_shl_sound hM hty ha hb hwa hwb hexec)
+    (hexec : exec (.fcmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.step sm (.fcmp cmp ty r a b)).1 (st.step sm (.fcmp cmp ty r a b)).2 c' :=
+  ⟨symFCmp_sound hM.1 hty ha hb hwa hwb hexec, hM.2⟩
 
-/-- Path-sensitive load step for the default engine: the `loadPaths` outcomes,
-or, when no write targets the read's storage class, one outcome binding the
-result to zero (the model's value for initial memory, an explicit hypothesis of
-the soundness theorem). -/
-def SymState.loadStep (st : SymState) (sm : SMem) (r p : Id) (w : Nat) :
-    List (SymState × SMem) :=
-  match st.regs p with
-  | some (.ptr sc ae) =>
-    match (sm.loadPaths sc ae).map (fun (v, pc) =>
-        ({ st with regs := upd st.regs r (some v), path := pc ++ st.path }, sm)) with
-    | [] => [({ st with regs := upd st.regs r (some (.int w (.const 0))) }, sm)]
-    | outs => outs
-  | _ => []
-
-theorem SymState.loadStep_not_ptr (st : SymState) (sm : SMem) (r p : Id) (w : Nat)
-    (hp : ∀ sc ae, st.regs p ≠ some (.ptr sc ae)) : st.loadStep sm r p w = [] := by
-  unfold SymState.loadStep
-  cases h : st.regs p with
-  | none => simp
-  | some v =>
-    cases v with
-    | ptr sc ae => exact (hp sc ae h).elim
-    | int w0 e => simp
-    | float w0 e => simp
-    | vec xs0 => simp
-
-/-- Path-sensitive load outcomes preserve symbolic memory. -/
-theorem SymState.loadStep_mem (st : SymState) (sm : SMem) (r p : Id) (w : Nat) :
-    ∀ x ∈ st.loadStep sm r p w, x.2 = sm := by
-  intro x hx
-  simp only [SymState.loadStep] at hx
-  split at hx
-  · next sc ae hp =>
-    revert hx
-    cases houts : (sm.loadPaths sc ae).map (fun (vp, pc) =>
-        ({ st with regs := upd st.regs r (some vp), path := pc ++ st.path }, sm)) with
-    | nil =>
-      intro hx
-      simp only [houts, List.mem_cons, List.not_mem_nil, or_false] at hx
-      subst hx; rfl
-    | cons _ _ =>
-      intro hx
-      simp only [houts, List.mem_cons] at hx
-      rcases hx with rfl | hx
-      · have hm : x ∈ (sm.loadPaths sc ae).map (fun (vp, pc) =>
-            ({ st with regs := upd st.regs r (some vp), path := pc ++ st.path }, sm)) := by
-          rw [houts]; exact List.mem_cons_self
-        rcases List.mem_map.mp hm with ⟨⟨v0, pc0⟩, _, rfl⟩
-        rfl
-      · have hm : x ∈ (sm.loadPaths sc ae).map (fun (vp, pc) =>
-            ({ st with regs := upd st.regs r (some vp), path := pc ++ st.path }, sm)) := by
-          rw [houts]; exact List.mem_cons_of_mem _ hx
-        rcases List.mem_map.mp hm with ⟨⟨v0, pc0⟩, _, rfl⟩
-        rfl
-  · simp at hx
-
-/-- Path-sensitive load outcomes extend (preserve) the parent path condition. -/
-theorem SymState.loadStep_path_mono (st : SymState) (sm : SMem) (r p : Id) (w : Nat) :
-    ∀ x ∈ st.loadStep sm r p w, ∀ c ∈ st.path, c ∈ x.1.path := by
-  intro x hx c hc
-  simp only [SymState.loadStep] at hx
-  split at hx
-  · next sc ae hp =>
-    revert hx
-    cases houts : (sm.loadPaths sc ae).map (fun (vp, pc) =>
-        ({ st with regs := upd st.regs r (some vp), path := pc ++ st.path }, sm)) with
-    | nil =>
-      intro hx
-      simp only [houts, List.mem_cons, List.not_mem_nil, or_false] at hx
-      subst hx
-      exact hc
-    | cons _ _ =>
-      intro hx
-      simp only [houts, List.mem_cons] at hx
-      rcases hx with rfl | hx
-      · have hm : x ∈ (sm.loadPaths sc ae).map (fun (vp, pc) =>
-            ({ st with regs := upd st.regs r (some vp), path := pc ++ st.path }, sm)) := by
-          rw [houts]; exact List.mem_cons_self
-        rcases List.mem_map.mp hm with ⟨⟨v0, pc0⟩, _, rfl⟩
-        simp [List.mem_append, hc]
-      · have hm : x ∈ (sm.loadPaths sc ae).map (fun (vp, pc) =>
-            ({ st with regs := upd st.regs r (some vp), path := pc ++ st.path }, sm)) := by
-          rw [houts]; exact List.mem_cons_of_mem _ hx
-        rcases List.mem_map.mp hm with ⟨⟨v0, pc0⟩, _, rfl⟩
-        simp [List.mem_append, hc]
-  · simp at hx
-
-/-- Path-carrying loadPaths outcomes extend (preserve) the parent path condition. -/
-theorem SymState.loadPaths_path_mono (st : SymState) (sm : SMem) (r p : Id) :
-    ∀ x ∈ st.loadPaths sm r p, ∀ c ∈ st.path, c ∈ x.1.path := by
-  intro x hx c hc
-  unfold SymState.loadPaths at hx
-  cases hp : st.regs p with
-  | none => simp [hp] at hx
-  | some v =>
-    cases v with
-    | int _ _ => simp [hp] at hx
-    | float _ _ => simp [hp] at hx
-    | vec _ => simp [hp] at hx
-    | ptr sc ae =>
-      simp only [hp, List.mem_map] at hx
-      rcases hx with ⟨⟨v0, pc0⟩, _, rfl⟩
-      simp [List.mem_append, hc]
-
-/-- Store then path-sensitive loadStep (same symbolic address): returns the
-stored value (path-carrying). -/
-theorem step_store_then_loadStep_same (st : SymState) (sm : SMem)
-    (p v r : Id) (w : Nat) {sc : StorageClass} {ae : SymExpr} {vv : SymVal}
-    (hp : st.regs p = some (.ptr sc ae)) (hv : st.regs v = some vv) :
-    let (st1, sm1) := st.step sm (.store p v)
-    st1.loadStep sm1 r p w = [({ st1 with regs := upd st1.regs r (some vv), path := st1.path }, sm1)] := by
-  simp [SymState.step, SymRegs.stepRegs, SymRegs.stepMem, SymRegs.symStore, hp, hv,
-    SymState.loadStep, SymState.loadPaths, SMem.loadPaths, SMem.store]
-/-- **Path-sensitive default load step soundness.** Every outcome is sound if
-its path condition holds, given that the read's address is nonnegative and,
-when no symbolic write targets it, initial memory there is zero. -/
-theorem loadStep_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
-    {ty r p : Id} {sc : StorageClass} {ae : SymExpr} {w : Nat} {sg : Bool}
+/-- The simplified `.fcmp cmp ty r a b` step is sound. -/
+theorem stepSimp_fcmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : FCmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
     (hM : MatchWith σ st sm c)
-    (hp : st.regs p = some (.ptr sc ae))
-    (hty : c.types ty = some (.int w sg))
-    (hnn : ∀ q ∈ sm, 0 ≤ q.2.1.eval σ)
-    (hae : 0 ≤ ae.eval σ)
-    (hzero : c.mem sc (ae.eval σ).toNat = some (.int 0 w))
-    (hexec : exec (.load ty r p) c = .next c') :
-    ∀ out ∈ st.loadStep sm r p w, Holds σ out.1.path → MatchWith σ out.1 out.2 c' := by
-  intro out hout hpath
-  cases hlp : sm.loadPaths sc ae with
-  | nil =>
-    simp only [SymState.loadStep, hp, hlp, List.map_nil, List.mem_singleton] at hout
-    cases hout
-    have hcp : c.vals p = some (.ptr sc (ae.eval σ).toNat) := hM.1.1.2.1 p sc ae hp
-    simp only [exec, hty, hcp, hzero] at hexec
-    rw [show (SpvTy.int w sg).fits (Val.int 0 w) = true by simp [SpvTy.fits]] at hexec
-    simp only [ite_true, true_and] at hexec
-    cases hexec
-    refine ⟨⟨⟨?_, ?_, ?_, ?_⟩, hM.1.2⟩, hpath⟩
-    · intro j w' e' hj
-      by_cases hjr : j = r
-      · subst hjr
-        change upd st.regs j (some (.int w (.const 0))) j = some (.int w' e') at hj
-        rw [upd_same] at hj
-        cases hj
-        rw [Config.setVal_vals]
-        exact congrArg (fun z => some (Val.int z w)) (by
-          rw [SymExpr.eval]
-          exact (Int.zero_emod _).symm)
-      · change upd st.regs r (some (.int w (.const 0))) j = some (.int w' e') at hj
-        rw [upd_ne _ _ _ hjr] at hj
-        rw [Config.setVal_vals_ne hjr]
-        exact hM.1.1.1 j w' e' hj
-    · intro j sc' a' hj
-      by_cases hjr : j = r
-      · subst hjr
-        change upd st.regs j (some (.int w (.const 0))) j = some (.ptr sc' a') at hj
-        rw [upd_same] at hj
-        cases hj
-      · change upd st.regs r (some (.int w (.const 0))) j = some (.ptr sc' a') at hj
-        rw [upd_ne _ _ _ hjr] at hj
-        rw [Config.setVal_vals_ne hjr]
-        exact hM.1.1.2.1 j sc' a' hj
-    · intro j w' e' hj
-      by_cases hjr : j = r
-      · subst hjr
-        change upd st.regs j (some (.int w (.const 0))) j = some (.float w' e') at hj
-        rw [upd_same] at hj
-        cases hj
-      · change upd st.regs r (some (.int w (.const 0))) j = some (.float w' e') at hj
-        rw [upd_ne _ _ _ hjr] at hj
-        rw [Config.setVal_vals_ne hjr]
-        exact hM.1.1.2.2.1 j w' e' hj
-    · intro j xs hj
-      by_cases hjr : j = r
-      · subst hjr
-        change upd st.regs j (some (.int w (.const 0))) j = some (.vec xs) at hj
-        rw [upd_same] at hj
-        cases hj
-      · change upd st.regs r (some (.int w (.const 0))) j = some (.vec xs) at hj
-        rw [upd_ne _ _ _ hjr] at hj
-        rw [Config.setVal_vals_ne hjr]
-        exact hM.1.1.2.2.2 j xs hj
-  | cons head rest =>
-    have hmem : out ∈ st.loadPaths sm r p := by
-      simp only [SymState.loadPaths, hp]
-      rw [hlp]
-      simpa [SymState.loadStep, hp, hlp] using hout
-    exact symLoadPaths_step_sound hM hp hty hnn hae hexec out.1 out.2 hmem hpath
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fcmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fcmp cmp ty r a b)).1 (st.stepSimp sm (.fcmp cmp ty r a b)).2 c' :=
+  simplify_matchWith_sound (step_fcmp_sound hM hty ha hb hwa hwb hexec)
 
-end PtxSem.Spirv
+/-- The pre-simplified `.fcmp cmp ty r a b` step is sound. -/
+theorem stepPre_fcmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : FCmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.simplify.regs a = some (.float wa ea))
+    (hb : st.simplify.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fcmp cmp ty r a b) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fcmp cmp ty r a b)).1 (st.stepPre sm (.fcmp cmp ty r a b)).2 c' :=
+  step_fcmp_sound (simplify_matchWith_sound hM) hty ha hb hwa hwb hexec
+
+/-- Path-sensitive `.fcmp cmp ty r a b` step soundness. -/
+theorem stepPaths_fcmp_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {cmp : FCmp} {ty r a b w : Nat} {wa wb : Nat} {ea eb : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some .bool)
+    (ha : st.regs a = some (.float wa ea)) (hb : st.regs b = some (.float wb eb))
+    (hwa : wa = w) (hwb : wb = w)
+    (hexec : exec (.fcmp cmp ty r a b) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fcmp cmp ty r a b) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fcmp_sound hM hty ha hb hwa hwb hexec)
+
+/-- Step soundness for `.fneg ty r a` through `SymState`. -/
+theorem step_fneg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {w : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float w e))
+    (hexec : exec (.fneg ty r a) c = .next c') :
+    MatchWith σ (st.step sm (.fneg ty r a)).1 (st.step sm (.fneg ty r a)).2 c' :=
+  ⟨symFNeg_sound hM.1 hty ha hexec, hM.2⟩
+
+/-- The simplified `.fneg ty r a` step is sound. -/
+theorem stepSimp_fneg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {w : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float w e))
+    (hexec : exec (.fneg ty r a) c = .next c') :
+    MatchWith σ (st.stepSimp sm (.fneg ty r a)).1 (st.stepSimp sm (.fneg ty r a)).2 c' :=
+  simplify_matchWith_sound (step_fneg_sound hM hty ha hexec)
+
+/-- The pre-simplified `.fneg ty r a` step is sound. -/
+theorem stepPre_fneg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {w : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.simplify.regs a = some (.float w e))
+    (hexec : exec (.fneg ty r a) c = .next c') :
+    MatchWith σ (st.stepPre sm (.fneg ty r a)).1 (st.stepPre sm (.fneg ty r a)).2 c' :=
+  step_fneg_sound (simplify_matchWith_sound hM) hty ha hexec
+
+/-- Path-sensitive `.fneg ty r a` step soundness. -/
+theorem stepPaths_fneg_sound {σ : Nat → Int} {st : SymState} {sm : SMem} {c c' : Config}
+    {ty r a : Id} {w : Nat} {e : SymExpr}
+    (hM : MatchWith σ st sm c)
+    (hty : c.types ty = some (.float w))
+    (ha : st.regs a = some (.float w e))
+    (hexec : exec (.fneg ty r a) c = .next c') :
+    ∀ st' sm', (st', sm') ∈ st.stepPaths sm (.fneg ty r a) →
+      Holds σ st'.path → MatchWith σ st' sm' c' :=
+  stepPaths_sound_of_step (by intro ty r p h; cases h)
+    (step_fneg_sound hM hty ha hexec)
