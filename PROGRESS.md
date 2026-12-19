@@ -3306,3 +3306,123 @@ Directive:
 - Fix applied: shared reader-controls CSS gains `td,th{min-width:5.5em}` (reader_controls.py controls_css + baked into 212 HTML files). Removes sliver-column squeeze in wide matrices (probe had found columns as narrow as 38px producing 100-280px-tall cells). No page-level horizontal scroll introduced (hscroll=False on all pages/widths); check-html 11 mains: 0 FAIL, WARN-only (pre-existing dense-table wrap WARNs inside scroll wrappers, accepted policy).
 - Residual: prose cells in dense matrices still wrap at any width unless columns are forced wider (table width:max-content or font shrink) — intrinsic to content-dense tables; checker treats >2-line wraps inside scroll wrappers as WARN. Stronger per-table treatment only on explicit instruction.
 - Status: COMPLETE (all-pages audit done; no hidden-menu defect; wrap census recorded; sliver-squeeze fixed; gates green).
+
+## 2026-12-18 17:12 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch draft, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> # Directive: disruptive deepening wave — expand disruptive/ with new deep-dive topics
+> 
+> Goal mode. Progress/state in PROGRESS.md (append-only). Container agent never commits/merges/pushes.
+> 
+> ## Quality bar (all topics)
+> 
+> - Do the right research: primary sources first (vendor arch papers/whitepapers, arXiv, standards bodies, official repos, MLPerf/MLCommons results), exact URLs recorded and verified to resolve; no fabricated citations; where sourcing is thin, say so honestly in the gap list.
+> - Clearly lay out the thinking in each section: problem statement -> mechanism (how it works, quantified) -> evidence (cited numbers/results) -> implications (what it means for security/performance/design) -> mitigations/guardrails -> open gaps. Reasoning must be traceable: every claim number tied to a citation.
+> - Cross-cutting: every discussion must consider formal verification and guardrails (topic 12 lens) and workload-hardware co-evolution bottlenecks (topic 10 lens) where relevant.
+> 
+> ## TASK 1 — New deep-dive topics (queued)
+> 
+> For EACH topic below, add a new deep-dive section/chapter to the disruptive subproject
+> (disruptive/sources/*.md + regenerate via disruptive/helpers/make_disruptive_html.py), with
+> **at least 10 sourced references each** (primary vendor docs, arXiv, standards, official repos —
+> record exact URLs; verify links resolve; no fabricated citations). Each topic must include:
+> definition, how it works, current state of the art (2024-2026), key players/vendors,
+> quantified numbers where available, cross-links to related subprojects (academy/ foundation
+> first, hwaccel, isa-sage, tensorverify, applications, aihw, llm, agentic-ecosystem), and an
+> honest gap list where sourcing is thin.
+> 
+> Queued topics:
+> 1. Quantization (PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration)
+> 2. Reinforcement learning (RLHF/RLAIF/RL-for-reasoning, GRPO/PPO/DPO landscape, reward models)
+> 3. Kernel generation (Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness)
+> 4. World models / physical AI (video-predictive world models, embodied/robotics, sim2real)
+> 5. Explainability / interpretability (mech-interp, SAEs, probing, circuit analysis, tooling)
+> 6. AI safety sandbox escape (jailbreaks, prompt injection, container/agent escape, red-teaming)
+> 7. AI finding bugs / security (fuzzing with LLMs, vuln discovery, patch generation, CTF results)
+> 8. Security of AI-generated code (vuln rates, audits, SAST/SCA for AI code, supply chain)
+> 9. Formal verification of AI code (TLA+/Lean/CoQAL-style verification applied to AI systems, TensorLean-class work)
+> 10. Workload–hardware co-evolution (what bottlenecks appear as models/workloads grow — memory walls, interconnect/collectives, kernel-shape vs HW-shape mismatch, batch/sequence scaling, datacenter power/thermal; and how hardware–software co-design/codesign addresses them: architecture–compiler co-tuning, ISA/kernel co-evolution, collective-aware placement, HBM/NVLink-class fabric co-design, sparse/MoE-friendly hardware, near-memory compute; quantify with roofline/MBU numbers and cite vendor arch papers + MLPerf/MLCommons results)
+> 11. Security in the AI-bug-discovery era (how AI makes finding software AND hardware bugs much easier; what that means for the threat landscape and disclosure/patch cadence; mitigations: how patches get backported, LTS/stable-branch backport policy, testing regimes — fuzzing/CI/acceptance for AI-found bugs; how hardware design must change: ISA extensions/guards, memory-safety features, verification coverage for AI-discovered bug classes, defenses against vibe-coded apps at deploy time)
+> 12. Formal verification and guardrails (cross-cutting lens for every discussion above: what kinds of guardrails are needed — formal methods (TLA+/Lean/CoQAL/SMT) applied to AI systems, AI-generated code, and hardware designs; runtime guardrails, sandboxing, policy layers; tie each topic's risks to concrete guardrail types and existing tooling)
+> 
+> ## TASK 2 — Suggest new candidate topics (standing)
+> 
+> Append to disruptive/PROGRESS.md a dated list of NEW candidate deep-dive topics (5-10) observed
+> during the run (do not add them to content this run unless trivial), each with 2-3 sentence
+> justification and where primary sources would come from.
+> 
+> ## TASK 3 — Verify + close-out
+> 
+> - Re-run researchagent-check-html on every touched main/dated page (PASS, no FAIL) and
+>   researchagent-check-liquid on tracked md (exit 0).
+> - Playwright pass on touched pages at 375/1600 in light+dark: theme toggle persists, layout toggle
+>   works, no horizontal page overflow, nav reachable, back-links hit-testable.
+> - Adversarial doubleagent: census every new figure/table/chart per page, disposition each item;
+>   duplicate audit over every touched file (duplicated injected blocks, double-appended generator
+>   output, stray near-duplicate files); record census method in PROGRESS.md.
+> - Keep shared reader controls (ra-theme/ra-layout) consistent with root page palette family.
+> - Append timestamped entries to PROGRESS.md; finish with exactly "- Status: COMPLETE" or
+>   "- Status: BLOCKED" with what was tried. No push/merge/commit.
+
+
+## 2026-12-18 23:30 CST — directive pickup #2: disruptive deepening wave (container agent, fresh attempt)
+
+- Picked up the directive at this file's tail (2026-12-18 17:12 CST entry). State found:
+  disruptive/sources/ existed but was EMPTY (0 NN-slug.md files); disruptive/index.html had
+  0 deepdive-* sections — i.e. the prior attempt recorded a pickup note but produced no
+  chapter content. This attempt authors all 12 queued topics as sources/NN-slug.md and
+  regenerates via helpers/make_disruptive_html.py.
+- Plan: (1) research + author 12 chapters, >=10 verified refs each (arXiv API title lookup
+  via helpers/refutils.py + batch URL verification via helpers/verify_urls.py); (2) update
+  generator intro text to enumerate all 12 topics; regenerate index.html + dated copy;
+  (3) TASK 2 candidate-topics list appended to disruptive/PROGRESS.md; (4) TASK 3 gates:
+  researchagent-check-html + check-liquid, Playwright 375/1600 light+dark, census +
+  duplicate audit, adversarial doubleagent pass; (5) final Status entry. No commit/push.
+
+## 2026-12-19 — directive pickup #3: disruptive deepening wave (container agent, attempt 2 of 5)
+
+- Picked up from the 2026-12-18 23:30 CST pickup #2 entry. State measured this session:
+  disruptive/sources/ EMPTY (0 chapters); disruptive/index.html 0 deepdive sections; working
+  tree only PROGRESS.md modified vs HEAD. The plumbing from prior attempts is intact and used
+  as-is: helpers/deepdive_md.py (md->report dialect converter + reference-row census),
+  helpers/refutils.py (arXiv API title search + GitHub repo metadata), helpers/verify_urls.py
+  (batch URL status checker), generator ingestion of sources/NN-slug.md already wired in
+  make_disruptive_html.py (sections spliced before #references; census table auto-printed).
+- Plan: (1) author 12 chapters sources/01..12 with >=10 verified refs each (arXiv IDs via API
+  title lookup; non-arXiv URLs batch-verified; nothing written down unverified); (2) extend the
+  generator intro to enumerate all 12 topics (current text lists only 9); (3) regenerate +
+  gates (check-html, check-liquid, Playwright 375/1600 light+dark); (4) TASK 2 candidate-topics
+  list -> disruptive/PROGRESS.md; (5) census + duplicate audit + adversarial doubleagent pass
+  (bounded self-pass substitution if the spawn dies, as in prior attempts); (6) Status entry.
+  No commit/push/merge. Context hygiene: tail/grep reads only; never cat whole large files.
+
+## 2026-12-18 host addendum — disruptive deepening wave: extra queued discussion topics
+
+The launcher snapshotted the directive file at startup, so host-queued additions are communicated
+here (the channel container attempts read as state). Treat as part of the current directive, same
+quality bar (>=10 sourced references each, verified URLs, no fabricated citations, clear
+problem->mechanism->evidence->implications->mitigations->gaps reasoning, formal-verification/guardrail
+and workload-hardware co-evolution lenses applied):
+
+- Topic 13: heterogeneous systems architecture — SoC level (CPU+GPU+NPU, unified/pooled memory,
+  coherence, XPU interoperability) and datacenter rack level (single heterogeneous rack vs fleet of
+  homogeneous racks; trade-offs: workload mixing, interconnect domain, power/cooling, serviceability,
+  failure domains, cost; cite vendor reference architectures + OCP specs).
+- Topic 14: OEMs in the agentic ecosystem — Dell, HPE, Supermicro et al.: BMC/Redfish-class management
+  as agentic control planes, validated/AI-factory reference designs, integrator vs factory stack,
+  lifecycle/supply chain; what agent operators should standardize on.
+- Topic 15: future of CPU design space — feature-rich (AI accel, coherence, XPU interop, pooled memory,
+  security) vs simplify/shrink attack surface + rely on AI/compilers vs asynchronous compute/data movement
+  vs many-core latency hiding; evaluate each direction with cited silicon/products and 2026-2030 outlook.
+- Topic 16: prominent hardware architects' thinking — Dave Patterson (RISC/RISC-V/TPU/future of compute),
+  Amir Vahdat (Google: TPU pods, optical switching, fabrics), Jim Keller (Tenstorrent), plus other prominent
+  architects; record each one's challenges and proposed solutions with citations; note disagreements.
+- Topic 17: semiconductor AI industry analyst writings — Dylan Patel/SemiAnalysis and other credible
+  analysts; quantitative claims with citations, opinion separated from primary sources, cross-checked.
+- Host addendum (cont.): Topic 18 queued — NPUs in heterogeneous SoCs (Apple ANE, AMD XDNA, Qualcomm Hexagon,
+  Intel NPU/AI Boost/Gaudi: TOPS, precision, memory coupling, software stack, fit in topic-13 picture; vendor
+  architecture docs + independent analysis cited). Same quality bar as topics 1-17.
