@@ -2020,7 +2020,8 @@ clauses — and the straight-line arithmetic between barriers (twelve
 **Path to verification** (ordered against §5's phases):
 1. `OpAccessChain` + array indexing (unblocks all buffer access)
    — **done 2026-12-18** (TensorLean `b8d1b58`, single-index chains);
-2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
+2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`) — **done
+   2026-12-18** (TensorLean `82892d4`, full float-op family);
 3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
    concept-mapped) — **done 2026-12-18** (TensorLean `f4096e6`,
    Shuffle/ShuffleUp/ShuffleDown/Broadcast at the workgroup level);
@@ -2032,8 +2033,11 @@ clauses — and the straight-line arithmetic between barriers (twelve
    SPIR-V-shaped back-edges: continue-target → header) — **done
    2026-12-18** (TensorLean `4692a32`, `branchesLoopShaped` +
    `cfDisciplineLoops` + a proved loop instance);
-6. integer dot product + a quantization block theory for the MMQ
-   path.
+6. integer dot product for the MMQ path — **done 2026-12-18** (TensorLean
+   `17bec90`, `OpUDot`/`OpSDot` + block-scale factor lemma
+   `dotProd_scale_left`); the quantization-block half of gap 6
+   (Q4_*/Q5_*/Q8_0/IQ* block math, `dequantize4`, `pack32`/`i8vec4`) is
+   still **unmodelled** (0 occurrences in `lean/`) — gap 6 stays open;
 
 A first bounded target would be a forward-only, barrier-delimited
 FA tile slice (Q·K dot + softmax rescale, no loops, no subgroup
@@ -2102,10 +2106,14 @@ instruction (0 matches in `Syntax.lean` before this increment).
 
 - container build: `Build completed successfully (4030 jobs)`, `EXIT=0`, 0 error lines;
 - `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
-- `#print axioms` census on all 10 new theorems (`prog_translation_validates`,
-  `prog_result_toTerm_eval`, both guards, `symAccessChain_sound`, all four
-  wrappers, the map frame bridge) → every entry `[propext, Classical.choice,
-  Quot.sound]`, **0 `sorryAx`**;
+- `#print axioms` census on 10 theorems — 8 of them new in this commit
+  (`symAccessChain_sound`, the four wrappers, both guards, and the map
+  frame bridge), the other 2 (`prog_translation_validates`,
+  `prog_result_toTerm_eval`) pre-existing in `Correspondence.lean` since
+  `6cd2e63` and merely re-checked here → every entry `[propext,
+  Classical.choice, Quot.sound]`, **0 `sorryAx`**; 3 of this commit's 11
+  new theorems were not censused (`step_accessChain_matchTerms_frame`,
+  `SymRegs.symAccessChain_eq`, `stepPaths_accessChain_matchTermsMap_frame`);
 - commit `b8d1b58` → `sync-from-tensorlean.sh` (10 port modules synced).
 
 **Lean gotchas hit this increment** (added to the session's list):
@@ -2262,15 +2270,21 @@ axiomatized-in-the-model reading, with no Lean `axiom` added):
 `hsame`/`hz` bridge shape as `symFAdd_sound`), the four wrappers
 (`step`/`stepSimp`/`stepPre`/`stepPaths_fext_sound`),
 `exec_extInst_unsupported` + `exec_extInst_no_type` guards, the three
-frame bridges, and `exShuffle_result` regressed.
+frame bridges (11 new), plus `exShuffle_result` re-verified as a
+regression (pre-existing since `f4096e6`); `SymRegs.symFExt_eq` (the
+12th new theorem) was not in the sampled set.
 
 **Verification (full protocol):**
 
 - container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
   0 error lines;
 - `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
-- `#print axioms` census on all 12 sampled new theorems → subsets of
-  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- `#print axioms` census on 12 theorems: 11 of this commit's 12 new
+  theorems (`glslApp_emod`, `symFExt_sound`, the four wrappers, both
+  guards, the three frame bridges — `SymRegs.symFExt_eq` not sampled)
+  plus `exShuffle_result` re-checked as a regression (pre-existing since
+  `f4096e6`, unchanged by this commit) → subsets of `[propext,
+  Classical.choice, Quot.sound]`, **0 `sorryAx`**;
 - commit `4b3acf2` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md` §3.1 row
   + coverage bullet updated (including the honest "no hardware
   agreement claimed" note).
@@ -2337,3 +2351,373 @@ existential witness is named `cont`.
 
 Path-to-verification item 5 is now **done**; next up is item 6 (integer
 dot product + a quantization block theory for the MMQ path).
+
+
+## 2026-12-18 — SPIR-V integer dot product + quantization scale theory (ggml-FA path item 6 — FINAL path item)
+
+TensorLean `17bec90` on `spirv-port-attempt` (6 files, +756 lines).
+Item 6 — the last item on the "Path to verification" list: ggml's MMQ
+(quantized-K) path uses `dotPacked4x8EXT` (`GL_EXT_integer_dot_product` →
+`OpUDot`), and the quantized dot needs the block-scale algebra.
+
+**What was added:**
+
+- **Syntax**: `Op.udot`/`Op.sdot` with an explicit `packed : Bool` flag —
+  SPIR-V derives the packed/unpacked interpretation from `DotProductInput*`
+  capabilities, which the model does not track (recorded limitation).
+- **Semantics**: `dotStep`/`dotResult`/`dotProd`/`dotProdPacked`/`Val.intsW`
+  — equal-length, nonempty integer components at the result width (the
+  wider-result unpacked form reports `wrong` — recorded). Unpacked sums the
+  stored values directly (signedness lives in the stored value, matching the
+  model's convention); the packed 4×8 reading splits each32-bit word into
+  bytes (unsigned for `udot`, sign-extended for `sdot`).
+- **Block-scale factor lemma** (scale algebra only, not Q4/Q8 block math):
+  `dotProd_scale_left` (+ `_emod` form) —
+  factoring a block's scale out of a quantized dot product is exact in the
+  integers, hence equal modulo any width: the algebra that lets a quantized
+  integer dot stand in for the scale-times-dequantized dot on the MMQ path.
+- **Symbolic**: `SymExpr.dotSum` (add-mul chain), `SymVal.zipIDotS`
+  (nonrecursive, mirroring `dotResult`'s checks — the packed byte-splitting
+  reading was concrete-only at this commit; closed by the packed-mirror
+  increment below), `symIDot` + eq lemma,
+  `symUDot_sound`/`symSDot_sound` + the eight `step`/`stepSimp`/`stepPre`/
+  `stepPaths` wrappers, `stepRegs` dispatch.
+- **Soundness chain** (the hard part — a 20-iteration proof
+  development): `zipIDotS_concrete` via `intsW_map_concrete(_cons)`,
+  `allIntsW_of_intsW`, `dotProd_emod_some` (residue commutation),
+  `dotSum_eval`, `map_eval_mod`, `intExprs_length`.
+- **Theory**: `exec_dot_no_type`/`exec_dot_len` guards; **Bridge**: frame +
+  map-frame + path-frame bridges.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on16 sampled new theorems → subsets of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `17bec90` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md` coverage
+  bullet extended.
+
+**Recovery note (recorded for the reviewer):** one edit used a wrong
+end-anchor and deleted ~4650 lines of `Symbolic.lean` (including SymState
+and other ops' proofs). Recovered by backing up the proven item-6 regions,
+restoring the file from git HEAD, and splicing the five proven regions
+back at their anchors — the rebuilt file (7013 lines) passed the full
+build with0 errors. Lesson: verify `str.index` end-anchors are the *next*
+block's start, not a distant one, and keep `cp` backups before bulk
+replacements.
+
+**Five of the six "Path to verification" items are done; item 6 is done
+for its integer-dot half only** — the quantization block theory
+(Q4_*/Q5_*/Q8_0/IQ* block math, `dequantize4`, `pack32`/`i8vec4`) remains
+unmodelled, so the verdict above (gaps 1–6 block verification as-is) still
+holds for the quantized-K MMQ path. The remaining FA step is the first
+bounded target itself: a forward-only, barrier-delimited FA tile slice
+(Q·K dot + softmax rescale, no loops, no subgroup reductions) — every
+instruction it needs (access chains, fadd/fmul, exp/tanh, composites,
+barriers) is now modeled and verified.
+
+## 2026-12-18 — SPIR-V flash-attention tile slice (first bounded FA-tile target)
+
+TensorLean `1883e01` on `spirv-port-attempt` (2 files, +361 lines). The
+first bounded target from the "Path to verification": a forward-only,
+barrier-delimited FA tile slice — Q·K dot + softmax rescale — with no
+loops and no subgroup reductions, as a single straight-line 39-instruction
+module over the modelled subset.
+
+**What was added** (`lean/PtxSem/Spirv/FASlice.lean`):
+
+- **The module** (`faSlice`): type/float-int constant declarations, three
+  `OpVariable`s (two length-2 arrays + one output cell, allocated at their
+  result ids per the model's convention), `OpAccessChain` into the arrays,
+  stores that load the tile, a barrier delimiter, the length-2 Q·K dot via
+  `OpFMul`/`OpFAdd`, the rescale as `OpFSub` + `OpExtInst` GLSL.std.450
+  `Exp` (27) + `OpFMul`, a store of the result, a second barrier, and a
+  read-back load.
+- **The computation is exact in f32**: q = [2,3], k = [4,5] gives
+  Q·K = 23; the softmax offset m is also 23 so the exponential input is 0
+  (exp(0) = 1 through the model's Taylor semantics); the rescale factor
+  is 2, so the stored/read-back value is exactly 2.0 (bits `0x40000000`).
+  Barriers are structural delimiters: `exec` steps over them unchanged in
+  the single-invocation reading (the model documents this), while
+  `Workgroup.lean`'s `WgConfig` semantics gives them blocking meaning.
+- **Seven theorems**: `faSlice_init_stores` (initialization, `rfl`),
+  `faSlice_prefix25` (a 20-conjunct fact record about the state after the
+  25-instruction prefix, `rfl`), `faSlice_pc_false` (the constant-false
+  pc-guard helper), and four split-fuel computational theorems —
+  `faSlice_dot` (fuel 7: register 58 = `0x41B80000` = 23.0), `faSlice_exp`
+  (fuel 9: register 60 = `0x3F800000` = 1.0), `faSlice_computes` (fuel 13:
+  register 62 = `0x40000000` = 2.0) and `faSlice_readback` (fuel 13: the
+  read-back load returns `0x40000000`).
+
+**Recorded limitation — float evaluation as hypotheses.** The encoding
+chain `floatBin → floatCore → FP.ofBits/FP.mul → encodeResult → FP.toBits
+→ FloatBits.encode/decode` does not reduce under `rfl`/`decide`/`simp`/
+`norm_num` (probes hit a reduction loop even at `maxRecDepth 2000000`), so
+the four computational theorems take the float results as hypotheses about
+the model's own `floatBin`/`glslApp` (`hf`, `hf2`, `hf3`, `hsub`, `hexp`,
+`hmul`) — the same style as the existing float soundness proofs, which
+case-split `floatBin` but never evaluate it. What is proved unconditionally
+is the whole pipeline around the floats: instruction fetch, execution,
+pc discipline, memory, and the exact bit-pattern values in memory/registers
+given those hypotheses. The theorems are stated in split-fuel form
+(`runTo faSlice k (runTo faSlice 25 initial)`) with an `rfl` prefix lemma,
+to keep each simp pass small.
+
+**Bugs found and fixed while making the slice green:**
+
+- **`OpExtInst` operand order**: the model's `exec` reads the constructor
+  positionally as `(ty r _set inst arg)` (4th operand = the GLSL
+  instruction number), while `Syntax.lean`'s field *names* suggest the
+  opposite; the slice originally wrote `.extInst 1 60 0 59 27` (SPIR-V
+  order is type, result, set, instruction, operands — i.e. `27 59`), so
+  `exec` saw `inst = 59 ≠ 27` and reported `.wrong`, silently aborting
+  `runTo` before register 60 was ever written. Fixed to
+  `.extInst 1 60 0 27 59` (7 sites).
+- **`simp only` cannot reduce the constant-false pc guard** produced by
+  `if Op.isJump i then c'.pc else c.pc + 1` once `Op.isJump` is reduced to
+  `false` (probed: plain `simp` closes `(if false = true then a else b) = b`,
+  but `simp only` with any subset of `dif_neg`/`if_neg`/`Bool.false_ne_true`/
+  `if_false`/`ite_false` and the hypothesis does not) — handled by the
+  `faSlice_pc_false` helper lemma proved with plain `simp`.
+- **`simp` step limit**: the 13-instruction theorems exceed the default
+  step limit; `simp (config := { maxSteps := 100000000 })` fixes it
+  (`simp only` rejects a `config` clause in Lean 4.34.1).
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4031 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on all 7 new theorems (`faSlice_init_stores`,
+  `faSlice_prefix25`, `faSlice_pc_false`, `faSlice_dot`, `faSlice_exp`,
+  `faSlice_computes`, `faSlice_readback`) → every entry a subset of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `1883e01` → `sync-from-tensorlean.sh` (11 port modules synced,
+  incl. the new `FASlice.lean`); `SPIRV_PORT.md` audit corrections applied
+  in the same commit (stubs sentence, 4030-job pass criterion,
+  control-flow/vectors/invocations bullet, §3.1 `OpUDot`/`OpSDot` row,
+  exact `wstep_groupShuffle`/`wstep_groupShuffleDown` names).
+
+**Where this leaves the FA path.** The bounded slice target — the
+recommendation that closed the six-item path — is now proven. Next
+recommendations from the path review remain open: (a) an independent audit
+of the six increments (in progress), (b) targeting a real SPIR-V producer
+(Triton vs glslang vs MLIR — version decision pending), and (c)
+RADV/ACO translation validation / cooperative-matrix support (explicitly
+deferred).
+
+## 2026-12-18 — independent audit of the six SPIR-V increments
+
+An independent reviewer subagent re-checked the six ggml-FA-path increments
+(`b8d1b58` access chains, `82892d4` fsub/fmul, `f4096e6` subgroup shuffles,
+`4b3acf2` exp/tanh, `4692a32` loop discipline, `17bec90` integer dot +
+quantization) against the files as committed, plus a mechanical census by
+the producing session. Per `REPORTING.md`'s review checklist, the producing
+agent does not grade its own work; the fixes below were applied from the
+reviewer's findings.
+
+**Mechanical evidence (producing session, `/home/emchan/.axchk-work/`):**
+
+- cold full container build: `Build completed successfully (4030 jobs)`,
+  `EXIT=0` (evidence `audit_full.txt`);
+- comprehensive `#print axioms` census of **all 141 declarations** added by
+  the six commits (`new_decls.txt` × `ax_full.txt`): **141/141 clean, 0
+  `sorryAx`** — every entry a subset of `[propext, Classical.choice,
+  Quot.sound]`;
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0**;
+- all 23 theorem names cited in PROGRESS.md exist in the sources; all 6
+  TensorLean hashes valid and cited 3× in PROGRESS.md; numeric claims
+  checked (18/18 group theorems, 16 fsub/fmul wrappers, 8 idot wrappers,
+  "sampled" counts).
+
+**Reviewer verdict:**
+
+- **PASS** on all citations, recorded limitations, counts, and commit
+  hashes across the six increments;
+- **FAIL (2, now fixed)**: the census wordings — b8d1b58's "all 10 new
+  theorems" (2 of the 10 pre-date the commit; 3 of its 11 new theorems were
+  not censused) and 4b3acf2's "all 12 sampled new theorems" (self-
+  contradictory: 11 of 12 new sampled, plus `exShuffle_result` re-checked
+  as a regression). Both bullets rewritten above with the exact
+  counts/names;
+- **OVERCLAIM (now fixed)**: the item-6 "done" marker covered the whole of
+  gap 6, but only the integer-dot half landed — Q4_*/Q5_*/Q8_0/IQ* block
+  math, `dequantize4`, `pack32`/`i8vec4` have **0 occurrences** in
+  `lean/`. The marker, the "Quantization block theory" label, and the
+  "All six items … done" verdict were narrowed accordingly (gap 6 stays
+  open for the quantized-K MMQ path);
+- **staleness (now fixed)**: `SPIRV_PORT.md` — the spike-era "barriers and
+  float arithmetic are stubs" sentence, the 4029-job pass criterion (→
+  4030), the "no control flow / no vectors / no multiple invocations"
+  bullet (all three landed after the spike), the missing §3.1
+  `OpUDot`/`OpSDot` row, and the `wstep_groupShuffle*` wildcard (→ the
+  exact two wrappers `wstep_groupShuffle`, `wstep_groupShuffleDown`);
+- trivial: a line-count drift ("7013 vs 7015 lines") from the item-6
+  file-rebuild incident already documented above.
+
+**Outcome:** all FAIL/OVERCLAIM/staleness findings applied in this entry's
+diff and in TensorLean `1883e01` (`SPIRV_PORT.md` half). The audit closes
+the "independent audit" recommendation from the path review; the two
+remaining recommendations — choosing a real SPIR-V producer (Triton vs
+glslang vs MLIR, version pending) and RADV/ACO translation validation /
+cooperative-matrix support (deferred) — are user decisions.
+
+## 2026-12-19 — SPIR-V packed dot symbolic mirror (recorded gap #1 closed)
+
+Closed the first of the three recorded gaps from the audit/path review: the
+**packed** 4×8 reading of `OpUDot`/`OpSDot` (the `dotPacked4x8EXT` →
+`GL_EXT_integer_dot_product` shape ggml's quantized-K MMQ path needs) was
+executed concretely but had no symbolic mirror — `zipIDotS` returned `none`
+for `packed = true`, and `symUDot_sound`/`symSDot_sound` carried
+`hnp : packed = false`.
+
+**What changed (TensorLean `26245f9`, `Symbolic.lean` + `Bridge.lean`):**
+
+- **`sg` flag threaded through the mirror**: `SymVal.zipIDotS`,
+  `SymRegs.symIDot`, `symIDot_eq` gained `sg : Bool` (unsigned/signed byte
+  reading); `stepRegs` dispatches `.udot → symIDot false`,
+  `.sdot → symIDot true`.
+- **Packed branch of `zipIDotS`**: mirrors `dotResult`'s packed branch —
+  32-bit components (`allIntsW 32`), equal lengths, result `.int 32` with
+  `SymExpr.dotSumPacked sg` (the previous increment's `packedPair`/
+  `packedByte`/`sgbyte` builders).
+- **New guard `zipIDotS_packed_concrete`**: `dotResult sg true w … = some z`
+  → `w = 32 ∧ ∃ e, zipIDotS sg true xs ys = some (.int 32 e) ∧ eval e % 2^32
+  = z % 2^32`, via `packedBytes_eval`, `packedByte_eval_bounds`,
+  `sgbyte_eval`, `packedPair_eval`, `dotSumPacked_eval` (the packed eval
+  chain needs no residue-commutation lemma — `dotSumPacked_eval` states the
+  residue form directly).
+- **New shared lemma `Match_setVal_int`**: the four-field `Match`-update
+  block duplicated across the two dot soundness proofs, extracted once.
+- **`symUDot_sound`/`symSDot_sound` now case on `packed`** (unpacked →
+  `zipIDotS_concrete`, packed → `zipIDotS_packed_concrete`); the
+  `hnp : packed = false` hypothesis is **removed from all eight
+  `step`/`stepSimp`/`stepPre`/`stepPaths` `udot`/`sdot` wrappers**; the two
+  Bridge frame cases updated (`zipIDotS false packed`).
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `sym_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 26 new/changed declarations** (4 packed
+  builders, 5 packed eval lemmas, `zipIDotS`/`symIDot`/`symIDot_eq`,
+  `zipIDotS_concrete`, `zipIDotS_packed_concrete`, `Match_setVal_int`,
+  both soundness theorems, `stepRegs`, the eight wrappers): every entry a
+  subset of `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**
+  (evidence `ax_g1.txt`);
+- commit `26245f9` → `sync-from-tensorlean.sh` (11 port modules);
+- docs: `SPIRV_PORT.md` coverage row + §3 detail now say **both readings
+  mirrored**; the item-6 "packed concrete-only" wording above marked as
+  closed by this increment.
+
+**Remaining recorded gaps:** #2 `GroupNonUniformAll/Any/Reduce` concrete
+model (mirroring the item-3 `groupStep_groupShuffle*` templates) and #3
+`OpExtInst` `Clamp` (needs the 3-arg extInst syntax change).
+
+## 2026-12-19 — SPIR-V `GroupNonUniformAll/Any/Reduce` concrete model (recorded gap #2 closed)
+
+Closed the second of the three recorded gaps: `OpGroupNonUniformAll`,
+`OpGroupNonUniformAny` and `OpGroupNonUniformReduce` were listed as
+unmodelled (only the four shuffles/broadcast were ported with item 3).
+
+**What changed (TensorLean `3dbbdff`, `Syntax.lean` + `Semantics.lean` +
+`Workgroup.lean`):**
+
+- **Syntax**: `Op.groupAll`/`Op.groupAny` (4 ids each) and
+  `Op.groupReduce` (plus the group-operation operand encoded as a `Nat`:
+  `0` = Reduce, `1`/`2` = the scans).
+- **Semantics**: single-invocation `exec` rejects the three like the other
+  collectives ("executed by the workgroup model"); `isGroupOp` extended so
+  `wstep` intercepts them.
+- **Workgroup**: new `groupIntVals` group read (every invocation's integer
+  at `val`, `none` on a hole) + three `groupStep` branches — `All`/`Any`
+  store the 32-bit `1`/`0` from `zs.all`/`zs.any` of `z ≠ 0`, `Reduce`
+  sums modulo `2 ^ 32` at `gop = 0`; non-`Subgroup` scope, a hole, and a
+  scan operation report `wrong`.
+- **13 new theorems** mirroring the item-3 templates:
+  `groupStep_groupAll`(+`_zero`), `groupStep_groupAny`(+`_zero`),
+  `groupStep_groupReduce`, seven `*_no_scope` guards (one per op, four
+  pre-existing + three new), `groupStep_groupAll`/`groupAny`/`Reduce`
+  `_missing` hole guards, `groupStep_groupReduce_scan`, and the end-to-end
+  `wstep_groupAll`.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `wg_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 16 new/changed declarations**
+  (`groupIntVals`, `isGroupOp`, the 13 new theorems, and the re-proved
+  regression `exec_groupOp_wrong`): every entry a subset of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`** (evidence
+  `ax_g2.txt`);
+- commit `3dbbdff` → `sync-from-tensorlean.sh` (11 port modules);
+- docs: `SPIRV_PORT.md` coverage row extended to the seven collectives and
+  the collective paragraph updated — only `Elect`/`Ballot` remain
+  unmodelled; recorded limits now note the rejected `Reduce` scans.
+
+**Proof note (recorded):** the `All`/`Any` equations cannot be closed by a
+single `simp [.., hall]` — plain `simp` normalizes the `zs.all`
+condition (via `List.all_eq_true` → `0 ∉ zs`) past the hypothesis's
+left-hand side, leaving it "unused" (probed in `ProbeO.lean`). The working
+pattern is `simp only [groupStep, hsc, hvals]; simp only [hall]; simp`
+(`ProbeP.lean`), applied to the five Bool-eq theorems.
+
+**Remaining recorded gap:** #3 `OpExtInst` `Clamp` (needs the 3-arg
+extInst syntax change).
+
+## 2026-12-19 — SPIR-V `OpExtInst` `Clamp` (recorded gap #3 closed)
+
+Closed the third and last of the three recorded gaps: GLSL.std.450
+`Clamp` (43) — `min(max(x, lo), hi)` over three float operands — was
+unmodelled (`extInst` carries a single operand).
+
+**Design note (recorded):** rather than re-shaping `Op.extInst` to an
+operand list (which would ripple through `FASlice`'s seven `.extInst`
+sites, the `symFExt` family and the `exec_extInst_*` guards), `Clamp` is
+modelled as its own constructor `Op.fclamp ty r x lo hi` — following the
+subset's `Op.barrier` precedent (SPIR-V defines `OpBarrier` as sugar for
+`OpControlBarrier`, yet the subset keeps both constructors).
+
+**What changed (TensorLean `45b540e`, six files, +288/−7):**
+
+- **Semantics**: `glslClampCore`/`glslClamp` — decode the three operands
+  (`FP.ofBits`, NaN → canonical qNaN), clamp in the extended-real order
+  (`max (min a b) c`, infinities included), encode — plus the residue
+  lemma `glslClamp_emod`; the `exec` branch checks the result type and
+  all three operand widths.
+- **Theory**: guards `exec_fclamp_no_type`, `exec_fclamp_bad_width`.
+- **Symbolic**: new `SymExpr.fclamp` node (eval/simplify/
+  `eval_simplify` arms), `symFClamp` + `symFClamp_eq` +
+  `symFClamp_sound` (the same `hsame`/`hz` bridge shape as
+  `symFExt_sound` — both sides call the same `glslClamp`), the
+  `stepRegs` dispatch, and the four `step`/`stepSimp`/`stepPre`/
+  `stepPaths` wrappers.
+- **Bridge**: `simplify_supported`/`toTerm_eval`/`toTerm_simplifyFold`
+  arms for the new node, plus the three `fclamp` frame bridges (frame,
+  map-frame, path-frame).
+- `SPIRV_PORT.md`: coverage row + extended-instructions paragraph.
+
+**Verification (full protocol):**
+
+- container full build: `Build completed successfully (4031 jobs)`,
+  `EXIT=0`, 0 error lines (evidence `cl_fullbuild.txt`);
+- `grep -rn "sorry\|admit\|TODO\|FIXME" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on **all 20 new/changed declarations** (2 defs +
+  constructor + residue lemma, 2 guards, the symbolic family of 7, the
+  three frames, and the four re-proved regression matches
+  `SymExpr.eval_simplify`/`simplify_supported`/`toTerm_eval`/
+  `toTerm_simplifyFold`): every entry a subset of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`** (evidence
+  `ax_g3.txt`);
+- commit `45b540e` → `sync-from-tensorlean.sh` (11 port modules);
+- docs updated as above.
+
+**All three recorded gaps from the audit/path review are now closed**
+(packed `OpUDot` mirror `26245f9`, `GroupNonUniformAll/Any/Reduce`
+`3dbbdff`, `OpExtInst` `Clamp` `45b540e`). Remaining open items are the
+two user decisions from the audit (SPIR-V producer choice; RADV/ACO
+validation) and the quantized-K MMQ block-math half of gap 6.
