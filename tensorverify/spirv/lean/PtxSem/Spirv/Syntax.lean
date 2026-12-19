@@ -285,11 +285,24 @@ inductive Op where
   and `Tanh` (21); the set operand is not checked (the subset assumes
   GLSL.std.450) and other instruction numbers are rejected by `exec`. -/
   | extInst (ty r set arg : Id) (inst : Nat)
+  /-- A binary GLSL.std.450 instruction (`FMax` = 40, `Pow` = 26): two
+  float operands, the instruction number recorded (as for `extInst`;
+  the subset validates it in `exec`). -/
+  | fext2 (inst : Nat) (ty r a b : Id)
+  /-- `OpExtInst` GLSL.std.450 `Fma` (50): `x·y + z` computed exactly on
+  the decoded values and rounded once — the fused multiply-add.
+  Modelled as its own instruction (as `OpBarrier` and `fclamp`); the
+  result type's width is taken from `exec`'s type lookup (scalar shape). -/
+  | ffma (ty r x y z : Id)
+  /-- `OpExtInst` GLSL.std.450 `UMin` (38): the unsigned minimum of two
+  integer operands (its own instruction, as for `fclamp`). -/
+  | iumin (ty r a b : Id)
   /-- `OpExtInst` GLSL.std.450 `Clamp` (43): `min(max(x, lo), hi)` on three
   float operands. Modelled as its own instruction — following `OpBarrier`,
   which SPIR-V defines as sugar for `OpControlBarrier` and the subset keeps
   as its own constructor — because the three operands do not fit
-  `extInst`'s single-operand shape. -/
+  `extInst`'s single-operand shape (scalar and vector component shapes;
+  the result width comes from `exec`'s type lookup). -/
   | fclamp (ty r x lo hi : Id)
   /-- `OpUDot`: the unsigned integer dot product of two equal-length
   vectors (componentwise products summed, modulo the result width). The

@@ -107,8 +107,8 @@ symbolic step ↔ PTX term register file):
 | `OpSelect` | conditional merge of the two operand terms | `symSelect_sound`, `step_select_matchTerms(_frame)` |
 | `OpBitcast` | value-level tag swap (no term change) | `symBitcast_sound`, `step_bitcast_matchTerms_frame` |
 | `OpFAdd`/`OpFSub`/`OpFMul`/`OpFDiv` | PTX float arithmetic | `symFAdd/FSub/Mul/Div_sound`; **frame-only** (`step_fadd/fsub/fmul/fdiv_matchTerms_frame`) — float values carry no PTX term (`SymVal.toTerm` returns `none`) |
-| `OpExtInst` (GLSL.std.450 `Exp`/`Tanh`; `Clamp` (43) as its own `Op.fclamp`) | no PTX term counterpart (float values carry none; PTX has no exp instruction in the modelled subset) | **frame-only** (`step_fext_matchTerms(Map)_frame`, `stepPaths_..._frame`, and the `fclamp` frames), plus `symFExt_sound`/`symFClamp_sound`, guards `exec_extInst_unsupported`/`exec_extInst_no_type`/`exec_fclamp_no_type`/`exec_fclamp_bad_width`; the exp/tanh value is the model's fixed Taylor approximation (no hardware agreement claimed) |
-| `OpFConvert`/`OpConvertUToF`/`OpConvertSToF`, `OpFOrd*`/`OpFUnordNotEqual`, `OpFNegate` (the FA float family, increment #7) | no PTX term counterpart for the float results; the comparisons yield the subset's 0/1 integer at the operand width | **frame-only** (`step_fconvert/ufconvert/sfconvert/fcmp/fneg_matchTerms(Map)_frame` + path frames), `symFConvert`/`symUFConvert`/`symSFConvert`/`symFNeg`/`symFCmp_sound` + the scalar/vector wrapper families, guards `exec_*_no_type`; the conversion result width is front-end-resolved in the `Op` (`wd`, the branch-target precedent), helpers `fcvtApp`/`fnegApp`/`fcmpApp` are `glslApp`-shaped with residue lemmas, `fnegApp` flips the sign bit (correct at ±0) |
+| `OpExtInst` unary GLSL.std.450 (`Exp`/`Tanh`/`FAbs`/`Round`, scalar and vector); `Clamp` (43) as its own `Op.fclamp` (scalar and vector) | no PTX term counterpart (float values carry none; PTX has no exp instruction in the modelled subset) | **frame-only** (`step_fext_matchTerms(Map)_frame` + vector reading, `stepPaths_..._frame`, and the `fclamp` frames), plus `symFExt_sound`/`symFExt_vector_sound`/`symFClamp_sound`/`symFClamp_vector_sound`, guards `exec_extInst_unsupported`/`exec_extInst_no_type`/`exec_fclamp_no_type`/`exec_fclamp_bad_width`; the exp/tanh value is the model's fixed Taylor approximation (no hardware agreement claimed) |
+| `OpFConvert`/`OpConvertUToF`/`OpConvertSToF`, `OpFOrd*`/`OpFUnordNotEqual`, `OpFNegate`, and the binary/ternary/int GLSL.std.450 forms `OpFMax`/`OpPow` (as `Op.fext2`), `OpFma` (as `Op.ffma`), `OpUMin` (as `Op.iumin`) — the FA float family, increments #7/#9 | no PTX term counterpart for the float results; the comparisons yield the subset's 0/1 integer at the operand width | **frame-only** (`step_fconvert/ufconvert/sfconvert/fcmp/fneg_matchTerms(Map)_frame` + path frames), `symFConvert`/`symUFConvert`/`symSFConvert`/`symFNeg`/`symFCmp_sound` + the scalar/vector wrapper families, guards `exec_*_no_type`; the conversion result width is front-end-resolved in the `Op` (`wd`, the branch-target precedent), helpers `fcvtApp`/`fnegApp`/`fcmpApp` are `glslApp`-shaped with residue lemmas, `fnegApp` flips the sign bit (correct at ±0) |
 | `OpLoad`/`OpStore` | PTX memory | correspondence at the `Match`/`MatchMem` level (`SMem.concrete` ↔ memory), not terms: `symLoad/symStore_sound`, `step_load/store_sound`, `step_store_matchTerms(Map)` |
 | `OpAtomic*` | PTX atomics | `step_atom_matchTerms(Map)`, `stepPaths_atom_matchTermsMap` |
 | `OpBarrier`/`OpControlBarrier`/`OpMemoryBarrier`/`OpReturn` | `bar.sync`/`membar`/exit | `step_barrier/controlBarrier/memoryBarrier/return_matchTerms*` (frame) |
@@ -765,9 +765,12 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   the scale-times-dequantized dot on the MMQ path.
 
   **Extended instructions** — `OpExtInst` for the single-operand GLSL.std.450
-  instructions `Exp` (27) and `Tanh` (21), plus `Clamp` (43) modelled as its
+  instructions `Exp` (27), `Tanh` (21), `FAbs` (4) and `Round` (1) — scalar
+  and vector component shapes — plus `Clamp` (43) modelled as its
   own `Op.fclamp` constructor (three operands, following the `OpBarrier`
-  precedent) — are now modeled on the scalar float
+  precedent), the binary `FMax` (40)/`Pow` (26) as `Op.fext2`, the fused
+  `Fma` (50) as `Op.ffma` and the integer `UMin` (38) as `Op.iumin`
+  (increments #7/#9) — are now modeled on the scalar float
   type: `ratExp` is the model's exponential (a fixed 64-term Taylor polynomial —
   a deterministic approximation, **not** the correctly-rounded IEEE value;
   agreement with hardware is not claimed, a recorded limitation), `glslCore`
@@ -778,11 +781,17 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   `min(max(x, lo), hi)` in the extended-real order through
   `glslClampCore`/`glslClamp` (NaN operand → canonical qNaN, infinities clamp
   in the extended order; `glslClamp_emod` the residue lemma; guards
-  `exec_fclamp_no_type`/`exec_fclamp_bad_width`). The symbolic side is
-  `SymExpr.fext` with `symFExt` + `symFExt_sound` and `SymExpr.fclamp` with
-  `symFClamp` + `symFClamp_sound` (the same `hsame`/`hz` bridge
+  `exec_fclamp_no_type`/`exec_fclamp_bad_width`; `Pow` uses an exact
+  integer-exponent fast path and otherwise the model's Taylor
+  `exp (y · ln x)` via `ratLog`, `Fma` is the fused exact product-sum
+  rounded once, `UMin` is the minimum of the unsigned residues — all
+  deterministic conventions, hardware agreement not claimed). The symbolic side is
+  `SymExpr.fext` with `symFExt` + `symFExt_sound` (scalar and vector) and
+  `SymExpr.fclamp` with `symFClamp` + `symFClamp_sound` (scalar and
+  vector), plus `SymExpr.fext2`/`ffma`/`iumin` with `symFext2_sound`/
+  `symFFma_sound`/`symIUmin_sound` (the same `hsame`/`hz` bridge
   shape as `symFAdd_sound`, since both sides call the same
-  `glslApp`/`glslClamp`), the four wrappers each,
+  `glslApp`/`glslBinApp`/`glslFmaApp`/`iuminApp`), the wrapper families,
   `exec_extInst_unsupported`/`exec_extInst_no_type` guards and
   frame bridges (the `fclamp` frames too). Recorded limits: the
   extended-instruction-set operand is not
