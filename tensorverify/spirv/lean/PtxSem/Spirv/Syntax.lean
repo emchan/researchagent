@@ -241,6 +241,19 @@ inductive Op where
   and `Tanh` (21); the set operand is not checked (the subset assumes
   GLSL.std.450) and other instruction numbers are rejected by `exec`. -/
   | extInst (ty r set arg : Id) (inst : Nat)
+  /-- `OpUDot`: the unsigned integer dot product of two equal-length
+  vectors (componentwise products summed, modulo the result width). The
+  subset records the packed interpretation explicitly as a flag (SPIR-V
+  derives it from the `DotProductInput*` capabilities, which the model does
+  not track): `packed = false` sums the components directly and requires
+  the result width to equal the component width; `packed = true` treats
+  each component as a32-bit word of four bytes (the `dotPacked4x8EXT`
+  4×8 packed form) with unsigned bytes. -/
+  | udot (ty r a b : Id) (packed : Bool)
+  /-- `OpSDot`: the signed integer dot product; as `udot`, with sign-extended
+  bytes in the packed reading (unpacked, the stored values already reflect
+  their type's signedness, so both readings sum the same products). -/
+  | sdot (ty r a b : Id) (packed : Bool)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved

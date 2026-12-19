@@ -718,6 +718,24 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   of the workgroup phase — the collective layer is concrete-level: there is no symbolic
   `Match` layer for `wstep` yet.
 
+  **Integer dot product + quantization block theory** (the MMQ path) are now modeled on
+  the scalar-int vector shape: `OpUDot`/`OpSDot` with an explicit `packed` flag
+  (SPIR-V derives the packed/unpacked interpretation from `DotProductInput*`
+  capabilities, which the model does not track — recorded limitation). `exec` delegates
+  to `dotStep` (equal-length, nonempty integer components at the result width; the
+  wider-result unpacked form reports `wrong` — recorded), the symbolic mirror is
+  `SymVal.zipIDotS` + `SymExpr.dotSum` (nonrecursive, mirroring `dotResult`; the
+  **packed** byte-splitting reading is executed concretely but not mirrored symbolically —
+  recorded), and soundness rests on the correspondence chain
+  `zipIDotS_concrete` (via `intsW_map_concrete(_cons)`, `allIntsW_of_intsW`,
+  `dotProd_emod_some`, `dotSum_eval`, `map_eval_mod`, `intExprs_length`) with
+  `symUDot_sound`/`symSDot_sound` + the eight `step`/`stepSimp`/`stepPre`/`stepPaths`
+  wrappers, guards `exec_dot_no_type`/`exec_dot_len`, and frame bridges. The
+  **quantization block theory** is `dotProd_scale_left`/`dotProd_scale_left_emod`:
+  factoring a block's scale out of a quantized dot product is exact in the integers
+  (hence mod any width) — the algebra that lets a quantized integer dot stand in for
+  the scale-times-dequantized dot on the MMQ path.
+
   **Extended instructions** — `OpExtInst` for the single-operand GLSL.std.450
   instructions `Exp` (27) and `Tanh` (21) — are now modeled on the scalar float
   type: `ratExp` is the model's exponential (a fixed 64-term Taylor polynomial —

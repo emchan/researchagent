@@ -424,6 +424,101 @@ def AtomOp.apply (op : AtomOp) (w : Nat) (old v : Int) : Option Int :=
   | .exchange => some v
   | .compareExchange => none
 
+/-- The integer dot product of two equal-length lists: the sum of the
+pairwise products (mismatched lengths give `none`). -/
+def dotProd : List Int → List Int → Option Int
+  | [], [] => some 0
+  | x :: xs, y :: ys => (dotProd xs ys).map fun s => x * y + s
+  | _, _ => none
+
+/-- **The MMQ scale lemma (quantization block theory).** Factoring a
+block's scale out of a quantized dot product: summing `(d * qᵢ) * kᵢ`
+gives `d * (sum qᵢ * kᵢ)` — exactly, in integers, hence also modulo any
+width. This is the algebra that lets a quantized integer dot product stand
+in for the scale-times-dequantized dot on the MMQ path. -/
+theorem dotProd_scale_left (d : Int) :
+    ∀ (qs ks : List Int),
+      dotProd (qs.map fun q => d * q) ks = (dotProd qs ks).map fun s => d * s
+  | [], [] => by simp [dotProd]
+  | _ :: _, [] => rfl
+  | [], _ :: _ => rfl
+  | q :: qs, k :: ks => by
+    simp only [dotProd, List.map_cons, dotProd_scale_left d qs ks]
+    cases h : dotProd qs ks with
+    | none => rfl
+    | some s => simp only [Option.map]; congr 1; ring
+
+/-- The scale lemma modulo the width (the `getD 0` form `exec` observes). -/
+theorem dotProd_scale_left_emod (d : Int) (w : Nat) (qs ks : List Int) :
+    (dotProd (qs.map fun q => d * q) ks).getD 0 % 2 ^ w =
+      ((dotProd qs ks).map fun s => d * s).getD 0 % 2 ^ w := by
+  rw [dotProd_scale_left]
+
+/-- The four bytes of a32-bit word (little-endian, from the word's
+unsigned residue). -/
+def packedBytes (x : Int) : List Int :=
+  let u := x % 2 ^ 32
+  [u % 256, (u / 256) % 256, (u / 65536) % 256, (u / 16777216) % 256]
+
+/-- A byte read as signed (the packed signed dot sign-extends). -/
+def sbyte (b : Int) : Int := if b < 128 then b else b - 256
+
+/-- The sum of pairwise products of two lists (mismatched tails truncate;
+the guards rule that out). -/
+def sumZipProd : List Int → List Int → Int
+  | x :: xs, y :: ys => x * y + sumZipProd xs ys
+  | _, _ => 0
+
+/-- The packed4×8 dot product of two lists of32-bit words: per component
+pair, the four byte-wise products summed (`sg` sign-extends the bytes for
+the signed dot), then over all components. -/
+def dotProdPacked (sg : Bool) : List Int → List Int → Option Int
+  | [], [] => some 0
+  | x :: xs, y :: ys =>
+      (dotProdPacked sg xs ys).map fun s =>
+        sumZipProd ((packedBytes x).map fun b => if sg then sbyte b else b)
+          ((packedBytes y).map fun b => if sg then sbyte b else b) + s
+  | _, _ => none
+
+/-- All components are integers of width `w`. -/
+def Val.intsW (w : Nat) : List Val → Option (List Int)
+  | [] => some []
+  | .int z w' :: vs => if w' = w then (Val.intsW w vs).map fun zs => z :: zs else none
+  | _ => none
+
+/-- The dot result on two component lists: equal lengths, nonempty, integer
+components at the required width (for the packed reading both the
+components and the result are32-bit), then the (packed) sum. -/
+def dotResult (sg packed : Bool) (w : Nat) (xs ys : List Val) : Option Int :=
+  if xs.length = ys.length ∧ xs.length ≠ 0 then
+    if packed then
+      if w = 32 then
+        match Val.intsW 32 xs, Val.intsW 32 ys with
+        | some us, some vs => dotProdPacked sg us vs
+        | _, _ => none
+      else none
+    else
+      match Val.intsW w xs, Val.intsW w ys with
+      | some us, some vs => dotProd us vs
+      | _, _ => none
+  else none
+
+/-- One dot-product step. `sg = true` is the signed dot (packed bytes are
+sign-extended); `sg = false` the unsigned one. The subset requires the
+result type's width to equal the component width (the wider-result form of
+the unpacked dot and the capability-derived interpretation of the packed
+form are recorded limitations). -/
+def dotStep (sg : Bool) (ty r a b : Id) (packed : Bool) (c : Config) : Outcome :=
+  match c.types ty, c.vals a, c.vals b with
+  | some (.int w _), some (.vec xs), some (.vec ys) =>
+    if xs.length ≠ ys.length then
+      .wrong "a dot product's operands do not have the same component count"
+    else
+      match dotResult sg packed w xs ys with
+      | some z => .next (c.setVal r (.int (z % 2 ^ w) w))
+      | none => .wrong "a dot product is undefined on its operands"
+  | _, _, _ => .wrong "a dot product's result type is not an integer or an operand is not a vector"
+
 /-- Execute one instruction. The program counter is left to `step`. -/
 def exec (i : Op) (c : Config) : Outcome :=
   match i with
@@ -715,6 +810,8 @@ def exec (i : Op) (c : Config) : Outcome :=
   | .groupShuffle _ _ _ _ _ | .groupShuffleUp _ _ _ _ _
   | .groupShuffleDown _ _ _ _ _ | .groupBroadcast _ _ _ _ _ =>
     .wrong "subgroup collectives are executed by the workgroup model, not by exec"
+  | .udot ty r a b packed => dotStep false ty r a b packed c
+  | .sdot ty r a b packed => dotStep true ty r a b packed c
   | .return => .next { c with status := .exited }
 
 /-- Fetch and execute the instruction at the program counter. -/

@@ -2020,7 +2020,8 @@ clauses — and the straight-line arithmetic between barriers (twelve
 **Path to verification** (ordered against §5's phases):
 1. `OpAccessChain` + array indexing (unblocks all buffer access)
    — **done 2026-12-18** (TensorLean `b8d1b58`, single-index chains);
-2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`);
+2. a symbolic `fsub`/`fmul` (small, mirrors `symFAdd`) — **done
+   2026-12-18** (TensorLean `82892d4`, full float-op family);
 3. subgroup group-ops/shuffles (`OpGroupNonUniform*`, already
    concept-mapped) — **done 2026-12-18** (TensorLean `f4096e6`,
    Shuffle/ShuffleUp/ShuffleDown/Broadcast at the workgroup level);
@@ -2033,7 +2034,8 @@ clauses — and the straight-line arithmetic between barriers (twelve
    2026-12-18** (TensorLean `4692a32`, `branchesLoopShaped` +
    `cfDisciplineLoops` + a proved loop instance);
 6. integer dot product + a quantization block theory for the MMQ
-   path.
+   path — **done 2026-12-18** (TensorLean `17bec90`, `OpUDot`/`OpSDot`
+   + `dotProd_scale_left`);
 
 A first bounded target would be a forward-only, barrier-delimited
 FA tile slice (Q·K dot + softmax rescale, no loops, no subgroup
@@ -2337,3 +2339,63 @@ existential witness is named `cont`.
 
 Path-to-verification item 5 is now **done**; next up is item 6 (integer
 dot product + a quantization block theory for the MMQ path).
+
+
+## 2026-12-18 — SPIR-V integer dot product + quantization scale theory (ggml-FA path item 6 — FINAL path item)
+
+TensorLean `17bec90` on `spirv-port-attempt` (6 files, +756 lines).
+Item 6 — the last item on the "Path to verification" list: ggml's MMQ
+(quantized-K) path uses `dotPacked4x8EXT` (`GL_EXT_integer_dot_product` →
+`OpUDot`), and the quantized dot needs the block-scale algebra.
+
+**What was added:**
+
+- **Syntax**: `Op.udot`/`Op.sdot` with an explicit `packed : Bool` flag —
+  SPIR-V derives the packed/unpacked interpretation from `DotProductInput*`
+  capabilities, which the model does not track (recorded limitation).
+- **Semantics**: `dotStep`/`dotResult`/`dotProd`/`dotProdPacked`/`Val.intsW`
+  — equal-length, nonempty integer components at the result width (the
+  wider-result unpacked form reports `wrong` — recorded). Unpacked sums the
+  stored values directly (signedness lives in the stored value, matching the
+  model's convention); the packed 4×8 reading splits each32-bit word into
+  bytes (unsigned for `udot`, sign-extended for `sdot`).
+- **Quantization block theory**: `dotProd_scale_left` (+ `_emod` form) —
+  factoring a block's scale out of a quantized dot product is exact in the
+  integers, hence equal modulo any width: the algebra that lets a quantized
+  integer dot stand in for the scale-times-dequantized dot on the MMQ path.
+- **Symbolic**: `SymExpr.dotSum` (add-mul chain), `SymVal.zipIDotS`
+  (nonrecursive, mirroring `dotResult`'s checks — the packed byte-splitting
+  reading is concrete-only, recorded), `symIDot` + eq lemma,
+  `symUDot_sound`/`symSDot_sound` + the eight `step`/`stepSimp`/`stepPre`/
+  `stepPaths` wrappers, `stepRegs` dispatch.
+- **Soundness chain** (the hard part — a 20-iteration proof
+  development): `zipIDotS_concrete` via `intsW_map_concrete(_cons)`,
+  `allIntsW_of_intsW`, `dotProd_emod_some` (residue commutation),
+  `dotSum_eval`, `map_eval_mod`, `intExprs_length`.
+- **Theory**: `exec_dot_no_type`/`exec_dot_len` guards; **Bridge**: frame +
+  map-frame + path-frame bridges.
+
+**Verification (full protocol):**
+
+- container build: `Build completed successfully (4030 jobs)`, `EXIT=0`,
+  0 error lines;
+- `grep -rn "sorry\|admit" lean/PtxSem/Spirv/` → **0 matches**;
+- `#print axioms` census on16 sampled new theorems → subsets of
+  `[propext, Classical.choice, Quot.sound]`, **0 `sorryAx`**;
+- commit `17bec90` → `sync-from-tensorlean.sh`; `SPIRV_PORT.md` coverage
+  bullet extended.
+
+**Recovery note (recorded for the reviewer):** one edit used a wrong
+end-anchor and deleted ~4650 lines of `Symbolic.lean` (including SymState
+and other ops' proofs). Recovered by backing up the proven item-6 regions,
+restoring the file from git HEAD, and splicing the five proven regions
+back at their anchors — the rebuilt file (7013 lines) passed the full
+build with0 errors. Lesson: verify `str.index` end-anchors are the *next*
+block's start, not a distant one, and keep `cp` backups before bulk
+replacements.
+
+**All six items on the "Path to verification" list are now done.** The
+remaining FA step is the first bounded target itself: a forward-only,
+barrier-delimited FA tile slice (Q·K dot + softmax rescale, no loops, no
+subgroup reductions) — every instruction it needs (access chains, fadd/fmul,
+exp/tanh, composites, barriers) is now modeled and verified.
