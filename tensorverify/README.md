@@ -294,7 +294,7 @@ reports self-contained.
 - **Report copy.** Keep a copy of the complete report at `index.html`.
 - **Per-article notes.** Save detailed notes on each article in `notes/ARTICLENAME.html`.
 - **Abstract + contributions in notes.** Include the article's abstract in each detailed note, plus a bulleted list of contributions of the paper/reference, noting the **context**, **method**, and **findings**.
-- **Full-text copies.** Save an HTML copy of the full text of each article in `references/ARTICLENAME.html`.
+- **Full text → `articles.db`.** The full text of each referenced article is stored in the SQLite database [`articles.db`](../articles.db) at the repo root (table `articles`: url, fetch_date, title, authors, keywords, summary, full_text), built with Python's `sqlite3`. The former per-article HTML copies (`references/ARTICLENAME.html`) were retired in favor of this database.
 - **Parallel subagents + checkpointing.** Apply shared workflow in [REPORTING.md](../REPORTING.md).
   This analysis is very large; launch subagents to help control pollution of the main context and
   process items in parallel. **Limit to 3 subagents and one main agent for stability.** Persist
