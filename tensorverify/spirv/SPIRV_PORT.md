@@ -885,3 +885,26 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   (increment #15). `inlineCalls` is `partial` (the call graph's acyclicity —
   Vulkan forbids recursion — is not proved here); the census confirms it depends
   on **no axioms**.
+
+- **SPIR-V binary decoder — increment #15 (normalisation part 2 + linking:
+  end-to-end scalar path).** Completed the structural normalisation and added
+  label-id → index linking, so `decodeLinked` turns a real `.spv` into a runnable
+  `Module`. Added `transformPass` (per-instruction, fresh-id threaded:
+  `OpUnreachable`→`OpReturn`, `OpTypeArray` length resolution, `OpVectorShuffle`
+  → `OpCompositeExtract`+`OpCompositeConstruct`, `OpSwitch` →
+  `OpIEqual`+`OpBranchConditional` chain via `expandSwitch` — using
+  `findDefType` for the selector's type and `findBoolType` for the comparison's
+  result type); `lowerPhi` (SSA destruction: `OpCopyObject` at each predecessor's
+  terminator, phi dropped — sound because each phi's result id is unique and
+  dominance blocks premature reads); and `link` (resolve branch/merge label-id
+  targets to instruction indices, what `exec`'s `pc := target` needs).
+  `renameLabels` now also rewrites `OpSwitch` targets and `OpPhi` parents (odd
+  operand positions), and `StorageClass.fromNat?` corrects `PhysicalStorageBuffer`
+  to **5349**. **End-to-end on the scalar path**: `decodeLinked` succeeds on
+  `fa_scalar_fp32.spv` (10152 instructions) and `fa_scalar_f16.spv` (10146), both
+  with `targetsOk = true` (every branch target resolves to a label). The other
+  three modules (`fa_dot2`/`fa_mmq`/`fa_cm2`) fail only on three opcodes with no
+  `Op` constructor (`OpFDot2MixAcc32VALVE` 6916, `OpConvertFToS` 110,
+  `OpCreateTensorLayoutNV` 5372) — the mmq/dot2/cm2 paths' own content gaps
+  (gap-6, Phase-3). Next: the correspondence theorem tying a decoded module's
+  `exec` to the flash-attention reference.

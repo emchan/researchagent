@@ -60,7 +60,7 @@ def Scope.fromNat? : Nat → Option Scope
 does not model it (`UniformConstant`, `Generic`, `AtomicCounter`). SPIR-V's
 numeric encoding: `Input`=1, `Uniform`=2, `Output`=3, `Workgroup`=4,
 `CrossWorkgroup`=5, `Private`=6, `Function`=7, `PushConstant`=9, `Image`=11,
-`StorageBuffer`=12, `PhysicalStorageBuffer`=5347. -/
+`StorageBuffer`=12, `PhysicalStorageBuffer`=5349. -/
 def StorageClass.fromNat? : Nat → Option StorageClass
   | 1 => some .input
   | 2 => some .uniform
@@ -72,7 +72,7 @@ def StorageClass.fromNat? : Nat → Option StorageClass
   | 9 => some .pushConstant
   | 11 => some .image
   | 12 => some .storageBuffer
-  | 5347 => some .physicalStorageBuffer
+  | 5349 => some .physicalStorageBuffer
   | _ => none
 
 /-- Memory semantics are a bit mask (SPIR-V `Memory Semantics`). -/

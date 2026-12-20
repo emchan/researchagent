@@ -616,6 +616,12 @@ def renameLabels (fresh : Nat) (body : List RawInst) : List RawInst × Nat :=
       match r.operands with
       | t :: c :: rest => { r with operands := ren t :: c :: rest }
       | vs => { r with operands := vs.map ren }
+    | 245 | 251 =>
+      -- OpPhi parents / OpSwitch targets sit at the odd operand positions
+      -- (values, literals, selector, and types at the even ones are left alone).
+      let newOps := ((List.range r.operands.length).zip r.operands).map
+        (fun p => if p.1 % 2 == 1 then ren p.2 else p.2)
+      { r with operands := newOps }
     | _ => r
   (body.map fix, fresh + labelIds.length)
 
@@ -663,9 +669,136 @@ partial def inlineCalls (funcs : List (Id × FuncDef)) (fresh : Nat)
       let (rest, fresh) := inlineCalls funcs fresh tail
       (r :: rest, fresh)
 
-/-- Normalise a raw module to a flat stream: the header (types, constants,
-globals) plus the entry function with every call inlined. Fresh label ids start
-at `bound` (the module's id upper bound), so they never collide. -/
+/-- The result type of the instruction that defines `id` (first
+result-producing instruction with `id` in result position). -/
+def findDefType (insts : List RawInst) (id : Id) : Option Id :=
+  let noRes (op : Nat) : Bool :=
+    op == 62 || op == 224 || op == 225 || op == 246 || op == 247 || op == 248
+      || op == 249 || op == 250 || op == 251 || op == 253 || op == 254 || op == 255
+  (insts.find? fun r => !noRes r.opcode && r.operands[1]? == some id)
+    |>.map (fun r => r.operands.getD 0 0)
+
+/-- A bool type id in the module (result type for `OpIEqual`). -/
+def findBoolType (insts : List RawInst) : Option Id :=
+  (insts.find? fun r => r.opcode == 20).map (fun r => r.operands.getD 0 0)
+
+/-- Is this opcode a block terminator? -/
+def isTerm (op : Nat) : Bool :=
+  op == 249 || op == 250 || op == 251 || op == 253 || op == 254 || op == 255
+
+/-- Expand an `OpSwitch` into an `OpIEqual` + `OpBranchConditional` chain: test
+the selector against each case literal (as a constant of the selector's type)
+and branch to its target, falling through to the next test, ending at the
+default. Fresh ids supply the constants, comparisons, and continuation labels. -/
+def expandSwitch (selTy boolTy sel dflt : Id) (pairs : List (Nat × Id))
+    (fresh : Nat) : List RawInst × Nat :=
+  match pairs with
+  | [] => ([{ opcode := 249, wordCount := 2, operands := [dflt] }], fresh)
+  | (lit, tgt) :: rest =>
+    let constId := fresh
+    let cmpId := fresh + 1
+    let const : RawInst := { opcode := 43, wordCount := 4, operands := [selTy, constId, lit] }
+    let cmp : RawInst := { opcode := 170, wordCount := 5, operands := [boolTy, cmpId, sel, constId] }
+    match rest with
+    | [] =>
+      let bc : RawInst := { opcode := 250, wordCount := 4, operands := [cmpId, tgt, dflt] }
+      ([const, cmp, bc], fresh + 2)
+    | _ =>
+      let lbl := fresh + 2
+      let bc : RawInst := { opcode := 250, wordCount := 4, operands := [cmpId, tgt, lbl] }
+      let li : RawInst := { opcode := 248, wordCount := 2, operands := [lbl] }
+      let (more, f') := expandSwitch selTy boolTy sel dflt rest (fresh + 3)
+      ([const, cmp, bc, li] ++ more, f')
+
+/-- Per-instruction normalisation with a fresh-id supply: `OpUnreachable`→
+`OpReturn`, `OpTypeArray` length resolution, `OpVectorShuffle` decomposition
+into `OpCompositeExtract`+`OpCompositeConstruct`, and `OpSwitch` expansion. -/
+def transformPass (types : List (Id × TyInfo)) (consts : List (Id × Int))
+    (insts : List RawInst) (fresh : Nat) : List RawInst × Nat :=
+  insts.foldl (fun (st : List RawInst × Nat) r =>
+    let (out, f) := st
+    if r.opcode == 255 then
+      (out ++ [{ r with opcode := 253 }], f)
+    else if r.opcode == 28 then
+      match r.operands with
+      | id :: elem :: lenId :: rest =>
+        match consts.find? (·.1 == lenId) with
+        | some (_, v) => (out ++ [{ r with operands := [id, elem, v.toNat] ++ rest }], f)
+        | none => (out ++ [r], f)
+      | _ => (out ++ [r], f)
+    else if r.opcode == 79 then
+      match r.operands with
+      | ty :: res :: v1 :: v2 :: comps =>
+        match lookupTy types ty with
+        | some (.vector compTy n) =>
+          let step (s : List RawInst × Nat × List Id) (c : Nat) :=
+            let (os, ff, tmps) := s
+            let src := if c < n then v1 else v2
+            let idx := if c < n then c else c - n
+            let ex : RawInst := { opcode := 81, wordCount := 5, operands := [compTy, ff, src, idx] }
+            (os ++ [ex], ff + 1, tmps ++ [ff])
+          let (exs, f', tmps) := comps.foldl step ([], f, [])
+          let ctor : RawInst := { opcode := 80, wordCount := 3 + tmps.length, operands := [ty, res] ++ tmps }
+          (out ++ exs ++ [ctor], f')
+        | _ => (out ++ [r], f)
+      | _ => (out ++ [r], f)
+    else if r.opcode == 251 then
+      match r.operands with
+      | sel :: dflt :: caseOps =>
+        match findDefType insts sel, findBoolType insts with
+        | some selTy, some boolTy =>
+          let pairs := (List.range (caseOps.length / 2)).filterMap fun i =>
+            match caseOps[2*i]?, caseOps[2*i+1]? with
+            | some lit, some tgt => some (lit, tgt)
+            | _, _ => none
+          let (chain, f') := expandSwitch selTy boolTy sel dflt pairs f
+          (out ++ chain, f')
+        | _, _ => (out ++ [r], f)
+      | _ => (out ++ [r], f)
+    else (out ++ [r], f)
+  ) ([], fresh)
+
+/-- Lower `OpPhi` to `OpCopyObject` at each predecessor's terminator (SSA
+destruction) and drop the phi itself. Each phi's result id is unique, so a copy
+at a predecessor sets it only for that edge; dominance guarantees no other
+block reads it before its own predecessor's copy. -/
+def lowerPhi (insts : List RawInst) : List RawInst :=
+  let phis : List (Id × Id × List (Id × Id)) :=
+    insts.filterMap fun r =>
+      if r.opcode == 245 then
+        match r.operands with
+        | ty :: res :: pairs =>
+          let prs := (List.range (pairs.length / 2)).filterMap fun i =>
+            match pairs[2*i]?, pairs[2*i+1]? with
+            | some v, some p => some (v, p)
+            | _, _ => none
+          some (ty, res, prs)
+        | _ => none
+      else none
+  (insts.foldl (fun (st : List RawInst × Option Id) r =>
+    let (acc, cur) := st
+    if r.opcode == 248 then
+      (acc ++ [r], some (r.operands.getD 0 0))
+    else if r.opcode == 245 then
+      (acc, cur)
+    else if isTerm r.opcode then
+      let copies := match cur with
+        | some l =>
+          phis.filterMap fun p =>
+            match p with
+            | (ty, res, prs) =>
+              match prs.find? (·.2 == l) with
+              | some (v, _) => some ({ opcode := 83, wordCount := 4, operands := [ty, res, v] } : RawInst)
+              | none => none
+        | none => []
+      (acc ++ copies ++ [r], cur)
+    else
+      (acc ++ [r], cur)
+  ) ([], none)).1
+
+/-- Normalise a raw module to a flat stream: header + entry function with calls
+inlined, then per-instruction transforms (unreachable/typeArray/shuffle/switch),
+then phi lowering. Fresh ids start at `bound`. -/
 def normalize (bound : Nat) (insts : List RawInst) : List RawInst :=
   let (header, entry, funcs) := splitModule insts
   let entryBody := match entry with
@@ -675,21 +808,8 @@ def normalize (bound : Nat) (insts : List RawInst) : List RawInst :=
   let all := header ++ expanded
   let types := collectTypes all
   let consts := collectConstants types all
-  let tx (r : RawInst) : RawInst :=
-    if r.opcode == 255 then
-      -- OpUnreachable → OpReturn: a block proven unreachable is never executed,
-      -- so a conservative exit is sound (there is no trap constructor).
-      { r with opcode := 253 }
-    else if r.opcode == 28 then
-      -- OpTypeArray: substitute the length-id with the constant's value
-      match r.operands with
-      | id :: elem :: lenId :: rest =>
-        match consts.find? (·.1 == lenId) with
-        | some (_, v) => { r with operands := [id, elem, v.toNat] ++ rest }
-        | none => r
-      | _ => r
-    else r
-  all.map tx
+  let (step1, _) := transformPass types consts all bound
+  lowerPhi step1
 
 /-- Decode a normalised module's instruction stream: skip declarative
 instructions, map semantic ones (resolving `OpConstant` against the type
@@ -709,5 +829,38 @@ def decodeProgram (bound : Nat) (insts : List RawInst) : Except String (List Op)
           | .error e => .error e
           | .ok rest => .ok (o :: rest)
   go norm
+
+/-- Resolve a decoded program's label-id branch and merge targets to instruction
+*indices* — what `exec`'s `pc := target` and `Module.targetsResolved` require —
+producing a runnable `Module`. -/
+def link (prog : List Op) : Except String Module := do
+  let lblAt : List (Id × Nat) :=
+    ((List.range prog.length).zip prog).filterMap fun p =>
+      match p with
+      | (i, .label id) => some (id, i)
+      | _ => none
+  let idx? (t : Id) : Except String Nat :=
+    match lblAt.find? (·.1 == t) with
+    | some (_, i) => .ok i
+    | none => .error s!"unresolved label {t}"
+  let rw (o : Op) : Except String Op :=
+    match o with
+    | .branch t => (idx? t).map Op.branch
+    | .branchConditional c t f => do
+      let t' ← idx? t
+      let f' ← idx? f
+      pure (.branchConditional c t' f')
+    | .loopMerge m ctl => (idx? m).map fun m' => .loopMerge m' ctl
+    | .selectionMerge m ctl => (idx? m).map fun m' => .selectionMerge m' ctl
+    | _ => pure o
+  let linked ← prog.mapM rw
+  pure linked.toArray
+
+/-- Decode a SPIR-V binary into a runnable, linked `Module`: word-stream decode,
+structural normalisation, per-opcode mapping, and label-id → index resolution. -/
+def decodeLinked (ws : List Nat) : Except String Module := do
+  let m ← decodeModule ws
+  let ops ← decodeProgram m.header.bound m.insts
+  link ops
 
 end PtxSem.Spirv
