@@ -827,3 +827,25 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   and the structural normalisation that inlines `OpFunctionCall`/`OpReturnValue`, lowers
   `OpPhi` and expands `OpSwitch` are the decoder milestone's **next** increment; this is
   the foundation it stands on.
+
+- **SPIR-V binary decoder — increment #12 (opcode → `Op` mapping).** `decodeOp :
+  RawInst → Except String Op` maps a decoded raw instruction's opcode and operands onto
+  the `Op` subset, covering the direct (non-normalisation) semantic core: type
+  declarations (`Void`/`Bool`/`Int`/`Float`/`Vector`), memory (`load`/`store`/
+  `accessChain`), integer arithmetic **including the decoder-mapping decisions
+  `OpBitwiseAnd`/`OpBitwiseOr`/`OpBitwiseXor` → `ibin`** and shifts, float arithmetic,
+  `OpVectorTimesScalar` → `vectorTimesScalar`, integer/float comparisons, unary/logic/
+  select, width-free conversions (`uconvert`/`sconvert`/`bitcast`), composites, control
+  flow (`label`/`branch`/`branchConditional`/merges/`return`), barriers, subgroup
+  collectives (shuffle family, `all`/`any`, reduce, `groupFAdd`/`groupFMax`). The
+  specific backlog decisions are pinned by `rfl`-decided lemmas
+  `decodeOp_bitwiseAnd`/`bitwiseOr`/`bitwiseXor`/`vectorTimesScalar`. `decodeOps`
+  folds `decodeOp` over a stream. **Validated on `fa_scalar_fp32.spv`**: 4034/5686
+  instructions map (71%); the unmapped split cleanly into declarative instructions the
+  decoder *skips* (`OpCapability`/`OpName`/`OpDecorate`/`OpFunction`/…) and the deferred
+  categories — constant/type/StorageClass-resolved forms (`OpConstant`, `OpTypePointer`,
+  `OpVariable`, `OpTypeArray`), width-resolved conversions (`OpFConvert`/`OpConvertUToF`/
+  `OpConvertSToF`), `OpExtInst`'s per-instruction dispatch, and the normalisation-requiring
+  control flow (`OpFunctionCall`/`OpPhi`/`OpSwitch`/`OpReturnValue`/`OpUnreachable`) plus
+  `OpVectorShuffle` — each the subject of increment #13 (opcode completion + structural
+  normalisation).

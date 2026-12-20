@@ -207,4 +207,191 @@ theorem decodeModule_partition {ws : List Nat} {m : SpirvModule}
         decodeInstsFuel_partition rest.length rest is (by exact hi)
       omega
 
+/-- Map a decoded raw instruction's opcode and operands onto the `Op` subset.
+
+Operand layouts follow SPIR-V: most instructions with a result begin
+`[resultType, resultId, ...]`; the ones without a result (`OpStore`,
+`OpBranch`, merges, `OpReturn`, barriers' scopes are ids) begin directly with
+their operands. Trailing optional operands (memory access, branch weights) are
+ignored by taking a prefix.
+
+Returns `.error` for opcodes not yet mapped — the declarative instructions, the
+normalisation-requiring control flow (`OpPhi`/`OpSwitch`/`OpFunctionCall`/
+`OpReturnValue`/`OpUnreachable`), `OpVectorShuffle`, the width- and
+constant-resolved forms (`OpFConvert` &c., `OpConstant`, `OpTypeArray`), and
+`OpExtInst`'s per-instruction dispatch — each the subject of a later increment.
+-/
+def decodeOp (ri : RawInst) : Except String Op :=
+  let os := ri.operands
+  match ri.opcode with
+  -- types
+  | 19 => match os with | id :: _ => .ok (.typeVoid id) | _ => .error "OpTypeVoid"
+  | 20 => match os with | id :: _ => .ok (.typeBool id) | _ => .error "OpTypeBool"
+  | 21 => match os with
+    | id :: w :: s :: _ => .ok (.typeInt id w (s != 0))
+    | _ => .error "OpTypeInt"
+  | 22 => match os with | id :: w :: _ => .ok (.typeFloat id w) | _ => .error "OpTypeFloat"
+  | 23 => match os with
+    | id :: c :: n :: _ => .ok (.typeVector id c n)
+    | _ => .error "OpTypeVector"
+  -- memory
+  | 61 => match os with
+    | ty :: id :: ptr :: _ => .ok (.load ty id ptr)
+    | _ => .error "OpLoad"
+  | 62 => match os with
+    | ptr :: v :: _ => .ok (.store ptr v)
+    | _ => .error "OpStore"
+  | 65 => match os with
+    | ty :: id :: base :: idxs => .ok (.accessChain ty id base idxs)
+    | _ => .error "OpAccessChain"
+  -- integer arithmetic (incl. the decoder-mapping decisions: bitwise -> ibin)
+  | 128 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .add ty id a b) | _ => .error "OpIAdd"
+  | 130 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .sub ty id a b) | _ => .error "OpISub"
+  | 132 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .mul ty id a b) | _ => .error "OpIMul"
+  | 134 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .udiv ty id a b) | _ => .error "OpUDiv"
+  | 135 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .sdiv ty id a b) | _ => .error "OpSDiv"
+  | 137 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .umod ty id a b) | _ => .error "OpUMod"
+  | 138 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .smod ty id a b) | _ => .error "OpSRem"
+  | 199 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .and ty id a b) | _ => .error "OpBitwiseAnd"
+  | 197 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .or ty id a b) | _ => .error "OpBitwiseOr"
+  | 198 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .xor ty id a b) | _ => .error "OpBitwiseXor"
+  | 196 => match os with | ty :: id :: a :: b :: _ => .ok (.shl ty id a b) | _ => .error "OpShiftLeftLogical"
+  | 194 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .shr ty id a b) | _ => .error "OpShiftRightLogical"
+  | 195 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .shr ty id a b) | _ => .error "OpShiftRightArithmetic"
+  -- float arithmetic
+  | 129 => match os with | ty :: id :: a :: b :: _ => .ok (.fbin .add ty id a b) | _ => .error "OpFAdd"
+  | 131 => match os with | ty :: id :: a :: b :: _ => .ok (.fbin .sub ty id a b) | _ => .error "OpFSub"
+  | 133 => match os with | ty :: id :: a :: b :: _ => .ok (.fbin .mul ty id a b) | _ => .error "OpFMul"
+  | 136 => match os with | ty :: id :: a :: b :: _ => .ok (.fbin .div ty id a b) | _ => .error "OpFDiv"
+  -- vector * scalar (increment #10 decision)
+  | 142 => match os with
+    | ty :: id :: v :: s :: _ => .ok (.vectorTimesScalar ty id v s)
+    | _ => .error "OpVectorTimesScalar"
+  -- integer comparisons
+  | 170 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .eq ty id a b) | _ => .error "OpIEqual"
+  | 171 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .ne ty id a b) | _ => .error "OpINotEqual"
+  | 164 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .eq ty id a b) | _ => .error "OpLogicalEqual"
+  | 165 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .ne ty id a b) | _ => .error "OpLogicalNotEqual"
+  | 172 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .ugt ty id a b) | _ => .error "OpUGreaterThan"
+  | 173 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .sgt ty id a b) | _ => .error "OpSGreaterThan"
+  | 174 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .uge ty id a b) | _ => .error "OpUGreaterThanEqual"
+  | 175 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .sge ty id a b) | _ => .error "OpSGreaterThanEqual"
+  | 176 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .ult ty id a b) | _ => .error "OpULessThan"
+  | 177 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .slt ty id a b) | _ => .error "OpSLessThan"
+  | 178 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .ule ty id a b) | _ => .error "OpULessThanEqual"
+  | 179 => match os with | ty :: id :: a :: b :: _ => .ok (.icmp .sle ty id a b) | _ => .error "OpSLessThanEqual"
+  -- float comparisons
+  | 180 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .oeq ty id a b) | _ => .error "OpFOrdEqual"
+  | 182 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .one ty id a b) | _ => .error "OpFOrdNotEqual"
+  | 183 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .une ty id a b) | _ => .error "OpFUnordNotEqual"
+  | 184 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .olt ty id a b) | _ => .error "OpFOrdLessThan"
+  | 186 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .ogt ty id a b) | _ => .error "OpFOrdGreaterThan"
+  | 188 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .ole ty id a b) | _ => .error "OpFOrdLessThanEqual"
+  | 190 => match os with | ty :: id :: a :: b :: _ => .ok (.fcmp .oge ty id a b) | _ => .error "OpFOrdGreaterThanEqual"
+  -- unary / logic
+  | 126 => match os with | ty :: id :: a :: _ => .ok (.ineg ty id a) | _ => .error "OpSNegate"
+  | 127 => match os with | ty :: id :: a :: _ => .ok (.fneg ty id a) | _ => .error "OpFNegate"
+  | 168 => match os with | ty :: id :: a :: _ => .ok (.logicalNot ty id a) | _ => .error "OpLogicalNot"
+  | 83  => match os with | ty :: id :: a :: _ => .ok (.copy ty id a) | _ => .error "OpCopyObject"
+  | 167 => match os with | ty :: id :: a :: b :: _ => .ok (.logicalAnd ty id a b) | _ => .error "OpLogicalAnd"
+  | 166 => match os with | ty :: id :: a :: b :: _ => .ok (.logicalOr ty id a b) | _ => .error "OpLogicalOr"
+  | 169 => match os with
+    | ty :: id :: c :: a :: b :: _ => .ok (.select ty id c a b)
+    | _ => .error "OpSelect"
+  | 155 => match os with | ty :: id :: v :: _ => .ok (.allAny true ty id v) | _ => .error "OpAll"
+  | 154 => match os with | ty :: id :: v :: _ => .ok (.allAny false ty id v) | _ => .error "OpAny"
+  -- conversions without a front-end-resolved width
+  | 113 => match os with | ty :: id :: a :: _ => .ok (.uconvert ty id a) | _ => .error "OpUConvert"
+  | 114 => match os with | ty :: id :: a :: _ => .ok (.sconvert ty id a) | _ => .error "OpSConvert"
+  | 124 => match os with | ty :: id :: a :: _ => .ok (.bitcast ty id a) | _ => .error "OpBitcast"
+  -- composites
+  | 80 => match os with
+    | ty :: id :: rest => .ok (.compositeConstruct ty id rest)
+    | _ => .error "OpCompositeConstruct"
+  | 81 => match os with
+    | ty :: id :: x :: idxs => .ok (.compositeExtract ty id x idxs)
+    | _ => .error "OpCompositeExtract"
+  | 82 => match os with
+    | ty :: id :: obj :: src :: idxs => .ok (.compositeInsert ty id obj src idxs)
+    | _ => .error "OpCompositeInsert"
+  -- control flow
+  | 248 => match os with | id :: _ => .ok (.label id) | _ => .error "OpLabel"
+  | 249 => match os with | t :: _ => .ok (.branch t) | _ => .error "OpBranch"
+  | 250 => match os with
+    | c :: t :: f :: _ => .ok (.branchConditional c t f)
+    | _ => .error "OpBranchConditional"
+  | 246 => match os with | m :: ctl :: _ => .ok (.loopMerge m ctl) | _ => .error "OpLoopMerge"
+  | 247 => match os with | m :: ctl :: _ => .ok (.selectionMerge m ctl) | _ => .error "OpSelectionMerge"
+  | 253 => .ok .return
+  -- barriers
+  | 224 => match os with
+    | e :: m :: s :: _ => .ok (.controlBarrier e m s)
+    | _ => .error "OpControlBarrier"
+  | 225 => match os with | m :: s :: _ => .ok (.memoryBarrier m s) | _ => .error "OpMemoryBarrier"
+  -- subgroup collectives
+  | 345 => match os with
+    | ty :: id :: v :: sc :: g :: _ => .ok (.groupShuffle ty id v sc g)
+    | _ => .error "OpGroupNonUniformShuffle"
+  | 346 => match os with
+    | ty :: id :: v :: sc :: g :: _ => .ok (.groupShuffleXor ty id v sc g)
+    | _ => .error "OpGroupNonUniformShuffleXor"
+  | 347 => match os with
+    | ty :: id :: v :: sc :: d :: _ => .ok (.groupShuffleUp ty id v sc d)
+    | _ => .error "OpGroupNonUniformShuffleUp"
+  | 348 => match os with
+    | ty :: id :: v :: sc :: d :: _ => .ok (.groupShuffleDown ty id v sc d)
+    | _ => .error "OpGroupNonUniformShuffleDown"
+  | 337 => match os with
+    | ty :: id :: v :: sc :: g :: _ => .ok (.groupBroadcast ty id v sc g)
+    | _ => .error "OpGroupNonUniformBroadcast"
+  | 334 => match os with
+    | ty :: id :: v :: sc :: _ => .ok (.groupAll ty id v sc)
+    | _ => .error "OpGroupNonUniformAll"
+  | 335 => match os with
+    | ty :: id :: v :: sc :: _ => .ok (.groupAny ty id v sc)
+    | _ => .error "OpGroupNonUniformAny"
+  | 349 => match os with
+    | ty :: id :: v :: sc :: gop :: _ => .ok (.groupReduce ty id v sc gop)
+    | _ => .error "OpGroupNonUniformIAdd"
+  | 350 => match os with
+    | ty :: id :: v :: sc :: gop :: cl :: _ => .ok (.groupFAdd ty id v sc gop cl)
+    | _ => .error "OpGroupNonUniformFAdd"
+  | 358 => match os with
+    | ty :: id :: v :: sc :: gop :: cl :: _ => .ok (.groupFMax ty id v sc gop cl)
+    | _ => .error "OpGroupNonUniformFMax"
+  | _ => .error s!"unmapped opcode {ri.opcode}"
+
+/-- Decode a full instruction stream into `Op`s, failing on the first unmapped
+or malformed instruction. -/
+def decodeOps (ris : List RawInst) : Except String (List Op) := do
+  let rec go : List RawInst → Except String (List Op)
+    | [] => .ok []
+    | r :: rs => do
+      let o ← decodeOp r
+      let rest ← go rs
+      .ok (o :: rest)
+  go ris
+
+/-! ### Decoder-mapping decisions (the backlog's specific items)
+
+Each is a `rfl`-decided fact that `decodeOp` routes the raw opcode onto the
+intended `Op` constructor — `BitwiseAnd`/`BitwiseOr`/`BitwiseXor` onto `ibin`,
+and `VectorTimesScalar` onto `vectorTimesScalar`. -/
+
+@[simp] theorem decodeOp_bitwiseAnd (ty id a b : Id) :
+    decodeOp { opcode := 199, wordCount := 5, operands := [ty, id, a, b] } =
+      .ok (.ibin .and ty id a b) := rfl
+
+@[simp] theorem decodeOp_bitwiseOr (ty id a b : Id) :
+    decodeOp { opcode := 197, wordCount := 5, operands := [ty, id, a, b] } =
+      .ok (.ibin .or ty id a b) := rfl
+
+@[simp] theorem decodeOp_bitwiseXor (ty id a b : Id) :
+    decodeOp { opcode := 198, wordCount := 5, operands := [ty, id, a, b] } =
+      .ok (.ibin .xor ty id a b) := rfl
+
+@[simp] theorem decodeOp_vectorTimesScalar (ty id v s : Id) :
+    decodeOp { opcode := 142, wordCount := 5, operands := [ty, id, v, s] } =
+      .ok (.vectorTimesScalar ty id v s) := rfl
+
 end PtxSem.Spirv
