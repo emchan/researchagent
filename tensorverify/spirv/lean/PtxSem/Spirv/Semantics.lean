@@ -822,6 +822,28 @@ theorem fcvtApp_emod (kind : FCvt) (ws wd : Nat) (x : Int) :
     fcvtApp kind ws wd (x % 2 ^ ws) = fcvtApp kind ws wd x := by
   simp only [fcvtApp, emod_pow2_self]
 
+/-- The model's float-to-signed-integer conversion (`OpConvertFToS`) at the
+result width `wd`: the `ws`-bit operand pattern read as an exact extended
+real, truncated toward zero (C conversion semantics — `Rat`'s denominator
+is positive, so `tdiv` on num/den truncates correctly), reduced modulo the
+result width. `none` exactly where SPIR-V leaves the result undefined: a
+NaN or unsupported operand width (a failed decode), an infinite value, or a
+finite value that does not fit the signed `wd`-bit type. -/
+def ftosApp (wd ws : Nat) (bits : Int) : Option Int :=
+  match ftyOfWidth ws with
+  | none => none
+  | some t =>
+    match (PtxSem.Semantics.FP.ofBits t.fmt bits
+        : Option (PtxSem.Semantics.ExtReal ℚ)) with
+    | none => none
+    | some z =>
+      match PtxSem.Semantics.ExtReal.toReal? z with
+      | none => none
+      | some q =>
+        let v := q.num.tdiv (q.den : Int)
+        if -(2 ^ (wd - 1)) ≤ v ∧ v < 2 ^ (wd - 1) then some (v % 2 ^ wd)
+        else none
+
 /-- The model's float negation (`OpFNegate`): flip the sign bit of the
 `w`-bit pattern — identical to IEEE-754 negation for every value,
 including ±0 (where the ExtReal reading would lose the sign) and
@@ -884,6 +906,17 @@ def Val.mapFcvt (kind : FCvt) (wd : Nat) : List Val → Option (List Val)
     | none => none
     | some z =>
       (Val.mapFcvt kind wd vs).map fun zs => .float (z % 2 ^ wd) wd :: zs
+  | _ => none
+
+/-- The componentwise float-to-signed-integer conversion on a component list
+at the result width `wd` (the vector reading of `OpConvertFToS`): `none`
+where a component is not a float or the conversion is undefined on it. -/
+def Val.mapFtos (wd : Nat) : List Val → Option (List Val)
+  | [] => some []
+  | .float x ws :: vs =>
+    match ftosApp wd ws x with
+    | none => none
+    | some z => (Val.mapFtos wd vs).map fun zs => .int z wd :: zs
   | _ => none
 
 /-- The componentwise unary GLSL application on a component list (the
@@ -1236,6 +1269,25 @@ def exec (i : Op) (c : Config) : Outcome :=
         else .wrong "OpConvertSToF: the vector shape or component width does not match"
       | _ => .wrong "OpConvertSToF: the result vector's component type is not a float"
     | _, _ => .wrong "OpConvertSToF: the result type is not a float or the operand is not an integer"
+  | .ftos ty r a =>
+    match c.types ty, c.vals a with
+    | some (.int wd true), some (.float xs ws) =>
+      match ftosApp wd ws xs with
+      | some v => .next (c.setVal r (.int v wd))
+      | none =>
+        .wrong "OpConvertFToS: the conversion is undefined on its operand (NaN, infinite, or out of range for the result type)"
+    | some (.vector comp n), some (.vec ys) =>
+      match c.types comp with
+      | some (.int wd true) =>
+        if ys.length = n then
+          match Val.mapFtos wd ys with
+          | some zs => .next (c.setVal r (.vec zs))
+          | none =>
+            .wrong "OpConvertFToS: the conversion is undefined on a component (NaN, infinite, or out of range)"
+        else .wrong "OpConvertFToS: the vector shape does not match the result type"
+      | _ => .wrong "OpConvertFToS: the result vector's component is not a signed integer type"
+    | _, _ =>
+      .wrong "OpConvertFToS: the result type is not a signed integer type or the operand is not a float"
   | .shl ty r a b =>
     match c.types ty, c.vals a, c.vals b with
     | some (.int w _), some (.int x w'), some (.int y w'') =>
@@ -1531,6 +1583,33 @@ def exec (i : Op) (c : Config) : Outcome :=
     .wrong "subgroup collectives are executed by the workgroup model, not by exec"
   | .udot ty r a b packed => dotStep false ty r a b packed c
   | .sdot ty r a b packed => dotStep true ty r a b packed c
+  | .fdot2MixAcc32 ty r v1 v2 acc =>
+    match c.types ty, c.vals v1, c.vals v2, c.vals acc with
+    | some (.float 32), some (.vec xs), some (.vec ys), some (.float za 32) =>
+      if xs.length = 2 ∧ ys.length = 2 then
+        match Val.mapFcvt .f2f 32 xs, Val.mapFcvt .f2f 32 ys with
+        | some [Val.float x1 32, Val.float x2 32], some [Val.float y1 32, Val.float y2 32] =>
+          match floatBin FOp.mul 32 x1 y1, floatBin FOp.mul 32 x2 y2 with
+          | some p1, some p2 =>
+            match floatBin FOp.add 32 p1 p2 with
+            | some s =>
+              match floatBin FOp.add 32 s za with
+              | some z => .next (c.setVal r (.float (z % 2 ^ 32) 32))
+              | none => .wrong "OpFDot2MixAcc32VALVE: the accumulation is undefined"
+            | none => .wrong "OpFDot2MixAcc32VALVE: the sum is undefined"
+          | _, _ => .wrong "OpFDot2MixAcc32VALVE: a product is undefined"
+        | _, _ => .wrong "OpFDot2MixAcc32VALVE: the components are not floats of the result width"
+      else .wrong "OpFDot2MixAcc32VALVE: the operands are not2-component vectors"
+    | _, _, _, _ =>
+      .wrong "OpFDot2MixAcc32VALVE: result type must be scalar float32 with vector float operands"
+  | .mtscal _ _ _ _ | .coopMatMulAdd _ _ _ _ _ _ | .coopMatLength _ _ _
+  | .coopMatReduce _ _ _ _ _ | .coopMatLoadTensor _ _ _ _ _ _ _
+  | .coopMatStoreTensor _ _ _ _ _ | .coopMatPerElementOp _ _ _ _ _
+  | .tensorLayoutSetDimension _ _ _ _ | .tensorLayoutSetStride _ _ _ _
+  | .tensorLayoutSlice _ _ _ _ | .tensorLayoutSetClampValue _ _ _ _
+  | .createTensorView _ _ | .tensorLayoutSetBlockSize _ _ _ _
+  | .createTensorLayout _ _ =>
+    .wrong "matrix, cooperative-matrix and tensor-layout instructions are outside the modelled subset (matrix/Phase-3 content gaps)"
   | .return => .next { c with status := .exited }
 
 /-- Fetch and execute the instruction at the program counter. -/

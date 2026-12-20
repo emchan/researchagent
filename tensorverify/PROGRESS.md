@@ -3299,3 +3299,54 @@ or proven").
   `OpConvertFToS`110, `OpCreateTensorLayoutNV`5372) — the mmq/dot2/cm2
   paths' own gaps (gap-6, Phase-3); window-agreement discharge for the full
   binary (above).
+
+## Increment #16 — all five ggml modules decode; correspondence strengthened (cfResolved + readback)
+
+**Milestone: full decode coverage.** The three-opcode blocker from #15 was an
+artifact of first-error reporting — the complete unmapped set (found by scanning
+every instruction) was larger. All five ggml FA modules now decode end-to-end
+with `targetsOk = true`: `fa_scalar_fp32` (10152 instrs), `fa_scalar_f16`
+(10146), `fa_dot2_f16` (10126), `fa_mmq_int8` (7508), `fa_cm2_f16` (1602).
+
+- **Opcodes modelled** (`Syntax`/`Decode`/`Semantics`):
+  - `OpConvertFToS` (110) — scalar *and* vector signed-int results (the mmq
+    path uses `ivec4`); `ftosApp` reads the pattern as an exact extended real,
+    truncates toward zero (`Rat` num/den `tdiv`) and returns `none` exactly
+    where SPIR-V leaves the result undefined (NaN, infinity, out of range);
+    `Val.mapFtos` is the componentwise reading.
+  - `OpSDot`/`OpUDot` (4450/4451) — mapped to the existing `.sdot`/`.udot`
+    with the explicit `PackedVectorFormat` operand (present ⇒ packed4x8).
+  - `OpFDot2MixAcc32VALVE` (6916) — spec order: convert components to the
+    `f32` result, two `floatBin` multiplies, two adds; the extension makes
+    precision implementation-defined (its Issues section says so), and the
+    subset fixes and documents that order.
+  - `OpTypeCooperativeMatrixKHR` (4456) — new `TyInfo.coopMatrix` recorded in
+    `collectTypes`, so `resolveFloatWidth` sees through it (fixes `OpFConvert`
+    whose result type is a cooperative matrix).
+  - `OpMatrixTimesScalar` (143), the cooperative-matrix family
+    (4459/4460/5366–5369) and the SPV_NV_tensor_addressing family
+    (5373–5377/5384) — decode-accepted with spec-shaped operands; `exec`
+    reports the documented modelled-subset boundary (one combined arm, as for
+    the subgroup collectives): matrix/cooperative-matrix/tensor-layout
+    *values* remain the matrix/Phase-3 content gap, recorded in each
+    constructor's docstring. gap-6 (quantization block math) untouched.
+- **Correspondence strengthened** (the theorem from the previous entry now
+  concludes): `Module.cfResolved m` (branch **and** merge targets — new
+  `rewriteTargets_loopMerge_src`/`rewriteTargets_selectionMerge_src`,
+  `link_mergesResolved`, `decodeLinked_mergesResolved`,
+  `decodeLinked_cfResolved`) **∧** output cell `2.0` **∧** output projection
+  equals the reference run **∧** read-back register `2.0` (new
+  `faWindow_readback`, mirroring `faSlice_readback`).
+- **Evidence**: full container build `Build completed successfully (4032 jobs)`,
+  EXIT=0; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0; census
+  `AxChkG15.lean` (`/home/emchan/.axchk-work/ax_g15.txt`) — all new
+  declarations ⊆ `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`;
+  decode validation harness over all five `.spv` files (output above).
+- **Protocol**: TensorLean commit `8014ae6` (local, `spirv-port-attempt`) →
+  sync → PROGRESS entry (this) → commit → liquid → push main.
+- **Remaining content gaps** (honest): matrix/cooperative-matrix/tensor-layout
+  *semantics* (Phase-3 — decode accepts, exec reports the boundary);
+  gap-6 quantization block math; the correspondence's window-agreement
+  discharge for the full ggml binary (locate its FA region + relate ggml's
+  register allocation to `faSlice`'s); RADV/ACO validation (deferred user
+  decision).

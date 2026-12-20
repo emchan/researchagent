@@ -340,6 +340,48 @@ def decodeOp (ri : RawInst) : Except String Op :=
     | e :: m :: s :: _ => .ok (.controlBarrier e m s)
     | _ => .error "OpControlBarrier"
   | 225 => match os with | m :: s :: _ => .ok (.memoryBarrier m s) | _ => .error "OpMemoryBarrier"
+  -- OpSDot/OpUDot (SPV_KHR_integer_dot_product): the optional
+  -- PackedVectorFormat operand is present exactly when the packed4x8 form
+  -- is used (its only enumerant is0)
+  | 4450 =>
+    match os with
+    | ty :: r :: a :: b :: rest =>
+      .ok (.sdot ty r a b (match rest with | fmt :: _ => fmt == 0 | [] => false))
+    | _ => .error "OpSDot"
+  | 4451 =>
+    match os with
+    | ty :: r :: a :: b :: rest =>
+      .ok (.udot ty r a b (match rest with | fmt :: _ => fmt == 0 | [] => false))
+    | _ => .error "OpUDot"
+  -- OpMatrixTimesScalar
+  | 143 => match os with | ty :: r :: m :: s :: _ => .ok (.mtscal ty r m s) | _ => .error "OpMatrixTimesScalar"
+  -- SPV_KHR_cooperative_matrix
+  | 4459 =>
+    match os with
+    | ty :: r :: a :: b :: c :: rest => .ok (.coopMatMulAdd ty r a b c (rest.head?.getD 0))
+    | _ => .error "OpCooperativeMatrixMulAddKHR"
+  | 4460 => match os with | ty :: r :: x :: _ => .ok (.coopMatLength ty r x) | _ => .error "OpCooperativeMatrixLengthKHR"
+  -- cooperative-matrix EXT/NV
+  | 5366 => match os with | ty :: r :: x :: red :: v :: _ => .ok (.coopMatReduce ty r x red v) | _ => .error "OpCooperativeMatrixReduceEXT"
+  | 5367 =>
+    match os with
+    | ty :: r :: a :: b :: c :: mem :: tens :: _ => .ok (.coopMatLoadTensor ty r a b c mem tens)
+    | _ => .error "OpCooperativeMatrixLoadTensorNV"
+  | 5368 =>
+    match os with
+    | p :: mat :: l :: mem :: tens :: _ => .ok (.coopMatStoreTensor p mat l mem tens)
+    | _ => .error "OpCooperativeMatrixStoreTensorNV"
+  | 5369 => match os with | ty :: r :: x :: f :: args => .ok (.coopMatPerElementOp ty r x f args) | _ => .error "OpCooperativeMatrixPerElementOpEXT"
+  -- SPV_NV_tensor_addressing
+  | 5373 => match os with | ty :: r :: l :: dims => .ok (.tensorLayoutSetDimension ty r l dims) | _ => .error "OpTensorLayoutSetDimensionNV"
+  | 5374 => match os with | ty :: r :: l :: dims => .ok (.tensorLayoutSetStride ty r l dims) | _ => .error "OpTensorLayoutSetStrideNV"
+  | 5375 => match os with | ty :: r :: l :: ops => .ok (.tensorLayoutSlice ty r l ops) | _ => .error "OpTensorLayoutSliceNV"
+  | 5376 => match os with | ty :: r :: l :: v :: _ => .ok (.tensorLayoutSetClampValue ty r l v) | _ => .error "OpTensorLayoutSetClampValueNV"
+  | 5377 => match os with | ty :: r :: _ => .ok (.createTensorView ty r) | _ => .error "OpCreateTensorViewNV"
+  | 5384 => match os with | ty :: r :: l :: dims => .ok (.tensorLayoutSetBlockSize ty r l dims) | _ => .error "OpTensorLayoutSetBlockSizeNV"
+  -- SPV_NV_tensor_addressing: opaque tensor-layout creation (no type
+  -- resolution needed; the tensor type is skipped as a declaration)
+  | 5372 => match os with | ty :: r :: _ => .ok (.createTensorLayout ty r) | _ => .error "OpCreateTensorLayoutNV"
   -- subgroup collectives
   | 345 => match os with
     | ty :: id :: v :: sc :: g :: _ => .ok (.groupShuffle ty id v sc g)
@@ -416,16 +458,22 @@ inductive TyInfo where
   | int (width : Nat) (signed : Bool)
   | float (width : Nat)
   | vector (elem : Id) (n : Nat)
+  /-- `OpTypeCooperativeMatrixKHR` (4456): recorded by its component type so
+  width resolution sees through it (e.g. an `OpFConvert` whose result type is
+  a cooperative matrix resolves at the component's float width). The matrix
+  values themselves are the cooperative-matrix (Phase-3) content gap. -/
+  | coopMatrix (comp : Id)
 deriving Repr, DecidableEq
 
-/-- Collect scalar type declarations (`OpTypeInt`/`OpTypeFloat`/`OpTypeVector`)
-as `id → info`. -/
+/-- Collect scalar type declarations (`OpTypeInt`/`OpTypeFloat`/`OpTypeVector`
+and `OpTypeCooperativeMatrixKHR`) as `id → info`. -/
 def collectTypes (insts : List RawInst) : List (Id × TyInfo) :=
   insts.filterMap fun r =>
     match r.opcode, r.operands with
     | 21, id :: w :: s :: _ => some (id, .int w (s != 0))
     | 22, id :: w :: _ => some (id, .float w)
     | 23, id :: comp :: n :: _ => some (id, .vector comp n)
+    | 4456, id :: comp :: _ => some (id, .coopMatrix comp)
     | _, _ => none
 
 /-- Look up a type id's resolved info. -/
@@ -433,12 +481,15 @@ def lookupTy (types : List (Id × TyInfo)) (id : Id) : Option TyInfo :=
   (types.find? fun p => p.1 == id).map (·.2)
 
 /-- The float width a result type denotes — the type's own width if it is a
-float, or its component's width if it is a float vector (matching `exec`'s
-`fconvert`/`ufconvert`/`sfconvert`, which compare `wd` against the component). -/
+float, its component's width if it is a float vector, or the component's
+width if it is a cooperative matrix (matching `exec`'s `fconvert`/
+`ufconvert`/`sfconvert`, which compare `wd` against the component). -/
 def resolveFloatWidth (types : List (Id × TyInfo)) (ty : Id) : Option Nat :=
   match lookupTy types ty with
   | some (.float w) => some w
   | some (.vector comp _) =>
+    match lookupTy types comp with | some (.float w) => some w | _ => none
+  | some (.coopMatrix comp) =>
     match lookupTy types comp with | some (.float w) => some w | _ => none
   | _ => none
 
@@ -506,6 +557,26 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
       | some wd => .ok (.sfconvert ty r a wd)
       | none => .error "OpConvertSToF: result type is not a float type"
     | _ => .error "OpConvertSToF"
+  | 110 =>
+    match os with
+    | ty :: r :: a :: _ =>
+      match lookupTy types ty with
+      | some (.int _ true) => .ok (.ftos ty r a)
+      | some (.vector comp _) =>
+        match lookupTy types comp with
+        | some (.int _ true) => .ok (.ftos ty r a)
+        | _ => .error "OpConvertFToS: the result vector's component is not a signed integer type"
+      | _ => .error "OpConvertFToS: result type is not a signed integer type"
+    | _ => .error "OpConvertFToS"
+  -- SPV_VALVE_mixed_float_dot_product: scalar f32 result, two2-component
+  -- f16/bf16 vectors, f32 accumulator
+  | 6916 =>
+    match os with
+    | ty :: r :: v1 :: v2 :: acc :: _ =>
+      match lookupTy types ty with
+      | some (.float 32) => .ok (.fdot2MixAcc32 ty r v1 v2 acc)
+      | _ => .error "OpFDot2MixAcc32VALVE: result type must be scalar float32"
+    | _ => .error "OpFDot2MixAcc32VALVE"
   | 115 =>
     match os with
     | ty :: r :: a :: _ =>
@@ -1118,6 +1189,131 @@ theorem rewriteTargets_branchConditional_src {lblAt : List (Id × Nat)} {x : Op}
       have h' : (.ok _ : Except String Op) = .ok (.branchConditional c t f) := heq
       simp at h')
 
+/-- `rewriteTargets` yielding `.loopMerge t ctl` means the input was a
+`.loopMerge` with the same control word whose label id resolved to `t`. -/
+theorem rewriteTargets_loopMerge_src {lblAt : List (Id × Nat)} {x : Op} {t ctl : Nat}
+    (h : rewriteTargets lblAt x = .ok (.loopMerge t ctl)) :
+    ∃ t', x = .loopMerge t' ctl ∧ resolveLabel lblAt t' = .ok t := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v => simp [hf, Except.map] at h
+  | branchConditional c₀ t₀ f₀ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f₀ with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c₀ v w) : Except String Op) =
+            .ok (.loopMerge t ctl) := h
+        simp at h'
+  | loopMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl₂) : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+      rcases h' with ⟨rfl, rfl⟩
+      exact ⟨m₀, rfl, h1⟩
+  | selectionMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl₂) : Except String Op) =
+          .ok (.loopMerge t ctl) := h
+      simp at h'
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (.loopMerge t ctl) := heq
+      simp at h')
+
+/-- `rewriteTargets` yielding `.selectionMerge t ctl` means the input was a
+`.selectionMerge` with the same control word whose label id resolved to `t`. -/
+theorem rewriteTargets_selectionMerge_src {lblAt : List (Id × Nat)} {x : Op} {t ctl : Nat}
+    (h : rewriteTargets lblAt x = .ok (.selectionMerge t ctl)) :
+    ∃ t', x = .selectionMerge t' ctl ∧ resolveLabel lblAt t' = .ok t := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v => simp [hf, Except.map] at h
+  | branchConditional c₀ t₀ f₀ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f₀ with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c₀ v w) : Except String Op) =
+            .ok (.selectionMerge t ctl) := h
+        simp at h'
+  | loopMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl₂) : Except String Op) =
+          .ok (.selectionMerge t ctl) := h
+      simp at h'
+  | selectionMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl₂) : Except String Op) =
+          .ok (.selectionMerge t ctl) := h
+      simp at h'
+      rcases h' with ⟨rfl, rfl⟩
+      exact ⟨m₀, rfl, h1⟩
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (.selectionMerge t ctl) := heq
+      simp at h')
+
 /-- A successful `resolveLabel` means the label id sits at that index. -/
 theorem resolveLabel_mem {lblAt : List (Id × Nat)} {t t' : Nat}
     (h : resolveLabel lblAt t' = .ok t) : ∃ id, (id, t) ∈ lblAt := by
@@ -1216,5 +1412,92 @@ theorem decodeLinked_targetsResolved {ws : List Nat} {m : Module}
       rw [hd] at h'
       have h'' : (link ops : Except String Module) = .ok m := h'
       exact link_targetsResolved h''
+
+/-- A successful `link` yields a module whose merge targets are label
+positions (the mirror of `link_targetsResolved` for `mergesResolved`). -/
+theorem link_mergesResolved {prog : List Op} {m : Module}
+    (h : link prog = .ok m) : Module.mergesResolved m := by
+  delta link at h
+  cases hr : rewriteAll (labelPositions prog) prog with
+  | error e =>
+    rw [hr] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok linked =>
+    rw [hr] at h
+    have h' : (Except.ok linked.toArray : Except String Module) = .ok m := h
+    injection h' with hm
+    subst hm
+    unfold Module.mergesResolved
+    intro p
+    cases hp : linked.toArray[p] with
+    | loopMerge t ctl =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.loopMerge t ctl := hp
+      have hpl : linked[p.val] = Op.loopMerge t ctl := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.loopMerge t ctl) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.loopMerge t ctl) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_loopMerge_src hxr with ⟨t', _, hres⟩
+      rcases resolveLabel_mem hres with ⟨id, hmem⟩
+      have hlab : prog[t]? = some (.label id) := labelPositions_mem prog id t hmem
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id) hlab with ⟨y, hy, hyr⟩
+      simp [rewriteTargets_label] at hyr
+      subst hyr
+      exact ⟨id, by simpa using hy⟩
+    | selectionMerge t ctl =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.selectionMerge t ctl := hp
+      have hpl : linked[p.val] = Op.selectionMerge t ctl := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.selectionMerge t ctl) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.selectionMerge t ctl) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_selectionMerge_src hxr with ⟨t', _, hres⟩
+      rcases resolveLabel_mem hres with ⟨id, hmem⟩
+      have hlab : prog[t]? = some (.label id) := labelPositions_mem prog id t hmem
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id) hlab with ⟨y, hy, hyr⟩
+      simp [rewriteTargets_label] at hyr
+      subst hyr
+      exact ⟨id, by simpa using hy⟩
+    | _ =>
+      trivial
+
+/-- A successful `decodeLinked` yields a module whose merge targets are
+label positions. -/
+theorem decodeLinked_mergesResolved {ws : List Nat} {m : Module}
+    (h : decodeLinked ws = .ok m) : Module.mergesResolved m := by
+  delta decodeLinked at h
+  cases hm : decodeModule ws with
+  | error e =>
+    rw [hm] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok m₀ =>
+    rw [hm] at h
+    have h' : ((do let ops ← decodeProgram m₀.header.bound m₀.insts; link ops) :
+        Except String Module) = .ok m := h
+    cases hd : decodeProgram m₀.header.bound m₀.insts with
+    | error e =>
+      rw [hd] at h'
+      have h'' : (Except.error e : Except String Module) = .ok m := h'
+      simp at h''
+    | ok ops =>
+      rw [hd] at h'
+      have h'' : (link ops : Except String Module) = .ok m := h'
+      exact link_mergesResolved h''
+
+/-- **Bounded control-flow well-formedness of a decoded module**: both
+branch and merge targets resolve to label positions (the full
+`Module.cfResolved` pair, tying `decodeLinked` to the `exec` driver's
+target requirements). -/
+theorem decodeLinked_cfResolved {ws : List Nat} {m : Module}
+    (h : decodeLinked ws = .ok m) : Module.cfResolved m :=
+  ⟨decodeLinked_targetsResolved h, decodeLinked_mergesResolved h⟩
 
 end PtxSem.Spirv

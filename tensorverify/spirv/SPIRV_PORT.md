@@ -908,3 +908,38 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   `OpCreateTensorLayoutNV` 5372) — the mmq/dot2/cm2 paths' own content gaps
   (gap-6, Phase-3). Next: the correspondence theorem tying a decoded module's
   `exec` to the flash-attention reference.
+
+- **Correspondence theorem + full decode coverage (all five modules).**
+  `decodeLinked_fa_correspondence` (Correspondence.lean) states and proves the
+  decoder↔flash-attention correspondence: given `decodeLinked ws = .ok m` and
+  window agreement `∀ i ≤ 37, m[i]? = faSlice[i]?`, the conclusion is
+  `Module.cfResolved m` (branch **and** merge targets resolve to label
+  positions — `decodeLinked_targetsResolved` + `decodeLinked_mergesResolved`,
+  from `decodeLinked` alone) **∧** the `exec` run's output cell holds `2.0`
+  **∧** that output projection equals the reference slice's run **∧** the
+  read-back register holds `2.0` (mirrors `faSlice_computes`/
+  `faSlice_readback`; float facts remain hypotheses, as recorded in
+  `FASlice`). Supporting lemmas: `rewriteAll_ok_nth`(_rev),
+  `rewriteTargets_{branch,branchConditional,loopMerge,selectionMerge}_src`,
+  `resolveLabel_mem`, `link_targetsResolved`/`link_mergesResolved`, and the
+  abstract-module FA-window proofs `faWindow_prefix25`/`faWindow_exec`/
+  `faWindow_matches_ref`/`faWindow_readback`.
+
+  **Decode coverage now covers all five ggml modules** (`targetsOk = true`
+  each): `fa_scalar_fp32` (10152), `fa_scalar_f16` (10146), `fa_dot2_f16`
+  (10126), `fa_mmq_int8` (7508), `fa_cm2_f16` (1602). The three originally
+  failing opcodes were the *first* errors only; the complete set modelled in
+  this increment: `OpConvertFToS` 110 (scalar **and** vector signed-int
+  results; `ftosApp` truncates toward zero, `none` exactly where SPIR-V
+  leaves the result undefined), `OpSDot`/`OpUDot` 4450/4451 (mapped to the
+  existing `.sdot`/`.udot` with the explicit `PackedVectorFormat` operand),
+  `OpFDot2MixAcc32VALVE` 6916 (spec order: convert → two `floatBin` muls →
+  two adds; the extension makes precision implementation-defined),
+  `OpMatrixTimesScalar` 143, `OpTypeCooperativeMatrixKHR` 4456 (added to
+  `TyInfo`/`collectTypes` so width resolution sees through it), the
+  cooperative-matrix family 4459/4460/5366–5369, and the SPV_NV_tensor_
+  addressing family 5373–5377/5384. The matrix/cooperative-matrix/tensor_
+  layout *values* remain outside the modelled subset (the Phase-3 content
+  gap): `decode` accepts those instructions, `exec` reports the subset
+  boundary with a documented message — recorded in each constructor's
+  docstring. gap-6 (quantization block math) is untouched.

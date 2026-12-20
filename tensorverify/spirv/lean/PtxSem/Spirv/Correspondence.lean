@@ -68,9 +68,11 @@ flash-attention *reference slice* (`FASlice.lean`) through the `exec`
 semantics: a module produced by `decodeLinked` whose instruction window
 `0..37` agrees with `faSlice` (the FA computation reads exactly that
 window — instructions `0..24` initialise the tile, `25..37` compute it)
-executes to the reference FA state, and every branch target of the decoded
-module resolves to a label position (`decodeLinked_targetsResolved`, the
-`exec` driver's `pc := target` precondition).
+executes to the reference FA state — output cell and read-back register
+both `2.0`, with the output projection equal to the reference run's — and
+every branch *and merge* target of the decoded module resolves to a label
+position (`decodeLinked_cfResolved`, the `exec` driver's `pc := target`
+precondition and the bounded merge discipline).
 
 Two recorded limitations carry over from `FASlice.lean`: the float
 evaluation facts (`floatBin`/`glslApp`) are hypotheses because reducing
@@ -199,13 +201,70 @@ theorem faWindow_matches_ref {m : Module}
   simp [faWindow_exec hagree hf hf2 hf3 hsub hexp hmul,
     faSlice_computes hf hf2 hf3 hsub hexp hmul]
 
+/-- The read-back load returns the stored result (the mirror of
+`faSlice_readback` for an agreeing module): register62 holds `2.0` after
+the compute phase. -/
+theorem faWindow_readback {m : Module}
+    (hagree : ∀ i ≤ 37, m[i]? = faSlice[i]?)
+    (hf : floatBin FOp.mul 32 (0x40000000 : Int) (0x40800000 : Int) = some (0x41000000 : Int))
+    (hf2 : floatBin FOp.mul 32 (0x40400000 : Int) (0x40A00000 : Int) = some (0x41700000 : Int))
+    (hf3 : floatBin FOp.add 32 (0x41000000 : Int) (0x41700000 : Int) = some (0x41B80000 : Int))
+    (hsub : floatBin FOp.sub 32 (0x41B80000 : Int) (0x41B80000 : Int) = some (0 : Int))
+    (hexp : glslApp 27 32 0 = some (0x3F800000 : Int))
+    (hmul : floatBin FOp.mul 32 (0x3F800000 : Int) (0x40000000 : Int) = some (0x40000000 : Int)) :
+    (runTo m 13 (runTo m 25 initial)).vals 62 = some (.float (0x40000000 : Int) 32) := by
+  rcases faWindow_prefix25 hagree with ⟨hpc, hst, hty, hv30, hv40, hv41, hv42, hv43, hv44, hv45,
+    hv46, hv47, hv48, hv49, hv50, hv51, hm10, hm11, hm20, hm21⟩
+  have h25 : m[25]? = some ((.load 1 52 48)) := by simp [hagree, faSlice]
+  have h26 : m[26]? = some ((.load 1 53 49)) := by simp [hagree, faSlice]
+  have h27 : m[27]? = some ((.load 1 54 50)) := by simp [hagree, faSlice]
+  have h28 : m[28]? = some ((.load 1 55 51)) := by simp [hagree, faSlice]
+  have h29 : m[29]? = some ((.fbin FOp.mul 1 56 52 54)) := by simp [hagree, faSlice]
+  have h30 : m[30]? = some ((.fbin FOp.mul 1 57 53 55)) := by simp [hagree, faSlice]
+  have h31 : m[31]? = some ((.fbin FOp.add 1 58 56 57)) := by simp [hagree, faSlice]
+  have h32 : m[32]? = some ((.fbin FOp.sub 1 59 58 44)) := by simp [hagree, faSlice]
+  have h33 : m[33]? = some ((.extInst 1 60 0 27 59)) := by simp [hagree, faSlice]
+  have h34 : m[34]? = some ((.fbin FOp.mul 1 61 60 45)) := by simp [hagree, faSlice]
+  have h35 : m[35]? = some ((.store 30 61)) := by simp [hagree, faSlice]
+  have h36 : m[36]? = some (.barrier) := by simp [hagree, faSlice]
+  have h37 : m[37]? = some ((.load 1 62 30)) := by simp [hagree, faSlice]
+  have hij25 : Op.isJump (.load 1 52 48) = false := rfl
+  have hij26 : Op.isJump (.load 1 53 49) = false := rfl
+  have hij27 : Op.isJump (.load 1 54 50) = false := rfl
+  have hij28 : Op.isJump (.load 1 55 51) = false := rfl
+  have hij29 : Op.isJump (.fbin FOp.mul 1 56 52 54) = false := rfl
+  have hij30 : Op.isJump (.fbin FOp.mul 1 57 53 55) = false := rfl
+  have hij31 : Op.isJump (.fbin FOp.add 1 58 56 57) = false := rfl
+  have hij32 : Op.isJump (.fbin FOp.sub 1 59 58 44) = false := rfl
+  have hij33 : Op.isJump (.extInst 1 60 0 27 59) = false := rfl
+  have hij34 : Op.isJump (.fbin FOp.mul 1 61 60 45) = false := rfl
+  have hij35 : Op.isJump (.store 30 61) = false := rfl
+  have hij36 : Op.isJump .barrier = false := rfl
+  have hij37 : Op.isJump (.load 1 62 30) = false := rfl
+  generalize hP : (runTo m 25 initial) = S
+  have hstN : ¬(Status.running = Status.exited) := by decide
+  have hfl : ¬((false : Bool) = true) := by decide
+  have hfit : ∀ b : Int, (SpvTy.float 32).fits (Val.float b 32) = true := fun _ => rfl
+  rw [hP] at hpc hst hty hv30 hv40 hv41 hv42 hv43 hv44 hv45 hv46 hv47 hv48 hv49 hv50 hv51 hm10 hm11 hm20 hm21
+  simp [runTo, hpc, hst, hstN, hfl, dif_neg, dif_pos, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37]
+  simp (config := { maxSteps := 100000000 }) [step, exec, Status, hstN, hfl, dif_neg, dif_pos, hf, hf2, hf3, hsub, hexp, hmul, hpc, hst, hty, hv30, hv40, hv41, hv42, hv43, hv44, hv45, hv46, hv47, hv48, hv49, hv50, hv51, hm10, hm11, hm20, hm21, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37,
+    hij25, hij26, hij27, hij28, hij29, hij30, hij31, hij32, hij33, hij34, hij35, hij36, hij37,
+    dif_neg, dif_pos, Status, Config.setVal, Config.setTy,
+    Config.setMem, if_true, if_false, ite_true, hfit, Val.width,
+    decide_eq_true_iff, decide_eq_true, beq_iff_eq, Bool.false_ne_true, Option.getD, Option.map, faSlice_pc_false]
+  simp (config := { maxSteps := 100000000 }) [step, exec, Status, hstN, hfl, dif_neg, dif_pos, hfit, Val.width,
+    hij25, hij26, hij27, hij28, hij29, hij30, hij31, hij32, hij33, hij34, hij35, hij36, hij37, faSlice_pc_false, upd, hf, hf2, hf3, hsub, hexp, hmul, hpc, hst, hty, hv30, hv40, hv41, hv42, hv43, hv44, hv45, hv46, hv47, hv48, hv49, hv50, hv51, hm10, hm11, hm20, hm21,
+    Config.setVal, Config.setTy, Config.setMem, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37]
+
 /-- **Correspondence theorem.** A decoded ggml SPIR-V module whose
 instruction window agrees with the flash-attention reference slice
-(i) has every branch target resolved to a label position — the `exec`
-driver's `pc := target` precondition, from `decodeLinked` alone — and
-(ii) its `exec` reaches the reference FA state: the output cell holds
-`2.0`, exactly the value `faSlice_computes` proves for the reference,
-and the run's output projection equals the reference run's. -/
+(i) satisfies bounded control-flow well-formedness — `Module.cfResolved`:
+every branch *and merge* target resolves to a label position, from
+`decodeLinked` alone (the `exec` driver's `pc := target` precondition);
+and (ii) its `exec` reaches the reference FA state: the output cell holds
+`2.0`, the read-back register holds `2.0` — exactly the values
+`faSlice_computes`/`faSlice_readback` prove for the reference — and the
+run's output projection equals the reference run's. -/
 theorem decodeLinked_fa_correspondence {ws : List Nat} {m : Module}
     (hdec : decodeLinked ws = .ok m)
     (hagree : ∀ i ≤ 37, m[i]? = faSlice[i]?)
@@ -215,11 +274,13 @@ theorem decodeLinked_fa_correspondence {ws : List Nat} {m : Module}
     (hsub : floatBin FOp.sub 32 (0x41B80000 : Int) (0x41B80000 : Int) = some (0 : Int))
     (hexp : glslApp 27 32 0 = some (0x3F800000 : Int))
     (hmul : floatBin FOp.mul 32 (0x3F800000 : Int) (0x40000000 : Int) = some (0x40000000 : Int)) :
-    Module.targetsResolved m ∧
+    Module.cfResolved m ∧
     (runTo m 13 (runTo m 25 initial)).mem .workgroup 30 = some (.float (0x40000000 : Int) 32) ∧
     (runTo m 13 (runTo m 25 initial)).mem .workgroup 30 =
-      (runTo faSlice 13 (runTo faSlice 25 initial)).mem .workgroup 30 :=
-  ⟨decodeLinked_targetsResolved hdec, faWindow_exec hagree hf hf2 hf3 hsub hexp hmul,
-    faWindow_matches_ref hagree hf hf2 hf3 hsub hexp hmul⟩
+      (runTo faSlice 13 (runTo faSlice 25 initial)).mem .workgroup 30 ∧
+    (runTo m 13 (runTo m 25 initial)).vals 62 = some (.float (0x40000000 : Int) 32) :=
+  ⟨decodeLinked_cfResolved hdec, faWindow_exec hagree hf hf2 hf3 hsub hexp hmul,
+    faWindow_matches_ref hagree hf hf2 hf3 hsub hexp hmul,
+    faWindow_readback hagree hf hf2 hf3 hsub hexp hmul⟩
 
 end PtxSem.Spirv

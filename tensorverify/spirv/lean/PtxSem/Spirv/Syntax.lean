@@ -226,6 +226,12 @@ inductive Op where
   /-- `OpConvertSToF`: the operand read as two's-complement and re-encoded
   as a float at the front-end-resolved result width `wd`. -/
   | sfconvert (ty r a : Id) (wd : Nat)
+  /-- `OpConvertFToS`: the float operand converted to a signed integer,
+  truncating toward zero. SPIR-V leaves the result undefined when the value
+  is too large for the result type (and on NaN); the subset reports `wrong`
+  on those inputs instead of choosing a value. The operand's float width is
+  read from its stored pattern at `exec` (no front-end resolution needed). -/
+  | ftos (ty r a : Id)
   /-- `OpShiftLeftLogical`: the first operand shifted left by the second. -/
   | shl (ty r a b : Id)
   | ibin (op : IOp) (ty id a b : Id)
@@ -364,6 +370,16 @@ inductive Op where
   bytes in the packed reading (unpacked, the stored values already reflect
   their type's signedness, so both readings sum the same products). -/
   | sdot (ty r a b : Id) (packed : Bool)
+  /-- `OpFDot2MixAcc32VALVE` (SPV_VALVE_mixed_float_dot_product): the two
+  2-component `f16`/`bf16` vectors converted component-wise to the scalar
+  `f32` result type, multiplied component-wise, summed, and added to the
+  `f32` accumulator. The extension leaves the exact order and precision
+  implementation-defined (its Issues section says so explicitly); the subset
+  fixes one order — convert, two `floatBin` multiplies, then two `floatBin`
+  adds — and records it here. `bf16` components read as `f16` patterns (the
+  subset's type system does not distinguish the encodings; a recorded
+  limitation of the `bf16` path). -/
+  | fdot2MixAcc32 (ty r v1 v2 acc : Id)
   /-- `OpLabel`: a branch target; a no-op at the instruction level. -/
   | label (id : Id)
   /-- `OpBranch`: an unconditional jump; the target is the resolved
@@ -391,6 +407,64 @@ inductive Op where
   /-- `OpAtomic*`: result type and id, pointer, scope, memory semantics, value;
   the comparand is `OpAtomicCompareExchange`'s. -/
   | atom (op : AtomOp) (ty id ptr scope sem value : Id) (comparand : Option Id := none)
+  /-- `OpMatrixTimesScalar` (143): the matrix scaled by a scalar. The subset
+  records the operands; matrix *values* are not modelled (`Val` has scalars,
+  pointers and vectors only), so `exec` reports the modelled-subset boundary
+  (matrix content gap). -/
+  | mtscal (ty r m s : Id)
+  /-- `OpCooperativeMatrixMulAddKHR` (4459): `A·B + C` on cooperative
+  matrices, with the optional `CooperativeMatrixOperands` mask recorded as a
+  natural (absent = `0`). Cooperative-matrix values are the Phase-3 content
+  gap: `decode` accepts the instruction, `exec` reports the subset boundary. -/
+  | coopMatMulAdd (ty r a b c : Id) (operands : Nat)
+  /-- `OpCooperativeMatrixLengthKHR` (4460): the number of elements of a
+  cooperative matrix (decode-level, as for `coopMatMulAdd`). -/
+  | coopMatLength (ty r x : Id)
+  /-- `OpCooperativeMatrixReduceEXT` (5366): the reduction kind recorded as
+  a natural (per the grammar's `CooperativeMatrixReduce` value enum) and the
+  value operand; decode-level (Phase-3). -/
+  | coopMatReduce (ty r x : Id) (reduce : Nat) (value : Id)
+  /-- `OpCooperativeMatrixLoadTensorNV` (5367): three object references
+  (layout/tensor operands, recorded positionally per the SPIR-V grammar), a
+  `MemoryAccess` mask and the `TensorAddressingOperands` word; decode-level
+  (cooperative-matrix Phase-3). -/
+  | coopMatLoadTensor (ty r a b c : Id) (memAccess tensorOps : Nat)
+  /-- `OpCooperativeMatrixStoreTensorNV` (5368): pointer, matrix, layout
+  references plus `MemoryAccess` and `TensorAddressingOperands` (no result
+  type, per the grammar); decode-level (Phase-3). -/
+  | coopMatStoreTensor (ptr matrix layout : Id) (memAccess tensorOps : Nat)
+  /-- `OpCooperativeMatrixPerElementOpEXT` (5369): the per-element function
+  reference and its (variable-length) arguments; decode-level (Phase-3). -/
+  | coopMatPerElementOp (ty r x f : Id) (args : List Id)
+  /-- `OpTensorLayoutSetDimensionNV` (5373): copy the layout with the
+  dimension operands set (SPV_NV_tensor_addressing); the operands are the
+  dimension ids. Decode-level: tensor-layout values are unmodelled. -/
+  | tensorLayoutSetDimension (ty r layout : Id) (dims : List Id)
+  /-- `OpTensorLayoutSetStrideNV` (5374): as `tensorLayoutSetDimension`, with
+  stride operands (SPV_NV_tensor_addressing); decode-level. -/
+  | tensorLayoutSetStride (ty r layout : Id) (strides : List Id)
+  /-- `OpTensorLayoutSliceNV` (5375): the interleaved offset/span operand
+  ids (SPV_NV_tensor_addressing); decode-level. -/
+  | tensorLayoutSlice (ty r layout : Id) (operands : List Id)
+  /-- `OpTensorLayoutSetClampValueNV` (5376): the clamp-value operand id
+  (SPV_NV_tensor_addressing); decode-level. -/
+  | tensorLayoutSetClampValue (ty r layout value : Id)
+  /-- `OpCreateTensorViewNV` (5377): create an opaque tensor-view object
+  with default state (SPV_NV_tensor_addressing), as
+  `createTensorLayout`; decode-level. -/
+  | createTensorView (ty r : Id)
+  /-- `OpTensorLayoutSetBlockSizeNV` (5384): the block-size operand ids
+  (SPV_NV_tensor_addressing); decode-level. -/
+  | tensorLayoutSetBlockSize (ty r layout : Id) (sizes : List Id)
+  /-- `OpCreateTensorLayoutNV` (SPV_NV_tensor_addressing): creates an opaque
+  tensor-layout object with default state (dimensions/strides/spans zeroed,
+  block sizes one). The subset does not model tensor-layout *values* (the
+  `OpTypeTensorLayoutNV` type is skipped as a declaration), so `exec`
+  reports `wrong` — the modelled-subset boundary, as for the subgroup
+  collectives — while `decode` accepts the instruction, which is what the
+  decoder milestone needs. Full tensor-layout semantics belong to the
+  cooperative-matrix (Phase-3) modelling. -/
+  | createTensorLayout (ty r : Id)
   | return
 
 /-- Whether an instruction transfers control: the driver preserves the
