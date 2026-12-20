@@ -3246,3 +3246,56 @@ increment is preparation for it, not the theorem itself.
   `[propext]`, 0 `sorryAx`; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0.
 - **Protocol**: TensorLean commit `029d67a` → sync → PROGRESS entry (this) →
   commit → liquid → push main.
+
+## Correspondence theorem — a decoded module's `exec` reaches the FA reference state
+
+**Milestone: the correspondence theorem is stated and proven.** This closes the
+preparation gap recorded above ("the correspondence theorem … is not yet stated
+or proven").
+
+- **Theorem** `decodeLinked_fa_correspondence`
+  (`lean/PtxSem/Spirv/Correspondence.lean`): given `decodeLinked ws = .ok m`
+  (a decoded ggml module) and window agreement
+  `∀ i ≤ 37, m[i]? = faSlice[i]?` (the FA computation reads exactly
+  instructions `0..37` of the reference slice — `0..24` initialise the tile,
+  `25..37` compute it), the conclusion is a triple:
+  (i) `Module.targetsResolved m` — every branch target is a label position,
+  the `exec` driver's `pc := target` precondition, from `decodeLinked` alone;
+  (ii) `(runTo m 13 (runTo m 25 initial)).mem .workgroup 30 =
+  some (.float (0x40000000 : Int) 32)` — the output cell holds `2.0`, the
+  reference FA value; (iii) that output projection **equals**
+  `(runTo faSlice 13 (runTo faSlice 25 initial)).mem .workgroup 30` — literally
+  matching the flash-attention reference run.
+- **Supporting lemmas** (`Decode.lean`): `rewriteAll_ok_nth` /
+  `rewriteAll_ok_nth_rev` (element-wise inversion of a successful link),
+  `rewriteTargets_branchConditional_src`, `resolveLabel_mem` (a resolved label
+  id is a `labelPositions` member → the source program has the label at that
+  index), `link_targetsResolved`, and the foundation
+  **`decodeLinked_targetsResolved : decodeLinked ws = .ok m →
+  Module.targetsResolved m`**; plus `toArray_getElem`/`toArray_getElem?`
+  array↔list bridges and `rewriteTargets_label`.
+- **Supporting lemmas** (`Correspondence.lean`): `faWindow_prefix25` (the
+  25-step init phase over an *abstract* module — proved by `simp`, where the
+  reference's `rfl` proof cannot run), `faWindow_exec` (the compute phase,
+  a line-by-line mirror of `faSlice_computes` with `hagree`-rewritten
+  instruction fetches), `faWindow_matches_ref`.
+- **Why the statement is conditional**: the module is runtime-computed from
+  `.spv` bytes (~10k instructions), so the theorem reasons about
+  `decodeLinked`'s output *generally* (the alternative sketched in the
+  preparation entry). Discharging `hagree` for the full ggml
+  `fa_scalar_fp32.spv` needs its FA region located (its preamble occupies the
+  early instructions) and ggml's register allocation related to `faSlice`'s —
+  a separate, recorded content gap; float evaluation remains hypotheses, as in
+  `FASlice`.
+- **Evidence**: full container build `Build completed successfully (4032
+  jobs)`, EXIT=0; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0
+  matches; axiom census `AxChkG14.lean`
+  (`/home/emchan/.axchk-work/ax_g14.txt`) — all14 new declarations ⊆
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `d0aa3fd` (local, `spirv-port-attempt`) →
+  sync → PROGRESS entry (this) → commit → liquid → push main.
+- **Remaining content gaps** (unchanged, deferred):3 modules still fail
+  decode on opcodes with no `Op` constructor (`OpFDot2MixAcc32VALVE`6916,
+  `OpConvertFToS`110, `OpCreateTensorLayoutNV`5372) — the mmq/dot2/cm2
+  paths' own gaps (gap-6, Phase-3); window-agreement discharge for the full
+  binary (above).
