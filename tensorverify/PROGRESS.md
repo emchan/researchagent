@@ -3064,3 +3064,34 @@ commits `27c7c42` (NEG_FLT_MAX_OVER_2), `184d145`/`c20f4aa`/`a43cc9b`/`de56b1d`
   cache infra), local on `spirv-port-attempt` (never pushed upstream) →
   `sync-from-tensorlean.sh` → PROGRESS entry (this) → commit → liquid check →
   push main.
+
+## Increment #11 — SPIR-V binary decoder foundation (word-stream decode)
+
+The decoder milestone's front half: `tensorverify/spirv/lean/PtxSem/Spirv/Decode.lean`
+mirrors the new TensorLean module `PtxSem.Spirv.Decode`, which decodes a real SPIR-V
+binary's *word stream* — the 5-word header (magic `0x07230203`, version, generator,
+bound, schema) plus the instruction stream (opcode = low 16 bits, total word count =
+high 16 bits of each instruction's first word) — into `RawInst` (opcode, word count,
+operand words). It does **not** yet map operands onto the `Op` type; that plus the
+structural normalisation (inline `OpFunctionCall`/`OpReturnValue`, lower `OpPhi`, expand
+`OpSwitch`) is the milestone's next increment.
+
+- **Lean code**: `Decode.lean` — `spirvMagic`, `SpirvHeader`, `RawInst`, `decodeHeader`,
+  `decodeInstsFuel` (structurally recursive on a fuel bound = input length; the earlier
+  `drop`-based well-founded recursion elaborated by *looping* even at 8× heartbeats, so
+  fuel makes it fast and structural), `decodeInsts`, `SpirvModule`, `decodeModule`,
+  `instsWords`, plus soundness `instsWords_cons`, `decodeInstsFuel_partition` (a
+  successful decode exactly partitions the input — summed word counts = input length),
+  `decodeHeader_len` (header consumes exactly 5 words), `decodeModule_partition`
+  (`5 + instsWords insts = ws.length`). Malformed input → `Except.error`, never loops.
+- **Validation against real modules**: `fa_cm2_f16.spv` decodes to
+  `insts=3470 bound=2292 ver=67072 words=14311`, matching `coverage.py` and a Python
+  reference decoder on **all five** artifacts (5686/5714/5699/6604/3470 instructions,
+  exact word consumption, bounds and versions agree).
+- **Evidence**: `/home/emchan/.axchk-work/v31_decode_fullbuild.txt` — Stage 1/2/3 all OK,
+  `Build completed successfully (4032 jobs)` (lean, +1 for `Decode.lean`) + `(2690 jobs)`
+  (specs), `status=0`, EXIT=0; `grep -rn "sorry|admit|TODO|FIXME" lean/PtxSem/Spirv/` → 0
+  matches; axiom census `AxChkG8.lean` (`/home/emchan/.axchk-work/ax_g8.txt`) — all 10 new
+  declarations ⊆ `[propext, Quot.sound]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `d191c16` → sync → PROGRESS entry (this) → commit →
+  liquid check → push main.

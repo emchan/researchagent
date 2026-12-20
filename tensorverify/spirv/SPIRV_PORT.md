@@ -803,3 +803,27 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
 - **Bitwise SymTerm result bridge is partial by design:** toTerm maps band/bor/bxor but
   Supported/toTerm_eval use a width-consistent condition; wider SymTerm/IBin/array theory is
   not complete.
+
+- **SPIR-V binary decoder — increment #11 (foundation).** `lean/PtxSem/Spirv/Decode.lean`
+  is the front half of the decoder milestone (`SPIRV_PORT.md` §3: "A SPIR-V port needs a
+  SPIR-V binary decoder instead" of the PTX text lexer/parser). It decodes the *word
+  stream* of a real SPIR-V binary — a 5-word header (magic `0x07230203`, version,
+  generator, bound, schema) plus the instruction stream, where each instruction's first
+  word packs the opcode (low 16 bits) and total word count (high 16 bits) — into
+  `RawInst` (opcode, word count, operand words), without yet interpreting operands into
+  the `Op` type. Declarations: `spirvMagic`, `SpirvHeader`, `RawInst`, `decodeHeader`,
+  `decodeInstsFuel` (structurally-recursive on a fuel bound = input length, which always
+  suffices since every instruction consumes ≥ 1 word), `decodeInsts`, `SpirvModule`,
+  `decodeModule`, `instsWords`, and the soundness lemmas `instsWords_cons`,
+  `decodeInstsFuel_partition` (a successful decode exactly partitions the input — the
+  summed word counts equal the input length, no word lost or invented),
+  `decodeHeader_len` (the header consumes exactly 5 words), and `decodeModule_partition`
+  (`5 + instsWords insts = ws.length`). Malformed input (bad magic, zero word count, a
+  truncated instruction) reports `Except.error` rather than looping.
+  **Validated against the real ggml modules**: decoding `fa_cm2_f16.spv` yields
+  `insts=3470 bound=2292 ver=67072 words=14311`, matching `coverage.py` and a Python
+  reference decoder exactly on all five artifacts (5686/5714/5699/6604/3470
+  instructions, exact word consumption). Recorded limits: mapping raw opcodes onto `Op`
+  and the structural normalisation that inlines `OpFunctionCall`/`OpReturnValue`, lowers
+  `OpPhi` and expands `OpSwitch` are the decoder milestone's **next** increment; this is
+  the foundation it stands on.
