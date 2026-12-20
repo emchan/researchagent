@@ -843,8 +843,8 @@ def resolveLabel (lblAt : List (Id × Nat)) (t : Id) : Except String Nat :=
   | some (_, i) => .ok i
   | none => .error s!"unresolved label {t}"
 
-/-- Rewrite one instruction's branch and merge targets from label ids to
-indices (leaving every other instruction — and labels themselves — unchanged). -/
+/-- Rewrite a program's branch and merge targets from label ids to indices
+(leaving every other instruction — and labels themselves — unchanged). -/
 def rewriteTargets (lblAt : List (Id × Nat)) (o : Op) : Except String Op :=
   match o with
   | .branch t => (resolveLabel lblAt t).map Op.branch
@@ -856,12 +856,25 @@ def rewriteTargets (lblAt : List (Id × Nat)) (o : Op) : Except String Op :=
   | .selectionMerge m ctl => (resolveLabel lblAt m).map fun m' => .selectionMerge m' ctl
   | _ => pure o
 
+/-- Rewrite every instruction's targets — a structural-recursion spelling of
+`List.mapM (rewriteTargets lblAt)` that inducts cleanly (unlike `List.mapM`'s
+accumulator `.loop`). Written with an explicit `match` (not `do`) so `simp`
+iota-reduces it. -/
+def rewriteAll (lblAt : List (Id × Nat)) : List Op → Except String (List Op)
+  | [] => .ok []
+  | o :: os =>
+    match rewriteTargets lblAt o with
+    | .error e => .error e
+    | .ok o' =>
+      match rewriteAll lblAt os with
+      | .error e => .error e
+      | .ok os' => .ok (o' :: os')
+
 /-- Resolve a decoded program's label-id branch and merge targets to instruction
 *indices* — what `exec`'s `pc := target` and `Module.targetsResolved` require —
 producing a runnable `Module`. -/
 def link (prog : List Op) : Except String Module := do
-  let lblAt := labelPositions prog
-  let linked ← prog.mapM (rewriteTargets lblAt)
+  let linked ← rewriteAll (labelPositions prog) prog
   pure linked.toArray
 
 /-- Decode a SPIR-V binary into a runnable, linked `Module`: word-stream decode,
@@ -870,5 +883,338 @@ def decodeLinked (ws : List Nat) : Except String Module := do
   let m ← decodeModule ws
   let ops ← decodeProgram m.header.bound m.insts
   link ops
+
+/-- `List.find?` returning `some x` means `x` is in the list. -/
+theorem find?_mem {α} (p : α → Bool) (l : List α) (x : α)
+    (h : List.find? p l = some x) : x ∈ l := by
+  induction l with
+  | nil => simp [List.find?] at h
+  | cons a l ih =>
+    simp only [List.find?] at h
+    cases hf : p a with
+    | false => simp [hf] at h; exact List.mem_cons_of_mem _ (ih h)
+    | true => simp [hf] at h; subst h; exact List.mem_cons_self
+
+/-- A member of a `zip` sits at the shared index in both lists. -/
+theorem zip_get {α β} (l₁ : List α) :
+    ∀ (l₂ : List β) (a : α) (b : β), (a, b) ∈ List.zip l₁ l₂ →
+      ∃ k : Nat, l₁[k]? = some a ∧ l₂[k]? = some b := by
+  induction l₁ with
+  | nil => intro l₂ a b h; simp [List.zip] at h
+  | cons x xs ih =>
+    intro l₂ a b h
+    cases l₂ with
+    | nil => simp [List.zip] at h
+    | cons y ys =>
+      simp only [List.zip] at h
+      rcases List.mem_cons.1 h with h | h
+      · simp at h; rcases h with ⟨rfl, rfl⟩
+        exact ⟨0, rfl, rfl⟩
+      · rcases ih ys a b h with ⟨k, hk1, hk2⟩
+        exact ⟨k + 1, hk1, hk2⟩
+
+/-- Membership in `labelPositions` pins the label to that instruction index. -/
+theorem labelPositions_mem (ops : List Op) (id : Id) (i : Nat)
+    (h : (id, i) ∈ labelPositions ops) : ops[i]? = some (.label id) := by
+  unfold labelPositions at h
+  rcases List.mem_filterMap.mp h with ⟨⟨j, op⟩, hzip, heq⟩
+  cases op with
+  | label l =>
+    simp at heq
+    rcases heq with ⟨rfl, rfl⟩
+    rcases zip_get _ _ _ _ hzip with ⟨k, hk1, hk2⟩
+    rcases List.getElem?_eq_some_iff.mp hk1 with ⟨hklt, _⟩
+    have hklt2 : k < ops.length := by simpa using hklt
+    have heq2 : (List.range ops.length)[k]? = some k := List.getElem?_range hklt2
+    simp [heq2] at hk1
+    rw [hk1] at hk2
+    exact hk2
+  | _ => simp at heq
+
+/-- `rewriteTargets` yielding `.branch t` means the input was a `.branch`,
+whose label id resolved to index `t`. -/
+theorem rewriteTargets_branch_src {lblAt : List (Id × Nat)} {x : Op} {t : Nat}
+    (h : rewriteTargets lblAt x = .ok (.branch t)) :
+    ∃ t', x = .branch t' ∧ resolveLabel lblAt t' = .ok t := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v =>
+      simp [hf, Except.map] at h
+      subst h
+      exact ⟨t', rfl, hf⟩
+  | branchConditional c t' f' =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t' with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f' with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c v w) : Except String Op) = .ok (Op.branch t) := h
+        simp at h'
+  | loopMerge m ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl) : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+  | selectionMerge m ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl) : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (Op.branch t) := heq
+      simp at h')
+
+/-- `rewriteTargets` leaves a label unchanged. -/
+@[simp] theorem rewriteTargets_label (lblAt : List (Id × Nat)) (id : Id) :
+    rewriteTargets lblAt (.label id) = .ok (.label id) := rfl
+
+/-- A successful `rewriteAll` applies `rewriteTargets` element-wise (forward). -/
+theorem rewriteAll_ok_nth (lblAt : List (Id × Nat)) :
+    ∀ (xs ys : List Op), rewriteAll lblAt xs = .ok ys →
+      ∀ (i : Nat) (x : Op), xs[i]? = some x →
+        ∃ y, ys[i]? = some y ∧ rewriteTargets lblAt x = .ok y := by
+  intro xs
+  induction xs with
+  | nil => intro ys h i x hx; simp [rewriteAll] at h; subst h; simp at hx
+  | cons x0 xs ih =>
+    intro ys h i x hx
+    simp [rewriteAll] at h
+    cases hf : rewriteTargets lblAt x0 with
+    | error e => simp [hf] at h
+    | ok y0 =>
+      simp [hf] at h
+      cases hll : rewriteAll lblAt xs with
+      | error e => simp [hll] at h
+      | ok ys' =>
+        simp [hll] at h
+        subst h
+        cases i with
+        | zero => simp at hx; subst hx; exact ⟨y0, rfl, hf⟩
+        | succ j => simp at hx; exact ih ys' hll j x hx
+
+/-- A successful `rewriteAll` inverts element-wise (reverse): an output came
+from `rewriteTargets` of the corresponding input. -/
+theorem rewriteAll_ok_nth_rev (lblAt : List (Id × Nat)) :
+    ∀ (xs ys : List Op), rewriteAll lblAt xs = .ok ys →
+      ∀ (i : Nat) (y : Op), ys[i]? = some y →
+        ∃ x, xs[i]? = some x ∧ rewriteTargets lblAt x = .ok y := by
+  intro xs
+  induction xs with
+  | nil => intro ys h i y hy; simp [rewriteAll] at h; subst h; simp at hy
+  | cons x0 xs ih =>
+    intro ys h i y hy
+    simp [rewriteAll] at h
+    cases hf : rewriteTargets lblAt x0 with
+    | error e => simp [hf] at h
+    | ok y0 =>
+      simp [hf] at h
+      cases hll : rewriteAll lblAt xs with
+      | error e => simp [hll] at h
+      | ok ys' =>
+        simp [hll] at h
+        subst h
+        cases i with
+        | zero => simp at hy; subst hy; exact ⟨x0, rfl, hf⟩
+        | succ j => simp at hy; exact ih ys' hll j y hy
+
+/-- Bridge: an in-range array read of `l.toArray` agrees with the list read. -/
+theorem toArray_getElem (l : List Op) (i : Nat) (h : i < l.length) :
+    l.toArray[i] = l[i] := by simp
+
+/-- Bridge: `getElem?` on `l.toArray` agrees with the list. -/
+theorem toArray_getElem? (l : List Op) (i : Nat) :
+    l.toArray[i]? = l[i]? := by simp
+
+/-- `rewriteTargets` yielding `.branchConditional c t f` means the input was a
+`.branchConditional` whose label ids resolved to indices `t` and `f`. -/
+theorem rewriteTargets_branchConditional_src {lblAt : List (Id × Nat)} {x : Op}
+    {c : Id} {t f : Nat}
+    (h : rewriteTargets lblAt x = .ok (.branchConditional c t f)) :
+    ∃ t' f', x = .branchConditional c t' f' ∧
+      resolveLabel lblAt t' = .ok t ∧ resolveLabel lblAt f' = .ok f := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v => simp [hf, Except.map] at h
+  | branchConditional c₀ t₀ f₀ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f₀ with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c₀ v w) : Except String Op) =
+            .ok (.branchConditional c t f) := h
+        simp at h'
+        rcases h' with ⟨rfl, rfl, rfl⟩
+        exact ⟨t₀, f₀, rfl, h1, h2⟩
+  | loopMerge m₀ ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl) : Except String Op) =
+          .ok (.branchConditional c t f) := h
+      simp at h'
+  | selectionMerge m₀ ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl) : Except String Op) =
+          .ok (.branchConditional c t f) := h
+      simp at h'
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (.branchConditional c t f) := heq
+      simp at h')
+
+/-- A successful `resolveLabel` means the label id sits at that index. -/
+theorem resolveLabel_mem {lblAt : List (Id × Nat)} {t t' : Nat}
+    (h : resolveLabel lblAt t' = .ok t) : ∃ id, (id, t) ∈ lblAt := by
+  unfold resolveLabel at h
+  cases hf : lblAt.find? (·.1 == t') with
+  | none => simp [hf] at h
+  | some pair =>
+    obtain ⟨id, i⟩ := pair
+    simp [hf] at h
+    subst h
+    exact ⟨id, find?_mem _ _ _ hf⟩
+
+/-- A successful `link` yields a module whose branch targets are label
+positions (label ids were resolved against `labelPositions`). -/
+theorem link_targetsResolved {prog : List Op} {m : Module}
+    (h : link prog = .ok m) : Module.targetsResolved m := by
+  delta link at h
+  cases hr : rewriteAll (labelPositions prog) prog with
+  | error e =>
+    rw [hr] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok linked =>
+    rw [hr] at h
+    have h' : (Except.ok linked.toArray : Except String Module) = .ok m := h
+    injection h' with hm
+    subst hm
+    unfold Module.targetsResolved
+    intro p
+    cases hp : linked.toArray[p] with
+    | branch t =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.branch t := hp
+      have hpl : linked[p.val] = Op.branch t := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.branch t) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.branch t) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_branch_src hxr with ⟨t', _, hres⟩
+      rcases resolveLabel_mem hres with ⟨id, hmem⟩
+      have hlab : prog[t]? = some (.label id) := labelPositions_mem prog id t hmem
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id) hlab with ⟨y, hy, hyr⟩
+      simp [rewriteTargets_label] at hyr
+      subst hyr
+      exact ⟨id, by simpa using hy⟩
+    | branchConditional c₀ t f =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.branchConditional c₀ t f := hp
+      have hpl : linked[p.val] = Op.branchConditional c₀ t f := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.branchConditional c₀ t f) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.branchConditional c₀ t f) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_branchConditional_src hxr with
+        ⟨t', f', _, hres1, hres2⟩
+      rcases resolveLabel_mem hres1 with ⟨id₁, hmem1⟩
+      rcases resolveLabel_mem hres2 with ⟨id₂, hmem2⟩
+      have hlab1 : prog[t]? = some (.label id₁) :=
+        labelPositions_mem prog id₁ t hmem1
+      have hlab2 : prog[f]? = some (.label id₂) :=
+        labelPositions_mem prog id₂ f hmem2
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id₁) hlab1 with ⟨y₁, hy1, hyr1⟩
+      simp [rewriteTargets_label] at hyr1
+      subst hyr1
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr f
+        (.label id₂) hlab2 with ⟨y₂, hy2, hyr2⟩
+      simp [rewriteTargets_label] at hyr2
+      subst hyr2
+      exact ⟨id₁, id₂, by simpa using hy1, by simpa using hy2⟩
+    | _ =>
+      trivial
+
+/-- A successful `decodeLinked` yields a module with resolved branch targets. -/
+theorem decodeLinked_targetsResolved {ws : List Nat} {m : Module}
+    (h : decodeLinked ws = .ok m) : Module.targetsResolved m := by
+  delta decodeLinked at h
+  cases hm : decodeModule ws with
+  | error e =>
+    rw [hm] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok m₀ =>
+    rw [hm] at h
+    have h' : ((do let ops ← decodeProgram m₀.header.bound m₀.insts; link ops) :
+        Except String Module) = .ok m := h
+    cases hd : decodeProgram m₀.header.bound m₀.insts with
+    | error e =>
+      rw [hd] at h'
+      have h'' : (Except.error e : Except String Module) = .ok m := h'
+      simp at h''
+    | ok ops =>
+      rw [hd] at h'
+      have h'' : (link ops : Except String Module) = .ok m := h'
+      exact link_targetsResolved h''
 
 end PtxSem.Spirv
