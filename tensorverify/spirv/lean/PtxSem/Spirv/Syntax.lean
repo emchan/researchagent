@@ -286,7 +286,21 @@ inductive Op where
   | groupReduce (ty r val scope : Id) (gop : Nat)
   /-- `OpGroupNonUniformShuffleXor`: the value of the invocation with id
   `i xor id` (the FA reduction tree; the model reads the mask from a
-  register as for `groupShuffle`). -/
+  register as for `groupShuffle`).
+
+  **Hardware caveat (Bug #1, `flash_attn.comp:621-624`)**: a `f16vec4`
+  `subgroupShuffleXor` is broken on AMD Windows RDNA2 and below — the packed
+  4×f16 lane shuffle returns incorrect results. The GGML Vulkan backend works
+  around it by shuffling the **full `vec4`** (widening to 32-bit lanes, doing
+  the xor-shuffle, then repacking) instead of shuffling the `f16vec4` directly.
+  The model here is width-agnostic: it reads the source invocation's value at
+  `val` for the `i xor id` partner regardless of component type, so it matches
+  the *workaround's* semantics (a correct xor-shuffle of the vector's value).
+  On unaffected hardware the direct `f16vec4` shuffle and the widened workaround
+  agree; on affected hardware only the workaround is correct, and the model
+  describes that intended result. This is a hardware-specific defect in the
+  AMD driver/ISA, not a SPIR-V semantic — the SPIR-V spec leaves
+  `OpGroupNonUniformShuffleXor` well-defined for any vector type. -/
   | groupShuffleXor (ty r val scope id : Id)
   /-- `OpGroupNonUniformFAdd`/`OpGroupNonUniformFMax` with a
   `GroupOperation` (`0` = Reduce over the group, `3` = ClusteredReduce

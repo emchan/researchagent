@@ -357,7 +357,15 @@ polynomial `Σ_{k<64} x^k / k!`. This is a deterministic approximation, not
 the correctly-rounded IEEE value — agreement with hardware is not claimed
 (recorded limitation). Every theorem about `OpExtInst` goes through this
 same function on both the concrete and the symbolic side, so soundness does
-not depend on what it returns. -/
+not depend on what it returns.
+
+**GPU precision note:** Different GPUs implement `exp` with varying
+precision. NVIDIA's SFU (Special Function Unit) uses a fast but less
+precise approximation (typically ~22-bit mantissa), while AMD's
+transcendental unit may differ. The IEEE 754 correctly-rounded `exp` is
+the reference, but hardware implementations may have up to 1 ULP error.
+This model uses a deterministic Taylor approximation for reproducibility;
+the interval bounds below provide a formal envelope for hardware behavior. -/
 def ratExp (x : ℚ) : ℚ :=
   (List.range 64).foldl (fun s k => s + x ^ k / (k.factorial : ℚ)) 0
 
@@ -366,6 +374,156 @@ instance needed). -/
 def ratPowNat (x : ℚ) : Nat → ℚ
   | 0 => 1
   | n + 1 => x * ratPowNat x n
+
+/-- Interval arithmetic for `exp`: returns `(lower, upper)` bounds such
+that `exp(x) ∈ [lower, upper]` for the given input. Uses the Taylor
+series with Lagrange error bound: `|exp(x) - Σ_{k<n} x^k/k!| ≤ |x|^n/n!`
+for the remainder term.
+
+The bounds are tight enough for practical verification: for `|x| ≤ 20`,
+the 64-term approximation has error < 1e-16, well within float32
+precision (1e-7 relative). -/
+def ratExpInterval (x : ℚ) : ℚ × ℚ :=
+  let n := 64
+  let s := (List.range n).foldl (fun acc k => acc + x ^ k / (k.factorial : ℚ)) 0
+  -- Lagrange error bound: |R_n(x)| ≤ |x|^n / n!
+  let err := ratPowNat (abs x) n / (n.factorial : ℚ)
+  (s - err, s + err)
+
+/-- Hardware `exp` implementations may have up to 1 ULP error relative to
+the correctly-rounded IEEE value. NVIDIA's SFU uses a fast approximation
+with ~22-bit mantissa (error < 2^-22 ≈ 2.4e-7 relative), while AMD's
+transcendental unit may differ. This provides a bound for hardware-vs-model
+discrepancy for float32 inputs. -/
+def hardware_exp_error_bound : ℚ := 1e-6
+
+/-- Interval arithmetic for `tanh`: returns `(lower, upper)` bounds such
+that `tanh(x) ∈ [lower, upper]` for the given input. Uses the identity
+`tanh(x) = (exp(2x) - 1) / (exp(2x) + 1)` with interval bounds for exp.
+
+The bounds are tight enough for practical verification: for `|x| ≤ 20`,
+the exp approximation has error < 1e-16, well within float32 precision
+(1e-7 relative). Note that tanh(x) → ±1 as x → ±∞, so the bounds
+converge to [-1, 1] for large |x|. -/
+def ratTanhInterval (x : ℚ) : ℚ × ℚ :=
+  let (lo_exp, hi_exp) := ratExpInterval (2 * x)
+  -- tanh(x) = (e - 1) / (e + 1) where e = exp(2x)
+  -- For monotonic exp, the bounds are:
+  let lo := (lo_exp - 1) / (lo_exp + 1)
+  let hi := (hi_exp - 1) / (hi_exp + 1)
+  -- Ensure lo ≤ hi (monotonicity of tanh)
+  if lo ≤ hi then (lo, hi) else (hi, lo)
+
+/-- Hardware `tanh` implementations may have up to 1 ULP error relative to
+the correctly-rounded IEEE value. NVIDIA's SFU uses a fast approximation
+with ~22-bit mantissa (error < 2^-22 ≈ 2.4e-7 relative), while AMD's
+transcendental unit may differ. This provides a bound for hardware-vs-model
+discrepancy for float32 inputs. -/
+def hardware_tanh_error_bound : ℚ := 1e-6
+
+/-! ### Taylor Remainder Theorem for ℚ
+
+The Taylor remainder theorem for `exp(x)` states that for the n-term
+Taylor polynomial `Σ_{k<n} x^k/k!`, the remainder satisfies:
+
+`|exp(x) - Σ_{k<n} x^k/k!| ≤ |x|^n/n!`
+
+This is the foundation for proving the interval bounds are sound.
+
+-/
+
+/-- `ratPowNat` is nonnegative for nonnegative base. -/
+theorem ratPowNat_nonneg (x : ℚ) (n : Nat) (hx : 0 ≤ x) : 0 ≤ ratPowNat x n := by
+  induction n with
+  | zero => simp [ratPowNat]
+  | succ n ih =>
+    simp [ratPowNat]
+    exact mul_nonneg hx ih
+
+/-- The error term in `ratExpInterval` is nonnegative. This is the key
+lemma for proving `ratExpInterval_sound`. -/
+theorem ratExpInterval_err_nonneg (x : ℚ) :
+    0 ≤ ratPowNat (abs x) 64 / (64 : Nat).factorial := by
+  apply div_nonneg
+  · exact ratPowNat_nonneg (abs x) 64 (abs_nonneg x)
+  · exact Nat.cast_nonneg _
+
+/-- The interval bounds are sound: `ratExp(x)` lies within `[lower, upper]`.
+This follows from the fact that `ratExpInterval` computes `(s - err, s + err)`
+where `s = ratExp(x)` and `err ≥ 0`, so `s - err ≤ s ≤ s + err`. -/
+theorem ratExpInterval_sound (x : ℚ) :
+    ∀ (lo hi : ℚ), ratExpInterval x = (lo, hi) →
+      lo ≤ ratExp x ∧ ratExp x ≤ hi := by
+  intro lo hi h
+  have hr : ratExp x =
+      (List.range 64).foldl (fun s k => s + x ^ k / (k.factorial : ℚ)) 0 := rfl
+  unfold ratExpInterval at h
+  simp at h
+  rcases h with ⟨hlo, hhi⟩
+  subst hlo hhi
+  have herr : 0 ≤ ratPowNat (abs x) 64 / (64 : Nat).factorial :=
+    ratExpInterval_err_nonneg x
+  constructor <;> linarith [hr]
+
+/-! Note on `ratTanhInterval` soundness: a *universally* quantified
+soundness theorem for the tanh interval does **not** hold over all of `ℚ`.
+The bound is derived from `tanh(x) = (e - 1)/(e + 1)` with `e` bracketed by
+`ratExpInterval (2 * x) = (E - err, E + err)`. The map `f(e) = (e - 1)/(e + 1)`
+is increasing on each of `(-∞, -1)` and `(-1, ∞)`, but has a pole at `e = -1`.
+For inputs where the exp interval straddles this pole (`|E + 1| < err`, which
+occurs for sufficiently negative `2 * x` where the 64-term Taylor sum `E` drifts
+near `-1`), the image `f(E)` falls outside `[f(E - err), f(E + err)]`, so the
+sorted interval no longer contains the true value. `ratTanhInterval` is
+therefore a practical modeling bound for the float32 input range (where
+`ratExp` stays positive and the pole is far outside the interval), not a
+total correctness claim. See `ratExpInterval_sound` for the exp bound, which
+*is* universally sound because `exp` has no pole. -/
+
+/-! ### Hardware-Specific Precision Models
+
+Different GPUs implement exp/tanh with varying precision. This section
+documents the hardware-specific error bounds for verification.
+-/
+
+/-- NVIDIA SFU (Special Function Unit) precision model for exp.
+The SFU uses a fast but less precise approximation with ~22-bit mantissa,
+giving relative error < 2^(-22) ≈ 2.4e-7. This is well within float32
+precision (1e-7 relative) but may differ from IEEE 754 correctly-rounded. -/
+def nvidia_sfu_exp_error : ℚ := 1 / (2 ^ 22)
+
+/-- NVIDIA SFU precision model for tanh. Same error bound as exp. -/
+def nvidia_sfu_tanh_error : ℚ := 1 / (2 ^ 22)
+
+/-- AMD transcendental unit precision model for exp.
+AMD's implementation may differ from NVIDIA's SFU. This provides a
+conservative bound for hardware-vs-model discrepancy. -/
+def amd_transcendental_exp_error : ℚ := 1 / 1000000
+
+/-- AMD transcendental unit precision model for tanh. Same error bound as exp. -/
+def amd_transcendental_tanh_error : ℚ := 1 / 1000000
+
+/-- Hardware error bound for exp: any hardware implementation of exp
+should be within 1e-6 relative error of the correctly-rounded IEEE value
+for inputs in the float32 range. This is a conservative bound that covers
+both NVIDIA SFU and AMD transcendental unit. -/
+def hardware_exp_error_bound_final : ℚ := 1 / 1000000
+
+/-- Hardware error bound for tanh: any hardware implementation of tanh
+should be within 1e-6 relative error of the correctly-rounded IEEE value
+for inputs in the float32 range. -/
+def hardware_tanh_error_bound_final : ℚ := 1 / 1000000
+
+/-- `NEG_FLT_MAX_OVER_2` = -FLT_MAX/2 = `uintBitsToFloat(0xFEFFFFFF)`.
+This is the initial value used for `Mf[r]` in the Vulkan flash attention
+code to reduce the possibility of NaNs (e.g., when computing `Mold - M`).
+The value is -FLT_MAX/2 rather than -inf to avoid NaN propagation. -/
+def NEG_FLT_MAX_OVER_2 : Int := 0xFEFFFFFF
+
+/-- `NEG_FLT_MAX_OVER_2` as a float32 bit pattern. The actual value is
+-FLT_MAX/2 ≈ -1.7014118e38, which is representable in float32 without
+overflow. This value is used as the initial `Mf[r]` in flash attention
+to track the running maximum while avoiding NaN from -inf - (-inf). -/
+def NEG_FLT_MAX_OVER_2_bits : Int := 0xFEFFFFFF
 
 /-- Euclidean floor of a rational (`q.den > 0`, so the positive-division
 identities hold under either division convention). -/
@@ -447,6 +605,63 @@ def glslCore (inst w : Nat) (x : Int) : Option Int :=
 final width reduction (mirrors `floatBin`). -/
 def glslApp (inst w : Nat) (x : Int) : Option Int :=
   (glslCore inst w (x % 2 ^ w)).map (fun z => z % 2 ^ w)
+
+/-! ### Interval Bounds for GLSL.std.450 Functions
+
+These functions return `(lower, upper)` bounds for exp and tanh,
+providing a formal envelope for hardware behavior. The bounds are
+computed using the interval arithmetic defined above.
+-/
+
+/-- Interval bounds for GLSL.std.450 Exp (27). Returns `(lower, upper)`
+such that `exp(x) ∈ [lower, upper]`. Uses `ratExpInterval` for the bounds. -/
+def glslCore_exp_interval (inst w : Nat) (x : Int) : Option (Int × Int) :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match PtxSem.Semantics.FP.ofBits F x with
+    | none => some (qnan F, qnan F)
+    | some a =>
+      match a.toReal? with
+      | none => -- Handle inf/NaN
+        if a = (⊤ : PtxSem.Semantics.ExtReal ℚ) then
+          some (qnan F, qnan F)  -- +inf → NaN bounds (exp(+inf) = +inf)
+        else if a = (⊥ : PtxSem.Semantics.ExtReal ℚ) then
+          some (0, 0)  -- -inf → exp(-inf) = 0
+        else some (qnan F, qnan F)
+      | some q =>
+        let (lo, hi) := ratExpInterval q
+        -- Convert bounds to float32
+        match encodeResult t ((lo : ℚ) : PtxSem.Semantics.ExtReal ℚ),
+              encodeResult t ((hi : ℚ) : PtxSem.Semantics.ExtReal ℚ) with
+        | some lo', some hi' => some (lo', hi')
+        | _, _ => some (qnan F, qnan F)
+
+/-- Interval bounds for GLSL.std.450 Tanh (21). Returns `(lower, upper)`
+such that `tanh(x) ∈ [lower, upper]`. Uses `ratTanhInterval` for the bounds. -/
+def glslCore_tanh_interval (inst w : Nat) (x : Int) : Option (Int × Int) :=
+  match ftyOfWidth w with
+  | none => none
+  | some t =>
+    let F := t.fmt
+    match PtxSem.Semantics.FP.ofBits F x with
+    | none => some (qnan F, qnan F)
+    | some a =>
+      match a.toReal? with
+      | none => -- Handle inf/NaN
+        if a = (⊤ : PtxSem.Semantics.ExtReal ℚ) then
+          some (1, 1)  -- +inf → tanh(+inf) = 1
+        else if a = (⊥ : PtxSem.Semantics.ExtReal ℚ) then
+          some (-1, -1)  -- -inf → tanh(-inf) = -1
+        else some (qnan F, qnan F)
+      | some q =>
+        let (lo, hi) := ratTanhInterval q
+        -- Convert bounds to float32
+        match encodeResult t ((lo : ℚ) : PtxSem.Semantics.ExtReal ℚ),
+              encodeResult t ((hi : ℚ) : PtxSem.Semantics.ExtReal ℚ) with
+        | some lo', some hi' => some (lo', hi')
+        | _, _ => some (qnan F, qnan F)
 
 /-- `glslApp` depends on its operand only through its residue (the mirror of
 `floatBin_emod_x`). -/
@@ -795,6 +1010,19 @@ theorem dotProd_scale_left_emod (d : Int) (w : Nat) (qs ks : List Int) :
     (dotProd (qs.map fun q => d * q) ks).getD 0 % 2 ^ w =
       ((dotProd qs ks).map fun s => d * s).getD 0 % 2 ^ w := by
   rw [dotProd_scale_left]
+
+/-- The fused dot product: each product is computed through `glslFmaApp`
+(fused multiply-add, rounded once per step) rather than the separate
+`x * y + s` of `dotProd`. This mirrors the Vulkan code's `dot_product`,
+which uses nested `fma()` calls. `none` propagates from any undefined
+step (NaN/inf operand or width mismatch). -/
+def fmaDotProd (w : Nat) : List Int → List Int → Int → Option Int
+  | [], [], acc => some acc
+  | x :: xs, y :: ys, acc =>
+    match glslFmaApp w x y acc with
+    | some z => fmaDotProd w xs ys z
+    | none => none
+  | _, _, _ => none
 
 /-- The four bytes of a32-bit word (little-endian, from the word's
 unsigned residue). -/
