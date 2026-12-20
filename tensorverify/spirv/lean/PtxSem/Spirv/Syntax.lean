@@ -466,6 +466,7 @@ inductive Op where
   cooperative-matrix (Phase-3) modelling. -/
   | createTensorLayout (ty r : Id)
   | return
+  deriving Repr, DecidableEq
 
 /-- Whether an instruction transfers control: the driver preserves the
 program counter such an instruction computes instead of incrementing it. -/

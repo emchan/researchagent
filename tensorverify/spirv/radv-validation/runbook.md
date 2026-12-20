@@ -113,6 +113,18 @@ mechanical):
 - **Push-constant block** `parameter` (`flash_attn_base.glsl:34`): `N, KV,
   ne1..ne3, neq2/3, nek2/3, nev2/3, nem1..nem3, nb01..nb23, …` — the
   shape/stride block ggml's FA task struct mirrors.
+- **`Flags` (spec id 10) bit meanings** (`flash_attn_base.glsl:23-26`, matches
+  ggml's `get_fa_pipeline_state`, `ggml-vulkan.cpp:1556`): bit0
+  `USE_MASK_OPT`, bit1 `MASK_ENABLE`, bit2 `LOGIT_SOFTCAP`, bit3
+  `OLD_AMD_WINDOWS`. **A harness that omits bit2 when `logit_softcap ≠ 0`
+  silently skips the shader's tanh** — caught by the `cap_alibi` sweep config
+  (2026-12-20, see Results).
+- **`scale` pre-division convention**: ggml pushes `scale / logit_softcap`
+  when the softcap is active (`ggml-vulkan.cpp:10262`), because the shader
+  computes `cap * tanh(Sf)` with **no division of its own**. Pushing the raw
+  scale makes the shader compute `cap*tanh(scale·qk)` instead of
+  `cap*tanh(scale·qk/cap)` — caught by the same sweep (0.9-level output
+  errors on every variant).
 - **SSBO bindings**: `0 Q,1 K,2 V,3 M,4 S,5 O,6 MO`.
 - Compare `O` (binding 5) against a CPU flash-attention reference over the
   same inputs.
@@ -205,6 +217,19 @@ same 3 PASS — 2.98e-08 / 2.54e-04 / 4.89e-04; ACO and LLVM agree within
 tolerance on every runnable variant. (Side observation: under `llvm`, RADV
 stops exposing `VK_KHR_cooperative_matrix` as well.)
 
+**Config sweep (2026-12-20, `logs/route-b-sweep.log`):** the harness was
+extended from one fixed config to eight — `base`, `unaligned` (N=20, KV=48,
+`Clamp=1`), `tiling` (Br=16/Bc=64/Dsplit=16, HSK=128/HSV=64 non-square,
+4 heads), `mask` (causal, binding 3), `sinks` (SINK bit + binding 4),
+`cap_alibi` (softcap+ALiBi), plus `alibi_only` / `cap_only` isolations —
+each × the three runnable variants: **24/24 PASS** (max abs 4.5e-8
+… 1.4e-3). The sweep found **two real interface bugs in the harness's
+understanding of the contract** (both fixed, both recorded above in the
+Route B facts): the missing `Flags` bit2, and the missing
+`scale /= logit_softcap` pre-division. The isolation configs pinpointed
+softcap vs ALiBi in one run each; the mask, sink, bounds (`Clamp`) and
+tiling paths all agreed with the reference on first try.
+
 **Findings (honest):**
 
 1. **Extension gaps, not model gaps.** `fa_dot2_f16.spv` declares
@@ -243,7 +268,7 @@ stops exposing `VK_KHR_cooperative_matrix` as well.)
 | backend (ACO default; `RADV_DEBUG=llvm` differential) | ACO; LLVM differential **run and passing** (supported by this build) |
 | CTS result (`dEQP-VK.compute.*` Fail count) | **0** (`Failed: 0/69638`; 16,589 Passed; 53,049 Not supported, breakdown above) |
 | kernel-run result (Route A pass/fail; Route B values vs reference) | Route A: 6,188 OK / 0 Fail. Route B: 3/3 runnable PASS (max abs 4.47e-08, 2.93e-04, 4.00e-04); 2 EXT_SKIP (extension gaps, findings 1–2) |
-| logs committed (paths) | `logs/cts-compute-radv-aco.log`, `logs/route-a-test-backend-ops.log`, `logs/route-b-harness-aco.log`, `logs/route-b-harness-llvm.log`, `logs/vkenum-probe.log`, `logs/system-info.log` |
+| logs committed (paths) | `logs/cts-compute-radv-aco.log`, `logs/route-a-test-backend-ops.log`, `logs/route-b-harness-aco.log`, `logs/route-b-harness-llvm.log`, `logs/route-b-sweep.log`, `logs/vkenum-probe.log`, `logs/system-info.log` |
 
 Reproduce Route B: `gcc -O2 -Wall -o fa_spv_harness fa_spv_harness.c -lvulkan -lm`,
 then `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json ./fa_spv_harness ../producer/spv`
