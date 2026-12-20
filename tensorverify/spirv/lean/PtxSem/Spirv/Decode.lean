@@ -830,30 +830,38 @@ def decodeProgram (bound : Nat) (insts : List RawInst) : Except String (List Op)
           | .ok rest => .ok (o :: rest)
   go norm
 
+/-- Label positions in a program: `(label id, index)` for every `Op.label`. -/
+def labelPositions (prog : List Op) : List (Id × Nat) :=
+  ((List.range prog.length).zip prog).filterMap fun p =>
+    match p with
+    | (i, .label id) => some (id, i)
+    | _ => none
+
+/-- Resolve a label id to its instruction index, or error if undefined. -/
+def resolveLabel (lblAt : List (Id × Nat)) (t : Id) : Except String Nat :=
+  match lblAt.find? (·.1 == t) with
+  | some (_, i) => .ok i
+  | none => .error s!"unresolved label {t}"
+
+/-- Rewrite one instruction's branch and merge targets from label ids to
+indices (leaving every other instruction — and labels themselves — unchanged). -/
+def rewriteTargets (lblAt : List (Id × Nat)) (o : Op) : Except String Op :=
+  match o with
+  | .branch t => (resolveLabel lblAt t).map Op.branch
+  | .branchConditional c t f => do
+    let t' ← resolveLabel lblAt t
+    let f' ← resolveLabel lblAt f
+    pure (.branchConditional c t' f')
+  | .loopMerge m ctl => (resolveLabel lblAt m).map fun m' => .loopMerge m' ctl
+  | .selectionMerge m ctl => (resolveLabel lblAt m).map fun m' => .selectionMerge m' ctl
+  | _ => pure o
+
 /-- Resolve a decoded program's label-id branch and merge targets to instruction
 *indices* — what `exec`'s `pc := target` and `Module.targetsResolved` require —
 producing a runnable `Module`. -/
 def link (prog : List Op) : Except String Module := do
-  let lblAt : List (Id × Nat) :=
-    ((List.range prog.length).zip prog).filterMap fun p =>
-      match p with
-      | (i, .label id) => some (id, i)
-      | _ => none
-  let idx? (t : Id) : Except String Nat :=
-    match lblAt.find? (·.1 == t) with
-    | some (_, i) => .ok i
-    | none => .error s!"unresolved label {t}"
-  let rw (o : Op) : Except String Op :=
-    match o with
-    | .branch t => (idx? t).map Op.branch
-    | .branchConditional c t f => do
-      let t' ← idx? t
-      let f' ← idx? f
-      pure (.branchConditional c t' f')
-    | .loopMerge m ctl => (idx? m).map fun m' => .loopMerge m' ctl
-    | .selectionMerge m ctl => (idx? m).map fun m' => .selectionMerge m' ctl
-    | _ => pure o
-  let linked ← prog.mapM rw
+  let lblAt := labelPositions prog
+  let linked ← prog.mapM (rewriteTargets lblAt)
   pure linked.toArray
 
 /-- Decode a SPIR-V binary into a runnable, linked `Module`: word-stream decode,
