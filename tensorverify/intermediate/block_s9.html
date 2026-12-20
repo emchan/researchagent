@@ -24,7 +24,7 @@
 <li>Synchronization and exclusivity via global semaphores, barriers, and scoped atomics — the fragment a TensorLean-style formalization would mechanize for AMD.</li>
 <li>The TensorLean paper itself lists extending to other GPU architectures (such as AMD) as future work (§8); this document is the contract such a port would be written against.</li>
 </ul>
-<p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); the instruction encoding tables and the matrix-instruction shape tables are the diagrams of interest. See <a href="../references/cdna5-isa.html">references/cdna5-isa.html</a> and <a href="../notes/cdna5-isa.html">notes/cdna5-isa.html</a>.</p>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); the instruction encoding tables and the matrix-instruction shape tables are the diagrams of interest. See AMD "CDNA5" Instruction Set Architecture Reference Guide and <a href="../notes/cdna5-isa.html">notes/cdna5-isa.html</a>.</p>
 
 <h3 id="ref-50">MI300X (CDNA 3) instruction set architecture</h3>
 <p class="refmeta"><strong>Title:</strong> AMD Instinct MI300 (CDNA3) Instruction Set Architecture (PDF) · <strong>Authors:</strong> AMD · <strong>Institution:</strong> AMD · <strong>Link:</strong> <a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf">AMD MI300/CDNA3 ISA (PDF)</a> · <strong>Type:</strong> ISA document</p>
@@ -35,7 +35,7 @@
 <li>Data movement via buffer instructions; coherence/exclusivity via scoped atomics and semaphore barriers — the three pieces a happens-before formalization needs.</li>
 <li>Basis of the survey's §2.2 analysis and of the &ldquo;closest port&rdquo; score in Table&nbsp;3.</li>
 </ul>
-<p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); matrix-instruction shape tables and the memory-hierarchy diagram are of interest. See <a href="../references/mi300x-cdna3-isa.html">references/mi300x-cdna3-isa.html</a>.</p>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures (PDF); matrix-instruction shape tables and the memory-hierarchy diagram are of interest. See AMD Instinct MI300 (CDNA3) Instruction Set Architecture Reference Guide.</p>
 
 <h3 id="ref-51">Intel AMX (tile architecture)</h3>
 <p class="refmeta"><strong>Title:</strong> Intel&reg; Architecture Instruction Set Extensions Programming Reference (AMX; document 790021) · <strong>Authors:</strong> Intel · <strong>Institution:</strong> Intel · <strong>Link:</strong> <a href="https://www.intel.com/content/www/us/en/content-details/790021/intel-architecture-instruction-set-extensions-programming-reference.html">Intel AMX reference</a> · <strong>Type:</strong> ISA document</p>
@@ -46,7 +46,7 @@
 <li>Data movement is explicit (tile load/store) but has no thread-level synchronization obligations of its own — exclusivity reduces to standard SMP concerns.</li>
 <li>In the transfer scorecard (Table&nbsp;3), AMX rates high-transfer precisely because it <em>removes</em> the L2 concurrency layer rather than transferring it.</li>
 </ul>
-<p class="reffig"><strong>Figures of interest:</strong> No extractable figures from the landing page; the tile-register layout diagram and the instruction-summary table in the full reference are of interest. See <a href="../references/intel-amx.html">references/intel-amx.html</a>.</p>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures from the landing page; the tile-register layout diagram and the instruction-summary table in the full reference are of interest. See Intel® Architecture Instruction Set Extensions Programming Reference (AMX).</p>
 
 <h3 id="ref-52">Arm Scalable Matrix Extension (SME)</h3>
 <p class="refmeta"><strong>Title:</strong> Arm SME Overview: SME and SME2 (documentation 109246) · <strong>Authors:</strong> Arm · <strong>Institution:</strong> Arm · <strong>Link:</strong> <a href="https://support.arm.com/documentation/109246/0101/SME-Overview/SME-and-SME2">Arm documentation 109246</a> · <strong>Type:</strong> ISA document</p>
@@ -57,7 +57,7 @@
 <li>SME2 extends the instruction family (multi-vector outer products); the overview document is the README's cited reference.</li>
 <li>In the transfer scorecard, SME follows the AMX pattern: high transfer with a simplified concurrency layer.</li>
 </ul>
-<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; the streaming-mode state diagram (SVE ↔ streaming SVE via SVCR) and the ZA storage-layout figure are of interest. See <a href="../references/arm-sme.html">references/arm-sme.html</a>.</p>
+<p class="reffig"><strong>Figures of interest:</strong> No extractable figures; the streaming-mode state diagram (SVE ↔ streaming SVE via SVCR) and the ZA storage-layout figure are of interest. See Arm SME Programmer's Guide (Scalable Matrix Extension; doc 109246_0101).</p>
 
 <h3 id="ref-53">Intel vISA (virtual ISA)</h3>
 <p class="refmeta"><strong>Title:</strong> Intel Graphics Compiler — vISA instruction set (documentation/visa/6_instructions.md) · <strong>Authors:</strong> Intel (IGC project) · <strong>Institution:</strong> Intel · <strong>Link:</strong> <a href="https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/6_instructions.md">vISA 6_instructions.md</a> · <strong>Type:</strong> ISA document (repo)</p>
@@ -68,7 +68,7 @@
 <li>The virtual→native lowering is again a trusted step in the model × lowering × silicon composition (§5); Intel's compiler is the analogue of ptxas.</li>
 <li>In the transfer scorecard, Intel GPUs rate high-transfer for exactly this structural similarity to the PTX case.</li>
 </ul>
-<p class="reffig"><strong>Figures of interest:</strong> The instruction-class tables in the markdown document are the figures of interest. See <a href="../references/intel-visa.html">references/intel-visa.html</a>.</p>
+<p class="reffig"><strong>Figures of interest:</strong> The instruction-class tables in the markdown document are the figures of interest. See Intel VISA Instruction Set (intel-graphics-compiler documentation/visa/6_instructions.md).</p>
 
 <h3 id="ref-54">AWS Trainium / Inferentia2 architecture</h3>
 <p class="refmeta"><strong>Title:</strong> Trainium/Inferentia2 Architecture Guide for NKI (AWS Neuron documentation) · <strong>Authors:</strong> AWS · <strong>Institution:</strong> Amazon Web Services · <strong>Link:</strong> <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html">AWS Neuron documentation</a> · <strong>Type:</strong> architecture guide</p>
