@@ -3520,3 +3520,79 @@ user's redirect from RADV/ACO to the available hardware. Reports:
   the Spirv tree (no Lean changes in this increment — no census needed);
   raw logs on this host under `/home/emchan/vulkan-nvidia-validation/`.
 - **Protocol**: researchagent commit (this) → push main. No TensorLean change.
+## SPIR-V port: reconstructed build, first concrete theorems on the real kernel, sweep bugs (2026-12-20)
+
+The `spirv-port-attempt` branch exists only as the vendored copy in
+`tensorverify/spirv/lean/` (never pushed — the public TensorLean repo has no
+Spirv tree). This increment reconstructs a buildable checkout, lands the
+first proved statements about the *real* `fa_scalar_fp32.spv`, and records
+two interface bugs found by the Route B config sweep.
+
+- **Reconstruction (buildable from public sources):** TensorLean `main`
+  (`6d255d5`) + the14 vendored files overlaid (12 `PtxSem/Spirv/*` plus
+  `SymTerm`/`SymRegs`, which differ from main only by four `@[expose]`
+  attributes — the overlay is near-clean). Toolchain `v4.34.1` (elan),
+  mathlib olean cache (8,908 files; one network retry after an RPC
+  failure). **Full build: `Build completed successfully (4037 jobs)`,
+  exit 0** (`/home/opencode/build/spirv-port/03-final-build.log`). One
+  lakefile addition: `[[lean_exe]] decodeCheck` (`supportInterpreter`).
+- **`Op` deriving** (`lean/PtxSem/Spirv/Syntax.lean`): added
+  `deriving Repr, DecidableEq` to the `Op` inductive — enables concrete
+  instruction matching (`decide`, `repr`) that window-agreement work needs;
+  compiles clean, no downstream breakage (recorded as a delta on the
+  vendored copy).
+- **Decode of the real binary** (new `PtxSem/Spirv/DecodeCheck.lean` +
+  `DecodeCheckMain.lean`, generated `PtxSem/SpvWords.lean` = the22,510
+  words of `producer/spv/fa_scalar_fp32.spv`, generator in
+  `port-tools/gen_spv_words.py`): **`decodeLinked` accepts the real ggml
+  kernel end-to-end → 10,152 instructions**, and dumps the decoded module.
+  Interpreter `#eval` is not viable in this module system (cross-module IR
+  errors: `unknown module prefix`, `IR of declaration … not available`,
+  `Could not find native implementation`), so the check runs as a compiled
+  `lean_exe` (`.lake/build/bin/decodeCheck`,0.5 s; report committed at
+  `spirv/port-evidence/decode-check.log`).
+- **New theorems** (`PtxSem/Spirv/Concrete.lean` + generated
+  `PtxSem/MFAdecoded.lean` from the decode dump):
+  1. `hdecFA : decodeLinked wsFA = .ok mFA_ok` — the decoder consumes the
+     real binary and yields the recorded concrete module;
+  2. `cfResolved_fa_scalar_fp32 : Module.cfResolved mFA_ok` — bounded
+     control-flow well-formedness (every branch *and* merge target resolves
+     to a label position) **for the real kernel**, from
+     `decodeLinked_cfResolved`;
+  3. `noExactWindow_fa_scalar_fp32 : exactWindowExists = false` — no aligned
+     window of the real module matches `faSlice` on `i ≤ 37`. The recorded
+     window-agreement gap is now *proved* impossible in its literal form,
+     not just observed: `hagree` must be generalized (renamed /
+     shape-matched window). Raw material for that generalization is on disk:
+     the decoded module (`PtxSem/MFAdecoded.lean`, `mfa_dump.txt`) and the
+     per-position diff (`decode-check.log`).
+- **Axioms** (`#print axioms`, in `03-final-build.log`): no `sorryAx`
+  anywhere (`grep -rn "sorry\|admit" PtxSem/Spirv/` →0; the6 hits in
+  `PtxSem/Symbolic` are comment text like "zero `sorryAx`"). The two
+  theorems carry `native_decide` evaluation axioms, recorded in-file with
+  justification: kernel `decide` was attempted first per the repo's axiom
+  discipline and was **OOM-killed (SIGKILL, exit137) after32 minutes at
+  >26 GB RSS** — `decodeLinked` over22,510 words grows the kernel term
+  quadratically; the identical computation was independently executed by
+  the compiled `decodeCheck` exe (two evaluators agree on the result).
+- **Route B config sweep — two interface bugs found and fixed** (corrected
+  facts now in `radv-validation/runbook.md`): (1) `Flags` (spec id10) bit2
+  `LOGIT_SOFTCAP` was not set by the harness, silently skipping the
+  shader's tanh (`cap_alibi` config:224/2048 off by up to1.3e-3);
+  (2) ggml pushes **`scale / logit_softcap`** when a softcap is active
+  (`ggml-vulkan.cpp:10262`) because the shader computes `cap*tanh(Sf)` with
+  no division — pushing raw scale produced0.9-level output errors. After
+  the fixes: **8 configs ×3 variants =24/24 PASS on ACO and24/24 PASS
+  under `RADV_DEBUG=llvm`** (`radv-validation/logs/route-b-sweep.log`,
+  `route-b-sweep-llvm.log`), covering base/unaligned(Clamp)/tiling(non-square
+  HSK≠HSV)/causal-mask/sinks/softcap+ALiBi paths.
+- **Recorded next step (gap, now sharper):** discharge a *generalized*
+  window obligation for the FA region of `mFA_ok` (exact `hagree` is
+  disproved by `noExactWindow_fa_scalar_fp32`); `DecodeCheck`'s search and
+  `mfa_dump.txt` give the concrete instruction sequences to generalize over.
+  Reconstruction lives at `/home/opencode/build/spirv-port/TensorLean`
+  (local commits only, mirroring the "never pushed" convention).
+
+**Protocol:** researchagent commit (this) → push main. No TensorLean public
+change (the port remains local/vendored; TensorLean tree here is a
+reconstruction, not the author's branch).
