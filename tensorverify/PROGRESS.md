@@ -3095,3 +3095,33 @@ structural normalisation (inline `OpFunctionCall`/`OpReturnValue`, lower `OpPhi`
   declarations ⊆ `[propext, Quot.sound]`, 0 `sorryAx`.
 - **Protocol**: TensorLean commit `d191c16` → sync → PROGRESS entry (this) → commit →
   liquid check → push main.
+
+## Increment #12 — SPIR-V opcode → `Op` mapping (`decodeOp`)
+
+Continues the decoder milestone: `decodeOp : RawInst → Except String Op` maps a decoded
+raw instruction onto the `Op` subset for the direct (non-normalisation) semantic core.
+
+- **Lean code**: `Decode.lean` adds `decodeOp` covering type declarations
+  (`Void`/`Bool`/`Int`/`Float`/`Vector`), memory (`load`/`store`/`accessChain`),
+  integer arithmetic **including the backlog's decoder-mapping decisions
+  `OpBitwiseAnd`/`OpBitwiseOr`/`OpBitwiseXor` → `ibin`** and shifts, float arithmetic,
+  `OpVectorTimesScalar` → `vectorTimesScalar`, integer/float comparisons, unary/logic/
+  select, width-free conversions, composites, control flow, barriers, and subgroup
+  collectives; plus `decodeOps` (folds over a stream) and the `rfl`-decided lemmas
+  `decodeOp_bitwiseAnd`/`bitwiseOr`/`bitwiseXor`/`vectorTimesScalar` pinning the
+  specific decisions.
+- **Validation on `fa_scalar_fp32.spv`**: **4034/5686** instructions map (71%). The
+  unmapped split cleanly into (a) declarative instructions the decoder *skips*
+  (`OpCapability`/`OpName`/`OpDecorate`/`OpFunction`/…) and (b) the deferred categories —
+  constant/type/StorageClass/width-resolved forms (`OpConstant`, `OpTypePointer`,
+  `OpVariable`, `OpTypeArray`, `OpFConvert`/`OpConvertUToF`/`OpConvertSToF`),
+  `OpExtInst` per-instruction dispatch, and the normalisation-requiring
+  `OpFunctionCall`/`OpPhi`/`OpSwitch`/`OpReturnValue`/`OpUnreachable` + `OpVectorShuffle`
+  — all increment #13 (opcode completion + structural normalisation).
+- **Evidence**: `/home/emchan/.axchk-work/v32_decodeop_fullbuild.txt` — Stage 1/2/3 all OK,
+  `Build completed successfully (4032 jobs)` + `(2690 jobs)`, `status=0`, EXIT=0;
+  `grep -rn "sorry|admit|TODO|FIXME" lean/PtxSem/Spirv/` → 0 matches; axiom census
+  `AxChkG9.lean` (`/home/emchan/.axchk-work/ax_g9.txt`) — all 6 new declarations ⊆
+  `[propext]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `faebe7a` → sync → PROGRESS entry (this) → commit →
+  liquid check → push main.
