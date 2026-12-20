@@ -234,7 +234,19 @@ def decodeOp (ri : RawInst) : Except String Op :=
   | 23 => match os with
     | id :: c :: n :: _ => .ok (.typeVector id c n)
     | _ => .error "OpTypeVector"
+  | 32 => match os with
+    | id :: sc :: p :: _ =>
+      match StorageClass.fromNat? sc with
+      | some s => .ok (.typePointer id s p)
+      | none => .error "OpTypePointer: unsupported storage class"
+    | _ => .error "OpTypePointer"
   -- memory
+  | 59 => match os with
+    | ty :: id :: sc :: _ =>
+      match StorageClass.fromNat? sc with
+      | some s => .ok (.variable ty id s)
+      | none => .error "OpVariable: unsupported storage class"
+    | _ => .error "OpVariable"
   | 61 => match os with
     | ty :: id :: ptr :: _ => .ok (.load ty id ptr)
     | _ => .error "OpLoad"
@@ -393,5 +405,148 @@ and `VectorTimesScalar` onto `vectorTimesScalar`. -/
 @[simp] theorem decodeOp_vectorTimesScalar (ty id v s : Id) :
     decodeOp { opcode := 142, wordCount := 5, operands := [ty, id, v, s] } =
       .ok (.vectorTimesScalar ty id v s) := rfl
+
+/-! ### Type resolution, declarative skip, and the program decoder
+
+`OpConstant` and the width-resolved conversions need a result type's kind;
+SPIR-V declares types before use, so a single upfront pass builds the table. -/
+
+/-- Resolved scalar type info (for constant resolution). -/
+inductive TyInfo where
+  | int (width : Nat) (signed : Bool)
+  | float (width : Nat)
+  | vector (elem : Id) (n : Nat)
+deriving Repr, DecidableEq
+
+/-- Collect scalar type declarations (`OpTypeInt`/`OpTypeFloat`/`OpTypeVector`)
+as `id → info`. -/
+def collectTypes (insts : List RawInst) : List (Id × TyInfo) :=
+  insts.filterMap fun r =>
+    match r.opcode, r.operands with
+    | 21, id :: w :: s :: _ => some (id, .int w (s != 0))
+    | 22, id :: w :: _ => some (id, .float w)
+    | 23, id :: comp :: n :: _ => some (id, .vector comp n)
+    | _, _ => none
+
+/-- Look up a type id's resolved info. -/
+def lookupTy (types : List (Id × TyInfo)) (id : Id) : Option TyInfo :=
+  (types.find? fun p => p.1 == id).map (·.2)
+
+/-- The float width a result type denotes — the type's own width if it is a
+float, or its component's width if it is a float vector (matching `exec`'s
+`fconvert`/`ufconvert`/`sfconvert`, which compare `wd` against the component). -/
+def resolveFloatWidth (types : List (Id × TyInfo)) (ty : Id) : Option Nat :=
+  match lookupTy types ty with
+  | some (.float w) => some w
+  | some (.vector comp _) =>
+    match lookupTy types comp with | some (.float w) => some w | _ => none
+  | _ => none
+
+/-- Assemble a constant's value from its operand words at the given width
+(one word at ≤ 32 bits, low/high pair above). -/
+def constValue (width : Nat) (ws : List Nat) : Int :=
+  if width ≤ 32 then
+    match ws with | w :: _ => (w : Int) | [] => 0
+  else
+    match ws with
+    | lo :: hi :: _ => (hi : Int) * (2 ^ 32 : Int) + (lo : Int)
+    | w :: _ => (w : Int)
+    | [] => 0
+
+/-- Declarative/structural opcodes the decoder **skips** (bookkeeping with no
+`Op` counterpart), from `coverage.py`'s classification of the SPIR-V grammar:
+capabilities, names, decorations, source, entry point/memory model/execution
+modes, function scaffolding, and the structural type/constant forms. -/
+def declOpcodes : List Nat :=
+  [0,1,2,3,4,5,6,7,10,11,14,15,16,17,25,26,27,29,30,31,33,34,35,36,37,38,39,
+   41,42,44,45,46,48,49,50,51,52,54,55,56,71,72,73,74,75,322,323,327,331,
+   4456,5370,5371]
+
+/-- Is this opcode declarative (skip it)? -/
+def isDeclOpcode (op : Nat) : Bool := declOpcodes.contains op
+
+/-- Decode a raw instruction with a type table: handles the type-resolved
+`OpConstant`, delegating everything else to `decodeOp`. -/
+def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :=
+  let os := ri.operands
+  match ri.opcode with
+  | 43 =>
+    match os with
+    | ty :: id :: _ =>
+      match lookupTy types ty with
+      | some (.int w _) => .ok (.constantInt ty id (constValue w (os.drop 2)))
+      | some (.float w) => .ok (.constantFloat ty id (constValue w (os.drop 2)))
+      | _ => .error "OpConstant: result type is not a scalar type"
+    | _ => .error "OpConstant"
+  -- width-resolved float conversions (wd = the result float/component width)
+  | 112 =>
+    match os with
+    | ty :: r :: a :: _ =>
+      match resolveFloatWidth types ty with
+      | some wd => .ok (.ufconvert ty r a wd)
+      | none => .error "OpConvertUToF: result type is not a float type"
+    | _ => .error "OpConvertUToF"
+  | 111 =>
+    match os with
+    | ty :: r :: a :: _ =>
+      match resolveFloatWidth types ty with
+      | some wd => .ok (.sfconvert ty r a wd)
+      | none => .error "OpConvertSToF: result type is not a float type"
+    | _ => .error "OpConvertSToF"
+  | 115 =>
+    match os with
+    | ty :: r :: a :: _ =>
+      match resolveFloatWidth types ty with
+      | some wd => .ok (.fconvert ty r a wd)
+      | none => .error "OpFConvert: result type is not a float type"
+    | _ => .error "OpFConvert"
+  -- extended-instruction dispatch: operands [ty, r, set, inst, args…] route to
+  -- the dedicated constructor by GLSL.std.450 instruction number
+  | 12 =>
+    match os with
+    | ty :: r :: set :: inst :: args =>
+      match inst with
+      | 1 | 4 | 21 | 27 =>
+        match args with
+        | arg :: _ => .ok (.extInst ty r set arg inst)
+        | _ => .error "OpExtInst: missing operand"
+      | 26 | 40 =>
+        match args with
+        | a :: b :: _ => .ok (.fext2 inst ty r a b)
+        | _ => .error "OpExtInst: missing operands"
+      | 38 =>
+        match args with
+        | a :: b :: _ => .ok (.iumin ty r a b)
+        | _ => .error "OpExtInst: missing operands"
+      | 43 =>
+        match args with
+        | x :: lo :: hi :: _ => .ok (.fclamp ty r x lo hi)
+        | _ => .error "OpExtInst: missing operands"
+      | 50 =>
+        match args with
+        | x :: y :: z :: _ => .ok (.ffma ty r x y z)
+        | _ => .error "OpExtInst: missing operands"
+      | _ => .error s!"OpExtInst: unsupported instruction {inst}"
+    | _ => .error "OpExtInst"
+  | _ => decodeOp ri
+
+/-- Decode a full module's instruction stream: skip declarative instructions,
+map semantic ones (resolving `OpConstant` against the type table), and fail on
+the first deferred semantic instruction (width-resolved conversions,
+`OpExtInst` dispatch, or the normalisation-requiring control flow). -/
+def decodeProgram (insts : List RawInst) : Except String (List Op) :=
+  let types := collectTypes insts
+  let rec go : List RawInst → Except String (List Op)
+    | [] => .ok []
+    | r :: rs =>
+      if isDeclOpcode r.opcode then go rs
+      else
+        match decodeOpTy types r with
+        | .error e => .error e
+        | .ok o =>
+          match go rs with
+          | .error e => .error e
+          | .ok rest => .ok (o :: rest)
+  go insts
 
 end PtxSem.Spirv

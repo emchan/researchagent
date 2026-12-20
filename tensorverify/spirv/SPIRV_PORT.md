@@ -849,3 +849,19 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   control flow (`OpFunctionCall`/`OpPhi`/`OpSwitch`/`OpReturnValue`/`OpUnreachable`) plus
   `OpVectorShuffle` — each the subject of increment #13 (opcode completion + structural
   normalisation).
+
+- **SPIR-V binary decoder — increment #13 (opcode completion).** `decodeProgram` now
+  processes a real module's instruction stream end-to-end minus normalisation: it
+  **skips declarative instructions** (`isDeclOpcode`/`declOpcodes`, from `coverage.py`'s
+  grammar classification) and maps the semantic core with **type resolution**. Added
+  `StorageClass.fromNat?` (Syntax) → `OpVariable`/`OpTypePointer`; a `TyInfo` type table
+  (`collectTypes`/`lookupTy`, an upfront pass since SPIR-V declares types before use) →
+  `OpConstant` (int/float via the result type, `constValue` assembling the value words);
+  `resolveFloatWidth` → the width-resolved conversions `OpConvertUToF`/`OpConvertSToF`/
+  `OpFConvert` (wd = the result float/component width, matching `exec`); and `OpExtInst`
+  dispatch to the dedicated GLSL.std.450 constructors (`extInst`/`fext2`/`iumin`/
+  `fclamp`/`ffma` by instruction number). **Validated on `fa_scalar_fp32.spv`**:
+  decl-skipped 1032 (exactly `coverage.py`'s decl count), mapped **4546/5686 (80%)**,
+  deferred 108 = `OpTypeArray` (constant-id length) + the normalisation-requiring
+  `OpFunctionCall`/`OpPhi`/`OpSwitch`/`OpReturnValue`/`OpUnreachable`/`OpVectorShuffle` —
+  the structural-normalisation pass, the decoder milestone's final increment (#14).

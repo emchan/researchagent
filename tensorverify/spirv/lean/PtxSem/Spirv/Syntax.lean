@@ -56,6 +56,25 @@ def Scope.fromNat? : Nat → Option Scope
   | 5 => some .queueFamily
   | _ => none
 
+/-- The `StorageClass` of a storage-class operand's value, `none` if the subset
+does not model it (`UniformConstant`, `Generic`, `AtomicCounter`). SPIR-V's
+numeric encoding: `Input`=1, `Uniform`=2, `Output`=3, `Workgroup`=4,
+`CrossWorkgroup`=5, `Private`=6, `Function`=7, `PushConstant`=9, `Image`=11,
+`StorageBuffer`=12, `PhysicalStorageBuffer`=5347. -/
+def StorageClass.fromNat? : Nat → Option StorageClass
+  | 1 => some .input
+  | 2 => some .uniform
+  | 3 => some .output
+  | 4 => some .workgroup
+  | 5 => some .crossWorkgroup
+  | 6 => some .private_
+  | 7 => some .function
+  | 9 => some .pushConstant
+  | 11 => some .image
+  | 12 => some .storageBuffer
+  | 5347 => some .physicalStorageBuffer
+  | _ => none
+
 /-- Memory semantics are a bit mask (SPIR-V `Memory Semantics`). -/
 abbrev MemorySemantics := Nat
 
