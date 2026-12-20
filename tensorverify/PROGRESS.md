@@ -3350,3 +3350,38 @@ with `targetsOk = true`: `fa_scalar_fp32` (10152 instrs), `fa_scalar_f16`
   discharge for the full ggml binary (locate its FA region + relate ggml's
   register allocation to `faSlice`'s); RADV/ACO validation (deferred user
   decision).
+
+## RADV/ACO validation — attempted, blocked on hardware (runbook prepared)
+
+The deferred RADV/ACO validation decision was activated ("let's do radv with
+aco, in the recommended order: CTS baseline → kernel runs → record") and
+**attempted on this machine — it is blocked: there is no AMD GPU here**, and
+RADV/ACO cannot execute without one.
+
+- **Evidence** (all collected 2026-12-20, reproduced in
+  `spirv/radv-validation/runbook.md`): `lspci -nn` shows **zero AMD
+  (0x1002) devices** (Intel UHD 630 + NVIDIA RTX 3060 only); `/dev/drm`
+  vendors are `0x8086`/`0x10de`; `amdgpu` is not loaded; a compiled Vulkan
+  enumeration probe (`spirv/radv-validation/vkenum.c`) reports **3 physical
+  devices under all ICDs (NVIDIA, Intel, llvmpipe) and `physical devices: 0`
+  when restricted to the RADV ICD** (`radeon_icd.json`). The RADV *driver*
+  itself is installed and current (Mesa 25.2.8, `libvulkan_radeon.so`) —
+  only the hardware is missing. No remote GPU host is configured
+  (no `~/.ssh/config`, localhost-only `/etc/hosts`), and `vulkan-tools`/
+  CTS are not installed (no passwordless sudo).
+- **Not a model gap**: this is a physical-resource blocker, not a proof or
+  content gap — the three validation tasks cannot start until an AMD GPU
+  machine (or remote access to one) is provided.
+- **Prepared**: `spirv/radv-validation/runbook.md` fixes the exact order
+  and commands for when hardware arrives — (1) `deqp-vk -n 'dEQP-VK.compute.*'`
+  baseline on RADV+ACO (0 Fail verdict; optional `RADV_DEBUG=llvm`
+  differential, debug builds only per Mesa docs), (2) kernel runs via
+  Route A `test-backend-ops -b Vulkan` (ggml's CPU-reference oracle) then
+  Route B a standalone harness for the five `.spv` files (interface facts
+  already extracted: spec constants 0–15, push-constant `parameter` block,
+  SSBO bindings 0–6), with the model-comparison points spelled out (the
+  proven slice-level `2.0` correspondence vs the recorded full-kernel
+  window-agreement gap), and (3) a recording template (GPU, amdgpu, Mesa
+  version, backend, results).
+- **Protocol**: researchagent commit (this) → push main. No TensorLean
+  change (no proof/code touched).
