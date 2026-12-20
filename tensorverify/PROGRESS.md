@@ -3216,3 +3216,33 @@ target.
   commit → liquid check → push main.
 - **Next**: the correspondence theorem — tie a decoded module's `exec` to the
   flash-attention reference (`FASlice`/`Theory` soundness chain).
+
+## Correspondence preparation — `link` internals exposed (no theorem yet)
+
+**Honest status:** the decoder milestone (#11–#15) is complete for the scalar
+path (`decodeLinked fa_scalar_fp32.spv` → 10152 instrs, `targetsOk=true`), but
+the **correspondence theorem** — *a decoded module's `exec` reaches a state
+matching the flash-attention reference* — is **not yet stated or proven**. This
+increment is preparation for it, not the theorem itself.
+
+- **Change**: split `link` into top-level `labelPositions` / `resolveLabel` /
+  `rewriteTargets` (identical behaviour) so a proof can reason about them
+  directly instead of through `link`'s local closures. `decodeLinked` and its
+  end-to-end validation are unchanged.
+- **Proof-feasibility probe** (evidence of where the theorem work lies):
+  `(l.toArray)[i]? = l[i]?` **is** provable by `simp` (the Array side is fine);
+  but `List.mapM` unfolds to an accumulator `.loop` (so element-wise reasoning
+  needs a structural `rewriteAll` refactor rather than `mapM`), and
+  `List.find?_eq_some` / `List.mem_zip_iff` don't exist under those names —
+  the label-membership step needs `find?`-inversion and a zip-index lemma
+  derived by induction. A `decodeLinked ws = .ok m → Module.targetsResolved m`
+  attempt was started and **removed to keep the tree `sorry`-free**.
+- **Why it's large**: stating *exec matches FA* requires the decoded module as a
+  Lean value (it is runtime-computed from `.spv` bytes, ~10k instructions), then
+  either embedding it or reasoning about `decodeLinked`'s output generally, plus
+  float-evaluation hypotheses (the same limitation `FASlice` records). This is
+  the genuine next phase and is multi-session.
+- **Evidence**: target build green; census `AxChkG13.lean` all decls ⊆
+  `[propext]`, 0 `sorryAx`; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0.
+- **Protocol**: TensorLean commit `029d67a` → sync → PROGRESS entry (this) →
+  commit → liquid → push main.
