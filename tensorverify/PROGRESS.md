@@ -3152,3 +3152,32 @@ resolution. Decode coverage on `fa_scalar_fp32.spv` rose to **4546/5686 (80%)**.
   `[propext]`, 0 `sorryAx`.
 - **Protocol**: TensorLean commit `9844fa9` → sync → PROGRESS entry (this) → commit →
   liquid check → push main.
+
+## Increment #14 — SPIR-V structural normalisation, part 1: function inlining
+
+The subset has no `OpFunctionCall`/`OpReturnValue`, so a decoded module must be
+normalised into the flat form `exec` runs. This increment lands the inliner —
+the hardest piece of the decoder milestone's normalisation.
+
+- **Lean code**: `splitModule` (header / entry id / function definitions via one
+  `foldl`), `renameLabels` (rewrite a body's label defs + branch/merge targets to
+  fresh ids, so inlining one function twice never duplicates a label — index-based
+  `branch` would be ambiguous), `inlineCalls` (splice each callee's label-renamed
+  body at the call site, initialise params with `OpCopyObject` copies from the
+  args, rewrite `OpReturnValue` to copy-result + branch-to-fresh-continuation,
+  recurse into nested calls), `normalize` (header + inlined entry, plus
+  `OpUnreachable`→`OpReturn` and `OpTypeArray` length-id→value via
+  `collectConstants`), and `decodeOpTy` now mapping `OpTypeArray`. `inlineCalls`
+  is `partial` (call-graph acyclicity — Vulkan forbids recursion — not proved);
+  the census confirms it depends on **no axioms**.
+- **Validation on `fa_scalar_fp32.spv`**: `OpFunctionCall` **35→0**,
+  `OpReturnValue` **31→0**, `OpUnreachable` 15→0; deferred set **108→59** — now
+  exactly `OpPhi`(14)/`OpSwitch`(25)/`OpVectorShuffle`(20), the CFG-requiring
+  transforms (increment #15).
+- **Evidence**: `/home/emchan/.axchk-work/v34_inline_fullbuild.txt` — Stage 1/2/3
+  all OK, `Build completed successfully (4032 jobs)` + `(2690 jobs)`, `status=0`,
+  EXIT=0; `grep -rn "sorry|admit|TODO|FIXME" lean/PtxSem/Spirv/` → 0 matches; axiom
+  census `AxChkG11.lean` (`/home/emchan/.axchk-work/ax_g11.txt`) — all new
+  declarations ⊆ `[propext]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `df99b84` → sync → PROGRESS entry (this) →
+  commit → liquid check → push main.

@@ -865,3 +865,23 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   deferred 108 = `OpTypeArray` (constant-id length) + the normalisation-requiring
   `OpFunctionCall`/`OpPhi`/`OpSwitch`/`OpReturnValue`/`OpUnreachable`/`OpVectorShuffle` —
   the structural-normalisation pass, the decoder milestone's final increment (#14).
+
+- **SPIR-V binary decoder — increment #14 (structural normalisation, part 1:
+  function inlining).** The subset has no `OpFunctionCall`/`OpReturnValue`
+  constructors, so a decoded module must be *normalised* into the flat form `exec`
+  runs. Added `splitModule` (header / entry id / function definitions via one
+  `foldl`), `renameLabels` (rewrite a body's label definitions and branch/merge
+  targets to fresh ids, so inlining one function twice never duplicates a label —
+  which would make index-based `branch` ambiguous), `inlineCalls` (splice each
+  callee's label-renamed body at the call site, initialise its parameters with
+  `OpCopyObject` copies from the arguments, rewrite `OpReturnValue` to
+  copy-the-result + branch to a fresh continuation label, recurse into nested
+  calls), and `normalize` (header + inlined entry, plus `OpUnreachable`→`OpReturn`
+  and `OpTypeArray` length-id→value resolution via `collectConstants`). `decodeOpTy`
+  now maps `OpTypeArray`. **Validated on `fa_scalar_fp32.spv`**: after
+  normalisation `OpFunctionCall` **35→0**, `OpReturnValue` **31→0**,
+  `OpUnreachable` 15→0, and the deferred set drops **108→59** — now exactly
+  `OpPhi`(14)/`OpSwitch`(25)/`OpVectorShuffle`(20), the CFG-requiring transforms
+  (increment #15). `inlineCalls` is `partial` (the call graph's acyclicity —
+  Vulkan forbids recursion — is not proved here); the census confirms it depends
+  on **no axioms**.

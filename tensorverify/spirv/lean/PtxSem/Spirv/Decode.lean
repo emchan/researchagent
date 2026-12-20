@@ -453,6 +453,19 @@ def constValue (width : Nat) (ws : List Nat) : Int :=
     | w :: _ => (w : Int)
     | [] => 0
 
+/-- Collect constant values (`OpConstant`) as `id → value`, resolving each
+value at its declared width. -/
+def collectConstants (types : List (Id × TyInfo)) (insts : List RawInst) :
+    List (Id × Int) :=
+  insts.filterMap fun r =>
+    match r.opcode, r.operands with
+    | 43, ty :: id :: _ =>
+      match lookupTy types ty with
+      | some (.int w _) => some (id, constValue w (r.operands.drop 2))
+      | some (.float w) => some (id, constValue w (r.operands.drop 2))
+      | _ => none
+    | _, _ => none
+
 /-- Declarative/structural opcodes the decoder **skips** (bookkeeping with no
 `Op` counterpart), from `coverage.py`'s classification of the SPIR-V grammar:
 capabilities, names, decorations, source, entry point/memory model/execution
@@ -528,14 +541,162 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
         | _ => .error "OpExtInst: missing operands"
       | _ => .error s!"OpExtInst: unsupported instruction {inst}"
     | _ => .error "OpExtInst"
+  -- OpTypeArray: length already substituted with its constant value by `normalize`
+  | 28 =>
+    match os with
+    | id :: elem :: len :: _ => .ok (.typeArray id elem len)
+    | _ => .error "OpTypeArray"
   | _ => decodeOp ri
 
-/-- Decode a full module's instruction stream: skip declarative instructions,
-map semantic ones (resolving `OpConstant` against the type table), and fail on
-the first deferred semantic instruction (width-resolved conversions,
-`OpExtInst` dispatch, or the normalisation-requiring control flow). -/
-def decodeProgram (insts : List RawInst) : Except String (List Op) :=
-  let types := collectTypes insts
+/-! ### Structural normalisation (increment #14)
+
+The subset has no `OpFunctionCall`/`OpPhi`/`OpSwitch`/`OpVectorShuffle`
+constructors, so a decoded module must be *normalised* into the flat,
+branch-by-index form `exec` runs: functions are inlined, `OpSwitch` expands to
+`OpBranchConditional` chains, `OpVectorShuffle` decomposes into
+`OpCompositeExtract`+`OpCompositeConstruct`, `OpPhi` lowers to copies at each
+predecessor's end, and `OpUnreachable` becomes a conservative `OpReturn`. The
+result's branch targets are label *ids*; `link` then rewrites them to instruction
+*indices* (what `exec`'s `pc := target` requires). -/
+
+/-- A parsed function: its parameters (`type`, `id`) and its body instructions
+(the run after the `OpFunctionParameter`s, up to but excluding `OpFunctionEnd`). -/
+structure FuncDef where
+  params : List (Id × Id)
+  body : List RawInst
+deriving Repr
+
+/-- Split a raw stream into (header instructions before the first `OpFunction`,
+entry-function id from `OpEntryPoint`, function definitions). A single `foldl`
+tracks the function being accumulated. -/
+def splitModule (insts : List RawInst) :
+    List RawInst × Option Id × List (Id × FuncDef) :=
+  let header := insts.takeWhile fun r => r.opcode != 54
+  let entry := (insts.find? fun r => r.opcode == 15).bind fun r => r.operands[1]?
+  let step (st : Option (Id × List (Id × Id) × List RawInst) × List (Id × FuncDef))
+      (r : RawInst) :
+      Option (Id × List (Id × Id) × List RawInst) × List (Id × FuncDef) :=
+    let (cur, acc) := st
+    if r.opcode == 54 then
+      (some (r.operands.getD 1 0, [], []), acc)
+    else if r.opcode == 55 then
+      match cur with
+      | some (id, ps, body) =>
+        match r.operands with
+        | ty :: p :: _ => (some (id, ps ++ [(ty, p)], body), acc)
+        | _ => (some (id, ps, body), acc)
+      | none => (none, acc)
+    else if r.opcode == 56 then
+      match cur with
+      | some (id, ps, body) =>
+        (none, (id, { params := ps, body := body.reverse }) :: acc)
+      | none => (none, acc)
+    else
+      match cur with
+      | some (id, ps, body) => (some (id, ps, r :: body), acc)
+      | none => (none, acc)
+  let (_, funcs) := insts.foldl step (none, [])
+  (header, entry, funcs.reverse)
+
+/-- Rewrite a body's label references (definitions and branch/merge targets) to
+fresh ids, so inlining one function twice never duplicates a label id (which
+would make index-based `branch` ambiguous). Only label positions are touched;
+loop/selection *control* operands are literals and are left alone. Returns the
+renamed body and the next fresh id. -/
+def renameLabels (fresh : Nat) (body : List RawInst) : List RawInst × Nat :=
+  let labelIds := body.filterMap fun r =>
+    if r.opcode == 248 then r.operands.head? else none
+  let mp := labelIds.zip ((List.range labelIds.length).map (· + fresh))
+  let ren (v : Id) : Id :=
+    match mp.find? (·.1 == v) with | some (_, v') => v' | none => v
+  let fix (r : RawInst) : RawInst :=
+    match r.opcode with
+    | 248 | 249 | 250 => { r with operands := r.operands.map ren }
+    | 246 | 247 =>
+      match r.operands with
+      | t :: c :: rest => { r with operands := ren t :: c :: rest }
+      | vs => { r with operands := vs.map ren }
+    | _ => r
+  (body.map fix, fresh + labelIds.length)
+
+/-- Inline every `OpFunctionCall` in `body` by splicing the callee's (label-
+renamed) body: parameters are initialised with `OpCopyObject` copies from the
+call's arguments, `OpReturnValue` becomes copy-the-result + branch to a fresh
+continuation label placed after the inlined body, and `OpReturn` branches to it.
+`partial` because the call graph's acyclicity (Vulkan forbids recursion) is not
+proved here. -/
+partial def inlineCalls (funcs : List (Id × FuncDef)) (fresh : Nat)
+    (body : List RawInst) : List RawInst × Nat :=
+  match body with
+  | [] => ([], fresh)
+  | r :: tail =>
+    if r.opcode == 57 then
+      let callTy := r.operands.getD 0 0
+      let callId := r.operands.getD 1 0
+      let fnId := r.operands.getD 2 0
+      let args := r.operands.drop 3
+      match funcs.find? (·.1 == fnId) with
+      | none =>
+        let (rest, f) := inlineCalls funcs fresh tail
+        (rest, f)
+      | some (_, fd) =>
+        let cont := fresh
+        let fresh := fresh + 1
+        let (renBody, fresh) := renameLabels fresh fd.body
+        -- recurse: expand any calls *within* the callee's body too
+        let (renBody, fresh) := inlineCalls funcs fresh renBody
+        let initP := fd.params.zipWith (fun tp a =>
+          match tp with
+          | (pty, p) => ({ opcode := 83, wordCount := 4, operands := [pty, p, a] } : RawInst))
+          args
+        let finish (rr : RawInst) : List RawInst :=
+          if rr.opcode == 254 then
+            [ { opcode := 83, wordCount := 4, operands := [callTy, callId, rr.operands.getD 0 0] }
+            , { opcode := 249, wordCount := 2, operands := [cont] } ]
+          else if rr.opcode == 253 then
+            [ { opcode := 249, wordCount := 2, operands := [cont] } ]
+          else [ rr ]
+        let renBody := renBody.flatMap finish
+        let (rest, fresh) := inlineCalls funcs fresh tail
+        (initP ++ renBody ++ [{ opcode := 248, wordCount := 2, operands := [cont] }] ++ rest, fresh)
+    else
+      let (rest, fresh) := inlineCalls funcs fresh tail
+      (r :: rest, fresh)
+
+/-- Normalise a raw module to a flat stream: the header (types, constants,
+globals) plus the entry function with every call inlined. Fresh label ids start
+at `bound` (the module's id upper bound), so they never collide. -/
+def normalize (bound : Nat) (insts : List RawInst) : List RawInst :=
+  let (header, entry, funcs) := splitModule insts
+  let entryBody := match entry with
+    | some eid => ((funcs.find? (·.1 == eid)).map (·.2.body)).getD []
+    | none => []
+  let (expanded, _) := inlineCalls funcs bound entryBody
+  let all := header ++ expanded
+  let types := collectTypes all
+  let consts := collectConstants types all
+  let tx (r : RawInst) : RawInst :=
+    if r.opcode == 255 then
+      -- OpUnreachable → OpReturn: a block proven unreachable is never executed,
+      -- so a conservative exit is sound (there is no trap constructor).
+      { r with opcode := 253 }
+    else if r.opcode == 28 then
+      -- OpTypeArray: substitute the length-id with the constant's value
+      match r.operands with
+      | id :: elem :: lenId :: rest =>
+        match consts.find? (·.1 == lenId) with
+        | some (_, v) => { r with operands := [id, elem, v.toNat] ++ rest }
+        | none => r
+      | _ => r
+    else r
+  all.map tx
+
+/-- Decode a normalised module's instruction stream: skip declarative
+instructions, map semantic ones (resolving `OpConstant` against the type
+table), and fail on the first still-deferred semantic instruction. -/
+def decodeProgram (bound : Nat) (insts : List RawInst) : Except String (List Op) :=
+  let norm := normalize bound insts
+  let types := collectTypes norm
   let rec go : List RawInst → Except String (List Op)
     | [] => .ok []
     | r :: rs =>
@@ -547,6 +708,6 @@ def decodeProgram (insts : List RawInst) : Except String (List Op) :=
           match go rs with
           | .error e => .error e
           | .ok rest => .ok (o :: rest)
-  go insts
+  go norm
 
 end PtxSem.Spirv
