@@ -3125,3 +3125,30 @@ raw instruction onto the `Op` subset for the direct (non-normalisation) semantic
   `[propext]`, 0 `sorryAx`.
 - **Protocol**: TensorLean commit `faebe7a` → sync → PROGRESS entry (this) → commit →
   liquid check → push main.
+
+## Increment #13 — SPIR-V opcode completion (decl-skip, type resolution, ext-inst dispatch)
+
+`decodeProgram` now processes a real module's instruction stream end-to-end minus
+normalisation: it skips declarative instructions and maps the semantic core with type
+resolution. Decode coverage on `fa_scalar_fp32.spv` rose to **4546/5686 (80%)**.
+
+- **Lean code**: `StorageClass.fromNat?` (Syntax) → `OpVariable`/`OpTypePointer`; a
+  `TyInfo` type table (`collectTypes`/`lookupTy`, one upfront pass since SPIR-V declares
+  types before use) → `OpConstant` (int/float via result type, `constValue` assembling
+  value words); `resolveFloatWidth` → the width-resolved `OpConvertUToF`/`OpConvertSToF`/
+  `OpFConvert` (wd = result float/component width, matching `exec`); `OpExtInst` dispatch
+  to the dedicated GLSL.std.450 constructors (`extInst`/`fext2`/`iumin`/`fclamp`/`ffma`);
+  `declOpcodes`/`isDeclOpcode` (declarative skip set, from `coverage.py`'s grammar
+  classification); `decodeProgram` (skip decls + `decodeOpTy`).
+- **Validation on `fa_scalar_fp32.spv`**: decl-skipped **1032** (exactly `coverage.py`'s
+  decl count), mapped **4546/5686 (80%)**, deferred **108** = `OpTypeArray`
+  (constant-id length) + the normalisation-requiring `OpFunctionCall`/`OpPhi`/`OpSwitch`/
+  `OpReturnValue`/`OpUnreachable`/`OpVectorShuffle` — the structural-normalisation pass
+  (increment #14, the decoder milestone's final piece).
+- **Evidence**: `/home/emchan/.axchk-work/v33_opcomp_fullbuild.txt` — Stage 1/2/3 all OK,
+  `Build completed successfully (4032 jobs)` + `(2690 jobs)`, `status=0`, EXIT=0, 0 error
+  lines; `grep -rn "sorry|admit|TODO|FIXME" lean/PtxSem/Spirv/` → 0 matches; axiom census
+  `AxChkG10.lean` (`/home/emchan/.axchk-work/ax_g10.txt`) — all 10 new declarations ⊆
+  `[propext]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `9844fa9` → sync → PROGRESS entry (this) → commit →
+  liquid check → push main.
