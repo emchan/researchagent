@@ -3385,3 +3385,25 @@ RADV/ACO cannot execute without one.
   version, backend, results).
 - **Protocol**: researchagent commit (this) → push main. No TensorLean
   change (no proof/code touched).
+
+### RADV/ACO validation — handoff: restart on an AMD GPU machine
+
+**Decision (user): restart the RADV/ACO validation on a machine with an AMD
+GPU.** The blocker and evidence are in the entry above; nothing further can
+run on this host (no AMD device — RADV ICD reports `physical devices: 0`).
+
+**Starting point for the restart** (everything is committed):
+
+1. Read `spirv/radv-validation/runbook.md` — it fixes the order
+   (CTS compute baseline → kernel runs → record), the exact commands
+   (`deqp-vk -n 'dEQP-VK.compute.*'`, Route A `test-backend-ops`, Route B
+   standalone `.spv` harness with the shader-interface facts), and the
+   recording template (GPU, amdgpu, Mesa version, backend, results).
+2. First command on the new machine: build the sibling `vkenum.c`
+   (`gcc -o vkenum vkenum.c -lvulkan`) and confirm run 2 reports a device
+   with `vendor 0x1002` before anything else.
+3. Then proceed task 1 → task 2 → task 3 in the runbook; file the results
+   as the next PROGRESS increment (this validation closes the deferred
+   "RADV/ACO decision" noted throughout the log).
+
+No proof/code changes in this note — TensorLean tree untouched.
