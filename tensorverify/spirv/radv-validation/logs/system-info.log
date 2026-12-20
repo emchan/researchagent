@@ -1,0 +1,17 @@
+# system info for the record, 2026-12-20T20:23:16Z
+64:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix3 [1002:1900] (rev b6)
+64:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Rembrandt Radeon High Definition Audio Controller [1002:1640]
+
+filename:       /lib/modules/7.0.0-31-generic/kernel/drivers/gpu/drm/amd/amdgpu/amdgpu.ko.zst
+7.0.0-31-generic
+ii  mesa-vulkan-drivers:amd64 25.2.8-0ubuntu0.24.04.2      amd64        Mesa Vulkan graphics drivers
+ii  spirv-tools               2025.1~rc1-1~ubuntu0.24.04.2 amd64        API and commands for processing SPIR-V modules
+ii  vulkan-tools              1.3.275.0+dfsg1-1            amd64        Miscellaneous Vulkan utilities
+	apiVersion         = 1.4.318
+	deviceName         = AMD Radeon 780M Graphics (RADV PHOENIX)
+	driverName         = radv
+	driverInfo         = Mesa 25.2.8-0ubuntu0.24.04.2
+	apiVersion         = 1.4.318
+	deviceName         = llvmpipe (LLVM 20.1.2, 256 bits)
+	driverName         = llvmpipe
+	driverInfo         = Mesa 25.2.8-0ubuntu0.24.04.2 (LLVM 20.1.2)

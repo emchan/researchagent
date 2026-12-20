@@ -1,11 +1,13 @@
 # RADV + ACO validation runbook
 
-**Status: BLOCKED — the validation machine has no AMD GPU.** RADV (the
-driver) is installed and loadable, but it sees zero physical devices, so
-none of the three validation steps (CTS baseline → kernel runs → record)
-can execute here. This runbook fixes the order, the exact commands and the
-recording template so the deferred validation is turnkey the moment an AMD
-machine (or remote access to one) is available.
+**Status: EXECUTED — 2026-12-20, on an AMD GPU host. Results in
+[Results (2026-12-20)](#results-2026-12-20) below; all three tasks are done
+(1 CTS baseline: 0 Fail; 2 kernel runs: Route A pass, Route B 3/3 + 2 recorded
+extension gaps; 3 recorded).** The BLOCKED note that follows is the history of
+the first attempt (same date, previous machine, no AMD GPU) and is kept for the
+record; the procedure below proved turnkey on the AMD machine, with three
+small corrections noted inline (ICD pinning, the Fail-grep pattern, CTS data
+path).
 
 ## Evidence of the blocker (collected 2026-12-20)
 
@@ -58,9 +60,18 @@ to the model).
 # sanity: RADV sees the AMD device (the vkenum.c probe above, or:)
 vulkaninfo --summary | grep -iE "driverName|deviceName"   # expect AMD + driverName=radv
 
-# compute-subset baseline (deqp-vk -n accepts wildcards):
+# pin the RADV ICD when several drivers are installed (correction: makes the
+# run unambiguously RADV — required on hosts with more than one ICD)
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json
+
+# compute-subset baseline (deqp-vk -n accepts wildcards). Correction: build
+# deqp-vk in-tree (this CTS revision vendors external/vulkancts; there is no
+# deqp submodule) and run it from vk-gl-cts/external/vulkancts/data so data
+# files resolve.
 deqp-vk -n 'dEQP-VK.compute.*' | tee cts-compute-radv-aco.log
-grep -cE '^Fail' cts-compute-radv-aco.log     # expect0
+# correction: results print indented ("  Fail (Fail)"), so '^Fail' matches
+# nothing either way — check the totals line and:
+grep -cE '^  Fail \(Fail\)' cts-compute-radv-aco.log   # expect 0
 
 # optional but stronger: the whole suite before trusting driver-level results
 deqp-vk -n 'dEQP-VK.*' | tee cts-full-radv-aco.log
@@ -135,3 +146,109 @@ mechanical):
 Reproduce the device-visibility probe with the sibling `vkenum.c`
 (`gcc -o vkenum vkenum.c -lvulkan`) — on the AMD machine run 2 must
 report ≥1 device with `vendor 0x1002`.
+
+## Results (2026-12-20)
+
+Host: AMD Radeon 780M Graphics (RADV PHOENIX) `[1002:1900]` (Phoenix3, UMA),
+kernel `7.0.0-31-generic` + amdgpu, Mesa/RADV `25.2.8-0ubuntu0.24.04.2`,
+ACO default backend. All evidence committed under `logs/`.
+
+### Task 1 — CTS compute baseline: PASS
+
+`logs/cts-compute-radv-aco.log` — `dEQP-VK.compute.*`, 69,638 cases:
+
+- **`Failed: 0/69638 (0.0%)`** ← the runbook's verdict criterion, met
+- `Passed: 16589 (23.8%)`; `Not supported: 53049 (76.2%)`
+- Not-supported breakdown (optional-feature gaps of this iGPU, not failures):
+  38,502 `VK_NV_cooperative_matrix2`; 6,165 `VK_EXT_cooperative_matrix_maintenance1`;
+  5,643 cooperative-matrix combination not supported; 2,022
+  `VkPhysicalDeviceCooperativeMatrixFeaturesNV`; 648 `shaderSplitBarrier`;
+  36 `VK_KHR_device_address_commands`; remainder small.
+- ACO/LLVM differential: `RADV_DEBUG=llvm` **is supported by this Mesa build**
+  (device then reports `RADV PHOENIX (LLVM 20.1.2)`); the Route B harness was
+  re-run under it (Task 2) and agrees. The whole-suite run (`dEQP-VK.*`) was
+  left unrun — optional per this runbook.
+- Dev note: there is no `dEQP-VK.compute.info.*` subgroup (that smoke filter
+  matches 0 cases); the smoke subgroup used was
+  `dEQP-VK.compute.pipeline.basic.*` (86/86 Pass, 0.7 s).
+
+### Task 2 — FA kernel runs: PASS (Route A) + PASS with recorded gaps (Route B)
+
+**Route A** (ggml's CPU-reference oracle) — `logs/route-a-test-backend-ops.log`:
+ggml `1b7fc2e` built `-DGGML_VULKAN=ON`, then
+`test-backend-ops test -o FLASH_ATTN_EXT -b Vulkan0`:
+
+- **6,188/6,188 `FLASH_ATTN_EXT` cases OK, 0 Fail, `2/2 backends passed`,
+  EXIT=0** — every FA case (masks, sinks, GQA, quant K/V, split-KV, permutes)
+  matches ggml's CPU reference on RADV+ACO.
+
+**Route B** (standalone harness `fa_spv_harness.c`) —
+`logs/route-b-harness-aco.log`: loads each of the five `producer/spv/fa_*.spv`
+directly (no ggml). Config: HSK=HSV=64, N=16, KV=64, heads=2, batch=1,
+Br=8, Bc=32, WG=256, Dsplit=8, row_split=1, scale=1/8, no mask/sinks/bias/
+softcap; local size `(256,1,1)`, dispatch `(ceil(N/Br), heads, batch) = (2,2,1)`;
+spec ids 0–15; 128-byte `vk_flash_attn_push_constants`; subgroup size forced
+to 64 via the core `VkPipelineShaderStageRequiredSubgroupSizeCreateInfo`.
+
+| variant | result | max abs err vs CPU ref |
+|---|---|---|
+| `fa_scalar_fp32` | **PASS** | 4.47e-08 |
+| `fa_scalar_f16` | **PASS** | 2.93e-04 |
+| `fa_dot2_f16` | **EXT_SKIP** | module needs `VK_VALVE_mixed_float_dot_product` — not exposed by RADV |
+| `fa_mmq_int8` (Q8_0 K, F16 V) | **PASS** | 4.00e-04 |
+| `fa_cm2_f16` | **EXT_SKIP** | module needs `VK_NV_cooperative_matrix2`, `VK_NV_cooperative_matrix_decode_vector`, `VK_NV_tensor_addressing` — NVIDIA-family, not exposed by RADV |
+
+`summary: 5 run, 3 pass, 0 fail, 2 skipped` — EXIT=0.
+
+**ACO/LLVM differential** (`logs/route-b-harness-llvm.log`, `RADV_DEBUG=llvm`):
+same 3 PASS — 2.98e-08 / 2.54e-04 / 4.89e-04; ACO and LLVM agree within
+tolerance on every runnable variant. (Side observation: under `llvm`, RADV
+stops exposing `VK_KHR_cooperative_matrix` as well.)
+
+**Findings (honest):**
+
+1. **Extension gaps, not model gaps.** `fa_dot2_f16.spv` declares
+   `SPV_VALVE_mixed_float_dot_product` (capability 6912) and `fa_cm2_f16.spv`
+   declares the `SPV_NV_cooperative_matrix2` /
+   `SPV_NV_cooperative_matrix_decode_vector` / `SPV_NV_tensor_addressing`
+   family. Mesa RADV 25.2.8 exposes none of these device extensions, so the
+   two artifacts cannot execute on this stack. The CTS agrees independently:
+   38,502 of the 53,049 not-supported compute cases are
+   `VK_NV_cooperative_matrix2`.
+2. **Driver bug observed:** calling `vkCreateComputePipelines` on
+   `fa_dot2_f16.spv` (i.e. not pre-flighting the module's `OpExtension`s)
+   **segfaults inside `libvulkan_radeon.so`** (Mesa 25.2.8) instead of
+   returning `VK_ERROR_EXTENSION_NOT_PRESENT` / invalid-shader — reproduced
+   with and without `VK_LAYER_KHRONOS_validation`. The harness therefore
+   pre-flights module extensions against the device's extension list and
+   reports `EXT_SKIP`. Supporting evidence: system `spirv-val` (2025.1-rc1)
+   rejects the module with `Invalid capability operand: 6912`, and the
+   validation layer reports `SPV_VALVE_mixed_float_dot_product ... not
+   supported by Vulkan`.
+3. **Unchanged model-side gap:** the correspondence's window-agreement
+   discharge for the full ggml binaries remains open (Route A's CPU oracle
+   covers the full kernels; the Lean correspondence stays slice-level —
+   `decodeLinked_fa_correspondence`). The mmQ Q8_0 block layout and the
+   push-constant/dispatch contract used by the harness are validated end-to-end
+   by the 3 PASS results above.
+
+### Task 3 — record (filled)
+
+| field | value |
+|---|---|
+| date | 2026-12-20 |
+| GPU (`lspci -nn \| grep -i amd`) | AMD Radeon 780M Graphics (RADV PHOENIX) `[1002:1900]` (Phoenix3) |
+| kernel driver + amdgpu version | `amdgpu` in use, kernel `7.0.0-31-generic` (`logs/system-info.log`) |
+| Mesa/RADV version | `25.2.8-0ubuntu0.24.04.2` (`mesa-vulkan-drivers`) |
+| backend (ACO default; `RADV_DEBUG=llvm` differential) | ACO; LLVM differential **run and passing** (supported by this build) |
+| CTS result (`dEQP-VK.compute.*` Fail count) | **0** (`Failed: 0/69638`; 16,589 Passed; 53,049 Not supported, breakdown above) |
+| kernel-run result (Route A pass/fail; Route B values vs reference) | Route A: 6,188 OK / 0 Fail. Route B: 3/3 runnable PASS (max abs 4.47e-08, 2.93e-04, 4.00e-04); 2 EXT_SKIP (extension gaps, findings 1–2) |
+| logs committed (paths) | `logs/cts-compute-radv-aco.log`, `logs/route-a-test-backend-ops.log`, `logs/route-b-harness-aco.log`, `logs/route-b-harness-llvm.log`, `logs/vkenum-probe.log`, `logs/system-info.log` |
+
+Reproduce Route B: `gcc -O2 -Wall -o fa_spv_harness fa_spv_harness.c -lvulkan -lm`,
+then `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json ./fa_spv_harness ../producer/spv`
+(add `RADV_DEBUG=llvm` for the differential). The probe from the handoff works:
+`gcc -o vkenum vkenum.c -lvulkan && ./vkenum` reports `vendor 0x1002` on run 2.
+
+**Protocol:** researchagent commit → push main. No TensorLean change (no
+proof/code touched).
