@@ -1,7 +1,7 @@
 # tensorverify — progress log
 
 Running log of partial results, written as work proceeds (README directive:
-"write out partial results while processing"). Last updated: 2026-12-16.
+"write out partial results while processing"). Last updated: 2026-12-20.
 
 ## Deliverable status
 
@@ -3407,3 +3407,65 @@ run on this host (no AMD device — RADV ICD reports `physical devices: 0`).
    "RADV/ACO decision" noted throughout the log).
 
 No proof/code changes in this note — TensorLean tree untouched.
+
+## RADV/ACO validation — EXECUTED on an AMD GPU host (all three tasks closed)
+
+The deferred "RADV/ACO decision" is resolved: the validation ran end-to-end
+on 2026-12-20 on a machine with an AMD GPU (Radeon 780M / RADV PHOENIX,
+`1002:1900`, `amdgpu`, Mesa 25.2.8). Evidence lives in
+`spirv/radv-validation/` (runbook status flipped to EXECUTED with a full
+results section; new `logs/`).
+
+- **Task 1 — CTS compute baseline: PASS.** `deqp-vk -n 'dEQP-VK.compute.*'`
+  (69,638 cases, RADV ICD pinned): **Failed 0**, Passed 16,589, Not supported
+  53,049 (dominated by cooperative-matrix NV/maintenance1 features this iGPU
+  lacks — independent confirmation of finding 1 below).
+  `spirv/radv-validation/logs/cts-compute-radv-aco.log`.
+- **Task 2 Route A — ggml CPU-reference oracle: PASS.**
+  `test-backend-ops test -o FLASH_ATTN_EXT -b Vulkan0` (ggml `1b7fc2e`,
+  `-DGGML_VULKAN=ON`): **6,188 OK / 0 Fail / EXIT=0** — masks, sinks, GQA,
+  quant K/V, split-KV and permutes all agree with the CPU reference on
+  RADV+ACO. `logs/route-a-test-backend-ops.log`.
+- **Task 2 Route B — standalone harness: 3 PASS / 0 fail / 2 recorded skips.**
+  New `spirv/radv-validation/fa_spv_harness.c` loads each of the five
+  `producer/spv/fa_*.spv` directly (no ggml). Dispatch contract extracted
+  from `ggml-vulkan.cpp`: local size `(WG,1,1)` (the shader's `local_size_y/z`
+  are literal 1), dispatch `(ceil(N/Br), heads, batch)`, 128-byte
+  `vk_flash_attn_push_constants`, spec ids 0–15, bindings 0–6; subgroup size
+  forced to 64 via the core `VkPipelineShaderStageRequiredSubgroupSize`
+  struct (VUID-06532: the EXT feature struct must not be chained with
+  Vulkan13Features — subgroup size control is core 1.3). Results vs a
+  double-precision CPU reference: `fa_scalar_fp32` max abs **4.47e-08**,
+  `fa_scalar_f16` **2.93e-04**, `fa_mmq_int8` (Q8_0 K + F16 V — the layout
+  assumption now validated end-to-end) **4.00e-04**. `logs/route-b-harness-aco.log`.
+- **ACO/LLVM differential: run and passing.** `RADV_DEBUG=llvm` works on this
+  build (device then reports `PHOENIX (LLVM 20.1.2)`); Route B re-run under
+  the LLVM backend agrees: 2.98e-08 / 2.54e-04 / 4.89e-04.
+  `logs/route-b-harness-llvm.log`.
+- **Findings (honest):**
+  1. `fa_dot2_f16.spv` requires `SPV_VALVE_mixed_float_dot_product`
+     (capability 6912) and `fa_cm2_f16.spv` requires the
+     `SPV_NV_cooperative_matrix2` / `SPV_NV_cooperative_matrix_decode_vector`
+     / `SPV_NV_tensor_addressing` family — none exposed by Mesa RADV 25.2.8,
+     so both report `EXT_SKIP`. Driver-extension gap, **not** a model or proof
+     gap (CTS agrees: 38,502 of the 53,049 not-supported compute cases are
+     `VK_NV_cooperative_matrix2`).
+  2. **Driver bug:** `vkCreateComputePipelines` on `fa_dot2_f16.spv`
+     **segfaults `libvulkan_radeon.so`** (Mesa 25.2.8) instead of returning
+     `VK_ERROR_EXTENSION_NOT_PRESENT`/invalid-shader — reproduced with and
+     without `VK_LAYER_KHRONOS_validation`. The harness therefore pre-flights
+     module `OpExtension` strings against the device extension list and
+     reports `EXT_SKIP` rather than crashing.
+  3. Model-side window-agreement discharge for the full ggml binaries remains
+     open (unchanged): Route A's CPU oracle covers the full kernels, the Lean
+     correspondence stays slice-level (`decodeLinked_fa_correspondence`).
+     Route B does validate the mmQ Q8_0 block layout and the
+     push-constant/dispatch contract end-to-end.
+- **Corrections to the runbook procedure** (recorded inline there): pin
+  `VK_ICD_FILENAMES` on multi-ICD hosts; run `deqp-vk` from
+  `vk-gl-cts/external/vulkancts/data` (this CTS revision vendors the Vulkan
+  CTS in-tree — there is no `external/deqp` submodule); `grep '^Fail'` matches
+  nothing because results print indented — use the totals line or
+  `^  Fail \(Fail\)`.
+- **Protocol:** researchagent commit (this) → push main. No TensorLean change
+  (no proof/code touched).
