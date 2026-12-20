@@ -3469,3 +3469,54 @@ results section; new `logs/`).
   `^  Fail \(Fail\)`.
 - **Protocol:** researchagent commit (this) → push main. No TensorLean change
   (no proof/code touched).
+
+## Vulkan path validation — NVIDIA + Intel, and a verified ggml/ANV bug
+
+Executed the deferred validation in the runbook's order (CTS baseline → FA
+kernel runs → recording) on both Vulkan devices present on this host, per the
+user's redirect from RADV/ACO to the available hardware. Reports:
+`spirv/Vulkan-flash-nvidia.md`, `spirv/vulkan-flash-intel.md`; tooling in
+`spirv/validation/` (`fa_spv_harness.c`, `cts-run-loop.sh`,
+`repro-fa-hsk512.sh`).
+
+- **Task1 — CTS compute baseline.** Intel: **complete,0 failures** —69,638
+  `dEQP-VK.compute.*` tests (4,624 pass /65,014 not-supported on Gen9.5), no
+  exclusions, including the tests that crash the runner on NVIDIA. NVIDIA:
+  in progress at time of writing — the NVIDIA driver **segfaults the deqp-vk
+  runner** on at least four tests (`…64b_indexing.untyped_pointers`,
+  `…device_group.device_index`, `…device_group.dispatch_base_maintenance5`,
+  `…shader_object_binary.64b_indexing.untyped_pointers`), auto-excluded by
+  `cts-run-loop.sh` (comma-joined single `-e`; `deqp-vk` rejects repeats).
+- **Task2 — FA kernels.**
+  - Route A (`test-backend-ops -o FLASH_ATTN_EXT`): NVIDIA **6355/6355**;
+    Intel **6352/6355** — the3 failures are the verified bug below.
+  - Route B (the project's five `.spv` dispatched directly by
+    `fa_spv_harness.c`, mirroring ggml's spec/push/binding/dispatch
+    conventions): scalar fp32 **PASS** on both (8.3e-7 /7.2e-7), scalar f16
+    **PASS** (3.4e-3 /4.1e-3), mmq Q8_0 **PASS** (0.108 /0.060); dot2 and cm2
+    **cannot run** — missing `VK_VALVE_shader_mixed_float_dot_product` /
+    `VK_NV_tensor_addressing` — and the NVIDIA driver **crashes
+    (SIGSEGV/SIGFPE) inside `vkCreateComputePipelines`** where Intel returns
+    a clean `VkResult` (same driver-robustness bug the RADV increment found
+    in `libvulkan_radeon.so`).
+- **BUG VERIFIED (new): ggml FA shader out-of-bounds write at
+  `hsk=hsv=512, nh=6` on Intel/ANV.** Root case
+  `nr23=[4,1],kv=1024,nb=1024` fails deterministically with
+  `sentinel mismatch` (the shader writes outside the destination tensor —
+  ggml's sentinels are adjacent canary tensors). The `CPU=nan` failures are a
+  **cascade**: with a fixed RNG seed (upstream reseeds per run) the
+  `nr23=[8,1],nb=75` case passes alone but fails after an OOB case corrupts
+  the pooled buffer. **Attribution — Intel-driver-specific, triangulated
+  across three drivers:** with identical inputs *and* Intel's exact FA spec
+  forced onto NVIDIA (`SubGroupSize=0`, `Br=8`; `get_subgroup_size` =0 for
+  both vendors → identical pipeline flags), the same shader passes **4/4 on
+  NVIDIA while Intel fails1/4**; and the RADV increment's Route A shows the
+  same four `hsk=512,nh=6` configs **OK on RADV/ACO** (6,188/6,188,
+  ggml `1b7fc2e`). No shader-logic error reproduces on any second driver
+  under matched conditions. Scope: `hsk=512` only (137/140 other hsk512
+  cases pass on Intel); the project's `.spv` (`HSK=64`) unaffected.
+  Reproducer: `spirv/validation/repro-fa-hsk512.sh`.
+- **Evidence**: full container build EXIT=0; `grep sorry|TODO|FIXME` →0 on
+  the Spirv tree (no Lean changes in this increment — no census needed);
+  raw logs on this host under `/home/emchan/vulkan-nvidia-validation/`.
+- **Protocol**: researchagent commit (this) → push main. No TensorLean change.
