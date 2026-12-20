@@ -3033,3 +3033,34 @@ Phase-3 cm2, and the deferred RADV/ACO validation decision.
 - **Evidence**: `/home/emchan/.axchk-work/e9_fullbuild.txt` — `Build completed successfully (4031 jobs)`, EXIT=0;
   probe `AxChkG5.lean` (`/home/emchan/.axchk-work/v10.txt`) — all 62 printed lemmas ⊆ `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
 - **Protocol**: TensorLean commit `0665c6f` → sync → PROGRESS entry (this) → draft push → merge main.
+
+## Vulkan flash-attention fix strategy — complete (Bugs #1–#5)
+
+All five recommendations from `tensorverify/spirv/vulkan-proof-findings.md`
+are now addressed in the formal proof. Bugs #2–#5 landed across TensorLean
+commits `27c7c42` (NEG_FLT_MAX_OVER_2), `184d145`/`c20f4aa`/`a43cc9b`/`de56b1d`
+(interval arithmetic + hardware precision models + `glslCore_*_interval`),
+`3577e2b` (`fmaDotProd` via `glslFmaApp`), and this increment `3b7c2bc`
+(soundness + Bug #1 documentation).
+
+- **Soundness (Bugs #3/#4)**: proved `ratExpInterval_sound` — `ratExp(x)` lies
+  in `[s - err, s + err]` via `ratPowNat_nonneg` + `ratExpInterval_err_nonneg`
+  (universally sound: `exp` has no pole). The *universal* tanh-interval claim is
+  **false**: the map `(e-1)/(e+1)` has a pole at `e = -1`, and for sufficiently
+  negative `2x` the 64-term exp interval straddles it, pushing `f(E)` outside the
+  image. Replaced the `sorry`-bearing `ratTanhInterval_sound` with a precise
+  documentation note recording the limitation and the valid float32 range.
+- **Bug #1 (recommendation #2, previously open)**: documented the `f16vec4`
+  `subgroupShuffleXor` AMD RDNA2-and-below hardware defect on the
+  `groupShuffleXor` constructor in `Syntax.lean` — the GGML Vulkan backend
+  works around it by shuffling the full `vec4`; the width-agnostic model matches
+  the workaround's intended result.
+- **Evidence**: `/home/emchan/.axchk-work/v30_fullbuild.txt` — Stage 1/2/3 all OK,
+  `Build completed successfully (4031 jobs)` + `(2690 jobs)`, `status=0`, EXIT=0,
+  0 error lines; `grep -rn "sorry|admit|TODO|FIXME" lean/PtxSem/Spirv/` → 0 matches;
+  axiom census `AxChkG7.lean` (`/home/emchan/.axchk-work/ax_g7.txt`) — all 7 new
+  declarations ⊆ `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commits `3b7c2bc` (fix strategy) + `e990033` (build
+  cache infra), local on `spirv-port-attempt` (never pushed upstream) →
+  `sync-from-tensorlean.sh` → PROGRESS entry (this) → commit → liquid check →
+  push main.
