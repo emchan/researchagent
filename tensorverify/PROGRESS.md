@@ -3181,3 +3181,38 @@ the hardest piece of the decoder milestone's normalisation.
   declarations ⊆ `[propext]`, 0 `sorryAx`.
 - **Protocol**: TensorLean commit `df99b84` → sync → PROGRESS entry (this) →
   commit → liquid check → push main.
+
+## Increment #15 — SPIR-V decoder end-to-end on the scalar path (normalisation + linking)
+
+**Milestone: `decodeLinked` turns a real `.spv` into a runnable `Module` for the
+scalar flash-attention path.** This completes the decoder milestone's primary
+target.
+
+- **Lean code**: `transformPass` (per-instruction, fresh-id threaded) —
+  `OpUnreachable`→`OpReturn`, `OpTypeArray` length resolution, `OpVectorShuffle` →
+  `OpCompositeExtract`+`OpCompositeConstruct`, `OpSwitch` → `OpIEqual`+
+  `OpBranchConditional` chain (`expandSwitch`, using `findDefType` for the
+  selector's type and `findBoolType` for the comparison's result type);
+  `lowerPhi` (SSA destruction — `OpCopyObject` at each predecessor's terminator,
+  phi dropped; sound because each phi's result id is unique and dominance blocks
+  premature reads); `link` (resolve branch/merge label-id targets to instruction
+  indices, what `exec`'s `pc := target` requires); `decodeLinked` =
+  decodeModule → decodeProgram → link. `renameLabels` now also rewrites
+  `OpSwitch` targets + `OpPhi` parents (odd operand positions);
+  `StorageClass.fromNat?` corrects `PhysicalStorageBuffer` to **5349**.
+- **End-to-end result**: `decodeLinked` succeeds on **`fa_scalar_fp32.spv`
+  (10152 instructions)** and **`fa_scalar_f16.spv` (10146)**, both with
+  **`targetsOk = true`** (every branch target resolves to a label). The other
+  three modules (`fa_dot2_f16`/`fa_mmq_int8`/`fa_cm2_f16`) fail only on three
+  opcodes with no `Op` constructor — `OpFDot2MixAcc32VALVE`(6916),
+  `OpConvertFToS`(110), `OpCreateTensorLayoutNV`(5372) — the mmq/dot2/cm2
+  paths' own content gaps (gap-6, Phase-3).
+- **Evidence**: `/home/emchan/.axchk-work/v35_decode_fullbuild.txt` — Stage 1/2/3
+  all OK, `Build completed successfully (4032 jobs)` + `(2690 jobs)`, `status=0`,
+  EXIT=0, 0 error lines; `grep -rn "sorry|admit|TODO|FIXME" lean/PtxSem/Spirv/` →
+  0 matches; axiom census `AxChkG12.lean` (`/home/emchan/.axchk-work/ax_g12.txt`)
+  — all new declarations ⊆ `[propext]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `ea93a3d` → sync → PROGRESS entry (this) →
+  commit → liquid check → push main.
+- **Next**: the correspondence theorem — tie a decoded module's `exec` to the
+  flash-attention reference (`FASlice`/`Theory` soundness chain).
