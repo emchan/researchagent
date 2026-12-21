@@ -18,6 +18,15 @@ Test cases / tooling: `validation/` (`repro-fa-hsk512.sh`,
 `run.sh`, expected output, and ready-to-paste filing text — verified on this
 host2026-12-20): `validation/upstream-repro/`
 
+**Pre-filing checks (2026-12-20):** software freshness verified against
+upstream (CTS at HEAD; llama.cpp current —3 commits behind, none touching
+the FA/Vulkan or test code; **Mesa 25.2.8 vs latest 26.3.2 and NVIDIA
+595.112.07 vs 595.112.13/R620.85.02 are behind → re-test bugs1 and2–4 on
+current Mesa/NVIDIA before filing**) and **duplicate search across
+llama.cpp, VK-GL-CTS, Mesa GitLab, NVIDIA forums and global GitHub found no
+duplicates** for any of the five (nearest relatives listed in
+`validation/upstream-repro/README.md`).
+
 | bug | directory | verified result |
 |---|---|---|
 | 1 (+5) ANV FA OOB / test nondeterminism | `01-anv-fa-oob/` | Intel1/4 FAIL vs NVIDIA4/4 (attribution mode) |
