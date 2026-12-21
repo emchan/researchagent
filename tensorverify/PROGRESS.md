@@ -3658,3 +3658,45 @@ shortest-path obligation — window-agreement discharge for the real
 
 **Protocol:** researchagent commit (this) → push main; the TensorLean
 reconstruction holds the same file set (local only, per convention).
+
+## Concrete FA-region instance (float facts discharged) + RADV/ACO trust statement (2026-12-20)
+
+Two remaining parts of the shortest-path record closed:
+
+- **Concrete instantiation of the window theorem** (`lean/PtxSem/Spirv/
+  ConcreteWindow.lean`, appended):
+  - `entryC : Config` — the entry state at pc 9005 (three declarations,
+    five pointer registers from the `variable` rule, four operand cells:
+    x = 1.0f32 `0x3F800000`, index n = 0 (w = 32), y = 2.0f32, v = 2.0f32);
+    every entry hypothesis about it closes by `rfl`/`decide`.
+  - `hsub0` / `hexp0` / `hmul0` — **the `floatBin`/`glslApp` facts are now
+    discharged by computation** (`native_decide` over the model's own float
+    semantics), with the values independently printed by the `decodeCheck`
+    exe: sv = 3212836864 (= `0xBF800000`, bits of −1.0), ev = 1052531378
+    (`exp(−1)` through the model's 64-term Taylor), mv = 1060919986.
+    Kernel `decide` remains infeasible for these (the recorded float-reduction
+    gap), so the three `native_decide` evaluation axioms are recorded —
+    same treatment as `hdecFA`.
+  - **`faRegion_concrete : (runTo mFA_ok 15 entryC).mem .function
+    (1508 + (0:Int).toNat) = some (.float (1060919986 % 2^32) 32)`** —
+    executing the real kernel's FA region from concrete inputs stores
+    `exp(1.0 − 2.0) · 2.0` through the model's semantics. Axioms (build
+    log): `[propext, Classical.choice, Quot.sound]` + the three recorded
+    `native_decide` evaluation axioms; `faRegion_hagree` still axiom-free,
+    `faRegion_exec`/`faRegion_exec_mFA_ok` still exactly the standard set.
+- **RADV/ACO trust statement written** — `spirv/SPIRV_PORT.md` §6 Q9
+  now carries **"Resolved 2026-12-20: explicit trusted assumption, scoped
+  and evidenced"**: what is proved ends at the model's `exec` semantics;
+  hardware claims add the driver-trust assumption; evidence = CTS
+  0/69638 Fail + Route A 6,188 OK + Route B 24/24 ACO and 24/24 LLVM on
+  the same five artifacts; scope = Mesa 25.2.8 + ACO on gfx1103 only,
+  re-discharge required after any driver/backend/GPU change (other
+  vendors referenced to the parallel record, commit `b103e56`); not
+  claimed = ACO translation validation (upgrade path named); the RADV
+  segfault-on-unknown-extension finding is cited as the concrete reason
+  the harness pre-flights `OpExtension`s at this boundary.
+- **Still open (unchanged):** the prefix discharge — deriving the
+  entry-state hypotheses (`hpc`…`hmv`, `hsep`) by running `mFA_ok` from
+  `initial` to 9005.
+
+**Protocol:** researchagent commit (this) → push main.
