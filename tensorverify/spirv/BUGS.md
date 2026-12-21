@@ -159,6 +159,49 @@ NVIDIA driver**
 
 ---
 
+## 6. Intermittent GPU hang (amdgpu ring timeout → hard reset) under ggml `CONV_3D` — RADV, backend-independent
+
+**Severity: high (GPU wedge + forced reset; in-flight work destroyed) ·
+Status: verified, intermittently reproducible (~50% of isolated runs) ·
+Attribution: RADV-common / amdgpu / GPU stack — *not* ACO-specific (the
+LLVM backend reproduces it), not a specific test case**
+
+- **Symptom.** The full `test-backend-ops -b Vulkan0` run wedged after
+  4,708 OK / 0 Fail (`ggml_vulkan: device lost on Vulkan0`, process aborts
+  with `vk::DeviceLostError`). Kernel log: `radv/amdgpu: The CS has been
+  cancelled because the context is lost. This context is guilty of a hard
+  recovery` / `ring comp_1.1.0 timeout … device wedged, but recovered
+  through reset`.
+- **Intermittent and position-independent.** `-o CONV_3D` (312 cases):
+  run1 hung at OK=299; a re-run passed312/312; a5× loop hung3/5 times at
+  **OK=2,155,292 — three different tests**; hangs hit **different compute
+  rings** (`comp_1.1.0` and `comp_1.2.0`). No test-specific trigger: the
+  same cases pass in isolation (`ID=65` giant-conv candidate passes alone).
+- **Not ACO-specific.** The identical loop under `RADV_DEBUG=llvm`
+  (RADV's LLVM backend) also hung1/3 runs (OK=222) with a fresh ring
+  timeout — so the defect sits in code common to both RADV backends, the
+  amdgpu scheduler/firmware, or the GPU itself; a timing-dependent race is
+  the signature.
+- **Not CPU-contention, not thermal.** Hangs reproduced while no other
+  workload ran (the concurrent Lean build had finished); GPU temperature
+  59 °C (no throttling).
+- **Scope.** Observed with the `CONV_3D` workload class on this device;
+  every FA-path check stayed green throughout (Route A6,188/6,188,
+  Route B24/24 +24/24, CTS `0/69,638`) — no FA correctness claim is
+  affected. ggml and RADV versions below; upstream issue-worthy against
+  Mesa/amdgpu with the run matrix attached.
+- **Environment.** ggml `1b7fc2e` (ggml1.3.0), Mesa/RADV
+  `25.2.8-0ubuntu0.24.04.2`, kernel `7.0.0-31-generic`, AMD Radeon 780M
+  (Phoenix3, RDNA3.5, UMA), `radv/amdgpu` messages from the kernel log.
+- **Reproducer / evidence** (`spirv/port-evidence/`):
+  ```bash
+  cd <ggml-build> && for i in 1 2 3 4 5; do
+    ./build/bin/test-backend-ops test -o 'CONV_3D' -b Vulkan0 > loop-$i.log 2>&1; done
+  # expected: ~3/5 exit134 (vk::DeviceLostError); dmesg shows ring timeout + reset
+  ```
+  `loop-1..5.log`, `llvm-loop-1..3.log`, `repro-conv3d*.log`,
+  `opsuite-vulkan.log`, `hang-dmesg.log`.
+
 ## Not bugs (ruled out during validation)
 
 - **Route B `dot2`/`cm2` "UNSUPPORTED" verdicts** — the extensions are

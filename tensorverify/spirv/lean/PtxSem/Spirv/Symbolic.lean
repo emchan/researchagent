@@ -258,7 +258,8 @@ def SymExpr.ofIBin (w : Nat) : IOp → SymExpr → SymExpr → SymExpr
   | .xor, a, b => .bxor w a b
   | .sdiv, a, b => .idiv w true a b
   | .udiv, a, b => .idiv w false a b
-  | .smod, a, b => .imod w true a b
+  | .smod, a, b => .imod w false a b
+  | .srem, a, b => .imod w true a b
   | .umod, a, b => .imod w false a b
   | .shl, a, b => .shl a (.emod b w)
   | .shr, a, b => .shr w a b
@@ -266,7 +267,7 @@ def SymExpr.ofIBin (w : Nat) : IOp → SymExpr → SymExpr → SymExpr
 /-- ibin ops with a symbolic expression/soundness mapping. -/
 def IOp.symSupported : IOp → Bool
   | .add | .sub | .mul | .and | .or | .xor
-  | .sdiv | .udiv | .smod | .umod
+  | .sdiv | .udiv | .smod | .srem | .umod
   | .shl | .shr => true
 
 theorem SymExpr.ofIBin_unsupported (w : Nat) (op : IOp) (a b : SymExpr)

@@ -1,0 +1,1792 @@
+FAIL abs_bf16.spv: unmapped opcode 151
+FAIL abs_f16.spv: unmapped opcode 151
+FAIL abs_f32.spv: unmapped opcode 151
+OK acc_f32.spv 606
+OK add1_f16_f16.spv 376
+OK add1_f16_f32.spv 376
+OK add1_f32_f32.spv 372
+OK add_bf16_bf16_bf16.spv 629
+OK add_bf16_f32_bf16.spv 619
+OK add_f16_f16_f16.spv 588
+OK add_f16_f16_f32.spv 588
+OK add_f16_f32_f16.spv 588
+OK add_f16_f32_f32.spv 587
+OK add_f32_f16_f16.spv 588
+OK add_f32_f16_f32.spv 587
+OK add_f32_f32_f16.spv 587
+OK add_f32_f32_f32.spv 584
+OK add_id_f32.spv 193
+OK add_rms_f16_f16_f16.spv 698
+OK add_rms_f16_f16_f32.spv 697
+OK add_rms_f16_f32_f16.spv 697
+OK add_rms_f16_f32_f32.spv 696
+OK add_rms_f32_f16_f16.spv 697
+OK add_rms_f32_f16_f32.spv 696
+OK add_rms_f32_f32_f16.spv 696
+OK add_rms_f32_f32_f32.spv 693
+OK arange_f32.spv 54
+OK argmax_f32.spv 236
+OK argsort_f32.spv 664
+OK argsort_large_f32.spv 1041
+FAIL ceil_bf16.spv: unmapped opcode 151
+FAIL ceil_f16.spv: unmapped opcode 151
+FAIL ceil_f32.spv: unmapped opcode 151
+FAIL clamp_bf16.spv: unmapped opcode 151
+FAIL clamp_f16.spv: unmapped opcode 151
+FAIL clamp_f32.spv: unmapped opcode 151
+OK col2im_1d_bf16.spv 242
+OK col2im_1d_f16.spv 210
+OK col2im_1d_f32.spv 207
+OK concat_i16.spv 363
+OK concat_i32.spv 361
+OK concat_i64.spv 363
+OK concat_i8.spv 363
+OK concat_transpose_i16.spv 288
+OK concat_transpose_i32.spv 286
+OK concat_transpose_i8.spv 288
+OK contig_cpy_16.spv 158
+OK contig_cpy_32.spv 157
+OK contig_cpy_8.spv 158
+OK contig_cpy_bf16_f16.spv 184
+OK contig_cpy_bf16_f32.spv 181
+OK contig_cpy_f16_f32.spv 161
+OK contig_cpy_f32_bf16.spv 209
+OK contig_cpy_f32_f16.spv 161
+OK contig_cpy_f32_i32.spv 160
+OK contig_cpy_f8_e4m3_f16_native.spv 186
+OK contig_cpy_f8_e4m3_f16.spv 283
+OK contig_cpy_i32_f32.spv 160
+OK conv2d_dw_cwhn_bf16_f32.spv 293
+OK conv2d_dw_cwhn_f16_f32.spv 282
+OK conv2d_dw_cwhn_f32.spv 279
+OK conv2d_dw_whcn_bf16_f32.spv 290
+OK conv2d_dw_whcn_f16_f32.spv 279
+OK conv2d_dw_whcn_f32.spv 276
+FAIL conv2d_f16_f32_cm1.spv: unmapped opcode 151
+FAIL conv2d_f16_f32_cm2.spv: unmapped opcode 151
+FAIL conv2d_f16_f32.spv: unmapped opcode 151
+FAIL conv2d_f16_f32_unroll.spv: unmapped opcode 151
+FAIL conv2d_f32_cm1.spv: unmapped opcode 151
+FAIL conv2d_f32_cm2.spv: unmapped opcode 151
+FAIL conv2d_f32.spv: unmapped opcode 151
+FAIL conv2d_f32_unroll.spv: unmapped opcode 151
+FAIL conv2d_halo_f16_f32_cm1.spv: unmapped opcode 77
+FAIL conv2d_halo_n8_f16_f32_cm1.spv: unmapped opcode 77
+FAIL conv3d_f16_f32_cm1.spv: unmapped opcode 151
+FAIL conv3d_f16_f32_cm2.spv: unmapped opcode 151
+FAIL conv3d_f16_f32.spv: unmapped opcode 151
+FAIL conv3d_f16_f32_unroll.spv: unmapped opcode 151
+FAIL conv3d_f32_cm1.spv: unmapped opcode 151
+FAIL conv3d_f32_cm2.spv: unmapped opcode 151
+FAIL conv3d_f32.spv: unmapped opcode 151
+FAIL conv3d_f32_unroll.spv: unmapped opcode 151
+FAIL conv3d_halo_f16_f32_cm1.spv: unmapped opcode 4457
+FAIL conv3d_halo_n8_f16_f32_cm1.spv: unmapped opcode 4457
+OK conv_transpose_1d_f32.spv 490
+FAIL conv_transpose_2d_f16_f32_cm1.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f16_f32_cm2.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f16_f32.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f16_f32_unroll.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f32_cm1.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f32_cm2.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f32.spv: unmapped opcode 151
+FAIL conv_transpose_2d_f32_unroll.spv: unmapped opcode 151
+FAIL cos_bf16.spv: unmapped opcode 151
+FAIL cos_f16.spv: unmapped opcode 151
+FAIL cos_f32.spv: unmapped opcode 151
+FAIL count_equal_i32.spv: unmapped opcode 234
+FAIL count_experts.spv: OpExtInst: unsupported instruction 73
+FAIL count_experts_subgroup.spv: OpExtInst: unsupported instruction 73
+FAIL cpy_16.spv: unmapped opcode 151
+FAIL cpy_32.spv: unmapped opcode 151
+FAIL cpy_8.spv: unmapped opcode 151
+FAIL cpy_bf16_f16.spv: unmapped opcode 151
+FAIL cpy_bf16_f32.spv: unmapped opcode 151
+FAIL cpy_f16_f32.spv: unmapped opcode 151
+FAIL cpy_f32_bf16.spv: unmapped opcode 151
+FAIL cpy_f32_f16.spv: unmapped opcode 151
+FAIL cpy_f32_i32.spv: unmapped opcode 151
+FAIL cpy_f32_iq4_nl.spv: unmapped opcode 151
+FAIL cpy_f32_q1_0.spv: unmapped opcode 151
+FAIL cpy_f32_q2_0.spv: unmapped opcode 151
+FAIL cpy_f32_q4_0.spv: unmapped opcode 151
+FAIL cpy_f32_q4_1.spv: unmapped opcode 151
+FAIL cpy_f32_q5_0.spv: unmapped opcode 151
+FAIL cpy_f32_q5_1.spv: unmapped opcode 151
+FAIL cpy_f32_q8_0.spv: unmapped opcode 151
+FAIL cpy_f8_e4m3_f16_native.spv: unmapped opcode 151
+FAIL cpy_f8_e4m3_f16.spv: unmapped opcode 151
+FAIL cpy_i32_f32.spv: unmapped opcode 151
+FAIL cpy_iq4_nl_f32.spv: unmapped opcode 151
+FAIL cpy_q1_0_f32.spv: unmapped opcode 151
+FAIL cpy_q2_0_f32.spv: unmapped opcode 151
+FAIL cpy_q4_0_f32.spv: unmapped opcode 151
+FAIL cpy_q4_1_f32.spv: unmapped opcode 151
+FAIL cpy_q5_0_f32.spv: unmapped opcode 151
+FAIL cpy_q5_1_f32.spv: unmapped opcode 151
+FAIL cpy_q8_0_f32.spv: unmapped opcode 151
+OK cpy_transpose_02_16.spv 432
+OK cpy_transpose_02_32.spv 429
+OK cpy_transpose_16.spv 440
+OK cpy_transpose_32.spv 437
+OK cpy_transpose_f32_f16.spv 440
+OK cross_entropy_loss_back_f32.spv 323
+FAIL cross_entropy_loss_f32.spv: OpExtInst: unsupported instruction 28
+FAIL cumsum_f32.spv: unmapped opcode 151
+FAIL cumsum_multipass1_f32.spv: unmapped opcode 151
+FAIL cumsum_multipass2_f32.spv: unmapped opcode 151
+OK dequant_f32.spv 73
+OK dequant_f8_e4m3_native.spv 61
+OK dequant_f8_e4m3.spv 115
+FAIL dequant_iq1_m.spv: OpExtInst: unsupported instruction 62
+FAIL dequant_iq1_s.spv: unmapped opcode 203
+OK dequant_iq2_s.spv 477
+FAIL dequant_iq2_xs.spv: unmapped opcode 205
+FAIL dequant_iq2_xxs.spv: unmapped opcode 203
+OK dequant_iq3_s.spv 344
+FAIL dequant_iq3_xxs.spv: unmapped opcode 203
+OK dequant_iq4_nl.spv 231
+FAIL dequant_iq4_nl_transpose.spv: OpExtInst: unsupported instruction 58
+OK dequant_iq4_xs.spv 263
+OK dequant_mxfp4.spv 263
+OK dequant_nvfp4.spv 334
+OK dequant_q1_0.spv 150
+OK dequant_q2_0.spv 153
+OK dequant_q2_k.spv 298
+OK dequant_q3_k.spv 393
+OK dequant_q4_0.spv 166
+FAIL dequant_q4_0_transpose.spv: OpExtInst: unsupported instruction 58
+OK dequant_q4_1.spv 179
+FAIL dequant_q4_1_transpose.spv: OpExtInst: unsupported instruction 58
+OK dequant_q4_k.spv 526
+OK dequant_q5_0.spv 201
+FAIL dequant_q5_0_transpose.spv: OpExtInst: unsupported instruction 58
+OK dequant_q5_1.spv 198
+FAIL dequant_q5_1_transpose.spv: OpExtInst: unsupported instruction 58
+OK dequant_q5_k.spv 638
+OK dequant_q6_k.spv 311
+OK dequant_q8_0.spv 159
+FAIL dequant_q8_0_transpose.spv: OpExtInst: unsupported instruction 58
+OK dequant_tq1_0.spv 268
+OK dequant_tq2_0.spv 177
+FAIL diag_16.spv: unmapped opcode 151
+FAIL diag_32.spv: unmapped opcode 151
+OK div_bf16_bf16_bf16.spv 612
+OK div_bf16_f32_bf16.spv 602
+OK div_f16_f16_f16.spv 570
+OK div_f16_f16_f32.spv 570
+OK div_f16_f32_f16.spv 570
+OK div_f16_f32_f32.spv 569
+OK div_f32_f16_f16.spv 570
+OK div_f32_f16_f32.spv 569
+OK div_f32_f32_f16.spv 569
+OK div_f32_f32_f32.spv 566
+OK div_f32.spv 566
+OK dsv4_hc_comb_f32.spv 273
+OK dsv4_hc_post_f32.spv 337
+OK dsv4_hc_pre_f32.spv 213
+FAIL elu_bf16.spv: unmapped opcode 151
+FAIL elu_f16.spv: unmapped opcode 151
+FAIL elu_f32.spv: unmapped opcode 151
+FAIL exp_bf16.spv: unmapped opcode 151
+FAIL exp_f16.spv: unmapped opcode 151
+FAIL exp_f32.spv: unmapped opcode 151
+FAIL expm1_bf16.spv: unmapped opcode 151
+FAIL expm1_f16.spv: unmapped opcode 151
+FAIL expm1_f32.spv: unmapped opcode 151
+FAIL fa_decode_ph1_cm1_rows.spv: unmapped opcode 4457
+FAIL fa_decode_ph1_cm1.spv: unmapped opcode 4457
+FAIL fa_decode_ph1_q4_0_cm1.spv: unmapped opcode 4457
+FAIL fa_decode_ph1_q8_0_cm1.spv: unmapped opcode 4457
+FAIL fa_decode_ph2_cm1_rows.spv: OpExtInst: unsupported instruction 42
+FAIL fa_decode_ph2_cm1.spv: unmapped opcode 4457
+FAIL fa_decode_ph2_q4_0_cm1.spv: unmapped opcode 4457
+FAIL fa_decode_ph2_q8_0_cm1.spv: unmapped opcode 4457
+OK fa_kv_rows_copy.spv 134
+FAIL fa_mask_opt.spv: OpExtInst: unsupported instruction 37
+FAIL fa_prefill_cm1.spv: unmapped opcode 4457
+FAIL fa_sparse_compact.spv: unmapped opcode 157
+FAIL fa_sparse_compact_subgroup.spv: unmapped opcode 157
+OK fa_split_k_reduce.spv 744
+OK fill_bf16.spv 80
+OK fill_f16.spv 57
+OK fill_f32.spv 55
+FAIL flash_attn_f32_f16_bf16_cm1.spv: unmapped opcode 4457
+FAIL flash_attn_f32_f16_bf16_cm2_bias.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_bf16_cm2_rows.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_bf16_cm2.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_bf16_flip_cm1.spv: unmapped opcode 4457
+FAIL flash_attn_f32_f16_cm1.spv: unmapped opcode 4457
+FAIL flash_attn_f32_f16_cm2_bias.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_cm2_rows.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_cm2.spv: OpExtInst: unsupported instruction 41
+OK flash_attn_f32_f16_dot2_f16acc.spv 13647
+OK flash_attn_f32_f16_dot2.spv 13632
+FAIL flash_attn_f32_f16_f16acc_cm1.spv: unmapped opcode 4457
+FAIL flash_attn_f32_f16_f16acc_cm2_bias.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_f16acc_cm2_rows.spv: OpExtInst: unsupported instruction 41
+FAIL flash_attn_f32_f16_f16acc_cm2.spv: OpExtInst: unsupported instruction 41
+OK flash_attn_f32_f16_f16acc_fp32_int8.spv 10238
+OK flash_attn_f32_f16_f16acc_fp32.spv 13666
+OK flash_attn_f32_f16_f16acc_int8.spv 10254
+OK flash_attn_f32_f16_f16acc.spv 13647
+FAIL flash_attn_f32_f16_flip_cm1.spv: unmapped opcode 4457
+FAIL flash_attn_f32_f16_flip_f16acc_cm1.spv: unmapped opcode 4457
+OK flash_attn_f32_f16_fp32_int8.spv 10238
+OK flash_attn_f32_f16_fp32.spv 13666
+OK flash_attn_f32_f16_int8.spv 10249
+OK flash_attn_f32_f16.spv 13652
+FAIL floor_bf16.spv: unmapped opcode 151
+FAIL floor_f16.spv: unmapped opcode 151
+FAIL floor_f32.spv: unmapped opcode 151
+OK fwht_f16.spv 346
+OK fwht_f32.spv 343
+OK fwht_shmem_f16.spv 396
+OK fwht_shmem_f32.spv 393
+FAIL gated_delta_net_f32_cm1_bf16acc_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_bf16acc.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_bf16acc_v128_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_bf16acc_v128.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_bf16acc_v32_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_bf16acc_v32.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_v128_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_v128.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_v32_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm1_v32.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm2_rep.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_cm2.spv: unmapped opcode 4457
+FAIL gated_delta_net_f32_nocluster.spv: OpExtInst: unsupported instruction 45
+FAIL gated_delta_net_f32_shmem.spv: OpExtInst: unsupported instruction 45
+FAIL gated_delta_net_f32.spv: OpExtInst: unsupported instruction 45
+FAIL gated_linear_attn_f32.spv: unmapped opcode 148
+FAIL geglu_bf16.spv: unmapped opcode 151
+FAIL geglu_erf_bf16.spv: unmapped opcode 151
+FAIL geglu_erf_f16.spv: unmapped opcode 151
+FAIL geglu_erf_f32.spv: unmapped opcode 151
+FAIL geglu_f16.spv: unmapped opcode 151
+FAIL geglu_f32.spv: unmapped opcode 151
+FAIL geglu_quick_bf16.spv: unmapped opcode 151
+FAIL geglu_quick_f16.spv: unmapped opcode 151
+FAIL geglu_quick_f32.spv: unmapped opcode 151
+FAIL gelu_bf16.spv: unmapped opcode 151
+FAIL gelu_erf_bf16.spv: unmapped opcode 151
+FAIL gelu_erf_f16.spv: unmapped opcode 151
+FAIL gelu_erf_f32.spv: unmapped opcode 151
+FAIL gelu_f16.spv: unmapped opcode 151
+FAIL gelu_f32.spv: unmapped opcode 151
+OK gelu_mul_bf16.spv 1015
+OK gelu_mul_f16.spv 934
+OK gelu_mul_f32.spv 927
+FAIL gelu_quick_bf16.spv: unmapped opcode 151
+FAIL gelu_quick_f16.spv: unmapped opcode 151
+FAIL gelu_quick_f32.spv: unmapped opcode 151
+OK get_rows_back_f32.spv 169
+OK get_rows_bf16_f32.spv 230
+OK get_rows_bf16.spv 232
+OK get_rows_f16_f32.spv 220
+OK get_rows_f16.spv 220
+OK get_rows_f32_f32.spv 217
+OK get_rows_f32.spv 220
+OK get_rows_f8_e4m3_f32.spv 285
+OK get_rows_f8_e4m3.spv 287
+OK get_rows_i32.spv 216
+FAIL get_rows_iq1_m_f32.spv: unmapped opcode 203
+FAIL get_rows_iq1_m.spv: unmapped opcode 203
+FAIL get_rows_iq1_s_f32.spv: unmapped opcode 203
+FAIL get_rows_iq1_s.spv: unmapped opcode 203
+OK get_rows_iq2_s_f32.spv 527
+OK get_rows_iq2_s.spv 528
+FAIL get_rows_iq2_xs_f32.spv: unmapped opcode 205
+FAIL get_rows_iq2_xs.spv: unmapped opcode 205
+FAIL get_rows_iq2_xxs_f32.spv: unmapped opcode 203
+FAIL get_rows_iq2_xxs.spv: unmapped opcode 203
+OK get_rows_iq3_s_f32.spv 510
+OK get_rows_iq3_s.spv 511
+FAIL get_rows_iq3_xxs_f32.spv: unmapped opcode 203
+FAIL get_rows_iq3_xxs.spv: unmapped opcode 203
+OK get_rows_iq4_nl_f32.spv 393
+OK get_rows_iq4_nl.spv 394
+OK get_rows_iq4_xs_f32.spv 497
+OK get_rows_iq4_xs.spv 498
+OK get_rows_mxfp4_f32.spv 416
+OK get_rows_mxfp4.spv 419
+OK get_rows_nvfp4_f32.spv 546
+OK get_rows_nvfp4.spv 549
+OK get_rows_q1_0_f32.spv 332
+OK get_rows_q1_0.spv 333
+OK get_rows_q2_0_f32.spv 336
+OK get_rows_q2_0.spv 337
+OK get_rows_q2_k_f32.spv 409
+OK get_rows_q2_k.spv 411
+OK get_rows_q3_k_f32.spv 466
+OK get_rows_q3_k.spv 467
+OK get_rows_q4_0_f32.spv 330
+OK get_rows_q4_0.spv 331
+OK get_rows_q4_1_f32.spv 334
+OK get_rows_q4_1.spv 336
+OK get_rows_q4_k_f32.spv 576
+OK get_rows_q4_k.spv 578
+OK get_rows_q5_0_f32.spv 370
+OK get_rows_q5_0.spv 371
+OK get_rows_q5_1_f32.spv 374
+OK get_rows_q5_1.spv 376
+OK get_rows_q5_k_f32.spv 633
+OK get_rows_q5_k.spv 635
+OK get_rows_q6_k_f32.spv 440
+OK get_rows_q6_k.spv 441
+OK get_rows_q8_0_f32.spv 331
+OK get_rows_q8_0.spv 332
+OK get_rows_tq1_0_f32.spv 644
+OK get_rows_tq1_0.spv 645
+OK get_rows_tq2_0_f32.spv 358
+OK get_rows_tq2_0.spv 359
+FAIL group_norm_f32.spv: OpExtInst: unsupported instruction 32
+FAIL hardsigmoid_bf16.spv: unmapped opcode 151
+FAIL hardsigmoid_f16.spv: unmapped opcode 151
+FAIL hardsigmoid_f32.spv: unmapped opcode 151
+FAIL hardswish_bf16.spv: unmapped opcode 151
+FAIL hardswish_f16.spv: unmapped opcode 151
+FAIL hardswish_f32.spv: unmapped opcode 151
+FAIL im2col_3d_f32_bda.spv: unmapped opcode 120
+FAIL im2col_3d_f32_f16_bda.spv: unmapped opcode 120
+OK im2col_3d_f32_f16.spv 397
+OK im2col_3d_f32.spv 393
+FAIL im2col_f32_bda.spv: unmapped opcode 120
+FAIL im2col_f32_f16_bda.spv: unmapped opcode 120
+OK im2col_f32_f16.spv 412
+OK im2col_f32.spv 409
+FAIL l2_norm_f32.spv: unmapped opcode 151
+FAIL leaky_relu_bf16.spv: unmapped opcode 151
+FAIL leaky_relu_f16.spv: unmapped opcode 151
+FAIL leaky_relu_f32.spv: unmapped opcode 151
+FAIL lightning_indexer_f32_fp32.spv: unmapped opcode 148
+FAIL lightning_indexer_f32.spv: unmapped opcode 148
+FAIL log_bf16.spv: unmapped opcode 151
+FAIL log_f16.spv: unmapped opcode 151
+FAIL log_f32.spv: unmapped opcode 151
+FAIL matmul_bf16_cm1.spv: unmapped opcode 151
+FAIL matmul_bf16_cm2.spv: unmapped opcode 151
+FAIL matmul_bf16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_bf16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_bf16_f16acc.spv: unmapped opcode 151
+FAIL matmul_bf16_fp32.spv: unmapped opcode 151
+FAIL matmul_bf16.spv: unmapped opcode 151
+FAIL matmul_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_f16_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_f16_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_f16_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_f16_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_f16_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_f16_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_f16_f32.spv: unmapped opcode 151
+FAIL matmul_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_f16.spv: unmapped opcode 151
+FAIL matmul_f32_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_f32_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_f32_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_f32_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_f32_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_f32_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_f32_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_f32_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_f32_f16.spv: unmapped opcode 151
+FAIL matmul_f32_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_f32_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_f32_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_f32_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_f32_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_f32_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_f32_f32.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f16.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f32.spv: unmapped opcode 151
+FAIL matmul_f8_e4m3_f8_e4m3_cm1.spv: OpExtInst: unsupported instruction 44
+FAIL matmul_f8_e4m3_f8_e4m3_cm2.spv: unmapped opcode 151
+OK matmul_id_bf16_f16acc.spv 1675
+OK matmul_id_bf16_fp32.spv 1659
+OK matmul_id_bf16.spv 1659
+OK matmul_id_f16_dot2_f16acc.spv 1751
+OK matmul_id_f16_dot2.spv 1712
+OK matmul_id_f16_f16acc.spv 1717
+OK matmul_id_f16_f32_dot2_f16acc.spv 1759
+OK matmul_id_f16_f32_dot2.spv 1720
+OK matmul_id_f16_f32_f16acc.spv 1725
+OK matmul_id_f16_f32_fp32.spv 1579
+OK matmul_id_f16_f32.spv 1740
+OK matmul_id_f16_fp32.spv 1582
+OK matmul_id_f16.spv 1732
+OK matmul_id_f32_f16_dot2_f16acc.spv 1759
+OK matmul_id_f32_f16_dot2.spv 1720
+OK matmul_id_f32_f16_f16acc.spv 1725
+OK matmul_id_f32_f16_fp32.spv 1579
+OK matmul_id_f32_f16.spv 1740
+OK matmul_id_f32_f32_dot2_f16acc.spv 1762
+OK matmul_id_f32_f32_dot2.spv 1723
+OK matmul_id_f32_f32_f16acc.spv 1728
+OK matmul_id_f32_f32_fp32.spv 1571
+OK matmul_id_f32_f32.spv 1743
+OK matmul_id_f8_e4m3_f16_dot2_f16acc.spv 1796
+OK matmul_id_f8_e4m3_f16_dot2.spv 1756
+OK matmul_id_f8_e4m3_f16_f16acc.spv 1770
+OK matmul_id_f8_e4m3_f16_fp32.spv 1739
+OK matmul_id_f8_e4m3_f16.spv 1779
+OK matmul_id_f8_e4m3_f32_dot2_f16acc.spv 1801
+OK matmul_id_f8_e4m3_f32_dot2.spv 1761
+OK matmul_id_f8_e4m3_f32_f16acc.spv 1775
+OK matmul_id_f8_e4m3_f32_fp32.spv 1732
+OK matmul_id_f8_e4m3_f32.spv 1784
+FAIL matmul_id_f8_e4m3_f8_e4m3_cm1.spv: unmapped opcode 4457
+OK matmul_id_f8_e4m3_f8_e4m3_cm2.spv 890
+FAIL matmul_id_iq1_m_f16_dot2_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f16_dot2.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f16_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f16_fp32.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f16.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f32_dot2_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f32_dot2.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f32_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f32_fp32.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_m_f32.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_iq1_s_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f16.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq1_s_f32.spv: unmapped opcode 203
+OK matmul_id_iq2_s_f16_dot2_f16acc.spv 1780
+OK matmul_id_iq2_s_f16_dot2.spv 1740
+OK matmul_id_iq2_s_f16_f16acc.spv 1754
+OK matmul_id_iq2_s_f16_fp32.spv 1718
+OK matmul_id_iq2_s_f16.spv 1762
+OK matmul_id_iq2_s_f32_dot2_f16acc.spv 1786
+OK matmul_id_iq2_s_f32_dot2.spv 1746
+OK matmul_id_iq2_s_f32_f16acc.spv 1760
+OK matmul_id_iq2_s_f32_fp32.spv 1713
+OK matmul_id_iq2_s_f32.spv 1768
+FAIL matmul_id_iq2_xs_f16_dot2_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f16_dot2.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f16_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f16_fp32.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f16.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f32_dot2_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f32_dot2.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f32_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f32_fp32.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xs_f32.spv: unmapped opcode 205
+FAIL matmul_id_iq2_xxs_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f16.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq2_xxs_f32.spv: unmapped opcode 203
+OK matmul_id_iq3_s_f16_dot2_f16acc.spv 1697
+OK matmul_id_iq3_s_f16_dot2.spv 1655
+OK matmul_id_iq3_s_f16_f16acc.spv 1671
+OK matmul_id_iq3_s_f16_fp32.spv 1639
+OK matmul_id_iq3_s_f16.spv 1678
+OK matmul_id_iq3_s_f32_dot2_f16acc.spv 1703
+OK matmul_id_iq3_s_f32_dot2.spv 1661
+OK matmul_id_iq3_s_f32_f16acc.spv 1677
+OK matmul_id_iq3_s_f32_fp32.spv 1634
+OK matmul_id_iq3_s_f32.spv 1684
+FAIL matmul_id_iq3_s_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_iq3_s_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_iq3_xxs_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f16.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq3_xxs_f32.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f16.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_f32.spv: unmapped opcode 203
+FAIL matmul_id_iq4_nl_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_iq4_nl_q8_1.spv: unmapped opcode 4452
+OK matmul_id_iq4_xs_f16_dot2_f16acc.spv 1662
+OK matmul_id_iq4_xs_f16_dot2.spv 1620
+OK matmul_id_iq4_xs_f16_f16acc.spv 1636
+OK matmul_id_iq4_xs_f16_fp32.spv 1596
+OK matmul_id_iq4_xs_f16.spv 1643
+OK matmul_id_iq4_xs_f32_dot2_f16acc.spv 1668
+OK matmul_id_iq4_xs_f32_dot2.spv 1626
+OK matmul_id_iq4_xs_f32_f16acc.spv 1642
+OK matmul_id_iq4_xs_f32_fp32.spv 1591
+OK matmul_id_iq4_xs_f32.spv 1649
+FAIL matmul_id_iq4_xs_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_iq4_xs_q8_1.spv: unmapped opcode 4452
+OK matmul_id_mxfp4_f16_dot2_f16acc.spv 1478
+OK matmul_id_mxfp4_f16_dot2.spv 1437
+OK matmul_id_mxfp4_f16_f16acc.spv 1452
+OK matmul_id_mxfp4_f16_fp32.spv 1422
+OK matmul_id_mxfp4_f16.spv 1460
+OK matmul_id_mxfp4_f32_dot2_f16acc.spv 1484
+OK matmul_id_mxfp4_f32_dot2.spv 1443
+OK matmul_id_mxfp4_f32_f16acc.spv 1458
+OK matmul_id_mxfp4_f32_fp32.spv 1415
+OK matmul_id_mxfp4_f32.spv 1466
+FAIL matmul_id_mxfp4_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_mxfp4_q8_1.spv: unmapped opcode 4452
+OK matmul_id_nvfp4_f16_dot2_f16acc.spv 1564
+OK matmul_id_nvfp4_f16_dot2.spv 1522
+OK matmul_id_nvfp4_f16_f16acc.spv 1538
+OK matmul_id_nvfp4_f16_fp32.spv 1508
+OK matmul_id_nvfp4_f16.spv 1545
+OK matmul_id_nvfp4_f32_dot2_f16acc.spv 1570
+OK matmul_id_nvfp4_f32_dot2.spv 1528
+OK matmul_id_nvfp4_f32_f16acc.spv 1544
+OK matmul_id_nvfp4_f32_fp32.spv 1501
+OK matmul_id_nvfp4_f32.spv 1551
+FAIL matmul_id_q2_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q2_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q2_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q2_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q3_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q3_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q4_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q4_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q4_1_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q4_1_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q4_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q4_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q5_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q5_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q5_1_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q5_1_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q5_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q5_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q6_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q6_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_q8_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_q8_0_q8_1.spv: unmapped opcode 4452
+OK matmul_id_quant_f16_dot2_f16acc.spv 6626
+OK matmul_id_quant_f16_dot2.spv 6584
+OK matmul_id_quant_f16_f16acc.spv 6600
+OK matmul_id_quant_f16_fp32.spv 6532
+OK matmul_id_quant_f16.spv 6606
+OK matmul_id_quant_f32_dot2_f16acc.spv 6632
+OK matmul_id_quant_f32_dot2.spv 6590
+OK matmul_id_quant_f32_f16acc.spv 6606
+OK matmul_id_quant_f32_fp32.spv 6527
+OK matmul_id_quant_f32.spv 6612
+FAIL matmul_id_subgroup_bf16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_bf16_cm2.spv 876
+FAIL matmul_id_subgroup_bf16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_bf16_f16acc_cm2.spv 970
+OK matmul_id_subgroup_bf16_f16acc.spv 1675
+OK matmul_id_subgroup_bf16_fp32.spv 1659
+OK matmul_id_subgroup_bf16.spv 1659
+FAIL matmul_id_subgroup_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f16_cm2.spv 875
+OK matmul_id_subgroup_f16_dot2_f16acc.spv 1751
+OK matmul_id_subgroup_f16_dot2.spv 1712
+FAIL matmul_id_subgroup_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f16_f16acc_cm2.spv 967
+OK matmul_id_subgroup_f16_f16acc.spv 1717
+FAIL matmul_id_subgroup_f16_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f16_f32_dot2_f16acc.spv 1759
+OK matmul_id_subgroup_f16_f32_dot2.spv 1720
+FAIL matmul_id_subgroup_f16_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f16_f32_f16acc.spv 1725
+OK matmul_id_subgroup_f16_f32_fp32.spv 1579
+OK matmul_id_subgroup_f16_f32.spv 1740
+OK matmul_id_subgroup_f16_fp32.spv 1582
+OK matmul_id_subgroup_f16.spv 1732
+FAIL matmul_id_subgroup_f32_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f32_f16_cm2.spv 875
+OK matmul_id_subgroup_f32_f16_dot2_f16acc.spv 1759
+OK matmul_id_subgroup_f32_f16_dot2.spv 1720
+FAIL matmul_id_subgroup_f32_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f32_f16_f16acc_cm2.spv 967
+OK matmul_id_subgroup_f32_f16_f16acc.spv 1725
+OK matmul_id_subgroup_f32_f16_fp32.spv 1579
+OK matmul_id_subgroup_f32_f16.spv 1740
+FAIL matmul_id_subgroup_f32_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f32_f32_dot2_f16acc.spv 1762
+OK matmul_id_subgroup_f32_f32_dot2.spv 1723
+FAIL matmul_id_subgroup_f32_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f32_f32_f16acc.spv 1728
+OK matmul_id_subgroup_f32_f32_fp32.spv 1571
+OK matmul_id_subgroup_f32_f32.spv 1743
+FAIL matmul_id_subgroup_f8_e4m3_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f8_e4m3_f16_cm2.spv 889
+OK matmul_id_subgroup_f8_e4m3_f16_dot2_f16acc.spv 1796
+OK matmul_id_subgroup_f8_e4m3_f16_dot2.spv 1756
+FAIL matmul_id_subgroup_f8_e4m3_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f8_e4m3_f16_f16acc_cm2.spv 981
+OK matmul_id_subgroup_f8_e4m3_f16_f16acc.spv 1770
+OK matmul_id_subgroup_f8_e4m3_f16_fp32.spv 1739
+OK matmul_id_subgroup_f8_e4m3_f16.spv 1779
+FAIL matmul_id_subgroup_f8_e4m3_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f8_e4m3_f32_dot2_f16acc.spv 1801
+OK matmul_id_subgroup_f8_e4m3_f32_dot2.spv 1761
+FAIL matmul_id_subgroup_f8_e4m3_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_f8_e4m3_f32_f16acc.spv 1775
+OK matmul_id_subgroup_f8_e4m3_f32_fp32.spv 1732
+OK matmul_id_subgroup_f8_e4m3_f32.spv 1784
+FAIL matmul_id_subgroup_iq1_m_f16_cm1.spv: OpExtInst: unsupported instruction 62
+OK matmul_id_subgroup_iq1_m_f16_cm2.spv 996
+FAIL matmul_id_subgroup_iq1_m_f16_dot2_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f16_dot2.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f16_f16acc_cm1.spv: OpExtInst: unsupported instruction 62
+OK matmul_id_subgroup_iq1_m_f16_f16acc_cm2.spv 1088
+FAIL matmul_id_subgroup_iq1_m_f16_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f16_fp32.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f16.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32_cm1.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32_dot2_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32_dot2.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32_f16acc_cm1.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32_f16acc.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32_fp32.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_m_f32.spv: OpExtInst: unsupported instruction 62
+FAIL matmul_id_subgroup_iq1_s_f16_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq1_s_f16_cm2.spv 981
+FAIL matmul_id_subgroup_iq1_s_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f16_f16acc_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq1_s_f16_f16acc_cm2.spv 1073
+FAIL matmul_id_subgroup_iq1_s_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f16.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32_f16acc_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq1_s_f32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_s_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq2_s_f16_cm2.spv 987
+OK matmul_id_subgroup_iq2_s_f16_dot2_f16acc.spv 1780
+OK matmul_id_subgroup_iq2_s_f16_dot2.spv 1740
+FAIL matmul_id_subgroup_iq2_s_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq2_s_f16_f16acc_cm2.spv 1079
+OK matmul_id_subgroup_iq2_s_f16_f16acc.spv 1754
+OK matmul_id_subgroup_iq2_s_f16_fp32.spv 1718
+OK matmul_id_subgroup_iq2_s_f16.spv 1762
+FAIL matmul_id_subgroup_iq2_s_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq2_s_f32_dot2_f16acc.spv 1786
+OK matmul_id_subgroup_iq2_s_f32_dot2.spv 1746
+FAIL matmul_id_subgroup_iq2_s_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq2_s_f32_f16acc.spv 1760
+OK matmul_id_subgroup_iq2_s_f32_fp32.spv 1713
+OK matmul_id_subgroup_iq2_s_f32.spv 1768
+FAIL matmul_id_subgroup_iq2_xs_f16_cm1.spv: unmapped opcode 205
+OK matmul_id_subgroup_iq2_xs_f16_cm2.spv 986
+FAIL matmul_id_subgroup_iq2_xs_f16_dot2_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f16_dot2.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f16_f16acc_cm1.spv: unmapped opcode 205
+OK matmul_id_subgroup_iq2_xs_f16_f16acc_cm2.spv 1078
+FAIL matmul_id_subgroup_iq2_xs_f16_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f16_fp32.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f16.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32_cm1.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32_dot2_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32_dot2.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32_f16acc_cm1.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32_f16acc.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32_fp32.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xs_f32.spv: unmapped opcode 205
+FAIL matmul_id_subgroup_iq2_xxs_f16_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq2_xxs_f16_cm2.spv 985
+FAIL matmul_id_subgroup_iq2_xxs_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f16_f16acc_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq2_xxs_f16_f16acc_cm2.spv 1077
+FAIL matmul_id_subgroup_iq2_xxs_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f16.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32_f16acc_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq2_xxs_f32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_s_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq3_s_f16_cm2.spv 985
+OK matmul_id_subgroup_iq3_s_f16_dot2_f16acc.spv 1697
+OK matmul_id_subgroup_iq3_s_f16_dot2.spv 1655
+FAIL matmul_id_subgroup_iq3_s_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq3_s_f16_f16acc_cm2.spv 1077
+OK matmul_id_subgroup_iq3_s_f16_f16acc.spv 1671
+OK matmul_id_subgroup_iq3_s_f16_fp32.spv 1639
+OK matmul_id_subgroup_iq3_s_f16.spv 1678
+FAIL matmul_id_subgroup_iq3_s_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq3_s_f32_dot2_f16acc.spv 1703
+OK matmul_id_subgroup_iq3_s_f32_dot2.spv 1661
+FAIL matmul_id_subgroup_iq3_s_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq3_s_f32_f16acc.spv 1677
+OK matmul_id_subgroup_iq3_s_f32_fp32.spv 1634
+OK matmul_id_subgroup_iq3_s_f32.spv 1684
+FAIL matmul_id_subgroup_iq3_s_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_iq3_s_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_iq3_xxs_f16_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq3_xxs_f16_cm2.spv 983
+FAIL matmul_id_subgroup_iq3_xxs_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f16_f16acc_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq3_xxs_f16_f16acc_cm2.spv 1075
+FAIL matmul_id_subgroup_iq3_xxs_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f16.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32_f16acc_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq3_xxs_f32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f16_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq4_nl_f16_cm2.spv 964
+FAIL matmul_id_subgroup_iq4_nl_f16_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f16_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f16_f16acc_cm1.spv: unmapped opcode 203
+OK matmul_id_subgroup_iq4_nl_f16_f16acc_cm2.spv 1056
+FAIL matmul_id_subgroup_iq4_nl_f16_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f16_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f16.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32_dot2_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32_dot2.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32_f16acc_cm1.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32_f16acc.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32_fp32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_f32.spv: unmapped opcode 203
+FAIL matmul_id_subgroup_iq4_nl_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_iq4_nl_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_iq4_nl_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_iq4_xs_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq4_xs_f16_cm2.spv 972
+OK matmul_id_subgroup_iq4_xs_f16_dot2_f16acc.spv 1662
+OK matmul_id_subgroup_iq4_xs_f16_dot2.spv 1620
+FAIL matmul_id_subgroup_iq4_xs_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq4_xs_f16_f16acc_cm2.spv 1064
+OK matmul_id_subgroup_iq4_xs_f16_f16acc.spv 1636
+OK matmul_id_subgroup_iq4_xs_f16_fp32.spv 1596
+OK matmul_id_subgroup_iq4_xs_f16.spv 1643
+FAIL matmul_id_subgroup_iq4_xs_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq4_xs_f32_dot2_f16acc.spv 1668
+OK matmul_id_subgroup_iq4_xs_f32_dot2.spv 1626
+FAIL matmul_id_subgroup_iq4_xs_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_iq4_xs_f32_f16acc.spv 1642
+OK matmul_id_subgroup_iq4_xs_f32_fp32.spv 1591
+OK matmul_id_subgroup_iq4_xs_f32.spv 1649
+FAIL matmul_id_subgroup_iq4_xs_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_iq4_xs_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_iq4_xs_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_mxfp4_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_mxfp4_f16_cm2.spv 960
+OK matmul_id_subgroup_mxfp4_f16_dot2_f16acc.spv 1478
+OK matmul_id_subgroup_mxfp4_f16_dot2.spv 1437
+FAIL matmul_id_subgroup_mxfp4_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_mxfp4_f16_f16acc_cm2.spv 1052
+OK matmul_id_subgroup_mxfp4_f16_f16acc.spv 1452
+OK matmul_id_subgroup_mxfp4_f16_fp32.spv 1422
+FAIL matmul_id_subgroup_mxfp4_f16_ocp_cm1.spv: unmapped opcode 4195
+OK matmul_id_subgroup_mxfp4_f16_ocp_cm2.spv 902
+FAIL matmul_id_subgroup_mxfp4_f16_ocp_f16acc_cm1.spv: unmapped opcode 4195
+OK matmul_id_subgroup_mxfp4_f16_ocp_f16acc_cm2.spv 994
+OK matmul_id_subgroup_mxfp4_f16.spv 1460
+FAIL matmul_id_subgroup_mxfp4_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_mxfp4_f32_dot2_f16acc.spv 1484
+OK matmul_id_subgroup_mxfp4_f32_dot2.spv 1443
+FAIL matmul_id_subgroup_mxfp4_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_mxfp4_f32_f16acc.spv 1458
+OK matmul_id_subgroup_mxfp4_f32_fp32.spv 1415
+FAIL matmul_id_subgroup_mxfp4_f32_ocp_cm1.spv: unmapped opcode 4195
+FAIL matmul_id_subgroup_mxfp4_f32_ocp_f16acc_cm1.spv: unmapped opcode 4195
+OK matmul_id_subgroup_mxfp4_f32.spv 1466
+FAIL matmul_id_subgroup_mxfp4_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_mxfp4_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_mxfp4_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_nvfp4_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_nvfp4_f16_cm2.spv 1052
+OK matmul_id_subgroup_nvfp4_f16_dot2_f16acc.spv 1564
+OK matmul_id_subgroup_nvfp4_f16_dot2.spv 1522
+FAIL matmul_id_subgroup_nvfp4_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_nvfp4_f16_f16acc_cm2.spv 1145
+OK matmul_id_subgroup_nvfp4_f16_f16acc.spv 1538
+OK matmul_id_subgroup_nvfp4_f16_fp32.spv 1508
+FAIL matmul_id_subgroup_nvfp4_f16_ocp_cm1.spv: unmapped opcode 4195
+OK matmul_id_subgroup_nvfp4_f16_ocp_cm2.spv 909
+FAIL matmul_id_subgroup_nvfp4_f16_ocp_f16acc_cm1.spv: unmapped opcode 4195
+OK matmul_id_subgroup_nvfp4_f16_ocp_f16acc_cm2.spv 1001
+OK matmul_id_subgroup_nvfp4_f16.spv 1545
+FAIL matmul_id_subgroup_nvfp4_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_nvfp4_f32_dot2_f16acc.spv 1570
+OK matmul_id_subgroup_nvfp4_f32_dot2.spv 1528
+FAIL matmul_id_subgroup_nvfp4_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_nvfp4_f32_f16acc.spv 1544
+OK matmul_id_subgroup_nvfp4_f32_fp32.spv 1501
+FAIL matmul_id_subgroup_nvfp4_f32_ocp_cm1.spv: unmapped opcode 4195
+FAIL matmul_id_subgroup_nvfp4_f32_ocp_f16acc_cm1.spv: unmapped opcode 4195
+OK matmul_id_subgroup_nvfp4_f32.spv 1551
+FAIL matmul_id_subgroup_nvfp4_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q2_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q2_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q2_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q2_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q3_k_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q3_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q3_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q4_0_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q4_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q4_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q4_1_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q4_1_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q4_1_q8_1.spv: unmapped opcode 4452
+OK matmul_id_subgroup_q4_k_f16_cm2.spv 1870
+OK matmul_id_subgroup_q4_k_f16_f16acc_cm2.spv 1962
+FAIL matmul_id_subgroup_q4_k_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q4_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q4_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q5_0_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q5_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q5_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q5_1_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q5_1_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q5_1_q8_1.spv: unmapped opcode 4452
+OK matmul_id_subgroup_q5_k_f16_cm2.spv 1877
+OK matmul_id_subgroup_q5_k_f16_f16acc_cm2.spv 1969
+FAIL matmul_id_subgroup_q5_k_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q5_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q5_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q6_k_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q6_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q6_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q8_0_q8_1_cm1.spv: unmapped opcode 4457
+FAIL matmul_id_subgroup_q8_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_q8_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_id_subgroup_quant_f16_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_quant_f16_cm2.spv 1049
+OK matmul_id_subgroup_quant_f16_dot2_f16acc.spv 6626
+OK matmul_id_subgroup_quant_f16_dot2.spv 6584
+FAIL matmul_id_subgroup_quant_f16_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_quant_f16_f16acc_cm2.spv 1140
+OK matmul_id_subgroup_quant_f16_f16acc.spv 6600
+OK matmul_id_subgroup_quant_f16_fp32.spv 6532
+OK matmul_id_subgroup_quant_f16.spv 6606
+FAIL matmul_id_subgroup_quant_f32_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_quant_f32_dot2_f16acc.spv 6632
+OK matmul_id_subgroup_quant_f32_dot2.spv 6590
+FAIL matmul_id_subgroup_quant_f32_f16acc_cm1.spv: unmapped opcode 4457
+OK matmul_id_subgroup_quant_f32_f16acc.spv 6606
+OK matmul_id_subgroup_quant_f32_fp32.spv 6527
+OK matmul_id_subgroup_quant_f32.spv 6612
+FAIL matmul_iq1_m_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f16.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq1_m_f32.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f16.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq1_s_f32.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f16.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq2_s_f32.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f16.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq2_xs_f32.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f16.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq2_xxs_f32.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f16.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq3_s_f32.spv: unmapped opcode 151
+FAIL matmul_iq3_s_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_iq3_s_q8_1.spv: unmapped opcode 4452
+FAIL matmul_iq3_xxs_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f16.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq3_xxs_f32.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f16.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_f32.spv: unmapped opcode 151
+FAIL matmul_iq4_nl_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_iq4_nl_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_iq4_nl_q8_1.spv: unmapped opcode 4452
+FAIL matmul_iq4_xs_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f16.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_f32.spv: unmapped opcode 151
+FAIL matmul_iq4_xs_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_iq4_xs_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_iq4_xs_q8_1.spv: unmapped opcode 4452
+FAIL matmul_mxfp4_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_ocp_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_ocp_cm2.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_ocp_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16_ocp_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f16.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_ocp_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32_ocp_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_mxfp4_f32.spv: unmapped opcode 151
+FAIL matmul_mxfp4_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_mxfp4_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_mxfp4_q8_1.spv: unmapped opcode 4452
+FAIL matmul_nvfp4_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_ocp_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_ocp_cm2.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_ocp_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16_ocp_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f16.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_ocp_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32_ocp_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_nvfp4_f32.spv: unmapped opcode 151
+FAIL matmul_nvfp4_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q2_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q2_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q2_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q2_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q3_k_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q3_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q3_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q4_0_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q4_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q4_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q4_1_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q4_1_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q4_1_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q4_k_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_q4_k_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_q4_k_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q4_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q4_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q5_0_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q5_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q5_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q5_1_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q5_1_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q5_1_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q5_k_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_q5_k_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_q5_k_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q5_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q5_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q6_k_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q6_k_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q6_k_q8_1.spv: unmapped opcode 4452
+FAIL matmul_q8_0_q8_1_cm1.spv: OpExtInst: unsupported instruction 41
+FAIL matmul_q8_0_q8_1_fp32.spv: unmapped opcode 4452
+FAIL matmul_q8_0_q8_1.spv: unmapped opcode 4452
+FAIL matmul_quant_f16_cm1.spv: unmapped opcode 151
+FAIL matmul_quant_f16_cm2.spv: unmapped opcode 151
+FAIL matmul_quant_f16_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_quant_f16_dot2.spv: unmapped opcode 151
+FAIL matmul_quant_f16_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_quant_f16_f16acc_cm2.spv: unmapped opcode 151
+FAIL matmul_quant_f16_f16acc.spv: unmapped opcode 151
+FAIL matmul_quant_f16_fp32.spv: unmapped opcode 151
+FAIL matmul_quant_f16.spv: unmapped opcode 151
+FAIL matmul_quant_f32_cm1.spv: unmapped opcode 151
+FAIL matmul_quant_f32_dot2_f16acc.spv: unmapped opcode 151
+FAIL matmul_quant_f32_dot2.spv: unmapped opcode 151
+FAIL matmul_quant_f32_f16acc_cm1.spv: unmapped opcode 151
+FAIL matmul_quant_f32_f16acc.spv: unmapped opcode 151
+FAIL matmul_quant_f32_fp32.spv: unmapped opcode 151
+FAIL matmul_quant_f32.spv: unmapped opcode 151
+OK mul_bf16_bf16_bf16.spv 612
+OK mul_bf16_f32_bf16.spv 602
+OK mul_f16_f16_f16.spv 570
+OK mul_f16_f16_f32.spv 570
+OK mul_f16_f32_f16.spv 570
+OK mul_f16_f32_f32.spv 569
+OK mul_f32_f16_f16.spv 570
+OK mul_f32_f16_f32.spv 569
+OK mul_f32_f32_f16.spv 569
+OK mul_f32_f32_f32.spv 566
+OK mul_f32.spv 566
+FAIL mul_mat_scale_f32_fp8.spv: unmapped opcode 151
+FAIL mul_mat_scale_f32.spv: unmapped opcode 151
+FAIL mul_mat_vec_bf16_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_bf16_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_bf16_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_bf16_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_bf16_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_bf16_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f16_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_f16_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f16_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f16_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_f16_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f16_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f32_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_f32_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f32_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f32_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_f32_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f32_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f16_f32_native.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f16_f32_native_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f16_f32_native_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f32_f32_native.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f32_f32_native_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f32_f32_native_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_f8_e4m3_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_bf16_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_bf16_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_bf16_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f16_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f16_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f16_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f32_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f32_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f32_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f8_e4m3_f32_f32_native.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f8_e4m3_f32_f32_native_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f8_e4m3_f32_f32_native_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f8_e4m3_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f8_e4m3_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_f8_e4m3_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_iq1_m_f32_f32.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_id_iq1_m_f32_f32_subgroup_no_shmem.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_id_iq1_m_f32_f32_subgroup.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_id_iq1_m_q8_1_f32.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_id_iq1_m_q8_1_f32_subgroup_no_shmem.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_id_iq1_m_q8_1_f32_subgroup.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_id_iq1_s_f32_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq1_s_f32_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq1_s_f32_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq1_s_q8_1_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq1_s_q8_1_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq1_s_q8_1_f32_subgroup.spv: unmapped opcode 203
+OK mul_mat_vec_id_iq2_s_f32_f32.spv 2191
+OK mul_mat_vec_id_iq2_s_f32_f32_subgroup_no_shmem.spv 1936
+OK mul_mat_vec_id_iq2_s_f32_f32_subgroup.spv 2149
+FAIL mul_mat_vec_id_iq2_xs_f32_f32.spv: unmapped opcode 205
+FAIL mul_mat_vec_id_iq2_xs_f32_f32_subgroup_no_shmem.spv: unmapped opcode 205
+FAIL mul_mat_vec_id_iq2_xs_f32_f32_subgroup.spv: unmapped opcode 205
+FAIL mul_mat_vec_id_iq2_xxs_f32_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq2_xxs_f32_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq2_xxs_f32_f32_subgroup.spv: unmapped opcode 203
+OK mul_mat_vec_id_iq3_s_f32_f32.spv 2199
+OK mul_mat_vec_id_iq3_s_f32_f32_subgroup_no_shmem.spv 1920
+OK mul_mat_vec_id_iq3_s_f32_f32_subgroup.spv 2133
+FAIL mul_mat_vec_id_iq3_xxs_f32_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq3_xxs_f32_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq3_xxs_f32_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_id_iq4_nl_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_iq4_nl_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_iq4_nl_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_iq4_xs_f32_f32.spv 1945
+OK mul_mat_vec_id_iq4_xs_f32_f32_subgroup_no_shmem.spv 1667
+OK mul_mat_vec_id_iq4_xs_f32_f32_subgroup.spv 1879
+OK mul_mat_vec_id_iq4_xs_q8_1_f32.spv 10299
+OK mul_mat_vec_id_iq4_xs_q8_1_f32_subgroup_no_shmem.spv 9515
+OK mul_mat_vec_id_iq4_xs_q8_1_f32_subgroup.spv 10154
+FAIL mul_mat_vec_id_mxfp4_f32_f32_ocp.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_mxfp4_f32_f32_ocp_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_mxfp4_f32_f32_ocp_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_mxfp4_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_mxfp4_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_mxfp4_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_mxfp4_q8_1_f32.spv 4212
+OK mul_mat_vec_id_mxfp4_q8_1_f32_subgroup_no_shmem.spv 3911
+OK mul_mat_vec_id_mxfp4_q8_1_f32_subgroup.spv 4116
+FAIL mul_mat_vec_id_nvfp4_f32_f32_ocp.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_nvfp4_f32_f32_ocp_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_nvfp4_f32_f32_ocp_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_nvfp4_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_nvfp4_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_nvfp4_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q1_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q1_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q1_0_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q2_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q2_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q2_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q2_0_q8_1_f32.spv 4428
+OK mul_mat_vec_id_q2_0_q8_1_f32_subgroup_no_shmem.spv 4148
+OK mul_mat_vec_id_q2_0_q8_1_f32_subgroup.spv 4362
+OK mul_mat_vec_id_q2_k_f32_f32.spv 3485
+OK mul_mat_vec_id_q2_k_f32_f32_subgroup_no_shmem.spv 3207
+OK mul_mat_vec_id_q2_k_f32_f32_subgroup.spv 3419
+OK mul_mat_vec_id_q2_k_q8_1_f32.spv 7195
+OK mul_mat_vec_id_q2_k_q8_1_f32_subgroup_no_shmem.spv 6779
+OK mul_mat_vec_id_q2_k_q8_1_f32_subgroup.spv 7095
+FAIL mul_mat_vec_id_q3_k_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q3_k_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q3_k_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q3_k_q8_1_f32.spv 9571
+OK mul_mat_vec_id_q3_k_q8_1_f32_subgroup_no_shmem.spv 9155
+OK mul_mat_vec_id_q3_k_q8_1_f32_subgroup.spv 9471
+FAIL mul_mat_vec_id_q4_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q4_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q4_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q4_0_q8_1_f32.spv 3434
+OK mul_mat_vec_id_q4_0_q8_1_f32_subgroup_no_shmem.spv 3155
+OK mul_mat_vec_id_q4_0_q8_1_f32_subgroup.spv 3369
+FAIL mul_mat_vec_id_q4_1_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q4_1_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q4_1_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q4_1_q8_1_f32.spv 3314
+OK mul_mat_vec_id_q4_1_q8_1_f32_subgroup_no_shmem.spv 3035
+OK mul_mat_vec_id_q4_1_q8_1_f32_subgroup.spv 3249
+OK mul_mat_vec_id_q4_k_f32_f32.spv 2377
+OK mul_mat_vec_id_q4_k_f32_f32_subgroup_no_shmem.spv 2097
+OK mul_mat_vec_id_q4_k_f32_f32_subgroup.spv 2311
+OK mul_mat_vec_id_q4_k_q8_1_f32.spv 8198
+OK mul_mat_vec_id_q4_k_q8_1_f32_subgroup_no_shmem.spv 7782
+OK mul_mat_vec_id_q4_k_q8_1_f32_subgroup.spv 8098
+FAIL mul_mat_vec_id_q5_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q5_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q5_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q5_0_q8_1_f32.spv 3767
+OK mul_mat_vec_id_q5_0_q8_1_f32_subgroup_no_shmem.spv 3488
+OK mul_mat_vec_id_q5_0_q8_1_f32_subgroup.spv 3702
+FAIL mul_mat_vec_id_q5_1_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q5_1_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q5_1_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q5_1_q8_1_f32.spv 3697
+OK mul_mat_vec_id_q5_1_q8_1_f32_subgroup_no_shmem.spv 3418
+OK mul_mat_vec_id_q5_1_q8_1_f32_subgroup.spv 3632
+OK mul_mat_vec_id_q5_k_f32_f32.spv 2666
+OK mul_mat_vec_id_q5_k_f32_f32_subgroup_no_shmem.spv 2386
+OK mul_mat_vec_id_q5_k_f32_f32_subgroup.spv 2600
+OK mul_mat_vec_id_q5_k_q8_1_f32.spv 8850
+OK mul_mat_vec_id_q5_k_q8_1_f32_subgroup_no_shmem.spv 8434
+OK mul_mat_vec_id_q5_k_q8_1_f32_subgroup.spv 8750
+OK mul_mat_vec_id_q6_k_f32_f32.spv 3180
+OK mul_mat_vec_id_q6_k_f32_f32_subgroup_no_shmem.spv 2903
+OK mul_mat_vec_id_q6_k_f32_f32_subgroup.spv 3115
+OK mul_mat_vec_id_q6_k_q8_1_f32.spv 9232
+OK mul_mat_vec_id_q6_k_q8_1_f32_subgroup_no_shmem.spv 8816
+OK mul_mat_vec_id_q6_k_q8_1_f32_subgroup.spv 9132
+FAIL mul_mat_vec_id_q8_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q8_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_id_q8_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_id_q8_0_q8_1_f32.spv 3541
+OK mul_mat_vec_id_q8_0_q8_1_f32_subgroup_no_shmem.spv 3262
+OK mul_mat_vec_id_q8_0_q8_1_f32_subgroup.spv 3476
+OK mul_mat_vec_id_tq1_0_f32_f32.spv 2034
+OK mul_mat_vec_id_tq1_0_f32_f32_subgroup_no_shmem.spv 1754
+OK mul_mat_vec_id_tq1_0_f32_f32_subgroup.spv 1968
+OK mul_mat_vec_id_tq2_0_f32_f32.spv 2043
+OK mul_mat_vec_id_tq2_0_f32_f32_subgroup_no_shmem.spv 1764
+OK mul_mat_vec_id_tq2_0_f32_f32_subgroup.spv 1978
+FAIL mul_mat_vec_iq1_m_f16_f32.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_f16_f32_subgroup_no_shmem.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_f16_f32_subgroup.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_f32_f32.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_f32_f32_subgroup_no_shmem.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_f32_f32_subgroup.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_q8_1_f32.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_q8_1_f32_subgroup_no_shmem.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_m_q8_1_f32_subgroup.spv: OpExtInst: unsupported instruction 62
+FAIL mul_mat_vec_iq1_s_f16_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_f16_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_f16_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_f32_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_f32_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_f32_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_q8_1_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_q8_1_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq1_s_q8_1_f32_subgroup.spv: unmapped opcode 203
+OK mul_mat_vec_iq2_s_f16_f32.spv 2105
+OK mul_mat_vec_iq2_s_f16_f32_subgroup_no_shmem.spv 1850
+OK mul_mat_vec_iq2_s_f16_f32_subgroup.spv 2063
+OK mul_mat_vec_iq2_s_f32_f32.spv 2100
+OK mul_mat_vec_iq2_s_f32_f32_subgroup_no_shmem.spv 1845
+OK mul_mat_vec_iq2_s_f32_f32_subgroup.spv 2058
+FAIL mul_mat_vec_iq2_xs_f16_f32.spv: unmapped opcode 205
+FAIL mul_mat_vec_iq2_xs_f16_f32_subgroup_no_shmem.spv: unmapped opcode 205
+FAIL mul_mat_vec_iq2_xs_f16_f32_subgroup.spv: unmapped opcode 205
+FAIL mul_mat_vec_iq2_xs_f32_f32.spv: unmapped opcode 205
+FAIL mul_mat_vec_iq2_xs_f32_f32_subgroup_no_shmem.spv: unmapped opcode 205
+FAIL mul_mat_vec_iq2_xs_f32_f32_subgroup.spv: unmapped opcode 205
+FAIL mul_mat_vec_iq2_xxs_f16_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq2_xxs_f16_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq2_xxs_f16_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq2_xxs_f32_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq2_xxs_f32_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq2_xxs_f32_f32_subgroup.spv: unmapped opcode 203
+OK mul_mat_vec_iq3_s_f16_f32.spv 2089
+OK mul_mat_vec_iq3_s_f16_f32_subgroup_no_shmem.spv 1834
+OK mul_mat_vec_iq3_s_f16_f32_subgroup.spv 2047
+OK mul_mat_vec_iq3_s_f32_f32.spv 2084
+OK mul_mat_vec_iq3_s_f32_f32_subgroup_no_shmem.spv 1829
+OK mul_mat_vec_iq3_s_f32_f32_subgroup.spv 2042
+FAIL mul_mat_vec_iq3_xxs_f16_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq3_xxs_f16_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq3_xxs_f16_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq3_xxs_f32_f32.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq3_xxs_f32_f32_subgroup_no_shmem.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq3_xxs_f32_f32_subgroup.spv: unmapped opcode 203
+FAIL mul_mat_vec_iq4_nl_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_iq4_nl_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_iq4_nl_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_iq4_nl_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_iq4_nl_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_iq4_nl_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_iq4_xs_f16_f32.spv 1836
+OK mul_mat_vec_iq4_xs_f16_f32_subgroup_no_shmem.spv 1582
+OK mul_mat_vec_iq4_xs_f16_f32_subgroup.spv 1794
+OK mul_mat_vec_iq4_xs_f32_f32.spv 1831
+OK mul_mat_vec_iq4_xs_f32_f32_subgroup_no_shmem.spv 1577
+OK mul_mat_vec_iq4_xs_f32_f32_subgroup.spv 1789
+OK mul_mat_vec_iq4_xs_q8_1_f32.spv 10135
+OK mul_mat_vec_iq4_xs_q8_1_f32_subgroup_no_shmem.spv 9732
+OK mul_mat_vec_iq4_xs_q8_1_f32_subgroup.spv 10035
+FAIL mul_mat_vec_mxfp4_f16_f32_ocp.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f16_f32_ocp_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f16_f32_ocp_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f32_f32_ocp.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f32_f32_ocp_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f32_f32_ocp_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_mxfp4_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_mxfp4_q8_1_f32.spv 4100
+OK mul_mat_vec_mxfp4_q8_1_f32_subgroup_no_shmem.spv 3829
+OK mul_mat_vec_mxfp4_q8_1_f32_subgroup.spv 4034
+FAIL mul_mat_vec_nc_f16_f32.spv: unmapped opcode 148
+FAIL mul_mat_vec_nvfp4_f16_f32_ocp.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f16_f32_ocp_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f16_f32_ocp_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f32_f32_ocp.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f32_f32_ocp_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f32_f32_ocp_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_nvfp4_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_p021_f16_f32.spv: unmapped opcode 148
+FAIL mul_mat_vec_p021_f16_f32_subgroup_add.spv: unmapped opcode 148
+FAIL mul_mat_vec_q1_0_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q1_0_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q1_0_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q1_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q1_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q1_0_f32_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q2_0_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q2_0_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q2_0_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q2_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q2_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q2_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q2_0_q8_1_f32.spv 4317
+OK mul_mat_vec_q2_0_q8_1_f32_subgroup_no_shmem.spv 4061
+OK mul_mat_vec_q2_0_q8_1_f32_subgroup.spv 4275
+OK mul_mat_vec_q2_k_f16_f32.spv 3405
+OK mul_mat_vec_q2_k_f16_f32_subgroup_no_shmem.spv 3151
+OK mul_mat_vec_q2_k_f16_f32_subgroup.spv 3363
+OK mul_mat_vec_q2_k_f32_f32.spv 3373
+OK mul_mat_vec_q2_k_f32_f32_subgroup_no_shmem.spv 3119
+OK mul_mat_vec_q2_k_f32_f32_subgroup.spv 3331
+OK mul_mat_vec_q2_k_q8_1_f32.spv 7031
+OK mul_mat_vec_q2_k_q8_1_f32_subgroup_no_shmem.spv 6651
+OK mul_mat_vec_q2_k_q8_1_f32_subgroup.spv 6967
+FAIL mul_mat_vec_q3_k_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q3_k_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q3_k_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q3_k_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q3_k_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q3_k_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q3_k_q8_1_f32.spv 9407
+OK mul_mat_vec_q3_k_q8_1_f32_subgroup_no_shmem.spv 9027
+OK mul_mat_vec_q3_k_q8_1_f32_subgroup.spv 9343
+FAIL mul_mat_vec_q4_0_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_0_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_0_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q4_0_q8_1_f32.spv 3321
+OK mul_mat_vec_q4_0_q8_1_f32_subgroup_no_shmem.spv 3066
+OK mul_mat_vec_q4_0_q8_1_f32_subgroup.spv 3280
+FAIL mul_mat_vec_q4_1_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_1_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_1_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_1_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_1_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q4_1_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q4_1_q8_1_f32.spv 3202
+OK mul_mat_vec_q4_1_q8_1_f32_subgroup_no_shmem.spv 2947
+OK mul_mat_vec_q4_1_q8_1_f32_subgroup.spv 3161
+OK mul_mat_vec_q4_k_f16_f32.spv 2271
+OK mul_mat_vec_q4_k_f16_f32_subgroup_no_shmem.spv 2015
+OK mul_mat_vec_q4_k_f16_f32_subgroup.spv 2229
+OK mul_mat_vec_q4_k_f32_f32.spv 2262
+OK mul_mat_vec_q4_k_f32_f32_subgroup_no_shmem.spv 2006
+OK mul_mat_vec_q4_k_f32_f32_subgroup.spv 2220
+OK mul_mat_vec_q4_k_q8_1_f32.spv 8034
+OK mul_mat_vec_q4_k_q8_1_f32_subgroup_no_shmem.spv 7654
+OK mul_mat_vec_q4_k_q8_1_f32_subgroup.spv 7970
+FAIL mul_mat_vec_q5_0_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_0_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_0_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q5_0_q8_1_f32.spv 3655
+OK mul_mat_vec_q5_0_q8_1_f32_subgroup_no_shmem.spv 3400
+OK mul_mat_vec_q5_0_q8_1_f32_subgroup.spv 3614
+FAIL mul_mat_vec_q5_1_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_1_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_1_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_1_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_1_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q5_1_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q5_1_q8_1_f32.spv 3585
+OK mul_mat_vec_q5_1_q8_1_f32_subgroup_no_shmem.spv 3330
+OK mul_mat_vec_q5_1_q8_1_f32_subgroup.spv 3544
+OK mul_mat_vec_q5_k_f16_f32.spv 2567
+OK mul_mat_vec_q5_k_f16_f32_subgroup_no_shmem.spv 2311
+OK mul_mat_vec_q5_k_f16_f32_subgroup.spv 2525
+OK mul_mat_vec_q5_k_f32_f32.spv 2551
+OK mul_mat_vec_q5_k_f32_f32_subgroup_no_shmem.spv 2295
+OK mul_mat_vec_q5_k_f32_f32_subgroup.spv 2509
+OK mul_mat_vec_q5_k_q8_1_f32.spv 8686
+OK mul_mat_vec_q5_k_q8_1_f32_subgroup_no_shmem.spv 8306
+OK mul_mat_vec_q5_k_q8_1_f32_subgroup.spv 8622
+OK mul_mat_vec_q6_k_f16_f32.spv 3084
+OK mul_mat_vec_q6_k_f16_f32_subgroup_no_shmem.spv 2831
+OK mul_mat_vec_q6_k_f16_f32_subgroup.spv 3043
+OK mul_mat_vec_q6_k_f32_f32.spv 3067
+OK mul_mat_vec_q6_k_f32_f32_subgroup_no_shmem.spv 2814
+OK mul_mat_vec_q6_k_f32_f32_subgroup.spv 3026
+OK mul_mat_vec_q6_k_q8_1_f32.spv 9068
+OK mul_mat_vec_q6_k_q8_1_f32_subgroup_no_shmem.spv 8688
+OK mul_mat_vec_q6_k_q8_1_f32_subgroup.spv 9004
+FAIL mul_mat_vec_q8_0_f16_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q8_0_f16_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q8_0_f16_f32_subgroup.spv: unmapped opcode 200
+FAIL mul_mat_vec_q8_0_f32_f32.spv: unmapped opcode 200
+FAIL mul_mat_vec_q8_0_f32_f32_subgroup_no_shmem.spv: unmapped opcode 200
+FAIL mul_mat_vec_q8_0_f32_f32_subgroup.spv: unmapped opcode 200
+OK mul_mat_vec_q8_0_q8_1_f32.spv 3429
+OK mul_mat_vec_q8_0_q8_1_f32_subgroup_no_shmem.spv 3174
+OK mul_mat_vec_q8_0_q8_1_f32_subgroup.spv 3388
+OK mul_mat_vec_tq1_0_f16_f32.spv 1924
+OK mul_mat_vec_tq1_0_f16_f32_subgroup_no_shmem.spv 1668
+OK mul_mat_vec_tq1_0_f16_f32_subgroup.spv 1882
+OK mul_mat_vec_tq1_0_f32_f32.spv 1918
+OK mul_mat_vec_tq1_0_f32_f32_subgroup_no_shmem.spv 1662
+OK mul_mat_vec_tq1_0_f32_f32_subgroup.spv 1876
+OK mul_mat_vec_tq2_0_f16_f32.spv 1947
+OK mul_mat_vec_tq2_0_f16_f32_subgroup_no_shmem.spv 1692
+OK mul_mat_vec_tq2_0_f16_f32_subgroup.spv 1906
+OK mul_mat_vec_tq2_0_f32_f32.spv 1929
+OK mul_mat_vec_tq2_0_f32_f32_subgroup_no_shmem.spv 1674
+OK mul_mat_vec_tq2_0_f32_f32_subgroup.spv 1888
+OK multi_add_bf16.spv 1125
+OK multi_add_f32.spv 738
+OK multi_add_rms_f32.spv 981
+FAIL neg_bf16.spv: unmapped opcode 151
+FAIL neg_f16.spv: unmapped opcode 151
+FAIL neg_f32.spv: unmapped opcode 151
+FAIL norm_f32.spv: unmapped opcode 151
+FAIL opt_step_adamw_f32.spv: OpExtInst: unsupported instruction 31
+OK opt_step_sgd_f32.spv 81
+OK out_prod_f32.spv 282
+OK pad_f32.spv 601
+FAIL pad_reflect_1d_f32.spv: unmapped opcode 151
+FAIL pool1d_f32.spv: OpExtInst: unsupported instruction 42
+FAIL pool1d_subgroup_f32.spv: OpExtInst: unsupported instruction 42
+FAIL pool2d_f32.spv: OpExtInst: unsupported instruction 42
+FAIL pool2d_subgroup_f32.spv: OpExtInst: unsupported instruction 42
+FAIL quantize_f8_e4m3_bf16.spv: unmapped opcode 157
+FAIL quantize_f8_e4m3_f16.spv: unmapped opcode 157
+FAIL quantize_f8_e4m3_f32.spv: unmapped opcode 157
+OK quantize_q8_1.spv 313
+OK quantize_q8_1_subgroup.spv 216
+OK quantize_q8_1_x4.spv 344
+OK quantize_q8_1_x4_subgroup.spv 247
+FAIL reglu_bf16.spv: unmapped opcode 151
+FAIL reglu_f16.spv: unmapped opcode 151
+FAIL reglu_f32.spv: unmapped opcode 151
+FAIL relu_bf16.spv: unmapped opcode 151
+FAIL relu_f16.spv: unmapped opcode 151
+FAIL relu_f32.spv: unmapped opcode 151
+FAIL repeat_back_f32.spv: unmapped opcode 151
+FAIL repeat_i16.spv: unmapped opcode 151
+FAIL repeat_i32.spv: unmapped opcode 151
+FAIL rms_norm_back_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_bf16.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_bf16_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_f32_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_add_bf16_bf16.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_add_bf16_bf16_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_add_bf16_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_add_bf16_f32_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_add_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_add_f32_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_add_partials_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_rope_bf16_bf16.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_rope_bf16_bf16_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_rope_bf16_f16.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_rope_bf16_f16_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_rope_f32_f16.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_rope_f32_f16_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_mul_rope_f32_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_mul_rope_f32_f32_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_partials_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_set_rows_f32_f16.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_set_rows_f32_f16_subgroup.spv: unmapped opcode 333
+FAIL rms_norm_set_rows_f32_f32.spv: OpExtInst: unsupported instruction 32
+FAIL rms_norm_set_rows_f32_f32_subgroup.spv: unmapped opcode 333
+FAIL roll_f32.spv: unmapped opcode 151
+FAIL rope_multi_bf16_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_multi_bf16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_multi_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_multi_f32_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_multi_f32.spv: OpExtInst: unsupported instruction 37
+FAIL rope_neox_bf16_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_neox_bf16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_neox_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_neox_f32_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_neox_f32.spv: OpExtInst: unsupported instruction 37
+FAIL rope_norm_bf16_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_norm_bf16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_norm_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_norm_f32_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_norm_f32.spv: OpExtInst: unsupported instruction 37
+FAIL rope_vision_bf16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_vision_f16.spv: OpExtInst: unsupported instruction 37
+FAIL rope_vision_f32.spv: OpExtInst: unsupported instruction 37
+FAIL round_bf16.spv: unmapped opcode 151
+FAIL round_f16.spv: unmapped opcode 151
+FAIL round_f32.spv: unmapped opcode 151
+FAIL rwkv_wkv6_f32.spv: unmapped opcode 148
+FAIL rwkv_wkv7_f32.spv: unmapped opcode 148
+FAIL scale_bf16.spv: unmapped opcode 151
+FAIL scale_f16.spv: unmapped opcode 151
+FAIL scale_f32.spv: unmapped opcode 151
+OK set_rows_f16_bf16_i32.spv 667
+OK set_rows_f16_bf16_i64.spv 668
+OK set_rows_f16_f16_i32.spv 643
+OK set_rows_f16_f16_i64.spv 644
+OK set_rows_f16_f32_i32.spv 643
+OK set_rows_f16_f32_i64.spv 644
+OK set_rows_f16_iq4_nl_i32.spv 1151
+OK set_rows_f16_iq4_nl_i64.spv 1152
+OK set_rows_f16_q1_0_i32.spv 771
+OK set_rows_f16_q1_0_i64.spv 772
+FAIL set_rows_f16_q2_0_i32.spv: OpExtInst: unsupported instruction 8
+FAIL set_rows_f16_q2_0_i64.spv: OpExtInst: unsupported instruction 8
+FAIL set_rows_f16_q4_0_i32.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f16_q4_0_i64.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f16_q4_1_i32.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f16_q4_1_i64.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f16_q5_0_i32.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f16_q5_0_i64.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f16_q5_1_i32.spv: unmapped opcode 109
+FAIL set_rows_f16_q5_1_i64.spv: unmapped opcode 109
+OK set_rows_f16_q8_0_i32.spv 753
+OK set_rows_f16_q8_0_i64.spv 754
+OK set_rows_f32_bf16_i32.spv 665
+OK set_rows_f32_bf16_i64.spv 666
+OK set_rows_f32_f16_i32.spv 643
+OK set_rows_f32_f16_i64.spv 644
+OK set_rows_f32_f32_i32.spv 640
+OK set_rows_f32_f32_i64.spv 641
+OK set_rows_f32_iq4_nl_i32.spv 1143
+OK set_rows_f32_iq4_nl_i64.spv 1144
+OK set_rows_f32_q1_0_i32.spv 770
+OK set_rows_f32_q1_0_i64.spv 771
+FAIL set_rows_f32_q2_0_i32.spv: OpExtInst: unsupported instruction 8
+FAIL set_rows_f32_q2_0_i64.spv: OpExtInst: unsupported instruction 8
+FAIL set_rows_f32_q4_0_i32.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f32_q4_0_i64.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f32_q4_1_i32.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f32_q4_1_i64.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f32_q5_0_i32.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f32_q5_0_i64.spv: OpExtInst: unsupported instruction 39
+FAIL set_rows_f32_q5_1_i32.spv: unmapped opcode 109
+FAIL set_rows_f32_q5_1_i64.spv: unmapped opcode 109
+OK set_rows_f32_q8_0_i32.spv 752
+OK set_rows_f32_q8_0_i64.spv 753
+FAIL sgn_bf16.spv: unmapped opcode 151
+FAIL sgn_f16.spv: unmapped opcode 151
+FAIL sgn_f32.spv: unmapped opcode 151
+FAIL sigmoid_bf16.spv: unmapped opcode 151
+FAIL sigmoid_f16.spv: unmapped opcode 151
+FAIL sigmoid_f32.spv: unmapped opcode 151
+OK sigmoid_mul_bf16.spv 983
+OK sigmoid_mul_f16.spv 902
+OK sigmoid_mul_f32.spv 895
+OK silu_back_f32.spv 79
+FAIL silu_bf16.spv: unmapped opcode 151
+FAIL silu_f16.spv: unmapped opcode 151
+FAIL silu_f32.spv: unmapped opcode 151
+OK silu_mul_bf16.spv 985
+OK silu_mul_f16.spv 904
+OK silu_mul_f32.spv 897
+FAIL sin_bf16.spv: unmapped opcode 151
+FAIL sin_f16.spv: unmapped opcode 151
+FAIL sin_f32.spv: unmapped opcode 151
+FAIL sleep.spv: unmapped opcode 5056
+FAIL snake_bf16.spv: OpExtInst: unsupported instruction 13
+FAIL snake_f16.spv: OpExtInst: unsupported instruction 13
+FAIL snake_f32.spv: OpExtInst: unsupported instruction 13
+OK soft_max_back_f32.spv 218
+OK soft_max_f32_f16.spv 4932
+OK soft_max_f32.spv 4914
+OK soft_max_large1_f32_f16.spv 413
+OK soft_max_large1_f32.spv 410
+OK soft_max_large2_f32_f16.spv 493
+OK soft_max_large2_f32.spv 490
+OK soft_max_large3_f32_f16.spv 355
+OK soft_max_large3_f32.spv 354
+FAIL soft_max_short_f32_f16.spv: unmapped opcode 151
+FAIL soft_max_short_f32.spv: unmapped opcode 151
+FAIL softplus_bf16.spv: unmapped opcode 151
+FAIL softplus_f16.spv: unmapped opcode 151
+FAIL softplus_f32.spv: unmapped opcode 151
+FAIL softplus_mul_bf16.spv: OpExtInst: unsupported instruction 28
+FAIL softplus_mul_f16.spv: OpExtInst: unsupported instruction 28
+FAIL softplus_mul_f32.spv: OpExtInst: unsupported instruction 28
+OK solve_tri_f32.spv 467
+OK split_k_reduce.spv 184
+FAIL sqr_bf16.spv: unmapped opcode 151
+FAIL sqr_f16.spv: unmapped opcode 151
+FAIL sqr_f32.spv: unmapped opcode 151
+FAIL sqrt_bf16.spv: unmapped opcode 151
+FAIL sqrt_f16.spv: unmapped opcode 151
+FAIL sqrt_f32.spv: unmapped opcode 151
+FAIL ssm_conv_f32.spv: unmapped opcode 148
+FAIL ssm_scan_f32_cm2.spv: OpExtInst: unsupported instruction 28
+FAIL ssm_scan_f32.spv: OpExtInst: unsupported instruction 28
+FAIL ssm_scan_prefill_f32.spv: OpExtInst: unsupported instruction 28
+FAIL ssm_scan_subgroup_f32.spv: OpExtInst: unsupported instruction 28
+FAIL step_bf16.spv: unmapped opcode 151
+FAIL step_f16.spv: unmapped opcode 151
+FAIL step_f32.spv: unmapped opcode 151
+FAIL stream_k_fixup.spv: unmapped opcode 151
+OK sub_bf16_bf16_bf16.spv 612
+OK sub_bf16_f32_bf16.spv 602
+OK sub_f16_f16_f16.spv 570
+OK sub_f16_f16_f32.spv 570
+OK sub_f16_f32_f16.spv 570
+OK sub_f16_f32_f32.spv 569
+OK sub_f32_f16_f16.spv 570
+OK sub_f32_f16_f32.spv 569
+OK sub_f32_f32_f16.spv 569
+OK sub_f32_f32_f32.spv 566
+OK sub_f32.spv 566
+FAIL sum_rows_f32.spv: unmapped opcode 151
+FAIL sum_rows_short_f32.spv: unmapped opcode 151
+FAIL swiglu_bf16.spv: unmapped opcode 151
+FAIL swiglu_clamp_bf16.spv: unmapped opcode 151
+FAIL swiglu_clamp_f16.spv: unmapped opcode 151
+FAIL swiglu_clamp_f32.spv: unmapped opcode 151
+FAIL swiglu_f16.spv: unmapped opcode 151
+FAIL swiglu_f32.spv: unmapped opcode 151
+FAIL swiglu_oai_bf16.spv: unmapped opcode 151
+FAIL swiglu_oai_f16.spv: unmapped opcode 151
+FAIL swiglu_oai_f32.spv: unmapped opcode 151
+FAIL tanh_bf16.spv: unmapped opcode 151
+FAIL tanh_f16.spv: unmapped opcode 151
+FAIL tanh_f32.spv: unmapped opcode 151
+FAIL timestep_embedding_f32.spv: OpExtInst: unsupported instruction 28
+OK topk_argsort_f32.spv 963
+OK top_k_mask_f16.spv 434
+OK top_k_mask_f32.spv 431
+FAIL topk_moe_f32.spv: OpExtInst: unsupported instruction 28
+FAIL topk_nary_search_f32.spv: unmapped opcode 156
+FAIL topk_radix_select_f32.spv: unmapped opcode 234
+FAIL topk_radix_select_f32_subgroup.spv: unmapped opcode 234
+FAIL top_k_rows_f16.spv: unmapped opcode 241
+FAIL top_k_rows_f32.spv: unmapped opcode 241
+FAIL top_k_rows_i32.spv: unmapped opcode 241
+FAIL tri_16.spv: unmapped opcode 151
+FAIL tri_32.spv: unmapped opcode 151
+FAIL trunc_bf16.spv: unmapped opcode 151
+FAIL trunc_f16.spv: unmapped opcode 151
+FAIL trunc_f32.spv: unmapped opcode 151
+FAIL upscale_f32.spv: unmapped opcode 109
+FAIL xielu_bf16.spv: unmapped opcode 151
+FAIL xielu_f16.spv: unmapped opcode 151
+FAIL xielu_f32.spv: unmapped opcode 151
+SUMMARY: 1791 files, 638 decoded OK, 1153 FAILED
