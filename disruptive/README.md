@@ -630,3 +630,11 @@ verify per `REPORTING`.
 - 2026-12-19 (user): Create `disruptive/tracked.txt` — a machine-readable list of sites to track
   (neurips, icml, semianalysis, …); the crawler must revisit those sites for new insights on every
   run. Keep it append-only and mirror new high-signal sites into the Source watchlist.
+- 2026-12-19 (user): Add six topics to the disruptive subproject: (13) heterogeneous systems
+  architecture (CPU+GPU+NPU+DPU at SoC and rack scale); (14) OEMs in the agentic ecosystem (rack
+  designs, BMC control planes, TCO); (15) future of CPU design space (feature-rich vs minimalism vs
+  async/dataflow vs many-core); (16) prominent hardware architects' thinking (Patterson, Vahdat,
+  Keller, others, with cited disagreements); (17) semiconductor AI industry analyst writings
+  (SemiAnalysis and peers, cross-checked); (18) NPUs in heterogeneous SoCs (Apple/Qualcomm/AMD/Intel).
+  Each delivered as `disruptive/sources/NN-slug.md` with >=10 cited references; spliced into
+  `disruptive/index.html` by `helpers/make_disruptive_html.py`.

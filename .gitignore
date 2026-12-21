@@ -10,6 +10,9 @@ __pycache__/
 # opencode session transcripts (environment-specific, not repo material)
 session-*.json
 
+# deep-dive research scratch (fetch caches / id lists; not repo material)
+.dd-scratch/
+
 # environment-specific clone symlink (points outside the repo)
 hwaccel/git-repos
 

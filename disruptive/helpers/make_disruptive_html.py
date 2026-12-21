@@ -1091,10 +1091,9 @@ if _dd_sections:
         for _b, _n in _dd_census)
     _dd_intro_html = (
         '<section id="deep-dive-topics">\n<h2>Deep-dive topics</h2>\n'
-        '<p>Deep-dive chapters added by the 2026-12-18 directive wave (quantization, RL '
-        'post-training, kernel generation, world models, interpretability, safety/sandbox '
-        'escape, AI bug finding, security of AI-generated code, formal verification of AI). '
-        'Each chapter is authored in <code>sources/NN-slug.md</code> and converted by '
+        '<p>Deep-dive chapters added by the 2026-12-18 directive wave. The full chapter list '
+        '(and per-chapter reference counts) is the census table below, generated from '
+        '<code>sources/NN-slug.md</code>, not hand-maintained. Each chapter is authored in '
         '<code>helpers/deepdive_md.py</code>; the reference-count census below is printed by '
         'the generator and recorded in PROGRESS.md. Every reference was link-checked at the '
         'access date recorded in each chapter.</p>\n'
