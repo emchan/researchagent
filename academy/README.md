@@ -33,11 +33,17 @@ instead of being dumped on the reader at first contact.
 | 5 | LLMs | `sources/05-llms.md` | tokens/embeddings, attention, pretraining→SFT→alignment, prefill/decode, KV cache, sampling |
 | 6 | Kernels and systems | `sources/06-kernels-and-systems.md` | compute- vs memory-bound, tiling/fusion/precision, data/tensor/pipeline parallelism |
 | 7 | Quantum computing | `sources/07-quantum-computing.md` | qubits/superposition/entanglement/interference, error correction, relations to AI and crypto (PQC migration), simulation applications, big players by modality |
+| 8 | Networking and collectives | `sources/08-networking-and-collectives.md` | all-reduce/all-gather/reduce-scatter/all-to-all, ring vs tree collectives, NVLink/InfiniBand/Ethernet fabrics, MoE dispatch/combine |
+| 9 | Textbook CPUs: MIPS and RISC-V | `sources/09-textbook-cpus-mips-riscv.md` | the five-stage pipeline, instruction encodings (MIPS R/I/J vs RISC-V R/I/S/B/U/J), x0=zero, RISC-V modular extensions (M/A/F/D/C/V), hazards and forwarding |
+| 10 | A textbook open-source GPU: Vortex | `sources/10-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDOM), GPU terminology across vendors, Vortex vs commercial memory hierarchy |
 | 98 | Kernel Academy track | `sources/98-kernel-academy.md` (generated) | 24 kernel families from first principles: concept diagram, plain Python reference code, why it matters, substitutes, compute/memory-bound character |
 
 Chapters 1–5 are the linear spine (each assumes the previous ones; Chapter 3's matmul is
 Chapter 4's training work and Chapter 5's transformer). Chapter 6 bridges to the Kernel
 Academy track, which assumes Chapters 1–5. Chapter 7 stands alone after Chapter 3.
+Chapters 9–10 are the "open the hood" pair: Ch.9 teaches the CPU discipline on MIPS and
+RISC-V, Ch.10 applies the same lens to a full-stack open GPU (Vortex), and both feed the
+Kernel Academy track and Ch.2/Ch.6.
 
 ## Where each subproject plugs in
 
@@ -54,7 +60,7 @@ Academy track, which assumes Chapters 1–5. Chapter 7 stands alone after Chapte
 
 ## Sources and generation
 
-- Basics chapters (`sources/01`–`07`) are hand-maintained Markdown, Feynman-style:
+- Basics chapters (`sources/01`–`10`) are hand-maintained Markdown, Feynman-style:
   analogy first, formalism second, worked micro-example always, no unexplained jargon.
   New jargon must be defined where first used or linked to the chapter that defines it.
 - The Kernel Academy track (`sources/98-kernel-academy.md` + `assets/fig-*.svg`) is

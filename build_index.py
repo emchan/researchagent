@@ -48,6 +48,13 @@ PROJECTS = [
         source_url="disruptive/README.md",
     ),
     Project(
+        slug="evolution",
+        name="evolution",
+        published_url=f"{PUBLISHED_ROOT}/evolution/",
+        local_url="evolution/README.md",
+        source_url="evolution/README.md",
+    ),
+    Project(
         slug="llm",
         name="llm",
         published_url=f"{PUBLISHED_ROOT}/llm/",
@@ -103,6 +110,7 @@ ONELINE = {
     "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it.",
     "applications": "Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.",
     "disruptive": "Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.",
+    "evolution": "The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur.",
     "llm": "Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.",
     "aihw": "AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.",
     "hwaccel": "Real-world hardware acceleration — kernel catalogs, per-project findings, backend gaps, and repository evidence.",
@@ -199,11 +207,25 @@ def agentic_outline(text: str) -> list[str]:
     return items
 
 
+def academy_outline(text: str) -> list[str]:
+    """Academy curriculum table rows: | # | Chapter | ... |."""
+    items: list[str] = []
+    for line in text.splitlines():
+        m = re.match(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|", line)
+        if not m:
+            continue
+        num, chapter = m.group(1), m.group(2).strip()
+        items.append(f"Ch. {num}: {chapter}")
+    return items
+
+
 def project_outline(project_slug: str, text: str) -> list[str]:
     if project_slug == "llm":
         items = llm_outline(text)
     elif project_slug == "agentic-ecosystem":
         items = agentic_outline(text)
+    elif project_slug == "academy":
+        items = academy_outline(text)
     else:
         items = procedure_outline(text)
 

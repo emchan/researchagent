@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" width="940" height="300" role="img" aria-label="Vortex vs commercial GPU memory hierarchy">
+<style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}.box{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.3}.acc{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.3}.warn{fill:#fde8d7;stroke:#b45309;stroke-width:1.3}.lat{fill:#f3e8ff;stroke:#7c3aed;stroke-width:1.2}.grey{fill:#eef2f6;stroke:#94a3b8;stroke-width:1.2}.arr{stroke:#1f3b5c;stroke-width:1.4;fill:none;marker-end:url(#a)}.arrg{stroke:#64748b;stroke-width:1.3;fill:none;marker-end:url(#ag)}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b5c"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="0" y="0" width="940" height="300" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26" text-anchor="start">Memory hierarchy: Vortex mirrors the commercial GPU layout</text>
+<text class="b" x="120" y="56" text-anchor="middle" font-weight="600">Vortex (per core → global)</text>
+<rect class="acc" x="30.0" y="70" width="180" height="30" rx="6"/>
+<text class="s" x="120" y="89" text-anchor="middle">Registers (per thread)</text>
+<text class="s" x="218.0" y="89" text-anchor="start">~0 cyc</text>
+<rect class="box" x="-10.0" y="108" width="260" height="30" rx="6"/>
+<text class="s" x="120" y="127" text-anchor="middle">L1 I/D cache + shared memory / scratchpad</text>
+<text class="s" x="258.0" y="127" text-anchor="start">on-chip</text>
+<rect class="warn" x="10.0" y="146" width="220" height="30" rx="6"/>
+<text class="s" x="120" y="165" text-anchor="middle">L2 (cluster-shared)</text>
+<text class="s" x="238.0" y="165" text-anchor="start">cluster</text>
+<rect class="warn" x="20.0" y="184" width="200" height="30" rx="6"/>
+<text class="s" x="120" y="203" text-anchor="middle">L3 (optional)</text>
+<text class="s" x="228.0" y="203" text-anchor="start">cluster</text>
+<rect class="lat" x="-30.0" y="222" width="300" height="30" rx="6"/>
+<text class="s" x="120" y="241" text-anchor="middle">Global memory (DDR / HBM)</text>
+<text class="s" x="278.0" y="241" text-anchor="start">off-chip</text>
+<text class="b" x="640" y="56" text-anchor="middle" font-weight="600">NVIDIA / AMD GPU</text>
+<rect class="acc" x="550.0" y="70" width="180" height="30" rx="6"/>
+<text class="s" x="640" y="89" text-anchor="middle">Registers (per thread)</text>
+<text class="s" x="738.0" y="89" text-anchor="start">~0 cyc</text>
+<rect class="box" x="500.0" y="108" width="280" height="30" rx="6"/>
+<text class="s" x="640" y="127" text-anchor="middle">Shared memory / LDS (per SM/CU block)</text>
+<text class="s" x="788.0" y="127" text-anchor="start">on-chip</text>
+<rect class="warn" x="520.0" y="146" width="240" height="30" rx="6"/>
+<text class="s" x="640" y="165" text-anchor="middle">L1 / L2 (per SM or GPU-wide)</text>
+<text class="s" x="768.0" y="165" text-anchor="start">on-chip</text>
+<rect class="lat" x="500.0" y="184" width="280" height="30" rx="6"/>
+<text class="s" x="640" y="203" text-anchor="middle">Global memory: GDDR / HBM</text>
+<text class="s" x="788.0" y="203" text-anchor="start">off-chip</text>
+<path class="arrg" d="M300,85 L470,85"/>
+<path class="arrg" d="M380,123 L500,123"/>
+<path class="arrg" d="M360,161 L520,161"/>
+<path class="arrg" d="M420,199 L500,199"/>
+<text class="s" x="18" y="284" text-anchor="start">Same ideas as Ch.2: coalescing, occupancy, and a wide fast memory feed the crowd; Vortex just lets you see (and change) every level.</text>
+</svg>
