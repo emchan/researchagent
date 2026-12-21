@@ -488,6 +488,7 @@ def IOp.toIBin : IOp → IBin
   | .or => .or
   | .xor => .xor
   | .sdiv | .udiv => .div
+  | .srem => .rem
   | .smod | .umod => .rem
   | _ => .add
 

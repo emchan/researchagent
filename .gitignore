@@ -23,3 +23,5 @@ hwaccel/docs/static-analysis.html
 tensorverify/spirv/radv-validation/fa_spv_harness
 tensorverify/spirv/radv-validation/fa_spv_harness_dbg
 tensorverify/spirv/radv-validation/vkenum
+# glslang release toolchain (regenerable by fetch_and_build.sh / release download)
+tensorverify/spirv/producer/toolchain/

@@ -1,0 +1,12 @@
+[ 2581.016275] amdgpu 0000:64:00.0: Ring comp_1.2.0 reset succeeded
+[ 2581.016277] amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+[ 2587.671674] amdgpu 0000:64:00.0: ring comp_1.1.0 timeout, signaled seq=17320, emitted seq=17321
+[ 2587.671680] amdgpu 0000:64:00.0: Starting comp_1.1.0 ring reset
+[ 2587.671687] amdgpu 0000:64:00.0: reset compute queue (1:1:0)
+[ 2587.671870] amdgpu 0000:64:00.0: Ring comp_1.1.0 reset succeeded
+[ 2587.671872] amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+[ 2664.790992] amdgpu 0000:64:00.0: ring comp_1.2.0 timeout, signaled seq=4827, emitted seq=4828
+[ 2664.790998] amdgpu 0000:64:00.0: Starting comp_1.2.0 ring reset
+[ 2664.791006] amdgpu 0000:64:00.0: reset compute queue (1:2:0)
+[ 2664.791178] amdgpu 0000:64:00.0: Ring comp_1.2.0 reset succeeded
+[ 2664.791181] amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset

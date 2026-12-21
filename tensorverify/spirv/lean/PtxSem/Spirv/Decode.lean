@@ -234,6 +234,9 @@ def decodeOp (ri : RawInst) : Except String Op :=
   | 23 => match os with
     | id :: c :: n :: _ => .ok (.typeVector id c n)
     | _ => .error "OpTypeVector"
+  | 24 => match os with
+    | ty :: c :: n :: _ => .ok (.typeMatrix ty c n)
+    | _ => .error "OpTypeMatrix"
   | 32 => match os with
     | id :: sc :: p :: _ =>
       match StorageClass.fromNat? sc with
@@ -263,7 +266,8 @@ def decodeOp (ri : RawInst) : Except String Op :=
   | 134 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .udiv ty id a b) | _ => .error "OpUDiv"
   | 135 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .sdiv ty id a b) | _ => .error "OpSDiv"
   | 137 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .umod ty id a b) | _ => .error "OpUMod"
-  | 138 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .smod ty id a b) | _ => .error "OpSRem"
+  | 138 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .srem ty id a b) | _ => .error "OpSRem"
+  | 139 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .smod ty id a b) | _ => .error "OpSMod"
   | 199 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .and ty id a b) | _ => .error "OpBitwiseAnd"
   | 197 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .or ty id a b) | _ => .error "OpBitwiseOr"
   | 198 => match os with | ty :: id :: a :: b :: _ => .ok (.ibin .xor ty id a b) | _ => .error "OpBitwiseXor"
@@ -305,6 +309,7 @@ def decodeOp (ri : RawInst) : Except String Op :=
   | 127 => match os with | ty :: id :: a :: _ => .ok (.fneg ty id a) | _ => .error "OpFNegate"
   | 168 => match os with | ty :: id :: a :: _ => .ok (.logicalNot ty id a) | _ => .error "OpLogicalNot"
   | 83  => match os with | ty :: id :: a :: _ => .ok (.copy ty id a) | _ => .error "OpCopyObject"
+  | 400 => match os with | ty :: id :: a :: _ => .ok (.copy ty id a) | _ => .error "OpCopyLogical"
   | 167 => match os with | ty :: id :: a :: b :: _ => .ok (.logicalAnd ty id a b) | _ => .error "OpLogicalAnd"
   | 166 => match os with | ty :: id :: a :: b :: _ => .ok (.logicalOr ty id a b) | _ => .error "OpLogicalOr"
   | 169 => match os with
@@ -409,9 +414,11 @@ def decodeOp (ri : RawInst) : Except String Op :=
     | _ => .error "OpGroupNonUniformIAdd"
   | 350 => match os with
     | ty :: id :: v :: sc :: gop :: cl :: _ => .ok (.groupFAdd ty id v sc gop cl)
+    | ty :: id :: v :: sc :: gop :: [] => .ok (.groupFAdd ty id v sc gop 0)
     | _ => .error "OpGroupNonUniformFAdd"
   | 358 => match os with
     | ty :: id :: v :: sc :: gop :: cl :: _ => .ok (.groupFMax ty id v sc gop cl)
+    | ty :: id :: v :: sc :: gop :: [] => .ok (.groupFMax ty id v sc gop 0)
     | _ => .error "OpGroupNonUniformFMax"
   | _ => .error s!"unmapped opcode {ri.opcode}"
 

@@ -124,6 +124,7 @@ inductive IOp
   | sdiv
   | udiv
   | smod
+  | srem
   | umod
   | and
   | or
