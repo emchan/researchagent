@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-21",
   "sources": {
     "measured": "opencode.db session_v2, directories /mnt/f/researchagent* and /content (includes local Qwen4 sessions run via OpenCode)",
     "container_runs_estimate": {
@@ -12,12 +12,12 @@
   },
   "measured": {
     "sessions": 96,
-    "input": 509593532,
-    "output": 3794548,
-    "reasoning": 3986948,
+    "input": 617439692,
+    "output": 4301173,
+    "reasoning": 6321925,
     "cache_read": 925803377,
     "cache_write": 9299619,
-    "busy_ns": 172486660022100
+    "busy_ns": 172486964089394
   },
   "error_correction_proxy": {
     "input": 137241924,
@@ -25,11 +25,11 @@
     "reasoning": 954363
   },
   "container_runs_estimate": {
-    "waves": 16,
-    "attempts": 48.0,
-    "input": 120000000,
-    "output": 1440000,
-    "reasoning": 1200000,
+    "waves": 18,
+    "attempts": 54.0,
+    "input": 135000000,
+    "output": 1620000,
+    "reasoning": 1350000,
     "assumptions": {
       "attempts_per_wave": 3.0,
       "input_tokens_per_attempt": 2500000,
@@ -39,9 +39,9 @@
     }
   },
   "totals": {
-    "input": 629593532,
-    "output_writing": 5234548,
-    "thinking": 5186948,
+    "input": 752439692,
+    "output_writing": 5921173,
+    "thinking": 7671925,
     "cache_read": 925803377,
     "cache_write": 9299619,
     "error_correction_proxy_input": 137241924,
@@ -53,9 +53,9 @@
     "busy_hours_estimate": 47.9,
     "electricity_usd_estimate": 1.8,
     "hypothetical_api_prices_usd": {
-      "Claude Sonnet-class (e.g. $3/$15 per M)": 2245.04,
-      "GPT-4o-class (e.g. $2.50/$10 per M)": 2783.58,
-      "Gemini Flash-class (e.g. $0.30/$2.50 per M)": 271.4
+      "Claude Sonnet-class (e.g. $3/$15 per M)": 2623.88,
+      "GPT-4o-class (e.g. $2.50/$10 per M)": 3097.57,
+      "Gemini Flash-class (e.g. $0.30/$2.50 per M)": 309.97
     },
     "note": "everything was built with local AI (Qwen4), so the real spend is electricity only; the API figures are what the same token volume would cost at popular list prices"
   }

@@ -46,16 +46,19 @@ pre code .tok-fn{color:#0b63d6}
 pre code .tok-str{color:#0e7a41}
 pre code .tok-num{color:#b45309}
 pre code .tok-com{color:#6b7280;font-style:italic}
+pre code .tok-reg{color:#0e7490}
 html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}
 html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}
 html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}
 html[data-theme="dark"] pre code .tok-num{color:#f0c36b}
 html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="dark"] pre code .tok-reg{color:#67e8f9}
 @media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}
 html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}
 html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}
 html[data-theme="auto"] pre code .tok-num{color:#f0c36b}
-html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}}
+html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="auto"] pre code .tok-reg{color:#67e8f9}}
 .tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
 table{border-collapse:collapse;width:100%;background:var(--panel)}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
@@ -586,17 +589,17 @@ print(y)                  # 30  (= 1 + 4 + 9 + 16, the unsplit result)</code></p
 <ul><li><strong>MIPS J-type</strong>: <code>opcode(6) | target(26)</code> — <code>j</code>, <code>jal</code>.</li><li><strong>RISC-V</strong>: the same 32-bit word, but split into `opcode(7) | rd(5) | funct3(3) |</li></ul>
 <p>rs1(5) | rs2(5) | funct7(7)` for R-type, and the S/B/U/J variants move the immediate around so the <em>source register fields never move</em>.</p>
 <p>A concrete comparison — the same operation, <code>x = y + z</code>, in both assembly languages:</p>
-<pre><code class="language-asm"># MIPS: add two registers into a third
-    add  $t0, $t1, $t2      # $t0 = $t1 + $t2   (R-type: rd, rs, rt)
-    addi $t0, $t0, 1         # $t0 = $t0 + 1     (I-type: rt, rs, imm)
-    lw   $t3, 0($t0)         # load word; address = base($t0) + 0
-    sw   $t3, 4($t0)         # store word
+<pre><code class="language-asm"><span class="tok-com"># MIPS: add two registers into a third</span>
+    <span class="tok-kw">add</span>  <span class="tok-reg">$t0</span>, <span class="tok-reg">$t1</span>, <span class="tok-reg">$t2</span>      <span class="tok-com"># $t0 = $t1 + $t2   (R-type: rd, rs, rt)</span>
+    <span class="tok-kw">addi</span> <span class="tok-reg">$t0</span>, <span class="tok-reg">$t0</span>, <span class="tok-num">1</span>         <span class="tok-com"># $t0 = $t0 + 1     (I-type: rt, rs, imm)</span>
+    <span class="tok-kw">lw</span>   <span class="tok-reg">$t3</span>, <span class="tok-num">0</span>(<span class="tok-reg">$t0</span>)         <span class="tok-com"># load word; address = base($t0) + 0</span>
+    <span class="tok-kw">sw</span>   <span class="tok-reg">$t3</span>, <span class="tok-num">4</span>(<span class="tok-reg">$t0</span>)         <span class="tok-com"># store word</span>
 
-# RISC-V: the same thing, note the operand order and x-registers
-    add  x5, x6, x7          # x5 = x6 + x7   (rd, rs1, rs2)
-    addi x5, x5, 1
-    lw   x28, 0(x5)          # load; ABI name sp = x2
-    sw   x28, 4(x5)</code></pre>
+<span class="tok-com"># RISC-V: the same thing, note the operand order and x-registers</span>
+    <span class="tok-kw">add</span>  <span class="tok-reg">x5</span>, <span class="tok-reg">x6</span>, <span class="tok-reg">x7</span>          <span class="tok-com"># x5 = x6 + x7   (rd, rs1, rs2)</span>
+    <span class="tok-kw">addi</span> <span class="tok-reg">x5</span>, <span class="tok-reg">x5</span>, <span class="tok-num">1</span>
+    <span class="tok-kw">lw</span>   <span class="tok-reg">x28</span>, <span class="tok-num">0</span>(<span class="tok-reg">x5</span>)          <span class="tok-com"># load; ABI name sp = x2</span>
+    <span class="tok-kw">sw</span>   <span class="tok-reg">x28</span>, <span class="tok-num">4</span>(<span class="tok-reg">x5</span>)</code></pre>
 <p>Notice the RISC-V <code>add rd, rs1, rs2</code> order (<code>destination first</code>) versus MIPS <code>add rd, rs, rt</code>. That single convention difference trips up every port.</p>
 <h3 id="94-registers-and-calling-conventions">9.4 Registers and calling conventions <a class="perma" href="#94-registers-and-calling-conventions">#</a></h3>
 <p>Both architectures give you 32 general-purpose registers, and both <strong>hardwire register 0 to zero</strong> — writing to it is discarded, reading it yields 0. That &quot;free&quot; zero is used constantly (<code>add rd, rs, zero</code> is a move; <code>beq rs, zero, target</code> is &quot;if rs == 0 branch&quot;).</p>
@@ -627,36 +630,36 @@ print(y)                  # 30  (= 1 + 4 + 9 + 16, the unsplit result)</code></p
 <figure class="fig"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MjAgMjYwIiB3aWR0aD0iOTIwIiBoZWlnaHQ9IjI2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDUFUgZmV0Y2gtZGVjb2RlLWV4ZWN1dGUgYW5kIG1lbW9yeSBoaWVyYXJjaHkiPgo8c3R5bGU+dGV4dHtmb250LWZhbWlseTpTZWdvZSBVSSxEZWphVnUgU2FucyxBcmlhbCxzYW5zLXNlcmlmfS50e2ZvbnQtc2l6ZToxNXB4O2ZvbnQtd2VpZ2h0OjYwMDtmaWxsOiMxZjNiNWN9LmJ7Zm9udC1zaXplOjEycHg7ZmlsbDojMGYxNzJhfS5ze2ZvbnQtc2l6ZToxMXB4O2ZpbGw6IzQ3NTU2OX0KLmJveHtmaWxsOiNlOGYwZmI7c3Ryb2tlOiMxZjNiNWM7c3Ryb2tlLXdpZHRoOjEuM30uYWNje2ZpbGw6I2Q4ZjNlMztzdHJva2U6IzJkNmE0ZjtzdHJva2Utd2lkdGg6MS4zfS53YXJue2ZpbGw6I2ZkZThkNztzdHJva2U6I2I0NTMwOTtzdHJva2Utd2lkdGg6MS4zfS5sYXR7ZmlsbDojZjNlOGZmO3N0cm9rZTojN2MzYWVkO3N0cm9rZS13aWR0aDoxLjJ9Ci5hcnJ7c3Ryb2tlOiMxZjNiNWM7c3Ryb2tlLXdpZHRoOjEuNDtmaWxsOm5vbmU7bWFya2VyLWVuZDp1cmwoI2EpfTwvc3R5bGU+CjxkZWZzPjxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiMxZjNiNWMiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI5MjAiIGhlaWdodD0iMjYwIiByeD0iMTAiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2RiZTNlYyIvPgo8dGV4dCBjbGFzcz0idCIgeD0iMTgiIHk9IjI2Ij5DUFU6IGZldGNo4oCTZGVjb2Rl4oCTZXhlY3V0ZSBsb29wLCBmZWQgYnkgYSBtZW1vcnkgaGllcmFyY2h5PC90ZXh0Pgo8dGV4dCBjbGFzcz0iYiIgeD0iNzAiIHk9IjU4IiBmb250LXdlaWdodD0iNjAwIj5UaGUgbG9vcCAoYmlsbGlvbnMgb2YgdGltZXMvc2Vjb25kKTwvdGV4dD4KPHJlY3QgY2xhc3M9ImJveCIgeD0iMzAiIHk9IjcyIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQ0IiByeD0iOCIvPjx0ZXh0IGNsYXNzPSJiIiB4PSI5MCIgeT0iOTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEuIEZldGNoPC90ZXh0Pgo8cGF0aCBjbGFzcz0iYXJyIiBkPSJNMTUwLDk0IEwxODUsOTQiLz48cmVjdCBjbGFzcz0iYm94IiB4PSIxODUiIHk9IjcyIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQ0IiByeD0iOCIvPjx0ZXh0IGNsYXNzPSJiIiB4PSIyNDUiIHk9Ijk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yLiBEZWNvZGU8L3RleHQ+CjxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0zMDUsOTQgTDM0MCw5NCIvPjxyZWN0IGNsYXNzPSJhY2MiIHg9IjM0MCIgeT0iNzIiIHdpZHRoPSIxMjAiIGhlaWdodD0iNDQiIHJ4PSI4Ii8+PHRleHQgY2xhc3M9ImIiIHg9IjQwMCIgeT0iOTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMuIEV4ZWN1dGU8L3RleHQ+CjxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik00MDAsMTE2IEw0MDAsMTQwIEw5MCwxNDAgTDkwLDExNiIvPgo8dGV4dCBjbGFzcz0icyIgeD0iMjQ1IiB5PSIxNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnN0YXRlIChyZWdpc3RlcnMgLyBQQykgZmVlZHMgbmV4dCBpdGVyYXRpb248L3RleHQ+Cgo8dGV4dCBjbGFzcz0iYiIgeD0iNjIwIiB5PSI1OCIgZm9udC13ZWlnaHQ9IjYwMCI+TWVtb3J5IGhpZXJhcmNoeSAoc21hbGwvZmFzdCDihpIgYmlnL3Nsb3cpPC90ZXh0Pgo8cG9seWdvbiBjbGFzcz0iYWNjIiBwb2ludHM9IjcwMCw3MCA3ODAsNzAgODAwLDEwMCA2ODAsMTAwIi8+PHRleHQgY2xhc3M9ImIiIHg9Ijc0MCIgeT0iOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJlZ2lzdGVyczwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iODMwIiB5PSI5MCI+fmN5Y2xlczwvdGV4dD4KPHBvbHlnb24gY2xhc3M9ImJveCIgcG9pbnRzPSI2ODAsMTA0IDgwMCwxMDQgODI1LDEzNiA2NTUsMTM2Ii8+PHRleHQgY2xhc3M9ImIiIHg9Ijc0MCIgeT0iMTI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5MMS9MMi9MMyBjYWNoZTwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iODM1IiB5PSIxMjUiPn5uczwvdGV4dD4KPHBvbHlnb24gY2xhc3M9Indhcm4iIHBvaW50cz0iNjU1LDE0MCA4MjUsMTQwIDg1NSwxNzYgNjI1LDE3NiIvPjx0ZXh0IGNsYXNzPSJiIiB4PSI3NDAiIHk9IjE2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RFJBTSAoUkFNKTwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iODM1IiB5PSIxNjMiPn4xMDAgbnM8L3RleHQ+Cjxwb2x5Z29uIGNsYXNzPSJsYXQiIHBvaW50cz0iNjI1LDE4MCA4NTUsMTgwIDg4NSwyMTYgNTk1LDIxNiIvPjx0ZXh0IGNsYXNzPSJiIiB4PSI3NDAiIHk9IjIwMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U1NEIC8gZGlzazwvdGV4dD48dGV4dCBjbGFzcz0icyIgeD0iODQ1IiB5PSIyMDMiPsK1c+KAk21zPC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iMTgiIHk9IjI0NCI+UGVyZiBydWxlOiBrZWVwIGhvdCBkYXRhIGhpZ2ggaW4gdGhlIHB5cmFtaWQuIEEgY2FjaGUgbWlzcyBjYW4gY29zdCB+MTAweCBhIHJlZ2lzdGVyIGFjY2Vzcy48L3RleHQ+Cjwvc3ZnPgo=" alt="CPU fetch-decode-execute loop and memory hierarchy"><figcaption><b>Figure 10.6:</b> CPU fetch-decode-execute loop and memory hierarchy</figcaption></figure>
 <h3 id="97-what-a-real-risc-v-program-looks-like">9.7 What a real RISC-V program looks like <a class="perma" href="#97-what-a-real-risc-v-program-looks-like">#</a></h3>
 <p>The same &quot;sum an array&quot; kernel in both assembly languages, to make the correspondence concrete:</p>
-<pre><code class="language-asm"># ---- MIPS: sum int array a[0..n) into v0 -------------------------
-#   $a0 = base, $a1 = n, $v0 = sum
-        addi  $v0, $zero, 0        # sum = 0
-        addi  $t0, $zero, 0        # i = 0
-loop:
-        beq   $t0, $a1, end        # if i == n, done (delay slot next)
-        sll   $t1, $t0, 2          # t1 = i*4 (word offset)
-        add   $t2, $a0, $t1        # t2 = &amp;a[i]
-        lw    $t3, 0($t2)          # load a[i]
-        add   $v0, $v0, $t3        # sum += a[i]
-        addi  $t0, $t0, 1          # i++
-        j     loop
-end:
-        # $v0 holds the sum; jr $ra to return
+<pre><code class="language-asm"><span class="tok-com"># ---- MIPS: sum int array a[0..n) into v0 -------------------------</span>
+<span class="tok-com">#   $a0 = base, $a1 = n, $v0 = sum</span>
+        <span class="tok-kw">addi</span>  <span class="tok-reg">$v0</span>, <span class="tok-reg">$zero</span>, <span class="tok-num">0</span>        <span class="tok-com"># sum = 0</span>
+        <span class="tok-kw">addi</span>  <span class="tok-reg">$t0</span>, <span class="tok-reg">$zero</span>, <span class="tok-num">0</span>        <span class="tok-com"># i = 0</span>
+<span class="tok-kw">loop:</span>
+        <span class="tok-kw">beq</span>   <span class="tok-reg">$t0</span>, <span class="tok-reg">$a1</span>, end        <span class="tok-com"># if i == n, done (delay slot next)</span>
+        <span class="tok-kw">sll</span>   <span class="tok-reg">$t1</span>, <span class="tok-reg">$t0</span>, <span class="tok-num">2</span>          <span class="tok-com"># t1 = i*4 (word offset)</span>
+        <span class="tok-kw">add</span>   <span class="tok-reg">$t2</span>, <span class="tok-reg">$a0</span>, <span class="tok-reg">$t1</span>        <span class="tok-com"># t2 = &amp;a[i]</span>
+        <span class="tok-kw">lw</span>    <span class="tok-reg">$t3</span>, <span class="tok-num">0</span>(<span class="tok-reg">$t2</span>)          <span class="tok-com"># load a[i]</span>
+        <span class="tok-kw">add</span>   <span class="tok-reg">$v0</span>, <span class="tok-reg">$v0</span>, <span class="tok-reg">$t3</span>        <span class="tok-com"># sum += a[i]</span>
+        <span class="tok-kw">addi</span>  <span class="tok-reg">$t0</span>, <span class="tok-reg">$t0</span>, <span class="tok-num">1</span>          <span class="tok-com"># i++</span>
+        <span class="tok-kw">j</span>     loop
+<span class="tok-kw">end:</span>
+        <span class="tok-com"># $v0 holds the sum; jr $ra to return</span>
 
-# ---- RISC-V: identical logic, cleaner ------------------------------
-#   a0 = base, a1 = n, a0 = sum on return
-        li    t0, 0                # sum = 0   (pseudo: addi x0)
-        li    t1, 0                # i = 0
-loop:
-        beq   t1, a1, end          # no delay slot — branch is exact
-        slli  t2, t1, 2            # t2 = i*4
-        add   t3, a0, t2
-        lw    t4, 0(t3)
-        add   t0, t0, t4
-        addi  t1, t1, 1
-        j     loop
-end:
-        mv    a0, t0               # return sum in a0
-        ret                        # pseudo: jalr x0, 0(ra)</code></pre>
+<span class="tok-com"># ---- RISC-V: identical logic, cleaner ------------------------------</span>
+<span class="tok-com">#   a0 = base, a1 = n, a0 = sum on return</span>
+        <span class="tok-kw">li</span>    t0, <span class="tok-num">0</span>                <span class="tok-com"># sum = 0   (pseudo: addi x0)</span>
+        <span class="tok-kw">li</span>    t1, <span class="tok-num">0</span>                <span class="tok-com"># i = 0</span>
+<span class="tok-kw">loop:</span>
+        <span class="tok-kw">beq</span>   t1, a1, end          <span class="tok-com"># no delay slot — branch is exact</span>
+        slli  t2, t1, <span class="tok-num">2</span>            <span class="tok-com"># t2 = i*4</span>
+        <span class="tok-kw">add</span>   t3, a0, t2
+        <span class="tok-kw">lw</span>    t4, <span class="tok-num">0</span>(t3)
+        <span class="tok-kw">add</span>   t0, t0, t4
+        <span class="tok-kw">addi</span>  t1, t1, <span class="tok-num">1</span>
+        <span class="tok-kw">j</span>     loop
+<span class="tok-kw">end:</span>
+        <span class="tok-kw">mv</span>    a0, t0               <span class="tok-com"># return sum in a0</span>
+        ret                        <span class="tok-com"># pseudo: jalr x0, 0(ra)</span></code></pre>
 <p>The RISC-V version is a line shorter per loop because there is no delay slot to fill and the pseudo-instructions (<code>li</code>, <code>mv</code>, <code>ret</code>) hide the awkward encodings. That is the practical payoff of the design choices in §9.3 and §9.6.</p>
 <h3 id="98-check-yourself">9.8 Check yourself <a class="perma" href="#98-check-yourself">#</a></h3>
 <ol><li>Why does RISC-V keep <code>rs1</code>/<code>rs2</code>/<code>rd</code> in the <em>same bit positions</em> across all six</li></ol>
@@ -718,21 +721,21 @@ end:
 <p>Newer Vortex releases also add a <strong>graphics fixed-function pipeline</strong> (rasteriser, texture units, output merger), <strong>hardware ray-triangle/BVH traversal</strong>, and <strong>tensor-core-style matrix units with WGMMA and 2:4 structured sparsity</strong> — i.e., Vortex has grown from a GPGPU into a full graphics + AI GPU, in the open.</p>
 <h3 id="106-a-kernel-and-the-same-kernel-in-cuda">10.6 A kernel, and the same kernel in CUDA <a class="perma" href="#106-a-kernel-and-the-same-kernel-in-cuda">#</a></h3>
 <p>Vortex&#x27;s OpenCL path means the kernel below is portable; the CUDA column is the NVIDIA spelling of the identical idea:</p>
-<pre><code class="language-c">// ---- Vortex (OpenCL 1.2) : vector add, one work-item per element ----
-__kernel void vadd(__global const float *a,
-                   __global const float *b,
-                   __global float *c, const int n) {
-    int i = get_global_id(0);          // which lane/among the wavefront
-    if (i &lt; n) c[i] = a[i] + b[i];    // one FMA per thread; coalesced
+<pre><code class="language-c"><span class="tok-com">// ---- Vortex (OpenCL 1.2) : vector add, one work-item per element ----</span>
+<span class="tok-kw">__kernel</span> <span class="tok-kw">void</span> <span class="tok-fn">vadd</span>(<span class="tok-kw">__global</span> <span class="tok-kw">const</span> <span class="tok-kw">float</span> *a,
+                   <span class="tok-kw">__global</span> <span class="tok-kw">const</span> <span class="tok-kw">float</span> *b,
+                   <span class="tok-kw">__global</span> <span class="tok-kw">float</span> *c, <span class="tok-kw">const</span> <span class="tok-kw">int</span> n) {
+    <span class="tok-kw">int</span> i = <span class="tok-kw">get_global_id</span>(<span class="tok-num">0</span>);          <span class="tok-com">// which lane/among the wavefront</span>
+    <span class="tok-kw">if</span> (i &lt; n) c[i] = a[i] + b[i];    <span class="tok-com">// one FMA per thread; coalesced</span>
 }
-// host: clEnqueueNDRangeKernel(..., global_work_size = {n}, ...)
+<span class="tok-com">// host: clEnqueueNDRangeKernel(..., global_work_size = {n}, ...)</span>
 
-// ---- NVIDIA CUDA : the same kernel --------------------------------
-__global__ void vadd(const float *a, const float *b, float *c, int n) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;   // same idea, vendor names
-    if (i &lt; n) c[i] = a[i] + b[i];
+<span class="tok-com">// ---- NVIDIA CUDA : the same kernel --------------------------------</span>
+<span class="tok-kw">__global__</span> <span class="tok-kw">void</span> <span class="tok-fn">vadd</span>(<span class="tok-kw">const</span> <span class="tok-kw">float</span> *a, <span class="tok-kw">const</span> <span class="tok-kw">float</span> *b, <span class="tok-kw">float</span> *c, <span class="tok-kw">int</span> n) {
+    <span class="tok-kw">int</span> i = <span class="tok-kw">blockIdx</span>.x * <span class="tok-kw">blockDim</span>.x + <span class="tok-kw">threadIdx</span>.x;   <span class="tok-com">// same idea, vendor names</span>
+    <span class="tok-kw">if</span> (i &lt; n) c[i] = a[i] + b[i];
 }
-// host: vadd&lt;&lt;&lt;(n+255)/256, 256&gt;&gt;&gt;(a, b, c, n);</code></pre>
+<span class="tok-com">// host: vadd&lt;&lt;&lt;(n+255)/256, 256&gt;&gt;&gt;(a, b, c, n);</span></code></pre>
 <p>The structure is identical: a grid of threads, each computing one element, coalesced global loads/stores. Vortex just calls the group a <strong>wavefront</strong> and lets you inspect the thread mask with <code>tmc</code>; CUDA calls it a <strong>warp</strong> and hides the mask. That is the whole difference between &quot;using a GPU&quot; and &quot;owning one.&quot;</p>
 <h3 id="107-why-a-textbook-gpu-matters">10.7 Why a &quot;textbook GPU&quot; matters <a class="perma" href="#107-why-a-textbook-gpu-matters">#</a></h3>
 <ul><li><strong>Education.</strong> You can teach GPU architecture from source instead of slides: the ISA is</li></ul>
