@@ -592,7 +592,7 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
       match inst with
       | 1 | 4 | 21 | 27 =>
         match args with
-        | arg :: _ => .ok (.extInst ty r set arg inst)
+        | arg :: _ => .ok (.extInst ty r set inst arg)
         | _ => .error "OpExtInst: missing operand"
       | 26 | 40 =>
         match args with
