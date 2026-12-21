@@ -205,12 +205,12 @@ Run this task before pushing to `main`:
    `hwaccel/docs/snippets.md`. When quoting a scan result or error message inside Markdown,
    paraphrase the literal token in words instead of copying it verbatim into prose.
 3. **Regenerate after any generator or source edit:** `python3 build_index.py` (root index) and,
-   as applicable, `hwaccel/helpers/make_findings_html.py`, `hwaccel/helpers/make_sa_html.py`,
-   `hwaccel/helpers/make_static_html.py`. Then verify every subpage still back-links to its main
-   report page at its own directory depth. Re-run `researchagent-check-liquid` after
-   regeneration (generators and agents append to `*.md` logs too).
-4. **Check the staged set:** `git status --short` must not include junk, session dumps, symlinks,
-   or `hwaccel/docs/static-analysis.html` (deliberately untracked — see `.gitignore`).
+   as applicable, `hwaccel/helpers/make_findings_html.py`. Then verify every subpage still
+   back-links to its main report page at its own directory depth. Re-run
+   `researchagent-check-liquid` after regeneration (generators and agents append to `*.md` logs
+   too).
+4. **Check the staged set:** `git status --short` must not include junk, session dumps, or
+   symlinks.
 5. **Push and watch the build:** a failed Pages build reports the file and line (for example
    `Liquid syntax error (line 5161): Tag '{%' was not properly terminated`); fix and push again
    before merging `draft` into `main`.

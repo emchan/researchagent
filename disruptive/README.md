@@ -185,7 +185,7 @@ Known starting points, verify current paths:
   AI-found bugs. Check primary disclosures (vendor/lab advisories, CVE records), benchmark
   and evaluation papers, and reproduction evidence; severity and exploitability claims
   `reported` until primary-checked or reproduced in `hwaccel/`. Canonical homes once
-  checked: benchmarks/applications in `applications/`, static-analysis/kernel evidence in
+  checked: benchmarks/applications in `applications/`, kernel evidence in
   `hwaccel/`, methods in `llm/`, formal-verification overlap in `tensorverify/`.
 - **Security of AI-generated code (topic watch):** vulnerabilities introduced by AI-generated
   code (insecure patterns, hallucinated APIs and dependencies/package confusion, secret
@@ -193,7 +193,7 @@ Known starting points, verify current paths:
   sandboxed execution, provenance/supply-chain checks). Check primary studies and benchmarks
   (vulnerable-code generation rates, scanner and CVE follow-ups), lab/vendor guidance, and
   reproduction evidence; insecurity-rate claims `reported` until primary-checked. Canonical
-  homes once checked: benchmarks in `applications/` (coding agents), static-analysis
+  homes once checked: benchmarks in `applications/` (coding agents), scanning-tooling
   evidence in `hwaccel/`, generation methods in `llm/`, formal verification of generated
   kernels in `tensorverify/`.
 - **Formal verification of AI code (topic watch):** proving properties of AI-generated and

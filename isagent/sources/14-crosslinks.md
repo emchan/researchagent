@@ -29,8 +29,7 @@ isagent. All links are relative within `/content`. Gaps are marked; nothing is i
 
 | isagent topic | hwaccel source | What it provides |
 |---|---|---|
-| kernel dispatch per backend | [`../hwaccel/README.md`](../hwaccel/README.md), [`../hwaccel/static.html`](../hwaccel/static.html), [`../hwaccel/index.html`](../hwaccel/index.html) | CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch |
-| static analysis of kernels | [`../hwaccel/static-analysis/`](../hwaccel/static.html) (per-kernel pages, aggregate in [`../hwaccel/static.html`](../hwaccel/static.html)) | kernel-level static analysis |
+| kernel dispatch per backend | [`../hwaccel/README.md`](../hwaccel/README.md), [`../hwaccel/index.html`](../hwaccel/index.html) | CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch |
 
 ## 13.4 Back-links (those repos -> isagent)
 

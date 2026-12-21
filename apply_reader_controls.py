@@ -409,7 +409,7 @@ def unify_pass():
                            capture_output=True, text=True, check=True).stdout.split()
     EXCL = ("tensorverify/references/", "llm/example-outputs/")
     FAM = (("llm/", "llm"), ("aihw/", "aihw"),
-           ("hwaccel/static-analysis/", "hwstatic"), ("hwaccel/", "hw"),
+           ("hwaccel/", "hw"),
            ("isa-sage/", "isa"), ("isagent/", "isa"),
            ("tensorverify/", "tensorverify"), ("disruptive/", "book"),
            ("agentic-ecosystem/", "book"), ("applications/", "book"),

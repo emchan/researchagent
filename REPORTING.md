@@ -36,7 +36,7 @@ User directive (2026-12-15): the `isagent` page is the best-looking page in this
   `#d6deef` in light mode; dark equivalents), system font stack, white content panels.
 - **Chrome:** shared Light/Dark/Auto theme controls persisted (no layout controls), floating
   `#ai-notice`, depth-correct back-link to the repository index, Academy foundation link.
-- **Exceptions:** the root index and `hwaccel/static.html` carry theme controls only (no
+- **Exceptions:** the root index carries theme controls only (no
   outline sidebar structure; gradient header still applies). Mirrored reference
   subpages keep their content with controls/palette injected. Interactive generator shells
   (hwaccel dashboard, isagent atlas) keep their behavior and adopt this look.

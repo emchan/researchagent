@@ -57,7 +57,7 @@
 # RESEARCHAGENT_MODEL=<provider/model> (empty disables). The "nimo" hostname is resolved on
 # the host and injected via --add-host so the container can reach it.
 #
-# What the image contains (all static-analysis dependencies this repo records as needed):
+# What the image contains (development + report-generation toolchain):
 #   gcc/g++ 13, clang 18 + clang-tidy + clang-tools (clang-check, clang-apply-replacements)
 #   + clangd + clang-format,
 #   cppcheck, shellcheck, shfmt, cmake/ninja/make/gdb, python3 + pipx with
@@ -66,7 +66,7 @@
 #   nightly + miri, git/ripgrep/jq/sqlite3/gzip, Playwright + bundled Chromium
 #   (researchagent-check-html render/formatting checker), and the OpenCode V2 binary.
 #
-# Deliberately NOT installed (documented in hwaccel/static-analysis/*/tools.md):
+# Deliberately NOT installed:
 #   CUDA toolkit (nvcc) and oneAPI (icpx/dpcpp) - multi-GB, driver-dependent; see notes below.
 #   Go toolchain - this repo has zero .go files.
 #   GPU execution / compute-sanitizer / rocprof - requires real GPUs.
@@ -319,7 +319,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PIPX_BIN_DIR=/usr/local/bin \
     PIP_NO_CACHE_DIR=1
 
-# System toolchain + every checker the repo's static-analysis matrix asks for.
+# System toolchain + linters/checkers.
 RUN @MOUNT_APT@apt-get update \
  && apt-get install -y --no-install-recommends \
       build-essential gcc g++ make cmake ninja-build pkg-config gdb \

@@ -1493,7 +1493,6 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
   <button data-tab=authors>Authors</button>
   <button data-tab=dependencies>Dependencies</button><button data-tab=callgraph>Call graph</button>
   <button data-tab=snippets>Snippets</button>
-  <a href="static.html" style="display:inline-block;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35em .8em;font-weight:600;text-decoration:none" title="Static analysis lives in its own page (25 MB aggregate kept out of this file)">Static analysis ↗</a>
 </nav>
 <div id=findbar><div id=find>
   <input id=sectionq type=search placeholder="Search all sections (e.g. softmax, SWOT, Metal)" aria-label="Search all sections" aria-controls=sectionhits autocomplete=off>
@@ -1729,10 +1728,6 @@ __PANELS__
     for mp in md_paths:
         base = os.path.basename(mp)
         if base.startswith("."):
-            continue
-        # docs/static-analysis.md is a 25 MB aggregate whose styled mirror (32 MB) is deliberately
-        # not tracked (user decision, commit 41406af); skip it to avoid recreating the blob.
-        if base == "static-analysis.md":
             continue
         html_text = number_figures(md_to_html(open(mp, errors="replace").read()))
         html_text = rebase_relative_links(html_text, os.path.dirname(mp))

@@ -16,9 +16,6 @@ session-*.json
 # environment-specific clone symlink (points outside the repo)
 hwaccel/git-repos
 
-# deliberately untracked: 32 MB rendered mirror of docs/static-analysis.md (user decision)
-hwaccel/docs/static-analysis.html
-
 # radv-validation build artifacts (sources are tracked; rebuild per runbook)
 tensorverify/spirv/radv-validation/fa_spv_harness
 tensorverify/spirv/radv-validation/fa_spv_harness_dbg
