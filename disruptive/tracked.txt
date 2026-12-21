@@ -1,0 +1,48 @@
+# disruptive/tracked.txt — sites the disruptive crawler should revisit for new insights.
+# One URL per line; '#' lines are comments/group headers and are ignored by parsers.
+# Revisit each site on every disruptive run: diff against the last report snapshot, mine
+# new items into findings (>=10 distinct sources per topic, >=3 findings per topic floor),
+# and tag claims `reported` until primary-checked. Keep this list append-only; add new
+# high-signal sites here as they surface (see README "Source watchlist").
+
+# --- ML / AI research venues (proceedings + OpenReview) ---
+https://neurips.cc
+https://icml.cc
+https://iclr.cc
+https://openreview.net
+https://cvpr.thecvf.com
+https://arxiv.org
+
+# --- HPC / systems venues ---
+https://supercomputing.org
+https://www.usenix.org
+https://www.mlsys.org
+
+# --- Chip / hardware venues ---
+https://hc2024.hotchips.org
+
+# --- Frontier labs (org + news/research/engineering) ---
+https://github.com/openai
+https://openai.com/news/
+https://github.com/anthropics
+https://www.anthropic.com/news
+https://www.anthropic.com/research
+https://www.anthropic.com/engineering
+https://github.com/deepseek-ai
+https://www.deepseek.com/
+https://github.com/QwenLM
+https://github.com/google-deepmind
+https://github.com/google-research
+https://github.com/facebookresearch
+https://github.com/meta-llama
+https://github.com/microsoft
+
+# --- Expert secondary / aggregators (mine by specific post/edition, re-verify to primary) ---
+https://www.rohan-paul.com/
+https://magazine.sebastianraschka.com/
+https://sebastianraschka.com/
+https://hazyresearch.stanford.edu/
+https://semianalysis.com
+
+# --- World models / physical AI ---
+https://odyssey.systems/

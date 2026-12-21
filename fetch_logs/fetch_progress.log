@@ -1,0 +1,54 @@
+[25/1141] ok=20 fail={'fail': 4, '404': 1} rate=1.53/s elapsed=16s
+[50/1141] ok=42 fail={'fail': 7, '404': 1} rate=1.24/s elapsed=40s
+[75/1141] ok=67 fail={'fail': 7, '404': 1} rate=1.07/s elapsed=70s
+[100/1141] ok=92 fail={'fail': 7, '404': 1} rate=1.00/s elapsed=100s
+[125/1141] ok=117 fail={'fail': 7, '404': 1} rate=0.96/s elapsed=130s
+[150/1141] ok=140 fail={'fail': 7, '404': 3} rate=0.94/s elapsed=160s
+[175/1141] ok=165 fail={'fail': 7, '404': 3} rate=0.91/s elapsed=191s
+[200/1141] ok=190 fail={'fail': 7, '404': 3} rate=0.93/s elapsed=214s
+[225/1141] ok=210 fail={'fail': 7, '404': 3, 'skip-ct': 2, 'skip-binary': 3} rate=0.97/s elapsed=233s
+[250/1141] ok=234 fail={'fail': 8, '404': 3, 'skip-ct': 2, 'skip-binary': 3} rate=1.00/s elapsed=250s
+[275/1141] ok=258 fail={'fail': 9, '404': 3, 'skip-ct': 2, 'skip-binary': 3} rate=1.04/s elapsed=265s
+[300/1141] ok=280 fail={'fail': 12, '404': 3, 'skip-ct': 2, 'skip-binary': 3} rate=1.04/s elapsed=288s
+[325/1141] ok=302 fail={'fail': 15, '404': 3, 'skip-ct': 2, 'skip-binary': 3} rate=1.04/s elapsed=311s
+[350/1141] ok=327 fail={'fail': 15, '404': 3, 'skip-ct': 2, 'skip-binary': 3} rate=1.04/s elapsed=336s
+[375/1141] ok=351 fail={'fail': 15, '404': 4, 'skip-ct': 2, 'skip-binary': 3} rate=1.06/s elapsed=355s
+[400/1141] ok=373 fail={'fail': 18, '404': 4, 'skip-ct': 2, 'skip-binary': 3} rate=1.05/s elapsed=381s
+[425/1141] ok=398 fail={'fail': 18, '404': 4, 'skip-ct': 2, 'skip-binary': 3} rate=1.03/s elapsed=411s
+[450/1141] ok=422 fail={'fail': 18, '404': 5, 'skip-ct': 2, 'skip-binary': 3} rate=1.02/s elapsed=441s
+[475/1141] ok=446 fail={'fail': 18, '404': 6, 'skip-ct': 2, 'skip-binary': 3} rate=1.01/s elapsed=471s
+[500/1141] ok=471 fail={'fail': 18, '404': 6, 'skip-ct': 2, 'skip-binary': 3} rate=1.00/s elapsed=501s
+[525/1141] ok=495 fail={'fail': 18, '404': 7, 'skip-ct': 2, 'skip-binary': 3} rate=0.99/s elapsed=531s
+[550/1141] ok=520 fail={'fail': 18, '404': 7, 'skip-ct': 2, 'skip-binary': 3} rate=0.97/s elapsed=567s
+[575/1141] ok=544 fail={'fail': 19, '404': 7, 'skip-ct': 2, 'skip-binary': 3} rate=0.95/s elapsed=604s
+[600/1141] ok=569 fail={'fail': 19, '404': 7, 'skip-ct': 2, 'skip-binary': 3} rate=0.93/s elapsed=647s
+[625/1141] ok=594 fail={'fail': 19, '404': 7, 'skip-ct': 2, 'skip-binary': 3} rate=0.92/s elapsed=678s
+[650/1141] ok=618 fail={'fail': 19, '404': 8, 'skip-ct': 2, 'skip-binary': 3} rate=0.92/s elapsed=707s
+[675/1141] ok=642 fail={'fail': 19, '404': 9, 'skip-ct': 2, 'skip-binary': 3} rate=0.91/s elapsed=738s
+[700/1141] ok=667 fail={'fail': 19, '404': 9, 'skip-ct': 2, 'skip-binary': 3} rate=0.91/s elapsed=766s
+[725/1141] ok=692 fail={'fail': 19, '404': 9, 'skip-ct': 2, 'skip-binary': 3} rate=0.91/s elapsed=795s
+[750/1141] ok=716 fail={'fail': 19, '404': 10, 'skip-ct': 2, 'skip-binary': 3} rate=0.91/s elapsed=821s
+[775/1141] ok=736 fail={'fail': 19, '404': 14, 'skip-ct': 2, 'skip-binary': 4} rate=0.92/s elapsed=844s
+[800/1141] ok=760 fail={'fail': 19, '404': 14, 'skip-ct': 2, 'skip-binary': 5} rate=0.92/s elapsed=867s
+[825/1141] ok=783 fail={'fail': 19, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.94/s elapsed=880s
+[850/1141] ok=807 fail={'fail': 20, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.95/s elapsed=898s
+[875/1141] ok=828 fail={'fail': 24, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.96/s elapsed=909s
+[900/1141] ok=849 fail={'fail': 28, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.97/s elapsed=924s
+[925/1141] ok=857 fail={'fail': 45, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.91/s elapsed=1012s
+[950/1141] ok=857 fail={'fail': 70, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.87/s elapsed=1098s
+[975/1141] ok=857 fail={'fail': 95, '404': 16, 'skip-ct': 2, 'skip-binary': 5} rate=0.82/s elapsed=1187s
+[1000/1141] ok=867 fail={'fail': 109, '404': 17, 'skip-ct': 2, 'skip-binary': 5} rate=0.81/s elapsed=1234s
+[1025/1141] ok=886 fail={'fail': 115, '404': 17, 'skip-ct': 2, 'skip-binary': 5} rate=0.82/s elapsed=1250s
+[1050/1141] ok=909 fail={'fail': 116, '404': 17, 'skip-ct': 2, 'skip-binary': 5, 'HTTP 402': 1} rate=0.83/s elapsed=1271s
+[1075/1141] ok=926 fail={'fail': 124, '404': 17, 'skip-ct': 2, 'skip-binary': 5, 'HTTP 402': 1} rate=0.84/s elapsed=1287s
+[1100/1141] ok=949 fail={'fail': 125, '404': 18, 'skip-ct': 2, 'skip-binary': 5, 'HTTP 402': 1} rate=0.84/s elapsed=1305s
+[1125/1141] ok=974 fail={'fail': 125, '404': 18, 'skip-ct': 2, 'skip-binary': 5, 'HTTP 402': 1} rate=0.85/s elapsed=1322s
+[1141/1141] ok=988 fail={'fail': 127, '404': 18, 'skip-ct': 2, 'skip-binary': 5, 'HTTP 402': 1} rate=0.81/s elapsed=1410s
+[25/165] ok=1 fail={'404': 7, 'fail': 12, 'skip-ct': 2, 'skip-binary': 3} rate=0.85/s elapsed=29s
+[50/165] ok=7 fail={'404': 16, 'fail': 20, 'skip-ct': 2, 'skip-binary': 5} rate=0.86/s elapsed=58s
+[75/165] ok=7 fail={'404': 16, 'fail': 45, 'skip-ct': 2, 'skip-binary': 5} rate=0.58/s elapsed=129s
+[100/165] ok=7 fail={'404': 16, 'fail': 70, 'skip-ct': 2, 'skip-binary': 5} rate=0.49/s elapsed=202s
+[125/165] ok=7 fail={'404': 16, 'fail': 95, 'skip-ct': 2, 'skip-binary': 5} rate=0.45/s elapsed=280s
+[12/12] ok=11 fail={'fail': 1} rate=1.30/s elapsed=9s
+[1/1] ok=0 fail={'fail': 1} rate=0.06/s elapsed=16s
+[11/11] ok=11 fail={} rate=1.15/s elapsed=10s

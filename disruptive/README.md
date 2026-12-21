@@ -49,6 +49,16 @@ Check current sources at the report snapshot date. Re-resolve organization / rep
 from primary links; don't invent repositories, announcements, papers, benchmarks, dates, or
 results. Include source access status per shared `REPORTING`.
 
+### Tracked sites file (`tracked.txt`)
+
+[`tracked.txt`](tracked.txt) is the canonical, machine-readable list of sites the crawler must
+revisit on every run. It is plain text, one URL per line; `#` lines are group comments and are
+ignored by parsers. On each disruptive run: read `tracked.txt`, fetch/re-check every listed site,
+diff against the previous report snapshot, and mine new items into findings per the per-topic depth
+(>=10 distinct sources) + floor (>=3 findings per topic) rules above. Keep the file append-only —
+when a run surfaces a new high-signal site, add it here and mirror it in the Source watchlist; do
+not delete entries (retire by commenting out if ever needed).
+
 ### Frontier labs + influential companies
 
 **Required:** **OpenAI**, **Anthropic**, **DeepSeek**, **Qwen**, plus other influential labs and
@@ -617,3 +627,6 @@ verify per `REPORTING`.
 
 - 2026-12-14 (user): Fix **weird header indentation** on the disruptive main page (header.book /
   reader-controls alignment); verify with a rendered probe at narrow+wide viewports.
+- 2026-12-19 (user): Create `disruptive/tracked.txt` — a machine-readable list of sites to track
+  (neurips, icml, semianalysis, …); the crawler must revisit those sites for new insights on every
+  run. Keep it append-only and mirror new high-signal sites into the Source watchlist.

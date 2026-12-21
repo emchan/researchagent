@@ -1,0 +1,280 @@
+fail:ConnectionError	http://127.0.0.1:8080
+fail:ConnectionError	http://localhost:3000/v1
+fail:ConnectionError	http://127.0.0.1:8080/generate
+fail:ConnectionError	http://localhost:8080/v1/
+404	https://api-docs.deepseek.com/news/
+fail:HTTP 403	http://www.w3.org/1999/xlink
+fail:HTTP 403	http://www.w3.org/2000/svg
+fail:HTTP 403	http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd
+404	https://arxiv.org/abs/2612.05654}
+404	https://arxiv.org/html/
+skip-ct	https://bend-lang.com/install.sh
+skip-binary	https://cdn.jsdelivr.net/npm/chart.js
+skip-binary	https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js
+skip-binary	https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js
+skip-ct	https://cdrdv2.intel.com/v1/dl/getContent/723498
+fail:HTTP 403	https://blogs.oracle.com/cloud-infrastructure/oci-achieves-nvidia-exemplar-cloud
+fail:HTTP 403	https://cdrdv2-public.intel.com/819797/355828
+fail:HTTP 403	https://developer.arm.com/documentation/102023/0000
+fail:HTTP 403	https://developer.arm.com/documentation/102420/0200
+fail:HTTP 403	https://developer.arm.com/documentation/102685/0000
+fail:HTTP 403	https://developer.arm.com/documentation/109246/latest/
+fail:SSLError	https://docs.graphcore.ai/projects/ipu-programmers-guide/en/latest/
+fail:HTTP 429	https://docs.jax.dev/en/latest/pallas/index.html
+404	https://gitee.com/xiong-pan/mindspore/pulls/72443
+fail:HTTP 429	https://en.wikipedia.org/wiki/Clearwater_Forest
+fail:HTTP 403	https://gcc.gnu.org/onlinedocs/gcc/
+fail:HTTP 403	https://experts.illinois.edu/en/publications/cve-bench-a-benchmark-for-ai-agents-ability-to-exploit-real-world/
+404	https://github.com/DeepSeek-AI/NSA
+404	https://github.com/amd/skills/blob/main/skills/moat-cuda-to-rocm/SKILL.html
+404	https://github.com/lean4code
+fail:HTTP 429	https://github.com/llvm/llvm-project/blob/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/llvm/lib/Target/AArch64/MCTargetDesc/AArch64MCCodeEmitter.cpp
+404	https://github.com/naver/MASt3R-SfM
+404	https://github.com/rookie-joe/PDA}
+404	https://hazyresearch.stanford.edu/blog/
+skip-binary	https://hc2024.hotchips.org/assets/program/hotchips-2024-program-v2.zip
+404	https://huggingface.co/${esc(id
+404	https://huggingface.co/${esc(id)}
+404	https://huggingface.co/${esc(m.hf
+404	https://huggingface.co/${esc(m.hf)}
+skip-binary	https://hc2025.hotchips.org/assets/program/hc2025-full-program-v4.zip
+404	https://instructionsets.com/s390x
+404	https://introl.com/nl/blog/hyperscaler-capex-690-billion-microsoft-azure-power-bottleneck-2026
+fail:ConnectionError	https://hkust-zhiyao/LeanHardware
+fail:HTTP 429	https://mypy.readthedocs.io/en/stable/common_issues.html#incompatible-overrides
+fail:HTTP 429	https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+fail:HTTP 429	https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+fail:HTTP 429	https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules
+fail:HTTP 403	https://openaccess.thecvf.com/content/CVPR2024/html/
+fail:HTTP 403	https://openaccess.thecvf.com/content/CVPR2025/html/
+fail:HTTP 403	https://openaccess.thecvf.com/content/CVPR2026/html/
+fail:HTTP 429	https://openucx.readthedocs.io/
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-aarch64.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-alpha.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-avr.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-hppa.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-i386.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-loongarch.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-m68k.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-microblaze.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-mips.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-or1k.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-ppc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-riscv.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-rx.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-s390.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-sh.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-sparc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-xtensa.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/xtensa-istack.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/xtensa-relax.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/aarch64.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/alpha.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/avr.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/hppa.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/i386.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/m68k.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/ppc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/riscv-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/rx.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/sparc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-config.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-dynconfig.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-isa-internal.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-isa.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-asm-2.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-tbl.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/alpha-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/alpha-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/avr-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/hppa-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-len.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-mod.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-prefix.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-reg.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-w.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-x86-64.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-opc.tbl;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-tbl.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/loongarch-coder.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/loongarch-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/loongarch-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/m68k-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/m68k-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-dis.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-opcm.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/mips-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/mips-formats.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/mips-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-asm.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-desc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-desc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/ppc-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/ppc-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/riscv-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/riscv-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/rx-decode.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/rx-decode.opc;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/rx-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-mkopc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-opc.c;hb=binutils-2_47
+404	https://timetoact-group.at/en/insights/llm-benchmarks-december-2024
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-opc.txt;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/sh-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/sh-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/sparc-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/sparc-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://support.arm.com/documentation/102420/0200
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/xtensa-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://support.arm.com/documentation/102685/0000
+fail:HTTP 429	https://typing.readthedocs.io/en/latest/spec/enums.html#defining-members
+HTTP 402	https://www.firestrike.ai/deals/groq-nvidia-acquisition-2026
+fail:HTTP 403	https://www.iea.org/
+fail:HTTP 403	https://www.ibm.com/docs/en/ibm-spyre-for-power
+fail:HTTP 403	https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-03/foundry-18a-platform-brief.pdf
+fail:HTTP 403	https://www.ibm.com/docs/en/systems-hardware/zsystems/9175-ME1?topic=introduction-spyre-accelerator
+fail:HTTP 403	https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+fail:HTTP 403	https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpcpp-compiler.html
+fail:HTTP 403	https://www.intel.com/content/www/us/en/docs/graphics-for-linux/developer-reference/1-0/discrete-gpu.html
+fail:HTTP 403	https://www.intel.com/content/www/us/en/docs/graphics-for-linux/developer-reference/1-0/guc-kmd-api.html
+fail:HTTP 403	https://www.intel.com/content/www/us/en/foundry/process/18a.html
+404	https://www.qemu.org/docs/master/system/devices/cxl.html&gt
+fail:ConnectTimeout	https://www.cs.cmu.edu/news/2025/mlsys-best-paper
+fail:ConnectTimeout	https://www.ualink.org/
+404	https://api-docs.deepseek.com/news/
+404	https://arxiv.org/abs/2612.05654}
+fail:ConnectionError	http://127.0.0.1:8080
+404	https://arxiv.org/html/
+skip-ct	https://bend-lang.com/install.sh
+skip-binary	https://cdn.jsdelivr.net/npm/chart.js
+fail:ConnectionError	http://localhost:3000/v1
+fail:ConnectionError	http://localhost:8080/v1/
+fail:ConnectionError	http://127.0.0.1:8080/generate
+skip-binary	https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js
+skip-binary	https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js
+skip-ct	https://cdrdv2.intel.com/v1/dl/getContent/723498
+fail:HTTP 403	http://www.w3.org/1999/xlink
+fail:HTTP 403	http://www.w3.org/2000/svg
+fail:HTTP 403	http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd
+fail:HTTP 403	https://blogs.oracle.com/cloud-infrastructure/oci-achieves-nvidia-exemplar-cloud
+fail:SSLError	https://docs.graphcore.ai/projects/ipu-programmers-guide/en/latest/
+fail:HTTP 403	https://developer.arm.com/documentation/102023/0000
+fail:HTTP 403	https://cdrdv2-public.intel.com/819797/355828
+404	https://github.com/DeepSeek-AI/NSA
+fail:HTTP 403	https://developer.arm.com/documentation/102420/0200
+404	https://gitee.com/xiong-pan/mindspore/pulls/72443
+404	https://github.com/amd/skills/blob/main/skills/moat-cuda-to-rocm/SKILL.html
+404	https://github.com/lean4code
+fail:HTTP 403	https://developer.arm.com/documentation/102685/0000
+404	https://github.com/naver/MASt3R-SfM
+404	https://github.com/rookie-joe/PDA}
+404	https://hazyresearch.stanford.edu/blog/
+404	https://huggingface.co/${esc(id
+fail:HTTP 403	https://developer.arm.com/documentation/109246/latest/
+404	https://huggingface.co/${esc(id)}
+404	https://huggingface.co/${esc(m.hf
+fail:HTTP 429	https://en.wikipedia.org/wiki/Clearwater_Forest
+404	https://huggingface.co/${esc(m.hf)}
+404	https://instructionsets.com/s390x
+404	https://introl.com/nl/blog/hyperscaler-capex-690-billion-microsoft-azure-power-bottleneck-2026
+fail:HTTP 403	https://experts.illinois.edu/en/publications/cve-bench-a-benchmark-for-ai-agents-ability-to-exploit-real-world/
+fail:HTTP 403	https://gcc.gnu.org/onlinedocs/gcc/
+skip-binary	https://hc2024.hotchips.org/assets/program/hotchips-2024-program-v2.zip
+skip-binary	https://hc2025.hotchips.org/assets/program/hc2025-full-program-v4.zip
+fail:HTTP 403	https://openaccess.thecvf.com/content/CVPR2024/html/
+fail:HTTP 403	https://openaccess.thecvf.com/content/CVPR2025/html/
+fail:HTTP 403	https://openaccess.thecvf.com/content/CVPR2026/html/
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-aarch64.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-avr.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-alpha.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-hppa.c;hb=binutils-2_47
+fail:ConnectionError	https://hkust-zhiyao/LeanHardware
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-i386.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-loongarch.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-m68k.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-microblaze.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-mips.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-or1k.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-ppc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-riscv.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-rx.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-s390.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-sh.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-sparc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-xtensa.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/xtensa-istack.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/xtensa-relax.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/aarch64.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/alpha.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/avr.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/hppa.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/i386.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/m68k.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/ppc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/riscv-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/rx.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/opcode/sparc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-config.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-dynconfig.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-isa-internal.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=include/xtensa-isa.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-asm-2.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/aarch64-tbl.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/alpha-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/alpha-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/avr-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/hppa-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-len.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-mod.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-prefix.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-reg.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-w.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex-x86-64.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis-evex.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-opc.tbl;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/i386-tbl.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/loongarch-coder.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/loongarch-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/loongarch-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/m68k-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/m68k-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-dis.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/microblaze-opcm.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/mips-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/mips-formats.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/mips-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-asm.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-desc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-desc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/or1k-opc.h;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/ppc-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/ppc-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/riscv-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/riscv-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/rx-decode.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/rx-decode.opc;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/rx-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-dis.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-mkopc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-opc.c;hb=binutils-2_47
+fail:HTTP 403	https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=opcodes/s390-opc.txt;hb=binutils-2_47
+404	https://timetoact-group.at/en/insights/llm-benchmarks-december-2024
+fail:HTTP 403	https://thenewstack.io/meta-muse-glimmer-1-5-local/
+fail:HTTP 403	https://thenewstack.io/meta-muse-glimmer-1-5-local/

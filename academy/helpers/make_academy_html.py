@@ -238,7 +238,7 @@ h3{font-size:18px;margin:26px 0 8px}
 h4{font-size:16px;margin:20px 0 6px}
 .perma{color:var(--muted);text-decoration:none;font-size:.75em}
 a{color:var(--accent)}
-p{overflow-wrap:anywhere}
+p,li{overflow-wrap:anywhere}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
 background:var(--panel2);padding:.1em .35em;border-radius:4px}
 pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
