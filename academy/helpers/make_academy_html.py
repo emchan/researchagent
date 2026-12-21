@@ -108,6 +108,75 @@ def render_figure(alt, relpath, chapter, fnum, srcdir):
             f"</figure>")
 
 
+# ---- server-side tokenization for asm/c fences --------------------------
+# The in-page JS highlighter colors python only; asm and C fences get their
+# .tok-* spans here so they render with the same palette without JS.
+# Asm registers use .tok-reg; asm labels reuse .tok-kw.
+
+_ASM_WORDS = (
+    "add addi addiu addu sub subu subiu mul mult multu div divu rem remu "
+    "and or xor nor not neg negu sll srl sra sllv srav "
+    "lw lh lwl lwr lb lbu lwu sw sh sb "
+    "j jr jal jalr beq bnez beqz bne blez bgtz bltz bgez blt bge bltu bgeu b "
+    "li la mv move nop ecall ebreak syscall eret "
+    "mfhi mflo mthi mtlo lui auipc"
+).split()
+
+_C_WORDS = (
+    "__kernel __global__ __global __local __private __constant "
+    "void int char short long float double const static inline struct union "
+    "enum typedef sizeof return if else for while do switch case break continue "
+    "goto unsigned signed volatile extern auto register restrict size_t bool "
+    "true false NULL "
+    "get_global_id get_global_size get_global_offset get_local_id "
+    "get_local_size get_local_offset get_group_id get_num_groups barrier "
+    "mem_fence printf threadIdx blockIdx blockDim gridDim warpSize"
+).split()
+
+ASM_TOKENS = re.compile(
+    r"""
+          (?P<com>\#[^\n]*)
+        | (?P<reg>\$\w+|\bx\d{1,2}\b)
+        | (?P<lbl>^[ \t]*[A-Za-z_][\w.]*:(?=[ \t]|$))
+        | (?P<num>\b(?:0[xX][0-9a-fA-F]+|\d+)\b)
+        | (?P<kw>\b(?:%s)\b)
+    """ % "|".join(_ASM_WORDS),
+    re.M | re.I | re.X)
+
+C_TOKENS = re.compile(
+    r"""
+          (?P<com>//[^\n]*|(?s:/\*.*?\*/))
+        | (?P<str>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')
+        | (?P<num>\b(?:0[xX][0-9a-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?)\b)
+        | (?P<kw>\b(?:%s)\b)
+        | (?P<fn>[A-Za-z_]\w*(?=\s*\())
+    """ % "|".join(_C_WORDS),
+    re.X)
+
+_TOK_CLASS = {"com": "com", "str": "str", "num": "num",
+               "reg": "reg", "kw": "kw", "lbl": "kw", "fn": "fn"}
+
+
+def highlight_fence(text, lang):
+    """Escape a fenced code block, adding .tok-* spans for languages the
+    in-page JS highlighter doesn't cover (asm, c). Anything else is escaped
+    only (python/py are colored client-side)."""
+    if lang == "asm":
+        rx = ASM_TOKENS
+    elif lang == "c":
+        rx = C_TOKENS
+    else:
+        return html.escape(text)
+    out, last = [], 0
+    for m in rx.finditer(text):
+        out.append(html.escape(text[last:m.start()]))
+        out.append('<span class="tok-%s">%s</span>'
+                   % (_TOK_CLASS[m.lastgroup], html.escape(m.group(0))))
+        last = m.end()
+    out.append(html.escape(text[last:]))
+    return "".join(out)
+
+
 def render_md(text, srcdir, chapter, ids):
     lines = text.split("\n")
     out, i = [], 0
@@ -147,7 +216,7 @@ def render_md(text, srcdir, chapter, ids):
                 i += 1
             i += 1
             out.append(f'<pre><code class="language-{html.escape(lang)}">'
-                       f"{html.escape(chr(10).join(code))}</code></pre>")
+                       f"{highlight_fence(chr(10).join(code), lang)}</code></pre>")
             continue
         m = re.match(r"^(#{1,4})\s+(.*?)\s*$", line)
         if m:
@@ -258,16 +327,19 @@ pre code .tok-fn{color:#0b63d6}
 pre code .tok-str{color:#0e7a41}
 pre code .tok-num{color:#b45309}
 pre code .tok-com{color:#6b7280;font-style:italic}
+pre code .tok-reg{color:#0e7490}
 html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}
 html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}
 html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}
 html[data-theme="dark"] pre code .tok-num{color:#f0c36b}
 html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="dark"] pre code .tok-reg{color:#67e8f9}
 @media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}
 html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}
 html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}
 html[data-theme="auto"] pre code .tok-num{color:#f0c36b}
-html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}}
+html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="auto"] pre code .tok-reg{color:#67e8f9}}
 .tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
 table{border-collapse:collapse;width:100%;background:var(--panel)}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
