@@ -3482,11 +3482,13 @@ user's redirect from RADV/ACO to the available hardware. Reports:
 - **Task1 — CTS compute baseline.** Intel: **complete,0 failures** —69,638
   `dEQP-VK.compute.*` tests (4,624 pass /65,014 not-supported on Gen9.5), no
   exclusions, including the tests that crash the runner on NVIDIA. NVIDIA:
-  in progress at time of writing — the NVIDIA driver **segfaults the deqp-vk
-  runner** on at least four tests (`…64b_indexing.untyped_pointers`,
-  `…device_group.device_index`, `…device_group.dispatch_base_maintenance5`,
-  `…shader_object_binary.64b_indexing.untyped_pointers`), auto-excluded by
-  `cts-run-loop.sh` (comma-joined single `-e`; `deqp-vk` rejects repeats).
+  **complete,0 failures** —**30,030 pass /0 fail /39,603 not-supported** of
+  the69,638 (5 cases excluded because the NVIDIA driver **segfaults the
+  deqp-vk runner itself**;11 distinct runner-crashers across all attempts,
+  context-dependent — all run fine on the Intel ICD; auto-excluded by
+  `cts-chunked.sh`, which partitions the case list once and never re-runs a
+  completed chunk — the earlier restart-loop wasted9 rounds re-running the
+  full suite after each new crasher).
 - **Task2 — FA kernels.**
   - Route A (`test-backend-ops -o FLASH_ATTN_EXT`): NVIDIA **6355/6355**;
     Intel **6352/6355** — the3 failures are the verified bug below.

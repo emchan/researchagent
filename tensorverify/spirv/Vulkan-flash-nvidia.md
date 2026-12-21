@@ -7,9 +7,10 @@ baseline, (2) FA kernel runs — Route A via ggml itself, Route B via the
 project's five decoded `.spv` files directly, (3) recording.
 
 Tooling (committed alongside this file, in `spirv/validation/`):
-`fa_spv_harness.c` (Route B harness) and `cts-run-loop.sh` (CTS runner with
-crasher auto-exclusion). Build logs and raw run logs live on this host under
-`/home/emchan/vulkan-nvidia-validation/`.
+`fa_spv_harness.c` (Route B harness), `cts-run-loop.sh` (CTS runner with
+crasher auto-exclusion) and `cts-chunked.sh` (chunked CTS runner — completed
+chunks are never re-run; used for the final totals below). Build logs and raw
+run logs live on this host under `/home/emchan/vulkan-nvidia-validation/`.
 
 ##3. Recording (environment)
 
@@ -37,17 +38,43 @@ VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json \
 ```
 
 - Scope: **69,638 test cases** in the `dEQP-VK.compute.*` tree.
-- **Two tests excluded (both deterministic runner segfaults on this driver):**
+- **Full-run totals (final, chunked runner):**
+
+  | result | count |
+  |---|---|
+  | **Pass** | **30,030** |
+  | **Fail** | **0** |
+  | NotSupported | 39,603 |
+  | runner-crash exclusions (no result possible) | 5 |
+  | **total** | **69,638** |
+
+  **Zero test failures.** Every case that could produce a result passed or
+  was correctly not-supported on this driver (compare: Intel4,624 pass /
+  0 fail /65,014 not-supported; RADV16,589 /0 /53,049 — NVIDIA's much larger
+  pass count reflects its support for cooperative-matrix / shader-object /
+  64-bit-indexing groups the iGPUs lack).
+- **Driver-robustness finding — the NVIDIA driver segfaults the `deqp-vk`
+  runner itself.** Across all attempts, **11 distinct cases** crash the
+  runner process (exit139) instead of reporting a result; the5 that crashed
+  in the final chunked run are:
   - `dEQP-VK.compute.pipeline.64b_indexing.untyped_pointers`
   - `dEQP-VK.compute.pipeline.device_group.device_index`
+  - `dEQP-VK.compute.shader_object_binary.64b_indexing.untyped_pointers`
+  - `dEQP-VK.compute.shader_object_spirv.64b_indexing.untyped_pointers`
+  - `dEQP-VK.compute.shader_object_spirv.device_group.device_index`
 
-  Each reproduces standalone (single-case run → exit139). Both run and
-  complete on the Intel ICD (see `vulkan-flash-intel.md`), so these are
-  runner-vs-NVIDIA-driver interactions, recorded rather than hidden. (The
-  exclusion loop must pass them comma-joined in a single `-e` — `deqp-vk`
-  rejects the option "specified multiple times".)
-- **Full-run totals: PENDING** — the69,638-case run is in progress at the time
-  of writing (auto-excluding loop, `cts-runs-nvidia/`). *(patched in below)*
+  (6 of the11 — all `device_group.dispatch_base*` / `device_group.device_index`
+  variants — *completed* when re-run in smaller batches, so the crash is
+  context-dependent, not strictly per-test; all11 are listed in
+  `cts-runs-nvidia-chunks/excluded.txt` on this host.) Each crash is a runner
+  process death, **not** a test failure: on the Intel ICD every one of these
+  tests runs to completion with0 failures (see `vulkan-flash-intel.md`), so
+  the crash is a runner-vs-NVIDIA-driver interaction, recorded rather than
+  hidden. (Exclusions must be passed comma-joined in a single `-e` —
+  `deqp-vk` rejects the option "specified multiple times"; the first
+  restart-loop wasted9 rounds re-running the whole suite after each new
+  crasher, so the final totals come from `cts-chunked.sh`, which partitions
+  the case list once and never re-runs a completed chunk.)
 
 ##2. Task2 — FA kernel runs
 
@@ -129,6 +156,6 @@ Notes:
 
 | runbook task | status |
 |---|---|
-|1. CTS compute baseline | run in progress (one runner-segfaulting test excluded; totals pending) |
+|1. CTS compute baseline | **complete** —30,030 pass /0 fail /39,603 not-supported /5 runner-crash exclusions of69,638 |
 |2. FA kernels (Route A + Route B) | **complete** — A:6355/6355; B:3/5 PASS +2 unsupported-with-driver-crash |
 |3. Recording | this document |
