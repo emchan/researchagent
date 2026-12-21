@@ -499,7 +499,6 @@ https://github.com/emchan/researchagent/tree/main/hwaccel
 https://github.com/emchan/researchagent/tree/main/isagent
 https://github.com/emchan/researchagent/tree/main/llm
 https://github.com/emchan/researchagent/tree/main/tensorverify
-https://github.com/emchan/researchagent/tree/main/tensorverify/spirv/lean
 https://github.com/facebookresearch
 https://github.com/facebookresearch/segment-anything
 https://github.com/facebookresearch/vggt
