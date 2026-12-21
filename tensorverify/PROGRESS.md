@@ -3795,3 +3795,78 @@ ready-to-paste filing text; all verified on this host 2026-12-20):
   expected-FAIL `pipefail` abort (both found by running the suite).
 
 **Protocol**: researchagent commit (this) → push main. No TensorLean change.
+## Model hardened against ggml's full shader matrix; a GPU hang found in the wild (2026-12-21)
+
+Directive: *fix the bugs in our own model to find bugs in actual shipping
+code/hardware.* Both halves done.
+
+**Shipping corpus.** ggml ships SPIR-V only via runtime shaderc, so the
+corpus was rebuilt with ggml's own recipe: all **1,791 variants** parsed
+from the generated `ggml-vulkan-shader-variants.cpp` and compiled with the
+pinned glslang **16.7.0** (now installed at
+`producer/toolchain/`, making `fetch_and_build.sh` reproducible) —
+**1,791/1,791 compile, zero failures** (script:
+`port-tools/shader_corpus_build.py`; deviations from ggml: no spirv-opt
+`-O`, GLSL-include extension injected — same documented deviations as the
+FA recipe). Decoder run: new `corpusCheck` exe
+(`lean/PtxSem/Spirv/CorpusCheck.lean`, lakefile `[[lean_exe]]` addition).
+
+**Five more model bugs found and fixed** (cascade built clean):
+1. `OpTypeMatrix` (24) unmapped — `Op.typeMatrix` ctor/exec existed but
+   decode never emitted it (**497 files** blocked at the first matrix
+   type; `mul_mm`/`conv2d` families).
+2. `OpCopyLogical` (400) unmapped — same operands as `OpCopyObject`
+   (38 files).
+3. **`OpSRem`/`OpSMod` mis-mapped**: decode sent opcode138 (`OpSRem`) to
+   `IOp.smod`, whose body was `Int.tmod` (SRem semantics — right behavior,
+   wrong name) while `OpSMod` (139, sign-of-divisor) was **unmapped**
+   (argsort failed). Fixed properly: new `IOp.srem := tmod` (SRem),
+   `IOp.smod` redefined to `Int.%` (SMod), decode `138→srem,139→smod`;
+   ripples (`intBin`, `SymExpr.ofIBin`, `IOp.symSupported`, Bridge
+   `IOp.toIBin`) updated — `imod trunc` flag already distinguished the two
+   (`trunc=true`↔SRem, `false`↔SMod), so symbolic semantics stayed
+   consistent. The `hop`-disjunction lemma statements were deliberately
+   left untouched (adding a disjunct would break their case-split proofs;
+   `srem` coverage there is recorded follow-up).
+4. `OpGroupNonUniformFAdd/FMax` rejected the **non-clustered (5-operand)**
+   form (128+5 files): the workgroup model reads `cluster` only for
+   `ClusteredReduce` (gop=3), which always carries operand six — the
+   5-operand form now decodes with an inert `cluster :=0`.
+5. (Earlier this arc: spec-constant skip, `fits` bool, multi-index
+   lowering — see previous entries.)
+
+**Result:** decode acceptance **374 → 638 of 1,791**; the remaining1,153
+are characterized subset boundaries with named causes: `151`
+`OpUMulExtended` (two-result — no single-result ctor,448 files), `200`
+`OpNot` (unary — no ctor,162), `203` `OpBitFieldUExtract` (140), `4452`
+`OpSUDot` (90), `4457` `OpCooperativeMatrixLoadKHR` (Phase-3,82), `205`
+`OpBitCount`, `333` `OpGroupNonUniformElect`, `148` `OpDot`, `157`
+`OpIsInf`, `109` `OpConvertFToU`, `120` `OpConvertUToPtr`, … plus143
+files on GLSL.std.450 instructions outside {Round,FAbs,Tanh,Exp}
+(`Floor`, `UMax`, `InverseSqrt`, `SMin`, `Log`, `PackHalf2x16`, `SMax`,
+`SClamp`, `Sin`, `FindILsb`, `UClamp`, `FMin`, `Sqrt`).
+
+**spirv-val cross-check (Khronos reference vs our decoder), all1,791:**
+521 both-accept ·932 val-OK/ours-fail (our subset) ·117 ours-OK/val-fail
+·221 both-fail — **every** val-failure is `Invalid capability operand`
+(6912/5447/5116/4212/4229 = VALVE/NV/newer extensions unknown to
+spirv-val `2025.1-rc1`), i.e. **no structural violations in ggml's
+shipping SPIR-V** where checked, and our acceptance of those capabilities
+is correct.
+
+**Full build after the semantics changes: `Build completed successfully
+(4039 jobs)`, exit 0, `grep sorry` → 0** (axioms unchanged: standard set
++ the recorded `native_decide` evaluations).
+
+**Bug found in shipping hardware/software — GPU hang** (BUGS.md #6):
+ggml `CONV_3D` wedges the GPU intermittently — amdgpu ring timeout →
+hard recovery/reset — **4/8 isolated runs hang at random test positions
+and on both RADV backends (ACO3/5, `RADV_DEBUG=llvm`1/3)**, different
+compute rings each time → backend-independent (RADV-common/amdgpu/HW
+race), not test-specific, not thermal (59 °C), not CPU contention. FA
+paths stayed green throughout (Route A/B, CTS0/69,638). Evidence:
+`port-evidence/loop-*.log`, `llvm-loop-*.log`, `repro-conv3d*.log`,
+`opsuite-vulkan.log`, `hang-dmesg.log`; full suite died at4,708 OK /0
+Fail with the same signature.
+
+**Protocol:** researchagent commit (this) → push main.
