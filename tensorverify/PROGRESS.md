@@ -3771,3 +3771,27 @@ fixed, cascade re-proved)** and a **precise impossibility result** for the
   harmless.
 
 **Protocol:** researchagent commit (this) → push main.
+
+## Upstream repro cases for the five validation bugs
+
+Self-contained test case per reportable bug in
+`spirv/validation/upstream-repro/` (each: `run.sh` + expected output +
+ready-to-paste filing text; all verified on this host 2026-12-20):
+
+- **01-anv-fa-oob** (bugs 1+5, ggml + Mesa): end-to-end `./run.sh all` →
+  Intel **1/4** (root-case `sentinel mismatch sent_0..4` +2 cascade `CPU=nan`),
+  root case alone **0/1**, NVIDIA **4/4 OK**, sources reverted pristine;
+  also records the Intel-only `device lost on Vulkan0` (0 occurrences in any
+  NVIDIA run).
+- **02-nvidia-pipeline-crash** (bug 2, NVIDIA): single C file + the two
+  `.spv` → NVIDIA **SIGSEGV** (dot2) + **SIGFPE** (cm2) inside
+  `vkCreateComputePipelines`, Intel clean `VkResult` both.
+- **03-cts-runner-crash** (bug 3, NVIDIA): the11 `deqp-vk` crasher cases
+  standalone → NVIDIA **7/11 exit 139**, Intel **11/11 OK** (0 crashes).
+- **04-descriptor-pool** (bug 4, NVIDIA): set needing7 descriptors from a
+  pool holding1 → NVIDIA **`VK_SUCCESS`** (bug), Intel
+  **`VK_ERROR_OUT_OF_POOL_MEMORY`** (correct).
+- Fixes shipped with it: `repro-fa-hsk512.sh` `return0`/`exit2` typos and
+  expected-FAIL `pipefail` abort (both found by running the suite).
+
+**Protocol**: researchagent commit (this) → push main. No TensorLean change.
