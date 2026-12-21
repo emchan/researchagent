@@ -2,6 +2,7 @@ module
 
 public import PtxSem.Spirv.Correspondence
 public import PtxSem.MFAdecoded
+public meta import PtxSem.Spirv.Semantics
 
 @[expose] public section
 
@@ -183,6 +184,70 @@ theorem faRegion_exec_mFA_ok
   faRegion_exec faRegion_hagree c hpc hst hty8 hty6 hty21 hv2972 hv2981 hv2866
     hv1511 hv1508 n w x y v sv ev mv hmx hmn hmy hmv hsep hsub hexp hmul hfit hfitI
 
+/-- The entry state for the concrete instance: pc at the window, the
+three declarations in force, the five pointer registers (the `variable`
+rule's results), and the four operand cells — x = 1.0f32, the index
+n = 0, y = 2.0f32, v = 2.0f32. -/
+def entryC : Config :=
+  { pc := 9005,
+    status := .running,
+    types := fun id =>
+      if id = 8 then some (.float 32)
+      else if id = 6 then some (.int 32 false)
+      else if id = 21 then some (.pointer .function 8)
+      else none,
+    vals := fun id =>
+      if id = 2972 then some (.ptr .function 2972)
+      else if id = 2981 then some (.ptr .function 2981)
+      else if id = 2866 then some (.ptr .function 2866)
+      else if id = 1511 then some (.ptr .function 1511)
+      else if id = 1508 then some (.ptr .function 1508)
+      else none,
+    mem := fun sc a =>
+      if sc = .function && a = 2972 then some (.float 0x3F800000 32)
+      else if sc = .function && a = 2866 then some (.int 0 32)
+      else if sc = .function && a = 1511 then some (.float 0x40000000 32)
+      else if sc = .function && a = 1508 then some (.float 0x40000000 32)
+      else none }
+
+/-- The float facts for x = 1.0f32 (`0x3F800000`), y = 2.0f32
+(`0x40000000`), v = 2.0f32 — **discharged by native evaluation of the
+model's own `floatBin`/`glslApp`** (kernel reduction of the float chain
+is the recorded `floatBin`/`glslApp` gap; the same `native_decide`
+evaluation axiom as `hdecFA` is therefore recorded below, and the values
+were independently printed by the `decodeCheck` exe: sv = 3212836864 =
+`0xBF800000` (bits of −1.0), ev = 1052531378 (`exp(−1)` through the
+model's 64-term Taylor), mv = 1060919986). -/
+theorem hsub0 : floatBin FOp.sub 32 0x3F800000 0x40000000 = some 3212836864 := by
+  native_decide
+theorem hexp0 : glslApp 27 32 (3212836864 % 2 ^ 32) = some 1052531378 := by
+  native_decide
+theorem hmul0 : floatBin FOp.mul 32 (1052531378 % 2 ^ 32) 0x40000000 = some 1060919986 := by
+  native_decide
+
+/-- **Concrete FA-region theorem for the real kernel.** Instantiating
+`faRegion_exec_mFA_ok` with the entry state above and concrete input
+bit-patterns: executing `mFA_ok[9005..9019]` computes
+`exp(1.0 − 2.0) · 2.0` through the model's float semantics and stores it
+(bits `1060919986 % 2^32`) into cell `function1508`. -/
+theorem faRegion_concrete :
+    (runTo mFA_ok 15 entryC).mem .function (1508 + (0 : Int).toNat) =
+      some (.float (1060919986 % 2 ^ 32) 32) :=
+  faRegion_exec_mFA_ok entryC
+    (hpc := rfl) (hst := rfl)
+    (hty8 := rfl) (hty6 := rfl) (hty21 := rfl)
+    (hv2972 := rfl) (hv2981 := rfl) (hv2866 := rfl) (hv1511 := rfl) (hv1508 := rfl)
+    (n := 0) (w := 32) (x := 0x3F800000) (y := 0x40000000) (v := 0x40000000)
+    (sv := 3212836864) (ev := 1052531378) (mv := 1060919986)
+    (hmx := rfl) (hmn := rfl) (hmy := rfl) (hmv := rfl)
+    (hsep := by decide)
+    (hsub := hsub0) (hexp := hexp0) (hmul := hmul0)
+    (hfit := fun _ => rfl) (hfitI := rfl)
+
+#print axioms PtxSem.Spirv.hsub0
+#print axioms PtxSem.Spirv.hexp0
+#print axioms PtxSem.Spirv.hmul0
+#print axioms PtxSem.Spirv.faRegion_concrete
 #print axioms PtxSem.Spirv.faRegion_hagree
 #print axioms PtxSem.Spirv.faRegion_exec
 #print axioms PtxSem.Spirv.faRegion_exec_mFA_ok

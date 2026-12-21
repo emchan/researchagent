@@ -255,6 +255,41 @@ soundness for the scalar subset.
    development.
 9. **Driver trust.** Is the RADV/ACO lowering to be trusted (assumption) or
    translation-validated? The latter is a project of its own.
+   **Resolved 2026-12-20: explicit trusted assumption, scoped and
+   evidenced** — for the current scope (ggml's flash-attention SPIR-V on
+   AMD RDNA via Mesa RADV) the SPIR-V → ACO → RDNA lowering is *assumed*,
+   and the assumption is stated rather than silent:
+   - **What is proved ends at the model's SPIR-V `exec` semantics** (the
+     `faRegion_*` theorems in `lean/PtxSem/Spirv/ConcreteWindow.lean`,
+     `decodeLinked_fa_correspondence`); every claim about *hardware* adds
+     this assumption on top: the driver compiles the module so that its
+     observable behaviour equals the model's `exec` reading.
+   - **Evidence backing the assumption (2026-12-20, AMD Radeon 780M /
+     gfx1103, Mesa 25.2.8, `radv-validation/`):** Vulkan CTS compute
+     baseline `Failed: 0/69638` on RADV+ACO; ggml
+     `test-backend-ops -o FLASH_ATTN_EXT`: 6,188 OK / 0 Fail against
+     ggml's CPU oracle; the standalone Route B harness — loading the *same
+     five `.spv` artifacts the theorems are about — matches a
+     double-precision CPU reference on 8 configurations × 3 variants under
+     ACO **and** under `RADV_DEBUG=llvm` (24/24 + 24/24), so the observed
+     contract is backend-independent across RADV's two compilers.
+   - **Scope:** Mesa/RADV 25.2.8 + ACO on this device only; the
+     assumption must be re-discharged (re-run
+     `radv-validation/runbook.md`) after any driver, backend or GPU
+     change. Other vendors are out of scope here (the NVIDIA/Intel
+     evidence lives in the parallel PROGRESS record, commit `b103e56`);
+     the NV-cooperative-matrix2 artifacts cannot execute on RADV at all
+     (`EXT_SKIP`, runbook findings).
+   - **Not claimed:** no translation validation of ACO, no claim about
+     RDNA ISA semantics — if a proof-grade hardware statement is ever
+     needed, the upgrade path is ACO translation validation (still "a
+     project of its own") or a verified lowering; until then every
+     hardware-facing corollary must cite this statement explicitly.
+   - Concrete reminder of why module-edge checks matter at this trust
+     boundary: feeding RADV a module with an unexposed SPIR-V extension
+     **segfaults** `libvulkan_radeon.so` instead of returning an error
+     (runbook finding, 2026-12-20) — the harness pre-flights
+     `OpExtension` strings for that reason.
 10. **Bitwise instructions.** A symbolic `OpIAnd` needs an `Int`-level bitwise-and
     with modular lemmas; the imported Mathlib modules provide only `Nat` bitwise
     operations (`Int.land` is not available here), so the concrete `intBin` uses

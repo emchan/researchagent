@@ -1192,6 +1192,12 @@ def report : IO Unit := do
       if bc = 38 then
         IO.println "EXACT WINDOW FOUND — hagree dischargeable at k"
       else
+        -- concrete float-chain inputs for ConcreteWindow's faRegion_concrete:
+        -- x = 1.0f32, y = 2.0f32, v = 2.0f32 (bit patterns)
+        let sv := (floatBin FOp.sub 32 0x3F800000 0x40000000).getD (-1)
+        let ev := (glslApp 27 32 (sv % 2 ^ 32)).getD (-1)
+        let mv := (floatBin FOp.mul 32 (ev % 2 ^ 32) 0x40000000).getD (-1)
+        IO.println s!"floatChain: sv={sv} ev={ev} mv={mv}"
         for i in [0:38] do
           let a := m[bk + i]?.getD (.typeVoid 0)
           let b := faSlice[i]?.getD (.typeVoid 0)
