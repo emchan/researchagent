@@ -3435,3 +3435,11 @@ and workload-hardware co-evolution lenses applied):
 - Palette parity vs root confirmed: light {bg #f6f8fc, ink #17203a, line #d6deef, accent #0b63d6} and dark {bg #0f1420, panel #171e2e, ink #e8ecf5, accent #5aa9ff} identical across llm/aihw/isagent/hwaccel/mains (ec12e5c unification holds). aihw pre/code token highlighting present. No stale isa-sage links after rename.
 - Uncommitted: 7 isagent files (chapter-6 label rename "QEMU"→"other") from an interrupted wave; left uncommitted.
 - Status: COMPLETE (verification only; no commits/pushes).
+
+## 2026-12-21 — host: disruptive template link-depth fix (gate FAIL → 0 FAIL)
+
+- Fix: e8fd7fe set report-template.html sibling links to the output depth (`../`), breaking the template's own broken-local-links check at its two-level-deep location (disruptive/helpers/). Restored `../../` on the 8 sibling links (academy/, agentic-ecosystem/×2, aihw/, applications/, hwaccel/, llm/, tensorverify/, REPORTING.md); the `../index.html` "Back to main report" link resolves at both depths and stays as-is.
+- Generator: make_disruptive_html.py now normalizes `href="../../` → `href="../` right after loading the template, so the depth-1 outputs (index.html + dated copy) keep their correct depth-1 links. Regeneration is byte-identical to the committed outputs (git diff clean on both).
+- researchagent-check-html (container, 375+1600): template + both outputs 0 FAIL; full gate on all 221 tracked HTML: 0 FAIL (WARN class = accepted dense-table wrap only).
+- Pending-items status: tensorverify→SPIR-V-port-summary.html link shipped in the merged validation wave (93cb0c9) ✓; theme parity ✓ (ec12e5c, verified 2026-12-19); table-wrap WARN class ✓ (9fd6183 census); isa-sage renamed away (no stale links) ✓.
+- Status: COMPLETE

@@ -50,6 +50,14 @@ OUT_DATED = os.path.join(BASE, "disruptive-research-qwen4-35b-a3b-2026-12-08.htm
 
 h = open(TEMPLATE).read()
 
+# Depth normalization: the template lives two levels deep (disruptive/helpers/),
+# so its sibling links are written ../../<sibling> and resolve at the template's
+# own location (what check-html verifies). The generated pages (index.html +
+# dated copy) are one level deep (disruptive/), so normalize those back to
+# ../<sibling> for the output depth. Keep template links at ../../ ; this line
+# is what makes the one-level-deep output correct.
+h = h.replace('href="../../', 'href="../')
+
 # ---------------------------------------------------------------- findings table parse
 sec = h[h.index('<section id="findings-table">'):h.index('<section id="impact-chart">')]
 rows = re.findall(r'<tr id="f(\d+)">(.*?)</tr>', sec, re.S)
