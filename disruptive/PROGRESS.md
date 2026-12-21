@@ -814,3 +814,45 @@ Generator now auto-appends these shortfall notes to each venue's criterion strin
   overlapPairs=0; hover/focus parity + Escape; ig-bar 320px offset preserved; 8/8 back-links;
   per-topic bibs 17/14/12/13/15/15/19 (>=10); venue shortfalls honest; dated == index+backlink.
 - Status: COMPLETE
+
+## 2026-12-19 — six new deep-dive topics (13-18), user-directed
+
+### Wave: heterogeneous systems / OEM / CPU design space / architects / analysts / NPUs
+
+- User directive: add six topics to the disruptive subproject. Delivered as
+  `sources/13-heterogeneous-systems-architecture.md` … `sources/18-npu-heterogeneous-socs.md`.
+- Each chapter follows the established deep-dive format: problem statement, mechanism (quantified),
+  2024-2026 state of the art, players table, quantified-numbers table (each tied to a citation),
+  implications, workload-hardware co-evolution lens (topic 10), guardrails lens (topic 12),
+  cross-links, honest gap list, pipe-table References (>=10 rows each: 15/17/12/12/12/14).
+- Topic 13: CPU+GPU+NPU+DPU composition at SoC and rack scale (HeteroLLM arXiv:2501.14794,
+  Cohet/HeteroLLM survey arXiv:2501.09153, CXL-NDP arXiv:2509.03377, CHIME arXiv:2601.19908,
+  AMMA arXiv:2604.26103, EdgeFlow arXiv:2604.09083, UEC spec, rack-scale NVLink/Infinity fabrics).
+- Topic 14: OEMs in the agentic ecosystem — rack designs (NVL72-class, MI300X-class), BMC/Redfish
+  control planes, TCO models (InferenceX $/M-token curves, GB200 unreliability/backplane downtime
+  analyses), OEM-vs-hyperscaler procurement dynamics.
+- Topic 15: four competing CPU design directions (feature-rich, RISC-V minimalism + AI-generated
+  code, async/dataflow, many-core/latency-hiding), evaluated with shipped-silicon evidence
+  (Lunar Lake NPU4 48 TOPS, Xcena MX1 1000+ RISC-V cores, Groq SRAM-only LPU, Grace-72).
+- Topic 16: named architects' stated positions with citations — Patterson (quantitative co-design,
+  HBF, TPU payback), Vahdat (fabric-first, OCS scaling to 1M chips, power/cooling bottleneck),
+  Keller/Tenstorrent (dataflow mesh, RISC-V Tensix), plus Jouppi/Mutlu/Bajic pointers; explicit
+  disagreement table; gaps flagged where primary interviews were not fetched.
+- Topic 17: SemiAnalysis/InferenceX quantitative claims cross-checked against primary data
+  (chip-hour pricing, $/M-token curves, CoWoS chokepoint, custom-ASIC TCO advantage 40-65%,
+  hyperscaler capex ~$700B 2026); community critique of analyst accuracy carried forward.
+- Topic 18: NPU comparison Apple ANE / Qualcomm Hexagon / AMD XDNA 2 / Intel NPU 4 — TOPS,
+  precision, memory coupling, software maturity; TOPS-marketing caveats documented.
+- Generator: `make_disruptive_html.py` auto-splices all `sources/NN-slug.md`; census now 18
+  chapters, all >=10 reference rows (no shortfalls). `disruptive/index.html` + dated copy
+  regenerated (579,707 / 579,801 bytes; `researchagent-check-html` exit 0, 0 FAIL).
+- Two latent bugs fixed at source while regenerating: (1) `report-template.html` had drifted to
+  `../../` sibling links in commit e42d5b8 (wrong for a one-level-deep page) — reverted to `../`
+  (10 hrefs); (2) short-form `#deepdive-NN` cross-links in sources 06/07/08/12 did not resolve to
+  the long-form generated ids — expanded to `#deepdive-NN-slug`. Both were masked by the stale
+  committed index.html (which predated the whole deep-dive wave); the regenerated page is the first
+  to carry chapters 01–18 and now passes the gate with 0 FAIL.
+- `tracked.txt` appended (append-only): inferencex.semianalysis.com, substratemagazine.substack.com,
+  ai-capex.com, kad8.com, genalphai.com, siliconreport.com, qscompute.com, sourcebyspec.com,
+  edgesiliconlab.com, tfsfventures.com, aiagentsquare.com.
+- README.md Steering section updated with the directive record.
