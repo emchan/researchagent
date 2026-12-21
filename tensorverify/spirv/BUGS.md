@@ -185,6 +185,20 @@ LLVM backend reproduces it), not a specific test case**
 - **Not CPU-contention, not thermal.** Hangs reproduced while no other
   workload ran (the concurrent Lean build had finished); GPU temperature
   59 °C (no throttling).
+- **Not out of memory — ruled out on every level.** (a) The failure is a
+  *dispatch-progress* watchdog event (`ring … timeout` → reset), not an
+  allocation failure; (b) the persistent journal for the whole boot
+  containing all five events has **zero** matches for
+  `out of memory|oom|TTM error|Failed to pin|allocation failed|vkAllocate`;
+  (c) no ggml-side Vulkan memory error in any test log
+  (`ERROR_OUT_OF|failed to allocate` → none); (d) the RADV device heap
+  (61,440 MB, UMA) still showed **~21.5 GB free at the start of each
+  crashing run** (`loop-2/4.log`, `llvm-loop-1.log`:21538/21537/20474 MB)
+  while the `CONV_3D` workloads allocate megabytes (largest: input
+  256×256×65×2×f32 ≈ 34 MB); (e) no OOM-killer events system-wide, and
+  no kernel `oops/panic/BUG/Call Trace` anywhere in the boot (the two grep
+  hits are `drm panic` feature-registration messages). The reboot that
+  ended that boot was an orderly `systemd-shutdown`, not crash-driven.
 - **Scope.** Observed with the `CONV_3D` workload class on this device;
   every FA-path check stayed green throughout (Route A6,188/6,188,
   Route B24/24 +24/24, CTS `0/69,638`) — no FA correctness claim is
