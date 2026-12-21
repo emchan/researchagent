@@ -39,8 +39,9 @@ final report. Follow shared report scaffolding in [REPORTING.md](../REPORTING.md
   - `docs/software/{PROJECT}.md`, `docs/software/` — per-project findings on CUDA, ROCm/HIP,
     SYCL, Vulkan, OpenCL, Metal, DirectML, XLA/TPU, Neuron/Trainium, NPU, HPU, AMX/SME, CPU
     SIMD, collectives, and hardware-specific optimizations.
-  - `docs/collectives.md`, `docs/academy.md`, `docs/callgraph.md`, `docs/dependencies.md`,
-    `findings.db`, `index.html`.
+  - `docs/collectives.md`, `docs/callgraph.md`, `docs/dependencies.md`,
+    `findings.db`, `index.html`; plus the crosscutting
+    [`academy`](../academy/README.md) subproject (Kernel Academy track).
   - The accelerator/backend inventory in `README.md`, including NVIDIA, AMD, Intel, Apple,
     Qualcomm, Arm Ethos-U, Habana/Gaudi, Ascend, TPU, Trainium, ROCm, oneAPI, SYCL, Vulkan,
     DirectML, WebGPU, and CPU/SIMD examples.

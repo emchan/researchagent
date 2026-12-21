@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate docs/academy.md plus docs/academy/fig-*.svg.
+"""Generate sources/98-kernel-academy.md plus assets/fig-*.svg.
 
-The Academy is an undergraduate-level companion to docs/kernels.md. One section per
+The Academy is an undergraduate-level companion to hwaccel/docs/kernels.md. One section per
 kernel family in the master comparison explains what the kernel computes, shows a
 concept diagram and a short reference implementation, and records why it matters,
 substitutes, and whether it is compute- or memory-bound.
 
-Usage:  python3 helpers/make_academy.py
+Usage:  python3 academy/helpers/make_kernel_academy.py
 """
 import glob
 import html
@@ -837,9 +837,11 @@ KERNELS = [
 # Extra Academy sections beyond the kernels.md master table.
 #
 # "Linux Compute Acceleration Framework (DRM_ACCEL)" was integrated directly
-# into docs/academy.md at commit 87e3c74 (2026-12-06) and is not a row of the
-# kernels.md master table, so the master-table loop in main() never renders it.
-# Keeping it here makes make_academy.py the single source of truth for the whole
+# into this document at commit 87e3c74 (2026-12-06) — originally hwaccel's
+# docs/academy.md, now sources/98-kernel-academy.md after the Academy moved
+# out of hwaccel (commit 8839fec) — and is not a row of the kernels.md master
+# table, so the master-table loop in main() never renders it.
+# Keeping it here makes make_kernel_academy.py the single source of truth for the whole
 # document: regeneration reproduces the section (including the hand-authored
 # concept diagram, embedded verbatim below) instead of dropping it. The section
 # text is reproduced byte-for-byte from the integrated content.

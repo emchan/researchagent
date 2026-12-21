@@ -28,8 +28,8 @@ content from disruptive as needed.
 - `disruptive` owns *what might happen, when, how disruptive* (horizon scan + scores).
 - `evolution` owns *what must be true* for each path: preconditions per stack layer,
   co-optimization pairs, falsification watchlist.
-- Content is referenced, not duplicated; anything moved from disruptive is logged in
-  [PROGRESS.md](PROGRESS.md) here.
+- Content is referenced, not duplicated; anything moved from `disruptive` is re-homed
+  rather than copied, and the boundary above is what keeps the two from drifting.
 
 ## Chapters
 
