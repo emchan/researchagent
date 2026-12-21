@@ -3596,3 +3596,65 @@ two interface bugs found by the Route B config sweep.
 **Protocol:** researchagent commit (this) → push main. No TensorLean public
 change (the port remains local/vendored; TensorLean tree here is a
 reconstruction, not the author's branch).
+
+## Generalized window theorem for the real FA region — and the decoder bug it found (2026-12-20)
+
+Continues "reconstructed build, first concrete theorems…" above: the core
+shortest-path obligation — window-agreement discharge for the real
+`fa_scalar_fp32.spv` — in its **generalized (renamed/shape-matched) form**.
+
+- **New file `lean/PtxSem/Spirv/ConcreteWindow.lean`** (vendored copy +
+  the reconstruction at `/home/opencode/build/spirv-port/TensorLean`):
+  - `faRegionWindow` — the FA region of the real kernel: `mFA_ok[9005..9019]`,
+    15 straight-line instructions (enclosing block `8995..9019` has no
+    label/branch): load operands → `fbin.sub` → `extInst Exp(27)` → store →
+    reload → load `v` → `fbin.mul` → accessChain → store — ggml's
+    softmax-rescale, the renamed counterpart of `faSlice`'s
+    `sub → Exp → mul → store` tail with ggml's inlined address chains.
+  - `faRegion_hagree : ∀ i ≤ 14, mFA_ok[9005+i]? = faRegionWindow[i]?` —
+    **proved by `decide`, no axioms**.
+  - `faRegion_exec` — the generalized `faWindow_exec`: window agreement +
+    entry-state hypotheses (declarations, pointer registers, operands —
+    summarizing the prefix) + the model's `floatBin`/`glslApp` evaluation
+    facts ⇒ executing the 15 instructions stores `exp(x−y)·v` into the
+    output cell `function (1508+n)`; proved by the same
+    `runTo/step/exec` simp method (and `maxSteps` config) as `faWindow_*`.
+  - `faRegion_exec_mFA_ok` — instantiated on the real module.
+  - **Axioms (`#print axioms`, in the build log): `faRegion_hagree` — none;
+    `faRegion_exec` / `faRegion_exec_mFA_ok` — exactly `[propext,
+    Classical.choice, Quot.sound]`**, the repo's standard set (kernel
+    `simp`; unlike `hdecFA`'s recorded `native_decide` axiom).
+- **BUG FOUND AND FIXED — `Decode.lean` `OpExtInst` field swap.** The
+  first proof attempt stalled at the window's `extInst` step: the decoder
+  built `.extInst ty r set arg inst` (`Decode.lean:595`) while `exec`
+  (and `FASlice`, which writes `.extInst 1 60 0 27 59`) read
+  `.extInst ty r set inst arg` — so every **decoded** extInst carried the
+  instruction number in the argument slot (`inst = 2986 ∉ {1,4,21,27}`),
+  `exec` returned `.wrong`, and any decoded-module run silently died at
+  its first `Exp`. The decoder validated `inst` *before* the swap, which
+  is why the original "decode accepts all five modules" harness never
+  caught it — only **executing** a decoded module does. Fixed to
+  `.extInst ty r set inst arg`; sibling constructors (`.fext2`, `.iumin`,
+  `.fclamp`, `.ffma`) audited against `exec` — they match. Consequences
+  cascade and were all redone: regenerated `MFAdecoded.lean`, re-discharged
+  `hdecFA` / `cfResolved_fa_scalar_fp32` / `noExactWindow_fa_scalar_fp32`
+  (all still hold), re-proved the window theorem. Evidence:
+  `port-evidence/decode-check.log`.
+- **One entry-state separation hypothesis** (`hsep : ¬(1508+n.toNat = 2981)`):
+  the private-array range and the temp-pointer variable share the model's
+  `.function` storage class, so for arbitrary `n` the model's memory cannot
+  rule out a collision; the prefix's allocation guarantees it. Recorded as
+  part of the (still open) prefix discharge.
+- **Honest remainder (unchanged, now precisely scoped):** (a) the
+  entry-state hypotheses (`hpc`…`hmv`, `hsep`) = the prefix discharge —
+  run `mFA_ok` from `initial` to `9005` and derive them; (b) the float
+  facts `hsub`/`hexp`/`hmul` stay hypotheses exactly as in `faWindow_*`
+  (the recorded `floatBin`/`glslApp` reduction gap); (c) the trust
+  statement for RADV/ACO lowering (`SPIRV_PORT.md` §6 Q9).
+- Full build after the fix: **`Build completed successfully (4038 jobs)`,
+  exit 0** (`/home/opencode/build/spirv-port/04-post-fix-build.log`), with
+  the axiom output quoted above; `grep sorry|admit` over
+  `PtxSem/Spirv/*.lean` → 0.
+
+**Protocol:** researchagent commit (this) → push main; the TensorLean
+reconstruction holds the same file set (local only, per convention).
