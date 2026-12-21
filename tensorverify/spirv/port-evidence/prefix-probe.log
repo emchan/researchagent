@@ -1,0 +1,5 @@
+# probeAuto evidence — 2026-12-21T03:22:51Z
+# initInputs (29 push constants + auto-filled cells) → run dies at the first
+# subgroup collective; the sub→Exp sites are all behind collectives:
+decodeLinked OK: 11080 instructions (faSlice has 39)
+probeAuto: steps=1543 pc=9803 fills=44 stop=subgroup collectives are executed by the workgroup model, not by exec

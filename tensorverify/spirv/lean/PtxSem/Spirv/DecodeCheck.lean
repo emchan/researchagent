@@ -1176,11 +1176,94 @@ def bestWindow (m : Module) : Nat × Nat :=
         bestK := k
     return (bestK, best)
 
+/-- The `parameter` push-constant block's32 words for the harness config
+(N=16, KV=64,2 heads, HSK=HSV=64 f32/f16 layout, scale=1/8): ints as
+`Val.int _32`, the five float fields (scale, max_bias, logit_softcap,
+m0, m1) as `Val.float _ 32`. Addresses = push variable id174 + member. -/
+def pushFills : List (StorageClass × Nat × Val) :=
+  let intWords : Array Nat := #[16, 64, 2, 16, 1, 2, 64, 2, 1, 2, 1, 16, 2, 1,
+    64, 4096, 8192, 64, 8192, 16384, 64, 8192, 16384, 0, 2, 0, 1, 64, 1]
+  let floatWords : Array Nat := #[0x3E800000, 0, 0, 0x3F800000, 0x3F800000]
+  -- word layout: indices0..22,26,29..31 are ints;23,24,25,27,28 floats
+  let intIdx := #[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,29,30,31]
+  let floatIdx := #[23,24,25,27,28]
+  (intIdx.toList.mapIdx fun j i => (StorageClass.pushConstant, 174 + i,
+      Val.int (intWords[j]! : Int) 32)) ++
+    (floatIdx.toList.mapIdx fun j i => (StorageClass.pushConstant, 174 + i,
+      Val.float (floatWords[j]! : Int) 32))
+
+/-- The config with the bound inputs: `initial` plus the fill table. -/
+def cfgWith (fills : List (StorageClass × Nat × Val)) : Config :=
+  { initial with
+    mem := fun sc a =>
+      match fills.find? fun p => p.1 == sc && p.2.1 == a with
+      | some (_, _, v) => some v
+      | none => none }
+
+/-- Default filler for a load of type `ty` in state `c`. -/
+def defaultOf (c : Config) (ty : Id) : Option Val :=
+  match c.types ty with
+  | some (.float w) => some (Val.float 0 w)
+  | some (.int w _) => some (Val.int 0 w)
+  | some .bool => some (Val.int 0 32)
+  | some (.vector comp n) =>
+    match c.types comp with
+    | some (.float w) => some (Val.vec (List.replicate n (Val.float 0 w)))
+    | some (.int w _) => some (Val.vec (List.replicate n (Val.int 0 w)))
+    | _ => none
+  | _ => none
+
+/-- Walk from `c` until: the pc hits9005 (tag `REACHED`), a stop, or a
+recoverable `no stored value` fault (returned as a fill request). -/
+def walk (m : Module) (fuel steps : Nat) (c : Config) :
+    Nat × Config × String × Option (StorageClass × Nat × Val) :=
+  match fuel with
+  | 0 => (steps, c, "fuel", none)
+  | n + 1 =>
+    if c.pc = 6518 ∨ c.pc = 8184 ∨ c.pc = 9937 then (steps, c, s!"HIT-SITE-{c.pc}", none)
+    else
+      match step m c with
+      | .next c' => walk m n (steps + 1) c'
+      | .wrong why =>
+        if (why.splitOn "no stored value").length = 1 then (steps, c, why, none)
+        else
+          match m[c.pc]?, c.vals (match m[c.pc]? with | some (.load _ _ p) => p | _ => 0) with
+          | some (.load _ty _r _p), some (.ptr sc a) =>
+            match defaultOf c _ty with
+            | some v => (steps, c, why, some (sc, a, v))
+            | none => (steps, c, s!"no-default-for-type {why}", none)
+          | _, _ => (steps, c, s!"cannot-locate-fill {why}", none)
+      | .block => (steps, c, "block", none)
+
+/-- Iteratively walk, adding one fill per recoverable fault, until the run
+stops for a non-recoverable reason or reaches pc9005. -/
+def probeAuto (m : Module) (rounds : Nat)
+    (fills : List (StorageClass × Nat × Val)) :
+    Nat × Config × String × List (StorageClass × Nat × Val) :=
+  match rounds with
+  | 0 => (0, cfgWith fills, "rounds-exhausted", fills)
+  | n + 1 =>
+    let (steps, c, why, req) := walk m 10000000 0 (cfgWith fills)
+    match req with
+    | some f => probeAuto m n (f :: fills)
+    | none => (steps, c, why, fills)
+
 def report : IO Unit := do
   match mFA with
   | .error e => IO.println s!"decodeLinked ERROR: {e}"
   | .ok m =>
     IO.println s!"decodeLinked OK: {m.size} instructions (faSlice has {faSlice.size})"
+    let (k, cp, whyP, fills) := probeAuto m 2000000 pushFills
+    IO.println s!"probeAuto: steps={k} pc={cp.pc} fills={fills.length} stop={whyP}"
+    IO.FS.writeFile "init_fills.txt"
+      (String.intercalate "\n" (fills.map fun p =>
+        s!"{repr p.1} {p.2.1} {repr p.2.2}"))
+    IO.println s!"types8={repr (cp.types 8)} types6={repr (cp.types 6)} types21={repr (cp.types 21)}"
+    IO.println s!"vals2972={repr (cp.vals 2972)} vals2981={repr (cp.vals 2981)} vals2866={repr (cp.vals 2866)}"
+    IO.println s!"vals1511={repr (cp.vals 1511)} vals1508={repr (cp.vals 1508)}"
+    IO.println s!"mem2972={repr (cp.mem .function 2972)} mem2866={repr (cp.mem .function 2866)}"
+    let nVal := match cp.mem .function 2866 with | some (.int i _) => i | _ => 0
+    IO.println s!"n={nVal} mem1511n={repr (cp.mem .function (1511 + nVal.toNat))} mem1508n={repr (cp.mem .function (1508 + nVal.toNat))}"
     -- dump the decoded module as a Lean literal (fuel for concrete theorems)
     IO.FS.writeFile "mfa_dump.txt" (toString (repr m))
     IO.println "dumped decoded module to mfa_dump.txt"

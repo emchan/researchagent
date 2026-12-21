@@ -123,6 +123,11 @@ end Config
 /-- Does a value belong to a type (as far as the skeleton checks: width and, for
 pointers, storage class; composites are checked by component count)? -/
 def SpvTy.fits : SpvTy → Val → Bool
+  -- Bools are represented as `Val.int` throughout the model (icmp, logicalNot,
+  -- allAny all store ints), so a bool-typed load of an int value must fit —
+  -- without this case every bool round-trip through memory faulted
+  -- ("the stored value is not of the result type").
+  | .bool, .int _ _ => true
   | .int w _, .int _ w' => w = w'
   | .float w, .float _ w' => w = w'
   | .pointer sc _, .ptr sc' _ => sc = sc'

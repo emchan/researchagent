@@ -3702,3 +3702,72 @@ Two remaining parts of the shortest-path record closed:
   `initial` to 9005.
 
 **Protocol:** researchagent commit (this) → push main.
+
+## Prefix discharge: three more decoder/model bugs fixed; the `exec` boundary precisely established (2026-12-21)
+
+Continues "Concrete FA-region instance…". The directed step was to prove the
+prefix lemma (`runTo mFA_ok K init` reaches pc at the window with
+`hpc`…`hsep`). Executing the real module exposed **three more bugs (all
+fixed, cascade re-proved)** and a **precise impossibility result** for the
+`exec`-level prefix.
+
+- **Bug — spec constants skipped → dangling ids (fixed).** `declOpcodes`
+  classified `44/50/51/52` (`OpConstantComposite`, `OpSpecConstant`,
+  `OpSpecConstantComposite`, `OpSpecConstantOp`) as declarative and dropped
+  them, so execution faulted at the first read of a specialization default
+  (pc 468: *"operand is not an integer"* on id 301 = `OpSpecConstant`).
+  Raw bytes settled the real opcode numbers (an initial mapping had
+  51/52 swapped): **51 = `OpSpecConstantComposite`, 52 = `OpSpecConstantOp`**.
+  Fixed in `decodeOpTy`: `43|50` → constant (same operand shape),
+  `44|51` → `OpCompositeConstruct`, `52` → embedded-opcode dispatch; plus
+  `collectConstants` now collects `50` (which also fixes `OpTypeArray`
+  lengths declared from spec constants).
+- **Bug — `SpvTy.fits` had no `.bool` case (fixed).** The model represents
+  bools as `Val.int` (`icmp`, `logicalNot`, `allAny` all store ints), but
+  `fits` returned `false` for `.bool` against everything — any bool
+  round-trip through memory faulted (pc 813: *"the stored value is not of
+  the result type"*). Fixed: `| .bool, .int _ _ => true`.
+- **Multi-index `OpAccessChain` (282 in the module) — decode-time lowering
+  added.** `exec` models one index (`base + i`); chains like
+  `[const0, idx]` into `struct{array(vec4)}` faulted at pc 833. New
+  `transformPass` branch: stride walk over the *raw* type declarations
+  (cell sizes: scalar/vector/matrix = 1 cell — the model's `load` reads one
+  cell; array = len × elem; struct = Σ fields; dynamic struct indices and
+  vector-component steps are unrepresentable → pass through for `exec` to
+  report), fresh-id emission of stride constants + `OpIMul`/`OpIAdd` at
+  **int32** (the `ibin` rule requires operand widths equal to the result
+  width), and a final single-index chain. Module: 10,279 → **11,080
+  instructions**. Probe also gained vector/bool default fills.
+- **Cascade kept green.** `MFAdecoded.lean` regenerated; the window moved
+  **9005 → 9933** (window instructions themselves unchanged — verified by
+  dump); `ConcreteWindow.lean` indices shifted; `hdecFA`,
+  `cfResolved_fa_scalar_fp32`, `noExactWindow_fa_scalar_fp32`,
+  `faRegion_hagree` (axiom-free), `faRegion_exec`/`_mFA_ok` (exactly
+  `[propext, Classical.choice, Quot.sound]`) and `faRegion_concrete`
+  (+ the three recorded native axioms) all re-discharged. **Full build:
+  `Build completed successfully (4038 jobs)`, exit 0.**
+- **Prefix discharge — precise result: impossible under `exec` for this
+  artifact** (evidence `spirv/port-evidence/prefix-probe.log`,
+  `init_fills.txt`). From `initInputs` (29 push constants + auto-filled
+  cells, `probeAuto` walk), the deterministic run reaches **pc 9803 and
+  dies at `groupShuffleXor`** — `exec` deliberately `.wrong`s on subgroup
+  collectives ("executed by the workgroup model"; `FASlice` was scoped
+  *"no loops and no subgroup reductions"*). The diversion guard is
+  constant-true for the shipped binary: cell 2881 is stored with the baked
+  spec default **D_split = 16** (instruction [9790]; constant16 at [146])
+  and tested `16 < 32` (constant 32 at [220]) — no input choice can skip
+  the reduction. All five `sub→Exp` sites (6518, 8184, **9937** (our
+  window, block 9923–9947), 10760, 10794) lie behind collectives on every
+  path, so **no FA-exp window is `exec`-reachable from `initial`**.
+- **Corrected remaining work (supersedes "run to 9005"):** the entry-state
+  discharge must be carried through **`Workgroup.lean`'s multi-invocation
+  semantics** for the collective segment (or an `exec`-level abstraction
+  that treats `group*` steps as hypotheses); the input side is ready
+  (`pushFills` + `probeAuto` + recorded fill table). The window theorems
+  are unaffected — the entry state remains a hypothesis, exactly as
+  `faWindow_*` does. Also noted: `transformPass`'s fresh-id supply starts
+  at `bound` (as the pre-existing switch/shuffle expansions do); value ids
+  and label ids are separate namespaces in the model, so overlap is
+  harmless.
+
+**Protocol:** researchagent commit (this) → push main.

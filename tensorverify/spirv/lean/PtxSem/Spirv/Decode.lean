@@ -515,6 +515,11 @@ def collectConstants (types : List (Id × TyInfo)) (insts : List RawInst) :
       | some (.int w _) => some (id, constValue w (r.operands.drop 2))
       | some (.float w) => some (id, constValue w (r.operands.drop 2))
       | _ => none
+    | 50, ty :: id :: _ =>
+      match lookupTy types ty with
+      | some (.int w _) => some (id, constValue w (r.operands.drop 2))
+      | some (.float w) => some (id, constValue w (r.operands.drop 2))
+      | _ => none
     | _, _ => none
 
 /-- Declarative/structural opcodes the decoder **skips** (bookkeeping with no
@@ -522,8 +527,15 @@ def collectConstants (types : List (Id × TyInfo)) (insts : List RawInst) :
 capabilities, names, decorations, source, entry point/memory model/execution
 modes, function scaffolding, and the structural type/constant forms. -/
 def declOpcodes : List Nat :=
+  -- Correction (2026-12-20):44 (OpConstantComposite),50 (OpSpecConstant),
+  --51 (OpSpecConstantComposite) and52 (OpSpecConstantOp) were previously
+  -- classified declarative and
+  -- skipped, which left their result ids DANGLING — any execution reading a
+  -- specialization default (Br/Bc/HSK/D_split/WorkGroupSize…) faulted with
+  -- "operand is not an integer". They are semantic (they carry the binary's
+  -- specialization defaults) and are decoded in `decodeOpTy`.
   [0,1,2,3,4,5,6,7,10,11,14,15,16,17,25,26,27,29,30,31,33,34,35,36,37,38,39,
-   41,42,44,45,46,48,49,50,51,52,54,55,56,71,72,73,74,75,322,323,327,331,
+   41,42,45,46,48,49,54,55,56,71,72,73,74,75,322,323,327,331,
    4456,5370,5371]
 
 /-- Is this opcode declarative (skip it)? -/
@@ -534,7 +546,10 @@ def isDeclOpcode (op : Nat) : Bool := declOpcodes.contains op
 def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :=
   let os := ri.operands
   match ri.opcode with
-  | 43 =>
+  -- OpConstant (43) and OpSpecConstant (50): the same operand shape
+  -- (type, id, default literal); for the raw binary the spec default IS
+  -- the value (pipeline specialization happens after compilation).
+  | 43 | 50 =>
     match os with
     | ty :: id :: _ =>
       match lookupTy types ty with
@@ -542,6 +557,19 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
       | some (.float w) => .ok (.constantFloat ty id (constValue w (os.drop 2)))
       | _ => .error "OpConstant: result type is not a scalar type"
     | _ => .error "OpConstant"
+  -- OpConstantComposite (44) and OpSpecConstantComposite (51): identical
+  -- operands to OpCompositeConstruct (type, id, component ids)
+  | 44 | 51 =>
+    decodeOp { ri with opcode := 80 }
+  -- OpSpecConstantOp (52): (type, id, embedded-opcode, args…) — decode the
+  -- embedded operation over the outer result type/id
+  | 52 =>
+    match os with
+    | ty :: id :: eop :: args =>
+      match decodeOp { opcode := eop, wordCount := ri.wordCount, operands := ty :: id :: args } with
+      | .ok o => .ok o
+      | .error e => .error s!"OpSpecConstantOp eop={eop} args={args}: {e}"
+    | _ => .error s!"OpSpecConstantOp-shape: {ri.operands}"
   -- width-resolved float conversions (wd = the result float/component width)
   | 112 =>
     match os with
@@ -781,6 +809,161 @@ def expandSwitch (selTy boolTy sel dflt : Id) (pairs : List (Nat × Id))
       let (more, f') := expandSwitch selTy boolTy sel dflt rest (fresh + 3)
       ([const, cmp, bc, li] ++ more, f')
 
+/-- Type-declaration opcodes (their result id sits first, unlike value
+instructions). -/
+def typeDeclOpcode : Nat → Bool
+  | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 => true
+  | _ => false
+
+/-- The raw type declaration defining `id`. -/
+def findTypeDef (insts : List RawInst) (id : Id) : Option RawInst :=
+  insts.find? fun r => typeDeclOpcode r.opcode && r.operands.head? == some id
+
+/-- The pointee of a pointer type declaration (`OpTypePointer`: id, sc, pointee). -/
+def pointerPointee (insts : List RawInst) (ptrTy : Id) : Option Id :=
+  match findTypeDef insts ptrTy with
+  | some r => if r.opcode == 32 then r.operands[2]? else none
+  | none => none
+
+mutual
+/-- Model cell size of a raw type: scalars/vectors/matrices occupy one cell
+(the model's `load` reads one cell), arrays `len × elem` cells, structs the
+sum of their fields; runtime arrays and pointers are unsized here. -/
+def rawCellSize (insts : List RawInst) (consts : List (Id × Int)) :
+    Nat → Id → Option Nat
+  | 0, _ => none
+  | n + 1, tyId =>
+    match findTypeDef insts tyId with
+    | none => none
+    | some r =>
+      match r.opcode with
+      | 19 | 20 | 21 | 22 | 23 | 24 => some 1
+      | 28 =>
+        match r.operands with
+        | _ :: elem :: lenId :: _ =>
+          match consts.find? (·.1 == lenId) with
+          | some (_, v) => (rawCellSize insts consts n elem).map (· * v.toNat)
+          | none => none
+        | _ => none
+      | 30 =>
+        match r.operands with
+        | _ :: fields => sumCells insts consts n fields
+        | _ => none
+      | _ => none
+
+/-- Sum of cell sizes of a field list. -/
+def sumCells (insts : List RawInst) (consts : List (Id × Int)) :
+    Nat → List Id → Option Nat
+  | 0, _ => none
+  | _, [] => some 0
+  | n + 1, f :: fs =>
+    match rawCellSize insts consts n f, sumCells insts consts n fs with
+    | some a, some b => some (a + b)
+    | _, _ => none
+end
+
+/-- Per-index cell factors for a multi-index access chain: a list of
+dynamic `(index id, factor)` terms plus a constant offset (constant
+indices and struct-field offsets are folded in). `none` when the chain
+needs something the model cannot provide: a *dynamic* struct-field index,
+an unsized mid-level size, or a vector-component step (the model stores a
+whole vector in one cell). -/
+def chainStrides (insts : List RawInst) (consts : List (Id × Int)) :
+    Nat → Id → List Id → Option (List (Id × Nat) × Nat)
+  | 0, _, _ => none
+  | _, _, [] => some ([], 0)
+  | n + 1, cur, ix :: rest =>
+    match findTypeDef insts cur with
+    | none => none
+    | some r =>
+      match r.opcode with
+      | 28 | 29 =>
+        -- array / runtime array: the index selects an element
+        match r.operands with
+        | _ :: elem :: _ =>
+          match rawCellSize insts consts n elem, chainStrides insts consts n elem rest with
+          | some sz, some (terms, k) =>
+            match consts.find? (·.1 == ix) with
+            | some (_, v) => some (terms, k + v.toNat * sz)
+            | none => some ((ix, sz) :: terms, k)
+          | _, _ => none
+        | _ => none
+      | 30 =>
+        -- struct: the index must be a constant; the contribution is the
+        -- byte-less cell offset of that field, then continue in the field
+        match r.operands, consts.find? (·.1 == ix) with
+        | _ :: fields, some (_, v) =>
+          let c := v.toNat
+          match sumCells insts consts n (fields.take c), fields[c]? with
+          | some off, some fty =>
+            (chainStrides insts consts n fty rest).map fun (terms, k) => (terms, k + off)
+          | _, _ => none
+        | _, _ => none
+      | _ => none
+
+/-- Lower a multi-index `OpAccessChain` to arithmetic plus a single-index
+chain (the model's `exec` models one index as `base + i`). Emits stride
+constants, `OpIMul`/`OpIAdd` at int32 (the exec rule requires operand
+widths equal to the result width) and the final single-index chain.
+Returns the replacement instructions and the updated fresh-id supply. -/
+def lowerAccessChain (insts : List RawInst) (consts : List (Id × Int))
+    (types : List (Id × TyInfo)) (fresh : Id) (r : RawInst) :
+    Option (List RawInst × Id) :=
+  match r.operands with
+  | ty :: res :: base :: idxs =>
+    if idxs.length ≤ 1 then none
+    else
+      match findDefType insts base with
+      | none => none
+      | some baseTy =>
+      match pointerPointee insts baseTy with
+      | none => none
+      | some pointee =>
+      match chainStrides insts consts 16 pointee idxs with
+      | none => none
+      | some (terms, k) =>
+      -- an integer type for the arithmetic: prefer int32 (program indices
+      -- are int32 and exec requires operand widths equal to the result width)
+      match (types.find? fun p => match p.2 with | .int 32 _ => true | _ => false).map (·.1) with
+      | none => none
+      | some intTy =>
+      -- stride constants and multiplications for the dynamic terms
+      let foldTerms (st : List RawInst × Id × List Id) (t : Id × Nat) :
+          List RawInst × Id × List Id :=
+        let (acc, fr, ids) := st
+        let (idx, fac) := t
+        if fac = 1 then (acc, fr, ids ++ [idx])
+        else
+          let sid := fr
+          let cid := fr + 1
+          (acc ++ [({ opcode := 43, wordCount := 4, operands := [intTy, sid, fac] } : RawInst),
+                   ({ opcode := 132, wordCount := 5, operands := [intTy, cid, idx, sid] } : RawInst)],
+           fr + 2, ids ++ [cid])
+      let (acc1, fr1, ids1) := terms.foldl foldTerms ([], fresh, [])
+      -- the constant part (folded struct offsets / constant indices)
+      let (acc2, fr2, ids2) :=
+        if k = 0 then (acc1, fr1, ids1)
+        else
+          let cid := fr1
+          (acc1 ++ [({ opcode := 43, wordCount := 4, operands := [intTy, cid, k] } : RawInst)],
+           fr1 + 1, ids1 ++ [cid])
+      -- sum the contributions
+      let foldSum (st : List RawInst × Id × Id) (x : Id) : List RawInst × Id × Id :=
+        let (acc, fr, accId) := st
+        let nid := fr
+        (acc ++ [({ opcode := 128, wordCount := 5, operands := [intTy, nid, accId, x] } : RawInst)],
+         fr + 1, nid)
+      let (acc3, fr3, totalId) :=
+        match ids2 with
+        | [] =>
+          let cid := fr2
+          (acc2 ++ [({ opcode := 43, wordCount := 4, operands := [intTy, cid, 0] } : RawInst)],
+           fr2 + 1, cid)
+        | x :: rest => rest.foldl foldSum (acc2, fr2, x)
+      some (acc3 ++ [({ opcode := 65, wordCount := 5, operands := [ty, res, base, totalId] } : RawInst)],
+            fr3)
+  | _ => none
+
 /-- Per-instruction normalisation with a fresh-id supply: `OpUnreachable`→
 `OpReturn`, `OpTypeArray` length resolution, `OpVectorShuffle` decomposition
 into `OpCompositeExtract`+`OpCompositeConstruct`, and `OpSwitch` expansion. -/
@@ -825,6 +1008,18 @@ def transformPass (types : List (Id × TyInfo)) (consts : List (Id × Int))
           let (chain, f') := expandSwitch selTy boolTy sel dflt pairs f
           (out ++ chain, f')
         | _, _ => (out ++ [r], f)
+      | _ => (out ++ [r], f)
+    else if r.opcode == 65 then
+      -- multi-index OpAccessChain: lower to arithmetic + a single-index
+      -- chain (exec models one index only); unresolved chains pass through
+      -- unchanged (exec reports the modelled-subset boundary)
+      match r.operands with
+      | _ :: _ :: _ :: idxs =>
+        if idxs.length ≤ 1 then (out ++ [r], f)
+        else
+          match lowerAccessChain insts consts types f r with
+          | some (repl, f') => (out ++ repl, f')
+          | none => (out ++ [r], f)
       | _ => (out ++ [r], f)
     else (out ++ [r], f)
   ) ([], fresh)

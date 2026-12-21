@@ -19,7 +19,7 @@ and inlined address chains differ from the reference's.
 
 This file discharges the *generalized* (renamed / shape-matched) window
 obligation that leaves: the FA region of the real decoded module
-(`mFA_ok[9005..9019]` — the softmax rescale `exp(x − y)` then `·v` then
+(`mFA_ok[9933..9947]` — the softmax rescale `exp(x − y)` then `·v` then
 store, the renamed counterpart of `faSlice`'s `sub → Exp → mul → store`
 tail, with ggml's `accessChain` address computations interleaved)
 executes correctly from any entry state that establishes the region's
@@ -36,9 +36,9 @@ FA region computes and stores `exp(x−y)·v`. -/
 namespace PtxSem.Spirv
 
 /-- The FA-region window of the real `fa_scalar_fp32.spv`: decoded
-instructions `mFA_ok[9005..9019]` — load operands, `sub`, `Exp`,
+instructions `mFA_ok[9933..9947]` — load operands, `sub`, `Exp`,
 store, reload, load `v`, `mul`, store. (Straight-line: the enclosing
-block `8995..9019` contains no label/branch.) -/
+block `8995..9947` contains no label/branch.) -/
 def faRegionWindow : Array Op := #[
   .load 8 2982 2972,
   .load 6 2983 2866,
@@ -57,9 +57,9 @@ def faRegionWindow : Array Op := #[
   .store 2994 2993]
 
 /-- **Window agreement for the real module (concrete):** `mFA_ok`'s
-instructions `9005..9019` are exactly `faRegionWindow`. Discharged by
+instructions `9933..9947` are exactly `faRegionWindow`. Discharged by
 computation against the recorded decode of the real binary. -/
-theorem faRegion_hagree : ∀ i ≤ 14, mFA_ok[9005 + i]? = faRegionWindow[i]? := by
+theorem faRegion_hagree : ∀ i ≤ 14, mFA_ok[9933 + i]? = faRegionWindow[i]? := by
   decide
 
 /-- **Generalized window theorem.** From window agreement plus an entry
@@ -68,9 +68,9 @@ operands, executing the15 instructions stores `exp(x − y) · v` (through
 the model's `floatBin`/`glslApp` evaluation) into the output cell
 `function (1508 + n)` — the FA softmax-rescale of the real kernel. -/
 theorem faRegion_exec {m : Module}
-    (hagree : ∀ i ≤ 14, m[9005 + i]? = faRegionWindow[i]?)
+    (hagree : ∀ i ≤ 14, m[9933 + i]? = faRegionWindow[i]?)
     (c : Config)
-    (hpc : c.pc = 9005)
+    (hpc : c.pc = 9933)
     (hst : c.status = Status.running)
     (hty8 : c.types 8 = some (.float 32))
     (hty6 : c.types 6 = some (.int 32 false))
@@ -95,35 +95,35 @@ theorem faRegion_exec {m : Module}
   have hstN : ¬(Status.running = Status.exited) := by decide
   have hfl : ¬((false : Bool) = true) := by decide
   -- per-instruction agreement (the faWindow_* method, at the real offsets)
-  have hw0 : m[9005]? = some (.load 8 2982 2972) := by
+  have hw0 : m[9933]? = some (.load 8 2982 2972) := by
     have h := hagree 0 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw1 : m[9006]? = some (.load 6 2983 2866) := by
+  have hw1 : m[9934]? = some (.load 6 2983 2866) := by
     have h := hagree 1 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw2 : m[9007]? = some (.accessChain 21 2984 1511 [2983]) := by
+  have hw2 : m[9935]? = some (.accessChain 21 2984 1511 [2983]) := by
     have h := hagree 2 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw3 : m[9008]? = some (.load 8 2985 2984) := by
+  have hw3 : m[9936]? = some (.load 8 2985 2984) := by
     have h := hagree 3 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw4 : m[9009]? = some (.fbin .sub 8 2986 2982 2985) := by
+  have hw4 : m[9937]? = some (.fbin .sub 8 2986 2982 2985) := by
     have h := hagree 4 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw5 : m[9010]? = some (.extInst 8 2987 1 27 2986) := by
+  have hw5 : m[9938]? = some (.extInst 8 2987 1 27 2986) := by
     have h := hagree 5 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw6 : m[9011]? = some (.store 2981 2987) := by
+  have hw6 : m[9939]? = some (.store 2981 2987) := by
     have h := hagree 6 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw7 : m[9012]? = some (.load 6 2988 2866) := by
+  have hw7 : m[9940]? = some (.load 6 2988 2866) := by
     have h := hagree 7 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw8 : m[9013]? = some (.load 8 2989 2981) := by
+  have hw8 : m[9941]? = some (.load 8 2989 2981) := by
     have h := hagree 8 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw9 : m[9014]? = some (.load 6 2990 2866) := by
+  have hw9 : m[9942]? = some (.load 6 2990 2866) := by
     have h := hagree 9 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw10 : m[9015]? = some (.accessChain 21 2991 1508 [2990]) := by
+  have hw10 : m[9943]? = some (.accessChain 21 2991 1508 [2990]) := by
     have h := hagree 10 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw11 : m[9016]? = some (.load 8 2992 2991) := by
+  have hw11 : m[9944]? = some (.load 8 2992 2991) := by
     have h := hagree 11 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw12 : m[9017]? = some (.fbin .mul 8 2993 2989 2992) := by
+  have hw12 : m[9945]? = some (.fbin .mul 8 2993 2989 2992) := by
     have h := hagree 12 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw13 : m[9018]? = some (.accessChain 21 2994 1508 [2988]) := by
+  have hw13 : m[9946]? = some (.accessChain 21 2994 1508 [2988]) := by
     have h := hagree 13 (by decide); norm_num at h; simp [h, faRegionWindow]
-  have hw14 : m[9019]? = some (.store 2994 2993) := by
+  have hw14 : m[9947]? = some (.store 2994 2993) := by
     have h := hagree 14 (by decide); norm_num at h; simp [h, faRegionWindow]
   -- numeral-normalized variants (simp normalizes the goal's `2 ^ 32` but
   -- would not unify the pattern form; both are defeq)
@@ -158,7 +158,7 @@ executing `mFA_ok`'s FA region from an entry state that establishes its
 inputs stores `exp(x − y) · v` into the output cell. -/
 theorem faRegion_exec_mFA_ok
     (c : Config)
-    (hpc : c.pc = 9005)
+    (hpc : c.pc = 9933)
     (hst : c.status = Status.running)
     (hty8 : c.types 8 = some (.float 32))
     (hty6 : c.types 6 = some (.int 32 false))
@@ -189,7 +189,7 @@ three declarations in force, the five pointer registers (the `variable`
 rule's results), and the four operand cells — x = 1.0f32, the index
 n = 0, y = 2.0f32, v = 2.0f32. -/
 def entryC : Config :=
-  { pc := 9005,
+  { pc := 9933,
     status := .running,
     types := fun id =>
       if id = 8 then some (.float 32)
@@ -227,7 +227,7 @@ theorem hmul0 : floatBin FOp.mul 32 (1052531378 % 2 ^ 32) 0x40000000 = some 1060
 
 /-- **Concrete FA-region theorem for the real kernel.** Instantiating
 `faRegion_exec_mFA_ok` with the entry state above and concrete input
-bit-patterns: executing `mFA_ok[9005..9019]` computes
+bit-patterns: executing `mFA_ok[9933..9947]` computes
 `exp(1.0 − 2.0) · 2.0` through the model's float semantics and stores it
 (bits `1060919986 % 2^32`) into cell `function1508`. -/
 theorem faRegion_concrete :
