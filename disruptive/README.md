@@ -248,7 +248,7 @@ Known starting points, verify current paths:
   companies, vendors, authors, foundries, suppliers, customers, frameworks, kernels, models,
   tools, accelerators, memories, interconnects, clouds, benchmarks, and source links from:
   `applications/`, `llm/`, `aihw/`, `hwaccel/`, `tensorverify/`, `agentic-ecosystem/`,
-  `hwaccel/docs/`, `hwaccel/findings.db`, `tensorverify/notes/`, `tensorverify/references/`,
+  `hwaccel/docs/`, `hwaccel/findings.db`, `tensorverify/notes/`,
   `aihw/notes/`, `aihw/references/`, `agentic-ecosystem/research/`, root `README.md`. Add
   repo-mentioned companies even when not listed above; verify scope + current public sources.
 

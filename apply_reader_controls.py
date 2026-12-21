@@ -252,7 +252,6 @@ def xform_tvnotes(html):
 # here (after xform_tvnotes) because the dict values are evaluated at import.
 BULK = {
     "tensorverify/notes/*.html": ("tvnotes", rc.TVNOTES_LIGHT, rc.DARK_TVNOTES, xform_tvnotes),
-    "tensorverify/references/*.html": ("tvnotes", rc.TVNOTES_LIGHT, rc.DARK_TVNOTES, xform_tvnotes),
 }
 
 # Historical dated snapshots that predate the switcher wave: give them the same
@@ -401,13 +400,13 @@ def unify_pass():
 
     Appends the /*ra-canon*/ override CSS to every page that carries an
     injected ra-controls-style block, mapped through the page's family variable
-    names. Idempotent (marker check). External scraped reference snapshots
-    (tensorverify/references) and historical example outputs are left untouched.
+    names. Idempotent (marker check). Historical example outputs are left
+    untouched.
     """
     import subprocess
     files = subprocess.run(["git", "ls-files", "*.html"], cwd=BASE,
                            capture_output=True, text=True, check=True).stdout.split()
-    EXCL = ("tensorverify/references/", "llm/example-outputs/")
+    EXCL = ("llm/example-outputs/",)
     FAM = (("llm/", "llm"), ("aihw/", "aihw"),
            ("hwaccel/", "hw"),
            ("isa-sage/", "isa"), ("isagent/", "isa"),
