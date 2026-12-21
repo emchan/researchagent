@@ -14,6 +14,17 @@ kernel runs → recording). Full evidence and reports:
 Test cases / tooling: `validation/` (`repro-fa-hsk512.sh`,
 `fa_spv_harness.c`, `cts-run-loop.sh`, `cts-chunked.sh`).
 
+**Self-contained upstream repro cases** (one per reportable bug, each with
+`run.sh`, expected output, and ready-to-paste filing text — verified on this
+host2026-12-20): `validation/upstream-repro/`
+
+| bug | directory | verified result |
+|---|---|---|
+| 1 (+5) ANV FA OOB / test nondeterminism | `01-anv-fa-oob/` | Intel1/4 FAIL vs NVIDIA4/4 (attribution mode) |
+| 2 pipeline-creation crashes | `02-nvidia-pipeline-crash/` | NVIDIA SIGSEGV+SIGFPE · Intel clean `VkResult` |
+| 3 CTS runner segfaults | `03-cts-runner-crash/` | NVIDIA7/11 crash standalone · Intel11/11 OK |
+| 4 undersized descriptor pool | `04-descriptor-pool/` | NVIDIA `VK_SUCCESS` (bug) · Intel `OUT_OF_POOL_MEMORY` (correct) |
+
 ---
 
 ## 1. ggml FA shader out-of-bounds write at `hsk=hsv=512, nh=6` — Intel/ANV only
@@ -24,7 +35,11 @@ Attribution: Intel driver specific (triangulated across three drivers)**
 - **Symptom.** `test-backend-ops -b Vulkan0 -o FLASH_ATTN_EXT` on Intel fails
   3/6355 cases, all with the shape `hsk = hsv =512, nh =6` (kv=1024, f16 K/V,
   mask on): one reports `sentinel mismatch: sent_0 … sent_4`, two report
-  `NaN at index0 (Vulkan0=… CPU=-nan)`.
+  `NaN at index0 (Vulkan0=… CPU=-nan)`. Every Intel run exercising these
+  cases also logs `ggml_vulkan: device lost on Vulkan0` (0 occurrences in any
+  NVIDIA run of the same tests) — the OOB appears to escalate to device loss
+  around the failing tests; exact timing not isolated from Intel teardown
+  behavior.
 - **Root cause — an out-of-bounds GPU write.** The sentinel case fails
   standalone (`0/1`, every run). ggml's sentinels are separate no-op *tensors*
   allocated adjacent to the real ones and compared backend-vs-backend after
@@ -53,9 +68,10 @@ Attribution: Intel driver specific (triangulated across three drivers)**
 - **Scope.** Only `hsk=hsv=512` — 137/140 other `hsk=512` cases and every
   `hsk≤256` case pass on Intel — and nothing here changes the Route B verdicts
   (the project's `.spv` use `HSK=HSV=64`).
-- **Reproducer.** `spirv/validation/repro-fa-hsk512.sh`
-  (`build` → `run` → `run-intel-spec` → `revert`; embeds both diagnostic
-  patches, exact filters, expected outcomes):
+- **Reproducer.** `spirv/validation/upstream-repro/01-anv-fa-oob/`
+  (wraps `spirv/validation/repro-fa-hsk512.sh`: `build` → `run` →
+  `run-intel-spec` → `revert`; embeds both diagnostic patches, exact filters,
+  expected outcomes, and filing text for ggml + Mesa):
   ```bash
   test-backend-ops -b Vulkan0 -o FLASH_ATTN_EXT -p 'hsk=512,hsv=512,nh=6'
   # →1/4 with fixed seed (sentinel FAIL +2 cascade NaN); NVIDIA with P2 →4/4
@@ -81,6 +97,8 @@ Attribution: Intel driver specific (triangulated across three drivers)**
 
 - ggml itself never hits this (it gates both paths off when the extension is
   missing), so this is a robustness finding, not a functional ggml failure.
+- **Reproducer (verified):** `validation/upstream-repro/02-nvidia-pipeline-crash/`
+  — single C file + the two `.spv`, `./run.sh nvidia|intel`.
 - Contrast recorded in `Vulkan-flash-nvidia.md` (Route B notes) and
   `vulkan-flash-intel.md`.
 
@@ -101,6 +119,9 @@ recorded · Attribution: NVIDIA driver (context-dependent)**
 - **Every one of these tests runs to completion on the Intel ICD with0
   failures**, and the Intel/RADR CTS runs needed **zero exclusions** — so this
   is a runner-vs-NVIDIA-driver interaction, recorded rather than hidden.
+- **Reproducer (verified):** `validation/upstream-repro/03-cts-runner-crash/`
+  — `cases.txt` (the11 cases) + `run.sh <cts-modules-dir> nvidia|intel`;
+  standalone re-measurement: **NVIDIA7/11 SIGSEGV, Intel11/11 OK**.
 - Operational note: `deqp-vk` accepts `-e` only **once** (comma-join), and a
   restart-based exclusion loop wastes full re-runs after each new crasher —
   `validation/cts-chunked.sh` partitions the case list once and never re-runs
@@ -117,6 +138,8 @@ NVIDIA driver**
 - Found while sizing the Route B harness pool (per-binding, not per-set,
   accounting — fixed in `fa_spv_harness.c` for both drivers). Recorded in
   `Vulkan-flash-nvidia.md`, "Findings from getting the numbers right".
+- **Reproducer (verified):** `validation/upstream-repro/04-descriptor-pool/`
+  — single C file, no SPIR-V, `./run.sh nvidia|intel`.
 
 ## 5. Upstream test nondeterminism (footgun, not a driver bug)
 

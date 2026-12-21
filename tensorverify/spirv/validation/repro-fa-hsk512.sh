@@ -41,7 +41,7 @@ GGV="$LLAMA/ggml/src/ggml-vulkan/ggml-vulkan.cpp"
 COMMON="$LLAMA/tests/test-backend-ops/common.cpp"
 
 patch_seed() {  # P1
-  grep -q 'DIAGNOSTIC: fixed seed' "$COMMON" && return0
+  grep -q 'DIAGNOSTIC: fixed seed' "$COMMON" && return 0
   python3 - "$COMMON" <<'EOF'
 import sys
 p = sys.argv[1]; s = open(p).read()
@@ -52,7 +52,7 @@ open(p, "w").write(s.replace(old, new,1))
 EOF
 }
 patch_intel_spec() {  # P2
-  grep -q 'DIAGNOSTIC: force Intel-like FA spec' "$GGV" && return0
+  grep -q 'DIAGNOSTIC: force Intel-like FA spec' "$GGV" && return 0
   python3 - "$GGV" <<'EOF'
 import sys
 p = sys.argv[1]; s = open(p).read()
@@ -101,14 +101,16 @@ case "${1:-}" in
     [ -f "$GGV.orig" ] && cp "$GGV.orig" "$GGV" # ensure unpatched spec
     [ -f "$COMMON.orig" ] && cp "$COMMON.orig" "$COMMON"; patch_seed
     build
+    # NB: FAILs here are EXPECTED on Intel (the bug) — `|| true` keeps pipefail
+    # from aborting before the remaining checks and the caller's revert.
     echo "== Intel (expect: root-case sentinel FAIL + cascade NaN FAILs,1/4) =="
     VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.json \
-      "$BIN" -b Vulkan0 -o FLASH_ATTN_EXT -p "$FILTER" | sed 's/\x1b\[[0-9;]*m//g'
+      "$BIN" -b Vulkan0 -o FLASH_ATTN_EXT -p "$FILTER" | sed 's/\x1b\[[0-9;]*m//g' || true
     echo "== Intel root case alone (expect: sentinel FAIL,0/1) =="
     VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.json \
-      "$BIN" -b Vulkan0 -o FLASH_ATTN_EXT -p "$ROOTCASE" | sed 's/\x1b\[[0-9;]*m//g'
+      "$BIN" -b Vulkan0 -o FLASH_ATTN_EXT -p "$ROOTCASE" | sed 's/\x1b\[[0-9;]*m//g' || true
     echo "== NVIDIA (expect:4/4 OK — same shader, vendor tuning) =="
-    "$BIN" -b Vulkan1 -o FLASH_ATTN_EXT -p "$FILTER" | sed 's/\x1b\[[0-9;]*m//g'
+    "$BIN" -b Vulkan1 -o FLASH_ATTN_EXT -p "$FILTER" | sed 's/\x1b\[[0-9;]*m//g' || true
     ;;
   run-intel-spec)
     # attribution: NVIDIA forced to Intel's exact FA spec (P2) — expect4/4 OK
@@ -117,9 +119,9 @@ case "${1:-}" in
     patch_intel_spec
     build
     echo "== NVIDIA with Intel's FA spec (expect:4/4 OK -> Intel-driver-specific) =="
-    "$BIN" -b Vulkan1 -o FLASH_ATTN_EXT -p "$FILTER" | sed 's/\x1b\[[0-9;]*m//g'
+    "$BIN" -b Vulkan1 -o FLASH_ATTN_EXT -p "$FILTER" | sed 's/\x1b\[[0-9;]*m//g' || true
     revert; build
     ;;
   revert) revert; build ;;
-  *) echo "usage: $0 {build|run|run-intel-spec|revert}"; exit2 ;;
+  *) echo "usage: $0 {build|run|run-intel-spec|revert}"; exit 2 ;;
 esac
