@@ -1,0 +1,15 @@
+# Route B harness — RADV_DEBUG=llvm differential, 2026-12-20T20:23:16Z
+device: AMD Radeon 780M Graphics (RADV PHOENIX (LLVM 20.1.2)) (vendor 0x1002, api 1.4.318)
+subgroupSize = 64
+enabled device extensions: VK_KHR_shader_integer_dot_product VK_KHR_vulkan_memory_model VK_KHR_buffer_device_address VK_EXT_subgroup_size_control
+harness config: HSK=HSV=64 N=16 KV=64 heads=2 Br=8 Bc=32 WG=256 Dsplit=8 scale=0.125
+local size = (256,1,1), dispatch = (2,2,1)
+
+VARIANT        RESULT MAX_ABS      DETAIL
+scalar_fp32    PASS   2.98023e-08  0/2048 mismatched, 0 non-finite (subgroup size forced)
+scalar_f16     PASS   0.000253633  0/2048 mismatched, 0 non-finite (subgroup size forced)
+dot2_f16       EXT_SKIP -            module needs unsupported: VK_VALVE_mixed_float_dot_product [recorded finding: driver extension gap]
+mmq_int8       PASS   0.000488698  0/2048 mismatched, 0 non-finite (subgroup size forced)
+cm2_f16        EXT_SKIP -            module needs unsupported: VK_KHR_cooperative_matrix, VK_NV_cooperative_matrix2, VK_NV_cooperative_matrix_decode_vector, VK_NV_tensor_addressing [recorded finding: driver extension gap]
+
+summary: 5 run, 3 pass, 0 fail, 2 skipped (unsupported module extension)

@@ -1,7 +1,7 @@
 # tensorverify — progress log
 
 Running log of partial results, written as work proceeds (README directive:
-"write out partial results while processing"). Last updated: 2026-12-16.
+"write out partial results while processing"). Last updated: 2026-12-20.
 
 ## Deliverable status
 
@@ -3246,3 +3246,552 @@ increment is preparation for it, not the theorem itself.
   `[propext]`, 0 `sorryAx`; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0.
 - **Protocol**: TensorLean commit `029d67a` → sync → PROGRESS entry (this) →
   commit → liquid → push main.
+
+## Correspondence theorem — a decoded module's `exec` reaches the FA reference state
+
+**Milestone: the correspondence theorem is stated and proven.** This closes the
+preparation gap recorded above ("the correspondence theorem … is not yet stated
+or proven").
+
+- **Theorem** `decodeLinked_fa_correspondence`
+  (`lean/PtxSem/Spirv/Correspondence.lean`): given `decodeLinked ws = .ok m`
+  (a decoded ggml module) and window agreement
+  `∀ i ≤ 37, m[i]? = faSlice[i]?` (the FA computation reads exactly
+  instructions `0..37` of the reference slice — `0..24` initialise the tile,
+  `25..37` compute it), the conclusion is a triple:
+  (i) `Module.targetsResolved m` — every branch target is a label position,
+  the `exec` driver's `pc := target` precondition, from `decodeLinked` alone;
+  (ii) `(runTo m 13 (runTo m 25 initial)).mem .workgroup 30 =
+  some (.float (0x40000000 : Int) 32)` — the output cell holds `2.0`, the
+  reference FA value; (iii) that output projection **equals**
+  `(runTo faSlice 13 (runTo faSlice 25 initial)).mem .workgroup 30` — literally
+  matching the flash-attention reference run.
+- **Supporting lemmas** (`Decode.lean`): `rewriteAll_ok_nth` /
+  `rewriteAll_ok_nth_rev` (element-wise inversion of a successful link),
+  `rewriteTargets_branchConditional_src`, `resolveLabel_mem` (a resolved label
+  id is a `labelPositions` member → the source program has the label at that
+  index), `link_targetsResolved`, and the foundation
+  **`decodeLinked_targetsResolved : decodeLinked ws = .ok m →
+  Module.targetsResolved m`**; plus `toArray_getElem`/`toArray_getElem?`
+  array↔list bridges and `rewriteTargets_label`.
+- **Supporting lemmas** (`Correspondence.lean`): `faWindow_prefix25` (the
+  25-step init phase over an *abstract* module — proved by `simp`, where the
+  reference's `rfl` proof cannot run), `faWindow_exec` (the compute phase,
+  a line-by-line mirror of `faSlice_computes` with `hagree`-rewritten
+  instruction fetches), `faWindow_matches_ref`.
+- **Why the statement is conditional**: the module is runtime-computed from
+  `.spv` bytes (~10k instructions), so the theorem reasons about
+  `decodeLinked`'s output *generally* (the alternative sketched in the
+  preparation entry). Discharging `hagree` for the full ggml
+  `fa_scalar_fp32.spv` needs its FA region located (its preamble occupies the
+  early instructions) and ggml's register allocation related to `faSlice`'s —
+  a separate, recorded content gap; float evaluation remains hypotheses, as in
+  `FASlice`.
+- **Evidence**: full container build `Build completed successfully (4032
+  jobs)`, EXIT=0; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0
+  matches; axiom census `AxChkG14.lean`
+  (`/home/emchan/.axchk-work/ax_g14.txt`) — all14 new declarations ⊆
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`.
+- **Protocol**: TensorLean commit `d0aa3fd` (local, `spirv-port-attempt`) →
+  sync → PROGRESS entry (this) → commit → liquid → push main.
+- **Remaining content gaps** (unchanged, deferred):3 modules still fail
+  decode on opcodes with no `Op` constructor (`OpFDot2MixAcc32VALVE`6916,
+  `OpConvertFToS`110, `OpCreateTensorLayoutNV`5372) — the mmq/dot2/cm2
+  paths' own gaps (gap-6, Phase-3); window-agreement discharge for the full
+  binary (above).
+
+## Increment #16 — all five ggml modules decode; correspondence strengthened (cfResolved + readback)
+
+**Milestone: full decode coverage.** The three-opcode blocker from #15 was an
+artifact of first-error reporting — the complete unmapped set (found by scanning
+every instruction) was larger. All five ggml FA modules now decode end-to-end
+with `targetsOk = true`: `fa_scalar_fp32` (10152 instrs), `fa_scalar_f16`
+(10146), `fa_dot2_f16` (10126), `fa_mmq_int8` (7508), `fa_cm2_f16` (1602).
+
+- **Opcodes modelled** (`Syntax`/`Decode`/`Semantics`):
+  - `OpConvertFToS` (110) — scalar *and* vector signed-int results (the mmq
+    path uses `ivec4`); `ftosApp` reads the pattern as an exact extended real,
+    truncates toward zero (`Rat` num/den `tdiv`) and returns `none` exactly
+    where SPIR-V leaves the result undefined (NaN, infinity, out of range);
+    `Val.mapFtos` is the componentwise reading.
+  - `OpSDot`/`OpUDot` (4450/4451) — mapped to the existing `.sdot`/`.udot`
+    with the explicit `PackedVectorFormat` operand (present ⇒ packed4x8).
+  - `OpFDot2MixAcc32VALVE` (6916) — spec order: convert components to the
+    `f32` result, two `floatBin` multiplies, two adds; the extension makes
+    precision implementation-defined (its Issues section says so), and the
+    subset fixes and documents that order.
+  - `OpTypeCooperativeMatrixKHR` (4456) — new `TyInfo.coopMatrix` recorded in
+    `collectTypes`, so `resolveFloatWidth` sees through it (fixes `OpFConvert`
+    whose result type is a cooperative matrix).
+  - `OpMatrixTimesScalar` (143), the cooperative-matrix family
+    (4459/4460/5366–5369) and the SPV_NV_tensor_addressing family
+    (5373–5377/5384) — decode-accepted with spec-shaped operands; `exec`
+    reports the documented modelled-subset boundary (one combined arm, as for
+    the subgroup collectives): matrix/cooperative-matrix/tensor-layout
+    *values* remain the matrix/Phase-3 content gap, recorded in each
+    constructor's docstring. gap-6 (quantization block math) untouched.
+- **Correspondence strengthened** (the theorem from the previous entry now
+  concludes): `Module.cfResolved m` (branch **and** merge targets — new
+  `rewriteTargets_loopMerge_src`/`rewriteTargets_selectionMerge_src`,
+  `link_mergesResolved`, `decodeLinked_mergesResolved`,
+  `decodeLinked_cfResolved`) **∧** output cell `2.0` **∧** output projection
+  equals the reference run **∧** read-back register `2.0` (new
+  `faWindow_readback`, mirroring `faSlice_readback`).
+- **Evidence**: full container build `Build completed successfully (4032 jobs)`,
+  EXIT=0; `grep -rn "sorry|TODO|FIXME" lean/PtxSem/Spirv/` → 0; census
+  `AxChkG15.lean` (`/home/emchan/.axchk-work/ax_g15.txt`) — all new
+  declarations ⊆ `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`;
+  decode validation harness over all five `.spv` files (output above).
+- **Protocol**: TensorLean commit `8014ae6` (local, `spirv-port-attempt`) →
+  sync → PROGRESS entry (this) → commit → liquid → push main.
+- **Remaining content gaps** (honest): matrix/cooperative-matrix/tensor-layout
+  *semantics* (Phase-3 — decode accepts, exec reports the boundary);
+  gap-6 quantization block math; the correspondence's window-agreement
+  discharge for the full ggml binary (locate its FA region + relate ggml's
+  register allocation to `faSlice`'s); RADV/ACO validation (deferred user
+  decision).
+
+## RADV/ACO validation — attempted, blocked on hardware (runbook prepared)
+
+The deferred RADV/ACO validation decision was activated ("let's do radv with
+aco, in the recommended order: CTS baseline → kernel runs → record") and
+**attempted on this machine — it is blocked: there is no AMD GPU here**, and
+RADV/ACO cannot execute without one.
+
+- **Evidence** (all collected 2026-12-20, reproduced in
+  `spirv/radv-validation/runbook.md`): `lspci -nn` shows **zero AMD
+  (0x1002) devices** (Intel UHD 630 + NVIDIA RTX 3060 only); `/dev/drm`
+  vendors are `0x8086`/`0x10de`; `amdgpu` is not loaded; a compiled Vulkan
+  enumeration probe (`spirv/radv-validation/vkenum.c`) reports **3 physical
+  devices under all ICDs (NVIDIA, Intel, llvmpipe) and `physical devices: 0`
+  when restricted to the RADV ICD** (`radeon_icd.json`). The RADV *driver*
+  itself is installed and current (Mesa 25.2.8, `libvulkan_radeon.so`) —
+  only the hardware is missing. No remote GPU host is configured
+  (no `~/.ssh/config`, localhost-only `/etc/hosts`), and `vulkan-tools`/
+  CTS are not installed (no passwordless sudo).
+- **Not a model gap**: this is a physical-resource blocker, not a proof or
+  content gap — the three validation tasks cannot start until an AMD GPU
+  machine (or remote access to one) is provided.
+- **Prepared**: `spirv/radv-validation/runbook.md` fixes the exact order
+  and commands for when hardware arrives — (1) `deqp-vk -n 'dEQP-VK.compute.*'`
+  baseline on RADV+ACO (0 Fail verdict; optional `RADV_DEBUG=llvm`
+  differential, debug builds only per Mesa docs), (2) kernel runs via
+  Route A `test-backend-ops -b Vulkan` (ggml's CPU-reference oracle) then
+  Route B a standalone harness for the five `.spv` files (interface facts
+  already extracted: spec constants 0–15, push-constant `parameter` block,
+  SSBO bindings 0–6), with the model-comparison points spelled out (the
+  proven slice-level `2.0` correspondence vs the recorded full-kernel
+  window-agreement gap), and (3) a recording template (GPU, amdgpu, Mesa
+  version, backend, results).
+- **Protocol**: researchagent commit (this) → push main. No TensorLean
+  change (no proof/code touched).
+
+### RADV/ACO validation — handoff: restart on an AMD GPU machine
+
+**Decision (user): restart the RADV/ACO validation on a machine with an AMD
+GPU.** The blocker and evidence are in the entry above; nothing further can
+run on this host (no AMD device — RADV ICD reports `physical devices: 0`).
+
+**Starting point for the restart** (everything is committed):
+
+1. Read `spirv/radv-validation/runbook.md` — it fixes the order
+   (CTS compute baseline → kernel runs → record), the exact commands
+   (`deqp-vk -n 'dEQP-VK.compute.*'`, Route A `test-backend-ops`, Route B
+   standalone `.spv` harness with the shader-interface facts), and the
+   recording template (GPU, amdgpu, Mesa version, backend, results).
+2. First command on the new machine: build the sibling `vkenum.c`
+   (`gcc -o vkenum vkenum.c -lvulkan`) and confirm run 2 reports a device
+   with `vendor 0x1002` before anything else.
+3. Then proceed task 1 → task 2 → task 3 in the runbook; file the results
+   as the next PROGRESS increment (this validation closes the deferred
+   "RADV/ACO decision" noted throughout the log).
+
+No proof/code changes in this note — TensorLean tree untouched.
+
+## RADV/ACO validation — EXECUTED on an AMD GPU host (all three tasks closed)
+
+The deferred "RADV/ACO decision" is resolved: the validation ran end-to-end
+on 2026-12-20 on a machine with an AMD GPU (Radeon 780M / RADV PHOENIX,
+`1002:1900`, `amdgpu`, Mesa 25.2.8). Evidence lives in
+`spirv/radv-validation/` (runbook status flipped to EXECUTED with a full
+results section; new `logs/`).
+
+- **Task 1 — CTS compute baseline: PASS.** `deqp-vk -n 'dEQP-VK.compute.*'`
+  (69,638 cases, RADV ICD pinned): **Failed 0**, Passed 16,589, Not supported
+  53,049 (dominated by cooperative-matrix NV/maintenance1 features this iGPU
+  lacks — independent confirmation of finding 1 below).
+  `spirv/radv-validation/logs/cts-compute-radv-aco.log`.
+- **Task 2 Route A — ggml CPU-reference oracle: PASS.**
+  `test-backend-ops test -o FLASH_ATTN_EXT -b Vulkan0` (ggml `1b7fc2e`,
+  `-DGGML_VULKAN=ON`): **6,188 OK / 0 Fail / EXIT=0** — masks, sinks, GQA,
+  quant K/V, split-KV and permutes all agree with the CPU reference on
+  RADV+ACO. `logs/route-a-test-backend-ops.log`.
+- **Task 2 Route B — standalone harness: 3 PASS / 0 fail / 2 recorded skips.**
+  New `spirv/radv-validation/fa_spv_harness.c` loads each of the five
+  `producer/spv/fa_*.spv` directly (no ggml). Dispatch contract extracted
+  from `ggml-vulkan.cpp`: local size `(WG,1,1)` (the shader's `local_size_y/z`
+  are literal 1), dispatch `(ceil(N/Br), heads, batch)`, 128-byte
+  `vk_flash_attn_push_constants`, spec ids 0–15, bindings 0–6; subgroup size
+  forced to 64 via the core `VkPipelineShaderStageRequiredSubgroupSize`
+  struct (VUID-06532: the EXT feature struct must not be chained with
+  Vulkan13Features — subgroup size control is core 1.3). Results vs a
+  double-precision CPU reference: `fa_scalar_fp32` max abs **4.47e-08**,
+  `fa_scalar_f16` **2.93e-04**, `fa_mmq_int8` (Q8_0 K + F16 V — the layout
+  assumption now validated end-to-end) **4.00e-04**. `logs/route-b-harness-aco.log`.
+- **ACO/LLVM differential: run and passing.** `RADV_DEBUG=llvm` works on this
+  build (device then reports `PHOENIX (LLVM 20.1.2)`); Route B re-run under
+  the LLVM backend agrees: 2.98e-08 / 2.54e-04 / 4.89e-04.
+  `logs/route-b-harness-llvm.log`.
+- **Findings (honest):**
+  1. `fa_dot2_f16.spv` requires `SPV_VALVE_mixed_float_dot_product`
+     (capability 6912) and `fa_cm2_f16.spv` requires the
+     `SPV_NV_cooperative_matrix2` / `SPV_NV_cooperative_matrix_decode_vector`
+     / `SPV_NV_tensor_addressing` family — none exposed by Mesa RADV 25.2.8,
+     so both report `EXT_SKIP`. Driver-extension gap, **not** a model or proof
+     gap (CTS agrees: 38,502 of the 53,049 not-supported compute cases are
+     `VK_NV_cooperative_matrix2`).
+  2. **Driver bug:** `vkCreateComputePipelines` on `fa_dot2_f16.spv`
+     **segfaults `libvulkan_radeon.so`** (Mesa 25.2.8) instead of returning
+     `VK_ERROR_EXTENSION_NOT_PRESENT`/invalid-shader — reproduced with and
+     without `VK_LAYER_KHRONOS_validation`. The harness therefore pre-flights
+     module `OpExtension` strings against the device extension list and
+     reports `EXT_SKIP` rather than crashing.
+  3. Model-side window-agreement discharge for the full ggml binaries remains
+     open (unchanged): Route A's CPU oracle covers the full kernels, the Lean
+     correspondence stays slice-level (`decodeLinked_fa_correspondence`).
+     Route B does validate the mmQ Q8_0 block layout and the
+     push-constant/dispatch contract end-to-end.
+- **Corrections to the runbook procedure** (recorded inline there): pin
+  `VK_ICD_FILENAMES` on multi-ICD hosts; run `deqp-vk` from
+  `vk-gl-cts/external/vulkancts/data` (this CTS revision vendors the Vulkan
+  CTS in-tree — there is no `external/deqp` submodule); `grep '^Fail'` matches
+  nothing because results print indented — use the totals line or
+  `^  Fail \(Fail\)`.
+- **Protocol:** researchagent commit (this) → push main. No TensorLean change
+  (no proof/code touched).
+
+## Vulkan path validation — NVIDIA + Intel, and a verified ggml/ANV bug
+
+Executed the deferred validation in the runbook's order (CTS baseline → FA
+kernel runs → recording) on both Vulkan devices present on this host, per the
+user's redirect from RADV/ACO to the available hardware. Reports:
+`spirv/Vulkan-flash-nvidia.md`, `spirv/vulkan-flash-intel.md`; tooling in
+`spirv/validation/` (`fa_spv_harness.c`, `cts-run-loop.sh`,
+`repro-fa-hsk512.sh`).
+
+- **Task1 — CTS compute baseline.** Intel: **complete,0 failures** —69,638
+  `dEQP-VK.compute.*` tests (4,624 pass /65,014 not-supported on Gen9.5), no
+  exclusions, including the tests that crash the runner on NVIDIA. NVIDIA:
+  **complete,0 failures** —**30,030 pass /0 fail /39,603 not-supported** of
+  the69,638 (5 cases excluded because the NVIDIA driver **segfaults the
+  deqp-vk runner itself**;11 distinct runner-crashers across all attempts,
+  context-dependent — all run fine on the Intel ICD; auto-excluded by
+  `cts-chunked.sh`, which partitions the case list once and never re-runs a
+  completed chunk — the earlier restart-loop wasted9 rounds re-running the
+  full suite after each new crasher).
+- **Task2 — FA kernels.**
+  - Route A (`test-backend-ops -o FLASH_ATTN_EXT`): NVIDIA **6355/6355**;
+    Intel **6352/6355** — the3 failures are the verified bug below.
+  - Route B (the project's five `.spv` dispatched directly by
+    `fa_spv_harness.c`, mirroring ggml's spec/push/binding/dispatch
+    conventions): scalar fp32 **PASS** on both (8.3e-7 /7.2e-7), scalar f16
+    **PASS** (3.4e-3 /4.1e-3), mmq Q8_0 **PASS** (0.108 /0.060); dot2 and cm2
+    **cannot run** — missing `VK_VALVE_shader_mixed_float_dot_product` /
+    `VK_NV_tensor_addressing` — and the NVIDIA driver **crashes
+    (SIGSEGV/SIGFPE) inside `vkCreateComputePipelines`** where Intel returns
+    a clean `VkResult` (same driver-robustness bug the RADV increment found
+    in `libvulkan_radeon.so`).
+- **BUG VERIFIED (new): ggml FA shader out-of-bounds write at
+  `hsk=hsv=512, nh=6` on Intel/ANV.** Root case
+  `nr23=[4,1],kv=1024,nb=1024` fails deterministically with
+  `sentinel mismatch` (the shader writes outside the destination tensor —
+  ggml's sentinels are adjacent canary tensors). The `CPU=nan` failures are a
+  **cascade**: with a fixed RNG seed (upstream reseeds per run) the
+  `nr23=[8,1],nb=75` case passes alone but fails after an OOB case corrupts
+  the pooled buffer. **Attribution — Intel-driver-specific, triangulated
+  across three drivers:** with identical inputs *and* Intel's exact FA spec
+  forced onto NVIDIA (`SubGroupSize=0`, `Br=8`; `get_subgroup_size` =0 for
+  both vendors → identical pipeline flags), the same shader passes **4/4 on
+  NVIDIA while Intel fails1/4**; and the RADV increment's Route A shows the
+  same four `hsk=512,nh=6` configs **OK on RADV/ACO** (6,188/6,188,
+  ggml `1b7fc2e`). No shader-logic error reproduces on any second driver
+  under matched conditions. Scope: `hsk=512` only (137/140 other hsk512
+  cases pass on Intel); the project's `.spv` (`HSK=64`) unaffected.
+  Reproducer: `spirv/validation/repro-fa-hsk512.sh`.
+- **Evidence**: full container build EXIT=0; `grep sorry|TODO|FIXME` →0 on
+  the Spirv tree (no Lean changes in this increment — no census needed);
+  raw logs on this host under `/home/emchan/vulkan-nvidia-validation/`.
+- **Protocol**: researchagent commit (this) → push main. No TensorLean change.
+## SPIR-V port: reconstructed build, first concrete theorems on the real kernel, sweep bugs (2026-12-20)
+
+The `spirv-port-attempt` branch exists only as the vendored copy in
+`tensorverify/spirv/lean/` (never pushed — the public TensorLean repo has no
+Spirv tree). This increment reconstructs a buildable checkout, lands the
+first proved statements about the *real* `fa_scalar_fp32.spv`, and records
+two interface bugs found by the Route B config sweep.
+
+- **Reconstruction (buildable from public sources):** TensorLean `main`
+  (`6d255d5`) + the14 vendored files overlaid (12 `PtxSem/Spirv/*` plus
+  `SymTerm`/`SymRegs`, which differ from main only by four `@[expose]`
+  attributes — the overlay is near-clean). Toolchain `v4.34.1` (elan),
+  mathlib olean cache (8,908 files; one network retry after an RPC
+  failure). **Full build: `Build completed successfully (4037 jobs)`,
+  exit 0** (`/home/opencode/build/spirv-port/03-final-build.log`). One
+  lakefile addition: `[[lean_exe]] decodeCheck` (`supportInterpreter`).
+- **`Op` deriving** (`lean/PtxSem/Spirv/Syntax.lean`): added
+  `deriving Repr, DecidableEq` to the `Op` inductive — enables concrete
+  instruction matching (`decide`, `repr`) that window-agreement work needs;
+  compiles clean, no downstream breakage (recorded as a delta on the
+  vendored copy).
+- **Decode of the real binary** (new `PtxSem/Spirv/DecodeCheck.lean` +
+  `DecodeCheckMain.lean`, generated `PtxSem/SpvWords.lean` = the22,510
+  words of `producer/spv/fa_scalar_fp32.spv`, generator in
+  `port-tools/gen_spv_words.py`): **`decodeLinked` accepts the real ggml
+  kernel end-to-end → 10,152 instructions**, and dumps the decoded module.
+  Interpreter `#eval` is not viable in this module system (cross-module IR
+  errors: `unknown module prefix`, `IR of declaration … not available`,
+  `Could not find native implementation`), so the check runs as a compiled
+  `lean_exe` (`.lake/build/bin/decodeCheck`,0.5 s; report committed at
+  `spirv/port-evidence/decode-check.log`).
+- **New theorems** (`PtxSem/Spirv/Concrete.lean` + generated
+  `PtxSem/MFAdecoded.lean` from the decode dump):
+  1. `hdecFA : decodeLinked wsFA = .ok mFA_ok` — the decoder consumes the
+     real binary and yields the recorded concrete module;
+  2. `cfResolved_fa_scalar_fp32 : Module.cfResolved mFA_ok` — bounded
+     control-flow well-formedness (every branch *and* merge target resolves
+     to a label position) **for the real kernel**, from
+     `decodeLinked_cfResolved`;
+  3. `noExactWindow_fa_scalar_fp32 : exactWindowExists = false` — no aligned
+     window of the real module matches `faSlice` on `i ≤ 37`. The recorded
+     window-agreement gap is now *proved* impossible in its literal form,
+     not just observed: `hagree` must be generalized (renamed /
+     shape-matched window). Raw material for that generalization is on disk:
+     the decoded module (`PtxSem/MFAdecoded.lean`, `mfa_dump.txt`) and the
+     per-position diff (`decode-check.log`).
+- **Axioms** (`#print axioms`, in `03-final-build.log`): no `sorryAx`
+  anywhere (`grep -rn "sorry\|admit" PtxSem/Spirv/` →0; the6 hits in
+  `PtxSem/Symbolic` are comment text like "zero `sorryAx`"). The two
+  theorems carry `native_decide` evaluation axioms, recorded in-file with
+  justification: kernel `decide` was attempted first per the repo's axiom
+  discipline and was **OOM-killed (SIGKILL, exit137) after32 minutes at
+  >26 GB RSS** — `decodeLinked` over22,510 words grows the kernel term
+  quadratically; the identical computation was independently executed by
+  the compiled `decodeCheck` exe (two evaluators agree on the result).
+- **Route B config sweep — two interface bugs found and fixed** (corrected
+  facts now in `radv-validation/runbook.md`): (1) `Flags` (spec id10) bit2
+  `LOGIT_SOFTCAP` was not set by the harness, silently skipping the
+  shader's tanh (`cap_alibi` config:224/2048 off by up to1.3e-3);
+  (2) ggml pushes **`scale / logit_softcap`** when a softcap is active
+  (`ggml-vulkan.cpp:10262`) because the shader computes `cap*tanh(Sf)` with
+  no division — pushing raw scale produced0.9-level output errors. After
+  the fixes: **8 configs ×3 variants =24/24 PASS on ACO and24/24 PASS
+  under `RADV_DEBUG=llvm`** (`radv-validation/logs/route-b-sweep.log`,
+  `route-b-sweep-llvm.log`), covering base/unaligned(Clamp)/tiling(non-square
+  HSK≠HSV)/causal-mask/sinks/softcap+ALiBi paths.
+- **Recorded next step (gap, now sharper):** discharge a *generalized*
+  window obligation for the FA region of `mFA_ok` (exact `hagree` is
+  disproved by `noExactWindow_fa_scalar_fp32`); `DecodeCheck`'s search and
+  `mfa_dump.txt` give the concrete instruction sequences to generalize over.
+  Reconstruction lives at `/home/opencode/build/spirv-port/TensorLean`
+  (local commits only, mirroring the "never pushed" convention).
+
+**Protocol:** researchagent commit (this) → push main. No TensorLean public
+change (the port remains local/vendored; TensorLean tree here is a
+reconstruction, not the author's branch).
+
+## Generalized window theorem for the real FA region — and the decoder bug it found (2026-12-20)
+
+Continues "reconstructed build, first concrete theorems…" above: the core
+shortest-path obligation — window-agreement discharge for the real
+`fa_scalar_fp32.spv` — in its **generalized (renamed/shape-matched) form**.
+
+- **New file `lean/PtxSem/Spirv/ConcreteWindow.lean`** (vendored copy +
+  the reconstruction at `/home/opencode/build/spirv-port/TensorLean`):
+  - `faRegionWindow` — the FA region of the real kernel: `mFA_ok[9005..9019]`,
+    15 straight-line instructions (enclosing block `8995..9019` has no
+    label/branch): load operands → `fbin.sub` → `extInst Exp(27)` → store →
+    reload → load `v` → `fbin.mul` → accessChain → store — ggml's
+    softmax-rescale, the renamed counterpart of `faSlice`'s
+    `sub → Exp → mul → store` tail with ggml's inlined address chains.
+  - `faRegion_hagree : ∀ i ≤ 14, mFA_ok[9005+i]? = faRegionWindow[i]?` —
+    **proved by `decide`, no axioms**.
+  - `faRegion_exec` — the generalized `faWindow_exec`: window agreement +
+    entry-state hypotheses (declarations, pointer registers, operands —
+    summarizing the prefix) + the model's `floatBin`/`glslApp` evaluation
+    facts ⇒ executing the 15 instructions stores `exp(x−y)·v` into the
+    output cell `function (1508+n)`; proved by the same
+    `runTo/step/exec` simp method (and `maxSteps` config) as `faWindow_*`.
+  - `faRegion_exec_mFA_ok` — instantiated on the real module.
+  - **Axioms (`#print axioms`, in the build log): `faRegion_hagree` — none;
+    `faRegion_exec` / `faRegion_exec_mFA_ok` — exactly `[propext,
+    Classical.choice, Quot.sound]`**, the repo's standard set (kernel
+    `simp`; unlike `hdecFA`'s recorded `native_decide` axiom).
+- **BUG FOUND AND FIXED — `Decode.lean` `OpExtInst` field swap.** The
+  first proof attempt stalled at the window's `extInst` step: the decoder
+  built `.extInst ty r set arg inst` (`Decode.lean:595`) while `exec`
+  (and `FASlice`, which writes `.extInst 1 60 0 27 59`) read
+  `.extInst ty r set inst arg` — so every **decoded** extInst carried the
+  instruction number in the argument slot (`inst = 2986 ∉ {1,4,21,27}`),
+  `exec` returned `.wrong`, and any decoded-module run silently died at
+  its first `Exp`. The decoder validated `inst` *before* the swap, which
+  is why the original "decode accepts all five modules" harness never
+  caught it — only **executing** a decoded module does. Fixed to
+  `.extInst ty r set inst arg`; sibling constructors (`.fext2`, `.iumin`,
+  `.fclamp`, `.ffma`) audited against `exec` — they match. Consequences
+  cascade and were all redone: regenerated `MFAdecoded.lean`, re-discharged
+  `hdecFA` / `cfResolved_fa_scalar_fp32` / `noExactWindow_fa_scalar_fp32`
+  (all still hold), re-proved the window theorem. Evidence:
+  `port-evidence/decode-check.log`.
+- **One entry-state separation hypothesis** (`hsep : ¬(1508+n.toNat = 2981)`):
+  the private-array range and the temp-pointer variable share the model's
+  `.function` storage class, so for arbitrary `n` the model's memory cannot
+  rule out a collision; the prefix's allocation guarantees it. Recorded as
+  part of the (still open) prefix discharge.
+- **Honest remainder (unchanged, now precisely scoped):** (a) the
+  entry-state hypotheses (`hpc`…`hmv`, `hsep`) = the prefix discharge —
+  run `mFA_ok` from `initial` to `9005` and derive them; (b) the float
+  facts `hsub`/`hexp`/`hmul` stay hypotheses exactly as in `faWindow_*`
+  (the recorded `floatBin`/`glslApp` reduction gap); (c) the trust
+  statement for RADV/ACO lowering (`SPIRV_PORT.md` §6 Q9).
+- Full build after the fix: **`Build completed successfully (4038 jobs)`,
+  exit 0** (`/home/opencode/build/spirv-port/04-post-fix-build.log`), with
+  the axiom output quoted above; `grep sorry|admit` over
+  `PtxSem/Spirv/*.lean` → 0.
+
+**Protocol:** researchagent commit (this) → push main; the TensorLean
+reconstruction holds the same file set (local only, per convention).
+
+## Concrete FA-region instance (float facts discharged) + RADV/ACO trust statement (2026-12-20)
+
+Two remaining parts of the shortest-path record closed:
+
+- **Concrete instantiation of the window theorem** (`lean/PtxSem/Spirv/
+  ConcreteWindow.lean`, appended):
+  - `entryC : Config` — the entry state at pc 9005 (three declarations,
+    five pointer registers from the `variable` rule, four operand cells:
+    x = 1.0f32 `0x3F800000`, index n = 0 (w = 32), y = 2.0f32, v = 2.0f32);
+    every entry hypothesis about it closes by `rfl`/`decide`.
+  - `hsub0` / `hexp0` / `hmul0` — **the `floatBin`/`glslApp` facts are now
+    discharged by computation** (`native_decide` over the model's own float
+    semantics), with the values independently printed by the `decodeCheck`
+    exe: sv = 3212836864 (= `0xBF800000`, bits of −1.0), ev = 1052531378
+    (`exp(−1)` through the model's 64-term Taylor), mv = 1060919986.
+    Kernel `decide` remains infeasible for these (the recorded float-reduction
+    gap), so the three `native_decide` evaluation axioms are recorded —
+    same treatment as `hdecFA`.
+  - **`faRegion_concrete : (runTo mFA_ok 15 entryC).mem .function
+    (1508 + (0:Int).toNat) = some (.float (1060919986 % 2^32) 32)`** —
+    executing the real kernel's FA region from concrete inputs stores
+    `exp(1.0 − 2.0) · 2.0` through the model's semantics. Axioms (build
+    log): `[propext, Classical.choice, Quot.sound]` + the three recorded
+    `native_decide` evaluation axioms; `faRegion_hagree` still axiom-free,
+    `faRegion_exec`/`faRegion_exec_mFA_ok` still exactly the standard set.
+- **RADV/ACO trust statement written** — `spirv/SPIRV_PORT.md` §6 Q9
+  now carries **"Resolved 2026-12-20: explicit trusted assumption, scoped
+  and evidenced"**: what is proved ends at the model's `exec` semantics;
+  hardware claims add the driver-trust assumption; evidence = CTS
+  0/69638 Fail + Route A 6,188 OK + Route B 24/24 ACO and 24/24 LLVM on
+  the same five artifacts; scope = Mesa 25.2.8 + ACO on gfx1103 only,
+  re-discharge required after any driver/backend/GPU change (other
+  vendors referenced to the parallel record, commit `b103e56`); not
+  claimed = ACO translation validation (upgrade path named); the RADV
+  segfault-on-unknown-extension finding is cited as the concrete reason
+  the harness pre-flights `OpExtension`s at this boundary.
+- **Still open (unchanged):** the prefix discharge — deriving the
+  entry-state hypotheses (`hpc`…`hmv`, `hsep`) by running `mFA_ok` from
+  `initial` to 9005.
+
+**Protocol:** researchagent commit (this) → push main.
+
+## Prefix discharge: three more decoder/model bugs fixed; the `exec` boundary precisely established (2026-12-21)
+
+Continues "Concrete FA-region instance…". The directed step was to prove the
+prefix lemma (`runTo mFA_ok K init` reaches pc at the window with
+`hpc`…`hsep`). Executing the real module exposed **three more bugs (all
+fixed, cascade re-proved)** and a **precise impossibility result** for the
+`exec`-level prefix.
+
+- **Bug — spec constants skipped → dangling ids (fixed).** `declOpcodes`
+  classified `44/50/51/52` (`OpConstantComposite`, `OpSpecConstant`,
+  `OpSpecConstantComposite`, `OpSpecConstantOp`) as declarative and dropped
+  them, so execution faulted at the first read of a specialization default
+  (pc 468: *"operand is not an integer"* on id 301 = `OpSpecConstant`).
+  Raw bytes settled the real opcode numbers (an initial mapping had
+  51/52 swapped): **51 = `OpSpecConstantComposite`, 52 = `OpSpecConstantOp`**.
+  Fixed in `decodeOpTy`: `43|50` → constant (same operand shape),
+  `44|51` → `OpCompositeConstruct`, `52` → embedded-opcode dispatch; plus
+  `collectConstants` now collects `50` (which also fixes `OpTypeArray`
+  lengths declared from spec constants).
+- **Bug — `SpvTy.fits` had no `.bool` case (fixed).** The model represents
+  bools as `Val.int` (`icmp`, `logicalNot`, `allAny` all store ints), but
+  `fits` returned `false` for `.bool` against everything — any bool
+  round-trip through memory faulted (pc 813: *"the stored value is not of
+  the result type"*). Fixed: `| .bool, .int _ _ => true`.
+- **Multi-index `OpAccessChain` (282 in the module) — decode-time lowering
+  added.** `exec` models one index (`base + i`); chains like
+  `[const0, idx]` into `struct{array(vec4)}` faulted at pc 833. New
+  `transformPass` branch: stride walk over the *raw* type declarations
+  (cell sizes: scalar/vector/matrix = 1 cell — the model's `load` reads one
+  cell; array = len × elem; struct = Σ fields; dynamic struct indices and
+  vector-component steps are unrepresentable → pass through for `exec` to
+  report), fresh-id emission of stride constants + `OpIMul`/`OpIAdd` at
+  **int32** (the `ibin` rule requires operand widths equal to the result
+  width), and a final single-index chain. Module: 10,279 → **11,080
+  instructions**. Probe also gained vector/bool default fills.
+- **Cascade kept green.** `MFAdecoded.lean` regenerated; the window moved
+  **9005 → 9933** (window instructions themselves unchanged — verified by
+  dump); `ConcreteWindow.lean` indices shifted; `hdecFA`,
+  `cfResolved_fa_scalar_fp32`, `noExactWindow_fa_scalar_fp32`,
+  `faRegion_hagree` (axiom-free), `faRegion_exec`/`_mFA_ok` (exactly
+  `[propext, Classical.choice, Quot.sound]`) and `faRegion_concrete`
+  (+ the three recorded native axioms) all re-discharged. **Full build:
+  `Build completed successfully (4038 jobs)`, exit 0.**
+- **Prefix discharge — precise result: impossible under `exec` for this
+  artifact** (evidence `spirv/port-evidence/prefix-probe.log`,
+  `init_fills.txt`). From `initInputs` (29 push constants + auto-filled
+  cells, `probeAuto` walk), the deterministic run reaches **pc 9803 and
+  dies at `groupShuffleXor`** — `exec` deliberately `.wrong`s on subgroup
+  collectives ("executed by the workgroup model"; `FASlice` was scoped
+  *"no loops and no subgroup reductions"*). The diversion guard is
+  constant-true for the shipped binary: cell 2881 is stored with the baked
+  spec default **D_split = 16** (instruction [9790]; constant16 at [146])
+  and tested `16 < 32` (constant 32 at [220]) — no input choice can skip
+  the reduction. All five `sub→Exp` sites (6518, 8184, **9937** (our
+  window, block 9923–9947), 10760, 10794) lie behind collectives on every
+  path, so **no FA-exp window is `exec`-reachable from `initial`**.
+- **Corrected remaining work (supersedes "run to 9005"):** the entry-state
+  discharge must be carried through **`Workgroup.lean`'s multi-invocation
+  semantics** for the collective segment (or an `exec`-level abstraction
+  that treats `group*` steps as hypotheses); the input side is ready
+  (`pushFills` + `probeAuto` + recorded fill table). The window theorems
+  are unaffected — the entry state remains a hypothesis, exactly as
+  `faWindow_*` does. Also noted: `transformPass`'s fresh-id supply starts
+  at `bound` (as the pre-existing switch/shuffle expansions do); value ids
+  and label ids are separate namespaces in the model, so overlap is
+  harmless.
+
+**Protocol:** researchagent commit (this) → push main.
+
+## Upstream repro cases for the five validation bugs
+
+Self-contained test case per reportable bug in
+`spirv/validation/upstream-repro/` (each: `run.sh` + expected output +
+ready-to-paste filing text; all verified on this host 2026-12-20):
+
+- **01-anv-fa-oob** (bugs 1+5, ggml + Mesa): end-to-end `./run.sh all` →
+  Intel **1/4** (root-case `sentinel mismatch sent_0..4` +2 cascade `CPU=nan`),
+  root case alone **0/1**, NVIDIA **4/4 OK**, sources reverted pristine;
+  also records the Intel-only `device lost on Vulkan0` (0 occurrences in any
+  NVIDIA run).
+- **02-nvidia-pipeline-crash** (bug 2, NVIDIA): single C file + the two
+  `.spv` → NVIDIA **SIGSEGV** (dot2) + **SIGFPE** (cm2) inside
+  `vkCreateComputePipelines`, Intel clean `VkResult` both.
+- **03-cts-runner-crash** (bug 3, NVIDIA): the11 `deqp-vk` crasher cases
+  standalone → NVIDIA **7/11 exit 139**, Intel **11/11 OK** (0 crashes).
+- **04-descriptor-pool** (bug 4, NVIDIA): set needing7 descriptors from a
+  pool holding1 → NVIDIA **`VK_SUCCESS`** (bug), Intel
+  **`VK_ERROR_OUT_OF_POOL_MEMORY`** (correct).
+- Fixes shipped with it: `repro-fa-hsk512.sh` `return0`/`exit2` typos and
+  expected-FAIL `pipefail` abort (both found by running the suite).
+
+**Protocol**: researchagent commit (this) → push main. No TensorLean change.

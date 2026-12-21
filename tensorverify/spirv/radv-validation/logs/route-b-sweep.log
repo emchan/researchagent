@@ -1,0 +1,33 @@
+# Route B config sweep — ACO, 2026-12-20T22:10:04Z
+# configs: base, unaligned, tiling, mask, sinks, cap_alibi, alibi_only, cap_only
+device: AMD Radeon 780M Graphics (RADV PHOENIX) (vendor 0x1002, api 1.4.318)
+subgroupSize = 64
+enabled device extensions: VK_KHR_shader_integer_dot_product VK_KHR_vulkan_memory_model VK_KHR_buffer_device_address VK_EXT_subgroup_size_control VK_KHR_cooperative_matrix
+
+CONFIG    VARIANT       RESULT MAX_ABS     DETAIL
+base      scalar_fp32   PASS   4.47035e-08 0/2048 mismatched, 0 non-finite (sg forced)
+base      scalar_f16    PASS   0.000293046 0/2048 mismatched, 0 non-finite (sg forced)
+base      mmq_int8      PASS   0.000400461 0/2048 mismatched, 0 non-finite (sg forced)
+unaligned scalar_fp32   PASS   5.96046e-08 0/2560 mismatched, 0 non-finite (sg forced)
+unaligned scalar_f16    PASS   0.000414193 0/2560 mismatched, 0 non-finite (sg forced)
+unaligned mmq_int8      PASS   0.000472903 0/2560 mismatched, 0 non-finite (sg forced)
+tiling    scalar_fp32   PASS   4.47035e-08 0/16384 mismatched, 0 non-finite (sg forced)
+tiling    scalar_f16    PASS   0.000317872 0/16384 mismatched, 0 non-finite (sg forced)
+tiling    mmq_int8      PASS   0.000460066 0/16384 mismatched, 0 non-finite (sg forced)
+mask      scalar_fp32   PASS   1.19209e-07 0/2048 mismatched, 0 non-finite (sg forced)
+mask      scalar_f16    PASS   0.000953794 0/2048 mismatched, 0 non-finite (sg forced)
+mask      mmq_int8      PASS   0.00120881  0/2048 mismatched, 0 non-finite (sg forced)
+sinks     scalar_fp32   PASS   4.47035e-08 0/2048 mismatched, 0 non-finite (sg forced)
+sinks     scalar_f16    PASS   0.000260398 0/2048 mismatched, 0 non-finite (sg forced)
+sinks     mmq_int8      PASS   0.00041154  0/2048 mismatched, 0 non-finite (sg forced)
+cap_alibi scalar_fp32   PASS   1.93715e-07 0/2048 mismatched, 0 non-finite (sg forced)
+cap_alibi scalar_f16    PASS   0.000699699 0/2048 mismatched, 0 non-finite (sg forced)
+cap_alibi mmq_int8      PASS   0.00138547  0/2048 mismatched, 0 non-finite (sg forced)
+alibi_only scalar_fp32   PASS   1.19209e-07 0/2048 mismatched, 0 non-finite (sg forced)
+alibi_only scalar_f16    PASS   0.000724494 0/2048 mismatched, 0 non-finite (sg forced)
+alibi_only mmq_int8      PASS   0.00124316  0/2048 mismatched, 0 non-finite (sg forced)
+cap_only  scalar_fp32   PASS   7.45058e-08 0/2048 mismatched, 0 non-finite (sg forced)
+cap_only  scalar_f16    PASS   0.0002556   0/2048 mismatched, 0 non-finite (sg forced)
+cap_only  mmq_int8      PASS   0.000375643 0/2048 mismatched, 0 non-finite (sg forced)
+
+summary: 24 run, 24 pass, 0 fail, 0 skipped (unsupported module extension)

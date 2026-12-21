@@ -340,6 +340,48 @@ def decodeOp (ri : RawInst) : Except String Op :=
     | e :: m :: s :: _ => .ok (.controlBarrier e m s)
     | _ => .error "OpControlBarrier"
   | 225 => match os with | m :: s :: _ => .ok (.memoryBarrier m s) | _ => .error "OpMemoryBarrier"
+  -- OpSDot/OpUDot (SPV_KHR_integer_dot_product): the optional
+  -- PackedVectorFormat operand is present exactly when the packed4x8 form
+  -- is used (its only enumerant is0)
+  | 4450 =>
+    match os with
+    | ty :: r :: a :: b :: rest =>
+      .ok (.sdot ty r a b (match rest with | fmt :: _ => fmt == 0 | [] => false))
+    | _ => .error "OpSDot"
+  | 4451 =>
+    match os with
+    | ty :: r :: a :: b :: rest =>
+      .ok (.udot ty r a b (match rest with | fmt :: _ => fmt == 0 | [] => false))
+    | _ => .error "OpUDot"
+  -- OpMatrixTimesScalar
+  | 143 => match os with | ty :: r :: m :: s :: _ => .ok (.mtscal ty r m s) | _ => .error "OpMatrixTimesScalar"
+  -- SPV_KHR_cooperative_matrix
+  | 4459 =>
+    match os with
+    | ty :: r :: a :: b :: c :: rest => .ok (.coopMatMulAdd ty r a b c (rest.head?.getD 0))
+    | _ => .error "OpCooperativeMatrixMulAddKHR"
+  | 4460 => match os with | ty :: r :: x :: _ => .ok (.coopMatLength ty r x) | _ => .error "OpCooperativeMatrixLengthKHR"
+  -- cooperative-matrix EXT/NV
+  | 5366 => match os with | ty :: r :: x :: red :: v :: _ => .ok (.coopMatReduce ty r x red v) | _ => .error "OpCooperativeMatrixReduceEXT"
+  | 5367 =>
+    match os with
+    | ty :: r :: a :: b :: c :: mem :: tens :: _ => .ok (.coopMatLoadTensor ty r a b c mem tens)
+    | _ => .error "OpCooperativeMatrixLoadTensorNV"
+  | 5368 =>
+    match os with
+    | p :: mat :: l :: mem :: tens :: _ => .ok (.coopMatStoreTensor p mat l mem tens)
+    | _ => .error "OpCooperativeMatrixStoreTensorNV"
+  | 5369 => match os with | ty :: r :: x :: f :: args => .ok (.coopMatPerElementOp ty r x f args) | _ => .error "OpCooperativeMatrixPerElementOpEXT"
+  -- SPV_NV_tensor_addressing
+  | 5373 => match os with | ty :: r :: l :: dims => .ok (.tensorLayoutSetDimension ty r l dims) | _ => .error "OpTensorLayoutSetDimensionNV"
+  | 5374 => match os with | ty :: r :: l :: dims => .ok (.tensorLayoutSetStride ty r l dims) | _ => .error "OpTensorLayoutSetStrideNV"
+  | 5375 => match os with | ty :: r :: l :: ops => .ok (.tensorLayoutSlice ty r l ops) | _ => .error "OpTensorLayoutSliceNV"
+  | 5376 => match os with | ty :: r :: l :: v :: _ => .ok (.tensorLayoutSetClampValue ty r l v) | _ => .error "OpTensorLayoutSetClampValueNV"
+  | 5377 => match os with | ty :: r :: _ => .ok (.createTensorView ty r) | _ => .error "OpCreateTensorViewNV"
+  | 5384 => match os with | ty :: r :: l :: dims => .ok (.tensorLayoutSetBlockSize ty r l dims) | _ => .error "OpTensorLayoutSetBlockSizeNV"
+  -- SPV_NV_tensor_addressing: opaque tensor-layout creation (no type
+  -- resolution needed; the tensor type is skipped as a declaration)
+  | 5372 => match os with | ty :: r :: _ => .ok (.createTensorLayout ty r) | _ => .error "OpCreateTensorLayoutNV"
   -- subgroup collectives
   | 345 => match os with
     | ty :: id :: v :: sc :: g :: _ => .ok (.groupShuffle ty id v sc g)
@@ -416,16 +458,22 @@ inductive TyInfo where
   | int (width : Nat) (signed : Bool)
   | float (width : Nat)
   | vector (elem : Id) (n : Nat)
+  /-- `OpTypeCooperativeMatrixKHR` (4456): recorded by its component type so
+  width resolution sees through it (e.g. an `OpFConvert` whose result type is
+  a cooperative matrix resolves at the component's float width). The matrix
+  values themselves are the cooperative-matrix (Phase-3) content gap. -/
+  | coopMatrix (comp : Id)
 deriving Repr, DecidableEq
 
-/-- Collect scalar type declarations (`OpTypeInt`/`OpTypeFloat`/`OpTypeVector`)
-as `id → info`. -/
+/-- Collect scalar type declarations (`OpTypeInt`/`OpTypeFloat`/`OpTypeVector`
+and `OpTypeCooperativeMatrixKHR`) as `id → info`. -/
 def collectTypes (insts : List RawInst) : List (Id × TyInfo) :=
   insts.filterMap fun r =>
     match r.opcode, r.operands with
     | 21, id :: w :: s :: _ => some (id, .int w (s != 0))
     | 22, id :: w :: _ => some (id, .float w)
     | 23, id :: comp :: n :: _ => some (id, .vector comp n)
+    | 4456, id :: comp :: _ => some (id, .coopMatrix comp)
     | _, _ => none
 
 /-- Look up a type id's resolved info. -/
@@ -433,12 +481,15 @@ def lookupTy (types : List (Id × TyInfo)) (id : Id) : Option TyInfo :=
   (types.find? fun p => p.1 == id).map (·.2)
 
 /-- The float width a result type denotes — the type's own width if it is a
-float, or its component's width if it is a float vector (matching `exec`'s
-`fconvert`/`ufconvert`/`sfconvert`, which compare `wd` against the component). -/
+float, its component's width if it is a float vector, or the component's
+width if it is a cooperative matrix (matching `exec`'s `fconvert`/
+`ufconvert`/`sfconvert`, which compare `wd` against the component). -/
 def resolveFloatWidth (types : List (Id × TyInfo)) (ty : Id) : Option Nat :=
   match lookupTy types ty with
   | some (.float w) => some w
   | some (.vector comp _) =>
+    match lookupTy types comp with | some (.float w) => some w | _ => none
+  | some (.coopMatrix comp) =>
     match lookupTy types comp with | some (.float w) => some w | _ => none
   | _ => none
 
@@ -464,6 +515,11 @@ def collectConstants (types : List (Id × TyInfo)) (insts : List RawInst) :
       | some (.int w _) => some (id, constValue w (r.operands.drop 2))
       | some (.float w) => some (id, constValue w (r.operands.drop 2))
       | _ => none
+    | 50, ty :: id :: _ =>
+      match lookupTy types ty with
+      | some (.int w _) => some (id, constValue w (r.operands.drop 2))
+      | some (.float w) => some (id, constValue w (r.operands.drop 2))
+      | _ => none
     | _, _ => none
 
 /-- Declarative/structural opcodes the decoder **skips** (bookkeeping with no
@@ -471,8 +527,15 @@ def collectConstants (types : List (Id × TyInfo)) (insts : List RawInst) :
 capabilities, names, decorations, source, entry point/memory model/execution
 modes, function scaffolding, and the structural type/constant forms. -/
 def declOpcodes : List Nat :=
+  -- Correction (2026-12-20):44 (OpConstantComposite),50 (OpSpecConstant),
+  --51 (OpSpecConstantComposite) and52 (OpSpecConstantOp) were previously
+  -- classified declarative and
+  -- skipped, which left their result ids DANGLING — any execution reading a
+  -- specialization default (Br/Bc/HSK/D_split/WorkGroupSize…) faulted with
+  -- "operand is not an integer". They are semantic (they carry the binary's
+  -- specialization defaults) and are decoded in `decodeOpTy`.
   [0,1,2,3,4,5,6,7,10,11,14,15,16,17,25,26,27,29,30,31,33,34,35,36,37,38,39,
-   41,42,44,45,46,48,49,50,51,52,54,55,56,71,72,73,74,75,322,323,327,331,
+   41,42,45,46,48,49,54,55,56,71,72,73,74,75,322,323,327,331,
    4456,5370,5371]
 
 /-- Is this opcode declarative (skip it)? -/
@@ -483,7 +546,10 @@ def isDeclOpcode (op : Nat) : Bool := declOpcodes.contains op
 def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :=
   let os := ri.operands
   match ri.opcode with
-  | 43 =>
+  -- OpConstant (43) and OpSpecConstant (50): the same operand shape
+  -- (type, id, default literal); for the raw binary the spec default IS
+  -- the value (pipeline specialization happens after compilation).
+  | 43 | 50 =>
     match os with
     | ty :: id :: _ =>
       match lookupTy types ty with
@@ -491,6 +557,19 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
       | some (.float w) => .ok (.constantFloat ty id (constValue w (os.drop 2)))
       | _ => .error "OpConstant: result type is not a scalar type"
     | _ => .error "OpConstant"
+  -- OpConstantComposite (44) and OpSpecConstantComposite (51): identical
+  -- operands to OpCompositeConstruct (type, id, component ids)
+  | 44 | 51 =>
+    decodeOp { ri with opcode := 80 }
+  -- OpSpecConstantOp (52): (type, id, embedded-opcode, args…) — decode the
+  -- embedded operation over the outer result type/id
+  | 52 =>
+    match os with
+    | ty :: id :: eop :: args =>
+      match decodeOp { opcode := eop, wordCount := ri.wordCount, operands := ty :: id :: args } with
+      | .ok o => .ok o
+      | .error e => .error s!"OpSpecConstantOp eop={eop} args={args}: {e}"
+    | _ => .error s!"OpSpecConstantOp-shape: {ri.operands}"
   -- width-resolved float conversions (wd = the result float/component width)
   | 112 =>
     match os with
@@ -506,6 +585,26 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
       | some wd => .ok (.sfconvert ty r a wd)
       | none => .error "OpConvertSToF: result type is not a float type"
     | _ => .error "OpConvertSToF"
+  | 110 =>
+    match os with
+    | ty :: r :: a :: _ =>
+      match lookupTy types ty with
+      | some (.int _ true) => .ok (.ftos ty r a)
+      | some (.vector comp _) =>
+        match lookupTy types comp with
+        | some (.int _ true) => .ok (.ftos ty r a)
+        | _ => .error "OpConvertFToS: the result vector's component is not a signed integer type"
+      | _ => .error "OpConvertFToS: result type is not a signed integer type"
+    | _ => .error "OpConvertFToS"
+  -- SPV_VALVE_mixed_float_dot_product: scalar f32 result, two2-component
+  -- f16/bf16 vectors, f32 accumulator
+  | 6916 =>
+    match os with
+    | ty :: r :: v1 :: v2 :: acc :: _ =>
+      match lookupTy types ty with
+      | some (.float 32) => .ok (.fdot2MixAcc32 ty r v1 v2 acc)
+      | _ => .error "OpFDot2MixAcc32VALVE: result type must be scalar float32"
+    | _ => .error "OpFDot2MixAcc32VALVE"
   | 115 =>
     match os with
     | ty :: r :: a :: _ =>
@@ -521,7 +620,7 @@ def decodeOpTy (types : List (Id × TyInfo)) (ri : RawInst) : Except String Op :
       match inst with
       | 1 | 4 | 21 | 27 =>
         match args with
-        | arg :: _ => .ok (.extInst ty r set arg inst)
+        | arg :: _ => .ok (.extInst ty r set inst arg)
         | _ => .error "OpExtInst: missing operand"
       | 26 | 40 =>
         match args with
@@ -710,6 +809,161 @@ def expandSwitch (selTy boolTy sel dflt : Id) (pairs : List (Nat × Id))
       let (more, f') := expandSwitch selTy boolTy sel dflt rest (fresh + 3)
       ([const, cmp, bc, li] ++ more, f')
 
+/-- Type-declaration opcodes (their result id sits first, unlike value
+instructions). -/
+def typeDeclOpcode : Nat → Bool
+  | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 => true
+  | _ => false
+
+/-- The raw type declaration defining `id`. -/
+def findTypeDef (insts : List RawInst) (id : Id) : Option RawInst :=
+  insts.find? fun r => typeDeclOpcode r.opcode && r.operands.head? == some id
+
+/-- The pointee of a pointer type declaration (`OpTypePointer`: id, sc, pointee). -/
+def pointerPointee (insts : List RawInst) (ptrTy : Id) : Option Id :=
+  match findTypeDef insts ptrTy with
+  | some r => if r.opcode == 32 then r.operands[2]? else none
+  | none => none
+
+mutual
+/-- Model cell size of a raw type: scalars/vectors/matrices occupy one cell
+(the model's `load` reads one cell), arrays `len × elem` cells, structs the
+sum of their fields; runtime arrays and pointers are unsized here. -/
+def rawCellSize (insts : List RawInst) (consts : List (Id × Int)) :
+    Nat → Id → Option Nat
+  | 0, _ => none
+  | n + 1, tyId =>
+    match findTypeDef insts tyId with
+    | none => none
+    | some r =>
+      match r.opcode with
+      | 19 | 20 | 21 | 22 | 23 | 24 => some 1
+      | 28 =>
+        match r.operands with
+        | _ :: elem :: lenId :: _ =>
+          match consts.find? (·.1 == lenId) with
+          | some (_, v) => (rawCellSize insts consts n elem).map (· * v.toNat)
+          | none => none
+        | _ => none
+      | 30 =>
+        match r.operands with
+        | _ :: fields => sumCells insts consts n fields
+        | _ => none
+      | _ => none
+
+/-- Sum of cell sizes of a field list. -/
+def sumCells (insts : List RawInst) (consts : List (Id × Int)) :
+    Nat → List Id → Option Nat
+  | 0, _ => none
+  | _, [] => some 0
+  | n + 1, f :: fs =>
+    match rawCellSize insts consts n f, sumCells insts consts n fs with
+    | some a, some b => some (a + b)
+    | _, _ => none
+end
+
+/-- Per-index cell factors for a multi-index access chain: a list of
+dynamic `(index id, factor)` terms plus a constant offset (constant
+indices and struct-field offsets are folded in). `none` when the chain
+needs something the model cannot provide: a *dynamic* struct-field index,
+an unsized mid-level size, or a vector-component step (the model stores a
+whole vector in one cell). -/
+def chainStrides (insts : List RawInst) (consts : List (Id × Int)) :
+    Nat → Id → List Id → Option (List (Id × Nat) × Nat)
+  | 0, _, _ => none
+  | _, _, [] => some ([], 0)
+  | n + 1, cur, ix :: rest =>
+    match findTypeDef insts cur with
+    | none => none
+    | some r =>
+      match r.opcode with
+      | 28 | 29 =>
+        -- array / runtime array: the index selects an element
+        match r.operands with
+        | _ :: elem :: _ =>
+          match rawCellSize insts consts n elem, chainStrides insts consts n elem rest with
+          | some sz, some (terms, k) =>
+            match consts.find? (·.1 == ix) with
+            | some (_, v) => some (terms, k + v.toNat * sz)
+            | none => some ((ix, sz) :: terms, k)
+          | _, _ => none
+        | _ => none
+      | 30 =>
+        -- struct: the index must be a constant; the contribution is the
+        -- byte-less cell offset of that field, then continue in the field
+        match r.operands, consts.find? (·.1 == ix) with
+        | _ :: fields, some (_, v) =>
+          let c := v.toNat
+          match sumCells insts consts n (fields.take c), fields[c]? with
+          | some off, some fty =>
+            (chainStrides insts consts n fty rest).map fun (terms, k) => (terms, k + off)
+          | _, _ => none
+        | _, _ => none
+      | _ => none
+
+/-- Lower a multi-index `OpAccessChain` to arithmetic plus a single-index
+chain (the model's `exec` models one index as `base + i`). Emits stride
+constants, `OpIMul`/`OpIAdd` at int32 (the exec rule requires operand
+widths equal to the result width) and the final single-index chain.
+Returns the replacement instructions and the updated fresh-id supply. -/
+def lowerAccessChain (insts : List RawInst) (consts : List (Id × Int))
+    (types : List (Id × TyInfo)) (fresh : Id) (r : RawInst) :
+    Option (List RawInst × Id) :=
+  match r.operands with
+  | ty :: res :: base :: idxs =>
+    if idxs.length ≤ 1 then none
+    else
+      match findDefType insts base with
+      | none => none
+      | some baseTy =>
+      match pointerPointee insts baseTy with
+      | none => none
+      | some pointee =>
+      match chainStrides insts consts 16 pointee idxs with
+      | none => none
+      | some (terms, k) =>
+      -- an integer type for the arithmetic: prefer int32 (program indices
+      -- are int32 and exec requires operand widths equal to the result width)
+      match (types.find? fun p => match p.2 with | .int 32 _ => true | _ => false).map (·.1) with
+      | none => none
+      | some intTy =>
+      -- stride constants and multiplications for the dynamic terms
+      let foldTerms (st : List RawInst × Id × List Id) (t : Id × Nat) :
+          List RawInst × Id × List Id :=
+        let (acc, fr, ids) := st
+        let (idx, fac) := t
+        if fac = 1 then (acc, fr, ids ++ [idx])
+        else
+          let sid := fr
+          let cid := fr + 1
+          (acc ++ [({ opcode := 43, wordCount := 4, operands := [intTy, sid, fac] } : RawInst),
+                   ({ opcode := 132, wordCount := 5, operands := [intTy, cid, idx, sid] } : RawInst)],
+           fr + 2, ids ++ [cid])
+      let (acc1, fr1, ids1) := terms.foldl foldTerms ([], fresh, [])
+      -- the constant part (folded struct offsets / constant indices)
+      let (acc2, fr2, ids2) :=
+        if k = 0 then (acc1, fr1, ids1)
+        else
+          let cid := fr1
+          (acc1 ++ [({ opcode := 43, wordCount := 4, operands := [intTy, cid, k] } : RawInst)],
+           fr1 + 1, ids1 ++ [cid])
+      -- sum the contributions
+      let foldSum (st : List RawInst × Id × Id) (x : Id) : List RawInst × Id × Id :=
+        let (acc, fr, accId) := st
+        let nid := fr
+        (acc ++ [({ opcode := 128, wordCount := 5, operands := [intTy, nid, accId, x] } : RawInst)],
+         fr + 1, nid)
+      let (acc3, fr3, totalId) :=
+        match ids2 with
+        | [] =>
+          let cid := fr2
+          (acc2 ++ [({ opcode := 43, wordCount := 4, operands := [intTy, cid, 0] } : RawInst)],
+           fr2 + 1, cid)
+        | x :: rest => rest.foldl foldSum (acc2, fr2, x)
+      some (acc3 ++ [({ opcode := 65, wordCount := 5, operands := [ty, res, base, totalId] } : RawInst)],
+            fr3)
+  | _ => none
+
 /-- Per-instruction normalisation with a fresh-id supply: `OpUnreachable`→
 `OpReturn`, `OpTypeArray` length resolution, `OpVectorShuffle` decomposition
 into `OpCompositeExtract`+`OpCompositeConstruct`, and `OpSwitch` expansion. -/
@@ -754,6 +1008,18 @@ def transformPass (types : List (Id × TyInfo)) (consts : List (Id × Int))
           let (chain, f') := expandSwitch selTy boolTy sel dflt pairs f
           (out ++ chain, f')
         | _, _ => (out ++ [r], f)
+      | _ => (out ++ [r], f)
+    else if r.opcode == 65 then
+      -- multi-index OpAccessChain: lower to arithmetic + a single-index
+      -- chain (exec models one index only); unresolved chains pass through
+      -- unchanged (exec reports the modelled-subset boundary)
+      match r.operands with
+      | _ :: _ :: _ :: idxs =>
+        if idxs.length ≤ 1 then (out ++ [r], f)
+        else
+          match lowerAccessChain insts consts types f r with
+          | some (repl, f') => (out ++ repl, f')
+          | none => (out ++ [r], f)
       | _ => (out ++ [r], f)
     else (out ++ [r], f)
   ) ([], fresh)
@@ -843,8 +1109,8 @@ def resolveLabel (lblAt : List (Id × Nat)) (t : Id) : Except String Nat :=
   | some (_, i) => .ok i
   | none => .error s!"unresolved label {t}"
 
-/-- Rewrite one instruction's branch and merge targets from label ids to
-indices (leaving every other instruction — and labels themselves — unchanged). -/
+/-- Rewrite a program's branch and merge targets from label ids to indices
+(leaving every other instruction — and labels themselves — unchanged). -/
 def rewriteTargets (lblAt : List (Id × Nat)) (o : Op) : Except String Op :=
   match o with
   | .branch t => (resolveLabel lblAt t).map Op.branch
@@ -856,12 +1122,25 @@ def rewriteTargets (lblAt : List (Id × Nat)) (o : Op) : Except String Op :=
   | .selectionMerge m ctl => (resolveLabel lblAt m).map fun m' => .selectionMerge m' ctl
   | _ => pure o
 
+/-- Rewrite every instruction's targets — a structural-recursion spelling of
+`List.mapM (rewriteTargets lblAt)` that inducts cleanly (unlike `List.mapM`'s
+accumulator `.loop`). Written with an explicit `match` (not `do`) so `simp`
+iota-reduces it. -/
+def rewriteAll (lblAt : List (Id × Nat)) : List Op → Except String (List Op)
+  | [] => .ok []
+  | o :: os =>
+    match rewriteTargets lblAt o with
+    | .error e => .error e
+    | .ok o' =>
+      match rewriteAll lblAt os with
+      | .error e => .error e
+      | .ok os' => .ok (o' :: os')
+
 /-- Resolve a decoded program's label-id branch and merge targets to instruction
 *indices* — what `exec`'s `pc := target` and `Module.targetsResolved` require —
 producing a runnable `Module`. -/
 def link (prog : List Op) : Except String Module := do
-  let lblAt := labelPositions prog
-  let linked ← prog.mapM (rewriteTargets lblAt)
+  let linked ← rewriteAll (labelPositions prog) prog
   pure linked.toArray
 
 /-- Decode a SPIR-V binary into a runnable, linked `Module`: word-stream decode,
@@ -870,5 +1149,550 @@ def decodeLinked (ws : List Nat) : Except String Module := do
   let m ← decodeModule ws
   let ops ← decodeProgram m.header.bound m.insts
   link ops
+
+/-- `List.find?` returning `some x` means `x` is in the list. -/
+theorem find?_mem {α} (p : α → Bool) (l : List α) (x : α)
+    (h : List.find? p l = some x) : x ∈ l := by
+  induction l with
+  | nil => simp [List.find?] at h
+  | cons a l ih =>
+    simp only [List.find?] at h
+    cases hf : p a with
+    | false => simp [hf] at h; exact List.mem_cons_of_mem _ (ih h)
+    | true => simp [hf] at h; subst h; exact List.mem_cons_self
+
+/-- A member of a `zip` sits at the shared index in both lists. -/
+theorem zip_get {α β} (l₁ : List α) :
+    ∀ (l₂ : List β) (a : α) (b : β), (a, b) ∈ List.zip l₁ l₂ →
+      ∃ k : Nat, l₁[k]? = some a ∧ l₂[k]? = some b := by
+  induction l₁ with
+  | nil => intro l₂ a b h; simp [List.zip] at h
+  | cons x xs ih =>
+    intro l₂ a b h
+    cases l₂ with
+    | nil => simp [List.zip] at h
+    | cons y ys =>
+      simp only [List.zip] at h
+      rcases List.mem_cons.1 h with h | h
+      · simp at h; rcases h with ⟨rfl, rfl⟩
+        exact ⟨0, rfl, rfl⟩
+      · rcases ih ys a b h with ⟨k, hk1, hk2⟩
+        exact ⟨k + 1, hk1, hk2⟩
+
+/-- Membership in `labelPositions` pins the label to that instruction index. -/
+theorem labelPositions_mem (ops : List Op) (id : Id) (i : Nat)
+    (h : (id, i) ∈ labelPositions ops) : ops[i]? = some (.label id) := by
+  unfold labelPositions at h
+  rcases List.mem_filterMap.mp h with ⟨⟨j, op⟩, hzip, heq⟩
+  cases op with
+  | label l =>
+    simp at heq
+    rcases heq with ⟨rfl, rfl⟩
+    rcases zip_get _ _ _ _ hzip with ⟨k, hk1, hk2⟩
+    rcases List.getElem?_eq_some_iff.mp hk1 with ⟨hklt, _⟩
+    have hklt2 : k < ops.length := by simpa using hklt
+    have heq2 : (List.range ops.length)[k]? = some k := List.getElem?_range hklt2
+    simp [heq2] at hk1
+    rw [hk1] at hk2
+    exact hk2
+  | _ => simp at heq
+
+/-- `rewriteTargets` yielding `.branch t` means the input was a `.branch`,
+whose label id resolved to index `t`. -/
+theorem rewriteTargets_branch_src {lblAt : List (Id × Nat)} {x : Op} {t : Nat}
+    (h : rewriteTargets lblAt x = .ok (.branch t)) :
+    ∃ t', x = .branch t' ∧ resolveLabel lblAt t' = .ok t := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v =>
+      simp [hf, Except.map] at h
+      subst h
+      exact ⟨t', rfl, hf⟩
+  | branchConditional c t' f' =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t' with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f' with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c v w) : Except String Op) = .ok (Op.branch t) := h
+        simp at h'
+  | loopMerge m ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl) : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+  | selectionMerge m ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl) : Except String Op) = .ok (Op.branch t) := h
+      simp at h'
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (Op.branch t) := heq
+      simp at h')
+
+/-- `rewriteTargets` leaves a label unchanged. -/
+@[simp] theorem rewriteTargets_label (lblAt : List (Id × Nat)) (id : Id) :
+    rewriteTargets lblAt (.label id) = .ok (.label id) := rfl
+
+/-- A successful `rewriteAll` applies `rewriteTargets` element-wise (forward). -/
+theorem rewriteAll_ok_nth (lblAt : List (Id × Nat)) :
+    ∀ (xs ys : List Op), rewriteAll lblAt xs = .ok ys →
+      ∀ (i : Nat) (x : Op), xs[i]? = some x →
+        ∃ y, ys[i]? = some y ∧ rewriteTargets lblAt x = .ok y := by
+  intro xs
+  induction xs with
+  | nil => intro ys h i x hx; simp [rewriteAll] at h; subst h; simp at hx
+  | cons x0 xs ih =>
+    intro ys h i x hx
+    simp [rewriteAll] at h
+    cases hf : rewriteTargets lblAt x0 with
+    | error e => simp [hf] at h
+    | ok y0 =>
+      simp [hf] at h
+      cases hll : rewriteAll lblAt xs with
+      | error e => simp [hll] at h
+      | ok ys' =>
+        simp [hll] at h
+        subst h
+        cases i with
+        | zero => simp at hx; subst hx; exact ⟨y0, rfl, hf⟩
+        | succ j => simp at hx; exact ih ys' hll j x hx
+
+/-- A successful `rewriteAll` inverts element-wise (reverse): an output came
+from `rewriteTargets` of the corresponding input. -/
+theorem rewriteAll_ok_nth_rev (lblAt : List (Id × Nat)) :
+    ∀ (xs ys : List Op), rewriteAll lblAt xs = .ok ys →
+      ∀ (i : Nat) (y : Op), ys[i]? = some y →
+        ∃ x, xs[i]? = some x ∧ rewriteTargets lblAt x = .ok y := by
+  intro xs
+  induction xs with
+  | nil => intro ys h i y hy; simp [rewriteAll] at h; subst h; simp at hy
+  | cons x0 xs ih =>
+    intro ys h i y hy
+    simp [rewriteAll] at h
+    cases hf : rewriteTargets lblAt x0 with
+    | error e => simp [hf] at h
+    | ok y0 =>
+      simp [hf] at h
+      cases hll : rewriteAll lblAt xs with
+      | error e => simp [hll] at h
+      | ok ys' =>
+        simp [hll] at h
+        subst h
+        cases i with
+        | zero => simp at hy; subst hy; exact ⟨x0, rfl, hf⟩
+        | succ j => simp at hy; exact ih ys' hll j y hy
+
+/-- Bridge: an in-range array read of `l.toArray` agrees with the list read. -/
+theorem toArray_getElem (l : List Op) (i : Nat) (h : i < l.length) :
+    l.toArray[i] = l[i] := by simp
+
+/-- Bridge: `getElem?` on `l.toArray` agrees with the list. -/
+theorem toArray_getElem? (l : List Op) (i : Nat) :
+    l.toArray[i]? = l[i]? := by simp
+
+/-- `rewriteTargets` yielding `.branchConditional c t f` means the input was a
+`.branchConditional` whose label ids resolved to indices `t` and `f`. -/
+theorem rewriteTargets_branchConditional_src {lblAt : List (Id × Nat)} {x : Op}
+    {c : Id} {t f : Nat}
+    (h : rewriteTargets lblAt x = .ok (.branchConditional c t f)) :
+    ∃ t' f', x = .branchConditional c t' f' ∧
+      resolveLabel lblAt t' = .ok t ∧ resolveLabel lblAt f' = .ok f := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v => simp [hf, Except.map] at h
+  | branchConditional c₀ t₀ f₀ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f₀ with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c₀ v w) : Except String Op) =
+            .ok (.branchConditional c t f) := h
+        simp at h'
+        rcases h' with ⟨rfl, rfl, rfl⟩
+        exact ⟨t₀, f₀, rfl, h1, h2⟩
+  | loopMerge m₀ ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl) : Except String Op) =
+          .ok (.branchConditional c t f) := h
+      simp at h'
+  | selectionMerge m₀ ctl =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.branchConditional c t f) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl) : Except String Op) =
+          .ok (.branchConditional c t f) := h
+      simp at h'
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (.branchConditional c t f) := heq
+      simp at h')
+
+/-- `rewriteTargets` yielding `.loopMerge t ctl` means the input was a
+`.loopMerge` with the same control word whose label id resolved to `t`. -/
+theorem rewriteTargets_loopMerge_src {lblAt : List (Id × Nat)} {x : Op} {t ctl : Nat}
+    (h : rewriteTargets lblAt x = .ok (.loopMerge t ctl)) :
+    ∃ t', x = .loopMerge t' ctl ∧ resolveLabel lblAt t' = .ok t := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v => simp [hf, Except.map] at h
+  | branchConditional c₀ t₀ f₀ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f₀ with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c₀ v w) : Except String Op) =
+            .ok (.loopMerge t ctl) := h
+        simp at h'
+  | loopMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl₂) : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+      rcases h' with ⟨rfl, rfl⟩
+      exact ⟨m₀, rfl, h1⟩
+  | selectionMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.loopMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl₂) : Except String Op) =
+          .ok (.loopMerge t ctl) := h
+      simp at h'
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (.loopMerge t ctl) := heq
+      simp at h')
+
+/-- `rewriteTargets` yielding `.selectionMerge t ctl` means the input was a
+`.selectionMerge` with the same control word whose label id resolved to `t`. -/
+theorem rewriteTargets_selectionMerge_src {lblAt : List (Id × Nat)} {x : Op} {t ctl : Nat}
+    (h : rewriteTargets lblAt x = .ok (.selectionMerge t ctl)) :
+    ∃ t', x = .selectionMerge t' ctl ∧ resolveLabel lblAt t' = .ok t := by
+  cases x with
+  | branch t' =>
+    simp only [rewriteTargets] at h
+    cases hf : resolveLabel lblAt t' with
+    | error e => simp [hf, Except.map] at h
+    | ok v => simp [hf, Except.map] at h
+  | branchConditional c₀ t₀ f₀ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt t₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      cases h2 : resolveLabel lblAt f₀ with
+      | error e =>
+        simp [h2] at h
+        have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+        simp at h'
+      | ok w =>
+        simp [h2] at h
+        have h' : (.ok (.branchConditional c₀ v w) : Except String Op) =
+            .ok (.selectionMerge t ctl) := h
+        simp at h'
+  | loopMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.loopMerge v ctl₂) : Except String Op) =
+          .ok (.selectionMerge t ctl) := h
+      simp at h'
+  | selectionMerge m₀ ctl₂ =>
+    simp only [rewriteTargets] at h
+    cases h1 : resolveLabel lblAt m₀ with
+    | error e =>
+      simp [h1] at h
+      have h' : (Except.error e : Except String Op) = .ok (.selectionMerge t ctl) := h
+      simp at h'
+    | ok v =>
+      simp [h1] at h
+      have h' : (.ok (.selectionMerge v ctl₂) : Except String Op) =
+          .ok (.selectionMerge t ctl) := h
+      simp at h'
+      rcases h' with ⟨rfl, rfl⟩
+      exact ⟨m₀, rfl, h1⟩
+  | _ =>
+    exact absurd h (by
+      intro heq
+      simp only [rewriteTargets] at heq
+      have h' : (.ok _ : Except String Op) = .ok (.selectionMerge t ctl) := heq
+      simp at h')
+
+/-- A successful `resolveLabel` means the label id sits at that index. -/
+theorem resolveLabel_mem {lblAt : List (Id × Nat)} {t t' : Nat}
+    (h : resolveLabel lblAt t' = .ok t) : ∃ id, (id, t) ∈ lblAt := by
+  unfold resolveLabel at h
+  cases hf : lblAt.find? (·.1 == t') with
+  | none => simp [hf] at h
+  | some pair =>
+    obtain ⟨id, i⟩ := pair
+    simp [hf] at h
+    subst h
+    exact ⟨id, find?_mem _ _ _ hf⟩
+
+/-- A successful `link` yields a module whose branch targets are label
+positions (label ids were resolved against `labelPositions`). -/
+theorem link_targetsResolved {prog : List Op} {m : Module}
+    (h : link prog = .ok m) : Module.targetsResolved m := by
+  delta link at h
+  cases hr : rewriteAll (labelPositions prog) prog with
+  | error e =>
+    rw [hr] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok linked =>
+    rw [hr] at h
+    have h' : (Except.ok linked.toArray : Except String Module) = .ok m := h
+    injection h' with hm
+    subst hm
+    unfold Module.targetsResolved
+    intro p
+    cases hp : linked.toArray[p] with
+    | branch t =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.branch t := hp
+      have hpl : linked[p.val] = Op.branch t := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.branch t) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.branch t) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_branch_src hxr with ⟨t', _, hres⟩
+      rcases resolveLabel_mem hres with ⟨id, hmem⟩
+      have hlab : prog[t]? = some (.label id) := labelPositions_mem prog id t hmem
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id) hlab with ⟨y, hy, hyr⟩
+      simp [rewriteTargets_label] at hyr
+      subst hyr
+      exact ⟨id, by simpa using hy⟩
+    | branchConditional c₀ t f =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.branchConditional c₀ t f := hp
+      have hpl : linked[p.val] = Op.branchConditional c₀ t f := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.branchConditional c₀ t f) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.branchConditional c₀ t f) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_branchConditional_src hxr with
+        ⟨t', f', _, hres1, hres2⟩
+      rcases resolveLabel_mem hres1 with ⟨id₁, hmem1⟩
+      rcases resolveLabel_mem hres2 with ⟨id₂, hmem2⟩
+      have hlab1 : prog[t]? = some (.label id₁) :=
+        labelPositions_mem prog id₁ t hmem1
+      have hlab2 : prog[f]? = some (.label id₂) :=
+        labelPositions_mem prog id₂ f hmem2
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id₁) hlab1 with ⟨y₁, hy1, hyr1⟩
+      simp [rewriteTargets_label] at hyr1
+      subst hyr1
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr f
+        (.label id₂) hlab2 with ⟨y₂, hy2, hyr2⟩
+      simp [rewriteTargets_label] at hyr2
+      subst hyr2
+      exact ⟨id₁, id₂, by simpa using hy1, by simpa using hy2⟩
+    | _ =>
+      trivial
+
+/-- A successful `decodeLinked` yields a module with resolved branch targets. -/
+theorem decodeLinked_targetsResolved {ws : List Nat} {m : Module}
+    (h : decodeLinked ws = .ok m) : Module.targetsResolved m := by
+  delta decodeLinked at h
+  cases hm : decodeModule ws with
+  | error e =>
+    rw [hm] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok m₀ =>
+    rw [hm] at h
+    have h' : ((do let ops ← decodeProgram m₀.header.bound m₀.insts; link ops) :
+        Except String Module) = .ok m := h
+    cases hd : decodeProgram m₀.header.bound m₀.insts with
+    | error e =>
+      rw [hd] at h'
+      have h'' : (Except.error e : Except String Module) = .ok m := h'
+      simp at h''
+    | ok ops =>
+      rw [hd] at h'
+      have h'' : (link ops : Except String Module) = .ok m := h'
+      exact link_targetsResolved h''
+
+/-- A successful `link` yields a module whose merge targets are label
+positions (the mirror of `link_targetsResolved` for `mergesResolved`). -/
+theorem link_mergesResolved {prog : List Op} {m : Module}
+    (h : link prog = .ok m) : Module.mergesResolved m := by
+  delta link at h
+  cases hr : rewriteAll (labelPositions prog) prog with
+  | error e =>
+    rw [hr] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok linked =>
+    rw [hr] at h
+    have h' : (Except.ok linked.toArray : Except String Module) = .ok m := h
+    injection h' with hm
+    subst hm
+    unfold Module.mergesResolved
+    intro p
+    cases hp : linked.toArray[p] with
+    | loopMerge t ctl =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.loopMerge t ctl := hp
+      have hpl : linked[p.val] = Op.loopMerge t ctl := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.loopMerge t ctl) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.loopMerge t ctl) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_loopMerge_src hxr with ⟨t', _, hres⟩
+      rcases resolveLabel_mem hres with ⟨id, hmem⟩
+      have hlab : prog[t]? = some (.label id) := labelPositions_mem prog id t hmem
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id) hlab with ⟨y, hy, hyr⟩
+      simp [rewriteTargets_label] at hyr
+      subst hyr
+      exact ⟨id, by simpa using hy⟩
+    | selectionMerge t ctl =>
+      have hpb : p.val < linked.length := by simpa using p.isLt
+      have hp2 : linked.toArray[p.val] = Op.selectionMerge t ctl := hp
+      have hpl : linked[p.val] = Op.selectionMerge t ctl := by
+        rwa [toArray_getElem linked p.val hpb] at hp2
+      have hlk : linked[p.val]? = some (.selectionMerge t ctl) :=
+        List.getElem?_eq_some_iff.mpr ⟨hpb, hpl⟩
+      rcases rewriteAll_ok_nth_rev (labelPositions prog) prog linked hr p.val
+        (.selectionMerge t ctl) hlk with ⟨x, _, hxr⟩
+      rcases rewriteTargets_selectionMerge_src hxr with ⟨t', _, hres⟩
+      rcases resolveLabel_mem hres with ⟨id, hmem⟩
+      have hlab : prog[t]? = some (.label id) := labelPositions_mem prog id t hmem
+      rcases rewriteAll_ok_nth (labelPositions prog) prog linked hr t
+        (.label id) hlab with ⟨y, hy, hyr⟩
+      simp [rewriteTargets_label] at hyr
+      subst hyr
+      exact ⟨id, by simpa using hy⟩
+    | _ =>
+      trivial
+
+/-- A successful `decodeLinked` yields a module whose merge targets are
+label positions. -/
+theorem decodeLinked_mergesResolved {ws : List Nat} {m : Module}
+    (h : decodeLinked ws = .ok m) : Module.mergesResolved m := by
+  delta decodeLinked at h
+  cases hm : decodeModule ws with
+  | error e =>
+    rw [hm] at h
+    have h' : (Except.error e : Except String Module) = .ok m := h
+    simp at h'
+  | ok m₀ =>
+    rw [hm] at h
+    have h' : ((do let ops ← decodeProgram m₀.header.bound m₀.insts; link ops) :
+        Except String Module) = .ok m := h
+    cases hd : decodeProgram m₀.header.bound m₀.insts with
+    | error e =>
+      rw [hd] at h'
+      have h'' : (Except.error e : Except String Module) = .ok m := h'
+      simp at h''
+    | ok ops =>
+      rw [hd] at h'
+      have h'' : (link ops : Except String Module) = .ok m := h'
+      exact link_mergesResolved h''
+
+/-- **Bounded control-flow well-formedness of a decoded module**: both
+branch and merge targets resolve to label positions (the full
+`Module.cfResolved` pair, tying `decodeLinked` to the `exec` driver's
+target requirements). -/
+theorem decodeLinked_cfResolved {ws : List Nat} {m : Module}
+    (h : decodeLinked ws = .ok m) : Module.cfResolved m :=
+  ⟨decodeLinked_targetsResolved h, decodeLinked_mergesResolved h⟩
 
 end PtxSem.Spirv

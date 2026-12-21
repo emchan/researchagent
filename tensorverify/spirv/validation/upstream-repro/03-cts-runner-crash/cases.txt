@@ -1,0 +1,11 @@
+dEQP-VK.compute.pipeline.64b_indexing.untyped_pointers
+dEQP-VK.compute.pipeline.device_group.device_index
+dEQP-VK.compute.pipeline.device_group.dispatch_base
+dEQP-VK.compute.pipeline.device_group.dispatch_base_maintenance5
+dEQP-VK.compute.shader_object_binary.64b_indexing.untyped_pointers
+dEQP-VK.compute.shader_object_binary.device_group.device_index
+dEQP-VK.compute.shader_object_binary.device_group.dispatch_base
+dEQP-VK.compute.shader_object_binary.device_group.dispatch_base_maintenance5
+dEQP-VK.compute.shader_object_spirv.64b_indexing.untyped_pointers
+dEQP-VK.compute.shader_object_spirv.device_group.device_index
+dEQP-VK.compute.shader_object_spirv.device_group.dispatch_base

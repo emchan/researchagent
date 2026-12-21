@@ -255,6 +255,41 @@ soundness for the scalar subset.
    development.
 9. **Driver trust.** Is the RADV/ACO lowering to be trusted (assumption) or
    translation-validated? The latter is a project of its own.
+   **Resolved 2026-12-20: explicit trusted assumption, scoped and
+   evidenced** — for the current scope (ggml's flash-attention SPIR-V on
+   AMD RDNA via Mesa RADV) the SPIR-V → ACO → RDNA lowering is *assumed*,
+   and the assumption is stated rather than silent:
+   - **What is proved ends at the model's SPIR-V `exec` semantics** (the
+     `faRegion_*` theorems in `lean/PtxSem/Spirv/ConcreteWindow.lean`,
+     `decodeLinked_fa_correspondence`); every claim about *hardware* adds
+     this assumption on top: the driver compiles the module so that its
+     observable behaviour equals the model's `exec` reading.
+   - **Evidence backing the assumption (2026-12-20, AMD Radeon 780M /
+     gfx1103, Mesa 25.2.8, `radv-validation/`):** Vulkan CTS compute
+     baseline `Failed: 0/69638` on RADV+ACO; ggml
+     `test-backend-ops -o FLASH_ATTN_EXT`: 6,188 OK / 0 Fail against
+     ggml's CPU oracle; the standalone Route B harness — loading the *same
+     five `.spv` artifacts the theorems are about — matches a
+     double-precision CPU reference on 8 configurations × 3 variants under
+     ACO **and** under `RADV_DEBUG=llvm` (24/24 + 24/24), so the observed
+     contract is backend-independent across RADV's two compilers.
+   - **Scope:** Mesa/RADV 25.2.8 + ACO on this device only; the
+     assumption must be re-discharged (re-run
+     `radv-validation/runbook.md`) after any driver, backend or GPU
+     change. Other vendors are out of scope here (the NVIDIA/Intel
+     evidence lives in the parallel PROGRESS record, commit `b103e56`);
+     the NV-cooperative-matrix2 artifacts cannot execute on RADV at all
+     (`EXT_SKIP`, runbook findings).
+   - **Not claimed:** no translation validation of ACO, no claim about
+     RDNA ISA semantics — if a proof-grade hardware statement is ever
+     needed, the upgrade path is ACO translation validation (still "a
+     project of its own") or a verified lowering; until then every
+     hardware-facing corollary must cite this statement explicitly.
+   - Concrete reminder of why module-edge checks matter at this trust
+     boundary: feeding RADV a module with an unexposed SPIR-V extension
+     **segfaults** `libvulkan_radeon.so` instead of returning an error
+     (runbook finding, 2026-12-20) — the harness pre-flights
+     `OpExtension` strings for that reason.
 10. **Bitwise instructions.** A symbolic `OpIAnd` needs an `Int`-level bitwise-and
     with modular lemmas; the imported Mathlib modules provide only `Nat` bitwise
     operations (`Int.land` is not available here), so the concrete `intBin` uses
@@ -908,3 +943,38 @@ Additional proved work in this continuation (not a claim that the mock-up is fin
   `OpCreateTensorLayoutNV` 5372) — the mmq/dot2/cm2 paths' own content gaps
   (gap-6, Phase-3). Next: the correspondence theorem tying a decoded module's
   `exec` to the flash-attention reference.
+
+- **Correspondence theorem + full decode coverage (all five modules).**
+  `decodeLinked_fa_correspondence` (Correspondence.lean) states and proves the
+  decoder↔flash-attention correspondence: given `decodeLinked ws = .ok m` and
+  window agreement `∀ i ≤ 37, m[i]? = faSlice[i]?`, the conclusion is
+  `Module.cfResolved m` (branch **and** merge targets resolve to label
+  positions — `decodeLinked_targetsResolved` + `decodeLinked_mergesResolved`,
+  from `decodeLinked` alone) **∧** the `exec` run's output cell holds `2.0`
+  **∧** that output projection equals the reference slice's run **∧** the
+  read-back register holds `2.0` (mirrors `faSlice_computes`/
+  `faSlice_readback`; float facts remain hypotheses, as recorded in
+  `FASlice`). Supporting lemmas: `rewriteAll_ok_nth`(_rev),
+  `rewriteTargets_{branch,branchConditional,loopMerge,selectionMerge}_src`,
+  `resolveLabel_mem`, `link_targetsResolved`/`link_mergesResolved`, and the
+  abstract-module FA-window proofs `faWindow_prefix25`/`faWindow_exec`/
+  `faWindow_matches_ref`/`faWindow_readback`.
+
+  **Decode coverage now covers all five ggml modules** (`targetsOk = true`
+  each): `fa_scalar_fp32` (10152), `fa_scalar_f16` (10146), `fa_dot2_f16`
+  (10126), `fa_mmq_int8` (7508), `fa_cm2_f16` (1602). The three originally
+  failing opcodes were the *first* errors only; the complete set modelled in
+  this increment: `OpConvertFToS` 110 (scalar **and** vector signed-int
+  results; `ftosApp` truncates toward zero, `none` exactly where SPIR-V
+  leaves the result undefined), `OpSDot`/`OpUDot` 4450/4451 (mapped to the
+  existing `.sdot`/`.udot` with the explicit `PackedVectorFormat` operand),
+  `OpFDot2MixAcc32VALVE` 6916 (spec order: convert → two `floatBin` muls →
+  two adds; the extension makes precision implementation-defined),
+  `OpMatrixTimesScalar` 143, `OpTypeCooperativeMatrixKHR` 4456 (added to
+  `TyInfo`/`collectTypes` so width resolution sees through it), the
+  cooperative-matrix family 4459/4460/5366–5369, and the SPV_NV_tensor_
+  addressing family 5373–5377/5384. The matrix/cooperative-matrix/tensor_
+  layout *values* remain outside the modelled subset (the Phase-3 content
+  gap): `decode` accepts those instructions, `exec` reports the subset
+  boundary with a documented message — recorded in each constructor's
+  docstring. gap-6 (quantization block math) is untouched.

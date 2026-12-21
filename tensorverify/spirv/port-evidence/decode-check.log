@@ -1,0 +1,43 @@
+# decodeCheck exe — real fa_scalar_fp32.spv, 2026-12-21T00:30:52Z
+# (after the OpExtInst decoder field-order fix — see PROGRESS)
+decodeLinked OK: 10152 instructions (faSlice has 39)
+dumped decoded module to mfa_dump.txt
+best faSlice-window agreement: k=0, 0/38 instructions equal
+[0] ≠ got PtxSem.Spirv.Op.typeVoid 2 | ref PtxSem.Spirv.Op.typeFloat 1 32
+[1] ≠ got PtxSem.Spirv.Op.typeInt 6 32 false | ref PtxSem.Spirv.Op.typeInt 2 32 false
+[2] ≠ got PtxSem.Spirv.Op.typePointer 7 (PtxSem.Spirv.StorageClass.function) 6 | ref PtxSem.Spirv.Op.typeArray 4 1 2
+[3] ≠ got PtxSem.Spirv.Op.typeFloat 8 32 | ref PtxSem.Spirv.Op.typePointer 5 (PtxSem.Spirv.StorageClass.workgroup) 4
+[4] ≠ got PtxSem.Spirv.Op.typeVector 13 6 4 | ref PtxSem.Spirv.Op.typePointer 6 (PtxSem.Spirv.StorageClass.workgroup) 1
+[5] ≠ got PtxSem.Spirv.Op.typePointer 14 (PtxSem.Spirv.StorageClass.function) 13 | ref PtxSem.Spirv.Op.constantFloat 1 40 1073741824
+[6] ≠ got PtxSem.Spirv.Op.typeVector 15 8 4 | ref PtxSem.Spirv.Op.constantFloat 1 41 1077936128
+[7] ≠ got PtxSem.Spirv.Op.typePointer 20 (PtxSem.Spirv.StorageClass.function) 15 | ref PtxSem.Spirv.Op.constantFloat 1 42 1082130432
+[8] ≠ got PtxSem.Spirv.Op.typePointer 21 (PtxSem.Spirv.StorageClass.function) 8 | ref PtxSem.Spirv.Op.constantFloat 1 43 1084227584
+[9] ≠ got PtxSem.Spirv.Op.typeInt 73 32 true | ref PtxSem.Spirv.Op.constantFloat 1 44 1102577664
+[10] ≠ got PtxSem.Spirv.Op.constantInt 73 74 16 | ref PtxSem.Spirv.Op.constantFloat 1 45 1073741824
+[11] ≠ got PtxSem.Spirv.Op.constantInt 6 80 0 | ref PtxSem.Spirv.Op.constantInt 2 46 0
+[12] ≠ got PtxSem.Spirv.Op.constantInt 6 85 1 | ref PtxSem.Spirv.Op.constantInt 2 47 1
+[13] ≠ got PtxSem.Spirv.Op.constantInt 6 90 2 | ref PtxSem.Spirv.Op.variable 5 10 (PtxSem.Spirv.StorageClass.workgroup)
+[14] ≠ got PtxSem.Spirv.Op.constantInt 6 95 3 | ref PtxSem.Spirv.Op.variable 5 20 (PtxSem.Spirv.StorageClass.workgroup)
+[15] ≠ got PtxSem.Spirv.Op.constantInt 6 137 4 | ref PtxSem.Spirv.Op.variable 6 30 (PtxSem.Spirv.StorageClass.workgroup)
+[16] ≠ got PtxSem.Spirv.Op.constantInt 6 140 32 | ref PtxSem.Spirv.Op.accessChain 6 48 10 [46]
+[17] ≠ got PtxSem.Spirv.Op.constantInt 6 147 128 | ref PtxSem.Spirv.Op.accessChain 6 49 10 [47]
+[18] ≠ got PtxSem.Spirv.Op.typeBool 152 | ref PtxSem.Spirv.Op.accessChain 6 50 20 [46]
+[19] ≠ got PtxSem.Spirv.Op.typePointer 162 (PtxSem.Spirv.StorageClass.storageBuffer) 161 | ref PtxSem.Spirv.Op.accessChain 6 51 20 [47]
+[20] ≠ got PtxSem.Spirv.Op.variable 162 163 (PtxSem.Spirv.StorageClass.storageBuffer) | ref PtxSem.Spirv.Op.store 48 40
+[21] ≠ got PtxSem.Spirv.Op.constantInt 73 164 0 | ref PtxSem.Spirv.Op.store 49 41
+[22] ≠ got PtxSem.Spirv.Op.typePointer 167 (PtxSem.Spirv.StorageClass.storageBuffer) 8 | ref PtxSem.Spirv.Op.store 50 42
+[23] ≠ got PtxSem.Spirv.Op.typePointer 173 (PtxSem.Spirv.StorageClass.pushConstant) 172 | ref PtxSem.Spirv.Op.store 51 43
+[24] ≠ got PtxSem.Spirv.Op.variable 173 174 (PtxSem.Spirv.StorageClass.pushConstant) | ref PtxSem.Spirv.Op.barrier
+[25] ≠ got PtxSem.Spirv.Op.constantInt 73 175 29 | ref PtxSem.Spirv.Op.load 1 52 48
+[26] ≠ got PtxSem.Spirv.Op.typePointer 176 (PtxSem.Spirv.StorageClass.pushConstant) 6 | ref PtxSem.Spirv.Op.load 1 53 49
+[27] ≠ got PtxSem.Spirv.Op.constantInt 73 182 26 | ref PtxSem.Spirv.Op.load 1 54 50
+[28] ≠ got PtxSem.Spirv.Op.constantInt 6 185 65535 | ref PtxSem.Spirv.Op.load 1 55 51
+[29] ≠ got PtxSem.Spirv.Op.constantInt 73 194 27 | ref PtxSem.Spirv.Op.fbin (PtxSem.Spirv.FOp.mul) 1 56 52 54
+[30] ≠ got PtxSem.Spirv.Op.typePointer 195 (PtxSem.Spirv.StorageClass.pushConstant) 8 | ref PtxSem.Spirv.Op.fbin (PtxSem.Spirv.FOp.mul) 1 57 53 55
+[31] ≠ got PtxSem.Spirv.Op.constantInt 73 199 28 | ref PtxSem.Spirv.Op.fbin (PtxSem.Spirv.FOp.add) 1 58 56 57
+[32] ≠ got PtxSem.Spirv.Op.typePointer 203 (PtxSem.Spirv.StorageClass.function) 73 | ref PtxSem.Spirv.Op.fbin (PtxSem.Spirv.FOp.sub) 1 59 58 44
+[33] ≠ got PtxSem.Spirv.Op.typePointer 234 (PtxSem.Spirv.StorageClass.storageBuffer) 233 | ref PtxSem.Spirv.Op.extInst 1 60 0 27 59
+[34] ≠ got PtxSem.Spirv.Op.variable 234 235 (PtxSem.Spirv.StorageClass.storageBuffer) | ref PtxSem.Spirv.Op.fbin (PtxSem.Spirv.FOp.mul) 1 61 60 45
+[35] ≠ got PtxSem.Spirv.Op.typePointer 241 (PtxSem.Spirv.StorageClass.private_) 6 | ref PtxSem.Spirv.Op.store 30 61
+[36] ≠ got PtxSem.Spirv.Op.variable 241 242 (PtxSem.Spirv.StorageClass.private_) | ref PtxSem.Spirv.Op.barrier
+[37] ≠ got PtxSem.Spirv.Op.variable 241 245 (PtxSem.Spirv.StorageClass.private_) | ref PtxSem.Spirv.Op.load 1 62 30

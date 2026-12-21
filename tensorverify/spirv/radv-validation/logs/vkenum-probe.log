@@ -1,0 +1,10 @@
+# device probe (vkenum), 2026-12-20T20:23:16Z
+VK_ICD_FILENAMES=(all ICDs)
+physical devices: 2
+  [0] AMD Radeon 780M Graphics (RADV PHOENIX) (vendor 0x1002, device 0x1900)
+  [1] llvmpipe (LLVM 20.1.2, 256 bits) (vendor 0x10005, device 0x0000)
+
+# RADV ICD only:
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json
+physical devices: 1
+  [0] AMD Radeon 780M Graphics (RADV PHOENIX) (vendor 0x1002, device 0x1900)
