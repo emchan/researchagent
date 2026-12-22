@@ -158,3 +158,7 @@ Verified: gate 0 FAIL (wrap WARN class only), no duplicate ids, no unresolved an
   launch renters with 2026 sources: AA/Lufthansa/Vietjet aviation, Angelicoussis/Maersk
   maritime, Starshield+NRO+COMSUBLANT government, SoftBank/NTT/Spark mobile, NASA CCtCap +
   391-operator rideshare census); rebuilt index.html via rebuild_index.py.
+- 2026-12-22 (host): Ch 20 harness census gains "Container lifecycle" column
+  (per-task ephemeral vs long-running session container): OpenHands = long-running per
+  conversation w/ idle-TTL+resume; SWE-agent/Terminal-Bench = short-lived per task/trial;
+  Codex CLI cloud = ephemeral per task; Claude Code cloud = session VM; rest n/a.

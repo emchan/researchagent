@@ -218,3 +218,6 @@ No other files changed (isagent/tensorverify inherit via family-level coverage).
   (memory ordering, coherence, cache/LDS/HBM hierarchies, packaging); isagent cheat sheets link
   here for the silicon-level treatment instead of restating it.
 - Back-link: isagent report published at ../isagent/index.html (isagent-qwen4-35B-A3B-2026-12-12.html).
+- 2026-12-22 (host): added neural-branch-prediction section (NVIDIA Vera/Olympus claims +
+  workload-fit table + hybrid TAGE+neural pattern + sources) to index.html and
+  findings mirror; agentic-ecosystem Ch 20 gains harness-containerization census table.

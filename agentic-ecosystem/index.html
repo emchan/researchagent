@@ -3281,7 +3281,39 @@ engines decide what the bytes mean.</p>
 <li>Connectors move bytes while engines decide meaning, yet KV-transfer connectors are among the newest and least standardised parts of the stack.</li>
 <li>Orchestration substrates and DPU or IPU offload cut across every mode, and tightly coupled formats can turn routine change into a migration project.</li>
 </ul></div>
-<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style><script id="ra-twrap">(function(){try{
+<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style>
+<h3 id="harness-containerization">Which agentic harnesses containerize by default</h3>
+<p>Census 2026-12: "sandbox" splits into three postures — <b>container-first</b> (the agent's
+commands run inside a container by default), <b>OS-sandbox-first</b> (Seatbelt/bubblewrap/
+seccomp constrain the host environment, no container), and <b>approvals-only</b> (no isolation
+by default). Container-first harnesses give real filesystem isolation for untrusted commands;
+OS-sandbox harnesses keep the host's toolchain but bound writes/network; approvals-only
+harnesses rely on human gates. For this repo's own runs (podman goal-mode) we are
+container-first by design.</p>
+<div class="tablewrap scrollmax freeze-first"><table>
+<thead><tr><th>Harness</th><th>Containerized by default?</th><th>Container lifecycle</th><th>Default isolation mechanism</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>OpenHands</td><td><b>Yes</b></td><td>Long-running <b>per conversation</b>: on-demand container, idle-TTL stop (default 20 min) with transparent resume; enterprise adds idle pause, 12 h session cap, delete-after</td><td>Docker sandbox (default &amp; recommended runtime)</td><td>Agent server runs in-container; mounts bound what it sees</td></tr>
+<tr><td>SWE-agent</td><td><b>Yes</b></td><td>Short-lived <b>per task</b>: container reset to clean state between attempts, torn down at task end</td><td>Docker container</td><td>Execution environment is a container by design</td></tr>
+<tr><td>Terminal-Bench harnesses</td><td><b>Yes</b></td><td>Short-lived <b>per trial</b>: spin_up_terminal per trial, trial-scoped compose project, teardown after</td><td>Container per task</td><td>Benchmark definition requires isolation</td></tr>
+<tr><td>Codex CLI</td><td>No container, but sandbox <b>on by default</b></td><td>None locally (OS sandbox per command); cloud tasks get an ephemeral container/VM per task</td><td>Seatbelt (macOS), bubblewrap+seccomp (Linux); network off in workspace-write</td><td>Constrains the host environment, not a container</td></tr>
+<tr><td>Claude Code</td><td>No</td><td>None locally; cloud sessions run a VM for the session lifetime</td><td>OS sandbox opt-in (/sandbox; Seatbelt/bubblewrap); cloud sessions = Anthropic VMs</td><td>Sandbox covers shell commands only when enabled</td></tr>
+<tr><td>Cursor</td><td>Partial</td><td>Local: OS sandbox per command; cloud background agents: ephemeral container per task</td><td>OS sandbox in Auto-review mode (Seatbelt / Landlock+seccomp)</td><td>Background cloud agents run containerized</td></tr>
+<tr><td>Gemini CLI</td><td>Opt-in</td><td>Opt-in container is session-scoped (lives while the CLI session lives)</td><td>-s / GEMINI_SANDBOX: Seatbelt, Docker, Podman, gVisor, LXC</td><td>Container available but not default</td></tr>
+<tr><td>OpenAI Agents SDK</td><td>Configurable</td><td>Configurable: Docker client per session/run or hosted sandbox; Unix-local adds nothing</td><td>SandboxRunConfig: Docker / hosted / Unix-local</td><td>Unix-local adds no confinement on Linux</td></tr>
+<tr><td>Kilo Code</td><td>No</td><td>n/a (no container by default)</td><td>OS sandbox exists, off by default</td><td>Approvals by default</td></tr>
+<tr><td>Cline / OpenCode / Goose / Aider / LangGraph</td><td>No</td><td>n/a (approvals/permissions only)</td><td>Approvals / permissions only</td><td>Commands run in your shell; no isolation by default</td></tr>
+</tbody>
+</table></div>
+<p class="references"><strong>Sources:</strong>
+<a href="https://harnesslab.co/blog/agent-sandbox-permissions">harnesslab.co sandbox-vs-permissions table (2026-11)</a>;
+<a href="https://agentsandboxmcp.com/coding-agents">agentsandboxmcp.com census (2026-12-05)</a>;
+<a href="https://code.claude.com/docs/en/sandbox-environments">Claude Code sandbox docs</a>;
+<a href="https://geminicli.com/docs/cli/sandbox/">Gemini CLI sandbox docs</a>;
+<a href="https://docs.openhands.dev/openhands/usage/sandboxes/docker">OpenHands Docker sandbox docs</a>;
+<a href="https://learn.chatgpt.com/docs/agent-approvals-security">Codex agent approvals &amp; security</a>.</p>
+
+<script id="ra-twrap">(function(){try{
 document.querySelectorAll('table,object').forEach(function(el){
   var p=el.parentElement;
   if(p && p.classList && p.classList.contains('ra-twrap'))return;
