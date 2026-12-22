@@ -2900,7 +2900,6 @@
   "https://github.com/deepseek-ai/DeepGEMM/pull/477",
   "https://github.com/deepseek-ai/DeepGEMM/pull/515",
   "https://github.com/deepseek-ai/DeepGEMM/pull/532",
-  "https://github.com/emchan/researchagent/tree/main/tensorverify/spirv/lean",
   "https://github.com/facebookresearch/lean_kernel_verify",
   "https://github.com/fizzbee-io/fizzbee",
   "https://github.com/gpu-verifier/sentryward",
@@ -3290,13 +3289,5 @@
  "tensorverify/notes/verisoftbench.html": [
   "https://arxiv.org/abs/2602.18307",
   "https://arxiv.org/html/2602.18307v1"
- ],
- "tensorverify/spirv/README.md": [],
- "tensorverify/spirv/SPIRV_PORT.md": [],
- "tensorverify/spirv/local-env/README-tensorlean.md": [
-  "https://github.com/TensorLean/TensorLean.git",
-  "https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh"
- ],
- "tensorverify/spirv/producer/README.md": [],
- "tensorverify/spirv/producer/coverage-report.md": []
+ ]
 }

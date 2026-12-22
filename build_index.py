@@ -81,7 +81,6 @@ PROJECTS = [
         published_url=f"{PUBLISHED_ROOT}/tensorverify/",
         local_url="tensorverify/README.md",
         source_url="tensorverify/README.md",
-        doc_links=(("SPIR-V port assessment", "tensorverify/spirv/SPIRV_PORT.md"),),
     ),
     Project(
         slug="isagent",

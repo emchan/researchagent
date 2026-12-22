@@ -669,26 +669,17 @@ a + (b + c) = 1.0 + (2^-24 + 2^-24) = 1.0 + 2^-23 ≈ 1.0000001192
 <h2>Code samples: formal verification of tensor kernels</h2>
 
 <div class="takeaways"><strong>Takeaways — Code samples: formal verification</strong><ul><li>Samples pair each kernel with its specification so proof obligations are inspectable, not narrative.</li><li>Canonical (reference) and real (paper-derived) snippets are labeled separately.</li><li>Illustrative specs mark the obligations a kernel must satisfy even where no machine proof exists yet.</li></ul></div>
-<h2 id="spirv-port">SPIR-V port mirror (TensorLean)</h2>
+<h2 id="spirv-port">SPIR-V port (TensorLean)</h2>
 <p><strong>Plain-language companion:</strong> <a href="SPIR-V-port-summary.html">The SPIR-V Port, Explained Like You're in First Year</a> — what it is, why it exists, how it's checked, and what's still missing, with a PTX-vs-SPIR-V proof appendix.</p>
-<p>The <a href="spirv/README.md">tensorverify/spirv/</a> mirror tracks the in-progress
-port of TensorLean's PTX verification stack to SPIR-V/Vulkan (branch
-<code>spirv-port-attempt</code>, base <code>d83b242</code>; nothing pushed upstream).
-It is refreshed by <a href="spirv/sync-from-tensorlean.sh">sync-from-tensorlean.sh</a>;
-the port plan, trust boundaries, and gap list (source of truth for "finished") are in
-<a href="spirv/SPIRV_PORT.md">SPIRV_PORT.md</a>; the exact diff of the two upstream
-files the port touches is <a href="spirv/upstream-changes.patch">upstream-changes.patch</a>
-(attribute-only <code>@[expose]</code> additions, no logic changes). New port modules
-(<code>Syntax</code>, <code>Semantics</code>, <code>Workgroup</code>, <code>Symbolic</code>,
-<code>Theory</code>, <code>Bridge</code>, <code>Vulkan</code>, <code>SymArray</code>) live
-under <code>spirv/lean/PtxSem/Spirv/</code> (browse on
-<a href="https://github.com/emchan/researchagent/tree/main/tensorverify/spirv/lean">GitHub</a>).</p>
-<div class="tablewrap scrollmax"><table><thead><tr><th>Artifact</th><th>What it is</th></tr></thead><tbody>
-<tr><td><a href="spirv/README.md">spirv/README.md</a></td><td>Mirror layout, sync procedure, verification standard</td></tr>
-<tr><td><a href="spirv/SPIRV_PORT.md">spirv/SPIRV_PORT.md</a></td><td>Port plan, trust boundaries, gap list</td></tr>
-<tr><td><a href="spirv/upstream-changes.patch">upstream-changes.patch</a></td><td>Exact diff vs branch point (attribute-only)</td></tr>
-<tr><td><a href="spirv/sync-from-tensorlean.sh">sync-from-tensorlean.sh</a></td><td>Refresh mirror from the TensorLean checkout</td></tr>
-</tbody></table></div>
+<p>The SPIR-V port — an in-progress port of TensorLean's PTX verification stack to
+SPIR-V/Vulkan (branch <code>spirv-port-attempt</code>, base <code>d83b242</code>;
+nothing pushed upstream) — now lives in its own repository,
+<code>tensorlean-spirv</code>, and is no longer part of this project. That repo
+holds the port plan and gap list (<code>SPIRV_PORT.md</code>), the port modules
+(<code>Syntax</code>, <code>Semantics</code>, <code>Workgroup</code>,
+<code>Symbolic</code>, <code>Theory</code>, <code>Bridge</code>,
+<code>Vulkan</code>, <code>SymArray</code>), the upstream diff, the producer
+toolchain, and the RADV/ACO validation runbooks.</p>
 
 <h2 id="summary">Summary</h2>
 <div class="tablewrap scrollmax freeze-first"><table style="min-width:1700px">

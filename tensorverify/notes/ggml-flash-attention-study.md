@@ -23,7 +23,7 @@ SPIR-V semantics — and if not, what exactly is missing?
   glslang `16.7.0` on ggml pin `9be313313c8ecb9488911bd64550190e3ed80f38`
   with ggml's own `string_to_spv` define sets, five variants (scalar fp32,
   scalar f16, dot2, MMQ int8, cooperative-matrix2), artifacts + walker in
-  `tensorverify/spirv/producer/` (commit `822eb48`).
+  `tensorlean-spirv/producer/` (commit `822eb48`).
 
 ## 3. What the kernel does (2026-12-17 pass, unchanged)
 
@@ -73,7 +73,7 @@ standing are all closed:
 ## 5. Producer question — answered
 
 **Producer: glslang** (recorded `SPIRV_PORT.md` open question 2; decision
-record `tensorverify/spirv/producer/README.md`, commit `822eb48`): it is
+record `tensorlean-spirv/producer/README.md`, commit `822eb48`): it is
 ggml-vulkan's own build-time producer, so the verified SPIR-V is byte-level
 what ggml ships; Triton's SPIR-V backend (experimental, fork-based) and
 the MLIR/LLVM backend (experimental) would verify a different program.
@@ -156,8 +156,8 @@ question.
 - Six path items + FASlice: `tensorverify/PROGRESS.md` (2026-12-18 entries).
 - Independent audit: same file (2026-12-18 audit entry).
 - Gap closures `26245f9` / `3dbbdff` / `45b540e`: same file (2026-12-19).
-- Producer decision + coverage: `tensorverify/spirv/producer/`
+- Producer decision + coverage: `tensorlean-spirv/producer/`
   (`README.md`, `fetch_and_build.sh`, `coverage.py`,
   `coverage-report.md`, five `.spv` artifacts), PROGRESS 2026-12-19.
 - Port document: `SPIRV_PORT.md` (TensorLean, synced to
-  `tensorverify/spirv/SPIRV_PORT.md`).
+  `tensorlean-spirv/SPIRV_PORT.md`).
