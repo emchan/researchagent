@@ -1,0 +1,57 @@
+<style id="ra-palette-align">html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}}@media (prefers-color-scheme: light){html[data-theme="auto"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}}</style><style id="ra-wrapfix">body,td,th{overflow-wrap:break-word;word-break:break-word}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style><p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
+<h3>What the KV cache holds, and why regulation cares</h3>
+<p>Prefix KV blocks are the fastest reuse mechanism in the agentic stack: a hit skips prefill for a shared prompt prefix. But a cache block is not neutral storage. It is prompt text — and depending on the workload, PII, PHI, or trade secrets — persisted outside the request path, replicated to whichever datacenters the cache pool spans, and evicted on a schedule the serving system chooses, not the data subject. Regulation treats that persistence as processing: cross-jurisdiction replication is a transfer, retention is storage limitation, and erasure rights reach cache blocks like any other copy. Data placement inherits the same logic one level down: where vectors, audit logs, and long-term stores live is a compliance decision first and a performance decision second; the KV cache obeys whichever placement rule its store obeys.</p>
+<h3>Placement rules that bind cache topology</h3>
+<span class="figure-label">Ch 7b / Regulation → cache &amp; placement consequences</span>
+<table>
+<caption>Binding rule, effect on multi-datacenter KV caching, effect on data placement, rack/infra consequence (accessed 2026-12-19)</caption>
+<tr><th>Binding rule</th><th>Effect on KV caching</th><th>Effect on data placement</th><th>Rack / infra consequence</th></tr>
+<tr><td>GDPR Ch. V transfer restrictions (SCCs / adequacy)</td><td>Cross-border prefix sharing is a transfer; in practice pools stay jurisdiction-scoped</td><td>Vectors and stores pinned per jurisdiction; border egress gated</td><td>Per-jurisdiction cache pools; hit-rate loss at borders; egress gate sized for compliance, not just cost</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>PIPL / DSL localization</td><td>Cache of defined-category prompts must not leave the jurisdiction</td><td>Domestic-only cache and store stacks</td><td>Duplicated pools and compute; sovereign-stack duplication multiplier</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>HIPAA / BAA duties</td><td>PHI-bearing blocks only in BAA-covered cache; keys and metadata in scope</td><td>BAA-covered DCs only; deletion propagation to every copy</td><td>BAA inventory includes the cache tier; eviction/deletion logs are audit artifacts</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>PCI-DSS segmentation</td><td>CHD never enters shared pools; scrub/tokenize before prefixing</td><td>Segmented environments for regulated prefixes</td><td>Exclusion lists; lower hit rate on regulated prefixes priced into TCO</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Sovereign cloud / air-gapped profiles</td><td>No cross-profile sharing at all; cold-start prefill cost</td><td>Fully isolated pools per profile</td><td>Duplicated capacity; no cross-border dedup; placement router becomes per-profile</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Erasure rights (e.g. GDPR Art. 17)</td><td>Eviction is not erasure; deletion must reach every cached copy</td><td>Crypto-erasure (per-block keys) or deletion certificates</td><td>Eviction logging doubles as deletion-certificate evidence</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Retention / TTL policy interaction</td><td>Cache TTL must not outlive the source copy</td><td>TTL alignment enforced across cache and store</td><td>Retention policy becomes a serving-system input, not a storage-only setting</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+</table>
+<h3>Design consequences that recur</h3>
+<ul>
+<li><strong>Jurisdiction-scoped cache pools.</strong> No cross-border prefix sharing; hit rate drops at borders and TTFT/cost premiums follow. The <a href="#tco-calc">TCO calculator (App E)</a> models ownership-vs-rental duplication but not cache hit-rate decay; treat the two multipliers together.</li>
+<li><strong>Placement-aware routing.</strong> Route to the jurisdiction that holds the data (and its cache), not to the nearest DC; the routing table becomes a compliance artifact reviewed like a DPIA.</li>
+<li><strong>Content-light cache keys.</strong> Salted content hashes or token-range identifiers limit PII at rest in the cache; cache keys and their timing become metadata needing their own retention policy.</li>
+<li><strong>Erasure propagation.</strong> "It will expire" is not erasure: crypto-erasure via per-block keys or deletion certificates per evicted block, with eviction logs as the evidence trail (the same evidence pipeline the <a href="../applications/index.html#compliance-regulation-design">applications compliance section</a> describes).</li>
+<li><strong>TTL alignment.</strong> A cache that outlives its source copy inverts the deletion guarantee; TTLs are enforced across cache and store together.</li>
+</ul>
+<span class="figure-label">Ch 7b / Jurisdiction-scoped cache pools (routing + erasure path)</span>
+<pre class="mermaid" aria-label="Jurisdiction-scoped cache pool flow">
+flowchart LR
+  U[Agent request] --> R{Placement-aware router}
+  R -->|in-jurisdiction hit| EU[(EU cache pool + store)]
+  R -->|in-jurisdiction hit| CN[(Domestic cache pool + store)]
+  EU --> EV{Eviction / erasure}
+  CN --> EV
+  EV -->|crypto-erasure certificate| AUD[(Audit store)]
+  R -->|miss: prefill cost| P[Prefill compute]
+</pre>
+<h3>Open questions</h3>
+<ul>
+<li>Whether regulators treat cross-border KV cache replication as a transfer requiring transfer mechanisms, or as incidental processing. <span class="tag tag-unverified">unverified</span></li>
+<li>Whether crypto-erasure of cache blocks will be accepted as erasure for data-subject-rights purposes. <span class="tag tag-unverified">unverified</span></li>
+<li>How jurisdiction-scoped hit-rate decay prices into agentic TCO at scale (the App E calculator does not model it yet). <span class="tag tag-unverified">unverified</span></li>
+</ul>
+<div class="takeaways"><strong>Takeaways — Ch 7b</strong>
+<ul>
+<li>A KV cache block is user data at rest: regulation treats it as processing, transfer, and storage, so cache topology is a compliance surface before it is a performance surface.</li>
+<li>Jurisdiction-scoped pools, placement-aware routing, content-light keys, erasure propagation, and TTL alignment are the recurring design responses.</li>
+<li>The compliance cost shows up as hit-rate decay and duplicated capacity; model it with the App E TCO calculator, which does not yet include cache hit-rate decay.</li>
+</ul></div>
+<p>The hardware and software deltas these placement rules force across the whole stack are collected in <a href="#ch7c">Ch 7c</a>.</p>
+<script id="ra-twrap">(function(){try{
+document.querySelectorAll('table,object').forEach(function(el){
+  var p=el.parentElement;
+  if(p && p.classList && p.classList.contains('ra-twrap'))return;
+  var d=document.createElement('div');d.className='tablewrap ra-twrap';
+  d.style.overflowX='auto';d.style.maxWidth='100%';
+  el.replaceWith(d);d.appendChild(el);
+});
+}catch(e){}})();</script><script>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})()</script>;

@@ -126,6 +126,7 @@ the linked primary sources.</p>
                      layout_css=rc.layout_sidebar_to_tabs(),
                      controls_anchor="<header")
     out = os.path.join(BASE, f"evolution-{MODELNAME}-{DATE}.html")
+    page = rc.linkify(page)  # bare URLs in text -> anchors (user report 2026-12-22)
     open(out, "w", encoding="utf-8").write(page)
     shutil.copyfile(out, os.path.join(BASE, "index.html"))
     print(f"wrote {out}: {len(page)//1024} KB, {len(chapters)} chapters, copied to index.html")

@@ -46,6 +46,10 @@ sibling-project hyperlinks. Shared report scaffolding is in [REPORTING.md](../RE
 - **[tensorverify](../tensorverify/README.md)** — formal tensor-kernel correctness, instruction
   semantics, GEMM, data movement, fusion, coherence, data exclusivity, verification limits;
   verified kernels remain only one input to agentic deployment.
+- **[agentomics](../agentomics/README.md)** — Agentomics: The Economics of the Agentic
+  Economy; canonical home for per-token prices, spot/preemptible economics, recompute-vs-cache
+  cost, cost-per-solved-task, and cost-lever sensitivity. agentic-ecosystem keeps fleet/rack
+  TCO and links to agentomics for unit prices (no duplicated price tables).
 
 Cross references should identify what the sibling project owns; source citations and evidence
 required for this report's claims cannot be replaced by a sibling link.
@@ -393,3 +397,10 @@ CUDA→HIP portability at scale: MOAT"). Logged in agentic-ecosystem/PROGRESS.md
 Produce the complete HTML in multiple passes using one subagent per chapter, running **at most 3 subagents at a time**. Follow the shared scaffolding in [REPORTING.md](../REPORTING.md); retain all project-specific requirements above.
 
 Research is performed by research subagents that write partial results to `analysis-{MODELNAME}.html`, keeping the main/orchestrator context free of raw research pollution. Ensure all anchors resolve, all interactive components work without external build steps (inline CSS/JS; CDN allowed only for Chart.js/Mermaid if needed), all artifacts have section-based labels, TTS resumes from last-read position and highlights the current line/block, and every major claim is tagged `reported`, `estimate`, or `unverified`.
+
+## Steering — user directives (append-only)
+
+- 2026-12-19 (user): **Agentomics subproject created** — token-level pricing, spot-instance
+  economics, and recompute cost get a single canonical home in `agentomics/` (see
+  `agentomics/DIRECTIVE.md`); overlapping content moves there, fleet/rack TCO (Ch 16/17,
+  Appendix E calculator) stays here and links out for unit prices.

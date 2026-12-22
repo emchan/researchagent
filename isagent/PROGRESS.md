@@ -160,3 +160,9 @@ Working model: Qwen4 35B A3B. Append-only log.
   href (17 tensorverify/intermediate fragments + 3 main index pages aihw/llm/tensorverify +
   hwaccel/docs/.infographic/panel_b.html — all by-design; see root PROGRESS.md).
 - Status: COMPLETE
+- 2026-12-22 (host): removed 9 empty glance rows (S-int/S-fp/Vec/Mat/Move/Mem/Sync/Ctrl/
+  State labels with blank cells) from the executive-summary glance table — generator
+  make_isa_html.py now drops glance rows whose headline cell is empty; regenerated
+  index.html + dated copy (0 empty label rows, 36 populated).
+- 2026-12-22 (host): executive-summary glance table caption renumbered Table 1.1.1.1 ->
+  Table 1 (user directive) in make_isa_html.py; regenerated index.html + dated copy.

@@ -147,3 +147,24 @@ accessed 2026-12-08 unless noted. Evidence tags: `reported` = vendor/press/leade
 - [ ] Terminal-Bench 4.1 task count 66 — confirm on tbench.ai / GitHub release.
 - [ ] JPMorgan use-case count discrepancy (400+ vs 450+).
 - [ ] Which support benchmark numbers are independently reproduced vs vendor-reported.
+
+## 2026-12-19 — Added "Compliance & regulation as design constraints" section (user request)
+
+New `<section id="compliance-regulation-design">` added to both `applications/index.html` and
+the research twin `applications-research-qwen4-35b-a3b-2026-12-08.html` (bodies identical; the
+back-link line remains the only per-file difference). Content: regulatory-map table (GDPR/CCPA,
+EU AI Act, HIPAA/HITECH, PCI-DSS, FCRA/GLBA/SEC 17a-4, FedRAMP/HITRUST/ISO 42001, PIPL/DSL →
+binding obligation → application-design consequence → infrastructure consequence, evidence-chipped);
+recurring design consequences (minimization as retrieval property, explainability as product
+surface, model change management, retention as architectural guarantee, oversight workflow);
+infrastructure consequences (residency/sovereignty, tenancy isolation, audit infrastructure, key
+custody, egress segmentation); cost-reducing patterns (per-jurisdiction deployment profiles,
+policy-as-code gates, evidence pipeline built once, contract clauses as architecture requirements,
+abstraction seams); open questions; takeaways box. Cross-links to the safety section and to the
+agentic-ecosystem TCO calculator (`../agentic-ecosystem/index.html#tco-calc`). README Scope gains a
+third track describing the section. Outline nav is client-generated from `main section`, so the new
+section appears automatically (verified in-browser: 21 outline entries, permalink, table + chips
+render, 0 console errors). Both copies well-formed: 0 unclosed/mismatched tags.
+Cross-link added to the ecosystem-side discussion: the residency bullet now links to
+`agentic-ecosystem/index.html#ch7b` (Ch 7b — multi-datacenter KV caching and data placement
+under regulation), added the same day.

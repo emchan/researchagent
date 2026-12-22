@@ -34,7 +34,7 @@ mapping itself lives in the Cross-project map below.
 
 | Project | Focus | Boundaries and cross-references |
 | :--- | :--- | :--- |
-| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track; the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isagent](isagent/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
+| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track and the Ch 9/10 hood-open appendices (pipeline stage contracts + circuits, Vortex functional units/dispatch/memory/host path, dual/multi-sourcing); the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isagent](isagent/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
 | **[applications](https://emchan.github.io/researchagent/applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[disruptive](https://emchan.github.io/researchagent/disruptive/)** | Horizon scanning for upcoming trends across frontier-lab GitHub, research papers, Hot Chips, company news, and repo-mentioned vendors; groups findings by timeframe; scores likely impact + industry disruption + confidence; interactive impact-vs-timeframe + disruption chart. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [applications](applications/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[evolution](https://emchan.github.io/researchagent/evolution/)** | The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur. | [disruptive](disruptive/README.md) · [academy](academy/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
@@ -44,6 +44,29 @@ mapping itself lives in the Cross-project map below.
 | **[tensorverify](https://emchan.github.io/researchagent/tensorverify/)** | Formal verification of tensor kernels (PTX/SASS and other ISAs): instruction semantics, data movement, fusion, GEMM, coherence, data exclusivity, and cross-hardware applicability. | [hwaccel](hwaccel/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [isagent](isagent/README.md) |
 | **[isagent](https://emchan.github.io/researchagent/isagent/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) |
 | **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
+| **[agentomics](https://emchan.github.io/researchagent/agentomics/)** | **Agentomics — The Economics of the Agentic Economy:** the amalgamation of "the economics of intelligence" — tokenomics (per-token price by provider and use case: RAG, coding, long/short input/output), Agentomics (per-agent, per-sandbox, spot-fleet cost), and the cost of solving problems (per-solved-task cost on SWE-bench, τ-bench, Terminal-Bench; recompute vs cache); plus TCO levers (accelerator memory, CPU density, batching, quantization) that move the price; interactive infographics: accelerator speed-vs-capacity and CPU density-vs-speed. | [agentic-ecosystem](agentic-ecosystem/README.md) · [llm](llm/README.md) · [aihw](aihw/README.md) · [applications](applications/README.md) |
+
+## Standing research backlog (requested tasks)
+
+User-requested research tasks are recorded append-only in each subproject's
+`README.md` under `## Steering — user directives`. Future updater iterations must
+read that section for their subproject and keep every standing item covered;
+completed items stay listed with their completion date so coverage is never
+silently dropped. Still-open items are tracked in [BACKLOG.md](BACKLOG.md).
+Canonical homes:
+
+| Requested task | Canonical home (Steering record) | Status |
+| :--- | :--- | :--- |
+| Textbook CPU chapter: MIPS + RISC-V encodings, pipeline, extensions | [academy/README.md](academy/README.md) Ch 9 (`sources/09`) | covered, standing |
+| Textbook open-source GPU chapter: Vortex ISA + execution model | [academy/README.md](academy/README.md) Ch 10 (`sources/10`) | covered, standing |
+| Agentomics: cross-provider token cost by use case (RAG, coding, long/short I/O), spot-instance cost for agents, recompute cost, cost levers (accelerator memory, CPU density) | [agentomics/README.md](agentomics/README.md) | research started 2026-12-19 |
+| Cross-ISA comparison: master component table + equivalents matrix | [isagent/README.md](isagent/README.md) (`sources/02`, `sources/12`) | covered, standing |
+| Worked collectives examples (MoE all-to-all, TP, reduce-scatter) | [academy/README.md](academy/README.md) (`sources/08`) | done 2026-12-16 |
+| `[not-checked]` cell audit against primary vendor docs | [isagent/README.md](isagent/README.md) | OPEN — re-census each regenerate |
+| Disruptive deep-dive wave (18 topics: quantization, RL, kernel gen, world models, interp, safety, security, formal verification, co-evolution, heterogeneity, OEMs, CPU design space, architects, analysts, NPUs) | [disruptive/README.md](disruptive/README.md) | done 2026-12-18 |
+| Sovereign-infrastructure chapter (Ch 7c) + regulation cluster links | [agentic-ecosystem/README.md](agentic-ecosystem/README.md) | done 2026-12-19, standing |
+| Inbound link to `SPIR-V-port-summary.html` from tensorverify | [tensorverify/README.md](tensorverify/README.md) | done 2026-12-19 |
+| Table cells must not wrap more than 2 lines (checker WARN class) | repo-wide; doubleagent pass in [REPORTING.md](REPORTING.md) | OPEN |
 
 ## Tracked follows
 
@@ -52,6 +75,11 @@ mapping itself lives in the Cross-project map below.
   [follows/nidhi-chappell.md](follows/nidhi-chappell.md), rescanned monthly by
   an automation job; her cluster-scale/interconnect posts are primary-source
   material for `hwaccel`, `academy` Ch.8, `disruptive`, `isagent`.
+- **Artificial Analysis** (independent AI benchmarking org; Intelligence Index,
+  Coding Agent Index, Search/Speech arenas; X @ArtificialAnlys; Google profile
+  /g/11z_xmm35n): feed log [follows/artificial-analysis.md](follows/artificial-analysis.md),
+  rescanned monthly by the same automation job; their indices are the primary
+  cross-model benchmark source for `llm`, `hwaccel`, `isagent`, `disruptive`.
 
 ## Cross-project map
 

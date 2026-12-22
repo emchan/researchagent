@@ -34,8 +34,8 @@ instead of being dumped on the reader at first contact.
 | 6 | Kernels and systems | `sources/06-kernels-and-systems.md` | compute- vs memory-bound, tiling/fusion/precision, data/tensor/pipeline parallelism |
 | 7 | Quantum computing | `sources/07-quantum-computing.md` | qubits/superposition/entanglement/interference, error correction, relations to AI and crypto (PQC migration), simulation applications, big players by modality |
 | 8 | Networking and collectives | `sources/08-networking-and-collectives.md` | all-reduce/all-gather/reduce-scatter/all-to-all, ring vs tree collectives, NVLink/InfiniBand/Ethernet fabrics, MoE dispatch/combine |
-| 9 | Textbook CPUs: MIPS and RISC-V | `sources/09-textbook-cpus-mips-riscv.md` | the five-stage pipeline, instruction encodings (MIPS R/I/J vs RISC-V R/I/S/B/U/J), x0=zero, RISC-V modular extensions (M/A/F/D/C/V), hazards and forwarding |
-| 10 | A textbook open-source GPU: Vortex | `sources/10-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDOM), GPU terminology across vendors, Vortex vs commercial memory hierarchy |
+| 9 | Textbook CPUs: MIPS and RISC-V | `sources/09-textbook-cpus-mips-riscv.md` | the five-stage pipeline, instruction encodings (MIPS R/I/J vs RISC-V R/I/S/B/U/J), x0=zero, RISC-V modular extensions (M/A/F/D/C/V), hazards and forwarding, per-stage contracts and the circuits under them (6T SRAM, carry-lookahead adders, forwarding muxes), dual/multi-sourcing of ISA/core/foundry/toolchain |
+| 10 | A textbook open-source GPU: Vortex | `sources/10-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDOM), GPU terminology across vendors, Vortex vs commercial memory hierarchy, functional-unit inventory, workgroup/wavefront dispatch and scheduling, memory access and the host path, dual/multi-sourcing |
 | 98 | Kernel Academy track | `sources/98-kernel-academy.md` (generated) | 24 kernel families from first principles: concept diagram, plain Python reference code, why it matters, substitutes, compute/memory-bound character |
 
 Chapters 1–5 are the linear spine (each assumes the previous ones; Chapter 3's matmul is
@@ -89,3 +89,10 @@ python3 academy/helpers/make_academy_html.py      # rebuild index.html + dated m
    verified. See `../REPORTING.md`.
 4. **No duplication:** if a sibling subproject already explains something at depth, the
    Academy teaches the *prerequisite* and links onward instead of copying the depth.
+
+## Steering — user directives (append-only)
+
+- 2026-12-19 (user): expand Ch 9 with per-stage pipeline contracts (IF/ID/EX/MEM/WB) and the
+  circuits under them (§9.9–9.10) plus dual/multi-sourcing (§9.11); expand Ch 10 with the
+  functional-unit inventory (§10.9), dispatch and scheduling (§10.10), memory access and host
+  interaction (§10.11), dual/multi-sourcing (§10.12). Regenerate academy HTML.

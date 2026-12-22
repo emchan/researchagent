@@ -856,3 +856,7 @@ Generator now auto-appends these shortfall notes to each venue's criterion strin
   ai-capex.com, kad8.com, genalphai.com, siliconreport.com, qscompute.com, sourcebyspec.com,
   edgesiliconlab.com, tfsfventures.com, aiagentsquare.com.
 - README.md Steering section updated with the directive record.
+- 2026-12-22 (host): bare URLs in text nodes (table reference cells etc.) now auto-linked
+  by make_disruptive_html.py linkify() (anchor-depth aware, skips script/style and
+  existing anchors); regenerated index.html + dated copy; probe: 485 http hrefs, 0 nested,
+  0 console errors.

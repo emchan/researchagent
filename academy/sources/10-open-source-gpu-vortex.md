@@ -159,6 +159,82 @@ difference between "using a GPU" and "owning one."
 5. Chapter 9 said RISC-V stays small by adding only a few instructions. Chapter 10 shows
    the same discipline for a GPU. What is the shared design principle?
 
+## 10.9 Inside a Vortex core: functional units and the pipeline
+
+Each Vortex "GPU core" is the Chapter 9 five-stage RISC-V pipeline (IF/ID/EX/MEM/WB) plus a
+SIMT block that turns it into a throughput processor. The functional-unit inventory, with the
+vendor analogue for each:
+
+| Unit | What it does | Vendor analogue |
+|---|---|---|
+| 5-stage in-order RISC-V pipeline | scalar control path: fetch/decode/execute/memory/writeback per wavefront | the CPU core pipeline of Ch 9; SM/CU scalar front-end |
+| Wavefront scheduler + IPDOM stack | per-wavefront PC and active mask; pushes/pops divergence paths on `split`/`join` | warp scheduler + reconvergence stack |
+| `tmc` thread-mask register | selects which lanes of a wavefront are active per instruction | vote/ballot masks, `__ballot` |
+| `bar` barrier unit | local or global wavefront barrier | `__syncthreads()`, grid barrier |
+| `tex` unit | texture sample/filter | texture unit, `tex()` |
+| RV F/D FPU + V vector unit | float math and wide SIMT math; newer releases add tensor-style matrix units (WGMMA, 2:4 sparsity) | CUDA cores / Tensor Cores / Matrix Cores / XMX |
+| LSU + coalescer | merges lane addresses into memory transactions; load/store queues | memory coalescer, LD/ST units |
+| Per-core L1 I/D + optional scratchpad | private cache and managed shared memory | per-SM L1 + shared memory / LDS / SLM |
+| Cluster L2/L3 + global DDR/HBM | shared hierarchy to off-chip memory | cluster-shared L2 + GDDR/HBM |
+
+Execution model: a **wavefront** is a group of threads in locked step; the core issues one
+instruction per cycle per wavefront (in-order within a wavefront), and hides latency by
+interleaving *multiple resident wavefronts* — the same thread-level parallelism trick every
+vendor GPU uses, now visible as six instructions instead of a vendor mystery.
+
+## 10.10 Dispatch and scheduling
+
+1. **Host enqueue** — the runtime (OpenCL 1.2 via POCL, Vulkan, or HIP) writes commands into a
+   device command ring; on FPGA/PCIe platforms a doorbell MMIO write rings the command processor
+   (AFU) on the device (§10.5).
+2. **Workgroup scheduler** — maps workgroups / compute units onto core clusters and cores
+   (static round-robin or dynamic, build-time configurable); a `bar` with local scope syncs
+   inside one core, global scope syncs across cores through the coherent fabric.
+3. **Per-core wavefront scheduler** — each cycle picks among resident wavefronts using
+   ready/valid interlocks: operand-ready scoreboard checks, `bar` wait states, and IPDOM stack
+   state. In-order per wavefront, interleaved across wavefronts — throughput-optimized, not
+   latency-optimized, exactly like a vendor warp scheduler.
+4. **Divergence** — `split` pushes the divergent path (mask + PC) onto the IPDOM stack, `join`
+   pops it; masked-off lanes (`tmc`) idle but do not stall the wavefront, they simply are not
+   executing. Divergent branches serialize the paths — the same rule as §10.2.
+
+The mapping to vendor schedulers is one line: Vortex wavefront scheduler ≈ NVIDIA warp
+scheduler ≈ AMD wavefront front-end ≈ Intel EU scheduler (see the terminology table, §10.3).
+
+## 10.11 Memory access and host interaction
+
+- **Coalescing** — the LSU coalescer merges lane addresses into as few memory transactions as
+  the pattern allows: contiguous lane addresses collapse to one transaction; strided or
+  random patterns cost more transactions per wavefront. This is the single biggest software-
+  controlled cost in the hierarchy (§10.4).
+- **Hierarchy** — registers (per thread) → per-core L1 I/D + optional scratchpad → cluster
+  L2/L3 → global DDR/HBM. Atomics (RV A extension) provide global-scope synchronization;
+  `bar` provides local scope.
+- **Host path** — commands cross PCIe as MMIO writes to a command ring (doorbell); bulk data
+  moves by DMA; completion returns as an interrupt/queue event; on coherent platforms host
+  pointers are usable by the device (unified addressing). The simx simulator and RTL sim run
+  the identical bitstream model, so the memory path you study in simulation is the path on the
+  Alveo board.
+- **Path table** — doorbell MMIO ≈ `cuLaunchKernel` enqueue; command ring ≈ BAR0 queue;
+  DMA ≈ `cudaMemcpy`; interrupt ≈ completion event; coherent mapping ≈ unified virtual memory.
+
+## 10.12 Dual- and multi-sourcing
+
+- **GPU stack multi-sourcing** — CUDA is single-source by design; ROCm/HIP and oneAPI/SYCL are
+  portable layers over it; Vortex is Apache-2.0 open RTL + toolchain, the only fully
+  multi-sourceable option in the table (§10.3). HIP doubles as a translation layer: the MOAT
+  agent-ported CUDA→HIP example (agentic-ecosystem, hwaccel "MOAT") is multi-sourcing in
+  practice — an agent does the porting, the vendor layer does the rest.
+- **FPGA → ASIC** — Vortex's one-source-many-targets property (simx, RTL sim, Arria 10 /
+  Stratix 10 / Alveo) is a design-space multi-sourcing lever: prototype and teach on FPGA,
+  tape out the same RTL to TSMC/Samsung/Intel/GF when the design settles. Open RTL is what
+  makes foundry multi-sourcing realistic (Ch 9 §9.11).
+- **Build-time configuration** — core count, wavefront size, threads per core and ALU count are
+  build parameters: the same source multi-sources across performance points, which vendor
+  SKUs fix in silicon.
+- **Risk framing** — vendor lock-in (price, EOL, export control) versus open-RTL multi-source
+  cost (verification burden, ecosystem fragmentation). The CPU-side trade is Ch 9 §9.11.
+
 ## Takeaways — Ch 10
 
 - Vortex is a **full-stack open RISC-V GPU** (Apache-2.0, Georgia Tech): RISC-V cores +

@@ -83,7 +83,7 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
 <script>
 (function(){
   var DEFAULTS = {"tco-capex":2000,"tco-power":132,"tco-util":60,"tco-price":0.08,"tco-pue":1.25,"tco-rental":25000,"tco-tokens":12000000,"tco-years":4};
-  var LS = "agenticRack.tcoCalc.v1";
+  var LS = "agenticRack.tcoCalc.v2";
   var ids = Object.keys(DEFAULTS);
   function $(id){return document.getElementById(id);}
   function fmt(x,d){ if(!isFinite(x)) return "—"; return x.toLocaleString(undefined,{maximumFractionDigits:d===undefined?2:d,minimumFractionDigits:0}); }
@@ -142,8 +142,13 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
     }
     try{ localStorage.setItem(LS,JSON.stringify(v)); $("tco-saved").textContent="inputs saved locally"; }catch(e){ $("tco-saved").textContent=""; }
   }
+  /* Per-field sane ranges: a stale or garbage localStorage entry (old units, zeros,
+     non-numbers) falls back to the default for that field instead of poisoning
+     every result cell. The v1->v2 key bump orphans entries written by older
+     calculator iterations that stored different units/semantics. */
+  var BOUNDS = {"tco-capex":[0,1e7],"tco-power":[0,1e6],"tco-util":[0,100],"tco-price":[0,1e4],"tco-pue":[1,10],"tco-rental":[0,1e7],"tco-tokens":[0,1e12],"tco-years":[0.25,100]};
   function restore(){
-    try{ var s=JSON.parse(localStorage.getItem(LS)||"null"); if(s){ ids.forEach(function(id){ if(typeof s[id]==="number"&&isFinite(s[id])) $(id).value=s[id]; }); } }catch(e){}
+    try{ var s=JSON.parse(localStorage.getItem(LS)||"null"); if(s){ ids.forEach(function(id){ var x=s[id], b=BOUNDS[id]||[0,Infinity]; if(typeof x==="number"&&isFinite(x)&&x>=b[0]&&x<=b[1]) $(id).value=x; else $(id).value=DEFAULTS[id]; }); } }catch(e){}
   }
   function reset(){ ids.forEach(function(id){ $(id).value=DEFAULTS[id]; }); try{localStorage.removeItem(LS);}catch(e){} render(); }
   restore();
@@ -152,7 +157,7 @@ price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag 
   render();
 })();
 </script>
-<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})();
+<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style><script>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})();</script>
 <script>
 (function(){
   document.querySelectorAll('table').forEach(function(t){

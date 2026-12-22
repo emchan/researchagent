@@ -93,4 +93,32 @@ document.querySelectorAll('table,object').forEach(function(el){
   d.style.overflowX='auto';d.style.maxWidth='100%';
   el.replaceWith(d);d.appendChild(el);
 });
-}catch(e){}})();</script><script>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})()</script>;
+}catch(e){}})();</script>
+<h3 id="who-rents-spacex">Who rents from SpaceX (Starlink capacity, Starshield, launch)</h3>
+<p>SpaceX's 2026 customer base splits into three rental markets: <b>connectivity</b> (Starlink
+consumer/enterprise/mobility subscriptions and Starshield government contracts), <b>launch</b>
+(dedicated missions and rideshare slots), and <b>spectrum</b> (the FCC-approved EchoStar 65 MHz
+transfer adds capacity SpaceX leases out as service). For the agentic ecosystem the relevance is
+twofold: Starlink is the default backhaul for remote/off-grid edge racks (Ch 11, Ch 14), and
+space-based compute is becoming an agentic frontier (Planet Labs + Google <i>Project Suncatcher</i>
+flies Google TPUs in orbit, launched on SpaceX Transporter-18).</p>
+<div class="tablewrap scrollmax freeze-first"><table>
+<thead><tr><th>Rental market</th><th>Named renters / customers</th><th>What is rented</th><th>Source (2026)</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>Aviation connectivity</td><td>American Airlines (&gt;500 narrowbodies from Q1 2027); Lufthansa Group (850 aircraft by 2029); Vietjet (120 aircraft); Southwest, Virgin Atlantic, Iberia, Aer Lingus</td><td>In-flight Starlink Wi-Fi (enterprise fleet agreements)</td><td><a href="http://news.aa.com/news/news-details/2026/American-to-install-Starlink-the-fastest-Wi-Fi-in-the-sky-MKG-OB-05/default.aspx">aa.com</a>, <a href="https://newsroom.lufthansagroup.com/en/lufthansa-group-launches-free-high-speed-internet-from-starlink">Lufthansa newsroom</a>, <a href="https://www.vietjetair.com/en/news/news-1697697232035/vietjet-signs-agreement-with-starlink-to-bring-high-speed-internet-to-flights-across-its-global-network-1790214783295">Vietjet</a></td><td>high</td></tr>
+<tr><td>Maritime connectivity</td><td>Angelicoussis Group (140+ vessels); Maersk; Carnival; cruise &amp; fishing fleets</td><td>Starlink maritime / high-performance service packages</td><td><a href="https://starlink.com/gb/business/case-studies/angelicoussis">Starlink case study</a>, SpaceX S-1</td><td>high</td></tr>
+<tr><td>Government / defense</td><td>U.S. Space Force (Starshield, &gt;$6B multi-year LEO comms + sensing); U.S. Navy COMSUBLANT (Global Priority 10TB packages); NRO (NROL-95, NROL-136 launches)</td><td>Starshield secure network; Starlink service packages; dedicated national-security launches</td><td>SpaceX Q2/Q3 2026 results; <a href="https://govtribe.com/file/government-file/n0018927starfi-starlink-sow-for-ssn-dot-pdf">GovTribe SOW</a>; <a href="https://www.nro.gov/Portals/135/Documents/news/press/2026/NROL-95%20Press_Release_Final.pdf?ver=Hdi84nOxHC7qlt7Qf8cqBA%3D%3D">NRO press</a></td><td>high</td></tr>
+<tr><td>Mobile network partners</td><td>SoftBank, NTT Docomo, Spark NZ (Starlink Mobile / direct-to-device)</td><td>Carrier partnerships for satellite-to-cell service</td><td>SpaceX Q2 2026 results</td><td>medium</td></tr>
+<tr><td>Launch — dedicated</td><td>NASA (CCtCap Crew-15/16/17 mod, $946M; total $5.92B; Roman Space Telescope); NRO; USSF</td><td>Falcon 9 / Crew Dragon missions</td><td><a href="https://www.nasa.gov/missions/station/commercial-crew/nasa-awards-spacex-three-crew-flights-to-space-station">NASA</a></td><td>high</td></tr>
+<tr><td>Launch — rideshare</td><td>391 operators / 63 countries / 1,736 spacecraft across 24 rideshare missions; named: Planet Labs + Google (Suncatcher), Iceye, Satellogic, Tomorrow.io, Spire, Unseenlabs, Kepler, Loft Orbital; aggregators Exolaunch, SEOPS, D-Orbit, Maverick</td><td>Transporter / Bandwagon rideshare slots</td><td><a href="https://www.polarisintelligence.co/research/spacex-rideshare-missions">Polaris Intelligence</a>, <a href="https://exolaunch.com/mission_50">Exolaunch</a>, <a href="https://www.satellitetoday.com/launch/2026-10-01/the-first-mission-milestones-onboard-spacexs-transporter-18-rideshare-launch">Via Satellite</a></td><td>high</td></tr>
+<tr><td>Consumer connectivity</td><td>13.6M subscribers (Q3 2026), ARPU $69/mo</td><td>Residential / roaming Starlink service</td><td>SpaceX Q3 2026 results</td><td>high</td></tr>
+</tbody>
+</table></div>
+<p class="takeaways"><strong>Takeaways — who rents from SpaceX</strong></p>
+<ul>
+<li>Connectivity is now the largest revenue line (Q3 2026: $5.2B connectivity vs $1.1B launch), and its renters are fleets (aviation/maritime) and governments, not just consumers.</li>
+<li>Rideshare has become the on-ramp for agent-adjacent space assets: 78% of rideshare spacecraft are commercial and EO/sensing constellations (Iceye, Satellogic, Spire) ride Falcon 9 roughly every 4 months.</li>
+<li>Starshield (&gt;$6B, U.S. government) makes SpaceX a sovereign-grade connectivity vendor — relevant to Ch 7 compliance analysis for agentic deployments in regulated domains.</li>
+</ul>
+
+<script>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})()</script>;

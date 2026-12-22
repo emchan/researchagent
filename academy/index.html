@@ -668,6 +668,40 @@ print(y)                  # 30  (= 1 + 4 + 9 + 16, the unsplit result)</code></p
 <p>in MIPS, and what does RISC-V do instead to keep the pipeline full?</p>
 <ol><li>Both architectures hardwire register 0 to zero. Give two uses of a &quot;free zero.&quot;</li><li>Why is &quot;no condition codes&quot; (RISC-V) a simplification compared with x86/ARM flags?</li><li>Name the RISC-V extension letters for multiply, atomics, single/double float, and</li></ol>
 <p>compression, and decode <strong>RV64GC</strong>.</p>
+<h3 id="99-the-five-stages-one-at-a-time">9.9 The five stages, one at a time <a class="perma" href="#99-the-five-stages-one-at-a-time">#</a></h3>
+<p>Every five-stage CPU in this chapter — MIPS or RISC-V — moves the same five objects through the same five pipeline registers. Per stage: what enters, what leaves, what can stall it, and the circuits that implement it.</p>
+<div class="figcap-top"><b>Table 10.4: 9.9 The five stages, one at a time</b></div><div class="tablewrap"><table><colgroup><col style="min-width:135px"><col style="min-width:198px"><col style="min-width:261px"><col style="min-width:216px"><col style="min-width:297px"></colgroup><thead><tr><th>Stage</th><th>What happens</th><th>Key control signals</th><th>Hazard it owns</th><th>Characteristic circuits</th></tr></thead><tbody><tr><td><strong>IF</strong></td><td>Take PC, fetch instruction, compute PC+4; branch-target adder resolves taken branches</td><td><code>pc_en</code>, <code>fetch_stall</code>, <code>branch_flush</code></td><td>taken-branch flush (bubble in IF/ID)</td><td>PC register bank, PC+4 adder, I-cache SRAM, instruction-align mux</td></tr><tr><td><strong>ID</strong></td><td>Read two source registers; decode opcode→control; compare rs1/rs2/rd against in-flight loads</td><td><code>reg_read_en</code>, <code>id_stall</code>, <code>flush</code></td><td>load-use stall; same-cycle write vs read</td><td>multi-ported register file, decode PLA/ROM, comparator bank</td></tr><tr><td><strong>EX</strong></td><td>ALU op, immediate generation, branch compare + target, forwarding mux picks operand sources</td><td><code>alu_op</code>, <code>fwd_sel_a/b</code>, <code>branch_taken</code></td><td>data hazards (forwarding network)</td><td>ALU slice (carry-lookahead / carry-select), barrel shifter, forwarding mux</td></tr><tr><td><strong>MEM</strong></td><td>Data-cache address = base+offset; load/store; miss buffer; write-back</td><td><code>mem_read/write</code>, <code>miss_pending</code>, <code>stall</code></td><td>cache-miss stall; store→load ordering</td><td>D-cache SRAM, tag comparators, store buffer, miss queue</td></tr><tr><td><strong>WB</strong></td><td>Mux selects write source (ALU, memory, PC+4, immediate); clocked write to register file</td><td><code>wb_sel</code>, <code>reg_write_en</code></td><td>write vs read same cycle (write-first forwarding)</td><td>3:1 write mux, clocked register write port</td></tr></tbody></table></div>
+<p>Stage-by-stage, the contracts are: <strong>IF</strong> promises ID an instruction every cycle unless a taken branch or fetch stall inserts a bubble; <strong>ID</strong> promises EX two operands or a stall, and owns the only stall forwarding cannot remove (load-use: the load&#x27;s data does not exist until MEM); <strong>EX</strong> promises MEM a result or a branch decision; <strong>MEM</strong> promises WB data or a miss stall; <strong>WB</strong> promises the register file a written value or a no-op. The pipeline registers between stages (<code>IF/ID</code>, <code>ID/EX</code>, <code>EX/MEM</code>, <code>MEM/WB</code>) are just banks of edge-triggered flip-flops (or latches in two-phase designs) that make those promises contractual.</p>
+<h3 id="910-the-circuits-under-the-stages">9.10 The circuits under the stages <a class="perma" href="#910-the-circuits-under-the-stages">#</a></h3>
+<ul><li><strong>6T SRAM cell</strong> — two cross-coupled inverters plus two access transistors on word/bit</li></ul>
+<p>lines. Why SRAM (not 1T1C DRAM) for register files and caches: no refresh, same-process as logic, random access; the 6T cell is the area unit every cache and register file is budgeted against.</p>
+<ul><li><strong>Register file</strong> — read-port count dominates area (two reads + one write per cycle per</li></ul>
+<p>stage); this is why <code>x0</code>/<code>$zero</code> is free (the write port is ignored) and why write-first vs read-first forwarding changes when a same-cycle write is visible to a read.</p>
+<ul><li><strong>Adders</strong> — ripple-carry (cheap, carry chain delay grows linearly), carry-lookahead</li></ul>
+<p>(generate/propagate tree, logarithmic depth), carry-select (duplicate ripple banks + mux). A one-cycle ALU add needs CLA or carry-select (or a Manchester-chain carry) at any sane clock.</p>
+<ul><li><strong>ALU slice</strong> — the one-bit slice (sum, carry-out, overflow, zero) rippled into an N-bit ALU;</li></ul>
+<p>the barrel shifter is log2(N) stages of muxes, which is why shifts are as cheap as adds.</p>
+<ul><li><strong>Muxes and pass transistors</strong> — transmission gate vs bare pass transistor: the transmission</li></ul>
+<p>gate restores full swing (no threshold drop), which is why pipeline registers and clock gating use them.</p>
+<ul><li><strong>Clocking</strong> — single-phase edge-triggered vs two-phase latch designs; clock gating for</li></ul>
+<p>power; the clock tree is the reason in-order pipelines still need careful physical design.</p>
+<ul><li><strong>Hazard hardware</strong> — an interlock FSM (stall/flush signals) or a scoreboard; the forwarding</li></ul>
+<p>mux network compares EX/MEM and MEM/WB destination tags against ID/EX source tags and selects bypass paths. Forwarding removes most data hazards but never the load-use one.</p>
+<ul><li><strong>Branch prediction</strong> — a branch history table + branch target buffer replace the compiler-</li></ul>
+<p>filled MIPS delay slot; this is why RISC-V could drop delay slots and MIPS could not.</p>
+<ul><li><strong>Caches</strong> — tag SRAM plus comparators; write-through vs write-back; store buffer and load</li></ul>
+<p>queue keep store→load ordering; coherence across cores is previewed here and paid for in Chapter 10.</p>
+<h3 id="911-dual--and-multi-sourcing">9.11 Dual- and multi-sourcing <a class="perma" href="#911-dual--and-multi-sourcing">#</a></h3>
+<ul><li><strong>ISA licensing</strong> — MIPS Technologies sold per-core licenses with royalties (a single-source</li></ul>
+<p>commercial model); RISC-V is an open specification with no license fee, which is exactly what makes the ISA multi-sourceable: SiFive, Andes, BOOM, XiangShan and Ibex cores all implement the same RV64GC baseline. The MIPS→ARM→RISC-V migration is the worked example of an ISA multi-sourcing event.</p>
+<ul><li><strong>Core IP multi-sourcing</strong> — with an open ISA, a buyer can dual-source a core from two vendors;</li></ul>
+<p>the risk moves from &quot;can we get a license&quot; to integration verification and toolchain divergence.</p>
+<ul><li><strong>Foundry multi-sourcing</strong> — the same RTL can target TSMC, Samsung, Intel Foundry or Global-</li></ul>
+<p>Foundries; open RTL (Chapter 10&#x27;s Vortex is the proof) makes foundry multi-sourcing realistic, proprietary RTL rarely does.</p>
+<ul><li><strong>Toolchain multi-sourcing</strong> — GCC and LLVM both target RISC-V; the RV64GC baseline keeps</li></ul>
+<p>binaries portable across vendors.</p>
+<ul><li><strong>Risk framing</strong> — single-source lock-in (price, EOL, export control) versus multi-source cost</li></ul>
+<p>(verification burden, divergence, support). The GPU side of the same trade is §10.12.</p>
 <h3 id="takeaways--ch-9">Takeaways — Ch 9 <a class="perma" href="#takeaways--ch-9">#</a></h3>
 <ul><li>RISC = simple fixed-length instructions, ~32 registers, load/store, pipelining; Hennessy</li></ul>
 <p>and Patterson won the 2017 Turing Award for it.</p>
@@ -755,6 +789,38 @@ print(y)                  # 30  (= 1 + 4 + 9 + 16, the unsplit result)</code></p
 <p>property valuable for teaching and research that vendor GPUs do not offer?</p>
 <ol><li>Chapter 9 said RISC-V stays small by adding only a few instructions. Chapter 10 shows</li></ol>
 <p>the same discipline for a GPU. What is the shared design principle?</p>
+<h3 id="109-inside-a-vortex-core-functional-units-and-the-pipeline">10.9 Inside a Vortex core: functional units and the pipeline <a class="perma" href="#109-inside-a-vortex-core-functional-units-and-the-pipeline">#</a></h3>
+<p>Each Vortex &quot;GPU core&quot; is the Chapter 9 five-stage RISC-V pipeline (IF/ID/EX/MEM/WB) plus a SIMT block that turns it into a throughput processor. The functional-unit inventory, with the vendor analogue for each:</p>
+<div class="figcap-top"><b>Table 11.3: 10.9 Inside a Vortex core: functional units and the pipeline</b></div><div class="tablewrap"><table><colgroup><col style="min-width:126px"><col style="min-width:198px"><col style="min-width:225px"></colgroup><thead><tr><th>Unit</th><th>What it does</th><th>Vendor analogue</th></tr></thead><tbody><tr><td>5-stage in-order RISC-V pipeline</td><td>scalar control path: fetch/decode/execute/memory/writeback per wavefront</td><td>the CPU core pipeline of Ch 9; SM/CU scalar front-end</td></tr><tr><td>Wavefront scheduler + IPDOM stack</td><td>per-wavefront PC and active mask; pushes/pops divergence paths on <code>split</code>/<code>join</code></td><td>warp scheduler + reconvergence stack</td></tr><tr><td><code>tmc</code> thread-mask register</td><td>selects which lanes of a wavefront are active per instruction</td><td>vote/ballot masks, <code>__ballot</code></td></tr><tr><td><code>bar</code> barrier unit</td><td>local or global wavefront barrier</td><td><code>__syncthreads()</code>, grid barrier</td></tr><tr><td><code>tex</code> unit</td><td>texture sample/filter</td><td>texture unit, <code>tex()</code></td></tr><tr><td>RV F/D FPU + V vector unit</td><td>float math and wide SIMT math; newer releases add tensor-style matrix units (WGMMA, 2:4 sparsity)</td><td>CUDA cores / Tensor Cores / Matrix Cores / XMX</td></tr><tr><td>LSU + coalescer</td><td>merges lane addresses into memory transactions; load/store queues</td><td>memory coalescer, LD/ST units</td></tr><tr><td>Per-core L1 I/D + optional scratchpad</td><td>private cache and managed shared memory</td><td>per-SM L1 + shared memory / LDS / SLM</td></tr><tr><td>Cluster L2/L3 + global DDR/HBM</td><td>shared hierarchy to off-chip memory</td><td>cluster-shared L2 + GDDR/HBM</td></tr></tbody></table></div>
+<p>Execution model: a <strong>wavefront</strong> is a group of threads in locked step; the core issues one instruction per cycle per wavefront (in-order within a wavefront), and hides latency by interleaving <em>multiple resident wavefronts</em> — the same thread-level parallelism trick every vendor GPU uses, now visible as six instructions instead of a vendor mystery.</p>
+<h3 id="1010-dispatch-and-scheduling">10.10 Dispatch and scheduling <a class="perma" href="#1010-dispatch-and-scheduling">#</a></h3>
+<ol><li><strong>Host enqueue</strong> — the runtime (OpenCL 1.2 via POCL, Vulkan, or HIP) writes commands into a</li></ol>
+<p>device command ring; on FPGA/PCIe platforms a doorbell MMIO write rings the command processor (AFU) on the device (§10.5).</p>
+<ol><li><strong>Workgroup scheduler</strong> — maps workgroups / compute units onto core clusters and cores</li></ol>
+<p>(static round-robin or dynamic, build-time configurable); a <code>bar</code> with local scope syncs inside one core, global scope syncs across cores through the coherent fabric.</p>
+<ol><li><strong>Per-core wavefront scheduler</strong> — each cycle picks among resident wavefronts using</li></ol>
+<p>ready/valid interlocks: operand-ready scoreboard checks, <code>bar</code> wait states, and IPDOM stack state. In-order per wavefront, interleaved across wavefronts — throughput-optimized, not latency-optimized, exactly like a vendor warp scheduler.</p>
+<ol><li><strong>Divergence</strong> — <code>split</code> pushes the divergent path (mask + PC) onto the IPDOM stack, <code>join</code></li></ol>
+<p>pops it; masked-off lanes (<code>tmc</code>) idle but do not stall the wavefront, they simply are not executing. Divergent branches serialize the paths — the same rule as §10.2.</p>
+<p>The mapping to vendor schedulers is one line: Vortex wavefront scheduler ≈ NVIDIA warp scheduler ≈ AMD wavefront front-end ≈ Intel EU scheduler (see the terminology table, §10.3).</p>
+<h3 id="1011-memory-access-and-host-interaction">10.11 Memory access and host interaction <a class="perma" href="#1011-memory-access-and-host-interaction">#</a></h3>
+<ul><li><strong>Coalescing</strong> — the LSU coalescer merges lane addresses into as few memory transactions as</li></ul>
+<p>the pattern allows: contiguous lane addresses collapse to one transaction; strided or random patterns cost more transactions per wavefront. This is the single biggest software- controlled cost in the hierarchy (§10.4).</p>
+<ul><li><strong>Hierarchy</strong> — registers (per thread) → per-core L1 I/D + optional scratchpad → cluster</li></ul>
+<p>L2/L3 → global DDR/HBM. Atomics (RV A extension) provide global-scope synchronization; <code>bar</code> provides local scope.</p>
+<ul><li><strong>Host path</strong> — commands cross PCIe as MMIO writes to a command ring (doorbell); bulk data</li></ul>
+<p>moves by DMA; completion returns as an interrupt/queue event; on coherent platforms host pointers are usable by the device (unified addressing). The simx simulator and RTL sim run the identical bitstream model, so the memory path you study in simulation is the path on the Alveo board.</p>
+<ul><li><strong>Path table</strong> — doorbell MMIO ≈ <code>cuLaunchKernel</code> enqueue; command ring ≈ BAR0 queue;</li></ul>
+<p>DMA ≈ <code>cudaMemcpy</code>; interrupt ≈ completion event; coherent mapping ≈ unified virtual memory.</p>
+<h3 id="1012-dual--and-multi-sourcing">10.12 Dual- and multi-sourcing <a class="perma" href="#1012-dual--and-multi-sourcing">#</a></h3>
+<ul><li><strong>GPU stack multi-sourcing</strong> — CUDA is single-source by design; ROCm/HIP and oneAPI/SYCL are</li></ul>
+<p>portable layers over it; Vortex is Apache-2.0 open RTL + toolchain, the only fully multi-sourceable option in the table (§10.3). HIP doubles as a translation layer: the MOAT agent-ported CUDA→HIP example (agentic-ecosystem, hwaccel &quot;MOAT&quot;) is multi-sourcing in practice — an agent does the porting, the vendor layer does the rest.</p>
+<ul><li><strong>FPGA → ASIC</strong> — Vortex&#x27;s one-source-many-targets property (simx, RTL sim, Arria 10 /</li></ul>
+<p>Stratix 10 / Alveo) is a design-space multi-sourcing lever: prototype and teach on FPGA, tape out the same RTL to TSMC/Samsung/Intel/GF when the design settles. Open RTL is what makes foundry multi-sourcing realistic (Ch 9 §9.11).</p>
+<ul><li><strong>Build-time configuration</strong> — core count, wavefront size, threads per core and ALU count are</li></ul>
+<p>build parameters: the same source multi-sources across performance points, which vendor SKUs fix in silicon.</p>
+<ul><li><strong>Risk framing</strong> — vendor lock-in (price, EOL, export control) versus open-RTL multi-source</li></ul>
+<p>cost (verification burden, ecosystem fragmentation). The CPU-side trade is Ch 9 §9.11.</p>
 <h3 id="takeaways--ch-10">Takeaways — Ch 10 <a class="perma" href="#takeaways--ch-10">#</a></h3>
 <ul><li>Vortex is a <strong>full-stack open RISC-V GPU</strong> (Apache-2.0, Georgia Tech): RISC-V cores +</li></ul>
 <p>SIMT hardware, extensible by exactly <strong>six instructions</strong> (<code>wspawn</code>, <code>tmc</code>, <code>split</code>, <code>join</code>, <code>bar</code>, <code>tex</code>).</p>

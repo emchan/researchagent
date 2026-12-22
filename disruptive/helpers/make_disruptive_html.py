@@ -93,6 +93,11 @@ def esc(s):
     return (s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
              .replace('"', '&quot;'))
 
+
+# linkify(): shared implementation lives in reader_controls.py (rc.linkify).
+linkify = rc.linkify
+
+
 RUNTIME = r'''
 <script>
 (function(){
@@ -1144,6 +1149,7 @@ h = rc.inject(h, "hwstatic", rc.DISRUPTIVE_LIGHT, rc.DISRUPTIVE_DARK,
               default_layout="tabs",
               layout_css=rc.layout_sidebar_to_tabs(),
               controls_anchor='<header class="book">')
+h = linkify(h)  # bare URLs in text nodes -> anchors (user report 2026-12-22)
 open(OUT_INDEX, 'w').write(h)
 
 # dated copy = index + back-link paragraph (established convention)

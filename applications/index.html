@@ -549,6 +549,60 @@ body{overflow-wrap:anywhere}pre{overflow-wrap:normal}
 </ul></div>
 </section>
 
+<section id="compliance-regulation-design">
+<h2>Compliance &amp; regulation as design constraints</h2>
+<p>Regulation reaches agentic applications through two distinct channels. The first constrains <em>what the application may do</em>: permitted processing, disclosure duties, oversight rights, retention. The second constrains <em>where and how the infrastructure may run</em>: residency, tenancy isolation, key custody, auditability. Teams that treat compliance as a legal review after design pay for it in rework; teams that treat it as an input to architecture get systems that pass review by construction. The section above (<a href="#safety-privacy-compliance">safety, privacy, policy, compliance</a>) lists the control patterns; this section traces how those patterns become design and infrastructure decisions, regime by regime, and what they cost.</p>
+<h3>Regulatory map: what binds, and what it forces</h3>
+<p class="figure-label">Compliance / Table 1 — regime → binding obligation → application-design consequence → infrastructure consequence</p>
+<div class="tablewrap scrollmax freeze-first"><table class="sortable">
+<thead><tr><th>Regime</th><th>Binding obligation (design-relevant)</th><th>Application-design consequence</th><th>Infrastructure consequence</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>GDPR / UK GDPR / CCPA-CPRA</td><td>Lawful basis, purpose limitation, data-subject rights (access, erasure, portability), breach notification</td><td>Minimization becomes a retrieval property: the retriever must know the purpose of a query, not just its content; erasure must propagate to vector indexes, caches, and log stores — not just the source database</td><td>Residency pinning; deletion pipelines that cover embeddings and audit stores; DPIA artifacts per feature</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>EU AI Act (phased 2025–2027)</td><td>Risk-tiered duties: transparency, human oversight, logging/traceability for high-risk systems; prohibited-practice list</td><td>Oversight is a product surface (what the human reviews, when, with what authority — see the safety section); model and prompt changes become controlled releases with retained eval evidence</td><td>Immutable run logs; model+prompt version registry; eval results retained as compliance artifacts, not CI byproducts</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>HIPAA / HITECH</td><td>PHI handling, BAAs with vendors, minimum-necessary access, audit controls</td><td>PHI never enters general-purpose prompts or logs; retrieval scoped to consented corpora; de-identification before analytics</td><td>BAA-covered hosting regions; encrypted PHI stores with access audit trails; vendor BAA inventory as an operating artifact</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>PCI-DSS 4.0</td><td>Cardholder-data environment segmentation, key management, logging and monitoring</td><td>PAN tokenization/scrubbing before the model sees data; regulated paths keep deterministic, reviewable toolchains</td><td>Segmented network environments; HSM-backed keys; scan and audit cadence built into the release process</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>FCRA / GLBA / SEC 17a-4 (finance)</td><td>Adverse-decision explainability, communication supervision, record retention</td><td>Decision records with reason codes; no silent model swaps on regulated paths; human-review queues for adverse outcomes</td><td>WORM / object-lock retention; reproducible inference snapshots (inputs, model version, seed/config) tied to decision records</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>FedRAMP / HITRUST / ISO/IEC 42001 (public sector, enterprise)</td><td>Contractual assurance; control mapping against NIST AI RMF categories</td><td>Control mapping designed in so the eval harness doubles as audit evidence; boundary definitions written before architecture freezes</td><td>Continuous monitoring; an evidence pipeline reusable across regimes; boundary/segmentation docs kept current</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>China PIPL / DSL; sector and state laws (health, education, biometrics)</td><td>Cross-transfer restrictions, localization, biometric consent</td><td>Per-jurisdiction feature flags and retrieval corpora; consent UX per regime</td><td>Separate regional stacks or sovereign cloud; egress gates between jurisdictions</td><td><span class="tag tag-unverified">unverified</span></td></tr>
+</tbody></table></div>
+<h3>Design consequences that recur across regimes</h3>
+<ul>
+<li><strong>Minimization is a retrieval property.</strong> Purpose limitation cannot be enforced by policy text alone: the retriever, the prompt assembler, and the tool layer must carry purpose context so that only permitted fields reach the model. A feature that cannot state its purpose cannot scope its retrieval.</li>
+<li><strong>Explainability is a product surface.</strong> Reason codes, provenance chips, and oversight queues are UI deliverables with owners and SLAs, not log fields someone might query later.</li>
+<li><strong>Model change management is compliance infrastructure.</strong> Versioned prompts and weights, eval gates in CI, and rollback drills make the release process double as the change-control process auditors ask to see.</li>
+<li><strong>Retention is an architectural guarantee.</strong> TTLs enforced inside the vector store and log pipeline, deletion certificates per request class: "we deleted it" must be provable, not asserted.</li>
+<li><strong>Oversight is a workflow, not a checkbox.</strong> Who reviews what, at what sampling rate, with what authority to halt — mirrored in the human-oversight patterns of the safety section, but owned by regulation rather than by incident history.</li>
+</ul>
+<h3>Infrastructure consequences</h3>
+<ul>
+<li><strong>Residency and sovereignty.</strong> Region pinning, sovereign cloud, or air-gapped profiles per jurisdiction; each profile multiplies operating cost (regional redundancy, separate audit stores, duplicate eval runs). The agentic-ecosystem <a href="../agentic-ecosystem/index.html#tco-calc">TCO calculator</a> models the ownership-versus-rental side of that multiplier; the multi-datacenter side of the same constraint — KV cache pools, placement-aware routing, and erasure propagation under regulation — is <a href="../agentic-ecosystem/index.html#ch7b">Ch 7b of the agentic-ecosystem book</a>.</li>
+<li><strong>Tenancy isolation.</strong> Regulated workloads push toward single-tenant VPCs and private links; isolation changes unit economics and shrinks the blast radius of every other design choice at the same time.</li>
+<li><strong>Audit infrastructure.</strong> Append-only / object-lock logs and immutable evidence pipelines double as incident-response and regulator-reporting tools. Build the evidence pipeline once and project it per regime.</li>
+<li><strong>Key custody.</strong> BYOK/HYOK/HSM shifts the trust boundary toward the customer; it also complicates incident response (emergency access, key rotation during an outage) and must be designed before the first regulated deployment, not retrofitted.</li>
+<li><strong>Egress and segmentation.</strong> Compliance egress allow-lists shape what agent tool networks can reach; segmentation boundaries become product boundaries (which tools run in which environment, for which regime).</li>
+</ul>
+<h3>Patterns that make compliance cheaper</h3>
+<ul>
+<li><strong>Deployment profiles per jurisdiction.</strong> One application codebase, N infrastructure profiles (region, tenancy, key custody, retention); profile selection is configuration, not a fork.</li>
+<li><strong>Policy-as-code gates.</strong> Residency, retention, and disclosure assertions as CI tests and admission controls, so violations fail the build instead of the audit.</li>
+<li><strong>Evidence pipeline built once.</strong> Run logs → audit trail → regulator report as a single pipeline with multiple projections; the same harness documents fairness and bias obligations.</li>
+<li><strong>Contract clauses as architecture requirements.</strong> DPAs, SCCs, and BAAs arrive before code; they dictate region, tenancy, and deletion semantics the architecture must honor from the first commit.</li>
+<li><strong>Abstraction seams.</strong> Model endpoint, vector store, and log sink sit behind seams that swap compliant backends per profile without touching application logic.</li>
+</ul>
+<h3>Open questions</h3>
+<ul>
+<li>Will EU AI Act high-risk obligations (logging, oversight, traceability) converge into a de facto baseline that enterprises demand contractually, or stay sector-specific and fragmented? <span class="tag tag-unverified">unverified</span></li>
+<li>Will regulators treat cryptographic erasure (destroying the keys that protect a deleted vector) as equivalent to true deletion for data-subject rights? <span class="tag tag-unverified">unverified</span></li>
+<li>How do agentic tool networks satisfy egress and segmentation duties when tools are added at runtime rather than at design time? <span class="tag tag-unverified">unverified</span></li>
+</ul>
+<div class="takeaways"><strong>Takeaways — compliance &amp; regulation</strong><ul>
+<li>Regulation binds twice: once on what the application may do, once on where and how the infrastructure runs. Both traces must be designed in, never reviewed in.</li>
+<li>Minimization, retention, and oversight become architectural properties (retrieval scope, TTLs, oversight workflow); policy text alone fails audits.</li>
+<li>Compliance infrastructure — audit logs, version registries, eval gates — is reusable across regimes and doubles as reliability tooling.</li>
+<li>Per-jurisdiction deployment profiles plus policy-as-code gates keep multi-regime obligations from becoming multi-regime fork cost.</li>
+</ul></div>
+</section>
+
 <section id="cost-latency-deployment">
 <h2>Cost, latency, deployment + operations</h2>
 <p>Cost evidence in 2026: SWE-bench Kaggle board publishes per-task cost (~$1.79/task for the top harness); frontier inference list prices fell through 2026 (cross-reference <a href="../disruptive/README.md">disruptive</a> for the price-collapse scan); support deployments report cost-per-resolved-conversation ranges (25–90% automation bands). Operations patterns: 74% of organizations rolled back ≥1 agent (observability + kill switches are mandatory); p50/p95 latency and TTFT belong in every support/coding evaluation record; deployment risk concentrates in irreversible actions, vendor lock-in, and metric instability rather than model failure.</p>

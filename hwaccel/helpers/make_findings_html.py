@@ -1782,6 +1782,7 @@ __PANELS__
     page = rc.inject(page, "hw", _light, rc.hw_dark(),
                      default_layout="tabs",
                      layout_css=rc.layout_tabs_to_sidebar())
+    page = rc.linkify(page)  # bare URLs in text -> anchors (user report 2026-12-22)
     open(OUT, "w").write(page)
     print(f"wrote {OUT}: {len(page)//1024} KB, {len(rows)} findings rows, {len(panels)} doc panels, "
           f"{md_count} sections across per-project md files, executive summary "

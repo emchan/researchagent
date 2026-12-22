@@ -97,6 +97,13 @@ PROJECTS = [
         local_url="agentic-ecosystem/README.md",
         source_url="agentic-ecosystem/README.md",
     ),
+    Project(
+        slug="agentomics",
+        name="agentomics",
+        published_url=f"{PUBLISHED_ROOT}/agentomics/",
+        local_url="agentomics/README.md",
+        source_url="agentomics/README.md",
+    ),
 ]
 
 # Research-flow order, matching README.md. Keep this list explicit so new projects are
@@ -107,7 +114,7 @@ PROJECT_SLUGS = [project.slug for project in PROJECTS]
 # One-line descriptions for the executive summary (keep in sync with the Focus column of the
 # root README Projects table; the generator emits them, never hand-edit index.html).
 ONELINE = {
-    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it.",
+    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track and the Ch 9/10 hood-open appendices (pipeline circuits, Vortex internals, dual/multi-sourcing); every subproject builds on it.",
     "applications": "Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.",
     "disruptive": "Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.",
     "evolution": "The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur.",
@@ -117,6 +124,7 @@ ONELINE = {
     "tensorverify": "Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.",
     "isagent": "ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.",
     "agentic-ecosystem": "Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.",
+    "agentomics": "The economics of intelligence — tokenomics (per-token price by provider and use case), Agentomics (per-agent, per-sandbox, spot-fleet cost), and the cost of solving problems (per-solved-task cost on SWE-bench/τ-bench/Terminal-Bench; recompute vs cache), plus the TCO levers that move the price; interactive infographics: accelerator speed-vs-capacity and CPU density-vs-speed.",
 }
 
 

@@ -277,6 +277,17 @@ finishing, verify:
 - [ ] Rescan completeness (updater runs): every subproject and section rechecked against its
       README task/deliverables; each section verified filled-in and up to date, or explicitly
       marked not checked/gap in PROGRESS.md.
+- [ ] Leaked / unescaped injected JavaScript (doubleagent pass): no raw script IIFE text
+      outside `<script>` blocks and balanced script open/close tags on every published page —
+      run `check_leaked_js.py` (exit 0) and confirm zero console/page errors on mains.
+- [ ] Syntax highlighting visible (doubleagent pass): every published page containing
+      `<pre><code>` snippets ships `.tok-*` CSS rules and a highlighter that runs (probe
+      computed color of a `.tok-kw` span in BOTH light and dark themes; unstyled spans
+      mean the CSS block was swallowed by a nested/bogus selector).
+- [ ] Bare URLs linked (doubleagent pass): user-reported class 2026-12-22 (disruptive,
+      evolution) — census every published main for `http(s)://` URLs sitting in visible
+      text nodes outside `<a>` (script/style excluded); fix at the generator with
+      `reader_controls.linkify` (shared, idempotent), never by hand-editing shipped HTML.
 - [ ] Adversarial double-check (doubleagent pass): factual claims re-verified against primary
       sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
       challenged, every shipped page scanned for unescaped generator temp code (placeholder

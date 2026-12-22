@@ -46,16 +46,19 @@ pre code .tok-fn{color:#0b63d6}
 pre code .tok-str{color:#0e7a41}
 pre code .tok-num{color:#b45309}
 pre code .tok-com{color:#6b7280;font-style:italic}
+pre code .tok-reg{color:#0e7490}
 html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}
 html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}
 html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}
 html[data-theme="dark"] pre code .tok-num{color:#f0c36b}
 html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="dark"] pre code .tok-reg{color:#67e8f9}
 @media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}
 html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}
 html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}
 html[data-theme="auto"] pre code .tok-num{color:#f0c36b}
-html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}}
+html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="auto"] pre code .tok-reg{color:#67e8f9}}
 .tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
 table{border-collapse:collapse;width:100%;background:var(--panel)}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
@@ -130,7 +133,7 @@ dominating) and the co-optimization pairs that unlock it. Basics first: start wi
 <ul><li><strong>Quantization ↔ numerics</strong>: quantized kernels (INT8/FP8/FP4) change which ISA extensions are</li></ul>
 <p>worth adding; <code>tensorverify</code> defines what &quot;correct&quot; means for each (see <a href="../tensorverify/README.md">tensorverify</a>).</p>
 <h3 id="references-2">References <a class="perma" href="#references-2">#</a></h3>
-<ul><li>Kaplan et al., <em>Scaling Laws for Neural Language Models</em> — https://arxiv.org/abs/2001.08361</li><li>Hoffmann et al., <em>Training Compute-Optimal LLMs (Chinchilla)</em> — https://arxiv.org/abs/2203.15556</li><li>Megatron-LM (tensor parallelism) — https://arxiv.org/abs/1909.08053</li><li>FlashAttention (memory-bound attention made compute-bound) — https://arxiv.org/abs/2205.14135</li><li>Kernel/backend inventory: <a href="../hwaccel/README.md">hwaccel</a></li><li>ISA semantics: <a href="../isagent/README.md">isagent</a></li></ul></section>
+<ul><li>Kaplan et al., <em>Scaling Laws for Neural Language Models</em> — <a href="https://arxiv.org/abs/2001.08361">https://arxiv.org/abs/2001.08361</a></li><li>Hoffmann et al., <em>Training Compute-Optimal LLMs (Chinchilla)</em> — <a href="https://arxiv.org/abs/2203.15556">https://arxiv.org/abs/2203.15556</a></li><li>Megatron-LM (tensor parallelism) — <a href="https://arxiv.org/abs/1909.08053">https://arxiv.org/abs/1909.08053</a></li><li>FlashAttention (memory-bound attention made compute-bound) — <a href="https://arxiv.org/abs/2205.14135">https://arxiv.org/abs/2205.14135</a></li><li>Kernel/backend inventory: <a href="../hwaccel/README.md">hwaccel</a></li><li>ISA semantics: <a href="../isagent/README.md">isagent</a></li></ul></section>
 <section id="chapter-3--memory-evolution-hbm-pooling-tiering"><h2 id="chapter-3--memory-evolution-hbm-pooling-tiering-2">Chapter 3 — Memory evolution: HBM, pooling, tiering <a class="perma" href="#chapter-3--memory-evolution-hbm-pooling-tiering-2">#</a></h2>
 <h3 id="what-todays-architectures-constrain-2">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain-2">#</a></h3>
 <p>Memory is usually the binding constraint, not FLOPs: attention and matmul at inference are memory-bandwidth-bound (see <a href="../academy/index.html#6-kernels-and-systems-where-the-math-meets-the-hardware">academy Ch. 6</a>). The hierarchy — registers → SRAM → HBM/GDDR → host DRAM → remote/NVMe — sets the cost of every path in <code>disruptive</code> that moves work across the stack.</p>
@@ -150,7 +153,7 @@ dominating) and the co-optimization pairs that unlock it. Basics first: start wi
 <ul><li><strong>Quantization ↔ memory:</strong> lower-precision KV (FP8/INT8) multiplies effective capacity;</li></ul>
 <p><code>tensorverify</code> defines the correctness bar for quantized KV paths.</p>
 <h3 id="references-3">References <a class="perma" href="#references-3">#</a></h3>
-<ul><li>vLLM / PagedAttention — https://arxiv.org/abs/2309.06180</li><li>DeepSpeed ZeRO / offload — https://github.com/deepspeedai/DeepSpeed</li><li>CXL Consortium (spec + members) — https://www.computeexpresslink.org/</li><li>JEDEC (HBM standards) — https://www.jedec.org/</li><li>Memory hierarchy basics: <a href="../academy/README.md">academy Ch. 1/6</a></li></ul></section>
+<ul><li>vLLM / PagedAttention — <a href="https://arxiv.org/abs/2309.06180">https://arxiv.org/abs/2309.06180</a></li><li>DeepSpeed ZeRO / offload — <a href="https://github.com/deepspeedai/DeepSpeed">https://github.com/deepspeedai/DeepSpeed</a></li><li>CXL Consortium (spec + members) — <a href="https://www.computeexpresslink.org/">https://www.computeexpresslink.org/</a></li><li>JEDEC (HBM standards) — <a href="https://www.jedec.org/">https://www.jedec.org/</a></li><li>Memory hierarchy basics: <a href="../academy/README.md">academy Ch. 1/6</a></li></ul></section>
 <section id="chapter-4--interconnect-evolution-scale-up-scale-out-optical"><h2 id="chapter-4--interconnect-evolution-scale-up-scale-out-optical-2">Chapter 4 — Interconnect evolution: scale-up, scale-out, optical <a class="perma" href="#chapter-4--interconnect-evolution-scale-up-scale-out-optical-2">#</a></h2>
 <h3 id="what-todays-architectures-constrain-3">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain-3">#</a></h3>
 <p>Interconnect sets the <em>shape</em> of compute: scale-up domains (NVLink-class, UALink-class, Infinity-Fabric-class) define the largest coherent/fast domain; scale-out fabrics (InfiniBand, Ethernet/RoCE, Ultra Ethernet) define multi-rack and multi-site reach. The canonical mechanism inventory is in <a href="../aihw/README.md"><code>aihw</code></a> (interconnect bandwidth &amp; bottlenecks) and <a href="../hwaccel/README.md"><code>hwaccel</code></a> (collectives: all-reduce/all-gather/reduce-scatter/all-to-all; see <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a>).</p>
@@ -170,7 +173,7 @@ dominating) and the co-optimization pairs that unlock it. Basics first: start wi
 <ul><li><strong>Interconnect ↔ parallelism strategy:</strong> tensor vs pipeline vs expert parallel maps onto which</li></ul>
 <p>fabric dimension carries traffic (all-to-all for MoE dispatch vs all-reduce for DP); <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a> is the primer.</p>
 <h3 id="references-4">References <a class="perma" href="#references-4">#</a></h3>
-<ul><li>Ultra Ethernet Consortium — https://ultraethernet.org/</li><li>UALink Consortium — https://www.ualink.org/</li><li>InfiniBand Trade Association — https://www.infinibandta.org/</li><li>PCIe SIG (PCIe 6/7) — https://pcisig.com/</li><li>Collective-communication primer: <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a></li></ul></section>
+<ul><li>Ultra Ethernet Consortium — <a href="https://ultraethernet.org/">https://ultraethernet.org/</a></li><li>UALink Consortium — <a href="https://www.ualink.org/">https://www.ualink.org/</a></li><li>InfiniBand Trade Association — <a href="https://www.infinibandta.org/">https://www.infinibandta.org/</a></li><li>PCIe SIG (PCIe 6/7) — <a href="https://pcisig.com/">https://pcisig.com/</a></li><li>Collective-communication primer: <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a></li></ul></section>
 <section id="chapter-5--applications--agent-layer-evolution"><h2 id="chapter-5--applications--agent-layer-evolution-2">Chapter 5 — Applications &amp; agent-layer evolution <a class="perma" href="#chapter-5--applications--agent-layer-evolution-2">#</a></h2>
 <h3 id="what-todays-architectures-constrain-4">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain-4">#</a></h3>
 <p>The application layer is where value is captured and where tolerance for infrastructure change is lowest. Agent runtimes, agentic capacity (racks of small nodes — see <a href="../agentic-ecosystem/README.md"><code>agentic-ecosystem</code></a>), and on-device LLMs (<a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, <a href="https://github.com/ml-explore/mlx">MLX</a>) each impose different demands on the layers below: latency budgets, memory residency, batch shapes.</p>
@@ -189,7 +192,7 @@ dominating) and the co-optimization pairs that unlock it. Basics first: start wi
 <ul><li><strong>Applications ↔ verification (tensorverify):</strong> app-level correctness contracts drive kernel-level</li></ul>
 <p>verification requirements.</p>
 <h3 id="references-5">References <a class="perma" href="#references-5">#</a></h3>
-<ul><li>agentic ecosystem deep dive: <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a></li><li>llama.cpp — https://github.com/ggml-org/llama.cpp</li><li>MLX — https://github.com/ml-explore/mlx</li><li>vLLM (serving stack) — https://github.com/vllm-project/vllm</li><li>Application domains + benchmarks: <a href="../applications/README.md">applications</a></li></ul></section>
+<ul><li>agentic ecosystem deep dive: <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a></li><li>llama.cpp — <a href="https://github.com/ggml-org/llama.cpp">https://github.com/ggml-org/llama.cpp</a></li><li>MLX — <a href="https://github.com/ml-explore/mlx">https://github.com/ml-explore/mlx</a></li><li>vLLM (serving stack) — <a href="https://github.com/vllm-project/vllm">https://github.com/vllm-project/vllm</a></li><li>Application domains + benchmarks: <a href="../applications/README.md">applications</a></li></ul></section>
 <section id="chapter-6--ecosystem--economics-capital-energy-standards"><h2 id="chapter-6--ecosystem--economics-capital-energy-standards-2">Chapter 6 — Ecosystem &amp; economics: capital, energy, standards <a class="perma" href="#chapter-6--ecosystem--economics-capital-energy-standards-2">#</a></h2>
 <h3 id="what-todays-constraints-look-like">What today&#x27;s constraints look like <a class="perma" href="#what-todays-constraints-look-like">#</a></h3>
 <p>Every technical path above has an economic precondition set. The ecosystem layer is where preconditions become <em>supply</em>: capital, energy, land, memory/accelerator supply chain, and the standards bodies that freeze interfaces.</p>
@@ -208,7 +211,7 @@ dominating) and the co-optimization pairs that unlock it. Basics first: start wi
 <ul><li><strong>Standards ↔ ISA convergence (Ch. 2):</strong> consortium specs lower the switching cost that kernel</li></ul>
 <p>generators (Ch. 2) exploit.</p>
 <h3 id="references-6">References <a class="perma" href="#references-6">#</a></h3>
-<ul><li>IEA electricity data &amp; reporting — https://www.iea.org/</li><li>Open Compute Project — https://www.opencompute.org/</li><li>JEDEC — https://www.jedec.org/</li><li>UEC — https://ultraethernet.org/ ; UALink — https://www.ualink.org/</li><li>Horizon findings being grounded: <a href="../disruptive/README.md">disruptive</a></li></ul></section>
+<ul><li>IEA electricity data &amp; reporting — <a href="https://www.iea.org/">https://www.iea.org/</a></li><li>Open Compute Project — <a href="https://www.opencompute.org/">https://www.opencompute.org/</a></li><li>JEDEC — <a href="https://www.jedec.org/">https://www.jedec.org/</a></li><li>UEC — <a href="https://ultraethernet.org/">https://ultraethernet.org/</a> ; UALink — <a href="https://www.ualink.org/">https://www.ualink.org/</a></li><li>Horizon findings being grounded: <a href="../disruptive/README.md">disruptive</a></li></ul></section>
 <section id="chapter-7--co-optimization-matrix-and-scenario-boundaries"><h2 id="chapter-7--co-optimization-matrix-and-scenario-boundaries-2">Chapter 7 — Co-optimization matrix and scenario boundaries <a class="perma" href="#chapter-7--co-optimization-matrix-and-scenario-boundaries-2">#</a></h2>
 <h3 id="how-to-read-this-chapter">How to read this chapter <a class="perma" href="#how-to-read-this-chapter">#</a></h3>
 <p>Each row is a path from <a href="../disruptive/README.md"><code>disruptive</code></a>. Columns are the stack layers whose <strong>preconditions must co-hold</strong> for the path to materialize. A cell states the minimum true statement at that layer; <code>—</code> means the layer is not a binding precondition. Labels: <code>V</code> verified today, <code>A</code> announced, <code>S</code> speculative.</p>
@@ -231,7 +234,7 @@ dominating) and the co-optimization pairs that unlock it. Basics first: start wi
 </main>
 <footer>
 <p>Generated by <code>evolution/helpers/make_evolution_html.py</code> from
-<code>evolution/sources/*.md</code> (model Qwen4 35B A3B, 2026-12-21).
+<code>evolution/sources/*.md</code> (model Qwen4 35B A3B, 2026-12-22).
 AI-generated companion to the researchagent subprojects — verify important claims against
 the linked primary sources.</p>
 </footer>

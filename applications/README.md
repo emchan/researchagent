@@ -26,6 +26,13 @@ Two complementary tracks:
    **τ-bench** (Tau Bench), **AgentKernelArena**, application-specific benchmarks, benchmark
    suites, verifier design, contamination, reliability, generalization, cost, safety, and
    failure analysis. Distinguish empirical testing from formal verification.
+3. **Compliance & regulation as design constraints.** How regulatory regimes (GDPR/CCPA,
+   EU AI Act, HIPAA/HITECH, PCI-DSS, FCRA/GLBA/SEC, FedRAMP/HITRUST/ISO 42001, PIPL/DSL)
+   shape application design (minimization as a retrieval property, explainability as a product
+   surface, model change management, retention guarantees, oversight workflows) and
+   infrastructure (residency and sovereignty, tenancy isolation, key custody, audit pipelines,
+   egress segmentation). Treated as a first-class design input, not a post-hoc legal review;
+   see the published report's "Compliance & regulation as design constraints" section.
 
 This project owns concrete **application + benchmark detail**. `agentic-ecosystem` owns broader
 agentic infrastructure, market, vendor, deployment, compliance, scenario, and strategic analysis;

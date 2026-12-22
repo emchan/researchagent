@@ -231,6 +231,73 @@ practical payoff of the design choices in §9.3 and §9.6.
 5. Name the RISC-V extension letters for multiply, atomics, single/double float, and
    compression, and decode **RV64GC**.
 
+## 9.9 The five stages, one at a time
+
+Every five-stage CPU in this chapter — MIPS or RISC-V — moves the same five objects through
+the same five pipeline registers. Per stage: what enters, what leaves, what can stall it, and
+the circuits that implement it.
+
+| Stage | What happens | Key control signals | Hazard it owns | Characteristic circuits |
+|---|---|---|---|---|
+| **IF** | Take PC, fetch instruction, compute PC+4; branch-target adder resolves taken branches | `pc_en`, `fetch_stall`, `branch_flush` | taken-branch flush (bubble in IF/ID) | PC register bank, PC+4 adder, I-cache SRAM, instruction-align mux |
+| **ID** | Read two source registers; decode opcode→control; compare rs1/rs2/rd against in-flight loads | `reg_read_en`, `id_stall`, `flush` | load-use stall; same-cycle write vs read | multi-ported register file, decode PLA/ROM, comparator bank |
+| **EX** | ALU op, immediate generation, branch compare + target, forwarding mux picks operand sources | `alu_op`, `fwd_sel_a/b`, `branch_taken` | data hazards (forwarding network) | ALU slice (carry-lookahead / carry-select), barrel shifter, forwarding mux |
+| **MEM** | Data-cache address = base+offset; load/store; miss buffer; write-back | `mem_read/write`, `miss_pending`, `stall` | cache-miss stall; store→load ordering | D-cache SRAM, tag comparators, store buffer, miss queue |
+| **WB** | Mux selects write source (ALU, memory, PC+4, immediate); clocked write to register file | `wb_sel`, `reg_write_en` | write vs read same cycle (write-first forwarding) | 3:1 write mux, clocked register write port |
+
+Stage-by-stage, the contracts are: **IF** promises ID an instruction every cycle unless a
+taken branch or fetch stall inserts a bubble; **ID** promises EX two operands or a stall, and
+owns the only stall forwarding cannot remove (load-use: the load's data does not exist until
+MEM); **EX** promises MEM a result or a branch decision; **MEM** promises WB data or a miss
+stall; **WB** promises the register file a written value or a no-op. The pipeline registers
+between stages (`IF/ID`, `ID/EX`, `EX/MEM`, `MEM/WB`) are just banks of edge-triggered
+flip-flops (or latches in two-phase designs) that make those promises contractual.
+
+## 9.10 The circuits under the stages
+
+- **6T SRAM cell** — two cross-coupled inverters plus two access transistors on word/bit
+  lines. Why SRAM (not 1T1C DRAM) for register files and caches: no refresh, same-process as
+  logic, random access; the 6T cell is the area unit every cache and register file is budgeted
+  against.
+- **Register file** — read-port count dominates area (two reads + one write per cycle per
+  stage); this is why `x0`/`$zero` is free (the write port is ignored) and why write-first
+  vs read-first forwarding changes when a same-cycle write is visible to a read.
+- **Adders** — ripple-carry (cheap, carry chain delay grows linearly), carry-lookahead
+  (generate/propagate tree, logarithmic depth), carry-select (duplicate ripple banks + mux).
+  A one-cycle ALU add needs CLA or carry-select (or a Manchester-chain carry) at any sane clock.
+- **ALU slice** — the one-bit slice (sum, carry-out, overflow, zero) rippled into an N-bit ALU;
+  the barrel shifter is log2(N) stages of muxes, which is why shifts are as cheap as adds.
+- **Muxes and pass transistors** — transmission gate vs bare pass transistor: the transmission
+  gate restores full swing (no threshold drop), which is why pipeline registers and clock
+  gating use them.
+- **Clocking** — single-phase edge-triggered vs two-phase latch designs; clock gating for
+  power; the clock tree is the reason in-order pipelines still need careful physical design.
+- **Hazard hardware** — an interlock FSM (stall/flush signals) or a scoreboard; the forwarding
+  mux network compares EX/MEM and MEM/WB destination tags against ID/EX source tags and selects
+  bypass paths. Forwarding removes most data hazards but never the load-use one.
+- **Branch prediction** — a branch history table + branch target buffer replace the compiler-
+  filled MIPS delay slot; this is why RISC-V could drop delay slots and MIPS could not.
+- **Caches** — tag SRAM plus comparators; write-through vs write-back; store buffer and load
+  queue keep store→load ordering; coherence across cores is previewed here and paid for in
+  Chapter 10.
+
+## 9.11 Dual- and multi-sourcing
+
+- **ISA licensing** — MIPS Technologies sold per-core licenses with royalties (a single-source
+  commercial model); RISC-V is an open specification with no license fee, which is exactly what
+  makes the ISA multi-sourceable: SiFive, Andes, BOOM, XiangShan and Ibex cores all implement the
+  same RV64GC baseline. The MIPS→ARM→RISC-V migration is the worked example of an ISA
+  multi-sourcing event.
+- **Core IP multi-sourcing** — with an open ISA, a buyer can dual-source a core from two vendors;
+  the risk moves from "can we get a license" to integration verification and toolchain divergence.
+- **Foundry multi-sourcing** — the same RTL can target TSMC, Samsung, Intel Foundry or Global-
+  Foundries; open RTL (Chapter 10's Vortex is the proof) makes foundry multi-sourcing realistic,
+  proprietary RTL rarely does.
+- **Toolchain multi-sourcing** — GCC and LLVM both target RISC-V; the RV64GC baseline keeps
+  binaries portable across vendors.
+- **Risk framing** — single-source lock-in (price, EOL, export control) versus multi-source cost
+  (verification burden, divergence, support). The GPU side of the same trade is §10.12.
+
 ## Takeaways — Ch 9
 
 - RISC = simple fixed-length instructions, ~32 registers, load/store, pipelining; Hennessy

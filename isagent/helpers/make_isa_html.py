@@ -687,7 +687,12 @@ def caption_artifacts(doc):
             key = (sec, "t")
             n = counters.get(key, 0) + 1
             counters[key] = n
-            parts.append(f'<div class="figcap-top"><b>Table {sec}.{n}:</b> {ctx}</div>')
+            num = f"{sec}.{n}"
+            if ctx.startswith("Master table at a glance"):
+                # The executive-summary glance table is the document's Table 1,
+                # not a nested section table (user directive 2026-12-22).
+                num = "1"
+            parts.append(f'<div class="figcap-top"><b>Table {num}:</b> {ctx}</div>')
         else:
             key = (sec, "c")
             n = counters.get(key, 0) + 1
@@ -808,7 +813,7 @@ def main():
         pass
     glance_trs = "".join(
         f"<tr><td><strong>{html.escape(f)}</strong></td><td>{html.escape(h)}</td></tr>"
-        for f, h in glance_rows if f)
+        for f, h in glance_rows if f and h and h.strip())
     chmap = "".join(
         f'<li><button type="button" data-tab="{pid}">{html.escape(label)}</button></li>'
         for pid, label, _ in panels)
@@ -862,6 +867,7 @@ def main():
     out_name = f"isagent-{MODELNAME}-{DATE}.html"
     out_path = os.path.join(BASE, out_name)
     with open(out_path, "w", encoding="utf-8") as f:
+        page = rc.linkify(page)  # bare URLs in text -> anchors (user report 2026-12-22)
         f.write(page)
     index_path = os.path.join(BASE, "index.html")
     shutil.copyfile(out_path, index_path)

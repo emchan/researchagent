@@ -23,7 +23,7 @@ particular attention to two questions:
 
 ## SPIR-V / Vulkan compute (scoping)
 
-SPIR-V is a relevant portable kernel ISA for Vulkan compute (analogous to PTX as an IR-level verification target). See `notes/spirv-vulkan-formal-verification.md` for formal-verification scope and trust boundaries, and `../isagent/sources/10-spirv.md` for the ISA/IR cheat sheet.
+SPIR-V is a relevant portable kernel ISA for Vulkan compute (analogous to PTX as an IR-level verification target). See `notes/spirv-vulkan-formal-verification.md` for formal-verification scope and trust boundaries, and `../isagent/sources/10-spirv.md` for the ISA/IR cheat sheet. Plain-language companion to the port: [`SPIR-V-port-summary.html`](SPIR-V-port-summary.html) (published at `<PUBLISHED_ROOT>/tensorverify/SPIR-V-port-summary.html`); the published main [`index.html`](index.html) links to it from the "SPIR-V port mirror" section.
 ## Procedure
 
 1. **Literature review.** Study the Tensorlean paper

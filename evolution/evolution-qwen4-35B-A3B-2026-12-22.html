@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evolution — grounding the disruptive scenarios: what must be true at each stack layer (CPU, GPU, memory, interconnect, applications, ecosystem) for each future path to materialize, and where co-optimization can occur.">
+<title>Evolution — how the stack evolves</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+nav#outline{position:fixed;left:0;top:0;bottom:0;width:282px;overflow-y:auto;
+background:var(--panel2);border-right:1px solid var(--line);padding:14px 12px 40px;font-size:14px;z-index:60}
+nav#outline .nav-title{font-weight:700;font-size:15px;margin:2px 4px 8px}
+nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav#outline a:hover{background:var(--panel);color:var(--accent)}
+nav#outline ol{list-style:none;margin:0;padding:0}
+nav#outline .nav-sub{font-size:12.5px;color:var(--muted);padding-left:14px}
+header.book{margin-left:296px;max-width:980px;padding:22px 28px 4px}
+main{margin-left:296px;max-width:980px;padding:6px 28px 60px}
+footer{margin-left:296px;max-width:980px;padding:0 28px 40px;color:var(--muted);font-size:13px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:23px;margin:38px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{font-size:18px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px}
+.perma{color:var(--muted);text-decoration:none;font-size:.75em}
+a{color:var(--accent)}
+p,li{overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+background:var(--panel2);padding:.1em .35em;border-radius:4px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+overflow:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.subtitle{color:var(--muted);font-size:17px}
+.backlink{margin:0 0 6px;font-size:14px}
+.foundation-note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:8px;padding:10px 14px}
+#ai-notice{position:fixed;right:14px;bottom:72px;z-index:1200;max-width:290px;
+  background:var(--panel2);color:var(--ink);border:1px solid var(--warn,#8a6d00);
+  border-left:5px solid var(--warn,#8a6d00);border-radius:10px;padding:.55em .85em;
+  font-size:.76rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#ai-notice b{display:block;margin-bottom:2px}
+pre code .tok-kw{color:#7c3aed;font-weight:600}
+pre code .tok-fn{color:#0b63d6}
+pre code .tok-str{color:#0e7a41}
+pre code .tok-num{color:#b45309}
+pre code .tok-com{color:#6b7280;font-style:italic}
+pre code .tok-reg{color:#0e7490}
+html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}
+html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}
+html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}
+html[data-theme="dark"] pre code .tok-num{color:#f0c36b}
+html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="dark"] pre code .tok-reg{color:#67e8f9}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}
+html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}
+html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}
+html[data-theme="auto"] pre code .tok-num{color:#f0c36b}
+html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="auto"] pre code .tok-reg{color:#67e8f9}}
+.tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{background:var(--panel2);position:sticky;top:0}
+.figcap-top{font-size:13.5px;color:var(--muted);margin:14px 0 4px}
+.takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:var(--panel2)}
+.takeaways strong{display:block;margin-bottom:.3em}
+figure.fig{margin:14px 0}
+figure.fig svg{background:#ffffff;border:1px solid var(--line);border-radius:8px;
+max-width:100%;height:auto;padding:8px}
+figure.fig img{max-width:100%;height:auto;background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:8px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+@media (max-width:900px){
+nav#outline{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+header.book,main,footer{margin-left:0;padding-left:16px;padding-right:16px}
+}
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}/*ra-canon*/:root{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}</style></head>
+<body>
+<div id="ai-notice" role="note"><b>⚠ AI-generated — may have errors.</b> Verify important claims against the cited primary sources.</div>
+<nav id="outline" aria-label="Evolution chapters">
+<div class="nav-title">Evolution</div>
+<ol><li><a href="#chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack">Chapter 1 — Scope and method: grounding disruptive paths in the stack</a></li><li><a href="#chapter-2--compute-evolution-cpus-gpus-accelerators">Chapter 2 — Compute evolution: CPUs, GPUs, accelerators</a></li><li><a href="#chapter-3--memory-evolution-hbm-pooling-tiering">Chapter 3 — Memory evolution: HBM, pooling, tiering</a></li><li><a href="#chapter-4--interconnect-evolution-scale-up-scale-out-optical">Chapter 4 — Interconnect evolution: scale-up, scale-out, optical</a></li><li><a href="#chapter-5--applications--agent-layer-evolution">Chapter 5 — Applications &amp; agent-layer evolution</a></li><li><a href="#chapter-6--ecosystem--economics-capital-energy-standards">Chapter 6 — Ecosystem &amp; economics: capital, energy, standards</a></li><li><a href="#chapter-7--co-optimization-matrix-and-scenario-boundaries">Chapter 7 — Co-optimization matrix and scenario boundaries</a></li></ol>
+<p class="nav-sub">Grounding layer: preconditions per stack level, co-optimization pairs, falsification watchlist.</p>
+</nav>
+<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<p class="backlink"><a href="../index.html">← Repository index</a></p>
+<h1>Evolution — how the stack actually evolves</h1>
+<p class="subtitle">The grounding layer: for every future path in <a href="../disruptive/">disruptive</a>,
+what must be true at each level of the stack (CPU, GPU, memory, interconnect, applications,
+ecosystem) — and where co-optimization across levels can occur.</p>
+</header>
+<main>
+<p class="foundation-note"><strong>Bridge project.</strong> Evolution uses the architectures and
+challenges catalogued by every sibling subproject to ground the horizon scan: each chapter states
+the preconditions of a path (e.g., optical needs very large transfer volumes, limited shorelines,
+multi-datacenter cooperation; pooled memory needs memory prices staying high and large models
+dominating) and the co-optimization pairs that unlock it. Basics first: start with the
+<a href="../academy/">Academy</a>.</p>
+<section id="chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack"><h2 id="chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack-2">Chapter 1 — Scope and method: grounding disruptive paths in the stack <a class="perma" href="#chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack-2">#</a></h2>
+<h3 id="why-this-subproject-exists">Why this subproject exists <a class="perma" href="#why-this-subproject-exists">#</a></h3>
+<p><a href="../disruptive/README.md"><code>disruptive</code></a> answers <em>what might happen, when, and how disruptive it could be</em>. That horizon view is necessarily speculative at the edges. <strong>evolution</strong> answers the companion question: <em>what must be true, at which layer of the stack, for each path to materialize?</em> It considers <strong>all</strong> projects — CPU, GPU, memory, interconnect, applications, ecosystem — and uses their architectures and current challenges to put boundaries around what is plausible. Evolution is the <strong>bridge layer</strong>: it takes the paths identified in <code>disruptive</code> and grounds them in the concrete constraints catalogued by <a href="../hwaccel/README.md"><code>hwaccel</code></a>, <a href="../isagent/README.md"><code>isagent</code></a>, <a href="../aihw/README.md"><code>aihw</code></a>, <a href="../tensorverify/README.md"><code>tensorverify</code></a>, <a href="../llm/README.md"><code>llm</code></a>, <a href="../applications/README.md"><code>applications</code></a>, and <a href="../agentic-ecosystem/README.md"><code>agentic-ecosystem</code></a>.</p>
+<p>Division of labour (canonical homes):</p>
+<div class="figcap-top"><b>Table 1.1: Why this subproject exists</b></div><div class="tablewrap"><table><colgroup><col style="min-width:162px"><col style="min-width:216px"></colgroup><thead><tr><th>Question</th><th>Canonical home</th></tr></thead><tbody><tr><td>What might happen, when, how disruptive?</td><td><a href="../disruptive/README.md"><code>disruptive</code></a></td></tr><tr><td>What must be true for it to happen (preconditions, boundaries)?</td><td><strong>evolution</strong> (this project)</td></tr><tr><td>What do current architectures actually do?</td><td>hwaccel / isagent / aihw</td></tr><tr><td>What is correct / verified?</td><td>tensorverify</td></tr><tr><td>What are the basics?</td><td><a href="../academy/README.md"><code>academy</code></a></td></tr></tbody></table></div>
+<h3 id="the-method-preconditions-not-predictions">The method: preconditions, not predictions <a class="perma" href="#the-method-preconditions-not-predictions">#</a></h3>
+<p>Every path in <code>disruptive</code> is decomposed into <strong>preconditions</strong> — statements about the world that must hold for the path to be viable. A precondition is written so it can be <strong>falsified or confirmed by observation</strong> (a shipping product, a standards revision, a price, a tape-out, a grid interconnect queue). Preconditions are grouped by stack level:</p>
+<ol><li><strong>Compute</strong> (CPUs, GPUs/accelerators, ISA evolution) — see Ch. 2.</li><li><strong>Memory</strong> (HBM, pooled/disaggregated memory, KV tiering) — see Ch. 3.</li><li><strong>Interconnect</strong> (scale-up, scale-out, optical, multi-datacenter) — see Ch. 4.</li><li><strong>Applications &amp; agents</strong> (runtimes, agentic capacity, on-device) — see Ch. 5.</li><li><strong>Ecosystem &amp; economics</strong> (capital, energy, standards, supply chain) — see Ch. 6.</li></ol>
+<p>Ch. 7 combines the levels into per-path scenario tables and a <strong>co-optimization matrix</strong>: pairs of layers that, if evolved together, unlock paths that neither unlocks alone.</p>
+<h3 id="boundaries-and-confidence">Boundaries and confidence <a class="perma" href="#boundaries-and-confidence">#</a></h3>
+<ul><li>Preconditions are labelled <code>verified</code> (observable today), <code>announced</code> (committed but</li></ul>
+<p>unshipped), or <code>speculative</code> (plausible but unevidenced). Labels follow the shared <a href="../REPORTING.md">REPORTING.md</a> convention.</p>
+<ul><li>Evolution does <strong>not</strong> re-score disruption; it borrows <code>disruptive</code>&#x27;s finding IDs and timeframes.</li><li>Where <code>disruptive</code> already contains architecture-grounding content, evolution references it</li></ul>
+<p>rather than duplicating it; content moved here is marked as moved in the per-project PROGRESS log.</p>
+<h3 id="references">References <a class="perma" href="#references">#</a></h3>
+<ul><li>Shared reporting convention: <a href="../REPORTING.md">REPORTING.md</a></li><li>Horizon scan (paths): <a href="../disruptive/README.md">disruptive</a></li><li>Foundation basics: <a href="../academy/README.md">academy</a></li></ul></section>
+<section id="chapter-2--compute-evolution-cpus-gpus-accelerators"><h2 id="chapter-2--compute-evolution-cpus-gpus-accelerators-2">Chapter 2 — Compute evolution: CPUs, GPUs, accelerators <a class="perma" href="#chapter-2--compute-evolution-cpus-gpus-accelerators-2">#</a></h2>
+<h3 id="what-todays-architectures-constrain">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain">#</a></h3>
+<p>The compute layer is where every other layer&#x27;s preconditions land: matrix engines set the ceiling on throughput per watt, cache/memory hierarchies set the achievable bandwidth, and the ISA sets what is expressible. The canonical inventories live in <a href="../hwaccel/README.md"><code>hwaccel</code></a> (23 kernel families × 14 backends) and <a href="../isagent/README.md"><code>isagent</code></a> (per-ISA warp/ matrix semantics); the hardware taxonomy lives in <a href="../aihw/README.md"><code>aihw</code></a>.</p>
+<p>Observable today (<code>verified</code>):</p>
+<ul><li><strong>Matrix engines are the growth axis.</strong> Systolic arrays / tensor cores now dominate accelerator</li></ul>
+<p>die area; general-purpose cores shrink to orchestration + data preparation roles. Scaling laws for loss-vs-compute (<a href="https://arxiv.org/abs/2001.08361">Kaplan et al., arXiv:2001.08361</a>) and data-vs-params (<a href="https://arxiv.org/abs/2203.15556">Hoffmann et al., arXiv:2203.15556</a>) made FLOPs-per-watt the organizing metric for accelerator roadmaps.</p>
+<ul><li><strong>Kernel generation is becoming a software layer.</strong> Triton-class DSLs and vendor kernel libraries</li></ul>
+<p>decouple kernels from ISA details; this is a precondition for <em>any</em> future accelerator to reach software viability quickly.</p>
+<ul><li><strong>Chiplets and reticle limits.</strong> Reticle-size limits and yield economics push multi-die</li></ul>
+<p>packages; the interconnect between dies becomes part of the compute layer (see Ch. 4).</p>
+<h3 id="preconditions-that-must-be-true-for-compute-evolution-paths">Preconditions that must be true for compute evolution paths <a class="perma" href="#preconditions-that-must-be-true-for-compute-evolution-paths">#</a></h3>
+<div class="figcap-top"><b>Table 2.1: Preconditions that must be true for compute evolution paths</b></div><div class="tablewrap"><table><colgroup><col style="min-width:288px"><col style="min-width:300px"><col style="min-width:144px"></colgroup><thead><tr><th>Path (from disruptive)</th><th>Preconditions (what must be true)</th><th>Status</th></tr></thead><tbody><tr><td>Continued accelerator scaling</td><td>Node yield + packaging economics hold; HBM supply grows; power envelope per rack rises ~2×/gen</td><td>announced</td></tr><tr><td>Near-/in-memory compute</td><td>Memory vendors ship logic-in-DRAM or HBM-logic stacks; compilers expose it</td><td>speculative</td></tr><tr><td>ISA convergence for AI</td><td>At least two non-CUDA ISAs reach parity of tooling (compiler, profiler, math libs)</td><td>announced</td></tr><tr><td>CPU role shift</td><td>Orchestration/data-prep workloads stay a meaningful fraction of cost</td><td>verified</td></tr></tbody></table></div>
+<h3 id="co-optimization-opportunities-at-this-layer">Co-optimization opportunities at this layer <a class="perma" href="#co-optimization-opportunities-at-this-layer">#</a></h3>
+<ul><li><strong>Kernel generation ↔ ISA evolution</strong>: a portable kernel generator (Triton/Mojo-class) lowers</li></ul>
+<p>the switching cost between ISAs, which is itself a precondition for multi-vendor accelerators to compete (see Ch. 6).</p>
+<ul><li><strong>Quantization ↔ numerics</strong>: quantized kernels (INT8/FP8/FP4) change which ISA extensions are</li></ul>
+<p>worth adding; <code>tensorverify</code> defines what &quot;correct&quot; means for each (see <a href="../tensorverify/README.md">tensorverify</a>).</p>
+<h3 id="references-2">References <a class="perma" href="#references-2">#</a></h3>
+<ul><li>Kaplan et al., <em>Scaling Laws for Neural Language Models</em> — <a href="https://arxiv.org/abs/2001.08361">https://arxiv.org/abs/2001.08361</a></li><li>Hoffmann et al., <em>Training Compute-Optimal LLMs (Chinchilla)</em> — <a href="https://arxiv.org/abs/2203.15556">https://arxiv.org/abs/2203.15556</a></li><li>Megatron-LM (tensor parallelism) — <a href="https://arxiv.org/abs/1909.08053">https://arxiv.org/abs/1909.08053</a></li><li>FlashAttention (memory-bound attention made compute-bound) — <a href="https://arxiv.org/abs/2205.14135">https://arxiv.org/abs/2205.14135</a></li><li>Kernel/backend inventory: <a href="../hwaccel/README.md">hwaccel</a></li><li>ISA semantics: <a href="../isagent/README.md">isagent</a></li></ul></section>
+<section id="chapter-3--memory-evolution-hbm-pooling-tiering"><h2 id="chapter-3--memory-evolution-hbm-pooling-tiering-2">Chapter 3 — Memory evolution: HBM, pooling, tiering <a class="perma" href="#chapter-3--memory-evolution-hbm-pooling-tiering-2">#</a></h2>
+<h3 id="what-todays-architectures-constrain-2">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain-2">#</a></h3>
+<p>Memory is usually the binding constraint, not FLOPs: attention and matmul at inference are memory-bandwidth-bound (see <a href="../academy/index.html#6-kernels-and-systems-where-the-math-meets-the-hardware">academy Ch. 6</a>). The hierarchy — registers → SRAM → HBM/GDDR → host DRAM → remote/NVMe — sets the cost of every path in <code>disruptive</code> that moves work across the stack.</p>
+<p>Observable today (<code>verified</code>):</p>
+<ul><li><strong>HBM generations set the throughput ceiling.</strong> HBM2e→HBM3→HBM3e raises per-stack bandwidth;</li></ul>
+<p>JEDEC standards (JESD238 JESD27-4 lineage) and vendor stacks are the canonical record (<a href="../aihw/README.md">aihw</a> memory-controller section).</p>
+<ul><li><strong>KV cache is a first-class memory object.</strong> Paged attention (<a href="https://arxiv.org/abs/2309.06180">vLLM, arXiv:2309.06180</a>)</li></ul>
+<p>made KV residency a scheduler concern; offload/tiering to host DRAM and remote memory is already shipping (ZeRO-Infinity style offload; <a href="https://github.com/deepspeedai/DeepSpeed">DeepSpeed</a>).</p>
+<ul><li><strong>Pooling exists but is niche.</strong> CXL-attached memory pools ship in small volumes; the binding</li></ul>
+<p>constraints are switch ecosystem, latency budget, and price of pooled vs local DRAM.</p>
+<h3 id="preconditions-that-must-be-true">Preconditions that must be true <a class="perma" href="#preconditions-that-must-be-true">#</a></h3>
+<div class="figcap-top"><b>Table 3.1: Preconditions that must be true</b></div><div class="tablewrap"><table><colgroup><col style="min-width:126px"><col style="min-width:300px"><col style="min-width:144px"></colgroup><thead><tr><th>Path</th><th>Preconditions (what must be true)</th><th>Status</th></tr></thead><tbody><tr><td>Pooled/disaggregated memory becomes mainstream</td><td><strong>Memory prices stay high enough that pooling pays</strong>; large models dominate workloads so capacity &gt; locality; CXL switch ecosystem reaches ≥2 vendors; latency budget tolerates +100s ns</td><td>speculative</td></tr><tr><td>KV tiering becomes standard</td><td>Inference stacks treat KV as a managed object across HBM/DRAM/SSD; schedulers migrate KV by priority</td><td>announced</td></tr><tr><td>Near-memory compute ships</td><td>Logic-in-DRAM/HBM-logic stacks exist; compilers/targets expose them</td><td>speculative</td></tr></tbody></table></div>
+<p>The user-stated boundary for pooled memory is the key falsifiable pair: <em>pooled memory requires memory prices to stay high and large models to dominate</em>. If DRAM prices fall or workloads shift to small models, the pooling path weakens; if both hold, pooling becomes a supply-chain hedge.</p>
+<h3 id="co-optimization-opportunities">Co-optimization opportunities <a class="perma" href="#co-optimization-opportunities">#</a></h3>
+<ul><li><strong>Memory pooling ↔ interconnect (Ch. 4):</strong> pooled memory over CXL/Ethernet only changes the</li></ul>
+<p>economics if the fabric latency is low enough — memory evolution and interconnect evolution are co-preconditions, not independent ones.</p>
+<ul><li><strong>Quantization ↔ memory:</strong> lower-precision KV (FP8/INT8) multiplies effective capacity;</li></ul>
+<p><code>tensorverify</code> defines the correctness bar for quantized KV paths.</p>
+<h3 id="references-3">References <a class="perma" href="#references-3">#</a></h3>
+<ul><li>vLLM / PagedAttention — <a href="https://arxiv.org/abs/2309.06180">https://arxiv.org/abs/2309.06180</a></li><li>DeepSpeed ZeRO / offload — <a href="https://github.com/deepspeedai/DeepSpeed">https://github.com/deepspeedai/DeepSpeed</a></li><li>CXL Consortium (spec + members) — <a href="https://www.computeexpresslink.org/">https://www.computeexpresslink.org/</a></li><li>JEDEC (HBM standards) — <a href="https://www.jedec.org/">https://www.jedec.org/</a></li><li>Memory hierarchy basics: <a href="../academy/README.md">academy Ch. 1/6</a></li></ul></section>
+<section id="chapter-4--interconnect-evolution-scale-up-scale-out-optical"><h2 id="chapter-4--interconnect-evolution-scale-up-scale-out-optical-2">Chapter 4 — Interconnect evolution: scale-up, scale-out, optical <a class="perma" href="#chapter-4--interconnect-evolution-scale-up-scale-out-optical-2">#</a></h2>
+<h3 id="what-todays-architectures-constrain-3">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain-3">#</a></h3>
+<p>Interconnect sets the <em>shape</em> of compute: scale-up domains (NVLink-class, UALink-class, Infinity-Fabric-class) define the largest coherent/fast domain; scale-out fabrics (InfiniBand, Ethernet/RoCE, Ultra Ethernet) define multi-rack and multi-site reach. The canonical mechanism inventory is in <a href="../aihw/README.md"><code>aihw</code></a> (interconnect bandwidth &amp; bottlenecks) and <a href="../hwaccel/README.md"><code>hwaccel</code></a> (collectives: all-reduce/all-gather/reduce-scatter/all-to-all; see <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a>).</p>
+<p>Observable today (<code>verified</code>):</p>
+<ul><li><strong>Scale-up domains keep widening.</strong> NVLink-class domains grew from 8 to dozens of accelerators;</li></ul>
+<p>open scale-up efforts (UALink-class) target the same topology across vendors.</p>
+<ul><li><strong>Scale-out is converging on Ethernet.</strong> Ultra Ethernet Consortium (UEC) work targets AI</li></ul>
+<p>fabrics; RoCE/InfiniBand remain deployed bases.</p>
+<ul><li><strong>Optical is entering the package and the campus.</strong> Co-packaged optics and optical circuit</li></ul>
+<p>switching appear in flagship systems (e.g., reconfigurable-optical supercomputer designs); shoreline/reticle limits and multi-site training push optical reach.</p>
+<h3 id="preconditions-that-must-be-true-2">Preconditions that must be true <a class="perma" href="#preconditions-that-must-be-true-2">#</a></h3>
+<div class="figcap-top"><b>Table 4.1: Preconditions that must be true</b></div><div class="tablewrap"><table><colgroup><col style="min-width:126px"><col style="min-width:300px"><col style="min-width:144px"></colgroup><thead><tr><th>Path</th><th>Preconditions (what must be true)</th><th>Status</th></tr></thead><tbody><tr><td>Optical becomes mainstream fabric</td><td><strong>Very large data-transfer volumes</strong> (collective traffic grows superlinearly with domain); <strong>shoreline/reticle limits</strong> make electrical I/O the bottleneck; <strong>multi-datacenter cooperation</strong> (shared power/land) makes long-reach links economical</td><td>announced→speculative</td></tr><tr><td>Open scale-up (multi-vendor) succeeds</td><td>≥2 vendor ecosystems adopt one link/protocol spec; switch silicon ships</td><td>announced</td></tr><tr><td>Multi-DC training becomes routine</td><td>Power/land scarcity in single sites; fabric + scheduling tolerate cross-site latency</td><td>speculative</td></tr></tbody></table></div>
+<p>The user-stated boundary for optical is the falsifiable triple: <em>optical requires very large data transfer volumes, limited shorelines, and multi-datacenter cooperation</em>. Each element is observable: transfer volumes (collective traffic per job), shoreline (I/O density per package edge), cooperation (co-located multi-site campuses).</p>
+<h3 id="co-optimization-opportunities-2">Co-optimization opportunities <a class="perma" href="#co-optimization-opportunities-2">#</a></h3>
+<ul><li><strong>Interconnect ↔ memory pooling (Ch. 3):</strong> pooled memory only pays if fabric latency is low;</li></ul>
+<p>optical/CXL evolution and memory tiering are joint preconditions.</p>
+<ul><li><strong>Interconnect ↔ parallelism strategy:</strong> tensor vs pipeline vs expert parallel maps onto which</li></ul>
+<p>fabric dimension carries traffic (all-to-all for MoE dispatch vs all-reduce for DP); <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a> is the primer.</p>
+<h3 id="references-4">References <a class="perma" href="#references-4">#</a></h3>
+<ul><li>Ultra Ethernet Consortium — <a href="https://ultraethernet.org/">https://ultraethernet.org/</a></li><li>UALink Consortium — <a href="https://www.ualink.org/">https://www.ualink.org/</a></li><li>InfiniBand Trade Association — <a href="https://www.infinibandta.org/">https://www.infinibandta.org/</a></li><li>PCIe SIG (PCIe 6/7) — <a href="https://pcisig.com/">https://pcisig.com/</a></li><li>Collective-communication primer: <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a></li></ul></section>
+<section id="chapter-5--applications--agent-layer-evolution"><h2 id="chapter-5--applications--agent-layer-evolution-2">Chapter 5 — Applications &amp; agent-layer evolution <a class="perma" href="#chapter-5--applications--agent-layer-evolution-2">#</a></h2>
+<h3 id="what-todays-architectures-constrain-4">What today&#x27;s architectures constrain <a class="perma" href="#what-todays-architectures-constrain-4">#</a></h3>
+<p>The application layer is where value is captured and where tolerance for infrastructure change is lowest. Agent runtimes, agentic capacity (racks of small nodes — see <a href="../agentic-ecosystem/README.md"><code>agentic-ecosystem</code></a>), and on-device LLMs (<a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, <a href="https://github.com/ml-explore/mlx">MLX</a>) each impose different demands on the layers below: latency budgets, memory residency, batch shapes.</p>
+<p>Observable today (<code>verified</code>):</p>
+<ul><li><strong>Agentic capacity is being built as a hardware category.</strong> Rack-scale small-node systems</li></ul>
+<p>(Magic-NUC-class) are catalogued in <code>agentic-ecosystem</code>; they invert the batch-vs-latency trade (many small concurrent sessions vs one large batch).</p>
+<ul><li><strong>On-device inference is real but constrained.</strong> Quantized small models run on laptops/phones;</li></ul>
+<p>the binding constraints are memory bandwidth and battery, not FLOPs.</p>
+<ul><li><strong>Correctness is becoming a product feature.</strong> Verified tensor kernels (<code>tensorverify</code>) and</li></ul>
+<p>formal methods enter application stacks where wrong numbers are costly.</p>
+<h3 id="preconditions-that-must-be-true-3">Preconditions that must be true <a class="perma" href="#preconditions-that-must-be-true-3">#</a></h3>
+<div class="figcap-top"><b>Table 5.1: Preconditions that must be true</b></div><div class="tablewrap"><table><colgroup><col style="min-width:126px"><col style="min-width:207px"><col style="min-width:144px"></colgroup><thead><tr><th>Path</th><th>Preconditions</th><th>Status</th></tr></thead><tbody><tr><td>Agent runtimes become the dominant app shape</td><td>Tool-use reliability crosses a task-completion threshold; cost-per-task falls below human-alternative; standards for tool interfaces converge</td><td>announced</td></tr><tr><td>Agentic racks scale</td><td>Per-node cost + network shape favor many small nodes; power/land availability; orchestration software matures</td><td>announced</td></tr><tr><td>On-device LLMs normalize</td><td>NPU-class silicon in devices; quantized model quality at device size acceptable; privacy/regulatory pull</td><td>verified (device NPUs shipping)</td></tr></tbody></table></div>
+<h3 id="co-optimization-opportunities-3">Co-optimization opportunities <a class="perma" href="#co-optimization-opportunities-3">#</a></h3>
+<ul><li><strong>Applications ↔ compute (Ch. 2):</strong> agent workloads are bursty and tool-bound; accelerator</li></ul>
+<p>vendors that optimize for many-small-sessions (not just large batch) win this layer.</p>
+<ul><li><strong>Applications ↔ verification (tensorverify):</strong> app-level correctness contracts drive kernel-level</li></ul>
+<p>verification requirements.</p>
+<h3 id="references-5">References <a class="perma" href="#references-5">#</a></h3>
+<ul><li>agentic ecosystem deep dive: <a href="../agentic-ecosystem/README.md">agentic-ecosystem</a></li><li>llama.cpp — <a href="https://github.com/ggml-org/llama.cpp">https://github.com/ggml-org/llama.cpp</a></li><li>MLX — <a href="https://github.com/ml-explore/mlx">https://github.com/ml-explore/mlx</a></li><li>vLLM (serving stack) — <a href="https://github.com/vllm-project/vllm">https://github.com/vllm-project/vllm</a></li><li>Application domains + benchmarks: <a href="../applications/README.md">applications</a></li></ul></section>
+<section id="chapter-6--ecosystem--economics-capital-energy-standards"><h2 id="chapter-6--ecosystem--economics-capital-energy-standards-2">Chapter 6 — Ecosystem &amp; economics: capital, energy, standards <a class="perma" href="#chapter-6--ecosystem--economics-capital-energy-standards-2">#</a></h2>
+<h3 id="what-todays-constraints-look-like">What today&#x27;s constraints look like <a class="perma" href="#what-todays-constraints-look-like">#</a></h3>
+<p>Every technical path above has an economic precondition set. The ecosystem layer is where preconditions become <em>supply</em>: capital, energy, land, memory/accelerator supply chain, and the standards bodies that freeze interfaces.</p>
+<p>Observable today (<code>verified</code>):</p>
+<ul><li><strong>Energy is the new siting constraint.</strong> Datacenter power availability (grid interconnect</li></ul>
+<p>queues, co-location with generation) gates scale-out and multi-DC paths; IEA electricity reporting tracks the demand curve.</p>
+<ul><li><strong>Standards bodies set the pace.</strong> JEDEC (memory), PCIe SIG, CXL, UEC, UALink, OCP (open</li></ul>
+<p>hardware/rack) — their revision cadence is a leading indicator for the preconditions in Ch. 3–4.</p>
+<ul><li><strong>Open vs closed ecosystems trade off.</strong> Closed vertical stacks (one vendor end-to-end) move</li></ul>
+<p>faster but concentrate risk; open consortia move slower but broaden supply.</p>
+<h3 id="preconditions-that-must-be-true-4">Preconditions that must be true <a class="perma" href="#preconditions-that-must-be-true-4">#</a></h3>
+<div class="figcap-top"><b>Table 6.1: Preconditions that must be true</b></div><div class="tablewrap"><table><colgroup><col style="min-width:126px"><col style="min-width:207px"><col style="min-width:144px"></colgroup><thead><tr><th>Path</th><th>Preconditions</th><th>Status</th></tr></thead><tbody><tr><td>Sustained accelerator scaling</td><td>Capital + energy supply grow with demand; memory/accelerator supply chain doesn&#x27;t bottleneck</td><td>announced</td></tr><tr><td>Multi-DC cooperation</td><td>Power/land scarcity in single sites; cross-border/siting regulation permits; fabric economics (Ch. 4)</td><td>speculative</td></tr><tr><td>Open scale-up wins share</td><td>Consortium specs reach silicon; ≥2 vendors ship; software portability (Ch. 2 kernel generation)</td><td>announced</td></tr></tbody></table></div>
+<h3 id="co-optimization-opportunities-4">Co-optimization opportunities <a class="perma" href="#co-optimization-opportunities-4">#</a></h3>
+<ul><li><strong>Economics ↔ interconnect (Ch. 4):</strong> multi-DC cooperation is an <em>economic</em> precondition first</li></ul>
+<p>(power/land), a technical one second (fabric).</p>
+<ul><li><strong>Standards ↔ ISA convergence (Ch. 2):</strong> consortium specs lower the switching cost that kernel</li></ul>
+<p>generators (Ch. 2) exploit.</p>
+<h3 id="references-6">References <a class="perma" href="#references-6">#</a></h3>
+<ul><li>IEA electricity data &amp; reporting — <a href="https://www.iea.org/">https://www.iea.org/</a></li><li>Open Compute Project — <a href="https://www.opencompute.org/">https://www.opencompute.org/</a></li><li>JEDEC — <a href="https://www.jedec.org/">https://www.jedec.org/</a></li><li>UEC — <a href="https://ultraethernet.org/">https://ultraethernet.org/</a> ; UALink — <a href="https://www.ualink.org/">https://www.ualink.org/</a></li><li>Horizon findings being grounded: <a href="../disruptive/README.md">disruptive</a></li></ul></section>
+<section id="chapter-7--co-optimization-matrix-and-scenario-boundaries"><h2 id="chapter-7--co-optimization-matrix-and-scenario-boundaries-2">Chapter 7 — Co-optimization matrix and scenario boundaries <a class="perma" href="#chapter-7--co-optimization-matrix-and-scenario-boundaries-2">#</a></h2>
+<h3 id="how-to-read-this-chapter">How to read this chapter <a class="perma" href="#how-to-read-this-chapter">#</a></h3>
+<p>Each row is a path from <a href="../disruptive/README.md"><code>disruptive</code></a>. Columns are the stack layers whose <strong>preconditions must co-hold</strong> for the path to materialize. A cell states the minimum true statement at that layer; <code>—</code> means the layer is not a binding precondition. Labels: <code>V</code> verified today, <code>A</code> announced, <code>S</code> speculative.</p>
+<div class="figcap-top"><b>Table 7.1: How to read this chapter</b></div><div class="tablewrap"><table><colgroup><col style="min-width:126px"><col style="min-width:153px"><col style="min-width:144px"><col style="min-width:198px"><col style="min-width:189px"><col style="min-width:171px"></colgroup><thead><tr><th>Path</th><th>Compute</th><th>Memory</th><th>Interconnect</th><th>Apps/agents</th><th>Ecosystem</th></tr></thead><tbody><tr><td>Quantization (FP8/FP4/INT8)</td><td>Numerics in ISA/engines — V</td><td>KV capacity ×2–4 — V</td><td>—</td><td>Latency/cost wins — V</td><td>—</td></tr><tr><td>RL post-training at scale</td><td>Rollout+train co-scheduling — A</td><td>Rollout KV residency — A</td><td>Rollout fan-out fabric — S</td><td>Reward/eval pipelines — A</td><td>—</td></tr><tr><td>Kernel generation (Triton/Mojo-class)</td><td>Portability lowers ISA switching cost — V</td><td>—</td><td>—</td><td>—</td><td>Opens multi-vendor supply — A</td></tr><tr><td>World models / physical AI</td><td>Real-time inference envelopes — A</td><td>Scene-state memory — S</td><td>Sensor fusion bandwidth — S</td><td>Embodied apps — S</td><td>—</td></tr><tr><td>Explainability / interpretability</td><td>On-chip probe hooks — S</td><td>—</td><td>—</td><td>Trust/compliance pull — V</td><td>Regulation — A</td></tr><tr><td>AI safety sandbox escape / security</td><td>Isolation primitives (ISA/OS) — V</td><td>—</td><td>—</td><td>Runtime hardening — V</td><td>Standards — A</td></tr><tr><td>AI finds bugs / sec of AI code</td><td>Formal methods enter toolchain — A</td><td>—</td><td>—</td><td>Verified contracts (tensorverify) — V</td><td>—</td></tr><tr><td>Pooled memory mainstream</td><td>—</td><td><strong>Prices stay high; large models dominate</strong> — S</td><td>Low-latency fabric — S</td><td>—</td><td>Supply-chain hedge — S</td></tr><tr><td>Optical mainstream fabric</td><td>—</td><td>—</td><td><strong>Huge transfer volumes; shoreline limits; multi-DC cooperation</strong> — A→S</td><td>—</td><td>Power/land scarcity — S</td></tr><tr><td>Agentic racks</td><td>Many-small-sessions shape — V</td><td>Per-node memory — V</td><td>East-west fabric — A</td><td>Orchestration maturity — A</td><td>Power/land — A</td></tr></tbody></table></div>
+<h3 id="co-optimization-pairs-that-unlock-paths">Co-optimization pairs that unlock paths <a class="perma" href="#co-optimization-pairs-that-unlock-paths">#</a></h3>
+<ol><li><strong>Kernel generation ↔ ISA convergence:</strong> portable kernels make multi-vendor accelerators</li></ol>
+<p>viable; multi-vendor supply then pressures prices (Ch. 2 ↔ Ch. 6).</p>
+<ol><li><strong>Memory pooling ↔ fabric latency:</strong> pooling economics die if fabric latency exceeds the</li></ol>
+<p>workload budget; the two evolve together or neither does (Ch. 3 ↔ Ch. 4).</p>
+<ol><li><strong>Optical ↔ multi-DC cooperation:</strong> optical reach is only justified when siting forces</li></ol>
+<p>cross-site designs (Ch. 4 ↔ Ch. 6).</p>
+<ol><li><strong>Quantization ↔ verification:</strong> lower precision raises the correctness bar; verified kernels</li></ol>
+<p>(tensorverify) are the precondition for trusting quantized production paths (Ch. 2).</p>
+<ol><li><strong>Agentic racks ↔ east-west fabric:</strong> rack-scale agent capacity is a network-shape decision as</li></ol>
+<p>much as a compute decision (Ch. 5 ↔ Ch. 4).</p>
+<h3 id="falsification-watchlist">Falsification watchlist <a class="perma" href="#falsification-watchlist">#</a></h3>
+<p>Each <code>S</code> cell above is a watch item: pooled-memory pricing, CXL switch vendor count, UALink silicon, multi-DC campuses, NPU penetration, consortium revision cadence. When a watch item flips, the corresponding path&#x27;s probability moves; <code>disruptive</code> re-scores, evolution re-grounds.</p>
+<h3 id="references-7">References <a class="perma" href="#references-7">#</a></h3>
+<ul><li>Paths and timeframes: <a href="../disruptive/README.md">disruptive</a></li><li>Verified correctness bar: <a href="../tensorverify/README.md">tensorverify</a></li><li>Collectives/fabric primer: <a href="../academy/index.html#8-networking-and-collectives-how-many-gpus-act-like-one">academy Ch. 8</a></li></ul></section>
+</main>
+<footer>
+<p>Generated by <code>evolution/helpers/make_evolution_html.py</code> from
+<code>evolution/sources/*.md</code> (model Qwen4 35B A3B, 2026-12-22).
+AI-generated companion to the researchagent subprojects — verify important claims against
+the linked primary sources.</p>
+</footer>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

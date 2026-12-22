@@ -19,3 +19,7 @@
   theme/layout switchers, section-numbered figures/tables); README charter.
 - hwaccel: Academy tab removed from the findings generator (link to `../academy/`),
   task 12 rewritten as the moved-academy cross-reference, static page link updated.
+- 2026-12-19 (host): Ch 9/Ch 10 sources expanded on user request (§9.9–9.11 per-stage
+  contracts, circuits, multi-sourcing; §10.9–10.12 Vortex functional units, dispatch,
+  scheduler, memory/host path, multi-sourcing); academy/README.md curriculum rows updated;
+  academy/index.html regenerated.

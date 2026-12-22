@@ -93,3 +93,68 @@ failed builds; wave64/wave32/Windows validation gates; 93 runtime fault patterns
 open moat-cuda-to-rocm skill; ≥70 latent project bugs, 45 ROCm issues, 8 LLVM bugs found.
 Canonical kernel/backend home stays hwaccel (docs/drivers.md); this note is the pipeline-pattern
 cross-link only. No book chapter regeneration required (note-level only).
+
+## 2026-12-19 — TCO calculator garbage-result fix (user-reported; localStorage hardening)
+
+User report: on the published GitHub Pages site the Appendix E / TCO calculator showed
+garbage results ($0, —, absurd magnitudes) in the user's browser while clean profiles
+showed correct defaults. Root cause: the calculator's `restore()` accepted ANY finite
+number stored under `agenticRack.tcoCalc.v1`, so stale entries from older calculator
+iterations (different units/semantics, e.g. capex in raw dollars, zeroed fields) were
+replayed into every result cell on every load. Fix, applied identically to the source
+(`chapters/appE.html`) and both generated/published copies (`index.html`,
+`agentic-rack-MagicNUC-qwen4-35B-A3B-2026-12-08.html`):
+storage key bumped `tcoCalc.v1` -> `tcoCalc.v2` (orphans stale entries) plus per-field
+`BOUNDS` validation in `restore()` (out-of-range values fall back to defaults per field).
+Verified in-browser: planted garbage under both keys -> page loads with defaults for
+out-of-range fields, in-range values kept, 0 console errors; input/recompute/reset/save
+re-verified.
+
+Pipeline caveat discovered while regenerating: `rebuild_index.py` output is NOT the
+committed `index.html` — the committed file carries extra baked host fixes
+(`ra-palette-align`, `ra-font-consistency`, tablewrap scripts, back-link rewrite) that
+exist only in `index.html` and not in `book-skeleton.html`/`chapters/`. Regenerating
+from sources drops/reorders them. Patch `index.html` surgically; do not blind-regenerate.
+
+## 2026-12-19 — Added Ch 7b: multi-datacenter KV caching & data placement under regulation (user request)
+
+New chapter `ch7b` inserted between ch7 (compliance by region) and ch8: sources in
+`chapters/ch7b.html` + `book-skeleton.html`; published section inserted directly into
+`index.html` (body + one table-wrap script, palette style left to the single global block).
+Contents: why KV cache blocks are user data at rest (transfer/retention/erasure exposure);
+regulation→cache-topology consequence table (GDPR Ch. V, PIPL/DSL, HIPAA/BAA, PCI,
+sovereign/air-gap, erasure rights, TTL); recurring design consequences (jurisdiction-scoped
+pools, placement-aware routing, content-light keys, crypto-erasure propagation, TTL alignment);
+mermaid flow of jurisdiction-scoped pools; open questions; takeaways. Cross-links:
+`../applications/index.html#compliance-regulation-design` and in-book `#tco-calc`; the
+applications residency bullet now links back to `#ch7b` (both applications copies).
+Verified: gate 0 FAIL (wrap WARN class only), no duplicate ids, outline picks up Ch 7b,
+0 console errors.
+
+NOTE (open item): `rebuild_index.py` no longer reproduces the committed `index.html` from
+sources — the committed output carries host-side additions that exist only in it (the App E
+TCO calculator script, deduped ra-twrap/wrapfix/stickhead/font-consistency blocks). A rebuild
+from sources drops those. Fix by folding the host-side blocks back into the chapter sources
+(appE/ch7 etc.) or by making the pipeline post-process them; until then edit `index.html`
+directly and keep sources in sync by hand.
+
+## 2026-12-19 — Added Ch 7c: sovereign AI infrastructure deltas (user request)
+
+New chapter `ch7c` inserted after Ch 7b (regulation cluster): sources in
+`chapters/ch7c.html` + `book-skeleton.html`; published section inserted directly into
+`index.html` (pipeline divergence open item still applies: rebuild_index.py drops
+host-side dedupe blocks, so index.html is edited by hand and sources kept in sync).
+Contents: what sovereignty commits a stack to (residency as scheduling dimension,
+trust boundaries as hardware features); hardware-delta table by layer (site/facility,
+TEE compute, memory/cache, egress network, storage/keys, attestation roots);
+software-delta table by layer (placement, control plane, compliance-as-code,
+provenance/audit, CC runtime, key management, model strategy, egress/DLP); what
+changes in the reference racks (residency-pinned pod, TEE node, air-gapped profile,
+egress-gated leaf, key-custody unit); cost consequences (duplication multiplier stack,
+cross-ref App E calculator); open questions + takeaways. Cross-links: pointer sentences
+added at the end of Ch 7, Ch 7b, Ch 11 (sources + published); Ch 7c links to #tco-calc.
+Verified: gate 0 FAIL (wrap WARN class only), no duplicate ids, no unresolved anchors.
+- 2026-12-22 (host): added Ch 8 subsection "Who rents from SpaceX" (Starlink/Starshield/
+  launch renters with 2026 sources: AA/Lufthansa/Vietjet aviation, Angelicoussis/Maersk
+  maritime, Starshield+NRO+COMSUBLANT government, SoftBank/NTT/Spark mobile, NASA CCtCap +
+  391-operator rideshare census); rebuilt index.html via rebuild_index.py.

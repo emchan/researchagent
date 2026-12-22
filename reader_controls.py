@@ -23,6 +23,7 @@ Hand-maintained pages (llm, aihw, applications, tensorverify) are processed with
 the same :func:`inject` through ``apply_reader_controls.py`` (documented in
 PROGRESS.md because those pages have no generator).
 """
+import re
 
 THEME_KEY = "ra-theme"
 LAYOUT_KEY = "ra-layout"
@@ -668,3 +669,37 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
     # 4) behavior script: end of body
     html = html.replace("</body>", BEHAVIOR + "</body>", 1)
     return html
+
+
+def linkify(s):
+    """Wrap bare http(s) URLs appearing in TEXT nodes with anchors.
+
+    Shared fix for "urls missing links" (user reports 2026-12-22: disruptive,
+    evolution). Tag segments (attributes included) and script/style content are
+    left untouched; text inside existing anchors is not re-wrapped (anchor-depth
+    aware), so this is idempotent on already-linked pages."""
+    out = []
+    in_code = 0
+    depth = 0
+    for p in re.split(r'(<[^>]*>)', s):
+        low = p[:8].lower()
+        if low.startswith('<script') or low.startswith('<style'):
+            in_code += 1
+            out.append(p)
+            continue
+        if low.startswith('</script') or low.startswith('</style'):
+            in_code = max(0, in_code - 1)
+            out.append(p)
+            continue
+        if low.startswith('<a ') or low == '<a>':
+            depth += 1
+        elif low.startswith('</a'):
+            depth = max(0, depth - 1)
+        if in_code or p.startswith('<'):
+            out.append(p)
+            continue
+        if depth == 0:
+            p = re.sub(r'https?://[^\s<>"\']+',
+                       lambda m: '<a href="%s">%s</a>' % (m.group(0), m.group(0)), p)
+        out.append(p)
+    return ''.join(out)

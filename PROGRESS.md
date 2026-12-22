@@ -3443,3 +3443,141 @@ and workload-hardware co-evolution lenses applied):
 - researchagent-check-html (container, 375+1600): template + both outputs 0 FAIL; full gate on all 221 tracked HTML: 0 FAIL (WARN class = accepted dense-table wrap only).
 - Pending-items status: tensorverify→SPIR-V-port-summary.html link shipped in the merged validation wave (93cb0c9) ✓; theme parity ✓ (ec12e5c, verified 2026-12-19); table-wrap WARN class ✓ (9fd6183 census); isa-sage renamed away (no stale links) ✓.
 - Status: COMPLETE
+
+## 2026-12-21 17:43 CST — directive
+
+- Source: researchagent-podman.sh --directive (host atc@MagicNUC, branch main, image localhost/researchagent-dev:latest, model lmstudio-nimo/qwen/qwen4-35b-a3b)
+- Status: pending — goal mode (max 5 attempts). The container agent appends timestamped progress and finishes with a "- Status: COMPLETE" or "- Status: BLOCKED" entry below (append only).
+- Constraints: do not push to GitHub or any remote and do not merge branches for publication; leave changes uncommitted in the working tree for an external reviewer to inspect and push.
+
+Directive:
+> # Directive 2026-12-19: Agentomics — The Economics of the Agentic Economy
+> 
+> User request (verbatim, across renames tokenomics → Intellinomics → intellinomics →
+> ainomics → Agentomics): "Add a task called tokenomics that looks at token cost across
+> providers for various use cases such as rag, coding, long/short input and output. Also the
+> cost of spot instances for agentics and the cost of recompute. Some of this may overlap with
+> agentic ecosystem, move content where appropriate. Also consider what would have to change to
+> affect the tokenomics, e.g. larger accelerator memory to use fewer accelerator units, higher
+> cpu density to run more sandboxes. Update the readme to reflect this task and start the
+> research job." Final name and tagline: **Agentomics: The Economics of the Agentic Economy**;
+> scope is the amalgamation of "the economics of intelligence": tokenomics + Agentomics +
+> the cost of solving problems.
+> 
+> ## Research scope
+> 
+> 1. **Tokenomics:** cross-provider token cost by use case — RAG (long context in, short
+>    out), coding agents (long context in/out, tool-loop retries), chat (short/short), batch
+>    vs interactive, cache-hit vs cache-miss, committed-use/batch discounts. Providers:
+>    hosted APIs (OpenAI, Anthropic, Google, open-weight hosts) + self-hosted on rental
+>    silicon (baseline: `../token_ledger.json`).
+> 2. **Agentomics:** per-agent and per-sandbox cost (CPU density → sandboxes per dollar),
+>    agent-loop retry overhead, spot/preemptible fleets for snapshot-resumable agents
+>    (interruption risk as cost, checkpoint/resume cost), per-agent-task cost across
+>    providers and deployment modes.
+> 3. **Cost of solving problems:** cost per solved problem / benchmark task (Terminal-Bench,
+>    τ-bench, deep-research tasks); recompute vs cache vs store (KV cache, activations,
+>    checkpoints, RL rollouts, agent retries) with break-even points.
+> 4. **Levers:** what would have to change to move the price — larger accelerator memory
+>    (fewer accelerator units per workload), higher CPU density (more sandboxes per dollar),
+>    batching, quantization, speculative decoding, interconnect. Each as: what changes, by
+>    how much, what breaks.
+> 5. **Move overlapping content:** token-price/spot-price/recompute economics currently in
+>    `agentic-ecosystem` (Ch 16/17 spot-capacity tables, Appendix E TCO calculator) get a
+>    single canonical home here; agentic-ecosystem keeps fleet/rack TCO and links out. No
+>    duplicated price tables — cross-link instead.
+> 6. **Deliverable:** `agentomics/index.html`, self-contained interactive (provider ×
+>    use-case cost matrix, Agentomics sandbox/spot cost curves, cost-per-solved-task model,
+>    recompute-vs-cache model, lever-sensitivity controls), root-consistent theme + reader
+>    controls, back-link to root index at correct depth. Register in root `README.md`
+>    projects table + backlog table and `build_index.py` (host-side setup done; verify).
+> 7. Follow `../REPORTING.md`: `researchagent-check-html` gate 0 FAIL, adversarial
+>    doubleagent pass, table cells not wrapping >2 lines, theme/layout switchers present and
+>    persisted, back-links at correct depth, no push to any remote.
+> 
+> ## Acceptance
+> 
+> - Price cells dated + labeled claimed/measured/inferred; as-of date in report header.
+> - Canonical-home boundary with agentic-ecosystem stated in both READMEs; no duplicated
+>   price tables.
+> - Gate 0 FAIL; doubleagent pass recorded in `agentomics/PROGRESS.md`; root `PROGRESS.md`
+>   ends with `- Status: COMPLETE` or `- Status: BLOCKED`.
+
+- 2026-12-19 (host): agentomics scope extension recorded in agentomics/README.md +
+  agentomics/DIRECTIVE.md (benchmark-task cost matrix: agentics × LLM models on SWE-bench,
+  τ-bench, Terminal-Bench; TCO levers). Goal-mode job running (fetch_logs/agentomics-job.log).
+
+## 2026-12-21 23:50 UTC — directive pickup: Agentomics (container agent, attempt 1)
+
+- Picked up directive 2026-12-19 "Agentomics — The Economics of the Agentic Economy" from
+  this file's tail. State found: agentomics/ has README.md + DIRECTIVE.md + PROGRESS.md
+  (host-side scaffolding); root README.md projects+backlog tables, build_index.py, and root
+  index.html already register agentomics (host-side, verified consistent). agentomics/index.html
+  NOT yet generated; no sources/ yet; agentic-ecosystem cross-links to agentomics pending.
+- Uncommitted tree also carries an unrelated completed wave (agentic-ecosystem Ch 7b/7c
+  sovereign-infrastructure, done 2026-12-19 per backlog table) — left untouched except for
+  additive cross-links required by this directive (Ch 17 spot table + App E -> agentomics
+  canonical home).
+- Plan: (1) research dated primary-source prices (OpenAI/Anthropic/Google/open-weight hosts,
+  spot/preemptible tiers, Terminal-Bench/tau-bench solved-task costs, token_ledger.json
+  self-hosted baseline); (2) author agentomics generator + data -> agentomics/index.html
+  (self-contained interactive: provider x use-case matrix, sandbox/spot curves, cost-per-solved
+  model, recompute-vs-cache model, lever sliders; root palette + reader controls; back-link
+  ../index.html); (3) agentic-ecosystem cross-links (no duplicated price tables); (4) gates:
+  researchagent-check-html 0 FAIL, check-liquid, Playwright 375/1600 light+dark probes;
+  (5) adversarial doubleagent pass -> agentomics/PROGRESS.md; (6) final Status entry.
+  No commit/push/merge.
+
+## 2026-12-22 — Agentomics directive, attempt 2 of 5 (container agent): pickup + state survey
+
+- Picked up directive 2026-12-19 "Agentomics: The Economics of the Agentic Economy"
+  (root PROGRESS.md tail; agentomics/DIRECTIVE.md identical). Attempt 1 recorded only the
+  2026-12-21 23:50 UTC pickup entry; no agentomics deliverables existed at pickup:
+  agentomics/ = {README.md, DIRECTIVE.md, PROGRESS.md} only (host scaffolding), no
+  index.html, no sources/, no helpers/. Host-side registration verified present:
+  root README projects row + backlog row, build_index.py entry (slug agentomics,
+  published_url, exec-summary ONELINE).
+- This attempt: research dated primary-source prices -> author agentomics/sources +
+  generator -> agentomics/index.html; agentic-ecosystem Ch16/17 + AppE cross-links to the
+  canonical home; gates (check-html 0 FAIL, check-liquid, Playwright 375/1600 light+dark);
+  doubleagent pass -> agentomics/PROGRESS.md; final Status entry. No commit/push/merge.
+- Context hygiene per directive: tail/grep reads only on large files; generators + sources
+  carry state.
+- 2026-12-19 (host): fixed leaked/unescaped injected JavaScript (table-wrap injector
+  `<script>` open tag missing on 6 published pages: agentic-ecosystem index + MagicNUC
+  dated + appE/ch10 chapters, isagent dated, llm bonsai example) — wrapped raw IIFE text
+  in proper script tags; browser probe: zero console errors, table-wrap injection live.
+  Added permanent census check_leaked_js.py + doubleagent checklist entry (REPORTING.md,
+  podman.sh prompts).
+- 2026-12-19 (host): aihw syntax highlighting restored — .tok-* CSS block was nested
+  inside the page's first <style> (raw-text context) so its base rule was swallowed;
+  un-nested in aihw/index.html + findings mirror; probe confirms tok-kw #7c3aed light /
+  #c4b5fd dark with theme switching. REPORTING.md doubleagent checklist gains a
+  syntax-highlighting-visible bullet.
+
+## 2026-12-22 — Agentomics directive, attempt 5 of 5 (container agent): pickup + state survey
+
+- Picked up directive 2026-12-19 "Agentomics: The Economics of the Agentic Economy". State
+  found at pickup: agentomics/ = README.md + DIRECTIVE.md + PROGRESS.md + sources/
+  (prices-openai.md, live-fetched 2026-12-22) + helpers/make_agentomics_infographics.py +
+  infographics.html (verified). agentomics/index.html NOT yet generated; no other provider
+  sources; agentic-ecosystem published pages carry 0 agentomics references (README does).
+  Root registration verified present (README projects+backlog rows, build_index.py, root
+  index.html project section).
+- This attempt: (1) fetch dated primary-source prices (Anthropic, Google, open-weight hosts,
+  spot tiers, solved-task benchmarks) -> agentomics/sources/; (2) author generator ->
+  agentomics/index.html (provider x use-case matrix, sandbox/spot curves, cost-per-solved
+  model, recompute-vs-cache, lever sliders; reader controls via reader_controls.inject;
+  back-link ../index.html); (3) agentic-ecosystem ch17 spot table + appE TCO calculator
+  cross-links to canonical home (no duplicated price tables) + rebuild index; (4) gates
+  (researchagent-check-html 0 FAIL, check_leaked_js, Playwright 375/1600 light+dark);
+  (5) adversarial doubleagent pass -> agentomics/PROGRESS.md; (6) final Status entry.
+  No commit/push/merge.
+- 2026-12-22 (host): bare-URL linking class fixed repo-wide — shared reader_controls.linkify
+  (idempotent, anchor-depth aware) wired into disruptive/evolution/hwaccel/isagent generators
+  + in-place on tensorverify mains; census: 0 visible unlinked URL text nodes on all mains,
+  0 console errors. Doubleagent checklist (REPORTING.md + podman prompts) gains a
+  "bare URLs linked" census bullet.
+- 2026-12-22 (host): tracked follow added — Artificial Analysis (Google profile
+  /g/11z_xmm35n via user-supplied deep link): follows/artificial-analysis.md created
+  (who/relevance/feeds + initial post-log census) and listed in README Tracked follows.

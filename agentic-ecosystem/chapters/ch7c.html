@@ -1,0 +1,60 @@
+<style id="ra-palette-align">html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--line:#2a3550;--warn:#2c2412;--bg-primary:#0f1420;--bg-secondary:#171e2e;--bg-card:#171e2e;--text-primary:#e8ecf5;--text-secondary:#9fb0cc;--accent-blue:#5aa9ff;--border-color:#2a3550;--fg:#e8ecf5;--blue:#5aa9ff;--mut:#9fb0cc;--onaccent:#0f1420;--headink:#e8ecf5;--thead:#1b2438}}@media (prefers-color-scheme: light){html[data-theme="auto"]{--bg:#f6f8fc;--panel:#ffffff;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--line:#d6deef;--warn:#fff4cc;--bg-primary:#f6f8fc;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#17203a;--text-secondary:#4a5a7a;--accent-blue:#0b63d6;--border-color:#d6deef;--fg:#17203a;--blue:#0b63d6;--mut:#4a5a7a;--onaccent:#ffffff;--headink:#17203a;--thead:#eef2fa}}</style><style id="ra-wrapfix">body,td,th{overflow-wrap:break-word;word-break:break-word}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style><p style="margin:8px 12px;font-family:sans-serif"><a href="../index.html">← Back to main report</a></p>
+<h3>What sovereignty commits you to, in infrastructure terms</h3>
+<p>Sovereign AI is a jurisdiction's claim to control the full stack that produces and serves intelligence: data at rest and in flight, model weights, training and inference compute, cryptographic keys, and the audit trail that proves all of it. Regulation (the EU AI Act, China's two-stack market, sectoral rules in Ch 6 and Ch 7) and procurement (sovereign cloud, air-gapped national clusters) convert that claim into architectural requirements: residency becomes a scheduling dimension, trust boundaries become hardware features, and every "just use the nearest region" default becomes a compliance decision. Ch 7b covered one slice of this — where KV caches and stores may live; this chapter collects the full hardware and software delta list and where each delta lands in the physical stack (Ch 10–15).</p>
+<h3>Hardware deltas</h3>
+<span class="figure-label">Ch 7c / Hardware deltas by layer</span>
+<table>
+<caption>Layer, delta forced by regulation / compliance / sovereignty, why it is forced, stack reference (accessed 2026-12-19)</caption>
+<tr><th>Layer</th><th>Delta</th><th>Why it is forced</th><th>Stack reference</th></tr>
+<tr><td>Site &amp; facility</td><td>Residency-pinned sovereign datacenters; national grid, water, and permitting treated as sovereignty levers; jurisdiction borders as egress boundaries</td><td>Residency law, export controls, national AI strategy</td><td>Ch 14 facility checklist; Ch 15 reference racks</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Compute</td><td>Confidential-computing / TEE accelerators (HCC, SEV-SNP / CCA-class) for multi-tenant and cross-border trust; domestic or alternative silicon under export controls</td><td>Trust boundaries without physical separation; procurement sovereignty</td><td>Ch 11 rack design; Ch 24 vendor strategy</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Memory &amp; cache</td><td>Larger local KV offload and on-prem caches so residency-pinned and air-gapped inference never depends on a cross-border peer</td><td>Erasure and residency rules make peer caches a liability</td><td>Ch 12 memory; Ch 7b</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Network</td><td>Egress-filtered leaves and spines, border DLP, jurisdiction-aware sovereign WAN routing</td><td>Transfer restrictions; data-localization obligations</td><td>Ch 13 network flows</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Storage &amp; keys</td><td>Encrypted-at-rest stores with jurisdiction-pinned keys; HSM and crypto custody; crypto-erasure support</td><td>Erasure rights; key-custody law</td><td>Ch 7b erasure propagation</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Attestation</td><td>Per-jurisdiction roots of trust and attestation services; sovereign CA hierarchy</td><td>Attestation must verify against a local trust anchor, not a foreign one</td><td>Ch 11; Ch 17 orchestration</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+</table>
+<h3>Software deltas</h3>
+<span class="figure-label">Ch 7c / Software deltas by layer</span>
+<table>
+<caption>Layer, delta, why it is forced, stack reference (accessed 2026-12-19)</caption>
+<tr><th>Layer</th><th>Delta</th><th>Why it is forced</th><th>Stack reference</th></tr>
+<tr><td>Placement &amp; scheduling</td><td>Residency as a first-class scheduling constraint, not a post-filter; placement-aware routing tables reviewed like DPIAs</td><td>Transfer restrictions; erasure reach</td><td>Ch 7; Ch 17 orchestration</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Control plane</td><td>Sovereign / national cloud stacks and on-prem profiles; federation vs centralization chosen per workload class</td><td>Sovereignty procurement; jurisdiction control</td><td>Ch 8 who deploys what</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Compliance-as-code</td><td>Policy engines gating CI/CD and deploy: residency checks, model-card presence, logging completeness</td><td>Auditability obligations; EU AI Act logging duties</td><td>Ch 7 legal surface</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Provenance &amp; audit</td><td>Immutable audit logs, model cards, deletion certificates; eviction logs as erasure evidence</td><td>Erasure rights; provenance expectations</td><td>Ch 7b; App B confidence notes</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Confidential-computing runtime</td><td>Attested KV cache, encrypted cache blocks, cross-jurisdiction remote attestation</td><td>The TEE hardware delta needs a runtime that uses it</td><td>Ch 7b cache topology</td><td><span class="tag tag-unverified">unverified</span></td></tr>
+<tr><td>Key management</td><td>Sovereign key hierarchies, BYOK / HYOK, per-jurisdiction custody</td><td>Key-custody law; crypto-erasure</td><td>Ch 7b</td><td><span class="tag tag-reported">reported</span></td></tr>
+<tr><td>Model strategy</td><td>Open weights as a sovereignty hedge; national model registries; jurisdiction-scoped eval tooling</td><td>Export controls; procurement sovereignty</td><td>Ch 6 two-stack market</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+<tr><td>Egress &amp; DLP</td><td>Content-aware egress gates as a software layer over the network delta</td><td>Transfer restrictions; DLP obligations</td><td>Ch 13 network flows</td><td><span class="tag tag-estimate">estimate</span></td></tr>
+</table>
+<h3>What changes in the reference racks</h3>
+<ul>
+<li><strong>Residency-pinned pod variant:</strong> Ch 15 rack designs gain a profile where every component (compute, store, cache, keys) is jurisdiction-pinned and the pod has no cross-border data path by construction.</li>
+<li><strong>TEE node variant:</strong> TEE-capable accelerators replace plain PCIe cards in multi-tenant sovereign racks, at a measured throughput and memory penalty that belongs in the TCO model.</li>
+<li><strong>Air-gapped profile:</strong> no egress path at all; model and eval updates arrive by controlled media, so cache and store TTLs are enforced locally (Ch 7b TTL alignment).</li>
+<li><strong>Egress-gated leaf:</strong> the leaf/spine pair gains a DLP and transfer-filter stage (Ch 13), sized for compliance rather than for peak throughput.</li>
+<li><strong>Key-custody unit:</strong> HSM and key-custody hardware becomes a rack unit of its own, with its own audit trail and jurisdiction boundary.</li>
+</ul>
+<h3>Cost consequences</h3>
+<p>Sovereignty stacks a duplication multiplier on top of everything else: per-jurisdiction pools, TEE overhead, egress gates, key-custody hardware, and the cache hit-rate decay of jurisdiction-scoped pools (Ch 7b). The <a href="#tco-calc">App E TCO calculator</a> models ownership-versus-rental duplication but not cache hit-rate decay or TEE overhead; treat the multipliers together rather than adding them one calculator at a time.</p>
+<h3>Open questions</h3>
+<ul>
+<li>Whether TEE-accelerated inference will be accepted by regulators as a compliance boundary equivalent to physical residency. <span class="tag tag-unverified">unverified</span></li>
+<li>Whether open-weight sovereignty hedges survive export controls that reach weights as well as silicon. <span class="tag tag-unverified">unverified</span></li>
+<li>How sovereign key hierarchies interact with multi-jurisdiction attestation chains (who is the root of trust for a cross-border agent). <span class="tag tag-unverified">unverified</span></li>
+</ul>
+<div class="takeaways"><strong>Takeaways — Ch 7c</strong>
+<ul>
+<li>Sovereignty converts legal claims into architectural requirements: residency becomes a scheduling dimension, trust boundaries become hardware features, and routing defaults become compliance decisions.</li>
+<li>Hardware deltas concentrate in facility siting, TEE compute, egress-filtered network, storage encryption, and key custody; software deltas in placement, control plane, compliance-as-code, provenance, and the confidential-computing runtime.</li>
+<li>The reference racks and the TCO model both need a sovereignty profile; without one, the duplication multiplier is invisible until a border rule forces it.</li>
+</ul></div>
+<script id="ra-twrap">(function(){try{
+document.querySelectorAll('table,object').forEach(function(el){
+  var p=el.parentElement;
+  if(p && p.classList && p.classList.contains('ra-twrap'))return;
+  var d=document.createElement('div');d.className='tablewrap ra-twrap';
+  d.style.overflowX='auto';d.style.maxWidth='100%';
+  el.replaceWith(d);d.appendChild(el);
+});
+}catch(e){}})();</script><script>(function(){function raTwrapGo(){try{document.querySelectorAll("table").forEach(function(t){if(t.closest(".ra-twrap"))return;var w=document.createElement("div");w.className="tablewrap ra-twrap";w.style.overflowX="auto";w.style.maxWidth="100%";t.parentNode.insertBefore(w,t);w.appendChild(t);});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",raTwrapGo);else raTwrapGo();})()</script>;
