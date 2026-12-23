@@ -332,3 +332,16 @@ host-managed memory paths, not hardware coherence evidence. Canonical refs in ai
   mechanisms: HeteroBugDetect, SearchSYS, ISAAC, StepStone, FuzzGPU/cuFuzz, DiffSpec, swarms;
   practical discovery recipe for this repo's workloads); wired as hwaccel index panel; index
   regenerated.
+- 2026-12-23 (host): new doc panel training-collapse-hardware-causes.md — hardware reasons a
+  run dies/diverges: Llama 3 405B census (466 interruptions/54d, 419 unexpected, 78% hardware,
+  17.3%/GPU-year floor, MegaScale stragglers); numerics/rounding (attention entropy collapse,
+  BF16 FlashAttention gradient blow-up + broken row-sum conservation, MX-format multiplicative
+  gradient bias, quantization time-bomb spikes, fp16 loss-scaler overflow); SDC (AEGIS 35M
+  GPU-hours 18 incidents/13 GPUs/0.86% overhead, only 3/18 observable; SDCHUNTER aging +
+  data-dependent + unit-specific, microbenchmarks miss >60%; PinDrop 0.035% lifetime; Meta
+  Fleetscanner/Ripple/Hardware Sentinel; SpareTrain DMR 3-14%; AWS check-boundary table);
+  communication failures (NCCL watchdog catch-all, vendor err 249 flapping vs 129 retry
+  exhaustion + 3-bit NCCL_IB_RETRY_CNT truncation, dataloader starvation most common, ECN/PFC
+  mismatch hangs-under-load, flight recorder, stragglers, NVLink load/store stalls with no error
+  code); thermal/power/voltage droop/cosmic rays; collapse taxonomy table; index regenerated
+  (15 doc panels), gate 0 FAIL.

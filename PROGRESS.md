@@ -3621,3 +3621,51 @@ Directive:
 - 2026-12-23 (host): aihw topic 26 — interconnect signalling (NRZ/PAM4/PAM6/coherent/
   forwarded-clock), baud/Nyquist math, per-interconnect width×rate table (NVLink/PCIe/UCIe/
   HBM/Ethernet/IB/CXL), parallel-bit shrinkage, pJ/bit energy, FEC latency; steering line added.
+- 2026-12-23 (host): aihw topic 27 — AI-assisted design economics: cheap generation /
+  expensive validation (verification paradox, Jevons shape), why AI output is hard to trust
+  (self-generated evidence, hallucination last-mile, SMT-feedback asymmetry), the seven-layer
+  trust stack (independent evidence, formal backstop, coverage gates, provenance/certificates,
+  scoping/human gates, security verification, honest evaluation); steering line added.
+- 2026-12-23 (host): disruptive chapter 20 (20-ai-verifying-traditional-software-and-found-bug-scale.md):
+  AI verifying traditional software (DafnyPro 86% DafnyBench; TESTDAFNY 98.2% with test-oracle specs;
+  DafnyCOMP compositional near-zero; VERINA proof 4.9%; VeriBench SCSC 0.42/0.36/0.23; verification
+  != improvement guidance per NFM'26) + AI-found security bugs in deployed systems (Anthropic CVD
+  5,279/1,424/910; CSA fix-supply shortfall +11,813 findings vs +15 fixes; BigSleep 94% vs syzbot 26%
+  vs XBOW 12%; PageBreak 500+ XSS near-zero FP; ENISA 95% TP; MDASH 9,791->99->55; handling pattern:
+  precision-first triage, runtime validation, human-gated deploy, disclosure as throughput policy).
+  17 refs; gate 0 FAIL. Also fixed source 19: References pipe table (18 refs, census shortfall cleared)
+  + relative-link depth corrected (../../ -> ../) so gates pass; disruptive index regenerated (20 chapters).
+- 2026-12-23 (host): applications README — bug-lifecycle section: frontier-lab discovery pipelines
+  + fix-rate funnel (curation beats volume: 94% vs 5-26%), backporting economics (stable-tree
+  concentration, 51-day propagation, old≠reliable), validation-window collapse (TTE 63d→-7d,
+  39.5% exploited on CVE day), AI-developed trust cases (DiffTestGen/DiffSpec/Cleverest/OSS-Fuzz-Gen),
+  AI adversary + co-evolution (SysEvolve, CyberArena, TSE equilibrium), cat-and-mouse resolution
+  (fix throughput is the game; legacy internet-facing tail is the battleground).
+- 2026-12-23 (host): academy chapter 13 (13-agent-harnesses-subagents-swarms.md): harness = five
+  responsibilities (loop/tools/context/permissions/persistence); subagent-as-process (context
+  isolation, 1-2k distilled returns, 25-thread cap, 3-10x token cost, capability-saturation
+  threshold 94% prediction); swarm topologies as IPC patterns (handoff/blackboard/debate/pipeline);
+  decision rule (single first, breadth not depth, verifier beats consensus); curriculum table rows
+  11-13 added + note paragraph; index regenerated (15 chapters), gate 0 FAIL.
+- 2026-12-23 (host): applications bug-lifecycle — AI-backporting literature subsection added
+  (FixMorph/TSBPORT/PortGPT/MIGGPT/PatchGPT/AUTOSSEL/ToB-Codex; backlog quantified from vulns.git;
+  selection-vs-execution split; human stays in the submit seat).
+- 2026-12-23 (host): academy chapter 14 (14-network-topologies-fat-tree-dragonfly-torus.md):
+  topology zoo + topology→collective mapping; rail alignment/ECMP entropy (Hedera 60.8% vs 2.5%);
+  torus bisection N^(1/d) and the all-to-all mismatch (twisted ≤2x, STON supernodes); MoE
+  dispatch/combine (DeepEP/IBGDA, hierarchical NVLink-first, EP-aware topology, INC-MoE in-network,
+  UBEP); training parallelism→topology dimensions (hybrid 1ms AR); reconfigurable topologies
+  (TPU v4 OCS, Morphlux photonic, RFold); curriculum row + note updated; index regenerated
+  (16 chapters), gate 0 FAIL.
+- 2026-12-23 (host): hwaccel doc panel training-collapse-hardware-causes.md — hardware reasons
+  training collapses (numerics/rounding/NaN/SDC/comm failures/thermal): production censuses
+  (Llama 3 419 unexpected interruptions, 78% hardware, 17.3%/GPU-year; MegaScale stragglers),
+  arithmetically-induced instability (attention entropy collapse, BF16 FA gradient blow-up, MX
+  bias, quantization time-bombs), SDC detection machinery (AEGIS/SDCHUNTER/PinDrop/SEVI/SpareTrain
+  /Meta fleet tools), NCCL failure taxonomy (watchdog catch-all, vendor err 249/129, retry-count
+  truncation, flight recorder), collapse taxonomy table; hwaccel index regenerated (15 panels),
+  gate 0 FAIL.
+- 2026-12-23 (host): disruptive chapter 21 — AI designs hardware (autonomous / assisting / finding
+  hardware bugs); three loops separated, AlphaChip + CACM contest, L0-L5 ladder, OpenAI×AMD 14% PPA,
+  ChipNeMo/copilots, RTL bug-finding (LocFree/AssertSolver/SAiGE/BugGen) + First Silicon/RTLReviewBench
+  asymmetry; 25 refs; gate 0 FAIL.

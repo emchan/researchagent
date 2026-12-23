@@ -860,3 +860,15 @@ Generator now auto-appends these shortfall notes to each venue's criterion strin
   by make_disruptive_html.py linkify() (anchor-depth aware, skips script/style and
   existing anchors); regenerated index.html + dated copy; probe: 485 http hrefs, 0 nested,
   0 console errors.
+- 2026-12-23 (host): disruptive chapter 21 (21-ai-designs-hardware-autonomous-assisted-bug-finding.md)
+  — AI designs hardware, three loops separated: autonomous (AlphaChip RL placement, TPU v5e→Trillium
+  10→25 blocks / 3.2%→6.2% wirelength; CACM meta-analysis contest: RePlAce 30-35% better, Google 1.35×,
+  Circuit Training 32.31h vs annealing 12.5h vs Cadence 0.05h; L0-L5 autonomy ladder; Cadence ChipStack
+  "bounded Level 5", Synopsys AgentEngineer 7+1 agents + GPT-Synopsys, Siemens Fuse; OpenAI×AMD 14% PPA
+  on flagship GPU IP, ~1yr progress in <5mo), AI aiding designers (NVIDIA ChipNeMo/Bug NeMo on all-NVIDIA-GPU
+  docs, Synopsys.ai copilots 2-5×, Markov "narrow areas / low end of flow / still lots of human guidance"),
+  AI finding hardware bugs (LocFree Top-1 76.8%, AssertSolver 88.54% pass@1, PRO-V-R1 57.7%, TODAES ~60%
+  OpenTitan, SAiGE 15 bugs/7 modules PULP Ara 18/18, BugGen 500 bugs/104 new; RTLReviewBench >5 false
+  rejections/missed bug; First Silicon 20.9% clean-catch, 54/84 caught by none, 0/3 post-cutoff; VGMA 73.3%
+  injected vs 5.6% real); 25 references; cross-links 07/20/10/15/19 + hwaccel hw-dependent-bugs/training-collapse.
+  Regenerated disruptive index (census 21=25 PASS); gate 0 FAIL.

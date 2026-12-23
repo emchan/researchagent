@@ -35,7 +35,11 @@ instead of being dumped on the reader at first contact.
 | 7 | Quantum computing | `sources/07-quantum-computing.md` | qubits/superposition/entanglement/interference, error correction, relations to AI and crypto (PQC migration), simulation applications, big players by modality |
 | 8 | Networking and collectives | `sources/08-networking-and-collectives.md` | all-reduce/all-gather/reduce-scatter/all-to-all, ring vs tree collectives, NVLink/InfiniBand/Ethernet fabrics, MoE dispatch/combine |
 | 9 | Textbook CPUs: MIPS and RISC-V | `sources/09-textbook-cpus-mips-riscv.md` | the five-stage pipeline, instruction encodings (MIPS R/I/J vs RISC-V R/I/S/B/U/J), x0=zero, RISC-V modular extensions (M/A/F/D/C/V), hazards and forwarding, per-stage contracts and the circuits under them (6T SRAM, carry-lookahead adders, forwarding muxes), dual/multi-sourcing of ISA/core/foundry/toolchain |
-| 10 | A textbook open-source GPU: Vortex | `sources/10-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDOM), GPU terminology across vendors, Vortex vs commercial memory hierarchy, functional-unit inventory, workgroup/wavefront dispatch and scheduling, memory access and the host path, dual/multi-sourcing |
+| 10 | A textbook open-source GPU: Vortex | `sources/10-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDPS'24) |
+| 11 | From `torch.mm()` to the doorbell | `sources/11-pytorch-gemm-dispatch-to-doorbell.md` | the eight worlds a GEMM crosses: dispatcher → math library / Triton JIT → MLIR layers → PTX/SASS → pushbuffer/GPFIFO/doorbell → HW scheduler → completion notify; the launch-latency budget |
+| 12 | gVisor vs User Mode Linux | `sources/12-gvisor-vs-user-mode-linux.md` | two userspace kernels, two resource models: UML virtualizes hardware (VM-shaped footprint), gVisor treats resources as threads/mappings (process-shaped, container-fast) |
+| 13 | Agent harnesses, subagents, and swarms | `sources/13-agent-harnesses-subagents-swarms.md` | the harness's five responsibilities; subagent-as-process (context isolation, distilled returns); swarm topologies as IPC patterns; the token-cost decision rule |
+| 14 | Network topology: fat tree, dragonfly, torus | `sources/14-network-topologies-fat-tree-dragonfly-torus.md` | which collective each topology makes cheap; rail alignment and the ECMP entropy paradox; torus bisection N^(1/d) and the all-to-all mismatch; MoE dispatch/combine and EP-aware placement; reconfigurable topologies (OCS/photonic) |
 | 98 | Kernel Academy track | `sources/98-kernel-academy.md` (generated) | 24 kernel families from first principles: concept diagram, plain Python reference code, why it matters, substitutes, compute/memory-bound character |
 
 Chapters 1–5 are the linear spine (each assumes the previous ones; Chapter 3's matmul is
@@ -43,7 +47,11 @@ Chapter 4's training work and Chapter 5's transformer). Chapter 6 bridges to the
 Academy track, which assumes Chapters 1–5. Chapter 7 stands alone after Chapter 3.
 Chapters 9–10 are the "open the hood" pair: Ch.9 teaches the CPU discipline on MIPS and
 RISC-V, Ch.10 applies the same lens to a full-stack open GPU (Vortex), and both feed the
-Kernel Academy track and Ch.2/Ch.6.
+Kernel Academy track and Ch.2/Ch.6. Chapter 11 follows one GEMM from `torch.mm()` to the
+doorbell (the systems view of the whole stack); Chapter 12 compares the two userspace-kernel
+sandbox models (gVisor vs UML); Chapter 13 turns the lens on the agent harness itself —
+harness → subagents → swarms as memory hierarchy → processes → IPC; Chapter 14 maps network
+topology (fat tree, dragonfly, torus) onto collective, training, and MoE-inference cost.
 
 ## Where each subproject plugs in
 

@@ -234,3 +234,21 @@ No other files changed (isagent/tensorverify inherit via family-level coverage).
   2022 NVSwitch slides, NVIDIA docs, fs.com, Nokia P802.3dj, photonstek/aicassindra, PCI-SIG,
   Synopsys/Teledyne, sipi.work, JEDEC JESD270-4, vendor HBM pages. findings-qwen4-35b-a3b.html
   predates this addition (static 2026-12-09 writer artifact); README is the source of truth.
+
+## 2026-12-23 (host): AI-assisted design economics topic added
+- aihw/README.md topic 27: verification paradox (60–70% of effort is verification; agent
+  variant explosion grows it — Jevons shape); why AI-generated design is hard to trust
+  (hallucination last-mile, self-generated evidence weak: FIXME testbenches <50% coverage,
+  ~30% errors undetected; SMT counterexamples don't improve LLMs — verifier/generator fail
+  differently); the trust stack (independent evidence: author-independent mutants, mutation
+  kill-rate metrics, exhaustive ground truth; formal backstop: TheoremV Lean equivalence, SMT
+  direct synthesis, custody-invariant proofs; coverage-as-gate: UVMarvel 95.65%, FIXME
+  benchmarks; workflow/provenance verification: typed evidence certificates, hash-chained
+  verdicts, reproducibility; scoping/human gates: module-scoped review 54/54 vs whole-design
+  3/6; security verification: CWE→SVA, Trojan insertion as design-time supply chain; honest
+  evaluation with ablations); economic reading (value shifts to evidence/certification;
+  verification expertise is the bottleneck skill). Sources: UCSD Cognitive Silicon workshop,
+  DAC'26 (PRO-V-R1, UVMarvel), IEEE surveys, arXiv 2612.18509/2611.36857/2611.25339/
+  2610.10580/2405.07061, AAAI'26 FIXME, Research Square trust layer, Semiengineering
+  2026-12, Chip Dispatch 2026-12-21. Cross-links: aihw topic 26, disruptive 19, hwaccel
+  containerization-open-problems, llm numerics note.

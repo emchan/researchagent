@@ -1,15 +1,59 @@
 # Changelog
 
-Generated 2026-12-23 from the working tree on branch `main` (664 commits). Commit hashes link to https://github.com/emchan/researchagent/commit/<hash>; working-tree entries link by relative path. Published site: https://emchan.github.io/researchagent/.
+Generated 2026-12-23 from the working tree on branch `main` (665 commits). Commit hashes link to https://github.com/emchan/researchagent/commit/<hash>; working-tree entries link by relative path. Published site: https://emchan.github.io/researchagent/.
 
 ## Working tree (uncommitted)
 
-_clean tree_
+### PROGRESS.md
+
+- `modified` [PROGRESS.md](PROGRESS.md)
+
+### academy
+
+- `modified` [academy/PROGRESS.md](academy/PROGRESS.md)
+- `modified` [academy/README.md](academy/README.md)
+- `modified` [academy/academy-qwen4-35B-A3B-2026-12-23.html](academy/academy-qwen4-35B-A3B-2026-12-23.html)
+- `modified` [academy/index.html](academy/index.html)
+- `new` [academy/sources/13-agent-harnesses-subagents-swarms.md](academy/sources/13-agent-harnesses-subagents-swarms.md)
+- `new` [academy/sources/14-network-topologies-fat-tree-dragonfly-torus.md](academy/sources/14-network-topologies-fat-tree-dragonfly-torus.md)
+
+### aihw
+
+- `modified` [aihw/PROGRESS.md](aihw/PROGRESS.md)
+- `modified` [aihw/README.md](aihw/README.md)
+
+### applications
+
+- `modified` [applications/PROGRESS.md](applications/PROGRESS.md)
+- `modified` [applications/README.md](applications/README.md)
+
+### changelog.md
+
+- `modified` [changelog.md](changelog.md)
+
+### disruptive
+
+- `modified` [disruptive/PROGRESS.md](disruptive/PROGRESS.md)
+- `modified` [disruptive/disruptive-research-qwen4-35b-a3b-2026-12-08.html](disruptive/disruptive-research-qwen4-35b-a3b-2026-12-08.html)
+- `modified` [disruptive/index.html](disruptive/index.html)
+- `modified` [disruptive/sources/19-trusted-foundry-secure-packaging.md](disruptive/sources/19-trusted-foundry-secure-packaging.md)
+- `new` [disruptive/sources/20-ai-verifying-traditional-software-and-found-bug-scale.md](disruptive/sources/20-ai-verifying-traditional-software-and-found-bug-scale.md)
+- `new` [disruptive/sources/21-ai-designs-hardware-autonomous-assisted-bug-finding.md](disruptive/sources/21-ai-designs-hardware-autonomous-assisted-bug-finding.md)
+- `new` [disruptive/sources/22-ai-codesigns-hardware-and-software.md](disruptive/sources/22-ai-codesigns-hardware-and-software.md)
+
+### hwaccel
+
+- `modified` [hwaccel/PROGRESS.md](hwaccel/PROGRESS.md)
+- `modified` [hwaccel/helpers/make_findings_html.py](hwaccel/helpers/make_findings_html.py)
+- `modified` [hwaccel/index.html](hwaccel/index.html)
+- `new` [hwaccel/docs/training-collapse-hardware-causes.html](hwaccel/docs/training-collapse-hardware-causes.html)
+- `new` [hwaccel/docs/training-collapse-hardware-causes.md](hwaccel/docs/training-collapse-hardware-causes.md)
 
 ## Committed history
 
-### 2026-12-23 (2 commits)
+### 2026-12-23 (3 commits)
 
+- [23b7618](https://github.com/emchan/researchagent/commit/23b7618) changelog: regenerate post-merge (664 reachable commits incl. draft lineage)
 - [81e357e](https://github.com/emchan/researchagent/commit/81e357e) merge draft (stale unrelated-history lineage; main tree kept, draft tip preserved via backup branch)
 - [19ae4ff](https://github.com/emchan/researchagent/commit/19ae4ff) host wave: hwaccel doc panels (hw-bugs/agent-discovery, container-agent-path, dpu-ipu-nic + Vera/BlueField agent protection, containerization problems, network isolation), academy ch11-12 (GEMM dispatch-to-doorbell, gVisor vs UML), llm numerics note, disruptive 19 trusted foundry/packaging, agentomics subproject + TCO calculator, evolution, tensorverify SPIR-V increments, changelog generator, root search/outline/date fixes, gate race fix
 
