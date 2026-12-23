@@ -2893,6 +2893,104 @@ agentic-ecosystem; `check` current version + event + formula + scope + accuracy 
       widths); JEDEC JESD270-4 + Samsung/Micron/SKH HBM4 pages (2,048-bit, 32 channels, pin
       rates); themodelpress HBM arithmetic table (width × rate ÷ 8).
 
+27. **Analyze AI-assisted design economics: cheap generation, expensive validation, and the
+    trust stack.** AI collapses the marginal cost of *producing* design artifacts (RTL,
+    testbenches, constraints, floorplans, scripts — days instead of months) but can raise the
+    *total* cost of a design, because validation was never the cheap part and AI changes its
+    shape. Cover:
+    - **The verification paradox.** 60–70% of chip-design effort is already verification
+      (PRO-V-R1 DAC'26; UVMarvel DAC'26; LLM-Assisted Circuit Verification survey: "up to
+      70% of the development cycle"). Agents generate *more variants* through aggressive
+      exploration, so verification workload grows even as design productivity rises (UCSD
+      Cognitive Silicon workshop 2026: "AI-generated RTL may increase verification burden
+      rather than decrease it"). Jevons shape: cheaper designs → more designs → more
+      validation; the bottleneck moves from "can we write it" to "can we trust it".
+    - **Why AI-generated design is hard to trust.** Generation is syntactically fluent but
+      semantically unreliable where it matters: temporal reasoning, state-space management,
+      and open-loop hallucination are the "last mile" failures (Agentic AI for Chip Design
+      Verification: Failure Modes, IEEE 2026). Self-generated evidence is a weak foundation —
+      the generator validates its own work: LLM-generated testbenches fell below 50% line/
+      toggle coverage on FIXME (AAAI'26), and ~30% of errors went undetected behind
+      low-coverage testbenches; simulation gates killed only 76% of 399 netlist mutants in the
+      PQC post-quantum port study (arXiv 2611.25339). A passing formal check does not prove
+      the *assertion* captures intent (arXiv 2612.18509: mutation kill rate 66.7% → 88.9%
+      only after two harness revisions). And counterexample feedback from SMT solvers does not
+      improve LLM performance — effective validation ≠ effective improvement guidance
+      (Artificial Incorrectness, NFM 2026): the verifier and the generator fail differently,
+      so agreement between them is not evidence.
+    - **New process questions the artifacts don't answer.** For agentic flows: did the agent
+      use the correct input data? Did it invoke authorized tools? Did it follow the required
+      methodology? Did it modify the specification? Can its work be reproduced? (SemiAnalysis
+      / Semiengineering "What It Will Take To Trust AI In Chip Design", 2026-12). An agent's
+      explanation of its own actions is not evidence that the actions were correct.
+    - **What must be done — the trust stack, layered:**
+      1. **Independent evidence.** Author-independent mutants and negative controls: a gate
+         counts only if shown able to fail (PQC study: mutation testing, fault mutants);
+         mutation-based assertion-adequacy measurement (arXiv 2612.18509: kill rate as the
+         metric, not pass/fail); differential simulation against golden/reference models
+         (TheoremV's Speculated IRs filter bad candidates this way); exhaustive ground truth
+         where feasible (trust-layer study: 581/581 non-equivalent mutants refuted vs 146/300
+         rare-trigger bugs missed by 4,096-vector random simulation).
+      2. **Formal methods as the backstop, not the oracle.** Equivalence checking of generated
+         RTL against high-level references (TheoremV: Lean 4 proof chains across the
+         abstraction gap); SMT for direct synthesis where correctness is decidable (Artificial
+         Incorrectness: SMT beats LLMs on functional correctness); formal checks for
+         custody/security invariants (PQC study: planted key-custody flaws caught 20/20 by
+         formal checks, only 3/20 by scoped LLM review); bounded proofs with replayed
+         counterexample witnesses.
+      3. **Coverage as a gate, not a report.** Functional/line/toggle/code coverage thresholds
+         tied to sign-off; coverage-guided stimulus generation closing the loop
+         (ChatTest spec-feature→stimuli; GoGoTB coverage bins→named behaviors; SHARP coverage
+         gaps→HLS artifacts; UVMarvel: 95.65% average coverage, days→4.5 h automated);
+        FIXME-style end-to-end benchmarks (747 tasks across spec comprehension, reference
+         models, testbenches, assertions, debugging) to measure, not assume.
+      4. **Workflow/provenance verification.** Typed evidence certificates with hash-chained
+         verdicts (A Trust Layer for AI-Native EDA: function/timing/power-yield/physical/
+         routability/thermal claims each get a verdict + evidence class, checked by an
+         independent checker); provenance tracking of inputs, tool invocations, spec edits;
+         behavioral auditing of agent actions; reproducibility requirements (same seed/tool
+         versions → same artifact). EDA sign-off extends from checking artifacts to checking
+         the *process* that produced them.
+      5. **Scoping and human gates.** Module-scoped review catches what whole-design review
+         misses (PQC study: module-scoped LLM review caught every known flaw in 54/54 sessions;
+         undirected whole-design review only 3/6 and 1/6); engineers check LLM trace
+         explanations against evidence rather than trusting them; senior-architect judgment
+         stays on consequential decisions (Chip Dispatch panel 2026-12-21: formal methods
+         remain hard for average engineers; AI may make them usable).
+      6. **Security verification in the loop.** AI-assisted threat modeling, asset
+         identification, test-plan generation, countermeasure reasoning (AI-Assisted Hardware
+         Security Verification survey, IEEE 2026, NVDLA case study); CWE-aware generation
+         (DIVAS: spec→CWE→SVA); training-data contamination and Trojan-style insertion are
+         design-time supply-chain questions — cross-link [disruptive 19 trusted foundry /
+         secure packaging](../disruptive/sources/19-trusted-foundry-secure-packaging.md):
+         the same trust-boundary logic applies to the *design* pipeline as to the fab.
+      7. **Honest evaluation.** Report inference + verification runtime, tool calls, refinement
+         iterations, and human intervention; controlled ablations isolating each technique's
+         contribution (LLM-Integrated Hardware Design Verification survey, arXiv 2610.10580);
+         benchmarks that include verification, not just generation (FIXME; RTLBench-style).
+    - **Economic reading.** Value shifts from writing logic to *evidence*: certification,
+      sign-off, and audit become the product differentiators; verification expertise becomes
+      the bottleneck skill; juniors gain architectural exposure earlier (Chip Dispatch panel);
+      token expense rises with productivity (Davidmann). The design that is cheap to generate
+      is only trustworthy if the validation stack above is bought *independently of the
+      generator* — otherwise the industry trades expensive human verification bugs for cheap
+      machine-generated ones at scale.
+    - Sources: UCSD Cognitive Silicon Design workshop (vlsicad.ucsd.edu, 2026-05); PRO-V-R1 +
+      UVMarvel (DAC'26); LLM-Assisted Circuit Verification survey (IEEE 2026); A Survey on
+      LLM-Integrated Hardware Design Verification (arXiv 2610.10580); Agentic AI for Chip
+      Design Verification: Failure Modes (IEEE 2026); Agentic Chip Design survey (2026-10);
+      Quality-Aware Formal Verification of LLM-Generated RTL Assertions (arXiv 2612.18509);
+      TheoremV (arXiv 2611.36857); Artificial Incorrectness (NFM 2026); From FIPS to FPGA with
+      LLM Agents (arXiv 2611.25339); FIXME (AAAI'26); A Trust Layer for AI-Native EDA
+      (Research Square 2026-11); What It Will Take To Trust AI In Chip Design (Semiengineering
+      2026-12); 10× Bigger Verification Problems (Chip Dispatch 2026-12-21); LLM-assisted
+      Bug Identification for Verilog (ACM TODAES 2025, OpenTitan ~60% correction); AI-Assisted
+      Hardware Security Verification survey (IEEE 2026); arXiv 2405.07061 (LxM chip-design
+      security/trustworthiness). Cross-links: aihw topic 26 (signalling),
+      [disruptive 19](../disruptive/sources/19-trusted-foundry-secure-packaging.md) (supply-chain
+      trust), hwaccel containerization-open-problems (sandbox substrates), llm numerics note
+      (per-architecture numerics).
+
 ## Hardware source map
 
 ### Hardware analysis, industry research, and journalism
@@ -4713,3 +4811,6 @@ date; source revision dates should come from documents, not invented.
 - 2026-12-23 (user): aihw interconnect — discuss signalling (NRZ, PAM4, coherent,
   forwarded-clock), symbol rate / Nyquist frequency, and number of parallel bits per
   interconnect generation (topic 26).
+- 2026-12-23 (user): AI-assisted design economics — AI makes design inexpensive but may
+  incur higher validation cost; lay out what must be done for AI-assisted design to be
+  trustworthy (topic 27: verification paradox, trust stack).

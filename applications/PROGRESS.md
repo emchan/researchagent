@@ -176,3 +176,22 @@ under regulation), added the same day.
   disclosed 2026 incidents (trust-handoff/config poisoning, permission-policy rewrite, egress
   misconfig, socket/privileged escape, harness self-modification, kernel/VMM), mitigations, and
   this repo's deliberate trade; 15 anchored sources.
+- 2026-12-23 (host): added "Bug lifecycle: discovery, backporting, validation, adversary,
+  cat-and-mouse" section — frontier-lab discovery pipelines (Google Naptime→BigSleep→PageBreak→
+  Fortify: 13-year sandbox escape, 500+ XSS near-zero FP; BigSleep 94% vs syzbot 26% vs XBOW 12%
+  fix rates; Anthropic CVD 5,279/1,424/910; MDASH 9,791→99→55; AIxCC 54 found/43 patched; ENISA
+  95% TP); backporting economics (4.19: 30,109 patches, Levin+KH ~96%; 3.10: 6,597 backports,
+  1,310 post-year-3, 99.86% success; UT Austin: 149/mo, 51-day propagation, 97.5% unmodified);
+  validation window collapse (39.5% exploited on CVE day; TTE 63d→5d→-7d; DBIR 43d median, 26%
+  remediated; CISA older>recent); AI trust cases (DiffTestGen 78.2% PRs, DiffSpec 1,901 tests,
+  Cleverest <2min = WAFLGo 24h, OSS-Fuzz-Gen 87%/81% SR, 15 new vulns); AI adversary (SysEvolve
+  257 CVEs→1,148 ranges, CyberArena/WarBench/BountyBench, TSE non-monotonic equilibrium); cat-and-
+  mouse resolution (discovery commodity → fix throughput is the game; old internet-facing software
+  is the asymmetric battleground). applications-research HTML predates this (static 2026-12-08
+  writer artifact); README is the source of truth.
+- 2026-12-23 (host): bug-lifecycle section — "AI backporting: research and practice" subsection:
+  FixMorph (ISSTA'21, 75.1%), PatchNet (TSE'21), AUTOSSEL (Levin, in production, embeddings +
+  multi-LLM voting), TSBPORT (CCS'23, 87.59%), PatchScope (FSE'25), PortGPT (S&P'26, 89.15%/62.33%,
+  9/18 merged upstream), MIGGPT (NeurIPS'25, 74.07%), PatchGPT (FMSE'26, 50.96%), MSR'24 porting
+  practices, Trail of Bits×Codex (149 CVE fixes, ~30min/backport, unfixed-CVE-per-branch table,
+  95% LTS installs); selection-vs-execution maturity split; kernel ML policy forming (LWN 2025-12).

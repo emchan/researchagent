@@ -1321,11 +1321,13 @@ def main():
             ("dpu-ipu-nic-containers", "BlueField vs IPU vs AMD NICs (agentic containers)", "docs/dpu-ipu-nic-containers.md"),
             ("containerization-open-problems", "Agentic containerization open problems", "docs/containerization-open-problems.md"),
             ("hw-dependent-bugs", "Hardware-dependent bugs & agent discovery", "docs/hw-dependent-bugs-agent-discovery.md"),
+            ("training-collapse", "Training collapse: hardware causes", "docs/training-collapse-hardware-causes.md"),
             ("snippets", "Snippets", "docs/snippets.md")]
     tab_ids = {"summary", "findings", "infographic", "kernels", "collectives", "drivers",
                "dispatch", "authors", "dependencies", "callgraph", "network-isolation",
                "container-agent-path", "hygon-xpu", "dpu-ipu-nic-containers",
-               "containerization-open-problems", "hw-dependent-bugs", "snippets"}
+               "containerization-open-problems", "hw-dependent-bugs", "training-collapse",
+               "snippets"}
     heading_ids = set(tab_ids)
     panels = []
     for key, label, path in docs:

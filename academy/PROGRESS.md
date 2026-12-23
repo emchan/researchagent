@@ -23,3 +23,23 @@
   contracts, circuits, multi-sourcing; §10.9–10.12 Vortex functional units, dispatch,
   scheduler, memory/host path, multi-sourcing); academy/README.md curriculum rows updated;
   academy/index.html regenerated.
+- 2026-12-23 (host): chapter 13 — agent harnesses, subagents, and swarms: harness's five
+  responsibilities (loop control, tool schemas, context management, permissions/sandbox,
+  persistence); subagent-as-process (context isolation, tens-of-thousands→1-2k token
+  distillation, 25-thread cap, one-level delegation, 3-10x/15x token cost, capability-
+  saturation threshold predicting 94% of SWE-bench/Terminal-Bench configurations); swarm
+  topologies as systems patterns (handoff=exec, blackboard=shared memory, debate=RPC
+  broadcast, pipeline=make); decision rule (single first, breadth not depth, isolation is
+  the product, verifier beats consensus, budget before fork); curriculum table + note
+  updated; index regenerated (15 chapters), gate 0 FAIL.
+- 2026-12-23 (host): chapter 14 — network topology: fat tree, dragonfly, torus: topology-zoo
+  table (direct vs indirect, routing, diameter, bisection scaling, production examples); topology→
+  collective mapping (ring native on torus, all-to-all the torus weak spot, ECMP entropy paradox
+  60.8% vs 2.5% Hedera, rail-optimized 91.0us zero-variance vs fat-tree 10.42x worst); training
+  (rail alignment = NIC i on rail i leaf, SuperPOD SU arithmetic, PXN, Meta DCQCN→receiver-driven
+  admission, oversubscription budget, parallelism→torus dimensions, hybrid AR 1ms vs 4.83s);
+  MoE inference (two all-to-alls per block ~7KB, DeepEP/IBGDA GPU-initiated, hierarchical
+  NVLink-first dispatch, EP-aware topology, INC-MoE in-network −33/43%, UBEP −52.4%, TP16EP2 vs
+  TP2EP16 3.68-4.35x); other applications (HPC dragonfly/torus, embeddings N^(1/2)→N^(2/3),
+  multi-tenancy Morphlux/RFold, reconfigurability frontier); curriculum row added; index
+  regenerated (16 chapters), gate 0 FAIL.

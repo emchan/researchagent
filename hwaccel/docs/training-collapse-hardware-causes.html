@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang=en><head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Non-CUDA Hardware Optimization — training-collapse-hardware-causes</title>
+<style>
+
+:root{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--brand1),var(--brand2));color:var(--headink);padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:var(--panel2);border-bottom:1px solid var(--line)}
+#findbar{padding:10px 24px 0;position:relative}
+#find{max-width:680px;position:relative}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid var(--focusring);outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
+#sectionhits button:hover,#sectionhits button.on{background:var(--hitbg)}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:6px}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
+main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+input#q{min-width:280px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--thead);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{background:var(--theadhover)}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
+td.notes{max-width:420px;color:var(--ink2)}td.file{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2)}
+td.hash{font-family:ui-monospace,monospace;font-size:12px;color:var(--link)}td.num{color:var(--mut)}
+.backend{font-weight:700}.backend[data-b]::before{content:attr(data-b);font-size:11px}
+#tip{position:fixed;z-index:99;max-width:520px;background:var(--tipbg);color:var(--tipink);padding:9px 12px;border-radius:7px;
+     font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+#count{color:var(--mut);margin-left:auto}
+.imgbox{margin:10px 0;border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:8px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.imgbox img{max-width:100%;height:auto;display:block;margin:auto}
+.panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
+.doc{max-width:1200px;background:var(--panel);padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
+.doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
+.doc code{background:var(--codebg);padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
+.doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
+.doc pre code{background:none;padding:0;border-radius:0;color:inherit}
+.doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
+.doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
+.doc pre .tok-bi{color:var(--tok-purple)}.doc pre .tok-fn{color:var(--tok-purple)}.doc pre .tok-op{color:var(--tok-kw)}
+.doc pre .tok-type{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
+.doc pre .tok-reg{color:var(--tok-type)}
+.doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
+.doc figure{max-width:100%}
+#dispatch .doc{max-width:1720px}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+#ai-notice{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
+.doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
+.doc .chain-node{width:100%;min-width:0;background:var(--prebg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-flow .chain-node:last-child{margin-bottom:0}
+.doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:var(--blue)}
+.doc .chain-link{width:2px;background:var(--line);min-height:18px}
+.doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
+#ai-notice b{color:var(--aif-b)}
+table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
+table.cov td{text-align:center}table.cov td.c-cuda{background:var(--cov-cuda)}table.cov td.c-non{background:var(--cov-non)}
+table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--cov-tot);font-weight:700}
+#svgbox svg{max-width:100%;height:auto}
+.exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
+.lede{max-width:1100px;color:var(--soft);font-size:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
+.stat span{color:var(--mut);font-size:12px}
+#quickstart td,#swot td{font-size:12.5px}
+#quickstart td.vn{font-weight:700;white-space:nowrap}
+#swot td.vn{font-weight:700;white-space:normal}
+.ev{font-weight:400;color:var(--mut);font-size:11px}
+ol.steps{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps li{margin:7px 0}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+#mastertbl{font-size:12px;min-width:2200px}
+#mastertbl thead th{position:sticky;top:0;z-index:2}
+.doc .tblwrap>table{min-width:1400px}
+.hint{color:var(--mut);font-size:12px}
+ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
+#swot{table-layout:fixed;min-width:1000px}#swot th:nth-child(1){width:150px}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--fg);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--blue);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--mut);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}}</style></head>
+<body><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
+<h1 id="training-collapse-the-hardware-reasons-a-run-dies-or-diverges">Training collapse: the hardware reasons a run dies or diverges</h1>
+<p>A production training run does not usually fail because of one dramatic fault; it fails because a hardware-induced perturbation crosses a threshold where the optimizer, the collective, or the checkpoint machinery can no longer absorb it. This document catalogues the hardware causes of training collapse — numerics/rounding, NaN/Inf, silent data corruption, communication failures, thermal/power, and the straggler/silent-degradation class — with the production censuses that quantify them and the detection machinery that contains them. Evidence: Llama 3 405B interruption table (arXiv 2407.21783), MegaScale (NSDI'24), AEGIS (OSDI'26, 35M GPU-hours), SDCs-in-the-Wild / SDCHUNTER (OSDI'26, ByteDance), ACL 2025 SDC study, IEEE Micro 2026 SDC study, TACC memory-error study, Meta SDC fleet tools, AWS HyperPod SDC guidance, NCCL/PyTorch watchdog diagnostics, and the precision-instability literature (attention entropy collapse, BF16 FlashAttention gradient blow-up, MX-format instabilities, quantization time-bomb spikes).</p>
+<p><strong>AI-generated — may have errors.</strong> Verify counts and thresholds against the cited primary sources.</p>
+<h2 id="1-the-production-census-what-actually-kills-runs">1. The production census: what actually kills runs</h2>
+<p>Llama 3 405B pre-training (16,384 H100s, 54-day snapshot): <strong>466 job interruptions, 419 unexpected, ~78% confirmed/suspected hardware</strong>; GPU-related issues are 58.7% of the unexpected set. That is a floor of <strong>17.3% all-cause interruptions per GPU-year</strong> — roughly one interruption every three hours at that scale — yet the team held &gt;90% effective training time with manual intervention required only three times, because detection/restart was automated.</p>
+<div class="tablewrap"><table><thead><tr><th>Component (Meta Table 5)</th><th>Count</th><th>% of 419</th><th>Notes</th></tr></thead><tbody><tr><td>Faulty GPU (incl. NVLink)</td><td>148</td><td>30.1%</td><td>the largest single category</td></tr><tr><td>GPU HBM3 memory</td><td>72</td><td>17.2%</td><td>ECC-correctable vs uncorrectable mix</td></tr><tr><td>Software bug</td><td>54</td><td>12.9%</td><td>dependency/framework</td></tr><tr><td>Network switch/cable</td><td>35</td><td>8.4%</td><td>physical layer</td></tr><tr><td>Host maintenance (unplanned)</td><td>32</td><td>7.6%</td><td></td></tr><tr><td>GPU SRAM memory</td><td>19</td><td>4.5%</td><td></td></tr><tr><td>GPU system processor</td><td>17</td><td>4.1%</td><td></td></tr><tr><td>NIC</td><td>7</td><td>1.7%</td><td></td></tr><tr><td>NCCL watchdog timeouts</td><td>7</td><td>1.7%</td><td>the catch-all symptom class (§4)</td></tr><tr><td>Silent data corruption</td><td>6</td><td>1.4%</td><td>counted separately from HBM3 faults</td></tr><tr><td>GPU thermal interface + sensor</td><td>6</td><td>1.4%</td><td>temperature fluctuations affect throughput</td></tr><tr><td>SSD / PSU / chassis / IO board / CPU / system memory</td><td>14</td><td>3.3%</td><td>the long tail</td></tr></tbody></table></div>
+<p>Cross-checks: MegaScale (10k+ GPUs) found &gt;90% of exceptions auto-detected/located/recovered, and identified <strong>computational stragglers</strong> — specific hosts taking ~10% longer on identical forward compute, consistently across experiments, i.e. hardware-inherent, not software; removing them recovered ~0.7% MFU. Epoch AI's reading of the same census: ~2,100 GPU-days (~50,000 GPU-hours) between failures at 16k-GPU scale. The lesson from both papers is the same: <strong>the fault rate is a fact of life at scale; the surviving variable is mean-time-to-recovery, not fault avoidance.</strong></p>
+<h2 id="2-numerics-and-rounding-when-arithmetic-itself-destabilizes-training">2. Numerics and rounding: when arithmetic itself destabilizes training</h2>
+<p>Hardware precision choices are not neutral — the rounding behavior of the arithmetic unit changes the optimization dynamics, and several failure modes are *arithmetically induced*, not merely exposed by hardware:</p>
+<ul><li><strong>Attention entropy collapse</strong> (EMNLP 2025): softmax attention's variance sensitivity makes</li></ul>
+<p>attention probabilities concentrate on single tokens; the concentration grows the attention probability matrix norm ‖P‖_F, which explodes gradients and diverges the loss. Entropy-stable attention (QK-LayerNorm, ReLU-kernel attention) prevents it. Attention logit growth is quadratic in parameter norms (small-scale-proxy study, ICLR 2024): instabilities reproduce at small scale under high LR, so they are arithmetically predictable, not bad luck.</p>
+<ul><li><strong>BF16 FlashAttention gradient blow-up</strong> (arXiv 2609.34272): training healthy for 25B tokens, then</li></ul>
+<p>gradient norm grows a thousandfold and loss ends 0.2 nats above FP32 attention — *without a single NaN*. Two causes: a fused multiply-add in the forward softmax (an extreme-input NaN case never fixed in FA-3), and a broken conservation law — the softmax score gradient sums to zero along every row, so the query gradient is blind to where the keys sit as a group; rounding that sum to BF16 leaves a nonzero residue that leaks the mean key into the gradient, and the leak grows exactly as late training makes keys large and attention sharp. Recomputing two layers' attention backward in FP32 removes almost all excess gradient.</p>
+<ul><li><strong>Low-precision bias accumulation</strong> (WL-PTT ICLR 2026): flash attention in low precision produces</li></ul>
+<p>catastrophic loss explosion via two intertwined effects — emergence of similar low-rank attention representations and compounding *biased* rounding errors; a minimal modification to the attention rounding mitigates it. MX-format study (~1,000 models, 2×10¹⁷–4.8×10¹⁹ FLOPs): quantization of layer-norm affine parameters and a small fraction of activations introduces multiplicative gradient bias that triggers runaway divergence at larger compute scales; instabilities avertable/delayable by changing precision schemes mid-training.</p>
+<ul><li><strong>Quantization time-bomb spikes</strong> (arXiv 2610.38277): delayed, terminal divergences after prolonged</li></ul>
+<p>training, preceded by rapidly growing quantization error in the LM head — output-logit growth is the common precursor of loss spikes across cause classes.</p>
+<ul><li><strong>Overflow mechanics</strong>: fp16 training needs dynamic loss scaling (DeepSpeed's scaler raises</li></ul>
+<p><code>OVERFLOW!</code> when it cannot find a scale that avoids overflow); bf16-trained checkpoints reused in fp16 contexts produce NaN loss (Hugging Face debugging docs); TPU-trained models commonly hit this on GPU. The general rule: the format's exponent range decides whether overflow is a scale-tuning problem (fp16+loss-scaling, bf16) or a structural one (fp8/mx without careful scaling).</p>
+<p><strong>Why this matters for "hardware" collapse:</strong> the arithmetic unit's rounding mode, accumulation width, and fused-op ordering are hardware decisions (tensor cores accumulate in fp32 but multiply in the input format; FMA contraction is a hardware/compiler choice). A run that diverges on one backend and not another is often diverging on *rounding*, not on a fault — see the llm numerics note (<code>llm/sources/numerics-rounding-agent-dumber.md</code>) for the non-associativity/flip-rate side of the same coin.</p>
+<h2 id="3-silent-data-corruption-the-fault-class-with-no-error-signal">3. Silent data corruption: the fault class with no error signal</h2>
+<p>SDC is hardware producing a wrong-but-plausible result with no exception, no ECC syndrome, no Xid:</p>
+<ul><li><strong>Where it lives</strong>: manufacturing-defect marginal transistors and aging, most often in a</li></ul>
+<p>multiply-accumulate lane of a tensor core — exactly the hardware model training hammers. Marginal circuits compute correctly most of the time and wrong only under stress: high temperature, voltage droop, or specific operand patterns. The arithmetic path has <strong>no ECC or parity</strong> (unlike memory), so a wrong result (4.0001 vs 4.0000) is never flagged and flows through activations and gradients into every replica's weights (AWS HyperPod guidance).</p>
+<ul><li><strong>Why existing checks miss it</strong> (AWS table): ECC guards memory, not wrong math; Xid errors fire only</li></ul>
+<p>when the GPU detects a fault (SDC by definition raises none); DCGM deep health checks run on idle nodes outside your job; NVLink/PCIe/EFA checksums verify bytes arrived as sent, not that they were computed correctly; a poisoned-but-consistent checkpoint checksums fine. <strong>The only check that catches SDC is checking the result of the computation itself.</strong></p>
+<ul><li><strong>Production censuses</strong>: AEGIS (OSDI'26) over 3.5×10⁷ GPU-hours found 18 SDC incidents / 13 faulty</li></ul>
+<p>GPUs at 0.86% overhead — and <strong>only 3 of 18 manifested as observable training failures</strong> (e.g. unexpected NaN loss); the rest were silent, masked by normal loss fluctuation. SDCs-in-the-Wild (OSDI'26, ByteDance) characterized 23 SDC-defective GPUs: SDCs are <strong>not confined to new hardware</strong> (they arise from aging), are <strong>highly data-dependent and unit-specific</strong> (devices passing general stress tests fail under specific training input data), and standard ECC/thermal protections do not capture logic-level bit flips; synthetic microbenchmarks miss &gt;60% of defective devices. Their SDCHUNTER replays the exact training workload+data that triggered failure: 40 incidents mitigated, offline debug time from days to under one hour, occurrence rates from 100% down to 0.000001%. PinDrop (IEEE 2026): 0.035% of tested machines suffer ≥1 SDC in their lifetime; ~0.0024% of machines *begin* failing each quarter beyond burn-in — SDCs emerge long after deployment, so continuous testing is a requirement, not a launch checklist. Meta's fleet experience: in-production (Ripple) testing detects 70% of corruptions in ~15 days vs ~6 months for opportunistic testing, but the last 30% are only findable opportunistically — both methods needed. SEVI (ASPLOS'26): 78T test rounds found undocumented vector-instruction SDC patterns; algorithm-based fault tolerance detects 88–100% of SDC machines at 1.35% overhead. TACC: only 0.61–1.76% of SDCs cause training failure, but &gt;75% of the catastrophic ones are detectable in the next iteration's loss.</p>
+<ul><li><strong>Manifestations</strong>: bit flips in memory; wrong computations; loss spikes; NaN; persistent parameter</li></ul>
+<p>divergence (models on unhealthy nodes converge to *different optima* — ACL 2025: pretraining loss curves look similar while weights drift; fine-tuning on some unhealthy nodes fully corrupts weights); anomalous loss spikes that invalidate checkpoints (SDCs-in-the-Wild Fig. 4–5). SDC impact correlates with training stability: at stable hyperparameters (LR 5e−4, β₂ 0.95) SDC has minimal final-loss impact; at larger LR or β₂ it degrades final loss and can cause divergence (IEEE Micro 2026) — i.e. <strong>the same fault is benign on a stable run and catastrophic on an aggressive one.</strong></p>
+<ul><li><strong>Timing signature</strong>: Adept.ai's field experience — if an error is going to occur it usually</li></ul>
+<p>happens within the first 1,000 seconds of a run, rarely within 10,000, almost never after; replacing the machine and restarting produced weeks without NaN. (Their countermeasure hunt found ECC counters showing nothing unusual — the corruption was in an unprotected compute path.)</p>
+<ul><li><strong>Detection/mitigation machinery</strong>: self-equivalence detection exploiting *inherent* redundancy</li></ul>
+<p>(FlashAttention recomputes forward intermediates in backward; activation recomputation) — AEGIS's cSensor-cVerifier split; Dual Modular Redundancy made cheap by repurposing activation checkpointing and idle GPU time (SpareTrain, ICLR 2026: full DMR at 3–14% overhead vs unprotected training); XLA SDC checker (non-deterministic-outcome detection + NaN/Inf flags on TPU); Meta Fleetscanner / Ripple / Hardware Sentinel (41% better than testing-based methods, test- and architecture-agnostic, kernel-space exception analytics); AWS HyperPod's three distributed checks (non-finite gradient check per step, rank→node mapping, node replacement); ByteDance SDCHUNTER (exact-workload replay).</p>
+<h2 id="4-communication-failures-the-hang-that-is-not-one-fault">4. Communication failures: the hang that is not one fault</h2>
+<p>Collective communication converts any single-rank problem into a whole-job symptom, and the symptom class is deliberately vague:</p>
+<ul><li><strong>The NCCL watchdog timeout is a catch-all</strong>: anything that makes a rank wait indefinitely on a</li></ul>
+<p>collective — CPU-side hang, GPU hang, CUDA deadlock, invalid collective arguments, mismatched collectives across ranks, hardware/network faults, even a starved dataloader — surfaces as the same "Watchdog caught collective operation timeout" error (PyTorch blog). The most common cause in practice is <strong>data/storage starvation on one rank</strong>, not the fabric (CoreWeave's diagnostic order puts dataloader starvation first). NCCL itself provides no built-in error checking; misuse hangs indefinitely on the GPU.</p>
+<ul><li><strong>Diagnosis order that works</strong>: read the *other* ranks' logs first (the real failure usually printed</li></ul>
+<p>earlier on one rank than the timeout on the rest); compare per-rank logs to find the divergent collective via <code>SeqNum</code>; check <code>ibstat</code> for a port at lower width/speed than neighbors (this is the whole answer more often than any tuning knob); size-sweep with <code>all_reduce_perf -b 8 -e 8G -f 2</code> and compare busbw against link speed (a curve collapsing at one size is a different fault from a flat low curve); on RoCE, an ECN/PFC mismatch between NIC and switch looks exactly like a hang under load and perfect when idle.</p>
+<ul><li><strong>Physical-layer signatures</strong>: <code>vendor err 249</code> = actively flapping link (up/down during the run);</li></ul>
+<p><code>vendor err 129</code> = transport retries exhausted — and <code>NCCL_IB_RETRY_CNT</code> lives in a 3-bit hardware register (max 7): a common setting of 16 is silently truncated to <strong>zero retries</strong>, making a healthy fabric look broken. Rising <code>SymbolErrorCounter</code>/<code>LinkDownedCounter</code> (perfquery) point at cables/optics; MegaScale's NIC flapping (down for seconds, then up) caused training stalls and speed drops; Meta's RoCE evolution: fragmented rack allocation degraded training &gt;30%, ECMP reassignment after a link failure collided flows fabric-wide, and the durable fixes were uplink over-provisioning + routing evolution + <strong>abandoning DCQCN tuning in favor of receiver-driven traffic admission inside the collective library</strong> (SIGCOMM'24) — the network stopped being the congestion manager.</p>
+<ul><li><strong>Stragglers</strong>: even a single slow GPU slows thousands (Llama 3); MegaScale's ~10%-slower hosts were</li></ul>
+<p>hardware-inherent (consistent across experiments) and removable; Llama 3 built tools to prioritize suspect communications from selected process groups — investigating a few top suspects usually found the straggler. NVLink failures are especially nasty: NVLink transfers are load/store ops issued by CUDA kernels, so a failed remote GPU or link manifests as <strong>stalled load/store with no error code</strong> (Llama 3).</p>
+<ul><li><strong>The diagnostic stack</strong>: PyTorch NCCL flight recorder (circular buffer of collective metadata +</li></ul>
+<p>stack traces, auto-exported on watchdog/heartbeat timeout — used pervasively in Llama 3); NCCL active diagnostics (<code>NCCL_RUN_DIAGNOSTICS=1</code>: P2P checks, transport validation at communicator init, before app traffic — a failure then points at the system, not the app); <code>ibdiagnet</code> fabric-wide topology/routing/error scan; NVIDIA ConnectX triage guides (isolate failure domain: controlled endpoint-to-endpoint RDMA test → reduce workload → fabric triage).</p>
+<h2 id="5-thermal-power-and-the-environment">5. Thermal, power, and the environment</h2>
+<ul><li><strong>Thermal interface + sensor faults</strong> are a distinct interruption category (6/419 in Llama 3);</li></ul>
+<p>temperature fluctuations affect throughput (qbitai's reading of the same table: "气温波动都会影响 吞吐量"). H100-class 700W parts under liquid cooling make the thermal path a first-class failure domain, not an environment footnote.</p>
+<ul><li><strong>Voltage droop / di/dt</strong> is the physical mechanism behind marginal-circuit SDC (§3): a defective</li></ul>
+<p>MAC lane computes correctly at nominal voltage and wrong under droop or specific operand patterns — which is why SDC is data- and temperature-dependent and why idle-node health checks miss it.</p>
+<ul><li><strong>Power supply / chassis / IO expansion board</strong> faults are the long tail (14/419) — individually</li></ul>
+<p>rare, collectively non-zero, and the reason fleet managers track them per-component rather than per-vendor.</p>
+<ul><li><strong>Cosmic rays / radiation</strong> induce transient faults in SRAM/DRAM (SDCs-in-the-Wild's causal list);</li></ul>
+<p>ECC + page retirement/row remapping handle the memory class; the compute class (tensor-core lanes) has no such protection, closing the loop back to §3.</p>
+<h2 id="6-the-collapse-taxonomy-end-to-end">6. The collapse taxonomy, end to end</h2>
+<div class="tablewrap"><table><thead><tr><th>Collapse mode</th><th>Hardware cause</th><th>Signal</th><th>Containment</th></tr></thead><tbody><tr><td>Hard hang</td><td>link flap, dead NIC, crashed rank, starved dataloader</td><td>NCCL watchdog timeout (catch-all)</td><td>flight recorder, per-rank log diff, SeqNum comparison, node replacement</td></tr><tr><td>Slow crawl</td><td>straggler GPU/host, throttling, ECN/PFC misconfig</td><td>MFU drop, one rank 10% slower</td><td>heat-map/timeline traces (MegaScale), suspect-communication ranking, port counters</td></tr><tr><td>NaN / Inf loss</td><td>uncorrectable memory, overflow in low-precision format, SDC in a MAC lane</td><td>non-finite gradient/loss</td><td>per-step non-finite check, loss scaling, format choice (bf16/fp32 master)</td></tr><tr><td>Loss spike → divergence</td><td>SDC, quantization bias, attention entropy collapse, LR×β₂ interaction</td><td>loss excursion, gradient-norm spike</td><td>AdaGC-style adaptive clipping, entropy-stable attention, precision mid-training change, DMR/SDC hunting</td></tr><tr><td>Silent quality decay</td><td>SDC drifting weights to a different optimum</td><td>none in-loss; eval degradation only</td><td>self-equivalence detection, workload-replay hunting (SDCHUNTER), continuous fleet testing</td></tr><tr><td>Checkpoint poisoning</td><td>corrupted write + consistent checksum</td><td>none until resume</td><td>end-to-end checksums, redundant checkpointing, resume-from-known-good</td></tr></tbody></table></div>
+<p><strong>The unifying observation:</strong> every collapse mode above is a *threshold* phenomenon — the hardware perturbation (bit flip, rounding bias, flap, droop) is absorbed by the optimizer, the collective, or the checkpoint machinery until it isn't. The production answer is never "prevent faults" (17.3% per GPU-year is the floor); it is <strong>detect fast, contain locally, restart cheap, and hunt the defective unit with the workload that exposed it.</strong> The detection hierarchy that works mirrors the memory hierarchy: cheap continuous sensing at the compute boundary (self-equivalence, non-finite checks), expensive verification lazily (DMR, replay), and fleet-level continuous testing because SDCs emerge *after* burn-in.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>Llama 3 Herd of Models (arXiv 2407.21783): Table 5 interruption census (466/419/78%/58.7%);</li></ul>
+<p>straggler tools; NVLink load/store stall observation; NCCL flight recorder usage; &gt;90% effective training time, 3 manual interventions.</p>
+<ul><li>MegaScale (NSDI'24): &gt;90% auto-detected/recovered exceptions; computational stragglers (~10%</li></ul>
+<p>slower hosts, 0.7% MFU recovery); NIC flapping; CUDA-event timers + heat-map/timeline diagnostics.</p>
+<ul><li>Epoch AI, "Hardware failures won't limit AI scaling" (2024): 2,100 GPU-days/failure arithmetic.</li><li>AEGIS (OSDI'26): 3.5×10⁷ GPU-hours, 18 SDC incidents/13 GPUs, 0.86% overhead, 3/18 observable;</li></ul>
+<p>cSensor-cVerifier; self-equivalence detection.</p>
+<ul><li>SDCs in the Wild / SDCHUNTER (OSDI'26, ByteDance): 23 defective GPUs characterized; aging;</li></ul>
+<p>data-dependent/unit-specific; microbenchmarks miss &gt;60%; 40 incidents mitigated; days→&lt;1h debug.</p>
+<ul><li>Understanding SDC in LLM Training (ACL 2025): different optima/weight drift; loss spikes on some</li></ul>
+<p>unhealthy nodes; full weight corruption in worst cases.</p>
+<ul><li>Connecting SDC impact with training characteristics (IEEE Micro 2026): LR/β₂ dependence; NaN on</li></ul>
+<p>larger models; gradient-bounds mitigation limits.</p>
+<ul><li>Memory Error Impact on Deep Learning Training (TACC 2023): 0.61–1.76% of SDCs cause training</li></ul>
+<p>failure; &gt;75% of catastrophic ones detectable next iteration.</p>
+<ul><li>Cores that don't count (HotOS'21): mercurial cores; ephemeral computational errors; call to action.</li><li>Meta engineering: Fleetscanner / Ripple / Hardware Sentinel (41% better than testing-based);</li></ul>
+<p>in-production vs opportunistic coverage (70% in 15 days vs 6 months; last 30% only opportunistic).</p>
+<ul><li>SEVI (ASPLOS'26): 78T test rounds; vector-instruction SDC patterns; ABFT detection 88–100% at</li></ul>
+<p>1.35% overhead. PinDrop (IEEE 2026): 0.035% lifetime SDC machines; 0.0024%/quarter emergence.</p>
+<ul><li>SpareTrain (ICLR'26): DMR via activation checkpointing + idle GPU time; 3–14% overhead.</li><li>XLA SDC checker (OpenXLA): non-deterministic-outcome + NaN/Inf detection on TPU.</li><li>AWS HyperPod SDC guidance (2026-11): the check-boundary table; tensor-core MAC-lane SDC; three</li></ul>
+<p>distributed checks; node replacement.</p>
+<ul><li>Adept.ai, "The Adventure of the Errant Hardware" (2023): 1000-second timing signature; ECC counters</li></ul>
+<p>silent; machine replacement → weeks clean.</p>
+<ul><li>PyTorch flight recorder blog (2026-03); NCCL troubleshooting/diagnostics docs (NCCL_RUN_DIAGNOSTICS,</li></ul>
+<p>P2P checks, perfquery/ibdiagnet); CoreWeave NCCL error guides (dataloader starvation first; vendor err 249 vs 129; 3-bit NCCL_IB_RETRY_CNT truncation); NVIDIA ConnectX triage guide; judayakah NCCL hang four-signatures; baregpu NCCL/IB debugging guide; Polyaxon K8s NCCL timeout guide.</p>
+<ul><li>Meta RoCE at scale (SIGCOMM'24) + Engineering at Meta (2024-08): fragmentation &gt;30% degradation;</li></ul>
+<p>ECMP reassignment collisions; 1:2 under-subscription; DCQCN→receiver-driven admission.</p>
+<ul><li>Precision-instability literature: Variance Sensitivity Induces Attention Entropy Collapse (EMNLP</li></ul>
+<p>2025); Broken Symmetry in BF16 Attention (arXiv 2609.34272); WL-PTT (ICLR 2026, flash-attention low-precision rounding bias); Characterization and Mitigation of Training Instabilities in Microscaling Formats (arXiv 2506.20752, ~1,000 models); The Role of Quantization in Loss Spikes (arXiv 2610.38277, time-bomb spikes); Spike No More (arXiv 2312.16903, shortcut/LN gradient explosion); Small-scale proxies for large-scale training instability (ICLR 2024, logit growth, qk-layernorm); AdaGC (arXiv 2502.11034, spikes converge at optimizer moment contamination); Hugging Face debugging docs (bf16→fp16 NaN loss; DeepSpeed OVERFLOW!).</p>
+<ul><li>Cross-links: llm numerics note (non-associativity, flip rates, batch invariance);</li></ul>
+<p>hw-dependent-bugs-agent-discovery.md (taxonomy + agent discovery); academy Ch 14 (topology → collective cost); academy Ch 08 (networking/collectives); applications bug-lifecycle (n-day backporting); aihw (silicon layer).</p>
+</div>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

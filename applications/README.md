@@ -316,6 +316,220 @@ Coverage + evaluation:
   different claims. Never invent CVEs, exploits, patches, test results, vulnerability counts, or
   affected versions.
 
+### Bug lifecycle: discovery, backporting, validation, adversary, cat-and-mouse
+
+How leading frontier labs find bugs in code, how fixes reach **older deployed software**, how
+fixes are tested/validated there, how AI develops the trust cases, how AI plays adversary, and
+how the cat-and-mouse game plays out. Discovery-side detail lives in
+[disruptive ch07/11/20](../disruptive/index.html); this section owns the **lifecycle economics**:
+the fix is the product, and the deployed old version is where the money is lost.
+
+#### How leading frontier labs find bugs
+
+- **Google runs the most complete pipeline** (Naptime 2024 → Big Sleep 2025 → 2026 agent harness →
+  PageBreak → Project Fortify): Big Sleep found a real exploitable SQLite stack buffer underflow
+  (fixed same day by upstream) and, via the 2026 Gemini harness, a **sandbox escape that survived
+  13 years**; PageBreak (Product Security, Jan 2026) found **500+ XSS across first-party apps with
+  near-zero false positives** by validating every finding against the *runtime environment* before
+  filing; Project Fortify chains discovery → runtime-validated triage → CodeMender patch → human /
+  SRE canary-gated deploy (20+ vulns blocked from production in one month, incl. a critical S1+).
+- **Complementarity is measured, not assumed**: Project Zero's Fuzzilli-vs-BigSleep study (Oct 2026)
+  found 45 vs 37 vulns in six months with only **~60% theoretical overlap** — AI and traditional
+  fuzzing find different bugs; defense is a portfolio problem.
+- **Fix rate tracks curation, not discovery volume**: OSS-Fuzz (built into owner workflows) fixes
+  **71%** within 90 days; Big Sleep **94%**, Project Zero **93%** (curated reports to maintainers);
+  but syzbot **26%**, Patch the Planet **24%**, XBOW **12%**, and Anthropic's *direct-to-maintainer*
+  channel **5%** vs **25%** when reviewed by a firm first. Anthropic's CVD ledger (Dec 5, 2026):
+  **5,279 findings / 718 projects / 1,424 patched / 910 advisories**; the Glasswing ledger shows
+  the bulk problem (+11,813 findings vs +15 fixes in two months — CSA calls this a *structural limit
+  on fix supply*, not a backlog).
+- **Scale benchmarks exist**: DARPA AIxCC finals (Aug 2025): 7 CRS teams, ~143 h autonomous operation,
+  53 critical-infrastructure projects, $85K cloud + $50K LLM credits each → **54 unique synthetic
+  vulns found, 43 patched**; scoring prioritized patch speed + report quality. ENISA/CERT-EU's joint
+  assessment of frontier-model code review: code owners confirmed **95% of 88 assessed findings as
+  true positives** (the 5% FP were mostly *missing runtime context* — static scanners lack it).
+- **Microsoft/GitHub MDASH pilot**: 9,791 raw findings → **99 human-verified reports, each with a
+  proposed fix** → 55 fixed upstream, 14 in a release. The funnel shape (raw → verified → fixed) is
+  the universal pattern: precision-first triage converts AI volume into maintainer-usable reports.
+
+#### Backporting fixes to older deployed software
+
+- **The Linux stable model is mainline-first**: a fix lands in mainline (tagged `Fixes:` + `Cc: stable`),
+  then stable maintainers cherry-pick it to each active stable branch — separate submission per branch,
+  each tested separately; conflicts trigger maintainer outreach or dependency backports; ML auto-selection
+  scripts guess fixes the tags missed. A backport is "a new application of the patch" — it needs a new
+  sign-off and can be a trivial cherry-pick or a full rewrite.
+- **Concentration risk is extreme**: 4.19.x absorbed 30,109 patches over six years from 4,898
+  contributing developers, but only **243 people did the backporting** — and **Sasha Levin (55%) +
+  Greg KH (41%) did ~96% of it** (~13 commits/day between them). 4.9.x: Kroah-Hartman 70%, Levin 43%.
+  LWN's verdict: "the important task of creating these stable updates falls too heavily on too few
+  developers." This is the human bottleneck AI backport assistance would relieve.
+- **Old ≠ reliable**: the 3.10 LTS took **6,597 backports in 4.5 years (4.15/day)**, and **1,310 were
+  discovered after year three** — Willy Tarreau's census kills the "if it's old it's safe" belief. The
+  process is nonetheless reliable: only 9 of 6,597 backports were later reverted (**99.86% success**),
+  and Tarreau's warning stands: cherry-picking a *selection* of stable patches can do more damage than
+  none, because fixes depend on other fixes.
+- **Propagation latency is measured**: a UT Austin cross-branch porting study (8 years, 35 stable
+  branches) found backporting at **149 changes/month**, taking **51 days on average to propagate** a
+  patch; **97.5%** of mainline→stable backports applied without manual modification, and **64%** of
+  ported patches propagated to more than one branch. Vendor kernels lag further: RHEL 8.8's changelog
+  lists **111,750 commits**, with the backport rate declining over the branch's life (CIQ).
+- **The deployed tail is the attack surface**: CISA's 2022 analysis found malicious actors exploited
+  **older** vulnerabilities more frequently than recent ones, targeting unpatched internet-facing
+  systems; 18–25% of each year's KEV additions are **more than a year old**. Backport policy (LTS
+  support windows, distro EOL dates) is therefore a security control, not a licensing one.
+
+#### AI backporting: research and practice (2018→2026)
+
+The backport problem now has a literature, and the field split into two halves — **selection**
+(which commits need backporting) and **execution** (adapting the patch to the old tree):
+
+| Tool / paper | Venue / year | Approach | Headline result |
+| --- | --- | --- | --- |
+| FixMorph | ISSTA 2021 (experience) | synthesize transformation rule from mainline patch, generalize via mainline↔target alignment | 75.1% of 350 mainline patches |
+| PatchNet | IEEE TSE 2021 | hierarchical DL over commit message + code; stable-patch identification | 82,403 patches; beats maintainer-adopted baselines |
+| AUTOSSEL (Sasha Levin) | in production since 2018; LLM rewrite 2025 | embeddings of every historical commit; multi-LLM voting (Claude/OpenAI/NVIDIA/Kiro); explains reasoning in the backport email | the stable tree's own selector; ~100 commits/day reviewed, 5–10 backport-worthy |
+| TSBPORT | ACM CCS 2023 | patch-type-sensitive semantics; PDG-based location matching; fine-grained migration + per-type fine-tuning | 87.59% of 1,815 Linux security-patch pairs; 32.34% unreachable by any prior SOTA; 88.18% generalization to other OSS |
+| PatchScope | ACM FSE 2025 | LLM-generated patch descriptions + two-stage classifier predicting per-branch merge status (5.10/6.6) | replaces manual distro screening |
+| PortGPT | IEEE S&P 2026 (arXiv 2510.22396) | LLM **agent** with tools: on-demand code access, Git-history summarization, compiler-feedback revision loop — shadows the human workflow | 89.15% on 1,815 cases; 62.33% on 146 complex cases (34 programs, C/C++/Go); **9/18 hard 6.1-stable patches backported, all merged upstream**; Ubuntu 10/16; open-source (OS3Lab) |
+| MIGGPT | NeurIPS 2025 | code-fingerprint structure + 3 modules for **out-of-tree** kernel patch migration across versions | 74.07% completion (+45.92 pts over vanilla LLM) |
+| PatchGPT | IEEE/ACM FMSE 2026 | multi-agent without fine-tuning: Miner (atomic change steps) → Adapter → Executor | 50.96% on 310 Vim-NeoVim pairs (+8.71 over PPatHF) |
+| Porting-practices study | MSR 2024 | mines distros + stable/LTS: patch delay, patch rate, bug-inheritance ratio | hint tags (`Cc: stable`, `Fixes:`) dominate porting promptness; many patches lack them |
+| Trail of Bits × Codex | blog, 2026-11-02 | agents identify missing fixes, adapt patches, assemble validation evidence, run tests, prepare submission packets; humans review + submit | days → **~30 min human attention** per straightforward backport (~3 h involved); **149 distinct CVE fixes delivered to stable trees by 2026-10-29** + Fedora/Ubuntu bugzilla fixes |
+
+- **The backlog is quantified** (ToB, from kernel CVE team's vulns.git, 2026-09-18): unfixed-CVEs-per-
+  branch where a newer branch has the fix — 5.10.y **2,006** (213 high/critical), 5.15.y 1,889 (195),
+  6.1.y 1,329 (99), 6.6.y 1,012 (65), 6.12.y 686 (21), 6.18.y 337 (3). Distro side: Debian 13 has
+  4,562 unique unfixed CVEs across 1,128 source packages (39.9% high/critical); Ubuntu 26.04 770/1,028
+  (43.5%). ~95% of Ubuntu installs are LTS; ~96% of Debian popcon kernels are older stable trees —
+  the deployed tail *is* the population. CVE-2026-98432 (critical remote TCP UAF) was still unlanded in
+  distro kernels **weeks after** the upstream patch.
+- **The economics explain the backlog**: backporting is "thankless work that gets little credit"
+  (Dave Chinner: "effectively a full time job"); stable maintainers review ~100 commits/day including
+  weekends to find 5–10 worth backporting. AI changes the labor model, not the process: agents prepare
+  + assemble evidence, humans review and submit (ToB), or shortlist-and-explain (AUTOSSEL, whose LLM
+  rationale emails are labeled "may be completely bogus" in the patch itself — disclosure norm in action).
+- **Selection vs execution maturity**: selection (which patch?) is solved-ish and in production
+  (AUTOSSEL multi-model voting; ML tools at ~90% accuracy per the MSR study); execution (adapt the
+  patch?) works at 50–90% depending on difficulty — the gap between PortGPT's 89.15% (existing
+  benchmarks) and 62.33% (hard cross-language cases) *is* the remaining research frontier. No tool
+  replaces the compiler/test/human verification loop; every system keeps a human in the submit seat.
+- **Policy is forming**: the kernel community began formalizing ML-tool policy in late 2025 (LWN
+  2025-12-11); Torvalds relayed Andrew Morton calling a machine-reviewed patch "stunning" — it found
+  all his complaints plus more. Levin's framing: ground LLMs in kernel history so every decision is
+  explained and traceable to historical examples — AUTOSSEL already does exactly that.
+- **Cross-link**: the applications bug-lifecycle funnel above (raw → verified → fixed) is the same
+  shape as these tools' pipelines; ToB's companion posts ("VMs won't contain cyber-capable agents",
+  2026-08-26; "A patching playbook built from 500+ merged fixes", 2026-12-08; patching-bugs /
+  regression-hunt plugins, 2026-10-21) close the loop with the AI-adversary section.
+
+#### Testing and validating fixes in older software
+
+- **The validation window has collapsed to hours.** Two-minute Warning's census of 11,619 CVEs
+  (2021→): **39.5% have public exploit code on or before CVE publication day**, 46.6% by the next day,
+  58.8% within 7 days, 69.5% within 30 days (median 2 days); KEV additions: 26.6% on day one. Mandiant's
+  TTE trend: **63 days (2018–19) → 44 → 32 → 5 (2023)**, and M-Trends 2026 puts mean time-to-exploit at
+  **minus seven days** — exploitation routinely begins *before a patch exists*. CrowdStrike/ASD: once
+  exploit code is public, median time to first attack is **under a day** (8 of 10 dated 2026 cases hit
+  within ~1 day; PHP2Shell was attacked **4 days before its fix**; SSHole, under 9 hours; NemesIIS,
+  same-day 23:24 UTC). Verizon DBIR 2026: median **43 days** to fully remediate a KEV flaw, and only
+  **26%** were fully remediated in 2025.
+- **Consequence for older software**: a fix validated on mainline must be re-validated per branch
+  (different code, different configs, different dependency versions), and the *patch diff itself* is
+  now an attack input — attackers synthesize n-days from published fixes faster than distros ship them.
+  Validation must therefore be (a) per-branch, (b) differential (old vs new behavior), and (c) fast
+  enough to matter inside the exploit window.
+- **AI-developed trust cases are the emerging answer**:
+  - **DiffTestGen** (change-directed LLM differential testing): static call-graph + docs pick entry
+    points, a union-coverage metric (coverage of modified code in *both* versions) drives generation —
+    exposes behavioral differences in **78.2% of 463 PRs** at 90.7% union coverage. This is exactly
+    the old-vs-new differential a backport needs.
+  - **DiffSpec**: NL specs + code artifacts via prompt chaining → **1,901 differentiating tests** for
+    eBPF runtimes (4+ confirmed bugs incl. a kernel memory leak) and 299 for Wasm validators (2
+    confirmed + fixed) — spec-driven differential testing without a user-defined oracle.
+  - **Cleverest** (LLM regression-test generation as machine translation): commit message + diff +
+    input format → regression tests in **under 2 minutes**, finding as many bugs as the WAFLGo directed
+    greybox fuzzer did in **24 hours**; seeding greybox fuzzing with those tests **doubles** bugs found
+    (Cle fFuzz).
+  - **OSS-Fuzz-Gen / harness synthesis**: agent-based build generation turned **225 projects → 88
+    working build scripts**; the enhanced pipeline reaches **87% (C) / 81% (C++) three-shot harness
+    success**, >75% of generated harnesses increase target coverage, and one-hour fuzzing with them
+    found **15 new vulns across 11 projects** — unfuzzed *old* projects get fuzzed for the first time.
+  - **Fuzz4All**: LLM as input-generation/mutation engine across six languages — 98 bugs found, 64
+    developer-confirmed.
+  - **Trust-case hygiene** (from the PQC post-quantum port study, cross-ref disruptive ch20): a gate
+    counts only if shown able to fail on **negative controls and fault mutants**; author-independent
+    mutants; module-scoped review (caught every known flaw in 54/54 sessions vs 3/6 for
+    whole-design review); formal checks for custody invariants.
+- **The funnel is the method**: raw AI findings → precision-first triage (runtime validation, ENISA's
+  95% TP) → human-verified report with proposed fix (MDASH: 9,791 → 99 → 55) → per-branch regression
+  + differential tests → canary-gated deploy (Fortify/SRE). Each stage converts volume into trust.
+
+#### AI playing adversary
+
+- **Co-evolutionary systems are shipping**: SysEvolve (Huawei/Sangfor production) couples SysField
+  (ranges: **257 CVEs orchestrated into 1,148 ranges**, zero-loss trace collection at 2.1% overhead),
+  SysSpear (auto-generated attack schemes, **+25%** success over baseline LLMs, static-analysis-verified
+  correctness), SysArmor (real-time interpretable defense, **10–1000× precision** over prior systems,
+  detecting real APTs) — a closed adversarial loop where each side's output drives the other's
+  improvement. The ACM AI Leadership Summit 2026 agenda ("proactive coevolutionary security") proposes
+  governed attacker/defender populations, self-play, and exporting only *validated defensive knowledge*.
+- **Symmetric combat benchmarks**: CyberArena (agents attack and defend the same changing services under
+  live pressure), CyberWarBench (attacker starts outside the network and must pivot to data; frontier
+  defenders average 70–75/100, best open-weight 51.4), BountyBench (25 real-world codebases, dollar
+  impact of agent attackers vs defenders).
+- **What adversary AI changes concretely**: (1) n-day synthesis — published patch diffs become exploit
+  templates at scale, which is why TTE went negative; (2) legacy-code exploration — AI scales search
+  over old, under-maintained branches (the CISA "older exploited more than recent" pattern);
+  (3) regression hunting — AI adversaries specifically re-test *fixed* code paths and configuration
+  matrices, surfacing fix-incomplete regressions; (4) equilibrium effects — the TSE 2026 economic model
+  shows AI-enabled search has **non-monotonic** effects on breach risk: some targets get safer, others
+  more exposed, depending on attacker gains, defender losses, and exploitation-vs-remediation speed.
+
+#### How the cat-and-mouse game plays out
+
+- **The clocks**: discovery is industrial on both sides (AIxCC-class agents; Anthropic 5,279 findings;
+  XBOW 1,060), but exploitation compresses faster (TTE 63d → 5d → negative; exploit-public → first
+  attack < 1 day) while remediation does not (DBIR: 43-day median, 26% fully remediated; CSA:
+  +11,813 findings vs +15 fixes). **The asymmetry is structural**: discovery cost fell, maintainer
+  effort per fix did not.
+- **Where value moves**: when both attacker and defender have AI scanners, discovery is a commodity and
+  the game is won on **fix throughput** — backport velocity, per-branch validation, disclosure policy
+  (90-day windows, public ledgers, advisory assignment as throughput controls), and patch-supply
+  infrastructure (OSS-Fuzz+CodeMender delivering ready-made patches; MDASH-style verified-report
+  funnels). The durable defensive answer is AI-scale *remediation*, not AI-scale discovery.
+- **Old software is the asymmetric battleground**: internet-facing legacy deployments absorb the n-days
+  (CISA pattern), and their validation window is hours — so the cat-and-mouse ends, temporarily, wherever
+  a defender can patch or shield faster than exploit code circulates; ASD's narrow answer stands: know
+  the internet-facing systems in advance, patch/protect within hours, or take them offline.
+- **Co-evolution vs equilibrium**: OSTI's arms-race analysis expects offense/defense AI to maintain the
+  classic adaptive pattern (each improving against the other); the TSE equilibrium model adds that a
+  monopolist AI provider choosing model capability + offensive-use guardrails is itself a policy
+  variable. Expect the game to oscillate: AI floods discovery → defenders industrialize triage/fix →
+  attackers shift to supply chain, config, and human factors → disclosure norms tighten → new equilibrium.
+- **Cross-links**: [disruptive ch20](../disruptive/index.html) (fix-supply shortfall, verification
+  asymmetry), [ch07](../disruptive/index.html) (LLM fuzzing mechanics), [ch11](../disruptive/index.html)
+  (discovery asymmetry), aihw topic 27 (trust stack for AI-assisted design), [ch19](../disruptive/index.html)
+  (supply-chain trust for silicon; the patch analogue: who verifies the AI-generated fix?).
+
+#### Sources (this section)
+
+Project Zero (Fuzzilli vs BigSleep, Oct 2026; Naptime→Big Sleep, Oct 2024); Google security blogs
+(PageBreak, Sep 2026; Fortify, Oct 2026; OSS-Fuzz+CodeMender, Jul 2026; Chrome AI-era, Jul 2026);
+Anthropic CVD dashboard + Glasswing ledger (Dec 2026); CSA fix-supply note (Dec 2026); ENISA/CERT-EU
+joint advisory (Nov 2026); SoK LLM vulnerability research (arXiv:2611.26601); DARPA AIxCC results
+(Aug 2025) + SoK (USENIX Security 2026); Microsoft MDASH pilot (Nov 2026); XBOW/HackerOne;
+LWN stable-kernel censuses (4.19, 4.9; Greg KH stable notes); Willy Tarreau 3.10 LTS census (2017);
+UT Austin cross-branch porting study (2014); docs.kernel.org stable rules + backporting; CIQ RHEL
+whitepaper; 2mw.io patch-to-exploit census (Dec 2026); Mandiant TTE trends (2023) + M-Trends 2026;
+Verizon DBIR 2026; CISA AA23-215A (2022); Unit42 exploit-development study (2020); ASD/CrowdStrike
+patch-window cases (Dec 2026); AU Cyber Brief (Dec 2026); ScanTitan KEV timing (2026); DiffTestGen
+(arXiv:2607.16024); DiffSpec (arXiv:2410.04249); Cleverest/Fuzz regression-test generation (ACM FSE
+2026); OSS-Fuzz-Gen + harness-gap study (arXiv:2512.03420); Fuzz4All (ICSE 2024); SysEvolve
+(arXiv:2608.15012); CyberArena (arXiv:2610.19005); CyberWarBench; BountyBench (NeurIPS 2025);
+Proactive Coevolutionary Security (ACM AI LS 2026); OSTI agentic arms race (2025); TSE equilibrium
+paper (WP 1805, Nov 2026).
+
 ### Terminal-Bench
 
 Study the **Terminal-Bench** benchmark for AI agents in real terminal environments.

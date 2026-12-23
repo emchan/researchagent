@@ -8,7 +8,7 @@ keep every security-relevant module inside one package so debug/tap lines cannot
 (market structure, geopolitics, program office programs) and lives here; the packaging/tamper
 mechanics are the *enabling innovation* of that trend and ride along as its technical core.
 Hardware-mechanism detail belongs cross-linked, not duplicated: [hwaccel network-isolation /
-dpu notes](../../hwaccel/docs/network-isolation.md), [aihw](../../aihw/README.md).
+dpu notes](../hwaccel/docs/network-isolation.html), [dpu-ipu-nic-containers](../hwaccel/docs/dpu-ipu-nic-containers.html), [aihw](../aihw/index.html).
 
 ## 1. Why the trust boundary wants to move inside the package
 
@@ -83,23 +83,36 @@ dpu notes](../../hwaccel/docs/network-isolation.md), [aihw](../../aihw/README.md
   production parity with monolithic tamper resistance, or whether "one package, one trust boundary"
   remains the shipping answer for crypto modules and TPMs in AI systems.
 
-## Sources
+## References
 
-- NIST CSWP 46 (2025-06): collusion threats in the semiconductor supply chain; stage-wise Trojan
-  insertability; test stage as security-critical.
-- DoD Trusted Foundry / DMEA TAPO trusted supplier program pages; DoW Instruction 5200.44 (TSN).
-- IEEE Spectrum "Stopping hardware Trojans in their tracks" (trusted foundry accreditation, batch
-  alteration risk); CACM "Trustworthy hardware from untrusted components" (golden design root of trust).
-- SiliconCritic (S&P 2024) and ICAS (2020): foundry-level Trojan insertion evades post-fab defenses;
-  layout-level defenses incomplete; split manufacturing FEOL/BEOL trusted-behind-untrusted.
-- OSTI pre-silicon Trojan survey (2025): split manufacturing for design; detection vs prevention taxonomy.
-- MDPI Sensors 2020 Trojan survey: offshore foundry risk; SMfT.
-- IEEE EPS Packaging Handbook ch19 (2025): in-die active/passive shields; split-manufacturing-style
-  package interconnect subsets; depackaging destroys them.
-- US8890298 (embedded tamper-mesh bond-wire cage); ST FIPS 140-3 security policy (opaque encapsulation,
-  active shield zeroisation, environmental monitors); BSI TPM 2.0 attack study (dTPM/fTPM bus attacks);
-  TCG CPU-to-TPM bus protection guidance (2025-12).
-- IEEE Xplore "Mitigating JTAG as an attack surface" (2019); semiengineering secure-TAM article
-  (fuse-off/OTP, challenge-response, root of trust); Arm SDC-600 secure debug channel; JIPA journal
-  JTAG authentication/obfuscation (PL0–PL2); arXiv 2410.09993 PCB-attack SoK (FIB, microprobing, PEM).
-- Cross-links: hwaccel docs network-isolation / dpu-ipu-nic-containers; aihw README; llm numerics note.
+| # | Source | URL | Type |
+|---|---|---|---|
+| 1 | NIST CSWP 46: Analyzing Collusion Threats in the Semiconductor Supply Chain (2025-06) | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.46.pdf | Gov whitepaper |
+| 2 | MDPI Sensors 2020: Hardware Trojans in Chips — detection/prevention survey (offshore foundry, SMfT) | https://www.mdpi.com/1424-8220/20/18/5165 | Journal (OA) |
+| 3 | BSI: Active and Passive Attacks against TPM 2.0-based Full Disk Encryption (dTPM SPI bus + fTPM attacks) | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/Attacks_TPM2/Study_Attacks_TPM2.pdf | Gov study |
+| 4 | TCG: CPU-to-TPM Bus Protection Guidance — Passive Attack Mitigations (2025) | https://medias.cdn.trustedcomputinggroup.org/production/TCG_CPU_TPM_Bus_Protection_Guidance_Passive_Attack_Mitigation_v1p0_PUB_605f5f9799.pdf | Std guidance |
+| 5 | TCG: CPU-to-TPM Bus Protection Guidance — Active Attack Mitigations | https://medias.cdn.trustedcomputinggroup.org/production/TCG_CPU_TPM_Bus_Protection_Guidance_Active_Attack_Mitigations_V1_R30_PUB_2_1eed2be7dd.pdf | Std guidance |
+| 6 | TCG: TPM Active Interposer Mitigation Guidance for Data Centers (2026-11) | https://medias.cdn.trustedcomputinggroup.org/production/TCG_TPM_Active_Interposer_Mitigation_Guidance_for_Data_Centers_pub_9af4e2ebc1.pdf | Std guidance |
+| 7 | OSTI: Survey on the Design, Detection, and Prevention of Pre-Silicon Hardware Trojans (2025) | https://www.osti.gov/servlets/purl/2554136 | Survey |
+| 8 | IEEE Xplore: Mitigating JTAG as an Attack Surface (2019) | https://ieeexplore.ieee.org/document/8961076 | Conference |
+| 9 | IEEE EPS Packaging Handbook ch19: Cyber Security (2025) — in-die active/passive shields; split-manufacturing-style package interconnect subsets | https://eps.ieee.org/wp-content/uploads/2025/11/HIR_2024_ch19_Cyber_Security_final.pdf | Book chapter |
+| 10 | SiliconCritic (IEEE S&P 2024): simulation-based foundry-level Trojan threat assessment | https://store.computer.org/csdl/proceedings-article/sp/2024-313000a160/1Ub24jI4NB6 | Conference |
+| 11 | IET Computers & Digital Techniques: Ten years of hardware Trojans — attacker's perspective (2020) | https://digital-library.theiet.org/doi/10.1049/iet-cdt.2020.0041 | Journal |
+| 12 | ACM TODAES: How Secure Is Split Manufacturing in Preventing Hardware Trojans? (2020) | https://dl.acm.org/doi/10.1145/3378163 | Journal |
+| 13 | IEEE: A Survey on Split Manufacturing — attacks, defenses (FEOL untrusted / BEOL trusted) | https://ieeexplore.ieee.org/document/9216128 | Journal |
+| 14 | faulTPM: Exposing AMD fTPMs' Deepest Secrets (Euro S&P 2023) — first fTPM-backed FDE attack | https://www.computer.org/csdl/proceedings-article/eurosp/2023/651200b128/1OFti1mwOVG | Conference |
+| 15 | NSA CSI: TPM Use Cases (2024) — dTPM LPC/SPI bus probing; BitLocker+PIN mitigation | https://media.defense.gov/2024/Nov/06/2003579882/-1/-1/0/CSI-TPM-USE-CASES.PDF | Gov CSI |
+| 16 | NIST CSRC: Hardware Security publications index (CSWP 45/46, IR 8615, SP 1800-34) | https://csrc.nist.gov/Projects/hardware-security/publications | Gov index |
+| 17 | arXiv 2410.09993: PCB-attack SoK (FIB, microprobing, photon emission) | https://arxiv.org/abs/2410.09993 | arXiv |
+| 18 | US8890298: embedded tamper-mesh bond-wire cage (patent) | https://patents.google.com/patent/US8890298B2/en | Patent |
+
+Also consulted (no stable public URL captured at writing time): DoD Trusted Foundry / DMEA TAPO
+trusted-supplier program pages; DoW Instruction 5200.44 (TSN); IEEE Spectrum "Stopping hardware
+Trojans in their tracks"; CACM "Trustworthy hardware from untrusted components"; ST FIPS 140-3
+security policy (opaque encapsulation, active-shield zeroisation); Arm SDC-600 secure debug
+channel; JIPA journal (JTAG authentication/obfuscation PL0–PL2); semiengineering secure-TAM
+article; METI OT guidelines.
+
+Cross-links: [hwaccel network-isolation](../hwaccel/docs/network-isolation.html) /
+[dpu-ipu-nic-containers](../hwaccel/docs/dpu-ipu-nic-containers.html); [aihw](../aihw/index.html);
+llm numerics note.
