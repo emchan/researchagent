@@ -398,12 +398,131 @@ def ledger_section() -> str:
     )
 
 
+def interactive_map_html() -> str:
+    """Radial hub map for the root index: academy centered, the other subprojects
+    arranged around it in research-flow order (PROJECTS[1:]). Each node is a link to
+    the published project page; hovering/focusing a node highlights it and its edges
+    and shows its scope in the detail panel. Self-contained (inline <style>/<script>,
+    no external deps)."""
+    import math
+    academy = PROJECTS[0]
+    ring = PROJECTS[1:]
+    n = len(ring)
+    cx, cy = 420.0, 345.0
+    R = 250.0
+    node_r = 27.0
+    center_r = 52.0
+
+    def polar(theta: float, r: float):
+        return (cx + r * math.cos(theta), cy + r * math.sin(theta))
+
+    spokes: list[str] = []
+    ringlines: list[str] = []
+    nodes: list[str] = []
+    for i, p in enumerate(ring):
+        theta = 2 * math.pi * i / n - math.pi / 2
+        x, y = polar(theta, R)
+        nx, ny = polar(2 * math.pi * ((i + 1) % n) / n - math.pi / 2, R)
+        spokes.append(
+            f'<line class="map-edge map-spoke" x1="{cx:.1f}" y1="{cy:.1f}" x2="{x:.1f}" '
+            f'y2="{y:.1f}" data-from="academy" data-to="{p.slug}" />')
+        ringlines.append(
+            f'<line class="map-edge map-ringline" x1="{x:.1f}" y1="{y:.1f}" x2="{nx:.1f}" '
+            f'y2="{ny:.1f}" data-from="{p.slug}" data-to="{ring[(i + 1) % n].slug}" />')
+        lx, ly = polar(theta, R + 36)
+        cosv = math.cos(theta)
+        anchor = "start" if cosv > 0.35 else ("end" if cosv < -0.35 else "middle")
+        desc = html.escape(ONELINE.get(p.slug, ""))
+        nodes.append(
+            f'<a class="map-node" href="{p.published_url}" data-slug="{p.slug}" '
+            f'data-name="{html.escape(p.name)}" data-desc="{desc}" tabindex="0" '
+            f'aria-label="{html.escape(p.name)} — open this project">'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{node_r:.0f}" />'
+            f'<text x="{lx:.1f}" y="{ly + 4:.1f}" text-anchor="{anchor}">{html.escape(p.name)}</text>'
+            f'<title>{html.escape(p.name)}: {desc}</title></a>')
+
+    academy_desc = html.escape(ONELINE.get("academy", ""))
+    center_node = (
+        f'<a class="map-node map-node-center" href="{academy.published_url}" data-slug="academy" '
+        f'data-name="academy" data-desc="{academy_desc}" tabindex="0" '
+        f'aria-label="academy — the foundation, open this project">'
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{center_r:.0f}" />'
+        f'<text x="{cx:.1f}" y="{cy + 5:.1f}" text-anchor="middle">academy</text>'
+        f'<title>academy: {academy_desc}</title></a>')
+
+    css = """
+    .map-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px; margin: 18px 0 24px; }
+    .map-panel svg { display: block; width: 100%; height: auto; max-width: 840px; margin: 0 auto; }
+    .map-node { cursor: pointer; outline: none; }
+    .map-node circle { fill: var(--bg); stroke: var(--accent); stroke-width: 2;
+      transition: fill .12s ease, stroke-width .12s ease; }
+    .map-node text { fill: var(--ink); font-size: 13px; font-weight: 600; pointer-events: none; }
+    .map-node:hover circle, .map-node:focus circle, .map-node.active circle {
+      fill: var(--accent); stroke-width: 3; }
+    .map-node:hover text, .map-node:focus text, .map-node.active text { fill: var(--accent); }
+    .map-node-center circle { fill: var(--accent); stroke: var(--accent); }
+    .map-node-center text { fill: var(--panel); font-size: 16px; font-weight: 700; }
+    .map-node-center:hover circle, .map-node-center.active circle { stroke-width: 4; }
+    .map-edge { stroke: var(--line); stroke-width: 1.4; }
+    .map-spoke { opacity: .4; }
+    .map-edge.active { stroke: var(--accent); stroke-width: 2.6; opacity: 1; }
+    .map-detail { margin-top: 10px; padding: .6em .8em; border: 1px dashed var(--line);
+      border-radius: 8px; color: var(--muted); font-size: .92rem; min-height: 2.4em; }
+    .map-detail strong { color: var(--ink); }
+    @media (max-width: 720px) { .map-node text { font-size: 11px; } }
+    """
+    js = """
+    (() => {
+      const detail = document.getElementById('map-detail');
+      if (!detail) return;
+      const nodes = Array.from(document.querySelectorAll('.map-node'));
+      const edges = Array.from(document.querySelectorAll('.map-edge'));
+      const fallback = detail.innerHTML;
+      const setActive = (slug) => {
+        nodes.forEach((nd) => nd.classList.toggle('active', nd.dataset.slug === slug));
+        edges.forEach((ed) => ed.classList.toggle('active',
+          ed.dataset.from === slug || ed.dataset.to === slug));
+        const nd = nodes.find((x) => x.dataset.slug === slug);
+        if (nd) detail.innerHTML = '<strong>' + nd.dataset.name + '</strong> — ' + nd.dataset.desc;
+      };
+      const clearActive = () => {
+        nodes.forEach((nd) => nd.classList.remove('active'));
+        edges.forEach((ed) => ed.classList.remove('active'));
+        detail.innerHTML = fallback;
+      };
+      nodes.forEach((nd) => {
+        nd.addEventListener('mouseenter', () => setActive(nd.dataset.slug));
+        nd.addEventListener('focus', () => setActive(nd.dataset.slug));
+        nd.addEventListener('mouseleave', clearActive);
+        nd.addEventListener('blur', clearActive);
+      });
+    })();
+    """
+    return (
+        f"<style>{css}</style>"
+        '<section class="map-panel" id="project-map" aria-labelledby="project-map-heading">'
+        f'{heading(2, "project-map-heading", "Project map")}'
+        '<p class="search-help">academy is the foundation at the center; the other subprojects ring '
+        'it in research-flow order. Hover or focus a node to see its scope; click to open it.</p>'
+        '<svg viewBox="0 0 840 690" role="group" '
+        'aria-label="Radial map of the subprojects with academy at the center">'
+        + "".join(spokes) + "".join(ringlines) + "".join(nodes) + center_node +
+        '</svg>'
+        '<div class="map-detail" id="map-detail" role="status" aria-live="polite">'
+        f'<strong>academy</strong> — {academy_desc}</div>'
+        '</section>'
+        f"<script>{js}</script>"
+    )
+
+
 def render(projects_html: str, exec_html: str, model: str, generated_date: str,
            ledger_html: str = "") -> str:
     search_results_heading = heading(2, "search-results-heading", "Search results")
     page_heading = heading(1, "researchagent", "researchagent")
     shared_link = render_link("Shared report scaffolding", "REPORTING.md")
     readme_link = render_link("Repository README", "README.md")
+    map_svg = interactive_map_html()
 
     return f"""<!doctype html>
 <html lang="en">
@@ -535,6 +654,7 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
   </header>
 
   <main id="main">
+    {map_svg}
     {exec_html}
     {ledger_html}
 

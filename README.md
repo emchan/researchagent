@@ -100,6 +100,7 @@ Shared topics should have one canonical home and links from sibling projects:
 - **Upcoming trends + disruption:** `disruptive`; timeframe + impact + disruption + confidence +
   evidence + falsification + recommendations.
 - **Hardware mechanisms:** `aihw`; deployment implications in `agentic-ecosystem`.
+- **Networking / interconnect:** interconnect mechanisms + comparison in `aihw`; collectives and topology grounding in `academy` (Ch 08, 14) and `hwaccel` (`collectives`, `network-isolation`); how the links evolved in `evolution` (Ch 04); rack/scale-up framing in `agentic-ecosystem`.
 - **Kernels and backend coverage:** `hwaccel`; hardware instruction requirements in `aihw`.
 - **ISA and formal correctness:** `tensorverify`; ISA deep-dive, master component table, and
   cheat sheets in `isagent`; hardware/programming-model mapping in `aihw`.
@@ -125,6 +126,11 @@ report to `<folder>/index.html` if none exists, and add a row to the Projects ta
 
 Shared report scaffolding is canonical in [REPORTING.md](REPORTING.md); every subproject
 links to it. Keep repetition only where it is truly crosscutting or adds a local requirement.
+
+**End-of-wave publication (standing policy, user directive 2026-12-23):** at the end of each
+research wave the agent commits the working tree, merges to `main`, and pushes to origin —
+no per-wave user approval is required. This replaces the earlier "commit/merge/push only on
+explicit user instruction" rule.
 Retain project-specific output, evidence vocabulary, artifact, verification, workflow, and
 scope details; stricter local requirements take precedence.
 
@@ -180,7 +186,10 @@ a topic is already covered.
 - **Doubleagent adversarial pass:** before any updater/review run declares COMPLETE, spawn the
   `doubleagent` subagent — an adversarial reviewer whose job is to question everything: re-verify
   factual claims against primary sources (not the repo's own summaries), hunt outdated
-  versions/dates/links/tooling, challenge duplication and ownership drift, scan every shipped
+  versions/dates/links/tooling, challenge duplication and ownership drift, verify every README's
+  descriptions match the actual content (project-table Focus/Boundaries, cross-project-map homes,
+  backlog statuses, subproject task/scope — flag overstated scope, stale status, misplaced
+  ownership), scan every shipped
   page for unescaped generator temp code (placeholder tokens, %s/%d format remnants, template
   syntax leaking outside legitimate CSS/JS, __TOKEN__/TODO/FIXME markers, unconverted
   evidence-tag markers), and check the result is in tidy, camera-ready order (structure, flow,

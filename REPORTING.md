@@ -288,6 +288,12 @@ finishing, verify:
       evolution) — census every published main for `http(s)://` URLs sitting in visible
       text nodes outside `<a>` (script/style excluded); fix at the generator with
       `reader_controls.linkify` (shared, idempotent), never by hand-editing shipped HTML.
+- [ ] README ↔ actual-content sync (doubleagent pass): every README's descriptions match what
+      actually exists — root README project-table Focus/Boundaries, the cross-project map's
+      canonical homes, the standing-backlog statuses, and each subproject README's task/scope —
+      flag and fix drift (overstated/understated scope, misplaced ownership, stale status, dead
+      relative links). A README that promises content the subproject does not have (or omits a
+      topic that exists) is a defect, fixed at the README or by filling the content.
 - [ ] Adversarial double-check (doubleagent pass): factual claims re-verified against primary
       sources, staleness (versions/dates/links/tooling) hunted, duplication/ownership drift
       challenged, every shipped page scanned for unescaped generator temp code (placeholder

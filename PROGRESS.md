@@ -3669,3 +3669,15 @@ Directive:
   hardware bugs); three loops separated, AlphaChip + CACM contest, L0-L5 ladder, OpenAI×AMD 14% PPA,
   ChipNeMo/copilots, RTL bug-finding (LocFree/AssertSolver/SAiGE/BugGen) + First Silicon/RTLReviewBench
   asymmetry; 25 refs; gate 0 FAIL.
+- 2026-12-22 (host): academy chapter 15 (15-compilers-optimization-fusion.md): how
+  LLVM/MLIR/Neuron/CUTLASS/XLA/TensorRT/Triton optimize for hardware + what they can
+  and cannot fuse — LLVM middle-end vs operator fusion, MLIR Linalg indexing-map
+  preimage fusion + dependent-reduction limit, Neuron seeded-grower fusion sub-passes +
+  SBUF constraint, CUTLASS EVT epilogue fusion, XLA ShouldFuse rules, TensorRT fusion
+  catalog; unified recomputation-vs-traffic economics; academy index regenerated (gate 0 FAIL).
+- 2026-12-23 (host): added doubleagent directive — README-to-actual-content sync. The adversarial
+  doubleagent pass now verifies every README's descriptions match actual content (project-table
+  Focus/Boundaries, cross-project-map homes, backlog statuses, subproject task/scope), flagging
+  overstated scope, stale status, misplaced ownership, dead relative links. Encoded in the three
+  canonical places: REPORTING.md doubleagent checklist, root README Crosscutting conventions, and
+  researchagent-podman.sh goal-mode prompts (both PROMPT strings).
