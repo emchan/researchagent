@@ -221,3 +221,16 @@ No other files changed (isagent/tensorverify inherit via family-level coverage).
 - 2026-12-22 (host): added neural-branch-prediction section (NVIDIA Vera/Olympus claims +
   workload-fit table + hybrid TAGE+neural pattern + sources) to index.html and
   findings mirror; agentic-ecosystem Ch 20 gains harness-containerization census table.
+
+## 2026-12-23 (host): interconnect signalling topic added
+- aihw/README.md topic 26: signalling ladder (NRZ/PAM4/PAM6/coherent/forwarded-clock),
+  baud↔bit-rate↔Nyquist math (25G NRZ ≈25.8 GBd → 50G PAM4 ≈26.6 → 100G PAM4 ≈53.1 →
+  224G-class 106.25 GBd = 200 Gb/s payload/lane), per-interconnect table (NVLink 1–6 incl.
+  C2C single-ended 9-wire 40 Gb/s forwarded clock 1.3 pJ/bit; PCIe 5 NRZ/6 PAM4 same 16 GHz
+  Nyquist; UCIe NRZ even at 64 GT/s; HBM 1024→2048-bit width growth; 802.3df/dj 8×100G→8×200G;
+  IB HDR/NDR/XDR 4×50/100/200G; CXL inherits PCIe PHY), parallel-bit shrinkage 8→4→2 pairs/link,
+  energy (4 vs 1.3 pJ/bit, ~58 W/GPU at 1.8 TB/s), FEC latency ~10–15 ns, naming hygiene
+  (GT/s vs GBd vs Gb/s payload). Sources: factryze, doubleword/fercusfinn, Wikipedia, Hot Chips
+  2022 NVSwitch slides, NVIDIA docs, fs.com, Nokia P802.3dj, photonstek/aicassindra, PCI-SIG,
+  Synopsys/Teledyne, sipi.work, JEDEC JESD270-4, vendor HBM pages. findings-qwen4-35b-a3b.html
+  predates this addition (static 2026-12-09 writer artifact); README is the source of truth.

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive TCO calculator: fleet/rack capex+opex, cost per million
+tokens, and break-even for agentic workloads — the Agentomics cost model in one page.">
+<title>Agentomics — TCO calculator</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+nav#outline{position:fixed;left:0;top:0;bottom:0;width:282px;overflow-y:auto;
+background:var(--panel2);border-right:1px solid var(--line);padding:14px 12px 40px;font-size:14px;z-index:60}
+nav#outline .nav-title{font-weight:700;font-size:15px;margin:2px 4px 8px}
+nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav#outline a:hover{background:var(--panel);color:var(--accent)}
+nav#outline ol{list-style:none;margin:0;padding:0}
+nav#outline .nav-sub{font-size:12.5px;color:var(--muted);padding-left:14px}
+header.book{margin-left:296px;max-width:980px;padding:22px 28px 4px}
+main{margin-left:296px;max-width:980px;padding:6px 28px 60px}
+footer{margin-left:296px;max-width:980px;padding:0 28px 40px;color:var(--muted);font-size:13px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:23px;margin:38px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{font-size:18px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px}
+.perma{color:var(--muted);text-decoration:none;font-size:.75em}
+a{color:var(--accent)}
+p,li{overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+background:var(--panel2);padding:.1em .35em;border-radius:4px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+overflow:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.subtitle{color:var(--muted);font-size:17px}
+.backlink{margin:0 0 6px;font-size:14px}
+.foundation-note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:8px;padding:10px 14px}
+#ai-notice{position:fixed;right:14px;bottom:72px;z-index:1200;max-width:290px;
+  background:var(--panel2);color:var(--ink);border:1px solid var(--warn,#8a6d00);
+  border-left:5px solid var(--warn,#8a6d00);border-radius:10px;padding:.55em .85em;
+  font-size:.76rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#ai-notice b{display:block;margin-bottom:2px}
+pre code .tok-kw{color:#7c3aed;font-weight:600}
+pre code .tok-fn{color:#0b63d6}
+pre code .tok-str{color:#0e7a41}
+pre code .tok-num{color:#b45309}
+pre code .tok-com{color:#6b7280;font-style:italic}
+pre code .tok-reg{color:#0e7490}
+html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}
+html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}
+html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}
+html[data-theme="dark"] pre code .tok-num{color:#f0c36b}
+html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="dark"] pre code .tok-reg{color:#67e8f9}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}
+html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}
+html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}
+html[data-theme="auto"] pre code .tok-num{color:#f0c36b}
+html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="auto"] pre code .tok-reg{color:#67e8f9}}
+.tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{background:var(--panel2);position:sticky;top:0}
+.figcap-top{font-size:13.5px;color:var(--muted);margin:14px 0 4px}
+.takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:var(--panel2)}
+.takeaways strong{display:block;margin-bottom:.3em}
+figure.fig{margin:14px 0}
+figure.fig svg{background:#ffffff;border:1px solid var(--line);border-radius:8px;
+max-width:100%;height:auto;padding:8px}
+figure.fig img{max-width:100%;height:auto;background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:8px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+@media (max-width:900px){
+nav#outline{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+header.book,main,footer{margin-left:0;padding-left:16px;padding-right:16px}
+}
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}</style></head>
+<body>
+<div id="ai-notice" role="note"><b>⚠ AI-generated — may have errors.</b> Verify important claims against the cited primary sources.</div>
+<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<p class="backlink"><a href="index.html">← Agentomics</a> · <a href="../agentic-ecosystem/index.html">← Agentic ecosystem</a> · <a href="../index.html">← Repository index</a></p>
+<h1>TCO calculator — the economics of the agentic economy</h1>
+<p class="subtitle">Fleet/rack TCO: capex+opex, cost per million tokens, and the break-even
+against rental/comparable spend. Moved from the agentic-ecosystem appendix (2026-12-22) into
+Agentomics, which owns the price and cost model across the researchagent subprojects.</p>
+</header>
+<main>
+<h3>What this calculator does</h3>
+
+<p>Appendix E is a planning instrument, not a quote. It converts eight inputs you control — capital
+expenditure, IT power, utilization, electricity price, PUE, a comparable rental rate, sustained
+throughput, and ownership horizon — into three outputs buyers ask for: an annual cost breakdown, the
+break-even utilization at which owning stops beating renting, and cost per token. Every derived figure
+is an <span class="tag tag-estimate">estimate</span>: the model below is deliberately linear and
+excludes maintenance, staff, networking beyond what is embedded in the rental comparison, financing
+cost, depreciation tax effects, and resale value. Those omissions are listed under assumptions so a
+reader can see exactly what would change the answer.</p>
+
+<p class="figure-label">Appendix E / Cost model equations</p>
+<div class="tablewrap scrollmax"><table>
+<thead><tr><th>Quantity</th><th>Equation</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Average IT power</td><td><code>P_avg = P_rack × N_racks × utilization</code></td><td>Linear load model; real fleets have idle draw, so low-utilization estimates are optimistic for owning.</td></tr>
+<tr><td>Annual energy cost</td><td><code>E = P_avg × 8760 h × PUE × $/kWh ÷ 10⁶</code> ($M/yr)</td><td>PUE multiplies total facility power (IT + cooling + distribution losses).</td></tr>
+<tr><td>Annual capital cost</td><td><code>C_cap = CapEx ÷ years</code> ($M/yr)</td><td>Straight-line; no residual value, no cost of capital.</td></tr>
+<tr><td>Annual rental cost</td><td><code>R = rental_rate × 8760 × utilization</code></td><td>Rental rate interpreted as $/hour for the equivalent capacity at 100% utilization; variable with load.</td></tr>
+<tr><td>Break-even utilization</td><td><code>u* = C_cap ÷ (rental_annual_at_100% − energy_at_100%)</code></td><td>Where owned annual cost equals rented annual cost; if the denominator ≤ 0, renting can never be cheaper on these inputs.</td></tr>
+<tr><td>Cost per million tokens</td><td><code>(C_cap + E) ÷ (tokens/s × 8760 × 3600 × utilization ÷ 10⁶)</code></td><td>Ownership case only; excludes rental comparison.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Interactive calculator</h3>
+
+<p>Defaults below are plausible mid-2026 planning values, not market quotes: a $2.0B cluster, 132 kW
+total IT load at full utilization (roughly one GB200/GB300-class NVL72 rack at the reported
+120–142 kW band — see Ch 10 / Rack power chart), 60% utilization, $0.08/kWh, PUE 1.25, a
+$25,000/hour comparable rental, 12M tokens/s sustained, 4-year horizon. Change any input and every
+output, chart, and the break-even line recompute live. Inputs persist in <code>localStorage</code>
+across reloads; Reset restores defaults.</p>
+
+<div id="tco-calc" style="background:var(--panel2,#1e2740);border:1px solid var(--line,#2a3550);border-radius:10px;padding:14px;margin:.8em 0;">
+  <p class="figure-label">Appendix E / TCO calculator UI</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+    <label>CapEx ($M)<br><input id="tco-capex" type="number" min="0" step="any" value="2000" style="width:100%"></label>
+    <label>IT power at 100% util (kW)<br><input id="tco-power" type="number" min="0" step="any" value="132" style="width:100%"></label>
+    <label>Utilization (%)<br><input id="tco-util" type="number" min="0" max="100" step="any" value="60" style="width:100%"></label>
+    <label>Electricity ($/kWh)<br><input id="tco-price" type="number" min="0" step="any" value="0.08" style="width:100%"></label>
+    <label>PUE<br><input id="tco-pue" type="number" min="1" step="any" value="1.25" style="width:100%"></label>
+    <label>Comparable rental ($/hr @100%)<br><input id="tco-rental" type="number" min="0" step="any" value="25000" style="width:100%"></label>
+    <label>Sustained throughput (tokens/s)<br><input id="tco-tokens" type="number" min="0" step="any" value="12000000" style="width:100%"></label>
+    <label>Ownership horizon (years)<br><input id="tco-years" type="number" min="0.25" step="any" value="4" style="width:100%"></label>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+    <button id="tco-reset" type="button">Reset to defaults</button>
+    <span id="tco-saved" aria-live="polite" style="color:var(--muted,#9fb0cc);font-size:.85rem;align-self:center;"></span>
+  </div>
+  <div id="tco-results" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px;"></div>
+  <div class="chart-wrap" style="margin-top:12px;">
+    <p class="figure-label">Appendix E / Annual cost breakdown chart</p>
+    <canvas id="tco-chart-breakdown" style="max-width:100%;" aria-label="Annual cost breakdown: capital vs energy"></canvas>
+  </div>
+  <div class="chart-wrap" style="margin-top:12px;">
+    <p class="figure-label">Appendix E / Cost-per-million-tokens vs utilization chart</p>
+    <canvas id="tco-chart-breakeven" style="max-width:100%;" aria-label="Cost per million tokens versus utilization with break-even marker"></canvas>
+  </div>
+  <p id="tco-breakeven-text" style="margin-top:8px;"></p>
+</div>
+
+<h3>Assumptions and what would change the answer</h3>
+
+<p>The linear energy model assumes power scales with utilization from zero; real accelerators have a
+large idle floor, which makes owning look better than it is at low utilization. The rental comparison
+assumes the comparable rate is variable with load and that a rental provider passes utilization
+savings through — neither holds universally. Excluded from both sides: maintenance contracts, staff,
+network egress, financing cost, taxes, and residual/resale value. Adding a cost of capital would raise
+the capital line; adding idle power would flatten the energy curve. Use the calculator to compare
+<em>structures</em> (own vs rent vs hybrid at different utilization commitments), not to obtain a
+price. All outputs carry the <span class="tag tag-estimate">estimate</span> tag for this reason.</p>
+
+<div style="border:2px solid var(--line,#2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
+<strong>Takeaways — Appendix E</strong>
+<ul>
+<li>Break-even utilization is the single most decision-relevant number here: below it, the capital line dominates and renting wins on these inputs; above it, owned energy economics take over.</li>
+<li>Every output is an <span class="tag tag-estimate">estimate</span> from a deliberately linear model — idle power, financing, maintenance, and resale are excluded and would move the results.</li>
+<li>Inputs persist locally (localStorage); nothing is uploaded, and Reset restores the default planning values.</li>
+</ul>
+</div>
+
+<script>
+(function(){
+  var DEFAULTS = {"tco-capex":2000,"tco-power":132,"tco-util":60,"tco-price":0.08,"tco-pue":1.25,"tco-rental":25000,"tco-tokens":12000000,"tco-years":4};
+  var LS = "agenticRack.tcoCalc.v2";
+  var ids = Object.keys(DEFAULTS);
+  function $(id){return document.getElementById(id);}
+  function fmt(x,d){ if(!isFinite(x)) return "—"; return x.toLocaleString(undefined,{maximumFractionDigits:d===undefined?2:d,minimumFractionDigits:0}); }
+  function readInputs(){
+    var v={};
+    ids.forEach(function(id){ var el=$(id); var x=parseFloat(el.value); v[id]=isFinite(x)?x:0; });
+    return v;
+  }
+  function compute(v){
+    var capex=v["tco-capex"]*1e6, powerKw=v["tco-power"], util=v["tco-util"]/100,
+        price=v["tco-price"], pue=v["tco-pue"], rentalHr=v["tco-rental"],
+        tps=v["tco-tokens"], years=Math.max(v["tco-years"],1e-9);
+    var cCap=capex/years;                       // $/yr capital
+    var eAtFull=powerKw*8760*pue*price;         // $/yr energy at 100% util
+    var eOwn=eAtFull*util;                       // $/yr energy at current util
+    var rAtFull=rentalHr*8760;                    // $/yr rental at 100% util
+    var rOwn=rAtFull*util;                         // $/yr rental at current util
+    var ownTotal=cCap+eOwn;
+    var denom=rAtFull-eAtFull;                      // marginal $ per utilization point
+    var breakeven=null;
+    if(denom>1e-9){ breakeven=cCap/denom; if(breakeven>1) breakeven=null; }
+    var tokensPerYear=tps*8760*3600*util;
+    var costPerMTok=tokensPerYear>0? ownTotal/tokensPerYear*1e6 : NaN;
+    return {cCap:cCap,eOwn:eOwn,eAtFull:eAtFull,rOwn:rOwn,ownTotal:ownTotal,breakeven:breakeven,costPerMTok:costPerMTok,tokensPerYear:tokensPerYear,util:util};
+  }
+  var chartB=null, chartE=null;
+  function chartsExist(){ return typeof Chart!=="undefined"; }
+  function render(){
+    var v=readInputs(), r=compute(v);
+    var res=$("tco-results");
+    var cells=[
+      ["Annual capital cost", "$"+fmt(r.cCap/1e6)+" M/yr"],
+      ["Annual energy cost (owned)", "$"+fmt(r.eOwn/1e6)+" M/yr"],
+      ["Annual owned total", "$"+fmt(r.ownTotal/1e6)+" M/yr"],
+      ["Annual rented equivalent", "$"+fmt(r.rOwn/1e6)+" M/yr"],
+      ["Break-even utilization", r.breakeven===null? "none ≤100% — renting cheaper at every utilization" : fmt(r.breakeven*100,1)+"%"],
+      ["Cost per 1M tokens (owned)", isFinite(r.costPerMTok)? "$"+fmt(r.costPerMTok,4) : "—"],
+      ["Tokens/year at current util", fmt(r.tokensPerYear/1e12,2)+" T"],
+      ["Owned vs rented at current util", r.ownTotal<=r.rOwn? "owning cheaper by $"+fmt((r.rOwn-r.ownTotal)/1e6,1)+" M/yr" : "renting cheaper by $"+fmt((r.ownTotal-r.rOwn)/1e6,1)+" M/yr"]
+    ];
+    res.innerHTML=cells.map(function(c){return '<div style="background:var(--panel,#171e2e);border:1px solid var(--line,#2a3550);border-radius:8px;padding:8px 10px;"><div style="color:var(--muted,#9fb0cc);font-size:.78rem;">'+c[0]+'</div><div style="font-weight:700;">'+c[1]+'</div></div>';}).join("");
+    var bt=$("tco-breakeven-text");
+    bt.innerHTML = r.breakeven===null
+      ? 'Break-even: <span class="tag tag-estimate">estimate</span> — with these inputs owned annual cost exceeds rented annual cost at every utilization up to 100% (the capital line does not amortize against the rental-minus-energy gap within the horizon), so renting dominates at every utilization.'
+      : 'Break-even utilization u* = <strong>'+fmt(r.breakeven*100,1)+'%</strong> <span class="tag tag-estimate">estimate</span> — below it owning is more expensive per year than the comparable rental; above it, owned energy economics win. Marker shown on the chart.';
+    if(chartsExist()){
+      try{
+        if(chartB) chartB.destroy();
+        chartB=new Chart($("tco-chart-breakdown"),{type:"doughnut",data:{labels:["Capital (CapEx ÷ years)","Energy (owned, at current util)"],datasets:[{data:[r.cCap/1e6,r.eOwn/1e6],backgroundColor:["#5aa9ff","#7ee0a3"]}]},options:{plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:function(c){return c.label+": $"+fmt(c.parsed,1)+" M/yr";}}}},maintainAspectRatio:true,aspectRatio:1.6}});
+        var us=[],cs=[];
+        for(var u=1;u<=100;u+=1){ var rr=compute(Object.assign({},v,{"tco-util":u})); us.push(u); cs.push(isFinite(rr.costPerMTok)?rr.costPerMTok:0); }
+        if(chartE) chartE.destroy();
+        var beLine=r.breakeven===null?[]:[{x:r.breakeven*100}];
+        chartE=new Chart($("tco-chart-breakeven"),{type:"line",data:{labels:us,datasets:[{label:"$ per 1M tokens (owned)",data:cs,borderColor:"#ffcf6b",backgroundColor:"rgba(255,207,107,.15)",fill:true,pointRadius:0,tension:.2}]},options:{scales:{x:{title:{display:true,text:"Utilization (%)"},ticks:{maxTicksLimit:11}},y:{title:{display:true,text:"$ / 1M tokens"},beginAtZero:true}},plugins:{legend:{display:false},tooltip:{callbacks:{title:function(items){return "Utilization "+items[0].label+"%";}}}},maintainAspectRatio:true,aspectRatio:2.2}});
+      }catch(e){ if(window.console)console.warn("TCO charts:",e); }
+    }
+    try{ localStorage.setItem(LS,JSON.stringify(v)); $("tco-saved").textContent="inputs saved locally"; }catch(e){ $("tco-saved").textContent=""; }
+  }
+  /* Per-field sane ranges: a stale or garbage localStorage entry (old units, zeros,
+     non-numbers) falls back to the default for that field instead of poisoning
+     every result cell. The v1->v2 key bump orphans entries written by older
+     calculator iterations that stored different units/semantics. */
+  var BOUNDS = {"tco-capex":[0,1e7],"tco-power":[0,1e6],"tco-util":[0,100],"tco-price":[0,1e4],"tco-pue":[1,10],"tco-rental":[0,1e7],"tco-tokens":[0,1e12],"tco-years":[0.25,100]};
+  function restore(){
+    try{ var s=JSON.parse(localStorage.getItem(LS)||"null"); if(s){ ids.forEach(function(id){ var x=s[id], b=BOUNDS[id]||[0,Infinity]; if(typeof x==="number"&&isFinite(x)&&x>=b[0]&&x<=b[1]) $(id).value=x; else $(id).value=DEFAULTS[id]; }); } }catch(e){}
+  }
+  function reset(){ ids.forEach(function(id){ $(id).value=DEFAULTS[id]; }); try{localStorage.removeItem(LS);}catch(e){} render(); }
+  restore();
+  ids.forEach(function(id){ $(id).addEventListener("input",render); });
+  $("tco-reset").addEventListener("click",reset);
+  render();
+})();
+</script>
+</main>
+<footer>
+<p>Generated by <code>agentomics/helpers/make_tco_calculator.py</code> (model Qwen4 35B A3B, 2026-12-22).
+Calculator inputs persist in <code>localStorage</code>; defaults are planning values, not market quotes.</p>
+</footer>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

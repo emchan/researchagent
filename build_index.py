@@ -252,6 +252,46 @@ def render_link(label: str, target: str, class_name: str = "") -> str:
     return f'<a{class_attr} href="{html.escape(target, quote=True)}">{html.escape(label)}</a>'
 
 
+def _norm_words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+_LEAD_NOISE = {"ch", "chapter", "step", "section", "number", "no"}
+
+
+def _trim_lead(words: list[str]) -> list[str]:
+    out = list(words)
+    while out and (out[0].isdigit() or out[0] in _LEAD_NOISE):
+        out.pop(0)
+    return out
+
+
+def heading_id_map(slug: str) -> list:
+    """[(leading-word tuple, id)] for headings in {slug}/index.html, in document order."""
+    path = ROOT / slug / "index.html"
+    if not path.exists():
+        return []
+    s = path.read_text(encoding="utf-8")
+    out = []
+    for hid, inner in re.findall(r'<h[1-4] id="([^"]+)"[^>]*>(.*?)</h[1-4]>', s, re.S):
+        words = tuple(_trim_lead(_norm_words(re.sub(r"<[^>]+>", "", inner))))
+        if words:
+            out.append((words, hid))
+    return out
+
+
+def outline_target(slug: str, item: str, idmap: list) -> str:
+    """Relative href for an outline entry: subproject main anchor when the entry
+    text leads the same words as a heading there, else the subproject main top."""
+    words = _trim_lead(_norm_words(item))
+    if words:
+        for hw, hid in idmap:
+            n = min(len(words), len(hw))
+            if n >= 2 and hw[:n] == tuple(words[:n]):
+                return f"{slug}/index.html#{hid}"
+    return f"{slug}/index.html"
+
+
 def render_project(project: Project, scope: str, boundaries: str, outline: list[str]) -> str:
     project_id = project.slug
     scope_id = f"{project_id}-scope"
@@ -268,12 +308,14 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
         "project-link",
     )
 
+    idmap = heading_id_map(project.slug)
     outline_items = []
     for index, item in enumerate(outline, start=1):
         item_id = f"{project_id}-outline-{index}"
+        target = outline_target(project.slug, item, idmap)
         outline_items.append(
             f'<li id="{html.escape(item_id, quote=True)}" tabindex="-1">'
-            f'{html.escape(item)}</li>'
+            f'<a href="{target}">{html.escape(item)}</a></li>'
         )
 
     if not outline_items:
@@ -472,6 +514,17 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+    <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
+      {heading(2, "project-search-panel-heading", "Find a project or outline item")}
+      <p class="search-help">Live search filters projects and outline entries. Results link to
+         sections; use each heading’s <code>#</code> permalink for a stable jump target.</p>
+      <label for="project-search">Search projects, scope, boundaries, and outlines</label>
+      <input id="project-search" type="search" autocomplete="off" placeholder="e.g. memory, GEMM, verification, racks…"
+             aria-controls="search-results" aria-describedby="search-status">
+      <p id="search-status" class="muted" aria-live="polite"></p>
+      {search_results_heading}
+      <ul id="search-results" class="search-results"></ul>
+    </section>
   <header>
     {page_heading}
     <p><strong>researchagent — using agents to research how agents work, from agent to
@@ -484,17 +537,6 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
   <main id="main">
     {exec_html}
     {ledger_html}
-    <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
-      {heading(2, "project-search-panel-heading", "Find a project or outline item")}
-      <p class="search-help">Live search filters projects and outline entries. Results link to
-         sections; use each heading’s <code>#</code> permalink for a stable jump target.</p>
-      <label for="project-search">Search projects, scope, boundaries, and outlines</label>
-      <input id="project-search" type="search" autocomplete="off" placeholder="e.g. memory, GEMM, verification, racks…"
-             aria-controls="search-results" aria-describedby="search-status">
-      <p id="search-status" class="muted" aria-live="polite"></p>
-      {search_results_heading}
-      <ul id="search-results" class="search-results"></ul>
-    </section>
 
     {projects_html}
   </main>

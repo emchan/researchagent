@@ -3581,3 +3581,43 @@ Directive:
 - 2026-12-22 (host): tracked follow added — Artificial Analysis (Google profile
   /g/11z_xmm35n via user-supplied deep link): follows/artificial-analysis.md created
   (who/relevance/feeds + initial post-log census) and listed in README Tracked follows.
+- 2026-12-22 (host): root index search panel moved to top of body (above header) in
+  build_index.py generator; index.html regenerated; probe: panel first, live search works.
+- 2026-12-22 (host): root index outline entries are now links (build_index.py): each outline li
+  wraps an <a> to the subproject main, with anchor-level targeting when the entry text leads the
+  same words as a heading id there (academy/hwaccel/isagent/evolution/disruptive/agentic/
+  tensorverify), else subproject main top; fixed tuple-vs-list comparison that made every match
+  fail; 128 outline links, 0 dead hrefs; probe: academy outline click jumps to chapter anchor.
+- 2026-12-22 (host): page-review wave — generated-date tags unified and bumped to 2026-12-22
+  on all 11 mains (agentic/llm/aihw/tensorverify meta+footer tags, disruptive Snapshot tag,
+  applications description); academy/evolution/hwaccel/isagent gained an explicit meta tag;
+  root README documents the generated-date-tag convention; agentic rebuild_index de-dupes
+  injected ra-* style/script blocks (38->1 each); researchagent-podman.sh gate hit-test now
+  uses behavior:'instant' scrollIntoView (smooth-scroll race caused false back-link occlusion
+  FAIL on root); image patched in place; gate re-run: 0 FAIL / 20 WARN / 11 checked.
+- 2026-12-22 (host): agentomics had no main page at all (root card 404'd on Pages); added
+  agentomics/helpers/make_agentomics_index.py (Academy renderer + reader controls, sidebar-native
+  layout) producing agentomics/index.html + dated copy: sidebar nav#outline (fixed, 282px), theme
+  controls, back-link to root, chapters = README + sources; gate PASS; probe: sidebar visible.
+- 2026-12-22 (host): TCO calculator ownership moved agentic-ecosystem → agentomics:
+  agentomics/tco-calculator.html is the source of truth (helpers/make_tco_calculator.py);
+  agentic-ecosystem appE chapter is a pointer stub; ch7b/ch7c cross-links repointed to
+  ../agentomics/tco-calculator.html#tco-calc; agentomics index links the calculator;
+  gate 0 FAIL on the three touched pages (4 WARN: known table-wrap notes).
+- 2026-12-22 (host): research note llm/sources/numerics-rounding-agent-dumber.md ("the agent is
+  dumber": FP non-associativity → reduction-order flips across batch/TP/GPU/vendor → tie-flips →
+  reasoning cascade → agent divergence; quantified: 9% accuracy/9k-token variation (NeurIPS'25),
+  mantissa-bit perturbation scaling, accidental invariance by shape, margin-reg tradeoff; mitigations:
+  batch-invariant + shape-deterministic kernels (TBIK), pinned eval numerics, parity suites);
+  linked from llm/README.md Sources.
+- 2026-12-22 (host): academy chapter 11 (11-pytorch-gemm-dispatch-to-doorbell.md): full GEMM
+  flow — dispatcher → cuBLAS/cuBLASLt or Triton JIT (AST→TTIR→TTGIR→LLVM→PTX→ptxas), MLIR
+  dialect layering, enqueue (pushbuffer/GPFIFO/doorbell MMIO), PBDMA/HW scheduler, block
+  placement under register/SMEM limits, async completion (spin vs MSI-X), latency budget table
+  (context init, API ~2.3-2.6us, PCIe RT, scheduler, notify); academy index regenerated.
+- 2026-12-22 (host): changelog.md + make_changelog.py generator — all 320 commits on main
+  grouped by date with GitHub commit links, plus working-tree (uncommitted) section with
+  relative file links; regenerate with python3 make_changelog.py.
+- 2026-12-23 (host): aihw topic 26 — interconnect signalling (NRZ/PAM4/PAM6/coherent/
+  forwarded-clock), baud/Nyquist math, per-interconnect width×rate table (NVLink/PCIe/UCIe/
+  HBM/Ethernet/IB/CXL), parallel-bit shrinkage, pJ/bit energy, FEC latency; steering line added.

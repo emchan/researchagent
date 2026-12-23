@@ -16,7 +16,7 @@
 </table>
 <h3>Design consequences that recur</h3>
 <ul>
-<li><strong>Jurisdiction-scoped cache pools.</strong> No cross-border prefix sharing; hit rate drops at borders and TTFT/cost premiums follow. The <a href="#tco-calc">TCO calculator (App E)</a> models ownership-vs-rental duplication but not cache hit-rate decay; treat the two multipliers together.</li>
+<li><strong>Jurisdiction-scoped cache pools.</strong> No cross-border prefix sharing; hit rate drops at borders and TTFT/cost premiums follow. The <a href="../agentomics/tco-calculator.html#tco-calc">TCO calculator (App E)</a> models ownership-vs-rental duplication but not cache hit-rate decay; treat the two multipliers together.</li>
 <li><strong>Placement-aware routing.</strong> Route to the jurisdiction that holds the data (and its cache), not to the nearest DC; the routing table becomes a compliance artifact reviewed like a DPIA.</li>
 <li><strong>Content-light cache keys.</strong> Salted content hashes or token-range identifiers limit PII at rest in the cache; cache keys and their timing become metadata needing their own retention policy.</li>
 <li><strong>Erasure propagation.</strong> "It will expire" is not erasure: crypto-erasure via per-block keys or deletion certificates per evicted block, with eviction logs as the evidence trail (the same evidence pipeline the <a href="../applications/index.html#compliance-regulation-design">applications compliance section</a> describes).</li>

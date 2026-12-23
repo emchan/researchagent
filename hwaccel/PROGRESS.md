@@ -307,3 +307,28 @@ host-managed memory paths, not hardware coherence evidence. Canonical refs in ai
   embedded via separate mechanisms (findings table tab / infographic tab). Not a back-link or
   duplication defect; consistency note only. (hwaccel/docs/software/*.html mirrors likewise
   exist as 33 sibling mirrors.)
+- 2026-12-22 (host): research note docs/network-isolation.md (NVIDIA Grace/Vera host CPU +
+  BlueField DPU container-level network isolation: modes of operation, ECPF/representors,
+  SF-per-pod via DPF/Multus, per-VPC VRF/VNI HBN, OVS-DOCA/Astra, offload economics);
+  wired as a hwaccel index doc panel (make_findings_html.py docs list + tab_ids); index regenerated.
+- 2026-12-22 (host): research note docs/container-agent-path.md (containerized secure agent
+  path CPU→NIC→GPU: sandbox substrates runc/gVisor/Kata/Firecracker/CoCo, CVM+attestation,
+  DPU/eBPF container egress, GPU CC bounce buffers vs TDISP/IDE, PPCIe vs NVLink-encrypted
+  multi-GPU, composite attestation key release); wired as hwaccel index panel; index regenerated;
+  cross-linked with network-isolation.md.
+- 2026-12-22 (host): research note docs/hygon-xpu.md (Hygon x86 CPUs + DCU/深算 accelerator
+  line: DCU-4G S4000 specs, HSL/HySwitch interconnect, DTK/DAS/DAP stack, migration cost vs
+  Ascend/Cambricon, ecosystem); wired as hwaccel index panel; index regenerated.
+- 2026-12-22 (host): research note docs/dpu-ipu-nic-containers.md (BlueField vs Intel IPU vs AMD
+  Pensando NICs for agentic containers: three deployment models; BF modes/SF/DPF/HBN; IPU E2000
+  P4 Calico offload + DPU Operator/OPI; AMD Pollara AINIC + Network Operator Host-Device CNI +
+  Elba enforcer); wired as hwaccel index panel; index regenerated.
+- 2026-12-22 (host): research note docs/containerization-open-problems.md (open problems in
+  agentic containerization; non-isolation container benefits; snapshot-vs-race verdict:
+  state debugging + fork/join substrate, not interleaving replay); wired as hwaccel index panel;
+  index regenerated.
+- 2026-12-22 (host): research note docs/hw-dependent-bugs-agent-discovery.md (hardware-conditional
+  bug taxonomy: rounding/errata/alignment/timing/offload/simulator/miscompile; agent discovery
+  mechanisms: HeteroBugDetect, SearchSYS, ISAAC, StepStone, FuzzGPU/cuFuzz, DiffSpec, swarms;
+  practical discovery recipe for this repo's workloads); wired as hwaccel index panel; index
+  regenerated.

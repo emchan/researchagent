@@ -10,6 +10,11 @@ then produce a single self-contained, interactive HTML report.
 
 ## Sources
 
+- Research note: [`sources/numerics-rounding-agent-dumber.md`](sources/numerics-rounding-agent-dumber.md)
+  — why agents behave worse ("dumber") when numerics/rounding differ: FP non-associativity,
+  batch/TP/GPU reduction-order flips, mantissa-bit perturbation scaling, cascade into reasoning
+  chains and tool calls, mitigations (batch-invariant kernels, shape-deterministic reduction,
+  margin regularisation).
 - Use web search to find LLM survey papers from [arxiv.org](https://arxiv.org)
   in HTML format (e.g. `https://arxiv.org/html/<id>`).
 - Extract popular LLM architectures from those survey papers.

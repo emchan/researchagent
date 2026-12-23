@@ -168,3 +168,11 @@ render, 0 console errors). Both copies well-formed: 0 unclosed/mismatched tags.
 Cross-link added to the ecosystem-side discussion: the residency bullet now links to
 `agentic-ecosystem/index.html#ch7b` (Ch 7b — multi-datacenter KV caching and data placement
 under regulation), added the same day.
+- 2026-12-22 (host): added #isolation-substrate-choice section — quantified per-application-type
+  substrate choice (runc vs gVisor vs Firecracker/Kata) from public benchmarks: syscall-profile
+  mapping, full-cycle p50s, Firecracker boot/overhead/IOPS caps, gVisor spawn/syscall multipliers;
+  sources linked (NSDI20, AgentConnect 2026-12, computingforgeeks 2026-11, HotCloud19, gVisor@Ant).
+- 2026-12-22 (host): added #sandbox-escape-discussion section — six escape-vector classes with
+  disclosed 2026 incidents (trust-handoff/config poisoning, permission-policy rewrite, egress
+  misconfig, socket/privileged escape, harness self-modification, kernel/VMM), mitigations, and
+  this repo's deliberate trade; 15 anchored sources.

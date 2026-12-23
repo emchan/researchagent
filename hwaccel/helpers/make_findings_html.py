@@ -1315,9 +1315,17 @@ def main():
             ("authors", "Authors", "docs/authors.md"),
             ("dependencies", "Dependencies", "docs/dependencies.md"),
             ("callgraph", "Call graph", "docs/callgraph.md"),
+            ("network-isolation", "Network isolation (CPU+DPU)", "docs/network-isolation.md"),
+            ("container-agent-path", "Containerized agent path (CPU→NIC→GPU)", "docs/container-agent-path.md"),
+            ("hygon-xpu", "Hygon XPU (CPUs, DCUs, HSL)", "docs/hygon-xpu.md"),
+            ("dpu-ipu-nic-containers", "BlueField vs IPU vs AMD NICs (agentic containers)", "docs/dpu-ipu-nic-containers.md"),
+            ("containerization-open-problems", "Agentic containerization open problems", "docs/containerization-open-problems.md"),
+            ("hw-dependent-bugs", "Hardware-dependent bugs & agent discovery", "docs/hw-dependent-bugs-agent-discovery.md"),
             ("snippets", "Snippets", "docs/snippets.md")]
     tab_ids = {"summary", "findings", "infographic", "kernels", "collectives", "drivers",
-               "dispatch", "authors", "dependencies", "callgraph", "snippets"}
+               "dispatch", "authors", "dependencies", "callgraph", "network-isolation",
+               "container-agent-path", "hygon-xpu", "dpu-ipu-nic-containers",
+               "containerization-open-problems", "hw-dependent-bugs", "snippets"}
     heading_ids = set(tab_ids)
     panels = []
     for key, label, path in docs:

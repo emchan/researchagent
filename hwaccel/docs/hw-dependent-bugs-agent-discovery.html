@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang=en><head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Non-CUDA Hardware Optimization — hw-dependent-bugs-agent-discovery</title>
+<style>
+
+:root{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--brand1),var(--brand2));color:var(--headink);padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:var(--panel2);border-bottom:1px solid var(--line)}
+#findbar{padding:10px 24px 0;position:relative}
+#find{max-width:680px;position:relative}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid var(--focusring);outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
+#sectionhits button:hover,#sectionhits button.on{background:var(--hitbg)}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:6px}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
+main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+input#q{min-width:280px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--thead);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{background:var(--theadhover)}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
+td.notes{max-width:420px;color:var(--ink2)}td.file{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2)}
+td.hash{font-family:ui-monospace,monospace;font-size:12px;color:var(--link)}td.num{color:var(--mut)}
+.backend{font-weight:700}.backend[data-b]::before{content:attr(data-b);font-size:11px}
+#tip{position:fixed;z-index:99;max-width:520px;background:var(--tipbg);color:var(--tipink);padding:9px 12px;border-radius:7px;
+     font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+#count{color:var(--mut);margin-left:auto}
+.imgbox{margin:10px 0;border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:8px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.imgbox img{max-width:100%;height:auto;display:block;margin:auto}
+.panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
+.doc{max-width:1200px;background:var(--panel);padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
+.doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
+.doc code{background:var(--codebg);padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
+.doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
+.doc pre code{background:none;padding:0;border-radius:0;color:inherit}
+.doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
+.doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
+.doc pre .tok-bi{color:var(--tok-purple)}.doc pre .tok-fn{color:var(--tok-purple)}.doc pre .tok-op{color:var(--tok-kw)}
+.doc pre .tok-type{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
+.doc pre .tok-reg{color:var(--tok-type)}
+.doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
+.doc figure{max-width:100%}
+#dispatch .doc{max-width:1720px}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+#ai-notice{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
+.doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
+.doc .chain-node{width:100%;min-width:0;background:var(--prebg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-flow .chain-node:last-child{margin-bottom:0}
+.doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:var(--blue)}
+.doc .chain-link{width:2px;background:var(--line);min-height:18px}
+.doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
+#ai-notice b{color:var(--aif-b)}
+table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
+table.cov td{text-align:center}table.cov td.c-cuda{background:var(--cov-cuda)}table.cov td.c-non{background:var(--cov-non)}
+table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--cov-tot);font-weight:700}
+#svgbox svg{max-width:100%;height:auto}
+.exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
+.lede{max-width:1100px;color:var(--soft);font-size:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
+.stat span{color:var(--mut);font-size:12px}
+#quickstart td,#swot td{font-size:12.5px}
+#quickstart td.vn{font-weight:700;white-space:nowrap}
+#swot td.vn{font-weight:700;white-space:normal}
+.ev{font-weight:400;color:var(--mut);font-size:11px}
+ol.steps{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps li{margin:7px 0}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+#mastertbl{font-size:12px;min-width:2200px}
+#mastertbl thead th{position:sticky;top:0;z-index:2}
+.doc .tblwrap>table{min-width:1400px}
+.hint{color:var(--mut);font-size:12px}
+ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
+#swot{table-layout:fixed;min-width:1000px}#swot th:nth-child(1){width:150px}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--fg);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--blue);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--mut);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}}</style></head>
+<body><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
+<h1 id="software-bugs-that-only-manifest-on-certain-hardware--and-how-agents-find-them">Software bugs that only manifest on certain hardware — and how agents find them</h1>
+<p>Research note, 2026-12-22. Two questions: what classes of bug are invisible until the right silicon runs them; and how autonomous agents (LLM-driven fuzzing/differential testing/swarms) are now discovering them. Cross-links: [../../llm/sources/numerics-rounding-agent-dumber.md] (numerics side), <a href="hygon-xpu.html">hygon-xpu.md</a> (vendor GEMM divergence), <a href="dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a> (offload divergence), <a href="containerization-open-problems.html">containerization-open-problems.md</a> (evidence destruction).</p>
+<h2 id="1-taxonomy-of-hardware-conditional-bugs">1. Taxonomy of hardware-conditional bugs</h2>
+<ol><li><strong>Numerical/rounding.</strong> FP non-associativity + kernel reduction order varying with batch/TP/</li></ol>
+<p>SM count/vendor library; TF32/tensor-core shapes; BF16-vs-FP16-vs-FP32 mantissa (8×/8192× perturbation steps); FP8/MXFP4 formats; libm implementations; FMA contraction and fast-math flags; vector width (AVX-512 vs SVE vs Neon). Manifests as tie-flips, divergence cascades in reasoning models (see llm note), crash-vs-no-crash splits (LAMMPS: CPU crashes at step 10, GPU at step 20 with different source files blamed).</p>
+<ol><li><strong>Microarchitectural errata.</strong> Vendor specification-update/errata documents (Intel ADL001:</li></ol>
+<p>x87 FPU data pointer saved incorrectly; AMD Zen 3 erratum 1297: misaligned store crossing a 4K boundary may miss #DB under rare timing). Errata bugs are permanent for the silicon lifetime; workarounds documented but often undiscovered by application testers (RemembERR shows errata can instead be *used* as design-test stimulus).</p>
+<ol><li><strong>Alignment / page size / ISA.</strong> 4K vs 64K pages (ARM64 servers) change alignment and TLB</li></ol>
+<p>behaviour; unaligned-access faults/penalties differ; ISA codegen differs (x86 vs ARM vs MIPS); cross-architecture binary bug search exists precisely because signatures are ISA-independent but manifestation is not.</p>
+<ol><li><strong>Concurrency/timing.</strong> Core count, NUMA topology, cache sizes, interconnect latency,</li></ol>
+<p>thermal/power throttling change interleavings: races and Heisenbugs appear on one topology only; GPU microarchitectural timing non-determinism defeats naive differential oracles (FuzzGPU had to build trace-driven comparison against an ISA-level oracle).</p>
+<ol><li><strong>Offload/driver divergence.</strong> DPU/IPU/NIC hardware paths vs host software paths (checksum/</li></ol>
+<p>TSO/LRO semantics), SR-IOV VF vs PF behaviour, driver branches (NVIDIA vs ROCm vs Hygon DTK), firmware/microcode versions; TWINFUZZ uses a white-box *software* implementation as an indirect proxy oracle to fuzz black-box hardware-accelerated stacks.</p>
+<ol><li><strong>Memory hierarchy.</strong> ECC vs non-ECC, HBM row-remap events, bit-flip rates; SKU variants</li></ol>
+<p>(SM/CU counts change tiling → reduction order → numerical behaviour).</p>
+<ol><li><strong>Simulator vs real silicon.</strong> gem5 missimulations (14 bugs where simulator ≠ native hardware</li></ol>
+<p>per SearchSYS); ARM emulator inconsistencies (EXAMINER: 171k–223k inconsistent instruction streams across QEMU/Unicorn/Angr vs four ARMv5–v8 devices; causes: undefined manual implementations + emulator bugs). Bugs can manifest only on real hardware *or only in simulation*.</p>
+<ol><li><strong>Compiler/miscompile per backend.</strong> LLVM AMDGPU vs x86 backends produce different</li></ol>
+<p>miscompiles; agent swarms found backend bugs at ~1–2 per minute (50-subagent runs), far faster than the incumbent fuzzer.</p>
+<h2 id="2-how-agents-discover-them-published-mechanisms">2. How agents discover them (published mechanisms)</h2>
+<ul><li><strong>LLM-guided differential fuzzing (HeteroBugDetect):</strong> LLM + grammar-based kernel-sensitive</li></ul>
+<p>fuzzing + a differential driver running platform-specific builds on identical fuzzed inputs, flagging discrepancies above an L1-norm threshold. Detected 8 of 20 known heterogeneous bugs in LAMMPS + 2 previously unknown.</p>
+<ul><li><strong>LLM-seeded fuzzing + differential oracle (SearchSYS):</strong> LLM generates seed C programs, a</li></ul>
+<p>fuzzer (AFL++) mutates them, and differential testing compares native vs simulator runs. gem5: 21 new bugs (14 missimulations, 7 crashes); ARM simulators: 624 bug-activating cases from LLM seeds + 126 from fuzzed inputs, 4 developer-confirmed.</p>
+<ul><li><strong>Micro-arch-knowledge multi-agent stimulus (ISAAC):</strong> LLM agents infused with microarchitectural</li></ul>
+<p>knowledge + historical bug patterns generate targeted stimulus; FPGA parallelism gives up to 17,536× over software RTL simulation; found previously unknown CPU bugs (erratum-class).</p>
+<ul><li><strong>LLM-generated syzkaller descriptions (StepStone):</strong> LLM extracts GPU user-space library APIs</li></ul>
+<p>(CUDA/Vulkan) into syzkaller descriptions to fuzz drivers indirectly; 2–4× coverage vs SyzDescribe/KernelGPT/Moneta; 11 new NVIDIA driver bugs.</p>
+<ul><li><strong>GPU fuzzing with ISA-level oracles (FuzzGPU/cuFuzz):</strong> SIMT program generation + trace-driven</li></ul>
+<p>differential testing vs golden reference models; FuzzGPU: 20 unknown bugs (17 RTL, 3 ISS), 10 CVEs; cuFuzz: 43 unknown bugs across 14 CUDA programs, 19 in commercial libraries.</p>
+<ul><li><strong>Spec-guided differential tests (DiffSpec):</strong> LLM prompt-chains generate targeted tests from</li></ul>
+<p>natural-language specs + code artifacts to highlight behavioural differences between implementations (eBPF runtimes, Wasm validators).</p>
+<ul><li><strong>Agent swarms as miscompile hunters:</strong> ~50 parallel subagents found LLVM backend bugs at</li></ul>
+<p>~1 per 4 min (AMDGPU) and ~2 per min (x86), vs hours-per-bug for the incumbent fuzzer.</p>
+<ul><li><strong>Speed tricks that agents reuse:</strong> probabilistic mutations to hit divergent behaviour</li></ul>
+<p>(HeteroFuzz: 17.5×); memorising seen kernel-input boundaries to skip redundant simulator invocations (8.8×; 754× overall); indirect-proxy oracles (TWINFUZZ); test transplantation (running engine A's regression suite on engine B: 35 bugs) alongside differential testing (24 bugs) on JS engines.</p>
+<h2 id="3-practical-agent-discovery-recipe-for-this-repos-workloads">3. Practical agent-discovery recipe (for this repo's workloads)</h2>
+<ol><li><strong>Matrix the hardware axis:</strong> vendor/SKU (NVIDIA/AMD/Hygon/CPU), page size, precision</li></ol>
+<p>(BF16/FP16/FP32/FP8/MXFP4/INT4), TP/batch/GPU-count, driver/firmware versions.</p>
+<ol><li><strong>Differential oracle with thresholds:</strong> run identical seeds/inputs across the matrix;</li></ol>
+<p>flag output divergence above a tolerance (L1-norm class); record per-precision flip-rate baselines so "different" is quantified, not vibes.</p>
+<ol><li><strong>LLM-seeded targeted probes:</strong> inject errata corpora + microarch knowledge into stimulus</li></ol>
+<p>generation (ISAAC/HeteroBugDetect pattern); fuzz-mutate LLM seeds (SearchSYS pattern).</p>
+<ol><li><strong>Shape sweeps</strong> to find accidental-invariance cliffs (sequence length/batch where FP</li></ol>
+<p>differences vanish or reappear — measurement warning from the margin-regularisation paper).</p>
+<ol><li><strong>Correlate with telemetry:</strong> EDAC/ECC counters, HBM row-remap events, throttle events,</li></ol>
+<p>NIC/DPU offload-path toggles; attribute divergences to hardware events, not just configs.</p>
+<ol><li><strong>Cross-check errata:</strong> suspected bug matches a vendor specification update → workaround +</li></ol>
+<p>flag; no match → report (vendor errata process / CVE).</p>
+<ol><li><strong>Bisect and minimise:</strong> agents bisect configuration axes (batch→TP→precision→vendor) and</li></ol>
+<p>minimise reproducer inputs, then re-verify on the golden reference model.</p>
+<ol><li><strong>Keep evidence:</strong> containers/sandboxes destroy state on teardown (see containerization</li></ol>
+<p>note) — snapshot or stream divergent inputs/outputs out of the sandbox before teardown.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>RemembERR (MicroTOP'22/ETH): errata documents as design-test stimulus; errata permanence.</li><li>HeteroBugDetect (Motwani 2025, AIxSE): LLM-guided differential fuzzing; LAMMPS 8/20 known +</li></ul>
+<p>2 unknown heterogeneous bugs; L1-threshold differential driver.</p>
+<ul><li>SearchSYS (UCL ASE 2025; UCL discovery 10203327): LLM-seeded AFL++ + native-vs-simulator</li></ul>
+<p>differential; gem5 21 bugs; ARM simulators 624+126 activating cases, 4 confirmed.</p>
+<ul><li>ISAAC (arXiv 2510.10225): LLM multi-agent stimulus + FPGA parallelism; 17,536×; erratum-class</li></ul>
+<p>CPU bugs (Intel ADL001, AMD Zen 3 1297 examples).</p>
+<ul><li>StepStone (IEEE S&amp;P 2026): LLM syzkaller descriptions for GPU libraries; 11 NVIDIA driver bugs.</li><li>FuzzGPU (USENIX Security 2026): SIMT generation + trace-driven differential vs ISA oracle;</li></ul>
+<p>20 bugs, 10 CVEs. cuFuzz (PLP/ OOPSLA 2026): 43 unknown CUDA bugs, 19 commercial libs.</p>
+<ul><li>DiffSpec (arXiv 2410.04249): LLM differential tests from NL specs; eBPF/Wasm validators.</li><li>EXAMINER (ASPLOS 2022): ARM real devices vs emulators; 171k–223k inconsistent streams; 12 bugs.</li><li>DifuzzRTL (HPCA 2021): coverage-guided differential fuzzing of CPU RTL vs ISA golden model.</li><li>HeteroFuzz (ESEC/FSE 2021): probabilistic mutations + boundary memorisation; 754× speedup.</li><li>TWINFUZZ (NDSS 2025): indirect-proxy oracle for hardware-accelerated video stacks; 5 disclosed</li></ul>
+<p>vulnerabilities. Cross-architecture binary bug search (IEEE S&amp;P 2015): x86/ARM/MIPS signatures.</p>
+<ul><li>JS-engine test transplantation + differential testing (arXiv 2012.03759): 35 + 24 bugs.</li><li>SemiAnalysis miscompile hunting note (2026-05-28): 50-subagent swarm rates.</li><li>GPU numerical-bug study (ACM TOSEM/FSE 2025, GPU-NBDetect): 397 real GPU numerical bugs taxonomy.</li><li>Cross-links: llm/sources/numerics-rounding-agent-dumber.md; hwaccel docs hygon-xpu,</li></ul>
+<p>dpu-ipu-nic-containers, containerization-open-problems.</p>
+</div>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

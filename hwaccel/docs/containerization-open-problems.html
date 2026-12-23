@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang=en><head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Non-CUDA Hardware Optimization — containerization-open-problems</title>
+<style>
+
+:root{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--brand1),var(--brand2));color:var(--headink);padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:var(--panel2);border-bottom:1px solid var(--line)}
+#findbar{padding:10px 24px 0;position:relative}
+#find{max-width:680px;position:relative}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid var(--focusring);outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
+#sectionhits button:hover,#sectionhits button.on{background:var(--hitbg)}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:6px}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
+main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+input#q{min-width:280px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--thead);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{background:var(--theadhover)}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
+td.notes{max-width:420px;color:var(--ink2)}td.file{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2)}
+td.hash{font-family:ui-monospace,monospace;font-size:12px;color:var(--link)}td.num{color:var(--mut)}
+.backend{font-weight:700}.backend[data-b]::before{content:attr(data-b);font-size:11px}
+#tip{position:fixed;z-index:99;max-width:520px;background:var(--tipbg);color:var(--tipink);padding:9px 12px;border-radius:7px;
+     font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+#count{color:var(--mut);margin-left:auto}
+.imgbox{margin:10px 0;border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:8px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.imgbox img{max-width:100%;height:auto;display:block;margin:auto}
+.panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
+.doc{max-width:1200px;background:var(--panel);padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
+.doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
+.doc code{background:var(--codebg);padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
+.doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
+.doc pre code{background:none;padding:0;border-radius:0;color:inherit}
+.doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
+.doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
+.doc pre .tok-bi{color:var(--tok-purple)}.doc pre .tok-fn{color:var(--tok-purple)}.doc pre .tok-op{color:var(--tok-kw)}
+.doc pre .tok-type{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
+.doc pre .tok-reg{color:var(--tok-type)}
+.doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
+.doc figure{max-width:100%}
+#dispatch .doc{max-width:1720px}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+#ai-notice{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
+.doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
+.doc .chain-node{width:100%;min-width:0;background:var(--prebg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-flow .chain-node:last-child{margin-bottom:0}
+.doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:var(--blue)}
+.doc .chain-link{width:2px;background:var(--line);min-height:18px}
+.doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
+#ai-notice b{color:var(--aif-b)}
+table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
+table.cov td{text-align:center}table.cov td.c-cuda{background:var(--cov-cuda)}table.cov td.c-non{background:var(--cov-non)}
+table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--cov-tot);font-weight:700}
+#svgbox svg{max-width:100%;height:auto}
+.exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
+.lede{max-width:1100px;color:var(--soft);font-size:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
+.stat span{color:var(--mut);font-size:12px}
+#quickstart td,#swot td{font-size:12.5px}
+#quickstart td.vn{font-weight:700;white-space:nowrap}
+#swot td.vn{font-weight:700;white-space:normal}
+.ev{font-weight:400;color:var(--mut);font-size:11px}
+ol.steps{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps li{margin:7px 0}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+#mastertbl{font-size:12px;min-width:2200px}
+#mastertbl thead th{position:sticky;top:0;z-index:2}
+.doc .tblwrap>table{min-width:1400px}
+.hint{color:var(--mut);font-size:12px}
+ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
+#swot{table-layout:fixed;min-width:1000px}#swot th:nth-child(1){width:150px}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--fg);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--blue);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--mut);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}}</style></head>
+<body><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
+<h1 id="agentic-containerization-open-problems-non-isolation-benefits-snapshot-debugging">Agentic containerization: open problems, non-isolation benefits, snapshot debugging</h1>
+<p>Research note, 2026-12-22. Companion to <a href="container-agent-path.html">container-agent-path.md</a> and <a href="dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a>. Three questions: what remains broken about containerizing agents; what containers buy beyond isolation; and whether snapshotting helps debug hard race conditions.</p>
+<h2 id="1-remaining-problems-with-agentic-containerization">1. Remaining problems with agentic containerization</h2>
+<ol><li><strong>Isolation is not binary.</strong> runc containers share the host kernel (kernel vuln = escape);</li></ol>
+<p>gVisor implements a syscall subset (io_uring, perf counters, block-device mounts, KVM absent); microVM runtimes generally lack GPU/TPU sandbox support on surveyed platforms; side-channel mitigations (L1TF/MDS class) remain the host's responsibility in every model; CC protects data-in-use but not timing/power side channels.</p>
+<ol><li><strong>Density vs cold-start vs statefulness tension.</strong> Agent sandboxes are bursty and</li></ol>
+<p>high-density (microVM boot ~125 ms with kata-fc; gVisor faster cold start, lower memory), but agent *sessions* are long-lived and stateful while containers are ephemeral: no portable checkpoint format across runtimes (CRIU vs vendor snapshots), and GPU/RDMA/in-flight-device state is not checkpointable at all — so the stateful half of an agent has no portable home.</p>
+<ol><li><strong>GPU granularity and opacity.</strong> Passthrough vs MIG vs vGPU vs CC bounce buffers changes</li></ol>
+<p>both performance and timing; PPCIe claims NVSwitches exclusively for one CVM; CC encrypts payloads crossing PCIe, which also makes post-mortem inspection of GPU state harder (opaque ciphertext in shared bounce buffers).</p>
+<ol><li><strong>Network enforcement placement cost.</strong> Card-as-enforcer models (BlueField zero-trust,</li></ol>
+<p>Elba, IPU P4 offload) require every CNI feature to exist in the card's stack; card-as-node doubles patch surface and forces multi-arch images; offloaded policy moves races and telemetry into hardware pipelines containers cannot snapshot.</p>
+<ol><li><strong>Observability and evidence destruction.</strong> Per-sandbox syscall interception (gVisor sentry)</li></ol>
+<p>perturbs timing; ephemeral sandboxes destroy evidence on teardown (logs, core dumps, GPU state gone with the sandbox); distributed agent races span CPU/GPU/NIC with no unified trace correlation id across the three domains.</p>
+<ol><li><strong>Policy sprawl and supply chain.</strong> Per-agent-class seccomp/LSM/network-policy matrices;</li></ol>
+<p>mounted control sockets (docker.sock) inside agent sandboxes; sandbox image supply chain (base images, wheel indexes, model weights) unverified by default.</p>
+<ol><li><strong>Economics.</strong> Per-sandbox overhead at agent density (memory per microVM, snapshot storage,</li></ol>
+<p>cold-start SLA vs packing); token-economics closure requires per-sandbox metering that most stacks do not expose natively.</p>
+<ol><li><strong>Standards gaps.</strong> OCI runtime spec has no portable accelerator-checkpoint or</li></ol>
+<p>snapshot-format contract; agent frameworks pin vendor runtimes (kata-fc vs runsc vs QEMU) with different syscall/GPU semantics; "containerized secure agent" is not yet a portable contract across clouds.</p>
+<h2 id="2-what-containers-buy-you-other-than-isolation">2. What containers buy you other than isolation</h2>
+<ol><li><strong>Reproducible environments.</strong> Image = versioned build artifact: agent toolchain, wheel</li></ol>
+<p>indexes, model weights pinned; removes the env-var/dependency class of nondeterminism and makes agent runs reproducible and rollback-able.</p>
+<ol><li><strong>Density and fast boot.</strong> The economic substrate for bursty agent fleets: microVM ~125 ms,</li></ol>
+<p>gVisor sub-second cold starts, high sandbox-per-node packing; spot/preemptible fleets become viable because any node can run any image.</p>
+<ol><li><strong>Resource governance.</strong> cgroups CPU/memory/io limits give per-agent QoS and noisy-neighbor</li></ol>
+<p>control inside one node — something VMs give coarsely and bare processes do not give at all.</p>
+<ol><li><strong>Immutable, declarative state.</strong> Rootfs as contract: the same image runs on dev laptop,</li></ol>
+<p>cluster, and edge; migration and disaster recovery are image pulls, not re-imaging.</p>
+<ol><li><strong>Fork/join and RL rollouts.</strong> Sandbox snapshot/clone is the substrate for agent tree</li></ol>
+<p>search, beam search over agent states, and RL environment reset/fork (snapshot → restore → diverge); without containers this state cloning is hand-rolled per framework.</p>
+<ol><li><strong>Blast-radius and supply-chain containment.</strong> Minimal base images, signed images/SBOMs,</li></ol>
+<p>least-privilege mounts: containment is a security posture, not just a boundary.</p>
+<ol><li><strong>Observability hooks.</strong> Namespaces make inspection easy (nsenter, exec, per-sandbox logs);</li></ol>
+<p>seccomp/audit/eBPF attach per sandbox; syscall-level visibility (gVisor sentry) is a debugging surface VMs lack.</p>
+<ol><li><strong>Metering and billing.</strong> Per-sandbox accounting (CPU-seconds, GPU-seconds, egress) falls</li></ol>
+<p>out of cgroups/device plugins — the unit the token-economy is billed in.</p>
+<h2 id="3-do-containers-help-debug-hard-race-conditions-with-snapshotting">3. Do containers help debug hard race conditions with snapshotting?</h2>
+<p><strong>Partially — mostly not for interleaving bugs.</strong></p>
+<ul><li><strong>What a snapshot gives you:</strong> a frozen *state* (CRIU checkpoint of CPU/memory/process</li></ul>
+<p>state). That helps state-dependent bugs (corrupted state, memory races that manifest as bad state) and post-mortem inspection if you snapshotted *before* the race (checkpoint → restore → inspect frozen state). It does <strong>not</strong> replay the scheduling interleaving: restore resumes from a state, not from a schedule, and races are timing-dependent by definition.</p>
+<ul><li><strong>What containers give you for races, indirectly:</strong> (a) reproducible environments remove the</li></ul>
+<p>env-variable class of races; (b) you can spawn N identical sandboxes in parallel to *raise the reproduction rate* of rare races; (c) cgroup pinning/affinity stabilizes timing so races become reproducible; (d) gVisor sentry gives syscall-level tracing for post-mortem ordering analysis; (e) image pinning makes "works on my machine" races bisectable.</p>
+<ul><li><strong>What containers do not give you:</strong> deterministic replay of interleavings (that is record/</li></ul>
+<p>replay territory: rr/Undo at syscall level, or eBPF-based sched tracing), GPU state checkpoint (none exist; CC ciphertext makes shared-memory inspection opaque), RDMA/in-flight network state (DPU/IPU-offloaded pipelines are outside the snapshot), and cross-domain race correlation (CPU race + NIC race + GPU race needs a trace-correlation layer no container runtime provides).</p>
+<ul><li><strong>Verdict:</strong> snapshotting is a *state* debugging tool and a *fork/join* substrate (RL</li></ul>
+<p>rollouts, beam search), not an interleaving debugger. For true race hunting use record/ replay (rr), syscall/sched tracing (sentry, eBPF), vendor GPU tools (cuda-gdb, compute-sanitizer, rocprof), and card-side telemetry — containers make those reproducible and dense, but the snapshot alone does not catch the race.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>gVisor docs (Sentry syscall subset, agent sandboxing positioning); Kata Containers</li></ul>
+<p>limitations + kata-fc boot ~125 ms (Agent Sandbox SIG); Docker Sandboxes security model (five isolation layers); CSA agent-runtime landscape 2026-10; GKE Agent Sandbox architecture requirements (gVisor-only GPU/TPU sandbox support).</p>
+<ul><li>CRIU project docs (checkpoint/restore scope; TCP repair mode; device/GPU state not</li></ul>
+<p>supported); NVIDIA CC docs (bounce-buffer opacity); BlueField/Elba/IPU enforcement placement costs (see <a href="dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a>).</p>
+<ul><li>rr/Undo record-replay; eBPF sched tracing; vendor GPU debug toolchains (cuda-gdb,</li></ul>
+<p>compute-sanitizer, rocprof).</p>
+<ul><li>Companion notes: <a href="container-agent-path.html">container-agent-path.md</a>,</li></ul>
+<p><a href="dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a>, <a href="network-isolation.html">network-isolation.md</a>.</p>
+</div>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang=en><head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Non-CUDA Hardware Optimization — container-agent-path</title>
+<style>
+
+:root{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",DejaVu Sans,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--brand1),var(--brand2));color:var(--headink);padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;background:var(--panel2);border-bottom:1px solid var(--line)}
+#findbar{padding:10px 24px 0;position:relative}
+#find{max-width:680px;position:relative}
+#sectionq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font-size:14px}
+#sectionq:focus{outline:2px solid var(--focusring);outline-offset:1px}
+#sectionhits{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;margin:0;padding:5px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.18);max-height:360px;overflow:auto}
+#sectionhits[hidden]{display:none}
+#sectionhits button{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:space-between;border:0;background:none;padding:7px 10px;border-radius:6px;text-align:left}
+#sectionhits button:hover,#sectionhits button.on{background:var(--hitbg)}
+#sectionhits .tab{flex:0 0 auto;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#sectionhits .none{padding:9px 10px;color:var(--mut);font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--btnline);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:6px}
+button.on{background:var(--blue);border-color:var(--blue);color:var(--onaccent)}
+main{padding:14px 24px 40px}.panel{display:none}.panel.on{display:block}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+input,select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+input#q{min-width:280px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--thead);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{background:var(--theadhover)}thead th::after{content:" ⇅";opacity:.45;font-size:10px}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
+td.notes{max-width:420px;color:var(--ink2)}td.file{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2)}
+td.hash{font-family:ui-monospace,monospace;font-size:12px;color:var(--link)}td.num{color:var(--mut)}
+.backend{font-weight:700}.backend[data-b]::before{content:attr(data-b);font-size:11px}
+#tip{position:fixed;z-index:99;max-width:520px;background:var(--tipbg);color:var(--tipink);padding:9px 12px;border-radius:7px;
+     font-size:12.5px;box-shadow:0 6px 20px #0004;pointer-events:none;display:none}
+#count{color:var(--mut);margin-left:auto}
+.imgbox{margin:10px 0;border:1px solid var(--line);background:var(--panel);padding:10px;border-radius:8px}
+figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.imgbox img{max-width:100%;height:auto;display:block;margin:auto}
+.panel>h1{color:var(--blue);margin:4px 0 12px;scroll-margin-top:12px}
+.perma{color:var(--mut);text-decoration:none;font-weight:400;margin-left:6px;opacity:.6}
+.perma:hover,.perma:focus{color:var(--blue);opacity:1}
+.doc{max-width:1200px;background:var(--panel);padding:18px 24px;border:1px solid var(--line);border-radius:8px}
+.backlink{margin:0 0 12px}.backlink a{font-weight:600}
+.doc h1,.doc h2,.doc h3{color:var(--blue)}.doc table{width:auto;margin:10px 0}
+.doc code{background:var(--codebg);padding:1px 4px;border-radius:3px}
+.doc code,.doc a{overflow-wrap:anywhere}
+.doc pre code{overflow-wrap:normal}
+.doc pre{background:var(--prebg);color:var(--fg);padding:12px;border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.5}
+.doc pre code{background:none;padding:0;border-radius:0;color:inherit}
+.doc pre .tok-kw{color:var(--tok-kw);font-weight:600}.doc pre .tok-str{color:var(--tok-str)}
+.doc pre .tok-com{color:var(--tok-com);font-style:italic}.doc pre .tok-num{color:var(--tok-num)}
+.doc pre .tok-bi{color:var(--tok-purple)}.doc pre .tok-fn{color:var(--tok-purple)}.doc pre .tok-op{color:var(--tok-kw)}
+.doc pre .tok-type{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
+.doc pre .tok-reg{color:var(--tok-type)}
+.doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
+.tablewrap>table{margin:0}
+.doc{overflow-wrap:anywhere}
+.doc pre{overflow-wrap:normal}
+.doc figure{max-width:100%}
+#dispatch .doc{max-width:1720px}
+.doc figure{margin:18px 0;text-align:center}.doc figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.doc figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+#ai-notice{position:fixed;right:16px;bottom:16px;z-index:60;max-width:320px;padding:9px 12px;border:1px solid var(--aif-line);border-left:5px solid var(--aif-line2);border-radius:8px;background:var(--aif-bg);color:var(--aif-ink);box-shadow:0 8px 24px rgba(15,23,42,.2);font-size:12px;line-height:1.4}
+.doc .chainbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 24px;margin:14px 0}
+.doc .chainbox h2{color:var(--blue);margin:0 0 6px}.doc .chain-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.doc .chain-flow{display:flex;flex-direction:column;align-items:stretch}
+.doc .chain-node{width:100%;min-width:0;background:var(--prebg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
+.doc .chain-flow .chain-node:last-child{margin-bottom:0}
+.doc .chain-link{width:2px;height:16px;background:var(--line);margin:0 auto}
+.doc .chain-name{color:var(--blue);font-weight:700;margin-bottom:4px}.doc .chain-tag{color:var(--blue);font-size:12px;margin-bottom:6px;font-weight:600}.doc .chain-det{color:var(--mut);font-size:12px;line-height:1.5}.doc .chain-tag a,.doc .chain-det a,.doc .chain-legend a{color:var(--blue)}
+.doc .chain-link{width:2px;background:var(--line);min-height:18px}
+.doc .chain-legend{color:var(--mut);font-size:12px;margin-top:10px}
+#ai-notice b{color:var(--aif-b)}
+table.cov{font-size:11px}table.cov th.vert{writing-mode:vertical-rl;height:90px;max-width:28px;padding:3px}
+table.cov td{text-align:center}table.cov td.c-cuda{background:var(--cov-cuda)}table.cov td.c-non{background:var(--cov-non)}
+table.cov td.c-cpu{background:var(--cov-cpu)}table.cov td.tot{background:var(--cov-tot);font-weight:700}
+#svgbox svg{max-width:100%;height:auto}
+.exec{max-width:1400px}.exec h1{margin:4px 0 6px;color:var(--blue)}.exec h2{color:var(--blue);margin-top:26px}
+.lede{max-width:1100px;color:var(--soft);font-size:15px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--blue)}
+.stat span{color:var(--mut);font-size:12px}
+#quickstart td,#swot td{font-size:12.5px}
+#quickstart td.vn{font-weight:700;white-space:nowrap}
+#swot td.vn{font-weight:700;white-space:normal}
+.ev{font-weight:400;color:var(--mut);font-size:11px}
+ol.steps{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 34px;max-width:1200px}
+ol.steps li{margin:7px 0}
+.tblwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+#mastertbl{font-size:12px;min-width:2200px}
+#mastertbl thead th{position:sticky;top:0;z-index:2}
+.doc .tblwrap>table{min-width:1400px}
+.hint{color:var(--mut);font-size:12px}
+ul.swot{margin:0;padding-left:16px}ul.swot li{margin:2px 0}
+#swot{table-layout:fixed;min-width:1000px}#swot th:nth-child(1){width:150px}
+footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--fg);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--blue);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--mut);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--mut:#5b6a86;--line:#d6deef;--blue:#0b63d6;--green:#2d6a4f;--panel:#ffffff;--panel2:#e8eef5;--thead:#eef3f8;--ink:#17203a;--theadhover:#dde8f3;--zebra:#fbfdff;--rowhover:#fff3c4;--rowhoverline:#e0b400;--ink2:#334155;--link:#1d4ed8;--btnline:#b9c6d4;--hitbg:#eaf3fb;--focusring:#9cc2e8;--tipbg:#17203a;--tipink:#ffffff;--tipaccent:#9ecbff;--prebg:#f6f8fc;--codebg:#eef2f7;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-com:#6e7781;--tok-num:#0550ae;--tok-purple:#8250df;--tok-type:#953800;--cov-cuda:#cfe2f6;--cov-non:#d9f0df;--cov-cpu:#fdf0d0;--cov-tot:#e2e8f0;--aif-bg:#fff7ed;--aif-ink:#7c2d12;--aif-line:#d97706;--aif-line2:#b45309;--aif-b:#9a3412;--soft:#1e293b;--callout-bg:#f2f8f5;--lane1:#f6f8fc;--lane2:#ffffff;--na-bg:#f8fafc;--svgline:#e3e9f0;--onaccent:#ffffff;--ev-source-ink:#2d6a4f;--ev-source-bg:#eef7f1;--ev-binary-ink:#b3261e;--ev-binary-bg:#fdeeec;--ev-closed-ink:#6d28d9;--ev-closed-bg:#f3eefd;--ev-inferred-ink:#b45309;--ev-inferred-bg:#fdf3e3;--ev-unchecked-ink:#64748b;--ev-unchecked-bg:#f1f5f9;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--mut:#9fb0cc;--line:#2a3550;--blue:#5aa9ff;--green:#7ee0a3;--panel:#171e2e;--panel2:#1e2740;--thead:#1e2740;--ink:#e8ecf5;--theadhover:#26314e;--zebra:#131a2b;--rowhover:#3a3013;--rowhoverline:#8a6d00;--ink2:#b6c2d9;--link:#7ab5ff;--btnline:#2a3550;--hitbg:#1c2c44;--focusring:#5aa9ff;--tipbg:#243049;--tipink:#e8ecf5;--tipaccent:#9ecbff;--prebg:#171e2e;--codebg:#1e2740;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-com:#8b949e;--tok-num:#79c0ff;--tok-purple:#d2a8ff;--tok-type:#ffa657;--cov-cuda:#1c3d5a;--cov-non:#1a3626;--cov-cpu:#3d3417;--cov-tot:#24304a;--aif-bg:#33270f;--aif-ink:#f0c36b;--aif-line:#8a6d00;--aif-line2:#a16207;--aif-b:#ffcf6b;--soft:#c9d4e3;--callout-bg:#16301f;--lane1:#131a2b;--lane2:#1c2438;--na-bg:#10192b;--svgline:#2a3550;--onaccent:#0f1420;--ev-source-ink:#7ee0a3;--ev-source-bg:#16301f;--ev-binary-ink:#ff7d7d;--ev-binary-bg:#3a1d1d;--ev-closed-ink:#d2a8ff;--ev-closed-bg:#2a1f3d;--ev-inferred-ink:#ffa657;--ev-inferred-bg:#33270f;--ev-unchecked-ink:#9fb0cc;--ev-unchecked-bg:#24304a;--brand1:#0b63d6;--brand2:#2d6a4f;--headink:#ffffff;--navchip:#ffffff;color-scheme:dark;}}</style></head>
+<body><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<div class="doc">
+<p class="backlink"><a href="../index.html">← Back to main report</a></p>
+<h1 id="how-containerized-secure-agents-run-cpu--nic--gpu">How containerized secure agents run: CPU → NIC → GPU</h1>
+<p>Research note, 2026-12-22. Companion to <a href="network-isolation.html">network-isolation.md</a> (NVIDIA CPU+DPU container isolation). Question: what does the full path look like when a *secure* (containerized) agent runs — from the sandbox boundary, through CPU and NIC, to GPU?</p>
+<h2 id="1-the-sandbox-boundary-what-containerized-secure-agent-means">1. The sandbox boundary (what "containerized secure agent" means)</h2>
+<p>Three substrate families, per the CSA landscape and vendor docs:</p>
+<div class="tablewrap"><table><thead><tr><th>Substrate</th><th>Boundary</th><th>Agent fit</th></tr></thead><tbody><tr><td>runc / OCI default</td><td>host kernel namespaces + cgroups + seccomp</td><td>baseline; kernel vuln compromises host isolation</td></tr><tr><td>gVisor (<code>runsc</code>)</td><td>user-space kernel (Sentry) intercepts syscalls</td><td>high-density untrusted code; no KVM needed (systrap); <strong>only runtime with GPU/TPU sandbox support on some platforms</strong> (GKE Agent Sandbox: accelerators work with gVisor, microVMs don't)</td></tr><tr><td>Kata Containers (QEMU / Firecracker VMMs)</td><td>VM per pod, guest kernel</td><td>full syscall ABI; QEMU backend is the GPU + TEE (TDX/SEV-SNP) option; <code>kata-fc</code> boots ~125 ms</td></tr><tr><td>Firecracker</td><td>microVM per workload</td><td>platform builders own kernel/rootfs/net/jailer</td></tr><tr><td>Confidential Container (CoCo + Kata TEE runtime class)</td><td>CVM (SEV-SNP/TDX) + GPU CC</td><td>attestation-gated secrets; composite attestation (CPU TEE + GPU) via Trustee</td></tr></tbody></table></div>
+<p>Agent-specific layers stack on top: Docker Sandboxes' five-layer model (hypervisor, deny-by-default egress network policy through a host proxy, per-sandbox Docker Engine, workspace mount policy) is representative; the K8s Agent Sandbox SIG ships Kata and Firecracker use-cases for the same shape.</p>
+<h2 id="2-cpu-stage">2. CPU stage</h2>
+<ul><li>The agent loop (tool calls, parsing, orchestration) executes inside the sandbox</li></ul>
+<p>boundary above; in confidential deployments inside a CVM whose memory is encrypted by the CPU TEE (SEV-SNP/TDX).</p>
+<ul><li>Host hypervisor is *outside* the TCB: shared (non-secure) pages are visible to it, so</li></ul>
+<p>anything crossing must be encrypted — this is exactly the bounce-buffer contract below.</p>
+<ul><li>Attestation precedes work: the host attests hardware before launching CVMs; workload</li></ul>
+<p>owners remotely attest the TEE before secrets are released (key-release gating).</p>
+<h2 id="3-nic-stage-container-network-isolation">3. NIC stage (container network isolation)</h2>
+<p>See <a href="network-isolation.html">network-isolation.md</a> for the DPU side. Container-level egress/ingest for agents:</p>
+<ul><li>Plain containers: veth + bridge/eBPF CNI policy inside the host kernel (host-trusted).</li><li>DPU-owned (BlueField DPU/zero-trust mode): eswitch/ECPF on the DPU Arm cores enforces</li></ul>
+<p>per-container policy (per-SF slice per pod via DPF/Multus, per-VPC VRF/VNI, OVS-DOCA ACLs) — the host CPU cannot bypass its own isolation.</p>
+<ul><li>Agent egress: deny-by-default outbound policy proxied at the sandbox layer (Docker</li></ul>
+<p>Sandboxes proxies outbound TCP through the host with policy; ICMP blocked), so agent tool-call egress is governed independently of the GPU path.</p>
+<h2 id="4-gpu-stage">4. GPU stage</h2>
+<ul><li>Access shapes: single-GPU passthrough (SPT), MIG slices, vGPU; confidential passthrough</li></ul>
+<p>adds CC modes: Hopper multi-GPU uses Protected PCIe (PPCIE, NVSwitches inside the TCB for one CVM); Blackwell multi-GPU uses NVLink encryption (MPT) keeping switches outside the TCB.</p>
+<ul><li><strong>Bounce-buffer path (CC-on):</strong> the in-guest NVIDIA driver encrypts payloads (and</li></ul>
+<p>command buffers/CUDA kernels) into shared non-secure CPU memory; the GPU decrypts into its protected memory and re-encrypts on the way back. PCIe itself is *not* a private channel; confidentiality comes from the encryption + the TEE session key (DHM-style exchange between guest driver and GPU).</p>
+<ul><li><strong>TDISP/IDE path:</strong> TEE Device Interface Security Protocol extends the TEE over PCIe</li></ul>
+<p>(IDE link encryption), eliminating bounce buffers once the trust relationship forms.</p>
+<ul><li>Multi-GPU CC traffic is encrypted over NVLink (Blackwell); Hopper PPCIe leaves NVLink</li></ul>
+<p>unencrypted but claims the NVSwitches for one CVM.</p>
+<ul><li>Attestation: GPU measurements signed and verified against reference values before</li></ul>
+<p>workloads run; composite attestation (CPU TEE + GPU) feeds attestation-based key release (Trustee architecture) — secrets only land after both verify.</p>
+<ul><li>Once attested, CUDA runs transparently in CC-on mode (driver/firmware handle crypto).</li></ul>
+<h2 id="5-the-end-to-end-path">5. The end-to-end path</h2>
+<ol><li>Attestation: host → CVM (SEV-SNP/TDX) → GPU CC session; composite verify gates key release.</li><li>Agent loop on CPU inside sandbox boundary (gVisor Sentry / guest kernel / CVM).</li><li>Egress: sandbox policy proxy → CNI/eBPF or DPU-enforced policy (per-container VF/SF,</li></ol>
+<p>VRF/VNI) → fabric; TLS/IPsec offload on DPU where present.</p>
+<ol><li>Compute: encrypted bounce buffers over PCIe (or TDISP/IDE direct), NVLink-encrypted</li></ol>
+<p>multi-GPU (Blackwell) or PPCIe-claimed NVSwitches (Hopper).</p>
+<ol><li>Ingest back through the same encrypted path; agent response egresses under the same</li></ol>
+<p>deny-by-default policy.</p>
+<h2 id="6-gaps-and-caveats">6. Gaps and caveats</h2>
+<ul><li>gVisor implements a syscall subset (io_uring, perf counters, block mounts absent) —</li></ul>
+<p>agent tooling that needs them pushes to Kata/Firecracker.</p>
+<ul><li>GPU+gVisor support is platform-specific (GKE sandbox pods); microVM runtimes generally</li></ul>
+<p>lack GPU/TPU sandbox support on the platforms surveyed.</p>
+<ul><li>Bounce buffers add a copy+crypto hop; TDISP/IDE removes it but requires device+platform</li></ul>
+<p>support (PCIe IDE, TDISP-capable GPU).</p>
+<ul><li>Side-channel mitigations remain the host's responsibility in every model; CC protects</li></ul>
+<p>data-in-use, not timing/power side channels.</p>
+<ul><li>PPCIe claims NVSwitches exclusively for one CVM — multi-tenancy on Hopper HGX under CC</li></ul>
+<p>trades fan-out for isolation.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>NVIDIA Confidential Computing docs: threat model (CC/PPCIE traffic tables), configure</li></ul>
+<p>CC mode, configure confidential container workloads, attestation, supported platforms.</p>
+<ul><li>NVIDIA whitepapers: Secure AI with Blackwell and Hopper GPUs (WP-12554-001 v1.3: bounce</li></ul>
+<p>buffers vs TDISP/IDE), Confidential Compute on Hopper H100 (WP-11459-001).</p>
+<ul><li>NVIDIA technical blog: Confidential Computing on H100 (2023-08-03: encrypted bounce</li></ul>
+<p>buffers, signed command buffers, transparent CUDA in CC-on).</p>
+<ul><li>Confidential Containers (CoCo) docs: NVIDIA GPU examples (SPT/PPCIE/MPT pod fragments).</li><li>gVisor.dev (Sentry user-space kernel for agents); Kata Containers docs/limitations;</li></ul>
+<p>Firecracker; Docker Sandboxes security model (five isolation layers); GKE Agent Sandbox architecture requirements (gVisor-only GPU/TPU sandbox support); CSA agent-runtime landscape (2026-10-27); Agent Sandbox SIG Kata/Firecracker use-cases.</p>
+<ul><li>Companion note: <a href="network-isolation.html">network-isolation.md</a> (CPU+DPU container isolation).</li></ul>
+</div>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

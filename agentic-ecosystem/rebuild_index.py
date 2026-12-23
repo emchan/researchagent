@@ -38,6 +38,18 @@ new = '<a href="../index.html">\u2190 Repository index</a>'
 assert h.count(old) == 1, "header back-link pattern not found/ambiguous — skeleton changed"
 h = h.replace(old, new, 1)
 
+# 2c. de-duplicate injected ra-* style blocks: every chapter fragment carries its
+# own copy of the reader-control styles; assembled pages must keep one each.
+import re as _re
+_seen_ids = set()
+def _dedup_style(m):
+    sid = m.group(2)
+    if sid in _seen_ids:
+        return ''
+    _seen_ids.add(sid)
+    return m.group(0)
+h = _re.sub(r'<(style|script) id="(ra-[^"]+)">.*?</\1>', _dedup_style, h, flags=_re.S)
+
 out = os.path.join(BASE, "index.html")
 with open(out, "w", encoding="utf-8") as f:
     f.write(h)

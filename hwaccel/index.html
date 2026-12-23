@@ -2526,6 +2526,346 @@ in this environment and are left open rather than filled in.</p>
 <ul><li><strong>SYCL runtime / DirectML</strong> expose capability through UR Level Zero device-info</li></ul>
 <p>queries and D3D12 device/feature interfaces respectively; see <a href="docs/kernels.html"><code>docs/kernels.html</code></a> for the corresponding kernels and <a href="docs/findings.html"><code>docs/findings.html</code></a> for the commit evidence.</p>
 <p>Regenerate: <code>python3 helpers/make_callgraph.py</code>. Related: <a href="docs/findings.html"><code>findings.md</code></a>, <a href="docs/kernels.html"><code>kernels.md</code></a>, <a href="docs/dependencies.html"><code>dependencies.md</code></a>, <a href="index.html"><code>index.html</code></a> (interactive).</p><div class="takeaways"><strong>Takeaways — Call graph</strong><ul><li>Call graphs show how frameworks reach kernels through libraries and runtimes.</li><li>Hot paths cluster around a few dispatch hubs; optimize those first.</li><li>Missing edges usually mark abstraction boundaries worth inspecting.</li></ul></div></div></section>
+<section class="panel" id="network-isolation"><div class="doc"><h1 id="network-isolation-at-the-container-level-nvidia-cpus-gracevera--bluefield-dpus">Network isolation at the container level: NVIDIA CPUs (Grace/Vera) + BlueField DPUs <a class=perma href="#network-isolation-at-the-container-level-nvidia-cpus-gracevera--bluefield-dpus" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
+<p>Research note, 2026-12-22. Question: how do NVIDIA CPUs work with DPUs for network isolation at the container level? Short answer: the host CPU (Grace/Vera class Arm) is deliberately kept <strong>off</strong> the network data path; the DPU's embedded Arm subsystem owns the NIC's embedded switch (eswitch) and enforces the isolation boundary, so containers are isolated by hardware/policy on the DPU rather than by host-kernel software the host CPU controls.</p>
+<h2 id="1-two-cpus-two-roles">1. Two CPUs, two roles <a class=perma href="#1-two-cpus-two-roles" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>Host CPU (Grace, or Vera in Rubin-class platforms):</strong> the workload execution</li></ul>
+<p>layer. NVIDIA's co-design framing (blog, 2026-07-16) is explicit: agentic workloads raise CPU demand (tool calls, parsing, orchestration), and the DPU "provides the infrastructure-processing layer around &lt;host&gt; CPU workloads, handling front-end networking, storage access, security and isolation, provisioning, policy, telemetry, and management."</p>
+<ul><li>**DPU CPU (BlueField Arm cores; BlueField-4 integrates a Grace-class Arm die —</li></ul>
+<p>64 Neoverse V2 cores @ 1.7 GHz per Hot Chips 2026 coverage):** the infrastructure layer. In DPU mode the embedded Arm subsystem (ECPF) *owns* the NIC resources and the data path; the host is a client of the network, not its operator.</p>
+<h2 id="2-modes-of-operation-decide-who-trusts-whom">2. Modes of operation decide who trusts whom <a class=perma href="#2-modes-of-operation-decide-who-trusts-whom" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<p>Per the BlueField BSP modes-of-operation table:</p>
+<div class="tablewrap"><table><thead><tr><th>Mode</th><th>Host trust</th><th>What it means for container isolation</th></tr></thead><tbody><tr><td>NIC mode</td><td>host-trusted</td><td>BlueField Arm cores inactive; device is a ConnectX-class adapter; isolation is host-kernel software only</td></tr><tr><td>DPU mode</td><td>host-trusted</td><td>Arm cores active (ECPF); all host↔network traffic passes through representors on the Arm subsystem ("slow path"); the DPU control plane manages NIC resources</td></tr><tr><td>Zero Trust (restricted)</td><td>host <strong>restricted</strong></td><td>Arm cores active *and* enforce restrictions on the external host (host isolation): the DPU is the trust root; the host CPU cannot bypass the data path</td></tr></tbody></table></div>
+<p>Container-level isolation in the strong sense (host untrusted) is the <strong>Zero Trust / restricted</strong> mode: the DPU, not the host CPU, holds the isolation policy.</p>
+<h2 id="3-how-a-containers-network-is-actually-cut">3. How a container's network is actually cut <a class=perma href="#3-how-a-containers-network-is-actually-cut" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>Representors + ECPF (DPU mode):</strong> ECPF controls the eswitch; every packet between</li></ul>
+<p>host and fabric transits the Arm subsystem. The host CPU and containers see only simple unencapsulated, unencrypted packets — Geneve/VXLAN encap/decap, IPsec, encryption and NAT are offloaded to the DPU (Red Hat OpenShift case study: ~70% host CPU utilization reduction, freeing host CPU for tenant workloads).</p>
+<ul><li><strong>Scalable functions (SF) per container/pod:</strong> with the DOCA Platform Framework</li></ul>
+<p>(DPF), a <code>DPUServiceInterface</code> declares an SF — a slice of the NIC — for a pod; DPF injects the Multus annotation and the SF resource into the pod spec, so the pod gets <strong>its own network namespace plus its own NIC slice</strong>, separate from the DPU's own stack ("off the host network" recipe, Sched 2026). Isolation per container is then enforced on the DPU eswitch (per-SF/VF policy), not in the host kernel.</p>
+<ul><li><strong>Per-VPC VRF/VNI on every DPU (HBN, containerized Cumulus):</strong> NVIDIA Infra</li></ul>
+<p>Controller's network isolation gives each VPC its own VRF + dedicated VNI on every DPU hosting an instance in that VPC; L3 VXLAN/EVPN boundaries are enforced at the DPU without leaf-switch changes; floating blackhole routes prevent unauthorized upstream hairpinning; network security groups attach per VPC or per instance (instance NSG replaces inherited VPC NSG).</p>
+<ul><li><strong>OVS-DOCA / DOCA Flow + Astra:</strong> DOCA Flow programs traffic classification and ACLs;</li></ul>
+<p>OVS-DOCA applies east-west policy on the DPU; BlueField Astra extends the same VPC policy across Scale-Out interfaces, so one policy model governs both paths (NVIDIA technical blog, 2026-08-24). On BlueField-4, ASTRA (Advanced Secure Trusted Resource Architecture) provides zero-trust tenant isolation with the DPU as "the trusted entity of the platform — a server in front of the server" (Hot Chips 2026).</p>
+<ul><li><strong>Tenant binding at attach time:</strong> DPF zero-trust recipes require two identities to</li></ul>
+<p>agree (volume request carries a tenant ID; no match, no attach) — isolation extends beyond network to storage.</p>
+<h2 id="4-why-the-pairing-matters-and-what-it-costs">4. Why the pairing matters (and what it costs) <a class=perma href="#4-why-the-pairing-matters-and-what-it-costs" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>The host CPU never owns the isolation boundary it is supposed to be contained by: in</li></ul>
+<p>zero-trust mode the DPU restricts the host, so a compromised host kernel/container runtime cannot re-route or sniff its own isolation policy.</p>
+<ul><li>Offload moves overlay/encryption/NAT work off the host CPU (the ~70% figure above),</li></ul>
+<p>which is what makes Grace-class host CPUs spend their cycles on agent workloads instead of networking.</p>
+<ul><li>Costs/caveats: the representor "slow path" transits the DPU Arm cores; BlueField-4's</li></ul>
+<p>Arm cores run at 1.7 GHz (below Grace-server clocks per STH), so DPU-side policy processing is a budgeted resource; zero-trust mode restricts host management/debug paths by design.</p>
+<h2 id="sources-2">Sources <a class=perma href="#sources-2" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>See also: <a href="docs/container-agent-path.html">container-agent-path.md</a> — the full CPU→NIC→GPU path</li></ul>
+<p>for containerized secure agents (sandbox substrates, bounce buffers, TDISP/IDE, attestation).</p>
+<ul><li>BlueField BSP, "Modes of operation" (NIC / DPU / Zero Trust restricted) —</li></ul>
+<p><a href="https://networking-docs.nvidia.com/bsp/latest/modes-of-operation">https://networking-docs.nvidia.com/bsp/latest/modes-of-operation</a></p>
+<ul><li>NVIDIA technical blog, "NVIDIA BlueField-4 Powers New Scale-In Network Infrastructure</li></ul>
+<p>for Agentic AI Factories" (DOCA HBN, DOCA Flow, OVS-DOCA, Astra, VPC VRF/VNI), 2026-08-24.</p>
+<ul><li>NVIDIA technical blog, "Scaling Agentic AI Factories Through Extreme Co-Design with</li></ul>
+<p>NVIDIA BlueField" (Vera CPU + BlueField-4 roles), 2026-07-16.</p>
+<ul><li>ServeTheHome, "NVIDIA BlueField-4 DPU at Hot Chips 2026" (Grace-class Arm in BF4,</li></ul>
+<p>64× Neoverse V2 @ 1.7 GHz, ASTRA, "trusted entity of the platform"), 2026-08-25.</p>
+<ul><li>NVIDIA Infra Controller docs, "Network isolation" (per-VPC VRF/VNI, blackhole routes, NSGs).</li><li>NVIDIA technical blog, "Accelerating Cloud-Ready Infrastructure and Kubernetes with Red</li></ul>
+<p>Hat OpenShift and the NVIDIA BlueField DPU" (OVS/OVN offload, ~70% host CPU reduction).</p>
+<ul><li>Sched 2026, "From Kernel Module to DPU-Native: A Case Study in Offloading Storage onto</li></ul>
+<p>SmartNICs" (DPF DPUService/DPUServiceInterface, SF-per-pod, Multus, tenant-ID attach).</p>
+<ul><li>arXiv 2605.04842, "Communication Offloading on SmartNIC DPUs" (BF4 Grace-class DPU cores).</li></ul></div></section>
+<section class="panel" id="container-agent-path"><div class="doc"><h1 id="how-containerized-secure-agents-run-cpu--nic--gpu">How containerized secure agents run: CPU → NIC → GPU <a class=perma href="#how-containerized-secure-agents-run-cpu--nic--gpu" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
+<p>Research note, 2026-12-22. Companion to <a href="docs/network-isolation.html">network-isolation.md</a> (NVIDIA CPU+DPU container isolation). Question: what does the full path look like when a *secure* (containerized) agent runs — from the sandbox boundary, through CPU and NIC, to GPU?</p>
+<h2 id="1-the-sandbox-boundary-what-containerized-secure-agent-means">1. The sandbox boundary (what "containerized secure agent" means) <a class=perma href="#1-the-sandbox-boundary-what-containerized-secure-agent-means" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<p>Three substrate families, per the CSA landscape and vendor docs:</p>
+<div class="tablewrap"><table><thead><tr><th>Substrate</th><th>Boundary</th><th>Agent fit</th></tr></thead><tbody><tr><td>runc / OCI default</td><td>host kernel namespaces + cgroups + seccomp</td><td>baseline; kernel vuln compromises host isolation</td></tr><tr><td>gVisor (<code>runsc</code>)</td><td>user-space kernel (Sentry) intercepts syscalls</td><td>high-density untrusted code; no KVM needed (systrap); <strong>only runtime with GPU/TPU sandbox support on some platforms</strong> (GKE Agent Sandbox: accelerators work with gVisor, microVMs don't)</td></tr><tr><td>Kata Containers (QEMU / Firecracker VMMs)</td><td>VM per pod, guest kernel</td><td>full syscall ABI; QEMU backend is the GPU + TEE (TDX/SEV-SNP) option; <code>kata-fc</code> boots ~125 ms</td></tr><tr><td>Firecracker</td><td>microVM per workload</td><td>platform builders own kernel/rootfs/net/jailer</td></tr><tr><td>Confidential Container (CoCo + Kata TEE runtime class)</td><td>CVM (SEV-SNP/TDX) + GPU CC</td><td>attestation-gated secrets; composite attestation (CPU TEE + GPU) via Trustee</td></tr></tbody></table></div>
+<p>Agent-specific layers stack on top: Docker Sandboxes' five-layer model (hypervisor, deny-by-default egress network policy through a host proxy, per-sandbox Docker Engine, workspace mount policy) is representative; the K8s Agent Sandbox SIG ships Kata and Firecracker use-cases for the same shape.</p>
+<h2 id="2-cpu-stage">2. CPU stage <a class=perma href="#2-cpu-stage" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>The agent loop (tool calls, parsing, orchestration) executes inside the sandbox</li></ul>
+<p>boundary above; in confidential deployments inside a CVM whose memory is encrypted by the CPU TEE (SEV-SNP/TDX).</p>
+<ul><li>Host hypervisor is *outside* the TCB: shared (non-secure) pages are visible to it, so</li></ul>
+<p>anything crossing must be encrypted — this is exactly the bounce-buffer contract below.</p>
+<ul><li>Attestation precedes work: the host attests hardware before launching CVMs; workload</li></ul>
+<p>owners remotely attest the TEE before secrets are released (key-release gating).</p>
+<h2 id="3-nic-stage-container-network-isolation">3. NIC stage (container network isolation) <a class=perma href="#3-nic-stage-container-network-isolation" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<p>See <a href="docs/network-isolation.html">network-isolation.md</a> for the DPU side. Container-level egress/ingest for agents:</p>
+<ul><li>Plain containers: veth + bridge/eBPF CNI policy inside the host kernel (host-trusted).</li><li>DPU-owned (BlueField DPU/zero-trust mode): eswitch/ECPF on the DPU Arm cores enforces</li></ul>
+<p>per-container policy (per-SF slice per pod via DPF/Multus, per-VPC VRF/VNI, OVS-DOCA ACLs) — the host CPU cannot bypass its own isolation.</p>
+<ul><li>Agent egress: deny-by-default outbound policy proxied at the sandbox layer (Docker</li></ul>
+<p>Sandboxes proxies outbound TCP through the host with policy; ICMP blocked), so agent tool-call egress is governed independently of the GPU path.</p>
+<h2 id="4-gpu-stage">4. GPU stage <a class=perma href="#4-gpu-stage" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>Access shapes: single-GPU passthrough (SPT), MIG slices, vGPU; confidential passthrough</li></ul>
+<p>adds CC modes: Hopper multi-GPU uses Protected PCIe (PPCIE, NVSwitches inside the TCB for one CVM); Blackwell multi-GPU uses NVLink encryption (MPT) keeping switches outside the TCB.</p>
+<ul><li><strong>Bounce-buffer path (CC-on):</strong> the in-guest NVIDIA driver encrypts payloads (and</li></ul>
+<p>command buffers/CUDA kernels) into shared non-secure CPU memory; the GPU decrypts into its protected memory and re-encrypts on the way back. PCIe itself is *not* a private channel; confidentiality comes from the encryption + the TEE session key (DHM-style exchange between guest driver and GPU).</p>
+<ul><li><strong>TDISP/IDE path:</strong> TEE Device Interface Security Protocol extends the TEE over PCIe</li></ul>
+<p>(IDE link encryption), eliminating bounce buffers once the trust relationship forms.</p>
+<ul><li>Multi-GPU CC traffic is encrypted over NVLink (Blackwell); Hopper PPCIe leaves NVLink</li></ul>
+<p>unencrypted but claims the NVSwitches for one CVM.</p>
+<ul><li>Attestation: GPU measurements signed and verified against reference values before</li></ul>
+<p>workloads run; composite attestation (CPU TEE + GPU) feeds attestation-based key release (Trustee architecture) — secrets only land after both verify.</p>
+<ul><li>Once attested, CUDA runs transparently in CC-on mode (driver/firmware handle crypto).</li></ul>
+<h2 id="5-the-end-to-end-path">5. The end-to-end path <a class=perma href="#5-the-end-to-end-path" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ol><li>Attestation: host → CVM (SEV-SNP/TDX) → GPU CC session; composite verify gates key release.</li><li>Agent loop on CPU inside sandbox boundary (gVisor Sentry / guest kernel / CVM).</li><li>Egress: sandbox policy proxy → CNI/eBPF or DPU-enforced policy (per-container VF/SF,</li></ol>
+<p>VRF/VNI) → fabric; TLS/IPsec offload on DPU where present.</p>
+<ol><li>Compute: encrypted bounce buffers over PCIe (or TDISP/IDE direct), NVLink-encrypted</li></ol>
+<p>multi-GPU (Blackwell) or PPCIe-claimed NVSwitches (Hopper).</p>
+<ol><li>Ingest back through the same encrypted path; agent response egresses under the same</li></ol>
+<p>deny-by-default policy.</p>
+<h2 id="6-gaps-and-caveats">6. Gaps and caveats <a class=perma href="#6-gaps-and-caveats" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>gVisor implements a syscall subset (io_uring, perf counters, block mounts absent) —</li></ul>
+<p>agent tooling that needs them pushes to Kata/Firecracker.</p>
+<ul><li>GPU+gVisor support is platform-specific (GKE sandbox pods); microVM runtimes generally</li></ul>
+<p>lack GPU/TPU sandbox support on the platforms surveyed.</p>
+<ul><li>Bounce buffers add a copy+crypto hop; TDISP/IDE removes it but requires device+platform</li></ul>
+<p>support (PCIe IDE, TDISP-capable GPU).</p>
+<ul><li>Side-channel mitigations remain the host's responsibility in every model; CC protects</li></ul>
+<p>data-in-use, not timing/power side channels.</p>
+<ul><li>PPCIe claims NVSwitches exclusively for one CVM — multi-tenancy on Hopper HGX under CC</li></ul>
+<p>trades fan-out for isolation.</p>
+<h2 id="sources-3">Sources <a class=perma href="#sources-3" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>NVIDIA Confidential Computing docs: threat model (CC/PPCIE traffic tables), configure</li></ul>
+<p>CC mode, configure confidential container workloads, attestation, supported platforms.</p>
+<ul><li>NVIDIA whitepapers: Secure AI with Blackwell and Hopper GPUs (WP-12554-001 v1.3: bounce</li></ul>
+<p>buffers vs TDISP/IDE), Confidential Compute on Hopper H100 (WP-11459-001).</p>
+<ul><li>NVIDIA technical blog: Confidential Computing on H100 (2023-08-03: encrypted bounce</li></ul>
+<p>buffers, signed command buffers, transparent CUDA in CC-on).</p>
+<ul><li>Confidential Containers (CoCo) docs: NVIDIA GPU examples (SPT/PPCIE/MPT pod fragments).</li><li>gVisor.dev (Sentry user-space kernel for agents); Kata Containers docs/limitations;</li></ul>
+<p>Firecracker; Docker Sandboxes security model (five isolation layers); GKE Agent Sandbox architecture requirements (gVisor-only GPU/TPU sandbox support); CSA agent-runtime landscape (2026-10-27); Agent Sandbox SIG Kata/Firecracker use-cases.</p>
+<ul><li>Companion note: <a href="docs/network-isolation.html">network-isolation.md</a> (CPU+DPU container isolation).</li></ul></div></section>
+<section class="panel" id="hygon-xpu"><div class="doc"><h1 id="hygon-xpu-cpus-dcu-accelerators-and-the-hsl-ecosystem">Hygon XPU: CPUs, DCU accelerators, and the HSL ecosystem <a class=perma href="#hygon-xpu-cpus-dcu-accelerators-and-the-hsl-ecosystem" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
+<p>Research note, 2026-12-22. "Hygon XPU" in practice means two coupled things: Hygon's x86 CPU line (Dhyana / C86 platforms, built on the AMD joint-venture license) and its accelerator line — the <strong>DCU</strong> (Deep Computing Unit, marketed as 深算 / "DeepCalc" per generation). "xPU" is Hygon's own generic term for third-party and in-house accelerators that couple to Hygon CPUs over <strong>HSL (Hygon System Link)</strong>; the DCU is Hygon's xPU.</p>
+<h2 id="1-company-and-cpu-line">1. Company and CPU line <a class=perma href="#1-company-and-cpu-line" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>Hygon Information Technology (688041.SH); CPUs iterate Hygon-1 → present, 7000/5000/3000</li></ul>
+<p>series (high-end / mid / workstation-edge). 4th-gen C86 platform: up to 64 cores/socket, DDR5, PCIe 5.0 (2nd-gen 7200: 32 cores, DDR4, PCIe 3.0).</p>
+<ul><li>Largest shareholder: Sugon (also ships Hygon-based servers, incl. 192-chip systems).</li></ul>
+<h2 id="2-dcu-hardware-generations">2. DCU hardware generations <a class=perma href="#2-dcu-hardware-generations" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>Commercialization timeline: 深算一号 2021, 深算二号 2023, 深算三号 2025,</li></ul>
+<p><strong>深算四号 (DCU-4G) announced 2026-12-14/15 at HAIC 2026</strong> (engineering samples to key customers; no scaled revenue yet).</p>
+<ul><li>DCU-4G flagship S4000: ~290B transistors (vs ~75B on DCU-3G), multi-chiplet</li></ul>
+<p>(chiplet) architecture, 288 GB memory at 7.2 TB/s bandwidth, TDP up to 3000 W (was 800 W per Caixin), native FP16/FP8 plus new <strong>MXFP4/NVFP4</strong>, <strong>double-precision units dropped</strong> vs 深算三号 (low-precision focus), HBM and LPDDR memory variants planned (domestic LPDDR version slated 2027).</p>
+<ul><li>Superpod (192 cards, DCU-4G): one-level full interconnect, 1.2 EFLOPS FP4, 55.3 TB</li></ul>
+<p>unified-addressed memory, 1.38 PB/s aggregate bandwidth; P/D (prefill/decode) disaggregated deployment over HSL coherent CPU interconnect.</p>
+<ul><li>Performance positioning: Caixin reports 42–64% of Nvidia B300 performance; Tom's</li></ul>
+<p>Hardware reports Hygon claiming up to 70% of GB300 "at the cost of efficiency" (Nvidia ~6.49x perf/W lead in FP4). Hygon's stated strategy: single-die parity is process-limited, so close the gap with multi-die interconnect and system-level co-design (chiplet + superpod + cluster).</p>
+<ul><li>Board/marketing identifiers that do not map 1:1 to chip generations in public docs</li></ul>
+<p>(keep both naming sets): Z100 / Z100L / 8100, K100 / K100-AI, BW1000 / BW series (BW accelerator observed as gfx936, 80 CUs, 64 GB in field reports).</p>
+<h2 id="3-interconnect-hsl-hyswitch-xgmi-pcie">3. Interconnect: HSL, HySwitch, xGMI, PCIe <a class=perma href="#3-interconnect-hsl-hyswitch-xgmi-pcie" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>HSL (Hygon System Link)</strong>: system-bus interconnect protocol for CPU↔xPU coherent</li></ul>
+<p>coupling; HSL 1.0 spec opened 2025-12 (HAIC) with protocol stack, IP reference design and ISA materials published; 3-year open roadmap; targets tight coupling of third-party xPU, IO, OS, OEM vendors to Hygon CPUs. Opening the spec is an ecosystem/licensing move, not automatically UALink/UEC/CXL conformance — coherence/DMA semantics per implementation still need case-by-case verification.</p>
+<ul><li><strong>HySwitch</strong>: scale-up switch family; 1.5 supported in DTK 26.10 drivers; HySwitch 2.0</li></ul>
+<p>claimed ~1.8x NVSwitch bandwidth (Caixin); 2nd-gen scale-up interconnect chip in DCU-4G superpods. 100k+ accelerator domestic clusters targeted for 2027.</p>
+<ul><li><strong>xGMI</strong>: earlier-generation DCU peer interconnect description (first prospectus);</li></ul>
+<p>PCIe attaches DCUs to the host root complex — three distinct link layers, do not conflate.</p>
+<h2 id="4-software-stack-dtk--das--dap">4. Software stack: DTK / DAS / DAP <a class=perma href="#4-software-stack-dtk--das--dap" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>DTK (DCU Toolkit)</strong>: HIP + hipcc, MIOpen, rocBLAS/hipBLASLt, RCCL, rocFFT, rocPRIM,</li></ul>
+<p>hipCUB, rocthrust; OpenMP 4.5 full (5.0–5.2 partial), partial OpenACC, OpenCL; DTK runtime compatible with <strong>ROCm 7.2 and CUDA 12.9</strong> (DTK 26.10). DTK installs at <code>/opt/dtk</code> vs ROCm's <code>/opt/rocm</code> — mixing community ROCm images onto Hygon servers is the most common failure mode.</p>
+<ul><li><strong>DAS</strong>: AI software stack (adapted PyTorch/vLLM/Triton wheels tagged <code>+dtk…</code>/<code>+das…</code>,</li></ul>
+<p>2000+ operators, 100+ AI tools); DAS 2.0 (2026-12-15) tuned full inference chain for DeepSeek/GLM-class models; <strong>OpenDAS</strong> open extension suite (Ollama, LLaMA-Factory, vLLM DCU branches); <strong>DAP</strong>: AI platform / token-operations layer.</p>
+<ul><li>Framework reality: <code>torch.cuda.*</code> maps to DCU transparently, but wheels must match</li></ul>
+<p>DTK/Python/OS triples exactly; <code>pip install torch</code> from PyPI silently breaks device detection/ABI. BF16 support was incomplete in early DTK (FP16 recommended for inference); MIOpen cache clears fix anomalous operator results; <code>LD_LIBRARY_PATH</code> misconfig causes most runtime errors.</p>
+<ul><li>Migration cost framing (CSDN field report): CUDA→hipify→DTK ≈ 15 person-days vs</li></ul>
+<p>Ascend ≈ 60, Cambricon ≈ 30 for a mid-size project — Hygon is the lowest-friction domestic path for existing CUDA code.</p>
+<h2 id="5-ecosystem-and-market-position">5. Ecosystem and market position <a class=perma href="#5-ecosystem-and-market-position" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>光合组织 (Optics/Photosynthesis org): 6000+ partners; 365 mainstream models adapted</li></ul>
+<p>with joint fine-tuning (DeepSeek, Qwen3, Hunyuan, Zhipu; claim: 99% of global non-closed-source models); 34 physical adaptation centers, OEM/ISV labs; 15k+ software-hardware adaptations, 22k+ mutual certifications.</p>
+<ul><li>DCU covers training + inference + scientific computing + financial risk; partnerships</li></ul>
+<p>with ByteDance/Tencent/Alibaba/Baidu claimed.</p>
+<ul><li>Strategic framing (Hygon chairman, HAIC 2026): next 3–5 years Chinese usable compute</li></ul>
+<p>extremely tight; 2027 is the "golden period"; compensate single-die gaps with chiplet + interconnect + superpod + cluster + software co-design; token-economics closure (compute → tokens → industry applications) is the commercial target.</p>
+<h2 id="6-assessment">6. Assessment <a class=perma href="#6-assessment" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>Strengths: lowest CUDA migration friction of the domestic accelerators (HIP/DTK);</li></ul>
+<p>coherent CPU+DCU pairing over HSL; opened HSL spec lowers third-party xPU coupling cost; full-precision + low-precision coverage; chiplet scaling path around process limits.</p>
+<ul><li>Weaknesses/risks: single-die perf gap (42–70% of B300/GB300 claims) closed only by</li></ul>
+<p>scaling out (3000 W TDP, 6.49x perf/W deficit in FP4); public docs do not consistently map board names to silicon generations; HSL openness ≠ standards conformance; export/ process constraints shape the roadmap.</p>
+<ul><li>Repo relevance: contrasts with the NVIDIA CPU+DPU isolation path</li></ul>
+<p>(<a href="docs/network-isolation.html">network-isolation.md</a>, <a href="docs/container-agent-path.html">container-agent-path.md</a>): Hygon couples xPU to CPU coherently for compute scaling, whereas NVIDIA's DPU path *decouples* trust (host restricted). Both are "CPU + accelerator interconnect" stories with opposite trust directions.</p>
+<h2 id="sources-4">Sources <a class=perma href="#sources-4" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>Hygon announcement 2026-051 (cninfo, 2026-12-14): DCU-4G 深算四号 product notice.</li><li>Caixin Global (2026-12-15): DCU-4G / S4000 specs, Sugon 192-chip systems, HySwitch 2.0.</li><li>Tom's Hardware (2026-12-16): perf/W vs GB300, 6.49x FP4 lead.</li><li>The Paper / 澎湃 (2026-12-15): DCU-4G three server classes, double-precision removal,</li></ul>
+<p>chiplet + water/diamond cooling, chairman quotes.</p>
+<ul><li>巨潮资讯 2026 action plan (2026-04): HSL 1.0 opening, 365-model adaptation, 深算三号 commercial.</li><li>DTK release notes / manuals (sourcefind.cn): DTK 26.10 (ROCm 7.2 + CUDA 12.9), DTK history.</li><li>光合开发者社区 field guides (2026-08/11/12): DTK stack layers, BW1000 primer, five-layer</li></ul>
+<p>environment acceptance, DAS 2.0 / OpenDAS.</p>
+<ul><li>GitHub HYGON-AI/pytorch-das: DTK↔PyTorch version mapping (K100_AI, bw1000).</li><li>ACE-Music docs/HYGON_DCU.md: gfx936 BW card field config (DTK 26.10/26.04 matrices).</li><li>wilwan01.ai Hygon platform report (2026-09): CPU generations, DCU timeline, HSL vs xGMI</li></ul>
+<p>vs PCIe distinction, naming caveats.</p></div></section>
+<section class="panel" id="dpu-ipu-nic-containers"><div class="doc"><h1 id="bluefield-vs-intel-ipu-vs-amd-nics-with-agentic-containers">BlueField vs Intel IPU vs AMD NICs with agentic containers <a class=perma href="#bluefield-vs-intel-ipu-vs-amd-nics-with-agentic-containers" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
+<p>Research note, 2026-12-22. How the three infrastructure vendors' NIC/DPU/IPU products attach to containerized (agent) workloads, and what each vendor's Kubernetes story is. Common frame first, then per vendor, then the agentic mapping.</p>
+<h2 id="0-three-deployment-models-vendor-neutral">0. Three deployment models (vendor-neutral) <a class=perma href="#0-three-deployment-models-vendor-neutral" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ol><li><strong>Host-trusted offload:</strong> host runs CNI + policy engine; the card only accelerates the</li></ol>
+<p>datapath. Weakest isolation (compromised host reprograms rules).</p>
+<ol><li><strong>Card-as-enforcer:</strong> policy control plane runs on the card's Arm complex; host kernel</li></ol>
+<p>and tenant code only see the VFs/SFs they are given. Strongest isolation; every CNI feature must exist in the card's stack.</p>
+<ol><li><strong>Card-as-Kubernetes-node:</strong> the card's Arm cores join the cluster as an arm64 node</li></ol>
+<p>running infra daemonsets. Clean separation; doubles patch surface; multi-arch images become mandatory.</p>
+<h2 id="1-nvidia-bluefield-dpu">1. NVIDIA BlueField (DPU) <a class=perma href="#1-nvidia-bluefield-dpu" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>Modes decide trust: NIC mode (host-trusted adapter), DPU mode (ECPF owns eswitch; host</li></ul>
+<p>traffic transits representors on the Arm cores), <strong>Zero Trust / restricted</strong> (host CPU itself restricted — card is the trust root). See <a href="docs/network-isolation.html">network-isolation.md</a>.</p>
+<ul><li>Container attachment: CNI (often SR-IOV-based) hands pods VFs or scalable functions</li></ul>
+<p>(SFs); representors attach to an OVS bridge on the card; <strong>DOCA Platform Framework</strong> manages DPU images/services from the Kubernetes API (DPUService / DPUServiceInterface declare SF slices per pod; Multus annotation injected into pod specs).</p>
+<ul><li>Policy: HBN (containerized Cumulus) gives per-VPC VRF + dedicated VNI on every card;</li></ul>
+<p>OVS-DOCA/DOCA Flow program east-west ACLs; Astra extends VPC policy to scale-out interfaces; zero-trust mode makes the host unable to bypass its own isolation.</p>
+<ul><li>Agentic fit: per-agent-container egress/ingress policy enforced off-host; P/D-</li></ul>
+<p>disaggregated inference pods land in per-VPC VRFs; NVLink/RoCE fabric for multi-node agent training; BlueField-4 pairs a Grace-class Arm die with ConnectX-9 (800G).</p>
+<h2 id="2-intel-ipu">2. Intel IPU <a class=perma href="#2-intel-ipu" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>IPU E2000</strong> (first ASIC IPU; co-designed with Google; TSMC 7nm; 200G; 16 Arm Neoverse</li></ul>
+<p>cores + LPDDR4): programmable match-action (P4) packet pipeline, RDMA, NVMe-oF storage offload; mesh fabric between network processor and Arm cores instead of PCIe.</p>
+<ul><li><strong>IPDK (IPU Programming Development Kit)</strong> + <strong>k8s-infra-offload</strong> recipe: P4 dataplane</li></ul>
+<p>plugin offloads <strong>Calico CNI</strong> rules to IPU/DPU/FPGA targets; *Infra Manager* + *Infra Agent* daemonsets receive CNI config over a secure gRPC channel and program the P4 pipeline — cluster config is applied <strong>from the secure IPU, away from the worker CPU cores where tenant pods run</strong> (this is the "card-as-enforcer" model, K8s-native).</p>
+<ul><li><strong>OpenShift DPU Operator</strong> + <strong>OPI (Open Programmable Infrastructure)</strong> vendor-agnostic</li></ul>
+<p>API: daemonset on worker nodes interfaces with the IPU daemon; manages IPU workload lifecycle Kubernetes-natively; demonstrated with F5 NGINX reverse proxy on IPU (E2100) for confidential-AI pod access.</p>
+<ul><li>Agentic fit: infrastructure functions (LB, NAT, network policy, storage transport) moved</li></ul>
+<p>off tenant cores; IPU as enforcement point for agent-cluster network policy; RDMA/NVMe-oF for distributed agent training/storage.</p>
+<h2 id="3-amds-nic-solution-pensando">3. AMD's NIC solution (Pensando) <a class=perma href="#3-amds-nic-solution-pensando" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>Pensando DPU family:</strong> Capri (1st gen) → <strong>Elba</strong> (2nd gen, 2×200 Gb/s line rate,</li></ul>
+<p>source-code compatible with Capri): stateful firewall, security groups, stateless/reflexive ACLs, IPsec/TLS/DTLS termination, NAT/PAT, NVMe-oF + RDMA storage, SR-IOV for workload isolation — the "card-as-enforcer" product (IBM Cloud bare-metal single-tenant isolation uses Elba with Ubuntu Core/Snaps; policy engine outside tenant reach).</p>
+<ul><li><strong>Pensando Pollara AI NIC</strong> (the "AMD AINIC"): the RoCE/RDMA fabric NIC for AI clusters</li></ul>
+<p>(Pollara 400); VFs split via SR-IOV carry GPU-to-GPU RDMA (MI355X VM passthrough case: Pollara 400 VFs in VMs for RoCE; AMD ATS enables P2P DMA GPU↔NIC across a shared PCIe switch even when both are VM-passthrough).</p>
+<ul><li><strong>AMD Network Operator</strong> (K8s operator, ROCm ecosystem): manages AMD AINIC lifecycle —</li></ul>
+<p>dynamic kernel driver build/install, Multus secondary CNIs (<strong>Host-Device CNI</strong> moves PF/VF interfaces into pod netns preserving IPs; SR-IOV CNI; RDMA CNI), RDMA monitoring, rollbacks.</p>
+<ul><li>So AMD's container story splits: <strong>Pollara + Network Operator</strong> for the AI/RoCE fabric and</li></ul>
+<p>per-pod interface attachment; <strong>Elba</strong> as the enforcement DPU (tenant isolation, security groups in hardware). AMD does not ship a BlueField-DPF-style SF-per-pod framework in the same shape; Host-Device CNI + SR-IOV VFs play that role.</p>
+<h2 id="4-agentic-container-mapping-all-three">4. Agentic-container mapping (all three) <a class=perma href="#4-agentic-container-mapping-all-three" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Need</th><th>NVIDIA</th><th>Intel</th><th>AMD</th></tr></thead><tbody><tr><td>Per-agent-container net attach</td><td>VF/SF via DPF + Multus</td><td>VF via CNI + P4 offload</td><td>PF/VF via Host-Device / SR-IOV CNI + Multus</td></tr><tr><td>Egress/policy enforcement off-host</td><td>OVS-DOCA/DOCA Flow, HBN VRF/VNI, zero-trust mode</td><td>IPU P4 pipeline (Calico offload), DPU Operator</td><td>Elba stateful firewall/security groups in hardware</td></tr><tr><td>Host untrusted</td><td>Zero-trust (restricted) mode</td><td>infra config applied from IPU away from worker cores</td><td>Elba enforcer model (policy engine outside tenant reach)</td></tr><tr><td>Agent RDMA fabric</td><td>RoCE/NVLink (BF4: CX-9 800G)</td><td>IPU RDMA + NVMe-oF</td><td>Pollara RoCE (ATS P2P DMA)</td></tr><tr><td>K8s lifecycle</td><td>DPF / GPU Operator</td><td>DPU Operator + OPI</td><td>AMD Network Operator</td></tr><tr><td>P/D disaggregation</td><td>per-VPC VRF/VNI superpods</td><td>IPU-enforced VPC boundaries</td><td>Elba VPC/security groups + Pollara fabric</td></tr></tbody></table></div>
+<p>Agent workloads are bursty, sandbox-heavy, multi-tenant: the enforcement question ("who owns the network namespace and the policy?") is the same in all three stacks; the vendors differ in where the policy engine lives (host kernel vs card Arm complex vs separate arm64 node) and in how containers attach (VF/SF vs P4-offloaded Calico vs Host-Device CNI PF/VF moves).</p>
+<h2 id="5-agent-protection-nvidia-vera--bluefield-4sentry-vs-intel-ipu--openshelltdx">5. Agent protection: NVIDIA Vera + BlueField-4/Sentry vs Intel IPU + OpenShell/TDX <a class=perma href="#5-agent-protection-nvidia-vera--bluefield-4sentry-vs-intel-ipu--openshelltdx" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>NVIDIA OpenShell reference architecture</strong> (announced GTC Berlin 2026): agents and their</li></ul>
+<p>harnesses/tool-use run on <strong>Vera CPUs</strong>; <strong>BlueField-4 DPUs sit on the node's only path to the model</strong>, running <strong>NVIDIA Sentry</strong> (built on DOCA) in a hardware-isolated trust domain *outside the agent's reach*: in-silicon enforcement of agent-to-model policy with millisecond quarantine, memory introspection via DOCA DMA (zero-copy reads of host-memory snippets without host agents), DOCA Argus runtime integrity, DOCA Vault zero-trust file access, DOCA Flow policy at line rate. Vera is the agent-execution layer; BlueField-4 is the enforcement layer — the split the co-design blog states explicitly.</p>
+<ul><li><strong>Intel's equivalent stack</strong>: the <strong>IPU E2100</strong> carries root-of-trust, secure boot and</li></ul>
+<p>inline IPSec per packet (infrastructure NIC enforcement), and the <strong>Intel Agent Toolkit</strong> adopts <strong>NVIDIA OpenShell</strong> as an optional component: OpenShell is the declarative-YAML policy runtime (supervisor in every sandbox) providing default-deny egress at program/host/method/path granularity, endpoint-bound credentials the agent never holds, and decision logs independent of the agent's own account. On Intel, Kubernetes nodes run as <strong>TDX confidential VMs</strong> so data-in-use is encrypted and isolated from host/hypervisor *while OpenShell's enforcement runs unchanged inside the CVM*.</p>
+<ul><li><strong>Comparison</strong>: both vendors put the enforcement point outside the agent's reach, but the</li></ul>
+<p>placement differs — NVIDIA in DPU silicon on the I/O path (BlueField-4/Sentry as an independent hardware domain, Vera as agent CPU); Intel in host-side policy runtime (OpenShell supervisor) + TDX CVM memory boundary + IPU/P4 network enforcement. The Vera CPU's counterpart in the Intel pairing is the Xeon host running TDX CVMs; the DPU's counterpart is the IPU (infrastructure NIC) plus the OpenShift DPU Operator for lifecycle.</p>
+<ul><li><strong>Container/agent mapping</strong>: gVisor/Kata/microVM sandboxes (see academy ch 12 and</li></ul>
+<p>container-agent-path) run on Vera or on TDX-CVM hosts; egress and per-container policy are enforced by BlueField-4/Sentry or IPU/OpenShell independently of the sandbox runtime, so a compromised sandbox cannot relax its own restrictions.</p>
+<h2 id="sources-5">Sources <a class=perma href="#sources-5" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>NVIDIA Open Agent Safety Platform blog (2026-09-28); Inside NVIDIA Sentry blog (2026-10-21);</li></ul>
+<p>OpenShell reference architecture newsroom (2026-10-21); DOCA in-silicon security blog (2026-06-01); Intel Agent Toolkit + OpenShell newsroom (2026-09-28); Intel IPU E2100 datasheet (2024-07); Red Hat KB 7120276 (E2100 + DPU Operator + F5 NGINX).</p>
+<ul><li>NVIDIA: BlueField BSP modes-of-operation; DOCA Platform Framework DPUService docs; NVIDIA</li></ul>
+<p>technical blogs (BlueField-4 scale-in VPC/HBN/Astra; co-design with Vera CPU); Hot Chips 2026 coverage (ServeTheHome).</p>
+<ul><li>Intel: IEEE Xplore 10067333 (IPU E2000 architecture); ipdk-io/k8s-infra-offload README</li></ul>
+<p>(P4 Calico offload, Infra Manager/Agent); Red Hat blog "Unleashing the potential of Intel IPU with Red Hat OpenShift"; Red Hat KB 7120276 (E2100 + DPU Operator + F5 NGINX, OPI); Intel BMRA v23.10 guide (IPU E2000 + IPDK recipe); Lovelock paper arXiv 2309.12665 (smart-NIC clusters; E2000 16 Arm cores).</p>
+<ul><li>AMD: Pensando Elba product brief (2024-04); AMD Network Operator docs (instinct.docs.amd.com:</li></ul>
+<p>Host-Device CNI, SR-IOV, Multus integration flow); ROCm blog (Network Operator v1.0); Crusoe blog (MI355X + Pollara 400 VFs, ATS P2P DMA); Canonical blog (IBM Cloud bare-metal isolation with Elba).</p>
+<ul><li>Cross-vendor: "DPUs and SmartNICs: BlueField vs Pensando vs Intel IPU" (iotdigitaltwinplm.com,</li></ul>
+<p>2026-10) — three deployment models frame.</p>
+<ul><li>Companion notes: <a href="docs/network-isolation.html">network-isolation.md</a>, <a href="docs/container-agent-path.html">container-agent-path.md</a>,</li></ul>
+<p><a href="docs/hygon-xpu.html">hygon-xpu.md</a> (Hygon HSL/HySwitch as the domestic-interconnect counterpoint).</p></div></section>
+<section class="panel" id="containerization-open-problems"><div class="doc"><h1 id="agentic-containerization-open-problems-non-isolation-benefits-snapshot-debugging">Agentic containerization: open problems, non-isolation benefits, snapshot debugging <a class=perma href="#agentic-containerization-open-problems-non-isolation-benefits-snapshot-debugging" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
+<p>Research note, 2026-12-22. Companion to <a href="docs/container-agent-path.html">container-agent-path.md</a> and <a href="docs/dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a>. Three questions: what remains broken about containerizing agents; what containers buy beyond isolation; and whether snapshotting helps debug hard race conditions.</p>
+<h2 id="1-remaining-problems-with-agentic-containerization">1. Remaining problems with agentic containerization <a class=perma href="#1-remaining-problems-with-agentic-containerization" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ol><li><strong>Isolation is not binary.</strong> runc containers share the host kernel (kernel vuln = escape);</li></ol>
+<p>gVisor implements a syscall subset (io_uring, perf counters, block-device mounts, KVM absent); microVM runtimes generally lack GPU/TPU sandbox support on surveyed platforms; side-channel mitigations (L1TF/MDS class) remain the host's responsibility in every model; CC protects data-in-use but not timing/power side channels.</p>
+<ol><li><strong>Density vs cold-start vs statefulness tension.</strong> Agent sandboxes are bursty and</li></ol>
+<p>high-density (microVM boot ~125 ms with kata-fc; gVisor faster cold start, lower memory), but agent *sessions* are long-lived and stateful while containers are ephemeral: no portable checkpoint format across runtimes (CRIU vs vendor snapshots), and GPU/RDMA/in-flight-device state is not checkpointable at all — so the stateful half of an agent has no portable home.</p>
+<ol><li><strong>GPU granularity and opacity.</strong> Passthrough vs MIG vs vGPU vs CC bounce buffers changes</li></ol>
+<p>both performance and timing; PPCIe claims NVSwitches exclusively for one CVM; CC encrypts payloads crossing PCIe, which also makes post-mortem inspection of GPU state harder (opaque ciphertext in shared bounce buffers).</p>
+<ol><li><strong>Network enforcement placement cost.</strong> Card-as-enforcer models (BlueField zero-trust,</li></ol>
+<p>Elba, IPU P4 offload) require every CNI feature to exist in the card's stack; card-as-node doubles patch surface and forces multi-arch images; offloaded policy moves races and telemetry into hardware pipelines containers cannot snapshot.</p>
+<ol><li><strong>Observability and evidence destruction.</strong> Per-sandbox syscall interception (gVisor sentry)</li></ol>
+<p>perturbs timing; ephemeral sandboxes destroy evidence on teardown (logs, core dumps, GPU state gone with the sandbox); distributed agent races span CPU/GPU/NIC with no unified trace correlation id across the three domains.</p>
+<ol><li><strong>Policy sprawl and supply chain.</strong> Per-agent-class seccomp/LSM/network-policy matrices;</li></ol>
+<p>mounted control sockets (docker.sock) inside agent sandboxes; sandbox image supply chain (base images, wheel indexes, model weights) unverified by default.</p>
+<ol><li><strong>Economics.</strong> Per-sandbox overhead at agent density (memory per microVM, snapshot storage,</li></ol>
+<p>cold-start SLA vs packing); token-economics closure requires per-sandbox metering that most stacks do not expose natively.</p>
+<ol><li><strong>Standards gaps.</strong> OCI runtime spec has no portable accelerator-checkpoint or</li></ol>
+<p>snapshot-format contract; agent frameworks pin vendor runtimes (kata-fc vs runsc vs QEMU) with different syscall/GPU semantics; "containerized secure agent" is not yet a portable contract across clouds.</p>
+<h2 id="2-what-containers-buy-you-other-than-isolation">2. What containers buy you other than isolation <a class=perma href="#2-what-containers-buy-you-other-than-isolation" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ol><li><strong>Reproducible environments.</strong> Image = versioned build artifact: agent toolchain, wheel</li></ol>
+<p>indexes, model weights pinned; removes the env-var/dependency class of nondeterminism and makes agent runs reproducible and rollback-able.</p>
+<ol><li><strong>Density and fast boot.</strong> The economic substrate for bursty agent fleets: microVM ~125 ms,</li></ol>
+<p>gVisor sub-second cold starts, high sandbox-per-node packing; spot/preemptible fleets become viable because any node can run any image.</p>
+<ol><li><strong>Resource governance.</strong> cgroups CPU/memory/io limits give per-agent QoS and noisy-neighbor</li></ol>
+<p>control inside one node — something VMs give coarsely and bare processes do not give at all.</p>
+<ol><li><strong>Immutable, declarative state.</strong> Rootfs as contract: the same image runs on dev laptop,</li></ol>
+<p>cluster, and edge; migration and disaster recovery are image pulls, not re-imaging.</p>
+<ol><li><strong>Fork/join and RL rollouts.</strong> Sandbox snapshot/clone is the substrate for agent tree</li></ol>
+<p>search, beam search over agent states, and RL environment reset/fork (snapshot → restore → diverge); without containers this state cloning is hand-rolled per framework.</p>
+<ol><li><strong>Blast-radius and supply-chain containment.</strong> Minimal base images, signed images/SBOMs,</li></ol>
+<p>least-privilege mounts: containment is a security posture, not just a boundary.</p>
+<ol><li><strong>Observability hooks.</strong> Namespaces make inspection easy (nsenter, exec, per-sandbox logs);</li></ol>
+<p>seccomp/audit/eBPF attach per sandbox; syscall-level visibility (gVisor sentry) is a debugging surface VMs lack.</p>
+<ol><li><strong>Metering and billing.</strong> Per-sandbox accounting (CPU-seconds, GPU-seconds, egress) falls</li></ol>
+<p>out of cgroups/device plugins — the unit the token-economy is billed in.</p>
+<h2 id="3-do-containers-help-debug-hard-race-conditions-with-snapshotting">3. Do containers help debug hard race conditions with snapshotting? <a class=perma href="#3-do-containers-help-debug-hard-race-conditions-with-snapshotting" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<p><strong>Partially — mostly not for interleaving bugs.</strong></p>
+<ul><li><strong>What a snapshot gives you:</strong> a frozen *state* (CRIU checkpoint of CPU/memory/process</li></ul>
+<p>state). That helps state-dependent bugs (corrupted state, memory races that manifest as bad state) and post-mortem inspection if you snapshotted *before* the race (checkpoint → restore → inspect frozen state). It does <strong>not</strong> replay the scheduling interleaving: restore resumes from a state, not from a schedule, and races are timing-dependent by definition.</p>
+<ul><li><strong>What containers give you for races, indirectly:</strong> (a) reproducible environments remove the</li></ul>
+<p>env-variable class of races; (b) you can spawn N identical sandboxes in parallel to *raise the reproduction rate* of rare races; (c) cgroup pinning/affinity stabilizes timing so races become reproducible; (d) gVisor sentry gives syscall-level tracing for post-mortem ordering analysis; (e) image pinning makes "works on my machine" races bisectable.</p>
+<ul><li><strong>What containers do not give you:</strong> deterministic replay of interleavings (that is record/</li></ul>
+<p>replay territory: rr/Undo at syscall level, or eBPF-based sched tracing), GPU state checkpoint (none exist; CC ciphertext makes shared-memory inspection opaque), RDMA/in-flight network state (DPU/IPU-offloaded pipelines are outside the snapshot), and cross-domain race correlation (CPU race + NIC race + GPU race needs a trace-correlation layer no container runtime provides).</p>
+<ul><li><strong>Verdict:</strong> snapshotting is a *state* debugging tool and a *fork/join* substrate (RL</li></ul>
+<p>rollouts, beam search), not an interleaving debugger. For true race hunting use record/ replay (rr), syscall/sched tracing (sentry, eBPF), vendor GPU tools (cuda-gdb, compute-sanitizer, rocprof), and card-side telemetry — containers make those reproducible and dense, but the snapshot alone does not catch the race.</p>
+<h2 id="sources-6">Sources <a class=perma href="#sources-6" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>gVisor docs (Sentry syscall subset, agent sandboxing positioning); Kata Containers</li></ul>
+<p>limitations + kata-fc boot ~125 ms (Agent Sandbox SIG); Docker Sandboxes security model (five isolation layers); CSA agent-runtime landscape 2026-10; GKE Agent Sandbox architecture requirements (gVisor-only GPU/TPU sandbox support).</p>
+<ul><li>CRIU project docs (checkpoint/restore scope; TCP repair mode; device/GPU state not</li></ul>
+<p>supported); NVIDIA CC docs (bounce-buffer opacity); BlueField/Elba/IPU enforcement placement costs (see <a href="docs/dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a>).</p>
+<ul><li>rr/Undo record-replay; eBPF sched tracing; vendor GPU debug toolchains (cuda-gdb,</li></ul>
+<p>compute-sanitizer, rocprof).</p>
+<ul><li>Companion notes: <a href="docs/container-agent-path.html">container-agent-path.md</a>,</li></ul>
+<p><a href="docs/dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a>, <a href="docs/network-isolation.html">network-isolation.md</a>.</p></div></section>
+<section class="panel" id="hw-dependent-bugs"><div class="doc"><h1 id="software-bugs-that-only-manifest-on-certain-hardware--and-how-agents-find-them">Software bugs that only manifest on certain hardware — and how agents find them <a class=perma href="#software-bugs-that-only-manifest-on-certain-hardware--and-how-agents-find-them" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
+<p>Research note, 2026-12-22. Two questions: what classes of bug are invisible until the right silicon runs them; and how autonomous agents (LLM-driven fuzzing/differential testing/swarms) are now discovering them. Cross-links: [../../llm/sources/numerics-rounding-agent-dumber.md] (numerics side), <a href="docs/hygon-xpu.html">hygon-xpu.md</a> (vendor GEMM divergence), <a href="docs/dpu-ipu-nic-containers.html">dpu-ipu-nic-containers.md</a> (offload divergence), <a href="docs/containerization-open-problems.html">containerization-open-problems.md</a> (evidence destruction).</p>
+<h2 id="1-taxonomy-of-hardware-conditional-bugs">1. Taxonomy of hardware-conditional bugs <a class=perma href="#1-taxonomy-of-hardware-conditional-bugs" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ol><li><strong>Numerical/rounding.</strong> FP non-associativity + kernel reduction order varying with batch/TP/</li></ol>
+<p>SM count/vendor library; TF32/tensor-core shapes; BF16-vs-FP16-vs-FP32 mantissa (8×/8192× perturbation steps); FP8/MXFP4 formats; libm implementations; FMA contraction and fast-math flags; vector width (AVX-512 vs SVE vs Neon). Manifests as tie-flips, divergence cascades in reasoning models (see llm note), crash-vs-no-crash splits (LAMMPS: CPU crashes at step 10, GPU at step 20 with different source files blamed).</p>
+<ol><li><strong>Microarchitectural errata.</strong> Vendor specification-update/errata documents (Intel ADL001:</li></ol>
+<p>x87 FPU data pointer saved incorrectly; AMD Zen 3 erratum 1297: misaligned store crossing a 4K boundary may miss #DB under rare timing). Errata bugs are permanent for the silicon lifetime; workarounds documented but often undiscovered by application testers (RemembERR shows errata can instead be *used* as design-test stimulus).</p>
+<ol><li><strong>Alignment / page size / ISA.</strong> 4K vs 64K pages (ARM64 servers) change alignment and TLB</li></ol>
+<p>behaviour; unaligned-access faults/penalties differ; ISA codegen differs (x86 vs ARM vs MIPS); cross-architecture binary bug search exists precisely because signatures are ISA-independent but manifestation is not.</p>
+<ol><li><strong>Concurrency/timing.</strong> Core count, NUMA topology, cache sizes, interconnect latency,</li></ol>
+<p>thermal/power throttling change interleavings: races and Heisenbugs appear on one topology only; GPU microarchitectural timing non-determinism defeats naive differential oracles (FuzzGPU had to build trace-driven comparison against an ISA-level oracle).</p>
+<ol><li><strong>Offload/driver divergence.</strong> DPU/IPU/NIC hardware paths vs host software paths (checksum/</li></ol>
+<p>TSO/LRO semantics), SR-IOV VF vs PF behaviour, driver branches (NVIDIA vs ROCm vs Hygon DTK), firmware/microcode versions; TWINFUZZ uses a white-box *software* implementation as an indirect proxy oracle to fuzz black-box hardware-accelerated stacks.</p>
+<ol><li><strong>Memory hierarchy.</strong> ECC vs non-ECC, HBM row-remap events, bit-flip rates; SKU variants</li></ol>
+<p>(SM/CU counts change tiling → reduction order → numerical behaviour).</p>
+<ol><li><strong>Simulator vs real silicon.</strong> gem5 missimulations (14 bugs where simulator ≠ native hardware</li></ol>
+<p>per SearchSYS); ARM emulator inconsistencies (EXAMINER: 171k–223k inconsistent instruction streams across QEMU/Unicorn/Angr vs four ARMv5–v8 devices; causes: undefined manual implementations + emulator bugs). Bugs can manifest only on real hardware *or only in simulation*.</p>
+<ol><li><strong>Compiler/miscompile per backend.</strong> LLVM AMDGPU vs x86 backends produce different</li></ol>
+<p>miscompiles; agent swarms found backend bugs at ~1–2 per minute (50-subagent runs), far faster than the incumbent fuzzer.</p>
+<h2 id="2-how-agents-discover-them-published-mechanisms">2. How agents discover them (published mechanisms) <a class=perma href="#2-how-agents-discover-them-published-mechanisms" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li><strong>LLM-guided differential fuzzing (HeteroBugDetect):</strong> LLM + grammar-based kernel-sensitive</li></ul>
+<p>fuzzing + a differential driver running platform-specific builds on identical fuzzed inputs, flagging discrepancies above an L1-norm threshold. Detected 8 of 20 known heterogeneous bugs in LAMMPS + 2 previously unknown.</p>
+<ul><li><strong>LLM-seeded fuzzing + differential oracle (SearchSYS):</strong> LLM generates seed C programs, a</li></ul>
+<p>fuzzer (AFL++) mutates them, and differential testing compares native vs simulator runs. gem5: 21 new bugs (14 missimulations, 7 crashes); ARM simulators: 624 bug-activating cases from LLM seeds + 126 from fuzzed inputs, 4 developer-confirmed.</p>
+<ul><li><strong>Micro-arch-knowledge multi-agent stimulus (ISAAC):</strong> LLM agents infused with microarchitectural</li></ul>
+<p>knowledge + historical bug patterns generate targeted stimulus; FPGA parallelism gives up to 17,536× over software RTL simulation; found previously unknown CPU bugs (erratum-class).</p>
+<ul><li><strong>LLM-generated syzkaller descriptions (StepStone):</strong> LLM extracts GPU user-space library APIs</li></ul>
+<p>(CUDA/Vulkan) into syzkaller descriptions to fuzz drivers indirectly; 2–4× coverage vs SyzDescribe/KernelGPT/Moneta; 11 new NVIDIA driver bugs.</p>
+<ul><li><strong>GPU fuzzing with ISA-level oracles (FuzzGPU/cuFuzz):</strong> SIMT program generation + trace-driven</li></ul>
+<p>differential testing vs golden reference models; FuzzGPU: 20 unknown bugs (17 RTL, 3 ISS), 10 CVEs; cuFuzz: 43 unknown bugs across 14 CUDA programs, 19 in commercial libraries.</p>
+<ul><li><strong>Spec-guided differential tests (DiffSpec):</strong> LLM prompt-chains generate targeted tests from</li></ul>
+<p>natural-language specs + code artifacts to highlight behavioural differences between implementations (eBPF runtimes, Wasm validators).</p>
+<ul><li><strong>Agent swarms as miscompile hunters:</strong> ~50 parallel subagents found LLVM backend bugs at</li></ul>
+<p>~1 per 4 min (AMDGPU) and ~2 per min (x86), vs hours-per-bug for the incumbent fuzzer.</p>
+<ul><li><strong>Speed tricks that agents reuse:</strong> probabilistic mutations to hit divergent behaviour</li></ul>
+<p>(HeteroFuzz: 17.5×); memorising seen kernel-input boundaries to skip redundant simulator invocations (8.8×; 754× overall); indirect-proxy oracles (TWINFUZZ); test transplantation (running engine A's regression suite on engine B: 35 bugs) alongside differential testing (24 bugs) on JS engines.</p>
+<h2 id="3-practical-agent-discovery-recipe-for-this-repos-workloads">3. Practical agent-discovery recipe (for this repo's workloads) <a class=perma href="#3-practical-agent-discovery-recipe-for-this-repos-workloads" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ol><li><strong>Matrix the hardware axis:</strong> vendor/SKU (NVIDIA/AMD/Hygon/CPU), page size, precision</li></ol>
+<p>(BF16/FP16/FP32/FP8/MXFP4/INT4), TP/batch/GPU-count, driver/firmware versions.</p>
+<ol><li><strong>Differential oracle with thresholds:</strong> run identical seeds/inputs across the matrix;</li></ol>
+<p>flag output divergence above a tolerance (L1-norm class); record per-precision flip-rate baselines so "different" is quantified, not vibes.</p>
+<ol><li><strong>LLM-seeded targeted probes:</strong> inject errata corpora + microarch knowledge into stimulus</li></ol>
+<p>generation (ISAAC/HeteroBugDetect pattern); fuzz-mutate LLM seeds (SearchSYS pattern).</p>
+<ol><li><strong>Shape sweeps</strong> to find accidental-invariance cliffs (sequence length/batch where FP</li></ol>
+<p>differences vanish or reappear — measurement warning from the margin-regularisation paper).</p>
+<ol><li><strong>Correlate with telemetry:</strong> EDAC/ECC counters, HBM row-remap events, throttle events,</li></ol>
+<p>NIC/DPU offload-path toggles; attribute divergences to hardware events, not just configs.</p>
+<ol><li><strong>Cross-check errata:</strong> suspected bug matches a vendor specification update → workaround +</li></ol>
+<p>flag; no match → report (vendor errata process / CVE).</p>
+<ol><li><strong>Bisect and minimise:</strong> agents bisect configuration axes (batch→TP→precision→vendor) and</li></ol>
+<p>minimise reproducer inputs, then re-verify on the golden reference model.</p>
+<ol><li><strong>Keep evidence:</strong> containers/sandboxes destroy state on teardown (see containerization</li></ol>
+<p>note) — snapshot or stream divergent inputs/outputs out of the sandbox before teardown.</p>
+<h2 id="sources-7">Sources <a class=perma href="#sources-7" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
+<ul><li>RemembERR (MicroTOP'22/ETH): errata documents as design-test stimulus; errata permanence.</li><li>HeteroBugDetect (Motwani 2025, AIxSE): LLM-guided differential fuzzing; LAMMPS 8/20 known +</li></ul>
+<p>2 unknown heterogeneous bugs; L1-threshold differential driver.</p>
+<ul><li>SearchSYS (UCL ASE 2025; UCL discovery 10203327): LLM-seeded AFL++ + native-vs-simulator</li></ul>
+<p>differential; gem5 21 bugs; ARM simulators 624+126 activating cases, 4 confirmed.</p>
+<ul><li>ISAAC (arXiv 2510.10225): LLM multi-agent stimulus + FPGA parallelism; 17,536×; erratum-class</li></ul>
+<p>CPU bugs (Intel ADL001, AMD Zen 3 1297 examples).</p>
+<ul><li>StepStone (IEEE S&amp;P 2026): LLM syzkaller descriptions for GPU libraries; 11 NVIDIA driver bugs.</li><li>FuzzGPU (USENIX Security 2026): SIMT generation + trace-driven differential vs ISA oracle;</li></ul>
+<p>20 bugs, 10 CVEs. cuFuzz (PLP/ OOPSLA 2026): 43 unknown CUDA bugs, 19 commercial libs.</p>
+<ul><li>DiffSpec (arXiv 2410.04249): LLM differential tests from NL specs; eBPF/Wasm validators.</li><li>EXAMINER (ASPLOS 2022): ARM real devices vs emulators; 171k–223k inconsistent streams; 12 bugs.</li><li>DifuzzRTL (HPCA 2021): coverage-guided differential fuzzing of CPU RTL vs ISA golden model.</li><li>HeteroFuzz (ESEC/FSE 2021): probabilistic mutations + boundary memorisation; 754× speedup.</li><li>TWINFUZZ (NDSS 2025): indirect-proxy oracle for hardware-accelerated video stacks; 5 disclosed</li></ul>
+<p>vulnerabilities. Cross-architecture binary bug search (IEEE S&amp;P 2015): x86/ARM/MIPS signatures.</p>
+<ul><li>JS-engine test transplantation + differential testing (arXiv 2012.03759): 35 + 24 bugs.</li><li>SemiAnalysis miscompile hunting note (2026-05-28): 50-subagent swarm rates.</li><li>GPU numerical-bug study (ACM TOSEM/FSE 2025, GPU-NBDetect): 397 real GPU numerical bugs taxonomy.</li><li>Cross-links: llm/sources/numerics-rounding-agent-dumber.md; hwaccel docs hygon-xpu,</li></ul>
+<p>dpu-ipu-nic-containers, containerization-open-problems.</p></div></section>
 <section class="panel" id="snippets"><div class="doc"><h1 id="snippets-2">Snippets <a class=perma href="#snippets-2" title="Link to this section" aria-label="Permalink to this section">#</a></h1>
 <p><strong>AI-generated — may have errors.</strong> Source-grounded, annotated snippet atlas for the <code>hwaccel</code> subproject, produced 2026-12-08/09 from the 33+ repositories cloned under <code>git-repos/</code> (also reachable as <code>hwaccel/git-repos/</code>). Every code block below was extracted verbatim from a working tree at the commit named in its provenance line; line ranges are 1-based inclusive. Excerpts shortened from the original file are marked <code>abridged</code>; nothing is reconstructed. Claims are tagged <code>verified</code> (read in source at the named commit), <code>reported</code> (upstream comment/doc says so), <code>inferred</code> (reasoned from source structure), <code>unverified</code>, <code>not-checked</code>, or <code>no-snippet-found</code>. Canonical cross-references: <a href="docs/kernels.html"><code>kernels.md</code></a> (kernel-family × backend master table), <a href="docs/findings.html"><code>findings.md</code></a> (686 optimization/bug findings), <a href="docs/collectives.html"><code>collectives.md</code></a>, <a href="docs/drivers.html"><code>drivers.md</code></a>, the root <a href="../academy/index.html">Academy</a>, and the <code>tensorverify</code> / sibling projects. This document does not duplicate those canonical tables; it adds per-snippet mechanism + annotation.</p>
 <h2 id="method-and-evidence-discipline">Method and evidence discipline <a class=perma href="#method-and-evidence-discipline" title="Link to this section" aria-label="Permalink to this section">#</a></h2>

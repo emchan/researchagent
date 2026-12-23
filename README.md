@@ -248,6 +248,10 @@ Run this task before pushing to `main`:
 
 - The prompts are human-written and AI-edited.
 - Repository content is MIT-licensed (see `LICENSE`).
+- Generated-date tag: every generated page carries a `Generated <date>` (or
+  `Snapshot <date>` / `Generation date:`) tag in its header or footer meta line.
+  The tag is bumped whenever pages are regenerated or reviewed-updated; review all
+  mains against their sources whenever content changes.
 
 > [!WARNING]
 > All generated pages are AI-generated and may contain mistakes. Verify important claims

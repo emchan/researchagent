@@ -2830,6 +2830,69 @@ agentic-ecosystem; `check` current version + event + formula + scope + accuracy 
     major round. See also `tensorverify/` full-text / notes conventions and `hwaccel/`
     findings DB conventions.
 
+26. **Analyze interconnect signalling: modulation, symbol rate, parallel bits.** Every
+    interconnect spec sheet reduces to two numbers — **how many wires run in parallel** and
+    **how fast each one toggles** — plus the modulation that decides bits-per-symbol. The
+    generational race is a rebalancing of those factors against channel loss, pin/connector
+    count, energy per bit (pJ/bit), and FEC latency. Cover:
+    - **The aggregate identity.** Link bandwidth = parallel bits × per-bit rate × encoding
+      efficiency. Read every spec as (width, rate, modulation): NVLink "900 GB/s" = 18 links ×
+      2 lanes × 100 Gb/s PAM4 × 2 directions; HBM4 "2 TB/s" = 2,048 pins × 8 Gb/s ÷ 8.
+    - **The modulation ladder.** **NRZ (PAM2)**: 1 bit/symbol, 2 levels, one eye. **PAM4**:
+      2 bits/symbol, 4 levels, three eyes each ~1/3 the NRZ eye height at the same swing
+      (≈ −9.5 dB SNR penalty) — buys 2× rate on the *same* channel/Nyquist, pays with
+      lightweight FEC + CRC (PCIe 6.0 raw BER target ~1e-6, FEC-corrected, CRC-replayed),
+      new TX linearity requirements (RLM, SNDR), and heavier RX equalization (PCIe 6.0
+      reference: 6-pole CTLE / 16-tap DFE vs 4-pole / 3-tap for NRZ). **PAM3/PAM6/PAM8**:
+      research/trial stage for optics. **Coherent** (DP-QPSK, DP-16QAM, 64QAM): long-haul
+      optical only (800G ER1/LR1 single-wavelength, ~119–124 GBd). **Forwarded-clock
+      single-ended** (DDR, HBM, NVLink-C2C, UCIe): the clock rides a separate wire, no
+      embedded-clock DSP — cheapest per bit (NVLink-C2C 1.3 pJ/bit) but distance-limited by
+      clock skew, which is why it survives only inside packages and over ~1 m.
+    - **Frequency math.** bits/s = baud × log2(levels); Nyquist = baud/2. The ladder holds
+      baud roughly constant per modulation step: 25G NRZ ≈ 25.8 GBd → 50G PAM4 ≈ 26.6 GBd
+      (same channel, 2× bits) → 100G PAM4 ≈ 53.1 GBd → 224G-class PAM4 = **106.25 GBd** →
+      200 Gb/s payload per lane ("224G" names the signaling class, not the payload). PCIe
+      shows the same trick: 5.0 = 32 GT/s NRZ (16 GHz Nyquist); 6.0 = 64 GT/s PAM4 at the
+      *same* 32 GBd / 16 GHz Nyquist — the channel loss budget (≈32–36 dB at 16 GHz) is what
+      PAM4 was adopted to fit.
+    - **Per-interconnect table** (modulation | per lane | baud | Nyquist | parallel bits |
+      aggregate): NVLink 1–6 (8→4→2 pairs/link as modulation improves; C2C single-ended
+      forwarded clock, 9 wires × 40 Gb/s/dir/link, 10 links/socket = 900 GB/s bidir,
+      1.3 pJ/bit); PCIe 5.0 NRZ / 6.0 PAM4 (x16 = 256 GB/s); UCIe (NRZ even at 48/64 GT/s —
+      short-reach wires have little loss to save, so the eye margin PAM4 would cost is not
+      worth paying; 16 lanes standard module / 64 advanced; forwarded clock); HBM3E 1,024-bit
+      @ 9.2–9.8 Gb/s vs HBM4 2,048-bit / 32 channels @ 8–13 Gb/s (width *grows* for
+      package-internal memory because pins are free on an interposer and there is no FEC);
+      Ethernet 800G = 8×100G PAM4 (802.3df) vs 1.6TBASE-DR8 = 8×200G PAM4 (P802.3dj,
+      106.25 GBd) vs coherent 16QAM 1-lane ER1; InfiniBand HDR 4×50G / NDR 4×100G / XDR
+      4×200G (IBTA 2026 also defines 8-lane 1,600G XDR); CXL (PHY inherits PCIe rates:
+      CXL 1.1/2.0 → PCIe 5.0 32 GT/s NRZ; CXL 3.x → PCIe 6.0 64 GT/s PAM4).
+    - **Parallel-bit shrinkage as rate rises.** NVLink pairs per link 8→4→2 (gen1→3→4) at
+      constant per-link bandwidth; 1.6T Ethernet 16×100G → 8×200G; each step trades wires
+      for baud and pays in SI/equalization, not in channel bandwidth. Reach follows rate:
+      100G/lane passive copper ~2 m (802.3ck objective), 200G/lane ~1 m (P802.3dj).
+    - **Energy and latency of the modulation choice.** ~4 pJ/bit long-reach 224G SerDes vs
+      1.3 pJ/bit forwarded-clock C2C; at Blackwell's 1.8 TB/s NVLink5 that is ~58 W per GPU
+      just moving bits off the package. PAM4 FEC adds ~10–15 ns per hop; NRZ generations
+      relied on CRC+replay instead (NVLink3 raw BER ~1e-12 handled by link-layer retry).
+    - **Naming hygiene.** GT/s (transfers) ≠ GBd (baud) ≠ Gb/s payload (post line-code/FEC);
+      line codes 8b/10b → 128b/130b → 256B-flit; "224G class" = 106.25 GBd PAM4 signaling,
+      ~200 Gb/s payload per lane. Quoting one number without the others is the most common
+      interconnect spec error.
+    - Sources: factryze.ai NVLink bandwidth math; fergusfinn.com / doubleword.ai NVLink scale-up
+      (C2C 1.3 pJ/bit, ~4 pJ/bit Marvell 224G SerDes, 58 W/GPU); Wikipedia NVLink transfer-rate
+      table; Hot Chips 2022 NVSwitch slides (x4@50Gbaud-NRZ → x2@50Gbaud-PAM4); fibermall /
+      IONOS / prompt20 NVLink generation tables (NVLink6 3.6 TB/s per GPU `reported`, link count
+      32 vs 36 conflicting); Glenn Lockwood NVLink-C2C (single-ended NRZ, 9 wires × 40 Gb/s,
+      forwarded clock); NVIDIA docs "Key Technologies" (50G/100G/200G-PAM4 clock ladder,
+      800G = 8×100G-PAM4); fs.com 224G SerDes (106.25 GBd, 1.6TAUI-8, 8×200G); Nokia P802.3dj
+      tables (GBd per PMD: 50/100/119–124); photonstek + aicassindra IB HDR/NDR/XDR lane tables;
+      PCI-SIG FAQ + Synopsys/Teledyne LeCroy app notes (PAM4 rationale, 3 eyes, −9.5 dB, RLM/
+      SNDR, 16-tap DFE, flit mode); sipi.work UCIe (NRZ at 48/64 GT/s, forwarded clock, module
+      widths); JEDEC JESD270-4 + Samsung/Micron/SKH HBM4 pages (2,048-bit, 32 channels, pin
+      rates); themodelpress HBM arithmetic table (width × rate ÷ 8).
+
 ## Hardware source map
 
 ### Hardware analysis, industry research, and journalism
@@ -4647,3 +4710,6 @@ date; source revision dates should come from documents, not invented.
   pages must be a real anchor (verified with a probe, not just source inspection).
 - 2026-12-14 (user): Page theme should be **consistent with the root page** palette (Light/Dark/Auto
   values aligned; per-page accent may differ only where the palette family requires it).
+- 2026-12-23 (user): aihw interconnect — discuss signalling (NRZ, PAM4, coherent,
+  forwarded-clock), symbol rate / Nyquist frequency, and number of parallel bits per
+  interconnect generation (topic 26).

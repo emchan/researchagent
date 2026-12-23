@@ -594,7 +594,7 @@ with sync_playwright() as pw:
                 });
                 const pref = cands.find(a => /back|repository|main report/i.test(a.textContent || '')) || cands[0];
                 if (pref) {
-                  pref.scrollIntoView({block: 'center'});
+                  pref.scrollIntoView({block: 'center', behavior: 'instant'});
                   const r = pref.getBoundingClientRect();
                   const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
                   backlinkHit = {href: pref.getAttribute('href'),

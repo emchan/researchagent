@@ -162,3 +162,5 @@ Verified: gate 0 FAIL (wrap WARN class only), no duplicate ids, no unresolved an
   (per-task ephemeral vs long-running session container): OpenHands = long-running per
   conversation w/ idle-TTL+resume; SWE-agent/Terminal-Bench = short-lived per task/trial;
   Codex CLI cloud = ephemeral per task; Claude Code cloud = session VM; rest n/a.
+- 2026-12-22 (host): appendix E TCO calculator moved to agentomics/tco-calculator.html (cost model
+  ownership); appE chapter replaced with pointer stub keeping the appendix sequence/anchors.

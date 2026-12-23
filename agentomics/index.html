@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agentomics — the economics of the agentic economy: tokenomics, per-agent and
+per-sandbox cost, cost per solved task, and the hardware/system levers that move these prices.">
+<title>Agentomics — the economics of the agentic economy</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+nav#outline{position:fixed;left:0;top:0;bottom:0;width:282px;overflow-y:auto;
+background:var(--panel2);border-right:1px solid var(--line);padding:14px 12px 40px;font-size:14px;z-index:60}
+nav#outline .nav-title{font-weight:700;font-size:15px;margin:2px 4px 8px}
+nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav#outline a:hover{background:var(--panel);color:var(--accent)}
+nav#outline ol{list-style:none;margin:0;padding:0}
+nav#outline .nav-sub{font-size:12.5px;color:var(--muted);padding-left:14px}
+header.book{margin-left:296px;max-width:980px;padding:22px 28px 4px}
+main{margin-left:296px;max-width:980px;padding:6px 28px 60px}
+footer{margin-left:296px;max-width:980px;padding:0 28px 40px;color:var(--muted);font-size:13px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:23px;margin:38px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{font-size:18px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px}
+.perma{color:var(--muted);text-decoration:none;font-size:.75em}
+a{color:var(--accent)}
+p,li{overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+background:var(--panel2);padding:.1em .35em;border-radius:4px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+overflow:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.subtitle{color:var(--muted);font-size:17px}
+.backlink{margin:0 0 6px;font-size:14px}
+.foundation-note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:8px;padding:10px 14px}
+#ai-notice{position:fixed;right:14px;bottom:72px;z-index:1200;max-width:290px;
+  background:var(--panel2);color:var(--ink);border:1px solid var(--warn,#8a6d00);
+  border-left:5px solid var(--warn,#8a6d00);border-radius:10px;padding:.55em .85em;
+  font-size:.76rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#ai-notice b{display:block;margin-bottom:2px}
+pre code .tok-kw{color:#7c3aed;font-weight:600}
+pre code .tok-fn{color:#0b63d6}
+pre code .tok-str{color:#0e7a41}
+pre code .tok-num{color:#b45309}
+pre code .tok-com{color:#6b7280;font-style:italic}
+pre code .tok-reg{color:#0e7490}
+html[data-theme="dark"] pre code .tok-kw{color:#c4b5fd}
+html[data-theme="dark"] pre code .tok-fn{color:#7ab5ff}
+html[data-theme="dark"] pre code .tok-str{color:#7ee0a3}
+html[data-theme="dark"] pre code .tok-num{color:#f0c36b}
+html[data-theme="dark"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="dark"] pre code .tok-reg{color:#67e8f9}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] pre code .tok-kw{color:#c4b5fd}
+html[data-theme="auto"] pre code .tok-fn{color:#7ab5ff}
+html[data-theme="auto"] pre code .tok-str{color:#7ee0a3}
+html[data-theme="auto"] pre code .tok-num{color:#f0c36b}
+html[data-theme="auto"] pre code .tok-com{color:#9fb0cc}
+html[data-theme="auto"] pre code .tok-reg{color:#67e8f9}}
+.tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:8px;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{background:var(--panel2);position:sticky;top:0}
+.figcap-top{font-size:13.5px;color:var(--muted);margin:14px 0 4px}
+.takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:var(--panel2)}
+.takeaways strong{display:block;margin-bottom:.3em}
+figure.fig{margin:14px 0}
+figure.fig svg{background:#ffffff;border:1px solid var(--line);border-radius:8px;
+max-width:100%;height:auto;padding:8px}
+figure.fig img{max-width:100%;height:auto;background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:8px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+@media (max-width:900px){
+nav#outline{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+header.book,main,footer{margin-left:0;padding-left:16px;padding-right:16px}
+}
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}html[data-layout="tabs"] body{display:flex;flex-direction:column;min-height:100vh}html[data-layout="tabs"] header.book{order:1}html[data-layout="tabs"] nav#outline{order:2;position:static;transform:none;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:auto;flex:0 0 auto}html[data-layout="tabs"] nav#outline a{white-space:nowrap;flex:0 0 auto}html[data-layout="tabs"] main{order:3}html[data-layout="tabs"] footer{order:4}html[data-layout="tabs"] #outline-toggle{display:none}html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{margin-left:0}@media(max-width:900px){html[data-layout="tabs"] main,html[data-layout="tabs"] header.book{max-width:100% !important;min-width:0}html[data-layout="tabs"] body{overflow-x:hidden}}/*ra-canon*/:root{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}</style></head>
+<body>
+<div id="ai-notice" role="note"><b>⚠ AI-generated — may have errors.</b> Verify important claims against the cited primary sources.</div>
+<nav id="outline" aria-label="Agentomics chapters">
+<div class="nav-title">Agentomics</div>
+<ol><li><a href="#agentomics--the-economics-of-the-agentic-economy">Agentomics — The Economics of the Agentic Economy</a></li><li><a href="#openai-api-prices--fetched-2026-12-22-platformopenaicomdocspricing">OpenAI API prices — fetched 2026-12-22 (platform.openai.com/docs/pricing)</a></li></ol>
+<p class="nav-sub">Tokenomics, agent-run cost, cost per solved task, and the levers that move prices.</p>
+</nav>
+<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<p class="backlink"><a href="../index.html">← Repository index</a></p>
+<h1>Agentomics — the economics of the agentic economy</h1>
+<p class="subtitle">The amalgamation of "the economics of intelligence": what a token costs, what an
+agent costs to run, and what a solved task costs — with dated primary-source pricing and a
+reproducible cost model. Sits beside <a href="../agentic-ecosystem/">agentic-ecosystem</a>
+(fleet/rack TCO) and <a href="../llm/">llm</a> (model-side mechanisms).</p>
+</header>
+<main>
+<p class="foundation-note"><strong>Reading order.</strong> The overview chapter states the cost
+model and provider matrix; source chapters carry the dated primary-source pricing tables
+(e.g. <a href="../agentomics/sources/prices-openai.md">OpenAI list prices</a>). Interactive
+curves live in <a href="infographics.html">infographics.html</a>; the fleet/rack TCO calculator
+(fleet/rack capex+opex, cost per million tokens, break-even) lives in
+<a href="tco-calculator.html">tco-calculator.html</a> (moved from the agentic-ecosystem
+appendix, which now points here); wave history in
+<a href="PROGRESS.md">PROGRESS.md</a>.</p>
+<section id="agentomics--the-economics-of-the-agentic-economy"><h2 id="agentomics--the-economics-of-the-agentic-economy-2">Agentomics — The Economics of the Agentic Economy <a class="perma" href="#agentomics--the-economics-of-the-agentic-economy-2">#</a></h2>
+<p><strong>Agentomics is the amalgamation of &quot;the economics of intelligence&quot;:</strong> the general problem of intelligence and cost. It includes <strong>tokenomics</strong> (what a token costs, by provider and use case), <strong>Agentomics</strong> proper (what an agent costs to run — sandboxes, agent loops, spot fleets), and <strong>the cost of solving problems</strong> (cost per solved task, recompute vs cache vs store), plus the hardware/system levers that would move any of these prices. Sits beside <code>agentic-ecosystem</code> (fleet/rack TCO, facilities, strategy) and <code>llm</code> (model-side mechanisms): this project owns the <em>price and cost model</em>; siblings own the mechanisms.</p>
+<p>Naming history (kept so redirects and old links resolve): tokenomics → Intellinomics → intellinomics → ainomics → <strong>Agentomics: The Economics of the Agentic Economy</strong> (final, 2026-12-19). The catchy name for agent economics is <strong>Agentomics</strong> itself — agents as economic actors (budgets, arbitrage, cost curves of machine labor); alternatives considered and reserved if a rebrand is ever wanted: Botnomics, Swarmnomics, Fleetnomics, Machinomics.</p>
+<h3 id="goal">Goal <a class="perma" href="#goal">#</a></h3>
+<p>Answer, with dated primary-source pricing and a reproducible cost model:</p>
+<ol><li><strong>Tokenomics — what does a token cost, by provider and use case?</strong> RAG (long context in,</li></ol>
+<p>short out), coding agents (long context in/out, tool-loop retries), chat (short/short), batch vs interactive, cache-hit vs cache-miss, committed-use and batch discounts. Provider matrix: hosted APIs (OpenAI, Anthropic, Google, open-weight hosts) plus self-hosted on rental silicon (this repo&#x27;s own measured runs: <code>../token_ledger.json</code>).</p>
+<ol><li><strong>Agentomics — what does an agent cost to run?</strong> Per-agent and per-sandbox cost (CPU</li></ol>
+<p>density → sandboxes per dollar), agent-loop retry overhead, spot/preemptible fleets for snapshot-resumable agents (interruption risk as a cost term, checkpoint/resume cost), per-agent-task cost across providers and deployment modes.</p>
+<ol><li><strong>Cost of solving problems — what does a solved task cost?</strong> Benchmark-task cost matrix:</li></ol>
+<p>agentics/frameworks (SWE-agent, OpenHands, Claude-Code-class agents, AutoGPT-class loops, custom agent stacks) × LLM models, on SWE-bench, τ-bench, Terminal-Bench and others (OSWorld, GAIA, WebArena, AgentKernelArena): cost per solved task including retries, failures, and human escalation; plus recompute vs cache vs store (KV cache, activations, checkpoints, RL rollouts, agent retries): cost model per workload and break-even points.</p>
+<ol><li><strong>Levers — what would have to change to move the price, and to affect TCO?</strong> Larger</li></ol>
+<p>accelerator memory (fewer accelerator units per workload, memory-capacity vs unit-count trade), higher CPU density (more sandboxes per dollar), batch utilization, quantization, speculative decoding, interconnect, spot/preemptible capacity, cache/recompute policy, model routing (small model for easy tasks), context management, KV tiering, idle/utilization, power/PUE. Each lever stated as: what changes, by how much, what breaks; TCO impact per lever.</p>
+<h3 id="boundaries-canonical-homes">Boundaries (canonical homes) <a class="perma" href="#boundaries-canonical-homes">#</a></h3>
+<ul><li><strong>Agentomics (this project):</strong> per-token prices, spot/preemptible economics,</li></ul>
+<p>recompute-vs-cache cost model, cost-per-solved-task, cost-lever sensitivity. Single canonical home — siblings link here, they do not restate prices.</p>
+<ul><li><strong>agentic-ecosystem:</strong> fleet/rack TCO, facility/power, vendor strategy, scenarios; its</li></ul>
+<p>Ch 16/17 and Appendix E TCO calculator keep fleet-level totals and link here for unit prices. Overlapping token-price/spot-price content moves here (see Steering).</p>
+<ul><li><strong>llm:</strong> model architecture and mechanisms that explain why a use case costs what it does.</li><li><strong>aihw / isagent:</strong> accelerator memory, interconnect, and ISA facts feeding the lever analysis.</li><li><strong>applications:</strong> benchmark task definitions whose solved-task cost this project prices.</li></ul>
+<h3 id="deliverable">Deliverable <a class="perma" href="#deliverable">#</a></h3>
+<p><code>agentomics/index.html</code> — self-contained interactive report (provider × use-case cost matrix, Agentomics sandbox/spot cost curves, cost-per-solved-task model, recompute-vs-cache model, lever-sensitivity controls), sharing the root page theme and reader controls, back-linking to the root index at correct depth. Generated by the research job; never hand-edit the HTML.</p>
+<p><code>agentomics/infographics.html</code> — two interactive SVG scatter infographics (generated by <code>helpers/make_agentomics_infographics.py</code>, never hand-edit): <strong>AI accelerators, speed vs capacity</strong> (x: memory capacity per device, log; y: peak dense throughput, log; bubble: memory bandwidth; vendor filter chips + log/linear toggles + hover tooltips) and <strong>CPUs, density vs speed</strong> (x: cores per socket; y: max boost GHz as per-core speed proxy; bubble: TDP). Figures are vendor-reported specs as of 2026-12, labeled <code>reported</code> until verified against spec sheets; the research job must link this page from <code>index.html</code>.</p>
+<h3 id="sources">Sources <a class="perma" href="#sources">#</a></h3>
+<p>Dated primary sources only: provider pricing pages and changelogs, cloud spot-price histories, vendor price-change announcements, papers on batching/quantization/speculative decoding, and this repo&#x27;s own measured token ledger (<code>../token_ledger.json</code>, <code>../update_token_ledger.py</code>) as the self-hosted baseline. Claimed vs measured vs inferred labeled per row; <code>[not-checked]</code> cells are tracked in <code>../BACKLOG.md</code> until audited.</p>
+<h3 id="steering--user-directives-append-only">Steering — user directives (append-only) <a class="perma" href="#steering--user-directives-append-only">#</a></h3>
+<ul><li>2026-12-19 (user): <strong>scope extension</strong> — add benchmark-task cost matrix (agentics × LLM</li></ul>
+<p>models on SWE-bench, τ-bench, Terminal-Bench and others: cost per solved task incl. retries/failures) and a TCO-lever discussion (accelerator memory → unit count, CPU density → sandbox count, batching, quantization, spot, cache/recompute, routing, utilization); catchy name for agent economics settled as <strong>Agentomics</strong> (alternatives reserved: Botnomics, Swarmnomics, Fleetnomics, Machinomics). See <code>agentomics/DIRECTIVE.md</code>.</p>
+<ul><li>2026-12-19 (user): <strong>Agentomics task created</strong> — examine token cost across providers for</li></ul>
+<p>use cases such as RAG, coding, long/short input and output; cost of spot instances for agents; cost of recompute; move overlapping content from agentic-ecosystem to its canonical home; analyze what would have to change to affect tokenomics (e.g. larger accelerator memory to use fewer accelerator units, higher CPU density to run more sandboxes). Naming chain: tokenomics → Intellinomics (&quot;the economics of intelligence&quot;, including tokenomics + Agentomics + cost-of-solving-problems) → ainomics → final name <strong>Agentomics: The Economics of the Agentic Economy</strong>. Directive recorded at <code>agentomics/DIRECTIVE.md</code>; research job started 2026-12-19.</p>
+<h3 id="accuracy-notes">Accuracy notes <a class="perma" href="#accuracy-notes">#</a></h3>
+<p>Prices decay fast: every price cell carries a source date; the report states the as-of date in the header. Self-hosted figures distinguish rental spot vs on-demand vs owned. No vendor marketing numbers without a dated primary source and a <code>reported</code>/<code>measured</code> label.</p></section>
+<section id="openai-api-prices--fetched-2026-12-22-platformopenaicomdocspricing"><h2 id="openai-api-prices--fetched-2026-12-22-platformopenaicomdocspricing-2">OpenAI API prices — fetched 2026-12-22 (platform.openai.com/docs/pricing) <a class="perma" href="#openai-api-prices--fetched-2026-12-22-platformopenaicomdocspricing-2">#</a></h2>
+<p>Label: claimed (vendor list price, fetched live this run). Prices per 1M tokens unless noted. As-of: 2026-12-22. Tier semantics: &quot;Short&quot; = requests with up to 272,000 input tokens (incl. cached); above that, &quot;Long&quot; rates apply to ALL input+output tokens in the request.</p>
+<h3 id="standard-tier-text-tokens-per-1m">Standard tier (text tokens, per 1M) <a class="perma" href="#standard-tier-text-tokens-per-1m">#</a></h3>
+<div class="figcap-top"><b>Table 2.1: Standard tier (text tokens, per 1M)</b></div><div class="tablewrap"><table><colgroup><col style="min-width:135px"><col style="min-width:162px"><col style="min-width:171px"><col style="min-width:225px"><col style="min-width:225px"><col style="min-width:225px"><col style="min-width:153px"><col style="min-width:162px"><col style="min-width:216px"></colgroup><thead><tr><th>Model</th><th>Short in</th><th>Short out</th><th>Short cached in</th><th>Short 30m write</th><th>Short 12h write</th><th>Long in</th><th>Long out</th><th>Long cached in</th></tr></thead><tbody><tr><td>gpt-6.3-astra</td><td>8.00</td><td>40.00</td><td>0.40</td><td>10.00</td><td>20.00</td><td>16.00</td><td>60.00</td><td>0.80</td></tr><tr><td>gpt-6.2-astra</td><td>8.00</td><td>40.00</td><td>0.40</td><td>10.00</td><td>20.00</td><td>16.00</td><td>60.00</td><td>0.80</td></tr><tr><td>gpt-6-astra</td><td>10.00</td><td>50.00</td><td>1.00</td><td>12.50</td><td>25.00</td><td>20.00</td><td>75.00</td><td>2.00</td></tr><tr><td>gpt-6.2-sol</td><td>2.00</td><td>10.00</td><td>0.10</td><td>2.50</td><td>5.00</td><td>4.00</td><td>15.00</td><td>0.20</td></tr><tr><td>gpt-6.1-sol</td><td>2.00</td><td>10.00</td><td>0.10</td><td>2.50</td><td>5.00</td><td>4.00</td><td>15.00</td><td>0.20</td></tr><tr><td>gpt-6-sol</td><td>2.00</td><td>10.00</td><td>0.20</td><td>2.50</td><td>5.00</td><td>4.00</td><td>15.00</td><td>0.40</td></tr><tr><td>gpt-6.1-terra</td><td>1.00</td><td>5.00</td><td>0.05</td><td>1.25</td><td>2.50</td><td>2.00</td><td>7.50</td><td>0.10</td></tr><tr><td>gpt-6-luna</td><td>0.10</td><td>0.50</td><td>0.01</td><td>0.125</td><td>0.25</td><td>0.20</td><td>0.75</td><td>0.02</td></tr><tr><td>gpt-5.6-sol</td><td>5.00</td><td>30.00</td><td>0.50</td><td>6.25</td><td>12.50</td><td>10.00</td><td>45.00</td><td>1.00</td></tr><tr><td>gpt-5.6-terra</td><td>2.00</td><td>12.00</td><td>0.20</td><td>2.50</td><td>5.00</td><td>4.00</td><td>18.00</td><td>0.40</td></tr><tr><td>gpt-5.6-luna</td><td>0.20</td><td>1.20</td><td>0.02</td><td>0.25</td><td>0.50</td><td>0.40</td><td>1.80</td><td>0.04</td></tr><tr><td>gpt-5.5 (&lt;272K)</td><td>5.00</td><td>30.00</td><td>0.50</td><td>-</td><td>-</td><td>10.00</td><td>45.00</td><td>1.00</td></tr><tr><td>gpt-5.5-pro (&lt;272K)</td><td>30.00</td><td>180.00</td><td>-</td><td>-</td><td>-</td><td>60.00</td><td>270.00</td><td>-</td></tr><tr><td>gpt-5.4 (&lt;272K)</td><td>2.50</td><td>15.00</td><td>0.25</td><td>-</td><td>-</td><td>5.00</td><td>22.50</td><td>0.50</td></tr><tr><td>gpt-5.4-pro (&lt;272K)</td><td>30.00</td><td>180.00</td><td>-</td><td>-</td><td>-</td><td>60.00</td><td>270.00</td><td>-</td></tr><tr><td>gpt-5.4-mini</td><td>0.75</td><td>4.50</td><td>0.075</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-5.4-nano</td><td>0.20</td><td>1.25</td><td>0.02</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-5.2</td><td>1.75</td><td>14.00</td><td>0.175</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-5.2-pro</td><td>21.00</td><td>168.00</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-5.1</td><td>1.25</td><td>10.00</td><td>0.125</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-4.1</td><td>2.00</td><td>8.00</td><td>0.50</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-4.1-mini</td><td>0.40</td><td>1.60</td><td>0.10</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-4o</td><td>2.50</td><td>10.00</td><td>1.25</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gpt-4o-mini</td><td>0.15</td><td>0.60</td><td>0.075</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div>
+<h3 id="derived-tier-multipliers-inferred-from-the-tables-above-same-fetch">Derived tier multipliers (inferred from the tables above, same fetch) <a class="perma" href="#derived-tier-multipliers-inferred-from-the-tables-above-same-fetch">#</a></h3>
+<ul><li>Fast mode (&quot;priority processing&quot;, renamed 2026-07-30) = 2x Standard ( Astra/Sol/Terra/Luna rows confirm exactly 2x).</li><li>Ultrafast = 3x Standard for gpt-6.2-astra/sol (promotional through 2027-02-28; from 2026-03-01 Ultrafast = 6x Standard for these two).</li><li>Batch API = 0.5x Standard for GPT-6.x text models ( Astra 8-&gt;4, Sol 2-&gt;1, Terra 1-&gt;0.5, Luna 0.10-&gt;0.05).</li><li>Flex processing = same as Batch for GPT-6.x text models; GPT-6.3 Astra/6.2 Astra/6.2 Sol do not support Flex.</li><li>Background completion windows: 2-hour window = 0.7x Standard; 8-hour window = 0.6x Standard (GPT-6.3 Astra, 6.2 Astra, 6.2 Sol, 6.1 Terra, 6 Luna).</li><li>Cached input = 0.05x Standard input (5%); 30m cache write = 1.25x input; 12h cache write = 2.5x input.</li><li>Regional processing (data residency) +10% for models released on/after 2026-03-05; FedRAMP +10% (GPT-6.3 Astra total premium 10% when both apply).</li><li>Private Inference (alpha) +40% over standard token rates (confidential computing).</li></ul>
+<h3 id="tools--services-per-unit">Tools / services (per unit) <a class="perma" href="#tools--services-per-unit">#</a></h3>
+<ul><li>Web search: $10.00 / 1k calls + search content tokens at model rates (gpt-4o-mini &amp; gpt-4.1-mini non-preview: fixed 8,000-token block per call).</li><li>Containers (Hosted Shell / Code Interpreter): 1 GB $0.03, 4 GB $0.12, 16 GB $0.48, 64 GB $1.92 per 20-min session per container; minute billing, 5-min minimum.</li><li>File search: storage $0.10/GB-day (1 GB free); tool call $2.50/1k calls (Responses API only).</li><li>Agent Kit (ChatKit upload storage): $0.10/GB-day (1 GB free/account/month).</li><li>Embeddings: text-embedding-3-small $0.02/1M; text-embedding-3-large $0.13/1M; ada-002 $0.10/1M.</li><li>Moderation: omni-moderation-latest Free.</li><li>Audio: gpt-live-1.2 $0.05/min active audio, $0.07/min audio+video, $0.02/min standby; transcription $0.0045-$0.006/min; gpt-realtime-2.1 audio in $32/out $64 per 1M (cached $0.40).</li><li>Images: gpt-image-2.x image in $8.00, out $30.00, cached $2.00 per 1M (batch: 4/15/1).</li><li>ChatGPT subscription plans: Free $0; Pro $17/mo annual ($20 monthly); Max $100/mo; Ultra $200/mo (fetched 2026-12-22; consumer plans, context window &quot;up to 1M varies by model&quot;).</li></ul>
+<h3 id="fine-tuning-per-1m-closed-to-new-users-from-2026-12-15">Fine-tuning (per 1M; closed to new users from 2026-12-15) <a class="perma" href="#fine-tuning-per-1m-closed-to-new-users-from-2026-12-15">#</a></h3>
+<ul><li>gpt-4.1: training $25, standard in $3/out $12/cached $0.75; batch in $1.50/out $6/cached $0.50.</li><li>gpt-4.1-mini: training $5, in $0.80/out $3.20/cached $0.20; batch $0.40/$1.60/$0.10.</li><li>gpt-4o: training $25, in $3.75/out $15/cached $1.875; batch $2.225/$12.50/$0.90.</li><li>gpt-4o-mini: training $3, in $0.30/out $1.20/cached $0.15; batch $0.15/$0.60/$0.075.</li></ul>
+<h3 id="notes">Notes <a class="perma" href="#notes">#</a></h3>
+<ul><li>Fine-tuning closed to new self-serve users 2026-12-15; fine-tuned models remain available until base-model shutdown.</li><li>OpenAI models on Bedrock/Vertex/Azure billed through those services (links on the pricing page).</li></ul></section>
+</main>
+<footer>
+<p>Generated by <code>agentomics/helpers/make_agentomics_index.py</code> from
+<code>agentomics/README.md</code> + <code>agentomics/sources/*.md</code> (model Qwen4 35B A3B, 2026-12-22).
+AI-generated companion to the researchagent subprojects — verify important claims against
+the linked primary sources.</p>
+</footer>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>
