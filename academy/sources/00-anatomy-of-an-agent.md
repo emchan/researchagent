@@ -9,6 +9,8 @@ by pushing work down a layer or pulling it up. This chapter is the map for the w
 Academy: each following chapter zooms into one level, and each level's section here ends
 with a **cross-layer insight** — the same idea seen from two levels at once.
 
+> **Interactive figure:** [Anatomy of an agent — interactive figure](anatomy-of-an-agent-figure.html) — a clickable five-level stack (agent loop → LLM → software → hardware → silicon) with a detail panel and a cross-layer walkthrough (follow a token down / a weight up).
+
 ## 1. The agent layer (the loop)
 
 An agent is a loop, not a model: **perceive → plan → act → verify → repeat**. The loop
@@ -25,7 +27,7 @@ ability to fill the next context window well.
 
 **Cross-layer insight:** the agent's context window is a *memory hierarchy* problem. The
 loop's "working memory" is the LLM's KV cache; eviction/summarization is a cache-replacement
-policy; tool outputs are DMA into that cache. See Ch. 5 (LLMs) and Ch. 8 (networking).
+policy; tool outputs are DMA into that cache. See Ch. 5 (LLMs) and Ch. 9 (networking).
 
 ## 2. The LLM layer (tokens, attention, context)
 
@@ -36,12 +38,12 @@ that decide how many agents' loops can run at once and how fast each token costs
 
 - Worked example: prefill (process the prompt in one parallel pass) vs decode (one token at
   a time) — the same matrix multiply shapes, two different bottlenecks (compute vs memory
-  bandwidth). See Ch. 8 (prefill/decode disaggregation).
+  bandwidth). See Ch. 9 (prefill/decode disaggregation).
 - Anatomy term: **context = memory**; prompt engineering is memory management.
 
 **Cross-layer insight:** attention's quadratic gather is exactly the "all-to-all /
 allgather" communication pattern when it spans devices (tensor parallelism, MoE dispatch).
-The communication pattern of a layer equals its parallelism pattern. See Ch. 2 and Ch. 8.
+The communication pattern of a layer equals its parallelism pattern. See Ch. 2 and Ch. 9.
 
 ## 3. The software layer (kernels, serving, verification)
 
@@ -69,13 +71,13 @@ parallel wants point-to-point.
 
 - Worked example: an all-reduce over 8 GPUs is a ring of point-to-point links doing
   reduce-scatter + all-gather — communication volume per GPU is ~2(N-1)/N of the payload.
-  See Ch. 8 (collectives) and `hwaccel` (NCCL/RCCL findings).
+  See Ch. 9 (collectives) and `hwaccel` (NCCL/RCCL findings).
 - Anatomy term: **fabric** = the interconnect topology (ring, mesh, rail-optimized) that
   collectives run on.
 
 **Cross-layer insight:** coherence and ordering semantics (what a "write" means across
 devices) are the same question at three levels: CPU cache coherence (Ch. 1), one-sided
-RDMA put/get (Ch. 8), and silicon memory ordering models (Ch. 6). Messaging vs memory
+RDMA put/get (Ch. 9), and silicon memory ordering models (Ch. 6). Messaging vs memory
 semantics is the same axis everywhere.
 
 ## 5. The silicon layer (transistors to systolic arrays)
@@ -117,5 +119,5 @@ redundancy, locality) re-expressed in each layer's vocabulary.
 ## Project references
 
 - [researchagent root](../../index.html) — the stack map and subproject boundaries.
-- [academy Ch. 2 (parallelism/GPUs)](02-parallelism-and-gpus.md) · [Ch. 5 (LLMs)](05-llms.md) · [Ch. 6 (kernels/systems)](06-kernels-and-systems.md) · [Ch. 8 (networking/collectives)](08-networking-and-collectives.md)
+- [academy Ch. 2 (parallelism/GPUs)](02-parallelism-and-gpus.md) · [Ch. 5 (LLMs)](05-llms.md) · [Ch. 6 (kernels/systems)](06-kernels-and-systems.md) · [Ch. 9 (networking/collectives)](09-networking-and-collectives.md)
 - Primary sources for the layer analogies: Vaswani et al., *Attention Is All You Need* (arXiv:1706.03762); Shoeybi et al., *Megatron-LM* (arXiv:1909.08053); Pope et al., *Efficiently Scaling Transformer Inference* (arXiv:2211.05102); NVIDIA/AMD/Intel architecture whitepapers as cited in `aihw` and `hwaccel`.

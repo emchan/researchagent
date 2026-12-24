@@ -1,4 +1,4 @@
-# 11. From `torch.mm()` to the doorbell: how a GEMM reaches the accelerator
+# 8. From `torch.mm()` to the doorbell: how a GEMM reaches the accelerator
 
 ## The one-sentence idea
 
@@ -118,7 +118,7 @@ crossings; stream depth hides completion notify. `temperature=0` does not fix nu
 reduction order varies with batch/TP/SM count independently of any of this (llm
 numerics note).
 
-<div class="takeaways"><strong>Takeaways — Ch 11</strong>
+<div class="takeaways"><strong>Takeaways — Ch 8</strong>
 <ul>
 <li>The dispatcher chooses the backend per op; the math library or the Triton JIT chooses the kernel; both cache per signature.</li>
 <li>Triton's TTGIR layout encodings are the contract between tile-level IR and per-thread instructions; fusion happens there, in one SMEM/register budget.</li>

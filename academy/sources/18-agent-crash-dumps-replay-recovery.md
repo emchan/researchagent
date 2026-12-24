@@ -1,4 +1,4 @@
-# 16. Crash dumps, record-and-replay, and state recovery for AI coding agents
+# 18. Crash dumps, record-and-replay, and state recovery for AI coding agents
 
 ## The one-sentence idea
 
@@ -92,7 +92,7 @@ reproducible; text description alone is not.
   capture *text* evidence (stack traces, logs, failing tests); full state save/restore is emerging
   tooling around them, not a default feature yet.
 
-<div class="takeaways"><strong>Takeaways — Ch 16</strong>
+<div class="takeaways"><strong>Takeaways — Ch 18</strong>
 <ul>
 <li>Training saves text transcripts, not memory crash dumps; the model's view of a failure is stderr/tracebacks/failing tests.</li>
 <li>"Crash dump" splits in two at use time: the crashed program's dump (analyzed via tools) and the agent's own execution state (record-and-replay / checkpoint).</li>
@@ -112,6 +112,6 @@ reproducible; text description alone is not.
   Undo.io "We Let AI Debug a GDB Crash" (2025-11); Crab agent-sandbox turn checkpoint/restore
   (Ra13s technical-knowledgebase); Daytona "Searching Over Sandbox States" (2026-09); LangGraph
   checkpointers docs; Chidori "Checkpoint & Replay"; "Record and Replay Methods for SE
-  Reproducibility" (ACM REP 2026, rr/Flashback/DoublePlay taxonomy). Cross-links: academy ch13
-  (agent harnesses), ch12 (gVisor/UML isolation), llm numerics note (non-associativity → why
+  Reproducibility" (ACM REP 2026, rr/Flashback/DoublePlay taxonomy). Cross-links: academy ch17
+  (agent harnesses), ch11 (gVisor/UML isolation), llm numerics note (non-associativity → why
   replay must record, not re-sample), hwaccel hw-dependent-bugs note (timing races need recording).

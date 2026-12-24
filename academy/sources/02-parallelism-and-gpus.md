@@ -6,6 +6,10 @@ A **GPU** (graphics processing unit) bets the opposite way from a CPU: instead o
 very clever workers, it fields an enormous crowd of simple workers that all do the *same*
 instruction at the *same* time on *different* pieces of data.
 
+> **Simple animation:** [Tensor parallelism — a simple animation](tensor-parallel-animation.html) —
+> step through how one matrix multiply is split across N GPUs (column-parallel cut → local GEMM →
+> row-parallel cut → all-reduce), and how that compares with pipeline / data / expert parallelism.
+
 ## Why graphics forced this design
 
 Drawing a modern scene means computing the color of millions of pixels, and every pixel

@@ -1,4 +1,4 @@
-# 18. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing
+# 13. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing
 
 ## The one-sentence idea
 
@@ -129,7 +129,7 @@ questions are whether CXL memory pooling reaches production parity with local DI
 NPU programming models consolidate, and whether "one package, one trust boundary" (Role 6 + packaging)
 becomes the shipping answer for trustworthy AI at the edge.
 
-<div class="takeaways"><strong>Takeaways — Ch 18</strong>
+<div class="takeaways"><strong>Takeaways — Ch 13</strong>
 <ul>
 <li>The CPU plays six roles — compute engine, swiss army knife SoC, embedded MCU, enriched/accelerated host, memory/coherence hub, coherent XPU pairing partner — set by workload and segment.</li>
 <li>Raw compute migrated to accelerators; the CPU's durable value is the control plane + coherence/memory anchor, not peak FLOPs.</li>
@@ -144,6 +144,6 @@ becomes the shipping answer for trustworthy AI at the edge.
   Qualcomm Snapdragon X / AMD Ryzen AI / Intel Core Ultra NPU SoCs); CXL consortium spec (memory
   pooling/tiering); RISC-V/ARM Cortex-M embedded ecosystem; the memory-wall literature (Horowitz/
   Hennessy energy-per-op; Chakrabarti memory-wall surveys). Cross-links: academy ch01 (computers and
-  CPUs), ch09 (MIPS/RISC-V textbook), ch02 (parallelism and GPUs); aihw (accelerator microarchitecture,
+  CPUs), ch14 (MIPS/RISC-V textbook), ch02 (parallelism and GPUs); aihw (accelerator microarchitecture,
   memory, chiplets); hwaccel docs dpu-ipu-nic-containers (DPU/IPU infrastructure offload) and
   hygon-xpu; disruptive sources 19 (trusted foundry / secure packaging as the trust boundary).

@@ -1,4 +1,4 @@
-# 7. Quantum computing: different rules, different-shaped problems
+# 16. Quantum computing: different rules, different-shaped problems
 
 ## The one-sentence idea
 
@@ -129,7 +129,7 @@ claims with evidence labels; [`hwaccel`](../hwaccel/README.md) documents GPU sim
 quantum circuits; [`tensorverify`](../tensorverify/README.md) covers verification, the
 field quantum software most conspicuously lacks.
 
-<div class="takeaways"><strong>Takeaways — Ch 7</strong>
+<div class="takeaways"><strong>Takeaways — Ch 16</strong>
 <ul>
 <li>Qubits use superposition, interference, and entanglement; algorithms shape measurement probabilities toward desired answers.</li>
 <li>Noise and decoherence require quantum error correction to build reliable logical qubits from physical ones.</li>

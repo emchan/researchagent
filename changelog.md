@@ -1,24 +1,81 @@
 {% raw %}
 # Changelog
 
-Generated 2026-12-23 from the working tree on branch `main` (667 commits). Commit hashes link to https://github.com/emchan/researchagent/commit/<hash>; working-tree entries link by relative path. Published site: https://emchan.github.io/researchagent/.
+Generated 2026-12-24 from the working tree on branch `main` (674 commits). Commit hashes link to https://github.com/emchan/researchagent/commit/<hash>; working-tree entries link by relative path. Published site: https://emchan.github.io/researchagent/.
 
 ## Working tree (uncommitted)
 
-### disruptive
+### PROGRESS.md
 
-- `modified` [disruptive/disruptive-research-qwen4-35b-a3b-2026-12-08.html](disruptive/disruptive-research-qwen4-35b-a3b-2026-12-08.html)
-- `modified` [disruptive/index.html](disruptive/index.html)
-- `new` [disruptive/sources/24-architecture-moats-ai-porting.md](disruptive/sources/24-architecture-moats-ai-porting.md)
+- `modified` [PROGRESS.md](PROGRESS.md)
 
-### make_changelog.py
+### README.md
 
-- `modified` [make_changelog.py](make_changelog.py)
+- `modified` [README.md](README.md)
+
+### academy
+
+- `modified` [academy/README.md](academy/README.md)
+- `modified` [academy/academy-qwen4-35B-A3B-2026-12-23.html](academy/academy-qwen4-35B-A3B-2026-12-23.html)
+- `modified` [academy/helpers/make_academy_html.py](academy/helpers/make_academy_html.py)
+- `modified` [academy/index.html](academy/index.html)
+- `modified` [academy/sources/00-anatomy-of-an-agent.md](academy/sources/00-anatomy-of-an-agent.md)
+- `modified` [academy/sources/02-parallelism-and-gpus.md](academy/sources/02-parallelism-and-gpus.md)
+- `deleted` [academy/sources/07-quantum-computing.md](academy/sources/07-quantum-computing.md)
+- `deleted` [academy/sources/08-networking-and-collectives.md](academy/sources/08-networking-and-collectives.md)
+- `deleted` [academy/sources/09-textbook-cpus-mips-riscv.md](academy/sources/09-textbook-cpus-mips-riscv.md)
+- `deleted` [academy/sources/10-open-source-gpu-vortex.md](academy/sources/10-open-source-gpu-vortex.md)
+- `deleted` [academy/sources/11-pytorch-gemm-dispatch-to-doorbell.md](academy/sources/11-pytorch-gemm-dispatch-to-doorbell.md)
+- `deleted` [academy/sources/12-gvisor-vs-user-mode-linux.md](academy/sources/12-gvisor-vs-user-mode-linux.md)
+- `deleted` [academy/sources/13-agent-harnesses-subagents-swarms.md](academy/sources/13-agent-harnesses-subagents-swarms.md)
+- `deleted` [academy/sources/14-network-topologies-fat-tree-dragonfly-torus.md](academy/sources/14-network-topologies-fat-tree-dragonfly-torus.md)
+- `deleted` [academy/sources/15-compilers-optimization-fusion.md](academy/sources/15-compilers-optimization-fusion.md)
+- `deleted` [academy/sources/16-agent-crash-dumps-replay-recovery.md](academy/sources/16-agent-crash-dumps-replay-recovery.md)
+- `deleted` [academy/sources/17-rust-vs-cpp-agent-bug-finding.md](academy/sources/17-rust-vs-cpp-agent-bug-finding.md)
+- `deleted` [academy/sources/18-cpu-roles-taxonomy.md](academy/sources/18-cpu-roles-taxonomy.md)
+- `deleted` [academy/sources/19-cpu-features-containers-and-rust.md](academy/sources/19-cpu-features-containers-and-rust.md)
+- `new` [academy/academy-qwen4-35B-A3B-2026-12-24.html](academy/academy-qwen4-35B-A3B-2026-12-24.html)
+- `new` [academy/anatomy-of-an-agent-figure.html](academy/anatomy-of-an-agent-figure.html)
+- `new` [academy/helpers/make_anatomy_figure.py](academy/helpers/make_anatomy_figure.py)
+- `new` [academy/helpers/make_tensor_parallel_anim.py](academy/helpers/make_tensor_parallel_anim.py)
+- `new` [academy/sources/07-compilers-optimization-fusion.md](academy/sources/07-compilers-optimization-fusion.md)
+- `new` [academy/sources/08-pytorch-gemm-dispatch-to-doorbell.md](academy/sources/08-pytorch-gemm-dispatch-to-doorbell.md)
+- `new` [academy/sources/09-networking-and-collectives.md](academy/sources/09-networking-and-collectives.md)
+- `new` [academy/sources/10-network-topologies-fat-tree-dragonfly-torus.md](academy/sources/10-network-topologies-fat-tree-dragonfly-torus.md)
+- `new` [academy/sources/11-gvisor-vs-user-mode-linux.md](academy/sources/11-gvisor-vs-user-mode-linux.md)
+- `new` [academy/sources/12-cpu-features-containers-and-rust.md](academy/sources/12-cpu-features-containers-and-rust.md)
+- `new` [academy/sources/13-cpu-roles-taxonomy.md](academy/sources/13-cpu-roles-taxonomy.md)
+- `new` [academy/sources/14-textbook-cpus-mips-riscv.md](academy/sources/14-textbook-cpus-mips-riscv.md)
+- `new` [academy/sources/15-open-source-gpu-vortex.md](academy/sources/15-open-source-gpu-vortex.md)
+- `new` [academy/sources/16-quantum-computing.md](academy/sources/16-quantum-computing.md)
+- `new` [academy/sources/17-agent-harnesses-subagents-swarms.md](academy/sources/17-agent-harnesses-subagents-swarms.md)
+- `new` [academy/sources/18-agent-crash-dumps-replay-recovery.md](academy/sources/18-agent-crash-dumps-replay-recovery.md)
+- `new` [academy/sources/19-rust-vs-cpp-agent-bug-finding.md](academy/sources/19-rust-vs-cpp-agent-bug-finding.md)
+- `new` [academy/tensor-parallel-animation.html](academy/tensor-parallel-animation.html)
+
+### build_index.py
+
+- `modified` [build_index.py](build_index.py)
+
+### changelog.md
+
+- `modified` [changelog.md](changelog.md)
+
+### index.html
+
+- `modified` [index.html](index.html)
 
 ## Committed history
 
-### 2026-12-23 (5 commits)
+### 2026-12-23 (12 commits)
 
+- [a7df4c4](https://github.com/emchan/researchagent/commit/a7df4c4) disruptive source 25: security-bug market size + CPU requirements for finding/backporting/verifying
+- [cb1ebde](https://github.com/emchan/researchagent/commit/cb1ebde) academy ch19: CPU features for containers vs Rust
+- [94ae891](https://github.com/emchan/researchagent/commit/94ae891) academy ch18: the many roles of the CPU (taxonomy + customer segments)
+- [083f6e4](https://github.com/emchan/researchagent/commit/083f6e4) academy ch17: does Rust change how agents search for bugs vs C/C++
+- [91fb134](https://github.com/emchan/researchagent/commit/91fb134) academy ch16: agent crash dumps, record-and-replay, and state recovery
+- [2d73ffd](https://github.com/emchan/researchagent/commit/2d73ffd) add pre-commit Jekyll/Liquid breaker hook (check_jekyll.py + .githooks/pre-commit)
+- [b166029](https://github.com/emchan/researchagent/commit/b166029) fix Jekyll breaker: wrap changelog.md in a Liquid raw block; generator emits the wrapper (stray tag-open braces in commit subjects had aborted the build)
 - [33e74f2](https://github.com/emchan/researchagent/commit/33e74f2) host wave: root index interactive project map (academy-centered hub-and-ring); README networking row + end-of-wave publication policy; academy ch15 + disruptive src23 indexes regenerated; podman goal-mode doubleagent directive
 - [6346839](https://github.com/emchan/researchagent/commit/6346839) host wave: academy ch13-14, disruptive src20-22, hwaccel training-collapse; Jekyll build clean
 - [23b7618](https://github.com/emchan/researchagent/commit/23b7618) changelog: regenerate post-merge (664 reachable commits incl. draft lineage)

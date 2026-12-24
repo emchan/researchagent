@@ -1,4 +1,4 @@
-# 9. Textbook CPUs: MIPS and RISC-V
+# 14. Textbook CPUs: MIPS and RISC-V
 
 > **Why this chapter exists.** Every other chapter talks about CPUs the way a driver
 > talks about a car. This one opens the hood and names the parts. **MIPS** and
@@ -279,7 +279,7 @@ flip-flops (or latches in two-phase designs) that make those promises contractua
   filled MIPS delay slot; this is why RISC-V could drop delay slots and MIPS could not.
 - **Caches** — tag SRAM plus comparators; write-through vs write-back; store buffer and load
   queue keep store→load ordering; coherence across cores is previewed here and paid for in
-  Chapter 10.
+  Chapter 15.
 
 ## 9.11 Dual- and multi-sourcing
 
@@ -291,14 +291,14 @@ flip-flops (or latches in two-phase designs) that make those promises contractua
 - **Core IP multi-sourcing** — with an open ISA, a buyer can dual-source a core from two vendors;
   the risk moves from "can we get a license" to integration verification and toolchain divergence.
 - **Foundry multi-sourcing** — the same RTL can target TSMC, Samsung, Intel Foundry or Global-
-  Foundries; open RTL (Chapter 10's Vortex is the proof) makes foundry multi-sourcing realistic,
+  Foundries; open RTL (Chapter 15's Vortex is the proof) makes foundry multi-sourcing realistic,
   proprietary RTL rarely does.
 - **Toolchain multi-sourcing** — GCC and LLVM both target RISC-V; the RV64GC baseline keeps
   binaries portable across vendors.
 - **Risk framing** — single-source lock-in (price, EOL, export control) versus multi-source cost
   (verification burden, divergence, support). The GPU side of the same trade is §10.12.
 
-## Takeaways — Ch 9
+## Takeaways — Ch 14
 
 - RISC = simple fixed-length instructions, ~32 registers, load/store, pipelining; Hennessy
   and Patterson won the 2017 Turing Award for it.

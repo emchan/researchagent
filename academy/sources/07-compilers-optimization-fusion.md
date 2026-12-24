@@ -1,4 +1,4 @@
-# 15. Compilers that optimize for hardware: LLVM, MLIR, Neuron, CUTLASS, XLA, TensorRT — and what they can fuse
+# 7. Compilers that optimize for hardware: LLVM, MLIR, Neuron, CUTLASS, XLA, TensorRT — and what they can fuse
 
 ## The one-sentence idea
 
@@ -53,7 +53,7 @@ the graph-level fusion and tiling, not by the backend (see the llm numerics note
 
 ## MLIR: dialects as typed layers, Linalg as the fusion contract
 
-MLIR makes the pipeline explicit: each dialect is a typed layer (see Ch 11 for the
+MLIR makes the pipeline explicit: each dialect is a typed layer (see Ch 8 for the
 tt→ttg→llvm→PTX path). The **Linalg** dialect is where fusion is decided, and its
 design principle is that op semantics *declare and transport* the information that
 traditional compilers must re-derive via analysis — `linalg.matmul` stays
@@ -203,7 +203,7 @@ or Conv>Bias>BN>ReLU, because those will be fused and the node will move.
 
 ## Triton / torch.compile (Inductor) — the cross-link
 
-Ch 11 covers this path in full: Inductor emits Triton templates under `max_autotune`;
+Ch 8 covers this path in full: Inductor emits Triton templates under `max_autotune`;
 fusion happens at the **TTGIR layout-encoding** stage, where one kernel's TTGIR
 already contains load+compute+store in a single SMEM/register budget. Inductor's
 fusion is pointwise+reduction fusion over Triton; it inherits the same limits (a
@@ -235,7 +235,7 @@ consumers wins; when it is expensive (a convolution) or the fusion would overflo
 registers/SMEM/SBUF, the compiler splits. That one trade-off explains, across all six
 compilers, why the fusion boundary lands where it does.
 
-<div class="takeaways"><strong>Takeaways — Ch 15</strong>
+<div class="takeaways"><strong>Takeaways — Ch 7</strong>
 <ul>
 <li>Every ML compiler runs the same four layers — graph, tile/schedule, fuse, codegen — and fusion is the optimization that matters for memory-bound workloads (2·k·n bytes unfused vs 2·n fused).</li>
 <li>LLVM is the generic optimizer everything leans on; its "fusion" is loop/instruction-level, not operator fusion — ML operator fusion happens above it (MLIR/XLA/framework).</li>
@@ -258,6 +258,6 @@ compilers, why the fusion boundary lands where it does.
   cpu_instruction_fusion.cc, "Operator Fusion in XLA" arXiv 2301.13062); NVIDIA
   TensorRT Layer Fusion Catalog + optimization docs; Quadric "How to Unlock the
   Power of Operator Fusion"; MerceMay "Operator Fusion and the Conditions That Block It."
-  Cross-links: Ch 11 (PyTorch GEMM dispatch→doorbell, Triton/MLIR path), Ch 08
+  Cross-links: Ch 8 (PyTorch GEMM dispatch→doorbell, Triton/MLIR path), Ch 9
   (collectives/all-reduce as fusion boundary), llm numerics note (reduction order),
   hwaccel collectives doc.

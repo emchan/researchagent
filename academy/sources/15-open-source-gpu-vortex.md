@@ -1,4 +1,4 @@
-# 10. A textbook open-source GPU: Vortex
+# 15. A textbook open-source GPU: Vortex
 
 > **Why this chapter exists.** Chapters 2 and 5 described GPUs as black boxes you call
 > through CUDA. **Vortex** is a *full-stack, open-source* GPU you can read end to end:
@@ -26,7 +26,7 @@
   threads) at ~200–250 MHz** in published work.
 - **No compiler surgery.** Vortex extends RISC-V with only **six new instructions**, so
   stock RISC-V toolchains (GCC/LLVM) work with minimal changes — the same "small ISA
-  extension" trick Chapter 9 described for RISC-V itself.
+  extension" trick Chapter 14 described for RISC-V itself.
 
 ## 10.2 The six instructions that make it a GPU
 
@@ -136,7 +136,7 @@ difference between "using a GPU" and "owning one."
 ## 10.7 Why a "textbook GPU" matters
 
 - **Education.** You can teach GPU architecture from source instead of slides: the ISA is
-  six instructions, the pipeline is the five stages from Chapter 9, the memory hierarchy
+  six instructions, the pipeline is the five stages from Chapter 14, the memory hierarchy
   is Chapter 2. Every abstraction a student needs is inspectable.
 - **Research baseline.** Architects use Vortex/simx to test new ideas (coherence,
   consistency, scheduling, vector extensions) without vendor hardware.
@@ -144,7 +144,7 @@ difference between "using a GPU" and "owning one."
   open and hit a fraction of the performance, you learn exactly what the proprietary
   optimizations (tensor cores, async copy, distributed shared memory) are actually buying.
 - **RISC-V convergence.** Vortex is why "RISC-V GPU" stopped being a joke: the same open
-  ISA that gives you a clean CPU (Chapter 9) gives you a clean GPU, and the two share a
+  ISA that gives you a clean CPU (Chapter 14) gives you a clean GPU, and the two share a
   toolchain and a mental model.
 
 ## 10.8 Check yourself
@@ -156,18 +156,18 @@ difference between "using a GPU" and "owning one."
    SLM" using the terminology table. What does *not* change across vendors?
 4. Vortex runs on simx, RTL simulators, and FPGAs from the same source. Why is that
    property valuable for teaching and research that vendor GPUs do not offer?
-5. Chapter 9 said RISC-V stays small by adding only a few instructions. Chapter 10 shows
+5. Chapter 14 said RISC-V stays small by adding only a few instructions. Chapter 15 shows
    the same discipline for a GPU. What is the shared design principle?
 
 ## 10.9 Inside a Vortex core: functional units and the pipeline
 
-Each Vortex "GPU core" is the Chapter 9 five-stage RISC-V pipeline (IF/ID/EX/MEM/WB) plus a
+Each Vortex "GPU core" is the Chapter 14 five-stage RISC-V pipeline (IF/ID/EX/MEM/WB) plus a
 SIMT block that turns it into a throughput processor. The functional-unit inventory, with the
 vendor analogue for each:
 
 | Unit | What it does | Vendor analogue |
 |---|---|---|
-| 5-stage in-order RISC-V pipeline | scalar control path: fetch/decode/execute/memory/writeback per wavefront | the CPU core pipeline of Ch 9; SM/CU scalar front-end |
+| 5-stage in-order RISC-V pipeline | scalar control path: fetch/decode/execute/memory/writeback per wavefront | the CPU core pipeline of Ch 14; SM/CU scalar front-end |
 | Wavefront scheduler + IPDOM stack | per-wavefront PC and active mask; pushes/pops divergence paths on `split`/`join` | warp scheduler + reconvergence stack |
 | `tmc` thread-mask register | selects which lanes of a wavefront are active per instruction | vote/ballot masks, `__ballot` |
 | `bar` barrier unit | local or global wavefront barrier | `__syncthreads()`, grid barrier |
@@ -228,14 +228,14 @@ scheduler ≈ AMD wavefront front-end ≈ Intel EU scheduler (see the terminolog
 - **FPGA → ASIC** — Vortex's one-source-many-targets property (simx, RTL sim, Arria 10 /
   Stratix 10 / Alveo) is a design-space multi-sourcing lever: prototype and teach on FPGA,
   tape out the same RTL to TSMC/Samsung/Intel/GF when the design settles. Open RTL is what
-  makes foundry multi-sourcing realistic (Ch 9 §9.11).
+  makes foundry multi-sourcing realistic (Ch 14 §9.11).
 - **Build-time configuration** — core count, wavefront size, threads per core and ALU count are
   build parameters: the same source multi-sources across performance points, which vendor
   SKUs fix in silicon.
 - **Risk framing** — vendor lock-in (price, EOL, export control) versus open-RTL multi-source
-  cost (verification burden, ecosystem fragmentation). The CPU-side trade is Ch 9 §9.11.
+  cost (verification burden, ecosystem fragmentation). The CPU-side trade is Ch 14 §9.11.
 
-## Takeaways — Ch 10
+## Takeaways — Ch 15
 
 - Vortex is a **full-stack open RISC-V GPU** (Apache-2.0, Georgia Tech): RISC-V cores +
   SIMT hardware, extensible by exactly **six instructions** (`wspawn`, `tmc`, `split`,

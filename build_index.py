@@ -113,7 +113,7 @@ PROJECT_SLUGS = [project.slug for project in PROJECTS]
 # One-line descriptions for the executive summary (keep in sync with the Focus column of the
 # root README Projects table; the generator emits them, never hand-edit index.html).
 ONELINE = {
-    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track and the Ch 9/10 hood-open appendices (pipeline circuits, Vortex internals, dual/multi-sourcing); every subproject builds on it.",
+    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track and the Ch 14/15 hood-open appendices (pipeline circuits, Vortex internals, dual/multi-sourcing); every subproject builds on it.",
     "applications": "Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.",
     "disruptive": "Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.",
     "evolution": "The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur.",

@@ -3687,3 +3687,15 @@ Directive:
 - 2026-12-23 (host): academy ch18 (18-cpu-roles-taxonomy.md) — the many roles of the CPU: compute engine (multicore/AVX512), swiss army knife SoC (CPU+GPU+NPU unified memory), RISC-V/MIPS/ARM MCU, enriched Xeon (AMX/IAA/DSA/QAT), memory hub (DIMM/CXL), XPU pairings (Grace+Blackwell/MI300A); pros/cons per role, customer-segment mapping table, memory-wall through-line; index regenerated (20 chapters), gate 0 FAIL.
 - 2026-12-23 (host): academy ch19 (19-cpu-features-containers-and-rust.md) — CPU features for containers (tenant boundary: RDT CAT/MBA QoS, VT-x/EPT, IOMMU/VT-d, SME/SEV/TME/TDX/CCA-RME confidential, side-channel mitigations) vs for Rust (memory-safety boundary: CFI CET/PAC/BTI vs memory-tagging MTE/CHERI, MMU/MPU backstop, LSE atomics, SIMD); CFI-vs-tagging distinction, convergence in confidential computing; index regenerated (21 chapters), gate 0 FAIL.
 - 2026-12-23 (host): disruptive source 25 (25-security-bug-market-cpu-requirements.md) — market size for finding/backporting/testing security bugs (vuln mgmt ~$15-20B, appsec testing ~$10-13B, fuzzing ~$1.2-1.8B, bug bounty ~$0.85-1B; backporting = embedded labor, no clean market); CPU requirements (new silicon for new-ISA bug hunting, old-silicon regression farm for backports, Lean 4 = RAM/cores not special ISA); CPU features that close bugs (prevent MTE/CHERI/CFI > mitigate CAT/encryption/TEE > detect); renumbered 20->25 to avoid collision with existing 20-ai-verifying, cluster cross-links added; index regenerated, gate 0 FAIL.
+- 2026-12-24 (host): academy tensor-parallel animation — new interactive page
+  academy/tensor-parallel-animation.html (generator academy/helpers/make_tensor_parallel_anim.py):
+  6-stage step-through of Megatron-style TP (column-parallel cut -> local GEMM -> row-parallel cut
+  -> all-reduce), GPU-count selector (2/4/8), parallelism ledger table (TP vs pipeline vs data vs
+  expert); linked from Ch. 02 + Ch. 08 sources; academy index regenerated (21 chapters); gate 0 FAIL.
+- 2026-12-24 (host): Academy curriculum reorder for flow — chapters 07–19 re-sequenced
+  (7 compilers, 8 torch.mm→doorbell, 9 networking, 10 topologies, 11 gVisor/UML, 12 CPU
+  features/containers/Rust, 13 CPU roles, 14 textbook CPUs, 15 Vortex, 16 quantum, 17 agent
+  harnesses, 18 agent crash dumps, 19 Rust-vs-C++ bug finding); H1s + internal refs (Ch. N and
+  sources/NN) + filename links renumbered; generators synced (build_index ONELINE, anatomy
+  figure chips, FOUNDATION_ROWS); root README + academy/README curriculum table/prose rewritten;
+  academy index (21 chapters), root index, anatomy figure regenerated; gate 0 FAIL.

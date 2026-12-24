@@ -32,26 +32,35 @@ instead of being dumped on the reader at first contact.
 | 4 | AI and machine learning | `sources/04-ai-and-machine-learning.md` | training vs inference, loss and gradient descent, generalization/overfitting, evaluation |
 | 5 | LLMs | `sources/05-llms.md` | tokens/embeddings, attention, pretraining→SFT→alignment, prefill/decode, KV cache, sampling |
 | 6 | Kernels and systems | `sources/06-kernels-and-systems.md` | compute- vs memory-bound, tiling/fusion/precision, data/tensor/pipeline parallelism |
-| 7 | Quantum computing | `sources/07-quantum-computing.md` | qubits/superposition/entanglement/interference, error correction, relations to AI and crypto (PQC migration), simulation applications, big players by modality |
-| 8 | Networking and collectives | `sources/08-networking-and-collectives.md` | all-reduce/all-gather/reduce-scatter/all-to-all, ring vs tree collectives, NVLink/InfiniBand/Ethernet fabrics, MoE dispatch/combine |
-| 9 | Textbook CPUs: MIPS and RISC-V | `sources/09-textbook-cpus-mips-riscv.md` | the five-stage pipeline, instruction encodings (MIPS R/I/J vs RISC-V R/I/S/B/U/J), x0=zero, RISC-V modular extensions (M/A/F/D/C/V), hazards and forwarding, per-stage contracts and the circuits under them (6T SRAM, carry-lookahead adders, forwarding muxes), dual/multi-sourcing of ISA/core/foundry/toolchain |
-| 10 | A textbook open-source GPU: Vortex | `sources/10-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDPS'24) |
-| 11 | From `torch.mm()` to the doorbell | `sources/11-pytorch-gemm-dispatch-to-doorbell.md` | the eight worlds a GEMM crosses: dispatcher → math library / Triton JIT → MLIR layers → PTX/SASS → pushbuffer/GPFIFO/doorbell → HW scheduler → completion notify; the launch-latency budget |
-| 12 | gVisor vs User Mode Linux | `sources/12-gvisor-vs-user-mode-linux.md` | two userspace kernels, two resource models: UML virtualizes hardware (VM-shaped footprint), gVisor treats resources as threads/mappings (process-shaped, container-fast) |
-| 13 | Agent harnesses, subagents, and swarms | `sources/13-agent-harnesses-subagents-swarms.md` | the harness's five responsibilities; subagent-as-process (context isolation, distilled returns); swarm topologies as IPC patterns; the token-cost decision rule |
-| 14 | Network topology: fat tree, dragonfly, torus | `sources/14-network-topologies-fat-tree-dragonfly-torus.md` | which collective each topology makes cheap; rail alignment and the ECMP entropy paradox; torus bisection N^(1/d) and the all-to-all mismatch; MoE dispatch/combine and EP-aware placement; reconfigurable topologies (OCS/photonic) |
+| 7 | Compilers that optimize for hardware | `sources/07-compilers-optimization-fusion.md` | the ML compiler as a lowering pipeline: graph → IR → optimized kernel; what each pass buys |
+| 8 | From `torch.mm()` to the doorbell | `sources/08-pytorch-gemm-dispatch-to-doorbell.md` | the eight worlds a GEMM crosses: dispatcher → math library / Triton JIT → MLIR layers → PTX/SASS → pushbuffer/GPFIFO/doorbell → HW scheduler → completion notify; the launch-latency budget |
+| 9 | Networking and collectives | `sources/09-networking-and-collectives.md` | all-reduce/all-gather/reduce-scatter/all-to-all, ring vs tree collectives, NVLink/InfiniBand/Ethernet fabrics, MoE dispatch/combine |
+| 10 | Network topology: fat tree, dragonfly, torus | `sources/10-network-topologies-fat-tree-dragonfly-torus.md` | which collective each topology makes cheap; rail alignment and the ECMP entropy paradox; torus bisection N^(1/d) and the all-to-all mismatch; MoE dispatch/combine and EP-aware placement; reconfigurable topologies (OCS/photonic) |
+| 11 | gVisor vs User Mode Linux | `sources/11-gvisor-vs-user-mode-linux.md` | two userspace kernels, two resource models: UML virtualizes hardware (VM-shaped footprint), gVisor treats resources as threads/mappings (process-shaped, container-fast) |
+| 12 | CPU features for better containers, and CPU features for Rust | `sources/12-cpu-features-containers-and-rust.md` | containers and Rust ask the CPU opposite-but-complementary things: hardware isolation/virtualization vs memory-safe language guarantees |
+| 13 | The many roles of the CPU | `sources/13-cpu-roles-taxonomy.md` | the CPU is not one thing but six machines wearing the same name; which role dominates and why |
+| 14 | Textbook CPUs: MIPS and RISC-V | `sources/14-textbook-cpus-mips-riscv.md` | the five-stage pipeline, instruction encodings (MIPS R/I/J vs RISC-V R/I/S/B/U/J), x0=zero, RISC-V modular extensions (M/A/F/D/C/V), hazards and forwarding, per-stage contracts and the circuits under them (6T SRAM, carry-lookahead adders, forwarding muxes), dual/multi-sourcing of ISA/core/foundry/toolchain |
+| 15 | A textbook open-source GPU: Vortex | `sources/15-open-source-gpu-vortex.md` | the six Vortex ISA extensions, wavefront/SIMT execution and divergence (IPDPS'24) |
+| 16 | Quantum computing | `sources/16-quantum-computing.md` | qubits/superposition/entanglement/interference, error correction, relations to AI and crypto (PQC migration), simulation applications, big players by modality |
+| 17 | Agent harnesses, subagents, and swarms | `sources/17-agent-harnesses-subagents-swarms.md` | the harness's five responsibilities; subagent-as-process (context isolation, distilled returns); swarm topologies as IPC patterns; the token-cost decision rule |
+| 18 | Crash dumps, record-and-replay, and state recovery for AI coding agents | `sources/18-agent-crash-dumps-replay-recovery.md` | "save and restore the failed program state" means two different things for a coding agent; dumps, deterministic replay, recovery |
+| 19 | Does Rust change how agents search for bugs vs C/C++? | `sources/19-rust-vs-cpp-agent-bug-finding.md` | Rust moves the dominant bug class (memory unsafety) out of the agent's search space; where C++ still earns its place |
 | 98 | Kernel Academy track | `sources/98-kernel-academy.md` (generated) | 24 kernel families from first principles: concept diagram, plain Python reference code, why it matters, substitutes, compute/memory-bound character |
 
 Chapters 1–5 are the linear spine (each assumes the previous ones; Chapter 3's matmul is
 Chapter 4's training work and Chapter 5's transformer). Chapter 6 bridges to the Kernel
-Academy track, which assumes Chapters 1–5. Chapter 7 stands alone after Chapter 3.
-Chapters 9–10 are the "open the hood" pair: Ch.9 teaches the CPU discipline on MIPS and
-RISC-V, Ch.10 applies the same lens to a full-stack open GPU (Vortex), and both feed the
-Kernel Academy track and Ch.2/Ch.6. Chapter 11 follows one GEMM from `torch.mm()` to the
-doorbell (the systems view of the whole stack); Chapter 12 compares the two userspace-kernel
-sandbox models (gVisor vs UML); Chapter 13 turns the lens on the agent harness itself —
-harness → subagents → swarms as memory hierarchy → processes → IPC; Chapter 14 maps network
-topology (fat tree, dragonfly, torus) onto collective, training, and MoE-inference cost.
+Academy track, which assumes Chapters 1–5. Chapters 7–8 follow the software path down:
+Chapter 7 is the compiler lowering pipeline (graph → IR → optimized kernel); Chapter 8
+follows one GEMM from `torch.mm()` to the doorbell — the systems view of the whole stack.
+Chapters 9–10 cover communication: collectives and fabrics, then how topology (fat tree,
+dragonfly, torus) changes collective, training, and MoE-inference cost. Chapter 11 compares
+the two userspace-kernel sandbox models (gVisor vs UML). Chapters 12–13 turn to the CPU:
+the features containers and Rust demand, then a taxonomy of the six machines the CPU is.
+Chapters 14–15 are the "open the hood" pair: Ch.14 teaches the CPU discipline on MIPS and
+RISC-V, Ch.15 applies the same lens to a full-stack open GPU (Vortex); both feed the
+Kernel Academy track and Ch.2/Ch.6. Chapter 16 (quantum) stands alone after Chapter 3.
+Chapters 17–19 turn the lens on agents: harness → subagents → swarms as memory hierarchy →
+processes → IPC, then crash dumps/replay/recovery, then Rust vs C++ for bug finding.
 
 ## Where each subproject plugs in
 
@@ -62,7 +71,7 @@ topology (fat tree, dragonfly, torus) onto collective, training, and MoE-inferen
 - [`aihw`](../aihw/README.md) — Ch. 1, 2, 3, 6 (hardware, memory hierarchy, numerics).
 - [`tensorverify`](../tensorverify/README.md) — Ch. 3, 6 (what the verified kernels compute).
 - [`llm`](../llm/README.md) — Ch. 4, 5 (ML and LLM prerequisites).
-- [`applications`](../applications/README.md) — Ch. 4, 5, 7 (AI/LLM use and quantum claims).
+- [`applications`](../applications/README.md) — Ch. 4, 5, 16 (AI/LLM use and quantum claims).
 - [`agentic-ecosystem`](../agentic-ecosystem/README.md) — Ch. 5, 6 (LLM and systems vocabulary).
 - [`disruptive`](../disruptive/README.md) — Ch. 4–7 skim (basics behind horizon claims).
 

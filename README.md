@@ -34,7 +34,7 @@ mapping itself lives in the Cross-project map below.
 
 | Project | Focus | Boundaries and cross-references |
 | :--- | :--- | :--- |
-| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track and the Ch 9/10 hood-open appendices (pipeline stage contracts + circuits, Vortex functional units/dispatch/memory/host path, dual/multi-sourcing); the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isagent](isagent/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
+| **[academy](https://emchan.github.io/researchagent/academy/)** | **Foundation (read first):** Feynman-style basics — computers/CPUs, GPUs/parallelism, numbers/linear algebra, AI/ML, LLMs, kernels/systems, quantum computing — plus the Kernel Academy kernel-family track and the Ch 14/15 hood-open appendices (pipeline stage contracts + circuits, Vortex functional units/dispatch/memory/host path, dual/multi-sourcing); the shared prerequisite layer every other subproject builds on. | [hwaccel](hwaccel/README.md) · [isagent](isagent/README.md) · [aihw](aihw/README.md) · [llm](llm/README.md) · [tensorverify](tensorverify/README.md) |
 | **[applications](https://emchan.github.io/researchagent/applications/)** | Concrete applications + benchmarks: financial risk analysis, customer support, medical use cases, deep research, hardware design, coding agents, security-bug finding, Terminal-Bench, τ-bench, AgentKernelArena, verification, reliability, and scoring. | [llm](llm/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[disruptive](https://emchan.github.io/researchagent/disruptive/)** | Horizon scanning for upcoming trends across frontier-lab GitHub, research papers, Hot Chips, company news, and repo-mentioned vendors; groups findings by timeframe; scores likely impact + industry disruption + confidence; interactive impact-vs-timeframe + disruption chart. | [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) · [applications](applications/README.md) · [agentic-ecosystem](agentic-ecosystem/README.md) |
 | **[evolution](https://emchan.github.io/researchagent/evolution/)** | The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur. | [disruptive](disruptive/README.md) · [academy](academy/README.md) · [aihw](aihw/README.md) · [hwaccel](hwaccel/README.md) · [tensorverify](tensorverify/README.md) |
@@ -57,11 +57,11 @@ Canonical homes:
 
 | Requested task | Canonical home (Steering record) | Status |
 | :--- | :--- | :--- |
-| Textbook CPU chapter: MIPS + RISC-V encodings, pipeline, extensions | [academy/README.md](academy/README.md) Ch 9 (`sources/09`) | covered, standing |
-| Textbook open-source GPU chapter: Vortex ISA + execution model | [academy/README.md](academy/README.md) Ch 10 (`sources/10`) | covered, standing |
+| Textbook CPU chapter: MIPS + RISC-V encodings, pipeline, extensions | [academy/README.md](academy/README.md) Ch 14 (`sources/14`) | covered, standing |
+| Textbook open-source GPU chapter: Vortex ISA + execution model | [academy/README.md](academy/README.md) Ch 15 (`sources/15`) | covered, standing |
 | Agentomics: cross-provider token cost by use case (RAG, coding, long/short I/O), spot-instance cost for agents, recompute cost, cost levers (accelerator memory, CPU density) | [agentomics/README.md](agentomics/README.md) | research started 2026-12-19 |
 | Cross-ISA comparison: master component table + equivalents matrix | [isagent/README.md](isagent/README.md) (`sources/02`, `sources/12`) | covered, standing |
-| Worked collectives examples (MoE all-to-all, TP, reduce-scatter) | [academy/README.md](academy/README.md) (`sources/08`) | done 2026-12-16 |
+| Worked collectives examples (MoE all-to-all, TP, reduce-scatter) | [academy/README.md](academy/README.md) (`sources/09`) | done 2026-12-16 |
 | `[not-checked]` cell audit against primary vendor docs | [isagent/README.md](isagent/README.md) | OPEN — re-census each regenerate |
 | Disruptive deep-dive wave (18 topics: quantization, RL, kernel gen, world models, interp, safety, security, formal verification, co-evolution, heterogeneity, OEMs, CPU design space, architects, analysts, NPUs) | [disruptive/README.md](disruptive/README.md) | done 2026-12-18 |
 | Sovereign-infrastructure chapter (Ch 7c) + regulation cluster links | [agentic-ecosystem/README.md](agentic-ecosystem/README.md) | done 2026-12-19, standing |
@@ -74,7 +74,7 @@ Canonical homes:
   Infrastructure, Nscale; ex-Intel AI product strategy): feed log
   [follows/nidhi-chappell.md](follows/nidhi-chappell.md), rescanned monthly by
   an automation job; her cluster-scale/interconnect posts are primary-source
-  material for `hwaccel`, `academy` Ch.8, `disruptive`, `isagent`.
+  material for `hwaccel`, `academy` Ch.9, `disruptive`, `isagent`.
 - **Artificial Analysis** (independent AI benchmarking org; Intelligence Index,
   Coding Agent Index, Search/Speech arenas; X @ArtificialAnlys; Google profile
   /g/11z_xmm35n): feed log [follows/artificial-analysis.md](follows/artificial-analysis.md),
@@ -100,7 +100,7 @@ Shared topics should have one canonical home and links from sibling projects:
 - **Upcoming trends + disruption:** `disruptive`; timeframe + impact + disruption + confidence +
   evidence + falsification + recommendations.
 - **Hardware mechanisms:** `aihw`; deployment implications in `agentic-ecosystem`.
-- **Networking / interconnect:** interconnect mechanisms + comparison in `aihw`; collectives and topology grounding in `academy` (Ch 08, 14) and `hwaccel` (`collectives`, `network-isolation`); how the links evolved in `evolution` (Ch 04); rack/scale-up framing in `agentic-ecosystem`.
+- **Networking / interconnect:** interconnect mechanisms + comparison in `aihw`; collectives and topology grounding in `academy` (Ch 09, 10) and `hwaccel` (`collectives`, `network-isolation`); how the links evolved in `evolution` (Ch 04); rack/scale-up framing in `agentic-ecosystem`.
 - **Kernels and backend coverage:** `hwaccel`; hardware instruction requirements in `aihw`.
 - **ISA and formal correctness:** `tensorverify`; ISA deep-dive, master component table, and
   cheat sheets in `isagent`; hardware/programming-model mapping in `aihw`.
