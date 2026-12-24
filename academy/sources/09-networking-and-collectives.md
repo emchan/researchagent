@@ -1,4 +1,4 @@
-# 8. Networking and collectives: how many GPUs act like one
+# 9. Networking and collectives: how many GPUs act like one
 
 ## The one-sentence idea
 
@@ -124,6 +124,10 @@ and [§2 training map (ZeRO/FSDP rows)](../hwaccel/docs/collectives.html#2-where
 A single training run usually combines several of these at once ("3D/4D parallelism").
 
 ## Tensor parallel, in one picture
+
+> **Simple animation:** [Tensor parallelism — a simple animation](tensor-parallel-animation.html) —
+> a step-through of the column-parallel → row-parallel → all-reduce pattern below, with a GPU-count
+> selector and a parallelism ledger.
 
 Tensor parallel splits a single layer's math across GPUs so they compute parts of the same
 operation at once. For a transformer MLP, one common pattern is: split the first linear by
@@ -252,7 +256,7 @@ everything in this chapter — bandwidth/latency, topology, and messaging-vs-mem
 ## Where to go next
 
 - **Deeper mechanics:** the [Kernel Academy collectives section](#22-collectives-all-reduce--all-gather)
-  (Ch. 9 track) covers [NCCL](../hwaccel/docs/collectives.html#5-who-provides-collectives)/RCCL/HCCL/DeepEP details and per-collective reference code.
+  (Ch. 14 track) covers [NCCL](../hwaccel/docs/collectives.html#5-who-provides-collectives)/RCCL/HCCL/DeepEP details and per-collective reference code.
 - **Project context (production collectives):** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.md) —
   [§1 common collectives + costs](../hwaccel/docs/collectives.html#1-the-common-collectives),
   [§2 training (tensor/expert parallel, ZeRO/FSDP)](../hwaccel/docs/collectives.html#2-where-collectives-appear-in-training),
@@ -263,7 +267,7 @@ everything in this chapter — bandwidth/latency, topology, and messaging-vs-mem
   standard (two-sided vs one-sided); DeepEP (MoE dispatch/combine); vLLM/SGLang and
   DistServe/Splitwise-style papers on prefill/decode disaggregation `[reported]`.
 
-<div class="takeaways"><strong>Takeaways — Ch 8</strong>
+<div class="takeaways"><strong>Takeaways — Ch 9</strong>
 <ul>
 <li>Bandwidth describes how much data a link carries, while latency describes how long the first byte takes to arrive.</li>
 <li>Two-sided messaging coordinates both peers, whereas one-sided RDMA-style memory operations can act without a posted receive.</li>

@@ -1,4 +1,4 @@
-# 17. Does Rust change how agents search for bugs vs C/C++?
+# 19. Does Rust change how agents search for bugs vs C/C++?
 
 ## The one-sentence idea
 
@@ -16,7 +16,7 @@ passing tests*.
   reports >65% (UAF, double-free, heap overflow). Firefox's CSS subsystem rewrite: 73.9% of those
   bugs "would not have been possible" in Rust. So a C/C++ bug hunt is *mostly* a memory-corruption
   hunt, and the compiler catches almost none of it — the agent needs runtime evidence (crashes, core
-  dumps, ASan/UBSan/TSan, Valgrind, fuzzing; see ch16).
+  dumps, ASan/UBSan/TSan, Valgrind, fuzzing; see ch18).
 - **Rust: that class is structurally absent from safe code.** The ownership/borrow checker rejects
   UAF, double-free, dangling pointers, and data races at compile time. The agent no longer hunts
   them; the hunt shifts to the classes Rust does *not* prevent: logic bugs, error-handling choices
@@ -104,10 +104,10 @@ violation."
 - Treat `unsafe`, `unwrap`, clone-in-loop, and lock-across-await as **first-class review targets**
   (rustgrade encodes exactly these); "compiles" is not "correct," and in Rust the two diverge most
   through the escape hatches.
-- The C/C++ hunt is *evidence-hungry* (ch16: crash dumps, record-replay); the Rust hunt is
+- The C/C++ hunt is *evidence-hungry* (ch18: crash dumps, record-replay); the Rust hunt is
   *constraint-driven* — the compiler does most of the finding, and the agent's job is to not mute it.
 
-<div class="takeaways"><strong>Takeaways — Ch 17</strong>
+<div class="takeaways"><strong>Takeaways — Ch 19</strong>
 <ul>
 <li>Yes: Rust eliminates the dominant bug class (memory unsafety, ~65–70% of C/C++ serious bugs) from safe code, so the agent's hunt shifts to logic, panics, deadlocks, unsafe, and deps.</li>
 <li>The borrow checker is not the bottleneck for agents — it is 1.7% of Copilot-runtime diagnostics; 682/736 sessions had zero ownership errors. The compiler's energy goes to mechanical mistakes.</li>
@@ -127,5 +127,5 @@ violation."
   (Qwen3-Coder 34/42); Rudra (PLDI 2021, 264 bugs/51.6% RustSec); CULPA (USENIX Sec 2026, 55
   zero-days); Miri (POPL 2026, 70% of 100k libs); "Against the Void" unsafe survey (arXiv
   2404.02230: Miri 61%); Chromium/Alex Gaynor/Microsoft memory-safety percentages; Firefox CSS
-  rewrite (73.9%). Cross-links: academy ch16 (crash dumps/record-replay — the C/C++ evidence hunt),
-  ch13 (agent harnesses), ch15 (compilers), hwaccel hw-dependent-bugs note.
+  rewrite (73.9%). Cross-links: academy ch18 (crash dumps/record-replay — the C/C++ evidence hunt),
+  ch17 (agent harnesses), ch7 (compilers), hwaccel hw-dependent-bugs note.

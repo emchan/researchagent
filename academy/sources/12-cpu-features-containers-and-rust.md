@@ -1,4 +1,4 @@
-# 19. CPU features for better containers, and CPU features for Rust
+# 12. CPU features for better containers, and CPU features for Rust
 
 ## The one-sentence idea
 
@@ -86,7 +86,7 @@ different classes (a distinction the marketing names blur):
   containers it is the *tenant*; for Rust it is *memory safety*. Where the two meet — confidential
   computing running memory-safe code — is the emerging sweet spot.
 
-<div class="takeaways"><strong>Takeaways — Ch 19</strong>
+<div class="takeaways"><strong>Takeaways — Ch 12</strong>
 <ul>
 <li>Containers want tenant-boundary hardware: RDT (CAT/MBA) for cache+bandwidth QoS, VT-x/EPT+NPT for sandboxed containers, IOMMU/VT-d for device passthrough, and memory encryption (SME/SEV, TME/TDX, ARM CCA/RME) for confidential containers.</li>
 <li>Rust wants memory-safety-boundary hardware, in two classes: CFI (Intel CET shadow stack+IBT, Arm PAC/BTI) makes corruption unexploitable but does not stop it; memory tagging/capability (Arm MTE, CHERI) catches the invalid access itself.</li>
@@ -102,7 +102,7 @@ different classes (a distinction the marketing names blur):
   safety test suite (TDSC 2025: CET-SHSTK vs Arm PAC, CHERI spatial safety); "ARM MTE Performance in
   Practice" (USENIX Security 2026: MTE overhead, MTE-isolated shadow stack); SuM shadow stack on
   Cortex-M (MPU+FaultMask, ~2.7%); Intel RDT (CAT/MBA/CMT/MBM); AMD SEV-SNP / Intel TDX / Arm CCA-RME
-  (confidential computing); Arm LSE atomics (ARMv8.1+). Cross-links: academy ch17 (Rust vs C/C++ bug
-  finding), ch18 (roles of the CPU), ch12 (gVisor vs UML); hwaccel docs container-agent-path,
+  (confidential computing); Arm LSE atomics (ARMv8.1+). Cross-links: academy ch19 (Rust vs C/C++ bug
+  finding), ch13 (roles of the CPU), ch11 (gVisor vs UML); hwaccel docs container-agent-path,
   containerization-open-problems, dpu-ipu-nic-containers; disruptive source 19 (trusted foundry /
   packaging as the trust boundary).

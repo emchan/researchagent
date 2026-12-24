@@ -281,7 +281,7 @@ FOUNDATION_ROWS = [
     ("aihw", "Ch. 1 CPUs · Ch. 2 GPUs · Ch. 3 Numbers · Ch. 6 Systems"),
     ("tensorverify", "Ch. 3 Numbers · Ch. 6 Kernels (what the proofs are about)"),
     ("llm", "Ch. 4 AI/ML · Ch. 5 LLMs (read before architectures and trends)"),
-    ("applications", "Ch. 4 AI/ML · Ch. 5 LLMs · Ch. 7 Quantum (for quantum claims)"),
+    ("applications", "Ch. 4 AI/ML · Ch. 5 LLMs · Ch. 16 Quantum (for quantum claims)"),
     ("agentic-ecosystem", "Ch. 5 LLMs · Ch. 6 Systems (agents and serving follow)"),
     ("disruptive", "Ch. 4–7 skim (the basics behind every horizon claim)"),
 ]

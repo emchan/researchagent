@@ -1,4 +1,4 @@
-# 13. Agent harnesses, subagents, and swarms
+# 17. Agent harnesses, subagents, and swarms
 
 ## The one-sentence idea
 
@@ -18,7 +18,7 @@ real. It owns five things the model does not:
 | Loop control | perceive → plan → act → verify → repeat; stop conditions, retries, budgets | runaway loops, no termination |
 | Tool schemas + dispatch | what tools exist, argument validation, routing tool calls | hallucinated tools, unvalidated calls |
 | Context management | system prompt assembly, compaction/eviction, what enters the window | context pollution, truncation of the plan |
-| Permissions + sandbox | least privilege, allowlists, isolation (container/VM/userspace kernel) | destructive actions, escape (see Ch 12) |
+| Permissions + sandbox | least privilege, allowlists, isolation (container/VM/userspace kernel) | destructive actions, escape (see Ch 11) |
 | Persistence | session threads, memory files, checkpoints, resumability | lost state across context truncation |
 
 Worked example: this very repo is produced by a harness — `researchagent-podman.sh` runs
@@ -111,7 +111,7 @@ system, in one chapter. The context window is the cache, the subagent is the pro
 address space, the swarm is the IPC topology — and every level's failure mode (eviction thrash,
 fork bomb, broadcast storm) has a systems predecessor with the same name.
 
-<div class="takeaways"><strong>Takeaways — Ch 13</strong>
+<div class="takeaways"><strong>Takeaways — Ch 17</strong>
 <ul>
 <li>The harness owns loop control, tool schemas, context management, permissions/sandbox, and persistence — five responsibilities the model does not have.</li>
 <li>A subagent is a fork with an address space: clean context window, bounded task, distilled return (~1–2k tokens from tens of thousands explored).</li>
@@ -134,6 +134,6 @@ fork bomb, broadcast storm) has a systems predecessor with the same name.
   (collaboration model selection); pattern-comparison tables (Airbyte 2026-08, Vercel,
   chmltech 2026-11, DataAspirant 2026-09: 1.6×/3.9×/15× cost tiers); OpenAI Agents SDK
   handoffs; MetaGPT/ChatDev (hierarchical role teams); Du et al. (peer debate). Cross-links:
-  Ch 00 (anatomy, context as memory), Ch 05 (LLMs, KV cache), Ch 12 (sandbox substrates),
+  Ch 00 (anatomy, context as memory), Ch 05 (LLMs, KV cache), Ch 11 (sandbox substrates),
   agentic-ecosystem Ch 19/20 (harness comparison, container lifecycle), applications bug-lifecycle
   (verification funnels).

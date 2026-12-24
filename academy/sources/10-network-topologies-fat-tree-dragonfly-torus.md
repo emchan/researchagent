@@ -1,4 +1,4 @@
-# 14. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE
+# 10. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE
 
 ## The one-sentence idea
 
@@ -136,18 +136,18 @@ sensitive to topology:
   Reconfigurability (OCS, photonic, folded tori) is the common thread: the topology stops being
   fixed infrastructure and becomes a per-job resource.
 - **Disaggregated serving / KV transfer**: P2P-heavy patterns (prefill→decode) favor low-diameter
-  neighbor or rail-aligned paths; the collective taxonomy of Ch 08 (two-sided vs one-sided) applies
+  neighbor or rail-aligned paths; the collective taxonomy of Ch 9 (two-sided vs one-sided) applies
   unchanged — topology decides the constant, the pattern decides the scaling.
 
 **Cross-layer insight:** topology → collective → parallelism is the same optimization as the
-memory hierarchy (Ch 01/02) and the harness memory model (Ch 13): put the frequently-coherent
+memory hierarchy (Ch 01/02) and the harness memory model (Ch 17): put the frequently-coherent
 things close (rails/dimensions/NVLink domains), pay for distance only when the pattern demands it,
 and make the distance reconfigurable per job when the workload is heterogeneous. The fat tree, the
 torus, and the dragonfly are three answers to "what is the cost model of distance?" — and the
 hybrids (OCS-torus, rail-aligned Clos, photonic server fabric) are the admission that no single
 answer fits every workload.
 
-<div class="takeaways"><strong>Takeaways — Ch 14</strong>
+<div class="takeaways"><strong>Takeaways — Ch 10</strong>
 <ul>
 <li>Topology is a budget: fat trees bet on switched paths + rail alignment, dragonflies on adaptive routing through groups, tori on dimension-ordered neighbor links; each makes one collective class cheap and another expensive.</li>
 <li>Rail alignment is the dominant training trick: NIC *i* of every server on rail *i*'s leaf makes the inter-server all-reduce step a one-switch affair (measured: zero variance, 1.03× floor vs 10.42× worst-case on a plain fat tree).</li>
@@ -179,6 +179,6 @@ answer fits every workload.
   SuperPOD reference architectures (H100/GB200/Rubin: rail-aligned SUs, 8 rails, PXN, planes);
   DeepEP, UCCL-EP, UBEP (SIGCOMM'26), INC-MoE, NCCL EP, SwiftEP (NSDI'26), MoE-decode interconnect
   survey (arXiv 2612.24012), dispatch-overhead observatory (arXiv 2605.20982), topology×parallelism
-  simulation (arXiv 2609.37828). Cross-links: Ch 08 (networking and collectives), Ch 13 (swarm
-  topologies as IPC), Ch 11 (enqueue/doorbell), hwaccel collectives doc, Ch 01/02 (memory hierarchy
+  simulation (arXiv 2609.37828). Cross-links: Ch 9 (networking and collectives), Ch 17 (swarm
+  topologies as IPC), Ch 8 (enqueue/doorbell), hwaccel collectives doc, Ch 01/02 (memory hierarchy
   analogy).
