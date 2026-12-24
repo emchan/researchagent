@@ -488,6 +488,12 @@ def controls_css(family):
         # squeeze label columns to slivers (tall multi-line wraps) in wide
         # matrices; wrappers stay horizontally scrollable (checker policy).
         "td,th{min-width:7em}"
+        # 2026-12-24: moderate widening for scroll-wrapped tables (user directive
+        # "moderate widening, keep scroll"): tables already inside a .tablewrap
+        # scroll horizontally, so a larger column floor here reduces cell wrapping
+        # without risking page overflow. Non-wrapped tables keep the 7em floor so a
+        # narrow table cannot push a 375px viewport into horizontal overflow.
+        ".tablewrap td,.tablewrap th{min-width:12em}"
         ".ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;"
         "font-size:.78rem;margin:8px 0}"
         ".ra-controls .ra-group{display:inline-flex;border:1px solid "

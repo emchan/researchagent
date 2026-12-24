@@ -1133,9 +1133,120 @@ h = h[:_ref] + venue_html + topic_html + _dd_intro_html + "".join(_dd_sections) 
 h, n_sized2 = re.subn(r'<div class="tablewrap">(<table class="sortable"[^>]*>)(.*?)(</table>\s*</div>)',
                       _size_table, h, flags=re.S)
 
+# ---------------------------------------------------------------- top-of-report summary infographic
+# (host directive: an interactive infographic at the very top summarizing the top
+#  disruptive trends). Ranked top-N findings by (impact, disruption), server-rendered
+#  as clickable bars; timeframe chips filter; a bar opens the shared #ig-detail-bar.
+TOP_N = 10
+
+def _score_i(s):
+    mm = re.match(r'\s*(\d+)', s or '')
+    return int(mm.group(1)) if mm else 0
+
+_rank = sorted(F.items(), key=lambda kv: (-_score_i(kv[1]['impact']),
+                                          -_score_i(kv[1]['disruption']), kv[0]))
+_top = _rank[:TOP_N]
+_tt_rows = []
+for _i, (_fid, _f) in enumerate(_top, 1):
+    _tt_rows.append(dict(id=_fid,
+                         title=_f['finding'].split('—')[0].strip(),
+                         tf=_f['timeframe'],
+                         impact=_score_i(_f['impact']),
+                         disruption=_score_i(_f['disruption']),
+                         conf=_f['confidence']))
+top_json = json.dumps(_tt_rows, separators=(',', ':'))
+tt_pay_json = json.dumps({r['id']: PAYLOADS[str(int(r['id'][1:]))]
+                          for r in _tt_rows}, separators=(',', ':'))
+
+_tf_present = [t for t in TF_ORDER if any(r['tf'] == t for r in _tt_rows)]
+_tt_chips = '<span>Timeframe:</span>' + ''.join(
+    f'<button type="button" class="tt-chip" data-tf="{esc(t)}">{esc(t)}</button>'
+    for t in _tf_present)
+
+_tt_bar_rows = []
+for _r in _tt_rows:
+    _tt_bar_rows.append(
+        f'<button type="button" class="tt-row" data-tf="{esc(_r["tf"])}" data-id="{esc(_r["id"])}">'
+        f'<span class="tt-rank">{esc(_r["id"])}</span>'
+        f'<span class="tt-title">{esc(_r["title"])}</span>'
+        f'<span class="tt-tf">{esc(_r["tf"])}</span>'
+        f'<span class="tt-bar"><span class="tt-imp" style="width:{_r["impact"] * 20}%"></span></span>'
+        f'<span class="tt-score">I{_r["impact"]} &middot; D{_r["disruption"]}</span>'
+        f'<span class="tt-conf">{esc(_r["conf"])}</span>'
+        f'</button>')
+
+top_trends_section = (
+    '<section id="top-trends">\n<h2>Top disruptive trends</h2>\n'
+    '<p>Ranked summary of the highest-impact findings in this horizon scan (top '
+    f'{len(_tt_rows)} of {len(F)} by likely impact, then industry disruption). Click a '
+    'trend for the shared detail bar; filter by timeframe. Scores are the findings-table '
+    'scores (impact 1&ndash;5, disruption 1&ndash;5), not new judgements.</p>\n'
+    f'<div class="ig-filters" role="group" aria-label="Timeframe filter" id="tt-chips">{_tt_chips}</div>\n'
+    '<div id="tt-list">' + ''.join(_tt_bar_rows) + '</div>\n'
+    '<p id="tt-count" class="ig-count" aria-live="polite"></p>\n'
+    '</section>\n')
+
+_es = h.index('<section id="executive-summary">')
+h = h[:_es] + top_trends_section + h[_es:]
+
+TOP_CSS = r'''<style id="top-trends-css">
+#top-trends .tt-row{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;width:100%;text-align:left;
+  border:1px solid var(--line,#d0d7de);background:var(--panel,#fff);border-radius:8px;
+  padding:.4rem .6rem;margin:.3rem 0;cursor:pointer;font:inherit;color:var(--ink,#1f2328)}
+#top-trends .tt-row:hover,#top-trends .tt-row.hl{border-color:var(--accent,#2563eb)}
+#top-trends .tt-rank{font-weight:700;min-width:2.2em;color:var(--muted,#57606a);font-size:.8rem}
+#top-trends .tt-title{flex:1 1 200px;min-width:0;font-weight:600;font-size:.92rem}
+#top-trends .tt-tf{font-size:.74rem;color:var(--muted,#57606a);white-space:nowrap}
+#top-trends .tt-bar{flex:0 0 110px;height:8px;background:var(--line,#d0d7de);border-radius:999px;overflow:hidden}
+#top-trends .tt-imp{display:block;height:100%;background:var(--accent,#2563eb);border-radius:999px}
+#top-trends .tt-score{font-size:.78rem;font-weight:700;white-space:nowrap}
+#top-trends .tt-conf{font-size:.72rem;color:var(--muted,#57606a);white-space:nowrap}
+@media(max-width:640px){#top-trends .tt-bar{flex-basis:56px}#top-trends .tt-conf{display:none}}
+</style>'''
+
+TOP_JS = r'''<script id="top-trends-js">
+(function(){
+  var TT = __TT_JSON__;
+  var PAY = __TTPAY_JSON__;
+  var bar = document.getElementById('ig-detail-bar');
+  function show(id){
+    var p = PAY[id]; if(!p || !bar) return;
+    var t = document.getElementById('ig-detail-bar-title');
+    var b = document.getElementById('ig-detail-bar-body');
+    if(t) t.textContent = p.id + ' — ' + p.finding;
+    if(b) b.innerHTML = '<p><strong>Timeframe:</strong> ' + (p.tf||'') +
+      ' &middot; <strong>Impact:</strong> ' + (p.impact||'') +
+      ' &middot; <strong>Disruption:</strong> ' + (p.disruption||'') +
+      ' &middot; <strong>Confidence:</strong> ' + (p.confidence||'') + '</p>' +
+      (p.desc ? '<p>' + p.desc + '</p>' : '');
+    bar.hidden = false;
+  }
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#top-trends .tt-row'));
+  rows.forEach(function(row){
+    row.addEventListener('click', function(){ show(row.getAttribute('data-id')); });
+  });
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#tt-chips .tt-chip'));
+  function applyFilter(){
+    var active = {};
+    chips.forEach(function(c){ if(!c.classList.contains('off')) active[c.getAttribute('data-tf')] = true; });
+    var shown = 0;
+    rows.forEach(function(r){
+      var ok = active[r.getAttribute('data-tf')] === true;
+      r.style.display = ok ? '' : 'none'; if(ok) shown++;
+    });
+    var cnt = document.getElementById('tt-count');
+    if(cnt) cnt.textContent = shown + ' of ' + TT.length + ' top trends shown.';
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ c.classList.toggle('off'); applyFilter(); }); });
+  applyFilter();
+})();
+</script>'''
+
+TOP_JS = TOP_JS.replace('__TT_JSON__', top_json).replace('__TTPAY_JSON__', tt_pay_json)
+
 # 7. CSS + detail bar + runtime before </body>
-h = h.replace('</head>', EXTRA_CSS + '</head>', 1)
-h = h.replace('</body>', DETAIL_BAR + runtime + '</body>', 1)
+h = h.replace('</head>', EXTRA_CSS + TOP_CSS + '</head>', 1)
+h = h.replace('</body>', DETAIL_BAR + runtime + TOP_JS + '</body>', 1)
 
 # main page back-link to the repository root index (visible, depth-correct from disruptive/)
 h = h.replace('<header class="book">', '<header class="book"><p class="backlink" style="margin-top:24px"><a href="../index.html">← Repository index</a></p>', 1)
