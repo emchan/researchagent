@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Animated figure of a weight-stationary systolic array: a 2D PE grid holding stationary weights while an activation pulse rakes through diagonally, each PE doing a multiply-accumulate — the dataflow behind TPU MXU, NVIDIA tensor cores, AMX and SME.">
+<title>Systolic array — an animated figure · AIHW</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header.book{padding:18px 22px 14px}
+header.book h1{margin:0 0 4px;font-size:1.5rem}
+header.book .subtitle{font-weight:400;color:var(--muted);font-size:1.05rem}
+header.book .meta{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+header.book .meta a{color:var(--accent)}
+main{max-width:1080px;margin:0 auto;padding:18px 22px 60px}
+.lede{color:var(--muted);max-width:80ch}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+.ctrl button,.ctrl select{font:inherit;font-size:.88rem;border:1px solid var(--line);
+background:var(--panel);color:var(--ink);border-radius:8px;padding:.4em .9em;cursor:pointer}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--accent)}
+.ctrl button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}
+.ctrl label{font-size:.85rem;color:var(--muted)}
+.caption{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;
+background:var(--panel);padding:12px 16px;margin:10px 0 18px;min-height:3.4em}
+.caption .ct{font-weight:700}
+.caption .cc{color:var(--muted);font-size:.92rem}
+/* the PE grid: left input rail + N columns + bottom output rail */
+.arraywrap{overflow-x:auto;margin:8px 0}
+.grid{display:grid;gap:4px;width:max-content;margin:0 auto}
+.pe{border:1px solid var(--line);background:var(--panel);border-radius:6px;
+  padding:4px 6px;text-align:center;font-size:.72rem;transition:background .18s,outline-color .18s;
+  outline:2px solid transparent;min-width:52px}
+.pe .w{font-weight:700;color:var(--muted)}
+.pe .p{color:var(--accent);font-weight:600}
+.pe.pulse{background:var(--accent);outline-color:var(--accent)}
+.pe.pulse .w,.pe.pulse .p{color:var(--bg)}
+.rail{display:flex;flex-direction:column;gap:4px}
+.rail .tok{border:1px dashed var(--line);border-radius:6px;background:var(--panel2);
+  font-size:.7rem;padding:3px 6px;text-align:center;min-width:40px;transition:background .18s}
+.rail .tok.lit{background:var(--accent2);border-color:var(--accent2);color:var(--bg);font-weight:700}
+.arrayrow{display:flex;gap:6px;align-items:stretch;justify-content:center}
+.arrayrow .colhead{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.68rem;color:var(--muted);text-align:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px}
+.ai-notice{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;font-size:.8rem;color:var(--muted);margin-top:18px}
+footer{max-width:1080px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:.8rem}
+footer a{color:var(--accent)}
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.tablewrap td,.tablewrap th{min-width:12em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--fg:#17203a;--ink:#17203a;--panel:#ffffff;--panel2:#eef3f8;--line:#d6deef;--line2:#e0e0e0;--line3:#ddd;--muted:#666;--accent:#0b63d6;--sideink:#334155;--slate:#2c3e50;--hoverrow:#f5f5f5;--prebg:#2c3e50;--preink:#ecf0f1;--infobg:#fafafa;--thead:#0b63d6;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--line2:#2a3550;--line3:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sideink:#9fb0cc;--slate:#b6c2d9;--hoverrow:#1e2740;--prebg:#0b1020;--preink:#e6e6e6;--infobg:#131a2b;--thead:#26314e;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--fg:#e8ecf5;--ink:#e8ecf5;--panel:#171e2e;--panel2:#1e2740;--line:#2a3550;--line2:#2a3550;--line3:#2a3550;--muted:#9fb0cc;--accent:#5aa9ff;--sideink:#9fb0cc;--slate:#b6c2d9;--hoverrow:#1e2740;--prebg:#0b1020;--preink:#e6e6e6;--infobg:#131a2b;--thead:#26314e;color-scheme:dark;}}</style></head>
+<body>
+<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<h1>Systolic array <span class="subtitle">— an animated figure</span></h1>
+<p class="meta">Companion to the AIHW <a href="index.html#systolic-arrays">Systolic Arrays &amp; Matrix Engines</a>
+section. A weight-stationary 2D PE grid: weights sit still, an activation pulse rakes through
+diagonally (the systolic wavefront), and every PE does one multiply-accumulate as the pulse passes.
+Press Play, or step cycle-by-cycle; change the array size or the speed.</p>
+</header>
+<main>
+<p class="lede">A systolic array achieves high throughput by <b>data reuse</b>: a value loaded once is
+used by many PEs as it rakes through the grid. Weights are <b>stationary</b> here (weight-stationary
+dataflow, as in a TPU MXU); activations enter at the left, pulse one column per cycle along the
+anti-diagonal wavefront, and each PE accumulates <b>p &larr; p + w&middot;a</b> and forwards the activation
+to its neighbour. The rhythmic diagonal beat is the &ldquo;systolic&rdquo; (cardiac) part — it is what keeps
+every PE busy and the memory traffic low.</p>
+<div class="ctrl">
+<button type="button" id="play" aria-pressed="false">&#9654; Play</button>
+<button type="button" id="step">Step &#9654;</button>
+<button type="button" id="reset">Reset</button>
+<label for="nsel">Array:
+<select id="nsel"><option value="2">2&times;2</option><option value="4" selected>4&times;4</option>
+<option value="6">6&times;6</option><option value="8">8&times;8</option></select></label>
+<label for="ssel">Speed:
+<select id="ssel"><option value="900">Slow</option><option value="600" selected>Normal</option>
+<option value="250">Fast</option></select></label>
+</div>
+<div class="caption" aria-live="polite"><div class="ct" id="ct"></div><div class="cc" id="cc"></div></div>
+<div class="arraywrap"><div class="grid" id="grid" aria-label="Systolic array PE grid"></div></div>
+<div class="legend">
+<span><span class="sw" style="background:var(--accent)"></span>lit PE = the activation pulse is doing a MAC here this cycle</span>
+<span><span class="sw" style="background:var(--panel)"></span>idle PE (weight stationary, waiting for the wavefront)</span>
+</div>
+<div class="ai-notice"><b>&#9888; AI-generated — may have errors.</b> Verify important claims against
+the primary sources. Part of the <a href="index.html">AIHW</a> atlas; see
+<a href="../index.html">researchagent root</a>.</div>
+</main>
+<footer>
+<p>Generated by <code>aihw/helpers/make_systolic_array_anim.py</code>.
+Theme + layout follow the shared reader controls (<code>ra-theme</code>/<code>ra-layout</code>).</p>
+</footer>
+<script>
+(function(){
+  var N = 4, t = 0, timer = null, speed = 600, W = [], P = [], A = [];
+  function seedWeights(){
+    W = []; P = [];
+    for (var i=0;i<N;i++){ W.push([]); P.push([]);
+      for (var j=0;j<N;j++){
+        // deterministic stationary weights in {-2..2}, never all-zero rows
+        W[i].push(((i*3 + j*5 + i*j) % 5) - 2);
+        P[i].push(0);
+      } }
+  }
+  function act(t){ return ((t*7) % 4) - 1; }   // activation train in {-1..2}
+  function build(){
+    seedWeights();
+    var host = document.getElementById("grid");
+    host.innerHTML = "";
+    host.style.gridTemplateColumns = "auto repeat(" + N + ",auto)";
+    // corner + column headers
+    var corner = document.createElement("div"); corner.className="pe"; corner.style.border="none";
+    corner.style.background="transparent"; host.appendChild(corner);
+    for (var j=0;j<N;j++){ var ch=document.createElement("div"); ch.className="pe";
+      ch.style.border="none"; ch.style.background="transparent"; ch.textContent="col "+j; host.appendChild(ch); }
+    for (var i=0;i<N;i++){
+      var rowlab=document.createElement("div"); rowlab.className="pe"; rowlab.style.border="none";
+      rowlab.style.background="transparent"; rowlab.textContent="row "+i; host.appendChild(rowlab);
+      for (var j=0;j<N;j++){
+        var pe=document.createElement("div"); pe.className="pe"; pe.id="pe-"+i+"-"+j;
+        pe.innerHTML='<div class="w">w='+W[i][j]+'</div><div class="p">p='+P[i][j]+'</div>';
+        host.appendChild(pe);
+      }
+    }
+    // bottom output rail
+    var outlab=document.createElement("div"); outlab.className="pe"; outlab.style.border="none";
+    outlab.style.background="transparent"; outlab.textContent="out &darr;"; host.appendChild(outlab);
+    for (var j=0;j<N;j++){ var o=document.createElement("div"); o.className="tok"; o.id="out-"+j;
+      o.textContent="0"; host.appendChild(o); }
+    apply(0);
+  }
+  function apply(k){
+    t = k;
+    var d = t % (2*N-1);                       // anti-diagonal wavefront i+j==d
+    var a = act(t);
+    document.getElementById("ct").textContent = "cycle " + t + " — wavefront on anti-diagonal i+j=" + d;
+    document.getElementById("cc").innerHTML =
+      "Weight-stationary dataflow: weights sit still in the PE grid while the activation pulse " +
+      "(a=" + a + ") rakes through diagonally, one column per cycle. Every lit PE does one " +
+      "multiply-accumulate (p &larr; p + w&middot;a) and hands the activation to its right neighbour — " +
+      "that rhythmic pulse is the &ldquo;systolic&rdquo; beat, and it is what buys the data reuse.";
+    for (var i=0;i<N;i++) for (var j=0;j<N;j++){
+      var pe=document.getElementById("pe-"+i+"-"+j);
+      var on = (i+j)===d;
+      pe.classList.toggle("pulse", on);
+      if (on){ P[i][j] += W[i][j]*a;
+        pe.querySelector(".p").textContent = "p=" + P[i][j]; }
+    }
+    // output rail: column j accumulates its row partial sums as the wavefront leaves the grid
+    var out=document.getElementById("out-"+ (d % N));
+    if (out){ var v=parseInt(out.textContent,10)||0; out.textContent=String(v + (W[d % N][ (d) % N ]*a)); }
+    document.getElementById("play").setAttribute("aria-pressed", timer ? "true":"false");
+    document.getElementById("play").textContent = timer ? "⏸ Pause" : "▶ Play";
+  }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} apply(t); }
+  function play(){ if(timer) return; timer=setInterval(function(){ apply(t+1); }, speed); apply(t); }
+  document.getElementById("play").addEventListener("click", function(){ timer?stop():play(); });
+  document.getElementById("step").addEventListener("click", function(){ stop(); apply(t+1); });
+  document.getElementById("reset").addEventListener("click", function(){ stop(); build(); t=0; apply(0); });
+  document.getElementById("nsel").addEventListener("change", function(e){ stop(); N=parseInt(e.target.value,10); build(); });
+  document.getElementById("ssel").addEventListener("change", function(e){ speed=parseInt(e.target.value,10); if(timer){stop();play();} });
+  build();
+})();
+</script>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>

@@ -341,6 +341,16 @@ if __name__ == "__main__":
 <h3>Parameter Count Growth Over Time</h3>
 
 <div class="chart-area"><canvas id="param-growth-chart" role="img" aria-label="Bar chart of LLM parameter counts, 2017–2026"></canvas></div>
+<h3>Parameter growth detail (publicly reported figures)</h3>
+<div class="tablewrap"><table>
+<tr><th>Year</th><th>Model / family</th><th>Total params</th><th>Active params (MoE)</th><th>Context</th><th>Source / note</th></tr>
+<tr><td>2023</td><td>LLaMA 2 / Mistral-7B</td><td>7&ndash;70B</td><td>&mdash;</td><td>4K</td><td>technical reports</td></tr>
+<tr><td>2024</td><td>LLaMA 3.1</td><td>8 / 70 / 405B</td><td>&mdash;</td><td>128K</td><td>Meta report</td></tr>
+<tr><td>2024</td><td>DeepSeek V2 / Qwen2.5</td><td>70&ndash;236B</td><td>21B (V2)</td><td>~</td><td>vendor reports</td></tr>
+<tr><td>2025</td><td>DeepSeek V3 / R1</td><td>671B</td><td>37B</td><td>128K</td><td>open weights / tech report</td></tr>
+<tr><td>2025</td><td>Qwen3-235B-A22B / Mixtral-8x22B</td><td>~176&ndash;235B</td><td>22B / ~7B</td><td>~</td><td>vendor reports</td></tr>
+<tr><td>2026</td><td>Frontier proprietary</td><td>~ undisclosed</td><td>~</td><td>~</td><td>counts no longer published</td></tr>
+</table></div>
 
 <p><strong>Key observations:</strong></p>
 <ul>
@@ -349,14 +359,28 @@ if __name__ == "__main__":
   <li><strong>Mistral</strong>: 7B (2023) → 7B+ (Mistral Large, 2024) → MoE variants — demonstrates that smaller base models can be competitive via efficient attention patterns.</li>
   <li><strong>DeepSeek / Qwen</strong>: Entered the top tier in 2023–2024 with highly optimized training data curation and mix-of-Experts architectures.</li>
   <li><strong>Mixtral-8x7B → Mixtral-8x22B (2025)</strong>: MoE scaling showed that total parameters can increase while keeping per-expert sizes constant, improving compute efficiency.</li>
+<li><strong>2025&ndash;2026 MoE tiering</strong>: total parameters keep climbing (DeepSeek V3 671B, Qwen3-235B) while <em>activated</em> parameters stay modest (37B / 22B) &mdash; growth now lives in routing, not dense width.</li>
+<li><strong>2026 frontier</strong>: flagship proprietary models no longer disclose parameter counts; the public record shows &ldquo;~&rdquo; and growth shifts to context and inference-time compute.</li>
 </ul>
 
 <!-- Performance Benchmark Infographic -->
 <h3>Benchmark Performance Over Time</h3>
 
 <div class="chart-area"><canvas id="benchmark-performance-chart" role="img" aria-label="Line chart of benchmark scores over time"></canvas></div>
+<h3>Benchmark trajectory detail (approximate, as reported)</h3>
+<div class="tablewrap"><table>
+<tr><th>Year</th><th>MMLU</th><th>MATH</th><th>HumanEval</th><th>Representative milestone</th><th>Note</th></tr>
+<tr><td>2019</td><td>~68</td><td>~45</td><td>~28</td><td>BERT / GPT-2</td><td>pre-scale era</td></tr>
+<tr><td>2020</td><td>~71</td><td>~48</td><td>~31</td><td>GPT-3 (175B)</td><td>few-shot emergence</td></tr>
+<tr><td>2021</td><td>~75</td><td>~52</td><td>~35</td><td>GPT-3.5 / LLaMA-1</td><td>instruction tuning begins</td></tr>
+<tr><td>2022</td><td>~80</td><td>~56</td><td>~40</td><td>ChatGPT / InstructGPT</td><td>RLHF alignment</td></tr>
+<tr><td>2023</td><td>~84</td><td>~62</td><td>~45</td><td>GPT-4 / Claude 3 / LLaMA 2</td><td>frontier closed+open</td></tr>
+<tr><td>2024</td><td>~89</td><td>~68</td><td>~52</td><td>GPT-4o / Claude 3.5 / LLaMA 3.1</td><td>multimodal + long context</td></tr>
+<tr><td>2025</td><td>~93</td><td>~74</td><td>~58</td><td>DeepSeek V3 / Qwen3 / Claude 4</td><td>MoE tiering</td></tr>
+<tr><td>2026</td><td>~95</td><td>~80</td><td>~65</td><td>frontier (parameters undisclosed)</td><td>estimate; growth shifts to reasoning/inference-time compute</td></tr>
+</table></div>
 
-<p><strong>Notes on benchmark scores:</strong> Scores are approximate and sourced from published technical reports. Many top models (GPT-4, Claude 3 Opus) have undisclosed performance data; values shown are estimates based on third-party evaluations.</p>
+<p><strong>Notes on benchmark scores:</strong> Scores are approximate and sourced from published technical reports; the 2026 column is an extrapolation, not a reported figure. Many top models (GPT-4, Claude 3 Opus) have undisclosed performance data; values shown are estimates based on third-party evaluations.</p>
 
 <div class="info-bar alert-approximate">~ Benchmark scores are approximate or estimated. GPT-4o's exact score is undisclosed by OpenAI.</div>
 
@@ -364,6 +388,41 @@ if __name__ == "__main__":
 </section>
 
 <!-- ===== CHAPTER 3: WHERE LLMs ARE HEADED ===== -->
+
+<h3 id="hardware-coevolution">How LLM evolution evolves hardware</h3>
+<p>Model evolution is not just an algorithmic story &mdash; every shift in how LLMs are trained and
+served pulls a corresponding change in the hardware beneath them. <b>Dense parameter scaling</b>
+(GPT-3 175B &rarr; LLaMA 3.1 405B) set the first pull: more matrix-engine FLOPS per dollar, and a
+steady slide down the precision ladder (FP32 &rarr; BF16 &rarr; FP8 &rarr; FP4) as tensor cores /
+TPU MXU / AMX / SME gained low-precision paths. Each precision step buys throughput but moves the
+bottleneck from raw FLOPS to <b>memory movement</b>, which is why accelerator roadmaps now chase
+bandwidth and interconnect as much as peak compute.</p>
+<p><b>Mixture-of-Experts</b> turned a compute problem into a memory-and-interconnect problem. Routing
+across experts makes <b>expert residency</b> a HBM-capacity question and <b>expert dispatch</b> an
+all-to-all fabric question; open-weight MoE tiers (DeepSeek V3 671B/37B-active, Qwen3-235B-A22B)
+are only viable because scale-up interconnect got cheap enough to move activations between experts
+and devices. Sparse routing also reshapes the kernel layer (grouped GEMMs, dispatch kernels), which
+is where portable kernel generation lands.</p>
+<p><b>Long context</b> made the KV cache a first-class hardware object: context growth is a memory
+<b>bandwidth and capacity</b> problem, answered by HBM tiers, pooling/disaggregation, and
+architecture choices that shrink KV per token (grouped-query attention, MLA, and linear/SSM hybrids).
+And <b>inference-time compute / reasoning</b> reshapes serving itself &mdash; long, bursty decode pushes
+disaggregated prefill/decode, KV residency management, and batching across the interconnect.</p>
+<p>The loop is bidirectional: hardware capability then enables the next model shape (sparse MoE and
+long context only became practical on fast fabric + deep memory hierarchies). That co-design matrix &mdash;
+which stack layer must provide what for each model-evolution path &mdash; is catalogued in the
+<a href="../evolution/index.html">Evolution</a> subproject; the hardware inventories live in
+<a href="../hwaccel/index.html">hwaccel</a>, <a href="../aihw/index.html">aihw</a> and
+<a href="../isagent/index.html">isagent</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>LLM-evolution trend</th><th>What it demands of hardware</th><th>Where it is catalogued</th></tr>
+<tr><td>Dense scaling (175B &rarr; 405B+)</td><td>Matrix-engine FLOPS; lower precision (BF16/FP8/FP4); bandwidth, not just FLOPS</td><td><a href="../hwaccel/index.html">hwaccel</a>, <a href="../aihw/index.html">aihw</a></td></tr>
+<tr><td>Mixture-of-Experts routing</td><td>HBM capacity for expert residency; all-to-all / scale-up fabric for dispatch; grouped-GEMM kernels</td><td><a href="../aihw/index.html">aihw</a>, <a href="../evolution/index.html">evolution</a></td></tr>
+<tr><td>Long context / KV cache</td><td>Memory bandwidth + capacity; tiering/pooling; GQA/MLA shrink KV per token</td><td><a href="../aihw/index.html">aihw</a>, <a href="../evolution/index.html">evolution</a></td></tr>
+<tr><td>Quantization / sparsity</td><td>INT8/FP8/FP4 + sparsity in ISA/extensions; portable kernel generation</td><td><a href="../isagent/index.html">isagent</a>, <a href="../tensorverify/index.html">tensorverify</a></td></tr>
+<tr><td>Inference-time compute / reasoning</td><td>Bursty long decode; disaggregated prefill/decode; KV residency; batching over fabric</td><td><a href="../evolution/index.html">evolution</a>, <a href="../disruptive/index.html">disruptive</a></td></tr>
+</table></div>
+
 <section id="ch3">
 <h1><strong>Chapter 3 — Where LLMs Are Headed</strong></h1>
 
@@ -535,6 +594,9 @@ const timelineData = [
   { year: "2024", label: "Hunyuan-Large (52B activated)", desc: "Largest open MoE model from Tencent; 389B total params" },
   { year: "2024–2025", label: "Mamba / RWKV (SSMs)", desc: "State space models offering O(n) sequence scaling" },
   { year: "2024–2025", label: "Speculative Decoding, DPO Alignment", desc: "Inference acceleration and preference optimization techniques" },
+  { year: "2025", label: "DeepSeek V3 / R1 (MoE)", desc: "671B total / 37B activated sparse MoE; a cheap-training recipe made frontier-scale MoE reproducible in open weights." },
+  { year: "2025", label: "Qwen3 / LLaMA 4 (MoE tiers)", desc: "Open-weight MoE tiers (e.g. 235B-A22B) raise total parameters while keeping activated parameters modest." },
+  { year: "2026", label: "Frontier 2026 (parameters undisclosed)", desc: "Flagship proprietary models no longer publish parameter counts; growth shifts to MoE routing, context, and inference-time compute." },
 ];
 
 // ============================================================
@@ -553,11 +615,15 @@ const paramData = [
   { year: 2024, label: "Hunyuan-Large", params: "389B total / 52B active" },
   { year: 2025, label: "Mixtral-8x22B (MoE)", params: "~176B total / ~7B active" },
   { year: 2026, label: "GPT-4o", params: "~Undisclosed" },
+  { year: 2025, label: "DeepSeek V3 / R1 (MoE)", params: "671B total / 37B active" },
+  { year: 2025, label: "Qwen3-235B-A22B (MoE)", params: "235B total / 22B active" },
+  { year: 2026, label: "Frontier 2026 (undisclosed)", params: "~Undisclosed" },
 ];
 
 // Convert to numeric for charting (approximate billions)
 const paramValues = [
-  0.35, 175, 65, 7, 70, 7, 405, 70, 72, 389/6.5, 176/22, '—'
+  0.35, 175, 65, 7, 70, 7, 405, 70, 72, 389/6.5, 176/22, '—',
+  671, 235, '—'
 ];
 
 const chart = new Chart(document.getElementById('param-growth-chart'), {
@@ -567,7 +633,7 @@ const chart = new Chart(document.getElementById('param-growth-chart'), {
     datasets: [{
       label: 'Parameters (Billions)',
       data: paramValues.map(v => (typeof v === 'number' ? v : null)),
-      backgroundColor: ['#6f42c1', '#0d6efd', '#dc3545', '#198754', '#ff6b6b', '#0d6efd', '#dc3545', '#198754', '#6f42c1', '#ff6b6b', '#20c997', '#6c757d'],
+      backgroundColor: ['#6f42c1', '#0d6efd', '#dc3545', '#198754', '#ff6b6b', '#0d6efd', '#dc3545', '#198754', '#6f42c1', '#ff6b6b', '#20c997', '#6c757d', '#0dcaf0', '#fd7e14', '#6f42c1'],
       borderWidth: 8,
     }],
   },
@@ -587,12 +653,12 @@ const chart = new Chart(document.getElementById('param-growth-chart'), {
 // CHART 2: Benchmark Performance Over Time
 // ============================================================
 const benchData = {
-  mmlu: [68, 71, 75, 80, 84, 89, 93],
-  math: [45, 48, 52, 56, 62, 68, 74],
-  humanEval: [28, 31, 35, 40, 45, 52, 58],
+  mmlu: [68, 71, 75, 80, 84, 89, 93, 95],
+  math: [45, 48, 52, 56, 62, 68, 74, 80],
+  humanEval: [28, 31, 35, 40, 45, 52, 58, 65],
 };
 
-const dates = ['2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+const dates = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
 
 const chartBench = new Chart(document.getElementById('benchmark-performance-chart'), {
   type: 'line',

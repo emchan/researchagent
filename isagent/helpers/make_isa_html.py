@@ -58,6 +58,7 @@ SHORT_LABELS = {
     "14": "14 · Cross-links",
     "15": "15 · Cheat-sheet index",
     "16": "16 · Disassembler & encoding sources",
+    "17": "17 · Feature gaps & compiler compensation",
 }
 
 # Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
