@@ -629,10 +629,25 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
       .outline {{ columns: 1; }}
       #ai-notice {{ left: 12px; right: 12px; max-width: none; }}
     }}
+    /* ra-narrow turns <body> into a flex column on narrow screens and pins
+       header to order:1; the un-ordered search-panel would otherwise default to
+       order:0 and jump above the banner. Keep it after the banner (order:2,
+       between header=1 and main=3) to match the desktop DOM order. */
+    @media (max-width: 899px) {{
+      body > section.search-panel {{ order: 2; }}
+    }}
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    {page_heading}
+    <p><strong>researchagent — using agents to research how agents work, from agent to
+       LLM to SW to HW to silicon, and making cross-layer insights along the way.</strong>
+       Shared report scaffolding: {shared_link}. Repository instructions: {readme_link}.</p>
+    <p class="meta"><strong>Model:</strong> {html.escape(model)} ·
+       <strong>Generation date:</strong> {html.escape(generated_date)}</p>
+  </header>
     <section class="search-panel" id="project-search-panel" aria-labelledby="project-search-panel-heading">
       {heading(2, "project-search-panel-heading", "Find a project or outline item")}
       <p class="search-help">Live search filters projects and outline entries. Results link to
@@ -644,14 +659,6 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
       {search_results_heading}
       <ul id="search-results" class="search-results"></ul>
     </section>
-  <header>
-    {page_heading}
-    <p><strong>researchagent — using agents to research how agents work, from agent to
-       LLM to SW to HW to silicon, and making cross-layer insights along the way.</strong>
-       Shared report scaffolding: {shared_link}. Repository instructions: {readme_link}.</p>
-    <p class="meta"><strong>Model:</strong> {html.escape(model)} ·
-       <strong>Generation date:</strong> {html.escape(generated_date)}</p>
-  </header>
 
   <main id="main">
     {map_svg}
