@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head><script id="ra-init">(function(){try{var d=document.documentElement,t=localStorage.getItem('ra-theme'),l=localStorage.getItem('ra-layout');d.setAttribute('data-theme',(t==='light'||t==='dark'||t==='auto')?t:'auto');d.setAttribute('data-layout','sidebar');}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive figure: the difference between a 6T SRAM cell and a 1T1C DRAM cell — transistor-level schematics, storage mechanism, refresh, density, and use.">
+<title>6T SRAM vs 1T1C DRAM — interactive figure · Academy</title>
+<style>
+/* Global border-box reset (as on every other repo page): without it the padded
+   <main> uses content-box sizing and overflows a 375px viewport by its padding. */
+*,*::before,*::after{box-sizing:border-box}
+/* The shared book palette supplies --accent/--muted/--line but not --bad/--accent2/
+   --warn; define them here (light + dark) so rail/WL/PMOS/Q labels render. */
+:root{--bad:#b3261e;--accent2:#0e7a41;--warn:#8a6d00;}
+html[data-theme="dark"]{--bad:#ff7d7d;--accent2:#7ee0a3;--warn:#ffcf6b;}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header.book{padding:18px 22px 14px}
+header.book h1{margin:0 0 4px;font-size:1.5rem}
+header.book .subtitle{font-weight:400;color:var(--muted);font-size:1.05rem}
+header.book .meta{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+header.book .meta a{color:var(--accent)}
+main{max-width:1140px;margin:0 auto;padding:18px 22px 60px}
+.lede{color:var(--muted);max-width:82ch}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:920px){.cells{grid-template-columns:1fr}}
+.cellcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
+.cellcard h2{margin:0 0 2px;font-size:1.14rem}
+.cellcard .csub{color:var(--muted);font-size:.86rem;margin-bottom:8px}
+.cellcard.sram{border-top:4px solid var(--accent)}
+.cellcard.dram{border-top:4px solid var(--warn)}
+.cellcard .count{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--line);
+border-radius:999px;padding:1px 9px;color:var(--muted);margin-left:6px;vertical-align:middle}
+svg{width:100%;height:auto;display:block}
+.wire{stroke:var(--muted);stroke-width:1.7;fill:none}
+.rail{stroke:var(--bad);stroke-width:2.6}
+.gndrail{stroke:var(--muted);stroke-width:2.6}
+.chan{stroke:var(--ink);stroke-width:2.6}
+.gateN{stroke:var(--accent);stroke-width:2.6}
+.gateP{stroke:var(--bad);stroke-width:2.6}
+.lead{stroke:var(--ink);stroke-width:1.7}
+.wlwire{stroke:var(--accent2);stroke-width:3}
+.blwire{stroke:#7a5ea8;stroke-width:3}
+.fbQ{stroke:var(--accent);stroke-width:2.4;fill:none}
+.fbQB{stroke:var(--bad);stroke-width:2.4;fill:none}
+.storagefill{fill:var(--warn)}
+.lbl{fill:var(--muted);font-size:12px;font-weight:600}
+.lblink{fill:var(--ink);font-size:13px;font-weight:700}
+.lblWl{fill:var(--accent2);font-size:13px;font-weight:700}
+.lblBl{fill:#7a5ea8;font-size:13px;font-weight:700}
+.lblQ{fill:var(--warn);font-size:13.5px;font-weight:800}
+.nmostxt{fill:var(--accent);font-size:11px;font-weight:700}
+.pmostxt{fill:var(--bad);font-size:11px;font-weight:700}
+.node{fill:var(--ink)}
+.annot{fill:var(--muted);font-size:12px;font-style:italic}
+.annotB{fill:var(--warn);font-size:12px;font-weight:700}
+.hlbox{fill:none;stroke:var(--warn);stroke-width:2.5;stroke-dasharray:5 4;rx:8}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 0;font-size:.82rem;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:15px;height:15px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.toggles button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--panel);
+color:var(--ink);border-radius:8px;padding:.42em .95em;cursor:pointer}
+.toggles button:hover{border-color:var(--accent)}
+.toggles button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}
+/* The comparison matrix scrolls horizontally inside .tablewrap at narrow widths;
+   min-width keeps columns wide enough that cells stay <=2 lines (checker policy). */
+.tablewrap{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;min-width:640px;margin-top:14px;font-size:.9rem}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--panel2)}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+table.cmp .sc{color:var(--accent);font-weight:600}
+table.cmp .dc{color:var(--warn);font-weight:600}
+footer{max-width:1140px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:.8rem}
+footer a{color:var(--accent)}
+.ai-notice{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;font-size:.8rem;color:var(--muted);margin-top:16px}
+</style>
+<style id="ra-controls-style">thead th{position:sticky;top:0;z-index:2}td,th{min-width:7em}.tablewrap td,.tablewrap th{min-width:12em}.ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;margin:8px 0}.ra-controls .ra-group{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ra-controls button{font:inherit;background:transparent;color:var(--ink);border:0;padding:.28em .75em;cursor:pointer}.ra-controls button+button{border-left:1px solid var(--line)}.ra-controls button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}.ra-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ra-controls .ra-lbl{color:var(--muted);font-weight:600}header,header.book{background:linear-gradient(120deg,var(--brand1,#0b63d6),var(--brand2,#2d6a4f))}header h1,header.book h1{color:#fff}header .meta,header.book .meta,header .subtitle,header .foundation-note{color:#eaf2ff}header .backlink a{color:#fff}header .foundation-note a,header p a,header .perma{color:#fff}header .ra-controls button{color:#fff}header .ra-controls .ra-group{border-color:rgba(255,255,255,.65)}header .ra-controls button[aria-pressed="true"]{background:#fff;color:#0b63d6}.tablewrap.scrollmax th:first-child,.tablewrap.scrollmax td:first-child{position:sticky;left:0;z-index:1}.tablewrap.scrollmax thead th:first-child{z-index:3}html[data-layout="tabs"] nav#outline a{border-radius:999px;padding:.25em .7em}/*ra-canon*/:root{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}html[data-theme="light"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}@media (prefers-color-scheme:light){html[data-theme="auto"]{--ink:#17203a;--muted:#5b6a86;--line:#d6deef;--accent:#0b63d6;--bg:#f6f8fc;--panel:#ffffff;}}/*ra-narrow*/@media (max-width:899px){nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{position:static!important;transform:none!important;width:auto!important;height:auto!important;max-height:40vh;overflow:auto;border-right:0!important;border-bottom:1px solid var(--line);margin:0!important;padding:8px 10px;z-index:auto!important}nav#outline ul,nav#outline-nav ul,#outline-nav ul,nav.sidebar ul,nav#sidebar ul{display:block;overflow-x:visible}.outline-toggle,#navtoggle,#outline-toggle{display:none!important}input[type="search"],#search,.search{position:static!important;margin:6px 0}body{display:flex;flex-direction:column}body>header,body>header.book{order:1}body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,body>#sidebar,body>.layout{order:2}body>main,body>#main-content,body>.main-wrapper{order:3}body>footer{order:4}main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}html[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#eef2fa;--ink:#17203a;--muted:#4a5a7a;--accent:#0b63d6;--accent2:#0e7a41;--warn:#8a6d00;--bad:#b3261e;--line:#d6deef;color-scheme:light;}html[data-theme="dark"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2740;--ink:#e8ecf5;--muted:#9fb0cc;--accent:#5aa9ff;--accent2:#7ee0a3;--warn:#ffcf6b;--bad:#ff7d7d;--line:#2a3550;color-scheme:dark;}}</style></head>
+<body>
+<header class="book"><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
+<h1>6T SRAM vs 1T1C DRAM <span class="subtitle">— how a bit is stored</span></h1>
+<p class="meta">Two ways to keep one volatile bit in silicon. The <b>6T SRAM cell</b>
+(a <a href="index.html">Academy</a> memory cell) uses six transistors forming a
+<b>bistable latch</b>; the <b>1T1C DRAM cell</b> uses one transistor and one
+<b>capacitor</b> storing charge. Click a highlight below, then compare.</p>
+</header>
+<main>
+<p class="lede">Both cells are <b>volatile</b> (they forget when power is removed), but they
+store the bit differently and that one difference propagates everywhere: <b>SRAM</b> holds its
+bit in a positive-feedback latch that never needs refreshing, so it is fast and used for
+<b>caches and register files</b>; <b>DRAM</b> holds the bit as charge on a capacitor that leaks,
+so it must be <b>refreshed</b> periodically, but the cell is far smaller, so DRAM wins on
+<b>capacity and cost per bit</b> (main memory, HBM).</p>
+<div class="toggles">
+<button type="button" id="hlstore" aria-pressed="false">Highlight the storage element</button>
+</div>
+<div class="cells">
+<div class="cellcard sram">
+<h2>6T SRAM cell <span class="count">6 transistors / bit</span></h2>
+<div class="csub">Two cross-coupled inverters (PU1/PD1, PU2/PD2) form a latch: Q feeds the
+right inverter's gates, Q&#772; feeds the left inverter's — positive feedback holds the bit.
+Two access transistors (PG1/PG2, gates on the word line) connect the latch to the bit lines
+only when WL is high. <b>No refresh.</b></div>
+<svg viewBox="0 0 520 510" role="img" aria-label="6T SRAM cell: two cross-coupled inverters plus two access transistors"><line class="rail" x1="50" y1="60" x2="470" y2="60"/><text class="lblink" x="260" y="50" text-anchor="middle">VDD</text><line class="gndrail" x1="50" y1="452" x2="470" y2="452"/><line class="wire" x1="260" y1="452" x2="260" y2="459"/><line class="wire" x1="247" y1="459" x2="273" y2="459"/><line class="wire" x1="252" y1="464" x2="268" y2="464"/><line class="wire" x1="256" y1="469" x2="264" y2="469"/><text class="lbl" x="280" y="466" text-anchor="start">GND</text><line class="wlwire" x1="50" y1="390" x2="470" y2="390"/><text class="lblWl" x="476" y="394" text-anchor="start">WL</text><line class="blwire" x1="62" y1="95" x2="62" y2="240"/><text class="lblBl" x="62" y="84" text-anchor="middle">BL</text><line class="blwire" x1="458" y1="95" x2="458" y2="240"/><text class="lblBl" x="458" y="84" text-anchor="middle">BLB</text><g transform="translate(210,140)"><line class="gateP" x1="-8" y1="-17" x2="-8" y2="17"/><line class="chan" x1="0" y1="-17" x2="0" y2="17"/><line class="lead" x1="-8" y1="0" x2="-30" y2="0"/><line class="lead" x1="0" y1="-9" x2="30" y2="-9"/><line class="lead" x1="0" y1="9" x2="30" y2="9"/><circle cx="-30" cy="0" r="3.4" fill="none" class="wire"/><text class="pmostxt" x="10" y="-22" text-anchor="start">PU1·PMOS</text></g><g transform="translate(210,340)"><line class="gateN" x1="-8" y1="-17" x2="-8" y2="17"/><line class="chan" x1="0" y1="-17" x2="0" y2="17"/><line class="lead" x1="-8" y1="0" x2="-30" y2="0"/><line class="lead" x1="0" y1="-9" x2="30" y2="-9"/><line class="lead" x1="0" y1="9" x2="30" y2="9"/><text class="nmostxt" x="10" y="-22" text-anchor="start">PD1·NMOS</text></g><g transform="translate(310,140)"><line class="gateP" x1="-8" y1="-17" x2="-8" y2="17"/><line class="chan" x1="0" y1="-17" x2="0" y2="17"/><line class="lead" x1="-8" y1="0" x2="-30" y2="0"/><line class="lead" x1="0" y1="-9" x2="30" y2="-9"/><line class="lead" x1="0" y1="9" x2="30" y2="9"/><circle cx="-30" cy="0" r="3.4" fill="none" class="wire"/><text class="pmostxt" x="10" y="-22" text-anchor="start">PU2·PMOS</text></g><g transform="translate(310,340)"><line class="gateN" x1="-8" y1="-17" x2="-8" y2="17"/><line class="chan" x1="0" y1="-17" x2="0" y2="17"/><line class="lead" x1="-8" y1="0" x2="-30" y2="0"/><line class="lead" x1="0" y1="-9" x2="30" y2="-9"/><line class="lead" x1="0" y1="9" x2="30" y2="9"/><text class="nmostxt" x="10" y="-22" text-anchor="start">PD2·NMOS</text></g><line class="wire" x1="210" y1="131" x2="210" y2="60"/><line class="wire" x1="210" y1="349" x2="210" y2="452"/><line class="wire" x1="310" y1="131" x2="310" y2="60"/><line class="wire" x1="310" y1="349" x2="310" y2="452"/><line class="wire" x1="210" y1="149" x2="210" y2="240"/><line class="wire" x1="210" y1="331" x2="210" y2="240"/><line class="wire" x1="310" y1="149" x2="310" y2="240"/><line class="wire" x1="310" y1="331" x2="310" y2="240"/><circle class="node" cx="210" cy="240" r="3.6"/><circle class="node" cx="310" cy="240" r="3.6"/><g><line class="gateN" x1="120" y1="248" x2="152" y2="248"/><line class="chan" x1="120" y1="240" x2="152" y2="240"/><line class="lead" x1="136" y1="248" x2="136" y2="390"/><line class="lead" x1="120" y1="240" x2="62" y2="240"/><line class="lead" x1="152" y1="240" x2="210" y2="240"/><text class="nmostxt" x="136" y="218" text-anchor="middle">PG1·NMOS</text></g><g><line class="gateN" x1="368" y1="248" x2="400" y2="248"/><line class="chan" x1="368" y1="240" x2="400" y2="240"/><line class="lead" x1="384" y1="248" x2="384" y2="390"/><line class="lead" x1="368" y1="240" x2="458" y2="240"/><line class="lead" x1="400" y1="240" x2="310" y2="240"/><text class="nmostxt" x="384" y="218" text-anchor="middle">PG2·NMOS</text></g><circle class="node" cx="62" cy="240" r="3.6"/><circle class="node" cx="458" cy="240" r="3.6"/><circle class="node" cx="136" cy="390" r="3.6"/><circle class="node" cx="384" cy="390" r="3.6"/><text class="lblQ" x="198" y="244" text-anchor="end">Q</text><text class="lblQ" x="322" y="244" text-anchor="start">Q̄</text><line class="fbQB" x1="180" y1="140" x2="180" y2="340"/><line class="fbQ" x1="280" y1="140" x2="280" y2="340"/><circle class="node" cx="180" cy="340" r="3.6"/><circle class="node" cx="280" cy="340" r="3.6"/><path class="fbQ" d="M 210 222 H 280"/><path class="fbQB" d="M 310 258 H 180"/><circle class="node" cx="210" cy="222" r="3.6"/><circle class="node" cx="310" cy="258" r="3.6"/><circle class="node" cx="280" cy="222" r="3.6"/><circle class="node" cx="180" cy="258" r="3.6"/></svg>
+</div>
+<div class="cellcard dram">
+<h2>1T1C DRAM cell <span class="count">1 transistor + 1 capacitor / bit</span></h2>
+<div class="csub">One access transistor (gate on the word line) connects the storage capacitor
+to the bit line. The bit is the <b>charge on the capacitor</b> (charged&#8776;1, empty&#8776;0).
+The capacitor <b>leaks</b>, so every row must be <b>refreshed</b> periodically (read-and-restore,
+because reading a DRAM cell destroys its charge). Much smaller than 6T &#8594; higher density.</div>
+<svg viewBox="0 0 300 470" role="img" aria-label="1T1C DRAM cell: one access transistor plus one storage capacitor"><line class="wlwire" x1="40" y1="150" x2="260" y2="150"/><text class="lblWl" x="266" y="154" text-anchor="start">WL</text><circle class="node" cx="142" cy="150" r="3.6"/><line class="blwire" x1="150" y1="40" x2="150" y2="141"/><text class="lblBl" x="150" y="30" text-anchor="middle">BL (bit line)</text><circle class="node" cx="150" cy="141" r="3.6"/><g transform="translate(150,150)"><line class="gateN" x1="-8" y1="-17" x2="-8" y2="17"/><line class="chan" x1="0" y1="-17" x2="0" y2="17"/><line class="lead" x1="-8" y1="0" x2="-30" y2="0"/><line class="lead" x1="0" y1="-9" x2="30" y2="-9"/><line class="lead" x1="0" y1="9" x2="30" y2="9"/><text class="nmostxt" x="10" y="-22" text-anchor="start">T1 access·NMOS</text></g><line class="wire" x1="150" y1="159" x2="150" y2="210"/><circle class="node" cx="150" cy="210" r="3.6"/><text class="lblQ" x="164" y="214" text-anchor="start">storage node</text><line class="wire" x1="150" y1="210" x2="150" y2="226"/><line class="storagefill" x1="124" y1="226" x2="176" y2="226"/><line class="storagefill" x1="124" y1="246" x2="176" y2="246"/><line class="wire" x1="150" y1="246" x2="150" y2="280"/><line class="gndrail" x1="134" y1="280" x2="166" y2="280"/><line class="gndrail" x1="140" y1="285" x2="160" y2="285"/><line class="gndrail" x1="145" y1="290" x2="155" y2="290"/><text class="lbl" x="172" y="286" text-anchor="start">GND</text><text class="lblQ" x="116" y="236" text-anchor="end">C</text></svg>
+</div>
+</div>
+<div class="lg">
+<span><span class="sw" style="background:var(--bad)"></span>PMOS (pull-up)</span>
+<span><span class="sw" style="background:var(--accent)"></span>NMOS (pull-down / access)</span>
+<span><span class="sw" style="background:var(--accent2)"></span>word line (WL)</span>
+<span><span class="sw" style="background:#7a5ea8"></span>bit line (BL/BL&#772;)</span>
+<span><span class="sw" style="background:var(--warn)"></span>stored bit (Q/Q&#772;, capacitor)</span>
+</div>
+<h2 style="margin-top:22px;font-size:1.05rem">Why the cell choice matters</h2>
+<div class="tablewrap">
+<table class="cmp">
+<tr><th></th><th class="sc">6T SRAM</th><th class="dc">1T1C DRAM</th></tr>
+<tr><td>Transistors / bit</td><td class="sc">6 (2 inverters = 4T, + 2 access)</td><td class="dc">1 access + 1 capacitor</td></tr>
+<tr><td>Stored as</td><td class="sc">Bistable latch (positive feedback)</td><td class="dc">Charge on a capacitor</td></tr>
+<tr><td>Refresh</td><td class="sc">None while powered</td><td class="dc">Required (~every 32&ndash;64 ms; destructive read)</td></tr>
+<tr><td>Cell area</td><td class="sc">Large (~100&ndash;150 F&sup2; typical)</td><td class="dc">Small (~6&ndash;8 F&sup2; typical) &#8594; much higher density</td></tr>
+<tr><td>Speed</td><td class="sc">Fast (single-digit-ns access; cache speed)</td><td class="dc">Slower (precharge, sense amp, refresh overhead)</td></tr>
+<tr><td>Used for</td><td class="sc">Register file, L1/L2/L3 cache, on-die SRAM</td><td class="dc">Main memory (DDR DIMMs), HBM stacks, graphics memory</td></tr>
+<tr><td>Volatile?</td><td class="sc">Yes</td><td class="dc">Yes</td></tr>
+</table>
+</div>
+<p class="annot" style="margin-top:10px">F&sup2; = square of the minimum feature size; area figures are
+typical order-of-magnitude values, not process-specific. The same latch-vs-capacitor choice recurs
+at every level of the memory hierarchy (register file &rarr; cache &rarr; main memory), which is why the
+Academy keeps meeting it.</p>
+<div class="ai-notice"><b>&#9888; AI-generated — may have errors.</b> Verify important claims against
+the primary sources. Part of the <a href="index.html">Academy</a>; see
+<a href="../index.html">researchagent root</a>.</div>
+</main>
+<footer>
+<p>Generated by <code>academy/helpers/make_sram_dram_figure.py</code>.
+Theme + layout follow the shared reader controls (<code>ra-theme</code>/<code>ra-layout</code>).</p>
+</footer>
+<script>
+(function(){
+  function setHL(on){
+    document.querySelectorAll('.hl-only').forEach(function(e){ e.style.opacity = on ? '1' : '0'; });
+    document.querySelectorAll('.hl-target').forEach(function(e){ e.style.opacity = on ? '1' : ''; });
+  }
+  var btn = document.getElementById('hlstore');
+  if(btn){ btn.addEventListener('click', function(){
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true':'false');
+    setHL(on);
+  }); }
+})();
+</script>
+<script id="ra-behavior">
+(function(){
+  var d=document.documentElement;
+  function cur(sel,attr){var b=d.querySelector(sel+'[data-ra-'+attr+'="'+d.getAttribute('data-'+attr)+'"]');return !!b;}
+  function sync(){
+    var t=d.getAttribute('data-theme')||'auto', l=d.getAttribute('data-layout')||'';
+    document.querySelectorAll('[data-ra-theme]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-theme')===t));});
+    document.querySelectorAll('[data-ra-layout]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-ra-layout')===l));});
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-ra-theme],[data-ra-layout]'):null;
+    if(!el)return;
+    try{
+      if(el.hasAttribute('data-ra-theme')){
+        localStorage.setItem('ra-theme',el.getAttribute('data-ra-theme'));
+        d.setAttribute('data-theme',el.getAttribute('data-ra-theme'));
+      }
+      if(el.hasAttribute('data-ra-layout')){
+        d.setAttribute('data-layout','sidebar');
+        /* sidebar-only: layout toggle removed */
+      }
+    }catch(err){}
+    sync();
+  });
+  window.addEventListener('storage',function(e){
+    if(e.key==='ra-theme'){d.setAttribute('data-theme',localStorage.getItem('ra-theme')||'auto');sync();}
+    if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
+  });
+  sync();
+})();
+</script></body>
+</html>
