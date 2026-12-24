@@ -3681,3 +3681,4 @@ Directive:
   overstated scope, stale status, misplaced ownership, dead relative links. Encoded in the three
   canonical places: REPORTING.md doubleagent checklist, root README Crosscutting conventions, and
   researchagent-podman.sh goal-mode prompts (both PROMPT strings).
+- 2026-12-23 (host): pre-commit Jekyll/Liquid breaker hook — check_jekyll.py scans staged md/html for stray tag-open sequences outside raw blocks and unterminated double-brace openers; .githooks/pre-commit wires it (per clone: git config core.hooksPath .githooks). Verified: blocks synthetic breaker, passes clean tree (361 files).
