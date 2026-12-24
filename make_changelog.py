@@ -55,6 +55,7 @@ for d, commits in by_date.items():
     for h, s in commits:
         out.append(f"- [{h}]({REMOTE}/commit/{h}) {s}")
     out.append("")
+out = ["{% raw %}"] + out + ["{% endraw %}"]
 with open("changelog.md", "w", encoding="utf-8") as f:
     f.write("\n".join(out))
 print(f"wrote changelog.md: {len(log)} commits, {len(dirty)} dirty top-level groups")
