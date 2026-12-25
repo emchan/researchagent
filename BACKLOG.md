@@ -51,8 +51,8 @@ appliance to unauthenticated root. Predecessor GPT-6 Cyber (2026-11-05, "Critica
 rating): 81 high-severity Firefox vulns, 948 Linux-kernel exploit dev (588 previously
 unknown), 304 critical Linux disclosures. Sources: openai.com/index/introducing-gpt-6-2-cyber,
 deploymentsafety.openai.com/gpt-6-2-cyber system card, The Register/SecurityWeek/Reuters
-2026-12-21/22. Content wave pending: fold into disruptive security deep-dives (06/07/08)
-+ ch26 cross-links.
+2026-12-21/22. DONE 2026-12-25: content delivered as disruptive deep-dive ch28
+(28-cyber-frontier-models-and-harnesses.md, 15 references); gate 0 FAIL.
 
 ### D2 — AI agents + quantum vs crypto (disruptive / academy appendix)
 How close AI agents and quantum computing are to breaking crypto: Shor timeline vs
@@ -68,8 +68,8 @@ Zero 1.0; leaderboard 3rd behind Lyrie Agent 99.2% and Creation Cyber 98.47%), C
 all self-reported, not independently audited. Sources: orcacyber.ai, orcarouter.ai,
 Continuum-AI-Corp/OrcaCyber-Harness-CyberGym-Technical-Report (GitHub), prtimes.jp
 2026-10-12/2026-11-10, satyajit.si read-against-the-boards analysis 2026-10-10.
-Content wave pending: same security deep-dive wave as D1; note harness-vs-model score
-conflation (the 98% is the harness, not the model card).
+DONE 2026-12-25: content delivered in disruptive deep-dive ch28, including the
+harness-vs-model score conflation analysis (the 98% row is the harness/ensemble).
 
 ### D4 — state-snapshot + nondeterminism-fuzz debugging for agents (hwaccel / disruptive)
 Tools that snapshot program state and fuzz nondeterminism so AI agents trigger bugs /
