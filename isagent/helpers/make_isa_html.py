@@ -861,13 +861,14 @@ def main():
     # Reader theme + layout switcher (shared reader_controls): this page is
     # tab-native (nav#tabs) -> default layout stays tabs; sidebar mode renders
     # the tab list as a vertical sidebar column. Light/Dark/Auto via ra-theme.
-    # Page-specific layout CSS: in sidebar mode nav#tabs becomes the primary
-    # vertical chapter navigation, so the header's unnamed <nav> chapter chips
-    # (Master table / Equivalents / QEMU targets / Cross-links) duplicate it and
-    # are hidden there; the back-link (href^= not "#") stays visible in both
+    # Page-specific layout CSS: nav#tabs is the chapter navigation in BOTH
+    # layouts (horizontal bar in tabs mode, vertical sidebar in sidebar mode),
+    # so the header's unnamed <nav> chapter chips (Master table / Equivalents /
+    # QEMU targets / Cross-links) duplicate it and are hidden in every layout
+    # (BACKLOG B3); the back-link (href^= not "#") stays visible in both
     # layouts (directive: never hide back-links).
     _isa_layout_css = rc.layout_tabs_to_sidebar(
-        'html[data-layout="sidebar"] header nav a[href^="#"]{display:none}')
+        'header nav a[href^="#"]{display:none}')
     page = rc.inject(page, "hw", _light, rc.isa_dark(),
                      default_layout="tabs",
                      layout_css=_isa_layout_css)
