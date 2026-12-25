@@ -124,6 +124,9 @@ Known starting points, verify current paths:
   `https://hazyresearch.stanford.edu/blog/` — disruptive-pattern primary research (representation
   alignment / Plato's Key, latent communication, MLPs as Hebbian memories); first tracked entry:
   Plato's Key (2026-11-25, `https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key`).
+- **Epoch AI:** `https://epoch.ai/` + data hub — independent ML compute/cost trend research
+  (training-compute trends for notable models, cost curves, hardware trends); standing watch per
+  user directive 2026-12-24; tracked in `tracked.txt` and the source-watchlist map.
 - **Rohan Paul (aggregator, not a tracked source):** X `https://x.com/rohanpaul_ai` + newsletter
   "Rohan's Bytes" `https://www.rohan-paul.com/` are an aggregator feed, not a primary source —
   he is **not** listed as a tracked source/finding row. What his feed links is attributed
@@ -638,3 +641,6 @@ verify per `REPORTING`.
   (SemiAnalysis and peers, cross-checked); (18) NPUs in heterogeneous SoCs (Apple/Qualcomm/AMD/Intel).
   Each delivered as `disruptive/sources/NN-slug.md` with >=10 cited references; spliced into
   `disruptive/index.html` by `helpers/make_disruptive_html.py`.
+- 2026-12-25 (user batch D25): watch the work of Epoch AI. Done: Epoch AI added to the
+  source watchlist (generator source-map row, README bullet, `tracked.txt`); standing watch
+  continues per run.

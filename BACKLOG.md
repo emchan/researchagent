@@ -140,13 +140,6 @@ memory vs flash storage; MLC/multi-bit-per-cell in memory — viable?
 Routing challenges of wide data busses to memory; ways to improve off-chip bandwidth;
 the limitation and why it matters.
 
-### D24 — agentomics TCO calculator (agentomics)
-The agentomics page should carry the TCO calculator from agentic-ecosystem.
-
-### D25 — Epoch AI watch (watchlist)
-Watch the work of Epoch AI: add to a watchlist surface (disruptive source watchlist
-and/or agentomics) and track compute-trend publications.
-
 ### D26 — academy reorg (academy)
 Academy has grown too big: move quantum out, gVisor out, detailed network topology out
 (basics stay), ch. 15 compilers out, kernel-academy details out (basics stay); create

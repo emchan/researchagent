@@ -78,6 +78,11 @@ labeled per row; `[not-checked]` cells are tracked in `../BACKLOG.md` until audi
 
 ## Steering — user directives (append-only)
 
+- 2026-12-25 (user batch D24): the agentomics page should carry the ecosystem TCO
+  calculator. Verified satisfied: `agentomics/tco-calculator.html` (moved from the
+  agentic-ecosystem Appendix E, which now points back) and linked from the agentomics
+  index intro; no change needed beyond verification.
+
 - 2026-12-19 (user): **scope extension** — add benchmark-task cost matrix (agentics × LLM
   models on SWE-bench, τ-bench, Terminal-Bench and others: cost per solved task incl.
   retries/failures) and a TCO-lever discussion (accelerator memory → unit count, CPU density
