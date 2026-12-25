@@ -139,11 +139,13 @@ DIAGRAM_CSS = """
 DIAGRAM_JS = r"""
 (function(){
   var D = __EVO_INSIGHTS__;
+  var M = Object.create(null);
+  D.forEach(function(d){ M[d.i] = d; });
   var bar = document.getElementById('evo-detail-bar');
   var bT = document.getElementById('evo-detail-bar-title');
   var bB = document.getElementById('evo-detail-bar-body');
   function show(i){
-    var d = D[i]; if(!d || !bar) return;
+    var d = M[i]; if(!d || !bar) return;
     if(bT) bT.textContent = d.title;
     if(bB) bB.innerHTML = '<p><strong>Layer:</strong> ' + d.layer +
       ' &middot; <strong>Type:</strong> ' + d.typeLabel + '</p>' +
