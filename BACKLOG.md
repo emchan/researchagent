@@ -28,12 +28,6 @@ here. Future iterations: work this file to empty before declaring any wave COMPL
   re-census before/after into `isagent/PROGRESS.md`; regenerate isagent HTML;
   gate 0 FAIL.
 
-### B3 — isagent sidebar mode shows two navs (cosmetic)
-
-- Probe 2026-12-19: two visible `<nav>` elements (tab button bar plus a
-  backlink/quick-nav row). Redundant in sidebar-only layout; needs a
-  page-specific CSS tweak. Low priority.
-
 ### B4 — process: container doubleagent never completes
 
 - The container doubleagent cycle (context-guard/timeout) has never completed;
@@ -41,7 +35,133 @@ here. Future iterations: work this file to empty before declaring any wave COMPL
   pack outstanding. Decide: bound the container step or keep host self-audit and
   say so in `REPORTING.md`.
 
+## Open — 2026-12-24 directive batch (session goal: finish all pending items that don't require human interaction)
+
+User directive batch received 2026-12-24 (single message, ~29 items). Each is a
+research/content wave; work them to empty, closing entries here and recording in the
+owning subproject's Steering section. Grouped by likely home:
+
+### D1 — "openai gpt cyber" research (disruptive / applications)
+Identify the term (OpenAI GPT-class cyber capability reporting? a product?), then
+write a sourced discussion; cross-link ch06/07/08 security deep-dives.
+
+### D2 — AI agents + quantum vs crypto (disruptive / academy appendix)
+How close AI agents and quantum computing are to breaking crypto: Shor timeline vs
+PQC migration state, agent-assisted cryptanalysis, harvest-now-decrypt-later.
+
+### D3 — "orcacyber" research (identify)
+Locate/identify the term (likely a cyber agent framework or benchmark); resolve then
+fold into the security chapters or a new deep-dive.
+
+### D4 — state-snapshot + nondeterminism-fuzz debugging for agents (hwaccel / disruptive)
+Tools that snapshot program state and fuzz nondeterminism so AI agents trigger bugs /
+learn race-condition exploration: CRIU/checkpoint-restore, rr/replay, AFL++/syzkaller,
+agent-driven sched-fuzzing; what exists vs gaps.
+
+### D5 — foundries chapter wave (aihw; interactive figures)
+Logic vs DRAM foundries and their differences; manufacturing-process differences;
+packaging (CoWoS, EMIB, Foveros); 3D and 2.5D stacking; TSVs; wafer yield; wafer-scale
+design; chip-to-chip and chip-to-wafer bonding. List all major digital and analog
+foundries (incl. Texas Instruments and others) with major customers, capacity,
+distinguishing factors, supplier reliance. Multi-patterning, EUV, DUV, lithography
+and the stages in lithography. Plenty of interactive figures.
+
+### D6 — BIS restrictions on GPUs to China (disruptive)
+Potential new BIS restrictions: what changed, impact on China and global markets.
+
+### D7 — open AI-stack map (isagent / hwaccel)
+Aside from AMD, who has a completely open AI stack: map CUDA, Huawei CANN, Intel
+SYCL/oneAPI, Google TPU/XLA, Amazon Trainium, Meta MTIA, Microsoft Maia, Cerebras,
+Groq, etc. — per level which software is open source and where binary blobs appear
+(firmware, microcode, closed kernels/libraries).
+
+### D8 — quantum computing's effect on traditional logic fabs (aihw / D2 companion)
+
+### D9 — register count vs register-memory operands (isagent / evolution)
+RISC/MIPS many-register vs x86 register-to-memory operands: performance, security,
+formal verification, and other factors.
+
+### D10 — pooled-memory instruction + coherence + NUMA questions (aihw)
+What instructions pooled/disaggregated memory needs (or whether traditional CPU/GPU
+instructions suffice); coherence scope sizing; the right NUMA model.
+
+### D11 — model distillation discussion (llm)
+How many runs must be distilled to create a competitive model; distillation and RL
+techniques; whether distillation alone reaches an open-weight frontier model or
+additional innovation is needed.
+
+### D12 — power management wave (aihw / evolution)
+Power management protocols; conservation techniques (voltage/frequency scaling,
+power gating); performance-per-watt effects for power-constrained data centers and
+laptops.
+
+### D13 — framework evolution discussion (hwaccel / llm)
+torch → TensorFlow → PyTorch and the forces behind each shift; landscape changes
+(MoE, kernel generators, NVL72) that may shift frameworks again (vLLM, SGLang,
+others); likely paths forward and their drivers.
+
+### D14 — synthetic + RL data creation (llm)
+How synthetic/RL data is created; which areas are rich; which still require human
+labeling; which companies hold the richest data sources; what can be distilled.
+
+### D15 — space datacenters + 5G edge + decentralized (applications / disruptive)
+SpaceX-style space datacenter proposal: reliability/power challenges and advantages;
+5G edge datacenters; decentralized solutions.
+
+### D16 — applications compute-share pie charts (applications)
+Estimate each application's share of total compute; pie chart for total, one for CPU
+compute, one for GPU compute.
+
+### D17 — training hardware differences (llm / aihw)
+Hardware differences needed for pretraining vs fine-tuning vs RL vs MoE.
+
+### D18 — semantic routers / model routing (evolution / hwaccel)
+What semantic routers and model routing mean for GPU, networking, and CPU design.
+
+### D19 — root index: cost-of-tokens + electricity figures (root index)
+Update cost-of-tokens and electricity-used on the main page to current sourced values.
+
+### D20 — aihw per-vendor interactive product-line timelines (aihw)
+Interactive timeline per vendor: product lines + features, click-through detail,
+announced features, likely evolution and drivers.
+
+### D21 — new "training" chapter (new chapter/home decision)
+Pretraining, fine-tuning, RL, synthetic data, world models, simulation, training at
+scale, network topology for scale-up/out; issues per model (Llama, Gemma, Gemini,
+DeepSeek, GLM, Nemotron, LongCat, HY4); time split pretrain/FT/RL; model size, token
+cost, GPU count/type; CPU features (memory sizing, bandwidth, PCIe, rollouts).
+
+### D22 — memory vendors wave (aihw)
+SK hynix, Micron, Samsung, CXMT, YMTC (+ https://spectrum.ieee.org/chinese-memory-industry);
+Optane 3D XPoint and its difference vs NVMe; major flash storage providers/fabs;
+memory vs flash storage; MLC/multi-bit-per-cell in memory — viable?
+
+### D23 — wide-bus routing to memory (aihw)
+Routing challenges of wide data busses to memory; ways to improve off-chip bandwidth;
+the limitation and why it matters.
+
+### D24 — agentomics TCO calculator (agentomics)
+The agentomics page should carry the TCO calculator from agentic-ecosystem.
+
+### D25 — Epoch AI watch (watchlist)
+Watch the work of Epoch AI: add to a watchlist surface (disruptive source watchlist
+and/or agentomics) and track compute-trend publications.
+
+### D26 — academy reorg (academy)
+Academy has grown too big: move quantum out, gVisor out, detailed network topology out
+(basics stay), ch. 15 compilers out, kernel-academy details out (basics stay); create
+a top-level appendix for odds and ends; find homes for the moved topics.
+
+### D27 — disruptive/evolution flow review (disruptive / evolution)
+Review content of disruptive and evolution; move content for better flow.
+
 ## Closed (records in Steering sections)
+
+- 2026-12-24 — B3 isagent sidebar double-nav: closed. Page-specific CSS in
+  `isagent/helpers/make_isa_html.py` hides the header's unnamed-nav chapter chips in
+  every layout (nav#tabs is the chapter navigation in both); the back-link stays
+  visible (directive: never hide back-links). Verified headless: 1 visible link in the
+  unnamed nav, 18 in nav#tabs, both layouts. Commit 1048e09.
 
 - 2026-12-19 — inbound link to `SPIR-V-port-summary.html` from the tensorverify
   main: remote already carried one after the history rewrite; local duplicate
