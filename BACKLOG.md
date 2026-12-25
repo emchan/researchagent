@@ -55,8 +55,8 @@ deploymentsafety.openai.com/gpt-6-2-cyber system card, The Register/SecurityWeek
 (28-cyber-frontier-models-and-harnesses.md, 15 references); gate 0 FAIL.
 
 ### D2 — AI agents + quantum vs crypto (disruptive / academy appendix)
-How close AI agents and quantum computing are to breaking crypto: Shor timeline vs
-PQC migration state, agent-assisted cryptanalysis, harvest-now-decrypt-later.
+DONE 2026-12-25: delivered as disruptive deep-dive ch29 (29-quantum-crypto-and-fab-impact.md,
+21 references): resource trajectory, migration clocks, HNDL, classical ECC attacks.
 
 ### D3 — "orcacyber" research (identify)
 RESOLVED 2026-12-25: **OrcaCyber** (Continuum AI Corp / OrcaRouter gateway; FlashLabs

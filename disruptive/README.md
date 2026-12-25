@@ -644,3 +644,5 @@ verify per `REPORTING`.
 - 2026-12-25 (user batch D25): watch the work of Epoch AI. Done: Epoch AI added to the
   source watchlist (generator source-map row, README bullet, `tracked.txt`); standing watch
   continues per run.
+- 2026-12-25 (user batch D2/D8): quantum-vs-crypto and quantum's pull on logic fabs
+  delivered as deep-dive ch29 (sources/29-quantum-crypto-and-fab-impact.md).
