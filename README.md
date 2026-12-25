@@ -274,19 +274,19 @@ Total token usage across the researchagent waves (kept current by
 
 | Category | Tokens |
 | --- | ---: |
-| Input (context sent to the model) | 752,439,692 |
-| Output / writing | 5,921,173 |
-| Thinking / reasoning | 7,671,925 |
-| Error-correction work (proxy: failed/interrupted sessions) | 137,241,924 in / 612,972 out / 954,363 think |
+| Input (context sent to the model) | 913,456,031 |
+| Output / writing | 6,487,676 |
+| Thinking / reasoning | 10,053,554 |
+| Error-correction work (proxy: failed/interrupted sessions) | 538,824,760 in / 2,652,136 out / 7,016,522 think |
 | Cache reads (prompt cache) | 925,803,377 |
 
 Most of the work ran on **local Qwen4 via LM Studio**, so the real cost was
 **electricity only** (~48 h of busy time ≈ ~12 kWh ≈ ~$1.80).
 Had the same token volume been bought at popular API list prices it would have
-cost roughly $2,624 (Claude
-Sonnet-class) to $3,098 (GPT-4o-class),
-~$310 at Gemini Flash-class
+cost roughly $3,115 (Claude
+Sonnet-class) to $3,506 (GPT-4o-class),
+~$360 at Gemini Flash-class
 prices. Container goal-mode runs are not recorded in the host OpenCode database,
-so they are included as a documented estimate (18 waves ×
+so they are included as a documented estimate (19 waves ×
 3 attempts × 2,500,000 input tokens/attempt).
 <!-- TOKEN_LEDGER_END -->

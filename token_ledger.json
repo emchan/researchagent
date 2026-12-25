@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-25",
   "sources": {
     "measured": "opencode.db session_v2, directories /mnt/f/researchagent* and /content (includes local Qwen4 sessions run via OpenCode)",
     "container_runs_estimate": {
@@ -12,24 +12,24 @@
   },
   "measured": {
     "sessions": 96,
-    "input": 617439692,
-    "output": 4301173,
-    "reasoning": 6321925,
+    "input": 770956031,
+    "output": 4777676,
+    "reasoning": 8628554,
     "cache_read": 925803377,
     "cache_write": 9299619,
-    "busy_ns": 172486964089394
+    "busy_ns": 172487263809251
   },
   "error_correction_proxy": {
-    "input": 137241924,
-    "output": 612972,
-    "reasoning": 954363
+    "input": 538824760,
+    "output": 2652136,
+    "reasoning": 7016522
   },
   "container_runs_estimate": {
-    "waves": 18,
-    "attempts": 54.0,
-    "input": 135000000,
-    "output": 1620000,
-    "reasoning": 1350000,
+    "waves": 19,
+    "attempts": 57.0,
+    "input": 142500000,
+    "output": 1710000,
+    "reasoning": 1425000,
     "assumptions": {
       "attempts_per_wave": 3.0,
       "input_tokens_per_attempt": 2500000,
@@ -39,23 +39,23 @@
     }
   },
   "totals": {
-    "input": 752439692,
-    "output_writing": 5921173,
-    "thinking": 7671925,
+    "input": 913456031,
+    "output_writing": 6487676,
+    "thinking": 10053554,
     "cache_read": 925803377,
     "cache_write": 9299619,
-    "error_correction_proxy_input": 137241924,
-    "error_correction_proxy_output": 612972,
-    "error_correction_proxy_thinking": 954363
+    "error_correction_proxy_input": 538824760,
+    "error_correction_proxy_output": 2652136,
+    "error_correction_proxy_thinking": 7016522
   },
   "cost": {
     "actual": "electricity only (local Qwen4 via LM Studio): ~48 h busy x 0.25 kW x $0.15/kWh = ~$1.80",
     "busy_hours_estimate": 47.9,
     "electricity_usd_estimate": 1.8,
     "hypothetical_api_prices_usd": {
-      "Claude Sonnet-class (e.g. $3/$15 per M)": 2623.88,
-      "GPT-4o-class (e.g. $2.50/$10 per M)": 3097.57,
-      "Gemini Flash-class (e.g. $0.30/$2.50 per M)": 309.97
+      "Claude Sonnet-class (e.g. $3/$15 per M)": 3115.42,
+      "GPT-4o-class (e.g. $2.50/$10 per M)": 3505.77,
+      "Gemini Flash-class (e.g. $0.30/$2.50 per M)": 359.69
     },
     "note": "everything was built with local AI (Qwen4), so the real spend is electricity only; the API figures are what the same token volume would cost at popular list prices"
   }
