@@ -59,6 +59,11 @@ nav#outline{position:fixed;top:0;left:0;bottom:0;width:300px;background:var(--pa
 nav#outline.open{transform:translateX(0)}
 nav#outline a{display:block;color:var(--ink);text-decoration:none;padding:.26em .5em;border-radius:6px;font-size:.85rem}
 nav#outline a:hover,nav#outline a:focus{background:var(--panel2);color:var(--accent)}
+nav#outline .outline-dd>summary{display:block;color:var(--ink);padding:.26em .5em;border-radius:6px;font-size:.85rem;cursor:pointer;list-style:none}
+nav#outline .outline-dd>summary::-webkit-details-marker{display:none}
+nav#outline .outline-dd>summary:hover,nav#outline .outline-dd>summary:focus{background:var(--panel2);color:var(--accent)}
+nav#outline .outline-dd ul{list-style:none;margin:0;padding:0 0 0 .9em}
+nav#outline .outline-dd a{font-size:.8rem}
 @media(min-width:1240px){nav#outline{transform:translateX(0)}main,header.book{margin-left:320px;max-width:1180px}}
 #search-bar{position:fixed;top:8px;right:12px;z-index:1300;width:min(320px,42vw)}
 #sectionq{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.45em .7em;font-size:.9rem}
@@ -1623,6 +1628,7 @@ section[id^="deepdive-"] .tablewrap{margin:10px 0}
   /* ---- Outline ---- */
   var nav=document.getElementById('outline'),btn=document.getElementById('outline-toggle');
   var secs=Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var ddBox=null,ddList=null,ddN=0;
   secs.forEach(function(sec){
     var h2=sec.querySelector('h2');
     var a=document.createElement('a');a.href='#'+sec.id;a.textContent=h2?h2.textContent:sec.id;
@@ -1631,8 +1637,21 @@ section[id^="deepdive-"] .tablewrap{margin:10px 0}
       p.style.cssText='color:var(--muted);text-decoration:none;font-weight:400;font-size:.8em';
       h2.appendChild(p);
     }
-    nav.appendChild(a);
+    if(/^deepdive-/.test(sec.id)){
+      /* deep-dive chapters nest under one collapsible group, not top level */
+      if(!ddBox){
+        ddBox=document.createElement('details');ddBox.className='outline-dd';
+        var sum=document.createElement('summary');
+        ddList=document.createElement('ul');
+        ddBox.appendChild(sum);ddBox.appendChild(ddList);nav.appendChild(ddBox);
+      }
+      var li=document.createElement('li');li.appendChild(a);ddList.appendChild(li);
+      ddN++;
+    } else {
+      nav.appendChild(a);
+    }
   });
+  if(ddBox){ddBox.querySelector('summary').textContent='Deep-dive chapters ('+ddN+')';}
   btn.addEventListener('click',function(){var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open);});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1240)nav.classList.remove('open');});
 
