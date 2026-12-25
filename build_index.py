@@ -103,6 +103,13 @@ PROJECTS = [
         local_url="agentomics/README.md",
         source_url="agentomics/README.md",
     ),
+    Project(
+        slug="appendix",
+        name="appendix",
+        published_url=f"{PUBLISHED_ROOT}/appendix/",
+        local_url="appendix/README.md",
+        source_url="appendix/README.md",
+    ),
 ]
 
 # Research-flow order, matching README.md. Keep this list explicit so new projects are

@@ -113,3 +113,9 @@ python3 academy/helpers/make_academy_html.py      # rebuild index.html + dated m
   circuits under them (§9.9–9.10) plus dual/multi-sourcing (§9.11); expand Ch 10 with the
   functional-unit inventory (§10.9), dispatch and scheduling (§10.10), memory access and host
   interaction (§10.11), dual/multi-sourcing (§10.12). Regenerate academy HTML.
+- 2026-12-25 (user, D26 + flow review): academy reorg — academy is the brief-overview
+  track. Detailed chapters moved to the new top-level `appendix/` subproject: 07
+  compilers/optimization/fusion, 10 network topologies, 11 gVisor vs UML, 16 quantum
+  computing. Academy keeps concise overview stubs (same number prefixes) that link to
+  the appendix anchors; appendix chapters link back. Kernel-academy (98) detail split
+  still pending.

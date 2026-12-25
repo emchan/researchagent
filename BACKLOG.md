@@ -158,10 +158,12 @@ memory vs flash storage; MLC/multi-bit-per-cell in memory — viable?
 Routing challenges of wide data busses to memory; ways to improve off-chip bandwidth;
 the limitation and why it matters.
 
-### D26 — academy reorg (academy)
-Academy has grown too big: move quantum out, gVisor out, detailed network topology out
-(basics stay), ch. 15 compilers out, kernel-academy details out (basics stay); create
-a top-level appendix for odds and ends; find homes for the moved topics.
+### D26 — academy reorg (academy) — PARTIAL, kernel split pending
+DONE 2026-12-25: compilers (07), network topologies (10), gVisor (11), quantum (16)
+moved to new top-level `appendix/` subproject (generator sibling of academy's); academy
+keeps brief overview stubs pointing at appendix anchors; root index + README register
+appendix. PENDING: kernel-academy details split (98-kernel-academy.md, 952 lines —
+basics stay in academy, details move to appendix).
 
 ### D27 — disruptive/evolution flow review (disruptive / evolution)
 Review content of disruptive and evolution; move content for better flow.
