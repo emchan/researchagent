@@ -84,7 +84,10 @@ foundries (incl. Texas Instruments and others) with major customers, capacity,
 distinguishing factors, supplier reliance. Multi-patterning, EUV, DUV, lithography
 and the stages in lithography. Plenty of interactive figures.
 
-### D6 — BIS restrictions on GPUs to China (disruptive)
+### D6 — BIS restrictions on GPUs to China (disruptive) — DONE 2026-12-25
+DONE 2026-12-25: delivered as disruptive deep-dive ch30 (30-bis-remote-access-rule-china.md,
+17 references): §744.24/§742.6 mechanics, 12M TPP threshold, grace period, China share
+collapse (IDC 34%/28%), TrendForce cut, black-market +30%, counter-measures.
 Potential new BIS restrictions: what changed, impact on China and global markets.
 
 ### D7 — open AI-stack map (isagent / hwaccel)

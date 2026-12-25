@@ -646,3 +646,5 @@ verify per `REPORTING`.
   continues per run.
 - 2026-12-25 (user batch D2/D8): quantum-vs-crypto and quantum's pull on logic fabs
   delivered as deep-dive ch29 (sources/29-quantum-crypto-and-fab-impact.md).
+- 2026-12-25 (user batch D6): BIS remote-access rule + China market realignment
+  delivered as deep-dive ch30 (sources/30-bis-remote-access-rule-china.md).
