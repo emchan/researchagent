@@ -42,16 +42,34 @@ research/content wave; work them to empty, closing entries here and recording in
 owning subproject's Steering section. Grouped by likely home:
 
 ### D1 — "openai gpt cyber" research (disruptive / applications)
-Identify the term (OpenAI GPT-class cyber capability reporting? a product?), then
-write a sourced discussion; cross-link ch06/07/08 security deep-dives.
+RESOLVED 2026-12-25: OpenAI **GPT-6.2 Cyber** (released 2026-12-21; Daybreak Red
+program), a cyber-specialized variant of GPT-6.2 Astra. Vendor-reported: ExploitBench
+Plus 82.7% Chrome-renderer RCE (vs Gemini Titanium 63.5%, Claude Mythos 5.2 36.5%),
+ExploitGym 78.3% (75.4% with ASLR/canaries), ScanBench 69.5%; binary/firmware analysis
+without source (built its own emulator mid-investigation); chained six vulns in a network
+appliance to unauthenticated root. Predecessor GPT-6 Cyber (2026-11-05, "Critical"
+rating): 81 high-severity Firefox vulns, 948 Linux-kernel exploit dev (588 previously
+unknown), 304 critical Linux disclosures. Sources: openai.com/index/introducing-gpt-6-2-cyber,
+deploymentsafety.openai.com/gpt-6-2-cyber system card, The Register/SecurityWeek/Reuters
+2026-12-21/22. Content wave pending: fold into disruptive security deep-dives (06/07/08)
++ ch26 cross-links.
 
 ### D2 — AI agents + quantum vs crypto (disruptive / academy appendix)
 How close AI agents and quantum computing are to breaking crypto: Shor timeline vs
 PQC migration state, agent-assisted cryptanalysis, harvest-now-decrypt-later.
 
 ### D3 — "orcacyber" research (identify)
-Locate/identify the term (likely a cyber agent framework or benchmark); resolve then
-fold into the security chapters or a new deep-dive.
+RESOLVED 2026-12-25: **OrcaCyber** (Continuum AI Corp / OrcaRouter gateway; FlashLabs
+Japan exclusive distribution) — autonomous cyber-defense harness + cyber-specialized
+frontier models (OrcaCyber Zero 1.0/1.5, Ultra 1.0, OrcaC2 1.0 decision model).
+Vendor-reported claims: CyberGym Level 1 pass@1 98.01% (1,477/1,507, harness around
+Zero 1.0; leaderboard 3rd behind Lyrie Agent 99.2% and Creation Cyber 98.47%), CVE-Bench
+95.8% (23/24 evaluable), Cybench 100% (39/39 unrestricted), HumanEval+ 93.9%, 1M context;
+all self-reported, not independently audited. Sources: orcacyber.ai, orcarouter.ai,
+Continuum-AI-Corp/OrcaCyber-Harness-CyberGym-Technical-Report (GitHub), prtimes.jp
+2026-10-12/2026-11-10, satyajit.si read-against-the-boards analysis 2026-10-10.
+Content wave pending: same security deep-dive wave as D1; note harness-vs-model score
+conflation (the 98% is the harness, not the model card).
 
 ### D4 — state-snapshot + nondeterminism-fuzz debugging for agents (hwaccel / disruptive)
 Tools that snapshot program state and fuzz nondeterminism so AI agents trigger bugs /
