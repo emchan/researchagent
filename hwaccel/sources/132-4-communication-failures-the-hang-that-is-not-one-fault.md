@@ -1,0 +1,17 @@
+# 4. Communication failures: the hang that is not one fault [#](#4-communication-failures-the-hang-that-is-not-one-fault)
+Collective communication converts any single-rank problem into a whole-job symptom, and the symptom class is deliberately vague:
+
+- **The NCCL watchdog timeout is a catch-all**: anything that makes a rank wait indefinitely on a
+collective — CPU-side hang, GPU hang, CUDA deadlock, invalid collective arguments, mismatched collectives across ranks, hardware/network faults, even a starved dataloader — surfaces as the same "Watchdog caught collective operation timeout" error (PyTorch blog). The most common cause in practice is **data/storage starvation on one rank**, not the fabric (CoreWeave's diagnostic order puts dataloader starvation first). NCCL itself provides no built-in error checking; misuse hangs indefinitely on the GPU.
+
+- **Diagnosis order that works**: read the *other* ranks' logs first (the real failure usually printed
+earlier on one rank than the timeout on the rest); compare per-rank logs to find the divergent collective via `SeqNum`; check `ibstat` for a port at lower width/speed than neighbors (this is the whole answer more often than any tuning knob); size-sweep with `all_reduce_perf -b 8 -e 8G -f 2` and compare busbw against link speed (a curve collapsing at one size is a different fault from a flat low curve); on RoCE, an ECN/PFC mismatch between NIC and switch looks exactly like a hang under load and perfect when idle.
+
+- **Physical-layer signatures**: `vendor err 249` = actively flapping link (up/down during the run);
+`vendor err 129` = transport retries exhausted — and `NCCL_IB_RETRY_CNT` lives in a 3-bit hardware register (max 7): a common setting of 16 is silently truncated to **zero retries**, making a healthy fabric look broken. Rising `SymbolErrorCounter`/`LinkDownedCounter` (perfquery) point at cables/optics; MegaScale's NIC flapping (down for seconds, then up) caused training stalls and speed drops; Meta's RoCE evolution: fragmented rack allocation degraded training >30%, ECMP reassignment after a link failure collided flows fabric-wide, and the durable fixes were uplink over-provisioning + routing evolution + **abandoning DCQCN tuning in favor of receiver-driven traffic admission inside the collective library** (SIGCOMM'24) — the network stopped being the congestion manager.
+
+- **Stragglers**: even a single slow GPU slows thousands (Llama 3); MegaScale's ~10%-slower hosts were
+hardware-inherent (consistent across experiments) and removable; Llama 3 built tools to prioritize suspect communications from selected process groups — investigating a few top suspects usually found the straggler. NVLink failures are especially nasty: NVLink transfers are load/store ops issued by CUDA kernels, so a failed remote GPU or link manifests as **stalled load/store with no error code** (Llama 3).
+
+- **The diagnostic stack**: PyTorch NCCL flight recorder (circular buffer of collective metadata +
+stack traces, auto-exported on watchdog/heartbeat timeout — used pervasively in Llama 3); NCCL active diagnostics (`NCCL_RUN_DIAGNOSTICS=1`: P2P checks, transport validation at communicator init, before app traffic — a failure then points at the system, not the app); `ibdiagnet` fabric-wide topology/routing/error scan; NVIDIA ConnectX triage guides (isolate failure domain: controlled endpoint-to-endpoint RDMA test → reduce workload → fabric triage).

@@ -1,0 +1,6 @@
+# Recommendations for Backend Porting [#](#recommendations-for-backend-porting)
+- **Start with `/dev/nvidia*` pattern**: The CUDA driver is the most widely supported. Porting a GEMM or attention kernel from CUDA → ROCm → Metal typically requires 20–40% of the original effort when using vendor runtimes (cuDNN/MIOpen/oneDNN/ACLNN).
+- **Use vendor runtime substitution**: For backends without dedicated kernels, substitute with:
+- **oneDNN**: GEMM, attention, normalization across CPU/GPU/XPU- **ACLNN**: Ascend/NPU op mapping- **DirectML.dll**: DirectML fallback for CUDA-era kernels- **Gloo/MPI**: Multi-GPU collectives when NCCL/RCCL not available
+- **Kernel authoring checklist (from README step 11)**:
+- Identify the device abstraction/dispatch layer- Implement capability queries (`supports_op`, device properties)- Port or bind a kernel for each family (start with GEMM, quantized matvec, attention, elementwise/norm)- Wire memory management (unified/pinned/host-device/USM)- Register the backend in build files, package metadata and runtime selection- Add correctness tests plus a CUDA/CPU reference fallback- Document remaining gaps in [`docs/kernels.html`](docs/kernels.html) under "Backend coverage gaps"

@@ -176,11 +176,17 @@ def extract(src_html, out_dir):
         chunks = re.split(r'(?=<h2[^>]*>)', raw)
         sections = []
         for chunk in chunks[1:]:
-            m = re.match(r'<h2[^>]*(?:id="([^"]+)")?[^>]*>(.*?)</h2>', chunk, re.S)
+            m = re.match(r'<h2([^>]*)>(.*?)</h2>', chunk, re.S)
             if not m:
                 continue
-            sid = m.group(1) or re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")
-            body = chunk[m.end():]
+            mid = re.search(r'id="([^"]+)"', m.group(1))
+            if mid:
+                sid = mid.group(1)
+            else:
+                text = re.sub(r'<a[^>]*>.*?</a>', "", m.group(2), flags=re.S)
+                text = html.unescape(re.sub(r"<[^>]+>", "", text))
+                sid = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:80] or "section"
+            body = chunk
             sections.append((sid, body))
     os.makedirs(out_dir, exist_ok=True)
     for idx, (sid, body) in enumerate(sections):

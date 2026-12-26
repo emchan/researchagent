@@ -1,0 +1,3 @@
+# 5. Transformers — `git-repos/transformers` [#](#5-transformers--git-repostransformers)
+- **Manifests:** `pyproject.toml`, `setup.py`.- **AI deps (extras):**- `torch>=2.6`, `torchaudio`, `torchvision`, `accelerate>=1.1.0`- `deepspeed>=0.9.3`, `optimum-benchmark>=0.3.0`- `safetensors>=0.8.0`, `tokenizers>=0.23.1,<0.24.0`, `huggingface-hub`, `numpy>=1.17`- Optional runtime integrations: `mlx`, `torch_npu`, `habana_frameworks`, `flash_attn`, `bitsandbytes`, `peft`, `kernels`- **Kernel source:** ★ attention backends dispatch to `flash_attn` (CUDA/ROCm), `flash_attention_3/4`, SDPA (PyTorch native), and `kernels-community` hub kernels; the Python package itself vendors no device kernels.
+<hr>

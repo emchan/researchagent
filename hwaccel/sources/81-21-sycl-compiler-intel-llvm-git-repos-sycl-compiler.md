@@ -1,0 +1,3 @@
+# 21. SYCL Compiler (Intel LLVM) — `git-repos/sycl-compiler` [#](#21-sycl-compiler-intel-llvm--git-repossycl-compiler)
+- **Manifests:** `pyproject.toml` (hatchling), LLVM CMake.- **AI deps:** **LLVM/MLIR** ★, **oneAPI DPC++ SYCL runtime**, Level Zero loader (`UR`), Intel Graphics Compiler (IGC).- **Backend deps:** SYCL/SPIR-V for Intel GPUs (PVC/BMG/CRI), plus CUDA/HIP/Level-Zero adapters in the Unified Runtime (`sycl/`, `unified-runtime/`).- **Kernel source:** ★ the compiler itself generates device code; MLIR dialects (`sycl`, `x86` AMX/Joint-Matrix lowering, `gpu`) and `libomptarget`/offload produce the kernels other projects run.
+<hr>
