@@ -3699,3 +3699,19 @@ Directive:
   sources/NN) + filename links renumbered; generators synced (build_index ONELINE, anatomy
   figure chips, FOUNDATION_ROWS); root README + academy/README curriculum table/prose rewritten;
   academy index (21 chapters), root index, anatomy figure regenerated; gate 0 FAIL.
+
+## 2026-12-24 — generator-migration wave complete + IPU/DPU chapter
+- Last hand-maintained pages migrated to sources+generators on shared `pagegen.py` (md renderer,
+  extractor, shell, id dedupe, script separation, tablewrap/pre overflow CSS): aihw, applications,
+  llm, tensorverify, agentic-ecosystem, hwaccel — all gate 0 FAIL at 375/1600px.
+- hwaccel: search-chrome capture fixed (old page uses unquoted `id=sectionq`), 52 identical duplicate
+  sources deduped (238→186 + new chapter), accidental `](` markdown-link syntax in raw code lines
+  escaped; index now generator-driven (187 sources), gate 0 FAIL.
+- New hwaccel chapter 162: IPU/DPU infrastructure offload across AWS (Nitro/EFA/SRD), Microsoft
+  (Azure Boost DPU, Maia ATL on-die NIC), Google (Intel-co-designed IPU E2000/Mount Evans, Titanium),
+  Meta (switch-level DSF/NSF + FBOSS, no endpoint DPU), NVIDIA BlueField, AMD Pensando/UEC, Intel IPU
+  roadmap, UEC 1.0/1.1 + OCP ESUN/MRC; master/function/transport comparison tables + references.
+- Verified already-implemented (no change needed): disruptive top-level outline nests the 30 deep-dive
+  chapters under one collapsible group (template builder); isagent/isa-sage header chapter chips hidden
+  in both layouts (BACKLOG B3), back-link kept per directive.
+- Waves pushed to main+draft: ad73d6d, febe754, efa1fb0, db0cb58 (+ this log entry).
