@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Shared page machinery for generator-driven subprojects.
+
+House pattern (isagent/disruptive/academy): sources/*.md are the canonical
+content; a helpers/make_*_html.py renders them into index.html (+ a dated copy).
+This module provides the renderer, page shell and migration extractor so each
+subproject generator stays a thin wrapper.
+
+Migration extractor CLI:  python3 pagegen.py extract <old-index.html> <sources-dir>
+"""
+import datetime
+import html
+import os
+import re
+import sys
+
+MODEL = os.environ.get("REPORT_MODEL", "Qwen4 35B A3B")
+MODELNAME = os.environ.get("REPORT_MODELNAME", "qwen4-35B-A3B")
+DATE = os.environ.get("REPORT_DATE", datetime.date.today().isoformat())
+
+
+# ------------------------------------------------------------------ md -> html
+def _inline(text):
+    """Markdown inline syntax -> HTML. Raw HTML tags pass through untouched."""
+    text = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", lambda m: "<em>" + m.group(1) + "</em>", text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
+                  lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
+    return text
+
+
+TBL_CSS = ".tablewrap{overflow-x:auto}"
+
+
+def _table(rows):
+    out = ['<div class="tablewrap"><table>']
+    for i, r in enumerate(rows):
+        tag = "th" if i == 0 else "td"
+        out.append("<tr>" + "".join(f"<{tag}>{_inline(c.strip())}</{tag}>" for c in r) + "</tr>")
+    out.append("</table></div>")
+    return "".join(out)
+
+
+def md_to_html(text, heading_offset=0):
+    """Line-based Markdown renderer; raw HTML lines pass through verbatim."""
+    out = []
+    lines = text.splitlines()
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        s = line.strip()
+        if not s:
+            i += 1
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)$", s)
+        if m:
+            lvl = min(4, len(m.group(1)) + 1 + heading_offset)
+            title = re.sub(r"\[([^\]]*)\]\(#[^)]*\)", "", m.group(2)).strip()
+            out.append(f"<h{lvl}>{_inline(title)}</h{lvl}>")
+            i += 1
+            continue
+        if s.startswith("|"):
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not re.match(r"^[\s:|-]+$", "".join(cells)):
+                    rows.append(cells)
+                i += 1
+            if rows:
+                out.append(_table(rows))
+            continue
+        if s.startswith("```"):
+            buf = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(html.escape(lines[i]))
+                i += 1
+            i += 1
+            out.append("<pre><code>" + "\n".join(buf) + "</code></pre>")
+            continue
+        if s.startswith("- ") or s.startswith("* "):
+            buf = []
+            while i < n and (lines[i].strip().startswith("- ") or lines[i].strip().startswith("* ")):
+                buf.append("<li>" + _inline(lines[i].strip()[2:]) + "</li>")
+                i += 1
+            out.append("<ul>" + "".join(buf) + "</ul>")
+            continue
+        if s.startswith("<"):
+            buf = []
+            while i < n and lines[i].strip() and not re.match(r"^(#{1,4}\s|\||-\s|\*\s|```)", lines[i].strip()):
+                buf.append(lines[i])
+                i += 1
+            out.append("\n".join(buf))
+            continue
+        buf = [s]
+        i += 1
+        while i < n and lines[i].strip() and not re.match(r"^(#|\||-|\*|```|<)", lines[i].strip()):
+            buf.append(lines[i].strip())
+            i += 1
+        out.append("<p>" + _inline(" ".join(buf)) + "</p>")
+    return "\n".join(out)
+
+
+# ------------------------------------------------------------------ extraction
+def cell_text(c):
+    t = re.sub(r"<[^>]+>", "", c)
+    t = html.unescape(t).replace("|", "\\|").replace("\n", " ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _table_to_md(m):
+    tbl = m.group(0)
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, re.S)
+    out = []
+    for ri, r in enumerate(rows):
+        cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.S)
+        out.append("| " + " | ".join(cell_text(c) for c in cells) + " |")
+        if ri == 0:
+            out.append("|" + "---|" * len(cells))
+    return "\n".join(out)
+
+
+def strip_inline(s):
+    s = re.sub(r"<code>(.*?)</code>", lambda m: "`" + re.sub(r"<[^>]+>", "", m.group(1)) + "`", s)
+    s = re.sub(r"<a[^>]*href=\"([^\"]+)\"[^>]*>(.*?)</a>",
+               lambda m: f"[{re.sub(r'<[^>]+>', '', m.group(2))}]({m.group(1)})", s)
+    s = re.sub(r"<strong>(.*?)</strong>", lambda m: "**" + m.group(1) + "**", s)
+    s = re.sub(r"<em>(.*?)</em>", lambda m: "*" + m.group(1) + "*", s)
+    s = re.sub(r"<br\s*/?>", " ", s)
+    return html.unescape(s).strip()
+
+
+def html_to_md(body):
+    tokens = []
+    # page-level scripts live in the generator's PAGE_JS constant, not in sources
+    body = re.sub(r"<script[^>]*>.*?</script>", "", body, flags=re.S)
+
+    def stash(m):
+        tokens.append(m.group(0))
+        return f"\x00RAW{len(tokens) - 1}\x00"
+
+    body = re.sub(r"<svg.*?</svg>|<figure.*?</figure>|<style.*?</style>|<script.*?</script>",
+                  stash, body, flags=re.S)
+    body = re.sub(r'<a[^>]*class="permalink"[^>]*>.*?</a>', "", body, flags=re.S)
+    body = re.sub(r"<h2[^>]*>\s*(.*?)\s*</h2>", lambda m: "# " + strip_inline(m.group(1)),
+                  body, flags=re.S)
+    body = re.sub(r"<h3[^>]*>\s*(.*?)\s*</h3>", lambda m: "## " + strip_inline(m.group(1)),
+                  body, flags=re.S)
+    body = re.sub(r"<h4[^>]*>\s*(.*?)\s*</h4>", lambda m: "### " + strip_inline(m.group(1)),
+                  body, flags=re.S)
+    body = re.sub(r"<table[^>]*>.*?</table>", _table_to_md, body, flags=re.S)
+    body = re.sub(r"<li[^>]*>(.*?)</li>", lambda m: "- " + strip_inline(m.group(1)), body, flags=re.S)
+    body = re.sub(r"</?[ou]l[^>]*>", "", body)
+    body = re.sub(r"<p[^>]*>(.*?)</p>", lambda m: strip_inline(m.group(1)) + "\n", body, flags=re.S)
+    body = re.sub(r"<pre[^>]*><code[^>]*>(.*?)</code></pre>",
+                  lambda m: "```\n" + html.unescape(m.group(1)) + "\n```", body, flags=re.S)
+    for i, t in enumerate(tokens):
+        body = body.replace(f"\x00RAW{i}\x00", t)
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return body.strip() + "\n"
+
+
+def extract(src_html, out_dir):
+    """One-off migration: split a hand-maintained page into sources/NN-<slug>.md.
+
+    Prefers <section id> wrappers; falls back to splitting on top-level <h2>
+    headings for pages that never used section wrappers.
+    """
+    raw = open(src_html, encoding="utf-8").read()
+    sections = re.findall(r'<section id="([^"]+)">(.*?)</section>', raw, re.S)
+    if not sections:
+        chunks = re.split(r'(?=<h2[^>]*>)', raw)
+        sections = []
+        for chunk in chunks[1:]:
+            m = re.match(r'<h2[^>]*(?:id="([^"]+)")?[^>]*>(.*?)</h2>', chunk, re.S)
+            if not m:
+                continue
+            sid = m.group(1) or re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")
+            body = chunk[m.end():]
+            sections.append((sid, body))
+    os.makedirs(out_dir, exist_ok=True)
+    for idx, (sid, body) in enumerate(sections):
+        md = html_to_md(body)
+        path = os.path.join(out_dir, f"{idx:02d}-{sid}.md")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(md)
+    # body-level content outside sections (loose headings/paragraphs) would be
+    # dropped by section-only extraction; capture it as a trailing source.
+    remainder = re.sub(r"<section[^>]*>.*?</section>", "", raw, flags=re.S)
+    remainder = re.sub(r"<(head|nav|header|footer|style|script)[^>]*>.*?</\1>", "",
+                       remainder, flags=re.S)
+    remainder = re.sub(r"</(body|html)>", "", remainder)
+    # keep only content blocks: body-level chrome divs (search bar, toggles)
+    # belong to the generator's CHROME constant, not to sources
+    blocks = re.findall(
+        r"<h[234][^>]*>.*?</h[234]>|<table[^>]*>.*?</table>"
+        r"|<ul[^>]*>.*?</ul>|<ol[^>]*>.*?</ol>|<p[^>]*>.*?</p>",
+        remainder, re.S)
+    loose = html_to_md("\n\n".join(blocks))
+    if loose.strip() and re.search(r"(?m)^#{1,4}\s", loose):
+        with open(os.path.join(out_dir, "99-loose-body.md"), "w", encoding="utf-8") as f:
+            f.write(loose)
+    return len(sections)
+
+
+def capture_css(raw):
+    """Hand-written CSS of a hand-maintained page (first <style> block)."""
+    m = re.search(r"<style>(.*?)</style>", raw, re.S)
+    css = m.group(1) if m else ""
+    return css.split("/* ra-controls")[0]
+
+
+def capture_srcs(raw):
+    """External <script src> URLs (CDN libs) of a hand-maintained page."""
+    return re.findall(r'<script[^>]*src="([^"]+)"', raw)
+
+
+def capture_scripts(raw):
+    """Page-level script bodies except the reader-control ones."""
+    out = []
+    for m in re.finditer(r'<script([^>]*)>(.*?)</script>', raw, re.S):
+        attrs, body = m.group(1), m.group(2)
+        if "ra-init" in attrs or "ra-behavior" in attrs:
+            continue
+        out.append(body)
+    return "\n".join(out)
+
+
+# ------------------------------------------------------------------ page shell
+SHELL_CSS = """__PAGE_CSS__"""
+
+
+def build(base, title, nav_title, subtitle, sections_html, family="book",
+          light=None, dark=None, default_layout="sidebar", extra_css="", scripts="",
+          css="", srcs=(), extra_body=""):
+    """Assemble the full page and write <base>/<slug>-<model>-<date>.html + index.html."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import reader_controls as rc
+    if light is None:
+        light = rc.isa_light() if family in ("hw", "isa") else _book_light()
+    if dark is None:
+        dark = rc.isa_dark() if family in ("hw", "isa") else _book_dark()
+    nav = "".join(f'<li><a href="#{t[0]}">{html.escape(t[1])}</a></li>' for t in sections_html)
+    secs = "".join(f'<section id="{sid}">{body}</section>' for sid, _l, body in sections_html)
+    page = f"""<!DOCTYPE html>
+<html lang="en" data-theme="light" data-layout="sidebar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<style>{css}{extra_css}{TBL_CSS}</style>
+</head>
+<body>
+<nav id="outline" aria-label="{html.escape(nav_title)}">
+<div class="nav-title">{html.escape(nav_title)}</div>
+<ol>{nav}</ol>
+<p class="nav-sub">{html.escape(subtitle)}</p>
+</nav>
+<header class="book">
+<p class="backlink"><a href="../index.html">← Repository index</a></p>
+<h1>{html.escape(title)}</h1>
+<p class="subtitle">{html.escape(subtitle)}</p>
+</header>
+<main id="main">
+{secs}
+</main>
+<footer class="book">
+<p>Generated by <code>helpers/</code> from <code>sources/*.md</code>
+(model {html.escape(MODEL)}, {html.escape(DATE)}).</p>
+</footer>
+</body>
+</html>"""
+    if srcs:
+        page = page.replace("</head>", "".join(
+            f'<script src="{u}"></script>' for u in srcs) + "</head>")
+    page = rc.inject(page, family, light, dark, default_layout=default_layout)
+    if os.environ.get("PG_DEBUG"):
+        print("DBG pre-extra </body>:", page.count("</body>"))
+    if extra_body:
+        page = page.replace("</body>", extra_body + "\n</body>")
+    if os.environ.get("PG_DEBUG"):
+        print("DBG post-extra </body>:", page.count("</body>"))
+    if scripts:
+        page = page.replace("</body>", f"<script>{scripts}</script>\n</body>")
+    if os.environ.get("PG_DEBUG"):
+        print("DBG post-scripts </body>:", page.count("</body>"))
+    slug = os.path.basename(base.rstrip("/"))
+    out = os.path.join(base, f"{slug}-{MODELNAME}-{DATE}.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(page)
+    import shutil
+    shutil.copyfile(out, os.path.join(base, "index.html"))
+    return out
+
+
+def _book_light():
+    return {"--ink": "#17203a", "--muted": "#4a5a7a", "--line": "#d6deef",
+            "--accent": "#0b63d6", "--bg": "#f6f8fc"}
+
+
+def _book_dark():
+    return {"--ink": "#e8ecf4", "--muted": "#9aa7c7", "--line": "#2e3a5c",
+            "--accent": "#7aa2f7", "--bg": "#0f1420"}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[1] == "extract":
+        n = extract(sys.argv[2], sys.argv[3])
+        print(f"extracted {n} sections from {sys.argv[2]} into {sys.argv[3]}")

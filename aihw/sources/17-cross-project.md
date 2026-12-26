@@ -1,0 +1,20 @@
+# Cross-Project Implications
+
+      <div class="takeaways">
+        ### Key Takeaways
+        
+          - Each sibling repository owns a distinct layer: `aihw` owns hardware mechanisms; `llm` owns model architecture; `hwaccel` owns real-repo kernel/driver evidence; `tensorverify` owns ISA-level reasoning; `agentic-ecosystem` owns deployments/racks; `applications` owns domains/benchmarks; `disruptive` owns future trends.
+          - Hardware claims here should be consumed by those repos as the "mechanism layer"; conversely, deployment pain points recorded in `agentic-ecosystem` motivate hardware sections here.
+          - Cross-references link to canonical homes rather than duplicating content (per REPORTING.md).
+        
+      </div>
+
+      <div class="tablewrap scrollmax freeze-first">| Sibling repo | What it owns | What aihw supplies / consumes |
+|---|---|---|
+| ../applications/README.md | Concrete application domains + benchmarks: hardware design, coding agents, generated-kernel optimization, verification, reliability, deployment requirements. | aihw supplies hardware mechanisms + hardware targets; applications consumes them for domain fit and benchmark design. |
+| ../hwaccel/README.md | AI hardware acceleration in real software repositories: kernel families per backend (GEMM, quantized matvec, attention, MoE/grouped GEMM, collectives), driver/device-node APIs, per-project findings (CUDA, ROCm/HIP, SYCL, Vulkan, XLA/TPU, Neuron, AMX/SME…), findings.db. | aihw explains why kernels take the shapes they do (tile shapes, memory hierarchy, coherence); hwaccel provides the empirical kernel evidence that validates those explanations. |
+| ../tensorverify/README.md | ISA-level reasoning: PTX vs SASS, tensor kernel semantics, GEMM accumulation, coherence, data exclusivity, cross-hardware applicability; ISA reference corpus (CDNA3/CDNA5, AMX, SME, TPU, Trainium). | aihw's coherence/ordering/page matrices depend on tensorverify's ISA ground truth; tensorverify's cross-hardware applicability questions motivate aihw's taxonomy. |
+| ../agentic-ecosystem/README.md | Deployments: rack designs (GB200 NVL72 / Vera Rubin, Helios, TPU/Trainium/Maia/MTIA sandboxes), power/memory/interconnect limits (Part III Ch 10–15), customer needs (Ch 4), agentic workloads incl. KV transfer/Takeaways — References + Evidence AppendixReferences preserve reported/estimate/unverified separation for every load-bearing claim.Access dates are recorded because vendor documentation revises silently.Contested cells stay flagged with both readings visible. routing/offload (Part IV). | aihw's interconnect, memory-pool, and acceptance sections feed rack design; agentic-ecosystem records the deployment ledger (e.g., Meta Vistara CXL) that aihw cites. |
+| ../llm/README.md | Popular LLM architectures and trends; model-layer detail (attention variants, MoE, quantization needs). | llm connects hardware mechanisms (KV cache, attention, numerics) to model architecture; aihw keeps model-layer detail out of scope and links here. |
+| ../disruptive/README.md | Upcoming hardware/interconnect/memory/packaging/accelerator/verification trends with timeframe + likely impact + confidence. | aihw checks architecture + source + physical + verification feasibility of disruptive claims (e.g., Z-Angle Memory, CXL 3.x pooled memory, optical I/O, ternary compute). |</div>
+      Table XP.1: Cross-project ownership map. Links are relative paths within the researchagent workspace; they are references, not runtime dependencies of this file.

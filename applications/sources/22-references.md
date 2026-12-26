@@ -1,0 +1,40 @@
+# References + evidence appendix
+References / Table 16 — numbered sources (all accessed 2026-12-08 unless noted)
+
+<div class="tablewrap scrollmax freeze-first">| # | Source | Supports | Access status |
+|---|---|---|---|
+| 1 | AgentKernelArena — arXiv 2605.16819 (AMD; submitted 2026-05-16) | 196 tasks; 6.89×/6.69×/2.13× speedups; unseen-shape correctness drops; agent workflow design | abstract + PDF link checked 2026-12-08 (full text via /pdf/2605.16819) |
+| 2 | τ-bench — arXiv 2406.12045 (Yao, Shinn, Razavi, Narasimhan) | τ-bench design; pass^k | arXiv abstract |
+| 3 | sierra-research/tau2-bench | τ² domains (retail/airline/telecom/banking/KR); voice full-duplex | GitHub repo + releases |
+| 4 | sierra-research/tau-bench | original τ-bench; telecom addition; "use τ²" pointer | GitHub repo |
+| 5 | tbench.ai · laude-institute/terminal-bench · harbor-framework | Terminal-Bench primary sources; 4.1 = 66 tasks, hardened verifiers | secondary boards corroborate count |
+| 6 | snorkel.ai TB leaderboard · llmbenchmark.ai · benchleader.com | board-dependent TB scores (75.7–84.7%) | aggregator boards |
+| 7 | cekura.ai τ-bench explainer | tau2 text pass^1 board (87.9/85.3/84.8) | aggregator — verify vs repo leaderboard |
+| 8 | When Evaluators of AI Agents Disagree — arXiv 2611.14581 | evaluator disagreement on tau2-bench (commit 363133a) | arXiv HTML |
+| 9 | BrowseComp — OpenAI | DR ~51.5% vs o1 9.9%; human 70.8% gave up | vendor page |
+| 10 | DeepResearch Bench · ICLR 2026 proceedings | 100 tasks/22 fields; RACE facets; cited 295 | project page + proceedings PDF |
+| 11 | QUEST — arXiv 2605.24218 | synthetic-task training; Quest-35B 64.6% BrowseComp | arXiv PDF |
+| 12 | PhysicianBench — arXiv 2605.02240 · TeleMedBench 2611.38796 · MedScribe (Vals) · MedConv 2610.08161 | medical benchmark landscape | arXiv/vendor pages |
+| 13 | Omission blindness — arXiv 2608.31016 | judges verify presence, not absence | arXiv HTML |
+| 14 | Ambient scribe scaling — npj Digital Medicine 2026 · PMC13052704 | scribe barriers; documentation review | journal/PMC |
+| 15 | SEC-bench — arXiv 2605.26548 · CVE-Bench (Zhu et al. 2025, cited 157) · CyberExplorer 2602.08023 · SecTest-Eval (OpenReview) | security benchmark families | arXiv/OpenReview/experts.illinois.edu |
+| 16 | ICLR 2026 proceedings (34 zero-days paper) | agent-found zero-days, responsibly disclosed | proceedings PDF |
+| 17 | defending-code-reference-harness · oss-scanner · codex-security | security reference tooling + maturity caveats | GitHub repos |
+| 18 | RTL cluster: VerilogEval v2, RTLLM 2.0, CVDP, ChipBench via LeanHardware 2612.05355; RTL-BenchLS 2606.08976; synthesis-in-the-loop 2603.11287; 2607.22759 | hardware-design benchmarks | arXiv |
+| 19 | Financial: councils.forbes.com (JPMorgan ~$18B, 400+); neuralfactory.ai (450+, ~$1.5B); cnbc.com 2026-10-13 (blocked agents); jpmorgan.com/payments newsroom (controls; Hyundai Card/Kinexys mandate); SSRN 5161209 (AML review) | financial-risk domain facts | press/vendor/academic |
+| 20 | Support: supportrequest.ai/benchmarks; gamut.so; lorikeetcx.ai (195 deployments); myaskai.com (metric naming ±17pts); mavenagi.com (74% rollback); sierra.ai/customers/airtable (80%) | support metrics | vendor/aggregator |
+| 21 | Coding: llmstiger.com; theaggregate.ai (Vals); kaggle.com board (mini-swe-agent 2.4.6, $1.79/task); benchleader.com; tokenando.ai | SWE-bench board spread | aggregator boards |
+| 22 | Regulatory: digital-strategy.ec.europa.eu (GPAI enforcement 2026-08-02); ec presscorner IP_26_1714; congress.gov CRS R48642 | EU AI Act dates; export-control guidance | official/government |</div>
+## Open questions / unchecked
+
+- AgentKernelArena current repo task counts per category (24/148/24 is the README's paper-version record) — recheck github.com/AMD-AGI/AgentKernelArena revision.
+- τ²-bench official leaderboard numbers vs aggregator summaries (cekura/longtermwiki differ: 69.8% best vs 87.9% top).
+- Terminal-Bench 4.1 task count (66) confirmed on secondary boards; confirm on tbench.ai directly.
+- JPMorgan use-case count conflict (400+ vs 450+) — both preserved, never averaged.
+- CVDP/ChipBench scale — not captured this pass.
+- Which support resolution figures are independently reproduced vs vendor-reported — not separable from public sources.
+
+## Evidence vocabulary
+<span class="tag tag-reported">reported</span> = explicitly stated in a named source (vendor, press, leaderboard, paper); records that the claim exists, not that it is true. <span class="tag tag-estimate">estimate</span> = computed or judgment figure traceable to tagged inputs. <span class="tag tag-unverified">unverified</span> = could not confirm from accessible sources in this pass, or contested between sources. Access dates: 2026-12-08 unless noted. No benchmark result in this report was independently reproduced; every score carries its board/harness attribution.
+
+<div class="takeaways"><strong>Takeaways — References + evidence appendix</strong>- Every score carries its board, harness, and date; reported vendor claims are not independently reproduced here.- Unresolved conflicts (counts, leaderboard snapshots) are preserved side by side, never averaged.- Open questions list what was not checkable in this pass and what would resolve each.</div>
