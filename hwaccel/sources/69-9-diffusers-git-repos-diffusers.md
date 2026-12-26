@@ -1,3 +1,0 @@
-# 9. Diffusers — `git-repos/diffusers` [#](#9-diffusers--git-reposdiffusers)
-- **Manifests:** `pyproject.toml`, `setup.py`.- **AI deps:**- **Runtime:** `huggingface-hub`, `numpy`, `safetensors`, `Pillow`, `regex`, `requests`, `filelock`, `importlib_metadata`- **Extras:** `torch>=2.6`, `accelerate>=0.31.0`, `peft>=0.17.0`, `torchsde`, `onnx`, `sentencepiece`, `protobuf`- **Backend deps:** optional `torch_npu` (Ascend), `habana_frameworks` (Gaudi), Intel XPU, MPS — resolved dynamically in `src/diffusers/utils/import_utils.py`.- **Kernel source:** ★ upstream attention processors delegate to PyTorch SDPA / `flash_attn` / xFormers; the package vendors no device kernels of its own.
-<hr>

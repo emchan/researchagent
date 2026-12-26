@@ -425,7 +425,10 @@ PAGE_JS = r"""
  filters();
 })();
 """
-CHROME = r""""""
+CHROME = r"""<div id=findbar><div id=find>
+  <input id=sectionq type=search placeholder="Search all sections (e.g. softmax, SWOT, Metal)" aria-label="Search all sections" autocomplete="off">
+  <ul id=sectionhits role=listbox aria-label="Matching sections" hidden></ul>
+</div></div>"""
 SRCS = []
 TITLE = "Non-CUDA Hardware Optimization — Interactive Findings"
 NAV = "HWACCEL chapters"

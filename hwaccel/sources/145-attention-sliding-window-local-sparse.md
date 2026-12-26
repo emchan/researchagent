@@ -52,7 +52,7 @@ The SYCL sparse path compacts masks and gathers rows/masks for sparse attention 
 
     stream<span class="tok-op">-></span><span class="tok-fn">parallel_for</span>(
         sycl<span class="tok-op">::</span>nd_range<span class="tok-op"><</span><span class="tok-num">1</span><span class="tok-op">></span>(sycl<span class="tok-op">::</span>range<span class="tok-op"><</span><span class="tok-num">1</span><span class="tok-op">></span>(global), sycl<span class="tok-op">::</span>range<span class="tok-op"><</span><span class="tok-num">1</span><span class="tok-op">></span>(WG)),
-        [<span class="tok-op">=</span>](sycl<span class="tok-op">::</span>nd_item<span class="tok-op"><</span><span class="tok-num">1</span><span class="tok-op">></span> item) {
+        [<span class="tok-op">=</span>&#93;((sycl<span class="tok-op">::</span>nd_item<span class="tok-op"><</span><span class="tok-num">1</span><span class="tok-op">></span> item) {
             <span class="tok-kw">const</span> <span class="tok-type">int64_t</span> i <span class="tok-op">=</span> (<span class="tok-type">int64_t</span>) item.<span class="tok-fn">get_global_id</span>(<span class="tok-num">0</span>);
             <span class="tok-kw">if</span> (i <span class="tok-op">>=</span> n_kv <span class="tok-op">||</span> <span class="tok-op">!</span>sycl<span class="tok-op">::</span><span class="tok-fn">isfinite</span>((<span class="tok-type">float</span>) mask[i])) {
                 <span class="tok-kw">return</span>;

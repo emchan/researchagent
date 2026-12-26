@@ -1,7 +1,7 @@
 # Device-capability APIs and call sites (C/C++, static index) [#](#device-capability-apis-and-call-sites-cc-static-index)
 <div class="tablewrap">| Repo | API | Definition (file:line) | Caller line | Caller file:line |
 |---|---|---|---|---|
-| llama-cpp | ggml_backend_dev_supports_op | ggml/include/ggml-backend.h:199 | [op](ggml_backend_dev_t simple_dev) { return ggml_backend_dev_supports_op(simple | ggml/src/ggml-backend-meta.cpp:163 |
+| llama-cpp | ggml_backend_dev_supports_op | ggml/include/ggml-backend.h:199 | [op&#93;((ggml_backend_dev_t simple_dev) { return ggml_backend_dev_supports_op(simple | ggml/src/ggml-backend-meta.cpp:163 |
 | llama-cpp | ggml_backend_dev_supports_op | ggml/include/ggml-backend.h:199 | return ggml_backend_dev_supports_op(backend->device, op); | ggml/src/ggml-backend.cpp:823 |
 | llama-cpp | ggml_backend_dev_supports_op | ggml/include/ggml-backend.h:199 | bool ggml_backend_dev_supports_op(ggml_backend_dev_t device, const struct ggml_t | ggml/src/ggml-backend.cpp:1042 |
 | llama-cpp | ggml_backend_dev_supports_op | ggml/include/ggml-backend.h:199 | bool op_supported = ggml_backend_dev_supports_op(dev, op_tensor); | src/llama-model-loader.cpp:1156 |

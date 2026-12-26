@@ -1,3 +1,0 @@
-# 17. Triton — `git-repos/triton` [#](#17-triton--git-repostriton)
-- **Manifests:** `pyproject.toml`, `setup.py`, `CMakeLists.txt`, `python/requirements.txt`.- **AI deps / build deps:** `setuptools`, `wheel`, `cmake>=3.20,<4.0`, `ninja>=1.11.1`, `nanobind==2.10.2`, `lit`; bundled **LLVM/MLIR** ★.- **Backend deps:** NVIDIA CUDA (`third_party/nvidia`), AMD ROCm (`third_party/amd`), and pluggable backends via `TRITON_PLUGIN_DIRS`; `find_therock_rocm_include_dir` in `setup.py`.- **Kernel source:** ★ Triton compiles Python DSL to PTX/AMDGCN through LLVM; backends in `third_party/{nvidia,amd}/` supply target-specific lowering and runtime drivers.
-<hr>
