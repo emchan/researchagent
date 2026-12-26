@@ -322,13 +322,15 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
 
 
 def _book_light():
-    return {"--ink": "#17203a", "--muted": "#4a5a7a", "--line": "#d6deef",
-            "--accent": "#0b63d6", "--bg": "#f6f8fc"}
+    return {"--ink": "#17203a", "--muted": "#5b6a86", "--line": "#d6deef",
+            "--accent": "#0b63d6", "--bg": "#f6f8fc", "--panel": "#ffffff"}
 
 
 def _book_dark():
-    return {"--ink": "#e8ecf4", "--muted": "#9aa7c7", "--line": "#2e3a5c",
-            "--accent": "#7aa2f7", "--bg": "#0f1420"}
+    return {"--ink": "#e8ecf5", "--muted": "#9fb0cc", "--line": "#2a3550",
+            "--accent": "#5aa9ff", "--bg": "#0f1420", "--panel": "#171e2e",
+            "--panel2": "#1e2740", "--accent2": "#7ee0a3", "--warn": "#ffcf6b",
+            "--bad": "#ff7d7d", "color-scheme": "dark"}
 
 
 if __name__ == "__main__":
