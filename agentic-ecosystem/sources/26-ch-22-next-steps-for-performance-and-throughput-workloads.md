@@ -1,0 +1,68 @@
+[← Back to main report](#main)
+
+Performance planning for agentic workloads in late 2026 is dominated by four physical constraints: HBM4 supply (3–4x commodity DRAM wafer area per bit-equivalent, blended HBM ASP forecast +121–122% YoY into 2027), interconnect bandwidth (NVLink6 260 TB/s vs CX9 28.8 TB/s vs 1.6 Tbps Nitro v7), host memory capacity (DDR5 16Gb chip contract price $8.70 in Oct 2025 → $48 in Sep 2026, +451%), and cooling (120–227 kW per rack for Rubin NVL72, 600 kW class for Kyber). The tables below map workload families to bottleneck and next-step actions.
+
+This chapter is written for buyers and builders who must choose between NVIDIA Rubin, AMD Helios, Intel Xeon 6+, AWS Graviton5/Trainium3, and custom silicon (Google TPU, Microsoft Maia, AWS Trainium). The "bottleneck" column is not a vendor claim; it is a physical limit that every stack must respect. The "memory/interconnect/host/storage/cooling" columns map to the rack design decisions in Ch 11–15.
+
+## Performance/throughput next steps: workload fit and co-design
+
+Ch 22 / Performance/throughput next steps table
+
+| Workload | Bottleneck | Memory | Interconnect | Host | Storage | Cooling |
+|---|---|---|---|---|---|---|
+| Agentic inference (low-latency decode) | Memory bandwidth (HBM4 22 TB/s per Rubin GPU; Groq 3 LPU ~150 TB/s SRAM on-package); KV cache offload to cheaper tiers | reported Rubin 288 GB HBM4 @ 22 TB/s; Groq 3 LPU ~500 MB SRAM/package; Trainium3SR 4 GB SRAM/package (2,200 tok/s/user on 1.1T "Ergo" model) | reported NVLink6 260 TB/s (Rubin rack); Nitro v7 1.6 Tbps/card (AWS); NVLink Fusion opening NVLink to third parties | estimate Arm-based inference head (Graviton5 192 cores); x86 sandbox host (Clearwater Forest 288 E-cores) | estimate NVMe snapshot/restore for session state; CXL memory pooling for KV offload (status: research/demo) | reported 100% liquid-cooled Rubin NVL72 (45°C warm-water inlet); air-cooled Clearwater Forest 330–450 W per socket |
+| Agentic inference (throughput, batch) | HBM capacity (MI450X 288 GB vs MI455X 432 GB downgrade); CoWoS packaging constraint | reported AMD MI455X 432 GB HBM4 (up to 23.3 TB/s per AMD; 19.6 TB/s cited in some coverage — flag discrepancy); MI450X 288 GB (supply-driven downgrade) | reported Helios rack: 72 MI455X + 18 EPYC Venice CPUs, 31 TB HBM4, 1.4 PB/s scale-up bandwidth, up to 2.9 EF FP4 | estimate EPYC "Venice" (Zen 6, TSMC 2nm) as host CPU; Grace CPU (ARM, 88 cores per Rubin rack) | estimate NVMe for checkpoint/fine-tuning data; object storage for training corpus | reported Helios rack power not officially disclosed; assume 120–140 kW class based on GB300 NVL72 baseline (estimate) |
+| Sandbox/orchestration host (CPU-centric) | Core density (288 E-cores per Clearwater Forest socket; 192 cores per Graviton5); PCIe lanes (96 PCIe5 + CXL per Xeon 6+) | reported Clearwater Forest: 12-ch DDR5, up to 384 TB DDR5 per rack (128 sockets, 100 kW rack reference); Graviton5: DDR5 8800 MT/s, 192 MB L3 | estimate CXL memory pooling (status: research/demo); Ethernet/RoCE for sandbox-to-model traffic; NVLink-C2C 1.8 TB/s (Rubin rack internal) | reported Intel Xeon 6+ (288 Darkmont E-cores, LGA 7529, 330–450 W); AWS Graviton5 (192 Neoverse V3 cores, TSMC 3nm, 4 chiplets) | estimate NVMe for warm microVM pool (start/resume latency target: <100 ms); CXL for snapshot tier (unverified) | reported Air-cooled (330–450 W per socket); no liquid required for CPU-only racks |
+| Training/fine-tuning (frontier labs) | Interconnect bandwidth (scale-up vs scale-out); HBM supply constraint (3–4x commodity DRAM wafer area per bit-equivalent) | reported Rubin Ultra NVL576 (2H 2027): eight MGX racks (Kyber), ~600 kW class (unofficial, possibly revised); GB300 NVL72: 132–140 kW (up to 142–155 kW EDPp) | reported NVLink6 260 TB/s (Rubin rack); InfiniBand NDR/XDR or RoCE for scale-out; CX9 28.8 TB/s (Rubin rack) | estimate Vera CPU (88 Arm cores, 176 threads per Rubin rack); EPYC Venice (Zen 6) for AMD racks | estimate High-capacity NVMe for checkpoint storage; parallel filesystem (Lustre/GPFS) for training data | reported Liquid-cooled (Rubin NVL72 100% liquid); facility water loop required for 120–227 kW racks |
+| Custom silicon (TPU, Trainium, Maia, MTIA) | Software maturity (XLA, TorchX, custom compilers); vendor lock-in (TPU on GCP, Trainium on AWS) | reported Google TPU v5p/v6 (HBM capacity not officially disclosed); AWS Trainium3 GA (re:Invent 2026, Dec 2); Trainium3SR SRAM decode (4 GB SRAM/package) | estimate TPU pod interconnect (GCP proprietary); AWS Nitro v7 1.6 Tbps/card; Microsoft Maia (status: unverified) | unverified Maia host CPU (Microsoft custom, status unclear); Trainium3 host (Graviton5 assumed) | estimate GCS/AWS S3 for training data; NVMe for checkpoint (capacity depends on vendor) | unverified Cooling specs not publicly disclosed for TPU/Maia; assume liquid-cooled at rack scale (estimate) |
+
+## Benchmarks for purchase: what to measure, what to trust
+
+Ch 22 / Benchmarks for purchase table
+
+| Benchmark | What it measures | Scoring | Caveats | Use |
+|---|---|---|---|---|
+| MLPerf Inference | Throughput (tokens/sec) and latency (p50/p99) for transformer models; batch size sensitivity | reported Vendor-submitted results; independent submission required for validation | estimate Model variants (ResNet-50, BERT, GPT-J, 3D-UNet, RetinaNet) may not match your workload; batch size and sequence length affect results | Use for initial vendor screening; do not assume MLPerf score predicts your agentic trace performance |
+| MLPerf Training | Time-to-train for fixed model/epoch targets; scale-out efficiency | reported Vendor-submitted; independent validation required | estimate Model variants (ResNet-50, Mask R-CNN, 3D-UNet, GPT-3 175B) may not match frontier lab workloads | Use for training-fleet comparison; assume 20–30% performance gap between MLPerf-optimized and production workloads (estimate) |
+| vLLM / SGLang benchmarks | Throughput for LLM serving (tokens/sec, requests/sec); KV cache efficiency; batch scheduling | estimate Open-source benchmarks; reproducible if hardware/software stack is documented | estimate Sensitive to model size, quantization, and KV cache policy; not standardized across vendors | Use for agentic inference comparison; run your own trace with production model and KV policy |
+| TensorRT-LLM / NVIDIA benchmarks | NVIDIA-optimized inference throughput; latency for specific model/quantization combos | reported Vendor-controlled; optimization flags may not be portable to AMD/Intel | estimate Results assume CUDA/TensorRT stack; not comparable to ROCm/oneAPI without porting | Use as NVIDIA baseline; do not assume portability to AMD/Intel without re-benchmarking |
+| ROCm / AMD benchmarks | AMD-optimized inference throughput; ROCm maturity (vLLM-on-AMD, SGLang-on-AMD) | unverified Fewer independent submissions; ROCm software maturity lags CUDA | estimate vLLM-on-AMD support status varies by model/quantization; test with your stack before committing | Use for Helios rack evaluation; qualify ROCm maturity with your own agentic trace |
+| Intel oneAPI / Gaudi benchmarks | Intel-optimized inference throughput; Gaudi 3 performance vs NVIDIA A100/H100 | reported Intel-controlled; Gaudi 3 pricing (~$125k per 8-card baseboard) reported but not independently verified | estimate Gaudi 3 software stack (SynapseAI) maturity unclear; Falcon Shores cancelled as commercial product | Use for Intel stack evaluation; test SynapseAI maturity before assuming Gaudi 3 is production-ready |
+| AWS Graviton5 / Trainium3 benchmarks | ARM-based CPU inference throughput; Trainium3 training/serving efficiency | reported AWS-controlled; Trainium3SR SRAM decode (2,200 tok/s/user on 1.1T "Ergo" model) is vendor-adjacent | estimate "2.3x efficiency vs x86" claim (AWS) is vendor-adjacent; test with your workload | Use for AWS-native workloads; assume 10–20% performance penalty for porting CUDA-optimized models to Trainium (estimate) |
+
+## Purchase use: workload-to-benchmark mapping
+
+Ch 22 / Purchase use table
+
+| Workload | Benchmarks to run | Rack metrics to report |
+|---|---|---|
+| Agentic inference (low-latency decode) | estimate vLLM/SGLang with production model; Groq 3 LPU decode latency (if available); Trainium3SR SRAM decode (AWS) | estimate Tokens/sec per user; p50/p99 latency; HBM bandwidth utilization; KV cache hit rate; memory capacity headroom |
+| Agentic inference (throughput, batch) | estimate MLPerf Inference; vLLM batch mode; AMD MI455X vs NVIDIA Rubin comparison | estimate Tokens/sec per rack; power per token (kW/token); interconnect bandwidth utilization; batch size sensitivity |
+| Sandbox/orchestration host | estimate Clearwater Forest 288 E-cores vs Graviton5 192 cores; warm microVM start/resume latency | estimate Concurrent sandbox count per rack; memory per sandbox (4 GB target); start/resume latency (<100 ms target); PCIe lane utilization |
+| Training/fine-tuning | estimate MLPerf Training; scale-out efficiency (linear scaling test); checkpoint/restore latency | estimate Time-to-train for fixed epoch target; interconnect bandwidth utilization; HBM capacity headroom; cooling efficiency (kW per GPU) |
+| Custom silicon (TPU, Trainium, Maia) | estimate Vendor-provided benchmarks (TPU v5p/v6, Trainium3, Maia); port CUDA-optimized models and re-benchmark | estimate Performance per dollar (vs NVIDIA baseline); software maturity (compiler, runtime, library support); vendor lock-in risk |
+
+## Vendor next steps: co-design, solution engineering, portability
+
+<div class="cards" role="list" aria-label="Vendor next steps">
+<div class="card" role="listitem" tabindex="0" data-detail="NVIDIA: Vera Rubin NVL144 volume production H2 2026; 3.6 EF FP4/rack, 13 TB HBM4, 260 TB/s NVLink6, 120–130 kW air/liquid per rack. Groq 3 LPU + LPX inference rack (GTC March 2026) for low-latency decode. NVLink Fusion opening NVLink to third parties. DOJ antitrust probe reported Sept 10, 2026.">### NVIDIA <span class="tag tag-reported">reported</span>**Co-design:** Rubin GPU + Vera CPU (88 Arm cores, 176 threads) + CX9 NIC (28.8 TB/s) + NVLink6 (260 TB/s). **Solution engineering:** Groq 3 LPU for decode latency; TensorRT-LLM optimization. **Portability:** NVLink Fusion (vendor lock-in risk).
+</div>
+<div class="card" role="listitem" tabindex="0" data-detail="AMD: MI400/Helios launched July 23, 2026: 72x MI455X + 18 EPYC Venice CPUs, 31 TB HBM4, up to 2.9 EF FP4. OpenAI 6 GW deal (Oct 6, 2025, warrants up to 160M shares, ~$90–100B potential lifetime revenue), Meta 6 GW custom MI450, Anthropic up to 2 GW. ROCm maturity is the bottleneck; vLLM-on-AMD support varies by model/quantization.">### AMD <span class="tag tag-reported">reported</span>**Co-design:** MI455X 432 GB HBM4 + EPYC Venice (Zen 6, TSMC 2nm) + Helios rack. **Solution engineering:** ROCm + vLLM-on-AMD (maturity varies). **Portability:** ROCm vs CUDA (test before committing).
+</div>
+<div class="card" role="listitem" tabindex="0" data-detail="Intel: Clearwater Forest Xeon 6+ launched June 1, 2026: 288 Darkmont E-cores, Intel 18A, LGA 7529, 12-ch DDR5, 96 PCIe5 lanes + CXL. Crescent Island (Xe3P) inference GPU: 160–480 GB LPDDR5X (spec discrepancy), 350 W air-cooled. SambaNova partnership $350M (Feb 2026): GPUs prefill + SambaNova RDU decode + Xeon agent host CPUs.">### Intel <span class="tag tag-reported">reported</span>**Co-design:** Clearwater Forest 288 E-cores + Crescent Island inference GPU + CXL memory pooling. **Solution engineering:** SambaNova RDU decode + disaggregated racks. **Portability:** oneAPI/SynapseAI maturity (unverified).
+</div>
+<div class="card" role="listitem" tabindex="0" data-detail="Arm + AWS: Graviton5 GA June 10, 2026 (192 Neoverse V3 cores, TSMC 3nm, 4 chiplets, PCIe Gen6, DDR5 8800 MT/s); 13 EC2 families by re:Invent 2026 incl. X9g 3 TiB RAM, X9gd 11.4 TB NVMe, C9gn 600 Gbps w/ Nitro v7 1.6 Tbps. Trainium3 GA (re:Invent 2026, Dec 2); Trainium3SR SRAM decode preview (4 GB SRAM/package, 2,200 tok/s/user on 1.1T 'Ergo' model, 5x vs Trainium3); Trainium4 concept upgraded to 10x FP4 vs T3, targeted H2 2027; AWS chip business run-rate &gt;$25B.">### Arm + AWS <span class="tag tag-reported">reported</span>**Co-design:** Graviton5 (192 cores) + Trainium3/Trainium3SR + Nitro v7 (1.6 Tbps/card). **Solution engineering:** AWS-native (EC2, S3, EKS). **Portability:** vendor lock-in (Trainium external sales from 2027).
+</div>
+</div>
+
+Vendor co-design is the dominant strategy in 2026: NVIDIA pairs Rubin GPU with Vera CPU and CX9 NIC; AMD pairs MI455X with EPYC Venice; Intel pairs Clearwater Forest with Crescent Island and SambaNova RDU; AWS pairs Graviton5 with Trainium3 and Nitro v7. Buyers should test portability before committing: ROCm vs CUDA, oneAPI vs CUDA, and custom silicon (TPU, Trainium, Maia) all carry vendor lock-in risk. The "portability" chip above is not a guarantee; it is a checklist of what to qualify.
+
+<div class="takeaways"><strong>Takeaways — Ch 22</strong>
+
+- Performance planning is dominated by physical limits in memory supply, interconnect bandwidth, and host behaviour that every stack must respect regardless of marketing.
+- Benchmarks are only useful for purchase decisions when they measure the buyer's own workload fit, with trust placed in matched and reproducible evidence.
+- Mapping workloads to the right benchmark matters more than chasing a headline leaderboard position across incompatible harnesses.
+- Vendor co-design of paired CPUs, accelerators, and networking is now the dominant pattern, so portability should be tested before committing to any ecosystem.
+</div>
+;</section>
+<section class="chapter" id="ch23" data-part="Part VI">

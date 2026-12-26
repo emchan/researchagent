@@ -30,7 +30,9 @@ def _inline(text):
     return text
 
 
-TBL_CSS = ".tablewrap{overflow-x:auto}"
+TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
+           "code{overflow-wrap:anywhere;word-break:break-word}"
+           "main{overflow-x:clip}")
 
 
 def _table(rows):
@@ -182,6 +184,7 @@ def extract(src_html, out_dir):
             sections.append((sid, body))
     os.makedirs(out_dir, exist_ok=True)
     for idx, (sid, body) in enumerate(sections):
+        body = re.sub(r"</(body|html)>", "", body)
         md = html_to_md(body)
         path = os.path.join(out_dir, f"{idx:02d}-{sid}.md")
         with open(path, "w", encoding="utf-8") as f:
@@ -225,7 +228,8 @@ def capture_scripts(raw):
         if "ra-init" in attrs or "ra-behavior" in attrs:
             continue
         out.append(body)
-    return "\n".join(out)
+    # separate tags: top-level const declarations in two bodies would collide
+    return "\n</script>\n<script>\n".join(out)
 
 
 # ------------------------------------------------------------------ page shell
@@ -275,11 +279,27 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
     if srcs:
         page = page.replace("</head>", "".join(
             f'<script src="{u}"></script>' for u in srcs) + "</head>")
+    if os.environ.get("PG_DEBUG"):
+        print("DBG template </body>:", page.count("</body>"))
     page = rc.inject(page, family, light, dark, default_layout=default_layout)
     if os.environ.get("PG_DEBUG"):
         print("DBG pre-extra </body>:", page.count("</body>"))
+        if page.count("</body>") > 1:
+            open("/tmp/opencode/dbg-body.html", "w", encoding="utf-8").write(page)
     if extra_body:
         page = page.replace("</body>", extra_body + "\n</body>")
+    # dedupe ids: keep first occurrence, drop later duplicates (browser/JS
+    # resolve getElementById to the first anyway)
+    seen_ids = set()
+
+    def _dedupe(m):
+        val = m.group(1)
+        if val in seen_ids:
+            return ""
+        seen_ids.add(val)
+        return m.group(0)
+
+    page = re.sub(r'id="([^"]+)"', _dedupe, page)
     if os.environ.get("PG_DEBUG"):
         print("DBG post-extra </body>:", page.count("</body>"))
     if scripts:
