@@ -44,6 +44,10 @@ HILITE_CSS = (".tok-com{color:#6b7280;font-style:italic}.tok-fn{color:#0b63d6}"
               'html[data-theme="dark"] .tok-num{color:#f0c36b}'
               'html[data-theme="dark"] .tok-str{color:#7ee0a3}')
 
+NARROW_CSS = ("@media(max-width:600px){#search-bar{left:0!important;right:0!important;"
+              "width:auto!important;max-width:100%}#search-bar input{width:100%!important;"
+              "max-width:100%}}")
+
 
 def _table(rows):
     out = ['<div class="tablewrap"><table>']
