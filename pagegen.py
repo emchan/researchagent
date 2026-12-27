@@ -32,6 +32,15 @@ def _inline(text):
 
 TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
            "table th{position:sticky;top:0;z-index:2}")
+
+HILITE_CSS = (".tok-com{color:#6b7280;font-style:italic}.tok-fn{color:#0b63d6}"
+              ".tok-kw{color:#7c3aed;font-weight:600}.tok-num{color:#b45309}"
+              ".tok-str{color:#0e7a41}"
+              'html[data-theme="dark"] .tok-com{color:#9fb0cc}'
+              'html[data-theme="dark"] .tok-fn{color:#7ab5ff}'
+              'html[data-theme="dark"] .tok-kw{color:#c4b5fd}'
+              'html[data-theme="dark"] .tok-num{color:#f0c36b}'
+              'html[data-theme="dark"] .tok-str{color:#7ee0a3}')
            "code{overflow-wrap:anywhere;word-break:break-word}"
            "main{overflow-x:clip}")
 
@@ -290,7 +299,7 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<style>{css}{extra_css}{TBL_CSS}</style>
+<style>{css}{extra_css}{TBL_CSS}{HILITE_CSS}</style>
 </head>
 <body>
 <nav id="outline" aria-label="{html.escape(nav_title)}">
