@@ -51,6 +51,9 @@ PROGRESS = ROOT / "PROGRESS.md"
 # Popular-API price points, USD per 1M tokens (list prices, approximations).
 API_PRICES = {
     "Claude Sonnet-class (e.g. $3/$15 per M)": {"in": 3.0, "out": 15.0, "cache": 0.30},
+    "GPT-6.3 Astra-class (e.g. $8/$40 per M)": {"in": 8.0, "out": 40.0, "cache": 0.40},
+    "GPT-6.2 Sol-class (e.g. $2/$10 per M)": {"in": 2.0, "out": 10.0, "cache": 0.10},
+    "GPT-6 Luna-class (e.g. $0.10/$0.50 per M)": {"in": 0.10, "out": 0.50, "cache": 0.01},
     "GPT-4o-class (e.g. $2.50/$10 per M)": {"in": 2.5, "out": 10.0, "cache": 1.25},
     "Gemini Flash-class (e.g. $0.30/$2.50 per M)": {"in": 0.30, "out": 2.50, "cache": 0.075},
 }
