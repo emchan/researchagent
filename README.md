@@ -131,9 +131,12 @@ links to it. Keep repetition only where it is truly crosscutting or adds a local
 **Publication policy (standing policy, user directive 2026-12-27):** the agent commits only
 to the `draft` branch — commit and push to `origin/draft` freely, no per-commit approval
 needed. `main` is review-gated: never commit to, merge into, or push `main` without explicit
-user review and approval first. The pre-commit hook (`.githooks/pre-commit`, enabled via
-`git config core.hooksPath .githooks`) blocks direct commits to `main`
-(`RESEARCHAGENT_ALLOW_MAIN=1 git commit ...` bypasses it for user-approved operations).
+user review and approval first. The pre-commit hook (`.githooks/pre-commit`) blocks direct
+commits to `main` (`RESEARCHAGENT_ALLOW_MAIN=1 git commit ...` bypasses it for
+user-approved operations). Enable it on every clone with
+`git config core.hooksPath .githooks` — this is set `--global` on the host, so every clone
+of this repo gets the hook, and container agents inherit it because they mount this
+checkout (its `.git/config` carries the setting).
 This replaces the 2026-12-23 "end-of-wave commit/merge/push to main without approval"
 policy.
 Retain project-specific output, evidence vocabulary, artifact, verification, workflow, and
