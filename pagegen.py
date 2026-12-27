@@ -73,6 +73,14 @@ def md_to_html(text, heading_offset=0):
             out.append(f"<h{lvl}>{_inline(title)}</h{lvl}>")
             i += 1
             continue
+        # CSS rule lines inside inline <style> blocks (svg/figure markup in
+        # hand-maintained sources) must pass through verbatim, not be
+        # paragraphized into visible text
+        if ('{' in s and '}' in s and '|' not in s
+                and re.match(r"^[.#@*a-zA-Z][^{]*\{", s)):
+            out.append(line)
+            i += 1
+            continue
         if s.startswith("|"):
             rows = []
             while i < n and lines[i].strip().startswith("|"):
