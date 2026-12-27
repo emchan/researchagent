@@ -242,6 +242,35 @@ def capture_scripts(raw):
 SHELL_CSS = """__PAGE_CSS__"""
 
 
+OUTLINE_FIX_SCRIPT = """<script id="ra-outline-fix">(function(){
+function fix(){
+  var nav=document.getElementById('outline'); if(!nav) return;
+  [].slice.call(nav.children).forEach(function(el){
+    if(el.tagName==='OL'||el.tagName==='UL') nav.removeChild(el);});
+  var seen={};
+  [].slice.call(nav.querySelectorAll('a')).forEach(function(a){
+    var h=a.getAttribute('href'); if(seen[h]) a.remove(); else seen[h]=1;});
+  if(nav.querySelector('details')) return;
+  var degraded=[].slice.call(nav.querySelectorAll('a')).some(function(a){
+    return a.textContent.trim()===(a.getAttribute('href')||'').slice(1);});
+  if(nav.querySelector('a') && !degraded) return;
+  var t=nav.querySelector('div'); var tText=t?t.textContent:'';
+  nav.innerHTML='';
+  if(t){ t.className='nav-title'; nav.appendChild(t); }
+  else if(tText){ var d=document.createElement('div'); d.className='nav-title';
+    d.textContent=tText; nav.appendChild(d); }
+  [].slice.call(document.querySelectorAll('main section')).forEach(function(sec){
+    var h=sec.querySelector('h2')||sec.querySelector('h1');
+    var txt=h?h.textContent.replace(/\\s+/g,' ').trim():sec.id.replace(/[-_]+/g,' ')
+      .replace(/(^|\\s)([a-z])/g,function(m,p,c){return p+c.toUpperCase();});
+    var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=txt;
+    var li=document.createElement('li'); li.appendChild(a); nav.appendChild(li);});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);
+else fix();
+})();</script>"""
+
+
 def build(base, title, nav_title, subtitle, sections_html, family="book",
           light=None, dark=None, default_layout="sidebar", extra_css="", scripts="",
           css="", srcs=(), extra_body=""):
@@ -308,8 +337,30 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
     page = re.sub(r'id="([^"]+)"', _dedupe, page)
     if os.environ.get("PG_DEBUG"):
         print("DBG post-extra </body>:", page.count("</body>"))
+    # recovery: script blocks dropped by the hand->generated migration live in
+    # <page>/helpers/recovered_scripts.js and are appended to PAGE_JS verbatim
+    _rs = os.path.join(base, "helpers", "recovered_scripts.js")
+    if os.path.exists(_rs):
+        scripts = (scripts or "") + "\n" + open(_rs, encoding="utf-8").read()
+    # outline builders captured from hand-maintained pages fall back to the
+    # section id when a section lacks an h2; generated sections title with h1,
+    # so give the fallback an h1 lookup before it degrades to the raw id
+    page = re.sub(r"h2\?h2\.textContent\s*:\s*sec\.id",
+                  "h2?h2.textContent:(sec.querySelector('h1')||{textContent:sec.id}).textContent",
+                  page)
     if scripts:
         page = page.replace("</body>", f"<script>{scripts}</script>\n</body>")
+    # same outline fallback, applied after recovered scripts are appended
+    page = re.sub(r"h2\?h2\.textContent\s*:\s*sec\.id",
+                  "h2?h2.textContent:(sec.querySelector('h1')||{textContent:sec.id}).textContent",
+                  page)
+    # deterministic outline repair: hand-maintained pages carried a static
+    # outline list whose entries degraded to section ids; some pages have no
+    # runtime outline builder at all. This runs last: drop static OL/UL lists,
+    # and rebuild the list from section headings when it is absent or degraded
+    # (pages whose builder emits id-as-text) — but never touch pages whose
+    # builder produces a collapsible <details> group (disruptive pattern).
+    page = page.replace("</body>", OUTLINE_FIX_SCRIPT + "\n</body>")
     if os.environ.get("PG_DEBUG"):
         print("DBG post-scripts </body>:", page.count("</body>"))
     slug = os.path.basename(base.rstrip("/"))
