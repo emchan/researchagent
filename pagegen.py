@@ -31,7 +31,9 @@ def _inline(text):
 
 
 TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
-           "table th{position:sticky;top:0;z-index:2}")
+           "table th{position:sticky;top:0;z-index:2}"
+           "code{overflow-wrap:anywhere;word-break:break-word}"
+           "main{overflow-x:clip}")
 
 HILITE_CSS = (".tok-com{color:#6b7280;font-style:italic}.tok-fn{color:#0b63d6}"
               ".tok-kw{color:#7c3aed;font-weight:600}.tok-num{color:#b45309}"
@@ -41,8 +43,6 @@ HILITE_CSS = (".tok-com{color:#6b7280;font-style:italic}.tok-fn{color:#0b63d6}"
               'html[data-theme="dark"] .tok-kw{color:#c4b5fd}'
               'html[data-theme="dark"] .tok-num{color:#f0c36b}'
               'html[data-theme="dark"] .tok-str{color:#7ee0a3}')
-           "code{overflow-wrap:anywhere;word-break:break-word}"
-           "main{overflow-x:clip}")
 
 
 def _table(rows):
