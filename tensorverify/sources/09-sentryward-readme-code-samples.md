@@ -1,11 +1,11 @@
 Source: [https://github.com/gpu-verifier/sentryward](https://github.com/gpu-verifier/sentryward) README (fetched 2026-12-06)
 
-## bash
+### Shell
 These are the SentryWard install and invocation commands: install the package, then run the synchronization/race/lifetime checks against a kernel library. They illustrate the tool's command-line surface.
 
 <code>pip install sentryward                # the synchronization check, including race freedom
 pip install "sentryward[reference]"   # adds PyTorch for reference equivalence</code></pre>
-## bash
+### Shell
 <p class="code-expl" data-expl="1">This SentryWard example runs the synchronization check (including the well-synchronization and race-freedom obligations) over a kernel, showing the verifier's check categories in one command.
 
 <code># Run the synchronization check, including race freedom

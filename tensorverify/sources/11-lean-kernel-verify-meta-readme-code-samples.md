@@ -1,7 +1,7 @@
 Source: [https://github.com/facebookresearch/lean_kernel_verify](https://github.com/facebookresearch/lean_kernel_verify) README (fetched 2026-12-06)
 
 <a id="code"></a>
-## code
+### Code
 ```
 This lean_kernel_verify (Meta) example shows the input layout — kernel sources plus a case file on a public host — that the PTX→KIR→Lean pipeline consumes to produce its P0/P1 evidence.
 
@@ -22,7 +22,7 @@ lean/KV: every role of every CTA evaluated per input into event traces, then per
   v
 report.md / report.json: a verdict per (variant, input, spec), findings at source file:line</code></pre>
 ```
-## bash
+### Shell
 ```
 <p class="code-expl" data-expl="1">These are the lean_kernel_verify setup commands: clone the repository and run the verification suite, illustrating how Meta's pipeline is invoked from source.
 
@@ -33,7 +33,7 @@ export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean o
 python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
   tests/lean/floor_tile_tail.kir.json --out /tmp/lkv_check</code></pre>
 ```
-## code
+### Code
 ```
 <p class="code-expl" data-expl="1">This is a lean_kernel_verify run log: the pipeline reports 0 failures and 0 errors across its evidence classes, the output format users see when a kernel passes the P0/P1 checks.
 
@@ -42,7 +42,7 @@ python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
 ...
 [lkv] result: FAIL (exit status 1); FAIL: 2 certain violation(s) (P0-3: 2)</code></pre>
 ```
-## bash
+### Shell
 ```
 <p class="code-expl" data-expl="1">This runs the full Lean test suite for the verification harness, the regression entry point for the project's proofs.
 
@@ -50,7 +50,7 @@ python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
 python3 -I tests/ptx/test_translate.py   # PTX translator, pure Python (also the other tests/ptx/test_*.py but test_gpu_*)
 python3 -I tests/e2e/test_e2e.py Unit    # lkv.py's reading of Lean's output, its report and command line</code></pre>
 ```
-## code
+### Code
 ```
 <p class="code-expl" data-expl="1">This shows the agent-skill packaging (SKILL.md) that wraps the same verification workflow for AI coding agents, illustrating how the harness is exposed to automated tooling.
 

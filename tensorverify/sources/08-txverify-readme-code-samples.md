@@ -1,7 +1,7 @@
 Source: [https://github.com/mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify) README (fetched 2026-12-06)
 
 <a id="bash"></a>
-## bash
+### Shell
 These are the TxVerify build/run commands: fetch the Lean cache, then run the build script that verifies the compiled PTX of the target kernels. They show how a user invokes the verifier end-to-end.
 
 ```

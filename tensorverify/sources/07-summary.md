@@ -218,10 +218,10 @@ Code: This Triton-style tiled loop performs a row-wise reduction (softmax numera
 ## 13. FlashAttention forward kernel skeleton (sm_90)
 <p class="src">Source: TensorLean paper — [arXiv:2612.05654v1](https://arxiv.org/html/2612.05654v1) (annotation macros stripped)
 
-T<div class="takeaways">**Takeaways — TxVerify**- TxVerify verifies compiled production kernels at the PTX level.- Race-freedom and functional correctness are stated against the same spec layer as other tools.- README samples are starting points; claims need the paper's evaluation context.</div>
-his is the FlashAttention forward-kernel skeleton for sm_90 (Hopper): shared-memory tiling, the online softmax state (running max m and sum d), and the rescaling step when a new block raises the maximum. It is the kernel class whose synchronization the paper's mbarrier propositions govern.
+This is the FlashAttention forward-kernel skeleton for sm_90 (Hopper): shared-memory tiling, the online softmax state (running max m and sum d), and the rescaling step when a new block raises the maximum. It is the kernel class whose synchronization the paper's mbarrier propositions govern.
 
-Code: void FlashAttnFwdSm90(...) {
+<div class="takeaways">**Takeaways — TxVerify**- TxVerify verifies compiled production kernels at the PTX level.- Race-freedom and functional correctness are stated against the same spec layer as other tools.- README samples are starting points; claims need the paper's evaluation context.</div>
+
 
 ```
 void FlashAttnFwdSm90(...) {

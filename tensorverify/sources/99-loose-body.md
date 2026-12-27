@@ -688,10 +688,10 @@ Code: This Triton-style tiled loop performs a row-wise reduction (softmax numera
 ## 13. FlashAttention forward kernel skeleton (sm_90)
 <p class="src">Source: TensorLean paper — [arXiv:2612.05654v1](https://arxiv.org/html/2612.05654v1) (annotation macros stripped)
 
-T<div class="takeaways">**Takeaways — TxVerify**- TxVerify verifies compiled production kernels at the PTX level.- Race-freedom and functional correctness are stated against the same spec layer as other tools.- README samples are starting points; claims need the paper's evaluation context.</div>
-his is the FlashAttention forward-kernel skeleton for sm_90 (Hopper): shared-memory tiling, the online softmax state (running max m and sum d), and the rescaling step when a new block raises the maximum. It is the kernel class whose synchronization the paper's mbarrier propositions govern.
+This is the FlashAttention forward-kernel skeleton for sm_90 (Hopper): shared-memory tiling, the online softmax state (running max m and sum d), and the rescaling step when a new block raises the maximum. It is the kernel class whose synchronization the paper's mbarrier propositions govern.
 
-Code: void FlashAttnFwdSm90(...) {
+<div class="takeaways">**Takeaways — TxVerify**- TxVerify verifies compiled production kernels at the PTX level.- Race-freedom and functional correctness are stated against the same spec layer as other tools.- README samples are starting points; claims need the paper's evaluation context.</div>
+
 
 <code>void FlashAttnFwdSm90(...) {
   __shared__ mbarrier bar_V, bar_O; // init: phase = 0
@@ -701,8 +701,7 @@ Code: void FlashAttnFwdSm90(...) {
 # TxVerify — README code samples
 <p class="src">Source: [https://github.com/mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify) README (fetched 2026-12-06)
 
-## bash
-
+### Shell
 These are the TxVerify build/run commands: fetch the Lean cache, then run the build script that verifies the compiled PTX of the target kernels. They show how a user invokes the verifier end-to-end.
 
 <code>lake exe cache get
@@ -717,13 +716,12 @@ pre-commit run --all-files                      # text checks, quotes, lint</cod
 # SentryWard — README code samples
 <p class="src">Source: [https://github.com/gpu-verifier/sentryward](https://github.com/gpu-verifier/sentryward) README (fetched 2026-12-06)
 
-## bash
-
+### Shell
 These are the SentryWard install and invocation commands: install the package, then run the synchronization/race/lifetime checks against a kernel library. They illustrate the tool's command-line surface.
 
 <code>pip install sentryward                # the synchronization check, including race freedom
 pip install "sentryward[reference]"   # adds PyTorch for reference equivalence</code></pre>
-## bash
+### Shell
 <p class="code-expl" data-expl="1">This SentryWard example runs the synchronization check (including the well-synchronization and race-freedom obligations) over a kernel, showing the verifier's check categories in one command.
 
 <code># Run the synchronization check, including race freedom
@@ -802,8 +800,7 @@ lake build</code></pre>
 # lean_kernel_verify (Meta) — README code samples
 <p class="src">Source: [https://github.com/facebookresearch/lean_kernel_verify](https://github.com/facebookresearch/lean_kernel_verify) README (fetched 2026-12-06)
 
-## code
-
+### Code
 This lean_kernel_verify (Meta) example shows the input layout — kernel sources plus a case file on a public host — that the PTX→KIR→Lean pipeline consumes to produce its P0/P1 evidence.
 
 <code>kernel sources + case file (public host entry point, config, small concrete inputs)
@@ -822,7 +819,7 @@ lean/KV: every role of every CTA evaluated per input into event traces, then per
   |  the theorem KV.Holds .<spec> kernel input or its negation
   v
 report.md / report.json: a verdict per (variant, input, spec), findings at source file:line</code></pre>
-## bash
+### Shell
 <p class="code-expl" data-expl="1">These are the lean_kernel_verify setup commands: clone the repository and run the verification suite, illustrating how Meta's pipeline is invoked from source.
 
 <code>git clone [https://github.com/facebookresearch/lean_kernel_verify](https://github.com/facebookresearch/lean_kernel_verify)
@@ -831,20 +828,20 @@ export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean o
 
 python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
   tests/lean/floor_tile_tail.kir.json --out /tmp/lkv_check</code></pre>
-## code
+### Code
 <p class="code-expl" data-expl="1">This is a lean_kernel_verify run log: the pipeline reports 0 failures and 0 errors across its evidence classes, the output format users see when a kernel passes the P0/P1 checks.
 
 <code>[lkv] lean 1/2 pipeline_ok: 0 FAIL, 0 ERROR, 0 UNDECIDED, 15 notes (0.4 s)
 [lkv] lean 2/2 floor_tile_tail: 2 FAIL, 0 ERROR, 0 UNDECIDED, 0 notes (0.5 s)
 ...
 [lkv] result: FAIL (exit status 1); FAIL: 2 certain violation(s) (P0-3: 2)</code></pre>
-## bash
+### Shell
 <p class="code-expl" data-expl="1">This runs the full Lean test suite for the verification harness, the regression entry point for the project's proofs.
 
 <code>tests/lean/run_all.sh                    # Lean layer: verdicts, counterexamples and notes of every KIR fixture
 python3 -I tests/ptx/test_translate.py   # PTX translator, pure Python (also the other tests/ptx/test_*.py but test_gpu_*)
 python3 -I tests/e2e/test_e2e.py Unit    # lkv.py's reading of Lean's output, its report and command line</code></pre>
-## code
+### Code
 <p class="code-expl" data-expl="1">This shows the agent-skill packaging (SKILL.md) that wraps the same verification workflow for AI coding agents, illustrating how the harness is exposed to automated tooling.
 
 <code>SKILL.md       the same workflow as an Agent Skill, for coding agents
