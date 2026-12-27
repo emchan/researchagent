@@ -16,7 +16,8 @@ Deep research / Figure 3 — BrowseComp-style solve rates (reported, different b
 </div>
 Deep research / Table 6 — benchmark families
 
-<div class="tablewrap scrollmax freeze-first">| Benchmark | What it measures | Known results (reported) | Caveats |
+<div class="tablewrap scrollmax freeze-first">
+| Benchmark | What it measures | Known results (reported) | Caveats |
 |---|---|---|---|
 | BrowseComp (OpenAI) | hard browsing/research questions | DR ~51.5%; o1-no-browse 9.9% | vendor board; question set public |
 | DeepResearch Bench | report generation + web retrieval, RACE 5-facet | ICLR 2026, cited 295; 100 tasks, 22 fields | judge-based scoring; contamination surface |

@@ -7,7 +7,8 @@ semantics of the used fragment in Lean; <b>(R3)</b> build the target’s happens
 numerical semantics (rounding rules, accumulation order, tolerance); and <b>(R6)</b> re-state the trust boundary.
 Table 6.1 scores each target on these steps; the subsections discuss the interesting cases.
 
-<div class="tablewrap scrollmax freeze-first">| Target | R1 contract | R2 semantics | R3 concurrency model | R4 tensor spec | R5 numerics | Key obstacle |
+<div class="tablewrap scrollmax freeze-first">
+| Target | R1 contract | R2 semantics | R3 concurrency model | R4 tensor spec | R5 numerics | Key obstacle |
 |---|---|---|---|---|---|---|
 | AMD CDNA 3/5 | ✓ | ✓ | ✓ | ✓ | ● | CDNA3: wave64 + MFMA synchronous semantics simplify the happens-before model; CDNA5: wave32 + WMMA + async vector memory load/store (§10.8, ASYNCcnt) + Tensor DMA (TENSORcnt); FP formats (FP8/FP6/FP4 block scaling on CDNA5) need new round-off rules |
 | Intel GPU (vISA) | ✓ | ✓ | ● | ✓ | ● | vISA is a documented virtual ISA (DPAS systolic, LSC/SVM, BARRIER/FENCE family); the vISA→Xe lowering is the un-contracted step, mirroring PTX→SASS |
@@ -59,7 +60,8 @@ over VL (as TensorLean parameterizes over shapes) for the proof to transfer acro
 
 <a id="6-4-focus-areas-across-hardware"></a>
 ## 6.4 Focus areas across hardware
-<div class="tablewrap scrollmax freeze-first">| Focus area | Hardest targets | What the formal methods contribute | Residual risk after proof |
+<div class="tablewrap scrollmax freeze-first">
+| Focus area | Hardest targets | What the formal methods contribute | Residual risk after proof |
 |---|---|---|---|
 | Data movement | CDNA 3 (no TMA), TPU/Trainium (DMA engines, scatter-gather lists) | Layout-aware footprints (SentryWard swizzle-aware overlap), TMA byte-count phase accounting (TensorLean), DMA semaphore models | Microarchitectural timing of DMA completion; compiler-inserted syncs (Trainium/TPU) are trusted |
 | Kernel fusion | All: fusion duplicates code across kernels (18 of TensorLean’s 66 bugs were duplicated-code bugs) | Tensor-level specs shared across instances; per-instance layouts as cases; bug-amplification analysis (Types 1–4) | Fused kernels change synchronization structure; each fusion variant re-enters the Uniform/NotLapped conditions |

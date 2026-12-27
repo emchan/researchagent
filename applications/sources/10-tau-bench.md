@@ -5,7 +5,8 @@ The signature metric is **pass^k**: the fraction of tasks solved in *all k* cons
 
 τ-bench / Table 11 — what τ-bench does and does not establish
 
-<div class="tablewrap scrollmax freeze-first">| Establishes | Does NOT establish |
+<div class="tablewrap scrollmax freeze-first">
+| Establishes | Does NOT establish |
 |---|---|
 | controlled reliability (pass^k) under known policy + simulated users | real-customer satisfaction |
 | policy adherence on modeled domains | legal compliance in unmodeled jurisdictions |

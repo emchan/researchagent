@@ -173,7 +173,8 @@ OS-sandbox harnesses keep the host's toolchain but bound writes/network; approva
 harnesses rely on human gates. For this repo's own runs (podman goal-mode) we are
 container-first by design.
 
-<div class="tablewrap scrollmax freeze-first">| Harness | Containerized by default? | Container lifecycle | Default isolation mechanism | Notes |
+<div class="tablewrap scrollmax freeze-first">
+| Harness | Containerized by default? | Container lifecycle | Default isolation mechanism | Notes |
 |---|---|---|---|---|
 | OpenHands | Yes | Long-running per conversation: on-demand container, idle-TTL stop (default 20 min) with transparent resume; enterprise adds idle pause, 12 h session cap, delete-after | Docker sandbox (default & recommended runtime) | Agent server runs in-container; mounts bound what it sees |
 | SWE-agent | Yes | Short-lived per task: container reset to clean state between attempts, torn down at task end | Docker container | Execution environment is a container by design |

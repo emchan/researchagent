@@ -1,5 +1,6 @@
 # Cross-project contributors [#](#cross-project-contributors)
-<div class="tablewrap">| Author | Findings | Projects | Backends | Contact domain |
+<div class="tablewrap">
+| Author | Findings | Projects | Backends | Contact domain |
 |---|---|---|---|---|
 | Wang, Yi | 22 | tgi (19), diffusers (2), transformers (1) | xpu, ipex, hpu, oneapi | intel.com |
 | Chenggang Zhao | 7 | deep-gemm (4), deep-ep (3) | cuda | deepseek.com |

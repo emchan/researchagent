@@ -5,7 +5,8 @@ The strongest documented control pattern is the **digitally signed agent mandate
 
 Financial risk / Table 3 — correctness checks (beyond plausible prose)
 
-<div class="tablewrap scrollmax freeze-first">| Check class | What can go wrong | Documented control | Evidence |
+<div class="tablewrap scrollmax freeze-first">
+| Check class | What can go wrong | Documented control | Evidence |
 |---|---|---|---|
 | Numerical accuracy | wrong formula, wrong period, unit errors | recompute from source lineage; reconciliation against ledger | reported SSRN AML/risk review |
 | Data lineage & temporal validity | stale market data; point-in-time violations | as-of joins; provenance columns | estimate (standard practice, not vendor-confirmed) |

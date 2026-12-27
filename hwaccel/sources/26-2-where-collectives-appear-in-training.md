@@ -1,7 +1,8 @@
 # 2. Where collectives appear in training [#](#2-where-collectives-appear-in-training)
 Training is where collectives were first unavoidable. Each parallelism strategy maps to a different collective, and real training runs use several at once.
 
-<div class="tablewrap">| Parallelism | What is communicated | Collective | Frequency | Sensitivity |
+<div class="tablewrap">
+| Parallelism | What is communicated | Collective | Frequency | Sensitivity |
 |---|---|---|---|---|
 | Data parallel (DP) | Gradient buckets | All-reduce | Once per optimizer step, overlapped with backward | Bandwidth; bucket size ~25 MB |
 | ZeRO-1/2 | Gradients and optimizer state | Reduce-scatter, all-gather | Per step | Bandwidth; overlaps with backward |

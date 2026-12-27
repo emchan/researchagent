@@ -1,7 +1,8 @@
 # 2. Modes of operation decide who trusts whom [#](#2-modes-of-operation-decide-who-trusts-whom)
 Per the BlueField BSP modes-of-operation table:
 
-<div class="tablewrap">| Mode | Host trust | What it means for container isolation |
+<div class="tablewrap">
+| Mode | Host trust | What it means for container isolation |
 |---|---|---|
 | NIC mode | host-trusted | BlueField Arm cores inactive; device is a ConnectX-class adapter; isolation is host-kernel software only |
 | DPU mode | host-trusted | Arm cores active (ECPF); all host↔network traffic passes through representors on the Arm subsystem ("slow path"); the DPU control plane manages NIC resources |

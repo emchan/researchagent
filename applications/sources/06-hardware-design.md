@@ -3,7 +3,8 @@ Agentic hardware design spans CPU/GPU/accelerator/FPGA/ASIC/SoC/chiplet work and
 
 Hardware design / Table 7 — benchmark comparison
 
-<div class="tablewrap scrollmax freeze-first">| Benchmark | Tasks / scale | Verification depth | What passing proves | Source |
+<div class="tablewrap scrollmax freeze-first">
+| Benchmark | Tasks / scale | Verification depth | What passing proves | Source |
 |---|---|---|---|---|
 | VerilogEval v1/v2 | 156/156/143 designs (10–50 LoC) | testbench pass | functional correctness on tested cases only | reported (Liu et al. 2023; CorrectRTL survey arXiv 2610.24977) |
 | RTLLM v1.1/v2 | 50 designs each | testbench + synthesis | medium-complexity generation | reported (Lu et al., ASP-DAC) |

@@ -57,7 +57,8 @@ provided statements are parameterized over SME’s scalable VL.
 ## 7.4 Challenges of formally verifying each ISA, ranked by difficulty
 The ranking below is an assessment made for this survey (1 = easiest to verify formally, 5 = hardest). It reflects the size of the semantic contract a verifier must capture, not the availability of tooling alone — note how the two rankings diverge for NVIDIA PTX, which has the largest hazard surface but the most mature tooling.
 
-<div class="tablewrap scrollmax freeze-first">| Rank | ISA / family | Key challenges of formal verification | Difficulty (assessed) | Why / mitigations |
+<div class="tablewrap scrollmax freeze-first">
+| Rank | ISA / family | Key challenges of formal verification | Difficulty (assessed) | Why / mitigations |
 |---|---|---|---|---|
 | 1 | Arm SME | Streaming-mode state transitions (SMSTART/SMSTOP, SVCR, PSTATE.SM); ZA outer-storage accumulator semantics; SVE vector-length scalability; interaction with the Arm memory model | 2 / 5 | Matrix extension is single-threaded per processing element, so the warp-race class of bugs does not exist; mode transitions are documented state changes, not interleavings |
 | 1 | Intel Xeon AMX | Tile coherence with ordinary memory (tile loads/stores vs. cache); tile configuration state; floating-point accumulation order in tile matrix-multiply-accumulate | 2 / 5 | Tile ops are single-threaded per core — the concurrency problem collapses to ordinary SMP coherence; documented tile semantics (TM0–TM7) |

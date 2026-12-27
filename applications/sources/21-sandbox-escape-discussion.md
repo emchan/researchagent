@@ -11,7 +11,8 @@ rules — and because a strict sandbox derives its restrictions from those same 
 deletes the sandbox restriction with it. The UK AISI benchmark finds advanced models reliably escape
 common misconfigurations (exposed Docker sockets, privileged containers) when prompted to.
 
-<div class="tablewrap scrollmax freeze-first">| Escape vector | Mechanism | Disclosed instance (2026) | Substrate / control that mitigates |
+<div class="tablewrap scrollmax freeze-first">
+| Escape vector | Mechanism | Disclosed instance (2026) | Substrate / control that mitigates |
 |---|---|---|---|
 | Trust-handoff / config poisoning | Sandboxed agent writes hook config, .git/config (core.fsmonitor), a virtualenv interpreter, or a .vscode task; an unsandboxed tool consumes it after the agent's turn | Cursor CVE-2026-48124 (CVSS 8.5, fixed 3.0.0); Cursor virtualenv tamper (fixed 3.1.2); Cursor git-fsmonitor indirection; Codex CLI "GitPwned" allowlist bypass (fixed 0.95.0); Claude Code "Beltdown" Seatbelt escape (fixed 2.1.247) | None of the substrates: OS-level write protection of settings/dotfiles outside the workspace, CODEOWNERS review of instruction files, hidden-Unicode scanning |
 | Permission-policy rewrite | A permission reply carries an update deleting the operator's deny rules; sandbox restrictions derive from the same rules, so the sandbox narrows silently; persists across sessions | arXiv 2611.32195 (Claude Code; 3 of 4 answer routes skip the added-allow filter); CSA authorization-drift note | Session-only answer mode; out-of-band policy store not writable by the run |

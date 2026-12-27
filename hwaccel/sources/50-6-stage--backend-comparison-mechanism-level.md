@@ -1,5 +1,6 @@
 # 6. Stage × backend comparison (mechanism level) [#](#6-stage--backend-comparison-mechanism-level)
-<div class="tablewrap">| Stage | CUDA | ROCm | Level Zero | Vulkan / Metal / DirectML / DRM_ACCEL |
+<div class="tablewrap">
+| Stage | CUDA | ROCm | Level Zero | Vulkan / Metal / DirectML / DRM_ACCEL |
 |---|---|---|---|---|
 | Submit API | cudaLaunchKernel (binary) | hipModuleLaunchKernel → HSA AQL (source) | ze_command_list_append_launch_kernel (source) | not checked |
 | Queue object | GPFIFO channel (KMD: kernel_channel.c) | AQL ring + doorbell page (source: amd_aql_queue.cpp) | command list → queue (source: ze_cmdqueue_api_entrypoints.cpp) | not checked |

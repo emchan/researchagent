@@ -5,7 +5,8 @@ The dominant error class is now characterized: **omission** — information the 
 
 Medical / Table 5 — benchmark landscape
 
-<div class="tablewrap scrollmax freeze-first">| Benchmark / resource | What it measures | Scale | Status | Source |
+<div class="tablewrap scrollmax freeze-first">
+| Benchmark / resource | What it measures | Scale | Status | Source |
 |---|---|---|---|---|
 | PhysicianBench | physician tasks grounded in real EHR environments | not captured here | research (arXiv 2605.02240) | arXiv |
 | TeleMedBench | multi-turn tool-use in telemedicine | 996 cases (579 public split; NEJM/BMJ case reports + MedEdPORTAL) | research (arXiv 2611.38796) | arXiv HTML |

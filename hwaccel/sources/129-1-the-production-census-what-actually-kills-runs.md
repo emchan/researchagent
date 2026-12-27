@@ -1,7 +1,8 @@
 # 1. The production census: what actually kills runs [#](#1-the-production-census-what-actually-kills-runs)
 Llama 3 405B pre-training (16,384 H100s, 54-day snapshot): **466 job interruptions, 419 unexpected, ~78% confirmed/suspected hardware**; GPU-related issues are 58.7% of the unexpected set. That is a floor of **17.3% all-cause interruptions per GPU-year** — roughly one interruption every three hours at that scale — yet the team held >90% effective training time with manual intervention required only three times, because detection/restart was automated.
 
-<div class="tablewrap">| Component (Meta Table 5) | Count | % of 419 | Notes |
+<div class="tablewrap">
+| Component (Meta Table 5) | Count | % of 419 | Notes |
 |---|---|---|---|
 | Faulty GPU (incl. NVLink) | 148 | 30.1% | the largest single category |
 | GPU HBM3 memory | 72 | 17.2% | ECC-correctable vs uncorrectable mix |

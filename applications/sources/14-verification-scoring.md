@@ -3,7 +3,8 @@ The 2026 evaluation stack converges on layered verification: unit checks → dif
 
 Verification / Table 14 — method taxonomy
 
-<div class="tablewrap scrollmax freeze-first">| Method | Establishes | Used by | Limit |
+<div class="tablewrap scrollmax freeze-first">
+| Method | Establishes | Used by | Limit |
 |---|---|---|---|
 | Test-suite pass | correctness on tested cases | SWE-bench, VerilogEval, TB verifiers | test gaming; unseen cases |
 | Differential testing | agreement with reference impl. | AgentKernelArena correctness gates | reference may share the bug |

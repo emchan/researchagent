@@ -1,7 +1,8 @@
 # Failure modes + bug / issue ledger
 Failure ledger / Table 15 — documented failure modes
 
-<div class="tablewrap scrollmax freeze-first">| # | Failure mode | Domain | Where documented | Severity | Status |
+<div class="tablewrap scrollmax freeze-first">
+| # | Failure mode | Domain | Where documented | Severity | Status |
 |---|---|---|---|---|---|
 | 1 | Shape hardcoding → unseen-configuration correctness drops | kernel agents | AgentKernelArena abstract (arXiv 2605.16819) | high | reported |
 | 2 | Metric-definition instability (±17 points by name) | customer support | myaskai benchmark report | high | reported |

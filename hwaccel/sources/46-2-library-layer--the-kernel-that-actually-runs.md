@@ -1,5 +1,6 @@
 # 2. Library layer — the kernel that actually runs [#](#2-library-layer--the-kernel-that-actually-runs)
-<div class="tablewrap">| Library | Entry point | Selection mechanism | Source status |
+<div class="tablewrap">
+| Library | Entry point | Selection mechanism | Source status |
 |---|---|---|---|
 | cuBLAS / cuBLASLt | cublasGemmEx, cublasLtMatmul | cublasLtMatmulAlgoGetHeuristic (pytorch CUDABlas.cpp:617) | binary only (NVIDIA ships no source for these) |
 | cuDNN | frontend graph cudnnBackendExecute (pytorch Conv_v8.cpp:423); SDPA graph (cudnn/MHA.cpp) | plan cache + heuristic | binary only |

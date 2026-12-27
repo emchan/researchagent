@@ -1,7 +1,8 @@
 # References + evidence appendix
 References / Table 16 — numbered sources (all accessed 2026-12-08 unless noted)
 
-<div class="tablewrap scrollmax freeze-first">| # | Source | Supports | Access status |
+<div class="tablewrap scrollmax freeze-first">
+| # | Source | Supports | Access status |
 |---|---|---|---|
 | 1 | AgentKernelArena — arXiv 2605.16819 (AMD; submitted 2026-05-16) | 196 tasks; 6.89×/6.69×/2.13× speedups; unseen-shape correctness drops; agent workflow design | abstract + PDF link checked 2026-12-08 (full text via /pdf/2605.16819) |
 | 2 | τ-bench — arXiv 2406.12045 (Yao, Shinn, Razavi, Narasimhan) | τ-bench design; pass^k | arXiv abstract |

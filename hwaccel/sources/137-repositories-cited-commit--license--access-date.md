@@ -1,7 +1,8 @@
 # Repositories cited (commit + license + access date) [#](#repositories-cited-commit--license--access-date)
 All commits are `git -C <repo> rev-parse HEAD` as of 2026-12-08/09; accessed date 2026-12-08/09 for every row.
 
-<div class="tablewrap">| Repo | HEAD commit | HEAD date | License (file) | Backend(s) represented here |
+<div class="tablewrap">
+| Repo | HEAD commit | HEAD date | License (file) | Backend(s) represented here |
 |---|---|---|---|---|
 | llama-cpp | 713fee7fb05ceb2d5850dece2233019254da2055 | 2026-12-01 | MIT (LICENSE) | CUDA, HIP (build-time hipify), SYCL, Vulkan, OpenCL, Metal, WebGPU, CPU/AMX, CANN/ACLNN, MUSA (wrapper), Hexagon/Ethos-U/zDNN (vendor wrappers), RPC |
 | pytorch | 80de7d1100e5d566c62be25bc8ccaf92ca9a32f4 | 2026-11-30 | BSD-style (LICENSE) | CUDA, ROCm/HIP (CK), XPU, CPU |

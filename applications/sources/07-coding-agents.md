@@ -17,7 +17,8 @@ Coding agents / Figure 4 — SWE-bench Verified top score by board (reported, No
 </div>
 Coding agents / Table 8 — reference implementations & sources (from the project README)
 
-<div class="tablewrap scrollmax freeze-first">| Implementation | What it is | Check before relying on it |
+<div class="tablewrap scrollmax freeze-first">
+| Implementation | What it is | Check before relying on it |
 |---|---|---|
 | Claude Code Action | general-purpose coding agent for GitHub PRs/issues; runs on your infrastructure | permissions, sandboxing, tool access, version, current docs |
 | mcpfs | MCP servers exposed as a read-only filesystem (FUSE/virtio-fs) | developer demo, not production; trusted servers only; bearer-token HTTPS |

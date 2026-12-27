@@ -12,7 +12,8 @@ overhead and ~150 VMs/s per host, but caps block I/O near 13k IOPS (4 kB reads +
 p50 for a create-run-teardown sandbox: host 0.041 s, bubblewrap 0.043, runc 0.422, gVisor 0.491,
 Firecracker 0.716, Kata+CLH 1.60–3.44 s (AgentConnect, 2026-12).
 
-<div class="tablewrap scrollmax freeze-first">| Application type | Recommended substrate | Quantified basis (public sources) | When to choose the other |
+<div class="tablewrap scrollmax freeze-first">
+| Application type | Recommended substrate | Quantified basis (public sources) | When to choose the other |
 |---|---|---|---|
 | Coding agents / SWE-bench-style evals (untrusted generated code, process-spawn heavy) | MicroVM per task (Firecracker; Kata+CLH acceptable) | Agent work is fork/exec+git churn: gVisor charges 7.1× on 50 process spawns, 3.5× on git commit, 1.9× on agent command replay; Firecracker keeps syscalls ~native (getpid 805 vs 831 ns) and snapshot-restore at 5 ms gives per-trial reset | gVisor if you must stay on one host kernel and accept 2–7× on spawn-heavy paths; runc only for trusted in-house code behind approvals |
 | Terminal-Bench / benchmark harnesses (reproducibility-critical) | MicroVM per trial, snapshot-fork reset | Snapshot+copy-on-write fork pins the start state byte-identical across trials (PandaStack); container-per-task with pinned digests is defensible but shared volumes/caches reintroduce leakage | Docker per task with pinned image digests + disabled network where harness fidelity allows (Terminal-Bench/Harbor default is container-per-task) |

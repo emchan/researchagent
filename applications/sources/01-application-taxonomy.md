@@ -3,7 +3,8 @@ Applications are classified on two axes: **deployment status** (shipped product 
 
 Application taxonomy / Table 2 — status × stakes
 
-<div class="tablewrap scrollmax freeze-first">| Domain | Shipped | Pilot | Research prototype | Proposed | Irreversible-action risk | Human gate typical |
+<div class="tablewrap scrollmax freeze-first">
+| Domain | Shipped | Pilot | Research prototype | Proposed | Irreversible-action risk | Human gate typical |
 |---|---|---|---|---|---|---|
 | Financial risk | yes (banks, payments) | yes | yes | yes | high (payments, credit) | mandatory for irreversible steps |
 | Customer support | yes | yes | yes | yes | medium (refunds, account changes) | confirmation before sensitive actions |

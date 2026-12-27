@@ -3,7 +3,8 @@ Every result in this report is attributable to a *combination*: model + harness 
 
 Requirements / Table 13 — attribution record
 
-<div class="tablewrap scrollmax freeze-first">| Layer | Record | Failure mode if omitted |
+<div class="tablewrap scrollmax freeze-first">
+| Layer | Record | Failure mode if omitted |
 |---|---|---|
 | Model | name + version + provider + date | board scores become unattributable |
 | Harness | name + version (mini-swe-agent, Codex CLI, Claude Code…) | 76.8 vs 98.2 spreads misread as model quality |

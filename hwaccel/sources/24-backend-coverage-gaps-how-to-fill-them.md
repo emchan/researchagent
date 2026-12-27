@@ -2,7 +2,8 @@
 Gaps are cells where a backend has **no dedicated kernel** (`—`) or only delegates to a vendor runtime, read from the [Master comparison](#master-comparison--kernel-families--backends) table above and section A below. CUDA is the reference — it carries every family; everything else is measured against it.
 
 ## Gap summary by backend (vs CUDA reference) [#](#gap-summary-by-backend-vs-cuda-reference)
-<div class="tablewrap">| Backend | Missing / weak families | Why it matters |
+<div class="tablewrap">
+| Backend | Missing / weak families | Why it matters |
 |---|---|---|
 | zDNN (IBM z, 14 files) | quantized matvec, softmax, rms/layer norm, rope, get_rows, topk/argmax, cumsum, conv, pool, im2col, MoE, linear attention, allreduce, optimizer step — only GEMM, flash attention, dequantize and quantize present | IBM Z inference currently falls back to CPU for most work; a dedicated path would unlock low-latency z-arch serving. |
 | Hexagon (Qualcomm HTP) | GEMM, quantized matvec, flash attention, dequantize, MoE, linear attention | Qualcomm NPU/HTP is the main mobile accelerator; missing families force CPU fallback for those ops. |

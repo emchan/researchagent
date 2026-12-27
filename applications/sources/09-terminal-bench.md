@@ -5,7 +5,8 @@ Terminal-Bench evaluates agents in real terminal environments: English task inst
 
 Terminal-Bench / Table 10 — evaluation record fields
 
-<div class="tablewrap scrollmax freeze-first">| Field | Why it is required | 2026 example |
+<div class="tablewrap scrollmax freeze-first">
+| Field | Why it is required | 2026 example |
 |---|---|---|
 | Task version + count | boards revise/rotate tasks; counts change | 4.1 = 66 tasks (same as 4.0, hardened verifiers) |
 | Harness + agent + model version | harness moves scores more than models sometimes | Codex CLI vs Claude Code vs mini-swe-agent |

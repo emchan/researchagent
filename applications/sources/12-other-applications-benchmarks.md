@@ -3,7 +3,8 @@ Beyond the seven owned domains, the 2026 evaluation landscape includes the bench
 
 Other / Table 12 — benchmark family map (this report's coverage)
 
-<div class="tablewrap scrollmax freeze-first">| Family | Members cited here | Ownership |
+<div class="tablewrap scrollmax freeze-first">
+| Family | Members cited here | Ownership |
 |---|---|---|
 | Terminal/task completion | Terminal-Bench 2.x/4.1, TB-Science | this project; infrastructure in agentic-ecosystem |
 | Tool–agent–user | τ-bench, τ²-bench (retail/airline/telecom/banking/KR) | this project |

@@ -35,7 +35,8 @@ Two completion planes run concurrently and are joined by the stream: the **devic
 RCCL is an NCCL-API fork for ROCm: same `ncclAllReduce` entry shape (`rccl/src/collectives.cc:244-246`), same `ncclEnqueueCheck` planner (`rccl/src/enqueue.cc:3027`), transports P2P/SHM/NET/collNet plus a profiler placeholder (`rccl/src/transport.cc:15-20`). Differences traced here: (a) intra-node GPU edges are **XGMI** (Infinity Fabric), modeled as NVLink-type links with speed/bandwidth weights (`rccl/src/graph/topo.cc:620,672`) and honored during transport selection (`rccl/src/transport.cc:35-39`); (b) the device kernel is a HIP kernel, so its launch/completion follows the ROCm path of §3.2/§4.2 by analogy — the RCCL-specific launch lines were **not** traced (`not checked` for that hop); (c) remote transport is the same verbs-class NET plugin pattern (IB/Ethernet ports, GDR registration) under ROCm names — plugin internals not separately traced. MSCCL++ / rocSHMEM paths are out of scope here; see [`collectives.md`](docs/collectives.html).
 
 ## 9.7 Cross-machine boundary summary [#](#97-cross-machine-boundary-summary)
-<div class="tablewrap">| Boundary | Intra-node path | Cross-node path | Mechanism (source) | Evidence |
+<div class="tablewrap">
+| Boundary | Intra-node path | Cross-node path | Mechanism (source) | Evidence |
 |---|---|---|---|---|
 | GPU ↔ GPU data | NVLink/NVSwitch, C2C, PCIe, XGMI peer access | — | P2P transport; PATH_NVB/C2C/PIX/PXB/PHB, XGMI-as-NVL (RCCL) | source-backed (§9.3–9.4.1) |
 | GPU → host/NIC | — | PCIe (PATH_P2C), rail aggregation (PATH_PXN) | host fifo buffers + GDR when registered | GDR source-backed; staging inferred (§9.4.2) |
@@ -49,7 +50,8 @@ No latency/throughput numbers are presented (`not measured`): conceptually a rin
 ## 9.9 Other collectives and variants — what changes in the dispatch path [#](#99-other-collectives-and-variants--what-changes-in-the-dispatch-path)
 Only all-reduce is traced stage-by-stage above. The other public collectives enter through the same pattern (`src/collectives.cc`: build `ncclInfo` → `ncclEnqueueCheck`, RCCL fork identical in shape, `rccl/src/collectives.cc:244-246`), crossing the same five boundaries (§9.4) — what differs is algorithm/graph selection and, for two variants, where compute happens. Semantics/cost/provider survey remains canonical in [`collectives.md`](docs/collectives.html) §1/§5; this table only records dispatch-path deltas.
 
-<div class="tablewrap">| Collective / variant | Entry + enqueue | What changes vs the traced all-reduce | Evidence |
+<div class="tablewrap">
+| Collective / variant | Entry + enqueue | What changes vs the traced all-reduce | Evidence |
 |---|---|---|---|
 | Reduce-scatter / All-gather | Same | Literally the two ring phases of §9.4 step 5, run standalone; planner picks ring/tree/NVLS by size — same proxy/NIC boundaries, no new stages | ncclReduceScatter/ncclAllGather (nccl.h.in), ncclBuildRings (rings.cc:29) |
 | Broadcast / Reduce | Same | Root-based tree (src/graph/trees.cc): root sources (broadcast) or sinks (reduce) the data; same boundaries, different graph and root handling | API in nccl.h.in; tree graph not line-traced |

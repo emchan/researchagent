@@ -5,7 +5,8 @@ Vendor reference tooling: Anthropic's [defending-code-reference-harness](https:/
 
 Security bugs / Table 9 — evidence classes that must stay separate
 
-<div class="tablewrap scrollmax freeze-first">| Claim | Established by | NOT established by |
+<div class="tablewrap scrollmax freeze-first">
+| Claim | Established by | NOT established by |
 |---|---|---|
 | "suspicious code exists" | static analysis, LLM review, fuzzing triage | — |
 | "the bug is reachable" | reachability analysis, PoC in authorized sandbox | pattern matching alone |

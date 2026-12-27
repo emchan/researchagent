@@ -9,7 +9,8 @@ IPC vs Grace. NVIDIA's stated target set: <em>interpreters, databases, compilers
 workloads, graph analytics, data-processing frameworks</em> — large instruction footprints
 with irregular, statistically-biased control flow (incl. on-the-fly AI-generated Python).
 
-<div class="tablewrap scrollmax freeze-first">| Workload class | Why neural BP helps (or not) | Evidence |
+<div class="tablewrap scrollmax freeze-first">
+| Workload class | Why neural BP helps (or not) | Evidence |
 |---|---|---|
 | Interpreters / scripting engines (incl. AI-generated Python) | Long-range, statistically-biased control flow; large instruction footprint; history correlations too deep/long for geometric tagging | NVIDIA Vera whitepaper; The Register deep dive |
 | DBMS dispatch / pointer-chasing | Irregular indirect branches; mispredictions concentrated in a few hot PCs — exactly the H2P tail neural predictors win | NVIDIA whitepaper ("large databases"); SONet/Bullseye H2P offload results |

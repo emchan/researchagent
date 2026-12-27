@@ -1,5 +1,6 @@
 # 6. The collapse taxonomy, end to end [#](#6-the-collapse-taxonomy-end-to-end)
-<div class="tablewrap">| Collapse mode | Hardware cause | Signal | Containment |
+<div class="tablewrap">
+| Collapse mode | Hardware cause | Signal | Containment |
 |---|---|---|---|
 | Hard hang | link flap, dead NIC, crashed rank, starved dataloader | NCCL watchdog timeout (catch-all) | flight recorder, per-rank log diff, SeqNum comparison, node replacement |
 | Slow crawl | straggler GPU/host, throttling, ECN/PFC misconfig | MFU drop, one rank 10% slower | heat-map/timeline traces (MegaScale), suspect-communication ranking, port counters |

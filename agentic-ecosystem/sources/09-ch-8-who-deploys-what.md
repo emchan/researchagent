@@ -97,7 +97,8 @@ twofold: Starlink is the default backhaul for remote/off-grid edge racks (Ch 11,
 space-based compute is becoming an agentic frontier (Planet Labs + Google <i>Project Suncatcher</i>
 flies Google TPUs in orbit, launched on SpaceX Transporter-18).
 
-<div class="tablewrap scrollmax freeze-first">| Rental market | Named renters / customers | What is rented | Source (2026) | Confidence |
+<div class="tablewrap scrollmax freeze-first">
+| Rental market | Named renters / customers | What is rented | Source (2026) | Confidence |
 |---|---|---|---|---|
 | Aviation connectivity | American Airlines (>500 narrowbodies from Q1 2027); Lufthansa Group (850 aircraft by 2029); Vietjet (120 aircraft); Southwest, Virgin Atlantic, Iberia, Aer Lingus | In-flight Starlink Wi-Fi (enterprise fleet agreements) | aa.com, Lufthansa newsroom, Vietjet | high |
 | Maritime connectivity | Angelicoussis Group (140+ vessels); Maersk; Carnival; cruise & fishing fleets | Starlink maritime / high-performance service packages | Starlink case study, SpaceX S-1 | high |

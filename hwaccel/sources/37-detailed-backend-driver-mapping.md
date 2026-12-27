@@ -1,7 +1,8 @@
 # Detailed Backend Driver Mapping [#](#detailed-backend-driver-mapping)
 <a id="nvidia-cuda"></a>
 ## NVIDIA CUDA [#](#nvidia-cuda)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | cudaMalloc / cudaFree | pytorch, vllm, cutlass, deep-ep, nccl, msccl, cuda-tile, megakernels, triton | /dev/nvidia0, /dev/nvidia-uvm* | cudaError_t, cudaDeviceSynchronize, cudaGetErrorString |
 | cudaMemAdvise | pytorch, deepspeed, cutlass | /dev/nvidia* | cudaMemAdviseSetPreferredLocation, SetAccessedBy |
@@ -12,7 +13,8 @@
 ## AMD ROCm / HIP [#](#amd-rocm--hip)
 AMD Instinct accelerators (MI300-series and later) are programmed through the ROCm/HIP runtime via the `amdgpu` kernel driver; see the [ROCm documentation](https://rocm.docs.amd.com/en/latest/), the [AMD ROCm Programming Guide](https://rocm-handbook.amd.com/projects/amd-rocm-programming-guide/en/latest) (HIP programming model, runtime/memory management, graphs; v10.2.0), and the [AMD Instinct documentation](https://instinct.docs.amd.com/latest/).
 
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | hipMalloc / hipFree | pytorch, rccl, sglang, triton, tvm, deepspeed | /dev/dri/card*, /dev/rocm* | hipError_t, hipDeviceSynchronize, hipGetErrorString |
 | hipMemImportFromShareableHandle | pytorch, deepspeed | /dev/dri/card* | HIP memory import from shared handles |
@@ -25,53 +27,61 @@ AMD's [MOAT](https://github.com/AMD-Ecosystem/moat) (*Migration Orchestration vi
 
 <a id="intel-oneapi--xpu"></a>
 ## Intel oneAPI / XPU [#](#intel-oneapi--xpu)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | xpuMalloc / xpmem | deepspeed, diffusers, pytorch (via ipex) | /dev/xpu* | xpmem_alloc, xpmem_free, xpu_get_device |
 | Level Zero | sycl-compiler, deepspeed | /dev/dri/card*, /dev/intel-ipc* | zeContextCreate, zeDeviceMemAlloc, zeUSMAlloc |
 | pin_memory / unpin_memory | pytorch, triton | /dev/xpu* | Host memory pinning for XPU transfers |</div>
 <a id="metal--mps-apple"></a>
 ## Metal / MPS (Apple) [#](#metal--mps-apple)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | MPS API | pytorch, llama-cpp, transformers, xformers | /dev/metal*, MPS frameworks | MPSCreateCommandQueue, MPSImageNode, MPSFilterNode |
 | MTLDevice | llama-cpp, tvm | /dev/metal* | Metal device creation, heap allocation |
 | Metal kernel shaders | tvm, flash-attention (via WGSL) | /dev/metal* | Kernel compilation, pipeline state |</div>
 <a id="vulkan"></a>
 ## Vulkan [#](#vulkan)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | Vulkan instance | tensorflow, llama-cpp, tvm | /dev/vulkan*, /dev/dri/card* | vkCreateInstance, vkPhysicalDevice, vkDeviceCreate |
 | Vulkan memory allocation | tvm | /dev/vulkan* | VkMemoryAllocateInfo, VkMemoryRequirements |
 | Vulkan synchronization | tvm | /dev/vulkan* | VkFence, VkSemaphore, VkEvent |</div>
 <a id="opencl"></a>
 ## OpenCL [#](#opencl)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | OpenCL platform | tensorflow, llama-cpp, directml (reference), tvm | /dev/cl*, /dev/dri/card* | clGetPlatformIDs, clGetDeviceIDs, clCreateContext |
 | OpenCL kernels | flash-attention, sglang (fallback) | /dev/cl* | clCreateKernel, clBuildProgram, clEnqueueNDRangeKernel |</div>
 <a id="sycl--oneapi"></a>
 ## SYCL / oneAPI [#](#sycl--oneapi)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | libsycl | sycl-compiler, sycl-tla, llma-cpp | /dev/intel-fpga*, Level Zero ur* | sycl::queue, sycl::usm_allocator, cl::sycl::device |
 | USM | sycl-compiler | /dev/ | urUSMGetHandleForAddressRangeExp, handler counterparts |
 | AMX | sycl-compiler, pytorch, tvm, jax | /dev/intel-ipc* | Advanced Matrix Extensions, tile dispatch |</div>
 <a id="neuron--aws-trainium"></a>
 ## Neuron / AWS Trainium [#](#neuron--aws-trainium)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | NeuronCore | tgi, transformers, diffusers | /dev/neuron* | neuron, Neural Network Compiler, XLA delegate |
 | neuron-cc | transformers, diffusers | /dev/neuron* | Compiler for Trainium, graph optimizations |</div>
 <a id="moore-threads-musa"></a>
 ## Moore Threads MUSA [#](#moore-threads-musa)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | mudnn.cu | sglang, llama-cpp | /dev/musa* | muDNN kernel, custom collective paths |
 | MUSA runtime | sglang | /dev/musa* | Memory management, kernel dispatch |</div>
 <a id="habana-gaudi"></a>
 ## Habana Gaudi [#](#habana-gaudi)
-<div class="tablewrap">| Interface | Projects | /dev Nodes | Key APIs |
+<div class="tablewrap">
+| Interface | Projects | /dev Nodes | Key APIs |
 |---|---|---|---|
 | Gaudi CCL | tgi, deepspeed | /dev/gaudi* | Custom collective communication, HCCL-like |
 | Gaudi compiler | deepspeed | /dev/gaudi* | Model compilation, graph optimization |</div>
@@ -79,7 +89,8 @@ AMD's [MOAT](https://github.com/AMD-Ecosystem/moat) (*Migration Orchestration vi
 ## Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers [#](#linux-compute-acceleration-framework-drm_accel--ai-accelerator-drivers)
 The Linux kernel ships a **Compute Acceleration Framework (`DRM_ACCEL`)** that integrates accelerator devices for machine-learning and deep-learning workloads into the DRM/GPU subsystem. This is the kernel-level layer that sits below userspace libraries such as NCCL, RCCL, oneCCL, DeepEP, DeepGEMM, ROCm, oneDNN, XLA and vendor runtimes.
 
-<div class="tablewrap">| Framework Layer | Kernel Component | AI Projects Consumed / Provided | Notes |
+<div class="tablewrap">
+| Framework Layer | Kernel Component | AI Projects Consumed / Provided | Notes |
 |---|---|---|---|
 | Compute Acceleration framework | drivers/accel/ (DRM_ACCEL) | all AI accelerator drivers | Provides shared allocator, scheduler, GEM/shmem, FW loader, fault isolation |
 | AMD AI Engine | drivers/accel/amdxdna/ (DRM_ACCEL_AMDXDNA, module amdxdna) | sglang, vllm (via DeepEP/DeepGEMM), deepspeed, pytorch (ROCm/ROCm-NPU) | NPU integrated into AMD client CPUs (Ryzen AI series, e.g. Strix Point, Gorgon Point); selected for ML workloads |
@@ -88,7 +99,8 @@ The Linux kernel ships a **Compute Acceleration Framework (`DRM_ACCEL`)** that i
 | Qualcomm Cloud AI | drivers/accel/qaic/ (DRM_ACCEL_QAIC, module qaic) | sglang, tgi, deepspeed (Cloud AI accelerators) | PCIe cards for DL inference; IOCTL workload submission |
 | Rocket / Rockchip NPU | drivers/accel/rocket/ (DRM_ACCEL_ROCKET) | sglang, deepspeed (via RKNPU), llama-cpp (via RKNN) | NPU inference acceleration; interface via include/uapi/drm/rocket_accel.h via Mesa3D Rocket driver |
 | HabanaLabs AI | drivers/accel/habanalabs/ (DRM_ACCEL_HABANALABS) | tgi, deepspeed, transformers (Gaudi) | AIP PCIe cards for DL inference/training; IOCTL + GEM allocator |</div>
-<div class="tablewrap">| Kernel subsystem | Responsibility | AI relevance |
+<div class="tablewrap">
+| Kernel subsystem | Responsibility | AI relevance |
 |---|---|---|
 | DRM | GPU/compute acceleration device framework, modesetting, GEM, scheduler | Common base for DRM_ACCEL and GPU drivers; shared for ML accelerators |
 | DMA-BUF | Memory management / buffer sharing between processes and frameworks | Used by NCCL, DeepEP, ROCm SHMEM, oneDNN, XLA for interop; dma-buf subsystem shared by all frameworks |
@@ -104,7 +116,8 @@ Two different mechanisms give kernels a single virtual address space across CPU 
 - **Linux HMM (AMD/ROCm).** Heterogeneous Memory Management is the kernel core
 (`include/linux/hmm.h`, `migrate_vma_*` in the `linux` clone 15e8f96; authoritative text is kernel.org `mm/hmm.rst`, catalogued in `aihw/`): devices walk shared CPU page tables via `mmu_interval_notifier` (sole API since the `hmm_mirror` removal in Linux 5.10) and `hmm_range_fault()` populates/migrates ranges on faults. AMD wires this through `amdgpu_hmm_register()` (`drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c:130`, fault range at `:202`). On ROCm this surfaces as SVM: `hipMallocManaged`/`__managed__` from Vega onward, and plain host `new`/`malloc()` allocations from CDNA 2 with `XNACK=1` + HMM support — hardware on-demand migration vs driver-managed pre-kernel migration per the ROCm unified-memory docs catalogued in `aihw/`.
 
-<div class="tablewrap">| Aspect | NVIDIA UVM | Linux HMM (AMD) |
+<div class="tablewrap">
+| Aspect | NVIDIA UVM | Linux HMM (AMD) |
 |---|---|---|
 | Address space | UVA: one VA space, driver-managed residency | Shared CPU VA; device walks CPU page tables (SVM) |
 | Fault handling | Driver migrates pages to the faulting side, retries | hmm_range_fault() populates/migrates (migrate_vma_* for device-private) |

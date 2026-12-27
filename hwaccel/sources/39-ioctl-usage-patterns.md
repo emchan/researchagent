@@ -1,5 +1,6 @@
 # IOCTL Usage Patterns [#](#ioctl-usage-patterns)
-<div class="tablewrap">| IOCTL Target | Typical Commands | Projects |
+<div class="tablewrap">
+| IOCTL Target | Typical Commands | Projects |
 |---|---|---|
 | /dev/nvidia0 | NV_DEVICE_GET_ATTRIBUTES, NV_GFX_GET_SCRATCH_SIZE | pytorch, vllm, cutlass, nccl, msccl |
 | /dev/dri/card0 | DRM_IOCTL_MODE_GETRESOURCES, DRM_IOCTL_GETCAPS | llama-cpp, sglang, tvm, xformers, flash-attention |

@@ -1,7 +1,8 @@
 # 1. The sandbox boundary (what "containerized secure agent" means) [#](#1-the-sandbox-boundary-what-containerized-secure-agent-means)
 Three substrate families, per the CSA landscape and vendor docs:
 
-<div class="tablewrap">| Substrate | Boundary | Agent fit |
+<div class="tablewrap">
+| Substrate | Boundary | Agent fit |
 |---|---|---|
 | runc / OCI default | host kernel namespaces + cgroups + seccomp | baseline; kernel vuln compromises host isolation |
 | gVisor (runsc) | user-space kernel (Sentry) intercepts syscalls | high-density untrusted code; no KVM needed (systrap); only runtime with GPU/TPU sandbox support on some platforms (GKE Agent Sandbox: accelerators work with gVisor, microVMs don't) |

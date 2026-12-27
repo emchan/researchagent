@@ -5,7 +5,8 @@ Per README step 13: a sortable/filterable kernel-family × backend coverage tabl
 ## Snippet-coverage: kernel family × backend (this atlas) [#](#snippet-coverage-kernel-family--backend-this-atlas)
 Legend: **S** = source-present snippet excerpted in this atlas (section ref); **s** = source-present, inventory-only / not excerpted (`not-checked` body); **—** = no-snippet-found in clones; **v** = vendor-primitive delegation (no source kernel); **c** = compiler/graph fusion only.
 
-<div class="tablewrap">| Kernel family | CUDA | ROCm / HIP | SYCL | Triton | Metal / MPS | DirectML | WebGPU | Vulkan | OpenCL | CPU / AMX | TPU / XLA | NPU / CANN | MUSA |
+<div class="tablewrap">
+| Kernel family | CUDA | ROCm / HIP | SYCL | Triton | Metal / MPS | DirectML | WebGPU | Vulkan | OpenCL | CPU / AMX | TPU / XLA | NPU / CANN | MUSA |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Dense GEMM | S (GEMM-1..4) | S (GEMM-9,10) | S (GEMM-7,8) | S (GEMM-5,6) | S (GEMM-11) | v | S (GEMM-12) | S (GEMM-13) | S (GEMM-14) | S (GEMM-15) | S (GEMM-16) | v | v |
 | Quantized matvec/GEMM | S (QMM-1) | S (QMM-9→GEMM-9) | S (QMM-2) | S (QMM-8) | S (QMM-3) | v | S (QMM-4) | S (QMM-5) | S (QMM-6) | S (GEMM-15) | — | v | v |
@@ -32,7 +33,8 @@ Legend: **S** = source-present snippet excerpted in this atlas (section ref); **
 
 <a id="per-backend-structural-comparison"></a>
 ## Per-backend structural comparison [#](#per-backend-structural-comparison)
-<div class="tablewrap">| Dimension | CUDA | ROCm / HIP | SYCL | Triton | Metal | WebGPU | Vulkan | OpenCL | CPU/AMX | TPU | NPU |
+<div class="tablewrap">
+| Dimension | CUDA | ROCm / HIP | SYCL | Triton | Metal | WebGPU | Vulkan | OpenCL | CPU/AMX | TPU | NPU |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Syntax | CUDA C++ + CUTLASS/CuTe | HIP (hipified CUDA) / CK | SYCL C++ / dpct / CuTe-for-SYCL | Python DSL (tl.*) | Metal Shading Language | WGSL | SPIR-V GLSL | OpenCL C | C++ intrinsics (AMX) | Python (Pallas/Mosaic) | C++ (ACLNN wrapper) / Ascend C |
 | Abstraction level | lowest (intrinsics, mma.sync/wgmma/tcgen05) | low (MFMA/WMMA intrinsics) | low-mid (dpct, SYCL primitives) | high (block-level tl.dot) | mid (simdgroup, threadgroup) | mid (workgroup, storage buffers) | mid (specialization constants) | mid | low (AMX tile intrinsics) | high (tile refs, pl.dot) | highest (op-level ACLNN) |

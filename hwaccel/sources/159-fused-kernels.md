@@ -300,7 +300,8 @@ Per README step 14, claimed-only fusion is recorded explicitly: where a "fused" 
 - Claimed-only fusion recorded explicitly per README.- No speedup claimed anywhere (no measured evidence in this atlas).- Correctness-vs-unfused `not-checked` for vendor/compiler/graph fusion.
 <a id="fused-vs-unfused-what-changes-when-it-hurts"></a>
 ## Fused-vs-unfused: what changes, when it hurts [#](#fused-vs-unfused-what-changes-when-it-hurts)
-<div class="tablewrap">| Fusion | Type | Fuses | Removes | Adds / risks | Source evidence | When it hurts |
+<div class="tablewrap">
+| Fusion | Type | Fuses | Removes | Adds / risks | Source evidence | When it hurts |
 |---|---|---|---|---|---|---|
 | llama.cpp gate/up/GLU (FUSE-1) | source (graph-dispatched) | gate GEMM + up GEMM + GLU | intermediate gate/up tensors, 1–2 launches | register pressure, lost cuBLAS path | fusion.cu dispatcher (conditional, unfused fallback) | spills if fused kernel register-heavy |
 | vLLM MLA+RoPE+cache (FUSE-2/PAGED-2) | source | MLA concat + RoPE + insert | intermediate concat tensor, 1 launch | — | cache_kernels_fused.cu body | — |

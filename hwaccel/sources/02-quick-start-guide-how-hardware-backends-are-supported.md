@@ -3,7 +3,8 @@ Each row names the abstraction the surveyed projects use, the dispatch path from
 device, and the knobs that enable it. Flags are the ones used by the cloned trees (llama.cpp
 `GGML_*`, PyTorch `USE_*`, vLLM platform selection, vendor SDKs).
 
-<div class="tablewrap">| Backend / vendor | Abstraction & API | How kernels are dispatched | Enable from a clean checkout |
+<div class="tablewrap">
+| Backend / vendor | Abstraction & API | How kernels are dispatched | Enable from a clean checkout |
 |---|---|---|---|
 | NVIDIA CUDA | CUDA Runtime/Driver API + cuBLAS, cuDNN, CUTLASS | nvcc compiles __global__ kernels; streams and CUDA graphs launch them | GGML_CUDA=ON · CUDA_VISIBLE_DEVICES · CMAKE_CUDA_ARCHITECTURES · TORCH_CUDA_ARCH_LIST |
 | AMD ROCm | HIP + rocBLAS, MIOpen, Composable Kernel (CK) | hipcc builds HIP sources; hipify ports CUDA sources; HIP streams/graphs launch | GGML_HIP=ON · HIP_VISIBLE_DEVICES · PYTORCH_ROCM_ARCH · ROCM_PATH |

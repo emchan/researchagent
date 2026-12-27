@@ -1,5 +1,6 @@
 # Summary of Driver-Gap Coverage [#](#summary-of-driver-gap-coverage)
-<div class="tablewrap">| Backend | Projects with Dedicated Kernel | Projects Delegating to Runtime | Missing Kernel Families |
+<div class="tablewrap">
+| Backend | Projects with Dedicated Kernel | Projects Delegating to Runtime | Missing Kernel Families |
 |---|---|---|---|
 | CUDA | 12 projects (pytorch, vllm, cutlass, deep-ep, nccl, msccl, cuda-tile, megakernels, triton, flash-attention, deep-gemm, ms ccl) | 2 (directml delegates to DML.dll, ROCm backends use HIP) | — |
 | ROCm / HIP | 10 projects (pytorch, rccl, sglang, triton, tvm, deepspeed, diffusers) | 4 (llama-cpp uses HIP fallback, opencl, metal, webgpu) | Vulkan, OpenCL, Metal dedicated kernels |

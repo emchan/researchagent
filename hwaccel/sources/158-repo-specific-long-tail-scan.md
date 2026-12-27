@@ -1,7 +1,8 @@
 # Repo-specific long-tail scan [#](#repo-specific-long-tail-scan)
 Per README step 13, the following long-tail names are checked against source. Status per name (source-present / alias / duplicate / abridged / unverified / not-checked / no-snippet-found):
 
-<div class="tablewrap">| Long-tail name | Status | Source location(s) |
+<div class="tablewrap">
+| Long-tail name | Status | Source location(s) |
 |---|---|---|
 | fwht | source-present | llama-cpp ggml-cuda/fwht.cu (Fast Walsh-Hadamard transform, §LT-1); Vulkan fwht.comp, OpenCL fwht.cl |
 | snake | source-present | llama-cpp ggml-cuda/snake.cu (§LT-2); Vulkan snake.comp |

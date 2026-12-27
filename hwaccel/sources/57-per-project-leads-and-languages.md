@@ -1,5 +1,6 @@
 # Per-project leads and languages [#](#per-project-leads-and-languages)
-<div class="tablewrap">| Project | Findings | Lead authors (count) | Dominant affiliations | Primary languages |
+<div class="tablewrap">
+| Project | Findings | Lead authors (count) | Dominant affiliations | Primary languages |
 |---|---|---|---|---|
 | pytorch | 52 | Nikita Shulga (5), fengqing.lu (4), Bin Bao (3) | independent/unspecified×14, Intel×14, Meta×12 | Python, C++, CUDA, C |
 | llama-cpp | 51 | lhez (7), Ruben Ortlam (6), Jeff Bolz (4) | qti.qualcomm.com×16, independent/unspecified×7, Red Hat×6 | C++, TS, CUDA, OpenCL C |

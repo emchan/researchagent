@@ -5,7 +5,8 @@ Three structural findings recur everywhere. **First, the verifier is the product
 
 Executive summary / Table 1 — domain snapshot
 
-<div class="tablewrap scrollmax freeze-first">| Domain | Strongest evidence today | Status mix | Bound | Key benchmark(s) | Biggest open risk |
+<div class="tablewrap scrollmax freeze-first">
+| Domain | Strongest evidence today | Status mix | Bound | Key benchmark(s) | Biggest open risk |
 |---|---|---|---|---|---|
 | Financial risk / payments | JPMorgan ~$18B tech budget; 400+ (Forbes) vs 450+ (~$1.5B value) production AI use cases reported | shipped + gated | Both (CPU+GPU) — model inference on GPU; data lineage, reconciliation, and controls on CPU/memory | internal; τ²-bench banking domain | agent authority enforcement ("controls, not prompts") |
 | Customer support | median resolution 70% across 195 deployments; range 15–98.3% reported | shipped, uneven | Both (CPU+GPU) — LLM inference on GPU; session state, policy checks, and tool calls on CPU/memory | τ²-bench (pass^k) | metric-definition instability (±17 points by name) |

@@ -1,5 +1,6 @@
 # Backend index [#](#backend-index)
-<div class="tablewrap">| Backend | Projects carrying kernels | Kernel location (verified) |
+<div class="tablewrap">
+| Backend | Projects carrying kernels | Kernel location (verified) |
 |---|---|---|
 | CUDA (NVIDIA) | pytorch, tensorflow, vllm, sglang, xformers, flash-attention, sageattention, cutlass, deep-ep, deep-gemm, nccl, msccl, thunderkittens, megakernels, cuda-tile, llama-cpp | pytorch/aten/src/ATen/native/cuda/ (222 .cu), llama-cpp/ggml/src/ggml-cuda/ (309 .cu/.cuh), vllm/csrc/, cutlass/examples/ |
 | ROCm / HIP (AMD) | pytorch, vllm, sglang, xformers, flash-attention, tensorflow, llama-cpp, rccl, triton, directml | pytorch/aten/src/ATen/native/hip/, vllm/csrc/rocm/, triton/third_party/amd/, rccl/src/device/, tensorflow/third_party/xla/xla/stream_executor/rocm/ |

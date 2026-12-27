@@ -1,5 +1,6 @@
 # 6. Which frameworks use what [#](#6-which-frameworks-use-what)
-<div class="tablewrap">| Framework | Distributed entry point | Collectives used | Provider(s) | Notes |
+<div class="tablewrap">
+| Framework | Distributed entry point | Collectives used | Provider(s) | Notes |
 |---|---|---|---|---|
 | PyTorch | torch.distributed / c10d process groups; FSDP, DTensor | All-reduce, all-gather, reduce-scatter, all-to-all, broadcast, send/recv | NCCL (CUDA), RCCL (ROCm), Gloo (CPU), MPI, UCC | Vendors third_party/nccl and nccl_ep; symmetric-memory paths in c10d/symm_mem |
 | DeepSpeed | torch.distributed plus deepspeed/csrc/comm/ | All-reduce, reduce-scatter, all-gather, send/recv, MoE all-to-all | NCCL, RCCL, oneCCL, HCCL, MPI | ZeRO stages change the mix; overlaps communication with backward |

@@ -99,7 +99,8 @@ FlashAttention’s loss kernel (<span class="mono">-inf - (-inf) = NaN</span> po
 
 <a id="3-5-trust-boundaries-compared"></a>
 ## 3.5 Trust boundaries compared
-<div class="tablewrap scrollmax freeze-first">| System | Subject of proof | Proved properties | Trusted (unmachine-checked) |
+<div class="tablewrap scrollmax freeze-first">
+| System | Subject of proof | Proved properties | Trusted (unmachine-checked) |
 |---|---|---|---|
 | TensorLean | Compiled PTX (Ampere/Hopper/Blackwell), symbolic shapes & launches | Data-race freedom; termination; functional correctness over ℝ; FP tolerance within ε; memory safety (writes-in-outputs, outputs-covered, reads-from-inputs) | PTX ISA manual reading; ptxas lowering; GPU hardware; approximate-instruction axioms; host code satisfying requires; developer assertions (each assertion is itself proved, so false ones fail) |
 | TxVerify | Compiled PTX, sm_100a; core+assumption split | safe (no UB/races), progress, termination, result-over-reals; theorem statements audited for axiom use | Core manual readings; per-kernel assumptions (e.g., TcLdDataflow: treating tcgen05.ld reads as complete without tcgen05.wait::ld — TensorLean shows this assumption is unsound for FA-4) |

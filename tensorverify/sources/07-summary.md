@@ -1,4 +1,5 @@
-<div class="tablewrap scrollmax freeze-first">| # | Source | Language | What it shows |
+<div class="tablewrap scrollmax freeze-first">
+| # | Source | Language | What it shows |
 |---|---|---|---|
 | 1 | TensorLean paper, Listing (arXiv:2612.05654v1) | Lean 4 | TensorLean kernel specification (operator library import + spec) |
 | 2 | TensorLean paper | Lean 4 | Happens-before relation (inductive definition) |

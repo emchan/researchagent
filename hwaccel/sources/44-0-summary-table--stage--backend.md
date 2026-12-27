@@ -1,5 +1,6 @@
 # 0. Summary table — stage × backend [#](#0-summary-table--stage--backend)
-<div class="tablewrap">| Stage | CUDA (NVIDIA) | ROCm (AMD) | Level Zero (Intel) | Evidence status |
+<div class="tablewrap">
+| Stage | CUDA (NVIDIA) | ROCm (AMD) | Level Zero (Intel) | Evidence status |
 |---|---|---|---|---|
 | Framework op entry | aten::mm → TORCH_IMPL_FUNC(addmm_out_cuda) (pytorch Blas.cpp:913) | same PyTorch ops; HIP backend swaps the library under the same ATen op | same ATen op via torch; or JAX → XLA | source-backed |
 | Math library | cuBLAS / cuBLASLt (cublasGemmEx, pytorch CUDABlas.cpp:1260) — binary only | rocBLAS/Tensile (rocblas_gemm.cpp), hipBLASLt→rocBLASLt (hipblaslt.cpp:444) | oneDNN/GEMM via SYCL — not checked | mixed (see §2) |

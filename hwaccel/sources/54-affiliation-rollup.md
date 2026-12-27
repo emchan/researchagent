@@ -1,5 +1,6 @@
 # Affiliation rollup [#](#affiliation-rollup)
-<div class="tablewrap">| Affiliation | Findings | Distinct authors | Main projects | Main backends |
+<div class="tablewrap">
+| Affiliation | Findings | Distinct authors | Main projects | Main backends |
 |---|---|---|---|---|
 | GitHub (unspecified) | 127 | 93 | vllm, xformers, tvm, transformers | cuda, rocm, vulkan, tpu |
 | independent/unspecified | 122 | 74 | thunderkittens, pytorch, deepspeed, sageattention | cuda, rocm, metal, cpu |

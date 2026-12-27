@@ -2,6 +2,7 @@ Source: [https://github.com/facebookresearch/lean_kernel_verify](https://github.
 
 <a id="code"></a>
 ## code
+```
 This lean_kernel_verify (Meta) example shows the input layout — kernel sources plus a case file on a public host — that the PTX→KIR→Lean pipeline consumes to produce its P0/P1 evidence.
 
 <code>kernel sources + case file (public host entry point, config, small concrete inputs)
@@ -20,7 +21,9 @@ lean/KV: every role of every CTA evaluated per input into event traces, then per
   |  the theorem KV.Holds .<spec> kernel input or its negation
   v
 report.md / report.json: a verdict per (variant, input, spec), findings at source file:line</code></pre>
+```
 ## bash
+```
 <p class="code-expl" data-expl="1">These are the lean_kernel_verify setup commands: clone the repository and run the verification suite, illustrating how Meta's pipeline is invoked from source.
 
 <code>git clone [https://github.com/facebookresearch/lean_kernel_verify](https://github.com/facebookresearch/lean_kernel_verify)
@@ -29,20 +32,26 @@ export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean o
 
 python3 -I scripts/lkv.py check tests/lean/pipeline_ok.kir.json \
   tests/lean/floor_tile_tail.kir.json --out /tmp/lkv_check</code></pre>
+```
 ## code
+```
 <p class="code-expl" data-expl="1">This is a lean_kernel_verify run log: the pipeline reports 0 failures and 0 errors across its evidence classes, the output format users see when a kernel passes the P0/P1 checks.
 
 <code>[lkv] lean 1/2 pipeline_ok: 0 FAIL, 0 ERROR, 0 UNDECIDED, 15 notes (0.4 s)
 [lkv] lean 2/2 floor_tile_tail: 2 FAIL, 0 ERROR, 0 UNDECIDED, 0 notes (0.5 s)
 ...
 [lkv] result: FAIL (exit status 1); FAIL: 2 certain violation(s) (P0-3: 2)</code></pre>
+```
 ## bash
+```
 <p class="code-expl" data-expl="1">This runs the full Lean test suite for the verification harness, the regression entry point for the project's proofs.
 
 <code>tests/lean/run_all.sh                    # Lean layer: verdicts, counterexamples and notes of every KIR fixture
 python3 -I tests/ptx/test_translate.py   # PTX translator, pure Python (also the other tests/ptx/test_*.py but test_gpu_*)
 python3 -I tests/e2e/test_e2e.py Unit    # lkv.py's reading of Lean's output, its report and command line</code></pre>
+```
 ## code
+```
 <p class="code-expl" data-expl="1">This shows the agent-skill packaging (SKILL.md) that wraps the same verification workflow for AI coding agents, illustrating how the harness is exposed to automated tooling.
 
 <code>SKILL.md       the same workflow as an Agent Skill, for coding agents
@@ -59,6 +68,7 @@ tests/         lean/ (Lean layer), ptx/ (PTX translator), ttgir/ and cute/ (host
 
 </div></div>
 <a id="s38"></a>
+```
 ## 3.8 Common functions side-by-side: Lean vs Python vs Triton
 The same mathematical function — matmul, softmax, attention — written three ways: a Python reference (the semantics a consumer expects), a Triton kernel (what runs on the GPU), and the Lean specification (what a prover checks). Python/Triton blocks marked *canonical* were written for this survey; blocks marked *real* are copied from the TensorLean paper (arXiv:2612.05654v1). The semantic deltas between the columns are exactly the verification obligations of [§3.6](#s3math): accumulation order, tolerance, and synchronization.
 
@@ -231,7 +241,8 @@ Code: KV-cache append correctness proposition (real, TensorLean paper)
 ## 3.9 Lean cheat sheet
 A compact reference for readers meeting Lean 4 here for the first time; the six conceptual pillars below are summarized from the official *Functional Programming in Lean* book (see the [executive-summary “Lean in a nutshell” tab](#ov-lean)).
 
-<div class="tablewrap scrollmax freeze-first">| Area | Form | Meaning / notes |
+<div class="tablewrap scrollmax freeze-first">
+| Area | Form | Meaning / notes |
 |---|---|---|
 | Language basics | def f (x : T) : U := e | definition (computational content; may be evaluated by #eval) |
 | theorem t : P := proof / lemma | a proof of proposition P (theorem and lemma are the same kernel object) |

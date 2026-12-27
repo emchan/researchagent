@@ -4,7 +4,8 @@ Regulation reaches agentic applications through two distinct channels. The first
 ## Regulatory map: what binds, and what it forces
 Compliance / Table 1 — regime → binding obligation → application-design consequence → infrastructure consequence
 
-<div class="tablewrap scrollmax freeze-first">| Regime | Binding obligation (design-relevant) | Application-design consequence | Infrastructure consequence | Evidence |
+<div class="tablewrap scrollmax freeze-first">
+| Regime | Binding obligation (design-relevant) | Application-design consequence | Infrastructure consequence | Evidence |
 |---|---|---|---|---|
 | GDPR / UK GDPR / CCPA-CPRA | Lawful basis, purpose limitation, data-subject rights (access, erasure, portability), breach notification | Minimization becomes a retrieval property: the retriever must know the purpose of a query, not just its content; erasure must propagate to vector indexes, caches, and log stores — not just the source database | Residency pinning; deletion pipelines that cover embeddings and audit stores; DPIA artifacts per feature | reported |
 | EU AI Act (phased 2025–2027) | Risk-tiered duties: transparency, human oversight, logging/traceability for high-risk systems; prohibited-practice list | Oversight is a product surface (what the human reviews, when, with what authority — see the safety section); model and prompt changes become controlled releases with retained eval evidence | Immutable run logs; model+prompt version registry; eval results retained as compliance artifacts, not CI byproducts | reported |

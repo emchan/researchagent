@@ -1,5 +1,6 @@
 # 8. Portability matrix [#](#8-portability-matrix)
-<div class="tablewrap">| Backend | Collective provider(s) | All-reduce | All-to-all / EP | Status in this survey |
+<div class="tablewrap">
+| Backend | Collective provider(s) | All-reduce | All-to-all / EP | Status in this survey |
 |---|---|---|---|---|
 | NVIDIA CUDA | NCCL, MSCCL, DeepEP, NVSHMEM, Gloo, MPI, UCC | Yes | Yes (DeepEP) | Complete: reference implementation for every collective |
 | AMD ROCm | RCCL, rocSHMEM, MSCCL++ (in RCCL), MoRI EP | Yes | Yes (RCCL GDA, MoRI) | Complete but younger; Navi4/gfx950 tuning is active |
