@@ -128,10 +128,14 @@ report to `<folder>/index.html` if none exists, and add a row to the Projects ta
 Shared report scaffolding is canonical in [REPORTING.md](REPORTING.md); every subproject
 links to it. Keep repetition only where it is truly crosscutting or adds a local requirement.
 
-**End-of-wave publication (standing policy, user directive 2026-12-23):** at the end of each
-research wave the agent commits the working tree, merges to `main`, and pushes to origin —
-no per-wave user approval is required. This replaces the earlier "commit/merge/push only on
-explicit user instruction" rule.
+**Publication policy (standing policy, user directive 2026-12-27):** the agent commits only
+to the `draft` branch — commit and push to `origin/draft` freely, no per-commit approval
+needed. `main` is review-gated: never commit to, merge into, or push `main` without explicit
+user review and approval first. The pre-commit hook (`.githooks/pre-commit`, enabled via
+`git config core.hooksPath .githooks`) blocks direct commits to `main`
+(`RESEARCHAGENT_ALLOW_MAIN=1 git commit ...` bypasses it for user-approved operations).
+This replaces the 2026-12-23 "end-of-wave commit/merge/push to main without approval"
+policy.
 Retain project-specific output, evidence vocabulary, artifact, verification, workflow, and
 scope details; stricter local requirements take precedence.
 
@@ -229,7 +233,7 @@ no front matter, so Markdown is code too: a literal `{%` or unterminated `{{` ab
 `hwaccel/docs/snippets.md` were parsed as a Liquid tag). Checked-in `*.html` is what visitors
 actually load; Jekyll still parses the Markdown sources, so a Liquid error fails the whole site.
 
-Run this task before pushing to `main`:
+Run this task before any push, and always before merging `draft` into `main` (user review):
 
 1. **Scan every Markdown file for Liquid syntax** (including `PROGRESS.md` notes, which are also
    rendered): `grep -rn "{%\|{{" --include="*.md" .` — every hit must be a deliberate Liquid
@@ -237,7 +241,7 @@ Run this task before pushing to `main`:
    tokens that are not valid tags at all (e.g. a literal percent-brace pair, which broke the
    build on 2026-12-12): per-file `raw`/`endraw` counts must balance and no `{%`/`{{` may remain
    outside a raw block. In the dev container this whole scan is one command —
-   `researchagent-check-liquid` (exit 1 on any breaker) — run it before every push to `main`.
+   `researchagent-check-liquid` (exit 1 on any breaker) — run it before every push.
 2. **Escape literal sequences:** wrap the smallest span that contains the literal, never leave a
    lone `{%` or `{{`; prefer whole-file wrapping for machine-generated atlases such as
    `hwaccel/docs/snippets.md`. When quoting a scan result or error message inside Markdown,
@@ -249,9 +253,9 @@ Run this task before pushing to `main`:
    too).
 4. **Check the staged set:** `git status --short` must not include junk, session dumps, or
    symlinks.
-5. **Push and watch the build:** a failed Pages build reports the file and line (for example
-   `Liquid syntax error (line 5161): Tag '{%' was not properly terminated`); fix and push again
-   before merging `draft` into `main`.
+5. **Push `draft` and watch the build:** a failed Pages build reports the file and line (for example
+   `Liquid syntax error (line 5161): Tag '{%' was not properly terminated`); fix and push `draft`
+   again. Merging `draft` into `main` happens only after explicit user review.
 {% endraw %}
 
 ## About the prompts and generated content

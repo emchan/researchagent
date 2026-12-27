@@ -1,6 +1,29 @@
 #!/bin/sh
-# Pre-commit hook: block commits that would abort the GitHub Pages Jekyll build.
-# Scans staged .md/.html for stray Liquid tag-open sequences and unbalanced
-# double-braces (see check_jekyll.py). Enable once with:
+# Pre-commit hook:
+# 1. Block direct commits to main (publication policy 2026-12-27: commit only to the
+#    `draft` branch; `main` changes require explicit user review). Emergency bypass for
+#    user-approved operations:
+#      RESEARCHAGENT_ALLOW_MAIN=1 git commit ...
+# 2. Block commits that would abort the GitHub Pages Jekyll build (see check_jekyll.py).
+# Enable once with:
 #   git config core.hooksPath .githooks
-exec python3 "$(git rev-parse --show-toplevel)/check_jekyll.py"
+
+branch=$(git symbolic-ref --short -q HEAD)
+if [ "$branch" = "main" ] && [ "${RESEARCHAGENT_ALLOW_MAIN:-0}" != "1" ]; then
+  echo "pre-commit: commits to 'main' are blocked by the publication policy (README.md)." >&2
+  echo "  Work on the 'draft' branch instead; 'main' updates require explicit user review." >&2
+  echo "  Bypass for user-approved operations: RESEARCHAGENT_ALLOW_MAIN=1 git commit ..." >&2
+  exit 1
+fi
+
+# Jekyll/Liquid build check (python3 preferred; fall back to python on hosts without a
+# python3 launcher, e.g. Windows).
+PY=python3
+if ! command -v python3 >/dev/null 2>&1 || ! python3 --version >/dev/null 2>&1; then
+  PY=python
+fi
+if command -v "$PY" >/dev/null 2>&1; then
+  exec "$PY" "$(git rev-parse --show-toplevel)/check_jekyll.py"
+fi
+echo "pre-commit: warning: no python interpreter found; skipping Jekyll check" >&2
+exit 0
