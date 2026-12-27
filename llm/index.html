@@ -140,69 +140,162 @@ html[data-theme="dark"] .ab:hover rect,html[data-theme="dark"] .ab:focus rect{fi
 <div class="info-bar alert-ai-generated">⚠️ AI Generated — The mathematical notation is a simplified representation. Real implementations include RMSNorm, gating mechanisms (e.g., SwiGLU), and layer normalization variations.</div>
 <!-- Minimal PyTorch Example -->
 <h3><strong>Minimal PyTorch LLM Example</strong></h3>
-<div class="pytorch-example" id="pytorch-llm">```
-<p>import math</p>
-<p>import torch from torch import nn, Tensor from typing import Tuple, Dict, Any, List</p>
-<h2>── Tokenizer (simplified) ────────────────────────────────</h2>
-<p>VOCAB_SIZE = 5000</p>
-<p>class SimpleTokenizer: def __init__(self): self.vocab = {f"t{i}": i for i in range(VOCAB_SIZE)} self.inv_vocab = {i: f"t{i}" for i in range(VOCAB_SIZE)}</p>
-<p>def encode(self, text: str) -> List[int]: return [self.vocab.get(w, 0) for w in text.split()]</p>
-<p>def decode(self, ids: List[int]) -> str: return " ".join([self.inv_vocab.get(i, "<UNK>") for i in ids])</p>
-<h2>── Transformer Block ───────────────────────────────────────</h2>
-<p>class AttentionBlock(nn.Module): """Multi-head self-attention with RMSNorm + FFN""" def __init__(self, d_model: int, n_heads: int = 8): super().__init__() assert d_model % n_heads == 0 self.n_heads = n_heads self.head_dim = d_model // n_heads</p>
-<h2>Query, Key, Value projections</h2>
-<p>self.q_proj = nn.Linear(d_model, d_model) self.k_proj = nn.Linear(d_model, d_model) self.v_proj = nn.Linear(d_model, d_model)</p>
-<h2>Output projection</h2>
-<p>self.out_proj = nn.Linear(d_model, d_model)</p>
-<h2>Feed-forward: SwiGLU activation</h2>
-<p>self.ffn_up   = nn.Linear(d_model, d_model <em> 4) self.ffn_gate = nn.GELU() self.ffn_down = nn.Linear(d_model </em> 4, d_model)</p>
-<p>def forward(self, x: Tensor) -> Tuple[Tensor, Tensor]: """Returns (output, attention_mask_for_awareness)""" B, T, D = x.size()</p>
-<h2>── Attention ────────────────────────────────────────</h2>
-<p>Q = self.q_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2) K = self.k_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2) V = self.v_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)</p>
-<p>attn_scores = torch.matmul(Q, K.transpose(-2, -1)) / (self.head_dim ** 0.5)</p>
-<h2>Causal mask for autoregressive decoding</h2>
-<p>mask = torch.triu(torch.ones(B, T, T), diagonal=1).float() attn_scores -= 1e9 * mask attn_weights = torch.softmax(attn_scores, dim=-1)</p>
-<p>out = torch.matmul(attn_weights, V).transpose(1, 2).contiguous().view(B, T, D)</p>
-<h2>── Feed-forward (SwiGLU) ────────────────────────────</h2>
-<p>ff_out = self.ffn_up(x) gate = self.ffn_gate(ff_out) out_ff = gate * ff_out out = self.ffn_down(out_ff)</p>
-<h2>── Layer Norm + Residual ────────────────────────────</h2>
-<p>x_norm = (x + out) / math.sqrt(2.0)  # RMSNorm approx</p>
-<p>return x_norm, attn_weights</p>
-<h2>── Simple Transformer Model ────────────────────────────────</h2>
-<p>class SimpleTransformer(nn.Module): def __init__(self, vocab_size: int, d_model: int = 128, n_layers: int = 4, n_heads: int = 8): super().__init__() self.d_model = d_model self.embed = nn.Embedding(vocab_size, d_model)</p>
-<h2>Positional encoding (learned)</h2>
-<p>pos_embed = nn.Parameter(torch.randn(512, d_model))  # learned, max seq len 512 self.register_buffer("pos_embed", pos_embed)</p>
-<p>layers = [] for _ in range(n_layers): layers.append(AttentionBlock(d_model, n_heads)) self.layers = nn.ModuleList(layers)</p>
-<h2>Output projection (logits → vocab)</h2>
-<p>self.out_proj = nn.Linear(d_model, vocab_size)</p>
-<p>def forward(self, input_ids: Tensor) -> Dict[str, Any]: B, T = input_ids.size()</p>
-<h2>Embedding + positional encoding</h2>
-<p>x = self.embed(input_ids) * (self.d_model ** 0.5) for i in range(T): x = x + self.pos_embed[i].unsqueeze(0).expand(B, -1)</p>
-<h2>Transformer layers</h2>
-<p>attn_mask = None for layer in self.layers: x, mask = layer(x) if mask is not None: attn_mask = mask</p>
-<h2>Output logits</h2>
-<p>logits = self.out_proj(x)  # shape: [B, T, vocab_size]</p>
-<p>return { "logits": logits,           # [batch, seq_len, vocab] "attention_mask": attn_mask,  # optional for visualization }</p>
-<h2>── Minimal Training Loop ───────────────────────────────────</h2>
-<p>def train_step(model: SimpleTransformer, input_ids: Tensor) -> Tuple[float, Dict]: """One forward + loss step on a batch of sequences""" model.train()</p>
-<h2>Create target (shifted by 1)</h2>
-<p>targets = input_ids[:, 1:].long() logits = model(input_ids[:, :-1])["logits"]  # predict the next token</p>
-<h2>Cross-entropy over all tokens except the last position</h2>
-<p>loss_fn = nn.CrossEntropyLoss(reduction='mean') loss = loss_fn(logits.view(-1, -1), targets.view(-1))</p>
-<p>return float(loss.item()), {"loss": loss.item()}</p>
-<h2>── Demo ────────────────────────────────────────────────────</h2>
-<p>if __name__ == "__main__":</p>
-<h2>Build a tiny model (for demonstration)</h2>
-<p>vocab = ["the", "cat", "sat", "on", "a", "mat", "and", "ate"] tok = SimpleTokenizer()</p>
-<p>model = SimpleTransformer(vocab_size=len(tok.vocab), d_model=32, n_layers=2, n_heads=4) print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")</p>
-<h2>Sample input (e.g., 5 tokens)</h2>
-<p>sample_ids = torch.tensor([[0, 1, 2, 3, 4]])  # "the cat sat on a"</p>
-<p>with torch.no_grad(): outputs = model(sample_ids) logits = outputs["logits"]</p>
-<p>print(f"\nInput:     {' '.join(tok.inv_vocab[i] for i in sample_ids[0])}") print(f"Logits shape: {logits.shape}")  # [1, 5, 8]</p>
-<h2>Tiny training example</h2>
-<p>batch = torch.randint(0, len(tok.vocab), (4, 32))  # 4 samples of length 32 loss, info = train_step(model, batch) print(f"\nTraining loss: {loss:.4f}")</p>
+<div class="pytorch-example" id="pytorch-llm">
 <pre><code>
-&lt;div class=&quot;takeaways&quot;&gt;&lt;strong&gt;Takeaways — Chapter 1: LLM landscape&lt;/strong&gt;- Transformer variants differ mainly in attention efficiency, normalization, and feed-forward design — architecture choice drives cost more than raw parameter count.- Scaling laws reward balanced growth of parameters, data, and compute; unbalanced scaling wastes budget.- The minimal PyTorch example shows the moving parts — tokenizer, attention block, residual + norm, output head — that real models scale up.&lt;/div&gt;</code></pre></section><section id="ch2"><h1><strong>Chapter 2 — The Evolution of LLMs</strong></h1>
+import math
+
+import torch
+from torch import nn, Tensor
+from typing import Tuple, Dict, Any, List
+
+# ── Tokenizer (simplified) ────────────────────────────────
+VOCAB_SIZE = 5000
+
+class SimpleTokenizer:
+    def __init__(self):
+        self.vocab = {f&quot;t{i}&quot;: i for i in range(VOCAB_SIZE)}
+        self.inv_vocab = {i: f&quot;t{i}&quot; for i in range(VOCAB_SIZE)}
+
+    def encode(self, text: str) -&gt; List[int]:
+        return [self.vocab.get(w, 0) for w in text.split()]
+
+    def decode(self, ids: List[int]) -&gt; str:
+        return &quot; &quot;.join([self.inv_vocab.get(i, &quot;&lt;UNK&gt;&quot;) for i in ids])
+
+# ── Transformer Block ───────────────────────────────────────
+class AttentionBlock(nn.Module):
+    &quot;&quot;&quot;Multi-head self-attention with RMSNorm + FFN&quot;&quot;&quot;
+    def __init__(self, d_model: int, n_heads: int = 8):
+        super().__init__()
+        assert d_model % n_heads == 0
+        self.n_heads = n_heads
+        self.head_dim = d_model // n_heads
+
+        # Query, Key, Value projections
+        self.q_proj = nn.Linear(d_model, d_model)
+        self.k_proj = nn.Linear(d_model, d_model)
+        self.v_proj = nn.Linear(d_model, d_model)
+
+        # Output projection
+        self.out_proj = nn.Linear(d_model, d_model)
+
+        # Feed-forward: SwiGLU activation
+        self.ffn_up   = nn.Linear(d_model, d_model * 4)
+        self.ffn_gate = nn.GELU()
+        self.ffn_down = nn.Linear(d_model * 4, d_model)
+
+    def forward(self, x: Tensor) -&gt; Tuple[Tensor, Tensor]:
+        &quot;&quot;&quot;Returns (output, attention_mask_for_awareness)&quot;&quot;&quot;
+        B, T, D = x.size()
+        
+        # ── Attention ────────────────────────────────────────
+        Q = self.q_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        K = self.k_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        V = self.v_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+
+        attn_scores = torch.matmul(Q, K.transpose(-2, -1)) / (self.head_dim ** 0.5)
+        # Causal mask for autoregressive decoding
+        mask = torch.triu(torch.ones(B, T, T), diagonal=1).float()
+        attn_scores -= 1e9 * mask
+        attn_weights = torch.softmax(attn_scores, dim=-1)
+
+        out = torch.matmul(attn_weights, V).transpose(1, 2).contiguous().view(B, T, D)
+        
+        # ── Feed-forward (SwiGLU) ────────────────────────────
+        ff_out = self.ffn_up(x)
+        gate = self.ffn_gate(ff_out)
+        out_ff = gate * ff_out
+        out = self.ffn_down(out_ff)
+
+        # ── Layer Norm + Residual ────────────────────────────
+        x_norm = (x + out) / math.sqrt(2.0)  # RMSNorm approx
+        
+        return x_norm, attn_weights
+
+# ── Simple Transformer Model ────────────────────────────────
+class SimpleTransformer(nn.Module):
+    def __init__(self, vocab_size: int, d_model: int = 128, n_layers: int = 4, n_heads: int = 8):
+        super().__init__()
+        self.d_model = d_model
+        self.embed = nn.Embedding(vocab_size, d_model)
+        
+        # Positional encoding (learned)
+        pos_embed = nn.Parameter(torch.randn(512, d_model))  # learned, max seq len 512
+        self.register_buffer(&quot;pos_embed&quot;, pos_embed)
+        
+        layers = []
+        for _ in range(n_layers):
+            layers.append(AttentionBlock(d_model, n_heads))
+        self.layers = nn.ModuleList(layers)
+        
+        # Output projection (logits → vocab)
+        self.out_proj = nn.Linear(d_model, vocab_size)
+
+    def forward(self, input_ids: Tensor) -&gt; Dict[str, Any]:
+        B, T = input_ids.size()
+        
+        # Embedding + positional encoding
+        x = self.embed(input_ids) * (self.d_model ** 0.5)
+        for i in range(T):
+            x = x + self.pos_embed[i].unsqueeze(0).expand(B, -1)
+        
+        # Transformer layers
+        attn_mask = None
+        for layer in self.layers:
+            x, mask = layer(x)
+            if mask is not None:
+                attn_mask = mask
+        
+        # Output logits
+        logits = self.out_proj(x)  # shape: [B, T, vocab_size]
+        
+        return {
+            &quot;logits&quot;: logits,           # [batch, seq_len, vocab]
+            &quot;attention_mask&quot;: attn_mask,  # optional for visualization
+        }
+
+# ── Minimal Training Loop ───────────────────────────────────
+def train_step(model: SimpleTransformer, input_ids: Tensor) -&gt; Tuple[float, Dict]:
+    &quot;&quot;&quot;One forward + loss step on a batch of sequences&quot;&quot;&quot;
+    model.train()
+    
+    # Create target (shifted by 1)
+    targets = input_ids[:, 1:].long()
+    logits = model(input_ids[:, :-1])[&quot;logits&quot;]  # predict the next token
+    
+    # Cross-entropy over all tokens except the last position
+    loss_fn = nn.CrossEntropyLoss(reduction=&#x27;mean&#x27;)
+    loss = loss_fn(logits.view(-1, -1), targets.view(-1))
+    
+    return float(loss.item()), {&quot;loss&quot;: loss.item()}
+
+# ── Demo ────────────────────────────────────────────────────
+if __name__ == &quot;__main__&quot;:
+    
+    # Build a tiny model (for demonstration)
+    vocab = [&quot;the&quot;, &quot;cat&quot;, &quot;sat&quot;, &quot;on&quot;, &quot;a&quot;, &quot;mat&quot;, &quot;and&quot;, &quot;ate&quot;]
+    tok = SimpleTokenizer()
+    
+    model = SimpleTransformer(vocab_size=len(tok.vocab), d_model=32, n_layers=2, n_heads=4)
+    print(f&quot;Model parameters: {sum(p.numel() for p in model.parameters()):,}&quot;)
+    
+    # Sample input (e.g., 5 tokens)
+    sample_ids = torch.tensor([[0, 1, 2, 3, 4]])  # &quot;the cat sat on a&quot;
+    
+    with torch.no_grad():
+        outputs = model(sample_ids)
+        logits = outputs[&quot;logits&quot;]
+        
+        print(f&quot;\nInput:     {&#x27; &#x27;.join(tok.inv_vocab[i] for i in sample_ids[0])}&quot;)
+        print(f&quot;Logits shape: {logits.shape}&quot;)  # [1, 5, 8]
+    
+    # Tiny training example
+    batch = torch.randint(0, len(tok.vocab), (4, 32))  # 4 samples of length 32
+    loss, info = train_step(model, batch)
+    print(f&quot;\nTraining loss: {loss:.4f}&quot;)
+</code></pre>
+</div>
+<div class="takeaways"><strong>Takeaways — Chapter 1: LLM landscape</strong>- Transformer variants differ mainly in attention efficiency, normalization, and feed-forward design — architecture choice drives cost more than raw parameter count.- Scaling laws reward balanced growth of parameters, data, and compute; unbalanced scaling wastes budget.- The minimal PyTorch example shows the moving parts — tokenizer, attention block, residual + norm, output head — that real models scale up.</div></section><section id="ch2"><h1><strong>Chapter 2 — The Evolution of LLMs</strong></h1>
 <p>This chapter presents the timeline of LLM development, parameter count growth over time, and performance benchmark trajectories.</p>
 <!-- Timeline -->
 <h3>The Evolution Timeline</h3>
