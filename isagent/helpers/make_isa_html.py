@@ -59,8 +59,6 @@ SHORT_LABELS = {
     "15": "15 · Cheat-sheet index",
     "16": "16 · Disassembler & encoding sources",
     "17": "17 · Feature gaps & compiler compensation",
-    "19": "19 · CPU features, containers & Rust",
-    "18": "18 · Operand placement",
 }
 
 # Evidence-tag vocabulary used across the sources (chapter 01 §1.2 defines the model).
@@ -872,7 +870,7 @@ def main():
     _isa_layout_css = rc.layout_tabs_to_sidebar(
         'header nav a[href^="#"]{display:none}')
     page = rc.inject(page, "hw", _light, rc.isa_dark(),
-                     default_layout="sidebar",
+                     default_layout="tabs",
                      layout_css=_isa_layout_css)
 
     out_name = f"isagent-{MODELNAME}-{DATE}.html"

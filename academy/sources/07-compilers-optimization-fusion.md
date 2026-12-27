@@ -10,6 +10,6 @@ compiler: cross-node collectives, sparse/irregular access, and anything needing 
 outside what a compiler can fuse away.
 
 **Where the detail lives.** Full per-compiler mechanics, fusion tables and the fusable/not-fusable
-boundary: [appendix — compilers](../appendix/index.html#1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse).
+boundary: [appendix — compilers](../appendix/index.html#7-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse).
 Adjacent homes: `hwaccel` (kernel generation), `isagent` (ISA feature gaps the compiler must
 compensate for).

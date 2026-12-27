@@ -1,3 +1,0 @@
-# 4. DeepSpeed — `git-repos/deepspeed` [#](#4-deepspeed--git-reposdeepspeed)
-- **Manifests:** `setup.py`, `requirements/requirements*.txt`.- **AI deps:**- `torch>=2.0.0` ★, `triton>=2.1.0` ★ (retained for backward compatibility; PyTorch owns Triton)- `transformers>=4.45.0` / `>=4.51.3`, `accelerate`, `qtorch==0.3.0`, `torchembed>=0.3.1`, `torchvision`- `nvidia-ml-py` (CUDA-only extra)- **Backend deps:** `setup.py` branches on `OpBuilder.is_rocm_pytorch()` and `get_accelerator().device_name()`; supports CUDA, ROCm, Intel XPU, NPU (Ascend), CPU via the `accelerator` abstraction.- **Kernel source:** ★ `deepspeed/ops/` JIT/CUDA kernels (Adam, transformer, sparse attention, quantization) + Triton kernels; ★ ROCm-compatible builds of the same ops.
-<hr>

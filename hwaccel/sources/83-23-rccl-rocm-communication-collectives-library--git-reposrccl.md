@@ -1,3 +1,0 @@
-# 23. RCCL (ROCm Communication Collectives Library) — `git-repos/rccl` [#](#23-rccl-rocm-communication-collectives-library--git-reposrccl)
-- **Manifests:** `CMakeLists.txt`, ROCm toolchain.- **AI deps:** ★ **ROCm** (`ROCM_PATH`), `amd_smi`, `rocm_smi`, `rocprofiler-register`; `ENABLE_ROCSHMEM`, `RCCL_ROCPROFILER_REGISTER`.- **Lineage:** ★ fork of **NCCL** retargeted to **AMD ROCm/HIP** (`Migrating rccl` root commit).- **Backend deps:** AMD GPUs (gfx9/CDNA), XGMI, IB/RoCE, DMABUF, P2P; rocSHMEM optional.- **Kernel source:** ★ `src/device/` HIP collectives kernels; `src/transport/` ROCm transports.
-<hr>

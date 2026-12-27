@@ -11,6 +11,6 @@ advantage. The practical deadline is cryptographic, not computational: migration
 **Where the detail lives.** Full chapter — qubit intuition, error correction milestones (2026:
 Quantinuum 99.9995% logical fidelity; IBM/UChicago 70 logical qubits; Google magic-state
 cultivation), resource estimates for RSA-2048, and the migration clocks:
-[appendix — quantum computing](../appendix/index.html#6-quantum-computing-different-rules-different-shaped-problems).
+[appendix — quantum computing](../appendix/index.html#16-quantum-computing-different-rules-different-shaped-problems).
 Adjacent homes: `disruptive` (quantum-vs-crypto wave), `academy` basics chapters for the classical
 substrate.

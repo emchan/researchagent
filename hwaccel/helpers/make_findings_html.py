@@ -1790,7 +1790,7 @@ __PANELS__
     # this page's committed layout (horizontal tabs); sidebar mode re-renders the
     # tab list as a vertical sidebar column. Light/Dark/Auto persists via ra-theme.
     page = rc.inject(page, "hw", _light, rc.hw_dark(),
-                     default_layout="sidebar",
+                     default_layout="tabs",
                      layout_css=rc.layout_tabs_to_sidebar())
     page = rc.linkify(page)  # bare URLs in text -> anchors (user report 2026-12-22)
     open(OUT, "w").write(page)

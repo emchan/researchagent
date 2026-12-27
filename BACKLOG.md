@@ -98,9 +98,7 @@ Groq, etc. — per level which software is open source and where binary blobs ap
 
 ### D8 — quantum computing's effect on traditional logic fabs (aihw / D2 companion)
 
-### D9 — register count vs register-memory operands (isagent / evolution) — DONE 2026-12-25
-DONE 2026-12-25: delivered as isagent ch18 (18-operand-placement.md, 9 references):
-three placement classes, class costs, compiler-compensation order.
+### D9 — register count vs register-memory operands (isagent / evolution)
 RISC/MIPS many-register vs x86 register-to-memory operands: performance, security,
 formal verification, and other factors.
 

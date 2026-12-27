@@ -1,3 +1,0 @@
-# 16. SYCL-TLA (CUTLASS fork for SYCL) — `git-repos/sycl-tla` [#](#16-sycl-tla-cutlass-fork-for-sycl--git-repossycl-tla)
-- **Manifests:** `pyproject.toml`, `CMakeLists.txt`.- **AI deps:** `numpy`, `scipy`; **Intel oneAPI DPC++/SYCL** runtime; C++17.- **CMake switches:** `CUTLASS_ENABLE_SYCL`, `CUTLASS_SYCL_PROFILING_ENABLED`, `CUTLASS_SYCL_BUILTIN_ENABLE`, `CUTLASS_TEST_FOR_CRI`.- **Lineage:** ★ direct fork of NVIDIA **CUTLASS** (`project(CUTLASS …)` retained) retargeted from CUDA to **SYCL/Intel GPUs** (PVC, BMG, CRI).- **Kernel source:** ★ `include/cute/arch/` Xe (Intel GPU) copy/MMA atoms, `include/cutlass/` SYCL kernels; ★ SYCL-TLA's kernels are the SYCL re-implementation of CUTLASS kernels.
-<hr>

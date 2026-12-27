@@ -1,3 +1,0 @@
-# 11. DirectML — `git-repos/directml` [#](#11-directml--git-reposdirectml)
-- **Manifests:** `python/setup.py`, `CMakeLists.txt`, NuGet `microsoft.ai.directml`.- **AI deps:**- ★ `microsoft.ai.directml` **1.9.1** (NuGet, Windows x64) — DirectX 12 compute runtime- ★ `DirectMLX.h` (header-only C++ operator DSL, vendored/copied at build)- **Backend deps:** Direct3D 12 / DXCore; runs on AMD, Intel, Qualcomm and NVIDIA GPUs (vendor-agnostic), plus NPUs exposed through DML.- **Kernel source:** ★ DirectML metacommands + shaders are provided by the closed-source `DirectML.dll`; this repo supplies the open-source operator/device plumbing and samples.
-<hr>

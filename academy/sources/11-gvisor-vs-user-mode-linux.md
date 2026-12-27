@@ -13,6 +13,6 @@ benchmark scores measure: containment depth is orthogonal to agent capability (s
 ch26).
 
 **Where the detail lives.** Full mechanics, syscall-path costs and the isolation-vs-benchmark
-cross-link: [appendix — gVisor vs UML](../appendix/index.html#3-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models).
+cross-link: [appendix — gVisor vs UML](../appendix/index.html#11-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models).
 Adjacent homes: `disruptive` ch26 (isolation substrate vs agent-security benchmarks), `hwaccel`
 (runtime/driver paths).

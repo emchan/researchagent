@@ -1,4 +1,4 @@
-# 2. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE
+# 10. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE
 
 ## The one-sentence idea
 

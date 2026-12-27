@@ -375,7 +375,7 @@ def canon_light_css(family):
 # a static, visible, scrollable block at narrow widths and drop the now-redundant
 # toggle buttons there. Scoped to the outline nav ids used across the repo.
 NARROW_MENU_CSS = (
-    '/*ra-narrow*/@media (max-width:1239px){'
+    '/*ra-narrow*/@media (max-width:899px){'
     'nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{'
     'position:static!important;transform:none!important;width:auto!important;'
     'height:auto!important;max-height:40vh;overflow:auto;'
@@ -480,14 +480,6 @@ def controls_css(family):
     themes: pressed button uses accent bg + page bg text)."""
     ink, muted, border, accent, bg = CTL_VARS[family]
     return (
-        # Always-sidebar (user directive): the outline is permanently visible
-        # (fixed >=1240px, static block below via NARROW_MENU_CSS), so the
-        # legacy off-canvas toggle button is dead chrome on every page.
-        "#outline-toggle{display:none!important}"
-        # Header text readability: book headers are dark gradients; plain
-        # paragraphs inside them must inherit white, not the (dark) ink color.
-        # (Explicit .meta/.subtitle rules in page CSS keep their own colors.)
-        "header{color:#fff}header p{color:inherit}"
         # Directive (2026-12-15): table header rows frozen on page scroll;
         # tables stay horizontally scrollable, never vertically scrolling.
         # Position-only rule: each page's own thead background is preserved.
