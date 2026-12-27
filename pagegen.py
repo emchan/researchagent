@@ -31,6 +31,7 @@ def _inline(text):
 
 
 TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
+           "table th{position:sticky;top:0;z-index:2}")
            "code{overflow-wrap:anywhere;word-break:break-word}"
            "main{overflow-x:clip}")
 
