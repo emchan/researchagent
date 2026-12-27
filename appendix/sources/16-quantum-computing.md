@@ -1,4 +1,4 @@
-# 16. Quantum computing: different rules, different-shaped problems
+# 4. Quantum computing: different rules, different-shaped problems
 
 ## The one-sentence idea
 

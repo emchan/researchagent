@@ -1,4 +1,4 @@
-# 11. gVisor vs User Mode Linux: two userspace kernels, two resource models
+# 3. gVisor vs User Mode Linux: two userspace kernels, two resource models
 
 ## The one-sentence idea
 
