@@ -311,7 +311,7 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<style>{css}{extra_css}{TBL_CSS}{HILITE_CSS}</style>
+<style>{css}{extra_css}{TBL_CSS}{HILITE_CSS}{NARROW_CSS}</style>
 </head>
 <body>
 <nav id="outline" aria-label="{html.escape(nav_title)}">

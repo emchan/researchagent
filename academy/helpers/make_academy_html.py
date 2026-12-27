@@ -451,7 +451,7 @@ the linked primary sources in each chapter's project references.</p>
 </html>"""
 
     page = rc.inject(page, "book", LIGHT_BOOK, rc.DARK_BOOK,
-                     default_layout="tabs",
+                     default_layout="sidebar",
                      layout_css=rc.layout_sidebar_to_tabs(
                          # Academy outline is div.nav-title + ol>li stack: flatten to a
                          # single horizontal tab row in Tabs mode (ISAgent look).

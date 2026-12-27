@@ -872,7 +872,7 @@ def main():
     _isa_layout_css = rc.layout_tabs_to_sidebar(
         'header nav a[href^="#"]{display:none}')
     page = rc.inject(page, "hw", _light, rc.isa_dark(),
-                     default_layout="tabs",
+                     default_layout="sidebar",
                      layout_css=_isa_layout_css)
 
     out_name = f"isagent-{MODELNAME}-{DATE}.html"
