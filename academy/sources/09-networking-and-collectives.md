@@ -255,7 +255,7 @@ everything in this chapter — bandwidth/latency, topology, and messaging-vs-mem
 
 ## Where to go next
 
-- **Deeper mechanics:** the [Kernel Academy collectives section](#22-collectives-all-reduce--all-gather)
+- **Deeper mechanics:** the Kernel Academy collectives section
   (Ch. 14 track) covers [NCCL](../hwaccel/docs/collectives.html#5-who-provides-collectives)/RCCL/HCCL/DeepEP details and per-collective reference code.
 - **Project context (production collectives):** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.md) —
   [§1 common collectives + costs](../hwaccel/docs/collectives.html#1-the-common-collectives),

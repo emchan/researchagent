@@ -59,6 +59,7 @@ SHORT_LABELS = {
     "15": "15 · Cheat-sheet index",
     "16": "16 · Disassembler & encoding sources",
     "17": "17 · Feature gaps & compiler compensation",
+    "19": "19 · CPU features, containers & Rust",
     "18": "18 · Operand placement",
 }
 
