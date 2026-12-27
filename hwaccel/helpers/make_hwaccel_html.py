@@ -448,7 +448,14 @@ def main():
         label = m.group(1) if m else slug
         secs.append((slug, label, pg.md_to_html(text)))
     pg.build(BASE, TITLE, NAV, SUB, secs, family="book",
-             css=PAGE_CSS, scripts=PAGE_JS, extra_body=CHROME, srcs=SRCS)
+             css=PAGE_CSS, scripts=PAGE_JS, extra_body=CHROME, srcs=SRCS,
+             extra_css=("nav#outline{position:fixed;left:0;top:0;bottom:0;width:282px;"
+                        "overflow-y:auto;border-right:1px solid var(--line);"
+                        "background:var(--panel);padding:14px 12px 40px;z-index:60}"
+                        "nav#outline a{display:block;color:var(--ink);text-decoration:none;"
+                        "padding:4px 8px;border-radius:6px}"
+                        "nav#outline a:hover{background:var(--panel2)}"
+                        "@media(min-width:900px){main,header.book,footer.book{margin-left:296px}}"))
     print(f"wrote {os.path.basename(BASE)}/index.html from {len(secs)} sources")
 
 

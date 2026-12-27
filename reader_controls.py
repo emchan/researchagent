@@ -484,6 +484,10 @@ def controls_css(family):
         # (fixed >=1240px, static block below via NARROW_MENU_CSS), so the
         # legacy off-canvas toggle button is dead chrome on every page.
         "#outline-toggle{display:none!important}"
+        # Header text readability: book headers are dark gradients; plain
+        # paragraphs inside them must inherit white, not the (dark) ink color.
+        # (Explicit .meta/.subtitle rules in page CSS keep their own colors.)
+        "header{color:#fff}header p{color:inherit}"
         # Directive (2026-12-15): table header rows frozen on page scroll;
         # tables stay horizontally scrollable, never vertically scrolling.
         # Position-only rule: each page's own thead background is preserved.
