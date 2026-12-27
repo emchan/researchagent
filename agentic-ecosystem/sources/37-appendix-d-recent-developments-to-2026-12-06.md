@@ -51,5 +51,4 @@ Appendix D / Dated developments table
 - Contested items (Kyber slip, Rubin Aug production, CPX redesign) are kept tagged unverified rather than resolved — they remain negotiating points, not facts.
 - The timeline ends at the 2026-12-08 snapshot; readers should re-anchor dates before making time-sensitive decisions.
 
-</div>;</section>
-<section class="chapter" id="appE">
+</div>;

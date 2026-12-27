@@ -225,5 +225,3 @@ The ranking is deliberately ordinal, not cardinal: it says which lever to pull f
 - Host-platform options including server CPUs, custom accelerators, on-chip acceleration engines, and unified-memory workstations interact with rack choice rather than sitting outside it.
 - The optimisation ranking is ordinal rather than cardinal, so planners should pull the binding lever first and re-rank it as facility scarcity, residency duties, and hardware generations change.
 </div>
-;</section>
-<section class="chapter" id="ch16" data-part="Part IV">

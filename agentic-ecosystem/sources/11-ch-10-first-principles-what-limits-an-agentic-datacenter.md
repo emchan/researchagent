@@ -71,5 +71,3 @@ Sources for this chapter (accessed 2026-12-08 unless noted): research notes file
 - Interconnect demands and capital concentration add further limits, meaning rack design has to balance power, heat, memory, network, and funding as coupled constraints.
 </div>
 
-</section>
-<section class="chapter" id="ch11">

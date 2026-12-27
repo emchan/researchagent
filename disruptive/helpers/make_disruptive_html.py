@@ -1007,9 +1007,9 @@ def _funding_table():
                         r=_esc(f["raised"]), rd=_esc(f["rounds"]),
                         fo=_esc(f["founders"]), tag=_esc(f["tag"])))
     return (
-        '<h3>Funding &amp; founder tracking (all amounts tag `reported` until primary filing checked)</h3>\n'
+        '<h3>Funding &amp; founder tracking (all amounts tag reported until primary filing checked)</h3>\n'
         '<p>Public information only. Undisclosed amounts are recorded as undisclosed; no amounts are '
-        'estimated or summed across sources. `reported` = secondary reporting (venue programs, news, '
+        'estimated or summed across sources. reported = secondary reporting (venue programs, news, '
         'company announcements as surfaced by search), not yet checked against a primary filing/announcement.</p>\n'
         '<div class="tablewrap"><table class="sortable"><colgroup>' + "".join(cols) +
         '</colgroup><thead><tr><th>Company / origin</th><th>Founded</th>'

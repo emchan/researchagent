@@ -34,5 +34,3 @@ For detailed workload fit, benchmark selection, and purchase-use mapping, see Ch
 - Buyers should qualify suppliers before committing, treating roadmap claims, memory configurations, and power guarantees as items to test contractually.
 - Priorities differ by player, so the useful next step is a dependency test per supplier instead of a single generic vendor ranking.
 </div>
-;</section>
-<section class="chapter" id="ch22">

@@ -71,5 +71,3 @@ The posting data cannot tell you what a company will announce next quarter, but 
 - Heavy hiring in sales and customer-facing AI roles at frontier labs signals commercialisation, which in turn supports the capacity being contracted.
 - Postings show current spending intent rather than future announcements, so they should be read as evidence of reallocation rather than prediction.
 </div>
-;</section>
-<section class="chapter" id="ch27">

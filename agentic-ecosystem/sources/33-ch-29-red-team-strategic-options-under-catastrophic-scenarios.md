@@ -64,5 +64,3 @@ The seven cards share one structural lesson: every catastrophic scenario transfe
 - Adverse scenarios tend to arrive in compounding pairs, so hedges should be designed for combinations rather than isolated events.
 - Judgemental likelihood and impact ordering is useful for ranking options and sequencing preparation, not for pricing risk precisely.
 </div>
-;</section>
-<section class="chapter" id="appA" data-part="Appendices">

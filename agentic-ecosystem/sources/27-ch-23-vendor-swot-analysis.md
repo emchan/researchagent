@@ -93,5 +93,3 @@ The cards below are the standing monitoring list for this chapter's vendor asses
 - Buyers and financiers can use that risk map to negotiate protections and diversify suppliers before stress arrives.
 - Liquidity, covenant disclosure, and capacity-queue behaviour are the watch signals, because a strained neocloud failure could reprice the wider capacity market.
 </div>
-;</section>
-<section class="chapter" id="ch24">

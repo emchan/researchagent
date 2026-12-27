@@ -130,5 +130,3 @@ One open question this snapshot cannot resolve: how much of the KV-routing intel
 - Cheap snapshot and restore makes tasks feel ephemeral because state survives outside the compute, turning idle capacity into burst headroom.
 - The open boundary is where KV-routing intelligence lives across serving engine, gateway, and orchestrator, and that boundary is still moving.
 </div>
-;</section>
-<section class="chapter" id="ch18">

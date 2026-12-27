@@ -124,5 +124,3 @@ Sources for this chapter (accessed 2026-12-08): NVIDIA Dynamo documentation (doc
 - Residency rules constrain topology across regions, favouring patterns that keep payloads in place and confine the global control plane to metrics.
 - Co-located serving suits shorter sessions, while longer or mixed-tenancy work favours disaggregated serving with KV-aware routing, tempered by the coherence cost of pooling.
 </div>
-;</section>
-<section class="chapter" id="ch14">

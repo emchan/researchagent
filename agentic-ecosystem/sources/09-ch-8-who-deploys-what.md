@@ -113,5 +113,3 @@ flies Google TPUs in orbit, launched on SpaceX Transporter-18).
 - Rideshare has become the on-ramp for agent-adjacent space assets: 78% of rideshare spacecraft are commercial and EO/sensing constellations (Iceye, Satellogic, Spire) ride Falcon 9 roughly every 4 months.
 - Starshield (>$6B, U.S. government) makes SpaceX a sovereign-grade connectivity vendor — relevant to Ch 7 compliance analysis for agentic deployments in regulated domains.
 
-;</section>
-<section class="chapter" id="ch9">

@@ -23,7 +23,7 @@ DATE = os.environ.get("REPORT_DATE", datetime.date.today().isoformat())
 def _inline(text):
     """Markdown inline syntax -> HTML. Raw HTML tags pass through untouched."""
     text = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", text)
-    text = re.sub(r"\*\*([^*]+)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", lambda m: "<em>" + m.group(1) + "</em>", text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
                   lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
@@ -79,9 +79,12 @@ def md_to_html(text, heading_offset=0):
             continue
         # CSS rule lines inside inline <style> blocks (svg/figure markup in
         # hand-maintained sources) must pass through verbatim, not be
-        # paragraphized into visible text
-        if ('{' in s and '}' in s and '|' not in s
-                and re.match(r"^[.#@*a-zA-Z][^{]*\{", s)):
+        # paragraphized into visible text. Tight match only: a selector-like
+        # token, one brace pair, no backticks/spaces — prose lines mentioning
+        # braces (e.g. `Activation{Elu,...}Kernel.cu`) must NOT match.
+        if ('{' in s and '}' in s and '|' not in s and '`' not in s
+                and s.count('{') == 1 and s.rstrip().endswith('}')
+                and re.match(r"^[.#@\w][^\s{]*\{", s)):
             out.append(line)
             i += 1
             continue
@@ -107,8 +110,17 @@ def md_to_html(text, heading_offset=0):
         if s.startswith("- ") or s.startswith("* "):
             buf = []
             while i < n and (lines[i].strip().startswith("- ") or lines[i].strip().startswith("* ")):
-                buf.append("<li>" + _inline(lines[i].strip()[2:]) + "</li>")
+                item = [lines[i].strip()[2:]]
                 i += 1
+                # wrapped continuation lines belong to the same list item —
+                # otherwise a **bold** span split across lines never closes
+                while i < n:
+                    nx = lines[i].strip()
+                    if (not nx or re.match(r"^(#{1,4}\s|\||[-*]\s|\d+\.\s|>|```|<|\{%|---)", nx)):
+                        break
+                    item.append(nx)
+                    i += 1
+                buf.append("<li>" + _inline(" ".join(item)) + "</li>")
             out.append("<ul>" + "".join(buf) + "</ul>")
             continue
         if s.startswith("<"):
@@ -116,7 +128,11 @@ def md_to_html(text, heading_offset=0):
             while i < n and lines[i].strip() and not re.match(r"^(#{1,4}\s|\||-\s|\*\s|```)", lines[i].strip()):
                 buf.append(lines[i])
                 i += 1
-            out.append("\n".join(buf))
+            # raw HTML lines pass through, but markdown inline syntax in the
+            # TEXT segments between tags (extracted sources mix md into HTML
+            # prose) must still convert — else `code`/**bold** leak visibly
+            raw = "\n".join(buf)
+            out.append(_inline(raw))
             continue
         buf = [s]
         i += 1

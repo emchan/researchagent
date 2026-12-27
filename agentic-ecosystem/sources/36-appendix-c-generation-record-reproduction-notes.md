@@ -26,7 +26,7 @@ Appendix C / Artifact ledger table
 
 ## Reproduction notes
 
-The chapter fragments in `chapters/*.html` are assembled into the final book by `assemble.py`, which injects each fragment into the matching `<section class="chapter" id="...">` placeholder in `book-skeleton.html` and writes `agentic-rack-MagicNUC-qwen4-35b-a3b-YYYY-MM-DD.html`. Runtime dependencies: Chart.js 4.4.7 and Mermaid 10 via CDN (permitted by the skeleton); no other external assets. Interactive behaviors (card reveal via `data-detail`, detail bar, outline) are provided by the skeleton's shared scripts; chapter fragments contribute content plus chapter-local chart/calculator scripts placed after content, each wrapped in try/catch.
+The chapter fragments in `chapters/*.html` are assembled into the final book by `assemble.py`, which injects each fragment into the matching chapter section placeholder in `book-skeleton.html` and writes `agentic-rack-MagicNUC-qwen4-35b-a3b-YYYY-MM-DD.html`. Runtime dependencies: Chart.js 4.4.7 and Mermaid 10 via CDN (permitted by the skeleton); no other external assets. Interactive behaviors (card reveal via `data-detail`, detail bar, outline) are provided by the skeleton's shared scripts; chapter fragments contribute content plus chapter-local chart/calculator scripts placed after content, each wrapped in try/catch.
 
 <div style="border:2px solid var(--line, #2a3550);border-radius:10px;padding:12px 16px;margin:1em 0;">
 <strong>Takeaways — Appendix C</strong>
@@ -35,5 +35,4 @@ The chapter fragments in `chapters/*.html` are assembled into the final book by 
 - Reproduction is deterministic given the fragments + skeleton + assemble.py; Chart.js/Mermaid CDN versions are pinned by the skeleton.
 - The unverified register (Appendix B) travels with this record: reproduction does not resolve open questions, it preserves them.
 
-</div>;</section>
-<section class="chapter" id="appD">
+</div>;

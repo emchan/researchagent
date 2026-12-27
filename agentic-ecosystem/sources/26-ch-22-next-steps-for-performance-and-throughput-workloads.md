@@ -64,5 +64,3 @@ Vendor co-design is the dominant strategy in 2026: NVIDIA pairs Rubin GPU with V
 - Mapping workloads to the right benchmark matters more than chasing a headline leaderboard position across incompatible harnesses.
 - Vendor co-design of paired CPUs, accelerators, and networking is now the dominant pattern, so portability should be tested before committing to any ecosystem.
 </div>
-;</section>
-<section class="chapter" id="ch23" data-part="Part VI">

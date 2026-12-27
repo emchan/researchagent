@@ -3,7 +3,7 @@ A heat table of the 686 rows in `findings.db` (`select project, backend, count(*
 
 Totals per backend: cuda 195, rocm 112, sycl 35, xpu 34, amx 33, opencl 25, vulkan 25, cpu 23, ipex 21, dml 20, metal 18, triton 16, npu 10, tpu 10, neuron 7, hpu 5, musa 5, oneapi 5, webgpu 3, mlu 1, onnx 1, openvino 1.
 
-```
+<pre><code>
 <span class="tok-com">-- reproduce Panel B</span>
 <span class="tok-kw">select</span> project<span class="tok-op">,</span> backend<span class="tok-op">,</span> <span class="tok-fn">count</span><span class="tok-op">(*)</span> <span class="tok-kw">from</span> findings <span class="tok-kw">group</span> <span class="tok-kw">by</span> project<span class="tok-op">,</span> backend <span class="tok-kw">order</span> <span class="tok-kw">by</span> project<span class="tok-op">,</span> <span class="tok-fn">count</span><span class="tok-op">(*)</span> <span class="tok-kw">desc</span><span class="tok-op">;</span>
-```
+</code></pre>

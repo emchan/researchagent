@@ -29,13 +29,16 @@ DEFAULT_PAGES = [
     "index.html",
     "academy/index.html",
     "hwaccel/index.html",
-    "isa-sage/index.html",
+    "isagent/index.html",
     "disruptive/index.html",
     "agentic-ecosystem/index.html",
     "llm/index.html",
     "aihw/index.html",
     "applications/index.html",
     "tensorverify/index.html",
+    "evolution/index.html",
+    "agentomics/index.html",
+    "appendix/index.html",
 ]
 
 # markdown leakage patterns matched against visible text nodes
@@ -199,10 +202,6 @@ async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(args=["--no-sandbox"])
         for p in pages:
-            for w in widths:
-                await browser.contexts  # noop
-                ctx = await browser.new_context(viewport={"width": w, "height": 900})
-                await ctx.close()
             # audit at each width via fresh context inside audit_page is width-fixed;
             # simplest: run audit_page per width
             for w in widths:

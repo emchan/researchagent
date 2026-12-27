@@ -194,5 +194,3 @@ container-first by design.
 [OpenHands Docker sandbox docs](https://docs.openhands.dev/openhands/usage/sandboxes/docker);
 [Codex agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security).
 
-;</section>
-<section class="chapter" id="ch21" data-part="Part V">

@@ -391,6 +391,7 @@ NARROW_MENU_CSS = (
     'body>#sidebar,body>.layout{order:2}'
     'body>main,body>#main-content,body>.main-wrapper{order:3}'
     'body>footer{order:4}'
+    'body>*{min-width:0!important;max-width:100%!important}'
     'main,#main-content{margin-left:0!important;min-width:0;max-width:100%}}')
 
 
@@ -657,6 +658,24 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
     """
     if 'id="ra-init"' in html:
         return html
+    # Legacy variable aliases: hand-maintained/migrated page CSS may use the
+    # hw-family names (--fg/--mut/--blue) while book-family palettes define
+    # --ink/--muted/--accent. Without aliases those pages keep light-mode
+    # text colors in dark mode (invisible text). Synthesize from the dicts.
+    light = dict(light); dark = dict(dark)
+    for _d in (light, dark):
+        if '--fg' not in _d and '--ink' in _d:
+            _d['--fg'] = _d['--ink']
+        if '--mut' not in _d and '--muted' in _d:
+            _d['--mut'] = _d['--muted']
+        if '--blue' not in _d and '--accent' in _d:
+            _d['--blue'] = _d['--accent']
+        if '--zebra' not in _d and '--panel2' in _d:
+            _d['--zebra'] = _d['--panel2']
+        if '--thead' not in _d and '--panel2' in _d:
+            _d['--thead'] = _d['--panel2']
+        if '--btnline' not in _d and '--line' in _d:
+            _d['--btnline'] = _d['--line']
     layout = "sidebar" if default_layout == "sidebar" else (
         "tabs" if default_layout == "tabs" else None)
     # 1) init script: first thing in <head> (before any CSS paint)

@@ -92,15 +92,15 @@ exists to find and backport them. The strategic irony: success at prevention (ch
 long-run headwind for the detection market — the same dynamic that made memory-unsafe languages a
 $10B+ "finding" industry in the first place.
 
-<div class="takeaways"><strong>Takeaways — Ch 20</strong>
-<ul>
-<li>The find/fix/verify stack is ~$20–40B aggregate but heavily double-counted; anchors: vulnerability management ~$15–20B, appsec testing ~$10–13B, fuzzing ~$1.2–1.8B, bug bounty ~$0.85–1B (HackerOne paid $81M/yr).</li>
-<li>Backporting + backport verification is not a reported market — it is embedded LTS/distro labor and managed services; the hidden hardware cost is the old-silicon regression farm.</li>
-<li>Hardware demand splits three ways: new CPUs for new-ISA/feature bug hunting (AMX, MTE, CHERI, TEEs), old CPUs for backport regression across the support window, and commodity RAM/cores for Lean 4 — not special ISA.</li>
-<li>"New CPUs for formal verifiers" is a misconception: theorem provers are RAM/core-bound, not ISA-bound; hardware formal verification verifies the RTL design, not the host CPU.</li>
-<li>CPU features close bugs at three depths: prevent (MTE/CHERI/CFI + memory-safe languages eliminate the class), mitigate (CAT/encryption/TEE contain the exploit path), detect/respond (the largest, shallowest market).</li>
-<li>The strategic irony: prevention success (ch17/ch19) is the long-run headwind for the detection market that exists to find and backport bugs.</li>
-</ul></div>
+## Takeaways — Ch 20
+
+- The find/fix/verify stack is ~$20–40B aggregate but heavily double-counted; anchors: vulnerability management ~$15–20B, appsec testing ~$10–13B, fuzzing ~$1.2–1.8B, bug bounty ~$0.85–1B (HackerOne paid $81M/yr).
+- Backporting + backport verification is not a reported market — it is embedded LTS/distro labor and managed services; the hidden hardware cost is the old-silicon regression farm.
+- Hardware demand splits three ways: new CPUs for new-ISA/feature bug hunting (AMX, MTE, CHERI, TEEs), old CPUs for backport regression across the support window, and commodity RAM/cores for Lean 4 — not special ISA.
+- "New CPUs for formal verifiers" is a misconception: theorem provers are RAM/core-bound, not ISA-bound; hardware formal verification verifies the RTL design, not the host CPU.
+- CPU features close bugs at three depths: prevent (MTE/CHERI/CFI + memory-safe languages eliminate the class), mitigate (CAT/encryption/TEE contain the exploit path), detect/respond (the largest, shallowest market).
+- The strategic irony: prevention success (ch17/ch19) is the long-run headwind for the detection market that exists to find and backport bugs.
+
 
 - **Sources (orientation):** vulnerability-management / appsec-testing / fuzz-testing / bug-bounty
   market reports (The Business Research Company, Mordor Intelligence, Future Market Insights,

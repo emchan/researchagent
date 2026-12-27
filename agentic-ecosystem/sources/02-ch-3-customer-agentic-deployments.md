@@ -99,5 +99,3 @@ The trajectory below is an <span class="tag tag-estimate">estimate</span> synthe
 - Where capacity lives is informative, because major providers have adopted different silicon and platform postures rather than a single template.
 - The forward trajectory is a synthesis to be re-baselined regularly, with forecast vintage tracked so later revisions can explain what changed.
 </div>
-;</section>
-<section class="chapter" id="ch4">

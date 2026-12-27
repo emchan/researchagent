@@ -37,5 +37,3 @@ For the bust-exposure view of these same companies (debt, commitments, and where
 - Each stated priority carries a falsifier, which makes the analysis testable rather than a story that can absorb any outcome.
 - The three priorities interact through shared bottlenecks in memory, packaging, and power, and efficiency claims still have to survive real customer workloads.
 </div>
-;</section>
-<section class="chapter" id="ch25">

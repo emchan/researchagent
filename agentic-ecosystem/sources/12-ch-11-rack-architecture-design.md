@@ -117,5 +117,3 @@ Sources for this chapter (accessed 2026-12-08): AMD EPYC 9965 product page (amd.
 </div>
 Regulation-, compliance-, and sovereignty-driven deltas to the rack design in this chapter are collected in [Ch 7c](#ch7c).
 
-;</section>
-<section class="chapter" id="ch12">

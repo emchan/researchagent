@@ -455,7 +455,13 @@ def main():
                         "nav#outline a{display:block;color:var(--ink);text-decoration:none;"
                         "padding:4px 8px;border-radius:6px}"
                         "nav#outline a:hover{background:var(--panel2)}"
-                        "@media(min-width:900px){main,header.book,footer.book{margin-left:296px}}"))
+                        "@media(min-width:900px){main,header.book,footer.book{margin-left:296px}}"
+                        # dispatch-swimlane figure: node fills are always-light
+                        # pastels; in dark mode theme vars flip node/lane text
+                        # light-on-light. Pin dark text on the light fills.
+                        'html[data-theme="dark"] .dsw-lane{color:#0b4f8a}'
+                        'html[data-theme="dark"] .dsw-node text{fill:#22304a!important}'
+                        'html[data-theme="dark"] .dsw-ctl button.on{color:#0b1b2e}'))
     print(f"wrote {os.path.basename(BASE)}/index.html from {len(secs)} sources")
 
 

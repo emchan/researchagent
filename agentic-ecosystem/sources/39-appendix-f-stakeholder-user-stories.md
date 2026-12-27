@@ -39,7 +39,6 @@ silently resolved.
 - Disagreements between sources are preserved (Ch 25, Appendix B), not averaged away — a reader can see exactly where the evidence is contested.
 
 </div>
-;</section>
 </main>
 
 <footer>Snapshot date 2026-12-08 (research partials dated 2026-12-06). Evidence tags: <span class="tag tag-reported">reported</span> = vendor/press claim; <span class="tag tag-estimate">estimate</span> = computed or judgment figure; <span class="tag tag-unverified">unverified</span> = could not confirm. AI generated — may contain mistakes.</footer>

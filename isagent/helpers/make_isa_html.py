@@ -356,7 +356,8 @@ def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", s)
     # Evidence tags: [verified] / [secondary] / [not-checked] / [proprietary] /
     # [no-source] / [not ratified] -> coloured badges (explicit gaps, never blank).
     s = re.sub(r"\[([a-z][a-z\- ]*)\]",
@@ -485,7 +486,12 @@ def md_to_html(text, reserved):
             while i < len(lines) and '</div>' not in block[-1]:
                 block.append(lines[i])
                 i += 1
-            out.append('\n'.join(block))
+            # raw takeaways block: convert md inline (`code`, **bold**) in the
+            # text segments between tags so nothing leaks as literal markdown
+            def _seg(t):
+                parts = re.split(r"(<[^>]+>)", t)
+                return "".join(inline(p) if not p.startswith("<") else p for p in parts)
+            out.append('\n'.join(_seg(b) for b in block))
             continue
         # Raw-HTML block lines / comments pass through verbatim (the isagent
         # sources use an HTML-in-Markdown dialect; escape-first would show them
@@ -500,12 +506,24 @@ def md_to_html(text, reserved):
             while i < len(lines) and "</table>" not in block[-1]:
                 block.append(lines[i])
                 i += 1
+            # raw HTML tables in sources may carry markdown inline syntax in
+            # cell text (**bold**, `code`); convert it in text segments only
+            # (tags/attributes pass through untouched)
+            def _seg_inline(t):
+                parts = re.split(r"(<[^>]+>)", t)
+                parts = [re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>",
+                                re.sub(r"`([^`]+)`", r"<code>\1</code>", p))
+                         if not p.startswith("<") else p for p in parts]
+                return "".join(parts)
             out.append('<div class="tablewrap scrollmax freeze-first">')
-            out.append('\n'.join(block))
+            out.append('\n'.join(_seg_inline(b) for b in block))
             out.append('</div>')
             continue
         if _BLOCK_TAG_RE.match(stripped):
-            out.append(stripped)
+            # raw HTML line: convert markdown inline syntax in text segments
+            # (extracted sources mix **bold**/*italic* into raw prose lines)
+            parts = re.split(r"(<[^>]+>)", stripped)
+            out.append("".join(inline(p) if not p.startswith("<") else p for p in parts))
             i += 1
             continue
         if stripped.startswith("{% raw %}"):
@@ -594,8 +612,18 @@ def md_to_html(text, reserved):
                 i += 1
             out.append(f"</{tag}>")
             continue
-        out.append(f"<p>{inline(stripped)}</p>")
+        # Paragraph: join consecutive plain lines so wrapped source paragraphs
+        # keep inline spans (**bold**/*italic*) closed across line breaks —
+        # single-line paragraphs leaked unmatched ** as visible text.
+        para = [stripped]
         i += 1
+        while i < len(lines):
+            nx = lines[i].strip()
+            if (not nx or re.match(r"^(#{1,4}\s|\||[-*]\s|\d+\.\s|>|```|<|\{%|---)", nx)):
+                break
+            para.append(nx)
+            i += 1
+        out.append(f"<p>{inline(' '.join(para))}</p>")
     if in_code and code_buf:
         lang = code_lang or "text"
         out.append(f'<pre data-lang="{html.escape(lang)}"><code>'
@@ -815,7 +843,7 @@ def main():
     except OSError:
         pass
     glance_trs = "".join(
-        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{html.escape(h)}</td></tr>"
+        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{inline(h)}</td></tr>"
         for f, h in glance_rows if f and h and h.strip())
     chmap = "".join(
         f'<li><button type="button" data-tab="{pid}">{html.escape(label)}</button></li>'

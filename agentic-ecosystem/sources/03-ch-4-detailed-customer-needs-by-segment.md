@@ -149,5 +149,3 @@ The radar below compresses the whole chapter into one qualitative view: how each
 - Ranked hardware picks only make sense inside their segment context, so the rationale column matters as much as the ranking itself.
 - CPU and memory choices are also power choices, making power per sandbox or per token more informative than peak throughput alone.
 </div>
-;</section>
-<section class="chapter" id="ch5">

@@ -68,5 +68,3 @@ Shares computed against the $828B Fortune headline (<span class="tag tag-estimat
 - Scope discipline matters: including or excluding particular operators and regions changes totals, so bases must be labelled instead of averaged away.
 - Shares of the total likewise depend on the chosen denominator and supplier scope, and should be read as conditional on those definitions.
 </div>
-;</section>
-<section class="chapter" id="ch6">

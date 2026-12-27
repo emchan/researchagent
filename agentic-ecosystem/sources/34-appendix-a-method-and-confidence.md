@@ -25,5 +25,4 @@ Three honest limitations of this method. First, snapshot decay: everything is tr
 - <span class="tag tag-estimate">estimate</span> figures are ordinal/range instruments traceable to tagged inputs; never treat them as measurements.
 - <span class="tag tag-unverified">unverified</span> items are preserved as open questions (Appendix B), not dropped — several may be true and are flagged for the reader's verification.
 
-</div>;</section>
-<section class="chapter" id="appB">
+</div>;

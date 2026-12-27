@@ -256,9 +256,21 @@ def render_md(text, srcdir, chapter, ids):
                     re.match(r"^\s*[-*]\s+", lines[i]) if not ordered
                     else re.match(r"^\s*\d+\.\s+", lines[i])):
                 item = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", lines[i])
-                items.append(f"<li>{inline(item.strip())}</li>")
+                items.append([item.strip()])
                 i += 1
-            out.append(f"<{tag}>" + "".join(items) + f"</{tag}>")
+            # wrapped continuation lines (indented, non-block) belong to the
+            # last list item — otherwise inline spans split across lines leak
+            if items and i < len(lines) and lines[i][:1] in (" ", "\t"):
+                while i < len(lines):
+                    nx = lines[i]
+                    s = nx.strip()
+                    if not s or not nx[:1].isspace():
+                        break
+                    if re.match(r"^(#{1,4}\s|\||```|>|<)", s):
+                        break
+                    items[-1].append(s)
+                    i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(' '.join(t))}</li>" for t in items) + f"</{tag}>")
             continue
         if stripped == "---":
             flush_para()

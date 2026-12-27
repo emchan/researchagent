@@ -42,5 +42,3 @@ The deeper devil's-advocate point: this book's evidence base is press reports, v
 - Cheap observables spanning capital spending, financing spreads, memory pricing, benchmark parity, and grid realisation could confirm or break most positions quickly.
 - Because the evidence base leans on press reports, vendor announcements, and tracker aggregations rather than telemetry or audited filings, primary documents remain the strengthening step.
 </div>
-;</section>
-<section class="chapter" id="ch29">

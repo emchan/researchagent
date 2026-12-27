@@ -46,5 +46,3 @@ flowchart LR
 </div>
 <p>The hardware and software deltas these placement rules force across the whole stack are collected in [Ch 7c](#ch7c).
 
-;</section>
-<section class="chapter" id="ch7c">

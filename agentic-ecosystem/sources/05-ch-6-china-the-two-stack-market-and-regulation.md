@@ -54,5 +54,3 @@ For vendors, the two-stack market is a product-splitting opportunity and a risk:
 - Domestic-listed silicon brings demand certainty, whereas foreign-accessible silicon brings performance certainty alongside regulatory fragility.
 - Multinational buyers therefore need fleet separation and compliance planning, not merely a preference for one vendor over another.
 </div>
-;</section>
-<section class="chapter" id="ch7">

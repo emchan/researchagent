@@ -48,5 +48,3 @@ Sovereignty stacks a duplication multiplier on top of everything else: per-juris
 - Hardware deltas concentrate in facility siting, TEE compute, egress-filtered network, storage encryption, and key custody; software deltas in placement, control plane, compliance-as-code, provenance, and the confidential-computing runtime.
 - The reference racks and the TCO model both need a sovereignty profile; without one, the duplication multiplier is invisible until a border rule forces it.
 </div>
-;</section>
-<section class="chapter" id="ch8">

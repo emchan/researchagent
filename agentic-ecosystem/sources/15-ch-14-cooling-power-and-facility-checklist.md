@@ -62,5 +62,3 @@ Sources for this chapter: research notes analysis-qwen4-35b-a3b-part3-4.html (sn
 - A failed rack-power test cannot be repaired in software, whereas a weak grid position can sometimes be improved by choosing a different site.
 - Clear pass-or-fail checks force ambiguity to be resolved during negotiation rather than discovered during production deployment.
 </div>
-;</section>
-<section class="chapter" id="ch15">

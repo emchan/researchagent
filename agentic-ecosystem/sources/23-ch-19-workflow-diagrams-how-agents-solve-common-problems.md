@@ -356,5 +356,3 @@ Sources for this chapter (all accessed 2026-12-08): llmstiger.com (SWE-bench boa
 - The harness, benchmark board, and metric definition can move published results more than the model does, so comparisons must fix all of them.
 - Financial compliance shows the general lesson in its sharpest form: enforceable controls, not prompts, are what regulated workflows depend on.
 </div>
-;</section>
-<section class="chapter" id="ch20">

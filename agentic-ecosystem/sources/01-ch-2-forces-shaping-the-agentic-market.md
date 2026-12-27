@@ -91,5 +91,3 @@ The 24-month direction table below is the chapter's summary artifact; confidence
 - Memory supply and grid or power-connection queues are pacing constraints that can matter more than headline chip availability when expanding capacity.
 - Custom silicon and efficiency gains reshape the outlook, but benchmark claims deserve scepticism because results depend heavily on harness and setup.
 </div>
-;</section>
-<section class="chapter" id="ch3">

@@ -92,5 +92,3 @@ The vendor grid above is a decision aid, not a prediction market. Its purpose is
 - Portability is the hedge that works across the scenario set, while narrower hedges mainly protect against particular families of disruption.
 - The vendor grid forces the practical question of what to do when a supplier's negative scenario arrives, and contract terms written early are the reliable answer.
 </div>
-;</section>
-<section class="chapter" id="ch28">

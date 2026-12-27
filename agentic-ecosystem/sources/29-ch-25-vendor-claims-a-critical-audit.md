@@ -74,5 +74,3 @@ Ch 25 / What to use table
 - Where specifications disagree between sources, planning should stay at conservative values until vendors publish authoritative datasheets.
 - A disciplined bake-off protocol converts claims into evidence, and the resulting working values are what planning should actually use.
 </div>
-;</section>
-<section class="chapter" id="ch26">

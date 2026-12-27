@@ -41,5 +41,4 @@ Appendix B / Open questions register
 - Two spec discrepancies (MI455X bandwidth; Crescent Island memory) are preserved as contested rather than resolved — readers should verify with vendor datasheets before procurement.
 - Ch 26's posting data was gathered live 2026-12-08 with board read-dates preserved; one figure (HiringTempo Oracle ads) was rate-limited and read via search snippet, marked as such.
 
-</div>;</section>
-<section class="chapter" id="appC">
+</div>;

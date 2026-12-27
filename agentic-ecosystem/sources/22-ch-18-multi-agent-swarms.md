@@ -82,5 +82,3 @@ Figure is illustrative planning arithmetic (estimate): speedup ≈ W/(1+(W−1)�
 - Agent state and the KV cache are the real unit of swarm capacity, since forking long-context state creates transfers that belong on the interconnect.
 - Scaling is limited by how decomposable the task is and by merge cost, so teams should measure real speedup before committing rack capacity.
 </div>
-;</section>
-<section class="chapter" id="ch19">

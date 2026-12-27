@@ -116,5 +116,3 @@ every optimization relocates the bottleneck: density → power/cooling; cost →
 - Vendor priorities presented here are analytical readings of observed moves rather than vendor statements, and should be tested against independent signals.
 - Every optimisation relocates the bottleneck, whether density shifts pressure to power and cooling, cost pressure shifts it to elasticity, or scale shifts it to control-plane overhead.
 </div>
-;</section>
-<section class="chapter" id="ch10" data-part="Part III">

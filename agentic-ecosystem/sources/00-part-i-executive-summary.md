@@ -144,5 +144,4 @@ Strategy reduces to four moves: (1) treat benchmarks as harness-dependent eviden
 
 </div>
 
-<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style>;</section>
-<section class="chapter" id="ch2" data-part="Part II">
+<style id="ra-font-consistency">body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-size:16px !important}</style>;

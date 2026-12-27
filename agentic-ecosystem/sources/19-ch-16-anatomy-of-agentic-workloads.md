@@ -125,5 +125,3 @@ Reading the table horizontally is a strategy exercise: each segment buys a diffe
 - Session-memory budgets, cascading latency, determinism concerns, and the split between training and inference all change what a rack must provide.
 - Different segments buy different bundles of the same physical constraints, which is why reading segment footprints horizontally is a strategy exercise rather than a sizing shortcut.
 </div>
-;</section>
-<section class="chapter" id="ch17">

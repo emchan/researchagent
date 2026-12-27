@@ -101,5 +101,3 @@ Sources for this chapter (accessed 2026-12-08): JEDEC JESD270-4 HBM4 standard an
 - Coherence guarantees differ by scope, so unified-memory marketing should not be read as identical behaviour across local, pooled, and remote access.
 - Supply pressure on premium memory is what turns KV offload into a product category, and routing should favour cache affinity across the latency hierarchy.
 </div>
-;</section>
-<section class="chapter" id="ch13">

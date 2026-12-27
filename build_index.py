@@ -151,6 +151,17 @@ def heading(level: int, heading_id: str, title: str) -> str:
     )
 
 
+def md_inline(text: str) -> str:
+    """Escape-first markdown inline conversion for README cell text
+    (scope/boundaries): links, code spans, bold — so raw ** / [..](..)
+    syntax from the README table never leaks visibly into the root index."""
+    s = html.escape(text, quote=False)
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    return s
+
+
 def root_scope(project_slug: str) -> str:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     marker = f"| **[{project_slug}]("
@@ -322,7 +333,7 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
         target = outline_target(project.slug, item, idmap)
         outline_items.append(
             f'<li id="{html.escape(item_id, quote=True)}" tabindex="-1">'
-            f'<a href="{target}">{html.escape(item)}</a></li>'
+            f'<a href="{target}">{md_inline(item)}</a></li>'
         )
 
     if not outline_items:
@@ -343,7 +354,7 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
     )
     boundaries_html = ""
     if boundaries:
-        boundaries_html = f"\n      <p><strong>Boundaries:</strong> {html.escape(boundaries)}</p>"
+        boundaries_html = f"\n      <p><strong>Boundaries:</strong> {md_inline(boundaries)}</p>"
 
     return f"""
     <section class="project" id="{html.escape(project_id, quote=True)}" data-project="{html.escape(project_id, quote=True)}" aria-labelledby="{html.escape(project_id, quote=True)}-heading" tabindex="-1">
@@ -352,7 +363,7 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
         {links}
       </div>
       {heading(3, scope_id, "Scope")}
-      <p>{html.escape(scope)}</p>{boundaries_html}
+      <p>{md_inline(scope)}</p>{boundaries_html}
       {heading(3, outline_id, "Outline")}
       <ol class="outline">
         {"".join(outline_items)}

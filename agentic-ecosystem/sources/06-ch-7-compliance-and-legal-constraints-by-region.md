@@ -85,5 +85,3 @@ The JPMorgan pattern is the private-sector mirror of government use: an institut
 </div>
 The infrastructure-side deltas these constraints force — hardware and software — are collected in [Ch 7c](#ch7c).
 
-;</section>
-<section class="chapter" id="ch7b">
