@@ -12,5 +12,5 @@ likes high bisection bandwidth; scale-up domains (NVLink-class) hide topology, s
 expose it.
 
 **Where the detail lives.** Full topology tables, collective-by-topology cost models and MoE
-dispatch/combine analysis: [appendix — network topologies](../appendix/index.html#10-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe).
+dispatch/combine analysis: [appendix — network topologies](../appendix/index.html#2-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe).
 Adjacent homes: `evolution` ch4 (interconnect), `hwaccel` (scale-up domains).

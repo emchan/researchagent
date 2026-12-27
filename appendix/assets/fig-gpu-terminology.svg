@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" width="940" height="320" role="img" aria-label="GPU terminology across vendors">
+<style>text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}.box{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.3}.acc{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.3}.warn{fill:#fde8d7;stroke:#b45309;stroke-width:1.3}.lat{fill:#f3e8ff;stroke:#7c3aed;stroke-width:1.2}.grey{fill:#eef2f6;stroke:#94a3b8;stroke-width:1.2}.arr{stroke:#1f3b5c;stroke-width:1.4;fill:none;marker-end:url(#a)}.arrg{stroke:#64748b;stroke-width:1.3;fill:none;marker-end:url(#ag)}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b5c"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="0" y="0" width="940" height="320" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26" text-anchor="start">One idea, many names: the GPU vocabulary across vendors</text>
+<rect class="box" x="20" y="50" width="136" height="30" rx="6"/>
+<text class="s" x="90.0" y="70" text-anchor="middle" font-weight="600">Concept</text>
+<rect class="box" x="170" y="50" width="176" height="30" rx="6"/>
+<text class="s" x="260.0" y="70" text-anchor="middle" font-weight="600">Vortex (RISC-V)</text>
+<rect class="box" x="360" y="50" width="146" height="30" rx="6"/>
+<text class="s" x="435.0" y="70" text-anchor="middle" font-weight="600">NVIDIA</text>
+<rect class="box" x="520" y="50" width="126" height="30" rx="6"/>
+<text class="s" x="585.0" y="70" text-anchor="middle" font-weight="600">AMD</text>
+<rect class="box" x="660" y="50" width="126" height="30" rx="6"/>
+<text class="s" x="725.0" y="70" text-anchor="middle" font-weight="600">Intel</text>
+<rect class="box" x="800" y="50" width="126" height="30" rx="6"/>
+<text class="s" x="865.0" y="70" text-anchor="middle" font-weight="600">Qualcomm/Apple</text>
+<rect class="grey" x="20" y="88" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="106" text-anchor="middle">Thread group</text>
+<rect class="grey" x="170" y="88" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="106" text-anchor="middle">wavefront</text>
+<rect class="grey" x="360" y="88" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="106" text-anchor="middle">warp (32)</text>
+<rect class="grey" x="520" y="88" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="106" text-anchor="middle">wavefront (64)</text>
+<rect class="grey" x="660" y="88" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="106" text-anchor="middle">SIMT-8 / XVE</text>
+<rect class="grey" x="800" y="88" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="106" text-anchor="middle">SIMT group</text>
+<rect class="box" x="20" y="120" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="138" text-anchor="middle">Per-group PC/mask</text>
+<rect class="grey" x="170" y="120" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="138" text-anchor="middle">wavefront sched + IPDOM</text>
+<rect class="grey" x="360" y="120" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="138" text-anchor="middle">warp scheduler + reconvergence</text>
+<rect class="grey" x="520" y="120" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="138" text-anchor="middle">wavefront + LDS</text>
+<rect class="grey" x="660" y="120" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="138" text-anchor="middle">EU scheduler</text>
+<rect class="grey" x="800" y="120" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="138" text-anchor="middle">—</text>
+<rect class="grey" x="20" y="152" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="170" text-anchor="middle">On-chip scratch</text>
+<rect class="grey" x="170" y="152" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="170" text-anchor="middle">shared memory / shmem</text>
+<rect class="grey" x="360" y="152" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="170" text-anchor="middle">shared memory (SM)</text>
+<rect class="grey" x="520" y="152" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="170" text-anchor="middle">LDS (CU)</text>
+<rect class="grey" x="660" y="152" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="170" text-anchor="middle">SLM (Xe)</text>
+<rect class="grey" x="800" y="152" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="170" text-anchor="middle">tile memory</text>
+<rect class="box" x="20" y="184" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="202" text-anchor="middle">Compute block</text>
+<rect class="grey" x="170" y="184" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="202" text-anchor="middle">GPU core (RISC-V)</text>
+<rect class="grey" x="360" y="184" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="202" text-anchor="middle">SM</text>
+<rect class="grey" x="520" y="184" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="202" text-anchor="middle">CU / compute unit</text>
+<rect class="grey" x="660" y="184" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="202" text-anchor="middle">Xe core</text>
+<rect class="grey" x="800" y="184" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="202" text-anchor="middle">GPU core</text>
+<rect class="grey" x="20" y="216" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="234" text-anchor="middle">Vector width</text>
+<rect class="grey" x="170" y="216" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="234" text-anchor="middle">RISC-V V ext</text>
+<rect class="grey" x="360" y="216" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="234" text-anchor="middle">Tensor/RT cores + SIMT</text>
+<rect class="grey" x="520" y="216" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="234" text-anchor="middle">Matrix cores (CDNA)</text>
+<rect class="grey" x="660" y="216" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="234" text-anchor="middle">XMX (Xe)</text>
+<rect class="grey" x="800" y="216" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="234" text-anchor="middle">ANE/Metal</text>
+<rect class="box" x="20" y="248" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="266" text-anchor="middle">Global memory</text>
+<rect class="grey" x="170" y="248" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="266" text-anchor="middle">DDR / HBM</text>
+<rect class="grey" x="360" y="248" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="266" text-anchor="middle">GDDR / HBM</text>
+<rect class="grey" x="520" y="248" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="266" text-anchor="middle">GDDR / HBM</text>
+<rect class="grey" x="660" y="248" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="266" text-anchor="middle">GDDR / HBM</text>
+<rect class="grey" x="800" y="248" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="266" text-anchor="middle">LPDDR (unified)</text>
+<rect class="grey" x="20" y="280" width="136" height="28" rx="4"/>
+<text class="s" x="90.0" y="298" text-anchor="middle">API</text>
+<rect class="grey" x="170" y="280" width="176" height="28" rx="4"/>
+<text class="s" x="260.0" y="298" text-anchor="middle">OpenCL 1.2 / Vulkan / HIP</text>
+<rect class="grey" x="360" y="280" width="146" height="28" rx="4"/>
+<text class="s" x="435.0" y="298" text-anchor="middle">CUDA</text>
+<rect class="grey" x="520" y="280" width="126" height="28" rx="4"/>
+<text class="s" x="585.0" y="298" text-anchor="middle">ROCm / HIP</text>
+<rect class="grey" x="660" y="280" width="126" height="28" rx="4"/>
+<text class="s" x="725.0" y="298" text-anchor="middle">oneAPI / SYCL</text>
+<rect class="grey" x="800" y="280" width="126" height="28" rx="4"/>
+<text class="s" x="865.0" y="298" text-anchor="middle">Metal</text>
+<text class="s" x="18" y="304" text-anchor="start">Vortex's names lean RISC-V/academic; NVIDIA/AMD/Intel/Apple ship the same structure under marketing names.</text>
+</svg>
