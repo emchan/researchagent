@@ -128,10 +128,17 @@ report to `<folder>/index.html` if none exists, and add a row to the Projects ta
 Shared report scaffolding is canonical in [REPORTING.md](REPORTING.md); every subproject
 links to it. Keep repetition only where it is truly crosscutting or adds a local requirement.
 
-**End-of-wave publication (standing policy, user directive 2026-12-23):** at the end of each
-research wave the agent commits the working tree, merges to `main`, and pushes to origin —
-no per-wave user approval is required. This replaces the earlier "commit/merge/push only on
-explicit user instruction" rule.
+**Publication policy (standing policy, user directive 2026-12-27):** the agent commits only
+to the `draft` branch — commit and push to `origin/draft` freely, no per-commit approval
+needed. `main` is review-gated: never commit to, merge into, or push `main` without explicit
+user review and approval first. The pre-commit hook (`.githooks/pre-commit`) blocks direct
+commits to `main` (`RESEARCHAGENT_ALLOW_MAIN=1 git commit ...` bypasses it for
+user-approved operations). Enable it on any clone or machine by running `./setup.sh`
+(Windows: `powershell -File setup.ps1`) — git has no versioned-config mechanism, so this
+one-time step is required per clone; it is also set `--global` on the host, and container
+agents inherit it because they mount this checkout (its `.git/config` carries the setting).
+This replaces the 2026-12-23 "end-of-wave commit/merge/push to main without approval"
+policy.
 Retain project-specific output, evidence vocabulary, artifact, verification, workflow, and
 scope details; stricter local requirements take precedence.
 
@@ -229,7 +236,7 @@ no front matter, so Markdown is code too: a literal `{%` or unterminated `{{` ab
 `hwaccel/docs/snippets.md` were parsed as a Liquid tag). Checked-in `*.html` is what visitors
 actually load; Jekyll still parses the Markdown sources, so a Liquid error fails the whole site.
 
-Run this task before pushing to `main`:
+Run this task before any push, and always before merging `draft` into `main` (user review):
 
 1. **Scan every Markdown file for Liquid syntax** (including `PROGRESS.md` notes, which are also
    rendered): `grep -rn "{%\|{{" --include="*.md" .` — every hit must be a deliberate Liquid
@@ -237,7 +244,7 @@ Run this task before pushing to `main`:
    tokens that are not valid tags at all (e.g. a literal percent-brace pair, which broke the
    build on 2026-12-12): per-file `raw`/`endraw` counts must balance and no `{%`/`{{` may remain
    outside a raw block. In the dev container this whole scan is one command —
-   `researchagent-check-liquid` (exit 1 on any breaker) — run it before every push to `main`.
+   `researchagent-check-liquid` (exit 1 on any breaker) — run it before every push.
 2. **Escape literal sequences:** wrap the smallest span that contains the literal, never leave a
    lone `{%` or `{{`; prefer whole-file wrapping for machine-generated atlases such as
    `hwaccel/docs/snippets.md`. When quoting a scan result or error message inside Markdown,
@@ -249,9 +256,9 @@ Run this task before pushing to `main`:
    too).
 4. **Check the staged set:** `git status --short` must not include junk, session dumps, or
    symlinks.
-5. **Push and watch the build:** a failed Pages build reports the file and line (for example
-   `Liquid syntax error (line 5161): Tag '{%' was not properly terminated`); fix and push again
-   before merging `draft` into `main`.
+5. **Push `draft` and watch the build:** a failed Pages build reports the file and line (for example
+   `Liquid syntax error (line 5161): Tag '{%' was not properly terminated`); fix and push `draft`
+   again. Merging `draft` into `main` happens only after explicit user review.
 {% endraw %}
 
 ## About the prompts and generated content
@@ -275,18 +282,18 @@ Total token usage across the researchagent waves (kept current by
 
 | Category | Tokens |
 | --- | ---: |
-| Input (context sent to the model) | 967,066,429 |
-| Output / writing | 6,597,055 |
-| Thinking / reasoning | 10,251,966 |
-| Error-correction work (proxy: failed/interrupted sessions) | 137,241,924 in / 612,972 out / 954,363 think |
+| Input (context sent to the model) | 913,456,031 |
+| Output / writing | 6,487,676 |
+| Thinking / reasoning | 10,053,554 |
+| Error-correction work (proxy: failed/interrupted sessions) | 538,824,760 in / 2,652,136 out / 7,016,522 think |
 | Cache reads (prompt cache) | 925,803,377 |
 
 Most of the work ran on **local Qwen4 via LM Studio**, so the real cost was
 **electricity only** (~48 h of busy time ≈ ~12 kWh ≈ ~$1.80).
 Had the same token volume been bought at popular API list prices it would have
-cost roughly $3,278 (Claude
-Sonnet-class) to $3,641 (GPT-4o-class),
-~$376 at Gemini Flash-class
+cost roughly $3,115 (Claude
+Sonnet-class) to $3,506 (GPT-4o-class),
+~$360 at Gemini Flash-class
 prices. Container goal-mode runs are not recorded in the host OpenCode database,
 so they are included as a documented estimate (19 waves ×
 3 attempts × 2,500,000 input tokens/attempt).
