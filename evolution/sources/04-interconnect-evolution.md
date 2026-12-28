@@ -18,6 +18,9 @@ Observable today (`verified`):
 - **Optical is entering the package and the campus.** Co-packaged optics and optical circuit
   switching appear in flagship systems (e.g., reconfigurable-optical supercomputer designs);
   shoreline/reticle limits and multi-site training push optical reach.
+- **Server I/O is going cable-first.** PCIe 6.0 (64 GT/s PAM4) exceeds clean board-trace reach,
+  so machines like the ASUS RS720A-E14B-R32U route 192 lanes over copper (MCIO/MXIO, SFF-TA-
+  1016/1033) with no onboard slots — a distinct axis from fabric; see Ch. 9.
 
 ## Preconditions that must be true
 

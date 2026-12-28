@@ -33,7 +33,7 @@ grid interconnect queue). Preconditions are grouped by stack level:
 
 1. **Compute** (CPUs, GPUs/accelerators, ISA evolution) — see Ch. 2.
 2. **Memory** (HBM, pooled/disaggregated memory, KV tiering) — see Ch. 3.
-3. **Interconnect** (scale-up, scale-out, optical, multi-datacenter) — see Ch. 4.
+3. **Interconnect** (scale-up, scale-out, optical, multi-datacenter, cabled PCIe/MCIO-MXIO) — see Ch. 4, Ch. 9.
 4. **Applications & agents** (runtimes, agentic capacity, on-device) — see Ch. 5.
 5. **Ecosystem & economics** (capital, energy, standards, supply chain) — see Ch. 6.
 

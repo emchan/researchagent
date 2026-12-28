@@ -12,7 +12,8 @@ Observable today (`verified`):
   queues, co-location with generation) gates scale-out and multi-DC paths; IEA electricity
   reporting tracks the demand curve.
 - **Standards bodies set the pace.** JEDEC (memory), PCIe SIG, CXL, UEC, UALink, OCP (open
-  hardware/rack) — their revision cadence is a leading indicator for the preconditions in Ch. 3–4.
+  hardware/rack), SNIA SFF-TA (MCIO/MXIO cabled server I/O — Ch. 9) — their revision cadence is a
+  leading indicator for the preconditions in Ch. 3–4.
 - **Open vs closed ecosystems trade off.** Closed vertical stacks (one vendor end-to-end) move
   faster but concentrate risk; open consortia move slower but broaden supply.
 
