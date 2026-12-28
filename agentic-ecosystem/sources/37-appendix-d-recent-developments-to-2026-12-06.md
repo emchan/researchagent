@@ -1,3 +1,5 @@
+# Appendix D — Recent developments (to 2026-12-06)
+
 [← Back to main report](#main)
 
 This appendix is the dated timeline of developments grounding Chapters 21–29, compiled from the research partials (snapshot 2026-12-06) and the writer's supplementary searches (2026-12-08). Dates are as sourced; where sources disagree on a date, both are shown. Confidence uses the Appendix A vocabulary: <span class="tag tag-reported">reported</span> = company/press statement, <span class="tag tag-estimate">estimate</span> = computed/judgment, <span class="tag tag-unverified">unverified</span> = contested or single-source.

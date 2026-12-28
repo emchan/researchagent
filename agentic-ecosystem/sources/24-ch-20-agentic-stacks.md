@@ -1,3 +1,5 @@
+# Ch 20 — Agentic stacks
+
 [← Back to main report](#main)
 
 ## Five deployment modes, one stack decomposition

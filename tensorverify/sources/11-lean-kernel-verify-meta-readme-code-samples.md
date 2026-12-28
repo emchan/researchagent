@@ -1,3 +1,5 @@
+# lean_kernel_verify (Meta) — README code samples
+
 Source: [https://github.com/facebookresearch/lean_kernel_verify](https://github.com/facebookresearch/lean_kernel_verify) README (fetched 2026-12-06)
 
 <a id="code"></a>

@@ -1,3 +1,5 @@
+# 9. Reference / paper summary
+
 Each reference from the project README’s related-work list, plus the six instruction-set references, summarized with title, authors, institution, link, five-bullet summary, and figures of interest. Entries are grouped by theme; every paper has its own subsection header, visible in the left-side outline. Where an affiliation could not be verified from the source, it is marked “not stated in source”; detailed per-article notes live in <span class="mono">notes/ARTICLENAME.html</span> and full-text copies in <span class="mono">references/ARTICLENAME.html</span>.
 
 <div class="theme-sep">9.1 GPU kernel verification (PTX/SASS)</div>

@@ -1,3 +1,5 @@
+# Appendix B — Sources and confidence notes
+
 [← Back to main report](#main)
 
 This appendix compiles the key sources behind Chapters 21–29 and the appendices, compiled from the research partials (snapshot 2026-12-06, all research-partial access dates 2026-12-06) and the writer's targeted supplementary searches (access dates 2026-12-08 where noted). "What it supports" states the specific claims each source grounds; "caveats" states what the source cannot support. Sources marked *secondary* reached this book via trackers or aggregators rather than primary documents; that distinction is preserved per Appendix A.

@@ -1,3 +1,5 @@
+# Ch 9 — Buyer and vendor priorities in order
+
 [← Back to main report](#main)
 
 ## Buyer priorities, in order

@@ -1,3 +1,5 @@
+# Ch 29 — Red team: strategic options under catastrophic scenarios
+
 [← Back to main report](#main)
 
 Red-teaming is adversarial planning: assume the bad thing happens, then work out who benefits, who loses, and what the rational pre-position is. This chapter covers seven catastrophic frames — bubble burst, credit crunch, local-AI demand destruction, efficiency shock, export/supply shock, power/grid failure, and regulatory shock. Likelihood and impact figures here are judgmental and tagged <span class="tag tag-estimate">estimate</span> throughout; they are ordinals (Low/Medium/High) rather than probabilities, because assigning precise probabilities to catastrophic scenarios without a base rate is false precision.

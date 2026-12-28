@@ -3715,3 +3715,28 @@ Directive:
   chapters under one collapsible group (template builder); isagent/isa-sage header chapter chips hidden
   in both layouts (BACKLOG B3), back-link kept per directive.
 - Waves pushed to main+draft: ad73d6d, febe754, efa1fb0, db0cb58 (+ this log entry).
+
+## 2026-12-27 — directive capture: site-defect wave (draft) + doubleagent encoding
+- User directives of 2026-12-27 captured verbatim in root DIRECTIVE.md (session
+  goal: fix all site defects on draft branch; gate 0 FAIL before commit; main
+  untouched; table-cell wrap WARNs accepted; data integrity; py_compile +
+  regenerate discipline; pre-generator content parity — no figures/charts/tables
+  missing or duplicated; all pages generator-created from sources using a single
+  template; light/dark + table-header defects fixed; outlines/infographics/
+  buttons/JS verified).
+- REPORTING.md review checklist: four doubleagent items added — pre-generator
+  content parity (baseline = revert-commit tree, verified identical to ad73d6d^
+  for all content dirs), generator+sources completeness/single template,
+  interactive-elements verified in-container at 375/1600 both themes, draft-only
+  publication policy.
+- Hooks enabled: ./setup.sh run; core.hooksPath=.githooks; pre-commit blocks
+  commits on main and runs check_jekyll.py (5 staged files clean at merge commit).
+- Merged origin/draft (revert c0340cb restoring pre-generator state + publication
+  policy + hooks) into local draft keeping generator-driven content per directive
+  (merge commit 76c45cd); WIP generator-wave snapshot tagged wave-snapshot-2026-12-27.
+- hwaccel duplicate sources deduped: 24 same-number pairs (same chapter; one copy
+  carried extra a-id anchor lines) — superset copy kept per pair, 188→164 sources,
+  0 duplicate numbers; md5-dup census across all 12 subprojects: none elsewhere.
+- pagegen.py root-cause patches: _inline now skips markdown conversion inside
+  existing code/pre regions (fixes C++ lambda-capture broken links); raw-HTML
+  branch absorbs blank lines inside open code blocks.

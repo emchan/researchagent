@@ -1,3 +1,5 @@
+# 3. Approaches used to abstract the hardware capabilities
+
 All five surveyed systems separate the same four concerns. Reading them side by side yields a reusable recipe for
 abstraction; the differences are where each system draws its trust boundary.
 

@@ -1,3 +1,5 @@
+# Appendix E — TCO calculator (interactive)
+
 ## TCO calculator moved to agentomics
 The interactive TCO calculator (fleet/rack capex+opex, cost per million tokens, break-even)
 now lives in [agentomics/tco-calculator.html](../agentomics/tco-calculator.html):

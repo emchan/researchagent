@@ -1,5 +1,8 @@
+# Ch 7c — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty
+
 [← Back to main report](#main)
 
+<a id="ch7c"></a>
 ## What sovereignty commits you to, in infrastructure terms
 Sovereign AI is a jurisdiction's claim to control the full stack that produces and serves intelligence: data at rest and in flight, model weights, training and inference compute, cryptographic keys, and the audit trail that proves all of it. Regulation (the EU AI Act, China's two-stack market, sectoral rules in Ch 6 and Ch 7) and procurement (sovereign cloud, air-gapped national clusters) convert that claim into architectural requirements: residency becomes a scheduling dimension, trust boundaries become hardware features, and every "just use the nearest region" default becomes a compliance decision. Ch 7b covered one slice of this — where KV caches and stores may live; this chapter collects the full hardware and software delta list and where each delta lands in the physical stack (Ch 10–15).
 

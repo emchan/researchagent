@@ -152,9 +152,20 @@ html[data-theme="dark"] .tok-kw{color:#c4b5fd}html[data-theme="dark"] .tok-str{c
       <code>// Pseudocode: 2D systolic array for C = A x B
 // A: M x K matrix, B: K x N matrix, C: M x N matrix
 // PE[i][j] computes C[i][j] += A[i][k] * B[k][j]
-<p>for k in range(K): // Inject A column into left edge, B row into top edge for i in range(M): PE[i][0].activate(A[i][k]) for j in range(N): PE[0][j].activate(B[k][j])</p>
-<p>// Propagate through array (systolic timing) for i in range(1, M): for j in range(1, N): PE[i][j].compute(PE[i-1][j].partial_sum, PE[i][j-1].partial_sum)</p>
-<p>// Result: C[i][j] accumulated in PE[i][j]</code></pre></p>
+
+for k in range(K):
+    // Inject A column into left edge, B row into top edge
+    for i in range(M):
+        PE[i][0].activate(A[i][k])
+    for j in range(N):
+        PE[0][j].activate(B[k][j])
+
+    // Propagate through array (systolic timing)
+    for i in range(1, M):
+        for j in range(1, N):
+            PE[i][j].compute(PE[i-1][j].partial_sum, PE[i][j-1].partial_sum)
+
+// Result: C[i][j] accumulated in PE[i][j]</code></pre>
       <p class="caption">Code SY.1: Simplified systolic array dataflow. Real implementations (TPU, Groq) use weight-stationary or output-stationary variants to reduce data movement.
 <h3>Matrix Engine Comparison</h3>
       <div class="tablewrap scrollmax freeze-first">| Architecture | Engine | Tile Shape | Precision | Peak Throughput | Memory |
@@ -309,12 +320,18 @@ numactl -H                 # show nodes, CPUs, sizes
 numastat                   # per-node allocation / hit/miss counters
 hwloc-ls ; lstopo          # full hierarchy incl. bridges, NICs, GPUs
 numactl --cpunodebind=0 --membind=0 ./app   # bind process to node 0
-<h2>GPU / accelerator topology</h2>
-<p>nvidia-smi topo -m         # CPU-GPU-GPU-NIC affinity matrix nvidia-smi -q -d ECC,TEMP,POWER ; amd-smi ; rocm-smi</p>
-<h2>NIC / RDMA fabric</h2>
-<p>ibv_devinfo ; ibstat ; rdma link ; ethtool -S <iface> ; ethtool -t <iface> ib_write_bw -d mlx5_0 -x 3        # server side ; client adds server IP ibqueryerrors ; ibdiagnet ; mlnx_perf ; mlxlink</p>
-<h2>CXL</h2>
-<p>cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre></p>
+
+# GPU / accelerator topology
+nvidia-smi topo -m         # CPU-GPU-GPU-NIC affinity matrix
+nvidia-smi -q -d ECC,TEMP,POWER ; amd-smi ; rocm-smi
+
+# NIC / RDMA fabric
+ibv_devinfo ; ibstat ; rdma link ; ethtool -S <iface> ; ethtool -t <iface>
+ib_write_bw -d mlx5_0 -x 3        # server side ; client adds server IP
+ibqueryerrors ; ibdiagnet ; mlnx_perf ; mlxlink
+
+# CXL
+cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
       <p class="caption">Code AT.1: Diagnostic command reference (Linux). Commands are standard tool names; exact flags vary by distribution/driver version — verify syntax before production use.</section><section id="neural-branch-prediction"><h2>Neural branch predictors (NVIDIA Vera "Olympus") — which workloads benefit</h2>
 <p>Neural branch prediction (perceptron/path-based/CNN predictors, Jimenez et al. 2002/2005, BranchNet, Tarsa et al.) replaces geometric history tagging with a learned linear (or convolutional) model over branch history, so accuracy scales <em>linearly</em> with history length instead of exponentially. NVIDIA's Vera CPU (Olympus core) ships one alongside special-purpose predictors and claims 2 taken branches/cycle "with zero penalty", up to 2.3x higher predictions/cycle and 3.5x more taken branches/cycle vs competition, and +50% IPC vs Grace. NVIDIA's stated target set: <em>interpreters, databases, compilers, agent workloads, graph analytics, data-processing frameworks</em> — large instruction footprints with irregular, statistically-biased control flow (incl. on-the-fly AI-generated Python).</p>
 <div class="tablewrap scrollmax freeze-first">

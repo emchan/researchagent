@@ -1,3 +1,5 @@
+# Part I — Executive summary
+
 <style id="ra-wrapfix">body,td,th{overflow-wrap:break-word;word-break:break-word}</style><style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style>[← Back to main report](#main)
 
 ## Executive thesis

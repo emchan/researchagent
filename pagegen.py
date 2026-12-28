@@ -20,14 +20,29 @@ DATE = os.environ.get("REPORT_DATE", datetime.date.today().isoformat())
 
 
 # ------------------------------------------------------------------ md -> html
+_CODE_REGION = re.compile(r"(<code\b.*?</code>|<pre\b.*?</pre>)", re.S | re.I)
+
+
 def _inline(text):
-    """Markdown inline syntax -> HTML. Raw HTML tags pass through untouched."""
-    text = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", text)
-    text = re.sub(r"\*\*(.+?)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", text)
-    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", lambda m: "<em>" + m.group(1) + "</em>", text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
-                  lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
-    return text
+    """Markdown inline syntax -> HTML. Raw HTML tags pass through untouched.
+
+    Markdown inline conversion is skipped inside existing <code>/<pre> regions:
+    hand-maintained sources embed raw HTML code blocks whose content (e.g. the
+    C++ lambda capture [&](sycl::handler & cgh)) must not be reinterpreted as
+    markdown links/emphasis."""
+    parts = _CODE_REGION.split(text)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2 == 1:  # captured <code>/<pre> region — pass through verbatim
+            out.append(part)
+            continue
+        part = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", part)
+        part = re.sub(r"\*\*(.+?)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", part)
+        part = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", lambda m: "<em>" + m.group(1) + "</em>", part)
+        part = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
+                      lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', part)
+        out.append(part)
+    return "".join(out)
 
 
 TBL_CSS = (".tablewrap{overflow-x:auto}pre{overflow-x:auto;max-width:100%}"
@@ -125,7 +140,20 @@ def md_to_html(text, heading_offset=0):
             continue
         if s.startswith("<"):
             buf = []
-            while i < n and lines[i].strip() and not re.match(r"^(#{1,4}\s|\||-\s|\*\s|```)", lines[i].strip()):
+            depth = 0  # open <code>/<pre> nesting: blank lines inside a code
+                       # block belong to the block, they must not end the run
+            while i < n:
+                cur = lines[i].strip()
+                if not cur:
+                    if depth > 0:
+                        buf.append("")
+                        i += 1
+                        continue
+                    break
+                if depth == 0 and re.match(r"^(#{1,4}\s|\||-\s|\*\s|```)", cur):
+                    break
+                depth += (len(re.findall(r"<(code|pre)\b", cur, re.I))
+                          - len(re.findall(r"</(code|pre)>", cur, re.I)))
                 buf.append(lines[i])
                 i += 1
             # raw HTML lines pass through, but markdown inline syntax in the
@@ -319,7 +347,16 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
         light = rc.isa_light() if family in ("hw", "isa") else _book_light()
     if dark is None:
         dark = rc.isa_dark() if family in ("hw", "isa") else _book_dark()
-    nav = "".join(f'<li><a href="#{t[0]}">{html.escape(t[1])}</a></li>' for t in sections_html)
+    def _clean_label(lbl):
+        # outline label: strip in-page markdown permalink links "[#](#…)" that
+        # extraction left inside source h1 titles, and collapse whitespace
+        lbl = re.sub(r"\[\s*#\s*\]\(#[^)]*\)", "", lbl)   # permalink "#" -> drop entirely
+        lbl = re.sub(r"\[([^\]]*)\]\(#[^)]*\)", r"\1", lbl)  # other in-page links -> text
+        lbl = re.sub(r"\s+", " ", lbl).strip()
+        return lbl
+
+    nav = "".join(f'<li><a href="#{t[0]}">{html.escape(_clean_label(t[1]))}</a></li>'
+                  for t in sections_html)
     secs = "".join(f'<section id="{sid}">{body}</section>' for sid, _l, body in sections_html)
     page = f"""<!DOCTYPE html>
 <html lang="en" data-theme="light" data-layout="sidebar">

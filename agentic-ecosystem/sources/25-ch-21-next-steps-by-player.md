@@ -1,3 +1,5 @@
+# Ch 21 — Next steps by player
+
 [← Back to main report](#main)
 
 The agentic-AI capacity ecosystem in late 2026 is defined by physical constraints: HBM4 supply, CoWoS packaging, grid interconnection, and facility cooling. Every major player—NVIDIA, AMD, Intel, Arm/AWS, hyperscalers, and neoclouds—faces the same underlying test: deliver rack-scale volume at promised power densities while software maturity (ROCm, oneAPI, vLLM-on-AMD, CUDA) lags hardware announcements. The next steps below are sequenced by player, with the "where argued/test" column linking each move to its evidence base and buyer decision point.

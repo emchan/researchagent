@@ -1,3 +1,5 @@
+# 8. Conclusion
+
 The state of the art in 2026 is no longer “can we verify a GPU kernel?” but “at which layer, and
 against which contract?” TensorLean, TxVerify, SentryWard, cuda-oxide, and MojoProof collectively demonstrate
 that production tensor kernels — FlashAttention-2/-3/-4, DeepGEMM, Liger — can be proved race-free,

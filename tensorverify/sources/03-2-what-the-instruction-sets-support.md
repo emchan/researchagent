@@ -1,3 +1,5 @@
+# 2. What the instruction sets support
+
 The seven hardware families in scope differ along five axes that matter for verification:
 <b>data movement</b> (how tiles reach the compute arrays), <b>execution model</b> (SIMT threads vs. independent
 engine streams vs. a single CPU thread), <b>synchronization</b> (barriers, semaphores, none),

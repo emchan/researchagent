@@ -1,3 +1,5 @@
+# Ch 7b — Multi-datacenter KV caching and data placement under regulation
+
 [← Back to main report](#main)
 
 ## What the KV cache holds, and why regulation cares

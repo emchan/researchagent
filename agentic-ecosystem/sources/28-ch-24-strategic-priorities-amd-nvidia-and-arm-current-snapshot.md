@@ -1,3 +1,5 @@
+# Ch 24 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)
+
 [← Back to main report](#main)
 
 This chapter is a snapshot as of 2026-12-08 of what AMD, Nvidia, and Arm/AWS are optimizing for, what evidence supports that reading, and what would falsify it. A strategic priority is only real if it shows up in commitments — purchase agreements, foundry bookings, hiring, and product cadence. Where the evidence is a vendor claim, it is tagged <span class="tag tag-reported">reported</span>; where the reading is the writer's inference, it is tagged <span class="tag tag-estimate">estimate</span>.

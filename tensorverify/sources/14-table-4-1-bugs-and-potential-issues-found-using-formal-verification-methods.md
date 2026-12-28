@@ -1,3 +1,5 @@
+# Table 4.1. Bugs and potential issues found using formal verification methods
+
 <div class="tscroll"><div class="tablewrap scrollmax freeze-first">| ID | Bug / issue | Found by (tool/paper) | Where found (kernel/component) | Type | Severity (assessed) | Likelihood (assessed) | Status |
 |---|---|---|---|---|---|---|---|
 | TL-001 | flash_attn_varlen_func with a paged KV cache whose page table has no column crashes with an illegal memory access (SM90) #3165 | TensorLean (arXiv 2612.05654 §6.2; repo bug table) | FlashAttention — flash_attn_varlen_func (paged KV, SM90) | Memory access error | High | Medium | Reported upstream |

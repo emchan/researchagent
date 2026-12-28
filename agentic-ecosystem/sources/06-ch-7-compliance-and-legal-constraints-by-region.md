@@ -1,3 +1,5 @@
+# Ch 7 — Compliance and legal constraints by region
+
 [← Back to main report](#main)
 
 ## Regional AI, data, and sector rules

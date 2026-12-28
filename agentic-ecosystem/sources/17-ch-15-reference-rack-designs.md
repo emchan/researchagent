@@ -1,3 +1,5 @@
+# Ch 15 — Reference rack designs
+
 This chapter assembles six reference rack designs (A–F) plus the host-platform options buyers actually weigh: server CPUs, custom accelerators, Intel on-chip engines, and unified-memory workstations. The designs are deliberately heterogeneous: no single rack fits every workload, and the honest read-across is that *the rack is a systems decision* — power envelope, memory tier, and isolation model co-determine what an agent fleet can afford. Every specification below is tagged <span class="tag tag-reported">reported</span> (vendor/press claim), <span class="tag tag-estimate">estimate</span> (planning arithmetic or judgment), or <span class="tag tag-unverified">unverified</span> (single-source or could not confirm). All planning arithmetic in this chapter is marked <span class="tag tag-estimate">estimate</span>; none of it is measured.
 
 ## Design A — dense inference / reasoning rack (today's air-cooled baseline)

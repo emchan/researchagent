@@ -1,3 +1,5 @@
+# 5. PTX vs. SASS: is verifying at the PTX layer correct?
+
 The second guiding question asks whether verifying PTX is sound when <span class="mono">ptxas</span> subsequently
 converts PTX to SASS, and what is lost if the PTX abstraction is “too high” relative to what SASS (or
 other hardware) actually does. The answer has three parts.

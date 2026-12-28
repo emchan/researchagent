@@ -1,3 +1,5 @@
+# Executive summary — interactive overview
+
 Click a tab, then click the cards / nodes to reveal detail. Everything below is embedded in this single file — no external assets.
 
 <div class="tabs" role="tablist">

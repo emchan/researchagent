@@ -1,3 +1,5 @@
+# Abstract
+
 Formal verification has only recently reached *production* tensor kernels. The 2026 wave of tools
   — <b>TensorLean</b>, <b>TxVerify</b>, <b>SentryWard</b>, <b>cuda-oxide</b>, and <b>MojoProof</b> — converges on a
   common architecture: a formally specified, vendor-stable *intermediate* instruction set; a mechanized

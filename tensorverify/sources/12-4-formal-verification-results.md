@@ -1,3 +1,5 @@
+# 4. Formal verification results
+
 <a id="4-1-tensorlean-production-scale"></a>
 ## 4.1 TensorLean: production scale
 TensorLean reports the largest evaluation to date: <b>2,078 kernel instances</b> covering all <b>143 kernels</b>

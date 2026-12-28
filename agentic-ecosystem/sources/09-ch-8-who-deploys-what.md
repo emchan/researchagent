@@ -1,3 +1,5 @@
+# Ch 8 — Who deploys what
+
 [← Back to main report](#main)
 
 ## Operator patterns

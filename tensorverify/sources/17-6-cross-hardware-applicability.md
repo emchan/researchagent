@@ -1,3 +1,5 @@
+# 6. Cross-hardware applicability
+
 The first guiding question asks how the formal methods apply to other hardware that mimics the same instruction
 set. The transferable recipe, extracted from Section [3](#s3), is:
 <b>(R1)</b> identify the target’s documented, stable ISA contract; <b>(R2)</b> mechanize a conservative

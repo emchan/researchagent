@@ -1,3 +1,5 @@
+# 1. Introduction and guiding questions
+
 GPU kernels are the computational core of modern AI: they implement matrix multiplication, attention,
 normalization, and reduction operators for both training and inference. The same optimizations that make them
 fast — dynamic scheduling, warp specialization, software pipelining, asynchronous copy engines,

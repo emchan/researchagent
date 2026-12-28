@@ -343,6 +343,28 @@ finishing, verify:
       with outputs regenerated idempotently before COMPLETE, and a "none found" claim must
       state the census method used; the producing agent
       does not grade its own work.
+- [ ] Pre-generator content parity (doubleagent pass, directive 2026-12-27): every
+      published main's figures/charts/tables/infographics/headings enumerated against
+      the pre-generator baseline tree (the revert commit that restored the
+      hand-maintained state — see root DIRECTIVE.md for the current baseline ref);
+      nothing missing, nothing duplicated. Duplicate source chapters (same content
+      under two filenames) are removed at the sources level and the generator output
+      regenerated; the census (per subproject counts baseline vs current) is recorded
+      in PROGRESS.md before COMPLETE.
+- [ ] Generator + sources completeness, single template (doubleagent pass, directive
+      2026-12-27): every published page is created from a generator (no hand-edited
+      shipped HTML) and every generator has sources/*.md; inline markdown conversion
+      flows through the single shared template (pagegen renderer + reader_controls
+      chrome) so a renderer fix applies once repo-wide — per-renderer divergences are
+      tracked as consistency debt, not silently accepted.
+- [ ] Interactive elements verified in-container (doubleagent pass, directive
+      2026-12-27): outlines, infographics, buttons (theme/layout toggle, search,
+      figure controls) and javascript (syntax highlighter, charts, calculators)
+      exercised in the container browser at 375/1600px in BOTH themes — source-only
+      inspection is not sufficient; zero console/page errors on every main.
+- [ ] Draft-only publication (policy 2026-12-27): all work and pushes go to `draft`;
+      `main` is untouched without explicit user review; `.githooks/pre-commit` enabled
+      via `./setup.sh` on every clone; the Jekyll/Liquid check stays green.
 
 Render with Playwright when requested or when rendering cannot otherwise be verified. Check
 visual polish, accuracy, citations, numbering, source labels, captions, tables, figures, and

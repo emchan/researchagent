@@ -1,3 +1,5 @@
+# Ch 6 — China: the two-stack market and regulation
+
 [← Back to main report](#main)
 
 ## The two-stack market

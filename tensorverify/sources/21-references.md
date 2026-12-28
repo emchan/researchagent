@@ -1,3 +1,5 @@
+# References
+
 Primary sources studied (the README’s related-work links), followed by instruction-set
 references and supporting academic citations. Bracketed numbers in the text refer to this list.
 

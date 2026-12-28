@@ -1,3 +1,5 @@
+# Ch 25 — Vendor claims: a critical audit
+
 [← Back to main report](#main)
 
 Every vendor number in this book began as a headline. Headlines are optimized for launch events, not for procurement. This chapter audits the major 2026 claims by placing the headline figure next to the most conservative defensible reading, explaining why the headline is bigger, and giving a verdict a buyer can act on. The method is simple: for each claim, ask (1) what exactly is being measured, (2) at what precision, batch, and utilization, (3) whether the comparison baseline is matched, and (4) whether an independent party has reproduced it.

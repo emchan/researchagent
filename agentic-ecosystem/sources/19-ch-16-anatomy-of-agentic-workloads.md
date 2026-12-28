@@ -1,3 +1,5 @@
+# Ch 16 — Anatomy of agentic workloads
+
 Before any rack can be sized, the workload has to be dissected. "Agentic AI" is not one workload; it is a family of shapes that differ by orders of magnitude in session length, token pattern, dominant resource, and latency sensitivity. This chapter builds that anatomy: a workload anatomy table, a training-vs-inference contrast, and segment footprint tables for the four buyer groups (frontier labs, hyperscaler clouds, neoclouds, self-hosted enterprises). The supply-side context matters too: TrendForce reports server CPUs — especially from agentic-AI plus inference demand — in short supply through 2026, with Arm-based server CPUs taking a "much larger share" (research notes, sources accessed 2026-12-06, <span class="tag tag-reported">reported</span>). Capacity planning in 2026–2027 is therefore as much about CPU, memory supply, and KV offload as it is about GPUs.
 
 ## Workload families and the anatomy table

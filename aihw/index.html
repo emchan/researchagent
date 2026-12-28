@@ -48,7 +48,7 @@ html[data-theme="dark"] .tok-kw{color:#c4b5fd}html[data-theme="dark"] .tok-str{c
 <body><div class="ra-controls" id="ra-controls" role="group" aria-label="Reader theme" style="margin-left:auto"><span class="ra-group" role="group" aria-label="Theme"><button type="button" data-ra-theme="light" aria-pressed="false">Light</button><button type="button" data-ra-theme="dark" aria-pressed="false">Dark</button><button type="button" data-ra-theme="auto" aria-pressed="false">Auto</button></span></div>
 <nav id="outline" aria-label="AIHW chapters">
 <div class="nav-title">AIHW chapters</div>
-<ol><li><a href="#executive-summary">Executive Summary</a></li><li><a href="#taxonomy">AI Hardware Taxonomy</a></li><li><a href="#systolic-arrays">Systolic Arrays &amp; Matrix Engines</a></li><li><a href="#vector-scalar">Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware</a></li><li><a href="#on-chip-memory">On-Chip Memory</a></li><li><a href="#memory-controllers">Memory Controllers</a></li><li><a href="#coherence">Coherence + Memory Ordering + Data Exclusivity</a></li><li><a href="#coherence-matrix">Coherence &amp; Memory-Ordering Matrix</a></li><li><a href="#page-size">Page-size + Address-Translation + Migration Matrix</a></li><li><a href="#interconnect">CPU-Device + Device-Device Interconnect Bandwidth &amp; Bottlenecks</a></li><li><a href="#master-memory">Master Memory-Technology Comparison</a></li><li><a href="#hbm-wafer-tax">HBM Wafer-Area Tax: why HBM burns more silicon per bit than DDR/GDDR</a></li><li><a href="#perf-counters">Performance-Counter Type Comparison</a></li><li><a href="#foundry">Logic-Cell/Foundry/Physical-Design/Reliability Matrix</a></li><li><a href="#thermal">Thermal/Power/Density/Reticle/Yield</a></li><li><a href="#acceptance-tools">Hardware-Failure &amp; Acceptance Tools</a></li><li><a href="#neural-branch-prediction">Neural branch predictors (NVIDIA Vera &quot;Olympus&quot;) — which workloads benefit</a></li><li><a href="#cross-project">Cross-Project Implications</a></li><li><a href="#compiler-notes">Compiler &amp; toolchain support notes (GCC / LLVM / Clang)</a></li><li><a href="#references">References + Evidence Appendix</a></li><li><a href="#gaps">Honest Gaps — What Could Not Be Checked</a></li><li><a href="#loose-body">loose-body</a></li></ol>
+<ol><li><a href="#executive-summary">Executive Summary</a></li><li><a href="#taxonomy">AI Hardware Taxonomy</a></li><li><a href="#systolic-arrays">Systolic Arrays &amp; Matrix Engines</a></li><li><a href="#vector-scalar">Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware</a></li><li><a href="#on-chip-memory">On-Chip Memory</a></li><li><a href="#memory-controllers">Memory Controllers</a></li><li><a href="#coherence">Coherence + Memory Ordering + Data Exclusivity</a></li><li><a href="#coherence-matrix">Coherence &amp; Memory-Ordering Matrix</a></li><li><a href="#page-size">Page-size + Address-Translation + Migration Matrix</a></li><li><a href="#interconnect">CPU-Device + Device-Device Interconnect Bandwidth &amp; Bottlenecks</a></li><li><a href="#master-memory">Master Memory-Technology Comparison</a></li><li><a href="#hbm-wafer-tax">HBM Wafer-Area Tax: why HBM burns more silicon per bit than DDR/GDDR</a></li><li><a href="#perf-counters">Performance-Counter Type Comparison</a></li><li><a href="#foundry">Logic-Cell/Foundry/Physical-Design/Reliability Matrix</a></li><li><a href="#thermal">Thermal/Power/Density/Reticle/Yield</a></li><li><a href="#acceptance-tools">Hardware-Failure &amp; Acceptance Tools</a></li><li><a href="#neural-branch-prediction">Neural branch predictors (NVIDIA Vera &quot;Olympus&quot;) — which workloads benefit</a></li><li><a href="#cross-project">Cross-Project Implications</a></li><li><a href="#compiler-notes">Compiler &amp; toolchain support notes (GCC / LLVM / Clang)</a></li><li><a href="#references">References + Evidence Appendix</a></li><li><a href="#gaps">Honest Gaps — What Could Not Be Checked</a></li></ol>
 <p class="nav-sub">Systolic arrays, memory hierarchy, coherence, interconnect, foundries, thermal.</p>
 </nav>
 <header class="book">
@@ -152,9 +152,20 @@ html[data-theme="dark"] .tok-kw{color:#c4b5fd}html[data-theme="dark"] .tok-str{c
       <code>// Pseudocode: 2D systolic array for C = A x B
 // A: M x K matrix, B: K x N matrix, C: M x N matrix
 // PE[i][j] computes C[i][j] += A[i][k] * B[k][j]
-<p>for k in range(K): // Inject A column into left edge, B row into top edge for i in range(M): PE[i][0].activate(A[i][k]) for j in range(N): PE[0][j].activate(B[k][j])</p>
-<p>// Propagate through array (systolic timing) for i in range(1, M): for j in range(1, N): PE[i][j].compute(PE[i-1][j].partial_sum, PE[i][j-1].partial_sum)</p>
-<p>// Result: C[i][j] accumulated in PE[i][j]</code></pre></p>
+
+for k in range(K):
+    // Inject A column into left edge, B row into top edge
+    for i in range(M):
+        PE[i][0].activate(A[i][k])
+    for j in range(N):
+        PE[0][j].activate(B[k][j])
+
+    // Propagate through array (systolic timing)
+    for i in range(1, M):
+        for j in range(1, N):
+            PE[i][j].compute(PE[i-1][j].partial_sum, PE[i][j-1].partial_sum)
+
+// Result: C[i][j] accumulated in PE[i][j]</code></pre>
       <p class="caption">Code SY.1: Simplified systolic array dataflow. Real implementations (TPU, Groq) use weight-stationary or output-stationary variants to reduce data movement.
 <h3>Matrix Engine Comparison</h3>
       <div class="tablewrap scrollmax freeze-first">| Architecture | Engine | Tile Shape | Precision | Peak Throughput | Memory |
@@ -309,12 +320,18 @@ numactl -H                 # show nodes, CPUs, sizes
 numastat                   # per-node allocation / hit/miss counters
 hwloc-ls ; lstopo          # full hierarchy incl. bridges, NICs, GPUs
 numactl --cpunodebind=0 --membind=0 ./app   # bind process to node 0
-<h2>GPU / accelerator topology</h2>
-<p>nvidia-smi topo -m         # CPU-GPU-GPU-NIC affinity matrix nvidia-smi -q -d ECC,TEMP,POWER ; amd-smi ; rocm-smi</p>
-<h2>NIC / RDMA fabric</h2>
-<p>ibv_devinfo ; ibstat ; rdma link ; ethtool -S <iface> ; ethtool -t <iface> ib_write_bw -d mlx5_0 -x 3        # server side ; client adds server IP ibqueryerrors ; ibdiagnet ; mlnx_perf ; mlxlink</p>
-<h2>CXL</h2>
-<p>cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre></p>
+
+# GPU / accelerator topology
+nvidia-smi topo -m         # CPU-GPU-GPU-NIC affinity matrix
+nvidia-smi -q -d ECC,TEMP,POWER ; amd-smi ; rocm-smi
+
+# NIC / RDMA fabric
+ibv_devinfo ; ibstat ; rdma link ; ethtool -S <iface> ; ethtool -t <iface>
+ib_write_bw -d mlx5_0 -x 3        # server side ; client adds server IP
+ibqueryerrors ; ibdiagnet ; mlnx_perf ; mlxlink
+
+# CXL
+cxl list -vvv ; ndctl ; daxctl ; numactl --hardware</code></pre>
       <p class="caption">Code AT.1: Diagnostic command reference (Linux). Commands are standard tool names; exact flags vary by distribution/driver version — verify syntax before production use.</section><section id="neural-branch-prediction"><h2>Neural branch predictors (NVIDIA Vera "Olympus") — which workloads benefit</h2>
 <p>Neural branch prediction (perceptron/path-based/CNN predictors, Jimenez et al. 2002/2005, BranchNet, Tarsa et al.) replaces geometric history tagging with a learned linear (or convolutional) model over branch history, so accuracy scales <em>linearly</em> with history length instead of exponentially. NVIDIA's Vera CPU (Olympus core) ships one alongside special-purpose predictors and claims 2 taken branches/cycle "with zero penalty", up to 2.3x higher predictions/cycle and 3.5x more taken branches/cycle vs competition, and +50% IPC vs Grace. NVIDIA's stated target set: <em>interpreters, databases, compilers, agent workloads, graph analytics, data-processing frameworks</em> — large instruction footprints with irregular, statistically-biased control flow (incl. on-the-fly AI-generated Python).</p>
 <div class="tablewrap scrollmax freeze-first">
@@ -365,13 +382,11 @@ numactl --cpunodebind=0 --membind=0 ./app   # bind process to node 0
       </div>
       <div class="tablewrap scrollmax freeze-first">| Gap | Status | What would resolve it |
 <div class="tablewrap"><table><tr><th>Microsoft Maia / Meta MTIA production detail (chip specs, deployment scale)</th><th>unverified — not in fact base; catalog-level mentions only (agentic-ecosystem Ch 15)</th><th>Vendor hardware manuals, Hot Chips sessions, deployment ledgers</th></tr><tr><td>Z-Angle Memory silicon specs (cell/protocol/timing, ECC, controller, OS support)</td><td>unverified — prototype targeted FY2027, commercialization FY2029; TechInsights reports no technical details published</td><td>Intel/SAIMEMORY documentation, OCP disclosures, independent silicon analysis, shipping products</td></tr><tr><td>Rubin spec-cut rumors (HBM4 pin speed 11.7→9.6 Gbps; NVLink changes; Rubin CPX 168 GB Q1 2027)</td><td>unverified — single-source social (Instagram spheron.network); no primary confirmation found within search budget</td><td>NVIDIA official spec sheets, supply-chain primary reporting, FCC/regulatory filings</td></tr><tr><td>Helios per-rack kW (facility power per rack)</td><td>unverified — rack figures (31 TB HBM4, ~2.9–3 EF FP4) reported, but per-rack power not in fact base</td><td>AMD Helios datasheet, deployment-partner disclosures, liquid-cooling vendor specs</td></tr><tr><td>Groq deal structure and value ($20B vs $17B; license vs acquisition)</td><td>reported with discrepancy — multiple trade sources confirm a ~$20B (Senate/Axios) or $17B (Reuters/NYT) non-exclusive license + key hires, announced Dec 24–25 2025; DOJ probe + Senate inquiry (Warren/Blumenthal, 2026-03-20); Groq 3 LPX (256 LPUs/rack) debuted at GTC 2026</td><td>NVIDIA newsroom primary statement; SEC filings; DOJ/FTC outcome</td></tr><tr><td>China "secure and reliable" list membership (Cambricon / Baidu Kunlunxin in or out)</td><td>unverified — Tom's Hardware/SCMP say NOT on list; presenc.ai says Huawei+Cambricon in, NVIDIA out</td><td>Official government publication of the list</td></tr><tr><td>MI455X CDNA-generation label + official ISA doc revision</td><td>Partially resolved — CDNA5 ISA reference guide (823 pp, Jul 2026) confirmed live; LLVM target gfx1250 per AMD statements; MI455X = CDNA5-class per ISA doc title</td><td>AMD product page revision history; mainline kernel driver docs</td></tr><tr><td>CXL open-market availability (Type-3 modules)</td><td>reported secondary — hyperscaler-allocated through 2026; open market limited to evaluation (cosolvic)</td><td>Vendor price lists, OEM product announcements</td></tr><tr><td>HBM market-share figures differ by vintage (Q2 2026 vs Q2 2025)</td><td>Noted, not resolved — SK 50%/Samsung 33%/Micron 18% (Q2 2026, Counterpoint) vs SK 62%/Samsung 17%/Micron 21% (Q2 2025, patsnap)</td><td>Consistent-vintage analyst series</td></tr><tr><td>TPU Ironwood internal register-file/scratchpad capacities; Trainium3 tile shapes; NVIDIA Blackwell/Rubin tensor-core tile shapes</td><td>unverified — "not publicly documented" in available sources</td><td>Vendor ISA/programming guides (tensorverify corpus), Hot Chips slides</td><td></div></td></tr></table></div>
-<p>Table GP.1: Honest gaps register. This section is part of the deliverable's evidence appendix; items move out of it only when primary sources are checked.</p></section><section id="loose-body"><p><strong>Generated by:</strong> Qwen4 35B A3B · <strong>Date:</strong> 2026-12-08 · <strong>Snapshot:</strong> 2026-12-08</p>
-<p>Self-contained interactive research article. All CSS/JS inline. External source hyperlinks only.</p>
-<p>##</p></section>
+<p>Table GP.1: Honest gaps register. This section is part of the deliverable's evidence appendix; items move out of it only when primary sources are checked.</p></section>
 </main>
 <footer class="book">
 <p>Generated by <code>helpers/</code> from <code>sources/*.md</code>
-(model Qwen4 35B A3B, 2026-12-27).</p>
+(model Qwen4 35B A3B, 2026-12-28).</p>
 </footer>
 <script id="ra-behavior">
 (function(){

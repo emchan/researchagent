@@ -1,5 +1,5 @@
 <a id="hardware-coevolution"></a>
-## How LLM evolution evolves hardware
+# How LLM evolution evolves hardware
 
 Model evolution is not just an algorithmic story — every shift in how LLMs are trained and
 served pulls a corresponding change in the hardware beneath them. <b>Dense parameter scaling</b>

@@ -1,3 +1,5 @@
+# Ch 28 — What breaks: devil's advocate across the analysis
+
 [← Back to main report](#main)
 
 Every analysis in this book is a set of assumptions wearing evidence. This chapter takes the strongest counter-argument to each major position taken in Parts II–VI and states what observation would break the analysis. The purpose is not skepticism for its own sake; it is to convert the book's conclusions into a monitoring list. If a position below breaks, the affected chapters should be re-read with the new observation in mind — that is the intended failure mode of this chapter, and it working is success, not embarrassment.

@@ -1,3 +1,5 @@
+# Ch 17 — Orchestration, snapshots, and scheduling
+
 Chapters 15–16 sized the racks and dissected the workloads; this chapter covers the software layer that turns both into an economics: durable orchestration, sandbox isolation, snapshot/restore, KV-aware routing, and scheduling. The recurring theme is that *state is the product*. An agent session is a growing blob of state — sandbox memory, KV cache, tool results, workflow journal — and every design choice below is ultimately about where that state lives, how fast it can be moved, and what it costs to recreate it. Transfer sizes and latencies in the diagrams are planning figures tagged <span class="tag tag-estimate">estimate</span> unless a source is cited; none are measured in this book.
 
 ## Sandbox isolation tiers

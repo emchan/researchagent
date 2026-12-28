@@ -1,3 +1,5 @@
+# Ch 2 — Forces shaping the agentic market
+
 [← Back to main report](#main)
 
 ## Demand signals

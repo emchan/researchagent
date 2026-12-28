@@ -1,3 +1,5 @@
+# Ch 4 — Detailed customer needs by segment
+
 [← Back to main report](#main)
 
 ## Customers at a glance

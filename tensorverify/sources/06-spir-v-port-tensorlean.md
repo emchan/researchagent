@@ -1,3 +1,5 @@
+# SPIR-V port (TensorLean)
+
 **Plain-language companion:** [The SPIR-V Port, Explained Like You're in First Year](SPIR-V-port-summary.html) — what it is, why it exists, how it's checked, and what's still missing, with a PTX-vs-SPIR-V proof appendix.
 
 The SPIR-V port — an in-progress port of TensorLean's PTX verification stack to

@@ -1,3 +1,5 @@
+# Ch 5 — Market sizing
+
 [← Back to main report](#main)
 
 ## Forecast vintages and scope

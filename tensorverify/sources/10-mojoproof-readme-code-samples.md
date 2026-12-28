@@ -1,3 +1,5 @@
+# MojoProof — README code samples
+
 Source: [https://github.com/Robertboy18/MojoProof](https://github.com/Robertboy18/MojoProof) README (fetched 2026-12-06)
 
 ## sh

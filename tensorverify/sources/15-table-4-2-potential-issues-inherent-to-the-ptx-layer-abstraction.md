@@ -1,3 +1,5 @@
+# Table 4.2. Potential issues inherent to the PTX-layer abstraction
+
 <div class="tablewrap scrollmax freeze-first">
 | Issue | Why it matters | Severity (assessed) | Likelihood (assessed) | Mitigation |
 |---|---|---|---|---|
