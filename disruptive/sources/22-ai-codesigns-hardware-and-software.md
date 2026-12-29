@@ -154,7 +154,7 @@ compiler) for multi-accelerator clusters `[12]`.
   math library/Triton → IR → doorbell) that every co-design loop above is optimizing end to end.
 - hwaccel [training-collapse](../hwaccel/index.html#training-collapse) — hardware causes of run
   collapse; AI-co-designed hardware adds a new failure class (co-designed numerics drifting across stacks).
-- [llm numerics note](../llm/sources/numerics-rounding-agent-dumber.md) — rounding/reduction order is a
+- [llm numerics note](../llm/sources/04-numerics-rounding-divergence.md) — rounding/reduction order is a
   co-design variable: accumulation width and FMA contraction are hardware decisions the software stack
   must be co-designed around.
 - [tensorverify](../tensorverify/index.html) — cross-ISA kernel semantics + formal verification is the
