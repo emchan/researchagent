@@ -354,7 +354,9 @@ def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    # Non-greedy: cells like "**MMA family**: mma.* … wgmma.*" contain bare
+    # wildcard asterisks, which the old [^*]+ class could never match across.
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     # Evidence tags: [verified] / [secondary] / [not-checked] / [proprietary] /
     # [no-source] / [not ratified] -> coloured badges (explicit gaps, never blank).
     s = re.sub(r"\[([a-z][a-z\- ]*)\]",
@@ -483,7 +485,15 @@ def md_to_html(text, reserved):
             while i < len(lines) and '</div>' not in block[-1]:
                 block.append(lines[i])
                 i += 1
-            out.append('\n'.join(block))
+            # raw takeaways block: convert md inline (`code`, **bold**) in the
+            # text segments between tags so nothing leaks as literal markdown.
+            # html.unescape first: inline() is escape-first, and the sources
+            # already carry entities (e.g. "&amp;") that would double-escape.
+            def _seg(t):
+                parts = re.split(r"(<[^>]+>)", t)
+                return "".join(inline(html.unescape(p)) if not p.startswith("<") else p
+                               for p in parts)
+            out.append('\n'.join(_seg(b) for b in block))
             continue
         # Raw-HTML block lines / comments pass through verbatim (the isagent
         # sources use an HTML-in-Markdown dialect; escape-first would show them
@@ -498,12 +508,24 @@ def md_to_html(text, reserved):
             while i < len(lines) and "</table>" not in block[-1]:
                 block.append(lines[i])
                 i += 1
+            # raw HTML tables in sources may carry markdown inline syntax in
+            # cell text (**bold**, `code`); convert it in text segments only
+            # (tags/attributes pass through untouched)
+            def _seg_inline(t):
+                parts = re.split(r"(<[^>]+>)", t)
+                parts = [re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>",
+                                re.sub(r"`([^`]+)`", r"<code>\1</code>", p))
+                         if not p.startswith("<") else p for p in parts]
+                return "".join(parts)
             out.append('<div class="tablewrap scrollmax freeze-first">')
-            out.append('\n'.join(block))
+            out.append('\n'.join(_seg_inline(b) for b in block))
             out.append('</div>')
             continue
         if _BLOCK_TAG_RE.match(stripped):
-            out.append(stripped)
+            # raw HTML line: convert markdown inline syntax in text segments
+            # (extracted sources mix **bold**/*italic* into raw prose lines)
+            parts = re.split(r"(<[^>]+>)", stripped)
+            out.append("".join(inline(p) if not p.startswith("<") else p for p in parts))
             i += 1
             continue
         if stripped.startswith("{% raw %}"):
@@ -813,7 +835,7 @@ def main():
     except OSError:
         pass
     glance_trs = "".join(
-        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{html.escape(h)}</td></tr>"
+        f"<tr><td><strong>{html.escape(f)}</strong></td><td>{inline(h)}</td></tr>"
         for f, h in glance_rows if f and h and h.strip())
     chmap = "".join(
         f'<li><button type="button" data-tab="{pid}">{html.escape(label)}</button></li>'
