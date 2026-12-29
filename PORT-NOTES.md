@@ -163,3 +163,76 @@ lines into the same `<li>`). Symptom on rendered pages:
    (`scrollWidth == clientWidth`) at 1041px and 375px.
 6. Draft standing rule: `researchagent-check-html --widths 375,1600`
    → 0 FAIL before commit.
+
+---
+
+## 7. Landed on main 2026-12-29 — mirror these exactly
+
+Main commits `e9d602b` (first three), `d2ff339` (low-risk batch), `f385ff1`
+(medium batch). Status updates against the sections above — where the fix
+that actually landed differs from the earlier recommendation, **the pattern
+below supersedes it**:
+
+- **§1a/1b/1c — DONE on main** (`d2ff339`): 48 card hrefs rewritten via new
+  step 2c/2d in `agentic-ecosystem/rebuild_index.py`
+  (`h.replace('href="../index.html#', 'href="#')` before write, so
+  regeneration never regresses it; `chapters/part1.html` NOT edited);
+  applications TCO link → `../agentomics/tco-calculator.html`; evolution
+  sources `08-` → `09-networking…` + `Ch. 8` → `Ch. 9` ×4. Draft: same
+  fixes, adapting §1c to draft's own academy content.
+- **§2 bold non-greedy — DONE on main** (`d2ff339`): `deepdive_md.py` L22,
+  `make_findings_html.py` L599, `make_appendix_html.py` L69 all
+  `\*\*(.+?)\*\*`. isagent `build_index.py`/academy were already done in
+  `e9d602b`.
+- **§3a hwaccel italic — DONE on main** (`f385ff1`). Supersedes the
+  suggested regex and its CAUTION: the wildcard audit found **all 90**
+  star pairs on the rendered page are genuine prose italics; every glob/
+  wildcard asterisk lives inside `<code>` (1117 of them, untouched) plus
+  exactly 2 lone ones outside (`docs/software/*.md`, `*(hardware_doorbell_ptr)`
+  deref). The pattern that ships:
+  - apply only to segments OUTSIDE `<code>`/`<img>` —
+    `re.split(r"(<code>[\s\S]*?</code>|<img[^>]*>)", s)` and convert only
+    even parts;
+  - `re.sub(r"(?<![\w*])\*(?=[A-Za-z0-9])([^*\n]+?)\*(?![*\w])", r"<em>\1</em>", s)`
+    — opening star must start an alphanumeric (blocks `*.md`, `*(ptr)`),
+    content may not cross a newline (never bridges two blocks), lookbehind
+    blocks `**` leftovers. Verified: 90 → 0 leaks, normalized visible text
+    byte-identical, the 2 lone asterisks still literal.
+- **§3b isagent italic — DONE on main** (`f385ff1`): same pattern added in
+  `make_isa_html.py` `inline()` (covers prose paragraphs, list items, and
+  the takeaways `_seg` path) with `<code[^>]*>` splitting, and in the raw
+  table `_seg_inline()` (code → bold → italic order, code-split after).
+  Verified: 11 → 0, `<em>` +11, all structural counts identical.
+- **§3c appendix `*i*` — DONE on main** (`d2ff339`): source takeaways
+  `*i*` → `<em>i</em>`.
+- **§4 isagent cross-paragraph bold — DONE on main, renderer-level**
+  (`d2ff339`): supersedes "prefer the source fix" — the paragraph-join hunk
+  was ported into `make_isa_html.py` (~L617-628, join plain lines until a
+  block start) and fixes all 138 mid-sentence `<p>` splits + the 4
+  cross-paragraph bold leaks at once. No source edits needed. Watch the
+  double-`i += 1` pitfall after the hunk.
+- **§5a hwaccel continuation — DONE on main** (`f385ff1`): ported into the
+  `md_to_html()` list loops. **Critical guard found in review:** the `ol`
+  branch must NOT merge indented sub-bullets as text — otherwise
+  `  - oneDNN` ships as literal `- ` inside the parent `<li>` (caught as
+  drivers.html losing 11 `<li>`). Merge condition excludes
+  `re.match(r"^\s*[-*]\s+", cur)` so sub-bullets break out and render as
+  their own `<ul>` exactly as before; the `ul` branch's item pattern
+  `^\s*[-*]\s+` already collects them flat. Verified: listMid 194 → 0,
+  `<li>` 1208 → 1208, `code`/`table`/`h2`/`h3`/`pre` identical, normalized
+  visible text byte-identical.
+- **§5b/5c/5d — verified on main after regeneration**: disruptive
+  listMid 114 → 0, appendix 32 → 0, evolution 25 → 0, agentomics 3 → 0.
+  Side effect worth knowing: split single-item `<ol>` fragments reunite, so
+  rendered numbering changes (it was restarting at 1 mid-list — the old
+  output was wrong); agentomics also restored a dropped steering-directive
+  `<li>` (D24, 36 → 37) that the old parser lost.
+
+Leak metrics on main after this wave (strip `pre/code/style/script`, tags,
+entities): bold 0 on every page; italic hwaccel 90→0, isagent 11→0,
+appendix 2→0; listMid disruptive 114→0, hwaccel 194→0, appendix 32→0,
+evolution 25→0, agentomics 3→0; isagent paraMid 138→0. Known residuals
+NOT defects: hwaccel paraMid 10 / disruptive 7 are year- and
+product-name-leading paragraphs after complete sentences (heuristic false
+positives); 3 pre-existing hwaccel `#summary/#findings/#infographic`
+anchors; 10 pre-existing disruptive dup-ids — all identical to HEAD.
