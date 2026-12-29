@@ -596,7 +596,7 @@ def inline(s):
     s = re.sub(r"<code>(docs/[A-Za-z0-9_./-]*\.md)</code>",
                lambda m: (f'<a href="{m.group(1)[:-3]}.html"><code>{m.group(1)[:-3]}.html</code></a>'
                           if os.path.exists(os.path.join(BASE, m.group(1)[:-3] + ".html")) else m.group(0)), s)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     return s
 
 

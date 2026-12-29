@@ -7,6 +7,8 @@ Pipeline (documented so regeneration never regresses the host back-link fix):
        a. inject `.backlink{margin:8px 0 12px}.backlink a{font-weight:600}` CSS
        b. rewrite the <body> back-link to the depth-correct root link
           (<a href="../index.html">Repository index</a>) with inline margin.
+       c. rewrite concept-map card anchors (../index.html#chN -> #chN): correct
+          in chapters/, dead once inlined into the folder index.
 This keeps index.html == assemble(sources) + host-fix, deterministically.
 """
 import os, sys, subprocess
@@ -49,6 +51,12 @@ def _dedup_style(m):
     _seen_ids.add(sid)
     return m.group(0)
 h = _re.sub(r'<(style|script) id="(ra-[^"]+)">.*?</\1>', _dedup_style, h, flags=_re.S)
+
+# 2d. concept-map card anchors: chapter fragments carry href="../index.html#chN",
+# which is correct from chapters/ (resolves to the agentic index) but dead once
+# inlined here (resolves to the ROOT index, which has no ch*/appE anchors).
+# Rewrite to same-page fragments in the assembled output only.
+h = h.replace('href="../index.html#', 'href="#')
 
 out = os.path.join(BASE, "index.html")
 with open(out, "w", encoding="utf-8") as f:

@@ -150,7 +150,7 @@ answer fits every workload.
 <div class="takeaways"><strong>Takeaways — Ch 10</strong>
 <ul>
 <li>Topology is a budget: fat trees bet on switched paths + rail alignment, dragonflies on adaptive routing through groups, tori on dimension-ordered neighbor links; each makes one collective class cheap and another expensive.</li>
-<li>Rail alignment is the dominant training trick: NIC *i* of every server on rail *i*'s leaf makes the inter-server all-reduce step a one-switch affair (measured: zero variance, 1.03× floor vs 10.42× worst-case on a plain fat tree).</li>
+<li>Rail alignment is the dominant training trick: NIC <em>i</em> of every server on rail <em>i</em>'s leaf makes the inter-server all-reduce step a one-switch affair (measured: zero variance, 1.03× floor vs 10.42× worst-case on a plain fat tree).</li>
 <li>ECMP needs entropy collectives don't provide: one large flow per host loses 60.8% of bisection (Hedera); the fix is routing discipline (DLB/spraying), not more switches.</li>
 <li>Torus bisection scales N^(1/d) — fine for ring/all-gather patterns (torus beats Clos on AG, zero switch cost), ruinous for all-to-all unless twisted (≤2×), supernode+OCS (STON), or hybridized.</li>
 <li>MoE inference is two all-to-alls per block at ~7 KB granularity with runtime destinations: GPU-initiated token-level communication (DeepEP/IBGDA), hierarchical NVLink-first dispatch, EP-aware placement, and in-network reduction (INC-MoE: −33/43% comm time) are the mitigation family.</li>

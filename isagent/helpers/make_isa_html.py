@@ -614,8 +614,18 @@ def md_to_html(text, reserved):
                 i += 1
             out.append(f"</{tag}>")
             continue
-        out.append(f"<p>{inline(stripped)}</p>")
+        # Paragraph: join consecutive plain lines so wrapped source paragraphs
+        # keep inline spans (**bold**/*italic*) closed across line breaks —
+        # single-line paragraphs leaked unmatched ** as visible text.
+        para = [stripped]
         i += 1
+        while i < len(lines):
+            nx = lines[i].strip()
+            if (not nx or re.match(r"^(#{1,4}\s|\||[-*]\s|\d+\.\s|>|```|<|\{%|---)", nx)):
+                break
+            para.append(nx)
+            i += 1
+        out.append(f"<p>{inline(' '.join(para))}</p>")
     if in_code and code_buf:
         lang = code_lang or "text"
         out.append(f'<pre data-lang="{html.escape(lang)}"><code>'

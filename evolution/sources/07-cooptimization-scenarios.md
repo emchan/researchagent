@@ -43,4 +43,4 @@ flips, the corresponding path's probability moves; `disruptive` re-scores, evolu
 
 - Paths and timeframes: [disruptive](../../disruptive/README.md)
 - Verified correctness bar: [tensorverify](../../tensorverify/README.md)
-- Collectives/fabric primer: [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md)
+- Collectives/fabric primer: [academy Ch. 9](../../academy/sources/09-networking-and-collectives.md)

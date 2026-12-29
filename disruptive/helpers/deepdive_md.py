@@ -19,7 +19,7 @@ import re
 
 INLINE_CODE = re.compile(r'`([^`]+)`')
 LINK = re.compile(r'\[([^\]]+)\]\(([^()\s]+)\)')  # http(s) + relative (cross-subproject links)
-BOLD = re.compile(r'\*\*([^*]+)\*\*')
+BOLD = re.compile(r'\*\*(.+?)\*\*')
 ITALIC = re.compile(r'(?<!\*)\*([^*\n]+)\*(?!\*)')
 
 
@@ -107,20 +107,40 @@ def md_to_html(md, id_prefix):
         # unordered list
         if re.match(r'^[-*]\s+', stripped):
             close_takeaways()
+            item_pat = r'^\s*[-*]\s+'
+            # collect list items AND their wrapped continuation lines (indented,
+            # non-block) into ONE list so a multi-line item stays one <li>
             items = []
-            while i < len(lines) and re.match(r'^\s*[-*]\s+', lines[i]):
-                items.append(re.sub(r'^\s*[-*]\s+', '', lines[i]))
-                i += 1
-            out.append('<ul>' + ''.join(f'<li>{_inline(t)}</li>' for t in items) + '</ul>')
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(item_pat, cur):
+                    items.append([re.sub(r'^\s*[-*]\s+', '', cur).strip()])
+                    i += 1
+                elif cur[:1].isspace() and items and \
+                        not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip())
+                    i += 1
+                else:
+                    break
+            out.append('<ul>' + ''.join(f'<li>{_inline(" ".join(t))}</li>' for t in items) + '</ul>')
             continue
         # ordered list
         if re.match(r'^\d+[.)]\s+', stripped):
             close_takeaways()
+            item_pat = r'^\s*\d+[.)]\s+'
             items = []
-            while i < len(lines) and re.match(r'^\s*\d+[.)]\s+', lines[i]):
-                items.append(re.sub(r'^\s*\d+[.)]\s+', '', lines[i]))
-                i += 1
-            out.append('<ol>' + ''.join(f'<li>{_inline(t)}</li>' for t in items) + '</ol>')
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(item_pat, cur):
+                    items.append([re.sub(r'^\s*\d+[.)]\s+', '', cur).strip()])
+                    i += 1
+                elif cur[:1].isspace() and items and \
+                        not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip())
+                    i += 1
+                else:
+                    break
+            out.append('<ol>' + ''.join(f'<li>{_inline(" ".join(t))}</li>' for t in items) + '</ol>')
             continue
         # blockquote
         if stripped.startswith('>'):

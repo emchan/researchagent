@@ -66,7 +66,7 @@ def inline(text):
                   lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
     text = re.sub(r"&lt;(https?://[^&\s]+)&gt;",
                   r'<a href="\1">\1</a>', text)
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
     for i, c in enumerate(codes):
         text = text.replace(f"\x00{i}\x00", f"<code>{html.escape(c)}</code>")
@@ -251,14 +251,22 @@ def render_md(text, srcdir, chapter, ids):
             flush_para()
             ordered = bool(re.match(r"^\s*\d+\.\s+", line))
             tag = "ol" if ordered else "ul"
+            item_pat = r"^\s*\d+\.\s+" if ordered else r"^\s*[-*]\s+"
+            # collect list items AND their wrapped continuation lines (indented,
+            # non-block) into ONE list so a multi-line item stays one <li>
             items = []
-            while i < len(lines) and lines[i].strip() and (
-                    re.match(r"^\s*[-*]\s+", lines[i]) if not ordered
-                    else re.match(r"^\s*\d+\.\s+", lines[i])):
-                item = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", lines[i])
-                items.append(f"<li>{inline(item.strip())}</li>")
-                i += 1
-            out.append(f"<{tag}>" + "".join(items) + f"</{tag}>")
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(item_pat, cur):
+                    items.append([re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", cur).strip()])
+                    i += 1
+                elif cur[:1].isspace() and items and \
+                        not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip())
+                    i += 1
+                else:
+                    break
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(' '.join(t))}</li>" for t in items) + f"</{tag}>")
             continue
         if stripped == "---":
             flush_para()

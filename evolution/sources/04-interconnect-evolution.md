@@ -7,7 +7,7 @@ Infinity-Fabric-class) define the largest coherent/fast domain; scale-out fabric
 Ethernet/RoCE, Ultra Ethernet) define multi-rack and multi-site reach. The canonical mechanism
 inventory is in [`aihw`](../../aihw/README.md) (interconnect bandwidth & bottlenecks) and
 [`hwaccel`](../../hwaccel/README.md) (collectives: all-reduce/all-gather/reduce-scatter/all-to-all;
-see [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md)).
+see [academy Ch. 9](../../academy/sources/09-networking-and-collectives.md)).
 
 Observable today (`verified`):
 
@@ -38,7 +38,7 @@ edge), cooperation (co-located multi-site campuses).
   optical/CXL evolution and memory tiering are joint preconditions.
 - **Interconnect ↔ parallelism strategy:** tensor vs pipeline vs expert parallel maps onto which
   fabric dimension carries traffic (all-to-all for MoE dispatch vs all-reduce for DP);
-  [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md) is the primer.
+  [academy Ch. 9](../../academy/sources/09-networking-and-collectives.md) is the primer.
 
 ## References
 
@@ -46,4 +46,4 @@ edge), cooperation (co-located multi-site campuses).
 - UALink Consortium — https://www.ualink.org/
 - InfiniBand Trade Association — https://www.infinibandta.org/
 - PCIe SIG (PCIe 6/7) — https://pcisig.com/
-- Collective-communication primer: [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md)
+- Collective-communication primer: [academy Ch. 9](../../academy/sources/09-networking-and-collectives.md)
