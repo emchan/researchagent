@@ -357,6 +357,13 @@ def inline(s):
     # Non-greedy: cells like "**MMA family**: mma.* … wgmma.*" contain bare
     # wildcard asterisks, which the old [^*]+ class could never match across.
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    # italics: *word* pairs only — outside <code> spans, opening star must start
+    # a word (so globs and mma.* … wgmma.* wildcards stay literal), content may
+    # not cross a newline (never bridge two block-level elements).
+    _segs = re.split(r"(<code[^>]*>[\s\S]*?</code>)", s)
+    for _k in range(0, len(_segs), 2):
+        _segs[_k] = re.sub(r"(?<![\w*])\*(?=[A-Za-z0-9])([^*\n]+?)\*(?![*\w])", r"<em>\1</em>", _segs[_k])
+    s = "".join(_segs)
     # Evidence tags: [verified] / [secondary] / [not-checked] / [proprietary] /
     # [no-source] / [not ratified] -> coloured badges (explicit gaps, never blank).
     s = re.sub(r"\[([a-z][a-z\- ]*)\]",
@@ -513,9 +520,17 @@ def md_to_html(text, reserved):
             # (tags/attributes pass through untouched)
             def _seg_inline(t):
                 parts = re.split(r"(<[^>]+>)", t)
-                parts = [re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>",
-                                re.sub(r"`([^`]+)`", r"<code>\1</code>", p))
-                         if not p.startswith("<") else p for p in parts]
+
+                def _conv(p):
+                    p = re.sub(r"`([^`]+)`", r"<code>\1</code>", p)
+                    p = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", p)
+                    # italic outside <code> spans only (globs/wildcards in code stay literal)
+                    subs = re.split(r"(<code[^>]*>[\s\S]*?</code>)", p)
+                    for k in range(0, len(subs), 2):
+                        subs[k] = re.sub(r"(?<![\w*])\*(?=[A-Za-z0-9])([^*\n]+?)\*(?![*\w])", r"<em>\1</em>", subs[k])
+                    return "".join(subs)
+
+                parts = [_conv(p) if not p.startswith("<") else p for p in parts]
                 return "".join(parts)
             out.append('<div class="tablewrap scrollmax freeze-first">')
             out.append('\n'.join(_seg_inline(b) for b in block))

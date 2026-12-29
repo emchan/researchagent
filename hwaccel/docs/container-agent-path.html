@@ -107,64 +107,24 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 <div class="doc">
 <p class="backlink"><a href="..\index.html">← Back to main report</a></p>
 <h1 id="how-containerized-secure-agents-run-cpu--nic--gpu">How containerized secure agents run: CPU → NIC → GPU</h1>
-<p>Research note, 2026-12-22. Companion to <a href="network-isolation.html">network-isolation.md</a> (NVIDIA CPU+DPU container isolation). Question: what does the full path look like when a *secure* (containerized) agent runs — from the sandbox boundary, through CPU and NIC, to GPU?</p>
+<p>Research note, 2026-12-22. Companion to <a href="network-isolation.html">network-isolation.md</a> (NVIDIA CPU+DPU container isolation). Question: what does the full path look like when a <em>secure</em> (containerized) agent runs — from the sandbox boundary, through CPU and NIC, to GPU?</p>
 <h2 id="1-the-sandbox-boundary-what-containerized-secure-agent-means">1. The sandbox boundary (what "containerized secure agent" means)</h2>
 <p>Three substrate families, per the CSA landscape and vendor docs:</p>
 <div class="tablewrap"><table><thead><tr><th>Substrate</th><th>Boundary</th><th>Agent fit</th></tr></thead><tbody><tr><td>runc / OCI default</td><td>host kernel namespaces + cgroups + seccomp</td><td>baseline; kernel vuln compromises host isolation</td></tr><tr><td>gVisor (<code>runsc</code>)</td><td>user-space kernel (Sentry) intercepts syscalls</td><td>high-density untrusted code; no KVM needed (systrap); <strong>only runtime with GPU/TPU sandbox support on some platforms</strong> (GKE Agent Sandbox: accelerators work with gVisor, microVMs don't)</td></tr><tr><td>Kata Containers (QEMU / Firecracker VMMs)</td><td>VM per pod, guest kernel</td><td>full syscall ABI; QEMU backend is the GPU + TEE (TDX/SEV-SNP) option; <code>kata-fc</code> boots ~125 ms</td></tr><tr><td>Firecracker</td><td>microVM per workload</td><td>platform builders own kernel/rootfs/net/jailer</td></tr><tr><td>Confidential Container (CoCo + Kata TEE runtime class)</td><td>CVM (SEV-SNP/TDX) + GPU CC</td><td>attestation-gated secrets; composite attestation (CPU TEE + GPU) via Trustee</td></tr></tbody></table></div>
 <p>Agent-specific layers stack on top: Docker Sandboxes' five-layer model (hypervisor, deny-by-default egress network policy through a host proxy, per-sandbox Docker Engine, workspace mount policy) is representative; the K8s Agent Sandbox SIG ships Kata and Firecracker use-cases for the same shape.</p>
 <h2 id="2-cpu-stage">2. CPU stage</h2>
-<ul><li>The agent loop (tool calls, parsing, orchestration) executes inside the sandbox</li></ul>
-<p>boundary above; in confidential deployments inside a CVM whose memory is encrypted by the CPU TEE (SEV-SNP/TDX).</p>
-<ul><li>Host hypervisor is *outside* the TCB: shared (non-secure) pages are visible to it, so</li></ul>
-<p>anything crossing must be encrypted — this is exactly the bounce-buffer contract below.</p>
-<ul><li>Attestation precedes work: the host attests hardware before launching CVMs; workload</li></ul>
-<p>owners remotely attest the TEE before secrets are released (key-release gating).</p>
+<ul><li>The agent loop (tool calls, parsing, orchestration) executes inside the sandbox boundary above; in confidential deployments inside a CVM whose memory is encrypted by the CPU TEE (SEV-SNP/TDX).</li><li>Host hypervisor is <em>outside</em> the TCB: shared (non-secure) pages are visible to it, so anything crossing must be encrypted — this is exactly the bounce-buffer contract below.</li><li>Attestation precedes work: the host attests hardware before launching CVMs; workload owners remotely attest the TEE before secrets are released (key-release gating).</li></ul>
 <h2 id="3-nic-stage-container-network-isolation">3. NIC stage (container network isolation)</h2>
 <p>See <a href="network-isolation.html">network-isolation.md</a> for the DPU side. Container-level egress/ingest for agents:</p>
-<ul><li>Plain containers: veth + bridge/eBPF CNI policy inside the host kernel (host-trusted).</li><li>DPU-owned (BlueField DPU/zero-trust mode): eswitch/ECPF on the DPU Arm cores enforces</li></ul>
-<p>per-container policy (per-SF slice per pod via DPF/Multus, per-VPC VRF/VNI, OVS-DOCA ACLs) — the host CPU cannot bypass its own isolation.</p>
-<ul><li>Agent egress: deny-by-default outbound policy proxied at the sandbox layer (Docker</li></ul>
-<p>Sandboxes proxies outbound TCP through the host with policy; ICMP blocked), so agent tool-call egress is governed independently of the GPU path.</p>
+<ul><li>Plain containers: veth + bridge/eBPF CNI policy inside the host kernel (host-trusted).</li><li>DPU-owned (BlueField DPU/zero-trust mode): eswitch/ECPF on the DPU Arm cores enforces per-container policy (per-SF slice per pod via DPF/Multus, per-VPC VRF/VNI, OVS-DOCA ACLs) — the host CPU cannot bypass its own isolation.</li><li>Agent egress: deny-by-default outbound policy proxied at the sandbox layer (Docker Sandboxes proxies outbound TCP through the host with policy; ICMP blocked), so agent tool-call egress is governed independently of the GPU path.</li></ul>
 <h2 id="4-gpu-stage">4. GPU stage</h2>
-<ul><li>Access shapes: single-GPU passthrough (SPT), MIG slices, vGPU; confidential passthrough</li></ul>
-<p>adds CC modes: Hopper multi-GPU uses Protected PCIe (PPCIE, NVSwitches inside the TCB for one CVM); Blackwell multi-GPU uses NVLink encryption (MPT) keeping switches outside the TCB.</p>
-<ul><li><strong>Bounce-buffer path (CC-on):</strong> the in-guest NVIDIA driver encrypts payloads (and</li></ul>
-<p>command buffers/CUDA kernels) into shared non-secure CPU memory; the GPU decrypts into its protected memory and re-encrypts on the way back. PCIe itself is *not* a private channel; confidentiality comes from the encryption + the TEE session key (DHM-style exchange between guest driver and GPU).</p>
-<ul><li><strong>TDISP/IDE path:</strong> TEE Device Interface Security Protocol extends the TEE over PCIe</li></ul>
-<p>(IDE link encryption), eliminating bounce buffers once the trust relationship forms.</p>
-<ul><li>Multi-GPU CC traffic is encrypted over NVLink (Blackwell); Hopper PPCIe leaves NVLink</li></ul>
-<p>unencrypted but claims the NVSwitches for one CVM.</p>
-<ul><li>Attestation: GPU measurements signed and verified against reference values before</li></ul>
-<p>workloads run; composite attestation (CPU TEE + GPU) feeds attestation-based key release (Trustee architecture) — secrets only land after both verify.</p>
-<ul><li>Once attested, CUDA runs transparently in CC-on mode (driver/firmware handle crypto).</li></ul>
+<ul><li>Access shapes: single-GPU passthrough (SPT), MIG slices, vGPU; confidential passthrough adds CC modes: Hopper multi-GPU uses Protected PCIe (PPCIE, NVSwitches inside the TCB for one CVM); Blackwell multi-GPU uses NVLink encryption (MPT) keeping switches outside the TCB.</li><li><strong>Bounce-buffer path (CC-on):</strong> the in-guest NVIDIA driver encrypts payloads (and command buffers/CUDA kernels) into shared non-secure CPU memory; the GPU decrypts into its protected memory and re-encrypts on the way back. PCIe itself is <em>not</em> a private channel; confidentiality comes from the encryption + the TEE session key (DHM-style exchange between guest driver and GPU).</li><li><strong>TDISP/IDE path:</strong> TEE Device Interface Security Protocol extends the TEE over PCIe (IDE link encryption), eliminating bounce buffers once the trust relationship forms.</li><li>Multi-GPU CC traffic is encrypted over NVLink (Blackwell); Hopper PPCIe leaves NVLink unencrypted but claims the NVSwitches for one CVM.</li><li>Attestation: GPU measurements signed and verified against reference values before workloads run; composite attestation (CPU TEE + GPU) feeds attestation-based key release (Trustee architecture) — secrets only land after both verify.</li><li>Once attested, CUDA runs transparently in CC-on mode (driver/firmware handle crypto).</li></ul>
 <h2 id="5-the-end-to-end-path">5. The end-to-end path</h2>
-<ol><li>Attestation: host → CVM (SEV-SNP/TDX) → GPU CC session; composite verify gates key release.</li><li>Agent loop on CPU inside sandbox boundary (gVisor Sentry / guest kernel / CVM).</li><li>Egress: sandbox policy proxy → CNI/eBPF or DPU-enforced policy (per-container VF/SF,</li></ol>
-<p>VRF/VNI) → fabric; TLS/IPsec offload on DPU where present.</p>
-<ol><li>Compute: encrypted bounce buffers over PCIe (or TDISP/IDE direct), NVLink-encrypted</li></ol>
-<p>multi-GPU (Blackwell) or PPCIe-claimed NVSwitches (Hopper).</p>
-<ol><li>Ingest back through the same encrypted path; agent response egresses under the same</li></ol>
-<p>deny-by-default policy.</p>
+<ol><li>Attestation: host → CVM (SEV-SNP/TDX) → GPU CC session; composite verify gates key release.</li><li>Agent loop on CPU inside sandbox boundary (gVisor Sentry / guest kernel / CVM).</li><li>Egress: sandbox policy proxy → CNI/eBPF or DPU-enforced policy (per-container VF/SF, VRF/VNI) → fabric; TLS/IPsec offload on DPU where present.</li><li>Compute: encrypted bounce buffers over PCIe (or TDISP/IDE direct), NVLink-encrypted multi-GPU (Blackwell) or PPCIe-claimed NVSwitches (Hopper).</li><li>Ingest back through the same encrypted path; agent response egresses under the same deny-by-default policy.</li></ol>
 <h2 id="6-gaps-and-caveats">6. Gaps and caveats</h2>
-<ul><li>gVisor implements a syscall subset (io_uring, perf counters, block mounts absent) —</li></ul>
-<p>agent tooling that needs them pushes to Kata/Firecracker.</p>
-<ul><li>GPU+gVisor support is platform-specific (GKE sandbox pods); microVM runtimes generally</li></ul>
-<p>lack GPU/TPU sandbox support on the platforms surveyed.</p>
-<ul><li>Bounce buffers add a copy+crypto hop; TDISP/IDE removes it but requires device+platform</li></ul>
-<p>support (PCIe IDE, TDISP-capable GPU).</p>
-<ul><li>Side-channel mitigations remain the host's responsibility in every model; CC protects</li></ul>
-<p>data-in-use, not timing/power side channels.</p>
-<ul><li>PPCIe claims NVSwitches exclusively for one CVM — multi-tenancy on Hopper HGX under CC</li></ul>
-<p>trades fan-out for isolation.</p>
+<ul><li>gVisor implements a syscall subset (io_uring, perf counters, block mounts absent) — agent tooling that needs them pushes to Kata/Firecracker.</li><li>GPU+gVisor support is platform-specific (GKE sandbox pods); microVM runtimes generally lack GPU/TPU sandbox support on the platforms surveyed.</li><li>Bounce buffers add a copy+crypto hop; TDISP/IDE removes it but requires device+platform support (PCIe IDE, TDISP-capable GPU).</li><li>Side-channel mitigations remain the host's responsibility in every model; CC protects data-in-use, not timing/power side channels.</li><li>PPCIe claims NVSwitches exclusively for one CVM — multi-tenancy on Hopper HGX under CC trades fan-out for isolation.</li></ul>
 <h2 id="sources">Sources</h2>
-<ul><li>NVIDIA Confidential Computing docs: threat model (CC/PPCIE traffic tables), configure</li></ul>
-<p>CC mode, configure confidential container workloads, attestation, supported platforms.</p>
-<ul><li>NVIDIA whitepapers: Secure AI with Blackwell and Hopper GPUs (WP-12554-001 v1.3: bounce</li></ul>
-<p>buffers vs TDISP/IDE), Confidential Compute on Hopper H100 (WP-11459-001).</p>
-<ul><li>NVIDIA technical blog: Confidential Computing on H100 (2023-08-03: encrypted bounce</li></ul>
-<p>buffers, signed command buffers, transparent CUDA in CC-on).</p>
-<ul><li>Confidential Containers (CoCo) docs: NVIDIA GPU examples (SPT/PPCIE/MPT pod fragments).</li><li>gVisor.dev (Sentry user-space kernel for agents); Kata Containers docs/limitations;</li></ul>
-<p>Firecracker; Docker Sandboxes security model (five isolation layers); GKE Agent Sandbox architecture requirements (gVisor-only GPU/TPU sandbox support); CSA agent-runtime landscape (2026-10-27); Agent Sandbox SIG Kata/Firecracker use-cases.</p>
-<ul><li>Companion note: <a href="network-isolation.html">network-isolation.md</a> (CPU+DPU container isolation).</li></ul>
+<ul><li>NVIDIA Confidential Computing docs: threat model (CC/PPCIE traffic tables), configure CC mode, configure confidential container workloads, attestation, supported platforms.</li><li>NVIDIA whitepapers: Secure AI with Blackwell and Hopper GPUs (WP-12554-001 v1.3: bounce buffers vs TDISP/IDE), Confidential Compute on Hopper H100 (WP-11459-001).</li><li>NVIDIA technical blog: Confidential Computing on H100 (2023-08-03: encrypted bounce buffers, signed command buffers, transparent CUDA in CC-on).</li><li>Confidential Containers (CoCo) docs: NVIDIA GPU examples (SPT/PPCIE/MPT pod fragments).</li><li>gVisor.dev (Sentry user-space kernel for agents); Kata Containers docs/limitations; Firecracker; Docker Sandboxes security model (five isolation layers); GKE Agent Sandbox architecture requirements (gVisor-only GPU/TPU sandbox support); CSA agent-runtime landscape (2026-10-27); Agent Sandbox SIG Kata/Firecracker use-cases.</li><li>Companion note: <a href="network-isolation.html">network-isolation.md</a> (CPU+DPU container isolation).</li></ul>
 </div>
 <script id="ra-behavior">
 (function(){

@@ -527,15 +527,34 @@ def md_to_html(text, base=DOCS, reserved=None):
             seen_ids.add(sid)
             out.append(f'<h{lvl} id="{sid}">{inline(label)}</h{lvl}>'); i += 1; continue
         if re.match(r"^\s*[-*]\s+", ln):
+            # collect list items AND their wrapped continuation lines (indented,
+            # non-block) into ONE list so a multi-line item stays one <li>.
+            # Indented sub-bullets still match the item pattern first, so nested
+            # source bullets keep their current flat rendering.
             items = []
-            while i < len(lines) and re.match(r"^\s*[-*]\s+", lines[i]):
-                items.append(inline(re.sub(r"^\s*[-*]\s+", "", lines[i]))); i += 1
-            out.append("<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"); continue
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(r"^\s*[-*]\s+", cur):
+                    items.append([re.sub(r"^\s*[-*]\s+", "", cur).strip()]); i += 1
+                elif cur[:1].isspace() and items and not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip()); i += 1
+                else:
+                    break
+            out.append("<ul>" + "".join(f'<li>{inline(" ".join(t))}</li>' for t in items) + "</ul>"); continue
         if re.match(r"^\d+\.\s+", ln):
             items = []
-            while i < len(lines) and re.match(r"^\d+\.\s+", lines[i]):
-                items.append(inline(re.sub(r"^\d+\.\s+", "", lines[i]))); i += 1
-            out.append("<ol>" + "".join(f"<li>{x}</li>" for x in items) + "</ol>"); continue
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(r"^\d+\.\s+", cur):
+                    items.append([re.sub(r"^\d+\.\s+", "", cur).strip()]); i += 1
+                elif cur[:1].isspace() and items and not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()) \
+                        and not re.match(r"^\s*[-*]\s+", cur):
+                    # indented SUB-BULLETS break out (rendered as their own <ul>,
+                    # as before) — only prose continuation lines merge into the item
+                    items[-1].append(cur.strip()); i += 1
+                else:
+                    break
+            out.append("<ol>" + "".join(f'<li>{inline(" ".join(t))}</li>' for t in items) + "</ol>"); continue
         if ln.strip() == "---":
             out.append("<hr>"); i += 1; continue
         if ln.strip():
@@ -597,6 +616,14 @@ def inline(s):
                lambda m: (f'<a href="{m.group(1)[:-3]}.html"><code>{m.group(1)[:-3]}.html</code></a>'
                           if os.path.exists(os.path.join(BASE, m.group(1)[:-3] + ".html")) else m.group(0)), s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    # italics: convert *word* pairs, but ONLY outside <code> spans and only when
+    # the opening star starts a word — globs (docs/software/*.md) and C derefs
+    # (*(ptr)) must stay literal. Content may not cross a newline so a match can
+    # never bridge two block-level elements.
+    parts = re.split(r"(<code>[\s\S]*?</code>|<img[^>]*>)", s)
+    for j in range(0, len(parts), 2):
+        parts[j] = re.sub(r"(?<![\w*])\*(?=[A-Za-z0-9])([^*\n]+?)\*(?![*\w])", r"<em>\1</em>", parts[j])
+    s = "".join(parts)
     return s
 
 
