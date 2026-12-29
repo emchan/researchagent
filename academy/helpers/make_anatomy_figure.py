@@ -39,7 +39,8 @@ header.book{padding:18px 22px 14px}
 header.book h1{margin:0 0 4px;font-size:1.5rem}
 header.book .subtitle{font-weight:400;color:var(--muted);font-size:1.05rem}
 header.book .meta{margin:4px 0 0;color:var(--muted);font-size:.85rem}
-header.book .meta a{color:var(--accent)}
+header.book .meta a{color:#dfe9ff}
+header.book .subtitle a{color:#dfe9ff}
 main{max-width:1080px;margin:0 auto;padding:18px 22px 60px}
 .lede{color:var(--muted);max-width:70ch}
 .figwrap{display:grid;grid-template-columns:minmax(300px,5fr) minmax(300px,4fr);gap:18px;align-items:start;margin-top:14px}
