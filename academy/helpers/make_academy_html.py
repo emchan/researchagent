@@ -206,6 +206,12 @@ def render_md(text, srcdir, chapter, ids):
                 i += 1
             out.append('\n'.join(block))
             continue
+        if stripped.startswith('<div class="fig-embed">'):
+            # raw HTML embed block (interactive figure iframe) — pass through
+            flush_para()
+            out.append(stripped)
+            i += 1
+            continue
         if stripped.startswith("```"):
             flush_para()
             lang = stripped[3:].strip()
@@ -348,6 +354,10 @@ thead th{background:var(--panel2);position:sticky;top:0}
 .takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:var(--panel2)}
 .takeaways strong{display:block;margin-bottom:.3em}
 figure.fig{margin:14px 0}
+.fig-embed{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.fig-embed .fig-embed-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:13.5px;color:var(--muted);padding:7px 11px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.fig-embed .fig-embed-bar a{color:var(--accent)}
+.fig-embed iframe{display:block;width:100%;height:740px;border:0;background:var(--panel)}
 figure.fig svg{background:#ffffff;border:1px solid var(--line);border-radius:8px;
 max-width:100%;height:auto;padding:8px}
 figure.fig img{max-width:100%;height:auto;background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:8px}
