@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="MoE dispatch and combine">
+<style>
+text{font-family:Segoe UI,DejaVu Sans,Arial,sans-serif}
+.t{font-size:15px;font-weight:600;fill:#1f3b5c}.b{font-size:12px;fill:#0f172a}.s{font-size:11px;fill:#475569}
+.tok{fill:#e8f0fb;stroke:#1f3b5c;stroke-width:1.2}
+.ex{fill:#d8f3e3;stroke:#2d6a4f;stroke-width:1.4}
+.net{stroke:#b45309;stroke-width:1.4;fill:none;marker-end:url(#ar)}
+.net2{stroke:#1f3b5c;stroke-width:1.2;fill:none;stroke-dasharray:5 3;marker-end:url(#ar2)}
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+  <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3b5c"/></marker>
+</defs>
+<rect x="0" y="0" width="920" height="260" rx="10" fill="#f8fafc" stroke="#dbe3ec"/>
+<text class="t" x="18" y="26">MoE layer: dispatch (all-to-all) → expert compute → combine (all-to-all)</text>
+<!-- tokens/ranks left -->
+<text class="b" x="60" y="58" text-anchor="middle">tokens (by rank)</text>
+<rect class="tok" x="20" y="72" width="80" height="32" rx="6"/><text class="b" x="60" y="93" text-anchor="middle">t1 (→E2)</text>
+<rect class="tok" x="20" y="112" width="80" height="32" rx="6"/><text class="b" x="60" y="133" text-anchor="middle">t2 (→E1)</text>
+<rect class="tok" x="20" y="152" width="80" height="32" rx="6"/><text class="b" x="60" y="173" text-anchor="middle">t3 (→E2,E3)</text>
+<rect class="tok" x="20" y="192" width="80" height="32" rx="6"/><text class="b" x="60" y="213" text-anchor="middle">t4 (→E1)</text>
+<!-- dispatch arrows -->
+<text class="s" x="250" y="58" text-anchor="middle">dispatch (route by top-k)</text>
+<path class="net" d="M100,128 C200,128 240,95 320,95"/>
+<path class="net" d="M100,208 C200,208 240,100 320,100"/>
+<path class="net" d="M100,88 C200,88 240,145 320,145"/>
+<path class="net" d="M100,168 C180,150 260,150 320,150"/>
+<path class="net" d="M100,172 C200,190 250,200 320,200"/>
+<!-- experts -->
+<text class="b" x="390" y="58" text-anchor="middle">experts (owning ranks)</text>
+<rect class="ex" x="330" y="76" width="120" height="40" rx="8"/><text class="b" x="390" y="101" text-anchor="middle">Expert 1 (rank A)</text>
+<rect class="ex" x="330" y="130" width="120" height="40" rx="8"/><text class="b" x="390" y="155" text-anchor="middle">Expert 2 (rank B)</text>
+<rect class="ex" x="330" y="184" width="120" height="40" rx="8"/><text class="b" x="390" y="209" text-anchor="middle">Expert 3 (rank C)</text>
+<!-- combine arrows -->
+<text class="s" x="560" y="58" text-anchor="middle">combine (send back + weight)</text>
+<path class="net2" d="M450,96 C520,96 560,128 640,128"/>
+<path class="net2" d="M450,100 C540,120 580,200 640,208"/>
+<path class="net2" d="M450,150 C540,130 580,95 640,90"/>
+<path class="net2" d="M450,152 C540,160 580,168 640,170"/>
+<path class="net2" d="M450,204 C540,200 580,175 640,174"/>
+<!-- outputs -->
+<text class="b" x="720" y="58" text-anchor="middle">outputs (original ranks)</text>
+<rect class="tok" x="650" y="72" width="140" height="32" rx="6"/><text class="b" x="720" y="93" text-anchor="middle">t1' = w·E2(t1)</text>
+<rect class="tok" x="650" y="112" width="140" height="32" rx="6"/><text class="b" x="720" y="133" text-anchor="middle">t2' = w·E1(t2)</text>
+<rect class="tok" x="650" y="152" width="140" height="32" rx="6"/><text class="b" x="720" y="173" text-anchor="middle">t3' = Σ w·Ek(t3)</text>
+<rect class="tok" x="650" y="192" width="140" height="32" rx="6"/><text class="b" x="720" y="213" text-anchor="middle">t4' = w·E1(t4)</text>
+
+<text class="s" x="18" y="246">Data-dependent, uneven sizes (all-to-all-v). At decode this is latency-sensitive; memory semantics (one-sided put/get) can overlap movement with compute.</text>
+</svg>

@@ -119,5 +119,5 @@ redundancy, locality) re-expressed in each layer's vocabulary.
 ## Project references
 
 - [researchagent root](../../index.html) — the stack map and subproject boundaries.
-- [academy Ch. 2 (parallelism/GPUs)](02-parallelism-and-gpus.md) · [Ch. 5 (LLMs)](05-llms.md) · [Ch. 6 (kernels/systems)](06-kernels-and-systems.md) · [Ch. 9 (networking/collectives)](09-networking-and-collectives.md)
+- [academy Ch. 2 (parallelism/GPUs)](02-parallelism-and-gpus.md) · [Ch. 5 (LLMs)](05-llms.md) · [Ch. 6 (kernels/systems)](06-kernels-and-systems.md) · [Ch. 9 (networking/collectives)](../appendix/index.html)
 - Primary sources for the layer analogies: Vaswani et al., *Attention Is All You Need* (arXiv:1706.03762); Shoeybi et al., *Megatron-LM* (arXiv:1909.08053); Pope et al., *Efficiently Scaling Transformer Inference* (arXiv:2211.05102); NVIDIA/AMD/Intel architecture whitepapers as cited in `aihw` and `hwaccel`.

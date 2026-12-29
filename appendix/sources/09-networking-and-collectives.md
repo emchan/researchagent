@@ -29,7 +29,7 @@ A **topology** is the shape of the connections. In one machine, GPUs may be full
 through an NVSwitch; across machines, nodes connect through a fabric switch. The shape
 matters because a collective can be fast only if its data movement matches the wires.
 
-![Collective operations and topology: all-reduce, all-gather, reduce-scatter, all-to-all on a small fabric](../assets/fig-collectives.svg)
+![Collective operations and topology: all-reduce, all-gather, reduce-scatter, all-to-all on a small fabric](assets/fig-collectives.svg)
 
 ## Messaging vs memory semantics
 
@@ -177,7 +177,7 @@ data-dependent all-to-all phases happen per MoE layer:
 2. **Combine:** send expert outputs back to the token's origin and sum them by the routing
    weights.
 
-![MoE dispatch and combine: tokens routed to experts across ranks, then combined back](../assets/fig-moe-dispatch.svg)
+![MoE dispatch and combine: tokens routed to experts across ranks, then combined back](assets/fig-moe-dispatch.svg)
 
 This traffic is irregular and latency-sensitive at decode, which is why systems use
 specialized kernels (e.g. DeepEP-style dispatch/combine) and often prefer one-sided/memory
