@@ -1,3 +1,4 @@
+<a id="s5"></a>
 # 5. PTX vs. SASS: is verifying at the PTX layer correct?
 
 The second guiding question asks whether verifying PTX is sound when <span class="mono">ptxas</span> subsequently

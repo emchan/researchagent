@@ -1,3 +1,4 @@
+<a id="refs"></a>
 # References
 
 Primary sources studied (the README’s related-work links), followed by instruction-set

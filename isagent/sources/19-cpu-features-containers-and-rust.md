@@ -106,3 +106,4 @@ different classes (a distinction the marketing names blur):
   finding), ch13 (roles of the CPU), ch11 (gVisor vs UML); hwaccel docs container-agent-path,
   containerization-open-problems, dpu-ipu-nic-containers; disruptive source 19 (trusted foundry /
   packaging as the trust boundary).
+> **See also:** the hardware-side treatment in [aihw](../aihw/index.html) (CPU roles taxonomy; ISA taxonomy).

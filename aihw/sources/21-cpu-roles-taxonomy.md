@@ -147,3 +147,4 @@ becomes the shipping answer for trustworthy AI at the edge.
   CPUs), ch14 (MIPS/RISC-V textbook), ch02 (parallelism and GPUs); aihw (accelerator microarchitecture,
   memory, chiplets); hwaccel docs dpu-ipu-nic-containers (DPU/IPU infrastructure offload) and
   hygon-xpu; disruptive sources 19 (trusted foundry / secure packaging as the trust boundary).
+> **See also:** the agent/ISA-side treatment in [isagent](../isagent/index.html) (CPU features, containers, Rust; ISA feature gaps).

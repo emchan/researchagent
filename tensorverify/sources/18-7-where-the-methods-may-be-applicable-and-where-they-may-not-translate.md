@@ -1,3 +1,4 @@
+<a id="s7"></a>
 # 7. Where the methods may be applicable, and where they may not translate
 
 <a id="7-1-what-transfers-cleanly"></a>

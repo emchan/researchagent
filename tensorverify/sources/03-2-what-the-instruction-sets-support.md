@@ -1,3 +1,4 @@
+<a id="s2"></a>
 # 2. What the instruction sets support
 
 The seven hardware families in scope differ along five axes that matter for verification:

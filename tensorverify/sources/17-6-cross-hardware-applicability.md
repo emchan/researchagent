@@ -1,3 +1,4 @@
+<a id="s6"></a>
 # 6. Cross-hardware applicability
 
 The first guiding question asks how the formal methods apply to other hardware that mimics the same instruction
