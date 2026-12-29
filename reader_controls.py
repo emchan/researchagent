@@ -697,8 +697,16 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
         j = html.index(">", i) + 1  # end of the anchor's opening tag
         html = html[:j] + controls + html[j:]
     else:
-        i = html.index("<body>") + len("<body>")
-        html = html[:i] + controls + html[i:]
+        # fallback: nest controls in the header banner (visible, white-on-gradient)
+        # rather than at the top of <body>, where the fixed left sidebar occludes
+        # them on sidebar-layout pages. Only fall back to body-top if no header.
+        hi = html.find("<header")
+        if hi >= 0:
+            j = html.index(">", hi) + 1
+            html = html[:j] + controls + html[j:]
+        else:
+            i = html.index("<body>") + len("<body>")
+            html = html[:i] + controls + html[i:]
     # 4) behavior script: end of body
     html = html.replace("</body>", BEHAVIOR + "</body>", 1)
     return html

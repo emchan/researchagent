@@ -379,6 +379,32 @@ def ensure_sticky_thead(html):
     return html[:j] + STICKY_THEAD_RULE + html[j:]
 
 
+def relocate_bodytop_controls(html):
+    """Move reader controls from the top of <body> into the header banner.
+
+    Body-top controls (the first <body> child, injected before the anchor fix
+    or with a missing/broken anchor) sit behind the fixed left sidebar on
+    sidebar-layout pages, so the theme pills are occluded. Header-nested
+    controls render in the main column (visible white-on-gradient, matching the
+    generator-built pages). The controls markup is a flat div>span>buttons with
+    no nested divs, so the first '</div>' after the open tag is its close.
+    Idempotent: after the move the '<body><div class="ra-controls"' pattern is
+    gone, so re-runs are a no-op.
+    """
+    m = re.search(r'<body>(<div class="ra-controls".*?</div>)', html)
+    if not m:
+        return html
+    controls = m.group(1)
+    html = html[:m.start(1)] + html[m.end(1):]
+    hi = html.find("<header")
+    if hi >= 0:
+        j = html.index(">", hi) + 1
+        html = html[:j] + controls + html[j:]
+    else:
+        html = html[:m.start(1)] + controls + html[m.start(1):]
+    return html
+
+
 def inject_file(path, family, light, dark, layout, layout_css, anchor, xform=None):
     with open(path, encoding="utf-8") as f:
         html = f.read()
@@ -533,7 +559,7 @@ def main():
             continue
         with open(path, encoding="utf-8") as f:
             before = f.read()
-        after = ensure_sticky_thead(before)
+        after = relocate_bodytop_controls(ensure_sticky_thead(before))
         if after != before:
             with open(path, "w", encoding="utf-8", newline="") as f:
                 f.write(after)

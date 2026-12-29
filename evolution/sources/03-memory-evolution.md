@@ -17,6 +17,11 @@ Observable today (`verified`):
   shipping (ZeRO-Infinity style offload; [DeepSpeed](https://github.com/deepspeedai/DeepSpeed)).
 - **Pooling exists but is niche.** CXL-attached memory pools ship in small volumes; the binding
   constraints are switch ecosystem, latency budget, and price of pooled vs local DRAM.
+- **HBM bit demand is concentrating on two buyers.** DigiTimes Research forecasts Nvidia + Google at
+  **71.9%** of global HBM bit demand in 2027 (Nvidia 69.9%→38.6%, Google 8.6%→33.3%, 2025→2027), as custom
+  AI ASICs outship AI GPUs for the first time (>25M cloud accelerators); these are *bit-demand* shares, not unit
+  or revenue share, and HBM + advanced substrates are forecast to constrain 2027 shipments (DigiTimes via Tom's
+  Hardware, accessed 2026-12-22; Morgan Stanley Aug-2026 estimate 37.3%/36.0% corroborates the near-tie).
 
 ## Preconditions that must be true
 

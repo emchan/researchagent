@@ -252,24 +252,20 @@ def render_md(text, srcdir, chapter, ids):
             ordered = bool(re.match(r"^\s*\d+\.\s+", line))
             tag = "ol" if ordered else "ul"
             items = []
-            while i < len(lines) and lines[i].strip() and (
-                    re.match(r"^\s*[-*]\s+", lines[i]) if not ordered
-                    else re.match(r"^\s*\d+\.\s+", lines[i])):
-                item = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", lines[i])
-                items.append([item.strip()])
-                i += 1
-            # wrapped continuation lines (indented, non-block) belong to the
-            # last list item — otherwise inline spans split across lines leak
-            if items and i < len(lines) and lines[i][:1] in (" ", "\t"):
-                while i < len(lines):
-                    nx = lines[i]
-                    s = nx.strip()
-                    if not s or not nx[:1].isspace():
-                        break
-                    if re.match(r"^(#{1,4}\s|\||```|>|<)", s):
-                        break
-                    items[-1].append(s)
+            item_pat = r"^\s*\d+\.\s+" if ordered else r"^\s*[-*]\s+"
+            # collect list items AND their wrapped continuation lines (indented,
+            # non-block) into ONE list so a multi-line ordered list numbers 1..N
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(item_pat, cur):
+                    items.append([re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", cur).strip()])
                     i += 1
+                elif cur[:1].isspace() and items and \
+                        not re.match(r"^(#{1,4}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip())
+                    i += 1
+                else:
+                    break
             out.append(f"<{tag}>" + "".join(f"<li>{inline(' '.join(t))}</li>" for t in items) + f"</{tag}>")
             continue
         if stripped == "---":
@@ -411,8 +407,8 @@ def main():
 </head>
 <body>
 <div id="ai-notice" role="note"><b>⚠ AI-generated — may have errors.</b> Verify important claims against the cited primary sources.</div>
-<nav id="outline" aria-label="Academy chapters">
-<div class="nav-title">Academy</div>
+<nav id="outline" aria-label="Appendix chapters">
+<div class="nav-title">Appendix</div>
 <ol>{nav_items}</ol>
 <p class="nav-sub">Deep-dive chapters moved out of the academy overview.</p>
 </nav>
