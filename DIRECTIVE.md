@@ -66,3 +66,30 @@ wave declares COMPLETE.
 - Publication policy (origin 2026-12-27): commit only to `draft`; `main`
   requires explicit user review; `.githooks/pre-commit` enforces both the branch
   policy and the Jekyll/Liquid build check; enable per clone with `./setup.sh`.
+
+## Directive 2026-12-29: cross-page visual/structural defect wave (doubleagent disposition required)
+
+Defects reported by the user this session. doubleagent must disposition every item
+before this wave declares COMPLETE. Grouped by section.
+
+- academy: "Anatomy of an agent viewed from each level" interactive figure
+  (academy/anatomy-of-an-agent-figure.html) still broken; kernel-academy moved out
+  of academy into hwaccel (regenerate academy + hwaccel).
+- applications: tables unreadable in light mode; figures broken in light mode.
+- evolution: tables should fill page width instead of horizontal scroll when there is
+  enough space; page has unescaped javascript (inline <script> rendering as text?).
+- llm: diagrams/tables, code, and references all look wrong in light mode; chapter
+  names look strange.
+- aihw: table headings wrong; systolic-array code indentation/highlighting wrong;
+  figure th.1 wrong in dark mode; NUMA/Chiplet/NIC quick-ref line endings wrong;
+  "AI Hardware: Mechanisms, Memory, and Deployment" occluded by sidebar;
+  ../hwaccel/README.md link should resolve directly.
+- hwaccel: text occluded by sidebar.
+- tensorverify: missing code syntax highlighting; code wrong in light mode; table
+  headings broken.
+- agentic-ecosystem: text occluded by sidebar; table headers unreadable in light mode.
+- agentomics: needs more content/infographics/figures + deepening.
+- root index: update the token cost on the main page.
+
+Standing: gate `researchagent-check-html --widths 375,1600` => 0 FAIL before commit;
+commit to `draft` only (main requires explicit user review).

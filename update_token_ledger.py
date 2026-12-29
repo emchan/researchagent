@@ -48,11 +48,31 @@ LEDGER = ROOT / "token_ledger.json"
 README = ROOT / "README.md"
 PROGRESS = ROOT / "PROGRESS.md"
 
-# Popular-API price points, USD per 1M tokens (list prices, approximations).
+# Popular-API price points, USD per 1M tokens (list prices). Grounded in dated fetches
+# (recorded again in token_ledger.json "pricing_sources"):
+# - Claude Sonnet-class: Sonnet 5.5/5.6 $2 in / $10 out, cache read $0.10 (0.05x base) —
+#   platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29. (The $3/$15
+#   Sonnet rate was introductory pricing; per the vendor page it is now standard at $2/$10.)
+# - GPT-4o-class: gpt-4o $2.50 in / $10 out, cached input $1.25 —
+#   platform.openai.com/docs/pricing via agentomics/sources/05-prices-openai.md, fetched 2026-12-22.
+# - Gemini Flash-class: Gemini 3.8 Flash $0.75 in / $3.75 out, cache read $0.075 —
+#   ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29 (through 2026-12-31).
 API_PRICES = {
-    "Claude Sonnet-class (e.g. $3/$15 per M)": {"in": 3.0, "out": 15.0, "cache": 0.30},
-    "GPT-4o-class (e.g. $2.50/$10 per M)": {"in": 2.5, "out": 10.0, "cache": 1.25},
-    "Gemini Flash-class (e.g. $0.30/$2.50 per M)": {"in": 0.30, "out": 2.50, "cache": 0.075},
+    "Claude Sonnet-class (Sonnet 5.5/5.6 $2/$10 per M; fetched 2026-12-29)":
+        {"in": 2.0, "out": 10.0, "cache": 0.10},
+    "GPT-4o-class (gpt-4o $2.50/$10 per M; fetched 2026-12-22)":
+        {"in": 2.5, "out": 10.0, "cache": 1.25},
+    "Gemini Flash-class (3.8 Flash $0.75/$3.75 per M; fetched 2026-12-29)":
+        {"in": 0.75, "out": 3.75, "cache": 0.075},
+}
+
+PRICING_SOURCES = {
+    "Claude Sonnet-class": "platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29 "
+                           "(Sonnet 5.5/5.6: $2 in / $10 out / $0.10 cache read per M)",
+    "GPT-4o-class": "platform.openai.com/docs/pricing via agentomics/sources/05-prices-openai.md, "
+                     "fetched 2026-12-22 (gpt-4o: $2.50 in / $10 out / $1.25 cached per M)",
+    "Gemini Flash-class": "ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29 "
+                          "(Gemini 3.8 Flash: $0.75 in / $3.75 out / $0.075 cache per M, through 2026-12-31)",
 }
 
 
@@ -142,12 +162,16 @@ def main() -> None:
         api_costs[name] = round(
             input_total / 1e6 * p["in"] + output_total / 1e6 * p["out"]
             + t["cache_read"] / 1e6 * p["cache"], 2)
+    _api_vals = list(api_costs.values())
+    api_min, api_max = min(_api_vals), max(_api_vals)
+    api_summary = "; ".join(f"{k.split(' (')[0]} ${v:,.0f}" for k, v in api_costs.items())
 
     ledger = {
         "generated": date.today().isoformat(),
         "sources": {
             "measured": "opencode.db session_v2, directories /mnt/f/researchagent* and /content (includes local Qwen4 sessions run via OpenCode)",
             "container_runs_estimate": cont["assumptions"],
+            "api_price_points": PRICING_SOURCES,
         },
         "measured": {"sessions": t["sessions"], **t},
         "error_correction_proxy": e,
@@ -192,12 +216,12 @@ Total token usage across the researchagent waves (kept current by
 Most of the work ran on **local Qwen4 via LM Studio**, so the real cost was
 **electricity only** (~{hours:.0f} h of busy time ≈ ~{kwh:.0f} kWh ≈ ~${elec_cost:.2f}).
 Had the same token volume been bought at popular API list prices it would have
-cost roughly ${api_costs["Claude Sonnet-class (e.g. $3/$15 per M)"]:,.0f} (Claude
-Sonnet-class) to ${api_costs["GPT-4o-class (e.g. $2.50/$10 per M)"]:,.0f} (GPT-4o-class),
-~${api_costs["Gemini Flash-class (e.g. $0.30/$2.50 per M)"]:,.0f} at Gemini Flash-class
-prices. Container goal-mode runs are not recorded in the host OpenCode database,
-so they are included as a documented estimate ({cont["waves"]} waves ×
-{args.attempts_per_wave:g} attempts × {fmt(args.in_per_attempt)} input tokens/attempt).
+cost roughly ${api_min:,.0f}–${api_max:,.0f} across the three class price points
+({api_summary}); each class price point carries its source and fetch date in
+`token_ledger.json` (sources.api_price_points). Container goal-mode runs are not
+recorded in the host OpenCode database, so they are included as a documented
+estimate ({cont["waves"]} waves × {args.attempts_per_wave:g} attempts ×
+{fmt(args.in_per_attempt)} input tokens/attempt).
 <!-- TOKEN_LEDGER_END -->"""
 
     text = README.read_text(encoding="utf-8")

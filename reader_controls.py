@@ -498,11 +498,15 @@ def controls_css(family):
         # matrices; wrappers stay horizontally scrollable (checker policy).
         "td,th{min-width:7em}"
         # 2026-12-24: moderate widening for scroll-wrapped tables (user directive
-        # "moderate widening, keep scroll"): tables already inside a .tablewrap
-        # scroll horizontally, so a larger column floor here reduces cell wrapping
-        # without risking page overflow. Non-wrapped tables keep the 7em floor so a
-        # narrow table cannot push a 375px viewport into horizontal overflow.
-        ".tablewrap td,.tablewrap th{min-width:12em}"
+        # "moderate widening, keep scroll"); 2026-12-29 (user report: tables must
+        # FILL the page width and scroll only when content genuinely overflows):
+        # floor lowered 12em->8em so a many-column table fits the main column
+        # instead of forcing horizontal scroll; .tablewrap still scrolls when the
+        # columns' true min-widths exceed the container.
+        ".tablewrap td,.tablewrap th{min-width:8em}"
+        # Tables fill their container by default (shrink-wrap tables left a
+        # ragged gutter); the scroll wrapper only engages on real overflow.
+        "table{width:100%;max-width:100%}"
         ".ra-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;"
         "font-size:.78rem;margin:8px 0}"
         ".ra-controls .ra-group{display:inline-flex;border:1px solid "
@@ -663,6 +667,20 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
     # --ink/--muted/--accent. Without aliases those pages keep light-mode
     # text colors in dark mode (invisible text). Synthesize from the dicts.
     light = dict(light); dark = dict(dark)
+    # Light-mode readability (user report 2026-12-29): page CSS commonly
+    # defines the secondary surface vars (--panel2 and friends) with dark
+    # values inside its own prefers-color-scheme:dark (or bare dark-first)
+    # block. That block keys off the OS, not the switcher, so under OS-dark +
+    # forced Light those vars stay dark while the shared light set (which did
+    # not carry them) keeps --ink dark -> dark-on-dark th/pre/card/takeaways
+    # surfaces. Fill canonical light values for any secondary surface var the
+    # family palette does not already define, so forced Light always equals
+    # the committed OS-light palette. Dark dicts are untouched (dark already
+    # defines them where it needs them).
+    LIGHT_SECONDARY = {"--panel2": "#eef2fa", "--accent2": "#0e7a41",
+                       "--warn": "#8a6d00", "--bad": "#b3261e"}
+    for _k, _val in LIGHT_SECONDARY.items():
+        light.setdefault(_k, _val)
     for _d in (light, dark):
         if '--fg' not in _d and '--ink' in _d:
             _d['--fg'] = _d['--ink']

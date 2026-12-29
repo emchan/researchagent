@@ -449,13 +449,19 @@ def main():
         secs.append((slug, label, pg.md_to_html(text)))
     pg.build(BASE, TITLE, NAV, SUB, secs, family="book",
              css=PAGE_CSS, scripts=PAGE_JS, extra_body=CHROME, srcs=SRCS,
-             extra_css=("nav#outline{position:fixed;left:0;top:0;bottom:0;width:282px;"
-                        "overflow-y:auto;border-right:1px solid var(--line);"
-                        "background:var(--panel);padding:14px 12px 40px;z-index:60}"
-                        "nav#outline a{display:block;color:var(--ink);text-decoration:none;"
+             extra_css=("nav#outline a{display:block;color:var(--ink);text-decoration:none;"
                         "padding:4px 8px;border-radius:6px}"
                         "nav#outline a:hover{background:var(--panel2)}"
-                        "@media(min-width:900px){main,header.book,footer.book{margin-left:296px}}"
+                        # Sidebar occlusion fix (user report 2026-12-29): the fixed
+                        # outline column must only exist at the widths where main
+                        # content is offset for it (margin-left below); below 900px
+                        # the sidebar stays in normal flow (NARROW_MENU_CSS also
+                        # forces it static there) so it can never cover main text.
+                        "@media(min-width:900px){nav#outline{position:fixed;left:0;top:0;"
+                        "bottom:0;width:282px;overflow-y:auto;border-right:1px solid "
+                        "var(--line);background:var(--panel);padding:14px 12px 40px;"
+                        "z-index:60}"
+                        "main,header.book,footer.book{margin-left:296px}}"
                         # dispatch-swimlane figure: node fills are always-light
                         # pastels; in dark mode theme vars flip node/lane text
                         # light-on-light. Pin dark text on the light fills.

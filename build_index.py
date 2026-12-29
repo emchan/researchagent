@@ -408,7 +408,9 @@ def ledger_section() -> str:
         + "<p class=\"muted\">Kept current by <code>update_token_ledger.py</code>; "
           "full ledger in <a href=\"token_ledger.json\">token_ledger.json</a> "
           "and the README. Most work ran on local Qwen4 via LM Studio, so the real "
-          "cost was electricity only.</p>"
+          "cost was electricity only. Hypothetical API rows use dated list-price "
+          "fetches (source + fetch date in each label; see "
+          "<code>token_ledger.json</code> sources.api_price_points).</p>"
         + f'<div class="tablewrap" tabindex="0"><table><thead><tr><th>Category</th><th>Tokens</th></tr></thead><tbody>{body_rows}</tbody></table></div>'
         + f"<p><strong>Actual cost:</strong> {html.escape(cost.get('actual', 'n/a'))}</p>"
         + f"<p><strong>Hypothetical API-list-price cost of the same volume:</strong></p><ul>{api_items}</ul>"

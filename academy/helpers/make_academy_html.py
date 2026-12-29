@@ -79,8 +79,13 @@ def split_row(line):
 
 def render_table(rows, chapter, tnum, heading_text):
     head, body = rows[0], rows[1:]
+    # Column floor kept modest (user report 2026-12-29: tables must fill the
+    # page width and scroll only when content genuinely overflows): a large
+    # per-column floor made every multi-column table wider than the main
+    # column, forcing horizontal scroll even with spare width. The scroll
+    # wrapper still engages when the true min-widths exceed the container.
     cols = "".join(
-        f'<col style="min-width:{min(300, max(120, len(h) * 9 + 90))}px">'
+        f'<col style="min-width:{max(96, min(240, len(h) * 6 + 60))}px">'
         for h in head)
     def cells(tag, row):
         return "<tr>" + "".join(f"<{tag}>{inline(c)}</{tag}>" for c in row) + "</tr>"
@@ -204,6 +209,32 @@ def render_md(text, srcdir, chapter, ids):
             while i < len(lines) and '</div>' not in block[-1]:
                 block.append(lines[i])
                 i += 1
+            out.append('\n'.join(block))
+            continue
+        # Raw-HTML block sources (inline <script>/<style> interactive
+        # infographics, <div class="infographic"> wrappers): pass through
+        # verbatim so the browser executes the JS/CSS instead of escaping it
+        # into visible text (defect class: evolution 10-interactive timeline,
+        # academy 99-interactive-table-controls, isagent interactive chapter).
+        if re.match(r"^<(script|style)\b", stripped, re.I) or \
+                stripped.startswith('<div class="infographic"'):
+            flush_para()
+            low = stripped.lower()
+            block = [line]
+            i += 1
+            if low.startswith("<script") or low.startswith("<style"):
+                close_tag = "</script>" if low.startswith("<script") else "</style>"
+                while i < len(lines) and close_tag not in block[-1]:
+                    block.append(lines[i])
+                    i += 1
+            else:
+                # div wrapper: absorb with nesting depth so nested
+                # <div> rows inside the infographic don't end the block early
+                depth = block[-1].count("<div") - block[-1].count("</div>")
+                while i < len(lines) and depth > 0:
+                    block.append(lines[i])
+                    depth += block[-1].count("<div") - block[-1].count("</div>")
+                    i += 1
             out.append('\n'.join(block))
             continue
         if stripped.startswith("```"):

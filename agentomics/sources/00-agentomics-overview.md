@@ -7,6 +7,14 @@ a single hardware or model story.
 
 What lives here:
 
+- **Tokenomics — the cross-provider price landscape.** Dated per-token prices for OpenAI,
+  Anthropic, Google and this repo's own measured self-hosted baseline, plus an interactive
+  log-scale price ladder (ch. 04).
+- **Cache, batch, and context multipliers.** The modifiers behind the bill — cache reads
+  (0.025×–0.1×), batch/async (0.5× everywhere), priority (~2×), context-length re-tiering
+  (ch. 06).
+- **Spot, idle, and sandbox economics.** Preemptible mechanics per cloud, committed-use
+  ladders, chip-hour ownership anchors, pause-vs-warm and CPU-density levers (ch. 07).
 - **Fleet economics** — the running costs of an agent fleet beyond tokens (orchestration, retries,
   isolation, storage, idle capacity). See the fleet-economics chapter below.
 - **Unit economics** — cost per *solved* task, the figure that actually gets compared when vendors
