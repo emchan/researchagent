@@ -3740,6 +3740,16 @@ Directive:
 - pagegen.py root-cause patches: _inline now skips markdown conversion inside
   existing code/pre regions (fixes C++ lambda-capture broken links); raw-HTML
   branch absorbs blank lines inside open code blocks.
+- 2026-12-30 (host): noted HeroDevs "2026 State of the Open Source CVE Remediation Gap"
+  (https://www.herodevs.com/annual-report/2026-cve-remediation-gap, accessed 2026-12-30;
+  vendor annual report, Jan–Oct 2026 window, DRIFT Index™ reading 165) into
+  applications: ch25 §2.1 new bullet (critical CVEs +184%; reservation→publication
+  median 11 d vs 41 d in 2022; 3-in-4 framework CVEs affect already-unsupported lines;
+  287 packages with unfixed CVE + no release >1 yr; ~9-in-10 Spring releases on
+  no-upstream-fix versions; Brotli bug cross-ecosystem in <1 wk; Sonatype +337%,
+  Axios 12.6×), Appendix A vendor-commercial-interest caveat, Appendix C ref [40],
+  and 22-references.md entry 23. Vendor-reported figures — directionally consistent
+  with NVD/CISA/OSV-derived inputs, not independently re-derived.
 - 2026-12-30 (host): applications chapter 25 — security-backporting-matrix
   (sources/25-security-backporting-matrix.md): absorbed the book chapter "The
   verification gap — bugs, backporting matrices, and the hardware affinity of
