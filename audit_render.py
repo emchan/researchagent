@@ -9,8 +9,7 @@ Catches the defect classes that static check-html cannot see:
   3. layout-mode defects: in every layout mode (sidebar/tabs) x viewport,
      navs visible, no nav/content overlap, controls hit-testable, no
      duplicated visible navs
-  4. theme consistency: dark mode actually changes surfaces; palette
-     variables compared against the root-index family (mismatches reported)
+  4. theme consistency: dark mode actually changes surfaces
   5. table-wrap census: cells wrapping >2 lines reported per page (WARN —
      every WARN must be dispositioned in PROGRESS.md, never silently ignored)
 
@@ -29,13 +28,16 @@ DEFAULT_PAGES = [
     "index.html",
     "academy/index.html",
     "hwaccel/index.html",
-    "isa-sage/index.html",
+    "isagent/index.html",
     "disruptive/index.html",
     "agentic-ecosystem/index.html",
     "llm/index.html",
     "aihw/index.html",
     "applications/index.html",
     "tensorverify/index.html",
+    "appendix/index.html",
+    "evolution/index.html",
+    "agentomics/index.html",
 ]
 
 # markdown leakage patterns matched against visible text nodes
@@ -47,7 +49,7 @@ LEAK_PATTERNS = [
 ]
 
 
-async def audit_page(browser, path, widths, root_palette):
+async def audit_page(browser, path, widths):
     findings = {"page": path, "fail": [], "warn": []}
     ctx = await browser.new_context(viewport={"width": widths[0], "height": 900})
     pg = await ctx.new_page()
@@ -181,7 +183,6 @@ async def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pages", nargs="*", help="page paths/globs (default: standard mains)")
     ap.add_argument("--widths", default="375,1600", help="comma-separated viewport widths")
-    ap.add_argument("--root", default="index.html", help="root index for palette baseline")
     args = ap.parse_args()
 
     pages = []
@@ -199,14 +200,9 @@ async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(args=["--no-sandbox"])
         for p in pages:
+            # audit each page per width via a fresh context inside audit_page
             for w in widths:
-                await browser.contexts  # noop
-                ctx = await browser.new_context(viewport={"width": w, "height": 900})
-                await ctx.close()
-            # audit at each width via fresh context inside audit_page is width-fixed;
-            # simplest: run audit_page per width
-            for w in widths:
-                f = await audit_page(browser, p, [w], None)
+                f = await audit_page(browser, p, [w])
                 tag = "FAIL" if f["fail"] else ("WARN" if f["warn"] else "PASS")
                 if f["fail"]:
                     fails += 1
