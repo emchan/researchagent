@@ -11,7 +11,7 @@ with a **cross-layer insight** — the same idea seen from two levels at once.
 
 > **Interactive figure:** [Anatomy of an agent — interactive figure](anatomy-of-an-agent-figure.html) — a clickable five-level stack (agent loop → LLM → software → hardware → silicon) with a detail panel and a cross-layer walkthrough (follow a token down / a weight up).
 
-<div class="fig-embed"><div class="fig-embed-bar"><span>Anatomy of an agent — interactive figure (embedded)</span><a href="anatomy-of-an-agent-figure.html" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe src="anatomy-of-an-agent-figure.html" title="Anatomy of an agent — interactive figure" loading="lazy"></iframe></div>
+<div class="fig-embed"><iframe src="anatomy-of-an-agent-figure.html" title="Anatomy of an agent — interactive figure" loading="lazy"></iframe></div>
 
 ## 1. The agent layer (the loop)
 
