@@ -1391,9 +1391,9 @@ def main():
             "<td class='author'>{}</td><td class='date'>{}</td><td class='notes'>{}</td></tr>"
             .format(html.escape(tip), html.escape(r["project"]), html.escape(r["backend"]),
                     html.escape(r["author"]), r["id"], html.escape(r["project"]),
-                    html.escape(r["backend"]), html.escape(r["message"]),
+                    html.escape(r["backend"]), inline(r["message"]),
                     html.escape(r["file"]), html.escape(r["commit"][:12]),
-                    html.escape(r["author"]), r["date"], html.escape(r["notes"])))
+                    html.escape(r["author"]), r["date"], inline(r["notes"])))
     projects = sorted({r["project"] for r in rows})
     back_used = sorted({r["backend"] for r in rows})
     authors = sorted({r["author"] for r in rows})

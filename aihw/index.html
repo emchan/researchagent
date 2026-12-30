@@ -747,10 +747,10 @@ for k in range(K):
       <h3>Memory Ordering and Fences</h3>
       <ul style="margin: 20px 0; padding-left: 30px;">
         <li><strong>Acquire / release semantics:</strong> Prevent reordering across synchronization points; acquire loads, release stores.</li>
-        <li><strong>Fences:</strong> `__threadfence()` (GPU), `__threadfence_system()` (CPU-GPU), `mfence` / `sfence` / `lfence` (x86), `dmb` / `dsb` / `isb` (Arm).</li>
-        <li><strong>Atomic operations:</strong> `atomicAdd`, `atomicCAS`, `fetch_add`, `compare_exchange`; provide lock-free synchronization.</li>
-        <li><strong>Barriers:</strong> `__syncthreads()` (GPU), `bar.sync` (GPU), `membar` (GPU), `fence` (Arm).</li>
-        <li><strong>Async copy:</strong> `cp.async` (GPU), DMA engines, commit / wait primitives; overlap computation and data movement.</li>
+        <li><strong>Fences:</strong> <code>__threadfence()</code> (GPU), <code>__threadfence_system()</code> (CPU-GPU), <code>mfence</code> / <code>sfence</code> / <code>lfence</code> (x86), <code>dmb</code> / <code>dsb</code> / <code>isb</code> (Arm).</li>
+        <li><strong>Atomic operations:</strong> <code>atomicAdd</code>, <code>atomicCAS</code>, <code>fetch_add</code>, <code>compare_exchange</code>; provide lock-free synchronization.</li>
+        <li><strong>Barriers:</strong> <code>__syncthreads()</code> (GPU), <code>bar.sync</code> (GPU), <code>membar</code> (GPU), <code>fence</code> (Arm).</li>
+        <li><strong>Async copy:</strong> <code>cp.async</code> (GPU), DMA engines, commit / wait primitives; overlap computation and data movement.</li>
       </ul>
 
       <h3>Data Exclusivity and Races</h3>
@@ -1063,9 +1063,9 @@ for k in range(K):
 
       <h3>Bottleneck Mitigation Strategies</h3>
       <ul style="margin: 20px 0; padding-left: 30px;">
-        <li><strong>Pinned memory:</strong> `cudaMallocHost`, `cudaHostRegister`; prevents page faults, enables DMA.</li>
+        <li><strong>Pinned memory:</strong> <code>cudaMallocHost</code>, <code>cudaHostRegister</code>; prevents page faults, enables DMA.</li>
         <li><strong>Zero-copy:</strong> Memory-mapped I/O, GPUDirect RDMA; reduces serialization and copying.</li>
-        <li><strong>Async DMA:</strong> Overlap computation and data movement; `cp.async`, commit / wait primitives.</li>
+        <li><strong>Async DMA:</strong> Overlap computation and data movement; <code>cp.async</code>, commit / wait primitives.</li>
         <li><strong>Overlap:</strong> Stream parallelism, multi-stream execution; hide latency.</li>
         <li><strong>Batching:</strong> Aggregate small transfers into larger chunks; improves bandwidth utilization.</li>
         <li><strong>Chunking:</strong> Pipeline data movement; reduce peak memory footprint.</li>
