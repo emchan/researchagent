@@ -234,5 +234,81 @@ appendix 2→0; listMid disruptive 114→0, hwaccel 194→0, appendix 32→0,
 evolution 25→0, agentomics 3→0; isagent paraMid 138→0. Known residuals
 NOT defects: hwaccel paraMid 10 / disruptive 7 are year- and
 product-name-leading paragraphs after complete sentences (heuristic false
-positives); 3 pre-existing hwaccel `#summary/#findings/#infographic`
-anchors; 10 pre-existing disruptive dup-ids — all identical to HEAD.
+positives); the `#summary/#findings/#infographic` "broken anchors" were an
+audit false positive (unquoted `id=summary` — the links work); 10
+pre-existing disruptive dup-ids — all identical to HEAD.
+
+---
+
+## 8. Open defect queue for draft (surveyed 2026-12-29, draft `58458ab`)
+
+All items below were measured **on draft's own output** (not copied from
+main). Work top-to-bottom; each item carries its fix point and acceptance.
+§7 above (mirror of main's two fix waves) remains the prerequisite body of
+work — these are the defects §7 does NOT cover.
+
+### Q1 — backtick leaks: literal `` ` `` shipping as visible text  `[DRAFT-BROKEN]`
+
+New defect class, found by main's render audit (`audit_render.py`,
+Playwright — now installed machine-wide, works on draft too). Static census
+on draft (tag-aware parser, skips `code/pre/script/style`):
+
+| Where | Count | Fix point |
+|---|---|---|
+| `hwaccel/index.html` + dated snapshots | 28 (12-26: 64, 12-27: 27) | root cause `hwaccel/helpers/make_findings_html.py` L1367/1369: findings-table `msg`/`notes` cells use `html.escape(r[...])` only → replace with `inline(r[...])` (inline is escape-first; main's fix in `2e2aadc`), regenerate |
+| `aihw/findings-qwen4-35b-a3b.html` | 6 | static file, no generator — wrap the 6 spans in `<code>` (main fixed `aihw/index.html` the same way; draft's index is already clean, only this file leaks) |
+| `isagent/helpers/gen_encoding_sources.py` L802 | source of `isagent/*.html` dated snapshots (1 each) | hardcoded `"<li>…injected \`## Encoding & bitfields\` sections…"` — replace backticks with `<code>` in the generator string, regenerate |
+| `academy/*-2026-12-1*.html` dated snapshots | 2–4 each | identify generator/string at fix time (draft academy index is clean; only snapshots leak — may be stale snapshots) |
+| `llm/*-2026-12-2*.html`, `tensorverify/*` (2 + `notes/riscv-formal.html` 1) | 1–2 each | same: locate source string, fix at renderer, regenerate or disposition stale snapshots |
+
+Acceptance: parser scan = 0 on every shipped page; then
+`python audit_render.py` → 0 FAIL.
+
+### Q2 — disruptive ch23/24/25 ship with 0 references  `[DRAFT-BROKEN]`
+
+- Measured on draft: `disruptive/sources/23-mimd-vliw-simt-ai-agent-scheduling-viability.md`
+  (152 lines), `24-architecture-moats-ai-porting.md` (122),
+  `25-security-bug-market-cpu-requirements.md` (119) — **0 http links each**;
+  the generator prints `WARNING: reference-count shortfalls` on every run.
+- Same files on main — this is content work, identical on both branches.
+- Fix: research + add sourced references to each chapter (site's credibility
+  premise is sourced claims), regenerate, warning must clear.
+
+### Q3 — B1 table cells wrap >2 lines  `[DRAFT-BROKEN]` (shared with main's BACKLOG B1)
+
+- Same user-requested acceptance as `BACKLOG.md` B1: 0 WARN of this class or
+  an honest per-table disposition in the wrap census.
+- On draft, quantify first: `python audit_render.py` (the WARN census prints
+  per-page counts; main's numbers were disruptive 1045@375px, applications
+  329, agentic 312, isagent 280, tensorverify 253 — draft will differ).
+- Fix: per-table column widening / min-width floor in the generators'
+  `.tablewrap` CSS (medium risk — verify with the render audit after).
+
+### Q4 — `LIGHT_SECONDARY` / var aliases (draft-only)  `[VERIFY]`
+
+- Present in draft `reader_controls.py` L674–689: fills canonical light
+  values (`--panel2/--accent2/--warn/--bad`) + `--fg/--mut/--blue` aliases
+  so forced-Light mode never gets dark-on-dark surfaces. The code looks
+  complete — queue item is **verification, not implementation**: check
+  forced-Light rendering on a few pages (dark→light toggle, `pre`/`th`/
+  card/takeaways surfaces), then close with a Steering note.
+
+### Q5 — render-audit gate on draft  `[TOOL]`
+
+- draft's `audit_render.py` DEFAULT_PAGES is already current (isagent,
+  evolution, agentomics, appendix present; no `isa-sage`) — no cleanup needed.
+- Standing rule to add: run `python audit_render.py` before each draft
+  commit (0 FAIL required; WARNs must be dispositioned), alongside the
+  existing `researchagent-check-html` gate. Playwright 1.66.1 + Chromium
+  are installed machine-wide.
+
+### Surveyed NOT-defects on draft (do not "fix")
+
+- **Duplicate ids**: none on any draft index page (main's 10 disruptive
+  dup-ids do not reproduce here).
+- **Dead hwaccel anchors** `#summary/#findings/#infographic`: false positive
+  of quoted-id regex — draft (like main) uses unquoted `id=summary`; links work.
+- **paraMid residuals**: draft hwaccel 11 / disruptive 8 / agentic 3 — triage
+  like main's (year- or product-name-leading paragraph after a complete
+  sentence = heuristic false positive, not a split); only genuine
+  mid-sentence breaks count.
