@@ -62,6 +62,11 @@ figure{margin:18px 0;text-align:center}figcaption{font-size:12px;color:var(--mut
 .doc pre .tok-bi{color:var(--tok-purple)}.doc pre .tok-fn{color:var(--tok-purple)}.doc pre .tok-op{color:var(--tok-kw)}
 .doc pre .tok-type{color:var(--tok-type)}.doc pre .tok-pre{color:var(--tok-purple);font-weight:600}
 .doc pre .tok-reg{color:var(--tok-type)}
+/* Unscoped fallbacks: the static tok-* spans inside code samples live in plain
+   sections (no .doc wrapper); without these they render in default ink. */
+.tok-op{color:var(--tok-kw)}.tok-type{color:var(--tok-type)}
+.tok-pre{color:var(--tok-purple);font-weight:600}.tok-reg{color:var(--tok-type)}
+.tok-bi{color:var(--tok-purple)}
 .doc img,.doc svg,.panel img,.panel svg{max-width:100%;height:auto}
 .tablewrap{overflow-x:auto;max-width:100%;margin:10px 0}
 .tablewrap>table{margin:0}
@@ -429,11 +434,56 @@ CHROME = r"""<div id=findbar><div id=find>
   <input id=sectionq type=search placeholder="Search all sections (e.g. softmax, SWOT, Metal)" aria-label="Search all sections" autocomplete="off">
   <ul id=sectionhits role=listbox aria-label="Matching sections" hidden></ul>
 </div></div>"""
+import reader_controls as rc
+
+_HW_DARKV = {**rc.HW_BASE_DARK, **rc.HW_EXTRA_DARK}
+# The page CSS keys its component surfaces on the hw-family variable names
+# (--prebg/--codebg/--thead/...); family="book" palettes do not define them, so
+# under dark mode they stayed light while the text went light (invisible code).
+# Feed the shared hw dark set through the switcher's own attribute selectors.
+DARK_VARS_CSS = (
+    'html[data-theme="dark"]{' + "".join(f"{k}:{v};" for k, v in _HW_DARKV.items()) + "}"
+    '@media (prefers-color-scheme:dark){html[data-theme="auto"]{'
+    + "".join(f"{k}:{v};" for k, v in _HW_DARKV.items()) + "}}")
+
 SRCS = []
 TITLE = "Non-CUDA Hardware Optimization — Interactive Findings"
 NAV = "HWACCEL chapters"
 SUB = "Real-world acceleration: kernels, deps, call graphs, findings."
 SOURCES = os.path.join(BASE, "sources")
+
+
+def repair_code_blocks(text):
+    """Repair migration artifacts: orphaned <code> code blocks.
+
+    The hand->generated migration lost the opening <pre> of some code blocks:
+    a line starts with <code> and the block ends with </code></pre>. Rendered
+    as-is the browser collapses every newline (inline code) so multi-line
+    samples read as one run-on paragraph, and pagegen's tag-depth tracking goes
+    negative, swallowing the following markdown as literal text. Outside fences
+    re-add the opening tag so each block is a real <pre><code>; inside a ```
+    fence the fence itself supplies pre/code, so there the leftover wrapper tags
+    are stripped instead (they would otherwise render as literal tag text).
+    """
+    out = []
+    infence = False
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("```"):
+            infence = not infence
+            out.append(line)
+            continue
+        if infence:
+            t = line
+            if t.lstrip().startswith("<code>"):
+                t = t.replace("<code>", "", 1)
+            t = re.sub(r"(?:</code>|</pre>|</p>)+\s*$", "", t.rstrip())
+            out.append(t)
+            continue
+        if s.startswith("<code>") and "</code>" not in s:
+            line = line.replace("<code>", "<pre><code>", 1)
+        out.append(line)
+    return "\n".join(out)
 
 
 def main():
@@ -443,13 +493,19 @@ def main():
     secs = []
     for fn in files:
         slug = fn.split("-", 1)[1][:-3]
-        text = open(os.path.join(SOURCES, fn), encoding="utf-8").read()
+        text = repair_code_blocks(open(os.path.join(SOURCES, fn), encoding="utf-8").read())
         m = re.search(r"(?m)^#\s+(.+?)\s*$", text)
         label = m.group(1) if m else slug
-        secs.append((slug, label, pg.md_to_html(text)))
+        body = pg.md_to_html(text)
+        if fn.startswith("04-"):
+            # canonical master table: give it the id the page JS filters/sorts on
+            body = body.replace('<div class="tablewrap"><table>',
+                                '<div class="tablewrap"><table id="mastertbl">', 1)
+        secs.append((slug, label, body))
     pg.build(BASE, TITLE, NAV, SUB, secs, family="book",
              css=PAGE_CSS, scripts=PAGE_JS, extra_body=CHROME, srcs=SRCS,
-             extra_css=("nav#outline a{display:block;color:var(--ink);text-decoration:none;"
+             extra_css=(DARK_VARS_CSS +
+                         "nav#outline a{display:block;color:var(--ink);text-decoration:none;"
                         "padding:4px 8px;border-radius:6px}"
                         "nav#outline a:hover{background:var(--panel2)}"
                         # Sidebar occlusion fix (user report 2026-12-29): the fixed

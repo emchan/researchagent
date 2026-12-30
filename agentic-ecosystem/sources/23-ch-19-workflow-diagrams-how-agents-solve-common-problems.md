@@ -48,6 +48,7 @@ The coding workflow is the most benchmarked agent workflow in existence, which i
 All slices are <span class="tag tag-estimate">estimate</span> stage-time shares of *active agent time* per bug-fix task; human PR-review wait is excluded (it is typically the largest wall-clock component but not agent compute). Bottleneck: test execution — parallelize it and the loop tightens.
 
 <span class="figure-label">Ch 19 / Coding flow mermaid</span>
+<pre class="mermaid">
 flowchart TD
   A["Bug report / issue intake"] --> B["Reproduce failing state est. 5–30 min · bottleneck: env setup"]
   B --> wC["Patch generation est. 1–10 min · bottleneck: context window"]
@@ -101,6 +102,7 @@ Deep-research products (Anthropic's deep research, Dust, Nash.ai, and Cognition-
 <span class="tag tag-estimate">estimate</span> shares of active agent time. The fan-out slice (search+read) runs as a *parallel stage* across subagents: it dominates aggregate compute but compresses in wall-clock time. The missing-source retry loop is the tail-latency driver — one stubborn sub-question can multiply total time. Human review of the final report is excluded.
 
 <span class="figure-label">Ch 19 / Research swarm flow mermaid</span>
+<pre class="mermaid">
 flowchart TD
   Q["Research question"] --> S["Subquery decomposition est. 1–5% of time"]
   S --> P1["Subagent 1: search+read"]
@@ -158,6 +160,7 @@ Customer-service AI is where published numbers diverge most, because "resolution
 <span class="tag tag-estimate">estimate</span> shares of active agent time per resolved conversation. Human escalation wait (queue time before a human takes over) is excluded; for escalated tickets it typically dominates wall-clock. Bottleneck: verification/confirmation steps — skipping them is how 15%-resolution deployments happen.
 
 <span class="figure-label">Ch 19 / Customer service flow mermaid</span>
+<pre class="mermaid">
 flowchart TD
   I["Customer message"] --> wR["Residency / policy check est. <1–5% of time · bottleneck: policy latency"]
   wR --> N["Intent + entity understanding est. 10%"]
@@ -212,6 +215,7 @@ JPMorgan is the reference analogue for governed agentic compliance, and even her
 <span class="tag tag-estimate">estimate</span> shares of active agent time per alert case. The human gate (approval/attestation) is excluded from active slices and is usually the wall-clock dominator in regulated flows. Bottleneck: evidence gathering — it is where agentic speed actually helps, and where adversarial review catches hallucinated justification.
 
 <span class="figure-label">Ch 19 / Compliance flow mermaid</span>
+<pre class="mermaid">
 flowchart TD
   AL["Alert / transaction anomaly"] --> T["Alert triage est. 15–20% of time · bottleneck: queueing"]
   T --> EV["Evidence gathering est. 25–30% · BOTTLENECK: source-system latency"]
@@ -265,6 +269,7 @@ Computer-use agents drive real UIs (browsers, desktops) through a capture-model-
 <span class="tag tag-estimate">estimate</span> shape only — no sourced absolutes exist for this workflow. Human oversight/approval pauses excluded. Bottleneck: model decision latency per step; page-load waits are environmental, not agent time.
 
 <span class="figure-label">Ch 19 / Computer-use flow mermaid</span>
+<pre class="mermaid">
 flowchart TD
   CAP["Capture: screenshot / DOM / a11y tree est. 15–20% of active time"] --> MOD["Model: decide next action est. 40–50% · BOTTLENECK: inference latency"]
   MOD --> EXE["Execute: click / type / navigate est. 10–15% · bottleneck: page load (environmental)"]
@@ -316,6 +321,7 @@ The data-analyst workflow is the least benchmarked and most vendor-case-study-dr
 <span class="tag tag-estimate">estimate</span> shares of active agent time per analysis request. Human sign-off on the final report is excluded. Bottleneck: sandbox code execution — it is the only stage that scales with data volume rather than with tokens.
 
 <span class="figure-label">Ch 19 / Data analyst flow mermaid</span>
+<pre class="mermaid">
 flowchart TD
   Q["Natural-language question"] --> I["Query / intent interpretation est. 10–15%"]
   I --> aC["Code generation + sandbox execution est. 35–45% · BOTTLENECK: data volume"]

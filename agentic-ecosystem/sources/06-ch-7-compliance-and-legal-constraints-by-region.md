@@ -23,6 +23,7 @@ Residency requirements are where compliance becomes architecture. An agent sessi
 The flow diagram below maps rules to rack components (gateway, inference, audit store, long-term storage) using region subgraphs. It is deliberately schematic: payload sizes and latencies live in Ch 13's flow diagrams, and this chapter's job is the boundary map — which rule attaches to which component. The global control plane should be metrics-only (no personal data) in any multi-region design; that is the single most portable compliance pattern in the book.
 
 <span class="figure-label">Ch 7 / Residency/compliance flow (boundary map: rules → gateway/inference/audit/store)</span>
+<pre class="mermaid">
 flowchart LR
   U[Agent user / API client] --> GW{Regional gateway}
   subgraph EU[EU region]

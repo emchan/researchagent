@@ -2,6 +2,7 @@
 AI software stacks reach accelerator hardware through libraries, then the Linux
 compute framework, then the device driver and finally the AI accelerator. Hover a stage for details.
 
+<div class="doc">
 <div class="chain-flow">
 <div class="chain-node" data-chain="AI Framework" title="AI Framework — PyTorch / TensorFlow / JAX / vLLM / SGLang / TGI: application-level model execution; dispatches kernels and collectives through libraries."><div class="chain-name">AI Framework</div><div class="chain-tag"><a href="docs/software/pytorch.html">PyTorch</a> / <a href="docs/software/tensorflow.html">TensorFlow</a> / <a href="docs/software/jax.html">JAX</a> / <a href="docs/software/vllm.html">vLLM</a> / <a href="docs/software/sglang.html">SGLang</a> / <a href="docs/software/tgi.html">TGI</a> / …</div><div class="chain-det">Application-level model execution; dispatches kernels and collectives through libraries.</div></div>
 <div class="chain-link"></div>
@@ -13,5 +14,4 @@ compute framework, then the device driver and finally the AI accelerator. Hover 
 <div class="chain-legend">Layers correspond to the framework &rarr; library &rarr; driver &rarr; hardware mapping catalogued in <a href="docs/drivers.html"><code>docs/drivers.html</code></a>.</div>
 <span class="figcap"><b>Figure 2.1.1:</b> Framework → library → driver → hardware chain infographic (executive summary)</span>
 </div>
-
 </div>

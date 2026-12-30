@@ -25,6 +25,7 @@ Prefix KV blocks are the fastest reuse mechanism in the agentic stack: a hit ski
 - **TTL alignment.** A cache that outlives its source copy inverts the deletion guarantee; TTLs are enforced across cache and store together.
 
 <span class="figure-label">Ch 7b / Jurisdiction-scoped cache pools (routing + erasure path)</span>
+<pre class="mermaid">
 flowchart LR
   U[Agent request] --> R{Placement-aware router}
   R -->|in-jurisdiction hit| EU[(EU cache pool + store)]

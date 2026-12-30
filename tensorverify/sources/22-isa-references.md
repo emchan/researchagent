@@ -17,7 +17,6 @@ The instruction-set references consulted for Section [2](#s2), reproduced from 
 
 </footer>
 
-</main>
 <footer>Generated 2026-12-22 · Qwen4 35B A3B · Living survey — verify important claims against cited sources.
 </footer>
 

@@ -45,3 +45,10 @@
 | R26 | chipstrat newsletter, arXiv 2610.07094, news.sulat.com, mlq.ai, juansync7, tensorcore.si, katonic.ai | Groq LPU (SRAM-only, deterministic scheduling, functional slicing); Cerebras IPO $40B+ market cap, 750 MW inference agreement in 2026 registration statement, wafer-scale SRAM claims (vendor-flavored); SambaNova SN40L three-tier memory (520 MiB PMU SRAM + 64 GiB HBM + up to 1.5 TiB DDR); d-Matrix Corsair DIMC (SRAM+LPDDR5X, $275M at $2B, full production since June 2026, acquired GigaIO); Tenstorrent/Etched/Positron/Rebellions/FuriosaAI on-prem catalog | reported / unverified (vendor-flavored claims) |
 | R27 | aihw README master memory table (this repository); REPORTING.md shared scaffolding; aihw PROGRESS.md fact base | Memory-technology row structure, evidence vocabulary, ZAM≠zram / NVMe≠DRAM / CXL=transport distinctions; scaffolding requirements | local fact base |</div>
       Table RF.3: Web sources supporting the fact base. Access dates: 2026-12-08 (PROGRESS.md fact base) and 2026-12-09 (five web searches run during generation). No source was paywalled-bypassed; social-media-only claims remain tagged <span class="tag tag-unverified">unverified</span>.
+
+<div class="takeaways"><strong>Takeaways — References + Evidence Appendix</strong>
+
+- References preserve reported/estimate/unverified separation for every load-bearing claim.
+- Access dates are recorded because vendor documentation revises silently.
+- Contested cells stay flagged with both readings visible.
+</div>

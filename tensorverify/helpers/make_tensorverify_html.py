@@ -51,6 +51,41 @@ footer{max-width:1180px;margin:0 auto 140px;padding:0 20px;color:var(--muted);fo
 img{max-width:100%;height:auto}
 .reffig-img{max-width:340px;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 figure.fig{margin:1em 0}
+
+/* Interactive infographic components (user report 2026-12-29: "executive
+   summary / infographic 1.1 / 3.2 broken"). The sources embed .tabs/.tab-panel,
+   .ov-grid/.ov-card and .infographic/.ig-* markup; without rules here every
+   tab-panel and ig-detail renders visible at once and the click-to-reveal
+   handlers in PAGE_JS toggle classes that have no effect. Theme vars below are
+   defined for both light and dark. */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab-btn{font:inherit;font-size:.85rem;font-weight:600;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.35em .95em;cursor:pointer}
+.tab-btn:hover,.tab-btn:focus{border-color:var(--accent)}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tab-panel{display:none}
+.tab-panel.show{display:block}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.ov-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ov-card h3{margin:.2em 0 .35em}
+.ov-tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:.1em .6em;margin-bottom:.3em}
+.ov-lbl{color:var(--muted);font-size:.78rem;font-weight:600;margin:.1em 0 .3em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.infographic{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.ig-title{font-weight:700;color:var(--accent);margin-bottom:.5em}
+.ig-row{display:flex;gap:8px;flex-wrap:wrap;margin:.4em 0 .8em}
+.ig-node{font:inherit;font-size:.85rem;font-weight:600;text-align:left;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.45em .8em;cursor:pointer}
+.ig-node:hover,.ig-node:focus{border-color:var(--accent)}
+.ig-node.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ig-node.active .ig-sub{color:var(--bg)}
+.ig-sub{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
+.ig-detail{display:none;border-left:3px solid var(--accent);background:var(--panel2);border-radius:0 8px 8px 0;padding:.6em .9em;margin:.5em 0;font-size:.92rem}
+.ig-detail.show{display:block}
+.takeaways{border:1px solid var(--line);border-left:4px solid var(--accent2);background:var(--panel2);border-radius:8px;padding:.6em .9em;margin:12px 0;font-size:.9rem}
+.meter{height:8px;border-radius:999px;background:var(--meter-bg,#e3e7ec);overflow:hidden;margin:.35em 0}
+.meter span{display:block;height:100%;border-radius:999px;background:var(--accent)}
+:root{--yes:#1a7f37;--no:#a40e4c;--partial:#8a6d1f}
+html[data-theme="dark"]{--yes:#7ee0a3;--no:#ff8f8f;--partial:#ffcf6b}
+@media (prefers-color-scheme:dark){html[data-theme="auto"]{--yes:#7ee0a3;--no:#ff8f8f;--partial:#ffcf6b}}
 """
 PAGE_JS = r"""
 (function(){
@@ -107,9 +142,14 @@ var KW={
       if(label) return label;
       var t=code;
       if(/tl\.(dot|load|store|program_id|arange|zeros|exp)/.test(t)) return "triton";
-      if(/%r\d|\.reg\s|bar\.sync|ld\.global|st\.global|fence\.|mul\.f32/.test(t)) return "ptx";
+      // PTX: registers plus the memory-ordering mnemonics used by the litmus
+      // tests (st.relaxed.gpu / ld.acquire.gpu / ...), user report 2026-12-29.
+      if(/%r\d|\.reg\s|bar\.sync|ld\.global|st\.global|fence\.|mul\.f32|st\.(relaxed|release|acquire|sc|gpu|cta|sys)\b|ld\.(relaxed|release|acquire|sc|gpu|cta|sys)\b|atom\.|red\./.test(t)) return "ptx";
       if(/#include|template\s*<|__global__|blockIdx|threadIdx/.test(t)) return "cuda";
       if(/--/.test(t) && /\b(def|theorem|Prop|:=)\b/.test(t)) return "lean";
+      // Lean without "--" comments (e.g. a bare `inductive hb : ... → Prop`):
+      // key on Lean-only declaration keywords / Prop, shared with no other lang.
+      if(/(^|\n)\s*(theorem|lemma|inductive|structure|instance|namespace|abbrev)\b/.test(t) || /\bProp\b/.test(t)) return "lean";
       if(/^\s*(#|\$|set -|curl |git |for \()/m.test(t)) return "bash";
       if(/\bdef \w+\s*\([^)]*\)\s*:/m.test(t) || /^\s*(import |from |print\()/m.test(t)) return "python";
       return "generic";
@@ -136,7 +176,10 @@ var KW={
         var idm=/^[A-Za-z_][A-Za-z0-9_.]*/.exec(code.slice(i));
         if(idm){
           var word=idm[0];
-          if(kwset[word]) out+='<span class="tok-kw">'+esc(word)+"</span>";
+          // PTX instructions carry dotted qualifiers (st.relaxed.gpu): colour the
+          // whole instruction when its base mnemonic is a keyword.
+          var base=word.split(".")[0];
+          if(kwset[word]||(lang==="ptx"&&kwset[base])) out+='<span class="tok-kw">'+esc(word)+"</span>";
           else if(code[i+word.length]==="(") out+='<span class="tok-fn">'+esc(word)+"</span>";
           else out+=esc(word);
           i+=word.length; continue;
@@ -180,6 +223,40 @@ SUB = "Formal verification of tensor kernels across ISAs."
 SOURCES = os.path.join(BASE, "sources")
 
 
+def repair_code_blocks(text):
+    """Repair migration artifacts: orphaned <code> code blocks.
+
+    The hand->generated migration lost the opening <pre> of some code blocks:
+    a line starts with <code> and the block ends with </code></pre>. Rendered
+    as-is the browser collapses every newline (inline code) so multi-line
+    samples read as one run-on paragraph, and pagegen's tag-depth tracking goes
+    negative, swallowing the following markdown as literal text. Outside fences
+    re-add the opening tag so each block is a real <pre><code> the highlighter
+    can pick up; inside a ``` fence the fence itself supplies pre/code, so there
+    the leftover wrapper tags are stripped instead (they would otherwise render
+    as literal tag text).
+    """
+    out = []
+    infence = False
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("```"):
+            infence = not infence
+            out.append(line)
+            continue
+        if infence:
+            t = line
+            if t.lstrip().startswith("<code>"):
+                t = t.replace("<code>", "", 1)
+            t = re.sub(r"(?:</code>|</pre>|</p>)+\s*$", "", t.rstrip())
+            out.append(t)
+            continue
+        if s.startswith("<code>") and "</code>" not in s:
+            line = line.replace("<code>", "<pre><code>", 1)
+        out.append(line)
+    return "\n".join(out)
+
+
 def main():
     files = sorted(f for f in os.listdir(SOURCES) if f.endswith(".md"))
     if not files:
@@ -187,7 +264,7 @@ def main():
     secs = []
     for fn in files:
         slug = fn.split("-", 1)[1][:-3]
-        text = open(os.path.join(SOURCES, fn), encoding="utf-8").read()
+        text = repair_code_blocks(open(os.path.join(SOURCES, fn), encoding="utf-8").read())
         m = re.search(r"(?m)^#\s+(.+?)\s*$", text)
         label = m.group(1) if m else slug
         secs.append((slug, label, pg.md_to_html(text)))

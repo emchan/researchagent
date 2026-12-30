@@ -64,4 +64,9 @@
         - **Permissions:** Hardware counters require root or special privileges; cloud VMs may restrict access.
         - **Profiling perturbation:** Instrumentation adds overhead; sampling reduces perturbation but affects accuracy.
       
-    <div class="takeaways"><strong>Takeaways — Logic-Cell/Foundry/Physical-Design</strong>- Foundry and physical-design limits (reticle, yield, density) bound what architectures are buildable at volume.- Reliability rows connect logic choices to field behavior and qualification cost.- Separate demonstrated silicon facts from roadmap claims.</div>
+    <div class="takeaways"><strong>Takeaways — Performance-Counter Type Comparison</strong>
+
+- Counter availability and semantics differ enough that cross-vendor comparisons need per-tool caveats.
+- A missing counter is a blind spot, not evidence of absence of the bottleneck.
+- Prefer counters tied to the specific stall or bandwidth question being asked.
+</div>

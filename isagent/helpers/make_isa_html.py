@@ -152,6 +152,11 @@ tbody tr:hover{background:var(--rowhover);outline:1px solid var(--rowhoverline)}
 .tablewrap.freeze-first thead th{box-shadow:0 1px 0 var(--line)}
 .tablewrap.freeze-first tbody td:first-child{box-shadow:inset -1px 0 0 var(--line)}
 .figcap{display:block;text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+/* inline row-filter control injected by sources/20-interactive-table-controls.md */
+.table-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:8px 10px;
+background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.table-tools input{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px;
+background:var(--panel);color:var(--fg)}
 .figcap-top{display:block;text-align:left;font-size:12px;color:var(--mut);margin:10px 0 0}
 .takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--panel2)}
 .takeaways strong{display:block;margin-bottom:.3em}
@@ -499,6 +504,18 @@ def md_to_html(text, reserved):
         if stripped.startswith("<!--") and stripped.endswith("-->"):
             out.append(stripped)
             i += 1
+            continue
+        if stripped.startswith("<script"):
+            # Raw inline <script> blocks (e.g. sources/20-interactive-table-controls.md)
+            # pass through verbatim: escaping them would leak the JavaScript as
+            # visible text (user report 2026-12-29). Same contract as pagegen's
+            # raw-HTML passthrough for the book family.
+            block = [ln]
+            i += 1
+            while i < len(lines) and "</script>" not in block[-1]:
+                block.append(lines[i])
+                i += 1
+            out.append("\n".join(block))
             continue
         if re.match(r"<table\b", stripped):
             block = [ln]

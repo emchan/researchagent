@@ -26,10 +26,8 @@ sentryward kernel.ptx \
   --memory-limit-mib 81920 > output.json</code></pre>
 <a id="python"></a>
 ## python
-<p class="code-expl" data-expl="1">This<div class="takeaways">**Takeaways — SentryWard**- SentryWard targets warp-specialized kernels where producer/consumer hand-off dominates.- Barrier and shared-memory modeling is the technical center of gravity.- Its samples show the concurrency model explicitly, unlike purely functional checkers.</div>
- Python example drives SentryWard programmatically: import the verifier, call verify on a kernel, and inspect the result — the library API surface for embedding the checks in a build pipeline.
-
-Code: ThisTakeaways — SentryWardSentryWard targets warp-specialized kernels where producer/consu
+<p class="code-expl" data-expl="1">This
+ Python example drives SentryWard programmatively: import the verifier, call verify on a kernel, and inspect the result — the library API surface for embedding the checks in a build pipeline.
 
 <code>from sentryward import verify
 
@@ -47,17 +45,20 @@ print(result["result"], result["checks"])</code></pre>
 ## sh
 <p class="code-expl" data-expl="1">These MojoProof setup commands install the package with its reference-dependency extra and create a virtualenv, the first steps toward machine-checking a compiled Mojo kernel.
 
-`python -m pip install ".[reference]"`</pre>
+```
+python -m pip install ".[reference]"
+```
 ## sh
 <p class="code-expl" data-expl="1">These MojoProof build commands create the Lean environment and run the example kernels, showing how the proofs are built and exercised from a clean checkout.
 
 <code>make venv
 build/venv/bin/python -m pip install ".[reference,dev]"
-make rerun-examples</code></p<div class="takeaways">**Takeaways — MojoProof**- MojoProof machine-checks compiled Mojo kernels in Lean.- It tests whether non-CUDA front ends can reach the same assurance level.- Treat sample proofs as existence proofs for the flow, not kernel guarantees.</div>
-re>
+make rerun-examples</code></pre>
 ## sh
 <p class="code-expl" data-expl="1">This MojoProof command reruns the example kernels with custom run arguments, illustrating how the proof artifacts are regenerated against different kernel configurations.
 
 ```
 make rerun-examples EXAMPLE_RUN_ARGS="--name pytorch__aten_MultiMarginLoss__sm_100a --timeout 500"
 ```
+<div class="takeaways"><strong>Takeaways — SentryWard</strong>- SentryWard targets warp-specialized kernels where producer/consumer hand-off dominates.- Barrier and shared-memory modeling is the technical center of gravity.- Its samples show the concurrency model explicitly, unlike purely functional checkers.</div>
+<div class="takeaways"><strong>Takeaways — MojoProof</strong>- MojoProof machine-checks compiled Mojo kernels in Lean.- It tests whether non-CUDA front ends can reach the same assurance level.- Treat sample proofs as existence proofs for the flow, not kernel guarantees.</div>

@@ -13,32 +13,32 @@ Click a tab, then click the cards / nodes to reveal detail. Everything below is 
 
 <div id="ov-systems" class="tab-panel show">
   <div class="ov-grid">
-    <div class="ov-card"><span class="ov-tag">arXiv:2612.05654</span>### TensorLean
+    <div class="ov-card"><span class="ov-tag">arXiv:2612.05654</span><h3>TensorLean</h3>
       PTX-level Lean 4 verification of production kernels. 4 theorems; 2,078 instances over 143 kernels; 1,180 proved; <b>66 unique bugs</b> found.
 
       [→ Section 4.1 results](#s4)
 </div>
-    <div class="ov-card"><span class="ov-tag">MLC-AI</span>### TxVerify
+    <div class="ov-card"><span class="ov-tag">MLC-AI</span><h3>TxVerify</h3>
       Lean 4 verification of *compiled* production GPU kernels at the PTX level; race-freedom and functional correctness.
 
       [→ Section 4.2](#s4)
 </div>
-    <div class="ov-card"><span class="ov-tag">gpu-verifier</span>### SentryWard
+    <div class="ov-card"><span class="ov-tag">gpu-verifier</span><h3>SentryWard</h3>
       Automatic verification for *warp-specialized* kernels (producer/consumer warps); models barrier and shared-memory hand-off.
 
       [→ reference entry](#ref-03)
 </div>
-    <div class="ov-card"><span class="ov-tag">Nihal Pasham</span>### cuda-oxide
+    <div class="ov-card"><span class="ov-tag">Nihal Pasham</span><h3>cuda-oxide</h3>
       Rust <span class="mono">#[verify]</span> attribute discharges GPU-kernel obligations to Lean 4 at compile time.
 
       [→ reference entry](#ref-02)
 </div>
-    <div class="ov-card"><span class="ov-tag">Robertboy18</span>### MojoProof
+    <div class="ov-card"><span class="ov-tag">Robertboy18</span><h3>MojoProof</h3>
       Machine-checked proofs for compiled Mojo GPU kernels, expressed in Lean.
 
       [→ reference entry](#ref-07)
 </div>
-    <div class="ov-card"><span class="ov-tag">Meta</span>### lean_kernel_verify
+    <div class="ov-card"><span class="ov-tag">Meta</span><h3>lean_kernel_verify</h3>
       PTX → KIR → Lean pipeline; <span class="mono">native_decide</span>; P0/P1 specs for Triton/TLX and CuTe DSL kernels.
 
       [→ reference entry](#ref-08)
@@ -64,17 +64,17 @@ Click a tab, then click the cards / nodes to reveal detail. Everything below is 
 
 <div id="ov-questions" class="tab-panel">
   <div class="ov-grid">
-    <div class="ov-card"><span class="ov-tag">Guiding question 1</span>### Cross-hardware applicability
+    <div class="ov-card"><span class="ov-tag">Guiding question 1</span><h3>Cross-hardware applicability</h3>
       <b>Real but conditional.</b> The method transfers to any target with a documented ISA contract, explicit synchronization, and a defined GEMM order. The tensor-spec layer transfers everywhere; “thread” generalizes to an engine instruction stream.
 
       [→ Section 6 scorecard](#s6)
 </div>
-    <div class="ov-card"><span class="ov-tag">Guiding question 2</span>### PTX vs. SASS
+    <div class="ov-card"><span class="ov-tag">Guiding question 2</span><h3>PTX vs. SASS</h3>
       <b>Correct w.r.t. the PTX contract, not a proof about silicon.</b> The guarantee composes as model × lowering × silicon; only the model is machine-checked. Gaps: tensor-core accumulation order, full weak-memory model, async-engine completion, undefined behavior.
 
       [→ Section 5](#s5)
 </div>
-    <div class="ov-card"><span class="ov-tag">Composition</span>### model × lowering × silicon
+    <div class="ov-card"><span class="ov-tag">Composition</span><h3>model × lowering × silicon</h3>
       The overall correctness guarantee is a product of three factors; verifying at PTX pins down only the first. A cross-hardware proof must *re-derive* its assumptions rather than inherit them.
 
       [→ Section 7 decision rule](#s7)
@@ -84,22 +84,22 @@ Click a tab, then click the cards / nodes to reveal detail. Everything below is 
 
 <div id="ov-hardware" class="tab-panel">
   <div class="ov-grid">
-    <div class="ov-card">### NVIDIA PTX / SASSreference case
+    <div class="ov-card"><h3>NVIDIA PTX / SASS</h3><p class="ov-lbl">reference case</p>
 <div class="meter"><span style="width:100%"></span></div>Virtual ISA + weak memory model; the baseline every other target is compared against.
 </div>
-    <div class="ov-card">### AMD CDNA 3 / 5closest port
+    <div class="ov-card"><h3>AMD CDNA 3 / 5</h3><p class="ov-lbl">closest port</p>
 <div class="meter"><span style="width:88%"></span></div>Buffer ops + <span class="mono">s_barrier</span> workgroup barriers + scoped atomics map cleanly onto happens-before; MI300X/MI455X.
 </div>
-    <div class="ov-card">### Intel vISA / AMXhigh transfer
+    <div class="ov-card"><h3>Intel vISA / AMX</h3><p class="ov-lbl">high transfer</p>
 <div class="meter"><span style="width:80%"></span></div>vISA is a documented virtual ISA; AMX collapses concurrency to single-threaded tile semantics.
 </div>
-    <div class="ov-card">### AWS Trainiummedium
+    <div class="ov-card"><h3>AWS Trainium</h3><p class="ov-lbl">medium</p>
 <div class="meter"><span style="width:62%"></span></div>Engine streams (MME/SGEMM/VME) map onto happens-before; synchronization is compiler-managed.
 </div>
-    <div class="ov-card">### Google TPUmedium
+    <div class="ov-card"><h3>Google TPU</h3><p class="ov-lbl">medium</p>
 <div class="meter"><span style="width:55%"></span></div>Verification shifts to the compiler (XLA); the systolic array itself is largely opaque at kernel level.
 </div>
-    <div class="ov-card">### Arm SMEsimplifying
+    <div class="ov-card"><h3>Arm SME</h3><p class="ov-lbl">simplifying</p>
 <div class="meter"><span style="width:70%"></span></div>Streaming SVE mode + outer-matrix instructions; single-threaded tile semantics remove most races.
 </div>
   </div>
@@ -127,28 +127,28 @@ Click a tab, then click the cards / nodes to reveal detail. Everything below is 
 </div>
 <div id="ov-isachal" class="tab-panel">
   <div class="ov-grid">
-    <div class="ov-card">### Arm SMEverification difficulty 2/5 — easiest tier
+    <div class="ov-card"><h3>Arm SME</h3><p class="ov-lbl">verification difficulty 2/5 — easiest tier</p>
 <div class="meter"><span style="width:40%;background:#1a7f37"></span></div>Single-threaded per PE: the warp-race bug class does not exist. Challenges: streaming-mode transitions (SMSTART/SMSTOP, SVCR), ZA accumulator semantics, SVE scalability.
 </div>
-    <div class="ov-card">### Intel Xeon AMXverification difficulty 2/5 — easiest tier
+    <div class="ov-card"><h3>Intel Xeon AMX</h3><p class="ov-lbl">verification difficulty 2/5 — easiest tier</p>
 <div class="meter"><span style="width:40%;background:#1a7f37"></span></div>Concurrency collapses to ordinary SMP coherence. Challenges: tile coherence with ordinary memory, tile configuration state, accumulation order in TMUL.
 </div>
-    <div class="ov-card">### AMD CDNA 3 / 5verification difficulty 3/5
+    <div class="ov-card"><h3>AMD CDNA 3 / 5</h3><p class="ov-lbl">verification difficulty 3/5</p>
 <div class="meter"><span style="width:60%;background:var(--partial)"></span></div>CDNA3: synchronous MFMA; CDNA5: synchronous WMMA (<span class="mono">V_WMMA_*</span>) — both with documented shapes, *easier* to model than PTX's async tensor ops. Challenges: no formally analyzed weak-memory model; s_barrier + scoped atomics; CDNA5 block-scaled FP4/6/8.
 </div>
-    <div class="ov-card">### Intel vISAverification difficulty 3/5
+    <div class="ov-card"><h3>Intel vISA</h3><p class="ov-lbl">verification difficulty 3/5</p>
 <div class="meter"><span style="width:60%;background:var(--partial)"></span></div>Documented virtual ISA with PTX-like structure — the same Layer-1 mechanization applies. Challenges: graphics-oriented classes (send/compute messages, barriers); per-generation lowering is trusted; thin formal tooling.
 </div>
-    <div class="ov-card">### NVIDIA PTX (→ SASS)verification difficulty 4/5
+    <div class="ov-card"><h3>NVIDIA PTX (→ SASS)</h3><p class="ov-lbl">verification difficulty 4/5</p>
 <div class="meter"><span style="width:80%;background:var(--no)"></span></div>Richest hazard surface: weak memory with scoped ops; underspecified tensor-core accumulation order; async-engine completion; UB corners; undocumented SASS lowering. Best-documented contract and most mature tooling.
 </div>
-    <div class="ov-card">### AWS Trainiumverification difficulty 4/5
+    <div class="ov-card"><h3>AWS Trainium</h3><p class="ov-lbl">verification difficulty 4/5</p>
 <div class="meter"><span style="width:80%;background:var(--no)"></span></div>Kernel-visible contract is engine-stream semantics, not threads; synchronization is compiler/SDK-managed, so the verifier must identify guaranteed vs. author-provided orderings; opaque NoC.
 </div>
-    <div class="ov-card">### Google TPUverification difficulty 5/5 — hardest
+    <div class="ov-card"><h3>Google TPU</h3><p class="ov-lbl">verification difficulty 5/5 — hardest</p>
 <div class="meter"><span style="width:100%;background:var(--no)"></span></div>Opaque at kernel level: systolic-array dataflow and synchronization live in the compiler (XLA); no kernel-visible memory model. Verification must move up the stack.
 </div>
-    <div class="ov-card">### Other systolic arraysverification difficulty 4–5/5
+    <div class="ov-card"><h3>Other systolic arrays</h3><p class="ov-lbl">verification difficulty 4–5/5</p>
 <div class="meter"><span style="width:90%;background:var(--no)"></span></div>Vendor-specific interconnects and dataflow schedules; typically opaque; no public weak-memory model. Apply the §7.3 decision rule.
 </div>
   </div>

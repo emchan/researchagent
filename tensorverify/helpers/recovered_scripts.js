@@ -35,7 +35,6 @@
 /* recovered script 1 from pre-migration page */
 (function(){
 (function(){
-  document.querySelectorAll(".ig-node").forEach(function(n){ n.addEventListener("click", function(){ var d=document.getElementById(n.getAttribute("data-detail")); if(!d) return; var was=n.classList.contains("active"); var scope=n.closest(".infographic")||document; scope.querySelectorAll(".ig-node").forEach(function(x){x.classList.remove("active");}); scope.querySelectorAll(".ig-detail").forEach(function(x){x.classList.remove("show");}); if(!was){ n.classList.add("active"); d.classList.add("show"); } }); });
   document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener("click", function(){ var id=a.getAttribute("href").slice(1); var el=document.getElementById(id); if(!el) return; var panel=el.closest(".tab-panel"); if(panel && !panel.classList.contains("show")){ var btn=document.querySelector('.tab-btn[data-panel="#'+panel.id+'"]'); if(btn) btn.click(); } }); });
 })();
 })();

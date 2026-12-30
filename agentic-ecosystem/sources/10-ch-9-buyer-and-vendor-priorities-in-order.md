@@ -42,6 +42,7 @@ For Oracle, CoreWeave, and Lambda specifically, no company-verified facts were g
 Vendor and buyer priorities are not independent lists; they chain. Power priority (buyer #1) depends on facility builders and grid operators; memory priority (buyer #2) depends on the HBM trio's allocation decisions; benchmark priority (buyer #3) depends on vendors shipping honest scores; controls priority (buyer #4) depends on platform vendors exposing mandate primitives. The chain diagram below shows the propagation; a failure at any node degrades everything downstream of it, which is why Ch 28 (devil's advocate) and Ch 29 (red team) exist.
 
 <span class="figure-label">Ch 9 / Dependency chain (vendor priority → buyer constraint propagation)</span>
+<pre class="mermaid">
 flowchart TD
   P[Power / grid queue ERCOT ~420-474 GW requested] --> R[Rack availability]
   M[HBM4 allocation Samsung/Micron/SK hynix] --> R

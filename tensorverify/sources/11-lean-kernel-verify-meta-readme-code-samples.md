@@ -249,12 +249,12 @@ A compact reference for readers meeting Lean 4 here for the first time; the six 
 | Language basics | def f (x : T) : U := e | definition (computational content; may be evaluated by #eval) |
 | theorem t : P := proof / lemma | a proof of proposition P (theorem and lemma are the same kernel object) |
 | structure Point where x y : Nat | product type (one constructor; accessors generated) |
-| inductive Color \| red \| blue \| mix (a b : Color) | sum type with named constructors; recursion restricted to guarantee termination (§3.6) |
+| inductive Color &#124; red &#124; blue &#124; mix (a b : Color) | sum type with named constructors; recursion restricted to guarantee termination (§3.6) |
 | class Add α where add : α → α → α / instance | overloading via type classes; resolution is automatic |
 | namespace Foo … end, variable {α : Type}, example : … | scoping, implicit binders, anonymous goals |
 | Functions | fun x => x + 1 | anonymous function (curried: every function takes exactly one argument) |
 | (· - 1) | centered-dot shorthand for a one-argument anonymous function |
-| def f \| 0 => … \| n+1 => … | pattern-matching equations; match/if branches evaluate only when needed |
+| def f &#124; 0 => … &#124; n+1 => … | pattern-matching equations; match/if branches evaluate only when needed |
 | let x := e; body / do … | local definition; monadic (effectful) sequencing |
 | Tactics (proof mode) | exact h, apply h, refine h ?_ | close the goal with a term / backward-reduce with a lemma / leave holes |
 | rw [thm], simp, norm_num, ring, omega | rewriting; simplification; numeric normalization; ring identities; linear integer arithmetic |
@@ -271,7 +271,8 @@ A compact reference for readers meeting Lean 4 here for the first time; the six 
 | Finset.sum + BigOperators | finite sums — the language of GEMM specs and tolerance bounds |
 | Real NNReal, filters/topology | analysis for the numerical-semantics layer (round-off, limits) |
 | GPU-verification patterns | inductive hb : Node → Node → Prop (po/sync/trans) | the happens-before relation as an inductive predicate (real TensorLean pattern; §3.6) |
-| def race … : Prop, tolerance ≈ε, fail-closed scope | data-race predicate; floating-point approximation relation; reject undocumented instructions |</div>
+| def race … : Prop, tolerance ≈ε, fail-closed scope | data-race predicate; floating-point approximation relation; reject undocumented instructions |
+</div>
 Further reading: *Functional Programming in Lean* (lean-lang.org) · *Theorem Proving in Lean 4* (leanprover.github.io) · *Mathematics in Lean* · Mathlib documentation · the Lean manual. Source code for the book: [github.com/leanprover/fp-lean](https://github.com/leanprover/fp-lean).
 
 <div class="takeaways">

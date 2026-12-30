@@ -11,12 +11,38 @@ Observable today (`verified`):
 
 - **HBM generations set the throughput ceiling.** HBM2e→HBM3→HBM3e raises per-stack bandwidth;
   JEDEC standards (JESD238 JESD27-4 lineage) and vendor stacks are the canonical record
-  ([aihw](../../aihw/README.md) memory-controller section).
+  ([aihw](../../aihw/README.md) memory-controller section). The HBM4 step is now documented:
+  JEDEC published JESD270-4 in April 2025 (2,048-bit interface, 32 channels, 8 Gb/s baseline
+  → ~2 TB/s per stack), and all three DRAM makers ship or sample faster parts — Samsung claims
+  up to 13 Gb/s (~3.3 TB/s per stack, 24–36 GB 12-high), SK hynix reports >10 Gb/s, Micron
+  reports >2.8 TB/s with 36 GB 12-high volume shipment in Q1 2026 designed for NVIDIA Vera Rubin
+  (all `reported`; canonical tier table:
+  [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-tiers)).
 - **KV cache is a first-class memory object.** Paged attention ([vLLM, arXiv:2309.06180](https://arxiv.org/abs/2309.06180))
   made KV residency a scheduler concern; offload/tiering to host DRAM and remote memory is already
   shipping (ZeRO-Infinity style offload; [DeepSpeed](https://github.com/deepspeedai/DeepSpeed)).
+  The capacity math is the constraint: for a 34B model at 50K context on A100-NVLink, the KV cache
+  causes four coupled bottlenecks (slow prefill, restricted concurrency, repeated HBM→SM reads,
+  DDR-swap context switches), and HBM holds only ~30 concurrent requests at 8192 context
+  ([arXiv:2405.01814](https://arxiv.org/abs/2405.01814), via
+  [disruptive topic 10](../../disruptive/index.html#deepdive-10-workload-hardware-co-evolution)) —
+  memory capacity, not compute, caps the served batch.
 - **Pooling exists but is niche.** CXL-attached memory pools ship in small volumes; the binding
-  constraints are switch ecosystem, latency budget, and price of pooled vs local DRAM.
+  constraints are switch ecosystem, latency budget, and price of pooled vs local DRAM. 2026 moved
+  pooling from demo to purchasable category: Marvell's Structera S 30260 (260-lane CXL 3.0
+  switch, up to 4 TB/s aggregate) began sampling in Q3 2026, and Penguin Solutions shipped an
+  11 TB CXL-based KV-cache appliance (NVIDIA Dynamo compatible) — all `reported`; measured
+  reality is more nuanced (software-enforced cross-host locks cost 3–5 µs median, 132 µs p95
+  under contention; a BFS graph benchmark was 35% slower on four hosts while a hash-table
+  workload scaled ~4× — pooled memory helps partitioned workloads like KV caches and hurts
+  shared-mutable-state ones; SC26 presentation, canonical detail:
+  [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-pooled)).
+- **Memory prices are now a load-bearing input to every tiering decision.** 16Gb DDR5 chips went
+  from $8.70 (Oct 2025) to $48 (Sep 2026), +451%; TrendForce forecasts HBM bits +40–55% in 2027
+  with blended ASP +121–122% YoY to $3.70/Gb, and vendors are downgrading HBM capacity per
+  device (MI450X 288 GB vs MI455X 432 GB) — which is exactly why KV-cache offload to cheaper
+  tiers became a product category in 2026 (all `reported`;
+  [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-tiers)).
 - **HBM bit demand is concentrating on two buyers.** DigiTimes Research forecasts Nvidia + Google at
   **71.9%** of global HBM bit demand in 2027 (Nvidia 69.9%→38.6%, Google 8.6%→33.3%, 2025→2027), as custom
   AI ASICs outship AI GPUs for the first time (>25M cloud accelerators); these are *bit-demand* shares, not unit
@@ -35,6 +61,13 @@ The user-stated boundary for pooled memory is the key falsifiable pair: *pooled 
 memory prices to stay high and large models to dominate*. If DRAM prices fall or workloads shift to
 small models, the pooling path weakens; if both hold, pooling becomes a supply-chain hedge.
 
+**Pair status as of 2026-12 (observables, each sourced above):** leg 1 (prices stay high) is
+currently *true and accelerating* — DDR5 +451% Oct-2025→Sep-2026, HBM ASP forecast +121–122%
+into 2027; leg 2 (large models dominate) is *contested* — the MoE tiering wave (total params
+climbing, activated params modest; see Ch. 2 and the [llm Ch. 2 timeline](../../llm/index.html))
+keeps per-token compute bounded even as capacity grows, which sustains demand for *aggregate*
+HBM/KV capacity rather than per-device locality. The pair is the watch item, not the conclusion.
+
 ## Co-optimization opportunities
 
 - **Memory pooling ↔ interconnect (Ch. 4):** pooled memory over CXL/Ethernet only changes the
@@ -42,11 +75,17 @@ small models, the pooling path weakens; if both hold, pooling becomes a supply-c
   co-preconditions, not independent ones.
 - **Quantization ↔ memory:** lower-precision KV (FP8/INT8) multiplies effective capacity;
   `tensorverify` defines the correctness bar for quantized KV paths.
+- **Memory pricing ↔ tiering product design:** when HBM ASPs rise faster than capacity per device
+  keeps pace, vendors downgrade on-device HBM and sell KV offload tiers instead — the memory
+  layer's price signal directly shapes the application layer's storage architecture
+  ([agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-pooled)).
 
 ## References
 
 - vLLM / PagedAttention — https://arxiv.org/abs/2309.06180
 - DeepSpeed ZeRO / offload — https://github.com/deepspeedai/DeepSpeed
+- KV-cache concurrency capacity (H100-class, ~30 requests @ 8192 ctx) — https://arxiv.org/abs/2405.01814 (via [disruptive topic 10](../../disruptive/index.html#deepdive-10-workload-hardware-co-evolution))
 - CXL Consortium (spec + members) — https://www.computeexpresslink.org/
-- JEDEC (HBM standards) — https://www.jedec.org/
+- JEDEC (HBM standards; JESD270-4 HBM4, April 2025) — https://www.jedec.org/
+- Memory tier table + pooled-memory shipping record (canonical home): [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-tiers)
 - Memory hierarchy basics: [academy Ch. 1/6](../../academy/README.md)

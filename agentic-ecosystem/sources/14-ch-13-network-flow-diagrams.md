@@ -9,6 +9,7 @@ Inside a rack, four networks coexist and they have very different traffic shapes
 The diagram below annotates each edge with typical payload sizes and hop latencies. All payload/latency figures are <span class="tag tag-estimate">estimate</span> planning arithmetic unless a vendor figure is cited inline; thick arrows mark transfers that can exceed 10 MB (weights, KV blocks, snapshots, image batches).
 
 <span class="figure-label">Ch 13 / Intra-rack mermaid</span>
+<pre class="mermaid">
 flowchart LR
   subgraph RACK[GPU rack — scale-up domain]
     G1[GPU tray 1..n\nHBM4 288-432 GB/GPU] -->|NVLink6 260 TB/s/rack\nall-to-all: MB-GB per step, sub-µs hops| G2[GPU tray 2..n]
@@ -34,6 +35,7 @@ A single agent step is a chain of small messages punctuated by large ones. The s
 Two design consequences. First, the human-perceptible part of an agent step (hundreds of ms to seconds) is dominated by model compute and tool execution, not by the network — so network over-engineering inside the rack buys little unless you are moving KV or snapshots across racks. Second, the network matters exactly where state moves: KV between prefill and decode pools (Dynamo documents this path with NIXL transfers), and snapshots between sandbox hosts. <span class="tag tag-reported">reported</span> (Dynamo disaggregation design); the rest is judgment.
 
 <span class="figure-label">Ch 13 / Agent-step sequence mermaid</span>
+<pre class="mermaid">
 sequenceDiagram
   participant U as User/client
   participant GW as Gateway (policy, auth, residency tag)
@@ -64,6 +66,7 @@ Residency rules are now a topology constraint, not a footnote. The EU combinatio
 The metrics-only control plane is the load-bearing idea: a global orchestrator can schedule, rate-limit, and audit across regions without becoming a cross-border transfer itself. Where a workflow genuinely needs data to move (a EU customer question answered by a US model), the residency flow forces an explicit gateway decision — anonymize, tokenize, or refuse — and the audit log records which path was taken. That decision is a product policy, not a network setting. <span class="tag tag-estimate">estimate</span> (design pattern).
 
 <span class="figure-label">Ch 13 / Residency flow mermaid</span>
+<pre class="mermaid">
 flowchart TB
   subgraph EU13[EU13 region]
     EUD[EU13 data stores + KV pool]

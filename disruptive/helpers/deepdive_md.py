@@ -19,7 +19,7 @@ import re
 
 INLINE_CODE = re.compile(r'`([^`]+)`')
 LINK = re.compile(r'\[([^\]]+)\]\(([^()\s]+)\)')  # http(s) + relative (cross-subproject links)
-BOLD = re.compile(r'\*\*([^*]+)\*\*')
+BOLD = re.compile(r'\*\*(.+?)\*\*')
 ITALIC = re.compile(r'(?<!\*)\*([^*\n]+)\*(?!\*)')
 
 

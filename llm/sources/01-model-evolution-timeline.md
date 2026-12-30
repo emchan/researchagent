@@ -57,4 +57,49 @@ This chapter presents the timeline of LLM development, parameter count growth ov
 
 <div class="info-bar alert-approximate">~ Benchmark scores are approximate or estimated. GPT-4o's exact score is undisclosed by OpenAI.</div>
 
-<div class="takeaways"><strong>Takeaways — Chapter 2: Evolution</strong>- Parameter growth slowed as training compute, data quality, and inference cost became the binding constraints.- Architectures converged on decoder-only transformers with RMSNorm, rotary embeddings, and grouped-query attention.- Benchmarks saturate quickly; capability claims need harness, data, and contamination caveats.</div>
+## Capability trajectories beyond single benchmarks (Epoch Capabilities Index)
+
+Single-benchmark tables like the one above saturate and get cherry-picked; the cross-model answer
+now lives in a fitted latent scale. Epoch AI's **Epoch Capabilities Index (ECI)** fits one
+"general capability" score per model from 50+ benchmarks by Item Response Theory under a Bayesian
+model (updated Nov 2026: MCMC/NUTS, 4 chains, posterior means with 90% credible intervals). The
+scale is anchored by convention — Claude 3.5 Sonnet = 130, GPT-5 = 150 — so only *differences*
+carry information (≈20 ECI points ≈ that anchor step).
+
+Key dated readings (all from the Epoch CSV via the canonical
+[disruptive topic 31](../disruptive/index.html#deepdive-31-epoch-capabilities-index) chapter,
+fetched for that chapter):
+
+| Reading | Value | Source & date |
+|---|---|---|
+| Top entry (Dec 2026) | GPT-Ada (OpenAI) ECI 177.3, 90% CI 172.6–182.7 | Epoch CSV, 2026-12-21 |
+| Top is a statistical tie | ranks 1–3 (arguably to 6) have overlapping 90% intervals — ECI cannot separate them | Epoch CSV, 2026-12-21 |
+| 2026 frontier progress rate | +17.6 ECI points in 2026 (≈4/quarter) | AI Workshop calculation from Epoch data, 2026-12-16 |
+| Open-weights gap | best open entry Kimi K3.1 Pro 161.1 vs GPT-Ada 177.3 ≈ 16 points (≈80% of the anchor step) | Epoch CSV, Dec 2026 |
+
+The methodological point matters more than the leaderboard: when the top few models are a
+statistical tie on general capability, price, speed, tooling and data policy decide adoption —
+exactly the "2026 frontier: counts no longer published" row above. The full IRT derivation,
+benchmark-inclusion criteria, and the rest of the December 2026 leaderboard live in the canonical
+[disruptive topic 31](../disruptive/index.html#deepdive-31-epoch-capabilities-index) chapter;
+this page does not restate them.
+
+## Context-window growth (publicly documented)
+
+The Context column of the parameter table above understates how fast the window grew, because
+2026 frontier windows are vendor-reported and often tiered by price. Documented anchors:
+
+| Model / family | Context | Source |
+|---|---|---|
+| GPT-3 (2020) | 2,048 tokens | paper, [arXiv:2005.14165](https://arxiv.org/abs/2005.14165) |
+| LLaMA 2 (2023) | 4K | technical report, [arXiv:2307.09288](https://arxiv.org/abs/2307.09288) |
+| LLaMA 3.1 (2024) | 128K | Meta report (as tabulated above) |
+| Hunyuan-Large (2024) | 256K | [arXiv:2411.02265](https://arxiv.org/abs/2411.02265) |
+| 2026 frontier proprietary | tiered by price/offer; `[not-checked]` per vendor page | — |
+
+Context growth is a memory-system story as much as a model story: KV cache per token × window ×
+concurrency is what actually has to fit in HBM (see the
+[hardware co-evolution chapter](#hardware-coevolution) and
+[evolution Ch. 3](../evolution/index.html)).
+
+<div class="takeaways"><strong>Takeaways — Chapter 2: Evolution</strong>- Parameter growth slowed as training compute, data quality, and inference cost became the binding constraints.- Architectures converged on decoder-only transformers with RMSNorm, rotary embeddings, and grouped-query attention.- Benchmarks saturate quickly; capability claims need harness, data, and contamination caveats.- Cross-model capability is now measured on fitted latent scales (ECI), where the top few models can be a statistical tie — price/speed/tooling decide, not the headline score.- Context windows grew 2K→4K→128K→256K+ across 2020–2024 on documented anchors; 2026 frontier windows are vendor-tiered and not independently checked here.</div>

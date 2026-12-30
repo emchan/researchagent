@@ -45,6 +45,7 @@ The control plane is the software that decides where each agent step runs. It sp
 Keep the control plane out of the data path where possible: metrics-only global control planes (Ch 13 residency diagram) let a multi-region deployment comply with residency rules without moving payloads across borders. The diagram below is the per-rack view; Ch 13 adds the per-step and per-region views.
 
 <span class="figure-label">Ch 11 / Control plane mermaid</span>
+<pre class="mermaid">
 flowchart TB
   API[Client / API gateway] --> ORCH[Orchestrator: session state, policy]
   ORCH --> SCHED[Rack scheduler: place session on sandbox pool]

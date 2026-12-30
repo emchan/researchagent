@@ -47,7 +47,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent
 .card:hover,.card:focus{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.25);outline:2px solid var(--accent)}
 .card h4{margin:.1em 0 .3em;font-size:1rem}
 .card .small{color:var(--muted);font-size:.85rem}
-.mermaid{background:#1e2740;border:1px solid var(--line);border-radius:10px;padding:10px;margin:.8em 0;overflow-x:auto}
+.mermaid{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:.8em 0;overflow-x:auto}
 /* Sidebar outline */
 #outline-toggle{position:fixed;top:10px;left:10px;z-index:1200;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.5em .8em;font-weight:700;cursor:pointer}
 nav#outline{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--panel);border-right:1px solid var(--line);padding:56px 10px 90px;overflow-y:auto;transform:translateX(-100%);transition:transform .2s;z-index:1100}
@@ -80,6 +80,16 @@ nav#outline a.part{font-weight:700;margin-top:.6em}
 footer{max-width:980px;margin:0 auto 120px;padding:0 20px;color:var(--muted);font-size:.85rem}
 """
 PAGE_JS = r"""
+</script>
+<script>
+/* theme-aware chart text/grid colours: resolve at chart-creation time from the
+   reader theme (html[data-theme]); the mermaid block re-renders on toggle but
+   Chart.js configs are built once per load, matching site-wide behaviour. */
+(function(){var M=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+ window.__raDark=function(){var t=document.documentElement.getAttribute('data-theme');return t==='dark'||(t!=='light'&&!!(M&&M.matches));};
+ window.__raInk=function(){return window.__raDark()?'#e8ecf5':'#17203a';};
+ window.__raMuted=function(){return window.__raDark()?'#9fb0cc':'#5b6a86';};
+ window.__raGrid=function(){return window.__raDark()?'#2a3550':'#d6deef';};})();
 </script>
 <script>
 
@@ -340,13 +350,13 @@ try{
         options:{
           responsive:true,maintainAspectRatio:false,
           plugins:{
-            title:{display:true,text:'Ch 15 / Design E density chart — planning arithmetic (estimate), CPU specs reported 2026-12-08',color:'#e8ecf5'},
-            legend:{labels:{color:'#e8ecf5'}},
+            title:{display:true,text:'Ch 15 / Design E density chart — planning arithmetic (estimate), CPU specs reported 2026-12-08',color:__raInk()},
+            legend:{labels:{color:__raInk()}},
             tooltip:{callbacks:{afterLabel:function(ctx){return ctx.dataset.label+' — planning arithmetic from reported socket specs';}}}
           },
           scales:{
-            x:{ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'}},
-            y:{ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'cores / threads per rack',color:'#9fb0cc'}}
+            x:{ticks:{color:__raMuted()},grid:{color:__raGrid()}},
+            y:{ticks:{color:__raMuted()},grid:{color:__raGrid()},title:{display:true,text:'cores / threads per rack',color:__raMuted()}}
           }
         }
       });
@@ -366,17 +376,17 @@ try{
         options:{
           responsive:true,maintainAspectRatio:false,
           plugins:{
-            title:{display:true,text:'Ch 15 / HBM per accelerator — reported figures (MI455X 432 GB by arithmetic; per-GPU bandwidth figures differ across AMD docs — see Design F)',color:'#e8ecf5'},
-            legend:{labels:{color:'#e8ecf5'}},
+            title:{display:true,text:'Ch 15 / HBM per accelerator — reported figures (MI455X 432 GB by arithmetic; per-GPU bandwidth figures differ across AMD docs — see Design F)',color:__raInk()},
+            legend:{labels:{color:__raInk()}},
             tooltip:{callbacks:{afterLabel:function(ctx){
               if(ctx.datasetIndex===1&&ctx.dataIndex===1) return 'MI455X per-GPU bandwidth: 19.6 vs 23.3 TB/s figures differ across AMD documents — unverified';
               return '';
             }}}
           },
           scales:{
-            x:{ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'}},
-            y:{position:'left',ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'GB per accelerator',color:'#9fb0cc'}},
-            y1:{position:'right',ticks:{color:'#9fb0cc'},grid:{drawOnChartArea:false},title:{display:true,text:'TB/s per accelerator',color:'#9fb0cc'}}
+            x:{ticks:{color:__raMuted()},grid:{color:__raGrid()}},
+            y:{position:'left',ticks:{color:__raMuted()},grid:{color:__raGrid()},title:{display:true,text:'GB per accelerator',color:__raMuted()}},
+            y1:{position:'right',ticks:{color:__raMuted()},grid:{drawOnChartArea:false},title:{display:true,text:'TB/s per accelerator',color:__raMuted()}}
           }
         }
       });
@@ -410,13 +420,13 @@ try{
           indexAxis:'y',
           responsive:true,maintainAspectRatio:false,
           plugins:{
-            title:{display:true,text:'Ch 16 / Token pattern chart — typical input:output ratio by family (judgment, estimate — not measured)',color:'#e8ecf5'},
-            legend:{labels:{color:'#e8ecf5'}},
+            title:{display:true,text:'Ch 16 / Token pattern chart — typical input:output ratio by family (judgment, estimate — not measured)',color:__raInk()},
+            legend:{labels:{color:__raInk()}},
             tooltip:{callbacks:{afterLabel:function(ctx){return 'Judgment figure (estimate); actual ratios vary widely by harness and context policy';}}}
           },
           scales:{
-            x:{type:'logarithmic',ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'input : output token ratio (log)',color:'#9fb0cc'}},
-            y:{ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'}}
+            x:{type:'logarithmic',ticks:{color:__raMuted()},grid:{color:__raGrid()},title:{display:true,text:'input : output token ratio (log)',color:__raMuted()}},
+            y:{ticks:{color:__raMuted()},grid:{color:__raGrid()}}
           }
         }
       });
@@ -447,8 +457,8 @@ try{
             }}
           },
           scales:{
-            x:{stacked:true,ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'}},
-            y:{stacked:true,beginAtZero:true,ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'GB per session (private state only)',color:'#9fb0cc'}}
+            x:{stacked:true,ticks:{color:__raMuted()},grid:{color:__raGrid()}},
+            y:{stacked:true,beginAtZero:true,ticks:{color:__raMuted()},grid:{color:__raGrid()},title:{display:true,text:'GB per session (private state only)',color:__raMuted()}}
           }
         }
       });
@@ -481,13 +491,13 @@ try{
         options:{
           responsive:true,maintainAspectRatio:false,
           plugins:{
-            title:{display:true,text:'Ch 17 / Cold-start by isolation tier — log scale; provenance per bar in the isolation tiers table',color:'#e8ecf5'},
+            title:{display:true,text:'Ch 17 / Cold-start by isolation tier — log scale; provenance per bar in the isolation tiers table',color:__raInk()},
             legend:{display:false},
             tooltip:{callbacks:{label:function(ctx){return ctx.parsed.y.toLocaleString()+' ms (see table for reported vs estimate)';}}}
           },
           scales:{
-            x:{ticks:{color:'#9fb0cc',maxRotation:60,minRotation:45},grid:{color:'#2a3550'}},
-            y:{type:'logarithmic',ticks:{color:'#9fb0cc'},grid:{color:'#2a3550'},title:{display:true,text:'milliseconds (log)',color:'#9fb0cc'}}
+            x:{ticks:{color:__raMuted(),maxRotation:60,minRotation:45},grid:{color:__raGrid()}},
+            y:{type:'logarithmic',ticks:{color:__raMuted()},grid:{color:__raGrid()},title:{display:true,text:'milliseconds (log)',color:__raMuted()}}
           }
         }
       });
@@ -531,12 +541,12 @@ try{
         responsive:true,
         maintainAspectRatio:false,
         plugins:{
-          legend:{labels:{color:'#9fb0cc',font:{size:12}}},
+          legend:{labels:{color:__raMuted(),font:{size:12}}},
           tooltip:{callbacks:{label:function(c){return c.parsed.y.toFixed(1)+'× speedup at '+c.label+' concurrent workers (estimate)';}}}
         },
         scales:{
-          x:{title:{display:true,text:'Concurrent workers (fan-out width)',color:'#9fb0cc'},ticks:{color:'#9fb0cc'}},
-          y:{title:{display:true,text:'Speedup vs single agent (×)',color:'#9fb0cc'},ticks:{color:'#9fb0cc'},beginAtZero:true}
+          x:{title:{display:true,text:'Concurrent workers (fan-out width)',color:__raMuted()},ticks:{color:__raMuted()}},
+          y:{title:{display:true,text:'Speedup vs single agent (×)',color:__raMuted()},ticks:{color:__raMuted()},beginAtZero:true}
         }
       }
     });
@@ -574,7 +584,7 @@ try{
       data:{labels:labels,datasets:[{data:values,backgroundColor:colors,borderColor:'rgba(0,0,0,.35)',borderWidth:1}]},
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{
-          legend:{position:'right',labels:{color:'#e8ecf5',font:{size:12},boxWidth:14}},
+          legend:{position:'right',labels:{color:__raInk(),font:{size:12},boxWidth:14}},
           tooltip:{callbacks:{label:function(c){var t=c.dataset.data.reduce(function(a,b){return a+b;},0)||1;return c.label+': '+c.parsed+'% of active time';}}}
         }
       }
@@ -796,8 +806,42 @@ try {
 /* ---------- Evidence tag helper: writer fragments may use class="tag tag-reported" etc. ---------- */
 
 
-/* ---------- Mermaid init ---------- */
-try{if(window.mermaid)mermaid.initialize({startOnLoad:true,theme:'dark'});}catch(e){}
+/* ---------- Mermaid init (theme-aware: follows the reader theme switcher and
+   re-renders every diagram when data-theme changes; the .mermaid container
+   background is var(--panel2) in PAGE_CSS so it follows the theme too) ---------- */
+(function(){
+  if(!window.mermaid) return;
+  function darkNow(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark')return true;
+    if(t==='light')return false;
+    try{return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){return false;}
+  }
+  function themeName(){return darkNow()?'dark':'default';}
+  /* keep each diagram's source so a theme toggle can re-render it */
+  document.querySelectorAll('pre.mermaid,div.mermaid').forEach(function(el){
+    if(!el.hasAttribute('data-mermaid-src')) el.setAttribute('data-mermaid-src', el.textContent);
+  });
+  try{mermaid.initialize({startOnLoad:true,theme:themeName()});}catch(e){}
+  var last=themeName();
+  try{
+    new MutationObserver(function(){
+      var t=themeName();
+      if(t===last)return;
+      last=t;
+      try{
+        mermaid.initialize({startOnLoad:false,theme:t});
+        var nodes=[].slice.call(document.querySelectorAll('pre.mermaid,div.mermaid'));
+        nodes.forEach(function(el){
+          var src=el.getAttribute('data-mermaid-src');
+          if(src!=null){el.innerHTML=src;el.removeAttribute('data-processed');}
+        });
+        if(typeof mermaid.run==='function')mermaid.run({nodes:nodes});
+        else if(typeof mermaid.init==='function')mermaid.init(undefined,nodes);
+      }catch(e){if(window.console)console.warn('mermaid re-theme:',e);}
+    }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  }catch(e){}
+})();
 
 /* ---------- Document-wide live search (REPORTING.md) ---------- */
 (function(){
@@ -866,6 +910,53 @@ NAV = "Ecosystem chapters"
 SUB = "Market forces, workloads, KV/memory, networking, fleets, power."
 SOURCES = os.path.join(BASE, "sources")
 
+# --- markdown-headings-inside-raw-HTML absorption (user report: 167 literal
+# "###" leaked into the rendered page) --------------------------------------
+# Many sources embed "### Title" headings mid-line inside raw-HTML card blocks
+# (<div class="card" ...>### Title<div class="small">…</div></div>). pagegen
+# passes raw-HTML lines through verbatim, so the "###" markers stayed visible
+# text. Convert each mid-line "### " marker on a raw-HTML line into a proper
+# <h4>: open after the marker, close before the next block-level tag, a
+# '**bold**' run, or end of line — inline tags (<span class="tag">…) stay
+# inside the heading so evidence chips keep their styling.
+_BLOCKISH_RE = re.compile(
+    r"<\s*/?\s*(?:div|p|br|hr|table|thead|tbody|tfoot|tr|td|th|caption|ul|ol|li|"
+    r"blockquote|pre|figure|figcaption|section|article|aside|header|footer|nav|main|"
+    r"h[1-6]|details|summary|form|fieldset|legend|label|input|button|select|option|"
+    r"textarea|iframe|video|audio|canvas|img|colgroup|col)\b")
+
+
+def _h4ify_line(line):
+    """Rewrite every '### ' heading marker embedded in a raw-HTML line as <h4>."""
+    out, pos = [], 0
+    while True:
+        i = line.find("###", pos)
+        if i < 0:
+            out.append(line[pos:])
+            break
+        out.append(line[pos:i])
+        rest = line[i + 3:]
+        m = re.match(r"[ \t]+", rest)
+        lead = m.end() if m else 0
+        body = rest[lead:]
+        ends = []
+        bm = _BLOCKISH_RE.search(body)
+        if bm:
+            ends.append(bm.start())
+        bm2 = body.find("**")
+        if bm2 >= 0:
+            ends.append(bm2)
+        end = min(ends) if ends else len(body)
+        out.append('<h4 class="card-h">' + body[:end].rstrip() + "</h4>")
+        pos = i + 3 + lead + end
+    return "".join(out)
+
+
+def absorb_md_headings(text):
+    """Apply _h4ify_line to every raw-HTML line (lines whose first char is '<')."""
+    return "\n".join(_h4ify_line(ln) if ln.lstrip().startswith("<") and "###" in ln
+                     else ln for ln in text.split("\n"))
+
 
 def main():
     files = sorted(f for f in os.listdir(SOURCES) if f.endswith(".md"))
@@ -874,7 +965,7 @@ def main():
     secs = []
     for fn in files:
         slug = fn.split("-", 1)[1][:-3]
-        text = open(os.path.join(SOURCES, fn), encoding="utf-8").read()
+        text = absorb_md_headings(open(os.path.join(SOURCES, fn), encoding="utf-8").read())
         m = re.search(r"(?m)^#\s+(.+?)\s*$", text)
         label = m.group(1) if m else slug
         secs.append((slug, label, pg.md_to_html(text)))

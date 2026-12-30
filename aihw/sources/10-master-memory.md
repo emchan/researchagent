@@ -29,4 +29,9 @@
         - **SRAM vs. DRAM:** SRAM is static (no refresh), faster, more expensive per bit; DRAM is dynamic (requires refresh), slower, cheaper per bit.
         - **HBM vs. GDDR:** HBM is 3D-stacked DRAM with wide parallel interface; GDDR is high-speed DRAM for graphics (narrower bus, higher pin speed).
       
-    <div class="takeaways"><strong>Takeaways — Performance-Counter Type Comparison</strong>- Counter availability and semantics differ enough that cross-vendor comparisons need per-tool caveats.- A missing counter is a blind spot, not evidence of absence of the bottleneck.- Prefer counters tied to the specific stall or bandwidth question being asked.</div>
+    <div class="takeaways"><strong>Takeaways — Master Memory-Technology Comparison</strong>
+
+- Verify cell physics vs. packaging vs. interface vs. protocol vs. memory controller vs. OS use — conflating layers is how "Z-Angle Memory = zram" and "NVMe = DRAM" errors start.
+- CXL is transport, not a cell type: a CXL-attached tier inherits the latency, coherence, and endurance properties of whatever cells it carries.
+- Each technology has a distinct trade space (volatility, density, speed, endurance, cost per bit); the AI-hardware implication column follows from those properties, not from marketing positioning.
+</div>

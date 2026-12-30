@@ -27,6 +27,7 @@ Two caveats keep this table honest. First, "start time" marketing rarely states 
 The canonical agentic request path runs: client request → orchestrator (durable workflow) → scheduler → sandbox → model serving → tools → audit. The flow diagram below annotates every hop with a transfer-size and latency figure (<span class="tag tag-estimate">estimate</span> unless cited); **bold arrows mark transfers above ~10 MB**, which is where network and storage engineering starts to matter: KV migration between sessions, microVM memory snapshots, and large tool results (screenshots, data frames, diffs). The same shape appears in Ch 13's agent-step sequence and Ch 18's swarm fork diagrams; this is the per-request canonical form.
 
 <span class="figure-label">Ch 17 / Orchestration flow mermaid (sizes/latencies are estimates; bold ==&gt; arrows mark &gt;10 MB transfers)</span>
+<pre class="mermaid">
 flowchart LR
   U["Client / user request"] -->|"API request ~1-50 KB; RTT 10-200 ms (est.)"| ORCH17
   subgraph CTRL["Control plane"]

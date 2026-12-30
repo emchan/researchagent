@@ -47,6 +47,7 @@ Copy-on-write prefix sharing is the standard trick: forked workers share the imm
 Cross-node KV transfer is where the >10 MB arrows appear. A fork that must move a full 128K-context cache (~40 GB) between GPUs is a datacenter-scale transfer, not an RPC; engines and runtimes like NVIDIA Dynamo's NIXL library exist specifically to accelerate exactly this class of transfer across heterogeneous memory and storage tiers. <span class="tag tag-reported">reported</span> (docs.nvidia.com/dynamo, accessed 2026-12-08) The sequence diagram below annotates each hop with payload and latency estimates; bold red arrows mark transfers plausibly exceeding 10 MB.
 
 <span class="figure-label">Ch 18 / Swarm snapshot-fork sequence mermaid</span>
+<pre class="mermaid">
 flowchart TD
   O["1. Orchestrator: fork decision (control plane)"] -->|"control msg ~1 KB, under 1 ms (est)"| P["2. Parent snapshot: context window + tool state"]
   P -->|"text state ~50-500 KB, ~5-50 ms (est)"| K["3. KV-cache fork (copy-on-write prefix)"]
