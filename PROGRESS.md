@@ -3740,3 +3740,20 @@ Directive:
 - pagegen.py root-cause patches: _inline now skips markdown conversion inside
   existing code/pre regions (fixes C++ lambda-capture broken links); raw-HTML
   branch absorbs blank lines inside open code blocks.
+- 2026-12-30 (host): applications chapter 25 — security-backporting-matrix
+  (sources/25-security-backporting-matrix.md): absorbed the book chapter "The
+  verification gap — bugs, backporting matrices, and the hardware affinity of
+  software assurance" as the rendered security-backporting-matrix section. Contents:
+  machine-scale discovery (§2); agent auto-backporting (PortGPT 89.15%/62.33%,
+  BackportBench 202 tasks, VeriPort 95.3%, Porting-Benchmark Type-I→IV collapse,
+  CoEvoBench) + 8-dimension test-matrix design + "the matrix row, not the patch,
+  is the unit of verified evidence" (§3); six-task verification taxonomy (§4);
+  workload→hardware affinity (dense CPU / high-clock / GPU / IPU-DPU / memory) +
+  x86-64/Arm/RISC-V neutrality (§5); vendor-neutral verification cell (§6); open
+  gaps (§7); 39 numbered references (Appendix C). Cross-linked to #security-bugs,
+  #verification-scoring, #isolation-substrate-choice, #sandbox-escape-discussion,
+  #cost-latency-deployment, #cross-project-implications + sibling READMEs
+  (disruptive, tensorverify, isagent, aihw, hwaccel, llm, evolution). Gate
+  researchagent-check-html @375,1600 = 0 FAIL; render audit 0 FAIL (table-wrap
+  WARN = accepted class). Daily research-twin snapshot 2026-12-30 committed
+  (identical to index.html) per the tracked daily-twin pattern.
