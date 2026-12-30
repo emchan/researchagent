@@ -7,7 +7,7 @@ Infinity-Fabric-class) define the largest coherent/fast domain; scale-out fabric
 Ethernet/RoCE, Ultra Ethernet) define multi-rack and multi-site reach. The canonical mechanism
 inventory is in [`aihw`](../../aihw/README.md) (interconnect bandwidth & bottlenecks) and
 [`hwaccel`](../../hwaccel/README.md) (collectives: all-reduce/all-gather/reduce-scatter/all-to-all;
-see [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md)).
+see the [aihw interconnect chapter](../aihw/index.html#interconnect)).
 
 Observable today (`verified`):
 
@@ -56,7 +56,7 @@ edge), cooperation (co-located multi-site campuses).
   optical/CXL evolution and memory tiering are joint preconditions.
 - **Interconnect ↔ parallelism strategy:** tensor vs pipeline vs expert parallel maps onto which
   fabric dimension carries traffic (all-to-all for MoE dispatch vs all-reduce for DP);
-  [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md) is the primer.
+  the [aihw interconnect chapter](../aihw/index.html#interconnect) is the primer.
 
 ## References
 
@@ -64,5 +64,5 @@ edge), cooperation (co-located multi-site campuses).
 - UALink Consortium — https://www.ualink.org/ ; 200G 1.0 spec (ratified 2025-04-08) — https://ualinkconsortium.org/specification/
 - InfiniBand Trade Association — https://www.infinibandta.org/
 - PCIe SIG (PCIe 6/7) — https://pcisig.com/
-- MoE all-to-all / NVLink-domain quantified table (canonical home): [disruptive topic 10](../../disruptive/index.html#deepdive-10-workload-hardware-co-evolution) — incl. one-sided NVLink collectives https://arxiv.org/abs/2611.13188 and consumer-PCIe MoE bandwidth https://arxiv.org/abs/2610.09424
-- Collective-communication primer: [academy Ch. 8](../../academy/sources/08-networking-and-collectives.md)
+- MoE all-to-all / NVLink-domain quantified table (canonical home): [disruptive topic 10](../disruptive/index.html#deepdive-10-workload-hardware-co-evolution) — incl. one-sided NVLink collectives [arXiv:2611.13188](https://arxiv.org/abs/2611.13188) and consumer-PCIe MoE bandwidth [arXiv:2610.09424](https://arxiv.org/abs/2610.09424)
+- Collective-communication primer: the [aihw interconnect chapter](../aihw/index.html#interconnect) (networking/collectives moved out of the slimmed academy)

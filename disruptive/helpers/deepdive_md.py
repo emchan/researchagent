@@ -107,44 +107,40 @@ def md_to_html(md, id_prefix):
         # unordered list
         if re.match(r'^[-*]\s+', stripped):
             close_takeaways()
+            item_pat = r'^\s*[-*]\s+'
+            # collect list items AND their wrapped continuation lines (indented,
+            # non-block) into ONE list so a multi-line item stays one <li>
             items = []
-            while i < len(lines) and re.match(r'^\s*[-*]\s+', lines[i]):
-                items.append([re.sub(r'^\s*[-*]\s+', '', lines[i]).strip()])
-                i += 1
-            # wrapped continuation lines (indented, non-block) belong to the
-            # last list item — otherwise inline spans split across lines leak
-            if items and i < len(lines) and lines[i][:1] in (" ", "\t"):
-                while i < len(lines):
-                    nx = lines[i]
-                    sx = nx.strip()
-                    if not sx or not nx[:1].isspace():
-                        break
-                    if re.match(r"^(#{1,6}\s|\||```|>|<)", sx):
-                        break
-                    items[-1].append(sx)
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(item_pat, cur):
+                    items.append([re.sub(r'^\s*[-*]\s+', '', cur).strip()])
                     i += 1
-            out.append('<ul>' + ''.join(f'<li>{_inline(' '.join(t))}</li>' for t in items) + '</ul>')
+                elif cur[:1].isspace() and items and \
+                        not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip())
+                    i += 1
+                else:
+                    break
+            out.append('<ul>' + ''.join(f'<li>{_inline(" ".join(t))}</li>' for t in items) + '</ul>')
             continue
         # ordered list
         if re.match(r'^\d+[.)]\s+', stripped):
             close_takeaways()
+            item_pat = r'^\s*\d+[.)]\s+'
             items = []
-            while i < len(lines) and re.match(r'^\s*\d+[.)]\s+', lines[i]):
-                items.append([re.sub(r'^\s*\d+[.)]\s+', '', lines[i]).strip()])
-                i += 1
-            # wrapped continuation lines (indented, non-block) belong to the
-            # last list item — otherwise inline spans split across lines leak
-            if items and i < len(lines) and lines[i][:1] in (" ", "\t"):
-                while i < len(lines):
-                    nx = lines[i]
-                    sx = nx.strip()
-                    if not sx or not nx[:1].isspace():
-                        break
-                    if re.match(r"^(#{1,6}\s|\||```|>|<)", sx):
-                        break
-                    items[-1].append(sx)
+            while i < len(lines) and lines[i].strip():
+                cur = lines[i]
+                if re.match(item_pat, cur):
+                    items.append([re.sub(r'^\s*\d+[.)]\s+', '', cur).strip()])
                     i += 1
-            out.append('<ol>' + ''.join(f'<li>{_inline(' '.join(t))}</li>' for t in items) + '</ol>')
+                elif cur[:1].isspace() and items and \
+                        not re.match(r"^(#{1,6}\s|\||```|>|<)", cur.strip()):
+                    items[-1].append(cur.strip())
+                    i += 1
+                else:
+                    break
+            out.append('<ol>' + ''.join(f'<li>{_inline(" ".join(t))}</li>' for t in items) + '</ol>')
             continue
         # blockquote
         if stripped.startswith('>'):

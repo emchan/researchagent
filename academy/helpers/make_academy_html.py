@@ -66,7 +66,9 @@ def inline(text):
                   lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
     text = re.sub(r"&lt;(https?://[^&\s]+)&gt;",
                   r'<a href="\1">\1</a>', text)
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    # Non-greedy: nested emphasis like "**… *itself* …**" contains bare inner
+    # asterisks, which the old [^*]+ class could never match across.
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
     for i, c in enumerate(codes):
         text = text.replace(f"\x00{i}\x00", f"<code>{html.escape(c)}</code>")
@@ -212,12 +214,13 @@ def render_md(text, srcdir, chapter, ids):
             out.append('\n'.join(block))
             continue
         # Raw-HTML block sources (inline <script>/<style> interactive
-        # infographics, <div class="infographic"> wrappers): pass through
-        # verbatim so the browser executes the JS/CSS instead of escaping it
-        # into visible text (defect class: evolution 10-interactive timeline,
-        # academy 99-interactive-table-controls, isagent interactive chapter).
+        # infographics, <div class="infographic"> wrappers, fig-embed iframes):
+        # pass through verbatim so the browser executes the JS/CSS instead of
+        # escaping it into visible text (defect class: evolution 10-interactive
+        # timeline, academy 99-interactive-table-controls, isagent interactive).
         if re.match(r"^<(script|style)\b", stripped, re.I) or \
-                stripped.startswith('<div class="infographic"'):
+                stripped.startswith('<div class="infographic"') or \
+                stripped.startswith('<div class="fig-embed">'):
             flush_para()
             low = stripped.lower()
             block = [line]
@@ -285,7 +288,7 @@ def render_md(text, srcdir, chapter, ids):
             items = []
             item_pat = r"^\s*\d+\.\s+" if ordered else r"^\s*[-*]\s+"
             # collect list items AND their wrapped continuation lines (indented,
-            # non-block) into ONE list so a multi-line ordered list numbers 1..N
+            # non-block) into ONE list so a multi-line item stays one <li>
             while i < len(lines) and lines[i].strip():
                 cur = lines[i]
                 if re.match(item_pat, cur):
@@ -387,6 +390,10 @@ thead th{background:var(--panel2);position:sticky;top:0}
 .takeaways{border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:1em 0;background:var(--panel2)}
 .takeaways strong{display:block;margin-bottom:.3em}
 figure.fig{margin:14px 0}
+.fig-embed{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.fig-embed .fig-embed-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:13.5px;color:var(--muted);padding:7px 11px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.fig-embed .fig-embed-bar a{color:var(--accent)}
+.fig-embed iframe{display:block;width:100%;height:740px;border:0;background:var(--panel)}
 figure.fig svg{background:#ffffff;border:1px solid var(--line);border-radius:8px;
 max-width:100%;height:auto;padding:8px}
 figure.fig img{max-width:100%;height:auto;background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:8px}

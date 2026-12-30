@@ -153,7 +153,7 @@ def heading(level: int, heading_id: str, title: str) -> str:
 
 def md_inline(text: str) -> str:
     """Escape-first markdown inline conversion for README cell text
-    (scope/boundaries): links, code spans, bold — so raw ** / [..](..)
+    (scope/boundaries/outline): links, code spans, bold — so raw ** / [..](..)
     syntax from the README table never leaks visibly into the root index."""
     s = html.escape(text, quote=False)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
