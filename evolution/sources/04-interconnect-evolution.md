@@ -5,8 +5,8 @@
 Interconnect sets the *shape* of compute: scale-up domains (NVLink-class, UALink-class,
 Infinity-Fabric-class) define the largest coherent/fast domain; scale-out fabrics (InfiniBand,
 Ethernet/RoCE, Ultra Ethernet) define multi-rack and multi-site reach. The canonical mechanism
-inventory is in [`aihw`](../../aihw/README.md) (interconnect bandwidth & bottlenecks) and
-[`hwaccel`](../../hwaccel/README.md) (collectives: all-reduce/all-gather/reduce-scatter/all-to-all;
+inventory is in [`aihw`](../../aihw/index.html) (interconnect bandwidth & bottlenecks) and
+[`hwaccel`](../../hwaccel/index.html) (collectives: all-reduce/all-gather/reduce-scatter/all-to-all;
 see the [aihw interconnect chapter](../aihw/index.html#interconnect)).
 
 Observable today (`verified`):

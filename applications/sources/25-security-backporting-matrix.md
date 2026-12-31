@@ -1,6 +1,6 @@
 # The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance
 
-*Vendor-neutral synthesis of academic and primary-source findings to December 2026. This chapter is the rendered home for the security-backporting-matrix material; the discovery-side horizon scan lives in [disruptive](../disruptive/README.md) and the formal-verification layer in [tensorverify](../tensorverify/README.md).*
+*Vendor-neutral synthesis of academic and primary-source findings to December 2026. This chapter is the rendered home for the security-backporting-matrix material; the discovery-side horizon scan lives in [disruptive](../disruptive/index.html) and the formal-verification layer in [tensorverify](../tensorverify/index.html).*
 
 Software generation has become cheap and highly parallel; establishing that generated and legacy code is correct, secure, and safe to change has not. This chapter synthesises evidence from 2024–2026 on four linked questions: how the discovery and distribution of software bugs are changing; whether agentic auto-backporting reduces the remediation problem to verification; why verification requires a multi-generational test matrix rather than a single target machine; and how assurance workloads map onto dense CPUs, GPUs, IPUs/DPUs, and memory subsystems across x86-64, Arm, and RISC-V. Three conclusions recur. First, generation is no longer the rate-limiting step: discovery has become industrial while confirmation, patching, backporting, and regression testing remain human-bound. Second, a plausible patch is not a verified patch: even the strongest backporting systems leave a non-trivial residual, concentrated in structurally complex changes and cross-generation hardware behaviour. Third, the verification workload has a distinct hardware profile — dense many-core CPUs for test and fuzz throughput, high-clock cores for compile and elaboration tails, capacity-rich accelerators for model inference, an out-of-band IPU/DPU plane for uneditable policy, and abundant memory for snapshots and proof libraries.
 
@@ -14,7 +14,7 @@ For most of software history, writing code was the expensive step and checking i
 
 Three empirical developments frame the problem:
 
-1. **Discovery has scaled.** LLM-driven and search-driven systems now find vulnerabilities in widely used code at a throughput that was not attainable through manual audit — both previously known bug classes and long-latent defects in core libraries and kernels. The discovery-side mechanics (fuzzing, harness generation, frontier-lab pipelines) are catalogued in [08 — finding security bugs](#security-bugs) and the [disruptive horizon scan](../disruptive/README.md).
+1. **Discovery has scaled.** LLM-driven and search-driven systems now find vulnerabilities in widely used code at a throughput that was not attainable through manual audit — both previously known bug classes and long-latent defects in core libraries and kernels. The discovery-side mechanics (fuzzing, harness generation, frontier-lab pipelines) are catalogued in [08 — finding security bugs](#security-bugs) and the [disruptive horizon scan](../disruptive/index.html).
 2. **Defect distributions are shifting.** AI-attributed code is large-scale, repetitive, and concentrated in glue code, tests, and boilerplate — but several large studies find elevated vulnerability rates, recurring insecure templates, and supply-chain hazards in AI-generated code. The direction of the effect is clearer than its precise magnitude.
 3. **The installed base cannot be rewritten.** Critical systems in aviation, finance, utilities, and government continue to run decades-old binaries on older hardware and operating systems. An assurance method that only covers current-generation, freshly built software does not cover the systems that matter most.
 
@@ -66,7 +66,7 @@ Several implications follow:
 
 1. **Review is now the gate.** The "AI Code in the Wild" findings suggest that humans still act as security gatekeepers for core logic and security-critical configuration, but that AI introduces high-throughput changes faster than shallow review can absorb [14]. When review is shallow, defects persist longer and spread across files and repositories.
 2. **Recurring templates are a population-level risk.** Unlike human mistakes, which may be idiosyncratic, model-generated insecure patterns can repeat across unrelated projects because they originate from shared models [14]. This makes template-level detection and systematic test generation unusually valuable.
-3. **Supply-chain trust matters as much as code correctness.** Generated code can depend on nonexistent, outdated, or hijackable packages and can carry risky CI configuration. The finding of package-hallucination rates in the tens of percent on package-name prompts [15] makes dependency provenance and release integrity part of the verification problem — the same supply-chain trust theme that [disruptive ch19](../disruptive/README.md) tracks for silicon.
+3. **Supply-chain trust matters as much as code correctness.** Generated code can depend on nonexistent, outdated, or hijackable packages and can carry risky CI configuration. The finding of package-hallucination rates in the tens of percent on package-name prompts [15] makes dependency provenance and release integrity part of the verification problem — the same supply-chain trust theme that [disruptive ch19](../disruptive/index.html) tracks for silicon.
 
 ### 2.3 From code similarity to executable evidence
 
@@ -78,7 +78,7 @@ This is the pivot point for the rest of the chapter. Once candidate generation i
 
 ## 3. Backporting: from agent-generated patches to verified backports
 
-Patch backporting — adapting a mainline fix to older branches — is a long-standing maintenance burden, especially for the Linux kernel and enterprise dependencies. This section is the **security backporting matrix**: the systems that produce backports, the benchmarks that measure them, and the hardware-generation matrix that decides whether a backport is actually verified. The lifecycle economics (who does the backporting, the concentration risk, the deployed tail as attack surface) are documented in the [applications README — bug lifecycle](../applications/README.md); this chapter supplies the verification-matrix design.
+Patch backporting — adapting a mainline fix to older branches — is a long-standing maintenance burden, especially for the Linux kernel and enterprise dependencies. This section is the **security backporting matrix**: the systems that produce backports, the benchmarks that measure them, and the hardware-generation matrix that decides whether a backport is actually verified. The lifecycle economics (who does the backporting, the concentration risk, the deployed tail as attack surface) are documented in the [applications README — bug lifecycle](../applications/index.html); this chapter supplies the verification-matrix design.
 
 ### 3.1 Auto-backporting is now an agent task
 
@@ -115,7 +115,7 @@ Three findings explain why even 90–95% patch generation is not the finish line
 
 The core claim of this section is that a backport proven on one machine configuration is not proven for a heterogeneous installed base. The following dimensions are known to change behaviour across hardware generations:
 
-1. **Instruction-set feature coverage.** SIMD paths differ across x86-64 generations (e.g., AVX2, AVX-512, AVX10), Arm implementations (e.g., NEON, SVE/SVE2), and RISC-V vector extensions (RVV). Runtime dispatch (CPUID and IFUNC-like resolvers) chooses paths at startup. Feature-detection bugs can silently skip or misroute an entire code path. Examples include a TLS library bug where CPUID/XCR0 masking prevented vector paths from being selected [35] and a linear-algebra library that misidentified a newer x86-64 part as an older core type and crashed until the core type was forced [34]. The cross-ISA feature equivalences (NEON ↔ SVE ↔ RVV ↔ matrix paths) are mapped in [isagent](../isagent/README.md).
+1. **Instruction-set feature coverage.** SIMD paths differ across x86-64 generations (e.g., AVX2, AVX-512, AVX10), Arm implementations (e.g., NEON, SVE/SVE2), and RISC-V vector extensions (RVV). Runtime dispatch (CPUID and IFUNC-like resolvers) chooses paths at startup. Feature-detection bugs can silently skip or misroute an entire code path. Examples include a TLS library bug where CPUID/XCR0 masking prevented vector paths from being selected [35] and a linear-algebra library that misidentified a newer x86-64 part as an older core type and crashed until the core type was forced [34]. The cross-ISA feature equivalences (NEON ↔ SVE ↔ RVV ↔ matrix paths) are mapped in [isagent](../isagent/index.html).
 2. **Compiler flags and binary variants.** `-march` targets such as x86-64-v2, v3, or v4, `-march=native`, and IFUNC resolvers produce different binaries from the same source. A library routine selected at startup can fault when the process lands on a CPU without the expected vector width — an x86 example is a standard-library string routine that faults on processors without AVX-512 support [34, 35].
 3. **Microcode and mitigation level.** Microcode updates can change behaviour or even disable architectural features on some parts [36]. Speculative-execution mitigations differ across generations and can change timing and instruction behaviour. A test that passes under one mitigation set may fail under another.
 4. **Errata and stepping.** Errata are permanent properties of a silicon stepping; some bugs reproduce only on the affected stepping. Microprocessor errata have been catalogued at scale and proposed as test stimuli for design validation (RemembERR) [37]. For software verification, stepping-specific errata mean that "works on our lab machine" is not evidence for the field.
@@ -141,7 +141,7 @@ Table 3 turns these dimensions into a test-matrix design.
 
 The practical consequence is that **the matrix row — not the patch — is the unit of verified evidence**. A verified backport should carry a record of the exact configurations on which it was tested: CPU model and stepping, microcode or firmware level, ISA features enabled, compiler flags for each artifact, OS and kernel version, mitigation settings, and the tests run.
 
-This has an architectural implication that recurs in §5: a verification farm must retain or emulate older generations rather than assuming the newest fleet is representative. Emulation can help with functional coverage, but it does not reproduce errata, timing, microcode-mediated behaviour, or real silicon bugs. That is why a realistic backtest cell contains both high-throughput current-generation dense nodes and a smaller set of retained older-generation machines matched to the customer's deployed estate. It also explains why a single homogeneous cluster — however large — is structurally unable to provide field-relevant assurance for a mixed estate. This is the hardware-side counterpart of the [evolution](../evolution/README.md) subproject's argument that the deployed tail, not the frontier, is where assurance cost concentrates.
+This has an architectural implication that recurs in §5: a verification farm must retain or emulate older generations rather than assuming the newest fleet is representative. Emulation can help with functional coverage, but it does not reproduce errata, timing, microcode-mediated behaviour, or real silicon bugs. That is why a realistic backtest cell contains both high-throughput current-generation dense nodes and a smaller set of retained older-generation machines matched to the customer's deployed estate. It also explains why a single homogeneous cluster — however large — is structurally unable to provide field-relevant assurance for a mixed estate. This is the hardware-side counterpart of the [evolution](../evolution/index.html) subproject's argument that the deployed tail, not the frontier, is where assurance cost concentrates.
 
 ---
 
@@ -149,7 +149,7 @@ This has an architectural implication that recurs in §5: a verification farm mu
 
 ### 4.1 Six distinct jobs
 
-The word "verification" is used for at least six different activities in security and software engineering. They produce different evidence, have different false-positive/false-negative profiles, and rely on different hardware. This taxonomy is the applications-side mirror of the [14 — verification scoring](#verification-scoring) evidence classes and the [tensorverify](../tensorverify/README.md) formal-verification layer.
+The word "verification" is used for at least six different activities in security and software engineering. They produce different evidence, have different false-positive/false-negative profiles, and rely on different hardware. This taxonomy is the applications-side mirror of the [14 — verification scoring](#verification-scoring) evidence classes and the [tensorverify](../tensorverify/index.html) formal-verification layer.
 
 <div class="tablewrap scrollmax freeze-first">
 | Meaning | Claim established | Typical evidence | Hardware and trust profile | Dominant failure mode |
@@ -161,7 +161,7 @@ The word "verification" is used for at least six different activities in securit
 | 5. Runtime attestation | The environment running the code is the one expected, with a verifiable identity | Hardware quote, measured boot, attestation report, signed policy | CPU root of trust and platform firmware; off-host verifier | Trust in firmware/microcode; side channels; attestation ≠ code correctness |
 | 6. Capability benchmarks | A system scores X on a benchmark under stated conditions | Benchmark harness, pinned substrate, attempt logs | Workload-dependent; inference throughput for LLM benchmarks; CPU/GPU mix | Contamination, harness overfitting, unpinned substrate, leaderboard gaming |</div>
 
-Two further activities cut across the six: **supply-chain integrity** (provenance, SBOMs, signatures, reproducible builds) and **hardware/RTL verification** (formal and simulation-based checking of the hardware itself). Neither substitutes for the six above; both change the trust chain. The RTL/hardware-verification side is owned by [06 — hardware design](#hardware-design) and [aihw](../aihw/README.md).
+Two further activities cut across the six: **supply-chain integrity** (provenance, SBOMs, signatures, reproducible builds) and **hardware/RTL verification** (formal and simulation-based checking of the hardware itself). Neither substitutes for the six above; both change the trust chain. The RTL/hardware-verification side is owned by [06 — hardware design](#hardware-design) and [aihw](../aihw/index.html).
 
 ### 4.2 Formal proof: kernel checking is necessary but not sufficient
 
@@ -169,7 +169,7 @@ The 2026 Lean 4 trust-profile audit surveyed 32 hardware-proof works and audited
 
 CircuitProver illustrates the constructive side: an agentic Lean 4 framework for parameterised hardware designs that proves all 63 benchmark tasks, while a vanilla agent solves 92.1% and needs about twice as many proof rounds; accumulating reusable proof libraries reduces proof length by 16.3% and verification time by 23.2% [17]. The architecture is instructive: the model proposes proof steps; a small CPU-resident checker validates them; reusable libraries compound.
 
-The hardware implication is precise. Proof **generation** is inference-like work that can use accelerators or CPU matrix engines. Proof **checking** is a mostly serial, memory-heavy, branchy task that runs well on CPUs; and the **trust root** is the small kernel checker. The accelerator may propose proofs but must never be the arbiter of their validity. This is the same "compilation + correctness + speedup tests do not prove memory ordering, race freedom, or numerical bounds for all inputs" boundary that [tensorverify](../tensorverify/README.md) documents for generated kernels.
+The hardware implication is precise. Proof **generation** is inference-like work that can use accelerators or CPU matrix engines. Proof **checking** is a mostly serial, memory-heavy, branchy task that runs well on CPUs; and the **trust root** is the small kernel checker. The accelerator may propose proofs but must never be the arbiter of their validity. This is the same "compilation + correctness + speedup tests do not prove memory ordering, race freedom, or numerical bounds for all inputs" boundary that [tensorverify](../tensorverify/index.html) documents for generated kernels.
 
 ### 4.3 Independent LLM audit and the policy-integrity problem
 
@@ -187,7 +187,7 @@ Each of the six verification activities exists today, but they are fragmented ac
 
 ### 5.1 A workload-to-hardware map
 
-Assurance workloads do not share one bottleneck. Table 5 maps each major job to its dominant bottleneck and hardware affinity in generic terms. The mechanism-level detail behind each affinity lives in [aihw](../aihw/README.md) (hardware mechanisms and targets), [hwaccel](../hwaccel/README.md) (kernel/backend acceleration), and [llm](../llm/README.md) (the model architectures behind the inference jobs).
+Assurance workloads do not share one bottleneck. Table 5 maps each major job to its dominant bottleneck and hardware affinity in generic terms. The mechanism-level detail behind each affinity lives in [aihw](../aihw/index.html) (hardware mechanisms and targets), [hwaccel](../hwaccel/index.html) (kernel/backend acceleration), and [llm](../llm/index.html) (the model architectures behind the inference jobs).
 
 <div class="tablewrap scrollmax freeze-first">
 | Workload | Character | Dominant bottleneck | Primary affinity | Secondary / notes |
@@ -263,7 +263,7 @@ The generic properties and limits are:
 
 ### 5.7 Architecture neutrality: x86-64, Arm, and RISC-V
 
-The verification architecture in this chapter is intentionally expressible in architecture-neutral terms. Table 6 summarises the differences that matter when mapping it to a concrete estate. The ISA-level feature equivalences behind each column are mapped in [isagent](../isagent/README.md); the hardware mechanisms and targets are in [aihw](../aihw/README.md).
+The verification architecture in this chapter is intentionally expressible in architecture-neutral terms. Table 6 summarises the differences that matter when mapping it to a concrete estate. The ISA-level feature equivalences behind each column are mapped in [isagent](../isagent/index.html); the hardware mechanisms and targets are in [aihw](../aihw/index.html).
 
 <div class="tablewrap scrollmax freeze-first">
 | Dimension | x86-64 | Arm | RISC-V |
@@ -450,5 +450,5 @@ The most durable conclusion is also the simplest: in a world where writing code 
 - **A plausible patch is not a verified patch.** Even 90–95% backporting leaves a residual concentrated in structurally complex and cross-generation changes; the matrix row, not the patch, is the unit of verified evidence.
 - **Verification is six jobs, not one.** Regression testing, formal proof, lighter formal methods, independent LLM audit, runtime attestation, and capability benchmarking have different trust roots; substituting one for another is a category error.
 - **Hardware affinity is specific and architecture-neutral.** Dense CPUs for test/fuzz/checking, high-clock cores for compile tails, capacity-rich accelerators for inference, IPU/DPU for uneditable policy, memory for snapshots/proof libraries — expressible across x86-64, Arm, and RISC-V, anchored by the installed estate.
-- **Cross-links:** discovery-side mechanics in [08 — security bugs](#security-bugs) and [disruptive](../disruptive/README.md); substrate/isolation quantification in [20 — isolation substrate choice](#isolation-substrate-choice); escape classes in [21 — sandbox escape](#sandbox-escape-discussion); formal-verification layer in [tensorverify](../tensorverify/README.md); ISA feature equivalences in [isagent](../isagent/README.md); hardware mechanisms in [aihw](../aihw/README.md) and [hwaccel](../hwaccel/README.md); economics in [18 — cost/latency/deployment](#cost-latency-deployment).
+- **Cross-links:** discovery-side mechanics in [08 — security bugs](#security-bugs) and [disruptive](../disruptive/index.html); substrate/isolation quantification in [20 — isolation substrate choice](#isolation-substrate-choice); escape classes in [21 — sandbox escape](#sandbox-escape-discussion); formal-verification layer in [tensorverify](../tensorverify/index.html); ISA feature equivalences in [isagent](../isagent/index.html); hardware mechanisms in [aihw](../aihw/index.html) and [hwaccel](../hwaccel/index.html); economics in [18 — cost/latency/deployment](#cost-latency-deployment).
 </div>

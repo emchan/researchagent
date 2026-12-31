@@ -19,7 +19,8 @@ with irregular, statistically-biased control flow (incl. on-the-fly AI-generated
 | Graph analytics / data-processing frameworks | Irregular control flow + irregular memory (graph prefetcher is the companion feature) | NVIDIA whitepaper; Vera perf-tuning guide |
 | Tight regular loops | No gain: TAGE/gshare already near-perfect; neural adds latency/area without accuracy | CBP2025 results; NUDT comparative study |
 | Entropy-dominated branches (crypto, adversarial input) | No predictor wins; mispredictions irreducible | Workload-characterization literature (arXiv 2512.15827) |
-| Multi-process / multi-tenant contexts | History pollution across contexts degrades learned weights; CNN predictors unstable there | NUDT comparative study (2025) |</div>
+| Multi-process / multi-tenant contexts | History pollution across contexts degrades learned weights; CNN predictors unstable there | NUDT comparative study (2025) |
+</div>
 The production pattern is hybrid, not neural-alone: TAGE-SC-L as base with the neural
 predictor overriding only the hard-to-predict tail (CBP2025 winners Bullseye and PIP:
 MPKI 3.40–3.47; SONet offloads H2P branches to a shallow online NN; BranchNet uses

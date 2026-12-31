@@ -10,13 +10,15 @@
       </div>
 
       ## Memory Hierarchy Comparison
-      <div class="tablewrap scrollmax freeze-first">| Architecture | Register File | L1 Cache | L2 Cache | L3 / LLC | Scratchpad / SRAM | Coherence |
+      <div class="tablewrap scrollmax freeze-first">
+      | Architecture | Register File | L1 Cache | L2 Cache | L3 / LLC | Scratchpad / SRAM | Coherence |
 |---|---|---|---|---|---|---|
 | Intel Xeon (AMX) | Architected registers | 32–48 KB | 1–2 MB per core | Shared LLC (100s of MB) | AMX tiles (8 per core, 1 KB each) | MESIF (cache-coherent) |
 | NVIDIA H100 | Per-thread registers | Shared memory / L1 (combined) | L2 cache (50 MB) | HBM (80 GB) | Shared memory (program-managed) | Non-coherent (software-managed) |
 | Google TPU Ironwood | Not publicly documented | On-chip SRAM | On-chip SRAM | HBM (192 GiB) | MXU accumulator tiles | Non-coherent (explicit data movement) |
 | Groq LPU | Not publicly documented | SRAM-only (no DRAM) | SRAM-only | SRAM-only | Large SRAM arrays (tens of GB per wafer) | Non-coherent (deterministic scheduling) |
-| SambaNova SN40L | Not publicly documented | PMU SRAM (520 MiB on-chip) | Co-packaged HBM (64 GiB) | DDR DRAM (up to 1.5 TiB) | RDU (reconfigurable data unit) | Non-coherent (three-tier memory) |</div>
+| SambaNova SN40L | Not publicly documented | PMU SRAM (520 MiB on-chip) | Co-packaged HBM (64 GiB) | DDR DRAM (up to 1.5 TiB) | RDU (reconfigurable data unit) | Non-coherent (three-tier memory) |
+</div>
       Table OM.1: On-chip memory hierarchy across architectures. Capacities from vendor specs; coherence models from ISA documentation.
 
       ## Memory Types and Use Cases

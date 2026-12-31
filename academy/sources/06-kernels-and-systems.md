@@ -47,8 +47,8 @@ freely: **data parallel** (same model, different data shards, periodically avera
 systems add scheduling concerns — batching many users' decodes together, [KV](../llm/index.html)-cache paging
 (Chapter 5) — and the interconnect and memory hierarchy (Chapter 1, scaled up) decide how
 much of the theoretical speed survives contact with reality. This is the home territory
-of [`aihw`](../aihw/README.md), [`hwaccel`](../hwaccel/README.md), and
-[`agentic-ecosystem`](../agentic-ecosystem/README.md).
+of [`aihw`](../aihw/index.html), [`hwaccel`](../hwaccel/index.html), and
+[`agentic-ecosystem`](../agentic-ecosystem/index.html).
 
 ## The capstone: the Kernel Academy track
 
@@ -67,9 +67,9 @@ compute/memory-bound character. Read Chapters 1–5 first; the track assumes the
 3. In a 70B-parameter BF16 model served one token at a time, roughly how many gigabytes
    of weights must stream past the GPU per token? Connect this to Chapter 3's arithmetic.
 
-**Go deeper in researchagent:** [`hwaccel`](../hwaccel/README.md) is the working kernel
-catalog this track teaches toward; [`tensorverify`](../tensorverify/README.md) verifies
-kernel outputs exactly; [`disruptive`](../disruptive/README.md) tracks what changes next.
+**Go deeper in researchagent:** [`hwaccel`](../hwaccel/index.html) is the working kernel
+catalog this track teaches toward; [`tensorverify`](../tensorverify/index.html) verifies
+kernel outputs exactly; [`disruptive`](../disruptive/index.html) tracks what changes next.
 
 <div class="takeaways"><strong>Takeaways — Ch 6</strong>
 <ul>

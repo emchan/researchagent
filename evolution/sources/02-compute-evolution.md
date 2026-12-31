@@ -4,9 +4,9 @@
 
 The compute layer is where every other layer's preconditions land: matrix engines set the ceiling
 on throughput per watt, cache/memory hierarchies set the achievable bandwidth, and the ISA sets
-what is expressible. The canonical inventories live in [`hwaccel`](../../hwaccel/README.md)
-(23 kernel families × 14 backends) and [`isagent`](../../isagent/README.md) (per-ISA warp/
-matrix semantics); the hardware taxonomy lives in [`aihw`](../../aihw/README.md).
+what is expressible. The canonical inventories live in [`hwaccel`](../../hwaccel/index.html)
+(23 kernel families × 14 backends) and [`isagent`](../../isagent/index.html) (per-ISA warp/
+matrix semantics); the hardware taxonomy lives in [`aihw`](../../aihw/index.html).
 
 Observable today (`verified`):
 
@@ -73,7 +73,7 @@ Observable today (`verified`):
   to compete (see Ch. 6).
 - **Quantization ↔ numerics**: quantized kernels (INT8/FP8/FP4) change which ISA extensions are
   worth adding; `tensorverify` defines what "correct" means for each (see
-  [tensorverify](../../tensorverify/README.md)). The MX/NVFP4 block-scaled tile shapes now mirror
+  [tensorverify](../../tensorverify/index.html)). The MX/NVFP4 block-scaled tile shapes now mirror
   hardware matmul tile shapes — kernel shape following hardware shape is the workload–hardware
   co-design loop in miniature ([disruptive topic 01](../../disruptive/index.html#deepdive-01-quantization)).
 - **MoE ↔ fabric ↔ compute**: expert parallelism forces two all-to-all collectives per MoE layer;
@@ -95,5 +95,5 @@ Observable today (`verified`):
 - Quantization design space (canonical home): [disruptive topic 01](../../disruptive/index.html#deepdive-01-quantization)
 - Memory-wall / MoE all-to-all quantified table (canonical home): [disruptive topic 10](../../disruptive/index.html#deepdive-10-workload-hardware-co-evolution)
 - Rack reference designs incl. Vera Rubin NVL144 figures: [agentic-ecosystem Ch. 15](../../agentic-ecosystem/index.html#ch15-hbm-chart)
-- Kernel/backend inventory: [hwaccel](../../hwaccel/README.md)
-- ISA semantics: [isagent](../../isagent/README.md)
+- Kernel/backend inventory: [hwaccel](../../hwaccel/index.html)
+- ISA semantics: [isagent](../../isagent/index.html)

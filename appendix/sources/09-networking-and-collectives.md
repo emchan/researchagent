@@ -257,12 +257,12 @@ everything in this chapter — bandwidth/latency, topology, and messaging-vs-mem
 
 - **Deeper mechanics:** the Kernel Academy collectives section
   (Ch. 14 track) covers [NCCL](../hwaccel/docs/collectives.html#5-who-provides-collectives)/RCCL/HCCL/DeepEP details and per-collective reference code.
-- **Project context (production collectives):** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.md) —
+- **Project context (production collectives):** [`hwaccel/docs/collectives.md`](../hwaccel/docs/collectives.html#1-the-common-collectives) —
   [§1 common collectives + costs](../hwaccel/docs/collectives.html#1-the-common-collectives),
   [§2 training (tensor/expert parallel, ZeRO/FSDP)](../hwaccel/docs/collectives.html#2-where-collectives-appear-in-training),
   [§3 inference (tensor-parallel decode, EP decode)](../hwaccel/docs/collectives.html#3-where-collectives-appear-in-inference),
   [§4.1 MoE dispatch/combine](../hwaccel/docs/collectives.html#41-how-an-moe-layer-communicates);
-  [LLM](../llm/index.html) serving/training notes in [`llm/`](../llm/README.md) and [`aihw/`](../aihw/README.md).
+  [LLM](../llm/index.html) serving/training notes in [`llm/`](../llm/index.html) and [`aihw/`](../aihw/index.html).
 - **Sources (orientation):** NCCL/RCCL/HCCL and NVSHMEM/rocSHMEM documentation; MPI
   standard (two-sided vs one-sided); DeepEP (MoE dispatch/combine); vLLM/SGLang and
   DistServe/Splitwise-style papers on prefill/decode disaggregation `[reported]`.

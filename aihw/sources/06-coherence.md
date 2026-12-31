@@ -10,13 +10,15 @@
       </div>
 
       ## Coherence Protocols
-      <div class="tablewrap scrollmax freeze-first">| Protocol | States | Use Case | Overhead |
+      <div class="tablewrap scrollmax freeze-first">
+      | Protocol | States | Use Case | Overhead |
 |---|---|---|---|
 | MESI | Modified, Exclusive, Shared, Invalid | Basic cache coherence | Invalidation traffic |
 | MESIF | Modified, Exclusive, Shared, Invalid, Forward | Intel QPI/UPI (multi-socket) | Forward state reduces bus traffic |
 | MOESI | Modified, Owned, Exclusive, Shared, Invalid | AMD Infinity Fabric (multi-die) | Owned state allows shared dirty data |
 | CXL.cache / CXL.mem | Device coherence, back-invalidation | CXL-attached memory | Back-invalidation adds latency |
-| NVLink-C2C | CPU-GPU coherent (GH200) | Grace-Hopper superchip | Hardware-managed coherence |</div>
+| NVLink-C2C | CPU-GPU coherent (GH200) | Grace-Hopper superchip | Hardware-managed coherence |
+</div>
       Table CO.1: Cache coherence protocols and their use cases.
 
       ## Memory Ordering and Fences

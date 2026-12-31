@@ -30,85 +30,85 @@ PROJECTS = [
         slug="academy",
         name="academy",
         published_url=f"{PUBLISHED_ROOT}/academy/",
-        local_url="academy/README.md",
-        source_url="academy/README.md",
+        local_url="academy/index.html",
+        source_url="academy/index.html",
     ),
     Project(
         slug="applications",
         name="applications",
         published_url=f"{PUBLISHED_ROOT}/applications/",
-        local_url="applications/README.md",
-        source_url="applications/README.md",
+        local_url="applications/index.html",
+        source_url="applications/index.html",
     ),
     Project(
         slug="disruptive",
         name="disruptive",
         published_url=f"{PUBLISHED_ROOT}/disruptive/",
-        local_url="disruptive/README.md",
-        source_url="disruptive/README.md",
+        local_url="disruptive/index.html",
+        source_url="disruptive/index.html",
     ),
     Project(
         slug="evolution",
         name="evolution",
         published_url=f"{PUBLISHED_ROOT}/evolution/",
-        local_url="evolution/README.md",
-        source_url="evolution/README.md",
+        local_url="evolution/index.html",
+        source_url="evolution/index.html",
     ),
     Project(
         slug="llm",
         name="llm",
         published_url=f"{PUBLISHED_ROOT}/llm/",
-        local_url="llm/README.md",
-        source_url="llm/README.md",
+        local_url="llm/index.html",
+        source_url="llm/index.html",
     ),
     Project(
         slug="aihw",
         name="aihw",
         published_url=f"{PUBLISHED_ROOT}/aihw/",
-        local_url="aihw/README.md",
-        source_url="aihw/README.md",
+        local_url="aihw/index.html",
+        source_url="aihw/index.html",
     ),
     Project(
         slug="hwaccel",
         name="hwaccel",
         published_url=f"{PUBLISHED_ROOT}/hwaccel/",
-        local_url="hwaccel/README.md",
-        source_url="hwaccel/README.md",
+        local_url="hwaccel/index.html",
+        source_url="hwaccel/index.html",
     ),
     Project(
         slug="tensorverify",
         name="tensorverify",
         published_url=f"{PUBLISHED_ROOT}/tensorverify/",
-        local_url="tensorverify/README.md",
-        source_url="tensorverify/README.md",
+        local_url="tensorverify/index.html",
+        source_url="tensorverify/index.html",
     ),
     Project(
         slug="isagent",
         name="isagent",
         published_url=f"{PUBLISHED_ROOT}/isagent/",
-        local_url="isagent/README.md",
-        source_url="isagent/README.md",
+        local_url="isagent/index.html",
+        source_url="isagent/index.html",
     ),
     Project(
         slug="agentic-ecosystem",
         name="agentic-ecosystem",
         published_url=f"{PUBLISHED_ROOT}/agentic-ecosystem/",
-        local_url="agentic-ecosystem/README.md",
-        source_url="agentic-ecosystem/README.md",
+        local_url="agentic-ecosystem/index.html",
+        source_url="agentic-ecosystem/index.html",
     ),
     Project(
         slug="agentomics",
         name="agentomics",
         published_url=f"{PUBLISHED_ROOT}/agentomics/",
-        local_url="agentomics/README.md",
-        source_url="agentomics/README.md",
+        local_url="agentomics/index.html",
+        source_url="agentomics/index.html",
     ),
     Project(
         slug="appendix",
         name="appendix",
         published_url=f"{PUBLISHED_ROOT}/appendix/",
-        local_url="appendix/README.md",
-        source_url="appendix/README.md",
+        local_url="appendix/index.html",
+        source_url="appendix/index.html",
     ),
 ]
 
@@ -317,7 +317,7 @@ def render_project(project: Project, scope: str, boundaries: str, outline: list[
 
     source_readme = project.source_url
     published_link = render_link("Published project", project.published_url, "project-link")
-    readme_link = render_link("Project README", source_readme, "project-link")
+    readme_link = render_link("Project page", source_readme, "project-link")
     # Link to the project's source on GitHub (tree URL) rather than a checked-in output copy,
     # so the link stays correct on forks/mirrors and always lands on the current README tree.
     github_link = render_link(
@@ -541,7 +541,7 @@ def render(projects_html: str, exec_html: str, model: str, generated_date: str,
     search_results_heading = heading(2, "search-results-heading", "Search results")
     page_heading = heading(1, "researchagent", "researchagent")
     shared_link = render_link("Shared report scaffolding", "REPORTING.md")
-    readme_link = render_link("Repository README", "README.md")
+    readme_link = render_link("Repository README", "https://github.com/emchan/researchagent/blob/main/README.md")
     map_svg = interactive_map_html()
 
     return f"""<!doctype html>

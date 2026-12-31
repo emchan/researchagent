@@ -15,7 +15,7 @@ AgentKernelArena / Figure 5 — mean speedups by task category (reported, paper 
 <text x="220" y="168" font-size="9" fill="var(--muted)">Speedup is not correctness: PyTorch-to-HIP's highest speedup coexists with substantial unseen-shape correctness drops (shape hardcoding). Compilation + tests ≠ proof for all inputs.</text>
 </g></svg>
 </div>
-Crosswalk: [hwaccel](../hwaccel/README.md) owns per-backend kernel catalogs and repository findings; [tensorverify](../tensorverify/README.md) owns formal-verification comparison (compilation + correctness + speedup tests do not prove memory ordering, race freedom, or numerical bounds for all inputs); [aihw](../aihw/README.md) owns the hardware targets (MI300X/CDNA3, CDNA4/5, gfx1201).
+Crosswalk: [hwaccel](../hwaccel/index.html) owns per-backend kernel catalogs and repository findings; [tensorverify](../tensorverify/index.html) owns formal-verification comparison (compilation + correctness + speedup tests do not prove memory ordering, race freedom, or numerical bounds for all inputs); [aihw](../aihw/index.html) owns the hardware targets (MI300X/CDNA3, CDNA4/5, gfx1201).
 
 <div class="takeaways"><strong>Takeaways — AgentKernelArena</strong>
 

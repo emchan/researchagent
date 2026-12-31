@@ -1,6 +1,7 @@
 # Performance-Counter Type Comparison
       
-      <div class="tablewrap scrollmax freeze-first">| Hardware | Counter Type | Class | Scope | Tool | Availability |
+      <div class="tablewrap scrollmax freeze-first">
+      | Hardware | Counter Type | Class | Scope | Tool | Availability |
 |---|---|---|---|---|---|
 | CPU (Intel/AMD) | PMU (Performance Monitoring Unit) | Cycle, instruction, cache, TLB, branch, NUMA | Per-core, per-socket | perf, PAPI, LIKWID, VTune, μProf | Hardware + software events |
 | GPU (NVIDIA) | CUPTI (CUDA Profiling Tools Interface) | SM occupancy, memory bandwidth, tensor core utilization | Per-SM, per-kernel | Nsight Compute (ncu), Nsight Systems (nsys) | Hardware counters, software instrumentation |
@@ -9,7 +10,8 @@
 | Memory (DRAM, HBM) | Memory controller counters | Bandwidth, latency, row buffer hits/misses, refresh cycles | Per-channel, per-DIMM | Intel MLC, AMD μProf, vendor-specific tools | Hardware counters (limited access) |
 | CXL | CXL performance counters | Memory bandwidth, latency, coherence traffic | Per-device | Linux perf (CXL events), vendor tools | Emerging (CXL 3.1+) |
 | TPU | Not publicly documented | MXU utilization, memory bandwidth, ICI traffic | Per-chip, per-pod | TensorFlow profiler, JAX profiler | Software instrumentation |
-| Trainium | Neuron Monitor | NeuronCore utilization, memory bandwidth, NeuronLink traffic | Per-chip, per-cluster | Neuron Monitor, CloudWatch, Prometheus | Software instrumentation |</div>
+| Trainium | Neuron Monitor | NeuronCore utilization, memory bandwidth, NeuronLink traffic | Per-chip, per-cluster | Neuron Monitor, CloudWatch, Prometheus | Software instrumentation |
+</div>
       Table PC.1: Performance-counter types across hardware. Counter availability varies by vendor, driver version, and hardware generation.
 
       ## Counter Catalog (detailed list)
@@ -21,7 +23,8 @@
       events). Software-instrumentation rows (TPU, Trainium) are profiler-derived rather than
       dedicated hardware counters, as noted in Table PC.1.
 
-      <div class="tablewrap scrollmax freeze-first">| Counter / event | Hardware | What it counts | Scope | Access / tool |
+      <div class="tablewrap scrollmax freeze-first">
+      | Counter / event | Hardware | What it counts | Scope | Access / tool |
 |---|---|---|---|---|
 | CPU | cycles (CPU_CLK_UNHALTED.THREAD) | Core cycles not halted | Per-core | perf |
 | CPU | instructions (INST_RETIRED) | Instructions retired | Per-core | perf |
@@ -50,7 +53,8 @@
 | TPU (software) | MXU utilization (op-time share in MXU ops) | Matrix-unit busy fraction from profiler traces | Per-chip / per-pod | JAX / TensorFlow profiler (software) |
 | TPU (software) | HBM bandwidth utilization (profiler) | Profiled HBM traffic vs peak | Per-chip | JAX / TensorFlow profiler (software) |
 | Trainium (software) | NeuronCore utilization | NeuronCore busy fraction | Per-chip | Neuron Monitor (software) |
-| Trainium (software) | NeuronLink traffic | Interconnect bytes/messages between NeuronCores | Per-cluster | Neuron Monitor (software) |</div>
+| Trainium (software) | NeuronLink traffic | Interconnect bytes/messages between NeuronCores | Per-cluster | Neuron Monitor (software) |
+</div>
       Table PC.2: Detailed performance-counter catalog by hardware domain.
       Names are the documented perf-event / CUPTI-metric / rocprof-counter identifiers where a
       stable public name exists; family rows (e.g. SQ_LDS_*) group vendor-documented variants.

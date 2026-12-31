@@ -20,7 +20,7 @@ isagent. All links are relative within `/content`. Gaps are marked; nothing is i
 | isagent topic | aihw source | What it provides |
 |---|---|---|
 | memory-ordering / coherence models | [`../aihw/findings-qwen4-35b-a3b.html`](../aihw/findings-qwen4-35b-a3b.html) | x86-TSO vs weak (Arm/RISC-V/POWER) vs GPU relaxed models |
-| accelerator memory hierarchy | [`../aihw/README.md`](../aihw/README.md), [`../aihw/index.html`](../aihw/index.html) | cache / LDS / HBM hierarchy context |
+| accelerator memory hierarchy | [`../aihw/README.md`](../aihw/index.html), [`../aihw/index.html`](../aihw/index.html) | cache / LDS / HBM hierarchy context |
 
 > The ISA-level atomics/sync mapping (chapter 11.3) is the **ISA** view; the **microarchitectural**
 > memory-ordering and coherence discussion lives in aihw. Cross-reference, not duplication.
@@ -29,7 +29,7 @@ isagent. All links are relative within `/content`. Gaps are marked; nothing is i
 
 | isagent topic | hwaccel source | What it provides |
 |---|---|---|
-| kernel dispatch per backend | [`../hwaccel/README.md`](../hwaccel/README.md), [`../hwaccel/index.html`](../hwaccel/index.html) | CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch |
+| kernel dispatch per backend | [`../hwaccel/README.md`](../hwaccel/index.html), [`../hwaccel/index.html`](../hwaccel/index.html) | CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch |
 
 ## 13.4 Back-links (those repos -> isagent)
 

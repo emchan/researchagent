@@ -10,13 +10,15 @@
       </div>
 
       ## Memory Technology Comparison
-      <div class="tablewrap scrollmax freeze-first">| Memory Type | Bandwidth | Latency | Capacity (per device) | Power | Use Case |
+      <div class="tablewrap scrollmax freeze-first">
+      | Memory Type | Bandwidth | Latency | Capacity (per device) | Power | Use Case |
 |---|---|---|---|---|---|
 | HBM3 / HBM4 | 3.35 TB/s (H100), 13 TB/s (NVL144 aggregate) | ~100 ns | 80 GB (H100), 288 GB (Rubin) | High (W per GB) | GPU training, inference |
 | DDR5 | ~50 GB/s per channel (est.) | ~80 ns | 128 GB per DIMM | Moderate | CPU host memory, KV cache offload |
 | LPDDR5 / LPDDR5X | Lower than DDR5 | Similar to DDR5 | 16–32 GB per package | Low | Edge, mobile, embedded |
 | CXL-attached DRAM | PCIe Gen5 x16 (~64 GB/s) | ~200–300 ns (est.) | Scalable (pooled) | Moderate | Memory pooling, disaggregation |
-| Flash / NVMe | NVMe SSD: ~14 GB/s (Gen5 x4) | ~10–100 µs | TB-scale | Low (idle) | Checkpoint, dataset, cold storage |</div>
+| Flash / NVMe | NVMe SSD: ~14 GB/s (Gen5 x4) | ~10–100 µs | TB-scale | Low (idle) | Checkpoint, dataset, cold storage |
+</div>
       Table MC.1: Memory technology bandwidth, latency, capacity, and use cases. Bandwidth values are estimates where not explicitly documented.
 
       ## Memory Controller Features

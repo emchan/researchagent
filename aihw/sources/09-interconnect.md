@@ -10,7 +10,8 @@
       </div>
 
       ## Interconnect Comparison
-      <div class="tablewrap scrollmax freeze-first">| Interconnect | Bandwidth (per link) | Latency | Use Case | Bottlenecks |
+      <div class="tablewrap scrollmax freeze-first">
+      | Interconnect | Bandwidth (per link) | Latency | Use Case | Bottlenecks |
 |---|---|---|---|---|
 | PCIe Gen5 x16 | ~64 GB/s (unidirectional) | ~1 µs | CPU-GPU, CPU-NIC, CPU-NVMe | Lane count, shared root complex, NUMA |
 | PCIe Gen6 x16 | ~128 GB/s (unidirectional) | ~1 µs | Next-gen CPU-GPU | Signal integrity, retimers |
@@ -23,7 +24,8 @@
 | ICI (TPU Ironwood) | 200 GB/s (per link) | Not documented | TPU chip-to-chip | Pod topology (9,216 chips) |
 | NeuronLink (Trainium) | Not documented | Not documented | Trainium chip-to-chip | Cluster scale |
 | InfiniBand NDR | 400 Gb/s (~50 GB/s) | ~1 µs | Scale-out network | Switch topology, congestion |
-| Ethernet (RoCE, Spectrum-X) | 400 Gb/s (~50 GB/s) | ~1–5 µs | Scale-out network | Congestion, PFC, ECN |</div>
+| Ethernet (RoCE, Spectrum-X) | 400 Gb/s (~50 GB/s) | ~1–5 µs | Scale-out network | Congestion, PFC, ECN |
+</div>
       Table IC.1: Interconnect bandwidth and latency across CPU-device and device-device links. Bandwidth values from vendor specs; latency estimates where not documented.
 
       ## Bottleneck Mitigation Strategies

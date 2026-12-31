@@ -10,7 +10,8 @@ Foundry matrix / Table FD.1 — foundry process nodes and logic-cell types
 | Samsung Foundry | 4LPP, 3GAP, 2GAP check | High-density, low-power | DRC, LVS, ERC | NBTI, PBTI, HCI, TDDB | Exynos, future AI accelerators |
 | GlobalFoundries | 12LP, 12LP+, 14LPP check | Low-power, RF, analog | DRC, LVS | NBTI, HCI | Edge AI, IoT, embedded |
 | UMC | 14nm, 22nm, 28nm check | Low-power, high-density | DRC, LVS | NBTI, HCI | Edge AI, microcontrollers |
-| SMIC | 14nm, 28nm, N+1, N+2 check | Low-power, high-density | DRC, LVS | NBTI, HCI | China AI accelerators (export-controlled) |</div>
+| SMIC | 14nm, 28nm, N+1, N+2 check | Low-power, high-density | DRC, LVS | NBTI, HCI | China AI accelerators (export-controlled) |
+</div>
 Table FD.1: Foundry process nodes and logic-cell types. Process node names and availability vary by vendor; check current PDK documentation.
 
 ## What ships on what node (2026 snapshot)

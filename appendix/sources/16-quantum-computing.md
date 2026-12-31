@@ -124,9 +124,9 @@ better too, so every quantum-advantage claim must be re-checked against them.
 3. A startup promises a quantum LLM in 2027. Using Chapters 3–5 plus this chapter, list
    two independent reasons for skepticism.
 
-**Go deeper in researchagent:** [`disruptive`](../disruptive/README.md) tracks quantum
-claims with evidence labels; [`hwaccel`](../hwaccel/README.md) documents GPU simulation of
-quantum circuits; [`tensorverify`](../tensorverify/README.md) covers verification, the
+**Go deeper in researchagent:** [`disruptive`](../disruptive/index.html) tracks quantum
+claims with evidence labels; [`hwaccel`](../hwaccel/index.html) documents GPU simulation of
+quantum circuits; [`tensorverify`](../tensorverify/index.html) covers verification, the
 field quantum software most conspicuously lacks.
 
 <div class="takeaways"><strong>Takeaways — Ch 16</strong>

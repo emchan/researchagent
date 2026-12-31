@@ -1,5 +1,5 @@
 # Application taxonomy + realistic workflows
-Applications are classified on two axes: **deployment status** (shipped product / pilot / research prototype / proposed) and **decision stakes** (whether an incorrect action is reversible, whether a human is in the approval loop, and whether the domain is regulated). The taxonomy below keeps the seven domains this project owns distinct from the infrastructure layer owned by [agentic-ecosystem](../agentic-ecosystem/README.md).
+Applications are classified on two axes: **deployment status** (shipped product / pilot / research prototype / proposed) and **decision stakes** (whether an incorrect action is reversible, whether a human is in the approval loop, and whether the domain is regulated). The taxonomy below keeps the seven domains this project owns distinct from the infrastructure layer owned by [agentic-ecosystem](../agentic-ecosystem/index.html).
 
 Application taxonomy / Table 2 — status × stakes
 

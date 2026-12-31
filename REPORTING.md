@@ -398,3 +398,19 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   per-paper summaries, per-repository findings, project-specific schemas, vendor checks,
   safety restrictions, scope boundaries, and crosswalks remain in the subproject README and
   apply in addition to this baseline.
+
+## Directive 2026-12-31: cross-project links must target rendered pages
+
+- Links between subprojects (sources and generators) must point at the **rendered page**
+  (`../<project>/index.html`, optionally `#anchor`) — never at raw markdown sources
+  (`<project>/README.md`, `<project>/sources/NN-*.md`) and never at bare directories
+  (`../<project>/`). Raw `.md` targets serve as plain text/downloads to readers; bare
+  directory targets depend on server listing behaviour.
+- Relative link bases are written for the **rendered** page location (`<project>/index.html`),
+  not the source-file location. The evolution generator normalizes `../../` → `../` for
+  source-authored paths; do not rely on `../../` elsewhere.
+- Internal meta-files (PROGRESS.md) linked from a rendered page must use the correct relative
+  depth (`../PROGRESS.md` from a subproject page).
+- Applied 2026-12-31: source-level sed pass over all `*/sources/*.md` (README.md link targets
+  → index.html); academy/appendix/agentomics generators retargeted; build_index.py project URLs
+  → `<project>/index.html`, repository README → GitHub blob.

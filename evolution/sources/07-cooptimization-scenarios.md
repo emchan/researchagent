@@ -2,7 +2,7 @@
 
 ## How to read this chapter
 
-Each row is a path from [`disruptive`](../../disruptive/README.md). Columns are the stack layers
+Each row is a path from [`disruptive`](../../disruptive/index.html). Columns are the stack layers
 whose **preconditions must co-hold** for the path to materialize. A cell states the minimum true
 statement at that layer; `—` means the layer is not a binding precondition. Labels:
 `V` verified today, `A` announced, `S` speculative.
@@ -57,6 +57,6 @@ above is re-scored here — scoring stays in `disruptive`.
 
 ## References
 
-- Paths and timeframes: [disruptive](../../disruptive/README.md)
-- Verified correctness bar: [tensorverify](../../tensorverify/README.md)
-- Collectives/fabric primer: [academy Ch. 9](../../academy/sources/09-networking-and-collectives.md)
+- Paths and timeframes: [disruptive](../../disruptive/index.html)
+- Verified correctness bar: [tensorverify](../../tensorverify/index.html)
+- Collectives/fabric primer: [appendix Ch. 9](../../appendix/index.html#9-networking-and-collectives-how-many-gpus-act-like-one)

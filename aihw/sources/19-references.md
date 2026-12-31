@@ -1,16 +1,19 @@
 # References + Evidence Appendix
 
       ## Evidence Vocabulary
-      <div class="tablewrap scrollmax freeze-first">| Tag | Definition | Usage rule in this report |
+      <div class="tablewrap scrollmax freeze-first">
+      | Tag | Definition | Usage rule in this report |
 |---|---|---|
 | reported | Explicitly stated in a named source (vendor doc, standard, government filing, trade press). | Used with a reference number below; vendor claims kept neutral, dated. |
 | estimate | Inferred or numerically approximate; computed from other facts (e.g., bandwidth = lanes × rate × encoding). | Never presented as a vendor spec; arithmetic shown where possible. |
 | unverified | Claimed but not checked against authoritative evidence (single-source social posts, marketing without documentation). | Listed again in the Honest Gaps section (§gaps). |
-| check | Marker (inherited from the aihw README master table) meaning "must be verified before reliance". | Preserved in quoted table cells; treated as unresolved gaps. |</div>
+| check | Marker (inherited from the aihw README master table) meaning "must be verified before reliance". | Preserved in quoted table cells; treated as unresolved gaps. |
+</div>
       Table RF.1: Evidence vocabulary. Snapshot date 2026-12-08; web searches for this report ran 2026-12-08/09 (system clock rolled during generation).
 
       ## ISA / Programming-Model References
-      <div class="tablewrap scrollmax freeze-first">| # | Document | URL | Access status (2026-12-08/09) | Supports |
+      <div class="tablewrap scrollmax freeze-first">
+      | # | Document | URL | Access status (2026-12-08/09) | Supports |
 |---|---|---|---|---|
 | R1 | AMD "CDNA5" Instruction Set Architecture: Reference Guide (MI455X; 823–832 pp; July 2026; LLVM target gfx1250) | amd.com/…/amd-instinct-cdna5-instruction-set-architecture.pdf | resolved — search returned live PDF content (TOC, cache hierarchy, workgroup clusters, async transfer counters ASYNCcnt/TENSORcnt) | CDNA5 matrix instructions, FP4/FP6/FP8 conversions, block-scaled matmul, Tensor Data Mover, wave64/wave32 behavior (§systolic-arrays, §coherence-matrix) |
 | R2 | AMD CDNA3 (MI300X) ISA document (reported dated Aug 5, 2025 by third-party bibliography) | Expected pattern: amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/… | unverified — direct fetch timed out; exact URL not confirmed in this session | MI300X matrix-core semantics; cross-checked via tensorverify notes |
@@ -20,11 +23,13 @@
 | R6 | AWS Neuron documentation — Trainium2 architecture (NeuronCore-v3, 8 cores/chip, SBUF 224 MiB, HBM 96 GiB, NeuronLink) | awsdocs-neuron.readthedocs-hosted.com/…/trainium2.html | resolved — search returned live page content incl. Trainium1→2 comparison tables | Trainium memory/compute structure (§systolic-arrays, §on-chip-memory) |
 | R7 | AWS Trainium product page (Trainium3; Trainium4 "coming soon": 10x MXFP4, 5x MXFP8, 2x memory capacity, 5x bandwidth vs Trainium3; Trainium3SR SRAM decode system) | aws.amazon.com/ai/machine-learning/trainium | resolved — search returned live page content | Trainium3/4 roadmap claims (vendor, forward-looking) |
 | R8 | Google TPU model design considerations and optimization guide | developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide | reported via aihw fact base (PROGRESS.md); not re-fetched this session | TPU programming model, MXU usage guidance |
-| R9 | Linux kernel documentation — SME support for AArch64 (HWCAP2_SME, streaming mode ABI) | kernel.org/doc/html/v6.1/arm64/sme.html | resolved — search returned live page content | OS/driver exposure of SME (§coherence, §vector-scalar) |</div>
+| R9 | Linux kernel documentation — SME support for AArch64 (HWCAP2_SME, streaming mode ABI) | kernel.org/doc/html/v6.1/arm64/sme.html | resolved — search returned live page content | OS/driver exposure of SME (§coherence, §vector-scalar) |
+</div>
       Table RF.2: ISA / programming-model references with access status. "resolved" = content observed via web search/fetch on 2026-12-08/09; "unverified" = URL or content not confirmed.
 
       ## Web Sources (fact base, accessed 2026-12-08 per PROGRESS.md unless noted)
-      <div class="tablewrap scrollmax freeze-first">| # | Source | Supports | Status |
+      <div class="tablewrap scrollmax freeze-first">
+      | # | Source | Supports | Status |
 |---|---|---|---|
 | R10 | techpowerup.com/342049 — Vera Rubin NVL144 supply-chain report | 144 Rubin GPUs w/ HBM4, 88-core Vera CPUs, ConnectX-9, NVLink6; production 2026 | reported |
 | R11 | techpowerup.com/350947 — Rubin GPU die annotation | 288 GB HBM4 via 12-high stacks; up to 22 TB/s peak per GPU; 2.8x HBM3E | reported |
@@ -43,7 +48,8 @@
 | R24 | fortune.com (2026-10-31), GPU Smith PDF, datacentres.com, walnutinvest, io-fund | 2026 hyperscaler capex guidance: combined ~$700–828B; Amazon ~$220B, Alphabet up to $205B, Microsoft ~$170B (cut on third-party DC delays), Meta up to $145B, SpaceX up to $88B; H1 2026 actual $301B across Big 4 — ranges differ by scope | reported |
 | R25 | fool.com (2026-03-24), intuitionlabs.ai, yahoo finance, digitimes, indiekings, warren.senate.gov (via secondary), phoronix (via daily.dev), X posts (PhotonCap, HotAisle, InstLatX64, OGAWA) | Accessed 2026-12-09 (web search). Nvidia–Groq: $20B deal announced Christmas Eve 2025 (structure: non-exclusive IP license + hiring of Jonathan Ross, Sunny Madra, engineering staff; $17B per Reuters/NYT vs $20B per Senate/Axios); DOJ information demand + Warren/Blumenthal Senate letter 2026-03-20 ("reverse acquihire", ~90% GPU share concern); Groq 3 LPX debuted at GTC 2026: 256 LPUs, liquid-cooled rack, part of Vera Rubin platform (GPUs for training/prefill, LPUs for decode); CDNA5 ISA publication (Jul 2026, gfx1250 upstream in mainline Linux AMDGPU/AMDKFD + LLVM) | reported (multiple independent trade sources) / deal-value discrepancy noted |
 | R26 | chipstrat newsletter, arXiv 2610.07094, news.sulat.com, mlq.ai, juansync7, tensorcore.si, katonic.ai | Groq LPU (SRAM-only, deterministic scheduling, functional slicing); Cerebras IPO $40B+ market cap, 750 MW inference agreement in 2026 registration statement, wafer-scale SRAM claims (vendor-flavored); SambaNova SN40L three-tier memory (520 MiB PMU SRAM + 64 GiB HBM + up to 1.5 TiB DDR); d-Matrix Corsair DIMC (SRAM+LPDDR5X, $275M at $2B, full production since June 2026, acquired GigaIO); Tenstorrent/Etched/Positron/Rebellions/FuriosaAI on-prem catalog | reported / unverified (vendor-flavored claims) |
-| R27 | aihw README master memory table (this repository); REPORTING.md shared scaffolding; aihw PROGRESS.md fact base | Memory-technology row structure, evidence vocabulary, ZAM≠zram / NVMe≠DRAM / CXL=transport distinctions; scaffolding requirements | local fact base |</div>
+| R27 | aihw README master memory table (this repository); REPORTING.md shared scaffolding; aihw PROGRESS.md fact base | Memory-technology row structure, evidence vocabulary, ZAM≠zram / NVMe≠DRAM / CXL=transport distinctions; scaffolding requirements | local fact base |
+</div>
       Table RF.3: Web sources supporting the fact base. Access dates: 2026-12-08 (PROGRESS.md fact base) and 2026-12-09 (five web searches run during generation). No source was paywalled-bypassed; social-media-only claims remain tagged <span class="tag tag-unverified">unverified</span>.
 
 <div class="takeaways"><strong>Takeaways — References + Evidence Appendix</strong>

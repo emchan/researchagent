@@ -1518,7 +1518,7 @@ footer{padding:16px 24px;color:var(--mut);font-size:12px;border-top:1px solid va
 </style></head><body>
 <p class="backlink"><a href="../index.html">← Repository index</a></p>
 <header><h1>Non-CUDA Hardware Optimization — Interactive Findings</h1>
-<p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p><p><strong>Foundation:</strong> new to GPU/kernel basics? Start with the <a href="../academy/">Academy</a> (Ch. 2 GPUs, Ch. 3 numbers, Ch. 6 kernels, plus the Kernel Academy track).</p></header>
+<p>__N__ findings · __P__ projects · __B__ backends · __A__ commit authors — generated from findings.db, cross-checked against all docs/software/*.md, and combined with the supporting docs. Fully self-contained: no external JS, CSS, fonts or images.</p><p><strong>Foundation:</strong> new to GPU/kernel basics? Start with the <a href="../academy/index.html">Academy</a> (Ch. 2 GPUs, Ch. 3 numbers, Ch. 6 kernels, plus the Kernel Academy track).</p></header>
 <nav id=tabs>
   <button class=on data-tab=summary>Executive summary</button>
   <button data-tab=findings>Findings table</button>

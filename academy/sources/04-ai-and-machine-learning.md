@@ -69,9 +69,9 @@ models, data, and compute grow — explain why frontier AI is an industrial-scal
 3. Why is it misleading to say a trained model "understands" in the same way a student
    does? What *has* it actually captured?
 
-**Go deeper in researchagent:** [`llm`](../llm/README.md) tracks architectures and
-benchmarks; [`applications`](../applications/README.md) evaluates real-world uses and
-their failure modes; [`tensorverify`](../tensorverify/README.md) asks what can be *proved*
+**Go deeper in researchagent:** [`llm`](../llm/index.html) tracks architectures and
+benchmarks; [`applications`](../applications/index.html) evaluates real-world uses and
+their failure modes; [`tensorverify`](../tensorverify/index.html) asks what can be *proved*
 about these systems.
 
 <div class="takeaways"><strong>Takeaways — Ch 4</strong>

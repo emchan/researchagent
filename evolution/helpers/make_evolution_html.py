@@ -263,7 +263,7 @@ def main():
 <header class="book">
 <p class="backlink"><a href="../index.html">← Repository index</a></p>
 <h1>Evolution — how the stack actually evolves</h1>
-<p class="subtitle">The grounding layer: for every future path in <a href="../disruptive/">disruptive</a>,
+<p class="subtitle">The grounding layer: for every future path in <a href="../disruptive/index.html">disruptive</a>,
 what must be true at each level of the stack (CPU, GPU, memory, interconnect, applications,
 ecosystem) — and where co-optimization across levels can occur.</p>
 </header>
@@ -274,7 +274,7 @@ challenges catalogued by every sibling subproject to ground the horizon scan: ea
 the preconditions of a path (e.g., optical needs very large transfer volumes, limited shorelines,
 multi-datacenter cooperation; pooled memory needs memory prices staying high and large models
 dominating) and the co-optimization pairs that unlock it. Basics first: start with the
-<a href="../academy/">Academy</a>.</p>
+<a href="../academy/index.html">Academy</a>.</p>
 {sections}
 </main>
 <footer>

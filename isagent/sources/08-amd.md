@@ -95,7 +95,7 @@ From `instructionsets.com/amdgpu/categories/` (19 categories):
 
 - tensorverify: [`notes/mi300x-cdna3-isa.html`](../tensorverify/notes/mi300x-cdna3-isa.html), [`notes/cdna5-isa.html`](../tensorverify/notes/cdna5-isa.html), [`notes/intel-amx.html`](../tensorverify/notes/intel-amx.html),
   [`notes/arm-sme.html`](../tensorverify/notes/arm-sme.html), [`notes/trainium-arch.html`](../tensorverify/notes/trainium-arch.html).
-- hwaccel: ROCm/HIP kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/README.md).
+- hwaccel: ROCm/HIP kernel dispatch -> [`../hwaccel/README.md`](../hwaccel/index.html).
 - aihw: AMD memory hierarchy / coherence -> [`../aihw/`](../aihw/index.html).
 
 ## 8.6 RDNA 3 MES firmware architecture doc (GPUOpen, 2024) `[verified]`

@@ -385,8 +385,7 @@ def main():
         f'<li><a href="#{hid}">{html.escape(re.sub(r"[*_`]", "", t))}</a></li>'
         for t, hid, _, _ in chapters)
     foundation_rows = "".join(
-        f'<tr><td><a href="../{slug}/">{slug}</a> '
-        f'(<a href="../{slug}/README.md">README</a>)</td><td>{where}</td></tr>'
+        f'<tr><td><a href="../{slug}/index.html">{slug}</a></td><td>{where}</td></tr>'
         for slug, where in FOUNDATION_ROWS)
     intro = f"""<div class="figcap-top"><b>Table 0.1:</b> Foundation map — where each researchagent subproject starts</div>
 <div class="tablewrap"><table><colgroup><col style="min-width:170px"><col style="min-width:300px"></colgroup>
@@ -422,8 +421,8 @@ Linux, and quantum computing. The academy keeps brief overviews and points here.
 <main>
 <p class="foundation-note"><strong>Appendix.</strong> Moved deep-dive material lives here; the academy keeps brief overviews and points to this page. Every other
 researchagent subproject assumes these basics and links back here; if a term in
-<a href="../hwaccel/">hwaccel</a>, <a href="../isagent/">isagent</a>,
-<a href="../llm/">llm</a>, or any sibling report is unfamiliar, start with the matching
+<a href="../hwaccel/index.html">hwaccel</a>, <a href="../isagent/index.html">isagent</a>,
+<a href="../llm/index.html">llm</a>, or any sibling report is unfamiliar, start with the matching
 chapter below. The style is Feynman-like: one idea at a time, a plain analogy, a tiny
 worked example you can check by hand, and questions to test yourself before moving on.</p>
 {intro}

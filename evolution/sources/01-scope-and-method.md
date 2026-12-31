@@ -2,27 +2,27 @@
 
 ## Why this subproject exists
 
-[`disruptive`](../../disruptive/README.md) answers *what might happen, when, and how
+[`disruptive`](../../disruptive/index.html) answers *what might happen, when, and how
 disruptive it could be*. That horizon view is necessarily speculative at the edges. **evolution**
 answers the companion question: *what must be true, at which layer of the stack, for each path to
 materialize?* It considers **all** projects — CPU, GPU, memory, interconnect, applications,
 ecosystem — and uses their architectures and current challenges to put boundaries around what is
 plausible. Evolution is the **bridge layer**: it takes the paths identified in `disruptive` and
-grounds them in the concrete constraints catalogued by [`hwaccel`](../../hwaccel/README.md),
-[`isagent`](../../isagent/README.md), [`aihw`](../../aihw/README.md),
-[`tensorverify`](../../tensorverify/README.md), [`llm`](../../llm/README.md),
-[`applications`](../../applications/README.md), and
-[`agentic-ecosystem`](../../agentic-ecosystem/README.md).
+grounds them in the concrete constraints catalogued by [`hwaccel`](../../hwaccel/index.html),
+[`isagent`](../../isagent/index.html), [`aihw`](../../aihw/index.html),
+[`tensorverify`](../../tensorverify/index.html), [`llm`](../../llm/index.html),
+[`applications`](../../applications/index.html), and
+[`agentic-ecosystem`](../../agentic-ecosystem/index.html).
 
 Division of labour (canonical homes):
 
 | Question | Canonical home |
 |---|---|
-| What might happen, when, how disruptive? | [`disruptive`](../../disruptive/README.md) |
+| What might happen, when, how disruptive? | [`disruptive`](../../disruptive/index.html) |
 | What must be true for it to happen (preconditions, boundaries)? | **evolution** (this project) |
 | What do current architectures actually do? | hwaccel / isagent / aihw |
 | What is correct / verified? | tensorverify |
-| What are the basics? | [`academy`](../../academy/README.md) |
+| What are the basics? | [`academy`](../../academy/index.html) |
 
 ## The method: preconditions, not predictions
 
@@ -52,5 +52,5 @@ layers that, if evolved together, unlock paths that neither unlocks alone.
 ## References
 
 - Shared reporting convention: [REPORTING.md](../../REPORTING.md)
-- Horizon scan (paths): [disruptive](../../disruptive/README.md)
-- Foundation basics: [academy](../../academy/README.md)
+- Horizon scan (paths): [disruptive](../../disruptive/index.html)
+- Foundation basics: [academy](../../academy/index.html)

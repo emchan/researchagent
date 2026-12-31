@@ -10,7 +10,8 @@ Coherence matrix / Table CM.1 — coherence and memory-ordering across hardware 
 | NVIDIA H100 (single GPU) | No (software-managed) | SM, device | Non-coherent | PCIe (non-coherent) | NVLink (coherent) | NIC (non-coherent) | N/A | Multi-die (NV-HBI) | N/A |
 | NVIDIA GH200 (Grace-Hopper) | Yes | CPU-GPU | NVLink-C2C | Coherent (NVLink-C2C) | NVLink (coherent) | Coherent | Yes (Grace NUMA) | Yes | N/A |
 | Google TPU Ironwood | No (explicit data movement) | Chip, pod | Non-coherent | Host interface | ICI (200 GB/s per link) | NIC | Pod-scale (9,216 chips) | Dual-chiplet | N/A |
-| AWS Trainium3 | No (explicit data movement) | Chip, cluster | Non-coherent | Host interface | NeuronLink | Elastic Fabric Adapter | Cluster-scale | Not documented | N/A |</div>
+| AWS Trainium3 | No (explicit data movement) | Chip, cluster | Non-coherent | Host interface | NeuronLink | Elastic Fabric Adapter | Cluster-scale | Not documented | N/A |
+</div>
 Table CM.1: Coherence and memory-ordering across hardware designs. Coherence scope, protocol, and interconnect details from vendor documentation; protocol states are detailed in the [coherence chapter](#coherence) (MESI/MESIF/MOESI/CXL/NVLink-C2C).
 
 ## How to read this matrix

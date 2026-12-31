@@ -87,13 +87,15 @@
       </div>
 
       ## 2026 Hardware Snapshot
-      <div class="tablewrap scrollmax freeze-first">| Vendor | Product | Key Specs | Status | Evidence |
+      <div class="tablewrap scrollmax freeze-first">
+      | Vendor | Product | Key Specs | Status | Evidence |
 |---|---|---|---|---|
 | NVIDIA | Vera Rubin NVL144 | 144 Rubin GPUs w/ HBM4, 88-core Vera CPUs, ConnectX-9, NVLink6; 3.6 EF FP4 inference, 1.2 EF FP8 training; 13 TB/s HBM4 aggregate, 260 TB/s NVLink6 | Volume production 2026 reported | techpowerup.com/342049, datacenterdynamics |
 | AMD | MI400/Helios | 72x MI455X + 18 Venice EPYC CPUs per rack, 31 TB HBM4, ~2.9–3 EF FP4; Pensando networking | Launched July 23, 2026; shipments end Q3 2026 reported | Advancing AI keynote, nowosci.ai, fierce-network |
 | Google | TPU Ironwood (7th gen) | 192 GiB HBM ~7.37 TB/s per chip, 2 TensorCores (four 256x256 MXU arrays), 4 SparseCores, 6 ICI links @ 200 GB/s; 2,307 TFLOPS BF16 / 4,614 TFLOPS FP8 per chip | Shipping; pods up to 9,216 chips reported | vlsi.kr, arXiv 2606.15870, mlq.ai |
 | AWS | Trainium3 | 144 GB HBM3e, 4.9 TB/s bandwidth, 2.52 PFLOPS MXFP8/MXFP4 per chip | Shipping reported | builder.aws.com, acecloud.ai |
-| HBM4 suppliers | Samsung, SK Hynix, Micron | Samsung 11.7 Gbps (scalable to 13), 3.3 TB/s per stack = 2.7x HBM3E; SK Hynix 50% market share Q2 2026; Micron 36 GB 12-high >2.8 TB/s | Samsung commercial Feb 2026; Samsung 2027 HBM sold out reported | news.samsung.com, siliconanalysts, Counterpoint |</div>
+| HBM4 suppliers | Samsung, SK Hynix, Micron | Samsung 11.7 Gbps (scalable to 13), 3.3 TB/s per stack = 2.7x HBM3E; SK Hynix 50% market share Q2 2026; Micron 36 GB 12-high >2.8 TB/s | Samsung commercial Feb 2026; Samsung 2027 HBM sold out reported | news.samsung.com, siliconanalysts, Counterpoint |
+</div>
       Table ES.1: 2026 major AI hardware releases and specifications. All data from vendor announcements and trade press 2026-12-08.
 
       ## Documentation vs. Verification Status

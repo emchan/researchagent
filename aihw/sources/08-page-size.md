@@ -8,7 +8,8 @@ Page-size matrix / Table PS.1 — page size and address translation across compo
 | x86-64 CPU | 4 KiB | 2 MiB, 1 GiB | 4 KiB, 2 MiB, 1 GiB | 4-level or 5-level paging | OS (buddy allocator) | 4-level / 5-level | 64-entry L1, 1536-entry L2 | Page (4 KiB, 2 MiB, 1 GiB) |
 | Arm64 CPU | 4 KiB, 16 KiB, 64 KiB | 2 MiB, 512 MiB (config) | 4 KiB, 16 KiB, 64 KiB, 2 MiB | 4-level paging | OS (buddy allocator) | 4-level | Implementation-dependent | Page (4 KiB, 16 KiB, 64 KiB) |
 | NVIDIA GPU | 2 MiB (prefer) | 2 MiB or larger | 2 MiB (cudaMalloc* GPU-resident) | GPU virtual address space | CUDA runtime | GPU page tables | GPU TLB | 2 MiB (cudaMallocManaged) |
-| CXL-attached memory | 4 KiB (CPU page) | 2 MiB (huge pages) | 4 KiB, 2 MiB | CXL physical address | OS (DAX, pmem) | CXL page tables | CXL TLB | Page (migration via CXL) |</div>
+| CXL-attached memory | 4 KiB (CPU page) | 2 MiB (huge pages) | 4 KiB, 2 MiB | CXL physical address | OS (DAX, pmem) | CXL page tables | CXL TLB | Page (migration via CXL) |
+</div>
 Table PS.1: Page-size and address-translation across components. Base page sizes from architecture documentation; large-page support varies by OS and hardware. TLB entry counts in the x86-64 row are representative, not per-microarchitecture constants — verify against the specific part before using them in performance claims.
 
 ## Address Translation and Migration

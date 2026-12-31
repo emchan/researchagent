@@ -84,5 +84,5 @@ market guidance is that products typically follow a spec by 1–2 years (UALink 
 - JEDEC — https://www.jedec.org/
 - UEC — https://ultraethernet.org/ (spec history: https://ultraethernet.org/specification-history/) ; UALink — https://www.ualink.org/ (spec: https://ualinkconsortium.org/specification/)
 - Facility/grid/capacity-price checklist incl. ERCOT/PJM figures (canonical home): [agentic-ecosystem Ch. 14](../../agentic-ecosystem/index.html#ch14-checklist) ; rack power by generation: [Ch. 10](../../agentic-ecosystem/index.html#ch10-power)
-- Token price matrix with fetch dates: [agentomics Ch. 4](../../agentomics/README.md)
-- Horizon findings being grounded: [disruptive](../../disruptive/README.md)
+- Token price matrix with fetch dates: [agentomics Ch. 4](../../agentomics/index.html)
+- Horizon findings being grounded: [disruptive](../../disruptive/index.html)

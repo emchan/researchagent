@@ -37,7 +37,8 @@ for k in range(K):
       <p class="caption">Code SY.1: Simplified systolic array dataflow. Real implementations (TPU, Groq) use weight-stationary or output-stationary variants to reduce data movement.
 
       ## Matrix Engine Comparison
-      <div class="tablewrap scrollmax freeze-first">| Architecture | Engine | Tile Shape | Precision | Peak Throughput | Memory |
+      <div class="tablewrap scrollmax freeze-first">
+      | Architecture | Engine | Tile Shape | Precision | Peak Throughput | Memory |
 |---|---|---|---|---|---|
 | Google TPU Ironwood | 2 TensorCores (four 256x256 MXU arrays) | 256x256 BF16 | BF16, FP8 | 2,307 TFLOPS BF16 / 4,614 TFLOPS FP8 per chip | 192 GiB HBM ~7.37 TB/s |
 | NVIDIA Hopper H100 | Tensor cores (MMA) | 16x8x16 FP8, 16x8x8 BF16 | FP8, BF16, TF32, FP64 | ~3,960 TFLOPS FP8 (with sparsity) | 80 GB HBM3 ~3.35 TB/s |
@@ -45,7 +46,8 @@ for k in range(K):
 | AMD CDNA5 (MI455X / gfx1250) | WMMA (V_WMMA_*) | 16x16x{4,32,64,128}; sparse V_SWMMAC_* 16x16x{64,128} | FP8/BF8, FP6/BF6, FP4 (block-scaled), BF16, F16, F32 | not publicly documented per-GPU | HBM4 (MI455X) |
 | Intel Xeon (AMX) | TMUL (Tile Matrix Multiply Unit) | 8 tiles per core, 1 KB each (16x64 int8/bf16) | INT8, BF16 | ~1 TFLOP per core (est.) | DDR5, L2/L3 cache |
 | Arm SME | Outer-product instructions | Scalable vector length (SVL) | BF16, FP16, INT8 | Implementation-dependent | ZA matrix storage, SVE registers |
-| AWS Trainium3 | NeuronCore-v3 matrix engines | Not publicly documented | MXFP8, MXFP4, BF16 | 2.52 PFLOPS MXFP8/MXFP4 per chip | 144 GB HBM3e, 4.9 TB/s |</div>
+| AWS Trainium3 | NeuronCore-v3 matrix engines | Not publicly documented | MXFP8, MXFP4, BF16 | 2.52 PFLOPS MXFP8/MXFP4 per chip | 144 GB HBM3e, 4.9 TB/s |
+</div>
       Table SY.1: Matrix engine architectures across vendors. Peak throughput values from vendor specs; tile shapes from ISA documentation where available.
 
       ## Numerics and Precision

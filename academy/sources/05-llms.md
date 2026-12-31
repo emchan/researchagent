@@ -78,8 +78,8 @@ how flat or peaked that distribution is (low = deterministic, high = adventurous
    distribution, in one sentence?
 3. Why can an LLM write plausible Python yet miscount the letters in "strawberry"?
 
-**Go deeper in researchagent:** [`llm`](../llm/README.md) surveys architectures and
-trends properly; [`agentic-ecosystem`](../agentic-ecosystem/README.md) covers agents,
+**Go deeper in researchagent:** [`llm`](../llm/index.html) surveys architectures and
+trends properly; [`agentic-ecosystem`](../agentic-ecosystem/index.html) covers agents,
 serving, and cost; the Kernel Academy track (in this subproject) derives attention and
 KV-cache kernels operation by operation.
 

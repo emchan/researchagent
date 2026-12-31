@@ -14,7 +14,7 @@ sibling analyses (`tensorverify`, `aihw`, `hwaccel`, `llm`, `disruptive`, `appli
 - **explicit gap marks** where documentation is proprietary, unavailable, or not checked.
 
 It is the *lookup* companion. **Formal semantics / correctness use of these facts stays in
-`tensorverify`** (see [tensorverify/README.md](../tensorverify/README.md)); hardware mechanisms
+`tensorverify`** (see [tensorverify/README.md](../tensorverify/index.html)); hardware mechanisms
 (memory ordering, coherence, NUMA, chiplets) stay in `aihw`; real-repository kernel/dispatch
 evidence stays in `hwaccel`. This atlas describes; it does not replace those canonical sources.
 

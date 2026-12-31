@@ -11,7 +11,7 @@ Observable today (`verified`):
 
 - **HBM generations set the throughput ceiling.** HBM2e→HBM3→HBM3e raises per-stack bandwidth;
   JEDEC standards (JESD238 JESD27-4 lineage) and vendor stacks are the canonical record
-  ([aihw](../../aihw/README.md) memory-controller section). The HBM4 step is now documented:
+  ([aihw](../../aihw/index.html) memory-controller section). The HBM4 step is now documented:
   JEDEC published JESD270-4 in April 2025 (2,048-bit interface, 32 channels, 8 Gb/s baseline
   → ~2 TB/s per stack), and all three DRAM makers ship or sample faster parts — Samsung claims
   up to 13 Gb/s (~3.3 TB/s per stack, 24–36 GB 12-high), SK hynix reports >10 Gb/s, Micron
@@ -88,4 +88,4 @@ HBM/KV capacity rather than per-device locality. The pair is the watch item, not
 - CXL Consortium (spec + members) — https://www.computeexpresslink.org/
 - JEDEC (HBM standards; JESD270-4 HBM4, April 2025) — https://www.jedec.org/
 - Memory tier table + pooled-memory shipping record (canonical home): [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-tiers)
-- Memory hierarchy basics: [academy Ch. 1/6](../../academy/README.md)
+- Memory hierarchy basics: [academy Ch. 1/6](../../academy/index.html)

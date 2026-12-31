@@ -72,18 +72,18 @@ per-sandbox cost, cost per solved task, and the hardware/system levers that move
 <h1>Agentomics — the economics of the agentic economy</h1>
 <p class="subtitle">The amalgamation of "the economics of intelligence": what a token costs, what an
 agent costs to run, and what a solved task costs — with dated primary-source pricing and a
-reproducible cost model. Sits beside <a href="../agentic-ecosystem/">agentic-ecosystem</a>
-(fleet/rack TCO) and <a href="../llm/">llm</a> (model-side mechanisms).</p>
+reproducible cost model. Sits beside <a href="../agentic-ecosystem/index.html">agentic-ecosystem</a>
+(fleet/rack TCO) and <a href="../llm/index.html">llm</a> (model-side mechanisms).</p>
 </header>
 <main>
 <p class="foundation-note"><strong>Reading order.</strong> The overview chapter states the cost
 model and provider matrix; source chapters carry the dated primary-source pricing tables
-(e.g. <a href="../agentomics/sources/05-prices-openai.md">OpenAI list prices</a>). Interactive
+(e.g. <a href="index.html#openai-api-prices--fetched-2026-12-22-platformopenaicomdocspricing">OpenAI list prices</a>). Interactive
 curves live in <a href="infographics.html">infographics.html</a>; the fleet/rack TCO calculator
 (fleet/rack capex+opex, cost per million tokens, break-even) lives in
 <a href="tco-calculator.html">tco-calculator.html</a> (moved from the agentic-ecosystem
 appendix, which now points here); wave history in
-<a href="PROGRESS.md">PROGRESS.md</a>.</p>
+<a href="../PROGRESS.md">PROGRESS.md</a>.</p>
 {sections}
 </main>
 <footer>

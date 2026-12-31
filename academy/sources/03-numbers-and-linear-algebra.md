@@ -80,7 +80,7 @@ means streaming the *entire weight matrix* past the arithmetic units.
 3. A model has 70 billion parameters stored in BF16. How many gigabytes is that, roughly,
    and why does that number haunt every [LLM](../llm/index.html) inference discussion?
 
-**Go deeper in researchagent:** [`tensorverify`](../tensorverify/README.md) proves what
+**Go deeper in researchagent:** [`tensorverify`](../tensorverify/index.html) proves what
 these operations compute exactly, bit for bit; the Kernel Academy track's sections 1–3
 walk GEMM variants end-first.
 

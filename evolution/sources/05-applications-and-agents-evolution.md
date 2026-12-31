@@ -4,7 +4,7 @@
 
 The application layer is where value is captured and where tolerance for infrastructure change is
 lowest. Agent runtimes, agentic capacity (racks of small nodes — see
-[`agentic-ecosystem`](../../agentic-ecosystem/README.md)), and on-device LLMs
+[`agentic-ecosystem`](../../agentic-ecosystem/index.html)), and on-device LLMs
 ([llama.cpp](https://github.com/ggml-org/llama.cpp), [MLX](https://github.com/ml-explore/mlx))
 each impose different demands on the layers below: latency budgets, memory residency, batch shapes.
 
@@ -65,9 +65,9 @@ Observable today (`verified`):
 
 ## References
 
-- agentic ecosystem deep dive: [agentic-ecosystem](../../agentic-ecosystem/README.md) — workload anatomy (Ch. 16), reference rack designs (Ch. 15), first-principles limits (Ch. 10), memory tiers (Ch. 12)
-- agentomics cost-per-solved-task formula + token price matrix: [agentomics](../../agentomics/README.md) (Ch. 3–4; price fetches dated 2026-12-22/29)
+- agentic ecosystem deep dive: [agentic-ecosystem](../../agentic-ecosystem/index.html) — workload anatomy (Ch. 16), reference rack designs (Ch. 15), first-principles limits (Ch. 10), memory tiers (Ch. 12)
+- agentomics cost-per-solved-task formula + token price matrix: [agentomics](../../agentomics/index.html) (Ch. 3–4; price fetches dated 2026-12-22/29)
 - llama.cpp — https://github.com/ggml-org/llama.cpp
 - MLX — https://github.com/ml-explore/mlx
 - vLLM (serving stack) — https://github.com/vllm-project/vllm
-- Application domains + benchmarks: [applications](../../applications/README.md)
+- Application domains + benchmarks: [applications](../../applications/index.html)
