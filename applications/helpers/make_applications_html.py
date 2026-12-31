@@ -187,7 +187,7 @@ CHROME = r"""<div id="search-bar" role="search">
 <div id="ai-notice" role="note">⚠ AI generated — may contain mistakes. Verify important claims against the cited sources.</div>
 <div id="detail-bar" role="status" aria-live="polite"></div>"""
 SRCS = []
-TITLE = "Applications &amp; benchmarks for agentic AI — research report"
+TITLE = "Applications & benchmarks for agentic AI — research report"
 NAV = "Application chapters"
 SUB = "Domain applications: risk, science, code, media, robotics, edge."
 SOURCES = os.path.join(BASE, "sources")

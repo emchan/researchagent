@@ -3767,3 +3767,34 @@ Directive:
   researchagent-check-html @375,1600 = 0 FAIL; render audit 0 FAIL (table-wrap
   WARN = accepted class). Daily research-twin snapshot 2026-12-30 committed
   (identical to index.html) per the tracked daily-twin pattern.
+
+## 2026-12-30 — notes: latent steering literature + repos survey (user request)
+
+User noted https://latent-space-programming.github.io/ (CMU; published 2026-12-29; full paper "to be
+released soon"). **Latent Space Programming (LSP)**: frontier LLMs (Astra, Sol 6.2) write programs that
+inspect/modify the latent states of frozen generative models mid-generation — no retraining, weights fixed.
+Skills: feature transport, local denoising, attention steering, latent refinement, scene memory, sample
+reuse, motion planning. Modalities/models: video (MiniMax-H3), audio (AudioX-MAF), protein folding
+(ESMFold2), 3D virtual staining (CELL-Diff3D), robot policies (GR00T N1.6, pi0.5), images (Qwen-Image-2.1).
+Author-reported: Physics-IQ Verified i2v 39.8% -> 61.1% (Sol) / 64.9% (Astra) [not-checked — paper pending,
+no independent replication yet]. Related lineage: Weight-Space Programming (rikiyat.github.io blog),
+Latent Programmer (Hong et al., ICML 2021), Searching Latent Program Spaces (NeurIPS 2025),
+Latent Programming Horizons in Coding Agents (arXiv:2607.05188).
+
+Activation-steering lineage (survey compiled 2026-12-30, see chat): RepE (Zou et al., arXiv:2310.01405,
+repo andyzoujm/representation-engineering); ActAdd (Turner et al. 2023, arXiv:2308.10248); CAA (Rimsky
+et al. 2024); conditional activation steering / Programming Refusal (arXiv:2409.05907, ICLR 2025,
+IBM-Labs/activation-steering); learned steering — RePS (arXiv:2505.20809) [not-checked], HyperSteer
+(arXiv:2506.03292, stanfordnlp/axbench), PSR (arXiv:2605.03907) [not-checked]; surveys arXiv:2502.17601,
+2502.02716, 2502.19649; reliability critiques — Steering off Course (ACL 2025, 36 models/14 families:
+large variance, flawed generalization assumptions), NeurIPS 2024 generalisation study, AACL 2026
+steerability-signatures (separation metrics predict steerability); framing — "From Weights to Activations"
+(ACL 2026: steering as an adaptation paradigm); toolkit — AI Steerability 360 (ACL 2026 demo).
+Repos: andyzoujm/representation-engineering, IBM-Labs/activation-steering,
+steering-vectors/steering-vectors, rotalabs/rotalabs-steer, vgel/repeng, UKGovernmentBEIS/vllm-lens,
+ZJU-REAL/EasySteer (EMNLP 2026, vLLM), DLR-SC/style-vectors-for-steering-llms (EACL 2024),
+andrwlinx/steerlab, Mihaiii/llm_steer, EigenformAI/modulo (agents steering their own activations),
+la0ka1/diffusion-gen-from-rep (ICLR 2026, diffusion representation steering); curated list:
+dlmastery.github.io/steeringresearch.
+
+Pending: Wccftech GPNPU article note (URL not in hand).
