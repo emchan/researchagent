@@ -1,6 +1,5 @@
-# Ch 3
+# Chapter 3 — Where LLMs Are Headed
 
-<h1><strong>Chapter 3 — Where LLMs Are Headed</strong></h1>
 
 This chapter summarizes ancestral LLM mechanisms, traces the evolution of model design patterns, and discusses current research frontiers addressing key limitations.
 

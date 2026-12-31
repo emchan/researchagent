@@ -84,7 +84,7 @@ PAGE_JS = r"""
 <script>
 /* theme-aware chart text/grid colours: resolve at chart-creation time from the
    reader theme (html[data-theme]); the mermaid block re-renders on toggle but
-   Chart.js configs are built once per load, matching site-wide behaviour. */
+   Chart.js configs are built once per load; the shared reader_controls BEHAVIOR watcher refreshes them on theme toggle (2026-12-31). */
 (function(){var M=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
  window.__raDark=function(){var t=document.documentElement.getAttribute('data-theme');return t==='dark'||(t!=='light'&&!!(M&&M.matches));};
  window.__raInk=function(){return window.__raDark()?'#e8ecf5':'#17203a';};

@@ -1,4 +1,4 @@
-<h1><strong>Chapter 1 — Overview of Popular LLM Models</strong></h1>
+# Chapter 1 — Overview of Popular LLM Models
 
 This chapter introduces the major architectures that power today's most capable large language models, explains the core mathematics behind how they work, and provides a minimal PyTorch implementation.
 

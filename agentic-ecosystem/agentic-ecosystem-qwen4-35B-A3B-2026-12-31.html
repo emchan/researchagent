@@ -2077,6 +2077,59 @@ artifact into the reader's own decision process.
     if(e.key==='ra-layout'){d.setAttribute('data-layout','sidebar');sync();}
   });
   sync();
+  // scrollspy: highlight the outline entry for the section in view
+  try{
+    var st=document.createElement('style');
+    st.textContent='#outline a.active,#outline-nav a.active{background:var(--panel2,#e8edf3);color:var(--accent,#0b63d6);font-weight:600}';
+    document.head.appendChild(st);
+    var ol=document.querySelectorAll('#outline a[href^="#"],#outline-nav a[href^="#"]');
+    if(ol.length&&window.IntersectionObserver){
+      var byId={},curA=null;
+      ol.forEach(function(a){var id=a.getAttribute('href').slice(1);if(id&&!byId[id])byId[id]=a;});
+      var scrollActive=function(a){
+        try{
+          var nav=a.closest?a.closest('nav'):null;
+          while(nav&&nav!==document.body){
+            var s=getComputedStyle(nav);
+            if((s.overflowY==='auto'||s.overflowY==='scroll')&&nav.scrollHeight>nav.clientHeight){
+              a.scrollIntoView({block:'nearest'});return;
+            }
+            nav=nav.parentNode;
+          }
+        }catch(e){}
+      };
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){
+            var a=byId[e.target.id];
+            if(a&&a!==curA){
+              if(curA)curA.classList.remove('active');
+              a.classList.add('active');curA=a;scrollActive(a);
+            }
+          }
+        });
+      },{rootMargin:'-8% 0px -55% 0px',threshold:0});
+      Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+    }
+  }catch(err){}
+  // Chart.js theme reactivity: refresh charts when the reader theme toggles
+  try{
+    if(window.MutationObserver){
+      var applyCharts=function(){
+        try{
+          if(!window.Chart)return;
+          var dark=d.getAttribute('data-theme')==='dark';
+          Chart.defaults.color=dark?'#e8ecf5':'#17203a';
+          Chart.defaults.borderColor=dark?'#2a3550':'#d6deef';
+          document.querySelectorAll('canvas').forEach(function(c){
+            var ch=window.Chart.getChart?window.Chart.getChart(c):null;
+            if(ch)ch.update();
+          });
+        }catch(e){}
+      };
+      new MutationObserver(applyCharts).observe(d,{attributes:true,attributeFilter:['data-theme']});
+    }
+  }catch(err){}
 })();
 </script><div id="search-bar" role="search">
   <input id="sectionq" type="search" placeholder="Search sections…" aria-label="Search all sections" autocomplete="off">
@@ -2089,7 +2142,7 @@ artifact into the reader's own decision process.
 <script>
 /* theme-aware chart text/grid colours: resolve at chart-creation time from the
    reader theme (html[data-theme]); the mermaid block re-renders on toggle but
-   Chart.js configs are built once per load, matching site-wide behaviour. */
+   Chart.js configs are built once per load; the shared reader_controls BEHAVIOR watcher refreshes them on theme toggle (2026-12-31). */
 (function(){var M=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
  window.__raDark=function(){var t=document.documentElement.getAttribute('data-theme');return t==='dark'||(t!=='light'&&!!(M&&M.matches));};
  window.__raInk=function(){return window.__raDark()?'#e8ecf5':'#17203a';};

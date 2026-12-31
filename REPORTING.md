@@ -424,3 +424,15 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   scheme (applied 2026-12-31: academy quantum 16->7 after chapters 7-15/17-19 moved
   to appendix/agentic; agentic trailing chapters 40-44 renumbered to Ch 30-34).
 - README chapter-table rows (number + source filename) must stay in sync with the H1s.
+
+## Directive 2026-12-31: source title rule (outline extracts first `^# ` line)
+
+- Every source file must carry its chapter title as a markdown H1 (`# Title`) on the
+  first heading line. Do not use a raw HTML `<h1>` for chapter titles: the
+  generators' title extraction reads the first `^# ` line of the raw source, so a
+  raw-HTML h1 is invisible to the outline (llm ch 1 defect, fixed 2026-12-31).
+- Python/code comments starting with `# ` inside fenced blocks are fine as long as
+  the markdown H1 comes first in the file.
+- Chart.js theme colors resolve at chart creation; the shared reader_controls
+  BEHAVIOR watcher refreshes charts on theme toggle (2026-12-31). Keep chart
+  scripts guarded with `if(!window.Chart)`.

@@ -33,10 +33,6 @@ All sources are cited below with their original publication years and URLs where
       arXiv:2411.02265v3 — November 2024. 
       <i>389B total parameters, 52B activated per inference step; 256K context window.</i>
 
-    - **[A Survey of Large Language Models — v14 (2024)](https://arxiv.org/abs/2303.18223)** 
-      *Wayne Xin Zhao et al.*, arXiv:2303.18223v14 — Updated September 25, 2024. 
-      <i>Added latest LLMs and MoE-based architecture discussions to Section IV.</i>
-
     - **[llama.cpp — Open-source LLM inference engine](https://github.com/ggml-org/llama.cpp)** 
       *GGML.org Team*, ongoing 
       <i>Supports GPT-2, GPT-J/Neural, LLaMA 1–3, Mistral, Qwen, Phi, Falcon, and more. Exported in GGUF format.</i>
@@ -63,15 +59,6 @@ All sources are cited below with their original publication years and URLs where
       *Timetoact Group*, 2025 
       <i>Comprehensive benchmark comparison of LLMs in business automation tasks.</i>
 
-    - [Efficient Large Language Models: A Survey](https://arxiv.org/abs/2312.03863) 
-      *Zhongwei Wan et al.*, 2024 
-      arXiv:2312.03863v4 — Updated May 2024. 
-      <i>Comprehensive review of MoE, quantization, distillation, and other efficiency techniques.</i>
-
-    - [ChatGPT Alternative Solutions: Large Language Models Survey](https://arxiv.org/abs/2403.14469) 
-      *Hanieh Alipour, Nick Pendar, Kohinoor Roy*, 2024 
-      arXiv:2403.14469 — Published in NBIoT / MLCL / NMCO / ARIN / CSITA / ISPR / NATAP-2024.
-
     - **[On the Theoretical Limitations of Embedding-Based Retrieval](https://arxiv.org/abs/2508.21038v2)** (added 2026-12-12) 
       *Orion Weller, Michael Boratko, Iftekhar Naim, Jinhyuk Lee* (Google) — arXiv:2508.21038v2; v1 2025-08-28, v2 2026-03-12; accepted to ICLR'26. 
       <i>Connects learning-theory results to embedding dimension: the number of top-k document subsets a query can return is dimension-bounded; free-embedding experiments and the LIMIT stress-test dataset show state-of-the-art single-vector models fail even on simple queries. Primary: [PDF](https://arxiv.org/pdf/2508.21038v2).</i>
@@ -83,8 +70,6 @@ All sources are cited below with their original publication years and URLs where
     - **[Two Lines of Linear Algebra Just Broke the Biggest Assumption About AI](https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7)** [secondary] (added 2026-12-12) 
       *Tanmay Bansal* — 2026-12-04 (Medium, Artificial Intelligence in Plain English; member-only — intro accessible 2026-12-12). 
       <i>Popularization of Plato's Key; used as color only. All claims verified against the primary source above, which is canonical.</i>
-
-  
 
 </div>
 
