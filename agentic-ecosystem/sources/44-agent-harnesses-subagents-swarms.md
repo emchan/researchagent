@@ -1,4 +1,4 @@
-# 17. Agent harnesses, subagents, and swarms
+# Ch 34 — Agent harnesses, subagents, and swarms
 
 ## The one-sentence idea
 

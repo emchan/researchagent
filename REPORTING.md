@@ -414,3 +414,13 @@ remain unrun or failing. Rendering checks do not replace factual verification.
 - Applied 2026-12-31: source-level sed pass over all `*/sources/*.md` (README.md link targets
   → index.html); academy/appendix/agentomics generators retargeted; build_index.py project URLs
   → `<project>/index.html`, repository README → GitHub blob.
+
+## Directive 2026-12-31: chapter numbering must be sequential per subproject
+
+- Chapter numbers in H1 titles ("7. Title", "Ch 30 — Title") must form one sequential
+  run in source-filename order per subproject: no gaps, no out-of-order or duplicated
+  numbers left over from moved chapters.
+- Moving a chapter between subprojects means renumbering it into the destination's
+  scheme (applied 2026-12-31: academy quantum 16->7 after chapters 7-15/17-19 moved
+  to appendix/agentic; agentic trailing chapters 40-44 renumbered to Ch 30-34).
+- README chapter-table rows (number + source filename) must stay in sync with the H1s.

@@ -1,4 +1,4 @@
-# gVisor vs the security benchmarks: containment is not capability
+# Ch 32 — gVisor vs the security benchmarks: containment is not capability
 
 This chapter answers a question the atlas kept deferring: what does **gVisor** (and its cousins —
 User Mode Linux, Kata, Firecracker) actually contribute relative to what **SEC-bench**, **CVE-Bench**

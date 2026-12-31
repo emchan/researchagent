@@ -1,4 +1,4 @@
-## Interactive: filter the reference tables
+# Interactive: filter the reference tables
 
 The control below filters rows across this section's reference tables as you type — handy for
 narrowing the CPU/GPU/number-format tables to one row family while reading the basics.

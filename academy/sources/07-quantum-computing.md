@@ -1,4 +1,4 @@
-# 16. Quantum computing: different rules, different-shaped problems
+# 7. Quantum computing: different rules, different-shaped problems
 
 **Gist.** Quantum computers change the rules of computation: superposition and entanglement give
 algorithmic speedups only for problem shapes with hidden structure (period-finding → Shor breaks

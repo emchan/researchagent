@@ -1,4 +1,4 @@
-# 19. Does Rust change how agents search for bugs vs C/C++?
+# Ch 31 — Does Rust change how agents search for bugs vs C/C++?
 
 ## The one-sentence idea
 

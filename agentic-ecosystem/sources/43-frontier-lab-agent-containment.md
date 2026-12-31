@@ -1,4 +1,4 @@
-# How frontier labs disconnect agents from the internet and contain them: hardware VMs, userspace kernels, and proxy egress
+# Ch 33 — How frontier labs disconnect agents from the internet and contain them: hardware VMs, userspace kernels, and proxy egress
 
 How do the frontier labs actually run untrusted agent-generated code? The public record (vendor
 engineering blogs, product docs, and the CSA's Oct 2026 containment-runtime survey) shows a
