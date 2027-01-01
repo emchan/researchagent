@@ -278,7 +278,11 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive figure: the anatomy of an agent as a five-level stack (agent loop, LLM, software, hardware, silicon) with a cross-layer walkthrough.">
 <title>Anatomy of an agent — interactive figure · Academy</title>
-<style>""" + CSS + """</style>
+<style>""" + CSS + """
+/* embed mode: the chapter iframe shows the figure only — no banner/controls */
+.embed-mode header.book,.embed-mode footer,.embed-mode #ai-notice,.embed-mode .ra-controls,.embed-mode #outline-toggle{display:none!important}
+.embed-mode main{padding-top:12px}</style>
+<script>if(location.search.indexOf('embed')>=0)document.documentElement.classList.add('embed-mode');</script>
 </head>
 <body>
 <header class="book">

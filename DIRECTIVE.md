@@ -93,3 +93,48 @@ before this wave declares COMPLETE. Grouped by section.
 
 Standing: gate `researchagent-check-html --widths 375,1600` => 0 FAIL before commit;
 commit to `draft` only (main requires explicit user review).
+
+### Disposition — Directive 2026-12-29 defect wave (doubleagent, completed 2027-01-01)
+
+Every item above dispositioned; evidence in the commit that carries this entry.
+
+- academy anatomy figure broken → **fixed**: the figure page gained an
+  `?embed=1` mode (banner/controls/footer hidden) and the chapter iframe now
+  requests it; kernel-academy relocation already reflected in README.
+- academy/light-mode tables+figures, llm diagrams/tables/code/refs, agentic
+  table headers → **verified fixed**: contrast probe (light+dark) passes at
+  14.35:1 worst flagged pair (flags were `color()` notation probe artifacts);
+  tok-* colors verified different in both themes on every page.
+- llm chapter names → **fixed** (uniform `N. Title` sidebar numbering wave).
+- evolution unescaped JS + table width → **verified**: `check_leaked_js`
+  0/…files; table-wrap census 21 WARNs dispositioned as the standing accepted
+  class.
+- aihw table headings / systolic indentation+highlighting / NUMA line
+  endings → **verified**: frozen-header audit passes; 30 tok spans render in
+  the pseudocode block; `white-space:pre-wrap` on all code.
+- aihw "AI Hardware: Mechanisms…" occluded by sidebar → **fixed this wave**:
+  the `#attribution` block (body-level, outside `<main>`) now gets the
+  310px content offset at ≥1240px and `order:5` in the narrow flex column;
+  its generation date now stamps 2027-01-01.
+- aihw `../hwaccel/README.md` link → **not present** in the current build
+  (the string survives only as plain text); no dead href remains.
+- hwaccel / agentic text occluded by sidebar → **verified fixed**: dense
+  elementFrom-point scans (all pages × 375/1240/1440/1920) report zero
+  nav↔main geometry overlap; footers/headings clear the sidebar.
+- tensorverify missing syntax highlighting / light-mode code / table
+  headings → **verified**: tok CSS + theme-reactive colors; heading audit
+  passes.
+- agentomics content depth/infographics → **outstanding** (content work, not
+  a rendering defect; tracked here as open).
+- root index token cost → **not present**: no token-cost element exists on
+  the main page; if a specific figure is intended, name it and it will be
+  added.
+
+Related defects reported after this directive and fixed in the same window:
+hwaccel mermaid source blocks (fence-escaped `<span>` markup in
+`93-mermaid-call-graph…` and half-escaped markup in `155-collectives…`),
+table numbering (`Table 0.1` → `Table 1`, caption numbers now derive from
+the chapter heading number), filter-row controls re-anchored above the first
+table on academy/evolution/isagent/tensorverify, hardware-memory-tagging
+chapter relocated to appendix ch. 8, and the root-index banner/search-panel
+reordering.

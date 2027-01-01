@@ -2,8 +2,9 @@
 
 ## Interactive: filter + verification pipeline
 
-Use the filter to narrow this section's tables as you type; the pipeline diagram below shows the
-common architecture the surveyed tools converge on (conceptual stages, not measurements).
+The row filter sits directly above the first table on this page and narrows rows in every
+verification table as you type; the pipeline diagram below shows the common architecture the
+surveyed tools converge on (conceptual stages, not measurements).
 
 <script>
 (function(){
@@ -11,7 +12,9 @@ common architecture the surveyed tools converge on (conceptual stages, not measu
   var tables=main.querySelectorAll('table'); if(!tables.length) return;
   var tools=document.createElement('div'); tools.className='table-tools';
   tools.innerHTML='<label>Filter rows: <input type="search" id="tv-rowfilter" placeholder="type to filter verification tables…"></label>';
-  main.insertBefore(tools, main.firstChild);
+  var anchor=main.querySelector('table')||main.firstChild;
+  while(anchor.parentElement&&anchor.parentElement!==main) anchor=anchor.parentElement;
+  main.insertBefore(tools, anchor);
   var inp=tools.querySelector('#tv-rowfilter');
   inp.addEventListener('input',function(){
     var q=inp.value.trim().toLowerCase();

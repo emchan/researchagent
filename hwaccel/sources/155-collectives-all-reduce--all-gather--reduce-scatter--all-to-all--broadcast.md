@@ -7,32 +7,32 @@ Canonical doc: [`collectives.md`](docs/collectives.html) — this section cross-
 
 The NCCL Low-Latency (LL) protocol: each 8-byte payload word is paired with a 4-byte flag (`ncclLLFifoLine`), and `readLL` spin-waits on the flag via `ld.volatile.global.v4.u32` inline PTX. This flag-in-line protocol avoids a separate fence per message (the latency/bandwidth tradeoff is documented in `collectives.md`). The `readLLBeginAll`/`readLLFinish` batch variants reduce spin overhead. RCCL's `prims_ll.h` differs (see COLL-2).
 
-&lt;code>  &lt;span class="tok-kw">__device__&lt;/span> &lt;span class="tok-type">uint64_t&lt;/span> &lt;span class="tok-fn">readLL&lt;/span>(&lt;span class="tok-type">int&lt;/span> offset, &lt;span class="tok-type">int&lt;/span> i) {
-    &lt;span class="tok-kw">union&lt;/span> ncclLLFifoLine&lt;span class="tok-op">*&lt;/span> src &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-fn">recvPtr&lt;/span>(i) &lt;span class="tok-op">+&lt;/span> offset;
-    &lt;span class="tok-type">uint32_t&lt;/span> flag &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-fn">recvFlag&lt;/span>(i);
-    &lt;span class="tok-type">uint32_t&lt;/span> data1, flag1, data2, flag2;
-    &lt;span class="tok-type">int&lt;/span> spins &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-num">0&lt;/span>;
-    &lt;span class="tok-kw">do&lt;/span> {
-      &lt;span class="tok-kw">asm&lt;/span> &lt;span class="tok-kw">volatile&lt;/span>(&lt;span class="tok-str">"ld.volatile.global.v4.u32 &#123;%#123;%0,%1,%2,%3}, [%4];"&lt;/span>
-                   &lt;span class="tok-op">:&lt;/span> &lt;span class="tok-str">"=r"&lt;/span>(data1), &lt;span class="tok-str">"=r"&lt;/span>(flag1), &lt;span class="tok-str">"=r"&lt;/span>(data2), &lt;span class="tok-str">"=r"&lt;/span>(flag2)
-                   &lt;span class="tok-op">:&lt;/span> &lt;span class="tok-str">"l"&lt;/span>(&lt;span class="tok-op">&&lt;/span>src&lt;span class="tok-op">->&lt;/span>i4)
-                   &lt;span class="tok-op">:&lt;/span> &lt;span class="tok-str">"memory"&lt;/span>);
-      &lt;span class="tok-kw">if&lt;/span> (&lt;span class="tok-fn">checkAbort&lt;/span>(abort, &lt;span class="tok-num">1&lt;/span>, spins)) &lt;span class="tok-kw">break&lt;/span>;
-    } &lt;span class="tok-kw">while&lt;/span> ((flag1 &lt;span class="tok-op">!=&lt;/span> flag) &lt;span class="tok-op">||&lt;/span> (flag2 &lt;span class="tok-op">!=&lt;/span> flag));
-    &lt;span class="tok-type">uint64_t&lt;/span> val64 &lt;span class="tok-op">=&lt;/span> data1 &lt;span class="tok-op">+&lt;/span> (((&lt;span class="tok-type">uint64_t&lt;/span>)data2) &lt;span class="tok-op"><<&lt;/span> &lt;span class="tok-num">32&lt;/span>);
-    &lt;span class="tok-kw">return&lt;/span> val64;
+<code>  <span class="tok-kw">__device__</span> <span class="tok-type">uint64_t</span> <span class="tok-fn">readLL</span>(<span class="tok-type">int</span> offset, <span class="tok-type">int</span> i) {
+    <span class="tok-kw">union</span> ncclLLFifoLine<span class="tok-op">*</span> src <span class="tok-op">=</span> <span class="tok-fn">recvPtr</span>(i) <span class="tok-op">+</span> offset;
+    <span class="tok-type">uint32_t</span> flag <span class="tok-op">=</span> <span class="tok-fn">recvFlag</span>(i);
+    <span class="tok-type">uint32_t</span> data1, flag1, data2, flag2;
+    <span class="tok-type">int</span> spins <span class="tok-op">=</span> <span class="tok-num">0</span>;
+    <span class="tok-kw">do</span> {
+      <span class="tok-kw">asm</span> <span class="tok-kw">volatile</span>(<span class="tok-str">"ld.volatile.global.v4.u32 &#123;%#123;%0,%1,%2,%3}, [%4];"</span>
+                   <span class="tok-op">:</span> <span class="tok-str">"=r"</span>(data1), <span class="tok-str">"=r"</span>(flag1), <span class="tok-str">"=r"</span>(data2), <span class="tok-str">"=r"</span>(flag2)
+                   <span class="tok-op">:</span> <span class="tok-str">"l"</span>(<span class="tok-op">&</span>src<span class="tok-op">-></span>i4)
+                   <span class="tok-op">:</span> <span class="tok-str">"memory"</span>);
+      <span class="tok-kw">if</span> (<span class="tok-fn">checkAbort</span>(abort, <span class="tok-num">1</span>, spins)) <span class="tok-kw">break</span>;
+    } <span class="tok-kw">while</span> ((flag1 <span class="tok-op">!=</span> flag) <span class="tok-op">||</span> (flag2 <span class="tok-op">!=</span> flag));
+    <span class="tok-type">uint64_t</span> val64 <span class="tok-op">=</span> data1 <span class="tok-op">+</span> (((<span class="tok-type">uint64_t</span>)data2) <span class="tok-op"><<</span> <span class="tok-num">32</span>);
+    <span class="tok-kw">return</span> val64;
   }
 
-  &lt;span class="tok-kw">template&lt;/span> &lt;span class="tok-op"><&lt;/span>&lt;span class="tok-type">int&lt;/span> BeginIx&lt;span class="tok-op">>&lt;/span>
-  &lt;span class="tok-kw">__device__&lt;/span> &lt;span class="tok-type">void&lt;/span> &lt;span class="tok-fn">readLLBeginAll&lt;/span>(&lt;span class="tok-type">int&lt;/span> offset, &lt;span class="tok-fn">ncclLLFifoLine&lt;/span> (&lt;span class="tok-op">&&lt;/span>line)[MaxRecv &lt;span class="tok-op">?&lt;/span> MaxRecv &lt;span class="tok-op">:&lt;/span> &lt;span class="tok-num">1&lt;/span>]) {
+  <span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-type">int</span> BeginIx<span class="tok-op">></span>
+  <span class="tok-kw">__device__</span> <span class="tok-type">void</span> <span class="tok-fn">readLLBeginAll</span>(<span class="tok-type">int</span> offset, <span class="tok-fn">ncclLLFifoLine</span> (<span class="tok-op">&</span>line)[MaxRecv <span class="tok-op">?</span> MaxRecv <span class="tok-op">:</span> <span class="tok-num">1</span>]) {
     NVCC_PRAGMA_UNROLL_AUTO
-    &lt;span class="tok-kw">for&lt;/span> (&lt;span class="tok-type">int&lt;/span> i &lt;span class="tok-op">=&lt;/span> BeginIx; i &lt;span class="tok-op"><&lt;/span> MaxRecv; i&lt;span class="tok-op">++&lt;/span>) {
-      &lt;span class="tok-com">// Yes, for some template arguments this code will be unreachable.  That's fine.&lt;/span>
-      &lt;span class="tok-com">// coverity[dead_error_line]&lt;/span>
-      &lt;span class="tok-kw">if&lt;/span> (i &lt;span class="tok-op"><&lt;/span> fan.&lt;span class="tok-fn">nrecv&lt;/span>()) {
-        &lt;span class="tok-kw">union&lt;/span> ncclLLFifoLine&lt;span class="tok-op">*&lt;/span> src &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-fn">recvPtr&lt;/span>(i) &lt;span class="tok-op">+&lt;/span> offset;
-... [abridged&lt;span class="tok-op">:&lt;/span> truncated at &lt;span class="tok-num">24&lt;/span> lines of excerpt] ...&lt;/code>&lt;/pre>
-&lt;p>**Family fields:** Collective: LL protocol; flag-in-line; volatile spin; reduction-numeric ordering per collectives.md.
+    <span class="tok-kw">for</span> (<span class="tok-type">int</span> i <span class="tok-op">=</span> BeginIx; i <span class="tok-op"><</span> MaxRecv; i<span class="tok-op">++</span>) {
+      <span class="tok-com">// Yes, for some template arguments this code will be unreachable.  That's fine.</span>
+      <span class="tok-com">// coverity[dead_error_line]</span>
+      <span class="tok-kw">if</span> (i <span class="tok-op"><</span> fan.<span class="tok-fn">nrecv</span>()) {
+        <span class="tok-kw">union</span> ncclLLFifoLine<span class="tok-op">*</span> src <span class="tok-op">=</span> <span class="tok-fn">recvPtr</span>(i) <span class="tok-op">+</span> offset;
+... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
+<p>**Family fields:** Collective: LL protocol; flag-in-line; volatile spin; reduction-numeric ordering per collectives.md.
 
 **Annotations:**
 
@@ -43,32 +43,32 @@ The NCCL Low-Latency (LL) protocol: each 8-byte payload word is paired with a 4-
 
 RCCL is AMD's ROCm fork of NCCL; its `prims_ll.h` differs from NCCL's (`diff -q` confirms divergence). The LL protocol structure is the same family, but ROCm-specific memory ordering/synchronization details differ. Recorded so the ROCm collectives row is source-backed; `collectives.md` carries the canonical comparison.
 
-&lt;code>  }
+<code>  }
 
-  &lt;span class="tok-kw">inline&lt;/span> &lt;span class="tok-kw">__device__&lt;/span> &lt;span class="tok-type">void&lt;/span> &lt;span class="tok-fn">waitSend&lt;/span>(&lt;span class="tok-type">int&lt;/span> nbytes) {
-&lt;span class="tok-pre">#if&lt;/span> &lt;span class="tok-fn">defined&lt;/span>(ENABLE_NPKIT) &lt;span class="tok-op">&&&lt;/span> &lt;span class="tok-fn">defined&lt;/span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_ENTRY)
-    &lt;span class="tok-kw">if&lt;/span> (tid &lt;span class="tok-op">==&lt;/span> &lt;span class="tok-num">0&lt;/span>) {
-      NpKit&lt;span class="tok-op">::&lt;/span>&lt;span class="tok-fn">CollectGpuEvent&lt;/span>(NPKIT_EVENT_PRIM_LL_WAIT_SEND_ENTRY, nbytes, &lt;span class="tok-num">0&lt;/span>, &lt;span class="tok-fn">NPKIT_GET_GPU_TIMESTAMP&lt;/span>(),
-          ncclShmem.comm.npKitEventCollectContexts &lt;span class="tok-op">+&lt;/span> npKitCtxIdx);
+  <span class="tok-kw">inline</span> <span class="tok-kw">__device__</span> <span class="tok-type">void</span> <span class="tok-fn">waitSend</span>(<span class="tok-type">int</span> nbytes) {
+<span class="tok-pre">#if</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT) <span class="tok-op">&&</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_ENTRY)
+    <span class="tok-kw">if</span> (tid <span class="tok-op">==</span> <span class="tok-num">0</span>) {
+      NpKit<span class="tok-op">::</span><span class="tok-fn">CollectGpuEvent</span>(NPKIT_EVENT_PRIM_LL_WAIT_SEND_ENTRY, nbytes, <span class="tok-num">0</span>, <span class="tok-fn">NPKIT_GET_GPU_TIMESTAMP</span>(),
+          ncclShmem.comm.npKitEventCollectContexts <span class="tok-op">+</span> npKitCtxIdx);
     }
-&lt;span class="tok-pre">#endif&lt;/span>
-    &lt;span class="tok-kw">if&lt;/span> (sendConnHeadPtr) {
-      &lt;span class="tok-type">int&lt;/span> spins &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-num">0&lt;/span>;
-      &lt;span class="tok-kw">while&lt;/span> (sendConnHeadCache &lt;span class="tok-op">+&lt;/span> NCCL_STEPS &lt;span class="tok-op"><&lt;/span> sendConnHead &lt;span class="tok-op">+&lt;/span> &lt;span class="tok-num">1&lt;/span>) {
-        &lt;span class="tok-fn">__builtin_amdgcn_s_sleep&lt;/span>(&lt;span class="tok-num">1&lt;/span>);
-        sendConnHeadCache &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-fn">atomicAdd&lt;/span>((&lt;span class="tok-type">unsigned&lt;/span> &lt;span class="tok-type">long&lt;/span> &lt;span class="tok-type">long&lt;/span> &lt;span class="tok-op">*&lt;/span>)sendConnHeadPtr, &lt;span class="tok-num">0&lt;/span>);
-        &lt;span class="tok-kw">if&lt;/span> (&lt;span class="tok-fn">checkAbort&lt;/span>(abort, &lt;span class="tok-num">1&lt;/span>, spins)) &lt;span class="tok-kw">break&lt;/span>;
+<span class="tok-pre">#endif</span>
+    <span class="tok-kw">if</span> (sendConnHeadPtr) {
+      <span class="tok-type">int</span> spins <span class="tok-op">=</span> <span class="tok-num">0</span>;
+      <span class="tok-kw">while</span> (sendConnHeadCache <span class="tok-op">+</span> NCCL_STEPS <span class="tok-op"><</span> sendConnHead <span class="tok-op">+</span> <span class="tok-num">1</span>) {
+        <span class="tok-fn">__builtin_amdgcn_s_sleep</span>(<span class="tok-num">1</span>);
+        sendConnHeadCache <span class="tok-op">=</span> <span class="tok-fn">atomicAdd</span>((<span class="tok-type">unsigned</span> <span class="tok-type">long</span> <span class="tok-type">long</span> <span class="tok-op">*</span>)sendConnHeadPtr, <span class="tok-num">0</span>);
+        <span class="tok-kw">if</span> (<span class="tok-fn">checkAbort</span>(abort, <span class="tok-num">1</span>, spins)) <span class="tok-kw">break</span>;
       }
-      &lt;span class="tok-kw">if&lt;/span> (sendConnFifo) {
-        &lt;span class="tok-type">int&lt;/span> size &lt;span class="tok-op">=&lt;/span> ((sendConnHead &lt;span class="tok-op">&&lt;/span> NCCL_LL_CLEAN_MASK) &lt;span class="tok-op">==&lt;/span> NCCL_LL_CLEAN_MASK) &lt;span class="tok-op">?&lt;/span> stepLines&lt;span class="tok-op">*&lt;/span>&lt;span class="tok-kw">sizeof&lt;/span>(&lt;span class="tok-kw">union&lt;/span> ncclLLFifoLine) &lt;span class="tok-op">:&lt;/span> nbytes;
-        sendConnFifo[sendConnHead&lt;span class="tok-op">%&lt;/span>NCCL_STEPS].size &lt;span class="tok-op">=&lt;/span> size;
+      <span class="tok-kw">if</span> (sendConnFifo) {
+        <span class="tok-type">int</span> size <span class="tok-op">=</span> ((sendConnHead <span class="tok-op">&</span> NCCL_LL_CLEAN_MASK) <span class="tok-op">==</span> NCCL_LL_CLEAN_MASK) <span class="tok-op">?</span> stepLines<span class="tok-op">*</span><span class="tok-kw">sizeof</span>(<span class="tok-kw">union</span> ncclLLFifoLine) <span class="tok-op">:</span> nbytes;
+        sendConnFifo[sendConnHead<span class="tok-op">%</span>NCCL_STEPS].size <span class="tok-op">=</span> size;
       }
-      sendConnHead &lt;span class="tok-op">+=&lt;/span> &lt;span class="tok-num">1&lt;/span>;
+      sendConnHead <span class="tok-op">+=</span> <span class="tok-num">1</span>;
     }
-    &lt;span class="tok-fn">barrier&lt;/span>();
-&lt;span class="tok-pre">#if&lt;/span> &lt;span class="tok-fn">defined&lt;/span>(ENABLE_NPKIT) &lt;span class="tok-op">&&&lt;/span> &lt;span class="tok-fn">defined&lt;/span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_EXIT)
-... [abridged&lt;span class="tok-op">:&lt;/span> truncated at &lt;span class="tok-num">24&lt;/span> lines of excerpt] ...&lt;/code>&lt;/pre>
-&lt;p>**Family fields:** Collective: ROCm LL fork; differs from NCCL.
+    <span class="tok-fn">barrier</span>();
+<span class="tok-pre">#if</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT) <span class="tok-op">&&</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_EXIT)
+... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
+<p>**Family fields:** Collective: ROCm LL fork; differs from NCCL.
 
 **Annotations:**
 
@@ -79,32 +79,32 @@ RCCL is AMD's ROCm fork of NCCL; its `prims_ll.h` differs from NCCL's (`diff -q`
 
 MSCCL (Microsoft Collective Communication Library) ships hand-written ring/tree all-reduce device code: `runRing` (L15) implements the ring algorithm with chunked send/recv; `runTreeUpDown`/`runTreeSplit` (L103/L183) the tree variants. The `Primitives` template (`prims_ll.h` L9) mirrors NCCL's primitive abstraction. Recorded for the CUDA collectives row; `collectives.md` carries the canonical treatment.
 
-&lt;code>  &lt;span class="tok-kw">__device__&lt;/span> &lt;span class="tok-kw">__forceinline__&lt;/span> &lt;span class="tok-type">void&lt;/span> &lt;span class="tok-fn">runRing&lt;/span>(ncclWorkElem &lt;span class="tok-op">*&lt;/span>args) {
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> tid &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-kw">threadIdx&lt;/span>.x;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> nthreads &lt;span class="tok-op">=&lt;/span> args&lt;span class="tok-op">->&lt;/span>header.nWarps&lt;span class="tok-op">*&lt;/span>WARP_SIZE;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> bid &lt;span class="tok-op">=&lt;/span> args&lt;span class="tok-op">->&lt;/span>bid;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> nChannels &lt;span class="tok-op">=&lt;/span> args&lt;span class="tok-op">->&lt;/span>nChannels;
-    ncclRing &lt;span class="tok-op">*&lt;/span>ring &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-op">&&lt;/span>ncclShmem.channel.ring;
-    &lt;span class="tok-type">int&lt;/span> ringIx &lt;span class="tok-op">=&lt;/span> ring&lt;span class="tok-op">->&lt;/span>index;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">ssize_t&lt;/span> chunkSize &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-type">int&lt;/span>(Proto&lt;span class="tok-op">::&lt;/span>&lt;span class="tok-fn">calcBytePerStep&lt;/span>()&lt;span class="tok-op">/&lt;/span>&lt;span class="tok-kw">sizeof&lt;/span>(T) &lt;span class="tok-op">*&lt;/span> (Proto&lt;span class="tok-op">::&lt;/span>Id &lt;span class="tok-op">==&lt;/span> NCCL_PROTO_SIMPLE &lt;span class="tok-op">?&lt;/span> ALLREDUCE_CHUNKSTEPS &lt;span class="tok-op">:&lt;/span> &lt;span class="tok-num">1&lt;/span>));
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> nranks &lt;span class="tok-op">=&lt;/span> ncclShmem.comm.nRanks;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">ssize_t&lt;/span> loopSize &lt;span class="tok-op">=&lt;/span> nChannels&lt;span class="tok-op">*&lt;/span>nranks&lt;span class="tok-op">*&lt;/span>chunkSize;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">ssize_t&lt;/span> size &lt;span class="tok-op">=&lt;/span> args&lt;span class="tok-op">->&lt;/span>count;
+<code>  <span class="tok-kw">__device__</span> <span class="tok-kw">__forceinline__</span> <span class="tok-type">void</span> <span class="tok-fn">runRing</span>(ncclWorkElem <span class="tok-op">*</span>args) {
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> tid <span class="tok-op">=</span> <span class="tok-kw">threadIdx</span>.x;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> nthreads <span class="tok-op">=</span> args<span class="tok-op">-></span>header.nWarps<span class="tok-op">*</span>WARP_SIZE;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> bid <span class="tok-op">=</span> args<span class="tok-op">-></span>bid;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> nChannels <span class="tok-op">=</span> args<span class="tok-op">-></span>nChannels;
+    ncclRing <span class="tok-op">*</span>ring <span class="tok-op">=</span> <span class="tok-op">&</span>ncclShmem.channel.ring;
+    <span class="tok-type">int</span> ringIx <span class="tok-op">=</span> ring<span class="tok-op">-></span>index;
+    <span class="tok-kw">const</span> <span class="tok-type">ssize_t</span> chunkSize <span class="tok-op">=</span> <span class="tok-type">int</span>(Proto<span class="tok-op">::</span><span class="tok-fn">calcBytePerStep</span>()<span class="tok-op">/</span><span class="tok-kw">sizeof</span>(T) <span class="tok-op">*</span> (Proto<span class="tok-op">::</span>Id <span class="tok-op">==</span> NCCL_PROTO_SIMPLE <span class="tok-op">?</span> ALLREDUCE_CHUNKSTEPS <span class="tok-op">:</span> <span class="tok-num">1</span>));
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> nranks <span class="tok-op">=</span> ncclShmem.comm.nRanks;
+    <span class="tok-kw">const</span> <span class="tok-type">ssize_t</span> loopSize <span class="tok-op">=</span> nChannels<span class="tok-op">*</span>nranks<span class="tok-op">*</span>chunkSize;
+    <span class="tok-kw">const</span> <span class="tok-type">ssize_t</span> size <span class="tok-op">=</span> args<span class="tok-op">-></span>count;
 
-    &lt;span class="tok-fn">NPKIT_GPU_SYNC_TIME&lt;/span>(bid, tid);
+    <span class="tok-fn">NPKIT_GPU_SYNC_TIME</span>(bid, tid);
 
-    &lt;span class="tok-type">int&lt;/span> minChunkSize;
-    &lt;span class="tok-kw">if&lt;/span> (Proto&lt;span class="tok-op">::&lt;/span>Id &lt;span class="tok-op">==&lt;/span> NCCL_PROTO_LL)
-      minChunkSize &lt;span class="tok-op">=&lt;/span> nthreads&lt;span class="tok-op">*&lt;/span>(Proto&lt;span class="tok-op">::&lt;/span>&lt;span class="tok-fn">calcBytePerGrain&lt;/span>()&lt;span class="tok-op">/&lt;/span>&lt;span class="tok-kw">sizeof&lt;/span>(T));
-    &lt;span class="tok-kw">if&lt;/span> (Proto&lt;span class="tok-op">::&lt;/span>Id &lt;span class="tok-op">==&lt;/span> NCCL_PROTO_LL128) {
-      &lt;span class="tok-com">// We should not need the final /2 but it makes performance much, much smoother. Might be a bug somewhere.&lt;/span>
-      minChunkSize &lt;span class="tok-op">=&lt;/span> nthreads&lt;span class="tok-op">*&lt;/span>(Proto&lt;span class="tok-op">::&lt;/span>&lt;span class="tok-fn">calcBytePerGrain&lt;/span>()&lt;span class="tok-op">/&lt;/span>&lt;span class="tok-kw">sizeof&lt;/span>(T))&lt;span class="tok-op">/&lt;/span>&lt;span class="tok-num">2&lt;/span>;
+    <span class="tok-type">int</span> minChunkSize;
+    <span class="tok-kw">if</span> (Proto<span class="tok-op">::</span>Id <span class="tok-op">==</span> NCCL_PROTO_LL)
+      minChunkSize <span class="tok-op">=</span> nthreads<span class="tok-op">*</span>(Proto<span class="tok-op">::</span><span class="tok-fn">calcBytePerGrain</span>()<span class="tok-op">/</span><span class="tok-kw">sizeof</span>(T));
+    <span class="tok-kw">if</span> (Proto<span class="tok-op">::</span>Id <span class="tok-op">==</span> NCCL_PROTO_LL128) {
+      <span class="tok-com">// We should not need the final /2 but it makes performance much, much smoother. Might be a bug somewhere.</span>
+      minChunkSize <span class="tok-op">=</span> nthreads<span class="tok-op">*</span>(Proto<span class="tok-op">::</span><span class="tok-fn">calcBytePerGrain</span>()<span class="tok-op">/</span><span class="tok-kw">sizeof</span>(T))<span class="tok-op">/</span><span class="tok-num">2</span>;
     }
-    Primitives&lt;span class="tok-op"><&lt;/span>T, RedOp, FanSymmetric&lt;span class="tok-op"><&lt;/span>&lt;span class="tok-num">1&lt;/span>&lt;span class="tok-op">>&lt;/span>, &lt;span class="tok-num">1&lt;/span>, Proto, &lt;span class="tok-num">0&lt;/span>&lt;span class="tok-op">>&lt;/span> &lt;span class="tok-fn">prims&lt;/span>
-      (tid, nthreads, &lt;span class="tok-op">&&lt;/span>ring&lt;span class="tok-op">->&lt;/span>prev, &lt;span class="tok-op">&&lt;/span>ring&lt;span class="tok-op">->&lt;/span>next, args&lt;span class="tok-op">->&lt;/span>sendbuff, args&lt;span class="tok-op">->&lt;/span>recvbuff, args&lt;span class="tok-op">->&lt;/span>redOpArg);
+    Primitives<span class="tok-op"><</span>T, RedOp, FanSymmetric<span class="tok-op"><</span><span class="tok-num">1</span><span class="tok-op">></span>, <span class="tok-num">1</span>, Proto, <span class="tok-num">0</span><span class="tok-op">></span> <span class="tok-fn">prims</span>
+      (tid, nthreads, <span class="tok-op">&</span>ring<span class="tok-op">-></span>prev, <span class="tok-op">&</span>ring<span class="tok-op">-></span>next, args<span class="tok-op">-></span>sendbuff, args<span class="tok-op">-></span>recvbuff, args<span class="tok-op">-></span>redOpArg);
 
-... [abridged&lt;span class="tok-op">:&lt;/span> truncated at &lt;span class="tok-num">24&lt;/span> lines of excerpt] ...&lt;/code>&lt;/pre>
-&lt;p>**Family fields:** Collective: ring/tree all-reduce; MSCCL device code.
+... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
+<p>**Family fields:** Collective: ring/tree all-reduce; MSCCL device code.
 
 **Annotations:**
 
@@ -115,32 +115,32 @@ MSCCL (Microsoft Collective Communication Library) ships hand-written ring/tree 
 
 DeepEP's expert-parallel dispatch/combine kernels: `dispatch_impl` (templated on `kIsScaleupNVLink`, thread layout with notify warps + dispatch warps, shared-memory token buffers) scatters tokens to experts; `combine.cuh` gathers/reduces results back. The hybrid variants add NVLink+RDMA hierarchical paths. This is the MoE all-to-all collective; `collectives.md` and `kernels.md` carry the canonical rows. The `csrc/kernels/ep/dispatch.hpp` host launcher sets `.cooperative = true` (L130).
 
-&lt;code>&lt;span class="tok-kw">template&lt;/span> &lt;span class="tok-op"><&lt;/span>&lt;span class="tok-kw">bool&lt;/span> kIsScaleupNVLink,
-          &lt;span class="tok-kw">bool&lt;/span> kDoCPUSync,
-          &lt;span class="tok-kw">bool&lt;/span> kReuseSlotIndices,
-          &lt;span class="tok-type">int&lt;/span> kNumSMs,
-          &lt;span class="tok-type">int&lt;/span> kNumNotifyWarps, &lt;span class="tok-type">int&lt;/span> kNumDispatchWarps,
-          &lt;span class="tok-type">int&lt;/span> kNumRanks,
-          &lt;span class="tok-type">int&lt;/span> kNumHiddenBytes, &lt;span class="tok-type">int&lt;/span> kNumSFPacks,
-          &lt;span class="tok-type">int&lt;/span> kNumMaxTokensPerRank,
-          &lt;span class="tok-type">int&lt;/span> kNumExperts, &lt;span class="tok-type">int&lt;/span> kNumTopk, &lt;span class="tok-type">int&lt;/span> kExpertAlignment,
-          &lt;span class="tok-type">int&lt;/span> kNumQPs, &lt;span class="tok-type">int64_t&lt;/span> kNumTimeoutCycles,
-          &lt;span class="tok-type">int&lt;/span> kNumNotifyThreads &lt;span class="tok-op">=&lt;/span> kNumNotifyWarps &lt;span class="tok-op">*&lt;/span> &lt;span class="tok-num">32&lt;/span>,
-          &lt;span class="tok-type">int&lt;/span> kNumDispatchThreads &lt;span class="tok-op">=&lt;/span> kNumDispatchWarps &lt;span class="tok-op">*&lt;/span> &lt;span class="tok-num">32&lt;/span>,
-          &lt;span class="tok-type">int&lt;/span> kNumThreads &lt;span class="tok-op">=&lt;/span> kNumNotifyThreads &lt;span class="tok-op">+&lt;/span> kNumDispatchThreads,
-          &lt;span class="tok-kw">typename&lt;/span> team_t &lt;span class="tok-op">=&lt;/span> std&lt;span class="tok-op">::&lt;/span>conditional_t&lt;span class="tok-op"><&lt;/span>kIsScaleupNVLink, ncclTeamTagLsa, ncclTeamTagWorld&lt;span class="tok-op">>>&lt;/span>
-&lt;span class="tok-kw">__global__&lt;/span> &lt;span class="tok-type">void&lt;/span> &lt;span class="tok-kw">__launch_bounds__&lt;/span>(kNumThreads, &lt;span class="tok-num">1&lt;/span>)
-&lt;span class="tok-fn">dispatch_impl&lt;/span>(
-    &lt;span class="tok-type">void&lt;/span>&lt;span class="tok-op">*&lt;/span> x, sf_pack_t&lt;span class="tok-op">*&lt;/span> sf, topk_idx_t&lt;span class="tok-op">*&lt;/span> topk_idx, &lt;span class="tok-type">float&lt;/span>&lt;span class="tok-op">*&lt;/span> topk_weights,
-    &lt;span class="tok-type">int&lt;/span>&lt;span class="tok-op">*&lt;/span> cumulative_local_expert_recv_stats,
-    &lt;span class="tok-type">int&lt;/span>&lt;span class="tok-op">*&lt;/span> psum_num_recv_tokens_per_scaleup_rank,
-    &lt;span class="tok-type">int&lt;/span>&lt;span class="tok-op">*&lt;/span> psum_num_recv_tokens_per_expert,
-    &lt;span class="tok-type">int&lt;/span>&lt;span class="tok-op">*&lt;/span> num_unaligned_recv_tokens_per_expert,
-    &lt;span class="tok-type">int&lt;/span>&lt;span class="tok-op">*&lt;/span> dst_buffer_slot_idx,
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> num_tokens,
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> sf_token_stride, &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> sf_hidden_stride,
-... [abridged&lt;span class="tok-op">:&lt;/span> truncated at &lt;span class="tok-num">24&lt;/span> lines of excerpt] ...&lt;/code>&lt;/pre>
-&lt;p>**Family fields:** Collective/EP: dispatch+combine; NVLink/RDMA; cooperative launch.
+<code><span class="tok-kw">template</span> <span class="tok-op"><</span><span class="tok-kw">bool</span> kIsScaleupNVLink,
+          <span class="tok-kw">bool</span> kDoCPUSync,
+          <span class="tok-kw">bool</span> kReuseSlotIndices,
+          <span class="tok-type">int</span> kNumSMs,
+          <span class="tok-type">int</span> kNumNotifyWarps, <span class="tok-type">int</span> kNumDispatchWarps,
+          <span class="tok-type">int</span> kNumRanks,
+          <span class="tok-type">int</span> kNumHiddenBytes, <span class="tok-type">int</span> kNumSFPacks,
+          <span class="tok-type">int</span> kNumMaxTokensPerRank,
+          <span class="tok-type">int</span> kNumExperts, <span class="tok-type">int</span> kNumTopk, <span class="tok-type">int</span> kExpertAlignment,
+          <span class="tok-type">int</span> kNumQPs, <span class="tok-type">int64_t</span> kNumTimeoutCycles,
+          <span class="tok-type">int</span> kNumNotifyThreads <span class="tok-op">=</span> kNumNotifyWarps <span class="tok-op">*</span> <span class="tok-num">32</span>,
+          <span class="tok-type">int</span> kNumDispatchThreads <span class="tok-op">=</span> kNumDispatchWarps <span class="tok-op">*</span> <span class="tok-num">32</span>,
+          <span class="tok-type">int</span> kNumThreads <span class="tok-op">=</span> kNumNotifyThreads <span class="tok-op">+</span> kNumDispatchThreads,
+          <span class="tok-kw">typename</span> team_t <span class="tok-op">=</span> std<span class="tok-op">::</span>conditional_t<span class="tok-op"><</span>kIsScaleupNVLink, ncclTeamTagLsa, ncclTeamTagWorld<span class="tok-op">>></span>
+<span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-kw">__launch_bounds__</span>(kNumThreads, <span class="tok-num">1</span>)
+<span class="tok-fn">dispatch_impl</span>(
+    <span class="tok-type">void</span><span class="tok-op">*</span> x, sf_pack_t<span class="tok-op">*</span> sf, topk_idx_t<span class="tok-op">*</span> topk_idx, <span class="tok-type">float</span><span class="tok-op">*</span> topk_weights,
+    <span class="tok-type">int</span><span class="tok-op">*</span> cumulative_local_expert_recv_stats,
+    <span class="tok-type">int</span><span class="tok-op">*</span> psum_num_recv_tokens_per_scaleup_rank,
+    <span class="tok-type">int</span><span class="tok-op">*</span> psum_num_recv_tokens_per_expert,
+    <span class="tok-type">int</span><span class="tok-op">*</span> num_unaligned_recv_tokens_per_expert,
+    <span class="tok-type">int</span><span class="tok-op">*</span> dst_buffer_slot_idx,
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> num_tokens,
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> sf_token_stride, <span class="tok-kw">const</span> <span class="tok-type">int</span> sf_hidden_stride,
+... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
+<p>**Family fields:** Collective/EP: dispatch+combine; NVLink/RDMA; cooperative launch.
 
 **Annotations:**
 
@@ -151,32 +151,32 @@ DeepEP's expert-parallel dispatch/combine kernels: `dispatch_impl` (templated on
 
 llama.cpp's custom intra-node all-reduce (the `GGML_CUDA_NCCL` feature switch in kernels.md gates an NCCL path; this file is the custom path). Two kernels: `ggml_cuda_ar_kernel` (reduce) and `ggml_cuda_ar_add_kernel` (add). Recorded for the CUDA collectives row; the RCCL/NCCL/oneCCL/XCCL/Gloo/MPI comparison lives in `collectives.md`.
 
-&lt;code>&lt;span class="tok-kw">static&lt;/span> &lt;span class="tok-kw">__global__&lt;/span> &lt;span class="tok-type">void&lt;/span> &lt;span class="tok-fn">ggml_cuda_ar_kernel&lt;/span>(
-        &lt;span class="tok-kw">const&lt;/span> T_dst  &lt;span class="tok-op">*&lt;/span>              sendbuf,
-        T_dst        &lt;span class="tok-op">*&lt;/span>              recvbuf,
-        T_wire       &lt;span class="tok-op">*&lt;/span> &lt;span class="tok-kw">__restrict__&lt;/span> host_mine,
-        &lt;span class="tok-kw">const&lt;/span> T_wire &lt;span class="tok-op">*&lt;/span> &lt;span class="tok-kw">__restrict__&lt;/span> host_other,
-        &lt;span class="tok-type">int&lt;/span>                         count,
-        &lt;span class="tok-type">int&lt;/span> &lt;span class="tok-op">*&lt;/span>                       arrival_mine,
-        &lt;span class="tok-type">int&lt;/span> &lt;span class="tok-op">*&lt;/span>                       arrival_other,
-        &lt;span class="tok-type">int&lt;/span>                         token) {
+<code><span class="tok-kw">static</span> <span class="tok-kw">__global__</span> <span class="tok-type">void</span> <span class="tok-fn">ggml_cuda_ar_kernel</span>(
+        <span class="tok-kw">const</span> T_dst  <span class="tok-op">*</span>              sendbuf,
+        T_dst        <span class="tok-op">*</span>              recvbuf,
+        T_wire       <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> host_mine,
+        <span class="tok-kw">const</span> T_wire <span class="tok-op">*</span> <span class="tok-kw">__restrict__</span> host_other,
+        <span class="tok-type">int</span>                         count,
+        <span class="tok-type">int</span> <span class="tok-op">*</span>                       arrival_mine,
+        <span class="tok-type">int</span> <span class="tok-op">*</span>                       arrival_other,
+        <span class="tok-type">int</span>                         token) {
 
-    &lt;span class="tok-com">// Vector unit for the wire type, sized to the arch's widest single-instruction&lt;/span>
-    &lt;span class="tok-com">// copy (16 B on Volta+).  Each phase-1 iter writes one vector to host memory;&lt;/span>
-    &lt;span class="tok-com">// each phase-3 iter reads one and produces ELEMS_PER_VEC sums.&lt;/span>
-    &lt;span class="tok-kw">constexpr&lt;/span> &lt;span class="tok-type">int&lt;/span> ELEMS_PER_VEC &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-fn">ggml_cuda_get_max_cpy_bytes&lt;/span>() &lt;span class="tok-op">/&lt;/span> &lt;span class="tok-kw">sizeof&lt;/span>(T_wire);
-    &lt;span class="tok-kw">constexpr&lt;/span> &lt;span class="tok-type">int&lt;/span> ARRIVAL_INTS  &lt;span class="tok-op">=&lt;/span> (&lt;span class="tok-type">int&lt;/span>)(GGML_CUDA_AR_ARRIVAL_STRIDE &lt;span class="tok-op">/&lt;/span> &lt;span class="tok-kw">sizeof&lt;/span>(&lt;span class="tok-type">int&lt;/span>));
+    <span class="tok-com">// Vector unit for the wire type, sized to the arch's widest single-instruction</span>
+    <span class="tok-com">// copy (16 B on Volta+).  Each phase-1 iter writes one vector to host memory;</span>
+    <span class="tok-com">// each phase-3 iter reads one and produces ELEMS_PER_VEC sums.</span>
+    <span class="tok-kw">constexpr</span> <span class="tok-type">int</span> ELEMS_PER_VEC <span class="tok-op">=</span> <span class="tok-fn">ggml_cuda_get_max_cpy_bytes</span>() <span class="tok-op">/</span> <span class="tok-kw">sizeof</span>(T_wire);
+    <span class="tok-kw">constexpr</span> <span class="tok-type">int</span> ARRIVAL_INTS  <span class="tok-op">=</span> (<span class="tok-type">int</span>)(GGML_CUDA_AR_ARRIVAL_STRIDE <span class="tok-op">/</span> <span class="tok-kw">sizeof</span>(<span class="tok-type">int</span>));
 
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> tid       &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-kw">threadIdx&lt;/span>.x;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> nt        &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-kw">blockDim&lt;/span>.x;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> bid       &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-kw">blockIdx&lt;/span>.x;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> gtid      &lt;span class="tok-op">=&lt;/span> bid &lt;span class="tok-op">*&lt;/span> nt &lt;span class="tok-op">+&lt;/span> tid;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> gnt       &lt;span class="tok-op">=&lt;/span> &lt;span class="tok-kw">gridDim&lt;/span>.x &lt;span class="tok-op">*&lt;/span> nt;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> count_vec &lt;span class="tok-op">=&lt;/span> count &lt;span class="tok-op">/&lt;/span> ELEMS_PER_VEC;
-    &lt;span class="tok-kw">const&lt;/span> &lt;span class="tok-type">int&lt;/span> tail      &lt;span class="tok-op">=&lt;/span> count_vec &lt;span class="tok-op">*&lt;/span> ELEMS_PER_VEC;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> tid       <span class="tok-op">=</span> <span class="tok-kw">threadIdx</span>.x;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> nt        <span class="tok-op">=</span> <span class="tok-kw">blockDim</span>.x;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> bid       <span class="tok-op">=</span> <span class="tok-kw">blockIdx</span>.x;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> gtid      <span class="tok-op">=</span> bid <span class="tok-op">*</span> nt <span class="tok-op">+</span> tid;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> gnt       <span class="tok-op">=</span> <span class="tok-kw">gridDim</span>.x <span class="tok-op">*</span> nt;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> count_vec <span class="tok-op">=</span> count <span class="tok-op">/</span> ELEMS_PER_VEC;
+    <span class="tok-kw">const</span> <span class="tok-type">int</span> tail      <span class="tok-op">=</span> count_vec <span class="tok-op">*</span> ELEMS_PER_VEC;
 
-... [abridged&lt;span class="tok-op">:&lt;/span> truncated at &lt;span class="tok-num">24&lt;/span> lines of excerpt] ...&lt;/code>&lt;/pre>
-&lt;p>**Family fields:** Collective: intra-node all-reduce; custom + NCCL path.
+... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
+<p>**Family fields:** Collective: intra-node all-reduce; custom + NCCL path.
 
 **Annotations:**
 

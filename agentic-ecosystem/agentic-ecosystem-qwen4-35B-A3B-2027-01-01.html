@@ -2973,6 +2973,7 @@ function fix(){
       .replace(/(^|\s)([a-z])/g,function(m,p,c){return p+c.toUpperCase();});
     // uniform sidebar chapter numbering (directive 2026-12-31): mirror the
     // static-nav "N. Title" normalization so rebuilt navs match
+    txt=txt.replace(/\s*#\s*$/,'');
     var mm=txt.match(/^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$/);
     if(mm){ txt=mm[1]+'. '+mm[2]; }
     else{ mm=txt.match(/^Part\s+([IVX]+)\s*[—–-]\s+(.*)$/);

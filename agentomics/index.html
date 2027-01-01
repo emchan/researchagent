@@ -25,7 +25,8 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
 h2{font-size:23px;margin:38px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
 h3{font-size:18px;margin:26px 0 8px}
 h4{font-size:16px;margin:20px 0 6px}
-.perma{color:var(--muted);text-decoration:none;font-size:.75em}
+.perma{color:var(--muted);text-decoration:none;font-size:.75em;opacity:0;transition:opacity .12s}
+h2:hover .perma,h3:hover .perma,h4:hover .perma,h5:hover .perma,.perma:focus{opacity:1}
 a{color:var(--accent)}
 p,li{overflow-wrap:anywhere}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;

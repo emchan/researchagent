@@ -176,7 +176,13 @@ def md_to_html(text, heading_offset=0):
                 buf.append(lines[i])
                 i += 1
             i += 1
-            out.append("<pre><code>" + _highlight("\n".join(buf)) + "</code></pre>")
+            body = "\n".join(buf)
+            if '<span class="tok-' in body:
+                # hand-highlighted markup inside a fence: render verbatim
+                # (trusted repo sources; same tok- passthrough policy as _hl_region)
+                out.append("<pre><code>" + body + "</code></pre>")
+            else:
+                out.append("<pre><code>" + _highlight(body) + "</code></pre>")
             continue
         if re.match(r"^\d{1,3}\.\s", s):
             buf = []
@@ -406,6 +412,7 @@ function fix(){
       .replace(/(^|\\s)([a-z])/g,function(m,p,c){return p+c.toUpperCase();});
     // uniform sidebar chapter numbering (directive 2026-12-31): mirror the
     // static-nav "N. Title" normalization so rebuilt navs match
+    txt=txt.replace(/\\s*#\\s*$/,'');
     var mm=txt.match(/^(?:Chapter|Ch)\\s+(\\d+[a-z]?)\\s*[—–-]\\s+(.*)$/);
     if(mm){ txt=mm[1]+'. '+mm[2]; }
     else{ mm=txt.match(/^Part\\s+([IVX]+)\\s*[—–-]\\s+(.*)$/);
@@ -438,6 +445,7 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
         # uniform sidebar chapter numbering (directive 2026-12-31): sidebar
         # entries read "N. Title" — normalize "Ch N —"/"Chapter N —"/"Part X —"
         # prefixes; body titles keep their own style
+        lbl = re.sub(r"\s*#\s*$", "", lbl)  # stray permalink "#" (academy perma)
         m = re.match(r"^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$", lbl)
         if m:
             return f"{m.group(1)}. {m.group(2)}"

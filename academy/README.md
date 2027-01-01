@@ -33,19 +33,17 @@ instead of being dumped on the reader at first contact.
 | 5 | LLMs | `sources/05-llms.md` | tokens/embeddings, attention, pretraining→SFT→alignment, prefill/decode, KV cache, sampling |
 | 6 | Kernels and systems | `sources/06-kernels-and-systems.md` | compute- vs memory-bound, tiling/fusion/precision, data/tensor/pipeline parallelism |
 | 7 | Quantum computing | `sources/07-quantum-computing.md` | qubits/superposition/entanglement/interference, error correction, relations to AI and crypto migration clocks |
-| 8 | Hardware memory tagging: locks and keys for memory safety | `sources/08-hardware-memory-tagging.md` | the lock-and-key tagging model, Arm MTE, x86 ChkTag→MTT (spec v1.0, Dec 2026), what tagging does and does not protect |
-| 9 | The many roles of the CPU | `sources/09-cpu-roles.md` | the CPU as compute engine, SoC, MCU, enriched host, memory hub, and XPU pairing partner — and why control plane + coherence anchor won |
+| 8 | The many roles of the CPU | `sources/09-cpu-roles.md` | the CPU as compute engine, SoC, MCU, enriched host, memory hub, and XPU pairing partner — and why control plane + coherence anchor won |
 
 Chapters 1–5 are the linear spine (each assumes the previous ones; Chapter 3's matmul is
 Chapter 4's training work and Chapter 5's transformer). Chapter 6 bridges to the Kernel
 Academy track (now hosted in [hwaccel](../hwaccel/README.md)), which assumes Chapters 1–5.
-Chapter 7 (quantum) stands alone after Chapter 3. Chapters 8–9 are the hardware-facing
-extensions: Chapter 8 covers hardware memory tagging (Arm MTE → the x86 MTT baseline) and
-Chapter 9 the six roles of the CPU.
+Chapter 7 (quantum) stands alone after Chapter 3. Chapter 8 turns to the six roles of the CPU.
 
 Chapters that used to live here moved to the sibling project where their detail belongs:
-compilers, collectives and topology, gVisor vs UML, and the textbook CPU/GPU pair →
-[appendix](../appendix/README.md) (chapters 1–6); the `torch.mm()`→doorbell GEMM walk and
+compilers, collectives and topology, gVisor vs UML, the textbook CPU/GPU pair, and
+hardware memory tagging (Arm MTE → x86 MTT, appendix ch. 8) →
+[appendix](../appendix/README.md); the `torch.mm()`→doorbell GEMM walk and
 the Kernel Academy track → hwaccel; CPU features for containers/Rust → isagent; agent
 harnesses/subagents/swarms → agentic-ecosystem; crash dumps/replay and Rust-vs-C++ bug
 finding → applications.
@@ -65,7 +63,7 @@ finding → applications.
 
 ## Sources and generation
 
-- Basics chapters (`sources/01`–`09`) are hand-maintained Markdown, Feynman-style:
+- Basics chapters (`sources/01`–`07` and `09`) are hand-maintained Markdown, Feynman-style:
   analogy first, formalism second, worked micro-example always, no unexplained jargon.
   New jargon must be defined where first used or linked to the chapter that defines it.
 - The Kernel Academy track now lives in hwaccel

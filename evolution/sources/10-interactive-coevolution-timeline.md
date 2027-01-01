@@ -2,8 +2,8 @@
 
 <div class="infographic" id="evo-interactive">
 <h3>Interactive — co-evolution timeline</h3>
-<p>Drag the year slider to see how compute, memory and interconnect moved together; the filter box
-below hides table rows across this section as you type. Era bands are structural (they label the
+<p>Drag the year slider to see how compute, memory and interconnect moved together; the row filter above the first table hides rows across
+every table on this page as you type. Era bands are structural (they label the
 generations already documented in the compute / memory / interconnect chapters), not new measurements.</p>
 <label>Year: <strong id="evo-year">2024</strong>
 <input type="range" id="evo-range" min="2020" max="2028" value="2024" step="1"></label>
@@ -49,7 +49,9 @@ generations already documented in the compute / memory / interconnect chapters),
   var tables=main.querySelectorAll('table'); if(!tables.length) return;
   var tools=document.createElement('div'); tools.className='table-tools';
   tools.innerHTML='<label>Filter rows: <input type="search" id="evo-rowfilter" placeholder="type to filter table rows…"></label>';
-  main.insertBefore(tools, main.firstChild);
+  var anchor=main.querySelector('table')||main.firstChild;
+  while(anchor.parentElement&&anchor.parentElement!==main) anchor=anchor.parentElement;
+  main.insertBefore(tools, anchor);
   var inp=tools.querySelector('#evo-rowfilter');
   inp.addEventListener('input',function(){
     var q=inp.value.trim().toLowerCase();

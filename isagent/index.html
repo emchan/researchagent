@@ -1634,14 +1634,16 @@ ppc  riscv  rx  s390x  sh4  sparc  tricore  xtensa</code></pre>
 <p>4-bit tags per 16-byte granule, TBI top-byte); Intel CET (shadow stack + IBT/endbr64, Tiger Lake+); Arm PAC/BTI; CHERI (Morello, CHERIoT — deterministic spatial safety); MSTest property-oriented memory safety test suite (TDSC 2025: CET-SHSTK vs Arm PAC, CHERI spatial safety); "ARM MTE Performance in Practice" (USENIX Security 2026: MTE overhead, MTE-isolated shadow stack); SuM shadow stack on Cortex-M (MPU+FaultMask, ~2.7%); Intel RDT (CAT/MBA/CMT/MBM); AMD SEV-SNP / Intel TDX / Arm CCA-RME (confidential computing); Arm LSE atomics (ARMv8.1+). Cross-links: academy ch19 (Rust vs C/C++ bug finding), ch13 (roles of the CPU), ch11 (gVisor vs UML); hwaccel docs container-agent-path, containerization-open-problems, dpu-ipu-nic-containers; disruptive source 19 (trusted foundry / packaging as the trust boundary).</p>
 <blockquote><p><b>See also:</b> the hardware-side treatment in <a href="../aihw/index.html">aihw</a> (CPU roles taxonomy; ISA taxonomy).</p></blockquote></section>
 <section class="panel" id="ch20"><h2 id="interactive-filter-the-isa-tables">Interactive: filter the ISA tables <a class=perma href="#interactive-filter-the-isa-tables" title="Link to this section" aria-label="Permalink to this section">#</a></h2>
-<p>The control below filters rows across this section's ISA tables as you type — useful for narrowing the master component table and per-ISA cheat sheets to one architecture or feature family.</p>
+<p>The row filter sits directly above the first ISA table; as you type it narrows rows in every table on this page — useful for narrowing the master component table and per-ISA cheat sheets to one architecture or feature family.</p>
 <script>
 (function(){
   var main=document.querySelector('main')||document.body;
   var tables=main.querySelectorAll('table'); if(!tables.length) return;
   var tools=document.createElement('div'); tools.className='table-tools';
   tools.innerHTML='<label>Filter rows: <input type="search" id="isagent-rowfilter" placeholder="type to filter ISA table rows…"></label>';
-  main.insertBefore(tools, main.firstChild);
+  var anchor=main.querySelector('table')||main.firstChild;
+  while(anchor.parentElement&&anchor.parentElement!==main) anchor=anchor.parentElement;
+  main.insertBefore(tools, anchor);
   var inp=tools.querySelector('#isagent-rowfilter');
   inp.addEventListener('input',function(){
     var q=inp.value.trim().toLowerCase();

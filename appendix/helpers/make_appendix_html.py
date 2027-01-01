@@ -387,7 +387,7 @@ def main():
     foundation_rows = "".join(
         f'<tr><td><a href="../{slug}/index.html">{slug}</a></td><td>{where}</td></tr>'
         for slug, where in FOUNDATION_ROWS)
-    intro = f"""<div class="figcap-top"><b>Table 0.1:</b> Foundation map — where each researchagent subproject starts</div>
+    intro = f"""<div class="figcap-top"><b>Table 1:</b> Foundation map — where each researchagent subproject starts</div>
 <div class="tablewrap"><table><colgroup><col style="min-width:170px"><col style="min-width:300px"></colgroup>
 <thead><tr><th>Subproject</th><th>Start here in the Academy</th></tr></thead>
 <tbody>{foundation_rows}</tbody></table></div>"""

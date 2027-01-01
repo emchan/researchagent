@@ -506,3 +506,23 @@ remain unrun or failing. Rendering checks do not replace factual verification.
 - The check runs in-container via Playwright as part of the doubleagent pass;
   source-only inspection is not sufficient. Disposition each finding in
   PROGRESS.md before COMPLETE.
+
+## Directive 2027-01-01 (doubleagent): figure and table numbering census
+
+- Every published main is census-checked for **numbered captions** — figures
+  (`Figure N…`) and tables (`Table N…`):
+  - caption numbers are **sequential and consistent with the chapter's own
+    heading number** (a `Table 2.1` under chapter 1 is a defect; caption
+    numbers derive from the `N.` in the chapter title, never from file
+    position or an internal counter);
+  - no orphan **`0.x`** captions (front-matter tables get a plain
+    `Table 1`, `Table 2`, … in page order);
+  - duplicate numbers (two `Table 4.1` on one page) and gaps in a page's
+    caption sequence are defects;
+  - the caption census is run per page from the rendered HTML
+    (`<b>Table …</b>` / `<b>Figure …</b>` extraction) and each hit is
+    dispositioned in PROGRESS.md — sampling never passes an enumerable class.
+- Cross-check the same numbers in the outline/sidebars: a chapter whose
+  heading number disagrees with its captions (or with its neighbours in the
+    sidebar) is fixed at the source heading or the caption generator, never
+    by editing shipped HTML.

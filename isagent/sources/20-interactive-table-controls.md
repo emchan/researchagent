@@ -1,7 +1,8 @@
 ## Interactive: filter the ISA tables
 
-The control below filters rows across this section's ISA tables as you type — useful for narrowing
-the master component table and per-ISA cheat sheets to one architecture or feature family.
+The row filter sits directly above the first ISA table; as you type it narrows rows in every
+table on this page — useful for narrowing the master component table and per-ISA cheat sheets
+to one architecture or feature family.
 
 <script>
 (function(){
@@ -9,7 +10,9 @@ the master component table and per-ISA cheat sheets to one architecture or featu
   var tables=main.querySelectorAll('table'); if(!tables.length) return;
   var tools=document.createElement('div'); tools.className='table-tools';
   tools.innerHTML='<label>Filter rows: <input type="search" id="isagent-rowfilter" placeholder="type to filter ISA table rows…"></label>';
-  main.insertBefore(tools, main.firstChild);
+  var anchor=main.querySelector('table')||main.firstChild;
+  while(anchor.parentElement&&anchor.parentElement!==main) anchor=anchor.parentElement;
+  main.insertBefore(tools, anchor);
   var inp=tools.querySelector('#isagent-rowfilter');
   inp.addEventListener('input',function(){
     var q=inp.value.trim().toLowerCase();

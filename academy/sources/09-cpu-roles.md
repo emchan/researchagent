@@ -1,4 +1,4 @@
-# 9. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing
+# 8. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing
 
 ## The one-sentence idea
 
@@ -129,7 +129,7 @@ questions are whether CXL memory pooling reaches production parity with local DI
 NPU programming models consolidate, and whether "one package, one trust boundary" (Role 6 + packaging)
 becomes the shipping answer for trustworthy AI at the edge.
 
-<div class="takeaways"><strong>Takeaways — Ch 9</strong>
+<div class="takeaways"><strong>Takeaways — Ch 8</strong>
 <ul>
 <li>The CPU plays six roles — compute engine, swiss army knife SoC, embedded MCU, enriched/accelerated host, memory/coherence hub, coherent XPU pairing partner — set by workload and segment.</li>
 <li>Raw compute migrated to accelerators; the CPU's durable value is the control plane + coherence/memory anchor, not peak FLOPs.</li>

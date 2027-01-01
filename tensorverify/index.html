@@ -1524,14 +1524,16 @@ Ranking rationale: ranks 1–2 are targets where the hardware <em>removes</em> t
 <style id="ra-code-wrap">pre{overflow-x:auto;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}</style>
 <div class="takeaways"><strong>Takeaways — ISA references</strong>- ISA manuals are the contract that verification models must match.- Where manuals are silent (accumulation order, async completion), the gap is recorded as an assumption.- Re-check revisions before reusing any ISA claim in a proof.</div></section><section id="interactive-controls"><h2>Interactive controls</h2>
 <h3>Interactive: filter + verification pipeline</h3>
-<p>Use the filter to narrow this section's tables as you type; the pipeline diagram below shows the common architecture the surveyed tools converge on (conceptual stages, not measurements).</p>
+<p>The row filter sits directly above the first table on this page and narrows rows in every verification table as you type; the pipeline diagram below shows the common architecture the surveyed tools converge on (conceptual stages, not measurements).</p>
 <script>
 (function(){
   var main=document.querySelector('main')||document.body;
   var tables=main.querySelectorAll('table'); if(!tables.length) return;
   var tools=document.createElement('div'); tools.className='table-tools';
   tools.innerHTML='<label>Filter rows: <input type="search" id="tv-rowfilter" placeholder="type to filter verification tables…"></label>';
-  main.insertBefore(tools, main.firstChild);
+  var anchor=main.querySelector('table')||main.firstChild;
+  while(anchor.parentElement&&anchor.parentElement!==main) anchor=anchor.parentElement;
+  main.insertBefore(tools, anchor);
   var inp=tools.querySelector('#tv-rowfilter');
   inp.addEventListener('input',function(){
     var q=inp.value.trim().toLowerCase();
@@ -1863,6 +1865,7 @@ function fix(){
       .replace(/(^|\s)([a-z])/g,function(m,p,c){return p+c.toUpperCase();});
     // uniform sidebar chapter numbering (directive 2026-12-31): mirror the
     // static-nav "N. Title" normalization so rebuilt navs match
+    txt=txt.replace(/\s*#\s*$/,'');
     var mm=txt.match(/^(?:Chapter|Ch)\s+(\d+[a-z]?)\s*[—–-]\s+(.*)$/);
     if(mm){ txt=mm[1]+'. '+mm[2]; }
     else{ mm=txt.match(/^Part\s+([IVX]+)\s*[—–-]\s+(.*)$/);

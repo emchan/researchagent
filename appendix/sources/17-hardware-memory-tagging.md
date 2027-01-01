@@ -46,7 +46,9 @@ Arm MTE (Armv8.5-A, widely deployed in Android flagships since 2023) puts the 4-
 pointer tag in the top byte of the address under Top-Byte-Ignore, and keeps granule tags
 in a hidden physical tag region. Checking is on for tagged mappings and off elsewhere, and
 Android exposes it through `malloc` wrappers and hardware-tagged memory modes. It is the
-practical reference point every new design gets compared against.
+practical reference point every new design gets compared against. Its **x86 equivalent** is
+[MTT](#from-lam-to-chktag-to-mtt) — the same lock-and-key model, taken up in
+the next section.
 
 ## From LAM to ChkTag to MTT
 
@@ -121,7 +123,7 @@ x86 got there in steps:
 [security backporting matrix](../applications/index.html#security-backporting-matrix);
 the Arm-side architecture context is in the [ISAgent aarch64
 chapter](../isagent/index.html#ch04); tagging sits alongside the isolation mechanisms in
-the [gVisor vs User Mode Linux appendix](../appendix/index.html#4-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models).
+the [gVisor vs User Mode Linux chapter](#4-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models).
 
 ## Sources
 

@@ -1,7 +1,8 @@
 # Interactive: filter the reference tables
 
-The control below filters rows across this section's reference tables as you type — handy for
-narrowing the CPU/GPU/number-format tables to one row family while reading the basics.
+The row filter sits directly above the first reference table; as you type it narrows rows in
+every table on this page — handy for narrowing the CPU/GPU/number-format tables to one row
+family while reading the basics.
 
 <script>
 (function(){
@@ -9,7 +10,9 @@ narrowing the CPU/GPU/number-format tables to one row family while reading the b
   var tables=main.querySelectorAll('table'); if(!tables.length) return;
   var tools=document.createElement('div'); tools.className='table-tools';
   tools.innerHTML='<label>Filter rows: <input type="search" id="academy-rowfilter" placeholder="type to filter table rows…"></label>';
-  main.insertBefore(tools, main.firstChild);
+  var anchor=main.querySelector('table')||main.firstChild;
+  while(anchor.parentElement&&anchor.parentElement!==main) anchor=anchor.parentElement;
+  main.insertBefore(tools, anchor);
   var inp=tools.querySelector('#academy-rowfilter');
   inp.addEventListener('input',function(){
     var q=inp.value.trim().toLowerCase();

@@ -347,7 +347,8 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
 h2{font-size:23px;margin:38px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
 h3{font-size:18px;margin:26px 0 8px}
 h4{font-size:16px;margin:20px 0 6px}
-.perma{color:var(--muted);text-decoration:none;font-size:.75em}
+.perma{color:var(--muted);text-decoration:none;font-size:.75em;opacity:0;transition:opacity .12s}
+h2:hover .perma,h3:hover .perma,h4:hover .perma,h5:hover .perma,.perma:focus{opacity:1}
 a{color:var(--accent)}
 p,li{overflow-wrap:anywhere}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
@@ -416,7 +417,12 @@ def main():
         m = re.search(r"^#\s+(.*?)\s*$", text, re.M)
         title = m.group(1) if m else fn
         hid = ids.get(re.sub(r"[*`]", "", title))
-        body = render_md(text, SOURCES, n, ids)
+        # table/figure captions number by the chapter's OWN number ("N. Title"),
+        # not the file position — position is off by one for every chapter
+        # because the unnumbered anatomy file occupies slot 1
+        mn = re.match(r"(\d+)\.\s", title)
+        chap_no = int(mn.group(1)) if mn else n
+        body = render_md(text, SOURCES, chap_no, ids)
         chapters.append((title, hid, body, fn))
 
     nav_items = "".join(
@@ -425,7 +431,7 @@ def main():
     foundation_rows = "".join(
         f'<tr><td><a href="../{slug}/index.html">{slug}</a></td><td>{where}</td></tr>'
         for slug, where in FOUNDATION_ROWS)
-    intro = f"""<div class="figcap-top"><b>Table 0.1:</b> Foundation map — where each researchagent subproject starts</div>
+    intro = f"""<div class="figcap-top"><b>Table 1:</b> Foundation map — where each researchagent subproject starts</div>
 <div class="tablewrap"><table><colgroup><col style="min-width:170px"><col style="min-width:300px"></colgroup>
 <thead><tr><th>Subproject</th><th>Start here in the Academy</th></tr></thead>
 <tbody>{foundation_rows}</tbody></table></div>"""
