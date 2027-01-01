@@ -1,5 +1,5 @@
 # 5. Who provides collectives [#](#5-who-provides-collectives)
-For the traced end-to-end NCCL/RCCL call path — framework (c10d) → enqueue/planner → proxy threads → NIC doorbell → fabric switch → remote NIC/GPU → completion — see the Dispatch path tab, §9 ([`docs/dispatch.html`](docs/dispatch.html)) and its Figure 0.1 swimlane (All-reduce × NCCL/RCCL toggles). This section remains the provider/cost survey; the dispatch tab is canonical for the path.
+For the traced end-to-end NCCL/RCCL call path — framework (c10d) → enqueue/planner → proxy threads → NIC doorbell → fabric switch → remote NIC/GPU → completion — see the Dispatch path tab, §9 ([`docs/dispatch.html`](docs/dispatch.html)) and its Figure 1 swimlane (All-reduce × NCCL/RCCL toggles). This section remains the provider/cost survey; the dispatch tab is canonical for the path.
 
 <div class="tablewrap">
 | Provider | Owner / origin | Backends | What it provides | Used by in this survey |

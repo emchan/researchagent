@@ -8,7 +8,7 @@ in this environment and are left open rather than filled in.
 <div class="dsw-ctl" id="dsw-be"><span class="lbl">Backend</span></div>
 <div class="dsw-scroll" id="dsw-box"></div>
 <div class="dsw-legend" id="dsw-legend"></div>
-<span class="figcap"><b>Figure 0.1:</b> Dispatch swimlane — framework → library → runtime → driver → hardware → completion → interrupt → wake-up (cross-machine collectives: Dispatch path tab §9)</span>
+<span class="figcap"><b>Figure 1:</b> Dispatch swimlane — framework → library → runtime → driver → hardware → completion → interrupt → wake-up (cross-machine collectives: Dispatch path tab §9)</span>
 </div>
 <div class="dsw-tip" id="dsw-tip"></div>
 

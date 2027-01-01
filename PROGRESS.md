@@ -3798,3 +3798,19 @@ la0ka1/diffusion-gen-from-rep (ICLR 2026, diffusion representation steering); cu
 dlmastery.github.io/steeringresearch.
 
 Pending: Wccftech GPNPU article note (URL not in hand).
+
+- 2027-01-01 — doubleagent figure/table numbering census (directive 2027-01-01):
+  full caption census over every published main + figure/subpage — 179 captions
+  (academy 11, agentomics 14, appendix 34, evolution 10, hwaccel 6, isagent 90,
+  tensorverify 14; llm/agentic/disruptive/aihw/applications have no numbered
+  captions) — checked for duplicates, orphan 0.x, and caption-vs-chapter
+  mismatches: **0 issues remaining** (16 found and fixed in this run: appendix
+  ch.5/6 inner headings carried stale main-report numbers 9.x/10.x → renumbered
+  to 5.x/6.x with all §refs and two cross-chapter refs updated, including a dead
+  §10.12 pointer repointed to the Vortex chapter; hwaccel orphan "Figure 0.1"
+  → "Figure 1" incl. its prose reference in ch.5). Heading-number sweep across
+  all sources: 0 chapter/heading mismatches. Charts are unnumbered by design
+  (aria-labels instead) — no "Chart N" captions exist site-wide. tensorverify's
+  Figure 9.1–9.14 are correct (all figures live in ch. 9 Reference/paper
+  summary); isagent's non-monotonic caption order follows its custom section
+  order (no dupes/orphans/mismatches). Gates 0 FAIL after regen.

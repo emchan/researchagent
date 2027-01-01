@@ -10,7 +10,7 @@
 
 ![Vortex system stack](../assets/fig-vortex-system.svg)
 
-## 10.1 What Vortex is
+## 6.1 What Vortex is
 
 - **A full-stack open RISC-V GPU.** Each "GPU core" is a **5-stage in-order RISC-V CPU**
   (RV32IMAFC / RV64IMAFDC) plus a block of **SIMT hardware** that turns ordinary RISC-V
@@ -28,7 +28,7 @@
   stock RISC-V toolchains (GCC/LLVM) work with minimal changes — the same "small ISA
   extension" trick Chapter 14 described for RISC-V itself.
 
-## 10.2 The six instructions that make it a GPU
+## 6.2 The six instructions that make it a GPU
 
 Everything Vortex adds to RISC-V is these six instructions. Learn them and you have read
 the "GPU ISA":
@@ -50,7 +50,7 @@ The diagram above is the heart of the GPU. A **wavefront** (Vortex's word; NVIDI
 **IPDOM stack** to run each path in turn — the same "divergent branches serialize" rule
 from Chapter 2, now visible as six instructions instead of a vendor mystery.
 
-## 10.3 The execution model, side by side
+## 6.3 The execution model, side by side
 
 Vortex proves the SIMT model is *architecture*, not a vendor secret. The mapping below is
 the single most useful table in this chapter:
@@ -71,7 +71,7 @@ Read that table once and every GPU marketing deck stops being exotic: **the stru
 the same; only the names change.** Vortex's names lean academic/RISC-V ("wavefront",
 "thread mask", "IPDOM"); the vendors ship identical structure under proprietary labels.
 
-## 10.4 Memory hierarchy
+## 6.4 Memory hierarchy
 
 ![Vortex vs commercial GPU memory hierarchy](../assets/fig-vortex-memory.svg)
 
@@ -88,9 +88,9 @@ are emphasis, not shape:
 - Because it is open, you can *change* any level — add a scratchpad, resize the L2, swap
   the interconnect — and measure the effect. No vendor NDA required.
 
-## 10.5 The system stack, end to end
+## 6.5 The system stack, end to end
 
-The system diagram in §10.1 is a real data path:
+The system diagram in §6.1 is a real data path:
 
 1. **Host CPU** launches kernels through **OpenCL 1.2** (via POCL), **Vulkan**, or **HIP**.
 2. Commands cross **PCIe** to the **command processor (AFU)** on the FPGA, which dispatches
@@ -105,7 +105,7 @@ units, output merger), **hardware ray-triangle/BVH traversal**, and **tensor-cor
 matrix units with WGMMA and 2:4 structured sparsity** — i.e., Vortex has grown from a
 GPGPU into a full graphics + AI GPU, in the open.
 
-## 10.6 A kernel, and the same kernel in CUDA
+## 6.6 A kernel, and the same kernel in CUDA
 
 Vortex's OpenCL path means the kernel below is portable; the CUDA column is the NVIDIA
 spelling of the identical idea:
@@ -133,7 +133,7 @@ global loads/stores. Vortex just calls the group a **wavefront** and lets you in
 thread mask with `tmc`; CUDA calls it a **warp** and hides the mask. That is the whole
 difference between "using a GPU" and "owning one."
 
-## 10.7 Why a "textbook GPU" matters
+## 6.7 Why a "textbook GPU" matters
 
 - **Education.** You can teach GPU architecture from source instead of slides: the ISA is
   six instructions, the pipeline is the five stages from Chapter 14, the memory hierarchy
@@ -147,7 +147,7 @@ difference between "using a GPU" and "owning one."
   ISA that gives you a clean CPU (Chapter 14) gives you a clean GPU, and the two share a
   toolchain and a mental model.
 
-## 10.8 Check yourself
+## 6.8 Check yourself
 
 1. Name the six Vortex ISA extensions and the GPU concept each one replaces.
 2. A wavefront hits an `if/else`. Walk through `split`, the IPDOM stack, and `join` to
@@ -159,7 +159,7 @@ difference between "using a GPU" and "owning one."
 5. Chapter 14 said RISC-V stays small by adding only a few instructions. Chapter 15 shows
    the same discipline for a GPU. What is the shared design principle?
 
-## 10.9 Inside a Vortex core: functional units and the pipeline
+## 6.9 Inside a Vortex core: functional units and the pipeline
 
 Each Vortex "GPU core" is the Chapter 14 five-stage RISC-V pipeline (IF/ID/EX/MEM/WB) plus a
 SIMT block that turns it into a throughput processor. The functional-unit inventory, with the
@@ -182,11 +182,11 @@ instruction per cycle per wavefront (in-order within a wavefront), and hides lat
 interleaving *multiple resident wavefronts* — the same thread-level parallelism trick every
 vendor GPU uses, now visible as six instructions instead of a vendor mystery.
 
-## 10.10 Dispatch and scheduling
+## 6.10 Dispatch and scheduling
 
 1. **Host enqueue** — the runtime (OpenCL 1.2 via POCL, Vulkan, or HIP) writes commands into a
    device command ring; on FPGA/PCIe platforms a doorbell MMIO write rings the command processor
-   (AFU) on the device (§10.5).
+   (AFU) on the device (§6.5).
 2. **Workgroup scheduler** — maps workgroups / compute units onto core clusters and cores
    (static round-robin or dynamic, build-time configurable); a `bar` with local scope syncs
    inside one core, global scope syncs across cores through the coherent fabric.
@@ -196,17 +196,17 @@ vendor GPU uses, now visible as six instructions instead of a vendor mystery.
    latency-optimized, exactly like a vendor warp scheduler.
 4. **Divergence** — `split` pushes the divergent path (mask + PC) onto the IPDOM stack, `join`
    pops it; masked-off lanes (`tmc`) idle but do not stall the wavefront, they simply are not
-   executing. Divergent branches serialize the paths — the same rule as §10.2.
+   executing. Divergent branches serialize the paths — the same rule as §6.2.
 
 The mapping to vendor schedulers is one line: Vortex wavefront scheduler ≈ NVIDIA warp
-scheduler ≈ AMD wavefront front-end ≈ Intel EU scheduler (see the terminology table, §10.3).
+scheduler ≈ AMD wavefront front-end ≈ Intel EU scheduler (see the terminology table, §6.3).
 
-## 10.11 Memory access and host interaction
+## 6.11 Memory access and host interaction
 
 - **Coalescing** — the LSU coalescer merges lane addresses into as few memory transactions as
   the pattern allows: contiguous lane addresses collapse to one transaction; strided or
   random patterns cost more transactions per wavefront. This is the single biggest software-
-  controlled cost in the hierarchy (§10.4).
+  controlled cost in the hierarchy (§6.4).
 - **Hierarchy** — registers (per thread) → per-core L1 I/D + optional scratchpad → cluster
   L2/L3 → global DDR/HBM. Atomics (RV A extension) provide global-scope synchronization;
   `bar` provides local scope.
@@ -218,22 +218,22 @@ scheduler ≈ AMD wavefront front-end ≈ Intel EU scheduler (see the terminolog
 - **Path table** — doorbell MMIO ≈ `cuLaunchKernel` enqueue; command ring ≈ BAR0 queue;
   DMA ≈ `cudaMemcpy`; interrupt ≈ completion event; coherent mapping ≈ unified virtual memory.
 
-## 10.12 Dual- and multi-sourcing
+## 6.12 Dual- and multi-sourcing
 
 - **GPU stack multi-sourcing** — CUDA is single-source by design; ROCm/HIP and oneAPI/SYCL are
   portable layers over it; Vortex is Apache-2.0 open RTL + toolchain, the only fully
-  multi-sourceable option in the table (§10.3). HIP doubles as a translation layer: the MOAT
+  multi-sourceable option in the table (§6.3). HIP doubles as a translation layer: the MOAT
   agent-ported CUDA→HIP example (agentic-ecosystem, hwaccel "MOAT") is multi-sourcing in
   practice — an agent does the porting, the vendor layer does the rest.
 - **FPGA → ASIC** — Vortex's one-source-many-targets property (simx, RTL sim, Arria 10 /
   Stratix 10 / Alveo) is a design-space multi-sourcing lever: prototype and teach on FPGA,
   tape out the same RTL to TSMC/Samsung/Intel/GF when the design settles. Open RTL is what
-  makes foundry multi-sourcing realistic (Ch 14 §9.11).
+  makes foundry multi-sourcing realistic (textbook-CPUs chapter §5.11).
 - **Build-time configuration** — core count, wavefront size, threads per core and ALU count are
   build parameters: the same source multi-sources across performance points, which vendor
   SKUs fix in silicon.
 - **Risk framing** — vendor lock-in (price, EOL, export control) versus open-RTL multi-source
-  cost (verification burden, ecosystem fragmentation). The CPU-side trade is Ch 14 §9.11.
+  cost (verification burden, ecosystem fragmentation). The CPU-side trade is the textbook-CPUs chapter §5.11.
 
 ## Takeaways — Ch 15
 

@@ -10,7 +10,7 @@
 
 ![Five-stage pipeline timing chart](../assets/fig-mips-riscv-pipeline.svg)
 
-## 9.1 The RISC idea, in one paragraph
+## 5.1 The RISC idea, in one paragraph
 
 In 1985 John Hennessy's group at Stanford and, separately, David Patterson's group at
 Berkeley noticed the same thing: the complex instructions of the era (CISC — x86, VAX)
@@ -32,7 +32,7 @@ Patterson and Hennessy shared the **2017 ACM Turing Award** for exactly this. MI
 architecture that proved the idea commercially; RISC-V is the open standard that let
 everyone build on it.
 
-## 9.2 The five-stage pipeline
+## 5.2 The five-stage pipeline
 
 A textbook CPU is described as five stages. Every RISC pipeline you will ever read is a
 variation on this:
@@ -57,7 +57,7 @@ takes five. The hard parts are the **hazards** that stop this:
 - **Control hazard** — a branch changes the PC, but the next instructions were already
   fetched. Fixed by **branch prediction**, or (in MIPS) by the **branch delay slot**.
 
-## 9.3 Instruction encoding: MIPS vs RISC-V
+## 5.3 Instruction encoding: MIPS vs RISC-V
 
 Both use 32-bit words, but they slice the bits differently. RISC-V deliberately uses
 **six** formats (R, I, S, B, U, J) and scatters immediates so that the register fields
@@ -96,7 +96,7 @@ A concrete comparison — the same operation, `x = y + z`, in both assembly lang
 Notice the RISC-V `add rd, rs1, rs2` order (`destination first`) versus MIPS
 `add rd, rs, rt`. That single convention difference trips up every port.
 
-## 9.4 Registers and calling conventions
+## 5.4 Registers and calling conventions
 
 Both architectures give you 32 general-purpose registers, and both **hardwire register 0
 to zero** — writing to it is discarded, reading it yields 0. That "free" zero is used
@@ -119,7 +119,7 @@ names (`ra`, `sp`, `a0`, …) the way MIPS gave `$`-names. The calling conventio
 too: arguments in `a0`–`a7`, return in `a0`/`a1`, caller-saved `t*` vs callee-saved
 `s*` — the same discipline as MIPS and, later, the same as RISC-V's own psABI.
 
-## 9.5 MIPS: the architecture that taught a generation
+## 5.5 MIPS: the architecture that taught a generation
 
 ![MIPS vs RISC-V](../assets/fig-mips-vs-riscv.svg)
 
@@ -140,7 +140,7 @@ too: arguments in `a0`–`a7`, return in `a0`/`a1`, caller-saved `t*` vs callee-
   ecosystem) rode. The lesson is in the comparison table: an *open, royalty-free* standard
   beats a *licensed* one at the same technical level.
 
-## 9.6 RISC-V: the open standard
+## 5.6 RISC-V: the open standard
 
 ![RISC-V modular ISA](../assets/fig-riscv-modular.svg)
 
@@ -178,7 +178,7 @@ Two more RISC-V specifics worth memorising:
 
 ![CPU fetch-decode-execute loop and memory hierarchy](../assets/fig-cpu-memory.svg)
 
-## 9.7 What a real RISC-V program looks like
+## 5.7 What a real RISC-V program looks like
 
 The same "sum an array" kernel in both assembly languages, to make the correspondence
 concrete:
@@ -218,9 +218,9 @@ end:
 
 The RISC-V version is a line shorter per loop because there is no delay slot to fill and
 the pseudo-instructions (`li`, `mv`, `ret`) hide the awkward encodings. That is the
-practical payoff of the design choices in §9.3 and §9.6.
+practical payoff of the design choices in §5.3 and §5.6.
 
-## 9.8 Check yourself
+## 5.8 Check yourself
 
 1. Why does RISC-V keep `rs1`/`rs2`/`rd` in the *same bit positions* across all six
    formats, and what does that save the decoder?
@@ -231,7 +231,7 @@ practical payoff of the design choices in §9.3 and §9.6.
 5. Name the RISC-V extension letters for multiply, atomics, single/double float, and
    compression, and decode **RV64GC**.
 
-## 9.9 The five stages, one at a time
+## 5.9 The five stages, one at a time
 
 Every five-stage CPU in this chapter — MIPS or RISC-V — moves the same five objects through
 the same five pipeline registers. Per stage: what enters, what leaves, what can stall it, and
@@ -253,7 +253,7 @@ stall; **WB** promises the register file a written value or a no-op. The pipelin
 between stages (`IF/ID`, `ID/EX`, `EX/MEM`, `MEM/WB`) are just banks of edge-triggered
 flip-flops (or latches in two-phase designs) that make those promises contractual.
 
-## 9.10 The circuits under the stages
+## 5.10 The circuits under the stages
 
 - **6T SRAM cell** — two cross-coupled inverters plus two access transistors on word/bit
   lines. Why SRAM (not 1T1C DRAM) for register files and caches: no refresh, same-process as
@@ -281,7 +281,7 @@ flip-flops (or latches in two-phase designs) that make those promises contractua
   queue keep store→load ordering; coherence across cores is previewed here and paid for in
   Chapter 15.
 
-## 9.11 Dual- and multi-sourcing
+## 5.11 Dual- and multi-sourcing
 
 - **ISA licensing** — MIPS Technologies sold per-core licenses with royalties (a single-source
   commercial model); RISC-V is an open specification with no license fee, which is exactly what
@@ -296,7 +296,8 @@ flip-flops (or latches in two-phase designs) that make those promises contractua
 - **Toolchain multi-sourcing** — GCC and LLVM both target RISC-V; the RV64GC baseline keeps
   binaries portable across vendors.
 - **Risk framing** — single-source lock-in (price, EOL, export control) versus multi-source cost
-  (verification burden, divergence, support). The GPU side of the same trade is §10.12.
+  (verification burden, divergence, support). The GPU side of the same trade is covered in the
+[Vortex chapter](#6-a-textbook-open-source-gpu-vortex).
 
 ## Takeaways — Ch 14
 
