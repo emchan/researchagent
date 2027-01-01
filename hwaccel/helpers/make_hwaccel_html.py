@@ -496,6 +496,10 @@ def main():
         text = repair_code_blocks(open(os.path.join(SOURCES, fn), encoding="utf-8").read())
         m = re.search(r"(?m)^#\s+(.+?)\s*$", text)
         label = m.group(1) if m else slug
+        # uniform sidebar numbering (directive 2026-12-31): these "N. " prefixes
+        # are sub-report-local and restart several times — strip in the nav
+        # label only; body headings keep their local numbers
+        label = re.sub(r"^\d+\.\s+", "", label)
         body = pg.md_to_html(text)
         if fn.startswith("04-"):
             # canonical master table: give it the id the page JS filters/sorts on

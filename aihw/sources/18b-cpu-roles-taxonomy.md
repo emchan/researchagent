@@ -1,4 +1,4 @@
-# 13. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing
+# The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing
 
 ## The one-sentence idea
 

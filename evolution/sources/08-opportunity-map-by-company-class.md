@@ -1,4 +1,4 @@
-# Opportunity map by company class: what each class can actually collect
+# Chapter 8 — Opportunity map by company class: what each class can actually collect
 
 This chapter states, per company class, the **biggest opportunity** on the table and the
 **highest-likelihood payoff item** — the move with the best ratio of probability to return given

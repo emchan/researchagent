@@ -376,7 +376,8 @@ def canon_light_css(family):
 # toggle buttons there. Scoped to the outline nav ids used across the repo.
 NARROW_MENU_CSS = (
     '/*ra-narrow*/@media (max-width:1239px){'
-    'nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar{'
+    'nav#outline,nav#outline-nav,#outline-nav,nav.sidebar,nav#sidebar,#sidebar,'
+    'nav#tabs,#tabs{'
     'position:static!important;transform:none!important;width:auto!important;'
     'height:auto!important;max-height:40vh;overflow:auto;'
     'border-right:0!important;border-bottom:1px solid var(--line);'
@@ -388,7 +389,7 @@ NARROW_MENU_CSS = (
     'body{display:flex;flex-direction:column}'
     'body>header,body>header.book{order:1}'
     'body>nav#outline,body>nav#outline-nav,body>#outline-nav,body>nav.sidebar,'
-    'body>#sidebar,body>.layout{order:2}'
+    'body>#sidebar,body>nav#tabs,body>.layout{order:2}'
     'body>main,body>#main-content,body>.main-wrapper{order:3}'
     'body>footer{order:4}'
     'body>*{min-width:0!important;max-width:100%!important}'

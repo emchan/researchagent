@@ -1,4 +1,4 @@
-# 18. Crash dumps, record-and-replay, and state recovery for AI coding agents
+# Crash dumps, record-and-replay, and state recovery for AI coding agents
 
 ## The one-sentence idea
 

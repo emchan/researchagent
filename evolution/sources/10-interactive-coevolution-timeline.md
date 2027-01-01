@@ -1,3 +1,5 @@
+# Interactive — co-evolution timeline
+
 <div class="infographic" id="evo-interactive">
 <h3>Interactive — co-evolution timeline</h3>
 <p>Drag the year slider to see how compute, memory and interconnect moved together; the filter box

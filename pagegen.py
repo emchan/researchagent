@@ -489,6 +489,7 @@ def build(base, title, nav_title, subtitle, sections_html, family="book",
     if os.environ.get("PG_DEBUG"):
         print("DBG template </body>:", page.count("</body>"))
     page = rc.inject(page, family, light, dark, default_layout=default_layout)
+    page = rc.linkify(page)  # bare URLs in text nodes -> anchors (doubleagent census)
     if os.environ.get("PG_DEBUG"):
         print("DBG pre-extra </body>:", page.count("</body>"))
         if page.count("</body>") > 1:

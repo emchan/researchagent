@@ -468,6 +468,7 @@ the linked primary sources in each chapter's project references.</p>
                          'gap:6px;list-style:none;margin:0;padding:0}'
                          'html[data-layout="tabs"] nav#outline li{flex:0 0 auto}'),
                      controls_anchor="<header")
+    page = rc.linkify(page)  # bare URLs in text nodes -> anchors (doubleagent census)
     # Rewrite intra-academy source links (rendered page lives in academy/,
     # sources live in academy/sources/): chapter .md cross-links become
     # in-page anchors; root index depth corrected for the rendered page.
