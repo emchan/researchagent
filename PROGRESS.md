@@ -3814,3 +3814,16 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   Figure 9.1–9.14 are correct (all figures live in ch. 9 Reference/paper
   summary); isagent's non-monotonic caption order follows its custom section
   order (no dupes/orphans/mismatches). Gates 0 FAIL after regen.
+
+- 2027-01-01 — user-noted sources (steering): (1) HBM4E/memory-cycle article,
+  eu.36kr.com/en/p/4136948707239430 (2027-01-01; TrendForce HBM ~2× 2027,
+  JPMorgan momentum into 2028) → recorded in evolution ch.3 References + price
+  paragraph; (2) PyTorch post x.com/PyTorch/status/2138320024209142140
+  (2026-12-30; Meta+AMD TLX kernels, Muse Spark Open on SGLang, −19–62%
+  time/output-token on 8× MI350X, validated accuracy) → recorded as a
+  reported-only note in hwaccel's kernel-family × backend master table.
+- 2027-01-01 — user-noted source (steering): DigiTimes "CXMT backs plasma
+  light-source developer as Huawei explores DUV multipatterning"
+  (www.digitimes.com/news/a20261231PD220/..., Dec 31 2026, headline+dek+lede
+  visible; full article paywalled) → recorded as ref18 in disruptive ch.30
+  (BIS rule / China market) References.

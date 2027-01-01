@@ -38,7 +38,10 @@ Observable today (`verified`):
   shared-mutable-state ones; SC26 presentation, canonical detail:
   [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-pooled)).
 - **Memory prices are now a load-bearing input to every tiering decision.** 16Gb DDR5 chips went
-  from $8.70 (Oct 2025) to $48 (Sep 2026), +451%; TrendForce forecasts HBM bits +40–55% in 2027
+  from $8.70 (Oct 2025) to $48 (Sep 2026), +451%; TrendForce forecasts HBM bits +40–55% in 2027 A2027-01-01 industry-observation note frames
+  the HBM4E production race as the cycle's observation window (TrendForce: HBM
+  prices may nearly double in 2027; JPMorgan: momentum may persist into 2028) [see
+  References].
   with blended ASP +121–122% YoY to $3.70/Gb, and vendors are downgrading HBM capacity per
   device (MI450X 288 GB vs MI455X 432 GB) — which is exactly why KV-cache offload to cheaper
   tiers became a product category in 2026 (all `reported`;
@@ -87,5 +90,10 @@ HBM/KV capacity rather than per-device locality. The pair is the watch item, not
 - KV-cache concurrency capacity (H100-class, ~30 requests @ 8192 ctx) — https://arxiv.org/abs/2405.01814 (via [disruptive topic 10](../../disruptive/index.html#deepdive-10-workload-hardware-co-evolution))
 - CXL Consortium (spec + members) — https://www.computeexpresslink.org/
 - JEDEC (HBM standards; JESD270-4 HBM4, April 2025) — https://www.jedec.org/
+- HBM4E mass-production race as the memory-cycle observation window: HBM average
+  prices forecast to nearly double in 2027 (TrendForce), NAND rolling over first
+  and HBM momentum potentially lasting into 2028 (JPMorgan) — semiconductor-
+  industry-observation via 36kr EU, 2027-01-01 —
+  https://eu.36kr.com/en/p/4136948707239430
 - Memory tier table + pooled-memory shipping record (canonical home): [agentic-ecosystem Ch. 12](../../agentic-ecosystem/index.html#ch12-tiers)
 - Memory hierarchy basics: [academy Ch. 1/6](../../academy/index.html)

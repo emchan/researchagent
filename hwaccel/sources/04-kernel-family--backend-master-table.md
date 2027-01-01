@@ -30,4 +30,11 @@ One row per kernel family, one column per hardware backend. Cells name a **verif
 | Collectives (all-reduce / all-gather) | NCCL prims_ll.h, prims_ll128.h, prims_simple.h, symmetric/; MSCCL msccl_interpreter.h | RCCL prims_ll*.h, alltoall_gda.h, msccl_kernel_impl.h | oneCCL (tensorflow), XCCL (tgi), SHM kernels (sglang) | Vulkan(NCCL) CI only (b16f15350) | TFLite CL no collectives | MPS nonblocking isend/irecv (9311fd559) | DML device graph, no NCCL equivalent | triton_kernels/distributed.py | Gloo, shm.cpp, MPI | XLA all-reduce / all_gather.py | HCCL via CANN | Gaudi CCL | mudnn.cu | — |
 | Optimizer step (Adam / AdamW) | ggml opt-step-adamw.cu, opt-step-sgd.cu | hipified optimizer kernels | opt-step.cpp | opt_step_adamw.comp, opt_step_sgd.comp | TFLite CL training ops | MPS FusedAdamKernel.mm, FusedAdamWKernel.mm | DML optimizer op | Triton Adam kernels | csrc/cpu/adam.cpp, GIL-release (71ee91cf2) | XLA optimizer fusion | NPU fused LAMB/Lion (2b14a066b) | Gaudi fused Adam | — | — |
 
+**Reported (2026-12-30):** Meta and AMD engineers reported custom **TLX** kernels
+(Meta's hardware-native extension to Triton) replacing most of SGLang's decode path
+and cutting time per output token by **19–62% on 8× AMD MI350X GPUs** with validated
+accuracy — [PyTorch, 2026-12-30](https://x.com/PyTorch/status/2138320024209142140).
+Vendor/engineering-reported, not independently verified; relevant to the Triton and
+ROCm columns above.
+
 **How to read the large table.** A cell is the *representative* kernel in that repo/backend, not an exhaustive list; the surrounding sections give the full file inventories and the commit evidence. `via …` cells delegate to a vendor runtime (cuDNN/MIOpen/oneDNN/ACLNN/DirectML.dll) rather than shipping hand-written kernels. Empty-ish backends (WebGPU, MUSA) genuinely cover fewer op families in these clones — see `ggml-webgpu/` (53 WGSL shaders) and `ggml-musa/mudnn.cu`.
