@@ -483,3 +483,26 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   contiguous after the 7b/7c renumber of 2026-12-31) intentionally differ from
   legacy file numbers (`NN-ch-N-...` filenames keep anchors stable); external
   cross-page prose citations use file numbers ("agentic ch. 40") by convention.
+
+## Directive 2027-01-01 (doubleagent): mobile viewport verification
+
+- Every published main (and figure/subpage) is verified at **mobile widths —
+  375px primary, 414/768px secondary — in addition to 375/1600 gates**:
+  - **No horizontal page overflow**: `documentElement.scrollWidth <= innerWidth`
+    at each mobile width (a body-level horizontal scrollbar is a defect even
+    when individual tables scroll internally).
+  - **Charts** (canvas/SVG plots): each canvas renders with non-zero CSS size,
+    stays inside the viewport (no clipped legend/axis labels), and remains
+    readable — a chart whose width collapses below ~300px or whose container
+    overflows the viewport is widened or wrapped in a horizontally scrollable
+    container.
+  - **Tables**: every table wider than the viewport sits inside a
+    `.tablewrap` with `overflow-x:auto` (scrollable, frozen header per the
+    standing rule); a wide table NOT in a scroll wrapper is a FAIL.
+  - **Figures/images/SVGs**: bounding box within the viewport width; embeds
+    (iframes, animations) sized to fit, not scaled to overflow.
+  - **Fixed chrome** (search bar, ai-notice, toggle) never covers content at
+    mobile widths (elementFromPoint spot-check).
+- The check runs in-container via Playwright as part of the doubleagent pass;
+  source-only inspection is not sufficient. Disposition each finding in
+  PROGRESS.md before COMPLETE.

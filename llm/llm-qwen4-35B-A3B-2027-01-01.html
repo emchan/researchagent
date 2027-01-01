@@ -40,6 +40,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 45%,transparent
 .tag-unverified{background:var(--chip-unverified)}
 .figure-label,.chart-title{display:block;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.9em 0 .25em}
 .chart-wrap,.chart-container{position:relative;width:100%;max-width:860px;margin:.6em auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+@media(max-width:480px){.chart-wrap,.chart-container,.chart-area{overflow-x:auto}.chart-wrap canvas,.chart-container canvas,.chart-area canvas{min-width:340px}}
 .cards,.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:.8em 0}
 .card,.tile-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
 .card:hover,.card:focus,.tile-card:hover,.tile-card:focus{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.18);outline:2px solid var(--accent)}
