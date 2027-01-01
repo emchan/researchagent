@@ -1,0 +1,5 @@
+# Untitled | section: deepdive-23-mimd-vliw-simt-ai-agent-scheduling-viability | generated_at: 2027-01-01 | git: 24167ec3
+Axis,Question,Endpoints
+Issue / scheduling,Who decides instruction order?,static (VLIW/EPIC: compiler packs bundles) ↔ dynamic (OoO superscalar: hardware reorders at runtime)
+Control / data,How many independent instruction streams?,MIMD (each core fetches its own stream) ↔ SIMT/SIMD (one stream drives many lanes)
+Granularity,What is a parallel unit?,core (MIMD) / lane (SIMD) / thread-in-warp (SIMT)

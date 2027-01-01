@@ -1,0 +1,16 @@
+"# AI verifying traditional software, and AI-found security bugs in deployed systems: handling the asymmetry | section: deepdive-20-ai-verifying-traditional-software-and-found-bug-scale | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+DafnyBench correct proofs (Claude 3.5 + DafnyPro),86% (+16 pp),arXiv:2601.05385
+Fine-tuned 7B/14B on DafnyBench,68% / 70%,arXiv:2601.05385
+"TESTDAFNY110 annotations correct (multimodel, ≤8 repairs)",98.2%,arXiv:2601.12845
+"DafnyCOMP end-to-end verification (compositional, strongest model)",~2% at Pass@8,ICLR 2026
+AlgoVeri: Dafny / Verus / Lean success,40–56% / 24.7% / 7.8%,arXiv:2602.09464
+VERINA: code / spec / proof success (best model),72.6% / 52.3% / 4.9%,ICLR 2026
+VeriBench SCSC (Codex / Claude Code / Leanstral),0.42 / 0.36 / 0.23,ICML 2026
+Anthropic CVD: reported / patched / advisories (Dec 2026),"5,279 / 1,424 / 910",red.anthropic.com/2026/cvd
+Big Sleep fix rate vs syzbot vs XBOW,94% / 26% / 12%,arXiv:2611.26601
+CSA ledger delta Sept→Nov 2026,"+11,813 findings / +15 fixes",CSA fix-supply note
+"PageBreak XSS found, false-positive rate",500+ / near-zero,blog.google (2026-09)
+ENISA code-owner assessment of AI findings,95% TP of 88,ENISA joint advisory
+MDASH pilot: raw → verified → fixed upstream,"9,791 → 99 → 55",Microsoft/GitHub pilot
+"BigSleep vs Fuzzilli (6 months, JS engines)","45 vs 37, ~60% overlap",Project Zero

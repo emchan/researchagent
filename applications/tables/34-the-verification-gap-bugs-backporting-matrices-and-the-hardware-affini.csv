@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 3697a693"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 24167ec3"
 Artefact,Type,Availability (checked December 2026),Licence / note
 PortGPT,Backporting agent,GitHub: OS3Lab/patch-backporting; dataset: OS3Lab/patch_dataset,MIT
 BackportBench,Multilingual backport benchmark and evaluation pipeline,GitHub: BackportBench/BackportBench; images on Docker Hub: backportbench,MIT

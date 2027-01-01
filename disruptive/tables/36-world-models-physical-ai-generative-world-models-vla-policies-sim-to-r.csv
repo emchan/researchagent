@@ -1,16 +1,9 @@
-"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-01 | git: 3697a693"
-#,Reference,Type,What it supports
-1,"GAIA-1: A Generative World Model for Autonomous Driving (Hu et al., Wayve, 2023) — https://arxiv.org/abs/2309.17080",arXiv,Generative world model for driving
-2,"GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving (Russell et al., 2025) — https://arxiv.org/abs/2503.20523",arXiv,Latent-diffusion multi-view/multi-agent world model
-3,"V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning (2025) — https://arxiv.org/abs/2506.09985",arXiv,Predictive video → plan
-4,"Cosmos World Foundation Model Platform for Physical AI (NVIDIA, 2025) — https://arxiv.org/abs/2501.03575",arXiv,World foundation model platform; digital twin
-5,"DreamerV3: Mastering Diverse Domains through World Models (Hafner et al., 2023) — https://arxiv.org/abs/2301.04104",arXiv,General world-model RL
-6,UniSim: Learning Interactive Real-World Simulators (2023) — https://arxiv.org/abs/2310.06114,arXiv,Real-world simulator learning
-7,"Genie: Generative Interactive Environments (Bruce et al., DeepMind, 2024) — https://arxiv.org/abs/2402.15391",arXiv,11B foundation world model from video
-8,"MuZero: Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (Schrittwieser et al., 2019) — https://arxiv.org/abs/1911.08265",arXiv,Planning with learned model
-9,RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (2023) — https://arxiv.org/abs/2307.15818,arXiv,VLA web-knowledge transfer
-10,OpenVLA: An Open-Source Vision-Language-Action Model (2024) — https://arxiv.org/abs/2406.09246,arXiv,Open VLA recipe
-11,π0: A Vision-Language-Action Flow Model for General Robot Control (2024) — https://arxiv.org/abs/2410.24164,arXiv,Flow-matching action expert
-12,"GR00T N1: An Open Foundation Model for Generalist Humanoid Robots (NVIDIA, 2025) — https://arxiv.org/abs/2503.14734",arXiv,Humanoid foundation model
-13,DayDreamer: World Models for Physical Robot Learning (2022) — https://arxiv.org/abs/2206.14176,arXiv,World-model RL on physical robots
-14,"Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World (Tobin et al., 2017) — https://arxiv.org/abs/1703.06907",arXiv,Sim-to-real bridge
+"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+Genie scale,11B parameters; foundation world model; unsupervised from unlabelled internet video,arXiv:2402.15391
+DreamerV3 scope,single algorithm mastering diverse domains without per-domain tuning,arXiv:2301.04104
+MuZero,planning with a learned model matches/beats value-only on Atari/Go/chess/shogi,arXiv:1911.08265
+GAIA-2,latent-diffusion world model; multi-view + multi-agent + fine-grained control,arXiv:2503.20523
+V-JEPA 2,internet-scale video + small interaction data → understand/predict/plan,arXiv:2506.09985
+Cosmos positioning,"world foundation model platform; ""train digitally first"" digital twin",arXiv:2501.03575
+Domain randomization,randomized sim renders bridge the reality gap,arXiv:1703.06907

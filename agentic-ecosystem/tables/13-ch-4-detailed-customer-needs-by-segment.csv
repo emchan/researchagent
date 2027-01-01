@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 3697a693
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 24167ec3
 CPU / host,Memory type,Channels (class),Max capacity (class),Bandwidth relevance
 AMD EPYC 9005-class,DDR5 RDIMM,12/socket estimate (confirm datasheet),Multi-TB per socket with 128GB+ DIMMs,KV offload and sandbox pooling are bandwidth-bound; fill all channels
 Intel Xeon 6+ (Clearwater Forest),DDR5 / MRDIMM,12/socket class estimate,Multi-TB per socket,MRDIMM raises bandwidth for KV-head roles; AMX assists small-batch inference

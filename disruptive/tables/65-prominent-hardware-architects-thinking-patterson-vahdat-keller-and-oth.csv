@@ -1,0 +1,9 @@
+"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+TPU system growth v2→Ironwood,"3600x system, architecture ""barely changed""",IEEE Micro TPU paper (Jouppi/Patterson et al.)
+TPU superpod → target,"~9,600 → 100k → 1M chips",Vahdat CEO Summit talk
+TPU perf/W per generation,~2x,Vahdat public statements
+Sustained perf improvement (cooling+OCS),~100x vs conventional design,Vahdat/Google press (AIwire)
+Training/serving demand growth,10x YoY,Vahdat
+TPU payback vs GPU (Patterson),~1 yr vs ~2 yr,Patterson talk coverage
+Google capex (Patterson's figure),$205B,Patterson talk coverage

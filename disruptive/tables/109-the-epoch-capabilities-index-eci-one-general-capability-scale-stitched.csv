@@ -1,0 +1,8 @@
+# The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks | section: deepdive-31-epoch-capabilities-index | generated_at: 2027-01-01 | git: 24167ec3
+Quantity,Value,Source
+Top ECI (Dec 2026),"GPT-Ada 177.25 [172.55, 182.73]","Epoch CSV, 2026-12-21"
+Anchor points,Claude 3.5 Sonnet = 130; GPT-5 = 150,ECI FAQ / methodology read-across
+2026 frontier gain,+17.6 points (≈4/quarter),"AI Workshop calc., Dec 16 2026"
+Best open weights,Kimi K3.1 Pro 161.08; best unrestricted DeepSeek V4.1 Flash 1017 158.75,Epoch CSV
+Frontier → open gap,≈16 points,Epoch CSV (this chapter's calc.)
+Model count,"237+ scored models (289 configurations per BenchLeader capture, Dec 27)",Epoch CSV; BenchLeader

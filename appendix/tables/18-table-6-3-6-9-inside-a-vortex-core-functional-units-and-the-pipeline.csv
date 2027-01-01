@@ -1,4 +1,4 @@
-# Table 6.3: 6.9 Inside a Vortex core: functional units and the pipeline | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 3697a693
+# Table 6.3: 6.9 Inside a Vortex core: functional units and the pipeline | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 24167ec3
 Unit,What it does,Vendor analogue
 5-stage in-order RISC-V pipeline,scalar control path: fetch/decode/execute/memory/writeback per wavefront,the CPU core pipeline of Ch 14; SM/CU scalar front-end
 Wavefront scheduler + IPDOM stack,per-wavefront PC and active mask; pushes/pops divergence paths on split/join,warp scheduler + reconvergence stack

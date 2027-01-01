@@ -84,9 +84,17 @@ Formal verification relevance: coherent heterogeneous systems have *no* machine-
 | 7 | Amplifying Effective CXL Memory Bandwidth for LLM Inference via Transparent Near-Data Processing — https://arxiv.org/abs/2509.03377 | arXiv | chapter-sourced |
 | 8 | The Future of Memory: Limits and Opportunities (physically composable disaggregation) — https://arxiv.org/abs/2508.20425 | arXiv | chapter-sourced |
 | 9 | HeteroLLM: Accelerating LLM Inference on Mobile SoCs with Heterogeneous AI Accelerators — https://arxiv.org/abs/2501.14794 | arXiv | chapter-sourced |
-| 10 | UCIe Express Link 2.0 specification — https://www.ucisig.org/ | spec | chapter-sourced |
 | 11 | CXL specification (3.x) — https://www.computeexpresslink.org/ | spec | chapter-sourced |
 | 12 | Xcena MX1 computational memory (1000+ RISC-V cores, 2TB CXL) — https://www.kad8.com/storage/xcena-mx1-2tb-cxl-memory-and-1000-plus-risc-v-cores | web | chapter-sourced |
 | 13 | AI accelerator interconnects: PCIe, NVLink, CXL, UALink, UCIe — https://www.kad8.com/ai/ai-accelerator-interconnect-technology | web | chapter-sourced |
 | 14 | Chronis: memory-centric database systems (CIDR 2025) — https://users.cs.duke.edu/~lkw34/papers/chronis-memcentric-cidr2025.pdf | web | chapter-sourced |
 | 15 | NVIDIA DGX/GB200 NVL72 reference architecture — https://www.nvidia.com/en-us/data-center/dgx-gb200/ | web | chapter-sourced |
+
+### Dead links
+
+*Dead as of 2027-01-01 (DNS lookup failure on two public resolvers); kept for provenance.*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 10 | UCIe Express Link 2.0 specification — https://www.ucisig.org/ | spec | chapter-sourced |
+

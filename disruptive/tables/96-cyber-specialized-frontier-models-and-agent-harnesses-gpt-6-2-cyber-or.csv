@@ -1,0 +1,8 @@
+"# Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics | section: deepdive-28-cyber-frontier-models-and-harnesses | generated_at: 2027-01-01 | git: 24167ec3"
+Player,Layer,Headline row,Reporting party
+OpenAI (GPT-6 Cyber / GPT-6.2 Cyber),model,ExploitBench Plus 82.7%; ExploitGym 78.3%; ScanBench 69.5%; 81 Firefox high-sev; 948 kernel exploits,vendor system card + press
+Google (Gemini Titanium cyber),model,ExploitBench Plus 63.5%,vendor-reported via press
+Anthropic (Claude Mythos 5.2),model,ExploitBench Plus 36.5%,vendor-reported via press
+OrcaCyber / Continuum AI (OrcaRouter),harness + models,CyberGym L1 98.01% (harness); CVE-Bench 95.8%; Cybench 100%,vendor technical report
+Lyrie Agent / Creation Cyber / RO0T,harness/agent,CyberGym board 99.2 / 98.47 / 97.7%,leaderboard entries
+UC Berkeley CyberGym,benchmark,"1,507 instances / 188 projects; ~20% launch baseline",benchmark paper (ICLR 2026)

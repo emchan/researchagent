@@ -1,4 +1,4 @@
-# Source watchlist | section: source-watchlist | generated_at: 2027-01-01 | git: 3697a693
+# Source watchlist | section: source-watchlist | generated_at: 2027-01-01 | git: 24167ec3
 Organization / source,Primary pointers,Check status,Notes
 OpenAI,github.com/openai; openai.com/index/browsecomp; github.com/openai/mcpfs; github.com/openai/codex-security; github.com/openai/terraform-provider-openai,"reported via aggregators for model lineup (GPT-5.4/5.5/5.6 Luna, GPT-6 Astra, GPT-6.1 Sol)",per-model release dates not primary-verified this pass
 Anthropic,blogs: anthropic.com/news + /research (221 articles) + /engineering (30 articles); github.com/anthropics; defending-code-reference-harness; oss-scanner; formal-math,primary-verified (IPO closing 2026-11-20 per company announcement; all 3 blog surfaces enumerated 2026-12-13; model lines via boards still reported),"""Fable"" family attribution conflicts across aggregators — unverified; IPO timeline (S-1 10-26, priced 11-18, closed 11-20) supersedes the earlier WSJ-via-Rohan reported expectation"

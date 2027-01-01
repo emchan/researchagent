@@ -1,4 +1,4 @@
-# Cross-backend comparison | section: cross-backend-comparison | generated_at: 2027-01-01 | git: 3697a693
+# Cross-backend comparison | section: cross-backend-comparison | generated_at: 2027-01-01 | git: 24167ec3
 Dimension,CUDA,ROCm / HIP,SYCL,Triton,Metal,WebGPU,Vulkan,OpenCL,CPU/AMX,TPU,NPU
 Syntax,CUDA C++ + CUTLASS/CuTe,HIP (hipified CUDA) / CK,SYCL C++ / dpct / CuTe-for-SYCL,Python DSL (tl.*),Metal Shading Language,WGSL,SPIR-V GLSL,OpenCL C,C++ intrinsics (AMX),Python (Pallas/Mosaic),C++ (ACLNN wrapper) / Ascend C
 Abstraction level,"lowest (intrinsics, mma.sync/wgmma/tcgen05)",low (MFMA/WMMA intrinsics),"low-mid (dpct, SYCL primitives)",high (block-level tl.dot),"mid (simdgroup, threadgroup)","mid (workgroup, storage buffers)",mid (specialization constants),mid,low (AMX tile intrinsics),"high (tile refs, pl.dot)",highest (op-level ACLNN)

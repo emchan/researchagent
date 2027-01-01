@@ -1,4 +1,4 @@
-# Table 9.1: Preconditions that must be true | section: chapter-9--mcio--mxio-cabled-pcie-and-the-server-io-shift | generated_at: 2027-01-01 | git: 3697a693
+# Table 9.1: Preconditions that must be true | section: chapter-9--mcio--mxio-cabled-pcie-and-the-server-io-shift | generated_at: 2027-01-01 | git: 24167ec3
 Path,Preconditions (what must be true),Status
 Cabled PCIe becomes the default server I/O,PCIe 6.0/7.0 (64/128 GT/s) signaling matures over cable; SFF-TA-1033 / DC-MHS M-XIO adoption spreads past early adopters; chassis vendors ship cable-first designs,announced→speculative
 Cabling displaces slots at scale,Cable assemblies + receptacles multi-sourced at volume; serviceability/repair workflows adapt to cable-first chassis; cost parity with slot-based boards,announced

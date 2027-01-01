@@ -1,3 +1,3 @@
-# Table 13.3.1: | section: ch14 | generated_at: 2027-01-01 | git: 3697a693
+# Table 13.3.1: | section: ch14 | generated_at: 2027-01-01 | git: 24167ec3
 isagent topic,hwaccel source,What it provides
 kernel dispatch per backend,"../hwaccel/README.md, ../hwaccel/index.html",CUDA/ROCm/OpenVINO/Vitis/Neuron/CANN dispatch

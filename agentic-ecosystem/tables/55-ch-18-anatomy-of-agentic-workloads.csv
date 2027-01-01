@@ -1,4 +1,4 @@
-# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: 3697a693
+# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: 24167ec3
 Workload,SMT on/off,Determinism need,Latency / throughput / reproducibility trade-off
 Customer service (streaming),SMT on (throughput-leaning),"Low bit-determinism; high response-consistency (same question → same policy outcome via gates, not via float order)","SMT buys sessions/core at the cost of p99 jitter; acceptable because SLA is band-based, not bit-based"
 Coding agent (sandbox execution),SMT off on sandbox hosts (density per watt matters more than thread overlap); on for prefill/serving hosts if benchmarks win,"Medium: builds/tests must be reproducible for audit; float non-determinism in generated code execution is tolerated, tool outcomes are not",SMT off simplifies capacity math (cores ≈ sandboxes) and improves per-thread predictability; measure before flipping either way

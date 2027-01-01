@@ -1,9 +1,0 @@
-"# World models & physical AI: generative world models, VLA policies, sim-to-real | section: deepdive-04-world-models-physical-ai | generated_at: 2027-01-01 | git: 3697a693"
-Quantity,Value,Source
-Genie scale,11B parameters; foundation world model; unsupervised from unlabelled internet video,arXiv:2402.15391
-DreamerV3 scope,single algorithm mastering diverse domains without per-domain tuning,arXiv:2301.04104
-MuZero,planning with a learned model matches/beats value-only on Atari/Go/chess/shogi,arXiv:1911.08265
-GAIA-2,latent-diffusion world model; multi-view + multi-agent + fine-grained control,arXiv:2503.20523
-V-JEPA 2,internet-scale video + small interaction data → understand/predict/plan,arXiv:2506.09985
-Cosmos positioning,"world foundation model platform; ""train digitally first"" digital twin",arXiv:2501.03575
-Domain randomization,randomized sim renders bridge the reality gap,arXiv:1703.06907

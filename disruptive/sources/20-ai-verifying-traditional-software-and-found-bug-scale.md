@@ -171,7 +171,6 @@ substitutes.
 | 5 | AlgoVeri: Aligned Benchmark for Verified Code Generation | https://arxiv.org/abs/2602.09464 | arXiv |
 | 6 | Automatic Generation of Formal Specification Using LLMs and Test Oracles | https://arxiv.org/abs/2601.12845 | arXiv |
 | 7 | From Informal to Formal: NL Requirements to Verifiable Proofs | https://aclanthology.org/2025.acl-long.1310.pdf | ACL 2025 |
-| 8 | Artificial Incorrectness: SMT and LLMs in Hardware Synthesis | https://link.springer.com/chapter/10.1007/978-3-032-28079-4_12 | NFM 2026 |
 | 9 | Anthropic coordinated vulnerability disclosure dashboard | https://red.anthropic.com/2026/cvd | Vendor ledger |
 | 10 | CSA: The Fix-Supply Shortfall (AI discovery outruns remediation) | https://labs.cloudsecurityalliance.org/research/csa-research-note-fix-supply-shortfall-ai-vulnerability-volu | Analyst note |
 | 11 | SoK: Assessing the Evolution of LLM Capability in Vulnerability Research | https://arxiv.org/abs/2611.26601 | arXiv |
@@ -181,3 +180,12 @@ substitutes.
 | 15 | ENISA/CERT-EU Joint Advisory: Frontier AI Models for Code Review | https://www.enisa.europa.eu/sites/default/files/2026-11/ENISA_CERTEU_JOINTREPORT_Final.pdf | Gov report |
 | 16 | Google: From Finding to Fixing (OSS-Fuzz + CodeMender) | https://blog.google/security/from-finding-to-fixing-reducing-maintainer-burden-with-automated-patches | Vendor blog |
 | 17 | Quality-Aware Formal Verification of LLM-Generated RTL Assertions | https://arxiv.org/abs/2612.18509 | arXiv |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Source | URL | Type |
+|---|---|---|---|
+| 8 | Artificial Incorrectness: SMT and LLMs in Hardware Synthesis | https://link.springer.com/chapter/10.1007/978-3-032-28079-4_12 | NFM 2026 |
+

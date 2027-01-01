@@ -1,0 +1,8 @@
+# The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks | section: deepdive-31-epoch-capabilities-index | generated_at: 2027-01-01 | git: 24167ec3
+Rank,Model,Org,ECI,90% CI,Date
+1,GPT-Ada,OpenAI,177.3,172.6–182.7,2026-12-21
+2,Claude Opus 5.6,Anthropic,174.7,170.0–180.2,2026-12-21
+3,GPT-6.3 Astra,OpenAI,174.7,170.5–179.2,2026-12-11
+4,Claude Fable 5.2,Anthropic,172.1,168.6–175.9,2026-11-09
+5,GPT-6.2 Astra,OpenAI,171.0,167.8–174.7,2026-11-17
+6,Gemini 4 Neon,Google DeepMind,170.9,167.6–174.6,2026-11-18

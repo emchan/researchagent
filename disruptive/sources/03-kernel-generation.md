@@ -86,9 +86,17 @@ Kernel generation is the clearest case in this wave where the *formal-verificati
 | 7 | TVM: An Automated End-to-End Optimizing Compiler for Deep Learning (Chen et al., 2018) — https://arxiv.org/abs/1802.04799 | arXiv | Performance portability; original ML compiler |
 | 8 | Ansor: Generating High-Performance Tensor Programs for Deep Learning (Zheng et al., 2020) — https://arxiv.org/abs/2006.06762 | arXiv | Cost-model + schedule search; match/beat vendor libraries |
 | 9 | FlashAttention: Fast and Memory-Efficient Exact Attention (Dao et al., 2022) — https://arxiv.org/abs/2205.14135 | arXiv | IO-aware tiling; the hand-written ceiling |
-| 10 | Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations (Tillet et al., 2019) — https://dl.acm.org/doi/10.1145/3315508.3315510 | ACM DL | The DSL that made block-level GPU programming LLM-targetable |
-| 11 | AlphaTensor: Discovering Matrix-Multiplication Algorithms with RL (Fawzi et al., 2022) — https://www.nature.com/articles/s41586-022-05172-4 | Nature | RL discovering new matmul algorithms (Strassen-class) |
 | 12 | Triton repository (triton-lang/triton) — https://github.com/triton-lang/triton | Official repo | The LLM-target DSL; community governance |
 | 13 | CUTLASS (NVIDIA) — https://github.com/NVIDIA/cutlass | Official repo | Templated GEMM / CuTe layout algebra; hand-written ceiling |
 | 14 | Mojo / MAX (Modular) — https://docs.modular.com | Vendor docs | Competing systems language for generated kernels |
 | 15 | KernelBench framework (ScalingIntelligence) — https://github.com/ScalingIntelligence/KernelBench | Official repo | Open-source LLM-kernel evaluation harness |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 10 | Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations (Tillet et al., 2019) — https://dl.acm.org/doi/10.1145/3315508.3315510 | ACM DL | The DSL that made block-level GPU programming LLM-targetable |
+| 11 | AlphaTensor: Discovering Matrix-Multiplication Algorithms with RL (Fawzi et al., 2022) — https://www.nature.com/articles/s41586-022-05172-4 | Nature | RL discovering new matmul algorithms (Strassen-class) |
+

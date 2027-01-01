@@ -1,4 +1,4 @@
-# Cross-project contributors | section: cross-project-contributors | generated_at: 2027-01-01 | git: 3697a693
+# Cross-project contributors | section: cross-project-contributors | generated_at: 2027-01-01 | git: 24167ec3
 Author,Findings,Projects,Backends,Contact domain
 "Wang, Yi",22,"tgi (19), diffusers (2), transformers (1)","xpu, ipex, hpu, oneapi",intel.com
 Chenggang Zhao,7,"deep-gemm (4), deep-ep (3)",cuda,deepseek.com

@@ -214,13 +214,10 @@ compiler) for multi-accelerator clusters `[12]`.
 | 1 | SparseCraft: Agentic Hardware-Software Co-Optimization for Sparse Computing | https://arxiv.org/abs/2610.05037 | preprint |
 | 2 | Agentrys: Loop Engineering for Chip Design (XiangShan case study) | https://agentrys.ai/case-studies/loop-engineering-for-chip-design | vendor research |
 | 3 | TraceDSE: Agentic Design Space Exploration for Heterogeneous Edge SoCs | https://arxiv.org/abs/2610.07191 | preprint |
-| 4 | LLMSGHD: Co-Designing LLM Software and Hardware for Efficient Inference (TACO) | https://dl.acm.org/doi/10.1145/3820045 | journal |
 | 5 | Redwood: A Frontier AI Accelerator Designed, Verified, and Deployed from Scratch in 2 Weeks by AI | https://architectlabs.com/architect-labs-redwood.pdf | industry paper |
 | 6 | FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (MLSys 2026) | https://proceedings.mlsys.org/paper_files/paper/2026/file/ae8b0b5838ba510daff1198474e7b984-Paper-Conference.pdf | conference |
 | 7 | FlashAttention-4 (Together AI blog) | https://www.together.ai/blog/flashattention-4 | vendor blog |
 | 8 | 面向大模型的智能计算系统及其全栈技术：软硬件协同设计 (full-stack co-design taxonomy) | http://www.iaeej.com/xxydzgc/article/abstract/202607011 | journal |
-| 9 | Automatically Generating ML Compiler Backends from Tensor Accelerator ISA Descriptions (ACT, PACMLPL) | https://dl.acm.org/doi/10.1145/3839457 | journal |
-| 10 | BACO: Co-exploration of Hardware Acceleration and Tensor Programs via Unified Compilation Interface (TODAES) | https://dl.acm.org/doi/10.1145/3799987 | journal |
 | 11 | HASTILY: Hardware-Software Co-Design for Accelerating Transformer Inference Leveraging Compute-in-Memory | https://arxiv.org/abs/2502.12344 | preprint |
 | 12 | SNAX: An Open-Source HW-SW Co-Development Framework Enabling Efficient Multi-Accelerator Systems | https://arxiv.org/abs/2508.14582 | preprint |
 | 13 | Auto-KForge: Agentic Kernel Generation for Heterogeneous AI Accelerators | https://arxiv.org/abs/2612.25255 | preprint |
@@ -231,6 +228,17 @@ compiler) for multi-accelerator clusters `[12]`.
 | 18 | More Performance From Every Byte: How Full-Stack Codesign Solves AI's Memory Challenge (NVIDIA) | https://blogs.nvidia.com/blog/memory-full-stack-codesign | vendor blog |
 | 19 | How NVIDIA Extreme Hardware-Software Co-Design Delivered a Large Inference Boost for Sarvam AI | https://developer.nvidia.com/blog/how-nvidia-extreme-hardware-software-co-design-delivered-a-large-inference-boost-for-sarvam-ais-sovereign-models | vendor blog |
 | 20 | GENIE: Letting Coding Agents Out of the Bottle for Hardware Design | https://arxiv.org/abs/2612.15051 | preprint |
-| 21 | ARCADE: Closing the Loop in LLM-Based Hardware Generation (approximate arithmetic units, IEEE VTS) | https://www.computer.org/csdl/proceedings-article/vts/2026/11563407/2hpZIO121nG | conference |
 | 22 | TorchTPU: A Hybrid Eager/Compiled Architecture for Native PyTorch Execution on TPU | https://arxiv.org/abs/2610.24161 | preprint |
 | 23 | ContractHIL-HLS: Contract-Aligned Multi-Agent Workflow with Hardware-in-the-Loop Feedback for HLS Design | https://arxiv.org/abs/2607.25283 | preprint |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Source | URL | Type |
+|---|---|---|---|
+| 4 | LLMSGHD: Co-Designing LLM Software and Hardware for Efficient Inference (TACO) | https://dl.acm.org/doi/10.1145/3820045 | journal |
+| 9 | Automatically Generating ML Compiler Backends from Tensor Accelerator ISA Descriptions (ACT, PACMLPL) | https://dl.acm.org/doi/10.1145/3839457 | journal |
+| 10 | BACO: Co-exploration of Hardware Acceleration and Tensor Programs via Unified Compilation Interface (TODAES) | https://dl.acm.org/doi/10.1145/3799987 | journal |
+| 21 | ARCADE: Closing the Loop in LLM-Based Hardware Generation (approximate arithmetic units, IEEE VTS) | https://www.computer.org/csdl/proceedings-article/vts/2026/11563407/2hpZIO121nG | conference |
+

@@ -1,4 +1,4 @@
-# Table 16.3.1: | section: ch15 | generated_at: 2027-01-01 | git: 3697a693
+# Table 16.3.1: | section: ch15 | generated_at: 2027-01-01 | git: 24167ec3
 Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
 LR / SC (load-reserved/store-conditional),— see detailed docs,instructionsets.com/risc-v,Ch. 5
 AMOADD / AMOSWAP (atomics),— see detailed docs,instructionsets.com/risc-v,Ch. 5

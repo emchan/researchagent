@@ -1,0 +1,6 @@
+"# Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest | section: deepdive-27-broadcom-marvell-custom-silicon | generated_at: 2027-01-01 | git: 24167ec3"
+#,Reference,Type,What it supports
+6,Tom's Hardware: inside the AI accelerator arms race (Oct 13 2025) — https://www.tomshardware.com/tech-industry/artificial-intelligence/inside-the-ai-accelerator-arms-race-amd-nvidia-and-hyperscalers-commit-to-annual-releases-through-the-decade,web,MTIA = Andes RISC-V PEs + Broadcom systolic-array design
+7,TrendForce (May 15 2025): Meta co-develops MTIA v2 with Broadcom; Google dual-sources MediaTek — https://www.trendforce.com/presscenter/news/20250515-12580.html,web,MTIA v2 + MediaTek I/O dual-source
+8,TrendForce (Sep 5 2025): Broadcom $10B custom AI order (OpenAI) — https://www.trendforce.com/news/2025-09-05/news-broadcom-reportedly-secures-10b-custom-ai-chip-order-from-new-client-lifts-2026-ai-sales-forecast,web,OpenAI XPU order; four engaged prospects
+10,the-decoder: Anthropic $21B order for Google chips via Broadcom (Dec 12 2025) — https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom,web,Anthropic Ironwood racks via Broadcom

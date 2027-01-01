@@ -2,7 +2,7 @@
  "project": "llm",
  "title": "LLM Research Report (2026) — A Living Survey",
  "generated_at": "2027-01-01",
- "git": "3697a693",
+ "git": "24167ec3",
  "chapters": [
   {
    "id": "overview-of-popular-llm-models",
@@ -163,7 +163,13 @@
   {
    "id": "references",
    "title": "Refs",
-   "headings": []
+   "headings": [
+    {
+     "level": 3,
+     "text": "Archive",
+     "id": "archive"
+    }
+   ]
   }
  ]
 }

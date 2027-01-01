@@ -1,6 +1,0 @@
-"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-01 | git: 3697a693"
-Question,Patterson,Vahdat,Keller/Tenstorrent
-Center of AI compute,Domain-specific (TPU) + open ISA (RISC-V) control plane,Fabric-first: network defines performance; TPU is one node type,Heterogeneous mesh of small cores; chiplets
-RISC-V role,Verifiable minimalism for control/ISA layer,Not a public focus,Core compute vehicle (Tensix)
-Scaling path,Quantitative TCO (payback years),OCS-routed pods to 1M chips,"Dataflow tiles, chiplet composition"
-Bottleneck,Memory hierarchy (HBF proposal),Power/cooling + electrical links,Memory movement within mesh

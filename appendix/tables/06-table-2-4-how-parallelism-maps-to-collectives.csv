@@ -1,4 +1,4 @@
-# Table 2.4: How parallelism maps to collectives | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 3697a693
+# Table 2.4: How parallelism maps to collectives | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 24167ec3
 Parallelism,What is split,Collectives you pay
 Data parallel,"same model, different data batches",all-reduce (or reduce-scatter + all-gather) of gradients
 Tensor parallel,one matmul/layer sliced across devices,all-reduce / all-gather on every layer boundary (latency-critical at decode)

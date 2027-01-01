@@ -1,0 +1,11 @@
+"# OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO | section: deepdive-14-oem-agentic-ecosystem | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+License share of 3-yr agentic TCO,30-40%,aiagentsquare.com TCO guide
+Visible-cost (licensing) share,40-50%,Accio (1500-deployment survey)
+Agentic loop cost multiplier vs single API call,5-20x,JServo TCO calculator
+Supervisor ratio (mature vs new),1:100 vs 1:5 human:100 agent-hours,Accio/JServo
+Edge camera deployment TCO (500 cams),$50-100k/yr cloud fees → ~0 after hardware,adiance.com
+IPMI spec frozen,June 2020 (Dell/HPE/NEC/Intel),PCSP BMC explainer
+Redfish spec version,1.25.0 (Sept 14 2026),PCSP BMC explainer
+Hyperscaler 2026 capex,"~$700B combined (AMZN ~$200B, GOOG ~$190B, MSFT ~$190B, META $125-145B), ~75% AI",ai-capex.com
+NVL72-class rack power,~120-140 kW (liquid) — varies by source,vendor/OEM docs (gap)

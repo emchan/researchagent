@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 3697a693
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 24167ec3
 Segment,Agentic (sandbox DRAM),Inference (KV/HBM),Training,CXL / pooling
 Frontier labs,Dense host DRAM for rollout sandboxes; snapshot to NVMe,HBM4 capacity first (Helios 31TB/rack),HBM + checkpoint storage tier,Evaluate where utilization data justifies it
 Big clouds,Arm-host DRAM pools; Graviton-class efficiency,Own HBM allocations (Samsung/Micron/SK hynix tri-source),TPU/Trainium internal,Research stage; treat as unverified until benchmarked in-fleet

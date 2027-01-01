@@ -1,0 +1,24 @@
+"# AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon | section: deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+AlphaChip floorplan generation time,< 6 hours (vs weeks/months human),[1] Nature 2021
+AlphaChip TPU v5e → Trillium blocks placed,10 → 25 blocks,[2] DeepMind blog
+AlphaChip wirelength reduction (v5e → Trillium),3.2% → 6.2% vs human team,[2] DeepMind blog
+Independent meta-analysis: RePlAce vs Google RL wirelength,RePlAce 30-35% better; Google avg 1.35×,[4] CACM 3676845
+Time-to-place: Circuit Training vs annealing vs Cadence,32.31 h vs 12.5 h vs 0.05 h,[4] CACM 3676845
+OpenAI×AMD PPA gain on flagship GPU IP,up to 14% vs heavily optimized baseline,[6] OpenAI
+OpenAI×AMD progress framing,~1 year of progress in < 5 months,[6] OpenAI
+Cadence ChipStack productivity claim,up to 10×; validation weeks → <1 day,[7] Cadence PR
+Cadence autonomy admission (Rob Knoth),"""bounded Level 5 in one domain""; bulk at ""advanced Level 4""",[8] Tom's Hardware
+Synopsys AgentEngineer agent count,7 domain agents + 1 open customer lane,[9] Futurum
+Synopsys.ai copilot productivity,2-5×; Knowledge Assistant 70% faster; Workflow 60% (20× specific),[9] Synopsys blog
+LocFree RTL bug localization (Top-1/3/5),"76.8% / 82.5% / 87.3% (26 designs, 397 bugs)",[16] IEEE 11534301
+AssertSolver bug-fixing pass@1,88.54% (+11.97% over o1-preview),[17] DAC 2025
+PRO-V-R1 functional correctness / fault detection,57.7% / 34.0% (vs base 25.7% / 21.8%),[18] DAC 2026
+TODAES LLM Verilog bug correction rate,≈60% across 5 OpenTitan IP cores,[19] TODAES 3733237
+SAiGE production RTL bugs fixed,15 bugs / 7 modules; 18/18 reproducer regression,[20] Fermions
+BugGen synthetic RTL bugs,500 unique @ 94% accuracy; 17.7/hr; 104 new OpenTitan bugs,[21] arXiv 2506.10501
+RTLReviewBench false-rejection asymmetry,>5 false rejections per missed bug,[22] arXiv 2611.21678
+First Silicon clean-catch (best config),20.9% (18/86); 54/84 caught by none; 0/3 post-cutoff,[23] Umwelt
+VGMA repair: injected vs real LLM defects,73.3% (injected) vs 5.6% (real) end-to-end,[24] TCSISR
+"Meta MTIA complexity growth, constant headcount",125 mm² → 5.5× reticle (10×),[14] UCSD workshop
+Agentic HITL intervention cost,~27 min/design; 97.73% final assertion pass,[25] arXiv 2507.02660

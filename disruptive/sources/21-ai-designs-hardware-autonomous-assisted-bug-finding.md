@@ -254,10 +254,8 @@ overstate what line-local repair achieves on real LLM defects" `[24]`.
 
 | # | Source | URL | Type |
 |---|---|---|---|
-| 1 | A graph placement methodology for fast chip design (Nature 2021) | https://www.nature.com/articles/s41586-021-03544-w | journal |
 | 2 | How AlphaChip transformed computer chip design (Google DeepMind) | https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design | vendor blog |
 | 3 | Jeff Dean: AlphaChip naming, TPU generations, Axion, open-source checkpoint | https://x.com/jeffdean | vendor post |
-| 4 | Reevaluating Google's RL for IC Macro Placement (CACM, Madden & Markov) | https://dl.acm.org/doi/full/10.1145/3676845 | journal |
 | 5 | That Chip Has Sailed: A Critique of Unfounded Skepticism Around AI for Chip Design | https://arxiv.org/abs/2411.10053 | preprint |
 | 6 | Advancing chip design with OpenAI models (Jalapeño; AMD partnership) | https://openai.com/index/advancing-chip-design-with-our-models | vendor blog |
 | 7 | Cadence Unleashes ChipStack AI Super Agent (Level-5 claim) | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-unleashes-chipstack-ai-super-agent-pioneering-a-new.html | vendor PR |
@@ -269,13 +267,23 @@ overstate what line-local repair achieves on real LLM defects" `[24]`.
 | 13 | Agentic Chip Design: A Survey of Architectures, Design Methodologies, and Evaluation | https://www.alphaxiv.org/abs/2610.agentic-chip-design-survey.pdf | preprint |
 | 14 | Toward Cognitive Silicon Design: Structural Barriers and an Industry Roadmap (UCSD NEWS26) | https://vlsicad.ucsd.edu/NEWS26/TowardsCognitiveSiliconDesign-04032026_Workshop_Final.pdf | workshop |
 | 15 | Silicon Volley: Designers Tap Generative AI for a Chip Assist (NVIDIA ChipNeMo/Bug NeMo) | https://blogs.nvidia.com/blog/llm-semiconductors-chip-nemo | vendor blog |
-| 16 | LocFree: LLM-based RTL bug localization via hierarchical reasoning (IEEE 2026) | http://ieeexplore.ieee.org/document/11534301 | journal |
-| 17 | Rights and Wrongs: An LLM for Solving Assertion Failures in RTL Design (AssertSolver, DAC 2025) | https://dl.acm.org/doi/10.1109/DAC63849.2025.11133324 | conference |
-| 18 | PRO-V-R1: Reasoning Enhanced Programming Agent for RTL Verification (DAC 2026) | https://dl.acm.org/doi/10.1145/3770743.3803912 | conference |
-| 19 | LLM-assisted Bug Identification and Correction for Verilog HDL (TODAES 2025) | https://dl.acm.org/doi/10.1145/3733237 | journal |
 | 20 | SAiGE: Closed-Loop Agentic Bug-Fixing on a Production RISC-V Vector Processor (Fermions 2026) | https://fermions.co/papers/saige-riscv-bugfixing.pdf | industry paper |
 | 21 | BugGen: A Self-Correcting Multi-Agent LLM Pipeline for Realistic RTL Bug Synthesis | https://arxiv.org/abs/2506.10501 | preprint |
 | 22 | RTLReviewBench: LLM Hardware Reviewers Rarely Miss Bugs but Routinely Reject Correct RTL | https://arxiv.org/abs/2611.21678 | preprint |
 | 23 | First Silicon: a benchmark of real hardware bugs for AI models (Umwelt 2026) | https://umwelt.vision/first-silicon | benchmark |
 | 24 | A Verification-Guided Multi-Agent Framework for Reliable RTL Generation and Optimization (VGMA) | https://tcsisr.org/index.php/ojs/article/download/98/97/185 | journal |
 | 25 | Hey AI, Generate Me a Hardware Code! Agentic AI-based Hardware Design & Verification | https://arxiv.org/abs/2507.02660 | preprint |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Source | URL | Type |
+|---|---|---|---|
+| 1 | A graph placement methodology for fast chip design (Nature 2021) | https://www.nature.com/articles/s41586-021-03544-w | journal |
+| 4 | Reevaluating Google's RL for IC Macro Placement (CACM, Madden & Markov) | https://dl.acm.org/doi/full/10.1145/3676845 | journal |
+| 16 | LocFree: LLM-based RTL bug localization via hierarchical reasoning (IEEE 2026) | http://ieeexplore.ieee.org/document/11534301 | journal |
+| 17 | Rights and Wrongs: An LLM for Solving Assertion Failures in RTL Design (AssertSolver, DAC 2025) | https://dl.acm.org/doi/10.1109/DAC63849.2025.11133324 | conference |
+| 18 | PRO-V-R1: Reasoning Enhanced Programming Agent for RTL Verification (DAC 2026) | https://dl.acm.org/doi/10.1145/3770743.3803912 | conference |
+| 19 | LLM-assisted Bug Identification and Correction for Verilog HDL (TODAES 2025) | https://dl.acm.org/doi/10.1145/3733237 | journal |
+

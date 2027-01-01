@@ -1,8 +1,0 @@
-# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-01 | git: 3697a693
-Tier,Players,Evidence
-Unified-memory SoC,"Apple (ANE+GPU+CPU, M4), Qualcomm (Hexagon+Adreno+Oryon), MediaTek (APU 790), Intel (Lunar Lake on-package LPDDR5X)",topic 18
-Datacenter superchip,"NVIDIA (Grace-Hopper/GB200 NVL72, Vera Rubin + LPU FFN offload), AMD (Instinct MI300/MI350 platforms), Google (TPU pods + OCS)",vendor ref-arch docs
-Die-to-die standard,"UCIe Consortium (ucisig.org): Intel, AMD, ARM, TSMC, Samsung, ASE, Google, Meta, Microsoft",UCIe 2.0 spec
-Coherent fabric,CXL Consortium (computeexpresslink.org): CXL.io/.cache/.mem; Type-1/2/3 devices,CXL spec 3.x
-Near-memory compute,"Xcena MX1 (1000+ RISC-V cores + 2TB CXL), Samsung-Xcena joint CXL work (FMS 2025 innovation award), Upmem/Sk Hynix AiM, Sinotype",vendor docs + FMS coverage
-Research frameworks,"Cohet (arXiv:2511.23011), AMMA (arXiv:2604.26103), CHIME (arXiv:2601.19908)",open-source

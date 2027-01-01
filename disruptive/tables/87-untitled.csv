@@ -1,0 +1,9 @@
+# Untitled | section: deepdive-25-security-bug-market-cpu-requirements | generated_at: 2027-01-01 | git: 24167ec3
+Segment,2025–26 size,Forecast / CAGR,Note
+Vulnerability management,$15.4–19.9B,~8–11% CAGR to $25B+ by 2030–36,"the anchor category (Qualys, Tenable, Rapid7, Ivanti)"
+Application security (testing),$10.6–15.9B,11.5–18.9% CAGR,"SAST/DAST/IAST/SCA (Snyk, Checkmarx, Veracode, GitHub)"
+Fuzz testing,$1.2–1.8B,14.6–18.5% CAGR,tools segment ~62% share (Synopsys Defensics/Mayhem)
+Bug bounty / crowdsourced security,$0.85–1.62B,12.8–18.5% CAGR,HackerOne alone paid out $81M in bounties in the last 12 mo (+13% YoY)
+Coordinated vulnerability disclosure / disclosure platforms,$0.58–1.0B,12–14.2% CAGR,platform + managed triage + researcher rewards
+Formal verification tools (software),$0.43–1.8B,11.2–14.7% CAGR,"small, and the contaminated category; Lean 4/Coq/Isabelle are mostly open source"
+Hardware-assisted verification,$0.79–3.18B,15.0–15.3% CAGR,emulation/prototype hardware adjacent to formal engines

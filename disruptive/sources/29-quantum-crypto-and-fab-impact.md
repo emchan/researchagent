@@ -65,13 +65,28 @@
 | 9 | Quantinuum: error-correction world record (Oct 19 2026) + real-time GPU decoding FT computation (Dec 2 2026) — https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding | vendor | 99.9995% logical fidelity; 10.79%→0.719% per layer |
 | 10 | IBM+UChicago: quantum advantage on logical circuits (Jul 30 2026) — https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits | vendor | 70 logical qubits; 2,415 logical 2q ops |
 | 11 | Science: superconducting qubits reach milestone (Dec 3 2026) — https://www.science.org/content/article/quantum-computers-made-superconducting-qubits-reach-milestone | press | USTC 107-qubit logical CNOT arrays |
-| 12 | IOPscience: heterogeneous architectures reduce physical qubit requirements (Nov 2 2026) — https://iopscience.iop.org/article/10.1088/1367-2630/aeb71b | paper | RSA-2048 = 381k physical qubits / 9.2 d; qLDPC 190k |
 | 13 | Alice & Bob "Shor Cuts" (Dec 19 2026) via Quantum Computing Report — https://quantumcomputingreport.com/alice-bobs-shor-cuts-paper-trims-logical-qubits-toffoli-gates-and-shots-for-factoring-rsa-2048 | press | 1,200/1,388 logical qubit variants |
 | 14 | Iceberg Quantum Pinnacle 1.2 (Oct 22 2026) — https://www.iceberg-quantum.com/blog/releases/pinnacle-1-2 | vendor | circuit-level RSA-2048 feasibility claim |
+| 18 | imec: upscaling Si spin and superconducting quantum technologies — https://www.imec-int.com/en/articles/progress-upscaling-si-spin-and-superconducting-based-quantum-technologies | vendor | 28 nm cryo-CMOS multiplexer at 10 mK |
+| 20 | UKRI GTR: cryo-CMOS PDK project — https://gtr.ukri.org/find-research-and-innovation/project/837d78e4-df2b-4648-8469-2904153bdbbf | funding | cryo-PDKs; fabless quantum model |
+| 21 | Emergen Research: cryo-CMOS market (Dec 3 2026) — https://www.emergenresearch.com/industry-report/cryo-cmos-market | market | wiring bottleneck; Horse Ridge II 22 nm FinFET; Fujitsu/RIKEN 256→1,000 qubits |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 12 | IOPscience: heterogeneous architectures reduce physical qubit requirements (Nov 2 2026) — https://iopscience.iop.org/article/10.1088/1367-2630/aeb71b | paper | RSA-2048 = 381k physical qubits / 9.2 d; qLDPC 190k |
 | 15 | Nature Reviews Electrical Engineering: CMOS compatibility of semiconductor spin qubits (Apr 2026) — https://www.nature.com/articles/s44287-026-00283-w | paper | spin-qubit/CMOS foundry compatibility |
 | 16 | Nature: spin-qubit control with mK CMOS chip (Jun 2025) — https://www.nature.com/articles/s41586-025-09157-x | paper | ~100k-transistor cryo-CMOS control |
 | 17 | Nature: CMOS-based cryogenic control of silicon quantum circuits (2021) — https://www.nature.com/articles/s41586-021-03469-4 | paper | 3 K control chip, 99.99% fidelity |
-| 18 | imec: upscaling Si spin and superconducting quantum technologies — https://www.imec-int.com/en/articles/progress-upscaling-si-spin-and-superconducting-based-quantum-technologies | vendor | 28 nm cryo-CMOS multiplexer at 10 mK |
+
+### Archive
+
+*Dated material (2025 and earlier), superseded but still online (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
 | 19 | SkyWater + QuamCore SFQ controller collaboration (Nov 6 2025) — https://www.skywatertechnology.com/skywater-technology-and-quamcore-announce-collaboration-to-fabricate-digital-superconducting-controller-for-scalable-quantum-computing | vendor | SFQ process modules on foundry capacity |
-| 20 | UKRI GTR: cryo-CMOS PDK project — https://gtr.ukri.org/find-research-and-innovation/project/837d78e4-df2b-4648-8469-2904153bdbbf | funding | cryo-PDKs; fabless quantum model |
-| 21 | Emergen Research: cryo-CMOS market (Dec 3 2026) — https://www.emergenresearch.com/industry-report/cryo-cmos-market | market | wiring bottleneck; Horse Ridge II 22 nm FinFET; Fujitsu/RIKEN 256→1,000 qubits |
+

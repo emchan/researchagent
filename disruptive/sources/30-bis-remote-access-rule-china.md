@@ -68,16 +68,24 @@
 | 3 | CSIS: New Export Controls on Remote Access (Nov 18 2026) — https://www.csis.org/analysis/new-export-controls-remote-access-implications-industry-and-competition-china | analyst | 12M TPP ≈ 750 H200s / ~42 Vera Rubin NVL72; comparison to AI Diffusion rule |
 | 4 | Arnold & Porter: BIS IFR advisory (Dec 9 2026) — http://www.arnoldporter.com/en/perspectives/advisories/2026/12/bis-interim-final-rule-restricts-remote-access-to-advanced-semiconductors | law firm | §742.6 country list; KYC/red-flag mechanics |
 | 5 | TrendForce: 2027 AI server shipment growth cut (Dec 23 2026) — http://www.trendforce.com/presscenter/news/20261223-13370.html | market | 28–29% (2027), ~8% (2028); three risk factors |
-| 6 | Bloomberg: Nvidia chip prices jump 30% in China black market (Dec 10 2026) — http://www.bloomberg.com/news/articles/2026-12-10/nvidia-chip-prices-jump-30-in-china-black-market-after-us-curbs | press | +30% black-market prices |
 | 7 | CNBC: How the crackdown is reshaping Nvidia's China market (Dec 3 2026) — https://www.cnbc.com/2026/12/03/nvidia-china-chip-access-rules.html | press | remarketing of Chinese-renter capacity |
 | 8 | CNBC: Nvidia asks AI cloud firms to vet downstream customers (Dec 18 2026) — https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html | press | compliance program; shipment delays |
 | 9 | Reuters: Nvidia's China share falls as Huawei closes gap (Oct 13 2026) — https://www.reuters.com/business/retail-consumer/nvidias-china-ai-chip-share-falls-huawei-closes-gap-report-finds-2026-10-13 | press | IDC: 34% vs 28%; 678k vs 572k units |
 | 10 | Reuters: Tencent, Alibaba, ByteDance shift budgets to domestic chips (Dec 1-2 2026) — https://reut.rs/4AgjhSN | press | 2027 budget redirection |
 | 11 | Reuters: How Nvidia's China turnaround is threatened (Nov 23 2026) — https://www.reuters.com/5f374b32b07b/world/china/how-nvidias-billion-dollar-turnaround-china-is-threatened-by-huangs-exit-2026-11-23 | press | China/HK revenue trajectory; order cancellations |
-| 12 | Caixin Global cover story: China races to rebuild its chip supply chain (Dec 21 2026) — https://www.caixinglobal.com/2026-12-21/cover-story-chinas-ai-industry-races-to-rebuild-its-chip-supply-chain-102517386.html | press | Bessent proposed line; Ascend training (V4.1-Flash); UBS 83/88%; China Mobile 26.6B yuan |
 | 13 | AP: China warns of possible retaliation (Dec 22 2026) — https://apnews.com/article/29ab5417399aa13a38c2d23db64baa0e | press | MOFCOM statement; Export Controls Modernization Act contents |
 | 14 | Xinhua: China vows countermeasures (Dec 22 2026) — https://english.news.cn/20261222/b41e6ee68d1e49c3ac4b854b641fe68e/c.html | state press | official countermeasure language |
 | 15 | CRS: U.S. Export Controls and China: Advanced Semiconductors (Dec 3 2026) — https://www.congress.gov/crs_external_products/R/PDF/R48642/R48642.10.pdf | government | China's Oct 2026 export-control catalog (+23 AI technologies); antitrust reviews |
 | 16 | CNA: Can China remain competitive in AI without advanced chips? (Dec 9 2026) — https://www.channelnewsasia.com/east-asia/us-china-ai-chip-curbs-nvidia-security-6598876 | press | TSMC order suspensions; Nomura two-thirds; Omdia generation gap |
 | 17 | China Daily: Developers pivoting to domestic AI chips (Dec 22-23 2026) — https://www.chinadaily.com.cn/a/202612/23/WS6b2b050ce4b03ebf851a3d63.html | state press | Huawei-DeepSeek/Kimi/MiniMax partnerships; China Mobile bids |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 6 | Bloomberg: Nvidia chip prices jump 30% in China black market (Dec 10 2026) — http://www.bloomberg.com/news/articles/2026-12-10/nvidia-chip-prices-jump-30-in-china-black-market-after-us-curbs | press | +30% black-market prices |
+| 12 | Caixin Global cover story: China races to rebuild its chip supply chain (Dec 21 2026) — https://www.caixinglobal.com/2026-12-21/cover-story-chinas-ai-industry-races-to-rebuild-its-chip-supply-chain-102517386.html | press | Bessent proposed line; Ascend training (V4.1-Flash); UBS 83/88%; China Mobile 26.6B yuan |
 | 18 | DigiTimes: CXMT backs plasma light-source developer as Huawei explores DUV multipatterning (Dec 31 2026; headline + dek + lede visible, full article paywalled) — https://www.digitimes.com/news/a20261231PD220/cxmt-huawei-duv-technology-advanced-process.html?chid=10 | trade press | China advanced-process push: CXMT stake in plasma light-source developer Hangzhou Yunqi Jiyao; Huawei2022 metal-interconnect patent read for multipatterning |
+

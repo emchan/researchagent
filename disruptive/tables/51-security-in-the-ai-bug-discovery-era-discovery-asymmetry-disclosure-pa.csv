@@ -1,0 +1,13 @@
+"# Security in the AI-bug-discovery era: discovery asymmetry, disclosure & patch cadence, hardware implications | section: deepdive-11-security-ai-bug-discovery-era | generated_at: 2027-01-01 | git: 24167ec3"
+#,Source,URL,Type
+1,Fixing Security Vulnerabilities with AI in OSS-Fuzz (2024),https://arxiv.org/abs/2411.03346,arXiv
+2,Fixing Security Vulnerabilities with Agentic AI in OSS-Fuzz (2026),https://doi.org/10.1145/3786583.3786880,ACM DL
+3,"All You Need Is A Fuzzing Brain (DARPA AIxCC, 2025)",https://arxiv.org/abs/2509.07225,arXiv
+4,CyberGym: Evaluating AI Agents' Real-World Cybersecurity (2025),https://arxiv.org/abs/2506.02548,arXiv
+5,Orion: Fuzzing Workflow Automation (2025),https://arxiv.org/abs/2509.15195,arXiv
+6,Understanding Gaps in LLM Pipelines Towards Scalable Fuzzing Harness Generation (2025),https://arxiv.org/abs/2512.03420,arXiv
+7,Appatch: Automated Adaptive Prompting for Vulnerability Patching (2024),https://arxiv.org/abs/2408.13597,arXiv
+8,Security Vulnerabilities in AI-Generated Code: Large-Scale GitHub Analysis (2025),https://arxiv.org/abs/2510.26103,arXiv
+9,"Human-Written vs. AI-Generated Code: Defects, Vulnerabilities, Complexity (2025)",https://arxiv.org/abs/2508.21634,arXiv
+10,AI Code in the Wild: Measuring Security Risks (2025),https://arxiv.org/abs/2512.18567,arXiv
+11,Investigating Security Implications of Auto-Generated Code on the Software Supply Chain (2025),https://arxiv.org/abs/2509.20277,arXiv

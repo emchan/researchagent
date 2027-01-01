@@ -1,14 +1,9 @@
-"# Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness | section: deepdive-05-explainability-interpretability | generated_at: 2027-01-01 | git: 3697a693"
-#,Reference,Type,What it supports
-1,"Toy Models of Superposition (Elhage et al., Anthropic, 2022) — https://arxiv.org/abs/2209.10652",arXiv,Why neurons are polysemantic (superposition)
-2,Sparse Autoencoders Find Highly Interpretable Features in Language Models (2023) — https://arxiv.org/abs/2309.08600,arXiv,SAE recovers monosemantic features
-3,Scaling and evaluating sparse autoencoders (2024) — https://arxiv.org/abs/2406.04093,arXiv,SAE scale/evaluation
-4,"Representation Engineering: A Top-Down Approach to AI Transparency (Zou et al., 2023) — https://arxiv.org/abs/2310.01405",arXiv,Population-level representations
-5,"Concept Bottleneck Models (Koh et al., 2020) — https://arxiv.org/abs/2007.04612",arXiv,Concept-level inspectable/editable models
-6,"Language Models Don't Always Say What They Think (Turpin et al., 2023) — https://arxiv.org/abs/2305.04388",arXiv,Unfaithful CoT explanations
-7,"Reasoning Models Don't Always Say What They Think (Chen et al., 2025) — https://arxiv.org/abs/2505.05410",arXiv,CoT monitoring unreliable for reasoning models
-8,Are Sparse Autoencoders Useful? A Case Study in Sparse Probing (2025) — https://arxiv.org/abs/2502.16681,arXiv,SAE interpretation validity
-9,"Finding Neurons in a Haystack: Case Studies with Sparse Probing (Gurnee et al., 2023) — https://arxiv.org/abs/2305.01610",arXiv,Sparse probing of features
-10,"Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small (Wang et al., 2022) — https://arxiv.org/abs/2211.00593",arXiv,Localizable IOI circuit
-11,"MIB: A Mechanistic Interpretability Benchmark (Mueller et al., 2025) — https://arxiv.org/abs/2504.13151",arXiv,Standardized mech-interp evaluation
-12,"Open Problems in Mechanistic Interpretability (Sharkey et al., 2025) — https://arxiv.org/abs/2501.16496",arXiv,Field research agenda
+"# Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness | section: deepdive-05-explainability-interpretability | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+Polysemanticity mechanism,superposition stores >1 concept/dimension,arXiv:2209.10652
+SAE feature recovery,overcomplete sparse bottleneck → monosemantic features,arXiv:2309.08600
+SAE scaling constraint,recovering all concepts requires very large autoencoders,arXiv:2406.04093
+CoT faithfulness (general LMs),explanations frequently unfaithful to actual computation,arXiv:2305.04388
+CoT faithfulness (reasoning models),monitoring CoT as a safety signal is unreliable,arXiv:2505.05410
+IOI circuit,"localizable, steerable circuit in GPT-2 small",arXiv:2211.00593
+SAE validity,no ground truth for LLM concepts; validity contested,arXiv:2502.16681

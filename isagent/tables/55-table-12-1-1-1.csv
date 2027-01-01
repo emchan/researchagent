@@ -1,4 +1,4 @@
-# Table 12.1.1.1: | section: ch11 | generated_at: 2027-01-01 | git: 3697a693
+# Table 12.1.1.1: | section: ch11 | generated_at: 2027-01-01 | git: 24167ec3
 Field,Bits,Meaning,Source (file + symbol/line)
 Apple Metal / AGX,proprietary,Apple GPU machine code is undocumented; Metal Shading Language is the supported surface,gap recorded honestly; ch. 09 covers Apple at documentation level
 Arm Mali / Ethos-U,proprietary (Arm),"Arm Mali/ETHOS machine encodings are in Arm's TRM/UIA docs, not in binutils/LLVM mainline",gap recorded honestly; ch. 09/11 cover Arm at documentation level

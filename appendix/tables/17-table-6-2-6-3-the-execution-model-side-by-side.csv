@@ -1,4 +1,4 @@
-"# Table 6.2: 6.3 The execution model, side by side | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 3697a693"
+"# Table 6.2: 6.3 The execution model, side by side | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 24167ec3"
 Concept,Vortex (RISC-V),NVIDIA,AMD,Intel
 Group of locked-step threads,wavefront,warp (32 lanes),wavefront (64 lanes),SIMD-8 / XVE group
 Per-group program counter + mask,wavefront scheduler + IPDOM stack,warp scheduler + reconvergence,wavefront front-end,EU scheduler

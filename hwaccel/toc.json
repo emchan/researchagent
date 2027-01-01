@@ -2,7 +2,7 @@
  "project": "hwaccel",
  "title": "Non-CUDA Hardware Optimization — Interactive Findings",
  "generated_at": "2027-01-01",
- "git": "3697a693",
+ "git": "24167ec3",
  "chapters": [
   {
    "id": "acceleration-chain--framework-to-accelerator-driver",

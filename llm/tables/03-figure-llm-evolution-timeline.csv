@@ -1,4 +1,4 @@
-# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: 3697a693
+# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: 24167ec3
 Year,MMLU,MATH,HumanEval,Representative milestone,Note
 2019,~68,~45,~28,BERT / GPT-2,pre-scale era
 2020,~71,~48,~31,GPT-3 (175B),few-shot emergence

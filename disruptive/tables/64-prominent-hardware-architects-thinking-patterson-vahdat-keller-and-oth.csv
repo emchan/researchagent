@@ -1,14 +1,6 @@
-"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-01 | git: 3697a693"
-#,Reference,Type,What it supports
-1,"David Patterson — UC Berkeley EECS profile (research scope: computer architecture, RISC-V) — https://eecs.berkeley.edu/people/david-patterson",web,chapter-sourced
-2,50 Years of Computer Architecture: From Mainframe CPUs to DNN TPUs and Open RISC-V (Patterson talk) — https://r6.ieee.org/scv-cs/david-patterson-50-years,web,chapter-sourced
-3,Dave Patterson: Google TPU payback / AI compute & energy limits (talk coverage) — https://www.youtube.com/watch?v=3w5b8x0ouFI,web,chapter-sourced
-4,"Google's Five TPU Generations and OCS (Jouppi, Lakshmanamurthy, Young, Patterson; IEEE Micro Jul/Aug 2026) — https://www.simpletechtrend.com/en/post/google-tpu-v2-to-ironwood-ocs-architecture-en",web,chapter-sourced
-5,[CEO Summit Special] Google's Amin Vahdat: Agentic AI Drives a Compute Boom and Value per Watt — https://www.youtube.com/watch?v=mLMEOFdTqlU,web,chapter-sourced
-6,Google's AI Infrastructure Chief Amin Vahdat on Physics & Economics of Frontier AI (Sequoia) — https://finance.biggo.com/podcast/85f0fdc552c2eea4,web,chapter-sourced
-7,"Google Cloud preps for agentic AI era with Ironwood TPU (Vahdat quotes: 10x demand, 100x sustained perf) — https://hpcwire.com/aiwire/2025/04/09/google-cloud-preps-for-agentic-ai-era-with-ironwood-tpu-new-models-and-software",web,chapter-sourced
-8,TPU v4 pods and optical circuit switching (architecture notes) — https://expandingfrontier.ai/node/tpu_v4,web,chapter-sourced
-9,"Tenstorrent architecture (Tensix cores, RISC-V, chiplets) — https://tenstorrent.com/",web,chapter-sourced
-10,David Patterson — Google Research profile — https://research.google.com/people/davidpatterson/,web,chapter-sourced
-11,"Computer Architecture: A Quantitative Approach, 7th ed. (Hennessy & Patterson, 2026) — publisher record (gap: no stable URL fetched) —",note,chapter-sourced
-12,Onur Mutlu — CMU/ETH memory hierarchy research line — https://people.ece.cmu.edu/~omutlu/,web,chapter-sourced
+"# Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others | section: deepdive-16-prominent-hardware-architects | generated_at: 2027-01-01 | git: 24167ec3"
+Question,Patterson,Vahdat,Keller/Tenstorrent
+Center of AI compute,Domain-specific (TPU) + open ISA (RISC-V) control plane,Fabric-first: network defines performance; TPU is one node type,Heterogeneous mesh of small cores; chiplets
+RISC-V role,Verifiable minimalism for control/ISA layer,Not a public focus,Core compute vehicle (Tensix)
+Scaling path,Quantitative TCO (payback years),OCS-routed pods to 1M chips,"Dataflow tiles, chiplet composition"
+Bottleneck,Memory hierarchy (HBF proposal),Power/cooling + electrical links,Memory movement within mesh

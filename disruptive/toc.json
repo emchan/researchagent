@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "3697a693",
+ "git": "24167ec3",
  "chapters": [
   {
    "id": "top-trends",
@@ -557,6 +557,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },
@@ -1022,6 +1027,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Dead links",
+     "id": "dead-links"
     }
    ]
   },
@@ -1185,6 +1195,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Dead links",
+     "id": "dead-links"
     }
    ]
   },
@@ -1313,6 +1328,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },
@@ -1359,6 +1379,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },
@@ -1405,6 +1430,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },
@@ -1451,6 +1481,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },
@@ -1585,6 +1620,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Archive",
+     "id": "archive"
     }
    ]
   },
@@ -1626,6 +1666,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Archive",
+     "id": "archive"
     }
    ]
   },
@@ -1698,6 +1743,16 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
+    },
+    {
+     "level": 4,
+     "text": "Archive",
+     "id": "archive"
     }
    ]
   },
@@ -1739,6 +1794,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },

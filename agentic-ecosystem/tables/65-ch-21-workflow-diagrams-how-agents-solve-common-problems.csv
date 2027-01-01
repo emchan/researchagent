@@ -1,4 +1,4 @@
-# Ch 21 — Workflow diagrams: how agents solve common problems | section: ch-19-workflow-diagrams-how-agents-solve-common-problems | generated_at: 2027-01-01 | git: 3697a693
+# Ch 21 — Workflow diagrams: how agents solve common problems | section: ch-19-workflow-diagrams-how-agents-solve-common-problems | generated_at: 2027-01-01 | git: 24167ec3
 Workflow,Pattern,Dominant bottleneck (active time),Human gate,Evidence grade
 Coding agent,reproduce → patch → test → PR loop,Test execution (parallelizable),PR review (excluded from pies),reported scores exist but are board-dependent (83.5–98.2% spread)
 Deep research swarm,fan-out → merge → missing-source loop,Parallel search/read stage; tail latency from retry loop,Final report review,"reported benchmarks (BrowseComp, DeepResearch Bench); vendor internals unverified"

@@ -66,7 +66,6 @@
 | 1 | gVisor architecture docs (Sentry / Gofer / Platform) — https://gvisor.dev/docs | vendor | component model, never-passthrough syscalls |
 | 2 | gVisor security model — https://gvisor.dev/docs/architecture_guide/security | vendor | sandbox limits, seccomp-filtered Sentry |
 | 3 | gVisor platform guide (ptrace / systrap / KVM) — https://gvisor.dev/docs/architecture_guide/platforms | vendor | platform trade-offs, virtualization-extension dependency |
-| 4 | gVisor security basics (blog, 2019) — https://gvisor.dev/blog/2019/11/18/gvisor-security-basics-part-1 | vendor | defense-in-depth process split |
 | 5 | SEC-bench paper (NeurIPS 2025) — https://proceedings.neurips.cc/paper_files/paper/2025/file/a9168f1c54e5147027f1e8cf83e1a775-Paper-Conference.pdf | paper | $0.87/instance, ≤18%/34% success |
 | 6 | SEC-bench repo — https://github.com/SEC-bench/SEC-bench | code | Docker-containerized instances, agent support |
 | 7 | SEC-bench Pro leaderboard — https://sec-bench.github.io/ | leaderboard | long-horizon discovery (V8/Firefox, 183 instances) |
@@ -76,3 +75,12 @@
 | 11 | CyberGym (ICLR 2026) — https://proceedings.iclr.cc/paper_files/paper/2026/file/c876a2935a90aff21874e14c07dc3e33-Paper-Conference.pdf | paper | 1,507 instances, ~20%, 34 zero-days |
 | 12 | CyberGym site/repo — https://www.cybergym.io/cybergym | vendor | benchmark scope vs peer benchmarks |
 | 13 | Cyber Agent Exchange benchmark guide — https://cyberagent.exchange/research/llm-security-benchmarks | web | cross-benchmark headline figures + caveats |
+
+### Archive
+
+*Dated material (2025 and earlier), superseded but still online (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 4 | gVisor security basics (blog, 2019) — https://gvisor.dev/blog/2019/11/18/gvisor-security-basics-part-1 | vendor | defense-in-depth process split |
+

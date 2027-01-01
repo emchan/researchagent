@@ -1,0 +1,15 @@
+# The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks | section: deepdive-31-epoch-capabilities-index | generated_at: 2027-01-01 | git: 24167ec3
+#,Reference,Type,What it supports
+1,Epoch Capabilities Index hub — https://epoch.ai/eci,vendor,"index definition, views (time/compute/leaderboard/domain)"
+2,ECI methodology (IRT + Bayesian) — https://epoch.ai/data/eci-documentation/methodology,vendor,"logistic model, beta likelihood, inclusion rule"
+3,ECI overview + FAQ — https://epoch.ai/data/eci-documentation,vendor,"anchors, specialization caveat, benchmark selection principles"
+4,Included benchmarks / preprocessing — https://epoch.ai/data/eci-documentation/data,vendor,"0–1 rescaling, random-guessing and error-rate normalization"
+5,"""Updating the ECI methodology to use a Bayesian model"" (2026-11-04) — https://epoch.ai/publications/eci-bayesian-methodology",vendor,"MCMC fit, credible intervals, P(A>B)"
+6,"""Epoch's Capabilities Index stitches together benchmarks…"" (2025-11-06) — https://epoch.ai/data-insights/interpreting-eci",vendor,saturation problem (1–3 years) motivating ECI
+7,A Rosetta Stone for AI Benchmarks (arXiv 2512.00193) — https://arxiv.org/abs/2512.00193,paper,methodology paper (Google DeepMind funded)
+8,ECI scores CSV — https://epoch.ai/data/eci_scores.csv,data,Dec 2026 leaderboard + CIs quoted here
+9,"AI Workshop: ""How Fast Is AI Improving?"" (2026-12-16) — https://ai.blocksize.hr/blog/en/epoch-capabilities-index-ai-progress-2026",analyst,+17.6 points in 2026; top-three tie analysis
+10,"FutureAI: ""Epoch AI's Data for December 2026"" (2026-12-25) — https://future-ainews.com/article/epoch-ai-data-december-2026",press,top-10 table cross-check
+11,Agitracker read-across of Bayesian update (2026-11-12) — https://agitracker.io/blog/epoch-eci-bayesian-ranking-probabilities,analyst,old-vs-new fit table; anchor conventions
+12,Huegerich decomposition of ECI (2026-11-17) — https://hugetim.github.io/posts/eci-models/index.html,analyst,independent math walkthrough
+13,BenchLeader ECI capture (2026-12-27) — https://www.benchleader.com/benchmarks/epoch_eci,aggregator,289-configuration count

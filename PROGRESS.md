@@ -3889,3 +3889,33 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   researchagent-check-liquid exit 0, check_leaked_js 0/169,
   build_kb broken_links=[] (2,042 nodes / 2,097 edges), external_links_map
   refreshed via scan_external_links.py.
+- 2027-01-01 — reference-list triage (user directive: paywalled → paywalled
+  section, dead → dead-link section, dated → archive): every reference list now
+  keeps only live, free, current links in its main table; entries moved verbatim
+  (original row numbers preserved, headers repeated in each mini-table) into
+  three trailing subsections created per construct. Inventory: 500 URL-bearing
+  reference entries across 39 files (numbered citation tables, References bullet
+  lists, llm/05 card list); findings tables, tracked.txt, prose URLs and
+  scheme-less domain mentions excluded (hwaccel + aihw reference citations are
+  plain text, not clickable links, and were left in place). Classification:
+  GET scan of all 485 unique reference URLs = 422 ok / 31 bot-walled / 1
+  false-positive 404 (aiagentsquare, live via proxy+search index; fool.com
+  likewise re-confirmed bot-wall); DNS verified on Google + Cloudflare DoH →
+  Dead links = 2 (www.ucisig.org and people.ece.cmu.edu, both NXDOMAIN);
+  Paywalled = 26 entries on 12 publisher hosts (ACM DL, IEEE Xplore, Nature,
+  Springer, IOP, computer.org, IET, Bloomberg, DigiTimes, Caixin; the
+  science.org news path exempt as free-to-read); Archive = 7 entries with
+  citation dates ≤ 2025 (gVisor 2019 blog, TrendForce ×2 / Tom's Hardware /
+  the-decoder / SkyWater 2025, timetoact Dec-2024 benchmark update) —
+  scholarly papers, specs, standards, filings and vendor docs are exempt from
+  Archive by host class. 12 files changed (11 disruptive chapters + llm/05);
+  subsection headings render as h4 (h3 in llm/05), do not enter the outline,
+  sidebar numbering or toc chapter list; preambles use asterisk italics
+  (literal-underscore pitfall — pagegen does not process underscore emphasis).
+  KB re-derived: references.bib 833 and claims 659 unchanged (rows stay inside
+  their References sections), tables CSV 472 → 484 (+12 mini-tables) with 51
+  stale names removed after per-page NN renumbering (disk now exactly 484),
+  graph.json 2,054 nodes / 2,109 edges / broken_links=[]. Gates:
+  check-html @375,1600 = 0 FAIL (64 checks, table-wrap WARNs only),
+  researchagent-check-liquid exit 0, check_leaked_js 0/169, internal links
+  3,543 → 0 dead.

@@ -1,0 +1,9 @@
+"# Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest | section: deepdive-27-broadcom-marvell-custom-silicon | generated_at: 2027-01-01 | git: 24167ec3"
+Program,Owner / architect,Silicon-implementation vendor(s),Fab,Role evidence
+Google TPU (v7 Ironwood),"Google (architecture, workload)","Broadcom (full design/packaging/test per reports; LTA through 2031); MediaTek (I/O module, next-gen)",TSMC N3P,vendor 8-K (Apr 2026); reported design role
+Meta MTIA (v2/v3),"Meta (workload, PE IP via Andes RISC-V)",Broadcom (systolic-array processor design),TSMC,vendor partnership (Apr 2026); Tom's Hardware
+Microsoft Maia (100/200/300),"Microsoft (architecture, software-defined dataflow)",Marvell (assumed development partner; FY28 ramp guidance),TSMC N3P (Maia 200),insiders (heise); vendor guidance
+Amazon Trainium (3/4),Amazon / Annapurna Labs,"Marvell (interface/attach, 5-yr agreement); Alchip (some interface work, reported)",TSMC N3P (Trainium3),vendor agreement (Dec 2024); reported Alchip share
+OpenAI XPU (Jalapeño),"OpenAI (inference architecture, ex-TPU lead R. Ho)",Broadcom (silicon implementation + networking),TSMC 3nm,vendor/OpenAI announcement (June 2026)
+Google Axion + inference accelerator,Google,Marvell (Axion ramp; inference accelerator from 2025),TSMC,The Signal; reported TPU-class deal
+ByteDance / Apple XPU,ByteDance / Apple,Broadcom (reported prospects),TSMC,reported only; not vendor-confirmed

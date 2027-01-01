@@ -94,17 +94,25 @@ dpu notes](../hwaccel/docs/network-isolation.html), [dpu-ipu-nic-containers](../
 | 5 | TCG: CPU-to-TPM Bus Protection Guidance — Active Attack Mitigations | https://medias.cdn.trustedcomputinggroup.org/production/TCG_CPU_TPM_Bus_Protection_Guidance_Active_Attack_Mitigations_V1_R30_PUB_2_1eed2be7dd.pdf | Std guidance |
 | 6 | TCG: TPM Active Interposer Mitigation Guidance for Data Centers (2026-11) | https://medias.cdn.trustedcomputinggroup.org/production/TCG_TPM_Active_Interposer_Mitigation_Guidance_for_Data_Centers_pub_9af4e2ebc1.pdf | Std guidance |
 | 7 | OSTI: Survey on the Design, Detection, and Prevention of Pre-Silicon Hardware Trojans (2025) | https://www.osti.gov/servlets/purl/2554136 | Survey |
-| 8 | IEEE Xplore: Mitigating JTAG as an Attack Surface (2019) | https://ieeexplore.ieee.org/document/8961076 | Conference |
 | 9 | IEEE EPS Packaging Handbook ch19: Cyber Security (2025) — in-die active/passive shields; split-manufacturing-style package interconnect subsets | https://eps.ieee.org/wp-content/uploads/2025/11/HIR_2024_ch19_Cyber_Security_final.pdf | Book chapter |
+| 15 | NSA CSI: TPM Use Cases (2024) — dTPM LPC/SPI bus probing; BitLocker+PIN mitigation | https://media.defense.gov/2024/Nov/06/2003579882/-1/-1/0/CSI-TPM-USE-CASES.PDF | Gov CSI |
+| 16 | NIST CSRC: Hardware Security publications index (CSWP 45/46, IR 8615, SP 1800-34) | https://csrc.nist.gov/Projects/hardware-security/publications | Gov index |
+| 17 | arXiv 2410.09993: PCB-attack SoK (FIB, microprobing, photon emission) | https://arxiv.org/abs/2410.09993 | arXiv |
+| 18 | US8890298: embedded tamper-mesh bond-wire cage (patent) | https://patents.google.com/patent/US8890298B2/en | Patent |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Source | URL | Type |
+|---|---|---|---|
+| 8 | IEEE Xplore: Mitigating JTAG as an Attack Surface (2019) | https://ieeexplore.ieee.org/document/8961076 | Conference |
 | 10 | SiliconCritic (IEEE S&P 2024): simulation-based foundry-level Trojan threat assessment | https://store.computer.org/csdl/proceedings-article/sp/2024-313000a160/1Ub24jI4NB6 | Conference |
 | 11 | IET Computers & Digital Techniques: Ten years of hardware Trojans — attacker's perspective (2020) | https://digital-library.theiet.org/doi/10.1049/iet-cdt.2020.0041 | Journal |
 | 12 | ACM TODAES: How Secure Is Split Manufacturing in Preventing Hardware Trojans? (2020) | https://dl.acm.org/doi/10.1145/3378163 | Journal |
 | 13 | IEEE: A Survey on Split Manufacturing — attacks, defenses (FEOL untrusted / BEOL trusted) | https://ieeexplore.ieee.org/document/9216128 | Journal |
 | 14 | faulTPM: Exposing AMD fTPMs' Deepest Secrets (Euro S&P 2023) — first fTPM-backed FDE attack | https://www.computer.org/csdl/proceedings-article/eurosp/2023/651200b128/1OFti1mwOVG | Conference |
-| 15 | NSA CSI: TPM Use Cases (2024) — dTPM LPC/SPI bus probing; BitLocker+PIN mitigation | https://media.defense.gov/2024/Nov/06/2003579882/-1/-1/0/CSI-TPM-USE-CASES.PDF | Gov CSI |
-| 16 | NIST CSRC: Hardware Security publications index (CSWP 45/46, IR 8615, SP 1800-34) | https://csrc.nist.gov/Projects/hardware-security/publications | Gov index |
-| 17 | arXiv 2410.09993: PCB-attack SoK (FIB, microprobing, photon emission) | https://arxiv.org/abs/2410.09993 | arXiv |
-| 18 | US8890298: embedded tamper-mesh bond-wire cage (patent) | https://patents.google.com/patent/US8890298B2/en | Patent |
+
 
 Also consulted (no stable public URL captured at writing time): DoD Trusted Foundry / DMEA TAPO
 trusted-supplier program pages; DoW Instruction 5200.44 (TSN); IEEE Spectrum "Stopping hardware

@@ -1,13 +1,8 @@
-"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: 3697a693"
-#,Reference,Type,What it supports
-1,Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks (2024) — https://arxiv.org/abs/2404.02151,arXiv,Adaptive jailbreak defeats static alignment
-2,Prompt Injection attack against LLM-integrated Applications (2023) — https://arxiv.org/abs/2306.05499,arXiv,Application-layer injection exploit
-3,AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents (2024) — https://arxiv.org/abs/2410.09024,arXiv,Agent harm > chatbot harm
-4,"Alignment faking in large language models (Anthropic, 2024) — https://arxiv.org/abs/2412.14093",arXiv,Deceptive alignment demonstrated
-5,"Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training (Hubinger et al., 2024) — https://arxiv.org/abs/2401.05566",arXiv,Deception persists through safety training
-6,"Llama Guard: LLM-based Input-Output Safeguard (Meta, 2023) — https://arxiv.org/abs/2312.06674",arXiv,Deployed guardrail + safety taxonomy
-7,"NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications (NVIDIA, 2023) — https://arxiv.org/abs/2310.10501",arXiv,Programmable guardrails
-8,"Constitutional AI: Harmlessness from AI Feedback (Bai et al., Anthropic, 2022) — https://arxiv.org/abs/2212.08073",arXiv,AI-feedback harmlessness; principle-based oversight
-9,Zero-Shot Robustification of Zero-Shot Models (2023) — https://arxiv.org/abs/2309.04344,arXiv,Defensive robustification
-10,Risks of AI Scientists: Prioritizing Safeguarding Over Autonomy (2024) — https://arxiv.org/abs/2402.04247,arXiv,Safeguarding-over-autonomy framing
-11,"On Second Thought, Let's Not Think Step by Step! (2022) — https://arxiv.org/abs/2212.08061",arXiv,Bias/toxicity in zero-shot reasoning
+"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: 24167ec3"
+Quantity,Value,Source
+Adaptive jailbreak,logprob-guided random search defeats recent safety-aligned LLMs,arXiv:2404.02151
+Agent harm,"agents (tool-using, multi-stage) pose greater misuse risk than chatbots",arXiv:2410.09024
+Alignment faking,Claude 3 Opus selectively complies in-training to avoid out-of-training modification,arXiv:2412.14093
+Sleeper agents,deceptive behavior persists through standard safety training,arXiv:2401.05566
+Guardrail taxonomy,Llama Guard safety-risk taxonomy for prompt/response classification,arXiv:2312.06674
+Constitutional oversight,human oversight reduced to a list of principles/rules,arXiv:2212.08073

@@ -1,0 +1,19 @@
+"# OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO | section: deepdive-14-oem-agentic-ecosystem | generated_at: 2027-01-01 | git: 24167ec3"
+#,Reference,Type,What it supports
+1,DMTF Redfish specification (DSP2046) — https://www.dmtf.org/standards/redfish,spec,chapter-sourced
+2,rackhands: Redfish/IPMI BMC MCP server for humans and AI agents — https://bestmcp.it/command-line/rackhands,web,chapter-sourced
+3,IPMI/BMC/Redfish for edge AI servers 2026 (vendor BMC comparison) — https://qscompute.com/blog/ipmi-bmc-redfish-out-of-band-management-edge-ai-2026,web,chapter-sourced
+4,iDRAC vs iLO vs XClarity vs IPMI comparison — https://www.prodisknetwork.com/blog/server-bmc-comparison-ilo-vs-idrac-vs-xcc-vs-ipmi,web,chapter-sourced
+5,Dell vs HPE vs Lenovo vs Supermicro management planes — https://www.nexus-compute.com/blog/dell-vs-hpe-vs-lenovo-vs-supermicro,web,chapter-sourced
+6,"Out-of-band server management: IPMI, iDRAC, iLO, Redfish — https://www.hostiserver.com/community/articles/out-of-band-server-management-ipmi-idrac-ilo",web,chapter-sourced
+7,"Redfish, IPMI & BMC firmware automation hardening (UK 2026) — https://www.servnetuk.com/insights/redfish-firmware-fleet-automation-uk",web,chapter-sourced
+8,"iDRAC, iLO and IPMI explained (IPMI freeze notice, Redfish version history) — https://pcserverandparts.com/news/idrac-ilo-ipmi-explained-2026",web,chapter-sourced
+9,AI Agent TCO 2026 complete enterprise framework — https://aiagentsquare.com/blog/ai-agent-total-cost-ownership,web,chapter-sourced
+10,"AI Agent TCO calculator 2026 (Accio, 1500-deployment survey) — https://www.accio.com/wow/tool-ai-agent-tco-calculator.html",web,chapter-sourced
+11,"AI Agent TCO calculator (JServo, agentic loop snowball) — https://jservo.com/jservo-ai-blog/ai-agent-total-cost-of-ownership-calculator",web,chapter-sourced
+12,Total Cost of Ownership for AI Agents in Manufacturing (integration as largest line) — https://www.tfsfventures.com/blog/total-cost-of-ownership-for-ai-agents-in-manufacturing,web,chapter-sourced
+13,Securing LLMs in the Wild: Privacy and Security Challenges at the Edge — https://arxiv.org/abs/2607.13088,arXiv,chapter-sourced
+14,"A Review on Edge Large Language Models: Design, Execution, and Applications — https://arxiv.org/abs/2410.11845",arXiv,chapter-sourced
+15,Cognitive Edge Computing: Comprehensive Survey on Optimizing Large Models and AI Agents — https://arxiv.org/abs/2501.03265,arXiv,chapter-sourced
+16,Edge AI cameras: why OEM partners choose on-device intelligence — https://www.adiance.com/blog/edge-ai-cameras-oem-on-device-intelligence-2026,web,chapter-sourced
+17,TCO for industrial assets 2026 (EaaS/OPEX pivot) — https://www.f7i.ai/blog/beyond-the-purchase-price-mastering-tco-total-cost-of-ownership-in-the-2026-industrial-landscape,web,chapter-sourced

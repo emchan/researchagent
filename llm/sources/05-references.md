@@ -55,9 +55,6 @@ All sources are cited below with their original publication years and URLs where
       arXiv:2505.13840 — Updated May 2025. 
       <i>Comprehensive evaluation of LLM efficiency across architecture, training, and quantization.</i>
 
-    - [LLM Benchmarks — December 2024 Update](https://timetoact-group.at/en/insights/llm-benchmarks/llm-benchmarks-december-2024) 
-      *Timetoact Group*, 2025 
-      <i>Comprehensive benchmark comparison of LLMs in business automation tasks.</i>
 
     - **[On the Theoretical Limitations of Embedding-Based Retrieval](https://arxiv.org/abs/2508.21038v2)** (added 2026-12-12) 
       *Orion Weller, Michael Boratko, Iftekhar Naim, Jinhyuk Lee* (Google) — arXiv:2508.21038v2; v1 2025-08-28, v2 2026-03-12; accepted to ICLR'26. 
@@ -72,5 +69,13 @@ All sources are cited below with their original publication years and URLs where
       <i>Popularization of Plato's Key; used as color only. All claims verified against the primary source above, which is canonical.</i>
 
 </div>
+
+## Archive
+
+*Dated material (2025 and earlier), superseded but still online (moved 2027-01-01).*
+
+- [LLM Benchmarks — December 2024 Update](https://timetoact-group.at/en/insights/llm-benchmarks/llm-benchmarks-december-2024) 
+  *Timetoact Group*, 2025 
+  <i>Comprehensive benchmark comparison of LLMs in business automation tasks.</i>
 
 <div class="takeaways"><strong>Takeaways — References</strong>- Prefer primary sources (papers, official docs, model cards) over secondary summaries for any load-bearing claim.- Record access dates: model and benchmark facts decay quickly.- Where sources conflict, keep both readings visible rather than averaging them.</div>

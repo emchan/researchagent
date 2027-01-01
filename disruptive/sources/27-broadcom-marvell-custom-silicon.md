@@ -74,11 +74,7 @@
 | 3 | Broadcom Q4 FY2026 call transcript — http://stockanalysis.com/stocks/avgo/transcripts/742996-q4-2026 | transcript | XPU ladder 1→2→3→4→5+; 75% share; Ethernet 25% |
 | 4 | EE Times: Broadcom bets on a bigger market for custom AI chips (Dec 15 2026) — https://eetimes.com/broadcom-bets-on-a-bigger-market-for-custom-ai-chips | web | 4 XPUs/4 customers FY27; Jalapeño attribution |
 | 5 | Broadcom press: Meta extended partnership (Apr 14 2026) — https://www.broadcom.com/company/news/product-releases/64236 | vendor | >1 GW MTIA commitment through 2029 |
-| 6 | Tom's Hardware: inside the AI accelerator arms race (Oct 13 2025) — https://www.tomshardware.com/tech-industry/artificial-intelligence/inside-the-ai-accelerator-arms-race-amd-nvidia-and-hyperscalers-commit-to-annual-releases-through-the-decade | web | MTIA = Andes RISC-V PEs + Broadcom systolic-array design |
-| 7 | TrendForce (May 15 2025): Meta co-develops MTIA v2 with Broadcom; Google dual-sources MediaTek — https://www.trendforce.com/presscenter/news/20250515-12580.html | web | MTIA v2 + MediaTek I/O dual-source |
-| 8 | TrendForce (Sep 5 2025): Broadcom $10B custom AI order (OpenAI) — https://www.trendforce.com/news/2025-09-05/news-broadcom-reportedly-secures-10b-custom-ai-chip-order-from-new-client-lifts-2026-ai-sales-forecast | web | OpenAI XPU order; four engaged prospects |
 | 9 | OpenAI × Broadcom Jalapeño announcement (June 2026) — https://openai.com/index/openai-broadcom-jalapeno-inference-chip/ | vendor | OpenAI-led inference architecture; Broadcom silicon+networking |
-| 10 | the-decoder: Anthropic $21B order for Google chips via Broadcom (Dec 12 2025) — https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom | web | Anthropic Ironwood racks via Broadcom |
 | 11 | Marvell FY2026 results (Mar 5 2026) — https://investor.marvell.com/news-events/press-releases/detail/1011/marvell-technology-inc-reports-fourth-quarter-and-fiscal-year-2026-financial-results | vendor | $8.195B FY26 revenue; custom growth |
 | 12 | Marvell Investor Day 2026 transcript (Dec 2026) — https://stockanalysis.com/stocks/mrvl/transcripts/724088-investor-day-2026 | transcript | custom shipping to all four U.S. hyperscalers; ≈$1.5B custom |
 | 13 | Marvell DEF 14A (May 13 2026) — https://www.sec.gov/Archives/edgar/data/1835632/000110465926060253/tm261486-1_def14a.htm | filing | custom ≈25% of DC revenue; optical CAGR |
@@ -89,3 +85,15 @@
 | 18 | Marvell custom silicon portfolio — https://www.marvell.com/ai-data-center/custom-silicon.html | vendor | SerDes/D2D/custom HBM/SRAM/packaging IP base |
 | 19 | Marvell × NVIDIA NVLink Fusion announcement (May 17 2025) — https://www.marvell.com/company/newsroom/marvell-nvidia-provide-to-custom-solutions-advanced-ai-infrastructure.html | vendor | NVLink-attached custom XPU option |
 | 20 | Motley Fool: Amazon/Marvell Trainium partnership (Feb 19 2026) — https://www.fool.com/investing/2026-02-19/amazon-great-news-ai-chipmakeker-nvda-mrvl | web | Trainium agreement scope; Alchip interface reports |
+
+### Archive
+
+*Dated material (2025 and earlier), superseded but still online (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 6 | Tom's Hardware: inside the AI accelerator arms race (Oct 13 2025) — https://www.tomshardware.com/tech-industry/artificial-intelligence/inside-the-ai-accelerator-arms-race-amd-nvidia-and-hyperscalers-commit-to-annual-releases-through-the-decade | web | MTIA = Andes RISC-V PEs + Broadcom systolic-array design |
+| 7 | TrendForce (May 15 2025): Meta co-develops MTIA v2 with Broadcom; Google dual-sources MediaTek — https://www.trendforce.com/presscenter/news/20250515-12580.html | web | MTIA v2 + MediaTek I/O dual-source |
+| 8 | TrendForce (Sep 5 2025): Broadcom $10B custom AI order (OpenAI) — https://www.trendforce.com/news/2025-09-05/news-broadcom-reportedly-secures-10b-custom-ai-chip-order-from-new-client-lifts-2026-ai-sales-forecast | web | OpenAI XPU order; four engaged prospects |
+| 10 | the-decoder: Anthropic $21B order for Google chips via Broadcom (Dec 12 2025) — https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom | web | Anthropic Ironwood racks via Broadcom |
+
