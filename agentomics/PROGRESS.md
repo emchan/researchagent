@@ -17,3 +17,23 @@
   agentomics/tco-calculator.html (helpers/make_tco_calculator.py + helpers/tco-calculator-body.html);
   appE is now a pointer stub; agentomics index links the calculator; probe: 8 inputs live-recompute,
   2 canvases render, 0 console errors; gate 0 FAIL on all three pages.
+- 2027-01-01 (doubleagent deepening, DIRECTIVE 2026-12-29 "more content/
+  infographics/figures + deepening" + DIRECTIVE 2026-12-19 goals 3–4): two
+  content gaps closed — (a) new chapter "Levers: what would have to change to
+  move the price" (sources/08): per-lever what-changes / by-how-much /
+  what-breaks table with reported multipliers only (cache 0.025–0.1×, batch
+  0.5×, spot 60–91%, priority ~2×, long-context 5×, routing ~8× output spread,
+  E-core density), conditional levers labelled subject-to-benchmarking
+  [not-checked], infographics + TCO-calculator cross-links per acceptance;
+  (b) sources/03 §3.4 benchmark cost matrix — published per-task costs for
+  SWE-bench Verified ($0.059–$7.08/resolved), the 147k-run failure-tax study
+  ($1.94–$12.57/issue; 58%/92% spend on unresolved), Terminal-Bench 2.1
+  ($0.044–0.046/task) and 2.0 ($1–100/run), τ-bench airline ($0.44 mean),
+  the 18-tier $/joule study, with OSWorld/WebArena/AgentKernelArena marked
+  [not-checked] as located gaps (checked 2027-01-01); refs 5–10 added.
+  New figure: assets/fig-lever-multipliers.svg (log-scale multiplier bars,
+  reported prices, fetched Dec 2026) rendered via the academy figure path.
+  Caption-numbering defect fixed at the renderer: captions now inherit the
+  section's own "N.M" number (was position-based → "Table 4.1: 2.1 Cost
+  stack…" double numbering); agentomics chapter counter now derives from the
+  file number instead of position+2. Gate 0 FAIL re-verified after regen.

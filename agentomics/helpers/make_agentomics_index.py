@@ -40,7 +40,9 @@ def main():
         m = re.search(r"^#\s+(.*?)\s*$", text, re.M)
         title = m.group(1) if m else fn
         hid = ids.get(re.sub(r"[*`]", "", title))
-        body = acad.render_md(text, srcdir, len(chapters) + 1, ids)
+        _n = fn.split("-", 1)[0]
+        _chap = int(_n) if _n.isdigit() else len(chapters) + 1
+        body = acad.render_md(text, srcdir, _chap, ids)
         chapters.append((title, hid, body))
 
     nav_items = "".join(

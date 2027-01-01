@@ -91,7 +91,14 @@ def render_table(rows, chapter, tnum, heading_text):
         for h in head)
     def cells(tag, row):
         return "<tr>" + "".join(f"<{tag}>{inline(c)}</{tag}>" for c in row) + "</tr>"
-    cap = f"Table {chapter}.{tnum}: {html.escape(heading_text)}"
+    mh = re.match(r"^(\d+\.\d+)\s+(.*)$", heading_text)
+    if mh:
+        # section carries its own number ("2.1 Cost stack…") — the caption
+        # inherits it instead of the position-based counter (which produced
+        # "Table 4.1: 2.1 Cost stack…" double numbering)
+        cap = f"Table {mh.group(1)}: {html.escape(mh.group(2))}"
+    else:
+        cap = f"Table {chapter}.{tnum}: {html.escape(heading_text)}"
     return (f'<div class="figcap-top"><b>{cap}</b></div>'
             f'<div class="tablewrap"><table><colgroup>{cols}</colgroup>'
             f"<thead>{cells('th', head)}</thead>"

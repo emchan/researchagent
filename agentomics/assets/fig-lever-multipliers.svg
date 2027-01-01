@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img"
+     aria-label="Price multipliers versus standard-tier input price: cache read 0.025 to 0.1x, spot capacity 0.09 to 0.4x, batch 0.5x, standard input 1x baseline, priority 2x, long-context input 5x; reported prices fetched December 2026">
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#1f3b5c}
+    .t{font-size:15px;font-weight:600}
+    .b{font-size:12px;fill:#475569}
+    .v{font-size:12px;font-weight:600}
+    .ax{font-size:11px;fill:#64748b}
+    .grid{stroke:#dbe3ef;stroke-width:1}
+    .axis{stroke:#94a3b8;stroke-width:1.4}
+  </style>
+  <rect x="0" y="0" width="900" height="400" rx="10" fill="#f8fafc" stroke="#dbe3ef"/>
+
+  <!-- gridlines + axis (log scale, 0.02x .. 10x) -->
+  <line class="grid" x1="210" y1="36" x2="210" y2="344"/>
+  <line class="grid" x1="376" y1="36" x2="376" y2="344"/>
+  <line class="grid" x1="542" y1="36" x2="542" y2="344"/>
+  <line class="axis" x1="613" y1="36" x2="613" y2="344"/>
+  <line class="grid" x1="779" y1="36" x2="779" y2="344"/>
+  <line class="grid" x1="850" y1="36" x2="850" y2="344"/>
+  <line class="axis" x1="210" y1="344" x2="866" y2="344"/>
+  <text class="ax" x="210" y="362" text-anchor="middle">0.02×</text>
+  <text class="ax" x="376" y="362" text-anchor="middle">0.1×</text>
+  <text class="ax" x="542" y="362" text-anchor="middle">0.5×</text>
+  <text class="ax" x="613" y="362" text-anchor="middle">1× std</text>
+  <text class="ax" x="779" y="362" text-anchor="middle">5×</text>
+  <text class="ax" x="850" y="362" text-anchor="middle">10×</text>
+  <text class="b" x="210" y="384">relative to standard-tier input price (log scale)</text>
+
+  <!-- rows: label | range/bar -->
+  <text class="t" x="198" y="66" text-anchor="end">Cache read (hit)</text>
+  <rect x="233" y="50" width="143" height="24" rx="5" fill="#0e7a41" opacity="0.85"/>
+  <text class="v" x="384" y="67" fill="#0e7a41">0.025–0.1×</text>
+
+  <text class="t" x="198" y="114" text-anchor="end">Spot / preemptible</text>
+  <rect x="365" y="98" width="154" height="24" rx="5" fill="#0e7a41" opacity="0.85"/>
+  <text class="v" x="527" y="115" fill="#0e7a41">0.09–0.4×</text>
+
+  <text class="t" x="198" y="162" text-anchor="end">Batch / async</text>
+  <rect x="210" y="146" width="332" height="24" rx="5" fill="#0b63d6" opacity="0.55"/>
+  <text class="v" x="550" y="163" fill="#0b63d6">0.5×</text>
+
+  <text class="t" x="198" y="210" text-anchor="end">Standard input</text>
+  <rect x="210" y="194" width="403" height="24" rx="5" fill="#64748b"/>
+  <text class="v" x="621" y="211" fill="#475569">1× (baseline)</text>
+
+  <text class="t" x="198" y="258" text-anchor="end">Priority tier</text>
+  <rect x="210" y="242" width="474" height="24" rx="5" fill="#b45309" opacity="0.9"/>
+  <text class="v" x="692" y="259" fill="#b45309">2×</text>
+
+  <text class="t" x="198" y="306" text-anchor="end">Long-context input</text>
+  <rect x="210" y="290" width="569" height="24" rx="5" fill="#dc3545" opacity="0.9"/>
+  <text class="v" x="787" y="307" fill="#dc3545">5×</text>
+
+  <text class="b" x="24" y="30">Cheaper than baseline →</text>
+  <text class="b" x="876" y="30" text-anchor="end">← Costlier than baseline</text>
+</svg>
