@@ -137,7 +137,7 @@ the [gVisor vs User Mode Linux chapter](#4-gvisor-vs-user-mode-linux-two-userspa
 - [ChkTag: x86 Memory Safety](https://www.intel.com/content/www/us/en/newsroom/news/client-computing/chktag-x86-memory-safety.html)
   — Intel newsroom, October 2025 (original announcement as ChkTag).
 - [AMD and Intel celebrate first anniversary of the x86 Ecosystem Advisory
-  Group](https://amd.com/en/blogs/2025/amd-and-intel-celebrate-first-anniversary-of-x86-ecosystem-advisory-group-driving-the-future-of-x86-computing)
+  Group](https://amd.com/en/blogs/2025/amd-and-intel-celebrate-first-anniversary-of-x86-ecosys.html)
   — AMD, October 2025 (ChkTag milestone framing).
 - [Software Robustness When AI Finds the Bugs](https://www.intel.com/content/www/us/en/security/security-practices/blogs/software-robustness-when-ai-finds-the-bugs.html)
   — Intel security blog (MTT goals and heap focus).

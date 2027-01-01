@@ -54,7 +54,7 @@ flowchart TD
   wC --> D["Run test suite est. 5–60 min · BOTTLENECK: serial tests"]
   D -->|fail| wC
   D -->|pass| E["Open PR + summary est. 1–5 min"]
-  E --> F{{"Human review gate wall-clock: hours–days (excluded from pie)"}}
+{% raw %}  E --> F{{"Human review gate wall-clock: hours–days (excluded from pie)"}}{% endraw %}
   wC -. "repo diff over 10MB on monorepos: bold path" .-> D
   style D fill:#7a3b3b,stroke:#ff7d7d
   style F fill:#3b4a7a,stroke:#5aa9ff
@@ -113,7 +113,7 @@ flowchart TD
   M --> G{"Sources sufficient?"}
   G -->|no: missing-source loop| S
   G -->|yes| wR["Citation check + report synthesis est. 15–25% of time"]
-  wR --> wH{{"Human review gate (excluded from pie)"}}
+{% raw %}  wR --> wH{{"Human review gate (excluded from pie)"}}{% endraw %}
   P1 -. "source payloads over 10MB (PDFs, archives): bold path" .-> M
   style M fill:#3b4a7a,stroke:#5aa9ff
 </pre>
@@ -220,7 +220,7 @@ flowchart TD
   T --> EV["Evidence gathering est. 25–30% · BOTTLENECK: source-system latency"]
   EV --> AR["Adversarial review (second model / red-team pass) est. 20–25%"]
   AR --> DOC["Case report + control mapping est. 10–15%"]
-  DOC --> HG{{"HUMAN GATE: approval / attestation wall-clock: hours–days (excluded from pie)"}}
+{% raw %}  DOC --> HG{{"HUMAN GATE: approval / attestation wall-clock: hours–days (excluded from pie)"}}{% endraw %}
   HG -->|approve| LOG["Audit log + mandate update"]
   HG -->|reject| EV
   style EV fill:#7a3b3b,stroke:#ff7d7d
@@ -327,7 +327,7 @@ flowchart TD
   aC --> aV["Validate: row counts, nulls, reconciliation est. 15–20%"]
   aV -->|fail| aC
   aV -->|pass| aR["Chart + narrative report est. 20–25%"]
-  aR --> aH{{"Human sign-off (excluded from pie)"}}
+{% raw %}  aR --> aH{{"Human sign-off (excluded from pie)"}}{% endraw %}
   aC -. "result sets over 10MB: bold path — push down, don't transfer" .-> aV
   style aC fill:#7a3b3b,stroke:#ff7d7d
 </pre>

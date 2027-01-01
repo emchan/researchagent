@@ -1,4 +1,4 @@
-"# AI co-designs hardware and software: the closed loop, from kernel to chip | section: deepdive-22-ai-codesigns-hardware-and-software | generated_at: 2027-01-01 | git: 5d9ff103"
+"# AI co-designs hardware and software: the closed loop, from kernel to chip | section: deepdive-22-ai-codesigns-hardware-and-software | generated_at: 2027-01-01 | git: 3697a693"
 Quantity,Value,Source
 SparseCraft co-design loop (cycles / off-chip traffic / area / perf/W / EDP),2.1× / 9.8× / −22.8% / 5.61× / 11.8×,[1] arXiv 2610.05037
 Agentrys XiangShan loop (throughput / power / area / freq),"+40% / −28% / −10% / 1.53 vs 1.22 GHz, 8 h, 0 humans",[2] agentrys.ai

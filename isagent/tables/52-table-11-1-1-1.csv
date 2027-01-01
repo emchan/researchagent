@@ -1,3 +1,3 @@
-# Table 11.1.1.1: | section: ch10 | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 11.1.1.1: | section: ch10 | generated_at: 2027-01-01 | git: 3697a693
 Field,Bits,Meaning,Source (file + symbol/line)
 Word stream,word0 = opcode[15:0] | operand-count[31:16]; subsequent words = operands,"SPIR-V is a 32-bit word-stream container IR; 'opcode' is a word-field, not a machine opcode byte",llvm/lib/Target/SPIRV/MCTargetDesc/ [verified present]; word layout per SPIR-V spec (ch. 10 cites Khronos registry)

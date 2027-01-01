@@ -5,10 +5,11 @@
 > **Read this first.** The Academy is the crosscutting foundation subproject of
 > `researchagent`: a high-school / college-freshman-level, Feynman-style tour of the
 > subjects every other subproject builds on — computers and CPUs, GPUs and parallelism,
-> numbers and linear algebra, AI/ML, LLMs, kernels and systems, and quantum computing —
-> followed by the Kernel Academy track (24 real accelerator kernel families, moved here
-> from `hwaccel`). One idea at a time, a plain analogy, a tiny worked example, and
-> check-yourself questions before moving on.
+> numbers and linear algebra, AI/ML, LLMs, kernels and systems, quantum computing,
+> and hardware memory tagging (appendix-depth topics live in
+> [appendix](../appendix/README.md); the Kernel Academy track lives in
+> [hwaccel](../hwaccel/README.md)). One idea at a time, a plain analogy, a tiny
+> worked example, and check-yourself questions before moving on.
 
 **Published report:** <https://emchan.github.io/researchagent/academy/> (source:
 `academy/index.html`, generated — never hand-edit)

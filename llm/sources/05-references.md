@@ -55,7 +55,7 @@ All sources are cited below with their original publication years and URLs where
       arXiv:2505.13840 — Updated May 2025. 
       <i>Comprehensive evaluation of LLM efficiency across architecture, training, and quantization.</i>
 
-    - [LLM Benchmarks — December 2024 Update](https://timetoact-group.at/en/insights/llm-benchmarks-december-2024) 
+    - [LLM Benchmarks — December 2024 Update](https://timetoact-group.at/en/insights/llm-benchmarks/llm-benchmarks-december-2024) 
       *Timetoact Group*, 2025 
       <i>Comprehensive benchmark comparison of LLMs in business automation tasks.</i>
 

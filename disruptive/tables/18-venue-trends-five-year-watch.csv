@@ -1,7 +1,7 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 3697a693
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Look Around and Pay Attention: Multi-camera Point Tracking Reimagined with Transformers,"Galoaa, Bai, Moezzi, Nandi, …, Ostadabbas",3DV 2026,Best Paper,3DV awards,none found,none found,Transformer multi-camera point tracking; 3D understanding thread.
 NeuralFur: Animal Fur Reconstruction from Multi-view Images,"Skliarova, Kabadayi, Yiannakidis, Becherini, Black, Thies",3DV 2026,Best Paper Runner-Up,3DV awards,none found,none found,Max Planck Institute lineage (Black/Thies); neural fur reconstruction.
 An Object is Worth 64x64 Pixels: 3D object generation via image diffusion,"Yan, Lee, Wan, Chang (SFU)",3DV 2025,Best Paper,3DV awards,none found,none found,Diffusion-based 3D generation; SFU lineage.
-MASt3R-SfM: unconstrained structure-from-motion,"Duisterhof, Zust, Weinzaepfel, Leroy, Cabon, Revaud",3DV 2025,Best Student Paper,3DV awards · repo,github.com/naver/MASt3R-SfM,none found,Naver Labs (public company) 3D reconstruction line.
+MASt3R-SfM: unconstrained structure-from-motion,"Duisterhof, Zust, Weinzaepfel, Leroy, Cabon, Revaud",3DV 2025,Best Student Paper,3DV awards · repo,github.com/naver/mast3r (hosts MASt3R-SfM),none found,Naver Labs (public company) 3D reconstruction line.
 MeshUp: multi-target mesh deformation via blended score distillation,"Kim, Lang, Groueix, Aigerman, Kim, Hanocka",3DV 2025,HM,3DV awards,none found,none found,Score-distillation for mesh deformation.

@@ -1,4 +1,4 @@
-"# Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch | section: deepdive-10-workload-hardware-co-evolution | generated_at: 2027-01-01 | git: 5d9ff103"
+"# Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch | section: deepdive-10-workload-hardware-co-evolution | generated_at: 2027-01-01 | git: 3697a693"
 #,Source,URL,Type
 1,AI and Memory Wall (2024),https://arxiv.org/abs/2403.14123,arXiv
 2,Mind the Memory Gap: GPU bottlenecks in large-batch inference (2025),https://arxiv.org/abs/2503.08311,arXiv

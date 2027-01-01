@@ -1,4 +1,4 @@
-"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: 5d9ff103"
+"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: 3697a693"
 Quantity,Value,Source
 Adaptive jailbreak,logprob-guided random search defeats recent safety-aligned LLMs,arXiv:2404.02151
 Agent harm,"agents (tool-using, multi-stage) pose greater misuse risk than chatbots",arXiv:2410.09024

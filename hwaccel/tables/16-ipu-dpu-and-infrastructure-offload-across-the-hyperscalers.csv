@@ -1,4 +1,4 @@
-# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-01 | git: 5d9ff103
+# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-01 | git: 3697a693
 Vendor,Endpoint silicon,Offload placement,Scale-out transport,Scale-up fabric,Public numbers
 AWS,Nitro card (in-house),"Endpoint: virt, network (EFA), storage, encryption","SRD (out-of-order, multipath, endpoint-reassembled) over Ethernet",instance-to-instance via fabric; NCCL/libfabric over EFA,EFAv5: 900k+ interfaces per flat VPC; SRD tuned to 800 miles; 200 Gbps/card (2nd gen)
 Microsoft,"Azure Boost DPU (in-house, 1st gen 2024; 2026 gen = custom ASIC/FPGA hybrid)","Endpoint: hypervisor/virt, network, storage; Maia on-die NIC for AI traffic",Ethernet; Maia AI Transport Layer (ATL) on Maia,"Maia 200: 2-tier, 6,144 accelerators; Maia 300: 12,288; HBM4 288 GB / 18 TB/s per accelerator",2x power-per-throughput vs prior 200G Boost gen; ~50% of fleet Boost-enabled (Ignite 2026)

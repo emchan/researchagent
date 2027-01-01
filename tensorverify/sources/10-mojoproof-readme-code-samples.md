@@ -5,9 +5,9 @@ Source: [https://github.com/Robertboy18/MojoProof](https://github.com/Robertboy1
 ## sh
 This fetches a reference file (a Lean toolchain or source) from GitHub, illustrating the bootstrap step for reproducing the verification environment.
 
-<code>curl [https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh](https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh) -sSf | sh
+<code>curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
 source ~/.elan/env
-git clone [https://github.com/Robertboy18/MojoProof](https://github.com/Robertboy18/MojoProof)
+git clone https://github.com/Robertboy18/MojoProof
 cd MojoProof
 lake exe cache get
 lake build</code></pre>

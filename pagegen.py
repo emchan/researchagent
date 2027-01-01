@@ -129,6 +129,10 @@ def _table(rows):
 
 def md_to_html(text, heading_offset=0):
     """Line-based Markdown renderer; raw HTML lines pass through verbatim."""
+    # Jekyll {% raw %}...{% endraw %} markers protect Liquid-looking literals
+    # (mermaid {{...}} shapes, PTX {%...%} operands) from the Pages build;
+    # strip them here so they never reach the published HTML.
+    text = text.replace("{% raw %}", "").replace("{% endraw %}", "")
     out = []
     lines = text.splitlines()
     i = 0

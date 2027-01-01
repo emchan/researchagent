@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 3697a693
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Minimalist Vision with Freeform Pixels,"Klotz, Nayar (NYU)",ECCV 2024,Best Paper,ECCV awards · paper PDF,none found,none found,Event-camera freeform-pixel vision; Nayar lineage.
 Rasterized Edge Gradients,"Pidhorskyi, …, Saragih (Meta)",ECCV 2024,HM,arXiv,none found,none found,Differentiable discontinuity handling.

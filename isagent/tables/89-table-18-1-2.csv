@@ -1,4 +1,4 @@
-# Table 18.1.2: | section: ch18 | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 18.1.2: | section: ch18 | generated_at: 2027-01-01 | git: 3697a693
 #,Reference,Type,What it supports
 1,"Cornell CS 3410 lecture: RISC, CISC, and ISA variations — https://www.cs.cornell.edu/courses/cs3410/2025sp/lectures/14-isa.pdf",course,class taxonomy; machine/year/GPR table
 2,Elsevier historical perspectives fig 2.21 — https://booksite.elsevier.com/9780124077263/downloads/historial%20perspectives/section_2.21.pdf,book,GPR count over time; VAX hybrid note

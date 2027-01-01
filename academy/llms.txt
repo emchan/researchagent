@@ -1,6 +1,6 @@
 # academy — Academy — researchagent foundation
 
-> The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it. Kept to essentials only: deep-dive and hood-open material (pipeline circuits, Vortex internals, dual/multi-sourcing, compilers, networking topologies) lives in the appendix section.
+> The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus hardware memory tagging; every subproject builds on it. Kept to essentials only — deep-dive and hood-open material (pipeline circuits, Vortex internals, compilers, networking, gVisor, textbook CPUs) lives in the appendix, and the Kernel Academy track in hwaccel. 
 
 Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
 

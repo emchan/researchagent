@@ -80,7 +80,7 @@ reproducible cost model. Sits beside <a href="../agentic-ecosystem/index.html">a
 <main>
 <p class="foundation-note"><strong>Reading order.</strong> The overview chapter states the cost
 model and provider matrix; source chapters carry the dated primary-source pricing tables
-(e.g. <a href="index.html#openai-api-prices--fetched-2026-12-22-platformopenaicomdocspricing">OpenAI list prices</a>). Interactive
+(e.g. <a href="index.html#openai-api-prices">OpenAI list prices</a>). Interactive
 curves live in <a href="infographics.html">infographics.html</a>; the fleet/rack TCO calculator
 (fleet/rack capex+opex, cost per million tokens, break-even) lives in
 <a href="tco-calculator.html">tco-calculator.html</a> (moved from the agentic-ecosystem

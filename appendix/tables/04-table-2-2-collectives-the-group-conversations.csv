@@ -1,4 +1,4 @@
-# Table 2.2: Collectives: the group conversations | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 2.2: Collectives: the group conversations | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 3697a693
 Collective,What each rank ends with,Intuition
 All-reduce,the reduced (e.g. summed) result over everyone's input,everyone contributes; everyone gets the combined answer
 All-gather,the concatenation of everyone's input,everyone shares their piece; everyone gets the whole

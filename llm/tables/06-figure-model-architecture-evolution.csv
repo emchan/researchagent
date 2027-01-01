@@ -1,4 +1,4 @@
-# Figure: Model architecture evolution. | section: current-limits-and-research-directions | generated_at: 2027-01-01 | git: 5d9ff103
+# Figure: Model architecture evolution. | section: current-limits-and-research-directions | generated_at: 2027-01-01 | git: 3697a693
 Mechanism / Limitation,Impact,Proposed Approaches,Status
 Compute costs for pre-training,$10–100M+ per frontier model,"MoE, efficient data curation, speculative training",~Active research
 Inference latency for long sequences,O(n²) attention bottleneck at scale,"FlashAttention-3, sliding window, SSM alternatives",~Deployed in production

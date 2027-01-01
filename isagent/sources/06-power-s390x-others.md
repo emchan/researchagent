@@ -41,7 +41,7 @@ outer-product accumulate ops on a 512-bit accumulator (composed of 4 VSRs):
 - VEF2 (z15): further vector extensions `[secondary]`.
 - QEMU s390x/tcg implemented the vector enhancements facility (2021 patch series; CPU model
   bumped toward z14/gen15b) `[secondary]`.
-- Instruction catalog: `[not-checked]` (no instructionsets.com/s390x group seen; recorded as a gap).
+- Instruction catalog: `[not-checked]` (no s390x group on instructionsets.com; recorded as a gap).
 
 ## 6.3 Other QEMU system-target CPU families
 

@@ -594,7 +594,9 @@ def inline(s):
         if re.search(r"\s", href):  # not a valid Markdown destination; leave as code/text
             return m.group(0)
         href = rewrite_href(href)
-        if href.endswith(".md"):
+        # .md -> .html applies to internal docs/*.md links only; absolute URLs
+        # (e.g. github.com/.../SKILL.md) must keep their real path
+        if href.endswith(".md") and "://" not in href:
             href = href[:-3] + ".html"
         return f'<a href="{html.escape(href)}">{m.group(1)}</a>'
 

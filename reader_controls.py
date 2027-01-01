@@ -861,7 +861,18 @@ def linkify(s):
             out.append(p)
             continue
         if depth == 0:
-            p = re.sub(r'https?://[^\s<>"\']+',
-                       lambda m: '<a href="%s">%s</a>' % (m.group(0), m.group(0)), p)
+            def _link(m):
+                url = m.group(0)
+                # trailing sentence punctuation is not part of the URL; a ')'
+                # is kept only when it balances '(' inside the URL (Wikipedia-
+                # style paths), so "(see https://host/p)" doesn't link the ')'
+                while url and url[-1] in ".,;:!?":
+                    url = url[:-1]
+                while url.endswith(")") and url.count("(") < url.count(")"):
+                    url = url[:-1]
+                if not url:
+                    return m.group(0)
+                return '<a href="%s">%s</a>' % (url, url)
+            p = re.sub(r'https?://[^\s<>"\']+', _link, p)
         out.append(p)
     return ''.join(out)

@@ -1,4 +1,4 @@
-# Table 8.4.1: | section: ch08 | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 8.4.1: | section: ch08 | generated_at: 2027-01-01 | git: 3697a693
 Component,AMD CDNA3 MFMA,AMD CDNA5 WMMA,NVIDIA mma/wgmma,Arm SME,Intel AMX
 "f32 accum, f16/bf16 in",V_MFMA_F32_16X16X16_F16 / _BF16,V_WMMA_F32_16X16X32_F16 / _BF16,mma.sync m16n8k16 f16,SME FMOPA,AMX TDPBF16PS
 fp8,V_MFMA_F32_16X16X32_FP8_FP8,V_WMMA_F32_16X16X64_FP8_FP8,mma.sync (fp8)?,(none),(none)

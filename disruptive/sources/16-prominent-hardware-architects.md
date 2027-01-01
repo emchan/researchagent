@@ -82,6 +82,6 @@ None of the three proposes formal verification as a primary guardrail; the guard
 | 7 | Google Cloud preps for agentic AI era with Ironwood TPU (Vahdat quotes: 10x demand, 100x sustained perf) — https://hpcwire.com/aiwire/2025/04/09/google-cloud-preps-for-agentic-ai-era-with-ironwood-tpu-new-models-and-software | web | chapter-sourced |
 | 8 | TPU v4 pods and optical circuit switching (architecture notes) — https://expandingfrontier.ai/node/tpu_v4 | web | chapter-sourced |
 | 9 | Tenstorrent architecture (Tensix cores, RISC-V, chiplets) — https://tenstorrent.com/ | web | chapter-sourced |
-| 10 | David Patterson — Google Research profile — https://research.google/people/DavidPatterson/ | web | chapter-sourced |
+| 10 | David Patterson — Google Research profile — https://research.google.com/people/davidpatterson/ | web | chapter-sourced |
 | 11 | Computer Architecture: A Quantitative Approach, 7th ed. (Hennessy & Patterson, 2026) — publisher record (gap: no stable URL fetched) —  | note | chapter-sourced |
 | 12 | Onur Mutlu — CMU/ETH memory hierarchy research line — https://people.ece.cmu.edu/~omutlu/ | web | chapter-sourced |

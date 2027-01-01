@@ -730,9 +730,9 @@ make rerun-examples</code></pre>
 <p>Source: <a href="https://github.com/Robertboy18/MojoProof">https://github.com/Robertboy18/MojoProof</a> README (fetched 2026-12-06)</p>
 <h3>sh</h3>
 <p>This fetches a reference file (a Lean toolchain or source) from GitHub, illustrating the bootstrap step for reproducing the verification environment.</p>
-<pre><code>curl [https:<span class="tok-com">//raw.githubusercontent.com/leanprover/elan/master/elan-init.sh](<a href="https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh)">https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh)</a> -sSf | sh</span>
+<pre><code>curl https:<span class="tok-com">//raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh</span>
 source ~/.elan/env
-git clone [https:<span class="tok-com">//github.com/Robertboy18/MojoProof](<a href="https://github.com/Robertboy18/MojoProof)">https://github.com/Robertboy18/MojoProof)</a></span>
+git clone https:<span class="tok-com">//github.com/Robertboy18/MojoProof</span>
 cd MojoProof
 lake exe cache get
 lake build</code></pre>
@@ -770,7 +770,7 @@ report.md / report.json: a verdict <span class="tok-fn">per</span> (variant, inp
 <h4>Shell</h4>
 <pre><code>&lt;p <span class="tok-kw">class</span>=<span class="tok-str">"code-expl"</span> data-expl=<span class="tok-str">"1"</span>&gt;These are the lean_kernel_verify setup commands: clone the repository <span class="tok-kw">and</span> run the verification suite, illustrating how Meta's pipeline <span class="tok-kw">is</span> invoked <span class="tok-kw">from</span> source.
 
-git clone [https:<span class="tok-com">//github.com/facebookresearch/lean_kernel_verify](<a href="https://github.com/facebookresearch/lean_kernel_verify)">https://github.com/facebookresearch/lean_kernel_verify)</a></span>
+git clone https:<span class="tok-com">//github.com/facebookresearch/lean_kernel_verify</span>
 cd lean_kernel_verify
 export LEAN_TOOLCHAIN_DIR=/path/to/lean-<span class="tok-num">4.34</span>.<span class="tok-num">0</span>-linux   # <span class="tok-kw">or</span> Lean <span class="tok-num">4.34</span>.<span class="tok-num">0</span>'s lean on PATH
 

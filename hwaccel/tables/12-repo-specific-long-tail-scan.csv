@@ -1,4 +1,4 @@
-# Repo-specific long-tail scan | section: repo-specific-long-tail-scan | generated_at: 2027-01-01 | git: 5d9ff103
+# Repo-specific long-tail scan | section: repo-specific-long-tail-scan | generated_at: 2027-01-01 | git: 3697a693
 Long-tail name,Status,Source location(s)
 fwht,source-present,"llama-cpp ggml-cuda/fwht.cu (Fast Walsh-Hadamard transform, §LT-1); Vulkan fwht.comp, OpenCL fwht.cl"
 snake,source-present,llama-cpp ggml-cuda/snake.cu (§LT-2); Vulkan snake.comp

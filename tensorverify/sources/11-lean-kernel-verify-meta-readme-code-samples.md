@@ -28,7 +28,7 @@ report.md / report.json: a verdict per (variant, input, spec), findings at sourc
 ```
 <p class="code-expl" data-expl="1">These are the lean_kernel_verify setup commands: clone the repository and run the verification suite, illustrating how Meta's pipeline is invoked from source.
 
-<code>git clone [https://github.com/facebookresearch/lean_kernel_verify](https://github.com/facebookresearch/lean_kernel_verify)
+<code>git clone https://github.com/facebookresearch/lean_kernel_verify
 cd lean_kernel_verify
 export LEAN_TOOLCHAIN_DIR=/path/to/lean-4.34.0-linux   # or Lean 4.34.0's lean on PATH
 

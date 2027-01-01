@@ -1,4 +1,4 @@
-# Table 5.1.1.1: | section: ch04 | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 5.1.1.1: | section: ch04 | generated_at: 2027-01-01 | git: 3697a693
 Field,Bits,Meaning,Source (file + symbol/line)
 Instruction width,fixed 32-bit,every base instruction is exactly 32 bits; the top bits select the instruction group,llvm/lib/Target/AArch64/AArch64InstrFormats.td:85 field bits Inst [verified]
 Group select / opcode fields,bits[31:25] group; op0/op1 fields per group,"Arm ARM splits the 32-bit space by bits[28:25] (op0) and further op1/opcode fields; data-processing immediate vs register, branches, loads/stores, system, SVE, SME",opcodes/aarch64-opc.c + aarch64-tbl.h (generated tables); LLVM AArch64InstrFormats.td literal patterns — [not-checked] per-group bit positions; resolution path: decode AArch64InstrFormats.td let Inst{...} patterns at the pinned tag

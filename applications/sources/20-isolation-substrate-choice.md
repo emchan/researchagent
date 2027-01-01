@@ -31,7 +31,7 @@ Firecracker 0.716, Kata+CLH 1.60–3.44 s (AgentConnect, 2026-12).
 **Sources:**
 [Firecracker NSDI 2020](https://files.usenix.org/s3fs-public/cdn/nsdi20-paper-agache.pdf);
 [Firecracker SPECIFICATION.md](https://github.com/firecracker-microvm/firecracker/blob/main/SPECIFICATION.md);
-[AgentConnect agent-sandbox bench (2026-12)](https://www.agentconnect.md/blog/agent-sandbox-microVM-benchmarks/);
+[AgentConnect agent-sandbox bench (2026-12)](https://agentconnect.md/blog/agent-sandbox-microvm-benchmarks);
 [gVisor vs Kata vs runc medians (2026-11)](https://computingforgeeks.com/gvisor-vs-kata-containers-vs-runc);
 [gVisor isolation cost (2026-11)](https://lucassantanna.ca/writing/benchmarking-gvisor-isolation-cost);
 [agent-sandbox-bench ablations](https://github.com/AshrithaG/agent-sandbox-bench);

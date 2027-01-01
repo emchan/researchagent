@@ -1,4 +1,4 @@
-# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 5d9ff103
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 3697a693
 Source,Link,What it supports,Accessed
 VGGT (primary),https://arxiv.org/abs/2503.11651,CVPR 2025 BP; feed-forward 3D,2026-12-13
 VGGT repo (primary),https://github.com/facebookresearch/vggt,adoption evidence,2026-12-13
@@ -8,7 +8,7 @@ CAST single-RGB 3D scenes (primary),https://arxiv.org/abs/2502.12894,SIGGRAPH 20
 CAST project page (primary),https://sites.google.com/view/cast4,project page,2026-12-13
 CLAY large-scale 3D generation (primary),https://github.com/CLAY-3D/OpenCLAY,SIGGRAPH 2024 HM; open-source 3D assets,2026-12-13
 GAIA-1 world model (primary),https://arxiv.org/abs/2310.06114,ICLR 2024 BP; Wayve driving world model,2026-12-13
-MASt3R-SfM (primary),https://github.com/naver/MASt3R-SfM,3DV 2025 BP-student; Naver reconstruction line,2026-12-13
+MASt3R-SfM (primary),https://github.com/naver/mast3r,3DV 2025 BP-student; Naver reconstruction line; SfM pipeline ships in naver/mast3r,2026-12-13
 SAM 2 (primary),https://arxiv.org/abs/2408.00714,ICLR 2025 HM; Meta segmentation line,2026-12-13
 SAM repo (primary),https://github.com/facebookresearch/segment-anything,ecosystem uptake,2026-12-13
 Minimalist vision freeform pixels (primary),https://ecva.net/papers/eccv_2024/papers_ECCV/papers/08113.pdf,ECCV 2024 BP; event-camera vision,2026-12-13

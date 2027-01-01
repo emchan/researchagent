@@ -71,8 +71,8 @@
 | 5 | The Register: GPT-6.2 Cyber make-me-root chains (2026-12-21) — https://www.theregister.com/security/2026-12-21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047 | press | six-vuln chain; token efficiency comparison |
 | 6 | SecurityWeek: GPT-6.2 Cyber finds flaws without source code (2026-12-22) — https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code | press | binary/firmware analysis, emulator building |
 | 7 | TechCrunch: OpenAI loosening restrictions for cyber pros (2026-12-21) — https://www.techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros | press | Daybreak Red vetted-defender program |
-| 8 | Irregular: Assessing GPT-6.2 Cyber against offensive benchmarks — https://www.irregular.com/research/assessing-gpt-6-2-cyber-against-offensive-security-benchmarks | analyst | FrontierCyber 40% vs 30%; Elite tier firsts |
-| 9 | OrcaCyber harness technical report (2026-10) — https://www.orcacyber.ai/blog/cybergym-technical-report | vendor | 98.01% pass@1, outcome distribution, cost/task |
+| 8 | Irregular: Assessing GPT-6.2 Cyber against offensive benchmarks — https://irregular.com/research/assessing-gpt-6.2-cyber-against-offensive-security-benchmarks | analyst | FrontierCyber 40% vs 30%; Elite tier firsts |
+| 9 | OrcaCyber harness technical report (2026-10) — https://github.com/Continuum-AI-Corp/OrcaCyber-Harness-CyberGym-Technical-Report/blob/main/README.md | vendor | 98.01% pass@1, outcome distribution, cost/task |
 | 10 | OrcaCyber site — https://orcacyber.ai/ | vendor | harness + model lineup claims |
 | 11 | FlashLabs PR: OrcaCyber Zero 1.5 (2026-10-12) — https://prtimes.jp/main/html/rd/p/000000109.000138449.html | vendor | CVE-Bench 95.8%, Cybench 100%, 1M context |
 | 12 | FlashLabs PR: OrcaC2 1.0 (2026-11-10) — https://prtimes.com/main/html/rd/p/000000133.000138449.html | vendor | decision-model tier, 17-benchmark claim |

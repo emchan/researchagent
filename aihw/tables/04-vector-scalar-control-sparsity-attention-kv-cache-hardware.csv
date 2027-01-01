@@ -1,4 +1,4 @@
-"# Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware | section: vector-scalar | generated_at: 2027-01-01 | git: 5d9ff103"
+"# Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware | section: vector-scalar | generated_at: 2027-01-01 | git: 3697a693"
 Feature,Hardware Support,Software Implementation,Performance Impact
 Vector / SIMD,"AVX-512 (Intel), SVE/SVE2 (Arm), GPU SIMT","Compiler auto-vectorization, intrinsics",2–16x throughput for element-wise ops
 Scalar,General-purpose registers,"Control flow, address calculation",Bottleneck for irregular workloads

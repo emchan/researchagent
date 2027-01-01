@@ -15,7 +15,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    [http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
+    http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,7 +24,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/</span>
 <span class="tok-com">/*
- * Taken from SGLANG PR [https://github.com/sgl-project/sglang/pull/6929](https://github.com/sgl-project/sglang/pull/6929)
+ * Taken from SGLANG PR https://github.com/sgl-project/sglang/pull/6929
  * by Alcanderian JieXin Liang
  */</span>
 <span class="tok-pre">#include</span> <span class="tok-str">"torch_utils.h"</span>

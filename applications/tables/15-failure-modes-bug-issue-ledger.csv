@@ -1,4 +1,4 @@
-# Failure modes + bug / issue ledger | section: failure-ledger | generated_at: 2027-01-01 | git: 5d9ff103
+# Failure modes + bug / issue ledger | section: failure-ledger | generated_at: 2027-01-01 | git: 3697a693
 #,Failure mode,Domain,Where documented,Severity,Status
 1,Shape hardcoding → unseen-configuration correctness drops,kernel agents,AgentKernelArena abstract (arXiv 2605.16819),high,reported
 2,Metric-definition instability (±17 points by name),customer support,myaskai benchmark report,high,reported

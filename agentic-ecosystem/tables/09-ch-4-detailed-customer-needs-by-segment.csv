@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 5d9ff103
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 3697a693
 Segment,Agentic (sandbox/orchestration),Inference / serving,Training / fine-tuning
 Frontier labs,Massive ephemeral sandbox fleets for RL rollouts; snapshot/restore at scale,HBM capacity + scale-up fabric dominate (Rubin NVL144: 260TB/s NVLink/rack),Interconnect-bound; checkpoint bandwidth to storage tier is a first-class design
 Big cloud providers,Managed endpoints; internals unverified — treat as black box (Ch 22),"Memory supply governs density: HBM4 (Samsung 3.3 TB/s/stack) vs HBM3e (Trainium3 144GB, 4.9 TB/s)","Own-silicon training (TPU pods to 9,216 chips) de-risks supplier leverage"

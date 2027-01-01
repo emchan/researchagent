@@ -120,7 +120,7 @@ PROJECT_SLUGS = [project.slug for project in PROJECTS]
 # One-line descriptions for the executive summary (keep in sync with the Focus column of the
 # root README Projects table; the generator emits them, never hand-edit index.html).
 ONELINE = {
-    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it. Kept to essentials only: deep-dive and hood-open material (pipeline circuits, Vortex internals, dual/multi-sourcing, compilers, networking topologies) lives in the appendix section.",
+    "academy": "The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus hardware memory tagging; every subproject builds on it. Kept to essentials only — deep-dive and hood-open material (pipeline circuits, Vortex internals, compilers, networking, gVisor, textbook CPUs) lives in the appendix, and the Kernel Academy track in hwaccel. ",
     "applications": "Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.",
     "disruptive": "Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.",
     "evolution": "The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur.",
@@ -131,6 +131,7 @@ ONELINE = {
     "isagent": "ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.",
     "agentic-ecosystem": "Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.",
     "agentomics": "The economics of intelligence — tokenomics (per-token price by provider and use case), Agentomics (per-agent, per-sandbox, spot-fleet cost), and the cost of solving problems (per-solved-task cost on SWE-bench/τ-bench/Terminal-Bench; recompute vs cache), plus the TCO levers that move the price; interactive infographics: accelerator speed-vs-capacity and CPU density-vs-speed.",
+    "appendix": "Detailed chapters moved out of the academy overview track — compilers and fusion, networking and collectives, topologies, gVisor vs UML, textbook CPUs (MIPS/RISC-V) and GPU (Vortex), quantum deep-dive, and hardware memory tagging (MTE vs x86 MTT).",
 }
 
 

@@ -1,4 +1,4 @@
-# Table 11.2.1: | section: ch12 | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 11.2.1: | section: ch12 | generated_at: 2027-01-01 | git: 3697a693
 Concept,x86 AVX-512,AArch64 SVE/SVE2,RISC-V V,POWER VSX/VMX,NVIDIA PTX,AMD GPU,Intel vISA
 fixed vs scalable,fixed 512-bit,scalable (VL 128-2048),scalable (vtype/vl),fixed 128/256,fixed (warp),fixed (wave),fixed (SIMD8/16)
 mask / predication,k0-k7 opmask,P0-P15,v0-v7 mask regs,VSX?,@p predicate,EXEC mask,(none)

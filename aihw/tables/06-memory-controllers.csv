@@ -1,4 +1,4 @@
-# Memory Controllers | section: memory-controllers | generated_at: 2027-01-01 | git: 5d9ff103
+# Memory Controllers | section: memory-controllers | generated_at: 2027-01-01 | git: 3697a693
 Memory Type,Bandwidth,Latency,Capacity (per device),Power,Use Case
 HBM3 / HBM4,"3.35 TB/s (H100), 13 TB/s (NVL144 aggregate)",~100 ns,"80 GB (H100), 288 GB (Rubin)",High (W per GB),"GPU training, inference"
 DDR5,~50 GB/s per channel (est.),~80 ns,128 GB per DIMM,Moderate,"CPU host memory, KV cache offload"

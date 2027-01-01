@@ -1,4 +1,4 @@
-# Table 12.1.1: | section: ch13 | generated_at: 2027-01-01 | git: 5d9ff103
+# Table 12.1.1: | section: ch13 | generated_at: 2027-01-01 | git: 3697a693
 QEMU target dir,System target (qemu-system-*)?,User-mode (qemu-*-linux-user)?,ISA family
 i386,"yes (qemu-system-i386, qemu-system-x86_64)","yes (i386-linux-user, x86_64-linux-user)",x86-64
 aarch64 / arm,"yes (qemu-system-aarch64, qemu-system-arm)",yes,AArch64 / AArch32

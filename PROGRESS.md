@@ -3846,3 +3846,46 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   (<section class="panel" id=…>) that had excluded it from the KB; graph linksTo
   now resolve hand-anchors to their containing chapter. Directive recorded in
   REPORTING.md; README gained a Machine-readable knowledge base section.
+- 2027-01-01 — stale-material sweep (user request): full-site freshness pass.
+  External link health: 954 unique URLs classified (HEAD+GET, 24 threads) —
+  692 ok, 48 bot-wall blocked, 5 flagged 404 of which 3 verified false positives
+  (aiagentsquare + fool.com serve 404 to datacenter IPs but are live via
+  proxy/search index; nvlpubs NIST GET=200), leaving 15 genuine dead/malformed
+  links, all repaired at source: gvisor 2019 security-basics (URL scheme
+  restructured to /2019/11/18/), research.google → research.google.com,
+  AMD x86-EAG anniversary (slug truncated to -ecosys.html), timetoact
+  LLM-benchmarks (missing /llm-benchmarks/ path segment), agentconnect
+  (www + microVM casing), irregular gpt-6-2 → gpt-6.2 slug, OrcaCyber
+  cybergym report → GitHub primary-source README (blog path 404s),
+  gitee PR 72443 (deleted) → commit/3c8603d, trendforce /news/ →
+  /presscenter/news/, instructionsets s390x prose (site dropped s390x;
+  linkify was auto-linking a 404 path), plus 4 malformed markdown-in-code
+  samples ([url](url) inside <code>/fences: Apache LICENSE, elan bootstrap,
+  MojoProof + lean_kernel_verify clone lines, SGLANG PR) and the
+  (<[url>]) QEMU CXL construct. Renderer defects fixed en route:
+  (a) make_findings_html link() rewrote ANY .md href → .html including
+  external GitHub URLs (SKILL.md → SKILL.html 404) — now guarded to
+  relative links; sources/37 itself carried the baked SKILL.html typo;
+  (b) reader_controls.linkify swallowed trailing ")" / sentence punctuation
+  into hrefs (class behind the elan-init.sh) and cxl.html) dead links) —
+  now strips unbalanced ")" and .,;:!? with Wikipedia-paren balance rule;
+  all page generators re-run (byte-identical except fixed pages);
+  (c) venue_trends NSA "repo" pointed at github.com/DeepSeek-AI/NSA which
+  never existed (no Wayback snapshot ever; paper ships no official code) —
+  row now says "none released (no official code)"; MASt3R-SfM repo →
+  naver/mast3r (official home of the SfM pipeline). Freshness/IA claims:
+  academy README + root README row + build_index ONELINE still advertised
+  the Kernel Academy track and Ch 14/15 hood-open appendices as academy
+  content (moved to hwaccel/appendix) and ONELINE lacked an appendix entry
+  (exec-summary gap) — all rewritten; follows/nidhi-chappell.md stale
+  "academy Ch.8 networking" pointer → appendix ch.2 (log edit, left
+  uncommitted per directive). Internal integrity: 3,659 links / 37 pages,
+  0 dead files, 0 dead anchors (JS-built hrefs excluded; unquoted-id
+  false positive fixed in the probe). Liquid breaker in
+  agentic-ecosystem/sources/23 (mermaid double-brace hexagon labels) wrapped in
+  Liquid raw-block markers, stripped by pagegen.md_to_html (no other source
+  uses markers; output byte-identical elsewhere). Gates: check-html
+  @375,1600 = 0 FAIL (64 checks, only accepted table-wrap WARNs),
+  researchagent-check-liquid exit 0, check_leaked_js 0/169,
+  build_kb broken_links=[] (2,042 nodes / 2,097 edges), external_links_map
+  refreshed via scan_external_links.py.

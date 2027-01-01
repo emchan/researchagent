@@ -1,6 +1,6 @@
 # appendix — Appendix — researchagent moved deep-dives
 
-> Appendix — researchagent moved deep-dives
+> Detailed chapters moved out of the academy overview track — compilers and fusion, networking and collectives, topologies, gVisor vs UML, textbook CPUs (MIPS/RISC-V) and GPU (Vortex), quantum deep-dive, and hardware memory tagging (MTE vs x86 MTT).
 
 Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
 
