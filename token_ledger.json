@@ -10,19 +10,19 @@
       "note": "container goal-mode runs bypass the host OpenCode database; per-attempt volumes are documented assumptions (context re-send + context-guard strikes)"
     },
     "api_price_points": {
-      "Claude Sonnet-class": "platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29 (Sonnet 5.5/5.6: $2 in / $10 out / $0.10 cache read per M)",
-      "GPT-4o-class": "platform.openai.com/docs/pricing via agentomics/sources/05-prices-openai.md, fetched 2026-12-22 (gpt-4o: $2.50 in / $10 out / $1.25 cached per M)",
-      "Gemini Flash-class": "ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29 (Gemini 3.8 Flash: $0.75 in / $3.75 out / $0.075 cache per M, through 2026-12-31)"
+      "Claude Sonnet-class": "platform.claude.com/docs/en/about-claude/pricing, fetched 2027-01-01 (Sonnet 5.6 = Sonnet 5.5 rate: $2 in / $10 out / $0.10 cache read per M)",
+      "GPT-6.2-Sol-class": "developers.openai.com/api/docs/pricing, fetched 2027-01-01 (gpt-6.2-sol short tier: $2 in / $10 out / $0.10 cached per M; replaces the gpt-4o tier $2.50/$10/$1.25 fetched 2026-12-22, gpt-4o API shutdown 2027-01-14)",
+      "Gemini Flash-class": "aistudio.google.com/docs/pricing + cloud.google.com/model-garden/pricing, fetched 2027-01-01 (Gemini 3.8 Flash standard: $1.50 in / $7.50 out / $0.15 cache per M; introductory $0.75/$3.75 expired 2026-12-31)"
     }
   },
   "measured": {
     "sessions": 103,
-    "input": 969013040,
-    "output": 5657393,
-    "reasoning": 11382821,
-    "cache_read": 1365068789,
+    "input": 969034028,
+    "output": 5659126,
+    "reasoning": 11389556,
+    "cache_read": 1370161589,
     "cache_write": 9299619,
-    "busy_ns": 185078119196351
+    "busy_ns": 185078119460497
   },
   "error_correction_proxy": {
     "input": 144289755,
@@ -44,10 +44,10 @@
     }
   },
   "totals": {
-    "input": 1111513040,
-    "output_writing": 7367393,
-    "thinking": 12807821,
-    "cache_read": 1365068789,
+    "input": 1111534028,
+    "output_writing": 7369126,
+    "thinking": 12814556,
+    "cache_read": 1370161589,
     "cache_write": 9299619,
     "error_correction_proxy_input": 144289755,
     "error_correction_proxy_output": 633135,
@@ -58,9 +58,9 @@
     "busy_hours_estimate": 51.4,
     "electricity_usd_estimate": 1.93,
     "hypothetical_api_prices_usd": {
-      "Claude Sonnet-class (Sonnet 5.5/5.6 $2/$10 per M; fetched 2026-12-29)": 2433.21,
-      "GPT-4o-class (gpt-4o $2.50/$10 per M; fetched 2026-12-22)": 4558.79,
-      "Gemini Flash-class (3.8 Flash $0.75/$3.75 per M; fetched 2026-12-29)": 963.64
+      "Claude Sonnet-class (Sonnet 5.5/5.6 $2/$10 per M; fetched 2027-01-01)": 2433.78,
+      "GPT-6.2-Sol-class ($2/$10 per M; fetched 2027-01-01; replaces gpt-4o, retires 2027-01-14)": 2433.78,
+      "Gemini Flash-class (3.8 Flash $1.50/$7.50 per M from 2027-01-01; fetched 2027-01-01)": 1928.09
     },
     "note": "everything was built with local AI (Qwen4), so the real spend is electricity only; the API figures are what the same token volume would cost at popular list prices"
   }

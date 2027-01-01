@@ -49,30 +49,36 @@ README = ROOT / "README.md"
 PROGRESS = ROOT / "PROGRESS.md"
 
 # Popular-API price points, USD per 1M tokens (list prices). Grounded in dated fetches
-# (recorded again in token_ledger.json "pricing_sources"):
-# - Claude Sonnet-class: Sonnet 5.5/5.6 $2 in / $10 out, cache read $0.10 (0.05x base) —
-#   platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29. (The $3/$15
-#   Sonnet rate was introductory pricing; per the vendor page it is now standard at $2/$10.)
-# - GPT-4o-class: gpt-4o $2.50 in / $10 out, cached input $1.25 —
-#   platform.openai.com/docs/pricing via agentomics/sources/05-prices-openai.md, fetched 2026-12-22.
-# - Gemini Flash-class: Gemini 3.8 Flash $0.75 in / $3.75 out, cache read $0.075 —
-#   ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29 (through 2026-12-31).
+# (recorded again in token_ledger.json "pricing_sources"). Refreshed 2027-01-01:
+# - Claude Sonnet-class: Sonnet 5.6 = Sonnet 5.5 pricing, $2 in / $10 out, cache read
+#   $0.10 (0.05x base) — platform.claude.com/docs/en/about-claude/pricing, fetched
+#   2027-01-01 (Sonnet 5.6 released 2026-12-21 at the identical $2/$10 rate).
+# - GPT-6.2-Sol-class: $2 in / $10 out, cached input $0.10 (short tier, <=272K) —
+#   developers.openai.com/api/docs/pricing, fetched 2027-01-01. Replaces the previous
+#   gpt-4o tier ($2.50/$10/$1.25, fetched 2026-12-22): gpt-4o retires from the API on
+#   2027-01-14, and gpt-6.2-sol is the live model in the same price band.
+# - Gemini Flash-class: Gemini 3.8 Flash $1.50 in / $7.50 out, cache read $0.15 —
+#   aistudio.google.com/docs/pricing + cloud.google.com/model-garden/pricing, fetched
+#   2027-01-01. The introductory $0.75/$3.75 rate expired 2026-12-31; standard pricing
+#   applies from 2027-01-01.
 API_PRICES = {
-    "Claude Sonnet-class (Sonnet 5.5/5.6 $2/$10 per M; fetched 2026-12-29)":
+    "Claude Sonnet-class (Sonnet 5.5/5.6 $2/$10 per M; fetched 2027-01-01)":
         {"in": 2.0, "out": 10.0, "cache": 0.10},
-    "GPT-4o-class (gpt-4o $2.50/$10 per M; fetched 2026-12-22)":
-        {"in": 2.5, "out": 10.0, "cache": 1.25},
-    "Gemini Flash-class (3.8 Flash $0.75/$3.75 per M; fetched 2026-12-29)":
-        {"in": 0.75, "out": 3.75, "cache": 0.075},
+    "GPT-6.2-Sol-class ($2/$10 per M; fetched 2027-01-01; replaces gpt-4o, retires 2027-01-14)":
+        {"in": 2.0, "out": 10.0, "cache": 0.10},
+    "Gemini Flash-class (3.8 Flash $1.50/$7.50 per M from 2027-01-01; fetched 2027-01-01)":
+        {"in": 1.5, "out": 7.5, "cache": 0.15},
 }
 
 PRICING_SOURCES = {
-    "Claude Sonnet-class": "platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29 "
-                           "(Sonnet 5.5/5.6: $2 in / $10 out / $0.10 cache read per M)",
-    "GPT-4o-class": "platform.openai.com/docs/pricing via agentomics/sources/05-prices-openai.md, "
-                     "fetched 2026-12-22 (gpt-4o: $2.50 in / $10 out / $1.25 cached per M)",
-    "Gemini Flash-class": "ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29 "
-                          "(Gemini 3.8 Flash: $0.75 in / $3.75 out / $0.075 cache per M, through 2026-12-31)",
+    "Claude Sonnet-class": "platform.claude.com/docs/en/about-claude/pricing, fetched 2027-01-01 "
+                           "(Sonnet 5.6 = Sonnet 5.5 rate: $2 in / $10 out / $0.10 cache read per M)",
+    "GPT-6.2-Sol-class": "developers.openai.com/api/docs/pricing, fetched 2027-01-01 "
+                         "(gpt-6.2-sol short tier: $2 in / $10 out / $0.10 cached per M; replaces the "
+                         "gpt-4o tier $2.50/$10/$1.25 fetched 2026-12-22, gpt-4o API shutdown 2027-01-14)",
+    "Gemini Flash-class": "aistudio.google.com/docs/pricing + cloud.google.com/model-garden/pricing, "
+                          "fetched 2027-01-01 (Gemini 3.8 Flash standard: $1.50 in / $7.50 out / $0.15 "
+                          "cache per M; introductory $0.75/$3.75 expired 2026-12-31)",
 }
 
 
