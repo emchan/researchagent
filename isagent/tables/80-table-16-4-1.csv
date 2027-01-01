@@ -1,0 +1,6 @@
+# Table 16.4.1: | section: ch15 | generated_at: 2027-01-01 | git: 5d9ff103
+Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
+lwarx / stwcx (load/store conditional),— see detailed docs,instructionsets.com/powerisa,Ch. 6
+lxvd2x / stxvd2x (VSX load/store),— see detailed docs,instructionsets.com/powerisa,Ch. 6
+xvf32ger / xvf16ger2 (MMA outer product),— see detailed docs,instructionsets.com/powerisa,Ch. 6
+dcbt / dcbf (cache hint/block ops),— see detailed docs,instructionsets.com/powerisa,Ch. 6

@@ -1,0 +1,12 @@
+"# Table 7.1: Who the big players are, and what they do [reported] | section: 7-quantum-computing-different-rules-different-shaped-problems | generated_at: 2027-01-01 | git: 5d9ff103"
+Player,Modality,What they do / flagship
+IBM Quantum,Superconducting,"Largest cloud quantum fleet (Heron-class processors); public roadmap to fault-tolerant ""Starling"" (~2029 target) and Qiskit software stack"
+Google Quantum AI,Superconducting,"Willow chip: below-threshold error correction (2024, Nature 2025); ""Quantum Echoes"" verifiable-advantage claim (2025)"
+Quantinuum,Trapped ion,"Highest gate fidelities; H2 and Helios (98-qubit barium-ion) systems, Apollo fault-tolerant target"
+IonQ,Trapped ion,Commercial Forte/Tempo systems on AWS/Azure/GCP clouds; Oxford Ionics electronic qubit control acquisition
+Atom Computing,Neutral atom,"1,200+ atom tweezer arrays; ""Magne"" error-corrected system with Microsoft (~50 logical qubits target)"
+PsiQuantum,Photonic,"Silicon-photonics chips from GlobalFoundries wafers; million-qubit fault-tolerant ambition, no full machine yet"
+Microsoft,Topological (claimed),Majorana-based processors (Azure Quantum); topological-qubit claims remain scientifically contested
+D-Wave,Quantum annealing,"Commercial annealers since 2011; optimization sampling, different model from gate-based machines"
+"Rigetti, IQM, QuEra, Pasqal, Infleqtion",Superconducting / neutral atom,Cloud-accessible research systems; neutral-atom platforms emphasize large atom counts and analog simulation
+USTC / Chinese programs,Superconducting + photonic,Zuchongzhi processors and Jiuzhang photonic sampling systems; state-scale research programs

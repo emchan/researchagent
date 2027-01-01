@@ -1,0 +1,9 @@
+# Table 3.4: The benchmark cost matrix (published figures) | section: cost-per-solved-task-the-unit-economics-that-actually-get-compared | generated_at: 2027-01-01 | git: 5d9ff103
+Benchmark,Published cost figure,Source (dated),Note
+"SWE-bench Verified (same agent, model varies)",US$0.059 – US$7.08 per resolved issue,"public cost audit, 2026 [5]",model tier dominates the spread
+"SWE-bench, 147k coding-agent runs",US$1.94 – US$12.57 per issue; unresolved runs absorb 58% (OpenHands) / 92% (SWE-agent) of spend,"SSRN study, 2026 [6]",the failure tax: most spend buys failures
+Terminal-Bench 2.1,"US$0.044 – US$0.046 per task (one harness, one attempt)","harness leaderboard cost ledger, 2026-10-25 [7]",cheapest published row; excludes retries
+Terminal-Bench 2.0,"US$1 – US$100 per full run, model-dependent","Terminal-Bench paper, 2026 [8]","run-level, not per-solved"
+τ-bench (airline),mean US$0.44 per task (range US$0.01 – 3.61),"efficient-benchmarking paper, 2026 [9]",long-tail tasks dominate cost
+"GAIA, SWE-bench Verified, Terminal-Bench 4.0",completed-task US$ and joules across 18 model tiers,"control-plane study, 2026 [10]",per-tier figures published; not transcribed here [not-checked]
+"OSWorld, WebArena, AgentKernelArena",[not-checked],no published per-task cost located (checked 2027-01-01),gap — the matrix's empty column is the research agenda

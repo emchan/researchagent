@@ -1,0 +1,9 @@
+# Ch 8 — Multi-datacenter KV caching and data placement under regulation | section: ch-7b-multi-datacenter-kv-caching-and-data-placement-under-regulation | generated_at: 2027-01-01 | git: 5d9ff103
+Binding rule,Effect on KV caching,Effect on data placement,Rack / infra consequence
+GDPR Ch. V transfer restrictions (SCCs / adequacy),Cross-border prefix sharing is a transfer; in practice pools stay jurisdiction-scoped,Vectors and stores pinned per jurisdiction; border egress gated,"Per-jurisdiction cache pools; hit-rate loss at borders; egress gate sized for compliance, not just cost",reported
+PIPL / DSL localization,Cache of defined-category prompts must not leave the jurisdiction,Domestic-only cache and store stacks,Duplicated pools and compute; sovereign-stack duplication multiplier,reported
+HIPAA / BAA duties,PHI-bearing blocks only in BAA-covered cache; keys and metadata in scope,BAA-covered DCs only; deletion propagation to every copy,BAA inventory includes the cache tier; eviction/deletion logs are audit artifacts,reported
+PCI-DSS segmentation,CHD never enters shared pools; scrub/tokenize before prefixing,Segmented environments for regulated prefixes,Exclusion lists; lower hit rate on regulated prefixes priced into TCO,reported
+Sovereign cloud / air-gapped profiles,No cross-profile sharing at all; cold-start prefill cost,Fully isolated pools per profile,Duplicated capacity; no cross-border dedup; placement router becomes per-profile,estimate
+Erasure rights (e.g. GDPR Art. 17),Eviction is not erasure; deletion must reach every cached copy,Crypto-erasure (per-block keys) or deletion certificates,Eviction logging doubles as deletion-certificate evidence,estimate
+Retention / TTL policy interaction,Cache TTL must not outlive the source copy,TTL alignment enforced across cache and store,"Retention policy becomes a serving-system input, not a storage-only setting",estimate

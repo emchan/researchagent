@@ -1,0 +1,6 @@
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 5d9ff103
+Platform class,Unified memory (reported),Relevance to agentic work,Status / caveat
+NVIDIA DGX Spark-class (GB10),128 GB unified LPDDR5x class reported at launch,"CUDA development path: prototype agent stacks locally, same software surface as datacenter Rubin racks","Bandwidth far below HBM classes; a dev box, not a serving rack"
+AMD Ryzen AI Max+ (Strix Halo) class,Up to 128 GB unified LPDDR5X class reported at launch,x86 + ROCm development; CPU/GPU unified pool for local inference and sandbox co-hosting,Consumer/prosumer platform; ECC and RAS vary by OEM
+Apple M-series Ultra class,Up to 512 GB unified class reported at launch,Largest local unified pool in the class; strong for long-context local inference experiments,Closed stack; portability of snapshots to Linux fleets is the friction point
+Cloud Arm instances (Graviton5 M9g class),Instance RAM up to hundreds of GB per instance estimate,"The ""workstation"" that scales: Design C warm pools are the same silicon class, rented",Not a desk; it is a rack slot — see Design C

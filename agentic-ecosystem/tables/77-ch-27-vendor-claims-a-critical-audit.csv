@@ -1,0 +1,8 @@
+# Ch 27 — Vendor claims: a critical audit | section: ch-25-vendor-claims-a-critical-audit | generated_at: 2027-01-01 | git: 5d9ff103
+Quantity,Working value,Basis
+Rubin rack inference throughput for capacity planning,estimate Use 3.6 EF FP4 only as a peak ceiling; plan capacity at 30–50% achieved MFU until bake-off results exist,estimate Writer planning arithmetic from reported peak spec and typical large-model serving MFU ranges; not measured
+MI455X sustained memory bandwidth,unverified Plan at the lower cited figure (19.6 TB/s) until AMD states sustained bandwidth officially,Conservative reading of the 23.3 vs 19.6 TB/s discrepancy (Ch 27 / Claim-by-claim audit table)
+Hyperscaler 2026 capex,"estimate Use ranges with definitions: Amazon $200–220B, Alphabet $175–205B, Microsoft ~$120–190B, Meta $115–145B; combined $630–740B",Multiple trackers with differing definitions (Ch 23 / Next steps by player table); never a point value
+Neocloud credit exposure,estimate Underwrite CoreWeave/Nebius debt-to-revenue at ~13–15x annualized as High exposure; diversify and negotiate SLA penalties,Ch 25 / Bust exposure table; company results via trackers
+Decode-latency SKU strategy,estimate Negotiate Groq 3 LPU / Trainium3SR-class decode as contract options alongside throughput racks; do not pre-commit volume,"Ch 23 writer framing; SRAM decode is a complement to HBM throughput, not a replacement"
+HBM/DDR cost trajectory for TCO,estimate Use Appendix E calculator with memory line item flexed ±50%; TrendForce expects 2027 price gains to narrow quarter by quarter,TrendForce HBM bulletin 2026-11-19; DDR5 price path Oct 2025–Sep 2026 (+451%)

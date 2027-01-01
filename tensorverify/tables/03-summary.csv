@@ -1,0 +1,15 @@
+# Summary | section: summary | generated_at: 2027-01-01 | git: 5d9ff103
+#,Source,Language,What it shows
+1,"TensorLean paper, Listing (arXiv:2612.05654v1)",Lean 4,TensorLean kernel specification (operator library import + spec)
+2,TensorLean paper,Lean 4,Happens-before relation (inductive definition)
+3,TensorLean paper,Lean 4,Data-race predicate
+4,TensorLean paper,Lean 4,Correctness_PTX: the top-level kernel correctness predicate
+5,TensorLean paper,Lean 4,mbarrier synchronization predicates (arrive/TMA/wgmma)
+6,TensorLean paper,Lean 4,mbar_full_sync / mbar_empty_sync / bar_AppendKV_sync / append_kv_correct
+7,TensorLean paper,Lean 4,writes_in_outputs lemma
+8,TensorLean paper,Lean 4,ex2_approx axiom (floating-point approximation)
+9,TensorLean paper,PTX,PTX snippet (mul.f32 etc.)
+10,TensorLean paper,CUDA/C++,CUDA append_kv kernel (half-precision KV cache append)
+11,TensorLean paper,CUDA/C++,Producer/consumer warp pipeline (CUDA)
+12,TensorLean paper,Triton/Python-ish,Triton-style tiled loop
+13,TensorLean paper,Triton/Python-ish,FlashAttention forward kernel skeleton (sm_90)

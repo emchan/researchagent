@@ -1,0 +1,12 @@
+# Table 10.2.1: | section: ch11 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,Vendor,Matrix path,QEMU,Documentation status
+Ethos-U (Ethos-U55/U65),Arm,command stream / micro-kernels (NPU command streamer),none,not-checked (Arm Ethos-U tech docs)
+XDNA / AIE,AMD,AIE tile array (scalar + vector + matrix),none,not-checked (AMD XDNA / Vitis AI docs)
+Intel NPU (Movidya / VPU),Intel,VPU / NPU (OpenVINO),none,not-checked
+TPU (v/edge),Google,MXU systolic array (128x128? not-checked),none,not-checked (Google TPU docs / papers)
+Neuron (Trainium / Inferentia),AWS,"TensorE 128x128 systolic (LoadStationary / MultiplyMoving), VectorE, ScalarE",none,secondary (trainium-arch notes; tensorverify notes/trainium-arch.html)
+Ascend (Da Vinci),Huawei,Cube unit (16x16x16 matrix) + Vector + Scalar,none,not-checked
+Gaudi (Habana),Habana / Intel,Tensor engine (8x? not-checked),none,not-checked
+Tenstorrent (Wormhole/Blackhole),Tenstorrent,Tensix cores (RISC-V + matrix unit),none,not-checked
+Apple ANE,Apple,proprietary,none,proprietary
+RKNPU (Rockchip),Rockchip,not-checked,none,not-checked

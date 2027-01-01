@@ -1,0 +1,169 @@
+{
+ "project": "llm",
+ "title": "LLM Research Report (2026) — A Living Survey",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "overview-of-popular-llm-models",
+   "title": "Chapter 1 — Overview of Popular LLM Models",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Model Architecture Overview — click a block",
+     "id": "model-architecture-overview-click-a-block"
+    },
+    {
+     "level": 3,
+     "text": "LLM Fundamentals — The Mathematics",
+     "id": "llm-fundamentals-the-mathematics"
+    },
+    {
+     "level": 3,
+     "text": "Minimal PyTorch LLM Example",
+     "id": "minimal-pytorch-llm-example"
+    }
+   ]
+  },
+  {
+   "id": "model-evolution-timeline",
+   "title": "Chapter 2 — The Evolution of LLMs",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The Evolution Timeline",
+     "id": "the-evolution-timeline"
+    },
+    {
+     "level": 3,
+     "text": "Parameter Count Growth Over Time",
+     "id": "parameter-count-growth-over-time"
+    },
+    {
+     "level": 3,
+     "text": "Parameter growth detail (publicly reported figures)",
+     "id": "parameter-growth-detail-publicly-reported-figures"
+    },
+    {
+     "level": 3,
+     "text": "Benchmark Performance Over Time",
+     "id": "benchmark-performance-over-time"
+    },
+    {
+     "level": 3,
+     "text": "Benchmark trajectory detail (approximate, as reported)",
+     "id": "benchmark-trajectory-detail-approximate-as-reported"
+    },
+    {
+     "level": 3,
+     "text": "Capability trajectories beyond single benchmarks (Epoch Capabilities Index)",
+     "id": "capability-trajectories-beyond-single-benchmarks-epoch-capabilities-index"
+    },
+    {
+     "level": 3,
+     "text": "Context-window growth (publicly documented)",
+     "id": "context-window-growth-publicly-documented"
+    }
+   ]
+  },
+  {
+   "id": "current-limits-and-research-directions",
+   "title": "Chapter 3 — Where LLMs Are Headed",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Current Limits of LLMs and Proposed Research Directions",
+     "id": "current-limits-of-llms-and-proposed-research-directions"
+    }
+   ]
+  },
+  {
+   "id": "hardware-coevolution",
+   "title": "How LLM evolution evolves hardware",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Quantified couplings (each row carries source + date)",
+     "id": "quantified-couplings-each-row-carries-source-date"
+    }
+   ]
+  },
+  {
+   "id": "numerics-rounding-divergence",
+   "title": "\"The agent is dumber\": numerics, rounding, and cross-backend divergence",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1. Causation chain",
+     "id": "1-causation-chain"
+    },
+    {
+     "level": 3,
+     "text": "2. Quantified evidence",
+     "id": "2-quantified-evidence"
+    },
+    {
+     "level": 3,
+     "text": "3. Where the dumber-agent risk concentrates",
+     "id": "3-where-the-dumber-agent-risk-concentrates"
+    },
+    {
+     "level": 3,
+     "text": "4. Mitigations and practice",
+     "id": "4-mitigations-and-practice"
+    },
+    {
+     "level": 3,
+     "text": "5. Verdict",
+     "id": "5-verdict"
+    },
+    {
+     "level": 3,
+     "text": "Sources",
+     "id": "sources"
+    }
+   ]
+  },
+  {
+   "id": "latent-steering-activation-engineering",
+   "title": "Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The control-surface taxonomy",
+     "id": "the-control-surface-taxonomy"
+    },
+    {
+     "level": 3,
+     "text": "Method families",
+     "id": "method-families"
+    },
+    {
+     "level": 3,
+     "text": "Reliability evidence — what actually holds up",
+     "id": "reliability-evidence-what-actually-holds-up"
+    },
+    {
+     "level": 3,
+     "text": "Beyond LLMs: latent space programming and diffusion steering",
+     "id": "beyond-llms-latent-space-programming-and-diffusion-steering"
+    },
+    {
+     "level": 3,
+     "text": "Tooling & repos (accessed 2026-12-30)",
+     "id": "tooling-repos-accessed-2026-12-30"
+    },
+    {
+     "level": 3,
+     "text": "Open problems",
+     "id": "open-problems"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "Refs",
+   "headings": []
+  }
+ ]
+}

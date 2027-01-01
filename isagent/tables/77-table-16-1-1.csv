@@ -1,0 +1,12 @@
+# Table 16.1.1: | section: ch15 | generated_at: 2027-01-01 | git: 5d9ff103
+Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
+MOVAPS / MOVAPD / MOVDQA vector moves,— see detailed docs (VEX/EVEX forms),instructionsets.com/x86,Ch. 3
+TILELOADD / TILESTORED (AMX tile load/store),Tile rows/bytes from the tile config loaded by LDTILECFG (XTILECFG state),instructionsets.com/x86 · Intel AMX note,Ch. 3
+LDTILECFG / STTILECFG (AMX tile config),Loads/stores the XTILECFG tile-configuration state (XSAVE component XTILEDATA),instructionsets.com/x86 · Intel AMX note,Ch. 3
+TDPBSSD (AMX int8 matrix multiply),— see detailed docs,instructionsets.com/x86 · Intel AMX note,Ch. 3
+TDPBF16PS (AMX bf16 matrix multiply),— see detailed docs,instructionsets.com/x86 · Intel AMX note,Ch. 3
+VDPBUSD / VDPBSSD (VNNI dot product),— see detailed docs,instructionsets.com/x86,Ch. 3
+CMPXCHG16B (atomic compare-exchange),— see detailed docs,instructionsets.com/x86,Ch. 3
+MFENCE / LFENCE / SFENCE (fences),— see detailed docs,instructionsets.com/x86,Ch. 3
+XSAVE / XGETBV (state save / XCR0 read),XSAVE components incl. AVX mask/YMM/ZMM and AMX XTILECFG/XTILEDATA,instructionsets.com/x86,Ch. 3
+APX encoding (future),REX2 prefix; doubles GPRs 16 to 32 (r0-r31); EVEX-encoded not-checked,instructionsets.com/x86,Ch. 3

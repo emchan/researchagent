@@ -1,0 +1,10 @@
+# Ch 11 — Buyer and vendor priorities in order | section: ch-9-buyer-and-vendor-priorities-in-order | generated_at: 2027-01-01 | git: 5d9ff103
+#,Priority,Why now,When,Test of success
+1,Secure power and grid position,ERCOT queue ~420–474 GW requested vs ~37 GW approved / ~9 GW energized reported; PJM capacity at $325–333/MW-day caps,Immediately; queues move in years,Contracted MW with delivery dates; time-to-energize per MW
+2,Lock memory (HBM) allocations,HBM4 commercial ramp (Samsung Feb 2026); SK Hynix ~50–62% share concentration reported,Next procurement cycle,Allocated GB per accelerator; substitution plan if rationed
+3,Benchmark-based procurement,Same model scores 83.5% vs 97–98.2% on SWE-bench Verified across boards/harnesses reported,Before every large purchase,Your own board run with pinned harness; variance published internally
+4,"Enforceable agent controls (mandates, admission)","JPMorgan blocks outside agents; ""enforceable controls, not prompts""; signed-mandate PoC reported",Now — before agents touch production systems,Can an agent be revoked mid-session with an audit trail?
+5,Residency architecture,EU AI Act GPAI obligations live 2026-08-02; legacy models comply by 2027-08-02 reported,Design phase; re-check 2027-08-02,Five locational decisions documented per workload (Ch 7 flow)
+6,Multi-stack optionality,Custom silicon diversification (Ironwood $12/chip-hr; Trainium3; d-Matrix production) reported,Ongoing,Can one workload run on two stacks with <20% performance delta? estimate threshold
+7,Utilization / TCO discipline,Guidance-to-actuals capex gap; efficiency gains falling faster than list prices,Quarterly re-baseline,"Cost-per-verified-task trend, not cost-per-GPU-hour (App E calculator)"
+8,Supplier financing awareness,~$1T market-value erase referenced in Fortune coverage reported; neocloud debt exposure (Ch 25),Continuous,Debt/revenue and contracted-revenue coverage of your suppliers

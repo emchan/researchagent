@@ -1,0 +1,16 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Company / origin,Founded,"Total raised (USD, as-of 2026-12-13)",Rounds,Founders (university/lab origin),Status
+Anthropic (frontier lab; findings f07/f08/f10/f14/f25),2021,"IPO closed 2026-11-20: 1,127,000,000 Class A shares @ $83.00 incl. full underwriters' option (147M) + concurrent private placement (company announcement — PRIMARY-VERIFIED)",S-1 filed 2026-10-26; roadshow 2026-11-10; priced 2026-11-18; closed 2026-11-20 (anthropic.com/news),Dario Amodei (CEO) & Daniela Amodei (President) — both ex-OpenAI (Dario was VP of Research there); per public company info,primary-verified (IPO figures from company announcement; founder lineage per public bios)
+"DeepSeek (NSA, ACL 2025 BP)",2023,no external round disclosed as-of snapshot; self-funded per public reporting (High-Flyer),undisclosed (self-funded per reporting),Liang Wenfeng (High-Flyer CEO;浙大 ZJU alumnus per reporting),reported
+"Wayve (GAIA-1, ICLR 2024 BP)",2017,$1B round reported 2024 (per reporting; total undisclosed breakdown),$1B (2024) per reporting,Alex Kendall (Cambridge PhD; driving world models),reported
+"Cohere (Aya, ACL 2024 BP)",2019,~$500M+ through 2023 per reporting,per reporting (Series B/C not itemized here),"Aidan Gomez, Nick Frosst, Nick Gharamani (former Google Brain Toronto)",reported
+"Stability AI (SD3 / rectified flow, ICML 2024)",2020,~$125M+ per reporting; founder departed 2024,per reporting,"Emad Mostaque (founder, departed 2024 per reporting)",reported
+Cartesia (Mamba lineage; COLM 2024),2024,~$90M+ per reporting,per reporting,"Albert Gu (CMU PhD, SSM researcher)",reported
+"d-Matrix (Corsair, MLSys 2025 HM)",2023,~$250M+ through 2024 per reporting,per reporting,"Gaurav Bhoja, Rajeev Agrawal (ex-NVIDIA/Marvell lineage per reporting)",reported
+"SambaNova (SN40L, Hot Chips 2024)",2017,~$1.1B per reporting,Series C $250M (2022) per reporting,"Raghu Prabhakar, Kunle Olukotun (Stanford lineage)",reported
+Celestial AI (Hot Chips 2025 photonic fabric),2021,~$500M per reporting,per reporting,Phil Winterbottom (ex-Xilinx/AI hardware),reported
+Ayar Labs (Hot Chips 2025 UCIe optical),2017,~$190M per reporting,per reporting,"Mark Franklin, John Bendick (Colorado lineage per reporting)",reported
+Lightmatter (Hot Chips 2025 Passage M1000),2017,~$400M per reporting,per reporting,"Nick Harris, Nicholas Paschall (Princeton lineage)",reported
+Rapidus (Hot Chips 2025 keynote),2022,~$5.5B state-backed subsidies per reporting,Japanese government-backed,consortium (8 Japanese firms incl. Sony/NTT/Toyota per reporting),reported
+"Naver (MASt3R-SfM, 3DV 2025 BP-student)",1999,public company (KRX:035420),n/a (public),Lee-Hae-Kim lineage per company history,reported
+HyperAccel / Memverge / Vaire / Flow Computing (Hot Chips 2024-25 speakers),various,undisclosed,undisclosed,see venue programs,reported

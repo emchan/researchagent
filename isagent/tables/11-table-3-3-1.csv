@@ -1,0 +1,12 @@
+# Table 3.3.1: | section: ch03 | generated_at: 2027-01-01 | git: 5d9ff103
+Sub-ISA,Forms,Representative
+AVX-512 (base),8,(base group)
+AVX-512F,64,VPCOMPRESS?/VPEXPAND?/VPTERNLOGD?/VPGATHERDD?/KADD?/...
+AVX-512BW,29,(byte/word ops)
+AVX-512DQ,22,(doubleword/quadword ops)
+AVX-512CD,4,(conflict detection)
+AVX-512PF / 4FMAPS / 4VNNIW,8/4/2,(Xeon Phi)
+AVX-512_VBMI / VBMI2,4/10,VPMULTISHIFTQB/VPERMI2?
+AVX-512_VNNI,4,VDPBUSD?/VDPBSSD? (int8 dot)
+AVX-512_BF16 / FP16,2/19,VDPBF16PS?/VCVTNE?
+AVX-512_IFMA / VAES / BITALG / VP2INTERSECT / VPCLMULQDQ / VPOPCNTDQ,2/2/3/2/1/2,(multiply-add / AES / bit-alg / intersect / carry-less / popcnt)

@@ -1,0 +1,9 @@
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 5d9ff103
+Operator,Agent pattern,Hardware posture,Confidence
+OpenAI,Frontier training + serving; agent products at scale,6GW AMD GPU deployment (announced 2025-10-06); Helios racks online through deployment partners from H2 2026; plus Microsoft/NVIDIA footprint,reported (newsroom.amd.com; datacenterdynamics.com)
+Meta,Llama-class training + product agents (Muse/Instinct — blocked by some banks),6GW custom MI450 commitment; dual-source with NVIDIA,reported
+Anthropic,Claude-class serving; agent products,Up to 2GW AMD capacity; order book thinner than headlines per one analysis,reported capacity; unverified order-book depth (ainvest.com)
+Google,Gemini-class serving + internal agents,"Own TPU stack: Ironwood pods to 9,216 chips; $12/chip-hr on-demand",reported (mlq.ai; developers.googleblog.com)
+JPMorgan Chase,"Agentic banking: risk, compliance, payments; outside agents blocked by default",Self-controlled fleet; ~$18B annual tech budget; 400+/450+ production use cases,reported (Forbes/Councils; neuralfactory.ai; CNBC)
+Cerebras,Throughput inference supplier,750MW inference agreement disclosed in 2026 registration statement; wafer-scale systems,reported (arXiv 2610.07094) — audited disclosure class
+"Neoclouds (CoreWeave, Lambda, peers)",Rented GPU substrate resale,Not verified in this pass — see Ch 25 bust-exposure table for the financing view,unverified

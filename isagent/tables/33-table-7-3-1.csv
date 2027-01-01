@@ -1,0 +1,6 @@
+# Table 7.3.1: | section: ch07 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,PTX ops,Level,Arch,Notes
+Warp MMA,"mma.sync.aligned.m16n8k*.{f16,bf16,s8,u8,s4,u4,...}",warp (32 threads),Volta+ (sm_70+),tensor core warp-level MMA; shapes m16n8k8/k16/k32/k64? not-checked
+WMMA,wmma.load / wmma.mma / wmma.store / wmma.mma.sync,warp,Volta+ (sm_70+) / Turing+,warp-level matrix multiply-accumulate (C++ wmma API maps here)
+Warpgroup MMA,"wgmma.mma_async.sync.aligned.m64n*k*.{f16,bf16,tf32,s8,...}",warpgroup (128 threads),Hopper (sm_90),async warpgroup MMA; shared-memory operands; m64nNk16/k32? not-checked
+TensorCore 5th gen,tcgen05.mma / tcgen05_mma family; tensor-memory alloc/move/load-store,CTA / tensor memory,Blackwell (sm_100/120),5th-gen TensorCore; tensor memory (tmem) allocation + MMA

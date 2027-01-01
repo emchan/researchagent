@@ -1,0 +1,12 @@
+# How LLM evolution evolves hardware | section: hardware-coevolution | generated_at: 2027-01-01 | git: 5d9ff103
+Coupling,Quantified reading,Source (canonical home)
+Compute vs bandwidth vs fabric growth,peak server FLOPs ~3.0×/2yr vs DRAM bandwidth ~1.6×/2yr vs interconnect ~1.4×/2yr,"""AI and Memory Wall,"" arXiv:2403.14123 via disruptive topic 10"
+Memory-bound decode,A100 critical arithmetic intensity 156 FLOP/byte (312 TFLOP bf16 ÷ 2 TB/s HBM),arXiv:2405.08944 via disruptive topic 10
+Batching does not free attention,"attention compute-to-memory ratio 0.5–1.0 FLOP/byte, constant with batch size",arXiv:2503.08311 via disruptive topic 10
+KV cache caps concurrency,"~30 concurrent requests at 8192 context (34B model, A100-NVLink)",arXiv:2405.01814 via disruptive topic 10
+MoE needs a fast scale-up domain,GB200 NVL72 rated 10× Hopper for MoE (expert traffic stays on NVLink across 72 GPUs),NVIDIA rating via disruptive topic 10
+MoE without P2P pays in host DRAM,consumer cross-GPU MoE traffic ~1/6 of NVLink bandwidth,arXiv:2610.09424
+One-sided collectives cut dispatch cost,1.2–3.0× faster MoE dispatch+combine vs DeepEP on Blackwell,arXiv:2611.13188
+Precision ladder buys throughput,NVFP4-pretrained 12B matches BF16 loss at 3.7% lower training cost; FP4 inference 3.7× FP8 throughput at scale,arXiv:2509.25149 via disruptive topic 01
+HBM4 raises the per-stack ceiling,"JEDEC JESD270-4 (April 2025): 2,048-bit interface, 32 channels, 8 Gb/s baseline → ~2 TB/s/stack; vendor parts 2.8–3.3 TB/s","vendor claims, canonical tier table: agentic-ecosystem Ch. 12"
+Rubin-class capacity per GPU,"288 GB HBM4, up to 22 TB/s peak per GPU (~2.8× HBM3E)","techpowerup.com/350947, accessed 2026-12-08, via agentic-ecosystem Ch. 15"

@@ -1,0 +1,18 @@
+# agentomics — Agentomics — the economics of the agentic economy
+
+> The economics of intelligence — tokenomics (per-token price by provider and use case), Agentomics (per-agent, per-sandbox, spot-fleet cost), and the cost of solving problems (per-solved-task cost on SWE-bench/τ-bench/Terminal-Bench; recompute vs cache), plus the TCO levers that move the price; interactive infographics: accelerator speed-vs-capacity and CPU density-vs-speed.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Agentomics — The Economics of the Agentic Economy](index.html#agentomics--the-economics-of-the-agentic-economy)
+- [Agentomics — scope and map](index.html#agentomics--scope-and-map)
+- [Fleet scaling and capacity economics](index.html#fleet-scaling-and-capacity-economics)
+- [Agent fleet economics: what a running agent costs beyond tokens](index.html#agent-fleet-economics-what-a-running-agent-costs-beyond-tokens)
+- [Cost per solved task: the unit economics that actually get compared](index.html#cost-per-solved-task-the-unit-economics-that-actually-get-compared)
+- [Tokenomics: the cross-provider price landscape](index.html#tokenomics-the-cross-provider-price-landscape)
+- [OpenAI API prices](index.html#openai-api-prices)
+- [Cache, batch, and context: the multipliers behind the token bill](index.html#cache-batch-and-context-the-multipliers-behind-the-token-bill)
+- [Spot, idle, and sandbox economics: the capacity lines of the bill](index.html#spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill)
+- [Levers: what would have to change to move the price](index.html#levers-what-would-have-to-change-to-move-the-price)

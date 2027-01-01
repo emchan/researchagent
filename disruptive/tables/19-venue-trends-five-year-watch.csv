@@ -1,0 +1,14 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+Shape Space Spectra,"Chang, Benchekroun, Chiaramonte, Chen, Grinspun",SIGGRAPH 2025,Best Paper,SIGGRAPH blog · arXiv,none found,none found,"Shape-space eigenanalysis; differentiable, discretization-agnostic."
+CAST: component-aligned 3D scene reconstruction from RGB,"Yao, Zhang, …, Yu (ShanghaiTech + Yingmou)",SIGGRAPH 2025,Best Paper,SIGGRAPH blog · arXiv · project,none found,none found,Single-image open-vocabulary 3D scene reconstruction.
+TokenVerse: multi-concept personalization in token modulation space,"Garibi, Yadin, Paiss, Tov, …, Dekel (DeepMind + TAU)",SIGGRAPH 2025,Best Paper,SIGGRAPH blog · arXiv · project,none found,none found,DiT token-space concept composition.
+Vector-Valued Monte Carlo Integration via Ratio Control Variates,"Lu, Vicini, Chang, Li",SIGGRAPH 2025,Best Paper,SIGGRAPH blog,none found,none found,Ratio-based variance reduction for vector integrands.
+Transformer IMU Calibrator,"Zuo, Huang, …, Qin (Xiamen U + Tsinghua + Cardiff)",SIGGRAPH 2025,Best Paper,SIGGRAPH blog,none found,none found,On-body IMU calibration for inertial mocap.
+From Microfacets to Participating Media,"Seyb, d'Eon, Bitterli, Jarosz",SIGGRAPH 2024,Best Paper,SIGGRAPH blog,none found,none found,Unified light-transport theory on stochastic implicit surfaces.
+CLAY: controllable large-scale generative 3D assets,"Zhang, Wang, …, Xu, Yu (ShanghaiTech + industry)",SIGGRAPH 2024,HM,repo,github.com/CLAY-3D/OpenCLAY,none found,Open-source large-scale 3D asset generation.
+Fovea Stacking: Imaging with Dynamic Localized Aberration Correction,"Mao, Mishra, Heidrich (KAUST lineage)",SIGGRAPH Asia 2025,Technical Papers Best Paper,SIGGRAPH Asia awards,none found,none found,Dynamic localized aberration correction for imaging.
+BSP-OT: Sparse transport plans between discrete measures in loglinear time,"Genest, Bonneel, Nivoliers, Coeurjolly",SIGGRAPH Asia 2025,Technical Papers Best Paper,SIGGRAPH Asia awards,none found,none found,Loglinear-time sparse optimal transport; classical geometry persists.
+Automatic Sampling for Discontinuities in Differentiable Shaders,"Belhe, Chang, Gharbi, Ramamoorthi, Li",SIGGRAPH Asia 2025,Technical Papers Best Paper,SIGGRAPH Asia awards,none found,none found,Discontinuity sampling in differentiable rendering (UCLA-Berkeley lineage).
+Control Operators for Interactive Character Animation,"Gou, Van De Panne, Holden (UBC lineage)",SIGGRAPH Asia 2025,Technical Papers Best Paper,SIGGRAPH Asia awards,none found,none found,Interactive character-animation control.
+Curve-Based Slicer for Multi-Axis DLP 3D Printing,"Dai, Tao, Guo, …, Charlie C.L. Wang (CUHK lineage)",SIGGRAPH Asia 2025,Technical Papers Best Paper,SIGGRAPH Asia awards,none found,none found,Multi-axis DLP printing slicer; fabrication thread.

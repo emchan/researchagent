@@ -1,0 +1,6 @@
+# Table 9.3.1: | section: ch09 | generated_at: 2027-01-01 | git: 5d9ff103
+GPU,Vendor,ISA documentation,QEMU,Matrix path
+Adreno,Qualcomm,proprietary (no public ISA ref) proprietary,none,not-checked
+Mali,Arm,proprietary (no public ISA ref) proprietary,none,not-checked
+PowerVR,Imagination,proprietary proprietary,none,not-checked
+MUSA (Moore Threads),Moore Threads,vendor docs (MTT S-series) not-checked,none,not-checked

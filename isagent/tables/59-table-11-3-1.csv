@@ -1,0 +1,6 @@
+# Table 11.3.1: | section: ch12 | generated_at: 2027-01-01 | git: 5d9ff103
+Concept,x86,AArch64,RISC-V,POWER,NVIDIA PTX,AMD GPU,s390x
+compare-exchange,CMPXCHG/CMPXCHG16B + LOCK,LSE CAS (CASP?/CASA? not-checked),"A (LR/SC, AMOSWAP); Zacas",lwarx/stwcx,atom.exch?/atom.cas?,BUFFER_ATOMIC_CMPSWAP,(s390x CAS not-checked)
+fetch-add,LOCK XADD? / (no XADD instr; via LOCK),LSE LDADD,A AMOADD,(lwarx/stwcx loop),atom.add,BUFFER_ATOMIC_ADD,(vector?)
+barrier,MFENCE/LFENCE/SFENCE + PAUSE,DMB/DSB/ISB + SEVL/WFE,fence (TOW) + Zihintpause,LWSYNC + lwarx/stwcx,bar.sync/mbarrier,S_BARRIER_SIGNAL/WAIT + named + cluster,(vector?)
+memory model,x86-TSO,weak (DMB/DSB scopes),RVWMO (weak),weak + LWSYNC,relaxed + fence,relaxed + SCOPE (WGP/SE/DEV/SYS),(z/Arch model)

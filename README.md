@@ -123,7 +123,24 @@ report copy is distinct from the root generated `index.html` index above, which
 the task and deliverables (linking `REPORTING.md`), generate its report HTML, copy the first
 report to `<folder>/index.html` if none exists, and add a row to the Projects table.
 
-### Crosscutting conventions
+### Machine-readable knowledge base
+
+The site doubles as a static knowledge base; everything below is generated from
+the rendered pages by `build_kb.py` (never hand-edited) and carries
+`generated_at` + git provenance:
+
+- `llms.txt` (root and per project) — agent/crawler entry points with chapter maps
+- `<project>/toc.json` — heading trees with stable anchors
+- `search-index.json` — cross-project chapter index
+- `<project>/tables/*.csv` — every rendered table as a dataset
+- `<project>/references.bib` — numbered reference sections as BibTeX
+- `<project>/claims.jsonl` — evidence-tagged claims (`reported` / `estimate` /
+  `unverified` / `not-checked`) with chapter anchors
+- `kb/graph.json` — chapters, tables, claims, sources and their relations
+  (`partOf`, `linksTo`, `cites`, `inChapter`); `stats.broken_links` must stay empty
+- every page carries JSON-LD (schema.org `WebPage`) in `<head>`
+
+## Crosscutting conventions
 
 Shared report scaffolding is canonical in [REPORTING.md](REPORTING.md); every subproject
 links to it. Keep repetition only where it is truly crosscutting or adds a local requirement.

@@ -1,0 +1,10 @@
+# Table 7.4: Levers that would move these prices (structural) | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-01 | git: 5d9ff103
+Lever,Mechanism,Direction,What breaks / risk
+Larger accelerator memory per device,fewer devices per model shard → fewer interconnect hops per token,↓ cost/token at fixed utilization,memory-capacity cliffs force re-parallelization; see aihw memory chapters
+Higher CPU density (sandbox hosts),more sandboxes per dollar of host,↓ per-sandbox cost,syscall-heavy workloads pay containment latency
+Batch utilization,fill the 0.5× async tier (ch. 6),↓ blended token price,latency tolerance is the price
+Quantization (FP8/FP4 paths),more throughput per device,↓ $/token,accuracy per task class; ch. 1 precision ladder
+Spot fleets for resumable agents,60–91% off capacity ceilings (7.1),↓ capacity cost,"interruption handling becomes a cost term (checkpoints, wake latency)"
+Cache/recompute policy,prefix stability → 0.025×–0.1× reads (ch. 6),↓ input bill,cache churn pays write premiums
+Model routing (small model for easy tasks),tier mix per task difficulty,↓ blended price,misrouted hard tasks pay the retry tax twice (ch. 3)
+Replay/recovery storage,retry tax → storage cost,↓ effective retry cost,storage growth; usually a good trade (ch. 2)

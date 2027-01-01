@@ -1,0 +1,12 @@
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 5d9ff103"
+Artefact,Type,Availability (checked December 2026),Licence / note
+PortGPT,Backporting agent,GitHub: OS3Lab/patch-backporting; dataset: OS3Lab/patch_dataset,MIT
+BackportBench,Multilingual backport benchmark and evaluation pipeline,GitHub: BackportBench/BackportBench; images on Docker Hub: backportbench,MIT
+VeriPort,End-to-end verified backporting system,No public repository found; paper-only; CVEPatchBench link cited in paper was not resolvable at check time,Paper describes production use; not reproducible from public code
+Porting Benchmark,"Backporting benchmark (1,234 cases)",Zenodo record 21785770; files restricted,Artifact access requires permission
+CyberGym,Vulnerability reproduction and agent evaluation benchmark,GitHub: sunblaze-ucb/cybergym,Apache-2.0
+Fuzz4All,LLM fuzzing framework,GitHub: fuzz4all/fuzz4all,CC-BY-4.0
+OSS-Fuzz-Gen,LLM-powered fuzzing via OSS-Fuzz,GitHub: google/oss-fuzz-gen,Apache-2.0
+SHERPA,Security harness engineering framework,GitHub: AIxCyberChallenge/sherpa,MIT
+HarnessAgent artifacts,Harness-generation empirical study artifacts,Zenodo record 19337585,Public record
+Lean 4 hardware-proof trust audit,"Audit tool, data, registry",GitHub: yasirmahmud/lean-hw-trust,Public repository

@@ -1,0 +1,39 @@
+# Table 4.1.1: | section: ch04 | generated_at: 2027-01-01 | git: 5d9ff103
+Feature,Architecture version,Instruction count (catalog),Notes
+Base (AArch64),ARMv8.0,Base 159; Base(Atomic) 19; Base(System) 4,A64 base integer/FP
+Advanced SIMD (NEON),ARMv8.0,NEON(SIMD) 211,fixed 128-bit SIMD
+FP (AArch64),ARMv8.0,Floating Point 61; Float 3,—
+SVE,ARMv8.2,SVE 193,scalable vector (VL 128-2048 bits)
+FP16 (NEON),ARMv8.2?,FEAT_FP16 15,half-precision
+DotProd,ARMv8.2?,FEAT_DotProd 2; NEON(DotProd) 1,SDOT/UDOT int8 dot
+BF16,ARMv8.6?,FEAT_BF16 4; NEON(BFloat16) 3,bfloat16
+I8MM,ARMv8.6,FEAT_I8MM 5; I8MM 1,int8 matrix (SMMLA/USDOT?)
+SVE2,ARMv9.0 (=8.5),SVE2 110,superset of SVE+NEON DSP
+LSE (atomics),ARMv8.1?,LSE(Atomics) 20,LDADD/CAS/SWP
+PAC,ARMv8.3?,PAC 14,pointer auth
+MTE,ARMv8.5?,MTE 13,memory tagging
+SME,ARMv9.2 (=8.7),SME 7,scalable matrix extension (ZA tile)
+SME2,ARMv9.2,SME2 12,—
+SME2p1,ARMv9.2,(not grouped),QEMU FEAT_SME2p1
+SME2p2,ARMv9.5,(not grouped),QEMU FEAT_SME2p2
+SVE2p1,ARMv9.2,SVE2p1 5,—
+SVE2p2,ARMv9.5,(not grouped),—
+SVE2p3,ARMv9.6,(not grouped),—
+FEAT_SVE_B16B16,ARMv9.2?,5,bf16 SVE matmul?
+FEAT_FCMA,ARMv8.6?,2,complex add?
+FEAT_MOPS,ARMv9?,9,memory ops (CPY/SET)
+FEAT_GCS,ARMv9?,1 (+3 Security),guard control stack
+FEAT_CPA,ARMv9.5?,4,—
+FEAT_THE,ARMv9?,4,hardening
+FEAT_CSV3,ARMv9?,1,speculation
+FEAT_CHK,ARMv9?,1,checksum?
+FEAT_BRBE,ARMv9?,1,branch record
+FEAT_SYSREG128,ARMv9?,2,128-bit sysregs
+FEAT_RNG,ARMv8.5?,2,random
+FEAT_FRINTTS,ARMv8.5?,4,float-to-int
+FEAT_JSCVT,ARMv8.5?,1,JS convert
+FEAT_FlagM,ARMv8.4?,4,flag manipulation
+CSSC,ARMv8.4?,3,(CSSC: complex? not-checked)
+BTI,ARMv8.5?,1,branch target id
+TME,ARMv9?,3,transactional
+FEAT_CPP,ARMv9?,1,—

@@ -1,0 +1,13 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+Infini-gram mini: exact n-gram search at internet scale,"Xu, Liu, Choi, Smith, Hajishirzi (UW/AI2)",EMNLP 2025,Best Paper,EMNLP awards,none found,none found,FM-Index over Common Crawl; exact-match complement to LLM generation.
+Measuring Chain-of-Thought Faithfulness by Unlearning Reasoning Steps,"Tutek, …, Belinkov",EMNLP 2025,Outstanding Paper,EMNLP awards,none found,none found,Unlearning-based CoT faithfulness measurement.
+Mind the Value-Action Gap,"Shen, Clark, Mitra",EMNLP 2025,Outstanding Paper,EMNLP awards,none found,none found,Systematic value-expression vs behavior divergence in LLMs.
+LingGym: field-linguist capability test,"Yang, Ma, Shi, Zhu",EMNLP 2025,Outstanding Paper,EMNLP awards,none found,none found,Linguistic fieldwork capability probe.
+DiscoSG: discourse-level text scene graphs,Lin et al.,EMNLP 2025,Outstanding Paper,EMNLP awards,none found,none found,Iterative graph refinement for discourse structure.
+Generative or Discriminative? Revisiting text classification,Kasa et al.,EMNLP 2025,Outstanding Paper,EMNLP awards,none found,none found,Revisits a classic question in the transformer era.
+"An image speaks a thousand words, but can everyone listen?","Khanuja, Ramamoorthy, Song, Neubig (CMU LTI)",EMNLP 2024,Best Paper,EMNLP 2024 best papers,none found,none found,Image transcreation for cultural relevance; multilingual multimodal evaluation thread.
+Towards Robust Speech Representation Learning for Thousands of Languages,"Chen, Zhang, Peng, …, Watanabe, Livescu (CMU/JHU lineage)",EMNLP 2024,Best Paper,EMNLP 2024 best papers,none found,none found,Speech-representation scaling across thousands of languages; feeds multilingual/eval topics.
+Backward Lens: Projecting Language Model Gradients into the Vocabulary Space,"Katz, Belinkov, Geva, Wolf",EMNLP 2024,Best Paper,EMNLP 2024 best papers,none found,none found,Gradient-projection interpretability; measurement-instrument trend at EMNLP.
+Pretraining Data Detection for LLMs: A Divergence-based Calibration Method,"Zhang, Zhang, Guo, de Rijke, Fan, Cheng",EMNLP 2024,Best Paper,EMNLP 2024 best papers,none found,none found,Data-provenance detection; complements memorisation-profile and data-dedup findings.
+CoGen: Learning from Feedback with Coupled Comprehension and Generation,"Gul, Artzi (Cornell)",EMNLP 2024,Best Paper,EMNLP 2024 best papers,none found,none found,Feedback learning coupling comprehension+generation; post-training topic.

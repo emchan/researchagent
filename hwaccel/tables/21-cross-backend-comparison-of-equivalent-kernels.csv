@@ -1,0 +1,20 @@
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 5d9ff103
+Kernel family,CUDA,Vulkan,OpenCL,Metal,SYCL,WebGPU,CPU,Hexagon,Ethos-U,zDNN,OpenVINO
+matmul (GEMM),●,●,●,●,●,●,●,—,●,●,●
+matvec (quantized),●,●,●,●,●,●,—,—,—,—,—
+flash attention,●,●,●,●,●,●,—,—,●,●,●
+softmax,●,●,●,●,●,●,●(vec),●,●,—,●
+rms/layer norm,●,●,●,●,●,●,●(ops),●,●,—,●
+rope / pos-enc,●,●,●,●,●,●,●(ops),●,●,—,●
+get_rows / embedding,●,●,●,●,●,●,●(ops),●,●,—,●
+dequantize,●,●,●,—,●,●,●(quants.h),—,—,●,●
+quantize,●,●,●,●,●,●,●,●,●,●,●
+argmax/argsort/topk,●,●,●,●,●,●,●(ops),●,—,—,●
+cumsum,●,●,●,—,●,●,—,●,●,—,●
+conv,●,●,●,●,●,●,●(ops),●,●,—,●
+pool,●,●,—,●,●,●,●(ops),●,—,—,●
+im2col / col2im,●,●,●,—,●,●,●(ops),●,●,—,●
+MoE / topk-moe,●,●,●,—,●,—,—,—,—,—,●
+linear attn (GDN/wkv/ssm/GLA),●,●,●,●,●,●,—,—,●,—,●
+allreduce / comm,●,—,—,—,—,—,—,●,—,—,—
+optimizer step,●,●,—,—,●,—,—,—,—,—,—

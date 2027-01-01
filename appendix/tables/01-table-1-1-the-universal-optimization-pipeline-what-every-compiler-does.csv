@@ -1,0 +1,6 @@
+# Table 1.1: The universal optimization pipeline (what every compiler does) | section: 1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse | generated_at: 2027-01-01 | git: 5d9ff103
+Layer,Question it answers,Typical transforms
+Graph,"Which ops exist, in what order, with what shapes?","dead-code/layer removal, constant folding, op rewrites (Conv+BN→Conv), layout choice"
+Tile/schedule,How is work split across threads/cores/SMs?,"tiling, loop interchange, blocking, pipelining"
+Fuse,Which ops share one kernel?,"producer/consumer fusion, epilogue fusion, horizontal fusion"
+Codegen,Which instructions/registers address each element?,"instruction selection, vectorization, register allocation, scheduling"

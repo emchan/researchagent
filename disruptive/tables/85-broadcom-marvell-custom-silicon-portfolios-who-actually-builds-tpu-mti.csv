@@ -1,0 +1,14 @@
+"# Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest | section: deepdive-27-broadcom-marvell-custom-silicon | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+Broadcom Q4 FY26 AI semi revenue,$22.3B (+245% YoY),Broadcom 8-K / earnings (Dec 9 2026)
+Broadcom XPU share of AI revenue,≈75% (+270% YoY),Q4 FY26 call
+Broadcom FY27 AI revenue guidance,$125B (from $115B),Reuters / earnings (Dec 9 2026)
+Broadcom XPU ladder,"1→2→3 XPUs (FY24-26), 4 (FY27), ≥5 (FY28)",Q4 FY26 call
+Broadcom Ethernet share of Q4 AI revenue,≈25% (~$5.6B),Converge Digest (Dec 2026)
+Anthropic order via Broadcom,$21B (Ironwood racks),the-decoder / Business Insider (Dec 2025)
+Meta–Broadcom initial commitment,">1 GW, through 2029",Broadcom press (Apr 14 2026)
+Marvell FY26 revenue / custom,$8.195B (+42%) / ≈$1.5B custom,Marvell FY26 results + Investor Day 2026
+Marvell custom share of DC revenue,≈25%,DEF 14A (May 2026)
+Marvell CXL sockets,5 across 2 Tier-1 hyperscalers (+1 engaged),Q3 FY26 call
+Maia 200 / Maia 300,"10 PFLOPS FP4, 216 GB HBM3E / 18 TB/s peak mem BW",heise (Jan 2026); fierce-network (Oct 2026)
+Trainium3,"TSMC 3nm, first AWS 3nm AI chip",pacifictape explainers (Oct 2026)

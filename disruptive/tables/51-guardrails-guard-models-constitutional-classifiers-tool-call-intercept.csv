@@ -1,0 +1,15 @@
+"# Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses | section: deepdive-12-guardrails | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+Constitutional Classifiers jailbreak,86% → <5%,arXiv:2501.18837
+Constitutional Classifiers overhead,"0.38% refusals, 23.7% inference",arXiv:2501.18837
+LlamaFirewall ASR (combined),17.6% → 1.75% (>90% drop),arXiv:2505.03574
+LlamaFirewall utility cost,47.7% → 42.7%,arXiv:2505.03574
+GuardianAgentBench guardrail recovery,19.9% of failures,arXiv:2607.20982
+GuardianAgentBench false-positive rate,0.5%,arXiv:2607.20982
+ToolSafe harmful-tool-call reduction,65%,arXiv:2601.10156
+AgentSentry ASR / UA,0% / 76.10%,arXiv:2602.22724
+ICON ASR / utility gain,0.4% / >50%,arXiv:2602.20708
+NXDirection BIPIA ASR,41.2% → 0.05%,arXiv:2612.11013
+ARGUS ASR / clean utility,28.8% → 3.8% / 87.5%,arXiv:2605.03378
+TRIAD ASR,10.42%,arXiv:2606.05805
+SRGuard ASR (AgentDojo),0.8% → 2.3%,arXiv:2612.12436

@@ -1,0 +1,83 @@
+% appendix references | generated_at 2027-01-01 | git 5d9ff103
+
+@misc{appendix_ref1,
+  title = {gVisor docs ("What is gVisor?", architecture guide, platforms/compatibility pages); gVisor.dev "How is this different?" (not a syscall filter, not a VM; UML comparison).},
+  note = {gVisor docs ("What is gVisor?", architecture guide, platforms/compatibility pages); gVisor.dev "How is this different?" (not a syscall filter, not a VM; UML comparison).}
+}
+
+@misc{appendix_ref2,
+  title = {User Mode Linux documentation/kernel docs; Kata/Firecracker docs for the VM-camp contrast.},
+  note = {User Mode Linux documentation/kernel docs; Kata/Firecracker docs for the VM-camp contrast.}
+}
+
+@misc{appendix_ref3,
+  title = {Cross-links: hwaccel docs container-agent-path (sandbox substrates), containerization-open-problems (syscall-subset gaps), dpu-ipu-nic-containers (enforcement placement).},
+  note = {Cross-links: hwaccel docs container-agent-path (sandbox substrates), containerization-open-problems (syscall-subset gaps), dpu-ipu-nic-containers (enforcement placement).}
+}
+
+@misc{appendix_ref1,
+  title = {Memory Tagging Technology (MTT) Converged Baseline Architecture Specification, Revision 1.0},
+  url = {https://x86ecosystem.org/wp-content/uploads/2026/12/x86-mtt-arch-spec-v1.0-2.pdf},
+  note = {Memory Tagging Technology (MTT) Converged Baseline Architecture Specification, Revision 1.0 — x86 Ecosystem Advisory Group, December 15, 2026 (primary source for all spec mechanics above).}
+}
+
+@misc{appendix_ref2,
+  title = {x86ag/mtt repository},
+  url = {https://github.com/x86ag/mtt},
+  note = {x86ag/mtt repository — baseline spec, Intel supplement link, "coming soon" status for the AMD supplement and LLVM patches (accessed 2026-12-31).}
+}
+
+@misc{appendix_ref3,
+  title = {ChkTag: x86 Memory Safety},
+  url = {https://www.intel.com/content/www/us/en/newsroom/news/client-computing/chktag-x86-memory-safety.html},
+  note = {ChkTag: x86 Memory Safety — Intel newsroom, October 2025 (original announcement as ChkTag).}
+}
+
+@misc{appendix_ref4,
+  title = {AMD and Intel celebrate first anniversary of the x86 Ecosystem Advisory Group},
+  url = {https://amd.com/en/blogs/2025/amd-and-intel-celebrate-first-anniversary-of-x86-ecosystem-advisory-group-driving-the-future-of-x86-computing},
+  note = {AMD and Intel celebrate first anniversary of the x86 Ecosystem Advisory Group — AMD, October 2025 (ChkTag milestone framing).}
+}
+
+@misc{appendix_ref5,
+  title = {Software Robustness When AI Finds the Bugs},
+  url = {https://www.intel.com/content/www/us/en/security/security-practices/blogs/software-robustness-when-ai-finds-the-bugs.html},
+  note = {Software Robustness When AI Finds the Bugs — Intel security blog (MTT goals and heap focus).}
+}
+
+@misc{appendix_ref6,
+  title = {Shorten the default LAM tag width},
+  url = {https://lkml.iu.edu/2602.3/00865.html},
+  note = {Shorten the default LAM tag width — Linux kernel list, February 2026 (convergence on 4-bit tags).}
+}
+
+@misc{appendix_ref7,
+  title = {Arm MTE learning path},
+  url = {https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/mte_on_pixel8/how-to-2/},
+  note = {Arm MTE learning path — Arm, for the MTE reference behaviour.}
+}
+
+@misc{appendix_ref8,
+  title = {Memory tagging pairs a small lock tag per memory granule with the same key tag in the pointer; the hardware faults on mismatch, catching overflow and use-after-free bugs where they happen.},
+  note = {Memory tagging pairs a small lock tag per memory granule with the same key tag in the pointer; the hardware faults on mismatch, catching overflow and use-after-free bugs where they happen.}
+}
+
+@misc{appendix_ref9,
+  title = {Arm MTE made 4-bit, 16-byte-granule tagging a shipping reality; x86 answered with ChkTag (October 2025), converged as the MTT v1.0 specification on December 15, 2026.},
+  note = {Arm MTE made 4-bit, 16-byte-granule tagging a shipping reality; x86 answered with ChkTag (October 2025), converged as the MTT v1.0 specification on December 15, 2026.}
+}
+
+@misc{appendix_ref10,
+  title = {MTT's distinguishing choices: tags in pointer bits 60:57, the tag table in ordinary virtual memory, checking opted into per instruction, and four modes per address-space half},
+  note = {MTT's distinguishing choices: tags in pointer bits 60:57, the tag table in ordinary virtual memory, checking opted into per instruction, and four modes per address-space half — a pay-as-you-go design meant for deployed binaries.}
+}
+
+@misc{appendix_ref11,
+  title = {MTT runs as NOPs on legacy CPUs and compilers may elide proven-safe checks, so one binary spans old and new hardware.},
+  note = {MTT runs as NOPs on legacy CPUs and compilers may elide proven-safe checks, so one binary spans old and new hardware.}
+}
+
+@misc{appendix_ref12,
+  title = {As of December 2026 it is specification only: no silicon, no measured overheads, and by design a probabilistic field debugger rather than an exploit barrier.},
+  note = {As of December 2026 it is specification only: no silicon, no measured overheads, and by design a probabilistic field debugger rather than an exploit barrier.}
+}

@@ -1,0 +1,10 @@
+# Table 7.1.1: | section: ch07 | generated_at: 2027-01-01 | git: 5d9ff103
+PTX version,CUDA / arch,Matrix / notable additions
+1.0-3.x,CUDA 1.x-4.x (Tesla/Fermi/Kepler),base PTX; wmma introduced later
+4.x,Kepler/Maxwell,—
+5.x,Maxwell/Pascal,—
+6.x,Pascal/Volta,"mma.sync (Volta tensor cores, warp-level)"
+7.x,Turing/Ampere,"mma.sync int8/int4/bf16; wgmma introduced (Hopper, PTX 7.0+?)"
+7.8/8.0,Hopper (H100),"wgmma.* (warpgroup MMA, async); TMA (cp.async.bulk?) not-checked"
+8.x,Ada/Hopper,wgmma; thread-block clusters
+9.x,Blackwell (B100/B200),"tcgen05.* (5th-gen TensorCore, tensor memory); tcgen05_mma"

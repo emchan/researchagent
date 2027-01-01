@@ -1,0 +1,16 @@
+# appendix — Appendix — researchagent moved deep-dives
+
+> Appendix — researchagent moved deep-dives
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [1. Compilers that optimize for hardware: LLVM, MLIR, Neuron, CUTLASS, XLA, TensorRT — and what they can fuse](index.html#1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse)
+- [2. Networking and collectives: how many GPUs act like one](index.html#2-networking-and-collectives-how-many-gpus-act-like-one)
+- [3. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE](index.html#3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe)
+- [4. gVisor vs User Mode Linux: two userspace kernels, two resource models](index.html#4-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models)
+- [5. Textbook CPUs: MIPS and RISC-V](index.html#5-textbook-cpus-mips-and-risc-v)
+- [6. A textbook open-source GPU: Vortex](index.html#6-a-textbook-open-source-gpu-vortex)
+- [7. Quantum computing: different rules, different-shaped problems](index.html#7-quantum-computing-different-rules-different-shaped-problems)
+- [8. Hardware memory tagging: locks and keys for memory safety](index.html#8-hardware-memory-tagging-locks-and-keys-for-memory-safety)

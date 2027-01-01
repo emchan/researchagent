@@ -1,0 +1,10 @@
+# Performance-Counter Type Comparison | section: perf-counters | generated_at: 2027-01-01 | git: 5d9ff103
+Hardware,Counter Type,Class,Scope,Tool,Availability
+CPU (Intel/AMD),PMU (Performance Monitoring Unit),"Cycle, instruction, cache, TLB, branch, NUMA","Per-core, per-socket","perf, PAPI, LIKWID, VTune, μProf",Hardware + software events
+GPU (NVIDIA),CUPTI (CUDA Profiling Tools Interface),"SM occupancy, memory bandwidth, tensor core utilization","Per-SM, per-kernel","Nsight Compute (ncu), Nsight Systems (nsys)","Hardware counters, software instrumentation"
+GPU (AMD),ROCprof,"Compute unit occupancy, memory bandwidth, LDS utilization","Per-CU, per-kernel","rocprof, rocprofv3, RGP (Radeon GPU Profiler)","Hardware counters, software instrumentation"
+NIC (Mellanox/NVIDIA),"RDMA counters, Ethernet stats","Packet count, byte count, retransmission, congestion","Per-port, per-queue","mlnx_perf, ethtool, ibv_devinfo, perfquery","Hardware counters, driver stats"
+"Memory (DRAM, HBM)",Memory controller counters,"Bandwidth, latency, row buffer hits/misses, refresh cycles","Per-channel, per-DIMM","Intel MLC, AMD μProf, vendor-specific tools",Hardware counters (limited access)
+CXL,CXL performance counters,"Memory bandwidth, latency, coherence traffic",Per-device,"Linux perf (CXL events), vendor tools",Emerging (CXL 3.1+)
+TPU,Not publicly documented,"MXU utilization, memory bandwidth, ICI traffic","Per-chip, per-pod","TensorFlow profiler, JAX profiler",Software instrumentation
+Trainium,Neuron Monitor,"NeuronCore utilization, memory bandwidth, NeuronLink traffic","Per-chip, per-cluster","Neuron Monitor, CloudWatch, Prometheus",Software instrumentation

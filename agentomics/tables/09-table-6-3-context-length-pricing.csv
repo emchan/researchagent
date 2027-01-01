@@ -1,0 +1,6 @@
+# Table 6.3: Context-length pricing | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-01 | git: 5d9ff103
+Provider,Boundary,Effect above boundary,Source & fetch date
+OpenAI,"272,000 input tokens","long rates apply to ALL request tokens: input 2×, output 1.5× (e.g. Astra 8→16 in, 40→60 out)","agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+Anthropic,prompt length (Haiku 5.5: >100K),"Haiku input 5× ($0.10→$0.50), output 5× ($0.50→$2.50); per-request pricing","platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Anthropic (4.6+ except Haiku 5.5),full 1M context,standard pricing across the whole window,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Google Gemini 4 (Neon/Carbon),1M unified context,standard pricing; long-decode generation up to 1M tokens,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"

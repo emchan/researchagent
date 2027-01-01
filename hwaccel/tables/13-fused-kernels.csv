@@ -1,0 +1,13 @@
+# Fused kernels | section: fused-kernels | generated_at: 2027-01-01 | git: 5d9ff103
+Fusion,Type,Fuses,Removes,Adds / risks,Source evidence,When it hurts
+llama.cpp gate/up/GLU (FUSE-1),source (graph-dispatched),gate GEMM + up GEMM + GLU,"intermediate gate/up tensors, 1–2 launches","register pressure, lost cuBLAS path","fusion.cu dispatcher (conditional, unfused fallback)",spills if fused kernel register-heavy
+vLLM MLA+RoPE+cache (FUSE-2/PAGED-2),source,MLA concat + RoPE + insert,"intermediate concat tensor, 1 launch",—,cache_kernels_fused.cu body,—
+vLLM QK-norm+RoPE+KV (FUSE-3),source,QK-norm + RoPE + insert (+quant),"intermediate norm/rope tensors, 1–2 launches",register pressure,fused__qknorm_rope_.cu bodies,spills at large head-dim
+DeepGEMM SwiGLU epilogue (FUSE-4),source (GEMM epilogue),GEMM + SwiGLU / add+norm,intermediate GEMM output,epilogue register pressure,sm100_*_with_swiglu/with_add_norm variants,epilogue occupancy
+vLLM Triton fusions (FUSE-5),source (Triton),"GELU+mul+norm, norms, quant","intermediates, launches",spills (source TODO comment),activation.py TODO,spills for large reductions
+sycl-tla Xe epilogue (FUSE-6),source (epilogue visitor),bias/act/residual in epilogue,intermediate epilogue tensors,"register spills (findings #6), rounding (#5)",findings.md #5/#6,occupancy loss (documented)
+Ascend ACLNN (FUSE-7),vendor-primitive,"add+RMSNorm+quant, attention",intermediates,opaque (binary),wrapper source,not-checked
+Megakernels (FUSE-8),persistent/megakernel,whole-layer chain,all intermediates + launches,"register/occupancy, serialization",rms_matvec_rope_append.cu etc.,"occupancy, serialization"
+SGLang fused MoE (FUSE-9),source (Triton),MoE GEMM+act(+dequant),"intermediates, launches",register pressure,fused_moe_triton_kernels.py,spills
+XLA/Inductor/Triton compiler (FUSE-10),compiler,op graphs,"intermediates, launches",version-dependent,compiler passes (not source),not-checked
+TRT-LLM/DML/CUDA-graphs (FUSE-11),graph (runtime),kernel sequences,launch overhead,capture complexity,runtime graph,not-checked

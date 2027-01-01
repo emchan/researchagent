@@ -1,0 +1,8 @@
+# Ch 5 — Market sizing | section: ch-5-market-sizing | generated_at: 2027-01-01 | git: 5d9ff103
+Segment,2026 estimate,2028 estimate,Basis
+US hyperscaler AI capex (big four),"~$600–675B guidance (Amazon+Alphabet+Microsoft+Meta, Fortune figures); H1 actuals $301B",unverified — declines to forecast,reported guidance; 2028 cell intentionally blank pending Ch 29 scenarios
+Frontier-lab capacity commitments (AMD-anchored),OpenAI 6GW + Meta 6GW + Anthropic ≤2GW announced,unverified,reported announcements; GW→USD conversion omitted because power/venue costs are not public
+Custom-silicon inference (TPU/Trainium/Ascend/specialists),Ironwood $12/chip-hr on-demand list price; Trainium3 shipping,unverified,reported price points; no verified volume figures
+Neocloud buildout,unverified this pass,unverified,Debt-funded; see Ch 25 bust-exposure table for the financing view
+China domestic stack,"9 domestic AI chips on ""secure and reliable"" list; Huawei ~75% of domestic production unverified (secondary)",unverified,reported list membership (tomshardware/scmp); share figure secondary-sourced
+Enterprise self-hosted / sovereign,unverified this pass,unverified,JPMorgan's ~$18B tech budget is the anchor data point but is not AI-only capex

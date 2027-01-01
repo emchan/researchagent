@@ -1,0 +1,13 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+Artificial Hivemind,"Jiang, Chai, Li, …, Choi",NeurIPS 2025,Best Paper,arXiv,none found,none found,26K-query collective-behavior benchmark; argues evaluation must move from single agents to populations.
+Gated Attention for LLMs (Qwen),Qiu et al. (Qwen team),NeurIPS 2025,Best Paper,arXiv,none found (vendor-internal),Qwen models,Gated attention variant adopted in Qwen3 line; vendor primary = Qwen releases.
+1000-Layer Self-Supervised RL,"Wang, …, Eysenbach",NeurIPS 2025,Best Paper,arXiv,none found,none found,"Depth scaling for value-based RL; argues depth, not width, is the unexploited axis."
+Why Diffusion Models Don't Memorize (and how they can),"Bonnaire, …, Mezard",NeurIPS 2025,Best Paper,arXiv,none found,none found,Statistical-mechanics account of memorization in diffusion training.
+Does RL Really Incentivize Reasoning?,"Yue, …, Huang",NeurIPS 2025,Runner-up,arXiv,none found,none found,Base-model coverage limits of RL post-training; central to the RL-scaling debate.
+Superposition Yields Robust Neural Scaling,"Liu, Liu, Gore",NeurIPS 2025,Runner-up,arXiv,none found,none found,Mechanistic account of why overparameterization stabilizes scaling.
+Visual Autoregressive Modeling (VAR),"Tian, Jiang, Yuan, Peng, Wang",NeurIPS 2024,Best Paper,arXiv · repo,github.com/FoundationVision/VAR,yes (papers page),Next-token prediction paradigm for images; fastest text-to-image generation of its year.
+Stochastic Taylor Derivative Estimator,"Shi, Hu, Lin, Kawaguchi",NeurIPS 2024,Best Paper,arXiv,none found,none found,Unbiased Hessian-vector products for ML; theory-with-practice bridge.
+The PRISM Alignment Dataset (BP-DB),Kirk et al. (Oxford),NeurIPS 2024,Best Paper (datasets & benchmarks track),arXiv,none found,none found,Participatory-value alignment data beyond WEIRD annotator bases.
+Are Emergent Abilities of LLMs a Mirage?,"Schaeffer, Miranda, Koyejo",NeurIPS 2023,Best Paper,arXiv,none found,none found,Metric-choice artifact account of 'emergence'; shaped evaluation discourse.
+Privacy Auditing with One Training Run,"Steinke, Nasr, Jagielski",NeurIPS 2023,Best Paper,arXiv,none found,none found,Cheapest practical DP auditing; informs privacy-budget practice.

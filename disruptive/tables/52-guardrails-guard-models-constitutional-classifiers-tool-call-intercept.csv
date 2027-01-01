@@ -1,0 +1,16 @@
+"# Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses | section: deepdive-12-guardrails | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Reference,Type,What it supports
+1,"Constitutional Classifiers (Anthropic, 2025) — https://arxiv.org/abs/2501.18837",arXiv,86% → <5% jailbreak
+2,"LlamaFirewall (Meta, 2025) — https://arxiv.org/abs/2505.03574",arXiv,ASR 17.6% → 1.75%
+3,"NeMo Guardrails (NVIDIA, 2023) — https://arxiv.org/abs/2310.10501",arXiv,Programmable rails (Colang)
+4,"Llama Guard (Meta, 2023) — https://arxiv.org/abs/2312.06674",arXiv,Input/output safeguard
+5,Safeguarding LLMs: a survey (2024) — https://arxiv.org/abs/2406.02622,arXiv,Systematic review
+6,"Adversarial Prompt Evaluation (IBM, 2025) — https://arxiv.org/abs/2502.15427",arXiv,15 defenses benchmarked
+7,AgentSentry: Temporal Causal Diagnostics (2026) — https://arxiv.org/abs/2602.22724,arXiv,"ASR 0%, UA 76.10%"
+8,ICON: Inference-Time Correction (2026) — https://arxiv.org/abs/2602.20708,arXiv,"ASR 0.4%, +50% utility"
+9,ToolSafe / TS-Guard (2026) — https://arxiv.org/abs/2601.10156,arXiv,65% harmful-tool reduction
+10,ARGUS: Context-Aware Injection Defense (2026) — https://arxiv.org/abs/2605.03378,arXiv,ASR 28.8% → 3.8%
+11,NXDirection: NX-bit in the residual stream (2026) — https://arxiv.org/abs/2612.11013,arXiv,BIPIA 41.2% → 0.05%
+12,GuardianAgentBench (2026) — https://arxiv.org/abs/2607.20982,arXiv,"19.9% recovery, 0.5% FPR"
+13,SRGuard: Step-by-Step Reasoning Guard (2026) — https://arxiv.org/abs/2612.12436,arXiv,ASR 0.8% → 2.3%
+14,TRIAD: Guardrail Feedback Framework (2026) — https://arxiv.org/abs/2606.05805,arXiv,ASR 10.42%

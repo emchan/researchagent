@@ -1,0 +1,12 @@
+# Cross-backend comparison | section: cross-backend-comparison | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,CUDA,ROCm / HIP,SYCL,Triton,Metal,WebGPU,Vulkan,OpenCL,CPU/AMX,TPU,NPU
+Syntax,CUDA C++ + CUTLASS/CuTe,HIP (hipified CUDA) / CK,SYCL C++ / dpct / CuTe-for-SYCL,Python DSL (tl.*),Metal Shading Language,WGSL,SPIR-V GLSL,OpenCL C,C++ intrinsics (AMX),Python (Pallas/Mosaic),C++ (ACLNN wrapper) / Ascend C
+Abstraction level,"lowest (intrinsics, mma.sync/wgmma/tcgen05)",low (MFMA/WMMA intrinsics),"low-mid (dpct, SYCL primitives)",high (block-level tl.dot),"mid (simdgroup, threadgroup)","mid (workgroup, storage buffers)",mid (specialization constants),mid,low (AMX tile intrinsics),"high (tile refs, pl.dot)",highest (op-level ACLNN)
+Launch,>> / graphs,hipLaunch / graphs,parallel_for(nd_range) / graphs,kernel[grid] (...),MTLComputeCommandEncoder,writeBuffer+dispatch,vkCmdDispatch,clEnqueueNDRangeKernel,OpenMP/threads,pl.pallas_call,aclnn launch
+Dispatch,runtime arch checks / templates,arch-gated stubs,dpct lowering,autotune configs,MTLDevice features,pipeline caching,specialization constants,device queries,CPUID/ISD,XLA shape,ACLNN shape
+Build,nvcc / cutlass headers,hipcc / CK submodule,DPC++/ICX,Triton JIT (PTX/GCNA),Xcode/Metal,browser JIT,glslc/SPIR-V,OpenCL JIT,g++/intrinsics,XLA/Mosaic JIT,CANN build
+Tensor core,"mma.sync (sm80), wgmma (sm90), tcgen05 (sm100)","MFMA (CDNA), WMMA (RDNA3)",DPAS (Intel Xe),tl.dot → vendor MMA,simdgroup matrix,subgroup matrix (vendor),subgroup matrix (vendor),DP4A / coopmat,AMX tiles,MXU,AI core (ACLNN)
+Memory hierarchy,global→smem→registers/TMEM,global→LDS→registers,global→slm→registers,global→smem→registers (block),device→threadgroup→thread,storage→workgroup@,device→workgroup@,global→local→private,global→L1/L2→AMX tile,HBM→VMEM→SMEM,HBM→AI core
+Sync,"mbarrier, __syncthreads, clusters","LDS barrier, wavefront",SYCL group barrier / named barrier (findings #4),tl.debug_barrier,threadgroup barrier,workgroup barrier,subgroup barrier,workgroup barrier,OpenMP,compiler-managed,ACLNN stream
+Numeric,FP32 acc; TF32/BF16/FP8/FP4,FP32 acc; BF16/FP8,FP32 acc; BF16/FP8,FP32 acc; MX formats,FP32/FP16 acc,f32 acc,float acc,FP32/DP4A int,FP32/BF16 (AMX),FP32 acc,FP32/BF16/INT8
+Version sensitivity,high (arch-specific kernels),high (CDNA/RDNA gating),medium (ICX version; findings #4 named barrier needs IGC>=2.36),medium (Triton release drift),medium (OS/GPU),low-medium,medium,medium,medium (AMX availability),medium,high (CANN version)

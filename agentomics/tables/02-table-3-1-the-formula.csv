@@ -1,0 +1,7 @@
+# Table 3.1: The formula | section: cost-per-solved-task-the-unit-economics-that-actually-get-compared | generated_at: 2027-01-01 | git: 5d9ff103
+Lever,What moves it,Direction,Evidence
+tokens per attempt,"Context discipline, KV reuse, retrieval vs stuffing",↓ with caching + summarization,Price source cache-read tiers
+attempts per solution,"Retry policy, crash-dump replay, partial-credit grading",↓ with replay/recovery (agentic ch. 40),[not-checked] per task class
+solve_rate,Model capability at the task's difficulty tier,↑ with frontier models; ↓ with prompt drift,"Benchmark tables (SEC-bench, CVE-Bench, CyberGym)"
+verification cost,Sanitizer/test harness per solved artifact,"Bounded; paid once per attempt, not per solve",Benchmark harnesses
+escalation cost,Human review share of tasks,The term that sets the floor for regulated workloads,[not-checked]

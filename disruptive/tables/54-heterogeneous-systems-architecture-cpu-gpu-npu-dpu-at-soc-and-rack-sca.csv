@@ -1,0 +1,12 @@
+# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-01 | git: 5d9ff103
+Quantity,Value,Source
+Snapdragon 8 Gen 3 GPU vs NPU,2.8 TFLOPS FP16 vs 73 TOPS INT8,arXiv:2501.14794
+UCIe die-to-die link,~30 GB/s @ <2 ns,arXiv:2509.18355
+Cross-chiplet power management saving,up to 12% (memory-intensive),arXiv:2509.18355
+GAPBS on CXL memory vs local DRAM,2.44x slowdown; 2.21x with SW prefetch,CXL-NDP (arXiv:2509.03377 context)
+CXL-NDP serving gains,"+43% throughput, +87% max context, -46.9% KV footprint",arXiv:2509.03377
+AMMA vs H100 (1M ctx attention),"15.5x lower latency, 6.9x lower energy",arXiv:2604.26103
+Xcena MX1,"1000+ RISC-V cores, 2TB CXL memory",kad8.com vendor coverage
+GB200 NVL72 rack,72 GPUs single NVLink domain,NVIDIA DGX/GB200 docs
+TPU pod scaling path,"~9,600 → 100k → 1M chips (OCS-routed)",Vahdat public talks
+78% of enterprise DCs planning heterogeneous compute,industry survey cited in UCIe coverage,eureka.patsnap.com UCIe report

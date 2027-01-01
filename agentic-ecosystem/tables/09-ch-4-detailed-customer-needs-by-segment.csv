@@ -1,0 +1,7 @@
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 5d9ff103
+Segment,Agentic (sandbox/orchestration),Inference / serving,Training / fine-tuning
+Frontier labs,Massive ephemeral sandbox fleets for RL rollouts; snapshot/restore at scale,HBM capacity + scale-up fabric dominate (Rubin NVL144: 260TB/s NVLink/rack),Interconnect-bound; checkpoint bandwidth to storage tier is a first-class design
+Big cloud providers,Managed endpoints; internals unverified — treat as black box (Ch 22),"Memory supply governs density: HBM4 (Samsung 3.3 TB/s/stack) vs HBM3e (Trainium3 144GB, 4.9 TB/s)","Own-silicon training (TPU pods to 9,216 chips) de-risks supplier leverage"
+Neoclouds,Thin orchestration layer; resold substrate,Utilization is the product; fragmentation risk if single-SKU,Rarely train; fine-tuning bursts on rented substrate
+BYO operators,Warm microVM pools (Ch 17 Design C); dense x86 or Arm hosts,Air-cooled limits cap rack density; liquid only in purpose-built halls,Not typical; burst-rent instead
+Self-hosted enterprises,"Enforceable controls: signed agent mandates (JPMorgan/Kinexys pattern), audit stores",Region-pinned inference for residency; latency SLAs over throughput,Fine-tuning only; usually rented

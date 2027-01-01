@@ -1,0 +1,6 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+Generating Physically Stable and Buildable Brick Structures from Text,"Pun, Deng, Liu, Ramanan, Liu, Zhu",ICCV 2025,Marr Prize,arXiv,none found,none found,Text->physically-buildable 3D; physics-plausibility theme.
+Spatially-Varying Autofocus,"Qin, Sankaranarayanan, O'Toole",ICCV 2025,HM,CVPR open access mirror,none found,none found,Computational-imaging optics meets learning.
+Passive Ultra-Wideband Single-Photon Imaging,"Wei, Nousias, Gulve, Lindell, Kutulakos",ICCV 2023,Marr Prize,ICCV awards table,none found,none found,Single-photon UWB imaging; hardware-adjacent vision.
+Segment Anything (HM),"Kirillov, Mintun, Ravi, …, Girshick (Meta)",ICCV 2023,HM,ICCV awards table,github.com/facebookresearch/segment-anything,yes,SAM ecosystem effect; largest award-table uptake of the window.

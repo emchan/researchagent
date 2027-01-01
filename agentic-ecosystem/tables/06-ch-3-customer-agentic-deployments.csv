@@ -1,0 +1,9 @@
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: 5d9ff103
+Deployment,Announced,Shipped,Measured (independent),What the evidence does not show
+OpenAI × AMD 6GW,reported 2025-10-06 announcement,reported Helios racks online through deployment partners from H2 2026; shipments began end Q3 2026,unverified none public,"Installed rack count vs commitment, utilization, training-vs-inference split, per-rack power actually drawn"
+Meta 6GW custom MI450,reported,unverified no independent shipping confirmation this pass,unverified,"Whether ""6GW"" is committed power, delivered silicon, or both; timeline per GW"
+Anthropic ≤2GW AMD,reported capacity,unverified,"unverified order-book depth disputed (ainvest.com analysis, unverified)","Order-book depth behind the headline; whether capacity is reserved, delivered, or scheduled"
+JPMorgan use-case fleet (400+/450+),reported (conflicting counts shown both ways),reported production use cases claimed (Forbes/Councils; neuralfactory.ai — secondary),unverified no audited per-use-case figure,"Infrastructure footprint, per-use-case ROI, which use cases are agents vs classic automation"
+Cerebras 750MW inference,reported,reported disclosed in 2026 registration statement,reported audited-class disclosure (highest evidence class in this chapter),"Customer identity, contract term, whether MW is committed or metered"
+Groq ~$20B acquisition,reported (newsletter.chipstrat.com — secondary),unverified close terms not independently confirmed,unverified,"Acquirer identity, what capacity moves with the deal"
+EU regulated pattern (public sector),unverified pattern inferred from regulation (Ch 7),unverified no single named deployment verified this pass,unverified,Everything deployment-side; only the rule dates are firm (GPAI obligations 2026-08-02; Art 57 sandboxes)

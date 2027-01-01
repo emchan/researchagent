@@ -1,0 +1,16 @@
+"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-01 | git: 5d9ff103"
+Repo,Focus,Notes
+andyzoujm/representation-engineering,Official RepE (MIT),"repe / repe_eval packages, LoRRA fine-tuning, RepReading/RepControl pipelines"
+IBM-Labs/activation-steering,ICLR 2025 companion library,pca_pairwise extraction; Colab demos; pairs with arXiv:2409.05907
+steering-vectors/steering-vectors,PyPI + HF,CAA sycophancy example notebook; GPT/LLaMA/Gemma/Mistral/Pythia
+rotalabs/rotalabs-steer,Agent behavior control,"refusal, uncertainty, tool restraint, instruction hierarchy; HF vector hub"
+vgel/repeng,PyPI control vectors,"""train a vector in under sixty seconds"""
+UKGovernmentBEIS/vllm-lens,Serving-scale steering in vLLM,"TP/PP, continuous batches; activation oracles, causal tracing, Garçon-inspired hooks"
+ZJU-REAL/EasySteer,EMNLP 2026 unified framework,vLLM v0.29 V2 runner; prefix-cache-compatible; declarative SteeringSpec/ApplySpec
+DLR-SC/style-vectors-for-steering-llms,EACL 2024 Findings style vectors,GoEmotions / Yelp / Shakespeare scripts
+andrwlinx/steerlab,mean-diff & PCA injection,MPS-friendly; Llama/Qwen/Gemma/GPT decoder registry
+Mihaiii/llm_steer,Minimal PyPI API,"Steer.add(layer_idx, coeff, text)"
+EigenformAI/modulo,Self-steering agents,"local models steer their own activations via steer(concept, strength); changes decay and are reversible — see agentomics"
+stanfordnlp/axbench,Steering evaluation suite,AxBench; HyperSteer training/eval data
+la0ka1/diffusion-gen-from-rep,ICLR 2026 diffusion representation steering,memorization detection + training-free editing
+dlmastery.github.io/steeringresearch,Curated survey list,entries self-tagged NEEDS VERIFICATION

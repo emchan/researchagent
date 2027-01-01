@@ -1,0 +1,19 @@
+# evolution — Evolution — how the stack evolves
+
+> The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Stack insight diagram](index.html#evolution-insights)
+- [Chapter 1 — Scope and method: grounding disruptive paths in the stack](index.html#chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack)
+- [Chapter 2 — Compute evolution: CPUs, GPUs, accelerators](index.html#chapter-2--compute-evolution-cpus-gpus-accelerators)
+- [Chapter 3 — Memory evolution: HBM, pooling, tiering](index.html#chapter-3--memory-evolution-hbm-pooling-tiering)
+- [Chapter 4 — Interconnect evolution: scale-up, scale-out, optical](index.html#chapter-4--interconnect-evolution-scale-up-scale-out-optical)
+- [Chapter 5 — Applications & agent-layer evolution](index.html#chapter-5--applications--agent-layer-evolution)
+- [Chapter 6 — Ecosystem & economics: capital, energy, standards](index.html#chapter-6--ecosystem--economics-capital-energy-standards)
+- [Chapter 7 — Co-optimization matrix and scenario boundaries](index.html#chapter-7--co-optimization-matrix-and-scenario-boundaries)
+- [Chapter 8 — Opportunity map by company class: what each class can actually collect](index.html#chapter-8--opportunity-map-by-company-class-what-each-class-can-actually-collect)
+- [Chapter 9 — MCIO & MXIO: cabled PCIe and the server I/O shift](index.html#chapter-9--mcio--mxio-cabled-pcie-and-the-server-io-shift)
+- [Interactive — co-evolution timeline](index.html#interactive--co-evolution-timeline)

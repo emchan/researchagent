@@ -1,0 +1,12 @@
+# Backend coverage gaps & how to fill them | section: backend-coverage-gaps--how-to-fill-them | generated_at: 2027-01-01 | git: 5d9ff103
+Backend,Missing / weak families,Why it matters
+"zDNN (IBM z, 14 files)","quantized matvec, softmax, rms/layer norm, rope, get_rows, topk/argmax, cumsum, conv, pool, im2col, MoE, linear attention, allreduce, optimizer step — only GEMM, flash attention, dequantize and quantize present",IBM Z inference currently falls back to CPU for most work; a dedicated path would unlock low-latency z-arch serving.
+Hexagon (Qualcomm HTP),"GEMM, quantized matvec, flash attention, dequantize, MoE, linear attention",Qualcomm NPU/HTP is the main mobile accelerator; missing families force CPU fallback for those ops.
+Ethos-U (Arm),"quantized matvec, dequantize, topk/argmax, pool, MoE",Arm microcontrollers need these to run full inference graphs without a host round-trip.
+Metal / MPS,"dequantize, cumsum, im2col, MoE",Apple Silicon is the main non-NVIDIA GPU; missing families push work back to CPU or vendor paths.
+CPU / AMX (llama.cpp lens),"quantized matvec, flash attention, MoE, linear attention",llama.cpp's CPU path lacks these even though vLLM/SGLang ship dedicated AMX kernels — a gap between the two stacks.
+WebGPU,"MoE, allreduce, optimizer step (otherwise fairly complete)",WebGPU is otherwise well-covered; only distributed and training ops are missing.
+OpenCL,"pool, allreduce, optimizer step",OpenCL has no dedicated pooling/collective/optimizer kernels in these clones.
+Vulkan,allreduce (otherwise very complete),Only collectives is missing — everything else is covered by the 206 shaders.
+MUSA (Moore Threads),"linear attention, collectives, optimizer step; mostly delegates to muDNN",MUSA ships only mudnn.cu + a few SGLang kernels; most work goes through the cuDNN→muDNN shim.
+NPU / CANN (Huawei),no dedicated kernels for many families — everything is an ACLNN graph call,NPU inference delegates to the vendor runtime rather than hand-written kernels.

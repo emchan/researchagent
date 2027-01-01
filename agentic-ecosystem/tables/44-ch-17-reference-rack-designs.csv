@@ -1,0 +1,10 @@
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,Intel Xeon 6+ Clearwater Forest option,AMD EPYC 9965 Turin Dense option
+Core model,"Up to 288 Darkmont E-cores/socket, Intel 18A; E-core-only, no SMT, no AVX-512 on these parts reported (techpowerup.com/346941)","192 cores / 384 threads (SMT2), Zen 5c; 2.25 GHz base, 3.7 GHz max boost reported (amd.com)"
+Rack compute (16 nodes × 2 sockets),"9,216 E-cores/rack (arithmetic estimate)","6,144 cores / 12,288 threads/rack (arithmetic estimate)"
+Socket power,450 W flagship TDP (6990E+; lower-profile 330 W parts exist) reported (dartpanel/etontechnology summaries),"500 W default, cTDP 450–500 W reported (amd.com/Phoronix/SPEC)"
+Rack IT power (CPU + node overhead),~18–23 kW/rack estimate (14.4 kW CPU + node overhead),~18–23 kW/rack estimate (16 kW CPU + node overhead)
+Memory / bandwidth,DDR5-8000 support reported; up to 1.5 TB RDIMM per system class (Wikipedia/servethehome) reported; 12ch/socket → ~768 GB/s/socket at 8000 MT/s (estimate arithmetic),12-channel DDR5-6000/6400; ~576 GB/s/socket at 6000 reported (hmc-tech/phoronix)
+Shared memory layout (per node),"24 channels/node; 24×64 GB = ~1.5 TB raw, ~1.25 TB usable after ~15% planning haircut (estimate) → ~300 sandboxes/node at 4 GB units; ~4,800–5,000/rack (estimate)"
+Cooling,Air-cooled 42U; standard containment; no CDU required estimate (envelope fits typical air-cooled colocation)
+Upgrade path,Clearwater Forest → Diamond Rapids P-core parts (teased for 2027; techspot coverage) on the same Xeon 6 platform class reported/unverified (2027 timing not contractual),"Turin SP5 → AMD ""Venice"" EPYC (reported up to 256 cores in Helios materials, rocm.blogs.amd.com) — socket/platform continuity for Venice unconfirmed unverified"

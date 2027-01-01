@@ -1,0 +1,13 @@
+# Table 15.4.1: | section: ch10 | generated_at: 2027-01-01 | git: 5d9ff103
+Category,Representative opcodes,Verification / pitfall note
+Misc/structure,"OpCapability, OpExtension, OpMemoryModel, OpEntryPoint, OpExecutionMode, OpDecorate",Wrong capability/memory-model declarations invalidate the module.
+Types/constants,"OpTypeInt, OpTypeFloat, OpTypeVector, OpTypePointer, OpConstant, OpSpecConstant",Types are explicit; width/signedness matter.
+Functions/control flow,"OpFunction, OpLabel, OpBranch, OpBranchConditional, OpSwitch, OpReturn, OpPhi, OpLoopMerge, OpSelectionMerge",Structured-control-flow rules are a common source of invalid modules/proof obligations.
+Arithmetic,"OpIAdd, OpFAdd, OpFMul, OpFMA, OpSDiv, OpUDiv, OpFDiv",Floating behavior depends on decorations/precision/fast-math environment.
+Bit/logical,"OpBitwiseAnd, OpShiftLeftLogical, OpSelect",Integer width/undefined-behavior edges need care.
+Memory,"OpVariable, OpLoad, OpStore, OpAccessChain, OpPtrAccessChain, OpCopyMemory",Storage class + alignment + memory access mask are critical.
+Atomics/barriers,"OpAtomicLoad/Store/Exchange/IAdd/CompareExchange, OpControlBarrier, OpMemoryBarrier",Memory scope/semantics are the hard part for proofs.
+Derivatives/group,"OpGroupNonUniform*, subgroup ops",Require subgroup capabilities; behavior is subgroup-scope-sensitive.
+Conversions,"OpConvertFToS, OpBitcast, OpSConvert",Bitcasts vs numeric conversions must not be conflated.
+Composite,"OpCompositeConstruct/Extract/Insert, OpVectorShuffle",Useful for packing/unpacking tensor lanes.
+Cooperative matrix (extension) not-checked,OpCooperativeMatrix* / VK_KHR_cooperative_matrix family,Extension/capability dependent; closest analogue to WMMA/MFMA-style matrix ops.

@@ -1,0 +1,9 @@
+# IPU/DPU and infrastructure offload across the hyperscalers | section: ipu-dpu-infrastructure-offload | generated_at: 2027-01-01 | git: 5d9ff103
+Function,AWS,Microsoft,Google,Meta
+Hypervisor / virt offload,Nitro card,Azure Boost (endpoint),IPU (E2000) + Titanium,host CPU (no endpoint DPU) [not-checked]
+Network vSwitch / vNet,Nitro + EFA,Azure Boost,IPU offloads Andromeda,switch-level fabric (DSF) carries it instead
+Storage (NVMe/EBS-like),Nitro,Azure Boost,IPU NVMe offload,host/software
+Encryption / isolation,Nitro (always-encrypted RDMA),Boost crypto engines,IPU security isolation,fabric + host
+Transport reliability & ordering,SRD (endpoint),ATL on Maia NIC; Boost on Ethernet,Ethernet (Andromeda),RoCEv2 in switch buffers (deep-buffer Jerico3)
+Collective / AI traffic offload,EFA + NCCL plugin,Maia on-die NIC (1.4 TB/s unidir),TPU ICI/OCS (not IPU),none at endpoint; switches buffer
+Endpoint CPU recovery,yes,yes,yes,no (spent on switch silicon instead)

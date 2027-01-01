@@ -1,0 +1,11 @@
+"# Ch 36 — Agent harnesses, subagents, and swarms | section: agent-harnesses-subagents-swarms | generated_at: 2027-01-01 | git: 5d9ff103"
+Pattern,Control flow,Systems analogue,Token cost vs one agent,Best fit
+Sequential pipeline,"fixed order, stage artifacts",make / build stages,1× per stage,deterministic transforms
+Parallel fan-out,dispatcher + merge,fork() + wait(),~1× per branch,"breadth-first research, batch analysis"
+Router,classify → dispatch specialist,load balancer,~2×,triage across domains
+Supervisor / orchestrator-worker,"lead plans, workers return",parent process + pipes,3–5× (Anthropic: 3–10×),the default; clear decomposition
+Hierarchical,supervisors of supervisors,process trees / cgroups,highest; hardest to bound,large cross-domain systems
+Handoff (swarm),agent transfers control + state to a peer,exec() replacing the process,~1× active,"support triage, expert routing (OpenAI Agents SDK, LangGraph langgraph-swarm: one active agent at a time)"
+Group chat / debate,"shared thread, turn policy",shared transcript / RPC broadcast,grows with rounds,"critique, review (Du et al.: 3 agents, 2 rounds)"
+Blackboard / shared state,publish–subscribe over one store,shared memory + scheduler,variable; contamination risk,MetaGPT message pool; collaborative build-on-findings
+Generator–verifier,generate → check → retry loop,test harness,2×+,quality-critical output with explicit criteria

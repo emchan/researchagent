@@ -1,0 +1,6 @@
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,AWS,Azure / Microsoft,Google Cloud
+Own-silicon inference,"Trainium3: 144GB HBM3e, 4.9 TB/s, 2.52 PFLOPS MXFP8/4 reported",unverified (Maia-class efforts not verified this pass),"Ironwood: 192GB HBM ~7.37 TB/s/chip; 2,307 TFLOPS BF16 / 4,614 FP8 reported"
+NVIDIA posture,NVIDIA-based instances alongside Trainium,Azure + OpenAI multi-vendor compute (Rubin generation entering volume production 2026),NVIDIA available; TPU-first for own workloads
+Scale-up fabric,Trainium3 interconnect (details not verified this pass),NVLink6 class via Rubin NVL144 (260TB/s/rack) reported,"ICI: 6×200GB/s per chip; pods to 9,216 chips reported"
+2026 capex signal,Part of $700–828B combined guidance (Fortune) reported,~$170B guidance (cut from prior outlook; DC delays) reported,Up to $205B guidance reported

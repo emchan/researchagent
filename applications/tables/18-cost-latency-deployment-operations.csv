@@ -1,0 +1,13 @@
+"# Cost, latency, deployment + operations | section: cost-latency-deployment | generated_at: 2027-01-01 | git: 5d9ff103"
+Anchor,Value (as recorded),Source / date,Canonical home
+SWE-bench per-task cost,"~$1.79/task, mini-swe-agent 2.4.6 harness","Kaggle board, Nov 2026 (aggregator)",Coding agents
+SWE-bench board spread,"76.8%–98.2% top score across boards — spread measures boards/harnesses, not one model","multiple boards, Nov 2026",Coding agents
+Support automation band,25–90% vendor-reported automation ranges,vendor/aggregator claims,Customer support
+Support resolution median,70% median across 195 deployments; published range 15%–98.3%,Lorikeet (accessed 2026-12-08),Customer support
+Metric-definition instability,up to ±17 points by metric name (containment 58.2% vs one-touch 75% vs resolution 72.5%),myaskai,Customer support
+Rollback rate,74% of organizations rolled back or shut down ≥1 agent,Maven AGI,Customer support · Failure ledger
+Pilot→production rate,~5% of custom enterprise AI tools reach production,prefactor.tech summary — unverified (secondary),Executive summary
+Governance maturity,21% report mature governance,secondary aggregators,Executive summary
+Isolation overhead (deployment cost),"gVisor 5–12× on syscall-dense service paths (nginx p99 34 vs 2.7 ms); Firecracker boot <125 ms, full-cycle p50 0.716 s vs host 0.041 s","public benchmarks, 2026-11/12",Isolation substrate
+Memory price inflation (infrastructure cost),"16Gb DDR5 chip $8.70 (Oct 2025) → $48 (Sep 2026), +451%; blended HBM ASP forecast +121–122% YoY into 2027",agentic-ecosystem Ch 23 vendor SWOT,agentic-ecosystem (canonical)
+Low-latency decode anchor,"Trainium3SR: 2,200 tok/s/user on a 1.1T model (vendor preview claim)",AWS re:Invent 2026 (Dec 2),agentic-ecosystem · aihw references

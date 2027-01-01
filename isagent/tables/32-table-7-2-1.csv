@@ -1,0 +1,26 @@
+# Table 7.2.1: | section: ch07 | generated_at: 2027-01-01 | git: 5d9ff103
+Category,Forms,Notes
+Arithmetic,14,—
+Asynchronous Warpgroup MMA (wgmma),5,Hopper warpgroup MMA
+Comparison and Selection,4,—
+Control Flow,5,—
+Data Movement and Conversion,44,ld/st/mov/prmt/cvt/cp.async? not-checked
+Extended-Precision Integer,6,—
+Fabric,10,—
+Floating-Point,7,—
+Half Precision FP,2,—
+Integer Arithmetic,15,—
+Logic and Shift,9,—
+Miscellaneous,6,—
+Parallel Synchronization,31,bar/mbarrier/fence/atom
+SIMD Video,14,—
+Scalar Video,9,—
+Stack Manipulation,3,—
+Surface,4,—
+Tensor Memory Allocation/Management,3,tcgen05 (Blackwell)
+Tensor Memory Data Movement,2,tcgen05
+Tensor Memory and Register Load/Store,3,tcgen05
+TensorCore 5th Gen Family,2,tcgen05
+TensorCore 5th Gen MMA,4,tcgen05_mma
+Texture,4,—
+Warp Level MMA (mma/wmma),6,mma.sync / wmma

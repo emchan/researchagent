@@ -1,0 +1,9 @@
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,Reference spec (planning),Basis / confidence
+Compute,4–6 × 8-GPU air-cooled nodes per 42U (32–48 accelerators/rack),estimate — template sized to air-cooled node power classes
+Rack IT power,45–70 kW planned; Hopper-era 8-GPU racks reported ~30–40 kW,reported anchor + estimate uplift
+Cooling,Air only; hot-aisle/cold-aisle containment; rear-door heat exchange optional,estimate — standard facility practice
+Memory (node),"1–2 TB host DDR5 per 8-GPU node for KV offload tiers; accelerator HBM per current-gen parts (e.g., Rubin GPU reported 288 GB HBM4, techpowerup.com/350947)",estimate sizing; HBM figure reported
+Network,Scale-up inside node; 200–400 Gb/s-class scale-out per node for KV/session traffic; front-end 25–100 Gb/s for API + sandbox traffic,estimate — see Ch 15 flow diagrams
+Storage,NVMe scratch for KV spill and sandbox images; capacity sized to ~2× concurrent session footprint,estimate
+Confidence,"Medium — every number is a planning template, not a vendor SKU",estimate

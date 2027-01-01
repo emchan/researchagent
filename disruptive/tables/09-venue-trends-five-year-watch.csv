@@ -1,0 +1,10 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+D4RT: dynamic 4D reconstruction,Google DeepMind + Oxford VGG,CVPR 2026,Best Paper,CVPR open access,none found (vendor-internal),none found,Point-tracked 4D reconstruction; extends feed-forward 3D line (VGGT) to dynamics.
+Native and Compact Structured Latents (3D generation),(see award page),CVPR 2026,Best Paper (Student),CVPR open access,none found,none found,Structured-latent 3D generation; compactness as design goal.
+NitroGen (gaming agents),(see award page),CVPR 2026,Honorable Mention,CVPR open access,none found,none found,Game-playing agents as vision benchmark; frontier-lab adjacent.
+SAM 3D,Meta (SAM line),CVPR 2026,Honorable Mention,CVPR open access,github.com/facebookresearch/segment-anything,yes (Meta SAM),Segment Anything line extends to 3D; sustained industrial-lab influence on CVPR.
+Visual Geometry Grounded Transformer (VGGT),Oxford VGG + Meta,CVPR 2025,Best Paper,arXiv · repo,github.com/facebookresearch/vggt,yes,Feed-forward 3D geometry from one pass; strong repo uptake.
+Neural Inverse Rendering (student),(see award page),CVPR 2025,Best Paper (Student),CVPR open access,none found,none found,Inverse rendering enters the award track; geometry thread begins.
+Generative Image Dynamics,(see award page),CVPR 2024,Best Paper,CVPR open access,none found,none found,Physically-plausible motion generation; precursor to 2025-2026 world-model awards.
+Rich Human Feedback for T2I,Google,CVPR 2024,Best Paper,CVPR open access,none found,none found,Preference data for image generation; RLHF-for-vision thread.

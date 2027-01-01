@@ -1,0 +1,32 @@
+# tensorverify — Tensor Kernel Formal Verification — Survey and Assessment
+
+> Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Abstract](index.html#abstract)
+- [Executive summary — interactive overview](index.html#executive-summary-mdash-interactive-overview)
+- [1. Introduction and guiding questions](index.html#1-introduction-and-guiding-questions)
+- [2. What the instruction sets support](index.html#2-what-the-instruction-sets-support)
+- [3. Approaches used to abstract the hardware capabilities](index.html#3-approaches-used-to-abstract-the-hardware-capabilities)
+- [Code samples: formal verification of tensor kernels](index.html#code-samples-formal-verification-of-tensor-kernels)
+- [SPIR-V port (TensorLean)](index.html#spir-v-port-tensorlean)
+- [Summary](index.html#summary)
+- [TxVerify — README code samples](index.html#txverify-readme-code-samples)
+- [SentryWard — README code samples](index.html#sentryward-readme-code-samples)
+- [MojoProof — README code samples](index.html#mojoproof-readme-code-samples)
+- [lean_kernel_verify (Meta) — README code samples](index.html#lean-kernel-verify-meta-readme-code-samples)
+- [4. Formal verification results](index.html#4-formal-verification-results)
+- [Bug & issue ledger: formal verification of GPU / tensor kernels](index.html#bug-amp-issue-ledger-formal-verification-of-gpu-tensor-kernels)
+- [Table 4.1. Bugs and potential issues found using formal verification methods](index.html#table-4-1-bugs-and-potential-issues-found-using-formal-verification-methods)
+- [Table 4.2. Potential issues inherent to the PTX-layer abstraction](index.html#table-4-2-potential-issues-inherent-to-the-ptx-layer-abstraction)
+- [5. PTX vs. SASS: is verifying at the PTX layer correct?](index.html#5-ptx-vs-sass-is-verifying-at-the-ptx-layer-correct)
+- [6. Cross-hardware applicability](index.html#6-cross-hardware-applicability)
+- [7. Where the methods may be applicable, and where they may not translate](index.html#7-where-the-methods-may-be-applicable-and-where-they-may-not-translate)
+- [8. Conclusion](index.html#8-conclusion)
+- [9. Reference / paper summary](index.html#9-reference-paper-summary)
+- [References](index.html#references)
+- [ISA references](index.html#isa-references)
+- [Interactive controls](index.html#interactive-controls)

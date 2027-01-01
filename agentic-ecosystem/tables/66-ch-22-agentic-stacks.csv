@@ -1,0 +1,8 @@
+# Ch 22 — Agentic stacks | section: ch-20-agentic-stacks | generated_at: 2027-01-01 | git: 5d9ff103
+Row,Managed cloud,Rented substrate,Self-hosted,Hybrid split,Training / RL
+Control plane,Provider unverified,Yours (Ray/K8s),Yours,"Yours, spans providers",Scheduler + checkpoint store
+Sandbox,Provider-managed,Your tier choice,Fully yours,Split by sensitivity,Rollout environments
+Software,Not buyer-selectable,vLLM / SGLang / TensorRT-LLM / Dynamo,All incl. OpenVINO,"Two engines, one contract",Trainers + rollout engines
+KV path,Provider-managed,Fleet-internal (HBM→DDR5),All tiers (HBM/DDR5/CXL/NVMe),Cross-boundary transfer,Optimizer state / checkpoints
+Portability,Lowest,Moderate,High per rack,Design goal,Checkpoint format
+Dominant bottleneck,API rate limits + egress,Instance supply + network,Power + cooling (Ch 12/Ch 16),Boundary policy + transfer,Checkpoint bandwidth

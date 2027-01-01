@@ -1,0 +1,21 @@
+"# Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models | section: deepdive-02-rl-post-training | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Reference,Type,What it supports
+1,"Training language models to follow instructions with human feedback (Ouyang et al., 2022) — https://arxiv.org/abs/2203.02155",arXiv,InstructGPT RLHF recipe; 1.3B-vs-175B preference result
+2,"Proximal Policy Optimization Algorithms (Schulman et al., 2017) — https://arxiv.org/abs/1707.06347",arXiv,PPO clipped objective
+3,"Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023) — https://arxiv.org/abs/2305.18290",arXiv,DPO closed-form preference objective
+4,"DeepSeekMath: Pushing the Limits of Mathematical Reasoning (Shao et al., 2024) — https://arxiv.org/abs/2402.03300",arXiv,GRPO; critic-free group-relative advantage
+5,"DeepSeek-R1: Incentivizing Reasoning Capability via RL (DeepSeek-AI, 2025) — https://arxiv.org/abs/2501.12948",arXiv,R1-Zero emergent reasoning from pure RL
+6,"RLAIF vs. RLHF: Scaling RL from Human Feedback with AI Feedback (Lee et al., 2023) — https://arxiv.org/abs/2309.00267",arXiv,AI feedback ≈ human feedback at scale
+7,"KTO: Model Alignment as Prospect Theoretic Optimization (Ethayarajh et al., 2024) — https://arxiv.org/abs/2402.01306",arXiv,Unpaired preference alignment
+8,"SimPO: Simple Preference Optimization with a Reference-Free Reward (Meng et al., 2024) — https://arxiv.org/abs/2405.14734",arXiv,Length-normalized implicit reward
+9,"A General Theoretical Paradigm to Understand Learning from Human Feedback (IPO; Azar et al., 2023) — https://arxiv.org/abs/2310.12036",arXiv,IPO regularization view
+10,"Let's Verify Step by Step (Lightman et al., 2023) — https://arxiv.org/abs/2305.20050",arXiv,Process > outcome supervision on MATH
+11,"Math-Shepherd: Verify and Reinforce LLMs Step-by-step (Wang et al., 2023) — https://arxiv.org/abs/2312.08935",arXiv,Automated PRM labels
+12,"Self-Rewarding Language Models (Yuan et al., 2024) — https://arxiv.org/abs/2401.10020",arXiv,Self-generated preference data
+13,"Kimi k1.5: Scaling Reinforcement Learning with LLMs (Moonshot AI, 2025) — https://arxiv.org/abs/2501.12599",arXiv,Long-context RL scaling
+14,Absolute Zero: Reinforced Self-play Reasoning with Zero Data (2025) — https://arxiv.org/abs/2505.03335,arXiv,Self-play reasoning without external data
+15,"The Llama 3 Herd of Models (Meta, 2024) — https://arxiv.org/abs/2407.21783",arXiv,Production RLHF/DPO pipeline at scale
+16,"RewardBench: Evaluating Reward Models (Lambert et al., 2024) — https://arxiv.org/abs/2403.13787",arXiv,Standardized RM evaluation
+17,"Llama 2: Open Foundation and Fine-Tuned Chat Models (Touvron et al., 2023) — https://arxiv.org/abs/2307.09288",arXiv,PPO + reward-model-tail production recipe
+18,A Long Way to Go: Investigating Length Correlations in RLHF (2023) — https://arxiv.org/abs/2310.03716,arXiv,Quantified length bias in RLHF
+19,RLTF: Reinforcement Learning from Unit Test Feedback (2023) — https://arxiv.org/abs/2307.04349,arXiv,Unit-test rewards for code

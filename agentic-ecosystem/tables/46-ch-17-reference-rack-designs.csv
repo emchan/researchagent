@@ -1,0 +1,9 @@
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 5d9ff103
+Field,Reported reported,Unverified / contingent unverified
+Rack shape,"72 × MI455X + 18 × Venice EPYC (Venice reported up to 256 cores each); 18 × 4-GPU compute trays (amd.com, rocm.blogs.amd.com)",—
+Memory,Up to 31 TB HBM4/rack (≈432 GB/GPU by arithmetic); up to 36 TB DDR5 per rack (rocm.blogs.amd.com),MI450X 288 GB spec-cut variant appears only in TrendForce report titles (research notes)
+Bandwidth,"Up to ~1.7 PB/s memory bandwidth rack-aggregate; 23.3 TB/s per-GPU figure in press coverage; up to 43 TB/s scale-out aggregate; 260 TB/s scale-up domain (amd.com PDFs, rocm blogs)",Per-GPU 19.6 vs 23.3 TB/s figures differ across AMD documents — reconcile before citing either per-GPU
+Compute,Up to 2.9 EF FP4 / 1.4 EF FP8 (OCP MXFP4/MXFP8) per rack (amd.com),Sustained vs peak utilization in real agent workloads is unmeasured here
+Networking,Pensando front-end; UALink-over-Ethernet scale-up; scale-out per AMD materials,—
+Power / cooling,—,No authoritative per-rack kW confirmed in this snapshot; treat any kW figure as unverified until AMD publishes
+Availability,Launched 2026-07-23 (Advancing AI); shipments reportedly began end of Q3 2026; OpenAI 6 GW + Meta 6 GW + Anthropic ≤2 GW commitments cited,"ainvest.com: ""order book thinner than it looks"" — commitments are multi-year/contingent; allocation and lead times are the real constraint"

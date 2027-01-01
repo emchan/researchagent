@@ -1,0 +1,321 @@
+{
+ "project": "academy",
+ "title": "Academy — researchagent foundation",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "anatomy-of-an-agent-viewed-from-each-level",
+   "title": "Anatomy of an agent viewed from each level",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1. The agent layer (the loop)",
+     "id": "1-the-agent-layer-the-loop"
+    },
+    {
+     "level": 3,
+     "text": "2. The LLM layer (tokens, attention, context)",
+     "id": "2-the-llm-layer-tokens-attention-context"
+    },
+    {
+     "level": 3,
+     "text": "3. The software layer (kernels, serving, verification)",
+     "id": "3-the-software-layer-kernels-serving-verification"
+    },
+    {
+     "level": 3,
+     "text": "4. The hardware layer (GPUs, memory, interconnect)",
+     "id": "4-the-hardware-layer-gpus-memory-interconnect"
+    },
+    {
+     "level": 3,
+     "text": "5. The silicon layer (transistors to systolic arrays)",
+     "id": "5-the-silicon-layer-transistors-to-systolic-arrays"
+    },
+    {
+     "level": 3,
+     "text": "Putting the anatomy together (cross-layer walkthrough)",
+     "id": "putting-the-anatomy-together-cross-layer-walkthrough"
+    },
+    {
+     "level": 3,
+     "text": "Check yourself",
+     "id": "check-yourself"
+    },
+    {
+     "level": 3,
+     "text": "Project references",
+     "id": "project-references"
+    }
+   ]
+  },
+  {
+   "id": "1-computers-and-cpus-a-recipe-following-machine",
+   "title": "1. Computers and CPUs: a recipe-following machine",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Bits first: everything is numbers",
+     "id": "bits-first-everything-is-numbers"
+    },
+    {
+     "level": 3,
+     "text": "The CPU's loop: fetch, decode, execute",
+     "id": "the-cpu-s-loop-fetch-decode-execute"
+    },
+    {
+     "level": 3,
+     "text": "Memory: a hierarchy of sticky notes and warehouses",
+     "id": "memory-a-hierarchy-of-sticky-notes-and-warehouses"
+    },
+    {
+     "level": 3,
+     "text": "Cores, threads, and why your laptop feels smarter than it is",
+     "id": "cores-threads-and-why-your-laptop-feels-smarter-than-it-is"
+    },
+    {
+     "level": 3,
+     "text": "Why CPUs are bad at some jobs (and that sets up GPUs)",
+     "id": "why-cpus-are-bad-at-some-jobs-and-that-sets-up-gpus"
+    },
+    {
+     "level": 3,
+     "text": "Logic gates: the primitive operations",
+     "id": "logic-gates-the-primitive-operations"
+    }
+   ]
+  },
+  {
+   "id": "2-parallelism-and-gpus-hire-a-crowd-not-a-genius",
+   "title": "2. Parallelism and GPUs: hire a crowd, not a genius",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Why graphics forced this design",
+     "id": "why-graphics-forced-this-design"
+    },
+    {
+     "level": 3,
+     "text": "Threads, warps, and the crowd's discipline",
+     "id": "threads-warps-and-the-crowd-s-discipline"
+    },
+    {
+     "level": 3,
+     "text": "A supermarket analogy for CPU vs GPU",
+     "id": "a-supermarket-analogy-for-cpu-vs-gpu"
+    },
+    {
+     "level": 3,
+     "text": "Memory, again — but with a firehose",
+     "id": "memory-again-but-with-a-firehose"
+    },
+    {
+     "level": 3,
+     "text": "A different rendering bet: tile-based GPUs",
+     "id": "a-different-rendering-bet-tile-based-gpus"
+    }
+   ]
+  },
+  {
+   "id": "3-numbers-and-linear-algebra-how-machines-count-and-what-ai-multiplies",
+   "title": "3. Numbers and linear algebra: how machines count, and what AI multiplies",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Floating point: a scientific-notation machine",
+     "id": "floating-point-a-scientific-notation-machine"
+    },
+    {
+     "level": 3,
+     "text": "Vectors and matrices: lists and tables with rules",
+     "id": "vectors-and-matrices-lists-and-tables-with-rules"
+    },
+    {
+     "level": 3,
+     "text": "Why this operation dominates AI",
+     "id": "why-this-operation-dominates-ai"
+    }
+   ]
+  },
+  {
+   "id": "4-ai-and-machine-learning-prediction-machines-tuned-by-feedback",
+   "title": "4. AI and machine learning: prediction machines tuned by feedback",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Training is tuning; inference is using",
+     "id": "training-is-tuning-inference-is-using"
+    },
+    {
+     "level": 3,
+     "text": "Neural networks: stacked layers of dot products",
+     "id": "neural-networks-stacked-layers-of-dot-products"
+    },
+    {
+     "level": 3,
+     "text": "Generalization: the whole point, and the main trap",
+     "id": "generalization-the-whole-point-and-the-main-trap"
+    },
+    {
+     "level": 3,
+     "text": "Where the compute goes",
+     "id": "where-the-compute-goes"
+    }
+   ]
+  },
+  {
+   "id": "5-llms-machines-that-learned-language-by-predicting-the-next-word",
+   "title": "5. LLMs: machines that learned language by predicting the next word",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Tokens: language chopped into statistical chunks",
+     "id": "tokens-language-chopped-into-statistical-chunks"
+    },
+    {
+     "level": 3,
+     "text": "The transformer and attention: every word looks at every other word",
+     "id": "the-transformer-and-attention-every-word-looks-at-every-other-word"
+    },
+    {
+     "level": 3,
+     "text": "Training in stages: from parrot to assistant",
+     "id": "training-in-stages-from-parrot-to-assistant"
+    },
+    {
+     "level": 3,
+     "text": "Inference: prefill, decode, and the KV cache",
+     "id": "inference-prefill-decode-and-the-kv-cache"
+    },
+    {
+     "level": 3,
+     "text": "What LLMs are, and are not",
+     "id": "what-llms-are-and-are-not"
+    }
+   ]
+  },
+  {
+   "id": "6-kernels-and-systems-where-the-math-meets-the-hardware",
+   "title": "6. Kernels and systems: where the math meets the hardware",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Compute-bound vs memory-bound: the kitchen analogy",
+     "id": "compute-bound-vs-memory-bound-the-kitchen-analogy"
+    },
+    {
+     "level": 3,
+     "text": "The optimizer's toolbox, in plain words",
+     "id": "the-optimizer-s-toolbox-in-plain-words"
+    },
+    {
+     "level": 3,
+     "text": "Bigger than one chip: systems vocabulary",
+     "id": "bigger-than-one-chip-systems-vocabulary"
+    },
+    {
+     "level": 3,
+     "text": "The capstone: the Kernel Academy track",
+     "id": "the-capstone-the-kernel-academy-track"
+    }
+   ]
+  },
+  {
+   "id": "7-quantum-computing-different-rules-different-shaped-problems",
+   "title": "7. Quantum computing: different rules, different-shaped problems",
+   "headings": []
+  },
+  {
+   "id": "8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing",
+   "title": "8. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Role 1 — CPU as the compute engine (multicore, AVX512, vector units)",
+     "id": "role-1-cpu-as-the-compute-engine-multicore-avx512-vector-units"
+    },
+    {
+     "level": 3,
+     "text": "Role 2 — CPU as the swiss army knife (client CPU/GPU/NPU SoC)",
+     "id": "role-2-cpu-as-the-swiss-army-knife-client-cpu-gpu-npu-soc"
+    },
+    {
+     "level": 3,
+     "text": "Role 3 — RISC-V / MIPS / ARM MCU for embedded devices",
+     "id": "role-3-risc-v-mips-arm-mcu-for-embedded-devices"
+    },
+    {
+     "level": 3,
+     "text": "Role 4 — enriched CPU (Xeon with AMX / IAA / DSA / QAT)",
+     "id": "role-4-enriched-cpu-xeon-with-amx-iaa-dsa-qat"
+    },
+    {
+     "level": 3,
+     "text": "Role 5 — CPU as the memory hub to DIMMs / CXL",
+     "id": "role-5-cpu-as-the-memory-hub-to-dimms-cxl"
+    },
+    {
+     "level": 3,
+     "text": "Role 6 — XPU pairings: Grace+Blackwell, MI300A, and other CPU+accelerator pairings",
+     "id": "role-6-xpu-pairings-grace-blackwell-mi300a-and-other-cpu-accelerator-pairings"
+    },
+    {
+     "level": 3,
+     "text": "Other variations worth tracking",
+     "id": "other-variations-worth-tracking"
+    },
+    {
+     "level": 3,
+     "text": "Pros/cons by customer segment",
+     "id": "pros-cons-by-customer-segment"
+    },
+    {
+     "level": 3,
+     "text": "The through-line",
+     "id": "the-through-line"
+    }
+   ]
+  },
+  {
+   "id": "interactive-filter-the-reference-tables",
+   "title": "Interactive: filter the reference tables",
+   "headings": []
+  }
+ ]
+}

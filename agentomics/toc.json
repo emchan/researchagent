@@ -1,0 +1,277 @@
+{
+ "project": "agentomics",
+ "title": "Agentomics — the economics of the agentic economy",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "agentomics--the-economics-of-the-agentic-economy",
+   "title": "Agentomics — The Economics of the Agentic Economy",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Goal",
+     "id": "goal"
+    },
+    {
+     "level": 3,
+     "text": "Boundaries (canonical homes)",
+     "id": "boundaries-canonical-homes"
+    },
+    {
+     "level": 3,
+     "text": "Deliverable",
+     "id": "deliverable"
+    },
+    {
+     "level": 3,
+     "text": "Sources",
+     "id": "sources"
+    },
+    {
+     "level": 3,
+     "text": "Steering — user directives (append-only)",
+     "id": "steering-user-directives-append-only"
+    },
+    {
+     "level": 3,
+     "text": "Accuracy notes",
+     "id": "accuracy-notes"
+    }
+   ]
+  },
+  {
+   "id": "agentomics--scope-and-map",
+   "title": "Agentomics — scope and map",
+   "headings": []
+  },
+  {
+   "id": "fleet-scaling-and-capacity-economics",
+   "title": "Fleet scaling and capacity economics",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The shape of fleet cost",
+     "id": "the-shape-of-fleet-cost"
+    },
+    {
+     "level": 3,
+     "text": "What moves the curve",
+     "id": "what-moves-the-curve"
+    },
+    {
+     "level": 3,
+     "text": "Capacity-planning breakpoints",
+     "id": "capacity-planning-breakpoints"
+    }
+   ]
+  },
+  {
+   "id": "agent-fleet-economics-what-a-running-agent-costs-beyond-tokens",
+   "title": "Agent fleet economics: what a running agent costs beyond tokens",
+   "headings": [
+    {
+     "level": 3,
+     "text": "2.1 Cost stack of one agent run",
+     "id": "2-1-cost-stack-of-one-agent-run"
+    },
+    {
+     "level": 3,
+     "text": "2.2 Fleet-shape decisions that move the bill",
+     "id": "2-2-fleet-shape-decisions-that-move-the-bill"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "cost-per-solved-task-the-unit-economics-that-actually-get-compared",
+   "title": "Cost per solved task: the unit economics that actually get compared",
+   "headings": [
+    {
+     "level": 3,
+     "text": "3.1 The formula",
+     "id": "3-1-the-formula"
+    },
+    {
+     "level": 3,
+     "text": "3.2 Why accuracy tables mislead on cost",
+     "id": "3-2-why-accuracy-tables-mislead-on-cost"
+    },
+    {
+     "level": 3,
+     "text": "3.3 Reading order for a buyer",
+     "id": "3-3-reading-order-for-a-buyer"
+    },
+    {
+     "level": 3,
+     "text": "3.4 The benchmark cost matrix (published figures)",
+     "id": "3-4-the-benchmark-cost-matrix-published-figures"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "tokenomics-the-cross-provider-price-landscape",
+   "title": "Tokenomics: the cross-provider price landscape",
+   "headings": [
+    {
+     "level": 3,
+     "text": "4.1 The matrix: per 1M tokens, standard tier",
+     "id": "4-1-the-matrix-per-1m-tokens-standard-tier"
+    },
+    {
+     "level": 3,
+     "text": "4.2 Structural patterns (read across the matrix)",
+     "id": "4-2-structural-patterns-read-across-the-matrix"
+    },
+    {
+     "level": 3,
+     "text": "4.3 Use-case lens",
+     "id": "4-3-use-case-lens"
+    },
+    {
+     "level": 3,
+     "text": "4.4 Interactive — the price ladder",
+     "id": "4-4-interactive-the-price-ladder"
+    },
+    {
+     "level": 3,
+     "text": "Interactive — cross-provider price ladder (per 1M tokens, log scale)",
+     "id": "interactive-cross-provider-price-ladder-per-1m-tokens-log-scale"
+    },
+    {
+     "level": 3,
+     "text": "4.5 What this chapter does not claim",
+     "id": "4-5-what-this-chapter-does-not-claim"
+    }
+   ]
+  },
+  {
+   "id": "openai-api-prices",
+   "title": "OpenAI API prices",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Standard tier (text tokens, per 1M)",
+     "id": "standard-tier-text-tokens-per-1m"
+    },
+    {
+     "level": 3,
+     "text": "Derived tier multipliers (inferred from the tables above, same fetch)",
+     "id": "derived-tier-multipliers-inferred-from-the-tables-above-same-fetch"
+    },
+    {
+     "level": 3,
+     "text": "Tools / services (per unit)",
+     "id": "tools-services-per-unit"
+    },
+    {
+     "level": 3,
+     "text": "Fine-tuning (per 1M; closed to new users from 2026-12-15)",
+     "id": "fine-tuning-per-1m-closed-to-new-users-from-2026-12-15"
+    },
+    {
+     "level": 3,
+     "text": "Notes",
+     "id": "notes"
+    }
+   ]
+  },
+  {
+   "id": "cache-batch-and-context-the-multipliers-behind-the-token-bill",
+   "title": "Cache, batch, and context: the multipliers behind the token bill",
+   "headings": [
+    {
+     "level": 3,
+     "text": "6.1 Cache multipliers",
+     "id": "6-1-cache-multipliers"
+    },
+    {
+     "level": 3,
+     "text": "6.2 Batch and async multipliers",
+     "id": "6-2-batch-and-async-multipliers"
+    },
+    {
+     "level": 3,
+     "text": "6.3 Context-length pricing",
+     "id": "6-3-context-length-pricing"
+    },
+    {
+     "level": 3,
+     "text": "6.4 Tool-call overhead is priced too",
+     "id": "6-4-tool-call-overhead-is-priced-too"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill",
+   "title": "Spot, idle, and sandbox economics: the capacity lines of the bill",
+   "headings": [
+    {
+     "level": 3,
+     "text": "7.1 Spot / preemptible mechanics by cloud",
+     "id": "7-1-spot-preemptible-mechanics-by-cloud"
+    },
+    {
+     "level": 3,
+     "text": "7.2 Committed-use ladders and chip-hour ownership",
+     "id": "7-2-committed-use-ladders-and-chip-hour-ownership"
+    },
+    {
+     "level": 3,
+     "text": "7.3 Idle, warm pools, and CPU density",
+     "id": "7-3-idle-warm-pools-and-cpu-density"
+    },
+    {
+     "level": 3,
+     "text": "7.4 Levers that would move these prices (structural)",
+     "id": "7-4-levers-that-would-move-these-prices-structural"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "levers-what-would-have-to-change-to-move-the-price",
+   "title": "Levers: what would have to change to move the price",
+   "headings": [
+    {
+     "level": 3,
+     "text": "8.1 The multiplier table",
+     "id": "8-1-the-multiplier-table"
+    },
+    {
+     "level": 3,
+     "text": "8.2 Applying the levers in order",
+     "id": "8-2-applying-the-levers-in-order"
+    },
+    {
+     "level": 3,
+     "text": "8.3 What is conditional, not claimed",
+     "id": "8-3-what-is-conditional-not-claimed"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  }
+ ]
+}

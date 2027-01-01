@@ -1,0 +1,9 @@
+# Application taxonomy + realistic workflows | section: application-taxonomy | generated_at: 2027-01-01 | git: 5d9ff103
+Domain,Shipped,Pilot,Research prototype,Proposed,Irreversible-action risk,Human gate typical
+Financial risk,"yes (banks, payments)",yes,yes,yes,"high (payments, credit)",mandatory for irreversible steps
+Customer support,yes,yes,yes,yes,"medium (refunds, account changes)",confirmation before sensitive actions
+Medical,yes (documentation/admin),yes,"yes (CDS, imaging)",yes,high (patient safety),clinician signs everything
+Deep research,yes,yes,yes,yes,low–medium (cited output),review of citations/claims
+Hardware design (RTL),limited,yes,yes,yes,high (tapeout cost),expert review + formal checks
+Coding agents,yes,yes,yes,yes,medium (merged code),PR review; CI gates
+Security-bug finding,vendor tooling,yes,yes,yes,high (disclosure),maintainer validation; responsible disclosure

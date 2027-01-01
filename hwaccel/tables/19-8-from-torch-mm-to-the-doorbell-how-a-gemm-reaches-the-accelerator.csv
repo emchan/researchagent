@@ -1,0 +1,6 @@
+# 8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator | section: pytorch-gemm-dispatch-to-doorbell | generated_at: 2027-01-01 | git: 5d9ff103
+Layer,Decides,Cost per call
+Python → torch op,"arg boxing, dispatch key","~µs, amortized"
+Dispatcher (DispatchKeySet),backend kernel choice,"lookup, cached"
+Math library (cuBLAS/cuBLASLt),"tile shape, split-K, MMA family, epilogue",heuristic cache hit after first call
+Triton JIT (if Inductor chose it),tile/layout/pipeline decisions,first call compiles; cached on disk

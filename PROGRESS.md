@@ -3834,3 +3834,15 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   in hwaccel master table; all four sources noted this session (36kr HBM,
   PyTorch TLX, DigiTimes CXMT/Huawei, vLLM TPU) registered in disruptive's
   source watch-list with dated status lines.
+- 2027-01-01 — knowledge base (phases 1-4, no MCP; user directive "build up to
+  graph.json"): build_kb.py emits llms.txt (root + 12 projects), toc.json ×12,
+  search-index.json (406 items), tables/*.csv ×472, references.bib ×12 (833
+  entries), claims.jsonl ×9 (659 claims), kb/graph.json (2,042 nodes / 2,097
+  edges / broken_links=[]); JSON-LD (schema.org WebPage, dateGenerated from the
+  page's own generation stamp) injected into all13 page heads via
+  reader_controls.inject. Fixed en route: three dead cross-page anchors
+  (aihw #9→#8 cpu-roles after renumber, applications MTT link → appendix,
+  cpu-roles → disruptive deepdive-19 id) and isagent's section-id regex
+  (<section class="panel" id=…>) that had excluded it from the KB; graph linksTo
+  now resolve hand-anchors to their containing chapter. Directive recorded in
+  REPORTING.md; README gained a Machine-readable knowledge base section.

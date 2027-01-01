@@ -1,0 +1,6 @@
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 5d9ff103
+Aspect,NVIDIA UVM,Linux HMM (AMD)
+Address space,"UVA: one VA space, driver-managed residency",Shared CPU VA; device walks CPU page tables (SVM)
+Fault handling,"Driver migrates pages to the faulting side, retries",hmm_range_fault() populates/migrates (migrate_vma_* for device-private)
+Allocation API,"cudaMallocManaged, cudaMemAdvise*, prefetch",hipMallocManaged/__managed__; host new/malloc with XNACK+HMM (CDNA 2+)
+Coherence angle,Managed-access coherence under verification in tensorverify/,Same — migration/coherence semantics are the verification surface

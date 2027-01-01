@@ -1,0 +1,10 @@
+# 8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator | section: pytorch-gemm-dispatch-to-doorbell | generated_at: 2027-01-01 | git: 5d9ff103
+Component,Typical magnitude,What determines it
+First launch (context init),10–15 ms,"driver/context setup, once per process"
+Launch API call (CPU),~2–2.6 µs stable,"runtime+driver path, no syscall (mapped pushbuffer)"
+Doorbell + fetch + dispatch,~0.7–1 µs PCIe RT class,posted write vs non-posted read; BAR mapping (WC vs UC)
+HW scheduler queue,~µs; jumps to ~8 µs/launch at >16k blocks,"block count, channel/TSG contention"
+PCIe small transfer (1 KB H2D/D2H),~10–11 µs fixed,driver submit path + link round trip; then line rate
+Pure PCIe link round trip,~621 ns (nvbandwidth),"link gen/width, flow control, payload"
+Completion notify,sub-µs (poll) to ~µs (interrupt),"spin vs MSI-X, interrupt coalescing"
+Dependency/ordering,variable,"stream/graph ordering, device availability"

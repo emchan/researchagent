@@ -1,0 +1,11 @@
+# Figure: Transformer block (decoder). | section: overview-of-popular-llm-models | generated_at: 2027-01-01 | git: 5d9ff103
+Concept,Formula,Meaning
+Input embedding,x_t ∈ R^d,Token t becomes a dense vector x_t (a row of the embedding table).
+Positional encoding (RoPE),rotate pairs of x_t by angle ∝ t,"Intersection-free way to inject order: dimensions are rotated, so relative distance is preserved."
+Self-attention (one head),"Attention(Q,K,V) = softmax(QKᵀ / √d_k) · V","Each position mixes values from all (allowed) positions, weighted by query–key similarity."
+Feed-forward layer,FFN(x) = W2 · act(W1 · x),Per-token MLP; typically gated (SwiGLU): act = silu(gate) ⊙ up.
+Multi-head attention,MHA = Concat(head_1 … head_h) · W_O,"Heads run in parallel on different subspaces, then are re-mixed by one output projection."
+Residual connection,y = x + Sublayer(x),The sublayer learns a correction to its input; the identity path stabilises deep stacks.
+Normalization (RMSNorm),RMSNorm(x) = x / RMS(x) · γ,Rescales activations to unit RMS (no mean subtraction); pre-norm placement is the modern default.
+Next-token prediction,p(y_t | y_{<t}),Final logits z_t over the vocabulary give the next-token distribution.
+Cross-entropy loss,L = −Σ log p(y_t | y_{<t}),Training maximizes likelihood of the true next tokens; perplexity is its exponential.

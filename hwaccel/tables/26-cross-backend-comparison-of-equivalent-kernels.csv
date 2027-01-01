@@ -1,0 +1,9 @@
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 5d9ff103
+Kernel,NCCL (CUDA),RCCL (ROCm),Difference
+Low-latency LL,nccl/src/device/prims_ll.h,rccl/src/device/prims_ll.h,shared lineage; RCCL adds Navi4 LL enablement/tuning (9545ae0)
+LL128,prims_ll128.h,prims_ll128.h,NCCL tunes LL128 perf (22ee0247); AMD gates on 128B atomicity
+Simple,prims_simple.h,prims_simple.h,identical structure
+AllToAll,all_gather_v.h + sendrecv,"alltoall_gda.h, alltoall_pivot.h",AMD adds GPUDirect-Async (rocSHMEM) and pivot variants (27648b0)
+Algorithm-driven,NCCL general/; MSCCL msccl_interpreter.h (XML/MSCCLang),"msccl_kernel_impl.h, src/msccl.cc (RCCL's MSCCL++)",MSCCL is a CUDA/NCCL custom-algorithm runtime; RCCL ships the separate mscclpp implementation on ROCm
+Symmetric windows,"src/device/symmetric/, src/sym_kernels.cc, src/mnnvl.cc","src/device/symmetric/, src/sym_kernels.cc",RCCL adds AINIC (9f4651f) and amd-smi topology (cd745b1)
+EP dispatch,DeepEP NVLink/IBGDA (csrc/kernels/),"MoRI / MoRI-IO (pytorch fd770cc55b3, vllm 356cac99ce)","device-initiated transport on both, different NIC APIs"

@@ -1,0 +1,496 @@
+{
+ "project": "applications",
+ "title": "Applications & benchmarks for agentic AI — research report",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "executive-summary",
+   "title": "Executive summary",
+   "headings": []
+  },
+  {
+   "id": "application-taxonomy",
+   "title": "Application taxonomy + realistic workflows",
+   "headings": []
+  },
+  {
+   "id": "financial-risk",
+   "title": "Financial risk analysis",
+   "headings": []
+  },
+  {
+   "id": "customer-support",
+   "title": "Customer support",
+   "headings": []
+  },
+  {
+   "id": "medical",
+   "title": "Medical use cases",
+   "headings": []
+  },
+  {
+   "id": "deep-research",
+   "title": "Deep research",
+   "headings": []
+  },
+  {
+   "id": "hardware-design",
+   "title": "Hardware design",
+   "headings": []
+  },
+  {
+   "id": "coding-agents",
+   "title": "Coding agents",
+   "headings": []
+  },
+  {
+   "id": "security-bugs",
+   "title": "Finding security bugs",
+   "headings": []
+  },
+  {
+   "id": "terminal-bench",
+   "title": "Terminal-Bench",
+   "headings": []
+  },
+  {
+   "id": "tau-bench",
+   "title": "τ-bench / Tau Bench",
+   "headings": []
+  },
+  {
+   "id": "agentkernelarena",
+   "title": "AgentKernelArena",
+   "headings": []
+  },
+  {
+   "id": "other-applications-benchmarks",
+   "title": "Other applications + benchmarks",
+   "headings": []
+  },
+  {
+   "id": "agent-harness-tool-requirements",
+   "title": "Agent + harness + tool requirements",
+   "headings": []
+  },
+  {
+   "id": "verification-scoring",
+   "title": "Verification, scoring, reliability, and generalization",
+   "headings": []
+  },
+  {
+   "id": "failure-ledger",
+   "title": "Failure modes + bug / issue ledger",
+   "headings": []
+  },
+  {
+   "id": "safety-privacy-compliance",
+   "title": "Safety, privacy, policy, compliance, audit, human oversight",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Control patterns and where each is documented",
+     "id": "control-patterns-and-where-each-is-documented"
+    },
+    {
+     "level": 3,
+     "text": "Human oversight is a design artifact",
+     "id": "human-oversight-is-a-design-artifact"
+    },
+    {
+     "level": 3,
+     "text": "Privacy controls recur as architectural properties",
+     "id": "privacy-controls-recur-as-architectural-properties"
+    }
+   ]
+  },
+  {
+   "id": "compliance-regulation-design",
+   "title": "Compliance & regulation as design constraints",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Regulatory map: what binds, and what it forces",
+     "id": "regulatory-map-what-binds-and-what-it-forces"
+    },
+    {
+     "level": 3,
+     "text": "Design consequences that recur across regimes",
+     "id": "design-consequences-that-recur-across-regimes"
+    },
+    {
+     "level": 3,
+     "text": "Infrastructure consequences",
+     "id": "infrastructure-consequences"
+    },
+    {
+     "level": 3,
+     "text": "Patterns that make compliance cheaper",
+     "id": "patterns-that-make-compliance-cheaper"
+    },
+    {
+     "level": 3,
+     "text": "Open questions",
+     "id": "open-questions"
+    }
+   ]
+  },
+  {
+   "id": "cost-latency-deployment",
+   "title": "Cost, latency, deployment + operations",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What the record actually prices",
+     "id": "what-the-record-actually-prices"
+    },
+    {
+     "level": 3,
+     "text": "What every evaluation record should carry",
+     "id": "what-every-evaluation-record-should-carry"
+    }
+   ]
+  },
+  {
+   "id": "cross-project-implications",
+   "title": "Cross-project implications",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Ownership map",
+     "id": "ownership-map"
+    },
+    {
+     "level": 3,
+     "text": "Three evidence classes that never merge",
+     "id": "three-evidence-classes-that-never-merge"
+    },
+    {
+     "level": 3,
+     "text": "Conflict preservation, not conflict resolution",
+     "id": "conflict-preservation-not-conflict-resolution"
+    }
+   ]
+  },
+  {
+   "id": "isolation-substrate-choice",
+   "title": "Isolation substrate per application type — runc/Docker vs gVisor vs Firecracker/Kata (quantified)",
+   "headings": []
+  },
+  {
+   "id": "sandbox-escape-discussion",
+   "title": "How agents break out of sandboxes — vectors, disclosed incidents, mitigations",
+   "headings": []
+  },
+  {
+   "id": "references",
+   "title": "References + evidence appendix",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Open questions / unchecked",
+     "id": "open-questions-unchecked"
+    },
+    {
+     "level": 3,
+     "text": "Evidence vocabulary",
+     "id": "evidence-vocabulary"
+    }
+   ]
+  },
+  {
+   "id": "agent-crash-dumps-replay-recovery",
+   "title": "Crash dumps, record-and-replay, and state recovery for AI coding agents",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Training uses text, not memory images",
+     "id": "training-uses-text-not-memory-images"
+    },
+    {
+     "level": 3,
+     "text": "Use-time layer 1: the crashed program's dump",
+     "id": "use-time-layer-1-the-crashed-program-s-dump"
+    },
+    {
+     "level": 3,
+     "text": "Use-time layer 2: the agent's own state (record-and-replay / checkpoint)",
+     "id": "use-time-layer-2-the-agent-s-own-state-record-and-replay-checkpoint"
+    },
+    {
+     "level": 3,
+     "text": "The punchline: deterministic state is the difference between can and cannot debug",
+     "id": "the-punchline-deterministic-state-is-the-difference-between-can-and-cannot-debug"
+    },
+    {
+     "level": 3,
+     "text": "So, does the practice exist?",
+     "id": "so-does-the-practice-exist"
+    }
+   ]
+  },
+  {
+   "id": "rust-vs-cpp-agent-bug-finding",
+   "title": "Does Rust change how agents search for bugs vs C/C++?",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "The bug taxonomy shifts",
+     "id": "the-bug-taxonomy-shifts"
+    },
+    {
+     "level": 3,
+     "text": "The oracle shifts — and the borrow checker is not the bottleneck",
+     "id": "the-oracle-shifts-and-the-borrow-checker-is-not-the-bottleneck"
+    },
+    {
+     "level": 3,
+     "text": "The new agent failure mode: escape hatches that defeat safety",
+     "id": "the-new-agent-failure-mode-escape-hatches-that-defeat-safety"
+    },
+    {
+     "level": 3,
+     "text": "unsafe becomes the targeted hunt",
+     "id": "unsafe-becomes-the-targeted-hunt"
+    },
+    {
+     "level": 3,
+     "text": "Concurrency: races eliminated, deadlocks remain",
+     "id": "concurrency-races-eliminated-deadlocks-remain"
+    },
+    {
+     "level": 3,
+     "text": "What the search loop looks like in each language",
+     "id": "what-the-search-loop-looks-like-in-each-language"
+    },
+    {
+     "level": 3,
+     "text": "The practical upshot for agent harnesses",
+     "id": "the-practical-upshot-for-agent-harnesses"
+    }
+   ]
+  },
+  {
+   "id": "security-backporting-matrix",
+   "title": "The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1. Introduction: the asymmetry between making and verifying",
+     "id": "1-introduction-the-asymmetry-between-making-and-verifying"
+    },
+    {
+     "level": 4,
+     "text": "1.1 Key findings",
+     "id": "1-1-key-findings"
+    },
+    {
+     "level": 4,
+     "text": "1.2 Scope and evidence conventions",
+     "id": "1-2-scope-and-evidence-conventions"
+    },
+    {
+     "level": 3,
+     "text": "2. Bugs: industrial discovery and a shifting defect distribution",
+     "id": "2-bugs-industrial-discovery-and-a-shifting-defect-distribution"
+    },
+    {
+     "level": 4,
+     "text": "2.1 Discovery at machine scale",
+     "id": "2-1-discovery-at-machine-scale"
+    },
+    {
+     "level": 4,
+     "text": "2.2 AI-generated code changes the defect distribution",
+     "id": "2-2-ai-generated-code-changes-the-defect-distribution"
+    },
+    {
+     "level": 4,
+     "text": "2.3 From code similarity to executable evidence",
+     "id": "2-3-from-code-similarity-to-executable-evidence"
+    },
+    {
+     "level": 4,
+     "text": "2.4 Exploitation pressure as a measured proxy",
+     "id": "2-4-exploitation-pressure-as-a-measured-proxy"
+    },
+    {
+     "level": 3,
+     "text": "3. Backporting: from agent-generated patches to verified backports",
+     "id": "3-backporting-from-agent-generated-patches-to-verified-backports"
+    },
+    {
+     "level": 4,
+     "text": "3.1 Auto-backporting is now an agent task",
+     "id": "3-1-auto-backporting-is-now-an-agent-task"
+    },
+    {
+     "level": 4,
+     "text": "3.2 Why high porting rates do not close the problem",
+     "id": "3-2-why-high-porting-rates-do-not-close-the-problem"
+    },
+    {
+     "level": 4,
+     "text": "3.3 Why the target stack is not one machine",
+     "id": "3-3-why-the-target-stack-is-not-one-machine"
+    },
+    {
+     "level": 4,
+     "text": "3.4 The matrix as the unit of verification",
+     "id": "3-4-the-matrix-as-the-unit-of-verification"
+    },
+    {
+     "level": 4,
+     "text": "3.5 A workload model: B ≈ P_vuln × N_vuln",
+     "id": "3-5-a-workload-model-b-pvuln-nvuln"
+    },
+    {
+     "level": 3,
+     "text": "4. Verification is not one thing: a taxonomy and the gap",
+     "id": "4-verification-is-not-one-thing-a-taxonomy-and-the-gap"
+    },
+    {
+     "level": 4,
+     "text": "4.1 Six distinct jobs",
+     "id": "4-1-six-distinct-jobs"
+    },
+    {
+     "level": 4,
+     "text": "4.2 Formal proof: kernel checking is necessary but not sufficient",
+     "id": "4-2-formal-proof-kernel-checking-is-necessary-but-not-sufficient"
+    },
+    {
+     "level": 4,
+     "text": "4.3 Independent LLM audit and the policy-integrity problem",
+     "id": "4-3-independent-llm-audit-and-the-policy-integrity-problem"
+    },
+    {
+     "level": 4,
+     "text": "4.4 The gap in one sentence",
+     "id": "4-4-the-gap-in-one-sentence"
+    },
+    {
+     "level": 4,
+     "text": "4.5 When verification fails: three documented cases",
+     "id": "4-5-when-verification-fails-three-documented-cases"
+    },
+    {
+     "level": 3,
+     "text": "5. Hardware affinity: dense CPUs, GPUs, IPUs/DPUs, memory, and architecture choice",
+     "id": "5-hardware-affinity-dense-cpus-gpus-ipus-dpus-memory-and-architecture-choice"
+    },
+    {
+     "level": 4,
+     "text": "5.1 A workload-to-hardware map",
+     "id": "5-1-a-workload-to-hardware-map"
+    },
+    {
+     "level": 4,
+     "text": "5.2 Dense versus high-clock CPUs",
+     "id": "5-2-dense-versus-high-clock-cpus"
+    },
+    {
+     "level": 4,
+     "text": "5.3 The GPU and accelerator question",
+     "id": "5-3-the-gpu-and-accelerator-question"
+    },
+    {
+     "level": 4,
+     "text": "5.4 IPUs and DPUs: enforcement the agent cannot rewrite",
+     "id": "5-4-ipus-and-dpus-enforcement-the-agent-cannot-rewrite"
+    },
+    {
+     "level": 4,
+     "text": "5.5 Memory capacity, snapshots, and the case for a warm snapshot tier",
+     "id": "5-5-memory-capacity-snapshots-and-the-case-for-a-warm-snapshot-tier"
+    },
+    {
+     "level": 4,
+     "text": "5.6 Confidential computing and the isolation ladder",
+     "id": "5-6-confidential-computing-and-the-isolation-ladder"
+    },
+    {
+     "level": 4,
+     "text": "5.7 Architecture neutrality: x86-64, Arm, and RISC-V",
+     "id": "5-7-architecture-neutrality-x86-64-arm-and-risc-v"
+    },
+    {
+     "level": 4,
+     "text": "5.8 Energy and economics",
+     "id": "5-8-energy-and-economics"
+    },
+    {
+     "level": 4,
+     "text": "5.9 Measured characteristics of a backtesting harness",
+     "id": "5-9-measured-characteristics-of-a-backtesting-harness"
+    },
+    {
+     "level": 3,
+     "text": "6. Design implications: a vendor-neutral verification cell",
+     "id": "6-design-implications-a-vendor-neutral-verification-cell"
+    },
+    {
+     "level": 4,
+     "text": "6.1 Reference architecture",
+     "id": "6-1-reference-architecture"
+    },
+    {
+     "level": 4,
+     "text": "6.2 The secure-agent contract",
+     "id": "6-2-the-secure-agent-contract"
+    },
+    {
+     "level": 4,
+     "text": "6.3 A staged validation programme",
+     "id": "6-3-a-staged-validation-programme"
+    },
+    {
+     "level": 4,
+     "text": "6.4 Benchmarking and evidence standards",
+     "id": "6-4-benchmarking-and-evidence-standards"
+    },
+    {
+     "level": 4,
+     "text": "6.5 Maturity-tiered sourcing and engagement levels",
+     "id": "6-5-maturity-tiered-sourcing-and-engagement-levels"
+    },
+    {
+     "level": 3,
+     "text": "7. Open gaps and research agenda",
+     "id": "7-open-gaps-and-research-agenda"
+    },
+    {
+     "level": 3,
+     "text": "8. Conclusion",
+     "id": "8-conclusion"
+    },
+    {
+     "level": 3,
+     "text": "Appendix A. Evidence quality, limitations, and how to read the numbers",
+     "id": "appendix-a-evidence-quality-limitations-and-how-to-read-the-numbers"
+    },
+    {
+     "level": 3,
+     "text": "Appendix B. Selected open artefacts and availability",
+     "id": "appendix-b-selected-open-artefacts-and-availability"
+    },
+    {
+     "level": 3,
+     "text": "Appendix C. References",
+     "id": "appendix-c-references"
+    }
+   ]
+  }
+ ]
+}

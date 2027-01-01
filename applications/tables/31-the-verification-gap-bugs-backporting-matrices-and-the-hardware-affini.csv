@@ -1,0 +1,9 @@
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 5d9ff103"
+Dimension,x86-64,Arm,RISC-V
+Legacy binary compatibility,Strongest for the existing enterprise and OT estate,Varies; legacy x86 binaries require translation or replacement,Limited; most code must be rebuilt or ported
+Dense many-core and high-clock options,Broad server range,Broad range across designs,Growing; fewer high-end server options in 2026
+Vector and feature-path variation,MMX/SSE/AVX2/AVX-512/AVX10 generations; rich CPUID dispatch surface,NEON plus SVE/SVE2; implementation-specific widths,RVV; extensible ISA profiles
+Hardware memory tagging,"Spec'd (MTT v1.0, Intel+AMD, Dec 2026); no shipping parts",Arm MTE shipping in some designs; not universal,Emerging
+Confidential computing and attestation,Mature confidential-VM offerings across several generations,Maturing server confidential-compute offerings,Emerging; active research and early designs
+Open ISA and verifiable trust core,Microcode-heavy; ISA proprietary,Licensed architecture; implementation detail varies,Open ISA; small verifiable cores and open root-of-trust designs are practical [39]
+Server software and tooling ecosystem,Deepest for legacy enterprise stacks,Strong and growing for cloud-native workloads,Smaller; toolchain and distro support improving

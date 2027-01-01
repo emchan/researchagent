@@ -1,0 +1,15 @@
+# llm — LLM Research Report (2026) — A Living Survey
+
+> Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Chapter 1 — Overview of Popular LLM Models](index.html#overview-of-popular-llm-models)
+- [Chapter 2 — The Evolution of LLMs](index.html#model-evolution-timeline)
+- [Chapter 3 — Where LLMs Are Headed](index.html#current-limits-and-research-directions)
+- [How LLM evolution evolves hardware](index.html#hardware-coevolution)
+- ["The agent is dumber": numerics, rounding, and cross-backend divergence](index.html#numerics-rounding-divergence)
+- [Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming](index.html#latent-steering-activation-engineering)
+- [Refs](index.html#references)

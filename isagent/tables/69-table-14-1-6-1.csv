@@ -1,0 +1,3 @@
+# Table 14.1.6.1: | section: ch13 | generated_at: 2027-01-01 | git: 5d9ff103
+Field,Bits,Meaning,Source (file + symbol/line)
+16-bit instructions,opcode nibble/byte + operand fields,SH4 uses 16-bit instructions; the top bits select the opcode class,opcodes/sh-opc.h:27/103/199 opcode enums [verified]; opcodes/sh-dis.c — [not-checked] line anchors; resolution path: read sh-dis.c tables

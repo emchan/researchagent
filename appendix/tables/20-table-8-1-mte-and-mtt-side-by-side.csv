@@ -1,0 +1,9 @@
+# Table 8.1: MTE and MTT side by side | section: 8-hardware-memory-tagging-locks-and-keys-for-memory-safety | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,Arm MTE,x86 MTT
+Tag width,4 bits,4 bits
+Granularity,16 bytes,"16 or 64 bytes, per address-space half"
+Pointer tag location,top byte (Top-Byte-Ignore),"bits 60:57, bit 63 selects half"
+Tag storage,hidden physical tag region,flat tag table in virtual memory
+Check trigger,every tagged access when enabled,opt-in: {ct} prefix or CHK* instructions
+Modes,tagged/untagged mappings,"off / mask-only / store-only / load+store, per half"
+Status (2026-12),"shipping (Armv8.5-A, Android)",spec v1.0 published; no silicon announced

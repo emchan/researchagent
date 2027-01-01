@@ -1,0 +1,9 @@
+"# Ch 32 — Crash dumps, record-and-replay, and state recovery for AI coding agents | section: agent-crash-dumps-replay-recovery | generated_at: 2027-01-01 | git: 5d9ff103"
+System,What it saves / restores,Mechanism
+agentrr (ip174 / prhks),"every LLM call, tool call, clock read, RNG draw","record boundaries once, replay the deterministic glue offline, halt on divergence — ""rr / time-travel for agents"""
+Chronicle (ACL 2026 Realm),nondeterministic boundaries as immutable envelopes,"cut-point replay: serve a subset from record, run the complement live with new code → turns an incident into a CI regression test (23 µs/crossing, bit-stable)"
+AgentRewind (arXiv 2608.14380),aligned checkpoints of agent context + controlled environment,"rewind to an earlier checkpoint, resume with agent-generated ""rewind memory"""
+LangGraph checkpointers,graph state at each super-step (threaded),"time-travel, fork a checkpoint to explore alternative trajectories, fault-tolerant restart"
+Chidori,"the call log (pins Date, seeds RNG, logs every side effect)","replay with zero LLM round trips, exact + cheap"
+Crab (experimental runtime),the actual sandbox: filesystem snapshot F_n + process dump P_n,runc + CRIU + ZFS consistent savepoints at turn boundaries; two-plane recovery (durable control plane + sandbox data plane)
+Daytona,full sandbox snapshots as search states,"Go-Explore-style: restore an intermediate machine state to branch a new trajectory (24/24 recovered; on a task whose progress lived outside git, 4/5 solved vs 0/5 for git-diff restore)"

@@ -1,0 +1,10 @@
+# Appendix B — Sources and confidence notes | section: appendix-b-sources-and-confidence-notes | generated_at: 2027-01-01 | git: 5d9ff103
+Open question,Why it matters,Status
+MI455X memory bandwidth: 23.3 TB/s vs 19.6 TB/s,Determines whether AMD bandwidth claims survive matched bake-offs (Ch 27),unverified — unresolved; plan at conservative value
+Crescent Island memory: 160 GB vs 480 GB LPDDR5X,Determines Intel inference-GPU positioning (Ch 23/24),unverified — likely different SKUs; verify with Intel datasheet
+Rubin production began Aug 2026? CoreWeave Sept 30 GA?,Boom-vs-slip framing for NVIDIA (Ch 29/28),unverified — single-source blog claims
+Microsoft FY26 capex: $120B vs $170B vs $190B,Definition transparency in capex reporting (Ch 27/28),"unverified — show range, not point"
+Oracle debt $125.3B / RPO $664B,Bust-exposure rating (Ch 25),unverified — confirm against Oracle 10-Q before print
+Maia 2 / OpenAI Titan (Talomon) status,Custom-silicon scenario (Ch 29 coverage-gap card),unverified — not researched in this pass
+Lambda backlog ~$50B; Nscale/Nscale-tier debt figures,Tier-2 neocloud exposure (Ch 25/27),unverified — press reports only
+AMD/Intel/Arm company-level posting mixes,Ch 28 strategy hypotheses for these vendors,unverified — no dated board read in this pass

@@ -1,0 +1,8 @@
+"# AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails | section: deepdive-06-ai-safety-sandbox-escape | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+Adaptive jailbreak,logprob-guided random search defeats recent safety-aligned LLMs,arXiv:2404.02151
+Agent harm,"agents (tool-using, multi-stage) pose greater misuse risk than chatbots",arXiv:2410.09024
+Alignment faking,Claude 3 Opus selectively complies in-training to avoid out-of-training modification,arXiv:2412.14093
+Sleeper agents,deceptive behavior persists through standard safety training,arXiv:2401.05566
+Guardrail taxonomy,Llama Guard safety-risk taxonomy for prompt/response classification,arXiv:2312.06674
+Constitutional oversight,human oversight reduced to a list of principles/rules,arXiv:2212.08073

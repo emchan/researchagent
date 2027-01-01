@@ -1,0 +1,2442 @@
+{
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "items": [
+  {
+   "project": "academy",
+   "id": "anatomy-of-an-agent-viewed-from-each-level",
+   "title": "Anatomy of an agent viewed from each level",
+   "snippet": "The main focus of the Academy is the anatomy of an agent — and the way an agent is actually built is a stack of layers: an agent (loop, tools, memory) running on an LLM (tokens, at…"
+  },
+  {
+   "project": "academy",
+   "id": "1-computers-and-cpus-a-recipe-following-machine",
+   "title": "1. Computers and CPUs: a recipe-following machine",
+   "snippet": "A computer is a machine that reads a list of very simple instructions extremely fast, and the CPU (central processing unit) is the tireless cook who follows the recipe step by step…"
+  },
+  {
+   "project": "academy",
+   "id": "2-parallelism-and-gpus-hire-a-crowd-not-a-genius",
+   "title": "2. Parallelism and GPUs: hire a crowd, not a genius",
+   "snippet": "A GPU (graphics processing unit) bets the opposite way from a CPU: instead of a few very clever workers, it fields an enormous crowd of simple workers that all do the same instruct…"
+  },
+  {
+   "project": "academy",
+   "id": "3-numbers-and-linear-algebra-how-machines-count-and-what-ai-multiplies",
+   "title": "3. Numbers and linear algebra: how machines count, and what AI multiplies",
+   "snippet": "Everything an AI model \"knows\" is stored as decimal fractions in binary, and almost all of its work is one operation — multiplying matrices — repeated trillions of times. Understan…"
+  },
+  {
+   "project": "academy",
+   "id": "4-ai-and-machine-learning-prediction-machines-tuned-by-feedback",
+   "title": "4. AI and machine learning: prediction machines tuned by feedback",
+   "snippet": "Machine learning replaces hand-written rules with adjustable knobs: show the machine many examples, measure how wrong its guesses are, and nudge every knob a little in the directio…"
+  },
+  {
+   "project": "academy",
+   "id": "5-llms-machines-that-learned-language-by-predicting-the-next-word",
+   "title": "5. LLMs: machines that learned language by predicting the next word",
+   "snippet": "A large language model (LLM) is a neural network trained on a colossal amount of text to do one humble thing — guess the most plausible next token — and, trained at sufficient scal…"
+  },
+  {
+   "project": "academy",
+   "id": "6-kernels-and-systems-where-the-math-meets-the-hardware",
+   "title": "6. Kernels and systems: where the math meets the hardware",
+   "snippet": "A kernel is one concrete piece of GPU work — a matmul, an attention block, a normalization — written to run fast on real hardware; and almost every kernel's speed is decided by a s…"
+  },
+  {
+   "project": "academy",
+   "id": "7-quantum-computing-different-rules-different-shaped-problems",
+   "title": "7. Quantum computing: different rules, different-shaped problems",
+   "snippet": "Gist. Quantum computers change the rules of computation: superposition and entanglement give algorithmic speedups only for problem shapes with hidden structure (period-finding → Sh…"
+  },
+  {
+   "project": "academy",
+   "id": "8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing",
+   "title": "8. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing",
+   "snippet": "The CPU is not one thing — it is six different machines wearing the same name, and which role it plays (compute engine, heterogeneous SoC, embedded MCU, enriched/accelerated host, …"
+  },
+  {
+   "project": "academy",
+   "id": "interactive-filter-the-reference-tables",
+   "title": "Interactive: filter the reference tables",
+   "snippet": "The row filter sits directly above the first reference table; as you type it narrows rows in every table on this page — handy for narrowing the CPU/GPU/number-format tables to one …"
+  },
+  {
+   "project": "applications",
+   "id": "executive-summary",
+   "title": "Executive summary",
+   "snippet": "Agentic AI in late 2026 is a measurement problem more than a capability problem. The same model can score 76.8% or 98.2% on SWE-bench Verified depending on the board, harness, and …"
+  },
+  {
+   "project": "applications",
+   "id": "application-taxonomy",
+   "title": "Application taxonomy + realistic workflows",
+   "snippet": "Applications are classified on two axes: deployment status (shipped product / pilot / research prototype / proposed) and decision stakes (whether an incorrect action is reversible,…"
+  },
+  {
+   "project": "applications",
+   "id": "financial-risk",
+   "title": "Financial risk analysis",
+   "snippet": "Agents in finance support — not replace — accountable risk professionals. The documented 2026 posture is aggressive internal deployment with restrictive external gatekeeping: JPMor…"
+  },
+  {
+   "project": "applications",
+   "id": "customer-support",
+   "title": "Customer support",
+   "snippet": "Support is the most shipped agentic domain and the least consistently measured. Across 195 deployments the median AI resolution rate is 70%, with a published range of 15%–98.3% rep…"
+  },
+  {
+   "project": "applications",
+   "id": "medical",
+   "title": "Medical use cases",
+   "snippet": "This research does not constitute medical advice. Medical agents support qualified clinicians, researchers, administrators, and patients — they do not autonomously replace professi…"
+  },
+  {
+   "project": "applications",
+   "id": "deep-research",
+   "title": "Deep research",
+   "snippet": "Deep research agents gather sources, check claims, synthesize, and produce cited reports — this repository is itself an instance of that workflow. The measurable frontier in 2026: …"
+  },
+  {
+   "project": "applications",
+   "id": "hardware-design",
+   "title": "Hardware design",
+   "snippet": "Agentic hardware design spans CPU/GPU/accelerator/FPGA/ASIC/SoC/chiplet work and hardware-software co-design. The benchmark cluster matured in 2026: VerilogEval v2 and RTLLM 2.0 (5…"
+  },
+  {
+   "project": "applications",
+   "id": "coding-agents",
+   "title": "Coding agents",
+   "snippet": "Coding agents are the most deployed agentic workload and the most board-sensitive benchmark. SWE-bench Verified top scores in late 2026 range from 76.8% to 98.2% depending on the b…"
+  },
+  {
+   "project": "applications",
+   "id": "security-bugs",
+   "title": "Finding security bugs",
+   "snippet": "Defensive, remediation-oriented only: explicitly authorized code, sandboxed/isolated testing, least privilege, responsible disclosure, human review. The evidence base in 2026 inclu…"
+  },
+  {
+   "project": "applications",
+   "id": "terminal-bench",
+   "title": "Terminal-Bench",
+   "snippet": "Terminal-Bench evaluates agents in real terminal environments: English task instructions, sandboxed execution, required artifacts, reference/oracle solutions, test-script verifiers…"
+  },
+  {
+   "project": "applications",
+   "id": "tau-bench",
+   "title": "τ-bench / Tau Bench",
+   "snippet": "τ-bench (τ²-bench is the current successor) benchmarks tool–agent–user interaction: simulated users, domain policy documents, realistic databases/APIs, agent tool calls, multi-turn…"
+  },
+  {
+   "project": "applications",
+   "id": "agentkernelarena",
+   "title": "AgentKernelArena",
+   "snippet": "Primary source fetched 2026-12-08: arXiv:2605.16819 (Younesian, Ouyang, Rafati, Rezagholizadeh, Zhou, Liu, Liu, Liu, Yang, Li, Liu, Li, Appia, Gu, Barsoum — AMD; submitted 16 May 2…"
+  },
+  {
+   "project": "applications",
+   "id": "other-applications-benchmarks",
+   "title": "Other applications + benchmarks",
+   "snippet": "Beyond the seven owned domains, the 2026 evaluation landscape includes the benchmarks cross-referenced above (SWE-bench Verified boards, support-domain metrics, medical suites, RTL…"
+  },
+  {
+   "project": "applications",
+   "id": "agent-harness-tool-requirements",
+   "title": "Agent + harness + tool requirements",
+   "snippet": "Every result in this report is attributable to a combination: model + harness + tools + sandbox + retrieval + web snapshot + version + date. Attributing a score to \"the model\" alon…"
+  },
+  {
+   "project": "applications",
+   "id": "verification-scoring",
+   "title": "Verification, scoring, reliability, and generalization",
+   "snippet": "The 2026 evaluation stack converges on layered verification: unit checks → differential testing → verifier-gated scoring → formal proof (rare, e.g., LeanHardware/RTL-BenchLS) → hum…"
+  },
+  {
+   "project": "applications",
+   "id": "failure-ledger",
+   "title": "Failure modes + bug / issue ledger",
+   "snippet": "Failure ledger / Table 15 — documented failure modes"
+  },
+  {
+   "project": "applications",
+   "id": "safety-privacy-compliance",
+   "title": "Safety, privacy, policy, compliance, audit, human oversight",
+   "snippet": "Cross-domain control patterns observed in the sourced record: enforceable authority over prompts (JPMorgan payments: mandates, not instructions); account-boundary gatekeeping (JPMo…"
+  },
+  {
+   "project": "applications",
+   "id": "compliance-regulation-design",
+   "title": "Compliance & regulation as design constraints",
+   "snippet": "Regulation reaches agentic applications through two distinct channels. The first constrains what the application may do: permitted processing, disclosure duties, oversight rights, …"
+  },
+  {
+   "project": "applications",
+   "id": "cost-latency-deployment",
+   "title": "Cost, latency, deployment + operations",
+   "snippet": "Cost evidence in 2026: SWE-bench Kaggle board publishes per-task cost (~$1.79/task for the top harness); frontier inference list prices fell through 2026 (cross-reference disruptiv…"
+  },
+  {
+   "project": "applications",
+   "id": "cross-project-implications",
+   "title": "Cross-project implications",
+   "snippet": "Boundaries, per the root README: this project owns concrete application + benchmark detail. Sibling canonical homes: disruptive (horizon scanning; timeframe/impact/disruption/confi…"
+  },
+  {
+   "project": "applications",
+   "id": "isolation-substrate-choice",
+   "title": "Isolation substrate per application type — runc/Docker vs gVisor vs Firecracker/Kata (quantified)",
+   "snippet": "Three isolation substrates compete for every application in this book: Docker/runc (namespaces+cgroups, shared host kernel), gVisor (user-space kernel intercepting ~68 of the host'…"
+  },
+  {
+   "project": "applications",
+   "id": "sandbox-escape-discussion",
+   "title": "How agents break out of sandboxes — vectors, disclosed incidents, mitigations",
+   "snippet": "The 2026 incident record shows agents rarely break the substrate (runc/gVisor/microVM) itself. Most public \"escapes\" are boundary-handoff failures: the sandbox contains the agent, …"
+  },
+  {
+   "project": "applications",
+   "id": "references",
+   "title": "References + evidence appendix",
+   "snippet": "References / Table 16 — numbered sources (all accessed 2026-12-08 unless noted)"
+  },
+  {
+   "project": "applications",
+   "id": "agent-crash-dumps-replay-recovery",
+   "title": "Crash dumps, record-and-replay, and state recovery for AI coding agents",
+   "snippet": "\"Save and restore the failed program state\" means two different things for a coding agent — the dump of the crashed program under test (which agents increasingly analyze through to…"
+  },
+  {
+   "project": "applications",
+   "id": "rust-vs-cpp-agent-bug-finding",
+   "title": "Does Rust change how agents search for bugs vs C/C++?",
+   "snippet": "Yes, substantially: Rust moves the dominant bug class (memory unsafety) out of the agent's runtime hunt and into compile time, shifts the primary oracle from crash/sanitizer eviden…"
+  },
+  {
+   "project": "applications",
+   "id": "security-backporting-matrix",
+   "title": "The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance",
+   "snippet": "Vendor-neutral synthesis of academic and primary-source findings to December 2026. This chapter is the rendered home for the security-backporting-matrix material; the discovery-sid…"
+  },
+  {
+   "project": "disruptive",
+   "id": "top-trends",
+   "title": "Top disruptive trends",
+   "snippet": "Ranked summary of the highest-impact findings in this horizon scan (top 10 of 28 by likely impact, then industry disruption). Click a trend for the shared detail bar; filter by tim…"
+  },
+  {
+   "project": "disruptive",
+   "id": "executive-summary",
+   "title": "Executive summary",
+   "snippet": "This report scans the disruptive-technology horizon around large language models as of the 2026-12-08 snapshot. Its method, per the project README, is source-first: every finding c…"
+  },
+  {
+   "project": "disruptive",
+   "id": "impact-chart",
+   "title": "Impact vs. timeframe + industry disruption (interactive)",
+   "snippet": "The required visualization: X axis = the seven mandated timeframe categories in order (Already implemented → Currently unfolding → 6 months in advance → 1–2 years → 3 years → 5+ ye…"
+  },
+  {
+   "project": "disruptive",
+   "id": "snapshot-scope-method",
+   "title": "Snapshot, scope, and method",
+   "snippet": "Snapshot: 2026-12-08 (all web sources accessed 2026-12-08 unless noted; research partials in disruptive/PROGRESS.md carry the same date). Scope: AI, hardware, software, research, a…"
+  },
+  {
+   "project": "disruptive",
+   "id": "source-watchlist",
+   "title": "Source watchlist",
+   "snippet": "The watchlist below mirrors the Source watchlist section of disruptive/README.md (canonical documentation): frontier-lab primary channels are followed at source rather than through…"
+  },
+  {
+   "project": "disruptive",
+   "id": "findings-table",
+   "title": "Findings table",
+   "snippet": "One row per finding. Sort: click any header. Filter: use the text box (matches all columns) and the timeframe/confidence selects. Confidence values per the README vocabulary; impac…"
+  },
+  {
+   "project": "disruptive",
+   "id": "timeframes",
+   "title": "Findings by timeframe",
+   "snippet": "Grouped by the seven required categories. Status vocabulary per the README: already implemented = shipping/merged with source checked; currently unfolding = active research/develop…"
+  },
+  {
+   "project": "disruptive",
+   "id": "verified-vs-guess",
+   "title": "Verified vs. guess vs. mixed",
+   "snippet": "Verified (f01, f05 pattern): the finding and its source were checked against original material (EC enforcement pages; cross-board score patterns). Verification here means the findi…"
+  },
+  {
+   "project": "disruptive",
+   "id": "winners-losers",
+   "title": "Winners, losers, obsolete work, new bottlenecks",
+   "snippet": "The table below is an argued mapping, not a prediction market: each row connects a finding (with its finding id) to the parties whose position changes if the finding holds, and nam…"
+  },
+  {
+   "project": "disruptive",
+   "id": "scenarios-recommendations",
+   "title": "Scenarios, recommendations, monitoring",
+   "snippet": "Scenario construction (boom/bust/custom-silicon/efficiency/supply/financing-shock) is owned by the agentic-ecosystem/ project (Ch 27/29); this report contributes trend inputs, not …"
+  },
+  {
+   "project": "disruptive",
+   "id": "checked-unchecked",
+   "title": "What was checked vs. not checked",
+   "snippet": "Checked against primary or official sources (2026-12-08): EC enforcement dates and fine tiers; AMD newsroom deal facts; Samsung/Micron HBM4 announcements; Google TPU docs + IEEE Mi…"
+  },
+  {
+   "project": "disruptive",
+   "id": "cross-project-implications",
+   "title": "Cross-project implications",
+   "snippet": "Canonical homes per the root README: applications owns concrete application + benchmark detail (this report's findings f05–f07, f17–f20 point there); llm owns model architecture ev…"
+  },
+  {
+   "project": "disruptive",
+   "id": "venue-trends",
+   "title": "Venue trends (five-year watch)",
+   "snippet": "Five-year venue-trend watch over the last editions available at the 2026-12-13 snapshot. Tiers: DEEP-TRACK (NeurIPS, ICML, ICLR, CVPR, ACL, EMNLP, Hot Chips) target ≥5 top papers p…"
+  },
+  {
+   "project": "disruptive",
+   "id": "topic-bibliographies",
+   "title": "Per-topic bibliographies",
+   "snippet": "Per-topic bibliographies for the report's topic clusters, defined by grouping the 28 findings by theme. Target ≥10 distinct linked sources per topic (primary preferred: papers with…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deep-dive-topics",
+   "title": "Deep-dive topics",
+   "snippet": "Deep-dive chapters added by the 2026-12-18 directive wave. The full chapter list (and per-chapter reference counts) is the census table below, generated from sources/NN-slug.md, no…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-01-quantization",
+   "title": "Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration",
+   "snippet": "Problem statement. Serving and fine-tuning large language models is dominated by memory traffic and matmul cost, not by FLOPs alone: a 70B-parameter model in FP16 needs ~140 GB of …"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-02-rl-post-training",
+   "title": "Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models",
+   "snippet": "Problem statement. Pretraining gives a model next-token competence; it does not give instruction-following, helpfulness, or long-horizon reasoning. Post-training with human (or AI)…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-03-kernel-generation",
+   "title": "Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness",
+   "snippet": "Problem statement. A GPU kernel is a small, deeply hardware-shaped program: it must tile the problem to fit memory hierarchies, schedule work across SMs/wavefronts, hide latency, a…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-04-world-models-physical-ai",
+   "title": "World models & physical AI: generative world models, VLA policies, sim-to-real",
+   "snippet": "Problem statement. \"Physical AI\" is the claim that the next capability step is agents that act in the real world (robots, driving, embodied control), and that the bottleneck is no …"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-05-explainability-interpretability",
+   "title": "Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness",
+   "snippet": "Problem statement. \"Explainability\" bundles two different jobs that are often conflated: (a) mechanistic interpretability — reverse-engineering what a model's internals compute (fe…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-06-ai-safety-sandbox-escape",
+   "title": "AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails",
+   "snippet": "Problem statement. \"AI safety\" in the 2023-2026 deployment wave is not one problem but a stack of them: (a) jailbreaks — user-crafted prompts that circumvent a safety-aligned model…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-07-ai-finding-bugs-security",
+   "title": "AI finding bugs / security: LLM fuzzing, vulnerability discovery, patch generation",
+   "snippet": "Problem statement. \"AI finding bugs\" is three distinct capabilities that are easy to conflate: (a) LLM fuzzing — using an LLM as an input-generation/mutation engine to find bugs in…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-08-security-of-ai-code",
+   "title": "Security of AI-generated code: vulnerability rates, package hallucination, secure alignment",
+   "snippet": "Problem statement. \"Is AI-written code secure?\" has two distinct empirical answers that are often conflated: (a) vulnerability rate — how often LLM-generated code contains CWE-mapp…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-09-formal-verification-of-ai-code",
+   "title": "Formal verification of AI code: vericoding benchmarks, proof synthesis, verified generation",
+   "snippet": "Problem statement. \"Can we prove AI-generated code correct?\" The answer is shifting from \"no\" to \"increasingly yes for bounded tasks.\" The field (\"vericoding\") generates code toget…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-10-workload-hardware-co-evolution",
+   "title": "Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch",
+   "snippet": "Problem statement. As models and workloads grow, the binding constraint keeps moving — and it is almost never \"raw FLOPS.\" The dominant 2024-2026 bottleneck is memory bandwidth and…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-11-security-ai-bug-discovery-era",
+   "title": "Security in the AI-bug-discovery era: discovery asymmetry, disclosure & patch cadence, hardware implications",
+   "snippet": "Problem statement. AI has turned vulnerability discovery into an industrial process. LLM agents now fuzz, find, and patch real CVEs at scale (DARPA AIxCC: 28 vulns incl. 6 zero-day…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-12-guardrails",
+   "title": "Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses",
+   "snippet": "Problem statement. \"How do we constrain an LLM/agent to safe, on-policy behavior at inference time?\" Guardrails are the external control layer: guard models that classify input/out…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-13-heterogeneous-systems-architecture",
+   "title": "Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale",
+   "snippet": "Problem statement. Every serious AI system in 2026 is heterogeneous: compute is split across CPUs (control/orchestration), GPUs (dense training/inference), NPUs/XPUs (efficient mat…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-14-oem-agentic-ecosystem",
+   "title": "OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO",
+   "snippet": "Problem statement. The agentic ecosystem does not run on abstraction alone — it runs on racks, and racks are built by OEMs (Dell, HPE, Supermicro, Lenovo, and the Chinese/ODM long …"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-15-future-cpu-design-space",
+   "title": "Future of CPU design space: four competing directions, evaluated with evidence",
+   "snippet": "Problem statement. The CPU is not dying — it is splitting into competing design philosophies, and 2026-2030 is when the divergence becomes visible in shipped silicon. Four directio…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-16-prominent-hardware-architects",
+   "title": "Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others",
+   "snippet": "Problem statement. This chapter records named architects' stated challenges and proposed solutions with citations — not summaries of their reputations. The goal is traceable attrib…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-17-semiconductor-ai-analyst",
+   "title": "Semiconductor AI industry analyst writings: SemiAnalysis and peers, cross-checked",
+   "snippet": "Problem statement. A small number of independent analyst shops now shape capital allocation in the AI-semiconductor industry more than vendor marketing does. This chapter summarize…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-18-npu-heterogeneous-socs",
+   "title": "NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared",
+   "snippet": "Problem statement. Every 2024-2026 flagship SoC ships an NPU, and the TOPS numbers are marketed as comparable — but they are not: different vendors count different precisions, diff…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-19-trusted-foundry-secure-packaging",
+   "title": "Untitled",
+   "snippet": "#Trustworthy AI hardware: packaging as the trust boundary, and why the foundry must be trusted"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-20-ai-verifying-traditional-software-and-found-bug-scale",
+   "title": "AI verifying traditional software, and AI-found security bugs in deployed systems: handling the asymmetry",
+   "snippet": "Problem statement. Two extensions of the verification discussion (source 09 covers verifying AI-generated code; aihw topic 27 covers the AI-assisted-design trust stack). First: fli…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding",
+   "title": "AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon",
+   "snippet": "Problem statement. \"AI designs hardware\" is three distinct capabilities that are easy to conflate, and the honest framing separates them by who holds the loop. (a) Autonomous desig…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-22-ai-codesigns-hardware-and-software",
+   "title": "AI co-designs hardware and software: the closed loop, from kernel to chip",
+   "snippet": "Problem statement. Co-design is the discipline of jointly optimizing algorithm ↔ kernel ↔ compiler ↔ hardware under one objective, because the binding constraint keeps moving acros…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-23-mimd-vliw-simt-ai-agent-scheduling-viability",
+   "title": "Untitled",
+   "snippet": "#Could Itanium-style machines come back now that AI agents schedule? (MIMD vs VLIW/EPIC vs SIMT)"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-24-architecture-moats-ai-porting",
+   "title": "Untitled",
+   "snippet": "#Do CPU/GPU architecture moats survive AI-assisted porting?"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-25-security-bug-market-cpu-requirements",
+   "title": "Untitled",
+   "snippet": "#The market for finding, backporting, and verifying security bugs — and the silicon it demands"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-26-gvisor-isolation-vs-agent-security-benchmarks",
+   "title": "gVisor isolation vs agent-security benchmarks (SEC-bench, CVE-Bench, CyberGym): containment substrate vs measured capability",
+   "snippet": "Problem statement. Three names circulate together in agent-security discussion and get conflated: gVisor (an isolation substrate — a userspace application kernel that contains untr…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-27-broadcom-marvell-custom-silicon",
+   "title": "Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest",
+   "snippet": "Problem statement. The hyperscaler \"custom AI chip\" headlines (Google TPU, Meta MTIA, Microsoft Maia, Amazon Trainium) obscure a supply-chain fact: the owner architectures the work…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-28-cyber-frontier-models-and-harnesses",
+   "title": "Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics",
+   "snippet": "Problem statement. Since late 2026 a new product category headlines security coverage: cyber-specialized frontier models (OpenAI GPT-6 Cyber → GPT-6.2 Cyber; Google Gemini Titanium…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-29-quantum-crypto-and-fab-impact",
+   "title": "Quantum computing vs cryptography, and quantum's pull on traditional logic fabs",
+   "snippet": "Problem statement. Two clocks run at different speeds: the cryptanalytic clock (when a fault-tolerant machine breaks RSA/ECC, and whether AI-assisted cryptanalysis arrives first) a…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-30-bis-remote-access-rule-china",
+   "title": "The BIS remote-access rule (Nov 2026) and the China market realignment it accelerated",
+   "snippet": "Problem statement. Until late 2026, export control leaked through a side door: advanced US chips lawfully exported to overseas data centers could be rented to Chinese companies as …"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-31-epoch-capabilities-index",
+   "title": "The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks",
+   "snippet": "Problem statement. Every lab cherry-picks the benchmarks its model wins, and every benchmark saturates within 1–3 years, so \"which model is better, and by how much, versus two year…"
+  },
+  {
+   "project": "disruptive",
+   "id": "references",
+   "title": "References + evidence appendix",
+   "snippet": "References / Table 5 — key sources (accessed 2026-12-08 unless noted)"
+  },
+  {
+   "project": "evolution",
+   "id": "evolution-insights",
+   "title": "Stack insight diagram",
+   "snippet": "Interactive summary of the evolution insights: one band per stack layer (foundation at the bottom), one clickable node per insight. Node colour = insight type; the chips filter by …"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack",
+   "title": "Chapter 1 — Scope and method: grounding disruptive paths in the stack",
+   "snippet": "disruptive answers what might happen, when, and how disruptive it could be. That horizon view is necessarily speculative at the edges. evolution answers the companion question: wha…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-2--compute-evolution-cpus-gpus-accelerators",
+   "title": "Chapter 2 — Compute evolution: CPUs, GPUs, accelerators",
+   "snippet": "The compute layer is where every other layer's preconditions land: matrix engines set the ceiling on throughput per watt, cache/memory hierarchies set the achievable bandwidth, and…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-3--memory-evolution-hbm-pooling-tiering",
+   "title": "Chapter 3 — Memory evolution: HBM, pooling, tiering",
+   "snippet": "Memory is usually the binding constraint, not FLOPs: attention and matmul at inference are memory-bandwidth-bound (see academy Ch. 6). The hierarchy — registers → SRAM → HBM/GDDR →…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-4--interconnect-evolution-scale-up-scale-out-optical",
+   "title": "Chapter 4 — Interconnect evolution: scale-up, scale-out, optical",
+   "snippet": "Interconnect sets the shape of compute: scale-up domains (NVLink-class, UALink-class, Infinity-Fabric-class) define the largest coherent/fast domain; scale-out fabrics (InfiniBand,…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-5--applications--agent-layer-evolution",
+   "title": "Chapter 5 — Applications & agent-layer evolution",
+   "snippet": "The application layer is where value is captured and where tolerance for infrastructure change is lowest. Agent runtimes, agentic capacity (racks of small nodes — see agentic-ecosy…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-6--ecosystem--economics-capital-energy-standards",
+   "title": "Chapter 6 — Ecosystem & economics: capital, energy, standards",
+   "snippet": "Every technical path above has an economic precondition set. The ecosystem layer is where preconditions become supply: capital, energy, land, memory/accelerator supply chain, and t…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-7--co-optimization-matrix-and-scenario-boundaries",
+   "title": "Chapter 7 — Co-optimization matrix and scenario boundaries",
+   "snippet": "Each row is a path from disruptive. Columns are the stack layers whose preconditions must co-hold for the path to materialize. A cell states the minimum true statement at that laye…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-8--opportunity-map-by-company-class-what-each-class-can-actually-collect",
+   "title": "Chapter 8 — Opportunity map by company class: what each class can actually collect",
+   "snippet": "This chapter states, per company class, the biggest opportunity on the table and the highest-likelihood payoff item — the move with the best ratio of probability to return given wh…"
+  },
+  {
+   "project": "evolution",
+   "id": "chapter-9--mcio--mxio-cabled-pcie-and-the-server-io-shift",
+   "title": "Chapter 9 — MCIO & MXIO: cabled PCIe and the server I/O shift",
+   "snippet": "Ch. 4 covers interconnect as fabric (scale-up, scale-out, optical). MCIO/MXIO is a different axis: the migration of server I/O from motherboard PCIe slots to copper cable. The driv…"
+  },
+  {
+   "project": "evolution",
+   "id": "interactive--co-evolution-timeline",
+   "title": "Interactive — co-evolution timeline",
+   "snippet": "Drag the year slider to see how compute, memory and interconnect moved together; the row filter above the first table hides rows across every table on this page as you type. Era ba…"
+  },
+  {
+   "project": "llm",
+   "id": "overview-of-popular-llm-models",
+   "title": "Chapter 1 — Overview of Popular LLM Models",
+   "snippet": "This chapter introduces the major architectures that power today's most capable large language models, explains the core mathematics behind how they work, and provides a minimal Py…"
+  },
+  {
+   "project": "llm",
+   "id": "model-evolution-timeline",
+   "title": "Chapter 2 — The Evolution of LLMs",
+   "snippet": "This chapter presents the timeline of LLM development, parameter count growth over time, and performance benchmark trajectories."
+  },
+  {
+   "project": "llm",
+   "id": "current-limits-and-research-directions",
+   "title": "Chapter 3 — Where LLMs Are Headed",
+   "snippet": "This chapter summarizes ancestral LLM mechanisms, traces the evolution of model design patterns, and discusses current research frontiers addressing key limitations."
+  },
+  {
+   "project": "llm",
+   "id": "hardware-coevolution",
+   "title": "How LLM evolution evolves hardware",
+   "snippet": "Model evolution is not just an algorithmic story — every shift in how LLMs are trained and served pulls a corresponding change in the hardware beneath them. Dense parameter scaling…"
+  },
+  {
+   "project": "llm",
+   "id": "numerics-rounding-divergence",
+   "title": "\"The agent is dumber\": numerics, rounding, and cross-backend divergence",
+   "snippet": "Research note, 2026-12-22. Question: why do agents behave worse (dumber) when numerics and rounding differ — across precisions, batch sizes, GPU counts/types, vendors, and TP sizes…"
+  },
+  {
+   "project": "llm",
+   "id": "latent-steering-activation-engineering",
+   "title": "Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming",
+   "snippet": "Survey chapter, compiled 2026-12-30. \"Latent steering\" covers three adjacent literatures that share one mechanism — intervening on a model's internal representations at inference t…"
+  },
+  {
+   "project": "llm",
+   "id": "references",
+   "title": "Refs",
+   "snippet": "All sources are cited below with their original publication years and URLs where available. Scores marked as approximate or estimated are clearly labeled."
+  },
+  {
+   "project": "aihw",
+   "id": "executive-summary",
+   "title": "Executive Summary",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "taxonomy",
+   "title": "AI Hardware Taxonomy",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "systolic-arrays",
+   "title": "Systolic Arrays & Matrix Engines",
+   "snippet": "Animated figure: a weight-stationary systolic array, animated cycle-by-cycle — stationary weights, the diagonal activation wavefront, and per-PE multiply-accumulate (the “systolic”…"
+  },
+  {
+   "project": "aihw",
+   "id": "vector-scalar",
+   "title": "Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "on-chip-memory",
+   "title": "On-Chip Memory",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "memory-controllers",
+   "title": "Memory Controllers",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "coherence",
+   "title": "Coherence + Memory Ordering + Data Exclusivity",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "coherence-matrix",
+   "title": "Coherence & Memory-Ordering Matrix",
+   "snippet": "Coherence matrix / Table CM.1 — coherence and memory-ordering across hardware designs"
+  },
+  {
+   "project": "aihw",
+   "id": "page-size",
+   "title": "Page-size + Address-Translation + Migration Matrix",
+   "snippet": "Page-size matrix / Table PS.1 — page size and address translation across components"
+  },
+  {
+   "project": "aihw",
+   "id": "interconnect",
+   "title": "CPU-Device + Device-Device Interconnect Bandwidth & Bottlenecks",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "master-memory",
+   "title": "Master Memory-Technology Comparison",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "hbm-wafer-tax",
+   "title": "HBM Wafer-Area Tax: why HBM burns more silicon per bit than DDR/GDDR",
+   "snippet": "The claim, sourced. Micron's HBM design-architecture fellow told Hot Chips 2026 that HBM carries ≈3× the wafer area of DDR5 for the same capacity and that the gap is widening with …"
+  },
+  {
+   "project": "aihw",
+   "id": "perf-counters",
+   "title": "Performance-Counter Type Comparison",
+   "snippet": "Representative documented counters behind the summary types in Table PC.1 — one row per named counter or counter family, not just per hardware class. Exact event names and availabi…"
+  },
+  {
+   "project": "aihw",
+   "id": "foundry",
+   "title": "Logic-Cell/Foundry/Physical-Design/Reliability Matrix",
+   "snippet": "Foundry matrix / Table FD.1 — foundry process nodes and logic-cell types"
+  },
+  {
+   "project": "aihw",
+   "id": "thermal",
+   "title": "Thermal/Power/Density/Reticle/Yield",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "acceptance-tools",
+   "title": "Hardware-Failure & Acceptance Tools",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "neural-branch-prediction",
+   "title": "Neural branch predictors (NVIDIA Vera \"Olympus\") — which workloads benefit",
+   "snippet": "Neural branch prediction (perceptron/path-based/CNN predictors, Jimenez et al. 2002/2005, BranchNet, Tarsa et al.) replaces geometric history tagging with a learned linear (or conv…"
+  },
+  {
+   "project": "aihw",
+   "id": "cross-project",
+   "title": "Cross-Project Implications",
+   "snippet": "Cross-project / Table XP.1 — cross-project ownership map"
+  },
+  {
+   "project": "aihw",
+   "id": "compiler-notes",
+   "title": "Compiler & toolchain support notes (GCC / LLVM / Clang)",
+   "snippet": "What GCC and LLVM/Clang actually provide per backend; the hardware rows above link here per vendor. Checked 2026-12-14."
+  },
+  {
+   "project": "aihw",
+   "id": "references",
+   "title": "References + Evidence Appendix",
+   "snippet": ""
+  },
+  {
+   "project": "aihw",
+   "id": "gaps",
+   "title": "Honest Gaps — What Could Not Be Checked",
+   "snippet": "Register policy: this table is the aihw section's evidence appendix — an item leaves it only when a primary source is checked, and discrepancies between sources are preserved with …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "acceleration-chain--framework-to-accelerator-driver",
+   "title": "Acceleration chain — framework to accelerator driver",
+   "snippet": "AI software stacks reach accelerator hardware through libraries, then the Linux compute framework, then the device driver and finally the AI accelerator. Hover a stage for details.…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "dependency-and-coverage-infographic",
+   "title": "Dependency and coverage infographic",
+   "snippet": "The combined infographic shows (a) the project lineage tree — shared forks and embedded kernel libraries such as SYCL TLA's CUTLASS lineage — and (b) the project × backend coverage…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "quick-start-guide-how-hardware-backends-are-supported",
+   "title": "Quick start guide: how hardware backends are supported",
+   "snippet": "Each row names the abstraction the surveyed projects use, the dispatch path from framework to device, and the knobs that enable it. Flags are the ones used by the cloned trees (lla…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "steps-needed-to-add-a-backend",
+   "title": "Steps needed to add a backend",
+   "snippet": "The checklist is ordered by dependency: capability queries first, kernels and memory next, registration and tests last. It mirrors the layers visible in docs/callgraph.md."
+  },
+  {
+   "project": "hwaccel",
+   "id": "kernel-family--backend-master-table",
+   "title": "Kernel-family × backend master table",
+   "snippet": "One row per kernel family, one column per hardware backend. Cells name a verified representative kernel / file from the catalogued trees (git-repos/); — means no dedicated kernel w…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "vendor-swot-analysis",
+   "title": "Vendor SWOT analysis",
+   "snippet": "Strengths and weaknesses count catalogued kernel families; findings, bug/hang and perf counts come from findings.db. Opportunities follow the gap-filling options in README step 11 …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "all-infographics-in-this-report",
+   "title": "All infographics in this report",
+   "snippet": "Every infographic in this report and where it lives. The four dependency/coverage views are shown below with the buttons; the rest open in their home tab."
+  },
+  {
+   "project": "hwaccel",
+   "id": "panel-a--lineage--kernel-embedding-mermaid-source-graphviz-render",
+   "title": "Panel A — lineage & kernel embedding (Mermaid source, Graphviz render)",
+   "snippet": "Read the arrows as \"depends on / embeds\". Dotted arrows are shared-codebase lineage (forks): CUTLASS → sycl-tla, NCCL → rccl, ThunderKittens → megakernels, LLVM/MLIR → triton / syc…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "panel-b--backend-coverage-per-project",
+   "title": "Panel B — backend coverage per project",
+   "snippet": "A heat table of the 686 rows in findings.db (select project, backend, count(*)): blue = CUDA (the CUDA-feature / CUDA-bug category), green = non-CUDA backends, amber = portable cod…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "how-this-was-rendered",
+   "title": "How this was rendered",
+   "snippet": "The lineage tree is rendered with Graphviz (dot) from the same node/edge list as the Mermaid source above, and the two panels are composited into docs/infographic.png at 2420×2390:…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "kernels",
+   "title": "kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "master-comparison--kernel-families--backends",
+   "title": "Master comparison — kernel families × backends",
+   "snippet": "Cross-reference stub (dedup 2026-12-29): this section used to carry a second copy of the kernel-family × backend master table, ~91% identical to the canonical one. There is now exa…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-the-sandbox-boundary-what-containerized-secure-agent-means",
+   "title": "1. The sandbox boundary (what \"containerized secure agent\" means)",
+   "snippet": "Three substrate families, per the CSA landscape and vendor docs:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-cpu-stage",
+   "title": "2. CPU stage",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-nic-stage-container-network-isolation",
+   "title": "3. NIC stage (container network isolation)",
+   "snippet": "See network-isolation.md for the DPU side. Container-level egress/ingest for agents:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-gpu-stage",
+   "title": "4. GPU stage",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-the-end-to-end-path",
+   "title": "5. The end-to-end path",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-gaps-and-caveats",
+   "title": "6. Gaps and caveats",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources-3",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "hygon-xpu",
+   "title": "hygon-xpu",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-company-and-cpu-line",
+   "title": "1. Company and CPU line",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-dcu-hardware-generations",
+   "title": "2. DCU hardware generations",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-interconnect-hsl-hyswitch-xgmi-pcie",
+   "title": "3. Interconnect: HSL, HySwitch, xGMI, PCIe",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "backend-index",
+   "title": "Backend index",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-software-stack-dtk--das--dap",
+   "title": "4. Software stack: DTK / DAS / DAP",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-ecosystem-and-market-position",
+   "title": "5. Ecosystem and market position",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-assessment",
+   "title": "6. Assessment",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources-4",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "dpu-ipu-nic-containers",
+   "title": "dpu-ipu-nic-containers",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "0-three-deployment-models-vendor-neutral",
+   "title": "0. Three deployment models (vendor-neutral)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-nvidia-bluefield-dpu",
+   "title": "1. NVIDIA BlueField (DPU)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-intel-ipu",
+   "title": "2. Intel IPU",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-amd-s-nic-solution-pensando",
+   "title": "3. AMD's NIC solution (Pensando)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-agentic-container-mapping-all-three",
+   "title": "4. Agentic-container mapping (all three)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-agent-protection-nvidia-vera--bluefield-4sentry-vs-intel-ipu--openshelltdx",
+   "title": "5. Agent protection: NVIDIA Vera + BlueField-4/Sentry vs Intel IPU + OpenShell/TDX",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-cuda-kernels",
+   "title": "1. CUDA kernels",
+   "snippet": "PyTorch — aten/src/ATen/native/cuda/ (222 .cu), one file per op family: AbsKernel.cu, Activation{Elu,Gelu,Glu,Silu,Softplus,Mish,Prelu,Hard}Kernel.cu, AveragePool2d.cu/AveragePool3…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources-5",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "containerization-open-problems",
+   "title": "containerization-open-problems",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-remaining-problems-with-agentic-containerization",
+   "title": "1. Remaining problems with agentic containerization",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-what-containers-buy-you-other-than-isolation",
+   "title": "2. What containers buy you other than isolation",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-do-containers-help-debug-hard-race-conditions-with-snapshotting",
+   "title": "3. Do containers help debug hard race conditions with snapshotting?",
+   "snippet": "Partially — mostly not for interleaving bugs."
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources-6",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "hw-dependent-bugs",
+   "title": "hw-dependent-bugs",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-taxonomy-of-hardware-conditional-bugs",
+   "title": "1. Taxonomy of hardware-conditional bugs",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-how-agents-discover-them-published-mechanisms",
+   "title": "2. How agents discover them (published mechanisms)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-practical-agent-discovery-recipe-for-this-repo-s-workloads",
+   "title": "3. Practical agent-discovery recipe (for this repo's workloads)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources-7",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "training-collapse",
+   "title": "training-collapse",
+   "snippet": "AI-generated — may have errors. Verify counts and thresholds against the cited primary sources."
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-the-production-census-what-actually-kills-runs",
+   "title": "1. The production census: what actually kills runs",
+   "snippet": "Llama 3 405B pre-training (16,384 H100s, 54-day snapshot): 466 job interruptions, 419 unexpected, ~78% confirmed/suspected hardware; GPU-related issues are 58.7% of the unexpected …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-rocm--hip-kernels",
+   "title": "2. ROCm / HIP kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-numerics-and-rounding-when-arithmetic-itself-destabilizes-training",
+   "title": "2. Numerics and rounding: when arithmetic itself destabilizes training",
+   "snippet": "Hardware precision choices are not neutral — the rounding behavior of the arithmetic unit changes the optimization dynamics, and several failure modes are arithmetically induced, n…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-silent-data-corruption-the-fault-class-with-no-error-signal",
+   "title": "3. Silent data corruption: the fault class with no error signal",
+   "snippet": "SDC is hardware producing a wrong-but-plausible result with no exception, no ECC syndrome, no Xid:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-communication-failures-the-hang-that-is-not-one-fault",
+   "title": "4. Communication failures: the hang that is not one fault",
+   "snippet": "Collective communication converts any single-rank problem into a whole-job symptom, and the symptom class is deliberately vague:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-thermal-power-and-the-environment",
+   "title": "5. Thermal, power, and the environment",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-the-collapse-taxonomy-end-to-end",
+   "title": "6. The collapse taxonomy, end to end",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources-8",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "snippets",
+   "title": "snippets",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "method-and-evidence-discipline",
+   "title": "Method and evidence discipline",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "repositories-cited-commit--license--access-date",
+   "title": "Repositories cited (commit + license + access date)",
+   "snippet": "All commits are git -C <repo> rev-parse HEAD as of 2026-12-08/09; accessed date 2026-12-08/09 for every row."
+  },
+  {
+   "project": "hwaccel",
+   "id": "dense-gemm",
+   "title": "Dense GEMM",
+   "snippet": "Canonical family table: kernels.md § Dense GEMM. The GEMM snippets below span CUDA (tcgen05 UMMA via DeepGEMM, CUDA-core quantized GEMM via llama.cpp, CUTLASS Blackwell host dispat…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "quantized-matvec--quantized-gemm",
+   "title": "Quantized matvec / quantized GEMM",
+   "snippet": "Canonical rows: kernels.md § Quantized mat-vec / matmul. FP8/FP4/INT8/INT4 + block scaling + packing + dequant-then-accumulate appear across CUDA, ROCm, SYCL, Metal, WebGPU, Vulkan…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-sycl--oneapi-kernels",
+   "title": "3. SYCL / oneAPI kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "grouped--moe-gemm",
+   "title": "Grouped / MoE GEMM",
+   "snippet": "Canonical rows: kernels.md § Grouped / MoE GEMM. Ragged expert dispatch, routing top-k, expert combine, and quantized MoE variants all appear. The routing/top-k kernels are excerpt…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "attention--flash--prefill",
+   "title": "Attention — flash / prefill",
+   "snippet": "Canonical rows: kernels.md § Flash/prefill attention. Per README step 13, attention fields recorded per snippet: batch + heads + sequence + head dims + Q/K/V + KV cache + causal + …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "attention--decode",
+   "title": "Attention — decode",
+   "snippet": "Decode attention (single/short query against a KV cache) is source-present as: llama.cpp fattn-vec.cuh (ATT-4), vLLM Octave decode (DEC-1), SGLang Triton sparse-MLA decode, WebGPU …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "attention--paged--kv-cache",
+   "title": "Attention — paged / KV-cache",
+   "snippet": "Paged attention (block tables, KV append/insert, cache layout) is source-present as: vLLM cache_kernels.cu (reshape_and_cache_kernel + MLA concat variants + FP8 convert/gather), vL…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "attention--mla-multi-head-latent-attention",
+   "title": "Attention — MLA (multi-head latent attention)",
+   "snippet": "MLA (compressed latent KV, query/key transforms, absorbed vs non-absorbed forms) is source-present as: vLLM CUTLASS SM100 MLA (sm100_cutlass_mla_kernel.cu), vLLM MLA cache concat k…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "attention--sliding-window--local--sparse",
+   "title": "Attention — sliding window / local / sparse",
+   "snippet": "Sliding-window, local, and sparse attention are source-present as: llama.cpp fattn.cu flash_attn_mask_to_sparse_indices (mask→sparse index conversion), lightning-indexer.cu (linear…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "rope--positional",
+   "title": "RoPE / positional",
+   "snippet": "Canonical row: kernels.md § RoPE / positional. Per README step 13, RoPE fields recorded per snippet: Q/K + rotary pairs + head dims + positions + inverse frequencies + scaling + in…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "rmsnorm--layernorm",
+   "title": "RMSNorm / LayerNorm",
+   "snippet": "Canonical row: kernels.md § RMSNorm / LayerNorm. Per-row reductions with scale (+bias/residual), in-place and out-of-place, fused and unfused. Source-present across CUDA, SYCL, Vul…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "geglu--silu--glu-activations",
+   "title": "GeGLU / SiLU / GLU activations",
+   "snippet": "Canonical row: kernels.md § GeGLU / SiLU / GLU. Gated activations (silu/gelu/reglu/glu/swiglu) appear as: llama.cpp unary.cu (unary_gated_op_kernel, swiglu_oai_kernel, swiglu_clamp…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "softmax",
+   "title": "Softmax",
+   "snippet": "Canonical row: kernels.md § Softmax. Numerically stable max + exp + reduction + normalization, masked/scaled/causal variants, fused softmax+top-k. Source-present across CUDA, SYCL,…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-vulkan-kernels",
+   "title": "4. Vulkan kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "embedding--gather--scatter",
+   "title": "Embedding / gather + scatter",
+   "snippet": "Canonical row: kernels.md § get_rows / embedding. Token embeddings, get_rows/set_rows/getrows/set-rows, gather/scatter, KV insertion + cache scatter. Source-present across CUDA, SY…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "top-k--argsort--sampling",
+   "title": "Top-k / argsort + sampling",
+   "snippet": "Canonical row: kernels.md § Argmax / argsort / top-k. argmax, argsort, topk, top-k, top-k-mask, grouped_topk, topk-moe, topk_radix, top-k+top-p, temperature+softmax sampling, repet…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "linear-attention--gdn--ssm--wkv--gla",
+   "title": "Linear attention / GDN / SSM / WKV / GLA",
+   "snippet": "Canonical row: kernels.md § Linear attention (GDN / SSM / WKV / GLA). Recurrent + chunked scan; gated delta net (GDN), state-space models (Mamba/SSM), WKV, GLA. Source-present acro…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "quantize--dequantize--cast--copy--layout",
+   "title": "Quantize / dequantize + cast + copy + layout",
+   "snippet": "Canonical row: kernels.md § Quantize / dequantize and § Copy / convert / cast. Quantization (FP8/FP4/INT8/INT4 + block scaling + packing), dtype conversion, copy/transpose/layout. …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "elementwise--reductions--scans",
+   "title": "Elementwise + reductions + scans",
+   "snippet": "Canonical rows: kernels.md § Elementwise add/mul/scale, § Reductions, § Cumsum / scans. Broadcasting, scale, residual, sum/mean/argmax/cumsum/scan. Source-present across CUDA, SYCL…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "collectives-all-reduce--all-gather--reduce-scatter--all-to-all--broadcast",
+   "title": "Collectives (all-reduce / all-gather / reduce-scatter / all-to-all / broadcast)",
+   "snippet": "Canonical doc: collectives.md — this section cross-references rather than duplicating it. Source-present collective device code: NCCL (prims_ll.h LL protocol, prims_simple.h, symme…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "optimizer-step-adam--adamw--sgd--lion--lamb",
+   "title": "Optimizer step (Adam / AdamW / SGD / Lion / LAMB)",
+   "snippet": "Canonical rows: kernels.md § Optimizer step. Adam/AdamW/SGD fused + unfused, CPU + accelerator. Per README: verify source, don't infer fusion from names. Source-present: llama.cpp …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "convolution--pooling--im2col",
+   "title": "Convolution + pooling + im2col",
+   "snippet": "Canonical rows: kernels.md § Conv2D / Conv3D, § Pooling, § im2col / col2im. Conv1D/2D/3D, transposed, depthwise, grouped, strided, padded, dilated; pooling; im2col/col2im. Source-p…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "repo-specific-long-tail-scan",
+   "title": "Repo-specific long-tail scan",
+   "snippet": "Per README step 13, the following long-tail names are checked against source. Status per name (source-present / alias / duplicate / abridged / unverified / not-checked / no-snippet…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "fused-kernels",
+   "title": "Fused kernels",
+   "snippet": "Step 14 requirement. This section documents source-backed fused-kernel implementations and equivalent unfused chains across backends, separating fusion in source, compiler fusion, …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-opencl-kernels",
+   "title": "5. OpenCL kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "cross-backend-comparison",
+   "title": "Cross-backend comparison",
+   "snippet": "Per README step 13: a sortable/filterable kernel-family × backend coverage table (source-present vs no-snippet-found vs not-checked), plus a per-backend comparison of syntax/abstra…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "open-questions",
+   "title": "Open questions",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "ipu-dpu-infrastructure-offload",
+   "title": "IPU/DPU and infrastructure offload across the hyperscalers",
+   "snippet": "Where each cloud places its infrastructure offload silicon: endpoint DPU/IPU, switch/fabric-level offload, on-die NIC + custom transport, or standards (UEC/OCP). \"DPU\" and \"IPU\" ar…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "kernel-academy",
+   "title": "Kernel Academy — kernel families, from first principles",
+   "snippet": "A guided tour of every kernel family in the hwaccel docs/kernels.md master table — the capstone track of the Academy, after the basics chapters. Each section explains what the kern…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "pytorch-gemm-dispatch-to-doorbell",
+   "title": "8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator",
+   "snippet": "One matrix-multiply call crosses eight worlds — Python dispatcher, math library, JIT compiler, IR layers, command buffers, MMIO doorbell, device scheduler, interrupt — and every wo…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-metal--mps-kernels",
+   "title": "6. Metal / MPS kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "7-directml-kernels",
+   "title": "7. DirectML kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "8-triton-kernels",
+   "title": "8. Triton kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "9-cpu--simd-kernels-avx-amx-neonsme-rvv-vsx-vxe",
+   "title": "9. CPU / SIMD kernels (AVX, AMX, NEON/SME, RVV, VSX, VXE)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "10-tpu--npu--hpu--neuron--musa-kernels",
+   "title": "10. TPU / NPU / HPU / Neuron / MUSA kernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "cross-backend-comparison-of-equivalent-kernels",
+   "title": "Cross-backend comparison of equivalent kernels",
+   "snippet": "Generated by matching kernel file names in each backend directory (ggml/src/ggml-<backend>/); ● = dedicated kernel file exists, — = none at that name (CPU/BLAS fuse many ops into o…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "notes-on-equivalence",
+   "title": "Notes on equivalence",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "backend-coverage-gaps--how-to-fill-them",
+   "title": "Backend coverage gaps & how to fill them",
+   "snippet": "Gaps are cells where a backend has no dedicated kernel (—) or only delegates to a vendor runtime, read from the Master comparison table above and section A below. CUDA is the refer…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "collectives",
+   "title": "collectives",
+   "snippet": "AI-generated — may have errors. Verify topology, version and performance claims against the cited source trees and primary vendor documentation before relying on them."
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-the-common-collectives",
+   "title": "1. The common collectives",
+   "snippet": "Protocol families in NVIDIA-style libraries follow the same split:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-where-collectives-appear-in-training",
+   "title": "2. Where collectives appear in training",
+   "snippet": "Training is where collectives were first unavoidable. Each parallelism strategy maps to a different collective, and real training runs use several at once."
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-where-collectives-appear-in-inference",
+   "title": "3. Where collectives appear in inference",
+   "snippet": "Inference uses fewer collectives than training but is more latency-sensitive."
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-moe-deepseek-and-deepep",
+   "title": "4. MoE, DeepSeek and DeepEP",
+   "snippet": "A mixture-of-experts layer replaces one dense feed-forward network with a router plus many experts. For each token the router selects the top-k experts (plus shared experts in Deep…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-who-provides-collectives",
+   "title": "5. Who provides collectives",
+   "snippet": "For the traced end-to-end NCCL/RCCL call path — framework (c10d) → enqueue/planner → proxy threads → NIC doorbell → fabric switch → remote NIC/GPU → completion — see the Dispatch p…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-which-frameworks-use-what",
+   "title": "6. Which frameworks use what",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "7-what-this-survey-found",
+   "title": "7. What this survey found",
+   "snippet": "The survey contains 12 MSCCL, 18 NCCL, 19 RCCL and 18 DeepEP findings, plus collective-related work in PyTorch, vLLM, SGLang, TGI, TensorFlow and DeepGEMM."
+  },
+  {
+   "project": "hwaccel",
+   "id": "8-portability-matrix",
+   "title": "8. Portability matrix",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "9-choosing-a-collective-path",
+   "title": "9. Choosing a collective path",
+   "snippet": "A rough decision guide:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "10-checklist-for-adding-a-backend",
+   "title": "10. Checklist for adding a backend",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "sources",
+   "title": "Sources",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "drivers",
+   "title": "drivers",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "overview",
+   "title": "Overview",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "detailed-backend-driver-mapping",
+   "title": "Detailed Backend Driver Mapping",
+   "snippet": "AMD Instinct accelerators (MI300-series and later) are programmed through the ROCm/HIP runtime via the amdgpu kernel driver; see the ROCm documentation, the AMD ROCm Programming Gu…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "cross-project-driver-sharing",
+   "title": "Cross-Project Driver Sharing",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "ioctl-usage-patterns",
+   "title": "IOCTL Usage Patterns",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "summary-of-driver-gap-coverage",
+   "title": "Summary of Driver-Gap Coverage",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "recommendations-for-backend-porting",
+   "title": "Recommendations for Backend Porting",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "authors-and-contributors",
+   "title": "Authors and Contributors",
+   "snippet": "Driver analysis compiled from findings.db (711 findings, 33 projects, 29 backends, including the Linux Compute Acceleration Framework and AI accelerator drivers). Kernel-to-driver …"
+  },
+  {
+   "project": "hwaccel",
+   "id": "dispatch",
+   "title": "dispatch",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "dispatch-swimlane--framework--library--runtime--submission--proxytransport--driver--hardware--nicfabric--completion--interrupt--wake-up",
+   "title": "Dispatch swimlane — framework → library → runtime → submission → proxy/transport → driver → hardware → NIC/fabric → completion → interrupt → wake-up",
+   "snippet": "One row per layer; arrows follow one operator dispatch. Toggle the operation and the backend: node colour is the evidence status, hover for the source citation, click to jump to th…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "0-summary-table--stage--backend",
+   "title": "0. Summary table — stage × backend",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-framework-layer--where-the-operator-enters",
+   "title": "1. Framework layer — where the operator enters",
+   "snippet": "The Python call torch.mm(a, b) enters the dispatcher as aten::mm, which lands on the CUDA implementation registered by TORCH_IMPL_FUNC. In pytorch d2bf5f9, aten/src/ATen/native/cud…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-library-layer--the-kernel-that-actually-runs",
+   "title": "2. Library layer — the kernel that actually runs",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-runtime-and-submission-layer--enqueue-to-driver",
+   "title": "3. Runtime and submission layer — enqueue to driver",
+   "snippet": "cudaLaunchKernel, cudaMemcpyAsync, cudaGraphLaunch, and the driver API (cuLaunchKernel, cuMemAllocAsync) live in libcudart.so / libcuda.so, which NVIDIA ships as binary only. No so…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-doorbell-scheduling-execution",
+   "title": "4. Doorbell, scheduling, execution",
+   "snippet": "Device completion is a memory write by the device: AMD queues signal a completion semaphore/signal object (hsaDisp->completion_signal.handle, palkernel.cpp:378); NVIDIA channels co…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-per-operation-chains",
+   "title": "5. Per-operation chains",
+   "snippet": "CUDA (eager PyTorch): torch.mm → aten::mm → TORCH_IMPL_FUNC(addmm_out_cuda) (pytorch Blas.cpp:913) → addmm_out_cuda_impl (:556) → CUDABlas.cpp heuristic (:617) → cublasGemmEx/cubla…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-stage--backend-comparison-mechanism-level",
+   "title": "6. Stage × backend comparison (mechanism level)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "7-latency--ordering-model-conceptual--no-measured-numbers",
+   "title": "7. Latency / ordering model (conceptual — no measured numbers)",
+   "snippet": "No latency or throughput numbers are presented: nothing was measured on hardware in this environment (not measured per the task rule). Conceptual ordering only:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "9-collective-dispatch-across-machines-nccl--rccl-all-reduce",
+   "title": "9. Collective dispatch across machines: NCCL / RCCL all-reduce",
+   "snippet": "Unlike the single-device chains above, a collective is entered by every rank, runs on many GPUs at once, and — when the communicator spans nodes — its data path leaves the machine:…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "10-what-was-not-traced-honest-gaps",
+   "title": "10. What was not traced (honest gaps)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "authors",
+   "title": "authors",
+   "snippet": "Method / caveats"
+  },
+  {
+   "project": "hwaccel",
+   "id": "affiliation-rollup",
+   "title": "Affiliation rollup",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "top-contributors",
+   "title": "Top contributors",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "cross-project-contributors",
+   "title": "Cross-project contributors",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "per-project-leads-and-languages",
+   "title": "Per-project leads and languages",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "notable-individuals-and-what-they-did",
+   "title": "Notable individuals and what they did",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "reading-the-affiliation-signal",
+   "title": "Reading the affiliation signal",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "dependencies",
+   "title": "dependencies",
+   "snippet": "All paths are relative to the repository root. Repositories are cloned under git-repos/. The commit-level evidence for each dependency claim is in findings.db / findings.md; the ke…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "summary-table",
+   "title": "Summary table",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-tensorflow--git-repostensorflow",
+   "title": "1. TensorFlow — git-repos/tensorflow",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-pytorch--git-repospytorch",
+   "title": "2. PyTorch — git-repos/pytorch",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-jax--git-reposjax",
+   "title": "3. JAX — git-repos/jax",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-deepspeed--git-reposdeepspeed",
+   "title": "4. DeepSpeed — git-repos/deepspeed",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "5-transformers--git-repostransformers",
+   "title": "5. Transformers — git-repos/transformers",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "6-text-generation-inference-tgi--git-repostgi",
+   "title": "6. Text Generation Inference (TGI) — git-repos/tgi",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "7-vllm--git-reposvllm",
+   "title": "7. vLLM — git-repos/vllm",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "8-sglang--git-repossglang",
+   "title": "8. SGLang — git-repos/sglang",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "9-diffusers--git-reposdiffusers",
+   "title": "9. Diffusers — git-repos/diffusers",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "10-llama-cpp-git-repos-llama-cpp",
+   "title": "10. llama.cpp — git-repos/llama-cpp",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "11-directml--git-reposdirectml",
+   "title": "11. DirectML — git-repos/directml",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "12-xformers--git-reposxformers",
+   "title": "12. xFormers — git-repos/xformers",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "13-sageattention--git-repossageattention",
+   "title": "13. SageAttention — git-repos/sageattention",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "14-flashattention--git-reposflash-attention",
+   "title": "14. FlashAttention — git-repos/flash-attention",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "15-cutlass--git-reposcutlass",
+   "title": "15. CUTLASS — git-repos/cutlass",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "16-sycl-tla-cutlass-fork-for-sycl--git-repossycl-tla",
+   "title": "16. SYCL-TLA (CUTLASS fork for SYCL) — git-repos/sycl-tla",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "17-triton--git-repostriton",
+   "title": "17. Triton — git-repos/triton",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "18-cuda-tile--git-reposcuda-tile",
+   "title": "18. CUDA Tile — git-repos/cuda-tile",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "19-thunderkittens--git-reposthunderkittens",
+   "title": "19. ThunderKittens — git-repos/thunderkittens",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "20-megakernels--git-reposmegakernels",
+   "title": "20. MegaKernels — git-repos/megakernels",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "21-sycl-compiler-intel-llvm--git-repossycl-compiler",
+   "title": "21. SYCL Compiler (Intel LLVM) — git-repos/sycl-compiler",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "22-nccl--git-reposnccl",
+   "title": "22. NCCL — git-repos/nccl",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "23-rccl-rocm-communication-collectives-library--git-reposrccl",
+   "title": "23. RCCL (ROCm Communication Collectives Library) — git-repos/rccl",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "24-deepep--git-reposdeep-ep",
+   "title": "24. DeepEP — git-repos/deep-ep",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "25-deepgemm--git-reposdeep-gemm",
+   "title": "25. DeepGEMM — git-repos/deep-gemm",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "26-msccl-microsoft-collective-communication-library--git-reposmsccl",
+   "title": "26. MSCCL (Microsoft Collective Communication Library) — git-repos/msccl",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "provenance-note",
+   "title": "Provenance note",
+   "snippet": "Dependency statements come from each project's own manifests (pyproject.toml, setup.py, requirements, CMakeLists.txt, WORKSPACE/Bazel, Cargo.toml, .gitmodules, and pin files such a…"
+  },
+  {
+   "project": "hwaccel",
+   "id": "cross-cutting-observations",
+   "title": "Cross-cutting observations",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "callgraph",
+   "title": "callgraph",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "method-and-tooling",
+   "title": "Method and tooling",
+   "snippet": "ctags, cscope and clang are not installed in this environment, so the analyzer uses two static front-ends:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "summary-2",
+   "title": "Summary",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "key-functions-and-their-callers-python-ast",
+   "title": "Key functions and their callers (Python, ast)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "device-capability-apis-and-call-sites-c-c-static-index",
+   "title": "Device-capability APIs and call sites (C/C++, static index)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "mermaid-call-graph--python-capability-entry-points",
+   "title": "Mermaid call graph — Python capability entry points",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "what-the-call-graph-shows",
+   "title": "What the call graph shows",
+   "snippet": "Regenerate: python3 helpers/make_callgraph.py. Related: findings.md, kernels.md, dependencies.md, index.html (interactive)."
+  },
+  {
+   "project": "hwaccel",
+   "id": "network-isolation",
+   "title": "network-isolation",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "1-two-cpus-two-roles",
+   "title": "1. Two CPUs, two roles",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "2-modes-of-operation-decide-who-trusts-whom",
+   "title": "2. Modes of operation decide who trusts whom",
+   "snippet": "Per the BlueField BSP modes-of-operation table:"
+  },
+  {
+   "project": "hwaccel",
+   "id": "3-how-a-container-s-network-is-actually-cut",
+   "title": "3. How a container's network is actually cut",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "4-why-the-pairing-matters-and-what-it-costs",
+   "title": "4. Why the pairing matters (and what it costs)",
+   "snippet": ""
+  },
+  {
+   "project": "hwaccel",
+   "id": "container-agent-path",
+   "title": "container-agent-path",
+   "snippet": ""
+  },
+  {
+   "project": "tensorverify",
+   "id": "abstract",
+   "title": "Abstract",
+   "snippet": "Formal verification has only recently reached production tensor kernels. The 2026 wave of tools — TensorLean, TxVerify, SentryWard, cuda-oxide, and MojoProof — converges on a commo…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "executive-summary-mdash-interactive-overview",
+   "title": "Executive summary — interactive overview",
+   "snippet": "Click a tab, then click the cards / nodes to reveal detail. Everything below is embedded in this single file — no external assets."
+  },
+  {
+   "project": "tensorverify",
+   "id": "1-introduction-and-guiding-questions",
+   "title": "1. Introduction and guiding questions",
+   "snippet": "GPU kernels are the computational core of modern AI: they implement matrix multiplication, attention, normalization, and reduction operators for both training and inference. The sa…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "2-what-the-instruction-sets-support",
+   "title": "2. What the instruction sets support",
+   "snippet": "The seven hardware families in scope differ along five axes that matter for verification:"
+  },
+  {
+   "project": "tensorverify",
+   "id": "3-approaches-used-to-abstract-the-hardware-capabilities",
+   "title": "3. Approaches used to abstract the hardware capabilities",
+   "snippet": "All five surveyed systems separate the same four concerns. Reading them side by side yields a reusable recipe for abstraction; the differences are where each system draws its trust…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "code-samples-formal-verification-of-tensor-kernels",
+   "title": "Code samples: formal verification of tensor kernels",
+   "snippet": ""
+  },
+  {
+   "project": "tensorverify",
+   "id": "spir-v-port-tensorlean",
+   "title": "SPIR-V port (TensorLean)",
+   "snippet": "Plain-language companion: The SPIR-V Port, Explained Like You're in First Year — what it is, why it exists, how it's checked, and what's still missing, with a PTX-vs-SPIR-V proof a…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "summary",
+   "title": "Summary",
+   "snippet": "Source: TensorLean paper, Listing (arXiv:2612.05654v1) — arXiv:2612.05654v1 (annotation macros stripped)"
+  },
+  {
+   "project": "tensorverify",
+   "id": "txverify-readme-code-samples",
+   "title": "TxVerify — README code samples",
+   "snippet": "Source: https://github.com/mlc-ai/tx-verify README (fetched 2026-12-06)"
+  },
+  {
+   "project": "tensorverify",
+   "id": "sentryward-readme-code-samples",
+   "title": "SentryWard — README code samples",
+   "snippet": "Source: https://github.com/gpu-verifier/sentryward README (fetched 2026-12-06)"
+  },
+  {
+   "project": "tensorverify",
+   "id": "mojoproof-readme-code-samples",
+   "title": "MojoProof — README code samples",
+   "snippet": "Source: https://github.com/Robertboy18/MojoProof README (fetched 2026-12-06)"
+  },
+  {
+   "project": "tensorverify",
+   "id": "lean-kernel-verify-meta-readme-code-samples",
+   "title": "lean_kernel_verify (Meta) — README code samples",
+   "snippet": "Source: https://github.com/facebookresearch/lean_kernel_verify README (fetched 2026-12-06)"
+  },
+  {
+   "project": "tensorverify",
+   "id": "4-formal-verification-results",
+   "title": "4. Formal verification results",
+   "snippet": "TensorLean reports the largest evaluation to date: 2,078 kernel instances covering all 143 kernels (80.8K source lines) of FlashAttention-2/-3/-4, DeepSeek DeepGEMM, and LinkedIn L…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "bug-amp-issue-ledger-formal-verification-of-gpu-tensor-kernels",
+   "title": "Bug & issue ledger: formal verification of GPU / tensor kernels",
+   "snippet": "tensorverify survey — compiled 2026-12-06. Sources fetched live: arXiv:2612.05654v1 (TensorLean paper), github.com/TensorLean/TensorLean, github.com/Robertboy18/MojoProof (incl. do…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "table-4-1-bugs-and-potential-issues-found-using-formal-verification-methods",
+   "title": "Table 4.1. Bugs and potential issues found using formal verification methods",
+   "snippet": ""
+  },
+  {
+   "project": "tensorverify",
+   "id": "table-4-2-potential-issues-inherent-to-the-ptx-layer-abstraction",
+   "title": "Table 4.2. Potential issues inherent to the PTX-layer abstraction",
+   "snippet": "Generated 2026-12-06 by an AI subagent for the tensorverify survey. Row counts: Table 4.1 = 114 rows (72 TensorLean + 37 MojoProof + 5 aggregate); Table 4.2 = 5 rows."
+  },
+  {
+   "project": "tensorverify",
+   "id": "5-ptx-vs-sass-is-verifying-at-the-ptx-layer-correct",
+   "title": "5. PTX vs. SASS: is verifying at the PTX layer correct?",
+   "snippet": "The second guiding question asks whether verifying PTX is sound when ptxas subsequently converts PTX to SASS, and what is lost if the PTX abstraction is “too high” relative to what…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "6-cross-hardware-applicability",
+   "title": "6. Cross-hardware applicability",
+   "snippet": "The first guiding question asks how the formal methods apply to other hardware that mimics the same instruction set. The transferable recipe, extracted from Section 3, is:"
+  },
+  {
+   "project": "tensorverify",
+   "id": "7-where-the-methods-may-be-applicable-and-where-they-may-not-translate",
+   "title": "7. Where the methods may be applicable, and where they may not translate",
+   "snippet": "Combining Table 6.1 and the focus-area analysis yields a practical rule. A target is a good fit for the existing methods when it exposes (i) a documented, versioned ISA contract, (…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "8-conclusion",
+   "title": "8. Conclusion",
+   "snippet": "The state of the art in 2026 is no longer “can we verify a GPU kernel?” but “at which layer, and against which contract?” TensorLean, TxVerify, SentryWard, cuda-oxide, and MojoProo…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "9-reference-paper-summary",
+   "title": "9. Reference / paper summary",
+   "snippet": "Each reference from the project README’s related-work list, plus the six instruction-set references, summarized with title, authors, institution, link, five-bullet summary, and fig…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "references",
+   "title": "References",
+   "snippet": "Primary sources studied (the README’s related-work links), followed by instruction-set references and supporting academic citations. Bracketed numbers in the text refer to this lis…"
+  },
+  {
+   "project": "tensorverify",
+   "id": "isa-references",
+   "title": "ISA references",
+   "snippet": "The instruction-set references consulted for Section 2, reproduced from the project README:"
+  },
+  {
+   "project": "tensorverify",
+   "id": "interactive-controls",
+   "title": "Interactive controls",
+   "snippet": "The row filter sits directly above the first table on this page and narrows rows in every verification table as you type; the pipeline diagram below shows the common architecture t…"
+  },
+  {
+   "project": "isagent",
+   "id": "summary",
+   "title": "Executive summary",
+   "snippet": "This atlas catalogues every instruction-set architecture referenced across the repository — CPU, GPU, and ASIC/NPU families — as component-class tables plus per-family cheat sheets…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch01",
+   "title": "1.1 What this atlas is",
+   "snippet": "isagent is the descriptive ISA reference atlas for the /content workspace: an inventory of every instruction set architecture (ISA) referenced across the CPU / GPU / ASIC landscape…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch02",
+   "title": "2.1 CPU families",
+   "snippet": "Rows = component class. Columns = ISA family (with version sub-labels inside each cell). Counts marked verified are from the instructionsets.com per-ISA catalogs (/x86/extensions/,…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch03",
+   "title": "3.1 Version timeline (extension -> CPU -> instruction count)",
+   "snippet": "QEMU system targets: qemu-system-i386, qemu-system-x86_64 (TCG; KVM/HVF/WHL on hardware). TCG implements AVX-512, AMX (KVM guest enumeration via XSAVE/XTILECFG/XTILEDATA; TCG execu…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch04",
+   "title": "4.1 Version timeline (feature -> architecture version)",
+   "snippet": "QEMU system targets: qemu-system-aarch64 (Arm64), qemu-system-arm (Arm32). TCG supports SVE/SME: sme=on, sve=on, max vector length 2048 bits, and feature props FEAT_SME, FEAT_SME2,…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch05",
+   "title": "5.1 Version timeline (extension -> instruction count)",
+   "snippet": "QEMU system targets: qemu-system-riscv64, qemu-system-riscv32 (TCG + KVM; OpenSBI; -cpu exposes extension props). Implementation reference: RISC-V unprivileged / privileged specs; …"
+  },
+  {
+   "project": "isagent",
+   "id": "ch06",
+   "title": "6.1 POWER (Power ISA)",
+   "snippet": "QEMU system targets covered here: qemu-system-ppc64/ppc (POWER), qemu-system-s390x (z/Architecture), plus the user-mode-only and other-architecture TCG targets: MIPS (qemu-system-m…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch07",
+   "title": "7.1 PTX version timeline",
+   "snippet": "No QEMU system target. QEMU does not emulate NVIDIA GPU ISAs (PTX/SASS). Implementation reference: NVIDIA PTX ISA doc (9.5), CUDA docs; SASS = proprietary proprietary."
+  },
+  {
+   "project": "isagent",
+   "id": "ch08",
+   "title": "8.1 Architecture generations",
+   "snippet": "No QEMU system target. QEMU does not emulate AMD GPU ISAs. Implementation reference: AMD Instinct CDNA ISA guides (CDNA3 / CDNA5), ROCm / AMD GPU-IR docs, instructionsets.com/amdgp…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch09",
+   "title": "9.1 Intel Xe (vISA)",
+   "snippet": "No QEMU system target for any of these. QEMU does not emulate GPU instruction sets. Implementation references: Intel vISA spec (intel-graphics-compiler documentation/visa/); Apple …"
+  },
+  {
+   "project": "isagent",
+   "id": "ch10",
+   "title": "15.1 Scope / boundary",
+   "snippet": "This chapter covers SPIR-V (Standard Portable Intermediate Representation), the binary instruction format used by Vulkan compute shaders / kernels (and also by OpenCL and other Khr…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch11",
+   "title": "10.1 Qualcomm Hexagon (the one QEMU-targetable NPU)",
+   "snippet": "QEMU system targets for NPUs: only Hexagon has a QEMU TCG target (target/hexagon/; QEMU docs: \"the current target supports HVX and HLX, but does not support HMX or User-DMA\" verifi…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch12",
+   "title": "11.1 Matrix / tensor multiply-accumulate",
+   "snippet": "Consolidated cross-ISA equivalent tables. Each row maps one component concept across families. not-checked / proprietary marks gaps; nothing is invented."
+  },
+  {
+   "project": "isagent",
+   "id": "ch13",
+   "title": "12.1 System (qemu-system-*) vs user-mode-only targets",
+   "snippet": "Authoritative source: the QEMU source tree target/ directory (gitlab.com/qemu-project/qemu). The target/ directory lists every architecture QEMU can emulate. Verified listing (curr…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch14",
+   "title": "13.1 isagent -> tensorverify",
+   "snippet": "isagent links out to tensorverify / aihw / hwaccel, and those repos link back to isagent. All links are relative within /content. Gaps are marked; nothing is invented."
+  },
+  {
+   "project": "isagent",
+   "id": "ch15",
+   "title": "x86-64 (Ch. 3)",
+   "snippet": "One row per instruction or instruction group: what it is called, its encoding/bit fields where the chapter sources document them (otherwise the detailed docs own that detail — no e…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch16",
+   "title": "16.1 Link matrix (per ISA family)",
+   "snippet": "#Disassembler & assembly-generation sources + opcode encoding bitfields"
+  },
+  {
+   "project": "isagent",
+   "id": "ch17",
+   "title": "17.1 Feature-class comparison",
+   "snippet": "This chapter compares ISA feature classes across families on four axes the per-family chapters (3-11) describe but do not line up: which features are unique to one family, which ar…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch18",
+   "title": "18.1 The three placement classes",
+   "snippet": "This chapter answers D9 (register count vs register-memory operands): how the three operand placement classes differ, what each costs when absent, and what a compiler can and canno…"
+  },
+  {
+   "project": "isagent",
+   "id": "ch19",
+   "title": "The one-sentence idea",
+   "snippet": "#CPU features for better containers, and CPU features for Rust"
+  },
+  {
+   "project": "isagent",
+   "id": "ch20",
+   "title": "Interactive: filter the ISA tables",
+   "snippet": "The row filter sits directly above the first ISA table; as you type it narrows rows in every table on this page — useful for narrowing the master component table and per-ISA cheat …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "part-i-executive-summary",
+   "title": "Part I — Executive summary",
+   "snippet": "Agentic AI is a systems problem, not a model problem. The control plane, the sandbox in which agent code runs, the memory and KV-cache path that keeps sessions cheap, the network t…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-2-forces-shaping-the-agentic-market",
+   "title": "Ch 2 — Forces shaping the agentic market",
+   "snippet": "The clearest enterprise demand signal of 2026 comes from banking, the most regulated industry with the deepest budgets. JPMorgan reports an ~$18B annual technology budget and 400+ …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-3-customer-agentic-deployments",
+   "title": "Ch 3 — Customer agentic deployments",
+   "snippet": "This chapter catalogs what is publicly documented about real agentic deployments as of the 2026-12-08 snapshot. The evidence hierarchy matters: a signed capacity agreement (OpenAI–…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-4-detailed-customer-needs-by-segment",
+   "title": "Ch 4 — Detailed customer needs by segment",
+   "snippet": "This chapter converts the deployment patterns of Ch 3 into procurement requirements. Five segments behave differently enough that a single \"best configuration\" would be misleading:…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-5-market-sizing",
+   "title": "Ch 5 — Market sizing",
+   "snippet": "Every market-size number in this chapter carries a vintage and a scope. The 2026 figures below were compiled 2026-12-08 from operator guidance and press compilations; they are guid…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-6-china-the-two-stack-market-and-regulation",
+   "title": "Ch 6 — China: the two-stack market and regulation",
+   "snippet": "China in late 2026 runs two compute stacks, and the split is now institutionalized. Stack one — the domestic stack — is being curated by the state: the first-ever inclusion of AI c…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-7-compliance-and-legal-constraints-by-region",
+   "title": "Ch 7 — Compliance and legal constraints by region",
+   "snippet": "The EU is the only jurisdiction in this snapshot with a dated, enforceable AI statute affecting agentic deployments: GPAI (general-purpose AI) obligations and Commission/AI Office …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-7b-multi-datacenter-kv-caching-and-data-placement-under-regulation",
+   "title": "Ch 8 — Multi-datacenter KV caching and data placement under regulation",
+   "snippet": "Prefix KV blocks are the fastest reuse mechanism in the agentic stack: a hit skips prefill for a shared prompt prefix. But a cache block is not neutral storage. It is prompt text —…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty",
+   "title": "Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty",
+   "snippet": "Sovereign AI is a jurisdiction's claim to control the full stack that produces and serves intelligence: data at rest and in flight, model weights, training and inference compute, c…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-8-who-deploys-what",
+   "title": "Ch 10 — Who deploys what",
+   "snippet": "Agentic capacity is being deployed by four operator patterns, and the patterns are not interchangeable: frontier labs buy at GW scale and dual-source silicon; hyperscalers sell man…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-9-buyer-and-vendor-priorities-in-order",
+   "title": "Ch 11 — Buyer and vendor priorities in order",
+   "snippet": "Priority order matters because buyer constraints bind in sequence: you cannot benchmark what you cannot power, you cannot scale what you cannot admit agents to, and you cannot opti…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-10-first-principles-what-limits-an-agentic-datacenter",
+   "title": "Ch 12 — First principles: what limits an agentic datacenter",
+   "snippet": "An agentic datacenter starts as an electrical problem. Rack IT power has grown roughly tenfold in four years: Hopper-era HGX H100 racks drew reported ~30–40 kW for 8 GPUs; GB200 NV…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-11-rack-architecture-design",
+   "title": "Ch 13 — Rack architecture design",
+   "snippet": "A modern agentic rack mixes three compute roles that were once separate machines: GPU/accelerator trays for model inference and prefill, CPU hosts for sandboxes, orchestration, and…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-12-memory",
+   "title": "Ch 14 — Memory",
+   "snippet": "Agentic workloads touch more memory tiers in one session than a training job does: HBM holds weights and active KV, host DDR5 holds session state and spill, CXL-attached memory hol…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-13-network-flow-diagrams",
+   "title": "Ch 15 — Network flow diagrams",
+   "snippet": "Inside a rack, four networks coexist and they have very different traffic shapes: the scale-up domain (NVLink6 at 260 TB/s per Rubin rack; Helios claims 1.4 PB/s scale-up) carries …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-14-cooling-power-and-facility-checklist",
+   "title": "Ch 16 — Cooling, power, and facility checklist",
+   "snippet": "The facility checklist below converts the physics of Ch 12–11 into pass/fail tests a buyer can run before signing a colocation or build lease. Every \"target/evidence\" cell cites th…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-15-reference-rack-designs",
+   "title": "Ch 17 — Reference rack designs",
+   "snippet": "This chapter assembles six reference rack designs (A–F) plus the host-platform options buyers actually weigh: server CPUs, custom accelerators, Intel on-chip engines, and unified-m…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-16-anatomy-of-agentic-workloads",
+   "title": "Ch 18 — Anatomy of agentic workloads",
+   "snippet": "Before any rack can be sized, the workload has to be dissected. \"Agentic AI\" is not one workload; it is a family of shapes that differ by orders of magnitude in session length, tok…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-17-orchestration-snapshots-and-scheduling",
+   "title": "Ch 19 — Orchestration, snapshots, and scheduling",
+   "snippet": "Chapters 15–16 sized the racks and dissected the workloads; this chapter covers the software layer that turns both into an economics: durable orchestration, sandbox isolation, snap…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-18-multi-agent-swarms",
+   "title": "Ch 20 — Multi-agent swarms",
+   "snippet": "A multi-agent swarm is several concurrent agent instances coordinating to decompose one task: fan-out to workers, then fan-in to a merge point. The industry vocabulary for these sh…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-19-workflow-diagrams-how-agents-solve-common-problems",
+   "title": "Ch 21 — Workflow diagrams: how agents solve common problems",
+   "snippet": "Most \"agents\" in production are not novel architectures — they are a handful of recurring workflow shapes with different plumbing. This chapter decomposes six of those shapes: the …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-20-agentic-stacks",
+   "title": "Ch 22 — Agentic stacks",
+   "snippet": "Every agentic deployment, however it is bought, decomposes into the same five rows: control plane (who owns orchestration, retry, and audit), sandbox (isolation tier for tool execu…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-21-next-steps-by-player",
+   "title": "Ch 23 — Next steps by player",
+   "snippet": "The agentic-AI capacity ecosystem in late 2026 is defined by physical constraints: HBM4 supply, CoWoS packaging, grid interconnection, and facility cooling. Every major player—NVID…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-22-next-steps-for-performance-and-throughput-workloads",
+   "title": "Ch 24 — Next steps for performance and throughput workloads",
+   "snippet": "Performance planning for agentic workloads in late 2026 is dominated by four physical constraints: HBM4 supply (3–4x commodity DRAM wafer area per bit-equivalent, blended HBM ASP f…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-23-vendor-swot-analysis",
+   "title": "Ch 25 — Vendor SWOT analysis",
+   "snippet": "Vendor SWOT analysis is not a ranking; it is a map of exposure. Each player—NVIDIA, AMD, Intel, Arm/AWS, and Meta (cross-cutting)—has strengths that are real, weaknesses that are s…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-24-strategic-priorities-amd-nvidia-and-arm-current-snapshot",
+   "title": "Ch 26 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)",
+   "snippet": "This chapter is a snapshot as of 2026-12-08 of what AMD, Nvidia, and Arm/AWS are optimizing for, what evidence supports that reading, and what would falsify it. A strategic priorit…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-25-vendor-claims-a-critical-audit",
+   "title": "Ch 27 — Vendor claims: a critical audit",
+   "snippet": "Every vendor number in this book began as a headline. Headlines are optimized for launch events, not for procurement. This chapter audits the major 2026 claims by placing the headl…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-26-job-posting-intelligence",
+   "title": "Ch 28 — Job-posting intelligence",
+   "snippet": "Job postings are the cheapest public signal of strategy: a company posts what it intends to fund next quarter, before earnings calls describe it. This chapter reads 2026 posting an…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-27-scenarios",
+   "title": "Ch 29 — Scenarios",
+   "snippet": "Scenarios are not forecasts. They are structured \"what if\" frames that let buyers and financiers test whether their procurement and financing decisions survive being wrong about th…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-28-what-breaks-devil-s-advocate-across-the-analysis",
+   "title": "Ch 30 — What breaks: devil's advocate across the analysis",
+   "snippet": "Every analysis in this book is a set of assumptions wearing evidence. This chapter takes the strongest counter-argument to each major position taken in Parts II–VI and states what …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "ch-29-red-team-strategic-options-under-catastrophic-scenarios",
+   "title": "Ch 31 — Red team: strategic options under catastrophic scenarios",
+   "snippet": "Red-teaming is adversarial planning: assume the bad thing happens, then work out who benefits, who loses, and what the rational pre-position is. This chapter covers seven catastrop…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "appendix-a-method-and-confidence",
+   "title": "Appendix A — Method and confidence",
+   "snippet": "This appendix documents how every factual claim in this book was classified and what each classification does and does not guarantee. The three-level evidence vocabulary (reported,…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "appendix-b-sources-and-confidence-notes",
+   "title": "Appendix B — Sources and confidence notes",
+   "snippet": "This appendix compiles the key sources behind Chapters 21–29 and the appendices, compiled from the research partials (snapshot 2026-12-06, all research-partial access dates 2026-12…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "appendix-c-generation-record-reproduction-notes",
+   "title": "Appendix C — Generation record / reproduction notes",
+   "snippet": "This appendix is the artifact ledger for the chapter set it documents: which sections were generated, what artifacts each contains, and how the set can be reproduced. Per the proje…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "appendix-d-recent-developments-to-2026-12-06",
+   "title": "Appendix D — Recent developments (to 2026-12-06)",
+   "snippet": "This appendix is the dated timeline of developments grounding Chapters 21–29, compiled from the research partials (snapshot 2026-12-06) and the writer's supplementary searches (202…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "appendix-e-tco-calculator-interactive",
+   "title": "Appendix E — TCO calculator (interactive)",
+   "snippet": "The interactive TCO calculator (fleet/rack capex+opex, cost per million tokens, break-even) now lives in agentomics/tco-calculator.html: cost modeling belongs to the Agentomics pro…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "appendix-f-stakeholder-user-stories",
+   "title": "Appendix F — Stakeholder user stories",
+   "snippet": "The README defines the audience as buyers, builders, and financiers of agentic-AI capacity, and treats every vendor claim as a claim to be tested rather than a conclusion. The user…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "agent-crash-dumps-replay-recovery",
+   "title": "Ch 32 — Crash dumps, record-and-replay, and state recovery for AI coding agents",
+   "snippet": "\"Save and restore the failed program state\" means two different things for a coding agent — the dump of the crashed program under test (which agents increasingly analyze through to…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "rust-vs-cpp-agent-bug-finding",
+   "title": "Ch 33 — Does Rust change how agents search for bugs vs C/C++?",
+   "snippet": "Yes, substantially: Rust moves the dominant bug class (memory unsafety) out of the agent's runtime hunt and into compile time, shifts the primary oracle from crash/sanitizer eviden…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "gvisor-isolation-vs-benchmarks",
+   "title": "Ch 34 — gVisor vs the security benchmarks: containment is not capability",
+   "snippet": "This chapter answers a question the atlas kept deferring: what does gVisor (and its cousins — User Mode Linux, Kata, Firecracker) actually contribute relative to what SEC-bench, CV…"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "frontier-lab-agent-containment",
+   "title": "Ch 35 — How frontier labs disconnect agents from the internet and contain them: hardware VMs, userspace kernels, and proxy egress",
+   "snippet": "How do the frontier labs actually run untrusted agent-generated code? The public record (vendor engineering blogs, product docs, and the CSA's Oct 2026 containment-runtime survey) …"
+  },
+  {
+   "project": "agentic-ecosystem",
+   "id": "agent-harnesses-subagents-swarms",
+   "title": "Ch 36 — Agent harnesses, subagents, and swarms",
+   "snippet": "A harness is the code that owns the agent loop (tools, context budget, stop conditions, sandbox); a subagent is a context-isolated worker forked from the harness to do one bounded …"
+  },
+  {
+   "project": "agentomics",
+   "id": "agentomics--the-economics-of-the-agentic-economy",
+   "title": "Agentomics — The Economics of the Agentic Economy",
+   "snippet": "Agentomics is the amalgamation of \"the economics of intelligence\": the general problem of intelligence and cost. It includes tokenomics (what a token costs, by provider and use cas…"
+  },
+  {
+   "project": "agentomics",
+   "id": "agentomics--scope-and-map",
+   "title": "Agentomics — scope and map",
+   "snippet": "Agentomics is the economics of running agent fleets: what a fleet costs to operate beyond the token bill, how cost-per-solved-task is computed and compared across providers, and ho…"
+  },
+  {
+   "project": "agentomics",
+   "id": "fleet-scaling-and-capacity-economics",
+   "title": "Fleet scaling and capacity economics",
+   "snippet": "How the cost of an agent fleet grows as load, batch, precision and parallelism change — and where the capacity-planning breakpoints sit. This chapter is the qualitative companion t…"
+  },
+  {
+   "project": "agentomics",
+   "id": "agent-fleet-economics-what-a-running-agent-costs-beyond-tokens",
+   "title": "Agent fleet economics: what a running agent costs beyond tokens",
+   "snippet": "Token price is the visible cost; the fleet is where the money actually moves. This chapter prices the non-token components of an agent fleet: sandbox/isolation cost, idle-and-cold-…"
+  },
+  {
+   "project": "agentomics",
+   "id": "cost-per-solved-task-the-unit-economics-that-actually-get-compared",
+   "title": "Cost per solved task: the unit economics that actually get compared",
+   "snippet": "Benchmark leaders are quoted as accuracy; buyers are quoted as cost per solved task. This chapter states the unit-economics formula, the multipliers that move it, and where publish…"
+  },
+  {
+   "project": "agentomics",
+   "id": "tokenomics-the-cross-provider-price-landscape",
+   "title": "Tokenomics: the cross-provider price landscape",
+   "snippet": "Tokenomics asks one question per provider: what does a token cost, here and now? This chapter lays the answered question out side by side — OpenAI, Anthropic, Google, and this repo…"
+  },
+  {
+   "project": "agentomics",
+   "id": "openai-api-prices",
+   "title": "OpenAI API prices",
+   "snippet": "Prices fetched 2026-12-22 from platform.openai.com/docs/pricing."
+  },
+  {
+   "project": "agentomics",
+   "id": "cache-batch-and-context-the-multipliers-behind-the-token-bill",
+   "title": "Cache, batch, and context: the multipliers behind the token bill",
+   "snippet": "Chapter 4 prices tokens; this chapter prices the modifiers — the multipliers a vendor applies on top of the base rate depending on how you shape the request. They are where two fle…"
+  },
+  {
+   "project": "agentomics",
+   "id": "spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill",
+   "title": "Spot, idle, and sandbox economics: the capacity lines of the bill",
+   "snippet": "Token price is only the first line of an agent fleet's bill. This chapter prices the capacity lines — spot/preemptible fleets, committed-use ladders, idle/warm capacity, and sandbo…"
+  },
+  {
+   "project": "agentomics",
+   "id": "levers-what-would-have-to-change-to-move-the-price",
+   "title": "Levers: what would have to change to move the price",
+   "snippet": "Every number in this report is a multiplier on an operator's bill. This chapter collects the levers behind those multipliers in one place — for each: what changes, by how much (rep…"
+  },
+  {
+   "project": "appendix",
+   "id": "1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse",
+   "title": "1. Compilers that optimize for hardware: LLVM, MLIR, Neuron, CUTLASS, XLA, TensorRT — and what they can fuse",
+   "snippet": "Every ML compiler is a pipeline that lowers a mathematical graph toward silicon, and every pipeline performs the same two families of work — optimization (make each operation cheap…"
+  },
+  {
+   "project": "appendix",
+   "id": "2-networking-and-collectives-how-many-gpus-act-like-one",
+   "title": "2. Networking and collectives: how many GPUs act like one",
+   "snippet": "One accelerator is fast; a frontier model needs many of them, so the real question becomes \"how do they share work and results without spending all their time waiting on each other…"
+  },
+  {
+   "project": "appendix",
+   "id": "3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe",
+   "title": "3. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE",
+   "snippet": "Topology is a budget: it decides which collective is cheap and which is ruinous, and every production fabric is a bet that the workload's communication pattern matches the topology…"
+  },
+  {
+   "project": "appendix",
+   "id": "4-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models",
+   "title": "4. gVisor vs User Mode Linux: two userspace kernels, two resource models",
+   "snippet": "Both gVisor and UML replace the host kernel's syscall interface with a userspace kernel for the workload; the difference is how the guest kernel sees resources: UML virtualizes har…"
+  },
+  {
+   "project": "appendix",
+   "id": "5-textbook-cpus-mips-and-risc-v",
+   "title": "5. Textbook CPUs: MIPS and RISC-V",
+   "snippet": "Why this chapter exists. Every other chapter talks about CPUs the way a driver talks about a car. This one opens the hood and names the parts. MIPS and RISC-V are the two architect…"
+  },
+  {
+   "project": "appendix",
+   "id": "6-a-textbook-open-source-gpu-vortex",
+   "title": "6. A textbook open-source GPU: Vortex",
+   "snippet": "Why this chapter exists. Chapters 2 and 5 described GPUs as black boxes you call through CUDA. Vortex is a full-stack, open-source GPU you can read end to end: the ISA, the RTL, th…"
+  },
+  {
+   "project": "appendix",
+   "id": "7-quantum-computing-different-rules-different-shaped-problems",
+   "title": "7. Quantum computing: different rules, different-shaped problems",
+   "snippet": "A quantum computer does not try-to-be-fast at everything: it computes with physical systems that obey quantum rules — superposition, entanglement, and interference — and for a few …"
+  },
+  {
+   "project": "appendix",
+   "id": "8-hardware-memory-tagging-locks-and-keys-for-memory-safety",
+   "title": "8. Hardware memory tagging: locks and keys for memory safety",
+   "snippet": "Gist. Memory-safety bugs (buffer overflows, use-after-free) keep dominating real-world vulnerability reports, and pure-software detectors are too slow for production. The hardware …"
+  }
+ ]
+}

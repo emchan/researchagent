@@ -1,0 +1,16 @@
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 5d9ff103
+Source,Link,What it supports,Accessed
+RL-incentive skepticism (primary),https://arxiv.org/abs/2504.13837,NeurIPS 2025 runner-up; base-model coverage limits of RL,2026-12-13
+Obfuscation Atlas / RLVR deception probes (primary),https://icml.cc/virtual/2026/oral/71065,ICML 2026 HM; lie-detector training dynamics,2026-12-13
+Response-sampling theory (primary),https://arxiv.org/abs/2402.11005,ACL 2025 BP; descriptive+prescriptive sampling theory,2026-12-13
+Multi-turn degradation (primary),https://arxiv.org/abs/2505.06120,ICLR 2026 outstanding; agent-reliability evidence,2026-12-13
+Finetuning dynamics (primary),https://arxiv.org/abs/2411.16223,ICLR 2025 outstanding; per-token loss dynamics,2026-12-13
+CoT faithfulness via unlearning (primary),https://2025.emnlp.org/program/awards/,EMNLP 2025 outstanding; faithfulness measurement,2026-12-13
+Value-action gap (primary),https://2025.emnlp.org/program/awards/,EMNLP 2025 outstanding; value vs behavior,2026-12-13
+R1-Zero-like training critique (primary),https://openreview.net/forum?id=5PAF7PAY2Y,COLM 2025 spotlight; reasoning-training analysis,2026-12-13
+Collaborative self-play knowledge (primary),https://openreview.net/forum?id=2vDJiGUfhV,COLM 2025 outstanding; self-play calibration,2026-12-13
+Adaptive weighted rejection sampling (primary),https://openreview.net/forum?id=3BmPSFAdq3,COLM 2025 outstanding; controlled generation,2026-12-13
+Masked diffusion planning (primary),https://arxiv.org/abs/2502.06768,ICML 2025 outstanding; diffusion-LM inference search,2026-12-13
+Creative limits of next-token prediction (primary),https://arxiv.org/abs/2504.15266,ICML 2025 outstanding; decoding limits,2026-12-13
+Anthropic: pacing the frontier loss curve (vendor primary),https://www.anthropic.com/research/measuring-capabilities-pacing-frontier,"Kaplan pretraining loss curve, 2026-12-04; loss-as-pacing-signal",2026-12-13
+Raschka: controlling reasoning effort (expert secondary),https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms,"low/med/high effort reasoning modes, 2026-07-18",2026-12-13

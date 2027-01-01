@@ -1,0 +1,14 @@
+# Table 1.6.1: | section: ch01 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,Primary reference,Status
+x86-64,Intel SDMs + AVX-512 / AVX10 / APX specs; AMD APM + PPRs; instructionsets.com/x86/ catalog,verified catalog counts
+AArch64,Arm ARM (DDI 0487); instructionsets.com/arm/ catalog; QEMU arm target docs,verified catalog counts
+RISC-V,"RISC-V unprivileged/privileged specs; matrix TG repos (riscv/integrated-matrix-extension, riscv/riscv-vme, riscv/riscv-attached-matrix-extension; re-verified 2026-12-12); instructionsets.com/risc-v/ catalog",verified catalog counts
+POWER,IBM Power ISA (openpower); instructionsets.com/powerisa/ catalog,verified catalog counts
+s390x,IBM z/Architecture Principles of Operation; IBM vector redbook,secondary (redbook)
+NVIDIA GPU,NVIDIA PTX ISA doc (9.5); CUDA docs; SASS = proprietary,PTX verified; SASS proprietary
+AMD GPU,AMD GPU-IR / CDNA / RDNA ISA docs; instructionsets.com/amdgpu/ catalog; ROCm blogs,secondary catalog
+Intel Xe,Intel vISA spec (intel-graphics-compiler documentation/visa/),verified catalog
+Apple Metal,Metal Shading Language spec (Apple); ISA = proprietary,proprietary
+Adreno / Mali / PowerVR / MUSA,vendor docs / NDA,no-source / not-checked
+Hexagon,"Qualcomm HVX/HLX PRMs (80-N2040-61, 80-N3040-23); QEMU hexagon target",secondary
+TPU / Neuron / Ascend / Gaudi / Tenstorrent / ANE / RKNPU / Ethos-U / XDNA,vendor papers / docs,mixed; gaps marked per chapter

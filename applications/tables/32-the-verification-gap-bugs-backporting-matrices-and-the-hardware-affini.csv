@@ -1,0 +1,6 @@
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 5d9ff103"
+Tier,Status,Example (unnamed)
+Shipping,Generally available,"Hardware trusted-execution, control-flow hardening, cache/bandwidth partitioning; offload-processing adapters (75–150 W PCIe) available since 2024; an advanced-process dense E-core server processor reported broadly available H1 2026"
+Announced / pre-GA,"Samples only, no GA date","A high-memory inference accelerator: samples shipping December 2026, mass production expected Q2 2027; press reports describe a ~US$2.2B single-customer commitment"
+"Announced, future",Launch window stated,A next-generation performance-core server processor confirmed for 2027
+Conceptual (proposal),Not a product,The rack composition itself; a default-deny egress enforcement plane with credential gateway; confidential-cell integration

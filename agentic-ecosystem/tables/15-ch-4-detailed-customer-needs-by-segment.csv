@@ -1,0 +1,6 @@
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 5d9ff103
+Engine,What it offloads,Agent-rack use,Availability
+QAT (QuickAssist),Compression + crypto,KV-cache compression at rest; TLS termination for agent traffic,Shipping on Xeon Scalable classes reported
+IAA (In-Memory Analytics Accelerator),Filtering/search,"RAG pre-filtering, log analytics for agent audit stores",Shipping reported
+DSA (Data Streaming Accelerator),Memory copy/transform,Snapshot/restore DMA for sandbox fork (Ch 20),Shipping reported
+AMX (Advanced Matrix Extensions),Small-batch matmul on CPU,Embedding/rerank on sandbox hosts; keeps GPU free for decode,Shipping on Xeon 6 class reported

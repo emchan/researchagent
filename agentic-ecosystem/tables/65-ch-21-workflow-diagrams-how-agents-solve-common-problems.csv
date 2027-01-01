@@ -1,0 +1,8 @@
+# Ch 21 — Workflow diagrams: how agents solve common problems | section: ch-19-workflow-diagrams-how-agents-solve-common-problems | generated_at: 2027-01-01 | git: 5d9ff103
+Workflow,Pattern,Dominant bottleneck (active time),Human gate,Evidence grade
+Coding agent,reproduce → patch → test → PR loop,Test execution (parallelizable),PR review (excluded from pies),reported scores exist but are board-dependent (83.5–98.2% spread)
+Deep research swarm,fan-out → merge → missing-source loop,Parallel search/read stage; tail latency from retry loop,Final report review,"reported benchmarks (BrowseComp, DeepResearch Bench); vendor internals unverified"
+Customer service,policy check → resolve → escalate path,Verification/confirmation; escalation queues (wall-clock),Escalation + rollback decisions,reported aggregates unstable: 15–98.3% range; metric naming ±17 pts
+Financial compliance,alert triage → evidence → adversarial review → human gate,Evidence gathering (source-system latency),Approval/attestation (mandatory),Mixed: reported JPMorgan posture; use-case counts conflict (400+ vs 450+)
+Computer-use,capture → model → execute → continue loop,Model decision per step,Oversight pauses (variable),Mostly unverified; Browserbase/Stagehand documented at SDK level
+Data analyst,query → code/sandbox → validate → report,Sandbox execution (scales with data volume),Report sign-off,reported vendor cases only; no independent benchmark

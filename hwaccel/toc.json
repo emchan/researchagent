@@ -1,0 +1,2305 @@
+{
+ "project": "hwaccel",
+ "title": "Non-CUDA Hardware Optimization — Interactive Findings",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "acceleration-chain--framework-to-accelerator-driver",
+   "title": "Acceleration chain — framework to accelerator driver",
+   "headings": []
+  },
+  {
+   "id": "dependency-and-coverage-infographic",
+   "title": "Dependency and coverage infographic",
+   "headings": []
+  },
+  {
+   "id": "quick-start-guide-how-hardware-backends-are-supported",
+   "title": "Quick start guide: how hardware backends are supported",
+   "headings": []
+  },
+  {
+   "id": "steps-needed-to-add-a-backend",
+   "title": "Steps needed to add a backend",
+   "headings": []
+  },
+  {
+   "id": "kernel-family--backend-master-table",
+   "title": "Kernel-family × backend master table",
+   "headings": []
+  },
+  {
+   "id": "vendor-swot-analysis",
+   "title": "Vendor SWOT analysis",
+   "headings": []
+  },
+  {
+   "id": "all-infographics-in-this-report",
+   "title": "All infographics in this report",
+   "headings": []
+  },
+  {
+   "id": "panel-a--lineage--kernel-embedding-mermaid-source-graphviz-render",
+   "title": "Panel A — lineage & kernel embedding (Mermaid source, Graphviz render)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What the tree says",
+     "id": "what-the-tree-says"
+    }
+   ]
+  },
+  {
+   "id": "panel-b--backend-coverage-per-project",
+   "title": "Panel B — backend coverage per project",
+   "headings": []
+  },
+  {
+   "id": "how-this-was-rendered",
+   "title": "How this was rendered",
+   "headings": []
+  },
+  {
+   "id": "kernels",
+   "title": "kernels",
+   "headings": []
+  },
+  {
+   "id": "master-comparison--kernel-families--backends",
+   "title": "Master comparison — kernel families × backends",
+   "headings": []
+  },
+  {
+   "id": "1-the-sandbox-boundary-what-containerized-secure-agent-means",
+   "title": "1. The sandbox boundary (what \"containerized secure agent\" means)",
+   "headings": []
+  },
+  {
+   "id": "2-cpu-stage",
+   "title": "2. CPU stage",
+   "headings": []
+  },
+  {
+   "id": "3-nic-stage-container-network-isolation",
+   "title": "3. NIC stage (container network isolation)",
+   "headings": []
+  },
+  {
+   "id": "4-gpu-stage",
+   "title": "4. GPU stage",
+   "headings": []
+  },
+  {
+   "id": "5-the-end-to-end-path",
+   "title": "5. The end-to-end path",
+   "headings": []
+  },
+  {
+   "id": "6-gaps-and-caveats",
+   "title": "6. Gaps and caveats",
+   "headings": []
+  },
+  {
+   "id": "sources-3",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "hygon-xpu",
+   "title": "hygon-xpu",
+   "headings": []
+  },
+  {
+   "id": "1-company-and-cpu-line",
+   "title": "1. Company and CPU line",
+   "headings": []
+  },
+  {
+   "id": "2-dcu-hardware-generations",
+   "title": "2. DCU hardware generations",
+   "headings": []
+  },
+  {
+   "id": "3-interconnect-hsl-hyswitch-xgmi-pcie",
+   "title": "3. Interconnect: HSL, HySwitch, xGMI, PCIe",
+   "headings": []
+  },
+  {
+   "id": "backend-index",
+   "title": "Backend index",
+   "headings": []
+  },
+  {
+   "id": "4-software-stack-dtk--das--dap",
+   "title": "4. Software stack: DTK / DAS / DAP",
+   "headings": []
+  },
+  {
+   "id": "5-ecosystem-and-market-position",
+   "title": "5. Ecosystem and market position",
+   "headings": []
+  },
+  {
+   "id": "6-assessment",
+   "title": "6. Assessment",
+   "headings": []
+  },
+  {
+   "id": "sources-4",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "dpu-ipu-nic-containers",
+   "title": "dpu-ipu-nic-containers",
+   "headings": []
+  },
+  {
+   "id": "0-three-deployment-models-vendor-neutral",
+   "title": "0. Three deployment models (vendor-neutral)",
+   "headings": []
+  },
+  {
+   "id": "1-nvidia-bluefield-dpu",
+   "title": "1. NVIDIA BlueField (DPU)",
+   "headings": []
+  },
+  {
+   "id": "2-intel-ipu",
+   "title": "2. Intel IPU",
+   "headings": []
+  },
+  {
+   "id": "3-amd-s-nic-solution-pensando",
+   "title": "3. AMD's NIC solution (Pensando)",
+   "headings": []
+  },
+  {
+   "id": "4-agentic-container-mapping-all-three",
+   "title": "4. Agentic-container mapping (all three)",
+   "headings": []
+  },
+  {
+   "id": "5-agent-protection-nvidia-vera--bluefield-4sentry-vs-intel-ipu--openshelltdx",
+   "title": "5. Agent protection: NVIDIA Vera + BlueField-4/Sentry vs Intel IPU + OpenShell/TDX",
+   "headings": []
+  },
+  {
+   "id": "1-cuda-kernels",
+   "title": "1. CUDA kernels",
+   "headings": []
+  },
+  {
+   "id": "sources-5",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "containerization-open-problems",
+   "title": "containerization-open-problems",
+   "headings": []
+  },
+  {
+   "id": "1-remaining-problems-with-agentic-containerization",
+   "title": "1. Remaining problems with agentic containerization",
+   "headings": []
+  },
+  {
+   "id": "2-what-containers-buy-you-other-than-isolation",
+   "title": "2. What containers buy you other than isolation",
+   "headings": []
+  },
+  {
+   "id": "3-do-containers-help-debug-hard-race-conditions-with-snapshotting",
+   "title": "3. Do containers help debug hard race conditions with snapshotting?",
+   "headings": []
+  },
+  {
+   "id": "sources-6",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "hw-dependent-bugs",
+   "title": "hw-dependent-bugs",
+   "headings": []
+  },
+  {
+   "id": "1-taxonomy-of-hardware-conditional-bugs",
+   "title": "1. Taxonomy of hardware-conditional bugs",
+   "headings": []
+  },
+  {
+   "id": "2-how-agents-discover-them-published-mechanisms",
+   "title": "2. How agents discover them (published mechanisms)",
+   "headings": []
+  },
+  {
+   "id": "3-practical-agent-discovery-recipe-for-this-repo-s-workloads",
+   "title": "3. Practical agent-discovery recipe (for this repo's workloads)",
+   "headings": []
+  },
+  {
+   "id": "sources-7",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "training-collapse",
+   "title": "training-collapse",
+   "headings": []
+  },
+  {
+   "id": "1-the-production-census-what-actually-kills-runs",
+   "title": "1. The production census: what actually kills runs",
+   "headings": []
+  },
+  {
+   "id": "2-rocm--hip-kernels",
+   "title": "2. ROCm / HIP kernels",
+   "headings": []
+  },
+  {
+   "id": "2-numerics-and-rounding-when-arithmetic-itself-destabilizes-training",
+   "title": "2. Numerics and rounding: when arithmetic itself destabilizes training",
+   "headings": []
+  },
+  {
+   "id": "3-silent-data-corruption-the-fault-class-with-no-error-signal",
+   "title": "3. Silent data corruption: the fault class with no error signal",
+   "headings": []
+  },
+  {
+   "id": "4-communication-failures-the-hang-that-is-not-one-fault",
+   "title": "4. Communication failures: the hang that is not one fault",
+   "headings": []
+  },
+  {
+   "id": "5-thermal-power-and-the-environment",
+   "title": "5. Thermal, power, and the environment",
+   "headings": []
+  },
+  {
+   "id": "6-the-collapse-taxonomy-end-to-end",
+   "title": "6. The collapse taxonomy, end to end",
+   "headings": []
+  },
+  {
+   "id": "sources-8",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "snippets",
+   "title": "snippets",
+   "headings": []
+  },
+  {
+   "id": "method-and-evidence-discipline",
+   "title": "Method and evidence discipline",
+   "headings": []
+  },
+  {
+   "id": "repositories-cited-commit--license--access-date",
+   "title": "Repositories cited (commit + license + access date)",
+   "headings": []
+  },
+  {
+   "id": "dense-gemm",
+   "title": "Dense GEMM",
+   "headings": [
+    {
+     "level": 3,
+     "text": "GEMM-1. DeepGEMM sm100 FP8/FP4 GEMM kernel entry + compile-time config (tcgen05 UMMA + TMA)",
+     "id": "gemm-1-deepgemm-sm100-fp8-fp4-gemm-kernel-entry-compile-time-config-tcgen05-umma-tma"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-2. llama.cpp CUDA quantized GEMM (mul_mat_q) with fused gate/up/GLU dispatch",
+     "id": "gemm-2-llama-cpp-cuda-quantized-gemm-mulmatq-with-fused-gate-up-glu-dispatch"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-3. llama.cpp CUDA stream-K fixup kernel (split-K reduction for quantized GEMM)",
+     "id": "gemm-3-llama-cpp-cuda-stream-k-fixup-kernel-split-k-reduction-for-quantized-gemm"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-4. CUTLASS Blackwell GEMM host dispatch (example 70)",
+     "id": "gemm-4-cutlass-blackwell-gemm-host-dispatch-example-70"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-5. Triton portable matmul kernel (triton_kernels — tl.dot + MX format)",
+     "id": "gemm-5-triton-portable-matmul-kernel-tritonkernels-tl-dot-mx-format"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-6. Triton persistent matmul tutorial (tile scheduling + TMA on Hopper/Blackwell)",
+     "id": "gemm-6-triton-persistent-matmul-tutorial-tile-scheduling-tma-on-hopper-blackwell"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-7. sycl-tla BMG GEMM example (Intel Xe via CUTLASS-for-SYCL)",
+     "id": "gemm-7-sycl-tla-bmg-gemm-example-intel-xe-via-cutlass-for-sycl"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-8. llama.cpp SYCL quantized GEMM vec-dot (DPCC/dpct path)",
+     "id": "gemm-8-llama-cpp-sycl-quantized-gemm-vec-dot-dpcc-dpct-path"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-9. vLLM ROCm WMMA quantized GEMM (RDNA3)",
+     "id": "gemm-9-vllm-rocm-wmma-quantized-gemm-rdna3"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-10. PyTorch ROCm CK BF16 GEMM dispatch (Composable Kernel)",
+     "id": "gemm-10-pytorch-rocm-ck-bf16-gemm-dispatch-composable-kernel"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-11. llama.cpp Metal quantized matmul (kernel_mul_mm)",
+     "id": "gemm-11-llama-cpp-metal-quantized-matmul-kernelmulmm"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-12. llama.cpp WebGPU register-tiled matmul (mul_mat_reg_tile.wgsl)",
+     "id": "gemm-12-llama-cpp-webgpu-register-tiled-matmul-mulmatregtile-wgsl"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-13. llama.cpp Vulkan quantized matvec + stream-K fixup (SPIR-V)",
+     "id": "gemm-13-llama-cpp-vulkan-quantized-matvec-stream-k-fixup-spir-v"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-14. llama.cpp OpenCL cooperative-kernel quantized GEMM (DP4A path)",
+     "id": "gemm-14-llama-cpp-opencl-cooperative-kernel-quantized-gemm-dp4a-path"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-15. llama.cpp CPU AMX matmul (Intel AMX tile path)",
+     "id": "gemm-15-llama-cpp-cpu-amx-matmul-intel-amx-tile-path"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-16. JAX Pallas TPU matmul (MXU block matrix multiply)",
+     "id": "gemm-16-jax-pallas-tpu-matmul-mxu-block-matrix-multiply"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-17. TVM CUTLASS grouped-GEMM wrapper (sm90/sm100)",
+     "id": "gemm-17-tvm-cutlass-grouped-gemm-wrapper-sm90-sm100"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-18. OpenVINO JIT GEMM emitter (AArch64/x86 codegen — compiler fusion, not a kernel)",
+     "id": "gemm-18-openvino-jit-gemm-emitter-aarch64-x86-codegen-compiler-fusion-not-a-kernel"
+    },
+    {
+     "level": 3,
+     "text": "GEMM-19. DirectML / Ascend / cuda-tile / XPU — vendor & compiler delegation (no-snippet-found for handwritten kernels)",
+     "id": "gemm-19-directml-ascend-cuda-tile-xpu-vendor-compiler-delegation-no-snippet-found-for-handwritten-kernels"
+    }
+   ]
+  },
+  {
+   "id": "quantized-matvec--quantized-gemm",
+   "title": "Quantized matvec / quantized GEMM",
+   "headings": [
+    {
+     "level": 3,
+     "text": "QMM-1. llama.cpp CUDA quantized matvec (mul_mat_vec_q) — INT4/INT8 block dequant + FP32 accumulate",
+     "id": "qmm-1-llama-cpp-cuda-quantized-matvec-mulmatvecq-int4-int8-block-dequant-fp32-accumulate"
+    },
+    {
+     "level": 3,
+     "text": "QMM-2. llama.cpp SYCL quantized matvec (mmvq.cpp) — DPAS/dpct path",
+     "id": "qmm-2-llama-cpp-sycl-quantized-matvec-mmvq-cpp-dpas-dpct-path"
+    },
+    {
+     "level": 3,
+     "text": "QMM-3. llama.cpp Metal quantized matvec / matmul (mul_mv.metal, mul_mv_mma.metal)",
+     "id": "qmm-3-llama-cpp-metal-quantized-matvec-matmul-mulmv-metal-mulmvmma-metal"
+    },
+    {
+     "level": 3,
+     "text": "QMM-4. llama.cpp WebGPU quantized matvec (mul_mat_vec.wgsl)",
+     "id": "qmm-4-llama-cpp-webgpu-quantized-matvec-mulmatvec-wgsl"
+    },
+    {
+     "level": 3,
+     "text": "QMM-5. llama.cpp Vulkan quantized matvec (mul_mat_vec_q4_k.comp + Q4_K superblock unpack)",
+     "id": "qmm-5-llama-cpp-vulkan-quantized-matvec-mulmatvecq4k-comp-q4k-superblock-unpack"
+    },
+    {
+     "level": 3,
+     "text": "QMM-6. llama.cpp OpenCL quantized GEMM/matvec (DP4A family)",
+     "id": "qmm-6-llama-cpp-opencl-quantized-gemm-matvec-dp4a-family"
+    },
+    {
+     "level": 3,
+     "text": "QMM-7. MLX Metal quantized load/unpack (quantized.h — bits 1..8 templates)",
+     "id": "qmm-7-mlx-metal-quantized-load-unpack-quantized-h-bits-1-8-templates"
+    },
+    {
+     "level": 3,
+     "text": "QMM-8. vLLM Triton FP8 QKV padded quantization (qkv_padded_fp8_quant.py)",
+     "id": "qmm-8-vllm-triton-fp8-qkv-padded-quantization-qkvpaddedfp8quant-py"
+    },
+    {
+     "level": 3,
+     "text": "QMM-9. vLLM ROCm WMMA Q4 GEMM (RDNA3) — see GEMM-9",
+     "id": "qmm-9-vllm-rocm-wmma-q4-gemm-rdna3-see-gemm-9"
+    }
+   ]
+  },
+  {
+   "id": "3-sycl--oneapi-kernels",
+   "title": "3. SYCL / oneAPI kernels",
+   "headings": []
+  },
+  {
+   "id": "grouped--moe-gemm",
+   "title": "Grouped / MoE GEMM",
+   "headings": [
+    {
+     "level": 3,
+     "text": "MOE-1. llama.cpp CUDA MoE-indexed GEMM (mm_ids_helper)",
+     "id": "moe-1-llama-cpp-cuda-moe-indexed-gemm-mmidshelper"
+    },
+    {
+     "level": 3,
+     "text": "MOE-2. llama.cpp CUDA MoE top-k routing (topk_moe_cuda)",
+     "id": "moe-2-llama-cpp-cuda-moe-top-k-routing-topkmoecuda"
+    },
+    {
+     "level": 3,
+     "text": "MOE-3. llama.cpp SYCL MoE top-k routing (topk-moe.cpp)",
+     "id": "moe-3-llama-cpp-sycl-moe-top-k-routing-topk-moe-cpp"
+    },
+    {
+     "level": 3,
+     "text": "MOE-4. vLLM CUDA grouped top-k fused routing kernel",
+     "id": "moe-4-vllm-cuda-grouped-top-k-fused-routing-kernel"
+    },
+    {
+     "level": 3,
+     "text": "MOE-5. SGLang Triton fused MoE kernel (fused_moe_kernel)",
+     "id": "moe-5-sglang-triton-fused-moe-kernel-fusedmoekernel"
+    },
+    {
+     "level": 3,
+     "text": "MOE-6. Triton tutorial grouped GEMM (08-grouped-gemm)",
+     "id": "moe-6-triton-tutorial-grouped-gemm-08-grouped-gemm"
+    },
+    {
+     "level": 3,
+     "text": "MOE-7. vLLM ROCm MoE Q4 GEMM (RDNA3)",
+     "id": "moe-7-vllm-rocm-moe-q4-gemm-rdna3"
+    },
+    {
+     "level": 3,
+     "text": "MOE-8. DeepGEMM sm100 FP8/FP4 mega-MoE inference kernel",
+     "id": "moe-8-deepgemm-sm100-fp8-fp4-mega-moe-inference-kernel"
+    },
+    {
+     "level": 3,
+     "text": "MOE-9. llama.cpp OpenCL MoE quantized GEMM (gemm_moe_q4_k_q8_1_dp4a.cl)",
+     "id": "moe-9-llama-cpp-opencl-moe-quantized-gemm-gemmmoeq4kq81dp4a-cl"
+    },
+    {
+     "level": 3,
+     "text": "MOE-10. vLLM CUDA top-k + softmax MoE routing (topk_softmax_kernels.cu)",
+     "id": "moe-10-vllm-cuda-top-k-softmax-moe-routing-topksoftmaxkernels-cu"
+    },
+    {
+     "level": 3,
+     "text": "MOE-11. PyTorch XPU grouped GEMM dispatch (GroupedBlas.cpp) — delegation, no handwritten kernel",
+     "id": "moe-11-pytorch-xpu-grouped-gemm-dispatch-groupedblas-cpp-delegation-no-handwritten-kernel"
+    },
+    {
+     "level": 3,
+     "text": "MOE-12. TVM CUTLASS grouped GEMM — see GEMM-17",
+     "id": "moe-12-tvm-cutlass-grouped-gemm-see-gemm-17"
+    }
+   ]
+  },
+  {
+   "id": "attention--flash--prefill",
+   "title": "Attention — flash / prefill",
+   "headings": [
+    {
+     "level": 3,
+     "text": "ATT-1. FlashAttention-2 forward kernel (sm80, compute_attn_1rowblock)",
+     "id": "att-1-flashattention-2-forward-kernel-sm80-computeattn1rowblock"
+    },
+    {
+     "level": 3,
+     "text": "ATT-2. FlashAttention-3 forward kernel (sm90 Hopper, warp-specialized + TMA + wgmma)",
+     "id": "att-2-flashattention-3-forward-kernel-sm90-hopper-warp-specialized-tma-wgmma"
+    },
+    {
+     "level": 3,
+     "text": "ATT-3. FlashAttention-4 CuTe-DSL forward (sm100, Python CuTe DSL)",
+     "id": "att-3-flashattention-4-cute-dsl-forward-sm100-python-cute-dsl"
+    },
+    {
+     "level": 3,
+     "text": "ATT-4. llama.cpp CUDA flash attention (fattn-vec.cuh / fattn-common.cuh)",
+     "id": "att-4-llama-cpp-cuda-flash-attention-fattn-vec-cuh-fattn-common-cuh"
+    },
+    {
+     "level": 3,
+     "text": "ATT-5. llama.cpp SYCL flash attention (DPAS path, fattn-dpas.cpp)",
+     "id": "att-5-llama-cpp-sycl-flash-attention-dpas-path-fattn-dpas-cpp"
+    },
+    {
+     "level": 3,
+     "text": "ATT-6. vLLM Octave ROCm prefill attention (CDNA MFMA)",
+     "id": "att-6-vllm-octave-rocm-prefill-attention-cdna-mfma"
+    },
+    {
+     "level": 3,
+     "text": "ATT-7. Triton tutorial fused attention (06-fused-attention)",
+     "id": "att-7-triton-tutorial-fused-attention-06-fused-attention"
+    },
+    {
+     "level": 3,
+     "text": "ATT-8. JAX Pallas TPU flash attention",
+     "id": "att-8-jax-pallas-tpu-flash-attention"
+    },
+    {
+     "level": 3,
+     "text": "ATT-9. SageAttention INT8/FP8 QK attention (sm80/sm89/sm90)",
+     "id": "att-9-sageattention-int8-fp8-qk-attention-sm80-sm89-sm90"
+    },
+    {
+     "level": 3,
+     "text": "ATT-10. WebGPU / Vulkan / OpenCL / Metal flash attention (llama.cpp multi-backend)",
+     "id": "att-10-webgpu-vulkan-opencl-metal-flash-attention-llama-cpp-multi-backend"
+    }
+   ]
+  },
+  {
+   "id": "attention--decode",
+   "title": "Attention — decode",
+   "headings": [
+    {
+     "level": 3,
+     "text": "DEC-1. vLLM Octave decode attention (CDNA MFMA)",
+     "id": "dec-1-vllm-octave-decode-attention-cdna-mfma"
+    },
+    {
+     "level": 3,
+     "text": "DEC-2. SGLang Triton sparse-MLA decode (DSV4/D SA)",
+     "id": "dec-2-sglang-triton-sparse-mla-decode-dsv4-d-sa"
+    },
+    {
+     "level": 3,
+     "text": "DEC-3. llama.cpp WebGPU vec/split/reduce decode attention",
+     "id": "dec-3-llama-cpp-webgpu-vec-split-reduce-decode-attention"
+    },
+    {
+     "level": 3,
+     "text": "DEC-4. llama.cpp Vulkan decode attention (phase 1/2)",
+     "id": "dec-4-llama-cpp-vulkan-decode-attention-phase-1-2"
+    },
+    {
+     "level": 3,
+     "text": "DEC-5. llama.cpp OpenCL quantized-KV decode attention (flash_attn_q8_rows.cl)",
+     "id": "dec-5-llama-cpp-opencl-quantized-kv-decode-attention-flashattnq8rows-cl"
+    },
+    {
+     "level": 3,
+     "text": "DEC-6. llama.cpp Metal decode attention (fa_vec_f16.metal)",
+     "id": "dec-6-llama-cpp-metal-decode-attention-favecf16-metal"
+    }
+   ]
+  },
+  {
+   "id": "attention--paged--kv-cache",
+   "title": "Attention — paged / KV-cache",
+   "headings": [
+    {
+     "level": 3,
+     "text": "PAGED-1. vLLM reshape_and_cache_kernel (paged KV append)",
+     "id": "paged-1-vllm-reshapeandcachekernel-paged-kv-append"
+    },
+    {
+     "level": 3,
+     "text": "PAGED-2. vLLM fused MLA+RoPE+cache (cache_kernels_fused.cu)",
+     "id": "paged-2-vllm-fused-mla-rope-cache-cachekernelsfused-cu"
+    },
+    {
+     "level": 3,
+     "text": "PAGED-3. JAX Pallas TPU paged flash attention",
+     "id": "paged-3-jax-pallas-tpu-paged-flash-attention"
+    },
+    {
+     "level": 3,
+     "text": "PAGED-4. llama.cpp KV gather/scatter (get_rows.cu / set-rows.cu) — see §EMB",
+     "id": "paged-4-llama-cpp-kv-gather-scatter-getrows-cu-set-rows-cu-see-emb"
+    }
+   ]
+  },
+  {
+   "id": "attention--mla-multi-head-latent-attention",
+   "title": "Attention — MLA (multi-head latent attention)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "MLA-1. vLLM CUTLASS SM100 MLA decode kernel",
+     "id": "mla-1-vllm-cutlass-sm100-mla-decode-kernel"
+    },
+    {
+     "level": 3,
+     "text": "MLA-2. vLLM fused DSV4 QK-norm + RoPE + KV-insert",
+     "id": "mla-2-vllm-fused-dsv4-qk-norm-rope-kv-insert"
+    },
+    {
+     "level": 3,
+     "text": "MLA-3. SGLang Triton flash-MLA (sm120) + sparse-MLA decode",
+     "id": "mla-3-sglang-triton-flash-mla-sm120-sparse-mla-decode"
+    },
+    {
+     "level": 3,
+     "text": "MLA-4. FlashAttention-4 MLA CuTe-DSL variants (sm100)",
+     "id": "mla-4-flashattention-4-mla-cute-dsl-variants-sm100"
+    }
+   ]
+  },
+  {
+   "id": "attention--sliding-window--local--sparse",
+   "title": "Attention — sliding window / local / sparse",
+   "headings": [
+    {
+     "level": 3,
+     "text": "SPARSE-1. llama.cpp CUDA sparse-attention index conversion (flash_attn_mask_to_sparse_indices)",
+     "id": "sparse-1-llama-cpp-cuda-sparse-attention-index-conversion-flashattnmasktosparseindices"
+    },
+    {
+     "level": 3,
+     "text": "SPARSE-2. llama.cpp SYCL sparse flash attention (fattn-sparse.cpp)",
+     "id": "sparse-2-llama-cpp-sycl-sparse-flash-attention-fattn-sparse-cpp"
+    },
+    {
+     "level": 3,
+     "text": "SPARSE-3. llama.cpp Vulkan sparse flash attention (flash_attn_sparse_compact.comp)",
+     "id": "sparse-3-llama-cpp-vulkan-sparse-flash-attention-flashattnsparsecompact-comp"
+    },
+    {
+     "level": 3,
+     "text": "SPARSE-4. llama.cpp CUDA lightning indexer (lightning_indexer_kernel_*)",
+     "id": "sparse-4-llama-cpp-cuda-lightning-indexer-lightningindexerkernel"
+    },
+    {
+     "level": 3,
+     "text": "SPARSE-5. SGLang sparse-attention backends (inventory)",
+     "id": "sparse-5-sglang-sparse-attention-backends-inventory"
+    }
+   ]
+  },
+  {
+   "id": "rope--positional",
+   "title": "RoPE / positional",
+   "headings": [
+    {
+     "level": 3,
+     "text": "ROPE-1. llama.cpp CUDA RoPE (rope_norm / rope_neox / rope_multi / rope_vision)",
+     "id": "rope-1-llama-cpp-cuda-rope-ropenorm-ropeneox-ropemulti-ropevision"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-2. llama.cpp SYCL RoPE (rope.cpp — YaRN + m-rope sections)",
+     "id": "rope-2-llama-cpp-sycl-rope-rope-cpp-yarn-m-rope-sections"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-3. llama.cpp WebGPU RoPE (rope.wgsl)",
+     "id": "rope-3-llama-cpp-webgpu-rope-rope-wgsl"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-4. llama.cpp Metal RoPE (rope.metal)",
+     "id": "rope-4-llama-cpp-metal-rope-rope-metal"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-5. MLX Metal RoPE (rope.metal)",
+     "id": "rope-5-mlx-metal-rope-rope-metal"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-6. SGLang Triton m-rope + ERNIE RoPE (rotary_triton.py)",
+     "id": "rope-6-sglang-triton-m-rope-ernie-rope-rotarytriton-py"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-7. xFormers Triton padded RoPE (rope_padded_kernels.py)",
+     "id": "rope-7-xformers-triton-padded-rope-ropepaddedkernels-py"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-8. vLLM rotary position encoding (pos_encoding_kernels.cu)",
+     "id": "rope-8-vllm-rotary-position-encoding-posencodingkernels-cu"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-9. llama.cpp Vulkan + OpenCL RoPE",
+     "id": "rope-9-llama-cpp-vulkan-opencl-rope"
+    },
+    {
+     "level": 3,
+     "text": "ROPE-10. llama.cpp add-id (RoPE position-id add) — long tail",
+     "id": "rope-10-llama-cpp-add-id-rope-position-id-add-long-tail"
+    }
+   ]
+  },
+  {
+   "id": "rmsnorm--layernorm",
+   "title": "RMSNorm / LayerNorm",
+   "headings": [
+    {
+     "level": 3,
+     "text": "NORM-1. llama.cpp CUDA RMSNorm / LayerNorm (norm.cu)",
+     "id": "norm-1-llama-cpp-cuda-rmsnorm-layernorm-norm-cu"
+    },
+    {
+     "level": 3,
+     "text": "NORM-2. llama.cpp SYCL norm (norm.cpp)",
+     "id": "norm-2-llama-cpp-sycl-norm-norm-cpp"
+    },
+    {
+     "level": 3,
+     "text": "NORM-3. vLLM RMSNorm / LayerNorm (layernorm_kernels.cu + layernorm_quant_kernels.cu)",
+     "id": "norm-3-vllm-rmsnorm-layernorm-layernormkernels-cu-layernormquantkernels-cu"
+    },
+    {
+     "level": 3,
+     "text": "NORM-4. xFormers Triton RMSNorm (rmsnorm_kernels.py)",
+     "id": "norm-4-xformers-triton-rmsnorm-rmsnormkernels-py"
+    },
+    {
+     "level": 3,
+     "text": "NORM-5. vLLM Triton fused pre-FC norms (fused_pre_fc_norms.py)",
+     "id": "norm-5-vllm-triton-fused-pre-fc-norms-fusedprefcnorms-py"
+    },
+    {
+     "level": 3,
+     "text": "NORM-6. llama.cpp WebGPU RMSNorm+mul (rms_norm_mul.wgsl)",
+     "id": "norm-6-llama-cpp-webgpu-rmsnorm-mul-rmsnormmul-wgsl"
+    },
+    {
+     "level": 3,
+     "text": "NORM-7. MLX Metal RMSNorm + LayerNorm",
+     "id": "norm-7-mlx-metal-rmsnorm-layernorm"
+    },
+    {
+     "level": 3,
+     "text": "NORM-8. ThunderKittens LayerNorm (layernorm.cu)",
+     "id": "norm-8-thunderkittens-layernorm-layernorm-cu"
+    },
+    {
+     "level": 3,
+     "text": "NORM-9. Ascend ACLNN fused add+RMSNorm+quant (vendor primitive)",
+     "id": "norm-9-ascend-aclnn-fused-add-rmsnorm-quant-vendor-primitive"
+    },
+    {
+     "level": 3,
+     "text": "NORM-10. llama.cpp Vulkan / OpenCL norm",
+     "id": "norm-10-llama-cpp-vulkan-opencl-norm"
+    }
+   ]
+  },
+  {
+   "id": "geglu--silu--glu-activations",
+   "title": "GeGLU / SiLU / GLU activations",
+   "headings": [
+    {
+     "level": 3,
+     "text": "ACT-1. llama.cpp CUDA gated activation (unary_gated_op_kernel, swiglu_oai_kernel, swiglu_clamp_kernel)",
+     "id": "act-1-llama-cpp-cuda-gated-activation-unarygatedopkernel-swigluoaikernel-swigluclampkernel"
+    },
+    {
+     "level": 3,
+     "text": "ACT-2. vLLM CUDA activation (act_and_mul_kernel)",
+     "id": "act-2-vllm-cuda-activation-actandmulkernel"
+    },
+    {
+     "level": 3,
+     "text": "ACT-3. Triton SwiGLU (triton_kernels/swiglu.py)",
+     "id": "act-3-triton-swiglu-tritonkernels-swiglu-py"
+    },
+    {
+     "level": 3,
+     "text": "ACT-4. vLLM Triton fused sigmoid gate mul (fused_sigmoid_gate_mul.py)",
+     "id": "act-4-vllm-triton-fused-sigmoid-gate-mul-fusedsigmoidgatemul-py"
+    },
+    {
+     "level": 3,
+     "text": "ACT-5. llama.cpp WebGPU GLU + Metal unary",
+     "id": "act-5-llama-cpp-webgpu-glu-metal-unary"
+    }
+   ]
+  },
+  {
+   "id": "softmax",
+   "title": "Softmax",
+   "headings": [
+    {
+     "level": 3,
+     "text": "SM-1. llama.cpp CUDA softmax (soft_max_f32 + parallel variant)",
+     "id": "sm-1-llama-cpp-cuda-softmax-softmaxf32-parallel-variant"
+    },
+    {
+     "level": 3,
+     "text": "SM-2. PyTorch CUDA softmax (SoftMax.cu — cunn_SoftMaxForward)",
+     "id": "sm-2-pytorch-cuda-softmax-softmax-cu-cunnsoftmaxforward"
+    },
+    {
+     "level": 3,
+     "text": "SM-3. Triton reduce (softmax path, triton_kernels/reduce.py)",
+     "id": "sm-3-triton-reduce-softmax-path-tritonkernels-reduce-py"
+    },
+    {
+     "level": 3,
+     "text": "SM-4. llama.cpp SYCL softmax (softmax.cpp)",
+     "id": "sm-4-llama-cpp-sycl-softmax-softmax-cpp"
+    },
+    {
+     "level": 3,
+     "text": "SM-5. llama.cpp WebGPU + Metal + Vulkan + OpenCL softmax",
+     "id": "sm-5-llama-cpp-webgpu-metal-vulkan-opencl-softmax"
+    }
+   ]
+  },
+  {
+   "id": "4-vulkan-kernels",
+   "title": "4. Vulkan kernels",
+   "headings": []
+  },
+  {
+   "id": "embedding--gather--scatter",
+   "title": "Embedding / gather + scatter",
+   "headings": [
+    {
+     "level": 3,
+     "text": "EMB-1. llama.cpp CUDA get_rows (embedding gather)",
+     "id": "emb-1-llama-cpp-cuda-getrows-embedding-gather"
+    },
+    {
+     "level": 3,
+     "text": "EMB-2. llama.cpp CUDA set_rows (scatter / KV insertion)",
+     "id": "emb-2-llama-cpp-cuda-setrows-scatter-kv-insertion"
+    },
+    {
+     "level": 3,
+     "text": "EMB-3. llama.cpp CUDA timestep embedding (tsembd.cu)",
+     "id": "emb-3-llama-cpp-cuda-timestep-embedding-tsembd-cu"
+    },
+    {
+     "level": 3,
+     "text": "EMB-4. xFormers Triton index_select_cat (k_index_select_cat.py)",
+     "id": "emb-4-xformers-triton-indexselectcat-kindexselectcat-py"
+    },
+    {
+     "level": 3,
+     "text": "EMB-5. llama.cpp WebGPU / Vulkan / OpenCL gather+scatter",
+     "id": "emb-5-llama-cpp-webgpu-vulkan-opencl-gather-scatter"
+    }
+   ]
+  },
+  {
+   "id": "top-k--argsort--sampling",
+   "title": "Top-k / argsort + sampling",
+   "headings": [
+    {
+     "level": 3,
+     "text": "TOPK-1. llama.cpp CUDA radix top-k (top-k.cu)",
+     "id": "topk-1-llama-cpp-cuda-radix-top-k-top-k-cu"
+    },
+    {
+     "level": 3,
+     "text": "TOPK-2. llama.cpp CUDA argsort (argsort.cu)",
+     "id": "topk-2-llama-cpp-cuda-argsort-argsort-cu"
+    },
+    {
+     "level": 3,
+     "text": "TOPK-3. SGLang JIT fast top-k (fast_topk.cuh)",
+     "id": "topk-3-sglang-jit-fast-top-k-fasttopk-cuh"
+    },
+    {
+     "level": 3,
+     "text": "TOPK-4. Triton grouped top-k (triton_kernels/topk.py)",
+     "id": "topk-4-triton-grouped-top-k-tritonkernels-topk-py"
+    },
+    {
+     "level": 3,
+     "text": "TOPK-5. llama.cpp WebGPU argmax + argsort",
+     "id": "topk-5-llama-cpp-webgpu-argmax-argsort"
+    },
+    {
+     "level": 3,
+     "text": "TOPK-6. vLLM MoE top-k + softmax routing — see MOE-4/MOE-10",
+     "id": "topk-6-vllm-moe-top-k-softmax-routing-see-moe-4-moe-10"
+    }
+   ]
+  },
+  {
+   "id": "linear-attention--gdn--ssm--wkv--gla",
+   "title": "Linear attention / GDN / SSM / WKV / GLA",
+   "headings": [
+    {
+     "level": 3,
+     "text": "LIN-1. llama.cpp CUDA gated delta net (gated_delta_net.cu + gated-delta-net-mma.cu)",
+     "id": "lin-1-llama-cpp-cuda-gated-delta-net-gateddeltanet-cu-gated-delta-net-mma-cu"
+    },
+    {
+     "level": 3,
+     "text": "LIN-2. llama.cpp CUDA WKV (wkv.cu) + GLA (gla.cu)",
+     "id": "lin-2-llama-cpp-cuda-wkv-wkv-cu-gla-gla-cu"
+    },
+    {
+     "level": 3,
+     "text": "LIN-3. llama.cpp CUDA SSM scan + conv (ssm-scan.cu + ssm-conv.cu)",
+     "id": "lin-3-llama-cpp-cuda-ssm-scan-conv-ssm-scan-cu-ssm-conv-cu"
+    },
+    {
+     "level": 3,
+     "text": "LIN-4. llama.cpp SYCL GDN / WKV / GLA / SSM",
+     "id": "lin-4-llama-cpp-sycl-gdn-wkv-gla-ssm"
+    },
+    {
+     "level": 3,
+     "text": "LIN-5. llama.cpp Metal + WebGPU + Vulkan + OpenCL linear attention",
+     "id": "lin-5-llama-cpp-metal-webgpu-vulkan-opencl-linear-attention"
+    },
+    {
+     "level": 3,
+     "text": "LIN-6. MLX Metal gated delta update (gated_delta_update.metal)",
+     "id": "lin-6-mlx-metal-gated-delta-update-gateddeltaupdate-metal"
+    },
+    {
+     "level": 3,
+     "text": "LIN-7. ThunderKittens linear attention + Mamba2 (tile DSL)",
+     "id": "lin-7-thunderkittens-linear-attention-mamba2-tile-dsl"
+    },
+    {
+     "level": 3,
+     "text": "LIN-8. SGLang Triton FLA (gated delta rule, chunked + recurrent)",
+     "id": "lin-8-sglang-triton-fla-gated-delta-rule-chunked-recurrent"
+    },
+    {
+     "level": 3,
+     "text": "LIN-9. SGLang Triton fused GDN projection (triton_gdn_fused_proj.py)",
+     "id": "lin-9-sglang-triton-fused-gdn-projection-tritongdnfusedproj-py"
+    },
+    {
+     "level": 3,
+     "text": "LIN-10. vLLM ROCm KDA chunked attention (Kimi K3, ROCm)",
+     "id": "lin-10-vllm-rocm-kda-chunked-attention-kimi-k3-rocm"
+    },
+    {
+     "level": 3,
+     "text": "LIN-11. llama.cpp CUDA DSV4 hyper-connections (dsv4-hc.cu) — long tail",
+     "id": "lin-11-llama-cpp-cuda-dsv4-hyper-connections-dsv4-hc-cu-long-tail"
+    },
+    {
+     "level": 3,
+     "text": "LIN-12. llama.cpp inkling2 + count-equal + cross-entropy-loss — long tail",
+     "id": "lin-12-llama-cpp-inkling2-count-equal-cross-entropy-loss-long-tail"
+    }
+   ]
+  },
+  {
+   "id": "quantize--dequantize--cast--copy--layout",
+   "title": "Quantize / dequantize + cast + copy + layout",
+   "headings": [
+    {
+     "level": 3,
+     "text": "QUANT-1. llama.cpp CUDA quantize kernels (quantize.cu — Q8_1, NVFP4, MXFP4)",
+     "id": "quant-1-llama-cpp-cuda-quantize-kernels-quantize-cu-q81-nvfp4-mxfp4"
+    },
+    {
+     "level": 3,
+     "text": "QUANT-2. llama.cpp CUDA FP8 quantization (fp8.cu)",
+     "id": "quant-2-llama-cpp-cuda-fp8-quantization-fp8-cu"
+    },
+    {
+     "level": 3,
+     "text": "QUANT-3. llama.cpp Vulkan dequant + quantize shaders",
+     "id": "quant-3-llama-cpp-vulkan-dequant-quantize-shaders"
+    },
+    {
+     "level": 3,
+     "text": "QUANT-4. llama.cpp OpenCL cvt + quantize",
+     "id": "quant-4-llama-cpp-opencl-cvt-quantize"
+    },
+    {
+     "level": 3,
+     "text": "QUANT-5. MLX Metal quantized/dequantized kernels",
+     "id": "quant-5-mlx-metal-quantized-dequantized-kernels"
+    },
+    {
+     "level": 3,
+     "text": "QUANT-6. llama.cpp CUDA convert + cpy (cast/copy/layout)",
+     "id": "quant-6-llama-cpp-cuda-convert-cpy-cast-copy-layout"
+    }
+   ]
+  },
+  {
+   "id": "elementwise--reductions--scans",
+   "title": "Elementwise + reductions + scans",
+   "headings": [
+    {
+     "level": 3,
+     "text": "EW-1. llama.cpp CUDA binbcast (broadcast binary op)",
+     "id": "ew-1-llama-cpp-cuda-binbcast-broadcast-binary-op"
+    },
+    {
+     "level": 3,
+     "text": "EW-2. llama.cpp CUDA clamp / roll / mean / sumrows / cumsum",
+     "id": "ew-2-llama-cpp-cuda-clamp-roll-mean-sumrows-cumsum"
+    },
+    {
+     "level": 3,
+     "text": "EW-3. Triton reduce (sum/mean/max/argmax, triton_kernels/reduce.py)",
+     "id": "ew-3-triton-reduce-sum-mean-max-argmax-tritonkernels-reduce-py"
+    },
+    {
+     "level": 3,
+     "text": "EW-4. llama.cpp WebGPU binary + scale",
+     "id": "ew-4-llama-cpp-webgpu-binary-scale"
+    },
+    {
+     "level": 3,
+     "text": "EW-5. llama.cpp Vulkan + OpenCL elementwise/reductions",
+     "id": "ew-5-llama-cpp-vulkan-opencl-elementwise-reductions"
+    }
+   ]
+  },
+  {
+   "id": "collectives-all-reduce--all-gather--reduce-scatter--all-to-all--broadcast",
+   "title": "Collectives (all-reduce / all-gather / reduce-scatter / all-to-all / broadcast)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "COLL-1. NCCL LL protocol primitives (prims_ll.h — readLL/storeLL)",
+     "id": "coll-1-nccl-ll-protocol-primitives-primsll-h-readll-storell"
+    },
+    {
+     "level": 3,
+     "text": "COLL-2. RCCL LL primitives (ROCm fork — differs from NCCL)",
+     "id": "coll-2-rccl-ll-primitives-rocm-fork-differs-from-nccl"
+    },
+    {
+     "level": 3,
+     "text": "COLL-3. MSCCL ring all-reduce device code (all_reduce.h)",
+     "id": "coll-3-msccl-ring-all-reduce-device-code-allreduce-h"
+    },
+    {
+     "level": 3,
+     "text": "COLL-4. DeepEP expert-parallel dispatch/combine (dispatch.cuh + combine.cuh)",
+     "id": "coll-4-deepep-expert-parallel-dispatch-combine-dispatch-cuh-combine-cuh"
+    },
+    {
+     "level": 3,
+     "text": "COLL-5. llama.cpp CUDA intra-node all-reduce (allreduce.cu)",
+     "id": "coll-5-llama-cpp-cuda-intra-node-all-reduce-allreduce-cu"
+    },
+    {
+     "level": 3,
+     "text": "COLL-6. Collectives on other backends (no-snippet-found / delegated)",
+     "id": "coll-6-collectives-on-other-backends-no-snippet-found-delegated"
+    }
+   ]
+  },
+  {
+   "id": "optimizer-step-adam--adamw--sgd--lion--lamb",
+   "title": "Optimizer step (Adam / AdamW / SGD / Lion / LAMB)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "OPT-1. llama.cpp CUDA AdamW optimizer step (opt-step-adamw.cu)",
+     "id": "opt-1-llama-cpp-cuda-adamw-optimizer-step-opt-step-adamw-cu"
+    },
+    {
+     "level": 3,
+     "text": "OPT-2. DeepSpeed multi-tensor Adam (multi_tensor_adam.cu) + CPU Adam (cpu_adam.cpp)",
+     "id": "opt-2-deepspeed-multi-tensor-adam-multitensoradam-cu-cpu-adam-cpuadam-cpp"
+    },
+    {
+     "level": 3,
+     "text": "OPT-3. Optimizer on other backends (no-snippet-found / vendor)",
+     "id": "opt-3-optimizer-on-other-backends-no-snippet-found-vendor"
+    }
+   ]
+  },
+  {
+   "id": "convolution--pooling--im2col",
+   "title": "Convolution + pooling + im2col",
+   "headings": [
+    {
+     "level": 3,
+     "text": "CONV-1. llama.cpp CUDA conv2d (implicit GEMM) + im2col",
+     "id": "conv-1-llama-cpp-cuda-conv2d-implicit-gemm-im2col"
+    },
+    {
+     "level": 3,
+     "text": "CONV-2. Convolution on vendor backends (delegation; no-snippet-found for source)",
+     "id": "conv-2-convolution-on-vendor-backends-delegation-no-snippet-found-for-source"
+    }
+   ]
+  },
+  {
+   "id": "repo-specific-long-tail-scan",
+   "title": "Repo-specific long-tail scan",
+   "headings": [
+    {
+     "level": 3,
+     "text": "LT-1. llama.cpp CUDA FWHT (fwht.cu)",
+     "id": "lt-1-llama-cpp-cuda-fwht-fwht-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-2. llama.cpp CUDA snake activation (snake.cu)",
+     "id": "lt-2-llama-cpp-cuda-snake-activation-snake-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-3. llama.cpp CUDA softcap (softcap.cu)",
+     "id": "lt-3-llama-cpp-cuda-softcap-softcap-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-4. llama.cpp CUDA triangular solve (solve_tri.cu)",
+     "id": "lt-4-llama-cpp-cuda-triangular-solve-solvetri-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-5. llama.cpp CUDA out-product (out-prod.cu)",
+     "id": "lt-5-llama-cpp-cuda-out-product-out-prod-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-6. llama.cpp CUDA MoE weighted reduction (moe-weighted-reduction.cu)",
+     "id": "lt-6-llama-cpp-cuda-moe-weighted-reduction-moe-weighted-reduction-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-7. llama.cpp CUDA batch-copy (batch-copy.cu)",
+     "id": "lt-7-llama-cpp-cuda-batch-copy-batch-copy-cu"
+    },
+    {
+     "level": 3,
+     "text": "LT-8. llama.cpp CUDA inkling2 + count-equal + cross-entropy-loss",
+     "id": "lt-8-llama-cpp-cuda-inkling2-count-equal-cross-entropy-loss"
+    },
+    {
+     "level": 3,
+     "text": "LT-9. vLLM merge-attention-states (split-KV LSE combine)",
+     "id": "lt-9-vllm-merge-attention-states-split-kv-lse-combine"
+    },
+    {
+     "level": 3,
+     "text": "LT-10. vLLM dsv3 fused A-GEMM + FP32 router GEMM",
+     "id": "lt-10-vllm-dsv3-fused-a-gemm-fp32-router-gemm"
+    },
+    {
+     "level": 3,
+     "text": "LT-11. TensorRT-LLM XQA + FMHA v2 (cubin/vendor kernels)",
+     "id": "lt-11-tensorrt-llm-xqa-fmha-v2-cubin-vendor-kernels"
+    },
+    {
+     "level": 3,
+     "text": "LT-12. llama.cpp Vulkan get_rows_back (backward/scatter gather)",
+     "id": "lt-12-llama-cpp-vulkan-getrowsback-backward-scatter-gather"
+    },
+    {
+     "level": 3,
+     "text": "DRIVER-1. Linux DRM accelerator driver (drm_accel.c) — driver, not tensor kernel",
+     "id": "driver-1-linux-drm-accelerator-driver-drmaccel-c-driver-not-tensor-kernel"
+    }
+   ]
+  },
+  {
+   "id": "fused-kernels",
+   "title": "Fused kernels",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Fusion in source (hand-written fused kernels)",
+     "id": "fusion-in-source-hand-written-fused-kernels"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-1. llama.cpp CUDA gate/up/GLU fusion dispatcher (fusion.cu)",
+     "id": "fuse-1-llama-cpp-cuda-gate-up-glu-fusion-dispatcher-fusion-cu"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-2. vLLM fused MLA+RoPE+cache (cache_kernels_fused.cu) — see PAGED-2",
+     "id": "fuse-2-vllm-fused-mla-rope-cache-cachekernelsfused-cu-see-paged-2"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-3. vLLM fused QK-norm+RoPE+KV-insert (fused_qknorm_rope_kernel.cu, fused_deepseek_v4_qnorm_rope_kv_insert_kernel.cu)",
+     "id": "fuse-3-vllm-fused-qk-norm-rope-kv-insert-fusedqknormropekernel-cu-fuseddeepseekv4qnormropekvinsertkernel-cu"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-4. DeepGEMM SwiGLU-epilogue GEMM (sm100_bf16_gemm_nt_with_swiglu_n5632_k1024.cuh)",
+     "id": "fuse-4-deepgemm-swiglu-epilogue-gemm-sm100bf16gemmntwithswiglun5632k1024-cuh"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-5. vLLM Triton fused norms + activation + quant (fused_pre_fc_norms.py, activation.py, fused_sigmoid_gate_mul.py, qkv_padded_fp8_quant.py)",
+     "id": "fuse-5-vllm-triton-fused-norms-activation-quant-fusedprefcnorms-py-activation-py-fusedsigmoidgatemul-py-qkvpaddedfp8quant-py"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-6. sycl-tla Xe epilogue fusion visitor (xe_visitor.hpp) — fusion hurting occupancy (findings #6)",
+     "id": "fuse-6-sycl-tla-xe-epilogue-fusion-visitor-xevisitor-hpp-fusion-hurting-occupancy-findings-6"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-7. Ascend ACLNN fused add+RMSNorm+quant (vendor-primitive fusion) — see NORM-9",
+     "id": "fuse-7-ascend-aclnn-fused-add-rmsnorm-quant-vendor-primitive-fusion-see-norm-9"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-8. Megakernels — persistent megakernel fusion (Hazy Research)",
+     "id": "fuse-8-megakernels-persistent-megakernel-fusion-hazy-research"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-9. SGLang Triton fused MoE (fused_moe_triton_kernels.py) — see MOE-5",
+     "id": "fuse-9-sglang-triton-fused-moe-fusedmoetritonkernels-py-see-moe-5"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-10. Compiler fusion (XLA / torch.compile / Triton compiler) — not source kernels",
+     "id": "fuse-10-compiler-fusion-xla-torch-compile-triton-compiler-not-source-kernels"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-11. Graph fusion (TensorRT-LLM / DirectML / CUDA graphs) — runtime graph capture",
+     "id": "fuse-11-graph-fusion-tensorrt-llm-directml-cuda-graphs-runtime-graph-capture"
+    },
+    {
+     "level": 3,
+     "text": "FUSE-12. Claimed-only fusion (no source / no test / no benchmark in clones)",
+     "id": "fuse-12-claimed-only-fusion-no-source-no-test-no-benchmark-in-clones"
+    },
+    {
+     "level": 3,
+     "text": "Fused-vs-unfused: what changes, when it hurts",
+     "id": "fused-vs-unfused-what-changes-when-it-hurts"
+    }
+   ]
+  },
+  {
+   "id": "5-opencl-kernels",
+   "title": "5. OpenCL kernels",
+   "headings": []
+  },
+  {
+   "id": "cross-backend-comparison",
+   "title": "Cross-backend comparison",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Snippet-coverage: kernel family × backend (this atlas)",
+     "id": "snippet-coverage-kernel-family-backend-this-atlas"
+    },
+    {
+     "level": 3,
+     "text": "Per-backend structural comparison",
+     "id": "per-backend-structural-comparison"
+    },
+    {
+     "level": 3,
+     "text": "Gaps, unsupported, missing, not-checked",
+     "id": "gaps-unsupported-missing-not-checked"
+    }
+   ]
+  },
+  {
+   "id": "open-questions",
+   "title": "Open questions",
+   "headings": []
+  },
+  {
+   "id": "ipu-dpu-infrastructure-offload",
+   "title": "IPU/DPU and infrastructure offload across the hyperscalers",
+   "headings": [
+    {
+     "level": 3,
+     "text": "162.1 Master comparison",
+     "id": "162-1-master-comparison"
+    },
+    {
+     "level": 3,
+     "text": "162.2 Where the intelligence lives",
+     "id": "162-2-where-the-intelligence-lives"
+    },
+    {
+     "level": 3,
+     "text": "162.3 Transport comparison",
+     "id": "162-3-transport-comparison"
+    },
+    {
+     "level": 3,
+     "text": "162.4 What offload buys, and what it does not",
+     "id": "162-4-what-offload-buys-and-what-it-does-not"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "kernel-academy",
+   "title": "Kernel Academy — kernel families, from first principles",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Contents",
+     "id": "contents"
+    },
+    {
+     "level": 3,
+     "text": "1. Dense GEMM (FP16/BF16)",
+     "id": "1-dense-gemm-fp16-bf16"
+    },
+    {
+     "level": 3,
+     "text": "2. Quantized mat-vec / matmul",
+     "id": "2-quantized-mat-vec-matmul"
+    },
+    {
+     "level": 3,
+     "text": "3. Grouped / MoE GEMM",
+     "id": "3-grouped-moe-gemm"
+    },
+    {
+     "level": 3,
+     "text": "4. Flash/prefill attention",
+     "id": "4-flash-prefill-attention"
+    },
+    {
+     "level": 3,
+     "text": "5. Decode attention",
+     "id": "5-decode-attention"
+    },
+    {
+     "level": 3,
+     "text": "6. Paged / KV-cache attention",
+     "id": "6-paged-kv-cache-attention"
+    },
+    {
+     "level": 3,
+     "text": "7. Softmax",
+     "id": "7-softmax"
+    },
+    {
+     "level": 3,
+     "text": "8. RMSNorm / LayerNorm",
+     "id": "8-rmsnorm-layernorm"
+    },
+    {
+     "level": 3,
+     "text": "9. RoPE / positional",
+     "id": "9-rope-positional"
+    },
+    {
+     "level": 3,
+     "text": "10. GeGLU / SiLU / GLU",
+     "id": "10-geglu-silu-glu"
+    },
+    {
+     "level": 3,
+     "text": "11. get_rows / embedding",
+     "id": "11-getrows-embedding"
+    },
+    {
+     "level": 3,
+     "text": "12. Argmax / argsort / top-k",
+     "id": "12-argmax-argsort-top-k"
+    },
+    {
+     "level": 3,
+     "text": "13. Cumsum / scans",
+     "id": "13-cumsum-scans"
+    },
+    {
+     "level": 3,
+     "text": "14. Conv2D / Conv3D",
+     "id": "14-conv2d-conv3d"
+    },
+    {
+     "level": 3,
+     "text": "15. Pooling",
+     "id": "15-pooling"
+    },
+    {
+     "level": 3,
+     "text": "16. im2col / col2im",
+     "id": "16-im2col-col2im"
+    },
+    {
+     "level": 3,
+     "text": "17. Quantize / dequantize",
+     "id": "17-quantize-dequantize"
+    },
+    {
+     "level": 3,
+     "text": "18. Copy / convert / cast",
+     "id": "18-copy-convert-cast"
+    },
+    {
+     "level": 3,
+     "text": "19. Elementwise add/mul/scale",
+     "id": "19-elementwise-add-mul-scale"
+    },
+    {
+     "level": 3,
+     "text": "20. Reductions (sum/mean/argmax)",
+     "id": "20-reductions-sum-mean-argmax"
+    },
+    {
+     "level": 3,
+     "text": "21. Linear attention (GDN / SSM / WKV / GLA)",
+     "id": "21-linear-attention-gdn-ssm-wkv-gla"
+    },
+    {
+     "level": 3,
+     "text": "22. Collectives (all-reduce / all-gather)",
+     "id": "22-collectives-all-reduce-all-gather"
+    },
+    {
+     "level": 3,
+     "text": "23. Optimizer step (Adam / AdamW)",
+     "id": "23-optimizer-step-adam-adamw"
+    },
+    {
+     "level": 3,
+     "text": "24. Linux Compute Acceleration Framework (DRM_ACCEL)",
+     "id": "24-linux-compute-acceleration-framework-drmaccel"
+    }
+   ]
+  },
+  {
+   "id": "pytorch-gemm-dispatch-to-doorbell",
+   "title": "8. From torch.mm() to the doorbell: how a GEMM reaches the accelerator",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Stage 1: the dispatcher decides who computes",
+     "id": "stage-1-the-dispatcher-decides-who-computes"
+    },
+    {
+     "level": 3,
+     "text": "Stage 2: the math library picks a kernel",
+     "id": "stage-2-the-math-library-picks-a-kernel"
+    },
+    {
+     "level": 3,
+     "text": "Stage 3: Triton JITs and fuses",
+     "id": "stage-3-triton-jits-and-fuses"
+    },
+    {
+     "level": 3,
+     "text": "Stage 4: how IR layering becomes device assembly",
+     "id": "stage-4-how-ir-layering-becomes-device-assembly"
+    },
+    {
+     "level": 3,
+     "text": "Stage 5: enqueue — command buffers, GPFIFO, doorbell",
+     "id": "stage-5-enqueue-command-buffers-gpfifo-doorbell"
+    },
+    {
+     "level": 3,
+     "text": "Stage 6: the device receives and schedules",
+     "id": "stage-6-the-device-receives-and-schedules"
+    },
+    {
+     "level": 3,
+     "text": "Stage 7: async execution and the completion notification",
+     "id": "stage-7-async-execution-and-the-completion-notification"
+    },
+    {
+     "level": 3,
+     "text": "Stage 8: the latency budget — what CPU and PCIe determine",
+     "id": "stage-8-the-latency-budget-what-cpu-and-pcie-determine"
+    }
+   ]
+  },
+  {
+   "id": "6-metal--mps-kernels",
+   "title": "6. Metal / MPS kernels",
+   "headings": []
+  },
+  {
+   "id": "7-directml-kernels",
+   "title": "7. DirectML kernels",
+   "headings": []
+  },
+  {
+   "id": "8-triton-kernels",
+   "title": "8. Triton kernels",
+   "headings": []
+  },
+  {
+   "id": "9-cpu--simd-kernels-avx-amx-neonsme-rvv-vsx-vxe",
+   "title": "9. CPU / SIMD kernels (AVX, AMX, NEON/SME, RVV, VSX, VXE)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "AMX (Intel Advanced Matrix Extensions)",
+     "id": "amx-intel-advanced-matrix-extensions"
+    }
+   ]
+  },
+  {
+   "id": "10-tpu--npu--hpu--neuron--musa-kernels",
+   "title": "10. TPU / NPU / HPU / Neuron / MUSA kernels",
+   "headings": []
+  },
+  {
+   "id": "cross-backend-comparison-of-equivalent-kernels",
+   "title": "Cross-backend comparison of equivalent kernels",
+   "headings": [
+    {
+     "level": 3,
+     "text": "A. llama.cpp op coverage per backend",
+     "id": "a-llama-cpp-op-coverage-per-backend"
+    },
+    {
+     "level": 3,
+     "text": "B. Flash attention, one kernel many ways",
+     "id": "b-flash-attention-one-kernel-many-ways"
+    },
+    {
+     "level": 3,
+     "text": "C. Quantized GEMM / matvec equivalence",
+     "id": "c-quantized-gemm-matvec-equivalence"
+    },
+    {
+     "level": 3,
+     "text": "D. Graph capture / replay (CUDA-graph analogs)",
+     "id": "d-graph-capture-replay-cuda-graph-analogs"
+    },
+    {
+     "level": 3,
+     "text": "E. Unified / pinned / host-device memory analogs",
+     "id": "e-unified-pinned-host-device-memory-analogs"
+    },
+    {
+     "level": 3,
+     "text": "F. Collectives, kernel-for-kernel",
+     "id": "f-collectives-kernel-for-kernel"
+    }
+   ]
+  },
+  {
+   "id": "notes-on-equivalence",
+   "title": "Notes on equivalence",
+   "headings": []
+  },
+  {
+   "id": "backend-coverage-gaps--how-to-fill-them",
+   "title": "Backend coverage gaps & how to fill them",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Gap summary by backend (vs CUDA reference)",
+     "id": "gap-summary-by-backend-vs-cuda-reference"
+    },
+    {
+     "level": 3,
+     "text": "How gaps can be filled",
+     "id": "how-gaps-can-be-filled"
+    },
+    {
+     "level": 4,
+     "text": "1. Collectives / allreduce — only CUDA & Hexagon have dedicated kernels",
+     "id": "1-collectives-allreduce-only-cuda-hexagon-have-dedicated-kernels"
+    },
+    {
+     "level": 4,
+     "text": "2. Optimizer step — only CUDA, Vulkan & SYCL have dedicated kernels",
+     "id": "2-optimizer-step-only-cuda-vulkan-sycl-have-dedicated-kernels"
+    },
+    {
+     "level": 4,
+     "text": "3. MoE / grouped GEMM — absent from Metal, WebGPU, CPU(llama.cpp), Hexagon, Ethos-U & zDNN",
+     "id": "3-moe-grouped-gemm-absent-from-metal-webgpu-cpullama-cpp-hexagon-ethos-u-zdnn"
+    },
+    {
+     "level": 4,
+     "text": "4. Quantized matvec — missing on CPU/Hexagon/Ethos-U/zDNN (llama.cpp lens)",
+     "id": "4-quantized-matvec-missing-on-cpu-hexagon-ethos-u-zdnn-llama-cpp-lens"
+    },
+    {
+     "level": 4,
+     "text": "5. Flash attention on non-GPU accelerators — missing in CPU & Hexagon (llama.cpp lens)",
+     "id": "5-flash-attention-on-non-gpu-accelerators-missing-in-cpu-hexagon-llama-cpp-lens"
+    },
+    {
+     "level": 4,
+     "text": "6. Linear attention (GDN / SSM / WKV / GLA) — missing in CPU & zDNN (llama.cpp lens)",
+     "id": "6-linear-attention-gdn-ssm-wkv-gla-missing-in-cpu-zdnn-llama-cpp-lens"
+    },
+    {
+     "level": 4,
+     "text": "7. Softmax / norm / rope on zDNN specifically",
+     "id": "7-softmax-norm-rope-on-zdnn-specifically"
+    },
+    {
+     "level": 3,
+     "text": "Notes on gap severity",
+     "id": "notes-on-gap-severity"
+    },
+    {
+     "level": 3,
+     "text": "How to verify a gap is real (not just missing in llama.cpp)",
+     "id": "how-to-verify-a-gap-is-real-not-just-missing-in-llama-cpp"
+    }
+   ]
+  },
+  {
+   "id": "collectives",
+   "title": "collectives",
+   "headings": []
+  },
+  {
+   "id": "1-the-common-collectives",
+   "title": "1. The common collectives",
+   "headings": []
+  },
+  {
+   "id": "2-where-collectives-appear-in-training",
+   "title": "2. Where collectives appear in training",
+   "headings": []
+  },
+  {
+   "id": "3-where-collectives-appear-in-inference",
+   "title": "3. Where collectives appear in inference",
+   "headings": []
+  },
+  {
+   "id": "4-moe-deepseek-and-deepep",
+   "title": "4. MoE, DeepSeek and DeepEP",
+   "headings": [
+    {
+     "level": 3,
+     "text": "4.1 How an MoE layer communicates",
+     "id": "4-1-how-an-moe-layer-communicates"
+    },
+    {
+     "level": 3,
+     "text": "4.2 DeepSeek's model and systems stack",
+     "id": "4-2-deepseek-s-model-and-systems-stack"
+    },
+    {
+     "level": 3,
+     "text": "4.3 Why MoE collectives are harder than all-reduce",
+     "id": "4-3-why-moe-collectives-are-harder-than-all-reduce"
+    }
+   ]
+  },
+  {
+   "id": "5-who-provides-collectives",
+   "title": "5. Who provides collectives",
+   "headings": []
+  },
+  {
+   "id": "6-which-frameworks-use-what",
+   "title": "6. Which frameworks use what",
+   "headings": []
+  },
+  {
+   "id": "7-what-this-survey-found",
+   "title": "7. What this survey found",
+   "headings": []
+  },
+  {
+   "id": "8-portability-matrix",
+   "title": "8. Portability matrix",
+   "headings": []
+  },
+  {
+   "id": "9-choosing-a-collective-path",
+   "title": "9. Choosing a collective path",
+   "headings": []
+  },
+  {
+   "id": "10-checklist-for-adding-a-backend",
+   "title": "10. Checklist for adding a backend",
+   "headings": []
+  },
+  {
+   "id": "sources",
+   "title": "Sources",
+   "headings": []
+  },
+  {
+   "id": "drivers",
+   "title": "drivers",
+   "headings": []
+  },
+  {
+   "id": "overview",
+   "title": "Overview",
+   "headings": []
+  },
+  {
+   "id": "detailed-backend-driver-mapping",
+   "title": "Detailed Backend Driver Mapping",
+   "headings": [
+    {
+     "level": 3,
+     "text": "NVIDIA CUDA",
+     "id": "nvidia-cuda"
+    },
+    {
+     "level": 3,
+     "text": "AMD ROCm / HIP",
+     "id": "amd-rocm-hip"
+    },
+    {
+     "level": 4,
+     "text": "AI-agent CUDA→HIP portability at scale: MOAT (AMD, 2026)",
+     "id": "ai-agent-cuda-hip-portability-at-scale-moat-amd-2026"
+    },
+    {
+     "level": 3,
+     "text": "Intel oneAPI / XPU",
+     "id": "intel-oneapi-xpu"
+    },
+    {
+     "level": 3,
+     "text": "Metal / MPS (Apple)",
+     "id": "metal-mps-apple"
+    },
+    {
+     "level": 3,
+     "text": "Vulkan",
+     "id": "vulkan"
+    },
+    {
+     "level": 3,
+     "text": "OpenCL",
+     "id": "opencl"
+    },
+    {
+     "level": 3,
+     "text": "SYCL / oneAPI",
+     "id": "sycl-oneapi"
+    },
+    {
+     "level": 3,
+     "text": "Neuron / AWS Trainium",
+     "id": "neuron-aws-trainium"
+    },
+    {
+     "level": 3,
+     "text": "Moore Threads MUSA",
+     "id": "moore-threads-musa"
+    },
+    {
+     "level": 3,
+     "text": "Habana Gaudi",
+     "id": "habana-gaudi"
+    },
+    {
+     "level": 3,
+     "text": "Linux Compute Acceleration Framework (DRM_ACCEL) & AI Accelerator Drivers",
+     "id": "linux-compute-acceleration-framework-drmaccel-ai-accelerator-drivers"
+    },
+    {
+     "level": 3,
+     "text": "Unified / heterogeneous memory management — NVIDIA UVM and Linux HMM (AMD)",
+     "id": "unified-heterogeneous-memory-management-nvidia-uvm-and-linux-hmm-amd"
+    }
+   ]
+  },
+  {
+   "id": "cross-project-driver-sharing",
+   "title": "Cross-Project Driver Sharing",
+   "headings": []
+  },
+  {
+   "id": "ioctl-usage-patterns",
+   "title": "IOCTL Usage Patterns",
+   "headings": []
+  },
+  {
+   "id": "summary-of-driver-gap-coverage",
+   "title": "Summary of Driver-Gap Coverage",
+   "headings": []
+  },
+  {
+   "id": "recommendations-for-backend-porting",
+   "title": "Recommendations for Backend Porting",
+   "headings": []
+  },
+  {
+   "id": "authors-and-contributors",
+   "title": "Authors and Contributors",
+   "headings": []
+  },
+  {
+   "id": "dispatch",
+   "title": "dispatch",
+   "headings": []
+  },
+  {
+   "id": "dispatch-swimlane--framework--library--runtime--submission--proxytransport--driver--hardware--nicfabric--completion--interrupt--wake-up",
+   "title": "Dispatch swimlane — framework → library → runtime → submission → proxy/transport → driver → hardware → NIC/fabric → completion → interrupt → wake-up",
+   "headings": []
+  },
+  {
+   "id": "0-summary-table--stage--backend",
+   "title": "0. Summary table — stage × backend",
+   "headings": []
+  },
+  {
+   "id": "1-framework-layer--where-the-operator-enters",
+   "title": "1. Framework layer — where the operator enters",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1.1 PyTorch (eager): aten::mm / aten::addmm",
+     "id": "1-1-pytorch-eager-aten-mm-aten-addmm"
+    },
+    {
+     "level": 3,
+     "text": "1.2 PyTorch eager: convolution and SDPA",
+     "id": "1-2-pytorch-eager-convolution-and-sdpa"
+    },
+    {
+     "level": 3,
+     "text": "1.3 PyTorch compiled: torch.compile / Inductor",
+     "id": "1-3-pytorch-compiled-torch-compile-inductor"
+    },
+    {
+     "level": 3,
+     "text": "1.4 JAX → XLA",
+     "id": "1-4-jax-xla"
+    },
+    {
+     "level": 3,
+     "text": "1.5 Serving stacks (vLLM example)",
+     "id": "1-5-serving-stacks-vllm-example"
+    }
+   ]
+  },
+  {
+   "id": "2-library-layer--the-kernel-that-actually-runs",
+   "title": "2. Library layer — the kernel that actually runs",
+   "headings": []
+  },
+  {
+   "id": "3-runtime-and-submission-layer--enqueue-to-driver",
+   "title": "3. Runtime and submission layer — enqueue to driver",
+   "headings": [
+    {
+     "level": 3,
+     "text": "3.1 CUDA: binary boundary",
+     "id": "3-1-cuda-binary-boundary"
+    },
+    {
+     "level": 3,
+     "text": "3.2 ROCm: fully source-backed userspace chain",
+     "id": "3-2-rocm-fully-source-backed-userspace-chain"
+    },
+    {
+     "level": 3,
+     "text": "3.3 Level Zero (Intel)",
+     "id": "3-3-level-zero-intel"
+    },
+    {
+     "level": 3,
+     "text": "3.4 Memory-stage variants: managed memory (UVM / HMM)",
+     "id": "3-4-memory-stage-variants-managed-memory-uvm-hmm"
+    }
+   ]
+  },
+  {
+   "id": "4-doorbell-scheduling-execution",
+   "title": "4. Doorbell, scheduling, execution",
+   "headings": [
+    {
+     "level": 3,
+     "text": "4.1 How the host tells the device work exists",
+     "id": "4-1-how-the-host-tells-the-device-work-exists"
+    },
+    {
+     "level": 3,
+     "text": "4.2 Execution and completion",
+     "id": "4-2-execution-and-completion"
+    },
+    {
+     "level": 3,
+     "text": "4.3 Wake-up and error paths",
+     "id": "4-3-wake-up-and-error-paths"
+    }
+   ]
+  },
+  {
+   "id": "5-per-operation-chains",
+   "title": "5. Per-operation chains",
+   "headings": [
+    {
+     "level": 3,
+     "text": "5.1 GEMM / matmul",
+     "id": "5-1-gemm-matmul"
+    },
+    {
+     "level": 3,
+     "text": "5.2 Attention",
+     "id": "5-2-attention"
+    },
+    {
+     "level": 3,
+     "text": "5.3 Convolution",
+     "id": "5-3-convolution"
+    },
+    {
+     "level": 3,
+     "text": "5.4 Elementwise / norm / softmax / collectives",
+     "id": "5-4-elementwise-norm-softmax-collectives"
+    }
+   ]
+  },
+  {
+   "id": "6-stage--backend-comparison-mechanism-level",
+   "title": "6. Stage × backend comparison (mechanism level)",
+   "headings": []
+  },
+  {
+   "id": "7-latency--ordering-model-conceptual--no-measured-numbers",
+   "title": "7. Latency / ordering model (conceptual — no measured numbers)",
+   "headings": []
+  },
+  {
+   "id": "9-collective-dispatch-across-machines-nccl--rccl-all-reduce",
+   "title": "9. Collective dispatch across machines: NCCL / RCCL all-reduce",
+   "headings": [
+    {
+     "level": 3,
+     "text": "9.1 Framework entry (PyTorch c10d)",
+     "id": "9-1-framework-entry-pytorch-c10d"
+    },
+    {
+     "level": 3,
+     "text": "9.2 Library entry and enqueue (NCCL; RCCL same shape)",
+     "id": "9-2-library-entry-and-enqueue-nccl-rccl-same-shape"
+    },
+    {
+     "level": 3,
+     "text": "9.3 Topology: which edges exist before any data moves",
+     "id": "9-3-topology-which-edges-exist-before-any-data-moves"
+    },
+    {
+     "level": 3,
+     "text": "9.4 The five boundaries a chunk crosses (the cross-machine path)",
+     "id": "9-4-the-five-boundaries-a-chunk-crosses-the-cross-machine-path"
+    },
+    {
+     "level": 3,
+     "text": "9.5 Completion, errors, and return up the stack",
+     "id": "9-5-completion-errors-and-return-up-the-stack"
+    },
+    {
+     "level": 3,
+     "text": "9.6 RCCL deltas (source-backed only)",
+     "id": "9-6-rccl-deltas-source-backed-only"
+    },
+    {
+     "level": 3,
+     "text": "9.7 Cross-machine boundary summary",
+     "id": "9-7-cross-machine-boundary-summary"
+    },
+    {
+     "level": 3,
+     "text": "9.8 Ordering model and honest gaps (collectives)",
+     "id": "9-8-ordering-model-and-honest-gaps-collectives"
+    },
+    {
+     "level": 3,
+     "text": "9.9 Other collectives and variants — what changes in the dispatch path",
+     "id": "9-9-other-collectives-and-variants-what-changes-in-the-dispatch-path"
+    }
+   ]
+  },
+  {
+   "id": "10-what-was-not-traced-honest-gaps",
+   "title": "10. What was not traced (honest gaps)",
+   "headings": []
+  },
+  {
+   "id": "authors",
+   "title": "authors",
+   "headings": []
+  },
+  {
+   "id": "affiliation-rollup",
+   "title": "Affiliation rollup",
+   "headings": []
+  },
+  {
+   "id": "top-contributors",
+   "title": "Top contributors",
+   "headings": []
+  },
+  {
+   "id": "cross-project-contributors",
+   "title": "Cross-project contributors",
+   "headings": []
+  },
+  {
+   "id": "per-project-leads-and-languages",
+   "title": "Per-project leads and languages",
+   "headings": []
+  },
+  {
+   "id": "notable-individuals-and-what-they-did",
+   "title": "Notable individuals and what they did",
+   "headings": []
+  },
+  {
+   "id": "reading-the-affiliation-signal",
+   "title": "Reading the affiliation signal",
+   "headings": []
+  },
+  {
+   "id": "dependencies",
+   "title": "dependencies",
+   "headings": []
+  },
+  {
+   "id": "summary-table",
+   "title": "Summary table",
+   "headings": []
+  },
+  {
+   "id": "1-tensorflow--git-repostensorflow",
+   "title": "1. TensorFlow — git-repos/tensorflow",
+   "headings": []
+  },
+  {
+   "id": "2-pytorch--git-repospytorch",
+   "title": "2. PyTorch — git-repos/pytorch",
+   "headings": []
+  },
+  {
+   "id": "3-jax--git-reposjax",
+   "title": "3. JAX — git-repos/jax",
+   "headings": []
+  },
+  {
+   "id": "4-deepspeed--git-reposdeepspeed",
+   "title": "4. DeepSpeed — git-repos/deepspeed",
+   "headings": []
+  },
+  {
+   "id": "5-transformers--git-repostransformers",
+   "title": "5. Transformers — git-repos/transformers",
+   "headings": []
+  },
+  {
+   "id": "6-text-generation-inference-tgi--git-repostgi",
+   "title": "6. Text Generation Inference (TGI) — git-repos/tgi",
+   "headings": []
+  },
+  {
+   "id": "7-vllm--git-reposvllm",
+   "title": "7. vLLM — git-repos/vllm",
+   "headings": []
+  },
+  {
+   "id": "8-sglang--git-repossglang",
+   "title": "8. SGLang — git-repos/sglang",
+   "headings": []
+  },
+  {
+   "id": "9-diffusers--git-reposdiffusers",
+   "title": "9. Diffusers — git-repos/diffusers",
+   "headings": []
+  },
+  {
+   "id": "10-llama-cpp-git-repos-llama-cpp",
+   "title": "10. llama.cpp — git-repos/llama-cpp",
+   "headings": []
+  },
+  {
+   "id": "11-directml--git-reposdirectml",
+   "title": "11. DirectML — git-repos/directml",
+   "headings": []
+  },
+  {
+   "id": "12-xformers--git-reposxformers",
+   "title": "12. xFormers — git-repos/xformers",
+   "headings": []
+  },
+  {
+   "id": "13-sageattention--git-repossageattention",
+   "title": "13. SageAttention — git-repos/sageattention",
+   "headings": []
+  },
+  {
+   "id": "14-flashattention--git-reposflash-attention",
+   "title": "14. FlashAttention — git-repos/flash-attention",
+   "headings": []
+  },
+  {
+   "id": "15-cutlass--git-reposcutlass",
+   "title": "15. CUTLASS — git-repos/cutlass",
+   "headings": []
+  },
+  {
+   "id": "16-sycl-tla-cutlass-fork-for-sycl--git-repossycl-tla",
+   "title": "16. SYCL-TLA (CUTLASS fork for SYCL) — git-repos/sycl-tla",
+   "headings": []
+  },
+  {
+   "id": "17-triton--git-repostriton",
+   "title": "17. Triton — git-repos/triton",
+   "headings": []
+  },
+  {
+   "id": "18-cuda-tile--git-reposcuda-tile",
+   "title": "18. CUDA Tile — git-repos/cuda-tile",
+   "headings": []
+  },
+  {
+   "id": "19-thunderkittens--git-reposthunderkittens",
+   "title": "19. ThunderKittens — git-repos/thunderkittens",
+   "headings": []
+  },
+  {
+   "id": "20-megakernels--git-reposmegakernels",
+   "title": "20. MegaKernels — git-repos/megakernels",
+   "headings": []
+  },
+  {
+   "id": "21-sycl-compiler-intel-llvm--git-repossycl-compiler",
+   "title": "21. SYCL Compiler (Intel LLVM) — git-repos/sycl-compiler",
+   "headings": []
+  },
+  {
+   "id": "22-nccl--git-reposnccl",
+   "title": "22. NCCL — git-repos/nccl",
+   "headings": []
+  },
+  {
+   "id": "23-rccl-rocm-communication-collectives-library--git-reposrccl",
+   "title": "23. RCCL (ROCm Communication Collectives Library) — git-repos/rccl",
+   "headings": []
+  },
+  {
+   "id": "24-deepep--git-reposdeep-ep",
+   "title": "24. DeepEP — git-repos/deep-ep",
+   "headings": []
+  },
+  {
+   "id": "25-deepgemm--git-reposdeep-gemm",
+   "title": "25. DeepGEMM — git-repos/deep-gemm",
+   "headings": []
+  },
+  {
+   "id": "26-msccl-microsoft-collective-communication-library--git-reposmsccl",
+   "title": "26. MSCCL (Microsoft Collective Communication Library) — git-repos/msccl",
+   "headings": []
+  },
+  {
+   "id": "provenance-note",
+   "title": "Provenance note",
+   "headings": []
+  },
+  {
+   "id": "cross-cutting-observations",
+   "title": "Cross-cutting observations",
+   "headings": []
+  },
+  {
+   "id": "callgraph",
+   "title": "callgraph",
+   "headings": []
+  },
+  {
+   "id": "method-and-tooling",
+   "title": "Method and tooling",
+   "headings": []
+  },
+  {
+   "id": "summary-2",
+   "title": "Summary",
+   "headings": []
+  },
+  {
+   "id": "key-functions-and-their-callers-python-ast",
+   "title": "Key functions and their callers (Python, ast)",
+   "headings": []
+  },
+  {
+   "id": "device-capability-apis-and-call-sites-c-c-static-index",
+   "title": "Device-capability APIs and call sites (C/C++, static index)",
+   "headings": []
+  },
+  {
+   "id": "mermaid-call-graph--python-capability-entry-points",
+   "title": "Mermaid call graph — Python capability entry points",
+   "headings": []
+  },
+  {
+   "id": "what-the-call-graph-shows",
+   "title": "What the call graph shows",
+   "headings": []
+  },
+  {
+   "id": "network-isolation",
+   "title": "network-isolation",
+   "headings": []
+  },
+  {
+   "id": "1-two-cpus-two-roles",
+   "title": "1. Two CPUs, two roles",
+   "headings": []
+  },
+  {
+   "id": "2-modes-of-operation-decide-who-trusts-whom",
+   "title": "2. Modes of operation decide who trusts whom",
+   "headings": []
+  },
+  {
+   "id": "3-how-a-container-s-network-is-actually-cut",
+   "title": "3. How a container's network is actually cut",
+   "headings": []
+  },
+  {
+   "id": "4-why-the-pairing-matters-and-what-it-costs",
+   "title": "4. Why the pairing matters (and what it costs)",
+   "headings": []
+  },
+  {
+   "id": "container-agent-path",
+   "title": "container-agent-path",
+   "headings": []
+  }
+ ]
+}

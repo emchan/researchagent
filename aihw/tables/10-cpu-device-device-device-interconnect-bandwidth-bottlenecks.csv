@@ -1,0 +1,14 @@
+# CPU-Device + Device-Device Interconnect Bandwidth & Bottlenecks | section: interconnect | generated_at: 2027-01-01 | git: 5d9ff103
+Interconnect,Bandwidth (per link),Latency,Use Case,Bottlenecks
+PCIe Gen5 x16,~64 GB/s (unidirectional),~1 µs,"CPU-GPU, CPU-NIC, CPU-NVMe","Lane count, shared root complex, NUMA"
+PCIe Gen6 x16,~128 GB/s (unidirectional),~1 µs,Next-gen CPU-GPU,"Signal integrity, retimers"
+NVLink (H100),~900 GB/s (per GPU),~100 ns,GPU-GPU,"NVSwitch topology, congestion"
+NVLink6 (NVL144),260 TB/s (aggregate),Not documented,Rack-scale GPU interconnect,"Optical, CPO, retimers"
+NVLink-C2C (GH200),900 GB/s (bidirectional),~100 ns,CPU-GPU coherent,"Power, thermal"
+AMD Infinity Fabric,"~300 GB/s (est., per link)",~100 ns,"CPU-CPU, CPU-GPU, die-to-die","Topology, NUMA"
+Intel UPI,"~100 GB/s (est., per link)",~100 ns,CPU-CPU (multi-socket),"Socket count, QPI/UPI links"
+CXL,PCIe-based (~64 GB/s Gen5 x16),~200–300 ns,"Memory pooling, disaggregation","Latency, coherence overhead"
+ICI (TPU Ironwood),200 GB/s (per link),Not documented,TPU chip-to-chip,"Pod topology (9,216 chips)"
+NeuronLink (Trainium),Not documented,Not documented,Trainium chip-to-chip,Cluster scale
+InfiniBand NDR,400 Gb/s (~50 GB/s),~1 µs,Scale-out network,"Switch topology, congestion"
+"Ethernet (RoCE, Spectrum-X)",400 Gb/s (~50 GB/s),~1–5 µs,Scale-out network,"Congestion, PFC, ECN"

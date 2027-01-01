@@ -1,0 +1,5 @@
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 5d9ff103
+Interface,Projects,/dev Nodes,Key APIs
+xpuMalloc / xpmem,"deepspeed, diffusers, pytorch (via ipex)",/dev/xpu*,"xpmem_alloc, xpmem_free, xpu_get_device"
+Level Zero,"sycl-compiler, deepspeed","/dev/dri/card, /dev/intel-ipc","zeContextCreate, zeDeviceMemAlloc, zeUSMAlloc"
+pin_memory / unpin_memory,"pytorch, triton",/dev/xpu*,Host memory pinning for XPU transfers

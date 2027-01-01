@@ -1,0 +1,17 @@
+# Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale | section: deepdive-13-heterogeneous-systems-architecture | generated_at: 2027-01-01 | git: 5d9ff103
+#,Reference,Type,What it supports
+1,Cohet: A CXL-Driven Coherent Heterogeneous Computing Framework — https://arxiv.org/abs/2511.23011,arXiv,chapter-sourced
+2,Next-Gen Computing Systems with Compute Express Link: a Comprehensive Survey — https://arxiv.org/abs/2412.20249,arXiv,chapter-sourced
+3,Survey of Disaggregated Memory: Cross-layer Technique Insights for Next-Generation Datacenters — https://arxiv.org/abs/2503.20275,arXiv,chapter-sourced
+4,CHIME: Chiplet-based Heterogeneous Near-Memory Acceleration for Edge Multimodal LLM Inference — https://arxiv.org/abs/2601.19908,arXiv,chapter-sourced
+5,AMMA: A Multi-Chiplet Memory-Centric Architecture for Low-Latency 1M Context Attention Serving — https://arxiv.org/abs/2604.26103,arXiv,chapter-sourced
+6,PIM Is All You Need: A CXL-Enabled GPU-Free System for LLM Inference — https://arxiv.org/abs/2502.07578,arXiv,chapter-sourced
+7,Amplifying Effective CXL Memory Bandwidth for LLM Inference via Transparent Near-Data Processing — https://arxiv.org/abs/2509.03377,arXiv,chapter-sourced
+8,The Future of Memory: Limits and Opportunities (physically composable disaggregation) — https://arxiv.org/abs/2508.20425,arXiv,chapter-sourced
+9,HeteroLLM: Accelerating LLM Inference on Mobile SoCs with Heterogeneous AI Accelerators — https://arxiv.org/abs/2501.14794,arXiv,chapter-sourced
+10,UCIe Express Link 2.0 specification — https://www.ucisig.org/,spec,chapter-sourced
+11,CXL specification (3.x) — https://www.computeexpresslink.org/,spec,chapter-sourced
+12,"Xcena MX1 computational memory (1000+ RISC-V cores, 2TB CXL) — https://www.kad8.com/storage/xcena-mx1-2tb-cxl-memory-and-1000-plus-risc-v-cores",web,chapter-sourced
+13,"AI accelerator interconnects: PCIe, NVLink, CXL, UALink, UCIe — https://www.kad8.com/ai/ai-accelerator-interconnect-technology",web,chapter-sourced
+14,Chronis: memory-centric database systems (CIDR 2025) — https://users.cs.duke.edu/~lkw34/papers/chronis-memcentric-cidr2025.pdf,web,chapter-sourced
+15,NVIDIA DGX/GB200 NVL72 reference architecture — https://www.nvidia.com/en-us/data-center/dgx-gb200/,web,chapter-sourced

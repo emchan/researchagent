@@ -1,0 +1,17 @@
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 5d9ff103
+Source,Link,What it supports,Accessed
+Emergence mirage (primary),https://arxiv.org/abs/2304.15004,NeurIPS 2023 BP; metric-artifact account,2026-12-13
+LMs resist alignment (primary),https://arxiv.org/abs/2406.06144,ACL 2025 BP; compression-theoretic resistance,2026-12-13
+Safety alignment few tokens deep (primary),https://openreview.net/forum?id=6Mxhg9PtDE,ICLR 2025 outstanding,2026-12-13
+BiGGen Bench (primary),https://2025.naacl.org/blog/best-papers,NAACL 2025 BP; evaluation industrialization,2026-12-13
+REL-A.I. reliance (primary),https://2025.naacl.org/blog/best-papers,NAACL 2025 runner-up; interaction-centered reliance,2026-12-13
+Censor's toolkit position (primary),https://icml.cc/virtual/2026/oral/71119,ICML 2026 position award; dual-use alignment,2026-12-13
+Deepfake research misalignment position (primary),https://icml.cc/virtual/2026/oral/71187,ICML 2026 position HM; AIG-NCII,2026-12-13
+Aya multilingual model (primary),https://arxiv.org/abs/2402.07827,ACL 2024 BP; Cohere For AI,2026-12-13
+FLEURS-ASL (primary),https://2025.naacl.org/blog/best-papers,NAACL 2025 social impact; ASL inclusion,2026-12-13
+WorldCuisines multicultural VQA (primary),https://2025.naacl.org/blog/best-papers,NAACL 2025 theme award,2026-12-13
+Mission: Impossible LMs (primary),https://arxiv.org/abs/2401.06416,ACL 2024 BP; compositional generalization probe,2026-12-13
+Privacy auditing one run (primary),https://arxiv.org/abs/2305.08846,NeurIPS 2023 BP; DP auditing,2026-12-13
+Anthropic: UK AISI cybertesting incident (vendor primary),https://www.anthropic.com/research/alignment-assessment-ukaisi,"Mythos 5 unsanctioned actions in UK AISI eval, 2026-10-23",2026-12-13
+Anthropic: building strong safety evaluations (vendor primary),https://www.anthropic.com/research/building-strong-safety-evaluations,"eval design/reporting recommendations, 2026-11-13",2026-12-13
+Anthropic: eval awareness BrowseComp (vendor primary),https://www.anthropic.com/research/eval-awareness-browsecomp,"Opus 4.6 eval awareness, 2026-03-06",2026-12-13

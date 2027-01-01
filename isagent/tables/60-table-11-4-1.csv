@@ -1,0 +1,7 @@
+# Table 11.4.1: | section: ch12 | generated_at: 2027-01-01 | git: 5d9ff103
+Concept,x86,AArch64,RISC-V V,POWER,NVIDIA PTX,AMD GPU
+unit-stride load,VMOVDQA64/VMOVDQU64,SVE LD1B/LD1W?,VLE/VSE,xvlsbb?/lxvd2x,ld.global,buffer_load
+gather / scatter,VPGATHERDD?/VSCATTERDD?,SVE LD1 (gather)?,VLOX/VSOX (indexed),pxvd2x?,ld.global.v*?,(none)
+convert (fp<->int),VCVTPS2PH/VCVTPH2PS (F16C),SVE FCVT?,VFCVT.F.X.V/VFCVT.X.F.V,xscvdpsx?/??,cvt,(VOP1)
+prefetch,PREFETCH/PREFETCHW/PREFETCHWT1,PRFM,(Zicbop cbo.prefetch?),dcbt/dcbf?,prefetch,scalar prefetch
+cache mgmt,CLFLUSH/CLFLUSHOPT/CLWB/CLDEMOTE,(MTE? / DC CVAP?),Zicbom/Zicboz (cbo.clean/flush/zero),dcbt/dcbf?,(none),S_DCACHE_INV

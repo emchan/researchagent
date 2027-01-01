@@ -1,0 +1,21 @@
+# Table 12.1.1: | section: ch13 | generated_at: 2027-01-01 | git: 5d9ff103
+QEMU target dir,System target (qemu-system-*)?,User-mode (qemu-*-linux-user)?,ISA family
+i386,"yes (qemu-system-i386, qemu-system-x86_64)","yes (i386-linux-user, x86_64-linux-user)",x86-64
+aarch64 / arm,"yes (qemu-system-aarch64, qemu-system-arm)",yes,AArch64 / AArch32
+riscv,"yes (qemu-system-riscv64, qemu-system-riscv32)",yes,RISC-V
+ppc,"yes (qemu-system-ppc, qemu-system-ppc64)",yes,POWER (Power ISA)
+s390x,yes (qemu-system-s390x),yes,s390x (z/Architecture)
+mips,"yes (qemu-system-mips, mipsel, mips64, mips64el)",yes,MIPS
+loongarch,"yes (qemu-system-loongarch64, loongarch32)",yes (v21+),LoongArch
+sparc,"yes (qemu-system-sparc, sparc64)",(sparc user via sparc64?),SPARC V9
+avr,yes (qemu-system-avr),(no),AVR32
+m68k,yes (qemu-system-m68k),yes,m68k / ColdFire
+or1k (openrisc),yes (qemu-system-or1k),yes,OpenRISC 1000
+rx,yes (qemu-system-rx),(no),Renesas RX
+xtensa,"yes (qemu-system-xtensa, xtensaeb)",(no),Xtensa
+tricore,(user-mode only per QEMU docs),yes,TriCore
+hppa,(user-mode only),yes (hppa-linux-user),PA-RISC
+alpha,(user-mode only),yes (alpha-linux-user),Alpha
+microblaze,(user-mode only),yes,Microblaze
+sh4,(user-mode only),(sh4 user?),SuperH
+hexagon,no system target (user-mode only: hexagon-linux-user),yes,Qualcomm Hexagon

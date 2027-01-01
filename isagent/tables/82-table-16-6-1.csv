@@ -1,0 +1,8 @@
+# Table 16.6.1: | section: ch15 | generated_at: 2027-01-01 | git: 5d9ff103
+Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
+V_MFMA (CDNA matrix fused multiply-add),Shape/datatype fields per CDNA3 vs CDNA5 diff (Ch. 8.2),instructionsets.com/amdgpu · CDNA5 note · CDNA3 note,Ch. 8
+V_WMMA (CDNA5/RDNA wave matrix multiply-accumulate),Renamed from V_MFMA shapes in CDNA5 (Ch. 8.2),instructionsets.com/amdgpu · CDNA5 note,Ch. 8
+V_DOT2 / V_DOT4 / V_DOT8 (dot products),Dtype-pair fields per Ch. 8.2 diff table,instructionsets.com/amdgpu/categories,Ch. 8
+TENSOR_LOAD_TO_LDS (CDNA5 Tensor Data Mover),Up to 5-D tensor descriptors; D# descriptor SGPR sets (2 or 4); LDS padding,instructionsets.com/amdgpu · CDNA5 note,Ch. 8
+GLOBAL_LOAD_MONITOR (MWAIT family),Width forms B32/B64/B128 (Ch. 8.2),instructionsets.com/amdgpu · CDNA5 note,Ch. 8
+gfx908 / gfx90a / gfx950 / gfx1030 / gfx1100 / gfx1101 / gfx1102 / gfx1103 / gfx1151 / gfx1200 / gfx1201 targets,Target-name mapping (see Ch. 8.1 detail paragraphs),ROCm GPU specifications,Ch. 8

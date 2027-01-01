@@ -1,0 +1,8 @@
+# Ch 12 — First principles: what limits an agentic datacenter | section: ch-10-first-principles-what-limits-an-agentic-datacenter | generated_at: 2027-01-01 | git: 5d9ff103
+Rack generation,Approx IT power,Cooling,Status (as of 2026-12-08)
+Hopper HGX H100-era (8 GPU),~30–40 kW reported,Air or air-assisted; some liquid retrofits,Installed base; still the reference for air-cooled rooms
+GB200 NVL72,~120–130 kW reported,Mostly liquid (direct-to-chip),Shipping 2024–2026
+GB300 NVL72,132–140 kW nominal; EDP up to 142–155 kW; HPE suggests 192 kW busway provisioning reported,~90% liquid / ~10% air heat capture reported,Shipping; 8×33 kW shelves on 50 V DC busbar
+Vera Rubin NVL72,156 / 187 / 227 kW (MaxLPS / Max-Q / Max-P profiles) reported,"Described as 100% liquid-cooled, 45 °C warm-water inlet reported",Volume production H2 2026 per NVIDIA roadmap; draw profiles vendor-stated
+"Rubin Ultra ""Kyber""","~600 kW quoted (2025 figure, possibly revised) reported",800 VDC facility-to-rack distribution planned; liquid,"unverified — specs ""in flux""; slip reports to 2028 contested by NVIDIA (""roadmap intact"")"
+Feynman-era,~1 MW class discussed reported,Not finalized,Roadmap horizon; treat as unverified

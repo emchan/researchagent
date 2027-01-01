@@ -1,0 +1,8 @@
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-01 | git: 5d9ff103"
+Lever,What it controls,Failure mode if set wrong,Best fit (Ch 18 families)
+Warm-pool sizing,Burst absorption vs idle spend,Too small: cold-start latency spikes at fan-out; too large: idle capital burn,"Coding agents, research swarms (bursty fan-out)"
+Priority classes + preemption,Which workloads yield capacity under contention,Batch jobs preempting interactive sessions (SLA breach) or vice versa (starvation),"Mixed estates: Design D enterprises, hybrid clouds"
+KV-aware routing / session affinity,Prefill repeat cost and TTFT,Hotspotting on popular prefixes; cache thrash under fan-out,"Long-context RAG, coding agents with repeated context"
+Bin-pack granularity (sandbox placement),Density vs fragmentation,Memory fragmentation forces host swaps; over-bin-packing hurts tail latency,Design C/E CPU sandbox pools
+Spot / preemptible for batch,Cost per token on tolerant workloads,Placement on latency-sensitive paths; checkpoint gaps on long jobs,"Batch classification/summarization, fine-tuning sidejobs"
+Admission control / queueing,Offered load vs service rate,Unbounded queues convert bursts into latency cliffs; over-admission melts TTFT,All families; most visible to customers

@@ -1,0 +1,8 @@
+# Ch 13 — Rack architecture design | section: ch-11-rack-architecture-design | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,GPU / accelerator rack,CPU sandbox rack
+Scale-up domain,NVLink6 260 TB/s per Rubin rack; Helios 1.4 PB/s scale-up (72 GPUs) reported,Usually none; socket-level coherence only (UPI/Infinity Fabric)
+Scale-out fabric,800G-class (CX9); collectives-sensitive; wants non-blocking leaf-spine reported,25–200G per node often sufficient; message-rate/jitter bound estimate
+Front-end / north-south,Shared with scale-out; API ingress is small relative to fabric,"Dominant cost: agent→tool/API egress, per-session connections"
+Failure tolerance,Job-level checkpoint/restart; one bad GPU stalls a collective,"Sandbox-level isolation; a crashed sandbox is retried, not rolled back"
+Security boundary,"Model weights = crown jewels; encrypt at rest, restrict debug access",Untrusted code execution; per-tenant isolation tiers (Ch 19)
+Telemetry to watch,"NVLink/IB counters, KV transfer latency, HBM utilization","Connection rate, p99 RPC latency, sandbox start/resume time"

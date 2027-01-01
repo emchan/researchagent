@@ -1,0 +1,7 @@
+# Table 2.3.1: | section: ch02 | generated_at: 2027-01-01 | git: 5d9ff103
+Component,Hexagon (Qualcomm),Ethos-U (Arm),XDNA / AIE (AMD),Intel NPU,Google TPU,AWS Neuron (Trainium),Ascend / Gaudi / Tenstorrent / ANE / RKNPU
+S-int / S-fp,Hexagon scalar (V6x-V7x) secondary,command stream / micro-kernels not-checked,AIE scalar not-checked,not-checked,not-checked,ScalarE / VectorE (per trainium-arch notes) secondary,not-checked
+Vec,HVX 128B (V65-V79); HLX (V81+? per QEMU docs); QEMU TCG implements HVX+HLX verified,not-checked,not-checked,not-checked,not-checked,VectorE secondary,not-checked
+Mat,HMX (not implemented in QEMU) verified,not-checked,not-checked,not-checked,MXU systolic array not-checked,"TensorE 128x128 (LoadStationary/MultiplyMoving, per trainium-arch notes) secondary",not-checked
+Move,HVX load/store; DMA (User-DMA not in QEMU) verified,not-checked,not-checked,not-checked,not-checked,DMA / SBUF / PSUM secondary,not-checked
+Mem / Sync,not-checked,not-checked,not-checked,not-checked,not-checked,not-checked,not-checked

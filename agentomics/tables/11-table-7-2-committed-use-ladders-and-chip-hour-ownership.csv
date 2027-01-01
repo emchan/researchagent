@@ -1,0 +1,7 @@
+# Table 7.2: Committed-use ladders and chip-hour ownership | section: spot-idle-and-sandbox-economics-the-capacity-lines-of-the-bill | generated_at: 2027-01-01 | git: 5d9ff103
+Anchor,Figure,Source & date
+"Google TPU Ironwood ladder (per chip-hour, us-central1)",$12.00 on-demand / $8.40 1-yr / $5.40 3-yr,"cloud.google.com/tpu/pricing, verified 2026-12-08 (agentic-ecosystem Ch 16)"
+SemiAnalysis AI Cloud TCO model — chip-hour ownership,GB200 NVL72 $1.86–2.21/chip-hr; B200 $1.95/GPU-hr; H200 $1.22/chip-hr,July 2026 pricing surveys (disruptive/sources/17-semiconductor-ai-analyst.md)
+"SemiAnalysis InferenceX — measured cost per M tokens, matched interactivity","GB200 NVL72 $0.073/M vs MI300X $0.50 (DeepSeek R1, 37 tok/s/user); GB300 NVL72 $0.12/M vs GB200 $0.28/M (DeepSeek-V4-Pro, 27 tok/s/user)","InferenceX platform, as reported in disruptive/sources/17"
+"NVIDIA enterprise TCO analysis (April 2026), citing the InferenceX numbers",B200 $0.02/M on GPT-OSS-120B; GB300 $0.04/M on DeepSeek-R1,vendor adoption of an independent analyst model (disruptive/sources/17)
+Managed inference endpoints (cross-provider spread),"frontier ~$2–8/M in, $12–40/M out; DeepSeek V4.1 Flash $0.15–0.30 off-peak","agentic-ecosystem Ch 10 buyer survey, list prices Nov 2026 (reported; internals unverified)"

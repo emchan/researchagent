@@ -1,0 +1,30 @@
+# Performance-Counter Type Comparison | section: perf-counters | generated_at: 2027-01-01 | git: 5d9ff103
+Counter / event,Hardware,What it counts,Scope,Access / tool
+CPU,cycles (CPU_CLK_UNHALTED.THREAD),Core cycles not halted,Per-core,perf
+CPU,instructions (INST_RETIRED),Instructions retired,Per-core,perf
+CPU,branch-misses,Mispredicted branches,Per-core,"perf, PAPI"
+CPU,cache-references / cache-misses,Last-level-cache references and misses,Per-socket (uncore where exposed),perf
+CPU,L1-dcache-load-misses,L1 data-cache load misses,Per-core,perf
+CPU,dTLB-load-misses,Data TLB load misses,Per-core,perf
+CPU,context-switches / cpu-migrations / page-faults,OS scheduling and paging events,Per-CPU / system,perf stat
+GPU (NVIDIA),sm__throughput.avg.pct_of_peak_sustained_elapsed,SM pipe throughput as % of peak sustained,Per-kernel / per-SM,Nsight Compute (CUPTI)
+GPU (NVIDIA),dram__throughput.avg.pct_of_peak_sustained_elapsed,DRAM throughput as % of peak sustained,Per-kernel,Nsight Compute (CUPTI)
+GPU (NVIDIA),dram__bytes_read.sum / dram__bytes_write.sum,HBM bytes read / written,Per-kernel,Nsight Compute (CUPTI)
+GPU (NVIDIA),sm__warps_active.avg.pct_of_peak_sustained_active,Active warps as % of peak sustained-active (occupancy),Per-SM / per-kernel,Nsight Compute (CUPTI)
+GPU (NVIDIA),gpu__time_duration.sum,Kernel duration (ns),Per-kernel,Nsight Compute / Systems
+GPU (AMD),SQ_WAVES,Wavefronts dispatched to compute units,Per-CU / per-kernel,rocprof / RGP
+GPU (AMD),SQ_ACTIVE_INST_VALU,Vector-ALU instructions active (VALU utilization proxy),Per-CU / per-kernel,rocprof / RGP
+GPU (AMD),TCC_HIT / TCC_MISS,L2 (texture-cache controller) hits / misses,Per-kernel,rocprof / RGP
+GPU (AMD),GRBM_GUI_ACTIVE,Graphics command processor busy cycles,Per-kernel,rocprof / RGP
+GPU (AMD),LDS access/conflict counters (SQ_LDS_* family),Local data store accesses and bank conflicts,Per-CU / per-kernel,rocprof / RGP
+NIC,rx_bytes / rx_packets / tx_bytes / tx_packets,Bytes/packets received and transmitted,Per-port,"ethtool, perfquery"
+NIC,rx_errors / rx_dropped / tx_errors,Receive/transmit errors and drops,Per-port,"ethtool, driver stats"
+NIC,PortXmitData / PortRcvData,InfiniBand port byte counters,Per-port,"perfquery, ibv_devinfo"
+NIC,LinkDowned / link-down events,Link-down transitions (flap detection),Per-port,"perfquery, mlnx_perf"
+Memory,CAS read/write counts (memory-controller uncore),DRAM read/write commands issued,Per-channel,"Intel MLC, AMD uProf"
+Memory,Row hits / row misses / refresh count,Row-buffer behaviour and refresh overhead,Per-channel / per-DIMM,Vendor memory-controller tools
+CXL,CXL device PMU read/write bytes + latency histograms,Bytes moved and latency distribution per device (CXL 3.1 PMU),Per-device,"Linux perf (CXL events), vendor tools"
+TPU (software),MXU utilization (op-time share in MXU ops),Matrix-unit busy fraction from profiler traces,Per-chip / per-pod,JAX / TensorFlow profiler (software)
+TPU (software),HBM bandwidth utilization (profiler),Profiled HBM traffic vs peak,Per-chip,JAX / TensorFlow profiler (software)
+Trainium (software),NeuronCore utilization,NeuronCore busy fraction,Per-chip,Neuron Monitor (software)
+Trainium (software),NeuronLink traffic,Interconnect bytes/messages between NeuronCores,Per-cluster,Neuron Monitor (software)

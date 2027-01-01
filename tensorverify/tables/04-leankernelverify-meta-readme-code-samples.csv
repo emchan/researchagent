@@ -1,0 +1,28 @@
+# lean_kernel_verify (Meta) — README code samples | section: lean-kernel-verify-meta-readme-code-samples | generated_at: 2027-01-01 | git: 5d9ff103
+Area,Form,Meaning / notes
+Language basics,def f (x : T) : U := e,definition (computational content; may be evaluated by #eval)
+theorem t : P := proof / lemma,a proof of proposition P (theorem and lemma are the same kernel object)
+structure Point where x y : Nat,product type (one constructor; accessors generated)
+inductive Color | red | blue | mix (a b : Color),sum type with named constructors; recursion restricted to guarantee termination (§3.6)
+class Add α where add : α → α → α / instance,overloading via type classes; resolution is automatic
+"namespace Foo … end, variable {α : Type}, example : …","scoping, implicit binders, anonymous goals"
+Functions,fun x => x + 1,anonymous function (curried: every function takes exactly one argument)
+(· - 1),centered-dot shorthand for a one-argument anonymous function
+def f | 0 => … | n+1 => …,pattern-matching equations; match/if branches evaluate only when needed
+let x := e; body / do …,local definition; monadic (effectful) sequencing
+Tactics (proof mode),"exact h, apply h, refine h ?_",close the goal with a term / backward-reduce with a lemma / leave holes
+"rw [thm], simp, norm_num, ring, omega",rewriting; simplification; numeric normalization; ring identities; linear integer arithmetic
+"intro x, have h : P := …, show Q, calc",introduce binders; intermediate facts; change goal; chained equalities/inequalities
+"decide, native_decide",discharge decidable goals by computation (kernel-checked / native-checked — Meta's lean_kernel_verify uses native_decide)
+"aesop, omega, linarith, positivity",automation: general proof search; linear arithmetic; positivity side conditions
+"cases h, induction n, constructor, use w",case analysis; induction on datatypes; split ∧/∃ goals; witness introduction
+"exfalso, by_contra h",proof by contradiction
+sorry ⚠,admits the goal — the only way to “prove” something false; every surveyed system is fail-closed against it
+Common type classes,Add Mul LE LT Ord BEq ToString,"arithmetic, ordering, equality-testing, printing"
+Monad Applicative Functor,effectful sequencing (the book devotes chapters 4–6 to this)
+DecidableEq Decidable,computable decision procedures (what decide needs)
+Mathlib essentials,"Nat Int Fin, List Array Option Sum","core data types; Fin n for bounded indices (kernel shapes, head dims)"
+Finset.sum + BigOperators,finite sums — the language of GEMM specs and tolerance bounds
+"Real NNReal, filters/topology","analysis for the numerical-semantics layer (round-off, limits)"
+GPU-verification patterns,inductive hb : Node → Node → Prop (po/sync/trans),the happens-before relation as an inductive predicate (real TensorLean pattern; §3.6)
+"def race … : Prop, tolerance ≈ε, fail-closed scope",data-race predicate; floating-point approximation relation; reject undocumented instructions

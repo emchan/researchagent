@@ -1,0 +1,11 @@
+# Table 6.3: 6.9 Inside a Vortex core: functional units and the pipeline | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 5d9ff103
+Unit,What it does,Vendor analogue
+5-stage in-order RISC-V pipeline,scalar control path: fetch/decode/execute/memory/writeback per wavefront,the CPU core pipeline of Ch 14; SM/CU scalar front-end
+Wavefront scheduler + IPDOM stack,per-wavefront PC and active mask; pushes/pops divergence paths on split/join,warp scheduler + reconvergence stack
+tmc thread-mask register,selects which lanes of a wavefront are active per instruction,"vote/ballot masks, __ballot"
+bar barrier unit,local or global wavefront barrier,"__syncthreads(), grid barrier"
+tex unit,texture sample/filter,"texture unit, tex()"
+RV F/D FPU + V vector unit,"float math and wide SIMT math; newer releases add tensor-style matrix units (WGMMA, 2:4 sparsity)",CUDA cores / Tensor Cores / Matrix Cores / XMX
+LSU + coalescer,merges lane addresses into memory transactions; load/store queues,"memory coalescer, LD/ST units"
+Per-core L1 I/D + optional scratchpad,private cache and managed shared memory,per-SM L1 + shared memory / LDS / SLM
+Cluster L2/L3 + global DDR/HBM,shared hierarchy to off-chip memory,cluster-shared L2 + GDDR/HBM

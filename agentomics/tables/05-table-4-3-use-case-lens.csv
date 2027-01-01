@@ -1,0 +1,7 @@
+# Table 4.3: Use-case lens | section: tokenomics-the-cross-provider-price-landscape | generated_at: 2027-01-01 | git: 5d9ff103
+Use case,Dominant cost term,Cheapest structural lever (from the dated rows)
+"RAG (long input, short output)",input tokens,cache reads (0.025×–0.1×) + batch 0.5× for offline indexing
+"Coding agent (long input+output, tool loop)",output tokens + retries,output discipline; stable-prefix cache; batch/background for non-interactive phases
+Chat (short/short),per-request overhead,smallest tier that passes the quality bar (Haiku 5.5 / Luna class at $0.10/$0.50)
+Evaluation sweeps (SWE-bench-class),attempts × tokens,batch 0.5× + spot fleet (ch. 7) + replay/recovery instead of recompute (ch. 3)
+Interactive agent SLA,tail latency,priority/fast tiers (~2×) bought only where the SLA demands it

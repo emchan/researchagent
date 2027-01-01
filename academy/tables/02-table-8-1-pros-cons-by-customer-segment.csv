@@ -1,0 +1,10 @@
+# Table 8.1: Pros/cons by customer segment | section: 8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing | generated_at: 2027-01-01 | git: 5d9ff103
+Segment,Dominant CPU role(s),Why
+"Mobile / client (AI PC, phone)","Swiss army knife SoC (CPU+GPU+NPU, unified memory)","power efficiency, on-device AI, battery, privacy"
+Embedded / IoT / control,RISC-V/ARM Cortex-M MCU,"deterministic real-time, low power, cost, openness"
+Edge inference,NPU SoC / MCU + quantized models,"latency, power, data locality"
+Enterprise inference + DB/analytics,Enriched Xeon (AMX/DSA/QAT/IAA),"flexibility, offload, no discrete GPU, one address space"
+AI training / large model at scale,Grace+Blackwell / MI300A coherent pairing,"HBM, coherent CPU–GPU memory, scale-up bandwidth"
+Hyperscale cloud,Mixed: enriched Xeon (VMs) + GPU pools + CXL pooling + DPU infra,"cost-efficiency, elasticity, memory disaggregation"
+HPC (FP64),AVX-512 CPU + GPU; coherent pairings emerging,"FP64 throughput, scalability, double-precision fidelity"
+Memory-bound / large in-memory DB,CPU memory hub + CXL pooling,"capacity, coherence, hot/cold tiering"

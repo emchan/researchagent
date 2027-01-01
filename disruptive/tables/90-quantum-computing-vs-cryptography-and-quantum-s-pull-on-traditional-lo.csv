@@ -1,0 +1,8 @@
+"# Quantum computing vs cryptography, and quantum's pull on traditional logic fabs | section: deepdive-29-quantum-crypto-and-fab-impact | generated_at: 2027-01-01 | git: 5d9ff103"
+Estimate,Logical qubits,Toffoli/shot,Shots,Source
+Gidney 2025 baseline,"1,432",713M,9.2,Gidney (2025)
+Shor Cuts time-efficient,"1,388",690M,8.03,"Alice & Bob, Dec 19 2026"
+Shor Cuts space-efficient,"1,200",540M,44.4,"Alice & Bob, Dec 19 2026"
+Nov 2026 preprints,"~2,400–3,000",<1B total,—,via PQCSmith scorecard
+Heterogeneous accounting,"381k physical, 9.2 d",—,—,"IOPscience, Nov 2 2026"
+qLDPC memory variant,"190k physical, <10 d",—,—,"IOPscience, Nov 2 2026"

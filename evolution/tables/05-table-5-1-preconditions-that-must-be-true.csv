@@ -1,0 +1,7 @@
+# Table 5.1: Preconditions that must be true | section: chapter-5--applications--agent-layer-evolution | generated_at: 2027-01-01 | git: 5d9ff103
+Path,Preconditions,Status
+Agent runtimes become the dominant app shape,Tool-use reliability crosses a task-completion threshold; cost-per-task falls below human-alternative; standards for tool interfaces converge,announced
+Agentic racks scale,Per-node cost + network shape favor many small nodes; power/land availability; orchestration software matures,announced
+On-device LLMs normalize,NPU-class silicon in devices; quantized model quality at device size acceptable; privacy/regulatory pull,verified (device NPUs shipping)
+Cost-per-solved-task becomes the buying criterion,Grading criteria version-pinned per task class; attempts/retries and escalation costs measured per workload; isolation substrate pinned so cost comparisons are like-for-like (agentomics Ch. 3 reading order),announced
+KV offload tiers become a standard app-stack feature,Vendor HBM-per-device downgrades persist (supply pressure); host-DRAM/NVMe tiers priced below HBM; schedulers treat KV as a managed object (Ch. 3),announced

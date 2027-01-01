@@ -1,0 +1,9 @@
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: 5d9ff103
+Family,Named examples / benchmarks,Workload shape,What matters,Rack implication
+Coding agents,"Terminal-Bench 4.1 (66 tasks, hardened verifiers); SWE-bench Verified boards","Long-lived sandbox sessions, bursty tool calls, checkpoint/restore","Sandbox CPU density, storage IOPS, isolation tiers",Dense CPU sandbox pool + warm VM pool (Ch 17 Design C)
+Deep-research swarms,τ²-bench knowledge-retrieval domain; research-swarm products (Ch 21),"Fan-out retrieval, merge, retry loops","Network egress, KV reuse, dedupe",Scale-out NIC headroom; snapshot/fork path (Ch 20)
+Customer service,Ambient scribes (MedScribe; omission-blindness arXiv 2608.31016),"Streaming, region-pinned, escalation gates","Residency, audit trail, latency",Region-pinned inference + tamper-evident logs
+Financial compliance,JPMorgan use-case fleet; Kinexys signed-mandate PoC,"Deterministic gates, adversarial review, human approval","Enforceable controls, mandate signing",Key management + audit store as first-class rack services
+Computer use,Browser-agent products (Ch 21 comparison),Capture→model→execute loop; vision tokens,"Vision token cost, loop latency",GPU near browser farm; egress shaping
+Data analyst,Text-to-SQL + code sandbox patterns,"Query, sandbox execution, validate, report","Sandbox safety, result validation",Shared with coding-agent pool
+Training / RL,Frontier lab footprints (Ch 10),Sustained multi-week jobs; checkpoint storms,"Interconnect, HBM capacity, checkpoint bandwidth",Scale-up domain size; storage tiering

@@ -1,0 +1,6 @@
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 5d9ff103
+Kernel subsystem,Responsibility,AI relevance
+DRM,"GPU/compute acceleration device framework, modesetting, GEM, scheduler",Common base for DRM_ACCEL and GPU drivers; shared for ML accelerators
+DMA-BUF,Memory management / buffer sharing between processes and frameworks,"Used by NCCL, DeepEP, ROCm SHMEM, oneDNN, XLA for interop; dma-buf subsystem shared by all frameworks"
+DRM scheduler,GPU job scheduling (DRM_SCHED),Used by DRM_ACCEL and amdgpu/i915 to schedule compute and acceleration workloads
+GEM / shmem / HMM,Graphics memory management,DRM_GEM_* helpers used by DRM_ACCEL for user-space memory; HMM (Heterogeneous Memory Management) mirrors accelerator memory into CPU page tables for on-demand migration and shared access

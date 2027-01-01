@@ -1,0 +1,8 @@
+# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: 5d9ff103
+Year,Model / family,Total params,Active params (MoE),Context,Source / note
+2023,LLaMA 2 / Mistral-7B,7–70B,—,4K,technical reports
+2024,LLaMA 3.1,8 / 70 / 405B,—,128K,Meta report
+2024,DeepSeek V2 / Qwen2.5,70–236B,21B (V2),~,vendor reports
+2025,DeepSeek V3 / R1,671B,37B,128K,open weights / tech report
+2025,Qwen3-235B-A22B / Mixtral-8x22B,~176–235B,22B / ~7B,~,vendor reports
+2026,Frontier proprietary,~ undisclosed,~,~,counts no longer published

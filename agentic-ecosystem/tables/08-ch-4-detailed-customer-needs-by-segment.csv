@@ -1,0 +1,7 @@
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 5d9ff103
+Segment,Use cases,Infrastructure need,Buying behavior
+Frontier labs,"Frontier training, RL, large-scale serving","Scale-up domain size, HBM capacity, checkpoint bandwidth, GW-scale power",Multi-year capacity commitments; dual-source silicon (Meta buys NVIDIA + AMD)
+Big cloud providers,"Managed inference, rented GPU substrate, agent platforms","Memory supply (HBM3e/HBM4), fleet utilization, price-per-token leadership",Capex guidance + custom silicon (Ironwood $12/chip-hr; Trainium3)
+Neoclouds,Rented GPU substrate resold by the hour,"Queue position, financing quality, utilization discipline",Debt-funded buildout; contracted-revenue coverage is the survival metric
+BYO operators,On-prem agent platforms for regulated workloads,"Rack design, serviceability, air-cooled density limits",Reference designs (Ch 17) + benchmark-gated acceptance
+Self-hosted enterprises,"Compliance review, customer service, internal coding agents","Sandbox isolation, audit trail, residency, enforceable controls",Gated admission (JPMorgan pattern); mandates + signed agent identity

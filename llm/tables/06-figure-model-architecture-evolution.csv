@@ -1,0 +1,11 @@
+# Figure: Model architecture evolution. | section: current-limits-and-research-directions | generated_at: 2027-01-01 | git: 5d9ff103
+Mechanism / Limitation,Impact,Proposed Approaches,Status
+Compute costs for pre-training,$10–100M+ per frontier model,"MoE, efficient data curation, speculative training",~Active research
+Inference latency for long sequences,O(n²) attention bottleneck at scale,"FlashAttention-3, sliding window, SSM alternatives",~Deployed in production
+Knowledge cutoff / recency bias,Trained on static data up to a date,"Online learning, RAG with external knowledge graphs",~Widely adopted
+Hallucination / factual inaccuracies,Plausible but incorrect outputs,"RAG, retrieval-augmented reasoning, verification layers",~Ongoing improvement
+Training data scarcity & duplication,Diminishing returns on data volume,"Data filtering, de-duplication, synthetic data pipelines",~Key research focus
+Alignment / safety concerns,"Misaligned outputs, jailbreaking","DPO, Constitutional AI, red-teaming, RLHF variants",~Standard practice
+Energy consumption & carbon footprint,Training 70B model ≈ millions of kWh,"Mixed-precision training, efficient architectures (MoE, SSM), hardware co-design",~Emerging focus
+Evaluation metric reliability,Benchmarks can be gamed or overfit to,"Dynamic benchmarks, adversarial evaluation, real-world task testing",~Active research
+Theoretical limits of single-vector embedding retrieval,The number of top-k subsets a query can return is bounded by the embedding dimension — state-of-the-art models fail the LIMIT stress test even on simple queries,Dimension-aware query design; multi-vector / set-valued representations; architectures beyond the single-vector paradigm (open problem),~Active research (ICLR'26)

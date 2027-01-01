@@ -1,0 +1,7 @@
+"# Table 5.4: 5.9 The five stages, one at a time | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: 5d9ff103"
+Stage,What happens,Key control signals,Hazard it owns,Characteristic circuits
+IF,"Take PC, fetch instruction, compute PC+4; branch-target adder resolves taken branches","pc_en, fetch_stall, branch_flush",taken-branch flush (bubble in IF/ID),"PC register bank, PC+4 adder, I-cache SRAM, instruction-align mux"
+ID,Read two source registers; decode opcode→control; compare rs1/rs2/rd against in-flight loads,"reg_read_en, id_stall, flush",load-use stall; same-cycle write vs read,"multi-ported register file, decode PLA/ROM, comparator bank"
+EX,"ALU op, immediate generation, branch compare + target, forwarding mux picks operand sources","alu_op, fwd_sel_a/b, branch_taken",data hazards (forwarding network),"ALU slice (carry-lookahead / carry-select), barrel shifter, forwarding mux"
+MEM,Data-cache address = base+offset; load/store; miss buffer; write-back,"mem_read/write, miss_pending, stall",cache-miss stall; store→load ordering,"D-cache SRAM, tag comparators, store buffer, miss queue"
+WB,"Mux selects write source (ALU, memory, PC+4, immediate); clocked write to register file","wb_sel, reg_write_en",write vs read same cycle (write-first forwarding),"3:1 write mux, clocked register write port"

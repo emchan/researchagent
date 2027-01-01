@@ -1,0 +1,6 @@
+# Table 2.3: Worked example: reduce-scatter on 4 ranks | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 5d9ff103
+Rank,Chunk 0,Chunk 1,Chunk 2,Chunk 3
+0,1,2,3,4
+1,10,20,30,40
+2,100,200,300,400
+3,1000,2000,3000,4000

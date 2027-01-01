@@ -1,0 +1,11 @@
+# Figure: Model architecture evolution. | section: current-limits-and-research-directions | generated_at: 2027-01-01 | git: 5d9ff103
+Limit row,Grounding,Canonical home
+Compute costs for pre-training,"frontier training cost is analyst-estimated, not published; [not-checked] per vendor. Inference-side price ladder is dated and fetched: output prices differ ~8× across tiers within one provider family (fetched 2026-12-22/29)",agentomics Ch. 4 tokenomics matrix
+Inference latency for long sequences,"FlashAttention made attention IO-aware (arXiv:2205.14135); attention arithmetic intensity stays 0.5–1.0 FLOP/byte regardless of batch (arXiv:2503.08311, via disruptive topic 10) — batching does not remove the memory bound",disruptive topic 10
+Knowledge cutoff / recency bias,"retrieval-augmentation is the deployed answer (RAG, arXiv:2005.11916); KV/session state placement under regulation is analyzed per-region",agentic-ecosystem Ch. 7b
+Hallucination / factual inaccuracies,verification layers are the application-side contract; kernel-level correctness is formalized separately,tensorverify
+Training data scarcity & duplication,"data-constrained scaling laws quantify the diminishing returns (e.g., repeated-epoch scaling, arXiv:2211.04930)",disruptive horizon scan
+Alignment / safety concerns,DPO reparameterizes the KL-regularized RLHF objective without a reward model (arXiv:2305.18290); InstructGPT established SFT→RM→PPO (arXiv:2203.02155),disruptive topic 02
+Energy consumption & carbon footprint,"IEA Energy and AI (2025-04-10): data centres ~415 TWh in 2024 (~1.5% of global electricity), Base Case ~945 TWh by 2030; accelerated-server consumption growing ~30%/yr (IEA, CC BY 4.0, accessed 2026-12-29)",evolution Ch. 6
+Evaluation metric reliability,"ECI fits one latent capability scale from 50+ benchmarks (IRT, Bayesian Nov-2026 update); top-3 overlap within 90% CIs (Epoch CSV, 2026-12-21)",disruptive topic 31
+Embedding-retrieval limits,dimension-bounded top-k returnable subsets; LIMIT stress test (accepted ICLR'26),cited below; refs

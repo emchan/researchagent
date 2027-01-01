@@ -1,0 +1,18 @@
+"# Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration | section: deepdive-01-quantization | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Reference,Type,What it supports
+1,"LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (Dettmers et al., 2022) — https://arxiv.org/abs/2208.07339",arXiv,INT8 outlier decomposition; basis for mixed-precision INT8 inference
+2,"GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022) — https://arxiv.org/abs/2210.17323",arXiv,Hessian-based PTQ; 4-bit footprint/throughput numbers
+3,"AWQ: Activation-aware Weight Quantization (Lin et al., 2023) — https://arxiv.org/abs/2306.00978",arXiv,Activation-aware scaling; ~1% outlier channels finding
+4,"SmoothQuant (Xiao et al., 2022) — https://arxiv.org/abs/2211.10438",arXiv,Difficulty migration for W8A8
+5,"QLoRA (Dettmers et al., 2023) — https://arxiv.org/abs/2305.14314",arXiv,NF4 4-bit fine-tuning; single-GPU 65B
+6,"FP8 Formats for Deep Learning (Micikevicius et al., 2022) — https://arxiv.org/abs/2209.05433",arXiv,E4M3/E5M2 FP8 definitions
+7,"The Era of 1-bit LLMs: All LLMs are in 1.58 Bits (Ma et al., 2024) — https://arxiv.org/abs/2402.17764",arXiv,Ternary/1.58-bit training feasibility
+8,"QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks (Tseng et al., 2024) — https://arxiv.org/abs/2402.04396",arXiv,Sub-4-bit lattice codebook quantization
+9,"AQLM: Extreme Compression of LLMs via Additive Quantization (Egiazarian et al., 2024) — https://arxiv.org/abs/2401.06118",arXiv,Additive quantization below 4 bits
+10,"Atom: Low-bit Quantization for Efficient and Accurate LLM Serving (Zhao et al., 2023) — https://arxiv.org/abs/2310.19102",arXiv,Weight+KV mixed-precision serving
+11,"QServe: W4A8KV4 Quantization and System Co-design (Lin et al., 2024) — https://arxiv.org/abs/2405.04532",arXiv,W4A8KV4 system co-design
+12,"Pretraining Large Language Models with NVFP4 (NVIDIA, 2025) — https://arxiv.org/abs/2509.25149",arXiv,FP4 training; 3.7% cost / 3.7x throughput numbers
+13,"QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs (Ashkboos et al., 2024) — https://arxiv.org/abs/2404.00456",arXiv,Hadamard rotation kills outliers
+14,"SpinQuant: LLM Quantization with Learned Rotations (Liu et al., 2024) — https://arxiv.org/abs/2405.16406",arXiv,Learned-rotation W4A4
+15,"OmniQuant: Omnidirectionally Calibrated Quantization (Shao et al., 2023) — https://arxiv.org/abs/2308.13137",arXiv,Learned equivalent transformations + clipping
+16,"DeepSeek-V3 Technical Report (DeepSeek-AI, 2024) — https://arxiv.org/abs/2412.19437",arXiv,FP8 training at scale in production

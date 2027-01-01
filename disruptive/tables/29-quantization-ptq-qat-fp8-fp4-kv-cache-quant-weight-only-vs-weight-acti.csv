@@ -1,0 +1,8 @@
+"# Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration | section: deepdive-01-quantization | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+10B 4-bit model footprint,"~3 GB, up to 3.25x FP16 throughput @ batch 1 (A100)","GPTQ, arXiv:2210.17323"
+NVFP4-pretrained 12B,"BF16-matched loss, 3.7% lower training cost; 3.7x FP8 throughput at scale",arXiv:2509.25149
+KIVI 2-bit KV cache,"up to 2.62x throughput, 3.47x peak-memory reduction @ 32k ctx",KIVI paper (see refs)
+QLoRA 65B fine-tune,"single 48 GB GPU, NF4 base + BF16 LoRA",arXiv:2305.14314
+AWQ protection rule,~1% activation channels carry outliers,arXiv:2306.00978
+BitNet b1.58,"ternary weights, 1.58 effective bits, 100B+ trainable",arXiv:2402.17764

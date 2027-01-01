@@ -1,0 +1,23 @@
+# Cross-backend comparison | section: cross-backend-comparison | generated_at: 2027-01-01 | git: 5d9ff103
+Kernel family,CUDA,ROCm / HIP,SYCL,Triton,Metal / MPS,DirectML,WebGPU,Vulkan,OpenCL,CPU / AMX,TPU / XLA,NPU / CANN,MUSA
+Dense GEMM,S (GEMM-1..4),"S (GEMM-9,10)","S (GEMM-7,8)","S (GEMM-5,6)",S (GEMM-11),v,S (GEMM-12),S (GEMM-13),S (GEMM-14),S (GEMM-15),S (GEMM-16),v,v
+Quantized matvec/GEMM,S (QMM-1),S (QMM-9→GEMM-9),S (QMM-2),S (QMM-8),S (QMM-3),v,S (QMM-4),S (QMM-5),S (QMM-6),S (GEMM-15),—,v,v
+Grouped / MoE GEMM,"S (MOE-1,4,7,8,10)",S (MOE-7),S (MOE-3),"S (MOE-5,6)",s,v,s (mul_mat_id.wgsl),s (count_experts),S (MOE-9),—,S (MOE-14→GEMM-17),v,v
+Flash / prefill attention,"S (ATT-1..4,6,7)",S (ATT-6),S (ATT-5),S (ATT-7),S (ATT-10),v,S (ATT-10),"S (ATT-10,DEC-4)","S (ATT-10,DEC-5)",—,S (ATT-8),v,v
+Decode attention,"S (DEC-1,4,5,6)",S (DEC-1),s,s,S (DEC-6),v,S (DEC-3),S (DEC-4),S (DEC-5),—,S (PAGED-3),v,v
+Paged / KV-cache attention,"S (PAGED-1,2)",s,s,s,s,v,s (get_rows),s (get_rows),s (get_rows),s,S (PAGED-3),v,v
+MLA,S (MLA-1..4),s,—,S (MLA-3),—,—,—,—,—,—,—,—,—
+Sliding-window / sparse,S (SPARSE-1..5),s,S (SPARSE-2),S (SPARSE-5),—,—,s,S (SPARSE-3),—,—,—,—,—
+RoPE,"S (ROPE-1,8)",s (hipified rope.cu),S (ROPE-2),"S (ROPE-6,7)","S (ROPE-4,5)",v,S (ROPE-3),S (ROPE-9),S (ROPE-9),—,—,v,—
+RMSNorm / LayerNorm,"S (NORM-1,3,4,5)",s,S (NORM-2),"S (NORM-4,5)",S (NORM-7),v,S (NORM-6),S (NORM-10),S (NORM-10),s (oneDNN),c (XLA),v (NORM-9),—
+GeGLU / SiLU / GLU,"S (ACT-1,2)",s,s,"S (ACT-3,4)",s,v,s (glu.wgsl),s,s,s,c,v,—
+Softmax,"S (SM-1,2)",s,S (SM-4),S (SM-3),S (SM-5),v,S (SM-5),S (SM-5),S (SM-5),s,c,v,—
+Embedding / gather,S (EMB-1..4),s,s,S (EMB-4),s,v,S (EMB-5),"S (EMB-5,LT-12)",S (EMB-5),s,s,v,—
+Top-k / sampling,"S (TOPK-1..3,6)",s,s,S (TOPK-4),s,v,S (TOPK-5),s,s,s,—,—,—
+Linear-attn / GDN / SSM / WKV / GLA,"S (LIN-1..3,10,11)",S (LIN-10),S (LIN-4),"S (LIN-8,9)","S (LIN-5,6)",—,S (LIN-5),S (LIN-5),S (LIN-5),—,c (Mamba XLA),v,—
+Quantize / dequant / cast,S (QUANT-1..4),s,s,S (QMM-8),S (QUANT-5),v,s (quantize_q8),S (QUANT-3),S (QUANT-4),s (repack),c,v,—
+Elementwise / reductions / scans,S (EW-1..3),s,s,S (EW-3),s,v,S (EW-4),S (EW-5),S (EW-5),s,c,v,—
+Collectives,"S (COLL-1,3,4,5)",S (COLL-2),v (oneCCL),s (distributed.py),—,—,—,—,—,s (Gloo/MPI),c (XLA),v (HCCL),—
+Optimizer step,"S (OPT-1,2)",s,S (OPT-1),—,v (MPS),—,—,S (OPT-1),—,S (OPT-2),c,v (LAMB/Lion),—
+Convolution / pooling / im2col,S (CONV-1),v (MIOpen/CK),s,—,v (MPS),v,s (conv2d.wgsl),s,s,s (oneDNN),c (XLA),v,—
+Long tail (fwht/snake/softcap/...),S (LT-1..8),s,s,—,s,—,s,s,s,—,—,—,—

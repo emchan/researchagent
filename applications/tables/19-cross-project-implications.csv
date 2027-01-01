@@ -1,0 +1,9 @@
+# Cross-project implications | section: cross-project-implications | generated_at: 2027-01-01 | git: 5d9ff103
+Sibling,What it owns,What applications supplies / consumes
+disruptive,Horizon scanning: timeframe + likely impact + disruption + confidence for upcoming trends,supplies board-variance discipline and deployment facts (74% rollback; ~5% production rate) as evidence for trend confidence; consumes the horizon scan for adoption-trend claims
+llm,Model architectures and trends behind the scores,supplies the attribution discipline (model+harness+board+date) that keeps board scores attributable; consumes architecture facts when explaining score movement
+aihw,"Hardware mechanisms and targets (MI300X/CDNA, Rubin, Ironwood, Trainium)","supplies domain fit + benchmark hardware requirements (e.g., AgentKernelArena's MI300X/ROCm targets); consumes mechanism explanations for domain sections"
+hwaccel,Kernel families per backend in real repositories; driver/device-node APIs,supplies AgentKernelArena task evidence and the hardware-design benchmark cluster (VerilogEval/RTLLM/CVDP/ChipBench); consumes kernel-shape knowledge for the hardware-design domain
+tensorverify,Formal verification of tensor kernels (ISA-level reasoning),supplies the verification-layer taxonomy (test-suite pass ≠ differential testing ≠ verifier-gated ≠ formal proof ≠ human review); consumes this report's benchmark scores as the empirical complement proofs never replace
+agentic-ecosystem,"Infrastructure, economics, vendor strategy, deployment (rack designs, TCO, vendor SWOT)","supplies the human-gate pattern (Ch 17/19) and support-metric aggregates; consumes deployment pain points (memory prices, grid queues) as domain context"
+evolution,Cross-layer coevolution timeline (compute/memory/interconnect ↔ applications),"supplies the application-layer constraints (latency budgets, memory residency, batch shapes) that Ch 5 tracks as evolutionary pressure"

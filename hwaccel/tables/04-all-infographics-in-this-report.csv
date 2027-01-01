@@ -1,0 +1,7 @@
+# All infographics in this report | section: all-infographics-in-this-report | generated_at: 2027-01-01 | git: 5d9ff103
+Combined dependency + coverage PNG,Infographics / Executive summary,Project lineage tree plus project × backend coverage heatmap,Show here
+Project lineage tree (SVG),Infographics,Fork / lineage graph of the cloned projects,Show here
+Project × backend coverage table,Infographics / Executive summary,Coverage counts per project and backend label,Show here
+Dependency infographic source (Mermaid),Infographics,Source document for the lineage / coverage infographic,Show here
+Framework → library → driver → hardware chain,Executive summary,Layer chain from frameworks through libraries and the Linux compute driver to accelerator hardware,Open
+Dispatch swimlane,Dispatch path,"One operator dispatch per layer, operation × backend toggles — including All-reduce × NCCL/RCCL cross-machine trace (§9)",Open

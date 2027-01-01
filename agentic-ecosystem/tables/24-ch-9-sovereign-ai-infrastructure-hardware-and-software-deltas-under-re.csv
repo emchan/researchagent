@@ -1,0 +1,8 @@
+"# Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty | section: ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty | generated_at: 2027-01-01 | git: 5d9ff103"
+Layer,Delta,Why it is forced,Stack reference
+Site & facility,"Residency-pinned sovereign datacenters; national grid, water, and permitting treated as sovereignty levers; jurisdiction borders as egress boundaries","Residency law, export controls, national AI strategy",Ch 16 facility checklist; Ch 17 reference racks,reported
+Compute,"Confidential-computing / TEE accelerators (HCC, SEV-SNP / CCA-class) for multi-tenant and cross-border trust; domestic or alternative silicon under export controls",Trust boundaries without physical separation; procurement sovereignty,Ch 13 rack design; Ch 26 vendor strategy,reported
+Memory & cache,Larger local KV offload and on-prem caches so residency-pinned and air-gapped inference never depends on a cross-border peer,Erasure and residency rules make peer caches a liability,Ch 14 memory; Ch 8,estimate
+Network,"Egress-filtered leaves and spines, border DLP, jurisdiction-aware sovereign WAN routing",Transfer restrictions; data-localization obligations,Ch 15 network flows,reported
+Storage & keys,Encrypted-at-rest stores with jurisdiction-pinned keys; HSM and crypto custody; crypto-erasure support,Erasure rights; key-custody law,Ch 8 erasure propagation,reported
+Attestation,Per-jurisdiction roots of trust and attestation services; sovereign CA hierarchy,"Attestation must verify against a local trust anchor, not a foreign one",Ch 13; Ch 19 orchestration,estimate

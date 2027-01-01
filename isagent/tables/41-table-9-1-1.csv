@@ -1,0 +1,24 @@
+# Table 9.1.1: | section: ch09 | generated_at: 2027-01-01 | git: 5d9ff103
+Category,Forms,Notes
+8-bit,11,—
+16-bit,32,—
+32-bit,20,—
+64-bit,3,—
+Block,6,—
+Send,13,—
+Message Flow Control,20,—
+Arithmetic,17,—
+Channel / Surface,6,—
+DPAS,3,dot-product accumulate (Xe core matrix / Xe-HPC)
+Data Port,2,—
+SIMD16,8,—
+SIMD8,8,—
+FIA,2,—
+SFID,3,—
+Media,21,—
+Miscellaneous,21,—
+LSC (load/store cache),5,—
+BARRIER,4,—
+SYNC,2,—
+Surface,3,—
+Gather / Scatter,3,—

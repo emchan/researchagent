@@ -1,0 +1,13 @@
+# Table 11.5.1: | section: ch12 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,Dataflow,Accumulator,Notes
+x86 AMX,tile (16-row x N-col) outer product,tile regs (TMRA-TMR7? not-checked),TDPBSSD/TDPBF16PS
+Arm SME,outer product into ZA,ZA tile (streaming SVE2A),FMOPA/FMOPS/UMOPA
+RISC-V matrix TG,(not ratified),(matrix TG),IME/VME/AME
+POWER MMA,GER rank-k outer product,512-bit acc (4 VSR),xvf16ger2/xvi8ger4
+NVIDIA mma/wgmma/tcgen05,warp / warpgroup / tensor memory,registers / tensor memory (Blackwell),mma.sync / wgmma / tcgen05_mma
+AMD MFMA/WMMA,wave/warp outer product,VGPR (VOP3P),V_MFMA_* / V_WMMA_*
+Intel DPAS,dot-product accumulate,VGPR,DPAS
+Trainium TensorE,128x128 systolic (LoadStationary/MultiplyMoving),SBUF/PSUM,secondary
+TPU MXU,systolic array,(MXU),not-checked
+Ascend Cube,16x16x16 cube,(Cube),not-checked
+Hexagon HMX,(matrix unit),(HMX),not in QEMU

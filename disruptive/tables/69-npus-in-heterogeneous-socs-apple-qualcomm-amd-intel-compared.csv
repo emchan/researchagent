@@ -1,0 +1,11 @@
+"# NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared | section: deepdive-18-npu-heterogeneous-socs | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+Apple M4 ANE,"16 cores, 38 TOPS, <3W peak",aifetchly/edgesiliconlab/cawbot analyses
+ANE stride A11→M4,2 cores → 16 cores; 11 → 38 TOPS,clawbot wiki / notify.show
+Snapdragon 8 Gen 3 NPU,73 TOPS INT8 / 36 TFLOPS FP16,arXiv:2501.14794
+Snapdragon X Elite NPU,45 TOPS,giznova / minipcblogs
+AMD XDNA 2,50 TOPS (AI PRO 400: 60),mypcriig / quelleia
+Intel NPU generations,11 (MTL) → 48 (LNL) → 13 (ALS) → ~50 (PNL),videocardz / tomshardware / kad8
+Copilot+ floor,40 NPU TOPS,Microsoft program (via coverage)
+M4 Max memory bandwidth,546 GB/s,21medien library
+Lunar Lake on-package LPDDR5X,48 TOPS NPU + ~50 GPU + ~5 CPU,videocardz

@@ -1,0 +1,7 @@
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 5d9ff103
+Segment,Agentic picks (ranked),Inference picks (ranked),Training picks (ranked)
+Frontier labs,1) Dense Arm/x86 sandbox fleet 2) EPYC Turin Dense dual-socket 3) Xeon 6+ with DSA for snapshots,1) Dual-source Rubin + MI455X 2) Ironwood for internal 3) specialist boxes (d-Matrix/SambaNova) for niches,1) Own fabric scale-up domain 2) Helios racks 3) rented overflow
+Big clouds,1) Graviton-class managed sandboxes 2) x86 compatibility SKUs,1) Ironwood ($12/chip-hr) 2) Trainium3 3) NVIDIA elastic,1) TPU pods 2) Trainium clusters 3) NVIDIA for external customers
+Neoclouds,1) Highest-core x86 per RU 2) Arm where power-constrained,1) Most-benchmarked NVIDIA SKU 2) MI455X Helios 3) specialist inference,Rare — rent rather than buy
+BYO operators,1) Design E dual-socket (EPYC 9965 or Xeon 6+) 2) warm microVM pool,1) Air-cooled 8-GPU class 2) CPU-dense Design E for small models,Not typical
+Self-hosted enterprises,1) Design D/E air-cooled rack 2) mandate-signing + audit store as first-class services,1) Region-pinned small nodes 2) cloud burst,None on-prem

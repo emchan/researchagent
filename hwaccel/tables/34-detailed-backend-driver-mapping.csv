@@ -1,0 +1,7 @@
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 5d9ff103
+Interface,Projects,/dev Nodes,Key APIs
+cudaMalloc / cudaFree,"pytorch, vllm, cutlass, deep-ep, nccl, msccl, cuda-tile, megakernels, triton","/dev/nvidia0, /dev/nvidia-uvm*","cudaError_t, cudaDeviceSynchronize, cudaGetErrorString"
+cudaMemAdvise,"pytorch, deepspeed, cutlass",/dev/nvidia*,"cudaMemAdviseSetPreferredLocation, SetAccessedBy"
+cudaMemPool,"pytorch, vllm",/dev/nvidia*,"cudaCreatePool, cudaMemPoolCreate, cudaMemPoolDestroy"
+NCCL collectives,"nccl, msccl, deep-ep",/dev/nvidia*,"ncclUniqueId, ncclGroupStart/End, ncclAllReduce, ncclAllGather"
+GDR / PCIe,nccl,/dev/nvidia*,"cuMemHostAlloc, cuMemHostGetDevicePointer"

@@ -1,0 +1,9 @@
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 5d9ff103"
+Claim class,Example,Required handling
+Empirically sourced,KEV median 8.5 → 5.0 days [41],Cite source; state it is a proxy where applicable
+Survey-based,US$1.85M/hr mean; 775–850B COBOL lines,"State population, denominator, mean vs. median"
+Illustrative model,"B ≈ P_vuln × N_vuln; 1,080 proof executions (§3.5)","Label as full-Cartesian upper bound, before pruning"
+Conditional hypothesis,Accelerator acceleration of patch generation; KV-cache reuse,"""Subject to benchmarking,"" never asserted"
+Conceptual estimate,Reference-rack composition (~30U / ~22–26 kW),"""Not an engineered BOM"""
+Positioning claim,Competitive architectural reads,Not benchmarked differentiation; a neutral benchmark is the instrument that would establish it
+Definition,Completed backport; evidence completeness (§6.4),Stated with denominator and validity criteria

@@ -1,0 +1,11 @@
+# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,Training (frontier labs),Inference / agentic serving
+Objective,Minimize job-completion time and cost per training FLOP,Minimize TTFT/inter-token latency and cost per token at SLA
+Load shape,"Sustained, steady-state for weeks; checkpoint-cycle sawtooth on storage","Bursty, diurnal + task-shaped spikes; fan-out events multiply concurrency"
+Memory pressure,HBM capacity per accelerator (weights + activations + optimizer state); interconnect for tensor/pipeline parallelism,"HBM for weights + KV per concurrent session; KV offload to host DRAM/NVMe when HBM is downgraded (TrendForce-documented behavior, reported)"
+Network pattern,"Scale-up collectives (NVLink6/UALink-class) + scale-out all-reduce; lossless, congestion-managed",Front-end request/response + KV migration between sessions/regions; east-west for cache locality
+Failure tolerance,Job-level: restart from checkpoint; straggler management,"Session-level: retries, fallbacks, human escalation; latency spikes are product failures"
+Scheduling granularity,Queue-level; gang scheduling; preemption rare mid-job,Per-request routing; KV-aware placement; warm pools; priority classes (Ch 19)
+Dominant bottleneck,"Scale-up fabric + HBM capacity + power envelope (156–227 kW/rack class, reported)",KV capacity + prefill compute + CPU sandbox density; grid interconnection in constrained markets
+What breaks at scale,"Interconnect contention, checkpoint storage bursts, power delivery per rack","Cold-start latency, cache-thrash under fan-out, CPU sandbox scarcity (TrendForce server-CPU shortage, reported)"
+Buyer read-across,Designs B/F class racks; commitment contracts; facility power is the pacing item,"Designs A/C/E class; committed-use ladders (TPU $12/$8.40/$5.40, reported); burst policy design"

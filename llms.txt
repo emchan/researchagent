@@ -1,0 +1,37 @@
+# researchagent
+
+> Agents researching agents, from agent to LLM to software to hardware to silicon — a static, evidence-disciplined multi-project research report.
+
+Every claim carries an evidence class (`reported` / `estimate` / `unverified`, or an explicit `[not-checked]` gap marker) and every citation carries a date. Chapter prose is canonical Markdown under `<project>/sources/*.md`; the HTML pages are generated from it.
+
+## Projects
+
+- [academy](https://emchan.github.io/researchagent/academy/) — The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it. Kept to essentials only: deep-dive and hood-open material (pipeline circuits, Vortex internals, dual/multi-sourcing, compilers, networking topologies) lives in the appendix section.
+- [applications](https://emchan.github.io/researchagent/applications/) — Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.
+- [disruptive](https://emchan.github.io/researchagent/disruptive/) — Horizon scanning for upcoming trends across labs, papers, and vendors — scored by impact, disruption, and confidence.
+- [evolution](https://emchan.github.io/researchagent/evolution/) — The grounding layer: for each disruptive path, what must be true at every stack level (compute, memory, interconnect, applications, ecosystem) and where co-optimization can occur.
+- [llm](https://emchan.github.io/researchagent/llm/) — Popular LLM architectures and trends: mechanisms, evolution, timelines, benchmarks, and research directions.
+- [aihw](https://emchan.github.io/researchagent/aihw/) — AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.
+- [hwaccel](https://emchan.github.io/researchagent/hwaccel/) — Real-world hardware acceleration — kernel catalogs, per-project findings, backend gaps, and repository evidence.
+- [tensorverify](https://emchan.github.io/researchagent/tensorverify/) — Formal verification of tensor kernels (PTX/SASS and other ISAs): semantics, fusion, GEMM, coherence, and cross-hardware applicability.
+- [isagent](https://emchan.github.io/researchagent/isagent/) — ISA deep-dive atlas — master component table and per-instruction cheat sheets for CPU, GPU, and ASIC ISAs, by version, with cross-ISA equivalents.
+- [agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/) — Agentic-AI infrastructure and strategy — workloads, KV/memory, networking, racks, power, cost, and vendor scenarios.
+- [agentomics](https://emchan.github.io/researchagent/agentomics/) — The economics of intelligence — tokenomics (per-token price by provider and use case), Agentomics (per-agent, per-sandbox, spot-fleet cost), and the cost of solving problems (per-solved-task cost on SWE-bench/τ-bench/Terminal-Bench; recompute vs cache), plus the TCO levers that move the price; interactive infographics: accelerator speed-vs-capacity and CPU density-vs-speed.
+- [appendix](https://emchan.github.io/researchagent/appendix/) — 
+
+## Machine-readable exports (regenerated with the pages)
+
+- `<project>/llms.txt` — chapter map with anchors
+- `<project>/toc.json` — heading tree + stable anchors
+- `<project>/tables/*.csv` — every rendered table as a dataset
+- `<project>/claims.jsonl` — evidence-tagged claims with chapter anchors
+- `<project>/references.bib` — numbered reference sections as BibTeX
+- `search-index.json` — cross-project chapter index
+- `kb/graph.json` — chapters/tables/claims/sources and their relations
+- every page carries JSON-LD (schema.org WebPage) in `<head>`
+
+## Conventions
+
+- Evidence classes: `reported` (published/primary), `estimate` (derived/illustrative), `unverified`/`not-checked` (known gap).
+- Numbered sidebars are `N. Title`; captions derive from the chapter number (see REPORTING.md directives).
+- Dated copies (`<project>-<model>-<date>.html`) are per-day snapshots.

@@ -1,0 +1,12 @@
+"# Latent Steering: Activation Engineering, Representation Engineering, and Latent Space Programming | section: latent-steering-activation-engineering | generated_at: 2027-01-01 | git: 5d9ff103"
+Family,Method,Source (date),Mechanism
+Difference-based,Activation Addition (ActAdd),"Turner et al. 2023, arXiv:2308.10248","Single direction: mean activation difference between contrasting prompt pairs (""love"" vs ""hate"")"
+Difference-based,Contrastive Activation Addition (CAA),Rimsky et al. 2024,Mean-diff averaged over many positive/negative pairs per behavior; the standard baseline
+Conditional,"Conditional activation steering (""Programming Refusal"")","arXiv:2409.05907, ICLR 2025","Input-dependent gating: the vector's effect is conditioned on the prompt, not added uniformly"
+Learned (fixed direction),RePS / BiPO,"arXiv:2505.20809, NeurIPS 2025 [not-checked]","Bidirectional preference objective (steer + suppress) trains a low-rank, reference-free steering map"
+Learned (generated),HyperSteer,"arXiv:2506.03292, 2025 (Stanford NLP)",Hypernetwork generates a steering vector conditioned on the natural-language steering prompt; scales log-linearly with #training prompts; matches steering-via-prompting on AxBench
+Learned (gain field),"PSR ""Steer Like the LLM""","arXiv:2605.03907, ICML 2026 [not-checked]",Distills the token-specific gain that real prompting induces — a learned per-token coefficient field on a fixed direction
+Learned (contextual),Contextual Linear Activation Steering,"arXiv:2604.24693, 2026 [not-checked]",Projection conditioned on prompt embedding; stable multi-turn coherence with >98% MMLU preserved [not-checked]
+Reading / monitoring,Representation Engineering (RepE),"Zou et al., arXiv:2310.01405, 2023-10",Population-level representations: probe directions to read concepts; LoRRA adapters to make control permanent via weights
+Reading / monitoring,Function vectors; task vectors; circuit breakers,Todd et al. 2024; Hendel et al. 2023; NeurIPS 2024 [not-checked — arXiv IDs not verified here],Direction-from-prompt-differences; task arithmetic; representation-space alignment for safety
+Weight-side,LoRRA / fine-tuning,RepE paper (2023-10),"Trains adapters so activations move along the target direction by themselves (permanent, not reversible)"

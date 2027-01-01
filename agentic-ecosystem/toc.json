@@ -1,0 +1,2230 @@
+{
+ "project": "agentic-ecosystem",
+ "title": "Agentic ecosystem deep dive — MagicNUC — qwen4-35b-a3b — 2026-12-08",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "part-i-executive-summary",
+   "title": "Part I — Executive summary",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Executive thesis",
+     "id": "executive-thesis"
+    },
+    {
+     "level": 4,
+     "text": "Ch 2 · Forces",
+     "id": "ch-2-forces"
+    },
+    {
+     "level": 4,
+     "text": "Ch 3 · Deployments",
+     "id": "ch-3-deployments"
+    },
+    {
+     "level": 4,
+     "text": "Ch 4 · Customer needs",
+     "id": "ch-4-customer-needs"
+    },
+    {
+     "level": 4,
+     "text": "Ch 5 · Market sizing",
+     "id": "ch-5-market-sizing"
+    },
+    {
+     "level": 4,
+     "text": "Ch 6 · China",
+     "id": "ch-6-china"
+    },
+    {
+     "level": 4,
+     "text": "Ch 7 · Compliance",
+     "id": "ch-7-compliance"
+    },
+    {
+     "level": 4,
+     "text": "Ch 10 · Who deploys what",
+     "id": "ch-10-who-deploys-what"
+    },
+    {
+     "level": 4,
+     "text": "Ch 11 · Priorities",
+     "id": "ch-11-priorities"
+    },
+    {
+     "level": 4,
+     "text": "Parts III · Physics & racks",
+     "id": "parts-iii-physics-racks"
+    },
+    {
+     "level": 4,
+     "text": "Part IV · Workloads",
+     "id": "part-iv-workloads"
+    },
+    {
+     "level": 4,
+     "text": "Parts V–VI · Strategy",
+     "id": "parts-v-vi-strategy"
+    },
+    {
+     "level": 4,
+     "text": "App E · TCO calculator",
+     "id": "app-e-tco-calculator"
+    },
+    {
+     "level": 3,
+     "text": "Control points: where agentic capacity is won or lost",
+     "id": "control-points-where-agentic-capacity-is-won-or-lost"
+    },
+    {
+     "level": 3,
+     "text": "Forces and market (executive view)",
+     "id": "forces-and-market-executive-view"
+    },
+    {
+     "level": 4,
+     "text": "Demand signals reported",
+     "id": "demand-signals-reported"
+    },
+    {
+     "level": 4,
+     "text": "Capital & capex reported",
+     "id": "capital-capex-reported"
+    },
+    {
+     "level": 4,
+     "text": "Supply: memory/HBM reported",
+     "id": "supply-memory-hbm-reported"
+    },
+    {
+     "level": 4,
+     "text": "Geopolitics / export controls reported",
+     "id": "geopolitics-export-controls-reported"
+    },
+    {
+     "level": 4,
+     "text": "Custom silicon reported",
+     "id": "custom-silicon-reported"
+    },
+    {
+     "level": 4,
+     "text": "Efficiency / model change reported",
+     "id": "efficiency-model-change-reported"
+    },
+    {
+     "level": 4,
+     "text": "Benchmark scepticism reported",
+     "id": "benchmark-scepticism-reported"
+    },
+    {
+     "level": 4,
+     "text": "Concentration risk estimate",
+     "id": "concentration-risk-estimate"
+    },
+    {
+     "level": 3,
+     "text": "Physics and rack design (executive view)",
+     "id": "physics-and-rack-design-executive-view"
+    },
+    {
+     "level": 4,
+     "text": "Power delivery",
+     "id": "power-delivery"
+    },
+    {
+     "level": 4,
+     "text": "Heat rejection",
+     "id": "heat-rejection"
+    },
+    {
+     "level": 4,
+     "text": "Memory bandwidth",
+     "id": "memory-bandwidth"
+    },
+    {
+     "level": 4,
+     "text": "Memory capacity",
+     "id": "memory-capacity"
+    },
+    {
+     "level": 4,
+     "text": "Interconnect",
+     "id": "interconnect"
+    },
+    {
+     "level": 4,
+     "text": "Facility & grid",
+     "id": "facility-grid"
+    },
+    {
+     "level": 3,
+     "text": "Agentic workloads and software (executive view)",
+     "id": "agentic-workloads-and-software-executive-view"
+    },
+    {
+     "level": 4,
+     "text": "Coding agents",
+     "id": "coding-agents"
+    },
+    {
+     "level": 4,
+     "text": "Research swarms",
+     "id": "research-swarms"
+    },
+    {
+     "level": 4,
+     "text": "Customer service",
+     "id": "customer-service"
+    },
+    {
+     "level": 4,
+     "text": "Financial compliance",
+     "id": "financial-compliance"
+    },
+    {
+     "level": 4,
+     "text": "Computer use",
+     "id": "computer-use"
+    },
+    {
+     "level": 4,
+     "text": "Training / RL",
+     "id": "training-rl"
+    },
+    {
+     "level": 4,
+     "text": "1 · Managed cloud",
+     "id": "1-managed-cloud"
+    },
+    {
+     "level": 4,
+     "text": "2 · Rented GPU substrate",
+     "id": "2-rented-gpu-substrate"
+    },
+    {
+     "level": 4,
+     "text": "3 · Self-hosted",
+     "id": "3-self-hosted"
+    },
+    {
+     "level": 4,
+     "text": "4 · Hybrid split",
+     "id": "4-hybrid-split"
+    },
+    {
+     "level": 4,
+     "text": "5 · Training/RL substrate",
+     "id": "5-training-rl-substrate"
+    },
+    {
+     "level": 3,
+     "text": "Design next steps and cost (executive view)",
+     "id": "design-next-steps-and-cost-executive-view"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA",
+     "id": "nvidia"
+    },
+    {
+     "level": 4,
+     "text": "AMD",
+     "id": "amd"
+    },
+    {
+     "level": 4,
+     "text": "Intel",
+     "id": "intel"
+    },
+    {
+     "level": 4,
+     "text": "Arm",
+     "id": "arm"
+    },
+    {
+     "level": 4,
+     "text": "Hyperscalers",
+     "id": "hyperscalers"
+    },
+    {
+     "level": 4,
+     "text": "Neoclouds",
+     "id": "neoclouds"
+    },
+    {
+     "level": 3,
+     "text": "Strategic insights (executive view)",
+     "id": "strategic-insights-executive-view"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA",
+     "id": "nvidia"
+    },
+    {
+     "level": 4,
+     "text": "AMD",
+     "id": "amd"
+    },
+    {
+     "level": 4,
+     "text": "Intel",
+     "id": "intel"
+    },
+    {
+     "level": 4,
+     "text": "Arm",
+     "id": "arm"
+    },
+    {
+     "level": 4,
+     "text": "Hyperscalers",
+     "id": "hyperscalers"
+    },
+    {
+     "level": 4,
+     "text": "Fleet mix",
+     "id": "fleet-mix"
+    },
+    {
+     "level": 4,
+     "text": "Boom",
+     "id": "boom"
+    },
+    {
+     "level": 4,
+     "text": "Bust",
+     "id": "bust"
+    },
+    {
+     "level": 4,
+     "text": "Custom silicon",
+     "id": "custom-silicon"
+    },
+    {
+     "level": 4,
+     "text": "Efficiency",
+     "id": "efficiency"
+    },
+    {
+     "level": 4,
+     "text": "Supply shock",
+     "id": "supply-shock"
+    },
+    {
+     "level": 4,
+     "text": "Financing shock",
+     "id": "financing-shock"
+    }
+   ]
+  },
+  {
+   "id": "ch-2-forces-shaping-the-agentic-market",
+   "title": "Ch 2 — Forces shaping the agentic market",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Demand signals",
+     "id": "demand-signals"
+    },
+    {
+     "level": 3,
+     "text": "Capital and capex",
+     "id": "capital-and-capex"
+    },
+    {
+     "level": 3,
+     "text": "Supply chain and memory/HBM",
+     "id": "supply-chain-and-memory-hbm"
+    },
+    {
+     "level": 3,
+     "text": "Geopolitics / export controls",
+     "id": "geopolitics-export-controls"
+    },
+    {
+     "level": 3,
+     "text": "Custom silicon",
+     "id": "custom-silicon"
+    },
+    {
+     "level": 3,
+     "text": "Efficiency / model changes",
+     "id": "efficiency-model-changes"
+    },
+    {
+     "level": 3,
+     "text": "Benchmark scepticism",
+     "id": "benchmark-scepticism"
+    },
+    {
+     "level": 3,
+     "text": "Net effect",
+     "id": "net-effect"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA reported",
+     "id": "nvidia-reported"
+    },
+    {
+     "level": 4,
+     "text": "AMD reported",
+     "id": "amd-reported"
+    },
+    {
+     "level": 4,
+     "text": "Intel reported",
+     "id": "intel-reported"
+    },
+    {
+     "level": 4,
+     "text": "Arm estimate",
+     "id": "arm-estimate"
+    },
+    {
+     "level": 4,
+     "text": "Hyperscalers reported",
+     "id": "hyperscalers-reported"
+    },
+    {
+     "level": 4,
+     "text": "Enterprise gatekeepers reported",
+     "id": "enterprise-gatekeepers-reported"
+    }
+   ]
+  },
+  {
+   "id": "ch-3-customer-agentic-deployments",
+   "title": "Ch 3 — Customer agentic deployments",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Named deployments",
+     "id": "named-deployments"
+    },
+    {
+     "level": 3,
+     "text": "Cloud homes and provider footprints",
+     "id": "cloud-homes-and-provider-footprints"
+    },
+    {
+     "level": 3,
+     "text": "Workload families",
+     "id": "workload-families"
+    },
+    {
+     "level": 3,
+     "text": "Evidence limits: announced vs shipped vs measured",
+     "id": "evidence-limits-announced-vs-shipped-vs-measured"
+    },
+    {
+     "level": 3,
+     "text": "2026–2030 trajectory (with forecast vintages)",
+     "id": "2026-2030-trajectory-with-forecast-vintages"
+    },
+    {
+     "level": 4,
+     "text": "OpenAI × AMD — 6GW reported",
+     "id": "openai-amd-6gw-reported"
+    },
+    {
+     "level": 4,
+     "text": "Meta — 6GW MI450 reported",
+     "id": "meta-6gw-mi450-reported"
+    },
+    {
+     "level": 4,
+     "text": "Anthropic — ≤2GW reported",
+     "id": "anthropic-2gw-reported"
+    },
+    {
+     "level": 4,
+     "text": "JPMorgan fleet reported",
+     "id": "jpmorgan-fleet-reported"
+    },
+    {
+     "level": 4,
+     "text": "Cerebras 750MW reported",
+     "id": "cerebras-750mw-reported"
+    },
+    {
+     "level": 4,
+     "text": "EU regulated pattern unverified",
+     "id": "eu-regulated-pattern-unverified"
+    }
+   ]
+  },
+  {
+   "id": "ch-4-detailed-customer-needs-by-segment",
+   "title": "Ch 4 — Detailed customer needs by segment",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Customers at a glance",
+     "id": "customers-at-a-glance"
+    },
+    {
+     "level": 3,
+     "text": "Per-segment requirements",
+     "id": "per-segment-requirements"
+    },
+    {
+     "level": 3,
+     "text": "CPU picks",
+     "id": "cpu-picks"
+    },
+    {
+     "level": 3,
+     "text": "GPU / accelerator picks",
+     "id": "gpu-accelerator-picks"
+    },
+    {
+     "level": 3,
+     "text": "Sockets, PCIe, and memory platform",
+     "id": "sockets-pcie-and-memory-platform"
+    },
+    {
+     "level": 3,
+     "text": "Intel accelerators and I/O offload",
+     "id": "intel-accelerators-and-i-o-offload"
+    },
+    {
+     "level": 3,
+     "text": "NICs and network I/O",
+     "id": "nics-and-network-i-o"
+    },
+    {
+     "level": 3,
+     "text": "Ranked picks and planning mix",
+     "id": "ranked-picks-and-planning-mix"
+    },
+    {
+     "level": 4,
+     "text": "Frontier labs — rank 1: dual-source accelerators",
+     "id": "frontier-labs-rank-1-dual-source-accelerators"
+    },
+    {
+     "level": 4,
+     "text": "Big clouds — rank 1: own-silicon inference",
+     "id": "big-clouds-rank-1-own-silicon-inference"
+    },
+    {
+     "level": 4,
+     "text": "Neoclouds — rank 1: liquid SKUs",
+     "id": "neoclouds-rank-1-liquid-skus"
+    },
+    {
+     "level": 4,
+     "text": "BYO — rank 1: CPU-dense hybrid rack",
+     "id": "byo-rank-1-cpu-dense-hybrid-rack"
+    },
+    {
+     "level": 4,
+     "text": "Enterprise — rank 1: controls first",
+     "id": "enterprise-rank-1-controls-first"
+    },
+    {
+     "level": 3,
+     "text": "Segment needs radar (qualitative)",
+     "id": "segment-needs-radar-qualitative"
+    }
+   ]
+  },
+  {
+   "id": "ch-5-market-sizing",
+   "title": "Ch 5 — Market sizing",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Forecast vintages and scope",
+     "id": "forecast-vintages-and-scope"
+    },
+    {
+     "level": 3,
+     "text": "Hyperscaler capex",
+     "id": "hyperscaler-capex"
+    },
+    {
+     "level": 3,
+     "text": "Serviceable market",
+     "id": "serviceable-market"
+    },
+    {
+     "level": 3,
+     "text": "Segment spend",
+     "id": "segment-spend"
+    }
+   ]
+  },
+  {
+   "id": "ch-6-china-the-two-stack-market-and-regulation",
+   "title": "Ch 6 — China: the two-stack market and regulation",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The two-stack market",
+     "id": "the-two-stack-market"
+    },
+    {
+     "level": 3,
+     "text": "Regulation",
+     "id": "regulation"
+    },
+    {
+     "level": 3,
+     "text": "Procurement implications",
+     "id": "procurement-implications"
+    },
+    {
+     "level": 4,
+     "text": "Domestic stack — silicon reported / unverified",
+     "id": "domestic-stack-silicon-reported-unverified"
+    },
+    {
+     "level": 4,
+     "text": "Domestic stack — demand reported",
+     "id": "domestic-stack-demand-reported"
+    },
+    {
+     "level": 4,
+     "text": "Foreign-accessible — constraint reported",
+     "id": "foreign-accessible-constraint-reported"
+    },
+    {
+     "level": 4,
+     "text": "Foreign-accessible — software regime reported",
+     "id": "foreign-accessible-software-regime-reported"
+    },
+    {
+     "level": 4,
+     "text": "Net effect — restructuring, not slowing reported",
+     "id": "net-effect-restructuring-not-slowing-reported"
+    },
+    {
+     "level": 4,
+     "text": "Buyer rule — separate the stacks estimate",
+     "id": "buyer-rule-separate-the-stacks-estimate"
+    }
+   ]
+  },
+  {
+   "id": "ch-7-compliance-and-legal-constraints-by-region",
+   "title": "Ch 7 — Compliance and legal constraints by region",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Regional AI, data, and sector rules",
+     "id": "regional-ai-data-and-sector-rules"
+    },
+    {
+     "level": 3,
+     "text": "Residency and transfer",
+     "id": "residency-and-transfer"
+    },
+    {
+     "level": 4,
+     "text": "EU boundary reported",
+     "id": "eu-boundary-reported"
+    },
+    {
+     "level": 4,
+     "text": "US boundary unverified",
+     "id": "us-boundary-unverified"
+    },
+    {
+     "level": 4,
+     "text": "China boundary reported (list) / unverified (transfer details)",
+     "id": "china-boundary-reported-list-unverified-transfer-details"
+    },
+    {
+     "level": 4,
+     "text": "Portable pattern: metrics-only control plane estimate",
+     "id": "portable-pattern-metrics-only-control-plane-estimate"
+    },
+    {
+     "level": 3,
+     "text": "Government use",
+     "id": "government-use"
+    }
+   ]
+  },
+  {
+   "id": "ch-7b-multi-datacenter-kv-caching-and-data-placement-under-regulation",
+   "title": "Ch 8 — Multi-datacenter KV caching and data placement under regulation",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What the KV cache holds, and why regulation cares",
+     "id": "what-the-kv-cache-holds-and-why-regulation-cares"
+    },
+    {
+     "level": 3,
+     "text": "Placement rules that bind cache topology",
+     "id": "placement-rules-that-bind-cache-topology"
+    },
+    {
+     "level": 3,
+     "text": "Design consequences that recur",
+     "id": "design-consequences-that-recur"
+    },
+    {
+     "level": 3,
+     "text": "Open questions",
+     "id": "open-questions"
+    }
+   ]
+  },
+  {
+   "id": "ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty",
+   "title": "Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What sovereignty commits you to, in infrastructure terms",
+     "id": "what-sovereignty-commits-you-to-in-infrastructure-terms"
+    },
+    {
+     "level": 3,
+     "text": "Hardware deltas",
+     "id": "hardware-deltas"
+    },
+    {
+     "level": 3,
+     "text": "Software deltas",
+     "id": "software-deltas"
+    },
+    {
+     "level": 3,
+     "text": "What changes in the reference racks",
+     "id": "what-changes-in-the-reference-racks"
+    },
+    {
+     "level": 3,
+     "text": "Cost consequences",
+     "id": "cost-consequences"
+    },
+    {
+     "level": 3,
+     "text": "Open questions",
+     "id": "open-questions"
+    }
+   ]
+  },
+  {
+   "id": "ch-8-who-deploys-what",
+   "title": "Ch 10 — Who deploys what",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Operator patterns",
+     "id": "operator-patterns"
+    },
+    {
+     "level": 3,
+     "text": "Frontier lab footprints",
+     "id": "frontier-lab-footprints"
+    },
+    {
+     "level": 3,
+     "text": "Hyperscaler platforms",
+     "id": "hyperscaler-platforms"
+    },
+    {
+     "level": 3,
+     "text": "Managed pricing",
+     "id": "managed-pricing"
+    },
+    {
+     "level": 3,
+     "text": "Named enterprise customers",
+     "id": "named-enterprise-customers"
+    },
+    {
+     "level": 3,
+     "text": "Who rents from SpaceX (Starlink capacity, Starshield, launch)",
+     "id": "who-rents-from-spacex-starlink-capacity-starshield-launch"
+    }
+   ]
+  },
+  {
+   "id": "ch-9-buyer-and-vendor-priorities-in-order",
+   "title": "Ch 11 — Buyer and vendor priorities in order",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Buyer priorities, in order",
+     "id": "buyer-priorities-in-order"
+    },
+    {
+     "level": 3,
+     "text": "Vendor priorities",
+     "id": "vendor-priorities"
+    },
+    {
+     "level": 3,
+     "text": "Dependency chain",
+     "id": "dependency-chain"
+    },
+    {
+     "level": 4,
+     "text": "Chip vendors estimate",
+     "id": "chip-vendors-estimate"
+    },
+    {
+     "level": 4,
+     "text": "Cloud vendors estimate",
+     "id": "cloud-vendors-estimate"
+    },
+    {
+     "level": 4,
+     "text": "Neoclouds unverified",
+     "id": "neoclouds-unverified"
+    },
+    {
+     "level": 4,
+     "text": "Two clocks estimate",
+     "id": "two-clocks-estimate"
+    },
+    {
+     "level": 3,
+     "text": "What each solution optimizes for (optimization targets)",
+     "id": "what-each-solution-optimizes-for-optimization-targets"
+    },
+    {
+     "level": 4,
+     "text": "The four-objective triangle",
+     "id": "the-four-objective-triangle"
+    },
+    {
+     "level": 4,
+     "text": "Claim classes stay separate",
+     "id": "claim-classes-stay-separate"
+    },
+    {
+     "level": 4,
+     "text": "Second-order effects",
+     "id": "second-order-effects"
+    }
+   ]
+  },
+  {
+   "id": "ch-10-first-principles-what-limits-an-agentic-datacenter",
+   "title": "Ch 12 — First principles: what limits an agentic datacenter",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Power delivery: the 10× in four years",
+     "id": "power-delivery-the-10-in-four-years"
+    },
+    {
+     "level": 3,
+     "text": "Heat rejection: liquid is now the default",
+     "id": "heat-rejection-liquid-is-now-the-default"
+    },
+    {
+     "level": 3,
+     "text": "Grid interconnection: the queue is the constraint",
+     "id": "grid-interconnection-the-queue-is-the-constraint"
+    },
+    {
+     "level": 3,
+     "text": "Memory supply: HBM and DDR5 both tighten",
+     "id": "memory-supply-hbm-and-ddr5-both-tighten"
+    },
+    {
+     "level": 3,
+     "text": "Interconnect and capital limits",
+     "id": "interconnect-and-capital-limits"
+    }
+   ]
+  },
+  {
+   "id": "ch-11-rack-architecture-design",
+   "title": "Ch 13 — Rack architecture design",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Compute: what goes in the rack",
+     "id": "compute-what-goes-in-the-rack"
+    },
+    {
+     "level": 3,
+     "text": "Networking: GPU rack vs CPU sandbox rack",
+     "id": "networking-gpu-rack-vs-cpu-sandbox-rack"
+    },
+    {
+     "level": 3,
+     "text": "Control plane per rack",
+     "id": "control-plane-per-rack"
+    },
+    {
+     "level": 3,
+     "text": "Rack topology at a glance",
+     "id": "rack-topology-at-a-glance"
+    },
+    {
+     "level": 4,
+     "text": "Scale-up domainNVLink6 / Infinity Fabric — 260 TB/s (Rubin), 1.4 PB/s (Helios) reported",
+     "id": "scale-up-domainnvlink6-infinity-fabric-260-tb-s-rubin-1-4-pb-s-helios-reported"
+    },
+    {
+     "level": 4,
+     "text": "Scale-out fabric800G Ethernet/IB — collectives + cross-rack KV reported",
+     "id": "scale-out-fabric800g-ethernet-ib-collectives-cross-rack-kv-reported"
+    },
+    {
+     "level": 4,
+     "text": "Sandbox poolMicroVM / gVisor — untrusted tool code reported",
+     "id": "sandbox-poolmicrovm-gvisor-untrusted-tool-code-reported"
+    },
+    {
+     "level": 4,
+     "text": "CXL / pooled memoryStructera S/X, CMM-D — capacity tier reported",
+     "id": "cxl-pooled-memorystructera-s-x-cmm-d-capacity-tier-reported"
+    },
+    {
+     "level": 4,
+     "text": "Storage / KV tierNVMe + CXL KV appliances reported",
+     "id": "storage-kv-tiernvme-cxl-kv-appliances-reported"
+    },
+    {
+     "level": 4,
+     "text": "Management planeBMC/Redfish, power caps, audit estimate",
+     "id": "management-planebmc-redfish-power-caps-audit-estimate"
+    },
+    {
+     "level": 3,
+     "text": "Optical interconnects: maturity is uneven",
+     "id": "optical-interconnects-maturity-is-uneven"
+    },
+    {
+     "level": 4,
+     "text": "Quantum-X Photonics reportedInfiniBand CPO — 144×800G, 115 Tb/s — maturity: shipping (low volume)",
+     "id": "quantum-x-photonics-reportedinfiniband-cpo-144-800g-115-tb-s-maturity-shipping-low-volume"
+    },
+    {
+     "level": 4,
+     "text": "Spectrum-X Photonics reportedEthernet CPO — 128×800G — maturity: 2026 rollout, SKU-level status unverified",
+     "id": "spectrum-x-photonics-reportedethernet-cpo-128-800g-maturity-2026-rollout-sku-level-status-unverified"
+    },
+    {
+     "level": 4,
+     "text": "Marvell Structera (CXL switching) reportedCXL 3.0 pooling switch — sampling Q3 2026 / Q1 2027",
+     "id": "marvell-structera-cxl-switching-reportedcxl-3-0-pooling-switch-sampling-q3-2026-q1-2027"
+    },
+    {
+     "level": 4,
+     "text": "Pluggable 800G/1.6T baseline reportedSafe default for 2026–2027 builds; CPO power claims need per-vendor evidence",
+     "id": "pluggable-800g-1-6t-baseline-reportedsafe-default-for-2026-2027-builds-cpo-power-claims-need-per-vendor-evidence"
+    }
+   ]
+  },
+  {
+   "id": "ch-12-memory",
+   "title": "Ch 14 — Memory",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Memory tiers: the agentic memory hierarchy",
+     "id": "memory-tiers-the-agentic-memory-hierarchy"
+    },
+    {
+     "level": 3,
+     "text": "Pooled memory: shipping, sampling, and measured reality",
+     "id": "pooled-memory-shipping-sampling-and-measured-reality"
+    },
+    {
+     "level": 3,
+     "text": "Coherence: five scopes, five different truths",
+     "id": "coherence-five-scopes-five-different-truths"
+    },
+    {
+     "level": 3,
+     "text": "Unified memory and the coherence cards",
+     "id": "unified-memory-and-the-coherence-cards"
+    },
+    {
+     "level": 4,
+     "text": "Socket coherence reportedHardware, solved — not a buying criterion",
+     "id": "socket-coherence-reportedhardware-solved-not-a-buying-criterion"
+    },
+    {
+     "level": 4,
+     "text": "Rack scale-up domain reported260 TB/s – 1.4 PB/s — vendor-defined, rack-bounded",
+     "id": "rack-scale-up-domain-reported260-tb-s-1-4-pb-s-vendor-defined-rack-bounded"
+    },
+    {
+     "level": 4,
+     "text": "Pooled CXL memory reportedCapacity tier with a measured software tax",
+     "id": "pooled-cxl-memory-reportedcapacity-tier-with-a-measured-software-tax"
+    },
+    {
+     "level": 4,
+     "text": "Unified-memory boxes reported128 GB class, 240–273 GB/s — dev/edge, not racks",
+     "id": "unified-memory-boxes-reported128-gb-class-240-273-gb-s-dev-edge-not-racks"
+    },
+    {
+     "level": 4,
+     "text": "KV path across tiers estimateHBM → DRAM → CXL → NVMe; route by cache affinity",
+     "id": "kv-path-across-tiers-estimatehbm-dram-cxl-nvme-route-by-cache-affinity"
+    }
+   ]
+  },
+  {
+   "id": "ch-13-network-flow-diagrams",
+   "title": "Ch 15 — Network flow diagrams",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Intra-rack and pod flows",
+     "id": "intra-rack-and-pod-flows"
+    },
+    {
+     "level": 3,
+     "text": "One agent step, end to end",
+     "id": "one-agent-step-end-to-end"
+    },
+    {
+     "level": 3,
+     "text": "Multi-region and residency flow",
+     "id": "multi-region-and-residency-flow"
+    },
+    {
+     "level": 3,
+     "text": "KV-transfer strategy",
+     "id": "kv-transfer-strategy"
+    }
+   ]
+  },
+  {
+   "id": "ch-14-cooling-power-and-facility-checklist",
+   "title": "Ch 16 — Cooling, power, and facility checklist",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Facility checklist",
+     "id": "facility-checklist"
+    },
+    {
+     "level": 3,
+     "text": "Liquid cooling: from option to default",
+     "id": "liquid-cooling-from-option-to-default"
+    },
+    {
+     "level": 3,
+     "text": "Power, feed, and redundancy",
+     "id": "power-feed-and-redundancy"
+    },
+    {
+     "level": 3,
+     "text": "Deployment readiness",
+     "id": "deployment-readiness"
+    }
+   ]
+  },
+  {
+   "id": "ch-15-reference-rack-designs",
+   "title": "Ch 17 — Reference rack designs",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Design A — dense inference / reasoning rack (today's air-cooled baseline)",
+     "id": "design-a-dense-inference-reasoning-rack-today-s-air-cooled-baseline"
+    },
+    {
+     "level": 3,
+     "text": "Design B — NVIDIA Vera Rubin NVL144 (2027 planning rack)",
+     "id": "design-b-nvidia-vera-rubin-nvl144-2027-planning-rack"
+    },
+    {
+     "level": 4,
+     "text": "Design B — headline reported144 Rubin GPUs/rack · ~3.6 EF FP4 · ~1.2 EF FP8 · ~3.3× GB300 NVL72 · volume production 2026. Source: datacenterdynamics.com (2026-12-08).",
+     "id": "design-b-headline-reported144-rubin-gpus-rack-3-6-ef-fp4-1-2-ef-fp8-3-3-gb300-nvl72-volume-production-2026-source-datacenterdynamics-com-2026-12-08"
+    },
+    {
+     "level": 4,
+     "text": "Design B — memory tier reported288 GB HBM4/GPU · up to 22 TB/s/GPU · ~41.5 TB HBM4/rack (arithmetic estimate). Source: techpowerup.com/350947.",
+     "id": "design-b-memory-tier-reported288-gb-hbm4-gpu-up-to-22-tb-s-gpu-41-5-tb-hbm4-rack-arithmetic-estimate-source-techpowerup-com-350947"
+    },
+    {
+     "level": 4,
+     "text": "Design B — power envelope reported / unverifiedPlan 156–227 kW/rack · liquid-only · confirm profile before floor-space commitment.",
+     "id": "design-b-power-envelope-reported-unverifiedplan-156-227-kw-rack-liquid-only-confirm-profile-before-floor-space-commitment"
+    },
+    {
+     "level": 4,
+     "text": "Design B — caveats unverifiedSpec-cut rumors unconfirmed · CPX roadmap slip · 168 GB redesign report unconfirmed.",
+     "id": "design-b-caveats-unverifiedspec-cut-rumors-unconfirmed-cpx-roadmap-slip-168-gb-redesign-report-unconfirmed"
+    },
+    {
+     "level": 3,
+     "text": "Design C — CPU sandbox warm-pool rack (Arm or dense x86)",
+     "id": "design-c-cpu-sandbox-warm-pool-rack-arm-or-dense-x86"
+    },
+    {
+     "level": 4,
+     "text": "Design C — Arm host reportedGraviton5: 192 cores · 180 MB L3 · DDR5-8800 · PCIe Gen6 · best $/sandbox when EC2-native.",
+     "id": "design-c-arm-host-reportedgraviton5-192-cores-180-mb-l3-ddr5-8800-pcie-gen6-best-sandbox-when-ec2-native"
+    },
+    {
+     "level": 4,
+     "text": "Design C — dense x86 host reportedEPYC 9965: 192C/384T · 500 W · or Clearwater Forest: up to 288 E-cores · 450 W.",
+     "id": "design-c-dense-x86-host-reportedepyc-9965-192c-384t-500-w-or-clearwater-forest-up-to-288-e-cores-450-w"
+    },
+    {
+     "level": 4,
+     "text": "Design C — pool sizing estimate~96–280 sandboxes/node at 4 GB units · oversubscription is a policy knob · size to burst, not peak.",
+     "id": "design-c-pool-sizing-estimate-96-280-sandboxes-node-at-4-gb-units-oversubscription-is-a-policy-knob-size-to-burst-not-peak"
+    },
+    {
+     "level": 4,
+     "text": "Design C — economics estimate15–30 kW/rack air-cooled · warm pool beats cold boot · cheapest resilience in the fleet.",
+     "id": "design-c-economics-estimate15-30-kw-rack-air-cooled-warm-pool-beats-cold-boot-cheapest-resilience-in-the-fleet"
+    },
+    {
+     "level": 3,
+     "text": "Design D — regulated, air-cooled enterprise rack",
+     "id": "design-d-regulated-air-cooled-enterprise-rack"
+    },
+    {
+     "level": 4,
+     "text": "Design D — constraints estimateAir-only · 8–20 kW/rack typical legacy colocation · residency pins state in-region.",
+     "id": "design-d-constraints-estimateair-only-8-20-kw-rack-typical-legacy-colocation-residency-pins-state-in-region"
+    },
+    {
+     "level": 4,
+     "text": "Design D — compute estimateCPU-first sandboxes @ ~4 GB units · small accelerator nodes optional · audit trail first-class.",
+     "id": "design-d-compute-estimatecpu-first-sandboxes-4-gb-units-small-accelerator-nodes-optional-audit-trail-first-class"
+    },
+    {
+     "level": 4,
+     "text": "Design D — trade-off estimateLower ceiling · no retrofit · no grid-queue exposure · signable by legal review.",
+     "id": "design-d-trade-off-estimatelower-ceiling-no-retrofit-no-grid-queue-exposure-signable-by-legal-review"
+    },
+    {
+     "level": 3,
+     "text": "Design E — hybrid perf/density CPU rack: 16×1U in 42U, air-cooled",
+     "id": "design-e-hybrid-perf-density-cpu-rack-16-1u-in-42u-air-cooled"
+    },
+    {
+     "level": 3,
+     "text": "Design F — AMD Helios (MI455X) rack",
+     "id": "design-f-amd-helios-mi455x-rack"
+    },
+    {
+     "level": 3,
+     "text": "CPU comparison — agentic rack host options",
+     "id": "cpu-comparison-agentic-rack-host-options"
+    },
+    {
+     "level": 3,
+     "text": "Custom accelerators — TPU / Trainium / Maia / MTIA",
+     "id": "custom-accelerators-tpu-trainium-maia-mtia"
+    },
+    {
+     "level": 3,
+     "text": "Intel accelerator engines — QAT / IAA / DSA / AMX in the agent rack",
+     "id": "intel-accelerator-engines-qat-iaa-dsa-amx-in-the-agent-rack"
+    },
+    {
+     "level": 3,
+     "text": "XPU / unified-memory workstations",
+     "id": "xpu-unified-memory-workstations"
+    },
+    {
+     "level": 3,
+     "text": "Host-platform implications",
+     "id": "host-platform-implications"
+    },
+    {
+     "level": 4,
+     "text": "Intel reported estimateDensity + on-die engines; watch AVX-512 absence and 2027 roadmap slip.",
+     "id": "intel-reported-estimatedensity-on-die-engines-watch-avx-512-absence-and-2027-roadmap-slip"
+    },
+    {
+     "level": 4,
+     "text": "AMD reported unverifiedCPU value + Helios rack scale; commitments are real but contingent.",
+     "id": "amd-reported-unverifiedcpu-value-helios-rack-scale-commitments-are-real-but-contingent"
+    },
+    {
+     "level": 4,
+     "text": "Arm / AWS reportedBest $/sandbox in-cloud; migration cost is software portability, not silicon.",
+     "id": "arm-aws-reportedbest-sandbox-in-cloud-migration-cost-is-software-portability-not-silicon"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA reported unverifiedHighest documented rack compute; facility readiness is the gating item.",
+     "id": "nvidia-reported-unverifiedhighest-documented-rack-compute-facility-readiness-is-the-gating-item"
+    },
+    {
+     "level": 4,
+     "text": "Google reportedTransparent pricing ladder; interconnect+stack lock-in is the trade.",
+     "id": "google-reportedtransparent-pricing-ladder-interconnect-stack-lock-in-is-the-trade"
+    },
+    {
+     "level": 4,
+     "text": "Portfolio stance estimateNo default supplier; re-bake at every generation boundary.",
+     "id": "portfolio-stance-estimateno-default-supplier-re-bake-at-every-generation-boundary"
+    },
+    {
+     "level": 3,
+     "text": "Four optimization points — ranked for rack/host design",
+     "id": "four-optimization-points-ranked-for-rack-host-design"
+    }
+   ]
+  },
+  {
+   "id": "ch-16-anatomy-of-agentic-workloads",
+   "title": "Ch 18 — Anatomy of agentic workloads",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Workload families and the anatomy table",
+     "id": "workload-families-and-the-anatomy-table"
+    },
+    {
+     "level": 3,
+     "text": "Session shape, token pattern, and what they do to a rack",
+     "id": "session-shape-token-pattern-and-what-they-do-to-a-rack"
+    },
+    {
+     "level": 3,
+     "text": "Session-memory budget",
+     "id": "session-memory-budget"
+    },
+    {
+     "level": 3,
+     "text": "Dominant resource and latency sensitivity",
+     "id": "dominant-resource-and-latency-sensitivity"
+    },
+    {
+     "level": 3,
+     "text": "Cascading latency",
+     "id": "cascading-latency"
+    },
+    {
+     "level": 3,
+     "text": "SMT and determinism",
+     "id": "smt-and-determinism"
+    },
+    {
+     "level": 3,
+     "text": "Training vs inference",
+     "id": "training-vs-inference"
+    },
+    {
+     "level": 3,
+     "text": "Segment footprint tables",
+     "id": "segment-footprint-tables"
+    }
+   ]
+  },
+  {
+   "id": "ch-17-orchestration-snapshots-and-scheduling",
+   "title": "Ch 19 — Orchestration, snapshots, and scheduling",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Sandbox isolation tiers",
+     "id": "sandbox-isolation-tiers"
+    },
+    {
+     "level": 3,
+     "text": "Orchestration flow — request to audit",
+     "id": "orchestration-flow-request-to-audit"
+    },
+    {
+     "level": 3,
+     "text": "Durable orchestration and scheduling policy",
+     "id": "durable-orchestration-and-scheduling-policy"
+    },
+    {
+     "level": 3,
+     "text": "Snapshot and restore",
+     "id": "snapshot-and-restore"
+    },
+    {
+     "level": 3,
+     "text": "Spot capacity and failover",
+     "id": "spot-capacity-and-failover"
+    },
+    {
+     "level": 3,
+     "text": "KV-aware routing",
+     "id": "kv-aware-routing"
+    }
+   ]
+  },
+  {
+   "id": "ch-18-multi-agent-swarms",
+   "title": "Ch 20 — Multi-agent swarms",
+   "headings": [
+    {
+     "level": 3,
+     "text": "18.1 What a \"swarm\" is — and the naming trap",
+     "id": "18-1-what-a-swarm-is-and-the-naming-trap"
+    },
+    {
+     "level": 3,
+     "text": "18.2 Failure modes",
+     "id": "18-2-failure-modes"
+    },
+    {
+     "level": 3,
+     "text": "18.3 Snapshot/fork: agent state and the KV cache",
+     "id": "18-3-snapshot-fork-agent-state-and-the-kv-cache"
+    },
+    {
+     "level": 3,
+     "text": "18.4 Scaling rules: concurrency vs total agents",
+     "id": "18-4-scaling-rules-concurrency-vs-total-agents"
+    },
+    {
+     "level": 3,
+     "text": "18.5 Takeaways",
+     "id": "18-5-takeaways"
+    }
+   ]
+  },
+  {
+   "id": "ch-19-workflow-diagrams-how-agents-solve-common-problems",
+   "title": "Ch 21 — Workflow diagrams: how agents solve common problems",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Coding agent: bug → patch → test → PR",
+     "id": "coding-agent-bug-patch-test-pr"
+    },
+    {
+     "level": 4,
+     "text": "OpenAI Codex / Codex CLI",
+     "id": "openai-codex-codex-cli"
+    },
+    {
+     "level": 4,
+     "text": "Anthropic Claude Code",
+     "id": "anthropic-claude-code"
+    },
+    {
+     "level": 4,
+     "text": "OpenCode (open harness)",
+     "id": "opencode-open-harness"
+    },
+    {
+     "level": 4,
+     "text": "VS Code / Copilot",
+     "id": "vs-code-copilot"
+    },
+    {
+     "level": 3,
+     "text": "Deep research swarm: fan-out, merge, missing-source loop",
+     "id": "deep-research-swarm-fan-out-merge-missing-source-loop"
+    },
+    {
+     "level": 4,
+     "text": "Anthropic deep research",
+     "id": "anthropic-deep-research"
+    },
+    {
+     "level": 4,
+     "text": "Dust",
+     "id": "dust"
+    },
+    {
+     "level": 4,
+     "text": "Nash.ai",
+     "id": "nash-ai"
+    },
+    {
+     "level": 4,
+     "text": "Cognition (analogue pattern)",
+     "id": "cognition-analogue-pattern"
+    },
+    {
+     "level": 3,
+     "text": "Customer service: metric instability is the story",
+     "id": "customer-service-metric-instability-is-the-story"
+    },
+    {
+     "level": 4,
+     "text": "Sierra → Airtable",
+     "id": "sierra-airtable"
+    },
+    {
+     "level": 4,
+     "text": "Aggregate deployments (n=195)",
+     "id": "aggregate-deployments-n-195"
+    },
+    {
+     "level": 4,
+     "text": "Metric-naming effect",
+     "id": "metric-naming-effect"
+    },
+    {
+     "level": 4,
+     "text": "Rollback & reliability benchmarking",
+     "id": "rollback-reliability-benchmarking"
+    },
+    {
+     "level": 3,
+     "text": "Financial compliance: enforceable controls, not prompts",
+     "id": "financial-compliance-enforceable-controls-not-prompts"
+    },
+    {
+     "level": 4,
+     "text": "JPMorgan (source A)",
+     "id": "jpmorgan-source-a"
+    },
+    {
+     "level": 4,
+     "text": "JPMorgan (source B)",
+     "id": "jpmorgan-source-b"
+    },
+    {
+     "level": 4,
+     "text": "Control model",
+     "id": "control-model"
+    },
+    {
+     "level": 4,
+     "text": "Agentic payments (Hyundai Card + Kinexys)",
+     "id": "agentic-payments-hyundai-card-kinexys"
+    },
+    {
+     "level": 3,
+     "text": "Computer-use: capture → model → execute → continue",
+     "id": "computer-use-capture-model-execute-continue"
+    },
+    {
+     "level": 4,
+     "text": "Browserbase / Stagehand",
+     "id": "browserbase-stagehand"
+    },
+    {
+     "level": 4,
+     "text": "Asana-style integration (analogue)",
+     "id": "asana-style-integration-analogue"
+    },
+    {
+     "level": 4,
+     "text": "Managed agent browsers",
+     "id": "managed-agent-browsers"
+    },
+    {
+     "level": 4,
+     "text": "Generic loop (all six workflows' common shape)",
+     "id": "generic-loop-all-six-workflows-common-shape"
+    },
+    {
+     "level": 3,
+     "text": "Data analyst: query → code/sandbox → validate → report",
+     "id": "data-analyst-query-code-sandbox-validate-report"
+    },
+    {
+     "level": 4,
+     "text": "Novo Nordisk (Dataiku)",
+     "id": "novo-nordisk-dataiku"
+    },
+    {
+     "level": 4,
+     "text": "PwC (Bedrock AgentCore)",
+     "id": "pwc-bedrock-agentcore"
+    },
+    {
+     "level": 4,
+     "text": "Query-efficiency case",
+     "id": "query-efficiency-case"
+    },
+    {
+     "level": 4,
+     "text": "Canonical loop",
+     "id": "canonical-loop"
+    },
+    {
+     "level": 3,
+     "text": "Cross-workflow comparison",
+     "id": "cross-workflow-comparison"
+    }
+   ]
+  },
+  {
+   "id": "ch-20-agentic-stacks",
+   "title": "Ch 22 — Agentic stacks",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Five deployment modes, one stack decomposition",
+     "id": "five-deployment-modes-one-stack-decomposition"
+    },
+    {
+     "level": 4,
+     "text": "1. Managed cloud endpoint",
+     "id": "1-managed-cloud-endpoint"
+    },
+    {
+     "level": 4,
+     "text": "2. Rented GPU substrate",
+     "id": "2-rented-gpu-substrate"
+    },
+    {
+     "level": 4,
+     "text": "3. Self-hosted",
+     "id": "3-self-hosted"
+    },
+    {
+     "level": 4,
+     "text": "4. Hybrid split",
+     "id": "4-hybrid-split"
+    },
+    {
+     "level": 4,
+     "text": "5. Training / RL substrate",
+     "id": "5-training-rl-substrate"
+    },
+    {
+     "level": 3,
+     "text": "Managed cloud",
+     "id": "managed-cloud"
+    },
+    {
+     "level": 3,
+     "text": "Rented GPU substrate",
+     "id": "rented-gpu-substrate"
+    },
+    {
+     "level": 3,
+     "text": "Self-hosted",
+     "id": "self-hosted"
+    },
+    {
+     "level": 3,
+     "text": "Hybrid split",
+     "id": "hybrid-split"
+    },
+    {
+     "level": 3,
+     "text": "Training / RL substrate",
+     "id": "training-rl-substrate"
+    },
+    {
+     "level": 3,
+     "text": "Ray substrate, DPU/IPU offload, and KV-transfer connectors",
+     "id": "ray-substrate-dpu-ipu-offload-and-kv-transfer-connectors"
+    },
+    {
+     "level": 3,
+     "text": "Which agentic harnesses containerize by default",
+     "id": "which-agentic-harnesses-containerize-by-default"
+    }
+   ]
+  },
+  {
+   "id": "ch-21-next-steps-by-player",
+   "title": "Ch 23 — Next steps by player",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Next steps by player: prioritized moves and dependency tests",
+     "id": "next-steps-by-player-prioritized-moves-and-dependency-tests"
+    },
+    {
+     "level": 3,
+     "text": "Buyer next steps: qualify before committing",
+     "id": "buyer-next-steps-qualify-before-committing"
+    }
+   ]
+  },
+  {
+   "id": "ch-22-next-steps-for-performance-and-throughput-workloads",
+   "title": "Ch 24 — Next steps for performance and throughput workloads",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Performance/throughput next steps: workload fit and co-design",
+     "id": "performance-throughput-next-steps-workload-fit-and-co-design"
+    },
+    {
+     "level": 3,
+     "text": "Benchmarks for purchase: what to measure, what to trust",
+     "id": "benchmarks-for-purchase-what-to-measure-what-to-trust"
+    },
+    {
+     "level": 3,
+     "text": "Purchase use: workload-to-benchmark mapping",
+     "id": "purchase-use-workload-to-benchmark-mapping"
+    },
+    {
+     "level": 3,
+     "text": "Vendor next steps: co-design, solution engineering, portability",
+     "id": "vendor-next-steps-co-design-solution-engineering-portability"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA reported",
+     "id": "nvidia-reported"
+    },
+    {
+     "level": 4,
+     "text": "AMD reported",
+     "id": "amd-reported"
+    },
+    {
+     "level": 4,
+     "text": "Intel reported",
+     "id": "intel-reported"
+    },
+    {
+     "level": 4,
+     "text": "Arm + AWS reported",
+     "id": "arm-aws-reported"
+    }
+   ]
+  },
+  {
+   "id": "ch-23-vendor-swot-analysis",
+   "title": "Ch 25 — Vendor SWOT analysis",
+   "headings": [
+    {
+     "level": 3,
+     "text": "SWOT summary: 6-card interactive infographic",
+     "id": "swot-summary-6-card-interactive-infographic"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA reported",
+     "id": "nvidia-reported"
+    },
+    {
+     "level": 4,
+     "text": "AMD reported",
+     "id": "amd-reported"
+    },
+    {
+     "level": 4,
+     "text": "Intel reported",
+     "id": "intel-reported"
+    },
+    {
+     "level": 4,
+     "text": "Arm + AWS reported",
+     "id": "arm-aws-reported"
+    },
+    {
+     "level": 4,
+     "text": "Meta (cross-cutting) reported",
+     "id": "meta-cross-cutting-reported"
+    },
+    {
+     "level": 4,
+     "text": "Cross-cutting estimate",
+     "id": "cross-cutting-estimate"
+    },
+    {
+     "level": 3,
+     "text": "2027 tests: what to watch, what would change the analysis",
+     "id": "2027-tests-what-to-watch-what-would-change-the-analysis"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA 2027 test unverified",
+     "id": "nvidia-2027-test-unverified"
+    },
+    {
+     "level": 4,
+     "text": "AMD 2027 test estimate",
+     "id": "amd-2027-test-estimate"
+    },
+    {
+     "level": 4,
+     "text": "Intel 2027 test estimate",
+     "id": "intel-2027-test-estimate"
+    },
+    {
+     "level": 4,
+     "text": "Arm + AWS 2027 test estimate",
+     "id": "arm-aws-2027-test-estimate"
+    },
+    {
+     "level": 3,
+     "text": "Bust exposure: debt, commitments, exposure rating",
+     "id": "bust-exposure-debt-commitments-exposure-rating"
+    },
+    {
+     "level": 3,
+     "text": "Fleet mix: CPU and accelerator vendor mix estimates",
+     "id": "fleet-mix-cpu-and-accelerator-vendor-mix-estimates"
+    },
+    {
+     "level": 3,
+     "text": "Vendor watch-list: what to watch, trigger, what would change the assessment",
+     "id": "vendor-watch-list-what-to-watch-trigger-what-would-change-the-assessment"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA reportedWatch: Rubin Ultra delivery, HBM4 supply, antitrust probe, headline-vs-bake-off gap. Assessment flips on delivery slip or bake-off failure.",
+     "id": "nvidia-reportedwatch-rubin-ultra-delivery-hbm4-supply-antitrust-probe-headline-vs-bake-off-gap-assessment-flips-on-delivery-slip-or-bake-off-failure"
+    },
+    {
+     "level": 4,
+     "text": "AMD reported unverifiedWatch: Helios volume, MI500, ROCm maturity. Assessment upgrades on verified shipments; stays secondary while ROCm lags.",
+     "id": "amd-reported-unverifiedwatch-helios-volume-mi500-rocm-maturity-assessment-upgrades-on-verified-shipments-stays-secondary-while-rocm-lags"
+    },
+    {
+     "level": 4,
+     "text": "Intel estimateWatch: Diamond Rapids, 18A yield, Crescent Island memory spec. Design E economics improve if x86 density keeps winning per-watt.",
+     "id": "intel-estimatewatch-diamond-rapids-18a-yield-crescent-island-memory-spec-design-e-economics-improve-if-x86-density-keeps-winning-per-watt"
+    },
+    {
+     "level": 4,
+     "text": "Arm / AWS reportedWatch: Graviton5 maturity, Trainium4, external Trainium sales. Assessment moves on cross-cloud silicon availability.",
+     "id": "arm-aws-reportedwatch-graviton5-maturity-trainium4-external-trainium-sales-assessment-moves-on-cross-cloud-silicon-availability"
+    },
+    {
+     "level": 4,
+     "text": "Hyperscalers estimateWatch: price ladders, custom silicon, DC commitments. Ladder transparency is the metric that moves markets.",
+     "id": "hyperscalers-estimatewatch-price-ladders-custom-silicon-dc-commitments-ladder-transparency-is-the-metric-that-moves-markets"
+    },
+    {
+     "level": 4,
+     "text": "Neoclouds / financing unverifiedWatch: liquidity, covenant disclosure, queue-position sales. A neocloud failure re-prices the whole capacity market.",
+     "id": "neoclouds-financing-unverifiedwatch-liquidity-covenant-disclosure-queue-position-sales-a-neocloud-failure-re-prices-the-whole-capacity-market"
+    }
+   ]
+  },
+  {
+   "id": "ch-24-strategic-priorities-amd-nvidia-and-arm-current-snapshot",
+   "title": "Ch 26 — Strategic priorities: AMD, Nvidia and Arm (current snapshot)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Strategic priorities table",
+     "id": "strategic-priorities-table"
+    },
+    {
+     "level": 3,
+     "text": "How the three priorities interact",
+     "id": "how-the-three-priorities-interact"
+    }
+   ]
+  },
+  {
+   "id": "ch-25-vendor-claims-a-critical-audit",
+   "title": "Ch 27 — Vendor claims: a critical audit",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Claim multiplier chart: headline vs conservative reading",
+     "id": "claim-multiplier-chart-headline-vs-conservative-reading"
+    },
+    {
+     "level": 3,
+     "text": "Claim patterns",
+     "id": "claim-patterns"
+    },
+    {
+     "level": 3,
+     "text": "Claim-by-claim audit table",
+     "id": "claim-by-claim-audit-table"
+    },
+    {
+     "level": 3,
+     "text": "Bake-off protocol: how to convert claims into evidence",
+     "id": "bake-off-protocol-how-to-convert-claims-into-evidence"
+    },
+    {
+     "level": 3,
+     "text": "What to use: working values for planning",
+     "id": "what-to-use-working-values-for-planning"
+    }
+   ]
+  },
+  {
+   "id": "ch-26-job-posting-intelligence",
+   "title": "Ch 28 — Job-posting intelligence",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Company signals: what postings say",
+     "id": "company-signals-what-postings-say"
+    },
+    {
+     "level": 3,
+     "text": "Layoffs / disinvestment: the 2026 totals and what they mask",
+     "id": "layoffs-disinvestment-the-2026-totals-and-what-they-mask"
+    },
+    {
+     "level": 3,
+     "text": "Strategic moves inferred from postings",
+     "id": "strategic-moves-inferred-from-postings"
+    },
+    {
+     "level": 4,
+     "text": "OpenAI reported",
+     "id": "openai-reported"
+    },
+    {
+     "level": 4,
+     "text": "Anthropic reported",
+     "id": "anthropic-reported"
+    },
+    {
+     "level": 4,
+     "text": "Microsoft reported",
+     "id": "microsoft-reported"
+    },
+    {
+     "level": 4,
+     "text": "Meta reported",
+     "id": "meta-reported"
+    },
+    {
+     "level": 4,
+     "text": "Amazon reported",
+     "id": "amazon-reported"
+    },
+    {
+     "level": 4,
+     "text": "CoreWeave estimate",
+     "id": "coreweave-estimate"
+    }
+   ]
+  },
+  {
+   "id": "ch-27-scenarios",
+   "title": "Ch 29 — Scenarios",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Scenario strategic moves table",
+     "id": "scenario-strategic-moves-table"
+    },
+    {
+     "level": 3,
+     "text": "Scenario matrix: 6-card interactive infographic",
+     "id": "scenario-matrix-6-card-interactive-infographic"
+    },
+    {
+     "level": 4,
+     "text": "AI boom estimateSignals: capex up, memory prices up, backlog converts. Moves: lock capacity, secure power. Hedge: keep exit clauses.",
+     "id": "ai-boom-estimatesignals-capex-up-memory-prices-up-backlog-converts-moves-lock-capacity-secure-power-hedge-keep-exit-clauses"
+    },
+    {
+     "level": 4,
+     "text": "AI bust estimateSignals: guidance cuts, credit stress, rental price falls. Moves: short contracts, spot buying. Hedge: definitions ≠ demand.",
+     "id": "ai-bust-estimatesignals-guidance-cuts-credit-stress-rental-price-falls-moves-short-contracts-spot-buying-hedge-definitions-demand"
+    },
+    {
+     "level": 4,
+     "text": "Custom silicon estimateSignals: external Trainium sales, TPU share, ARM host dominance. Moves: portability, dual-source. Hedge: software maturity gates share.",
+     "id": "custom-silicon-estimatesignals-external-trainium-sales-tpu-share-arm-host-dominance-moves-portability-dual-source-hedge-software-maturity-gates-share"
+    },
+    {
+     "level": 4,
+     "text": "Efficiency shock estimateSignals: $/token falls faster than racks grow. Moves: flexibility over FLOPs. Hedge: compounding software gains.",
+     "id": "efficiency-shock-estimatesignals-token-falls-faster-than-racks-grow-moves-flexibility-over-flops-hedge-compounding-software-gains"
+    },
+    {
+     "level": 4,
+     "text": "Supply shock estimateSignals: HBM/DDR prices, export controls. Moves: hedge memory, qualify alternatives. Hedge: memory gates every design.",
+     "id": "supply-shock-estimatesignals-hbm-ddr-prices-export-controls-moves-hedge-memory-qualify-alternatives-hedge-memory-gates-every-design"
+    },
+    {
+     "level": 4,
+     "text": "Financing shock estimateSignals: credit repricing, concentration disclosure. Moves: diversify, escrow. Hedge: portability before failure.",
+     "id": "financing-shock-estimatesignals-credit-repricing-concentration-disclosure-moves-diversify-escrow-hedge-portability-before-failure"
+    },
+    {
+     "level": 3,
+     "text": "Scenario detail: build/avoid and fund/stop",
+     "id": "scenario-detail-build-avoid-and-fund-stop"
+    },
+    {
+     "level": 3,
+     "text": "Vendor scenarios: 10-card grid",
+     "id": "vendor-scenarios-10-card-grid"
+    },
+    {
+     "level": 4,
+     "text": "NVIDIA+/− and no-regret view",
+     "id": "nvidia-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "AMD+/− and no-regret view",
+     "id": "amd-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Intel+/− and no-regret view",
+     "id": "intel-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Arm / AWS+/− and no-regret view",
+     "id": "arm-aws-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "CoreWeave+/− and no-regret view",
+     "id": "coreweave-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Nebius+/− and no-regret view",
+     "id": "nebius-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Hyperscalers+/− and no-regret view",
+     "id": "hyperscalers-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Memory suppliers+/− and no-regret view",
+     "id": "memory-suppliers-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Tier-2 neoclouds+/− and no-regret view",
+     "id": "tier-2-neoclouds-and-no-regret-view"
+    },
+    {
+     "level": 4,
+     "text": "Coverage gapUnresolved: Maia 2, OpenAI Titan, tier-2 neocloud debt, AMD/Intel posting mixes",
+     "id": "coverage-gapunresolved-maia-2-openai-titan-tier-2-neocloud-debt-amd-intel-posting-mixes"
+    }
+   ]
+  },
+  {
+   "id": "ch-28-what-breaks-devil-s-advocate-across-the-analysis",
+   "title": "Ch 30 — What breaks: devil's advocate across the analysis",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Devil's advocate table",
+     "id": "devil-s-advocate-table"
+    },
+    {
+     "level": 3,
+     "text": "Monitoring signals: the cheap observables that matter most",
+     "id": "monitoring-signals-the-cheap-observables-that-matter-most"
+    }
+   ]
+  },
+  {
+   "id": "ch-29-red-team-strategic-options-under-catastrophic-scenarios",
+   "title": "Ch 31 — Red team: strategic options under catastrophic scenarios",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Red-team scenario table",
+     "id": "red-team-scenario-table"
+    },
+    {
+     "level": 3,
+     "text": "Risk bubble chart: judgmental likelihood vs impact",
+     "id": "risk-bubble-chart-judgmental-likelihood-vs-impact"
+    },
+    {
+     "level": 3,
+     "text": "Red-team scenarios: 7-card infographic",
+     "id": "red-team-scenarios-7-card-infographic"
+    },
+    {
+     "level": 4,
+     "text": "1. Bubble burst estimate",
+     "id": "1-bubble-burst-estimate"
+    },
+    {
+     "level": 4,
+     "text": "2. Credit crunch estimate",
+     "id": "2-credit-crunch-estimate"
+    },
+    {
+     "level": 4,
+     "text": "3. Local-AI demand destruction estimate",
+     "id": "3-local-ai-demand-destruction-estimate"
+    },
+    {
+     "level": 4,
+     "text": "4. Efficiency shock estimate",
+     "id": "4-efficiency-shock-estimate"
+    },
+    {
+     "level": 4,
+     "text": "5. Export/supply shock estimate",
+     "id": "5-export-supply-shock-estimate"
+    },
+    {
+     "level": 4,
+     "text": "6. Power/grid failure estimate",
+     "id": "6-power-grid-failure-estimate"
+    },
+    {
+     "level": 4,
+     "text": "7. Regulatory shock estimate",
+     "id": "7-regulatory-shock-estimate"
+    }
+   ]
+  },
+  {
+   "id": "appendix-a-method-and-confidence",
+   "title": "Appendix A — Method and confidence",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Confidence model",
+     "id": "confidence-model"
+    },
+    {
+     "level": 3,
+     "text": "Method: research to chapter",
+     "id": "method-research-to-chapter"
+    }
+   ]
+  },
+  {
+   "id": "appendix-b-sources-and-confidence-notes",
+   "title": "Appendix B — Sources and confidence notes",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Source notes",
+     "id": "source-notes"
+    },
+    {
+     "level": 3,
+     "text": "Open questions carried forward (unverified register)",
+     "id": "open-questions-carried-forward-unverified-register"
+    }
+   ]
+  },
+  {
+   "id": "appendix-c-generation-record-reproduction-notes",
+   "title": "Appendix C — Generation record / reproduction notes",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Artifact ledger",
+     "id": "artifact-ledger"
+    },
+    {
+     "level": 3,
+     "text": "Reproduction notes",
+     "id": "reproduction-notes"
+    }
+   ]
+  },
+  {
+   "id": "appendix-d-recent-developments-to-2026-12-06",
+   "title": "Appendix D — Recent developments (to 2026-12-06)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Dated developments table",
+     "id": "dated-developments-table"
+    }
+   ]
+  },
+  {
+   "id": "appendix-e-tco-calculator-interactive",
+   "title": "Appendix E — TCO calculator (interactive)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "TCO calculator moved to agentomics",
+     "id": "tco-calculator-moved-to-agentomics"
+    }
+   ]
+  },
+  {
+   "id": "appendix-f-stakeholder-user-stories",
+   "title": "Appendix F — Stakeholder user stories",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Who this book is for, and what each reader should do with it",
+     "id": "who-this-book-is-for-and-what-each-reader-should-do-with-it"
+    },
+    {
+     "level": 3,
+     "text": "How to use the reading orders",
+     "id": "how-to-use-the-reading-orders"
+    }
+   ]
+  },
+  {
+   "id": "agent-crash-dumps-replay-recovery",
+   "title": "Ch 32 — Crash dumps, record-and-replay, and state recovery for AI coding agents",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Training uses text, not memory images",
+     "id": "training-uses-text-not-memory-images"
+    },
+    {
+     "level": 3,
+     "text": "Use-time layer 1: the crashed program's dump",
+     "id": "use-time-layer-1-the-crashed-program-s-dump"
+    },
+    {
+     "level": 3,
+     "text": "Use-time layer 2: the agent's own state (record-and-replay / checkpoint)",
+     "id": "use-time-layer-2-the-agent-s-own-state-record-and-replay-checkpoint"
+    },
+    {
+     "level": 3,
+     "text": "The punchline: deterministic state is the difference between can and cannot debug",
+     "id": "the-punchline-deterministic-state-is-the-difference-between-can-and-cannot-debug"
+    },
+    {
+     "level": 3,
+     "text": "So, does the practice exist?",
+     "id": "so-does-the-practice-exist"
+    }
+   ]
+  },
+  {
+   "id": "rust-vs-cpp-agent-bug-finding",
+   "title": "Ch 33 — Does Rust change how agents search for bugs vs C/C++?",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "The bug taxonomy shifts",
+     "id": "the-bug-taxonomy-shifts"
+    },
+    {
+     "level": 3,
+     "text": "The oracle shifts — and the borrow checker is not the bottleneck",
+     "id": "the-oracle-shifts-and-the-borrow-checker-is-not-the-bottleneck"
+    },
+    {
+     "level": 3,
+     "text": "The new agent failure mode: escape hatches that defeat safety",
+     "id": "the-new-agent-failure-mode-escape-hatches-that-defeat-safety"
+    },
+    {
+     "level": 3,
+     "text": "unsafe becomes the targeted hunt",
+     "id": "unsafe-becomes-the-targeted-hunt"
+    },
+    {
+     "level": 3,
+     "text": "Concurrency: races eliminated, deadlocks remain",
+     "id": "concurrency-races-eliminated-deadlocks-remain"
+    },
+    {
+     "level": 3,
+     "text": "What the search loop looks like in each language",
+     "id": "what-the-search-loop-looks-like-in-each-language"
+    },
+    {
+     "level": 3,
+     "text": "The practical upshot for agent harnesses",
+     "id": "the-practical-upshot-for-agent-harnesses"
+    }
+   ]
+  },
+  {
+   "id": "gvisor-isolation-vs-benchmarks",
+   "title": "Ch 34 — gVisor vs the security benchmarks: containment is not capability",
+   "headings": [
+    {
+     "level": 3,
+     "text": "42.1 The two axes",
+     "id": "42-1-the-two-axes"
+    },
+    {
+     "level": 3,
+     "text": "42.2 How the three benchmarks interact with isolation",
+     "id": "42-2-how-the-three-benchmarks-interact-with-isolation"
+    },
+    {
+     "level": 3,
+     "text": "42.3 Can either compensate for the other?",
+     "id": "42-3-can-either-compensate-for-the-other"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "frontier-lab-agent-containment",
+   "title": "Ch 35 — How frontier labs disconnect agents from the internet and contain them: hardware VMs, userspace kernels, and proxy egress",
+   "headings": [
+    {
+     "level": 3,
+     "text": "43.1 The per-lab stacks",
+     "id": "43-1-the-per-lab-stacks"
+    },
+    {
+     "level": 3,
+     "text": "43.2 Are hardware VMs used? Yes — exactly where the lab runs the code",
+     "id": "43-2-are-hardware-vms-used-yes-exactly-where-the-lab-runs-the-code"
+    },
+    {
+     "level": 3,
+     "text": "43.3 How the internet gets disconnected",
+     "id": "43-3-how-the-internet-gets-disconnected"
+    },
+    {
+     "level": 3,
+     "text": "43.4 What this means for fleet design (this atlas)",
+     "id": "43-4-what-this-means-for-fleet-design-this-atlas"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "agent-harnesses-subagents-swarms",
+   "title": "Ch 36 — Agent harnesses, subagents, and swarms",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "The harness: the loop, made concrete",
+     "id": "the-harness-the-loop-made-concrete"
+    },
+    {
+     "level": 3,
+     "text": "Subagents: fork with an address space",
+     "id": "subagents-fork-with-an-address-space"
+    },
+    {
+     "level": 3,
+     "text": "Swarms: IPC without a single owner",
+     "id": "swarms-ipc-without-a-single-owner"
+    },
+    {
+     "level": 3,
+     "text": "When to use what (the decision rule)",
+     "id": "when-to-use-what-the-decision-rule"
+    }
+   ]
+  }
+ ]
+}

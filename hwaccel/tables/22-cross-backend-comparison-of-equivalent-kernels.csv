@@ -1,0 +1,17 @@
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 5d9ff103
+Backend,Kernel,Strategy
+CUDA SM80,flash-attention/csrc/flash_attn/src/flash_fwd_hdim128_fp16_sm80.cu,"mma.sync + cp.async, per-hdim template"
+CUDA Hopper,"CUTLASS 88_hopper_fmha, flash-attention/hopper/","TMA + warp specialization, setmaxnreg"
+CUDA Blackwell,"CUTLASS 77_blackwell_fmha, FA4 flash_attn/cute/, DeepGEMM paged sparse MQA","tcgen05 UMMA + TMEM, 2-CTA clusters, FP8/MXFP8"
+ROCm CDNA,"PyTorch CK 6936fc21ec2 (gfx942 BM64/D128 FMHA), vLLM octave_prefill_cdna.cu","MFMA tiles, LSE-optional inference"
+ROCm RDNA3/4,"vLLM rdna_prefill_attn.cu, octave_decode_wmma_rdna3.cu, q_gemm_rdna3_wmma.cu",WMMA tiles + tuned batch configs
+SYCL (llama.cpp),"ggml-sycl/fattn-{tile,dpas,mkl,onednn,sparse}.cpp",DPAS vs oneDNN vs tiled fallback per arch
+SYCL (CUTLASS port),sycl-tla/examples/06_bmg_flash_attention,"CuTe-style Xe copy/MMA atoms, LSE output"
+Vulkan,"flash_attn{,_cm1,_cm2,_prefill,_decode_phase_1/2}.comp",cooperative-matrix tiles + split-K reduce
+OpenCL,"flash_attn_f32_q8_0.cl, flash_attn_pv_direct.cl",DP4A/coop-mat with in-kernel dequant
+Metal,"ggml-metal/kernels/fa_{f16,f32,q4_0,q8_0,tensor}.metal","simdgroup_matrix, MPP tensor ops"
+WebGPU,ggml-webgpu/*.wgsl templates,"workgroup tiles, subgroup-limited matmul"
+Triton,"xFormers triton_splitk, SGLang aiter_triton_mla.py, JAX Pallas flash_attention.py",split-K over KV pages; portable NVIDIA/AMD/CPU/TPU
+MUSA,SGLang MUSA FA3 backend (724e23c951),FA3 port to the MUSA compiler
+NPU,ggml-cann/aclnn_ops.cpp,delegates to Huawei ACLNN fused attention op
+Gaudi,TGI/DeepSpeed HPU attention,Habana fused ops

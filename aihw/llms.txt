@@ -1,0 +1,29 @@
+# aihw — AI Hardware Deep-Dive 2026
+
+> AI hardware itself — systolic arrays, tensor cores, memory, interconnects, packaging, and vendor manuals.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Executive Summary](index.html#executive-summary)
+- [AI Hardware Taxonomy](index.html#taxonomy)
+- [Systolic Arrays & Matrix Engines](index.html#systolic-arrays)
+- [Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware](index.html#vector-scalar)
+- [On-Chip Memory](index.html#on-chip-memory)
+- [Memory Controllers](index.html#memory-controllers)
+- [Coherence + Memory Ordering + Data Exclusivity](index.html#coherence)
+- [Coherence & Memory-Ordering Matrix](index.html#coherence-matrix)
+- [Page-size + Address-Translation + Migration Matrix](index.html#page-size)
+- [CPU-Device + Device-Device Interconnect Bandwidth & Bottlenecks](index.html#interconnect)
+- [Master Memory-Technology Comparison](index.html#master-memory)
+- [HBM Wafer-Area Tax: why HBM burns more silicon per bit than DDR/GDDR](index.html#hbm-wafer-tax)
+- [Performance-Counter Type Comparison](index.html#perf-counters)
+- [Logic-Cell/Foundry/Physical-Design/Reliability Matrix](index.html#foundry)
+- [Thermal/Power/Density/Reticle/Yield](index.html#thermal)
+- [Hardware-Failure & Acceptance Tools](index.html#acceptance-tools)
+- [Neural branch predictors (NVIDIA Vera "Olympus") — which workloads benefit](index.html#neural-branch-prediction)
+- [Cross-Project Implications](index.html#cross-project)
+- [Compiler & toolchain support notes (GCC / LLVM / Clang)](index.html#compiler-notes)
+- [References + Evidence Appendix](index.html#references)
+- [Honest Gaps — What Could Not Be Checked](index.html#gaps)

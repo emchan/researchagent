@@ -1,0 +1,8 @@
+# Table 15.6.1: | section: ch10 | generated_at: 2027-01-01 | git: 5d9ff103
+Target,Verifiable?,Evidence / note
+SPIR-V module validity/structure,"Yes, mechanically checkable secondary",spirv-val enforces structural/spec validity rules (not full semantic correctness).
+SPIR-V/Vulkan memory model,Partly / formally modeled secondary,"The Vulkan Memory Model has formal work/publications and a spec model; this is the strongest formal foundation, but applies to memory-model behavior, not every driver."
+Compiler transforms (SPIR-V -> SPIR-V / source -> SPIR-V / SPIR-V -> ISA),Partly not-checked,"Possible via translation validation, verified compilers, or testing; no blanket proof for production Vulkan stacks."
+Individual Vulkan compute kernels (SPIR-V programs),"Yes, in principle secondary","Same shape as PTX kernel verification: model semantics, assert pre/postconditions, prove with SMT/interactive theorem prover. Practical tooling is less mature than PTX-focused flows."
+Vulkan driver + hardware execution end-to-end,Very hard / usually no not-checked,"Requires trusted model of driver compiler, runtime, GPU ISA, and memory system; analogous to PTX->SASS trust gap."
+Vulkan API conformance,"Tested/certified, not fully formally proved secondary","CTS/validation layers provide strong testing/diagnostics, not a total formal proof."

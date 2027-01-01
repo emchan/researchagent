@@ -1,0 +1,8 @@
+# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-01 | git: 5d9ff103
+Product / demo,What it does,Status,Relevance
+Marvell Structera S 30260 (CXL 3.0 switch),"260-lane switch, up to 4 TB/s aggregate; rack-level memory pooling across CPUs/GPUs/XPUs",Sampling Q3 2026 reported,The switching layer for pooled KV in GPU racks
+Marvell Structera X 3406 / 3506,"Expanders: 18 DDR4 slots → up to 9 TB, or 12 DDR5 slots → up to 6 TB; 4-host sharing; PCIe 6.0 x16 host link",Sampling Q1 2027 reported,"Capacity tier for KV/snapshot spill; DDR4 scarcity keeps the DDR4 SKU alive (Penguin CXL-8F2W-D4, Dec 2026)"
+Penguin MemoryAI KV cache server,11 TB CXL-based KV appliance (3 TB DDR5 + up to 8×1 TB CXL AICs); NVIDIA Dynamo compatible,Production-ready per vendor reported,"First productized ""KV as a tier"" for enterprise inference SLAs"
+SK hynix CMM-DDR5 (2nd gen) + XCENA MX1,"256 GB CXL 3.2 module; MX1 = CXL 3.2 computational memory (PCIe 6.0 dual x8, up to 2 TB DRAM, RISC-V near-data cores for vector search); RDMA hybrid memory with SSD backing",Demos at OCP/FMS 2026; validation ongoing reported,Near-data vector search inside memory could collapse the RAG retrieval hop
+Montage CXL 3.2 DCD demo,"Dynamic capacity device: 8 GB extents added/released between hosts live, no restart; orchestrator + fabric manager",Live demo June 2026 reported,Proves elastic capacity for bursty agent fleets; multi-host extension shown in principle
+UT Arlington / Intel SC26 study,Measured 4-host shared CXL pool: software lock tax 3–5 µs/lock; BFS 35% slower on 4 hosts; hash table ~4× throughput,Presented SC26 (Nov 2026 coverage) reported,The caution: shared mutable state over CXL is software-coherence-bound today

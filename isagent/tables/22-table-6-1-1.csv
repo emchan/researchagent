@@ -1,0 +1,13 @@
+# Table 6.1.1: | section: ch06 | generated_at: 2027-01-01 | git: 5d9ff103
+Extension,Forms,Key instructions
+Base,264 (+6 obsolete),"add/addc/addco/adde/addme/... (XO-form), branch (BO/TB), load/store, cmp, rldcrL/rlwimi/..."
+Privileged,32,(privileged: tlbie?/hrfid?/rfid?/... not-checked)
+Prefixed,26,(prefixed: popcntb?/... not-checked)
+Floating-Point,80,fadd/fsub/fmul/fdiv/fsqrt/fcmp/fcfid/...
+Decimal FP,59,(decimal: xscp?/... not-checked)
+Paired-Single FP,6,(psq: vaddsp?/... not-checked)
+VMX (AltiVec),310,vaddubm?/vaddsws?/vmulow?/vperm?/vsl?/v AND?/... (128-bit AltiVec)
+VSX,288,"xvp?/xxsplat?/xvadd?/xvsub?/xvmadd?/... (256-bit VSX, Power8+)"
+Vector BCD,6,(bcd: vadduqm? not-checked)
+Vector Crypto,11,(crypto: vshasigmaw?/vclmul? not-checked)
+MMA,19,xvf16ger2/xvf16ger2pp/xvf16ger2pn/xvf32ger/xvf32gerpp/xvf64ger/xvf64gernn/xvf64gerpp/xvi16ger2/xvi16ger2s/xvi8ger4/xvi8ger4pp/xvi4ger8/xvi4ger8pp/xvbf16ger2/xxmfacc/xxmtacc/xxsetaccz + prefixed masked variants (pmxvf16ger2pp/pmxvf32gerpp/pmxvf64gernn/pmxvi8ger4pp) verified

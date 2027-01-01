@@ -1,0 +1,7 @@
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 5d9ff103
+Offering,Indicative price,Basis / caveat,Confidence
+Google Cloud TPU Ironwood,$12 / chip-hr on-demand (us-central1),List price; committed-use and regional prices differ; snapshot 2026-12-08,reported (mlq.ai; developers.googleblog.com)
+AWS Trainium3 instances,Not captured in this pass,Console pricing varies by commitment; check at purchase,unverified
+Azure / OpenAI serving,Not captured in this pass,Enterprise agreements typically confidential; capex guidance (~$170B) is the public signal instead,unverified
+Cerebras inference capacity,"750MW agreement (capacity-scale, not per-unit)",Disclosed in 2026 registration statement — audited class,reported (arXiv 2610.07094)
+Neocloud GPU-hours,Not captured in this pass,Highly promotional/commitment-dependent; re-check per vendor,unverified

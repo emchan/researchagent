@@ -1,0 +1,8 @@
+# Table 6.1: 6.2 The six instructions that make it a GPU | section: 6-a-textbook-open-source-gpu-vortex | generated_at: 2027-01-01 | git: 5d9ff103
+Instruction,What it does,GPU analogue
+wspawn,activate a number of wavefronts at a given PC,launch a thread block / grid
+tmc,set the thread mask (which lanes of a wavefront are active),"warp/vote masks, __ballot"
+split,push divergence state (mask + path) onto the IPDOM stack,warp divergence handling
+join,pop the IPDOM stack and reconverge the wavefront,__syncthreads-style reconvergence
+bar,wavefront barrier (local or global scope),"__syncthreads(), grid barrier"
+tex,texture sample/filter for the graphics pipeline,"texture unit, tex()"

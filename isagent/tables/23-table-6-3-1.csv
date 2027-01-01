@@ -1,0 +1,15 @@
+# Table 6.3.1: | section: ch06 | generated_at: 2027-01-01 | git: 5d9ff103
+QEMU target,ISA family,Status
+qemu-system-mips / mipsel / mips64el,MIPS (MIPS I-IV / microMIPS / nanoMIPS),not-checked — QEMU TCG; MIPS MSA? not-checked
+qemu-system-loongarch64 / loongarch32,LoongArch (Loongson),not-checked — LSX/LASX SIMD? not-checked
+qemu-system-sparc64 / sparc32,SPARC V9,not-checked
+qemu-system-avr,AVR32,not-checked
+qemu-system-m68k,m68k / ColdFire,not-checked
+qemu-system-or1k,OpenRISC 1000,not-checked
+qemu-system-rx,Renesas RX,not-checked
+qemu-system-xtensaeb / xtensael,Xtensa,not-checked
+qemu-system-tricore,TriCore (user-mode only per QEMU docs),not-checked
+qemu-system-hppa,PA-RISC (user-mode only),not-checked
+qemu-system-alpha,Alpha (user-mode only),not-checked
+qemu-system-microblaze,Microblaze (user-mode only),not-checked
+qemu-system-sh4,SuperH (user-mode only),not-checked

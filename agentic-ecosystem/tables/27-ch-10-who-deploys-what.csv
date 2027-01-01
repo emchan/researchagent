@@ -1,0 +1,7 @@
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 5d9ff103
+Lab,Revenue / compute signal,Commitments,Notes
+OpenAI,Not verified in this pass (revenue figures out of scope),6GW AMD GPU deployment (announced 2025-10-06); Helios racks from H2 2026 via deployment partners,Multi-vendor posture: AMD + Microsoft/NVIDIA; announced capacity ≠ energized capacity
+Meta,Capex guidance up to $145B for 2026 (Fortune) reported,6GW custom MI450; dual-source NVIDIA,The dual-source template; custom silicon commitment at GW scale
+Anthropic,Not verified in this pass,Up to 2GW AMD capacity,Order book thinner than headlines (ainvest.com) — unverified
+Google DeepMind,Ironwood list price $12/chip-hr on-demand (us-central1) reported,"Own TPU generations (7th-gen Ironwood); pods to 9,216 chips",Vertical integration: silicon → pod → managed service
+Cerebras (supplier-lab hybrid),IPO'd to $40B+ market cap,750MW inference agreement disclosed in 2026 registration statement,Audited disclosure = strongest evidence class here

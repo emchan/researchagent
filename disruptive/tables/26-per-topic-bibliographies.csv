@@ -1,0 +1,17 @@
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 5d9ff103
+Source,Link,What it supports,Accessed
+FlashInfer (primary),https://arxiv.org/abs/2501.01005,MLSys 2025 outstanding; attention engine,2026-12-13
+FlashInfer repo (primary),https://github.com/flashinfer-ai/flashinfer,production adoption,2026-12-13
+AWQ (primary),https://github.com/mit-han-lab/llm-awq,MLSys 2024 BP; quantization default,2026-12-13
+Marconi prefix caching (primary),https://mlsys.org/virtual/2025/awards_detail,MLSys 2025 HM; hybrid-model caching,2026-12-13
+ML-systems bloat (primary),https://mlsys.org/virtual/2025/awards_detail,MLSys 2025 outstanding; Negativa-ML,2026-12-13
+Ironwood TPU slides (primary),https://hc2025.hotchips.org/assets/program/conference/day2/61_Google_Ironwood-Final.pdf,"9,216-chip shared-memory pod",2026-12-13
+NVIDIA Blackwell slides (primary),https://hc2024.hotchips.org/assets/program/conference/day1/64_HC2024.NVIDIA.TirumalaWong.pdf,vendor roadmap disclosure,2026-12-13
+Huawei UB-Mesh slides (primary),https://hc2025.hotchips.org/assets/program/conference/day2/67_Huawei_Liao_final.pdf,nD-FullMesh scaling,2026-12-13
+Celestial AI photonic fabric (primary),https://hc2025.hotchips.org/assets/program/conference/day2/76-Hotchips_25_Celestial_AI_v4.pdf,in-die optical IO,2026-12-13
+Ayar Labs UCIe optical (primary),https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf,optical scale-up,2026-12-13
+Lightmatter Passage M1000 (primary),https://hc2025.hotchips.org/assets/program/conference/day2/57-lightmatter_hotchips_2025_final.pdf,photonic interposer,2026-12-13
+SambaNova SN40L slides (primary),https://hc2024.hotchips.org/assets/program/conference/day1/48_HC2024.Sambanova.Prabhakar.final-withoutvideo.pdf,reconfigurable dataflow,2026-12-13
+Intel Gaudi 3 slides (primary),https://hc2024.hotchips.org/assets/program/conference/day1/60_HC2024.Intel.RomanKaplan.Gaudi3-0826.pdf,competitive accelerator,2026-12-13
+Anthropic: Messages API -> Rust (vendor primary),https://www.anthropic.com/research/migrating-api-to-rust,"production serving migration, 2026-11-25",2026-12-13
+Raschka: coding the KV cache (expert secondary),https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms,"KV-cache memory mechanics, sitemap 2026-11-29",2026-12-13

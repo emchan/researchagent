@@ -1,0 +1,14 @@
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 5d9ff103
+Source,Link,What it supports,Accessed
+Diffusion memorization statistical mechanics (primary),https://arxiv.org/abs/2505.17638,NeurIPS 2025 BP,2026-12-13
+Random-matrix diffusion consistency (primary),https://icml.cc/virtual/2026/oral/71191,ICML 2026 HM; linear origin of reproducibility,2026-12-13
+High-accuracy sampling FORS (primary),https://icml.cc/virtual/2026/oral/71132,ICML 2026 outstanding; polylog steps,2026-12-13
+Rectified flow / SD3 (primary),https://arxiv.org/abs/2403.03206,ICML 2024 outstanding; default image objective,2026-12-13
+LLaDA discrete diffusion LM (primary),https://arxiv.org/abs/2310.16834,ICML 2024 outstanding; dLLM paradigm,2026-12-13
+LLaDA repo (primary),https://github.com/ML-GSAI/LLaDA,dLLM adoption evidence,2026-12-13
+Diffusion generalization geometry (primary),https://arxiv.org/abs/2310.02557,ICLR 2024 BP; spectral account,2026-12-13
+Flexibility trap dLLMs (primary),https://icml.cc/virtual/2026/oral/71086,ICML 2026 outstanding; arbitrary-order failure,2026-12-13
+Kolmogorov memorization (primary),https://icml.cc/virtual/2026/oral/71168,ICML 2026 HM; bits-per-parameter measurement,2026-12-13
+Grokking in ridge regression (primary),https://icml.cc/virtual/2026/oral/71134,ICML 2026 HM; grokking theory,2026-12-13
+VAR next-token images (primary),https://arxiv.org/abs/2404.02905,NeurIPS 2024 BP; paradigm cross-over,2026-12-13
+Concept arithmetics diffusion inhibition (primary),https://arxiv.org/abs/2404.13706,ECCV 2024 HM; concept-level editing,2026-12-13

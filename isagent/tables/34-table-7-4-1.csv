@@ -1,0 +1,7 @@
+# Table 7.4.1: | section: ch07 | generated_at: 2027-01-01 | git: 5d9ff103
+Component,NVIDIA PTX,AMD,Intel vISA,Arm SME,Power MMA
+f16 matmul,mma.sync / wgmma (f16),MFMA v_mfma_f32_16x16x16? / WMMA,DPAS (f16),SME FMOPA,xvf16ger2
+int8 matmul,mma.sync (s8),MFMA int8 / WMMA I8,DPAS (int8),SME UMOPA / SUDOT,xvi8ger4
+bf16 matmul,mma.sync / wgmma (bf16),MFMA bf16 / WMMA,DPAS (bf16)?,SME BFMMLA,xvbf16ger2
+accumulator,registers / tensor memory (Blackwell),VGPR / LDS,VGPR / accumulator,ZA tile,512-bit acc (4 VSR)
+async copy,cp.async / cp.async.bulk (TMA) not-checked,(buffer load),(surface),(SVE),(prefixed)

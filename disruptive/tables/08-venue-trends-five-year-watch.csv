@@ -1,0 +1,11 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+Transformers are Inherently Succinct,"Bergerster, Cotterell, Lin",ICLR 2026,Outstanding Paper,arXiv,none found,none found,Length-generalization bounds for attention; explains why transformers compress context.
+LLMs Get Lost in Multi-Turn Conversation,"Laban, Hayashi, Zhou, Neville",ICLR 2026,Outstanding Paper,arXiv,none found,none found,Quantifies multi-turn degradation; directly informs agent-reliability concerns.
+Polar Express / Muon optimizer line,Amsel et al.,ICLR 2026,Outstanding Paper (HM),arXiv,none found,none found,Optimizer-geometry work in the Muon lineage (Moonshot AI collaboration).
+Safety Alignment Should Be Made More Than Just a Few Tokens Deep,Qi et al.,ICLR 2025,Outstanding Paper,OpenReview,none found,none found,Shallow-alignment safety result; shaped red-team agendas.
+The Learning Dynamics of LLM Finetuning,"Ren, Sutherland et al.",ICLR 2025,Outstanding Paper,arXiv,none found,none found,Per-token loss dynamics explain finetuning behavior; practical tuning implications.
+AlphaEdit,Fang et al.,ICLR 2025,Outstanding Paper,arXiv,none found,none found,Null-space constrained model editing; competing with RAG for knowledge updates.
+Learning Interactive Real-World Simulators (GAIA-1),Wayve (Hu et al.),ICLR 2024,Best Paper,arXiv,none found (Wayve internal),none found,Video world model for driving; see funding table (Wayve).
+Generalization in Diffusion Models Arises from Geometry-Adaptive Harmonic Representations,(see paper),ICLR 2024,Best Paper,arXiv,none found,none found,Spectral account of diffusion generalization; companion to ICML 2026 random-matrix result.
+Segment Anything 2 (HM),Ravi et al. (Meta),ICLR 2025,Outstanding Paper (HM),arXiv,github.com/facebookresearch/sam2,yes (Meta SAM2 models),Industrial lab work entering ICLR award track; strong HF/repo uptake.

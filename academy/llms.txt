@@ -1,0 +1,18 @@
+# academy — Academy — researchagent foundation
+
+> The foundation, read first — Feynman-style basics (CPUs, GPUs, numbers, AI/ML, LLMs, kernels/systems, quantum) plus the Kernel Academy track; every subproject builds on it. Kept to essentials only: deep-dive and hood-open material (pipeline circuits, Vortex internals, dual/multi-sourcing, compilers, networking topologies) lives in the appendix section.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Anatomy of an agent viewed from each level](index.html#anatomy-of-an-agent-viewed-from-each-level)
+- [1. Computers and CPUs: a recipe-following machine](index.html#1-computers-and-cpus-a-recipe-following-machine)
+- [2. Parallelism and GPUs: hire a crowd, not a genius](index.html#2-parallelism-and-gpus-hire-a-crowd-not-a-genius)
+- [3. Numbers and linear algebra: how machines count, and what AI multiplies](index.html#3-numbers-and-linear-algebra-how-machines-count-and-what-ai-multiplies)
+- [4. AI and machine learning: prediction machines tuned by feedback](index.html#4-ai-and-machine-learning-prediction-machines-tuned-by-feedback)
+- [5. LLMs: machines that learned language by predicting the next word](index.html#5-llms-machines-that-learned-language-by-predicting-the-next-word)
+- [6. Kernels and systems: where the math meets the hardware](index.html#6-kernels-and-systems-where-the-math-meets-the-hardware)
+- [7. Quantum computing: different rules, different-shaped problems](index.html#7-quantum-computing-different-rules-different-shaped-problems)
+- [8. The many roles of the CPU: compute engine, swiss army knife, MCU, enriched host, memory hub, XPU pairing](index.html#8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing)
+- [Interactive: filter the reference tables](index.html#interactive-filter-the-reference-tables)

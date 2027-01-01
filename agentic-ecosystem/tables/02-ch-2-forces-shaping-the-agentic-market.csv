@@ -1,0 +1,10 @@
+# Ch 2 — Forces shaping the agentic market | section: ch-2-forces-shaping-the-agentic-market | generated_at: 2027-01-01 | git: 5d9ff103
+Force,Evidence (accessed 2026-12-08),24-month direction,Implication,Confidence
+Demand signals,"JPMorgan ~$18B tech budget, 400+ (or 450+) production use cases reported","More use cases, stricter gating (signed mandates)","Vendors must sell controls, not just compute",reported
+Capital / capex,$700–828B combined guidance (Fortune); H1 actuals $301B (io-fund),Guidance-to-actuals gap resolves via credit or cuts,Financing quality becomes the sector's stress test,reported / gap = estimate
+HBM / memory supply,HBM4 commercial (Samsung Feb 2026); SK Hynix ~50–62% share,Allocation rationing; price floor rises,Memory allocations are a procurement asset class,reported
+Geopolitics / export controls,China secure-and-reliable list (9 domestic; Cambricon/Kunlunxin absent); CRS R48642 on Ascend,Two-stack divergence hardens,Multinationals need dual compliance architectures,reported
+Custom silicon,Ironwood $12/chip-hr; Trainium3; d-Matrix production; Groq ~$20B acquisition; Cerebras IPO,Inference share shifts off default GPUs,"Portability layer (KV, sandbox, kernels) is the durable buy",reported
+Efficiency / model change,AgentKernelArena speedups up to 6.89×; hardcoding on unseen shapes,Cost/token falls faster than list prices,"Benchmark cost-per-verified-task, not per GPU-hour",reported
+Benchmark scepticism,SWE-bench Verified 83.5% vs 97–98.2% across boards/harnesses,"Hardened verifiers, pass^k metrics spread",Buy on your own board; publish variance,reported
+Concentration risk,Top-5 guidance ≈ $828B of ~$700–828B total; ERCOT queue 420–474 GW vs 9 GW energized,Five buyers set pace; grid position is the asset,Diversify suppliers AND interconnects,shares = estimate

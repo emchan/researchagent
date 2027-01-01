@@ -1,0 +1,14 @@
+"# Semiconductor AI industry analyst writings: SemiAnalysis and peers, cross-checked | section: deepdive-17-semiconductor-ai-analyst | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+"GB200 NVL72 vs MI300X, DeepSeek R1 @37 tok/s/user",$0.073 vs $0.50 /M tok (85% cheaper),InferenceX (SemiAnalysis)
+GB200 vs MI300X tokens per dollar,8.4-10x,InferenceX
+"GB300 vs GB200, DeepSeek-V4-Pro @27 tok/s/user",$0.12 vs $0.28 /M tok (-57%),siliconreport citing InferenceX
+GB200 NVL72 vs B200 @125 tok/s/user,up to 4.4x throughput/GPU,InferenceX
+Chip-hour pricing (Jul 2026),"GB200 $1.86-2.21, B200 $1.95, H200 $1.22",SemiAnalysis TCO model
+NVL72-class rack power,~120 kW estimate,Genαi citing SemiAnalysis
+Custom ASIC TCO advantage,40-65% vs merchant GPU,SpecForge citing SemiAnalysis
+Broadcom+Marvell custom-ASIC share,~95%; Google ~$8B/yr w/ Broadcom,SpecForge citing SemiAnalysis
+H100 HBM cost,"~$1,150/chip (80GB, SK Hynix)",SemiAnalysis Groq tokenomics
+Hyperscaler 2026 capex,~$700B (~75% AI),ai-capex.com (filings-derived)
+Micron HBM TAM,$35B (2025) → ~$100B (2028),vendor guidance via coverage
+SemiAnalysis revenue,>$100M/yr,Threads community post (unverified)

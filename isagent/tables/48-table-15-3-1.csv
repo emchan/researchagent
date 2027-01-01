@@ -1,0 +1,9 @@
+# Table 15.3.1: | section: ch10 | generated_at: 2027-01-01 | git: 5d9ff103
+Concept,SPIR-V/Vulkan meaning,Notes
+Invocation,One shader/kernel lane instance,Similar to CUDA thread / SIMT lane.
+Workgroup,Group of invocations sharing workgroup memory,Similar to CUDA block / OpenCL work-group.
+Subgroup,Implementation-defined subset of invocations executing in lockstep/SIMD-like fashion,Size may be implementation-dependent unless controlled by extensions/features.
+Dispatch,Host/API launches local_size * group_count invocations,Entry point is an OpFunction with execution mode.
+Execution modes,"LocalSize, LocalSizeId, etc.",Declares workgroup shape / entry properties.
+Memory scopes,"CrossDevice, Device, Workgroup, Subgroup, Invocation secondary",Used by atomics/barriers/memory operations.
+Memory semantics,Acquire/Release/AcquireRelease/SequentiallyConsistent/Volatile/etc. secondary,Must match Vulkan memory model rules.

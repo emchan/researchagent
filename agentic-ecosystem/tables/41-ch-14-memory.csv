@@ -1,0 +1,7 @@
+# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-01 | git: 5d9ff103
+Mechanism,How it works,Why it fits agents
+Software locks over CXL pool,"Lamport-style fast mutex built from plain reads/writes; writers publish, readers invalidate","Works on today's hardware; pays 3.7 µs median / 132 µs p95 per lock — fine for partitioned KV, bad for shared mutable state"
+RDMA shared memory,Hosts exchange pointers over RDMA (SK hynix + XCENA tuning this path),"1.91 µs/write at 400 Gb/s; avoids CXL lock tax for bulk transfers; no coherence, so protocol discipline is on the app"
+Shared KV cache via CXL pool,"One KV store, many inference servers (XCENA MX1 demo; Beluga research: TTFT −89.6%)",Directly attacks the duplicate-KV-per-session problem; production coherence unconfirmed unverified
+Dynamic capacity device (DCD),Orchestrator adds/releases 8 GB extents between hosts live (Montage demo),Matches bursty swarm concurrency: give memory to the session that needs it now
+Near-data processing,RISC-V vector cores inside the memory controller run filters/searches in place (MX1),Collapses the RAG retrieval hop; figures not yet published unverified

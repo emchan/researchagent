@@ -1,0 +1,6 @@
+# Table 2.1: Bandwidth and latency: the pipe and the wait | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 5d9ff103
+Link (illustrative),Typical role,Character
+PCIe,"CPU ↔ GPU, general I/O","moderate bandwidth, higher latency than on-package links"
+NVLink / NVSwitch,GPU ↔ GPU inside a node,"very high bandwidth, lower latency"
+InfiniBand / RoCE Ethernet,node ↔ node fabric,"high bandwidth, fabric latency; RDMA-capable"
+Plain TCP/Ethernet,general networking,"flexible, but software overhead is higher"

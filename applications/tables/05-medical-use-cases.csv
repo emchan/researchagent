@@ -1,0 +1,7 @@
+# Medical use cases | section: medical | generated_at: 2027-01-01 | git: 5d9ff103
+Benchmark / resource,What it measures,Scale,Status,Source
+PhysicianBench,physician tasks grounded in real EHR environments,not captured here,research (arXiv 2605.02240),arXiv
+TeleMedBench,multi-turn tool-use in telemedicine,996 cases (579 public split; NEJM/BMJ case reports + MedEdPORTAL),research (arXiv 2611.38796),arXiv HTML
+MedScribe,clinical SOAP note quality by section,leaderboard,vendor leaderboard (Vals AI),vals.ai
+MedConv / ACI-BENCH,multilingual clinical note generation,300 encounters EN/DA/DE,research (arXiv 2610.08161),arXiv
+Omission-blindness study,judge reliability for omitted information,audit of published scribe audits,research (arXiv 2608.31016),arXiv HTML

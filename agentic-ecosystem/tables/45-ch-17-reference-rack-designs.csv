@@ -1,0 +1,10 @@
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,Intel Xeon 6+ Clearwater Forest,AMD EPYC 9965 Turin Dense
+Core model,"Up to 288 E-cores/socket (Darkmont, Intel 18A), no SMT, no AVX-512 on these parts — maximum threads-per-watt for E-core-friendly workloads","192 cores / 384 threads (Zen 5c), SMT2, AVX-512 capable — balanced per-core performance with dense count"
+Rack compute (16×2U... 16×1U nodes),"9,216 cores/rack estimate","6,144 cores / 12,288 threads/rack estimate"
+Socket / rack power,450 W flagship TDP → ~18–23 kW/rack estimate,500 W default TDP → ~18–23 kW/rack estimate (CPU-only 16 kW vs 14.4 kW)
+Memory / bandwidth,"DDR5-8000 reported support; higher theoretical per-socket bandwidth at 12ch×8000 (~768 GB/s, estimate)",12ch DDR5-6000/6400 (~576 GB/s reported); SMT gives more parallelism per GB of RAM
+Platform / features,Intel 18A process headline; QAT/IAA/DSA/AMX on-die engines (table below); Xeon 6 platform continuity toward Diamond Rapids,SP5 ecosystem maturity; 128 lanes PCIe Gen5 per socket; Turin→Venice roadmap (Venice reported up to 256 cores in Helios materials)
+Pros,Thread count per rack; E-core density; Intel engine offloads (compression/analytics/copy) can free cores for sandboxes; 18A efficiency story,SMT threads for sandbox oversubscription; AVX-512 for CPU inference; large L3-per-core balance; shipped 192C parts with SPEC-published results
+Cons / risks,No SMT and no AVX-512 on these SKUs limits some inference paths; 2027 Diamond Rapids timing unverified; new-process ramp risk,Higher socket TDP (500 W); fewer cores/socket than CWF; Venice socket continuity unconfirmed unverified
+Planning read-across,"Choose CWF when sandbox count per rack and per-watt thread density dominate (Design C/E pools), or when QAT/IAA offload materially removes work from general cores","Choose 9965 when per-sandbox single-thread performance, AVX-512 CPU inference, or SMT-balanced oversubscription dominate; safest shipped-spec choice today"

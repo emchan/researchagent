@@ -1,0 +1,10 @@
+# Other applications + benchmarks | section: other-applications-benchmarks | generated_at: 2027-01-01 | git: 5d9ff103
+Family,Members cited here,Ownership
+Terminal/task completion,"Terminal-Bench 2.x/4.1, TB-Science",this project; infrastructure in agentic-ecosystem
+Tool–agent–user,"τ-bench, τ²-bench (retail/airline/telecom/banking/KR)",this project
+Kernel optimization,AgentKernelArena,this project; kernels in hwaccel; proofs in tensorverify
+Repo-level coding,"SWE-bench Verified (boards), mini-swe-agent harness",this project; horizon in disruptive
+Security,"SEC-bench, CVE-Bench, CyberGym, CyberExplorer, SecTest-Eval",this project
+Medical,"PhysicianBench, TeleMedBench, MedScribe, MedConv/ACI-BENCH",this project
+RTL/hardware,"VerilogEval v2, RTLLM 2.0, CVDP, ChipBench, RTL-BenchLS, LeanHardware",this project; hardware in aihw
+Deep research,"BrowseComp, DeepResearch Bench, GAIA, WideSearch, DeepSearchQA, QUEST, AREX",this project; trends in disruptive

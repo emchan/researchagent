@@ -1,0 +1,15 @@
+"# Formal verification of AI code: vericoding benchmarks, proof synthesis, verified generation | section: deepdive-09-formal-verification-of-ai-code | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Reference,Type,What it supports
+1,A benchmark for vericoding: formally verified program synthesis (2025) — https://arxiv.org/abs/2509.22908,arXiv,"12,504 specs; Dafny 82%/Verus 44%/Lean 27%"
+2,AutoVerus: Automated Proof Generation for Rust Code (2024) — https://arxiv.org/abs/2409.13082,arXiv,91.3% of 150 tasks proved
+3,VERINA: Benchmarking Verifiable Code Generation (2025) — https://arxiv.org/abs/2505.23135,arXiv,o3 72.6% code / 4.9% proof
+4,AlphaVerus: Bootstrapping Formally Verified Code Generation (2024) — https://arxiv.org/abs/2412.06176,arXiv,Self-improving verified generation
+5,"Towards Formal Verification of LLM-Generated Code (Astrogator, 2025) — https://arxiv.org/abs/2507.13290",arXiv,82.9% correct / 92.4% incorrect
+6,Can LLMs Enable Verification in Mainstream Programming? (2025) — https://arxiv.org/abs/2503.14183,arXiv,Dafny/Nagini/Verus success rates
+7,Clover: Closed-Loop Verifiable Code Generation (2023) — https://arxiv.org/abs/2310.17807,arXiv,"87% acceptance, zero false positives"
+8,VeCoGen: Formally Verified C Code with LLMs (2024) — https://arxiv.org/abs/2411.19275,arXiv,13/15 Codeforces via Frama-C
+9,SynVer / LLM-Assisted Synthesis of High-Assurance C (2024) — https://arxiv.org/abs/2410.14835,arXiv,"VST/Rocq, 70% auto-verified"
+10,"Verifying LLM-Generated Code with Ada/SPARK (Marmaragan, 2025) — https://arxiv.org/abs/2502.07728",arXiv,50.7% SPARK annotations
+11,Assured Automatic Programming via LLMs (2024) — https://arxiv.org/abs/2410.18494,arXiv,Program-proof co-evolution
+12,"Trustworthy Software Project Generation (RISC-V, 2026) — https://arxiv.org/abs/2605.26017",arXiv,"1,859 Rocq lines, 30 min, fuzz-clean"
+13,"Formal-Method-Guided Vibe Coding (Forge, 2026) — https://arxiv.org/abs/2606.22413",arXiv,DO-178C/ISO 26262 MDE loop

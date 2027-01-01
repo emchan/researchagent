@@ -150,5 +150,5 @@ becomes the shipping answer for trustworthy AI at the edge.
   [aihw](../aihw/index.html) (accelerator microarchitecture, memory, chiplets);
   hwaccel [IPU/DPU infrastructure offload](../hwaccel/index.html#ipu-dpu-infrastructure-offload)
   and hygon-xpu; disruptive [packaging as the trust
-  boundary](../disruptive/index.html#trusted-foundry-secure-packaging).
+  boundary](../disruptive/index.html#deepdive-19-trusted-foundry-secure-packaging).
 > **See also:** the agent/ISA-side treatment in [isagent](../isagent/index.html) (CPU features, containers, Rust; ISA feature gaps).

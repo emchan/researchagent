@@ -1,0 +1,19 @@
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 5d9ff103
+Source,Link,What it supports,Accessed
+NSA paper (primary),https://arxiv.org/abs/2502.11089,hardware-aligned natively trainable sparse attention; 1M-token context,2026-12-13
+NSA repo (primary),https://github.com/DeepSeek-AI/NSA,DeepSeek's first ACL BP code release; adoption evidence,2026-12-13
+NSA ACL Anthology (primary),https://aclanthology.org/2025.acl-long.1126/,venue proceedings record,2026-12-13
+Gated attention (primary),https://arxiv.org/abs/2505.06708,Qwen gated attention; NeurIPS 2025 BP; architecture vendor primary,2026-12-13
+Mamba (primary),https://arxiv.org/abs/2312.00752,selective state spaces; COLM 2024 outstanding,2026-12-13
+Mamba repo (primary),https://github.com/state-spaces/mamba,SSM adoption; framework integration,2026-12-13
+DeepSeek-AI org (primary),https://github.com/deepseek-ai,vendor primary: NSA/MLLA line releases,2026-12-13
+Qwen org (primary),https://github.com/QwenLM,vendor primary: gated-attention model releases,2026-12-13
+HuggingFace deepseek-ai (primary),https://huggingface.co/deepseek-ai,HF presence for attention line,2026-12-13
+HuggingFace Qwen (primary),https://huggingface.co/Qwen,HF presence for gated-attention line,2026-12-13
+FlashInfer repo (primary),https://github.com/flashinfer-ai/flashinfer,attention-kernel serving adoption (MLSys 2025),2026-12-13
+COLM 2024 accepted papers (primary),https://colmweb.org/2025/AcceptedPapers.html,venue award record (Mamba),2026-12-13
+Rohan Paul newsletter (secondary/aggregator),https://www.rohan-paul.com/,aggregator feed; counts once per directive,2026-12-13
+Raschka: US/Chinese LLM cross-pollination (expert secondary),https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on,RoPE lineage RoFormer(Zhuiyi)->LLaMA; Kimi Linear cites Gated DeltaNet; 2026-12-12,2026-12-13
+DeepSeek mHC paper (primary; arXiv-verified 2026-12-13),https://arxiv.org/abs/2512.24880,mHC: Manifold-Constrained Hyper-Connections (DeepSeek V4 residual mixing),2026-12-13
+Hyper-connections paper (primary; arXiv-verified),https://arxiv.org/abs/2409.19606,Hyper-Connections (Zhu et al. 2024); mHC predecessor,2026-12-13
+Zyphra CCA paper (primary; arXiv-verified),https://arxiv.org/abs/2510.04476,Compressed Convolutional Attention; ZAYA1-8B trained on AMD GPUs,2026-12-13

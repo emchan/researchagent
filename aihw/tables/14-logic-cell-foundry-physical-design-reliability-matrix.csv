@@ -1,0 +1,8 @@
+# Logic-Cell/Foundry/Physical-Design/Reliability Matrix | section: foundry | generated_at: 2027-01-01 | git: 5d9ff103
+Foundry,Process Node,Logic Cells,Design Rules,Reliability,AI Hardware Use
+TSMC,"N3, N3E, N3X, N2, N2X check","HD, HC, HPC, high-density, low-power","DRC, LVS, ERC, antenna, DFM","NBTI, PBTI, HCI, TDDB, EM, stress migration","NVIDIA, AMD, Google, AWS, Apple"
+Intel Foundry,"Intel 4, Intel 3, 18A, 18A-P check","180 HP, 160 HD, Power Boost W3P check","DRC, LVS, ERC","NBTI, PBTI, HCI, TDDB, EM","Intel Xeon (AMX), future AI accelerators"
+Samsung Foundry,"4LPP, 3GAP, 2GAP check","High-density, low-power","DRC, LVS, ERC","NBTI, PBTI, HCI, TDDB","Exynos, future AI accelerators"
+GlobalFoundries,"12LP, 12LP+, 14LPP check","Low-power, RF, analog","DRC, LVS","NBTI, HCI","Edge AI, IoT, embedded"
+UMC,"14nm, 22nm, 28nm check","Low-power, high-density","DRC, LVS","NBTI, HCI","Edge AI, microcontrollers"
+SMIC,"14nm, 28nm, N+1, N+2 check","Low-power, high-density","DRC, LVS","NBTI, HCI",China AI accelerators (export-controlled)

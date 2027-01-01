@@ -1,0 +1,7 @@
+# Hardware design | section: hardware-design | generated_at: 2027-01-01 | git: 5d9ff103
+Benchmark,Tasks / scale,Verification depth,What passing proves,Source
+VerilogEval v1/v2,156/156/143 designs (10–50 LoC),testbench pass,functional correctness on tested cases only,reported (Liu et al. 2023; CorrectRTL survey arXiv 2610.24977)
+RTLLM v1.1/v2,50 designs each,testbench + synthesis,medium-complexity generation,"reported (Lu et al., ASP-DAC)"
+CVDP / ChipBench,not captured here,varies,—,unverified (scale not checked this pass)
+RTL-BenchLS,"10,000+ formally verified tasks",formal (Lean),strongest claim in the cluster,reported (arXiv 2606.08976)
+LeanHardware coverage,329 designs across 4 benchmarks,testbenches + Lean 4,intent→RTL with formal assurance,reported (arXiv 2612.05355)

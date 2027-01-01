@@ -1,0 +1,21 @@
+# Table 1: | section: summary | generated_at: 2027-01-01 | git: 5d9ff103
+ISA family,"Headline (Mat/Vec cells, Ch. 2)"
+x86-64 (Intel),AMX-TILE 6; AMX-INT8 4; AMX-BF16 1; AMX-FP16 1 (TDPBSSD/TDPBF16PS family) verified
+x86-64 (AMD),(no AMX; AMD uses AVX-512/VNNI for GEMM) not-checked
+AArch64 (Arm),SME 7; SME2 12; FEAT_I8MM 5; FEAT_FCMA 2; NEON(MatMul) 4; SVE outer-product (FEAT_F64MM/F8F16MM/F8F32MM) verified
+RISC-V (RV64),matrix TGs: IME / VME / AME (not ratified) not-checked; Zvamo draft 14
+POWER (Power ISA),MMA 19 (Power10: xvf32ger / xvf16ger2 / xvi16ger2 / xvi8ger4 / xvi4ger8 family) verified
+s390x (z/Arch),(no dedicated matrix ISA; vector facility used) not-checked
+MIPS / LoongArch / other QEMU,MIPS MSA? not-checked; LoongArch LSX? not-checked
+NVIDIA (PTX/SASS),"MMA family: mma.* (warp), wmma.load/mma/mma.sync/store (warp), wgmma.* (warpgroup, Hopper), tcgen05.* (5th-gen TensorCore, Blackwell); TensorCore 5th-gen family 2 + MMA 4; Tensor Memory alloc/move/load-store verified PTX catalog"
+AMD (GCN/CDNA/RDNA),"MFMA (CDNA: v_mfma_f32_*, gfx9; wave64) / WMMA (RDNA3/4 + CDNA5: wave32, 16x16x16); Matrix Core Operations 1 category verified catalog; CDNA4 gfx950 adds f8f6f4 + scale variants secondary"
+Intel (Xe/vISA),"DPAS/DPASW (dot-product accumulate, Xe core matrix); verified"
+Apple (Metal),"simdgroup_matrix (Metal 3, Apple9+) not-checked"
+Adreno / Mali / PowerVR / MUSA,proprietary / vendor
+Hexagon (Qualcomm),HMX (not implemented in QEMU) verified
+Ethos-U (Arm),not-checked
+XDNA / AIE (AMD),not-checked
+Intel NPU,not-checked
+Google TPU,MXU systolic array not-checked
+AWS Neuron (Trainium),"TensorE 128x128 (LoadStationary/MultiplyMoving, per trainium-arch notes) secondary"
+Ascend / Gaudi / Tenstorrent / ANE / RKNPU,not-checked

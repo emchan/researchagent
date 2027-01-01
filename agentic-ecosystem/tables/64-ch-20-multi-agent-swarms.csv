@@ -1,0 +1,8 @@
+# Ch 20 — Multi-agent swarms | section: ch-18-multi-agent-swarms | generated_at: 2027-01-01 | git: 5d9ff103
+Failure mode,Mechanism,Early signal,Mitigation
+Double-work,Decomposition boundaries leak; two workers claim the same subtask,Worker output similarity spikes; duplicate tool calls against the same resource,"Explicit write-locks per subtask; dedupe at fan-in; deterministic task assignment via code, not LLM judgment"
+Merge conflicts,Parallel patches/claims are incompatible at reduce time,Reduce step rejects or rewrites X% of inputs (track this ratio),Schema-constrained outputs; conflict-detection pass before merge; pipeline ordering where order matters
+Context loss,Private worker reasoning never reaches the lead (summary-only handoffs),Lead re-asks questions a worker already answered,Structured handoff contracts (summary + citations + open questions); keep transcripts in an auditable store even if not passed
+Reward hacking,"Workers optimize the graded metric, not the task",Self-grading workers mark their own work complete; scores rise while human spot-checks fall,Separate evaluator agent that never writes; human audit sample; never let a worker grade its own output
+Cascading timeouts,One slow worker stalls a fan-in barrier; retries multiply load,Barrier wait time grows with fan-out width; retry queues depth,Bounded retries with jitter; partial fan-in (merge what arrived); per-worker deadlines
+Cost blowup,Full-history handoffs: token spend grows super-linearly with hops,Tokens-per-task curve steepens as fan-out width or depth increases,"Summary-only or filtered handoffs; cap history; measure $/task at width 1, 4, 16 before scaling"

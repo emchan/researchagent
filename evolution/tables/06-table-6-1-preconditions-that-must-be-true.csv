@@ -1,0 +1,5 @@
+# Table 6.1: Preconditions that must be true | section: chapter-6--ecosystem--economics-capital-energy-standards | generated_at: 2027-01-01 | git: 5d9ff103
+Path,Preconditions,Status
+Sustained accelerator scaling,Capital + energy supply grow with demand; memory/accelerator supply chain doesn't bottleneck,announced
+Multi-DC cooperation,Power/land scarcity in single sites; cross-border/siting regulation permits; fabric economics (Ch. 4),speculative
+Open scale-up wins share,Consortium specs reach silicon; ≥2 vendors ship; software portability (Ch. 2 kernel generation),announced

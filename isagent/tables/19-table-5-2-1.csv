@@ -1,0 +1,12 @@
+# Table 5.2.1: | section: ch05 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,Real mnemonics (examples),Notes
+integer add/sub,"VADD.VV/VADD.VI, VSUB, VASUB.VV, VAADD.VV, VASUBU.VV",widening/narrowing saturating variants
+logic,"VAND.VI/VAND.VV, VOR, VXOR, VNOT?",—
+shift,VSLL/VSRV?/VSRA?,—
+compare,VMSLE.VV/VMSLT?/VMSEQ?/VMFEQ?,mask dest
+FP,"VFADD.VV, VFSUB?, VFMUL.VV, VFMADD.VV, VFDIV.VV, VFMIN/VFMAX, VFCLASS.V, VFCVT.F.X.V/VFCVT.X.F.V, VFSQRT?",—
+load/store,"VLE/VSE (unit-stride), VLS/VSS (stride), VLOX/VSOX (indexed), VLUX?",—
+reduction,VREDSUM?/VREDMIN?/VWREDSUM?,—
+permute,VSLIDEUP/VSLIDEDOWN?/VRGATHER?/VCOMPRESS.VM/VMAND?,—
+mask,VMAND/VMNAND?/VMOR?/VMXOR?/VMXNOR?/VCPOP.M/VCFIRST.M?,—
+crypto (Zvk*),VAESDF/VAESDM/VAESEF/VAESEM/VAESKF1/VAESKF2,verified

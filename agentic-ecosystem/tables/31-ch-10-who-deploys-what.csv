@@ -1,0 +1,9 @@
+# Ch 10 — Who deploys what | section: ch-8-who-deploys-what | generated_at: 2027-01-01 | git: 5d9ff103
+Rental market,Named renters / customers,What is rented,Source (2026),Confidence
+Aviation connectivity,"American Airlines (>500 narrowbodies from Q1 2027); Lufthansa Group (850 aircraft by 2029); Vietjet (120 aircraft); Southwest, Virgin Atlantic, Iberia, Aer Lingus",In-flight Starlink Wi-Fi (enterprise fleet agreements),"aa.com, Lufthansa newsroom, Vietjet",high
+Maritime connectivity,Angelicoussis Group (140+ vessels); Maersk; Carnival; cruise & fishing fleets,Starlink maritime / high-performance service packages,"Starlink case study, SpaceX S-1",high
+Government / defense,"U.S. Space Force (Starshield, >$6B multi-year LEO comms + sensing); U.S. Navy COMSUBLANT (Global Priority 10TB packages); NRO (NROL-95, NROL-136 launches)",Starshield secure network; Starlink service packages; dedicated national-security launches,SpaceX Q2/Q3 2026 results; GovTribe SOW; NRO press,high
+Mobile network partners,"SoftBank, NTT Docomo, Spark NZ (Starlink Mobile / direct-to-device)",Carrier partnerships for satellite-to-cell service,SpaceX Q2 2026 results,medium
+Launch — dedicated,"NASA (CCtCap Crew-15/16/17 mod, $946M; total $5.92B; Roman Space Telescope); NRO; USSF",Falcon 9 / Crew Dragon missions,NASA,high
+Launch — rideshare,"391 operators / 63 countries / 1,736 spacecraft across 24 rideshare missions; named: Planet Labs + Google (Suncatcher), Iceye, Satellogic, Tomorrow.io, Spire, Unseenlabs, Kepler, Loft Orbital; aggregators Exolaunch, SEOPS, D-Orbit, Maverick",Transporter / Bandwagon rideshare slots,"Polaris Intelligence, Exolaunch, Via Satellite",high
+Consumer connectivity,"13.6M subscribers (Q3 2026), ARPU $69/mo",Residential / roaming Starlink service,SpaceX Q3 2026 results,high

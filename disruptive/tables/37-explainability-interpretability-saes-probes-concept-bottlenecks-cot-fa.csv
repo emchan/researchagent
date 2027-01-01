@@ -1,0 +1,9 @@
+"# Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness | section: deepdive-05-explainability-interpretability | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+Polysemanticity mechanism,superposition stores >1 concept/dimension,arXiv:2209.10652
+SAE feature recovery,overcomplete sparse bottleneck → monosemantic features,arXiv:2309.08600
+SAE scaling constraint,recovering all concepts requires very large autoencoders,arXiv:2406.04093
+CoT faithfulness (general LMs),explanations frequently unfaithful to actual computation,arXiv:2305.04388
+CoT faithfulness (reasoning models),monitoring CoT as a safety signal is unreliable,arXiv:2505.05410
+IOI circuit,"localizable, steerable circuit in GPT-2 small",arXiv:2211.00593
+SAE validity,no ground truth for LLM concepts; validity contested,arXiv:2502.16681

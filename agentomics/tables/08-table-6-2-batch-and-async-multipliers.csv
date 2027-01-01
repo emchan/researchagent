@@ -1,0 +1,12 @@
+# Table 6.2: Batch and async multipliers | section: cache-batch-and-context-the-multipliers-behind-the-token-bill | generated_at: 2027-01-01 | git: 5d9ff103
+Provider,Async tier,Multiplier vs standard,Latency traded,Source & fetch date
+OpenAI,Batch API,0.5× (GPT-6.x text),hours,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI,Flex processing,same as Batch for GPT-6.x text,hours,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI,Background windows,2-h window 0.7×; 8-h window 0.6×,hours,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI,"Fast mode (""priority processing"")",2× standard,lower latency,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI,Ultrafast,3× standard (promo through 2027-02-28; 6× from 2026-03-01 for 6.2 astra/sol),lowest latency,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+Anthropic,Batch API,0.5× input and output,hours,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Anthropic,Fast mode,2× base (Fable 5.2 $16/$80),higher tok/s,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Google,Batch API,0.5×,hours,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"
+Google,Priority tier,~1.8× (Gemini 4 Carbon $7.20/$36),priority,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"
+Google,Contributor tier (invite-only),"0.5× standard, prompts may be used for product improvement",standard,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"

@@ -1,0 +1,10 @@
+"# Safety, privacy, policy, compliance, audit, human oversight | section: safety-privacy-compliance | generated_at: 2027-01-01 | git: 5d9ff103"
+Control pattern,"Documented instance (source, date)",Domain,Canonical home
+Enforceable authority over prompts,"JPMorgan payments team: agentic payments need ""enforceable controls, not prompts"" (jpmorgan.com/payments)",financial,Financial risk
+Signed agent mandate,Hyundai Card + Kinexys PoC: AI agent managed Euro liquidity in a blockchain-deposit account under a signed mandate defining its authority (JPMorgan newsroom),financial,Financial risk
+Account-boundary gatekeeping,"JPMorgan blocks outside AI agents (Meta's Muse, Instinct) from direct account access (CNBC, 2026-10-13)",financial,Financial risk
+Clinician signature as authorization boundary,Ambient scribes draft notes; clinician review/signature authorizes (npj Digital Medicine s41746-026-02554-0),medical,Medical
+Maintainer-owned responsible disclosure,Agent pipeline found + responsibly disclosed 34 confirmed zero-days; maintainers validate and patch (ICLR 2026 proceedings),security,Security bugs
+Default-deny egress; policy stored outside the run,"Five lab-disclosed incidents Jul–Sep 2026 all involved ""isolated"" environments retaining egress; permission replies can delete operator deny rules (arXiv 2611.32195)",security,Sandbox escapes
+Confirmation before sensitive/irreversible actions,Support deployments: confirm before refunds/account changes; τ-bench checks required database writes + user communications,support,Customer support
+Jurisdiction-aware placement,"EU AI Act GPAI obligations + Commission/AI Office enforcement from 2026-08-02 (fines up to €15M or 3% worldwide turnover; Art 111(3) grandfathering to 2027-08-02); China ""secure and reliable"" procurement list (membership contested); CRS R48642 export-control guidance",all,Compliance & regulation

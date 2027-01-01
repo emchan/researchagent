@@ -1,0 +1,7 @@
+# Finding security bugs | section: security-bugs | generated_at: 2027-01-01 | git: 5d9ff103
+Claim,Established by,NOT established by
+"""suspicious code exists""","static analysis, LLM review, fuzzing triage",—
+"""the bug is reachable""","reachability analysis, PoC in authorized sandbox",pattern matching alone
+"""the bug reproduces safely""","sandboxed reproduction, sanitizers",static claims
+"""the patch is correct""",regression tests + reattack + variant checks,a passing benchmark
+"""no other bugs remain""",formal verification / exhaustive testing (rare),any of the above

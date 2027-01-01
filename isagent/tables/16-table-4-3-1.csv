@@ -1,0 +1,6 @@
+# Table 4.3.1: | section: ch04 | generated_at: 2027-01-01 | git: 5d9ff103
+Component,AArch64 SME,AArch64 SVE2,NVIDIA PTX,AMD MFMA/WMMA,Intel AMX
+int8 matmul,SME FMOPA (int8)? not-checked; I8MM SMMLA/USDOT?,SVE2 (outer product),mma.sync (int8),MFMA v_mfma_i32? / WMMA I8,AMX TDPBSSD
+bf16 matmul,SME FMOPA? / FEAT_BF16,SVE2,mma.sync (bf16),MFMA f32_bf16 / WMMA,AMX TDPBF16PS
+fp16 matmul,SME FMOPA? / FEAT_FP16,SVE2,mma.sync (f16),MFMA f32_f16 / WMMA,AMX TDPFP16PS?
+tile / accumulator,ZA (streaming),Z (vector),registers / tensor memory,VGPR accumulator,TMRA-TMR7? not-checked

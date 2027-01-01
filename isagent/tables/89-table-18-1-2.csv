@@ -1,0 +1,11 @@
+# Table 18.1.2: | section: ch18 | generated_at: 2027-01-01 | git: 5d9ff103
+#,Reference,Type,What it supports
+1,"Cornell CS 3410 lecture: RISC, CISC, and ISA variations — https://www.cs.cornell.edu/courses/cs3410/2025sp/lectures/14-isa.pdf",course,class taxonomy; machine/year/GPR table
+2,Elsevier historical perspectives fig 2.21 — https://booksite.elsevier.com/9780124077263/downloads/historial%20perspectives/section_2.21.pdf,book,GPR count over time; VAX hybrid note
+3,Ars Technica: RISC vs CISC (1999) — https://arsenica.com/features/1999/10/rvc,article,load/store innovation: addressing modes + register count
+4,Duke ECE252 lecture notes: instruction sets — https://courses.cs.duke.edu/fall06/cps220/lectures/2-isa.pdf,course,register-register storage model; RISC machine list
+5,"Patterson, Reduced Instruction Set Computers (1985) — https://www.cs.ucf.edu/courses/cda5106/summer02/papers/risc-patterson.pdf",paper,"memory-to-memory ""best"" by instruction count; operand destruction"
+6,IBM RC25146: Power ISA report excerpt — https://dominoweb.draco.res.ibm.com/reports/rc25146.pdf,vendor,801 operand destruction; S370 RX forms unused
+7,UIowa 22C lecture 36 (VAX memory operands) — http://homepage.divms.uiowa.edu/~jones/arch/notes/36cache.html,course,VAX min run-time via register-to-register; bandwidth conflicts
+8,CERN: brief history of computer architecture evolution (1996) — https://cds.cern.ch/record/399391/files/p147.pdf?version=1,paper,load/store restriction; single-cycle optimization
+9,IBM J. R&D 34(1): 801 register allocation history — https://bitsavers.informatik.uni-stuttgart.de/pdf/ibm/IBM_Journal_of_Research_and_Development/341/ibmrd3401C.pdf,journal,result-replaces-operand formats; allocation cost

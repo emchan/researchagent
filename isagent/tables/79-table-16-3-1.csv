@@ -1,0 +1,7 @@
+# Table 16.3.1: | section: ch15 | generated_at: 2027-01-01 | git: 5d9ff103
+Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
+LR / SC (load-reserved/store-conditional),— see detailed docs,instructionsets.com/risc-v,Ch. 5
+AMOADD / AMOSWAP (atomics),— see detailed docs,instructionsets.com/risc-v,Ch. 5
+Zba / Zbb integer extensions,— see detailed docs,instructionsets.com/risc-v,Ch. 5
+cfzero.eqz (Zicond conditional zero),— see detailed docs,instructionsets.com/risc-v,Ch. 5
+Matrix TGs IME / VME / AME,"Encodings not-checked — task groups not ratified, no stable ISA",instructionsets.com/risc-v · RISC-V formal note,Ch. 5

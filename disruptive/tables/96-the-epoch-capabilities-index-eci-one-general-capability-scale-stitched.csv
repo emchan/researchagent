@@ -1,0 +1,5 @@
+# The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks | section: deepdive-31-epoch-capabilities-index | generated_at: 2027-01-01 | git: 5d9ff103
+Player,Role,Evidence
+Epoch AI,Owns and publishes ECI (independent product; methodology paper with Google DeepMind AGI Safety researchers),epoch.ai/eci documentation
+"Model labs (OpenAI, Anthropic, Google, Meta, Moonshot, DeepSeek…)",Supply benchmark scores (administered + reported),CSV org/accessibility fields
+Benchmark creators,Supply difficulty/slope signal via their benchmarks,Included-benchmarks list

@@ -1,0 +1,253 @@
+{
+ "project": "evolution",
+ "title": "Evolution — how the stack evolves",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "evolution-insights",
+   "title": "Stack insight diagram",
+   "headings": []
+  },
+  {
+   "id": "chapter-1--scope-and-method-grounding-disruptive-paths-in-the-stack",
+   "title": "Chapter 1 — Scope and method: grounding disruptive paths in the stack",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Why this subproject exists",
+     "id": "why-this-subproject-exists"
+    },
+    {
+     "level": 3,
+     "text": "The method: preconditions, not predictions",
+     "id": "the-method-preconditions-not-predictions"
+    },
+    {
+     "level": 3,
+     "text": "Boundaries and confidence",
+     "id": "boundaries-and-confidence"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-2--compute-evolution-cpus-gpus-accelerators",
+   "title": "Chapter 2 — Compute evolution: CPUs, GPUs, accelerators",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What today's architectures constrain",
+     "id": "what-today-s-architectures-constrain"
+    },
+    {
+     "level": 3,
+     "text": "Preconditions that must be true for compute evolution paths",
+     "id": "preconditions-that-must-be-true-for-compute-evolution-paths"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization opportunities at this layer",
+     "id": "co-optimization-opportunities-at-this-layer"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-3--memory-evolution-hbm-pooling-tiering",
+   "title": "Chapter 3 — Memory evolution: HBM, pooling, tiering",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What today's architectures constrain",
+     "id": "what-today-s-architectures-constrain"
+    },
+    {
+     "level": 3,
+     "text": "Preconditions that must be true",
+     "id": "preconditions-that-must-be-true"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization opportunities",
+     "id": "co-optimization-opportunities"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-4--interconnect-evolution-scale-up-scale-out-optical",
+   "title": "Chapter 4 — Interconnect evolution: scale-up, scale-out, optical",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What today's architectures constrain",
+     "id": "what-today-s-architectures-constrain"
+    },
+    {
+     "level": 3,
+     "text": "Preconditions that must be true",
+     "id": "preconditions-that-must-be-true"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization opportunities",
+     "id": "co-optimization-opportunities"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-5--applications--agent-layer-evolution",
+   "title": "Chapter 5 — Applications & agent-layer evolution",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What today's architectures constrain",
+     "id": "what-today-s-architectures-constrain"
+    },
+    {
+     "level": 3,
+     "text": "Preconditions that must be true",
+     "id": "preconditions-that-must-be-true"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization opportunities",
+     "id": "co-optimization-opportunities"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-6--ecosystem--economics-capital-energy-standards",
+   "title": "Chapter 6 — Ecosystem & economics: capital, energy, standards",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What today's constraints look like",
+     "id": "what-today-s-constraints-look-like"
+    },
+    {
+     "level": 3,
+     "text": "Preconditions that must be true",
+     "id": "preconditions-that-must-be-true"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization opportunities",
+     "id": "co-optimization-opportunities"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-7--co-optimization-matrix-and-scenario-boundaries",
+   "title": "Chapter 7 — Co-optimization matrix and scenario boundaries",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How to read this chapter",
+     "id": "how-to-read-this-chapter"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization pairs that unlock paths",
+     "id": "co-optimization-pairs-that-unlock-paths"
+    },
+    {
+     "level": 3,
+     "text": "Falsification watchlist",
+     "id": "falsification-watchlist"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-8--opportunity-map-by-company-class-what-each-class-can-actually-collect",
+   "title": "Chapter 8 — Opportunity map by company class: what each class can actually collect",
+   "headings": [
+    {
+     "level": 3,
+     "text": "8.1 Opportunity table",
+     "id": "8-1-opportunity-table"
+    },
+    {
+     "level": 3,
+     "text": "8.2 Reading the table",
+     "id": "8-2-reading-the-table"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "chapter-9--mcio--mxio-cabled-pcie-and-the-server-io-shift",
+   "title": "Chapter 9 — MCIO & MXIO: cabled PCIe and the server I/O shift",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What today's architectures constrain",
+     "id": "what-today-s-architectures-constrain"
+    },
+    {
+     "level": 3,
+     "text": "Preconditions that must be true",
+     "id": "preconditions-that-must-be-true"
+    },
+    {
+     "level": 3,
+     "text": "Co-optimization opportunities",
+     "id": "co-optimization-opportunities"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "interactive--co-evolution-timeline",
+   "title": "Interactive — co-evolution timeline",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Interactive — co-evolution timeline",
+     "id": "interactive-co-evolution-timeline"
+    }
+   ]
+  }
+ ]
+}

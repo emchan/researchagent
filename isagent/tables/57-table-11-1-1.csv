@@ -1,0 +1,8 @@
+# Table 11.1.1: | section: ch12 | generated_at: 2027-01-01 | git: 5d9ff103
+Concept,x86 AMX,AArch64 SME/SVE2,RISC-V matrix TG,POWER MMA,NVIDIA PTX,AMD MFMA/WMMA,Intel DPAS,Arm SVE2
+int8 -> i32 accum,TDPBSSD / TDPBSUD / TDPBUSD / TDPBUUD,SME UMOPA; SUDOT (I8MM),matrix TG (not ratified),xvi8ger4 / xvi4ger8,mma.sync s8,V_MFMA_I32_16X16X32_I8 / V_WMMA_I32_16X16X64_IU8,DPAS int8,SVE2 (outer product)
+f16/bf16 -> f32 accum,TDPBF16PS / TDPFP16PS,SME FMOPA; BFMMLA/BFDOT,matrix TG,xvf16ger2 / xvbf16ger2,mma.sync / wgmma f16/bf16,V_MFMA_F32_16X16X16_F16 / _BF16; V_WMMA_F32_16X16X32_F16 / _BF16,DPAS f16/bf16,SVE2
+fp8,(none),(none),(none),(none),mma.sync fp8?,V_MFMA_F32_16X16X32_FP8_FP8 / V_WMMA_F32_16X16X64_FP8_FP8,(none),(none)
+block-scaled F4/F6/F8,(none),(none),(none),(none),(none),V_WMMA_SCALE*_F8F6F4 (CDNA5),(none),(none)
+sparse 2:4,(none),(none),(none),(none),(wmma sparse?),CDNA3 §7.4 / CDNA5 V_SWMMAC_*,(none),(none)
+accumulator,tile regs (TMRA-TMR7? not-checked),ZA tile,matrix TG,512-bit acc (4 VSR),registers / tensor memory (Blackwell),VGPR (VOP3P),VGPR,Z (vector)

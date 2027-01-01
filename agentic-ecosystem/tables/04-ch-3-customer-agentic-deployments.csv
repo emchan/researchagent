@@ -1,0 +1,9 @@
+# Ch 3 — Customer agentic deployments | section: ch-3-customer-agentic-deployments | generated_at: 2027-01-01 | git: 5d9ff103
+Provider,Named customer / partner,Deployment,Implied agent workload
+AMD (silicon) via deployment partners,"OpenAI (6GW), Meta (6GW custom MI450), Anthropic (≤2GW)",Helios racks (72× MI455X + 18 Venice EPYC; 31TB HBM4/rack) online from H2 2026; shipments began end Q3 2026,Frontier training bursts + large-scale serving
+Google Cloud,Internal + external tenants (Ironwood pods),"7th-gen TPU pods to 9,216 chips; $12/chip-hr on-demand (us-central1)",Gemini-class serving; batch research agents
+AWS,Anthropic and enterprise tenants (roster not fully verified here),Trainium3 (144GB HBM3e) + NVIDIA-based capacity,Mixed: managed agent endpoints + rented GPU substrate
+Microsoft Azure,OpenAI,~$170B 2026 capex guidance (cut from prior outlook on third-party DC delays),OpenAI serving at scale; enterprise agent platforms
+Meta (self-build + AMD),Internal,6GW custom MI450 commitment,Llama-class training + product agents (Muse/Instinct — blocked by some enterprise banks)
+Cerebras,Undisclosed inference customer(s),750MW inference agreement (2026 registration statement); IPO to $40B+ cap,Throughput-optimized inference
+Groq (acquired),Acquirer undisclosed in verified sources,~$20B acquisition,Low-latency inference (pattern-level)

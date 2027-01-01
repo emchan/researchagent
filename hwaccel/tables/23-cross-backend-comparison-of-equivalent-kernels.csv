@@ -1,0 +1,6 @@
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 5d9ff103
+Op,CUDA,ROCm,SYCL,Vulkan,OpenCL,Metal,CPU
+Q4_K mat-vec,ggml-cuda/mmvq.cu,"same source, hipcc",ggml-sycl/mmvq.cpp,mul_mat_vec_q4_k.comp,mul_mat_vec*.cl,mul_mv.metal,vec.cpp + amx/mmq.cpp
+Q4_K matmul,ggml-cuda/mmq.cu,GGML_HIP_MMQ_MFMA,mmq.cpp (DPAS),mul_mmq*.comp,gemm_coopk_q4_k_q8_1_dp4a.cl,mul_mm.metal,AMX INT4 (cpu_attn_amx)
+FP8/FP4 GEMM,"DeepGEMM SM90/SM100, CUTLASS 72/81, vLLM fp8","AITER FlyDSL/tilelang, mxfp4_w4a8_gemv_rdna3.cu","sycl-tla/08,09,50,51","mul_mmq FP8 + dequant_{f8_e4m3,mxfp4,nvfp4}",gemm_moe_mxfp4_f32*.cl,MPP NVFP4 (pytorch fe7ad294b19),"csrc/cpu/fp8_quant.cpp, cpu_attn_amx_fp8.hpp"
+Grouped/MoE GEMM,"vllm/csrc/moe/, CUTLASS 75/92","moe_q_gemm_rdna3.cu, PyTorch be6edbd6b5c","sycl-tla/04,09,10,12",mul_mm_id*.comp,gemm_moe_*,mul_mm_tensor.metal,cpu_fused_moe_int8.cpp

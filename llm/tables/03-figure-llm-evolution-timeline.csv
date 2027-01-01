@@ -1,0 +1,10 @@
+# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: 5d9ff103
+Year,MMLU,MATH,HumanEval,Representative milestone,Note
+2019,~68,~45,~28,BERT / GPT-2,pre-scale era
+2020,~71,~48,~31,GPT-3 (175B),few-shot emergence
+2021,~75,~52,~35,GPT-3.5 / LLaMA-1,instruction tuning begins
+2022,~80,~56,~40,ChatGPT / InstructGPT,RLHF alignment
+2023,~84,~62,~45,GPT-4 / Claude 3 / LLaMA 2,frontier closed+open
+2024,~89,~68,~52,GPT-4o / Claude 3.5 / LLaMA 3.1,multimodal + long context
+2025,~93,~74,~58,DeepSeek V3 / Qwen3 / Claude 4,MoE tiering
+2026,~95,~80,~65,frontier (parameters undisclosed),estimate; growth shifts to reasoning/inference-time compute

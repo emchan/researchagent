@@ -1,0 +1,10 @@
+# Part I — Executive summary | section: part-i-executive-summary | generated_at: 2027-01-01 | git: 5d9ff103
+Control point,What it gates,Who is exposed,Test
+Grid interconnection / power queue,"Any new training or inference hall; ERCOT queue ~420–474 GW requested vs ~37 GW approved, ~9 GW energized reported","Neoclouds, BYO operators, hyperscaler expansions",Time-to-energization per MW; PJM capacity prices at $325–333/MW-day caps reported
+HBM4 supply & allocation,"Serving density and KV capacity; Samsung commercial shipments Feb 2026 (11.7 Gbps, 3.3 TB/s/stack) reported; SK Hynix ~50–62% share reported",Everyone buying accelerators,Allocated GB per accelerator per quarter; price per TB of HBM
+Scale-up fabric (NVLink6 / Infinity / ICI),Tensor-parallel domain size; Rubin NVL144 moves 260TB/s NVLink per rack reported,"Frontier labs,推理-heavy clouds",Measured all-reduce bandwidth vs spec; job completion time at fixed token budget
+Sandbox isolation & agent controls,"Whether agents may touch accounts, code, or customers at all; JPMorgan blocks outside agents reported","Banks, enterprises, regulated industries",Can an untrusted agent be revoked mid-session with an audit trail?
+KV-cache path (host DRAM → NVMe → remote),Session cost and time-to-first-token on long agentic sessions,"Serving providers, enterprises",Cost per 1M cached tokens; restore latency after snapshot
+Compliance regime (EU AI Act GPAI from 2026-08-02),Market access for GPAI models; fines to €15M or 3% worldwide turnover reported,"Model providers, deployers in EU",Documented conformity file; sandbox participation (Art 57) reported
+Benchmark integrity,Vendor claims; SWE-bench Verified scores range 83.5%–98.2% by board/harness reported,Buyers relying on leaderboards,"Re-run the board yourself with a fixed harness (see Ch 10, Ch 27)"
+Financing structure,Whether capex is equity-funded or debt-funded; ~$1T market-value erase referenced in Fortune coverage reported,"Neoclouds, leveraged builders","Debt/revenue ratios, contracted-revenue coverage of commitments (Ch 25)"

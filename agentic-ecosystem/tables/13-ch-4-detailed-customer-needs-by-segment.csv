@@ -1,0 +1,6 @@
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 5d9ff103
+CPU / host,Memory type,Channels (class),Max capacity (class),Bandwidth relevance
+AMD EPYC 9005-class,DDR5 RDIMM,12/socket estimate (confirm datasheet),Multi-TB per socket with 128GB+ DIMMs,KV offload and sandbox pooling are bandwidth-bound; fill all channels
+Intel Xeon 6+ (Clearwater Forest),DDR5 / MRDIMM,12/socket class estimate,Multi-TB per socket,MRDIMM raises bandwidth for KV-head roles; AMX assists small-batch inference
+Arm Neoverse host (Graviton-class),DDR5,System-defined,System-defined,Power-per-GB is the metric; memory subsystem tuned by system vendor
+Accelerator-attached (HBM4/HBM3e),"HBM4 2,048-bit/stack (Samsung 3.3 TB/s/stack reported); Trainium3 144GB HBM3e 4.9 TB/s reported",n/a,31TB HBM4 per Helios rack reported; Ironwood 192GB/chip reported,HBM bandwidth sets decode throughput; capacity sets model+KV headroom

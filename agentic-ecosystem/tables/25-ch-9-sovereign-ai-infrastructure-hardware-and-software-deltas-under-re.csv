@@ -1,0 +1,10 @@
+"# Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty | section: ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty | generated_at: 2027-01-01 | git: 5d9ff103"
+Layer,Delta,Why it is forced,Stack reference
+Placement & scheduling,"Residency as a first-class scheduling constraint, not a post-filter; placement-aware routing tables reviewed like DPIAs",Transfer restrictions; erasure reach,Ch 7; Ch 19 orchestration,reported
+Control plane,Sovereign / national cloud stacks and on-prem profiles; federation vs centralization chosen per workload class,Sovereignty procurement; jurisdiction control,Ch 10 who deploys what,estimate
+Compliance-as-code,"Policy engines gating CI/CD and deploy: residency checks, model-card presence, logging completeness",Auditability obligations; EU AI Act logging duties,Ch 7 legal surface,estimate
+Provenance & audit,"Immutable audit logs, model cards, deletion certificates; eviction logs as erasure evidence",Erasure rights; provenance expectations,Ch 8; App B confidence notes,reported
+Confidential-computing runtime,"Attested KV cache, encrypted cache blocks, cross-jurisdiction remote attestation",The TEE hardware delta needs a runtime that uses it,Ch 8 cache topology,unverified
+Key management,"Sovereign key hierarchies, BYOK / HYOK, per-jurisdiction custody",Key-custody law; crypto-erasure,Ch 8,reported
+Model strategy,Open weights as a sovereignty hedge; national model registries; jurisdiction-scoped eval tooling,Export controls; procurement sovereignty,Ch 6 two-stack market,estimate
+Egress & DLP,Content-aware egress gates as a software layer over the network delta,Transfer restrictions; DLP obligations,Ch 15 network flows,estimate

@@ -1,0 +1,7 @@
+# Table 3.1: The topology zoo | section: 3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe | generated_at: 2027-01-01 | git: 5d9ff103
+Topology,Type,Routing,Diameter,Bisection scaling,Production examples
+Fat tree / Clos,indirect (switch-only switches exist),"ECMP, adaptive, DLB; lossless via PFC/ECN/DCQCN",O(log N) tiers,O(N) at 1:1,every GPU cloud; NVIDIA SuperPOD; Meta RoCE; Spectrum-X
+Rail-optimized fat tree,indirect + wiring discipline,"same, but NIC i of every server → rail i leaf",1 switch intra-rail,O(N) intra-rail,"DGX SuperPOD (H100/GB200/Rubin), HGX B300"
+Dragonfly,direct (every switch has endpoints),"minimal + global adaptive routing (valiant, UGALPS-style)",3 hops (≤2 global),groups × global links,"Frontier (3-hop, 80 groups), Aurora (Slingshot-11, 300k+ ports); dragonfly+ = fat-tree groups"
+Torus / 3D / 6D torus,"direct, neighbor-only","dimension-order (XYX…), escape VCs for deadlock",O(N^(1/d)) per dim,N^(1/2) (2D) → N^(2/3) (3D),"TPU v2/v3 (2D), v4 (3D + OCS), Blue Gene/L (3D), BG/Q (5D), Fugaku Tofu-D (6D)"
+Hybrids,torus cells + OCS/photonic switch layer,OCS circuit setup per job,depends,tunable,"TPU v4 (electrical 4×4×4 cubes + 48 Palomar OCS), STON (2D torus supernodes + OCS), Morphlux (server-scale photonic), HammingMesh, ZCube, RailX"

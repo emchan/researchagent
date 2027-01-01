@@ -1,0 +1,16 @@
+"# NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared | section: deepdive-18-npu-heterogeneous-socs | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Reference,Type,What it supports
+1,HeteroLLM: Accelerating LLM Inference on Mobile SoCs with Heterogeneous AI Accelerators — https://arxiv.org/abs/2501.14794,arXiv,chapter-sourced
+2,"Apple M4 Neural Engine architecture analysis (16-core, 38 TOPS) — https://blog.aifetchly.com/apple-m4-neural-engine-ane-silicon-ai-guide",web,chapter-sourced
+3,"Apple M4 ANE benchmark math (systolic array, UMA coupling) — https://edgesiliconlab.com/apple-m4-neural-engine-38-tops-coreml-benchmark-math-2026",web,chapter-sourced
+4,"Apple M4 ANE reverse engineering (four public repos, early 2026) — https://jakeinsight.com/ai/2026-03-03-apple-m4-neural-engine-reverse-engineering-secrets",web,chapter-sourced
+5,NPU TOPS comparison: Apple/Qualcomm/Intel/AMD (2026) — https://mypcrig.com/blog/npu-explained-2026,web,chapter-sourced
+6,Snapdragon X Elite vs Intel AI Boost vs AMD XDNA architectural differences — https://giznova.in/snapdragon-x-vs-intel-vs-amd,web,chapter-sourced
+7,"Intel Lunar Lake 100+ platform TOPS (NPU 4, on-package LPDDR5X) — https://videocardz.com/newz/intel-core-ultra-200v-lunar-lake-soc-to-offer-100-platform-tops-for-ai",web,chapter-sourced
+8,Intel Arrow Lake-S 13-TOPS NPU (segmentation evidence) — https://www.tomshardware.com/pc-components/cpus/intels-arrow-lake-s-wont-be-an-ai-powerhouse-13-tops-npu-is-only-slightly-better-than-meteor-lake-much-less-than-lunar-lake,web,chapter-sourced
+9,"Intel NPU roadmap (NPU3→NPU6, Panther Lake/Nova Lake) — https://www.kad8.com/ai/intel-nova-lake-to-feature-sixth-gen-npu-for-advanced-ai-pcs",web,chapter-sourced
+10,"AMD XDNA 2 vs Intel Lunar Lake NPU (Block FP16, OpenVINO maturity) — https://edgesiliconlab.com/amd-xdna-2-vs-intel-lunar-lake-npu-edge-ai-2026",web,chapter-sourced
+11,NPU families and Copilot+ eligibility table — https://quelleia.com/guides/npu-ia-locale,web,chapter-sourced
+12,NPU vs iGPU vs CPU for local LLMs (TOPS marketing layer) — https://minipcblogs.com/en/a/npu-vs-igpu-vs-cpu-mini-pc-llms,web,chapter-sourced
+13,"Apple Silicon overview (M4 family specs, unified memory) — https://www.21medien.de/en/library/apple-silicon",web,chapter-sourced
+14,EdgeFlow: edge AI accelerator with heterogeneous RISC-V control + NPU — https://arxiv.org/abs/2604.09083,arXiv,chapter-sourced

@@ -1,0 +1,14 @@
+"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Reference,Type,What it supports
+1,PIM Is All You Need: A CXL-Enabled GPU-Free System for LLM Inference — https://arxiv.org/abs/2502.07578,arXiv,chapter-sourced
+2,Amplifying Effective CXL Memory Bandwidth for LLM Inference via Transparent Near-Data Processing — https://arxiv.org/abs/2509.03377,arXiv,chapter-sourced
+3,CHIME: Chiplet-based Heterogeneous Near-Memory Acceleration for Edge Multimodal LLM Inference — https://arxiv.org/abs/2601.19908,arXiv,chapter-sourced
+4,EdgeFlow: An Edge AI Accelerator for Next-Generation LLMs with Heterogeneous Resources — https://arxiv.org/abs/2604.09083,arXiv,chapter-sourced
+5,Xcena MX1 computational memory (1000+ RISC-V cores) — https://www.kad8.com/storage/xcena-mx1-2tb-cxl-memory-and-1000-plus-risc-v-cores,web,chapter-sourced
+6,RISC-V International specification portal — https://riscv.org/technical/specifications/,spec,chapter-sourced
+7,"Groq Inference Tokenomics: Speed, But At What Cost? (SemiAnalysis) — https://semianalysis.com/2024/02/21/groq-inference-tokenomics-speed-but",analyst,chapter-sourced
+8,"Intel Lunar Lake NPU 4 (48 TOPS, on-package LPDDR5X) — https://videocardz.com/newz/intel-core-ultra-200v-lunar-lake-soc-to-offer-100-platform-tops-for-ai",web,chapter-sourced
+9,Intel Arrow Lake-S 13-TOPS NPU (segmentation evidence) — https://www.tomshardware.com/pc-components/cpus/intels-arrow-lake-s-wont-be-an-ai-powerhouse-13-tops-npu-is-only-slightly-better-than-meteor-lake-much-less-than-lunar-lake,web,chapter-sourced
+10,The Future of Memory: Limits and Opportunities — https://arxiv.org/abs/2508.20425,arXiv,chapter-sourced
+11,AMMA: Multi-Chiplet Memory-Centric Architecture — https://arxiv.org/abs/2604.26103,arXiv,chapter-sourced
+12,NVIDIA Grace-Hopper superchip — https://www.nvidia.com/en-us/data-center/grace-cpu-superchip/,web,chapter-sourced

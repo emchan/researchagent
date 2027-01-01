@@ -1,0 +1,34 @@
+# applications — Applications & benchmarks for agentic AI — research report
+
+> Concrete applications and benchmarks — from financial risk and customer support to coding agents, Terminal-Bench, and verification scoring.
+
+Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables/*.csv`, `claims.jsonl`, `references.bib`.
+
+## Chapters
+
+- [Executive summary](index.html#executive-summary)
+- [Application taxonomy + realistic workflows](index.html#application-taxonomy)
+- [Financial risk analysis](index.html#financial-risk)
+- [Customer support](index.html#customer-support)
+- [Medical use cases](index.html#medical)
+- [Deep research](index.html#deep-research)
+- [Hardware design](index.html#hardware-design)
+- [Coding agents](index.html#coding-agents)
+- [Finding security bugs](index.html#security-bugs)
+- [Terminal-Bench](index.html#terminal-bench)
+- [τ-bench / Tau Bench](index.html#tau-bench)
+- [AgentKernelArena](index.html#agentkernelarena)
+- [Other applications + benchmarks](index.html#other-applications-benchmarks)
+- [Agent + harness + tool requirements](index.html#agent-harness-tool-requirements)
+- [Verification, scoring, reliability, and generalization](index.html#verification-scoring)
+- [Failure modes + bug / issue ledger](index.html#failure-ledger)
+- [Safety, privacy, policy, compliance, audit, human oversight](index.html#safety-privacy-compliance)
+- [Compliance & regulation as design constraints](index.html#compliance-regulation-design)
+- [Cost, latency, deployment + operations](index.html#cost-latency-deployment)
+- [Cross-project implications](index.html#cross-project-implications)
+- [Isolation substrate per application type — runc/Docker vs gVisor vs Firecracker/Kata (quantified)](index.html#isolation-substrate-choice)
+- [How agents break out of sandboxes — vectors, disclosed incidents, mitigations](index.html#sandbox-escape-discussion)
+- [References + evidence appendix](index.html#references)
+- [Crash dumps, record-and-replay, and state recovery for AI coding agents](index.html#agent-crash-dumps-replay-recovery)
+- [Does Rust change how agents search for bugs vs C/C++?](index.html#rust-vs-cpp-agent-bug-finding)
+- [The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance](index.html#security-backporting-matrix)

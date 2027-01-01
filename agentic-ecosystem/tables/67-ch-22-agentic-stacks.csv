@@ -1,0 +1,12 @@
+# Ch 22 — Agentic stacks | section: ch-20-agentic-stacks | generated_at: 2027-01-01 | git: 5d9ff103
+Harness,Containerized by default?,Container lifecycle,Default isolation mechanism,Notes
+OpenHands,Yes,"Long-running per conversation: on-demand container, idle-TTL stop (default 20 min) with transparent resume; enterprise adds idle pause, 12 h session cap, delete-after",Docker sandbox (default & recommended runtime),Agent server runs in-container; mounts bound what it sees
+SWE-agent,Yes,"Short-lived per task: container reset to clean state between attempts, torn down at task end",Docker container,Execution environment is a container by design
+Terminal-Bench harnesses,Yes,"Short-lived per trial: spin_up_terminal per trial, trial-scoped compose project, teardown after",Container per task,Benchmark definition requires isolation
+Codex CLI,"No container, but sandbox on by default",None locally (OS sandbox per command); cloud tasks get an ephemeral container/VM per task,"Seatbelt (macOS), bubblewrap+seccomp (Linux); network off in workspace-write","Constrains the host environment, not a container"
+Claude Code,No,None locally; cloud sessions run a VM for the session lifetime,OS sandbox opt-in (/sandbox; Seatbelt/bubblewrap); cloud sessions = Anthropic VMs,Sandbox covers shell commands only when enabled
+Cursor,Partial,Local: OS sandbox per command; cloud background agents: ephemeral container per task,OS sandbox in Auto-review mode (Seatbelt / Landlock+seccomp),Background cloud agents run containerized
+Gemini CLI,Opt-in,Opt-in container is session-scoped (lives while the CLI session lives),"-s / GEMINI_SANDBOX: Seatbelt, Docker, Podman, gVisor, LXC",Container available but not default
+OpenAI Agents SDK,Configurable,Configurable: Docker client per session/run or hosted sandbox; Unix-local adds nothing,SandboxRunConfig: Docker / hosted / Unix-local,Unix-local adds no confinement on Linux
+Kilo Code,No,n/a (no container by default),"OS sandbox exists, off by default",Approvals by default
+Cline / OpenCode / Goose / Aider / LangGraph,No,n/a (approvals/permissions only),Approvals / permissions only,Commands run in your shell; no isolation by default

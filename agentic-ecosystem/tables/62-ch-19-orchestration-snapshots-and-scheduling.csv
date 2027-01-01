@@ -1,0 +1,7 @@
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-01 | git: 5d9ff103"
+Strategy,What it optimizes,Cost / risk,Where it shows up
+Prefix-hash / locality routing,"TTFT + prefill FLOPS on repeated prefixes (system prompts, repo context)",Hotspotting on popular prefixes; affinity fights load balancing,vLLM/SGLang-class prefix caching; gateway-level consistent hashing
+Session affinity (sticky routing),Simplicity; keeps whole session on one replica,Imbalance under fan-out; failover loses KV state,Most managed endpoints; least sophisticated but cheapest to run
+Disaggregated KV store / transfer,"Migration without recomputation; pool-level KV tiering (HBM→DRAM→NVMe, Ch 14)",Network cost on >10 MB moves (bold arrows); consistency across replicas,Serving frameworks with KV connectors (Ch 22); RDMA/NVMe-of fabrics
+Pure load-based (no locality),Utilization; simplest scaling behavior,Worst TTFT under cache misses; pays full prefill repeatedly,Baseline for bake-offs; batch workloads with no repeat context
+Hierarchical (local L1 → peer → store),"Balance: hot prefixes stay local, cold KV evicts down-tier",Complexity; eviction policy tuning is ongoing ops work,Large fleets mixing Ch 18 families; the target state for this book's reference designs

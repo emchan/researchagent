@@ -1,0 +1,14 @@
+"# Table 4.1: The matrix: per 1M tokens, standard tier | section: tokenomics-the-cross-provider-price-landscape | generated_at: 2027-01-01 | git: 5d9ff103"
+Provider & tier,Input $/M,Output $/M,Cache read $/M,Source & fetch date
+"OpenAI gpt-6-luna (short, ≤272K)",0.10,0.50,0.01,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI gpt-6.2-sol (short),2.00,10.00,0.10,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI gpt-4o,2.50,10.00,1.25,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+OpenAI gpt-6.3-astra (short),8.00,40.00,0.40,"agentomics/sources/05-prices-openai.md, fetched 2026-12-22"
+Anthropic Claude Haiku 5.5 (prompts ≤100K),0.10,0.50,0.01,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Anthropic Claude Sonnet 5.5/5.6,2.00,10.00,0.10,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Anthropic Claude Opus 5.5/5.6,4.00,20.00,0.20,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Anthropic Claude Fable/Mythos 5.2,8.00,40.00,0.20,"platform.claude.com/docs/en/about-claude/pricing, fetched 2026-12-29"
+Google Gemini 3.8 Flash (through 2026-12-31),0.75,3.75,0.075,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"
+Google Gemini 4 Neon,3.00,15.00,0.15,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"
+Google Gemini 4 Carbon,4.00,20.00,0.20,"ai.google.dev/gemini-api/docs/pricing, fetched 2026-12-29"
+Self-hosted on rental silicon (this repo),measured,measured,measured,../token_ledger.json (update_token_ledger.py): actual cost is electricity only; see the root index token-ledger section

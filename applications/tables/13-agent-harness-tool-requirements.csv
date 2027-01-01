@@ -1,0 +1,8 @@
+# Agent + harness + tool requirements | section: agent-harness-tool-requirements | generated_at: 2027-01-01 | git: 5d9ff103
+Layer,Record,Failure mode if omitted
+Model,name + version + provider + date,board scores become unattributable
+Harness,"name + version (mini-swe-agent, Codex CLI, Claude Code…)",76.8 vs 98.2 spreads misread as model quality
+Tools/sandbox,"permissions, network policy, isolation tier",security results non-reproducible; sandbox-escape risk unmeasured
+Retrieval/web,"snapshot date, search provider, index freshness",deep-research scores drift silently
+Benchmark,task version + verifier revision + board,reward hacking and task rotation invalidate comparisons
+Trials,k trials + CI + pass^k where applicable,single-trial variance masquerades as progress

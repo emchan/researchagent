@@ -1,0 +1,8 @@
+# 9. Collective dispatch across machines: NCCL / RCCL all-reduce | section: 9-collective-dispatch-across-machines-nccl--rccl-all-reduce | generated_at: 2027-01-01 | git: 5d9ff103
+Boundary,Intra-node path,Cross-node path,Mechanism (source),Evidence
+GPU ↔ GPU data,"NVLink/NVSwitch, C2C, PCIe, XGMI peer access",—,"P2P transport; PATH_NVB/C2C/PIX/PXB/PHB, XGMI-as-NVL (RCCL)",source-backed (§9.3–9.4.1)
+GPU → host/NIC,—,"PCIe (PATH_P2C), rail aggregation (PATH_PXN)",host fifo buffers + GDR when registered,GDR source-backed; staging inferred (§9.4.2)
+CPU → NIC doorbell,—,proxy thread posts RDMA WRs,ibv_post_send QP writes (net_ib/p2p.cc:251),source-backed
+NIC ↔ NIC wire,—,IB/Ethernet fabric via switches,endpoints = QPs/CQs only; switch internals absent from source,vendor-doc-only / not checked
+Remote NIC → GPU,—,RDMA write lands in GPU/host memory,GDR (init.cc:713/717) or host-buffer flag,source-backed endpoints; fabric not checked
+Completion → host,stream event (§4.2),proxy CQ poll + stream event,progressOps (proxy.cc:801); WorkNCCL end event,source-backed

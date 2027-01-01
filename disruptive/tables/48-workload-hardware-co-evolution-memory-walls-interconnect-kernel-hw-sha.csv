@@ -1,0 +1,13 @@
+"# Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch | section: deepdive-10-workload-hardware-co-evolution | generated_at: 2027-01-01 | git: 5d9ff103"
+#,Source,URL,Type
+1,AI and Memory Wall (2024),https://arxiv.org/abs/2403.14123,arXiv
+2,Mind the Memory Gap: GPU bottlenecks in large-batch inference (2025),https://arxiv.org/abs/2503.08311,arXiv
+3,LLM Inference Unveiled: Survey and Roofline Model Insights (2024),https://arxiv.org/abs/2402.16363,arXiv
+4,BestServe: serving strategies with optimal goodput (2025),https://arxiv.org/abs/2506.05871,arXiv
+5,Challenges in Deploying Long-Context Transformers (2024),https://arxiv.org/abs/2405.08944,arXiv
+6,Prefill vs. Decode Bottlenecks: SRAM-frequency tradeoffs (2025),https://arxiv.org/abs/2512.22066,arXiv
+7,The New LLM Bottleneck: latent attention & MoE systems view (2025),https://arxiv.org/abs/2507.15465,arXiv
+8,CoMoE: democratizing MoE inference on commodity GPUs (2026),https://arxiv.org/abs/2610.09424,arXiv
+9,One-Sided Expert-Parallel All-to-All over NVLink (2026),https://arxiv.org/abs/2611.13188,arXiv
+10,Efficient Heterogeneous LLM Decoding with Model-Attention Disaggregation (2024),https://arxiv.org/abs/2405.01814,arXiv
+11,InfiniBand vs NVLink: when interconnect is the bottleneck (GMIC Cloud),https://www.gmicloud.ai/en/blog/infiniband-and-nvlink-when-interconnect-becomes-your-bottleneck,vendor blog

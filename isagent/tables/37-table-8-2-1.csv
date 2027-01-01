@@ -1,0 +1,16 @@
+# Table 8.2.1: | section: ch08 | generated_at: 2027-01-01 | git: 5d9ff103
+Feature,CDNA3 (MI300X),CDNA5 (MI450-class),Delta
+Matrix mnemonic naming,"V_MFMA_* (zero ""WMMA"" strings in the CDNA3 PDF)",V_WMMA_*,rename MFMA -> WMMA
+Wave width,wave64,wave32 (device supports only wave32),wave64 -> wave32
+MFMA/WMMA shapes,"4x4x4 / 16x16x{4,8,16,32} / 32x32x{1,2,4,8,16}","16x16x{4,32,64,128} / 32x16x128",shape space changed
+FP8/BF8 inputs,"V_MFMA_F32_16X16X32_FP8_FP8, _BF8_BF8, _BF8_FP8, _FP8_BF8, _FP8_FP8; 32x32x16 variants","V_WMMA_F32_16X16X64_FP8_FP8, K=128 variants",K widened (32->64/128)
+Block-scaled F4/F6/F8,(none),"V_WMMA_SCALE16_F32_16X16X128_F8F6F4, V_WMMA_SCALE_F32_16X16X128_F8F6F4, V_WMMA_SCALE16_F32_32X16X128_F4, V_WMMA_SCALE_F32_32X16X128_F4; scales E8M0/E5M3/E4M3",new (CDNA5)
+Sparse (2:4),2:4 sparsity (§7.4),V_SWMMAC_* sparse WMMA,present in both
+Tensor Data Mover,(none),"TDM: TENSOR_LOAD_TO_LDS / TENSOR_STORE_FROM_LDS, up to 5-D tensors, TENSORcnt / S_WAIT_TENSORCNT, D# descriptors (2 or 4 SGPR sets), LDS padding",new (CDNA5)
+Workgroup clusters,(none; device sync via GWS semaphores),"cluster barriers (IDs -3 user / -4 trap), cluster CWSR protocol (§5.6.6.1)",new (CDNA5)
+MWAIT,(none),"GLOBAL_LOAD_MONITOR_{B32,B64,B128}, FLAT_LOAD_MONITOR_*, S_MONITOR_SLEEP (L2 ""M"" tag, wake-all)",new (CDNA5)
+Named barriers,workgroup barrier signal/wait,named barriers 0-16 (S_BARRIER_INIT/JOIN/LEAVE) + cluster barriers,expanded
+Dot products,"V_DOT2 (F32_F16/I32_I16/U32_U16 + complex), V_DOT4 (I32_I8/U32_U8), V_DOT8 (I32_I4/U32_I4)","V_DOT4 (IU8/U8), V_DOT8 (IU4/U4)",V_DOT2 not listed for CDNA5 in the note
+Memory scope,memory scope / temporal control fields on buffer instrs (§9.1.10); relaxed consistency w/ ack ordering,"ISA SCOPE 4 levels: 0=WGP, 1=SE, 2=DEV, 3=SYS; acquire=INV, release=WB",scope model formalised
+Atomics,"BUFFER_ATOMIC_*, FLAT_ATOMIC_*, GLOBAL_ATOMIC_*, scalar atomics, LDS atomics, PK_ADD_F16","same families + BUFFER_ATOMIC_COND_SUB_U32 / _SUB_CLAMP_U32, PK_ADD_F16/BF16",CDNA5 adds conditional/clamped
+Doc extent,561 PDF pages (2025-08-05),832 PDF pages (2026-07-27),+271 pages

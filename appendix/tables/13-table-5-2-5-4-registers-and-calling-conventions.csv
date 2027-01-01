@@ -1,0 +1,11 @@
+# Table 5.2: 5.4 Registers and calling conventions | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: 5d9ff103
+Role,MIPS name,RISC-V ABI name,RISC-V number
+hardwired zero,$zero / $0,zero,x0
+return address,$ra / $31,ra,x1
+stack pointer,$sp / $29,sp,x2
+global pointer,$gp / $28,gp,x3
+thread pointer,—,tp,x4
+arguments,$a0–$a3,a0–a7,x10–x17
+return value,$v0–$v1,a0–a1 (by convention),x10–x11
+temporaries,$t0–$t9,t0–t6,"x5–x7, x28–x31"
+saved / callee,$s0–$s7,s1–s11,"x8–x9, x18–x27"

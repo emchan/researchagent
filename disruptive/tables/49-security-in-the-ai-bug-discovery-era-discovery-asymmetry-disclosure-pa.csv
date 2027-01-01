@@ -1,0 +1,12 @@
+"# Security in the AI-bug-discovery era: discovery asymmetry, disclosure & patch cadence, hardware implications | section: deepdive-11-security-ai-bug-discovery-era | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+CodeRover-S repair rate (OSS-Fuzz),52.4% of 588 vulns,arXiv:2411.03346
+CodeRover-S plausible-patch follow-up,"73.3% (33/45), 12 confirmed",ACM DL 3786880
+AIxCC finalist discovery,"28 vulns, 6 zero-days, 14 patched",arXiv:2509.07225
+CyberGym top-combo PoC success,"~20% (1,507 vulns, 188 projects)",arXiv:2506.02548
+CyberGym real-world impact,"34 zero-days, 18 incomplete patches",arXiv:2506.02548
+Orion human-effort reduction,46-204×,arXiv:2509.15195
+LLM fuzz-harness 3-shot success,87% C / 81% C++; 15 new vulns,arXiv:2512.03420
+AI-code vulnerable-sample rate,~8% (ChatGPT/DeepSeek) vs 5.55% human,arXiv:2508.21634
+AI GitHub files with ≥1 CWE,"12.1% (4,241 CWEs, 77 types)",arXiv:2510.26103
+LLM package-hallucination rate,33-52% (package-name prompts),arXiv:2509.20277

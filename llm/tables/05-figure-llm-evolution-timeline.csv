@@ -1,0 +1,7 @@
+# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: 5d9ff103
+Model / family,Context,Source
+GPT-3 (2020),"2,048 tokens","paper, arXiv:2005.14165"
+LLaMA 2 (2023),4K,"technical report, arXiv:2307.09288"
+LLaMA 3.1 (2024),128K,Meta report (as tabulated above)
+Hunyuan-Large (2024),256K,arXiv:2411.02265
+2026 frontier proprietary,tiered by price/offer; [not-checked] per vendor page,—

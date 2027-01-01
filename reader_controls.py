@@ -715,6 +715,42 @@ def layout_tabs_to_sidebar(extra=""):
 
 # ------------------------------------------------------------------ inject ----
 
+def _jsonld(html):
+    """Minimal JSON-LD (schema.org WebPage) for the knowledge base.
+
+    Date is extracted from the page's own generation stamp when present
+    (build footers, aihw attribution, root index, isagent meta) — never from
+    content dates. Omitted when no stamp exists (e.g. disruptive).
+    """
+    import json as _json
+    m = re.search(r"<title>(.*?)</title>", html, re.S)
+    if not m:
+        return ""
+    title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    date = None
+    body = html[html.find("</title>"):]  # never read dates out of <title>
+    for pat in (r"\(model [^,]+,\s*(\d{4}-\d{2}-\d{2})\)",
+                r"<strong>Date:</strong>\s*(\d{4}-\d{2}-\d{2})",
+                r"Generation date:</strong>\s*(\d{4}-\d{2}-\d{2})",
+                r"·\s*(\d{4}-\d{2}-\d{2})\s*·"):
+        mm = re.search(pat, body)
+        if mm:
+            date = mm.group(1)
+            break
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "inLanguage": "en",
+        "isPartOf": {"@type": "WebSite", "name": "researchagent",
+                     "url": "https://emchan.github.io/researchagent/"},
+        "creator": {"@type": "Organization", "name": "researchagent"},
+    }
+    if date:
+        ld["dateGenerated"] = date
+    return '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + "</script>\n"
+
+
 def inject(html, family, light, dark, default_layout=None, layout_css="",
            controls_anchor=None):
     """Inject the full control set into a complete HTML document string.
@@ -774,7 +810,7 @@ def inject(html, family, light, dark, default_layout=None, layout_css="",
              + '@media (prefers-color-scheme: dark){html[data-theme="auto"]{'
                + _v(dark) + 'color-scheme:dark;}}'
              + "</style>")
-    html = html.replace("</head>", style + "</head>", 1)
+    html = html.replace("</head>", _jsonld(html) + style + "</head>", 1)
     # 3) controls markup inside the header (or top of body)
     controls = controls_html(layout)
     if controls_anchor and controls_anchor in html:

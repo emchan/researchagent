@@ -1,0 +1,9 @@
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 5d9ff103
+Framework Layer,Kernel Component,AI Projects Consumed / Provided,Notes
+Compute Acceleration framework,drivers/accel/ (DRM_ACCEL),all AI accelerator drivers,"Provides shared allocator, scheduler, GEM/shmem, FW loader, fault isolation"
+AMD AI Engine,"drivers/accel/amdxdna/ (DRM_ACCEL_AMDXDNA, module amdxdna)","sglang, vllm (via DeepEP/DeepGEMM), deepspeed, pytorch (ROCm/ROCm-NPU)","NPU integrated into AMD client CPUs (Ryzen AI series, e.g. Strix Point, Gorgon Point); selected for ML workloads"
+Intel NPU,"drivers/accel/ivpu/ (DRM_ACCEL_IVPU, module intel_vpu)","transformers (via oneCCL/XLA), deepspeed, diffusers, tgi (inference), pytorch (via ipex/oneDNN)",NPU (formerly VPU) for inference on Meteor Lake+; vision + DL
+Arm Ethos-U,drivers/accel/ethosu/ (DRM_ACCEL_ARM_ETHOSU),Arm-based AI inference (e.g. Qualcomm Snapdragon AI),Ethos-U65/U85 NPU for DL inference
+Qualcomm Cloud AI,"drivers/accel/qaic/ (DRM_ACCEL_QAIC, module qaic)","sglang, tgi, deepspeed (Cloud AI accelerators)",PCIe cards for DL inference; IOCTL workload submission
+Rocket / Rockchip NPU,drivers/accel/rocket/ (DRM_ACCEL_ROCKET),"sglang, deepspeed (via RKNPU), llama-cpp (via RKNN)",NPU inference acceleration; interface via include/uapi/drm/rocket_accel.h via Mesa3D Rocket driver
+HabanaLabs AI,drivers/accel/habanalabs/ (DRM_ACCEL_HABANALABS),"tgi, deepspeed, transformers (Gaudi)",AIP PCIe cards for DL inference/training; IOCTL + GEM allocator

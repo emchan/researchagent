@@ -1,0 +1,21 @@
+# Table 8.3.1: | section: ch08 | generated_at: 2027-01-01 | git: 5d9ff103
+Category,Forms
+Vector Arithmetic,597
+Comparison,316
+Vector Packed Arithmetic,279
+Scalar Arithmetic,239
+LDS / Data Share,233
+Buffer Memory,182
+Image / Texture Memory,142
+Flat Memory,128
+Scalar Memory,110
+Vector/Global Memory,101
+Branch & Control,67
+Scratch Memory,29
+Vector Interpolation,6
+LDS Direct / Parameter Fetch,4
+Lane Operations,3
+Atomics,2
+Barriers,1
+Export,2
+Matrix Core Operations,1

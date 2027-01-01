@@ -1,0 +1,14 @@
+# Table 2.4.1: | section: ch02 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,S-int,S-fp,Vec,Mat,Move,Mem,Sync,Ctrl,State
+x86-64,yes,yes,yes,yes (AMX),yes,yes,yes,yes,yes
+AArch64,yes,yes,yes,yes (SME/I8MM),yes,yes,yes (LSE),yes,yes
+RISC-V,yes,yes,yes (V),TG (not ratified),yes,yes,yes (A),yes,yes
+POWER,yes,yes,yes (VSX),yes (MMA),yes,yes,yes (LR/SC),yes,yes
+s390x,yes,yes,yes,no dedicated,yes,yes,partial,yes,yes
+NVIDIA GPU,yes,yes,yes,yes (MMA),yes,yes,yes,yes,yes
+AMD GPU,yes,yes,yes,yes (MFMA/WMMA),yes,yes,yes,yes,yes
+Intel Xe,yes,yes,yes,yes (DPAS),yes,yes,yes,yes,yes
+Apple Metal,yes,yes,yes,yes (sgm),yes,yes,yes,yes,partial
+Adreno/Mali/PowerVR/MUSA,yes,yes,yes,yes,yes,yes,yes,yes,partial
+Hexagon,yes,yes,yes (HVX/HLX),yes (HMX),yes,yes,partial,yes,partial
+Ethos-U / TPU / Neuron / Ascend / Gaudi / Tenstorrent / ANE / RKNPU / XDNA / Intel NPU,partial,partial,partial,partial,partial,partial,partial,partial,partial

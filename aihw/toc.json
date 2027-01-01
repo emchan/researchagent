@@ -1,0 +1,433 @@
+{
+ "project": "aihw",
+ "title": "AI Hardware Deep-Dive 2026",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "executive-summary",
+   "title": "Executive Summary",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Major Design Archetypes Infographic",
+     "id": "major-design-archetypes-infographic"
+    },
+    {
+     "level": 3,
+     "text": "2026 Hardware Snapshot",
+     "id": "2026-hardware-snapshot"
+    },
+    {
+     "level": 3,
+     "text": "Documentation vs. Verification Status",
+     "id": "documentation-vs-verification-status"
+    }
+   ]
+  },
+  {
+   "id": "taxonomy",
+   "title": "AI Hardware Taxonomy",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Accelerator Classes",
+     "id": "accelerator-classes"
+    },
+    {
+     "level": 3,
+     "text": "Deployment Segments",
+     "id": "deployment-segments"
+    }
+   ]
+  },
+  {
+   "id": "systolic-arrays",
+   "title": "Systolic Arrays & Matrix Engines",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Systolic Array Dataflow",
+     "id": "systolic-array-dataflow"
+    },
+    {
+     "level": 3,
+     "text": "Matrix Engine Comparison",
+     "id": "matrix-engine-comparison"
+    },
+    {
+     "level": 3,
+     "text": "Numerics and Precision",
+     "id": "numerics-and-precision"
+    }
+   ]
+  },
+  {
+   "id": "vector-scalar",
+   "title": "Vector, Scalar, Control, Sparsity, Attention, KV-Cache Hardware",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Hardware vs. Software Features",
+     "id": "hardware-vs-software-features"
+    },
+    {
+     "level": 3,
+     "text": "KV-Cache Hardware Considerations",
+     "id": "kv-cache-hardware-considerations"
+    }
+   ]
+  },
+  {
+   "id": "on-chip-memory",
+   "title": "On-Chip Memory",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Memory Hierarchy Comparison",
+     "id": "memory-hierarchy-comparison"
+    },
+    {
+     "level": 3,
+     "text": "Memory Types and Use Cases",
+     "id": "memory-types-and-use-cases"
+    }
+   ]
+  },
+  {
+   "id": "memory-controllers",
+   "title": "Memory Controllers",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Memory Technology Comparison",
+     "id": "memory-technology-comparison"
+    },
+    {
+     "level": 3,
+     "text": "Memory Controller Features",
+     "id": "memory-controller-features"
+    }
+   ]
+  },
+  {
+   "id": "coherence",
+   "title": "Coherence + Memory Ordering + Data Exclusivity",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Coherence Protocols",
+     "id": "coherence-protocols"
+    },
+    {
+     "level": 3,
+     "text": "Memory Ordering and Fences",
+     "id": "memory-ordering-and-fences"
+    },
+    {
+     "level": 3,
+     "text": "Data Exclusivity and Races",
+     "id": "data-exclusivity-and-races"
+    }
+   ]
+  },
+  {
+   "id": "coherence-matrix",
+   "title": "Coherence & Memory-Ordering Matrix",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How to read this matrix",
+     "id": "how-to-read-this-matrix"
+    },
+    {
+     "level": 3,
+     "text": "Migration and page interaction",
+     "id": "migration-and-page-interaction"
+    }
+   ]
+  },
+  {
+   "id": "page-size",
+   "title": "Page-size + Address-Translation + Migration Matrix",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Address Translation and Migration",
+     "id": "address-translation-and-migration"
+    },
+    {
+     "level": 3,
+     "text": "TLB reach arithmetic (estimate — arithmetic shown)",
+     "id": "tlb-reach-arithmetic-estimate-arithmetic-shown"
+    }
+   ]
+  },
+  {
+   "id": "interconnect",
+   "title": "CPU-Device + Device-Device Interconnect Bandwidth & Bottlenecks",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Interconnect Comparison",
+     "id": "interconnect-comparison"
+    },
+    {
+     "level": 3,
+     "text": "Bottleneck Mitigation Strategies",
+     "id": "bottleneck-mitigation-strategies"
+    }
+   ]
+  },
+  {
+   "id": "master-memory",
+   "title": "Master Memory-Technology Comparison",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Memory Technology Distinctions",
+     "id": "memory-technology-distinctions"
+    }
+   ]
+  },
+  {
+   "id": "hbm-wafer-tax",
+   "title": "HBM Wafer-Area Tax: why HBM burns more silicon per bit than DDR/GDDR",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Where the extra silicon goes",
+     "id": "where-the-extra-silicon-goes"
+    },
+    {
+     "level": 3,
+     "text": "Nuance: what the tax buys",
+     "id": "nuance-what-the-tax-buys"
+    }
+   ]
+  },
+  {
+   "id": "perf-counters",
+   "title": "Performance-Counter Type Comparison",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Counter Catalog (detailed list)",
+     "id": "counter-catalog-detailed-list"
+    },
+    {
+     "level": 3,
+     "text": "Counter Features and Limitations",
+     "id": "counter-features-and-limitations"
+    }
+   ]
+  },
+  {
+   "id": "foundry",
+   "title": "Logic-Cell/Foundry/Physical-Design/Reliability Matrix",
+   "headings": [
+    {
+     "level": 3,
+     "text": "What ships on what node (2026 snapshot)",
+     "id": "what-ships-on-what-node-2026-snapshot"
+    },
+    {
+     "level": 3,
+     "text": "Physical Design and Reliability",
+     "id": "physical-design-and-reliability"
+    },
+    {
+     "level": 3,
+     "text": "Yield, aging, and the cost of a node",
+     "id": "yield-aging-and-the-cost-of-a-node"
+    }
+   ]
+  },
+  {
+   "id": "thermal",
+   "title": "Thermal/Power/Density/Reticle/Yield",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "Thermal and Power",
+     "id": "thermal-and-power"
+    },
+    {
+     "level": 3,
+     "text": "Density and Reticle",
+     "id": "density-and-reticle"
+    },
+    {
+     "level": 3,
+     "text": "Yield, Defects, and Test",
+     "id": "yield-defects-and-test"
+    },
+    {
+     "level": 3,
+     "text": "Performance-per-X Metrics",
+     "id": "performance-per-x-metrics"
+    }
+   ]
+  },
+  {
+   "id": "acceptance-tools",
+   "title": "Hardware-Failure & Acceptance Tools",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "NUMA / Chiplet / NIC Diagnostics Quick Reference",
+     "id": "numa-chiplet-nic-diagnostics-quick-reference"
+    }
+   ]
+  },
+  {
+   "id": "neural-branch-prediction",
+   "title": "Neural branch predictors (NVIDIA Vera \"Olympus\") — which workloads benefit",
+   "headings": []
+  },
+  {
+   "id": "cross-project",
+   "title": "Cross-Project Implications",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    },
+    {
+     "level": 3,
+     "text": "How conflicts and layer boundaries are handled",
+     "id": "how-conflicts-and-layer-boundaries-are-handled"
+    }
+   ]
+  },
+  {
+   "id": "compiler-notes",
+   "title": "Compiler & toolchain support notes (GCC / LLVM / Clang)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "NVIDIA (CUDA / PTX)",
+     "id": "nvidia-cuda-ptx"
+    },
+    {
+     "level": 3,
+     "text": "AMD (ROCm / HIP)",
+     "id": "amd-rocm-hip"
+    },
+    {
+     "level": 3,
+     "text": "Intel (SYCL / oneAPI)",
+     "id": "intel-sycl-oneapi"
+    },
+    {
+     "level": 3,
+     "text": "Apple (Metal)",
+     "id": "apple-metal"
+    },
+    {
+     "level": 3,
+     "text": "Google (TPU)",
+     "id": "google-tpu"
+    },
+    {
+     "level": 3,
+     "text": "GCC's general role",
+     "id": "gcc-s-general-role"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "References + Evidence Appendix",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Evidence Vocabulary",
+     "id": "evidence-vocabulary"
+    },
+    {
+     "level": 3,
+     "text": "ISA / Programming-Model References",
+     "id": "isa-programming-model-references"
+    },
+    {
+     "level": 3,
+     "text": "Web Sources (fact base, accessed 2026-12-08 per PROGRESS.md unless noted)",
+     "id": "web-sources-fact-base-accessed-2026-12-08-per-progress-md-unless-noted"
+    }
+   ]
+  },
+  {
+   "id": "gaps",
+   "title": "Honest Gaps — What Could Not Be Checked",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key Takeaways",
+     "id": "key-takeaways"
+    }
+   ]
+  }
+ ]
+}

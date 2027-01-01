@@ -1,0 +1,446 @@
+{
+ "project": "appendix",
+ "title": "Appendix — researchagent moved deep-dives",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse",
+   "title": "1. Compilers that optimize for hardware: LLVM, MLIR, Neuron, CUTLASS, XLA, TensorRT — and what they can fuse",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "The universal optimization pipeline (what every compiler does)",
+     "id": "the-universal-optimization-pipeline-what-every-compiler-does"
+    },
+    {
+     "level": 3,
+     "text": "LLVM: the generic middle-end + target backends",
+     "id": "llvm-the-generic-middle-end-target-backends"
+    },
+    {
+     "level": 3,
+     "text": "MLIR: dialects as typed layers, Linalg as the fusion contract",
+     "id": "mlir-dialects-as-typed-layers-linalg-as-the-fusion-contract"
+    },
+    {
+     "level": 3,
+     "text": "AWS Neuron Compiler (neuronx-cc): graph fusion + explicit NKI tiling",
+     "id": "aws-neuron-compiler-neuronx-cc-graph-fusion-explicit-nki-tiling"
+    },
+    {
+     "level": 3,
+     "text": "CUTLASS: template GEMM + Epilogue Visitor Trees (EVT)",
+     "id": "cutlass-template-gemm-epilogue-visitor-trees-evt"
+    },
+    {
+     "level": 3,
+     "text": "XLA: instruction fusion + layout assignment as the fusion gate",
+     "id": "xla-instruction-fusion-layout-assignment-as-the-fusion-gate"
+    },
+    {
+     "level": 3,
+     "text": "TensorRT: a pattern-matched layer-fusion catalog",
+     "id": "tensorrt-a-pattern-matched-layer-fusion-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Triton / torch.compile (Inductor) — the cross-link",
+     "id": "triton-torch-compile-inductor-the-cross-link"
+    },
+    {
+     "level": 3,
+     "text": "What can fuse, and what cannot — the unified picture",
+     "id": "what-can-fuse-and-what-cannot-the-unified-picture"
+    }
+   ]
+  },
+  {
+   "id": "2-networking-and-collectives-how-many-gpus-act-like-one",
+   "title": "2. Networking and collectives: how many GPUs act like one",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Bandwidth and latency: the pipe and the wait",
+     "id": "bandwidth-and-latency-the-pipe-and-the-wait"
+    },
+    {
+     "level": 3,
+     "text": "Topologies: who can talk to whom directly",
+     "id": "topologies-who-can-talk-to-whom-directly"
+    },
+    {
+     "level": 3,
+     "text": "Messaging vs memory semantics",
+     "id": "messaging-vs-memory-semantics"
+    },
+    {
+     "level": 3,
+     "text": "Collectives: the group conversations",
+     "id": "collectives-the-group-conversations"
+    },
+    {
+     "level": 4,
+     "text": "Worked example: an all-reduce sum on 4 ranks",
+     "id": "worked-example-an-all-reduce-sum-on-4-ranks"
+    },
+    {
+     "level": 4,
+     "text": "Worked example: reduce-scatter on 4 ranks",
+     "id": "worked-example-reduce-scatter-on-4-ranks"
+    },
+    {
+     "level": 3,
+     "text": "How parallelism maps to collectives",
+     "id": "how-parallelism-maps-to-collectives"
+    },
+    {
+     "level": 3,
+     "text": "Tensor parallel, in one picture",
+     "id": "tensor-parallel-in-one-picture"
+    },
+    {
+     "level": 4,
+     "text": "Worked example: one tensor-parallel MLP on 2 ranks",
+     "id": "worked-example-one-tensor-parallel-mlp-on-2-ranks"
+    },
+    {
+     "level": 3,
+     "text": "MoE dispatch and combine",
+     "id": "moe-dispatch-and-combine"
+    },
+    {
+     "level": 4,
+     "text": "Worked example: MoE dispatch/combine is two all-to-alls back to back",
+     "id": "worked-example-moe-dispatch-combine-is-two-all-to-alls-back-to-back"
+    },
+    {
+     "level": 3,
+     "text": "KV transfer and prefill/decode disaggregation",
+     "id": "kv-transfer-and-prefill-decode-disaggregation"
+    },
+    {
+     "level": 3,
+     "text": "Questions to test yourself",
+     "id": "questions-to-test-yourself"
+    },
+    {
+     "level": 3,
+     "text": "Where to go next",
+     "id": "where-to-go-next"
+    }
+   ]
+  },
+  {
+   "id": "3-network-topology-fat-tree-dragonfly-torus--and-what-they-mean-for-collectives-training-moe",
+   "title": "3. Network topology: fat tree, dragonfly, torus — and what they mean for collectives, training, MoE",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "The topology zoo",
+     "id": "the-topology-zoo"
+    },
+    {
+     "level": 3,
+     "text": "Topology → collective: who is cheap, who is ruinous",
+     "id": "topology-collective-who-is-cheap-who-is-ruinous"
+    },
+    {
+     "level": 3,
+     "text": "What it means for training",
+     "id": "what-it-means-for-training"
+    },
+    {
+     "level": 3,
+     "text": "What it means for MoE inference",
+     "id": "what-it-means-for-moe-inference"
+    },
+    {
+     "level": 3,
+     "text": "Other applications, same lens",
+     "id": "other-applications-same-lens"
+    }
+   ]
+  },
+  {
+   "id": "4-gvisor-vs-user-mode-linux-two-userspace-kernels-two-resource-models",
+   "title": "4. gVisor vs User Mode Linux: two userspace kernels, two resource models",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "What UML does",
+     "id": "what-uml-does"
+    },
+    {
+     "level": 3,
+     "text": "What gVisor does",
+     "id": "what-gvisor-does"
+    },
+    {
+     "level": 3,
+     "text": "Where the boundaries sit",
+     "id": "where-the-boundaries-sit"
+    },
+    {
+     "level": 3,
+     "text": "Which to pick",
+     "id": "which-to-pick"
+    },
+    {
+     "level": 3,
+     "text": "Sources",
+     "id": "sources"
+    }
+   ]
+  },
+  {
+   "id": "5-textbook-cpus-mips-and-risc-v",
+   "title": "5. Textbook CPUs: MIPS and RISC-V",
+   "headings": [
+    {
+     "level": 3,
+     "text": "5.1 The RISC idea, in one paragraph",
+     "id": "5-1-the-risc-idea-in-one-paragraph"
+    },
+    {
+     "level": 3,
+     "text": "5.2 The five-stage pipeline",
+     "id": "5-2-the-five-stage-pipeline"
+    },
+    {
+     "level": 3,
+     "text": "5.3 Instruction encoding: MIPS vs RISC-V",
+     "id": "5-3-instruction-encoding-mips-vs-risc-v"
+    },
+    {
+     "level": 3,
+     "text": "5.4 Registers and calling conventions",
+     "id": "5-4-registers-and-calling-conventions"
+    },
+    {
+     "level": 3,
+     "text": "5.5 MIPS: the architecture that taught a generation",
+     "id": "5-5-mips-the-architecture-that-taught-a-generation"
+    },
+    {
+     "level": 3,
+     "text": "5.6 RISC-V: the open standard",
+     "id": "5-6-risc-v-the-open-standard"
+    },
+    {
+     "level": 3,
+     "text": "5.7 What a real RISC-V program looks like",
+     "id": "5-7-what-a-real-risc-v-program-looks-like"
+    },
+    {
+     "level": 3,
+     "text": "5.8 Check yourself",
+     "id": "5-8-check-yourself"
+    },
+    {
+     "level": 3,
+     "text": "5.9 The five stages, one at a time",
+     "id": "5-9-the-five-stages-one-at-a-time"
+    },
+    {
+     "level": 3,
+     "text": "5.10 The circuits under the stages",
+     "id": "5-10-the-circuits-under-the-stages"
+    },
+    {
+     "level": 3,
+     "text": "5.11 Dual- and multi-sourcing",
+     "id": "5-11-dual-and-multi-sourcing"
+    },
+    {
+     "level": 3,
+     "text": "Takeaways — Ch 14",
+     "id": "takeaways-ch-14"
+    }
+   ]
+  },
+  {
+   "id": "6-a-textbook-open-source-gpu-vortex",
+   "title": "6. A textbook open-source GPU: Vortex",
+   "headings": [
+    {
+     "level": 3,
+     "text": "6.1 What Vortex is",
+     "id": "6-1-what-vortex-is"
+    },
+    {
+     "level": 3,
+     "text": "6.2 The six instructions that make it a GPU",
+     "id": "6-2-the-six-instructions-that-make-it-a-gpu"
+    },
+    {
+     "level": 3,
+     "text": "6.3 The execution model, side by side",
+     "id": "6-3-the-execution-model-side-by-side"
+    },
+    {
+     "level": 3,
+     "text": "6.4 Memory hierarchy",
+     "id": "6-4-memory-hierarchy"
+    },
+    {
+     "level": 3,
+     "text": "6.5 The system stack, end to end",
+     "id": "6-5-the-system-stack-end-to-end"
+    },
+    {
+     "level": 3,
+     "text": "6.6 A kernel, and the same kernel in CUDA",
+     "id": "6-6-a-kernel-and-the-same-kernel-in-cuda"
+    },
+    {
+     "level": 3,
+     "text": "6.7 Why a \"textbook GPU\" matters",
+     "id": "6-7-why-a-textbook-gpu-matters"
+    },
+    {
+     "level": 3,
+     "text": "6.8 Check yourself",
+     "id": "6-8-check-yourself"
+    },
+    {
+     "level": 3,
+     "text": "6.9 Inside a Vortex core: functional units and the pipeline",
+     "id": "6-9-inside-a-vortex-core-functional-units-and-the-pipeline"
+    },
+    {
+     "level": 3,
+     "text": "6.10 Dispatch and scheduling",
+     "id": "6-10-dispatch-and-scheduling"
+    },
+    {
+     "level": 3,
+     "text": "6.11 Memory access and host interaction",
+     "id": "6-11-memory-access-and-host-interaction"
+    },
+    {
+     "level": 3,
+     "text": "6.12 Dual- and multi-sourcing",
+     "id": "6-12-dual-and-multi-sourcing"
+    },
+    {
+     "level": 3,
+     "text": "Takeaways — Ch 15",
+     "id": "takeaways-ch-15"
+    }
+   ]
+  },
+  {
+   "id": "7-quantum-computing-different-rules-different-shaped-problems",
+   "title": "7. Quantum computing: different rules, different-shaped problems",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The one-sentence idea",
+     "id": "the-one-sentence-idea"
+    },
+    {
+     "level": 3,
+     "text": "Bits vs qubits: the spinning-coin picture",
+     "id": "bits-vs-qubits-the-spinning-coin-picture"
+    },
+    {
+     "level": 3,
+     "text": "Why quantum machines are so hard to build",
+     "id": "why-quantum-machines-are-so-hard-to-build"
+    },
+    {
+     "level": 3,
+     "text": "The algorithms that matter, in plain words",
+     "id": "the-algorithms-that-matter-in-plain-words"
+    },
+    {
+     "level": 3,
+     "text": "Relation to AI: complements, not replacements",
+     "id": "relation-to-ai-complements-not-replacements"
+    },
+    {
+     "level": 3,
+     "text": "Relation to crypto: the concrete deadline",
+     "id": "relation-to-crypto-the-concrete-deadline"
+    },
+    {
+     "level": 3,
+     "text": "Who the big players are, and what they do [reported]",
+     "id": "who-the-big-players-are-and-what-they-do-reported"
+    },
+    {
+     "level": 3,
+     "text": "Potential applications, honestly ranked",
+     "id": "potential-applications-honestly-ranked"
+    }
+   ]
+  },
+  {
+   "id": "8-hardware-memory-tagging-locks-and-keys-for-memory-safety",
+   "title": "8. Hardware memory tagging: locks and keys for memory safety",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Why hardware is being asked to help",
+     "id": "why-hardware-is-being-asked-to-help"
+    },
+    {
+     "level": 3,
+     "text": "The lock-and-key model",
+     "id": "the-lock-and-key-model"
+    },
+    {
+     "level": 3,
+     "text": "Arm MTE: what already ships",
+     "id": "arm-mte-what-already-ships"
+    },
+    {
+     "level": 3,
+     "text": "From LAM to ChkTag to MTT",
+     "id": "from-lam-to-chktag-to-mtt"
+    },
+    {
+     "level": 3,
+     "text": "How MTT works (spec mechanics)",
+     "id": "how-mtt-works-spec-mechanics"
+    },
+    {
+     "level": 3,
+     "text": "MTE and MTT side by side",
+     "id": "mte-and-mtt-side-by-side"
+    },
+    {
+     "level": 3,
+     "text": "Status, gaps, and what is honestly unknown",
+     "id": "status-gaps-and-what-is-honestly-unknown"
+    },
+    {
+     "level": 3,
+     "text": "Sources",
+     "id": "sources"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,891 @@
+{
+ "project": "tensorverify",
+ "title": "Tensor Kernel Formal Verification — Survey and Assessment",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "abstract",
+   "title": "Abstract",
+   "headings": []
+  },
+  {
+   "id": "executive-summary-mdash-interactive-overview",
+   "title": "Executive summary — interactive overview",
+   "headings": [
+    {
+     "level": 3,
+     "text": "TensorLean",
+     "id": "tensorlean"
+    },
+    {
+     "level": 3,
+     "text": "TxVerify",
+     "id": "txverify"
+    },
+    {
+     "level": 3,
+     "text": "SentryWard",
+     "id": "sentryward"
+    },
+    {
+     "level": 3,
+     "text": "cuda-oxide",
+     "id": "cuda-oxide"
+    },
+    {
+     "level": 3,
+     "text": "MojoProof",
+     "id": "mojoproof"
+    },
+    {
+     "level": 3,
+     "text": "lean_kernel_verify",
+     "id": "leankernelverify"
+    },
+    {
+     "level": 3,
+     "text": "Cross-hardware applicability",
+     "id": "cross-hardware-applicability"
+    },
+    {
+     "level": 3,
+     "text": "PTX vs. SASS",
+     "id": "ptx-vs-sass"
+    },
+    {
+     "level": 3,
+     "text": "model × lowering × silicon",
+     "id": "model-lowering-silicon"
+    },
+    {
+     "level": 3,
+     "text": "NVIDIA PTX / SASS",
+     "id": "nvidia-ptx-sass"
+    },
+    {
+     "level": 3,
+     "text": "AMD CDNA 3 / 5",
+     "id": "amd-cdna-3-5"
+    },
+    {
+     "level": 3,
+     "text": "Intel vISA / AMX",
+     "id": "intel-visa-amx"
+    },
+    {
+     "level": 3,
+     "text": "AWS Trainium",
+     "id": "aws-trainium"
+    },
+    {
+     "level": 3,
+     "text": "Google TPU",
+     "id": "google-tpu"
+    },
+    {
+     "level": 3,
+     "text": "Arm SME",
+     "id": "arm-sme"
+    },
+    {
+     "level": 3,
+     "text": "Arm SME",
+     "id": "arm-sme"
+    },
+    {
+     "level": 3,
+     "text": "Intel Xeon AMX",
+     "id": "intel-xeon-amx"
+    },
+    {
+     "level": 3,
+     "text": "AMD CDNA 3 / 5",
+     "id": "amd-cdna-3-5"
+    },
+    {
+     "level": 3,
+     "text": "Intel vISA",
+     "id": "intel-visa"
+    },
+    {
+     "level": 3,
+     "text": "NVIDIA PTX (→ SASS)",
+     "id": "nvidia-ptx-sass"
+    },
+    {
+     "level": 3,
+     "text": "AWS Trainium",
+     "id": "aws-trainium"
+    },
+    {
+     "level": 3,
+     "text": "Google TPU",
+     "id": "google-tpu"
+    },
+    {
+     "level": 3,
+     "text": "Other systolic arrays",
+     "id": "other-systolic-arrays"
+    }
+   ]
+  },
+  {
+   "id": "1-introduction-and-guiding-questions",
+   "title": "1. Introduction and guiding questions",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 1",
+     "id": "key-takeaways-section-1"
+    }
+   ]
+  },
+  {
+   "id": "2-what-the-instruction-sets-support",
+   "title": "2. What the instruction sets support",
+   "headings": [
+    {
+     "level": 3,
+     "text": "2.1 NVIDIA PTX: the reference case",
+     "id": "2-1-nvidia-ptx-the-reference-case"
+    },
+    {
+     "level": 3,
+     "text": "2.2 AMD CDNA: MI300X and MI455X",
+     "id": "2-2-amd-cdna-mi300x-and-mi455x"
+    },
+    {
+     "level": 3,
+     "text": "2.3 TPU, Trainium, and other systolic arrays",
+     "id": "2-3-tpu-trainium-and-other-systolic-arrays"
+    },
+    {
+     "level": 3,
+     "text": "2.4 Intel GPUs (vISA), Xeon AMX, and Arm SME",
+     "id": "2-4-intel-gpus-visa-xeon-amx-and-arm-sme"
+    },
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 2",
+     "id": "key-takeaways-section-2"
+    }
+   ]
+  },
+  {
+   "id": "3-approaches-used-to-abstract-the-hardware-capabilities",
+   "title": "3. Approaches used to abstract the hardware capabilities",
+   "headings": [
+    {
+     "level": 3,
+     "text": "3.1 Layer 1 — a mechanized semantics of a stable ISA fragment",
+     "id": "3-1-layer-1-a-mechanized-semantics-of-a-stable-isa-fragment"
+    },
+    {
+     "level": 3,
+     "text": "3.2 Layer 2 — a concurrency model that tames interleavings",
+     "id": "3-2-layer-2-a-concurrency-model-that-tames-interleavings"
+    },
+    {
+     "level": 3,
+     "text": "3.3 Layer 3 — tensor-level specifications decoupled from layouts",
+     "id": "3-3-layer-3-tensor-level-specifications-decoupled-from-layouts"
+    },
+    {
+     "level": 3,
+     "text": "3.4 Layer 4 — numerical semantics: reals first, then bounded round-off",
+     "id": "3-4-layer-4-numerical-semantics-reals-first-then-bounded-round-off"
+    },
+    {
+     "level": 3,
+     "text": "3.5 Trust boundaries compared",
+     "id": "3-5-trust-boundaries-compared"
+    },
+    {
+     "level": 3,
+     "text": "3.6 Worked mathematical examples (interactive)",
+     "id": "3-6-worked-mathematical-examples-interactive"
+    },
+    {
+     "level": 3,
+     "text": "3.7 Representative code samples",
+     "id": "3-7-representative-code-samples"
+    }
+   ]
+  },
+  {
+   "id": "code-samples-formal-verification-of-tensor-kernels",
+   "title": "Code samples: formal verification of tensor kernels",
+   "headings": []
+  },
+  {
+   "id": "spir-v-port-tensorlean",
+   "title": "SPIR-V port (TensorLean)",
+   "headings": []
+  },
+  {
+   "id": "summary",
+   "title": "Summary",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1. TensorLean kernel specification (operator library import + spec)",
+     "id": "1-tensorlean-kernel-specification-operator-library-import-spec"
+    },
+    {
+     "level": 3,
+     "text": "2. Happens-before relation (inductive definition)",
+     "id": "2-happens-before-relation-inductive-definition"
+    },
+    {
+     "level": 3,
+     "text": "3. Data-race predicate",
+     "id": "3-data-race-predicate"
+    },
+    {
+     "level": 3,
+     "text": "4. Correctness_PTX: the top-level kernel correctness predicate",
+     "id": "4-correctnessptx-the-top-level-kernel-correctness-predicate"
+    },
+    {
+     "level": 3,
+     "text": "5. mbarrier synchronization predicates (arrive/TMA/wgmma)",
+     "id": "5-mbarrier-synchronization-predicates-arrive-tma-wgmma"
+    },
+    {
+     "level": 3,
+     "text": "6. mbar_full_sync / mbar_empty_sync / bar_AppendKV_sync / append_kv_correct",
+     "id": "6-mbarfullsync-mbaremptysync-barappendkvsync-appendkvcorrect"
+    },
+    {
+     "level": 3,
+     "text": "7. writes_in_outputs lemma",
+     "id": "7-writesinoutputs-lemma"
+    },
+    {
+     "level": 3,
+     "text": "8. ex2_approx axiom (floating-point approximation)",
+     "id": "8-ex2approx-axiom-floating-point-approximation"
+    },
+    {
+     "level": 3,
+     "text": "9. PTX snippet (mul.f32 etc.)",
+     "id": "9-ptx-snippet-mul-f32-etc"
+    },
+    {
+     "level": 3,
+     "text": "10. CUDA append_kv kernel (half-precision KV cache append)",
+     "id": "10-cuda-appendkv-kernel-half-precision-kv-cache-append"
+    },
+    {
+     "level": 3,
+     "text": "11. Producer/consumer warp pipeline (CUDA)",
+     "id": "11-producer-consumer-warp-pipeline-cuda"
+    },
+    {
+     "level": 3,
+     "text": "12. Triton-style tiled loop",
+     "id": "12-triton-style-tiled-loop"
+    },
+    {
+     "level": 3,
+     "text": "13. FlashAttention forward kernel skeleton (sm_90)",
+     "id": "13-flashattention-forward-kernel-skeleton-sm90"
+    }
+   ]
+  },
+  {
+   "id": "txverify-readme-code-samples",
+   "title": "TxVerify — README code samples",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Shell",
+     "id": "shell"
+    }
+   ]
+  },
+  {
+   "id": "sentryward-readme-code-samples",
+   "title": "SentryWard — README code samples",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Shell",
+     "id": "shell"
+    },
+    {
+     "level": 4,
+     "text": "Shell",
+     "id": "shell"
+    },
+    {
+     "level": 3,
+     "text": "python",
+     "id": "python"
+    },
+    {
+     "level": 3,
+     "text": "sh",
+     "id": "sh"
+    },
+    {
+     "level": 3,
+     "text": "sh",
+     "id": "sh"
+    },
+    {
+     "level": 3,
+     "text": "sh",
+     "id": "sh"
+    }
+   ]
+  },
+  {
+   "id": "mojoproof-readme-code-samples",
+   "title": "MojoProof — README code samples",
+   "headings": [
+    {
+     "level": 3,
+     "text": "sh",
+     "id": "sh"
+    },
+    {
+     "level": 3,
+     "text": "lean",
+     "id": "lean"
+    },
+    {
+     "level": 3,
+     "text": "sh",
+     "id": "sh"
+    }
+   ]
+  },
+  {
+   "id": "lean-kernel-verify-meta-readme-code-samples",
+   "title": "lean_kernel_verify (Meta) — README code samples",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Code",
+     "id": "code"
+    },
+    {
+     "level": 4,
+     "text": "Shell",
+     "id": "shell"
+    },
+    {
+     "level": 4,
+     "text": "Code",
+     "id": "code"
+    },
+    {
+     "level": 4,
+     "text": "Shell",
+     "id": "shell"
+    },
+    {
+     "level": 4,
+     "text": "Code",
+     "id": "code"
+    },
+    {
+     "level": 3,
+     "text": "3.8 Common functions side-by-side: Lean vs Python vs Triton",
+     "id": "3-8-common-functions-side-by-side-lean-vs-python-vs-triton"
+    },
+    {
+     "level": 4,
+     "text": "Matmul (GEMM): C = A·B",
+     "id": "matmul-gemm-c-a-b"
+    },
+    {
+     "level": 4,
+     "text": "Softmax: yi = exp(xi − m) / Σj exp(xj − m)",
+     "id": "softmax-yi-expxi-m-j-expxj-m"
+    },
+    {
+     "level": 4,
+     "text": "Attention: softmax(QK⊤/√d)·V",
+     "id": "attention-softmaxqk-d-v"
+    },
+    {
+     "level": 3,
+     "text": "3.9 Lean cheat sheet",
+     "id": "3-9-lean-cheat-sheet"
+    },
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 3",
+     "id": "key-takeaways-section-3"
+    }
+   ]
+  },
+  {
+   "id": "4-formal-verification-results",
+   "title": "4. Formal verification results",
+   "headings": [
+    {
+     "level": 3,
+     "text": "4.1 TensorLean: production scale",
+     "id": "4-1-tensorlean-production-scale"
+    },
+    {
+     "level": 3,
+     "text": "4.2 TxVerify, SentryWard, cuda-oxide, MojoProof",
+     "id": "4-2-txverify-sentryward-cuda-oxide-mojoproof"
+    },
+    {
+     "level": 3,
+     "text": "4.3 What the results establish",
+     "id": "4-3-what-the-results-establish"
+    },
+    {
+     "level": 3,
+     "text": "4.4 Bug & issue ledger",
+     "id": "4-4-bug-issue-ledger"
+    }
+   ]
+  },
+  {
+   "id": "bug-amp-issue-ledger-formal-verification-of-gpu-tensor-kernels",
+   "title": "Bug & issue ledger: formal verification of GPU / tensor kernels",
+   "headings": []
+  },
+  {
+   "id": "table-4-1-bugs-and-potential-issues-found-using-formal-verification-methods",
+   "title": "Table 4.1. Bugs and potential issues found using formal verification methods",
+   "headings": []
+  },
+  {
+   "id": "table-4-2-potential-issues-inherent-to-the-ptx-layer-abstraction",
+   "title": "Table 4.2. Potential issues inherent to the PTX-layer abstraction",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 4",
+     "id": "key-takeaways-section-4"
+    }
+   ]
+  },
+  {
+   "id": "5-ptx-vs-sass-is-verifying-at-the-ptx-layer-correct",
+   "title": "5. PTX vs. SASS: is verifying at the PTX layer correct?",
+   "headings": [
+    {
+     "level": 3,
+     "text": "5.1 Why PTX is the right layer — and what it guarantees",
+     "id": "5-1-why-ptx-is-the-right-layer-and-what-it-guarantees"
+    },
+    {
+     "level": 3,
+     "text": "5.2 What is missing when the abstraction is too high",
+     "id": "5-2-what-is-missing-when-the-abstraction-is-too-high"
+    },
+    {
+     "level": 3,
+     "text": "5.3 “SASS behaves differently on other kinds of hardware”",
+     "id": "5-3-sass-behaves-differently-on-other-kinds-of-hardware"
+    },
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 5",
+     "id": "key-takeaways-section-5"
+    }
+   ]
+  },
+  {
+   "id": "6-cross-hardware-applicability",
+   "title": "6. Cross-hardware applicability",
+   "headings": [
+    {
+     "level": 3,
+     "text": "6.1 AMD GPUs (MI300X, MI455X)",
+     "id": "6-1-amd-gpus-mi300x-mi455x"
+    },
+    {
+     "level": 3,
+     "text": "6.2 TPUs and Trainium: engine streams, not threads",
+     "id": "6-2-tpus-and-trainium-engine-streams-not-threads"
+    },
+    {
+     "level": 3,
+     "text": "6.3 Intel GPUs, Xeon AMX, Arm SME",
+     "id": "6-3-intel-gpus-xeon-amx-arm-sme"
+    },
+    {
+     "level": 3,
+     "text": "6.4 Focus areas across hardware",
+     "id": "6-4-focus-areas-across-hardware"
+    },
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 6",
+     "id": "key-takeaways-section-6"
+    }
+   ]
+  },
+  {
+   "id": "7-where-the-methods-may-be-applicable-and-where-they-may-not-translate",
+   "title": "7. Where the methods may be applicable, and where they may not translate",
+   "headings": [
+    {
+     "level": 3,
+     "text": "7.1 What transfers cleanly",
+     "id": "7-1-what-transfers-cleanly"
+    },
+    {
+     "level": 3,
+     "text": "7.2 Where the methods do not translate as-is",
+     "id": "7-2-where-the-methods-do-not-translate-as-is"
+    },
+    {
+     "level": 3,
+     "text": "7.3 A decision rule for a new hardware target",
+     "id": "7-3-a-decision-rule-for-a-new-hardware-target"
+    },
+    {
+     "level": 3,
+     "text": "7.4 Challenges of formally verifying each ISA, ranked by difficulty",
+     "id": "7-4-challenges-of-formally-verifying-each-isa-ranked-by-difficulty"
+    },
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 7",
+     "id": "key-takeaways-section-7"
+    }
+   ]
+  },
+  {
+   "id": "8-conclusion",
+   "title": "8. Conclusion",
+   "headings": [
+    {
+     "level": 4,
+     "text": "Key takeaways — Section 8",
+     "id": "key-takeaways-section-8"
+    }
+   ]
+  },
+  {
+   "id": "9-reference-paper-summary",
+   "title": "9. Reference / paper summary",
+   "headings": [
+    {
+     "level": 3,
+     "text": "TxVerify",
+     "id": "txverify"
+    },
+    {
+     "level": 3,
+     "text": "Provably Safe and Fast GPU Kernels in Rust",
+     "id": "provably-safe-and-fast-gpu-kernels-in-rust"
+    },
+    {
+     "level": 3,
+     "text": "SentryWard",
+     "id": "sentryward"
+    },
+    {
+     "level": 3,
+     "text": "TensorLean (framework repository)",
+     "id": "tensorlean-framework-repository"
+    },
+    {
+     "level": 3,
+     "text": "TensorLean: Formal Verification of Production GPU Kernels",
+     "id": "tensorlean-formal-verification-of-production-gpu-kernels"
+    },
+    {
+     "level": 3,
+     "text": "TensorLean.proof",
+     "id": "tensorlean-proof"
+    },
+    {
+     "level": 3,
+     "text": "MojoProof",
+     "id": "mojoproof"
+    },
+    {
+     "level": 3,
+     "text": "lean_kernel_verify (Meta)",
+     "id": "leankernelverify-meta"
+    },
+    {
+     "level": 3,
+     "text": "AgentKernelArena",
+     "id": "agentkernelarena"
+    },
+    {
+     "level": 3,
+     "text": "LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4",
+     "id": "leanhardware-bringing-formal-assurance-to-vibe-hardware-development-from-intent-to-rtl-via-lean-4"
+    },
+    {
+     "level": 3,
+     "text": "CircuitProver: Agentic Lean 4 Theorem Proving with Reusable Circuit Proof Library for Hardware Verification",
+     "id": "circuitprover-agentic-lean-4-theorem-proving-with-reusable-circuit-proof-library-for-hardware-verification"
+    },
+    {
+     "level": 3,
+     "text": "VerilLean",
+     "id": "verillean"
+    },
+    {
+     "level": 3,
+     "text": "Sparkle",
+     "id": "sparkle"
+    },
+    {
+     "level": 3,
+     "text": "RTL2µSPEC",
+     "id": "rtl2-spec"
+    },
+    {
+     "level": 3,
+     "text": "riscv-formal",
+     "id": "riscv-formal"
+    },
+    {
+     "level": 3,
+     "text": "Surelog",
+     "id": "surelog"
+    },
+    {
+     "level": 3,
+     "text": "svlint",
+     "id": "svlint"
+    },
+    {
+     "level": 3,
+     "text": "ROHD Verification Framework (rohd-vf)",
+     "id": "rohd-verification-framework-rohd-vf"
+    },
+    {
+     "level": 3,
+     "text": "Clafer-to-Alloy compiler in Lean 4",
+     "id": "clafer-to-alloy-compiler-in-lean-4"
+    },
+    {
+     "level": 3,
+     "text": "lean4-alloy",
+     "id": "lean4-alloy"
+    },
+    {
+     "level": 3,
+     "text": "NoCompiler (Not Only Compiler)",
+     "id": "nocompiler-not-only-compiler"
+    },
+    {
+     "level": 3,
+     "text": "Nagini",
+     "id": "nagini"
+    },
+    {
+     "level": 3,
+     "text": "Kani Rust Verifier",
+     "id": "kani-rust-verifier"
+    },
+    {
+     "level": 3,
+     "text": "Velvet",
+     "id": "velvet"
+    },
+    {
+     "level": 3,
+     "text": "Aristo",
+     "id": "aristo"
+    },
+    {
+     "level": 3,
+     "text": "kern",
+     "id": "kern"
+    },
+    {
+     "level": 3,
+     "text": "Leslie: TLA in Lean 4",
+     "id": "leslie-tla-in-lean-4"
+    },
+    {
+     "level": 3,
+     "text": "TLA+ (Wikipedia)",
+     "id": "tla-wikipedia"
+    },
+    {
+     "level": 3,
+     "text": "TLA+ to Lean 4 Rosetta Stone",
+     "id": "tla-to-lean-4-rosetta-stone"
+    },
+    {
+     "level": 3,
+     "text": "Hydro Lean vs. TLA+ vs. Veil",
+     "id": "hydro-lean-vs-tla-vs-veil"
+    },
+    {
+     "level": 3,
+     "text": "The internet discovers TLA+. Now what?",
+     "id": "the-internet-discovers-tla-now-what"
+    },
+    {
+     "level": 3,
+     "text": "Fizzbee",
+     "id": "fizzbee"
+    },
+    {
+     "level": 3,
+     "text": "Veil",
+     "id": "veil"
+    },
+    {
+     "level": 3,
+     "text": "A Reference of Formal Verification Tools",
+     "id": "a-reference-of-formal-verification-tools"
+    },
+    {
+     "level": 3,
+     "text": "Learning Formal Verification",
+     "id": "learning-formal-verification"
+    },
+    {
+     "level": 3,
+     "text": "Process-Driven Autoformalization in Lean 4 (FormL4)",
+     "id": "process-driven-autoformalization-in-lean-4-forml4"
+    },
+    {
+     "level": 3,
+     "text": "Construction-Verification: A Benchmark for Applied Mathematics in Lean 4 (AMBER)",
+     "id": "construction-verification-a-benchmark-for-applied-mathematics-in-lean-4-amber"
+    },
+    {
+     "level": 3,
+     "text": "How Powerful are LLMs in Generating Formal Program Specifications? (Coins)",
+     "id": "how-powerful-are-llms-in-generating-formal-program-specifications-coins"
+    },
+    {
+     "level": 3,
+     "text": "VeriSoftBench: Repository-Scale Formal Verification Benchmarks for Lean",
+     "id": "verisoftbench-repository-scale-formal-verification-benchmarks-for-lean"
+    },
+    {
+     "level": 3,
+     "text": "Lean4Code — Lean 4 Code Editor",
+     "id": "lean4code-lean-4-code-editor"
+    },
+    {
+     "level": 3,
+     "text": "LeanDojo — AI-Assisted Theorem Proving in Lean",
+     "id": "leandojo-ai-assisted-theorem-proving-in-lean"
+    },
+    {
+     "level": 3,
+     "text": "LeanDojo-v2 — End-to-End Framework for AI-Assisted Lean 4 Theorem Provers",
+     "id": "leandojo-v2-end-to-end-framework-for-ai-assisted-lean-4-theorem-provers"
+    },
+    {
+     "level": 3,
+     "text": "Leanstral — Mistral AI's Open-Source Foundation for Trustworthy Vibe-Coding",
+     "id": "leanstral-mistral-ai-s-open-source-foundation-for-trustworthy-vibe-coding"
+    },
+    {
+     "level": 3,
+     "text": "Anthropic formal-math — Machine-Checked Lean 4 Formalizations",
+     "id": "anthropic-formal-math-machine-checked-lean-4-formalizations"
+    },
+    {
+     "level": 3,
+     "text": "OpenAI Math — Mathematical Manuscripts and Lean Proof Artifacts",
+     "id": "openai-math-mathematical-manuscripts-and-lean-proof-artifacts"
+    },
+    {
+     "level": 3,
+     "text": "LeanPDE: PDEs, rigorous numerics, and singularity formation in Lean",
+     "id": "leanpde-pdes-rigorous-numerics-and-singularity-formation-in-lean"
+    },
+    {
+     "level": 3,
+     "text": "\"If it compiles, it is correct (almost)\" — LambdaClass Lean 4 for ZK",
+     "id": "if-it-compiles-it-is-correct-almost-lambdaclass-lean-4-for-zk"
+    },
+    {
+     "level": 3,
+     "text": "Bend 2 — A Fast Language That Blocks AI Mistakes via Proof",
+     "id": "bend-2-a-fast-language-that-blocks-ai-mistakes-via-proof"
+    },
+    {
+     "level": 3,
+     "text": "Clara — Project Management for Teams That Work with Coding Agents",
+     "id": "clara-project-management-for-teams-that-work-with-coding-agents"
+    },
+    {
+     "level": 3,
+     "text": "Functional Programming in Lean (official Lean 4 book)",
+     "id": "functional-programming-in-lean-official-lean-4-book"
+    },
+    {
+     "level": 3,
+     "text": "CDNA 5 instruction set architecture",
+     "id": "cdna-5-instruction-set-architecture"
+    },
+    {
+     "level": 3,
+     "text": "MI300X (CDNA 3) instruction set architecture",
+     "id": "mi300x-cdna-3-instruction-set-architecture"
+    },
+    {
+     "level": 3,
+     "text": "Intel AMX (tile architecture)",
+     "id": "intel-amx-tile-architecture"
+    },
+    {
+     "level": 3,
+     "text": "Arm Scalable Matrix Extension (SME)",
+     "id": "arm-scalable-matrix-extension-sme"
+    },
+    {
+     "level": 3,
+     "text": "Intel vISA (virtual ISA)",
+     "id": "intel-visa-virtual-isa"
+    },
+    {
+     "level": 3,
+     "text": "AWS Trainium / Inferentia2 architecture",
+     "id": "aws-trainium-inferentia2-architecture"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "References",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Instruction-set references (from the README)",
+     "id": "instruction-set-references-from-the-readme"
+    },
+    {
+     "level": 3,
+     "text": "Supporting academic and vendor references",
+     "id": "supporting-academic-and-vendor-references"
+    }
+   ]
+  },
+  {
+   "id": "isa-references",
+   "title": "ISA references",
+   "headings": []
+  },
+  {
+   "id": "interactive-controls",
+   "title": "Interactive controls",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Interactive: filter + verification pipeline",
+     "id": "interactive-filter-verification-pipeline"
+    }
+   ]
+  }
+ ]
+}

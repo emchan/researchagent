@@ -1,0 +1,6 @@
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 5d9ff103
+Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
+The BiGGen Bench,"Seungone Kim, …, Minjoon Seo (AI Hub Korea)",NAACL 2025,Best Paper,NAACL awards,none found,none found,LLM-evaluating-LLM benchmark; consortium-scale effort.
+REL-A.I.: interaction-centered human-LM reliance,"Zhou, Hwang, Ren, Dziri, Jurafsky, Sap (Ai2)",NAACL 2025,Best Paper runner-up,NAACL awards,none found,none found,Reliance measurement beyond static accuracy.
+Grammar-based data augmentation for Guarani-Spanish MT,Lucas et al.,NAACL 2024,Theme track award,NAACL awards,none found,none found,Low-resource language equity thread.
+Understanding LLM limitations for cultural commonsense,"Shen, Logeswaran, Lee, Lee, Poria, Mihalcea",NAACL 2024,Social impact award,NAACL awards,none found,none found,Cultural-capability limits.

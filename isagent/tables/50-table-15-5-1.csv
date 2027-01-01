@@ -1,0 +1,7 @@
+# Table 15.5.1: | section: ch10 | generated_at: 2027-01-01 | git: 5d9ff103
+Area,What to check,Why it matters
+Memory model,Vulkan memory model vs legacy SPIR-V memory model,Affects legal reorderings/visibility assumptions.
+Aliasing,Storage-buffer/image/shared-memory aliasing rules,Wrong alias assumptions break proofs.
+Atomics,Scope + semantics + storage class,Data races / missing synchronization are undefined or device-lost behavior.
+Barriers,Execution barrier vs memory barrier semantics,OpControlBarrier couples execution + memory; wrong scope is unsound.
+Private/workgroup/storage buffers,"Distinct storage classes (Private, Workgroup, StorageBuffer, Uniform, etc.)",Proofs must model address spaces separately.

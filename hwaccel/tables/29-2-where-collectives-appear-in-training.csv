@@ -1,0 +1,9 @@
+# 2. Where collectives appear in training | section: 2-where-collectives-appear-in-training | generated_at: 2027-01-01 | git: 5d9ff103
+Parallelism,What is communicated,Collective,Frequency,Sensitivity
+Data parallel (DP),Gradient buckets,All-reduce,"Once per optimizer step, overlapped with backward",Bandwidth; bucket size ~25 MB
+ZeRO-1/2,Gradients and optimizer state,"Reduce-scatter, all-gather",Per step,Bandwidth; overlaps with backward
+ZeRO-3 / FSDP,Parameter shards before/after each layer,"All-gather (forward), all-gather + reduce-scatter (backward)",Per layer,Latency and bandwidth; prefetch matters
+Tensor parallel (TP),Activations at column/row linear boundaries,"All-gather (column input), all-reduce (row output)",Twice per transformer layer,Latency; usually kept inside NVLink
+Pipeline parallel (PP),Activations and activation gradients between stages,Send / recv,Per microbatch,"Latency; schedule (1F1B, interleaved) hides it"
+Sequence / context parallel,KV or sequence shards,"All-gather, reduce-scatter, ring send/recv",Per attention layer,Bandwidth and load balance
+Expert parallel (EP),Token hidden states routed to expert owners,All-to-all-v dispatch and combine,"Twice per MoE layer in forward, more in backward","Bandwidth, imbalance, tail latency"

@@ -1,0 +1,8 @@
+# 6. Cross-hardware applicability | section: 6-cross-hardware-applicability | generated_at: 2027-01-01 | git: 5d9ff103
+Target,R1 contract,R2 semantics,R3 concurrency model,R4 tensor spec,R5 numerics,Key obstacle
+AMD CDNA 3/5,✓,✓,✓,✓,●,"CDNA3: wave64 + MFMA synchronous semantics simplify the happens-before model; CDNA5: wave32 + WMMA + async vector memory load/store (§10.8, ASYNCcnt) + Tensor DMA (TENSORcnt); FP formats (FP8/FP6/FP4 block scaling on CDNA5) need new round-off rules"
+Intel GPU (vISA),✓,✓,●,✓,●,"vISA is a documented virtual ISA (DPAS systolic, LSC/SVM, BARRIER/FENCE family); the vISA→Xe lowering is the un-contracted step, mirroring PTX→SASS"
+AWS Trainium,●,●,✓,✓,●,"Engine-stream concurrency maps cleanly onto happens-before (semaphores are explicit); but the semaphore/completion semantics live in the Neuron compiler, and PSUM accumulation exclusivity is a hardware rule that must be axiomatized"
+Google TPU,●,●,●,✓,●,No thread semantics: XLA owns scheduling; verification attaches to the compiler’s instruction schedule. The tensor-spec layer transfers unchanged; the “kernel” becomes a compiler artifact
+Xeon AMX / Arm SME,✓,●,✗,✓,●,"No SIMT races: the concurrency model collapses to the CPU weak memory model (already formalized for Arm/RISC-V); SME’s scalable VL forces parameterized statements; AMX/SME accumulation order is documented, simplifying FP proofs"
+Other systolic arrays,●,●,●,✓,●,"Where the mesh dataflow fixes accumulation order, GEMM semantics are easier than PTX; where vendor docs are thin, the interpretive burden (TxVerify-style assumptions) grows"

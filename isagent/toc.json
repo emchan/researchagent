@@ -1,0 +1,390 @@
+{
+ "project": "isagent",
+ "title": "ISAgent — Interactive ISA Atlas",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "summary",
+   "title": "Executive summary",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Master table at a glance",
+     "id": "master-table-at-a-glance"
+    },
+    {
+     "level": 3,
+     "text": "Chapter map",
+     "id": "chapter-map"
+    }
+   ]
+  },
+  {
+   "id": "ch01",
+   "title": "1.1 What this atlas is",
+   "headings": []
+  },
+  {
+   "id": "ch02",
+   "title": "2.1 CPU families",
+   "headings": []
+  },
+  {
+   "id": "ch03",
+   "title": "3.1 Version timeline (extension -> CPU -> instruction count)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "x86-64 (incl. AVX-512, AMX, APX)",
+     "id": "x86-64-incl-avx-512-amx-apx"
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "4.1 Version timeline (feature -> architecture version)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "AArch64 (incl. SVE/SVE2, SME/SME2)",
+     "id": "aarch64-incl-sve-sve2-sme-sme2"
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "5.1 Version timeline (extension -> instruction count)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "RISC-V (base + V + matrix extensions)",
+     "id": "risc-v-base-v-matrix-extensions"
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "6.1 POWER (Power ISA)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "POWER (POWER8-POWER12, PowerNV/pseries)",
+     "id": "power-power8-power12-powernv-pseries"
+    },
+    {
+     "level": 3,
+     "text": "s390x (z/Architecture, incl. CPACF)",
+     "id": "s390x-z-architecture-incl-cpacf"
+    },
+    {
+     "level": 3,
+     "text": "MIPS (incl. nanoMIPS, microMIPS)",
+     "id": "mips-incl-nanomips-micromips"
+    },
+    {
+     "level": 3,
+     "text": "LoongArch (LA32R/LA64R)",
+     "id": "loongarch-la32r-la64r"
+    },
+    {
+     "level": 3,
+     "text": "SPARC32 / SPARC64 (V9)",
+     "id": "sparc32-sparc64-v9"
+    },
+    {
+     "level": 3,
+     "text": "AVR (8-bit, ATmega/ATtiny — QEMU catalog)",
+     "id": "avr-8-bit-atmega-attiny-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "m68k / ColdFire (QEMU catalog)",
+     "id": "m68k-coldfire-qemu-catalog"
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "7.1 PTX version timeline",
+   "headings": [
+    {
+     "level": 3,
+     "text": "NVIDIA (PTX + SASS)",
+     "id": "nvidia-ptx-sass"
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "8.1 Architecture generations",
+   "headings": [
+    {
+     "level": 3,
+     "text": "AMD GPU (GCN / RDNA / CDNA)",
+     "id": "amd-gpu-gcn-rdna-cdna"
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "9.1 Intel Xe (vISA)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Intel GPU (Xe / vISA / SPIR-V)",
+     "id": "intel-gpu-xe-visa-spir-v"
+    },
+    {
+     "level": 3,
+     "text": "Apple GPU / Metal + Apple Neural Engine + Arm Mali/ETHOS",
+     "id": "apple-gpu-metal-apple-neural-engine-arm-mali-ethos"
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "15.1 Scope / boundary",
+   "headings": [
+    {
+     "level": 3,
+     "text": "SPIR-V (container IR)",
+     "id": "spir-v-container-ir"
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "10.1 Qualcomm Hexagon (the one QEMU-targetable NPU)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Apple GPU / Metal + Apple Neural Engine + Arm Mali/ETHOS",
+     "id": "apple-gpu-metal-apple-neural-engine-arm-mali-ethos"
+    },
+    {
+     "level": 3,
+     "text": "ASIC / NPU families (Hexagon, TPU, Neuron, Ascend, Gaudi, Tenstorrent, ANE, RKNPU, XDNA, Intel NPU)",
+     "id": "asic-npu-families-hexagon-tpu-neuron-ascend-gaudi-tenstorrent-ane-rknpu-xdna-intel-npu"
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "11.1 Matrix / tensor multiply-accumulate",
+   "headings": []
+  },
+  {
+   "id": "ch13",
+   "title": "12.1 System (qemu-system-*) vs user-mode-only targets",
+   "headings": [
+    {
+     "level": 3,
+     "text": "AVR (8-bit, ATmega/ATtiny — QEMU catalog)",
+     "id": "avr-8-bit-atmega-attiny-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "m68k / ColdFire (QEMU catalog)",
+     "id": "m68k-coldfire-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "OpenRISC 1000 (QEMU catalog)",
+     "id": "openrisc-1000-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Renesas RX (QEMU catalog)",
+     "id": "renesas-rx-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Xtensa (QEMU catalog; ESP32-class)",
+     "id": "xtensa-qemu-catalog-esp32-class"
+    },
+    {
+     "level": 3,
+     "text": "SuperH SH4 (QEMU catalog)",
+     "id": "superh-sh4-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "PA-RISC HPPA (QEMU catalog)",
+     "id": "pa-risc-hppa-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Alpha (QEMU catalog)",
+     "id": "alpha-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Xilinx/MicroBlaze (QEMU catalog)",
+     "id": "xilinx-microblaze-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Infineon TriCore (QEMU catalog)",
+     "id": "infineon-tricore-qemu-catalog"
+    }
+   ]
+  },
+  {
+   "id": "ch14",
+   "title": "13.1 isagent -> tensorverify",
+   "headings": []
+  },
+  {
+   "id": "ch15",
+   "title": "x86-64 (Ch. 3)",
+   "headings": []
+  },
+  {
+   "id": "ch16",
+   "title": "16.1 Link matrix (per ISA family)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "x86-64 (incl. AVX-512, AMX, APX)",
+     "id": "x86-64-incl-avx-512-amx-apx"
+    },
+    {
+     "level": 3,
+     "text": "AArch64 (incl. SVE/SVE2, SME/SME2)",
+     "id": "aarch64-incl-sve-sve2-sme-sme2"
+    },
+    {
+     "level": 3,
+     "text": "RISC-V (base + V + matrix extensions)",
+     "id": "risc-v-base-v-matrix-extensions"
+    },
+    {
+     "level": 3,
+     "text": "POWER (POWER8-POWER12, PowerNV/pseries)",
+     "id": "power-power8-power12-powernv-pseries"
+    },
+    {
+     "level": 3,
+     "text": "s390x (z/Architecture, incl. CPACF)",
+     "id": "s390x-z-architecture-incl-cpacf"
+    },
+    {
+     "level": 3,
+     "text": "MIPS (incl. nanoMIPS, microMIPS)",
+     "id": "mips-incl-nanomips-micromips"
+    },
+    {
+     "level": 3,
+     "text": "LoongArch (LA32R/LA64R)",
+     "id": "loongarch-la32r-la64r"
+    },
+    {
+     "level": 3,
+     "text": "SPARC32 / SPARC64 (V9)",
+     "id": "sparc32-sparc64-v9"
+    },
+    {
+     "level": 3,
+     "text": "AVR (8-bit, ATmega/ATtiny — QEMU catalog)",
+     "id": "avr-8-bit-atmega-attiny-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "m68k / ColdFire (QEMU catalog)",
+     "id": "m68k-coldfire-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "OpenRISC 1000 (QEMU catalog)",
+     "id": "openrisc-1000-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Renesas RX (QEMU catalog)",
+     "id": "renesas-rx-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Xtensa (QEMU catalog; ESP32-class)",
+     "id": "xtensa-qemu-catalog-esp32-class"
+    },
+    {
+     "level": 3,
+     "text": "SuperH SH4 (QEMU catalog)",
+     "id": "superh-sh4-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "PA-RISC HPPA (QEMU catalog)",
+     "id": "pa-risc-hppa-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Alpha (QEMU catalog)",
+     "id": "alpha-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Xilinx/MicroBlaze (QEMU catalog)",
+     "id": "xilinx-microblaze-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "Infineon TriCore (QEMU catalog)",
+     "id": "infineon-tricore-qemu-catalog"
+    },
+    {
+     "level": 3,
+     "text": "NVIDIA (PTX + SASS)",
+     "id": "nvidia-ptx-sass"
+    },
+    {
+     "level": 3,
+     "text": "AMD GPU (GCN / RDNA / CDNA)",
+     "id": "amd-gpu-gcn-rdna-cdna"
+    },
+    {
+     "level": 3,
+     "text": "Intel GPU (Xe / vISA / SPIR-V)",
+     "id": "intel-gpu-xe-visa-spir-v"
+    },
+    {
+     "level": 3,
+     "text": "Apple GPU / Metal + Apple Neural Engine + Arm Mali/ETHOS",
+     "id": "apple-gpu-metal-apple-neural-engine-arm-mali-ethos"
+    },
+    {
+     "level": 3,
+     "text": "ASIC / NPU families (Hexagon, TPU, Neuron, Ascend, Gaudi, Tenstorrent, ANE, RKNPU, XDNA, Intel NPU)",
+     "id": "asic-npu-families-hexagon-tpu-neuron-ascend-gaudi-tenstorrent-ane-rknpu-xdna-intel-npu"
+    },
+    {
+     "level": 3,
+     "text": "SPIR-V (container IR)",
+     "id": "spir-v-container-ir"
+    }
+   ]
+  },
+  {
+   "id": "ch17",
+   "title": "17.1 Feature-class comparison",
+   "headings": []
+  },
+  {
+   "id": "ch18",
+   "title": "18.1 The three placement classes",
+   "headings": []
+  },
+  {
+   "id": "ch19",
+   "title": "The one-sentence idea",
+   "headings": []
+  },
+  {
+   "id": "ch20",
+   "title": "Interactive: filter the ISA tables",
+   "headings": []
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-01 | git: 5d9ff103"
+Quantity,Value,Source
+Intel NPU generations,Meteor Lake 11 → Lunar Lake 48 → Arrow Lake-S 13 → Panther Lake ~50 (NPU5) → Nova Lake NPU6,topic 18 sources
+Snapdragon 8 Gen3 NPU,73 TOPS INT8,arXiv:2501.14794
+Xcena MX1 core count,"1000+ RISC-V cores, 2TB CXL",kad8.com
+CXL-NDP serving gain,"+43% throughput, -46.9% KV footprint",arXiv:2509.03377
+AMMA vs H100,"15.5x latency, 6.9x energy (1M ctx)",arXiv:2604.26103
+Groq BOM note,no HBM → dodges HBM tax (SRAM-only),SemiAnalysis Groq tokenomics
+Grace-Hopper coupling,"72 Grace cores, coherent NVLink-C2C",NVIDIA docs

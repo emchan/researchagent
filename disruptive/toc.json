@@ -1,0 +1,1803 @@
+{
+ "project": "disruptive",
+ "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
+ "generated_at": "2027-01-01",
+ "git": "5d9ff103",
+ "chapters": [
+  {
+   "id": "top-trends",
+   "title": "Top disruptive trends",
+   "headings": []
+  },
+  {
+   "id": "executive-summary",
+   "title": "Executive summary",
+   "headings": []
+  },
+  {
+   "id": "impact-chart",
+   "title": "Impact vs. timeframe + industry disruption (interactive)",
+   "headings": []
+  },
+  {
+   "id": "snapshot-scope-method",
+   "title": "Snapshot, scope, and method",
+   "headings": []
+  },
+  {
+   "id": "source-watchlist",
+   "title": "Source watchlist",
+   "headings": []
+  },
+  {
+   "id": "findings-table",
+   "title": "Findings table",
+   "headings": []
+  },
+  {
+   "id": "timeframes",
+   "title": "Findings by timeframe",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Finding-by-finding descriptions",
+     "id": "finding-by-finding-descriptions"
+    },
+    {
+     "level": 3,
+     "text": "Already implemented",
+     "id": "already-implemented"
+    },
+    {
+     "level": 3,
+     "text": "Currently unfolding",
+     "id": "currently-unfolding"
+    },
+    {
+     "level": 3,
+     "text": "6 months in advance (to ~mid-2027)",
+     "id": "6-months-in-advance-to-mid-2027"
+    },
+    {
+     "level": 3,
+     "text": "1–2 years",
+     "id": "1-2-years"
+    },
+    {
+     "level": 3,
+     "text": "3 years",
+     "id": "3-years"
+    },
+    {
+     "level": 3,
+     "text": "5+ years",
+     "id": "5-years"
+    },
+    {
+     "level": 3,
+     "text": "15+ years",
+     "id": "15-years"
+    },
+    {
+     "level": 4,
+     "text": "Already implemented",
+     "id": "already-implemented"
+    },
+    {
+     "level": 4,
+     "text": "ff01 — EU AI Act GPAI enforcement live",
+     "id": "ff01-eu-ai-act-gpai-enforcement-live"
+    },
+    {
+     "level": 4,
+     "text": "ff02 — HBM4 volume shipment + interface doubling",
+     "id": "ff02-hbm4-volume-shipment-interface-doubling"
+    },
+    {
+     "level": 4,
+     "text": "ff03 — CXL reaches production memory tiers",
+     "id": "ff03-cxl-reaches-production-memory-tiers"
+    },
+    {
+     "level": 4,
+     "text": "Currently unfolding",
+     "id": "currently-unfolding"
+    },
+    {
+     "level": 4,
+     "text": "ff04 — Agent-first frontier releases",
+     "id": "ff04-agent-first-frontier-releases"
+    },
+    {
+     "level": 4,
+     "text": "ff05 — Benchmark-measurement industrialization",
+     "id": "ff05-benchmark-measurement-industrialization"
+    },
+    {
+     "level": 4,
+     "text": "ff06 — Kernel-optimization agents on open benchmarks + RL rewards",
+     "id": "ff06-kernel-optimization-agents-on-open-benchmarks-rl-rewards"
+    },
+    {
+     "level": 4,
+     "text": "ff07 — Security-bug-finding agents confirm real zero-days at disclosure scale",
+     "id": "ff07-security-bug-finding-agents-confirm-real-zero-days-at-disclosure-scale"
+    },
+    {
+     "level": 4,
+     "text": "ff08 — Hyperscaler capex concentration + market anxiety",
+     "id": "ff08-hyperscaler-capex-concentration-market-anxiety"
+    },
+    {
+     "level": 4,
+     "text": "ff09 — Rack power 10× in four years; grid becomes the pacing item",
+     "id": "ff09-rack-power-10-in-four-years-grid-becomes-the-pacing-item"
+    },
+    {
+     "level": 4,
+     "text": "ff10 — Inference-price collapse + Jevons usage growth",
+     "id": "ff10-inference-price-collapse-jevons-usage-growth"
+    },
+    {
+     "level": 4,
+     "text": "ff11 — Enterprise agent adoption doubling, production gap persists",
+     "id": "ff11-enterprise-agent-adoption-doubling-production-gap-persists"
+    },
+    {
+     "level": 4,
+     "text": "ff12 — China two-stack bifurcation",
+     "id": "ff12-china-two-stack-bifurcation"
+    },
+    {
+     "level": 4,
+     "text": "ff13 — Agent interoperability standards race: MCP + A2A",
+     "id": "ff13-agent-interoperability-standards-race-mcp-a2a"
+    },
+    {
+     "level": 4,
+     "text": "ff14 — Open-weight license tiering",
+     "id": "ff14-open-weight-license-tiering"
+    },
+    {
+     "level": 4,
+     "text": "ff15 — SRAM/dataflow inference challengers exit or scale",
+     "id": "ff15-sram-dataflow-inference-challengers-exit-or-scale"
+    },
+    {
+     "level": 4,
+     "text": "ff16 — Physical AI / robotics leaves the pilot phase (partially)",
+     "id": "ff16-physical-ai-robotics-leaves-the-pilot-phase-partially"
+    },
+    {
+     "level": 4,
+     "text": "ff17 — Medical ambient scribes scale; omission is the dominant error class",
+     "id": "ff17-medical-ambient-scribes-scale-omission-is-the-dominant-error-class"
+    },
+    {
+     "level": 4,
+     "text": "ff18 — RTL-generation benchmark cluster + formal assurance via Lean",
+     "id": "ff18-rtl-generation-benchmark-cluster-formal-assurance-via-lean"
+    },
+    {
+     "level": 4,
+     "text": "ff19 — Deep-research agent benchmark maturation",
+     "id": "ff19-deep-research-agent-benchmark-maturation"
+    },
+    {
+     "level": 4,
+     "text": "ff20 — Customer-support metric instability",
+     "id": "ff20-customer-support-metric-instability"
+    },
+    {
+     "level": 4,
+     "text": "1–2 years",
+     "id": "1-2-years"
+    },
+    {
+     "level": 4,
+     "text": "ff21 — Z-Angle Memory (ZAM) prototype path",
+     "id": "ff21-z-angle-memory-zam-prototype-path"
+    },
+    {
+     "level": 4,
+     "text": "6 months in advance",
+     "id": "6-months-in-advance"
+    },
+    {
+     "level": 4,
+     "text": "ff22 — Rubin Ultra \"Kyber\" ~600 kW class + 800 VDC distribution",
+     "id": "ff22-rubin-ultra-kyber-600-kw-class-800-vdc-distribution"
+    },
+    {
+     "level": 4,
+     "text": "ff23 — HBM4 supply sold-out pricing through 2027",
+     "id": "ff23-hbm4-supply-sold-out-pricing-through-2027"
+    },
+    {
+     "level": 4,
+     "text": "1–2 years",
+     "id": "1-2-years"
+    },
+    {
+     "level": 4,
+     "text": "ff24 — CXL 3.1 pooled-memory sleds arrive (2027)",
+     "id": "ff24-cxl-3-1-pooled-memory-sleds-arrive-2027"
+    },
+    {
+     "level": 4,
+     "text": "3 years",
+     "id": "3-years"
+    },
+    {
+     "level": 4,
+     "text": "ff25 — Open-weight parity across agent boards",
+     "id": "ff25-open-weight-parity-across-agent-boards"
+    },
+    {
+     "level": 4,
+     "text": "ff26 — Native 1-bit/ternary accelerators",
+     "id": "ff26-native-1-bit-ternary-accelerators"
+    },
+    {
+     "level": 4,
+     "text": "5+ years",
+     "id": "5-years"
+    },
+    {
+     "level": 4,
+     "text": "ff27 — Grid-constrained AI siting / 800 VDC facility standardization",
+     "id": "ff27-grid-constrained-ai-siting-800-vdc-facility-standardization"
+    },
+    {
+     "level": 4,
+     "text": "15+ years",
+     "id": "15-years"
+    },
+    {
+     "level": 4,
+     "text": "ff28 — Compute-as-utility market structures mature",
+     "id": "ff28-compute-as-utility-market-structures-mature"
+    }
+   ]
+  },
+  {
+   "id": "verified-vs-guess",
+   "title": "Verified vs. guess vs. mixed",
+   "headings": []
+  },
+  {
+   "id": "winners-losers",
+   "title": "Winners, losers, obsolete work, new bottlenecks",
+   "headings": []
+  },
+  {
+   "id": "scenarios-recommendations",
+   "title": "Scenarios, recommendations, monitoring",
+   "headings": []
+  },
+  {
+   "id": "checked-unchecked",
+   "title": "What was checked vs. not checked",
+   "headings": []
+  },
+  {
+   "id": "cross-project-implications",
+   "title": "Cross-project implications",
+   "headings": []
+  },
+  {
+   "id": "venue-trends",
+   "title": "Venue trends (five-year watch)",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Deep-track venues",
+     "id": "deep-track-venues"
+    },
+    {
+     "level": 3,
+     "text": "NeurIPS (2023, 2024, 2025) — deep-track",
+     "id": "neurips-2023-2024-2025-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "ICML (2024, 2025, 2026) — deep-track",
+     "id": "icml-2024-2025-2026-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "ICLR (2024, 2025, 2026) — deep-track",
+     "id": "iclr-2024-2025-2026-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "CVPR (2024, 2025, 2026) — deep-track",
+     "id": "cvpr-2024-2025-2026-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "ACL (2024, 2025, 2026) — deep-track",
+     "id": "acl-2024-2025-2026-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "EMNLP (2024, 2025) — deep-track",
+     "id": "emnlp-2024-2025-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "Hot Chips (2024, 2025) — deep-track",
+     "id": "hot-chips-2024-2025-deep-track"
+    },
+    {
+     "level": 3,
+     "text": "Trend-scan venues",
+     "id": "trend-scan-venues"
+    },
+    {
+     "level": 3,
+     "text": "ECCV (2024) — trend-scan",
+     "id": "eccv-2024-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "ICCV (2023, 2025) — trend-scan",
+     "id": "iccv-2023-2025-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "NAACL (2024, 2025) — trend-scan",
+     "id": "naacl-2024-2025-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "COLM (2024, 2025) — trend-scan",
+     "id": "colm-2024-2025-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "MLSys (2024, 2025) — trend-scan",
+     "id": "mlsys-2024-2025-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "3DV (2025, 2026) — trend-scan",
+     "id": "3dv-2025-2026-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "SIGGRAPH / SIGGRAPH Asia (2024, 2025) — trend-scan",
+     "id": "siggraph-siggraph-asia-2024-2025-trend-scan"
+    },
+    {
+     "level": 3,
+     "text": "Funding & founder tracking (all amounts tag reported until primary filing checked)",
+     "id": "funding-founder-tracking-all-amounts-tag-reported-until-primary-filing-checked"
+    }
+   ]
+  },
+  {
+   "id": "topic-bibliographies",
+   "title": "Per-topic bibliographies",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Attention & architecture efficiency — 17 sources",
+     "id": "attention-architecture-efficiency-17-sources"
+    },
+    {
+     "level": 3,
+     "text": "Post-training & reasoning — 14 sources",
+     "id": "post-training-reasoning-14-sources"
+    },
+    {
+     "level": 3,
+     "text": "Generative-model theory & sampling — 12 sources",
+     "id": "generative-model-theory-sampling-12-sources"
+    },
+    {
+     "level": 3,
+     "text": "3D & spatial understanding — 13 sources",
+     "id": "3d-spatial-understanding-13-sources"
+    },
+    {
+     "level": 3,
+     "text": "Evaluation, alignment & safety — 15 sources",
+     "id": "evaluation-alignment-safety-15-sources"
+    },
+    {
+     "level": 3,
+     "text": "Serving, quantization & infrastructure — 15 sources",
+     "id": "serving-quantization-infrastructure-15-sources"
+    },
+    {
+     "level": 3,
+     "text": "Venue trends (five-year watch) — 15 sources",
+     "id": "venue-trends-five-year-watch-15-sources"
+    }
+   ]
+  },
+  {
+   "id": "deep-dive-topics",
+   "title": "Deep-dive topics",
+   "headings": []
+  },
+  {
+   "id": "deepdive-01-quantization",
+   "title": "Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-02-rl-post-training",
+   "title": "Reinforcement learning for LLMs: RLHF/RLAIF/RL-for-reasoning, the GRPO/PPO/DPO landscape, reward models",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-03-kernel-generation",
+   "title": "Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-04-world-models-physical-ai",
+   "title": "World models & physical AI: generative world models, VLA policies, sim-to-real",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-05-explainability-interpretability",
+   "title": "Explainability & interpretability: SAEs, probes, concept bottlenecks, CoT faithfulness",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-06-ai-safety-sandbox-escape",
+   "title": "AI safety: jailbreaks, prompt injection, agent sandbox escape, guardrails",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-07-ai-finding-bugs-security",
+   "title": "AI finding bugs / security: LLM fuzzing, vulnerability discovery, patch generation",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-08-security-of-ai-code",
+   "title": "Security of AI-generated code: vulnerability rates, package hallucination, secure alignment",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrail lens (topics 12/10)",
+     "id": "guardrail-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-09-formal-verification-of-ai-code",
+   "title": "Formal verification of AI code: vericoding benchmarks, proof synthesis, verified generation",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrail lens (topics 12/10)",
+     "id": "guardrail-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-10-workload-hardware-co-evolution",
+   "title": "Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Co-evolution lens (workload ↔ hardware bottlenecks)",
+     "id": "co-evolution-lens-workload-hardware-bottlenecks"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-11-security-ai-bug-discovery-era",
+   "title": "Security in the AI-bug-discovery era: discovery asymmetry, disclosure & patch cadence, hardware implications",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Co-evolution lens (how hardware & process must change)",
+     "id": "co-evolution-lens-how-hardware-process-must-change"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-12-guardrails",
+   "title": "Guardrails: guard models, constitutional classifiers, tool-call interception, IPI defenses",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrail lens (topics 12/10)",
+     "id": "guardrail-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-13-heterogeneous-systems-architecture",
+   "title": "Heterogeneous systems architecture: CPU+GPU+NPU+DPU at SoC and rack scale",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Implications (security / performance / design)",
+     "id": "implications-security-performance-design"
+    },
+    {
+     "level": 3,
+     "text": "Workload–hardware co-evolution lens (topic 10)",
+     "id": "workload-hardware-co-evolution-lens-topic-10"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails lens (topic 12)",
+     "id": "guardrails-lens-topic-12"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-14-oem-agentic-ecosystem",
+   "title": "OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Implications (security / performance / design)",
+     "id": "implications-security-performance-design"
+    },
+    {
+     "level": 3,
+     "text": "Workload–hardware co-evolution lens (topic 10)",
+     "id": "workload-hardware-co-evolution-lens-topic-10"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails lens (topic 12)",
+     "id": "guardrails-lens-topic-12"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-15-future-cpu-design-space",
+   "title": "Future of CPU design space: four competing directions, evaluated with evidence",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Implications (security / performance / design)",
+     "id": "implications-security-performance-design"
+    },
+    {
+     "level": 3,
+     "text": "Workload–hardware co-evolution lens (topic 10)",
+     "id": "workload-hardware-co-evolution-lens-topic-10"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails lens (topic 12)",
+     "id": "guardrails-lens-topic-12"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-16-prominent-hardware-architects",
+   "title": "Prominent hardware architects' thinking: Patterson, Vahdat, Keller, and others",
+   "headings": [
+    {
+     "level": 3,
+     "text": "David Patterson — the quantitative-methods line",
+     "id": "david-patterson-the-quantitative-methods-line"
+    },
+    {
+     "level": 3,
+     "text": "Amin Vahdat — the fabric-and-power line",
+     "id": "amin-vahdat-the-fabric-and-power-line"
+    },
+    {
+     "level": 3,
+     "text": "Jim Keller / Tenstorrent — the heterogeneous-dataflow line",
+     "id": "jim-keller-tenstorrent-the-heterogeneous-dataflow-line"
+    },
+    {
+     "level": 3,
+     "text": "Other prominent voices identified",
+     "id": "other-prominent-voices-identified"
+    },
+    {
+     "level": 3,
+     "text": "Explicit disagreements (per directive)",
+     "id": "explicit-disagreements-per-directive"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Implications (security / performance / design)",
+     "id": "implications-security-performance-design"
+    },
+    {
+     "level": 3,
+     "text": "Workload–hardware co-evolution lens (topic 10)",
+     "id": "workload-hardware-co-evolution-lens-topic-10"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails lens (topic 12)",
+     "id": "guardrails-lens-topic-12"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-17-semiconductor-ai-analyst",
+   "title": "Semiconductor AI industry analyst writings: SemiAnalysis and peers, cross-checked",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Implications (security / performance / design)",
+     "id": "implications-security-performance-design"
+    },
+    {
+     "level": 3,
+     "text": "Workload–hardware co-evolution lens (topic 10)",
+     "id": "workload-hardware-co-evolution-lens-topic-10"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails lens (topic 12)",
+     "id": "guardrails-lens-topic-12"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-18-npu-heterogeneous-socs",
+   "title": "NPUs in heterogeneous SoCs: Apple, Qualcomm, AMD, Intel compared",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Implications (security / performance / design)",
+     "id": "implications-security-performance-design"
+    },
+    {
+     "level": 3,
+     "text": "Workload–hardware co-evolution lens (topic 10)",
+     "id": "workload-hardware-co-evolution-lens-topic-10"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails lens (topic 12)",
+     "id": "guardrails-lens-topic-12"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-19-trusted-foundry-secure-packaging",
+   "title": "Untitled",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1. Why the trust boundary wants to move inside the package",
+     "id": "1-why-the-trust-boundary-wants-to-move-inside-the-package"
+    },
+    {
+     "level": 3,
+     "text": "2. Why a secure foundry and governed supply chain are needed anyway",
+     "id": "2-why-a-secure-foundry-and-governed-supply-chain-are-needed-anyway"
+    },
+    {
+     "level": 3,
+     "text": "3. Horizon reading",
+     "id": "3-horizon-reading"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-20-ai-verifying-traditional-software-and-found-bug-scale",
+   "title": "AI verifying traditional software, and AI-found security bugs in deployed systems: handling the asymmetry",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrail lens (topics 12/10)",
+     "id": "guardrail-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-21-ai-designs-hardware-autonomous-assisted-bug-finding",
+   "title": "AI designs hardware: autonomous chip design, AI aiding human designers, and AI finding bugs in silicon",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrail lens (topics 12/10)",
+     "id": "guardrail-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-22-ai-codesigns-hardware-and-software",
+   "title": "AI co-designs hardware and software: the closed loop, from kernel to chip",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrail lens (topics 12/10)",
+     "id": "guardrail-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-23-mimd-vliw-simt-ai-agent-scheduling-viability",
+   "title": "Untitled",
+   "headings": [
+    {
+     "level": 3,
+     "text": "0. Three orthogonal axes (the taxonomy)",
+     "id": "0-three-orthogonal-axes-the-taxonomy"
+    },
+    {
+     "level": 3,
+     "text": "1. Why Itanium (EPIC/VLIW) actually died — and why it was not a scheduler-quality problem",
+     "id": "1-why-itanium-epic-vliw-actually-died-and-why-it-was-not-a-scheduler-quality-problem"
+    },
+    {
+     "level": 3,
+     "text": "2. Does \"AI agents doing scheduling\" change the calculus?",
+     "id": "2-does-ai-agents-doing-scheduling-change-the-calculus"
+    },
+    {
+     "level": 3,
+     "text": "3. MIMD vs SIMT: the pros and cons the question asks for",
+     "id": "3-mimd-vs-simt-the-pros-and-cons-the-question-asks-for"
+    },
+    {
+     "level": 3,
+     "text": "4. Verdict",
+     "id": "4-verdict"
+    },
+    {
+     "level": 3,
+     "text": "Sources",
+     "id": "sources"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-24-architecture-moats-ai-porting",
+   "title": "Untitled",
+   "headings": [
+    {
+     "level": 3,
+     "text": "1. Decompose the moat before judging it",
+     "id": "1-decompose-the-moat-before-judging-it"
+    },
+    {
+     "level": 3,
+     "text": "2. What AI porting actually erodes (the code layer — fast, and real)",
+     "id": "2-what-ai-porting-actually-erodes-the-code-layer-fast-and-real"
+    },
+    {
+     "level": 3,
+     "text": "3. What survives — the moat relocates",
+     "id": "3-what-survives-the-moat-relocates"
+    },
+    {
+     "level": 3,
+     "text": "4. CPU vs GPU: different moats, different erosion rates",
+     "id": "4-cpu-vs-gpu-different-moats-different-erosion-rates"
+    },
+    {
+     "level": 3,
+     "text": "5. Verdict / horizon reading",
+     "id": "5-verdict-horizon-reading"
+    },
+    {
+     "level": 3,
+     "text": "Sources",
+     "id": "sources"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-25-security-bug-market-cpu-requirements",
+   "title": "Untitled",
+   "headings": [
+    {
+     "level": 3,
+     "text": "(a) Market size — with the definition caveat first",
+     "id": "a-market-size-with-the-definition-caveat-first"
+    },
+    {
+     "level": 3,
+     "text": "(b) New CPUs, old CPUs, or CPUs for formal verifiers?",
+     "id": "b-new-cpus-old-cpus-or-cpus-for-formal-verifiers"
+    },
+    {
+     "level": 3,
+     "text": "(c) What CPU features actually close these bugs",
+     "id": "c-what-cpu-features-actually-close-these-bugs"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-26-gvisor-isolation-vs-agent-security-benchmarks",
+   "title": "gVisor isolation vs agent-security benchmarks (SEC-bench, CVE-Bench, CyberGym): containment substrate vs measured capability",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Gaps and open questions",
+     "id": "gaps-and-open-questions"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-27-broadcom-marvell-custom-silicon",
+   "title": "Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Gaps and open questions",
+     "id": "gaps-and-open-questions"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-28-cyber-frontier-models-and-harnesses",
+   "title": "Cyber-specialized frontier models and agent harnesses (GPT-6.2 Cyber, OrcaCyber, peers): headline rows, conflation, and defense economics",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the art (2024-2026)",
+     "id": "current-state-of-the-art-2024-2026"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Gaps and open questions",
+     "id": "gaps-and-open-questions"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-29-quantum-crypto-and-fab-impact",
+   "title": "Quantum computing vs cryptography, and quantum's pull on traditional logic fabs",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Quantum's pull on traditional logic fabs",
+     "id": "quantum-s-pull-on-traditional-logic-fabs"
+    },
+    {
+     "level": 3,
+     "text": "Gaps and open questions",
+     "id": "gaps-and-open-questions"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-30-bis-remote-access-rule-china",
+   "title": "The BIS remote-access rule (Nov 2026) and the China market realignment it accelerated",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state of the market (2026, measured)",
+     "id": "current-state-of-the-market-2026-measured"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Gaps and open questions",
+     "id": "gaps-and-open-questions"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-31-epoch-capabilities-index",
+   "title": "The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How it works (mechanism, quantified)",
+     "id": "how-it-works-mechanism-quantified"
+    },
+    {
+     "level": 3,
+     "text": "Current state (December 2026, from Epoch's CSV)",
+     "id": "current-state-december-2026-from-epoch-s-csv"
+    },
+    {
+     "level": 3,
+     "text": "Key players / vendors",
+     "id": "key-players-vendors"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Gaps and caveats (read before quoting an ECI)",
+     "id": "gaps-and-caveats-read-before-quoting-an-eci"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links",
+     "id": "cross-links"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "references",
+   "title": "References + evidence appendix",
+   "headings": [
+    {
+     "level": 3,
+     "text": "Open questions carried forward",
+     "id": "open-questions-carried-forward"
+    },
+    {
+     "level": 3,
+     "text": "Evidence vocabulary",
+     "id": "evidence-vocabulary"
+    }
+   ]
+  }
+ ]
+}

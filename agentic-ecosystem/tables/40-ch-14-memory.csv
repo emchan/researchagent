@@ -1,0 +1,7 @@
+# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-01 | git: 5d9ff103
+Level,Mechanism,Domain,Caveat
+Intra-socket,Hardware cache coherence (snoop/directory),One CPU package,Not a bottleneck; not what buyers negotiate
+Multi-socket,Infinity Fabric (AMD) / UPI (Intel),2 sockets (EPYC 9965 is 1P/2P),Numa effects still apply; bandwidth ≠ one socket's local bandwidth
+Rack scale-up,"NVLink6 (260 TB/s/rack), NVLink-C2C (1.8 TB/s Vera↔Rubin), Helios 1.4 PB/s scale-up; NVLink Fusion opening NVLink to third parties",One rack / scale-up domain,"Vendor-defined address space; cross-vendor scale-up is roadmap, not shipping unverified"
+Inter-host CXL,CXL 3.x Back-Invalidate (specified); software locks where unsupported,Rack-scale pool (4 hosts measured),SC26 measurement: no cross-host coherence/atomics on the tested platform; software lock tax 3–5 µs reported
+Federated / RDMA,"RDMA writes, message passing, app-level consistency",Cross-region,No hardware coherence; 1.91 µs per 400 Gb/s RDMA write in the SC26 setup reported

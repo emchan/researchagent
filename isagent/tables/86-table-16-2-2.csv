@@ -1,0 +1,26 @@
+# Table 16.2.2: | section: ch16 | generated_at: 2027-01-01 | git: 5d9ff103
+Family,GNU Binutils,LLVM,Closest open reference
+"x86-64 (incl. AVX-512, AMX, APX)",yes,yes,QEMU target
+"AArch64 (incl. SVE/SVE2, SME/SME2)",yes,yes,QEMU target
+RISC-V (base + V + matrix extensions),yes,yes,QEMU target
+"POWER (POWER8-POWER12, PowerNV/pseries)",yes,yes,QEMU target
+"s390x (z/Architecture, incl. CPACF)",yes,yes,QEMU target
+"MIPS (incl. nanoMIPS, microMIPS)",yes,yes,QEMU target
+LoongArch (LA32R/LA64R),yes,yes,QEMU target
+SPARC32 / SPARC64 (V9),yes,yes,QEMU target
+"AVR (8-bit, ATmega/ATtiny — QEMU catalog)",yes,yes,QEMU target
+m68k / ColdFire (QEMU catalog),yes,yes,QEMU target
+OpenRISC 1000 (QEMU catalog),yes,gap,QEMU target
+Renesas RX (QEMU catalog),yes,gap,QEMU target
+Xtensa (QEMU catalog; ESP32-class),yes,yes,QEMU target
+SuperH SH4 (QEMU catalog),yes,gap,QEMU target
+PA-RISC HPPA (QEMU catalog),yes,gap,QEMU target
+Alpha (QEMU catalog),yes,gap,QEMU target
+Xilinx/MicroBlaze (QEMU catalog),yes,gap,QEMU target
+Infineon TriCore (QEMU catalog),gap,gap,QEMU target
+NVIDIA (PTX + SASS),gap,yes,vendor docs
+AMD GPU (GCN / RDNA / CDNA),gap,yes,—
+Intel GPU (Xe / vISA / SPIR-V),gap,yes,vendor docs
+Apple GPU / Metal + Apple Neural Engine + Arm Mali/ETHOS,gap,gap,vendor docs
+"ASIC / NPU families (Hexagon, TPU, Neuron, Ascend, Gaudi, Tenstorrent, ANE, RKNPU, XDNA, Intel NPU)",gap,yes,QEMU target
+SPIR-V (container IR),gap,yes,vendor docs

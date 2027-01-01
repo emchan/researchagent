@@ -1,0 +1,8 @@
+# Table 2.1: Preconditions that must be true for compute evolution paths | section: chapter-2--compute-evolution-cpus-gpus-accelerators | generated_at: 2027-01-01 | git: 5d9ff103
+Path (from disruptive),Preconditions (what must be true),Status
+Continued accelerator scaling,Node yield + packaging economics hold; HBM supply grows; power envelope per rack rises ~2×/gen,announced
+Near-/in-memory compute,Memory vendors ship logic-in-DRAM or HBM-logic stacks; compilers expose it,speculative
+ISA convergence for AI,"At least two non-CUDA ISAs reach parity of tooling (compiler, profiler, math libs)",announced
+CPU role shift,Orchestration/data-prep workloads stay a meaningful fraction of cost,verified
+MoE becomes the default frontier shape,All-to-all dispatch/combine stays inside a fast scale-up domain (expert traffic off the slow fabric); grouped-GEMM/dispatch kernels exist and are portable; expert residency fits the HBM tier,"verified (open-weight MoE tiers shipping: DeepSeek V3, Qwen3, Hunyuan-Large)"
+Low-precision training normalizes (FP8→FP4),"Loss-matched low-precision recipes published (NVFP4 12B result, arXiv:2509.25149); correctness bar defined per format (tensorverify); block-scaled formats standardized (OCP MX v1.0)",announced

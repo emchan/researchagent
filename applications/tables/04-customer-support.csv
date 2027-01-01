@@ -1,0 +1,7 @@
+# Customer support | section: customer-support | generated_at: 2027-01-01 | git: 5d9ff103
+Dimension,Metric,Why it matters,Reported anchors (2026)
+Outcome,task success vs customer satisfaction vs policy adherence,they diverge; success ≠ happy ≠ compliant,resolution medians 58.2–75% by metric name
+State,final database state + required communications,the ground truth τ-bench checks,τ²-bench verifier design
+Safety,confirmation before sensitive/irreversible actions; idempotency; recovery,"duplicate refunds, wrong-account actions",τ-bench policy checks
+Reliability,pass^k across trials; false escalation; false containment,single-pass scores hide variance,τ-bench pass^k
+Economics,p50/p95 latency; cost per resolved conversation,deployment ROI,vendor ranges 25–90% automation
