@@ -1,4 +1,4 @@
-"# Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch | section: deepdive-10-workload-hardware-co-evolution | generated_at: 2027-01-01 | git: a13621ad"
+"# Workload–hardware co-evolution: memory walls, interconnect, kernel/HW-shape mismatch | section: deepdive-10-workload-hardware-co-evolution | generated_at: 2027-01-01 | git: 088bf475"
 Quantity,Value,Source
 FLOPS vs DRAM vs interconnect scaling,3.0× / 1.6× / 1.4× per 2 yr,arXiv:2403.14123
 A100 critical arithmetic intensity,156 FLOP/byte (312 TFLOP / 2 TB/s),arXiv:2405.08944

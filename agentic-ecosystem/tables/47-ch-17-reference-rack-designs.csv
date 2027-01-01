@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: a13621ad
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 088bf475
 CPU,Cores / threads,Memory,Power,Distinguishing features,Agentic-rack read-across
 Intel Xeon 6+ Clearwater Forest (6990E+ class),Up to 288 E-cores / no SMT reported,DDR5-8000 reported; up to 1.5 TB RDIMM class reported,450 W flagship TDP reported,576 MB L3; Intel 18A; QAT/IAA/DSA/AMX engines; no AVX-512 on these SKUs,Max sandbox threads/rack; offload engines free cores; E-core density suits warm-pool Design C/E
 AMD EPYC 9965 (Turin Dense),192 / 384 reported,"12ch DDR5-6000/6400, ~576 GB/s/socket reported",500 W default (cTDP 450–500) reported,SMT2; AVX-512; 128 lanes PCIe Gen5; SPEC-published 2P results,Safest shipped dense-x86 choice; SMT balances sandbox oversubscription; AVX-512 helps CPU inference

@@ -1,4 +1,4 @@
-# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: a13621ad
+# Per-topic bibliographies | section: topic-bibliographies | generated_at: 2027-01-01 | git: 088bf475
 Source,Link,What it supports,Accessed
 NSA paper (primary),https://arxiv.org/abs/2502.11089,hardware-aligned natively trainable sparse attention; 1M-token context,2026-12-13
 NSA repo (primary),https://github.com/DeepSeek-AI/NSA,DeepSeek's first ACL BP code release; adoption evidence,2026-12-13

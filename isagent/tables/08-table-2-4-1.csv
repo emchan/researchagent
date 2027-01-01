@@ -1,4 +1,4 @@
-# Table 2.4.1: | section: ch02 | generated_at: 2027-01-01 | git: a13621ad
+# Table 2.4.1: | section: ch02 | generated_at: 2027-01-01 | git: 088bf475
 Family,S-int,S-fp,Vec,Mat,Move,Mem,Sync,Ctrl,State
 x86-64,yes,yes,yes,yes (AMX),yes,yes,yes,yes,yes
 AArch64,yes,yes,yes,yes (SME/I8MM),yes,yes,yes (LSE),yes,yes

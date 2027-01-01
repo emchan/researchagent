@@ -1,4 +1,4 @@
-"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-01 | git: a13621ad"
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-01 | git: 088bf475"
 Lever,What it controls,Failure mode if set wrong,Best fit (Ch 18 families)
 Warm-pool sizing,Burst absorption vs idle spend,Too small: cold-start latency spikes at fan-out; too large: idle capital burn,"Coding agents, research swarms (bursty fan-out)"
 Priority classes + preemption,Which workloads yield capacity under contention,Batch jobs preempting interactive sessions (SLA breach) or vice versa (starvation),"Mixed estates: Design D enterprises, hybrid clouds"

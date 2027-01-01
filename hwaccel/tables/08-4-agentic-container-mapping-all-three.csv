@@ -1,4 +1,4 @@
-# 4. Agentic-container mapping (all three) | section: 4-agentic-container-mapping-all-three | generated_at: 2027-01-01 | git: a13621ad
+# 4. Agentic-container mapping (all three) | section: 4-agentic-container-mapping-all-three | generated_at: 2027-01-01 | git: 088bf475
 Need,NVIDIA,Intel,AMD
 Per-agent-container net attach,VF/SF via DPF + Multus,VF via CNI + P4 offload,PF/VF via Host-Device / SR-IOV CNI + Multus
 Egress/policy enforcement off-host,"OVS-DOCA/DOCA Flow, HBN VRF/VNI, zero-trust mode","IPU P4 pipeline (Calico offload), DPU Operator",Elba stateful firewall/security groups in hardware

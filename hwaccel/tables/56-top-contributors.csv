@@ -1,4 +1,4 @@
-# Top contributors | section: top-contributors | generated_at: 2027-01-01 | git: a13621ad
+# Top contributors | section: top-contributors | generated_at: 2027-01-01 | git: 088bf475
 #,Author,Affiliation (from commit e-mail),Projects (findings),Backends,Findings,Active window
 1,"Wang, Yi",Intel,"tgi×19, diffusers×2, transformers×1","xpu, ipex, hpu, oneapi",22,2024-10-30 → 2026-11-02
 2,Stuart Sul,independent/unspecified,thunderkittens×14,"cuda, cpu",14,2025-10-09 → 2026-08-18

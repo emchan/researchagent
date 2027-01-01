@@ -1,4 +1,4 @@
-# Table 7.1.1: | section: ch07 | generated_at: 2027-01-01 | git: a13621ad
+# Table 7.1.1: | section: ch07 | generated_at: 2027-01-01 | git: 088bf475
 PTX version,CUDA / arch,Matrix / notable additions
 1.0-3.x,CUDA 1.x-4.x (Tesla/Fermi/Kepler),base PTX; wmma introduced later
 4.x,Kepler/Maxwell,—

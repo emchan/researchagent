@@ -1,4 +1,4 @@
-# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-01 | git: a13621ad
+# Ch 14 — Memory | section: ch-12-memory | generated_at: 2027-01-01 | git: 088bf475
 Tier,Capacity (typical 2026 part),Bandwidth,Latency vs DDR5,Holds for agents,Cost pressure
 On-package SRAM (LPU-class),~500 MB/package (Groq 3 LPU); 4 GB/package (Trainium3SR preview),"~150 TB/s (Groq LPU, reported via trackers)",Orders of magnitude below DRAM estimate,Decode state for latency-critical loops; whole small models,HBM/SRAM compete for the same advanced packaging (CoWoS) reported
 HBM4 (per stack),"24–48 GB per stack (Samsung 24–36 GB 12-high; Micron 36 GB shipping, 48 GB 16-high sampling)",JEDEC baseline ~2 TB/s; vendor parts 2.8–3.3 TB/s per stack,Lower latency than DDR5 for streaming access estimate,Weights + active KV; 288 GB/GPU (Rubin) to 432 GB (MI455X),ASP forecast +121–122% YoY to $3.70/Gb in 2027; Samsung asking $4.5–4.9/Gb vs HBM3E LTA ~$1.50 reported

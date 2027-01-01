@@ -28,6 +28,36 @@ Total demand: ~1.0–1.4M wafers in 2026 against capacity ramping past 130k wpm 
 
 **Prices are moving with it:** reported 10–20% CoWoS price increases (Commercial Times, October 2026; some coverage says NVIDIA approved them — TSMC unconfirmed), finalized wafer-out increases of 3–6% from January 2027 with the steepest at 2nm/3nm, advanced-node prices reported +5–10% from Q1 2027 with a possible surcharge above committed volumes, equipment lead times stretched to 6–8 months (from 3–6), and Blackwell final test taking ~4× Hopper's time, Rubin ~7× (Nomura). TSMC's utilization sits near 97%.
 
+## Where the largest customers sit: the priority ladder and what each does with its wafers
+
+**The 2026 revenue pie (estimated — TSMC discloses only "Customer A/B").** JPMorgan's AI Tracker (September 2026) puts **NVIDIA at ~22% of 2026 revenue (≈$33B), overtaking Apple at ~16% (≈$27B)**, with **AMD ~11%** and **Broadcom, Qualcomm, Intel, MediaTek ~7% each** — top seven = 77% of revenue, six US companies = 70%, top three (NVIDIA + Apple + AMD) ≈ 49%, and the three AI-chip suppliers (NVIDIA + AMD + Broadcom) ≈ 40%. The audited baseline is TSMC's 2025 Form 20-F: Customer A (NVIDIA, per Huang's confirmation) at **19%** (NT$727B, doubled from 12% in 2024) and Customer B (Apple) at **17%** (NT$645B, down from 22%); TSMC's 522-customer book has its top 10 at 76–78%. The structural backdrop: HPC went from 36% of TSMC revenue in 2020 to 58% in 2025 while phones fell 46% → 29% — the pie chart itself was redrawn by AI.
+
+**Priority ladder — revenue rank is not queue rank.**
+
+- **Apple: the node-first anchor.** Still described as TSMC's most important and most-priority customer on N3/N2: the **first N2 customer** (MacBook silicon first, then the iPhone 18's A20), holding **>50% of initial N2 allocation** (48–55% of 2026–27 N2 wafers), spread across 12+ fabs, with a production schedule set 12–18 months ahead and inelastic to AI demand signals. Apple buys leading-edge logic + InFO and is the predictable baseline that justifies each new fab's fixed cost — its volume is the structural floor every AI program competes against: the effective 2nm AI pool is "TSMC minus Apple minus NVIDIA," not "TSMC minus NVIDIA."
+- **NVIDIA: the revenue king, but node-behind and packaging-first.** Largest revenue account and the deepest prepayments ($390B chain commitments) — yet its silicon runs a node or two behind: Blackwell on N4P, Rubin on N3P (giant reticle-stitched dies make N2's per-die cost unattractive), with N2 booked through 2028 and Feynman slotted for 2028 on that node. NVIDIA's real priority purchase is CoWoS (53–60%): it buys packaging the way Apple buys nodes. SemiAnalysis models NVIDIA passing Apple on N3 wafers by 4Q27 — two anchor tenants, different commodities.
+- **AMD: the balanced third.** ~11% of revenue; second-largest N2 holder (~12–15%, for Zen 6 / EPYC Venice in H2 2026 — the most prominent CPU-side N2 customer, where smaller dies and high unit volumes make the economics work); accelerators stay on N3P (MI450's Meta gigawatt deployment, H2 2026); CoWoS share rising to 13–20% in 2027.
+- **Broadcom: the fastest climber.** 7th → 4th position, ~7% (≈$12B, +132% YoY, ahead of Qualcomm and Intel) — the TPU engine — and the second-largest CoWoS consumer (15–22%): its volume converts through packaging for Google, Meta and OpenAI.
+- **Qualcomm / Intel / MediaTek: the ~7% tier with diverging leverage.** Qualcomm places ~70% of its advanced chips at TSMC but lacks a datacenter anchor product and mobile is pressured, so its voice is weaker than a decade ago (N2 slice 6–8%; its Samsung 2nm second-source talks reportedly stalled on price). Intel sits at ~7% — it was briefly a top-5 customer "thanks to fully using TSMC for most products" (Arc/Gaudi-class dies) — with only a limited 3–5% N2 slice, while simultaneously building the rival foundry (18A/14A). MediaTek holds ~7% and an N2 slice of 6–8%, plus a second growth curve packaging AI ASICs (TPU volumes on EMIB-T from 2027).
+- **Hyperscaler custom silicon (Google, Amazon, Microsoft, Meta, OpenAI): the indirect tier.** Their wafers mostly arrive through ASIC partners: Google TPU (v6 Trillium on N5, v7 Ironwood on N3, **8t/8i → TSMC 2nm in late 2027** via Broadcom/MediaTek), AWS Trainium3 on 3nm with **Trainium4 → TSMC 2nm, low volume at end-2027** (via Alchip, supply-chain checks), Microsoft Maia 2 and Meta MTIA 2 on N5 today. On N2 they share the "FPGA, networking, custom silicon" pool of ~8–12%. Google is the first mover to dual-track packaging (EMIB-T from 2027 alongside CoWoS).
+
+**The mechanism that ranks them.** Customers notify wafer needs quarterly; TSMC plans allocation; customers then pay to lock it — decisions land ~12 months before delivery (6-month booking + 4–6 months fab and packaging), with hot lots available at large premiums but never guaranteed. SVP Kevin Zhang is the human gatekeeper — "probably the most popular person on the planet," taking at least 10 calls a day about wafer capacity (CNBC, October 2026). Mizuho's framing: "It's a game of who can get the most leverage and supply." N2 lead times are now **78–104 weeks** across Fab 20, Fab 22 and Fab 21 Phase 3 (booked through 2028, no precedent in prior node cycles), and TSMC stays deliberately "selective" with newcomers — having backed NVIDIA and Broadcom when they were small, "they want to see a repeat of that."
+
+**Where volume can actually be used (node × product map, 2026–28).**
+
+| Customer | Node placement | What the volume becomes | The real constraint |
+|---|---|---|---|
+| Apple | N2 (>50% initial) + N3/N3E | A20 (iPhone 18), M6 Mac | none — it sets the queue |
+| NVIDIA | N4P → N3P → N2 (Feynman, reserved to 2028) | Blackwell, Rubin, networking silicon | CoWoS + HBM, not wafers |
+| AMD | N3P accelerators + N2 CPUs (Zen 6/EPYC Venice) | MI450, Epyc Venice | dual-node demand |
+| Broadcom / Google TPU | N5 (v6) → N3 (v7 Ironwood) → 2nm (8t/8i, late 2027) | TPUs for Google/Meta/OpenAI | packaging (CoWoS + EMIB-T) |
+| AWS Trainium | 3nm (Trainium3) → 2nm (Trainium4, end-2027 low volume) | Trainium via Alchip | qualification timing |
+| Qualcomm / MediaTek | N2 at 6–8% each | Snapdragon, Dimensity | price (Qualcomm's Samsung talks stalled) |
+| Intel | limited 3–5% | Arc/Gaudi-class dies | its own 18A/14A fabs ramping |
+| Microsoft / Meta | N5 | Maia 2, MTIA 2 | second-source options (EMIB, Samsung) |
+
+The N2 split (2026–27 estimates): Apple 50–55%, AMD 12–15%, Qualcomm 6–8%, MediaTek 6–8%, NVIDIA 5–7% (post-Rubin refresh; Feynman reserved separately to 2028), Intel 3–5%, other 8–12%. The headline pattern: **AI accelerators mostly run on N3P/N5 for cost reasons, N2's anchor is Apple's consumer schedule, and every AI program fights over the slice Apple leaves behind** — while NVIDIA's constraint is not wafers at all but the package.
+
 ## Scenarios: what happens in each
 
 **Scenario 1 — Base case: tight through 2028 (most likely).** Capacity grows ~114% in 2027 but demand grows with it; allocation stays concentrated, CoWoS and wafer prices rise as above, HBM rises ~121% (below). The marginal volume goes to whoever pre-committed: NVIDIA is "the buyer least likely to be rationed," and the second-tier's sub-15% share hardens scarcity from a technical bottleneck into a **market-entry barrier** — startups and dedicated ASIC firms cannot underwrite prepayments of the scale NVIDIA deploys ($390B), so they are effectively priced out of leading-edge packaging before price alone excludes them.
@@ -109,6 +139,9 @@ The Arizona/Kumamoto/Dresden builds (TSMC's $265B US commitment; fifth US fab gr
 | Google TPU at Intel | reported3M+ TPUs through 2028; EMIB-T volume 2027, ~90% EMIB yield | The Information/TrendForce/Wccftech |
 | N2 wafer price | ~$30k (TSMC) vs ~$20k (Samsung SF2, reported) | TrendForce/Tom's Hardware via ChipDecoder |
 | US/overseas diversification | TSMC US commitment $265B; ~10% capacity shift target (from ~3%); Arizona N2 only by 2028 | Yole/EE Times/East Asia Forum |
+| TSMC2026 revenue split (est.) | NVIDIA ~22% ($33B) > Apple ~16% ($27B); AMD ~11%; Broadcom/QCOM/INTC/MTK ~7% each; top-7 =77% | JPMorgan AI Tracker (Sep2026); Creative Strategies |
+| TSMC2025 audited split | Customer A (NVIDIA)19% (from12%), Customer B (Apple)17% (from22%); top-10 =76–78% | TSMC Form20-F (SEC,2026-04-16) |
+| N2 lead times / allocation |78–104 weeks, booked through2028; Apple >50% initial N2; AMD ~12–15%; NVIDIA ~5–7% | Culpium/Paradox/SpecForge (Feb–Sep2026) |
 
 ## Cross-links to sibling subprojects
 
@@ -175,3 +208,26 @@ Allocation and price figures are analyst and trade estimates (Morgan Stanley, DI
 | 28 | Taiwan chip concentration stokes global risk as TSMC widens lead (ChosunBiz,2026-03-16) — https://biz.chosun.com/en/en-it/2026/03/16/5RDWPO24JJFEXDB6YU7XJ5RKM4/ | trade press |63.2pp share gap record; >90% advanced in Taiwan; TSMC ~9% Taiwan electricity |
 | 29 | US-TW chip deal built on leverage, not self-sufficiency (Yole,2026-01-28) — https://www.yolegroup.com/strategy-insights/us-tw-chip-deal-built-on-leverage-not-self-sufficiency/ | analysis | Taiwan ~21% of located capacity but ~70% of open foundry share; gradual10% shift |
 | 30 | Samsung Foundry overflow orders: what is confirmed (vlsi.kr,2026-11-18) — https://www.vlsi.kr/ko/samsung-foundry-overflow-ko/ (Korean) | analysis | Tesla$16.5B/2033; CSP orders2 quarters; Icefish/Graviton6/Axion3 report grades; Taylor status |
+| 31 | JPMorgan AI Tracker: NVIDIA to overtake Apple as TSMC's largest customer (HTX/marsbit,2026-12-25) — https://www.htx.com/news/70-of-tsmcs-revenue-comes-from-these-6-us-companies-feB5T26C/ | aggregation |2026 split: NVDA22%/Apple16%/AMD11%; top-7 =77% |
+| 32 | Nvidia will set to supplant Apple as TSMC's largest customer (CNBC,2026-01-26) — https://www.cnbc.com/2026/01/26/nvidia-set-to-supplant-apple-as-tsmcs-largest-customer.html | press | Bajarin $33B/22% vs $27B/18%; Huang confirmation |
+| 33 | TSMC Form20-F FY2025, major customers (SEC,2026-04-16) — https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/R44.htm | filing | Customer A19% / Customer B17% (audited) |
+| 34 | Nvidia overtakes Apple to become TSMC's largest client (Taiwan News,2026-02-27) — https://www.taiwannews.com.tw/news/6310676 | press | Client A NT$726.9B ($23.3B),12%→19% |
+| 35 | TSMC's N2 node is almost booked out for the next two years (Culpium,2026-02-26) — https://www.culpium.com/p/tsmcs-n2-node-is-almost-booked-out | analysis | quarterly-need → plan → pay-to-lock mechanism; Apple first N2 customer; NVIDIA FY26 $216B visibility |
+| 36 | TSMC2nm three-layer constraint (Paradox Intelligence,2026-03-23) — https://www.paradoxintelligence.com/news/tsmc-2nm-three-layer-constraint-2026 | analysis |78–104wk lead times; Apple48–50% structural floor; "TSMC minus Apple minus Nvidia" |
+| 37 | TSMC N2 ramp2026: capacity, allocation, customer adoption map (SpecForge,2026-09-20) — https://www.sourcebyspec.com/news/tsmc-n2-2nm-ramp-2026-capacity-allocation-and-customer-adoption-map.html | analysis | N2 split table; Rubin on N3P; TPU/Trainium node placement |
+| 38 | TSMC's Advanced Chip Capacity Is Booked Out Through2028 (Dataconomy,2026-03-31) — https://dataconomy.com/2026/03/31/tsmcs-advanced-chip-capacity-is-booked-out-through-2028/ | press | booked through2028; Apple >50% early N2; Broadcom "nearing production limits";3nm kick-offs suspended |
+| 39 | Will Apple struggle to secure chip production lines vs NVIDIA? (GIGAZINE,2026-01-16) — https://gigazine.net/gsc_news/en/20260116-apple-nvidia-tsmc-capacity/ | press | Apple in12+ fabs; HPC +48% vs phone +11%; Apple as investment driver |
+| 40 | Nvidia, Apple, Broadcom in 'fierce' battle to make chips at TSMC (CNBC,2026-10-15) — https://www.cnbc.com/2026/10/15/nvidia-apple-broadcom-in-fierce-battle-to-make-chips-at-tsmc.html | press | Kevin Zhang gatekeeper;10 calls/day;534 customers, top-10 =78%; newcomer support |
+| 41 | TSMC40周年權力桌次 (BusinessToday,2026-12-29) — https://www.businesstoday.com.tw/article/category/183015/post/202612290008/ | press (Chinese) | Apple = most-priority on N3/N2; AMD third seat; Qualcomm influence decline |
+| 42 | TSMC — The AI Foundry Monopoly (Jeff Research,2026-06-30) — https://jeff.upamanyuacharya.com/reports/tsmc-deep-dive/ | analysis | NVDA23%/AAPL18%/AMD7%; top-2 =41%; nowhere-else-to-go inversion |
+| 43 | Google splits its next TPU in two (THENEXTWEB,2026-04-22) — https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next | press | TPU8t (Broadcom) /8i (MediaTek) both TSMC2nm, late2027 |
+| 44 | AI Chip Roadmaps (ToAlpha Industry Research,2026-11-16) — https://toalpha.tw/reports/toalpha-ai-chip-roadmaps-20261116-en.pdf | industry research | Trainium42nm end-2027; Feynman2028; TPU/Trainium/MTIA wafer + packaging map |
+
+### Paywalled
+
+*Full text requires a subscription or payment; kept here for provenance (moved 2027-01-01).*
+
+| # | Reference | Type | What it supports |
+|---|---|---|---|
+| 45 | Apple-TSMC: The Partnership That Built Modern Semiconductors (SemiAnalysis,2026-01-08) — https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built | analysis (subscription) | two anchor tenants; NVIDIA N2 share →48%; node-behind economics |
+| 46 | The Reordering To AI/HPC: TSMC's2026 Outlook (The Diligence Stack,2026-01-20) — https://www.thediligencestack.com/p/the-reordering-to-aihpc-tsmcs-2026 | analysis (subscription) | Bajarin model: NVDA $33B/22%, Apple $27B/18%; Broadcom →4th |

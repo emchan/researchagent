@@ -1,4 +1,4 @@
-# Table 7.2: Falsification watchlist | section: chapter-7--co-optimization-matrix-and-scenario-boundaries | generated_at: 2027-01-01 | git: a13621ad
+# Table 7.2: Falsification watchlist | section: chapter-7--co-optimization-matrix-and-scenario-boundaries | generated_at: 2027-01-01 | git: 088bf475
 Watch item,Indicator to plot,Canonical home,Latest reading (dated)
 Pooled-memory pricing,DDR5/HBM spot+contract ASP trend; the falsifiable pair's leg 1,agentic-ecosystem Ch. 12,16Gb DDR5 $8.70→$48 (+451%) Oct-2025→Sep-2026; TrendForce HBM ASP +121–122% forecast into 2027 (reported)
 CXL switch ecosystem,≥2 vendors shipping switch silicon/samples,agentic-ecosystem Ch. 12,Marvell Structera S 30260 (260-lane CXL 3.0) sampling Q3 2026; Montage live CXL 3.2 pooling demo; measured lock overhead 3–5 µs median (SC26)

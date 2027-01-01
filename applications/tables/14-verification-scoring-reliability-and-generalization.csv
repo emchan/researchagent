@@ -1,4 +1,4 @@
-"# Verification, scoring, reliability, and generalization | section: verification-scoring | generated_at: 2027-01-01 | git: a13621ad"
+"# Verification, scoring, reliability, and generalization | section: verification-scoring | generated_at: 2027-01-01 | git: 088bf475"
 Method,Establishes,Used by,Limit
 Test-suite pass,correctness on tested cases,"SWE-bench, VerilogEval, TB verifiers",test gaming; unseen cases
 Differential testing,agreement with reference impl.,AgentKernelArena correctness gates,reference may share the bug

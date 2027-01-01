@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: a13621ad"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 088bf475"
 Claim class,Example,Required handling
 Empirically sourced,KEV median 8.5 → 5.0 days [41],Cite source; state it is a proxy where applicable
 Survey-based,US$1.85M/hr mean; 775–850B COBOL lines,"State population, denominator, mean vs. median"

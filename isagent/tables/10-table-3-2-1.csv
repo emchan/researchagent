@@ -1,4 +1,4 @@
-# Table 3.2.1: | section: ch03 | generated_at: 2027-01-01 | git: a13621ad
+# Table 3.2.1: | section: ch03 | generated_at: 2027-01-01 | git: 088bf475
 Component,Representative instructions (x86-64),Notes
 S-int,ADD/ADC/SUB/SBB/MUL/IMUL/DIV/IDIV/INC/DEC/NEG/CMP/TEST/AND/OR/XOR/NOT; BMI1 (ANDN/BZHI?/PEXT/PDEP); BMI2 (MULX/RORX/SARX/SHLX/SHRX); ADX (ADOX/ADRX); TBM (AMD: BEXTR?); LZCNT/TZCNT/POPCNT,"two-operand destructive legacy vs three-operand (EVEX/NDD, APX)"
 S-fp,x87 (FLD/FST/FADD/FMUL/FDIV/FSQRT/FCHS/FABS/FPTAN/FLD2/...); F16C (VCVTPH2PS/VCVTPS2PH); FMA3 (VFMADD132/213/231PS/PD); scalar SSE (ADDSS/SUBSS/MULSS/DIVSS/SQRTSS/MAXSS/MINSS),"FMA3 = fused multiply-add, 3-operand"

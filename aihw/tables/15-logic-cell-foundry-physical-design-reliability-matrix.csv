@@ -1,4 +1,4 @@
-# Logic-Cell/Foundry/Physical-Design/Reliability Matrix | section: foundry | generated_at: 2027-01-01 | git: a13621ad
+# Logic-Cell/Foundry/Physical-Design/Reliability Matrix | section: foundry | generated_at: 2027-01-01 | git: 088bf475
 Node,Product evidence (2026),Status,Canonical home
 Intel 18A,"Xeon 6+ ""Clearwater Forest"" — up to 288 Darkmont E-cores/socket, launched 2026-06-01 (LGA 7529, 12-channel DDR5, 96 PCIe 5.0 lanes + CXL, 330–450 W, 576 MB L3)",shipped,agentic-ecosystem Ch 11 (rack architecture); 18A yield logged as a watch item in its Ch 23 vendor SWOT
 TSMC N3 (3 nm),"AWS Graviton5 — 192 Neoverse V3 cores, 4 chiplets, PCIe Gen6, DDR5-8800; GA 2026-06-10",shipped,agentic-ecosystem Ch 21

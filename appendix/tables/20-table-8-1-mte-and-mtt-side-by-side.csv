@@ -1,4 +1,4 @@
-# Table 8.1: MTE and MTT side by side | section: 8-hardware-memory-tagging-locks-and-keys-for-memory-safety | generated_at: 2027-01-01 | git: a13621ad
+# Table 8.1: MTE and MTT side by side | section: 8-hardware-memory-tagging-locks-and-keys-for-memory-safety | generated_at: 2027-01-01 | git: 088bf475
 Dimension,Arm MTE,x86 MTT
 Tag width,4 bits,4 bits
 Granularity,16 bytes,"16 or 64 bytes, per address-space half"

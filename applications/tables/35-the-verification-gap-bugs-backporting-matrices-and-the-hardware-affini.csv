@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: a13621ad"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 088bf475"
 #,Reference
 1,"Z. Li, Z. Yu, J. Song, M. Xu, Y. Luo, and D. Mu, ""PortGPT: Towards Automated Backporting Using Large Language Models,"" IEEE Symposium on Security and Privacy (S&P), 2026. arXiv:2510.22396."
 2,"Z. Zhong, J. Huang, and P. He, ""BackportBench: A Multilingual Benchmark for Automated Backporting of Patches,"" arXiv:2512.01396, 2025."

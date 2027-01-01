@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: a13621ad
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: 088bf475
 Dimension,Reference spec (planning),Basis / confidence
 Compute,4–6 × 8-GPU air-cooled nodes per 42U (32–48 accelerators/rack),estimate — template sized to air-cooled node power classes
 Rack IT power,45–70 kW planned; Hopper-era 8-GPU racks reported ~30–40 kW,reported anchor + estimate uplift

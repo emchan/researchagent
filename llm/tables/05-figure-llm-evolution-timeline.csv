@@ -1,4 +1,4 @@
-# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: a13621ad
+# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: 088bf475
 Model / family,Context,Source
 GPT-3 (2020),"2,048 tokens","paper, arXiv:2005.14165"
 LLaMA 2 (2023),4K,"technical report, arXiv:2307.09288"

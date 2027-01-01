@@ -1,19 +1,10 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: a13621ad"
-Quantity,Value,Source
-NVIDIA supply/capacity commitments,$390B (Oct 2026) vs $50.3B a year earlier,NVIDIA 10-Q via BitDepth
-TSMC customer prepayments,NT$234.23B (~$7.3B) end-Q2 2026,TSMC balance sheet via vlsi.kr
-2026 CoWoS concentration,NVIDIA ~53–60%; top-3 >85%; all others <15%,Morgan Stanley/36kr/analyst compilations
-2027 CoWoS,demand ~2.0–2.7M wafers; NVIDIA share →45–49%; ASICs →33–37%,DIGITIMES/analyst compilations
-Capacity ramp,"1.275M (2026) → 2.73M (2027, +114%) → 3.48M (2028) wafers",Goldman Sachs via TrendForce
-Price moves,CoWoS +10–20%; wafers +3–6% from Jan 2027 (2/3nm steepest); equipment lead times6–8 mo,Commercial Times/Liberty Times (Oct 2026)
-Test-time growth,Blackwell ~4× Hopper; Rubin ~7×,Nomura via Seoul Economic Daily
-HBM pricing,"ASP +121–122% in 2027;12h36GB HBM4 stack ~$600 → ~$1,300",TrendForce/industry estimates
-HBM sold-out status,Samsung 2027 sold out; SK hynix LTAs >50% of 2027–28 (14 customers); Micron sold out CY2027,Q3 2026 company calls
-HBM share flip 2027,Samsung 31→40% shipments; SK hynix 46→37%,Counterpoint (Dec 2026)
-DRAM-wafer shift for HBM,~20% of global DRAM capacity now → ~30% next year,Samsung memory EVP (via SEDaily)
-HBM4 base die,>20% of stack cost; foundry-made3–4× in-house cost; Samsung4nm >½ assigned to base dies (15→30k wpm),TechInsights teardown/vlsi.kr/Digitimes
-TSMC foundry share,74–75% pure-play revenue; >90% advanced logic in Taiwan; TSMC–Samsung gap63.2pp (Q4 2025 record),TrendForce via Techstrong/ChosunBiz
-Intel foundry external revenue,$32M (Q3 2025) → $411M (Q3 2026),Counterpoint via EE Times Asia
-Google TPU at Intel,"reported3M+ TPUs through 2028; EMIB-T volume 2027, ~90% EMIB yield",The Information/TrendForce/Wccftech
-N2 wafer price,"~$30k (TSMC) vs ~$20k (Samsung SF2, reported)",TrendForce/Tom's Hardware via ChipDecoder
-US/overseas diversification,TSMC US commitment $265B; ~10% capacity shift target (from ~3%); Arizona N2 only by 2028,Yole/EE Times/East Asia Forum
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 088bf475"
+Customer,Node placement,What the volume becomes,The real constraint
+Apple,N2 (>50% initial) + N3/N3E,"A20 (iPhone 18), M6 Mac",none — it sets the queue
+NVIDIA,"N4P → N3P → N2 (Feynman, reserved to 2028)","Blackwell, Rubin, networking silicon","CoWoS + HBM, not wafers"
+AMD,N3P accelerators + N2 CPUs (Zen 6/EPYC Venice),"MI450, Epyc Venice",dual-node demand
+Broadcom / Google TPU,"N5 (v6) → N3 (v7 Ironwood) → 2nm (8t/8i, late 2027)",TPUs for Google/Meta/OpenAI,packaging (CoWoS + EMIB-T)
+AWS Trainium,"3nm (Trainium3) → 2nm (Trainium4, end-2027 low volume)",Trainium via Alchip,qualification timing
+Qualcomm / MediaTek,N2 at 6–8% each,"Snapdragon, Dimensity",price (Qualcomm's Samsung talks stalled)
+Intel,limited 3–5%,Arc/Gaudi-class dies,its own 18A/14A fabs ramping
+Microsoft / Meta,N5,"Maia 2, MTIA 2","second-source options (EMIB, Samsung)"

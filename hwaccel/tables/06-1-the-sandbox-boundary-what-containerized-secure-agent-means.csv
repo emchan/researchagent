@@ -1,4 +1,4 @@
-"# 1. The sandbox boundary (what ""containerized secure agent"" means) | section: 1-the-sandbox-boundary-what-containerized-secure-agent-means | generated_at: 2027-01-01 | git: a13621ad"
+"# 1. The sandbox boundary (what ""containerized secure agent"" means) | section: 1-the-sandbox-boundary-what-containerized-secure-agent-means | generated_at: 2027-01-01 | git: 088bf475"
 Substrate,Boundary,Agent fit
 runc / OCI default,host kernel namespaces + cgroups + seccomp,baseline; kernel vuln compromises host isolation
 gVisor (runsc),user-space kernel (Sentry) intercepts syscalls,"high-density untrusted code; no KVM needed (systrap); only runtime with GPU/TPU sandbox support on some platforms (GKE Agent Sandbox: accelerators work with gVisor, microVMs don't)"

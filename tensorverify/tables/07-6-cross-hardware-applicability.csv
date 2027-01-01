@@ -1,4 +1,4 @@
-# 6. Cross-hardware applicability | section: 6-cross-hardware-applicability | generated_at: 2027-01-01 | git: a13621ad
+# 6. Cross-hardware applicability | section: 6-cross-hardware-applicability | generated_at: 2027-01-01 | git: 088bf475
 Target,R1 contract,R2 semantics,R3 concurrency model,R4 tensor spec,R5 numerics,Key obstacle
 AMD CDNA 3/5,✓,✓,✓,✓,●,"CDNA3: wave64 + MFMA synchronous semantics simplify the happens-before model; CDNA5: wave32 + WMMA + async vector memory load/store (§10.8, ASYNCcnt) + Tensor DMA (TENSORcnt); FP formats (FP8/FP6/FP4 block scaling on CDNA5) need new round-off rules"
 Intel GPU (vISA),✓,✓,●,✓,●,"vISA is a documented virtual ISA (DPAS systolic, LSC/SVM, BARRIER/FENCE family); the vISA→Xe lowering is the un-contracted step, mirroring PTX→SASS"

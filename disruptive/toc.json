@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "a13621ad",
+ "git": "088bf475",
  "chapters": [
   {
    "id": "top-trends",
@@ -1955,6 +1955,11 @@
     },
     {
      "level": 3,
+     "text": "Where the largest customers sit: the priority ladder and what each does with its wafers",
+     "id": "where-the-largest-customers-sit-the-priority-ladder-and-what-each-does-with-its-wafers"
+    },
+    {
+     "level": 3,
      "text": "Scenarios: what happens in each",
      "id": "scenarios-what-happens-in-each"
     },
@@ -2002,6 +2007,11 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },

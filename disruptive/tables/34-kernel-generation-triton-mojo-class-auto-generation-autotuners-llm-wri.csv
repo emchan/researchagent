@@ -1,4 +1,4 @@
-"# Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness | section: deepdive-03-kernel-generation | generated_at: 2027-01-01 | git: a13621ad"
+"# Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness | section: deepdive-03-kernel-generation | generated_at: 2027-01-01 | git: 088bf475"
 #,Reference,Type,What it supports
 1,"KernelBench: Can LLMs Write Efficient GPU Kernels? (Ouyang et al., 2025) — https://arxiv.org/abs/2502.10517",arXiv,250-workload LLM-kernel benchmark; fast_p composite metric
 2,"TritonBench: Benchmarking LLM Capabilities for Generating Triton Operators (Li et al., 2025) — https://arxiv.org/abs/2502.14752",arXiv,Triton-specific generation benchmark; correctness/spec-awareness gap

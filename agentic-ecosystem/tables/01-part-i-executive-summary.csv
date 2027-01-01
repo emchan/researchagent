@@ -1,4 +1,4 @@
-# Part I — Executive summary | section: part-i-executive-summary | generated_at: 2027-01-01 | git: a13621ad
+# Part I — Executive summary | section: part-i-executive-summary | generated_at: 2027-01-01 | git: 088bf475
 Control point,What it gates,Who is exposed,Test
 Grid interconnection / power queue,"Any new training or inference hall; ERCOT queue ~420–474 GW requested vs ~37 GW approved, ~9 GW energized reported","Neoclouds, BYO operators, hyperscaler expansions",Time-to-energization per MW; PJM capacity prices at $325–333/MW-day caps reported
 HBM4 supply & allocation,"Serving density and KV capacity; Samsung commercial shipments Feb 2026 (11.7 Gbps, 3.3 TB/s/stack) reported; SK Hynix ~50–62% share reported",Everyone buying accelerators,Allocated GB per accelerator per quarter; price per TB of HBM

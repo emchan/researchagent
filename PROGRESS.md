@@ -3995,3 +3995,28 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   OSAT/substrate layer (customer-financed, fastest pluralizing).30 references.
   Gates: check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
   (references932, graph2,162 nodes, search408).
+- 2027-01-01 — ch33 extension (user follow-up): customer priority ladder +
+  revenue-pie section added.2026E split (JPMorgan AI Tracker Sep2026 +
+  Creative Strategies): NVIDIA ~22% ($33B) overtakes Apple ~16% ($27B);
+  AMD ~11%; Broadcom/QCOM/INTC/MTK ~7% each; top-7 =77%, six US firms =70%.
+  Audited baseline:20-F Customer A (NVIDIA)19% from12%, Customer B (Apple)
+  17% from22%; top-10 =76–78%; HPC36%→58% of revenue (2020→2025).
+  Priority ladder: Apple = node-first anchor (first N2 customer, >50% initial
+  N2 allocation,12+ fabs, inelastic schedule — the "TSMC minus Apple minus
+  Nvidia" floor); NVIDIA = revenue-first but node-behind (Blackwell N4P,
+  Rubin N3P, N2 booked through2028 with Feynman2028; buys packaging the way
+  Apple buys nodes); AMD = balanced third (~12–15% N2 for Zen6/EPYC Venice);
+  Broadcom = fastest climber7th→4th (TPU engine, second CoWoS consumer);
+  ~7% tier = Qualcomm (influence declining, Samsung talks stalled) / Intel
+  (limited3–5% N2, dual-role as rival foundry) / MediaTek (N26–8% + EMIB-T
+  ASIC curve); hyperscaler custom silicon = indirect tier (TPU8t/8i → TSMC
+  2nm late2027 via Broadcom/MediaTek per TNW; Trainium4 →2nm end-2027 per
+  ToAlpha; Maia2/MTIA2 on N5). Mechanism: quarterly need → plan → pay-to-lock
+  (~12mo horizon), SVP Kevin Zhang gatekeeper, N2 lead times78–104wk booked
+  through2028. Dead-link repair en route: Finexus API article404 → replaced
+  with Dataconomy (booked-through-2028 coverage) + THENEXTWEB (TPU split) +
+  ToAlpha roadmap PDF (all fetch-verified200); sec.gov/taiwannews = bot-wall
+ 403s (content search-confirmed, blocked-class). Refs ch33:44 main +2
+  paywalled (SemiAnalysis Apple-TSMC, Diligence Stack). Gates: check-html
+  0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[] (references948,
+  graph2,180 nodes, search408); internal links0 dead.

@@ -1,4 +1,4 @@
-# Does Rust change how agents search for bugs vs C/C++? | section: rust-vs-cpp-agent-bug-finding | generated_at: 2027-01-01 | git: a13621ad
+# Does Rust change how agents search for bugs vs C/C++? | section: rust-vs-cpp-agent-bug-finding | generated_at: 2027-01-01 | git: 088bf475
 Stage,C/C++ agent hunt,Rust agent hunt
 Primary oracle,"runtime: crashes, core dumps, ASan/UBSan/TSan, fuzzing","compile-time: cargo check, clippy (fast, high precision)"
 Dominant bug class,memory unsafety (~65–70% of serious bugs),"logic, panics/unwrap, deadlocks, unsafe UB, deps"

@@ -1,4 +1,4 @@
-"# Quantum computing vs cryptography, and quantum's pull on traditional logic fabs | section: deepdive-29-quantum-crypto-and-fab-impact | generated_at: 2027-01-01 | git: a13621ad"
+"# Quantum computing vs cryptography, and quantum's pull on traditional logic fabs | section: deepdive-29-quantum-crypto-and-fab-impact | generated_at: 2027-01-01 | git: 088bf475"
 #,Reference,Type,What it supports
 12,IOPscience: heterogeneous architectures reduce physical qubit requirements (Nov 2 2026) — https://iopscience.iop.org/article/10.1088/1367-2630/aeb71b,paper,RSA-2048 = 381k physical qubits / 9.2 d; qLDPC 190k
 15,Nature Reviews Electrical Engineering: CMOS compatibility of semiconductor spin qubits (Apr 2026) — https://www.nature.com/articles/s44287-026-00283-w,paper,spin-qubit/CMOS foundry compatibility

@@ -1,4 +1,4 @@
-# Coding agents | section: coding-agents | generated_at: 2027-01-01 | git: a13621ad
+# Coding agents | section: coding-agents | generated_at: 2027-01-01 | git: 088bf475
 Implementation,What it is,Check before relying on it
 Claude Code Action,general-purpose coding agent for GitHub PRs/issues; runs on your infrastructure,"permissions, sandboxing, tool access, version, current docs"
 mcpfs,MCP servers exposed as a read-only filesystem (FUSE/virtio-fs),"developer demo, not production; trusted servers only; bearer-token HTTPS"
