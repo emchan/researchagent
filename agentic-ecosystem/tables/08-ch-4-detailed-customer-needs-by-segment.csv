@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: d0ef049a
 Segment,Use cases,Infrastructure need,Buying behavior
 Frontier labs,"Frontier training, RL, large-scale serving","Scale-up domain size, HBM capacity, checkpoint bandwidth, GW-scale power",Multi-year capacity commitments; dual-source silicon (Meta buys NVIDIA + AMD)
 Big cloud providers,"Managed inference, rented GPU substrate, agent platforms","Memory supply (HBM3e/HBM4), fleet utilization, price-per-token leadership",Capex guidance + custom silicon (Ironwood $12/chip-hr; Trainium3)

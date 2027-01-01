@@ -422,7 +422,7 @@ remain unrun or failing. Rendering checks do not replace factual verification.
   numbers left over from moved chapters.
 - Moving a chapter between subprojects means renumbering it into the destination's
   scheme (applied 2026-12-31: academy quantum 16->7 after chapters 7-15/17-19 moved
-  to appendix/agentic; agentic trailing chapters 40-44 renumbered to Ch 30-34).
+  to appendix/agentic; agentic trailing chapters 40-44 renumbered to Ch 32-36).
 - README chapter-table rows (number + source filename) must stay in sync with the H1s.
 
 ## Directive 2026-12-31: source title rule (outline extracts first `^# ` line)

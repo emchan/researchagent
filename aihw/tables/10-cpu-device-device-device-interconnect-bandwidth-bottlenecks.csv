@@ -1,4 +1,4 @@
-# CPU-Device + Device-Device Interconnect Bandwidth & Bottlenecks | section: interconnect | generated_at: 2027-01-01 | git: 24167ec3
+# CPU-Device + Device-Device Interconnect Bandwidth & Bottlenecks | section: interconnect | generated_at: 2027-01-01 | git: d0ef049a
 Interconnect,Bandwidth (per link),Latency,Use Case,Bottlenecks
 PCIe Gen5 x16,~64 GB/s (unidirectional),~1 µs,"CPU-GPU, CPU-NIC, CPU-NVMe","Lane count, shared root complex, NUMA"
 PCIe Gen6 x16,~128 GB/s (unidirectional),~1 µs,Next-gen CPU-GPU,"Signal integrity, retimers"

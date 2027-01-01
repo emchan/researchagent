@@ -3919,3 +3919,48 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   check-html @375,1600 = 0 FAIL (64 checks, table-wrap WARNs only),
   researchagent-check-liquid exit 0, check_leaked_js 0/169, internal links
   3,543 → 0 dead.
+- 2027-01-01 — disruptive ch32 "How strong is NVIDIA's training moat?" (user
+  directive, seven research waves): full assessment chapter with eleven erosion
+  vectors and a ranking table (impact × effort). Vectors: training-free
+  adaptation (multi-LoRA serving S-LoRA/dLoRA/LoRAServe/Compress-then-Serve;
+  steering as adaptation per ACL2026; PaLRS/constitutional-adapter alignment);
+  MoE variants tolerating weaker fabrics (FoE intra-node all-to-all, ScMoE
+  overlap, CoMoE/ThunderEP on PCIe, X-MoE545B on MI250X Frontier); CXL/NVMe
+  pooled-memory specialization (PLoRA, KV-cache servers, six-tier KV);
+  optimization outside SGD (ES-at-scale/EGGROLL vs GRPO, ESSA comm=seed+scalar,
+  DistZO2 OPT-175B, NoLoCo no-collectives); memory capacity over FLOPS
+  (Qualcomm AI200768GB LPDDR, Micron on-package LPDDR up to5.6×, HBM-vs-DDR
+  cost divergence); numeric formats (NVFP41.59×/MLPerf64.6min vs open
+  MXFP4/QAT checkpoints — dual effect: NVIDIA-controlled format strengthens,
+  open formats commoditize); packaging layer (NVIDIA/Broadcom CPO on TSMC
+  COUPE, Marvell off-die memory controller +25% die area, HBM4 Z-height
+  hybrid-bonding postponement, Cornell fiber-attached HBM1.4×/4.2×); host
+  memory axis (MI300A single-pool UPM −44% memory cost vs Grace-Blackwell
+  two-pool placement spread3,963 vs304 GB/s); tiered memory fungibility;
+  TPU SparseCore collective offload (~5% die area, Ironwood token/weight
+  split across two SparseCores, DeepSeek-V38,192-chip ICI-only run); and the
+  rollout equation (rollout =49–95% of RL step time; disaggregated rollout
+  pools now the emerging standard — INTELLECT-31:3 train:inference). Ranking
+  table: rollout equation + training-free adaptation + numeric formats =
+  high-impact/low-effort (software-shaped, already shipping); packaging +
+  optical memory = high-effort (where NVIDIA wins first — effort correlates
+  with moat strength). Verdict recorded: strong-but-narrowing.70 references
+  (65 main +5 paywalled subsection: ACM DL×3, IEEE IPDPS, SemiAnalysis CPO
+  book). Cross-links: llm/05 gained a training-free-adaptation section;
+  disruptive/02 points to ch32 as companion.
+- 2027-01-01 — doubleagent main..draft diff review (51 commits,1003 files):
+  VERDICT no large defects — content-preserving (all35 deleted sources
+  verified as dedupe/moves,0 dangling refs),25 changed .py all compile,
+  node --check clean on all inline scripts (JSON-LD parses), Liquid scan0
+  breakers, cross-page anchors0 broken, duplicate-paragraph scan0. Medium
+  findings fixed this pass: root README stale academy pointers (Ch14/15 →
+  appendix paths, collectives sources/09 → appendix/sources/09, appendix row
+  stub claim, claims.jsonl "where present"), appendix README contents list
+  (4 →8 sources incl.09/14/15/17) + stub claim, REPORTING agentic renumber
+  claim (Ch30-34 → Ch32-36, actual H1s), academy README dated-log correction
+  appended (stub removal), hwaccel/04 master-table separator row14→15 cells
+  (GFM parse defect), hwaccel/155 five unclosed <p> tags closed, http.bat
+  session junk removed. Gates after fixes: check-html @375,1600 =0 FAIL
+  (64 checks), liquid exit0, leaked-js0/169, build_kb broken_links=[]
+  (references902 =833+70−1 cross-chapter CoMoE URL dedup by design; claims659;
+  graph2,128 nodes/2,185 edges; search407).

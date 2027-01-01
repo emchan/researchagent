@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "24167ec3",
+ "git": "d0ef049a",
  "chapters": [
   {
    "id": "top-trends",
@@ -1840,6 +1840,102 @@
      "level": 3,
      "text": "References",
      "id": "references"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-32-nvidia-training-moat",
+   "title": "How strong is NVIDIA's training moat? Erosion vectors against the training rack",
+   "headings": [
+    {
+     "level": 3,
+     "text": "The moat's three components (what \"traditional training\" actually sells)",
+     "id": "the-moat-s-three-components-what-traditional-training-actually-sells"
+    },
+    {
+     "level": 3,
+     "text": "Erosion vector 1 — training-free adaptation moves post-training off the rack",
+     "id": "erosion-vector-1-training-free-adaptation-moves-post-training-off-the-rack"
+    },
+    {
+     "level": 3,
+     "text": "Erosion vector 2 — MoE variants that tolerate weaker fabrics",
+     "id": "erosion-vector-2-moe-variants-that-tolerate-weaker-fabrics"
+    },
+    {
+     "level": 3,
+     "text": "Erosion vector 3 — CXL/NVMe pooled memory: specialization with fewer GPUs",
+     "id": "erosion-vector-3-cxl-nvme-pooled-memory-specialization-with-fewer-gpus"
+    },
+    {
+     "level": 3,
+     "text": "Erosion vector 4 — optimization outside SGD",
+     "id": "erosion-vector-4-optimization-outside-sgd"
+    },
+    {
+     "level": 3,
+     "text": "Erosion vector 5 — memory capacity over FLOPS: the LPDDR wager",
+     "id": "erosion-vector-5-memory-capacity-over-flops-the-lpddr-wager"
+    },
+    {
+     "level": 3,
+     "text": "Erosion vector 6 — numeric formats: NVFP4 and what comes next",
+     "id": "erosion-vector-6-numeric-formats-nvfp4-and-what-comes-next"
+    },
+    {
+     "level": 3,
+     "text": "The packaging layer — co-packaged memory, die stringing, and optical memory interconnect",
+     "id": "the-packaging-layer-co-packaged-memory-die-stringing-and-optical-memory-interconnect"
+    },
+    {
+     "level": 3,
+     "text": "Other system axes — shared memory (APU vs Grace-Blackwell), tiered memory, and on-chip collective offload",
+     "id": "other-system-axes-shared-memory-apu-vs-grace-blackwell-tiered-memory-and-on-chip-collective-offload"
+    },
+    {
+     "level": 3,
+     "text": "The rollout equation — does inference change RL training?",
+     "id": "the-rollout-equation-does-inference-change-rl-training"
+    },
+    {
+     "level": 3,
+     "text": "Vendor counter-positioning (who can compete on what)",
+     "id": "vendor-counter-positioning-who-can-compete-on-what"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "Ranking: relative impact × effort",
+     "id": "ranking-relative-impact-effort"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
+    },
+    {
+     "level": 4,
+     "text": "Paywalled",
+     "id": "paywalled"
     }
    ]
   },

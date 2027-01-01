@@ -59,6 +59,20 @@ Combining vectors for different concepts produces unpredictable interactions —
 | [la0ka1/diffusion-gen-from-rep](https://github.com/la0ka1/diffusion-gen-from-rep) | ICLR 2026 diffusion representation steering | memorization detection + training-free editing |
 | [dlmastery.github.io/steeringresearch](https://dlmastery.github.io/steeringresearch/awesome-steering.html) | Curated survey list | entries self-tagged NEEDS VERIFICATION |
 
+## Training-free adaptation and the training-rack question
+
+Steering and LoRA adapters are not only control mechanisms — they are the serving-side
+economics of adaptation: multi-LoRA systems serve thousands of adapters from one base
+model (S-LoRA, dLoRA, LoRAServe — production traces show >1,000 adapters with the top 5
+carrying >70% of traffic), and training-free alignment (PaLRS, constitutional adapters)
+replaces preference-optimization runs with inference-time objects whose strength is a
+dial, not a retrain. The disruption assessment of how these methods — together with
+weak-fabric MoE variants, CXL/NVMe pooled memory for specialization, backprop-free
+optimization (ES/zeroth-order), LPDDR capacity-over-FLOPS machines, numeric-format
+innovation (NVFP4/MXFP4), and the rollout equation showing RL training is
+majority-inference — erode NVIDIA's training-rack moat lives in
+[disruptive ch. 32](../disruptive/index.html#deepdive-32-nvidia-training-moat).
+
 ## Open problems
 
 1. **Generalization** — steering vectors are dataset-bound and brittle OOD (NeurIPS 2024; ACL 2025); no agreed construct-validation protocol yet.

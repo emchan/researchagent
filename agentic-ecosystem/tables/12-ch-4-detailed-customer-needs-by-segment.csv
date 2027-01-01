@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: d0ef049a
 Platform class,Sockets,Host PCIe (class figure),Recommended config,Rationale
 AMD EPYC 9005-class (Turin / 9965 Dense),1–2,"Gen5-class, generous lane count per socket estimate (confirm datasheet)",Dual-socket for CPU-dense agent racks (Design E); 1-socket for inference heads,Dense cores per socket suit sandbox concurrency; Ch 17 Design E generalizes this
 Intel Xeon 6+ (Clearwater Forest class),1–2,Gen5-class estimate,Dual-socket hybrid perf/density racks; pair with QAT/IAA/DSA/AMX offload,Offload engines reduce host tax on data movement (table below)

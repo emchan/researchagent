@@ -1,4 +1,4 @@
-# Ch 20 — Multi-agent swarms | section: ch-18-multi-agent-swarms | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 20 — Multi-agent swarms | section: ch-18-multi-agent-swarms | generated_at: 2027-01-01 | git: d0ef049a
 Failure mode,Mechanism,Early signal,Mitigation
 Double-work,Decomposition boundaries leak; two workers claim the same subtask,Worker output similarity spikes; duplicate tool calls against the same resource,"Explicit write-locks per subtask; dedupe at fan-in; deterministic task assignment via code, not LLM judgment"
 Merge conflicts,Parallel patches/claims are incompatible at reduce time,Reduce step rejects or rewrites X% of inputs (track this ratio),Schema-constrained outputs; conflict-detection pass before merge; pipeline ordering where order matters

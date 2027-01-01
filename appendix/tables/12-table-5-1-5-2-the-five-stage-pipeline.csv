@@ -1,4 +1,4 @@
-# Table 5.1: 5.2 The five-stage pipeline | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: 24167ec3
+# Table 5.1: 5.2 The five-stage pipeline | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: d0ef049a
 Stage,Does,Typical work
 IF — Instruction Fetch,read the instruction at the PC,"I-cache access, PC + 4"
 ID — Instruction Decode / Register read,"decode the opcode, read two source registers","register file read, immediate sign-extend"

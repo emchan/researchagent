@@ -1,4 +1,4 @@
-# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 24167ec3
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: d0ef049a
 Backend,Kernel,Strategy
 CUDA SM80,flash-attention/csrc/flash_attn/src/flash_fwd_hdim128_fp16_sm80.cu,"mma.sync + cp.async, per-hdim template"
 CUDA Hopper,"CUTLASS 88_hopper_fmha, flash-attention/hopper/","TMA + warp specialization, setmaxnreg"

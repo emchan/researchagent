@@ -1,4 +1,4 @@
-# Page-size + Address-Translation + Migration Matrix | section: page-size | generated_at: 2027-01-01 | git: 24167ec3
+# Page-size + Address-Translation + Migration Matrix | section: page-size | generated_at: 2027-01-01 | git: d0ef049a
 Component,Base Page Size,Large-Page Size,Supported Sizes,Virtual + Physical,Allocator,Page Table,TLB,Migration Granularity
 x86-64 CPU,4 KiB,"2 MiB, 1 GiB","4 KiB, 2 MiB, 1 GiB",4-level or 5-level paging,OS (buddy allocator),4-level / 5-level,"64-entry L1, 1536-entry L2","Page (4 KiB, 2 MiB, 1 GiB)"
 Arm64 CPU,"4 KiB, 16 KiB, 64 KiB","2 MiB, 512 MiB (config)","4 KiB, 16 KiB, 64 KiB, 2 MiB",4-level paging,OS (buddy allocator),4-level,Implementation-dependent,"Page (4 KiB, 16 KiB, 64 KiB)"

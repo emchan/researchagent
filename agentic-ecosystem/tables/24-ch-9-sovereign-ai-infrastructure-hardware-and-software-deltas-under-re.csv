@@ -1,4 +1,4 @@
-"# Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty | section: ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty | generated_at: 2027-01-01 | git: 24167ec3"
+"# Ch 9 — Sovereign AI infrastructure: hardware and software deltas under regulation, compliance, sovereignty | section: ch-7c-sovereign-ai-infrastructure-hardware-and-software-deltas-under-regulation-compliance-sovereignty | generated_at: 2027-01-01 | git: d0ef049a"
 Layer,Delta,Why it is forced,Stack reference
 Site & facility,"Residency-pinned sovereign datacenters; national grid, water, and permitting treated as sovereignty levers; jurisdiction borders as egress boundaries","Residency law, export controls, national AI strategy",Ch 16 facility checklist; Ch 17 reference racks,reported
 Compute,"Confidential-computing / TEE accelerators (HCC, SEV-SNP / CCA-class) for multi-tenant and cross-border trust; domestic or alternative silicon under export controls",Trust boundaries without physical separation; procurement sovereignty,Ch 13 rack design; Ch 26 vendor strategy,reported

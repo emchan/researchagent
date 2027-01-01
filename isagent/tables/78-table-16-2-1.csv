@@ -1,4 +1,4 @@
-# Table 16.2.1: | section: ch15 | generated_at: 2027-01-01 | git: 24167ec3
+# Table 16.2.1: | section: ch15 | generated_at: 2027-01-01 | git: d0ef049a
 Instruction / group,Bit fields / encoding (where documented),Detailed docs,Cheat-sheet chapter
 FMOPA / FMOPS / UMOPA (SME outer-product MMA),ZA tile operand shapes — see detailed docs,instructionsets.com/arm · Arm SME note,Ch. 4
 SMMLA / USDOT (I8MM int8 matmul),— see detailed docs,instructionsets.com/arm,Ch. 4

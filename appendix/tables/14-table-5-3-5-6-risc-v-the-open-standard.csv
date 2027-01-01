@@ -1,4 +1,4 @@
-# Table 5.3: 5.6 RISC-V: the open standard | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: 24167ec3
+# Table 5.3: 5.6 RISC-V: the open standard | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: d0ef049a
 Extension,Meaning,Notes
 I,Base integer ISA (RV32I / RV64I / RV128I),~40 instructions; the foundation
 E,Embedded (16 registers instead of 32),MCU-class

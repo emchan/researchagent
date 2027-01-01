@@ -1,4 +1,4 @@
-# Table 2.1: Bandwidth and latency: the pipe and the wait | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: 24167ec3
+# Table 2.1: Bandwidth and latency: the pipe and the wait | section: 2-networking-and-collectives-how-many-gpus-act-like-one | generated_at: 2027-01-01 | git: d0ef049a
 Link (illustrative),Typical role,Character
 PCIe,"CPU ↔ GPU, general I/O","moderate bandwidth, higher latency than on-package links"
 NVLink / NVSwitch,GPU ↔ GPU inside a node,"very high bandwidth, lower latency"

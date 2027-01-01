@@ -1,4 +1,4 @@
-# Ch 8 — Multi-datacenter KV caching and data placement under regulation | section: ch-7b-multi-datacenter-kv-caching-and-data-placement-under-regulation | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 8 — Multi-datacenter KV caching and data placement under regulation | section: ch-7b-multi-datacenter-kv-caching-and-data-placement-under-regulation | generated_at: 2027-01-01 | git: d0ef049a
 Binding rule,Effect on KV caching,Effect on data placement,Rack / infra consequence
 GDPR Ch. V transfer restrictions (SCCs / adequacy),Cross-border prefix sharing is a transfer; in practice pools stay jurisdiction-scoped,Vectors and stores pinned per jurisdiction; border egress gated,"Per-jurisdiction cache pools; hit-rate loss at borders; egress gate sized for compliance, not just cost",reported
 PIPL / DSL localization,Cache of defined-category prompts must not leave the jurisdiction,Domestic-only cache and store stacks,Duplicated pools and compute; sovereign-stack duplication multiplier,reported

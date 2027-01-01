@@ -1,4 +1,4 @@
-# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: 24167ec3
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: d0ef049a
 Kernel family,CUDA,Vulkan,OpenCL,Metal,SYCL,WebGPU,CPU,Hexagon,Ethos-U,zDNN,OpenVINO
 matmul (GEMM),●,●,●,●,●,●,●,—,●,●,●
 matvec (quantized),●,●,●,●,●,●,—,—,—,—,—

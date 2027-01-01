@@ -1,4 +1,4 @@
-"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: 24167ec3"
+"# The verification gap — bugs, backporting matrices, and the hardware affinity of software assurance | section: security-backporting-matrix | generated_at: 2027-01-01 | git: d0ef049a"
 Dimension,x86-64,Arm,RISC-V
 Legacy binary compatibility,Strongest for the existing enterprise and OT estate,Varies; legacy x86 binaries require translation or replacement,Limited; most code must be rebuilt or ported
 Dense many-core and high-clock options,Broad server range,Broad range across designs,Growing; fewer high-end server options in 2026

@@ -1,0 +1,67 @@
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: d0ef049a
+#,Reference,Type,What it supports
+1,"Co-Packaged Optics Race: Strategic Approaches from NVIDIA and Broadcom (IDTechEx, 2026-03-11) — https://www.idtechex.com/en/research-article/co-packaged-optics-race-strategic-approaches-from-nvidia-and-broadcom/34467",analysis,COUPE/SoIC-X convergence; platform vs modular strategies
+2,"The Industry is Striving for Custom Memory (Part 2) (EE Times, 2026-03-12) — https://www.eetimes.com/beyond-bandwidth-the-industry-is-striving-for-custom-memory-part-2/",trade press,Marvell base-die controller; +25% die area; −45–70% I/O power
+3,Beyond Host-Side Control: HBM Controller Partitioning Across Host and HBM Base Dies (2026-11-07) — https://arxiv.org/abs/2611.10930,arXiv,D2D link: −61% host shoreline; base-die maintenance
+4,"HBM4 Sticks With Microbumps, Postponing Hybrid Bonding (Semi Engineering, 2026-01-13) — https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/",trade press,Z-height720→775 µm; hybrid bonding → HBM5
+5,"Four Routes Against the Memory Wall: Hot Chips 2026 (Locsic, 2026-08-27) — https://locsic.com/thinking/hotchips-2026-memory-wall/",analysis,SK hynix MR-MUF16-high; EMIB in2.5D; hybrid-bonding timetable
+6,"HBM3e and HBM4: IC design guide (Siemens EDA, 2026-04-24) — https://blogs.sw.siemens.com/semiconductor-packaging/2026/04/24/hbm3e-hbm4-ic-design-guide/",vendor,HBM464 GB/stack;2.0–3.3 Tb/s
+7,Optically Connected Multi-Stack HBM Modules for LLM Training and Inference (IEEE CAL2025) — https://www.csl.cornell.edu/~cbatten/pdfs/ou-optical-mem-llm-cal2025.pdf,IEEE,Fiber-attached HBM:12 TB/s/576 GB;1.4×/4.2×
+8,"How Industry Collaboration Fosters NVIDIA Co-Packaged Optics (NVIDIA,2025-08-26) — https://developer.nvidia.com/blog/how-industry-collaboration-fosters-nvidia-co-packaged-optics/",vendor,COUPE optical engines;32-engine Spectrum-X MCM
+9,"NVIDIA and Broadcom Begin Volume Ramp of CPO Switches (TrendForce,2026-07-27) — https://www.trendforce.com/presscenter/news/20260727-13151.html",analysis,CPO mass production; packaging as bottleneck; NTT bare-die path
+10,Co-packaged optics for HPC and AI (roadmap) — https://experts.illinois.edu/en/publications/co-packaged-optics-for-high-performance-computing-and-artificial-/,roadmap,2D→2.5D→3D CPO; thermal/manufacturing/standardization gaps
+11,SemiAnalysis InferenceX v2: NVIDIA Blackwell vs AMD vs Hopper (2026-02-16) — https://inferencex.semianalysis.com/blog/inferencex-v2-nvidia-blackwell-vs-amd-vs-hopper,analysis,Composability gap; NVLink domain vs scale-out; MI355X vs B200
+12,AMD Instinct & the Open Challenger — AI Data Center Guide (2026-07-01) — https://aidatacenterguide.com/part-7-compute-silicon-and-system-integration/7-3-amd-instinct-and-the-open-challenger,analysis,Node bet vs rack bet; Helios backplane; no independent UALoE results
+13,S-LoRA: Serving Thousands of Concurrent LoRA Adapters (MLSys 2024) — https://arxiv.org/abs/2311.03285,arXiv,Unified paging; thousands of adapters;4× throughput
+14,dLoRA: Dynamically Orchestrating Requests and Adapters (OSDI 2024) — https://www.usenix.org/system/files/osdi24-wu-bingyang.pdf,USENIX,Merge/unmerge + migration;57.9× vs vLLM
+15,LoRAServe: Serving Heterogeneous LoRA Adapters (2025-11-28) — https://arxiv.org/abs/2511.22880,arXiv,Production traces (>1000 adapters); rank-aware placement
+16,Compress then Serve: Serving Thousands of LoRA Adapters (ICML 2025) — https://proceedings.mlr.press/v267/gabrielsson25a.html,ICML,Joint compression;80% single-LoRA throughput at1000 LoRAs
+17,From Weights to Activations: Is Steering the Next Frontier of Adaptation? (ACL 2026) — https://aclanthology.org/2026.acl-long.1377.pdf,ACL,Steering as adaptation paradigm
+18,Steer2Adapt: Dynamically Composing Steering Vectors (2026-02-07) — https://arxiv.org/abs/2602.07276,arXiv,Inference-time composition; +8.2%; no gradients
+19,ASA: Backbone-Training-Free Representation Engineering for Tool-Calling Agents (2026-06-09) — https://arxiv.org/abs/2602.04935,arXiv,Training-free tool-calling controller gains
+20,Steer2Edit: From Activation Steering to Component-Level Editing (2026-02-10) — https://arxiv.org/abs/2602.09870,arXiv,Training-free rank-1 weight edits from steering
+21,LoRA on the Go: Instance-level Dynamic LoRA Selection and Merging (ACL 2026) — https://aclanthology.org/2026.acl-long.1837.pdf,ACL,Training-free per-instance adapter selection
+22,PaLRS: Preference-aligned LLMs via Residual-based Model Steering (2026-09-01) — https://arxiv.org/abs/2509.23982,arXiv,Training-free alignment from ~100 preference pairs
+23,Constitutional adapters: Inference-time interventions for misalignment and misuse (2026-09-29) — https://arxiv.org/abs/2609.36657,arXiv,LoRA+steering objects; inference-time strength scaling
+24,Federation of Experts: Communication Efficient Distributed Inference (2026-09-29) — https://arxiv.org/abs/2605.06206,arXiv,"All-to-all confined intra-node; Θ(min(k, r)) reduction"
+25,ScMoE: Shortcut-connected Expert Parallelism (ICML 2025) — https://proceedings.mlr.press/v267/cai25c.html,ICML,Comm/compute overlap; weak-PCIe speedups
+26,CoMoE: Democratizing MoE inference on commodity GPUs (2026-10-19) — https://arxiv.org/abs/2610.09424,arXiv,PCIe consumer MoE at A800-class cost fraction
+27,ThunderEP: Efficient Expert-Parallel Communication on PCIe Consumer GPUs (2026-09-30) — https://arxiv.org/abs/2609.40093,arXiv,DMA-engine EP on PCIe-only systems
+28,Predictive Multi-Tier Memory Management for KV Cache (2026-04-19) — https://arxiv.org/abs/2604.26968,arXiv,Six-tier hierarchy;40 GB →38 TB/node; MLA sizing
+29,PLoRA: NDP-Enhanced Pooled-Memory Multi-LoRA Serving (2026-08-06) — https://arxiv.org/abs/2608.05483,arXiv,Adapters in pooled memory; link stops mattering at32 GB/s
+30,Reimagining LLM Inference with Memory-Centric KV Cache Servers (HotInfra 2026) — https://hotinfra.org/2026/papers/hotinfra26-final59.pdf,HotInfra,CXL memory tier vs GPU cluster (analytical)
+31,Evolution Strategies at Scale: LLM Fine-Tuning Beyond RL (ICML 2026) — https://proceedings.mlr.press/v306/qiu26f.html,ICML,Billion-param full-parameter ES; beats RL on stability
+32,EGGROLL: Evolution Strategies at the Hyperscale (ICML 2026) — https://proceedings.mlr.press/v306/sarkar26a.html,ICML,Low-rank ES perturbations; ~100× speedup; GRPO-competitive
+33,ESSA: Evolutionary Strategies for Scalable Alignment (EMNLP 2026) — https://aclanthology.org/2026.emnlp-main.2204.pdf,EMNLP,Inference-only alignment; comm = seed + scalar;72B single-GPU
+34,DistZO2: High-Throughput Zeroth-Order Fine-tuning (ACL Findings 2026) — https://doi.org/10.18653/v1/2026.findings-acl.2128,ACL,OPT-175B ZO at18–20 GB/device; scalar gradients
+35,NoLoCo: No-all-reduce Low Communication Training (2026-09-08) — https://arxiv.org/abs/2506.10911,arXiv,No collectives; +4% perplexity vs DiLoCo
+36,Cooperative Coevolution for Resource-Constrained Agentic LLM Post-Training (2026-08-03) — https://arxiv.org/abs/2608.02391,arXiv,CoPES; <⅛ GRPO memory;92% of GRPO gain
+37,The xPU-athalon: Quantifying the Competition of AI Acceleration (2026-04-12) — https://arxiv.org/abs/2604.10852,arXiv,Cross-accelerator roofline; Groq scale-out exposure
+38,"Single Node and Distributed Inference Performance on MI355X (AMD, 2026-01-06) — https://www.amd.com/en/developer/resources/technical-articles/2026/distributed-inference-performance-on-instinct-mi355x-gpu.html",vendor,3-node EP8 vs NVL72 throughput/GPU
+39,AI Hardware Accelerators for LLMs: Architectures and the Memory Wall (2026) — https://arxiv.org/abs/2608.28048,arXiv,Roofline ceilings; Qualcomm AI200 LPDDR; INT4 multiplier
+40,"Is High-Bandwidth Flash All You Need? (HotInfra 2026, Micron) — https://hotinfra.org/2026/papers/hotinfra26-final83.pdf",HotInfra,On-package LPDDR up to5.6× vs HBM-only; replica shrink
+41,SHIP: SRAM-based Huge Inference Pipelines (MLSys 2026) — https://proceedings.mlsys.org/paper_files/paper/2026/file/9c20f16b05f5e5e70fa07e2a4364b80e-Paper-Conference.pdf,MLSys,Groq public cloud; bandwidth→capacity shift
+42,Challenges and Research Directions for LLM Inference Hardware (2026-01-08) — https://arxiv.org/abs/2601.05047,arXiv,HBM vs DDR cost divergence
+43,"Pushing Intelligence to 4-bit (NVIDIA, 2026-06-16) — https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/",vendor,NVFP4 vs MXFP4 format comparison
+44,"Introducing NVFP4 for Efficient Low-Precision Inference (NVIDIA, 2025-06-24) — https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/",vendor,NVFP4 spec; accuracy within ~1% of FP8
+45,"3 Ways NVFP4 Accelerates AI Training and Inference (NVIDIA, 2026-02-06) — https://developer.nvidia.com/blog/3-ways-nvfp4-accelerates-ai-training-and-inference/",vendor,MLPerf64.6 min; Rubin35 PFLOPS NVFP4 training
+46,"Using NVFP4 Low-Precision Model Training (NVIDIA, 2026-02-23) — https://developer.nvidia.com/blog/using-nvfp4-low-precision-model-training-for-higher-throughput-without-losing-accuracy/",vendor,1.59× vs BF16; selective-BF16 necessity
+47,Bridging the Gap Between Promise and Performance for Microscaling FP4 (2026-03-03) — https://arxiv.org/abs/2509.23202,arXiv,MR-GPTQ; format-specific PTQ
+48,MXFP4 for LLM Inference: Complementary PTQ Techniques (2026-11-24) — https://arxiv.org/abs/2611.32873,arXiv,Recipes format-dependent; MXFP6+MXFP4 pairing
+49,History Doesn't Repeat Itself but Rollouts Rhyme (2026-03-22) — https://arxiv.org/abs/2508.18588,arXiv,Rollout =91%/84% of RL time; straggler idleness
+50,Rollout Efficiency in RL for Reasoning LLMs: A Taxonomy (ACM CSUR 2026) — https://arxiv.org/abs/2609.25463,arXiv,Step-time shares; rollout–training consistency
+51,RLBoost: Harvesting Preemptible Cloud Resources for RL (NSDI 2026) — https://www.usenix.org/system/files/nsdi26-wu-yongji.pdf,USENIX,Spot-friendly rollout;1.51–1.97× throughput
+52,RolloutPipe: Overlapping Pipelined Rollout and Training (2026-06-25) — https://arxiv.org/abs/2606.26997,arXiv,Complete-group pipelining; trainer wait −37–76%
+53,WEAVE: Efficient Co-Scheduling for Disaggregated RL Post-Training (OSDI 2026) — https://home.cse.ust.hk/~weiwa/papers/weave-osdi26.pdf,USENIX,Disaggregation as standard;328 H20 +328 H800;1.84×
+54,StreamRL: Disaggregated Stream Generation (2025-04-22) — https://arxiv.org/abs/2504.15930,arXiv,Cross-datacenter RL;2.66× throughput
+55,INTELLECT-3: Technical Report (2025-12) — https://arxiv.org/abs/2512.16144,arXiv,1:3 train:inference node split; in-flight weight updates
+56,"MI300A — Exploring the APU advantage (ROCm Blogs, 2025-02-09) — https://rocm.blogs.amd.com/software-tools-optimization/mi300a-programming/README.html",vendor,Single HBM3 pool; no host/device split; XNACK
+57,Dissecting CPU-GPU Unified Physical Memory on AMD MI300A APUs (2025-08-18) — https://arxiv.org/abs/2508.12743,arXiv,UPM matches managed code at −44% memory cost; El Capitan
+58,Understanding NVIDIA Grace–Blackwell Unified Memory Through Placement-Controlled Microbenchmarks (2026-10-14) — https://arxiv.org/abs/2610.20354,arXiv,"Placement spread3,963 vs304 GB/s; oversubscription collapse"
+59,"Accelerate LLM Inference and KV Cache Offload with CPU-GPU Memory Sharing (NVIDIA,2025-09-05) — https://developer.nvidia.com/blog/accelerate-large-scale-llm-inference-and-kv-cache-offload-with-cpu-gpu-memory-sharing/",vendor,NVLink-C2C unified address space for KV offload
+60,"Google's Training Supercomputers From TPUv2 to Ironwood (IEEE Micro,2026-06-03) — https://arxiv.org/abs/2606.15870",IEEE Micro,SparseCore history; ~5% die area; collectives offload from v4
+61,Ironwood: Best In Class perf/TCO/Watt for Reasoning Training and Serving (Hot Chips2025) — https://hc2025.hotchips.org/assets/program/conference/day2/61_Google_Ironwood-Final.pdf,Hot Chips,4th-gen SparseCore:2.4× FLOPS; offload for pretraining/RL
+62,"Training large models on Ironwood TPUs (Google Cloud,2026-03-23) — https://cloud.google.com/blog/products/compute/training-large-models-on-ironwood-tpus",vendor,XLA flags for AllGather/ReduceScatter offload
+63,"TPU7x (Ironwood) performance optimizations (Google Cloud docs,2026-12-17) — https://docs.cloud.google.com/tpu/docs/ironwood-performance",vendor docs,SparseCore Collective Offloading = recommended overlap method
+64,"Benchmarking MoE Training on Ironwood, Part 2 (Google dev blog,2026-12-02) — https://developers.googleblog.com/en/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/",vendor,"DeepSeek-V3 on8,192 ICI chips; two SparseCores split token/weight"
+65,What Is SparseCore Collective Offload? (InferenceX glossary) — https://inferencex.semianalysis.com/glossary/collective-offload,analysis,Threshold gating; offload can lose on small messages

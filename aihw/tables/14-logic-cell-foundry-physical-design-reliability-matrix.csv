@@ -1,4 +1,4 @@
-# Logic-Cell/Foundry/Physical-Design/Reliability Matrix | section: foundry | generated_at: 2027-01-01 | git: 24167ec3
+# Logic-Cell/Foundry/Physical-Design/Reliability Matrix | section: foundry | generated_at: 2027-01-01 | git: d0ef049a
 Foundry,Process Node,Logic Cells,Design Rules,Reliability,AI Hardware Use
 TSMC,"N3, N3E, N3X, N2, N2X check","HD, HC, HPC, high-density, low-power","DRC, LVS, ERC, antenna, DFM","NBTI, PBTI, HCI, TDDB, EM, stress migration","NVIDIA, AMD, Google, AWS, Apple"
 Intel Foundry,"Intel 4, Intel 3, 18A, 18A-P check","180 HP, 160 HD, Power Boost W3P check","DRC, LVS, ERC","NBTI, PBTI, HCI, TDDB, EM","Intel Xeon (AMX), future AI accelerators"

@@ -1,4 +1,4 @@
-# Ch 25 — Vendor SWOT analysis | section: ch-23-vendor-swot-analysis | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 25 — Vendor SWOT analysis | section: ch-23-vendor-swot-analysis | generated_at: 2027-01-01 | git: d0ef049a
 Segment,CPU vendor mix (estimate),Accelerator vendor mix (estimate),Confidence/basis
 "Frontier labs (OpenAI, Anthropic, Meta, Google)","estimate ARM: 40–60% (Graviton5, Grace CPU, custom); x86: 40–60% (EPYC, Xeon)","estimate NVIDIA: 50–70% (H100, H200, B200, Rubin); AMD: 20–40% (MI300X, MI455X); custom: 10–20% (TPU, Trainium, Maia)",unverified Based on public deployments (Ch 3 / Named deployments table) and vendor announcements; not independently verified
 "Hyperscalers (AWS, Azure, GCP)","estimate ARM: 30–50% (Graviton5, Ampere, custom); x86: 50–70% (EPYC, Xeon)","estimate NVIDIA: 60–80% (A100, H100, H200, B200); AMD: 10–30% (MI300X, MI455X); custom: 10–20% (TPU, Trainium, Maia)",unverified Based on public deployments (Ch 3 / Provider footprints table) and vendor announcements; not independently verified

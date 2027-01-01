@@ -107,4 +107,6 @@ python3 academy/helpers/make_academy_html.py      # rebuild index.html + dated m
   compilers/optimization/fusion, 10 network topologies, 11 gVisor vs UML, 16 quantum
   computing. Academy keeps concise overview stubs (same number prefixes) that link to
   the appendix anchors; appendix chapters link back. Kernel-academy (98) detail split
-  still pending.
+  still pending. (Correction 2027-01-01: the overview stubs described here were later
+  removed as the appendix matured — academy now points directly to the appendix and
+  hwaccel chapters; see the chapter map above.)

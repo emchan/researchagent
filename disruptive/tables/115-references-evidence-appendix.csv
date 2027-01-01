@@ -1,0 +1,27 @@
+# References + evidence appendix | section: references | generated_at: 2027-01-01 | git: d0ef049a
+#,Source,Supports findings,Access status
+1,Fortune — capex fears / ~$1T erase (2026-10-31); walnutinvest.com AI capex tracker; io-fund.com; gpusmith.com; datacentres.com,f08,press/tracker
+2,Samsung HBM4 announcement; electronicsweekly 2026-03; globenewswire (Micron); siliconanalysts (Counterpoint share),"f02, f23",vendor/press
+3,EC enforcement framework; ec presscorner IP_26_1714 (2026-07-31); taylorwessing.com,f01,official
+4,siliconandsystems.com (Meta Vistara CXL); blog.digitalelectronics.co.in 2026-11 (deployment ledger); marvell.com newsroom; montage-tech.com 2026-07-31; zhongxindata.hk; cxlcloud.com,"f03, f24",press/vendor
+5,AgentKernelArena arXiv 2605.16819; github.com/AMD-AGI/AgentKernelArena; rocm.blogs.amd.com,f06,arXiv abstract+PDF checked; repo
+6,"proceedings.iclr.cc (34 zero-days); arXiv 2605.26548 (SEC-bench); CVE-Bench (Zhu et al. 2025); arXiv 2602.08023 (CyberExplorer); OpenReview SecTest-Eval; vendor repos (defending-code, oss-scanner, codex-security)",f07,proceedings/arXiv/vendor
+7,mckinsey.com State of AI 2026; marketsplash (Gartner CIO survey); prefactor.tech; mavenagi.com; buttondown field guide; aiagentexplained,f11,survey/aggregator
+8,tomshardware.com; scmp.com; congress.gov CRS R48642; siliconanalysts.com (China localization),f12,press/government/analysis
+9,linuxfoundation.org A2A press; a2a-protocol.org; architecture.learning.sap.com; arXiv 2606.31498; cacm.acm.org blog,f13,standards-body/press/academic
+10,gpuwerk.com; 9io.ai; krazimo; secondtalent; blog.prompt20 (license tables),"f14, f25",aggregator
+11,"newsletter.chipstrat.com (Groq $20B, Cerebras IPO); arXiv 2610.07094 (Cerebras 750 MW); tensorcore.si (d-Matrix); mlq.ai (SambaNova)",f15,press/arXiv
+12,idc.com; mckinsey.com physical AI; fortune.com 2026-11-23 (BMW/Figure); arXiv 2607.01088; aws.amazon.com re:Invent recap; cset.georgetown.edu,f16,press/academic/vendor
+13,arXiv 2608.31016 (omission blindness); nature.com s41746-026-02554-0; PMC13052704; vals.ai MedScribe,f17,academic/journal/vendor
+14,arXiv 2612.05355 (LeanHardware); 2606.08976 (RTL-BenchLS); 2603.11287 (synthesis-in-loop); 2607.22759; 2604.11615 (CUTEv2); ieee 11398091,f18,arXiv/proceedings
+15,openai.com/index/browsecomp; deepresearch-bench.github.io; ICLR 2026 proceedings; arXiv 2605.24218 (QUEST); 2607.21461 (AREX); 2602.22675,f19,vendor/academic
+16,myaskai.com; lorikeetcx.ai; gamut.so; supportrequest.ai; mavenagi.com; sierra.ai/customers/airtable,f20,vendor/aggregator
+17,saimemory.co.jp press 20260203_01; hpcwire 2026-02-05; tomshardware; trendforce 2026-02-11; museum.vlsi.kr (ZAM status),f21,press/museum
+18,epochai.substack.com (Denain); straitly.ai; acquinox.capital; thoughtworks; arXiv 2601.21839; 2603.28576,f10,analysis/arXiv
+19,cekura.ai; llmstiger.com; theaggregate.ai; kaggle.com; benchleader.com; llmbenchmark.ai; snorkel.ai; hub.harborframework.com,"f04, f05, f25",boards/aggregators
+20,github.com/microsoft/BitNet; arXiv 2604.25183; 2612.09494,f26,repo/arXiv
+21,"agentic-ecosystem research partials (rack power generations, ERCOT/PJM, HBM/DDR5 supply) accessed 2026-12-06","f09, f22, f27",sibling research file
+"MOAT — Migration Orchestration via Automated Translation (AMD ROCm blog, Jeff Daily, 2026-12-11); github.com/AMD-Ecosystem/moat","f06, hwaccel portability",blog fetched 2026-12-12; port counts vendor-reported
+"Weller, Boratko, Naim & Lee — On the Theoretical Limitations of Embedding-Based Retrieval (arXiv:2508.21038v2 [cs.IR]; v2 2026-03-12; ICLR'26); PDF https://arxiv.org/pdf/2508.21038v2",f25 context; llm/ Ch3,abstract primary-checked; PDF linked per REPORTING
+"Cheng, Liu, Yau & Re — Plato's Key (Stanford Hazy Research, 2026-11-25); https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",f25 context; representation alignment,"primary source (blog); Medium popularization (ai.plainenglish.io, 2026-12-04) [secondary] verified against primary"
+"Munyikwa, Lund, Euyang, Peppin & Fadaee — The Agentic Task Ecosystem: A Supply-Side Record of Agentic Automation (arXiv:2612.17438v1 [cs.CY; cs.AI; econ.GN]; submitted 2026-09-24; 32pp, 6 figs); https://arxiv.org/abs/2612.17438",agentic AI supply side; MCP tool ecosystem; occupational task exposure,"abstract + structure primary-checked 2026-12-14; dataset paper (694,411 tools from 123,069 public MCP server listings; O*NET task mapping)"

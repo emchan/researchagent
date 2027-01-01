@@ -1,6 +1,6 @@
 {
  "generated_at": "2027-01-01",
- "git": "24167ec3",
+ "git": "d0ef049a",
  "items": [
   {
    "project": "academy",
@@ -493,6 +493,12 @@
    "id": "deepdive-31-epoch-capabilities-index",
    "title": "The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks",
    "snippet": "Problem statement. Every lab cherry-picks the benchmarks its model wins, and every benchmark saturates within 1–3 years, so \"which model is better, and by how much, versus two year…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-32-nvidia-training-moat",
+   "title": "How strong is NVIDIA's training moat? Erosion vectors against the training rack",
+   "snippet": "Problem statement. NVIDIA's traditional training moat is a rack-scale system sale: GB200/GB300 NVL72 ships as a full rack — NVLink switched domain (900 GB/s per GPU across 72 GPUs)…"
   },
   {
    "project": "disruptive",

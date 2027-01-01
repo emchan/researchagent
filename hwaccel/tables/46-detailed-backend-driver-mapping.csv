@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: 24167ec3
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: d0ef049a
 Aspect,NVIDIA UVM,Linux HMM (AMD)
 Address space,"UVA: one VA space, driver-managed residency",Shared CPU VA; device walks CPU page tables (SVM)
 Fault handling,"Driver migrates pages to the faulting side, retries",hmm_range_fault() populates/migrates (migrate_vma_* for device-private)

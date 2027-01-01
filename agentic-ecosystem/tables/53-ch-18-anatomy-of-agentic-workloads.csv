@@ -1,4 +1,4 @@
-# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 18 — Anatomy of agentic workloads | section: ch-16-anatomy-of-agentic-workloads | generated_at: 2027-01-01 | git: d0ef049a
 Component,Per-session share (illustrative),Growth driver,Host headroom implication,Evidence
 Model weights (shared),"Not per-session: GB per replica, amortized over concurrency (e.g., 8B-class FP16 ≈ 16 GB per replica)",Model size + precision; shared across sessions on one replica,"Sets the floor: a replica cannot serve more sessions than its memory allows after weights; weights are capex, KV is the marginal cost",estimate arithmetic
 KV cache (private),≈ 128 KB/token at 8B-class GQA FP16 → ≈ 4 GB at 32k context; scales linearly with context,"Context length × concurrency; prefix sharing cuts repeat cost, not unique-session cost",The concurrency limiter: HBM capacity per accelerator ÷ KV per session = sessions per accelerator before offload; drives Ch 14 tier choices and Ch 19 KV routing,estimate arithmetic

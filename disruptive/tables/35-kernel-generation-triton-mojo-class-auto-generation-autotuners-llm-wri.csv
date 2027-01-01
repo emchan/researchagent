@@ -1,4 +1,4 @@
-"# Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness | section: deepdive-03-kernel-generation | generated_at: 2027-01-01 | git: 24167ec3"
+"# Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness | section: deepdive-03-kernel-generation | generated_at: 2027-01-01 | git: d0ef049a"
 #,Reference,Type,What it supports
 10,"Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations (Tillet et al., 2019) — https://dl.acm.org/doi/10.1145/3315508.3315510",ACM DL,The DSL that made block-level GPU programming LLM-targetable
 11,"AlphaTensor: Discovering Matrix-Multiplication Algorithms with RL (Fawzi et al., 2022) — https://www.nature.com/articles/s41586-022-05172-4",Nature,RL discovering new matmul algorithms (Strassen-class)

@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: 24167ec3
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: d0ef049a
 Segment,Agentic picks (ranked),Inference picks (ranked),Training picks (ranked)
 Frontier labs,1) Dense Arm/x86 sandbox fleet 2) EPYC Turin Dense dual-socket 3) Xeon 6+ with DSA for snapshots,1) Dual-source Rubin + MI455X 2) Ironwood for internal 3) specialist boxes (d-Matrix/SambaNova) for niches,1) Own fabric scale-up domain 2) Helios racks 3) rented overflow
 Big clouds,1) Graviton-class managed sandboxes 2) x86 compatibility SKUs,1) Ironwood ($12/chip-hr) 2) Trainium3 3) NVIDIA elastic,1) TPU pods 2) Trainium clusters 3) NVIDIA for external customers

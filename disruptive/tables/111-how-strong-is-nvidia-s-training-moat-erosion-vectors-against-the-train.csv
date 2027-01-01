@@ -1,0 +1,33 @@
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: d0ef049a
+Quantity,Value,Source
+NVLink domain vs scale-out fabric,"~900 GB/s/GPU, 7–10× the IB/Ethernet scale-out",InferenceX v2 (2026-02)
+FoE all-to-all reduction,"Θ(min(k, r)); prefill −5.88×, TTFT −3.66×",arXiv:2605.06206
+CoMoE on RTX 5090 (PCIe),1.46× throughput; A800-class at 23.4% cost,arXiv:2610.09424
+X-MoE on AMD MI250X (Frontier),"545B MoE on 1,024 GPUs, 10× prior budget ceiling",SC 2025
+LoRAServe production (Oct 2025),">1,000 adapters; top-5 = >70% traffic; 2× throughput, 9× TTFT, −50% GPUs",arXiv:2511.22880
+PLoRA pooled-memory multi-LoRA,6.6× below S-LoRA decode; link saturates at 32 GB/s; 6.4× throughput/$ vs 4-GPU S-LoRA,arXiv:2608.05483
+CXL expander vs GDS/NVMe (KV blocks),2.9–3.7 µs vs 52–72 µs latency,HotStorage 2026
+ESSA vs LoRA-GRPO,7.8× faster to fixed MATH500 accuracy on 128 GPUs; comm = seed + scalar,EMNLP 2026
+EGGROLL ES speedup,~100× for billion-param models; ~91% of batch-inference throughput,ICML 2026
+DistZO2 memory,OPT-175B at 18–20 GB/device,ACL Findings 2026
+NoLoCo vs DiLoCo,"no collectives; +4% perplexity, 4× faster",arXiv:2506.10911
+Qualcomm AI200 capacity,"768 GB LPDDR/card (~10× H100), lower $/GB than HBM",arXiv:2608.28048
+On-package LPDDR vs HBM-only,up to 5.6× (replica shrink 16→4 GPUs); KV spill 2.1× over HBF,HotInfra 2026 (Micron)
+HBM vs DDR cost trend,HBM $/GB +1.35× (2023–25) vs DDR capacity 0.54× / bandwidth 0.45× (2022–25),arXiv:2601.05047
+NVFP4 training,"1.59× vs BF16 (Llama3-8B/GB200); ~1.9× vs FP8 (405B pretrain); MLPerf 64.6 min (512×GB300, 1.9× prior FP8 round)",NVIDIA (2025–2026)
+NVFP4 memory,"~4.5 bits/value; 3.5× vs FP16, 1.8× vs FP8; ~88% lower error vs power-of-two scales",NVIDIA (2025)
+Rollout share of RL step time,91% math / 84% code (16K); >95% (32K+); 49–58% on production traces,arXiv:2508.18588; arXiv:2609.25463
+Disaggregated RL fleets,INTELLECT-3: 16 train : 44 inference nodes (≈1:3); WEAVE: 1.84× cost efficiency,arXiv:2512.16144; OSDI 2026
+GB300 NVL72 vs MI355X (DeepSeek V4 Pro agents),3.2× tokens/$ at 90 tok/s/user,aidatacenterguide (2026-07)
+Helios backplane,"up to 85% retiming, 550+ retimers/rack",SemiAnalysis via aidatacenterguide
+KV-cache server vs 19× H100 (analytical),"2.4× tok/s, 20.6× CapEx, 29.5× tokens/W",HotInfra 2026 (back-of-envelope)
+Marvell custom HBM4E base-die controller,+25% SoC area for compute; I/O power −45–70%; memory +33%;4× capacity at2.66× BW vs same interface,EE Times (2026-03-12)
+HBM4 controller placement (D2D link),"−61% host shoreline, −16.85 mm²/stack; +20–23 ns latency",arXiv:2611.10930
+HBM4 stacking,"16-high via Z-height720→775 µm (microbumps kept); hybrid bonding → HBM5 (4 Tb/s, ≥18-high)",Semi Engineering (2026-01); Hot Chips 2026
+HBM-on-logic thermal wall,3D HBM-on-GPU:141.7°C vs69.1°C2.5D (imec simulation),EE Times (2026-03-12)
+Optical multi-stack HBM (fiber-attached),"12 TB/s /576 GB off-package;1.4× training,4.2× inference vs modeled A100",IEEE CAL2025
+CPO power,Bailly51.2T all-optical: up to70% lower power vs pluggables; Spectrum6800:409.6 Tb/s,TrendForce (2026-07-27)
+MI300A unified physical memory,one HBM3 pool (128 GiB); unified model matches managed code at −44% memory cost,ROCm Blogs (2025-02); arXiv:2508.12743
+GB200 placement spread,"local HBM3,963 GB/s vs host-mapped304 GB/s; oversubscription collapses prefetch to968 GB/s",arXiv:2610.20354
+TPU SparseCore footprint,~5% die area / ~5% power; offloads AllReduce/AllGather/ReduceScatter in parallel with TensorCores,arXiv:2606.15870; Hot Chips2025
+Ironwood DeepSeek-V3 training,"4,997/4,790/3,689 tok/s/chip at2k/4k/8k chips (EMFU57/55/45%); token vs weight collectives split across two SparseCores",Google dev blog (2026-12-02)

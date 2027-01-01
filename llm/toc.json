@@ -2,7 +2,7 @@
  "project": "llm",
  "title": "LLM Research Report (2026) — A Living Survey",
  "generated_at": "2027-01-01",
- "git": "24167ec3",
+ "git": "d0ef049a",
  "chapters": [
   {
    "id": "overview-of-popular-llm-models",
@@ -152,6 +152,11 @@
      "level": 3,
      "text": "Tooling & repos (accessed 2026-12-30)",
      "id": "tooling-repos-accessed-2026-12-30"
+    },
+    {
+     "level": 3,
+     "text": "Training-free adaptation and the training-rack question",
+     "id": "training-free-adaptation-and-the-training-rack-question"
     },
     {
      "level": 3,

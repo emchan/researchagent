@@ -1,4 +1,4 @@
-"# OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO | section: deepdive-14-oem-agentic-ecosystem | generated_at: 2027-01-01 | git: 24167ec3"
+"# OEMs in the agentic ecosystem: rack designs, BMC control planes, and TCO | section: deepdive-14-oem-agentic-ecosystem | generated_at: 2027-01-01 | git: d0ef049a"
 #,Reference,Type,What it supports
 1,DMTF Redfish specification (DSP2046) — https://www.dmtf.org/standards/redfish,spec,chapter-sourced
 2,rackhands: Redfish/IPMI BMC MCP server for humans and AI agents — https://bestmcp.it/command-line/rackhands,web,chapter-sourced

@@ -52,6 +52,7 @@
 - [tensorverify](../tensorverify/index.html) — reward-function correctness as a verification target.
 - [isagent](../isagent/index.html) — ISA view of RL training/inference mix.
 - [agentic-ecosystem](../agentic-ecosystem/index.html) — agentic RL (tool-use rewards, environment feedback).
+- This chapter's companion: ch. 32 (how training-free methods, the rollout equation, and capacity machines erode the NVIDIA training-rack moat).
 
 ## Guardrails + co-evolution lens (topics 12/10)
 

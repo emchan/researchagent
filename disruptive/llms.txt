@@ -52,4 +52,5 @@ Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables
 - [Quantum computing vs cryptography, and quantum's pull on traditional logic fabs](index.html#deepdive-29-quantum-crypto-and-fab-impact)
 - [The BIS remote-access rule (Nov 2026) and the China market realignment it accelerated](index.html#deepdive-30-bis-remote-access-rule-china)
 - [The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks](index.html#deepdive-31-epoch-capabilities-index)
+- [How strong is NVIDIA's training moat? Erosion vectors against the training rack](index.html#deepdive-32-nvidia-training-moat)
 - [References + evidence appendix](index.html#references)

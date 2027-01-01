@@ -45,7 +45,7 @@ mapping itself lives in the Cross-project map below.
 | **[isagent](https://emchan.github.io/researchagent/isagent/)** | ISA deep-dive atlas: master table of ISA components (compute, data movement, synchronization, vector, matrix, memory) across CPU/GPU/ASIC ISAs, per-instruction cheat sheets by family and version through time, cross-ISA equivalents (e.g. MFMA vs WMMA vs WGMMA). | [tensorverify](tensorverify/index.html) · [aihw](aihw/index.html) · [hwaccel](hwaccel/index.html) |
 | **[agentic-ecosystem](https://emchan.github.io/researchagent/agentic-ecosystem/)** | Agentic-AI infrastructure and strategy: market forces, workloads, KV/memory, networking, racks/fleets, power/facilities, cost, compliance, vendor strategy, scenarios, and red-teaming. | [llm](llm/index.html) · [aihw](aihw/index.html) · [hwaccel](hwaccel/index.html) · [tensorverify](tensorverify/index.html) |
 | **[agentomics](https://emchan.github.io/researchagent/agentomics/)** | **Agentomics — The Economics of the Agentic Economy:** the amalgamation of "the economics of intelligence" — tokenomics (per-token price by provider and use case: RAG, coding, long/short input/output), Agentomics (per-agent, per-sandbox, spot-fleet cost), and the cost of solving problems (per-solved-task cost on SWE-bench, τ-bench, Terminal-Bench; recompute vs cache); plus TCO levers (accelerator memory, CPU density, batching, quantization) that move the price; interactive infographics: accelerator speed-vs-capacity and CPU density-vs-speed. | [agentic-ecosystem](agentic-ecosystem/index.html) · [llm](llm/index.html) · [aihw](aihw/index.html) · [applications](applications/index.html) |
-| **[appendix](https://emchan.github.io/researchagent/appendix/)** | Top-level appendix for detailed material moved out of the academy overview track: compilers & optimization/fusion, network topologies (fat tree / dragonfly / torus), gVisor vs User Mode Linux, quantum computing. The academy keeps brief overviews and points here. | [academy](academy/index.html) · [disruptive](disruptive/index.html) · [evolution](evolution/index.html) |
+| **[appendix](https://emchan.github.io/researchagent/appendix/)** | Top-level appendix for detailed material moved out of the academy overview track: compilers & optimization/fusion, network topologies (fat tree / dragonfly / torus), gVisor vs User Mode Linux, quantum computing. Chapters moved out of the academy overview track live here whole (no stub copies); academy's README points here. | [academy](academy/index.html) · [disruptive](disruptive/index.html) · [evolution](evolution/index.html) |
 
 ## Standing research backlog (requested tasks)
 
@@ -58,11 +58,11 @@ Canonical homes:
 
 | Requested task | Canonical home (Steering record) | Status |
 | :--- | :--- | :--- |
-| Textbook CPU chapter: MIPS + RISC-V encodings, pipeline, extensions | [academy/README.md](academy/index.html) Ch 14 (`sources/14`) | covered, standing |
-| Textbook open-source GPU chapter: Vortex ISA + execution model | [academy/README.md](academy/index.html) Ch 15 (`sources/15`) | covered, standing |
+| Textbook CPU chapter: MIPS + RISC-V encodings, pipeline, extensions | [appendix/README.md](appendix/index.html) ch. 14 (`appendix/sources/14-textbook-cpus-mips-riscv.md`) | covered, standing |
+| Textbook open-source GPU chapter: Vortex ISA + execution model | [appendix/README.md](appendix/index.html) ch. 15 (`appendix/sources/15-open-source-gpu-vortex.md`) | covered, standing |
 | Agentomics: cross-provider token cost by use case (RAG, coding, long/short I/O), spot-instance cost for agents, recompute cost, cost levers (accelerator memory, CPU density) | [agentomics/README.md](agentomics/index.html) | research started 2026-12-19 |
 | Cross-ISA comparison: master component table + equivalents matrix | [isagent/README.md](isagent/index.html) (`sources/02`, `sources/12`) | covered, standing |
-| Worked collectives examples (MoE all-to-all, TP, reduce-scatter) | [academy/README.md](academy/index.html) (`sources/09`) | done 2026-12-16 |
+| Worked collectives examples (MoE all-to-all, TP, reduce-scatter) | [appendix/README.md](appendix/index.html) (`appendix/sources/09-networking-and-collectives.md`) | done 2026-12-16 |
 | `[not-checked]` cell audit against primary vendor docs | [isagent/README.md](isagent/index.html) | OPEN — re-census each regenerate |
 | Disruptive deep-dive wave (18 topics: quantization, RL, kernel gen, world models, interp, safety, security, formal verification, co-evolution, heterogeneity, OEMs, CPU design space, architects, analysts, NPUs) | [disruptive/README.md](disruptive/index.html) | done 2026-12-18 |
 | Sovereign-infrastructure chapter (Ch 7c) + regulation cluster links | [agentic-ecosystem/README.md](agentic-ecosystem/index.html) | done 2026-12-19, standing |
@@ -135,7 +135,8 @@ the rendered pages by `build_kb.py` (never hand-edited) and carries
 - `<project>/tables/*.csv` — every rendered table as a dataset
 - `<project>/references.bib` — numbered reference sections as BibTeX
 - `<project>/claims.jsonl` — evidence-tagged claims (`reported` / `estimate` /
-  `unverified` / `not-checked`) with chapter anchors
+  `unverified` / `not-checked`) with chapter anchors (where the project carries
+  evidence-tagged claims; not every project has one)
 - `kb/graph.json` — chapters, tables, claims, sources and their relations
   (`partOf`, `linksTo`, `cites`, `inChapter`); `stats.broken_links` must stay empty
 - every page carries JSON-LD (schema.org `WebPage`) in `<head>`

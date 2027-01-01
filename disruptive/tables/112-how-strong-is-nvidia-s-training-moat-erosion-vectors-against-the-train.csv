@@ -1,0 +1,13 @@
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: d0ef049a
+#,Disruption,Impact on the training-rack moat,Effort to realize,Where it bites
+1,RL rollout disaggregation (the rollout equation),High — erodes: 49–95% of RL step time is inference; the rack's addressable training workload shrinks structurally,"Low — shipping now (WEAVE, RolloutPipe, RLBoost, INTELLECT-3)",Update-phase fabric idles; rollout pools scale on spot and cross-datacenter fleets
+2,"Training-free adaptation (multi-LoRA, steering, training-free alignment)",High — erodes alignment and post-training demand,"Low — software-only; multi-LoRA production-proven (>1,000 adapters)","Attacks the workload, not the benchmark"
+3,Numeric formats (NVFP4 vs MXFP4 + QAT checkpoints),Dual — NVFP4 strengthens near-term (MLPerf 1.9×); open formats erode decode economics,Low–Medium — PTQ today; QAT already in frontier checkpoints,The format war decides who serves 4-bit
+4,Memory capacity over FLOPS (LPDDR machines),Medium–High — erodes the FLOPS premium in decode,Low–Medium — AI200 shipping 2026,768 GB/card beats H100 capacity; bandwidth still caps throughput per chip
+5,Tiered memory (HBM → LPDDR → CXL → NVMe),Medium–High — erodes: specialization prices as cheap bytes,Medium — tiers ship; placement automation is research-stage,"Placement policy, not tier count, decides performance"
+6,"Optimization outside SGD (ES, ZO, no-all-reduce)",Medium–High — erodes post-training compute,Medium — proven to 72B at benchmark scale; frontier unproven,The update phase itself gets cheaper
+7,MoE variants that tolerate weaker fabrics,Medium — erodes the NVLink-domain premium,Medium — systems deployable; model restructuring needs retraining,Only where the architecture cooperates
+8,Shared memory (APU single-pool vs Grace-Blackwell migration),Medium — erodes the CPU–GPU boundary; capacity win,Medium — silicon shipping (MI300A); software transition,Memory-bound phases need fewer hosts; multi-node fabric untouched
+9,On-chip collective offload (TPU SparseCore),Medium — erodes fabric-dependent collectives; strengthens Google,Medium as a pattern (~5% die area); High for four-layer parity,Copyable: hide collectives in spare silicon
+10,CXL/NVMe pooled memory (pooled specialization),Medium — erodes: adapters/KV/experts move off-accelerator,Medium–High — CXL ships; NDP parts pre-volume,Fewer GPUs to specialize models
+11,"Packaging (CPO, off-die controllers, optical memory)","Mixed — strengthens now (TSMC allocation, vertical integration), commoditizes later (JEDEC DRAM, UCIe, open CPO)",High — foundry-scale capital; optical memory research-stage,The hardest disruptions are the ones NVIDIA wins first

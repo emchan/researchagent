@@ -32,7 +32,7 @@ The NCCL Low-Latency (LL) protocol: each 8-byte payload word is paired with a 4-
       <span class="tok-kw">if</span> (i <span class="tok-op"><</span> fan.<span class="tok-fn">nrecv</span>()) {
         <span class="tok-kw">union</span> ncclLLFifoLine<span class="tok-op">*</span> src <span class="tok-op">=</span> <span class="tok-fn">recvPtr</span>(i) <span class="tok-op">+</span> offset;
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p>**Family fields:** Collective: LL protocol; flag-in-line; volatile spin; reduction-numeric ordering per collectives.md.
+<p>**Family fields:** Collective: LL protocol; flag-in-line; volatile spin; reduction-numeric ordering per collectives.md.</p>
 
 **Annotations:**
 
@@ -68,7 +68,7 @@ RCCL is AMD's ROCm fork of NCCL; its `prims_ll.h` differs from NCCL's (`diff -q`
     <span class="tok-fn">barrier</span>();
 <span class="tok-pre">#if</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT) <span class="tok-op">&&</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_EXIT)
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p>**Family fields:** Collective: ROCm LL fork; differs from NCCL.
+<p>**Family fields:** Collective: ROCm LL fork; differs from NCCL.</p>
 
 **Annotations:**
 
@@ -104,7 +104,7 @@ MSCCL (Microsoft Collective Communication Library) ships hand-written ring/tree 
       (tid, nthreads, <span class="tok-op">&</span>ring<span class="tok-op">-></span>prev, <span class="tok-op">&</span>ring<span class="tok-op">-></span>next, args<span class="tok-op">-></span>sendbuff, args<span class="tok-op">-></span>recvbuff, args<span class="tok-op">-></span>redOpArg);
 
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p>**Family fields:** Collective: ring/tree all-reduce; MSCCL device code.
+<p>**Family fields:** Collective: ring/tree all-reduce; MSCCL device code.</p>
 
 **Annotations:**
 
@@ -140,7 +140,7 @@ DeepEP's expert-parallel dispatch/combine kernels: `dispatch_impl` (templated on
     <span class="tok-kw">const</span> <span class="tok-type">int</span> num_tokens,
     <span class="tok-kw">const</span> <span class="tok-type">int</span> sf_token_stride, <span class="tok-kw">const</span> <span class="tok-type">int</span> sf_hidden_stride,
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p>**Family fields:** Collective/EP: dispatch+combine; NVLink/RDMA; cooperative launch.
+<p>**Family fields:** Collective/EP: dispatch+combine; NVLink/RDMA; cooperative launch.</p>
 
 **Annotations:**
 
@@ -176,7 +176,7 @@ llama.cpp's custom intra-node all-reduce (the `GGML_CUDA_NCCL` feature switch in
     <span class="tok-kw">const</span> <span class="tok-type">int</span> tail      <span class="tok-op">=</span> count_vec <span class="tok-op">*</span> ELEMS_PER_VEC;
 
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p>**Family fields:** Collective: intra-node all-reduce; custom + NCCL path.
+<p>**Family fields:** Collective: intra-node all-reduce; custom + NCCL path.</p>
 
 **Annotations:**
 

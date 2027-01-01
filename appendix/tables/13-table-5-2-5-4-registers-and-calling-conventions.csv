@@ -1,4 +1,4 @@
-# Table 5.2: 5.4 Registers and calling conventions | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: 24167ec3
+# Table 5.2: 5.4 Registers and calling conventions | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: d0ef049a
 Role,MIPS name,RISC-V ABI name,RISC-V number
 hardwired zero,$zero / $0,zero,x0
 return address,$ra / $31,ra,x1

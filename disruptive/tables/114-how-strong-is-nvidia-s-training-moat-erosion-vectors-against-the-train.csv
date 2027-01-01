@@ -1,0 +1,7 @@
+# How strong is NVIDIA's training moat? Erosion vectors against the training rack | section: deepdive-32-nvidia-training-moat | generated_at: 2027-01-01 | git: d0ef049a
+#,Reference,Type,What it supports
+66,X-MoE: Scalable MoE Training on HPC Platforms (SC 2025) — https://dl.acm.org/doi/10.1145/3712285.3759886,ACM,DeepSeek-style MoE on AMD MI250X Frontier (ACM DL)
+67,AdaptiveKV: Accelerating KV Cache Offloading (ACM TACO 2026) — https://dl.acm.org/doi/10.1145/3821219,ACM,CXL pool KV offload (ACM DL)
+68,CXL Memory for LLM Inference Staging (HotStorage 2026) — https://dl.acm.org/doi/10.1145/3837053.3837356,ACM,CXL expander vs GDS KV staging (ACM DL)
+69,"Co-Packaged Optics (CPO): Scaling with Light (SemiAnalysis,2026-01-01; paid research note) — https://newsletter.semianalysis.com/p/co-packaged-optics-cpo-book-scaling",analysis,CPO packaging details; COUPE as integration choice (subscription)
+70,One Memory-Many Paths: Early Experiences on MI300A (IPDPS2026) — https://doi.org/10.1109/ipdps65963.2026.00086,IEEE,Allocation/copy strategies on unified HBM3 pool (IEEE)

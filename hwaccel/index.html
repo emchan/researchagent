@@ -5305,7 +5305,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_f1
       <span class="tok-kw">if</span> (i <span class="tok-op"><</span> fan.<span class="tok-fn">nrecv</span>()) {
         <span class="tok-kw">union</span> ncclLLFifoLine<span class="tok-op">*</span> src <span class="tok-op">=</span> <span class="tok-fn">recvPtr</span>(i) <span class="tok-op">+</span> offset;
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p><strong>Family fields:</strong> Collective: LL protocol; flag-in-line; volatile spin; reduction-numeric ordering per collectives.md.
+<p><strong>Family fields:</strong> Collective: LL protocol; flag-in-line; volatile spin; reduction-numeric ordering per collectives.md.</p>
 <p><strong>Annotations:</strong></p>
 <ul><li>Flag-in-line: payload+flag in one 16-byte line; spin on flag.- Inline PTX <code>ld.volatile.global.v4.u32</code> for the volatile read.- Batch variants (BeginAll/Finish) for multi-recv.- Cross-ref <code>collectives.md</code> for topology/message-size/bandwidth.</li></ul>
 <a id="coll-2-rccl-ll-primitives-rocm-fork--differs-from-nccl"></a>
@@ -5337,7 +5337,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_f1
     <span class="tok-fn">barrier</span>();
 <span class="tok-pre">#if</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT) <span class="tok-op">&&</span> <span class="tok-fn">defined</span>(ENABLE_NPKIT_EVENT_PRIM_LL_WAIT_SEND_EXIT)
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p><strong>Family fields:</strong> Collective: ROCm LL fork; differs from NCCL.
+<p><strong>Family fields:</strong> Collective: ROCm LL fork; differs from NCCL.</p>
 <p><strong>Annotations:</strong></p>
 <ul><li>Fork of NCCL LL; file differs from NCCL (verified via diff).- ROCm memory-ordering differences (not detailed here; cross-ref collectives.md).- Not checked: divergence details.</li></ul>
 <a id="coll-3-msccl-ring-all-reduce-device-code-all_reduceh"></a>
@@ -5369,7 +5369,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_f1
       (tid, nthreads, <span class="tok-op">&</span>ring<span class="tok-op">-></span>prev, <span class="tok-op">&</span>ring<span class="tok-op">-></span>next, args<span class="tok-op">-></span>sendbuff, args<span class="tok-op">-></span>recvbuff, args<span class="tok-op">-></span>redOpArg);
 
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p><strong>Family fields:</strong> Collective: ring/tree all-reduce; MSCCL device code.
+<p><strong>Family fields:</strong> Collective: ring/tree all-reduce; MSCCL device code.</p>
 <p><strong>Annotations:</strong></p>
 <ul><li>Ring + tree (up-down, split) all-reduce device code.- Primitives template mirrors NCCL abstraction.- Cross-ref collectives.md.</li></ul>
 <a id="coll-4-deepep-expert-parallel-dispatchcombine-dispatchcuh--combinecuh"></a>
@@ -5401,7 +5401,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_f1
     <span class="tok-kw">const</span> <span class="tok-type">int</span> num_tokens,
     <span class="tok-kw">const</span> <span class="tok-type">int</span> sf_token_stride, <span class="tok-kw">const</span> <span class="tok-type">int</span> sf_hidden_stride,
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p><strong>Family fields:</strong> Collective/EP: dispatch+combine; NVLink/RDMA; cooperative launch.
+<p><strong>Family fields:</strong> Collective/EP: dispatch+combine; NVLink/RDMA; cooperative launch.</p>
 <p><strong>Annotations:</strong></p>
 <ul><li>Notify warps + dispatch warps split; smem token buffers.- Hybrid NVLink+RDMA variants.- Cooperative launch (host-side L130).- Cross-ref collectives.md / kernels.md.</li></ul>
 <a id="coll-5-llamacpp-cuda-intra-node-all-reduce-allreducecu"></a>
@@ -5433,7 +5433,7 @@ kernel <span class="tok-type">void</span> <span class="tok-fn">kernel_convert_f1
     <span class="tok-kw">const</span> <span class="tok-type">int</span> tail      <span class="tok-op">=</span> count_vec <span class="tok-op">*</span> ELEMS_PER_VEC;
 
 ... [abridged<span class="tok-op">:</span> truncated at <span class="tok-num">24</span> lines of excerpt] ...</code></pre>
-<p><strong>Family fields:</strong> Collective: intra-node all-reduce; custom + NCCL path.
+<p><strong>Family fields:</strong> Collective: intra-node all-reduce; custom + NCCL path.</p>
 <p><strong>Annotations:</strong></p>
 <ul><li>Custom all-reduce (reduce + add kernels).- NCCL path gated by GGML_CUDA_NCCL (kernels.md).- Cross-ref collectives.md.</li></ul>
 <a id="coll-6-collectives-on-other-backends-no-snippet-found--delegated"></a>
