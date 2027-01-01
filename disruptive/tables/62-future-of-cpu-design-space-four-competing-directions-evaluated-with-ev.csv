@@ -1,4 +1,4 @@
-"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-01 | git: 088bf475"
+"# Future of CPU design space: four competing directions, evaluated with evidence | section: deepdive-15-future-cpu-design-space | generated_at: 2027-01-01 | git: 6ce4158e"
 Quantity,Value,Source
 Intel NPU generations,Meteor Lake 11 → Lunar Lake 48 → Arrow Lake-S 13 → Panther Lake ~50 (NPU5) → Nova Lake NPU6,topic 18 sources
 Snapdragon 8 Gen3 NPU,73 TOPS INT8,arXiv:2501.14794

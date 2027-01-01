@@ -1,4 +1,4 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 088bf475"
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 6ce4158e"
 Quantity,Value,Source
 NVIDIA supply/capacity commitments,$390B (Oct 2026) vs $50.3B a year earlier,NVIDIA 10-Q via BitDepth
 TSMC customer prepayments,NT$234.23B (~$7.3B) end-Q2 2026,TSMC balance sheet via vlsi.kr
@@ -20,3 +20,7 @@ US/overseas diversification,TSMC US commitment $265B; ~10% capacity shift target
 TSMC2026 revenue split (est.),NVIDIA ~22% ($33B) > Apple ~16% ($27B); AMD ~11%; Broadcom/QCOM/INTC/MTK ~7% each; top-7 =77%,JPMorgan AI Tracker (Sep2026); Creative Strategies
 TSMC2025 audited split,"Customer A (NVIDIA)19% (from12%), Customer B (Apple)17% (from22%); top-10 =76–78%","TSMC Form20-F (SEC,2026-04-16)"
 N2 lead times / allocation,"78–104 weeks, booked through2028; Apple >50% initial N2; AMD ~12–15%; NVIDIA ~5–7%",Culpium/Paradox/SpecForge (Feb–Sep2026)
+TSMC tail,"534 customers (2025);12,682 products;305 technologies; top-10 =78% → tail ~22% ≈$26B/yr",TSMC2025 annual report ch5; Scrutica
+Samsung foundry customers,121 (end-2025) vs35 (2017); MP-customer plan2.9× (2026) →3.9× (2029); HPC mix28%→66%,FN News; Samsung IR
+Tesla-Samsung contract,"$16.544B,2025-07-26 →2033-12-31 (AI6 exclusive; A16+A15 orders)",Samsung1Q26 interim report; SEDaily
+GlobalFoundries tail,>250 customers; ~64% single-sourced design wins; comms/DC +80.6% to$316M (Q3'26),TelecomLead/Counterpoint

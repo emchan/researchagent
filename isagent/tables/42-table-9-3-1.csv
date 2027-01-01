@@ -1,4 +1,4 @@
-# Table 9.3.1: | section: ch09 | generated_at: 2027-01-01 | git: 088bf475
+# Table 9.3.1: | section: ch09 | generated_at: 2027-01-01 | git: 6ce4158e
 GPU,Vendor,ISA documentation,QEMU,Matrix path
 Adreno,Qualcomm,proprietary (no public ISA ref) proprietary,none,not-checked
 Mali,Arm,proprietary (no public ISA ref) proprietary,none,not-checked

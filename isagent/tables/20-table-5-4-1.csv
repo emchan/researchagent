@@ -1,4 +1,4 @@
-# Table 5.4.1: | section: ch05 | generated_at: 2027-01-01 | git: 088bf475
+# Table 5.4.1: | section: ch05 | generated_at: 2027-01-01 | git: 6ce4158e
 Component,RISC-V V,AArch64 SVE/SME,x86 AVX-512,POWER MMA
 int8 dot,"(matrix TG, not ratified)",SME UMOPA / SVE2 CDOT?,AMX TDPBSSD / VPDPBUSD,xvi8ger4
 vector add,VADD.VV,SVE ADD (predicated),VPADDB?/VADDPS?,vaddvsh? not-checked

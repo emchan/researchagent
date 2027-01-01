@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 088bf475
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: 6ce4158e
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Transformers are Inherently Succinct,"Bergerster, Cotterell, Lin",ICLR 2026,Outstanding Paper,arXiv,none found,none found,Length-generalization bounds for attention; explains why transformers compress context.
 LLMs Get Lost in Multi-Turn Conversation,"Laban, Hayashi, Zhou, Neville",ICLR 2026,Outstanding Paper,arXiv,none found,none found,Quantifies multi-turn degradation; directly informs agent-reliability concerns.

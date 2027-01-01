@@ -1,4 +1,4 @@
-# Table 8.2.1: | section: ch08 | generated_at: 2027-01-01 | git: 088bf475
+# Table 8.2.1: | section: ch08 | generated_at: 2027-01-01 | git: 6ce4158e
 Feature,CDNA3 (MI300X),CDNA5 (MI450-class),Delta
 Matrix mnemonic naming,"V_MFMA_* (zero ""WMMA"" strings in the CDNA3 PDF)",V_WMMA_*,rename MFMA -> WMMA
 Wave width,wave64,wave32 (device supports only wave32),wave64 -> wave32

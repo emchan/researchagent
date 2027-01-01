@@ -1,4 +1,4 @@
-"# Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness | section: deepdive-03-kernel-generation | generated_at: 2027-01-01 | git: 088bf475"
+"# Kernel generation: Triton/Mojo-class auto-generation, autotuners, LLM-written kernels, correctness | section: deepdive-03-kernel-generation | generated_at: 2027-01-01 | git: 6ce4158e"
 Quantity,Value,Source
 KernelBench suite size,250 PyTorch ML workloads; fast_p-style composite metric,arXiv:2502.10517
 MultiKernelBench task count,"285 tasks, multi-platform",arXiv:2507.17773

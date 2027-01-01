@@ -1,4 +1,4 @@
-# Table 7.3.1: | section: ch07 | generated_at: 2027-01-01 | git: 088bf475
+# Table 7.3.1: | section: ch07 | generated_at: 2027-01-01 | git: 6ce4158e
 Family,PTX ops,Level,Arch,Notes
 Warp MMA,"mma.sync.aligned.m16n8k*.{f16,bf16,s8,u8,s4,u4,...}",warp (32 threads),Volta+ (sm_70+),tensor core warp-level MMA; shapes m16n8k8/k16/k32/k64? not-checked
 WMMA,wmma.load / wmma.mma / wmma.store / wmma.mma.sync,warp,Volta+ (sm_70+) / Turing+,warp-level matrix multiply-accumulate (C++ wmma API maps here)

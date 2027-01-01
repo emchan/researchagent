@@ -1,4 +1,4 @@
-"# Ch 16 — Cooling, power, and facility checklist | section: ch-14-cooling-power-and-facility-checklist | generated_at: 2027-01-01 | git: 088bf475"
+"# Ch 16 — Cooling, power, and facility checklist | section: ch-14-cooling-power-and-facility-checklist | generated_at: 2027-01-01 | git: 6ce4158e"
 Item,Why it matters,Target / evidence,Pass/fail test
 Rack power envelope,"Determines busway, UPS, and CDU sizing; every generation raised it ~2×","GB300: 132–140 kW nominal, EDP up to 142–155 kW; HPE suggests provisioning 192 kW busway per rack; Rubin NVL72: 156/187/227 kW profiles reported","Facility doc states per-rack IT kW ≥ your target generation's EDP, with written headroom (≥192 kW/rack for GB300-class)"
 Heat rejection split,Air cannot remove 90%+ of a liquid-generation rack's heat,"GB300 ~90% liquid / ~10% air; Rubin described 100% liquid, 45 °C warm-water inlet reported","Vendor confirms liquid capacity per rack ≥ 90% of IT load, or sidecar plan documented"

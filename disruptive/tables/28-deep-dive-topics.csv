@@ -1,4 +1,4 @@
-# Deep-dive topics | section: deep-dive-topics | generated_at: 2027-01-01 | git: 088bf475
+# Deep-dive topics | section: deep-dive-topics | generated_at: 2027-01-01 | git: 6ce4158e
 Chapter,Reference rows,Census (≥10 bar)
 01-quantization,16,PASS (>=10)
 02-rl-post-training,19,PASS (>=10)
@@ -32,4 +32,4 @@ Chapter,Reference rows,Census (≥10 bar)
 30-bis-remote-access-rule-china,15,PASS (>=10)
 31-epoch-capabilities-index,13,PASS (>=10)
 32-nvidia-training-moat,65,PASS (>=10)
-33-tsmc-capacity-bidding,44,PASS (>=10)
+33-tsmc-capacity-bidding,56,PASS (>=10)

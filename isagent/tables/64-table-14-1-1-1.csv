@@ -1,4 +1,4 @@
-# Table 14.1.1.1: | section: ch13 | generated_at: 2027-01-01 | git: 088bf475
+# Table 14.1.1.1: | section: ch13 | generated_at: 2027-01-01 | git: 6ce4158e
 Field,Bits,Meaning,Source (file + symbol/line)
 16-bit core instructions,opcode[15:10]-ish + operand fields; some ops 32-bit,AVR uses 16-bit instructions (opcode + operand) with 32-bit variants for wide immediates/jumps,"llvm/lib/Target/AVR/AVRInstrFormats.td:27 AVRInst16 bits, :35 AVRInst32 bits [verified]; opcodes/avr-dis.c — [not-checked] line anchors; resolution path: read avr-dis.c decode tables"
 NOTE: not AVR32,—,"QEMU's 'avr' target emulates the 8-bit AVR (ATmega) family, NOT Atmel's 32-bit AVR32; ch. 13 previously mislabeled this row — corrected here",QEMU catalog target/avr (8-bit AVR); LLVM AVR backend is 8-bit AVR [verified]

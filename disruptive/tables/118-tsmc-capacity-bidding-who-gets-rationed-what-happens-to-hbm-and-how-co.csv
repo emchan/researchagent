@@ -1,4 +1,4 @@
-"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 088bf475"
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: 6ce4158e"
 #,Reference,Type,What it supports
 1,"Who Will Divide Up the CoWoS Production Capacity in 2026? (36kr,2025-12-04) — https://eu.36kr.com/en/p/3580962946874242",trade press,"2026 allocation table (NVIDIA60%, Broadcom15%, AMD11%); <15% for the rest"
 2,"TSMC CoWoS Capacity Allocations and Price Hikes:2026-2027 (useluminix,2026-12-18) — https://www.useluminix.com/reports/industry-analysis/cowos-advanced-packaging-shortage/source/1",analysis,2026/2027 split; price-hike sourcing; scenario basis
@@ -44,3 +44,15 @@
 42,"TSMC — The AI Foundry Monopoly (Jeff Research,2026-06-30) — https://jeff.upamanyuacharya.com/reports/tsmc-deep-dive/",analysis,NVDA23%/AAPL18%/AMD7%; top-2 =41%; nowhere-else-to-go inversion
 43,"Google splits its next TPU in two (THENEXTWEB,2026-04-22) — https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next",press,"TPU8t (Broadcom) /8i (MediaTek) both TSMC2nm, late2027"
 44,"AI Chip Roadmaps (ToAlpha Industry Research,2026-11-16) — https://toalpha.tw/reports/toalpha-ai-chip-roadmaps-20261116-en.pdf",industry research,Trainium42nm end-2027; Feynman2028; TPU/Trainium/MTIA wafer + packaging map
+45,TSMC2025 Annual Report ch5: Operational Highlights (TSMC IR) — https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf,filing,"534 customers;12,682 products;305 technologies"
+46,"Taiwan Strait customer review (Scrutica,2026-12-18) — https://scrutica.com/scenarios/taiwan-strait",analysis,101-customer graph;63/81 filings name TSMC; five customers named Mar2025; filing-level quotes
+47,"TSMC tracked customers (wafergraph, verified2026-06-12) — https://wafergraph.com/company/tsmc",dataset,"98-customer roster by segment (startups, display tail, design houses, IDMs)"
+48,"Customer Analysis — TSMC (Mohammed Sumon,2026-05-03) — https://mohammed-sumon.com/research/semiconductor-cohort/docs/TSM/customer.html",analysis,"routine top-10 occupants incl. Marvell, Sony, hyperscaler designs"
+49,"Samsung Foundry spreads its wings:121 customers, Tesla/Broadcom/Intel/Waymo MPW (FN News,2026-03-11) — https://en.fnnews.com/news/202603111813328056",press,customer base35→121 since2017; MPW roster
+50,Samsung Electronics2026 Interim Business Report (1Q26) — https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf,filing,Tesla contract KRW165.44B (Jul2025–Dec2033); major-customer disclosure
+51,Samsung Investor Presentation: Foundry2026 — https://images.samsung.com/is/content/samsung/assets/global/ir/docs/Samsung_Investor_Presentation_Foundry_2026_V3.pdf,IR deck,"MP customers1×→2.9×→3.9×; Mobile39%→10%, HPC28%→66%"
+52,"Samsung Foundry Customer List2026 (KoreaInvestInsights,2026-05-03) — https://koreainvestinsights.com/post/samsung-foundry-customer-list-tesla-tenstorrent-2026-05-03/",analysis,Tesla/Tenstorrent/Qualcomm/Google/Ambarella roster; ex-customer set
+53,"Top Semiconductor Foundries in2027 (TelecomLead,2026-12-03) — https://telecomlead.com/semiconductor/top-semiconductor-foundries-in-2027-customers-ai-chip-manufacturing-revenue-and-fab-investments-128963",aggregation,per-foundry rosters; Q3'26 revenues; GF >250 customers
+54,"Samsung eyes profit as Tesla, Qualcomm, AMD orders grow (ChosunBiz,2026-01-26) — https://biz.chosun.com/en/en-it/2026/01/26/6EC7HDODFZC2BCALFD4ASCXZNM/",press,AI6 exclusive; Qualcomm return odds; AMD dual-sourcing push
+55,"Samsung ships first HBM4 to NVIDIA, secures IBM/Qualcomm (SEDaily,2026-02-24) — https://en.sedaily.com/business/2026/02/24/samsung-ships-worlds-first-hbm4-to-nvidia-secures-ibm-20260224",press,HBM4 customers; A16/A15 orders; SF2 yields60%
+56,TSMC profile: crypto-mining ASIC supply chain (RigorRank) — https://rigorrank.com/profiles/TSMC,analysis,Bitmain/Canaan/Bitdeer at TSMC (S197nm; SEALMINER)

@@ -1,4 +1,4 @@
-# The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks | section: deepdive-31-epoch-capabilities-index | generated_at: 2027-01-01 | git: 088bf475
+# The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks | section: deepdive-31-epoch-capabilities-index | generated_at: 2027-01-01 | git: 6ce4158e
 Quantity,Value,Source
 Top ECI (Dec 2026),"GPT-Ada 177.25 [172.55, 182.73]","Epoch CSV, 2026-12-21"
 Anchor points,Claude 3.5 Sonnet = 130; GPT-5 = 150,ECI FAQ / methodology read-across

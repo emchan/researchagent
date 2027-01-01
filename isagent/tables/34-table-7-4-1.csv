@@ -1,4 +1,4 @@
-# Table 7.4.1: | section: ch07 | generated_at: 2027-01-01 | git: 088bf475
+# Table 7.4.1: | section: ch07 | generated_at: 2027-01-01 | git: 6ce4158e
 Component,NVIDIA PTX,AMD,Intel vISA,Arm SME,Power MMA
 f16 matmul,mma.sync / wgmma (f16),MFMA v_mfma_f32_16x16x16? / WMMA,DPAS (f16),SME FMOPA,xvf16ger2
 int8 matmul,mma.sync (s8),MFMA int8 / WMMA I8,DPAS (int8),SME UMOPA / SUDOT,xvi8ger4

@@ -1,4 +1,4 @@
-# Deep research | section: deep-research | generated_at: 2027-01-01 | git: 088bf475
+# Deep research | section: deep-research | generated_at: 2027-01-01 | git: 6ce4158e
 Benchmark,What it measures,Known results (reported),Caveats
 BrowseComp (OpenAI),hard browsing/research questions,DR ~51.5%; o1-no-browse 9.9%,vendor board; question set public
 DeepResearch Bench,"report generation + web retrieval, RACE 5-facet","ICLR 2026, cited 295; 100 tasks, 22 fields",judge-based scoring; contamination surface

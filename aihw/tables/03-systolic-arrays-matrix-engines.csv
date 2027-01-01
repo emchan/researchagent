@@ -1,4 +1,4 @@
-# Systolic Arrays & Matrix Engines | section: systolic-arrays | generated_at: 2027-01-01 | git: 088bf475
+# Systolic Arrays & Matrix Engines | section: systolic-arrays | generated_at: 2027-01-01 | git: 6ce4158e
 Architecture,Engine,Tile Shape,Precision,Peak Throughput,Memory
 Google TPU Ironwood,2 TensorCores (four 256x256 MXU arrays),256x256 BF16,"BF16, FP8","2,307 TFLOPS BF16 / 4,614 TFLOPS FP8 per chip",192 GiB HBM ~7.37 TB/s
 NVIDIA Hopper H100,Tensor cores (MMA),"16x8x16 FP8, 16x8x8 BF16","FP8, BF16, TF32, FP64","~3,960 TFLOPS FP8 (with sparsity)",80 GB HBM3 ~3.35 TB/s

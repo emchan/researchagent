@@ -58,6 +58,33 @@ Total demand: ~1.0–1.4M wafers in 2026 against capacity ramping past 130k wpm 
 
 The N2 split (2026–27 estimates): Apple 50–55%, AMD 12–15%, Qualcomm 6–8%, MediaTek 6–8%, NVIDIA 5–7% (post-Rubin refresh; Feynman reserved separately to 2028), Intel 3–5%, other 8–12%. The headline pattern: **AI accelerators mostly run on N3P/N5 for cost reasons, N2's anchor is Apple's consumer schedule, and every AI program fights over the slice Apple leaves behind** — while NVIDIA's constraint is not wafers at all but the package.
 
+## The long tail: TSMC's other ~524 customers and the other foundries' rosters
+
+**Yes — there is a long tail, and it is large in dollars even when small in share.** TSMC's 2025 annual report records **534 customers, 12,682 distinct products and 305 distinct technologies**; with the top 10 at ~78% of revenue, the remaining ~524 customers share roughly **22%** — on ~$120B of annual revenue that is on the order of **$26B a year**, larger than most standalone chip companies. TSMC has publicly named only five customers (March 2025): Apple, NVIDIA, AMD, Broadcom, Qualcomm.
+
+**What sits in the tail, by segment** (tracked-customer datasets plus customer filings — 63 of 81 reviewed annual reports name TSMC as a supplier):
+
+- **AI accelerator startups (small leading-edge lots):** Cerebras ("we depend on one third-party foundry, TSMC" — S-1), Groq, Tenstorrent, Etched, Hailo, Axelera AI, d-Matrix, Rebellions, FuriosaAI, Mythic, SiMa.ai, Kneron, Blaize, Esperanto, Ventana, SiPearl, Semidynamics, SambaNova, Graphcore, Ampere. This is the only tail segment fighting for N2/N3 — at MPW and small-batch volumes where TSMC stays "selective" (it backed NVIDIA and Broadcom when young and wants a repeat).
+- **Connectivity / PCIe / CXL:** Astera Labs, Credo ("all of our IC manufacturing to TSMC"), Marvell, MaxLinear (TSMC + UMC), Valens (wafers designed for TSMC; next A-PHY generation moving to Samsung), Parade, Airoha.
+- **FPGA:** Lattice (TSMC 16nm for Avant/Nexus 2 plus 350/130/55/40nm mature, alongside Samsung/UMC/Seiko Epson per its 10-K), Altera, Achronix, Efinix, QuickLogic, Flex Logix.
+- **Taiwan/Korea display-touch-analog bulk (the mature-node volume):** Novatek, Himax, Raydium, Fitipower, Ilitek, Sitronix, Nuvoton, Holtek, Elan (TSMC = 9.72% of its net purchases), ASMedia, Silicon Motion, MegaChips, LX Semicon, Telechips, ASPEED.
+- **Crypto-mining ASICs:** Bitmain (Antminer S19 on TSMC 7nm; ~60% of chip supply sourced from TSMC in 2017–18), Canaan, Bitdeer (SEALMINER line publicly confirmed at TSMC).
+- **Design houses (the quiet middlemen):** Alchip (Trainium back-end), Global Unichip (**TSMC owns 34.84%**; TSMC-NA + TSMC = 91% of its purchases), Faraday, Socionext, MetaX.
+- **IDMs outsourcing part of their wafers:** Broadcom (~95% of contract-manufactured wafers at TSMC in FY25, "the vast majority" in FY26), ADI (over half from third-party foundries incl. TSMC), Cirrus Logic (primarily GF + TSMC), plus ST, NXP, Renesas and Microchip using TSMC as one of several foundries.
+- **Filing-level notables:** Fortinet (contract ASICs on TSMC- or Renesas-operated fabs), Raspberry Pi (TSMC the only foundry it names), Butterfly Network (single supplier), GSI Technology, Mobileye, Navitas (**TSMC's sole GaN-wafer source — TSMC exits GaN wafer production in July 2027**), SmartSens, Jiangsu Yitong (TSMC 13.23% of purchases), Bluetrum (SMIC first at 70.33%, TSMC fifth at 2.95%).
+
+**Tail dynamics.** The bulk of the tail runs on mature and specialty nodes, where contention is far milder than at N2 — this is where UMC, VIS, PSMC, SMIC and Tower compete, and where TSMC's 305-technology breadth is a monetization asset rather than a queue problem. The AI-startup subset is the only tail segment contending for the leading edge, and it does so through small lots that are cheap for TSMC and existential for the startups. The tail also carries deliberate exits (Navitas' GaN) and quiet dual-sourcing (Valens).
+
+**The other foundries' rosters — who takes their capacity:**
+
+- **Samsung Foundry — 121 customers at end-2025, more than triple the 35 of 2017** (Samsung's own plan: mass-production customers 1× in 2017 → 2.9× in 2026 → 3.9× in 2029; mix shifting Mobile 39% → 10% and HPC 28% → 66%). The anchor is **Tesla** — the $16.544B contract (July 2025 – December 2033) disclosed in Samsung's 1Q26 report, spanning HW3 (14nm) → HW4 (7nm) → HW5 at SF4/SF2, with AI6 reported exclusive to Samsung and A16/A15 orders added in February 2026. Around it: Qualcomm (modem and mid-tier volume; flagship return odds rising as SF2 yields reach ~60%), Google (Pixel Tensor G1–G4 at SF4LPP/SF3, older TPU generations supplemental), Tenstorrent (Wormhole/Blackhole on SF4X), Ambarella CV3-AD at 5nm, IBM, Baidu, Rebellions, FuriosaAI, plus Cisco/Infineon/Waymo at MPW stage and reported 2nm second-source talks with Amazon (Graviton6) and Google (Axion3). Captive System LSI/Exynos is the floor. NVIDIA, Apple and AMD are historical, not current.
+- **GlobalFoundries — more than 250 customers, ~64% of wafer volume on single-sourced design wins** (end-2024): AMD (nodes above 7nm, per AMD's 10-K), Qualcomm, MediaTek, NXP, Infineon, Cirrus Logic, Samsung, Qorvo, Skyworks, Sony, Monolithic Power (Singapore), Marvell (SiGe expansion) — plus the $2B TSMC-ecosystem interposer deal and $955M CHIPS awards (NY/VT). Q3 2026 revenue $1.899B with communications-infrastructure and data-center revenue +80.6% to $316M.
+- **UMC — Q3 2026 $2.32B (+25.6%), utilization 85% → 92%:** Himax, MediaTek, Intel (the 12nm Arizona platform), MaxLinear, and the display-driver/radar/networking base; 22/28nm = 35% of wafer revenue.
+- **SMIC — Q3 2026 $3.19B (from $2.38B), gross margin 22% → 29.9%, 3.03M wafers:** HiSilicon/Huawei, Himax, Bluetrum (SMIC = 70.33% of its purchases), Iluvatar, Montage — a domestic-China book, sanctions-capped at the leading edge.
+- **Specialty tail foundries:** VIS (NXP, Himax — analog/power/display drivers), Tower (Allegro), WIN Semiconductors/Sanan/AWSC (RF), Seiko Epson (Lattice), Nexchip, Silterra, Polar, DB HiTek — and Rapidus's 32-company investor group staging 2nm from FY2027.
+
+**Synthesis.** The tail is real money — roughly $26B a year at TSMC alone — but it lives almost entirely on mature and specialty nodes; the leading edge has only two kinds of customers, the ladder above and startups buying small lots. Every other foundry's roster is a different mix: Samsung's is a challenger book (Tesla plus yield-risk-takers plus captive Exynos), GF's is a connectivity/automotive/analog book with a new TSMC-interposer side business, UMC's is display and networking, SMIC's is sanctioned domestic China. The tail-side corollary to the concentration risk: the base of the industry is diversified across nodes and regions — the head, and the AI economy attached to it, is not.
+
 ## Scenarios: what happens in each
 
 **Scenario 1 — Base case: tight through 2028 (most likely).** Capacity grows ~114% in 2027 but demand grows with it; allocation stays concentrated, CoWoS and wafer prices rise as above, HBM rises ~121% (below). The marginal volume goes to whoever pre-committed: NVIDIA is "the buyer least likely to be rationed," and the second-tier's sub-15% share hardens scarcity from a technical bottleneck into a **market-entry barrier** — startups and dedicated ASIC firms cannot underwrite prepayments of the scale NVIDIA deploys ($390B), so they are effectively priced out of leading-edge packaging before price alone excludes them.
@@ -142,6 +169,10 @@ The Arizona/Kumamoto/Dresden builds (TSMC's $265B US commitment; fifth US fab gr
 | TSMC2026 revenue split (est.) | NVIDIA ~22% ($33B) > Apple ~16% ($27B); AMD ~11%; Broadcom/QCOM/INTC/MTK ~7% each; top-7 =77% | JPMorgan AI Tracker (Sep2026); Creative Strategies |
 | TSMC2025 audited split | Customer A (NVIDIA)19% (from12%), Customer B (Apple)17% (from22%); top-10 =76–78% | TSMC Form20-F (SEC,2026-04-16) |
 | N2 lead times / allocation |78–104 weeks, booked through2028; Apple >50% initial N2; AMD ~12–15%; NVIDIA ~5–7% | Culpium/Paradox/SpecForge (Feb–Sep2026) |
+| TSMC tail |534 customers (2025);12,682 products;305 technologies; top-10 =78% → tail ~22% ≈$26B/yr | TSMC2025 annual report ch5; Scrutica |
+| Samsung foundry customers |121 (end-2025) vs35 (2017); MP-customer plan2.9× (2026) →3.9× (2029); HPC mix28%→66% | FN News; Samsung IR |
+| Tesla-Samsung contract |$16.544B,2025-07-26 →2033-12-31 (AI6 exclusive; A16+A15 orders) | Samsung1Q26 interim report; SEDaily |
+| GlobalFoundries tail | >250 customers; ~64% single-sourced design wins; comms/DC +80.6% to$316M (Q3'26) | TelecomLead/Counterpoint |
 
 ## Cross-links to sibling subprojects
 
@@ -222,6 +253,18 @@ Allocation and price figures are analyst and trade estimates (Morgan Stanley, DI
 | 42 | TSMC — The AI Foundry Monopoly (Jeff Research,2026-06-30) — https://jeff.upamanyuacharya.com/reports/tsmc-deep-dive/ | analysis | NVDA23%/AAPL18%/AMD7%; top-2 =41%; nowhere-else-to-go inversion |
 | 43 | Google splits its next TPU in two (THENEXTWEB,2026-04-22) — https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next | press | TPU8t (Broadcom) /8i (MediaTek) both TSMC2nm, late2027 |
 | 44 | AI Chip Roadmaps (ToAlpha Industry Research,2026-11-16) — https://toalpha.tw/reports/toalpha-ai-chip-roadmaps-20261116-en.pdf | industry research | Trainium42nm end-2027; Feynman2028; TPU/Trainium/MTIA wafer + packaging map |
+| 45 | TSMC2025 Annual Report ch5: Operational Highlights (TSMC IR) — https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf | filing |534 customers;12,682 products;305 technologies |
+| 46 | Taiwan Strait customer review (Scrutica,2026-12-18) — https://scrutica.com/scenarios/taiwan-strait | analysis |101-customer graph;63/81 filings name TSMC; five customers named Mar2025; filing-level quotes |
+| 47 | TSMC tracked customers (wafergraph, verified2026-06-12) — https://wafergraph.com/company/tsmc | dataset |98-customer roster by segment (startups, display tail, design houses, IDMs) |
+| 48 | Customer Analysis — TSMC (Mohammed Sumon,2026-05-03) — https://mohammed-sumon.com/research/semiconductor-cohort/docs/TSM/customer.html | analysis | routine top-10 occupants incl. Marvell, Sony, hyperscaler designs |
+| 49 | Samsung Foundry spreads its wings:121 customers, Tesla/Broadcom/Intel/Waymo MPW (FN News,2026-03-11) — https://en.fnnews.com/news/202603111813328056 | press | customer base35→121 since2017; MPW roster |
+| 50 | Samsung Electronics2026 Interim Business Report (1Q26) — https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf | filing | Tesla contract KRW165.44B (Jul2025–Dec2033); major-customer disclosure |
+| 51 | Samsung Investor Presentation: Foundry2026 — https://images.samsung.com/is/content/samsung/assets/global/ir/docs/Samsung_Investor_Presentation_Foundry_2026_V3.pdf | IR deck | MP customers1×→2.9×→3.9×; Mobile39%→10%, HPC28%→66% |
+| 52 | Samsung Foundry Customer List2026 (KoreaInvestInsights,2026-05-03) — https://koreainvestinsights.com/post/samsung-foundry-customer-list-tesla-tenstorrent-2026-05-03/ | analysis | Tesla/Tenstorrent/Qualcomm/Google/Ambarella roster; ex-customer set |
+| 53 | Top Semiconductor Foundries in2027 (TelecomLead,2026-12-03) — https://telecomlead.com/semiconductor/top-semiconductor-foundries-in-2027-customers-ai-chip-manufacturing-revenue-and-fab-investments-128963 | aggregation | per-foundry rosters; Q3'26 revenues; GF >250 customers |
+| 54 | Samsung eyes profit as Tesla, Qualcomm, AMD orders grow (ChosunBiz,2026-01-26) — https://biz.chosun.com/en/en-it/2026/01/26/6EC7HDODFZC2BCALFD4ASCXZNM/ | press | AI6 exclusive; Qualcomm return odds; AMD dual-sourcing push |
+| 55 | Samsung ships first HBM4 to NVIDIA, secures IBM/Qualcomm (SEDaily,2026-02-24) — https://en.sedaily.com/business/2026/02/24/samsung-ships-worlds-first-hbm4-to-nvidia-secures-ibm-20260224 | press | HBM4 customers; A16/A15 orders; SF2 yields60% |
+| 56 | TSMC profile: crypto-mining ASIC supply chain (RigorRank) — https://rigorrank.com/profiles/TSMC | analysis | Bitmain/Canaan/Bitdeer at TSMC (S197nm; SEALMINER) |
 
 ### Paywalled
 
@@ -229,5 +272,5 @@ Allocation and price figures are analyst and trade estimates (Morgan Stanley, DI
 
 | # | Reference | Type | What it supports |
 |---|---|---|---|
-| 45 | Apple-TSMC: The Partnership That Built Modern Semiconductors (SemiAnalysis,2026-01-08) — https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built | analysis (subscription) | two anchor tenants; NVIDIA N2 share →48%; node-behind economics |
-| 46 | The Reordering To AI/HPC: TSMC's2026 Outlook (The Diligence Stack,2026-01-20) — https://www.thediligencestack.com/p/the-reordering-to-aihpc-tsmcs-2026 | analysis (subscription) | Bajarin model: NVDA $33B/22%, Apple $27B/18%; Broadcom →4th |
+| 57 | Apple-TSMC: The Partnership That Built Modern Semiconductors (SemiAnalysis,2026-01-08) — https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built | analysis (subscription) | two anchor tenants; NVIDIA N2 share →48%; node-behind economics |
+| 58 | The Reordering To AI/HPC: TSMC's2026 Outlook (The Diligence Stack,2026-01-20) — https://www.thediligencestack.com/p/the-reordering-to-aihpc-tsmcs-2026 | analysis (subscription) | Bajarin model: NVDA $33B/22%, Apple $27B/18%; Broadcom →4th |

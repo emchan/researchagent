@@ -4020,3 +4020,24 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   paywalled (SemiAnalysis Apple-TSMC, Diligence Stack). Gates: check-html
   0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[] (references948,
   graph2,180 nodes, search408); internal links0 dead.
+- 2027-01-01 — ch33 long-tail extension (user follow-up): TSMC's other
+  ~524 customers and the other foundries' rosters. Facts: TSMC2025 =534
+  customers /12,682 products /305 technologies; top-10 =78% → tail ~22% ≈
+  $26B/yr; only five customers named publicly (Mar2025: Apple/NVIDIA/AMD/
+  Broadcom/Qualcomm). Tail segments: AI-startup accelerators (Cerebras
+  single-foundry S-1, Groq, Tenstorrent, Etched, d-Matrix... — the only tail
+  fighting for leading edge, at MPW/small lots), connectivity (Astera/Credo/
+  Marvell), FPGA (Lattice16nm+mature), Taiwan/Korea display-touch-analog
+  bulk (Novatek/Himax/Nuvoton/...), crypto ASICs (Bitmain S197nm, Bitdeer
+  SEALMINER), design houses (Alchip; GUC — TSMC owns34.84%), IDM outsourcing
+  (Broadcom ~95% contract wafers at TSMC; ADI/Cirrus/ST/NXP/Renesas), plus
+  filing notables (Raspberry Pi single foundry; Navitas GaN exit Jul2027).
+  Other foundries: Samsung121 customers (35 in2017), Tesla anchor
+  ($16.544B Jul2025–Dec2033 per Samsung1Q26 report; AI6 exclusive), Qualcomm/
+  Google-Tensor/Tenstorrent SF4X/Ambarella/captive Exynos floor; GF >250
+  customers (~64% single-sourced) + $2B TSMC-interposer side business; UMC
+  util85→92% (Himax/MTK/Intel12nm); SMIC domestic book (GM22→29.9%);
+  specialty tail (VIS/Tower/WIN/Seiko Epson/Rapidus).12 new refs (refs
+  ch33:56 main +2 paywalled; TSMC IR PDF = blocked-class403). Gates:
+  check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
+  (references960, graph2,192 nodes); internal links0 dead.

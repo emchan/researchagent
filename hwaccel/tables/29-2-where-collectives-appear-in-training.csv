@@ -1,4 +1,4 @@
-# 2. Where collectives appear in training | section: 2-where-collectives-appear-in-training | generated_at: 2027-01-01 | git: 088bf475
+# 2. Where collectives appear in training | section: 2-where-collectives-appear-in-training | generated_at: 2027-01-01 | git: 6ce4158e
 Parallelism,What is communicated,Collective,Frequency,Sensitivity
 Data parallel (DP),Gradient buckets,All-reduce,"Once per optimizer step, overlapped with backward",Bandwidth; bucket size ~25 MB
 ZeRO-1/2,Gradients and optimizer state,"Reduce-scatter, all-gather",Per step,Bandwidth; overlaps with backward

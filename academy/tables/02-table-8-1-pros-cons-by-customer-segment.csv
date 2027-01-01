@@ -1,4 +1,4 @@
-# Table 8.1: Pros/cons by customer segment | section: 8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing | generated_at: 2027-01-01 | git: 088bf475
+# Table 8.1: Pros/cons by customer segment | section: 8-the-many-roles-of-the-cpu-compute-engine-swiss-army-knife-mcu-enriched-host-memory-hub-xpu-pairing | generated_at: 2027-01-01 | git: 6ce4158e
 Segment,Dominant CPU role(s),Why
 "Mobile / client (AI PC, phone)","Swiss army knife SoC (CPU+GPU+NPU, unified memory)","power efficiency, on-device AI, battery, privacy"
 Embedded / IoT / control,RISC-V/ARM Cortex-M MCU,"deterministic real-time, low power, cost, openness"

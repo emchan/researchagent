@@ -1,4 +1,4 @@
-"# Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration | section: deepdive-01-quantization | generated_at: 2027-01-01 | git: 088bf475"
+"# Quantization: PTQ/QAT, FP8/FP4, KV-cache quant, weight-only vs weight+activation, calibration | section: deepdive-01-quantization | generated_at: 2027-01-01 | git: 6ce4158e"
 #,Reference,Type,What it supports
 1,"LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (Dettmers et al., 2022) — https://arxiv.org/abs/2208.07339",arXiv,INT8 outlier decomposition; basis for mixed-precision INT8 inference
 2,"GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022) — https://arxiv.org/abs/2210.17323",arXiv,Hessian-based PTQ; 4-bit footprint/throughput numbers

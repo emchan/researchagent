@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "088bf475",
+ "git": "6ce4158e",
  "chapters": [
   {
    "id": "top-trends",
@@ -1957,6 +1957,11 @@
      "level": 3,
      "text": "Where the largest customers sit: the priority ladder and what each does with its wafers",
      "id": "where-the-largest-customers-sit-the-priority-ladder-and-what-each-does-with-its-wafers"
+    },
+    {
+     "level": 3,
+     "text": "The long tail: TSMC's other ~524 customers and the other foundries' rosters",
+     "id": "the-long-tail-tsmc-s-other-524-customers-and-the-other-foundries-rosters"
     },
     {
      "level": 3,
