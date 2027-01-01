@@ -24,6 +24,7 @@ The resulting **verification gap** is a capacity and evidence gap, not merely a 
 
 - **Discovery is industrial; assurance is not.** Benchmarks and competitions demonstrate machine-scale finding and patching of real vulnerabilities, but confirmation, reproduction, regression testing, and backport validation still dominate effort and cost.
 - **Agentic backporting is now credible.** Research systems report 70–95% resolve rates on benchmark tasks, with one production system reporting thousands of validated backports. Success rates fall sharply on structurally complex or cross-version changes.
+- **Applying a fix costs milliseconds; proving it costs seconds to minutes — per configuration.** Patch-application checks run in 2–8 ms, while a patched build (~10 s) plus its test suite (~15 s) plus an unpatched control dominate the per-cell cost [47]; the matrix (§3.5) multiplies that by every cell.
 - **Verification is a matrix, not a row.** A patch proven on one CPU generation and microcode level is not proven on another. The matrix dimensions include CPU generation and stepping, ISA feature paths, compiler flags and binary variants, microcode and mitigation level, errata, OS and userspace, and timing.
 - **Verification is not one job.** Exhaustive testing, formal proof, lighter formal methods, independent model audit, runtime attestation, and capability benchmarking produce different evidence and have different trust roots. Substituting one for another is a category error.
 - **Hardware affinity is specific.** Dense many-core CPUs fit short, parallel test and fuzzing jobs; high-clock cores fit compilation and elaboration tails; capacity-rich accelerators fit model inference; IPUs/DPUs fit uneditable policy and credential isolation; memory capacity fits proof libraries, corpora, KV caches, and warm snapshot pools.
@@ -76,6 +77,17 @@ An important finding from security patch research is that **textual or structura
 This is the pivot point for the rest of the chapter. Once candidate generation is cheap, the arbiter must be executable evidence: does the patch block the exploit, and does it preserve intended behaviour, on the actual target configuration? That question leads directly to backporting and the multi-generational verification matrix — and it is the same "a passing benchmark is not a correct patch" boundary drawn in [08 — security bugs](#security-bugs) and [14 — verification scoring](#verification-scoring).
 
 ---
+
+### 2.4 Exploitation pressure as a measured proxy
+
+Median time from CVE publication to inclusion in the U.S. CISA Known Exploited
+Vulnerabilities catalog **fell from 8.5 to 5.0 days** (mean 61.0 → 28.5 days)
+[41, 29]. This metric is a *proxy for observed exploitation reporting and
+prioritisation pressure*: it records when the community judges an issue worth
+cataloguing as exploited, not the true discovery-to-exploit interval, which is
+unobservable. Read as a proxy, it says the window between disclosure and active
+exploitation pressure is compressing while remediation capacity stays
+human-bound (§1.1).
 
 ## 3. Backporting: from agent-generated patches to verified backports
 
@@ -148,6 +160,32 @@ This has an architectural implication that recurs in §5: a verification farm mu
 
 ---
 
+### 3.5 A workload model: B ≈ P_vuln × N_vuln
+
+The matrix of §3.4 can be sized illustratively. Let **P_vuln** be the *average*
+total proof executions per vulnerability across its supported backports —
+decomposed as *release lines × CPU generations × OS releases × compiler flags ×
+microcode levels × 3 gates*, where the three gates are **build**, **regression**,
+and **re-attack** (§4.1). Let **N_vuln** be the number of vulnerabilities
+requiring backport work in the period, and **B** the total proof executions.
+Then **B ≈ P_vuln × N_vuln**; for heterogeneous workloads the exact form is
+B = Σᵢ Pᵢ over the period's vulnerabilities, and the product form should be
+labelled as the average-workload approximation it is.
+
+**Illustrative full-Cartesian example (before pruning):** 3 release lines × 5
+CPU generations × 4 OS releases × 3 compiler configurations × 2 microcode
+profiles = **360 configuration cells**; × 3 gates = **1,080 proof executions per
+representative vulnerability**. This is an upper bound — unsupported and
+redundant configurations are pruned before execution, and N_vuln is a pressure
+indicator (critical-CVE growth, §1.1), not a direct count of backport
+obligations. The model is *illustrative*, not measured.
+
+**Counts are not costs.** B counts executions; converting it to money requires a
+separate model: *cost per completed backport = (measured compute + storage +
+orchestration + review costs, in currency) ÷ completed backports* (§6.4). Flat
+per-execution rates that ignore setup, storage, human review, and reruns are not
+defensible.
+
 ## 4. Verification is not one thing: a taxonomy and the gap
 
 ### 4.1 Six distinct jobs
@@ -186,6 +224,25 @@ Autonomy also creates a new policy surface. A 2026 study of permission-prompt de
 Each of the six verification activities exists today, but they are fragmented across tools, teams, and trust domains. The gap is the absence of a single evidence chain that ties a model's proposal to an execution on the target hardware, a policy it cannot rewrite, and a signed record an auditor can check. The next section explains why this gap has a hardware shape.
 
 ---
+
+### 4.5 When verification fails: three documented cases
+
+Each case below is drawn from primary sources and illustrates a *different*
+verification gap; none is presented as evidence that any particular test suite
+passed or failed.
+
+<div class="tablewrap scrollmax freeze-first">
+| Case | Mechanism | Verification gap illustrated |
+|---|---|---|
+| CVE-2021-4440 (2024) | A security-mitigation backport to a stable-LTS kernel branch (merged in 5.10.215) applied cleanly in diff context, but under a paravirtualisation configuration the patched path was runtime-patched away — silently turning the mitigation into a no-op. Fixed in 5.10.218 after an external report; multiple downstream distributions affected [42, 46]. | **Compatibility × re-attack:** a patch can be syntactically correct and behaviourally inert on one configuration. Diff review cannot see this; only execution on the target configuration can. |
+| CVE-2024-6387 (2024) | A regression of a 2006 signal-handler race condition, introduced in 2020 by a logging-infrastructure commit that removed an async-signal-safety guard from the SIGALRM path; latent for nearly four years, disclosed July 2024 as unauthenticated remote code execution as root [43, 46]. | **Functional backtesting (regression):** a change unrelated to security silently undid a prior fix. Nothing re-ran the old proof after the change; the regression was undetected until disclosure. |
+| CVE-2014-7169 (2014) | The initial patch for CVE-2014-6271 was incomplete; an independent researcher demonstrated a bypass **the same day** using a different pattern, and vendor documentation later confirmed the initial fix did not remove the vulnerable functionality [44, 45, 46]. | **Security backtesting (re-attack):** the fix covered the reported path but not the variant space. Tests of the reported behaviour stayed green; re-attack of the fix itself was the missing gate. |
+
+</div>
+
+The common structure: in each case the vulnerability was known and the fix
+existed; what was missing was proof that the fix held on the configurations that
+matter. Discovery was not the constraint — verification was.
 
 ## 5. Hardware affinity: dense CPUs, GPUs, IPUs/DPUs, memory, and architecture choice
 
@@ -297,6 +354,37 @@ These metrics are also procurement language: they compare architectures and conf
 
 ---
 
+### 5.9 Measured characteristics of a backtesting harness
+
+Measurements from an open, containerised backtesting harness (December 2026,
+single environment; configuration-specific, see Appendix A) [47] support the
+mapping above:
+
+- **Embarrassingly parallel, low serial fraction.** BackportBench evaluation
+  scaled 7.3× at 8 workers (implied Amdahl serial fraction ≈ 1.4%). Across
+  *parallel cases* (8 independent builds), a compile sweep ran 5.0× faster than
+  serial, while raising `make -j` *within* one build yielded only 1.27× —
+  configure/autogen serial sections dominate. **Case-level parallelism beats
+  build-level parallelism.**
+- **Hyperthreading helped on these workloads** in the tested configuration:
+  +14% compile, +27% hash/fuzz loop, 1.74× on the backport benchmark (8 → 16
+  threads). Results are configuration-specific and should be re-measured per
+  platform.
+- **Caching matters more than clock.** Repeated rebuilds of the same project
+  across candidate patches — the core backtesting loop — benefited 21% (cold) to
+  28% (warm) from a build cache; only ~55% of compiler invocations were
+  cacheable, with misses concentrated on patched files.
+- **Cold starts are often network-bound, not CPU-bound** (the largest observed
+  cold-build costs were package downloads), ranking storage and network
+  throughput above clock for first-run economics.
+- **Shared inference endpoints saturate.** Sixteen concurrent agents against a
+  single model endpoint raised per-step latency from 27–57 s (4-way) to 156 s,
+  and every run missed its deadline; worker counts must be sized to keep the
+  shared resource unsaturated.
+- **Verification dominates cost.** Patch application takes 2–8 ms; a patched
+  build ~10 s plus its test suite ~15 s per configuration, and every credible
+  run also requires an unpatched control to confirm the test can fail at all.
+
 ## 6. Design implications: a vendor-neutral verification cell
 
 ### 6.1 Reference architecture
@@ -349,6 +437,57 @@ Reporting point estimates without these fields is not evidence. This is especial
 
 ---
 
+**What counts as a completed backport.** Cost and throughput metrics are
+meaningless without a denominator. A **completed backport** requires: (1) defined
+coverage of the supported (pruned) matrix; (2) all three verification gates
+passed — build, regression, re-attack; and (3) an **accepted evidence package**.
+Attempts that fail a gate or lack an accepted package are excluded from the
+denominator and reported separately as *attrition*.
+
+**Evidence completeness** = the percentage of in-scope configuration cells with
+valid, **provenance-linked** build, regression, and re-attack artefacts — each
+tagged with the configuration manifest (release × CPU generation × OS × compiler ×
+microcode × mitigation) and provenance (commit, date, runner). Artefacts count
+only if they pass schema, provenance, and integrity checks; presence alone does
+not count. The denominator is in-scope cells, not attempts.
+
+Three metrics therefore bound the problem: **cost per verified backport**
+(currency ÷ completed backports), **proof executions per rack-hour**
+(throughput), and **evidence completeness**. Together they answer the three
+questions a regulator or auditor actually asks: what did it cost, how much was
+proven, and can you show the proof?
+
+### 6.5 Maturity-tiered sourcing and engagement levels
+
+Any reference-architecture sizing in this domain must be labelled honestly. As
+of December 2026, product claims tier by maturity (examples are unnamed by
+design):
+
+<div class="tablewrap scrollmax freeze-first">
+| Tier | Status | Example (unnamed) |
+|---|---|---|
+| Shipping | Generally available | Hardware trusted-execution, control-flow hardening, cache/bandwidth partitioning; offload-processing adapters (75–150 W PCIe) available since 2024; an advanced-process dense E-core server processor reported broadly available H1 2026 |
+| Announced / pre-GA | Samples only, no GA date | A high-memory inference accelerator: samples shipping December 2026, mass production expected Q2 2027; press reports describe a ~US$2.2B single-customer commitment |
+| Announced, future | Launch window stated | A next-generation performance-core server processor confirmed for 2027 |
+| Conceptual (proposal) | Not a product | The rack composition itself; a default-deny egress enforcement plane with credential gateway; confidential-cell integration |
+
+</div>
+
+One specification caveat matters for matrix design: **not all parts expose all
+vector ISA extensions** (AVX-512, for example, is absent on the dense E-core
+parts). ISA-specific matrix cells must therefore run on capable nodes — a
+concrete instance of the throughput–fidelity duality in §5.
+
+The staged programme of §6.3 is gated at illustrative milestones (M1–M4, not a
+committed roadmap). Around it sit three **conditional commercial scenarios, not
+demonstrated results**: (A) *profile and prove* on existing infrastructure at
+zero bill-of-materials change; (B) *reference rack* as an OEM SKU with an
+anchor partner, where repeatable orders depend on anchor-partner success and
+milestone gates; (C) *own the category* through a neutral benchmark, standards
+participation, and channel. Each has an exit gate on the staged path, and each
+carries its named risk: anchor-partner dependency; memory supply and
+accelerator pricing; incumbent-rail velocity.
+
 ## 7. Open gaps and research agenda
 
 Several gaps are known and should be treated as open research or engineering questions rather than implicit assumptions.
@@ -385,6 +524,23 @@ The most durable conclusion is also the simplest: in a world where writing code 
 - **Web incident reports are preliminary.** The 2026 agent-sandbox incidents cited here are company disclosures, industry analyses, and public benchmark reports [19–25]; revisions may follow.
 - **Some numbers are illustrative.** Outage-cost figures (for example, a mean of about $1.85M per hour for high-impact outages) are industry telemetry compiled by vendors [27], not experimental measurements. Use them as order-of-magnitude context, not as constants.
 - **The framework in §4 is interpretive.** The six meanings of verification are a synthesis framework (judgment), not a formal taxonomy from a single paper.
+
+**Every quantitative claim carries a class.** The taxonomy below is the
+handling rule for claims in this chapter (a synthesis framework — judgment —
+not a formal taxonomy from a single paper):
+
+<div class="tablewrap scrollmax freeze-first">
+| Claim class | Example | Required handling |
+|---|---|---|
+| Empirically sourced | KEV median 8.5 → 5.0 days [41] | Cite source; state it is a proxy where applicable |
+| Survey-based | US$1.85M/hr mean; 775–850B COBOL lines | State population, denominator, mean vs. median |
+| Illustrative model | B ≈ P_vuln × N_vuln; 1,080 proof executions (§3.5) | Label as full-Cartesian upper bound, before pruning |
+| Conditional hypothesis | Accelerator acceleration of patch generation; KV-cache reuse | "Subject to benchmarking," never asserted |
+| Conceptual estimate | Reference-rack composition (~30U / ~22–26 kW) | "Not an engineered BOM" |
+| Positioning claim | Competitive architectural reads | Not benchmarked differentiation; a neutral benchmark is the instrument that would establish it |
+| Definition | Completed backport; evidence completeness (§6.4) | Stated with denominator and validity criteria |
+
+</div>
 
 ## Appendix B. Selected open artefacts and availability
 
@@ -450,6 +606,13 @@ The most durable conclusion is also the simplest: in a world where writing code 
 | 38 | Compute Express Link Consortium, CXL Specification, Revision 3.x, 2024–2026. |
 | 39 | Open-source silicon root-of-trust projects: OpenTitan and Caliptra documentation, accessed December 2026. |
 | 40 | HeroDevs Research, "2026 State of the Open Source CVE Remediation Gap" — vendor annual report (DRIFT Index™ 2026 reading; 47 pp., 7 chapters, methodology appendix; January–October 2026 window; full PDF form-gated on the report page), accessed 2026-12-30. https://www.herodevs.com/annual-report/2026-cve-remediation-gap |
+| 41 | Rapid7 (2026). *2026 Global Threat Landscape Report* (median time from CVE publication to CISA KEV inclusion: 8.5 → 5.0 days; mean 61.0 → 28.5 days). rapid7.com |
+| 42 | B. Spengler (2024). *CVE-2021-4440: A Linux CNA Case Study.* grsecurity.net/cve-2021-4440_linux_cna_case_study.php |
+| 43 | Qualys (2024). *regreSSHion: RCE in OpenSSH's server (CVE-2024-6387)*, coordinated advisory, 1 July 2024. qualys.com |
+| 44 | Red Hat (2014). *Mitigating the shellshock vulnerability (CVE-2014-6271 and CVE-2014-7169)*, Knowledge Base article 1212303. access.redhat.com/articles/1212303 |
+| 45 | T. Ormandy (2014). *Incomplete fix for CVE-2014-6271 (CVE-2014-7169)*, oss-sec mailing list, 24 September 2014 |
+| 46 | NIST. *National Vulnerability Database* entries: CVE-2014-6271, CVE-2014-7169, CVE-2021-4440, CVE-2024-6387. nvd.nist.gov |
+| 47 | rePorter (2026). *Security Patch Backporting Feasibility Reporter* — open-source analysis harness; the §5.9 measurements come from its benchmark runs (December 2026). github.com/emchan/rePorter (MIT) |
 </div>
 
 <div class="takeaways"><strong>Takeaways — the verification gap</strong>
@@ -458,5 +621,6 @@ The most durable conclusion is also the simplest: in a world where writing code 
 - **A plausible patch is not a verified patch.** Even 90–95% backporting leaves a residual concentrated in structurally complex and cross-generation changes; the matrix row, not the patch, is the unit of verified evidence.
 - **Verification is six jobs, not one.** Regression testing, formal proof, lighter formal methods, independent LLM audit, runtime attestation, and capability benchmarking have different trust roots; substituting one for another is a category error.
 - **Hardware affinity is specific and architecture-neutral.** Dense CPUs for test/fuzz/checking, high-clock cores for compile tails, capacity-rich accelerators for inference, IPU/DPU for uneditable policy, memory for snapshots/proof libraries — expressible across x86-64, Arm, and RISC-V, anchored by the installed estate.
+- **Verification failures are documented, not hypothetical.** Three primary cases — a mitigation runtime-patched into a no-op, a four-year latent signal-handler regression, and a same-day patch bypass — show the missing gate was execution on the target configuration, not discovery [42–46].
 - **Cross-links:** discovery-side mechanics in [08 — security bugs](#security-bugs) and [disruptive](../disruptive/index.html); substrate/isolation quantification in [20 — isolation substrate choice](#isolation-substrate-choice); escape classes in [21 — sandbox escape](#sandbox-escape-discussion); formal-verification layer in [tensorverify](../tensorverify/index.html); ISA feature equivalences in [isagent](../isagent/index.html); hardware mechanisms in [aihw](../aihw/index.html) and [hwaccel](../hwaccel/index.html); economics in [18 — cost/latency/deployment](#cost-latency-deployment).
 </div>
