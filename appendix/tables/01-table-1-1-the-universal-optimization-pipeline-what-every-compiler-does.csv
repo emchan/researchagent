@@ -1,4 +1,4 @@
-# Table 1.1: The universal optimization pipeline (what every compiler does) | section: 1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse | generated_at: 2027-01-01 | git: d0ef049a
+# Table 1.1: The universal optimization pipeline (what every compiler does) | section: 1-compilers-that-optimize-for-hardware-llvm-mlir-neuron-cutlass-xla-tensorrt--and-what-they-can-fuse | generated_at: 2027-01-01 | git: a13621ad
 Layer,Question it answers,Typical transforms
 Graph,"Which ops exist, in what order, with what shapes?","dead-code/layer removal, constant folding, op rewrites (Conv+BN→Conv), layout choice"
 Tile/schedule,How is work split across threads/cores/SMs?,"tiling, loop interchange, blocking, pipelining"

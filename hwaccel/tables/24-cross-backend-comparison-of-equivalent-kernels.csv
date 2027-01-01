@@ -1,4 +1,4 @@
-# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: d0ef049a
+# Cross-backend comparison of equivalent kernels | section: cross-backend-comparison-of-equivalent-kernels | generated_at: 2027-01-01 | git: a13621ad
 Concept,CUDA,ROCm/HIP,SYCL / Level Zero,DirectML
 Capture API,"cudaStreamBeginCapture — PyTorch CUDAGraph/AOTI (84d2ed18688), vLLM/SGLang graph modes","hipStreamBeginCapture — GGML_HIP_GRAPHS, PyTorch priority fix (747a7b004a0), SGLang HIP monokernel capture (91ba4d8d10), vLLM XPU graph mode (d51a514711)","UR/L0 command-graph record & replay (sycl-compiler 51b7323ddc, 74eda9c0f2), PDL spec (862a847e07)","IDMLDevice1::CompileGraph (61a1a5085), serialized graph (32e3d1295)"
 Breakable / partial,"vLLM breakable graphs (56a7bf43c4), SGLang breakable CUDA graphs (21ef22b439), encoder graphs (f8b29fab41)","same code paths on HIP, MUSA portable capture status (0580e941ef)",graph capture + IPC memory tests (dd3407a1d8),graph segmentation in the DML compiler

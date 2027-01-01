@@ -53,4 +53,5 @@ Canonical chapter prose: `sources/*.md`. Structured exports: `toc.json`, `tables
 - [The BIS remote-access rule (Nov 2026) and the China market realignment it accelerated](index.html#deepdive-30-bis-remote-access-rule-china)
 - [The Epoch Capabilities Index (ECI): one general-capability scale stitched from 50+ benchmarks](index.html#deepdive-31-epoch-capabilities-index)
 - [How strong is NVIDIA's training moat? Erosion vectors against the training rack](index.html#deepdive-32-nvidia-training-moat)
+- [TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is](index.html#deepdive-33-tsmc-capacity-bidding)
 - [References + evidence appendix](index.html#references)

@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: d0ef049a
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: a13621ad
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Infini-gram mini: exact n-gram search at internet scale,"Xu, Liu, Choi, Smith, Hajishirzi (UW/AI2)",EMNLP 2025,Best Paper,EMNLP awards,none found,none found,FM-Index over Common Crawl; exact-match complement to LLM generation.
 Measuring Chain-of-Thought Faithfulness by Unlearning Reasoning Steps,"Tutek, …, Belinkov",EMNLP 2025,Outstanding Paper,EMNLP awards,none found,none found,Unlearning-based CoT faithfulness measurement.

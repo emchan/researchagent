@@ -1,4 +1,4 @@
-# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: d0ef049a
+# Detailed Backend Driver Mapping | section: detailed-backend-driver-mapping | generated_at: 2027-01-01 | git: a13621ad
 Interface,Projects,/dev Nodes,Key APIs
 libsycl,"sycl-compiler, sycl-tla, llma-cpp","/dev/intel-fpga, Level Zero ur","sycl::queue, sycl::usm_allocator, cl::sycl::device"
 USM,sycl-compiler,/dev/,"urUSMGetHandleForAddressRangeExp, handler counterparts"

@@ -1,4 +1,4 @@
-"# Ch 36 — Agent harnesses, subagents, and swarms | section: agent-harnesses-subagents-swarms | generated_at: 2027-01-01 | git: d0ef049a"
+"# Ch 36 — Agent harnesses, subagents, and swarms | section: agent-harnesses-subagents-swarms | generated_at: 2027-01-01 | git: a13621ad"
 Harness responsibility,What it does,Failure mode when absent
 Loop control,"perceive → plan → act → verify → repeat; stop conditions, retries, budgets","runaway loops, no termination"
 Tool schemas + dispatch,"what tools exist, argument validation, routing tool calls","hallucinated tools, unvalidated calls"

@@ -1,0 +1,9 @@
+"# TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is | section: deepdive-33-tsmc-capacity-bidding | generated_at: 2027-01-01 | git: a13621ad"
+Customer,2026 CoWoS (est.),2027 CoWoS (est.),Notes
+NVIDIA,~53–60% (~595–780k wafers),~45–49% (987k–1.222M),Blackwell/Rubin; largest but declining share
+Broadcom,~15–22% (~150–300k),~484k,"Custom ASICs: Google TPU ~90k, Meta ~50k, OpenAI ~10k (2026)"
+AMD,~9–11% (~105–130k),~13–20% (345–530k),MI355/MI400 + Venice CPUs
+AWS (via Alchip),~50–62k,~36k,Trainium
+Marvell,~55k,~64–90k,AWS + Microsoft custom chips
+MediaTek,~20–40k,~180k,Much of it Google TPU packaging
+"Everyone else (second-tier AI, dedicated ASIC startups)",<15%,shrinking slice,"""Scheduling postponed to 2026 or later"""

@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: d0ef049a
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: a13621ad
 Dimension,Intel Xeon 6+ Clearwater Forest option,AMD EPYC 9965 Turin Dense option
 Core model,"Up to 288 Darkmont E-cores/socket, Intel 18A; E-core-only, no SMT, no AVX-512 on these parts reported (techpowerup.com/346941)","192 cores / 384 threads (SMT2), Zen 5c; 2.25 GHz base, 3.7 GHz max boost reported (amd.com)"
 Rack compute (16 nodes × 2 sockets),"9,216 E-cores/rack (arithmetic estimate)","6,144 cores / 12,288 threads/rack (arithmetic estimate)"

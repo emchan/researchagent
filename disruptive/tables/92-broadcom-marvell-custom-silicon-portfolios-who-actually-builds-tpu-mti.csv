@@ -1,4 +1,4 @@
-"# Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest | section: deepdive-27-broadcom-marvell-custom-silicon | generated_at: 2027-01-01 | git: d0ef049a"
+"# Broadcom & Marvell custom-silicon portfolios: who actually builds TPU, MTIA, Maia, Trainium and the rest | section: deepdive-27-broadcom-marvell-custom-silicon | generated_at: 2027-01-01 | git: a13621ad"
 Program,Owner / architect,Silicon-implementation vendor(s),Fab,Role evidence
 Google TPU (v7 Ironwood),"Google (architecture, workload)","Broadcom (full design/packaging/test per reports; LTA through 2031); MediaTek (I/O module, next-gen)",TSMC N3P,vendor 8-K (Apr 2026); reported design role
 Meta MTIA (v2/v3),"Meta (workload, PE IP via Andes RISC-V)",Broadcom (systolic-array processor design),TSMC,vendor partnership (Apr 2026); Tom's Hardware

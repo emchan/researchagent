@@ -1,4 +1,4 @@
-# Table 15.2.1: | section: ch10 | generated_at: 2027-01-01 | git: d0ef049a
+# Table 15.2.1: | section: ch10 | generated_at: 2027-01-01 | git: a13621ad
 Layer,Canonical home in this repo,Role
 SPIR-V instruction/operand semantics,isagent (this chapter),Descriptive instruction/format reference.
 Vulkan/SPIR-V kernel correctness proofs,tensorverify,"Formal semantics, proof obligations, translation validation."

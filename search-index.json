@@ -1,6 +1,6 @@
 {
  "generated_at": "2027-01-01",
- "git": "d0ef049a",
+ "git": "a13621ad",
  "items": [
   {
    "project": "academy",
@@ -499,6 +499,12 @@
    "id": "deepdive-32-nvidia-training-moat",
    "title": "How strong is NVIDIA's training moat? Erosion vectors against the training rack",
    "snippet": "Problem statement. NVIDIA's traditional training moat is a rack-scale system sale: GB200/GB300 NVL72 ships as a full rack — NVLink switched domain (900 GB/s per GPU across 72 GPUs)…"
+  },
+  {
+   "project": "disruptive",
+   "id": "deepdive-33-tsmc-capacity-bidding",
+   "title": "TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is",
+   "snippet": "Problem statement. TSMC's leading-edge wafers and CoWoS advanced packaging are the physical substrate of the AI buildout, and access to them is allocated under scarcity. This chapt…"
   },
   {
    "project": "disruptive",

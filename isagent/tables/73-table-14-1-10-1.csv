@@ -1,3 +1,3 @@
-# Table 14.1.10.1: | section: ch13 | generated_at: 2027-01-01 | git: d0ef049a
+# Table 14.1.10.1: | section: ch13 | generated_at: 2027-01-01 | git: a13621ad
 Field,Bits,Meaning,Source (file + symbol/line)
 32-bit instruction space,32-bit fixed; opcode in high bits,TriCore uses 32-bit instructions; GNU Binutils mainline has no TriCore disassembler/asm support,QEMU target/tricore/translate.c (open reference decoder) [verified]; gap recorded honestly — no binutils-gdb opcodes/tricore-* at binutils-2_47

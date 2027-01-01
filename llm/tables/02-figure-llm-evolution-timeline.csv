@@ -1,4 +1,4 @@
-# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: d0ef049a
+# Figure: LLM evolution timeline. | section: model-evolution-timeline | generated_at: 2027-01-01 | git: a13621ad
 Year,Model / family,Total params,Active params (MoE),Context,Source / note
 2023,LLaMA 2 / Mistral-7B,7–70B,—,4K,technical reports
 2024,LLaMA 3.1,8 / 70 / 405B,—,128K,Meta report

@@ -1,4 +1,4 @@
-# Table 2.2.1: | section: ch02 | generated_at: 2027-01-01 | git: d0ef049a
+# Table 2.2.1: | section: ch02 | generated_at: 2027-01-01 | git: a13621ad
 Component,NVIDIA (PTX/SASS),AMD (GCN/CDNA/RDNA),Intel (Xe/vISA),Apple (Metal),Adreno / Mali / PowerVR / MUSA
 S-int,integer arithmetic (PTX: add/sub/mul/abs/neg/not/cnot/brev/brev?/popc/clz?/ffs?/min/max/clip/sad/crc32? etc.) verified PTX catalog,Scalar Arithmetic 239; Vector Arithmetic 597; Vector Packed 279; Comparison 316 verified,DP4A 3 (dot-product 4x8-bit); media verified,integer ops (MSL) not-checked,proprietary
 S-fp,floating-point (PTX: add/sub/mul/fma/div/rem/sqrt/rcp/rsqrt/cos/sin/exp2/log2/lg2? etc.) verified,scalar/vector FP (VOP1/VOP3) verified,FCVT 6 (convert); FP ops verified,FP ops (MSL) not-checked,proprietary

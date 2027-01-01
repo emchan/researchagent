@@ -1,4 +1,4 @@
-"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-01 | git: d0ef049a"
+"# Ch 19 — Orchestration, snapshots, and scheduling | section: ch-17-orchestration-snapshots-and-scheduling | generated_at: 2027-01-01 | git: a13621ad"
 Snapshot type,What it captures,Typical size,Restore path,Use
 microVM memory snapshot (Firecracker-class),Guest RAM + device/vCPU state,≈ guest RAM per sandbox (4 GB unit → ~4 GB image; estimate),"Tens of ms (third-party, minimal config, reported) → seconds for large images (estimate)",Warm pools (Design C); swarm fork (Ch 20); session resume
 Container checkpoint (CRIU-class),"Process tree: memory, fds, connections",RSS-dependent; MB–GB (estimate),Seconds-class; network state re-establishment is the hard part (estimate),Long-lived serving processes; migration between hosts

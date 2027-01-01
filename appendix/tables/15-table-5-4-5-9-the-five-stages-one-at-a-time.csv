@@ -1,4 +1,4 @@
-"# Table 5.4: 5.9 The five stages, one at a time | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: d0ef049a"
+"# Table 5.4: 5.9 The five stages, one at a time | section: 5-textbook-cpus-mips-and-risc-v | generated_at: 2027-01-01 | git: a13621ad"
 Stage,What happens,Key control signals,Hazard it owns,Characteristic circuits
 IF,"Take PC, fetch instruction, compute PC+4; branch-target adder resolves taken branches","pc_en, fetch_stall, branch_flush",taken-branch flush (bubble in IF/ID),"PC register bank, PC+4 adder, I-cache SRAM, instruction-align mux"
 ID,Read two source registers; decode opcode→control; compare rs1/rs2/rd against in-flight loads,"reg_read_en, id_stall, flush",load-use stall; same-cycle write vs read,"multi-ported register file, decode PLA/ROM, comparator bank"

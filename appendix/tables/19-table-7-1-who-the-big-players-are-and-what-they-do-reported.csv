@@ -1,4 +1,4 @@
-"# Table 7.1: Who the big players are, and what they do [reported] | section: 7-quantum-computing-different-rules-different-shaped-problems | generated_at: 2027-01-01 | git: d0ef049a"
+"# Table 7.1: Who the big players are, and what they do [reported] | section: 7-quantum-computing-different-rules-different-shaped-problems | generated_at: 2027-01-01 | git: a13621ad"
 Player,Modality,What they do / flagship
 IBM Quantum,Superconducting,"Largest cloud quantum fleet (Heron-class processors); public roadmap to fault-tolerant ""Starling"" (~2029 target) and Qiskit software stack"
 Google Quantum AI,Superconducting,"Willow chip: below-threshold error correction (2024, Nature 2025); ""Quantum Echoes"" verifiable-advantage claim (2025)"

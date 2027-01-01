@@ -1,4 +1,4 @@
-# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: d0ef049a
+# Ch 4 — Detailed customer needs by segment | section: ch-4-detailed-customer-needs-by-segment | generated_at: 2027-01-01 | git: a13621ad
 Segment,Sandbox host,Inference head / KV host,Training host,Why
 Frontier labs,Dense-core x86 or Arm fleet (EPYC Turin Dense / Neoverse class),Same host class as GPU nodes; Vera Rubin pairs 88-core Vera CPU per rack reported,GPU-node host CPUs; PCIe/NIC steering dominates,Rollout sandboxes are concurrency-bound; KV hosts are bandwidth-bound
 Big cloud providers,Graviton-class Arm for managed sandboxes; x86 for compatibility SKUs,"Custom host per accelerator (TPU host, Trainium host)",Own-silicon hosts (Ironwood/Trainium systems),Fleet-scale power efficiency per sandbox

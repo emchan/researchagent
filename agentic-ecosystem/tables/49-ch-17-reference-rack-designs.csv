@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: d0ef049a
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: a13621ad
 Engine,What it offloads,Where it helps in an agent rack,Caveats
 QAT (QuickAssist),"TLS handshake/record crypto, compression (deflate/gzip), crypto ops",Front-end API termination for sandbox traffic; compressing tool-call payloads and KV spill to storage/network; reducing CPU cost of TLS on busy Design C/E hosts,Offload effectiveness depends on driver/stack maturity; measure before crediting TCO
 IAA (In-Memory Analytics Acceleration),"Filtering, scanning, compression, analytics over data in memory",Document/screenshots preprocessing for computer-use agents; log/audit scanning pipelines; speeding up data-analyst agent queries over large frames,Benefit is workload-shaped; idle on pure token-generation racks

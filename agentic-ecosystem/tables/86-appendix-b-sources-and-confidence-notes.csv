@@ -1,4 +1,4 @@
-# Appendix B — Sources and confidence notes | section: appendix-b-sources-and-confidence-notes | generated_at: 2027-01-01 | git: d0ef049a
+# Appendix B — Sources and confidence notes | section: appendix-b-sources-and-confidence-notes | generated_at: 2027-01-01 | git: a13621ad
 Open question,Why it matters,Status
 MI455X memory bandwidth: 23.3 TB/s vs 19.6 TB/s,Determines whether AMD bandwidth claims survive matched bake-offs (Ch 27),unverified — unresolved; plan at conservative value
 Crescent Island memory: 160 GB vs 480 GB LPDDR5X,Determines Intel inference-GPU positioning (Ch 23/24),unverified — likely different SKUs; verify with Intel datasheet

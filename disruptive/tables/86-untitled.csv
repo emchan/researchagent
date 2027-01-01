@@ -1,4 +1,4 @@
-# Untitled | section: deepdive-23-mimd-vliw-simt-ai-agent-scheduling-viability | generated_at: 2027-01-01 | git: d0ef049a
+# Untitled | section: deepdive-23-mimd-vliw-simt-ai-agent-scheduling-viability | generated_at: 2027-01-01 | git: a13621ad
 Property,MIMD (multicore CPUs),SIMT (GPU warps)
 Control flow,Independent per core — no divergence penalty; ideal for branchy/irregular/control-heavy code,Shared per warp — divergence serializes paths (masked lanes); wasteful under high divergence
 Area / power,Per-core control logic (fetch/decode/rename) costs area+power; lower FLOPS/area,One control unit per warp drives many lanes → more area/power-efficient for regular work

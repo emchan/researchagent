@@ -1,4 +1,4 @@
-# Table 3.3.1: | section: ch03 | generated_at: 2027-01-01 | git: d0ef049a
+# Table 3.3.1: | section: ch03 | generated_at: 2027-01-01 | git: a13621ad
 Sub-ISA,Forms,Representative
 AVX-512 (base),8,(base group)
 AVX-512F,64,VPCOMPRESS?/VPEXPAND?/VPTERNLOGD?/VPGATHERDD?/KADD?/...

@@ -1,4 +1,4 @@
-# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: d0ef049a
+# Ch 17 — Reference rack designs | section: ch-15-reference-rack-designs | generated_at: 2027-01-01 | git: a13621ad
 Platform class,Unified memory (reported),Relevance to agentic work,Status / caveat
 NVIDIA DGX Spark-class (GB10),128 GB unified LPDDR5x class reported at launch,"CUDA development path: prototype agent stacks locally, same software surface as datacenter Rubin racks","Bandwidth far below HBM classes; a dev box, not a serving rack"
 AMD Ryzen AI Max+ (Strix Halo) class,Up to 128 GB unified LPDDR5X class reported at launch,x86 + ROCm development; CPU/GPU unified pool for local inference and sandbox co-hosting,Consumer/prosumer platform; ECC and RAS vary by OEM

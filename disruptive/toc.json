@@ -2,7 +2,7 @@
  "project": "disruptive",
  "title": "Disruptive trends horizon scan — researchagent · 2026-12-08",
  "generated_at": "2027-01-01",
- "git": "d0ef049a",
+ "git": "a13621ad",
  "chapters": [
   {
    "id": "top-trends",
@@ -1936,6 +1936,72 @@
      "level": 4,
      "text": "Paywalled",
      "id": "paywalled"
+    }
+   ]
+  },
+  {
+   "id": "deepdive-33-tsmc-capacity-bidding",
+   "title": "TSMC capacity bidding: who gets rationed, what happens to HBM, and how concentrated the fab stack really is",
+   "headings": [
+    {
+     "level": 3,
+     "text": "How allocation actually works: planning, prepayment, and the chain",
+     "id": "how-allocation-actually-works-planning-prepayment-and-the-chain"
+    },
+    {
+     "level": 3,
+     "text": "The 2026–2027 allocation picture (who holds what)",
+     "id": "the-2026-2027-allocation-picture-who-holds-what"
+    },
+    {
+     "level": 3,
+     "text": "Scenarios: what happens in each",
+     "id": "scenarios-what-happens-in-each"
+    },
+    {
+     "level": 3,
+     "text": "Who gets priced out",
+     "id": "who-gets-priced-out"
+    },
+    {
+     "level": 3,
+     "text": "HBM supply: sold out, repriced, and now tied to TSMC logic wafers",
+     "id": "hbm-supply-sold-out-repriced-and-now-tied-to-tsmc-logic-wafers"
+    },
+    {
+     "level": 3,
+     "text": "The concentration risk, in three layers",
+     "id": "the-concentration-risk-in-three-layers"
+    },
+    {
+     "level": 3,
+     "text": "What Samsung, Intel, GlobalFoundries and others can actually address",
+     "id": "what-samsung-intel-globalfoundries-and-others-can-actually-address"
+    },
+    {
+     "level": 3,
+     "text": "Quantified numbers (each tied to a citation)",
+     "id": "quantified-numbers-each-tied-to-a-citation"
+    },
+    {
+     "level": 3,
+     "text": "Cross-links to sibling subprojects",
+     "id": "cross-links-to-sibling-subprojects"
+    },
+    {
+     "level": 3,
+     "text": "Guardrails + co-evolution lens (topics 12/10)",
+     "id": "guardrails-co-evolution-lens-topics-12-10"
+    },
+    {
+     "level": 3,
+     "text": "Honest gap list",
+     "id": "honest-gap-list"
+    },
+    {
+     "level": 3,
+     "text": "References",
+     "id": "references"
     }
    ]
   },

@@ -1,4 +1,4 @@
-# Cross-project implications | section: cross-project-implications | generated_at: 2027-01-01 | git: d0ef049a
+# Cross-project implications | section: cross-project-implications | generated_at: 2027-01-01 | git: a13621ad
 Sibling,What it owns,What applications supplies / consumes
 disruptive,Horizon scanning: timeframe + likely impact + disruption + confidence for upcoming trends,supplies board-variance discipline and deployment facts (74% rollback; ~5% production rate) as evidence for trend confidence; consumes the horizon scan for adoption-trend claims
 llm,Model architectures and trends behind the scores,supplies the attribution discipline (model+harness+board+date) that keeps board scores attributable; consumes architecture facts when explaining score movement

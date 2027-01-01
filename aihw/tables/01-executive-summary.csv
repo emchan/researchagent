@@ -1,4 +1,4 @@
-# Executive Summary | section: executive-summary | generated_at: 2027-01-01 | git: d0ef049a
+# Executive Summary | section: executive-summary | generated_at: 2027-01-01 | git: a13621ad
 Vendor,Product,Key Specs,Status,Evidence
 NVIDIA,Vera Rubin NVL144,"144 Rubin GPUs w/ HBM4, 88-core Vera CPUs, ConnectX-9, NVLink6; 3.6 EF FP4 inference, 1.2 EF FP8 training; 13 TB/s HBM4 aggregate, 260 TB/s NVLink6",Volume production 2026 reported,"techpowerup.com/342049, datacenterdynamics"
 AMD,MI400/Helios,"72x MI455X + 18 Venice EPYC CPUs per rack, 31 TB HBM4, ~2.9–3 EF FP4; Pensando networking","Launched July 23, 2026; shipments end Q3 2026 reported","Advancing AI keynote, nowosci.ai, fierce-network"

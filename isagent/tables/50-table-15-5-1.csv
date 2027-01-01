@@ -1,4 +1,4 @@
-# Table 15.5.1: | section: ch10 | generated_at: 2027-01-01 | git: d0ef049a
+# Table 15.5.1: | section: ch10 | generated_at: 2027-01-01 | git: a13621ad
 Area,What to check,Why it matters
 Memory model,Vulkan memory model vs legacy SPIR-V memory model,Affects legal reorderings/visibility assumptions.
 Aliasing,Storage-buffer/image/shared-memory aliasing rules,Wrong alias assumptions break proofs.

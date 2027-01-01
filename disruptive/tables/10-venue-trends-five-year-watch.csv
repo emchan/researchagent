@@ -1,4 +1,4 @@
-# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: d0ef049a
+# Venue trends (five-year watch) | section: venue-trends | generated_at: 2027-01-01 | git: a13621ad
 Paper,Authors,Venue+year,Selection criterion,Proceedings / PDF links,GitHub / repo,Hugging Face,Notes / funding
 Native Sparse Attention (NSA),"Yuan, Gao, Dai, …, Liang, Zeng (DeepSeek/PKU/UW)",ACL 2025,Best Paper,ACL Anthology · arXiv,none released (no official code),DeepSeek models,"Hardware-aligned sparse attention, ~11x long-context speedup, 1M-token context; DeepSeek's first ACL BP. See funding table."
 Language Models Resist Alignment: Evidence From Data Compression,"Ji et al. (PKU, Yaodong Yang group)",ACL 2025,Best Paper,ACL Anthology · arXiv,none found,none found,Compression-theoretic account of shallow alignment; informs safety-evaluation agendas.

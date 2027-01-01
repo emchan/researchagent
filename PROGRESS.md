@@ -3964,3 +3964,34 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   (64 checks), liquid exit0, leaked-js0/169, build_kb broken_links=[]
   (references902 =833+70−1 cross-chapter CoMoE URL dedup by design; claims659;
   graph2,128 nodes/2,185 edges; search407).
+- 2027-01-01 — disruptive ch33 "TSMC capacity bidding" (user directive):
+  allocation-mechanics analysis across the AI fab stack. Findings recorded:
+  allocation is planning on TSMC's side (top-down/bottom-up, deployment audits,
+  multiyear roadmaps per Wei Q2/Q3 2026 calls) and prepayment on the buyer's
+  side (NVIDIA $390B supply/capacity commitments vs $50.3B a year earlier;
+  TSMC prepayments NT$234.23B end-Q2 2026; chain-wide advances to IBIDEN/
+  Unimicron/Kinsus/SEMCO/KYEC/Amkor/SPIL; GlobalFoundries $2B interposer deal
+  for the CoWoS ecosystem). 2026 CoWoS split (analyst estimates): NVIDIA
+  ~53–60%, Broadcom ~15–22%, AMD ~9–11%, top-3 >85%, everyone else <15% —
+  scarcity as market-entry barrier; 2027 NVIDIA →45–49%, ASICs →33–37%.
+  Four scenarios written (tight-through-2028 base case; demand cooling where
+  soft GPU commitments unwind before HBM LTAs and supplier prepayments; Taiwan
+  shock where overseas fabs are "fractional backup";2028–29 overshoot).
+  Priced-out set: second-tier/startups (prepayment scale), automotive/industrial
+  (DRAM wafers shifting20%→~30% to HBM), price-sensitive flags (Qualcomm 2nm
+  talks stalled), Chinese vendors (BIS, ch30). HBM: all three sold out for2027
+  (Samsung sold out, SK hynix14-customer LTAs >50% of2027–28, Micron sold out
+  CY2027), ASP +121–122%2027, Samsung share flip31→40%; HBM4 base die re-ties
+  memory to TSMC (SK hynix/Micron at TSMC, reservation fees paid since
+  2026-11-30; Samsung's own4nm >half-claimed by base dies; base die >20% of
+  stack cost). Concentration risk in three layers (leading-edge logic — TSMC
+ 74–75% pure-play, >90% advanced in Taiwan; CoWoS-class packaging;
+  HBM base dies) — "second supplier is not a second source." Alternatives:
+  Samsung (SF2 ~⅓ cheaper, yields50–60%, Tesla$16.5B, overflow CSP orders,
+  in-house base dies), Intel (EMIB-T = CoWoS alternative volume2027, first
+  tape-out done, Google3M+ TPU report, Microsoft first EMIB customer,18A-P
+  first external customer signed, external foundry $32M→$411M), GlobalFoundries
+  (interposers/photonics/SiGe — periphery not core), Rapidus (AI chips FY2028+),
+  OSAT/substrate layer (customer-financed, fastest pluralizing).30 references.
+  Gates: check-html0 FAIL (64), liquid0, leaked0/169, build_kb broken_links=[]
+  (references932, graph2,162 nodes, search408).
