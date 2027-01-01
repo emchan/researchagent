@@ -501,6 +501,10 @@ sources_json = json.dumps([
     dict(name='Embedding-retrieval limits (topic watch)', cat='Topic watch', findings=1, pointers='arXiv:2508.21038v2 (Weller et al., ICLR\'26)', status='canonical home llm/; theoretical ceiling on single-vector retrieval', url='https://arxiv.org/abs/2508.21038v2'),
     dict(name='SSD-streamed MoE (topic watch)', cat='Topic watch', findings=1, pointers='serving-system repos/papers; vendor announcements', status='reported until primary check; homes llm/ + hwaccel/ + agentic-ecosystem/', url=''),
     dict(name='Odyssey world models', cat='Company news', findings=1, pointers='odyssey.systems; AWS ML blog 2026-12-08', status='reported until primary check', url='https://odyssey.systems/'),
+    dict(name='Semiconductor Industry Observation via 36kr EU', cat='Analyst/data', findings=0, pointers='eu.36kr.com (EN edition)', status='noted by user 2027-01-01: HBM4E production race + memory price cycle (TrendForce HBM ~2x in 2027; JPMorgan momentum into 2028); routed to evolution ch.3', url='https://eu.36kr.com/en/p/4136948707239430'),
+    dict(name='PyTorch (X)', cat='Company news', findings=0, pointers='x.com/PyTorch', status='noted by user 2027-01-01: TLX kernels replace most of SGLang decode path, -19-62% time/output-token on 8x MI350X (reported); routed to hwaccel master table', url='https://x.com/PyTorch/status/2138320024209142140'),
+    dict(name='DigiTimes', cat='Analyst/data', findings=0, pointers='digitimes.com (semiconductor trade press)', status='noted by user 2027-01-01: CXMT stake in plasma light-source developer; Huawei DUV multipatterning patent (paywalled beyond lede); routed to disruptive ch.30 ref18', url='https://www.digitimes.com/news/a20261231PD220/cxmt-huawei-duv-technology-advanced-process.html?chid=10'),
+    dict(name='vLLM (X)', cat='Company news', findings=0, pointers='x.com/vllm_project', status='noted by user 2027-01-01: vllm-omni-torchtpu on Cloud TPU v7x (Ironwood), zero model-code changes (reported); routed to hwaccel master table', url='https://x.com/vllm_project/status/2138366965593088481'),
 ], separators=(',', ':'))
 
 # ---- winners/losers flow data (from Analysis / Table 3 rows)

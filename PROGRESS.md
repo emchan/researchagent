@@ -3827,3 +3827,10 @@ Pending: Wccftech GPNPU article note (URL not in hand).
   (www.digitimes.com/news/a20261231PD220/..., Dec 31 2026, headline+dek+lede
   visible; full article paywalled) → recorded as ref18 in disruptive ch.30
   (BIS rule / China market) References.
+- 2027-01-01 — user-noted source (steering): vLLM post
+  x.com/vllm_project/status/2138366965593088481 (2026-12-30; vllm-omni-torchtpu
+  runs vLLM-Omni diffusion engine + OpenAI-compatible server on Cloud TPU v7x
+  (Ironwood) as an out-of-tree plugin, zero model-code changes) → reported note
+  in hwaccel master table; all four sources noted this session (36kr HBM,
+  PyTorch TLX, DigiTimes CXMT/Huawei, vLLM TPU) registered in disruptive's
+  source watch-list with dated status lines.

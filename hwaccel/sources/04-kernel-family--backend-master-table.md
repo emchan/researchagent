@@ -37,4 +37,10 @@ accuracy — [PyTorch, 2026-12-30](https://x.com/PyTorch/status/2138320024209142
 Vendor/engineering-reported, not independently verified; relevant to the Triton and
 ROCm columns above.
 
+**Reported (2026-12-30):** the vLLM project reported `vllm-omni-torchtpu` running
+vLLM-Omni's diffusion engine, schedulers, and OpenAI-compatible API server on
+**Cloud TPU v7x (Ironwood)** as an out-of-tree plugin with zero model-code changes —
+[vLLM, 2026-12-30](https://x.com/vllm_project/status/2138366965593088481).
+Project-reported, not independently verified; relevant to the TPU / XLA column above.
+
 **How to read the large table.** A cell is the *representative* kernel in that repo/backend, not an exhaustive list; the surrounding sections give the full file inventories and the commit evidence. `via …` cells delegate to a vendor runtime (cuDNN/MIOpen/oneDNN/ACLNN/DirectML.dll) rather than shipping hand-written kernels. Empty-ish backends (WebGPU, MUSA) genuinely cover fewer op families in these clones — see `ggml-webgpu/` (53 WGSL shaders) and `ggml-musa/mudnn.cu`.
